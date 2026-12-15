@@ -49,6 +49,8 @@ on:
       - 'scripts/local/BackupSafetyChecks.kt'
       - 'scripts/local/check-cycle-092.sh'
       - 'scripts/local/check-backup-safety.sh'
+      - 'scripts/local/check-verified-backup-export.sh'
+      - 'scripts/local/VerifiedBackupExportChecks.kt'
   workflow_dispatch:
 permissions:
   contents: read

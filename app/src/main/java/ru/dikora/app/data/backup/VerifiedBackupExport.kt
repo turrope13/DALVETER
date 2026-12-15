@@ -1,5 +1,6 @@
 package ru.dikora.app.data.backup
 
+import java.io.Closeable
 import java.io.File
 import java.io.IOException
 import java.io.InputStream
@@ -13,7 +14,13 @@ internal data class BackupByteEvidence(val size: Long, val sha256: String)
 private fun ByteArray.hex() = joinToString("") { "%02x".format(it.toInt() and 255) }
 
 /** Counts actual compressed bytes, not estimates of source sizes. */
-private class LimitedBackupOutput(private val delegate: OutputStream, private val limit: Long) : OutputStream() {
+private const val EXPORT_WRITE_CHUNK = 64 * 1024
+
+private class LimitedBackupOutput(
+    private val delegate: OutputStream,
+    private val limit: Long,
+    private val checkCancellation: () -> Unit
+) : OutputStream() {
     private var written = 0L
     private var closed = false
     private var failed = false
@@ -23,7 +30,11 @@ private class LimitedBackupOutput(private val delegate: OutputStream, private va
             failed = true
             throw IOException("Поток экспорта закрыт или ранее завершился ошибкой.")
         }
-        try { block() } catch (error: Throwable) {
+        try {
+            checkCancellation()
+            block()
+            checkCancellation()
+        } catch (error: Throwable) {
             failed = true
             throw error
         }
@@ -36,7 +47,17 @@ private class LimitedBackupOutput(private val delegate: OutputStream, private va
     }
     override fun write(b: ByteArray, off: Int, len: Int) = guardedWrite {
         require(off >= 0 && len >= 0 && off <= b.size - len)
-        reserve(len); delegate.write(b, off, len); digest.update(b, off, len); written += len
+        reserve(len)
+        var position = off
+        val end = off + len
+        while (position < end) {
+            checkCancellation()
+            val count = minOf(EXPORT_WRITE_CHUNK, end - position)
+            delegate.write(b, position, count)
+            digest.update(b, position, count)
+            written += count
+            position += count
+        }
     }
     override fun flush() = guardedWrite { delegate.flush() }
     override fun close() {
@@ -90,11 +111,20 @@ internal fun verifiedBackupExport(
     val staged = directory.resolve("archive.zip")
     fun evidence(limit: Long = maxBytes, output: OutputStream? = null) =
         Files.newInputStream(staged, LinkOption.NOFOLLOW_LINKS).use { backupByteEvidence(it, limit, output, checkCancellation) }
-    var failure: Throwable? = null
-    try {
+    // use() preserves a primary failure (including cancellation) and suppresses a
+    // secondary cleanup failure. On success a cleanup error still fails the export.
+    val cleanup = Closeable {
+        try {
+            Files.deleteIfExists(staged)
+            Files.deleteIfExists(directory)
+        } catch (error: Exception) {
+            throw IOException("Не удалось удалить временный архив.", error)
+        }
+    }
+    return cleanup.use {
         // Hash while creating the compressed stream; avoid a separate full-file read before validation.
         val expected = Files.newOutputStream(staged, StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE).use { output ->
-            val bounded = LimitedBackupOutput(output, maxBytes)
+            val bounded = LimitedBackupOutput(output, maxBytes, checkCancellation)
             bounded.use(create)
             bounded.evidence()
         }
@@ -110,16 +140,6 @@ internal fun verifiedBackupExport(
         val actual = reopenDestination().use { backupByteEvidence(it, expected.size, checkCancellation = checkCancellation) }
         if (actual != expected) throw IOException("Записанный архив отличается от проверенного временного файла.")
         checkCancellation()
-        return actual
-    } catch (error: Throwable) {
-        failure = error
-        throw error
-    } finally {
-        try {
-            Files.deleteIfExists(staged)
-            Files.deleteIfExists(directory)
-        } catch (cleanup: Exception) {
-            if (failure != null) failure.addSuppressed(cleanup) else throw IOException("Не удалось удалить временный архив.", cleanup)
-        }
+        actual
     }
 }

@@ -3,7 +3,7 @@
 import argparse, json, subprocess
 from pathlib import Path
 GROUPS = {
-  "backup": ["cycle-092", "backup-safety"],
+  "backup": ["cycle-092", "backup-safety", "verified-backup-export"],
   "connect": ["connect"],
   "repository": ["legacy-trip-document", "confirmed-preference-write", "community-repository-host", "restore-admission", "gear-repository-host", "planner-repository-host", "journal-gear-repository-host", "workspace-store-host", "cycle-034"],
   "weather-storage": ["weather-repository-host", "unified-008", "unified-011", "unified-012"],

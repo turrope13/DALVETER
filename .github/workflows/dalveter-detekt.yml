@@ -1,7 +1,7 @@
 name: DALVETER Kotlin static analysis
 on:
   push:
-    branches: [development/github-super-lab-20261215, development/data-safety-20261215]
+    branches: [development/github-super-lab-20261215, development/data-safety-20261215, development/place-integrity-20261215]
     paths:
       - '.github/workflows/dalveter-detekt.yml'
       - 'app/src/main/java/**/*.kt'

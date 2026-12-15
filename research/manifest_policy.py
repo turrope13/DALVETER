@@ -16,6 +16,8 @@ def check(root):
         return ["Expected one manifest application"]
     app = applications[0]
     errors.extend(check_component_names(app))
+    if app.get(A + "taskAffinity") != "":
+        errors.append("Application taskAffinity must explicitly be empty")
     for name in ("allowBackup", "usesCleartextTraffic", "allowTaskReparenting"):
         if app.get(A + name) != "false":
             errors.append(name + " must explicitly remain false")
@@ -34,6 +36,12 @@ def check(root):
             launchers += int(is_launcher)
             if is_launcher:
                 errors.extend(check_launcher_intents(node))
+                if node.get(A + "taskAffinity") != "":
+                    errors.append("Launcher taskAffinity must explicitly be empty")
+                if node.get(A + "launchMode") not in (None, "standard"):
+                    errors.append("Launcher launchMode change requires separate review")
+            if tag in ("activity", "activity-alias") and node.get(A + "taskAffinity") not in (None, ""):
+                errors.append("Nonempty activity taskAffinity: " + name)
             if node.get(A + "exported") != ("true" if is_launcher else "false"):
                 errors.append(f"Unexpected exported policy: {tag} {name}")
             if node.get(A + "allowTaskReparenting") not in (None, "false"):
