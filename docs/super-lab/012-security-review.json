@@ -1,0 +1,255 @@
+{
+  "base": "SUPER-LAB-011",
+  "raw_warning_count": 182,
+  "reviewed_sites": 41,
+  "unreviewed_warning_count": 141,
+  "method": "Manual review of selected source statements and context; heuristic results unchanged; not a penetration test.",
+  "sites": [
+    {
+      "code": "CLEARTEXT_URL",
+      "file": "app/src/main/java/ru/dikora/app/data/connect/ConnectGpx.kt",
+      "line_in_base_011": 41,
+      "review": "GPX XML namespace or SAX feature identifier; not a network destination at this site."
+    },
+    {
+      "code": "CLEARTEXT_URL",
+      "file": "app/src/main/java/ru/dikora/app/data/connect/ConnectRecording.kt",
+      "line_in_base_011": 56,
+      "review": "GPX XML namespace or SAX feature identifier; not a network destination at this site."
+    },
+    {
+      "code": "SQL_RAW",
+      "file": "app/src/main/java/ru/dikora/app/data/journal/JournalDatabase.kt",
+      "line_in_base_011": 70,
+      "review": "Fixed trigger definitions or legacy import with bound arguments; runtime migration not verified."
+    },
+    {
+      "code": "SQL_RAW",
+      "file": "app/src/main/java/ru/dikora/app/data/journal/JournalDatabase.kt",
+      "line_in_base_011": 90,
+      "review": "Fixed trigger definitions or legacy import with bound arguments; runtime migration not verified."
+    },
+    {
+      "code": "CLEARTEXT_URL",
+      "file": "app/src/main/java/ru/dikora/app/data/map/RouteGpx.kt",
+      "line_in_base_011": 30,
+      "review": "GPX XML namespace or SAX feature identifier; not a network destination at this site."
+    },
+    {
+      "code": "CLEARTEXT_URL",
+      "file": "app/src/main/java/ru/dikora/app/data/map/RouteGpxImport.kt",
+      "line_in_base_011": 26,
+      "review": "GPX XML namespace or SAX feature identifier; not a network destination at this site."
+    },
+    {
+      "code": "SQL_RAW",
+      "file": "app/src/main/java/ru/dikora/app/ui/map/MbTilesViewer.kt",
+      "line_in_base_011": 18,
+      "review": "Fixed SQL with bound metadata/tile arguments; untrusted SQLite file engine/runtime remains unverified."
+    },
+    {
+      "code": "SQL_RAW",
+      "file": "app/src/main/java/ru/dikora/app/ui/map/MbTilesViewer.kt",
+      "line_in_base_011": 29,
+      "review": "Fixed SQL with bound metadata/tile arguments; untrusted SQLite file engine/runtime remains unverified."
+    },
+    {
+      "code": "SQL_RAW",
+      "file": "app/src/main/java/ru/dikora/app/ui/map/MbTilesViewer.kt",
+      "line_in_base_011": 47,
+      "review": "Fixed SQL with bound metadata/tile arguments; untrusted SQLite file engine/runtime remains unverified."
+    },
+    {
+      "code": "SQL_RAW",
+      "file": "app/src/main/java/ru/dikora/app/ui/map/MbTilesViewer.kt",
+      "line_in_base_011": 50,
+      "review": "Fixed SQL with bound metadata/tile arguments; untrusted SQLite file engine/runtime remains unverified."
+    },
+    {
+      "code": "SQL_RAW",
+      "file": "app/src/main/java/ru/dikora/app/ui/map/MbTilesViewer.kt",
+      "line_in_base_011": 60,
+      "review": "Fixed SQL with bound metadata/tile arguments; untrusted SQLite file engine/runtime remains unverified."
+    },
+    {
+      "code": "CLEARTEXT_URL",
+      "file": "app/src/test/java/ru/dikora/app/data/ai/AiNetworkPolicyTest.kt",
+      "line_in_base_011": 11,
+      "review": "Test fixture or negative URL validation test; not production network transport at this site."
+    },
+    {
+      "code": "CLEARTEXT_URL",
+      "file": "app/src/test/java/ru/dikora/app/data/ai/AiNetworkPolicyTest.kt",
+      "line_in_base_011": 25,
+      "review": "Test fixture or negative URL validation test; not production network transport at this site."
+    },
+    {
+      "code": "SENSITIVE_LOG",
+      "file": "app/src/test/java/ru/dikora/app/data/ai/RealQwenInferenceTest.kt",
+      "line_in_base_011": 165,
+      "review": "Model test prints generated response; keep synthetic prompts only; no Android runtime log path assessed here."
+    },
+    {
+      "code": "SQL_RAW",
+      "file": "app/src/test/java/ru/dikora/app/data/journal/JournalRoomSchemaAndMigrationTest.kt",
+      "line_in_base_011": 49,
+      "review": "Test database setup or migration fixture, not production user SQL construction."
+    },
+    {
+      "code": "SQL_RAW",
+      "file": "app/src/test/java/ru/dikora/app/data/journal/JournalRoomSchemaAndMigrationTest.kt",
+      "line_in_base_011": 176,
+      "review": "Test database setup or migration fixture, not production user SQL construction."
+    },
+    {
+      "code": "CLEARTEXT_URL",
+      "file": "app/src/test/java/ru/dikora/app/data/knowledge/v2/KnowledgeV2AuditRegressionTest.kt",
+      "line_in_base_011": 20,
+      "review": "Test fixture or negative URL validation test; not production network transport at this site."
+    },
+    {
+      "code": "SQL_RAW",
+      "file": "app/src/test/java/ru/dikora/app/ui/map/MbTilesReaderTest.kt",
+      "line_in_base_011": 22,
+      "review": "Test database setup or migration fixture, not production user SQL construction."
+    },
+    {
+      "code": "SQL_RAW",
+      "file": "app/src/test/java/ru/dikora/app/ui/map/MbTilesReaderTest.kt",
+      "line_in_base_011": 23,
+      "review": "Test database setup or migration fixture, not production user SQL construction."
+    },
+    {
+      "code": "SQL_RAW",
+      "file": "app/src/test/java/ru/dikora/app/ui/map/MbTilesReaderTest.kt",
+      "line_in_base_011": 24,
+      "review": "Test database setup or migration fixture, not production user SQL construction."
+    },
+    {
+      "code": "SQL_RAW",
+      "file": "app/src/test/java/ru/dikora/app/ui/map/MbTilesReaderTest.kt",
+      "line_in_base_011": 25,
+      "review": "Test database setup or migration fixture, not production user SQL construction."
+    },
+    {
+      "code": "CLEARTEXT_URL",
+      "file": "integration/map_core/src/main/kotlin/ru/dalveter/map/MapCore.kt",
+      "line_in_base_011": 44,
+      "review": "GPX XML namespace or SAX feature identifier; not a network destination at this site."
+    },
+    {
+      "code": "CLEARTEXT_URL",
+      "file": "integration/map_core/src/main/kotlin/ru/dalveter/map/Route.kt",
+      "line_in_base_011": 24,
+      "review": "GPX XML namespace or SAX feature identifier; not a network destination at this site."
+    },
+    {
+      "code": "CLEARTEXT_URL",
+      "file": "integration/map_core/src/main/kotlin/ru/dalveter/map/Route.kt",
+      "line_in_base_011": 25,
+      "review": "GPX XML namespace or SAX feature identifier; not a network destination at this site."
+    },
+    {
+      "code": "CLEARTEXT_URL",
+      "file": "integration/map_core/src/main/kotlin/ru/dalveter/map/Route.kt",
+      "line_in_base_011": 26,
+      "review": "GPX XML namespace or SAX feature identifier; not a network destination at this site."
+    },
+    {
+      "code": "CLEARTEXT_URL",
+      "file": "integration/map_core/src/main/kotlin/ru/dalveter/map/Route.kt",
+      "line_in_base_011": 40,
+      "review": "GPX XML namespace or SAX feature identifier; not a network destination at this site."
+    },
+    {
+      "code": "CLEARTEXT_URL",
+      "file": "integration/map_core/src/main/kotlin/ru/dalveter/map/Track.kt",
+      "line_in_base_011": 22,
+      "review": "GPX XML namespace or SAX feature identifier; not a network destination at this site."
+    },
+    {
+      "code": "CLEARTEXT_URL",
+      "file": "integration/map_core/src/test/kotlin/ru/dalveter/map/MapCoreTest.kt",
+      "line_in_base_011": 37,
+      "review": "Test fixture or negative URL validation test; not production network transport at this site."
+    },
+    {
+      "code": "CLEARTEXT_URL",
+      "file": "scripts/integrated/ai/tests/EngineTest.kt",
+      "line_in_base_011": 22,
+      "review": "Test fixture or negative URL validation test; not production network transport at this site."
+    },
+    {
+      "code": "SENSITIVE_LOG",
+      "file": "scripts/lab/NavigationPrecisionBridge.kt",
+      "line_in_base_011": 18,
+      "review": "Host geometry bridge prints test coordinates by design; do not use with private coordinates."
+    },
+    {
+      "code": "CLEARTEXT_URL",
+      "file": "scripts/local/AiEvidenceChecks.kt",
+      "line_in_base_011": 33,
+      "review": "Test fixture or negative URL validation test; not production network transport at this site."
+    },
+    {
+      "code": "CLEARTEXT_URL",
+      "file": "scripts/local/ConnectChecks.kt",
+      "line_in_base_011": 9,
+      "review": "Test fixture or negative URL validation test; not production network transport at this site."
+    },
+    {
+      "code": "CLEARTEXT_URL",
+      "file": "scripts/local/ConnectChecks.kt",
+      "line_in_base_011": 152,
+      "review": "Test fixture or negative URL validation test; not production network transport at this site."
+    },
+    {
+      "code": "CLEARTEXT_URL",
+      "file": "scripts/local/ConnectChecks.kt",
+      "line_in_base_011": 512,
+      "review": "Test fixture or negative URL validation test; not production network transport at this site."
+    },
+    {
+      "code": "SECRET_LITERAL_REVIEW",
+      "file": "scripts/local/ConnectChecks.kt",
+      "line_in_base_011": 566,
+      "review": "Synthetic password in local encryption/restore test; not a production credential."
+    },
+    {
+      "code": "CLEARTEXT_URL",
+      "file": "scripts/local/Cycle047KnowledgeChecks.kt",
+      "line_in_base_011": 130,
+      "review": "Test fixture or negative URL validation test; not production network transport at this site."
+    },
+    {
+      "code": "CLEARTEXT_URL",
+      "file": "scripts/local/Cycle048Checks.kt",
+      "line_in_base_011": 15,
+      "review": "Test fixture or negative URL validation test; not production network transport at this site."
+    },
+    {
+      "code": "CLEARTEXT_URL",
+      "file": "scripts/local/LocalJvmChecks.kt",
+      "line_in_base_011": 62,
+      "review": "Test fixture or negative URL validation test; not production network transport at this site."
+    },
+    {
+      "code": "CLEARTEXT_URL",
+      "file": "scripts/local/MapFieldChecks.kt",
+      "line_in_base_011": 93,
+      "review": "Test fixture or negative URL validation test; not production network transport at this site."
+    },
+    {
+      "code": "CLEARTEXT_URL",
+      "file": "scripts/local/MapFieldChecks.kt",
+      "line_in_base_011": 105,
+      "review": "Test fixture or negative URL validation test; not production network transport at this site."
+    },
+    {
+      "code": "CLEARTEXT_URL",
+      "file": "scripts/local/NavigationChecks.kt",
+      "line_in_base_011": 10,
+      "review": "Test fixture or negative URL validation test; not production network transport at this site."
+    }
+  ]
+}

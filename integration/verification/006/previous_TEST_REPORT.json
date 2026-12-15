@@ -1,0 +1,72 @@
+{
+  "checkpoint": "DALVETER_UNIFIED_005",
+  "test_groups": [
+    {
+      "id": "navigation",
+      "scope": "GPX, deviation, area",
+      "status": "PASS",
+      "scenarios": 25,
+      "log": "integration/verification/005/navigation.log"
+    },
+    {
+      "id": "weather-cache",
+      "scope": "Cache, home preview",
+      "status": "PASS",
+      "scenarios": 36,
+      "log": "integration/verification/005/weather-cache.log"
+    },
+    {
+      "id": "met-adapter",
+      "scope": "Synthetic parsed GeoJSON / request planning",
+      "status": "PASS",
+      "scenarios": 28,
+      "log": "integration/verification/005/met-adapter.log"
+    },
+    {
+      "id": "knowledge-tests",
+      "scope": "Catalog metadata and photo policy",
+      "status": "PASS",
+      "scenarios": 26,
+      "log": "integration/verification/005/knowledge-tests.log"
+    },
+    {
+      "id": "project",
+      "scope": "Static XML/resource/SQLite checks",
+      "status": "PASS",
+      "scenarios": 12,
+      "log": "integration/verification/005/project.log"
+    },
+    {
+      "id": "map-field",
+      "scope": "GPX export and field regressions",
+      "status": "PASS",
+      "scenarios": 23,
+      "log": "integration/verification/005/map-field.log"
+    },
+    {
+      "id": "jvm",
+      "scope": "General JVM regression suite",
+      "status": "TIMEOUT",
+      "scenarios": 0,
+      "log": "integration/verification/005/jvm.log"
+    }
+  ],
+  "total_executed_scenarios": 150,
+  "asset_checks": {
+    "count": 65,
+    "new": 0,
+    "errors": 0,
+    "scope": "Existing vector byte equality, XML and source references",
+    "log": "integration/verification/005/vectors.log"
+  },
+  "catalog_integrity_errors": [],
+  "catalog_editorial_review": "6 scientific names only; revision 30; no full verification",
+  "android_build": "NOT_RUN: installed SDK/Gradle unavailable",
+  "android_lint": "NOT_RUN",
+  "android_ui_and_device": "NOT_RUN",
+  "weather_live": "NOT_RUN; offline adapter only",
+  "native_inference": "NOT_RUN",
+  "complete_restore_android": "BLOCKED; fail-closed retained",
+  "real_map_tiles_gps": "NOT_RUN",
+  "notes": "General JVM run exceeded timeout; excluded. Counts refer to completed suites; some overlap. No new vectors."
+}

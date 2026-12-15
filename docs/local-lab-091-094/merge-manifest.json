@@ -1,0 +1,58 @@
+{
+  "baseline": "DALVETER_LOCAL_090.zip",
+  "baseline_sha256": "dbf0a051dd0843467537184438fd7b35073b52820612b6b284cba139115bcef7",
+  "scope": "assistant evidence and host checks; no UI, images, maps or routes",
+  "files": [
+    {
+      "path": "DALVETER/app/src/main/java/ru/dikora/app/data/ai/AiDialogueEngine.kt",
+      "base_sha256": "8496dfc978cb4c16476c9a35a56fa561a06b2e16b3e65472c414e28e65ac1f0d",
+      "new_sha256": "92e4c1f5c300669624ce26ac389e9fb5ec50a5b8aee368b1fd3a33da1a9ee728"
+    },
+    {
+      "path": "DALVETER/app/src/main/java/ru/dikora/app/data/ai/AiKnowledgeEvidence.kt",
+      "base_sha256": null,
+      "new_sha256": "c0eb3b84da54bc0680e64f6f6daefcdf11fdf4321b852a15aac729019f97618e"
+    },
+    {
+      "path": "DALVETER/app/src/main/java/ru/dikora/app/data/ai/AiLocalEngine.kt",
+      "base_sha256": "cf3f6f3ec8d96d61cf42a85c8474ad386f23b19ada13bbe41459122710a69376",
+      "new_sha256": "28e03248d662bf4a70e742c2b9833db6c9745bb2a18a70c604c79d3705e2748f"
+    },
+    {
+      "path": "DALVETER/app/src/main/java/ru/dikora/app/data/ai/AiSearchEngine.kt",
+      "base_sha256": "804f1fc9204a6607fcb3bc26b2fa2a6f860fa646635e3e28aa493656a8c17a65",
+      "new_sha256": "ec5161113dd52d5fba46e9b2b246875f6fb72d925ce53a4cadf2c0328c127eeb"
+    },
+    {
+      "path": "DALVETER/app/src/main/java/ru/dikora/app/data/ai/CrossDomainAnalyticsEngine.kt",
+      "base_sha256": "8bc42dc9af132e77d9bd4d71ee1fd89bac166db650d54bd5f1b63c4226e7d979",
+      "new_sha256": "6b3044289617a7c009b507adb52de2eb2d37696660134f09534cb0a62bdf16d5"
+    },
+    {
+      "path": "DALVETER/app/src/test/java/ru/dikora/app/data/ai/AiLocalEngineTest.kt",
+      "base_sha256": "addc4de5c2c2c724284905726b997558c813715b3cd6a497dd253d9b412bd3bc",
+      "new_sha256": "c34e3f4ab82361a920997bd7f3e409a076a84c0b6c44cf4f2cc22d013b31b50d"
+    },
+    {
+      "path": "DALVETER/scripts/lab/run.py",
+      "base_sha256": "135cb7e9adf2c07eb51924dcf2054532bb28512d666d8c8a45bf53e9f4bf7c5e",
+      "new_sha256": "9faca6be11df23e19afd875bc2892be5db19615b81178d6cde4358ff8bff6036"
+    },
+    {
+      "path": "DALVETER/scripts/local/AiEvidenceChecks.kt",
+      "base_sha256": null,
+      "new_sha256": "412272b4d0b4bce946d948eab537502231f4f9b43a4b52e2a8d8319995fb96ef"
+    },
+    {
+      "path": "DALVETER/scripts/local/check-ai-evidence.sh",
+      "base_sha256": null,
+      "new_sha256": "15247c5f5835d1410860e3e66233b4ea071379c851dba395a98a2b95b74c6639"
+    },
+    {
+      "path": "DALVETER/scripts/local/extract-ai-host-models.py",
+      "base_sha256": null,
+      "new_sha256": "a1fe5e53b68fdc5208de3810ee5afb670779df2ca67cca180e89ebd0328c201c"
+    }
+  ],
+  "removed": []
+}

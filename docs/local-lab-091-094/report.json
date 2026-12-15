@@ -1,0 +1,2819 @@
+{
+  "timestamp_utc": "2026-12-11T19:28:29.605318+00:00",
+  "results": [
+    {
+      "name": "regression_comparator_tests",
+      "status": "PASS",
+      "kind": "executed",
+      "exit_code": 0,
+      "seconds": 1.16,
+      "log": "regression_comparator_tests.log"
+    },
+    {
+      "name": "project_sqlite",
+      "status": "PASS",
+      "kind": "static checks and real host SQLite",
+      "exit_code": 0,
+      "seconds": 1.18,
+      "log": "project_sqlite.log"
+    },
+    {
+      "name": "knowledge_tests",
+      "status": "PASS",
+      "kind": "executed",
+      "exit_code": 0,
+      "seconds": 1.05,
+      "log": "knowledge_tests.log"
+    },
+    {
+      "name": "knowledge_catalog",
+      "status": "PASS",
+      "kind": "catalog integrity, not factual verification",
+      "exit_code": 0,
+      "seconds": 0.91,
+      "log": "knowledge_catalog.log"
+    },
+    {
+      "name": "native_script_tests",
+      "status": "PASS",
+      "kind": "mock native tools",
+      "exit_code": 0,
+      "seconds": 0.36,
+      "log": "native_script_tests.log"
+    },
+    {
+      "name": "cache_script_tests",
+      "status": "PASS",
+      "kind": "mock network",
+      "exit_code": 0,
+      "seconds": 0.11,
+      "log": "cache_script_tests.log"
+    },
+    {
+      "name": "native_policy_compile",
+      "status": "PASS",
+      "kind": "host C++ compilation",
+      "exit_code": 0,
+      "seconds": 0.68,
+      "log": "native_policy_compile.log"
+    },
+    {
+      "name": "native_policy_run",
+      "status": "PASS",
+      "kind": "host C++ assertions, not Android JNI",
+      "exit_code": 0,
+      "seconds": 0.0,
+      "log": "native_policy_run.log"
+    },
+    {
+      "name": "kotlin_jvm",
+      "status": "PASS",
+      "kind": "production Kotlin compiled on host",
+      "exit_code": 0,
+      "seconds": 21.83,
+      "log": "kotlin_jvm.log"
+    },
+    {
+      "name": "map_field_jvm",
+      "status": "PASS",
+      "kind": "production map, GPS policy, GPX and field Kotlin compiled on host",
+      "exit_code": 0,
+      "seconds": 10.58,
+      "log": "map_field_jvm.log"
+    },
+    {
+      "name": "navigation_jvm",
+      "status": "PASS",
+      "kind": "production GPX import and navigation geometry on JVM",
+      "exit_code": 0,
+      "seconds": 9.09,
+      "log": "navigation_jvm.log"
+    },
+    {
+      "name": "trip_map_jvm",
+      "status": "PASS",
+      "kind": "map header, bounds and plan comparison on JVM",
+      "exit_code": 0,
+      "seconds": 7.49,
+      "log": "trip_map_jvm.log"
+    },
+    {
+      "name": "gear_review_jvm",
+      "status": "PASS",
+      "kind": "production inventory valuation, kit comparison and packing details on JVM",
+      "exit_code": 0,
+      "seconds": 8.43,
+      "log": "gear_review_jvm.log"
+    },
+    {
+      "name": "gear_care_jvm",
+      "status": "PASS",
+      "kind": "production persistent gear properties, packing defaults and date policy on JVM",
+      "exit_code": 0,
+      "seconds": 7.81,
+      "log": "gear_care_jvm.log"
+    },
+    {
+      "name": "planner_resource_jvm",
+      "status": "PASS",
+      "kind": "production trip resource profile and budget on JVM",
+      "exit_code": 0,
+      "seconds": 5.59,
+      "log": "planner_resource_jvm.log"
+    },
+    {
+      "name": "trip_history_jvm",
+      "status": "PASS",
+      "kind": "production checklist and trip history comparison on JVM",
+      "exit_code": 0,
+      "seconds": 9.27,
+      "log": "trip_history_jvm.log"
+    },
+    {
+      "name": "knowledge_discovery_jvm",
+      "status": "PASS",
+      "kind": "production knowledge suggestions and topical discovery on JVM",
+      "exit_code": 0,
+      "seconds": 7.69,
+      "log": "knowledge_discovery_jvm.log"
+    },
+    {
+      "name": "weather_cache_jvm",
+      "status": "PASS",
+      "kind": "production weather cache policy and preview selection on JVM",
+      "exit_code": 0,
+      "seconds": 6.23,
+      "log": "weather_cache_jvm.log"
+    },
+    {
+      "name": "backup_safety_jvm",
+      "status": "PASS",
+      "kind": "real filesystem staging and experimental checkpoint integrity on JVM",
+      "exit_code": 0,
+      "seconds": 7.74,
+      "log": "backup_safety_jvm.log"
+    },
+    {
+      "name": "privacy_search_jvm",
+      "status": "PASS",
+      "kind": "production shared text privacy, local search and sharing warnings on JVM",
+      "exit_code": 0,
+      "seconds": 7.35,
+      "log": "privacy_search_jvm.log"
+    },
+    {
+      "name": "ai_evidence_jvm",
+      "status": "PASS",
+      "kind": "production local assistant and evidence selection compiled on JVM; Android adapters excluded",
+      "exit_code": 0,
+      "seconds": 19.42,
+      "log": "ai_evidence_jvm.log"
+    },
+    {
+      "name": "android_build",
+      "status": "NOT_RUN",
+      "kind": "outside offline scope",
+      "reason": "Android SDK/NDK, Gradle and dependency cache not validated; APK not built"
+    },
+    {
+      "name": "android_device",
+      "status": "NOT_RUN",
+      "kind": "outside offline scope",
+      "reason": "Compose rendering, GPS, sensors, alarms, network and permissions not executed"
+    },
+    {
+      "name": "android_junit",
+      "status": "NOT_RUN",
+      "kind": "outside offline scope",
+      "reason": "Gradle Android/JUnit/Robolectric tests not executed"
+    },
+    {
+      "name": "native_android",
+      "status": "NOT_RUN",
+      "kind": "outside offline scope",
+      "reason": "Full llama.cpp/JNI ARM64 build and 16 KiB ELF verification not executed"
+    },
+    {
+      "name": "editorial_review",
+      "status": "NOT_RUN",
+      "kind": "outside offline scope",
+      "reason": "Catalogue sources not independently verified"
+    }
+  ],
+  "tools": {
+    "java": "/usr/bin/java",
+    "kotlinc": "/root/.sdkman/candidates/kotlin/current/bin/kotlinc",
+    "clang++": "/usr/local/swift/usr/bin/clang++",
+    "cmake": "/usr/bin/cmake",
+    "ninja": "/usr/bin/ninja",
+    "gradle": null,
+    "adb": null,
+    "emulator": null
+  },
+  "sdk35_detected_at": [],
+  "vendored_llama_cpp": false,
+  "main_kotlin_files": 236,
+  "existing_unit_test_kotlin_files": 171,
+  "inventory": [
+    {
+      "path": "app/src/androidTest/java/ru/dikora/app/data/export/ExportImageDeviceCodecTest.kt",
+      "sha256": "92f4fdd3711a948fd2a655724395487165b784dc34720c95e7928046f7748e6e",
+      "bytes": 2516
+    },
+    {
+      "path": "app/src/main/AndroidManifest.xml",
+      "sha256": "cdf680019cb18a7f0dd191f285ca0a1f54497e0eb5f67d0d0a6a7950a256df4a",
+      "bytes": 1895
+    },
+    {
+      "path": "app/src/main/assets/images/community_hero.jpg",
+      "sha256": "1b73fe05c9c8585edbe2b16ff07b65956b47e54b49c0224415252ca65dd45f4d",
+      "bytes": 240557
+    },
+    {
+      "path": "app/src/main/assets/images/dalveter/README.md",
+      "sha256": "7ff5e0f5b1757812625da232bdec0b8db8c7201db2d0b85a4469eef2d65c394c",
+      "bytes": 538
+    },
+    {
+      "path": "app/src/main/assets/images/dalveter/season_autumn.webp",
+      "sha256": "b85e678a2e7f3e1bd1cbcfbd82711ff15e5cc09588759139dbe611b853cff8b4",
+      "bytes": 688
+    },
+    {
+      "path": "app/src/main/assets/images/dalveter/season_spring.webp",
+      "sha256": "92c3367fb410f93c68510209f64c80b43ad56b4c617b623a5b571e1c69fec5cd",
+      "bytes": 792
+    },
+    {
+      "path": "app/src/main/assets/images/dalveter/season_summer.webp",
+      "sha256": "8f6d8c23ed07e8854439c92b2ece6dafe357149ee7d7812ec7c5264c9b37b42f",
+      "bytes": 630
+    },
+    {
+      "path": "app/src/main/assets/images/dalveter/season_winter.webp",
+      "sha256": "b7e687e560651715f2e3488dda43da86588c612701a407914d5478cb7755758f",
+      "bytes": 702
+    },
+    {
+      "path": "app/src/main/assets/images/fishing_hero.jpg",
+      "sha256": "b7ae8c6ccbde7f5450b73c69b8f5f6ed2e8cab431f4d9d2c6ac574b6308b56b8",
+      "bytes": 379550
+    },
+    {
+      "path": "app/src/main/assets/images/gear_hero.jpg",
+      "sha256": "639b1d6adfd436f779f0b30f50b5f023acdc03a0d7588582a8692121e9cc3306",
+      "bytes": 335063
+    },
+    {
+      "path": "app/src/main/assets/images/home_hero.jpg",
+      "sha256": "60aea4ab3ff956039c866237374b008ad1e2dc952567cb8866c715ff68231438",
+      "bytes": 190033
+    },
+    {
+      "path": "app/src/main/assets/images/hunting_hero.jpg",
+      "sha256": "048e94771b6072309cb67324e5871620e71b490c1bf86ab4183fcc805f4fe015",
+      "bytes": 295354
+    },
+    {
+      "path": "app/src/main/assets/images/knowledge_hero.jpg",
+      "sha256": "18c58b5cd2d21610007bc7b51e3d90d92a4222431bfa4a955ecdf954b0b5a5fa",
+      "bytes": 332906
+    },
+    {
+      "path": "app/src/main/assets/images/map_landscape.jpg",
+      "sha256": "8d96694c95f735105561df485dc44990c57094612b1630ee158e7c9dde45dd8c",
+      "bytes": 284908
+    },
+    {
+      "path": "app/src/main/assets/images/planner_hero.jpg",
+      "sha256": "e707d663e94478e2e19b45978c5f6e4a3ad4b0d51f1ed91e5f881a2dd5c35b12",
+      "bytes": 205681
+    },
+    {
+      "path": "app/src/main/assets/images/safety_hero.jpg",
+      "sha256": "94099e3e2aacb086d3f023acf99fe364f47c044c7e4a2417c79e10255c0180e1",
+      "bytes": 289828
+    },
+    {
+      "path": "app/src/main/assets/images/weather_hero.jpg",
+      "sha256": "2cf57c879fb689ea79241a77eb0d396784a734f7487115d17bfd45c8491117a6",
+      "bytes": 224693
+    },
+    {
+      "path": "app/src/main/assets/knowledge/catalog-v1.json",
+      "sha256": "9dbec5113eb1b1abc09d0a3eace5af6c5f50afe70230ebff00ee6782db69b1d3",
+      "bytes": 1228986
+    },
+    {
+      "path": "app/src/main/assets/knowledge/photo-credits.json",
+      "sha256": "3bb47da53f1f2dbf536732ac3e04adf1ac4ad8f61c8c296a8354a901caaa9863",
+      "bytes": 13504
+    },
+    {
+      "path": "app/src/main/assets/knowledge/photos/1d740fb7a0502ce1220e23a0774ccaf5bc5e2c10892b3633183dab8dba5c0fe5.webp",
+      "sha256": "1d740fb7a0502ce1220e23a0774ccaf5bc5e2c10892b3633183dab8dba5c0fe5",
+      "bytes": 172274
+    },
+    {
+      "path": "app/src/main/assets/knowledge/photos/2626d4f9beea27e827bb22f3bc535cd0cbe1502fc15b90169bad67c2754997a8.webp",
+      "sha256": "2626d4f9beea27e827bb22f3bc535cd0cbe1502fc15b90169bad67c2754997a8",
+      "bytes": 112922
+    },
+    {
+      "path": "app/src/main/assets/knowledge/photos/2f41ad23a5cb840d66edb720e0fe1ff837deacb08e06161da25efccf21ac5c5d.webp",
+      "sha256": "2f41ad23a5cb840d66edb720e0fe1ff837deacb08e06161da25efccf21ac5c5d",
+      "bytes": 62100
+    },
+    {
+      "path": "app/src/main/assets/knowledge/photos/38a2d69ae528bcf33775b48058460ca50e0f525b02e0b0e95995ba26c35bfca8.webp",
+      "sha256": "38a2d69ae528bcf33775b48058460ca50e0f525b02e0b0e95995ba26c35bfca8",
+      "bytes": 80486
+    },
+    {
+      "path": "app/src/main/assets/knowledge/photos/4106ade98343ff503296f3f57ffd2814f09d5e2dfaae7b1101d10028a0d644b3.webp",
+      "sha256": "4106ade98343ff503296f3f57ffd2814f09d5e2dfaae7b1101d10028a0d644b3",
+      "bytes": 74086
+    },
+    {
+      "path": "app/src/main/assets/knowledge/photos/5d82bcb25f8077299caf74eef82ca2f4d0eacabe79a534487c62c7fa1ac3e863.webp",
+      "sha256": "5d82bcb25f8077299caf74eef82ca2f4d0eacabe79a534487c62c7fa1ac3e863",
+      "bytes": 45222
+    },
+    {
+      "path": "app/src/main/assets/knowledge/photos/6be901717147b8ba36d93a9a11706d01d8bce10103173e06a4fb150ad5f034cc.webp",
+      "sha256": "6be901717147b8ba36d93a9a11706d01d8bce10103173e06a4fb150ad5f034cc",
+      "bytes": 99114
+    },
+    {
+      "path": "app/src/main/assets/knowledge/photos/6f608ae5808f577335f216b5f49df1699fb9e162b472fde1be613155fec5d94b.webp",
+      "sha256": "6f608ae5808f577335f216b5f49df1699fb9e162b472fde1be613155fec5d94b",
+      "bytes": 81384
+    },
+    {
+      "path": "app/src/main/assets/knowledge/photos/8a917abef5f2d0cd29a3f918a67e13c7fa7f1c1c0f4fd91804b10ece8a58da58.webp",
+      "sha256": "8a917abef5f2d0cd29a3f918a67e13c7fa7f1c1c0f4fd91804b10ece8a58da58",
+      "bytes": 183574
+    },
+    {
+      "path": "app/src/main/assets/knowledge/photos/8ea2283fe0f222aa4fbf3e52433a8c33fe99c7dfa72523ccecb7372ee2c31738.webp",
+      "sha256": "8ea2283fe0f222aa4fbf3e52433a8c33fe99c7dfa72523ccecb7372ee2c31738",
+      "bytes": 179192
+    },
+    {
+      "path": "app/src/main/assets/knowledge/photos/b49e156b731f3405baec7aefa554b3cdf917216143a33fd52af46094a7409f28.webp",
+      "sha256": "b49e156b731f3405baec7aefa554b3cdf917216143a33fd52af46094a7409f28",
+      "bytes": 292336
+    },
+    {
+      "path": "app/src/main/assets/knowledge/photos/b6bb3d53e381de4d6ff38de3faea46ce47f5df73ff442c3d2d511f8d7108aba1.webp",
+      "sha256": "b6bb3d53e381de4d6ff38de3faea46ce47f5df73ff442c3d2d511f8d7108aba1",
+      "bytes": 69462
+    },
+    {
+      "path": "app/src/main/assets/knowledge/photos/c4de466721ecd32e60bd09505391025d75ffd9d965fca0623913d9eb1b0e8a6b.webp",
+      "sha256": "c4de466721ecd32e60bd09505391025d75ffd9d965fca0623913d9eb1b0e8a6b",
+      "bytes": 21680
+    },
+    {
+      "path": "app/src/main/assets/knowledge/photos/ced7376d17182f0db4b48b69b4130d537f303e483cb01a678ff17d7bec6d207d.webp",
+      "sha256": "ced7376d17182f0db4b48b69b4130d537f303e483cb01a678ff17d7bec6d207d",
+      "bytes": 114564
+    },
+    {
+      "path": "app/src/main/assets/knowledge/photos/d434c883aea2529cf25c2aae97e4e0306b67f5a754b53c8dbfbc28fb76541aee.webp",
+      "sha256": "d434c883aea2529cf25c2aae97e4e0306b67f5a754b53c8dbfbc28fb76541aee",
+      "bytes": 63678
+    },
+    {
+      "path": "app/src/main/assets/knowledge/photos/ec5e0785e6f0773950a40737d115385476c913ca06ef8a148d3cee8748b1553d.webp",
+      "sha256": "ec5e0785e6f0773950a40737d115385476c913ca06ef8a148d3cee8748b1553d",
+      "bytes": 15778
+    },
+    {
+      "path": "app/src/main/assets/licenses/inter-ofl.txt",
+      "sha256": "d2507e441ef755bed9b40d7173e0319b4c305862b8d9f939fe7d35257085330b",
+      "bytes": 4376
+    },
+    {
+      "path": "app/src/main/assets/licenses/manrope-ofl.txt",
+      "sha256": "638bcd49dc65d44e9b7c427147ace7929dce7f1b51ea36c841c00c1fd500df21",
+      "bytes": 4386
+    },
+    {
+      "path": "app/src/main/cpp/CMakeLists.txt",
+      "sha256": "f6f2b1b28864125b3ce73efe44c79f374df6c234d0851b909254b66d9715eca8",
+      "bytes": 3274
+    },
+    {
+      "path": "app/src/main/cpp/inference_policy.h",
+      "sha256": "6b4c252881bc26bac7f64f84748ddec3020625efcc0b8bccd8658f2f790da552",
+      "bytes": 1499
+    },
+    {
+      "path": "app/src/main/cpp/llama_jni.cpp",
+      "sha256": "7cd85d8533603c8ae020df43dfe7cb781631cc0209eb4d5567cc6fde9a71f40c",
+      "bytes": 29613
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/DikoraApp.kt",
+      "sha256": "afdac83ae2a45d2752dd13070fa65f6c5117a5ee3c382b9ae68131343bde204c",
+      "bytes": 104316
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/MainActivity.kt",
+      "sha256": "0eb2e002fc6f2d673b0447962411da0326ab567393ab4f72cfc734e8bb2d77f0",
+      "bytes": 6363
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/GpsFixPolicy.kt",
+      "sha256": "f58b53ea7b43ecfb4235624ea0b8333b2ab78775641185c34c4e4bcf14aa01dc",
+      "bytes": 805
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/GpsLocationProvider.kt",
+      "sha256": "8610ad3b3ce5bb85ad95537a206d797a7361e2351677c18329052bb621c35049",
+      "bytes": 4549
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/LocalStore.kt",
+      "sha256": "6f0b73d44697a4566c6f115ede647c74fe3283f7e272f93d05d087b560205e18",
+      "bytes": 10153
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/PlaceCoordinates.kt",
+      "sha256": "abbcd42312b5d2c86b515b608be4b740392499f25a169bcaa7049df3f34bf183",
+      "bytes": 4050
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/PlacePhotoIO.kt",
+      "sha256": "c4467551b42988e55f83e36e0e1171edebc76c511f00db99d75dc1e9926ff64b",
+      "bytes": 1062
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/PlaceRepository.kt",
+      "sha256": "90030b4ec17aee23eca5ba1bd869b3a403566fb29b0558d628a0784a14df0454",
+      "bytes": 14819
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/PlaceStorage.kt",
+      "sha256": "b41bf5927290ff38d4b9d041cd2450ff92ef691dd39adf556eb579b031b4ad3a",
+      "bytes": 2048
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/PlaceVisitHistorySource.kt",
+      "sha256": "eafb38da2f1f9391d67de87cea91b97cb90c108f86b8f2b4cd9206e0ea578481",
+      "bytes": 1209
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/PlaceVisitStore.kt",
+      "sha256": "615f7c6feb92187e0b74bc5249a9e9d8c6f7096c1d14db604622f35fdefd6acf",
+      "bytes": 13887
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/ai/AiActionEngine.kt",
+      "sha256": "3cd9cc202498f285ceb7fc8e165a39a754caf6fb669ae1364497b7fff9052f53",
+      "bytes": 18873
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/ai/AiContext.kt",
+      "sha256": "9bfb73513f62a4ca04a4829f864ffd1c13bff367516bd6d524a90c944ca27d19",
+      "bytes": 24046
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/ai/AiDialogueEngine.kt",
+      "sha256": "92e4c1f5c300669624ce26ac389e9fb5ec50a5b8aee368b1fd3a33da1a9ee728",
+      "bytes": 18170
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/ai/AiDomainSpecialists.kt",
+      "sha256": "057a49da910fc354f89b2d2c56f097597982be28a2db3b4d40a9eeda287b1bf7",
+      "bytes": 44853
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/ai/AiKnowledgeEvidence.kt",
+      "sha256": "c0eb3b84da54bc0680e64f6f6daefcdf11fdf4321b852a15aac729019f97618e",
+      "bytes": 1911
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/ai/AiLocalEngine.kt",
+      "sha256": "28e03248d662bf4a70e742c2b9833db6c9745bb2a18a70c604c79d3705e2748f",
+      "bytes": 70231
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/ai/AiModelFileIntegrity.kt",
+      "sha256": "5f3a8bfdfa35f0d8ad2c995037c286cf09140b76936a13c3ea33b9519557db58",
+      "bytes": 1613
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/ai/AiModels.kt",
+      "sha256": "e4f0e2ab4455bbe8b5d16dc1a72b5412dad7b16e2de257397c470b07696d4f1a",
+      "bytes": 8100
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/ai/AiNetworkPolicy.kt",
+      "sha256": "8b47863674909b55bfe2f627722c09f74fef78bfc53e907ca0f9cf57ed598977",
+      "bytes": 1024
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/ai/AiProviderArchitecture.kt",
+      "sha256": "e2b6314d9250ed514931ec553bca4dafc266929e3096c446c98d5464cabc195a",
+      "bytes": 72181
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/ai/AiRepository.kt",
+      "sha256": "61693dc4245b1257aba4b18bbadc9e1f9b514b2f7691a7636c7968a59a97c283",
+      "bytes": 29827
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/ai/AiSearchEngine.kt",
+      "sha256": "ec5161113dd52d5fba46e9b2b246875f6fb72d925ce53a4cadf2c0328c127eeb",
+      "bytes": 13552
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/ai/AiStemmer.kt",
+      "sha256": "a057f5d611ec46a151b33103b1baa691a71f68292e437ce4bb7826b3bf030d5d",
+      "bytes": 6580
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/ai/AiStorage.kt",
+      "sha256": "48c0ec706cc491121fb0561618aa068c45a45889e67dcb70e3c3ce401e0b2092",
+      "bytes": 26468
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/ai/AiTextPrivacy.kt",
+      "sha256": "f1c7a99b39451d9a55b4afe11f541515ff31bb36ff5f3fbebba7a49952c639d8",
+      "bytes": 220
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/ai/AiVisionArchitecture.kt",
+      "sha256": "bf0bf5f894b736468b29f3ce1622b4ba6e1212ac0ebf50dc0f054338c14f61a3",
+      "bytes": 10160
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/ai/CrossDomainAnalyticsEngine.kt",
+      "sha256": "6b3044289617a7c009b507adb52de2eb2d37696660134f09534cb0a62bdf16d5",
+      "bytes": 18510
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/ai/InternetSearchEngine.kt",
+      "sha256": "dfd80a524834d58a9d9c843b5c2d9961cda8573065d253e3338ef7c2d3974f04",
+      "bytes": 12253
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/ai/Utf8TokenDecoder.kt",
+      "sha256": "13ed0d9e4df7f8b0cd81b272f662b265263dc8b00f1962c16e9aff9642a2c7d1",
+      "bytes": 1386
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/backup/BackupArchive.kt",
+      "sha256": "a0f04b8cfeffc0a2f9a8748952f16608a556006b7338b5437c639eedc74986a4",
+      "bytes": 222155
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/backup/BackupInputPolicy.kt",
+      "sha256": "9ef79c64e00d8fc39d370a31f87043b9d8325a915d270a1fab0695e58af2265d",
+      "bytes": 3720
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/backup/BackupMergePolicy.kt",
+      "sha256": "b96cd769e7ee98d20fcb0039b53155f1311c23eed091dee375d693516f465d9c",
+      "bytes": 16164
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/backup/PortableDataContract.kt",
+      "sha256": "e8b9cd932fe7578b524e8f3fd5b9109d9eeb00f487ce6c35f53c06ee721e7857",
+      "bytes": 59577
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/backup/RestoreCheckpointVerifier.kt",
+      "sha256": "ef050ad64ab7a1eb01e9a9410b9992d11c6012cb3563f775ca56fc62676921fe",
+      "bytes": 5504
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/backup/RestoreJournalPhase.kt",
+      "sha256": "a0cca42ad0c5f540a7fcab6c15e034e9071f833421e9e55b11adbcc7a4b955d8",
+      "bytes": 948
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/backup/RestoreOperationJournal.kt",
+      "sha256": "c9d5a5f1dfc59e0eb7c223834a2ed3777cdc4ae66d283ec4f8354a1965e60a7e",
+      "bytes": 4121
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/backup/RestorePreparationCoordinator.kt",
+      "sha256": "a6f4f803d62843238a84aeea4960ef3ab8231fd107851d93fc29bf6706c37ebd",
+      "bytes": 2656
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/backup/RestoreReferenceEvidenceReader.kt",
+      "sha256": "4757307fdffc504ffff7a04821f7c7ec44bf8f4e067f116a08a0226c0fc18acc",
+      "bytes": 2017
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/backup/RestoreSnapshotReferenceStore.kt",
+      "sha256": "7c4d633c5faa9c98b2e304f6ff0e771292082819b3def7a39d72f5a5a8c119c2",
+      "bytes": 4966
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/backup/RestoreSnapshotStore.kt",
+      "sha256": "51cb1a8e7d3c641b2d08f10261bebad0ed462e7019928c9bbcef79ed7d3e9d9a",
+      "bytes": 8474
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/backup/RestoreStartupPolicy.kt",
+      "sha256": "eec28b8db0e0f42a5ce12c896cd74163e7bbdbca0ea4ff9dfac4e046b49c47dd",
+      "bytes": 2619
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/backup/RestoreStorageRoots.kt",
+      "sha256": "a63d89a9bd9aa76af6257d063369585731d431905a9a2f3a0af93b35c59d8a04",
+      "bytes": 1033
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/backup/RestoreTransactionCoordinator.kt",
+      "sha256": "b0a7da7c8cf96f7ef678fd2b751d6a240c13abf44521070ab9a5db983e13bfdd",
+      "bytes": 6614
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/backup/RestoreTransactionProtocol.kt",
+      "sha256": "8397e0512724cec6fd07a9ca632c554d71220dee6cb07abcadb148a5ae8e7a35",
+      "bytes": 5452
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/backup/RestoreWriteBarrier.kt",
+      "sha256": "2cd3d8a2258e8b95b6bc2207a71c037017c31e8dc74a612c21513a20de366531",
+      "bytes": 3179
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/community/CommunityDraftBrowse.kt",
+      "sha256": "abbb359ef6388412e643bd52dd62b4697e5499541bccad05f9c9d6c43a7cc067",
+      "bytes": 1210
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/community/CommunityModels.kt",
+      "sha256": "ae620aec864ce84a81669a54f17d72a84a835401078509d3b0e4314fa1c8dd92",
+      "bytes": 5664
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/community/CommunityPhotoStore.kt",
+      "sha256": "433c0284930335ab0eb333940fc9287f4db444d4b18a9823fa20facbf6748389",
+      "bytes": 4396
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/community/CommunityRepository.kt",
+      "sha256": "4c136a612ccdc3fbc3777a94b525253f942d2786c85a45954691e0bfaaa2cc0b",
+      "bytes": 9099
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/community/CommunityStorage.kt",
+      "sha256": "a4b062e2ee85f7d88e60b95fd783f3e02e946e108ca6ffbe79155bc97cca94ac",
+      "bytes": 16502
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/community/CommunityTextShare.kt",
+      "sha256": "cc8de52fde5c69b7e8cb785670e5692053854f88b0f5de1a176da5207dbec6b1",
+      "bytes": 1167
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/core/ControlCenterNavigation.kt",
+      "sha256": "b45b08ce066d6e86b1607c0c414f76c9339c5e3b0bdb2741c850d03f7841c1c6",
+      "bytes": 1234
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/core/ExpeditionReview.kt",
+      "sha256": "12a541b0d44028a7602a197fdf1ec346828d35605aba3e9c994c100b6e8d449c",
+      "bytes": 3123
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/core/FieldCalculations.kt",
+      "sha256": "748c650022d1772c2ea90882e35796c93768c31e356b03767ff513245dd593d0",
+      "bytes": 5614
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/core/GearPlanIntegrity.kt",
+      "sha256": "18e981776bb43e9f7aae6e04e3f2e91382d8ec4d0d86080644ba6564931347d6",
+      "bytes": 768
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/core/HomePriorities.kt",
+      "sha256": "b0ef3a05cc9fc4c774763dea6b0f1cc4dd5294c2207fc68ad0c58fe8e9bef637",
+      "bytes": 4397
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/core/IntegritySummary.kt",
+      "sha256": "f747bf5e8df14e2eaf774e701b7445f6c752d91a13f626a2b2224a534f6c17a6",
+      "bytes": 891
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/core/LocalStorageUsage.kt",
+      "sha256": "59535d03faffb95a4c1b0fc552b37d4540706125905de75e1ed4eabaf41eb43c",
+      "bytes": 5260
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/core/PerformanceMonitor.kt",
+      "sha256": "7b94e6c43527808dd540de5c4aff5ea7d11761581b46d4059fa91de675bec47d",
+      "bytes": 2966
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/core/PlannerJournalIntegrity.kt",
+      "sha256": "a1ebdf2c35a07a3ed16ef853020c1f8921b7bb891a19d09f67e39c75b28aa1b2",
+      "bytes": 1792
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/core/SensitiveTextPolicy.kt",
+      "sha256": "dafb36d7038074a969ee47aeda8a586abe862f17542e80596f312fd1c4ae086a",
+      "bytes": 2643
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/core/SmartTasks.kt",
+      "sha256": "7b3ddd012e99ef9d76e14f543a1e322f6f50b06c533a1336f6dea70b55826d45",
+      "bytes": 1583
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/core/StoredNumbers.kt",
+      "sha256": "fb81261965e6a89682fc0d181acc1f65696e7d2a0dc2b0394860049b193af472",
+      "bytes": 830
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/core/TripLinkDiagnostics.kt",
+      "sha256": "7f864034c02e6224c35e8478144bd6c515b57e477d6c0a012b07bbc7267ef561",
+      "bytes": 1688
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/core/TripLinkIntegrity.kt",
+      "sha256": "266f8e6e5e50401fceee0151d4f4bba1432ce0d92233911001f4d0aed1dac08c",
+      "bytes": 2638
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/core/WorkspaceContext.kt",
+      "sha256": "f6199d5ab1c12909c99f6c9c20b488711d7b951f13a98fa3005a0cfa7df5f4e7",
+      "bytes": 1499
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/core/WorkspaceHealth.kt",
+      "sha256": "c932175df23b1f3addb9da92a9fc438e936c6b3ed207b5672241da13b6966a1a",
+      "bytes": 1224
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/core/WorkspaceShortcuts.kt",
+      "sha256": "4c81a868ba3b54f140572956a92bbe4a2870573181b0f3cb677f0989f99bdcd0",
+      "bytes": 4614
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/export/BoundedExportImageInput.kt",
+      "sha256": "17c4b80c0ee0c8b13b9a0608c7f258aa689ef125a0ecfb338f4f455ff51401e0",
+      "bytes": 2020
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/export/DikoraExport.kt",
+      "sha256": "bd32eedaf68169b0486accf7f03753165065ad294229ddf614ec652a52a39cd7",
+      "bytes": 11979
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/export/ExportImageFormat.kt",
+      "sha256": "451a70e9fe2e157562ed450b2e5f167d4de3177b18a44cd4c95107c4111f28d2",
+      "bytes": 27996
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/export/LocalExportRecords.kt",
+      "sha256": "fdbfff6d55a1143ef5370f921fbdc4cd2ec554024b8f4fcf5b4ebbf6285943f6",
+      "bytes": 15326
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/export/LocalExportRequest.kt",
+      "sha256": "6c0b37ebc0b11da0aa1b32fe07ac15ffa62bfc2157a191566d5afb2904302d4c",
+      "bytes": 1973
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/gear/GearCare.kt",
+      "sha256": "6657cbbf9b054df761f60bcb3fc16becc6b5305f7da375b4b32d6888a5cd0756",
+      "bytes": 3076
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/gear/GearCareJson.kt",
+      "sha256": "fda1f7118eed56a0ba75bae7edc89271c47e423f109fff3ddd4d8a6cc340226b",
+      "bytes": 317
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/gear/GearFavoriteStore.kt",
+      "sha256": "d79d36ba785fd5c837e588885e11e18bbe65e73084b43a5137c99eba347a5bcc",
+      "bytes": 2432
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/gear/GearInventoryAnalytics.kt",
+      "sha256": "af5392ec829c292e5670f32eedbdf3d2b84ca54ce4a5957b5d02eec3fac2bdcc",
+      "bytes": 2718
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/gear/GearMaintenanceStore.kt",
+      "sha256": "c6fc8a09686c757167e7952f1323ad5bcd7a471e4d63de14c02db77f302e72e1",
+      "bytes": 5945
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/gear/GearModels.kt",
+      "sha256": "2506a2a217ab615acf950a8bbd9c9b737d6894d0e657f355fe2bf0bedfff20f3",
+      "bytes": 7418
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/gear/GearPackCalculator.kt",
+      "sha256": "9f929498f763ec9a1af3c610f0f81a30ade9f6c7c506f580315e36055337a179",
+      "bytes": 2005
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/gear/GearPhotoInput.kt",
+      "sha256": "68d375f7661f745f8c3f2673b8f5e3939d2731d17e1d00e5d0023cc1bba6e023",
+      "bytes": 940
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/gear/GearPhotoStorage.kt",
+      "sha256": "caf9a786855bdea457b7e2705698127df70929fefe724ab7f3f33a713895bb7b",
+      "bytes": 5106
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/gear/GearRepository.kt",
+      "sha256": "90b0c315592f243203901ae3c40b70eda0bf5fc79e56b2d009d09e165ac375d3",
+      "bytes": 13696
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/gear/GearReview.kt",
+      "sha256": "5115ceadbb1d14b71faeb3d2d8eb425c22eaaead425f76bab88d2ebdb4dac514",
+      "bytes": 3531
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/gear/GearStorage.kt",
+      "sha256": "2483cb6bccd4f66c1f94c0c8173f68fe6aec6d4df2caab835f7d3f53d4641571",
+      "bytes": 12281
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/gear/GearTripPacking.kt",
+      "sha256": "2e05ebd37c217ace3940345a58e0fd80231dffa532f79ca7d6f8849477a1ce3d",
+      "bytes": 2510
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/journal/FishingAnalytics.kt",
+      "sha256": "80a63ae1b9bc9c9d811bcdd20fdac5d3d7cdf920dbe7f3622b6be19286285a6d",
+      "bytes": 2048
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/journal/FishingResultSelection.kt",
+      "sha256": "111b8454691afd35acb0c4c64e6c33739b802addb812cd468472874973611027",
+      "bytes": 1301
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/journal/JournalDashboard.kt",
+      "sha256": "70633268b07bae66ca3acede9664bb0f2ef99e1938f60e1e78e88b93895b5521",
+      "bytes": 4014
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/journal/JournalDatabase.kt",
+      "sha256": "154001900d0a0eb40e90e9f38d3467c957f18215606980f3477c030a597fdc20",
+      "bytes": 11456
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/journal/JournalFavoriteStore.kt",
+      "sha256": "b7e8bb4e066cb12b07ef3bfc77faa7c93ade11b5197051bbb8800a2c2fcfbb8d",
+      "bytes": 2461
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/journal/JournalGearRepository.kt",
+      "sha256": "d0fbdd069fa7f6a5fd241a5b65f50bd5e2baa6d8f71dfd7692400c5de4cee043",
+      "bytes": 15183
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/journal/JournalHistoryFilter.kt",
+      "sha256": "ed8a9efcf53bda6bd97d2ac20080dfd6e33299d46e9572837c60cd6896043a33",
+      "bytes": 4033
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/journal/JournalIntegrity.kt",
+      "sha256": "52dd57fdf8ddf6f909e646b8c6c8260b598e62f4396abd4c668a50f08ee19c24",
+      "bytes": 1934
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/journal/JournalPhotoIO.kt",
+      "sha256": "dc12f46b0b79d300736daf1c35d5099c1671fc11faff68fc9f6d94ab73ae37cf",
+      "bytes": 2082
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/journal/JournalRepository.kt",
+      "sha256": "e6badaad6428ffd5c7cf155a3ca4ac8dcf778d366b979ffc0507cc7956405531",
+      "bytes": 26972
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/journal/JournalStatistics.kt",
+      "sha256": "4c01e6117a7a0f27bc2c9a3e2a15bdf44c79ac86899bc7a5e34d3b6a0b656865",
+      "bytes": 2240
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/journal/LegacyJournalDecoder.kt",
+      "sha256": "07cffcfd1ab48cdad06b67f84a37007beb11febdc52dc39938b14d7f6318e6ad",
+      "bytes": 12580
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/journal/PersonalAchievements.kt",
+      "sha256": "8d26d8ce600e58cf88943b0d90e8721b455155146b06a081ed5db74a564c1b64",
+      "bytes": 1182
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/journal/PersonalActivitySummary.kt",
+      "sha256": "33f8b14ea145a80728eeabd566583e8299800f227b9b183e4258707a2f4907eb",
+      "bytes": 1510
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/journal/YearReview.kt",
+      "sha256": "475204ae09e7929bac5d856f06f20ea765deeb15ad75d58045ee5c090317079d",
+      "bytes": 1117
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/journal/YearReviewReport.kt",
+      "sha256": "9c16bb00ef7f17fa17b16313792f50d0b757f6e9bb57f89d5e44b0fa3f0bd54b",
+      "bytes": 2516
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeArticleOrder.kt",
+      "sha256": "e04b36adcab9e29be3ed6023d8d63d4f263b5bdd3e1a680a20cf376428e75504",
+      "bytes": 958
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeBrowseScope.kt",
+      "sha256": "c78c1bc27cc466375044f8d316771b329224f1b9299e8beed29b357979e3c2a9",
+      "bytes": 1157
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeCollectionBrowse.kt",
+      "sha256": "573d4b9114a8c029585fc950d4db5f75bd5da1724b18da073100ce4d20796d68",
+      "bytes": 2751
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeCollectionModels.kt",
+      "sha256": "bc960629b7d1515c3e4f88f3d0df28f338ae465f4536f0d8d8f11f21c9d2673f",
+      "bytes": 4564
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeCollectionRepository.kt",
+      "sha256": "8eb94c7e6cfd1d730f10fa8fcbca3293f6374a341ab252353647a20173185650",
+      "bytes": 13964
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeCollectionStorage.kt",
+      "sha256": "a1328565c0f2fbcee0641c6898316d10245ecabb6030abda9057058333b6ea02",
+      "bytes": 12315
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeDiscovery.kt",
+      "sha256": "2053400350542a77d0aa326839a75cb373ee159998a463d5d51f08da3961eece",
+      "bytes": 4120
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeIdentifier.kt",
+      "sha256": "f1cff53bc496572d27fe9209063b02775e4f242eb9d930dd63773b22a83c7829",
+      "bytes": 2422
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeIntegrity.kt",
+      "sha256": "8baf7ba1bf26f5fbf109dff3c525425b324e3385a86979662fb1aa78150551f2",
+      "bytes": 1673
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeModels.kt",
+      "sha256": "d630908f2f83a71839001cad24b6aa7b6663c3a34d79264589a1b258ee6374e5",
+      "bytes": 10925
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/knowledge/KnowledgePhotoMetadata.kt",
+      "sha256": "ea9c57bfaca583da9bd56d271ade67c04f74668eb80dd982bce05db4874949d4",
+      "bytes": 3959
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeReaderPreferences.kt",
+      "sha256": "0a12a100f202236be2af75387f7275b27f0d96ae662227effa19d1687dbcfa5c",
+      "bytes": 1212
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeReadingQueue.kt",
+      "sha256": "f6adbbafce6f61c645be8bb67e199c977a776b97c4515c4730943814735237b7",
+      "bytes": 1900
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeRepository.kt",
+      "sha256": "ebb29a690f7f60d20b8c200c217c3a79b828b2907e041081bdb8f746e861347f",
+      "bytes": 11365
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeSearchHistoryStore.kt",
+      "sha256": "8ce2a8afc1ed299adfd50b5be26ef61ae0be7185712a05ba4631e608ba586e61",
+      "bytes": 5013
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeSearchRanking.kt",
+      "sha256": "84efe3980797691a8e2ef43f9c63a6c53382adfb45e4936080c5790b3913dcf0",
+      "bytes": 3576
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeStorage.kt",
+      "sha256": "1a849313a37b9425e337447a14f33c87382fed13a186f7b8657278363b17ca67",
+      "bytes": 18475
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/knowledge/v2/KnowledgeV2CaseFoldData.kt",
+      "sha256": "3ad17fcf26525ac09e432e2c8020648ef7c0790ce2602a8d9dc457d6e6cd2bc9",
+      "bytes": 43560
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/knowledge/v2/KnowledgeV2Models.kt",
+      "sha256": "fcdde06fc422ccf0a4d636c1aa02d39f898fb0fcac3dbc4148ed7b9a252231d7",
+      "bytes": 13792
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/knowledge/v2/KnowledgeV2Parser.kt",
+      "sha256": "b638246cb70ff7a9e76609e4c9db37303a39e298957b86d57ef7d2ca84588083",
+      "bytes": 60592
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/knowledge/v2/KnowledgeV2Validator.kt",
+      "sha256": "eb192b471e683dd4ca0afa34eaed44e5f26171a04c340b01bb2cd1b3c429be2e",
+      "bytes": 115091
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/map/MapViewport.kt",
+      "sha256": "d137b4978cc22e41d3c76467116a92fad8fa261b611d65d24487ed584df150e1",
+      "bytes": 272
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/map/MapViewportIdentity.kt",
+      "sha256": "bc63bc0c14cc5680965cfa62ddf8db68cf8ad3dbf7ac4310381dd7f059750df4",
+      "bytes": 464
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/map/MapViewportStore.kt",
+      "sha256": "781aa3e2ae8b481371da07f6b1a66e2b388c1464d6b5e6345d0eb8ec4d65dd5c",
+      "bytes": 2151
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/map/MapsforgePrefix.kt",
+      "sha256": "dcc663bd52f8fb8e63fe7933f923511e6179626077b23809984b6ec74d8eca87",
+      "bytes": 965
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/map/NearbySavedPlaces.kt",
+      "sha256": "f98c9d524d536e3f6d5bca755312a89b5ec2d4699b21229c44d44368e2942d14",
+      "bytes": 2275
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/map/OfflineGeodesy.kt",
+      "sha256": "211c6f13cbc50a3041c4200638d79ca2840870d4a71e2c671465225c38b2ec2c",
+      "bytes": 3296
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/map/OfflineMapCatalog.kt",
+      "sha256": "06c60437f89f519ae967decd1f9872ba12f9f07d4428fef448913ee89d8d7dbf",
+      "bytes": 29166
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/map/OfflineMapCoverage.kt",
+      "sha256": "cd06fa0d2d675623aebdffdf5bb62079e4e57fc90f0c3af8ee433980f274585c",
+      "bytes": 1775
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/map/PersonalRouteStatistics.kt",
+      "sha256": "a1078ce0d7ab2f9bf709ae5fd6cc5391802a81806d43487feaeb0150e0646609",
+      "bytes": 1268
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/map/RouteDocumentIO.kt",
+      "sha256": "06c3ef2fd0733d774ead2631af1899d9cbe23eaa2bf259db91c224c7082759f9",
+      "bytes": 874
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/map/RouteGeometry.kt",
+      "sha256": "1a08898118d99fcadbfe116c90b6c87e882dcc1ffc4ef53d2f34b061376324bc",
+      "bytes": 1534
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/map/RouteGpx.kt",
+      "sha256": "6fca6d053202f173b19edc23f40e81e615db734b04430cd9eaae6a883f9283c0",
+      "bytes": 2453
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/map/RouteGpxImport.kt",
+      "sha256": "791ba6f387906ac67ba7512c64c0d37cde9f064881015ab968ff8c333b06f5e5",
+      "bytes": 6401
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/map/RouteLegDetails.kt",
+      "sha256": "7307b0bef44cfa44f6a3372be63b2d8b95ca7b3a02fe57e09f9e28458139939f",
+      "bytes": 1247
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/map/RouteNavigationGeometry.kt",
+      "sha256": "496373a8b12b76909f05d4305c3e6390567e3465a205a92ccd65c3cd95f4c6cb",
+      "bytes": 3973
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/map/RouteSketch.kt",
+      "sha256": "2921ba2be6ddd8354cef156280f34dcd2f5a1c274ddd362cd8c3ad8d0f7173a3",
+      "bytes": 2701
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/map/RouteStore.kt",
+      "sha256": "e1df4a7faefbfd5b87c4581dbce2dc240bde8a1a70c448b85a14f6f966ad842d",
+      "bytes": 14311
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/planner/ExpeditionResources.kt",
+      "sha256": "618228cbe048ede353ae6258b0070c654230e2c6c964ef66ae6065522d27294c",
+      "bytes": 2772
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/planner/ExpeditionTemplates.kt",
+      "sha256": "fbdd4dc952700ea19f847134b33a03cb1b9a7aefd3b2e67a1b95977063cc94c0",
+      "bytes": 1807
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/planner/PlannerFavoriteStore.kt",
+      "sha256": "b2751e1b36b10fe2900f7177d975790db70923a3da8703180b4807ebc9ca9a91",
+      "bytes": 2496
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/planner/PlannerGearPreparationStore.kt",
+      "sha256": "bc69db62f80ce0440f9022191f53662eb8782e1b0f4fd28f29dffdf3c4c77f57",
+      "bytes": 6759
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/planner/PlannerModels.kt",
+      "sha256": "f2e10a69d714d9d46a15d80eae939562a502ba2b1dfa9c468cc40c2e26560087",
+      "bytes": 4826
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/planner/PlannerReadiness.kt",
+      "sha256": "39e08e38ea5a471675dadb6c88ead44c1b63f8e1de2be24e36f4090d26bd89a5",
+      "bytes": 3146
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/planner/PlannerRepository.kt",
+      "sha256": "e9714dd7dbf5caa9b18a6228b85dd2d7f976f30cdc7079a0612f9a2868c6a474",
+      "bytes": 9954
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/planner/PlannerStorage.kt",
+      "sha256": "4e1e739dc796792d09d3d6e29b195c989c323988ad329b0784960be6b09ebbba",
+      "bytes": 10180
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/planner/PlannerTripLinks.kt",
+      "sha256": "7ead64a2b2086140b1860ce53e896cd1fc913430fc81a2b5c481747c8deb6889",
+      "bytes": 6519
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/planner/TripHistory.kt",
+      "sha256": "27b0c5065051faafe2907318cdd9b3d64b04abc793e80dadc5d43c09e02d3d6e",
+      "bytes": 3178
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/planner/TripResourceJson.kt",
+      "sha256": "84daf5f982af24e20bd169e60bae74493822efdb2da81983ae05cf3114aef99a",
+      "bytes": 2040
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/planner/TripResourceProfile.kt",
+      "sha256": "04ccaf0e84ea5f0dade2d4cc0f6689a9c20d446676387961279fe9c617c3bc65",
+      "bytes": 2489
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/safety/SafetyDeadlineStatus.kt",
+      "sha256": "b64c136ef8a08998c47950213da152e86e1194a030bffeddf50a45c8615e6a9e",
+      "bytes": 3572
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/safety/SafetyIntegrity.kt",
+      "sha256": "b8cb1124f8bb1a60a95152392529e4a5906c9161833abe8f8cc8ff66ec690dd5",
+      "bytes": 769
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/safety/SafetyModels.kt",
+      "sha256": "132624c209b3dfd15926f4912da4d19308280cb7d9bdbfd1376a4bf54788a820",
+      "bytes": 4390
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/safety/SafetyPlanOverview.kt",
+      "sha256": "c76de8f1d50ce4060f0065dfb776140dd9eadb9ed361c1fd2b8f039c5c9766ac",
+      "bytes": 1892
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/safety/SafetyReminderScheduler.kt",
+      "sha256": "3667a31f0c664a764d84b2cd7b6f5fe204b0d55e68c0e5f32746c2c5b548dd50",
+      "bytes": 11203
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/safety/SafetyRepository.kt",
+      "sha256": "7086d3765fcf6d25a2625cbe3b5174efce98fc52d20f60a1ff46b501e3088a8a",
+      "bytes": 7354
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/safety/SafetyStorage.kt",
+      "sha256": "2caf3e6732acd2b88450c07d586f0bb6712c6e5371e451a330b00166b74ae240",
+      "bytes": 10007
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/search/ExpiringSearchCache.kt",
+      "sha256": "0d0537f7a40ebfda5bd6f8836837df16d3d08ec78b8dc8581c01123f9a531d60",
+      "bytes": 630
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/search/GlobalSearchCoordinator.kt",
+      "sha256": "38047e8481ca23b3ca0f93c479d39a959a36c0fe95a35910036b9d23abeb5e8f",
+      "bytes": 33077
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/search/GlobalSearchFilterPolicy.kt",
+      "sha256": "78571e2ca9bff3b836ebcfe672c5e2cc1159e15141348682c3cfa8b8971ed14e",
+      "bytes": 981
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/search/GlobalSearchModels.kt",
+      "sha256": "80ce79b38827e9b4a0d4986797a1f3b07952d87f6a34a17ff7b79162fceac24e",
+      "bytes": 1485
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/search/GlobalSearchRanking.kt",
+      "sha256": "778f639dc5b3d27d642aa0aa98936820fe74d2959430784588f980dc4fd2cf09",
+      "bytes": 4015
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/search/SearchIdentityPolicy.kt",
+      "sha256": "4fcbe944e5d8bcaca473677094dd91aaa7199085d498e9ea685ffde382d096d9",
+      "bytes": 645
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/weather/HomeWeatherPreview.kt",
+      "sha256": "15a4d48dfb10dafe86f9f3ab6c819285184db3c014b8a4ff248c2448355dcf62",
+      "bytes": 1715
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/weather/WeatherCachePolicy.kt",
+      "sha256": "0c9156335ca241b777506c0b67193ad7f42ce8f4a8d79c6ca157572a1e9c6274",
+      "bytes": 1525
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/weather/WeatherModels.kt",
+      "sha256": "c7cc94e5bb0039b55b779bc09159c2a92fd2eff35d16400d6570dbd038c0d26e",
+      "bytes": 4748
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/weather/WeatherObservationAnalytics.kt",
+      "sha256": "ac48eafd28c824faf494f0c946a61daba1ce34e2ab9d90872b628460f6a922ca",
+      "bytes": 7306
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/weather/WeatherPhotoStore.kt",
+      "sha256": "5058049e98e2ad96ee3861b3f453417917a53d910c249f614501f5c77cc51238",
+      "bytes": 5575
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/weather/WeatherRepository.kt",
+      "sha256": "93e8c53f3760ba8a42789c8d25ad201122ad1cce50b6048a9b61e1ab57e3a331",
+      "bytes": 13737
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/data/weather/WeatherStorage.kt",
+      "sha256": "9f905516858c079ae460fc991efac681aa9e94e29228518c7bf6517fbec4f094",
+      "bytes": 22621
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/PlannerJournalLaunchSaver.kt",
+      "sha256": "4ff403a45368a8d0e682794d2cfdb0cd8c9fa6c0f7ed75d9bd037d113e41a20d",
+      "bytes": 1293
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/TabHistoryPolicy.kt",
+      "sha256": "3c2e08f1d5162497ec80cdf00b354090506e996bdd8a743ab522e13d8a060587",
+      "bytes": 1550
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/components/LocalExportButton.kt",
+      "sha256": "66d7425a5c0073cc1598657dde00461aafab07f73a7ac08561c1710bbc650a99",
+      "bytes": 1309
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/components/LocalExportCoordinator.kt",
+      "sha256": "48c0b362ab2f88e40099aa03c14562013f4bd89feef1de1a6843ff1a48802e92",
+      "bytes": 21002
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/map/MapBasemapProvider.kt",
+      "sha256": "bb2bf629a1d00e951d41b91fc5faf50f918e98578c741524bc6a48f0c8fb9ca0",
+      "bytes": 7098
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/map/MapsforgeMapProvider.kt",
+      "sha256": "efd96258a1837af44cf8f0df67b0462f81e541961c11da894b48d116ea8dd789",
+      "bytes": 22528
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/map/OnlineMapProjection.kt",
+      "sha256": "1bde2337ed77a993e262541ae8b6db986e206db26dcf895848bc0e657d3928d1",
+      "bytes": 1339
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/map/OnlineRasterBasemapProvider.kt",
+      "sha256": "3f0ecb26d6c6aaa802dc3c4c7e7d80317bd85e23bca2b489b06d51eeadff9b76",
+      "bytes": 1973
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/map/OnlineRasterSurface.kt",
+      "sha256": "5fe5b5d91a6d40b195eb956085ceae1b5c1e130533fb1add50b60a50ecc38ebb",
+      "bytes": 9092
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/map/OnlineTileClient.kt",
+      "sha256": "1144abb407e7dceeefbc14c02f43c20101dc72b61ddacd3e344ea76aae2ed6b9",
+      "bytes": 4141
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/map/OnlineTileCoordinates.kt",
+      "sha256": "bb72bf9205b1372d125bde391b9ff332352e013e68e34492f67be577e2f47e62",
+      "bytes": 917
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/map/OnlineTileLayout.kt",
+      "sha256": "797140fdce8f1c270ccfebde04c028564c542dabcaf1f712186a56e9710d21c5",
+      "bytes": 2412
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/map/OnlineTileLoadPolicy.kt",
+      "sha256": "ecb890dbaed7fa58c678db7ee84c1bcc7b8f3cf05028c08281274e6ed33f1d56",
+      "bytes": 1934
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/map/PlaceOverlayProvider.kt",
+      "sha256": "83711a911910e6df29dab1999fcb2b0f9e7ee8a07d0f693112713734b627624b",
+      "bytes": 6473
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/screens/AiAssistantScreen.kt",
+      "sha256": "73638548e6c3f26c2059c4b2d1d6dfd4a1a15b945003bcd4ffee489f7d183ccc",
+      "bytes": 76381
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/screens/BackupCenterSection.kt",
+      "sha256": "9b4952fb08df188a20f08e2ad8f9de0d6d4e47fcc0da8acb2de8183832f30ad6",
+      "bytes": 32062
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/screens/CommunityScreen.kt",
+      "sha256": "0bc5f1eb8b6d97544a87416aae8f1dcc1574968ad31a16a97ba1f4c9012888e0",
+      "bytes": 98443
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/screens/CommunityTextShareDialog.kt",
+      "sha256": "90ed82715b4c7ae62994354e5e723e033d9c0f4358226627d9c3e56814814f10",
+      "bytes": 3797
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/screens/FieldCalculatorsPanel.kt",
+      "sha256": "37c81c4f22b0b5f418564bb07e5bb38fdfd939eab5d46894ccfff5594cc18b90",
+      "bytes": 15650
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/screens/FieldModeScreen.kt",
+      "sha256": "5c01ef294e31d308f9f7801ba99e38a5893054021f291efdff29f26b4bf182f6",
+      "bytes": 79593
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/screens/GearKitComparisonDialog.kt",
+      "sha256": "3d0909d237ea847cd105fe789d4bd555dc10e2e515a749a12e7fa845d3d43116",
+      "bytes": 5542
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/screens/GearPackCalculatorDialog.kt",
+      "sha256": "f089d7a2db25163f04cb51b8b07065f8fe79d95cc5640f23759d2e0f210ad21c",
+      "bytes": 9904
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/screens/GearScreen.kt",
+      "sha256": "586e7606c4944b1bf0ecfcd3c79196e867347b4567e999b8a1f71f59e052fca9",
+      "bytes": 82567
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/screens/GlobalSearchFilters.kt",
+      "sha256": "1cc7f71ef44cb796a768e0c3739a14c26d7d27607a43cd5c09d8afd63c943cca",
+      "bytes": 1480
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/screens/GlobalSearchScreen.kt",
+      "sha256": "a22788de881e0f4b6fa0e7503d3b884a65f52227a9903c2d172231eb901862fe",
+      "bytes": 23446
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/screens/JournalScreen.kt",
+      "sha256": "f6d25d710e19c9af2862c0445cdaca21ac12ec1327116e63d9248803539ebee5",
+      "bytes": 133480
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/screens/KnowledgeCollectionPresentation.kt",
+      "sha256": "663e11b8d639df965b66f58c7a51b5ca7acc30e5541d170f0e41c50ddfa559cf",
+      "bytes": 3100
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/screens/KnowledgeIdentifierDialog.kt",
+      "sha256": "8611b449e159489f300e3ed3ef6ea73640f580670fd686cc45423a436a1d0372",
+      "bytes": 9601
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/screens/KnowledgePhotoViewport.kt",
+      "sha256": "a4f74b78f2ed4080f0b4ab7c82dac3d477df7421325a62f2641c965e5b9499c4",
+      "bytes": 776
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/screens/KnowledgeReadingQueueDialog.kt",
+      "sha256": "2d75f2714c8fa7f195ed520347822dcdc0b42ab3da8d1f4e8c7aa88f6d39bdda",
+      "bytes": 3145
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/screens/KnowledgeScreen.kt",
+      "sha256": "254d5c255cc6e8b306c13757a838ddd5bade15eb18cd6ee83265fdb27cfa4591",
+      "bytes": 154668
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/screens/NearbySavedPlacesDialog.kt",
+      "sha256": "37e053707e7e0cf65b7d91c0c3369a5e7e10d119bd9cf8de897e745398f5f034",
+      "bytes": 4798
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/screens/OfflineCenterScreen.kt",
+      "sha256": "cc27ae1e9d34dfe5338eb1a145d49ac247ba37e67f06134335f4e2db6b958c64",
+      "bytes": 51578
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/screens/OfflineStorageUsagePanel.kt",
+      "sha256": "fa0db3cefb62239cf7b12a3e0bb13efb13fff8a868f4ea1a61533c5397ac6a3e",
+      "bytes": 4727
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/screens/PersonalControlCenterScreen.kt",
+      "sha256": "9555441ba4bf2c9ac0e6bba833dfbd526334365e3a687ab4f2d52ca4ff0bd39f",
+      "bytes": 52400
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/screens/PlaceLibraryOptions.kt",
+      "sha256": "e26a6ddc9d137d33118c44c324f6b766673a43bc7c08a3589a5e90db6e9f0529",
+      "bytes": 225
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/screens/PlacesScreen.kt",
+      "sha256": "f5d4f792e892939efdec68db8802e03cf99f6ee17bfd1b67d4724e41331aaebb",
+      "bytes": 110260
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/screens/PlanRoutePanel.kt",
+      "sha256": "55ac45dbc7e2eae09b2829376df794fbdb7661bafe5df366f65ed444795dba0b",
+      "bytes": 6780
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/screens/PlannerChecklistRow.kt",
+      "sha256": "c4d53c2b413478ef944d21572108bb7c3c565024d2e688769d238b06844e056c",
+      "bytes": 2363
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/screens/PlannerPlanEditorFields.kt",
+      "sha256": "9ea5d17bc5f15effbb1811f18bae62cd76c40c0eb68c1867022ab2a42e734ea0",
+      "bytes": 2057
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/screens/PlannerPreparationPanel.kt",
+      "sha256": "1a9e9c0d8a21d6d57eaa7ffc2f5e19616747cefc04f4a4d633e2ad3e06079722",
+      "bytes": 4750
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/screens/PlannerResourcePanel.kt",
+      "sha256": "e6cd57dc6bf6445db05975ff3f72c2e183e7ba36ac32229a14f57d59ddf82089",
+      "bytes": 8158
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/screens/PlannerScreen.kt",
+      "sha256": "fa1b51a8a2c0270ad00b80c841c5866724f752758040dea20e6d0eb68e00d0f1",
+      "bytes": 112617
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/screens/PlannerWorkspace.kt",
+      "sha256": "51bdc1e3ff89ee34f4c8fedb51aa1773ecb460eef4eed5d1d199e257c75148ff",
+      "bytes": 5665
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/screens/RouteLegDetails.kt",
+      "sha256": "8501aa2b85dbb01f5c8682967a0b236f11607576acf28eec8390d89fb218245b",
+      "bytes": 6006
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/screens/RouteMapCoveragePanel.kt",
+      "sha256": "c78d9d6edd16266873077defddc17b944bffa88f1b4a19f16073c781dba5f092",
+      "bytes": 3441
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/screens/RouteNavigationPanel.kt",
+      "sha256": "ae124a0908865c2587c1ed4417a2610b9d7e7c02456d85f7ede29e7393742c5a",
+      "bytes": 6192
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/screens/RoutePreview.kt",
+      "sha256": "c52c8bfd1aa56c2127c231d76b3a98f6761c102e8bd9024b8ea9afe56bebf162",
+      "bytes": 1646
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/screens/RouteStudioDialog.kt",
+      "sha256": "edb32e3699b1d32aa5a0a5c403d018391fe64c105740de93bab3fcafcd333f8c",
+      "bytes": 25561
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/screens/SafetyScreen.kt",
+      "sha256": "61e856eabbc4bc4bfefb9d94f0e257585f0c3e843af6e87f3631066f73c09f95",
+      "bytes": 45856
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/screens/Screens.kt",
+      "sha256": "a23c588efc34ddd3a3ccebe2c8543b8db703b9b5592e4c43d166a0b4b9c22c18",
+      "bytes": 148440
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/screens/SystemPermissionsPanel.kt",
+      "sha256": "725b03dc2c42124d4894781a2def92c8839735bc0c53c875fd0552c70bd991ba",
+      "bytes": 2987
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/screens/TripLinkIntegrityPanel.kt",
+      "sha256": "2dc73fbd8308b25f45921f8ff1df6c2817b72ac3dabbd6d34dc02fc8c79b8083",
+      "bytes": 3151
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/screens/WeatherObservationAnalyticsPanel.kt",
+      "sha256": "a21ca67457525bbf28af3650daca8bed4d4606b1863a353103d9e5ea58b00b42",
+      "bytes": 8245
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/screens/WeatherScreen.kt",
+      "sha256": "58fc9bfdc59959cd3891b13bbeb967c6ff1c43d6b0e4c773cd8691839262935c",
+      "bytes": 70063
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/screens/WorkspaceShortcutPanel.kt",
+      "sha256": "797111ec3c26c2df99b81432cc5b4d8501b16492574295b6e2f37529e7c857d6",
+      "bytes": 9097
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/theme/DikoraContainerPolicy.kt",
+      "sha256": "e7a32a6433d9fc9f5938afb2e750227f2bc3a824211600c493c1ca3ab111aaf9",
+      "bytes": 430
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/theme/DikoraDesignSystem.kt",
+      "sha256": "1e9dfa2064cb50373ad749862963a8c5cbf221d733e0e95cae6bafe81f625929",
+      "bytes": 59854
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/theme/DikoraGridPolicy.kt",
+      "sha256": "047980f8e616e604f10f49afa0d7471d0dba0db4d4300bd4903545aaa5154433",
+      "bytes": 1124
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/theme/DikoraImagePolicy.kt",
+      "sha256": "5e5de1090e4cbd56510d86490020f8679a7d633366d9d650ad72e0e64699bb69",
+      "bytes": 1563
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/theme/DikoraLayoutPolicy.kt",
+      "sha256": "a2d8e90d82e7aef08de44f28ba8ce5372bd20b7f8166fef7c7ead1b7abb333f6",
+      "bytes": 1238
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/theme/DikoraStatusPanel.kt",
+      "sha256": "fa2a710680cb6831d26f3d4f315e14f18b54b4df9b5e95367b480f68b145688d",
+      "bytes": 3640
+    },
+    {
+      "path": "app/src/main/java/ru/dikora/app/ui/theme/DikoraTheme.kt",
+      "sha256": "8bf57dab2222c1b3cedac246c26515310bc698a984a98fdda2445cb8cc9f19d8",
+      "bytes": 6731
+    },
+    {
+      "path": "app/src/main/res/drawable/ic_dalveter_bag.xml",
+      "sha256": "bfe83d7b540cadd97cd0799a68c553cfac72a5d56c9ba92204d0239a032653bd",
+      "bytes": 526
+    },
+    {
+      "path": "app/src/main/res/drawable/ic_dalveter_book.xml",
+      "sha256": "76ebb997057b87abe29712c10a566253961428d368cd00f6e219fc6945cdbbd0",
+      "bytes": 470
+    },
+    {
+      "path": "app/src/main/res/drawable/ic_dalveter_calendar.xml",
+      "sha256": "4c79d89eb64760b73221204f99ff8442b16dffc05ebb71b1b3cf1f68facedb4e",
+      "bytes": 495
+    },
+    {
+      "path": "app/src/main/res/drawable/ic_dalveter_journal.xml",
+      "sha256": "39b4856a258b45eb751094475844789f2f1e4271c14331be7ec8740bc1d246b6",
+      "bytes": 483
+    },
+    {
+      "path": "app/src/main/res/drawable/ic_dalveter_map.xml",
+      "sha256": "ec6e8ce79f2cf0fba80ddeae0b297c81a0e487c2ecd32974a26d35e9c995aa1c",
+      "bytes": 513
+    },
+    {
+      "path": "app/src/main/res/drawable/ic_dalveter_mark.xml",
+      "sha256": "add30f171bb3f4af9673e0ef4a388de52dfa7c316bc83c66d6668ef180e59d12",
+      "bytes": 1048
+    },
+    {
+      "path": "app/src/main/res/drawable/ic_dalveter_mark_color.xml",
+      "sha256": "9ea72e230e85c2d9a1f2d32ff11f02b27157f856705efab8e00d0baa735908c5",
+      "bytes": 1048
+    },
+    {
+      "path": "app/src/main/res/drawable/ic_dikora.xml",
+      "sha256": "7edaa74ed5a398a2b84222185ee6509f5b2fc533b5facc7a721f1a68e9c05573",
+      "bytes": 299
+    },
+    {
+      "path": "app/src/main/res/drawable/ic_dikora_foreground.xml",
+      "sha256": "b6ad4c7f26f5599bd4b94c83dad7009f47369dcb3051b2d45527b62248ffaeb0",
+      "bytes": 1169
+    },
+    {
+      "path": "app/src/main/res/font/inter.ttf",
+      "sha256": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031",
+      "bytes": 876576
+    },
+    {
+      "path": "app/src/main/res/font/manrope.ttf",
+      "sha256": "3ae11c49db0455a3cc33e37d380f20fdb8c7f8b41dc07625c177e3d87a9d6ae6",
+      "bytes": 164700
+    },
+    {
+      "path": "app/src/main/res/values/brand_colors.xml",
+      "sha256": "48a5131da4cb4b68f017744a3c68d477c12b149e8591d1c5231b652ca68a2ba2",
+      "bytes": 80
+    },
+    {
+      "path": "app/src/main/res/values/styles.xml",
+      "sha256": "d2a9bfd55b05006ed4721260a92c3859a7b7de27f86e64b0447dd3adde4dd2f3",
+      "bytes": 544
+    },
+    {
+      "path": "app/src/main/res/values-night/styles.xml",
+      "sha256": "a1022ec1f7fd6b4d342e2029e6933e03b54953985f4f610c8e00f24eaf5a3154",
+      "bytes": 476
+    },
+    {
+      "path": "app/src/main/res/xml/backup_rules.xml",
+      "sha256": "2c5c697984f4c52b526337ab61113f5843e0bfc6af4722374916ffe6da38dd9a",
+      "bytes": 293
+    },
+    {
+      "path": "app/src/main/res/xml/data_extraction_rules.xml",
+      "sha256": "eda9dddce1e895de1efd716fe75e244187bf8f91a3bb7444c6ea1731e51c74a8",
+      "bytes": 630
+    },
+    {
+      "path": "app/src/test/cpp/inference_policy_test.cpp",
+      "sha256": "704b3ed9ab3e4f10d3bbd68d5aeb01ae2533d050921107e22203eef5d16c1e50",
+      "bytes": 742
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/AppLaunchContextSaverTest.kt",
+      "sha256": "7c2ccc1496c48e446aadf60cc6abf5af253bdc3de86c3191d09a393a3f19c5af",
+      "bytes": 1325
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/LauncherIconResourceTest.kt",
+      "sha256": "ed6033b399ac36345d61a382bd76718935a5c8661661c551135f5d39fce367ef",
+      "bytes": 1242
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/SafetyPlanDraftSaverTest.kt",
+      "sha256": "6103c926f1b4758ffbb1582e6f9a06bb3a475fd3b44d78d09298b9957ccc4810",
+      "bytes": 1343
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/CrossModuleScenariosTest.kt",
+      "sha256": "848927f6ae1ccab87e9b2035fcaf62b096df7330a1e56c48594fd6385785d3ab",
+      "bytes": 21947
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/LocalPlaceRepositoryTest.kt",
+      "sha256": "f9b6ad0fe0cdff93daa5223c4dc5a2067cfbab0ac24771dc04d509873fecd586",
+      "bytes": 11212
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/LocalSidecarDurabilityTest.kt",
+      "sha256": "1ad3e5c87a4ec98bec7cfecd475ab26ac300785a014d791e19037ab9b46a10ea",
+      "bytes": 3384
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/PlaceCoordinatesTest.kt",
+      "sha256": "c641fceac4e04a1bf47bed1a26754abc45673f379ac0ea629e47fd01eddb7ae6",
+      "bytes": 2870
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/PlacePhotoIOTest.kt",
+      "sha256": "b234767391bb1d75dbbd712ebbff7867db462c81d1a2561a444ae5304a70283d",
+      "bytes": 1309
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/PlaceVisitStoreTest.kt",
+      "sha256": "946dd2a4944a2a5d59954e91c9e9a0d59b6df7269d040a2b4f154cd498d010a4",
+      "bytes": 8015
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/ai/AiDialogueContextIntegrityTest.kt",
+      "sha256": "39af42b5c132e8102ce18ff202ed9915a8a4e7a65b891f1a959a321b341013b1",
+      "bytes": 1948
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/ai/AiFullInferenceAndDialogueEngineTest.kt",
+      "sha256": "82ba18e7013cc4548520fa9f1053e24a1fe033d7c2baa5226aab443163a5af1c",
+      "bytes": 21337
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/ai/AiIntelligenceCoreTest.kt",
+      "sha256": "b63432259ca80d266f2e641eb3a8fe223cee618918966d5a767056fb14498cfc",
+      "bytes": 52503
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/ai/AiLocalEngineTest.kt",
+      "sha256": "c34e3f4ab82361a920997bd7f3e409a076a84c0b6c44cf4f2cc22d013b31b50d",
+      "bytes": 3890
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/ai/AiModelFileIntegrityTest.kt",
+      "sha256": "445d698657de6458569ac0186410018ef178475382cbf86d78eb7ee1235aaa6c",
+      "bytes": 2315
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/ai/AiNetworkPolicyTest.kt",
+      "sha256": "240b9ff71f6c1dd56ccb54cbedc0e64e1f16c90e38de070dfbd1449d91df599f",
+      "bytes": 2232
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/ai/AiProductPriceIntegrityTest.kt",
+      "sha256": "4e2aa52995480f7bfe9ecbf43e94dc1a8df6468ecde4eeaa10cadb0205c95ae3",
+      "bytes": 608
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/ai/AiRecordedCatchTest.kt",
+      "sha256": "0c3b1a2f9a9730ea1e7e6b21bb989536d037518ed0540c66dc3b3c52b19e9f2d",
+      "bytes": 619
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/ai/AiSearchAndAnalyticsIntegrityTest.kt",
+      "sha256": "fcededc97d343c2be14412186a5b9ec1c9ba4b53c84ce9dc545340a332ef65e9",
+      "bytes": 4949
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/ai/AiStorageDurabilityTest.kt",
+      "sha256": "41d20485d64ddaac6a5b48ef79f22f484e55e1d699b80c40d526ecdf3abda518",
+      "bytes": 3519
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/ai/AiStreamingIntegrityTest.kt",
+      "sha256": "c74607a8b32fc6a33cad6fbb765a6782b7902c3580d803c07fec7031bf8ecbc2",
+      "bytes": 1929
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/ai/AiTextPrivacyRegressionTest.kt",
+      "sha256": "c0f55bbe562bf90e3492d8318bd9cd71628f671b639e7c00e9b6783ce0200f4e",
+      "bytes": 1365
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/ai/AiUpgradeRegressionTest.kt",
+      "sha256": "f2fe83d88ad08f59f96c1fb0d688453d58696962b16a409fc3d94dde130c66e9",
+      "bytes": 1653
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/ai/ImprovementRegressionTest.kt",
+      "sha256": "8adb2d7340332419a9729820fe3cad0e0ef287ccfc4d059a50d744f2bae67d20",
+      "bytes": 3109
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/ai/InternetResponseSecurityTest.kt",
+      "sha256": "821753180a392b023c789c1961412aa336606b9f20aea756fa4af5d743125202",
+      "bytes": 917
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/ai/OutdoorEvidenceTest.kt",
+      "sha256": "fc9ece2fea1efb6c67ba4bf0aca1ee99269d93cc3c8560469c46d0df5f9b8219",
+      "bytes": 1611
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/ai/QwenQualityEngineeringTest.kt",
+      "sha256": "4857e785ab5000d9fbfd80112f20d98d02afc8e1c29d97941a69cc4d3e08f8bd",
+      "bytes": 43559
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/ai/RealQwenInferenceTest.kt",
+      "sha256": "8e504569ae0adb936abb47af80ae12aa243cdc3c406e3c043c9a792fac3e1b33",
+      "bytes": 9143
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/ai/Utf8TokenDecoderTest.kt",
+      "sha256": "8560d4c953e43cbfc96cde54105d7ace58274f32df2f2b63166d25ba3a552d4e",
+      "bytes": 976
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/backup/BackupArchiveTest.kt",
+      "sha256": "6dd14522b110e82f8a978a9b2bbaba2da8a0d2da8b60ec0059b6003b1d9546a4",
+      "bytes": 95492
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/backup/BackupMergeDuplicateTest.kt",
+      "sha256": "f3df5370dfdfcc922dc2861c5482761c72ac117e340a87928e8d1852ac0b834d",
+      "bytes": 1167
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/backup/BackupPreviewIntegrityTest.kt",
+      "sha256": "b6552fe31e0588a05c08bd2127de0e36fb1c34ce80ba004df5c2c23ebfa2cfb1",
+      "bytes": 3455
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/backup/BackupRestoreCommitTest.kt",
+      "sha256": "19d82e9438f25fcad6d10fb6f46bfb187f7b3e5c220cfa0a8d43370bb5618351",
+      "bytes": 975
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/backup/PortableDataContractTest.kt",
+      "sha256": "f69e07185b2a48031a8a5aefdbda115d2dac2bf91b5adcc3ccb0fbb1f6072709",
+      "bytes": 28537
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/backup/RestoreAuxiliaryBarrierTest.kt",
+      "sha256": "77c557339b0b0b41750739af7af0faaaf2b4c4bf88edd0a1dbc2ffd651fdac34",
+      "bytes": 2943
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/backup/RestoreCheckpointVerifierTest.kt",
+      "sha256": "7cb6a04ed07ac3967902ae6963733da62990286ddd5adfeee956ca19029225bd",
+      "bytes": 4235
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/backup/RestoreExtendedStoreBarrierTest.kt",
+      "sha256": "ea2ea5618a457d9efe5ed308d7de92558e11d11e44188f6a7483fdb87ee5e65d",
+      "bytes": 2717
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/backup/RestoreOfflineResourceBarrierTest.kt",
+      "sha256": "9ea40db9911820122682fb2de37e369d87a1793543fe47d6d7331e051dff4747",
+      "bytes": 2208
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/backup/RestoreOperationJournalTest.kt",
+      "sha256": "317836c23cf4e078931ed02f4f63166ab4213887728d7a7fa1a7ae87a3dc5ab9",
+      "bytes": 6665
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/backup/RestoreOperationStateTest.kt",
+      "sha256": "280da8ad264a8285dfe2aab6111b9cb7aefd429dcbf915cda5e99a15c4de6587",
+      "bytes": 1208
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/backup/RestorePhotoBarrierTest.kt",
+      "sha256": "d5f7d347290be64eb88fb455aa5b19e47044540579c43e4fa7ab76cf8ee9b51f",
+      "bytes": 3435
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/backup/RestorePreparationCoordinatorTest.kt",
+      "sha256": "17fb2a01ea88df330673ed0d310ff5e51683940aae23baafb002867a8a1bf44d",
+      "bytes": 4020
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/backup/RestoreReferenceEvidenceReaderTest.kt",
+      "sha256": "5d448499e5232821946de613276a425c34c5b81ebcefc29f9b029d50ba3c07df",
+      "bytes": 4300
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/backup/RestoreSnapshotReferenceStoreTest.kt",
+      "sha256": "11a5b5a8fe54c4d268c7d0dfda300d1904dfedcdcd128f3c3d41bb7f692a6b99",
+      "bytes": 4166
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/backup/RestoreSnapshotStoreTest.kt",
+      "sha256": "32712e056507030e338a2e968a506828e861d15563345e7bbfc41e42f4d16a38",
+      "bytes": 3967
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/backup/RestoreStartupPolicyTest.kt",
+      "sha256": "691d633e137f9052bc4c8c16f9a5c2ce6e4d7fcfbce5e9b1e33e17e7e0825ec4",
+      "bytes": 721
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/backup/RestoreStorageRootsTest.kt",
+      "sha256": "826a27679360344ede73d8e99285b7f5b2362c2fd3b69fe7a47b9687019fa751",
+      "bytes": 2820
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/backup/RestoreTransactionCoordinatorTest.kt",
+      "sha256": "86cd60c98783e102d29ee7735f6a3e57215f8ffa60c9a2f64830123693026096",
+      "bytes": 12291
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/backup/RestoreTransactionProtocolTest.kt",
+      "sha256": "c1327e3c61387c2c1fae205b1453a81bb8d6189ee26301c93ae3abb826997433",
+      "bytes": 6294
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/backup/RestoreWriteBarrierPilotTest.kt",
+      "sha256": "0752f9677626674c0b6f6f6dff6eb949109c318a433fd9d2f9a03ae47f2bbc48",
+      "bytes": 1371
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/backup/RestoreWriteBarrierTest.kt",
+      "sha256": "29c32a066655d0c02dee4da71da27755041b8663ff2e075d9d9fdf43e5ddea08",
+      "bytes": 4088
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/backup/RestoreWriterLeaseTest.kt",
+      "sha256": "a2a5401612feedc08ac26479b91f48f37245900de44e36d243e448cc10c711a6",
+      "bytes": 1242
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/community/CommunityPhotoIntegrityTest.kt",
+      "sha256": "23c3665cacd0269f57632e5ae38382dbe5d83a083c10309ae19939f58ab05f42",
+      "bytes": 6893
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/community/CommunityProfileTest.kt",
+      "sha256": "cd08704116962b4f75f9bd49e5444803d6e16a707af321028fadb85462520cb1",
+      "bytes": 905
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/community/CommunityTextShareTest.kt",
+      "sha256": "d9d4b9ac4442e7c55076862faa5317f25483e1720cb90d8c1e2a0e3c924c32a3",
+      "bytes": 2051
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/core/ExpeditionReviewTest.kt",
+      "sha256": "2e044979d9fd44839f1eab78f58b4dfc13f48af2382945cf748067fcd0b7c3d3",
+      "bytes": 3030
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/core/FieldCalculationsTest.kt",
+      "sha256": "38704791e154e207921c62779dab56c3e4860c768276471d36b63d3caa61a77a",
+      "bytes": 2770
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/core/GearPlanIntegrityTest.kt",
+      "sha256": "efd8c31d165ce5d90a273249549ebac0f755916637efb3e7b69dcad41fd92735",
+      "bytes": 1528
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/core/HomePrioritiesTest.kt",
+      "sha256": "845a5732c46fb04bae6fc2cd770f5b35b7745c083712df4254fb2ea5d1e3b7e3",
+      "bytes": 3537
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/core/IntegritySummaryTest.kt",
+      "sha256": "21aab4b5829ae09b34b0c6c2f6824c5c5513f6c3a1e8c48dfe60c59d2a2d8715",
+      "bytes": 925
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/core/LocalStorageUsageTest.kt",
+      "sha256": "2ae4f8fe02a83b81853a14963e8d68da0b712dec7852fae137bdae3edc9af03b",
+      "bytes": 3451
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/core/PerformanceMonitorTest.kt",
+      "sha256": "2653728677cab2f0b04f40e85644ded28d4a2680f85af77a6f2a1e8f24175f84",
+      "bytes": 1477
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/core/ReferenceResolutionTest.kt",
+      "sha256": "194609acff0731fa626d24fcbf2497231f60cf5d239d5fb98a4e261565d81f31",
+      "bytes": 752
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/core/SmartRecommendationsIntegrityTest.kt",
+      "sha256": "ba7c4b09a16aef784676073198f38464ed1a0ec676aa3d4acdf3c64bc68f983f",
+      "bytes": 2112
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/core/SmartTasksTest.kt",
+      "sha256": "eeedeff11d68dd1b99286bfa8547d85733f2c1754ebe722d7a1ec88da8ce0a2b",
+      "bytes": 778
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/core/StoredNumbersTest.kt",
+      "sha256": "3d8a9735097f5cf3236a9ae2d56b03b212b3b7bcd0684fe20149c5e70ac28dc1",
+      "bytes": 864
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/core/TripLinkIntegrityTest.kt",
+      "sha256": "55db079451c3d6c3436ef2781e150ca4d466b94c21614f5acf67fdc24b46f31f",
+      "bytes": 3265
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/core/WorkspaceContextTest.kt",
+      "sha256": "f9b9428c7992ae7c9ba92ef5808f6ddcd58e53d44af7d4ff1b2e444681a9acdd",
+      "bytes": 1458
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/core/WorkspaceCustomizationTest.kt",
+      "sha256": "caa46c634954e171267fa173aba3405d441c0280d3e0aea1a90ed939beebb213",
+      "bytes": 1520
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/core/WorkspaceDensityTest.kt",
+      "sha256": "b306b1e1379a9f8afb473d6d6be216523faab8a8772a98d156c7059c5c72fead",
+      "bytes": 1606
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/core/WorkspaceHealthTest.kt",
+      "sha256": "c543e21fe35a8b29379e3d70bc5660216851786a30e6946836a8ca2c066d5462",
+      "bytes": 1378
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/core/WorkspaceShortcutsTest.kt",
+      "sha256": "87cc53ad9aefa7d6f3ecec1e3c8ac598bc3e907d9d14e0b875036affa9290f2e",
+      "bytes": 1066
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/export/BoundedExportImageInputTest.kt",
+      "sha256": "b3e91a6e8b832dad3608067974a3eaddef15e833d74485de68f8422eb99b254b",
+      "bytes": 2277
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/export/DikoraExportTest.kt",
+      "sha256": "0966748004f6c97796514fccdb7a4a41ab007dbd24f707bbfae0f311412a6220",
+      "bytes": 23674
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/export/LocalExportRequestValidationTest.kt",
+      "sha256": "eb0750a9ebe6db2057130aba34cdb6b8f807970870d5d4f062425006c5d1c806",
+      "bytes": 1085
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/export/LocalExportResolverTest.kt",
+      "sha256": "3d39a131cc69331a9a7e73b4b9d652da7926946af9f2b9b275c0039e62bcf55c",
+      "bytes": 20829
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/gear/GearInventoryAnalyticsTest.kt",
+      "sha256": "19c324dc8d2942e421a3cea0829a6fbd85c0f2b431aff05078e5b6a135a14d35",
+      "bytes": 4826
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/gear/GearPackCalculatorTest.kt",
+      "sha256": "7875892efd3aeb5e093fc6c6c696336b2d74cb56d8c277552251d5a4413a44d1",
+      "bytes": 2892
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/gear/GearPhotoInputTest.kt",
+      "sha256": "a144c01eec1134894aee6c44590b8eb2cf9a93b2c7d685571dd61c4dd5aa7d47",
+      "bytes": 2305
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/gear/GearRepositoryTest.kt",
+      "sha256": "e9c55611b035204af018ea5350a7465fcc221ca5faf29f013cab1c6bf70d7268",
+      "bytes": 16497
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/journal/FishingAnalyticsTest.kt",
+      "sha256": "2154b84dd4c63851d51be6377698ccb0bc58bdfd910b3394a495ff29eefbfb9f",
+      "bytes": 2241
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/journal/InternalJournalPhotoStoreTest.kt",
+      "sha256": "329f2c75842e4851f633c77b04643341fe17395558210b2145f39d0f0c629bbd",
+      "bytes": 13101
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/journal/JournalEvidenceIntegrityTest.kt",
+      "sha256": "419b57d2fede477b70a7f11538a89767deee32f00c9eaa50701ffb9a47b2704d",
+      "bytes": 2221
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/journal/JournalGearRepositoryTest.kt",
+      "sha256": "1f04d0fa76921189fb4d2d367dfe271680d54acfadd3b9851a82d37fe44943a6",
+      "bytes": 8113
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/journal/JournalHistoryFilterTest.kt",
+      "sha256": "3e09a554636071ab75f8377a6bd2229f9f6fbd74270de99bda11a99627d21836",
+      "bytes": 7115
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/journal/JournalPhotoIOTest.kt",
+      "sha256": "9c8bf8f97b9683548bd14229ffeb3cf02cdc6cb114fc55b88fd20f48f943e395",
+      "bytes": 2954
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/journal/JournalRepositoryTest.kt",
+      "sha256": "034f10130ac3d98560d112d6fd597a1357f4ed58212af34b48725b70dc1e54e5",
+      "bytes": 20220
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/journal/JournalRoomSchemaAndMigrationTest.kt",
+      "sha256": "ba669078edd4448d2ebbb47bec63d60453e3e5d2655d08faa1698b6e36119d3a",
+      "bytes": 8159
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/journal/JournalStatisticsTest.kt",
+      "sha256": "ff6dab2670355bf59fb190828647a31dbcb432f082751c951f01fed5ff742fbb",
+      "bytes": 2560
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/journal/LegacyJournalDecoderTest.kt",
+      "sha256": "05e3f4ceeb7b5d04baf741c7072fe0d9609ce2c5ed8a830cb673e6ac59ed6880",
+      "bytes": 6054
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/journal/PersonalAchievementsTest.kt",
+      "sha256": "92e210125b38f6735265e69a4e55423ea5db2e3487a2bd390aea8ff4c3c0d5e3",
+      "bytes": 1065
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/journal/PersonalActivitySummaryTest.kt",
+      "sha256": "d51f2c7c4fb9e3ca3d70ef658dcd0fd0eab3d92fb887d197a96a679922ece7d4",
+      "bytes": 1955
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/journal/YearReviewReportTest.kt",
+      "sha256": "156c3375a095cf60ff5c6e9b446070cb128402ede473688e01bb172be4905975",
+      "bytes": 1954
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/journal/YearReviewTest.kt",
+      "sha256": "3b685467b81017c45d3955481906d830b35eaa3f828e34a4124d7c28f19d845a",
+      "bytes": 1677
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeBrowseScopeTest.kt",
+      "sha256": "a8baa128ac8cb29f8010fff6a36cac2ce66975c0350bc1809a82e01d532215fb",
+      "bytes": 3372
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeCacheIntegrityTest.kt",
+      "sha256": "4d84e0fae95db2e85a777f65b6f91efea8f5b4a59364c8fb7d00a44a1bedf1a2",
+      "bytes": 6466
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeCollectionBrowseTest.kt",
+      "sha256": "183a4ac08db6488b250b59342fffd4e68398c4e1dca783f3533cb7d40cc18f93",
+      "bytes": 4027
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeCollectionRepositoryTest.kt",
+      "sha256": "bfd11b83e9baf50b05f795ca27f76a6a85b1a69cfbbb600dfc8227a9fe109b72",
+      "bytes": 23750
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeEditorialSourcesTest.kt",
+      "sha256": "1624beeef6ff2bbdb919c5e6ba3afd8a4640d3004d4e1085efcd94660ab74835",
+      "bytes": 1904
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeIntegrityCatalogTest.kt",
+      "sha256": "66dc06680b83778d7a4052b69b3f527ab02ef37a5a08d6939b569e174c87c105",
+      "bytes": 1434
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeMammalSourceReviewTest.kt",
+      "sha256": "8e37e932683ad51e976e980a232f4a6c7c2b37354682969f05195a8ca7a307fd",
+      "bytes": 1847
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeMammalsRussiaTest.kt",
+      "sha256": "76dc2cb8edf24b1ef7963da0b09ba78b50443cae38f7541200fa8c93e53ff339",
+      "bytes": 3935
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeMatchingRegressionTest.kt",
+      "sha256": "b37232bd3b80d6705e9e5588a0fe881d5c8745ffaffffd8772642dd9b1b28153",
+      "bytes": 2925
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgePhotoMetadataTest.kt",
+      "sha256": "00d4ee58aa7800708507e90f300311c14d071acf5965436f5fce23f871fefaa4",
+      "bytes": 4607
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgePracticalRussiaTest.kt",
+      "sha256": "a4731a5044d3ce50b8ca0db91976006af0f667646fa04ec4ffae052538e1ceac",
+      "bytes": 2013
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeProtectedAreasExpansionTest.kt",
+      "sha256": "b9e7d1607a2bca0e561c62b5c19da12736323ef07e78d334763897f82acb784f",
+      "bytes": 1945
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeProtectedAreasTest.kt",
+      "sha256": "5a575e4bd9612b4cf945638b7c0f302cb40a567b203aad2c8c4bc1657f5cdd3a",
+      "bytes": 1959
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeReadingQueueTest.kt",
+      "sha256": "fc30154c3d25cc3adb462a13e30f1eb38a21368e6a22877d4c4851e5b99fad27",
+      "bytes": 3683
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeRepositoryTest.kt",
+      "sha256": "793f638e87f72db992fdf522e35c0ca2453a7409658e5e51e8a3d4c70eb4500b",
+      "bytes": 25806
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeSafetyReview26Test.kt",
+      "sha256": "90fd08d5527ace74c0ba29508eebb6f3f6697e42c426019fa3b162da30414484",
+      "bytes": 2308
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeSearchHistoryNormalizationTest.kt",
+      "sha256": "62bf5bdcbdda3e7ef30c4a5666442c937b6d6246620b4540fea2de4bc27bb78b",
+      "bytes": 2871
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeSearchRankingTest.kt",
+      "sha256": "c7ae97da15e792792311d0af583bd00924c4a6925d2e404fd480e752377a4138",
+      "bytes": 4571
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeTaxonomyReview25Test.kt",
+      "sha256": "1afa7693470140595416c6c07f9979121c8d7943bb534b2edf9534e9e2e90dab",
+      "bytes": 2285
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/knowledge/v2/KnowledgeV2AuditRegressionTest.kt",
+      "sha256": "16b8badacd728ee000335cb79800d847f6e58913bc69bd53c666f90d866beb80",
+      "bytes": 52967
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/knowledge/v2/KnowledgeV2Fixtures.kt",
+      "sha256": "dd430c139f1571d1b017c7497d5d0247e2168aa0488290f2bd2226a8eaab60c7",
+      "bytes": 9128
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/knowledge/v2/KnowledgeV2ModelContractTest.kt",
+      "sha256": "05d81d039a99ea6e6f2b1951abe2a38acd5b4fc0ece06a1b1348e94fa1794a87",
+      "bytes": 1683
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/knowledge/v2/KnowledgeV2ParserTest.kt",
+      "sha256": "4a88bafa97edf3b73bf2ab8acdc6bc66243130f584e091dfd97a928dd0cb55ab",
+      "bytes": 20313
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/knowledge/v2/KnowledgeV2ValidatorTest.kt",
+      "sha256": "5f4d37e9d450048b05dc8cd5b95c7a129ae5d94b5579503bfeeaf97be8d23178",
+      "bytes": 18825
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/map/MapViewportIdentityTest.kt",
+      "sha256": "fc7e59c38b788ac9b8beee4107dbb7288a53709d20f4d0b716de941390edba00",
+      "bytes": 2206
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/map/NearbySavedPlacesTest.kt",
+      "sha256": "e6dab0513210b6aeee8231c37598c40284fab27e7bb225ddeb443d3644c81736",
+      "bytes": 2816
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/map/OfflineGeodesyTest.kt",
+      "sha256": "e3951abdb81e9cd08ada2225e87ab2fac087277275b7b272595c00b895bc1e56",
+      "bytes": 3020
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/map/OfflineMapCatalogTest.kt",
+      "sha256": "6ebc8e52c9b1af9362fa8faed3c97ffaf86af59a34f2c879be64e198fd4b2510",
+      "bytes": 6889
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/map/OfflineMapIndexIntegrityTest.kt",
+      "sha256": "a4e6783dcf7fe8a98ce1e502870082d835a1e8c40fd16bb84ca91d0b80c4ad84",
+      "bytes": 3465
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/map/PersonalRouteStatisticsTest.kt",
+      "sha256": "44399a84a2e4d956f02718ef7dc674372c13190dcf7a672b7cabede36602cf96",
+      "bytes": 1396
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/map/RouteDocumentIOTest.kt",
+      "sha256": "58342e6f07fcf00c9dac9e05cc22b9179346af248256a8648675ddf2de8955d8",
+      "bytes": 1136
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/map/RouteGeometryTest.kt",
+      "sha256": "da7261515dfd588997675934110d629d033ba5030f5bf2ae2153566c75787a32",
+      "bytes": 1431
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/map/RouteImportTest.kt",
+      "sha256": "3e2ba8f907c6494a5b7d46fb2c43097bffb6a58a95638893603078533307eafa",
+      "bytes": 7142
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/map/RouteLegDetailsTest.kt",
+      "sha256": "9305829f85768f3dc375a2c3d71686c21de729ce638554bcb9373c815bcfeecb",
+      "bytes": 1885
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/map/SharedGeodesyTest.kt",
+      "sha256": "dc81c5416701666f40a5f9797f1c2f3f556d154d477a969ab3035c8630969cdb",
+      "bytes": 870
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/planner/ExpeditionResourcesTest.kt",
+      "sha256": "e56b6d13d09f03b458aaac36d05a1d22ad5027130d11ac445572729aeefc2f49",
+      "bytes": 2335
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/planner/ExpeditionTemplatesTest.kt",
+      "sha256": "07d3b475dc099b71a6fa794d3e2fd7d4f47d90913dd3ae9d084a9fd18c4c0f44",
+      "bytes": 1190
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/planner/PlannerPreparationConcurrencyTest.kt",
+      "sha256": "3ce2ebf69a7e2629435fc952472470fc54ea2424df357b32b3b7d5ecc2cf968a",
+      "bytes": 3589
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/planner/PlannerReadinessTest.kt",
+      "sha256": "fb32c080106beba0850796849579ee5ffed9031d30751bf42885515eff2c046b",
+      "bytes": 3843
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/planner/PlannerRepositoryTest.kt",
+      "sha256": "ba5f0167a05f723261ba9761d5f4518ab27abb6d930be13bc881c4e700759d5a",
+      "bytes": 13688
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/planner/PlannerTripLinksStoreTest.kt",
+      "sha256": "687d54057910729d5686fc4cace97f44d204d880e9d00cab4a90545922c17ece",
+      "bytes": 4880
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/safety/SafetyAlarmDecisionTest.kt",
+      "sha256": "86d113620453679eb9280fd89553daa67c5fceb66b4ec97ca8ab9ade9e90a27c",
+      "bytes": 3925
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/safety/SafetyDeadlineStatusTest.kt",
+      "sha256": "50c89afa13525e6c3bf04e4a636bde4a56e1b8bd9e14bf94e8d454f091669f80",
+      "bytes": 1276
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/safety/SafetyIntegrityTest.kt",
+      "sha256": "9e88b0ea40be6a42048992047e00343ed6957b234b03d68200f88c94079d5319",
+      "bytes": 1272
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/safety/SafetyRepositoryTest.kt",
+      "sha256": "78a1caa5abf3cf479d684425d96ad1029f36b19cff7ab62accbe0e995493e556",
+      "bytes": 10367
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/search/BoundedSearchResultsTest.kt",
+      "sha256": "5e465737949969daba0c6babc36ae6b9a1a2103191c3cb8c8c2d0f0a1b684e54",
+      "bytes": 1108
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/search/ExpiringSearchCacheTest.kt",
+      "sha256": "f769e7d3713ecacc7393e1c543687d24822e482b89ff2d32534994ba3a8f68db",
+      "bytes": 838
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/search/GlobalSearchFilterPolicyTest.kt",
+      "sha256": "b36452b96763ca7e9662fe4bfc4f0d0c646a35d3de60c47552ddddd5fecd3083",
+      "bytes": 1779
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/search/GlobalSearchNormalizationTest.kt",
+      "sha256": "72e4c5cd3547b27858b8630adbff5d5007fd04b49088cf68143c4663e59759e1",
+      "bytes": 2366
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/search/SearchIdentityPolicyTest.kt",
+      "sha256": "d30249d6c04b8690cea574e450c2558dde4f64e7afc22775850f564ee31efb7b",
+      "bytes": 1252
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/weather/HomeWeatherPreviewTest.kt",
+      "sha256": "948039f45c96c95b9fdd8ad5e8fa9f7e47eca0e3148e88aa1525868af8efcf39",
+      "bytes": 1749
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/weather/WeatherDataIntegrityTest.kt",
+      "sha256": "6fac75495b1ff79f6fd9fa632b0b2039a0a09df9bf43015080282d66307a9c34",
+      "bytes": 10670
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/weather/WeatherForecastClockTest.kt",
+      "sha256": "43983a05d95670ab4f6848f0875702b60060cd04f9bb6bf8122cf4df16adb515",
+      "bytes": 752
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/data/weather/WeatherObservationAnalyticsTest.kt",
+      "sha256": "2b901e8cd4f43296b791124625a41c2ce48c180351194064fc38d61e9c37bcab",
+      "bytes": 5646
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/ui/AiAssistantDraftUiTest.kt",
+      "sha256": "ce8a305a636c8dd49b36386b0927cc8bc40cd856e8cd8cc26daefa839984cc08",
+      "bytes": 10069
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/ui/AppProductFlowsUiTest.kt",
+      "sha256": "3241a7fb31d528b82e4c45943a1d7fe6764af6e1e0aed97a62ebd3f6bfc8dc83",
+      "bytes": 35493
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/ui/DikoraBottomNavigationTest.kt",
+      "sha256": "0990dd37fa3acbf9bd816488838138f11c1eb76b9e553e458f61d2f1ab1d73fa",
+      "bytes": 3276
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/ui/PlannerDraftRestorationTest.kt",
+      "sha256": "535a97f03d0fb0e9a22eea2c59aa8af248e34b07f2da09d0cf5292948a2e81ac",
+      "bytes": 4386
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/ui/PlannerJournalLaunchSaverTest.kt",
+      "sha256": "3864014de1b9229862f7796c39f946d2e813b8cecc98fa9a034cdec35bdafaa4",
+      "bytes": 1050
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/ui/PlannerPreparationIntegrityTest.kt",
+      "sha256": "1e79cec58988623e3910bd9cff4adca077ba5eae0a0ee47326898a90bf8d678a",
+      "bytes": 4348
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/ui/ProfileScreenTest.kt",
+      "sha256": "0c1c7e338474a6c70c679b7022233b81311abc7c1b7598f9075dc17f58b790e5",
+      "bytes": 2903
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/ui/TabHistoryPolicyTest.kt",
+      "sha256": "aa0af12ad2e25021f6ddacc6e1a34f8d4c42948c7e8c16051d24506dc377f49f",
+      "bytes": 1866
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/ui/map/MapBasemapSelectionTest.kt",
+      "sha256": "4751bd62f3879d8e3e6ab50f30806fa5b3683ffde175493810f86aa74fa42351",
+      "bytes": 1654
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/ui/map/MapGeodesicRegressionTest.kt",
+      "sha256": "4190ac0424a00f4757d97ee2c54f308be20ed48989a2d5597fc8026b0b2d3607",
+      "bytes": 2265
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/ui/map/MapOfflineModuleTest.kt",
+      "sha256": "dafa64de9d718141dd036e205a297f354835b72b04fc0a22d00326e9448fa7a1",
+      "bytes": 13797
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/ui/map/OnlineMapGeometryTest.kt",
+      "sha256": "9e95bc107969a86eb8038d55cb7864430cb37fa61eb59908b9c29ca089ae29a1",
+      "bytes": 3494
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/ui/map/OnlineTileLoadPolicyTest.kt",
+      "sha256": "b739f3792f9ed934cc1c11e358e836405261fc02adfa32b2e44ac072f9025418",
+      "bytes": 1991
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/ui/map/SpatialIndexTest.kt",
+      "sha256": "c21b506fd1a80cd05a7b2bfb9e19bcfcc7ed975f83ded800c8ac5c6eaf69bfb2",
+      "bytes": 2211
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/ui/screens/AiAssistantFormattingTest.kt",
+      "sha256": "59873fe800b18ea98a7339aa6b12c123f5dece4e0d53a4f8b0816dcfb9094f50",
+      "bytes": 906
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/ui/screens/GlobalSearchFilterRestorationTest.kt",
+      "sha256": "a58ca7bdb9ce246b8484a64d6833167d27476a4ba26e77a744804c2d48574dfe",
+      "bytes": 3573
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/ui/screens/KnowledgeCollectionPresentationTest.kt",
+      "sha256": "891625248451f325ea84a46f3d1b51c644c5f981e4b260cf3b42d01d6b66c610",
+      "bytes": 4354
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/ui/screens/KnowledgePhotoViewportTest.kt",
+      "sha256": "22c3c64c456116b6a13572c396f3284126f9d86590c13a97f2f3430886b6700a",
+      "bytes": 1193
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/ui/theme/DikoraAccessibilityPolicyTest.kt",
+      "sha256": "d8c2760d00d9f9a6280bacd4618b0a5ebc86eebf27c81e299187c6f42392d387",
+      "bytes": 1729
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/ui/theme/DikoraAdaptiveComponentsTest.kt",
+      "sha256": "2b1a95a566a289acf384b09cd72b3bd08fe844ddd8718e8547b3c030e989a659",
+      "bytes": 1773
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/ui/theme/DikoraContainerPolicyTest.kt",
+      "sha256": "b9502df99d41964fbb5c600c61a1df2261ec1aaeecb1817adf49e1697c5789a9",
+      "bytes": 1022
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/ui/theme/DikoraGridPolicyTest.kt",
+      "sha256": "1b7c5bcb13240d22dbd7bcd1dded340d9aeda44b7ac64f907f6ec805454d8790",
+      "bytes": 845
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/ui/theme/DikoraImagePolicyTest.kt",
+      "sha256": "0624adb25d4e48d66f6ccadfa3de9065bb6088e425c628f2e133a13926c6e244",
+      "bytes": 3876
+    },
+    {
+      "path": "app/src/test/java/ru/dikora/app/ui/theme/DikoraLayoutPolicyTest.kt",
+      "sha256": "5f3d4e08de42c7be05428e4b62a99cb0577f7bc9ce787f352ffa84083f48df77",
+      "bytes": 1310
+    },
+    {
+      "path": "app/src/test/resources/robolectric.properties",
+      "sha256": "fda2c8e01718d1a0bf2746507b405b089ca31a196861dcc759c79378f1b854cf",
+      "bytes": 7
+    },
+    {
+      "path": "app/schemas/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "app/schemas/ru.dikora.app.data.journal.JournalDatabase/1.json",
+      "sha256": "3d9907cec4a0bff4d560eb641c8b92d5ff8abbaba0208dcd4744d3234c3e6932",
+      "bytes": 10514
+    },
+    {
+      "path": "scripts/check-native-16k.sh",
+      "sha256": "0f7ec57afecc7b34ca283286fb872bf4e300feffb69980b9b05f4ebe02c22f67",
+      "bytes": 1753
+    },
+    {
+      "path": "scripts/check-native-jni.sh",
+      "sha256": "fa6c4d25c84a410cc4104ffe0af63157521494ec9c752a0e6630cced5b04111c",
+      "bytes": 2054
+    },
+    {
+      "path": "scripts/ci/cache-robolectric-sdks.sh",
+      "sha256": "0721f2dada4d27610686ea0c555d5ed9fc17296cb0fdac0041a1631385f6ae5a",
+      "bytes": 3087
+    },
+    {
+      "path": "scripts/ci/test-cache-robolectric-sdks.sh",
+      "sha256": "46d54cd6a41dc5ea97745d17c69bf6c774c8aa3d4d473b46a8e670792f0d17c1",
+      "bytes": 2481
+    },
+    {
+      "path": "scripts/ci/test-native-verification.sh",
+      "sha256": "1feee8d86640112f7aa08e3ab0814b2ea8412f594b2058b1147d1ebb6ed19c7a",
+      "bytes": 2883
+    },
+    {
+      "path": "scripts/import_knowledge_photos.py",
+      "sha256": "15140a382e309e74257edfb50e7377fbe79f80536b59b32d16ca70cea35c2dbd",
+      "bytes": 5918
+    },
+    {
+      "path": "scripts/knowledge/audit_catalog.py",
+      "sha256": "b0539b879f5fb98a9e222ff568872514206185a88c9b0a6cb6b4dab6d1396c77",
+      "bytes": 7208
+    },
+    {
+      "path": "scripts/knowledge/expand_russia.py",
+      "sha256": "24a70cbfd9bc81045784dc134e6183866ebe8773feae5835aba42ef8b412f48d",
+      "bytes": 8175
+    },
+    {
+      "path": "scripts/knowledge/fetch_commons.py",
+      "sha256": "ac3f849933384fe3b3e147082aea01c28e7b7dc984898691bd227ab18c9b1b27",
+      "bytes": 7721
+    },
+    {
+      "path": "scripts/knowledge/photo_policy.py",
+      "sha256": "4d11e10f1f02bd2c50c682ccd95ab496408cb2727be9ea638e84de035c517efd",
+      "bytes": 1160
+    },
+    {
+      "path": "scripts/knowledge/russia-stage-2-photos.tsv",
+      "sha256": "46b94974a8b1318b010b1725e4631a0c4d27ed72f3d9b1f86b7bbb323b530a04",
+      "bytes": 960
+    },
+    {
+      "path": "scripts/knowledge/russia-stage-2-regions.tsv",
+      "sha256": "2e8e8301c36913116ceb28cc4d0b24f290ca41cc49f28ca8124e489318febac0",
+      "bytes": 2328
+    },
+    {
+      "path": "scripts/knowledge/russia-stage-2.tsv",
+      "sha256": "0544d82451b64f043e8ed72fdc990c9fabd5a10b4a5262aacb7f2162a02a2431",
+      "bytes": 19729
+    },
+    {
+      "path": "scripts/knowledge/russia-stage-3-photo-candidates.tsv",
+      "sha256": "407991290880768507a11141de8f8106a1bdce2cdb60da5fa64f854cf5ada7bf",
+      "bytes": 744
+    },
+    {
+      "path": "scripts/knowledge/test_audit_catalog.py",
+      "sha256": "0321012869d8016383405b9ce029665e702d22b867f71a4442bac4637c40d475",
+      "bytes": 5424
+    },
+    {
+      "path": "scripts/knowledge/test_fauna_review28.py",
+      "sha256": "7dc8b36b5a46aa75d33b58c189afbdd125370fc99fc59dc52c4c52de81bd25ac",
+      "bytes": 2015
+    },
+    {
+      "path": "scripts/knowledge/test_fetch_commons.py",
+      "sha256": "d9185f7dfdb358dd53d738df481dcb9648c968866f6483184caed46855cc72ad",
+      "bytes": 1673
+    },
+    {
+      "path": "scripts/knowledge/test_fish_review27.py",
+      "sha256": "bf3868d38e740c43c19bc837c7e3cba1c7f3e7cdbf9c075abf0bb0ae4bb2eb68",
+      "bytes": 2608
+    },
+    {
+      "path": "scripts/knowledge/test_photo_policy.py",
+      "sha256": "c8a5f55d15a07304bffdf75b3754ba0ad14c6eed0f2c09de9ffe66899be7a3dc",
+      "bytes": 1596
+    },
+    {
+      "path": "scripts/knowledge/test_risk_review29.py",
+      "sha256": "4fc8c737b6fd43982ee25684bcc5fbaec9ceb72abeb852c02fb706952536b779",
+      "bytes": 1787
+    },
+    {
+      "path": "scripts/lab/audit_project.py",
+      "sha256": "000fdb56a4a1d4216f7142b7a76fcb456637196280b4123b5ad5103ff8a4945f",
+      "bytes": 6101
+    },
+    {
+      "path": "scripts/lab/compare.py",
+      "sha256": "0d71807aaffe6c1c41fbfd098f41aabc5dcbfc658523798a3d843fcde09b8a4d",
+      "bytes": 2026
+    },
+    {
+      "path": "scripts/lab/run.py",
+      "sha256": "9faca6be11df23e19afd875bc2892be5db19615b81178d6cde4358ff8bff6036",
+      "bytes": 7423
+    },
+    {
+      "path": "scripts/lab/test_compare.py",
+      "sha256": "b21a9583a0dccb9c62a16d635d99a468b14b768afce65b935728f3134288c6c0",
+      "bytes": 1178
+    },
+    {
+      "path": "scripts/local/AiEvidenceChecks.kt",
+      "sha256": "412272b4d0b4bce946d948eab537502231f4f9b43a4b52e2a8d8319995fb96ef",
+      "bytes": 4415
+    },
+    {
+      "path": "scripts/local/BackupSafetyChecks.kt",
+      "sha256": "692b54ccd3534ca883c46f2bf3e89a1a0f178ad9fe3f6fed4f6e67db1a1cecc4",
+      "bytes": 6591
+    },
+    {
+      "path": "scripts/local/GearCareChecks.kt",
+      "sha256": "8666f81d87b12084df5115b601116e237b5f9e677ac4c0572074e8752d209272",
+      "bytes": 3781
+    },
+    {
+      "path": "scripts/local/GearReviewChecks.kt",
+      "sha256": "4ecb152e3716a13c663c33287b12963f733096daf9246e6802b7dd3218cb3547",
+      "bytes": 4761
+    },
+    {
+      "path": "scripts/local/KnowledgeDiscoveryChecks.kt",
+      "sha256": "d9f9a3934fda8e893577224a9e4613cdfa5892009ea956fb88f684754ae1438d",
+      "bytes": 4157
+    },
+    {
+      "path": "scripts/local/LocalJvmChecks.kt",
+      "sha256": "b91e6afdb92aae49bdd69405a7c76cae8ec69f7d2c0b6f4ce020d6012dee0e30",
+      "bytes": 47126
+    },
+    {
+      "path": "scripts/local/MapFieldChecks.kt",
+      "sha256": "09740a32b703e56a16c9acd0752834050a4710f00c5d7094816898ae766a2f0e",
+      "bytes": 8290
+    },
+    {
+      "path": "scripts/local/NavigationChecks.kt",
+      "sha256": "c28b80539c9e3a2223915bdb6afa44f60e368e443394e29ed8f615d5a0a1dc2a",
+      "bytes": 5060
+    },
+    {
+      "path": "scripts/local/PlannerResourceChecks.kt",
+      "sha256": "39c2ef27b7bd4360f9201b5845b637f9a958981c8cae378e0c3ce1e9c07c94ce",
+      "bytes": 2495
+    },
+    {
+      "path": "scripts/local/PrivacySearchChecks.kt",
+      "sha256": "9e8076bb9c5019cdd79fa7afe826f7dffd2299825edd0c360c0f06b48fa65fd9",
+      "bytes": 4330
+    },
+    {
+      "path": "scripts/local/TripHistoryChecks.kt",
+      "sha256": "9347b345873e10bcb4916183a6787bce170b8aee182e2ac02f632165fb4c97bc",
+      "bytes": 4120
+    },
+    {
+      "path": "scripts/local/TripMapChecks.kt",
+      "sha256": "94a45a6d05134671fbccfcce0e990ffdd7a8710420f072dfc23e4c8e04390515",
+      "bytes": 4326
+    },
+    {
+      "path": "scripts/local/WeatherCacheChecks.kt",
+      "sha256": "f97a80a11a716aa40adca6fb13bbcc4b26c927bc30fa3c7a5777945460957500",
+      "bytes": 3338
+    },
+    {
+      "path": "scripts/local/check-ai-evidence.sh",
+      "sha256": "15247c5f5835d1410860e3e66233b4ea071379c851dba395a98a2b95b74c6639",
+      "bytes": 1025
+    },
+    {
+      "path": "scripts/local/check-all.sh",
+      "sha256": "83ab552c880e064a5277f0196fdd0d8409f65852222d73c801a609100b5ebd96",
+      "bytes": 880
+    },
+    {
+      "path": "scripts/local/check-backup-safety.sh",
+      "sha256": "10532e80f75f3235da73f6a5624c87478f5c36585ba78acebc7b5a0aeed394ae",
+      "bytes": 456
+    },
+    {
+      "path": "scripts/local/check-gear-care.sh",
+      "sha256": "8b63631afd81f0d67caf3806c58cd807fc9f04cd72c6e4456a8509b57a9cfad6",
+      "bytes": 502
+    },
+    {
+      "path": "scripts/local/check-gear-review.sh",
+      "sha256": "58d3a8b92f4a830aeef2c79bd68d0330e17394ad3b1d2c028f20144bfb1fbf4b",
+      "bytes": 515
+    },
+    {
+      "path": "scripts/local/check-jvm.sh",
+      "sha256": "614c403f72f904025c61c765c8c0f2c7889f9fd4a77f8c2da5db85c4704c4d39",
+      "bytes": 2599
+    },
+    {
+      "path": "scripts/local/check-knowledge-discovery.sh",
+      "sha256": "ad5a4bc464f6b5266f2730b1e82bde55bbb3d51d347f1d88618977ed95541db4",
+      "bytes": 533
+    },
+    {
+      "path": "scripts/local/check-map-field.sh",
+      "sha256": "60ebebdb8f6f7ce96b5abb12bcda65af678cbf61bd9d807ad4765e78b60bd827",
+      "bytes": 702
+    },
+    {
+      "path": "scripts/local/check-navigation.sh",
+      "sha256": "efc80d0288e0b0eb211e571bf75575e16ed761312c436f6fc551f60f678e42fb",
+      "bytes": 672
+    },
+    {
+      "path": "scripts/local/check-planner-resources.sh",
+      "sha256": "076e830155a53bdeb7bf7ce20ff1f30796bf1e29bc0a157ad0185312fac2e9e7",
+      "bytes": 470
+    },
+    {
+      "path": "scripts/local/check-privacy-search.sh",
+      "sha256": "95818d1d535a23bc12f21ae5379315d35d0d5cff49d064b81bc1ff0ebad10820",
+      "bytes": 615
+    },
+    {
+      "path": "scripts/local/check-trip-history.sh",
+      "sha256": "d977c154a454c9a944bf7729f0f753f66e245f0055d7b31568910ab565bc4228",
+      "bytes": 809
+    },
+    {
+      "path": "scripts/local/check-trip-map.sh",
+      "sha256": "a287567d0ef746f3db54723698b739eabf03099a29a62ee6c78352bf129135df",
+      "bytes": 642
+    },
+    {
+      "path": "scripts/local/check-weather-cache.sh",
+      "sha256": "3528728d324b89f14e7accfee4dc66f39d03e6e87e414662d63c2880e33c0a38",
+      "bytes": 488
+    },
+    {
+      "path": "scripts/local/extract-ai-host-models.py",
+      "sha256": "a1fe5e53b68fdc5208de3810ee5afb670779df2ca67cca180e89ebd0328c201c",
+      "bytes": 1079
+    },
+    {
+      "path": "scripts/local/extract-journal-models.py",
+      "sha256": "9581eac850847ec84fca6c0f4696cc94e8c969cda76b6d6ff31ab79416ac24df",
+      "bytes": 1055
+    }
+  ]
+}

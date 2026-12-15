@@ -1,0 +1,78 @@
+{
+  "checkpoint": "DALVETER_UNIFIED_009",
+  "test_groups": [
+    {
+      "id": "unified-009",
+      "scope": "Kotlin/JVM transport with synthetic HTTP connection + ZIP reader",
+      "status": "PASS",
+      "scenarios": 26,
+      "log": "integration/verification/009/unified-009.log"
+    },
+    {
+      "id": "unified-008-regression",
+      "scope": "Kotlin/JVM map orphan and MET retry regression",
+      "status": "PASS",
+      "scenarios": 28,
+      "log": "integration/verification/009/unified-008-regression.log"
+    },
+    {
+      "id": "met-forecast",
+      "scope": "Kotlin/JVM MET adapter/response/cache transaction",
+      "status": "PASS",
+      "scenarios": 79,
+      "log": "integration/verification/009/met-forecast.log"
+    },
+    {
+      "id": "weather-cache",
+      "scope": "Kotlin/JVM cache/home forecast",
+      "status": "PASS",
+      "scenarios": 45,
+      "log": "integration/verification/009/weather-cache.log"
+    },
+    {
+      "id": "knowledge",
+      "scope": "Python structural catalog tests",
+      "status": "PASS",
+      "scenarios": 29,
+      "log": "integration/verification/009/knowledge.log"
+    },
+    {
+      "id": "project",
+      "scope": "Static XML/JSON/resource/schema/SQLite checks",
+      "status": "PASS",
+      "scenarios": 12,
+      "log": "integration/verification/009/project.log"
+    }
+  ],
+  "total_executed_scenarios": 219,
+  "count_note": "219 completed test case executions across groups; overlap possible; not unique functions. Static asset checks separate. Initial 22-case suite superseded by final 26; not double-counted. Previous 008 results preserved, not re-counted. Final 008 regression log contains complete 28 scenarios although enclosing combined command timed out after execution.",
+  "asset_checks": {
+    "count": 80,
+    "new": 1,
+    "errors": 0,
+    "scope": "Vector byte equality, references, XML; not AAPT2",
+    "log": "integration/verification/009/vectors.log"
+  },
+  "catalog_structural_audit": "PASS; revision 31, 0 integrity errors",
+  "incomplete_groups": [
+    {
+      "id": "jvm",
+      "status": "NOT_COMPLETED",
+      "log": "integration/verification/009/jvm.log"
+    },
+    {
+      "id": "backup-safety",
+      "status": "NOT_COMPLETED",
+      "log": "integration/verification/009/backup-safety.log"
+    }
+  ],
+  "android_build": "BLOCKED: SDK/Gradle distribution unavailable, llama.cpp absent for native",
+  "android_lint": "NOT_RUN",
+  "android_ui_and_device": "NOT_RUN",
+  "robolectric": "NOT_RUN",
+  "weather_live": "NOT_RUN; provider disabled",
+  "native_inference": "NOT_RUN",
+  "complete_restore_android": "BLOCKED; fail-closed",
+  "real_map_tiles_gps": "NOT_RUN",
+  "catalog_editorial_review": "2 scoped evidence checks; 0 fully verified; 163 priority remain"
+}

@@ -1,0 +1,87 @@
+{
+  "checkpoint": "DALVETER_UNIFIED_004",
+  "test_groups": [
+    {
+      "id": "unified004",
+      "scope": "ZIP reader, UTF-8, metadata budget, calendar analytics",
+      "status": "PASS",
+      "scenarios": 30,
+      "log": "integration/verification/004/unified004.log"
+    },
+    {
+      "id": "backup-safety",
+      "scope": "Backup checkpoint and staging",
+      "status": "PASS",
+      "scenarios": 19,
+      "log": "integration/verification/004/backup-safety.log"
+    },
+    {
+      "id": "trip-history",
+      "scope": "Checklist and trip comparisons",
+      "status": "PASS",
+      "scenarios": 23,
+      "log": "integration/verification/004/trip-history.log"
+    },
+    {
+      "id": "privacy-search",
+      "scope": "Privacy and local search",
+      "status": "PASS",
+      "scenarios": 30,
+      "log": "integration/verification/004/privacy-search.log"
+    },
+    {
+      "id": "navigation",
+      "scope": "Navigation regressions",
+      "status": "PASS",
+      "scenarios": 20,
+      "log": "integration/verification/004/navigation.log"
+    },
+    {
+      "id": "project",
+      "scope": "Static project, SQLite schema, resource references",
+      "status": "PASS",
+      "scenarios": 12,
+      "log": "integration/verification/004/project.log"
+    },
+    {
+      "id": "knowledge-tests",
+      "scope": "Catalog and photo policy",
+      "status": "PASS",
+      "scenarios": 23,
+      "log": "integration/verification/004/knowledge-tests.log"
+    },
+    {
+      "id": "mbtiles",
+      "scope": "Host SQLite and bounded raster sample",
+      "status": "PASS",
+      "scenarios": 34,
+      "log": "integration/verification/004/mbtiles.log"
+    },
+    {
+      "id": "jvm",
+      "scope": "General JVM regression suite",
+      "status": "PASS",
+      "scenarios": 128,
+      "log": "integration/verification/004/jvm.log"
+    }
+  ],
+  "total_executed_scenarios": 319,
+  "asset_checks": {
+    "count": 65,
+    "new": 12,
+    "errors": 0,
+    "scope": "Byte equality, XML and source references; not Android rendering",
+    "log": "integration/verification/004/vectors.log"
+  },
+  "catalog_integrity_errors": [],
+  "catalog_editorial_review": "NOT_RUN; queue generated, no verification status changed",
+  "android_build": "NOT_RUN: installed SDK/Gradle unavailable",
+  "android_lint": "NOT_RUN",
+  "android_ui_and_device": "NOT_RUN",
+  "weather_live": "NOT_RUN; provider not configured",
+  "native_inference": "NOT_RUN",
+  "complete_restore_android": "BLOCKED; fail-closed gate retained",
+  "real_map_tiles_gps": "NOT_RUN",
+  "mbtiles": "Host SQLite fixtures, bounded raster sample; no real map, no Android renderer, no full payload decoding",
+  "notes": "Counts are test executions in this update; some suites overlap. ZIP reader and metadata budget tested on JVM; full Android archive auditor not executed. Calendar graph is in source, not rendered on Android."
+}

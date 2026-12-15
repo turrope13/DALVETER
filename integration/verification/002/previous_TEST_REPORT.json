@@ -1,0 +1,106 @@
+{
+  "checkpoint": "UNIFIED_001",
+  "test_groups": [
+    {
+      "id": "project",
+      "scope": "Статический анализ, реальные host SQLite и проверка манифеста",
+      "status": "PASS",
+      "scenarios": 12,
+      "log": "integration/verification/project.log"
+    },
+    {
+      "id": "knowledge_tests",
+      "scope": "Тесты политики энциклопедии",
+      "status": "PASS",
+      "scenarios": 23,
+      "log": "integration/verification/knowledge_tests.log"
+    },
+    {
+      "id": "unified_places",
+      "scope": "Поиск сохранённых мест в основном коде Kotlin/JVM",
+      "status": "PASS",
+      "scenarios": 12,
+      "log": "integration/verification/unified_places.log"
+    },
+    {
+      "id": "map_core",
+      "scope": "Отдельное ядро MAP 007 на Kotlin/JVM",
+      "status": "PASS",
+      "scenarios": 38,
+      "log": "integration/verification/map_core.log"
+    },
+    {
+      "id": "map_field",
+      "scope": "Картография и полевая логика LOCAL 094 на Kotlin/JVM",
+      "status": "PASS",
+      "scenarios": 23,
+      "log": "integration/verification/map_field.log"
+    },
+    {
+      "id": "backup_safety",
+      "scope": "Безопасность резервных копий на хосте",
+      "status": "PASS",
+      "scenarios": 19,
+      "log": "integration/verification/backup_safety.log"
+    },
+    {
+      "id": "ai_evidence",
+      "scope": "Проверка локального поиска и доказательности ответов на JVM",
+      "status": "PASS",
+      "scenarios": 20,
+      "log": "integration/verification/ai_evidence.log"
+    },
+    {
+      "id": "weather_cache",
+      "scope": "Политика погодного кэша на JVM",
+      "status": "PASS",
+      "scenarios": 19,
+      "log": "integration/verification/weather_cache.log"
+    }
+  ],
+  "total_executed_scenarios": 166,
+  "asset_reference_checks": 4772,
+  "asset_reference_errors": 0,
+  "catalog_integrity_errors": [],
+  "catalog_metadata_audit": "PASS; not editorial verification",
+  "android_build": "BLOCKED: SDK/NDK/Gradle absent, network DNS failed",
+  "android_lint": "NOT_RUN",
+  "android_ui_and_device": "NOT_RUN",
+  "real_map_tiles_gps": "NOT_RUN",
+  "native_inference": "NOT_RUN; llama.cpp source absent",
+  "complete_restore_android": "NOT_RUN",
+  "weather_live": "NOT_RUN; default provider not configured",
+  "design_contrast": [
+    {
+      "pair": "light text / surface",
+      "ratio": 15.38,
+      "passes_4_5": true
+    },
+    {
+      "pair": "light secondary text / variant",
+      "ratio": 4.83,
+      "passes_4_5": true
+    },
+    {
+      "pair": "dark text / surface",
+      "ratio": 12.19,
+      "passes_4_5": true
+    },
+    {
+      "pair": "dark secondary text / variant",
+      "ratio": 5.36,
+      "passes_4_5": true
+    },
+    {
+      "pair": "light tertiary / surface",
+      "ratio": 6.29,
+      "passes_4_5": true
+    },
+    {
+      "pair": "original light copper / surface",
+      "ratio": 3.97,
+      "passes_4_5": false
+    }
+  ],
+  "release": "BLOCKED"
+}

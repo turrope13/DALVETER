@@ -1,0 +1,45 @@
+src/test/kotlin/ru/dalveter/map/MapCoreTest.kt:26:39: warning: name shadowed: p
+    test("tile planner budget") { val p=TilePlanner.estimate(TileBounds(34.0,61.7,34.3,61.95),8,14); check(p.tiles>0); check(p.estimatedBytes==p.tiles*20_000); check(!TilePlanner.estimate(TileBounds(-180.0,-85.0,180.0,85.0),0,16).withinEstimate()) }
+                                      ^
+src/test/kotlin/ru/dalveter/map/MapCoreTest.kt:46:161: warning: name shadowed: p
+    test("profile descent and missing samples") { val r=RoutePath(listOf(listOf(RoutePoint(a,20.0),RoutePoint(b,10.0),RoutePoint(a),RoutePoint(b,100.0)))); val p=r.elevationProfile(); check(p.sections.size==2); check(p.lossMeters==10.0) }
+                                                                                                                                                                ^
+PASS zero distance
+PASS one equatorial degree
+PASS antimeridian
+PASS antipodal finite
+PASS invalid coordinates
+PASS east bearing
+PASS undefined bearing
+PASS path length and empty path
+PASS waypoint add/remove and duplicate
+PASS layer toggle
+PASS measurement state
+PASS GPX XML escaping and coordinate order
+PASS offline budget bounds
+PASS tile planner global coverage
+PASS tile planner antimeridian
+PASS tile planner invalid inputs
+PASS tile planner budget
+PASS track requires start
+PASS track rejects poor accuracy
+PASS track rejects older and stationary fixes
+PASS track distance
+PASS pause separates segments
+PASS GPS gaps separate segments
+PASS track GPX timestamps
+PASS direct navigation
+PASS GPX import segments and missing time
+PASS GPX elevation gain
+PASS reverse preserves gaps
+PASS GPX route and timestamps
+PASS GPX rejects DTD
+PASS GPX rejects invalid and empty
+PASS GPX round trip recorded segments
+PASS profile preserves route and missing elevation gaps
+PASS profile descent and missing samples
+PASS route codec round trip
+PASS route codec preserves optional time
+PASS route codec rejects truncation and trailing bytes
+PASS route codec rejects invalid header and point count
+38 tests passed

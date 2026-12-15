@@ -1,0 +1,93 @@
+{
+  "checkpoint": "DALVETER_UNIFIED_007",
+  "test_groups": [
+    {
+      "id": "met-adapter",
+      "scope": "Pure Kotlin synthetic HTTP and compare-and-set snapshot transform",
+      "status": "PASS",
+      "scenarios": 78,
+      "log": "integration/verification/007/met-adapter.log"
+    },
+    {
+      "id": "map-removal",
+      "scope": "Pure JVM operation ordering, simulated I/O failures, temporary files",
+      "status": "PASS",
+      "scenarios": 7,
+      "log": "integration/verification/007/map-removal.log"
+    },
+    {
+      "id": "weather-cache",
+      "scope": "Kotlin/JVM cache and home forecast selection",
+      "status": "PASS",
+      "scenarios": 45,
+      "log": "integration/verification/007/weather-cache.log"
+    },
+    {
+      "id": "backup-safety",
+      "scope": "Kotlin/JVM backup safety",
+      "status": "PASS",
+      "scenarios": 19,
+      "log": "integration/verification/007/backup-safety.log"
+    },
+    {
+      "id": "map-gate",
+      "scope": "Kotlin/JVM map verification exclusion",
+      "status": "PASS",
+      "scenarios": 6,
+      "log": "integration/verification/007/map-gate.log"
+    },
+    {
+      "id": "knowledge",
+      "scope": "Python structural catalogue tests",
+      "status": "PASS",
+      "scenarios": 26,
+      "log": "integration/verification/007/knowledge.log"
+    },
+    {
+      "id": "project",
+      "scope": "Static project resources, XML and SQLite schema",
+      "status": "PASS",
+      "scenarios": 12,
+      "log": "integration/verification/007/project.log"
+    },
+    {
+      "id": "jvm",
+      "scope": "General independent JVM regression; successful standalone rerun after parallel timeout",
+      "status": "PASS",
+      "scenarios": 128,
+      "log": "integration/verification/007/jvm.log"
+    },
+    {
+      "id": "navigation",
+      "scope": "Kotlin/JVM navigation and GPX",
+      "status": "PASS",
+      "scenarios": 25,
+      "log": "integration/verification/007/navigation.log"
+    },
+    {
+      "id": "mbtiles",
+      "scope": "Python synthetic MBTiles and raster diagnostics",
+      "status": "PASS",
+      "scenarios": 34,
+      "log": "integration/verification/007/mbtiles.log"
+    }
+  ],
+  "total_executed_scenarios": 380,
+  "asset_checks": {
+    "count": 68,
+    "new": 3,
+    "errors": 0,
+    "scope": "Vector byte equality, references, XML",
+    "log": "integration/verification/007/vectors.log"
+  },
+  "android_build": "NOT_RUN: installed SDK/Gradle unavailable",
+  "android_lint": "NOT_RUN",
+  "android_ui_and_device": "NOT_RUN",
+  "robolectric": "NOT_RUN: two new persistence tests and corrected four existing forecast fixtures",
+  "weather_live": "NOT_RUN: network disabled; response CAS transform wired to repository and optional JSON metadata; Android SharedPreferences and durable backoff unverified",
+  "native_inference": "NOT_RUN",
+  "complete_restore_android": "BLOCKED; fail-closed retained",
+  "real_map_tiles_gps": "NOT_RUN",
+  "catalog_editorial_review": "Not changed; revision 30",
+  "notes": "Suites overlap; the interrupted initial parallel JVM execution is excluded, completed standalone rerun counted once. Map removal failure ordering is not a crash-proof cross-file transaction. No publication."
+}
