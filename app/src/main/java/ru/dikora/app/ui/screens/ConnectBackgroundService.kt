@@ -1,7 +1,11 @@
 package ru.dikora.app.ui.screens
 
 import android.Manifest
-import android.app.*
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.app.Service
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -11,12 +15,32 @@ import android.os.IBinder
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
-import kotlinx.coroutines.*
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.sync.withLock
 import ru.dikora.app.MainActivity
-import ru.dikora.app.data.connect.*
+import ru.dikora.app.data.connect.BACKGROUND_LAUNCH_WINDOW_MS
+import ru.dikora.app.data.connect.ConnectBackgroundLease
+import ru.dikora.app.data.connect.ConnectCadence
+import ru.dikora.app.data.connect.ConnectGroup
+import ru.dikora.app.data.connect.ConnectGroupMonitor
+import ru.dikora.app.data.connect.ConnectLiveRecorder
+import ru.dikora.app.data.connect.ConnectMonitor
+import ru.dikora.app.data.connect.ConnectRetry
+import ru.dikora.app.data.connect.ConnectZone
+import ru.dikora.app.data.connect.TelemetrySnapshot
+import ru.dikora.app.data.connect.TraccarDecoder
+import ru.dikora.app.data.connect.TraccarEndpoint
 import java.time.Instant
 
 private const val RUN_CHANNEL="dalveter_connect_run_v1"
@@ -26,6 +50,9 @@ private const val ALERT_NOTIFICATION=61500
 private const val ACTION_START="ru.dikora.app.connect.START"
 private const val ACTION_STOP="ru.dikora.app.connect.STOP"
 private const val SESSION="session"
+private const val ALERT_NOTIFICATION_COUNT=50
+private const val MONITOR_TICK_MS=1000L
+private const val MILLIS_PER_SECOND=1000L
 
 /** Main-thread-only Android bridge. Secrets are never placed in an Intent, notification or disk. */
 internal object ConnectBackground {
@@ -44,9 +71,15 @@ internal object ConnectBackground {
     }
     fun notificationsAvailable(context: Context): Boolean {
         val manager=requireNotNull(context.getSystemService(NotificationManager::class.java))
-        return (Build.VERSION.SDK_INT<33 || context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)==PackageManager.PERMISSION_GRANTED) &&
-            manager.areNotificationsEnabled() && (manager.getNotificationChannel(RUN_CHANNEL)?.importance ?: NotificationManager.IMPORTANCE_NONE)!=NotificationManager.IMPORTANCE_NONE && (manager.getNotificationChannel(ALERT_CHANNEL)?.importance ?: NotificationManager.IMPORTANCE_NONE)!=NotificationManager.IMPORTANCE_NONE
+        val permissionGranted = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+            context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
+        return permissionGranted && manager.areNotificationsEnabled() &&
+            channelEnabled(manager, RUN_CHANNEL) && channelEnabled(manager, ALERT_CHANNEL)
     }
+    private fun channelEnabled(manager: NotificationManager, id: String): Boolean =
+        (manager.getNotificationChannel(id)?.importance ?: NotificationManager.IMPORTANCE_NONE) !=
+            NotificationManager.IMPORTANCE_NONE
+
     fun start(context: Context, dogId: String, endpoint: String, token: String, device: Long, zone: ConnectZone?, record: Boolean = false, cadence: ConnectCadence = ConnectCadence.STANDARD): Boolean {
         val group=runCatching { ConnectGroup(mapOf(device to dogId),zone?.let { mapOf(dogId to it) }.orEmpty()) }.getOrNull() ?: return false
         return startGroup(context,endpoint,token,group,record,cadence)
@@ -64,7 +97,7 @@ internal object ConnectBackground {
                     pending=null
                     _state.value=State(message="Запуск фоновой сессии не подтверждён")
                 }
-            },30_000L)
+            },BACKGROUND_LAUNCH_WINDOW_MS)
             true
         } catch (_: Exception) { finish(v.id,"Не удалось запустить фоновую сессию"); false }
     }
@@ -132,7 +165,7 @@ class ConnectBackgroundService: Service() {
         try {
             require(ConnectBackground.notificationsAvailable(this))
             val notification=runningNotification(id,"Ожидание координат GPS")
-            if(Build.VERSION.SDK_INT>=29) startForeground(RUN_NOTIFICATION,notification,ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC)
+            if(Build.VERSION.SDK_INT>=Build.VERSION_CODES.Q) startForeground(RUN_NOTIFICATION,notification,ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC)
             else startForeground(RUN_NOTIFICATION,notification)
         } catch(_: Exception) { halt("Фоновая сессия недоступна"); return START_NOT_STICKY }
         val m: ConnectGroupMonitor
@@ -174,7 +207,7 @@ class ConnectBackgroundService: Service() {
             try {
                 while(ConnectBackground.active(id)) {
                     if(!ConnectBackground.notificationsAvailable(this@ConnectBackgroundService)) { halt("Уведомления отключены"); return@launch }
-                    publish(m.tick(Instant.now())); delay(1000)
+                    publish(m.tick(Instant.now())); delay(MONITOR_TICK_MS)
                 }
                 halt("Срок фоновой сессии истёк")
             } catch(e: CancellationException) { throw e } catch(_: Exception) { halt("Фоновая проверка остановлена") }
@@ -201,7 +234,7 @@ class ConnectBackgroundService: Service() {
                         publish(m.tick(Instant.now()))
                     }
                     if(decision.stopped) { halt(decision.safeText()); return@launch }
-                    delay(requireNotNull(decision.delaySeconds)*1000)
+                    delay(requireNotNull(decision.delaySeconds)*MILLIS_PER_SECOND)
                 }
             } catch(e: CancellationException) { throw e } catch(_: Exception) { halt("Фоновая синхронизация остановлена") }
         }
@@ -231,7 +264,7 @@ class ConnectBackgroundService: Service() {
         try {
             scope.cancel()
             monitor?.stop()
-            repeat(50) { manager.cancel(ALERT_NOTIFICATION+it) }
+            repeat(ALERT_NOTIFICATION_COUNT) { manager.cancel(ALERT_NOTIFICATION+it) }
         } finally {
             super.onDestroy()
         }

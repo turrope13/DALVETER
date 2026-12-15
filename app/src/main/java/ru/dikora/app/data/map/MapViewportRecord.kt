@@ -19,14 +19,22 @@ internal object MapViewportRecord {
     }
 
     fun decode(mapId: String, values: Map<String, *>): MapViewport? {
-        if (mapId.isBlank()) return null
-        val prefix = "viewport.$mapId."
-        val latitude = (values[prefix + "lat"] as? String)?.toDoubleOrNull() ?: return null
-        val longitude = (values[prefix + "lon"] as? String)?.toDoubleOrNull() ?: return null
+        val prefix = mapId.takeIf(String::isNotBlank)?.let { "viewport.$it." } ?: return null
+        val center = decodeCenter(prefix, values) ?: return null
         val zoom = values[prefix + "zoom"] as? Int ?: return null
-        val rotationKey = prefix + "rotation"
-        val rotation = if (values.containsKey(rotationKey)) values[rotationKey] as? Float ?: return null else 0f
-        return MapViewport(PlaceCoordinates(latitude, longitude), zoom, rotation).takeIf(::valid)
+        val rotation = decodeRotation(prefix, values) ?: return null
+        return MapViewport(center, zoom, rotation).takeIf(::valid)
+    }
+
+    private fun decodeCenter(prefix: String, values: Map<String, *>): PlaceCoordinates? {
+        val latitude = (values[prefix + "lat"] as? String)?.toDoubleOrNull()
+        val longitude = (values[prefix + "lon"] as? String)?.toDoubleOrNull()
+        return if (latitude != null && longitude != null) PlaceCoordinates(latitude, longitude) else null
+    }
+
+    private fun decodeRotation(prefix: String, values: Map<String, *>): Float? {
+        val key = prefix + "rotation"
+        return if (values.containsKey(key)) values[key] as? Float else 0f
     }
 
     private fun valid(viewport: MapViewport): Boolean =

@@ -100,33 +100,40 @@ class LocalStore internal constructor(private val preferences: SharedPreferences
                 return@synchronized PlaceUpdateResult.Rejected(error.message ?: "Изменение места отклонено.")
             }
             val encoded = try {
-                require(updated.all { place -> place.photoFileNames.all(::isSafeLocalPhotoName) }) {
-                    "Имя файла фотографии недопустимо."
-                }
-                validatePlaceIds(updated)
-                val document = JSONArray().apply { updated.forEach { put(it.toJson()) } }.toString()
-                require(decodePlaceDocument(document, forMutation = true) == updated) {
-                    "Новые данные мест не проходят проверку формата."
-                }
-                document
+                encodePlaceUpdate(updated)
             } catch (error: Exception) {
                 return@synchronized PlaceUpdateResult.Rejected(error.message ?: "Не удалось подготовить запись мест.")
             }
-            try {
-                // From this point onward even an exception may leave changed metadata.
-                val committed = preferences.edit().putString(KEY_PLACES, encoded).commit()
-                val observed = loadPlacesUnsafe()
-                if (committed && readPlacesDocument() == encoded &&
-                    observed is PlaceLoadResult.Success && observed.places == updated
-                ) {
-                    PlaceUpdateResult.Updated(updated)
-                } else {
-                    PlaceUpdateResult.WriteFailed("Запись мест на диск не подтверждена. Проверь данные перед повтором.")
-                }
-            } catch (error: Exception) {
-                PlaceUpdateResult.WriteFailed("Результат записи мест не подтверждён: " + (error.message ?: "ошибка хранилища"))
-            }
+            commitPlaceUpdate(encoded, updated)
         }
+    }
+
+    private fun encodePlaceUpdate(updated: List<PlaceEntry>): String {
+        require(updated.all { place -> place.photoFileNames.all(::isSafeLocalPhotoName) }) {
+            "Имя файла фотографии недопустимо."
+        }
+        validatePlaceIds(updated)
+        val document = JSONArray().apply { updated.forEach { put(it.toJson()) } }.toString()
+        require(decodePlaceDocument(document, forMutation = true) == updated) {
+            "Новые данные мест не проходят проверку формата."
+        }
+        return document
+    }
+
+    /** Caller retains the store lock and ordinary restore admission through readback. */
+    private fun commitPlaceUpdate(encoded: String, updated: List<PlaceEntry>): PlaceUpdateResult = try {
+        val committed = preferences.edit().putString(KEY_PLACES, encoded).commit()
+        val observed = loadPlacesUnsafe()
+        val matchingRows = observed is PlaceLoadResult.Success && observed.places == updated
+        if (committed && readPlacesDocument() == encoded && matchingRows) {
+            PlaceUpdateResult.Updated(updated)
+        } else {
+            PlaceUpdateResult.WriteFailed("Запись мест на диск не подтверждена. Проверь данные перед повтором.")
+        }
+    } catch (error: Exception) {
+        PlaceUpdateResult.WriteFailed(
+            "Результат записи мест не подтверждён: " + (error.message ?: "ошибка хранилища")
+        )
     }
 
     private fun readPlacesDocument(): String = preferences.getString(KEY_PLACES, "[]")
@@ -163,7 +170,8 @@ class LocalStore internal constructor(private val preferences: SharedPreferences
             require(!has(key) || opt(key) is String) { "Некорректное текстовое поле места." }
         }
         val timestamp = opt("createdAt")
-        require(!has("createdAt") || timestamp is Int || timestamp is Long) {
+        val integralTimestamp = timestamp is Int || timestamp is Long
+        require(!has("createdAt") || integralTimestamp) {
             "Некорректное время создания места."
         }
     }

@@ -8,12 +8,19 @@ data class PersonalTrackFix(val coordinates: PlaceCoordinates, val elapsedNanos:
 
 /** Reject unusable observations before creating a local track or continuation copy. */
 internal fun PersonalTrackFix.isUsableAt(nowNanos: Long, notBeforeNanos: Long = 0L): Boolean =
-    notBeforeNanos >= 0L && elapsedNanos >= notBeforeNanos && nowNanos >= elapsedNanos &&
-        nowNanos - elapsedNanos <= TRACK_MAX_AGE_NANOS &&
-        CoordinateValidator.isValid(coordinates.latitude, coordinates.longitude) &&
-        accuracyMeters.isFinite() && accuracyMeters in 0f..50f
+    hasFreshTimestamp(nowNanos, notBeforeNanos) && hasUsablePosition()
+
+private fun PersonalTrackFix.hasFreshTimestamp(nowNanos: Long, notBeforeNanos: Long): Boolean =
+    notBeforeNanos >= 0L && elapsedNanos in notBeforeNanos..nowNanos &&
+        nowNanos - elapsedNanos <= TRACK_MAX_AGE_NANOS
+
+private fun PersonalTrackFix.hasUsablePosition(): Boolean =
+    CoordinateValidator.isValid(coordinates.latitude, coordinates.longitude) &&
+        accuracyMeters.isFinite() && accuracyMeters in 0f..TRACK_MAX_ACCURACY_METERS
 
 private const val TRACK_MAX_AGE_NANOS = 10_000_000_000L
+private const val TRACK_MAX_ACCURACY_METERS = 50f
+private const val MIN_MOVEMENT_METERS = 5.0
 
 enum class PersonalTrackDecision { RECORDED, TOO_SOON, TOO_CLOSE, REJECTED, OUT_OF_ORDER, PAUSED, FULL }
 
@@ -56,7 +63,7 @@ class PersonalTrackRecorder(private val maxPoints: Int = 10_000) {
         if (isFull) return PersonalTrackDecision.FULL
         if (paused) return PersonalTrackDecision.PAUSED
         val t = fix.elapsedNanos
-        if (nowNanos < 0 || lastNow?.let { nowNanos < it } == true || t < 0 || t > nowNanos) {
+        if (nowNanos < 0 || lastNow?.let { nowNanos < it } == true || t !in 0..nowNanos) {
             markGap(); return PersonalTrackDecision.REJECTED
         }
         lastNow = nowNanos
@@ -73,7 +80,7 @@ class PersonalTrackRecorder(private val maxPoints: Int = 10_000) {
                 markGap(); return PersonalTrackDecision.REJECTED
             }
             // Avoid accumulating small stationary jitter. This is a heuristic, not a confidence guarantee.
-            if (leg.meters < maxOf(5.0, previous.accuracyMeters.toDouble(), fix.accuracyMeters.toDouble()))
+            if (leg.meters < maxOf(MIN_MOVEMENT_METERS, previous.accuracyMeters.toDouble(), fix.accuracyMeters.toDouble()))
                 return PersonalTrackDecision.TOO_CLOSE
             distance += leg.meters
         } else {
