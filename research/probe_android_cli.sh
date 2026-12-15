@@ -3,7 +3,7 @@
 set -euo pipefail
 umask 077
 version=1.1.17205650
-fingerprint=4CCA1EAF950CEE4AB83976DCA040830F7FAC5991
+fingerprint=EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796
 test "$(uname -s)" = Linux
 test "$(uname -m)" = x86_64
 work="$(mktemp -d)"
@@ -13,10 +13,13 @@ chmod 700 "$work/gnupg"
 export GNUPGHOME="$work/gnupg"
 curl --fail --silent --show-error --proto '=https' --max-time 45 -o "$work/google.asc" https://dl.google.com/linux/linux_signing_key.pub
 gpg --batch --import "$work/google.asc"
-gpg --batch --with-colons --fingerprint "$fingerprint" | grep -q "^fpr:::::::::$fingerprint:"
+gpg --batch --with-colons --fingerprint "$fingerprint" > "$work/fingerprint.txt"
+grep -q "^fpr:::::::::$fingerprint:" "$work/fingerprint.txt"
 gpg --batch --export "$fingerprint" > "$work/google.gpg"
 test -s "$work/google.gpg"
 printf 'deb [arch=amd64 signed-by=%s] https://dl.google.com/android/cli/latest/debian/ stable main\n' "$work/google.gpg" > "$work/sources.list"
+printf 'Dir::Etc::parts "-";\nDir::Etc::main "-";\n' > "$work/apt.conf"
+export APT_CONFIG="$work/apt.conf"
 opts=(-o "Dir::Etc::sourcelist=$work/sources.list" -o Dir::Etc::sourceparts=- -o "Dir::State::lists=$work/lists" -o "Dir::Cache=$work/cache" -o "APT::Sandbox::User=$(id -un)" -o Acquire::AllowInsecureRepositories=false -o Acquire::AllowDowngradeToInsecureRepositories=false -o APT::Get::AllowUnauthenticated=false -o Acquire::Retries=0 -o Acquire::https::Timeout=30 -o APT::Update::Error-Mode=any)
 apt-get "${opts[@]}" update
 # Require the documented exact release, allowing only a Debian packaging revision.

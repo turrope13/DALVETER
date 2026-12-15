@@ -13,3 +13,6 @@ New probe uses a temporary APT state, scoped signed-by keyring, strict authentic
 A new bounded workflow runs only on its own files in the Super Lab branch or manual dispatch. No automatic APK/AAB, emulator, device, model, SDK installation or paid service. External plugins still require separate verification. The live result is pending until CI provides evidence.
 
 Previous phase: research integrity job 152812163225 and Python safety lint run 49619941008 succeeded. Kotlin-style failure from run 49619010098 remains open.
+
+## First experiment: FAIL
+Run 49620489028 passed syntax, then rejected the key because the initial fingerprint was obsolete. Google explicitly lists EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796 as active primary and 4CCA1EAF950CEE4AB83976DCA040830F7FAC5991 as obsolete. Corrected the pin and isolated APT configuration from system hooks. Signature checks remain mandatory. No CLI executed in the first run.
