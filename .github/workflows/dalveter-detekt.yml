@@ -6,6 +6,8 @@ on:
       - '.github/workflows/dalveter-detekt.yml'
       - 'app/src/main/java/**/*.kt'
       - 'app/src/test/java/**/*.kt'
+      - 'research/detekt_triage.py'
+      - 'research/test_detekt_triage.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -27,21 +29,16 @@ jobs:
           curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 120 --output "$RUNNER_TEMP/detekt.jar" https://github.com/detekt/detekt/releases/download/v1.23.8/detekt-cli-1.23.8-all.jar
           printf '%s  %s\n' 2ce2ff952e150baf28a29cda70a363b0340b3e81a55f43e51ec5edffc3d066c1 "$RUNNER_TEMP/detekt.jar" | sha256sum -c -
           java -jar "$RUNNER_TEMP/detekt.jar" --version
+      - name: Test report summarizer
+        run: python3 -m unittest discover -s research -p test_detekt_triage.py -v
       - name: Analyze Kotlin and summarize rule counts without Gradle
         shell: bash
         run: |
           set -euo pipefail
           rc=0
-          java -jar "$RUNNER_TEMP/detekt.jar" --input app/src/main/java,app/src/test/java --report "xml:$RUNNER_TEMP/detekt.xml" > "$RUNNER_TEMP/detekt.log" 2>&1 || rc=$?
+          java -jar "$RUNNER_TEMP/detekt.jar" --input app/src/main/java,app/src/test/java --base-path "$GITHUB_WORKSPACE" --report "xml:$RUNNER_TEMP/detekt.xml" > "$RUNNER_TEMP/detekt.log" 2>&1 || rc=$?
           if [[ -s "$RUNNER_TEMP/detekt.xml" ]]; then
-            python3 - "$RUNNER_TEMP/detekt.xml" <<'PY'
-          import sys, xml.etree.ElementTree as ET
-          from collections import Counter
-          errors = ET.parse(sys.argv[1]).findall(".//error")
-          print("Findings:", len(errors))
-          for rule, count in Counter(e.get("source", "unknown") for e in errors).most_common():
-              print(rule, count)
-          PY
+            python3 research/detekt_triage.py "$RUNNER_TEMP/detekt.xml"
           else
             tail -n 30 "$RUNNER_TEMP/detekt.log"
           fi
