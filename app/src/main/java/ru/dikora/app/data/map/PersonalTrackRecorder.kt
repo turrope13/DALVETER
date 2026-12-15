@@ -60,8 +60,14 @@ class PersonalTrackRecorder(private val maxPoints: Int = 10_000) {
 
     /** Times must be from the same monotonic clock and boot, not wall-clock timestamps. */
     fun observe(fix: PersonalTrackFix, nowNanos: Long): PersonalTrackDecision {
-        if (isFull) return PersonalTrackDecision.FULL
-        if (paused) return PersonalTrackDecision.PAUSED
+        return when {
+            isFull -> PersonalTrackDecision.FULL
+            paused -> PersonalTrackDecision.PAUSED
+            else -> observeActive(fix, nowNanos)
+        }
+    }
+
+    private fun observeActive(fix: PersonalTrackFix, nowNanos: Long): PersonalTrackDecision {
         val t = fix.elapsedNanos
         if (nowNanos < 0 || lastNow?.let { nowNanos < it } == true || t !in 0..nowNanos) {
             markGap(); return PersonalTrackDecision.REJECTED
@@ -74,22 +80,31 @@ class PersonalTrackRecorder(private val maxPoints: Int = 10_000) {
         if (lastSeen?.let { t - it > MAX_GAP } == true) markGap()
         lastSeen = t
         val previous = segments.lastOrNull()?.lastOrNull()
-        if (!gap && previous != null) {
-            if (t - previous.elapsedNanos < MIN_INTERVAL) return PersonalTrackDecision.TOO_SOON
-            val leg = OfflineGeodesy.leg(previous.coordinates, fix.coordinates) ?: run {
-                markGap(); return PersonalTrackDecision.REJECTED
+        val decision = if (!gap && previous != null) extendSegment(previous, fix)
+            else {
+                segments.add(ArrayList())
+                PersonalTrackDecision.RECORDED
             }
-            // Avoid accumulating small stationary jitter. This is a heuristic, not a confidence guarantee.
-            if (leg.meters < maxOf(MIN_MOVEMENT_METERS, previous.accuracyMeters.toDouble(), fix.accuracyMeters.toDouble()))
-                return PersonalTrackDecision.TOO_CLOSE
-            distance += leg.meters
-        } else {
-            segments.add(ArrayList())
+        if (decision == PersonalTrackDecision.RECORDED) {
+            segments.last().add(fix)
+            count++
+            gap = false
         }
-        segments.last().add(fix)
-        count++
-        gap = false
-        return PersonalTrackDecision.RECORDED
+        return decision
+    }
+
+    private fun extendSegment(previous: PersonalTrackFix, fix: PersonalTrackFix): PersonalTrackDecision {
+        if (fix.elapsedNanos - previous.elapsedNanos < MIN_INTERVAL) return PersonalTrackDecision.TOO_SOON
+        val leg = OfflineGeodesy.leg(previous.coordinates, fix.coordinates) ?: run {
+            markGap()
+            return PersonalTrackDecision.REJECTED
+        }
+        // Avoid accumulating stationary jitter; this is a heuristic, not a confidence guarantee.
+        val threshold = maxOf(MIN_MOVEMENT_METERS, previous.accuracyMeters.toDouble(), fix.accuracyMeters.toDouble())
+        return if (leg.meters < threshold) PersonalTrackDecision.TOO_CLOSE else {
+            distance += leg.meters
+            PersonalTrackDecision.RECORDED
+        }
     }
 
     /** Detached copies: subsequent recording cannot mutate an earlier snapshot. */

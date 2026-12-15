@@ -104,5 +104,35 @@ fun main() {
             check(dest.toByteArray().contentEquals(bytes))
         } finally { root.deleteRecursively() }
     }
+    test("caught validation cancellation is still fatal before destination") {
+        scenario { root ->
+            val failure = CancellationException("validation cancelled")
+            var cancel = false
+            val error = runCatching {
+                verifiedBackupExport(root, bytes.size.toLong(), { it.write(bytes) }, { input ->
+                    check(input.read() == bytes[0].toInt())
+                    cancel = true
+                    check(runCatching { input.read(ByteArray(32)) }.exceptionOrNull() === failure)
+                    cancel = false
+                }, { error("unexpected destination") }, { error("unexpected readback") },
+                    { if (cancel) throw failure })
+            }.exceptionOrNull()
+            check(error === failure)
+        }
+    }
+    test("validation skip is cancellable") {
+        scenario { root ->
+            val failure = CancellationException("skip cancelled")
+            var cancel = false
+            val error = runCatching {
+                verifiedBackupExport(root, bytes.size.toLong(), { it.write(bytes) }, { input ->
+                    cancel = true
+                    try { input.skip(100) } finally { cancel = false }
+                }, { error("unexpected destination") }, { error("unexpected readback") },
+                    { if (cancel) throw failure })
+            }.exceptionOrNull()
+            check(error === failure)
+        }
+    }
     println("Verified backup export: $count scenarios passed")
 }

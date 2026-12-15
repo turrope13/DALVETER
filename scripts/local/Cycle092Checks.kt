@@ -168,5 +168,17 @@ fun main() {
         check(r.readExact(ByteArray(zip64)))
         readZipDirectoryEnd(r,count.toLong(),cdSize,cdOffset)
     }
+    test("ZIP64 offset accepts unrelated zero-length fields on both sides") {
+        val extra = byteArrayOf(2, 0, 0, 0) + offsetExtra(Long.MAX_VALUE) + byteArrayOf(3, 0, 0, 0)
+        check(resolveZipLocalOffset(0xFFFFFFFFL, 2, 2, extra) == Long.MAX_VALUE)
+    }
+    test("ZIP64 offset rejects unrelated malformed field after valid offset") {
+        rejects { resolveZipLocalOffset(0xFFFFFFFFL, 2, 2, offsetExtra(5) + byteArrayOf(2, 0, 1, 0)) }
+    }
+    test("classic ZIP rejects mismatched per-disk and total entries") {
+        val f = footer(false)
+        f[10] = 3
+        rejects { verifyFooter(f) }
+    }
     println("RESULT $passed passed")
 }

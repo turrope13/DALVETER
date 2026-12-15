@@ -2,11 +2,13 @@ package ru.dikora.app.data.backup
 
 import java.io.Closeable
 import java.io.File
+import java.io.FilterInputStream
 import java.io.IOException
 import java.io.InputStream
 import java.io.OutputStream
 import java.nio.file.Files
 import java.nio.file.LinkOption
+import java.nio.file.Path
 import java.nio.file.StandardOpenOption
 import java.security.MessageDigest
 
@@ -96,6 +98,54 @@ internal fun backupByteEvidence(input: InputStream, limit: Long, output: OutputS
     } finally { buffer.fill(0) }
 }
 
+/** Cancellation is sticky even if a validator catches an interrupted read.
+ * Preserve the exact cancellation/error instead of accepting a partially validated file. */
+private class CheckedValidationInput(
+    input: InputStream,
+    private val checkCancellation: () -> Unit
+) : FilterInputStream(input) {
+    private var failure: Throwable? = null
+
+    private inline fun <T> guardedRead(block: () -> T): T {
+        requireHealthy()
+        return try {
+            checkCancellation()
+            val result = block()
+            checkCancellation()
+            result
+        } catch (error: Throwable) {
+            failure = error
+            throw error
+        }
+    }
+
+    override fun read(): Int = guardedRead { super.read() }
+    override fun read(b: ByteArray, off: Int, len: Int): Int =
+        guardedRead { super.read(b, off, len) }
+    override fun skip(n: Long): Long = guardedRead { super.skip(n) }
+    override fun reset() = guardedRead { super.reset() }
+
+    fun requireHealthy() { failure?.let { throw it } }
+}
+
+private fun createStagedBackup(
+    staged: Path, maxBytes: Long, create: (OutputStream) -> Unit, checkCancellation: () -> Unit
+): BackupByteEvidence =
+    Files.newOutputStream(staged, StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE).use { output ->
+        val bounded = LimitedBackupOutput(output, maxBytes, checkCancellation)
+        bounded.use(create)
+        bounded.evidence()
+    }
+
+private fun validateStagedBackup(staged: Path, validate: (InputStream) -> Unit, checkCancellation: () -> Unit) {
+    Files.newInputStream(staged, LinkOption.NOFOLLOW_LINKS).use { input ->
+        val checked = CheckedValidationInput(input, checkCancellation)
+        validate(checked)
+        checked.requireHealthy()
+    }
+    checkCancellation()
+}
+
 /** Stage and validate before touching the destination. The destination may still be partial
  * if the provider fails during transfer. A matching readback proves bytes, not durable remote
  * storage or restore readiness. Root must be the application's private cache. */
@@ -123,13 +173,9 @@ internal fun verifiedBackupExport(
     }
     return cleanup.use {
         // Hash while creating the compressed stream; avoid a separate full-file read before validation.
-        val expected = Files.newOutputStream(staged, StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE).use { output ->
-            val bounded = LimitedBackupOutput(output, maxBytes, checkCancellation)
-            bounded.use(create)
-            bounded.evidence()
-        }
+        val expected = createStagedBackup(staged, maxBytes, create, checkCancellation)
         if (expected.size == 0L) throw IOException("Временный архив пуст.")
-        Files.newInputStream(staged, LinkOption.NOFOLLOW_LINKS).use(validate)
+        validateStagedBackup(staged, validate, checkCancellation)
         if (evidence(expected.size) != expected) throw IOException("Временный архив изменился при проверке.")
         checkCancellation()
         openDestination().use { output ->
