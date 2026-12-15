@@ -1,6 +1,7 @@
 package ru.dikora.app.data.connect
 
 import java.io.*
+import ru.dikora.app.data.backup.withRestoreDocumentWrite
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption
 import java.nio.file.LinkOption
@@ -29,6 +30,10 @@ class ConnectStore(private val root: File, private val protection: ConnectPrefer
         private fun invalidate(file: File) { counts.remove(cacheKey(file)) }
         private fun invalidateTree(dir: File) { val prefix=cacheKey(dir)+File.separator; counts.keys.removeAll { it.startsWith(prefix) } }
     }
+    // Admission precedes the shared store lock, including the legacy preference migration.
+    private fun <T> writing(block: () -> T): T =
+        withRestoreDocumentWrite({ error("Запись временно заблокирована.") }) { synchronized(lock) { block() } }
+
     private fun directory(id: String): File { require(id.matches(Regex("[a-zA-Z0-9-]{1,64}"))); return File(root,id) }
     fun profiles(): List<DogProfile> = synchronized(lock) { root.listFiles().orEmpty().filter { it.isDirectory && it.name.matches(Regex("[a-zA-Z0-9-]{1,64}")) && File(it,"profile.bin").isFile }.map { dir ->
         DataInputStream(ByteArrayInputStream(readBoundedProfile(File(dir,"profile.bin")))).use { input ->
@@ -36,15 +41,15 @@ class ConnectStore(private val root: File, private val protection: ConnectPrefer
         }
     }.sortedBy { it.name.lowercase() } }
     private fun writeProfile(dir: File, dog: DogProfile) = atomic(File(dir,"profile.bin")) { stream -> DataOutputStream(stream).apply { writeInt(1); writeUTF(dog.name); writeUTF(dog.family.name); writeUTF(dog.model); flush() } }
-    fun add(name: String, family: DeviceFamily, model: String): DogProfile = synchronized(lock) {
+    fun add(name: String, family: DeviceFamily, model: String): DogProfile = writing {
         require(profiles().size<50) { "Не более 50 профилей" }; val dog=DogProfile(UUID.randomUUID().toString(),name.trim(),family,model.trim())
         val dir=directory(dog.id); require(dir.mkdirs()); try { writeProfile(dir,dog) } catch(e: Exception) { dir.deleteRecursively(); throw e }; dog
     }
-    fun edit(id: String,name: String,family: DeviceFamily,model: String): DogProfile = synchronized(lock) {
+    fun edit(id: String,name: String,family: DeviceFamily,model: String): DogProfile = writing {
         val dir=directory(id); require(File(dir,"profile.bin").isFile); val dog=DogProfile(id,name.trim(),family,model.trim()); writeProfile(dir,dog); dog
     }
     /** Local-only configuration. Deliberately excluded from portable backups. */
-    fun devicePreferences(id: String): ConnectDevicePreferences? = synchronized(lock) {
+    fun devicePreferences(id: String): ConnectDevicePreferences? = writing {
         val dir=directory(id); require(File(dir,"profile.bin").isFile)
         val file=File(dir,"device-preferences.bin")
         if(!file.exists()) null else {
@@ -58,7 +63,7 @@ class ConnectStore(private val root: File, private val protection: ConnectPrefer
             }
         }
     }
-    fun saveDevicePreferences(id: String, preferences: ConnectDevicePreferences) = synchronized(lock) {
+    fun saveDevicePreferences(id: String, preferences: ConnectDevicePreferences) = writing {
         val dir=directory(id); require(File(dir,"profile.bin").isFile)
         val plain=encodeConnectPreferences(preferences)
         try {
@@ -67,7 +72,7 @@ class ConnectStore(private val root: File, private val protection: ConnectPrefer
             atomic(File(dir,"device-preferences.bin")) { it.write(bytes) }
         } finally { plain.fill(0) }
     }
-    fun clearDevicePreferences(id: String) = synchronized(lock) {
+    fun clearDevicePreferences(id: String) = writing {
         val dir=directory(id); require(File(dir,"profile.bin").isFile)
         val file=File(dir,"device-preferences.bin"); if(file.exists()) check(file.delete())
     }
@@ -89,17 +94,17 @@ class ConnectStore(private val root: File, private val protection: ConnectPrefer
         counts[cacheKey(file)]=CountStamp(a.size(),a.lastModifiedTime(),a.fileKey(),count)
     }
     private fun hash(bytes: ByteArray)=MessageDigest.getInstance("SHA-256").digest(bytes)
-    fun importTrack(id: String, bytes: ByteArray, check: () -> Unit = {}): List<DogTrack> = synchronized(lock) {
+    fun importTrack(id: String, bytes: ByteArray, check: () -> Unit = {}): List<DogTrack> = writing {
         val dir=directory(id); require(File(dir,"profile.bin").isFile); val tracks=parseDogGpx(bytes,check); val existing=files(dir)
         val digest=hash(bytes); val old=mutableListOf<DogTrack>(); var duplicate=false
         existing.forEach { f -> check(); val original=readFile(f,check); if(hash(original).contentEquals(digest)) duplicate=true; old.addAll(parseDogGpx(original,check)) }
-        if(duplicate) return@synchronized old.toList()
+        if(duplicate) return@writing old.toList()
         require(existing.size<CONNECT_MAX_SESSIONS) { "Лимит файлов истории достигнут" }; require(old.sumOf{it.pointCount}+tracks.sumOf{it.pointCount}<=CONNECT_MAX_HISTORY_POINTS) { "Лимит точек истории достигнут" }
         val next=(existing.mapNotNull{it.name.removePrefix("session-").removeSuffix(".gpx").toIntOrNull()}.maxOrNull()?:0)+1
         require(next<=999999); check(); atomic(File(dir,"session-%06d.gpx".format(java.util.Locale.ROOT,next))) { it.write(bytes) }; old+tracks
     }
     /** Atomic replacement of one explicitly started recording; a missing prior file is never recreated. */
-    internal fun writeLiveRecording(id: String, sessionId: String, track: DogTrack, previousCount: Int, checkActive: () -> Unit = {}) = synchronized(lock) {
+    internal fun writeLiveRecording(id: String, sessionId: String, track: DogTrack, previousCount: Int, checkActive: () -> Unit = {}) = writing {
         checkActive()
         val dir=directory(id); require(File(dir,"profile.bin").isFile)
         val name="live-$sessionId.gpx"; require(liveFilePattern.matches(name))
@@ -126,8 +131,8 @@ class ConnectStore(private val root: File, private val protection: ConnectPrefer
     }
     fun history(id: String, check: () -> Unit = {}): List<DogTrack> = entries(id,check).flatMap{it.tracks}
     fun export(id: String, key: String?=null): ByteArray? = synchronized(lock) { val all=files(directory(id)); val f=if(key==null) all.lastOrNull() else all.find{it.name==key}; f?.let{readFile(it)} }
-    fun deleteEntry(id: String,key: String): Boolean = synchronized(lock) { val file=files(directory(id)).find { it.name==key } ?: return@synchronized false; check(file.delete()) { "Не удалось удалить файл истории" }; invalidate(file); true }
-    fun delete(id: String) = synchronized(lock) { val dir=directory(id); if(dir.exists()) check(dir.deleteRecursively()) { "Не удалось удалить профиль" }; invalidateTree(dir) }
+    fun deleteEntry(id: String,key: String): Boolean = writing { val file=files(directory(id)).find { it.name==key } ?: return@writing false; check(file.delete()) { "Не удалось удалить файл истории" }; invalidate(file); true }
+    fun delete(id: String) = writing { val dir=directory(id); if(dir.exists()) check(dir.deleteRecursively()) { "Не удалось удалить профиль" }; invalidateTree(dir) }
     /** Full local backup; excludes credentials and runtime telemetry. Caller must choose a private destination. */
     fun backup(output: OutputStream, check: () -> Unit = {}) = synchronized(lock) {
         val dogs=profiles(); require(dogs.size<=50)
@@ -146,7 +151,7 @@ class ConnectStore(private val root: File, private val protection: ConnectPrefer
         }; data.flush()
     }
     /** Restore into an empty store only. Validate every entry in a private staging directory before commit. */
-    fun restore(input: InputStream, check: () -> Unit = {}): List<DogProfile> = synchronized(lock) {
+    fun restore(input: InputStream, check: () -> Unit = {}): List<DogProfile> = writing {
         require(!root.exists() || (root.isDirectory && root.list()?.isEmpty()==true)) { "Хранилище не пустое" }
         val parent=requireNotNull(root.absoluteFile.parentFile); require(parent.isDirectory || parent.mkdirs())
         val staging=Files.createTempDirectory(parent.toPath(),"connect-restore-").toFile()

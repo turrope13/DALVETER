@@ -4,6 +4,7 @@ import argparse, json, subprocess
 from pathlib import Path
 GROUPS = {
   "backup": ["cycle-092", "backup-safety"],
+  "connect": ["connect"],
   "maps": [
     "route-area",
     "route-tile-estimate",
@@ -40,7 +41,7 @@ def main():
     results = []
     for name in GROUPS[args.group]:
         try:
-            proc = subprocess.run(["bash", f"scripts/local/check-{name}.sh"], cwd=ROOT, capture_output=True, text=True, errors="replace", timeout=120)
+            proc = subprocess.run(["bash", f"scripts/local/check-{name}.sh"], cwd=ROOT, capture_output=True, text=True, errors="replace", timeout=240 if name == "connect" else 120)
             ok = proc.returncode == 0
             print(f"{'PASS' if ok else 'FAIL'} {name}", flush=True)
             if not ok:

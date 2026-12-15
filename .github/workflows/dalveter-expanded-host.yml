@@ -10,6 +10,12 @@ on:
       - 'scripts/local/check-personal-track*.sh'
       - 'scripts/local/check-track-gpx-preview.sh'
       - 'app/src/main/java/ru/dikora/app/data/backup/**'
+      - 'app/src/main/java/ru/dikora/app/data/connect/**'
+      - 'app/src/main/java/ru/dikora/app/data/weather/MetRetryStore.kt'
+      - 'scripts/local/ConnectChecks.kt'
+      - 'scripts/local/MetForecastChecks.kt'
+      - 'scripts/local/check-connect.sh'
+      - 'scripts/local/check-met-forecast.sh'
       - 'scripts/local/Cycle092Checks.kt'
       - 'scripts/local/BackupSafetyChecks.kt'
       - 'scripts/local/check-cycle-092.sh'
@@ -27,7 +33,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [maps, tracks, field, data, backup]
+        group: [maps, tracks, field, data, backup, connect]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
