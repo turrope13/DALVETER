@@ -1,0 +1,33 @@
+name: DALVETER research library integrity
+on:
+  push:
+    branches: [development/github-super-lab-20261215]
+    paths:
+      - '.github/workflows/dalveter-research-integrity.yml'
+      - 'research/SOURCE_REGISTRY.json'
+      - 'research/PRIORITY_REVISIONS.json'
+      - 'research/UPSTREAM_FILES.json'
+      - 'research/audit_source_registry.py'
+      - 'research/test_audit_source_registry.py'
+      - 'research/audit_upstream.py'
+      - 'research/license-evidence/**'
+      - 'research/upstream/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-research-integrity-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  integrity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Validate registry and all pinned source blobs
+        run: |
+          python3 -m unittest discover -s research -p test_audit_source_registry.py -v
+          python3 research/audit_source_registry.py
+          python3 research/audit_upstream.py
