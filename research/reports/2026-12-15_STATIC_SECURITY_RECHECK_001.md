@@ -1,0 +1,5 @@
+# DALVETER — STATIC-SECURITY-RECHECK-001
+
+Date: 2026-12-15 UTC. Branch development/safety-checklists-20261215. Parent fa449e24cee0d7667b14128c1a6b0b33a02e8bce.
+
+Enabled existing Detekt, MobSFscan, Semgrep CE and integration preflight workflows on current isolated branch. Expanded host trigger paths for GEAR and PLANNER storage and resource JSON. Existing pinned tools, read-only permissions, public runners, timeouts, source-only scope and Detekt rule budget unchanged. No suppressions or minSdk changes. Historical Detekt 49623400523: 14018 raw findings, gate FAIL because eight rule counts exceeded their budgets; not evidence for current tree. Historical MobSFscan task hijacking finding remains unresolved; no claim of OS mitigation. Local DNS lookup of Maven Central failed; proposed external JVM JSON dependency not added without verified artifact. Four new Robolectric methods NOT_RUN. New CI pending at commit. No APK/AAB, paid service, DroidBridge or auto merge. Next: review actual logs and target verified defects.
