@@ -31,6 +31,7 @@ GROUPS = {
   ],
   "data": [
     "safety-reminder-reconciler",
+    "safety-backup-checklist",
     "gear-group",
     "gear-packing-progress",
     "journal-calendar",

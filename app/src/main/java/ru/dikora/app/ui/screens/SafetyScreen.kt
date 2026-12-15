@@ -316,6 +316,11 @@ fun SafetyScreen(
                     onAdd = { checklistToAdd = it },
                     onEdit = { kind, item -> checklistItemToEdit = kind to item },
                     onDelete = { kind, item -> mutate({ repository.deleteChecklistItem(kind, item.id, item) }) },
+                    onAddBackup = {
+                        snapshot?.checklists?.let { baseline ->
+                            mutate({ repository.addBackupRouteChecklistItems(baseline) })
+                        }
+                    },
                     onRestore = { restoreBaseline = snapshot?.checklists }
                 )
                 SafetySection.GUIDES -> SafetyGuidesSection()
@@ -564,8 +569,10 @@ private fun SafetyContactDialog(contact: SafetyContact?, onDismiss: () -> Unit, 
 }
 
 @Composable
-private fun ColumnScope.ChecklistsSection(groups: List<SafetyChecklistGroup>, busy: Boolean, onToggle: (SafetyChecklistKind, SafetyChecklistItem) -> Unit, onAdd: (SafetyChecklistKind) -> Unit, onEdit: (SafetyChecklistKind, SafetyChecklistItem) -> Unit, onDelete: (SafetyChecklistKind, SafetyChecklistItem) -> Unit, onRestore: () -> Unit) {
+private fun ColumnScope.ChecklistsSection(groups: List<SafetyChecklistGroup>, busy: Boolean, onToggle: (SafetyChecklistKind, SafetyChecklistItem) -> Unit, onAdd: (SafetyChecklistKind) -> Unit, onEdit: (SafetyChecklistKind, SafetyChecklistItem) -> Unit, onDelete: (SafetyChecklistKind, SafetyChecklistItem) -> Unit, onAddBackup: () -> Unit, onRestore: () -> Unit) {
     Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = DikoraTokens.pageGutter)) {
+        Text("Общий чек-лист безопасности для всех поездок. Резервные пункты можно добавить без сброса отметок.", style = MaterialTheme.typography.bodySmall)
+        TextButton(enabled = !busy, onClick = onAddBackup) { Text("Добавить недостающие резервные пункты") }
         TextButton(enabled = !busy, onClick = onRestore, modifier = Modifier.align(Alignment.End)) { Icon(painterResource(R.drawable.dv_action_refresh), null, Modifier.size(17.dp)); Spacer(Modifier.width(4.dp)); Text("Восстановить стандартные") }
         groups.sortedBy { it.kind.ordinal }.forEach { group ->
             Card(Modifier.fillMaxWidth().padding(bottom = 10.dp), shape = DikoraTokens.cardRadius, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {

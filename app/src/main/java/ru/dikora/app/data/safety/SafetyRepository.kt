@@ -104,6 +104,11 @@ class SafetyRepository(private val storage: SafetyStorage) {
         snapshot.copy(checklists = snapshot.checklists.map { if (it.kind == kind) changed else it }) to Unit
     }
 
+    fun addBackupRouteChecklistItems(expected: List<SafetyChecklistGroup>): Result<Unit> = mutate { snapshot ->
+        require(snapshot.checklists == expected) { "Чек-листы изменились. Обнови данные." }
+        snapshot.copy(checklists = withBackupRouteChecklistItems(snapshot.checklists)) to Unit
+    }
+
     fun restoreDefaultChecklists(expected: List<SafetyChecklistGroup>? = null): Result<Unit> = mutate { snapshot ->
         require(expected == null || snapshot.checklists == expected) { "Чек-листы изменились. Подтверди сброс заново." }
         snapshot.copy(checklists = defaultSafetyChecklists()) to Unit
