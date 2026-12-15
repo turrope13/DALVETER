@@ -3,60 +3,110 @@
     "repository": "kylecorry31/Trail-Sense",
     "revision": "149973ab6d8c2c60b26508b92b23e3d424f654ee",
     "commit_url": "https://github.com/kylecorry31/Trail-Sense/commit/149973ab6d8c2c60b26508b92b23e3d424f654ee",
-    "status": "revision_verified_license_pending"
+    "status": "revision_and_root_license_verified",
+    "license": "MIT",
+    "upstream_license_path": "LICENSE",
+    "license_evidence": "research/license-evidence/kylecorry31__Trail-Sense.txt",
+    "integration": "component_audit_required",
+    "note": "Survival Guide and assets have separate rights."
   },
   {
     "repository": "kylecorry31/sol",
     "revision": "b3d288ac5bebeabe4439eb8853b25d00d43e3f3d",
     "commit_url": "https://github.com/kylecorry31/sol/commit/b3d288ac5bebeabe4439eb8853b25d00d43e3f3d",
-    "status": "revision_verified_license_pending"
+    "status": "revision_and_root_license_verified",
+    "license": "MIT",
+    "upstream_license_path": "LICENSE",
+    "license_evidence": "research/license-evidence/kylecorry31__sol.txt",
+    "integration": "component_audit_required",
+    "note": "Check third-party algorithms and files; not blanket approval."
   },
   {
     "repository": "cosinekitty/astronomy",
     "revision": "865d3da7d8112bbc7911238052c6af4aaf877181",
     "commit_url": "https://github.com/cosinekitty/astronomy/commit/865d3da7d8112bbc7911238052c6af4aaf877181",
-    "status": "revision_verified_license_pending"
+    "status": "revision_and_root_license_verified",
+    "license": "MIT",
+    "upstream_license_path": "LICENSE",
+    "license_evidence": "research/license-evidence/cosinekitty__astronomy.txt",
+    "integration": "component_audit_required",
+    "note": "Verify selected language port and notices."
   },
   {
     "repository": "maplibre/maplibre-native",
     "revision": "0e98316e4da449236147ed563e61593661fe83f7",
     "commit_url": "https://github.com/maplibre/maplibre-native/commit/0e98316e4da449236147ed563e61593661fe83f7",
-    "status": "revision_verified_license_pending"
+    "status": "revision_and_root_license_verified",
+    "license": "BSD-2-Clause",
+    "upstream_license_path": "LICENSE.md",
+    "license_evidence": "research/license-evidence/maplibre__maplibre-native.txt",
+    "integration": "component_audit_required",
+    "note": "Nested components and map data separately licensed."
   },
   {
     "repository": "android/nowinandroid",
     "revision": "2982e63cb691ad49cd009aab43dc206fee6699c2",
     "commit_url": "https://github.com/android/nowinandroid/commit/2982e63cb691ad49cd009aab43dc206fee6699c2",
-    "status": "revision_verified_license_pending"
+    "status": "revision_and_root_license_verified",
+    "license": "Apache-2.0",
+    "upstream_license_path": "LICENSE",
+    "license_evidence": "research/license-evidence/android__nowinandroid.txt",
+    "integration": "component_audit_required",
+    "note": "Verify notices and individual components."
   },
   {
     "repository": "mapsforge/mapsforge",
     "revision": "071132dfce3b75e19af7efda4caf15be2ed9a02c",
     "commit_url": "https://github.com/mapsforge/mapsforge/commit/071132dfce3b75e19af7efda4caf15be2ed9a02c",
-    "status": "revision_verified_license_pending"
+    "status": "revision_and_root_license_verified",
+    "license": "LGPL-3.0 with stated exceptions",
+    "upstream_license_path": "COPYING",
+    "license_evidence": "research/license-evidence/mapsforge__mapsforge.txt",
+    "integration": "component_audit_required",
+    "note": "COPYING is GPL-3.0 text; README states LGPL-3.0 and waiver of §4(d), §4(e). Verify COPYING.LESSER, exceptions and exact deployed 0.25.0."
   },
   {
     "repository": "abrensch/brouter",
     "revision": "785a0e02ef630f24a1bf36dacde40cfa1fd0b1dd",
     "commit_url": "https://github.com/abrensch/brouter/commit/785a0e02ef630f24a1bf36dacde40cfa1fd0b1dd",
-    "status": "revision_verified_license_pending"
+    "status": "revision_and_root_license_verified",
+    "license": "MIT",
+    "upstream_license_path": "LICENSE",
+    "license_evidence": "research/license-evidence/abrensch__brouter.txt",
+    "integration": "component_audit_required",
+    "note": "Check route profiles and datasets separately."
   },
   {
     "repository": "mksglu/context-mode",
     "revision": "09b0c66492674f670892beef0a42a48c5300d0a6",
     "commit_url": "https://github.com/mksglu/context-mode/commit/09b0c66492674f670892beef0a42a48c5300d0a6",
-    "status": "revision_verified_license_pending"
+    "status": "revision_and_root_license_verified",
+    "license": "Elastic-2.0",
+    "upstream_license_path": "LICENSE",
+    "license_evidence": "research/license-evidence/mksglu__context-mode.txt",
+    "integration": "component_audit_required",
+    "note": "Source-available; restrictions apply. Development tool only."
   },
   {
     "repository": "github/gh-aw",
     "revision": "53e8736cddf51f81b6bed75a02e9ecbdb281965d",
     "commit_url": "https://github.com/github/gh-aw/commit/53e8736cddf51f81b6bed75a02e9ecbdb281965d",
-    "status": "revision_verified_license_pending"
+    "status": "revision_and_root_license_verified",
+    "license": "MIT",
+    "upstream_license_path": "LICENSE",
+    "license_evidence": "research/license-evidence/github__gh-aw.txt",
+    "integration": "component_audit_required",
+    "note": "Agent model access is a separate cost and permissions issue."
   },
   {
     "repository": "detekt/detekt",
     "revision": "aded3f791e59650849d5223a2fb182e163dc171b",
     "commit_url": "https://github.com/detekt/detekt/commit/aded3f791e59650849d5223a2fb182e163dc171b",
-    "status": "revision_verified_license_pending"
+    "status": "revision_and_root_license_verified",
+    "license": "Apache-2.0",
+    "upstream_license_path": "LICENSE",
+    "license_evidence": "research/license-evidence/detekt__detekt.txt",
+    "integration": "component_audit_required",
+    "note": "Check compatible released version for Kotlin 2.0.21."
   }
 ]
