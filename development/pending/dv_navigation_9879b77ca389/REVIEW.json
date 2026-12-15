@@ -1,0 +1,22 @@
+{
+  "job": "dv_navigation_9879b77ca389",
+  "verdict": "REJECT",
+  "findings": [
+    "PersonalTrackStore.save allows a paused checkpoint to be saved as unpaused with unchanged geometry. A subsequent save using that revision can extend the old segment, bypassing the new guard and counting movement during the pause. The pending segment boundary must survive resume checkpoints until the first new point.",
+    "The proposed tests cover direct transitions from paused checkpoints but miss the intermediate unpaused checkpoint that defeats the protection."
+  ],
+  "required_tests": [
+    "Save paused [a,b], save unpaused [a,b], reopen the store, then attempt [a,b,c]. Verify rejection and preservation of the preceding revision and geometry.",
+    "Verify that the same resume sequence accepts [a,b],[c,d] and excludes the b-to-c distance.",
+    "Verify the actual recording and checkpoint integration across pause, resume before receiving a fix, and the first subsequent GPS fix.",
+    "Verify that an empty paused checkpoint can accept its first segment and that multiple existing segments retain their boundaries."
+  ],
+  "summary": "Добавлена защита сохранённого трека от ложного соединения точек через паузу. После сохранённой паузы новые точки можно записать только в новый сегмент. При нарушении старый файл сохраняется, а пользователь получает понятное сообщение об ошибке.",
+  "scenario": "Пользователь приостанавливает запись, перемещается на транспорте и возобновляет её. Если запись пытается соединить последнюю точку до паузы с первой после неё, хранилище отклоняет такой снимок. Корректная запись отдельным сегментом сохраняется без добавления расстояния за время паузы.",
+  "regression": "Формат DVT1, публичные интерфейсы и существующие файлы сохранены. Проверка выполняется под блокировкой до записи временного файла. Защита действует при добавлении точек непосредственно к сохранённому снимку с признаком paused. Код GPS-рекордера и экрана отсутствует, поэтому обработка ошибки интерфейсом и переход через промежуточный снимок без признака паузы не проверены.",
+  "blockers": [
+    "Для сквозной проверки возобновления записи и отображения сообщения пользователю необходимы исходники GPS-рекордера и экрана навигации.",
+    "Определение PersonalTrackSnapshot и конфигурация тестового окружения не предоставлены. Совместимость сравнения снимков по значению и наличие JUnit 4 не подтверждены."
+  ],
+  "patch_sha256": "79d1d3409a6440bcabb0d380395e08340dba643d939395d462fc8f6cfd7d3c2d"
+}

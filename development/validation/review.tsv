@@ -1,0 +1,20 @@
+module	status	reason
+map	ACCEPTED_HOST_PASS	BEFORE 3027/3030; AFTER 3030/3030
+navigation	DUPLICATE	identical map patch
+weather	DEFERRED	Meaning of forecast flag at exact timestamp needs caller contract review.
+field	ACCEPTED_HOST_PASS	BEFORE 10/14; AFTER 14/14
+gear	DEFERRED	Extreme BigDecimal formatting needs additional bounds and caller analysis.
+gear_groups	DEFERRED	Rejecting an entire pack for one invalid weight may regress recovery.
+gear_care	DEFERRED	Search expansion needs search semantics and UI review.
+planner	ACCEPTED_HOST_PASS	BEFORE 7/12; AFTER 12/12
+diary	ALTERNATIVE	same scale guard as planner; no duplicate integration
+calendar	DEFERRED	Out-of-range year handling needs public contract review.
+knowledge	DEFERRED	Cache immutability needs consumer and catalog mutation tests.
+privacy_search	ACCEPTED_HOST_PASS	BEFORE 4/10; AFTER 10/10
+safety	ACCEPTED_HOST_PASS	BEFORE 3781/5042; AFTER 5042/5042
+home_ui	DEFERRED	Traccar malformed UTF-8 and error propagation need Android/JSON tests.
+storage_export	DEFERRED	Strict JSON parsing needs Android JSON and export lifecycle tests.
+performance	DEFERRED	Allocation optimization needs equivalence and measured benefit.
+routes	ACCEPTED_HOST_PASS	BEFORE 2/8; AFTER 8/8
+offline_data	DUPLICATE	identical map patch
+release	DEFERRED	Preference adapter requires Android JSON and FavoriteIdStore data-loss tests.

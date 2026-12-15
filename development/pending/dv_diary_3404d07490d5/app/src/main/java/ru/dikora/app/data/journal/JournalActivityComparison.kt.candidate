@@ -1,0 +1,95 @@
+package ru.dikora.app.data.journal
+
+import java.time.LocalDate
+import java.time.YearMonth
+
+/** Winter belongs to the year in which January and February occur. */
+enum class JournalActivityPeriod(val title: String, val monthCount: Int) {
+    YEAR("Год", 12),
+    WINTER("Зима", 3),
+    SPRING("Весна", 3),
+    SUMMER("Лето", 3),
+    AUTUMN("Осень", 3);
+
+    internal fun firstMonth(year: Int): YearMonth = when (this) {
+        YEAR -> YearMonth.of(year, 1)
+        WINTER -> YearMonth.of(year, 1).minusMonths(1)
+        SPRING -> YearMonth.of(year, 3)
+        SUMMER -> YearMonth.of(year, 6)
+        AUTUMN -> YearMonth.of(year, 9)
+    }
+
+    internal fun label(year: Int): String = when (this) {
+        WINTER -> "$title ${year - 1}/$year"
+        else -> "$title $year"
+    }
+}
+
+data class JournalActivityMonth(
+    val month: YearMonth,
+    val recordedOutings: Int,
+    val previousRecordedOutings: Int
+) {
+    val previousMonth: YearMonth get() = month.minusYears(1)
+}
+
+data class JournalActivityComparison(
+    val year: Int,
+    val period: JournalActivityPeriod,
+    val months: List<JournalActivityMonth>
+) {
+    val isComplete: Boolean get() = months.size == period.monthCount
+    val recordedOutings: Long? get() = months.takeIf { it.isNotEmpty() }
+        ?.sumOf { it.recordedOutings.toLong() }
+    val previousRecordedOutings: Long? get() = months.takeIf { it.isNotEmpty() }
+        ?.sumOf { it.previousRecordedOutings.toLong() }
+    val difference: Long? get() {
+        val current = recordedOutings ?: return null
+        val previous = previousRecordedOutings ?: return null
+        return current - previous
+    }
+
+    /** Null means there is no comparable period or no non-zero baseline. */
+    val changePercent: Double? get() {
+        val previous = previousRecordedOutings ?: return null
+        if (previous <= 0L) return null
+        return (difference ?: return null).toDouble() * 100.0 / previous
+    }
+
+    fun summaryRu(): String {
+        val title = "${period.label(year)} и ${period.label(year - 1)}"
+        val delta = difference ?: return "$title: нет завершённых месяцев для сравнения."
+        val scope = if (isComplete) "" else " (завершённых месяцев: ${months.size} из ${period.monthCount})"
+        val signedDelta = if (delta > 0L) "+$delta" else delta.toString()
+        val percent = changePercent?.let {
+            " (" + String.format(java.util.Locale.forLanguageTag("ru-RU"), "%.1f", it) + " %)"
+        }.orEmpty()
+        return "$title$scope. Записано выездов: $recordedOutings и $previousRecordedOutings. Разница: $signedDelta$percent."
+    }
+}
+
+/**
+ * Both sides use the same completed calendar months. The supplied selection must
+ * cover both periods; missing buckets mean no recorded outings in that selection.
+ * The caller supplies today in the zone used to aggregate outingsByMonth.
+ */
+internal fun compareJournalActivity(
+    outingsByMonth: Map<YearMonth, Int>,
+    year: Int,
+    period: JournalActivityPeriod,
+    today: LocalDate
+): JournalActivityComparison {
+    val start = period.firstMonth(year)
+    val currentMonth = YearMonth.from(today)
+    val months = mutableListOf<JournalActivityMonth>()
+    for (offset in 0 until period.monthCount) {
+        val month = start.plusMonths(offset.toLong())
+        if (month >= currentMonth) break
+        months += JournalActivityMonth(
+            month,
+            outingsByMonth[month] ?: 0,
+            outingsByMonth[month.minusYears(1)] ?: 0
+        )
+    }
+    return JournalActivityComparison(year, period, months.toList())
+}

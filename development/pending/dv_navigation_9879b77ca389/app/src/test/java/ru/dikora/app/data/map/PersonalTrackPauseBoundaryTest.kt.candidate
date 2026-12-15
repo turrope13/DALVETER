@@ -1,0 +1,88 @@
+package ru.dikora.app.data.map
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Assert.fail
+import org.junit.Rule
+import org.junit.Test
+import org.junit.rules.TemporaryFolder
+import ru.dikora.app.data.PlaceCoordinates
+import java.util.UUID
+
+class PersonalTrackPauseBoundaryTest {
+    @get:Rule
+    val temporaryFolder = TemporaryFolder()
+
+    private val id = UUID.randomUUID().toString()
+    private val a = fix(37.6100, 1L)
+    private val b = fix(37.6101, 11L)
+    private val c = fix(37.8100, 3611L)
+    private val d = fix(37.8101, 3621L)
+
+    private fun fix(longitude: Double, seconds: Long) = PersonalTrackFix(
+        PlaceCoordinates(55.75, longitude), seconds * 1_000_000_000L, 5f
+    )
+
+    private fun snapshot(
+        paused: Boolean,
+        vararg segments: List<PersonalTrackFix>
+    ) = PersonalTrackSnapshot(
+        segments.toList(), segments.sumOf { it.size }, 0.0, paused, false
+    )
+
+    @Test
+    fun rejectsBridgeAcrossPauseAndPreservesReviewedRevision() {
+        val directory = temporaryFolder.newFolder()
+        val store = PersonalTrackStore(directory)
+        val saved = store.save(id, snapshot(true, listOf(a, b)), null)
+        try {
+            store.save(id, snapshot(false, listOf(a, b, c), listOf(d)), saved.revision)
+            fail("A new segment must start at the first point after the pause")
+        } catch (error: IllegalArgumentException) {
+            assertTrue(error.message.orEmpty().contains("После паузы"))
+        }
+        val reopened = requireNotNull(PersonalTrackStore(directory).load(id))
+        assertEquals(saved.revision, reopened.revision)
+        assertEquals(listOf(listOf(a, b)), reopened.snapshot.segments)
+        assertTrue(reopened.snapshot.paused)
+    }
+
+    @Test
+    fun resumedSegmentExcludesTravelDuringPauseAfterReopening() {
+        val directory = temporaryFolder.newFolder()
+        val store = PersonalTrackStore(directory)
+        val saved = store.save(id, snapshot(true, listOf(a, b)), null)
+        store.save(id, snapshot(false, listOf(a, b), listOf(c, d)), saved.revision)
+        val recorded = requireNotNull(PersonalTrackStore(directory).load(id)).snapshot
+        assertEquals(4, recorded.pointCount)
+        assertFalse(recorded.paused)
+        assertEquals(listOf(listOf(a, b), listOf(c, d)), recorded.segments)
+        val expectedMeters = requireNotNull(OfflineGeodesy.leg(a.coordinates, b.coordinates)).meters +
+            requireNotNull(OfflineGeodesy.leg(c.coordinates, d.coordinates)).meters
+        assertTrue(expectedMeters in 10.0..20.0)
+        assertEquals(
+            PersonalTrackSnapshot(recorded.segments, 4, expectedMeters, false, false),
+            recorded
+        )
+    }
+
+    @Test
+    fun uninterruptedRecordingCanExtendItsLastSegment() {
+        val store = PersonalTrackStore(temporaryFolder.newFolder())
+        val saved = store.save(id, snapshot(false, listOf(a)), null)
+        val continued = store.save(id, snapshot(false, listOf(a, b)), saved.revision)
+        assertEquals(listOf(listOf(a, b)), continued.snapshot.segments)
+        assertEquals(2, continued.snapshot.pointCount)
+    }
+
+    @Test
+    fun repeatedPausedCheckpointKeepsRevision() {
+        val store = PersonalTrackStore(temporaryFolder.newFolder())
+        val paused = snapshot(true, listOf(a, b))
+        val saved = store.save(id, paused, null)
+        val repeated = store.save(id, paused, saved.revision)
+        assertEquals(saved.revision, repeated.revision)
+        assertTrue(repeated.snapshot.paused)
+    }
+}

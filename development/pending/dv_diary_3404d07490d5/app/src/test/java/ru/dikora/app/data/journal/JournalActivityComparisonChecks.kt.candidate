@@ -1,0 +1,97 @@
+package ru.dikora.app.data.journal
+
+import java.time.LocalDate
+import java.time.YearMonth
+
+/** Standalone Kotlin checks; no test framework dependency required. */
+object JournalActivityComparisonChecks {
+    @JvmStatic
+    fun main(args: Array<String>) {
+        winterCrossesYearBoundary()
+        missingMonthsRemainVisible()
+        zeroBaselineHasNoPercentage()
+        currentYearUsesMatchingCompletedMonths()
+        noCompletedMonthsMeansNoComparison()
+    }
+
+    private fun statistics(vararg counts: Pair<YearMonth, Int>): JournalStatistics {
+        val monthly = mapOf(*counts)
+        return JournalStatistics(
+            totalOutings = monthly.values.sum(),
+            completedOutings = 0,
+            outingsByKind = emptyMap(),
+            outingsByMonth = monthly,
+            recordedFishCount = 0L,
+            fishingResultsWithoutValidCount = 0,
+            species = emptyList()
+        )
+    }
+
+    private fun winterCrossesYearBoundary() {
+        val result = statistics(
+            YearMonth.of(2024, 12) to 2,
+            YearMonth.of(2025, 1) to 1,
+            YearMonth.of(2025, 2) to 1,
+            YearMonth.of(2025, 12) to 3,
+            YearMonth.of(2026, 1) to 2,
+            YearMonth.of(2026, 2) to 1,
+            YearMonth.of(2026, 3) to 20
+        ).compareActivity(2026, JournalActivityPeriod.WINTER, LocalDate.of(2026, 4, 1))
+        check(result.isComplete)
+        check(result.months.first().month == YearMonth.of(2025, 12))
+        check(result.months.last().previousMonth == YearMonth.of(2025, 2))
+        check(result.recordedOutings == 6L)
+        check(result.previousRecordedOutings == 4L)
+        check(result.difference == 2L)
+        check(result.changePercent == 50.0)
+        check(result.summaryRu().contains("Зима 2025/2026"))
+    }
+
+    private fun missingMonthsRemainVisible() {
+        val result = statistics(
+            YearMonth.of(2024, 6) to 4,
+            YearMonth.of(2025, 8) to 1
+        ).compareActivity(2025, JournalActivityPeriod.SUMMER, LocalDate.of(2025, 9, 1))
+        check(result.months.map { it.recordedOutings } == listOf(0, 0, 1))
+        check(result.months.map { it.previousRecordedOutings } == listOf(4, 0, 0))
+        check(result.difference == -3L)
+        check(result.changePercent == -75.0)
+    }
+
+    private fun zeroBaselineHasNoPercentage() {
+        val result = statistics(YearMonth.of(2025, 4) to 3)
+            .compareActivity(2025, JournalActivityPeriod.SPRING, LocalDate.of(2025, 6, 1))
+        check(result.previousRecordedOutings == 0L)
+        check(result.difference == 3L)
+        check(result.changePercent == null)
+        check('%' !in result.summaryRu())
+    }
+
+    private fun currentYearUsesMatchingCompletedMonths() {
+        val result = statistics(
+            YearMonth.of(2024, 1) to 3,
+            YearMonth.of(2024, 2) to 2,
+            YearMonth.of(2024, 3) to 40,
+            YearMonth.of(2025, 1) to 1,
+            YearMonth.of(2025, 2) to 4,
+            YearMonth.of(2025, 3) to 90,
+            YearMonth.of(2025, 12) to 10
+        ).compareActivity(2025, JournalActivityPeriod.YEAR, LocalDate.of(2025, 3, 15))
+        check(!result.isComplete)
+        check(result.months.size == 2)
+        check(result.recordedOutings == 5L)
+        check(result.previousRecordedOutings == 5L)
+        check(result.changePercent == 0.0)
+    }
+
+    private fun noCompletedMonthsMeansNoComparison() {
+        val result = statistics(YearMonth.of(2025, 9) to 4)
+            .compareActivity(2026, JournalActivityPeriod.AUTUMN, LocalDate.of(2026, 9, 20))
+        check(result.months.isEmpty())
+        check(result.recordedOutings == null)
+        check(result.previousRecordedOutings == null)
+        check(result.difference == null)
+        check(result.changePercent == null)
+        check(result.summaryRu().contains("нет завершённых месяцев"))
+    }
+}

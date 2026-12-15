@@ -1,0 +1,90 @@
+package ru.dikora.app.data.core
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class OfflineSearchRankingTest {
+    private data class Row(
+        val id: Int,
+        val title: String,
+        val description: String = "",
+        val location: String? = null
+    )
+
+    private fun index(rows: List<Row>) = OfflineIndex(rows) {
+        sequenceOf(it.title, it.description)
+    }
+
+    @Test
+    fun exactThenFieldPrefixThenWordPrefix() {
+        val rows = listOf(
+            Row(1, "Горная сосна"),
+            Row(2, "Сосна обыкновенная"),
+            Row(3, "Сосна")
+        )
+        assertEquals(listOf(3, 2, 1), index(rows).search("сосна").map { it.id })
+    }
+
+    @Test
+    fun bestVisibleFieldWinsRegardlessOfFieldOrder() {
+        val rows = listOf(
+            Row(1, "Сосна лесная"),
+            Row(2, "Горная сосна", "Сосна"),
+            Row(3, "Берёза")
+        )
+        assertEquals(listOf(2, 1), index(rows).search("СОСНА").map { it.id })
+    }
+
+    @Test
+    fun equalRanksKeepSnapshotOrderAndDuplicateTitles() {
+        val rows = listOf(
+            Row(9, "Сосна северная"),
+            Row(4, "Сосна"),
+            Row(2, "Сосна южная"),
+            Row(7, "Сосна")
+        )
+        assertEquals(listOf(4, 7, 9, 2), index(rows).search("сосна").map { it.id })
+    }
+
+    @Test
+    fun blankQueryKeepsOriginalOrderAfterRankedSearch() {
+        val rows = listOf(Row(1, "Лесная сосна"), Row(2, "Сосна"), Row(3, "Ель"))
+        val search = index(rows)
+        assertEquals(listOf(2, 1), search.search("сосна").map { it.id })
+        assertEquals(rows, search.search(""))
+        assertEquals(rows, search.search("  \t "))
+    }
+
+    @Test
+    fun rankingHappensBeforePagination() {
+        val rows = (1..9).map { Row(it, "Сосна номер $it") } + Row(10, "Сосна")
+        val matches = index(rows).search("сосна")
+        val first = offlinePage(matches, 0)
+        val second = offlinePage(matches, 1)
+        assertEquals(10, first.total)
+        assertEquals(2, first.count)
+        assertEquals(listOf(10, 1, 2, 3, 4, 5, 6, 7), first.rows.map { it.id })
+        assertEquals(listOf(8, 9), second.rows.map { it.id })
+    }
+
+    @Test
+    fun coordinatePairsKeepLongitudeSignAndIgnoreTextRanking() {
+        val rows = listOf(
+            Row(1, "55 -37", location = "55;37"),
+            Row(2, "Запад", location = "55;-37"),
+            Row(3, "55 -37")
+        )
+        val search = OfflineIndex(rows, coordinates = { it.location }) { sequenceOf(it.title) }
+        assertEquals(listOf(2), search.search("55 -37").map { it.id })
+        assertEquals(listOf(2), search.search("55;−37").map { it.id })
+        assertEquals(listOf(1), search.search("55 37").map { it.id })
+        assertTrue(search.search("55;-181").isEmpty())
+    }
+
+    @Test
+    fun coordinateQueryWithoutPositionsCannotFallBackToVisibleText() {
+        val search = index(listOf(Row(1, "55 -37")))
+        assertTrue(search.search("55 -37").isEmpty())
+    }
+}

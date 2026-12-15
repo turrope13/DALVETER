@@ -1,0 +1,11 @@
+# DALVETER — GPX track inspection and schema tests
+2026-12-14. Existing route import remains unchanged (one continuous segment, 500 route points). Separate read-only GPX geometry preview, with at most 4 MiB, 100 tracks, 10000 segments, 10000 track points, 64 levels and 100000 elements. Uses existing coordinate range policy and spherical distance. Preserves segment boundaries and empty segments; lists counts of ignored top-level routes/waypoints. UTF-8 input; rejects DTD and entity declarations, refuses external entity resolution; cancellation hooks. This is a bounded geometry subset, not schema validation of arbitrary files. Accepts +180 longitude as a compatibility alias; GPX export writes -180. No elevation, timestamps, inferred GPS accuracy, saved library updates or automatic upload. UI reads via explicit system picker on IO coroutine, shows up to ten track summaries per page. Android build and UI not tested. No map overlay or durable import yet.
+## Sources / dependency decision
+https://www.topografix.com/GPX/1/1/
+https://www.topografix.com/GPX/1/1/gpx.xsd
+Official XSD downloaded to private lab runtime; SHA256 9e4d1988b862edbe556305b130f8f6f1b29864fefd0dc02d5dab04ccdd1f34d6, 26665 bytes. Host copy reconstructed and verified exactly. Used only for tests, not distributed in app.
+https://github.com/jenetics/jpx
+https://github.com/jenetics/jpx/releases
+JPX Apache-2.0; upstream 4.x requires Java 25; 4.0.2 release notes identify DTD/external entity security fix GHSA-936h-v3h9-5r32. Do not select older version solely for Java 17 compatibility. Android forks not yet audited. No JPX code or runtime dependency integrated. Standard SAX and JAXP schema validator used instead. No paid resources.
+## Tests
+Host Kotlin/JVM with -jvm-target 17, JDK 21. Exact five existing source files and two new source files matched smartphone SHA256. 12 geometry tests passed; rerun with exact official XSD yielded 15/15 tests, including segmented exports, 10000-point export and rejection of invalid latitude and +180 longitude in XSD. External DTD/schema access disabled in validator. Local test runner registered in check-all, optional local XSD path argument verifies digest; full check-all not executed. No Android execution.

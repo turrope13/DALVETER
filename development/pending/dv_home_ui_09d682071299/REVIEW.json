@@ -1,0 +1,22 @@
+{
+  "job": "dv_home_ui_09d682071299",
+  "verdict": "REJECT",
+  "findings": [
+    "HomeJournalState.kt places onEmpty after retryWhen. If the first subscription emits Ready and then throws IOException, and the retry completes without emitting, onEmpty sees the earlier emission and never emits Unavailable. The screen can retain stale records after observation has ended.",
+    "The proposed tests cover failures before the first emission but omit recovery after Ready, leaving the stale-state regression undetected."
+  ],
+  "required_tests": [
+    "Verify that Ready followed by IOException and an empty retry produces Ready then Unavailable.",
+    "Verify that Ready followed by IOException and a successful retry produces the refreshed Ready state without an intermediate Unavailable.",
+    "Verify that repeated IOException after an initial Ready produces Unavailable after exactly one retry.",
+    "Verify that cancellation during the retry delay prevents resubscription and propagates cancellation."
+  ],
+  "summary": "Добавлено автоматическое восстановление загрузки журнала главного экрана после временной ошибки чтения. Повторная попытка выполняется локально через 500 мс, без сетевых запросов и дополнительных зависимостей.",
+  "scenario": "При открытии главного экрана временная ошибка чтения журнала больше не приводит сразу к недоступности данных. Приложение повторяет чтение один раз. При успешном восстановлении отображаются записи, при повторной ошибке возвращается существующее состояние недоступности.",
+  "regression": "Сохранены сигнатура homeJournalStates, существующие состояния и копирование списка записей. Повтор применяется исключительно к IOException. Постоянная ошибка чтения увеличивает ожидание на 500 мс. Отмена корутины прерывает ожидание. Данные не изменяются.",
+  "blockers": [
+    "Предоставлен только источник состояний журнала. Код главного экрана и его подписки отсутствует, поэтому фактическое отображение восстановления, поведение при повороте и перезапуске проверить невозможно.",
+    "Конфигурация тестового окружения не предоставлена. Доступность JUnit, компиляция и выполнение добавленных тестов не подтверждены."
+  ],
+  "patch_sha256": "a296e0b48e8a3bcc77a1491becf70c382ffb7f0b2d595a15d4812594aa5d788c"
+}

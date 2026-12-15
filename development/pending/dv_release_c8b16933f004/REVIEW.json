@@ -1,0 +1,26 @@
+{
+  "job": "dv_release_c8b16933f004",
+  "verdict": "NEEDS_TEST",
+  "findings": [
+    "The formatter uses existing parent types and summary fields correctly. No unsupported types or evident calculation errors were identified.",
+    "The new diagnosticReport() API has no production caller in the supplied diff. Integration with the referenced diagnostics screen is unverified.",
+    "PerformanceDiagnosticReportChecks provides a standalone main() rather than discoverable unit tests. No build or CI invocation is supplied, so automatic regression coverage is unverified.",
+    "The formatter omits operation names and unsuccessful durations and introduces no apparent network, storage, or logging exposure. The parent monitor still retains raw operation names in memory."
+  ],
+  "required_tests": [
+    "Compile the proposed production and test sources against the actual application Kotlin toolchain.",
+    "Integrate the standalone checks into the automated test workflow or convert them to framework-discoverable tests.",
+    "Verify diagnostics-screen integration with the session monitor, including empty, populated, and cleared states.",
+    "Verify concurrent recording, clearing, and report generation produce internally consistent snapshots without exceptions.",
+    "Verify operation numbering is reassigned correctly after eviction and sensitive operation names never appear in the rendered report."
+  ],
+  "summary": "Добавлен локальный русскоязычный отчёт о производительности текущего сеанса для диагностики перед публикацией в RuStore. Отчёт показывает успешные операции, ошибки, отмены, медиану, P95 и максимальную длительность. Исходные названия операций заменяются порядковыми номерами для защиты пользовательских данных.",
+  "scenario": "При диагностике медленной работы приложения пользователь сможет получить обезличенный отчёт на русском языке без интернета. Метод PerformanceMonitor.session.diagnosticReport() формирует готовый текст для отображения в интерфейсе диагностики. Подключение к экрану требует его исходного кода.",
+  "regression": "Существующие публичные методы и модели сохранены. Отчёт формируется из согласованного снимка истории, не изменяет измерения и не сохраняет данные на диск. Разрешения, сеть, зависимости и подпись не затрагиваются. Сборка и проверка на устройстве не выполнялись.",
+  "blockers": [
+    "Предоставлен только PerformanceMonitor.kt. Для пользовательской интеграции необходим исходный Kotlin-файл существующего экрана настроек или диагностики и при необходимости его ViewModel.",
+    "Не предоставлены существующие тесты модуля, поэтому нельзя подтвердить используемый тестовый фреймворк. Добавлены автономные проверки без новых зависимостей; автоматическое обнаружение тестовым раннером не подтверждено.",
+    "Без исходников остальных компонентов невозможно проверить версию, лицензии, политику конфиденциальности, полноту локализации и матрицу функций RuStore. Готовность к публикации не установлена."
+  ],
+  "patch_sha256": "5aff8e19ddc82fcdca0d5dc64b08edfa6c734d47a35bbe6b87b35428fd87b1b0"
+}

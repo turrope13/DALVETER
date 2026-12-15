@@ -1,0 +1,57 @@
+package ru.dikora.app.data.core
+
+/** Standalone Kotlin checks using only the standard library. */
+object FieldBatteryForecastChecks {
+    @JvmStatic
+    fun main(args: Array<String>) {
+        val earlier = FieldBatteryReading(80, false)
+        val current = FieldBatteryReading(75, false)
+
+        fun forecast(
+            first: FieldBatteryReading? = earlier,
+            last: FieldBatteryReading? = current,
+            minutes: Int = 60,
+            reserve: Int = 20,
+            uninterrupted: Boolean = true
+        ) = fieldBatteryForecast(first, last, minutes, reserve, uninterrupted)
+
+        fun expectIssue(result: FieldBatteryForecast, issue: FieldBatteryForecastIssue) {
+            check(result == FieldBatteryForecast.Unavailable(issue)) {
+                "Expected $issue, received $result"
+            }
+        }
+
+        val normal = forecast()
+        check(normal == FieldBatteryForecast.Available(FieldBatteryEstimate(6.0, 540L, false)))
+        check(forecast(reserve = 75) == FieldBatteryForecast.Available(FieldBatteryEstimate(6.0, 0L, true)))
+        check(forecast(reserve = 74) == FieldBatteryForecast.Available(FieldBatteryEstimate(6.0, 0L, false)))
+        check(forecast(minutes = 30) is FieldBatteryForecast.Available)
+        check(forecast(minutes = 1440) is FieldBatteryForecast.Available)
+        check(forecast(last = FieldBatteryReading(78, false)) is FieldBatteryForecast.Available)
+
+        expectIssue(forecast(first = null), FieldBatteryForecastIssue.MISSING_READING)
+        expectIssue(forecast(last = null), FieldBatteryForecastIssue.MISSING_READING)
+        expectIssue(forecast(first = earlier.copy(plugged = true)), FieldBatteryForecastIssue.EXTERNAL_POWER)
+        expectIssue(forecast(last = current.copy(plugged = true)), FieldBatteryForecastIssue.EXTERNAL_POWER)
+        expectIssue(forecast(first = earlier.copy(plugged = null)), FieldBatteryForecastIssue.UNKNOWN_POWER)
+        expectIssue(forecast(last = current.copy(plugged = null)), FieldBatteryForecastIssue.UNKNOWN_POWER)
+        expectIssue(forecast(uninterrupted = false), FieldBatteryForecastIssue.INTERRUPTED_DISCHARGE)
+        expectIssue(forecast(last = current.copy(percent = 81)), FieldBatteryForecastIssue.CHARGE_INCREASED)
+        expectIssue(forecast(last = current.copy(percent = 80)), FieldBatteryForecastIssue.INSUFFICIENT_DROP)
+        expectIssue(forecast(last = current.copy(percent = 79)), FieldBatteryForecastIssue.INSUFFICIENT_DROP)
+
+        for (invalid in listOf(Int.MIN_VALUE, -1, 101, Int.MAX_VALUE)) {
+            expectIssue(forecast(first = earlier.copy(percent = invalid)), FieldBatteryForecastIssue.INVALID_CHARGE)
+            expectIssue(forecast(last = current.copy(percent = invalid)), FieldBatteryForecastIssue.INVALID_CHARGE)
+            expectIssue(forecast(reserve = invalid), FieldBatteryForecastIssue.INVALID_RESERVE)
+        }
+        for (invalid in listOf(Int.MIN_VALUE, -1, 0, 29, 1441, Int.MAX_VALUE)) {
+            expectIssue(forecast(minutes = invalid), FieldBatteryForecastIssue.INVALID_INTERVAL)
+        }
+
+        val unknownPower = fieldBatteryReading(75, 100, -1)
+        expectIssue(forecast(last = unknownPower), FieldBatteryForecastIssue.UNKNOWN_POWER)
+        val invalidScale = fieldBatteryReading(75, 0, 0)
+        expectIssue(forecast(last = invalidScale), FieldBatteryForecastIssue.MISSING_READING)
+    }
+}

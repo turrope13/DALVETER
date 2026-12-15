@@ -1,0 +1,103 @@
+package ru.dikora.app.data.map
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class TrackGpxCoordinateDiagnosticsTest {
+    private fun preview(body: String): GpxTrackDocument {
+        val xml = """<gpx xmlns="http://www.topografix.com/GPX/1/1" version="1.1" creator="test">$body</gpx>"""
+        return previewTrackGpx(xml.toByteArray(Charsets.UTF_8))
+    }
+
+    private fun track(points: String): String = "<trk><trkseg>$points</trkseg></trk>"
+
+    private fun errorMessage(body: String): String {
+        try {
+            preview(body)
+        } catch (error: IllegalArgumentException) {
+            return error.message.orEmpty()
+        }
+        throw AssertionError("Ожидался отказ при чтении некорректной точки GPX")
+    }
+
+    @Test
+    fun missingLongitudeIdentifiesTrackSegmentAndPoint() {
+        val valid = """<trkpt lat="55.75" lon="37.61"/>"""
+        val body = track(valid + valid) +
+            "<trk><trkseg/><trkseg>" + valid +
+            """<trkpt lat="60"/></trkseg></trk>"""
+        val message = errorMessage(body)
+        assertTrue(message, message.contains("трек 2, сегмент 2, точка 2"))
+        assertTrue(message, message.contains("отсутствует долгота (lon)"))
+    }
+
+    @Test
+    fun emptyLatitudeIsDistinguishedFromMissingAttribute() {
+        val message = errorMessage(track("""<trkpt lat="   " lon="37"/>"""))
+        assertTrue(message, message.contains("широта (lat)"))
+        assertTrue(message, message.contains("пустое значение"))
+    }
+
+    @Test
+    fun commaDecimalExplainsRequiredSeparator() {
+        val message = errorMessage(track("""<trkpt lat="55,75" lon="37.61"/>"""))
+        assertTrue(message, message.contains("широта (lat)"))
+        assertTrue(message, message.contains("десятичный разделитель — точка"))
+    }
+
+    @Test
+    fun rejectsNonDecimalAndNonFiniteValues() {
+        for (value in listOf("NaN", "Infinity", "1e2")) {
+            val message = errorMessage(track("""<trkpt lat="55" lon="$value"/>"""))
+            assertTrue(message, message.contains("долгота (lon)"))
+            assertTrue(message, message.contains("ожидается число"))
+        }
+    }
+
+    @Test
+    fun rejectsLatitudeBeyondBoundaryBeforeDoubleRounding() {
+        val message = errorMessage(track("""<trkpt lat="90.000000000000000001" lon="0"/>"""))
+        assertTrue(message, message.contains("широта (lat) вне диапазона"))
+        assertTrue(message, message.contains("−90 до 90°"))
+    }
+
+    @Test
+    fun rejectsLongitudeBelowNegativeBoundary() {
+        val message = errorMessage(track("""<trkpt lat="0" lon="-180.001"/>"""))
+        assertTrue(message, message.contains("долгота (lon) вне диапазона"))
+        assertTrue(message, message.contains("−180 до 180°"))
+    }
+
+    @Test
+    fun oversizedCoordinateIsRejectedWithoutEchoingInput() {
+        val value = "7".repeat(351)
+        val message = errorMessage(track("""<trkpt lat="$value" lon="0"/>"""))
+        assertTrue(message, message.contains("максимум 350 символов"))
+        assertTrue(message, !message.contains(value))
+    }
+
+    @Test
+    fun pointNumberRestartsInEachSegment() {
+        val body = """<trk><trkseg><trkpt lat="1" lon="2"/><trkpt lat="3" lon="4"/></trkseg><trkseg><trkpt lon="5"/></trkseg></trk>"""
+        val message = errorMessage(body)
+        assertTrue(message, message.contains("трек 1, сегмент 2, точка 1"))
+        assertTrue(message, message.contains("отсутствует широта (lat)"))
+    }
+
+    @Test
+    fun validPolarCoordinatesRemainReadableWithoutConnectingSegments() {
+        val body = """<trk><trkseg><trkpt lat="90" lon="-180"/></trkseg><trkseg><trkpt lat="-90" lon="179.999"/></trkseg></trk>"""
+        val document = preview(body)
+        assertEquals(2, document.pointCount)
+        assertEquals(2, document.tracks.single().segments.size)
+        assertEquals(0.0, document.estimatedMeters, 0.0)
+    }
+
+    @Test
+    fun validDateLineCrossingUsesShortDistance() {
+        val document = preview(track("""<trkpt lat="0" lon="179.999"/><trkpt lat="0" lon="-179.999"/>"""))
+        assertEquals(2, document.pointCount)
+        assertEquals(222.39, document.estimatedMeters, 0.1)
+    }
+}

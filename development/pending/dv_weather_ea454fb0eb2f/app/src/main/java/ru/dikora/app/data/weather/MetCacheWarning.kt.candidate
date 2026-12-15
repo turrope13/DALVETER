@@ -1,0 +1,23 @@
+package ru.dikora.app.data.weather
+
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import java.util.TimeZone
+
+internal object MetCacheWarning {
+    fun describe(fetchedAt: Long, validUntil: Long?, now: Long): String? {
+        if (fetchedAt <= 0L || validUntil == null || validUntil <= fetchedAt) return null
+        if (now < fetchedAt) {
+            return "Время получения сохранённого прогноза находится в будущем. " +
+                "Проверьте часы устройства. Актуальность прогноза не подтверждена."
+        }
+        if (now < validUntil) return null
+        val formatter = SimpleDateFormat("dd.MM.yyyy HH:mm", Locale.ROOT).apply {
+            timeZone = TimeZone.getTimeZone("Europe/Moscow")
+        }
+        val received = formatter.format(Date(fetchedAt))
+        return "Сохранённый прогноз устарел. Получен $received МСК. " +
+            "Не используйте его как актуальный прогноз."
+    }
+}

@@ -1,0 +1,14 @@
+test	status	exit_code
+check-map-layer-policy	PASS	0
+check-navigation	PASS	0
+check-weather-cache	PASS	0
+check-field-budget	PASS	0
+check-fuel-range	PASS	0
+check-gear-review	PASS	0
+check-gear-group	PASS	0
+check-gear-care	PASS	0
+check-planner-resources	PASS	0
+check-trip-history	PASS	0
+check-journal-calendar	PASS	0
+check-knowledge-typo-distance	PASS	0
+check-privacy-search	PASS	0
