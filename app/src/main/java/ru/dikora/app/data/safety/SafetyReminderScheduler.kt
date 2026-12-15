@@ -30,11 +30,15 @@ class SafetyReminderScheduler(private val context: Context) {
         return true
     }
 
-    fun schedule(plan: SafetyPlan): SafetyReminderState {
+    fun schedule(plan: SafetyPlan): SafetyReminderState =
+        SafetyReminderReconciler.scheduleCurrent(plan,
+            { SharedPreferencesSafetyStorage(appContext).load() }, ::scheduleUnsafe)
+
+    private fun scheduleUnsafe(plan: SafetyPlan): SafetyReminderState {
         if (plan.id.isBlank()) return SafetyReminderState.SYSTEM_UNAVAILABLE
         try {
             if (plan.status != SafetyPlanStatus.ACTIVE || plan.returnAt == null || plan.returnAt <= 0L) {
-                cancel(plan.id)
+                cancelUnsafe(plan.id)
                 return SafetyReminderState.NO_ACTIVE_DEADLINE
             }
             cancelAlarms(plan.id)
@@ -51,12 +55,16 @@ class SafetyReminderScheduler(private val context: Context) {
             SafetyReminderState.SCHEDULED_INEXACTLY
         } catch (_: Exception) {
             // Avoid leaving a partially scheduled pair after an alarm registration failure.
-            runCatching { cancel(plan.id) }
+            runCatching { cancelUnsafe(plan.id) }
             SafetyReminderState.SYSTEM_UNAVAILABLE
         }
     }
 
-    fun cancel(planId: String) {
+    fun cancel(planId: String) = SafetyReminderReconciler.mutate(
+        { error("Запись временно заблокирована.") }
+    ) { cancelUnsafe(planId) }
+
+    private fun cancelUnsafe(planId: String) {
         try {
             cancelAlarms(planId)
         } finally {
@@ -75,10 +83,13 @@ class SafetyReminderScheduler(private val context: Context) {
     }
 
     /** Report failures across every plan, not just the last scheduled alarm. */
-    fun scheduleAll(plans: List<SafetyPlan>): SafetyReminderState {
-        if (!validSafetyReminderIdentities(plans)) return SafetyReminderState.SYSTEM_UNAVAILABLE
-        return summarizeSafetyReminderStates(plans.map(::schedule))
-    }
+    fun scheduleAll(plans: List<SafetyPlan>): SafetyReminderState =
+        reconcile(plans)
+
+    /** Re-read the current durable plan set inside the scheduler lock. */
+    fun reconcile(previous: List<SafetyPlan>, load: () -> SafetyLoadResult = {
+        SharedPreferencesSafetyStorage(appContext).load()
+    }): SafetyReminderState = SafetyReminderReconciler.reconcile(previous, load, ::cancelUnsafe, ::scheduleUnsafe)
 
     private fun scheduleAlarm(planId: String, kind: String, at: Long, deadline: Long) {
         val manager = appContext.getSystemService(Context.ALARM_SERVICE) as? AlarmManager ?: error("Будильник Android недоступен")
@@ -190,9 +201,7 @@ class SafetyBootReceiver : BroadcastReceiver() {
         val pending = goAsync()
         Thread {
             try {
-                val snapshot = (SharedPreferencesSafetyStorage(context).load() as? SafetyLoadResult.Success)?.snapshot ?: return@Thread
-                val scheduler = SafetyReminderScheduler(context)
-                scheduler.scheduleAll(snapshot.plans)
+                SafetyReminderScheduler(context).reconcile(emptyList())
             } catch (_: Exception) {
                 // Android service or storage failure must not crash the broadcast receiver.
             } finally {

@@ -76,11 +76,14 @@ internal fun FieldDevicePanel() {
         Text("Весь интервал без зарядки, с сопоставимой нагрузкой", modifier = Modifier.weight(1f))
     }
     val a = earlier.toIntOrNull(); val b = current.toIntOrNull(); val t = minutes.toIntOrNull(); val r = reserve.toIntOrNull()
-    val estimate = if (a != null && b != null && t != null && r != null) estimateFieldBatteryRuntime(a,b,t,r,confirmed) else null
-    if (estimate == null) Text("Нужны два замера, падение не менее 2%, интервал 30–1440 мин и подтверждение условий.")
-    else {
-        Text(String.format(Locale.getDefault(), "Расчётный расход с поправкой: %.1f %%/ч", estimate.drainPercentPerHour))
-        Text(if (estimate.alreadyAtReserve) "Резерв уже достигнут." else "Оценка до резерва: ${estimate.minutesToReserve / 60} ч ${estimate.minutesToReserve % 60} мин")
+    val forecast = fieldManualBatteryForecast(a, b, t ?: -1, r ?: -1, confirmed)
+    when (forecast) {
+        is FieldBatteryForecast.Unavailable -> Text(forecast.reason.message)
+        is FieldBatteryForecast.Available -> {
+            val estimate = forecast.estimate
+            Text(String.format(Locale.getDefault(), "Расчётный расход с поправкой: %.1f %%/ч", estimate.drainPercentPerHour))
+            Text(if (estimate.alreadyAtReserve) "Резерв уже достигнут." else "Оценка до резерва: ${estimate.minutesToReserve / 60} ч ${estimate.minutesToReserve % 60} мин")
+        }
     }
     Text("Это приблизительный расчёт, не гарантия времени работы. Холод, GPS, экран и связь меняют расход. Датчики не опрашиваются в фоне.", style = MaterialTheme.typography.bodySmall)
 }

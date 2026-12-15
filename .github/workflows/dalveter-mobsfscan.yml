@@ -1,9 +1,11 @@
 name: DALVETER mobile source security scan
 on:
   push:
-    branches: [development/github-super-lab-20261215, development/data-safety-20261215]
+    branches: [development/github-super-lab-20261215, development/data-safety-20261215, development/place-integrity-20261215]
     paths:
       - '.github/workflows/dalveter-mobsfscan.yml'
+      - 'app/src/main/AndroidManifest.xml'
+      - 'app/src/main/java/**/*.kt'
   workflow_dispatch:
 permissions:
   contents: read

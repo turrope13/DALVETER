@@ -6,7 +6,7 @@ from manifest_policy import check, check_backup, check_source_overlays, A, DOMAI
 
 
 def fixture():
-    return ET.fromstring('<manifest xmlns:android="http://schemas.android.com/apk/res/android"><application android:allowBackup="false" android:usesCleartextTraffic="false" android:allowTaskReparenting="false" android:fullBackupContent="@xml/backup_rules" android:dataExtractionRules="@xml/data_extraction_rules"><activity android:name=".MainActivity" android:exported="true"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity><service android:name=".Local" android:exported="false"/></application></manifest>')
+    return ET.fromstring('<manifest xmlns:android="http://schemas.android.com/apk/res/android"><application android:allowBackup="false" android:usesCleartextTraffic="false" android:allowTaskReparenting="false" android:taskAffinity="" android:fullBackupContent="@xml/backup_rules" android:dataExtractionRules="@xml/data_extraction_rules"><activity android:name=".MainActivity" android:exported="true" android:taskAffinity=""><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity><service android:name=".Local" android:exported="false"/></application></manifest>')
 
 
 def backup_fixture():
@@ -21,6 +21,32 @@ def backup_fixture():
 class ManifestTests(unittest.TestCase):
     def test_expected(self):
         self.assertEqual(check(fixture()), [])
+
+    def test_task_affinity_missing(self):
+        for path in ("application", "application/activity"):
+            with self.subTest(path=path):
+                r = fixture()
+                r.find(path).attrib.pop(A + "taskAffinity")
+                self.assertTrue(check(r))
+
+    def test_task_affinity_nonempty(self):
+        for path in ("application", "application/activity"):
+            with self.subTest(path=path):
+                r = fixture()
+                r.find(path).set(A + "taskAffinity", "other.task")
+                self.assertTrue(check(r))
+
+    def test_other_activity_affinity(self):
+        r = fixture()
+        ET.SubElement(r.find("application"), "activity", {
+            A + "name": ".Other", A + "exported": "false", A + "taskAffinity": "other.task"
+        })
+        self.assertTrue(check(r))
+
+    def test_launcher_launch_mode_requires_review(self):
+        r = fixture()
+        r.find("application/activity").set(A + "launchMode", "singleInstance")
+        self.assertTrue(check(r))
 
     def test_export(self):
         r = fixture(); r.find("application/service").set(A + "exported", "true"); self.assertTrue(check(r))

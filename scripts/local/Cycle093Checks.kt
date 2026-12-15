@@ -33,6 +33,33 @@ fun main() {
     test("multi-term across fields") { check(LocalTextQuery("река лодка").matches(sequenceOf("РЕКА", "моя лодка"))) }
     test("missing term") { check(!LocalTextQuery("река лодка").matches(sequenceOf("РЕКА", "моя палатка"))) }
     test("unicode normalization") { check(LocalTextQuery("й ё").matches(sequenceOf("и\u0306", "Е"))) }
+    test("rank exact field prefix word prefix embedded and preserve ties") {
+        val fields = listOf("подсосна", "горная сосна", "сосна лесная", "СОСНА", "сосна северная")
+        val index = OfflineIndex(fields.indices.toList()) { sequenceOf(fields[it]) }
+        check(index.search("сосна") == listOf(3, 2, 4, 1, 0))
+        check(index.search(" ") == fields.indices.toList())
+    }
+    test("multi term ranking preserves membership across visible fields") {
+        val rows = listOf(listOf("река", "лодка"), listOf("моя река лодка"),
+            listOf("река-лодка сегодня"), listOf("РЕКА ЛОДКА"), listOf("река"))
+        val index = OfflineIndex(rows.indices.toList()) { rows[it].asSequence() }
+        val query = " РЕКА,   лодка "
+        check(index.search(query) == listOf(3, 2, 1, 0))
+        check(index.search(query).toSet() == rows.indices.filter { reference(query, rows[it]) }.toSet())
+    }
+    test("ranking is cancellable during repeated embedded occurrences") {
+        val index = OfflineIndex(listOf(1)) { sequenceOf("xсосна".repeat(1000)) }
+        var calls = 0
+        check(runCatching { index.search("сосна") { if (++calls == 20) throw CancellationException() } }.exceptionOrNull() is CancellationException)
+    }
+    test("rank before pagination and keep signed coordinate matching") {
+        val rows = (1..9).map { "сосна $it" } + "Сосна"
+        val index = OfflineIndex(rows) { sequenceOf(it) }
+        check(offlinePage(index.search("сосна"), 0).rows.first() == "Сосна")
+        val points = OfflineIndex(listOf("55;37", "55;-37"), coordinates = { it }) { sequenceOf(it) }
+        check(points.search("55;−37") == listOf("55;-37"))
+        check(OfflineIndex(listOf("55 -37")) { sequenceOf(it) }.search("55 -37").isEmpty())
+    }
     for (seed in 1..8) test("differential random seed $seed") {
         val r = Random(seed)
         val vocab = listOf("река", "ЛОДКА", "ёлка", "123", "лес", "море", "A", "сопка", "???", "и\u0306", "")

@@ -161,6 +161,7 @@ fun searchKnowledge(
     val normalizedSeason = normalize(seasonQuery)
     if ((regionQuery.isNotBlank() && normalizedRegion.isEmpty()) ||
         (seasonQuery.isNotBlank() && normalizedSeason.isEmpty())) return emptyList()
+    val seasonMonth = knowledgeMonthNumber(normalizedSeason)
     data class Ranked(val entry: KnowledgeEntry, val normalizedTitle: String, val score: Int)
     fun score(entry: KnowledgeEntry, title: String): Int =
         rankKnowledgeText(entry, title, normalized, terms, ::normalizeKnowledgeSearchText, checkCancellation)
@@ -177,7 +178,13 @@ fun searchKnowledge(
         .filter { normalizedRegion.isBlank() || normalize(it.article.regionalNotes).contains(normalizedRegion) ||
             it.article.subjects.any { subject -> normalize(subject).contains(normalizedRegion) } ||
             (!it.article.isArchived && it.article.regions.any { region -> normalize(region.label).contains(normalizedRegion) }) }
-        .filter { normalizedSeason.isBlank() || normalize(it.article.seasonalNotes).contains(normalizedSeason) }
+        .filter {
+            when {
+                normalizedSeason.isBlank() -> true
+                seasonMonth != null -> knowledgeSeasonMentionsMonth(it.article.seasonalNotes, seasonMonth, checkCancellation)
+                else -> normalize(it.article.seasonalNotes).contains(normalizedSeason)
+            }
+        }
         .map { entry ->
             val title = normalize(entry.article.title)
             Ranked(entry, title, if (terms.isEmpty()) 0 else score(entry, title))
@@ -270,4 +277,73 @@ internal fun KnowledgeArticle.referenceFields(): List<String> = buildList {
         add(row.checkedOn)
         add(row.sourceUrl)
     }
+}
+
+/** Month numbers are calendar numbers, independent of the device locale. */
+private val knowledgeMonthForms = listOf(
+    listOf("январь", "января", "январе", "январю", "январем"),
+    listOf("февраль", "февраля", "феврале", "февралю", "февралем"),
+    listOf("март", "марта", "марте", "марту", "мартом"),
+    listOf("апрель", "апреля", "апреле", "апрелю", "апрелем"),
+    listOf("май", "мая", "мае", "маю", "маем"),
+    listOf("июнь", "июня", "июне", "июню", "июнем"),
+    listOf("июль", "июля", "июле", "июлю", "июлем"),
+    listOf("август", "августа", "августе", "августу", "августом"),
+    listOf("сентябрь", "сентября", "сентябре", "сентябрю", "сентябрем"),
+    listOf("октябрь", "октября", "октябре", "октябрю", "октябрем"),
+    listOf("ноябрь", "ноября", "ноябре", "ноябрю", "ноябрем"),
+    listOf("декабрь", "декабря", "декабре", "декабрю", "декабрем")
+).flatMapIndexed { index, forms -> forms.map { it to index + 1 } }.toMap()
+
+internal fun knowledgeMonthNumber(normalizedQuery: String): Int? =
+    knowledgeMonthForms[normalizedQuery]
+
+private val knowledgeSeasonWord = Regex("[\\p{L}\\p{N}\\p{M}]+")
+private val knowledgeMonthDash = Regex("[\\s\\p{Z}]*[-‐‑‒–—−][\\s\\p{Z}]*")
+private val knowledgeMonthSpace = Regex("[\\s\\p{Z}]+")
+
+/**
+ * Match explicit month mentions and inclusive written ranges in editorial notes.
+ * Keep punctuation until after range recognition: a comma is not a range.
+ * This is text retrieval, not an inference about species behaviour.
+ */
+internal fun knowledgeSeasonMentionsMonth(
+    notes: String,
+    requestedMonth: Int,
+    checkCancellation: () -> Unit = {}
+): Boolean {
+    if (requestedMonth !in 1..12 || notes.isBlank()) return false
+    checkCancellation()
+    val text = java.text.Normalizer.normalize(notes, java.text.Normalizer.Form.NFC)
+        .lowercase(Locale.ROOT).replace('ё', 'е')
+    var previousMonth: Int? = null
+    var previousEnd = 0
+    var afterThrough = false
+    for (word in knowledgeSeasonWord.findAll(text)) {
+        checkCancellation()
+        val month = knowledgeMonthNumber(word.value)
+        if (month == requestedMonth) return true
+        val start = previousMonth
+        if (start != null) {
+            val gap = text.substring(previousEnd, word.range.first)
+            if (!afterThrough && word.value == "по" && knowledgeMonthSpace.matches(gap)) {
+                afterThrough = true
+                previousEnd = word.range.last + 1
+                continue
+            }
+            if (month != null) {
+                val isRange = if (afterThrough) knowledgeMonthSpace.matches(gap)
+                    else knowledgeMonthDash.matches(gap)
+                if (isRange) {
+                    val span = (month - start + 12) % 12
+                    val offset = (requestedMonth - start + 12) % 12
+                    if (offset <= span) return true
+                }
+            }
+        }
+        previousMonth = month
+        previousEnd = word.range.last + 1
+        afterThrough = false
+    }
+    return false
 }

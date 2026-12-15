@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "baseline_source": "23c60ed2e976eae68f4ec15075cc94b7e144931e",
+  "baseline_source": "84311d141206d9ef45faa5736e4bba56e3e7e5ef",
   "historical_matrix": "FEATURE_MATRIX.json",
-  "coverage": "Initial acceptance inventory; not exhaustive; host evidence belongs to baseline_source only, not Android certification.",
+  "coverage": "Acceptance inventory; not exhaustive; targeted host evidence belongs to baseline_source only, not Android certification. Android-specific adapters remain NOT_RUN.",
   "gates": [
     {
       "id": "R01",
@@ -18,19 +18,19 @@
     },
     {
       "id": "R04",
-      "state": "NOT_RUN"
+      "state": "IN_PROGRESS"
     },
     {
       "id": "R05",
-      "state": "NOT_RUN"
+      "state": "IN_PROGRESS"
     },
     {
       "id": "R06",
-      "state": "NOT_RUN"
+      "state": "IN_PROGRESS"
     },
     {
       "id": "R07",
-      "state": "NOT_RUN"
+      "state": "IN_PROGRESS"
     },
     {
       "id": "R08",
@@ -42,7 +42,7 @@
     },
     {
       "id": "R10",
-      "state": "NOT_RUN"
+      "state": "IN_PROGRESS"
     },
     {
       "id": "R11",
@@ -758,8 +758,8 @@
       ],
       "host_status": "PASS",
       "host_evidence": {
-        "sha": "23c60ed2e976eae68f4ec15075cc94b7e144931e",
-        "run": "https://github.com/turrope13/DALVETER/actions/runs/49599686480",
+        "sha": "84311d141206d9ef45faa5736e4bba56e3e7e5ef",
+        "run": "https://github.com/turrope13/DALVETER/actions/runs/49617364861",
         "groups": [
           "cycle-092"
         ],
@@ -779,8 +779,8 @@
       ],
       "host_status": "PASS",
       "host_evidence": {
-        "sha": "23c60ed2e976eae68f4ec15075cc94b7e144931e",
-        "run": "https://github.com/turrope13/DALVETER/actions/runs/49599686480",
+        "sha": "84311d141206d9ef45faa5736e4bba56e3e7e5ef",
+        "run": "https://github.com/turrope13/DALVETER/actions/runs/49617364861",
         "groups": [
           "backup-safety"
         ],
@@ -799,8 +799,8 @@
       ],
       "host_status": "PASS",
       "host_evidence": {
-        "sha": "23c60ed2e976eae68f4ec15075cc94b7e144931e",
-        "run": "https://github.com/turrope13/DALVETER/actions/runs/49599686480",
+        "sha": "84311d141206d9ef45faa5736e4bba56e3e7e5ef",
+        "run": "https://github.com/turrope13/DALVETER/actions/runs/49617364861",
         "groups": [
           "restore-admission"
         ],
@@ -820,8 +820,8 @@
       ],
       "host_status": "PASS",
       "host_evidence": {
-        "sha": "23c60ed2e976eae68f4ec15075cc94b7e144931e",
-        "run": "https://github.com/turrope13/DALVETER/actions/runs/49599686480",
+        "sha": "84311d141206d9ef45faa5736e4bba56e3e7e5ef",
+        "run": "https://github.com/turrope13/DALVETER/actions/runs/49617364861",
         "groups": [
           "personal-track-store",
           "personal-track-session"
@@ -841,8 +841,8 @@
       ],
       "host_status": "PASS",
       "host_evidence": {
-        "sha": "23c60ed2e976eae68f4ec15075cc94b7e144931e",
-        "run": "https://github.com/turrope13/DALVETER/actions/runs/49599686480",
+        "sha": "84311d141206d9ef45faa5736e4bba56e3e7e5ef",
+        "run": "https://github.com/turrope13/DALVETER/actions/runs/49617364861",
         "groups": [
           "connect"
         ],
@@ -861,8 +861,8 @@
       ],
       "host_status": "PASS",
       "host_evidence": {
-        "sha": "23c60ed2e976eae68f4ec15075cc94b7e144931e",
-        "run": "https://github.com/turrope13/DALVETER/actions/runs/49599686480",
+        "sha": "84311d141206d9ef45faa5736e4bba56e3e7e5ef",
+        "run": "https://github.com/turrope13/DALVETER/actions/runs/49617364861",
         "groups": [
           "met-forecast"
         ],
@@ -881,8 +881,8 @@
       ],
       "host_status": "PASS",
       "host_evidence": {
-        "sha": "23c60ed2e976eae68f4ec15075cc94b7e144931e",
-        "run": "https://github.com/turrope13/DALVETER/actions/runs/49599686480",
+        "sha": "84311d141206d9ef45faa5736e4bba56e3e7e5ef",
+        "run": "https://github.com/turrope13/DALVETER/actions/runs/49617364861",
         "groups": [
           "weather-repository-host"
         ],
@@ -901,8 +901,8 @@
       ],
       "host_status": "PASS",
       "host_evidence": {
-        "sha": "23c60ed2e976eae68f4ec15075cc94b7e144931e",
-        "run": "https://github.com/turrope13/DALVETER/actions/runs/49599686480",
+        "sha": "84311d141206d9ef45faa5736e4bba56e3e7e5ef",
+        "run": "https://github.com/turrope13/DALVETER/actions/runs/49617364861",
         "groups": [
           "community-repository-host"
         ],
@@ -922,15 +922,220 @@
       ],
       "host_status": "PASS",
       "host_evidence": {
-        "sha": "23c60ed2e976eae68f4ec15075cc94b7e144931e",
-        "run": "https://github.com/turrope13/DALVETER/actions/runs/49599686480",
+        "sha": "84311d141206d9ef45faa5736e4bba56e3e7e5ef",
+        "run": "https://github.com/turrope13/DALVETER/actions/runs/49617364861",
         "groups": [
           "legacy-trip-document"
         ],
         "scope": "targeted host check only"
       },
       "android_status": "NOT_RUN"
+    },
+    {
+      "id": "REL-010",
+      "section": "Настройки",
+      "requirement": "Confirmed preference writes and restore admission",
+      "origin": "current",
+      "scope": "REVIEW_REQUIRED",
+      "files": [
+        "app/src/main/java/ru/dikora/app/data/ConfirmedPreferenceWrite.kt"
+      ],
+      "host_status": "PASS",
+      "host_evidence": {
+        "sha": "84311d141206d9ef45faa5736e4bba56e3e7e5ef",
+        "run": "https://github.com/turrope13/DALVETER/actions/runs/49617364861",
+        "groups": [
+          "confirmed-preference-write"
+        ],
+        "scope": "targeted host check only"
+      },
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "REL-011",
+      "section": "Карта",
+      "requirement": "Viewport codec bounds and identity",
+      "origin": "current",
+      "scope": "REVIEW_REQUIRED",
+      "files": [
+        "app/src/main/java/ru/dikora/app/data/map/MapViewportRecord.kt"
+      ],
+      "host_status": "PASS",
+      "host_evidence": {
+        "sha": "84311d141206d9ef45faa5736e4bba56e3e7e5ef",
+        "run": "https://github.com/turrope13/DALVETER/actions/runs/49617364861",
+        "groups": [
+          "map-viewport-record"
+        ],
+        "scope": "targeted host check only"
+      },
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "REL-012",
+      "section": "Безопасность",
+      "requirement": "Safety reminder reconciliation with fresh storage",
+      "origin": "current",
+      "scope": "REVIEW_REQUIRED",
+      "files": [
+        "app/src/main/java/ru/dikora/app/data/safety/SafetyReminderReconciler.kt"
+      ],
+      "host_status": "PASS",
+      "host_evidence": {
+        "sha": "84311d141206d9ef45faa5736e4bba56e3e7e5ef",
+        "run": "https://github.com/turrope13/DALVETER/actions/runs/49617364861",
+        "groups": [
+          "safety-reminder-reconciler"
+        ],
+        "scope": "targeted host check only"
+      },
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "REL-013",
+      "section": "Резервное копирование",
+      "requirement": "Staged export cancellation, size and readback verification",
+      "origin": "current",
+      "scope": "REVIEW_REQUIRED",
+      "files": [
+        "app/src/main/java/ru/dikora/app/data/backup/VerifiedBackupExport.kt"
+      ],
+      "host_status": "PASS",
+      "host_evidence": {
+        "sha": "84311d141206d9ef45faa5736e4bba56e3e7e5ef",
+        "run": "https://github.com/turrope13/DALVETER/actions/runs/49617364861",
+        "groups": [
+          "verified-backup-export"
+        ],
+        "scope": "targeted host check only"
+      },
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "REL-014",
+      "section": "Резервное копирование",
+      "requirement": "Bounded strict JSON syntax checking",
+      "origin": "current",
+      "scope": "REVIEW_REQUIRED",
+      "files": [
+        "app/src/main/java/ru/dikora/app/data/backup/BackupJsonGuard.kt"
+      ],
+      "host_status": "PASS",
+      "host_evidence": {
+        "sha": "84311d141206d9ef45faa5736e4bba56e3e7e5ef",
+        "run": "https://github.com/turrope13/DALVETER/actions/runs/49617364861",
+        "groups": [
+          "backup-safety"
+        ],
+        "scope": "targeted host check only"
+      },
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "REL-015",
+      "section": "Полевой режим",
+      "requirement": "Field budget and supplies boundary calculations",
+      "origin": "current",
+      "scope": "REVIEW_REQUIRED",
+      "files": [
+        "app/src/main/java/ru/dikora/app/data/core/FieldCalculations.kt"
+      ],
+      "host_status": "PASS",
+      "host_evidence": {
+        "sha": "84311d141206d9ef45faa5736e4bba56e3e7e5ef",
+        "run": "https://github.com/turrope13/DALVETER/actions/runs/49617364861",
+        "groups": [
+          "field-budget"
+        ],
+        "scope": "targeted host check only"
+      },
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "REL-016",
+      "section": "CONNECT",
+      "requirement": "Background lease admission and file integrity",
+      "origin": "current",
+      "scope": "REVIEW_REQUIRED",
+      "files": [
+        "app/src/main/java/ru/dikora/app/data/connect/ConnectBackgroundLease.kt",
+        "app/src/main/java/ru/dikora/app/data/connect/ConnectBoundedFile.kt",
+        "app/src/main/java/ru/dikora/app/data/connect/ConnectStore.kt"
+      ],
+      "host_status": "PASS",
+      "host_evidence": {
+        "sha": "84311d141206d9ef45faa5736e4bba56e3e7e5ef",
+        "run": "https://github.com/turrope13/DALVETER/actions/runs/49617364861",
+        "groups": [
+          "connect"
+        ],
+        "scope": "targeted host check only"
+      },
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "REL-017",
+      "section": "Карта",
+      "requirement": "Saved route document preservation and import checks",
+      "origin": "current",
+      "scope": "REVIEW_REQUIRED",
+      "files": [
+        "app/src/main/java/ru/dikora/app/data/map/RouteStore.kt"
+      ],
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "REL-018",
+      "section": "Снаряжение и планировщик",
+      "requirement": "Sidecar unknown-field and malformed-document preservation",
+      "origin": "current",
+      "scope": "REVIEW_REQUIRED",
+      "files": [
+        "app/src/main/java/ru/dikora/app/data/gear/GearMaintenanceStore.kt",
+        "app/src/main/java/ru/dikora/app/data/planner/PlannerGearPreparationStore.kt"
+      ],
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "REL-019",
+      "section": "Дневник",
+      "requirement": "Exact pending Room commit marker for map links",
+      "origin": "current",
+      "scope": "REVIEW_REQUIRED",
+      "files": [
+        "app/src/main/java/ru/dikora/app/data/PlaceVisitStore.kt"
+      ],
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "REL-020",
+      "section": "Энциклопедия",
+      "requirement": "Strict search history and favorites document handling",
+      "origin": "current",
+      "scope": "REVIEW_REQUIRED",
+      "files": [
+        "app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeSearchHistoryStore.kt",
+        "app/src/main/java/ru/dikora/app/data/core/PreferenceFavoriteIds.kt"
+      ],
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "REL-021",
+      "section": "Карта",
+      "requirement": "Saved places JSON integrity and settings adapter",
+      "origin": "current",
+      "scope": "REVIEW_REQUIRED",
+      "files": [
+        "app/src/main/java/ru/dikora/app/data/SavedPlaceDocumentCodec.kt",
+        "app/src/main/java/ru/dikora/app/data/LocalStore.kt"
+      ],
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
     }
   ],
-  "baseline_app_tree": "04966927415eef04f9138655da6ffbfee1b6c742"
+  "baseline_app_tree": "a059d32e43c4e4655c5e6bc0442d440f097e5d1b"
 }

@@ -27,6 +27,10 @@ internal class MetRefreshPipeline(
             val now = clock()
             if (now <= 0L) return failure("Некорректное время")
             val cached = previous?.let { MetCacheTransaction.cached(location, it) }
+            fun withCacheWarning(message: String): String {
+                val warning = cached?.forecast?.let { MetCacheWarning.describe(it.fetchedAt, it.validUntil, clock()) }
+                return if (warning == null) message else "$message\n$warning"
+            }
             if (cached != null && forecastMayServeWithoutRequest(previous, now)) {
                 checkCancellation()
                 return WeatherForecastResult.Available(cached.forecast, fromCache = true)
@@ -36,11 +40,11 @@ internal class MetRefreshPipeline(
                 it.forecast.hourly.any { p -> p.time >= now && forecastPointHasData(p) } }?.headers
             val dispatched = session.dispatch(location, clock, terms, consent, contact, headers, checkCancellation)
             when (dispatched) {
-                is MetRequestSession.Result.Blocked -> return unavailable(dispatched.reason)
-                MetRequestSession.Result.ReuseCache -> return unavailable("Кэш требует повторной проверки")
+                is MetRequestSession.Result.Blocked -> return unavailable(withCacheWarning(dispatched.reason))
+                MetRequestSession.Result.ReuseCache -> return unavailable(withCacheWarning("Кэш требует повторной проверки"))
                 is MetRequestSession.Result.Received -> {
                     val response = dispatched.response
-                    if (response.status !in setOf(200, 304)) return unavailable("Источник временно недоступен (HTTP ${response.status})")
+                    if (response.status !in setOf(200, 304)) return unavailable(withCacheWarning("Источник временно недоступен (HTTP ${response.status})"))
                     checkCancellation()
                     if (!terms() || !consent()) return unavailable("Согласие отозвано")
                     val document = response.document(checkCancellation)

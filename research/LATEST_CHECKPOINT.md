@@ -1,15 +1,15 @@
 # DALVETER — branch checkpoint
 
-DATA-SAFETY-005 / RELEASE-001 (2026-12-15)
+PARALLEL-INTEGRATION-005 / KNOWLEDGE SEASON / GEAR PACKING — 2026-12-15
 
-- Branch: development/data-safety-20261215
-- Verified source: 23c60ed2e976eae68f4ec15075cc94b7e144931e
-- Previous checkpoint: 41dc77a3506f8ad8059ce1fbccbade6003c48d14
-- Report: [2026-12-15_DATA_SAFETY_005](reports/2026-12-15_DATA_SAFETY_005.md)
-- Roadmap: [release roadmap](../docs/RELEASE_ROADMAP_2026-12-15.md)
-- Acceptance inventory: [RELEASE_MATRIX.json](RELEASE_MATRIX.json) — 85 rows, 14 open stages.
-- Draft review: https://github.com/turrope13/DALVETER/pull/3
-- Host run 49599686480 PASS 34/34 groups, 8 jobs; preflight 49599686573 PASS; Semgrep 49599686494 PASS.
-- Detekt 49599686506 FAIL (14055 vs 14037); MobSFscan 49599124278 FAIL (earlier SHA, manifest unchanged).
-- Next: async preferences, remaining writer paths, targeted Detekt triage, security compatibility and integration inventory. No APK/AAB before authorization. Public restore remains blocked.
-- Branch-local checkpoint. Read current ref for report commit SHA.
+- Branch: development/place-integrity-20261215
+- Starting checkpoint: 381cf4b59d47d38bdf89657938f0d07dd4d4408d
+- Source candidate: cdfbb080c3f436fd18cfdbd36201577381945ddc
+- Report: [PARALLEL_INTEGRATION_005](reports/2026-12-15_PARALLEL_INTEGRATION_005.md)
+- Previous: [PARALLEL_INTEGRATION_004](reports/2026-12-15_PARALLEL_INTEGRATION_004.md)
+- Ten of 13 archived packages adapted; three outstanding; Android acceptance NOT_RUN.
+- Previous host CI: https://github.com/turrope13/DALVETER/actions/runs/49623400524 SUCCESS, 41/41 named groups.
+- Current host CI: https://github.com/turrope13/DALVETER/actions/runs/49626551821; 6/8 successful jobs, conclusion in_progress; 42 expected groups.
+- Static analysis/security remain open; 14 release gates open.
+- No DroidBridge, APK/AAB, paid resources, auto merge or production restore.
+- Next: final CI confirmation, remaining parallel candidates and security.

@@ -1,5 +1,7 @@
 package ru.dikora.app.data.map
 
+import java.io.Closeable
+import ru.dikora.app.data.backup.LocalRestoreWriteBarrier
 import ru.dikora.app.data.backup.withRestoreDocumentWrite
 
 /** Single-owner lifecycle; invoke on an IO owner. No Android callbacks or automatic restart. */
@@ -83,6 +85,9 @@ class PersonalTrackSession private constructor(private val store: PersonalTrackS
 
     companion object {
         private const val CHECKPOINT_POINTS = 10
+
+        /** Foreground owner holds this lease from before requesting GPS until final cleanup. */
+        internal fun tryAcquireRecordingLease(): Closeable? = LocalRestoreWriteBarrier.instance.tryWriter()
         /**
          * Explicitly continue a reviewed revision in a fresh file. The source is read-only.
          * Return paused. Caller requests location only after a separate resume action.

@@ -1,6 +1,8 @@
 package ru.dikora.app.data.knowledge
 
 import android.content.Context
+import ru.dikora.app.data.ConfirmedPreferenceWrite
+import ru.dikora.app.data.PreferenceWriteResult
 
 /** Local reader-only preferences, deliberately isolated from the catalogue and personal records. */
 internal object KnowledgeReaderPreferences {
@@ -18,14 +20,19 @@ internal object KnowledgeReaderPreferences {
         DEFAULT_TEXT_SCALE_PERCENT
     }
 
-    fun saveTextScalePercent(context: Context, percent: Int) {
-        if (percent !in supportedTextScales) return
-        runCatching {
-            context.applicationContext
+    /** Worker-thread only; unsupported values do not mutate storage. */
+    fun saveTextScalePercent(context: Context, percent: Int): PreferenceWriteResult {
+        if (percent !in supportedTextScales) return PreferenceWriteResult.BLOCKED
+        return try {
+            val preferences = context.applicationContext
                 .getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE)
-                .edit()
-                .putInt(TEXT_SCALE_KEY, percent)
-                .apply()
+            ConfirmedPreferenceWrite.save(
+                percent,
+                commit = { preferences.edit().putInt(TEXT_SCALE_KEY, it).commit() },
+                read = { preferences.getInt(TEXT_SCALE_KEY, -1) }
+            )
+        } catch (_: RuntimeException) {
+            PreferenceWriteResult.UNCERTAIN
         }
     }
 }

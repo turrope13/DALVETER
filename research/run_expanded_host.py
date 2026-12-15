@@ -3,11 +3,12 @@
 import argparse, json, subprocess
 from pathlib import Path
 GROUPS = {
-  "backup": ["cycle-092", "backup-safety"],
+  "backup": ["cycle-092", "backup-safety", "verified-backup-export"],
   "connect": ["connect"],
-  "repository": ["legacy-trip-document", "community-repository-host", "restore-admission", "gear-repository-host", "planner-repository-host", "journal-gear-repository-host", "workspace-store-host", "cycle-034"],
+  "repository": ["legacy-trip-document", "confirmed-preference-write", "community-repository-host", "restore-admission", "gear-repository-host", "planner-repository-host", "journal-gear-repository-host", "workspace-store-host", "cycle-034"],
   "weather-storage": ["weather-repository-host", "unified-008", "unified-011", "unified-012"],
   "maps": [
+    "map-viewport-record",
     "route-area",
     "route-tile-estimate",
     "map-verification-gate",
@@ -29,8 +30,13 @@ GROUPS = {
     "met-forecast"
   ],
   "data": [
+    "safety-reminder-reconciler",
     "gear-group",
+    "gear-packing-progress",
     "journal-calendar",
+    "home-journal",
+    "cycle-093",
+    "performance-report",
     "knowledge-typo-distance",
     "knowledge-overview"
   ]

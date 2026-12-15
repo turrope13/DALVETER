@@ -14,6 +14,7 @@ bash scripts/local/check-navigation.sh
 bash scripts/local/check-trip-map.sh
 bash scripts/local/check-gear-review.sh
 bash scripts/local/check-gear-group.sh
+bash scripts/local/check-gear-packing-progress.sh
 bash scripts/local/check-gear-care.sh
 bash scripts/local/check-planner-resources.sh
 bash scripts/local/check-trip-history.sh
@@ -25,10 +26,15 @@ python3 scripts/local/test_journal_sqlite_audit.py
 python3 scripts/local/test_journal_write_guards.py
 bash scripts/local/check-weather-cache.sh
 bash scripts/local/check-backup-safety.sh
+bash scripts/local/check-verified-backup-export.sh
 bash scripts/local/check-restore-admission.sh
 bash scripts/local/check-legacy-trip-document.sh
+bash scripts/local/check-confirmed-preference-write.sh
+bash scripts/local/check-map-viewport-record.sh
+bash scripts/local/check-safety-reminder-reconciler.sh
 PYTHONDONTWRITEBYTECODE=1 python3 scripts/local/test_restore_checkpoint.py
 bash scripts/local/check-privacy-search.sh
+bash scripts/local/check-performance-report.sh
 
 bash scripts/local/check-ai-evidence.sh
 bash scripts/local/check-unified-places.sh

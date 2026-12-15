@@ -192,6 +192,41 @@ class RouteImportTest {
         assertEquals("two", store.linkedRouteId("deleted").getOrThrow())
     }
 
+    @Test fun newerRouteFieldsRemainReadableButAreNeverSilentlyDiscarded() {
+        val existing = route("one")
+        store.save(existing).getOrThrow()
+        val prefs = RuntimeEnvironment.getApplication().getSharedPreferences("dikora_routes_v1", Context.MODE_PRIVATE)
+        val snapshot = store.exportSnapshot().getOrThrow()
+        val library = snapshot.getJSONObject("library")
+        library.getJSONArray("routes").getJSONObject(0).getJSONArray("stops")
+            .getJSONObject(0).put("future", "keep")
+        val raw = library.toString()
+        assertTrue(prefs.edit().putString("routes", raw).commit())
+        assertEquals(listOf(existing), store.load().getOrThrow())
+        assertTrue(store.save(existing.copy(title = "Changed")).isFailure)
+        assertTrue(store.delete(existing.id).isFailure)
+        assertTrue(store.mergeImport(snapshot, emptySet()).isFailure)
+        assertEquals(raw, prefs.getString("routes", null))
+    }
+
+    @Test fun trailingRouteContentCannotBeOverwritten() {
+        store.save(route("one")).getOrThrow()
+        val prefs = RuntimeEnvironment.getApplication().getSharedPreferences("dikora_routes_v1", Context.MODE_PRIVATE)
+        val raw = prefs.getString("routes", null) + " trailing"
+        assertTrue(prefs.edit().putString("routes", raw).commit())
+        assertTrue(store.load().isFailure)
+        assertTrue(store.save(route("two")).isFailure)
+        assertEquals(raw, prefs.getString("routes", null))
+    }
+
+    @Test fun unknownIncomingFieldsAreNotDiscardedOnImport() {
+        store.save(route("one")).getOrThrow()
+        val snapshot = store.exportSnapshot().getOrThrow()
+        snapshot.getJSONObject("library").put("future", "keep")
+        assertTrue(store.mergeImport(snapshot, emptySet()).isFailure)
+        assertEquals(listOf(route("one")), store.load().getOrThrow())
+    }
+
     @Test fun stringVersionIsRejected() {
         val snapshot = JSONObject(store.exportSnapshot().getOrThrow().toString()).put("schemaVersion", "1")
         assertTrue(store.previewImport(snapshot).isFailure)
