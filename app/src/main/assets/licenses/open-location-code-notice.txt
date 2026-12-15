@@ -1,0 +1,7 @@
+Open Location Code (Plus Codes)
+Copyright 2014 Google Inc.
+Licensed under Apache License, Version 2.0.
+See open-location-code-apache-2.0.txt.
+Upstream source: https://github.com/google/open-location-code
+Revision: 448c1cb287d259c30c453474383a31467b632ac6
+Upstream Java implementation is unmodified. DALVETER supplies a separate adapter and interface.
