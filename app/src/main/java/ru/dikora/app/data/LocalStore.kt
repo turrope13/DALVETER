@@ -75,7 +75,7 @@ class LocalStore internal constructor(private val preferences: SharedPreferences
 
     override fun updatePlaces(transform: (List<PlaceEntry>) -> List<PlaceEntry>): PlaceUpdateResult = withRestoreDocumentWrite({ PlaceUpdateResult.Rejected("Запись временно заблокирована.") }) {
         synchronized(PLACE_LOCK) {
-            val current = when (val loaded = loadPlacesUnsafe()) {
+            val current = when (val loaded = loadPlacesUnsafe(forMutation = true)) {
                 is PlaceLoadResult.Success -> loaded.places
                 is PlaceLoadResult.Failure -> return@synchronized PlaceUpdateResult.Rejected(loaded.message)
             }
@@ -88,7 +88,12 @@ class LocalStore internal constructor(private val preferences: SharedPreferences
                 require(updated.all { place -> place.photoFileNames.all(::isSafeLocalPhotoName) }) {
                     "Имя файла фотографии недопустимо."
                 }
-                JSONArray().apply { updated.forEach { put(it.toJson()) } }.toString()
+                validatePlaceIds(updated)
+                val document = JSONArray().apply { updated.forEach { put(it.toJson()) } }.toString()
+                require(decodePlaceDocument(document, forMutation = true) == updated) {
+                    "Новые данные мест не проходят проверку формата."
+                }
+                document
             } catch (error: Exception) {
                 return@synchronized PlaceUpdateResult.Rejected(error.message ?: "Не удалось подготовить запись мест.")
             }
@@ -96,7 +101,9 @@ class LocalStore internal constructor(private val preferences: SharedPreferences
                 // From this point onward even an exception may leave changed metadata.
                 val committed = preferences.edit().putString(KEY_PLACES, encoded).commit()
                 val observed = loadPlacesUnsafe()
-                if (committed && observed is PlaceLoadResult.Success && observed.places == updated) {
+                if (committed && readPlacesDocument() == encoded &&
+                    observed is PlaceLoadResult.Success && observed.places == updated
+                ) {
                     PlaceUpdateResult.Updated(updated)
                 } else {
                     PlaceUpdateResult.WriteFailed("Запись мест на диск не подтверждена. Проверь данные перед повтором.")
@@ -107,17 +114,47 @@ class LocalStore internal constructor(private val preferences: SharedPreferences
         }
     }
 
-    private fun loadPlacesUnsafe(): PlaceLoadResult = try {
-        val raw = preferences.getString(KEY_PLACES, "[]") ?: "[]"
+    private fun readPlacesDocument(): String = preferences.getString(KEY_PLACES, "[]")
+        ?: error("Хранилище мест недоступно.")
+
+    private fun decodePlaceDocument(raw: String, forMutation: Boolean): List<PlaceEntry> {
+        guardBackupJson(raw, '[')
         val array = JSONArray(raw)
-        val places = buildList {
+        return buildList {
             for (index in 0 until array.length()) {
                 val item = array.opt(index) as? JSONObject
                     ?: throw JSONException("Запись места №${index + 1} не является объектом.")
+                if (forMutation) item.validatePlaceForRewrite()
                 add(item.toPlaceEntry())
             }
+        }.also(::validatePlaceIds)
+    }
+
+    private fun validatePlaceIds(places: List<PlaceEntry>) {
+        val ids = HashSet<String>()
+        require(places.all { it.id.isNotBlank() && ids.add(it.id) }) {
+            "Идентификаторы сохранённых мест отсутствуют или повторяются."
         }
-        PlaceLoadResult.Success(places)
+    }
+
+    // A legacy or newer app may have fields this version cannot round-trip.
+    // Keep the original document unchanged rather than silently discarding them.
+    private fun JSONObject.validatePlaceForRewrite() {
+        require(keys().asSequence().all { it in PLACE_FIELDS }) {
+            "Места содержат неизвестные поля. Изменение заблокировано для сохранности данных."
+        }
+        require(opt("id") is String) { "Некорректный идентификатор места." }
+        for (key in listOf("name", "note", "category")) {
+            require(!has(key) || opt(key) is String) { "Некорректное текстовое поле места." }
+        }
+        val timestamp = opt("createdAt")
+        require(!has("createdAt") || timestamp is Int || timestamp is Long) {
+            "Некорректное время создания места."
+        }
+    }
+
+    private fun loadPlacesUnsafe(forMutation: Boolean = false): PlaceLoadResult = try {
+        PlaceLoadResult.Success(decodePlaceDocument(readPlacesDocument(), forMutation))
     } catch (error: Exception) {
         PlaceLoadResult.Failure(
             "Не удалось прочитать сохранённые места. Исходные данные не изменены. " +
@@ -168,7 +205,7 @@ class LocalStore internal constructor(private val preferences: SharedPreferences
         require(optBoolean("isPrivate", true)) { "Публикация мест MAP не поддерживается." }
 
         return PlaceEntry(
-            id = optString("id"),
+            id = (opt("id") as? String) ?: throw JSONException("Некорректный идентификатор места."),
             name = optString("name"),
             note = optString("note"),
             createdAt = optLong("createdAt"),
@@ -222,6 +259,10 @@ class LocalStore internal constructor(private val preferences: SharedPreferences
         const val KEY_WELCOME = "welcome_complete"
         const val KEY_TRIPS = "journal_entries"
         const val KEY_PLACES = "saved_places"
+        val PLACE_FIELDS = setOf(
+            "id", "name", "note", "createdAt", "category", "latitude", "longitude",
+            "photoFileNames", "isFavorite", "isPrivate"
+        )
     }
 }
 
