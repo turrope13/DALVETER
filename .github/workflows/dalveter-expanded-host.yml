@@ -1,7 +1,7 @@
 name: DALVETER expanded host regression
 on:
   push:
-    branches: [development/github-super-lab-20261215, development/data-safety-20261215]
+    branches: [development/github-super-lab-20261215, development/data-safety-20261215, development/place-integrity-20261215]
     paths:
       - '.github/workflows/dalveter-expanded-host.yml'
       - 'research/run_expanded_host.py'
@@ -12,6 +12,10 @@ on:
       - 'app/src/main/java/ru/dikora/app/data/backup/**'
       - 'app/src/main/java/ru/dikora/app/data/LocalStore.kt'
       - 'app/src/main/java/ru/dikora/app/data/LegacyTripDocument.kt'
+      - 'app/src/main/java/ru/dikora/app/data/ConfirmedPreferenceWrite.kt'
+      - 'app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeReaderPreferences.kt'
+      - 'scripts/local/ConfirmedPreferenceWriteChecks.kt'
+      - 'scripts/local/check-confirmed-preference-write.sh'
       - 'scripts/local/LegacyTripDocumentChecks.kt'
       - 'scripts/local/check-legacy-trip-document.sh'
       - 'app/src/main/java/ru/dikora/app/data/connect/**'
