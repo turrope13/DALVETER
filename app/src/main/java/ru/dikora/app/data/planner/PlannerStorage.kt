@@ -2,6 +2,8 @@ package ru.dikora.app.data.planner
 
 import android.content.Context
 import ru.dikora.app.data.backup.LocalRestoreWriteBarrier
+import ru.dikora.app.data.backup.guardBackupJson
+import java.util.concurrent.CancellationException
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
@@ -32,19 +34,24 @@ class SharedPreferencesPlannerStorage(context: Context) : PlannerStorage {
             ?: return PlannerUpdateResult.Rejected("Локальная запись временно заблокирована операцией восстановления.")
         return lease.use {
             synchronized(STORAGE_LOCK) {
-                val before = when (val loaded = loadUnsafe()) {
+                val before = when (val loaded = loadUnsafe(forMutation = true)) {
                     is PlannerLoadResult.Success -> loaded.plans
                     is PlannerLoadResult.Failure -> return@synchronized PlannerUpdateResult.Rejected(loaded.message)
                 }
                 val updated = try {
                     transform(before).also(::validate)
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
                 } catch (error: Exception) {
                     return@synchronized PlannerUpdateResult.Rejected(error.message ?: "Изменение плана отклонено.")
                 }
                 try {
                     val json = JSONArray().apply { updated.forEach { put(it.toJson()) } }.toString()
+                    require(decode(json, forMutation = true) == updated) {
+                        "Новые данные PLANNER не проходят проверку формата."
+                    }
                     val committed = preferences.edit().putString(SNAPSHOT_KEY, json).commit()
-                    val observed = loadUnsafe()
+                    val observed = loadUnsafe(forMutation = true)
                     if (committed && observed is PlannerLoadResult.Success && observed.plans == updated) {
                         PlannerUpdateResult.Updated(updated)
                     } else if (committed) {
@@ -52,6 +59,8 @@ class SharedPreferencesPlannerStorage(context: Context) : PlannerStorage {
                     } else {
                         PlannerUpdateResult.WriteFailed("Запись на диск не подтверждена. Проверь данные перед повтором.")
                     }
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
                 } catch (error: Exception) {
                     PlannerUpdateResult.WriteFailed(error.message ?: "Не удалось сохранить планы.")
                 }
@@ -59,18 +68,48 @@ class SharedPreferencesPlannerStorage(context: Context) : PlannerStorage {
         }
     }
 
-    private fun loadUnsafe(): PlannerLoadResult = try {
-        val raw = preferences.getString(SNAPSHOT_KEY, null)
-        val plans = if (raw == null) emptyList() else {
-            val array = JSONArray(raw)
-            buildList {
-                for (index in 0 until array.length()) {
-                    add(array.optJSONObject(index)?.toPlan() ?: throw JSONException("План №${index + 1} имеет неверный формат."))
-                }
+    private fun decode(raw: String, forMutation: Boolean): List<PlannerPlan> {
+        guardBackupJson(raw, '[')
+        val array = JSONArray(raw)
+        val plans = buildList {
+            for (index in 0 until array.length()) {
+                val row = array.optJSONObject(index)
+                    ?: throw JSONException("План №${index + 1} имеет неверный формат.")
+                if (forMutation) row.requireKnownPlanFields()
+                add(row.toPlan())
             }
         }
         validate(plans)
+        return plans
+    }
+
+    private fun JSONObject.requireKnownFields(allowed: Set<String>) {
+        require(keys().asSequence().all { it in allowed }) {
+            "PLANNER содержит неизвестные поля. Изменение заблокировано для сохранности данных."
+        }
+    }
+
+    private fun JSONObject.requireKnownPlanFields() {
+        requireKnownFields(PLAN_FIELDS)
+        val checklist = optJSONArray("checklist") ?: throw JSONException("В плане отсутствует чек-лист.")
+        for (index in 0 until checklist.length()) {
+            val row = checklist.optJSONObject(index)
+                ?: throw JSONException("Пункт чек-листа имеет неверный формат.")
+            row.requireKnownFields(CHECKLIST_FIELDS)
+        }
+        if (has("resourceProfile") && !isNull("resourceProfile")) {
+            val profile = optJSONObject("resourceProfile")
+                ?: throw JSONException("Неверный формат ресурсов поездки.")
+            profile.requireKnownFields(RESOURCE_FIELDS)
+        }
+    }
+
+    private fun loadUnsafe(forMutation: Boolean = false): PlannerLoadResult = try {
+        val raw = preferences.getString(SNAPSHOT_KEY, null)
+        val plans = if (raw == null) emptyList() else decode(raw, forMutation)
         PlannerLoadResult.Success(plans)
+    } catch (cancelled: CancellationException) {
+        throw cancelled
     } catch (error: Exception) {
         PlannerLoadResult.Failure("Не удалось прочитать локальные планы. Исходные данные не изменены. ${error.message ?: "Проверь хранилище Planner."}")
     }
@@ -170,6 +209,16 @@ class SharedPreferencesPlannerStorage(context: Context) : PlannerStorage {
     companion object {
         const val PREFERENCES_NAME = "dikora_planner"
         private const val SNAPSHOT_KEY = "plans_v1"
+        private val PLAN_FIELDS = setOf(
+            "id", "title", "type", "startsAt", "durationMinutes", "placeId", "notes",
+            "goals", "status", "gearKitIds", "checklist", "linkedOutingIds", "createdAt",
+            "updatedAt", "resourceProfile"
+        )
+        private val CHECKLIST_FIELDS = setOf("id", "title", "kind", "isCompleted")
+        private val RESOURCE_FIELDS = setOf(
+            "participants", "reservePercent", "waterRate", "foodRate", "costRate",
+            "waterStock", "foodStock", "budgetStock", "fixedCost"
+        )
         private val STORAGE_LOCK = Any()
     }
 }

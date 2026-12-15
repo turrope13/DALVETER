@@ -71,6 +71,52 @@ class PlannerRepositoryTest {
     }
 
     @Test
+    fun unknownPlannerFieldsRemainReadableButNeverDiscardedByRewrite() = runBlocking {
+        val plan = repository.save(draft("Поход")).getOrThrow()
+        repository.addChecklistEntry(plan.id, "Аптечка", PlannerChecklistKind.REQUIRED_ITEM).getOrThrow()
+        repository.setResourceProfile(plan.id, TripResourceProfile(), null).getOrThrow()
+        val actual = SharedPreferencesPlannerStorage(context)
+        val original = requireNotNull(preferences.getString("plans_v1", null))
+        for (level in 0..2) {
+            val rows = org.json.JSONArray(original)
+            val row = rows.getJSONObject(0)
+            val target = when (level) {
+                0 -> row
+                1 -> row.getJSONArray("checklist").getJSONObject(0)
+                else -> row.getJSONObject("resourceProfile")
+            }
+            target.put("futureField", org.json.JSONObject().put("value", 42))
+            val raw = rows.toString()
+            assertTrue(preferences.edit().putString("plans_v1", raw).commit())
+            assertTrue(actual.load() is PlannerLoadResult.Success)
+            var called = false
+            assertTrue(actual.update { called = true; it } is PlannerUpdateResult.Rejected)
+            assertFalse(called)
+            assertEquals(raw, preferences.getString("plans_v1", null))
+        }
+    }
+
+    @Test
+    fun malformedPlannerJsonAndCancellationLeavePersistedBytesUntouched() = runBlocking {
+        repository.save(draft("Поход")).getOrThrow()
+        val actual = SharedPreferencesPlannerStorage(context)
+        val original = requireNotNull(preferences.getString("plans_v1", null))
+        val row = org.json.JSONArray(original).getJSONObject(0).toString()
+        val duplicate = "[{\"id\":\"other\"," + row.drop(1) + "]"
+        for (raw in listOf(duplicate, original + " trailing")) {
+            assertTrue(preferences.edit().putString("plans_v1", raw).commit())
+            assertTrue(actual.load() is PlannerLoadResult.Failure)
+            assertTrue(actual.update { it } is PlannerUpdateResult.Rejected)
+            assertEquals(raw, preferences.getString("plans_v1", null))
+        }
+        assertTrue(preferences.edit().putString("plans_v1", original).commit())
+        val cancelled = java.util.concurrent.CancellationException("test")
+        val failure = runCatching { actual.update { throw cancelled } }.exceptionOrNull()
+        assertTrue(failure === cancelled)
+        assertEquals(original, preferences.getString("plans_v1", null))
+    }
+
+    @Test
     fun retryFromRestoredEditorDoesNotDuplicateOrOverwritePlan() = runBlocking {
         val creationId = java.util.UUID.randomUUID()
         val created = repository.save(draft("Исходный план"), creationId).getOrThrow()
