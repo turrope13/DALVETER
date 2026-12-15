@@ -1,0 +1,23 @@
+{
+  "regressions": [],
+  "new_checks": [],
+  "currently_not_passing": {
+    "android_build": "NOT_RUN",
+    "android_device": "NOT_RUN",
+    "android_junit": "NOT_RUN",
+    "editorial_review": "NOT_RUN",
+    "native_android": "NOT_RUN"
+  },
+  "added": [],
+  "removed": [],
+  "modified": [
+    "app/src/main/java/ru/dikora/app/data/ai/Utf8TokenDecoder.kt",
+    "app/src/main/java/ru/dikora/app/data/core/LocalStorageUsage.kt",
+    "app/src/main/java/ru/dikora/app/data/core/PerformanceMonitor.kt",
+    "app/src/main/java/ru/dikora/app/data/search/GlobalSearchFilterPolicy.kt",
+    "app/src/main/java/ru/dikora/app/data/search/GlobalSearchRanking.kt",
+    "app/src/main/java/ru/dikora/app/ui/screens/PersonalControlCenterScreen.kt",
+    "scripts/local/LocalJvmChecks.kt"
+  ],
+  "unexpected_removed": []
+}

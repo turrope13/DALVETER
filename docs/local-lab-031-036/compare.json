@@ -1,0 +1,27 @@
+{
+  "regressions": [],
+  "new_checks": [
+    "navigation_jvm"
+  ],
+  "currently_not_passing": {
+    "android_build": "NOT_RUN",
+    "android_device": "NOT_RUN",
+    "android_junit": "NOT_RUN",
+    "editorial_review": "NOT_RUN",
+    "native_android": "NOT_RUN"
+  },
+  "added": [
+    "app/src/main/java/ru/dikora/app/data/map/RouteGpxImport.kt",
+    "app/src/main/java/ru/dikora/app/data/map/RouteNavigationGeometry.kt",
+    "app/src/main/java/ru/dikora/app/ui/screens/RouteNavigationPanel.kt",
+    "scripts/local/NavigationChecks.kt",
+    "scripts/local/check-navigation.sh"
+  ],
+  "removed": [],
+  "modified": [
+    "app/src/main/java/ru/dikora/app/ui/screens/RouteStudioDialog.kt",
+    "scripts/lab/run.py",
+    "scripts/local/check-all.sh"
+  ],
+  "unexpected_removed": []
+}

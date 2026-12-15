@@ -1,0 +1,2 @@
+# Local cycles 031–036
+031: bounded UTF-8 GPX parser, no DTD or external entities. 032: open as unsaved draft, explicit save. 033: finite great-circle segment deviation. 034: local approximate polygon area, bounded extent, reject self-intersections. 035: one-shot GPS request using existing provider, no automatic tracking or persistence. 036: regression laboratory and archive. No network, new dependencies or storage migration; Android UI uncompiled.

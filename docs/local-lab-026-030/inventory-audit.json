@@ -1,0 +1,306 @@
+{
+  "scope": "read bytes of each working file; decode all main Kotlin and raster images; structural inventory, not manual full semantic review",
+  "file_count_at_audit": 744,
+  "extensions": {
+    "": 3,
+    ".kts": 3,
+    ".properties": 3,
+    ".md": 132,
+    ".bat": 1,
+    ".toml": 1,
+    ".gradle": 1,
+    ".sh": 8,
+    ".py": 13,
+    ".kt": 392,
+    ".tsv": 4,
+    ".yml": 8,
+    ".log": 89,
+    ".json": 32,
+    ".xml": 15,
+    ".cpp": 2,
+    ".txt": 3,
+    ".h": 1,
+    ".jpg": 10,
+    ".webp": 20,
+    ".ttf": 2,
+    ".jar": 1
+  },
+  "main_source_by_path": {
+    "MainActivity.kt": 1,
+    "DikoraApp.kt": 1,
+    "ui/PlannerJournalLaunchSaver.kt": 1,
+    "ui/TabHistoryPolicy.kt": 1,
+    "data/LocalStore.kt": 1,
+    "data/PlaceVisitHistorySource.kt": 1,
+    "data/PlaceStorage.kt": 1,
+    "data/PlacePhotoIO.kt": 1,
+    "data/GpsFixPolicy.kt": 1,
+    "data/PlaceVisitStore.kt": 1,
+    "data/GpsLocationProvider.kt": 1,
+    "data/PlaceRepository.kt": 1,
+    "data/PlaceCoordinates.kt": 1,
+    "data/journal": 16,
+    "data/search": 6,
+    "data/map": 13,
+    "data/export": 5,
+    "data/community": 6,
+    "data/gear": 10,
+    "data/backup": 16,
+    "data/knowledge": 20,
+    "data/safety": 7,
+    "data/core": 16,
+    "data/weather": 6,
+    "data/ai": 17,
+    "data/planner": 9,
+    "ui/map": 10,
+    "ui/components": 2,
+    "ui/screens": 39,
+    "ui/theme": 7
+  },
+  "images_decoded": [
+    {
+      "path": "app/src/main/assets/images/planner_hero.jpg",
+      "size": [
+        1376,
+        768
+      ],
+      "format": "JPEG"
+    },
+    {
+      "path": "app/src/main/assets/images/weather_hero.jpg",
+      "size": [
+        1376,
+        768
+      ],
+      "format": "JPEG"
+    },
+    {
+      "path": "app/src/main/assets/images/safety_hero.jpg",
+      "size": [
+        1376,
+        768
+      ],
+      "format": "JPEG"
+    },
+    {
+      "path": "app/src/main/assets/images/home_hero.jpg",
+      "size": [
+        1376,
+        768
+      ],
+      "format": "JPEG"
+    },
+    {
+      "path": "app/src/main/assets/images/fishing_hero.jpg",
+      "size": [
+        1376,
+        768
+      ],
+      "format": "JPEG"
+    },
+    {
+      "path": "app/src/main/assets/images/community_hero.jpg",
+      "size": [
+        1376,
+        768
+      ],
+      "format": "JPEG"
+    },
+    {
+      "path": "app/src/main/assets/images/hunting_hero.jpg",
+      "size": [
+        1376,
+        768
+      ],
+      "format": "JPEG"
+    },
+    {
+      "path": "app/src/main/assets/images/knowledge_hero.jpg",
+      "size": [
+        1376,
+        768
+      ],
+      "format": "JPEG"
+    },
+    {
+      "path": "app/src/main/assets/images/map_landscape.jpg",
+      "size": [
+        1376,
+        768
+      ],
+      "format": "JPEG"
+    },
+    {
+      "path": "app/src/main/assets/images/gear_hero.jpg",
+      "size": [
+        1376,
+        768
+      ],
+      "format": "JPEG"
+    },
+    {
+      "path": "app/src/main/assets/images/dalveter/season_winter.webp",
+      "size": [
+        64,
+        36
+      ],
+      "format": "WEBP"
+    },
+    {
+      "path": "app/src/main/assets/images/dalveter/season_autumn.webp",
+      "size": [
+        65,
+        36
+      ],
+      "format": "WEBP"
+    },
+    {
+      "path": "app/src/main/assets/images/dalveter/season_spring.webp",
+      "size": [
+        66,
+        36
+      ],
+      "format": "WEBP"
+    },
+    {
+      "path": "app/src/main/assets/images/dalveter/season_summer.webp",
+      "size": [
+        65,
+        36
+      ],
+      "format": "WEBP"
+    },
+    {
+      "path": "app/src/main/assets/knowledge/photos/ec5e0785e6f0773950a40737d115385476c913ca06ef8a148d3cee8748b1553d.webp",
+      "size": [
+        773,
+        257
+      ],
+      "format": "WEBP"
+    },
+    {
+      "path": "app/src/main/assets/knowledge/photos/2626d4f9beea27e827bb22f3bc535cd0cbe1502fc15b90169bad67c2754997a8.webp",
+      "size": [
+        1024,
+        683
+      ],
+      "format": "WEBP"
+    },
+    {
+      "path": "app/src/main/assets/knowledge/photos/d434c883aea2529cf25c2aae97e4e0306b67f5a754b53c8dbfbc28fb76541aee.webp",
+      "size": [
+        1024,
+        683
+      ],
+      "format": "WEBP"
+    },
+    {
+      "path": "app/src/main/assets/knowledge/photos/6be901717147b8ba36d93a9a11706d01d8bce10103173e06a4fb150ad5f034cc.webp",
+      "size": [
+        1024,
+        576
+      ],
+      "format": "WEBP"
+    },
+    {
+      "path": "app/src/main/assets/knowledge/photos/1d740fb7a0502ce1220e23a0774ccaf5bc5e2c10892b3633183dab8dba5c0fe5.webp",
+      "size": [
+        1024,
+        819
+      ],
+      "format": "WEBP"
+    },
+    {
+      "path": "app/src/main/assets/knowledge/photos/ced7376d17182f0db4b48b69b4130d537f303e483cb01a678ff17d7bec6d207d.webp",
+      "size": [
+        1024,
+        768
+      ],
+      "format": "WEBP"
+    },
+    {
+      "path": "app/src/main/assets/knowledge/photos/38a2d69ae528bcf33775b48058460ca50e0f525b02e0b0e95995ba26c35bfca8.webp",
+      "size": [
+        1024,
+        678
+      ],
+      "format": "WEBP"
+    },
+    {
+      "path": "app/src/main/assets/knowledge/photos/6f608ae5808f577335f216b5f49df1699fb9e162b472fde1be613155fec5d94b.webp",
+      "size": [
+        1024,
+        680
+      ],
+      "format": "WEBP"
+    },
+    {
+      "path": "app/src/main/assets/knowledge/photos/c4de466721ecd32e60bd09505391025d75ffd9d965fca0623913d9eb1b0e8a6b.webp",
+      "size": [
+        1024,
+        948
+      ],
+      "format": "WEBP"
+    },
+    {
+      "path": "app/src/main/assets/knowledge/photos/b49e156b731f3405baec7aefa554b3cdf917216143a33fd52af46094a7409f28.webp",
+      "size": [
+        1024,
+        935
+      ],
+      "format": "WEBP"
+    },
+    {
+      "path": "app/src/main/assets/knowledge/photos/b6bb3d53e381de4d6ff38de3faea46ce47f5df73ff442c3d2d511f8d7108aba1.webp",
+      "size": [
+        1024,
+        926
+      ],
+      "format": "WEBP"
+    },
+    {
+      "path": "app/src/main/assets/knowledge/photos/8a917abef5f2d0cd29a3f918a67e13c7fa7f1c1c0f4fd91804b10ece8a58da58.webp",
+      "size": [
+        1024,
+        731
+      ],
+      "format": "WEBP"
+    },
+    {
+      "path": "app/src/main/assets/knowledge/photos/2f41ad23a5cb840d66edb720e0fe1ff837deacb08e06161da25efccf21ac5c5d.webp",
+      "size": [
+        1024,
+        683
+      ],
+      "format": "WEBP"
+    },
+    {
+      "path": "app/src/main/assets/knowledge/photos/5d82bcb25f8077299caf74eef82ca2f4d0eacabe79a534487c62c7fa1ac3e863.webp",
+      "size": [
+        1024,
+        683
+      ],
+      "format": "WEBP"
+    },
+    {
+      "path": "app/src/main/assets/knowledge/photos/4106ade98343ff503296f3f57ffd2814f09d5e2dfaae7b1101d10028a0d644b3.webp",
+      "size": [
+        1024,
+        512
+      ],
+      "format": "WEBP"
+    },
+    {
+      "path": "app/src/main/assets/knowledge/photos/8ea2283fe0f222aa4fbf3e52433a8c33fe99c7dfa72523ccecb7372ee2c31738.webp",
+      "size": [
+        1024,
+        686
+      ],
+      "format": "WEBP"
+    }
+  ],
+  "image_errors": [],
+  "todo_like_source_hits": [],
+  "original_archive_files": 738,
+  "original_archive_sha256": "3bd76f3d7fd2152fb084ea00c814954791f0c081ad27f76dede3586a6908b74e"
+}
