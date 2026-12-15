@@ -1,5 +1,8 @@
 package ru.dikora.app.data.core
 
+/** Local snapshot report: operation names are never included in the rendered text. */
+internal fun PerformanceMonitor.diagnosticReport(): String = formatPerformanceDiagnosticReport(snapshot())
+
 /** Формирует обезличенный текст без обращения к сети или хранилищу. */
 internal fun formatPerformanceDiagnosticReport(samples: List<PerformanceSample>): String {
     val summaries = summarizePerformance(samples)

@@ -12,6 +12,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import ru.dikora.app.data.core.PerformanceMonitor
+import ru.dikora.app.data.core.diagnosticReport
 
 /** Explicit local snapshot; no continuous sampling, sharing, or automatic storage writes. */
 @Composable

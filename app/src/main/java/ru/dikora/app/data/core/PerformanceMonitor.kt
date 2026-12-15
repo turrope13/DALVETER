@@ -32,8 +32,6 @@ class PerformanceMonitor(private val capacity: Int = 64) {
     @Synchronized fun snapshot(): List<PerformanceSample> = samples.toList()
     @Synchronized fun clear() = samples.clear()
 
-    /** Local snapshot report: operation names are never included in the rendered text. */
-    fun diagnosticReport(): String = formatPerformanceDiagnosticReport(snapshot())
     fun <T> measure(operation: String, block: () -> T): T {
         require(operation.isNotBlank())
         val start = System.nanoTime()
