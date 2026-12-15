@@ -1,0 +1,62 @@
+[
+  {
+    "repository": "kylecorry31/Trail-Sense",
+    "revision": "149973ab6d8c2c60b26508b92b23e3d424f654ee",
+    "commit_url": "https://github.com/kylecorry31/Trail-Sense/commit/149973ab6d8c2c60b26508b92b23e3d424f654ee",
+    "status": "revision_verified_license_pending"
+  },
+  {
+    "repository": "kylecorry31/sol",
+    "revision": "b3d288ac5bebeabe4439eb8853b25d00d43e3f3d",
+    "commit_url": "https://github.com/kylecorry31/sol/commit/b3d288ac5bebeabe4439eb8853b25d00d43e3f3d",
+    "status": "revision_verified_license_pending"
+  },
+  {
+    "repository": "cosinekitty/astronomy",
+    "revision": "865d3da7d8112bbc7911238052c6af4aaf877181",
+    "commit_url": "https://github.com/cosinekitty/astronomy/commit/865d3da7d8112bbc7911238052c6af4aaf877181",
+    "status": "revision_verified_license_pending"
+  },
+  {
+    "repository": "maplibre/maplibre-native",
+    "revision": "0e98316e4da449236147ed563e61593661fe83f7",
+    "commit_url": "https://github.com/maplibre/maplibre-native/commit/0e98316e4da449236147ed563e61593661fe83f7",
+    "status": "revision_verified_license_pending"
+  },
+  {
+    "repository": "android/nowinandroid",
+    "revision": "2982e63cb691ad49cd009aab43dc206fee6699c2",
+    "commit_url": "https://github.com/android/nowinandroid/commit/2982e63cb691ad49cd009aab43dc206fee6699c2",
+    "status": "revision_verified_license_pending"
+  },
+  {
+    "repository": "mapsforge/mapsforge",
+    "revision": "071132dfce3b75e19af7efda4caf15be2ed9a02c",
+    "commit_url": "https://github.com/mapsforge/mapsforge/commit/071132dfce3b75e19af7efda4caf15be2ed9a02c",
+    "status": "revision_verified_license_pending"
+  },
+  {
+    "repository": "abrensch/brouter",
+    "revision": "785a0e02ef630f24a1bf36dacde40cfa1fd0b1dd",
+    "commit_url": "https://github.com/abrensch/brouter/commit/785a0e02ef630f24a1bf36dacde40cfa1fd0b1dd",
+    "status": "revision_verified_license_pending"
+  },
+  {
+    "repository": "mksglu/context-mode",
+    "revision": "09b0c66492674f670892beef0a42a48c5300d0a6",
+    "commit_url": "https://github.com/mksglu/context-mode/commit/09b0c66492674f670892beef0a42a48c5300d0a6",
+    "status": "revision_verified_license_pending"
+  },
+  {
+    "repository": "github/gh-aw",
+    "revision": "53e8736cddf51f81b6bed75a02e9ecbdb281965d",
+    "commit_url": "https://github.com/github/gh-aw/commit/53e8736cddf51f81b6bed75a02e9ecbdb281965d",
+    "status": "revision_verified_license_pending"
+  },
+  {
+    "repository": "detekt/detekt",
+    "revision": "aded3f791e59650849d5223a2fb182e163dc171b",
+    "commit_url": "https://github.com/detekt/detekt/commit/aded3f791e59650849d5223a2fb182e163dc171b",
+    "status": "revision_verified_license_pending"
+  }
+]
