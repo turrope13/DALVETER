@@ -1,6 +1,7 @@
 package ru.dikora.app.data.gear
 
 import ru.dikora.app.data.backup.withRestoreDocumentWrite
+import ru.dikora.app.data.backup.guardBackupJson
 import android.content.Context
 import android.content.SharedPreferences
 import org.json.JSONArray
@@ -36,13 +37,15 @@ class GearMaintenanceStore internal constructor(private val preferences: SharedP
             if (performedAt <= 0L || performedAt > System.currentTimeMillis()) {
                 return@synchronized Result.failure(IllegalArgumentException("Дата обслуживания должна быть в прошлом или сегодня."))
             }
-            val existing = when (val loaded = loadUnsafe()) {
+            val existing = when (val loaded = loadUnsafe(forMutation = true)) {
                 is GearMaintenanceLoadResult.Success -> loaded.entries
                 is GearMaintenanceLoadResult.Failure -> return@synchronized Result.failure(IllegalStateException(loaded.message))
             }
             val entry = GearMaintenanceEntry(UUID.randomUUID().toString(), gearItemId, performedAt, cleanSummary, notes.trim())
             val updated = listOf(entry) + existing
             val encoded = JSONArray().apply { updated.forEach { put(it.toJson()) } }.toString()
+            val checked = runCatching { guardBackupJson(encoded, '[', maxDepth = 2) }
+            if (checked.isFailure) return@synchronized Result.failure(requireNotNull(checked.exceptionOrNull()))
             val committed = runCatching { preferences.edit().putString(KEY_EVENTS, encoded).commit() }.getOrDefault(false)
             val observed = (loadUnsafe() as? GearMaintenanceLoadResult.Success)?.entries
             if (committed && observed == updated.sortedByDescending(GearMaintenanceEntry::performedAt)) Result.success(entry)
@@ -51,13 +54,17 @@ class GearMaintenanceStore internal constructor(private val preferences: SharedP
 
     }
 
-    private fun loadUnsafe(): GearMaintenanceLoadResult {
+    private fun loadUnsafe(forMutation: Boolean = false): GearMaintenanceLoadResult {
         return try {
             val raw = preferences.getString(KEY_EVENTS, null) ?: return GearMaintenanceLoadResult.Success(emptyList())
+            guardBackupJson(raw, '[')
             val array = JSONArray(raw)
             val entries = buildList {
                 for (index in 0 until array.length()) {
                     val value = array.optJSONObject(index) ?: throw JSONException("Событие №${index + 1} имеет неверный формат.")
+                    if (forMutation) require(value.keys().asSequence().all { it in KNOWN_FIELDS }) {
+                        "История содержит неизвестные поля. Изменение заблокировано."
+                    }
                     add(
                         GearMaintenanceEntry(
                             id = value.requiredString("id"),
@@ -97,6 +104,7 @@ class GearMaintenanceStore internal constructor(private val preferences: SharedP
         ?: throw JSONException("Поле $key имеет неверный формат.")
 
     private companion object {
+        val KNOWN_FIELDS = setOf("id", "gearItemId", "performedAt", "summary", "notes")
         const val PREFERENCES_NAME = "dikora_gear_maintenance"
         const val KEY_EVENTS = "events_v1"
         val STORE_LOCK = Any()

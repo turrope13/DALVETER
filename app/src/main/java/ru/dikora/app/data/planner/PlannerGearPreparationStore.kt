@@ -3,6 +3,7 @@ package ru.dikora.app.data.planner
 import android.content.Context
 import android.content.SharedPreferences
 import ru.dikora.app.data.backup.withRestoreDocumentWrite
+import ru.dikora.app.data.backup.guardBackupJson
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
@@ -39,7 +40,7 @@ class PlannerGearPreparationStore internal constructor(private val preferences: 
             if (planId.isBlank() || gearItemId.isBlank()) {
                 return@synchronized Result.failure(IllegalArgumentException("ID плана или предмета указан неверно."))
             }
-            val current = when (val loaded = loadUnsafe()) {
+            val current = when (val loaded = loadUnsafe(forMutation = true)) {
                 is PlannerGearPreparationLoadResult.Success -> loaded.states
                 is PlannerGearPreparationLoadResult.Failure -> return@synchronized Result.failure(IllegalStateException(loaded.message))
             }
@@ -62,6 +63,8 @@ class PlannerGearPreparationStore internal constructor(private val preferences: 
                     )
                 }
             }.toString()
+            val checked = runCatching { guardBackupJson(encoded, '[', maxDepth = 2) }
+            if (checked.isFailure) return@synchronized Result.failure(requireNotNull(checked.exceptionOrNull()))
             val committed = runCatching { preferences.edit().putString(KEY_STATES, encoded).commit() }.getOrDefault(false)
             val observed = (loadUnsafe() as? PlannerGearPreparationLoadResult.Success)?.states
             if (committed && observed == updated) Result.success(updated)
@@ -71,13 +74,17 @@ class PlannerGearPreparationStore internal constructor(private val preferences: 
         }
     }
 
-    private fun loadUnsafe(): PlannerGearPreparationLoadResult {
+    private fun loadUnsafe(forMutation: Boolean = false): PlannerGearPreparationLoadResult {
         return try {
             val raw = preferences.getString(KEY_STATES, null) ?: return PlannerGearPreparationLoadResult.Success(emptyMap())
+            guardBackupJson(raw, '[')
             val array = JSONArray(raw)
             val states = linkedMapOf<PlannerGearPreparationKey, PlannerGearPreparationState>()
             for (index in 0 until array.length()) {
                 val value = array.optJSONObject(index) ?: throw JSONException("Отметка подготовки №${index + 1} имеет неверный формат.")
+                if (forMutation) require(value.keys().asSequence().all { it in KNOWN_FIELDS }) {
+                    "Подготовка содержит неизвестные поля. Изменение заблокировано."
+                }
                 val key = PlannerGearPreparationKey(value.requiredString("planId"), value.requiredString("gearItemId"))
                 val state = PlannerGearPreparationState(
                     isChecked = value.requiredBoolean("isChecked"),
@@ -112,6 +119,7 @@ class PlannerGearPreparationStore internal constructor(private val preferences: 
     }
 
     private companion object {
+        val KNOWN_FIELDS = setOf("planId", "gearItemId", "isChecked", "isPacked", "isSelected")
         const val PREFERENCES_NAME = "dikora_planner_gear_prep"
         const val KEY_STATES = "item_states_v1"
         val STORE_LOCK = Any()

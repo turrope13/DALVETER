@@ -86,7 +86,7 @@ class PlaceVisitStore(context: Context) {
                 is PlaceVisitLoadResult.Failure -> return@synchronized PlaceVisitMutationResult.Failure(result.message)
             }
             val pending = links.firstOrNull { it.outingId == outingId && it.pendingUpdatedAt != null }
-                ?: return@synchronized PlaceVisitMutationResult.Updated
+                ?: return@synchronized persistUnsafe(links)
             val updated = buildList {
                 addAll(links.filterNot { it.outingId == outingId })
                 if (pending.pendingUpdatedAt == currentUpdatedAt) {
@@ -108,7 +108,7 @@ class PlaceVisitStore(context: Context) {
             }
             val pending = links.firstOrNull {
                 it.outingId == outingId && it.pendingUpdatedAt == expectedUpdatedAt
-            } ?: return@synchronized PlaceVisitMutationResult.Updated
+            } ?: return@synchronized persistUnsafe(links)
             val updated = buildList {
                 addAll(links.filterNot { it.outingId == outingId })
                 pending.placeId?.let { add(PlaceVisitLink(outingId, it)) }
@@ -183,7 +183,7 @@ class PlaceVisitStore(context: Context) {
                     outingId = body.removeSuffix(PENDING_AT_SUFFIX)
                     target = grouped.getOrPut(outingId) { MutablePlaceVisitLink() }
                     if (target.pendingUpdatedAt != null) throw IllegalStateException("Повторяется версия ожидающей связи.")
-                    target.pendingUpdatedAt = (rawValue as? Number)?.toLong()?.takeIf { it > 0L }
+                    target.pendingUpdatedAt = (rawValue as? Long)?.takeIf { it > 0L }
                         ?: throw IllegalStateException("Некорректная версия ожидающей связи.")
                 }
                 body.endsWith(PENDING_PLACE_SUFFIX) -> {
