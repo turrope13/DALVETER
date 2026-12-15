@@ -26,5 +26,5 @@ class WeatherPhotoStore {
     fun delete(name:String):Boolean {deleted.add(name);return true}
 }
 KT
-kotlinc -jvm-target 17 "$src/"{WeatherModels,WeatherCachePolicy,WeatherMutationGuard,WeatherRepository,MetForecastAdapter,MetCacheTransaction,MetResponsePolicy,MetRefreshPipeline,MetRequestSession,MetRetryStore,MetHttpsTransport,MetJsonDocument}.kt "$scratch/"*.kt "$root/scripts/local/Cycle035RepositoryChecks.kt" -include-runtime -d "$scratch/checks.jar"
+kotlinc -jvm-target 17 "$src/../backup/RestoreAdmission.kt" "$src/"{WeatherModels,WeatherCachePolicy,WeatherMutationGuard,WeatherRepository,MetForecastAdapter,MetCacheTransaction,MetResponsePolicy,MetRefreshPipeline,MetRequestSession,MetRetryStore,MetHttpsTransport,MetJsonDocument}.kt "$scratch/"*.kt "$root/scripts/local/Cycle035RepositoryChecks.kt" -include-runtime -d "$scratch/checks.jar"
 java -cp "$scratch/checks.jar" cycle035repository.Cycle035RepositoryChecksKt
