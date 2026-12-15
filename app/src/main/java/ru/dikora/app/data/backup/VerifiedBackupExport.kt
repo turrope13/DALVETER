@@ -11,6 +11,7 @@ import java.nio.file.LinkOption
 import java.nio.file.Path
 import java.nio.file.StandardOpenOption
 import java.security.MessageDigest
+import java.util.concurrent.CancellationException
 
 internal data class BackupByteEvidence(val size: Long, val sha256: String)
 private fun ByteArray.hex() = joinToString("") { "%02x".format(it.toInt() and 255) }
@@ -26,8 +27,10 @@ private class LimitedBackupOutput(
     private var written = 0L
     private var closed = false
     private var failed = false
+    private var cancelled: CancellationException? = null
     private val digest = MessageDigest.getInstance("SHA-256")
     private inline fun guardedWrite(block: () -> Unit) {
+        cancelled?.let { throw it }
         if (closed || failed) {
             failed = true
             throw IOException("Поток экспорта закрыт или ранее завершился ошибкой.")
@@ -36,6 +39,10 @@ private class LimitedBackupOutput(
             checkCancellation()
             block()
             checkCancellation()
+        } catch (error: CancellationException) {
+            cancelled = error
+            failed = true
+            throw error
         } catch (error: Throwable) {
             failed = true
             throw error
@@ -69,6 +76,7 @@ private class LimitedBackupOutput(
         }
     }
     fun evidence(): BackupByteEvidence {
+        cancelled?.let { throw it }
         if (!closed || failed) throw IOException("Создание временного архива завершилось ошибкой.")
         return BackupByteEvidence(written, digest.digest().hex())
     }

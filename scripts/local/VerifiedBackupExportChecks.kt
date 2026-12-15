@@ -55,14 +55,15 @@ fun main() {
         scenario { root ->
             var creating = false
             var polls = 0
+            val cancelled = CancellationException("caught")
             val error = runCatching { verifiedBackupExport(root, bytes.size.toLong(), {
                 creating = true
                 try { it.write(bytes) } catch (_: CancellationException) { }
                 creating = false
             }, { error("unexpected validation") }, { error("unexpected destination") },
                 { error("unexpected readback") },
-                { if (creating && ++polls == 3) throw CancellationException() }) }.exceptionOrNull()
-            check(error is IOException)
+                { if (creating && ++polls == 3) throw cancelled }) }.exceptionOrNull()
+            check(error === cancelled)
         }
     }
     test("invalid archive never opens destination") {
@@ -163,6 +164,49 @@ fun main() {
                     { if (cancel) throw failure })
             }.exceptionOrNull()
             check(error === failure)
+        }
+    }
+    test("caught single-byte cancellation retains exact error on write and flush") {
+        scenario { root ->
+            val cancelled = CancellationException("one byte")
+            var cancel = false
+            val failure = runCatching {
+                verifiedBackupExport(root, 10, { output ->
+                    cancel = true
+                    check(runCatching { output.write(1) }.exceptionOrNull() === cancelled)
+                    cancel = false
+                    check(runCatching { output.write(2) }.exceptionOrNull() === cancelled)
+                    check(runCatching { output.flush() }.exceptionOrNull() === cancelled)
+                }, { error("unexpected validation") }, { error("unexpected destination") },
+                    { error("unexpected readback") }, { if (cancel) throw cancelled })
+            }.exceptionOrNull()
+            check(failure === cancelled)
+        }
+    }
+    test("cancellation during destination copy retains error and cleans staging") {
+        scenario { root ->
+            val cancelled = CancellationException("destination copy")
+            var copying = false
+            val failure = runCatching {
+                verifiedBackupExport(root, bytes.size.toLong(), { it.write(bytes) }, {},
+                    { copying = true; ByteArrayOutputStream() },
+                    { error("unexpected readback") }, { if (copying) throw cancelled })
+            }.exceptionOrNull()
+            check(failure === cancelled)
+        }
+    }
+    test("cancellation during destination readback retains error") {
+        scenario { root ->
+            val cancelled = CancellationException("readback")
+            val dest = ByteArrayOutputStream()
+            var reading = false
+            val failure = runCatching {
+                verifiedBackupExport(root, bytes.size.toLong(), { it.write(bytes) }, {}, { dest },
+                    { reading = true; ByteArrayInputStream(dest.toByteArray()) },
+                    { if (reading) throw cancelled })
+            }.exceptionOrNull()
+            check(failure === cancelled)
+            check(dest.toByteArray().contentEquals(bytes))
         }
     }
     println("Verified backup export: $count scenarios passed")
