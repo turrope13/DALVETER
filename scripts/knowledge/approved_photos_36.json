@@ -1,0 +1,542 @@
+{
+  "fish-perch-eu": [
+    "Perca fluviatilis",
+    "c4de466721ecd32e60bd09505391025d75ffd9d965fca0623913d9eb1b0e8a6b"
+  ],
+  "bird-mallard": [
+    "Anas platyrhynchos",
+    "b49e156b731f3405baec7aefa554b3cdf917216143a33fd52af46094a7409f28"
+  ],
+  "mammal-moose": [
+    "Alces alces",
+    "8a917abef5f2d0cd29a3f918a67e13c7fa7f1c1c0f4fd91804b10ece8a58da58"
+  ],
+  "mammal-baikal-seal": [
+    "Pusa sibirica",
+    "1d740fb7a0502ce1220e23a0774ccaf5bc5e2c10892b3633183dab8dba5c0fe5"
+  ],
+  "amphibians-siberian-salamander": [
+    "Salamandrella keyserlingii",
+    "2f41ad23a5cb840d66edb720e0fe1ff837deacb08e06161da25efccf21ac5c5d"
+  ],
+  "amphibians-oriental-fire-bellied": [
+    "Bombina orientalis",
+    "b6bb3d53e381de4d6ff38de3faea46ce47f5df73ff442c3d2d511f8d7108aba1"
+  ],
+  "reptiles-amur-ratsnake": [
+    "Elaphe schrenckii",
+    "38a2d69ae528bcf33775b48058460ca50e0f525b02e0b0e95995ba26c35bfca8"
+  ],
+  "amphibians-common-frog": [
+    "Rana temporaria",
+    "ced7376d17182f0db4b48b69b4130d537f303e483cb01a678ff17d7bec6d207d"
+  ],
+  "fish-pink-salmon": [
+    "Oncorhynchus gorbuscha",
+    "6f608ae5808f577335f216b5f49df1699fb9e162b472fde1be613155fec5d94b"
+  ],
+  "fish-atlantic-cod": [
+    "Gadus morhua",
+    "5d82bcb25f8077299caf74eef82ca2f4d0eacabe79a534487c62c7fa1ac3e863",
+    "ec5e0785e6f0773950a40737d115385476c913ca06ef8a148d3cee8748b1553d"
+  ],
+  "fish-pacific-cod": [
+    "Gadus macrocephalus",
+    "4106ade98343ff503296f3f57ffd2814f09d5e2dfaae7b1101d10028a0d644b3",
+    "6be901717147b8ba36d93a9a11706d01d8bce10103173e06a4fb150ad5f034cc"
+  ],
+  "animal-stellers-sea-lion": [
+    "Eumetopias jubatus",
+    "8ea2283fe0f222aa4fbf3e52433a8c33fe99c7dfa72523ccecb7372ee2c31738"
+  ],
+  "animal-spotted-seal": [
+    "Phoca largha",
+    "d434c883aea2529cf25c2aae97e4e0306b67f5a754b53c8dbfbc28fb76541aee"
+  ],
+  "bird-stellers-sea-eagle": [
+    "Haliaeetus pelagicus",
+    "2626d4f9beea27e827bb22f3bc535cd0cbe1502fc15b90169bad67c2754997a8"
+  ],
+  "bird-capercaillie": [
+    "Tetrao urogallus",
+    "9ac6be73acbe63d2fc0cde73cdd5dacbcf5d7bbd966b80b8bf027b1ca8653d39"
+  ],
+  "birds-blue-tit": [
+    "Cyanistes caeruleus",
+    "b1ac3e634c5feebaca8db426d9b6ab6dc3cffdf5a3069f2f6a3495bcd66eb1f3"
+  ],
+  "birds-bullfinch": [
+    "Pyrrhula pyrrhula",
+    "e1fe1c4f5308205743be2a0da78626c7e089d2da9a960c4f85faddfe7ddee477"
+  ],
+  "birds-chaffinch": [
+    "Fringilla coelebs",
+    "889441f266b3c7c4bdf569f121ee1c885de9bd0d262215ba7106f84307d27e5a"
+  ],
+  "birds-fieldfare": [
+    "Turdus pilaris",
+    "a43f258f000e3da08e6889a63c0f97322b22c1cd162831919cf626fdddfaf1e0"
+  ],
+  "birds-goldeneye": [
+    "Bucephala clangula",
+    "6ff5ca81773a3fe7f98886de1acf6787a1d98d9d686a14b7b5593ae67f376d2f"
+  ],
+  "birds-goosander": [
+    "Mergus merganser",
+    "42c188eaba5433a798a481b4367f696c790140c919933c8cd796c5ac705d783e"
+  ],
+  "birds-great-tit": [
+    "Parus major",
+    "42d0d54ff443d49c22c7c61bed2cb94fb9e18cedad4ef81960823ff4f00f8220"
+  ],
+  "birds-greenfinch": [
+    "Chloris chloris",
+    "c232c92cc046f944f1674cbe78f9a93b77e019b06807fecfd31bed2354c4a52d"
+  ],
+  "birds-jay": [
+    "Garrulus glandarius",
+    "3e8fe235afae87e3ae84690a0c59aa6038b37099dd701c913646d17df7604fcd"
+  ],
+  "birds-kingfisher": [
+    "Alcedo atthis",
+    "3cb750b4ce5b28a4d90234ffaa34d1efa9ea279557f9588d490220b004db686b"
+  ],
+  "birds-nuthatch": [
+    "Sitta europaea",
+    "b0991b556c84bbe6499bdc8aff441c09c200404a74272604d9ff235be9adcf5e"
+  ],
+  "birds-robin": [
+    "Erithacus rubecula",
+    "12e5da667f5bacfb281c1e6d3f945828de6ce2c9bee4e0e68b0902d9399ad3f1"
+  ],
+  "birds-tawny-owl": [
+    "Strix aluco",
+    "10284f816c64820363a081feba891e92e42d6d2571664f3701118c407be1b54d"
+  ],
+  "birds-white-tailed-eagle": [
+    "Haliaeetus albicilla",
+    "408c7f0c2be3a9213484eba5d0f46eb6afa4b0368608c47d9e68fa3949e50cce"
+  ],
+  "birds-willow-ptarmigan": [
+    "Lagopus lagopus",
+    "cd39b7da419247ae6bf8b24e3b658208474fcea2e36f0c9a4b666502f518a8f0"
+  ],
+  "birds-woodcock": [
+    "Scolopax rusticola",
+    "15b844866a5a640ff2adb6c96284c51650dcbe7eba97f518e5725223c657af1a"
+  ],
+  "fish-pike": [
+    "Esox lucius",
+    "910673b13a2682192aee48e6c5ed4411b5e967c80f06c642586372c988afb545"
+  ],
+  "fish-ruff": [
+    "Gymnocephalus cernua",
+    "a2841ff4216657b9cd7ca55840d336441cb3b996a524d836bbd99cbe0871fa7b"
+  ],
+  "fish-tench": [
+    "Tinca tinca",
+    "6a519ec45c4227976555af32fdf495734aadcca2346653e1af6d28dc1c691ffb"
+  ],
+  "mammal-red-fox": [
+    "Vulpes vulpes",
+    "7b99a0ff00cae38033c1d46e10a55419165ec164149d1b7db44340749ca0e7da",
+    "dda7c2412209383ec418440cbc99c2b738a7be8bbf9e85c2e0215357aa74fe1d"
+  ],
+  "mammals-brown-hare": [
+    "Lepus europaeus",
+    "892e096f24def282eca7169a3b5e6602ee0b73ab62c7744988917b391b86a831"
+  ],
+  "mammals-mountain-hare": [
+    "Lepus timidus",
+    "0df28e05a96d5fbf169826fd9e390eefe1ca7b4751375d6d4ee38250a0752dc0",
+    "b77a6dc7757ac593ab0ac2af92b2e5bf3074e981a09876260a1b3d9f489021d7"
+  ],
+  "mammals-otter": [
+    "Lutra lutra",
+    "87d9c62c33f6a6c259f0243ce664f27044bdd5cfb02709be515a59fe1219461c"
+  ],
+  "mammals-squirrel": [
+    "Sciurus vulgaris",
+    "64d884a0458c4e8ee012c24687a389013ef24a8c5561058081c50e249643effc",
+    "a1228f5a2d61b47831c4f315c8535923acd8f76bccbcc626b2daeb5c091c5dd1"
+  ],
+  "mammals-stoat": [
+    "Mustela erminea",
+    "c30977bbfe0ba1d6922f784acfbc794a5bb13dc0803027078cd434976863aa76",
+    "974b1b64cd20a36b2eba58b6f447136ff9442811200eb963c7c380663e08f884"
+  ],
+  "mammals-weasel": [
+    "Mustela nivalis",
+    "7d8c613a4c4553e960a1ad63f2456f00f92055c14c4b7ca2902848d185231118"
+  ],
+  "birds-black-headed-gull": [
+    "Chroicocephalus ridibundus",
+    "63b6fc4559fac49824a5742f700a880e176f06ef219228cba79a58e4e6764ea2"
+  ],
+  "birds-black-woodpecker": [
+    "Dryocopus martius",
+    "027240d805e49972843146bf329db65a39559bba8a618d5c71aca497c8dd521c"
+  ],
+  "birds-buzzard": [
+    "Buteo buteo",
+    "fc1eaf5d10d97e60e0972bf107e35f8be5b038ddcb86461aa32bb4094790c399"
+  ],
+  "birds-crested-tit": [
+    "Lophophanes cristatus",
+    "0fbbc253876109fe5ecf5e306a3c2d3e561ca4582ebeee4a1328b99b4122a132"
+  ],
+  "birds-magpie": [
+    "Pica pica",
+    "b5a8b261701aa023e40e99a949da7edbce87bb71a2dd1d7e3f87fe4f47eb1311"
+  ],
+  "birds-mistle-thrush": [
+    "Turdus viscivorus",
+    "7b14c6aa4836692ec5af4f2a93de738b3f192fe2fd196c9e98e266f56fa6128a"
+  ],
+  "birds-mute-swan": [
+    "Cygnus olor",
+    "1578522cd9f701e0c8e041920ce670752a6af9495bae06e17647b09dafec723f"
+  ],
+  "birds-pintail": [
+    "Anas acuta",
+    "b8003636264e2e29d2107b73958e2c98df2dbbced2b1d7aad49fb18737e94eed"
+  ],
+  "birds-swift": [
+    "Apus apus",
+    "4f570db8f4f7c41127f3fe0eb117282611841a97a9b2931025218832ab6d42ab"
+  ],
+  "birds-willow-tit": [
+    "Poecile montanus",
+    "54b53a5ef42c54bbf67452d3a0065b6a44cb491f6ab56393222a9a4294d58465"
+  ],
+  "fish-flounder": [
+    "Platichthys flesus",
+    "2435013ae6cdabfc7c5250542958d0607946e4570bfa7e9c8f625827458eed06"
+  ],
+  "mammals-shrew": [
+    "Sorex araneus",
+    "a3a0f7dc224bf3682ecb6aa7efff4f0018526482cc926afeadb7460f56e79a5e"
+  ],
+  "plants-aspen": [
+    "Populus tremula",
+    "5fbb96b0ab1e07ca0abebed4078099f99830f358af14e4f1f442e0162f0d9f6e"
+  ],
+  "birds-black-grouse": [
+    "Lyrurus tetrix",
+    "8ed9f07672b6eddfda80383a29e6547cc25a593b81976eff46e47792d063c29d"
+  ],
+  "birds-cormorant": [
+    "Phalacrocorax carbo",
+    "a4b8b92b15d11d9bb090dc0f878c670163d54c54b75183fb28f324bdeabbdda6"
+  ],
+  "birds-great-grey-owl": [
+    "Strix nebulosa",
+    "a979f23cbf7161b1e098be8938b6c5325d13da1e5c7b2293a6af4409f1f53ac4"
+  ],
+  "birds-long-tailed-duck": [
+    "Clangula hyemalis",
+    "adbb8c0128f35bb86def0540fa87cc311102f06f0aee537bb5175b720471039c"
+  ],
+  "birds-sparrowhawk": [
+    "Accipiter nisus",
+    "ff38a904ddfe2b365bd17720df9caa29b54eac6c654e22ebd89fffffa99d2e85"
+  ],
+  "birds-tufted-duck": [
+    "Aythya fuligula",
+    "d3e4811e9f0e852caca69fdd64cae28230205c6bd545eff985303df390063474"
+  ],
+  "fish-crucian": [
+    "Carassius carassius",
+    "2c973efb6f500066f266c553ba74e27314d1474a3f80a002852dd9f57b52aa13"
+  ],
+  "fish-ide": [
+    "Leuciscus idus",
+    "1ca35cd58e06141be2a37bd1ae96cd7c0eaccf3a9b1a47f23ee41a858b6e87c6"
+  ],
+  "mammal-eurasian-lynx": [
+    "Lynx lynx",
+    "d0ed9e7f3e9c12553c84889a095e96565ee6be7224f40c03515abf377b9d3ae8"
+  ],
+  "mammals-raccoon-dog": [
+    "Nyctereutes procyonoides",
+    "ecaa947941fdbef53d77b99c063d373b2e677835511e9d74faac9c6baf18d125"
+  ],
+  "mammals-red-deer": [
+    "Cervus elaphus",
+    "63314d6f8d59082a9890063987014f12ffdee996bc0f574ed09e12c1a7cfd0f7"
+  ],
+  "animal-siberian-musk-deer": [
+    "Moschus moschiferus",
+    "325582dde0fdb98bab88e833ea39f0c38d7254dbef1587982ac86458b60fd965"
+  ],
+  "bird-red-crowned-crane": [
+    "Grus japonensis",
+    "455a6a7a6438d0607d581b781016d2bc56b6ccb9002262e424505d80a1c4e9e0"
+  ],
+  "birds-chiffchaff": [
+    "Phylloscopus collybita",
+    "a9008c4b524569f4dc0bc9d3018c802284316d14fdc3b52abaceefa7accd336a"
+  ],
+  "birds-coal-tit": [
+    "Periparus ater",
+    "ea8e7b363bb27c917b2ef09cd2b0267dbf011603eeb948c53cdaa8181e54b7e0"
+  ],
+  "birds-common-scoter": [
+    "Melanitta nigra",
+    "aa1c9380614d6bd4ee3c2c9327227514b7951aa5bd3cf6bf526c6677216e7829"
+  ],
+  "birds-garden-warbler": [
+    "Sylvia borin",
+    "78d4969bc2f3d1bcf1e47f106a38c42955d96249e91b8083e7fd50b7a7790550"
+  ],
+  "birds-goldcrest": [
+    "Regulus regulus",
+    "8fe9eeb915c6a59be66c2b3488badce5883f94ed8af8a367ebffc75002ce6d89"
+  ],
+  "birds-green-sandpiper": [
+    "Tringa ochropus",
+    "9a1cd45eb204c05096863b10982c79da08ce51eaae17a0353b794164cc62fb7d"
+  ],
+  "birds-jackdaw": [
+    "Coloeus monedula",
+    "7f3c0a800621f05dc4e0574939faab2682e6d83b32de8b4708001322fd23ae9d"
+  ],
+  "birds-long-tailed-tit": [
+    "Aegithalos caudatus",
+    "293f281bdb6f56f7f2248f8932f4f3faa4b67614fedeb3dc90c353609226d001"
+  ],
+  "birds-pochard": [
+    "Aythya ferina",
+    "f79d2dd2b783dfc83c598c8c319f25122a81f30cd8a018c93445bc99761eb41b"
+  ],
+  "birds-sand-martin": [
+    "Riparia riparia",
+    "92a1bc55774cc5bae630eaae89b6b2400cdb2c4322da194bdac7c9c70ad8cd57"
+  ],
+  "birds-shelduck": [
+    "Tadorna tadorna",
+    "13a47549d224bf335d924bfebd3e1a7e8623b6f762a7f38718901a675af1b294"
+  ],
+  "birds-song-thrush": [
+    "Turdus philomelos",
+    "c88a77a91c4b2f04ce48fc0a62e1f34a22fdac06dd8d830c50f7d0a6be352d85"
+  ],
+  "birds-spotted-flycatcher": [
+    "Muscicapa striata",
+    "d8fec23261139741f5b774b3f86a7fc02a2888d9dfebf7289daf68beb551f3d3"
+  ],
+  "birds-velvet-scoter": [
+    "Melanitta fusca",
+    "be531a667a38d8a9b2bbe5868ec1c7ec2ef72af18935194980d2d1cc88dc9fd1"
+  ],
+  "birds-wood-warbler": [
+    "Phylloscopus sibilatrix",
+    "58ecc9a3fdc5ae65af573843e29cf4d34b9a1ad94b01e678fc06cc6c873bda84"
+  ],
+  "mammals-pine-marten": [
+    "Martes martes",
+    "7a5b192eb7c00e797c76b44429251ee51334e0332c9e6eeb12afe1f010764d27",
+    "57eb574f3aa25d9c35fb7d28efaa018d1628da5345d9ab610ffb752459d49d95"
+  ],
+  "mammals-wolf": [
+    "Canis lupus",
+    "ae59d12c4e5b646f5cde29d02a4f207515cfbd2e8ad66f5889737d780330db87",
+    "60d854cde6d75b4f4337ff903a8a3fa7272e46549d7e5ece6cd1db7f26b86c2c"
+  ],
+  "mammals-wolverine": [
+    "Gulo gulo",
+    "bd70d3c853c4a91919bdcbd8c6ca15e9005d730a599586cca8c483145efbc941"
+  ],
+  "plants-goat-willow": [
+    "Salix caprea",
+    "2032ad85f0cf8a99d4a6b8be9bd189dbcbba1a4e25757645243142e633d39e5f"
+  ],
+  "birds-black-throated-diver": [
+    "Gavia arctica",
+    "ba99b45a95d692cc7a171db2400e6312264813741f2b09ca771471411f291ca7"
+  ],
+  "birds-crossbill": [
+    "Loxia curvirostra",
+    "847a6c7c7766cfbeba9604759a9a523ba41083df7ea1faae1e12cff1bd6de0da"
+  ],
+  "birds-great-crested-grebe": [
+    "Podiceps cristatus",
+    "fd6fbb8ee5859f1a8693561beabd276754b12bba3d45bcd4a514d487f46edfa4"
+  ],
+  "birds-scaup": [
+    "Aythya marila",
+    "379a56f8af7d488d0ba2bcff80004f07ba165eb63a2d7e47a565884006900352"
+  ],
+  "birds-spotted-crake": [
+    "Porzana porzana",
+    "32aafab5b18ab392bdde18b7ea084db2c62bad30b5c738b104777931e681f2e5"
+  ],
+  "birds-wigeon": [
+    "Mareca penelope",
+    "a632ba8ec6e5944f7ab797e080e425032107f16b6024311e30b42f167012e7f9"
+  ],
+  "plant-dwarf-siberian-pine": [
+    "Pinus pumila",
+    "4d9a2775c1de4ba991ca33b0446867399ab9c46851ced40d6b7f1e727cf1c2cb"
+  ],
+  "amphibians-siberian-frog": [
+    "Rana amurensis",
+    "dd6de2a1709f78a6ce9a7d7cf84caed1d2392fac20f9f3e2c46f24c5f4bd170f"
+  ],
+  "birds-little-tern": [
+    "Sternula albifrons",
+    "3f6b3466199ac3707df8717ea71781ecae99e6622d28582a0887131c1725a481"
+  ],
+  "birds-red-breasted-merganser": [
+    "Mergus serrator",
+    "71b8d06c64a3eaf4001dff19fd409baf6c8bc9da1be841c53494b39637ebbdc2"
+  ],
+  "birds-wood-sandpiper": [
+    "Tringa glareola",
+    "371a3555c9809503bac24ce5d9124592914877d8e83da4c0c20c84febfc9ce8a"
+  ],
+  "fish-sakhalin-taimen": [
+    "Parahucho perryi",
+    "94c839ca0f72eefe11e160ff4da3dc38a686f4cf462c6be26f2643fb8d967d27"
+  ],
+  "fish-silver-bream": [
+    "Blicca bjoerkna",
+    "41d9d63ad96099cce4d5ce73e94c4be35af7e0576ce3e5f0c96f650af193573d"
+  ],
+  "fish-sprat": [
+    "Sprattus sprattus",
+    "4f9018706cd27ce8927e42fef219e982629cdce9075583800ff3d4849c9e719b"
+  ],
+  "mammals-brown-rat": [
+    "Rattus norvegicus",
+    "673201e6c269eecdd706e6b618440cf470cbc3956cf4ae076aef7798c3d41953"
+  ],
+  "plant-amur-cork-tree": [
+    "Phellodendron amurense",
+    "1507ed2c4a9c862d8bb9ec10ae3937545783647bdf6a4c594bef9929063bab6b"
+  ],
+  "plant-dahurian-larch": [
+    "Larix gmelinii",
+    "740f3b8dc1a81f10e0c3d9e8b401cbe9ca09a0b7e96faf3561a0726a3c5b6c20"
+  ],
+  "plant-korean-pine": [
+    "Pinus koraiensis",
+    "4b939fa324a8fd6dab115c3cff4a4495365c478b891e49b7639d9945a026f5f5"
+  ],
+  "plant-siberian-spruce": [
+    "Picea obovata",
+    "e74937ab7dafede8695f80a8f08214439cc120cd3b61ce34a71c07de7230fedf"
+  ],
+  "birds-skylark": [
+    "Alauda arvensis",
+    "4f35a7dda021ab4ae8e662b8804b467ef04cc593f2db1d6793f3f6f8a04a6099"
+  ],
+  "birds-wood-pigeon": [
+    "Columba palumbus",
+    "de4793ce5fd6b6a8cfe9a106844aaa43ec641d8752e9cbf8180616d31a656386"
+  ],
+  "insects-maack-swallowtail": [
+    "Papilio maackii",
+    "54fb90342b1eb39162f1829b930a072d02ea10272ebdffc70de85baa65de4359"
+  ],
+  "mammal-polar-bear": [
+    "Ursus maritimus",
+    "6acb5bfc3bdb16d37fc3c1bc0cad210d201addad276fa18b4d2736cbd1444b07"
+  ],
+  "mammal-rat-like-hamster": [
+    "Tscherskia triton",
+    "97f47cdd9cbb30598d1e7ff84c1712549d5140e38a215ea334ced5f94112ff3d"
+  ],
+  "plant-rhododendron-dauricum": [
+    "Rhododendron dauricum",
+    "e16b1214585a69343908f9a846697804d8369f22fc67cbc616e56d1a32ad4cf3"
+  ],
+  "reptiles-transcaucasian-ratsnake": [
+    "Zamenis hohenackeri",
+    "7e24555d6677af8059df1c4ecf5e8eaef89e30de3fdf9f9f944543b452fcc433"
+  ],
+  "fish-spined-loach": [
+    "Cobitis taenia",
+    "a32ae02354c1d93013a48c2c449ad9b771ade1cf5247b2b95646ea41b60a13e2"
+  ],
+  "fungi-false-chanterelle": [
+    "Hygrophoropsis aurantiaca",
+    "fc0a73504c76820e87b0d49a0277c2b07ed024c71ab317a6568172715a9ca22b"
+  ],
+  "mammal-gray-marmot": [
+    "Marmota baibacina",
+    "0e1512ce55afa0f771a2a850057a5df1867cc385daa5a0b02a4632a2dfa07316"
+  ],
+  "mammal-roborovski-hamster": [
+    "Phodopus roborovskii",
+    "63618761c6ae6de00006b07d584b73bffda4e1617c13651efdd0d648f3599679"
+  ],
+  "mammals-wood-mouse": [
+    "Apodemus sylvaticus",
+    "5fd6508ea3b5797f0c9acae9ec6455511062a48eccd9b68d8650b28cff517040"
+  ],
+  "plants-downy-birch": [
+    "Betula pubescens",
+    "e638dde7e5f065686e3c8dd908841fb06efc2ebea0b8abf7d99bc7b6fe7cf027"
+  ],
+  "plants-silver-birch": [
+    "Betula pendula",
+    "a0c83555e4e4b57ee848589334d1269c76f84fe1f1a821255c87312921e38a5b"
+  ],
+  "arachnids-cross-spider": [
+    "Araneus diadematus",
+    "d3864cb70c63f70981983efe866da20b63034fa5931b3a5c696a6d3b3bedeb56"
+  ],
+  "fungi-funeral-bell": [
+    "Galerina marginata",
+    "6145f74c2cf5696e98733050bf31101f7d4aa7828abc7a47c52eaa1f60fc4bea"
+  ],
+  "fungi-yellow-stainer": [
+    "Agaricus xanthodermus",
+    "1b596922380db7ed0a58276480b75d0e8e6a3a428592ef3c5446301a133dc566"
+  ],
+  "birds-cuckoo": [
+    "Cuculus canorus",
+    "61c53250ba06c93a3fdde466861ed5f9a7d4e487b9034cd0bf12e47abdcdc4ce"
+  ],
+  "birds-hazel-grouse": [
+    "Tetrastes bonasia",
+    "71b9c3afc03711ea266aa5ea5790db37014444d2dfbb44f62301443a07dbb327"
+  ],
+  "birds-osprey": [
+    "Pandion haliaetus",
+    "ad1a136cae8e82803f9a4f2e38386ac5aa387a9063cd9ae303ce851459aba16b"
+  ],
+  "insects-dybowski-swallowtail": [
+    "Papilio xuthus",
+    "6a10186712b508a6a22b6b80646c8c79dd93be874e7ab5e8ee92bf7cf6ab3cac"
+  ],
+  "plant-manchurian-walnut": [
+    "Juglans mandshurica",
+    "72f6cb081874afa2b77d1e343a54444e25de5ce4be111e949dc6da818c3126da"
+  ],
+  "birds-brambling": [
+    "Fringilla montifringilla",
+    "00751d634a90d94d8d1635906b127f21b8c08056c27584b58b2cda44f7dc30e0"
+  ],
+  "birds-eider": [
+    "Somateria mollissima",
+    "19e48ece614ccff6b640779631a1fa269bf0f96b355bedd89fd130b3a57c6526"
+  ],
+  "plants-pine": [
+    "Pinus sylvestris",
+    "bd79f73a13053a0348f288e638c768c0a5dc90c35ce49ad67b5deb379a0635fc"
+  ],
+  "mammals-wild-boar": [
+    "Sus scrofa",
+    "3670955bd34ff156c28364dcfd491833289f1421ab20068d71ea5292603937ad"
+  ],
+  "mammal-eurasian-beaver": [
+    "Castor fiber",
+    "a31259257aa8bd903d5e5b6dfaeba9a71e92a335a289892f17ae1e397effcbf2"
+  ],
+  "mammals-roe-deer": [
+    "Capreolus capreolus",
+    "d78505a64936e61312c3b9887a52cae6d4e7095421eaa238f393fa1830bf724b"
+  ]
+}

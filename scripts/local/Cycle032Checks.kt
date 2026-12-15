@@ -1,0 +1,117 @@
+package cycle032
+import ru.dikora.app.data.safety.*
+import ru.dikora.app.data.knowledge.*
+private class MemoryStorage(var snapshot: SafetySnapshot = SafetySnapshot()): SafetyStorage {
+    var writes = 0
+    var fail = false
+    override fun load() = SafetyLoadResult.Success(snapshot)
+    override fun update(transform: (SafetySnapshot) -> SafetySnapshot): SafetyWriteResult {
+        if (fail) return SafetyWriteResult.Failure("read unavailable")
+        return try { val next = transform(snapshot); snapshot = next; writes++; SafetyWriteResult.Success(next) }
+        catch (e: Exception) { SafetyWriteResult.Failure(e.message ?: "error") }
+    }
+}
+private fun entry(id: String, status: KnowledgeSourceStatus = KnowledgeSourceStatus.VERIFIED,
+                  viewed: Long? = null, archived: Boolean = false, offline: Boolean = true) = KnowledgeEntry(
+    KnowledgeArticle(id,"Лесная ёлка $id",KnowledgeCategory.PLANTS,"summary","body",null,"","","source",null,status,1L,offline,1,archived),
+    KnowledgePersonalRecord(id,isFavorite=true,lastViewedAt=viewed))
+fun main() {
+    var count = 0
+    fun test(name: String, pass: Boolean) { check(pass) { name }; count++; println("PASS $name") }
+    val store=MemoryStorage(); val repo=SafetyRepository(store)
+    val draft=SafetyPlanDraft(title=" Поход ",type=SafetyTripType.HIKE,returnAt=1000000L)
+    val original=repo.savePlan(draft).getOrThrow()
+    test("create trimmed", original.title=="Поход")
+    test("creation writes once",store.writes==1)
+    val edited=repo.savePlan(draft.copy(id=original.id,title="Новый"),original.updatedAt).getOrThrow()
+    test("version increments",edited.updatedAt>original.updatedAt)
+    test("stale edit rejected",repo.savePlan(draft.copy(id=original.id),original.updatedAt).isFailure)
+    test("stale edit preserves content",store.snapshot.plans==listOf(edited))
+    test("stale status rejected",repo.setPlanStatus(original.id,SafetyPlanStatus.RETURNED,original).isFailure)
+    test("stale deletion rejected",repo.deletePlan(original.id,original).isFailure)
+    test("stale operations don't write",store.writes==2)
+    test("unknown version not accepted for new",repo.savePlan(draft,original.updatedAt).isFailure)
+    test("blank edit ID rejected",repo.savePlan(draft.copy(id=" ")).isFailure)
+    test("invalid deadline rejected",repo.savePlan(draft.copy(returnAt=0L)).isFailure)
+    val returned=repo.setPlanStatus(edited.id,SafetyPlanStatus.RETURNED,edited).getOrThrow()
+    test("current status update",returned.status==SafetyPlanStatus.RETURNED)
+    test("stale deletion after return",repo.deletePlan(edited.id,edited).isFailure)
+    test("current deletion",repo.deletePlan(returned.id,returned).isSuccess && store.snapshot.plans.isEmpty())
+    val duplicate=original.copy(title="duplicate")
+    store.snapshot=SafetySnapshot(plans=listOf(original,duplicate))
+    test("ambiguous plan can't be deleted",repo.deletePlan(original.id).isFailure)
+    test("ambiguous plan can't be changed",repo.setPlanStatus(original.id,SafetyPlanStatus.CANCELLED).isFailure)
+    test("ambiguous plan can't be edited",repo.savePlan(draft.copy(id=original.id)).isFailure)
+    store.fail=true
+    test("unavailable write rejected",repo.savePlan(draft).isFailure)
+    store.fail=false
+    val now=10000000L
+    val active=original.copy(returnAt=now+3600000,place="",trustedContact="")
+    val due=original.copy(id="due",returnAt=now-1,place="Лес",trustedContact="Друг")
+    val unknown=original.copy(id="unknown",returnAt=null,place="Лес",trustedContact="Друг")
+    val snapshot=SafetySnapshot(plans=listOf(active,due,unknown,original.copy(id="closed",status=SafetyPlanStatus.RETURNED),duplicate,original.copy(id="")))
+    val report=inspectSafetyIntegrity(snapshot,now)
+    test("ambiguous rows counted",report.ambiguousPlanRows==3)
+    test("only unique active counted",report.activePlans==2)
+    test("due unique counted",report.dueDeadlines==1)
+    test("unknown deadline counted",report.missingDeadlines==1)
+    test("overdue excludes ambiguity",overdueSafetyPlans(snapshot,now)==listOf(due))
+    val clean=SafetySnapshot(plans=listOf(active,due,unknown))
+    val overview=safetyPlanOverview(clean.plans,now,SafetyPlanFilter.ATTENTION)
+    test("missing place flagged",overview.missingPlace==1)
+    test("missing contact flagged",overview.missingContact==1)
+    test("missing place included in attention",active in overview.plans)
+    test("due first",overview.plans.first()==due)
+    test("integrity place count",inspectSafetyIntegrity(clean,now).missingPlaces==1)
+    test("integrity contact count",inspectSafetyIntegrity(clean,now).missingContacts==1)
+    val many=(1..101).map { active.copy(id="p$it", title="Лесная поездка $it",place="Озеро",trustedContact="Секрет",notes="Пароль") }
+    test("safety page size",safetyPlanPage(many,"",0).plans.size==30)
+    test("safety final page",safetyPlanPage(many,"",999).plans.size==11)
+    test("safety page clamps negative",safetyPlanPage(many,"",-1).page==0)
+    test("safety multi-field search",safetyPlanPage(many,"озеро лесная",0).total==101)
+    test("safety search private notes excluded",safetyPlanPage(many,"пароль",0).total==0)
+    test("safety search private contact excluded",safetyPlanPage(many,"секрет",0).total==0)
+    test("safety search finds later page",safetyPlanPage(many,"поездка 101",0).plans.single().id=="p101")
+    test("safety search rejects punctuation",safetyPlanPage(many,"!!!",0).total==0)
+    test("safety oversized blank query is invalid",safetyPlanPage(many," ".repeat(257),0).total==0)
+    test("safety valid blank query retains records",safetyPlanPage(many," ".repeat(256),0).total==101)
+    test("safety page empty still valid",safetyPlanPage(emptyList(),"",99).pages==1)
+    val a=entry("a",viewed=4); val b=entry("b",viewed=9); val retired=entry("retired",KnowledgeSourceStatus.WITHDRAWN,viewed=20)
+    val old=entry("old",KnowledgeSourceStatus.OUTDATED,viewed=11); val archived=entry("archived",archived=true,viewed=21)
+    val offline=entry("remote",offline=false,viewed=12); val zero=entry("zero",viewed=0); val neg=entry("neg",viewed=-1)
+    val conflict=a.copy(article=a.article.copy(title="Другой")); val mismatched=b.copy(personal=b.personal.copy(articleId="wrong"))
+    test("history sorted",recentKnowledge(listOf(a,b))==listOf(b,a))
+    test("history excludes withdrawn",retired !in recentKnowledge(listOf(retired,b)))
+    test("history excludes archived",archived !in recentKnowledge(listOf(archived,b)))
+    test("explicit archive history available",recentKnowledge(listOf(archived),includeArchive=true)==listOf(archived))
+    test("history excludes ambiguity",recentKnowledge(listOf(a,conflict,b))==listOf(b))
+    test("history excludes mismatched personal ID",recentKnowledge(listOf(mismatched)).isEmpty())
+    test("history deduplicates identical rows",recentKnowledge(listOf(a,a))==listOf(a))
+    test("history rejects invalid dates",recentKnowledge(listOf(zero,neg)).isEmpty())
+    test("history bounded",recentKnowledge((1..150).map { entry("$it",viewed=it.toLong()) },1000).size==100)
+    test("history negative limit",recentKnowledge(listOf(a),-1).isEmpty())
+    val queue=knowledgeReadingQueue(listOf(zero,neg,a,retired,old,archived,offline))
+    test("invalid history dates unopened",queue.unopened.toSet()==setOf(zero,neg))
+    test("queue excludes unavailable sources",queue.revisit==listOf(a))
+    val collection=KnowledgeCollection("collection","Лес",createdAt=1,updatedAt=1,articleIds=listOf("a","b","zero","retired","missing","remote"))
+    val entries=listOf(a,b,zero,retired,offline)
+    test("collection punctuation query rejected",browseCollection(collection,entries,"!!!").rows.isEmpty())
+    test("collection unicode query",browseCollection(collection,entries,"ёлка, лесная").rows.size==5)
+    test("collection missing kept",browseCollection(collection,entries).rows.single { it.articleId=="missing" }.entry==null)
+    test("collection wrong ID excluded",browseCollection(collection,listOf(mismatched)).rows.single { it.articleId=="b" }.entry==null)
+    test("collection zero time unopened",browseCollection(collection,entries,filter=CollectionBrowseFilter.UNOPENED).rows.single().articleId=="zero")
+    val index=KnowledgeReferenceIndex(listOf(a.article,b.article,conflict.article,retired.article,old.article,archived.article,offline.article))
+    val audit=index.inspect(sequenceOf("a","a","b","missing","","retired","old","archived","remote"))
+    test("audit missing",audit.missing==2L)
+    test("audit ambiguous by reference",audit.ambiguous==2L)
+    test("audit retired",audit.retired==3L)
+    test("audit offline unavailable",audit.offlineUnavailable==1L)
+    test("audit no issues",index.inspect(sequenceOf("b"))==KnowledgeReferenceAudit(0,0,0,0))
+    test("audit large reference list",index.inspect(generateSequence { "missing" }.take(10000)).missing==10000L)
+    val safe=many.first()
+    test("safety page rejects duplicate IDs before filtering",safetyPlanPage(listOf(safe,safe.copy(title="Другой")),safe.title,0).total==0)
+    test("safety page rejects identical duplicate IDs",safetyPlanPage(listOf(safe,safe),"",0).total==0)
+    test("safety page rejects blank IDs",safetyPlanPage(listOf(safe.copy(id=""),safe),"",0).plans==listOf(safe))
+    test("safety page keeps unique rows despite conflict",safetyPlanPage(listOf(safe,safe.copy(title="Другой"),many[1]),"",0).plans==listOf(many[1]))
+    println("$count cycle 032 scenarios passed")
+}

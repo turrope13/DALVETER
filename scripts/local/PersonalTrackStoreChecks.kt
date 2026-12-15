@@ -1,0 +1,130 @@
+import ru.dikora.app.data.PlaceCoordinates
+import ru.dikora.app.data.map.*
+import java.io.File
+import java.nio.file.Files
+import java.util.UUID
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.atomic.AtomicInteger
+
+fun main() {
+    var passed = 0
+    fun test(name: String, block: () -> Unit) { block(); passed++; println("PASS $name") }
+    fun p(t: Long, lon: Double = 37.0, lat: Double = 55.0, acc: Float = 5f) = PersonalTrackFix(PlaceCoordinates(lat, lon), t, acc)
+    fun snap(vararg seg: List<PersonalTrackFix>) = PersonalTrackSnapshot(seg.toList(), seg.sumOf { it.size }, 0.0, false, false)
+    fun bad(block: () -> Unit) { check(runCatching(block).isFailure) }
+    fun withStore(block: (File, PersonalTrackStore, String) -> Unit) {
+        val dir = Files.createTempDirectory("dalveter-track-test").toFile()
+        try { block(dir, PersonalTrackStore(dir), UUID.randomUUID().toString()) } finally { dir.deleteRecursively() }
+    }
+    val base = snap(listOf(p(0), p(5, 37.01)), listOf(p(9, 38.0)))
+    val extended = snap(base.segments[0], base.segments[1] + p(10, 38.01))
+    test("empty snapshot") { val x = PersonalTrackCodec.decode(PersonalTrackCodec.encode(snap())); check(x.snapshot.pointCount == 0 && x.revision.length == 64) }
+    test("segments and distances") { val x = PersonalTrackCodec.decode(PersonalTrackCodec.encode(base)); check(x.snapshot.segments == base.segments && x.snapshot.pointCount == 3); check(x.snapshot.estimatedMeters == OfflineGeodesy.leg(p(0).coordinates,p(5,37.01).coordinates)!!.meters) }
+    test("flags and stable revision") { val x = base.copy(paused=true,full=true); val a=PersonalTrackCodec.decode(PersonalTrackCodec.encode(x));check(a.snapshot.paused && a.snapshot.full && a.revision==PersonalTrackCodec.decode(PersonalTrackCodec.encode(x)).revision) }
+    test("count and structure validation") { bad { PersonalTrackCodec.encode(base.copy(pointCount=4)) }; bad { PersonalTrackCodec.encode(snap(emptyList(),listOf(p(0)))) }; bad { PersonalTrackCodec.encode(snap(List(10001){p(it.toLong())})) } }
+    test("invalid fixes and times") { for (x in listOf(snap(listOf(p(-1))),snap(listOf(p(1),p(1))),snap(listOf(p(2)),listOf(p(1))),snap(listOf(p(1,lat=91.0))),snap(listOf(p(1,acc=Float.NaN))))) bad { PersonalTrackCodec.encode(x) } }
+    test("tamper and truncation") { val b=PersonalTrackCodec.encode(base); for(i in b.indices) { val c=b.copyOf(); c[i]=(c[i].toInt() xor 1).toByte();bad { PersonalTrackCodec.decode(c) } };bad { PersonalTrackCodec.decode(b.copyOf(b.size-1)) };bad { PersonalTrackCodec.decode(b+0.toByte()) } }
+    test("maximum segmented track") { val x=snap(*Array(10000){listOf(p(it.toLong()))});val b=PersonalTrackCodec.encode(x);check(b.size<=PersonalTrackCodec.MAX_BYTES && PersonalTrackCodec.decode(b).snapshot.pointCount==10000) }
+    test("create reopen and append") { withStore { dir,s,id -> check(s.load(id)==null);val a=s.save(id,base,null);val b=PersonalTrackStore(dir).save(id,extended,a.revision);check(s.load(id)==b && b.snapshot.pointCount==4 && a.revision!=b.revision) } }
+    test("stale revision and point loss refused") { withStore { _,s,id -> val a=s.save(id,base,null);bad{s.save(id,extended,null)};bad{s.save(id,extended,"stale")};bad{s.save(id,snap(listOf(p(0))),a.revision)};bad{s.save(id,snap(listOf(p(0),p(5,37.01),p(9,38.0))),a.revision)};check(s.load(id)==a) } }
+    test("damaged record is preserved") { withStore { dir,s,id -> s.save(id,base,null);val f=File(dir,"$id.dvt");val bytes=f.readBytes();bytes[0]=0;f.writeBytes(bytes);bad{s.load(id)};bad{s.save(id,base,null)};check(f.readBytes().contentEquals(bytes)) } }
+    test("invalid identifier and symlink") { withStore { dir,s,id -> bad{s.load("../outside")};val other=File(dir,"other");other.writeText("sentinel");Files.createSymbolicLink(File(dir,"$id.dvt").toPath(),other.toPath());bad{s.save(id,base,null)};check(other.readText()=="sentinel") } }
+    test("full session cannot grow or clear full") { withStore { _,s,id -> val a=s.save(id,base.copy(full=true),null);bad{s.save(id,extended.copy(full=true),a.revision)};bad{s.save(id,base,a.revision)};check(s.load(id)==a) } }
+    test("concurrent same revision only one wins") { withStore { dir,s,id -> val a=s.save(id,base,null);val start=CountDownLatch(1);val wins=AtomicInteger();val rows=listOf(extended, snap(base.segments[0],base.segments[1]+p(11,38.02)));val threads=rows.map { row -> Thread { start.await();if(runCatching{PersonalTrackStore(dir).save(id,row,a.revision)}.isSuccess)wins.incrementAndGet() }.apply{start()} };start.countDown();threads.forEach{it.join()};check(wins.get()==1 && s.load(id)!!.snapshot.pointCount==4);check(dir.list()!!.none{it.endsWith(".tmp")}) } }
+    test("interrupted temporary writes never replace committed records") {
+        withStore { dir,store,id ->
+            val old=store.save(id,base,null)
+            val committed=File(dir,"$id.dvt");val original=committed.readBytes()
+            val partial=File(dir,".track-interrupted.tmp").apply{writeBytes(byteArrayOf(1,2,3))}
+            val complete=File(dir,".track-uncommitted.tmp").apply{writeBytes(PersonalTrackCodec.encode(extended))}
+            val reopened=PersonalTrackStore(dir)
+            check(reopened.load(id)==old && committed.readBytes().contentEquals(original))
+            check(reopened.save(id,extended,old.revision).snapshot.pointCount==4)
+            check(partial.readBytes().contentEquals(byteArrayOf(1,2,3)) && complete.readBytes().contentEquals(PersonalTrackCodec.encode(extended)))
+        }
+    }
+    test("stable ID selection despite insertion and reorder") {
+        val a=PersonalTrackEntry("a",100); val b=PersonalTrackEntry("b",200); val c=PersonalTrackEntry("c",300)
+        check(selectPersonalTrackId(listOf(b,a),null)=="b")
+        check(selectPersonalTrackId(listOf(c,b,a),"a")=="a")
+        check(selectPersonalTrackId(listOf(a,c,b),"a")=="a")
+        check(selectPersonalTrackId(listOf(c,b),"a")=="c")
+        check(selectPersonalTrackId(emptyList(),"a")==null)
+    }
+    test("inventory deterministic order ignores links and temp files") {
+        withStore { dir,s,id ->
+            val other=UUID.randomUUID().toString();s.save(id,base,null);s.save(other,base,null)
+            for (key in listOf(id,other)) Files.setLastModifiedTime(File(dir,"$key.dvt").toPath(),java.nio.file.attribute.FileTime.fromMillis(1000))
+            val invalid=File(dir,"bad.dvt").apply{writeText("bad")}
+            val link=UUID.randomUUID().toString();Files.createSymbolicLink(File(dir,"$link.dvt").toPath(),invalid.toPath())
+            File(dir,".track-partial.tmp").writeText("partial")
+            check(s.list().map{it.id}==listOf(id,other).sorted())
+        }
+    }
+    test("damaged record remains visible and cannot be deleted as reviewed") {
+        withStore { dir,s,id ->
+            val old=s.save(id,base,null);val f=File(dir,"$id.dvt");f.writeBytes(byteArrayOf(0,1,2))
+            check(s.list().single().id==id);bad{s.deleteReviewed(id,old.revision)};check(f.readBytes().contentEquals(byteArrayOf(0,1,2)))
+        }
+    }
+    test("delete only matching reviewed ID and revision") {
+        withStore { dir,s,id ->
+            val a=s.save(id,base,null);val other=UUID.randomUUID().toString();val b=s.save(other,base,null)
+            val gpx=File(dir,"export.gpx").apply{writeText("external copy")}
+            bad{s.deleteReviewed(id,"stale")};check(s.load(id)==a)
+            s.deleteReviewed(id,a.revision);check(s.load(id)==null && s.load(other)==b && gpx.readText()=="external copy")
+            bad{s.deleteReviewed(id,a.revision)};bad{s.deleteReviewed("../export",a.revision)}
+        }
+    }
+    test("changed track cannot be deleted with old confirmation") {
+        withStore { _,s,id -> val old=s.save(id,base,null);val newer=s.save(id,extended,old.revision)
+            bad{s.deleteReviewed(id,old.revision)};check(s.load(id)==newer)
+        }
+    }
+    test("concurrent append and reviewed deletion only one wins") {
+        withStore { dir,s,id ->
+            val old=s.save(id,base,null);val start=CountDownLatch(1);val wins=AtomicInteger()
+            val a=Thread{start.await();if(runCatching{PersonalTrackStore(dir).save(id,extended,old.revision)}.isSuccess)wins.incrementAndGet()}
+            val b=Thread{start.await();if(runCatching{PersonalTrackStore(dir).deleteReviewed(id,old.revision)}.isSuccess)wins.incrementAndGet()}
+            a.start();b.start();start.countDown();a.join();b.join()
+            check(wins.get()==1);check(s.load(id)?.snapshot?.pointCount in listOf(null,4))
+        }
+    }
+    test("inventory failure is not an empty list") {
+        val path=Files.createTempFile("dalveter-not-directory", ".tmp").toFile()
+        try { bad { PersonalTrackStore(path).list() } } finally { path.delete() }
+    }
+    test("DVT1 legacy fixture bytes and digest") {
+        val body=java.io.ByteArrayOutputStream()
+        java.io.DataOutputStream(body).use { out ->
+            out.writeInt(0x44565431); out.writeInt(3); out.writeInt(2); out.writeByte(0); out.writeByte(0)
+            for (segment in base.segments) { out.writeInt(segment.size); for (p in segment) {
+                out.writeDouble(p.coordinates.latitude); out.writeDouble(p.coordinates.longitude); out.writeLong(p.elapsedNanos); out.writeFloat(p.accuracyMeters)
+            } }
+        }
+        val legacy=body.toByteArray(); val bytes=legacy+java.security.MessageDigest.getInstance("SHA-256").digest(legacy)
+        check(PersonalTrackCodec.encode(base).contentEquals(bytes))
+        check(PersonalTrackCodec.decode(bytes).snapshot.segments==base.segments)
+    }
+    test("unchanged checkpoint preserves file and modification time") {
+        withStore { dir,s,id ->
+            val old=s.save(id,base,null); val path=File(dir,"$id.dvt").toPath()
+            val original=Files.readAllBytes(path); val marker=java.nio.file.attribute.FileTime.fromMillis(1000)
+            Files.setLastModifiedTime(path,marker)
+            check(s.save(id,base,old.revision)==old)
+            check(Files.getLastModifiedTime(path)==marker && Files.readAllBytes(path).contentEquals(original))
+            // State-only changes must still be saved, not skipped.
+            val paused=s.save(id,base.copy(paused=true),old.revision)
+            check(paused.revision!=old.revision && s.load(id)==paused && Files.getLastModifiedTime(path)!=marker)
+        }
+    }
+    test("unchanged checkpoint refuses stale or corrupted disk revision") {
+        withStore { dir,s,id ->
+            val old=s.save(id,base,null); val newer=s.save(id,extended,old.revision)
+            bad { s.save(id,base,old.revision) }; check(s.load(id)==newer)
+            val f=File(dir,"$id.dvt"); val bytes=f.readBytes().apply { this[0]=0 }; f.writeBytes(bytes)
+            bad { s.save(id,extended,newer.revision) }; check(f.readBytes().contentEquals(bytes))
+        }
+    }
+    println("Personal track store: $passed scenarios passed")
+}
