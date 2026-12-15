@@ -44,8 +44,12 @@ jobs:
           command -v kotlinc
           command -v java
           command -v python3
+      - name: Install isolated host test dependencies
+        run: |
+          python3 -m venv "$RUNNER_TEMP/lab-venv"
+          "$RUNNER_TEMP/lab-venv/bin/pip" --disable-pip-version-check install --only-binary=:all: -r scripts/knowledge/requirements-test.txt
       - name: Host JVM, Python, SQLite and C++ checks (no packaging)
-        run: python3 scripts/lab/run.py --out "$RUNNER_TEMP/dalveter-lab"
+        run: '"$RUNNER_TEMP/lab-venv/bin/python" scripts/lab/run.py --out "$RUNNER_TEMP/dalveter-lab"'
       - name: Print compact result
         if: always()
         run: |
