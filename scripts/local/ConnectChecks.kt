@@ -749,6 +749,7 @@ fun main() {
             check(g.claim(a.id, 1))
             check(g.stop(a.id))
             check(!g.expireUnclaimed(a.id, 100_000))
+            check(!g.discardUnclaimed(a.id))
             check(!g.release("wrong"))
             check(barrier.tryExclusive() == null)
         } finally { check(g.release(a.id)) }
@@ -773,6 +774,22 @@ fun main() {
                 check(barrier.tryExclusive() == null)
             } finally { check(g.release(b.id)) }
         } finally { g.release(a.id) }
+        requireNotNull(barrier.tryExclusive()).close()
+    }
+    test("rejected start cannot release a claimed or different owner") {
+        val barrier = LocalRestoreWriteBarrier.instance
+        val g = ConnectBackgroundLease()
+        val a = requireNotNull(g.reserve("dog", 0))
+        check(!g.discardUnclaimed("wrong"))
+        check(g.discardUnclaimed(a.id))
+        requireNotNull(barrier.tryExclusive()).close()
+        val b = requireNotNull(g.reserve("other", 1))
+        try {
+            check(!g.discardUnclaimed(a.id))
+            check(g.claim(b.id, 2))
+            check(!g.discardUnclaimed(b.id))
+            check(barrier.tryExclusive() == null)
+        } finally { check(g.release(b.id)) }
         requireNotNull(barrier.tryExclusive()).close()
     }
     test("claimed duration expiry never proves quiescence") {

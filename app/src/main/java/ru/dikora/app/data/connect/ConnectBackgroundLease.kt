@@ -56,6 +56,12 @@ class ConnectBackgroundLease(
         return release(id)
     }
 
+    /** Reject a failed launch without releasing an already claimed owner. */
+    @Synchronized fun discardUnclaimed(id: String): Boolean {
+        if (claimed) return false
+        return release(id)
+    }
+
     /** A claimed session may be released only after all of its work is quiescent. */
     @Synchronized fun release(id: String): Boolean {
         if (current?.id != id) return false

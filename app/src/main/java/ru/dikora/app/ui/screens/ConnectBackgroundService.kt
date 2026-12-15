@@ -69,9 +69,15 @@ internal object ConnectBackground {
         } catch (_: Exception) { finish(v.id,"Не удалось запустить фоновую сессию"); false }
     }
     fun claim(id: String): Pair<String,Config>? {
-        if(!lease.claim(id,SystemClock.elapsedRealtime())) return null
         val config=pending ?: return null
+        if(!lease.claim(id,SystemClock.elapsedRealtime())) return null
         pending=null; return requireNotNull(lease.current()).dogId to config
+    }
+    fun rejectStart(id: String) {
+        if(lease.discardUnclaimed(id)) {
+            pending=null
+            _state.value=State(message="Запуск отменён или просрочен")
+        }
     }
     fun active(id: String)=lease.active(id,SystemClock.elapsedRealtime())
     fun publish(id: String,state: State) { if(active(id)) _state.value=state }
@@ -83,7 +89,11 @@ internal object ConnectBackground {
         if(v.phase==ConnectBackgroundLease.Phase.RUNNING) {
             // A false stopService result does not prove that outstanding IO has stopped.
             // Retain admission until the claimed service confirms worker completion.
-            context.stopService(Intent(context,ConnectBackgroundService::class.java))
+            try {
+                context.stopService(Intent(context,ConnectBackgroundService::class.java))
+            } catch (_: Exception) {
+                _state.value=State(v.dogId,"Остановка не подтверждена; ожидаем завершения сессии")
+            }
         }
     }
     fun markingStop(id: String) {
@@ -113,7 +123,7 @@ class ConnectBackgroundService: Service() {
         val claimed=ConnectBackground.claim(id)
         if(claimed==null) {
             // Stale start intents must not take ownership of a newer reservation.
-            ConnectBackground.finish(id,"Запуск отменён или просрочен")
+            ConnectBackground.rejectStart(id)
             stopSelf(startId)
             return START_NOT_STICKY
         }
