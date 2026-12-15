@@ -1,0 +1,102 @@
+package ru.dikora.app
+
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import androidx.compose.ui.test.*
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import java.io.File
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+/** JVM rendering only. These images must never be presented as Android store screenshots. */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34], qualifiers = "w412dp-h892dp-xxhdpi")
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+class DalveterLaunchTest {
+    @get:Rule val compose = createAndroidComposeRule<MainActivity>()
+
+    private fun capture(name: String) {
+        val dir = System.getProperty("dalveter.previewDir") ?: return
+        compose.runOnIdle {
+            val root = compose.activity.window.decorView
+            val bitmap = Bitmap.createBitmap(root.width, root.height, Bitmap.Config.ARGB_8888)
+            try {
+                root.draw(Canvas(bitmap))
+                File(dir, "$name.png").outputStream().use {
+                    check(bitmap.compress(Bitmap.CompressFormat.PNG, 100, it))
+                }
+            } finally { bitmap.recycle() }
+        }
+    }
+
+    private fun enterHome() {
+        compose.waitForIdle()
+        compose.waitUntil(20000) { compose.onAllNodesWithText("Продолжить как гость").fetchSemanticsNodes().isNotEmpty() }
+        if (System.getProperty("dalveter.previewDir") != null) { Thread.sleep(800); compose.waitForIdle() }
+        capture("welcome")
+        compose.onNodeWithText("Продолжить как гость").performScrollTo().performClick()
+        compose.waitUntil(15000) {
+            compose.onAllNodes(hasText("Главная") and hasAnySibling(hasText("Профиль")) and isSelected()).fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.waitForIdle()
+    }
+
+    private fun tab(title: String) = compose.onNode(
+        (hasText(title) or hasContentDescription(title)) and
+            hasAnySibling(hasText(if (title == "Профиль") "Главная" else "Профиль")) and
+            SemanticsMatcher.expectValue(androidx.compose.ui.semantics.SemanticsProperties.Role,
+                androidx.compose.ui.semantics.Role.Tab)
+    )
+
+    private fun backTo(title: String) {
+        compose.runOnIdle { compose.activity.onBackPressedDispatcher.onBackPressed() }
+        tab(title).assertIsSelected()
+    }
+
+    @Test fun allDestinationsAndBackStack() {
+        enterHome()
+        listOf("Главная", "Карта", "Знания", "План", "Профиль").forEach {
+            tab(it).assertIsDisplayed().assertHasClickAction()
+                .assertHeightIsAtLeast(androidx.compose.ui.unit.Dp(48f))
+                .assertWidthIsAtLeast(androidx.compose.ui.unit.Dp(48f))
+        }
+        tab("Карта").performClick()
+        tab("Карта").assertIsSelected()
+        tab("Знания").performClick()
+        tab("Знания").assertIsSelected()
+        tab("Карта").assertIsNotSelected()
+        backTo("Карта")
+        tab("План").performClick()
+        tab("План").assertDoesNotExist()
+        compose.onNodeWithText("Путешествия и подготовка к выездам").assertExists()
+        backTo("Карта")
+        tab("Профиль").performClick()
+        tab("Профиль").assertIsSelected()
+        backTo("Карта")
+        backTo("Главная")
+        tab("Профиль").performClick()
+        tab("Главная").performClick()
+        tab("Главная").assertIsSelected()
+    }
+
+    @Test fun startupProfileAndReturn() {
+        enterHome()
+        capture("home")
+        compose.onNode(hasText("Профиль") and hasClickAction()).performClick().assertIsSelected()
+        compose.onNodeWithText("Тёмная тема").assertExists()
+        capture("profile")
+        compose.onNodeWithText("Данные и доступ").performScrollTo().performClick()
+        compose.onNodeWithText("Геолокация и карта").assertExists()
+        compose.onNodeWithText("Закрыть").performClick()
+        compose.onNodeWithText("Тёмная тема").performScrollTo().assertIsOff().performClick()
+        compose.onNodeWithText("Тёмная тема").assertIsOn()
+        capture("profile-night")
+        compose.onNode(hasText("Главная") and hasAnySibling(hasText("Профиль"))).performClick().assertIsSelected()
+        compose.waitForIdle()
+        capture("home-night")
+    }
+}
