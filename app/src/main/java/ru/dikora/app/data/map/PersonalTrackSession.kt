@@ -1,0 +1,108 @@
+package ru.dikora.app.data.map
+
+/** Single-owner lifecycle; invoke on an IO owner. No Android callbacks or automatic restart. */
+enum class PersonalTrackSessionState { ACTIVE, PAUSED, FINISHED, STORAGE_FAILED }
+
+data class PersonalTrackSessionStatus(val state: PersonalTrackSessionState, val snapshot: PersonalTrackSnapshot,
+    val savedPointCount: Int)
+
+class PersonalTrackSession private constructor(private val store: PersonalTrackStore, private val id: String,
+    private val recorder: PersonalTrackRecorder, initial: StoredPersonalTrack) {
+    private var persisted = initial
+    private var state = if (initial.snapshot.paused) PersonalTrackSessionState.PAUSED else PersonalTrackSessionState.ACTIVE
+    private var flushNextPoint = true
+
+    fun status() = PersonalTrackSessionStatus(state, recorder.snapshot(), persisted.snapshot.pointCount)
+
+    fun observe(fix: PersonalTrackFix, nowNanos: Long): PersonalTrackDecision {
+        check(state == PersonalTrackSessionState.ACTIVE) { "Запись не активна" }
+        val decision = recorder.observe(fix, nowNanos)
+        if (decision == PersonalTrackDecision.RECORDED) {
+            if (recorder.isFull) finish()
+            else if (flushNextPoint || recorder.recordedCount - persisted.snapshot.pointCount >= CHECKPOINT_POINTS) {
+                persist(recorder.snapshot())
+                flushNextPoint = false
+            }
+        }
+        return decision
+    }
+
+    /** Foreground UI contract: return only after any newly accepted point is persisted. */
+    fun observeAndCheckpoint(fix: PersonalTrackFix, nowNanos: Long): PersonalTrackSessionStatus {
+        val decision = observe(fix, nowNanos)
+        if (decision == PersonalTrackDecision.RECORDED && recorder.recordedCount > persisted.snapshot.pointCount) {
+            checkpoint()
+        }
+        return status()
+    }
+
+    fun markGap() { if (state == PersonalTrackSessionState.ACTIVE) recorder.markGap() }
+
+    /** The caller can flush on a timer or on leaving the screen. */
+    fun checkpoint() {
+        check(state == PersonalTrackSessionState.ACTIVE || state == PersonalTrackSessionState.PAUSED)
+        persist(recorder.snapshot())
+    }
+
+    fun pause() {
+        check(state == PersonalTrackSessionState.ACTIVE)
+        recorder.pause()
+        persist(recorder.snapshot())
+        state = PersonalTrackSessionState.PAUSED
+    }
+
+    fun resume() {
+        check(state == PersonalTrackSessionState.PAUSED)
+        recorder.resume()
+        flushNextPoint = true
+        persist(recorder.snapshot())
+        state = PersonalTrackSessionState.ACTIVE
+    }
+
+    /** Stop recording even on storage failure. A failed session cannot silently resume. */
+    fun finish() {
+        check(state == PersonalTrackSessionState.ACTIVE || state == PersonalTrackSessionState.PAUSED) {
+            "Сеанс завершён или остановлен из-за ошибки хранения"
+        }
+        recorder.pause()
+        persist(recorder.snapshot())
+        state = PersonalTrackSessionState.FINISHED
+    }
+
+    private fun persist(snapshot: PersonalTrackSnapshot) {
+        try {
+            persisted = store.save(id, snapshot, persisted.revision)
+        } catch (e: Exception) {
+            recorder.pause()
+            state = PersonalTrackSessionState.STORAGE_FAILED
+            throw e
+        }
+    }
+
+    companion object {
+        private const val CHECKPOINT_POINTS = 10
+        /**
+         * Explicitly continue a reviewed revision in a fresh file. The source is read-only.
+         * Return paused. Caller requests location only after a separate resume action.
+         * requestedAtNanos uses elapsedRealtimeNanos, never wall time.
+         */
+        fun continueCopy(
+            store: PersonalTrackStore, sourceId: String, reviewedRevision: String,
+            newId: String, requestedAtNanos: Long, maxPoints: Int = 10_000
+        ): PersonalTrackSession {
+            require(newId != sourceId)
+            val saved = requireNotNull(store.load(sourceId)) { "Исходный трек не найден" }
+            check(saved.revision == reviewedRevision) { "Трек изменился. Проверьте новую версию." }
+            val recorder = PersonalTrackRecorder(maxPoints)
+            recorder.seedPaused(saved.snapshot, requestedAtNanos)
+            val copy = store.save(newId, recorder.snapshot(), null)
+            return PersonalTrackSession(store, newId, recorder, copy)
+        }
+
+        /** Creates a new ID only; old snapshots can be viewed but never resumed implicitly. */
+        fun start(store: PersonalTrackStore, id: String, maxPoints: Int = 10_000): PersonalTrackSession {
+            val recorder = PersonalTrackRecorder(maxPoints)
+            return PersonalTrackSession(store, id, recorder, store.save(id, recorder.snapshot(), null))
+        }
+    }
+}
