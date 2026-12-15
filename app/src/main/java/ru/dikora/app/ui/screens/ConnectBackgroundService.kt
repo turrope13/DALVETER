@@ -8,6 +8,8 @@ import android.content.pm.PackageManager
 import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.IBinder
+import android.os.Handler
+import android.os.Looper
 import android.os.SystemClock
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -30,6 +32,7 @@ internal object ConnectBackground {
     data class State(val dogId: String?=null, val message: String="", val samples: Map<String,TelemetrySnapshot?> = emptyMap(), val recording: ConnectLiveRecorder.Result? = null)
     internal class Config(val client: TraccarEndpoint,val group: ConnectGroup,val record: Boolean,val cadence: ConnectCadence)
     private val lease=ConnectBackgroundLease()
+    private val mainHandler=Handler(Looper.getMainLooper())
     private var pending: Config?=null
     private val _state=MutableStateFlow(State())
     val state=_state.asStateFlow()
@@ -55,7 +58,14 @@ internal object ConnectBackground {
         val v=lease.reserve(dogId,SystemClock.elapsedRealtime()) ?: return false
         pending=config; _state.value=State(dogId,"Запуск фоновой сессии…",group.dogs.associateWith { null })
         return try {
-            context.startForegroundService(Intent(context,ConnectBackgroundService::class.java).setAction(ACTION_START).putExtra(SESSION,v.id)); true
+            context.startForegroundService(Intent(context,ConnectBackgroundService::class.java).setAction(ACTION_START).putExtra(SESSION,v.id))
+            mainHandler.postDelayed({
+                if(lease.expireUnclaimed(v.id,SystemClock.elapsedRealtime())) {
+                    pending=null
+                    _state.value=State(message="Запуск фоновой сессии не подтверждён")
+                }
+            },30_000L)
+            true
         } catch (_: Exception) { finish(v.id,"Не удалось запустить фоновую сессию"); false }
     }
     fun claim(id: String): Pair<String,Config>? {
@@ -71,7 +81,9 @@ internal object ConnectBackground {
         pending=null; _state.value=State(v.dogId,"Остановка…")
         // If still pending, let onStartCommand consume the cancelled start, without using credentials.
         if(v.phase==ConnectBackgroundLease.Phase.RUNNING) {
-            if(!context.stopService(Intent(context,ConnectBackgroundService::class.java))) finish(v.id,"Сессия остановлена")
+            // A false stopService result does not prove that outstanding IO has stopped.
+            // Retain admission until the claimed service confirms worker completion.
+            context.stopService(Intent(context,ConnectBackgroundService::class.java))
         }
     }
     fun markingStop(id: String) {
@@ -98,9 +110,14 @@ class ConnectBackgroundService: Service() {
         }
         if(session!=null) return START_NOT_STICKY
         if(id==null || intent?.action!=ACTION_START) { stopSelf(startId); return START_NOT_STICKY }
-        session=id
         val claimed=ConnectBackground.claim(id)
-        if(claimed==null) { halt("Запуск отменён или просрочен"); return START_NOT_STICKY }
+        if(claimed==null) {
+            // Stale start intents must not take ownership of a newer reservation.
+            ConnectBackground.finish(id,"Запуск отменён или просрочен")
+            stopSelf(startId)
+            return START_NOT_STICKY
+        }
+        session=id
         val (dog,config)=claimed
         try {
             require(ConnectBackground.notificationsAvailable(this))
@@ -108,8 +125,16 @@ class ConnectBackgroundService: Service() {
             if(Build.VERSION.SDK_INT>=29) startForeground(RUN_NOTIFICATION,notification,ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC)
             else startForeground(RUN_NOTIFICATION,notification)
         } catch(_: Exception) { halt("Фоновая сессия недоступна"); return START_NOT_STICKY }
-        val m=ConnectGroupMonitor(config.group); monitor=m
-        val recorder=if(config.record) ConnectLiveRecorder(privateConnectStore(this),id,config.group.dogs.toSet()) else null
+        val m: ConnectGroupMonitor
+        val recorder: ConnectLiveRecorder?
+        try {
+            m=ConnectGroupMonitor(config.group)
+            monitor=m
+            recorder=if(config.record) ConnectLiveRecorder(privateConnectStore(this),id,config.group.dogs.toSet()) else null
+        } catch (_: Exception) {
+            halt("Не удалось подготовить фоновую сессию")
+            return START_NOT_STICKY
+        }
         var recording: ConnectLiveRecorder.Result?=null
         // Main-thread accumulator; only the polling coroutine mutates the recorder on IO.
         val pendingRecordingGaps=mutableSetOf<String>()
@@ -183,7 +208,23 @@ class ConnectBackgroundService: Service() {
     override fun onTimeout(startId:Int,fgsType:Int) { halt("Лимит фоновой службы Android") }
     override fun onTaskRemoved(rootIntent: Intent?) { halt("Приложение удалено из списка задач") }
     override fun onDestroy() {
-        scope.cancel(); monitor?.stop(); repeat(50) { manager.cancel(ALERT_NOTIFICATION+it) }; session?.let { ConnectBackground.finish(it,reason) }; super.onDestroy()
+        val id=session
+        val finalReason=reason
+        if(id!=null) {
+            ConnectBackground.markingStop(id)
+            // Cancellation is not completion. The parent job waits for all its children,
+            // including blocking IO. Publish idle state only after that completion.
+            requireNotNull(scope.coroutineContext[Job]).invokeOnCompletion {
+                Handler(Looper.getMainLooper()).post { ConnectBackground.finish(id,finalReason) }
+            }
+        }
+        try {
+            scope.cancel()
+            monitor?.stop()
+            repeat(50) { manager.cancel(ALERT_NOTIFICATION+it) }
+        } finally {
+            super.onDestroy()
+        }
     }
 }
 
