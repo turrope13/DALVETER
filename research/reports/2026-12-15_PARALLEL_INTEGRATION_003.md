@@ -11,7 +11,7 @@ Date: 2026-12-15 UTC. Branch development/place-integrity-20261215. Base 99cd511f
 ## Evidence
 - Previous HOME/FIELD source ff06d86f52b7cb4450aef19e3c4bb5f146652b98: host run https://github.com/turrope13/DALVETER/actions/runs/49620277662 SUCCESS (confirmed run conclusion). Detekt and MobSFscan FAIL.
 - Weather source 036d743cf52bd720745f5907021c7f3f88321c12: host run https://github.com/turrope13/DALVETER/actions/runs/49621121024 FAIL; 7/8 jobs successful. Weather-storage job 152816558436: weather-repository-host FAIL unresolved reference MetCacheWarning; unified-008, unified-011, unified-012 PASS. Detekt and MobSFscan FAIL.
-- Repair source f74fd432fee275dbc92f8f8ddd097d645c510cbe: host run https://github.com/turrope13/DALVETER/actions/runs/49621944329 ; 7/8 jobs PASS; 30/39 named groups observed PASS in completed successful jobs. Weather job status: completed/success. Do not declare a pass while pending. No new static scan triggered by script-only change; previous source failures remain open.
+- Repair source f74fd432fee275dbc92f8f8ddd097d645c510cbe: host run https://github.com/turrope13/DALVETER/actions/runs/49621944329 ; SUCCESS; 8/8 jobs PASS; 39/39 named groups PASS in logs. Weather job completed SUCCESS, all four named groups PASS, including weather-repository-host. No new static scan triggered by script-only change; previous source failures remain open.
 - No APK/AAB, Android compile/device, paid resources, DroidBridge, auto merge or production restore. Actual Context Mode runtime NOT_RUN. Matrix tied to earlier source.
 
 ## Next
