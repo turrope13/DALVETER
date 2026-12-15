@@ -44,8 +44,9 @@ jobs:
           cd "$RUNNER_TEMP/agent-empty"
           node --version
           opencode plugin add context-mode@2.2.20
-          opencode mcp list --standalone
+          npm exec --yes --package=context-mode@2.2.20 -- context-mode setup --yes --agents opencode
           npm exec --yes --package=context-mode@2.2.20 -- context-mode doctor --agents opencode
+          opencode mcp list --standalone
   secret-scan:
     runs-on: ubuntu-latest
     timeout-minutes: 10
