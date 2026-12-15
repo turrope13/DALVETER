@@ -10,3 +10,6 @@ Reviewed own-project archived dv_diary_3404d07490d5 candidate, not applied as-is
 
 ## Confirmed local execution
 Exact Git blob SHA-1 verified with git hash-object: source ece38be86a3ea02440aae8c693a04abe4cd39be8; test 9932027ac708582bfbf52d1d8c692043a0a06079. Compiled with kotlinc -jvm-target 17 and ran host JAR: 11/11 named scenarios PASS, exit 0. No Android package generated. Direct clone failed DNS; exact file contents recreated and hashes verified before compilation. GitHub Actions source 3f2af687e2ea3893f67abf4f7bee075d4b087935, run https://github.com/turrope13/DALVETER/actions/runs/49631501117. Status at checkpoint: 8/8 successful jobs, 8/8 completed. No unsuccessful completed jobs observed. Full group evidence and Android JUnit/UI remain pending unless separately confirmed.
+
+## Final CI evidence
+Run 49631501117 on source 3f2af687e2ea3893f67abf4f7bee075d4b087935: all 8 jobs SUCCESS, all 44 named host groups PASS confirmed individually in logs (tracks 4, weather-storage 4, repository 9, maps 6, data 11, field 6, backup 3, connect 1). Includes journal-activity-comparison. No Android/JUnit/UI result inferred. Historical Detekt/MobSFscan failures remain open.
