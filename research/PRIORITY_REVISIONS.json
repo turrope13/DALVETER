@@ -108,5 +108,16 @@
     "license_evidence": "research/license-evidence/detekt__detekt.txt",
     "integration": "component_audit_required",
     "note": "Check compatible released version for Kotlin 2.0.21."
+  },
+  {
+    "repository": "android/architecture-samples",
+    "revision": "ee66e1526b84c026615df032c705842b7d2a521f",
+    "commit_url": "https://github.com/android/architecture-samples/commit/ee66e1526b84c026615df032c705842b7d2a521f",
+    "status": "revision_and_root_license_verified",
+    "license": "Apache-2.0",
+    "upstream_license_path": "LICENSE",
+    "license_evidence": "research/license-evidence/android__architecture-samples.txt",
+    "integration": "component_audit_required",
+    "note": "Reference for repository abstraction, local-first writes and model mapping; review notices and exact component dependencies."
   }
 ]
