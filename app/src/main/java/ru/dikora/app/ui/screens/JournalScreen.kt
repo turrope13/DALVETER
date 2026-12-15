@@ -139,6 +139,7 @@ import ru.dikora.app.data.journal.recentJournalCalendarMonths
 import ru.dikora.app.data.journal.calculateJournalStatistics
 import ru.dikora.app.data.journal.JournalActivityPeriod
 import ru.dikora.app.data.journal.compareJournalActivity
+import ru.dikora.app.data.journal.journalActivitySource
 import ru.dikora.app.data.journal.calculateHuntingJournalSummary
 import ru.dikora.app.data.journal.selectJournalEvents
 import ru.dikora.app.data.journal.unambiguousJournalOutings
@@ -904,16 +905,10 @@ private fun JournalAnalyticsScreen(
     var comparisonYear by rememberSaveable { mutableStateOf(today.year.coerceIn(2, 9998)) }
     var comparisonPeriod by rememberSaveable { mutableStateOf(JournalActivityPeriod.YEAR) }
     val comparisonSource = remember(outings, kindFilter, zone, today) {
-        val unique = unambiguousJournalOutings(outings)
-        val dated = unique.map { it to YearMonth.from(Instant.ofEpochMilli(it.startedAt).atZone(zone)) }
-            .filter { (_, month) -> month < YearMonth.from(today) }
-        val first = dated.minOfOrNull { it.second }
-        val counts = dated.filter { (outing, _) -> kindFilter == null || outing.kind == kindFilter }
-            .groupingBy { it.second }.eachCount()
-        first to counts
+        journalActivitySource(outings, kindFilter, today, zone)
     }
     val comparison = remember(comparisonSource, comparisonYear, comparisonPeriod, today) {
-        compareJournalActivity(comparisonSource.second, comparisonSource.first, comparisonYear, comparisonPeriod, today)
+        compareJournalActivity(comparisonSource.counts, comparisonSource.firstRecordedMonth, comparisonYear, comparisonPeriod, today)
     }
     val fishResultsByMonth = fishingEvents.groupBy { event ->
         YearMonth.from(Instant.ofEpochMilli(event.occurredAt).atZone(zone).toLocalDate())

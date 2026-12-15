@@ -58,5 +58,54 @@ fun main() {
         check(runCatching { compare(mapOf(ym(2025,1) to 1), null, 2025, JournalActivityPeriod.YEAR, "2026-01-01") }.isFailure)
         check(runCatching { compare(mapOf(ym(2025,1) to 1), ym(2025,2), 2025, JournalActivityPeriod.YEAR, "2026-01-01") }.isFailure)
     }
+    fun row(id: String, utc: String, kind: OutingKind = OutingKind.FISHING) =
+        OutingEntity(id = id, kind = kind, title = id,
+            startedAt = java.time.Instant.parse(utc).toEpochMilli(), updatedAt = 1L)
+    val zone = java.time.ZoneId.of("Europe/Moscow")
+    test("production source uses Moscow year boundary and global identity resolution") {
+        val first = row("first", "2024-12-01T00:00:00Z")
+        val previous = row("previous", "2024-12-31T22:30:00Z")
+        val current = row("current", "2025-12-31T22:30:00Z")
+        val conflict = row("conflict", "2026-01-03T00:00:00Z")
+        val rows = listOf(first, previous, current, current, conflict,
+            conflict.copy(kind = OutingKind.REST))
+        val date = LocalDate.parse("2026-03-01")
+        val source = journalActivitySource(rows, OutingKind.FISHING, date, zone)
+        val stats = calculateJournalStatistics(rows, emptyList(), zone)
+        check(source.firstRecordedMonth == ym(2024,12))
+        check(source.counts == stats.outingsByMonth)
+        val x = compare(source.counts, source.firstRecordedMonth, 2026,
+            JournalActivityPeriod.WINTER, date.toString())
+        check(x.recordedOutings == 1L && x.previousRecordedOutings == 2L)
+        check(x.months[1].recorded == 1 && x.difference == -1L)
+    }
+    test("other kinds establish local history but do not inflate selected counts") {
+        val rows = listOf(row("rest", "2024-01-01T00:00:00Z", OutingKind.REST),
+            row("fish", "2025-08-01T00:00:00Z"))
+        val date = LocalDate.parse("2025-09-01")
+        val source = journalActivitySource(rows, OutingKind.FISHING, date, zone)
+        check(source.firstRecordedMonth == ym(2024,1))
+        check(source.counts == mapOf(ym(2025,8) to 1))
+        val x = compare(source.counts, source.firstRecordedMonth, 2025,
+            JournalActivityPeriod.SUMMER, date.toString())
+        check(x.previousRecordedOutings == 0L && x.difference == 1L)
+    }
+    test("current future and ambiguous records never establish historical coverage") {
+        val conflict = row("conflict", "2020-01-01T00:00:00Z")
+        val rows = listOf(conflict, conflict.copy(title = "Other"),
+            row("current", "2026-03-01T00:00:00Z"),
+            row("future", "2027-01-01T00:00:00Z"),
+            row("", "2019-01-01T00:00:00Z"))
+        val source = journalActivitySource(rows, null, LocalDate.parse("2026-03-15"), zone)
+        check(source.firstRecordedMonth == null && source.counts.isEmpty())
+    }
+    test("same instant respects selected calendar zone") {
+        val rows = listOf(row("border", "2025-12-31T22:30:00Z"))
+        val date = LocalDate.parse("2026-02-01")
+        val moscow = journalActivitySource(rows, null, date, zone)
+        val utc = journalActivitySource(rows, null, date, java.time.ZoneId.of("UTC"))
+        check(moscow.counts == mapOf(ym(2026,1) to 1))
+        check(utc.counts == mapOf(ym(2025,12) to 1))
+    }
     println("Journal activity comparison: $passed scenarios passed")
 }
