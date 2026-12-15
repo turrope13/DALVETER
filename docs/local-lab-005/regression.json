@@ -1,0 +1,22 @@
+{
+  "regressions": [],
+  "new_checks": [],
+  "currently_not_passing": {
+    "android_build": "NOT_RUN",
+    "android_device": "NOT_RUN",
+    "android_junit": "NOT_RUN",
+    "editorial_review": "NOT_RUN",
+    "native_android": "NOT_RUN"
+  },
+  "added": [
+    "app/src/main/java/ru/dikora/app/data/journal/JournalDashboard.kt",
+    "scripts/local/extract-journal-models.py"
+  ],
+  "removed": [],
+  "modified": [
+    "app/src/main/java/ru/dikora/app/ui/screens/JournalScreen.kt",
+    "scripts/local/LocalJvmChecks.kt",
+    "scripts/local/check-jvm.sh"
+  ],
+  "unexpected_removed": []
+}

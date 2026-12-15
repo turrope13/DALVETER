@@ -1,0 +1,27 @@
+{
+  "regressions": [],
+  "new_checks": [],
+  "currently_not_passing": {
+    "android_build": "NOT_RUN",
+    "android_device": "NOT_RUN",
+    "android_junit": "NOT_RUN",
+    "editorial_review": "NOT_RUN",
+    "native_android": "NOT_RUN"
+  },
+  "added": [
+    "app/src/main/java/ru/dikora/app/data/community/CommunityDraftBrowse.kt",
+    "app/src/main/java/ru/dikora/app/data/search/GlobalSearchModels.kt",
+    "app/src/main/java/ru/dikora/app/data/search/GlobalSearchRanking.kt"
+  ],
+  "removed": [],
+  "modified": [
+    "app/src/main/java/ru/dikora/app/data/search/GlobalSearchCoordinator.kt",
+    "app/src/main/java/ru/dikora/app/data/weather/WeatherObservationAnalytics.kt",
+    "app/src/main/java/ru/dikora/app/ui/screens/CommunityScreen.kt",
+    "app/src/main/java/ru/dikora/app/ui/screens/GlobalSearchScreen.kt",
+    "app/src/main/java/ru/dikora/app/ui/screens/WeatherObservationAnalyticsPanel.kt",
+    "scripts/local/LocalJvmChecks.kt",
+    "scripts/local/check-jvm.sh"
+  ],
+  "unexpected_removed": []
+}
