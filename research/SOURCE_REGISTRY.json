@@ -3,28 +3,31 @@
     "category": "Полевые инструменты",
     "repository": "kylecorry31/Trail-Sense",
     "url": "https://github.com/kylecorry31/Trail-Sense",
-    "revision": null,
-    "license": null,
-    "status": "candidate_unverified",
-    "integration": "review_only_until_approved"
+    "revision": "149973ab6d8c2c60b26508b92b23e3d424f654ee",
+    "license": "MIT",
+    "status": "revision_and_root_license_verified",
+    "integration": "component_audit_required",
+    "license_evidence": "research/license-evidence/kylecorry31__Trail-Sense.txt"
   },
   {
     "category": "Полевые инструменты",
     "repository": "kylecorry31/sol",
     "url": "https://github.com/kylecorry31/sol",
-    "revision": null,
-    "license": null,
-    "status": "candidate_unverified",
-    "integration": "review_only_until_approved"
+    "revision": "b3d288ac5bebeabe4439eb8853b25d00d43e3f3d",
+    "license": "MIT",
+    "status": "revision_and_root_license_verified",
+    "integration": "component_audit_required",
+    "license_evidence": "research/license-evidence/kylecorry31__sol.txt"
   },
   {
     "category": "Полевые инструменты",
     "repository": "cosinekitty/astronomy",
     "url": "https://github.com/cosinekitty/astronomy",
-    "revision": null,
-    "license": null,
-    "status": "candidate_unverified",
-    "integration": "review_only_until_approved"
+    "revision": "865d3da7d8112bbc7911238052c6af4aaf877181",
+    "license": "MIT",
+    "status": "revision_and_root_license_verified",
+    "integration": "component_audit_required",
+    "license_evidence": "research/license-evidence/cosinekitty__astronomy.txt"
   },
   {
     "category": "Полевые инструменты",
@@ -93,10 +96,11 @@
     "category": "Карты и навигация",
     "repository": "maplibre/maplibre-native",
     "url": "https://github.com/maplibre/maplibre-native",
-    "revision": null,
-    "license": null,
-    "status": "candidate_unverified",
-    "integration": "review_only_until_approved"
+    "revision": "0e98316e4da449236147ed563e61593661fe83f7",
+    "license": "BSD-2-Clause",
+    "status": "revision_and_root_license_verified",
+    "integration": "component_audit_required",
+    "license_evidence": "research/license-evidence/maplibre__maplibre-native.txt"
   },
   {
     "category": "Карты и навигация",
@@ -111,19 +115,21 @@
     "category": "Карты и навигация",
     "repository": "mapsforge/mapsforge",
     "url": "https://github.com/mapsforge/mapsforge",
-    "revision": null,
-    "license": null,
-    "status": "candidate_unverified",
-    "integration": "review_only_until_approved"
+    "revision": "071132dfce3b75e19af7efda4caf15be2ed9a02c",
+    "license": "LGPL-3.0 with stated exceptions",
+    "status": "revision_and_root_license_verified",
+    "integration": "component_audit_required",
+    "license_evidence": "research/license-evidence/mapsforge__mapsforge.txt"
   },
   {
     "category": "Карты и навигация",
     "repository": "abrensch/brouter",
     "url": "https://github.com/abrensch/brouter",
-    "revision": null,
-    "license": null,
-    "status": "candidate_unverified",
-    "integration": "review_only_until_approved"
+    "revision": "785a0e02ef630f24a1bf36dacde40cfa1fd0b1dd",
+    "license": "MIT",
+    "status": "revision_and_root_license_verified",
+    "integration": "component_audit_required",
+    "license_evidence": "research/license-evidence/abrensch__brouter.txt"
   },
   {
     "category": "Карты и навигация",
@@ -435,10 +441,11 @@
     "category": "Архитектура",
     "repository": "android/nowinandroid",
     "url": "https://github.com/android/nowinandroid",
-    "revision": null,
-    "license": null,
-    "status": "candidate_unverified",
-    "integration": "review_only_until_approved"
+    "revision": "2982e63cb691ad49cd009aab43dc206fee6699c2",
+    "license": "Apache-2.0",
+    "status": "revision_and_root_license_verified",
+    "integration": "component_audit_required",
+    "license_evidence": "research/license-evidence/android__nowinandroid.txt"
   },
   {
     "category": "Архитектура",
@@ -552,19 +559,21 @@
     "category": "Инструменты разработки",
     "repository": "github/gh-aw",
     "url": "https://github.com/github/gh-aw",
-    "revision": null,
-    "license": null,
-    "status": "candidate_unverified",
-    "integration": "review_only_until_approved"
+    "revision": "53e8736cddf51f81b6bed75a02e9ecbdb281965d",
+    "license": "MIT",
+    "status": "revision_and_root_license_verified",
+    "integration": "component_audit_required",
+    "license_evidence": "research/license-evidence/github__gh-aw.txt"
   },
   {
     "category": "Инструменты разработки",
     "repository": "mksglu/context-mode",
     "url": "https://github.com/mksglu/context-mode",
-    "revision": null,
-    "license": null,
-    "status": "candidate_unverified",
-    "integration": "review_only_until_approved"
+    "revision": "09b0c66492674f670892beef0a42a48c5300d0a6",
+    "license": "Elastic-2.0",
+    "status": "revision_and_root_license_verified",
+    "integration": "component_audit_required",
+    "license_evidence": "research/license-evidence/mksglu__context-mode.txt"
   },
   {
     "category": "Инструменты разработки",
@@ -597,10 +606,11 @@
     "category": "Инструменты разработки",
     "repository": "detekt/detekt",
     "url": "https://github.com/detekt/detekt",
-    "revision": null,
-    "license": null,
-    "status": "candidate_unverified",
-    "integration": "review_only_until_approved"
+    "revision": "aded3f791e59650849d5223a2fb182e163dc171b",
+    "license": "Apache-2.0",
+    "status": "revision_and_root_license_verified",
+    "integration": "component_audit_required",
+    "license_evidence": "research/license-evidence/detekt__detekt.txt"
   },
   {
     "category": "Инструменты разработки",
