@@ -1,15 +1,12 @@
 # DALVETER — branch checkpoint
 
-DATA-SAFETY-005 / RELEASE-001 (2026-12-15)
+PLACE-INTEGRITY-001 / SECURITY-POLICY-001 — 2026-12-15
 
-- Branch: development/data-safety-20261215
-- Verified source: 23c60ed2e976eae68f4ec15075cc94b7e144931e
-- Previous checkpoint: 41dc77a3506f8ad8059ce1fbccbade6003c48d14
-- Report: [2026-12-15_DATA_SAFETY_005](reports/2026-12-15_DATA_SAFETY_005.md)
-- Roadmap: [release roadmap](../docs/RELEASE_ROADMAP_2026-12-15.md)
-- Acceptance inventory: [RELEASE_MATRIX.json](RELEASE_MATRIX.json) — 85 rows, 14 open stages.
-- Draft review: https://github.com/turrope13/DALVETER/pull/3
-- Host run 49599686480 PASS 34/34 groups, 8 jobs; preflight 49599686573 PASS; Semgrep 49599686494 PASS.
-- Detekt 49599686506 FAIL (14055 vs 14037); MobSFscan 49599124278 FAIL (earlier SHA, manifest unchanged).
-- Next: async preferences, remaining writer paths, targeted Detekt triage, security compatibility and integration inventory. No APK/AAB before authorization. Public restore remains blocked.
-- Branch-local checkpoint. Read current ref for report commit SHA.
+- Branch: development/place-integrity-20261215
+- Starting DATA-SAFETY-005: 24e78a8611d783b2c6be71bbd19f3ae237154673
+- Source candidate (partially verified): ef0a0821aec40aab02dcd1131f82145fc8476d3d
+- Report: [PLACE_INTEGRITY_001](reports/2026-12-15_PLACE_INTEGRITY_001.md)
+- Draft PR: https://github.com/turrope13/DALVETER/pull/4 (not merged)
+- PASS local manifest/launcher policy 30/30 tests, exact source XML zero findings. Seven Robolectric tests NOT_RUN. Complete CI, Android and device verification NOT_RUN; historic security/lint failures remain open.
+- Next: review PR, source-only regression and remaining settings/restore writer paths. No APK/AAB or production restore.
+- Branch-local checkpoint only. Read current ref for final report commit SHA.
