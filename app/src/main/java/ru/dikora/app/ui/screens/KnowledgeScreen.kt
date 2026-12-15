@@ -146,6 +146,7 @@ import ru.dikora.app.data.knowledge.riskNotice
 import ru.dikora.app.data.knowledge.KnowledgeLoadResult
 import ru.dikora.app.data.knowledge.KnowledgeRepository
 import ru.dikora.app.data.knowledge.KnowledgeReaderPreferences
+import ru.dikora.app.data.PreferenceWriteResult
 import ru.dikora.app.data.knowledge.KnowledgePersonalRecord
 import ru.dikora.app.data.export.knowledgePersonalExportRecord
 import ru.dikora.app.ui.components.LocalExportButton
@@ -182,6 +183,7 @@ fun KnowledgeScreen(
     var textScalePercent by remember(applicationContext) {
         mutableIntStateOf(KnowledgeReaderPreferences.readTextScalePercent(applicationContext))
     }
+    var textScaleWriting by remember { mutableStateOf(false) }
     var entries by remember(repository) { mutableStateOf<List<KnowledgeEntry>?>(null) }
     var catalogRevision by remember(repository) { mutableIntStateOf(0) }
     var personalWarning by remember(repository) { mutableStateOf<String?>(null) }
@@ -262,9 +264,24 @@ fun KnowledgeScreen(
     }
 
     fun updateTextScalePercent(percent: Int) {
-        if (percent !in KnowledgeReaderPreferences.supportedTextScales) return
-        textScalePercent = percent
-        KnowledgeReaderPreferences.saveTextScalePercent(applicationContext, percent)
+        if (textScaleWriting || percent !in KnowledgeReaderPreferences.supportedTextScales) return
+        textScaleWriting = true
+        scope.launch {
+            val result = try {
+                withContext(Dispatchers.IO) {
+                    KnowledgeReaderPreferences.saveTextScalePercent(applicationContext, percent)
+                }
+            } finally {
+                textScaleWriting = false
+            }
+            when (result) {
+                PreferenceWriteResult.CONFIRMED -> textScalePercent = percent
+                PreferenceWriteResult.BLOCKED ->
+                    snackbar.showSnackbar("Изменение размера текста временно заблокировано.")
+                PreferenceWriteResult.UNCERTAIN ->
+                    snackbar.showSnackbar("Сохранение размера текста не подтверждено.")
+            }
+        }
     }
 
     suspend fun refreshCollections() = collectionRefreshMutex.withLock {
