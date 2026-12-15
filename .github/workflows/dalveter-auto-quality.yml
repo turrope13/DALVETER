@@ -11,6 +11,7 @@ on:
       - 'app/src/**'
       - 'scripts/**'
       - 'research/tests/IntegritySummaryProbe.kt'
+      - 'research/tests/RouteDocumentIOProbe.kt'
   workflow_dispatch:
 permissions:
   contents: read
@@ -85,7 +86,7 @@ jobs:
           printf '%s  %s\n' b596a05f09364e1997b644152683af12fef58944f3acfabdf78071f5a490eb98 "$RUNNER_TEMP/ktlint.jar" | sha256sum -c -
           java -jar "$RUNNER_TEMP/ktlint.jar" --version
       - name: Check corrected integrity source separately
-        run: java -jar "$RUNNER_TEMP/ktlint.jar" app/src/main/java/ru/dikora/app/data/core/IntegritySummary.kt
+        run: java -jar "$RUNNER_TEMP/ktlint.jar" app/src/main/java/ru/dikora/app/data/core/IntegritySummary.kt app/src/main/java/ru/dikora/app/data/map/MapViewport.kt app/src/main/java/ru/dikora/app/data/map/RouteDocumentIO.kt app/src/main/java/ru/dikora/app/data/PlaceVisitHistorySource.kt
       - name: Kotlin lint, no auto-format
         run: java -jar "$RUNNER_TEMP/ktlint.jar" 'app/src/**/*.kt'
   integrity-summary:
@@ -102,3 +103,14 @@ jobs:
           kotlinc -version
           kotlinc -jvm-target 17 app/src/main/java/ru/dikora/app/data/core/IntegritySummary.kt research/tests/IntegritySummaryProbe.kt -include-runtime -d "$RUNNER_TEMP/integrity-summary.jar"
           java -jar "$RUNNER_TEMP/integrity-summary.jar"
+  route-document:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check bounded route import on JVM
+        run: |
+          kotlinc -jvm-target 17 app/src/main/java/ru/dikora/app/data/map/RouteDocumentIO.kt research/tests/RouteDocumentIOProbe.kt -include-runtime -d "$RUNNER_TEMP/route-document.jar"
+          java -jar "$RUNNER_TEMP/route-document.jar"

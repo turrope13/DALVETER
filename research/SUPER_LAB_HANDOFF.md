@@ -18,7 +18,7 @@
 - Source catalogue: 134 entries (19 verified revision/root license, 114 candidates, one license review pending), 36 archived source files checked. Discovery run 49580322201 surfaced nine unreviewed candidates; results are metadata only.
 - Deterministic host-plan smoke: 49580066998. Not an autonomous AI agent.
 
-- Android CLI signed package 1.1.17205650 version/help passed, run 49620627750. Six local skills and seven pinned upstream references validated in run 49619941157. No external model call or APK. Android CLI documentation search/fetch experiment pending.
+- Android CLI signed package 1.1.17205650 version/help passed, run 49620627750. Six local skills and seven pinned upstream references validated in run 49619941157. No external model call or APK. Android CLI documentation search/fetch PASS, run 49621409336; official Room migration article returned 17001 bytes. IntegritySummary host probe PASS (70 cases), run 49621409365. Detekt threshold PASS, raw exit 2. Semgrep initially flagged explicit yaml.BaseLoader; see phase 6 for rule refinement and test evidence.
 
 ## Security and release blockers
 - MobSFscan android_task_hijacking2: source manifest currently allows Android API 26+ via Gradle and has one exported launcher. Android official guidance https://developer.android.com/privacy-and-security/risks/strandhogg recommends minimum API 30 to fully mitigate the OS-level StrandHogg variants. Do not change minSdk or claim mitigation without compatibility decision and device testing. Source-manifest policy is a limited regression check, not a cure or merged-manifest verification.

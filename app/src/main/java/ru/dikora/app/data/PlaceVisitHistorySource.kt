@@ -10,7 +10,7 @@ data class PlaceVisitHistoryOuting(
     val title: String,
     val startedAt: Long,
     val updatedAt: Long,
-    val kindLabel: String
+    val kindLabel: String,
 )
 
 fun interface PlaceVisitHistorySource {
@@ -19,7 +19,7 @@ fun interface PlaceVisitHistorySource {
 
 /** App-boundary adapter translating the existing JOURNAL repository into MAP's small read model. */
 class JournalPlaceVisitHistorySource(
-    private val journalRepository: JournalRepository
+    private val journalRepository: JournalRepository,
 ) : PlaceVisitHistorySource {
     override fun observeOutings(): Flow<List<PlaceVisitHistoryOuting>> =
         journalRepository.observeOutings().map { outings ->
@@ -29,7 +29,7 @@ class JournalPlaceVisitHistorySource(
                     title = outing.title,
                     startedAt = outing.startedAt,
                     updatedAt = outing.updatedAt,
-                    kindLabel = outing.kind.label
+                    kindLabel = outing.kind.label,
                 )
             }
         }
