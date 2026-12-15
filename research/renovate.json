@@ -7,7 +7,9 @@
     "github-actions",
     "pip_requirements"
   ],
-  "dependencyDashboard": false,
+  "dependencyDashboard": {
+    "enabled": false
+  },
   "automerge": false,
   "prConcurrentLimit": 2,
   "prHourlyLimit": 1,
