@@ -1,0 +1,29 @@
+name: DALVETER expanded host regression
+on:
+  push:
+    branches: [development/github-super-lab-20261215]
+    paths:
+      - '.github/workflows/dalveter-expanded-host.yml'
+      - 'research/run_expanded_host.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-expanded-host-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [maps, tracks, field, data]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Run host-only shard
+        env:
+          TEST_GROUP: ${{ matrix.group }}
+        run: python3 research/run_expanded_host.py "$TEST_GROUP"
