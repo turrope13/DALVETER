@@ -83,7 +83,8 @@ class SafetyRepository(private val storage: SafetyStorage) {
         require(clean.isNotEmpty()) { "Укажи название пункта." }
         val group = snapshot.checklists.singleOrNull { it.kind == kind } ?: error("Чек-лист не найден.")
         val item = SafetyChecklistItem(title = clean)
-        snapshot.copy(checklists = snapshot.checklists.map { if (it.kind == kind) it.copy(items = it.items + item) else it }) to item
+        val changed = group.copy(items = group.items + item)
+        snapshot.copy(checklists = snapshot.checklists.map { if (it.kind == kind) changed else it }) to item
     }
 
     fun updateChecklistItem(kind: SafetyChecklistKind, itemId: String, title: String, expected: SafetyChecklistItem? = null): Result<Unit> = mutate { snapshot ->

@@ -259,5 +259,17 @@ class SafetyRepositoryTest {
         }
     }
 
+    @Test
+    fun storageCancellationPropagatesAndReleasesWriterLease() {
+        repository.savePlan(SafetyPlanDraft(title = "Поход", type = SafetyTripType.HIKE)).getOrThrow()
+        val original = requireNotNull(preferences.getString("safety_v1", null))
+        val actual = SharedPreferencesSafetyStorage(context)
+        val cancelled = java.util.concurrent.CancellationException("test")
+        val failure = runCatching { actual.update { throw cancelled } }.exceptionOrNull()
+        assertTrue(failure === cancelled)
+        assertEquals(original, preferences.getString("safety_v1", null))
+        assertTrue(actual.update { it } is SafetyWriteResult.Success)
+    }
+
     private fun newRepository() = SafetyRepository(SharedPreferencesSafetyStorage(context))
 }
