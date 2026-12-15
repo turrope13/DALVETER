@@ -61,7 +61,8 @@ printf 'PASS: signed Android CLI version/help probe; no APK or device operation.
 # The documentation backend may download its own index, so bound time and file output.
 run_docs() {
   (
-    ulimit -f 2048
+    # Bash uses 1024-byte blocks here; allow a bounded 512 MiB index file.
+    ulimit -f 524288
     timeout 120s env -i HOME="$work/home" PATH=/usr/bin:/bin LANG=C.UTF-8 XDG_CONFIG_HOME="$work/home/config" XDG_CACHE_HOME="$work/home/cache" XDG_DATA_HOME="$work/home/data" "$exe" --no-metrics docs "$@"
   )
 }
@@ -71,7 +72,10 @@ python3 - "$work/docs-search.txt" "$work/kb-url.txt" <<'PY'
 import re
 import sys
 from pathlib import Path
-text = Path(sys.argv[1]).read_text(encoding="utf-8")
+p = Path(sys.argv[1])
+if p.stat().st_size > 2 * 1024 * 1024:
+    raise SystemExit("BLOCKED: search response exceeds 2 MiB")
+text = p.read_text(encoding="utf-8")
 urls = list(dict.fromkeys(re.findall(r"kb://android/[A-Za-z0-9_/-]+", text)))
 urls = [u for u in urls if "migration" in u.lower() or "room" in u.lower()]
 if not urls:
@@ -85,6 +89,8 @@ python3 - "$work/docs-article.txt" <<'PY'
 import sys
 from pathlib import Path
 p = Path(sys.argv[1])
+if p.stat().st_size > 2 * 1024 * 1024:
+    raise SystemExit("BLOCKED: article exceeds 2 MiB")
 body = p.read_text(encoding="utf-8")
 if len(body) < 300 or "migration" not in body.lower():
     raise SystemExit("BLOCKED: response lacks sufficient migration content")

@@ -7,3 +7,6 @@ New experiment: fixed public Room migration query via documented android docs se
 Official syntax: https://developer.android.com/tools/agents/android-cli/commands/docs_search and https://developer.android.com/tools/agents/android-cli/commands/docs_fetch.
 
 New run pending. Kotlin style debt remains unchanged. No main merge or DroidBridge.
+
+## Actual outcome
+Run 49621009716: CLI package/version/help PASS; docs FAIL because the 2 MiB process file-size limit blocked the Knowledge Base ZIP. See phase 5 for correction.
