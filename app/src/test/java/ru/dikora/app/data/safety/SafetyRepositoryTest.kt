@@ -222,5 +222,42 @@ class SafetyRepositoryTest {
         assertEquals(raw, preferences.getString("safety_v1", null))
     }
 
+    @Test
+    fun unknownFieldsRemainReadableButBlockAllRewrites() {
+        val plan = repository.savePlan(SafetyPlanDraft(title = "Поход", type = SafetyTripType.HIKE)).getOrThrow()
+        repository.saveContact(name = "Контакт", phone = "123").getOrThrow()
+        val original = requireNotNull(preferences.getString("safety_v1", null))
+        for (level in 0..4) {
+            val document = org.json.JSONObject(original)
+            val group = document.getJSONArray("checklists").getJSONObject(0)
+            val target = when (level) {
+                0 -> document
+                1 -> document.getJSONArray("plans").getJSONObject(0)
+                2 -> document.getJSONArray("contacts").getJSONObject(0)
+                3 -> group
+                else -> group.getJSONArray("items").getJSONObject(0)
+            }
+            target.put("futureField", org.json.JSONObject().put("value", 42))
+            val raw = document.toString()
+            preferences.edit().putString("safety_v1", raw).commit()
+            val loaded = (newRepository().load() as SafetyLoadResult.Success).snapshot
+            assertTrue(newRepository().addBackupRouteChecklistItems(loaded.checklists).isFailure)
+            assertTrue(newRepository().deletePlan(plan.id).isFailure)
+            assertEquals(raw, preferences.getString("safety_v1", null))
+        }
+    }
+
+    @Test
+    fun duplicateAndTrailingJsonNeverGetSilentlyRewritten() {
+        repository.savePlan(SafetyPlanDraft(title = "Поход", type = SafetyTripType.HIKE)).getOrThrow()
+        val original = requireNotNull(preferences.getString("safety_v1", null))
+        for (raw in listOf("{\"plans\":[]," + original.drop(1), original + " trailing")) {
+            preferences.edit().putString("safety_v1", raw).commit()
+            assertTrue(newRepository().load() is SafetyLoadResult.Failure)
+            assertTrue(newRepository().saveContact(name = "Новый", phone = "123").isFailure)
+            assertEquals(raw, preferences.getString("safety_v1", null))
+        }
+    }
+
     private fun newRepository() = SafetyRepository(SharedPreferencesSafetyStorage(context))
 }

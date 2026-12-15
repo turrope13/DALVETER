@@ -2,6 +2,7 @@ package ru.dikora.app.data.safety
 
 import android.content.Context
 import ru.dikora.app.data.backup.LocalRestoreWriteBarrier
+import ru.dikora.app.data.backup.guardBackupJson
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
@@ -17,7 +18,7 @@ class SharedPreferencesSafetyStorage(context: Context) : SafetyStorage {
             ?: return SafetyWriteResult.Failure("Запись временно заблокирована операцией восстановления.")
         return lease.use {
             synchronized(LOCK) {
-                val before = when (val loaded = readUnsafe()) {
+                val before = when (val loaded = readUnsafe(forMutation = true)) {
                     is SafetyLoadResult.Success -> loaded.snapshot
                     is SafetyLoadResult.Failure -> return@synchronized SafetyWriteResult.Failure(loaded.message)
                 }
@@ -28,8 +29,11 @@ class SharedPreferencesSafetyStorage(context: Context) : SafetyStorage {
                 }
                 try {
                     val encoded = changed.toJson().toString()
+                    require(decode(encoded, forMutation = true) == changed) {
+                        "Новые данные SAFETY не проходят проверку формата."
+                    }
                     val committed = preferences.edit().putString(SNAPSHOT_KEY, encoded).commit()
-                    val observed = readUnsafe()
+                    val observed = readUnsafe(forMutation = true)
                     if (committed && observed is SafetyLoadResult.Success && observed.snapshot == changed) {
                         return@synchronized SafetyWriteResult.Success(changed)
                     }
@@ -42,13 +46,42 @@ class SharedPreferencesSafetyStorage(context: Context) : SafetyStorage {
         }
     }
 
-    private fun readUnsafe(): SafetyLoadResult = try {
+    private fun readUnsafe(forMutation: Boolean = false): SafetyLoadResult = try {
         val raw = preferences.getString(SNAPSHOT_KEY, null)
-        val snapshot = if (raw == null) SafetySnapshot() else JSONObject(raw).toSnapshot()
+        val snapshot = if (raw == null) SafetySnapshot() else decode(raw, forMutation)
         validate(snapshot)
         SafetyLoadResult.Success(snapshot)
     } catch (error: Exception) {
         SafetyLoadResult.Failure("Не удалось прочитать локальные данные SAFETY. Исходные данные не изменены. ${error.message ?: "Хранилище повреждено."}")
+    }
+
+    private fun decode(raw: String, forMutation: Boolean): SafetySnapshot {
+        guardBackupJson(raw, '{')
+        val document = JSONObject(raw)
+        if (forMutation) document.requireKnownFieldsRecursively()
+        return document.toSnapshot().also(::validate)
+    }
+
+    /** Unknown schema is readable when possible, but must never be silently discarded by a rewrite. */
+    private fun JSONObject.requireKnownFieldsRecursively() {
+        requireKnownFields(SNAPSHOT_FIELDS)
+        requiredArray("plans").requireObjectFields(PLAN_FIELDS)
+        requiredArray("contacts").requireObjectFields(CONTACT_FIELDS)
+        val groups = requiredArray("checklists")
+        groups.requireObjectFields(GROUP_FIELDS)
+        for (index in 0 until groups.length()) {
+            groups.getJSONObject(index).requiredArray("items").requireObjectFields(ITEM_FIELDS)
+        }
+    }
+
+    private fun JSONArray.requireObjectFields(allowed: Set<String>) {
+        for (index in 0 until length()) getJSONObject(index).requireKnownFields(allowed)
+    }
+
+    private fun JSONObject.requireKnownFields(allowed: Set<String>) {
+        require(keys().asSequence().all { it in allowed }) {
+            "SAFETY содержит неизвестные поля. Изменение заблокировано для сохранности данных."
+        }
     }
 
     private fun JSONObject.toSnapshot(): SafetySnapshot {
@@ -140,6 +173,12 @@ class SharedPreferencesSafetyStorage(context: Context) : SafetyStorage {
     companion object {
         const val PREFERENCES_NAME = "dikora_safety"
         private const val SNAPSHOT_KEY = "safety_v1"
+        private val SNAPSHOT_FIELDS = setOf("plans", "contacts", "checklists")
+        private val PLAN_FIELDS = setOf("id", "title", "type", "place", "returnAt", "participants",
+            "trustedContact", "notes", "status", "createdAt", "updatedAt")
+        private val CONTACT_FIELDS = setOf("id", "name", "phone", "relationship")
+        private val GROUP_FIELDS = setOf("kind", "items")
+        private val ITEM_FIELDS = setOf("id", "title", "checked")
         private val LOCK = Any()
     }
 }
