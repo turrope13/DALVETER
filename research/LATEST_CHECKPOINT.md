@@ -8,7 +8,7 @@ SECURITY-MANIFEST-001 / BACKUP-EXPORT-001 / ANALYSIS-REVIEW-001 — 2026-12-15
 - Report: [SECURITY_BACKUP_001](reports/2026-12-15_SECURITY_BACKUP_001.md)
 - Previous: [CONNECT_SAFETY_001](reports/2026-12-15_CONNECT_SAFETY_001.md)
 - Draft PR: https://github.com/turrope13/DALVETER/pull/4 (not merged)
-- Host CI https://github.com/turrope13/DALVETER/actions/runs/49609689709 : in_progress/not yet concluded; 7/8 jobs, 29/38 named host groups PASS in available logs; verified-backup-export PASS.
+- Host CI https://github.com/turrope13/DALVETER/actions/runs/49609689709 : completed/success; 8/8 jobs, 38/38 named host groups PASS in all job logs; verified-backup-export PASS.
 - Preflight SUCCESS 81 tests, manifest findings 0.
 - Detekt FAIL 14050/14037; ThrowingExceptionFromFinally 0.
 - MobSFscan FAIL android_task_hijacking2; source SDK fallback and legacy OS residual risk documented.
