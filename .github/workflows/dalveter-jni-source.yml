@@ -1,0 +1,52 @@
+name: DALVETER JNI source compatibility
+on:
+  push:
+    branches: [development/github-super-lab-20261215]
+    paths:
+      - '.github/workflows/dalveter-jni-source.yml'
+      - 'app/src/main/cpp/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-jni-source-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  host-jni:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Checkout exact upstream source required by DALVETER CMake
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: ggml-org/llama.cpp
+          ref: c07d437bbd417f42b122e767ad42b3298767dca0
+          path: .lab-upstream-llama
+          persist-credentials: false
+      - name: Verify upstream revision and inspect host JNI syntax without linking
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C .lab-upstream-llama rev-parse HEAD)" = c07d437bbd417f42b122e767ad42b3298767dca0
+          test -f .lab-upstream-llama/LICENSE
+          test -f .lab-upstream-llama/include/llama.h
+          java_home="$(dirname "$(dirname "$(readlink -f "$(command -v javac)")")")"
+          clang++ --version
+          clang++ -std=c++17 -fsyntax-only -Wall -Wextra -I"$java_home/include" -I"$java_home/include/linux" -I.lab-upstream-llama/include -I.lab-upstream-llama/ggml/include app/src/main/cpp/llama_jni.cpp
+          echo "Host JNI syntax PASS; no linking, no Android binary."
+      - name: Android ARM64 syntax using exact NDK if present
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdk="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-}}"
+          ndk="$sdk/ndk/26.3.11579264"
+          compiler="$ndk/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android26-clang++"
+          if [[ ! -x "$compiler" ]]; then
+            echo "BLOCKED: pinned NDK 26.3.11579264 not installed on runner."
+            exit 2
+          fi
+          "$compiler" -std=c++17 -fsyntax-only -Wall -Wextra -I.lab-upstream-llama/include -I.lab-upstream-llama/ggml/include app/src/main/cpp/llama_jni.cpp
+          echo "Android ARM64 syntax PASS; no linking or packaging."
