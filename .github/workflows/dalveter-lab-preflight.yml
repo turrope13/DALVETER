@@ -8,6 +8,10 @@ on:
       - 'research/test_workflow_policy.py'
       - 'research/manifest_policy.py'
       - 'research/test_manifest_policy.py'
+      - 'research/release_inventory.py'
+      - 'research/test_release_inventory.py'
+      - 'research/RELEASE_MATRIX.json'
+      - 'FEATURE_MATRIX.json'
       - 'app/src/**/AndroidManifest.xml'
       - 'app/src/**/xml*/backup_rules.xml'
       - 'app/src/**/xml*/data_extraction_rules.xml'
@@ -37,6 +41,7 @@ jobs:
           python3 research/audit_source_registry.py
           python3 research/audit_upstream.py
           python3 research/manifest_policy.py
+          python3 research/release_inventory.py
   workflow-review:
     runs-on: ubuntu-24.04
     timeout-minutes: 8
