@@ -16,6 +16,7 @@
     </queries>
     <application
         android:allowBackup="false"
+        android:allowTaskReparenting="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@drawable/ic_dikora"

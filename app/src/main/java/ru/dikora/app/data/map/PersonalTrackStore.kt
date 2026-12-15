@@ -10,6 +10,7 @@ import java.nio.file.LinkOption.NOFOLLOW_LINKS
 import java.nio.file.StandardCopyOption.ATOMIC_MOVE
 import java.nio.file.StandardCopyOption.REPLACE_EXISTING
 import java.nio.file.StandardOpenOption.CREATE
+import java.nio.file.StandardOpenOption.READ
 import java.nio.file.StandardOpenOption.WRITE
 import java.security.MessageDigest
 import java.util.UUID
@@ -113,10 +114,19 @@ class PersonalTrackStore(directory: File) {
         val p = file.toPath()
         if (Files.notExists(p, NOFOLLOW_LINKS)) return null
         require(Files.isRegularFile(p, NOFOLLOW_LINKS)) { "Недопустимый файл трека" }
-        val size = Files.size(p); require(size in 46L..PersonalTrackCodec.MAX_BYTES.toLong())
-        val bytes = ByteArray(size.toInt())
-        DataInputStream(FileInputStream(file)).use { it.readFully(bytes); require(it.read() == -1) }
-        return PersonalTrackCodec.decode(bytes)
+        // The size and bytes must belong to the same opened file. Never follow a
+        // link that replaced the directory entry after the regular-file check.
+        return FileChannel.open(p, READ, NOFOLLOW_LINKS).use { channel ->
+            val size = channel.size()
+            require(size in 46L..PersonalTrackCodec.MAX_BYTES.toLong())
+            val bytes = ByteArray(size.toInt())
+            val buffer = ByteBuffer.wrap(bytes)
+            while (buffer.hasRemaining()) {
+                if (channel.read(buffer) <= 0) throw IOException("Не удалось полностью прочитать трек")
+            }
+            if (channel.read(ByteBuffer.allocate(1)) != -1) throw IOException("Размер трека изменился")
+            PersonalTrackCodec.decode(bytes)
+        }
     }
     fun load(id: String): StoredPersonalTrack? = locked { read(path(id)) }
 

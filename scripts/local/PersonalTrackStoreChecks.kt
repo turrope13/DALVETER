@@ -126,5 +126,32 @@ fun main() {
             bad { s.save(id,extended,newer.revision) }; check(f.readBytes().contentEquals(bytes))
         }
     }
+    test("dangling symbolic link is not an absent track") {
+        withStore { dir,s,id ->
+            val link=File(dir,"$id.dvt").toPath()
+            val missing=File(dir,"missing-target").toPath()
+            Files.createSymbolicLink(link,missing)
+            bad { s.load(id) }; bad { s.save(id,base,null) }
+            check(Files.isSymbolicLink(link) && Files.notExists(missing))
+        }
+    }
+    test("non-regular track entry is rejected without replacing it") {
+        withStore { dir,s,id ->
+            val path=File(dir,"$id.dvt").apply { mkdir() }
+            val sentinel=File(path,"keep").apply { writeText("keep") }
+            bad { s.load(id) }; bad { s.save(id,base,null) }
+            check(path.isDirectory && sentinel.readText()=="keep")
+        }
+    }
+    test("oversized and truncated track files remain unchanged") {
+        withStore { dir,s,id ->
+            val path=File(dir,"$id.dvt")
+            for (bytes in listOf(ByteArray(PersonalTrackCodec.MAX_BYTES+1), ByteArray(45))) {
+                path.writeBytes(bytes)
+                bad { s.load(id) }; bad { s.save(id,base,null) }
+                check(path.readBytes().contentEquals(bytes))
+            }
+        }
+    }
     println("Personal track store: $passed scenarios passed")
 }

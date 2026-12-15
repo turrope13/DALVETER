@@ -1,39 +1,91 @@
 #!/usr/bin/env python3
-"""Source-manifest regression audit (not a merged manifest or runtime audit)."""
+"""Source manifest and backup configuration checks, not a merged manifest or runtime audit."""
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-A="{http://schemas.android.com/apk/res/android}"
+A = "{http://schemas.android.com/apk/res/android}"
+DOMAINS = frozenset({"root", "file", "database", "sharedpref", "external",
+                     "device_root", "device_file", "device_database", "device_sharedpref"})
+
+
 def check(root):
-    errors=[]
-    app=root.find("application")
-    if app is None:
-        return ["Missing application"]
-    for name in ("allowBackup","usesCleartextTraffic"):
-        if app.get(A+name)!="false":
-            errors.append(name+" must explicitly remain false")
-    if app.get(A+"allowTaskReparenting")=="true":
-        errors.append("Unexpected application task reparenting")
-    for tag in ("activity","activity-alias","service","receiver","provider"):
+    errors = []
+    applications = root.findall("application")
+    if root.tag != "manifest" or len(applications) != 1:
+        return ["Expected one manifest application"]
+    app = applications[0]
+    for name in ("allowBackup", "usesCleartextTraffic", "allowTaskReparenting"):
+        if app.get(A + name) != "false":
+            errors.append(name + " must explicitly remain false")
+    for key, expected in (("fullBackupContent", "@xml/backup_rules"),
+                          ("dataExtractionRules", "@xml/data_extraction_rules")):
+        if app.get(A + key) != expected:
+            errors.append(key + " must reference the audited resource")
+    launchers = 0
+    for tag in ("activity", "activity-alias", "service", "receiver", "provider"):
         for node in app.findall(tag):
-            name=node.get(A+"name","?")
-            is_launcher=(tag=="activity" and name==".MainActivity" and
-                         any(x.get(A+"name")=="android.intent.action.MAIN" for x in node.findall("intent-filter/action")) and
-                         any(x.get(A+"name")=="android.intent.category.LAUNCHER" for x in node.findall("intent-filter/category")))
-            expected="true" if is_launcher else "false"
-            if node.get(A+"exported")!=expected:
+            name = node.get(A + "name", "?")
+            is_launcher = tag == "activity" and name == ".MainActivity" and any(
+                any(x.get(A + "name") == "android.intent.action.MAIN" for x in f.findall("action"))
+                and any(x.get(A + "name") == "android.intent.category.LAUNCHER" for x in f.findall("category"))
+                for f in node.findall("intent-filter"))
+            launchers += int(is_launcher)
+            if node.get(A + "exported") != ("true" if is_launcher else "false"):
                 errors.append(f"Unexpected exported policy: {tag} {name}")
-            if node.get(A+"allowTaskReparenting")=="true":
-                errors.append("Unexpected activity task reparenting: "+name)
+            if node.get(A + "allowTaskReparenting") not in (None, "false"):
+                errors.append("Unexpected activity task reparenting: " + name)
+    if launchers != 1:
+        errors.append("Expected exactly one exported MainActivity launcher")
     return errors
 
+
+def check_exclusions(node, label):
+    # The explicit deny-all policy is deliberately stricter than the XML schema.
+    if node is None:
+        return [label + ": missing section"]
+    seen = []
+    errors = []
+    for child in node:
+        if (child.tag != "exclude" or set(child.attrib) != {"domain", "path"}
+                or child.get("path") != "." or len(child)):
+            errors.append(label + ": expected whole-domain exclusion only")
+        else:
+            seen.append(child.get("domain"))
+    if set(seen) != DOMAINS or len(seen) != len(DOMAINS):
+        errors.append(label + ": expected all nine distinct excluded domains")
+    return errors
+
+
+def check_backup(legacy, modern):
+    errors = []
+    if legacy.tag != "full-backup-content":
+        errors.append("Unexpected legacy backup root")
+    else:
+        errors.extend(check_exclusions(legacy, "legacy"))
+    if modern.tag != "data-extraction-rules":
+        return errors + ["Unexpected modern backup root"]
+    if sorted(child.tag for child in modern) != ["cloud-backup", "device-transfer"]:
+        errors.append("Expected exactly cloud-backup and device-transfer sections")
+    for label in ("cloud-backup", "device-transfer"):
+        errors.extend(check_exclusions(modern.find(label), label))
+    return errors
+
+
 def main():
-    root=ET.parse(Path("app/src/main/AndroidManifest.xml")).getroot()
-    errors=check(root)
-    print("Source manifest policy findings:",len(errors))
+    source = Path("app/src/main")
+    try:
+        errors = check(ET.parse(source / "AndroidManifest.xml").getroot())
+        errors.extend(check_backup(
+            ET.parse(source / "res/xml/backup_rules.xml").getroot(),
+            ET.parse(source / "res/xml/data_extraction_rules.xml").getroot()))
+    except (OSError, ET.ParseError) as error:
+        errors = ["Cannot read required security XML: " + str(error)]
+    print("Source security policy findings:", len(errors))
     for error in errors:
         print(error)
-    print("Scope: source XML only; merged manifests and legacy OS task-affinity risk require separate review.")
+    print("Scope: source XML only; merged manifests, device behavior and legacy OS task-affinity risk require separate review.")
     return int(bool(errors))
-if __name__=="__main__":
+
+
+if __name__ == "__main__":
     raise SystemExit(main())

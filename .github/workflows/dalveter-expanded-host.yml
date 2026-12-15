@@ -1,10 +1,12 @@
 name: DALVETER expanded host regression
 on:
   push:
-    branches: [development/github-super-lab-20261215]
+    branches: [development/github-super-lab-20261215, development/data-safety-20261215]
     paths:
       - '.github/workflows/dalveter-expanded-host.yml'
       - 'research/run_expanded_host.py'
+      - 'app/src/main/java/ru/dikora/app/data/map/PersonalTrackStore.kt'
+      - 'scripts/local/PersonalTrackStoreChecks.kt'
   workflow_dispatch:
 permissions:
   contents: read

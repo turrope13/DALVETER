@@ -1,13 +1,16 @@
 name: DALVETER Super Lab integration preflight
 on:
   push:
-    branches: [development/github-super-lab-20261215]
+    branches: [development/github-super-lab-20261215, development/data-safety-20261215]
     paths:
       - '.github/workflows/dalveter-lab-preflight.yml'
       - 'research/workflow_policy.py'
       - 'research/test_workflow_policy.py'
       - 'research/manifest_policy.py'
       - 'research/test_manifest_policy.py'
+      - 'app/src/**/AndroidManifest.xml'
+      - 'app/src/**/xml*/backup_rules.xml'
+      - 'app/src/**/xml*/data_extraction_rules.xml'
   pull_request:
     branches: [main]
     paths:
