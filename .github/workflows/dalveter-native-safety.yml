@@ -1,0 +1,54 @@
+name: DALVETER native host safety
+on:
+  push:
+    branches: [development/github-super-lab-20261215]
+    paths:
+      - '.github/workflows/dalveter-native-safety.yml'
+      - 'research/tests/native_policy_probe.cpp'
+      - 'app/src/main/cpp/**'
+      - 'app/src/test/cpp/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-native-safety-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  sanitizers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Compile and run host policy with ASan and UBSan
+        shell: bash
+        env:
+          ASAN_OPTIONS: detect_leaks=1:halt_on_error=1
+          UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
+        run: |
+          set -euo pipefail
+          clang++ --version
+          for source in app/src/test/cpp/inference_policy_test.cpp research/tests/native_policy_probe.cpp; do
+            clang++ -std=c++17 -O1 -g -UNDEBUG -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer -Iapp/src/main/cpp "$source" -o "$RUNNER_TEMP/policy-test"
+            "$RUNNER_TEMP/policy-test"
+          done
+  cppcheck:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install Cppcheck from signed Ubuntu repositories
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends cppcheck
+          cppcheck --version
+      - name: Analyze host policy and tests
+        run: |
+          cppcheck --std=c++17 --enable=warning,performance,portability --error-exitcode=2 -Iapp/src/main/cpp app/src/test/cpp/inference_policy_test.cpp research/tests/native_policy_probe.cpp
+      - name: Inspect JNI source without claiming full Android headers
+        if: always()
+        run: |
+          cppcheck --std=c++17 --enable=warning,performance,portability,missingInclude --error-exitcode=2 -Iapp/src/main/cpp app/src/main/cpp/llama_jni.cpp

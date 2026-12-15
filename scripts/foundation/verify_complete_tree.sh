@@ -6,7 +6,7 @@ set -eu
 [ -d "$1" ] && [ ! -L "$1" ] && [ -f "$2" ] || exit 2
 root=$(realpath "$1")
 manifest=$(realpath "$2")
-HERE=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+HERE=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
 export LC_ALL=C
 TMP=$(mktemp -d "${TMPDIR:-$HERE}/dv-tree.XXXXXX")
 trap 'rm -rf -- "$TMP"' EXIT

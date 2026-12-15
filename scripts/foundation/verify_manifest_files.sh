@@ -6,7 +6,7 @@ set -eu
 root=$1
 m=$2
 [ -d "$root" ] && [ ! -L "$root" ] && [ -f "$m" ] && [ -s "$m" ] || exit 2
-HERE=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+HERE=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
 sh "$HERE/manifest_merge_plan.sh" "$m" "$m" "$m" >/dev/null || exit 2
 while IFS= read -r line || [ -n "${line:-}" ]; do
  expected=${line%% *}

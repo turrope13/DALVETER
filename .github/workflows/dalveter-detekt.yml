@@ -1,0 +1,53 @@
+name: DALVETER Kotlin static analysis
+on:
+  push:
+    branches: [development/github-super-lab-20261215]
+    paths:
+      - '.github/workflows/dalveter-detekt.yml'
+      - 'app/src/main/java/**/*.kt'
+      - 'app/src/test/java/**/*.kt'
+      - 'research/detekt_triage.py'
+      - 'research/test_detekt_triage.py'
+      - 'research/detekt_budget.py'
+      - 'research/test_detekt_budget.py'
+      - 'research/detekt-budget.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-detekt-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  detekt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install Detekt 1.23.8 using independently published SHA-256
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 120 --output "$RUNNER_TEMP/detekt.jar" https://github.com/detekt/detekt/releases/download/v1.23.8/detekt-cli-1.23.8-all.jar
+          printf '%s  %s\n' 2ce2ff952e150baf28a29cda70a363b0340b3e81a55f43e51ec5edffc3d066c1 "$RUNNER_TEMP/detekt.jar" | sha256sum -c -
+          java -jar "$RUNNER_TEMP/detekt.jar" --version
+      - name: Test report summarizer
+        run: |
+          python3 -m unittest discover -s research -p 'test_detekt*.py' -v
+      - name: Analyze Kotlin and summarize rule counts without Gradle
+        shell: bash
+        run: |
+          set -euo pipefail
+          rc=0
+          java -jar "$RUNNER_TEMP/detekt.jar" --input app/src/main/java,app/src/test/java --base-path "$GITHUB_WORKSPACE" --report "xml:$RUNNER_TEMP/detekt.xml" > "$RUNNER_TEMP/detekt.log" 2>&1 || rc=$?
+          if [[ -s "$RUNNER_TEMP/detekt.xml" ]]; then
+            python3 research/detekt_triage.py "$RUNNER_TEMP/detekt.xml"
+          else
+            tail -n 30 "$RUNNER_TEMP/detekt.log"
+          fi
+          echo "Detekt raw exit code: $rc"
+          # Exit 2 denotes findings. Never reinterpret a tool or configuration failure as a pass.
+          if [[ "$rc" != 0 && "$rc" != 2 ]]; then exit "$rc"; fi
+          test -s "$RUNNER_TEMP/detekt.xml"
+          python3 research/detekt_budget.py "$RUNNER_TEMP/detekt.xml" research/detekt-budget.json
