@@ -173,6 +173,14 @@ class PersonalTrackStore(directory: File) {
                 require(new.size >= old.size && old.indices.all { i ->
                     if (i < old.lastIndex) old[i] == new[i] else new[i].size >= old[i].size && new[i].subList(0, old[i].size) == old[i]
                 }) { "Контрольный снимок теряет записанные точки" }
+                if (current.snapshot.paused && old.isNotEmpty()) {
+                    require(new[old.lastIndex].size == old.last().size) {
+                        "После паузы необходим новый сегмент трека"
+                    }
+                    require(next.snapshot.paused || next.snapshot.pointCount > current.snapshot.pointCount) {
+                        "До первой новой точки контрольный снимок должен сохранять паузу"
+                    }
+                }
                 require(!current.snapshot.full || next.snapshot.full && next.snapshot.pointCount == current.snapshot.pointCount)
             }
             val temp = Files.createTempFile(root.toPath(), ".track-", ".tmp")

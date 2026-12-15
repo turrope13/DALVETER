@@ -170,5 +170,34 @@ fun main() {
             check(store.load(id)!!.snapshot.paused)
         }
     }
+    test("resume checkpoint before GPS fix preserves durable pause across reopen") {
+        withStore { dir, store, id ->
+            val session = PersonalTrackSession.start(store, id)
+            session.add(0); session.add(1); session.pause()
+            val saved = store.load(id)!!
+            session.resume()
+            check(session.status().state == PersonalTrackSessionState.ACTIVE && !session.status().snapshot.paused)
+            repeat(3) { session.checkpoint() }
+            val reopened = PersonalTrackStore(dir)
+            check(reopened.load(id) == saved && saved.snapshot.paused)
+            session.add(40)
+            val resumed = reopened.load(id)!!.snapshot
+            check(!resumed.paused && resumed.segments.map { it.size } == listOf(2, 1))
+            check(resumed.estimatedMeters == saved.snapshot.estimatedMeters)
+            session.add(41); session.finish()
+            check(reopened.load(id)!!.snapshot.segments.map { it.size } == listOf(2, 2))
+        }
+    }
+    test("resume before fix detects stale disk and halts recording") {
+        withStore { _, store, id ->
+            val session = PersonalTrackSession.start(store, id)
+            session.add(0); session.pause()
+            val saved = store.load(id)!!
+            val external = saved.snapshot.copy(full = true)
+            val newer = store.save(id, external, saved.revision)
+            check(runCatching { session.resume() }.isFailure)
+            check(session.status().state == PersonalTrackSessionState.STORAGE_FAILED && store.load(id) == newer)
+        }
+    }
     println("Personal track session: $passed scenarios passed")
 }

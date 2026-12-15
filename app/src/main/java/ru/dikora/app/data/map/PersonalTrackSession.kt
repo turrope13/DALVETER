@@ -75,7 +75,11 @@ class PersonalTrackSession private constructor(private val store: PersonalTrackS
 
     private fun persist(snapshot: PersonalTrackSnapshot) {
         try {
-            persisted = store.save(id, snapshot, persisted.revision)
+            // The on-disk pause is also a pending segment boundary. Resume is
+            // active in memory, but do not clear that boundary before a new fix.
+            val durable = if (persisted.snapshot.paused && persisted.snapshot.pointCount > 0 &&
+                snapshot.pointCount == persisted.snapshot.pointCount) snapshot.copy(paused = true) else snapshot
+            persisted = store.save(id, durable, persisted.revision)
         } catch (e: Exception) {
             recorder.pause()
             state = PersonalTrackSessionState.STORAGE_FAILED

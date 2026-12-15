@@ -203,5 +203,45 @@ fun main() {
             requireNotNull(barrier.tryExclusive()).close()
         }
     }
+    test("paused boundary cannot be cleared without a new segment") {
+        withStore { dir, store, id ->
+            val saved = store.save(id, base.copy(paused = true), null)
+            val file = File(dir, "$id.dvt")
+            val bytes = file.readBytes()
+            val reopened = PersonalTrackStore(dir)
+            bad { reopened.save(id, base, saved.revision) }
+            bad { reopened.save(id, extended, saved.revision) }
+            bad { reopened.save(id, extended.copy(paused = true), saved.revision) }
+            check(reopened.load(id) == saved && file.readBytes().contentEquals(bytes))
+        }
+    }
+    test("resume accepts separate segment and excludes paused travel") {
+        withStore { dir, store, id ->
+            val saved = store.save(id, base.copy(paused = true), null)
+            val next = snap(*base.segments.toTypedArray(), listOf(p(20, 40.0), p(30, 40.01)))
+            val resumed = PersonalTrackStore(dir).save(id, next, saved.revision)
+            val expected = saved.snapshot.estimatedMeters + OfflineGeodesy.leg(p(20, 40.0).coordinates, p(30, 40.01).coordinates)!!.meters
+            check(resumed.snapshot.segments == next.segments && !resumed.snapshot.paused)
+            check(kotlin.math.abs(resumed.snapshot.estimatedMeters - expected) < 1e-8)
+            val follow = snap(*base.segments.toTypedArray(), next.segments.last() + p(40, 40.02))
+            check(store.save(id, follow, resumed.revision).snapshot.pointCount == 6)
+        }
+    }
+    test("empty pause can resume and accept first segment") {
+        withStore { _, store, id ->
+            val saved = store.save(id, snap().copy(paused = true), null)
+            val resumed = store.save(id, snap(), saved.revision)
+            check(store.save(id, snap(listOf(p(1))), resumed.revision).snapshot.pointCount == 1)
+        }
+    }
+    test("paused checkpoint is idempotent and preserves previous segments") {
+        withStore { _, store, id ->
+            val saved = store.save(id, base.copy(paused = true), null)
+            check(store.save(id, saved.snapshot, saved.revision) == saved)
+            val invalid = snap(base.segments[0] + p(7, 37.02), base.segments[1], listOf(p(20)))
+            bad { store.save(id, invalid, saved.revision) }
+            check(store.load(id) == saved)
+        }
+    }
     println("Personal track store: $passed scenarios passed")
 }
