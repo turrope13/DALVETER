@@ -1,11 +1,12 @@
 name: DALVETER Kotlin static analysis
 on:
+  push:
+    branches: [development/github-super-lab-20261215]
+    paths:
+      - '.github/workflows/dalveter-detekt.yml'
+      - 'app/src/main/java/**/*.kt'
+      - 'app/src/test/java/**/*.kt'
   workflow_dispatch:
-    inputs:
-      detekt_sha256:
-        description: Independently verified SHA-256 of detekt-cli-1.23.8-all.jar
-        required: true
-        type: string
 permissions:
   contents: read
 concurrency:
@@ -16,18 +17,33 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - name: Download and verify fixed CLI release
-        env:
-          EXPECTED_SHA: ${{ inputs.detekt_sha256 }}
+      - name: Install Detekt 1.23.8 using independently published SHA-256
         shell: bash
         run: |
           set -euo pipefail
-          [[ "$EXPECTED_SHA" =~ ^[0-9a-fA-F]{64}$ ]]
           curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 120 --output "$RUNNER_TEMP/detekt.jar" https://github.com/detekt/detekt/releases/download/v1.23.8/detekt-cli-1.23.8-all.jar
-          printf '%s  %s\n' "$EXPECTED_SHA" "$RUNNER_TEMP/detekt.jar" | sha256sum -c -
-      - name: Analyze Kotlin without Gradle or APK
+          printf '%s  %s\n' 2ce2ff952e150baf28a29cda70a363b0340b3e81a55f43e51ec5edffc3d066c1 "$RUNNER_TEMP/detekt.jar" | sha256sum -c -
+          java -jar "$RUNNER_TEMP/detekt.jar" --version
+      - name: Analyze Kotlin and summarize rule counts without Gradle
+        shell: bash
         run: |
-          java -jar "$RUNNER_TEMP/detekt.jar" --input app/src/main/java,app/src/test/java --report "xml:$RUNNER_TEMP/detekt.xml"
+          set -euo pipefail
+          rc=0
+          java -jar "$RUNNER_TEMP/detekt.jar" --input app/src/main/java,app/src/test/java --report "xml:$RUNNER_TEMP/detekt.xml" > "$RUNNER_TEMP/detekt.log" 2>&1 || rc=$?
+          if [[ -s "$RUNNER_TEMP/detekt.xml" ]]; then
+            python3 - "$RUNNER_TEMP/detekt.xml" <<'PY'
+          import sys, xml.etree.ElementTree as ET
+          from collections import Counter
+          errors = ET.parse(sys.argv[1]).findall(".//error")
+          print("Findings:", len(errors))
+          for rule, count in Counter(e.get("source", "unknown") for e in errors).most_common():
+              print(rule, count)
+          PY
+          else
+            tail -n 30 "$RUNNER_TEMP/detekt.log"
+          fi
+          echo "Detekt exit code: $rc"
+          exit "$rc"
