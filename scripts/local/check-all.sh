@@ -19,6 +19,7 @@ bash scripts/local/check-gear-care.sh
 bash scripts/local/check-planner-resources.sh
 bash scripts/local/check-trip-history.sh
 bash scripts/local/check-journal-calendar.sh
+bash scripts/local/check-journal-activity-comparison.sh
 bash scripts/local/check-knowledge-typo-distance.sh
 bash scripts/local/check-knowledge-discovery.sh
 bash scripts/local/check-knowledge-overview.sh

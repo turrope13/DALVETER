@@ -35,6 +35,7 @@ GROUPS = {
     "gear-group",
     "gear-packing-progress",
     "journal-calendar",
+    "journal-activity-comparison",
     "home-journal",
     "cycle-093",
     "performance-report",

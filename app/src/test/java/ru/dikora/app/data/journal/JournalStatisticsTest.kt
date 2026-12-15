@@ -54,6 +54,25 @@ class JournalStatisticsTest {
     }
 
     @Test
+    fun comparisonUsesRealStatisticsWithDeduplicationAndLocalYearBoundary() {
+        val zone = ZoneId.of("Europe/Moscow")
+        fun row(id: String, utc: String) = outing.copy(id = id, startedAt = java.time.Instant.parse(utc).toEpochMilli())
+        val first = row("first", "2024-12-01T00:00:00Z")
+        val previous = row("previous", "2024-12-31T22:30:00Z")
+        val current = row("current", "2025-12-31T22:30:00Z")
+        val conflict = row("conflict", "2026-01-03T00:00:00Z")
+        val rows = listOf(first, previous, current, current, conflict, conflict.copy(title = "Conflict"))
+        val stats = calculateJournalStatistics(rows, emptyList(), zone)
+        val result = compareJournalActivity(stats.outingsByMonth, java.time.YearMonth.of(2024, 12), 2026,
+            JournalActivityPeriod.WINTER, java.time.LocalDate.of(2026, 3, 1))
+        assertEquals(1L, result.recordedOutings)
+        assertEquals(2L, result.previousRecordedOutings)
+        assertEquals(-1L, result.difference)
+        assertEquals(java.time.YearMonth.of(2026, 1), result.months[1].month)
+        assertEquals(1, result.months[1].recorded)
+    }
+
+    @Test
     fun searchNormalizesYoAndRepeatedSpaces() {
         assertTrue(matchesJournalOutingSearch(outing, "  ОЗЕРА севера "))
         assertFalse(matchesJournalOutingSearch(outing, "море"))
