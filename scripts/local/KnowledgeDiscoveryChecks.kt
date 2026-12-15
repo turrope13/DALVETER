@@ -47,5 +47,23 @@ fun main() {
     test("related normalized ties and cap", relatedKnowledgeEntries(perch, tied.reversed(), emptySet(), 100) == expected)
     test("related stable large permutation", relatedKnowledgeEntries(perch, tied.shuffled(kotlin.random.Random(42)), emptySet(), 50) == expected)
     test("related zero limit", relatedKnowledgeEntries(perch, tied, emptySet(), 0).isEmpty())
+    fun seasonal(id: String, notes: String) = entry(id, id).let { it.copy(article = it.article.copy(seasonalNotes = notes)) }
+    val months = listOf("январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь")
+    test("all twelve month names match independent of case", months.withIndex().all { (i, month) ->
+        val rows = months.mapIndexed { n, name -> seasonal("$n", name.uppercase(java.util.Locale.ROOT)) }
+        searchKnowledge(rows, seasonQuery = month).single().article.id == "$i"
+    })
+    val notes = listOf(seasonal("false", "занимает и понимаем"), seasonal("may", "в мае"), seasonal("wrap", "с ноября по февраль"), seasonal("dash", "апрель\u202F—\u00A0июнь"), seasonal("notRange", "апрель, июнь"))
+    test("month forms never match embedded unrelated words", searchKnowledge(notes, seasonQuery="мае").map { it.article.id }.toSet() == setOf("may","dash"))
+    test("year wrap and inclusive endpoints", listOf("ноябрь","декабре","январём","февраль").all { searchKnowledge(notes, seasonQuery=it).map { e -> e.article.id } == listOf("wrap") })
+    test("arbitrary seasonal text retains substring search", searchKnowledge(notes, seasonQuery="нима").single().article.id == "false")
+    test("commas do not create a range", !knowledgeSeasonMentionsMonth("апрель, июнь", 5))
+    test("malformed through separator does not create a range", !knowledgeSeasonMentionsMonth("апрель по, июнь", 5))
+    test("cancellation during multiple range scan", runCatching {
+        var polls = 0
+        knowledgeSeasonMentionsMonth("апрель — июнь ".repeat(1000), 1) {
+            if (++polls == 30) throw java.util.concurrent.CancellationException()
+        }
+    }.exceptionOrNull() is java.util.concurrent.CancellationException)
     println("$count knowledge discovery scenarios passed")
 }
