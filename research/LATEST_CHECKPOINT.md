@@ -1,15 +1,16 @@
 # DALVETER — branch checkpoint
 
-CONNECT-ADMISSION-001 / CONNECT-LIFECYCLE-002 / SAFETY-REMINDERS-001 — 2026-12-15
+SECURITY-MANIFEST-001 / BACKUP-EXPORT-001 / ANALYSIS-REVIEW-001 — 2026-12-15
 
 - Branch: development/place-integrity-20261215
-- Starting checkpoint: ace8487e4e5db30a91d8810aa485ff406c482919
-- Source candidate: 9f2ac9d55681e0941c487f29721b6a4ea9df61c4
-- Report: [CONNECT_SAFETY_001](reports/2026-12-15_CONNECT_SAFETY_001.md)
-- Previous: [MAP_VIEWPORT_GPS_001](reports/2026-12-15_MAP_VIEWPORT_GPS_001.md)
+- Starting checkpoint: 71f0f4bb086230a96ddc6534d3d1a6796e27cfd8
+- Source candidate: 66adc18d7842f22d4098b842b9a4c67c5b8135aa
+- Report: [SECURITY_BACKUP_001](reports/2026-12-15_SECURITY_BACKUP_001.md)
+- Previous: [CONNECT_SAFETY_001](reports/2026-12-15_CONNECT_SAFETY_001.md)
 - Draft PR: https://github.com/turrope13/DALVETER/pull/4 (not merged)
-- CONNECT CI https://github.com/turrope13/DALVETER/actions/runs/49608368551 SUCCESS 8/8 jobs.
-- Final CI https://github.com/turrope13/DALVETER/actions/runs/49608786408: completed / success; 8/8 successful jobs, 37 named host groups PASS in available logs. CONNECT and SAFETY new host groups PASS.
-- Android/Compose and device tests NOT_RUN; prior security/lint failures open.
-- Next: remaining preference/DAO and background writer audit, alarm reconciliation/recovery, security and integration. No production restore or APK/AAB.
+- Host CI https://github.com/turrope13/DALVETER/actions/runs/49609689709 : in_progress/not yet concluded; 7/8 jobs, 29/38 named host groups PASS in available logs; verified-backup-export PASS.
+- Preflight SUCCESS 81 tests, manifest findings 0.
+- Detekt FAIL 14050/14037; ThrowingExceptionFromFinally 0.
+- MobSFscan FAIL android_task_hijacking2; source SDK fallback and legacy OS residual risk documented.
+- Android/device NOT_RUN. No APK/AAB, no production restore. Next: remaining lint/security, recovery and integration.
 - Read branch head for final documentation commit SHA.
