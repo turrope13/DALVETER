@@ -14,6 +14,7 @@ bash scripts/local/check-navigation.sh
 bash scripts/local/check-trip-map.sh
 bash scripts/local/check-gear-review.sh
 bash scripts/local/check-gear-group.sh
+bash scripts/local/check-gear-packing-progress.sh
 bash scripts/local/check-gear-care.sh
 bash scripts/local/check-planner-resources.sh
 bash scripts/local/check-trip-history.sh

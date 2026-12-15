@@ -32,6 +32,7 @@ GROUPS = {
   "data": [
     "safety-reminder-reconciler",
     "gear-group",
+    "gear-packing-progress",
     "journal-calendar",
     "home-journal",
     "cycle-093",
