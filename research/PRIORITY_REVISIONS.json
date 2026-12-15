@@ -119,5 +119,27 @@
     "license_evidence": "research/license-evidence/android__architecture-samples.txt",
     "integration": "component_audit_required",
     "note": "Reference for repository abstraction, local-first writes and model mapping; review notices and exact component dependencies."
+  },
+  {
+    "repository": "google/open-location-code",
+    "revision": "448c1cb287d259c30c453474383a31467b632ac6",
+    "commit_url": "https://github.com/google/open-location-code/commit/448c1cb287d259c30c453474383a31467b632ac6",
+    "status": "revision_and_root_license_verified",
+    "license": "Apache-2.0",
+    "upstream_license_path": "LICENSE",
+    "license_evidence": "research/license-evidence/google__open-location-code.txt",
+    "integration": "component_audit_required",
+    "note": "Reference for offline coordinate codes; DALVETER already includes an adapter and upstream tests. Do not duplicate production implementation."
+  },
+  {
+    "repository": "android/compose-samples",
+    "revision": "924e1b5587f54f1a8b48c39aee0f30c2f503f97d",
+    "commit_url": "https://github.com/android/compose-samples/commit/924e1b5587f54f1a8b48c39aee0f30c2f503f97d",
+    "status": "revision_and_root_license_verified",
+    "license": "Apache-2.0",
+    "upstream_license_path": "LICENSE",
+    "license_evidence": "research/license-evidence/android__compose-samples.txt",
+    "integration": "component_audit_required",
+    "note": "Review Compose layouts and state handling; no UI replacement without visual verification."
   }
 ]
