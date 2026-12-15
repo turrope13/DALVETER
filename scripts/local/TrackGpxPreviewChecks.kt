@@ -28,6 +28,18 @@ fun main(args: Array<String>) {
     test("mixed routes and waypoints explicitly counted") { val d=read("<wpt lat=\"55\" lon=\"37\"/><rte><rtept lat=\"55\" lon=\"37\"/></rte>"+track(seg(pt())));check(d.ignoredRoutes==1 && d.ignoredWaypoints==1 && d.pointCount==1) }
     test("metadata and foreign extensions ignored") { val d=read(track("<name>Тест &amp; лес</name>",seg("<trkpt lat=\"55\" lon=\"37\"><time>2026-01-01T12:00:00Z</time><ele>100</ele><extensions><x:trkpt xmlns:x=\"urn:foreign\" lat=\"0\" lon=\"0\"/></extensions></trkpt>")));check(d.pointCount==1 && d.tracks.single().name=="Тест & лес") }
     test("bad coordinates and precision boundaries") { for(p in listOf(pt("90.00000000000000001"),pt("55","180.00000000000000001"),pt("NaN"),pt("5e1"),pt("55,0"),pt("0".repeat(351)),"<trkpt lat=\"55\"/>"))bad(track(seg(p)));check(read(track(seg(pt("90","180")))).pointCount==1) }
+    test("coordinate errors identify track segment and point without raw coordinate") {
+        val invalid = track(seg(pt())) + track(seg(), seg(pt(), "<trkpt lat=\"55\"/>"))
+        val error = runCatching { read(invalid) }.exceptionOrNull()
+        check(error is IllegalArgumentException)
+        check(error.message?.contains("трек 2, сегмент 2, точка 2") == true)
+        check(error.message?.contains("долгота (lon)") == true)
+        val secret = "987654321"
+        val invalidLatitude = runCatching { read(track(seg(pt(secret)))) }.exceptionOrNull()
+        check(invalidLatitude is IllegalArgumentException)
+        check(invalidLatitude.message?.contains("широта (lat)") == true)
+        check(invalidLatitude.message?.contains(secret) == false)
+    }
     test("invalid structures and empty documents") { bad("");bad(track(seg()));bad(track(pt()));bad(track(seg("<trkseg/>")));bad(track(seg(pt()),"<name>A</name><name>B</name>"));bad(track("<name><x/></name>",seg(pt()))) }
     test("DTD entity and malformed UTF8 denied") { for(s in listOf("<!DOCTYPE gpx [<!ENTITY x SYSTEM 'file:///etc/passwd'>]>"+xml(track(seg(pt()))),"<!DOCTYPE gpx SYSTEM 'https://example.invalid/x'>"+xml(track(seg(pt()))),xml(track(seg(pt()))).replace("1.1","1.0")))check(runCatching{previewTrackGpx(s.toByteArray())}.isFailure);check(runCatching{previewTrackGpx(byteArrayOf(0xc3.toByte(),0x28))}.isFailure) }
     test("bounded data and cancellation") { check(runCatching{previewTrackGpx(ByteArray(MAX_ROUTE_DOCUMENT_BYTES+1))}.isFailure);check(runCatching{previewTrackGpx(xml(track(seg(pt()))).toByteArray()){error("cancel")}}.exceptionOrNull()?.message=="cancel");bad(track(seg(*Array(10001){pt()})));bad(List(101){track(seg(pt()))}.joinToString(""));bad(track(*Array(10001){seg()}));bad(track("<name>${"a".repeat(4097)}</name>",seg(pt()))) }

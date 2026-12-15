@@ -79,5 +79,22 @@ fun main() {
         parseFieldMoneyKopecks("1000000000,00") == 100000000000L &&
             parseFieldMoneyKopecks("1000000000,01") == null
     }
+    test("expedition rates accept consistent Russian grouping") {
+        listOf("12 500,50", "12\u00A0500,50", "12\u202F500.50").all {
+            ru.dikora.app.data.planner.parseExpeditionRate(it)?.compareTo("12500.50".toBigDecimal()) == 0
+        } && ru.dikora.app.data.planner.parseExpeditionRate("1 000 000") == "1000000".toBigDecimal()
+    }
+    test("expedition rates reject invalid grouping precision and range") {
+        listOf("12 50,50", "1 000\u00A0000", "0 123", "1 000 001", "12 000,12345", "1\t000", "1e3").all {
+            ru.dikora.app.data.planner.parseExpeditionRate(it) == null
+        }
+    }
+    test("grouped expedition rates integrate with resource totals and stock") {
+        val rate = ru.dikora.app.data.planner.parseExpeditionRate("12 500,50")
+        val estimate = ru.dikora.app.data.planner.estimateExpeditionResources(1440, 2, null, null, rate, 10)
+        val stock = ru.dikora.app.data.planner.compareExpeditionStock(estimate?.budget, "30000".toBigDecimal())
+        estimate?.budget?.compareTo("27501.10".toBigDecimal()) == 0 &&
+            stock?.surplus?.compareTo("2498.90".toBigDecimal()) == 0
+    }
     println("TOTAL $count passed")
 }

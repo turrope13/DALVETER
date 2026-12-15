@@ -42,11 +42,16 @@ fun estimateExpeditionResources(
 /** Accept ordinary nonnegative decimal input in Russian or international notation. */
 internal const val MAX_RESOURCE_INPUT_LENGTH = 64
 
+private val expeditionRatePattern = Regex(
+    "(?:[0-9]{1,7}|[1-9][0-9]{0,2}([ \u00A0\u202F])[0-9]{3}(?:\\1[0-9]{3})?)(?:[.,][0-9]{1,4})?"
+)
+
 fun parseExpeditionRate(raw: String): BigDecimal? {
     if (raw.length > MAX_RESOURCE_INPUT_LENGTH) return null
-    val value = raw.trim().replace(',', '.')
-    if (!value.matches(Regex("[0-9]{1,7}(?:\\.[0-9]{1,4})?"))) return null
-    return value.toBigDecimalOrNull()?.takeIf { it <= BigDecimal("1000000") }
+    val value = raw.trim()
+    if (!expeditionRatePattern.matches(value)) return null
+    val normalized = value.filterNot { it == ' ' || it == '\u00A0' || it == '\u202F' }.replace(',', '.')
+    return normalized.toBigDecimalOrNull()?.takeIf { it <= BigDecimal("1000000") }
 }
 
 /** Comparison with a calculated target, not a safety assessment. */
