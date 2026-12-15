@@ -885,5 +885,344 @@
     "status": "revision_verified_license_pending",
     "integration": "reference_only",
     "note": "Verified by successful 5006-case comparison; root LICENSE absent, do not vendor until full notice verified."
+  },
+  {
+    "category": "Android agent engineering",
+    "repository": "android/android-cli-plugin",
+    "url": "https://github.com/android/android-cli-plugin",
+    "revision": "f5d5c3e69b0a59b32544aea94a3958efda54db6d",
+    "license": "Apache-2.0",
+    "status": "revision_and_root_license_verified",
+    "integration": "component_audit_required",
+    "license_evidence": "research/license-evidence/android__android-cli-plugin.txt"
+  },
+  {
+    "category": "Android agent engineering",
+    "repository": "android/skills",
+    "url": "https://github.com/android/skills",
+    "revision": "be1f7881aa19e20341208930ef7527eaca102d83",
+    "license": "Apache-2.0",
+    "status": "revision_and_root_license_verified",
+    "integration": "component_audit_required",
+    "license_evidence": "research/license-evidence/android__skills.txt"
+  },
+  {
+    "category": "Android agent engineering",
+    "repository": "obra/superpowers",
+    "url": "https://github.com/obra/superpowers",
+    "revision": "522986dabe61efd8bee711a6ffe30df679cf6195",
+    "license": "MIT",
+    "status": "revision_and_root_license_verified",
+    "integration": "component_audit_required",
+    "license_evidence": "research/license-evidence/obra__superpowers.txt"
+  },
+  {
+    "category": "Android agent engineering",
+    "repository": "GuillemRoca/agent-skills-android",
+    "url": "https://github.com/GuillemRoca/agent-skills-android",
+    "revision": "68fd141eec5ad2029ae8393e510dbe46dea48c36",
+    "license": "MIT",
+    "status": "revision_and_root_license_verified",
+    "integration": "component_audit_required",
+    "license_evidence": "research/license-evidence/GuillemRoca__agent-skills-android.txt"
+  },
+  {
+    "category": "Android starter templates",
+    "repository": "ashtanko/compose-android-template",
+    "url": "https://github.com/ashtanko/compose-android-template",
+    "revision": "80f77cc589c88e6c0d8768bcf11583e5deaed413",
+    "license": "MIT",
+    "status": "revision_and_root_license_verified",
+    "integration": "component_audit_required",
+    "license_evidence": "research/license-evidence/ashtanko__compose-android-template.txt"
+  },
+  {
+    "category": "Android starter templates",
+    "repository": "android/architecture-templates",
+    "url": "https://github.com/android/architecture-templates",
+    "revision": "4a3b2a141f457f1312c8dc52d6cbea6c9592af72",
+    "license": "Apache-2.0",
+    "status": "revision_and_root_license_verified",
+    "integration": "component_audit_required",
+    "license_evidence": "research/license-evidence/android__architecture-templates.txt"
+  },
+  {
+    "category": "Android starter templates",
+    "repository": "moehamade/android-modular-template",
+    "url": "https://github.com/moehamade/android-modular-template",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Android starter templates",
+    "repository": "Tarek-Bohdima/ConsultMe",
+    "url": "https://github.com/Tarek-Bohdima/ConsultMe",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Android starter templates",
+    "repository": "mykola-kichatov/android-clean-template",
+    "url": "https://github.com/mykola-kichatov/android-clean-template",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Android starter templates",
+    "repository": "skydoves/Pokedex-compose",
+    "url": "https://github.com/skydoves/Pokedex-compose",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Android starter templates",
+    "repository": "Sottti/Android-App-Template",
+    "url": "https://github.com/Sottti/Android-App-Template",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Android starter templates",
+    "repository": "blocoio/android-template",
+    "url": "https://github.com/blocoio/android-template",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Android starter templates",
+    "repository": "cortinico/kotlin-android-template",
+    "url": "https://github.com/cortinico/kotlin-android-template",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Android starter templates",
+    "repository": "xmartlabs/gong",
+    "url": "https://github.com/xmartlabs/gong",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Android starter templates",
+    "repository": "rudradave1/compose-production-template",
+    "url": "https://github.com/rudradave1/compose-production-template",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Android starter templates",
+    "repository": "rootstrap/android-base-compose",
+    "url": "https://github.com/rootstrap/android-base-compose",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Android starter templates",
+    "repository": "jemish-169/Android-Launcher",
+    "url": "https://github.com/jemish-169/Android-Launcher",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Android starter templates",
+    "repository": "KhairyK/japkgen",
+    "url": "https://github.com/KhairyK/japkgen",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Android agent engineering",
+    "repository": "Agnidia/android-developer",
+    "url": "https://github.com/Agnidia/android-developer",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Android agent engineering",
+    "repository": "rcosteira79/android-skills",
+    "url": "https://github.com/rcosteira79/android-skills",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Mobile development environments",
+    "repository": "appdevforall/CodeOnTheGo",
+    "url": "https://github.com/appdevforall/CodeOnTheGo",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Mobile development environments",
+    "repository": "AndroidCSOfficial/android-code-studio",
+    "url": "https://github.com/AndroidCSOfficial/android-code-studio",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Mobile development environments",
+    "repository": "AndroidIDEOfficial/AndroidIDE",
+    "url": "https://github.com/AndroidIDEOfficial/AndroidIDE",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Mobile development environments",
+    "repository": "mit-cml/appinventor-sources",
+    "url": "https://github.com/mit-cml/appinventor-sources",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Mobile development environments",
+    "repository": "Kodular/Jigsaw",
+    "url": "https://github.com/Kodular/Jigsaw",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Mobile development environments",
+    "repository": "goldsam/android-devcontainer",
+    "url": "https://github.com/goldsam/android-devcontainer",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Android components",
+    "repository": "barbeau/gpstest",
+    "url": "https://github.com/barbeau/gpstest",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Android components",
+    "repository": "Blankj/AndroidUtilCode",
+    "url": "https://github.com/Blankj/AndroidUtilCode",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Android components",
+    "repository": "kizitonwose/Calendar",
+    "url": "https://github.com/kizitonwose/Calendar",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Android components",
+    "repository": "appoly/AppolyDroid-Toolbox",
+    "url": "https://github.com/appoly/AppolyDroid-Toolbox",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Android components",
+    "repository": "p-lr/TrekMe",
+    "url": "https://github.com/p-lr/TrekMe",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Android components",
+    "repository": "vislupus/gps-adventure",
+    "url": "https://github.com/vislupus/gps-adventure",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Source discovery catalogs",
+    "repository": "androiddevnotes/awesome-jetpack-compose-android-apps",
+    "url": "https://github.com/androiddevnotes/awesome-jetpack-compose-android-apps",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Source discovery catalogs",
+    "repository": "androiddevnotes/awesome-android-kotlin-apps",
+    "url": "https://github.com/androiddevnotes/awesome-android-kotlin-apps",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Source discovery catalogs",
+    "repository": "wasabeef/awesome-android-ui",
+    "url": "https://github.com/wasabeef/awesome-android-ui",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Source discovery catalogs",
+    "repository": "hadiyarajesh/awesome-compose",
+    "url": "https://github.com/hadiyarajesh/awesome-compose",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Source discovery catalogs",
+    "repository": "prateekcode/AndroidEssentialLibraries",
+    "url": "https://github.com/prateekcode/AndroidEssentialLibraries",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
   }
 ]
