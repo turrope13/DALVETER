@@ -34,6 +34,7 @@ GROUPS = {
     "gear-group",
     "journal-calendar",
     "home-journal",
+    "cycle-093",
     "knowledge-typo-distance",
     "knowledge-overview"
   ]
