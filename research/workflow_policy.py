@@ -2,7 +2,6 @@
 """Conservative workflow policy check. Not a shell sandbox or full semantic audit."""
 import re
 from pathlib import Path
-import yaml
 
 ACTION=re.compile(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_./-]+)?@[a-f0-9]{40}\Z")
 DIRECT_GRADLE=re.compile(r"(?m)^\s*(?:(?:bash|sh)\s+)?(?:\./)?(?:gradlew|gradle)(?:\s|$)")
@@ -34,6 +33,7 @@ def inspect(doc):
     return issues
 
 def main():
+    import yaml
     files=sorted(Path(".github/workflows").glob("*.y*ml"))
     if not files:
         raise SystemExit("No workflows found")
