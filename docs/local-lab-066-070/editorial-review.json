@@ -1,0 +1,206 @@
+{
+  "catalog_before": 26,
+  "catalog_after": 27,
+  "changed": [
+    {
+      "id": "fish-roach",
+      "title": "Плотва",
+      "scientific_name": "Rutilus rutilus",
+      "source": "https://www.fishbase.se/country/CountryChecklist.php?c_code=643&cpresence=Reported&ext_CL=on&ext_pic=on&showAll=yes&sortby=alpha2&trpp=50&vhabitat=fresh&what=list",
+      "scope": "name match only; no local occurrence or whole article verification"
+    },
+    {
+      "id": "fish-bream",
+      "title": "Лещ",
+      "scientific_name": "Abramis brama",
+      "source": "https://www.fishbase.se/country/CountryChecklist.php?c_code=643&cpresence=Reported&ext_CL=on&ext_pic=on&showAll=yes&sortby=alpha2&trpp=50&vhabitat=fresh&what=list",
+      "scope": "name match only; no local occurrence or whole article verification"
+    },
+    {
+      "id": "fish-tench",
+      "title": "Линь",
+      "scientific_name": "Tinca tinca",
+      "source": "https://www.fishbase.se/country/CountryChecklist.php?c_code=643&cpresence=Reported&ext_CL=on&ext_pic=on&showAll=yes&sortby=alpha2&trpp=50&vhabitat=fresh&what=list",
+      "scope": "name match only; no local occurrence or whole article verification"
+    },
+    {
+      "id": "fish-ruff",
+      "title": "Ёрш",
+      "scientific_name": "Gymnocephalus cernua",
+      "source": "https://www.fishbase.se/country/CountryChecklist.php?c_code=643&cpresence=Reported&ext_CL=on&ext_pic=on&showAll=yes&sortby=alpha2&trpp=50&vhabitat=fresh&what=list",
+      "scope": "name match only; no local occurrence or whole article verification"
+    },
+    {
+      "id": "fish-burbot",
+      "title": "Налим",
+      "scientific_name": "Lota lota",
+      "source": "https://www.fishbase.se/country/CountryChecklist.php?c_code=643&cpresence=Reported&ext_CL=on&ext_pic=on&showAll=yes&sortby=alpha2&trpp=50&vhabitat=fresh&what=list",
+      "scope": "name match only; no local occurrence or whole article verification"
+    },
+    {
+      "id": "fish-crucian",
+      "title": "Золотой карась",
+      "scientific_name": "Carassius carassius",
+      "source": "https://www.fishbase.se/country/CountryChecklist.php?c_code=643&cpresence=Reported&ext_CL=on&ext_pic=on&showAll=yes&sortby=alpha2&trpp=50&vhabitat=fresh&what=list",
+      "scope": "name match only; no local occurrence or whole article verification"
+    },
+    {
+      "id": "fish-bleak",
+      "title": "Уклейка",
+      "scientific_name": "Alburnus alburnus",
+      "source": "https://www.fishbase.se/country/CountryChecklist.php?c_code=643&cpresence=Reported&ext_CL=on&ext_pic=on&showAll=yes&sortby=alpha2&trpp=50&vhabitat=fresh&what=list",
+      "scope": "name match only; no local occurrence or whole article verification"
+    },
+    {
+      "id": "fish-ide",
+      "title": "Язь",
+      "scientific_name": "Leuciscus idus",
+      "source": "https://www.fishbase.se/country/CountryChecklist.php?c_code=643&cpresence=Reported&ext_CL=on&ext_pic=on&showAll=yes&sortby=alpha2&trpp=50&vhabitat=fresh&what=list",
+      "scope": "name match only; no local occurrence or whole article verification"
+    },
+    {
+      "id": "fish-chub",
+      "title": "Голавль",
+      "scientific_name": "Squalius cephalus",
+      "source": "https://www.fishbase.se/country/CountryChecklist.php?c_code=643&cpresence=Reported&ext_CL=on&ext_pic=on&showAll=yes&sortby=alpha2&trpp=50&vhabitat=fresh&what=list",
+      "scope": "name match only; no local occurrence or whole article verification"
+    },
+    {
+      "id": "fish-rudd",
+      "title": "Краснопёрка",
+      "scientific_name": "Scardinius erythrophthalmus",
+      "source": "https://www.fishbase.se/country/CountryChecklist.php?c_code=643&cpresence=Reported&ext_CL=on&ext_pic=on&showAll=yes&sortby=alpha2&trpp=50&vhabitat=fresh&what=list",
+      "scope": "name match only; no local occurrence or whole article verification"
+    },
+    {
+      "id": "fish-grayling",
+      "title": "Хариус",
+      "scientific_name": "Thymallus thymallus",
+      "source": "https://www.fishbase.se/country/CountryChecklist.php?c_code=643&cpresence=Reported&ext_CL=on&ext_pic=on&showAll=yes&sortby=alpha2&trpp=50&vhabitat=fresh&what=list",
+      "scope": "name match only; no local occurrence or whole article verification"
+    },
+    {
+      "id": "fish-salmon",
+      "title": "Атлантический лосось",
+      "scientific_name": "Salmo salar",
+      "source": "https://www.fishbase.se/country/CountryChecklist.php?c_code=643&cpresence=Reported&ext_CL=on&ext_pic=on&showAll=yes&sortby=alpha2&trpp=50&vhabitat=fresh&what=list",
+      "scope": "name match only; no local occurrence or whole article verification"
+    },
+    {
+      "id": "fish-trout",
+      "title": "Кумжа",
+      "scientific_name": "Salmo trutta",
+      "source": "https://www.fishbase.se/country/CountryChecklist.php?c_code=643&cpresence=Reported&ext_CL=on&ext_pic=on&showAll=yes&sortby=alpha2&trpp=50&vhabitat=fresh&what=list",
+      "scope": "name match only; no local occurrence or whole article verification"
+    },
+    {
+      "id": "fish-eel",
+      "title": "Европейский угорь",
+      "scientific_name": "Anguilla anguilla",
+      "source": "https://www.fishbase.se/country/CountryChecklist.php?c_code=643&cpresence=Reported&ext_CL=on&ext_pic=on&showAll=yes&sortby=alpha2&trpp=50&vhabitat=fresh&what=list",
+      "scope": "name match only; no local occurrence or whole article verification"
+    },
+    {
+      "id": "fish-smelt",
+      "title": "Европейская корюшка",
+      "scientific_name": "Osmerus eperlanus",
+      "source": "https://www.fishbase.se/country/CountryChecklist.php?c_code=643&cpresence=Reported&ext_CL=on&ext_pic=on&showAll=yes&sortby=alpha2&trpp=50&vhabitat=fresh&what=list",
+      "scope": "name match only; no local occurrence or whole article verification"
+    },
+    {
+      "id": "fish-vendace",
+      "title": "Ряпушка",
+      "scientific_name": "Coregonus albula",
+      "source": "https://www.fishbase.se/country/CountryChecklist.php?c_code=643&cpresence=Reported&ext_CL=on&ext_pic=on&showAll=yes&sortby=alpha2&trpp=50&vhabitat=fresh&what=list",
+      "scope": "name match only; no local occurrence or whole article verification"
+    },
+    {
+      "id": "fish-stickleback",
+      "title": "Трёхиглая колюшка",
+      "scientific_name": "Gasterosteus aculeatus",
+      "source": "https://www.fishbase.se/country/CountryChecklist.php?c_code=643&cpresence=Reported&ext_CL=on&ext_pic=on&showAll=yes&sortby=alpha2&trpp=50&vhabitat=fresh&what=list",
+      "scope": "name match only; no local occurrence or whole article verification"
+    },
+    {
+      "id": "fish-nine-spined",
+      "title": "Девятииглая колюшка",
+      "scientific_name": "Pungitius pungitius",
+      "source": "https://www.fishbase.se/country/CountryChecklist.php?c_code=643&cpresence=Reported&ext_CL=on&ext_pic=on&showAll=yes&sortby=alpha2&trpp=50&vhabitat=fresh&what=list",
+      "scope": "name match only; no local occurrence or whole article verification"
+    },
+    {
+      "id": "fish-flounder",
+      "title": "Речная камбала",
+      "scientific_name": "Platichthys flesus",
+      "source": "https://www.fishbase.se/country/CountryChecklist.php?c_code=643&cpresence=Reported&ext_CL=on&ext_pic=on&showAll=yes&sortby=alpha2&trpp=50&vhabitat=fresh&what=list",
+      "scope": "name match only; no local occurrence or whole article verification"
+    },
+    {
+      "id": "fish-herring",
+      "title": "Атлантическая сельдь",
+      "scientific_name": "Clupea harengus",
+      "source": "https://www.fishbase.se/summary/clupea-harengus.html",
+      "scope": "name match only; no local occurrence or whole article verification"
+    },
+    {
+      "id": "fish-sprat",
+      "title": "Европейский шпрот",
+      "scientific_name": "Sprattus sprattus",
+      "source": "https://www.fishbase.se/summary/Sprattus-sprattus",
+      "scope": "name match only; no local occurrence or whole article verification"
+    },
+    {
+      "id": "fish-gudgeon",
+      "title": "Обыкновенный пескарь",
+      "scientific_name": "Gobio gobio",
+      "source": "https://www.fishbase.se/country/CountryChecklist.php?c_code=643&cpresence=Reported&ext_CL=on&ext_pic=on&showAll=yes&sortby=alpha2&trpp=50&vhabitat=fresh&what=list",
+      "scope": "name match only; no local occurrence or whole article verification"
+    },
+    {
+      "id": "fish-dace",
+      "title": "Елец",
+      "scientific_name": "Leuciscus leuciscus",
+      "source": "https://www.fishbase.se/country/CountryChecklist.php?c_code=643&cpresence=Reported&ext_CL=on&ext_pic=on&showAll=yes&sortby=alpha2&trpp=50&vhabitat=fresh&what=list",
+      "scope": "name match only; no local occurrence or whole article verification"
+    },
+    {
+      "id": "fish-silver-bream",
+      "title": "Густера",
+      "scientific_name": "Blicca bjoerkna",
+      "source": "https://www.fishbase.se/country/CountryChecklist.php?c_code=643&cpresence=Reported&ext_CL=on&ext_pic=on&showAll=yes&sortby=alpha2&trpp=50&vhabitat=fresh&what=list",
+      "scope": "name match only; no local occurrence or whole article verification"
+    },
+    {
+      "id": "fish-asp",
+      "title": "Жерех",
+      "scientific_name": "Leuciscus aspius",
+      "source": "https://www.fishbase.se/country/CountryChecklist.php?c_code=643&cpresence=Reported&ext_CL=on&ext_pic=on&showAll=yes&sortby=alpha2&trpp=50&vhabitat=fresh&what=list",
+      "scope": "name match only; no local occurrence or whole article verification"
+    }
+  ],
+  "added": [
+    {
+      "id": "fish-bitterling-eu",
+      "title": "Горчак европейский",
+      "scientific_name": "Rhodeus amarus",
+      "source": "https://www.fishbase.se/summary/Rhodeus_amarus.html",
+      "scope": "name and limited biology; listed for Russia in FishBase, no local occurrence check"
+    },
+    {
+      "id": "fish-spined-loach",
+      "title": "Щиповка обыкновенная",
+      "scientific_name": "Cobitis taenia",
+      "source": "https://www.fishbase.se/country/CountrySpeciesSummary.php?c_code=643&genusname=Cobitis&speciesname=taenia",
+      "scope": "name and limited biology; listed for Russia in FishBase, no local occurrence check"
+    },
+    {
+      "id": "fish-weatherfish",
+      "title": "Вьюн обыкновенный",
+      "scientific_name": "Misgurnus fossilis",
+      "source": "https://www.fishbase.se/summary/Misgurnus-fossilis",
+      "scope": "name and limited biology; listed for Russia in FishBase, no local occurrence check"
+    }
+  ],
+  "unchanged_group": "fish-whitefish",
+  "removed": []
+}
