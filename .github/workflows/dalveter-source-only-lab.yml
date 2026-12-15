@@ -20,8 +20,12 @@ jobs:
           command -v python3
           command -v java
           command -v kotlinc
+      - name: Install isolated test dependencies
+        run: |
+          python3 -m venv "$RUNNER_TEMP/lab-venv"
+          "$RUNNER_TEMP/lab-venv/bin/pip" --disable-pip-version-check install --only-binary=:all: -r scripts/knowledge/requirements-test.txt
       - name: Host-only checks (no Gradle or APK)
-        run: python3 scripts/lab/run.py
+        run: '"$RUNNER_TEMP/lab-venv/bin/python" scripts/lab/run.py'
       - name: Validate lab result
         run: |
           python3 - <<'PY'
