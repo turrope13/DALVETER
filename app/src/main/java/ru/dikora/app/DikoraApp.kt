@@ -40,6 +40,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import android.app.Activity
+import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.core.view.WindowCompat
 import androidx.compose.runtime.Composable
@@ -50,6 +51,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -66,8 +68,10 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.platform.LocalContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import ru.dikora.app.data.LocalStore
+import ru.dikora.app.data.PreferenceWriteResult
 import ru.dikora.app.data.LocalPlaceRepository
 import ru.dikora.app.data.InternalPlacePhotoStorage
 import ru.dikora.app.data.PlaceRepository
@@ -254,6 +258,16 @@ fun DikoraApp() {
     var darkTheme by remember { mutableStateOf(store.isDarkTheme) }
     var showSplash by rememberSaveable { mutableStateOf(true) }
     var welcomeDone by remember { mutableStateOf(store.hasCompletedWelcome) }
+    val settingsScope = rememberCoroutineScope()
+    var settingsWriting by remember { mutableStateOf(false) }
+    fun showSettingFailure(result: PreferenceWriteResult) {
+        val message = when (result) {
+            PreferenceWriteResult.CONFIRMED -> return
+            PreferenceWriteResult.BLOCKED -> "Запись настроек временно заблокирована."
+            PreferenceWriteResult.UNCERTAIN -> "Сохранение не подтверждено. Повторите действие при необходимости."
+        }
+        Toast.makeText(context.applicationContext, message, Toast.LENGTH_LONG).show()
+    }
     var selectedTab by rememberSaveable { mutableStateOf(AppTab.HOME) }
     var tabHistory by rememberSaveable(stateSaver = listSaver<List<String>, String>(save = { it }, restore = { it.toList() })) { mutableStateOf(emptyList<String>()) }
     var collectionCreateRetry by remember { mutableStateOf<KnowledgeCollectionCreateRetry?>(null) }
@@ -290,9 +304,19 @@ fun DikoraApp() {
         }
         when {
             showSplash -> SplashScreen()
-            !welcomeDone -> WelcomeScreen {
-                store.hasCompletedWelcome = true
-                welcomeDone = true
+            !welcomeDone -> WelcomeScreen(saving = settingsWriting) {
+                if (!settingsWriting) {
+                    settingsWriting = true
+                    settingsScope.launch {
+                        try {
+                            val result = withContext(Dispatchers.IO) { store.saveWelcome(true) }
+                            if (result == PreferenceWriteResult.CONFIRMED) welcomeDone = true
+                            else showSettingFailure(result)
+                        } finally {
+                            settingsWriting = false
+                        }
+                    }
+                }
             }
             else -> {
                 val globalSearchCoordinator = remember {
@@ -353,9 +377,19 @@ fun DikoraApp() {
                 safetyRepository = safetyRepository,
                 safetyReminderScheduler = safetyReminderScheduler,
                 darkTheme = darkTheme,
-                onDarkThemeChange = {
-                    darkTheme = it
-                    store.isDarkTheme = it
+                onDarkThemeChange = { requested ->
+                    if (!settingsWriting) {
+                        settingsWriting = true
+                        settingsScope.launch {
+                            try {
+                                val result = withContext(Dispatchers.IO) { store.saveDarkTheme(requested) }
+                                if (result == PreferenceWriteResult.CONFIRMED) darkTheme = requested
+                                else showSettingFailure(result)
+                            } finally {
+                                settingsWriting = false
+                            }
+                        }
+                    }
                 }
                 )
             }
@@ -383,7 +417,7 @@ private fun SplashScreen() {
 }
 
 @Composable
-private fun WelcomeScreen(onContinue: () -> Unit) {
+private fun WelcomeScreen(saving: Boolean, onContinue: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     Box(Modifier.fillMaxSize().background(colors.background)) {
         Column(
@@ -435,10 +469,11 @@ private fun WelcomeScreen(onContinue: () -> Unit) {
             Spacer(Modifier.height(28.dp))
             androidx.compose.material3.Button(
                 onClick = onContinue,
+                enabled = !saving,
                 modifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.controlHeight).dvTestTag("dv_welcome_guest"),
                 shape = DikoraTokens.controlRadius
             ) {
-                Text("Продолжить как гость", fontWeight = FontWeight.SemiBold)
+                Text(if (saving) "Сохранение…" else "Продолжить как гость", fontWeight = FontWeight.SemiBold)
             }
             Spacer(Modifier.height(12.dp))
             Text("Без регистрации. Онлайн-карты и сетевые функции могут передавать данные поставщикам.", modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center, style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)
