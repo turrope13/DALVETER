@@ -1,0 +1,69 @@
+name: DALVETER functional tools and source tests
+on:
+  push:
+    branches: [development/github-super-lab-20261215]
+    paths:
+      - '.github/workflows/dalveter-functional-tools.yml'
+      - 'research/tests/context_mode_mcp_probe.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-functional-tools-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  context-mode:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4710d4507903
+        with:
+          node-version: '24.15.0'
+          package-manager-cache: false
+      - name: Install pinned Context Mode for isolated MCP tests
+        run: npm install --prefix "$RUNNER_TEMP/ctx" --ignore-scripts --no-audit --no-fund context-mode@2.2.20
+      - name: Run synthetic fixture, no model calls
+        shell: bash
+        run: |
+          set -euo pipefail
+          server="$(find "$RUNNER_TEMP/ctx/node_modules/context-mode" -type f -name server.mjs -print -quit)"
+          test -n "$server"
+          python3 research/tests/context_mode_mcp_probe.py "$server"
+  source-lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check source tools
+        run: |
+          command -v kotlinc
+          command -v java
+          command -v python3
+      - name: Host JVM, Python, SQLite and C++ checks (no packaging)
+        run: python3 scripts/lab/run.py --out "$RUNNER_TEMP/dalveter-lab"
+      - name: Print compact result
+        if: always()
+        run: |
+          if test -f "$RUNNER_TEMP/dalveter-lab/report.md"; then
+            cat "$RUNNER_TEMP/dalveter-lab/report.md"
+          fi
+  workflow-lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install pinned actionlint
+        env:
+          GOTOOLCHAIN: local
+        run: GOBIN="$RUNNER_TEMP/bin" go install github.com/rhysd/actionlint/cmd/actionlint@03d0035246f3e81f36aed592ffb4bebf33a03106
+      - name: Analyze workflow syntax
+        run: |
+          "$RUNNER_TEMP/bin/actionlint" -version
+          "$RUNNER_TEMP/bin/actionlint" -color
