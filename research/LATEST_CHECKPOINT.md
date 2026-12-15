@@ -1,10 +1,9 @@
 # DALVETER — branch checkpoint
 
-NAVIGATION-PAUSE-001 — 2026-12-15
+NAVIGATION-PAUSE-001 / HOST-REGRESSION-003 — 2026-12-15
 - Branch: development/safety-checklists-20261215
-- Parent: 736a1d43a0a55e86d4e6447917ef35e027c29c1f
-- Report: [NAVIGATION_PAUSE_001](reports/2026-12-15_NAVIGATION_PAUSE_001.md)
-- Previous: [SAFETY_STORAGE_002](reports/2026-12-15_SAFETY_STORAGE_002.md)
-- New host scenarios NOT_RUN at commit; Android/device NOT_RUN. Existing static/security gates FAIL.
-- No packaging, paid resources or auto merge.
-- Next: verify current host source; DIARY, storage acceptance and static/security gates.
+- Verified source: 1bf71e80136498dc32c119002e5a499900a6988a
+- Host CI: https://github.com/turrope13/DALVETER/actions/runs/49628701481 — 8/8 jobs SUCCESS, 43/43 named groups PASS.
+- Reports: [NAVIGATION_PAUSE_001](reports/2026-12-15_NAVIGATION_PAUSE_001.md), [HOST_REGRESSION_003](reports/2026-12-15_HOST_REGRESSION_003.md).
+- Android/Device and current static/security checks NOT_RUN; previous Detekt/MobSFscan FAIL.
+- Next: DIARY candidate, Android storage acceptance, static/security review, stacked integration. No packaging or auto merge.

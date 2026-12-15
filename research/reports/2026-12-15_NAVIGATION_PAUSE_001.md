@@ -7,3 +7,6 @@ Reviewed archived own-project candidate development/pending/dv_navigation_9879b7
 
 ## Tests
 Added four store scenarios (resume bypass, valid separate segment/distance, empty pause, old boundaries/idempotence) and two real session/store host scenarios (resume before fix and reopen, stale revision on resume). Existing host scripts already compile these files. All new tests NOT_RUN at this initial commit. Android callback/foreground and actual GPS/device NOT_RUN. Previous safety host 9/9 not evidence for navigation. Direct clone DNS unavailable. No APK/AAB, paid tools, DroidBridge or auto merge. No release gate closed. Next: host workflow on current branch and diary candidate.
+
+## Confirmed host evidence
+Source/CI commit 1bf71e80136498dc32c119002e5a499900a6988a; https://github.com/turrope13/DALVETER/actions/runs/49628701481. All 8 jobs SUCCESS; all 43 named host groups PASS confirmed individually in job logs, including personal-track-store, personal-track-session and safety-backup-checklist. Android compilation/device, Robolectric and updated Detekt/MobSFscan NOT_RUN. Historical static/security failures remain open. No APK/AAB or auto merge.
