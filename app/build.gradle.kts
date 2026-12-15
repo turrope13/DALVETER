@@ -1,0 +1,141 @@
+plugins {
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.ksp)
+}
+
+val nativeAiEnabled = providers.gradleProperty("dalveterNativeAi").map {
+    require(it == "true" || it == "false") { "dalveterNativeAi must be true or false" }
+    it.toBoolean()
+}.orElse(true).get()
+
+// Emulator-only ABI selection is opt-in. ARM64 remains the default device ABI.
+val dalveterNativeAbi = providers.gradleProperty("dalveterNativeAbi").orElse("arm64-v8a").get()
+require(dalveterNativeAbi in setOf("arm64-v8a", "x86_64")) {
+    "dalveterNativeAbi must be arm64-v8a or x86_64"
+}
+require(nativeAiEnabled || dalveterNativeAbi == "arm64-v8a") {
+    "x86_64 is only meaningful with native AI enabled"
+}
+
+ksp {
+    arg("room.schemaLocation", "$projectDir/schemas")
+    arg("room.incremental", "true")
+}
+
+android {
+    namespace = "ru.dikora.app"
+    compileSdk = 35
+    if (nativeAiEnabled) ndkVersion = "26.3.11579264"
+
+    defaultConfig {
+        applicationId = "ru.dikora.app"
+        minSdk = 26
+        targetSdk = 35
+        versionCode = 2
+        versionName = "1.1.0"
+
+        if (nativeAiEnabled) ndk {
+            abiFilters += listOf(dalveterNativeAbi)
+        }
+
+        if (nativeAiEnabled) externalNativeBuild {
+            cmake {
+                arguments += listOf(
+                    "-DANDROID_STL=c++_static",
+                    "-DDALVETER_OFFLINE_BUILD=ON"
+                )
+                cppFlags += "-std=c++17"
+            }
+        }
+    }
+
+    if (nativeAiEnabled) externalNativeBuild {
+        cmake {
+            path = file("src/main/cpp/CMakeLists.txt")
+            version = "3.22.1"
+        }
+    }
+
+    buildFeatures {
+        compose = true
+        buildConfig = true
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+    packaging {
+        resources.excludes += "/META-INF/{AL2.0,LGPL2.1}"
+        jniLibs {
+            useLegacyPackaging = false
+        }
+    }
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+        unitTests.all {
+            // Gradle offline mode does not automatically govern Robolectric's own resolver.
+            if (gradle.startParameter.isOffline) {
+                it.systemProperty("robolectric.offline", "true")
+                providers.environmentVariable("DV_ROBOLECTRIC_DIR").orNull?.let { dir ->
+                    it.systemProperty("robolectric.dependency.dir", file(dir).absolutePath)
+                }
+            } else {
+                it.systemProperty(
+                    "robolectric.dependency.repo.url",
+                    providers.gradleProperty("robolectricRepoUrl")
+                        .orElse("https://repo.maven.apache.org/maven2")
+                        .get()
+                )
+                it.systemProperty("robolectric.dependency.repo.id", "central")
+            }
+            it.jvmArgs("-Djava.net.preferIPv4Stack=true")
+        }
+    }
+    lint {
+        disable += listOf("ProduceStateDoesNotAssignValue")
+    }
+}
+
+// The explicit no-native configuration is for local debug/testing only.
+androidComponents {
+    beforeVariants(selector().withBuildType("release")) { variant ->
+        if (!nativeAiEnabled || dalveterNativeAbi != "arm64-v8a") variant.enable = false
+    }
+}
+
+dependencies {
+    implementation(platform(libs.compose.bom))
+    implementation(libs.activity.compose)
+    implementation(libs.compose.ui.core)
+    implementation(libs.compose.animation)
+    implementation(libs.compose.foundation)
+    implementation(libs.compose.ui.preview)
+    implementation(libs.compose.material3)
+    implementation(libs.compose.icons)
+
+    implementation(libs.mapsforge.core)
+    implementation(libs.mapsforge.engine)
+    implementation(libs.mapsforge.reader)
+    implementation(libs.mapsforge.themes)
+    implementation(libs.mapsforge.android)
+    implementation(libs.androidsvg)
+
+    implementation(libs.room.runtime)
+    implementation(libs.room.ktx)
+    ksp(libs.room.compiler)
+
+    testImplementation(libs.junit)
+    testImplementation(libs.androidx.test.core)
+    testImplementation(libs.compose.ui.test.junit)
+
+    testImplementation(libs.robolectric)
+
+    debugImplementation(libs.compose.ui.tooling)
+    debugImplementation(libs.compose.ui.test.manifest)
+}

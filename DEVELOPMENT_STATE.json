@@ -1,0 +1,449 @@
+{
+  "date": "2026-12-13",
+  "release_ready": false,
+  "expenses_rub": 0,
+  "catalog_revision": 36,
+  "critical_blockers": [
+    "Android build and device validation deliberately deferred until explicit user command",
+    "Restored Maven mirror contains 1742 manifest-verified files; actual dependency resolution not certified for this revision",
+    "NDK, native llama.cpp build and Android system image not verified in this cycle; local KVM unavailable previously",
+    "Map data, actual GPS, restore, migrations, runtime performance, scientific and photo-license review remain open",
+    "Release signing and current RuStore compliance evidence not completed"
+  ],
+  "historical_state_before_105": {
+    "checkpoint": "DALVETER_CYCLE_021",
+    "date": "2026-12-12",
+    "base": "UNIFIED 016 + delta 020",
+    "design": "ASSETS_FINAL",
+    "map": "MAP_007",
+    "logic": "LOGIC_091-094 already in base",
+    "inputs": [
+      {
+        "name": "DALVETER_ASSETS_FINAL.zip",
+        "bytes": 46595111,
+        "sha256": "a892e1121bb169a7f33b4919e895fd6dd018776ee2b54c85b70bba12a9bd97f2",
+        "crc": "PASS",
+        "external_checksum_verified": false
+      },
+      {
+        "name": "DALVETER_LOCAL_094.sha256",
+        "bytes": 89,
+        "sha256": "7c3a5e3cd988a97644e80d755b83eac06c458afd3cf357a47eeb6b53a5df0195",
+        "crc": "not applicable",
+        "external_checksum_verified": false
+      },
+      {
+        "name": "DALVETER_LOCAL_094.zip",
+        "bytes": 8494267,
+        "sha256": "f4d05a432e79b8b22c90724ffe80d0488a811a52b783fedcbfae05d09e6ec468",
+        "crc": "PASS",
+        "external_checksum_verified": true
+      },
+      {
+        "name": "DALVETER_LOGIC_091-094.zip",
+        "bytes": 42783,
+        "sha256": "47d8c3513e7b3a283cc39ef4da3a676f7b5e5d36ce7523453f7002a5a2df208f",
+        "crc": "PASS",
+        "external_checksum_verified": false
+      },
+      {
+        "name": "DALVETER_MAP_007.zip",
+        "bytes": 1715960,
+        "sha256": "e9c3c745f8fb2b8415611bd63c45b647ad1c0bfe46ab4cc07ff93004629ec1a3",
+        "crc": "PASS",
+        "external_checksum_verified": false
+      }
+    ],
+    "baseline_files": 1643,
+    "baseline_kotlin": 461,
+    "main_kotlin": 257,
+    "integrated_png_count": 17,
+    "integrated_png_bytes": 15343,
+    "release_ready": false,
+    "expenses_rub": 0,
+    "next": "Подготовить согласованный SDK и Build Tools 34.0.0. Запустить python3 scripts/local/android-preflight.py --mode debug и bash scripts/local/build-android.sh debug, затем испытания на отдельном Android.",
+    "previous_checkpoint": "DALVETER_UNIFIED_015",
+    "previous_sha256": "195d73395295963f6842eef9123c9320a0218026042ef99987da4bcb6a7d9580",
+    "changes": [
+      "Пояснения в профиле, обновление тем и приветствия",
+      "Диагностическая сборка и единый скрипт JUnit",
+      "Проверки даты и пояса, темы и навигации",
+      "Повторная сборка из чистой копии и сверка 502 файлов APK",
+      "Аудит исходников, журналов и очереди редакторской проверки"
+    ],
+    "file_count": 1710,
+    "integrated_vector_count": 82,
+    "catalog_revision": 32,
+    "critical_blockers": [
+      "Собран и проверен диагностический APK без JNI. Нет подтверждённых штатной сборки assembleDebug, запуска на устройстве, замеров ANR, энергопотребления, доступности и совместимости с 16 КБ. Недоступны /dev/kvm и готовое Android-устройство.",
+      "Локальные исходники llama.cpp и веса GGUF отсутствуют. Нативное распознавание фото не подтверждено. Справочные совпадения не доказывают определение вида.",
+      "Файлы MBTiles с представлениями вместо таблиц, PBF и растры других размеров не поддерживаются в просмотрщике. Нет проверки на реальном регионе России. После прерывания временные копии удаляются при следующем открытии просмотрщика по возможности.",
+      "MET Norway не активирован. Нет согласованного контакта, юридического решения по передаче данных и проверки общего лимита трафика всех установок. После HTTP 200/304 действует консервативная общая пауза для всех мест на устройстве.",
+      "Ревизия 32 содержит 389 непроверенных и 295 частично проверенных статей, у 365 отсутствует пригодная ссылка HTTPS. Автоматический аудит структуры не заменяет проверку содержания и прав.",
+      "Полное восстановление пользовательских данных на устройстве, единый маршрут от планирования до дневника, готовность всех экранов и функций к выпуску не подтверждены. Интернет-публикация сообщества не реализована в этом обновлении.",
+      "Нет разрешения на публикацию, релизного сертификата, подтверждённого возраста, публичной политики и скриншотов устройства.",
+      "Android SDK Build Tools 34.0.0 не установлены. Лицензия не принята."
+    ],
+    "completed_tests": {
+      "classes": 174,
+      "started": 1157,
+      "passed": 1156,
+      "failed": 0,
+      "assumption_skipped": 1,
+      "ignored": 0,
+      "reason": "RealQwenInferenceTest lacks Qwen GGUF, no llama.cpp JNI",
+      "log": "integration/verification/016/clean-test.log",
+      "reference": "integration/verification/016/run016.log",
+      "preliminary": "integration/verification/016/tests016.log",
+      "same_test_names_and_outcomes": true,
+      "device": false
+    },
+    "incomplete_tests": [
+      "Complete standard Gradle assembleDebug (blocked at Build Tools 34.0.0)",
+      "Android Lint",
+      "Android instrumentation including ExportImageDeviceCodecTest",
+      "Install and launch on Android",
+      "Signed release",
+      "JNI llama.cpp, Qwen inference, real photo recognition",
+      "Runtime 16 KB page support",
+      "Live MET requests",
+      "Actual GPS, Russian offline maps, runtime permissions",
+      "Android backup recovery after process termination",
+      "TalkBack, performance and energy measurements"
+    ],
+    "content_manifest": "integration/verification/016/sha256.txt (excludes this list)",
+    "last_completed": "016. Контрольная сборка, сверка архивов, локальные тесты и подготовка к передаче. Полные пакеты A–Q не закрыты.",
+    "base_sha256": "f8a3dc6e84c65c9884caea5eae90db83b1608a07bc01326efa2a3ec691c00739",
+    "feature_matrix_entries": 70,
+    "verified_android_device": false,
+    "android_version_code": 2,
+    "android_version_name": "1.1.0",
+    "diagnostic_apk_sha256": "f1ab34e094e86b26e4ae7e7f6f2a3af549b122b1fe7dd69869df02fd38e9749f",
+    "next_checkpoint": "DALVETER_UNIFIED_017",
+    "historical_checkpoint": "DALVETER_UNIFIED_016",
+    "cycle_021": {
+      "ai_core_files": 23,
+      "intelligence_core_files": 20,
+      "connect_core_files": 20,
+      "qa_integrated": true,
+      "parallel_budget_calculator": true,
+      "preserved_mbtile_viewer": true,
+      "android_build": "blocked: AGP 8.7.3 not cached",
+      "native_inference": "not verified; llama.cpp absent",
+      "android_runtime": "see external CYCLE 021 report; not application runtime tested",
+      "original_sources_preserved": true,
+      "deepnote": false,
+      "github": false,
+      "candidate_not_replacement_for_019": true
+    }
+  },
+  "checkpoint": "SUPER-LAB-012",
+  "base": "DALVETER_SUPER_LAB_011_SOURCE.zip",
+  "base_sha256": "4817ba5ab3ece9effda8cb9fdd361d65db6cb34c86d192ee3fecc73de9bb28f1",
+  "scope": "Map coverage precision, GPX name compatibility, missing storage alias detection, bounded weather paging, focused security review",
+  "completed_tests": {
+    "coverage_and_field_host": 43,
+    "storage_host": 16,
+    "navigation_host": 43,
+    "weather_host": 52,
+    "weather_map_knowledge_regression_host": 40,
+    "mbtiles_sqlite": 17,
+    "total_named_scenarios": 211,
+    "new_scenarios": 13,
+    "android_build_confirmed": false,
+    "device_for_this_revision": false
+  },
+  "next_checkpoint": "SUPER-LAB-013: continue source-level security, offline storage, user data and knowledge improvements; no APK/AAB or emulator",
+  "previous_checkpoint": "SUPER-LAB-011",
+  "previous_sha256": "4817ba5ab3ece9effda8cb9fdd361d65db6cb34c86d192ee3fecc73de9bb28f1",
+  "current_session": {
+    "checkpoint": "SUPER-LAB-012",
+    "tests": {
+      "coverage_and_field_host": 43,
+      "storage_host": 16,
+      "navigation_host": 43,
+      "weather_host": 52,
+      "weather_map_knowledge_regression_host": 40,
+      "mbtiles_sqlite": 17,
+      "total_named_scenarios": 211,
+      "new_scenarios": 13,
+      "android_build_confirmed": false,
+      "device_for_this_revision": false
+    },
+    "security_review_sites": 41,
+    "android_build": "not run by user instruction",
+    "expenses_rub": 0,
+    "release_ready": false
+  },
+  "historical_session_120": {
+    "checkpoint": "DALVETER_CYCLE_120",
+    "base": "DALVETER_CYCLE_115_SOURCE.zip",
+    "base_sha256": "7f5d1aa7699f0e16f517085713642bed82aea25e6621213482d4a106c60c45fa",
+    "scope": "Partial source/QA milestone 116–120 with draft review of 121–122; Android and release acceptance blocked",
+    "completed_tests": {
+      "host_jvm": {
+        "privacy-search": 52,
+        "cycle-088": 9,
+        "cycle-091": 18,
+        "cycle-092": 18,
+        "cycle-093": 18,
+        "cycle-094": 12
+      },
+      "python": {
+        "qa": 282,
+        "knowledge-python": 41,
+        "local-python": 61
+      },
+      "device": false
+    },
+    "current_session": {
+      "scope": "partial 116–120 plus draft review 121–122",
+      "android_build_confirmed": false,
+      "device_tests_confirmed": false,
+      "next": "Complete host regression, resolve static review, restore licensed Android toolchain, build and test Android; continue 121–125 only after evidence."
+    }
+  },
+  "historical_session_125": {
+    "checkpoint": "DALVETER_CYCLE_125",
+    "base": "DALVETER_CYCLE_120_SOURCE.zip",
+    "base_sha256": "46fd785c6dea3d168cf7bd26babb39a019d4cd6bc7b7e648f2581579cde5ef43",
+    "scope": "Source handoff milestone 125; incomplete acceptance, release blocked",
+    "completed_tests": {
+      "host_jvm": {
+        "cycle-095-096": 25,
+        "cycle-097-098": 21,
+        "backup-safety": 19,
+        "cycle-085": 28
+      },
+      "python": {
+        "qa": 284,
+        "knowledge-python": 41,
+        "local-python": 65
+      },
+      "device": false
+    },
+    "current_session": {
+      "scope": "121–125 partial source audit and handoff",
+      "android_build_confirmed": false,
+      "device_tests_confirmed": false,
+      "next": "See docs/CYCLE_125_HANDOFF.md; do not mark release ready."
+    }
+  },
+  "historical_session_final_01": {
+    "checkpoint": "DALVETER_FINAL_01",
+    "base": "DALVETER_CYCLE_125_SOURCE.zip",
+    "base_sha256": "bbb34867511b8bad21d01bd018cc7483dae309cc0659c75124ac41f25a8d31ef",
+    "scope": "FINAL 01: offline build launcher hardening and toolchain diagnostics; Android assembly blocked",
+    "completed_tests": {
+      "python": {
+        "qa": 284,
+        "knowledge-python": 41,
+        "local-python": 79
+      },
+      "device": false
+    },
+    "current_session": {
+      "scope": "Offline toolchain and build pipeline; no APK",
+      "android_build_confirmed": false,
+      "device_tests_confirmed": false,
+      "new_host_tests": 14,
+      "next": "See docs/FINAL_RELEASE_01.md"
+    },
+    "next_checkpoint": "FINAL 02: obtain verified local toolchain; attempt actual Android compilation",
+    "previous_checkpoint": "DALVETER_CYCLE_125",
+    "previous_sha256": "bbb34867511b8bad21d01bd018cc7483dae309cc0659c75124ac41f25a8d31ef",
+    "critical_blockers": [
+      "Android SDK/Gradle dependencies and device unavailable; no APK for 125",
+      "Russian offline map dataset and actual GPS/track recording unverified",
+      "Native local generative model and image recognition not tested",
+      "Catalog article source review and photo licensing remain open",
+      "Android data migration/restore, accessibility, runtime profiling and all release evidence remain open",
+      "Current RuStore rules, privacy/legal review, owner signing and authorization not completed"
+    ],
+    "catalog_revision": 35
+  },
+  "historical_session_super_001": {
+    "checkpoint": "SUPER-LAB-001",
+    "base": "DALVETER_VISUAL_037_SOURCE.zip",
+    "base_sha256": "5a12c089cf2f2baa5742cbb88493e754528607b4f9c642de92bf2a07a1ed0df2",
+    "scope": "Verified visual baseline; bounded GPX input; local QA and prior CI audit. Android build not completed for this revision.",
+    "completed_tests": {
+      "python_qa": 284,
+      "python_knowledge": 43,
+      "focused_host_jvm": 5,
+      "manifest_hash_checks": 552,
+      "device_for_this_revision": false
+    },
+    "current_session": {
+      "android_build_confirmed": false,
+      "device_tests_confirmed": false,
+      "existing_visual037_apk_hash_verified": true,
+      "native_ai_enabled_in_existing_apk": false,
+      "full_navigation_jvm": "TIMEOUT; incomplete",
+      "github_previous_final_01_run": 49112408772,
+      "previous_android_scenarios": {
+        "passed": 123,
+        "failed": 6,
+        "blocked": 9,
+        "missing": 6
+      }
+    }
+  },
+  "historical_session_super_002": {
+    "checkpoint": "SUPER-LAB-002",
+    "base": "DALVETER_SUPER_LAB_001_SOURCE.zip",
+    "base_sha256": "3dab7af9ebae465cce57e718165fb6005b8b7912e6279da6e9342e4e2132f81c",
+    "scope": "Compose UI test IDs, bounded device probe, independent GeographicLib geodesy oracle; navigation JVM complete; Android UI not compiled",
+    "completed_tests": {
+      "navigation_jvm": 40,
+      "device_probe_unit": 15,
+      "existing_comparator_unit": 3,
+      "geodesy_reference_cases": 106,
+      "device_for_this_revision": false
+    },
+    "current_session": {
+      "android_build_confirmed": false,
+      "device_tests_confirmed": false,
+      "full_navigation_jvm": "PASS 40/40",
+      "geographiclib_version": "2.1",
+      "max_sample_wgs84_relative_error": 0.004365098712671074,
+      "prior_github_run": 49112408772,
+      "github_source_comparison": "5 requested app file paths returned 404; prior harness read"
+    },
+    "next_checkpoint": "SUPER-LAB-003: restore verified toolchain; build; verify semantics IDs on new APK and rerun full emulator acceptance",
+    "previous_checkpoint": "SUPER-LAB-001",
+    "previous_sha256": "3dab7af9ebae465cce57e718165fb6005b8b7912e6279da6e9342e4e2132f81c"
+  },
+  "historical_session_super_004": {
+    "checkpoint": "SUPER-LAB-004",
+    "base": "DALVETER_SUPER_LAB_002_SOURCE.zip",
+    "base_sha256": "7b23d165f81114e6a24d2515ced409fc59fe46059d1cff9250c62dbcea3d5d16",
+    "scope": "Historical emulator evidence replay, stable scroll selectors, verified Gradle ZIP importer, backup checks. Recovery 003 contains GitHub evidence only.",
+    "completed_tests": {
+      "python_lab": 36,
+      "backup_host_jvm": 19,
+      "offline_build_host": 14,
+      "gradle_import_host": 14,
+      "historical_evidence_replay": 4,
+      "device_for_this_revision": false
+    },
+    "current_session": {
+      "android_build_confirmed": false,
+      "device_tests_confirmed": false,
+      "github_evidence_run": 49112408772,
+      "direct_github_dns": "failed",
+      "gradle_distribution": "not acquired",
+      "new_device_tests": "not run"
+    },
+    "critical_blockers": [
+      "Android SDK, NDK, Gradle and dependency cache unavailable in current environment",
+      "No local KVM/Binder/QEMU or direct network access",
+      "Prior FINAL_01 CI acceptance gate failed; VISUAL_037 not validated on a device",
+      "Native AI runtime source and model not verified",
+      "Map data, actual GPS, restore, migrations, runtime performance, scientific and photo-license review remain open",
+      "Release signing and current RuStore compliance evidence not completed"
+    ]
+  },
+  "historical_session_super_006": {
+    "checkpoint": "SUPER-LAB-006",
+    "base_sha256": "8b42b0212083f4117a05745f9d6df29f250d832c7ed2ad7603b18b54890662b6",
+    "scope": "dependency inventory and CI probe"
+  },
+  "historical_session_super_007": {
+    "checkpoint": "SUPER-LAB-007",
+    "base_sha256": "8b42b0212083f4117a05745f9d6df29f250d832c7ed2ad7603b18b54890662b6",
+    "scope": "spherical navigation numerical stability, small area and date-line coverage; independent reference tests",
+    "tests": {
+      "reference_cases_passed": 563,
+      "reference_cases_failed": 0,
+      "baseline_reference_cases_failed": 34,
+      "navigation_jvm_passed": 40,
+      "route_area_jvm_passed": 22,
+      "coverage_legacy_suite": "interrupted by execution timeout; not counted"
+    },
+    "android_apk_build": "not run by user instruction",
+    "new_android_runtime_test": "not run",
+    "local_maven_mirror": "1742 files verified against Work manifest in prior restoration; build completeness not certified",
+    "remote_repository": "unchanged in this cycle",
+    "expenses_rub": 0
+  },
+  "historical_session_super_008": {
+    "checkpoint": "SUPER-LAB-008",
+    "base_sha256": "f84ced6fdc1f9621b1291a362038cf40674f31d74389f9ae3c504670383ac4ae",
+    "scope": "Strict backup JSON validation before parsing, bounded depth and duplicate keys, guarded embedded JSON and merge candidates",
+    "tests": {
+      "backup_host_jvm": 53,
+      "new_guard_scenarios": 34,
+      "regression_scenarios": 19,
+      "subset_kotlin_compilation": "PASS (4 files against SDK 35 android.jar; compile only)",
+      "android_build_confirmed": false,
+      "device_for_this_revision": false
+    },
+    "android_apk_build": "not run by user instruction",
+    "new_android_runtime_test": "not run",
+    "restore_execution": "remains fail-closed; cross-store transactional restore unverified",
+    "remote_repository": "unchanged",
+    "expenses_rub": 0
+  },
+  "historical_session_super_009": {
+    "checkpoint": "SUPER-LAB-009",
+    "base_sha256": "12b91efd17ce1ab8c45db5d1d1e1a69f431ecab4e8f89cc121f581017335055c",
+    "scope": "Banded OSA search suggestions with independent reference comparison; read-only SQLite journal integrity audit and exported schema tests; catalogue editorial audit",
+    "tests": {
+      "typo_distance_comparisons": 401994,
+      "bounds_cancellation": 3,
+      "knowledge_discovery_regression": 29,
+      "journal_sqlite_host": 12,
+      "catalog_host_tests": 43,
+      "catalog_audit_integrity_errors": 0,
+      "knowledge_repository_047": "timeout; not counted",
+      "android_build_confirmed": false,
+      "device_for_this_revision": false
+    },
+    "android_apk_build": "not run by user instruction",
+    "new_android_runtime_test": "not run",
+    "remote_repository": "unchanged",
+    "expenses_rub": 0,
+    "catalog_active": 684,
+    "catalog_needs_verification": 370,
+    "catalog_partially_verified": 314,
+    "catalog_missing_https_source": 349,
+    "catalog_with_cover": 133,
+    "sqlite_schema_unchanged": true
+  },
+  "historical_session_super_010": {
+    "checkpoint": "SUPER-LAB-010",
+    "tests": {
+      "knowledge_repository_host": 65,
+      "navigation_host": 41,
+      "weather_cache_host": 48,
+      "preview_host": 22,
+      "journal_sqlite_original": 12,
+      "journal_sqlite_write_guards": 11,
+      "catalog_host_tests": 43,
+      "catalog_audit_integrity_errors": 0,
+      "android_build_confirmed": false,
+      "device_for_this_revision": false
+    },
+    "android_build": "not run by user instruction",
+    "expenses_rub": 0,
+    "release_ready": false
+  },
+  "historical_session_super_011": {
+    "checkpoint": "SUPER-LAB-011",
+    "tests": {
+      "backup_host": 62,
+      "privacy_search_host": 61,
+      "checkpoint_restore_python": 23,
+      "ai_evidence_host": 200,
+      "photo_weather_host": 45,
+      "field_budget_host": 44,
+      "total_named_scenarios": 435,
+      "android_build_confirmed": false,
+      "device_for_this_revision": false
+    },
+    "android_build": "not run by user instruction",
+    "expenses_rub": 0,
+    "release_ready": false
+  }
+}
