@@ -1,0 +1,95 @@
+{
+  "checkpoint": "DALVETER_UNIFIED_010",
+  "test_groups": [
+    {
+      "id": "unified-010",
+      "scope": "Kotlin/JVM strict JSON, synthetic HTTPS redirect, apparent temperature, snapshot and map prefix",
+      "status": "PASS",
+      "scenarios": 39,
+      "log": "integration/verification/010/unified-010.log"
+    },
+    {
+      "id": "unified-009",
+      "scope": "Kotlin/JVM synthetic HTTP transport and ZIP regression",
+      "status": "PASS",
+      "scenarios": 26,
+      "log": "integration/verification/010/unified-009.log"
+    },
+    {
+      "id": "jvm",
+      "scope": "General pure Kotlin/JVM smoke tests; run before changes to unrelated modules",
+      "status": "PASS",
+      "scenarios": 128,
+      "log": "integration/verification/010/jvm.log"
+    },
+    {
+      "id": "backup-safety",
+      "scope": "Kotlin/JVM snapshot staging and verification regression, final changed code",
+      "status": "PASS",
+      "scenarios": 19,
+      "log": "integration/verification/010/backup-final.log"
+    },
+    {
+      "id": "knowledge",
+      "scope": "Python catalog structural and scoped evidence checks",
+      "status": "PASS",
+      "scenarios": 30,
+      "log": "integration/verification/010/knowledge.log"
+    },
+    {
+      "id": "project",
+      "scope": "Static XML/JSON/resource/schema and SQLite checks",
+      "status": "PASS",
+      "scenarios": 12,
+      "log": "integration/verification/010/project.log"
+    },
+    {
+      "id": "mbtiles",
+      "scope": "Host SQLite and sample image checks; synthetic MBTiles, not Android rendering",
+      "status": "PASS",
+      "scenarios": 34,
+      "log": "integration/verification/010/mbtiles.log"
+    },
+    {
+      "id": "met-forecast",
+      "scope": "Kotlin/JVM MET adapter/response/cache regression",
+      "status": "PASS",
+      "scenarios": 79,
+      "log": "integration/verification/010/met-forecast.log"
+    },
+    {
+      "id": "unified-008",
+      "scope": "Kotlin/JVM map orphan and retry regression",
+      "status": "PASS",
+      "scenarios": 28,
+      "log": "integration/verification/010/unified-008.log"
+    }
+  ],
+  "total_executed_scenarios": 395,
+  "count_note": "Final completed case executions, not unique features. Overlap possible. Initial backup repeat not counted; initial failed knowledge run preserved separately and superseded by final 30. 128 host JVM cases ran before changes to unrelated modules. 82 vector checks and catalog audit separate. No all-suite run claimed.",
+  "asset_checks": {
+    "count": 82,
+    "new": 2,
+    "errors": 0,
+    "scope": "Byte equality, references, XML; not AAPT2",
+    "log": "integration/verification/010/vectors.log"
+  },
+  "catalog_structural_audit": "PASS; revision 32; 0 integrity errors",
+  "initial_failures": [
+    {
+      "group": "knowledge",
+      "description": "Historical test expected cold-water card to remain unverified, superseded by partial official source review. Replaced only superseded assertion with scoped evidence test; other unavailable source assertions retained.",
+      "log": "integration/verification/010/knowledge-initial.log"
+    }
+  ],
+  "android_build": "BLOCKED: SDK/Gradle/NDK and local native sources absent",
+  "android_lint": "NOT_RUN",
+  "android_ui_and_device": "NOT_RUN",
+  "robolectric": "NOT_RUN",
+  "weather_live": "NOT_RUN; provider disabled",
+  "native_inference": "NOT_RUN",
+  "complete_restore_android": "BLOCKED; fail-closed",
+  "real_map_tiles_gps": "NOT_RUN",
+  "catalog_editorial_review": "1 scoped safety review; 0 fully verified; 163 priority remain",
+  "not_run": "Other local suites not listed, Android build/device/UI, Lint, JNI, actual network and restore"
+}

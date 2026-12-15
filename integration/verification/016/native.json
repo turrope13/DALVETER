@@ -1,0 +1,93 @@
+{
+  "mode": "native",
+  "versions": {
+    "agp": "8.7.3",
+    "kotlin": "2.0.21",
+    "ksp": "2.0.21-1.0.28",
+    "composeBom": "2024.12.01",
+    "activity": "1.9.3",
+    "mapsforge": "0.25.0",
+    "androidsvg": "1.4",
+    "room": "2.6.1",
+    "junit": "4.13.2",
+    "androidxTest": "1.6.1",
+    "robolectric": "4.14.1"
+  },
+  "compileSdk": "35",
+  "ndk": "26.3.11579264",
+  "cmake": "3.22.1",
+  "checks": {
+    "jdk": {
+      "ok": true,
+      "detail": "openjdk version \"17.0.21.1\" 2026-11-17 LTS",
+      "required": true
+    },
+    "java_compiler": {
+      "ok": true,
+      "detail": "/workspace/scratch/env/jdk/bin/javac",
+      "required": true
+    },
+    "wrapper": {
+      "ok": true,
+      "detail": "https\\://services.gradle.org/distributions/gradle-8.9-bin.zip",
+      "required": true
+    },
+    "sdk": {
+      "ok": true,
+      "detail": "/workspace/scratch/env/sdk",
+      "required": true
+    },
+    "platform": {
+      "ok": true,
+      "detail": "platforms/android-35/android.jar",
+      "required": true
+    },
+    "build_tools": {
+      "ok": false,
+      "detail": "build-tools/34.0.0/aapt2",
+      "required": true
+    },
+    "adb": {
+      "ok": false,
+      "detail": "platform-tools/adb",
+      "required": false
+    },
+    "emulator": {
+      "ok": false,
+      "detail": "emulator/emulator",
+      "required": false
+    },
+    "ndk": {
+      "ok": false,
+      "detail": "ndk/26.3.11579264/source.properties",
+      "required": true
+    },
+    "cmake": {
+      "ok": false,
+      "detail": "cmake/3.22.1/bin/cmake",
+      "required": true
+    },
+    "ninja": {
+      "ok": false,
+      "detail": "cmake/3.22.1/bin/ninja",
+      "required": true
+    },
+    "llama_sources": {
+      "ok": false,
+      "detail": "Pinned local source tree required; no network fetch",
+      "required": true
+    },
+    "gradle_cached": {
+      "ok": false,
+      "detail": "Wrapper cache only. Use a local Gradle 8.9 installation to avoid remote redirects.",
+      "required": false
+    },
+    "dependency_cache": {
+      "ok": true,
+      "detail": "Cache presence only, not completeness",
+      "required": false
+    }
+  },
+  "ready_to_attempt": false,
+  "android_build_confirmed": false
+}
