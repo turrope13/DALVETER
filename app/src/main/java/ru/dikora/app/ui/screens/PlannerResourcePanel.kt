@@ -1,0 +1,87 @@
+package ru.dikora.app.ui.screens
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import ru.dikora.app.data.planner.*
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.util.Locale
+
+@Composable
+internal fun PlannerResourcePanel(plan: PlannerPlan, saving: Boolean, onSave: (TripResourceProfile?, TripResourceProfile?) -> Unit) {
+    val stored = plan.resourceProfile
+    val initial = stored ?: TripResourceProfile()
+    var expanded by rememberSaveable(plan.id) { mutableStateOf(false) }
+    var participants by remember(plan.id, stored) { mutableStateOf(initial.participants.toString()) }
+    var water by remember(plan.id, stored) { mutableStateOf(initial.waterRate?.toPlainString().orEmpty()) }
+    var food by remember(plan.id, stored) { mutableStateOf(initial.foodRate?.toPlainString().orEmpty()) }
+    var cost by remember(plan.id, stored) { mutableStateOf(initial.costRate?.toPlainString().orEmpty()) }
+    var reserve by remember(plan.id, stored) { mutableStateOf(initial.reservePercent.toString()) }
+    var waterStock by remember(plan.id, stored) { mutableStateOf(initial.waterStock?.toPlainString().orEmpty()) }
+    var foodStock by remember(plan.id, stored) { mutableStateOf(initial.foodStock?.toPlainString().orEmpty()) }
+    var budgetStock by remember(plan.id, stored) { mutableStateOf(initial.budgetStock?.toPlainString().orEmpty()) }
+    var fixedCost by remember(plan.id, stored) { mutableStateOf(initial.fixedCost?.toPlainString().orEmpty()) }
+    val end = plannedExpeditionEnd(plan.startsAt, plan.durationMinutes)
+    val endLabel = end?.let { Instant.ofEpochMilli(it).atZone(ZoneId.systemDefault())
+        .format(DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm", Locale.ROOT)) }
+    Text("Плановое окончание: ${endLabel ?: "не рассчитано"}", style = MaterialTheme.typography.bodySmall)
+    TextButton(onClick = { expanded = !expanded }) { Text(if (expanded) "Скрыть расчёт ресурсов" else "Рассчитать ресурсы группы") }
+    Text(if (stored == null) "Параметры ресурсов не сохранены" else "Параметры ресурсов сохранены в плане", style = MaterialTheme.typography.bodySmall)
+    if (expanded) {
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text("Расчёт по вашим нормам на человека за 24 часа. Не является рекомендацией по безопасному запасу воды или питания.", style = MaterialTheme.typography.bodySmall)
+            OutlinedTextField(participants, { participants = it.take(4) }, label = { Text("Участников (1–1000)") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(water, { water = it.take(12) }, label = { Text("Вода, л/чел./сутки") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(food, { food = it.take(12) }, label = { Text("Еда, кг/чел./сутки") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(cost, { cost = it.take(12) }, label = { Text("Расходы, ₽/чел./сутки") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(reserve, { reserve = it.take(3) }, label = { Text("Резерв, % (0–100)") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(fixedCost, { fixedCost = it.take(12) }, label = { Text("Разовые расходы группы, ₽") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+            // Keep stock inputs visible even when the target is unknown or another field is invalid.
+            val profile = parseTripResourceProfile(participants, water, food, cost, reserve, waterStock, foodStock, budgetStock, fixedCost)
+            val result = profile?.let { estimateTripProfile(plan.durationMinutes, it) }
+            val percent = profile?.reservePercent
+            if (result == null) Text("Проверьте числовые значения.", color = MaterialTheme.colorScheme.error)
+            else {
+                Text("Человеко-суток: ${result.participantDays.toPlainString()}", style = MaterialTheme.typography.titleSmall)
+                Text("Вода: ${result.waterLiters?.toPlainString()?.plus(" л") ?: "норма не задана"}")
+                Text("Еда: ${result.foodKilograms?.toPlainString()?.plus(" кг") ?: "норма не задана"}")
+                Text("${if (profile?.budgetIsPartial == true) "Известная часть расходов" else "Расходы"}: ${result.budget?.toPlainString()?.plus(" ₽") ?: "норма не задана"}")
+                Text("Резерв $percent% включён в указанные нормы и расходы. Если часть расходов не задана, итог неполный.", style = MaterialTheme.typography.bodySmall)
+            }
+            Text("Сверка с имеющимися запасами", style = MaterialTheme.typography.titleSmall)
+            ExpeditionStockField("Вода", "л", waterStock, { waterStock = it }, result?.waterLiters)
+            ExpeditionStockField("Еда", "кг", foodStock, { foodStock = it }, result?.foodKilograms)
+            ExpeditionStockField("Бюджет", "₽", budgetStock, { budgetStock = it }, result?.budget, profile?.budgetIsPartial == true)
+            Button(onClick = { onSave(profile, stored) }, enabled = profile != null && profile != stored && !saving, modifier = Modifier.fillMaxWidth()) { Text("Сохранить параметры ресурсов") }
+            if (stored != null) {
+                var confirmReset by remember(plan.id, stored) { mutableStateOf(false) }
+                TextButton(onClick = { confirmReset = true }, enabled = !saving) { Text("Удалить сохранённые параметры") }
+                if (confirmReset) AlertDialog(onDismissRequest = { confirmReset = false }, title = { Text("Удалить параметры ресурсов?") },
+                    text = { Text("План и снаряжение останутся без изменений.") },
+                    confirmButton = { TextButton(enabled = !saving, onClick = { confirmReset = false; onSave(null, stored) }) { Text("Удалить") } },
+                    dismissButton = { TextButton(onClick = { confirmReset = false }) { Text("Отмена") } })
+            }
+            Text("Несохранённые изменения могут быть потеряны при закрытии экрана. Расчёт не изменяет список снаряжения.", style = MaterialTheme.typography.bodySmall)
+        }
+    }
+}
+
+@Composable
+private fun ExpeditionStockField(label: String, units: String, raw: String, onChange: (String) -> Unit, target: java.math.BigDecimal?, partialTarget: Boolean = false) {
+    OutlinedTextField(raw, { onChange(it.take(12)) }, label = { Text("$label: в наличии, $units") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+    val comparison = compareExpeditionStock(target, parseExpeditionRate(raw))
+    when {
+        raw.isBlank() -> Text("Наличие не указано", style = MaterialTheme.typography.bodySmall)
+        parseExpeditionRate(raw) == null -> Text("Проверьте количество", color = MaterialTheme.colorScheme.error)
+        comparison == null -> Text("Расчётная цель не задана или неверна", style = MaterialTheme.typography.bodySmall)
+        comparison.deficit.signum() > 0 -> Text("До расчётной цели не хватает ${if (partialTarget) "как минимум " else ""}${comparison.deficit.stripTrailingZeros().toPlainString()} $units", color = MaterialTheme.colorScheme.error)
+        partialTarget -> Text("Известная часть покрыта. Полный бюджет не подтверждён: укажите обе статьи расходов.", style = MaterialTheme.typography.bodySmall)
+        comparison.surplus.signum() > 0 -> Text("Сверх расчётной цели: ${comparison.surplus.stripTrailingZeros().toPlainString()} $units")
+        else -> Text("Совпадает с расчётной целью")
+    }
+}

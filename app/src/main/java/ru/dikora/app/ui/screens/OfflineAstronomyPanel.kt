@@ -1,0 +1,144 @@
+package ru.dikora.app.ui.screens
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedCard
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.delay
+import ru.dikora.app.R
+import ru.dikora.app.data.weather.DaylightKind
+import ru.dikora.app.data.weather.ApproxMoonPhase
+import ru.dikora.app.data.weather.WeatherLocation
+import ru.dikora.app.data.weather.estimateMoonPhase
+import ru.dikora.app.data.weather.estimateSolarDay
+import ru.dikora.app.data.weather.localMeanSolarDate
+import ru.dikora.app.ui.theme.DalveterAssetIcon
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.saveable.rememberSaveable
+import ru.dikora.app.data.weather.estimateCivilTwilight
+import ru.dikora.app.data.weather.daylightMinutes
+import ru.dikora.app.data.weather.solarDateForCivilDay
+import java.time.ZoneId
+import java.time.Instant
+import java.time.format.DateTimeFormatter
+import java.util.Locale
+
+@Composable
+internal fun OfflineAstronomyPanel(location: WeatherLocation?) {
+    val now by produceState(Instant.now()) {
+        while (true) { value = Instant.now(); delay(60_000L) }
+    }
+    val lat = location?.latitude
+    val lon = location?.longitude
+    val zones = remember {
+        listOf("UTC" to "UTC", "Europe/Kaliningrad" to "Калининград", "Europe/Moscow" to "Москва",
+            "Europe/Samara" to "Самара", "Asia/Yekaterinburg" to "Екатеринбург", "Asia/Omsk" to "Омск",
+            "Asia/Krasnoyarsk" to "Красноярск", "Asia/Irkutsk" to "Иркутск", "Asia/Yakutsk" to "Якутск",
+            "Asia/Vladivostok" to "Владивосток", "Asia/Magadan" to "Магадан",
+            "Asia/Kamchatka" to "Камчатка", "Asia/Anadyr" to "Анадырь")
+    }
+    var selected by rememberSaveable(location?.id) { mutableIntStateOf(0) }
+    var shift by rememberSaveable(location?.id) { mutableIntStateOf(0) }
+    var choosing by remember { mutableStateOf(false) }
+    val zone = remember(selected) { ZoneId.of(zones[selected].first) }
+    val civilDate = now.atZone(zone).toLocalDate().plusDays(shift.toLong())
+    val date = lon?.let { if (selected == 0) localMeanSolarDate(now, it)?.plusDays(shift.toLong())
+        else solarDateForCivilDay(civilDate, it, zone) }
+    val twilight = remember(date, lat, lon) {
+        if (date != null && lat != null) estimateCivilTwilight(date, lat, lon) else null
+    }
+    val estimate = remember(date, lat, lon) { if (date != null && lat != null) estimateSolarDay(date, lat, lon) else null }
+    val phase = remember(civilDate, zone, shift, now) { estimateMoonPhase(when {
+        shift == 0 -> now
+        selected == 0 -> now.plusSeconds(shift * 86400L)
+        else -> civilDate.atTime(12, 0).atZone(zone).toInstant()
+    }) }
+    val fmt = remember(zone) { DateTimeFormatter.ofPattern("dd.MM HH:mm XXX", Locale.ROOT).withZone(zone) }
+    OutlinedCard(Modifier.fillMaxWidth().padding(top = 8.dp)) {
+        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+            Text("Солнце и Луна · офлайн", style = MaterialTheme.typography.titleSmall)
+            androidx.compose.foundation.layout.Box {
+                TextButton(onClick = { choosing = true }) { Text("Часовой пояс · " + zones[selected].second) }
+                DropdownMenu(expanded = choosing, onDismissRequest = { choosing = false }) {
+                    zones.forEachIndexed { index, item ->
+                        DropdownMenuItem(text = { Text(item.second) }, onClick = {
+                            selected = index
+                            choosing = false
+                        })
+                    }
+                }
+            }
+            Row(Modifier.horizontalScroll(rememberScrollState()), verticalAlignment = Alignment.CenterVertically) {
+                TextButton(enabled = shift > -365, onClick = { shift-- }) { Text("−1 день") }
+                TextButton(onClick = { shift = 0 }) { Text("Сегодня") }
+                TextButton(enabled = shift < 365, onClick = { shift++ }) { Text("+1 день") }
+            }
+            Text(if (selected == 0 && date != null) "Солнечная дата · $date" else "Дата · $civilDate",
+                style = MaterialTheme.typography.labelMedium)
+            when (estimate?.kind) {
+                null -> Text("Для восхода и заката нужны координаты сохранённого места (широта до 89°).", style = MaterialTheme.typography.bodySmall)
+                DaylightKind.CONTINUOUS_DAY -> Text("Расчёт: непрерывный день")
+                DaylightKind.CONTINUOUS_NIGHT -> Text("Расчёт: непрерывная ночь")
+                DaylightKind.NEAR_POLAR_TRANSITION -> Text("Около полярного перехода: время восхода и заката не определяем.")
+                DaylightKind.NORMAL -> {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        DalveterAssetIcon(R.drawable.dv_weather_condition_sunrise, modifier = Modifier.size(20.dp))
+                        Text("Восход: ${estimate?.sunrise?.let { fmt.format(it) } ?: "—"}")
+                    }
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        DalveterAssetIcon(R.drawable.dv_weather_condition_sunset, modifier = Modifier.size(20.dp))
+                        Text("Закат: ${estimate?.sunset?.let { fmt.format(it) } ?: "—"}")
+                    }
+                }
+            }
+            estimate?.daylightMinutes()?.let { minutes ->
+                Text("Световой день · ${minutes / 60} ч ${minutes % 60} мин")
+            }
+            when (twilight?.kind) {
+                DaylightKind.NORMAL -> {
+                    Text("Гражданский рассвет · " + fmt.format(twilight.sunrise))
+                    Text("Конец сумерек · " + fmt.format(twilight.sunset))
+                }
+                DaylightKind.CONTINUOUS_DAY -> Text("Солнце весь день выше −6°. Темнее гражданских сумерек не становится.")
+                DaylightKind.CONTINUOUS_NIGHT -> Text("Солнце не поднимается до −6°. Гражданского рассвета нет.")
+                DaylightKind.NEAR_POLAR_TRANSITION -> Text("На границе полярных сумерек точное время не определено.")
+                null -> Unit
+            }
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                val icon = when (phase) {
+                    ApproxMoonPhase.NEW -> R.drawable.dv_weather_moon_new
+                    ApproxMoonPhase.WAXING_CRESCENT -> R.drawable.dv_weather_moon_waxing_crescent
+                    ApproxMoonPhase.FIRST_QUARTER -> R.drawable.dv_weather_moon_first_quarter
+                    ApproxMoonPhase.WAXING_GIBBOUS -> R.drawable.dv_weather_moon_waxing_gibbous
+                    ApproxMoonPhase.FULL -> R.drawable.dv_weather_moon_full
+                    ApproxMoonPhase.WANING_GIBBOUS -> R.drawable.dv_weather_moon_waning_gibbous
+                    ApproxMoonPhase.LAST_QUARTER -> R.drawable.dv_weather_moon_last_quarter
+                    ApproxMoonPhase.WANING_CRESCENT -> R.drawable.dv_weather_moon_waning_crescent
+                    null -> null
+                }
+                icon?.let { DalveterAssetIcon(it, modifier = Modifier.size(24.dp)) }
+                Text("Фаза Луны: ${phase?.label ?: "не рассчитана"}", style = MaterialTheme.typography.bodyMedium)
+            }
+            Text("Приближённый астрономический расчёт, не прогноз погоды. Выберите пояс места вручную. Z означает UTC. Рельеф и облачность не учтены. Не используйте для решений о безопасности, времени возвращения или разрешённых сроках охоты.", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}

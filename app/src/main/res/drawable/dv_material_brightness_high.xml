@@ -1,0 +1,5 @@
+<!-- Google Material Design Icons, Apache-2.0. Adapted from source SVG. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+  <path android:fillColor="#FF000000" android:pathData="M 20 8.69 V 4 h -4.69 L 12 .69 L 8.69 4 H 4 v 4.69 L .69 12 L 4 15.31 V 20 h 4.69 L 12 23.31 L 15.31 20 H 20 v -4.69 L 23.31 12 L 20 8.69 z m -2 5.79 V 18 h -3.52 L 12 20.48 L 9.52 18 H 6 v -3.52 L 3.52 12 L 6 9.52 V 6 h 3.52 L 12 3.52 L 14.48 6 H 18 v 3.52 L 20.48 12 L 18 14.48 z M 12 6 c -3.31 0 -6 2.69 -6 6 s 2.69 6 6 6 s 6 -2.69 6 -6 s -2.69 -6 -6 -6 z m 0 10 c -2.21 0 -4 -1.79 -4 -4 s 1.79 -4 4 -4 s 4 1.79 4 4 s -1.79 4 -4 4 z" />
+  <path android:fillColor="#FF000000" android:pathData="M 9.5 12 A 2.5 2.5 0 1 0 14.5 12 A 2.5 2.5 0 1 0 9.5 12 Z" />
+</vector>
