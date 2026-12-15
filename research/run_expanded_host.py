@@ -3,6 +3,7 @@
 import argparse, json, subprocess
 from pathlib import Path
 GROUPS = {
+  "backup": ["cycle-092", "backup-safety"],
   "maps": [
     "route-area",
     "route-tile-estimate",

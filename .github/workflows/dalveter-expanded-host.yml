@@ -7,6 +7,11 @@ on:
       - 'research/run_expanded_host.py'
       - 'app/src/main/java/ru/dikora/app/data/map/PersonalTrackStore.kt'
       - 'scripts/local/PersonalTrackStoreChecks.kt'
+      - 'app/src/main/java/ru/dikora/app/data/backup/**'
+      - 'scripts/local/Cycle092Checks.kt'
+      - 'scripts/local/BackupSafetyChecks.kt'
+      - 'scripts/local/check-cycle-092.sh'
+      - 'scripts/local/check-backup-safety.sh'
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,7 +25,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [maps, tracks, field, data]
+        group: [maps, tracks, field, data, backup]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:

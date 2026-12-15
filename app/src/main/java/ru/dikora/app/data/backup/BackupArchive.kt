@@ -3049,7 +3049,7 @@ internal object ZipSecurityAuditor {
                 val diskStart = reader.readU16()
                 val intAttr = reader.readU16()
                 val extAttr = reader.readU32()
-                val localOffset = reader.readU32()
+                val declaredLocalOffset = reader.readU32()
                 if (!metadataBudget.consume(46, nameLen, extraLen, commentLen)) return auditError("Слишком много метаданных ZIP", limitsStatus = BackupVerificationStatus.INVALID)
 
                 if (nameLen !in 1..BackupArchiveManager.MAX_PATH_LENGTH) return auditError("Недопустимая длина имени Central Directory", structureStatus = BackupVerificationStatus.INVALID)
@@ -3059,6 +3059,10 @@ internal object ZipSecurityAuditor {
 
                 val cdExtraBytes = ByteArray(extraLen)
                 if (!reader.readExact(cdExtraBytes)) return auditError("Неожиданный конец потока при чтении extra field в Central Directory", structureStatus = BackupVerificationStatus.INVALID)
+
+                // Per-entry sizes are bounded below ZIP64 size sentinels; only large
+                // archive offsets need the ZIP64 extended information field.
+                val localOffset = resolveZipLocalOffset(declaredLocalOffset, cdUSize, cdCSize, cdExtraBytes)
 
                 val cdCommentBytes = ByteArray(commentLen)
                 if (!reader.readExact(cdCommentBytes)) return auditError("Неожиданный конец потока при чтении комментария в Central Directory", structureStatus = BackupVerificationStatus.INVALID)
@@ -3086,51 +3090,11 @@ internal object ZipSecurityAuditor {
             }
 
             val actualCdSize = reader.position - cdStartOffset
-            // 3. Optional Zip64 EOCD Record and Locator
-            if (reader.peekU32() == 0x06064b50L) {
-                reader.readU32() // consume 0x06064b50
-                val recordSize = reader.readU64()
-                if (recordSize !in 44L..65536L) return auditError("Недопустимый размер Zip64 EOCD", limitsStatus = BackupVerificationStatus.INVALID)
-                if (!reader.readExact(ByteArray(recordSize.toInt()))) return auditError("Неполная запись Zip64 EOCD", structureStatus = BackupVerificationStatus.INVALID)
-            }
-            if (reader.peekU32() == 0x07064b50L) {
-                reader.readU32() // consume 0x07064b50
-                val locatorBuf = ByteArray(16)
-                if (!reader.readExact(locatorBuf)) return auditError("Неполный Zip64 locator", structureStatus = BackupVerificationStatus.INVALID)
-            }
+            // Bind all end records (including ZIP64 sentinels) to the observed directory.
+            readZipDirectoryEnd(reader, centralHeaders.size.toLong(), actualCdSize, cdStartOffset)
 
-            // 4. End of Central Directory (EOCD)
-            val eocdSig = reader.peekU32()
-            if (eocdSig != 0x06054b50L) {
-                return auditError("Отсутствует или повреждена запись End of Central Directory (EOCD)", structureStatus = BackupVerificationStatus.INVALID)
-            }
-            reader.readU32() // consume 0x06054b50
-            val diskNumber = reader.readU16()
-            val cdStartDisk = reader.readU16()
-            val cdEntriesThisDisk = reader.readU16()
-            val totalCdEntries = reader.readU16()
-            val cdSize = reader.readU32()
-            val cdOffsetDeclared = reader.readU32()
-            val commentLen = reader.readU16()
-            val commentBytes = ByteArray(commentLen)
-            if (!reader.readExact(commentBytes)) return auditError("Неполный комментарий EOCD", structureStatus = BackupVerificationStatus.INVALID)
-            if (diskNumber != 0 || cdStartDisk != 0 || cdEntriesThisDisk != totalCdEntries) return auditError("Многотомные ZIP архивы не поддерживаются", structureStatus = BackupVerificationStatus.INVALID)
-            if (cdSize != actualCdSize && cdSize != 0xFFFFFFFFL) return auditError("Неверный размер Central Directory", structureStatus = BackupVerificationStatus.INVALID)
-
-            // 5. Check for trailing garbage
-            if (reader.read() != -1) {
-                return auditError("Архив содержит несанкционированные данные после End of Central Directory (trailing garbage)", structureStatus = BackupVerificationStatus.INVALID)
-            }
-
-            // 6. Cross-Validation between local headers and Central Directory
             if (localHeaders.size != centralHeaders.size) {
-                return auditError("Несовпадение количества записей: локальные заголовки (${localHeaders.size}) != Central Directory (${centralHeaders.size})", structureStatus = BackupVerificationStatus.INVALID)
-            }
-            if (totalCdEntries != centralHeaders.size && totalCdEntries != 0xFFFF) {
-                return auditError("Несовпадение количества записей в EOCD ($totalCdEntries) и Central Directory (${centralHeaders.size})", structureStatus = BackupVerificationStatus.INVALID)
-            }
-            if (cdOffsetDeclared != cdStartOffset && cdOffsetDeclared != 0xFFFFFFFFL) {
-                return auditError("Несовпадение смещения Central Directory: заявлено $cdOffsetDeclared, фактически $cdStartOffset", structureStatus = BackupVerificationStatus.INVALID)
+                return auditError("Несовпадение количества локальных и центральных заголовков ZIP", structureStatus = BackupVerificationStatus.INVALID)
             }
 
             val localByName = localHeaders.associateBy { it.name }
@@ -3153,7 +3117,7 @@ internal object ZipSecurityAuditor {
                 if (central.compressedSize != auditEntry.compressedSize) {
                     return auditError("Несовпадение сжатого размера в Central Directory для ${central.name}", structureStatus = BackupVerificationStatus.INVALID)
                 }
-                if (central.localHeaderOffset != local.offset && central.localHeaderOffset != 0xFFFFFFFFL) {
+                if (central.localHeaderOffset != local.offset) {
                     return auditError("Несовпадение смещения локального заголовка в Central Directory для ${central.name}: заявлено ${central.localHeaderOffset}, фактически ${local.offset}", structureStatus = BackupVerificationStatus.INVALID)
                 }
             }
