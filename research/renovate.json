@@ -1,0 +1,27 @@
+{
+  "extends": [
+    "config:recommended"
+  ],
+  "enabledManagers": [
+    "gradle",
+    "github-actions",
+    "pip_requirements"
+  ],
+  "dependencyDashboard": false,
+  "automerge": false,
+  "prConcurrentLimit": 2,
+  "prHourlyLimit": 1,
+  "packageRules": [
+    {
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "enabled": false
+    }
+  ],
+  "ignorePaths": [
+    "research/upstream/**",
+    "**/fixtures/**"
+  ],
+  "semanticCommits": "enabled"
+}
