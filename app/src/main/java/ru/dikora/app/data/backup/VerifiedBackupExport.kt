@@ -104,18 +104,27 @@ private class CheckedValidationInput(
     input: InputStream,
     private val checkCancellation: () -> Unit
 ) : FilterInputStream(input) {
-    private var failure: Throwable? = null
+    private var failure: Exception? = null
+    private var interrupted = false
 
     private inline fun <T> guardedRead(block: () -> T): T {
         requireHealthy()
+        var completed = false
         return try {
             checkCancellation()
             val result = block()
             checkCancellation()
+            completed = true
             result
-        } catch (error: Throwable) {
+        } catch (error: IOException) {
             failure = error
             throw error
+        } catch (error: RuntimeException) {
+            failure = error
+            throw error
+        } finally {
+            // Even an unexpected Error caught by the validator must poison this stream.
+            if (!completed) interrupted = true
         }
     }
 
@@ -125,7 +134,10 @@ private class CheckedValidationInput(
     override fun skip(n: Long): Long = guardedRead { super.skip(n) }
     override fun reset() = guardedRead { super.reset() }
 
-    fun requireHealthy() { failure?.let { throw it } }
+    fun requireHealthy() {
+        failure?.let { throw it }
+        if (interrupted) throw IOException("Проверка временного архива была прервана.")
+    }
 }
 
 private fun createStagedBackup(
@@ -159,8 +171,10 @@ internal fun verifiedBackupExport(
     checkCancellation()
     val directory = Files.createTempDirectory(checkedRestoreRoot(cacheRoot), "backup-export-")
     val staged = directory.resolve("archive.zip")
-    fun evidence(limit: Long = maxBytes, output: OutputStream? = null) =
-        Files.newInputStream(staged, LinkOption.NOFOLLOW_LINKS).use { backupByteEvidence(it, limit, output, checkCancellation) }
+    fun evidence(limit: Long, output: OutputStream? = null) =
+        Files.newInputStream(staged, LinkOption.NOFOLLOW_LINKS).use {
+            backupByteEvidence(it, limit, output, checkCancellation)
+        }
     // use() preserves a primary failure (including cancellation) and suppresses a
     // secondary cleanup failure. On success a cleanup error still fails the export.
     val cleanup = Closeable {

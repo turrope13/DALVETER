@@ -17,6 +17,7 @@ on:
       - 'scripts/local/FieldBudgetChecks.kt'
       - 'scripts/local/check-field-budget.sh'
       - 'app/src/main/java/ru/dikora/app/data/LocalStore.kt'
+      - 'app/src/main/java/ru/dikora/app/data/SavedPlaceDocumentCodec.kt'
       - 'app/src/main/java/ru/dikora/app/data/LegacyTripDocument.kt'
       - 'app/src/main/java/ru/dikora/app/data/ConfirmedPreferenceWrite.kt'
       - 'app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeReaderPreferences.kt'

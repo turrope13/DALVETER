@@ -134,5 +134,36 @@ fun main() {
             check(error === failure)
         }
     }
+    test("unexpected error caught by validator cannot authorize export") {
+        scenario { root ->
+            val fatal = AssertionError("unexpected validator failure")
+            var cancel = false
+            val error = runCatching {
+                verifiedBackupExport(root, bytes.size.toLong(), { it.write(bytes) }, { input ->
+                    cancel = true
+                    check(runCatching { input.read() }.exceptionOrNull() === fatal)
+                    cancel = false
+                }, { error("unexpected destination") }, { error("unexpected readback") },
+                    { if (cancel) throw fatal })
+            }.exceptionOrNull()
+            check(error is IOException)
+        }
+    }
+    test("validation cancellation retains exact error on subsequent reads") {
+        scenario { root ->
+            val failure = CancellationException("cancel once")
+            var cancel = false
+            val error = runCatching {
+                verifiedBackupExport(root, bytes.size.toLong(), { it.write(bytes) }, { input ->
+                    cancel = true
+                    check(runCatching { input.read() }.exceptionOrNull() === failure)
+                    cancel = false
+                    check(runCatching { input.read() }.exceptionOrNull() === failure)
+                }, { error("unexpected destination") }, { error("unexpected readback") },
+                    { if (cancel) throw failure })
+            }.exceptionOrNull()
+            check(error === failure)
+        }
+    }
     println("Verified backup export: $count scenarios passed")
 }

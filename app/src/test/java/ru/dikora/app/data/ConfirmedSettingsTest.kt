@@ -68,6 +68,21 @@ class ConfirmedSettingsTest {
         assertTrue(LocalStore(prefs).isDarkTheme)
     }
 
+    @Test fun malformedOptionalSettingsDoNotCrashOrRewriteStoredValues() {
+        val prefs = preferences()
+        check(prefs.edit().putString("dark_theme", "legacy").putInt("welcome_complete", 1)
+            .putString("unrelated", "keep").commit())
+        val store = LocalStore(prefs)
+        assertFalse(store.isDarkTheme)
+        assertFalse(store.hasCompletedWelcome)
+        assertEquals("legacy", prefs.getString("dark_theme", null))
+        assertEquals(1, prefs.getInt("welcome_complete", 0))
+        assertEquals("keep", prefs.getString("unrelated", null))
+        assertEquals(PreferenceWriteResult.CONFIRMED, store.saveDarkTheme(true))
+        assertTrue(store.isDarkTheme)
+        assertEquals(1, prefs.getInt("welcome_complete", 0))
+    }
+
     @Test fun readerScaleBlocksInvalidAndExclusiveWrites() {
         val prefs = context.getSharedPreferences(
             KnowledgeReaderPreferences.PREFERENCES_NAME, Context.MODE_PRIVATE
