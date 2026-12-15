@@ -1,0 +1,27 @@
+# DALVETER Super Lab — handoff
+
+## Workflow
+1. Use the current Super Lab branch and compare with main before every integration.
+2. Read root AGENTS.md; run the smallest relevant host test, then the broader regression group.
+3. Use Context Mode for bounded reads and test summaries. Its MCP server passed a synthetic functional probe; actual OpenCode model-driven tool hooks and token savings remain unverified.
+4. Preserve all raw findings. Detekt per-rule budget blocks count increases but does not detect same-count replacements. ktlint remains a separate failing formatting baseline. Do not bulk-format the app or suppress findings for a green badge.
+5. Run the integration preflight, source provenance, security checks and relevant host regressions. Record commit and run URL, and distinguish PASS, FAIL, BLOCKED and NOT_RUN.
+6. Do not execute Android packaging before the authorized release stage; no paid service, runner or model. Do not automatically merge generated code. No arbitrary shell commands through research/host_plan.py.
+
+## Validated tools and evidence
+- Context Mode/OpenCode installation, doctor and independent MCP probe: runs 49570645373 and 49572244907. No model call.
+- Host regression: 22/22 groups run 49574024869; 19/19 additional group runs 49576202567; 12/12 deep group runs 49579280126. These are 53 successful group executions across historical runs, not necessarily 53 distinct groups.
+- Native host sanitizers: 49574965366; ARM64 syntax-only JNI and exact NDK: 49575758400. No linked Android binary.
+- Dependency OSV direct Maven: 23/23 declared libraries, no returned advisories, run 49575659975. pip-audit direct Pillow and Renovate validator: 49577243857. Renovate bot not activated.
+- Actionlint, ShellCheck, Zizmor, Ruff, Semgrep, Gitleaks: individual run evidence in cycle reports. MobSFscan source-only: run 49580576326, one ERROR rule requires review.
+- Detekt regression count gate: run 49579925361, raw analyzer exit 2, 14037 findings retained, no increases; not a clean codebase.
+- Source catalogue: 97 entries (13 verified revision/root license, 83 candidates, one license review pending), 36 archived source files checked. Discovery run 49580322201 surfaced nine unreviewed candidates; results are metadata only.
+- Deterministic host-plan smoke: 49580066998. Not an autonomous AI agent.
+
+## Security and release blockers
+- MobSFscan android_task_hijacking2: source manifest currently allows Android API 26+ via Gradle and has one exported launcher. Android official guidance https://developer.android.com/privacy-and-security/risks/strandhogg recommends minimum API 30 to fully mitigate the OS-level StrandHogg variants. Do not change minSdk or claim mitigation without compatibility decision and device testing. Source-manifest policy is a limited regression check, not a cure or merged-manifest verification.
+- All actual Android packaging, emulator/device smoke, merged manifest, Android native linking and release readiness checks are deferred per user instruction.
+- Existing Kotlin debt and upstream component license checks remain open. GeographicLib is a reference test only, not vendored.
+- No verified free model/provider for unattended coding, no actual autonomous code generation or confirmed token savings. Never use paid credentials by default.
+- Public standard hosted runners used, billing not independently inspected. Tool installations are per-job. Most triggers are intentionally scoped to the Super Lab branch; activate main triggers only after review.
+- Draft PR #2 is the integration vehicle. Do not merge solely because source preflight passes.
