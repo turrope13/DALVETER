@@ -1,0 +1,33 @@
+name: DALVETER Kotlin static analysis
+on:
+  workflow_dispatch:
+    inputs:
+      detekt_sha256:
+        description: Independently verified SHA-256 of detekt-cli-1.23.8-all.jar
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-detekt-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  detekt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Download and verify fixed CLI release
+        env:
+          EXPECTED_SHA: ${{ inputs.detekt_sha256 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$EXPECTED_SHA" =~ ^[0-9a-fA-F]{64}$ ]]
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 120 --output "$RUNNER_TEMP/detekt.jar" https://github.com/detekt/detekt/releases/download/v1.23.8/detekt-cli-1.23.8-all.jar
+          printf '%s  %s\n' "$EXPECTED_SHA" "$RUNNER_TEMP/detekt.jar" | sha256sum -c -
+      - name: Analyze Kotlin without Gradle or APK
+        run: |
+          java -jar "$RUNNER_TEMP/detekt.jar" --input app/src/main/java,app/src/test/java --report "xml:$RUNNER_TEMP/detekt.xml"
