@@ -21,3 +21,7 @@ Guarded direct photo copy and deletion in MAP, GEAR, JOURNAL, WEATHER and COMMUN
 ## Cycle 061
 
 Admission now covers OfflineMapCatalog import, verification (which writes index state), activation, deactivation and removal; AI model import, download, deletion and temporary part cleanup, plus incidental model-directory creation and verification-cache writes. Leases survive suspension and are released in finally. These are ordinary writer leases, not mutual exclusion between normal writers. Alarm delivery is deliberately not suppressed. Remaining gaps include cross-store read isolation, running model/renderer sessions, background alarm reconciliation, raw DAO and preference paths, independent UI sequences, and restart recovery. Public restore stays blocked.
+
+## DATA-SAFETY-003 — track storage admission
+
+PersonalTrackStore now acquires the common process admission before its process and file locks, including reads that create the service lock file. Save/delete admission includes durable confirmation and cleanup. Reviewed continuation holds an outer ordinary lease across source read and destination creation. Existing DVT1 format and readback/revision rules unchanged. Pure admission primitive lives in RestoreAdmission.kt; coroutine wrappers remain in RestoreWriteBarrier.kt. Ordinary writer leases do not exclude other ordinary writers. GPS sessions between checkpoints, renderer/provider lifetimes, asynchronous viewport preference writes, and external GPX output are not covered by this change. Public restore remains blocked; no app-wide isolation claim.

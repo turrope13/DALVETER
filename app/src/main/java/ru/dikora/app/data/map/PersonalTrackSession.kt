@@ -1,5 +1,7 @@
 package ru.dikora.app.data.map
 
+import ru.dikora.app.data.backup.withRestoreDocumentWrite
+
 /** Single-owner lifecycle; invoke on an IO owner. No Android callbacks or automatic restart. */
 enum class PersonalTrackSessionState { ACTIVE, PAUSED, FINISHED, STORAGE_FAILED }
 
@@ -89,14 +91,15 @@ class PersonalTrackSession private constructor(private val store: PersonalTrackS
         fun continueCopy(
             store: PersonalTrackStore, sourceId: String, reviewedRevision: String,
             newId: String, requestedAtNanos: Long, maxPoints: Int = 10_000
-        ): PersonalTrackSession {
+        ): PersonalTrackSession = withRestoreDocumentWrite({ error("Запись временно заблокирована.") }) {
+            // Keep admission from reviewed source read through creation of the copy.
             require(newId != sourceId)
             val saved = requireNotNull(store.load(sourceId)) { "Исходный трек не найден" }
             check(saved.revision == reviewedRevision) { "Трек изменился. Проверьте новую версию." }
             val recorder = PersonalTrackRecorder(maxPoints)
             recorder.seedPaused(saved.snapshot, requestedAtNanos)
             val copy = store.save(newId, recorder.snapshot(), null)
-            return PersonalTrackSession(store, newId, recorder, copy)
+            PersonalTrackSession(store, newId, recorder, copy)
         }
 
         /** Creates a new ID only; old snapshots can be viewed but never resumed implicitly. */

@@ -5,8 +5,10 @@ on:
     paths:
       - '.github/workflows/dalveter-expanded-host.yml'
       - 'research/run_expanded_host.py'
-      - 'app/src/main/java/ru/dikora/app/data/map/PersonalTrackStore.kt'
-      - 'scripts/local/PersonalTrackStoreChecks.kt'
+      - 'app/src/main/java/ru/dikora/app/data/map/PersonalTrack*.kt'
+      - 'scripts/local/PersonalTrack*Checks.kt'
+      - 'scripts/local/check-personal-track*.sh'
+      - 'scripts/local/check-track-gpx-preview.sh'
       - 'app/src/main/java/ru/dikora/app/data/backup/**'
       - 'scripts/local/Cycle092Checks.kt'
       - 'scripts/local/BackupSafetyChecks.kt'

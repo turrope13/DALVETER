@@ -2,6 +2,7 @@ package ru.dikora.app.data.map
 
 import ru.dikora.app.data.CoordinateValidator
 import ru.dikora.app.data.PlaceCoordinates
+import ru.dikora.app.data.backup.withRestoreDocumentWrite
 import java.io.*
 import java.nio.ByteBuffer
 import java.nio.channels.FileChannel
@@ -103,11 +104,17 @@ class PersonalTrackStore(directory: File) {
         require(validId(id)) { "Некорректный ID трека" }
         return File(root, "$id.dvt")
     }
-    private fun <T> locked(block: () -> T): T = synchronized(processLock) {
-        Files.createDirectories(root.toPath())
-        val lockPath = File(root, ".track.lock").toPath()
-        FileChannel.open(lockPath, CREATE, WRITE, NOFOLLOW_LINKS).use { channel ->
-            channel.lock().use { block() }
+    // Even list/load create the directory or lock file. Admit before taking
+    // either store lock and retain the lease through verification and cleanup.
+    private fun <T> locked(block: () -> T): T = withRestoreDocumentWrite(
+        { error("Запись временно заблокирована.") }
+    ) {
+        synchronized(processLock) {
+            Files.createDirectories(root.toPath())
+            val lockPath = File(root, ".track.lock").toPath()
+            FileChannel.open(lockPath, CREATE, WRITE, NOFOLLOW_LINKS).use { channel ->
+                channel.lock().use { block() }
+            }
         }
     }
     private fun read(file: File): StoredPersonalTrack? {

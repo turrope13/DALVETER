@@ -1,5 +1,6 @@
 import ru.dikora.app.data.PlaceCoordinates
 import ru.dikora.app.data.map.*
+import ru.dikora.app.data.backup.LocalRestoreWriteBarrier
 import java.io.File
 import java.nio.file.Files
 import java.util.UUID
@@ -120,6 +121,34 @@ fun main() {
                 check(runCatching { session.observeAndCheckpoint(PersonalTrackFix(PlaceCoordinates(55.0,37.001),5_000_000_000L,5f),5_000_000_000L) }.isFailure)
                 check(session.status().state == PersonalTrackSessionState.STORAGE_FAILED && session.status().savedPointCount == 1)
             } finally { check(lock.delete()) }
+            check(store.load(id) == before)
+        }
+    }
+    test("exclusive restore blocks session creation and reviewed continuation") {
+        withStore { dir, store, id ->
+            val session = PersonalTrackSession.start(store, id)
+            session.add(0)
+            val saved = store.load(id)!!
+            val copyId = UUID.randomUUID().toString()
+            requireNotNull(LocalRestoreWriteBarrier.instance.tryExclusive()).use {
+                check(runCatching { PersonalTrackSession.start(store, copyId) }.isFailure)
+                check(runCatching { PersonalTrackSession.continueCopy(store, id, saved.revision, copyId, 1) }.isFailure)
+                check(!File(dir, "$copyId.dvt").exists())
+            }
+            check(store.load(id) == saved)
+            check(PersonalTrackSession.continueCopy(store, id, saved.revision, copyId, 1).status().savedPointCount == 1)
+        }
+    }
+    test("blocked checkpoint retains durable track and stops recording") {
+        withStore { _, store, id ->
+            val session = PersonalTrackSession.start(store, id)
+            session.add(0); session.add(1)
+            val before = store.load(id)!!
+            requireNotNull(LocalRestoreWriteBarrier.instance.tryExclusive()).use {
+                check(runCatching { session.checkpoint() }.isFailure)
+                check(session.status().state == PersonalTrackSessionState.STORAGE_FAILED)
+                check(session.status().savedPointCount == 1 && session.status().snapshot.pointCount == 2)
+            }
             check(store.load(id) == before)
         }
     }
