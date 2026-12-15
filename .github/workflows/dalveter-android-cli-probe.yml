@@ -1,0 +1,25 @@
+name: DALVETER Android CLI signed package probe
+on:
+  push:
+    branches: [development/github-super-lab-20261215]
+    paths:
+      - '.github/workflows/dalveter-android-cli-probe.yml'
+      - 'research/probe_android_cli.sh'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-android-cli-probe-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  signed-cli:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check shell syntax
+        run: bash -n research/probe_android_cli.sh
+      - name: Extract exact signed release and probe version and help
+        run: bash research/probe_android_cli.sh
