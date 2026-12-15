@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "baseline_source": "bbd6b03511b03c4185cc8553455aa2341117e6a2",
+  "baseline_source": "23c60ed2e976eae68f4ec15075cc94b7e144931e",
   "historical_matrix": "FEATURE_MATRIX.json",
-  "coverage": "Initial acceptance inventory; not exhaustive; host evidence belongs to baseline_source only. Android UI changes after baseline remain NOT_RUN.",
+  "coverage": "Initial acceptance inventory; not exhaustive; host evidence belongs to baseline_source only, not Android certification.",
   "gates": [
     {
       "id": "R01",
@@ -758,8 +758,8 @@
       ],
       "host_status": "PASS",
       "host_evidence": {
-        "sha": "bbd6b03511b03c4185cc8553455aa2341117e6a2",
-        "run": "https://github.com/turrope13/DALVETER/actions/runs/49598624605",
+        "sha": "23c60ed2e976eae68f4ec15075cc94b7e144931e",
+        "run": "https://github.com/turrope13/DALVETER/actions/runs/49599686480",
         "groups": [
           "cycle-092"
         ],
@@ -779,8 +779,8 @@
       ],
       "host_status": "PASS",
       "host_evidence": {
-        "sha": "bbd6b03511b03c4185cc8553455aa2341117e6a2",
-        "run": "https://github.com/turrope13/DALVETER/actions/runs/49598624605",
+        "sha": "23c60ed2e976eae68f4ec15075cc94b7e144931e",
+        "run": "https://github.com/turrope13/DALVETER/actions/runs/49599686480",
         "groups": [
           "backup-safety"
         ],
@@ -799,8 +799,8 @@
       ],
       "host_status": "PASS",
       "host_evidence": {
-        "sha": "bbd6b03511b03c4185cc8553455aa2341117e6a2",
-        "run": "https://github.com/turrope13/DALVETER/actions/runs/49598624605",
+        "sha": "23c60ed2e976eae68f4ec15075cc94b7e144931e",
+        "run": "https://github.com/turrope13/DALVETER/actions/runs/49599686480",
         "groups": [
           "restore-admission"
         ],
@@ -820,8 +820,8 @@
       ],
       "host_status": "PASS",
       "host_evidence": {
-        "sha": "bbd6b03511b03c4185cc8553455aa2341117e6a2",
-        "run": "https://github.com/turrope13/DALVETER/actions/runs/49598624605",
+        "sha": "23c60ed2e976eae68f4ec15075cc94b7e144931e",
+        "run": "https://github.com/turrope13/DALVETER/actions/runs/49599686480",
         "groups": [
           "personal-track-store",
           "personal-track-session"
@@ -841,8 +841,8 @@
       ],
       "host_status": "PASS",
       "host_evidence": {
-        "sha": "bbd6b03511b03c4185cc8553455aa2341117e6a2",
-        "run": "https://github.com/turrope13/DALVETER/actions/runs/49598624605",
+        "sha": "23c60ed2e976eae68f4ec15075cc94b7e144931e",
+        "run": "https://github.com/turrope13/DALVETER/actions/runs/49599686480",
         "groups": [
           "connect"
         ],
@@ -861,8 +861,8 @@
       ],
       "host_status": "PASS",
       "host_evidence": {
-        "sha": "bbd6b03511b03c4185cc8553455aa2341117e6a2",
-        "run": "https://github.com/turrope13/DALVETER/actions/runs/49598624605",
+        "sha": "23c60ed2e976eae68f4ec15075cc94b7e144931e",
+        "run": "https://github.com/turrope13/DALVETER/actions/runs/49599686480",
         "groups": [
           "met-forecast"
         ],
@@ -881,8 +881,8 @@
       ],
       "host_status": "PASS",
       "host_evidence": {
-        "sha": "bbd6b03511b03c4185cc8553455aa2341117e6a2",
-        "run": "https://github.com/turrope13/DALVETER/actions/runs/49598624605",
+        "sha": "23c60ed2e976eae68f4ec15075cc94b7e144931e",
+        "run": "https://github.com/turrope13/DALVETER/actions/runs/49599686480",
         "groups": [
           "weather-repository-host"
         ],
@@ -901,8 +901,8 @@
       ],
       "host_status": "PASS",
       "host_evidence": {
-        "sha": "bbd6b03511b03c4185cc8553455aa2341117e6a2",
-        "run": "https://github.com/turrope13/DALVETER/actions/runs/49598624605",
+        "sha": "23c60ed2e976eae68f4ec15075cc94b7e144931e",
+        "run": "https://github.com/turrope13/DALVETER/actions/runs/49599686480",
         "groups": [
           "community-repository-host"
         ],
@@ -922,8 +922,8 @@
       ],
       "host_status": "PASS",
       "host_evidence": {
-        "sha": "bbd6b03511b03c4185cc8553455aa2341117e6a2",
-        "run": "https://github.com/turrope13/DALVETER/actions/runs/49598624605",
+        "sha": "23c60ed2e976eae68f4ec15075cc94b7e144931e",
+        "run": "https://github.com/turrope13/DALVETER/actions/runs/49599686480",
         "groups": [
           "legacy-trip-document"
         ],
@@ -932,5 +932,5 @@
       "android_status": "NOT_RUN"
     }
   ],
-  "baseline_app_tree": "5467fd35ad58eedb7d50405dd41cec835dcd2d9e"
+  "baseline_app_tree": "04966927415eef04f9138655da6ffbfee1b6c742"
 }
