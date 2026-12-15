@@ -33,6 +33,7 @@ bash scripts/local/check-map-viewport-record.sh
 bash scripts/local/check-safety-reminder-reconciler.sh
 PYTHONDONTWRITEBYTECODE=1 python3 scripts/local/test_restore_checkpoint.py
 bash scripts/local/check-privacy-search.sh
+bash scripts/local/check-performance-report.sh
 
 bash scripts/local/check-ai-evidence.sh
 bash scripts/local/check-unified-places.sh

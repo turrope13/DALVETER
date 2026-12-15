@@ -35,6 +35,7 @@ GROUPS = {
     "journal-calendar",
     "home-journal",
     "cycle-093",
+    "performance-report",
     "knowledge-typo-distance",
     "knowledge-overview"
   ]
