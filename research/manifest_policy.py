@@ -2,6 +2,7 @@
 """Source manifest and backup configuration checks, not a merged manifest or runtime audit."""
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from launcher_policy import check_launcher_intents, check_component_names
 
 A = "{http://schemas.android.com/apk/res/android}"
 DOMAINS = frozenset({"root", "file", "database", "sharedpref", "external",
@@ -14,6 +15,7 @@ def check(root):
     if root.tag != "manifest" or len(applications) != 1:
         return ["Expected one manifest application"]
     app = applications[0]
+    errors.extend(check_component_names(app))
     for name in ("allowBackup", "usesCleartextTraffic", "allowTaskReparenting"):
         if app.get(A + name) != "false":
             errors.append(name + " must explicitly remain false")
@@ -30,6 +32,8 @@ def check(root):
                 and any(x.get(A + "name") == "android.intent.category.LAUNCHER" for x in f.findall("category"))
                 for f in node.findall("intent-filter"))
             launchers += int(is_launcher)
+            if is_launcher:
+                errors.extend(check_launcher_intents(node))
             if node.get(A + "exported") != ("true" if is_launcher else "false"):
                 errors.append(f"Unexpected exported policy: {tag} {name}")
             if node.get(A + "allowTaskReparenting") not in (None, "false"):
