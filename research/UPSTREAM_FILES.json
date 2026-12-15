@@ -214,5 +214,77 @@
     "git_blob_sha1": "53aba32901804ae06fcec696e10d20d6a70a752a",
     "license_evidence": "research/license-evidence/cosinekitty__astronomy.txt",
     "status": "reference_only"
+  },
+  {
+    "path": "research/upstream/sol/science/geography/Geography.kt",
+    "repository": "kylecorry31/sol",
+    "revision": "b3d288ac5bebeabe4439eb8853b25d00d43e3f3d",
+    "upstream_path": "src/main/kotlin/com/kylecorry/sol/science/geography/Geography.kt",
+    "git_blob_sha1": "5bb643cb7d0eed918ec6a78001a5b60fecfe8be2",
+    "license_evidence": "research/license-evidence/kylecorry31__sol.txt",
+    "status": "reference_only"
+  },
+  {
+    "path": "research/upstream/sol/science/geography/TrilaterationResult.kt",
+    "repository": "kylecorry31/sol",
+    "revision": "b3d288ac5bebeabe4439eb8853b25d00d43e3f3d",
+    "upstream_path": "src/main/kotlin/com/kylecorry/sol/science/geography/TrilaterationResult.kt",
+    "git_blob_sha1": "55d65ebdc091e6a87bb27ad69dadfc7f66fcc510",
+    "license_evidence": "research/license-evidence/kylecorry31__sol.txt",
+    "status": "reference_only"
+  },
+  {
+    "path": "research/upstream/sol/science/meteorology/Meteorology.kt",
+    "repository": "kylecorry31/sol",
+    "revision": "b3d288ac5bebeabe4439eb8853b25d00d43e3f3d",
+    "upstream_path": "src/main/kotlin/com/kylecorry/sol/science/meteorology/Meteorology.kt",
+    "git_blob_sha1": "92513080220dc0d5d256f3fb65a1609d759981a6",
+    "license_evidence": "research/license-evidence/kylecorry31__sol.txt",
+    "status": "reference_only"
+  },
+  {
+    "path": "research/upstream/sol/science/meteorology/PressureTide.kt",
+    "repository": "kylecorry31/sol",
+    "revision": "b3d288ac5bebeabe4439eb8853b25d00d43e3f3d",
+    "upstream_path": "src/main/kotlin/com/kylecorry/sol/science/meteorology/PressureTide.kt",
+    "git_blob_sha1": "b36df9fc145bf8b146f57d47c329d49f23c033d2",
+    "license_evidence": "research/license-evidence/kylecorry31__sol.txt",
+    "status": "reference_only"
+  },
+  {
+    "path": "research/upstream/sol/math/filters/ComplementaryFilter.kt",
+    "repository": "kylecorry31/sol",
+    "revision": "b3d288ac5bebeabe4439eb8853b25d00d43e3f3d",
+    "upstream_path": "src/main/kotlin/com/kylecorry/sol/math/filters/ComplementaryFilter.kt",
+    "git_blob_sha1": "b84662cd628d56ca9cc1f1e1b49b4afc81e66373",
+    "license_evidence": "research/license-evidence/kylecorry31__sol.txt",
+    "status": "reference_only"
+  },
+  {
+    "path": "research/upstream/sol/math/filters/KalmanFilter.kt",
+    "repository": "kylecorry31/sol",
+    "revision": "b3d288ac5bebeabe4439eb8853b25d00d43e3f3d",
+    "upstream_path": "src/main/kotlin/com/kylecorry/sol/math/filters/KalmanFilter.kt",
+    "git_blob_sha1": "df6e1c73360eec4b5aaa74273a9419b5e0bbe0bd",
+    "license_evidence": "research/license-evidence/kylecorry31__sol.txt",
+    "status": "reference_only"
+  },
+  {
+    "path": "research/upstream/sol/math/filters/RDPFilter.kt",
+    "repository": "kylecorry31/sol",
+    "revision": "b3d288ac5bebeabe4439eb8853b25d00d43e3f3d",
+    "upstream_path": "src/main/kotlin/com/kylecorry/sol/math/filters/RDPFilter.kt",
+    "git_blob_sha1": "31bd504b00684d3d4c87c18ef9ee71bd418a4b2c",
+    "license_evidence": "research/license-evidence/kylecorry31__sol.txt",
+    "status": "reference_only"
+  },
+  {
+    "path": "research/upstream/sol/math/filters/MedianFilter1D.kt",
+    "repository": "kylecorry31/sol",
+    "revision": "b3d288ac5bebeabe4439eb8853b25d00d43e3f3d",
+    "upstream_path": "src/main/kotlin/com/kylecorry/sol/math/filters/MedianFilter1D.kt",
+    "git_blob_sha1": "321faa3029f8a822af65641c058e94a54c2a665d",
+    "license_evidence": "research/license-evidence/kylecorry31__sol.txt",
+    "status": "reference_only"
   }
 ]
