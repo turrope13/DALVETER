@@ -1,0 +1,27 @@
+{
+  "regressions": [],
+  "new_checks": [
+    "gear_review_jvm"
+  ],
+  "currently_not_passing": {
+    "android_build": "NOT_RUN",
+    "android_device": "NOT_RUN",
+    "android_junit": "NOT_RUN",
+    "editorial_review": "NOT_RUN",
+    "native_android": "NOT_RUN"
+  },
+  "added": [
+    "app/src/main/java/ru/dikora/app/data/gear/GearReview.kt",
+    "app/src/main/java/ru/dikora/app/ui/screens/GearKitComparisonDialog.kt",
+    "scripts/local/GearReviewChecks.kt",
+    "scripts/local/check-gear-review.sh"
+  ],
+  "removed": [],
+  "modified": [
+    "app/src/main/java/ru/dikora/app/ui/screens/GearPackCalculatorDialog.kt",
+    "app/src/main/java/ru/dikora/app/ui/screens/GearScreen.kt",
+    "scripts/lab/run.py",
+    "scripts/local/check-all.sh"
+  ],
+  "unexpected_removed": []
+}
