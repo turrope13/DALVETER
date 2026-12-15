@@ -6,6 +6,8 @@ on:
       - '.github/workflows/dalveter-lab-preflight.yml'
       - 'research/workflow_policy.py'
       - 'research/test_workflow_policy.py'
+      - 'research/manifest_policy.py'
+      - 'research/test_manifest_policy.py'
   pull_request:
     branches: [main]
     paths:
@@ -31,6 +33,7 @@ jobs:
           python3 -m unittest discover -s research -p 'test_*.py' -v
           python3 research/audit_source_registry.py
           python3 research/audit_upstream.py
+          python3 research/manifest_policy.py
   workflow-review:
     runs-on: ubuntu-24.04
     timeout-minutes: 8
