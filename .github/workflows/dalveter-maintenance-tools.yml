@@ -1,0 +1,41 @@
+name: DALVETER maintenance tool validation
+on:
+  push:
+    branches: [development/github-super-lab-20261215]
+    paths:
+      - '.github/workflows/dalveter-maintenance-tools.yml'
+      - 'research/renovate.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-maintenance-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  pip-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install pip-audit in isolated venv
+        run: |
+          python3 -m venv "$RUNNER_TEMP/pip-audit"
+          "$RUNNER_TEMP/pip-audit/bin/pip" --disable-pip-version-check install 'pip-audit==2.10.1'
+          "$RUNNER_TEMP/pip-audit/bin/pip-audit" --version
+      - name: Audit explicitly pinned test dependency
+        run: '"$RUNNER_TEMP/pip-audit/bin/pip-audit" --no-deps --disable-pip -r scripts/knowledge/requirements-test.txt'
+  renovate-config:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4710d4507903
+        with:
+          node-version: '24.22.3'
+          package-manager-cache: false
+      - name: Install validator and check proposed config only
+        run: npm exec --yes --package=renovate@45.38.0 -- renovate-config-validator --strict research/renovate.json
