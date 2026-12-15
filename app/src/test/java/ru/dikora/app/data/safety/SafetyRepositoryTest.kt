@@ -190,5 +190,37 @@ class SafetyRepositoryTest {
         assertEquals(before, snapshot)
     }
 
+    @Test
+    fun legacyChecklistUpgradePreservesStoredItemsAndPlansAcrossReopen() {
+        val storage = SharedPreferencesSafetyStorage(context)
+        val reserveIds = setOf("departure-backup-route", "departure-backup-contact",
+            "gear-delay-reserve", "gear-offline-route", "return-route-conditions")
+        val legacy = defaultSafetyChecklists().mapIndexed { index, group ->
+            val original = group.items.filterNot { it.id in reserveIds }.map { it.copy(checked = true) }
+            group.copy(items = if (index == 0) original + SafetyChecklistItem("custom", "Проверить рацию", true) else original)
+        }
+        val plan = repository.savePlan(SafetyPlanDraft(title = "Поход", type = SafetyTripType.HIKE)).getOrThrow()
+        assertTrue(storage.update { it.copy(checklists = legacy) } is SafetyWriteResult.Success)
+        val before = (newRepository().load() as SafetyLoadResult.Success).snapshot
+        assertEquals(legacy, before.checklists)
+        newRepository().addBackupRouteChecklistItems(legacy).getOrThrow()
+        val after = (newRepository().load() as SafetyLoadResult.Success).snapshot
+        assertEquals(listOf(plan), after.plans)
+        assertEquals(before.contacts, after.contacts)
+        assertEquals(withBackupRouteChecklistItems(legacy), after.checklists)
+        assertEquals(5, after.checklists.flatMap { it.items }.count { !it.checked })
+        newRepository().addBackupRouteChecklistItems(after.checklists).getOrThrow()
+        assertEquals(after, (newRepository().load() as SafetyLoadResult.Success).snapshot)
+    }
+
+    @Test
+    fun staleReserveUpgradeDoesNotRewritePersistedDocument() {
+        val before = (repository.load() as SafetyLoadResult.Success).snapshot.checklists
+        repository.addChecklistItem(SafetyChecklistKind.EQUIPMENT, "Рация").getOrThrow()
+        val raw = preferences.getString("safety_v1", null)
+        assertTrue(repository.addBackupRouteChecklistItems(before).isFailure)
+        assertEquals(raw, preferences.getString("safety_v1", null))
+    }
+
     private fun newRepository() = SafetyRepository(SharedPreferencesSafetyStorage(context))
 }
