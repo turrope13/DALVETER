@@ -8,3 +8,4 @@
 - Preserve stored data, Room migrations, stable identifiers, app functionality and user-facing Russian localization. Tests for geographic calculations must cover the antimeridian and poles.
 - Run relevant checks, report PASS/FAIL/BLOCKED/NOT_RUN separately. Do not hide baseline lint issues or auto-format the entire project in a single change.
 - Save small reversible commits, record evidence and open reviewable PRs. No forced pushes, autonomous merge of generated code, or broad credentials. No paid APIs, runners or trials with automatic billing.
+- For every Android development task, read `research/ANDROID_DEVELOPMENT_KIT.md` and `.agents/skills/dalveter-development-kit/SKILL.md`; use their task-specific source selection and evidence gates. They supplement, not override, these restrictions. External plugins are not installed merely by recording them in the source registry.
