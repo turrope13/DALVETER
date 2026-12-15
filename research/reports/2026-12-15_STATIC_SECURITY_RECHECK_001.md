@@ -12,3 +12,6 @@ Source ef677b8a43b627b70e1e02f53bc1f5b61647b2e9. Workflow observations at report
 - DALVETER Kotlin static analysis: in_progress/pending — https://github.com/turrope13/DALVETER/actions/runs/49632550125
 - DALVETER Super Lab integration preflight: completed/success — https://github.com/turrope13/DALVETER/actions/runs/49632550481
 No unfinished run counts as PASS. Host tests use extracted contracts and do not execute Android storage implementations. New Robolectric tests NOT_RUN. Local dependency download blocked by DNS; no test-only dependency introduced.
+
+## Final previous CI evidence
+Source ef677b8a43b627b70e1e02f53bc1f5b61647b2e9: host 49632550004 SUCCESS (8/8 jobs and 44/44 named groups confirmed from individual logs); preflight 49632550481 SUCCESS; Semgrep 49632550068 SUCCESS, 0 findings under configured rules (82 Python files, 420 Kotlin files); Detekt 49632550125 FAIL 14073/14037, 11 increased rule counts; MobSFscan 49632550158 FAIL android_task_hijacking2, one ERROR rule and nine informational rules. These results do not prove Android storage, device behavior or current source acceptance.
