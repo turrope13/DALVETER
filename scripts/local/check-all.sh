@@ -97,6 +97,7 @@ bash scripts/local/check-cycle-034.sh
 bash scripts/local/check-cycle-035.sh
 
 bash scripts/local/check-weather-repository-host.sh
+bash scripts/local/check-community-repository-host.sh
 
 bash scripts/local/check-cycle-036.sh
 bash scripts/local/check-workspace-store-host.sh

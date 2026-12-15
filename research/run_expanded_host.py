@@ -5,7 +5,7 @@ from pathlib import Path
 GROUPS = {
   "backup": ["cycle-092", "backup-safety"],
   "connect": ["connect"],
-  "repository": ["restore-admission", "gear-repository-host", "planner-repository-host", "journal-gear-repository-host", "workspace-store-host", "cycle-034"],
+  "repository": ["community-repository-host", "restore-admission", "gear-repository-host", "planner-repository-host", "journal-gear-repository-host", "workspace-store-host", "cycle-034"],
   "weather-storage": ["weather-repository-host", "unified-008", "unified-011", "unified-012"],
   "maps": [
     "route-area",

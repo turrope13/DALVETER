@@ -21,9 +21,10 @@ import java.io.File
 // Test double only; Android image storage is not tested here.
 class WeatherPhotoStore {
     val deleted=mutableListOf<String>()
+    var beforeDelete: () -> Unit = {}
     fun copyFrom(uri:Uri):String=error("unused")
     fun file(name:String)=File(name)
-    fun delete(name:String):Boolean {deleted.add(name);return true}
+    fun delete(name:String):Boolean {beforeDelete();deleted.add(name);return true}
 }
 KT
 kotlinc -jvm-target 17 "$src/../backup/RestoreAdmission.kt" "$src/"{WeatherModels,WeatherCachePolicy,WeatherMutationGuard,WeatherRepository,MetForecastAdapter,MetCacheTransaction,MetResponsePolicy,MetRefreshPipeline,MetRequestSession,MetRetryStore,MetHttpsTransport,MetJsonDocument}.kt "$scratch/"*.kt "$root/scripts/local/Cycle035RepositoryChecks.kt" -include-runtime -d "$scratch/checks.jar"
