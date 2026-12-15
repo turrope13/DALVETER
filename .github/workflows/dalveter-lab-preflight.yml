@@ -4,6 +4,8 @@ on:
     branches: [development/github-super-lab-20261215]
     paths:
       - '.github/workflows/dalveter-lab-preflight.yml'
+      - 'research/workflow_policy.py'
+      - 'research/test_workflow_policy.py'
   pull_request:
     branches: [main]
     paths:
@@ -36,6 +38,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - name: Verify explicit source-only workflow policy
+        run: |
+          python3 -m venv "$RUNNER_TEMP/policy"
+          "$RUNNER_TEMP/policy/bin/pip" --disable-pip-version-check install 'PyYAML==6.0.3'
+          "$RUNNER_TEMP/policy/bin/python" research/workflow_policy.py
       - name: Verify workflow syntax
         env:
           GOTOOLCHAIN: local
