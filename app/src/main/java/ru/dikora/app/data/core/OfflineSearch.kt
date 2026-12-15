@@ -1,0 +1,57 @@
+package ru.dikora.app.data.core
+
+// Pair mode only. A negative longitude must never match an eastern point by token stripping.
+private const val DECIMAL = """[+-]?[0-9]{1,3}(?:[.,][0-9]{1,5})?"""
+private const val DOT_NUMBER = """[+-]?[0-9]{1,3}(?:\.[0-9]{1,5})?"""
+private val pair = Regex("""^($DECIMAL)(?:\s*;\s*|\s+)($DECIMAL)$""")
+private val commaPair = Regex("""^($DOT_NUMBER)\s*,\s*($DOT_NUMBER)$""")
+
+private fun parseLocation(raw: String): Pair<Double, Double>? {
+    val value = raw.trim().replace('−', '-')
+    val result = commaPair.matchEntire(value) ?: pair.matchEntire(value) ?: return null
+    fun number(i: Int) = result.groupValues[i].replace(',', '.').toDouble()
+    val lat = number(1)
+    val lon = number(2)
+    if (lat !in -90.0..90.0 || lon !in -180.0..180.0) return null
+    return (if (lat == 0.0) 0.0 else lat) to (if (lon == 0.0) 0.0 else lon)
+}
+
+/** Built on an IO worker for one local snapshot. Deliberately excludes hidden notes. */
+internal class OfflineIndex<T>(rows: List<T>, coordinates: ((T) -> String?)? = null, fields: (T) -> Sequence<String>) {
+    private val records = rows.toList()
+    private val positions = coordinates?.let { get -> records.map { get(it)?.let(::parseLocation) } }
+    private val tokens = records.map { row ->
+        fields(row).map(LocalTextQuery::normalize).filter(String::isNotEmpty).toList()
+    }
+
+    fun search(query: String, checkActive: () -> Unit = {}): List<T> {
+        checkActive()
+        if (query.length > LocalTextQuery.MAX_LENGTH) return emptyList()
+        if (query.isBlank()) return records
+        val numeric = query.any { it.isDigit() } && query.none { it.isLetter() } &&
+            query.trim().any { it in "+−-;," || it.isWhitespace() }
+        if (numeric && positions == null) return emptyList()
+        val point = if (numeric) parseLocation(query) ?: return emptyList() else null
+        val matcher = LocalTextQuery(query)
+        if (point == null && !matcher.valid) return emptyList()
+        return records.filterIndexed { index, _ ->
+            if (index % 64 == 0) checkActive()
+            if (point != null) positions?.get(index) == point else matcher.matchesNormalized(tokens[index].asSequence(), checkActive)
+        }
+    }
+}
+
+internal data class OfflinePage<T>(val rows: List<T>, val total: Int, val number: Int, val count: Int) {
+    val hasPrevious get() = number > 0
+    val hasNext get() = number + 1 < count
+}
+
+internal fun <T> offlinePage(matches: List<T>, requested: Int, size: Int = 8): OfflinePage<T> {
+    require(size in 1..50)
+    if (matches.isEmpty()) return OfflinePage(emptyList(), 0, 0, 0)
+    val last = matches.lastIndex / size
+    val number = requested.coerceIn(0, last)
+    val start = number * size
+    val end = start + minOf(size, matches.size - start)
+    return OfflinePage(matches.subList(start, end), matches.size, number, last + 1)
+}
