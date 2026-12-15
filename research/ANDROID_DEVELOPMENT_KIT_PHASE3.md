@@ -16,3 +16,6 @@ Previous phase: research integrity job 152812163225 and Python safety lint run 4
 
 ## First experiment: FAIL
 Run 49620489028 passed syntax, then rejected the key because the initial fingerprint was obsolete. Google explicitly lists EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796 as active primary and 4CCA1EAF950CEE4AB83976DCA040830F7FAC5991 as obsolete. Corrected the pin and isolated APT configuration from system hooks. Signature checks remain mandatory. No CLI executed in the first run.
+
+## Repeat experiment: PASS
+Run 49620627750 (job 152814604194) verified the signed amd64 package version 1.1.17205650, SHA-256 393800a0d3ad1d1620bc7a3a8396a42df35cb8061c89aec6105f71934f28183c, and executed version/help successfully. No APK or device operation. This proves temporary Linux x86_64 use, not installation in Termux or agent integration.

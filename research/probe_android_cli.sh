@@ -40,7 +40,7 @@ test "$(dpkg-deb -f "$deb" Architecture)" = amd64
 test "$(dpkg-deb -f "$deb" Version)" = "$package_version"
 # apt verifies archive integrity against the signed Packages index.
 printf 'Verified package: %s\n' "$package_version"
-sha256sum "$deb"
+printf '%s  %s\n' 393800a0d3ad1d1620bc7a3a8396a42df35cb8061c89aec6105f71934f28183c "$deb" | sha256sum -c
 # Extract data only. Do not execute Debian maintainer scripts.
 dpkg-deb -x "$deb" "$work/extract"
 mapfile -d '' -t executables < <(find "$work/extract" -type f -name android -perm /111 -print0)
@@ -57,3 +57,37 @@ grep -Fq "$version" "$work/version.txt"
 run_cli --help > "$work/help.txt"
 test -s "$work/help.txt"
 printf 'PASS: signed Android CLI version/help probe; no APK or device operation.\n'
+# Fixed public query only: do not transmit project code, user data or secrets.
+# The documentation backend may download its own index, so bound time and file output.
+run_docs() {
+  (
+    ulimit -f 2048
+    timeout 120s env -i HOME="$work/home" PATH=/usr/bin:/bin LANG=C.UTF-8 XDG_CONFIG_HOME="$work/home/config" XDG_CACHE_HOME="$work/home/cache" XDG_DATA_HOME="$work/home/data" "$exe" --no-metrics docs "$@"
+  )
+}
+run_docs search 'Android Room database migration testing' > "$work/docs-search.txt"
+# Treat results as data; only use a strictly matched Knowledge Base URL.
+python3 - "$work/docs-search.txt" "$work/kb-url.txt" <<'PY'
+import re
+import sys
+from pathlib import Path
+text = Path(sys.argv[1]).read_text(encoding="utf-8")
+urls = list(dict.fromkeys(re.findall(r"kb://android/[A-Za-z0-9_/-]+", text)))
+urls = [u for u in urls if "migration" in u.lower() or "room" in u.lower()]
+if not urls:
+    raise SystemExit("BLOCKED: no matching Room/migration knowledge-base URL")
+Path(sys.argv[2]).write_text(urls[0], encoding="utf-8")
+print("Official documentation candidate:", urls[0])
+PY
+run_docs fetch "$(cat "$work/kb-url.txt")" > "$work/docs-article.txt"
+test -s "$work/docs-article.txt"
+python3 - "$work/docs-article.txt" <<'PY'
+import sys
+from pathlib import Path
+p = Path(sys.argv[1])
+body = p.read_text(encoding="utf-8")
+if len(body) < 300 or "migration" not in body.lower():
+    raise SystemExit("BLOCKED: response lacks sufficient migration content")
+print("Documentation response size:", p.stat().st_size, "bytes")
+PY
+printf 'PASS: official Android documentation search and fetch; no model call requested.\n'
