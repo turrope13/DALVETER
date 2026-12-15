@@ -28,6 +28,7 @@ bash scripts/local/check-backup-safety.sh
 bash scripts/local/check-restore-admission.sh
 bash scripts/local/check-legacy-trip-document.sh
 bash scripts/local/check-confirmed-preference-write.sh
+bash scripts/local/check-map-viewport-record.sh
 PYTHONDONTWRITEBYTECODE=1 python3 scripts/local/test_restore_checkpoint.py
 bash scripts/local/check-privacy-search.sh
 

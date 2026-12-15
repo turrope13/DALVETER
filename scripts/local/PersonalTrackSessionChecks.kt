@@ -152,5 +152,23 @@ fun main() {
             check(store.load(id) == before)
         }
     }
+    test("foreground recording lease spans GPS gaps and final checkpoint") {
+        withStore { _, store, id ->
+            val lease = requireNotNull(PersonalTrackSession.tryAcquireRecordingLease())
+            lease.use {
+                check(LocalRestoreWriteBarrier.instance.tryExclusive() == null)
+                val session = PersonalTrackSession.start(store, id)
+                session.add(0)
+                session.markGap()
+                check(LocalRestoreWriteBarrier.instance.tryExclusive() == null)
+                session.finish()
+                check(LocalRestoreWriteBarrier.instance.tryExclusive() == null)
+            }
+            requireNotNull(LocalRestoreWriteBarrier.instance.tryExclusive()).use {
+                check(PersonalTrackSession.tryAcquireRecordingLease() == null)
+            }
+            check(store.load(id)!!.snapshot.paused)
+        }
+    }
     println("Personal track session: $passed scenarios passed")
 }

@@ -8,6 +8,7 @@ GROUPS = {
   "repository": ["legacy-trip-document", "confirmed-preference-write", "community-repository-host", "restore-admission", "gear-repository-host", "planner-repository-host", "journal-gear-repository-host", "workspace-store-host", "cycle-034"],
   "weather-storage": ["weather-repository-host", "unified-008", "unified-011", "unified-012"],
   "maps": [
+    "map-viewport-record",
     "route-area",
     "route-tile-estimate",
     "map-verification-gate",

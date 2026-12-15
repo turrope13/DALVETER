@@ -117,6 +117,12 @@ internal fun TrackRecordingPanel(nextFix: (suspend () -> android.location.Locati
             return
         }
         val task = scope.launch(start = CoroutineStart.LAZY) {
+            val recordingLease = PersonalTrackSession.tryAcquireRecordingLease()
+            if (recordingLease == null) {
+                message = "Запись GPS временно заблокирована."
+                active = null
+                return@launch
+            }
             var session: PersonalTrackSession? = null
             var result = "Запись остановлена."
             try {
@@ -176,12 +182,16 @@ internal fun TrackRecordingPanel(nextFix: (suspend () -> android.location.Locati
             finally {
                 // Keep final UI cleanup in the non-cancellable scope, but do storage on IO.
                 withContext(NonCancellable) {
-                    withContext(Dispatchers.IO) {
-                        val current = session
-                        if (current != null && current.status().state == PersonalTrackSessionState.ACTIVE) {
-                            try { current.finish() }
-                            catch (_: Exception) { result = "Ошибка сохранения. Проверьте последнюю доступную копию." }
+                    try {
+                        withContext(Dispatchers.IO) {
+                            val current = session
+                            if (current != null && current.status().state == PersonalTrackSessionState.ACTIVE) {
+                                try { current.finish() }
+                                catch (_: Exception) { result = "Ошибка сохранения. Проверьте последнюю доступную копию." }
+                            }
                         }
+                    } finally {
+                        recordingLease.close()
                     }
                     message = result
                     active = null
