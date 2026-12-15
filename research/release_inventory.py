@@ -2,6 +2,7 @@
 """Check acceptance inventory, not release readiness. No network or packaging."""
 import json
 import re
+import subprocess
 from collections import Counter
 from pathlib import Path
 
@@ -13,8 +14,8 @@ STATUSES = {"PASS", "FAIL", "BLOCKED", "NOT_RUN"}
 def validate(matrix, historical, root):
     errors = []
     baseline = matrix.get("baseline_source", "")
-    if not SHA.fullmatch(baseline):
-        errors.append("invalid baseline SHA")
+    if not SHA.fullmatch(baseline) or not SHA.fullmatch(matrix.get("baseline_app_tree", "")):
+        errors.append("invalid baseline SHA or app tree")
     rows = matrix.get("features", [])
     ids = [row.get("id") for row in rows]
     if len(set(ids)) != len(ids) or any(not isinstance(i, str) or not i for i in ids):
@@ -61,6 +62,15 @@ def main():
     print("Release inventory:", len(matrix["features"]), "rows;", len(matrix["gates"]), "gates")
     print("Host status:", dict(Counter(r["host_status"] for r in matrix["features"])))
     print("Android status:", dict(Counter(r["android_status"] for r in matrix["features"])))
+    try:
+        current = subprocess.run(["git", "rev-parse", "HEAD:app"], cwd=ROOT, check=True,
+                                 capture_output=True, text=True, timeout=10).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        current = None
+    if current != matrix["baseline_app_tree"]:
+        print("Current app tree differs or is unavailable; historical host evidence must not certify current source.")
+    else:
+        print("App tree matches host evidence baseline (not Android certification).")
     # Lexical candidates only, not a call graph or a proof of absence.
     for path in sorted((ROOT / "app/src/main/java").rglob("*.kt")):
         for i, line in enumerate(path.read_text().splitlines(), 1):

@@ -3,6 +3,7 @@ package ru.dikora.app.data
 import android.content.Context
 import android.content.SharedPreferences
 import ru.dikora.app.data.backup.withRestoreDocumentWrite
+import ru.dikora.app.data.backup.guardBackupJson
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
@@ -20,7 +21,11 @@ class LocalStore internal constructor(private val preferences: SharedPreferences
         get() = preferences.getBoolean(KEY_WELCOME, false)
         set(value) { preferences.edit().putBoolean(KEY_WELCOME, value).apply() }
 
-    fun trips(): List<TripEntry> = decodeTrips(readTripsDocument())
+    fun trips(): List<TripEntry> {
+        val raw = readTripsDocument()
+        guardBackupJson(raw, '[')
+        return decodeTrips(raw)
+    }
 
     // Compatibility view: unknown legacy entries may not be displayable, but
     // are never used as the source for rewriting the stored document.

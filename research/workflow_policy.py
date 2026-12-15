@@ -32,6 +32,39 @@ def inspect(doc):
                 issues.append(name+": direct Gradle invocation not allowed in source lab")
     return issues
 
+def parse_workflow(text):
+    """Parse nodes without invoking constructors; preserve YAML scalar spelling.
+    Reject custom tags, duplicate keys, aliases and unbounded structures.
+    """
+    import yaml
+    from yaml.nodes import ScalarNode, SequenceNode, MappingNode
+    if len(text) > 1024 * 1024:
+        raise ValueError("workflow text limit")
+    root = yaml.compose(text, Loader=yaml.BaseLoader)
+    seen = set()
+    prefix = "tag:yaml.org,2002:"
+    def convert(node, depth=0):
+        if depth > 64 or len(seen) >= 50000 or id(node) in seen:
+            raise ValueError("workflow nesting, node count or alias limit")
+        seen.add(id(node))
+        if isinstance(node, ScalarNode) and node.tag == prefix + "str":
+            return node.value
+        if isinstance(node, SequenceNode) and node.tag == prefix + "seq":
+            return [convert(child, depth + 1) for child in node.value]
+        if isinstance(node, MappingNode) and node.tag == prefix + "map":
+            result = {}
+            for key, value in node.value:
+                name = convert(key, depth + 1)
+                if not isinstance(name, str) or name in result or name == "<<":
+                    raise ValueError("invalid or duplicate workflow key")
+                result[name] = convert(value, depth + 1)
+            return result
+        raise ValueError("unsupported workflow YAML node or tag")
+    document = convert(root)
+    if not isinstance(document, dict):
+        raise ValueError("workflow must be a mapping")
+    return document
+
 def main():
     import yaml
     files=sorted(Path(".github/workflows").glob("*.y*ml"))
@@ -39,7 +72,10 @@ def main():
         raise SystemExit("No workflows found")
     count=0
     for path in files:
-        issues=inspect(yaml.load(path.read_text(),Loader=yaml.BaseLoader))
+        try:
+            issues=inspect(parse_workflow(path.read_text()))
+        except (ValueError, TypeError, AttributeError, yaml.YAMLError, RecursionError):
+            issues=["Invalid or unsupported workflow YAML"]
         for issue in issues:
             print(f"FAIL {path}: {issue}")
         count+=len(issues)

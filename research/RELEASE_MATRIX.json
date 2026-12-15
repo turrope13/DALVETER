@@ -2,7 +2,7 @@
   "schema": 1,
   "baseline_source": "bbd6b03511b03c4185cc8553455aa2341117e6a2",
   "historical_matrix": "FEATURE_MATRIX.json",
-  "coverage": "Initial acceptance inventory; not exhaustive; no runtime certification.",
+  "coverage": "Initial acceptance inventory; not exhaustive; host evidence belongs to baseline_source only. Android UI changes after baseline remain NOT_RUN.",
   "gates": [
     {
       "id": "R01",
@@ -931,5 +931,6 @@
       },
       "android_status": "NOT_RUN"
     }
-  ]
+  ],
+  "baseline_app_tree": "5467fd35ad58eedb7d50405dd41cec835dcd2d9e"
 }

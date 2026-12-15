@@ -22,6 +22,10 @@ class ReleaseInventoryChecks(unittest.TestCase):
         self.matrix["features"].append(copy.deepcopy(self.matrix["features"][0]))
         self.assertTrue(self.check(self.matrix))
 
+    def test_missing_app_tree_rejected(self):
+        self.matrix.pop("baseline_app_tree")
+        self.assertTrue(self.check(self.matrix))
+
     def test_stale_host_evidence_rejected(self):
         row = next(r for r in self.matrix["features"] if r["host_status"] == "PASS")
         row["host_evidence"]["sha"] = "0" * 40
