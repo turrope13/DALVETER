@@ -86,7 +86,7 @@ class PlaceVisitStore(context: Context) {
                 is PlaceVisitLoadResult.Failure -> return@synchronized PlaceVisitMutationResult.Failure(result.message)
             }
             val pending = links.firstOrNull { it.outingId == outingId && it.pendingUpdatedAt != null }
-                ?: return@synchronized persistUnsafe(links)
+                ?: return@synchronized PlaceVisitMutationResult.Updated
             val updated = buildList {
                 addAll(links.filterNot { it.outingId == outingId })
                 if (pending.pendingUpdatedAt == currentUpdatedAt) {
@@ -108,7 +108,7 @@ class PlaceVisitStore(context: Context) {
             }
             val pending = links.firstOrNull {
                 it.outingId == outingId && it.pendingUpdatedAt == expectedUpdatedAt
-            } ?: return@synchronized persistUnsafe(links)
+            } ?: return@synchronized PlaceVisitMutationResult.Updated
             val updated = buildList {
                 addAll(links.filterNot { it.outingId == outingId })
                 pending.placeId?.let { add(PlaceVisitLink(outingId, it)) }

@@ -3,6 +3,7 @@ package ru.dikora.app.data.map
 import android.content.Context
 import android.content.SharedPreferences
 import ru.dikora.app.data.backup.withRestoreDocumentWrite
+import ru.dikora.app.data.backup.guardBackupJson
 import org.json.JSONArray
 import org.json.JSONObject
 import ru.dikora.app.data.PlaceCoordinates
@@ -215,9 +216,12 @@ class RouteStore internal constructor(private val prefs: SharedPreferences) {
     fun mergeImport(snapshot: JSONObject, existingPlanIds: Set<String>): Result<RouteImportPreview> = withRestoreDocumentWrite({ Result.failure(IllegalStateException("Запись временно заблокирована.")) }) {
         synchronized(lock) {
             runCatching {
-                val stable = JSONObject(snapshot.toString())
-                val local = read()
-                val incoming = decodeLibrary(stable.getJSONObject("library"))
+                val rawSnapshot = snapshot.toString()
+                guardBackupJson(rawSnapshot, '{')
+                val stable = JSONObject(rawSnapshot)
+                requireKnownFields(stable, SNAPSHOT_FIELDS)
+                val local = read(forMutation = true)
+                val incoming = decodeLibrary(stable.getJSONObject("library"), forMutation = true)
                 val preview = previewImport(stable, local, incoming).getOrThrow()
                 require(preview.conflictingRouteIds.isEmpty() && preview.danglingPlanIds.isEmpty() &&
                     preview.conflictingPlanIds.isEmpty()) { "Импорт содержит конфликты" }
@@ -248,19 +252,24 @@ class RouteStore internal constructor(private val prefs: SharedPreferences) {
         return links
     }
 
-    private fun read(): List<SavedRoute> {
+    private fun read(forMutation: Boolean = false): List<SavedRoute> {
         val raw = prefs.getString("routes", null) ?: return emptyList()
-        return decodeLibrary(JSONObject(raw))
+        guardBackupJson(raw, '{')
+        return decodeLibrary(JSONObject(raw), forMutation)
     }
 
-    private fun decodeLibrary(root: JSONObject): List<SavedRoute> {
+    private fun decodeLibrary(root: JSONObject, forMutation: Boolean = false): List<SavedRoute> {
+        if (forMutation) requireKnownFields(root, LIBRARY_FIELDS)
         require(ru.dikora.app.data.core.StoredNumbers.exactInt(root.get("version")) == 1) { "Неизвестная версия маршрутов" }
         val array = root.getJSONArray("routes")
         val routes = (0 until array.length()).map { i ->
             val row = array.getJSONObject(i)
+            if (forMutation) requireKnownFields(row, ROUTE_FIELDS)
             val stops = row.getJSONArray("stops")
+            require(stops.length() <= 500)
             SavedRoute(row.get("id") as String, row.get("title") as String, (0 until stops.length()).map { j ->
                 val stop = stops.getJSONObject(j)
+                if (forMutation) requireKnownFields(stop, STOP_FIELDS)
                 require(stop.has("lat") && stop.has("lon")) { "Координаты отсутствуют в записи" }
                 val point = if (stop.isNull("lat") && stop.isNull("lon")) null else
                     PlaceCoordinates((stop.get("lat") as Number).toDouble(), (stop.get("lon") as Number).toDouble())
@@ -291,13 +300,32 @@ class RouteStore internal constructor(private val prefs: SharedPreferences) {
             array.put(JSONObject().put("id",route.id).put("title",route.title)
                 .put("returnToStart",route.returnToStart).put("stops",stops))
         }
-        return JSONObject().put("version",1).put("routes",array).toString()
+        return JSONObject().put("version",1).put("routes",array).toString().also {
+            guardBackupJson(it, '{', maxDepth = 5)
+            require(decodeLibrary(JSONObject(it), forMutation = true) == routes) {
+                "Маршруты не проходят проверку перед записью."
+            }
+        }
     }
 
     private fun write(routes: List<SavedRoute>) {
+        // A readable newer document may contain fields this version cannot preserve.
+        read(forMutation = true)
         check(prefs.edit().putString("routes",encodeLibrary(routes)).commit()) { "Запись маршрутов на диск не подтверждена" }
         check(read() == routes) { "Запись маршрутов не подтверждена повторным чтением" }
     }
 
-    private companion object { val lock = Any() }
+    private fun requireKnownFields(value: JSONObject, known: Set<String>) {
+        require(value.keys().asSequence().all { it in known }) {
+            "Маршруты содержат неизвестные поля. Изменение заблокировано для сохранности данных."
+        }
+    }
+
+    private companion object {
+        val lock = Any()
+        val SNAPSHOT_FIELDS = setOf("schemaVersion", "library", "planLinks")
+        val LIBRARY_FIELDS = setOf("version", "routes")
+        val ROUTE_FIELDS = setOf("id", "title", "returnToStart", "stops")
+        val STOP_FIELDS = setOf("id", "title", "lat", "lon")
+    }
 }

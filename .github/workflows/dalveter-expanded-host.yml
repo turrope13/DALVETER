@@ -18,6 +18,7 @@ on:
       - 'scripts/local/check-field-budget.sh'
       - 'app/src/main/java/ru/dikora/app/data/LocalStore.kt'
       - 'app/src/main/java/ru/dikora/app/data/PlaceVisitStore.kt'
+      - 'app/src/main/java/ru/dikora/app/data/map/RouteStore.kt'
       - 'app/src/main/java/ru/dikora/app/data/gear/GearMaintenanceStore.kt'
       - 'app/src/main/java/ru/dikora/app/data/planner/PlannerGearPreparationStore.kt'
       - 'app/src/main/java/ru/dikora/app/data/SavedPlaceDocumentCodec.kt'
