@@ -13,13 +13,28 @@ import java.util.UUID
 class LocalStore internal constructor(private val preferences: SharedPreferences) : PlaceStorage {
     constructor(context: Context) : this(context.getSharedPreferences("dikora_local", Context.MODE_PRIVATE))
 
+    /** Compatibility setter: call only from a worker thread. */
     var isDarkTheme: Boolean
         get() = preferences.getBoolean(KEY_DARK_THEME, false)
-        set(value) { preferences.edit().putBoolean(KEY_DARK_THEME, value).apply() }
+        set(value) { check(saveDarkTheme(value) == PreferenceWriteResult.CONFIRMED) }
 
+    /** Compatibility setter: call only from a worker thread. */
     var hasCompletedWelcome: Boolean
         get() = preferences.getBoolean(KEY_WELCOME, false)
-        set(value) { preferences.edit().putBoolean(KEY_WELCOME, value).apply() }
+        set(value) { check(saveWelcome(value) == PreferenceWriteResult.CONFIRMED) }
+
+    internal fun saveDarkTheme(value: Boolean): PreferenceWriteResult =
+        saveBoolean(KEY_DARK_THEME, value)
+
+    internal fun saveWelcome(value: Boolean): PreferenceWriteResult =
+        saveBoolean(KEY_WELCOME, value)
+
+    private fun saveBoolean(key: String, value: Boolean): PreferenceWriteResult =
+        ConfirmedPreferenceWrite.save(
+            value,
+            commit = { preferences.edit().putBoolean(key, it).commit() },
+            read = { if (preferences.contains(key)) preferences.getBoolean(key, false) else !value }
+        )
 
     fun trips(): List<TripEntry> {
         val raw = readTripsDocument()
