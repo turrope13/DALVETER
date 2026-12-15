@@ -1,6 +1,8 @@
 import unittest
 import xml.etree.ElementTree as ET
-from manifest_policy import check, check_backup, A, DOMAINS
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from manifest_policy import check, check_backup, check_source_overlays, A, DOMAINS
 
 
 def fixture():
@@ -66,9 +68,30 @@ class ManifestTests(unittest.TestCase):
     def test_missing_transfer(self):
         legacy, modern = backup_fixture(); modern.remove(modern.find("device-transfer")); self.assertTrue(check_backup(legacy, modern))
 
-    def test_include_and_partial_path(self):
+    def test_include(self):
         legacy, modern = backup_fixture(); ET.SubElement(legacy, "include", domain="file", path=".")
-        modern.find("cloud-backup/exclude").set("path", "partial"); self.assertTrue(check_backup(legacy, modern))
+        self.assertTrue(check_backup(legacy, modern))
+
+    def test_partial_path(self):
+        legacy, modern = backup_fixture()
+        modern.find("cloud-backup/exclude").set("path", "partial")
+        self.assertTrue(check_backup(legacy, modern))
+
+    def test_alternative_manifest_and_qualified_resources_require_review(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name in ("main/AndroidManifest.xml", "main/res/xml/backup_rules.xml",
+                         "main/res/xml/data_extraction_rules.xml"):
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.touch()
+            self.assertEqual(check_source_overlays(root), [])
+            for name in ("debug/AndroidManifest.xml", "main/res/xml-v31/data_extraction_rules.xml",
+                         "release/res/xml/backup_rules.xml"):
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.touch()
+            self.assertEqual(len(check_source_overlays(root)), 3)
 
     def test_duplicate_domain(self):
         legacy, modern = backup_fixture(); legacy[0].set("domain", legacy[1].get("domain")); self.assertTrue(check_backup(legacy, modern))

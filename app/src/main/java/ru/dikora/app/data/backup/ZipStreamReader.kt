@@ -136,6 +136,8 @@ internal class ZipMetadataBudget(private val maximum: Long) {
     }
 }
 
+internal class ZipDirectoryLimitException(message: String) : IOException(message)
+
 private const val ZIP_U32_MAX = 0xFFFFFFFFL
 private const val ZIP_U16_MAX = 0xFFFFL
 
@@ -181,7 +183,7 @@ internal fun readZipDirectoryEnd(reader: ZipStreamReader, entries: Long, size: L
         hasZip64 = true
         reader.readU32()
         val recordSize = reader.readU64()
-        if (recordSize !in 44L..65536L) throw IOException("Invalid ZIP64 end record size")
+        if (recordSize !in 44L..65536L) throw ZipDirectoryLimitException("Недопустимый размер Zip64 EOCD")
         reader.readU16() // version made by
         reader.readU16() // version needed
         val disk = reader.readU32()

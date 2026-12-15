@@ -138,5 +138,35 @@ fun main() {
             rejects { r.read() }; rejects { r.peekU32() }
         }
     }
+    test("ZIP64 invalid record size retains limit classification") {
+        val f = footer(true)
+        f[4] = 43
+        check(runCatching { verifyFooter(f) }.exceptionOrNull() is ZipDirectoryLimitException)
+    }
+    test("JDK ZipOutputStream actual ZIP64 footer with 65536 entries") {
+        val output=java.io.ByteArrayOutputStream()
+        val count=65536
+        java.util.zip.ZipOutputStream(output).use { zip ->
+            repeat(count) {
+                val entry=java.util.zip.ZipEntry("e$it")
+                entry.method=java.util.zip.ZipEntry.STORED
+                entry.size=0;entry.compressedSize=0;entry.crc=0
+                zip.putNextEntry(entry);zip.closeEntry()
+            }
+        }
+        val bytes=output.toByteArray()
+        val end=bytes.size-22
+        val locator=end-20
+        fun le(at:Int,n:Int)=(0 until n).fold(0L){v,i->v or ((bytes[at+i].toLong() and 255) shl (8*i))}
+        check(le(locator,4)==0x07064b50L)
+        val zip64=le(locator+8,8).toInt()
+        check(le(zip64,4)==0x06064b50L)
+        val cdSize=le(zip64+40,8)
+        val cdOffset=le(zip64+48,8)
+        check(cdOffset+cdSize==zip64.toLong())
+        val r=ZipStreamReader(bytes.inputStream())
+        check(r.readExact(ByteArray(zip64)))
+        readZipDirectoryEnd(r,count.toLong(),cdSize,cdOffset)
+    }
     println("RESULT $passed passed")
 }

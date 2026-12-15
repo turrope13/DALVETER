@@ -71,6 +71,22 @@ def check_backup(legacy, modern):
     return errors
 
 
+def check_source_overlays(source_root):
+    """Require manual review of any alternative manifest or backup policy resource."""
+    main = source_root / "main"
+    expected = {
+        main / "AndroidManifest.xml",
+        main / "res/xml/backup_rules.xml",
+        main / "res/xml/data_extraction_rules.xml",
+    }
+    candidates = set(source_root.rglob("AndroidManifest.xml"))
+    for name in ("backup_rules.xml", "data_extraction_rules.xml"):
+        candidates.update(path for path in source_root.rglob(name)
+                          if path.parent.name == "xml" or path.parent.name.startswith("xml-"))
+    return ["Review source overlay: " + str(path.relative_to(source_root))
+            for path in sorted(candidates - expected)]
+
+
 def main():
     source = Path("app/src/main")
     try:
@@ -78,6 +94,7 @@ def main():
         errors.extend(check_backup(
             ET.parse(source / "res/xml/backup_rules.xml").getroot(),
             ET.parse(source / "res/xml/data_extraction_rules.xml").getroot()))
+        errors.extend(check_source_overlays(source.parent))
     except (OSError, ET.ParseError) as error:
         errors = ["Cannot read required security XML: " + str(error)]
     print("Source security policy findings:", len(errors))

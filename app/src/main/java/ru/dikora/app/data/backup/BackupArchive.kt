@@ -3091,7 +3091,11 @@ internal object ZipSecurityAuditor {
 
             val actualCdSize = reader.position - cdStartOffset
             // Bind all end records (including ZIP64 sentinels) to the observed directory.
-            readZipDirectoryEnd(reader, centralHeaders.size.toLong(), actualCdSize, cdStartOffset)
+            try {
+                readZipDirectoryEnd(reader, centralHeaders.size.toLong(), actualCdSize, cdStartOffset)
+            } catch (limit: ZipDirectoryLimitException) {
+                return auditError(limit.message ?: "Недопустимый размер ZIP64", limitsStatus = BackupVerificationStatus.INVALID)
+            }
 
             if (localHeaders.size != centralHeaders.size) {
                 return auditError("Несовпадение количества локальных и центральных заголовков ZIP", structureStatus = BackupVerificationStatus.INVALID)
