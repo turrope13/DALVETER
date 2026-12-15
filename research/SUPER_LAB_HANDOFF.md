@@ -27,3 +27,6 @@
 - No verified free model/provider for unattended coding, no actual autonomous code generation or confirmed token savings. Never use paid credentials by default.
 - Public standard hosted runners used, billing not independently inspected. Tool installations are per-job. Most triggers are intentionally scoped to the Super Lab branch; activate main triggers only after review.
 - Draft PR #2 is the integration vehicle. Do not merge solely because source preflight passes.
+
+## Cross-chat handoff / pause
+Read `research/CROSS_CHAT_LAB_POLICY.md` first. User paused laboratory expansion on 2026-12-15. Latest confirmed phase 6 checks: registry PASS 49622023263, Semgrep PASS 49622023342, Detekt threshold PASS 49622023337; 70+15 host scenarios PASS and full ktlint FAIL in 49622023237. Do not start new work until requested.
