@@ -30,6 +30,7 @@ GROUPS = {
     "met-forecast"
   ],
   "data": [
+    "safety-reminder-reconciler",
     "gear-group",
     "journal-calendar",
     "knowledge-typo-distance",

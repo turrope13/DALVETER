@@ -87,7 +87,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import ru.dikora.app.data.safety.obsoleteSafetyReminderIds
 import ru.dikora.app.data.safety.SafetyChecklistGroup
 import ru.dikora.app.data.safety.SafetyChecklistItem
 import ru.dikora.app.data.safety.SafetyChecklistKind
@@ -154,16 +153,11 @@ fun SafetyScreen(
     suspend fun refresh() = refreshMutex.withLock {
         when (val result = withContext(Dispatchers.IO) { repository.load() }) {
             is SafetyLoadResult.Success -> {
-                val obsolete = obsoleteSafetyReminderIds(snapshot?.plans.orEmpty(), result.snapshot.plans)
+                val previousPlans = snapshot?.plans.orEmpty()
                 snapshot = result.snapshot
                 loadError = null
                 reminderState = withContext(Dispatchers.IO) {
-                    var cancelledAll = true
-                    obsolete.forEach { id ->
-                        if (runCatching { reminderScheduler.cancel(id) }.isFailure) cancelledAll = false
-                    }
-                    val scheduled = reminderScheduler.scheduleAll(result.snapshot.plans)
-                    if (cancelledAll) scheduled else SafetyReminderState.SYSTEM_UNAVAILABLE
+                    reminderScheduler.reconcile(previousPlans, repository::load)
                 }
             }
             is SafetyLoadResult.Failure -> {
