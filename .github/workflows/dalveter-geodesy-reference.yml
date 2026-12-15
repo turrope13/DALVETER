@@ -1,0 +1,34 @@
+name: DALVETER geodesy reference comparison
+on:
+  push:
+    branches: [development/github-super-lab-20261215]
+    paths:
+      - '.github/workflows/dalveter-geodesy-reference.yml'
+      - 'research/tests/GeodesyReferenceProbe.kt'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-geodesy-reference-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  reference:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: geographiclib/geographiclib-java
+          ref: 41d873fc2015b60bdbf92221000ec601e9d4d55d
+          path: .lab-geographiclib
+          persist-credentials: false
+      - name: Compile exact Java reference and compare production Kotlin geometry
+        run: |
+          test "$(git -C .lab-geographiclib rev-parse HEAD)" = 41d873fc2015b60bdbf92221000ec601e9d4d55d
+          mkdir -p "$RUNNER_TEMP/geodesy"
+          javac --release 17 -d "$RUNNER_TEMP/geodesy" .lab-geographiclib/src/main/java/net/sf/geographiclib/*.java
+          kotlinc -jvm-target 17 -classpath "$RUNNER_TEMP/geodesy" app/src/main/java/ru/dikora/app/data/PlaceCoordinates.kt app/src/main/java/ru/dikora/app/data/map/OfflineGeodesy.kt research/tests/GeodesyReferenceProbe.kt -include-runtime -d "$RUNNER_TEMP/geodesy.jar"
+          java -cp "$RUNNER_TEMP/geodesy.jar:$RUNNER_TEMP/geodesy" GeodesyReferenceProbeKt
