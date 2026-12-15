@@ -451,10 +451,11 @@
     "category": "Архитектура",
     "repository": "android/compose-samples",
     "url": "https://github.com/android/compose-samples",
-    "revision": null,
-    "license": null,
-    "status": "candidate_unverified",
-    "integration": "review_only_until_approved"
+    "revision": "924e1b5587f54f1a8b48c39aee0f30c2f503f97d",
+    "license": "Apache-2.0",
+    "status": "revision_and_root_license_verified",
+    "integration": "component_audit_required",
+    "license_evidence": "research/license-evidence/android__compose-samples.txt"
   },
   {
     "category": "Архитектура",
@@ -864,5 +865,15 @@
     "license": null,
     "status": "candidate_unverified",
     "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Карты и навигация",
+    "repository": "google/open-location-code",
+    "url": "https://github.com/google/open-location-code",
+    "revision": "448c1cb287d259c30c453474383a31467b632ac6",
+    "license": "Apache-2.0",
+    "status": "revision_and_root_license_verified",
+    "integration": "component_audit_required",
+    "license_evidence": "research/license-evidence/google__open-location-code.txt"
   }
 ]
