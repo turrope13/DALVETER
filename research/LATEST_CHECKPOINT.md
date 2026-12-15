@@ -1,13 +1,13 @@
 # DALVETER — branch checkpoint
 
-SIDECAR-INTEGRITY-001 / ROUTE-INTEGRITY-002 / CONNECT-FILES-001 — 2026-12-15
+RELEASE-INVENTORY-002 / PARALLEL-INTEGRATION-001 — 2026-12-15
 
 - Branch: development/place-integrity-20261215
-- Starting checkpoint: dfd4a8ac56fbc9b52765332628559f24c5f3dfed
-- Source candidate: 84311d141206d9ef45faa5736e4bba56e3e7e5ef
-- Report: [SIDECAR_ROUTE_CONNECT_001](reports/2026-12-15_SIDECAR_ROUTE_CONNECT_001.md)
-- Previous: [HISTORY_FAVORITES_001](reports/2026-12-15_HISTORY_FAVORITES_001.md)
-- Host CI: https://github.com/turrope13/DALVETER/actions/runs/49617364861 : SUCCESS; 8/8 successful jobs, 38/38 named host groups PASS in available logs.
-- Detekt 14003 vs 14037, FAIL five rule budgets. MobSFscan FAIL.
-- No DroidBridge, APK/AAB, paid resources, automatic merge or production restore. Android/device NOT_RUN.
-- Next: CI verification, targeted storage and security review, integration.
+- Starting checkpoint: 7ddca1f7793944152e42b4b669d523862ae4c47b
+- Source candidate: daddb604af6785d145c800849736c71e10ae0acd
+- Report: [PARALLEL_INTEGRATION_001](reports/2026-12-15_PARALLEL_INTEGRATION_001.md)
+- Matrix: 97 requirements, 16 targeted host evidence rows on prior verified source 84311d141206d9ef45faa5736e4bba56e3e7e5ef; 14 open gates, Android NOT_RUN.
+- Preflight matrix commit: https://github.com/turrope13/DALVETER/actions/runs/49619211097 ; 2/2 PASS.
+- Current host CI: https://github.com/turrope13/DALVETER/actions/runs/49619531555 ; 2/8 successful jobs, 4/38 named groups observed PASS at checkpoint.
+- No DroidBridge, APK/AAB, paid resources, auto merge or production restore.
+- Next: CI confirmation and parallel candidate repair, then security and integration.
