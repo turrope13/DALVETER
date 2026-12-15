@@ -8,6 +8,9 @@ on:
       - 'app/src/test/java/**/*.kt'
       - 'research/detekt_triage.py'
       - 'research/test_detekt_triage.py'
+      - 'research/detekt_budget.py'
+      - 'research/test_detekt_budget.py'
+      - 'research/detekt-budget.json'
   workflow_dispatch:
 permissions:
   contents: read
@@ -30,7 +33,8 @@ jobs:
           printf '%s  %s\n' 2ce2ff952e150baf28a29cda70a363b0340b3e81a55f43e51ec5edffc3d066c1 "$RUNNER_TEMP/detekt.jar" | sha256sum -c -
           java -jar "$RUNNER_TEMP/detekt.jar" --version
       - name: Test report summarizer
-        run: python3 -m unittest discover -s research -p test_detekt_triage.py -v
+        run: |
+          python3 -m unittest discover -s research -p 'test_detekt*.py' -v
       - name: Analyze Kotlin and summarize rule counts without Gradle
         shell: bash
         run: |
@@ -42,5 +46,8 @@ jobs:
           else
             tail -n 30 "$RUNNER_TEMP/detekt.log"
           fi
-          echo "Detekt exit code: $rc"
-          exit "$rc"
+          echo "Detekt raw exit code: $rc"
+          # Exit 2 denotes findings. Never reinterpret a tool or configuration failure as a pass.
+          if [[ "$rc" != 0 && "$rc" != 2 ]]; then exit "$rc"; fi
+          test -s "$RUNNER_TEMP/detekt.xml"
+          python3 research/detekt_budget.py "$RUNNER_TEMP/detekt.xml" research/detekt-budget.json
