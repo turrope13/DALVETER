@@ -460,10 +460,11 @@
     "category": "Архитектура",
     "repository": "android/architecture-samples",
     "url": "https://github.com/android/architecture-samples",
-    "revision": null,
-    "license": null,
-    "status": "candidate_unverified",
-    "integration": "review_only_until_approved"
+    "revision": "ee66e1526b84c026615df032c705842b7d2a521f",
+    "license": "Apache-2.0",
+    "status": "revision_and_root_license_verified",
+    "integration": "component_audit_required",
+    "license_evidence": "research/license-evidence/android__architecture-samples.txt"
   },
   {
     "category": "Архитектура",
