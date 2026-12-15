@@ -45,6 +45,7 @@ jobs:
           node --version
           opencode plugin add context-mode@2.2.20
           opencode mcp list --standalone
+          npm exec --yes --package=context-mode@2.2.20 -- context-mode doctor --agents opencode
   secret-scan:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -61,5 +62,18 @@ jobs:
           printf '%s  %s\n' 79a3ab579b53f71efd634f3aaf7e04a0fa0cf206b7ed434638d1547a2470a66e "$RUNNER_TEMP/gitleaks.tar.gz" | sha256sum -c -
           tar -xzf "$RUNNER_TEMP/gitleaks.tar.gz" -C "$RUNNER_TEMP/gitleaks"
           "$RUNNER_TEMP/gitleaks/gitleaks" version
-      - name: Scan checkout with redacted findings
-        run: '"$RUNNER_TEMP/gitleaks/gitleaks" dir . --redact=100 --no-banner'
+      - name: Scan checkout and report only finding locations
+        shell: bash
+        run: |
+          set -euo pipefail
+          rc=0
+          "$RUNNER_TEMP/gitleaks/gitleaks" dir . --redact=100 --no-banner --report-format json --report-path "$RUNNER_TEMP/gitleaks-report.json" || rc=$?
+          if [[ -s "$RUNNER_TEMP/gitleaks-report.json" ]]; then
+            python3 - "$RUNNER_TEMP/gitleaks-report.json" <<'PY'
+          import json, pathlib, sys
+          for item in json.loads(pathlib.Path(sys.argv[1]).read_text()):
+              print(json.dumps({k: item.get(k) for k in ("RuleID", "File", "StartLine")}, ensure_ascii=True))
+          PY
+          fi
+          rm -f "$RUNNER_TEMP/gitleaks-report.json"
+          exit "$rc"
