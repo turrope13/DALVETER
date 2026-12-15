@@ -1,6 +1,11 @@
-# Detekt setup
-Selected CLI version 1.23.8, built against Kotlin 2.0.21, which matches the imported Gradle version catalog. CLI mode avoids Android Gradle packaging and does not alter the application. This is syntax/static analysis without configured Android classpath, not full type-resolved analysis.
-Official compatibility: https://detekt.dev/docs/introduction/compatibility/
-CLI: https://detekt.dev/docs/1.23.8/gettingstarted/cli/
-Release: https://github.com/detekt/detekt/releases/tag/v1.23.8
-The release API returned a null digest for the CLI jar. The manually triggered workflow therefore requires an independently verified SHA-256, checks it before execution and fails closed. No release digest guessed, no CLI download or execution confirmed. Before activation verify source directories and JDK on the final import, and review findings before applying a baseline. Do not automatically suppress findings. No APK or AAB.
+# Detekt setup — cycle 009
+
+Detekt CLI 1.23.8 is selected for Kotlin 2.0.21. It runs independently of Android Gradle and performs static analysis without Android type-resolution classpath.
+
+- Official CLI docs: https://detekt.dev/docs/1.23.8/gettingstarted/cli/
+- Release: https://github.com/detekt/detekt/releases/tag/v1.23.8
+- Independently published digest: https://github.com/Homebrew/homebrew-core/blob/main/Formula/d/detekt.rb
+- Formula blob SHA: 4b8835bd8341e118fdb12125117a5e51c7a467c9
+- Exact JAR SHA-256: 2ce2ff952e150baf28a29cda70a363b0340b3e81a55f43e51ec5edffc3d066c1
+
+The old manual hash input was replaced with the verified pinned digest. The workflow downloads and validates the release before executing it, summarizes findings by rule and propagates the analyzer exit code. No automatic baseline or corrections. No APK/AAB. Automatic runs are scoped to the Super Lab branch.
