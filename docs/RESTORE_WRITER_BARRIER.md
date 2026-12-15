@@ -31,3 +31,7 @@ CONNECT profile/history/credential mutation, live GPX writes and standalone rest
 ## DATA-SAFETY-004 — photo and metadata operations
 
 WeatherRepository save/delete observation and unreferenced-photo discard; CommunityRepository save profile/draft, prepare, duplicate, delete and unreferenced-photo discard now acquire admission before repository photo lock, retaining it through metadata update, recheck and cleanup. Existing storage and photo-store leases remain nested. A failed or uncertain metadata update must never authorize cleanup. This is operation-level isolation, not an atomic filesystem/database transaction or guarantee that separately staged UI photos are quiescent. No public restore activation.
+
+## DATA-SAFETY-005 — legacy trip history
+
+LegacyTripDocument serializes append operations across LocalStore instances and acquires ordinary admission before its lock. It validates existing JSON with the bounded strict scanner and Android parser before writing, inserts a new object without reserializing any existing content, validates the combined document, requires a true commit and exact raw readback. Invalid syntax, duplicate keys or scanner limits reject the append and retain the original. Unknown fields and valid JSON entries not supported by the legacy display model remain intact. Failure after commit is uncertain; reload before any retry. The legacy synchronous API is worker-thread-only by contract; active callers require audit, not a blanket conversion of all UI preferences to commit. Public restore remains blocked.
