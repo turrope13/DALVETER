@@ -164,6 +164,20 @@ fun main() {
         check(runCatching { inspectRestoreJournalPaths(root.toPath()) }.exceptionOrNull() is IOException)
         check(runCatching { inspectRestoreJournalPaths(target.toPath()) }.exceptionOrNull() is IOException)
     } }
+    test("strict sidecar JSON keeps valid nested future fields readable") {
+        guardBackupJson("""[{"id":"a","future":{"nested":[1,true]}}]""", '[')
+        check(runCatching { guardBackupJson("""[{"id":"a","future":{"nested":[1,true]}}]""", '[', maxDepth = 2) }.isFailure)
+    }
+    test("strict route JSON accepts five-level schema and rejects deeper values") {
+        val route = """{"version":1,"routes":[{"id":"a","stops":[{"lat":55.0,"lon":37.0}]}]}"""
+        guardBackupJson(route, '{', maxDepth = 5)
+        check(runCatching { guardBackupJson(route, '{', maxDepth = 4) }.isFailure)
+    }
+    test("sidecar JSON rejects duplicate fields and trailing content") {
+        for (raw in listOf("""[{"id":"a","id":"b"}]""", """[{"id":"a"}] trailing""")) {
+            check(runCatching { guardBackupJson(raw, '[') }.exceptionOrNull() is IOException)
+        }
+    }
     println("Backup safety: $passed scenarios passed, $failed failed")
     check(failed==0)
 }

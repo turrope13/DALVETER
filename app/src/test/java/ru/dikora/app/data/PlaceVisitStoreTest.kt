@@ -121,7 +121,7 @@ class PlaceVisitStoreTest {
         check(prefs.edit().putFloat(key, 10.9f).putString("link_v1:outing:pendingPlace", "place").commit())
         assertTrue(store.load() is PlaceVisitLoadResult.Failure)
         assertTrue(store.reconcileOuting("outing", 10L) is PlaceVisitMutationResult.Failure)
-        assertEquals(10.9f, prefs.getFloat(key, 0f))
+        assertEquals(10.9f, prefs.getFloat(key, 0f), 0f)
         assertEquals("place", prefs.getString("link_v1:outing:pendingPlace", null))
     }
 
