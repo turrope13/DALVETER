@@ -286,5 +286,41 @@
     "git_blob_sha1": "321faa3029f8a822af65641c058e94a54c2a665d",
     "license_evidence": "research/license-evidence/kylecorry31__sol.txt",
     "status": "reference_only"
+  },
+  {
+    "path": "research/upstream/architecture-samples/DefaultTaskRepository.kt",
+    "repository": "android/architecture-samples",
+    "revision": "ee66e1526b84c026615df032c705842b7d2a521f",
+    "upstream_path": "app/src/main/java/com/example/android/architecture/blueprints/todoapp/data/DefaultTaskRepository.kt",
+    "git_blob_sha1": "7d61755a656ae1d366662c50bc2eceb6b2783100",
+    "license_evidence": "research/license-evidence/android__architecture-samples.txt",
+    "status": "reference_only"
+  },
+  {
+    "path": "research/upstream/architecture-samples/ModelMappingExt.kt",
+    "repository": "android/architecture-samples",
+    "revision": "ee66e1526b84c026615df032c705842b7d2a521f",
+    "upstream_path": "app/src/main/java/com/example/android/architecture/blueprints/todoapp/data/ModelMappingExt.kt",
+    "git_blob_sha1": "38b14282fc7ea34a9ccc9b61c551bca6e606ac39",
+    "license_evidence": "research/license-evidence/android__architecture-samples.txt",
+    "status": "reference_only"
+  },
+  {
+    "path": "research/upstream/architecture-samples/Task.kt",
+    "repository": "android/architecture-samples",
+    "revision": "ee66e1526b84c026615df032c705842b7d2a521f",
+    "upstream_path": "app/src/main/java/com/example/android/architecture/blueprints/todoapp/data/Task.kt",
+    "git_blob_sha1": "91377071c9d49deab552fc685a8668a791fae051",
+    "license_evidence": "research/license-evidence/android__architecture-samples.txt",
+    "status": "reference_only"
+  },
+  {
+    "path": "research/upstream/architecture-samples/TaskRepository.kt",
+    "repository": "android/architecture-samples",
+    "revision": "ee66e1526b84c026615df032c705842b7d2a521f",
+    "upstream_path": "app/src/main/java/com/example/android/architecture/blueprints/todoapp/data/TaskRepository.kt",
+    "git_blob_sha1": "6f0ee0bb525a2def0842cd146d13f66ac30f5bc0",
+    "license_evidence": "research/license-evidence/android__architecture-samples.txt",
+    "status": "reference_only"
   }
 ]
