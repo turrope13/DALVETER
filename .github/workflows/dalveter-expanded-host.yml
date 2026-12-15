@@ -21,6 +21,8 @@ on:
       - 'app/src/main/java/ru/dikora/app/data/LegacyTripDocument.kt'
       - 'app/src/main/java/ru/dikora/app/data/ConfirmedPreferenceWrite.kt'
       - 'app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeReaderPreferences.kt'
+      - 'app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeSearchHistoryStore.kt'
+      - 'app/src/main/java/ru/dikora/app/data/core/PreferenceFavoriteIds.kt'
       - 'scripts/local/ConfirmedPreferenceWriteChecks.kt'
       - 'scripts/local/check-confirmed-preference-write.sh'
       - 'scripts/local/LegacyTripDocumentChecks.kt'

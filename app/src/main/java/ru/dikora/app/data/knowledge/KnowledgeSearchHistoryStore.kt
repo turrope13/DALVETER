@@ -5,6 +5,7 @@ import org.json.JSONArray
 import org.json.JSONException
 import java.util.Locale
 import ru.dikora.app.data.backup.LocalRestoreWriteBarrier
+import ru.dikora.app.data.backup.guardBackupJson
 
 /** Search history is isolated from the catalog, article records, reader settings, and collections. */
 internal class KnowledgeSearchHistoryStore(context: Context) {
@@ -41,6 +42,7 @@ internal class KnowledgeSearchHistoryStore(context: Context) {
         return try {
             val raw = preferences.getString(KEY_QUERIES, null) ?: return Result.success(emptyList())
             if (raw.length > MAX_ENCODED_LENGTH) throw JSONException("История поиска превышает допустимый размер.")
+            validateHistoryJson(raw)
             val array = JSONArray(raw)
             if (array.length() > MAX_QUERIES) throw JSONException("История поиска содержит слишком много записей.")
             val values = buildList {
@@ -67,10 +69,22 @@ internal class KnowledgeSearchHistoryStore(context: Context) {
             return Result.failure(IllegalArgumentException("Запрос слишком длинный для истории поиска."))
         }
         val encoded = JSONArray(values).toString()
+        try {
+            validateHistoryJson(encoded)
+        } catch (error: java.io.IOException) {
+            return Result.failure(error)
+        }
         val committed = runCatching { preferences.edit().putString(KEY_QUERIES, encoded).commit() }.getOrDefault(false)
         val observed = loadUnsafe().getOrElse { return Result.failure(it) }
         return if (committed && observed == values) Result.success(observed)
         else Result.failure(IllegalStateException(if (committed) "Не удалось подтвердить сохранение истории поиска." else "Сохранение истории поиска не подтверждено."))
+    }
+
+    private fun validateHistoryJson(raw: String) {
+        guardBackupJson(
+            raw, '[', maxDepth = 1, maxStringLength = MAX_QUERY_LENGTH,
+            maxTextLength = MAX_ENCODED_LENGTH, maxValues = MAX_QUERIES + 1
+        )
     }
 
     private companion object {
