@@ -29,16 +29,16 @@ internal class RestoreOperationJournal(private val directory: File) {
     private fun readLocked(): Record? {
         // AtomicFile may discard an unfinished .new file during openRead.
         // Without a committed base or legacy backup, its presence is ambiguous.
-        val base = file.baseFile
-        validateJournalPaths()
-        if (!base.exists() && !File(base.path + ".bak").exists() && File(base.path + ".new").exists()) {
+        val paths = inspectRestoreJournalPaths(directory.toPath())
+        if (!paths.base && !paths.backup && paths.pending) {
             throw IOException("Uncommitted restore journal")
         }
         val input = try {
             file.openRead()
         } catch (e: java.io.FileNotFoundException) {
-            if (file.baseFile.exists() || File(file.baseFile.path + ".bak").exists() ||
-                File(file.baseFile.path + ".new").exists()) throw e
+            // FileNotFoundException also represents permission and provider errors.
+            // Treat only independently confirmed absence as no pending restore.
+            if (inspectRestoreJournalPaths(directory.toPath()).anyPresent) throw e
             return null
         }
         val bytes = input.use {
@@ -65,16 +65,7 @@ internal class RestoreOperationJournal(private val directory: File) {
     }
 
     private fun validateJournalPaths() {
-        val noFollow = java.nio.file.LinkOption.NOFOLLOW_LINKS
-        val root = directory.toPath()
-        val files = listOf(file.baseFile, File(file.baseFile.path + ".bak"), File(file.baseFile.path + ".new"))
-        if (java.nio.file.Files.exists(root, noFollow) && !java.nio.file.Files.isDirectory(root, noFollow))
-            throw IOException("Invalid restore journal directory")
-        for (candidate in files) {
-            val path = candidate.toPath()
-            if (java.nio.file.Files.exists(path, noFollow) && !java.nio.file.Files.isRegularFile(path, noFollow))
-                throw IOException("Invalid restore journal file")
-        }
+        inspectRestoreJournalPaths(directory.toPath())
     }
 
     private fun persist(record: Record) {

@@ -70,6 +70,15 @@ class RestoreOperationJournalTest {
         assertEquals(RestoreStartupDecision.JOURNAL_UNREADABLE, RestoreStartupPolicy.assess(RestoreOperationJournal(alias)))
     }
 
+    @Test fun directoryInPlaceOfJournalBlocksStartupAndPreservesIt() {
+        val directory = File(folder.root, "restore-operation.state").apply { mkdir() }
+        val sentinel = File(directory, "user-data").apply { writeText("keep") }
+        val journal = RestoreOperationJournal(folder.root)
+        assertEquals(RestoreStartupDecision.JOURNAL_UNREADABLE, RestoreStartupPolicy.assess(journal))
+        assertThrows(IOException::class.java) { journal.begin() }
+        assertEquals("keep", sentinel.readText())
+    }
+
     @Test fun abbreviatedUuidIsRejected() {
         val file = File(folder.root, "restore-operation.state")
         file.writeText("1|1-1-1-1-1|COMMITTED")
