@@ -1,0 +1,857 @@
+[
+  {
+    "category": "Полевые инструменты",
+    "repository": "kylecorry31/Trail-Sense",
+    "url": "https://github.com/kylecorry31/Trail-Sense",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Полевые инструменты",
+    "repository": "kylecorry31/sol",
+    "url": "https://github.com/kylecorry31/sol",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Полевые инструменты",
+    "repository": "cosinekitty/astronomy",
+    "url": "https://github.com/cosinekitty/astronomy",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Полевые инструменты",
+    "repository": "snaimio/sensor-toolbox",
+    "url": "https://github.com/snaimio/sensor-toolbox",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Полевые инструменты",
+    "repository": "v0l/sensorscope",
+    "url": "https://github.com/v0l/sensorscope",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Полевые инструменты",
+    "repository": "CompassMB/MBCompass",
+    "url": "https://github.com/CompassMB/MBCompass",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Полевые инструменты",
+    "repository": "Kr0oked/Compass",
+    "url": "https://github.com/Kr0oked/Compass",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Полевые инструменты",
+    "repository": "iutinvg/compass",
+    "url": "https://github.com/iutinvg/compass",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Карты и навигация",
+    "repository": "organicmaps/organicmaps",
+    "url": "https://github.com/organicmaps/organicmaps",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Карты и навигация",
+    "repository": "osmandapp/OsmAnd",
+    "url": "https://github.com/osmandapp/OsmAnd",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Карты и навигация",
+    "repository": "maplibre/maplibre-native",
+    "url": "https://github.com/maplibre/maplibre-native",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Карты и навигация",
+    "repository": "maplibre/maplibre-compose",
+    "url": "https://github.com/maplibre/maplibre-compose",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Карты и навигация",
+    "repository": "mapsforge/mapsforge",
+    "url": "https://github.com/mapsforge/mapsforge",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Карты и навигация",
+    "repository": "abrensch/brouter",
+    "url": "https://github.com/abrensch/brouter",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Карты и навигация",
+    "repository": "graphhopper/graphhopper",
+    "url": "https://github.com/graphhopper/graphhopper",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Карты и навигация",
+    "repository": "OpenTracksApp/OpenTracks",
+    "url": "https://github.com/OpenTracksApp/OpenTracks",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Карты и навигация",
+    "repository": "mendhak/gpslogger",
+    "url": "https://github.com/mendhak/gpslogger",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Карты и навигация",
+    "repository": "BasicAirData/GPSLogger",
+    "url": "https://github.com/BasicAirData/GPSLogger",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Карты и навигация",
+    "repository": "happychriss/OnPath",
+    "url": "https://github.com/happychriss/OnPath",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Карты и навигация",
+    "repository": "andreapianidev/openmaps-android",
+    "url": "https://github.com/andreapianidev/openmaps-android",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Карты и навигация",
+    "repository": "google/gps-measurement-tools",
+    "url": "https://github.com/google/gps-measurement-tools",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Погода",
+    "repository": "breezy-weather/breezy-weather",
+    "url": "https://github.com/breezy-weather/breezy-weather",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Погода",
+    "repository": "Peritius/nimbus-android",
+    "url": "https://github.com/Peritius/nimbus-android",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Погода",
+    "repository": "open-meteo/open-meteo",
+    "url": "https://github.com/open-meteo/open-meteo",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Погода",
+    "repository": "muhammad-nomankd/OpenMeteo-Weather-App",
+    "url": "https://github.com/muhammad-nomankd/OpenMeteo-Weather-App",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Снаряжение",
+    "repository": "alexmengoli/Packwise",
+    "url": "https://github.com/alexmengoli/Packwise",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Снаряжение",
+    "repository": "nbossard/packlist",
+    "url": "https://github.com/nbossard/packlist",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Снаряжение",
+    "repository": "zenpakapp/zenpak",
+    "url": "https://github.com/zenpakapp/zenpak",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Снаряжение",
+    "repository": "Perdolique/perd",
+    "url": "https://github.com/Perdolique/perd",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Снаряжение",
+    "repository": "PamCatten/hot-stuff",
+    "url": "https://github.com/PamCatten/hot-stuff",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Снаряжение",
+    "repository": "OSSWT/KeepSpot",
+    "url": "https://github.com/OSSWT/KeepSpot",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Снаряжение",
+    "repository": "google-developer-training/basic-android-kotlin-compose-training-inventory-app",
+    "url": "https://github.com/google-developer-training/basic-android-kotlin-compose-training-inventory-app",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Снаряжение",
+    "repository": "beratbaran40/Inventory-App",
+    "url": "https://github.com/beratbaran40/Inventory-App",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Дневник",
+    "repository": "cohenadair/anglers-log",
+    "url": "https://github.com/cohenadair/anglers-log",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Дневник",
+    "repository": "harissabil/Fishlog",
+    "url": "https://github.com/harissabil/Fishlog",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Дневник",
+    "repository": "CodebyZK/FMF-android",
+    "url": "https://github.com/CodebyZK/FMF-android",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Дневник",
+    "repository": "EmpyreanMist/Fishing-Diary",
+    "url": "https://github.com/EmpyreanMist/Fishing-Diary",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Дневник",
+    "repository": "ptrLx/OneShot",
+    "url": "https://github.com/ptrLx/OneShot",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Дневник",
+    "repository": "blhps/lifeograph-android",
+    "url": "https://github.com/blhps/lifeograph-android",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Дневник",
+    "repository": "gsantner/markor",
+    "url": "https://github.com/gsantner/markor",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Дневник",
+    "repository": "PhilJay/MPAndroidChart",
+    "url": "https://github.com/PhilJay/MPAndroidChart",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Энциклопедия",
+    "repository": "inaturalist/iNaturalistAndroid",
+    "url": "https://github.com/inaturalist/iNaturalistAndroid",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Энциклопедия",
+    "repository": "kiwix/kiwix-android",
+    "url": "https://github.com/kiwix/kiwix-android",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Энциклопедия",
+    "repository": "mitudinh12/mushroom-hunter",
+    "url": "https://github.com/mitudinh12/mushroom-hunter",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Энциклопедия",
+    "repository": "CommonHouseCat/fungiscan-mushroom-identifier",
+    "url": "https://github.com/CommonHouseCat/fungiscan-mushroom-identifier",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Энциклопедия",
+    "repository": "alirezazaeri/FlowerApp",
+    "url": "https://github.com/alirezazaeri/FlowerApp",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Энциклопедия",
+    "repository": "birdnet-team/BirdNET-Analyzer",
+    "url": "https://github.com/birdnet-team/BirdNET-Analyzer",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Энциклопедия",
+    "repository": "wikimedia/apps-android-wikipedia",
+    "url": "https://github.com/wikimedia/apps-android-wikipedia",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Архитектура",
+    "repository": "android/nowinandroid",
+    "url": "https://github.com/android/nowinandroid",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Архитектура",
+    "repository": "android/compose-samples",
+    "url": "https://github.com/android/compose-samples",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Архитектура",
+    "repository": "android/architecture-samples",
+    "url": "https://github.com/android/architecture-samples",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Архитектура",
+    "repository": "android/sunflower",
+    "url": "https://github.com/android/sunflower",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Архитектура",
+    "repository": "coil-kt/coil",
+    "url": "https://github.com/coil-kt/coil",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Архитектура",
+    "repository": "patrykandpatrick/vico",
+    "url": "https://github.com/patrykandpatrick/vico",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Архитектура",
+    "repository": "androidx/androidx",
+    "url": "https://github.com/androidx/androidx",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Каталоги",
+    "repository": "JStumpp/awesome-android",
+    "url": "https://github.com/JStumpp/awesome-android",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Каталоги",
+    "repository": "KotlinBy/awesome-kotlin",
+    "url": "https://github.com/KotlinBy/awesome-kotlin",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Каталоги",
+    "repository": "pcqpcq/open-source-android-apps",
+    "url": "https://github.com/pcqpcq/open-source-android-apps",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Каталоги",
+    "repository": "sshuair/awesome-gis",
+    "url": "https://github.com/sshuair/awesome-gis",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Каталоги",
+    "repository": "osmlab/awesome-openstreetmap",
+    "url": "https://github.com/osmlab/awesome-openstreetmap",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Каталоги",
+    "repository": "JetBrains/compose-multiplatform",
+    "url": "https://github.com/JetBrains/compose-multiplatform",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Инструменты разработки",
+    "repository": "github/gh-aw",
+    "url": "https://github.com/github/gh-aw",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Инструменты разработки",
+    "repository": "mksglu/context-mode",
+    "url": "https://github.com/mksglu/context-mode",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Инструменты разработки",
+    "repository": "google-github-actions/run-gemini-cli",
+    "url": "https://github.com/google-github-actions/run-gemini-cli",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Инструменты разработки",
+    "repository": "OpenHands/OpenHands",
+    "url": "https://github.com/OpenHands/OpenHands",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Инструменты разработки",
+    "repository": "openai/codex-action",
+    "url": "https://github.com/openai/codex-action",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Инструменты разработки",
+    "repository": "detekt/detekt",
+    "url": "https://github.com/detekt/detekt",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Инструменты разработки",
+    "repository": "pinterest/ktlint",
+    "url": "https://github.com/pinterest/ktlint",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Инструменты разработки",
+    "repository": "diffplug/spotless",
+    "url": "https://github.com/diffplug/spotless",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Инструменты разработки",
+    "repository": "reviewdog/reviewdog",
+    "url": "https://github.com/reviewdog/reviewdog",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Инструменты разработки",
+    "repository": "LemonAppDev/konsist",
+    "url": "https://github.com/LemonAppDev/konsist",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Инструменты разработки",
+    "repository": "Kotlin/kotlinx-kover",
+    "url": "https://github.com/Kotlin/kotlinx-kover",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Инструменты разработки",
+    "repository": "junit-team/junit-framework",
+    "url": "https://github.com/junit-team/junit-framework",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Инструменты разработки",
+    "repository": "robolectric/robolectric",
+    "url": "https://github.com/robolectric/robolectric",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Инструменты разработки",
+    "repository": "rhysd/actionlint",
+    "url": "https://github.com/rhysd/actionlint",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Инструменты разработки",
+    "repository": "github/codeql-action",
+    "url": "https://github.com/github/codeql-action",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Инструменты разработки",
+    "repository": "semgrep/semgrep",
+    "url": "https://github.com/semgrep/semgrep",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Инструменты разработки",
+    "repository": "gitleaks/gitleaks",
+    "url": "https://github.com/gitleaks/gitleaks",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Инструменты разработки",
+    "repository": "aquasecurity/trivy",
+    "url": "https://github.com/aquasecurity/trivy",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Инструменты разработки",
+    "repository": "google/osv-scanner",
+    "url": "https://github.com/google/osv-scanner",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Инструменты разработки",
+    "repository": "zizmorcore/zizmor",
+    "url": "https://github.com/zizmorcore/zizmor",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Инструменты разработки",
+    "repository": "ossf/scorecard-action",
+    "url": "https://github.com/ossf/scorecard-action",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Инструменты разработки",
+    "repository": "fsfe/reuse-tool",
+    "url": "https://github.com/fsfe/reuse-tool",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Инструменты разработки",
+    "repository": "renovatebot/renovate",
+    "url": "https://github.com/renovatebot/renovate",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Инструменты разработки",
+    "repository": "googleapis/release-please-action",
+    "url": "https://github.com/googleapis/release-please-action",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Инструменты разработки",
+    "repository": "gradle/actions",
+    "url": "https://github.com/gradle/actions",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Инструменты разработки",
+    "repository": "android-actions/setup-android",
+    "url": "https://github.com/android-actions/setup-android",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Инструменты разработки",
+    "repository": "ReactiveCircus/android-emulator-runner",
+    "url": "https://github.com/ReactiveCircus/android-emulator-runner",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Инструменты разработки",
+    "repository": "mobile-dev-inc/maestro",
+    "url": "https://github.com/mobile-dev-inc/maestro",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Инструменты разработки",
+    "repository": "square/leakcanary",
+    "url": "https://github.com/square/leakcanary",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Инструменты разработки",
+    "repository": "cashapp/paparazzi",
+    "url": "https://github.com/cashapp/paparazzi",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Инструменты разработки",
+    "repository": "takahirom/roborazzi",
+    "url": "https://github.com/takahirom/roborazzi",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Инструменты разработки",
+    "repository": "MobSF/Mobile-Security-Framework-MobSF",
+    "url": "https://github.com/MobSF/Mobile-Security-Framework-MobSF",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Инструменты разработки",
+    "repository": "fastlane/fastlane",
+    "url": "https://github.com/fastlane/fastlane",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Инструменты разработки",
+    "repository": "anomalyco/opencode",
+    "url": "https://github.com/anomalyco/opencode",
+    "revision": null,
+    "license": null,
+    "status": "candidate_unverified",
+    "integration": "review_only_until_approved"
+  }
+]
