@@ -14,7 +14,7 @@ concurrency:
 jobs:
   host-jni:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -45,8 +45,15 @@ jobs:
           ndk="$sdk/ndk/26.3.11579264"
           compiler="$ndk/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android26-clang++"
           if [[ ! -x "$compiler" ]]; then
-            echo "BLOCKED: pinned NDK 26.3.11579264 not installed on runner."
-            exit 2
+            test -n "$sdk"
+            manager="$sdk/cmdline-tools/latest/bin/sdkmanager"
+            if [[ ! -x "$manager" ]]; then
+              manager="$(command -v sdkmanager)"
+            fi
+            # Use runner's existing accepted Android SDK licenses; do not auto-accept new terms.
+            "$manager" --sdk_root="$sdk" "ndk;26.3.11579264" </dev/null
           fi
+          test -x "$compiler"
+          "$compiler" --version
           "$compiler" -std=c++17 -fsyntax-only -Wall -Wextra -I.lab-upstream-llama/include -I.lab-upstream-llama/ggml/include app/src/main/cpp/llama_jni.cpp
           echo "Android ARM64 syntax PASS; no linking or packaging."
