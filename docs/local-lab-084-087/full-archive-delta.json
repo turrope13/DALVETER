@@ -1,0 +1,42 @@
+{
+  "removed": [],
+  "modified": [
+    "DALVETER/app/src/main/java/ru/dikora/app/data/backup/BackupArchive.kt",
+    "DALVETER/app/src/main/java/ru/dikora/app/data/backup/BackupInputPolicy.kt",
+    "DALVETER/app/src/main/java/ru/dikora/app/data/backup/RestoreSnapshotStore.kt",
+    "DALVETER/scripts/lab/run.py",
+    "DALVETER/scripts/local/check-all.sh"
+  ],
+  "added_before_manifest": [
+    "DALVETER/docs/local-lab-084-087/backup-green.log",
+    "DALVETER/docs/local-lab-084-087/backup-red.log",
+    "DALVETER/docs/local-lab-084-087/backup_safety_jvm.log",
+    "DALVETER/docs/local-lab-084-087/cache_script_tests.log",
+    "DALVETER/docs/local-lab-084-087/catalog.json",
+    "DALVETER/docs/local-lab-084-087/compare.json",
+    "DALVETER/docs/local-lab-084-087/gear_care_jvm.log",
+    "DALVETER/docs/local-lab-084-087/gear_review_jvm.log",
+    "DALVETER/docs/local-lab-084-087/implementation-plan.md",
+    "DALVETER/docs/local-lab-084-087/knowledge_catalog.log",
+    "DALVETER/docs/local-lab-084-087/knowledge_discovery_jvm.log",
+    "DALVETER/docs/local-lab-084-087/knowledge_tests.log",
+    "DALVETER/docs/local-lab-084-087/kotlin_jvm.log",
+    "DALVETER/docs/local-lab-084-087/map_field_jvm.log",
+    "DALVETER/docs/local-lab-084-087/merge-manifest.json",
+    "DALVETER/docs/local-lab-084-087/native_policy_compile.log",
+    "DALVETER/docs/local-lab-084-087/native_policy_run.log",
+    "DALVETER/docs/local-lab-084-087/native_script_tests.log",
+    "DALVETER/docs/local-lab-084-087/navigation_jvm.log",
+    "DALVETER/docs/local-lab-084-087/planner_resource_jvm.log",
+    "DALVETER/docs/local-lab-084-087/project_sqlite.log",
+    "DALVETER/docs/local-lab-084-087/regression_comparator_tests.log",
+    "DALVETER/docs/local-lab-084-087/report.json",
+    "DALVETER/docs/local-lab-084-087/report.md",
+    "DALVETER/docs/local-lab-084-087/trip_history_jvm.log",
+    "DALVETER/docs/local-lab-084-087/trip_map_jvm.log",
+    "DALVETER/docs/local-lab-084-087/weather_cache_jvm.log",
+    "DALVETER/scripts/local/BackupSafetyChecks.kt",
+    "DALVETER/scripts/local/check-backup-safety.sh"
+  ],
+  "protected_scope_changed": []
+}

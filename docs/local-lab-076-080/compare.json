@@ -1,0 +1,22 @@
+{
+  "regressions": [],
+  "new_checks": [],
+  "currently_not_passing": {
+    "android_build": "NOT_RUN",
+    "android_device": "NOT_RUN",
+    "android_junit": "NOT_RUN",
+    "editorial_review": "NOT_RUN",
+    "native_android": "NOT_RUN"
+  },
+  "added": [
+    "scripts/knowledge/test_risk_review29.py"
+  ],
+  "removed": [],
+  "modified": [
+    "app/src/main/assets/knowledge/catalog-v1.json",
+    "app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeModels.kt",
+    "app/src/main/java/ru/dikora/app/ui/screens/KnowledgeScreen.kt",
+    "scripts/local/KnowledgeDiscoveryChecks.kt"
+  ],
+  "unexpected_removed": []
+}

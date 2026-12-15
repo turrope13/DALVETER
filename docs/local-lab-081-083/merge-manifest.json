@@ -1,0 +1,48 @@
+{
+  "baseline": "DALVETER_LOCAL_080.zip",
+  "baseline_sha256": "58f04e633c5481c11048f6f4f9aa2c36d676e8250202574ab815724b98407bd2",
+  "scope": "weather data and test infrastructure only; no UI, images, map or route changes",
+  "files": [
+    {
+      "path": "DALVETER/app/src/main/java/ru/dikora/app/data/weather/HomeWeatherPreview.kt",
+      "base_sha256": "8a6e7e42ca01ad0d1408daee481fbfe60e6acbb832168a1e4b21945b5a19b10c",
+      "new_sha256": "15a4d48dfb10dafe86f9f3ab6c819285184db3c014b8a4ff248c2448355dcf62"
+    },
+    {
+      "path": "DALVETER/app/src/main/java/ru/dikora/app/data/weather/WeatherCachePolicy.kt",
+      "base_sha256": null,
+      "new_sha256": "0c9156335ca241b777506c0b67193ad7f42ce8f4a8d79c6ca157572a1e9c6274"
+    },
+    {
+      "path": "DALVETER/app/src/main/java/ru/dikora/app/data/weather/WeatherRepository.kt",
+      "base_sha256": "efb5efd7c1b84389a154aac380edec8ee7072471b30b06c6452185fd0ac73f9a",
+      "new_sha256": "93e8c53f3760ba8a42789c8d25ad201122ad1cce50b6048a9b61e1ab57e3a331"
+    },
+    {
+      "path": "DALVETER/app/src/test/java/ru/dikora/app/data/weather/WeatherDataIntegrityTest.kt",
+      "base_sha256": "5083100d099d8cb997b504bd4acd0d07b6d2c6841fde0b2b6c7a43d0220aac3a",
+      "new_sha256": "6fac75495b1ff79f6fd9fa632b0b2039a0a09df9bf43015080282d66307a9c34"
+    },
+    {
+      "path": "DALVETER/scripts/lab/run.py",
+      "base_sha256": "faedf75bc03d3c15e64974c750db40e988e72a60457ecc2568d1f8d8ef383c52",
+      "new_sha256": "a945645a9c78eaf07048013400d6af4a2bcfc7e2f9a779eb14be96ae3371d72f"
+    },
+    {
+      "path": "DALVETER/scripts/local/WeatherCacheChecks.kt",
+      "base_sha256": null,
+      "new_sha256": "f97a80a11a716aa40adca6fb13bbcc4b26c927bc30fa3c7a5777945460957500"
+    },
+    {
+      "path": "DALVETER/scripts/local/check-all.sh",
+      "base_sha256": "42d88e1ad722fdbed36b666efb392439a8ea6c3dfe8e45d2b92a462a4fe00397",
+      "new_sha256": "c5a06bf21e7e07cac29d6cab1178a77007c2ca8f01b9ef45f994277be0b5f3bd"
+    },
+    {
+      "path": "DALVETER/scripts/local/check-weather-cache.sh",
+      "base_sha256": null,
+      "new_sha256": "3528728d324b89f14e7accfee4dc66f39d03e6e87e414662d63c2880e33c0a38"
+    }
+  ],
+  "removed": []
+}

@@ -1,0 +1,26 @@
+{
+  "regressions": [],
+  "new_checks": [
+    "backup_safety_jvm"
+  ],
+  "currently_not_passing": {
+    "android_build": "NOT_RUN",
+    "android_device": "NOT_RUN",
+    "android_junit": "NOT_RUN",
+    "editorial_review": "NOT_RUN",
+    "native_android": "NOT_RUN"
+  },
+  "added": [
+    "scripts/local/BackupSafetyChecks.kt",
+    "scripts/local/check-backup-safety.sh"
+  ],
+  "removed": [],
+  "modified": [
+    "app/src/main/java/ru/dikora/app/data/backup/BackupArchive.kt",
+    "app/src/main/java/ru/dikora/app/data/backup/BackupInputPolicy.kt",
+    "app/src/main/java/ru/dikora/app/data/backup/RestoreSnapshotStore.kt",
+    "scripts/lab/run.py",
+    "scripts/local/check-all.sh"
+  ],
+  "unexpected_removed": []
+}

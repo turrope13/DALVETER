@@ -1,0 +1,27 @@
+{
+  "regressions": [],
+  "new_checks": [
+    "weather_cache_jvm"
+  ],
+  "currently_not_passing": {
+    "android_build": "NOT_RUN",
+    "android_device": "NOT_RUN",
+    "android_junit": "NOT_RUN",
+    "editorial_review": "NOT_RUN",
+    "native_android": "NOT_RUN"
+  },
+  "added": [
+    "app/src/main/java/ru/dikora/app/data/weather/WeatherCachePolicy.kt",
+    "scripts/local/WeatherCacheChecks.kt",
+    "scripts/local/check-weather-cache.sh"
+  ],
+  "removed": [],
+  "modified": [
+    "app/src/main/java/ru/dikora/app/data/weather/HomeWeatherPreview.kt",
+    "app/src/main/java/ru/dikora/app/data/weather/WeatherRepository.kt",
+    "app/src/test/java/ru/dikora/app/data/weather/WeatherDataIntegrityTest.kt",
+    "scripts/lab/run.py",
+    "scripts/local/check-all.sh"
+  ],
+  "unexpected_removed": []
+}
