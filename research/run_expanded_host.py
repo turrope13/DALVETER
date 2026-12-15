@@ -33,6 +33,7 @@ GROUPS = {
     "safety-reminder-reconciler",
     "gear-group",
     "journal-calendar",
+    "home-journal",
     "knowledge-typo-distance",
     "knowledge-overview"
   ]
