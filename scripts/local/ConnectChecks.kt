@@ -804,5 +804,46 @@ fun main() {
         } finally { check(g.release(a.id)) }
         requireNotNull(barrier.tryExclusive()).close()
     }
+    test("CONNECT symbolic profile and history are rejected without touching targets") {
+        val root = Files.createTempDirectory("connect-links").toFile()
+        try {
+            val store = ConnectStore(java.io.File(root, "store"))
+            val dog = store.add("Dog", DeviceFamily.OTHER, "")
+            val other = java.io.File(root, "other").apply { mkdir() }
+            val external = java.io.File(other, "external.gpx").apply { writeBytes(fixture) }
+            val profile = java.io.File(root, "store/${dog.id}")
+            val link = java.io.File(profile, "history.gpx")
+            Files.createSymbolicLink(link.toPath(), external.toPath())
+            reject { store.entries(dog.id) }
+            reject { store.importTrack(dog.id, fixture) }
+            reject { store.backup(java.io.ByteArrayOutputStream()) }
+            check(external.readBytes().contentEquals(fixture))
+            Files.delete(link.toPath())
+            val alias = java.io.File(root, "store/alias")
+            Files.createSymbolicLink(alias.toPath(), other.toPath())
+            reject { store.profiles() }
+            reject { store.delete("alias") }
+            check(external.isFile)
+        } finally { root.deleteRecursively() }
+    }
+    test("CONNECT invalid existing root is not an empty store") {
+        val root = Files.createTempDirectory("connect-invalid-root").toFile()
+        try {
+            val invalid = java.io.File(root, "store").apply { writeText("keep") }
+            val store = ConnectStore(invalid)
+            reject { store.profiles() }
+            reject { store.add("Dog", DeviceFamily.OTHER, "") }
+            check(invalid.readText() == "keep")
+        } finally { root.deleteRecursively() }
+    }
+    test("bounded CONNECT reader rejects impossible stream counts") {
+        for (count in listOf(-2, 0, 100)) {
+            val input = object : java.io.InputStream() {
+                override fun read(): Int = -1
+                override fun read(b: ByteArray, off: Int, len: Int): Int = count
+            }
+            reject { readBoundedConnect(input, 1, 8) }
+        }
+    }
     println("$passed checks passed")
 }

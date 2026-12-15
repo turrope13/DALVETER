@@ -5,6 +5,7 @@ import ru.dikora.app.data.backup.withRestoreDocumentWrite
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption
 import java.nio.file.LinkOption
+import java.nio.file.NoSuchFileException
 import java.nio.file.attribute.BasicFileAttributes
 import java.nio.file.attribute.FileTime
 import java.util.UUID
@@ -34,8 +35,29 @@ class ConnectStore(private val root: File, private val protection: ConnectPrefer
     private fun <T> writing(block: () -> T): T =
         withRestoreDocumentWrite({ error("Запись временно заблокирована.") }) { synchronized(lock) { block() } }
 
-    private fun directory(id: String): File { require(id.matches(Regex("[a-zA-Z0-9-]{1,64}"))); return File(root,id) }
-    fun profiles(): List<DogProfile> = synchronized(lock) { root.listFiles().orEmpty().filter { it.isDirectory && it.name.matches(Regex("[a-zA-Z0-9-]{1,64}")) && File(it,"profile.bin").isFile }.map { dir ->
+    /** Missing directories are empty; inaccessible directories and symbolic links are not. */
+    private fun directoryEntries(dir: File): List<File> {
+        val attributes = try {
+            Files.readAttributes(dir.toPath(), BasicFileAttributes::class.java, LinkOption.NOFOLLOW_LINKS)
+        } catch (_: NoSuchFileException) {
+            return emptyList()
+        }
+        require(attributes.isDirectory) { "Ожидается обычный каталог CONNECT" }
+        return Files.newDirectoryStream(dir.toPath()).use { entries -> entries.map { it.toFile() } }
+    }
+
+    private fun directory(id: String): File {
+        require(id.matches(Regex("[a-zA-Z0-9-]{1,64}")))
+        // Check the root even when the requested profile does not exist.
+        require(!Files.isSymbolicLink(root.toPath())) { "Недопустимый каталог CONNECT" }
+        return File(root, id).also {
+            require(!Files.isSymbolicLink(it.toPath())) { "Недопустимый каталог профиля" }
+        }
+    }
+
+    fun profiles(): List<DogProfile> = synchronized(lock) {
+        directoryEntries(root).filter { it.name.matches(Regex("[a-zA-Z0-9-]{1,64}")) }.map { dir ->
+        require(Files.isDirectory(dir.toPath(), LinkOption.NOFOLLOW_LINKS)) { "Некорректный каталог профиля" }
         DataInputStream(ByteArrayInputStream(readBoundedProfile(File(dir,"profile.bin")))).use { input ->
             require(input.readInt()==1); DogProfile(dir.name,input.readUTF(),DeviceFamily.valueOf(input.readUTF()),input.readUTF()).also { require(input.read()==-1) { "Лишние данные профиля" } }
         }
@@ -76,8 +98,15 @@ class ConnectStore(private val root: File, private val protection: ConnectPrefer
         val dir=directory(id); require(File(dir,"profile.bin").isFile)
         val file=File(dir,"device-preferences.bin"); if(file.exists()) check(file.delete())
     }
-    private fun files(dir: File): List<File> = dir.listFiles().orEmpty().filter { it.isFile && (it.name=="history.gpx" || it.name.matches(Regex("session-[0-9]{6}\\.gpx")) || liveFilePattern.matches(it.name)) }.sortedBy { it.name }
-    private fun readFile(file: File, check: ()->Unit = {})=file.inputStream().use { readConnectBytes(it,check) }
+    private fun files(dir: File): List<File> = directoryEntries(dir).filter {
+        it.name == "history.gpx" || it.name.matches(Regex("session-[0-9]{6}\\.gpx")) ||
+            liveFilePattern.matches(it.name)
+    }.onEach {
+        require(Files.isRegularFile(it.toPath(), LinkOption.NOFOLLOW_LINKS)) { "Некорректный файл истории CONNECT" }
+    }.sortedBy { it.name }
+
+    private fun readFile(file: File, check: () -> Unit = {}) =
+        Files.newInputStream(file.toPath(), LinkOption.NOFOLLOW_LINKS).use { readConnectBytes(it, check) }
     /** All app mutations hold lock and invalidate the entry. Metadata also detects ordinary external edits.
      * This cache is not an integrity guarantee against arbitrary modification of app-private files. */
     private fun pointCount(file: File): Int {
@@ -152,7 +181,7 @@ class ConnectStore(private val root: File, private val protection: ConnectPrefer
     }
     /** Restore into an empty store only. Validate every entry in a private staging directory before commit. */
     fun restore(input: InputStream, check: () -> Unit = {}): List<DogProfile> = writing {
-        require(!root.exists() || (root.isDirectory && root.list()?.isEmpty()==true)) { "Хранилище не пустое" }
+        require(directoryEntries(root).isEmpty()) { "Хранилище не пустое" }
         val parent=requireNotNull(root.absoluteFile.parentFile); require(parent.isDirectory || parent.mkdirs())
         val staging=Files.createTempDirectory(parent.toPath(),"connect-restore-").toFile()
         try {
@@ -180,11 +209,16 @@ class ConnectStore(private val root: File, private val protection: ConnectPrefer
                     require(profile.readInt()==1); profile.readUTF(); profile.readUTF(); profile.readUTF(); require(profile.read()==-1)
                 }
             }
-            check(); Files.move(staging.toPath(),root.toPath(),StandardCopyOption.ATOMIC_MOVE,StandardCopyOption.REPLACE_EXISTING); invalidateTree(root); dogs
+            check()
+            require(directoryEntries(root).isEmpty()) { "Хранилище изменилось во время восстановления" }
+            Files.move(staging.toPath(),root.toPath(),StandardCopyOption.ATOMIC_MOVE,StandardCopyOption.REPLACE_EXISTING)
+            invalidateTree(root)
+            dogs
         } finally { staging.deleteRecursively() }
     }
     private fun readBoundedProfile(file: File): ByteArray = readBoundedConnectFile(file, 1, 1024)
     private fun atomic(target: File, write: (FileOutputStream)->Unit) {
+        require(!Files.isSymbolicLink(target.toPath())) { "Недопустимый файл CONNECT" }
         invalidate(target)
         val temp=File.createTempFile("connect-", ".tmp", target.parentFile)
         try { FileOutputStream(temp).use { write(it); it.fd.sync() }; Files.move(temp.toPath(),target.toPath(),StandardCopyOption.ATOMIC_MOVE,StandardCopyOption.REPLACE_EXISTING) } finally { temp.delete() }
