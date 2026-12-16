@@ -92,3 +92,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## EXPORT-INTEGRITY-003
 - [Report](reports/2026-12-16_EXPORT_INTEGRITY_003.md). JPEG probe now requires a completed scan and an end marker at the last byte. One new JUnit method, NOT_RUN here. Local Detekt remains 13989/14037 with no rule increase. main unchanged.
+
+## JPEG-STREAM-001
+- [Report](reports/2026-12-16_JPEG_STREAM_001.md). Stream JPEG structural probe without full encoded allocation; check actual EOF, add regression. Android and Detekt pending. No main merge.
