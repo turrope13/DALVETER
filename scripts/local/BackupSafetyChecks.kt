@@ -24,6 +24,33 @@ fun main() {
     test("oversized staging removed") { temp { dir -> val file=dir.resolve("archive"); check(runCatching { spoolBackupSnapshot(byteArrayOf(1,2).inputStream(),file,1) }.isFailure); check(!file.exists()) } }
     test("staging read failure removed") { temp { dir -> val file=dir.resolve("archive"); check(runCatching { spoolBackupSnapshot(badStream(0),file,1) }.isFailure); check(!file.exists()) } }
     test("cancelled new staging removed") { temp { dir -> val file=dir.resolve("archive"); var n=0; check(runCatching { spoolBackupSnapshot(byteArrayOf(1).inputStream(),file,1) { if(++n==3)throw CancellationException() } }.exceptionOrNull() is CancellationException); check(!file.exists()) } }
+    for ((label, lastRead) in listOf("стоп чтения" to 0, "отрицательный размер" to -2, "сверх лимита" to 2, "конец потока" to -1)) {
+        test("snapshot propagates cancellation before handling $label") { temp { dir ->
+            val staged = dir.resolve("incoming.zip")
+            val previous = dir.resolve("retained.zip").apply { writeText("original backup") }
+            val cancellation = CancellationException("archive selection left")
+            var reads = 0
+            val source = object : InputStream() {
+                override fun read(): Int = error("Unexpected single-byte read")
+                override fun read(b: ByteArray, off: Int, len: Int): Int {
+                    if (++reads == 1) {
+                        b[off] = 42
+                        return 1
+                    }
+                    check(len == 2)
+                    return lastRead
+                }
+            }
+            val error = runCatching {
+                spoolBackupSnapshot(source, staged, 2) {
+                    if (reads == 2) throw cancellation
+                }
+            }.exceptionOrNull()
+            check(!staged.exists()) { "Abandoned staging was retained" }
+            check(previous.readText() == "original backup")
+            check(error === cancellation) { "Expected original cancellation, got ${error?.javaClass?.simpleName}" }
+        } }
+    }
     test("checkpoint rejects invalid negative stream result") { temp { dir -> val store=RestoreSnapshotStore(dir,100); check(runCatching { store.create(UUID.randomUUID(),RestoreSnapshotKind.BASELINE,listOf(RestoreSnapshotSource("data.json"){badStream(-2)})) }.isFailure) } }
     test("checkpoint never requests more than remaining plus one") { temp { dir -> val store=RestoreSnapshotStore(dir,3); var asked=0; val stream=object:InputStream(){ override fun read()=1; override fun read(b:ByteArray,off:Int,len:Int):Int{asked+=len; b.fill(1,off,off+len); return len} }; check(runCatching {store.create(UUID.randomUUID(),RestoreSnapshotKind.BASELINE,listOf(RestoreSnapshotSource("data.json"){stream}))}.isFailure); check(asked==4) } }
     test("checkpoint rejects return larger than requested") { temp { dir -> val store=RestoreSnapshotStore(dir,3); check(runCatching {store.create(UUID.randomUUID(),RestoreSnapshotKind.BASELINE,listOf(RestoreSnapshotSource("data.json"){badStream(5)}))}.isFailure) } }
