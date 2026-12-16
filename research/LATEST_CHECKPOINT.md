@@ -131,3 +131,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 ## 20:59 МСК — обновление и навигация
 - [49860618403](https://github.com/turrope13/DALVETER/actions/runs/49860618403): **8/8 UI Android 35**, [артефакты](https://github.com/turrope13/DALVETER/actions/runs/49860618403/artifacts/17030661247). Сохранение плана, избранного и тёмной темы подтверждено на `1fbb155`; проверен перезапуск без сети. Android runtime для более нового `fcf6638` пока проверяется отдельно.
 - [49860391990](https://github.com/turrope13/DALVETER/actions/runs/49860391990), attempt 1, `fcf6638`: 1 270 PASS, 1 FAIL, 1 skipped; Lint 0 ошибок / 134 предупреждения. После Back из «Знаний» Robolectric увидел «Карту» неактивной. Независимый повтор того же job принят; [Проверка Back на Android 35](https://github.com/turrope13/DALVETER/actions/runs/49865939998) PENDING. [Отчёт](reports/2026-12-16_ANDROID_BACK_NAVIGATION_001.md). Detekt, ktlint и MobSFscan ещё FAIL, релиза нет.
+
+## 21:03 МСК — актуальная дорожная карта
+- [Карта выпуска](../docs/RELEASE_ROADMAP_CURRENT.md) доступна в PR №51. [Отчёт](reports/2026-12-16_RELEASE_ROADMAP_SYNC_001.md). Повтор Android JVM и эмулятор Back ещё выполняются, новых результатов пока нет. Код приложения не менялся.
