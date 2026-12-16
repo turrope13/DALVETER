@@ -65,3 +65,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## RELEASE-CANDIDATE-002
 - [Report](reports/2026-12-16_RELEASE_CANDIDATE_002.md). Consolidated candidate development/release-candidate-20261216 based on ccb1bbc9cca60d42bd781cfdbcff142a839d4a17; five commits ahead of PR #7. ART fix verified: emulator 49746033310 PASS 13/13; Android 49746033334 PASS 1249/1250, 1 skipped, 0 failures/errors; manifest PASS. Weather host 49746406806 and CONNECT host 49746781792 PASS 8/8. Detekt 49746781840 FAIL 14043/14037. Enable nine existing workflows for same-SHA acceptance; named weather cancellation interval, unchanged behavior. New CI pending. No merge or release publishing.
+
+## BACKUP-PROVIDER-CANCEL-001
+- [Отчёт](reports/2026-12-16_BACKUP_PROVIDER_CANCEL_001.md): отмена чтения резервной копии больше не подменяется ошибкой провайдера или лимита размера. Kotlin/JVM 84/84, три группы SUPER LAB PASS. GitHub CI: PENDING; APK/AAB и телефон: NOT_RUN. База `760e9a9`, рабочая ветка `development/backup-provider-cancel-20261216`.
