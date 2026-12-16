@@ -52,6 +52,21 @@ def tap(packages, label, timeout=35):
     tap_point(button(root, packages, label))
     return root
 
+def scroll_points(tree):
+    rects = []
+    for node in tree.iter("node"):
+        if node.get("package") != APP or node.get("scrollable") != "true":
+            continue
+        bounds = re.fullmatch(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", node.get("bounds", ""))
+        if bounds:
+            x1, y1, x2, y2 = map(int, bounds.groups())
+            if x2 > x1 and y2 > y1:
+                rects.append((x1, y1, x2, y2))
+    if not rects:
+        raise AssertionError("No visible DALVETER scrollable bounds")
+    x1, y1, x2, y2 = max(rects, key=lambda r: (r[2]-r[0])*(r[3]-r[1]))
+    return ((x1+x2)//2, y1 + 3*(y2-y1)//4, y1 + (y2-y1)//2)
+
 def reveal(label, steps=12):
     point = None
     for attempt in range(steps + 1):
@@ -60,8 +75,8 @@ def reveal(label, steps=12):
         if point:
             return point
         if attempt < steps:
-            # CI pins the display to 1080x2400. Do not scroll or click outside app.
-            smoke.adb("shell", "input", "swipe", "505", "1700", "505", "1300", "420")
+            x, start, end = scroll_points(root)
+            smoke.adb("shell", "input", "swipe", str(x), str(start), str(x), str(end), "420")
             time.sleep(.45)
     smoke.capture("03-profile-backup-search-failed", root)
     raise AssertionError(f"Label not visible after bounded scroll: {label}; app labels={sorted(smoke.labels(root))[:35]!r}")
