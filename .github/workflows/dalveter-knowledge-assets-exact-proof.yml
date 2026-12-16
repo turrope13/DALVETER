@@ -1,0 +1,26 @@
+name: DALVETER encyclopedia source assets exact audit
+on:
+  push:
+    branches: [validation/knowledge-assets-exact-proof-20261217]
+    paths: ['.github/workflows/dalveter-knowledge-assets-exact-proof.yml']
+permissions:
+  contents: read
+jobs:
+  assets-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 899a926786905ed64907166857bf686768627608
+          persist-credentials: false
+      - name: Five synthetic cases and exact checked-in resource audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = '899a926786905ed64907166857bf686768627608'
+          git rev-parse HEAD
+          python3 -m unittest discover -s research -p test_audit_android_knowledge_assets.py -v
+          python3 research/audit_android_knowledge_assets.py
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
