@@ -147,16 +147,80 @@ def edge_swipe_arguments(wm_size, edge):
     return tuple(map(str, (start, height // 2, end, height // 2, 340)))
 
 
+def gesture_diagnostics(tag):
+    for name, args in (
+        ("display", ("shell", "dumpsys", "display")),
+        ("input", ("shell", "dumpsys", "input")),
+        ("systemui", ("shell", "dumpsys", "activity", "service", "com.android.systemui/.SystemUIService")),
+        ("back", ("shell", "dumpsys", "window", "back-navigation")),
+        ("windows", ("shell", "dumpsys", "window", "windows")),
+    ):
+        try:
+            (OUT / f"gesture-{tag}-{name}.txt").write_bytes(adb(*args, timeout=15))
+        except subprocess.SubprocessError as exc:
+            print(f"DIAGNOSTIC {tag} {name} unavailable: {exc}", flush=True)
+
+
+def inject_edge_swipe(size, edge, target):
+    args = edge_swipe_arguments(size, edge)
+    print(f"GESTURE target={target} display=0 edge={edge} coordinates={args} wm_size={size.strip()!r}", flush=True)
+    adb("shell", "input", "touchscreen", "-d", "0", "swipe", *args)
+
+
+def settings_foreground():
+    activities = adb("shell", "dumpsys", "activity", "activities").decode(errors="replace")
+    return any("topResumedActivity=" in line and " com.android.settings/" in line
+               for line in activities.splitlines())
+
+
+def check_settings_control(size, edge):
+    # An independent OS UI control distinguishes a failed app route from bad injection.
+    adb("shell", "am", "force-stop", "com.android.settings")
+    adb("shell", "am", "start", "-W", "-a", "android.settings.SETTINGS")
+    if not settings_foreground():
+        raise AssertionError("Settings is not the foreground activity")
+    inject_edge_swipe(size, edge, "android-settings")
+    deadline = time.monotonic() + 12
+    while time.monotonic() < deadline:
+        if not settings_foreground():
+            wait_for(returned_to_map, seconds=12, context="previous Map screen after Settings Back")
+            return
+        time.sleep(1)
+    raise AssertionError("Settings did not leave the foreground after system edge swipe")
+
+
 def check_catalogue_gesture_back_to_map(check):
     configure_gesture_navigation()
     tap("Карта")
     wait_for(returned_to_map, context="map after SystemUI mode change")
     size = adb("shell", "wm", "size").decode()
+    failures = []
     for start_step, end_step, edge in ((13, 14, "left"), (15, 16, "right")):
+        try:
+            check_settings_control(size, edge)
+            print(f"PASS settings-{edge}-edge-control", flush=True)
+        except (AssertionError, subprocess.SubprocessError) as exc:
+            failures.append(f"settings-{edge}: {exc}")
+            print("FAIL", failures[-1], flush=True)
+            gesture_diagnostics(f"settings-{edge}")
+            adb("shell", "am", "force-stop", "com.android.settings")
+            launch()
+        # Establish same known navigation stack independently of control/recovery.
+        navigate_home()
+        tap("Карта")
+        wait_for(returned_to_map, context=f"map before {edge} edge probe")
         tap("Знания")
         check(f"{start_step}-knowledge-before-{edge}-gesture", wait_for(knowledge_destination))
-        adb("shell", "input", "touchscreen", "swipe", *edge_swipe_arguments(size, edge))
-        check(f"{end_step}-{edge}-gesture-back-to-map", wait_for(returned_to_map, context=f"map after {edge} edge swipe"))
+        inject_edge_swipe(size, edge, "dalveter-knowledge")
+        try:
+            check(f"{end_step}-{edge}-gesture-back-to-map",
+                  wait_for(returned_to_map, seconds=25, context=f"map after {edge} edge swipe"))
+        except AssertionError as exc:
+            failures.append(f"dalveter-{edge}: {exc}")
+            print("FAIL", failures[-1], flush=True)
+            gesture_diagnostics(f"dalveter-{edge}")
+    if failures:
+        raise AssertionError("; ".join(failures))
 
 
 def navigate_home():
