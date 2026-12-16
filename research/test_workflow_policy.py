@@ -41,6 +41,14 @@ class PolicyTests(unittest.TestCase):
         self.assertEqual(inspect(d, "dalveter-native-android-validation.yml"), [])
         d["permissions"]["contents"] = "write"
         self.assertTrue(inspect(d, "dalveter-native-android-validation.yml"))
+    def test_emulator_only_debug_command(self):
+        d = fixture()
+        d["jobs"]["emulator"] = d["jobs"].pop("test")
+        step = d["jobs"]["emulator"]["steps"][1]
+        step["run"] = "bash gradlew --no-daemon -PdalveterNativeAi=false :app:assembleDebug"
+        self.assertEqual(inspect(d, "dalveter-emulator-smoke.yml"), [])
+        step["run"] = "bash gradlew :app:assembleRelease"
+        self.assertTrue(inspect(d, "dalveter-emulator-smoke.yml"))
     def test_target_event(self):
         d=fixture();d["on"]["pull_request_target"]={};self.assertTrue(inspect(d))
     def test_runner(self):

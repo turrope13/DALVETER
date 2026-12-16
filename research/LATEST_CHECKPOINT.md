@@ -29,3 +29,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## WORKFLOW-POLICY-001
 - [Report](reports/2026-12-16_WORKFLOW_POLICY_001.md): dedicated debug CI exact command policy, source-only restrictions retained. New regression/preflight pending. Existing Android/native runs not restarted by these paths.
+
+## EMULATOR-SMOKE-001
+- Native candidate run 49727779548 SUCCESS, artifact 16967331672. Preflight 49728369278 SUCCESS, 26 workflows zero policy findings, 13 policy tests and 94 research tests. Semgrep 49728369296 PASS. Dedicated emulator smoke workflow added, selector tests and screenshots/log evidence; actual execution pending. [Report](reports/2026-12-16_EMULATOR_SMOKE_001.md).

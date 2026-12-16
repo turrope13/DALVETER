@@ -9,6 +9,9 @@ ALLOWED_RUNNERS={"ubuntu-latest","ubuntu-24.04"}
 # Dedicated Android workflows are authorized; source-only jobs remain restricted.
 # Match the exact reviewed command lines, not merely a filename or task substring.
 ANDROID_GRADLE_LINES = {
+    ("dalveter-emulator-smoke.yml", "emulator"): {
+        "bash gradlew --no-daemon -PdalveterNativeAi=false :app:assembleDebug",
+    },
     ("dalveter-android-validation.yml", "debug"): {
         "bash gradlew --version",
         "bash gradlew --no-daemon -PdalveterNativeAi=false :app:assembleDebug",
