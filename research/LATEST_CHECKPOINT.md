@@ -149,3 +149,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## NATIVE-INPUT-SAFETY-001 (isolated candidate)
 - [Report](reports/2026-12-16_NATIVE_INPUT_SAFETY_001.md). Validate bounded nativeEval input before JNI prefix copy; no full-array pin; remove local path from own model-loading logs. Ten added direct/boundary assertions; exact llama/NDK headers for source compiler and Cppcheck, activate agent-kit integrity. CI on `c869865f2230`: native ASan/UBSan, host/ARM64 JNI syntax and Cppcheck PASS (17 assertions, 10000 random, 11 boundary), Gitleaks/provenance PASS. Research integrity and Actionlint PASS on prior unchanged-workflow SHA. No APK/AAB or main merge; actual device inference NOT_RUN.
+
+## WEATHER-DIARY-IDENTITY-001 (отдельная ветка)
+- [Отчёт](reports/2026-12-16_WEATHER_DIARY_IDENTITY_001.md): фильтр погодного дневника не приписывает заметки одноимённым местам. GitHub Kotlin/JVM: PENDING; Android и APK/AAB: NOT_RUN.
