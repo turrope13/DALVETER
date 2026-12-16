@@ -155,3 +155,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## FIELD-READINESS-INTEGRATION-001
 - [Отчёт](reports/2026-12-16_FIELD_READINESS_INTEGRATION_001.md): объединены #37, #40, #41, #42 поверх #43, добавлены две регрессии отмены индекса. [CI: 126 сценариев в 5 группах PASS](https://github.com/turrope13/DALVETER/actions/runs/49802257512); компиляция Android/Kotlin и 41 целевой Android JVM-тест PASS на том же коммите; без APK/AAB; устройство и релиз: NOT_RUN.
+
+## RELEASE-DATA-GATES-001
+- [Отчёт](reports/2026-12-16_RELEASE_DATA_GATES_001.md): сохранение избранного и настроек корректно передаёт отмену, добавлена проверка объединённого манифеста и семь групп Android-тестов без APK/AAB. CI: PENDING.

@@ -1,0 +1,105 @@
+name: DALVETER release data and manifest
+on:
+  push:
+    branches: [development/release-data-gates-20261216]
+    paths:
+      - '.github/workflows/dalveter-release-data-gates.yml'
+      - 'app/**'
+      - 'scripts/local/**'
+      - 'research/*manifest*.py'
+
+permissions:
+  contents: read
+
+jobs:
+  storage-and-policy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Validate security policies and bounded storage regressions
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          python3 research/manifest_policy.py
+          python3 -m unittest discover -s research -p 'test_*manifest*policy.py' -v
+          python3 -m unittest discover -s research -p test_merged_manifest_gate.py -v
+          bash scripts/local/check-confirmed-preference-write.sh
+          src=app/src/main/java/ru/dikora/app/data
+          kotlinc -jvm-target 17 "$src/backup/RestoreAdmission.kt" "$src/ConfirmedPreferenceWrite.kt" "$src/core/LocalTextQuery.kt" "$src/core/OfflineOverviewPolicy.kt" "$src/core/FavoriteIdStore.kt" scripts/local/StorageCancellationChecks.kt -include-runtime -d "$RUNNER_TEMP/storage.jar"
+          java -jar "$RUNNER_TEMP/storage.jar"
+  android-validation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: dalveter-gradle-mirror-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/*.gradle.kts', 'gradle/**', 'gradle.properties') }}
+      - name: Check merged manifest without packaging
+        id: manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          args=(--no-daemon --console=plain -PdalveterNativeAi=false)
+          bash gradlew "${args[@]}" :app:processDebugMainManifest --dry-run | tee "$RUNNER_TEMP/manifest-tasks.txt"
+          grep -q '^:app:processDebugMainManifest SKIPPED$' "$RUNNER_TEMP/manifest-tasks.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/manifest-tasks.txt"; then
+            exit 1
+          fi
+          bash gradlew "${args[@]}" :app:processDebugMainManifest
+          mapfile -t manifests < <(find app/build/intermediates/merged_manifest -type f -path '*/processDebugMainManifest/AndroidManifest.xml')
+          test "${#manifests[@]}" -eq 1
+          python3 research/merged_manifest_gate.py "${manifests[0]}"
+      - name: Test saved data and Room migration without packaging
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          suites=(ru.dikora.app.data.core.PreferenceFavoriteIdsIntegrityTest
+            ru.dikora.app.data.backup.BackupArchiveTest
+            ru.dikora.app.data.backup.BackupPreviewIntegrityTest
+            ru.dikora.app.data.backup.BackupRestoreCommitTest
+            ru.dikora.app.data.journal.JournalRoomSchemaAndMigrationTest
+            ru.dikora.app.data.SavedPlaceIntegrityTest
+            ru.dikora.app.data.weather.WeatherDataIntegrityTest)
+          args=(--no-daemon --console=plain -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            :app:testDebugUnitTest)
+          for suite in "${suites[@]}"; do args+=(--tests "$suite"); done
+          bash gradlew "${args[@]}" --dry-run | tee "$RUNNER_TEMP/test-tasks.txt"
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/test-tasks.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/test-tasks.txt"; then
+            exit 1
+          fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          bash gradlew "${args[@]}"
+          python3 - "${suites[@]}" <<'PY'
+          from pathlib import Path
+          import sys
+          import xml.etree.ElementTree as ET
+          root = Path("app/build/test-results/testDebugUnitTest")
+          total = 0
+          for suite in sys.argv[1:]:
+              cases = list(ET.parse(root / f"TEST-{suite}.xml").getroot().iter("testcase"))
+              count = sum(c.find("skipped") is None for c in cases)
+              failed = sum(c.find("failure") is not None or c.find("error") is not None for c in cases)
+              print(f"SUITE {suite}: passed={count-failed}, failed={failed}, skipped={len(cases)-count}")
+              if count == 0 or failed:
+                  raise SystemExit(1)
+              total += count
+          print(f"Android data tests: {total} passed")
+          PY
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
