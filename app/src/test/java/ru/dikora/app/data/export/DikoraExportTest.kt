@@ -194,6 +194,20 @@ class DikoraExportTest {
         }
     }
 
+    @Test fun pngProbeRejectsUnsafeIhdrGeometry() {
+        val original = pngBytes()
+        assertEquals(ExportImageFormat.PNG, ExportImageVerifier.probe(source(original)))
+        val huge = original.copyOf()
+        // IHDR width is the first 4 payload bytes after the 8-byte signature and 8-byte chunk header.
+        huge[16] = 0; huge[17] = 0x01; huge[18] = 0x86.toByte(); huge[19] = 0xa1.toByte()
+        val crc = java.util.zip.CRC32()
+        crc.update(huge, 12, 4 + 13)
+        val value = crc.value.toInt()
+        huge[29] = (value ushr 24).toByte(); huge[30] = (value ushr 16).toByte()
+        huge[31] = (value ushr 8).toByte(); huge[32] = value.toByte()
+        assertProbeRejects(huge)
+    }
+
     @Test fun pngProbeVerifiesEveryChunkCrc() {
         val original = pngBytes()
         assertEquals(ExportImageFormat.PNG, ExportImageVerifier.probe(source(original)))
