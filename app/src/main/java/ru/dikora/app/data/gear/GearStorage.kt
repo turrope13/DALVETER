@@ -5,7 +5,9 @@ import ru.dikora.app.data.isSafeLocalPhotoName
 import android.content.Context
 import ru.dikora.app.data.backup.LocalRestoreWriteBarrier
 import ru.dikora.app.data.backup.guardBackupJson
+import ru.dikora.app.data.backup.readConfirmedRestorePrimaryDocument
 import java.util.concurrent.CancellationException
+import java.lang.ref.WeakReference
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
@@ -20,6 +22,9 @@ interface GearStorage {
 class SharedPreferencesGearStorage(context: Context) : GearStorage {
     private val preferences = context.applicationContext.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE)
 
+    // Do not keep an inventory snapshot alive solely for an unwired readback proof.
+    private var restoreReceipt: WeakReference<GearUpdateResult.Updated>? = null
+
     override fun load(): GearLoadResult = synchronized(STORAGE_LOCK) { loadUnsafe() }
 
     override fun update(transform: (GearSnapshot) -> GearSnapshot): GearUpdateResult {
@@ -27,6 +32,7 @@ class SharedPreferencesGearStorage(context: Context) : GearStorage {
             ?: return GearUpdateResult.Rejected("Локальная запись временно заблокирована операцией восстановления.")
         return lease.use {
             synchronized(STORAGE_LOCK) {
+                restoreReceipt = null
                 val before = when (val result = loadUnsafe(forMutation = true)) {
                     is GearLoadResult.Success -> result.snapshot
                     is GearLoadResult.Failure -> return@synchronized GearUpdateResult.Rejected(result.message)
@@ -46,7 +52,7 @@ class SharedPreferencesGearStorage(context: Context) : GearStorage {
                             "Запись на диск не подтверждена. Проверь данные перед повтором.",
                         )
                         observed is GearLoadResult.Success && observed.snapshot == updated ->
-                            GearUpdateResult.Updated(updated)
+                            GearUpdateResult.Updated(updated).also { restoreReceipt = WeakReference(it) }
                         else -> GearUpdateResult.WriteFailed(
                             "Сохранение GEAR не подтверждено повторным чтением. Проверь данные перед повтором.",
                         )
@@ -109,11 +115,26 @@ class SharedPreferencesGearStorage(context: Context) : GearStorage {
         )
     }
 
+    private fun encodeSnapshot(snapshot: GearSnapshot): String = JSONObject()
+        .put("items", JSONArray().apply { snapshot.items.forEach { put(it.toJson()) } })
+        .put("kits", JSONArray().apply { snapshot.kits.forEach { put(it.toJson()) } })
+        .toString()
+
+    internal fun readRestorePrimaryDocument(
+        receipt: GearUpdateResult.Updated,
+        expected: GearSnapshot,
+        checkCancellation: () -> Unit
+    ) = synchronized(STORAGE_LOCK) {
+        checkCancellation()
+        if (restoreReceipt?.get() !== receipt) throw java.io.IOException("GEAR write receipt not held by this store")
+        readConfirmedRestorePrimaryDocument(
+            "GEAR", expected, { preferences.getString(SNAPSHOT_KEY, null) },
+            { decode(it, forMutation = true) }, ::encodeSnapshot, checkCancellation
+        )
+    }
+
     private fun persistUnsafe(snapshot: GearSnapshot): Boolean {
-        val root = JSONObject()
-            .put("items", JSONArray().apply { snapshot.items.forEach { put(it.toJson()) } })
-            .put("kits", JSONArray().apply { snapshot.kits.forEach { put(it.toJson()) } })
-        val encoded = root.toString()
+        val encoded = encodeSnapshot(snapshot)
         require(decode(encoded, forMutation = true) == snapshot) {
             "Новые данные GEAR не проходят проверку формата."
         }
