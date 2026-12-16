@@ -14,7 +14,10 @@ Existing Clang/ASan/UBSan, Cppcheck (signed Ubuntu packages), Android NDK, llama
 
 ## Validation
 - Prior run 49788627588 evidence inspected: failure was missing includes, not proof of a memory defect.
-- New CI: PENDING. Verify exact source SHA and report ASan/UBSan, Cppcheck host/ARM64, compiler header syntax, agent kit, actionlint and Gitleaks. No invented PASS.
+- First CI: native ASan/UBSan PASS (17 direct assertions, 10,000 randomized cases and 11 boundaries); exact host JNI and ARM64 API 26 compiler gates PASS; Cppcheck semantic host FAIL on returnDanglingLifetime at NewStringUTF(desc), after real headers supplied. Research kit, Actionlint, Gitleaks/provenance PASS. Follow-up CI PENDING. Verify exact source SHA and report ASan/UBSan, Cppcheck host/ARM64, compiler header syntax, agent kit, actionlint and Gitleaks. No invented PASS.
 - JNI live inference, Android build, emulator/device, UI tests NOT_RUN.
 
 Next: fix any real tool findings; keep raw error details and no auto-merge. Continue toward unified candidate integration after review. 
+
+## JNI analyzer follow-up
+First source SHA `d5b1682f8ffccede03b4eeacb260cab23f5a6775`, run [49797572297](https://github.com/turrope13/DALVETER/actions/runs/49797572297): Cppcheck reports that NewStringUTF returns a pointer to stack char buffer. Oracle JNI specification explicitly describes creation of a new Java String from the provided modified UTF-8 input (https://docs.oracle.com/en/java/javase/24/docs/specs/jni/functions.html#newstringutf); output is a JVM string reference, not input pointer. Use the JNI dispatch table directly to express this documented API contract and explicitly check pending Java exceptions; no suppression or analyzer budget change. Revalidate against host and Android headers. This change does not establish arbitrary UTF-8 validity or actual device inference.

@@ -716,7 +716,12 @@ Java_ru_dikora_app_data_ai_LlamaCppRuntime_nativeGetModelArch(
         }
         if (res > 0) {
             desc[res < static_cast<int32_t>(sizeof(desc)) ? res : sizeof(desc) - 1] = '\0';
-            return env->NewStringUTF(desc);
+            // JNI constructs a Java-owned String; it does not return a pointer
+            // into the native character buffer. Use the specified JNI table
+            // function explicitly and check the pending exception before return.
+            jstring result = env->functions->NewStringUTF(env, desc);
+            if (env->ExceptionCheck()) return nullptr;
+            return result;
         }
         return env->NewStringUTF("Qwen2ForCausalLM (GGUF)");
     } catch (...) {
