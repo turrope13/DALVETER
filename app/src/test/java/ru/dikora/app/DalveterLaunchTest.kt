@@ -93,7 +93,18 @@ class DalveterLaunchTest {
         compose.onNodeWithText("Геолокация и карта").assertExists()
         compose.onNodeWithText("Закрыть").performClick()
         compose.onNodeWithText("Тёмная тема").performScrollTo().assertIsOff().performClick()
+        // The production UI updates only after the asynchronous disk write is confirmed.
+        compose.waitUntil(10000) {
+            compose.onAllNodes(hasText("Тёмная тема") and isOn())
+                .fetchSemanticsNodes().size == 1
+        }
         compose.onNodeWithText("Тёмная тема").assertIsOn()
+        compose.runOnIdle {
+            org.junit.Assert.assertTrue(
+                "Dark theme must be persisted, not just displayed",
+                ru.dikora.app.data.LocalStore(compose.activity).isDarkTheme
+            )
+        }
         capture("profile-night")
         compose.onNode(hasText("Главная") and hasAnySibling(hasText("Профиль"))).performClick().assertIsSelected()
         compose.waitForIdle()

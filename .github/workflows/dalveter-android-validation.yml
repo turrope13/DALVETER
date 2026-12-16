@@ -108,3 +108,29 @@ jobs:
                       print(case.get('classname'), case.get('name'))
                       print((failure.text or failure.get('message') or '')[:12000])
           PY
+      - name: Isolate Compose failures in fresh test processes
+        if: always() && steps.tests.outcome == 'failure' && steps.reports.outputs.available == 'true'
+        timeout-minutes: 12
+        run: |
+          set -uo pipefail
+          mkdir -p isolated-test-reports
+          failed=0
+          for class in ru.dikora.app.DalveterLaunchTest ru.dikora.app.ui.DalveterLayoutMatrixTest ru.dikora.app.ui.ProfileScreenTest ru.dikora.app.ui.screens.FieldCalculatorsPanelUiTest; do
+            echo "Isolated test class: $class"
+            if ! bash gradlew --no-daemon -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 :app:testDebugUnitTest --tests "$class"; then
+              failed=1
+            fi
+            mkdir -p "isolated-test-reports/$class"
+            if compgen -G 'app/build/test-results/testDebugUnitTest/TEST-*.xml' >/dev/null; then
+              cp app/build/test-results/testDebugUnitTest/TEST-*.xml "isolated-test-reports/$class/"
+            fi
+          done
+          exit "$failed"
+      - name: Upload isolated test reports
+        if: always() && steps.tests.outcome == 'failure' && steps.reports.outputs.available == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: DALVETER-isolated-compose-reports
+          path: isolated-test-reports/
+          retention-days: 3
+          if-no-files-found: warn

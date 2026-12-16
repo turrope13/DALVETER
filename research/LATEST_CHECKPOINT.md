@@ -11,3 +11,6 @@
 - Semgrep passed on historical source. Historical Detekt 14073/14037, 11 rule budgets exceeded; MobSFscan android_task_hijacking2 unresolved. Current source static/security acceptance not established.
 - Android run 49719475173: assembly passed, 1243 passed / 1 failed / 1 skipped of 1245. Run 49721220902: APK verified, 702 test failures amid Maven 429. Run 49722550566: APK verified, SDK 4/4 verified, tests blocked before execution by runtime dependency 429. Current run introduces fixed Maven mirror and persistent caches, plus diagnostic APK/test report upload.
 - Native AI build, real emulator/phone validation, release signing and RuStore acceptance NOT_RUN. Debug builds authorized 2026-12-16; no publication or paid resources. PR5 remains working integration branch.
+
+## ANDROID-THEME-SYNC-002
+- [Report](reports/2026-12-16_ANDROID_THEME_SYNC_002.md). Run 49723545212: 1238 PASS, 6 FAIL, 1 skipped of 1245. Maven mirror/cache verified; APK and XML uploaded. Theme test now waits for confirmed UI state and asserts persisted setting. Conditional isolated Compose tests added; no full-suite bypass. New CI pending.
