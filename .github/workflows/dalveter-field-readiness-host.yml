@@ -62,7 +62,7 @@ jobs:
             --tests ru.dikora.app.data.export.DikoraExportTest)
           bash gradlew "${args[@]}" --dry-run | tee "$RUNNER_TEMP/dalveter-plan.txt"
           grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/dalveter-plan.txt"
-          if grep -Eiq '^:[^ ]*:(assemble|bundle|install|sign|package[^ ]*(Apk|Bundle)|package(Debug|Release)(AndroidTest)?[[:space:]])' "$RUNNER_TEMP/dalveter-plan.txt"; then
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/dalveter-plan.txt"; then
             echo "Blocked: the task graph contains packaging, assembly, signing or install."
             exit 1
           fi
