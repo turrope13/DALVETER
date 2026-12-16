@@ -33,6 +33,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.FilterChip
 import ru.dikora.app.data.core.ControlSection
 import ru.dikora.app.data.core.controlSectionFromKey
@@ -50,7 +51,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.ui.platform.LocalDensity
@@ -562,12 +566,24 @@ internal fun PersonalControlCenterScreen(
         }
         Spacer(Modifier.height(18.dp))
         if (section.includes(ControlSection.SETTINGS)) CenterSection("Настройки приложения") {
-            Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+            val themeLabel = if (darkTheme) "Тёмная" else "Светлая"
+            Row(
+                modifier = Modifier.fillMaxWidth()
+                    .toggleable(value = darkTheme, role = Role.Switch, onValueChange = onDarkThemeChange)
+                    .semantics { stateDescription = themeLabel }
+                    .padding(16.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
                 Column(Modifier.weight(1f)) {
                     Text("Тема оформления", fontWeight = FontWeight.SemiBold)
-                    Text(if (darkTheme) "Тёмная" else "Светлая", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(
+                        themeLabel,
+                        modifier = Modifier.clearAndSetSemantics {},
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
                 }
-                Switch(checked = darkTheme, onCheckedChange = onDarkThemeChange)
+                Switch(checked = darkTheme, onCheckedChange = null)
             }
             CenterRow("Версия приложения", version ?: "Не удалось определить", null)
         }
