@@ -35,6 +35,7 @@ import ru.dikora.app.data.planner.PlannerTripType
 import ru.dikora.app.data.planner.PlannerStatus
 import ru.dikora.app.data.planner.PlannerLoadResult
 import java.io.File
+import java.io.IOException
 import java.util.UUID
 
 @RunWith(RobolectricTestRunner::class)
@@ -333,6 +334,32 @@ class JournalRepositoryTest {
         assertEquals(setOf("test-3.jpg"), photoStore.deleted)
     }
 
+
+    @Test
+    fun rolledBackPhotoInsertKeepsOriginalErrorAndAttemptsRemainingOrphanDeletes() = runBlocking {
+        val outing = repository.startOuting(OutingKind.FISHING, "Outing", 100, null, null)
+        val event = repository.addEvent(outing.id, JournalEventDraft(JournalEventType.FISHING_RESULT),
+            listOf(Uri.parse("content://test/photo/existing")))
+        val originalPhoto = database.journalDao().getEventPhotos(event.id).single()
+        database.openHelper.writableDatabase.execSQL(
+            "CREATE TRIGGER reject_test_journal_photo BEFORE INSERT ON journal_photos " +
+                "BEGIN SELECT RAISE(ABORT, 'forced_journal_photo_insert_failure'); END"
+        )
+        val cleanupError = IOException("forced orphan delete failure")
+        photoStore.beforeDelete = { name -> if (name == "test-2.jpg") throw cleanupError }
+
+        val failure = runCatching {
+            repository.updateEvent(event.copy(title = "Must roll back"),
+                listOf(Uri.parse("content://test/photo/new-one"), Uri.parse("content://test/photo/new-two")))
+        }.exceptionOrNull()
+
+        assertTrue(failure?.message.orEmpty().contains("forced_journal_photo_insert_failure"))
+        assertTrue(failure?.suppressed?.contains(cleanupError) == true)
+        assertEquals(event, database.journalDao().getEvent(event.id))
+        assertEquals(listOf(originalPhoto), database.journalDao().getEventPhotos(event.id))
+        assertEquals(setOf("test-3.jpg"), photoStore.deleted)
+    }
+
     @Test
     fun editingEventCannotMoveItToAnotherOutingOrRecreateDeletedEvent() = runBlocking {
         val first = repository.startOuting(OutingKind.FISHING, "First", 100, null, null)
@@ -447,6 +474,7 @@ class JournalRepositoryTest {
         private var next = 0
         val deleted = mutableSetOf<String>()
         var nextFileName: String? = null
+        var beforeDelete: (String) -> Unit = {}
         var afterCopy: suspend (StoredJournalPhoto) -> Unit = {}
         private val directory = File(System.getProperty("java.io.tmpdir"), "dikora-test-photos").apply { mkdirs() }
 
@@ -458,7 +486,10 @@ class JournalRepositoryTest {
             return photo
         }
 
-        override fun delete(localFileName: String) { deleted += localFileName }
+        override fun delete(localFileName: String) {
+            beforeDelete(localFileName)
+            deleted += localFileName
+        }
         override fun file(localFileName: String): File = File(directory, localFileName)
     }
 }
