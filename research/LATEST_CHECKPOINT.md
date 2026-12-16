@@ -26,3 +26,6 @@
 
 ## TOOL-DISCOVERY-POLICY-001
 Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandatory discovery, verification, integration and real use of free tools. No installs or application code changes in this documentation cycle. Historical records retained. CI on 1102ae8b93dd7139fe9370845480774dc9bd4ac5 unaffected.
+
+## WORKFLOW-POLICY-001
+- [Report](reports/2026-12-16_WORKFLOW_POLICY_001.md): dedicated debug CI exact command policy, source-only restrictions retained. New regression/preflight pending. Existing Android/native runs not restarted by these paths.

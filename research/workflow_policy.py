@@ -6,7 +6,22 @@ from pathlib import Path
 ACTION=re.compile(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_./-]+)?@[a-f0-9]{40}\Z")
 DIRECT_GRADLE=re.compile(r"(?m)^\s*(?:(?:bash|sh)\s+)?(?:\./)?(?:gradlew|gradle)(?:\s|$)")
 ALLOWED_RUNNERS={"ubuntu-latest","ubuntu-24.04"}
-def inspect(doc):
+# Dedicated Android workflows are authorized; source-only jobs remain restricted.
+# Match the exact reviewed command lines, not merely a filename or task substring.
+ANDROID_GRADLE_LINES = {
+    ("dalveter-android-validation.yml", "debug"): {
+        "bash gradlew --version",
+        "bash gradlew --no-daemon -PdalveterNativeAi=false :app:assembleDebug",
+        "bash gradlew --no-daemon -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 :app:testDebugUnitTest",
+        'if ! bash gradlew --no-daemon -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 :app:testDebugUnitTest --tests "$class"; then',
+    },
+    ("dalveter-native-android-validation.yml", "arm64"): {
+        "bash gradlew --version",
+        "bash gradlew --no-daemon -PdalveterNativeAi=true -PdalveterNativeAbi=arm64-v8a :app:assembleDebug",
+    },
+}
+GRADLE_TOKEN = re.compile(r"(?<![\w.-])(?:\./)?(?:gradlew|gradle)(?=\s|$)")
+def inspect(doc, workflow_name=None):
     issues=[]
     if doc.get("permissions")!={"contents":"read"}:
         issues.append("Workflow must use contents: read")
@@ -28,8 +43,16 @@ def inspect(doc):
                     issues.append(name+": action not pinned by full SHA")
                 if uses.startswith("actions/checkout@") and step.get("with",{}).get("persist-credentials")!="false":
                     issues.append(name+": checkout persists credentials")
-            if DIRECT_GRADLE.search(step.get("run","")):
-                issues.append(name+": direct Gradle invocation not allowed in source lab")
+            run = step.get("run", "")
+            permitted = ANDROID_GRADLE_LINES.get((workflow_name, name))
+            if permitted is None:
+                if DIRECT_GRADLE.search(run):
+                    issues.append(name + ": direct Gradle invocation not allowed in source lab")
+            else:
+                for line in run.splitlines():
+                    # Conservative check, not a shell parser; inspect embedded invocations too.
+                    if GRADLE_TOKEN.search(line) and line.strip() not in permitted:
+                        issues.append(name + ": unreviewed Gradle command in Android workflow")
     return issues
 
 def parse_workflow(text):
@@ -73,7 +96,7 @@ def main():
     count=0
     for path in files:
         try:
-            issues=inspect(parse_workflow(path.read_text()))
+            issues=inspect(parse_workflow(path.read_text()), path.name)
         except (ValueError, TypeError, AttributeError, yaml.YAMLError, RecursionError):
             issues=["Invalid or unsupported workflow YAML"]
         for issue in issues:

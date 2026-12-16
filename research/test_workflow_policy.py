@@ -15,6 +15,32 @@ class PolicyTests(unittest.TestCase):
         d=fixture();d["jobs"]["test"]["steps"][0]["with"]={};self.assertTrue(inspect(d))
     def test_packaging(self):
         d=fixture();d["jobs"]["test"]["steps"][1]["run"]="echo test\n./gradlew assembleDebug";self.assertTrue(inspect(d))
+    def test_dedicated_android_exact_commands(self):
+        d = fixture()
+        d["jobs"]["debug"] = d["jobs"].pop("test")
+        d["jobs"]["debug"]["steps"][1]["run"] = "bash gradlew --no-daemon -PdalveterNativeAi=false :app:assembleDebug"
+        self.assertEqual(inspect(d, "dalveter-android-validation.yml"), [])
+        self.assertTrue(inspect(d, "other.yml"))
+        self.assertTrue(inspect(d, "dalveter-native-android-validation.yml"))
+        self.assertTrue(inspect(d))
+    def test_dedicated_android_does_not_allow_arbitrary_gradle(self):
+        d = fixture()
+        d["jobs"]["debug"] = d["jobs"].pop("test")
+        for command in (
+            "bash gradlew --no-daemon -PdalveterNativeAi=false :app:assembleRelease",
+            "bash gradlew --version; bash gradlew publish",
+            "if ! bash gradlew :app:bundleRelease; then",
+            "bash gradlew --no-daemon -PdalveterNativeAi=false :app:assembleDebug && echo unsafe",
+        ):
+            d["jobs"]["debug"]["steps"][1]["run"] = command
+            self.assertTrue(inspect(d, "dalveter-android-validation.yml"), command)
+    def test_dedicated_native_retains_security_checks(self):
+        d = fixture()
+        d["jobs"]["arm64"] = d["jobs"].pop("test")
+        d["jobs"]["arm64"]["steps"][1]["run"] = "bash gradlew --no-daemon -PdalveterNativeAi=true -PdalveterNativeAbi=arm64-v8a :app:assembleDebug"
+        self.assertEqual(inspect(d, "dalveter-native-android-validation.yml"), [])
+        d["permissions"]["contents"] = "write"
+        self.assertTrue(inspect(d, "dalveter-native-android-validation.yml"))
     def test_target_event(self):
         d=fixture();d["on"]["pull_request_target"]={};self.assertTrue(inspect(d))
     def test_runner(self):
