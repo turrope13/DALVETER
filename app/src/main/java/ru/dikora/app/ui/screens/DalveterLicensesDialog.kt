@@ -25,7 +25,11 @@ private val licenseTitles = linkedMapOf(
     "phosphor_icons_2_1_1.txt" to "Phosphor Icons 2.1.1",
     "meteocons_2_0_0.txt" to "Meteocons 2.0.0",
     "material_icons_0_14_15.txt" to "Material Design Icons — лицензия",
-    "material_icons_0_14_15_attribution.txt" to "Material Design Icons — авторство"
+    "material_icons_0_14_15_attribution.txt" to "Material Design Icons — авторство",
+    "map_renderer_licenses_notice.txt" to "Карты — компоненты и авторство",
+    "mapsforge_0_25_0_gpl.txt" to "Mapsforge 0.25.0 — GPL",
+    "mapsforge_0_25_0_lgpl.txt" to "Mapsforge 0.25.0 — LGPL",
+    "androidsvg_1_4_apache.txt" to "AndroidSVG 1.4 — Apache"
 )
 
 @Composable

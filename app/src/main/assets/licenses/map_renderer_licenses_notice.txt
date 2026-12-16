@@ -1,0 +1,29 @@
+DALVETER — картографический рендерер: компоненты и исходники
+
+Mapsforge 0.25.0
+Компоненты:
+org.mapsforge:mapsforge-core:0.25.0
+org.mapsforge:mapsforge-map:0.25.0
+org.mapsforge:mapsforge-map-reader:0.25.0
+org.mapsforge:mapsforge-themes:0.25.0
+org.mapsforge:mapsforge-map-android:0.25.0
+
+Приложение использует тему DEFAULT из модуля mapsforge-themes.
+Исходники выпуска:
+https://github.com/mapsforge/mapsforge/tree/4f81014aa238797c5c0999234da1b462bcf75b7c
+Upstream указывает GNU LGPL v3 и оговорку для §4(d) и §4(e):
+https://github.com/mapsforge/mapsforge/blob/4f81014aa238797c5c0999234da1b462bcf75b7c/README.md#license
+Оригинальные тексты в этом приложении:
+mapsforge_0_25_0_lgpl.txt — upstream COPYING.LESSER
+mapsforge_0_25_0_gpl.txt — upstream COPYING
+Уведомления исходников темы и рендерера сохраняются в репозитории выпуска.
+Сведения о лицензии конкретных карт и геоданных рассматриваются отдельно.
+
+AndroidSVG 1.4
+Компонент: com.caverock:androidsvg:1.4
+Copyright 2013 Paul LeBeau, Cave Rock Software Ltd.
+Лицензия Apache License, Version 2.0.
+Исходники выпуска:
+https://github.com/BigBadaboom/androidsvg/tree/9490d751d91033051efc6a4a9835ceff6082e9ff
+Оригинальный текст upstream LICENSE:
+androidsvg_1_4_apache.txt
