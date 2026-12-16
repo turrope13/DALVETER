@@ -14,3 +14,9 @@
 
 ## ANDROID-THEME-SYNC-002
 - [Report](reports/2026-12-16_ANDROID_THEME_SYNC_002.md). Run 49723545212: 1238 PASS, 6 FAIL, 1 skipped of 1245. Maven mirror/cache verified; APK and XML uploaded. Theme test now waits for confirmed UI state and asserts persisted setting. Conditional isolated Compose tests added; no full-suite bypass. New CI pending.
+
+## 2026-12-16 — release roadmap refresh
+- Android no-native run 49725692625 SUCCESS on 1381af9079c09ea61fb11ee0ac525ea0ef9265b5; test suite successful, exact XML counts not recounted. APK 16966825950, reports 16965284909.
+- Native ARM64 run 49726305733 SUCCESS on fef1229f74207641e36865d8aa5145d6c2bf23dc; pinned llama.cpp, native policy, assembly, JNI and 16KB alignment passed; artifact 16966184613. Inference/device NOT_RUN. PR6 not merged.
+- Detekt 49725692737 FAIL 14074/14037; current merged candidate not established.
+- [Updated 14-gate roadmap](../docs/RELEASE_ROADMAP_2026-12-16.md). Next: integration review and evidence aggregation, security, emulator smoke, data recovery, map and AI device checks.
