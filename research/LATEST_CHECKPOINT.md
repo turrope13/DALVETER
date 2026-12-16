@@ -107,3 +107,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## MAP-GEOMETRY-BATCH-001
 - [Report](reports/2026-12-16_MAP_GEOMETRY_BATCH_001.md). Independent map track, snapshot route inputs and poll cancellation inside intersection loop; three host scenarios. CI pending. Coordination issue #26.
+
+## MAP-IMPORT-BATCH-001
+- [Report](reports/2026-12-16_MAP_IMPORT_BATCH_001.md). Early prefix budget rejection and cancellation after source/target I/O. Three host scenarios. CI pending.

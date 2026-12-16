@@ -26,5 +26,25 @@ fun main() {
     test("write error propagated") { val target=object:OutputStream(){ override fun write(b:Int) { throw IOException("disk full") } }; rejected { copyMapCandidate(bytes.inputStream(),target,100000,100000,null) } }
     test("minimum prefix bound") { val out=ByteArrayOutputStream(); rejected { copy(out=out,max=23) }; check(out.size()==0) }
     test("caller owns streams") { var closed=false; val source=object:ByteArrayInputStream(bytes){override fun close(){closed=true;super.close()}}; copy(input=source); check(!closed) }
+    test("insufficient space rejected before reading source") {
+        val source = object : InputStream() { override fun read(): Int = error("source must not be read") }
+        rejected { copy(input=source, space=23) }
+    }
+    test("cancellation during malformed prefix takes precedence") {
+        var stopped = false
+        val source = object : InputStream() {
+            override fun read(): Int = error("unexpected single read")
+            override fun read(b: ByteArray, off: Int, len: Int): Int { stopped = true; return -1 }
+        }
+        check(runCatching { copy(input=source, cancel={if(stopped) throw CancellationException()}) }.exceptionOrNull() is CancellationException)
+    }
+    test("cancellation during destination write is observed") {
+        var stopped = false
+        val target = object : ByteArrayOutputStream() {
+            override fun write(b: ByteArray, off: Int, len: Int) { super.write(b,off,len); stopped=true }
+        }
+        check(runCatching { copy(out=target,cancel={if(stopped) throw CancellationException()}) }.exceptionOrNull() is CancellationException)
+        check(target.size()==24)
+    }
     println("PASS $passes/$passes map import copy")
 }
