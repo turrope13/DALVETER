@@ -24,6 +24,18 @@ fun main() {
     test("invalid coordinates and battery") { reject { ConnectPoint(Double.NaN,0.0) }; reject { ConnectPoint(0.0,181.0) }; reject { DogFix("a",ConnectPoint(0.0,0.0),FeedKind.LIVE,101) }; reject { parseDogGpx(gpx("<trk><trkseg><trkpt lat='91' lon='0'/></trkseg></trk>")) } }
     test("reject DTD/XXE") { reject { parseDogGpx(("<!DOCTYPE gpx [<!ENTITY x SYSTEM 'file:///etc/passwd'>]>"+fixture.toString(Charsets.UTF_8)).toByteArray()) } }
     test("reject wrong namespace, malformed XML, invalid time and route-only") { reject { parseDogGpx("<gpx/>".toByteArray()) }; reject { parseDogGpx(fixture.copyOf(fixture.size-5)) }; reject { parseDogGpx(gpx("<trk><trkseg><trkpt lat='0' lon='0'><time>bad</time></trkpt></trkseg></trk>")) }; reject { parseDogGpx(gpx("<rte><rtept lat='0' lon='0'/></rte>")) } }
+    test("ambiguous duplicate GPX timestamps and names are rejected") {
+        for (version in listOf("1.0", "1.1")) {
+            val point = "<trkpt lat='55' lon='37'/>"
+            val duplicateTimes = "<trk><trkseg><trkpt lat='55' lon='37'>" +
+                "<time>2026-01-01T10:00:00Z</time><time>2026-01-01T11:00:00Z</time>" +
+                "</trkpt></trkseg></trk>"
+            reject { parseDogGpx(gpx(duplicateTimes, version)) }
+            reject { parseDogGpx(gpx("<trk><name/><name>Second</name><trkseg>$point</trkseg></trk>", version)) }
+            val namesAcrossTracks = "<trk><name>First</name><trkseg>$point</trkseg></trk>"
+            check(parseDogGpx(gpx(namesAcrossTracks + namesAcrossTracks, version)).size == 2)
+        }
+    }
     test("bounded bytes, points and cancellation") { reject { readConnectBytes(ByteArrayInputStream(ByteArray(CONNECT_MAX_BYTES+1))) }; reject { parseDogGpx(gpx("<trk><trkseg>"+"<trkpt lat='0' lon='0'/>".repeat(50001)+"</trkseg></trk>")) }; reject { parseDogGpx(fixture) { error("cancelled") } } }
     fun emptyRead()=object:java.io.InputStream(){override fun read()=-1; override fun read(b:ByteArray,off:Int,len:Int)=0}
     test("GPX zero-byte read fails without spinning") { reject { readConnectBytes(emptyRead()) } }
@@ -43,6 +55,25 @@ fun main() {
     val root=Files.createTempDirectory("connect-test").toFile()
     try {
         val store=ConnectStore(root); val dog=store.add("Гром",DeviceFamily.GARMIN,"TT25")
+        test("new ambiguous GPX leaves previously accepted sessions intact and readable") {
+            val legacyRoot = Files.createTempDirectory("connect-legacy-gpx-test").toFile()
+            try {
+                val legacy = ConnectStore(legacyRoot)
+                val profile = legacy.add("Legacy", DeviceFamily.GARMIN, "TT25")
+                val ambiguous = gpx("<trk><name>First</name><name>Second</name><trkseg>" +
+                    "<trkpt lat='55' lon='37'><time>2026-01-01T10:00:00Z</time>" +
+                    "<time>2026-01-01T11:00:00Z</time></trkpt></trkseg></trk>")
+                val directory = java.io.File(legacyRoot, profile.id)
+                val file = java.io.File(directory, "history.gpx")
+                file.writeBytes(ambiguous)
+                check(legacy.entries(profile.id).single().tracks.single().lastPoint.time == Instant.parse("2026-01-01T11:00:00Z"))
+                val before = directory.list()!!.sorted()
+                reject { legacy.importTrack(profile.id, ambiguous) }
+                check(directory.list()!!.sorted() == before && file.readBytes().contentEquals(ambiguous))
+                check(legacy.importTrack(profile.id, fixture).size == 3)
+                check(file.readBytes().contentEquals(ambiguous))
+            } finally { legacyRoot.deleteRecursively() }
+        }
         test("profile persistent across instances") { check(ConnectStore(root).profiles().single()==dog) }
         test("profile rejects trailing bytes and oversized content without altering file") {
             val file=java.io.File(root,dog.id+"/profile.bin"); val original=file.readBytes()
