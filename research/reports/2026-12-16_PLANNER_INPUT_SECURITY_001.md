@@ -14,9 +14,20 @@ Existing Gitleaks pinned commit 107a41827bb6698dbbff756b2300537774a1d84c and rev
 
 ## Verification
 - PASS: metadata-only inspection of prior six findings and source identifiers.
-- New host, security controls, provenance, workflow lint and Detekt: PENDING CI (not yet PASS).
+- New host, security controls, provenance, workflow lint and Detekt: PASS on the exact tested code SHA below.
 - Android/JUnit, APK, emulator, native: NOT_RUN for this change; APK/AAB not requested.
 - Audit kit, Context Mode runtime, full independent tool integration: NOT_RUN in connector-only environment.
 - No claim of release readiness. Verify new CI on exact commit before integration.
 
 Next: check targeted workflow results; fix failures without changing baseline budgets. Review Arena PR #37 independently against unified base, port only after tests; do not merge either branch automatically.
+
+## Confirmed CI evidence
+Tested source SHA: `a90ac746650fe29dfe92be12d22d3669a47f241d`.
+- [Expanded host regression](https://github.com/turrope13/DALVETER/actions/runs/49796701306): 9/9 jobs PASS, 48/48 named host scripts PASS (connect 1, repository 9, field 7, AI 2, maps 7, data 11, weather-storage 4, backup 3, tracks 4). Planner resource script contains 30 scenarios (4 new); executed successfully. No fabricated per-case counts beyond source enumeration and successful exit.
+- [Provenance and Gitleaks](https://github.com/turrope13/DALVETER/actions/runs/49796701567): PASS 2/2 jobs; synthetic negative and positive controls explicitly PASS, actual checkout scan reported no leaks found. Does not establish historical secret absence or absolute security.
+- [Actionlint](https://github.com/turrope13/DALVETER/actions/runs/49796701401): PASS.
+- [Detekt](https://github.com/turrope13/DALVETER/actions/runs/49796701266): PASS regression budget; raw exit 2, 13,992 findings vs 14,037 baseline, zero per-rule increases. Legacy findings remain.
+- PR [#38](https://github.com/turrope13/DALVETER/pull/38), draft and mergeable at review. No merge.
+- Arena PR #37 reviewed; its branch is based on main 8ebff2b; compared head to unified SHA, diverged (342 commits unique to unified, 3 unique to Arena). Additive coordination comment recommends forward port onto unified and notes callback retention. No changes to Arena branch.
+
+This report-only follow-up does not change tested source. Keep tests attached to tested SHA; Android JUnit/Compose packaging and device remain NOT_RUN.
