@@ -8,6 +8,8 @@ on:
       - 'gradle/**'
       - '*.gradle.kts'
       - 'gradle.properties'
+      - 'research/packaged_manifest_policy.py'
+      - 'research/test_packaged_manifest_policy.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -104,6 +106,25 @@ jobs:
           git rev-parse HEAD > android-evidence/commit.txt
           (cd android-evidence && sha256sum DALVETER-no-native-debug.apk > SHA256SUMS.txt)
           cat android-evidence/SHA256SUMS.txt
+      - name: Test packaged manifest policy
+        if: always() && steps.apk.outcome == 'success'
+        run: python3 -m unittest discover -s research -p test_packaged_manifest_policy.py -v
+      - name: Inspect actual APK manifest and verify diagnostic signature
+        if: always() && steps.apk.outcome == 'success'
+        run: |
+          set -euo pipefail
+          sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          analyzer=$(command -v apkanalyzer || true)
+          if [[ -z "$analyzer" ]]; then
+            for candidate in "$sdk"/cmdline-tools/latest/bin/apkanalyzer "$sdk"/cmdline-tools/*/bin/apkanalyzer; do
+              if [[ -x "$candidate" ]]; then analyzer="$candidate"; break; fi
+            done
+          fi
+          test -x "$analyzer"
+          apk=android-evidence/DALVETER-no-native-debug.apk
+          "$analyzer" manifest print "$apk" > android-evidence/packaged-manifest.xml
+          "$sdk/build-tools/35.0.0/apksigner" verify --verbose --print-certs "$apk" > android-evidence/debug-signature.txt
+          python3 research/packaged_manifest_policy.py android-evidence/packaged-manifest.xml android-evidence/manifest-policy.json
       - name: Upload diagnostic APK
         if: always() && steps.apk.outcome == 'success'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

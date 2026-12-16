@@ -41,3 +41,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## EMULATOR-SMOKE-002
 - First emulator run 49728949065 PASS (7 scenarios; artifact 16967198958). GEAR Android run 49729202926 PASS 1245/1246, 1 skipped, 0 failures; native 49729202955 PASS artifact 16968375521. Extended smoke to 13 intended captures including offline radio settings and module navigation; SC2129 repaired. New CI pending. [Report](reports/2026-12-16_EMULATOR_SMOKE_002.md).
+
+## PACKAGED-MANIFEST-001
+- Added actual diagnostic APK manifest extraction, component policy tests and signature verification evidence. New Android CI pending. Legacy MobSF finding still open. [Report](reports/2026-12-16_PACKAGED_MANIFEST_001.md).
