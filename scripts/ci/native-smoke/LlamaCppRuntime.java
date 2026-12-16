@@ -32,7 +32,8 @@ public final class LlamaCppRuntime {
         require(model > 0, "load synthetic model");
         long context = 0;
         try {
-            require("llama".equals(nativeGetModelArch(model)), "model architecture");
+            String description = nativeGetModelArch(model);
+            require(description != null && description.startsWith("llama "), "model description: " + description);
             context = nativeCreateContext(model, 64, 1);
             require(context > 0, "create context");
             require(nativeSampleNext(context, model) == -1, "sampling requires decoded prompt");
