@@ -125,3 +125,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## UNIFIED-CI-FIX-001
 - [Report](reports/2026-12-16_UNIFIED_CI_FIX_001.md). Fix JPEG fixture, extract BMP parser, validate PNG color/depth. CI pending.
+
+## UNIFIED-STATIC-FIX-002
+- [Report](reports/2026-12-16_UNIFIED_STATIC_FIX_002.md). Parent Android PASS; extract JPEG parser and simplify WebP state. CI pending.
