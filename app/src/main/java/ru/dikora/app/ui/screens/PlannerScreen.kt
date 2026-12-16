@@ -397,9 +397,9 @@ fun PlannerScreen(
             is PlannerTripLinksLoadResult.Failure -> tripLinksLoadError = result.message
         }
     }
-    val today = LocalDate.now(ZoneId.systemDefault())
-    val now = System.currentTimeMillis()
     val zone = ZoneId.systemDefault()
+    val today = LocalDate.now(zone)
+    val now = System.currentTimeMillis()
     val basePlans = currentPlans.filter { gearKitFilterId == null || gearKitFilterId in it.gearKitIds }
         .filter { period == PlannerPeriod.ANY || plannerMatchesPeriod(it, period, today, zone) }
         .filter { typeFilter == null || it.type == typeFilter }
@@ -411,9 +411,9 @@ fun PlannerScreen(
         PlannerPlanSort.UPDATED -> basePlans.sortedWith(compareByDescending<PlannerPlan> { it.updatedAt }.thenBy { it.title.lowercase(Locale.ROOT) })
     }
     val preparationDataAvailable = gearError == null && gearPreparationError == null
-    val progressByPlanId = remember(preparationDataAvailable, currentPlans, gearKits, gearItems, gearPreparation) {
+    val progressByPlanId = remember(preparationDataAvailable, currentPlans, gearKits, gearItems, gearPreparation, zone, today) {
         if (preparationDataAvailable) {
-            val index = PlannerPreparationIndex(gearKits, gearItems, gearPreparation)
+            val index = PlannerPreparationIndex(gearKits, gearItems, gearPreparation, zone, today)
             currentPlans.groupBy { it.id }.mapNotNull { (id, rows) ->
                 rows.singleOrNull()?.takeIf { id.isNotBlank() }?.let { id to index.progress(it) }
             }.toMap()
@@ -758,6 +758,10 @@ fun PlannerScreen(
                     prep?.let {
                         if (it.missingGearCount > 0 || it.unresolvedKitCount > 0)
                             append("\nНедоступные предметы: ${it.missingGearCount}; недоступные или неоднозначные комплекты: ${it.unresolvedKitCount}.")
+                        if (it.repairGearCount > 0)
+                            append("\nТребуют ремонта: ${it.repairGearCount}.")
+                        if (it.dateReviewGearCount > 0)
+                            append("\nПроверить сроки годности или обслуживания: ${it.dateReviewGearCount}.")
                     }
                     if (openTasks > 0 || prep?.hasIncomplete == true) {
                         append("\n\nПодготовка ещё не завершена: $openTasks пунктов чек-листа не выполнено")
@@ -927,9 +931,12 @@ private fun PlannerPlanDetailsDialog(
     val filteredGearItems = remember(items, gearSearch) {
         ru.dikora.app.data.gear.filterGear(ru.dikora.app.data.gear.confirmedGearById(items).values.toList(), query = gearSearch)
     }
-    val gearReviewDate = ru.dikora.app.data.gear.gearTripReviewDate(plan.startsAt, plan.durationMinutes, java.time.ZoneId.systemDefault())
-    val tripGearAttention = remember(items, tripPacking, gearReviewDate) {
-        gearReviewDate?.let { ru.dikora.app.data.gear.reviewGearAttention(items, tripPacking.itemIds, it) }.orEmpty()
+    val gearZone = ZoneId.systemDefault()
+    val gearToday = LocalDate.now(gearZone)
+    val gearReviewDate = ru.dikora.app.data.gear.gearTripReviewDate(plan.startsAt, plan.durationMinutes, gearZone)
+    val gearReviewThrough = maxOf(gearToday, gearReviewDate ?: gearToday)
+    val tripGearAttention = remember(items, tripPacking, gearReviewThrough) {
+        ru.dikora.app.data.gear.reviewGearAttention(items, tripPacking.itemIds, gearReviewThrough)
     }
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -1063,7 +1070,7 @@ private fun PlannerPlanDetailsDialog(
                 }
                 if (gearError == null && preparationError == null && (tripPacking.itemIds.isNotEmpty() || tripPacking.unresolvedKitIds.isNotEmpty())) {
                     Text("Проверка снаряжения к завершению поездки", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-                    if (gearReviewDate == null) Text("Дата завершения не определена; проверка сроков недоступна.", color = MaterialTheme.colorScheme.error)
+                    if (gearReviewDate == null) Text("Дата завершения не определена; сроки проверены только на сегодня.", color = MaterialTheme.colorScheme.error)
                     if (tripPacking.unresolvedKitIds.isNotEmpty()) Text("Недоступные комплекты: ${tripPacking.unresolvedKitIds.size}", color = MaterialTheme.colorScheme.error)
                     if (tripGearAttention.isEmpty() && gearReviewDate != null && tripPacking.unresolvedKitIds.isEmpty()) Text("По сохранённым данным замечаний нет; это не подтверждает исправность.", style = MaterialTheme.typography.bodySmall)
                     tripGearAttention.take(8).forEach { line ->

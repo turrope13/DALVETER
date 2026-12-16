@@ -1,3 +1,8 @@
+## OVERNIGHT-PREPARATION-RESTORE-CANDIDATE-003 — 17 декабря 2026
+
+- Сводная ветка `validation/overnight-preparation-restore-20261217` поверх `213e3e894cf81e69521a4df3122151d115893dc3` (#76); нетто-правки #77 и тесты readback #75. [Отчёт](reports/2026-12-17_OVERNIGHT_PREPARATION_RESTORE_CANDIDATE_003.md).
+- База #76 подтверждена: 1295 JVM PASS и 1 SKIP, Lint без ошибок, host и native ARM64 PASS. Новый exact SHA проверяется отдельно: **PENDING**. Public restore не открывался, main не изменялся.
+
 ## OVERNIGHT-FIELD-WEATHER-MAP-CANDIDATE-002 — 17 декабря 2026
 
 - Сводная ветка `validation/overnight-field-weather-map-20261217` на `7edf2dbfca8f25fc80c576a3effe737e284844fa` (#68), нетто-правки #70/#73/#74. [Отчёт и контрольные blob SHA](reports/2026-12-17_OVERNIGHT_FIELD_WEATHER_MAP_CANDIDATE_002.md).
