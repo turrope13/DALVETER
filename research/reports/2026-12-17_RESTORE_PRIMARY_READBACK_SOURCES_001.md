@@ -16,4 +16,4 @@
 ## Верификация
 
 - В Robolectric старые штатные serializers создают **только синтетические** документы в уникальных prefs. После fixture setup редактор в этих экземплярах запрещён. Тестируются совпадение с закреплённым checkpoint, отсутствующий sidecar, явно пустой документ против отсутствующего, неизвестные/обрезанные/неканонические/отличающиеся данные, отказ/неподтверждённая запись, поддельная или чужая квитанция и отмена после чтения.
-- CI: PENDING. Целевой Android JVM/Robolectric без APK/AAB, существующие Gear/Planner repositories и guards; устройство, production и публикация: NOT_RUN. Ни новых зависимостей, ни платных ресурсов.
+- [GitHub Actions #49927433814](https://github.com/turrope13/DALVETER/actions/runs/49927433814): **54 PASS, 0 FAIL, 0 SKIP** на `86738137c0c48b1a72d89a4f1a99ef587b990084`. Семь новых adapter tests, существующий #98 verifier, Gear/Planner repositories и два публичных guard. Сухой граф и отсутствие APK/AAB подтверждены. Последующий commit только с отчётом. Устройство, durable readback после restart, работа production restore и публикация: NOT_RUN. Ни новых зависимостей, ни платных ресурсов.
