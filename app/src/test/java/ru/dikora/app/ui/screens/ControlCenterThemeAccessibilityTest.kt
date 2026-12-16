@@ -13,6 +13,7 @@ import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
@@ -66,7 +67,7 @@ class ControlCenterThemeAccessibilityTest {
         compose.onNodeWithText("Настройки приложения").assertExists()
         val role = SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Switch)
         compose.onAllNodes(role, useUnmergedTree = true).assertCountEquals(1)
-        val label = hasText("Тема оформления")
+        val label = hasContentDescription("Тема оформления")
         val light = SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Светлая")
         val dark = SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Тёмная")
         val setting = compose.onNode(label and role)
@@ -74,6 +75,8 @@ class ControlCenterThemeAccessibilityTest {
         compose.onNode(label and role and light).assertExists()
         setting.performClick().assertIsOn()
         compose.onNode(label and role and dark).assertExists()
+        compose.onAllNodes(label).assertCountEquals(1)
+        compose.onAllNodes(hasText("Тема оформления")).assertCountEquals(0)
         compose.runOnIdle { assertEquals(listOf(true), changes) }
     }
 }
