@@ -116,3 +116,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## GPX-CANCEL-001
 - [Report](reports/2026-12-16_GPX_CANCEL_001.md). Optional cooperative cancellation for GPX encoding/export, backward-compatible export overload. Host regression pending.
+
+## GPX-UI-CANCEL-001
+- [Report](reports/2026-12-16_GPX_UI_CANCEL_001.md). Wire composition coroutine cancellation into reviewed GPX export. Parent host and Detekt PASS. Android/Detekt pending.

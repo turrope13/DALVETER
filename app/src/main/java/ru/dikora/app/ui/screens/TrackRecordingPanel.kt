@@ -253,7 +253,8 @@ internal fun TrackRecordingPanel(nextFix: (suspend () -> android.location.Locati
             scope.launch {
                 try {
                     withContext(Dispatchers.IO) {
-                        exportReviewedPersonalTrackGpx(PersonalTrackStore(folder), id, revision) {
+                        val exportContext = coroutineContext
+                        exportReviewedPersonalTrackGpx(PersonalTrackStore(folder), id, revision, { exportContext.ensureActive() }) {
                             context.contentResolver.openOutputStream(uri, "wt")
                         }
                     }
