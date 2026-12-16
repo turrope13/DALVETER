@@ -340,14 +340,20 @@ object ExportImageVerifier {
             val chunkLength = u32be(chunkHeader, 0)
             val type = ascii(chunkHeader, 4, 4)
             if (chunkLength > fileLength - offset - 12L) unsupported("PNG chunk выходит за границы файла.")
-            if (firstChunk && (type != "IHDR" || chunkLength != 13L)) unsupported("PNG должен начинаться с полного IHDR chunk.")
+            if (firstChunk && (type != "IHDR" || chunkLength != PNG_IHDR_LENGTH)) unsupported("PNG должен начинаться с полного IHDR chunk.")
             if (type in setOf("acTL", "fcTL", "fdAT")) unsupported("Анимированный PNG не поддерживается.")
             if (type == "IHDR" && !firstChunk) unsupported("PNG содержит повторный IHDR chunk.")
+            if (type == "IHDR") verifyPngIhdr(input, chunkHeader)
             if (type == "IDAT") {
                 if (idatEnded) unsupported("PNG содержит несмежные IDAT блоки.")
                 sawIdat = true
             } else if (sawIdat) {
                 idatEnded = true
+            }
+            if (type == "IHDR") {
+                offset += 12L + chunkLength
+                firstChunk = false
+                continue
             }
             if (type == "IEND") {
                 if (chunkLength != 0L) unsupported("PNG IEND chunk имеет неверную длину.")
@@ -363,6 +369,26 @@ object ExportImageVerifier {
             firstChunk = false
         }
         if (!sawIdat || !sawIend) unsupported("PNG не содержит полный IDAT/IEND блок.")
+    }
+
+
+    private fun verifyPngIhdr(input: InputStream, header: ByteArray) {
+        val ihdr = readExactly(input, PNG_IHDR_LENGTH.toInt())
+        val width = u32be(ihdr, 0)
+        val height = u32be(ihdr, PNG_IHDR_HEIGHT)
+        if (width !in 1L..MAX_SOURCE_EDGE || height !in 1L..MAX_SOURCE_EDGE || width * height > MAX_SOURCE_PIXELS) {
+            unsupported("Размер или геометрия PNG превышают лимит проверки.")
+        }
+        if (u8(ihdr[PNG_IHDR_DEPTH]) !in PNG_BIT_DEPTHS || u8(ihdr[PNG_IHDR_COLOR]) !in PNG_COLOR_TYPES ||
+            u8(ihdr[PNG_IHDR_COMPRESSION]) != 0 || u8(ihdr[PNG_IHDR_FILTER]) != 0 ||
+            u8(ihdr[PNG_IHDR_INTERLACE]) !in PNG_INTERLACE) {
+            unsupported("PNG IHDR использует неподдерживаемые параметры изображения.")
+        }
+        val crc = CRC32()
+        crc.update(header, PNG_TYPE_OFFSET, PNG_TYPE_LENGTH)
+        crc.update(ihdr)
+        val declared = u32be(readExactly(input, PNG_CRC_LENGTH), 0)
+        if (crc.value != declared) unsupported("Контрольная сумма PNG chunk не совпадает.")
     }
 
     /** PNG CRC covers the four type bytes followed by the chunk data, not its length. */
@@ -545,6 +571,19 @@ object ExportImageVerifier {
         throw UnsupportedExportImageException(message, cause)
 
     private val PNG_SIGNATURE = byteArrayOf(0x89.toByte(), 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a)
+    private const val PNG_IHDR_LENGTH = 13L
+    private const val PNG_IHDR_HEIGHT = 4
+    private const val PNG_IHDR_DEPTH = 8
+    private const val PNG_IHDR_COLOR = 9
+    private const val PNG_IHDR_COMPRESSION = 10
+    private const val PNG_IHDR_FILTER = 11
+    private const val PNG_IHDR_INTERLACE = 12
+    private const val PNG_TYPE_OFFSET = 4
+    private const val PNG_TYPE_LENGTH = 4
+    private const val PNG_CRC_LENGTH = 4
+    private val PNG_BIT_DEPTHS = setOf(1, 2, 4, 8, 16)
+    private val PNG_COLOR_TYPES = setOf(0, 2, 3, 4, 6)
+    private val PNG_INTERLACE = setOf(0, 1)
     private const val JPEG_PREFIX = 0xff
     private const val JPEG_SOI = 0xd8
     private const val JPEG_EOI = 0xd9
