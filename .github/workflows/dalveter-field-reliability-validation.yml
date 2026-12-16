@@ -1,13 +1,15 @@
 name: DALVETER field reliability validation
 on:
   push:
-    branches: [validation/overnight-data-integrity-20261216, validation/overnight-integrated-candidate-20261217, validation/overnight-field-weather-map-20261217]
+    branches: [validation/overnight-data-integrity-20261216, validation/overnight-integrated-candidate-20261217, validation/overnight-field-weather-map-20261217, validation/overnight-pr-main-acceptance-20261217]
     paths:
       - '.github/workflows/dalveter-field-reliability-validation.yml'
       - 'app/**'
       - 'scripts/**'
       - 'gradle/**'
       - '*.gradle.kts'
+  pull_request:
+    branches: [main]
 permissions:
   contents: read
 
