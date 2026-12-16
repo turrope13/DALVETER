@@ -1,0 +1,7 @@
+# OPENCODE-DEEPSEEK-FREE-001 · 16.12.2026
+
+- Модель: [DeepSeek V4.1 Flash 1214](https://api-docs.deepseek.com/news/news261214/), [временная бесплатная запись OpenCode](https://opencode.ai/docs/console/models/): `opencode/deepseek-v4.1-flash-free`. Платная прямая DeepSeek API и подписка OpenCode Go не подключались.
+- OpenCode CLI 2.5.1, опубликованный бинарный пакет `@opencode/cli-linux-x64-baseline` 2.5.1, SHA-512 `sha512-JxxfupVb7E9XwWRkvL8XMy918o0NuBDyoZnEgaBbpjrNiOG6rx4+QNyyNb+iQbFRwuNIGNLCDVzrT6sVQ68Cvg==` совпал с реестром npm. Версия запускается, каталог `opencode models` подтвердил точный ID.
+- Изолированная пустая папка, отдельный HOME, без ключей, файлов проекта, подключённых плагинов и доступа к репозиторию. [Настройка smoke](../opencode/deepseek-free-smoke.json) запрещает инструменты, отключает обновления и исключает другие провайдеры. Явно выбирать только бесплатный ID; этот файл не устанавливается как проектная конфигурация.
+- Один синтетический запрос на арифметику отклонён: `Free usage limit reached`. **Установка и выбор модели PASS, ответ модели BLOCKED.** Причина привязки лимита и время сброса не подтверждены. Не переключаться на платную модель, не пытаться обходить лимит. Для следующего ручного теста в пустой папке: `opencode --standalone run --model opencode/deepseek-v4.1-flash-free "Ответь одним словом: Готово"`.
+- Исходники DALVETER, CI и main не изменялись. Публикация, передача исходников и платёж не выполнялись.

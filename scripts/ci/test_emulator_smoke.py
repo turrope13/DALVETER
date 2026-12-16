@@ -43,3 +43,37 @@ class SmokeSelectorTests(unittest.TestCase):
         self.assertFalse(knowledge_destination(screen("База знаний")))
         self.assertFalse(knowledge_destination(screen("База знаний", "Определитель по признакам", package="android")))
         self.assertFalse(knowledge_destination(screen("Куда сегодня?", "Главная", "Профиль", "База знаний", "Определитель по признакам")))
+
+class SmokeOfflineTests(unittest.TestCase):
+    def run_offline(self, settings, ticks):
+        import json
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+        import emulator_smoke as smoke
+
+        def adb(*args, **kwargs):
+            return settings[args[-1]] if args[1:3] == ("settings", "get") else b""
+
+        with tempfile.TemporaryDirectory() as folder:
+            directory = Path(folder)
+            with patch.object(smoke, "OUT", directory), patch.object(smoke, "adb", adb), \
+                 patch.object(smoke.time, "monotonic", side_effect=ticks), patch.object(smoke.time, "sleep"):
+                if settings == {"airplane_mode_on": b"1", "wifi_on": b"0", "mobile_data": b"0"}:
+                    smoke.configure_offline()
+                else:
+                    with self.assertRaisesRegex(AssertionError, "Offline settings not confirmed"):
+                        smoke.configure_offline()
+            return json.loads((directory / "offline-settings.json").read_text())
+
+    def test_failed_radio_check_retains_values_without_certifying_offline(self):
+        settings = {"airplane_mode_on": b"1", "wifi_on": b"0", "mobile_data": b"null"}
+        self.assertEqual(self.run_offline(settings, [0, 1, 31]), {
+            "confirmed": False, "airplane_mode_on": "1", "wifi_on": "0", "mobile_data": "null"
+        })
+
+    def test_offline_requires_all_three_disabled_settings(self):
+        settings = {"airplane_mode_on": b"1", "wifi_on": b"0", "mobile_data": b"0"}
+        self.assertEqual(self.run_offline(settings, [0, 1]), {
+            "confirmed": True, "airplane_mode_on": "1", "wifi_on": "0", "mobile_data": "0"
+        })

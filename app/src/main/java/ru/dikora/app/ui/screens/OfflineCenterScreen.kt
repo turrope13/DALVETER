@@ -57,6 +57,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import ru.dikora.app.ui.theme.DikoraSecondaryButton
 import ru.dikora.app.ui.theme.DikoraClickableCard
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
@@ -178,8 +179,8 @@ private data class OverviewMatches(
     val places: List<OfflineSavedPlace>
 )
 
-private fun entryIndex(entries: List<OfflineCenterEntry>) =
-    OfflineIndex(entries) { sequenceOf(it.title, it.detail, it.module.title) }
+private fun entryIndex(entries: List<OfflineCenterEntry>, checkBuildActive: () -> Unit) =
+    OfflineIndex(entries, checkBuildActive = checkBuildActive) { sequenceOf(it.title, it.detail, it.module.title) }
 
 @Composable
 private fun OverviewPager(label: String, page: OfflinePage<*>, change: (Int) -> Unit) {
@@ -577,6 +578,9 @@ private suspend fun loadOfflineCenterData(
     communityPhotoStore: CommunityPhotoStore,
     aiRepository: AiRepository
 ): OfflineCenterData {
+    val buildContext = currentCoroutineContext()
+    val checkBuildActive = { buildContext.ensureActive() }
+    checkBuildActive()
     val now = System.currentTimeMillis()
     val journalRead = captureOfflineSuspend { journalRepository.observeOutings().first() }
     val journalFavorites = journalFavoriteStore.load()
@@ -915,9 +919,11 @@ private suspend fun loadOfflineCenterData(
     }
     return OfflineCenterData(
         modules = reviewedModules,
-        recent = entryIndex(recent.sortedByDescending(OfflineCenterEntry::occurredAt).take(10)),
-        favorites = entryIndex(favorites.sortedByDescending(OfflineCenterEntry::occurredAt)),
-        savedPlaces = OfflineIndex(savedPlaces, OfflineSavedPlace::coordinates) { sequenceOf(it.title, it.detail, ControlCenterModule.MAP.title) },
+        recent = entryIndex(recent.sortedByDescending(OfflineCenterEntry::occurredAt).take(10), checkBuildActive),
+        favorites = entryIndex(favorites.sortedByDescending(OfflineCenterEntry::occurredAt), checkBuildActive),
+        savedPlaces = OfflineIndex(savedPlaces, OfflineSavedPlace::coordinates, checkBuildActive) {
+            sequenceOf(it.title, it.detail, ControlCenterModule.MAP.title)
+        },
         photos = photos,
         activeOutingId = if ((identityIssues[ControlCenterModule.JOURNAL] ?: 0) > 0) null else uniqueActiveRecord(outings) { it.status == OutingStatus.ACTIVE || it.status == OutingStatus.PAUSED }?.id,
         localInsight = lastAssistantMessage?.text,

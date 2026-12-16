@@ -1,7 +1,7 @@
 name: DALVETER emulator smoke
 on:
   push:
-    branches: [development/release-integration-20261216, development/knowledge-art-20261216, development/release-candidate-20261216]
+    branches: [development/release-integration-20261216, development/knowledge-art-20261216, development/release-candidate-20261216, development/candidate-quality-20261216]
     paths:
       - '.github/workflows/dalveter-emulator-smoke.yml'
       - 'scripts/ci/emulator_smoke.py'

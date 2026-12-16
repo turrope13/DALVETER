@@ -112,16 +112,22 @@ def configure_offline():
     adb("shell", "svc", "wifi", "disable")
     adb("shell", "svc", "data", "disable")
     deadline = time.monotonic() + 30
-    while time.monotonic() < deadline:
-        airplane = adb("shell", "settings", "get", "global", "airplane_mode_on").strip()
-        wifi = adb("shell", "settings", "get", "global", "wifi_on").strip()
-        data = adb("shell", "settings", "get", "global", "mobile_data").strip()
-        if (airplane, wifi, data) == (b"1", b"0", b"0"):
-            (OUT / "offline-settings.json").write_text(json.dumps(
-                {"airplane_mode_on": 1, "wifi_on": 0, "mobile_data": 0}, indent=2))
-            return
-        time.sleep(2)
-    raise AssertionError("Offline settings not confirmed")
+    expected = {"airplane_mode_on": "1", "wifi_on": "0", "mobile_data": "0"}
+    observed = dict.fromkeys(expected)
+    confirmed = False
+    try:
+        while time.monotonic() < deadline:
+            for key in expected:
+                observed[key] = adb("shell", "settings", "get", "global", key).decode("ascii", "replace").strip()
+            confirmed = observed == expected
+            if confirmed:
+                return
+            time.sleep(2)
+        raise AssertionError(f"Offline settings not confirmed: {observed!r}")
+    finally:
+        (OUT / "offline-settings.json").write_text(
+            json.dumps({"confirmed": confirmed, **observed}, indent=2), encoding="utf-8"
+        )
 
 def launch():
     adb("shell", "am", "start", "-W", "-n", PACKAGE + "/.MainActivity")

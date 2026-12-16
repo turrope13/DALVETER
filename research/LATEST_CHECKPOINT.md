@@ -71,3 +71,81 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## BACKUP-DOCUMENT-PROVIDER-001
 - [Отчёт](reports/2026-12-16_BACKUP_DOCUMENT_PROVIDER_001.md): отозванный доступ и отсутствующий документ разделены с ошибками содержимого; восстановление остаётся закрыто до доказанной безопасной записи. [RED](https://github.com/turrope13/DALVETER/actions/runs/49811833319): 2 ожидаемые ошибки из 94 тестов; [GitHub Actions GREEN](https://github.com/turrope13/DALVETER/actions/runs/49813752507): 95/95 Android JVM-тестов (4 новых сценария и 91 регрессия), 0 ошибок, 0 пропусков на `e4ccabde685863677f72e6fc9ca91451f95b8a67`. APK/AAB и телефон: NOT_RUN.
+
+## UNIFIED-QUALITY-001
+- [Отчёт](reports/2026-12-16_UNIFIED_QUALITY_001.md): общий кандидат с исправлениями погодного дневника и фоновых расчётов маршрута, точная диагностика офлайн-настроек эмулятора. 78/78 Kotlin/JVM-сценариев и 10/10 Python-проверок; [SUPER LAB: 8/8](https://github.com/turrope13/DALVETER/actions/runs/49816766132), Kotlin-цели и Semgrep PASS; [Android JVM и Lint](https://github.com/turrope13/DALVETER/actions/runs/49816766301) PASS (1 253 прошли, 1 пропущен; Lint без ошибок, 134 предупреждения); Detekt, kotlin-style и MobSFscan: FAIL на точном SHA `95667cb491c442c63eb80c8b43929243922cf3d4`. Телефон и релиз: NOT_RUN.
+
+## CANDIDATE-EMULATOR-001
+- [Отчёт](reports/2026-12-16_CANDIDATE_EMULATOR_001.md): [13/13 UI](https://github.com/turrope13/DALVETER/actions/runs/49817754559), включая перезапуск и базу знаний без сети, на чистом Android 35 (`a809134`, тот же app tree, что в `95667cb`). Временный debug APK без нативного ИИ; физическое устройство, релизный пакет и публикация не проверялись.
+
+## QUALITY-GATE-TRIAGE-001
+- [Отчёт](reports/2026-12-16_QUALITY_GATE_TRIAGE_001.md): отдельная диагностика ktlint без изменения правил или охвата; CI PENDING. MobSFscan не подавлен, minSdk 26 сохранён.
+
+## CANDIDATE-STORAGE-PARITY-001
+- [Отчёт](reports/2026-12-16_CANDIDATE_STORAGE_PARITY_001.md): перенесены отмена записи избранного/настроек и 7 регрессий из PR #45, `fc286fc7c9eb40d1cc9fbdb6736a4d7865e9f367`. Проверено совпадение базовых Git blob SHA. CI нового SHA: PENDING; #44 и единая эмуляторная приёмка остаются.
+
+## CANDIDATE-FIELD-PARITY-001
+- [Отчёт](reports/2026-12-16_CANDIDATE_FIELD_PARITY_001.md): перенесены отмена офлайн-индекса и согласование актуальности напоминаний из #44. WebP требует сверки расходящихся версий. На `aacf7d7`: 1 258 Android JVM прошли, 1 пропущен, Lint без ошибок; 13/13 UI на Android 35; SUPER LAB 8/8 и Semgrep PASS. Detekt, kotlin-style и MobSFscan FAIL. Ссылки и область тестов в отчёте.
+
+## WEBP-EXPORT-PARITY-001
+- [Отчёт](reports/2026-12-16_WEBP_EXPORT_PARITY_001.md): 4 ожидаемых FAIL на прежнем коде, 27/27 PASS после исправления в #52. Перенесены только два проверенных Kotlin-файла; Android JVM на `d0afd91`: 1 262 PASS, 1 пропущен, Lint без ошибок; другие блокирующие проверки не сняты. Отдельная проверка обновления [PR #53](https://github.com/turrope13/DALVETER/pull/53) работает с предшествующим состоянием.
+
+## CANDIDATE-MANIFEST-PARITY-001
+- [Отчёт](reports/2026-12-16_CANDIDATE_MANIFEST_PARITY_001.md): проверка исходного и объединённого debug-манифеста из #45 и 5 синтетических тестов на кандидате #51. Не заменяет MobSFscan. [49/49 хостовых и объединённый манифест без замечаний](https://github.com/turrope13/DALVETER/actions/runs/49831024456), код приложения и данные не менялись.
+
+## BACKUP-PROVIDER-LIFECYCLE-001
+- [Отчёт](reports/2026-12-16_BACKUP_PROVIDER_LIFECYCLE_001.md): до исправления 3 ожидаемых сбоя; после 99/99 Android JVM без упаковки. Небезопасное восстановление остаётся заблокированным.
+
+## UPGRADE-DATA-ACCEPTANCE-001 / актуальный кандидат
+
+- [Отчёт](reports/2026-12-16_UPGRADE_DATA_ACCEPTANCE_001.md): [17/17 хостовых, 8/8 UI на Android 35](https://github.com/turrope13/DALVETER/actions/runs/49837036220) на более ранней паре debug-сборок; сохранены гостевой сеанс, тема, план и избранное после замены и проверен офлайн-перезапуск.
+- PR #51, исходники `72c3861d93706bddd1440c50bad110a8aa29d6ff`: [1266 Android JVM PASS, 1 skipped, Lint 0 ошибок / 134 предупреждения](https://github.com/turrope13/DALVETER/actions/runs/49837133237); [Semgrep PASS](https://github.com/turrope13/DALVETER/actions/runs/49837133401); [Detekt FAIL 14053/14037](https://github.com/turrope13/DALVETER/actions/runs/49837133121), [ktlint FAIL](https://github.com/turrope13/DALVETER/actions/runs/49837133164), [MobSFscan FAIL](https://github.com/turrope13/DALVETER/actions/runs/49837133287).
+- [Повтор для актуальных исходников](https://github.com/turrope13/DALVETER/actions/runs/49841276397): PENDING. Следом: разбор Detekt по файлам без ослабления правил, проверка сквозного восстановления без изменения реальных данных. Устройство, выпуск и публикация NOT_RUN.
+
+## WEBP-STATIC-QUALITY-001
+- [Отчёт](reports/2026-12-16_WEBP_STATIC_QUALITY_001.md): сравнение двух отчётов Detekt с подтверждёнными SHA, изоляция разбора WebP и регрессия выравнивания блоков. Проверки нового SHA: PENDING. Правила, базовый порог и версия Android сохранены.
+
+## DETEKT-ARTIFACT-DIFF-001
+- [Отчёт](reports/2026-12-16_DETEKT_ARTIFACT_DIFF_001.md): 3/3 локальных теста и проверка реальных CI-архивов. На `edacb4cb6b6e941eea0072660b68d6ea29555578` на 35 меньше сообщений Detekt, по отдельным правилам допуск ещё FAIL; Android JVM прогон проверяется. Следующая работа: проверить резервные архивы по точным находкам, без ослабления fail-closed.
+
+## 19:37 МСК — подтверждение CI
+- [49841276397](https://github.com/turrope13/DALVETER/actions/runs/49841276397): 17/17 хостовых и 8/8 UI на чистом Android 35 для приложения `72c3861`, предыдущая сборка `95667cb`. Два разных debug APK с одинаковым сертификатом; план, избранное и тема сохранены при замене и проверен перезапуск без сети. [Артефакты](https://github.com/turrope13/DALVETER/actions/runs/49841276397/artifacts/17021865817).
+- [49842514667](https://github.com/turrope13/DALVETER/actions/runs/49842514667) на более новом `edacb4c`: 1 267 Android JVM PASS, 1 skipped, 0 fail; Android Lint: 0 ошибок, 134 предупреждения, 32 информационных сообщения. Проверка обновления на этом SHA не выполнялась.
+- [49843054659](https://github.com/turrope13/DALVETER/actions/runs/49843054659): точно воспроизведены 14 037 исторических замечаний по 31 правилу. [Отчёт лаборатории](reports/2026-12-16_DETEKT_BASELINE_EVIDENCE_001.md). Текущий Detekt: 14 018, но восемь отдельных порогов превышены; ktlint и MobSFscan также FAIL. Выпуск и физическое устройство NOT_RUN.
+
+## BACKUP-PROVIDER-BOUNDARY-001
+- [Отчёт](reports/2026-12-16_BACKUP_PROVIDER_BOUNDARY_001.md): открытие SAF вынесено в границу документа; добавлена регрессия общей ошибки открытия. Правила и блокировка небезопасного восстановления сохранены. CI PENDING.
+
+## 19:53 МСК — проверка резервных документов
+- [49848843132](https://github.com/turrope13/DALVETER/actions/runs/49848843132) на `1fbb15590ecfd9dfa31b180047f0eaf2a5565f78`: Android JVM 1 268 PASS, 1 skipped, 0 fail; Android Lint 0 ошибок, 134 предупреждения, 32 информации. [SUPER LAB](https://github.com/turrope13/DALVETER/actions/runs/49848843026): 8/8. [Detekt](https://github.com/turrope13/DALVETER/actions/runs/49848843122) 14 017 против 14 037, отдельные пороги и другие статические блокеры ещё не закрыты.
+- [Эмулятор того же приложения](https://github.com/turrope13/DALVETER/actions/runs/49851913322): PENDING. [Отчёт](reports/2026-12-16_UPGRADE_BACKUP_CANDIDATE_001.md). Полное восстановление архива и устройство NOT_RUN.
+
+## COMMUNITY-STORAGE-CANCEL-001
+- [Отчёт](reports/2026-12-16_COMMUNITY_STORAGE_CANCEL_001.md): [3 ожидаемых сбоя прежнего кода](https://github.com/turrope13/DALVETER/actions/runs/49852103199), [3/3 после исправления](https://github.com/turrope13/DALVETER/actions/runs/49854118631). Изменение и тесты перенесены в PR #51 без изменения формата хранения. Общая CI ожидается.
+- [Эмулятор обновления](https://github.com/turrope13/DALVETER/actions/runs/49851913322) на `1fbb155`: две debug-сборки и одинаковый сертификат подтверждены; остановка на первом экране старой сборки до обновления. Сохранение данных не проверено в этом запуске; диагностика [в артефакте](https://github.com/turrope13/DALVETER/actions/runs/49851913322/artifacts/17024479024).
+
+## 20:34 МСК — проверка эмулятора
+- [Отчёт](reports/2026-12-16_UPGRADE_BACKUP_CANDIDATE_001.md): обнаружено зависание системного Pixel Launcher до запуска сценария. Добавлен один ограниченный повтор только на чистом эмуляторе. Хостовые проверки тестового сценария: 19/19, [Повтор](https://github.com/turrope13/DALVETER/actions/runs/49860618403): PENDING.
+- [Общие проверки локального профиля после переноса](https://github.com/turrope13/DALVETER/actions/runs/49860391990): PENDING на `fcf6638861312302b76e548131cead0eebc9acae`. Изолированный Android JVM 3/3 PASS; main неизменна.
+
+## 20:59 МСК — обновление и навигация
+- [49860618403](https://github.com/turrope13/DALVETER/actions/runs/49860618403): **8/8 UI Android 35**, [артефакты](https://github.com/turrope13/DALVETER/actions/runs/49860618403/artifacts/17030661247). Сохранение плана, избранного и тёмной темы подтверждено на `1fbb155`; проверен перезапуск без сети. Android runtime для более нового `fcf6638` пока проверяется отдельно.
+- [49860391990](https://github.com/turrope13/DALVETER/actions/runs/49860391990), attempt 1, `fcf6638`: 1 270 PASS, 1 FAIL, 1 skipped; Lint 0 ошибок / 134 предупреждения. После Back из «Знаний» Robolectric увидел «Карту» неактивной. Независимый повтор того же job принят; [Проверка Back на Android 35](https://github.com/turrope13/DALVETER/actions/runs/49865939998) PENDING. [Отчёт](reports/2026-12-16_ANDROID_BACK_NAVIGATION_001.md). Detekt, ktlint и MobSFscan ещё FAIL, релиза нет.
+
+## 21:03 МСК — актуальная дорожная карта
+- [Карта выпуска](../docs/RELEASE_ROADMAP_CURRENT.md) доступна в PR №51. [Отчёт](reports/2026-12-16_RELEASE_ROADMAP_SYNC_001.md). Повтор Android JVM и эмулятор Back ещё выполняются, новых результатов пока нет. Код приложения не менялся.
+
+## OPENCODE-DEEPSEEK-FREE-001
+- [Отчёт](reports/2026-12-16_OPENCODE_DEEPSEEK_FREE_001.md): OpenCode 2.5.1 увидел DeepSeek V4.1 Flash 1214 Free, но OpenCode отказал по бесплатному лимиту. Синтетический изолированный тест; приложение и основные ветки не менялись.
+
+## 21:33 МСК — повтор навигации и независимый разбор
+- [Отчёт](reports/2026-12-16_DUAL_MODEL_NAV_REVIEW_001.md): Android JVM на том же продукте — 1 271 PASS, 1 skipped; Android 35 — 15/15, включая один системный Back из «Знаний» на «Карту». Исходный сбой не воспроизведён, причина не доказана. DeepSeek и Qwen4-Max сверены на синтетическом примере, следующий отдельный тест — жест «Назад» и отмена жеста. Код приложения не менялся.
+
+## AGENT-LAB-GEMMA-001
+- [Отчёт](reports/2026-12-16_AGENT_LAB_GEMMA_001.md): Gemma 4 E2B запущена на CPU, 3/4 строгих теста, локальный OpenCode PASS (0 ₽). JNI DALVETER использует несовместимый старый движок; не заменён. Следующее: локальный набор оценок и отдельный JNI-порт с контролем совместимости.
+
+## AGENT-LAB-TOOL-SELECTION-002
+- [Сравнение инструментов](reports/2026-12-16_AGENT_LAB_TOOL_SELECTION_002.md): ast-grep для Kotlin и Promptfoo для оценок в приоритете, Qwen2.5-Coder как отдельный локальный контроль, снимки Compose через Roborazzi после проверки совместимости. Новые инструменты не запущены; исходники не изменены.
+
+## FIELD-RELIABILITY-HANDOFF-002 · 22:02 МСК
+- [Сводка проверки](reports/2026-12-16_FIELD_RELIABILITY_HANDOFF_002.md): PR №57 отдельно; целевой host job PASS, Android JVM/Lint и эмулятор жеста идут. Отдельный допуск совместимости при откате. В основном кандидате только обновлена карта выпуска.

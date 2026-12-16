@@ -48,6 +48,24 @@ class BackupArchiveDocumentTest {
     }
 
     @Test
+    fun providerOpenFailureIsReportedWithoutRetryOrStaging() = runBlocking {
+        val before = stagingDirs()
+        val privateDetail = "synthetic private provider open"
+        var openAttempts = 0
+        shadowOf(context.contentResolver).registerInputStreamSupplier(uri) {
+            openAttempts++
+            throw IOException(privateDetail)
+        }
+
+        val failure = manager.restore(uri, BackupRestoreMode.MERGE_ADD_NEW).exceptionOrNull()
+        assertTrue(failure is IOException)
+        assertEquals("Не удалось открыть выбранный архив. Выберите его заново.", failure?.message)
+        assertFalse(failure?.message.orEmpty().contains(privateDetail))
+        assertEquals(1, openAttempts)
+        assertEquals(before, stagingDirs())
+    }
+
+    @Test
     fun readableButInvalidDocumentIsClosedAndCannotChangeData() = runBlocking {
         val before = stagingDirs()
         val prefs = context.getSharedPreferences("test-backup-document", 0)
@@ -82,6 +100,76 @@ class BackupArchiveDocumentTest {
         val failure = runCatching { manager.restore(uri, BackupRestoreMode.MERGE_ADD_NEW) }.exceptionOrNull()
         assertTrue(failure is CancellationException)
         assertEquals("document selection interrupted", failure?.message)
+        assertEquals(before, stagingDirs())
+    }
+
+    @Test
+    fun sourceCloseFailureStaysInsideRestoreResult() = runBlocking {
+        val before = stagingDirs()
+        val privateDetail = "synthetic private provider close"
+        shadowOf(context.contentResolver).registerInputStreamSupplier(uri) {
+            object : ByteArrayInputStream("not a portable archive".toByteArray()) {
+                override fun close() { throw IOException(privateDetail) }
+            }
+        }
+
+        val failure = manager.restore(uri, BackupRestoreMode.MERGE_ADD_NEW).exceptionOrNull()
+        assertTrue(failure is IOException)
+        assertEquals("Не удалось завершить чтение выбранного архива.", failure?.message)
+        assertFalse(failure?.message.orEmpty().contains(privateDetail))
+        assertEquals(before, stagingDirs())
+    }
+
+    @Test
+    fun readFailureIsNotTreatedAsAnInvalidArchiveDuringPreview() = runBlocking {
+        val privateDetail = "synthetic private provider read"
+        var closed = false
+        shadowOf(context.contentResolver).registerInputStreamSupplier(uri) {
+            object : ByteArrayInputStream(ByteArray(1)) {
+                override fun read(): Int = throw IOException(privateDetail)
+                override fun read(buffer: ByteArray, offset: Int, length: Int): Int = throw IOException(privateDetail)
+                override fun close() { closed = true }
+            }
+        }
+
+        val failure = runCatching { manager.validate(uri) }.exceptionOrNull()
+        assertTrue(failure is IOException)
+        assertEquals("Не удалось прочитать выбранный архив. Проверьте доступ к файлу.", failure?.message)
+        assertTrue(closed)
+    }
+
+    @Test
+    fun providerReadFailureHasStableRestoreMessageAndReleasesStaging() = runBlocking {
+        val before = stagingDirs()
+        val privateDetail = "synthetic private provider read after opening"
+        shadowOf(context.contentResolver).registerInputStreamSupplier(uri) {
+            object : ByteArrayInputStream(ByteArray(1)) {
+                override fun read(): Int = throw IOException(privateDetail)
+                override fun read(buffer: ByteArray, offset: Int, length: Int): Int = throw IOException(privateDetail)
+            }
+        }
+
+        val failure = manager.restore(uri, BackupRestoreMode.FULL_REPLACE).exceptionOrNull()
+        assertEquals("Не удалось прочитать выбранный архив. Проверьте доступ к файлу.", failure?.message)
+        assertFalse(failure?.message.orEmpty().contains(privateDetail))
+        assertEquals(before, stagingDirs())
+    }
+
+    @Test
+    fun lateProviderCancellationStillClosesArchiveAndDoesNotReturnResult() = runBlocking {
+        val before = stagingDirs()
+        var closed = false
+        shadowOf(context.contentResolver).registerInputStreamSupplier(uri) {
+            object : ByteArrayInputStream(ByteArray(1)) {
+                override fun read(): Int = throw CancellationException("synthetic read cancelled")
+                override fun read(buffer: ByteArray, offset: Int, length: Int): Int = throw CancellationException("synthetic read cancelled")
+                override fun close() { closed = true }
+            }
+        }
+
+        val failure = runCatching { manager.restore(uri, BackupRestoreMode.MERGE_ADD_NEW) }.exceptionOrNull()
+        assertTrue(failure is CancellationException)
+        assertTrue(closed)
         assertEquals(before, stagingDirs())
     }
 

@@ -89,5 +89,64 @@ fun main() {
             pool.shutdownNow()
         }
     }
+    test("delivery rejects obsolete, early and ambiguous reminders") {
+        actions.clear()
+        fun deliver(plans: SafetyLoadResult, now: Long, warning: Boolean = false) =
+            SafetyReminderReconciler.deliverCurrent(plan, warning, { now }, { plans }) { actions.add("notify") }
+        check(!deliver(snapshot(changed), 10_000L))
+        check(!deliver(snapshot(plan.copy(status = SafetyPlanStatus.RETURNED)), 10_000L))
+        check(!deliver(snapshot(), 10_000L))
+        check(!deliver(snapshot(plan, changed), 10_000L))
+        check(!deliver(SafetyLoadResult.Failure("bad"), 10_000L))
+        check(!deliver(snapshot(plan), 9_999L))
+        check(!deliver(snapshot(plan), 10_000L, warning = true))
+        check(actions.isEmpty())
+        check(deliver(snapshot(plan), 9_999L, warning = true))
+        check(deliver(snapshot(plan), 10_000L))
+        check(actions == listOf("notify", "notify"))
+    }
+    test("read-only notification delivery remains available during restore admission") {
+        actions.clear()
+        requireNotNull(barrier.tryExclusive()).use {
+            check(SafetyReminderReconciler.deliverCurrent(plan, false, { 10_000L }, { snapshot(plan) }) {
+                actions.add("notify")
+            })
+        }
+        check(actions == listOf("notify"))
+    }
+    test("notification delivery and obsolete cancellation are serialized") {
+        val pool = Executors.newFixedThreadPool(2)
+        val entered = CountDownLatch(1)
+        val release = CountDownLatch(1)
+        val requested = CountDownLatch(1)
+        val read = CountDownLatch(1)
+        actions.clear()
+        try {
+            val delivery = pool.submit<Boolean> {
+                SafetyReminderReconciler.deliverCurrent(plan, false, { 10_000L }, { snapshot(plan) }) {
+                    entered.countDown()
+                    check(release.await(5, TimeUnit.SECONDS))
+                    actions.add("notify")
+                }
+            }
+            check(entered.await(5, TimeUnit.SECONDS))
+            val reconciliation = pool.submit<SafetyReminderState> {
+                requested.countDown()
+                reconcile(listOf(plan)) { read.countDown(); snapshot(changed) }
+            }
+            check(requested.await(5, TimeUnit.SECONDS))
+            check(!read.await(100, TimeUnit.MILLISECONDS))
+            release.countDown()
+            check(delivery.get(5, TimeUnit.SECONDS))
+            check(reconciliation.get(5, TimeUnit.SECONDS) == SafetyReminderState.SCHEDULED_INEXACTLY)
+            check(actions == listOf("notify", "cancel:a", "schedule:a:20000"))
+            check(!SafetyReminderReconciler.deliverCurrent(plan, false, { 10_000L }, { snapshot(changed) }) {
+                error("obsolete delivery")
+            })
+        } finally {
+            release.countDown()
+            pool.shutdownNow()
+        }
+    }
     println("Safety reminder reconciliation: $count scenarios passed")
 }

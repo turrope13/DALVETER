@@ -115,5 +115,23 @@ fun main(){
  test("projection maximum 500-stop route retains correct length") { val stops=(0 until 500).map{s("$it",55.0,37.0+it*0.001)};val x=routeProjection(stops[250].coordinates!!,stops,false)!!;near(x.totalMeters,calculateRouteGeometry(stops).completeMeters!!,0.1);check(x.alongMeters!=null && routePositionReference(stops,false,x)!=null);check(routeProjection(p(55.0,37.0),stops+s("extra",56.0,37.0),false)==null) }
  test("projection reference remains valid across antimeridian") { val stops=listOf(s("a",60.0,179.0),s("b",60.0,-179.0)); val x=routeProjection(p(60.0,180.0),stops,false)!!;val r=routePositionReference(stops,false,x)!!;near(r.fraction,0.5,1e-8);check(r.nextStop?.id=="b") }
  test("projection reference on closing segment") { val stops=listOf(s("a",0.0,0.0),s("b",0.0,1.0),s("c",1.0,1.0));val x=routeProjection(p(0.5,0.5),stops,true)!!;check(routePositionReference(stops,true,x)?.nextStop?.id=="a") }
+ test("route projection stops while scanning segments") {
+    val stops=(0 until 500).map{s("$it",55.0,37.0+it*0.001)}
+    val cancel=java.util.concurrent.CancellationException("obsolete route fix")
+    var checks=0
+    val failure=runCatching { routeProjection(p(55.0,37.1),stops,false,checkActive={
+        if (++checks == 700) throw cancel
+    }) }.exceptionOrNull()
+    check(failure === cancel && checks == 700)
+ }
+ test("route reference propagates cancellation before returning a marker") {
+    val stops=listOf(s("a",60.0,179.0),s("b",60.0,-179.0))
+    val projection=routeProjection(p(60.0,180.0),stops,false)!!
+    val cancel=java.util.concurrent.CancellationException("obsolete reference")
+    var checks=0
+    check(runCatching { routePositionReference(stops,false,projection,checkActive={
+        if (++checks == 3) throw cancel
+    }) }.exceptionOrNull() === cancel)
+ }
  println("Navigation JVM checks: $passed passed, $failed failed");check(failed==0)
 }

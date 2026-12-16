@@ -57,6 +57,8 @@ class SharedPreferencesCommunityStorage(context: Context) : CommunityStorage {
         val snapshot = if (raw == null) CommunitySnapshot() else decode(raw, forMutation)
         validate(snapshot)
         CommunityLoadResult.Success(snapshot)
+    } catch (cancelled: CancellationException) {
+        throw cancelled
     } catch (error: Exception) {
         CommunityLoadResult.Failure("Не удалось прочитать локальные данные COMMUNITY. Исходные данные не изменены. ${error.message ?: "Хранилище повреждено."}")
     }
