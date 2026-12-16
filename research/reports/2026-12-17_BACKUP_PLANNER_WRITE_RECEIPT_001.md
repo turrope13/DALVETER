@@ -13,4 +13,5 @@
 ## Верификация
 
 - RED `83c31c55ce61d20c85991f5e989246316b713f1d`: только синтетический JSON и изолированные prefs. Реальный PlannerStorage возвращает Rejected без вызова transform. Проверяются PARTIAL, ноль восстановленных планов и исходные байты плана/трёх зависимых записей.
-- GREEN: PENDING. В том же CI без APK/AAB повторяются прежние обе публичные fail-closed проверки и оба осторожных внутренних multi-store регресса. No user records, release или публикация. Изменения схемы отсутствуют.
+- [RED #49921993155](https://github.com/turrope13/DALVETER/actions/runs/49921993155): 4 PASS и один ожидаемый FAIL: `Rejected PLANNER persistence cannot report success`, старый статус SUCCESS вместо PARTIAL.
+- [GREEN #49922064300](https://github.com/turrope13/DALVETER/actions/runs/49922064300) на `403ee67ec7569ce4f5ea0ec5735240da7ad9e702`: **5 PASS, 0 FAIL, 0 SKIP**, включая synthetic PLANNER отказ, оба публичных fail-closed режима и прежние два внутренних multi-store регресса. Граф и отсутствие APK/AAB проверены. Последующий коммит изменяет только отчёт. Реальных записей, устройства, выпуска или публикации нет; схема не менялась.
