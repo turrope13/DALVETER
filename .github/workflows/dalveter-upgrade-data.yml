@@ -1,0 +1,165 @@
+name: DALVETER in-place Android upgrade
+on:
+  push:
+    branches: [development/upgrade-latest-candidate-20261216]
+    paths:
+      - '.github/workflows/dalveter-upgrade-data.yml'
+      - 'scripts/ci/**'
+      - 'app/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-upgrade-data-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  emulator:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Verify pinned candidate provenance
+        run: |
+          set -euo pipefail
+          candidate_source="72c3861d93706bddd1440c50bad110a8aa29d6ff"
+          test "$(git rev-parse HEAD^)" = "$candidate_source"
+          git diff --exit-code "$candidate_source" HEAD -- app gradle gradlew gradlew.bat gradle.properties settings.gradle.kts build.gradle.kts
+      - name: Verify smoke and upgrade test logic
+        run: python3 -m unittest discover -s scripts/ci -p 'test_emulator*.py' -v
+      - name: Check out verified previous application revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 95667cb491c442c63eb80c8b43929243922cf3d4
+          path: prior-dalveter
+          persist-credentials: false
+      - name: Check KVM and SDK availability
+        run: |
+          set -euo pipefail
+          mkdir -p emulator-evidence
+          test -c /dev/kvm || { echo "::error::KVM unavailable"; exit 1; }
+          if [[ ! -r /dev/kvm || ! -w /dev/kvm ]]; then
+            sudo setfacl -m "u:$(id -un):rw" /dev/kvm
+          fi
+          test -r /dev/kvm && test -w /dev/kvm
+          sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          test -d "$sdk"
+          manager=$(command -v sdkmanager || true)
+          if [[ -z "$manager" ]]; then
+            for path in "$sdk"/cmdline-tools/latest/bin/sdkmanager "$sdk"/cmdline-tools/*/bin/sdkmanager; do
+              if [[ -x "$path" ]]; then manager="$path"; break; fi
+            done
+          fi
+          test -x "$manager"
+          {
+            echo "SDK_MANAGER=$manager"
+            echo "ANDROID_HOME=$sdk"
+          } >> "$GITHUB_ENV"
+          {
+            dirname "$manager"
+            echo "$sdk/emulator"
+            echo "$sdk/platform-tools"
+          } >> "$GITHUB_PATH"
+      - name: Install emulator system image
+        timeout-minutes: 12
+        run: |
+          set -euo pipefail
+          "$SDK_MANAGER" --sdk_root="$ANDROID_HOME" --install 'emulator' 'platform-tools' 'build-tools;35.0.0' 'system-images;android-35;google_apis;x86_64'
+          emulator -accel-check
+      - name: Restore Gradle dependencies
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: dalveter-gradle-mirror-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/*.gradle.kts', 'gradle/**', 'gradle.properties') }}
+      - name: Build both debug APKs and verify distinct APKs with the same signer
+        run: |
+          set -euo pipefail
+          test "$(git -C prior-dalveter rev-parse HEAD)" = "95667cb491c442c63eb80c8b43929243922cf3d4"
+          (cd prior-dalveter && bash gradlew --no-daemon -PdalveterNativeAi=false :app:assembleDebug)
+          bash gradlew --no-daemon -PdalveterNativeAi=false :app:assembleDebug
+          before=prior-dalveter/app/build/outputs/apk/debug/app-debug.apk
+          after=app/build/outputs/apk/debug/app-debug.apk
+          test -s "$before" && test -s "$after"
+          if cmp -s "$before" "$after"; then
+            echo "::error::Baseline and candidate APK are identical"; exit 1
+          fi
+          signer="$ANDROID_HOME/build-tools/35.0.0/apksigner"
+          test -x "$signer" || { echo "::error::Android build-tools 35.0.0 is unavailable"; exit 1; }
+          "$signer" version
+          for kind in baseline candidate; do
+            app="$after"
+            if [[ "$kind" == baseline ]]; then app="$before"; fi
+            if ! "$signer" verify --verbose --print-certs "$app" >"emulator-evidence/$kind-signature.txt" 2>&1; then
+              echo "::error::APK signature verification failed: $kind"
+              tail -n 20 "emulator-evidence/$kind-signature.txt"
+              exit 1
+            fi
+          done
+          PYTHONPATH=scripts/ci python3 - <<'PY'
+          from pathlib import Path
+          from emulator_upgrade_smoke import signer_fingerprint
+
+          root = Path("emulator-evidence")
+          certs = {}
+          for kind in ("baseline", "candidate"):
+              try:
+                  certs[kind] = signer_fingerprint((root / f"{kind}-signature.txt").read_text(encoding="utf-8"))
+              except ValueError as error:
+                  raise SystemExit(f"{kind}: {error}")
+          if certs["baseline"] != certs["candidate"]:
+              raise SystemExit("Debug APK certificates differ; refusing to run upgrade")
+          print("Verified same signer on two distinct debug APKs")
+          PY
+          sha256sum "$before" "$after" > emulator-evidence/apk-sha256.txt
+          git -C prior-dalveter rev-parse HEAD > emulator-evidence/baseline-commit.txt
+          git rev-parse HEAD > emulator-evidence/candidate-harness-commit.txt
+          git rev-parse HEAD^ > emulator-evidence/candidate-commit.txt
+      - name: Boot clean Android 35 emulator
+        timeout-minutes: 8
+        run: |
+          set -euo pipefail
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/dalveter-avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME" >> "$GITHUB_ENV"
+          printf 'no\n' | avdmanager create avd --force --name dalveter-smoke --package 'system-images;android-35;google_apis;x86_64'
+          nohup emulator -avd dalveter-smoke -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -accel on -memory 3072 -cores 2 > emulator-evidence/emulator.log 2>&1 < /dev/null &
+          adb start-server
+          deadline=$((SECONDS + 360))
+          while (( SECONDS < deadline )); do
+            if [[ "$(timeout 10 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)" == 1 ]]; then break; fi
+            sleep 5
+          done
+          test "$(timeout 10 adb shell getprop sys.boot_completed | tr -d '\r')" = 1
+          adb shell input keyevent 82
+          adb shell wm size 1080x2400
+          adb shell wm density 440
+          adb shell settings put global window_animation_scale 0
+          adb shell settings put global transition_animation_scale 0
+          adb shell settings put global animator_duration_scale 0
+          adb install prior-dalveter/app/build/outputs/apk/debug/app-debug.apk
+          git rev-parse HEAD > emulator-evidence/commit.txt
+          adb shell getprop ro.build.version.sdk > emulator-evidence/api.txt
+      - name: Verify an installed app can be upgraded offline-safe
+        timeout-minutes: 12
+        run: python3 scripts/ci/emulator_upgrade_smoke.py app/build/outputs/apk/debug/app-debug.apk
+      - name: Collect diagnostics
+        if: always()
+        run: |
+          mkdir -p emulator-evidence
+          timeout 20 adb devices -l > emulator-evidence/devices.txt 2>&1 || true
+          timeout 20 adb shell getprop ro.kernel.qemu >/dev/null 2>&1 && timeout 30 adb logcat -d -t 1500 > emulator-evidence/logcat.txt 2>&1 || true
+          timeout 20 adb emu kill || true
+      - name: Upload UI evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: DALVETER-upgrade-evidence
+          path: emulator-evidence/
+          retention-days: 3
+          if-no-files-found: warn
