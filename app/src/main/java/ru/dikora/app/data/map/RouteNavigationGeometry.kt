@@ -27,7 +27,8 @@ data class RouteProjection(val deviation: RouteDeviation, val totalMeters: Doubl
 private data class ProjectionCandidate(val meters: Double, val segmentIndex: Int, val closest: Vec, val along: Double)
 
 fun routeProjection(position: PlaceCoordinates, stops: List<RouteStop>, returnToStart: Boolean,
-    uncertaintyMeters: Double = 5.0): RouteProjection? {
+    uncertaintyMeters: Double = 5.0, checkActive: () -> Unit = {}): RouteProjection? {
+    checkActive()
     if (!valid(position) || stops.size !in 2..500 || !uncertaintyMeters.isFinite() ||
         uncertaintyMeters !in 0.0..1000.0) return null
     // Snapshot once and validate without building a second, unused route geometry.
@@ -35,6 +36,7 @@ fun routeProjection(position: PlaceCoordinates, stops: List<RouteStop>, returnTo
     if (source.size !in 2..500) return null
     val ids = HashSet<String>(source.size)
     val vectors = source.map { stop ->
+        checkActive()
         if (stop.id.isBlank() || !ids.add(stop.id)) return null
         val point = stop.coordinates ?: return null
         if (!valid(point)) return null
@@ -45,6 +47,7 @@ fun routeProjection(position: PlaceCoordinates, stops: List<RouteStop>, returnTo
     val candidates = ArrayList<ProjectionCandidate>(segmentCount * 3)
     var offset = 0.0
     for (index in 0 until segmentCount) {
+        checkActive()
         val next = projectSegment(candidates, vectors, pos, index, offset) ?: return null
         offset = next
     }
@@ -55,6 +58,7 @@ fun routeProjection(position: PlaceCoordinates, stops: List<RouteStop>, returnTo
         abs(it.along - best.along) > maxOf(20.0, 2 * uncertaintyMeters) }
     val along = best.along.coerceIn(0.0, offset).takeUnless { ambiguous || offset < 0.01 }
     val deviation = RouteDeviation(best.meters, best.segmentIndex, best.closest.coords())
+    checkActive()
     return RouteProjection(deviation, offset, along, along?.let { (offset - it).coerceAtLeast(0.0) },
         source, returnToStart, uncertaintyMeters)
 }
@@ -71,7 +75,9 @@ fun localPolygonArea(input: List<PlaceCoordinates>): Double? =
 data class RoutePositionReference(val fraction: Double, val nextStop: RouteStop?, val nextStopMeters: Double?)
 
 fun routePositionReference(stops: List<RouteStop>, returnToStart: Boolean,
-    projection: RouteProjection, uncertaintyMeters: Double = 5.0): RoutePositionReference? {
+    projection: RouteProjection, uncertaintyMeters: Double = 5.0,
+    checkActive: () -> Unit = {}): RoutePositionReference? {
+    checkActive()
     // A matching length alone does not establish that the stops or loop are unchanged.
     val snapshot = stops.toList()
     if (projection.sourceStops != snapshot || projection.sourceReturnToStart != returnToStart ||
@@ -85,6 +91,7 @@ fun routePositionReference(stops: List<RouteStop>, returnToStart: Boolean,
         !projection.deviation.meters.isFinite() || projection.deviation.meters < 0.0 ||
         !valid(projection.deviation.closest)) return null
     val geometry = calculateRouteGeometry(snapshot, returnToStart)
+    checkActive()
     val total = geometry.completeMeters ?: return null
     if (abs(total - projection.totalMeters) > 0.1) return null
     val ordered = if (returnToStart) snapshot + snapshot.first() else snapshot
@@ -104,6 +111,7 @@ fun routePositionReference(stops: List<RouteStop>, returnToStart: Boolean,
     var distance: Double? = null
     // Only describe the next marker strictly beyond the projection uncertainty band.
     for ((i, leg) in geometry.segments.withIndex()) {
+        checkActive()
         offset += leg.geometry!!.meters
         if (offset > along + maxOf(0.1, uncertaintyMeters)) {
             next = ordered[i + 1]; distance = offset - along; break
