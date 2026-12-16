@@ -3,6 +3,7 @@
 import datetime as dt
 import hashlib
 import json
+import locale
 import re
 import subprocess
 import xml.etree.ElementTree as ET
@@ -32,6 +33,11 @@ def plan_detail(tree):
 
 def expected_date(today):
     return dt.date(today.year + (today.month == 12), today.month % 12 + 1, 15)
+
+def full_calendar_date(day):
+    # Match the en-US Material3 semantics verified in the first run's Android UI XML.
+    locale.setlocale(locale.LC_TIME, "C")
+    return f"{day:%A}, {day:%B} {day.day}, {day.year}"
 
 def future_plan_record(expected):
     sandbox=smoke.adb("shell","run-as",APP,"pwd").decode().strip()
@@ -65,6 +71,11 @@ def main():
     # This runner boots in UTC. Assert before interpreting app storage's epoch.
     if smoke.adb("shell","date","+%z").decode().strip()!="+0000":
         raise AssertionError("Expected UTC disposable emulator")
+    lang=smoke.adb("shell","getprop","persist.sys.locale").decode().strip()
+    if not lang:
+        lang=smoke.adb("shell","getprop","ro.product.locale").decode().strip()
+    if lang.replace("_","-").lower()!="en-us":
+        raise AssertionError(f"Expected en-US disposable emulator, observed {lang!r}")
     today=dt.date.fromisoformat(smoke.adb("shell","date","+%Y-%m-%d").decode().strip())
     tomorrow_month=expected_date(today)
     smoke.launch()
@@ -81,7 +92,7 @@ def main():
                          context="Material date picker with next-month button")
     smoke.capture("04-date-picker",picker)
     ui.tap_xy(label_button(picker,NEXT))
-    smoke.tap("15")
+    smoke.tap(full_calendar_date(tomorrow_month))
     smoke.tap("Готово")
     smoke.wait_for(lambda t:"Новый план" in smoke.labels(t) and "Готово" not in smoke.labels(t),
                    context="return from calendar to plan editor")
