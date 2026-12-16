@@ -104,3 +104,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## RESTORE-CANCEL-BATCH-001
 - [Report](reports/2026-12-16_RESTORE_CANCEL_BATCH_001.md). Cooperative cancellation at read/EOF, force and final evidence boundaries in four restore components. Two host regressions. Parent Detekt PASS. New checks pending.
+
+## JPEG-SOF-001
+- [Report](reports/2026-12-16_JPEG_SOF_001.md). JPEG probe now checks SOF geometry and requires one frame before the scan. One new JUnit method, NOT_RUN here. Local Detekt 13987/14037. main unchanged.

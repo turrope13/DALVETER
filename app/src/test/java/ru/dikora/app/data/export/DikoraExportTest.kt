@@ -173,6 +173,12 @@ class DikoraExportTest {
         assertProbeRejects(webpFile(animated + image))
     }
 
+    @Test fun jpegProbeRejectsOversizedFrame() {
+        assertEquals(ExportImageFormat.JPEG, ExportImageVerifier.probe(source(jpegFrame(2, 2))))
+        assertProbeRejects(jpegFrame(100_001, 2))
+        assertProbeRejects(jpegFrame(0, 2))
+    }
+
     @Test fun jpegProbeRequiresACompletedScan() {
         val image = jpegBytes()
         assertEquals(ExportImageFormat.JPEG, ExportImageVerifier.probe(source(image)))
@@ -501,6 +507,18 @@ class DikoraExportTest {
         out[7] = (size ushr 24).toByte()
         payload.copyInto(out, 8)
         return out
+    }
+
+
+    private fun jpegFrame(width: Int, height: Int): ByteArray {
+        val sof = byteArrayOf(
+            0xff.toByte(), 0xc0.toByte(), 0x00, 0x0b, 0x08,
+            (height ushr 8).toByte(), height.toByte(),
+            (width ushr 8).toByte(), width.toByte(),
+            0x01, 0x01, 0x11,
+        )
+        val sos = byteArrayOf(0xff.toByte(), 0xda.toByte(), 0x00, 0x08, 0x01, 0x01, 0x00, 0x00, 0x3f, 0x00)
+        return byteArrayOf(0xff.toByte(), 0xd8.toByte()) + sof + sos + byteArrayOf(0xff.toByte(), 0xd9.toByte())
     }
 
     private fun assertProbeRejects(bytes: ByteArray) = assertRejectedProbe(source(bytes))

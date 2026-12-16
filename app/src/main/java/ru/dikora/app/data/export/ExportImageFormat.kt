@@ -269,23 +269,41 @@ object ExportImageVerifier {
         reader.byte()
         var marker = reader.marker()
         var sawScan = false
+        var sawFrame = false
         var segments = 0
         while (marker != JPEG_EOI) {
             if (++segments > JPEG_MAX_SEGMENTS) unsupported("Слишком много сегментов JPEG.")
             if (marker == JPEG_SOI || marker == JPEG_STUFFED) unsupported("Вложенный или пустой маркер JPEG.")
-            if (marker !in JPEG_RST_FIRST..JPEG_RST_LAST && marker != JPEG_TEM) {
+            if (marker in JPEG_FRAMES) {
+                if (sawFrame) unsupported("JPEG содержит повторный кадр.")
+                verifyJpegFrame(reader)
+                sawFrame = true
+            } else if (marker !in JPEG_RST_FIRST..JPEG_RST_LAST && marker != JPEG_TEM) {
                 val length = (reader.byte() shl 8) or reader.byte()
                 reader.segment(length)
             }
             if (marker == JPEG_SOS) {
+                if (!sawFrame) unsupported("JPEG скан расположен до кадра.")
                 sawScan = true
                 marker = reader.scanEnd()
             } else {
                 marker = reader.marker()
             }
         }
-        if (!sawScan || reader.remaining != 0L || input.read() != -1) {
+        if (!sawScan || !sawFrame || reader.remaining != 0L || input.read() != -1) {
             unsupported("JPEG конец изображения расположен неверно.")
+        }
+    }
+
+
+    private fun verifyJpegFrame(reader: JpegReader) {
+        val length = (reader.byte() shl 8) or reader.byte()
+        if (length < JPEG_FRAME_MIN) unsupported("Заголовок кадра JPEG усечён.")
+        val frame = reader.read(length - 2)
+        val height = (frame[JPEG_FRAME_HEIGHT] shl 8) or frame[JPEG_FRAME_HEIGHT + 1]
+        val width = (frame[JPEG_FRAME_WIDTH] shl 8) or frame[JPEG_FRAME_WIDTH + 1]
+        if (width !in 1..MAX_SOURCE_EDGE || height !in 1..MAX_SOURCE_EDGE || width.toLong() * height > MAX_SOURCE_PIXELS) {
+            unsupported("Размер или геометрия JPEG превышают лимит проверки.")
         }
     }
 
@@ -314,6 +332,13 @@ object ExportImageVerifier {
             if (payload !in 0L..remaining) unsupported("Сегмент JPEG выходит за границы файла.")
             skipExactly(input, payload)
             remaining -= payload
+        }
+
+        fun read(size: Int): ByteArray {
+            if (size < 0 || size.toLong() > remaining) unsupported("Сегмент JPEG выходит за границы файла.")
+            val bytes = readExactly(input, size)
+            remaining -= size
+            return bytes
         }
 
         fun scanEnd(): Int {
@@ -555,6 +580,23 @@ object ExportImageVerifier {
     private const val JPEG_RST_LAST = 0xd7
     private const val JPEG_MAX_SEGMENTS = 1024
     private const val JPEG_MIN_BYTES = 4L
+    private const val JPEG_FRAME_MIN = 8
+    private const val JPEG_FRAME_HEIGHT = 1
+    private const val JPEG_FRAME_WIDTH = 3
+    private const val JPEG_SOF0 = 0xc0
+    private const val JPEG_SOF1 = 0xc1
+    private const val JPEG_SOF2 = 0xc2
+    private const val JPEG_SOF3 = 0xc3
+    private const val JPEG_SOF5 = 0xc5
+    private const val JPEG_SOF6 = 0xc6
+    private const val JPEG_SOF7 = 0xc7
+    private const val JPEG_SOF9 = 0xc9
+    private const val JPEG_SOF10 = 0xca
+    private const val JPEG_SOF11 = 0xcb
+    private const val JPEG_SOF13 = 0xcd
+    private const val JPEG_SOF14 = 0xce
+    private const val JPEG_SOF15 = 0xcf
+    private val JPEG_FRAMES = setOf(JPEG_SOF0, JPEG_SOF1, JPEG_SOF2, JPEG_SOF3, JPEG_SOF5, JPEG_SOF6, JPEG_SOF7, JPEG_SOF9, JPEG_SOF10, JPEG_SOF11, JPEG_SOF13, JPEG_SOF14, JPEG_SOF15)
     private val AVIF_BRANDS = setOf("avif", "avis")
     private val HEIC_BRANDS = setOf("heic", "heix", "hevc", "hevx", "heis", "hevm")
     private val GENERIC_HEIF_BRANDS = setOf("mif1", "msf1")
