@@ -83,6 +83,30 @@ def check_backup(legacy, modern):
     return errors
 
 
+def reviewed_debug_overlay(path):
+    """Only the exact debug-only export restrictions may bypass overlay review."""
+    tools = "{http://schemas.android.com/tools}"
+    expected = {"androidx.compose.ui.tooling.PreviewActivity", "androidx.activity.ComponentActivity"}
+    try:
+        root = ET.parse(path).getroot()
+    except (OSError, ET.ParseError):
+        return False
+    if root.tag != "manifest" or root.attrib or len(root) != 1:
+        return False
+    app = root[0]
+    if app.tag != "application" or app.attrib or len(app) != len(expected):
+        return False
+    seen = set()
+    for node in app:
+        name = node.get(A + "name")
+        if node.tag != "activity" or len(node) or name in seen or name not in expected:
+            return False
+        if node.attrib != {A + "name": name, A + "exported": "false", tools + "replace": "android:exported"}:
+            return False
+        seen.add(name)
+    return seen == expected
+
+
 def check_source_overlays(source_root):
     """Require manual review of any alternative manifest or backup policy resource."""
     main = source_root / "main"
@@ -91,6 +115,9 @@ def check_source_overlays(source_root):
         main / "res/xml/backup_rules.xml",
         main / "res/xml/data_extraction_rules.xml",
     }
+    debug = source_root / "debug/AndroidManifest.xml"
+    if debug.is_file() and reviewed_debug_overlay(debug):
+        expected.add(debug)
     candidates = set(source_root.rglob("AndroidManifest.xml"))
     for name in ("backup_rules.xml", "data_extraction_rules.xml"):
         candidates.update(path for path in source_root.rglob(name)

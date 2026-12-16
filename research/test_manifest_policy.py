@@ -119,6 +119,23 @@ class ManifestTests(unittest.TestCase):
                 path.touch()
             self.assertEqual(len(check_source_overlays(root)), 3)
 
+    def test_reviewed_debug_overlay_is_exact(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = root / "debug/AndroidManifest.xml"
+            path.parent.mkdir()
+            safe = "<manifest xmlns:android=\"http://schemas.android.com/apk/res/android\"\n    xmlns:tools=\"http://schemas.android.com/tools\">\n    <application>\n        <activity android:name=\"androidx.compose.ui.tooling.PreviewActivity\"\n            android:exported=\"false\" tools:replace=\"android:exported\" />\n        <activity android:name=\"androidx.activity.ComponentActivity\"\n            android:exported=\"false\" tools:replace=\"android:exported\" />\n    </application>\n</manifest>\n"
+            path.write_text(safe)
+            self.assertEqual(check_source_overlays(root), [])
+            for altered in (
+                safe.replace('android:exported="false"', 'android:exported="true"', 1),
+                safe.replace('tools:replace="android:exported"', 'tools:replace="android:exported,android:permission"', 1),
+                safe.replace("<application>", '<application android:allowBackup="true">'),
+                safe.replace("androidx.activity.ComponentActivity", "other.Activity"),
+            ):
+                path.write_text(altered)
+                self.assertEqual(len(check_source_overlays(root)), 1)
+
     def test_duplicate_domain(self):
         legacy, modern = backup_fixture(); legacy[0].set("domain", legacy[1].get("domain")); self.assertTrue(check_backup(legacy, modern))
 

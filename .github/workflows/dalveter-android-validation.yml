@@ -10,6 +10,8 @@ on:
       - 'gradle.properties'
       - 'research/packaged_manifest_policy.py'
       - 'research/test_packaged_manifest_policy.py'
+      - 'research/manifest_policy.py'
+      - 'research/test_manifest_policy.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -123,6 +125,18 @@ jobs:
           test -x "$analyzer"
           apk=android-evidence/DALVETER-no-native-debug.apk
           "$analyzer" manifest print "$apk" > android-evidence/packaged-manifest.xml
+          "$sdk/build-tools/35.0.0/aapt2" dump xmltree --file AndroidManifest.xml "$apk" > android-evidence/packaged-manifest-raw.txt
+          grep -E 'taskAffinity|E: application|E: activity' android-evidence/packaged-manifest-raw.txt
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          root = ET.parse("android-evidence/packaged-manifest.xml").getroot()
+          a = "{http://schemas.android.com/apk/res/android}"
+          app = root.find("application")
+          print("Decoded application affinity:", repr(app.get(a+"taskAffinity")))
+          for node in app.findall("activity"):
+              print("Decoded activity affinity:", repr(node.get(a+"name")), repr(node.get(a+"taskAffinity")))
+          PY
+
           "$sdk/build-tools/35.0.0/apksigner" verify --verbose --print-certs "$apk" > android-evidence/debug-signature.txt
           python3 research/packaged_manifest_policy.py android-evidence/packaged-manifest.xml android-evidence/manifest-policy.json
       - name: Upload diagnostic APK

@@ -15,8 +15,13 @@ def adb(*args, timeout=30):
     return subprocess.check_output(["adb", *args], timeout=timeout)
 
 def hierarchy():
-    adb("shell", "uiautomator", "dump", "/sdcard/dalveter-window.xml")
-    return ET.fromstring(adb("shell", "cat", "/sdcard/dalveter-window.xml"))
+    path = "/sdcard/dalveter-window.xml"
+    adb("shell", "rm", "-f", path)
+    adb("shell", "uiautomator", "dump", path)
+    root = ET.fromstring(adb("shell", "cat", path))
+    if root.tag != "hierarchy" or not list(root.iter("node")):
+        raise ET.ParseError("Empty UI hierarchy")
+    return root
 
 def labels(root):
     return {v for node in root.iter("node") if node.get("package") == PACKAGE
@@ -41,7 +46,8 @@ def point(root, label):
         raise AssertionError("Ambiguous clickable label: " + label)
     return next(iter(matches), None)
 
-def wait_for(predicate, seconds=60):
+def wait_for(predicate, seconds=60, context="UI state"):
+    last_labels = set()
     deadline = time.monotonic() + seconds
     while time.monotonic() < deadline:
         try:
@@ -49,10 +55,11 @@ def wait_for(predicate, seconds=60):
         except (subprocess.SubprocessError, ET.ParseError):
             time.sleep(2)
             continue
+        last_labels = labels(root)
         if predicate(root):
             return root
         time.sleep(2)
-    raise AssertionError("Expected UI state not reached")
+    raise AssertionError(f"{context} not reached; observed labels: {sorted(last_labels)[:40]!r}")
 
 def tap(label):
     root = wait_for(lambda tree: point(tree, label) is not None)
@@ -113,6 +120,7 @@ def main():
     results = {}
     def check(name, root):
         capture(name, root)
+        print("PASS", name, flush=True)
         results[name] = "PASS"
         (OUT / "smoke.json").write_text(json.dumps(results, indent=2))
     try:
@@ -142,9 +150,11 @@ def main():
             ("09-knowledge", "Знания", ("Поиск по энциклопедии", "Определитель")),
             ("10-planner", "План", ("Путешествия и подготовка к выездам", "Мои путешествия")),
         ):
+            print("BEGIN", name, flush=True)
             navigate_home()
             tap(tab)
-            check(name, wait_for(lambda tree: has_destination(tree, *markers)))
+            check(name, wait_for(lambda tree: has_destination(tree, *markers),
+                                 context=name))
         # Fresh disposable emulator only. Explicitly record disabled radio settings.
         configure_offline()
         check("11-offline-restart", navigate_home())

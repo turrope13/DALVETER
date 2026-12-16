@@ -44,3 +44,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## PACKAGED-MANIFEST-001
 - Added actual diagnostic APK manifest extraction, component policy tests and signature verification evidence. New Android CI pending. Legacy MobSF finding still open. [Report](reports/2026-12-16_PACKAGED_MANIFEST_001.md).
+
+## INTEGRATION-SECURITY-002
+- Storage Android 1246 PASS/1247, host PASS; map host 8/8 PASS. Integrated source changes in candidate, Detekt still FAIL. Restricted two debug activity exports; raw AAPT2 affinity evidence added, emulator diagnostics improved. Combined checks pending. [Report](reports/2026-12-16_INTEGRATION_SECURITY_002.md).
