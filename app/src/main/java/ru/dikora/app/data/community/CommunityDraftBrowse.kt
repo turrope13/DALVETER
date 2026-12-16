@@ -19,3 +19,15 @@ internal fun sortCommunityDrafts(rows: List<CommunityDraft>, sort: CommunityDraf
     }
     return rows.sortedWith(order.thenBy { it.id })
 }
+
+internal enum class CommunityDraftStatusFilter(val label: String) { ALL("Все локальные"), DRAFT("Черновики"), READY("Подготовлено") }
+
+internal fun matchesCommunityDraftStatus(
+    status: CommunityDraftStatus,
+    filter: CommunityDraftStatusFilter,
+    readyOnly: Boolean
+): Boolean = when (if (readyOnly) CommunityDraftStatusFilter.READY else filter) {
+    CommunityDraftStatusFilter.ALL -> status != CommunityDraftStatus.PUBLISHED
+    CommunityDraftStatusFilter.DRAFT -> status == CommunityDraftStatus.DRAFT
+    CommunityDraftStatusFilter.READY -> status == CommunityDraftStatus.READY_FOR_PUBLICATION
+}

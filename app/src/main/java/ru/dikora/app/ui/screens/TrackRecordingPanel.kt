@@ -34,6 +34,7 @@ import java.text.DateFormat
 import java.util.Date
 import java.util.UUID
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -62,7 +63,13 @@ private data class TrackDeletion(val id: String, val revision: String, val point
 private data class TrackRequest(val sourceId: String?, val revision: String?, val started: Long)
 
 @Composable
-internal fun TrackRecordingPanel(nextFix: (suspend () -> android.location.Location)? = null) {
+internal fun TrackRecordingPanel(
+    nextFix: (suspend () -> android.location.Location)? = null,
+    inventoryIo: CoroutineDispatcher = Dispatchers.IO,
+    loadStoredTrack: suspend (File, String) -> StoredPersonalTrack? = { dir, id ->
+        PersonalTrackStore(dir).load(id)
+    },
+) {
     val context = LocalContext.current
     val owner = remember(context) { context.connectLifecycleOwner() }
     val folder = remember(context) { File(context.noBackupFilesDir, "personal-tracks") }
@@ -111,7 +118,7 @@ internal fun TrackRecordingPanel(nextFix: (suspend () -> android.location.Locati
         listing = true
         inventoryFailed = false
         try {
-            val fresh = withContext(Dispatchers.IO) { PersonalTrackStore(folder).list() }
+            val fresh = withContext(inventoryIo) { PersonalTrackStore(folder).list() }
             files = fresh
             selectedId = selectPersonalTrackId(fresh, selectedId)
         } catch (e: CancellationException) { throw e }
@@ -121,18 +128,34 @@ internal fun TrackRecordingPanel(nextFix: (suspend () -> android.location.Locati
             message = "Не удалось прочитать список треков. Повторите обновление."
         } finally { listing = false }
     }
-    LaunchedEffect(selected, listing, reload) {
-        if (listing) return@LaunchedEffect
+    // Capture the selection and permission to read from the same composition as the effect keys.
+    // An inventory refresh can finish before an older sibling effect is launched.
+    val readInventoryRevision = reload
+    val canReadSelection = !listing && !inventoryFailed && !deleting
+    LaunchedEffect(selected, canReadSelection, readInventoryRevision) {
+        if (!canReadSelection) return@LaunchedEffect
+        fun stillCurrent(id: String?) =
+            reload == readInventoryRevision && selectedId == id && !listing && !inventoryFailed && !deleting
+        val entry = selected
+        if (!stillCurrent(entry?.id)) return@LaunchedEffect
         loaded = null
-        val entry = selected ?: run { reading = false; return@LaunchedEffect }
+        if (entry == null) {
+            reading = false
+            return@LaunchedEffect
+        }
         reading = true
         try {
-            val record = withContext(Dispatchers.IO) { PersonalTrackStore(folder).load(entry.id) }
-            if (record != null) loaded = entry.id to record
-            else message = "Файл трека не найден. Обновите список."
+            val record = withContext(inventoryIo) { loadStoredTrack(folder, entry.id) }
+            if (stillCurrent(entry.id)) {
+                if (record != null) loaded = entry.id to record
+                else message = "Файл трека не найден. Обновите список."
+            }
         } catch (e: CancellationException) { throw e }
-        catch (_: Exception) { message = "Не удалось проверить трек. Исходный файл сохранён." }
-        finally { reading = false }
+        catch (_: Exception) {
+            if (stillCurrent(entry.id)) message = "Не удалось проверить трек. Исходный файл сохранён."
+        } finally {
+            if (stillCurrent(entry.id)) reading = false
+        }
     }
 
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
