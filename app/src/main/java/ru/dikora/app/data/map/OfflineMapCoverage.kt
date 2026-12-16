@@ -202,3 +202,5 @@ private fun sampleProjectedLeg(
     }
     return LegEvaluation(gapMeters = gap)
 }
+
+internal fun OfflineMapCoverage.rendererCoordinates(point: PlaceCoordinates): PlaceCoordinates = point
