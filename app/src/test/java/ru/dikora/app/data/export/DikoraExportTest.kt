@@ -161,6 +161,42 @@ class DikoraExportTest {
         assertProbeRejects(invalidBox)
     }
 
+    @Test fun pngProbeVerifiesEveryChunkCrc() {
+        val original = pngBytes()
+        assertEquals(ExportImageFormat.PNG, ExportImageVerifier.probe(source(original)))
+        var offset = 8
+        var tested = 0
+        while (offset + 12 <= original.size) {
+            val length = java.nio.ByteBuffer.wrap(original, offset, 4).int
+            require(length >= 0 && length <= original.size - offset - 12)
+            val crcOffset = offset + 8 + length
+            val corrupt = original.copyOf()
+            corrupt[crcOffset] = (corrupt[crcOffset].toInt() xor 1).toByte()
+            assertProbeRejects(corrupt)
+            tested++
+            offset = crcOffset + 4
+        }
+        assertTrue(tested >= 3)
+        assertEquals(original.size, offset)
+    }
+
+    @Test fun pngProbeRejectsSeparatedImageDataAndAnimationChunks() {
+        fun chunk(type: String, data: ByteArray): ByteArray {
+            val name = type.toByteArray(Charsets.US_ASCII)
+            val crc = java.util.zip.CRC32().apply { update(name); update(data) }
+            return java.nio.ByteBuffer.allocate(data.size + 12).putInt(data.size)
+                .put(name).put(data).putInt(crc.value.toInt()).array()
+        }
+        val signature = pngBytes().copyOf(8)
+        val header = chunk("IHDR", ByteArray(13))
+        val data = chunk("IDAT", byteArrayOf(1))
+        val end = chunk("IEND", ByteArray(0))
+        assertProbeRejects(signature + header + data + chunk("tEXt", byteArrayOf(1)) + data + end)
+        for (type in listOf("acTL", "fcTL", "fdAT")) {
+            assertProbeRejects(signature + header + chunk(type, ByteArray(0)) + data + end)
+        }
+    }
+
     @Test fun isoBmffBrandSelectionDoesNotConfuseAvifMif1OrAllowAmbiguousBrands() {
         val avifWithGenericHeifCompatibleBrand = source(isoFtyp("avif", "avif", "mif1"))
         assertEquals(ExportImageFormat.AVIF, ExportImageVerifier.probe(avifWithGenericHeifCompatibleBrand))

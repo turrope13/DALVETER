@@ -9,6 +9,8 @@ import java.io.FilterInputStream
 import java.io.IOException
 import java.io.InputStream
 import java.security.MessageDigest
+import java.util.concurrent.CancellationException
+import java.util.zip.CRC32
 
 /** Formats admitted by DIKORA only after structural probing and a successful platform decode. */
 enum class ExportImageFormat(
@@ -50,7 +52,9 @@ object ExportImageVerifier {
     private const val MAX_SOURCE_PIXELS = 100_000_000L
 
     @Throws(IOException::class)
-    fun validate(source: DikoraExportSource, declaredMime: String, archivePath: String): ValidatedExportImage {
+    fun validate(source: DikoraExportSource, declaredMime: String, archivePath: String,
+        checkCancellation: () -> Unit = {}): ValidatedExportImage {
+        checkCancellation()
         if (!source.isAvailable()) throw MissingExportFileException("Фотография отсутствует или недоступна для чтения.")
         val extension = archivePath.substringAfterLast('.', "")
         val metadataFormat = ExportImageFormat.forMetadata(declaredMime, extension)
@@ -59,7 +63,7 @@ object ExportImageVerifier {
         val fileLength = source.lengthBytes()
         checkEncodedLength(fileLength)
         if (fileLength == 0L) throw EmptyExportPhotoException("Фотография пуста.")
-        val detected = probe(source)
+        val detected = probe(source, checkCancellation)
         if (detected != metadataFormat && !detected.isHeifFamilyWith(metadataFormat)) {
             throw UnsupportedExportImageException("Фактический формат фотографии не совпадает с MIME и расширением.")
         }
@@ -67,7 +71,7 @@ object ExportImageVerifier {
 
         val hash = MessageDigest.getInstance("SHA-256")
         val input = try {
-            BoundedExportImageInput(source.open(), MAX_ENCODED_IMAGE_BYTES).buffered(16 * 1024)
+            BoundedExportImageInput(source.open(), MAX_ENCODED_IMAGE_BYTES, checkCancellation).buffered(16 * 1024)
         } catch (error: IOException) {
             throw ExportSourceReadException("Не удалось открыть фотографию для декодирования.", error)
         }
@@ -75,7 +79,9 @@ object ExportImageVerifier {
             val digesting = DigestingInputStream(stream, hash)
             val bitmap = decodeWithAndroid(digesting)
             bitmap.recycle()
+            checkCancellation()
             drain(digesting)
+            checkCancellation()
             val count = digesting.byteCount
             if (fileLength != null && count != fileLength) {
                 throw UnsupportedExportImageException("Фотография усечена или изменилась во время проверки.")
@@ -86,13 +92,14 @@ object ExportImageVerifier {
 
     /** Signature/container probe exposed for focused format tests; it is not sufficient by itself to export. */
     @Throws(IOException::class)
-    fun probe(source: DikoraExportSource): ExportImageFormat {
+    fun probe(source: DikoraExportSource, checkCancellation: () -> Unit = {}): ExportImageFormat {
+        checkCancellation()
         if (!source.isAvailable()) throw MissingExportFileException("Фотография отсутствует или недоступна для чтения.")
         val length = source.lengthBytes()
         checkEncodedLength(length)
         if (length == 0L) throw EmptyExportPhotoException("Фотография пуста.")
         return try {
-            BoundedExportImageInput(source.open(), MAX_ENCODED_IMAGE_BYTES).buffered(MAX_FTYP_BOX_BYTES).use { detectFormat(it, length) }
+            BoundedExportImageInput(source.open(), MAX_ENCODED_IMAGE_BYTES, checkCancellation).buffered(MAX_FTYP_BOX_BYTES).use { detectFormat(it, length) }
         } catch (error: UnsupportedExportImageException) {
             throw error
         } catch (error: EmptyExportPhotoException) {
@@ -116,7 +123,7 @@ object ExportImageVerifier {
             throw ExportSourceReadException("Размер фотографии изменился после проверки.", IOException("Размер источника изменился."))
         val hash = MessageDigest.getInstance("SHA-256")
         val input = try {
-            BoundedExportImageInput(source.open(), validation.byteCount).buffered(16 * 1024)
+            BoundedExportImageInput(source.open(), validation.byteCount, checkCancellation).buffered(16 * 1024)
         } catch (error: IOException) {
             throw ExportSourceReadException("Не удалось открыть фотографию для записи.", error)
         }
@@ -128,6 +135,7 @@ object ExportImageVerifier {
                 val count = try { stream.read(buffer) } catch (error: IOException) {
                     throw ExportSourceReadException("Не удалось прочитать фотографию при записи.", error)
                 }
+                checkCancellation()
                 if (count < 0) break
                 if (count == 0) throw IOException("Чтение фотографии остановилось.")
                 if (count.toLong() > validation.byteCount - countTotal) throw IOException("Фотография увеличилась после проверки.")
@@ -135,6 +143,7 @@ object ExportImageVerifier {
                 hash.update(buffer, 0, count)
                 output.write(buffer, 0, count)
             }
+            checkCancellation()
             if (countTotal != validation.byteCount || !MessageDigest.isEqual(hash.digest(), validation.sha256)) {
                 throw ExportSourceReadException("Фотография изменилась после проверки; архив отклонён.", IOException("SHA-256 или размер источника изменился."))
             }
@@ -183,6 +192,8 @@ object ExportImageVerifier {
                         decoder.setAllocator(ImageDecoder.ALLOCATOR_SOFTWARE)
                         decoder.setOnPartialImageListener { false }
                     }
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
                 } catch (decoderError: Exception) {
                     if (decoderError is UnsupportedExportImageException) throw decoderError
                     decodeWithBitmapFactory(bytes, decoderError)
@@ -195,6 +206,8 @@ object ExportImageVerifier {
                 throw UnsupportedExportImageException("Системный декодер вернул некорректный результат.")
             }
             return bitmap
+        } catch (cancelled: CancellationException) {
+            throw cancelled
         } catch (error: UnsupportedExportImageException) {
             throw error
         } catch (error: Exception) {
@@ -255,7 +268,9 @@ object ExportImageVerifier {
         var offset = PNG_SIGNATURE.size.toLong()
         var firstChunk = true
         var sawIdat = false
+        var idatEnded = false
         var sawIend = false
+        val crcBuffer = ByteArray(8192)
         while (offset < fileLength) {
             if (fileLength - offset < 12L) throw UnsupportedExportImageException("PNG chunk заголовок или CRC усечён.")
             val chunkHeader = readExactly(input, 8)
@@ -263,23 +278,44 @@ object ExportImageVerifier {
             val type = ascii(chunkHeader, 4, 4)
             if (chunkLength > fileLength - offset - 12L) throw UnsupportedExportImageException("PNG chunk выходит за границы файла.")
             if (firstChunk && (type != "IHDR" || chunkLength != 13L)) throw UnsupportedExportImageException("PNG должен начинаться с полного IHDR chunk.")
-            if (type == "acTL") throw UnsupportedExportImageException("Анимированный PNG не поддерживается.")
+            if (type in setOf("acTL", "fcTL", "fdAT")) throw UnsupportedExportImageException("Анимированный PNG не поддерживается.")
             if (type == "IHDR" && !firstChunk) throw UnsupportedExportImageException("PNG содержит повторный IHDR chunk.")
-            if (type == "IDAT") sawIdat = true
+            if (type == "IDAT") {
+                if (idatEnded) throw UnsupportedExportImageException("PNG содержит несмежные IDAT блоки.")
+                sawIdat = true
+            } else if (sawIdat) {
+                idatEnded = true
+            }
             if (type == "IEND") {
                 if (chunkLength != 0L) throw UnsupportedExportImageException("PNG IEND chunk имеет неверную длину.")
                 if (!sawIdat) throw UnsupportedExportImageException("PNG IEND расположен до IDAT.")
-                readExactly(input, 4)
+                verifyPngChunkCrc(input, chunkHeader, chunkLength, crcBuffer)
                 offset += 12L
                 sawIend = true
                 if (offset != fileLength) throw UnsupportedExportImageException("PNG содержит данные за пределами IEND.")
                 break
             }
-            skipExactly(input, chunkLength + 4L)
+            verifyPngChunkCrc(input, chunkHeader, chunkLength, crcBuffer)
             offset += 12L + chunkLength
             firstChunk = false
         }
         if (!sawIdat || !sawIend) throw UnsupportedExportImageException("PNG не содержит полный IDAT/IEND блок.")
+    }
+
+    /** PNG CRC covers the four type bytes followed by the chunk data, not its length. */
+    private fun verifyPngChunkCrc(input: InputStream, header: ByteArray, length: Long, buffer: ByteArray) {
+        val crc = CRC32()
+        crc.update(header, 4, 4)
+        var remaining = length
+        while (remaining > 0) {
+            val requested = minOf(buffer.size.toLong(), remaining).toInt()
+            val count = input.read(buffer, 0, requested)
+            if (count !in 1..requested) throw UnsupportedExportImageException("PNG chunk усечён или не читается.")
+            crc.update(buffer, 0, count)
+            remaining -= count
+        }
+        val declared = u32be(readExactly(input, 4), 0)
+        if (crc.value != declared) throw UnsupportedExportImageException("Контрольная сумма PNG chunk не совпадает.")
     }
 
     private fun verifyWebpChunks(input: BufferedInputStream, header: ByteArray, fileLength: Long?) {
