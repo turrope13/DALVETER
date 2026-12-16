@@ -161,3 +161,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## RELEASE-LINT-001
 - [Отчёт](reports/2026-12-16_RELEASE_LINT_001.md): Android Lint без упаковки, XML и статистика по уровням; CI: PENDING.
+
+## ROUTE-NAVIGATION-WORKER-001
+- [Отчёт](reports/2026-12-16_ROUTE_NAVIGATION_WORKER_001.md): расчёт в фоне, отмена устаревшего результата, две регрессии. CI: PENDING.
