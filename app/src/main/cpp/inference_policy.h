@@ -8,6 +8,10 @@
 namespace dikora {
 inline constexpr int max_context_tokens = 4096;
 inline constexpr int max_threads = 8;
+// Validate JNI input before allocating or copying any part of the Java array.
+inline bool valid_eval_input(int count, int array_length) {
+    return count > 0 && count <= max_context_tokens && count <= array_length;
+}
 inline bool valid_batch(int count, int array_length, int consumed, int capacity) {
     return count > 0 && count <= array_length && consumed >= 0 && capacity > 0 &&
         consumed <= capacity && count <= capacity - consumed;

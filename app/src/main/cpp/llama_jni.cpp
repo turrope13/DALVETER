@@ -102,31 +102,6 @@ namespace {
         const char* m_chars;
     };
 
-    // RAII helper for JNI int arrays: guarantees ReleaseIntArrayElements on any exit or exception
-    class ScopedIntArrayElements {
-    public:
-        ScopedIntArrayElements(JNIEnv* env, jintArray jarr, jint mode = JNI_ABORT)
-            : m_env(env), m_jarr(jarr), m_elems(nullptr), m_mode(mode) {
-            if (m_env && m_jarr) {
-                m_elems = m_env->GetIntArrayElements(m_jarr, nullptr);
-            }
-        }
-        ~ScopedIntArrayElements() {
-            if (m_env && m_jarr && m_elems) {
-                m_env->ReleaseIntArrayElements(m_jarr, m_elems, m_mode);
-            }
-        }
-        ScopedIntArrayElements(const ScopedIntArrayElements&) = delete;
-        ScopedIntArrayElements& operator=(const ScopedIntArrayElements&) = delete;
-        jint* data() const { return m_elems; }
-        explicit operator bool() const { return m_elems != nullptr; }
-    private:
-        JNIEnv* m_env;
-        jintArray m_jarr;
-        jint* m_elems;
-        jint m_mode;
-    };
-
     std::shared_ptr<ModelEntry> get_model(int64_t handle) {
         if (handle <= 0) return nullptr;
         std::lock_guard<std::mutex> lock(g_registry_mutex);
@@ -182,7 +157,7 @@ Java_ru_dikora_app_data_ai_LlamaCppRuntime_nativeLoadModel(
             return 0;
         }
 
-        LOGI("Loading GGUF model from path: %s", path.c_str());
+        LOGI("Loading local GGUF model.");
 
         std::call_once(g_init_flag, []() {
             LOGI("Ensuring llama.cpp backend runtime is initialized...");
@@ -219,8 +194,9 @@ Java_ru_dikora_app_data_ai_LlamaCppRuntime_nativeLoadModel(
 
         LOGI("GGUF model loaded successfully. Assigned safe handle: %lld", (long long)handle);
         return handle;
-    } catch (const std::exception& e) {
-        LOGE("Exception in nativeLoadModel: %s", e.what());
+    } catch (const std::exception&) {
+        // Upstream exception text may contain a local model path.
+        LOGE("Exception in nativeLoadModel");
         return 0;
     } catch (...) {
         LOGE("Unknown exception in nativeLoadModel");
@@ -359,17 +335,19 @@ Java_ru_dikora_app_data_ai_LlamaCppRuntime_nativeEval(
 ) {
     try {
         auto ctxEntry = get_context(ctxHandle);
-        if (!ctxEntry || !tokens || nTokens <= 0 || nTokens > env->GetArrayLength(tokens)) return JNI_FALSE;
+        if (!ctxEntry || !tokens) return JNI_FALSE;
+        const jsize array_length = env->GetArrayLength(tokens);
+        if (!dikora::valid_eval_input(nTokens, array_length)) return JNI_FALSE;
         if (ctxEntry->model_entry && ctxEntry->model_entry->is_closing.load()) {
             LOGW("nativeEval rejected: parent model is closing");
             return JNI_FALSE;
         }
 
-        ScopedIntArrayElements tokenArr(env, tokens, JNI_ABORT);
-        if (!tokenArr) {
-            LOGE("Failed to get IntArrayElements for eval");
-            return JNI_FALSE;
-        }
+        // Copy only the requested bounded prefix; GetIntArrayElements can copy or
+        // pin the entire caller array for the duration of a potentially long decode.
+        std::vector<jint> tokenArr(static_cast<size_t>(nTokens));
+        env->GetIntArrayRegion(tokens, 0, nTokens, tokenArr.data());
+        if (env->ExceptionCheck()) return JNI_FALSE;
 
         int32_t ret = -1;
         {
@@ -380,7 +358,7 @@ Java_ru_dikora_app_data_ai_LlamaCppRuntime_nativeEval(
                 return JNI_FALSE;
             }
             if (ctxEntry->decode_failed || !ctxEntry->model_entry || !ctxEntry->model_entry->model ||
-                !dikora::valid_batch(nTokens, env->GetArrayLength(tokens), ctxEntry->consumed_tokens, ctxEntry->context_capacity)) return JNI_FALSE;
+                !dikora::valid_batch(nTokens, array_length, ctxEntry->consumed_tokens, ctxEntry->context_capacity)) return JNI_FALSE;
             const int vocab = llama_n_vocab(ctxEntry->model_entry->model);
             for (jint i = 0; i < nTokens; ++i) {
                 if (!dikora::valid_token(tokenArr.data()[i], vocab)) return JNI_FALSE;

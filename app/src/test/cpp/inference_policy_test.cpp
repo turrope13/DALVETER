@@ -16,5 +16,11 @@ int main() {
     const float invalid[] = {NAN, INFINITY, -INFINITY};
     assert(best_token(invalid,3,{},1.15f)==-1);
     assert(best_token(nullptr,3,{},1.15f)==-1);
-    std::cout << "11 native policy assertions passed\n";
+    assert(valid_eval_input(1, 1));
+    assert(valid_eval_input(max_context_tokens, std::numeric_limits<int>::max()));
+    assert(!valid_eval_input(max_context_tokens + 1, std::numeric_limits<int>::max()));
+    assert(!valid_eval_input(1, 0));
+    assert(!valid_eval_input(0, 1));
+    assert(!valid_eval_input(-1, 1));
+    std::cout << "17 native policy assertions passed\n";
 }

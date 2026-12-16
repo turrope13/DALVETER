@@ -146,3 +146,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## PLANNER-INPUT-SECURITY-001 (isolated candidate)
 - [Report](reports/2026-12-16_PLANNER_INPUT_SECURITY_001.md). Prevent silent truncation in planner resource editor; four host scenarios and one JUnit regression. Gitleaks narrowly reviewed preference identifiers with exact-path fixture controls; full source scan and failure gate retained. CI on `a90ac746650f`: host 9/9 jobs, 48/48 scripts PASS; Detekt budget PASS 13992/14037 without rule increases; provenance/Gitleaks (positive and negative controls) PASS; Actionlint PASS. Android JUnit/device NOT_RUN. Arena PR #37 independent, main unchanged.
+
+## NATIVE-INPUT-SAFETY-001 (isolated candidate)
+- [Report](reports/2026-12-16_NATIVE_INPUT_SAFETY_001.md). Validate bounded nativeEval input before JNI prefix copy; no full-array pin; remove local path from own model-loading logs. Ten added direct/boundary assertions; exact llama/NDK headers for source compiler and Cppcheck, activate agent-kit integrity. CI pending, no APK/AAB or main merge.
