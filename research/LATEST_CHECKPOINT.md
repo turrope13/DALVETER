@@ -1,3 +1,8 @@
+## OVERNIGHT-TRACK-COMMUNITY-ACCESSIBILITY-CANDIDATE-008 — 17 декабря 2026
+
+- [Черновик #119](https://github.com/turrope13/DALVETER/pull/119) над #108 `d56277782d52ac290636489f58e6612d6b3511ef`, проверено `8b801bffed0a18d5ecc248ec6400ed2c2e2aa731`: треки #118, Android-доступность темы #112, Community #111/#116 и аудит ресурсов #109. [Отчёт и blob SHA](reports/2026-12-17_OVERNIGHT_TRACK_COMMUNITY_ACCESSIBILITY_CANDIDATE_008.md).
+- [Полный Android JVM/Lint](https://github.com/turrope13/DALVETER/actions/runs/49934255854/job/153905513403) **PASS**, 1 343 PASS / 1 SKIP (реальная Qwen) / 0 FAIL, Lint 0 ошибок/fatal (134 warnings + 32 info). [Host](https://github.com/turrope13/DALVETER/actions/runs/49934255854/job/153905512823) и [detached Lab/security policy](https://github.com/turrope13/DALVETER/actions/runs/49934290653) **PASS**. Новая чистая точка исходников; не релиз, не устройство и не exact ARM64 APK. Предыдущий сбой #108 оставлен в истории.
+
 ## OVERNIGHT-READBACK-KNOWLEDGE-CONSENT-CANDIDATE-007 — 17 декабря 2026
 
 - [Черновик #108](https://github.com/turrope13/DALVETER/pull/108) над #102 `f917d9bc578dab635221e59752995c874f556809`: 17 проверенных файлов #98/#101/#100/#104/#106, [отчёт и проверенные Git blobs](reports/2026-12-17_OVERNIGHT_READBACK_KNOWLEDGE_CONSENT_CANDIDATE_007.md). Публичное восстановление не открыто.
