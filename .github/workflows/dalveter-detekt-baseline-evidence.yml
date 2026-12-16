@@ -1,0 +1,66 @@
+name: DALVETER Detekt historical evidence
+on:
+  push:
+    branches: [development/detekt-baseline-evidence-20261216]
+    paths: ['.github/workflows/dalveter-detekt-baseline-evidence.yml']
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Check out current verification tools
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check out the revision cited by the Detekt budget
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 6dd382cfaa70211e5f2395a9b49679932015a571
+          path: baseline
+          persist-credentials: false
+      - name: Analyze with the original pinned Detekt CLI
+        run: |
+          set -euo pipefail
+          test "$(git -C baseline rev-parse HEAD)" = "6dd382cfaa70211e5f2395a9b49679932015a571"
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 120 \
+            --output "$RUNNER_TEMP/detekt.jar" \
+            https://github.com/detekt/detekt/releases/download/v1.23.8/detekt-cli-1.23.8-all.jar
+          printf '%s  %s\n' 2ce2ff952e150baf28a29cda70a363b0340b3e81a55f43e51ec5edffc3d066c1 "$RUNNER_TEMP/detekt.jar" | sha256sum -c -
+          mkdir -p baseline-evidence
+          evidence="$PWD/baseline-evidence"
+          result=0
+          (cd baseline; java -jar "$RUNNER_TEMP/detekt.jar" --input app/src/main/java,app/src/test/java \
+            --base-path "$PWD" --report "xml:$evidence/checkstyle.xml" > "$RUNNER_TEMP/detekt-baseline.log" 2>&1) || result=$?
+          if [[ "$result" != 0 && "$result" != 2 ]]; then
+            tail -n 30 "$RUNNER_TEMP/detekt-baseline.log"
+            exit "$result"
+          fi
+          test -s "$evidence/checkstyle.xml"
+          git -C baseline rev-parse HEAD > "$evidence/commit.txt"
+          (cd "$evidence"; sha256sum checkstyle.xml > SHA256SUMS.txt)
+      - name: Require identical historical rule counts
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from collections import Counter
+          from pathlib import Path
+          import json
+          import xml.etree.ElementTree as ET
+
+          expected = Counter(json.loads(Path("research/detekt-budget.json").read_text())["by_rule"])
+          root = ET.parse("baseline-evidence/checkstyle.xml").getroot()
+          assert root.tag == "checkstyle"
+          actual = Counter(item.attrib["source"].rsplit(".", 1)[-1] for item in root.iter("error"))
+          if actual != expected:
+              raise SystemExit(f"Historical counts do not match: added={actual - expected}, missing={expected - actual}")
+          print(f"Verified exact historical rule counts: {actual.total()} findings across {len(actual)} rules")
+          PY
+      - name: Upload verified baseline evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: DALVETER-detekt-historical-baseline
+          path: baseline-evidence/
+          retention-days: 3
+          if-no-files-found: error
