@@ -14,3 +14,14 @@ Reused pinned project engineering-verification skill, source catalogue and MIT S
 Three new host scenarios cover stale/early/ambiguous/failing snapshots, delivery during exclusive restore admission, and serialized delivery/reconciliation ordering. Existing seven cases retained. Host script, broader regression, Detekt and workflow lint PENDING at commit, record exact workflow evidence in follow-up. Android compiler/runtime, device notification and APK/AAB NOT_RUN. Revert this isolated commit to roll back.
 
 Next: collect host and static evidence on source SHA; investigate failures without changing baseline. Independently review #37 and #40 before any integrated candidate; do not auto-merge.
+
+## Verified final source evidence
+Source SHA `7ead0cbc2c44a4388a5feebeeb891205e53d5ec2`.
+- [Expanded host regression 49800647878](https://github.com/turrope13/DALVETER/actions/runs/49800647878): PASS 9/9 jobs; 48/48 named scripts counted from raw job logs. Data group 11/11 including safety-reminder-reconciler and safety-backup-checklist. Reconciler script includes seven retained plus three new host scenarios; all passed (script exits on assertion failure).
+- [Detekt 49800647983](https://github.com/turrope13/DALVETER/actions/runs/49800647983): budget PASS 13992/14037, no rule-count increases, 18 Python tool tests PASS; analyzer raw exit 2, existing findings remain. No suppression or baseline increase.
+- [Actionlint 49800647809](https://github.com/turrope13/DALVETER/actions/runs/49800647809): PASS.
+- No Android package-building workflow launched on this source SHA. Actual Android compile, notification/device and emulator work NOT_RUN. Gitleaks and other unrelated checks NOT_RUN on this SHA.
+
+## Cross-track review update
+Arena [#37 host 49798350453](https://github.com/turrope13/DALVETER/actions/runs/49798350453): actual Gradle test command BUILD SUCCESSFUL and host regression (including build cancellation and eight deterministic differential seeds) PASS. Do not wholesale replace Arena files: OfflineSearch.kt, OfflineCenterScreen.kt and Cycle093Checks.kt differ between Arena main baseline and PR #39; candidate already contains result ranking, bounded matching and four ranking-related host tests. Adapt only construction-cancellation hunks and preserve latter behavior during future integration. Arena constructor retains the callback as a private property; can be a non-property parameter to avoid retaining a completed coroutine context; review final checkpoint for cancellation after the last short batch. Neither recommendation is implemented here.
+WebP PR #41 is newer, based on #40; canvas/frame consistency, Detekt successful on both. Android CI was still in progress when checked; not imported. Main unchanged, [PR #42](https://github.com/turrope13/DALVETER/pull/42) is draft and mergeable into its isolated parent.
