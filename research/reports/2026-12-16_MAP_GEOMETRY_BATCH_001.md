@@ -1,0 +1,3 @@
+# MAP-GEOMETRY-BATCH-001
+
+Base df3e0b524ad11dfd5c91847ac6f257a07f80a1b6 (PR #24), independent of Grok PR #25. Issue #26 coordinates ownership. Snapshot route lists for area, tile and position reference calculations; validate projection snapshot count; poll cancellation inside quadratic intersection scan. Three host scenarios (intersection cancellation, reversal invariance, date-line tile bounds). No change to spherical formulas or tile-provider permissions. Snapshot is not a concurrent-writer lock. Existing Kotlin/JVM host and Detekt reused; no dependencies. Context Mode unavailable. CI pending; no main merge.

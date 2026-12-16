@@ -35,5 +35,14 @@ fun main() {
     test("near closing vertex recognized") { hasExplicitRouteClosure(square + square.first().copy(id="end",coordinates=PlaceCoordinates(0.0,0.00000001))) }
     test("unclosed and invalid vertices not recognized") { !hasExplicitRouteClosure(square) && !hasExplicitRouteClosure(square + square.first().copy(id="end",coordinates=PlaceCoordinates(Double.NaN,0.0))) }
     test("area cancels during pairwise validation") { var calls=0; runCatching { measureRouteArea(square,true) { if(++calls==4) throw java.util.concurrent.CancellationException() } }.exceptionOrNull() is java.util.concurrent.CancellationException }
+    test("area cancellation during intersection validation") {
+        val ring = List(20) { i ->
+            val a = 2 * kotlin.math.PI * i / 20
+            RouteStop("$i", "P$i", PlaceCoordinates(55.0 + 0.01 * kotlin.math.sin(a), 37.0 + 0.01 * kotlin.math.cos(a)))
+        }
+        var polls = 0
+        val cancelled = java.util.concurrent.CancellationException("intersection")
+        runCatching { measureRouteArea(ring, true) { if (++polls == 195) throw cancelled } }.exceptionOrNull() === cancelled
+    }
     println("Route area: $passed scenarios passed")
 }

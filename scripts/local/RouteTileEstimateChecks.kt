@@ -22,5 +22,14 @@ fun main() {
     test("invalid margin") { estimateRouteTiles(single,8,8,Double.NaN)==null && estimateRouteTiles(single,8,8,0.0)==null }
     test("exact world seam same point") { val r=estimateRouteTiles(stops(0.0 to 180.0,0.0 to -180.0),0,1)!!; r.crossesAntimeridian && r.tilesByZoom[0]==1L && r.tilesByZoom[1]==4L }
     test("wide arc count bounded") { val r=estimateRouteTiles(stops(0.0 to 0.0,0.0 to 120.0,0.0 to -120.0),0,16)!!; r.tilesByZoom.all { (z,n)-> n in 1..(1L shl (z*2)) } }
+    test("tile estimate invariant under reversed stop order") {
+        val route = stops(55.0 to 37.0, 56.0 to 38.0, 54.0 to 36.0)
+        estimateRouteTiles(route, 0, 16) == estimateRouteTiles(route.reversed(), 0, 16)
+    }
+    test("tile estimate covers both Russian date-line sides") {
+        val r = estimateRouteTiles(stops(66.0 to 179.8, 66.0 to -179.8), 0, 16)!!
+        r.crossesAntimeridian && r.west < 179.8 && r.east > -179.8 &&
+            r.tilesByZoom.all { (z, count) -> count in 1..(1L shl (z * 2)) }
+    }
     println("Route tile estimate: $passed scenarios passed")
 }
