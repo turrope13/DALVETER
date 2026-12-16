@@ -49,12 +49,12 @@ fun DikoraStatusPanel(title: String, subtitle: String, tone: DikoraStatusTone, m
             if (preferStackedStatusPanel(maxWidth.value, fontScale)) {
                 Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Icon(icon, contentDescription = null, modifier = Modifier.size(24.dp))
-                    StatusPanelText(title, statusLabel, subtitle, Modifier.fillMaxWidth())
+                    statusPanelText(title, statusLabel, subtitle, Modifier.fillMaxWidth())
                 }
             } else {
                 Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Icon(icon, contentDescription = null, modifier = Modifier.size(24.dp))
-                    StatusPanelText(title, statusLabel, subtitle, Modifier.weight(1f))
+                    statusPanelText(title, statusLabel, subtitle, Modifier.weight(1f))
                 }
             }
         }
@@ -62,7 +62,7 @@ fun DikoraStatusPanel(title: String, subtitle: String, tone: DikoraStatusTone, m
 }
 
 @Composable
-private fun StatusPanelText(title: String, statusLabel: String, subtitle: String, modifier: Modifier) {
+private fun statusPanelText(title: String, statusLabel: String, subtitle: String, modifier: Modifier) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(title, modifier = Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
         Text(statusLabel, style = MaterialTheme.typography.labelMedium)

@@ -37,8 +37,7 @@ class SessionBackend(private val provider: RuntimeProvider, private val files: M
     override fun generate(artifact: Artifact, request: GenerationRequest, cancellation: Cancellation, emit: (String) -> Unit) {
         val budget = RunBudget(cancellation, limits.timeoutMs, nanoTime)
         budget.check()
-        if (artifact.backend != kind || request.capability !in artifact.capabilities || !provider.supports(artifact))
-            throw BackendFailure(ErrorCode.BACKEND_UNAVAILABLE)
+        if (!canRun(artifact, request)) throw BackendFailure(ErrorCode.BACKEND_UNAVAILABLE)
         files.acquire(artifact,budget).use { lease ->
             budget.check()
             provider.open(lease,artifact,limits,budget).use { session ->
@@ -64,4 +63,7 @@ class SessionBackend(private val provider: RuntimeProvider, private val files: M
         }
         budget.check()
     }
+
+    private fun canRun(artifact: Artifact, request: GenerationRequest): Boolean =
+        artifact.backend == kind && request.capability in artifact.capabilities && provider.supports(artifact)
 }

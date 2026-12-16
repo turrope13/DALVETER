@@ -129,7 +129,7 @@ internal fun TrackRecordingPanel(nextFix: (suspend () -> android.location.Locati
         try {
             val record = withContext(Dispatchers.IO) { PersonalTrackStore(folder).load(entry.id) }
             if (record != null) loaded = entry.id to record
-            else message = "Файл трека не найден. Обновите список."
+            else if (message != "Локальный трек удалён.") message = "Файл трека не найден. Обновите список."
         } catch (e: CancellationException) { throw e }
         catch (_: Exception) { message = "Не удалось проверить трек. Исходный файл сохранён." }
         finally { reading = false }

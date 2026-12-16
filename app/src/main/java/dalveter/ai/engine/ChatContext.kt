@@ -2,11 +2,14 @@ package dalveter.ai.engine
 
 import java.util.UUID
 
+private const val MAX_ANSWER_CHARS = 65536
+private const val MAX_SOURCE_COUNT = 16
+
 enum class AnswerOrigin { MODEL, KNOWLEDGE }
 data class ChatAnswer(val text: String, val origin: AnswerOrigin, val modelId: String? = null, val sources: List<String> = emptyList()) {
     init {
-        require(text.isNotBlank() && text.length <= 65536)
-        require(sources.size <= 16 && sources.all { it.isNotBlank() && it.length <= 256 })
+        require(text.isNotBlank() && text.length <= MAX_ANSWER_CHARS)
+        require(sources.size <= MAX_SOURCE_COUNT && sources.all { it.isNotBlank() && it.length <= 256 })
         require(if (origin == AnswerOrigin.MODEL) !modelId.isNullOrBlank() && modelId.length <= 100 && sources.isEmpty() else modelId == null && sources.isNotEmpty())
     }
 }
@@ -27,9 +30,12 @@ class ChatPrompt(private val charLimit: Int = 6000) {
     private fun quote(value: String): String = buildString {
         append('"'); value.forEach { c -> when(c) {
             '"' -> append("\\\""); '\\' -> append("\\\\"); '\n' -> append("\\n"); '\r' -> append("\\r"); '\t' -> append("\\t")
-            else -> if (c.code < 32 || c == '<' || c == '>' || c == '[' || c == ']' || Character.getType(c) == Character.FORMAT.toInt() || Character.isSurrogate(c)) append("\\u%04x".format(c.code)) else append(c)
+            else -> if (needsHexEscape(c)) append("\\u%04x".format(c.code)) else append(c)
         } }; append('"')
     }
+    private fun needsHexEscape(c: Char): Boolean =
+        c.code < 32 || c == '<' || c == '>' || c == '[' || c == ']' ||
+            Character.getType(c) == Character.FORMAT.toInt() || Character.isSurrogate(c)
     fun build(history: List<ChatTurn>, question: String): String? {
         ChatTurn(question)
         val suffix = "\nВОПРОС: " + quote(question) + "\nОТВЕТ:"

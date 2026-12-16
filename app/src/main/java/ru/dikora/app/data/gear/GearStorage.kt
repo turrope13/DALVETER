@@ -41,16 +41,7 @@ class SharedPreferencesGearStorage(context: Context) : GearStorage {
                 try {
                     val committed = persistUnsafe(updated)
                     val observed = loadUnsafe(forMutation = true)
-                    when {
-                        !committed -> GearUpdateResult.WriteFailed(
-                            "Запись на диск не подтверждена. Проверь данные перед повтором.",
-                        )
-                        observed is GearLoadResult.Success && observed.snapshot == updated ->
-                            GearUpdateResult.Updated(updated)
-                        else -> GearUpdateResult.WriteFailed(
-                            "Сохранение GEAR не подтверждено повторным чтением. Проверь данные перед повтором.",
-                        )
-                    }
+                    confirmedWrite(committed, observed, updated)
                 } catch (cancelled: CancellationException) {
                     throw cancelled
                 } catch (error: Exception) {
@@ -59,6 +50,18 @@ class SharedPreferencesGearStorage(context: Context) : GearStorage {
             }
         }
     }
+
+    private fun confirmedWrite(committed: Boolean, observed: GearLoadResult, updated: GearSnapshot): GearUpdateResult =
+        when {
+            !committed -> GearUpdateResult.WriteFailed(
+                "Запись на диск не подтверждена. Проверь данные перед повтором.",
+            )
+            observed is GearLoadResult.Success && observed.snapshot == updated ->
+                GearUpdateResult.Updated(updated)
+            else -> GearUpdateResult.WriteFailed(
+                "Сохранение GEAR не подтверждено повторным чтением. Проверь данные перед повтором.",
+            )
+        }
 
     private fun decode(raw: String, forMutation: Boolean): GearSnapshot {
         guardBackupJson(raw, '{')

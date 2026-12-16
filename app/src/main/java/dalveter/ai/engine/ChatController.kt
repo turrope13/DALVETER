@@ -14,9 +14,9 @@ class ChatController(private val engine: ChatEngine, private val knowledge: Know
     @Synchronized fun snapshot(): ChatState = state.copy(history=state.history.detached(), retrievedSources=state.retrievedSources.toList())
     @Synchronized fun begin(question: String, mode: Mode = Mode.AUTO, customId: String? = null): ChatJob? = enqueue(question, mode, customId, false)
     @Synchronized fun retry(mode: Mode = Mode.AUTO, customId: String? = null): ChatJob? {
-        if (state.phase !in setOf(ChatPhase.COMPLETE,ChatPhase.FAILED,ChatPhase.NO_DATA,ChatPhase.CANCELLED,ChatPhase.IDLE)) return null
-        val last = state.history.turns.lastOrNull() ?: return null
-        return enqueue(last.question,mode,customId,true)
+        val last = state.history.turns.lastOrNull()
+        val retryable = state.phase in setOf(ChatPhase.COMPLETE,ChatPhase.FAILED,ChatPhase.NO_DATA,ChatPhase.CANCELLED,ChatPhase.IDLE)
+        return if (retryable && last != null) enqueue(last.question, mode, customId, true) else null
     }
     private fun enqueue(question: String, mode: Mode, customId: String?, replace: Boolean): ChatJob? {
         if (active != null || worker != null || question.isBlank() || question.length > 4096) return null

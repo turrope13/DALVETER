@@ -1913,7 +1913,13 @@ class BackupArchiveManager(private val context: Context) {
                 else if (schemaVersion != 1) throw JSONException("Invalid module payload schema in $path")
                 parsedData[path] = payload
             }
-        } catch (error: Exception) { return invalid("JSON данных повреждён: ${error.message}", dataContract = BackupVerificationStatus.INVALID) }
+        } catch (error: JSONException) {
+            return invalid("JSON данных повреждён: ${error.message}", dataContract = BackupVerificationStatus.INVALID)
+        } catch (error: IllegalArgumentException) {
+            return invalid("JSON данных повреждён: ${error.message}", dataContract = BackupVerificationStatus.INVALID)
+        } catch (error: java.nio.charset.CharacterCodingException) {
+            return invalid("JSON данных повреждён: ${error.message}", dataContract = BackupVerificationStatus.INVALID)
+        }
         unsupportedPayloadSchema?.let { return BackupValidationReport(BackupValidationStatus.UNSUPPORTED_VERSION,
             backupId = root.optString("backupId"), createdAt = root.optString("createdAt"), errors = listOf("Unsupported module schema: $it"),
             archiveCompleteness = PortableDataStatus.UNSUPPORTED, dataContract = BackupVerificationStatus.INVALID,
@@ -1972,7 +1978,13 @@ class BackupArchiveManager(private val context: Context) {
                 val rootObj = parseBackupObject(decodeBackupUtf8(requireNotNull(actual[PORTABLE_CONTRACT_PATH]?.jsonBytes)))
                 validateJsonNesting(rootObj)
                 rootObj
-            } catch (error: Exception) { return invalid("Portable contract JSON is invalid: ${error.message}", dataContract = BackupVerificationStatus.INVALID) }
+            } catch (error: JSONException) {
+                return invalid("Portable contract JSON is invalid: ${error.message}", dataContract = BackupVerificationStatus.INVALID)
+            } catch (error: IllegalArgumentException) {
+                return invalid("Portable contract JSON is invalid: ${error.message}", dataContract = BackupVerificationStatus.INVALID)
+            } catch (error: java.nio.charset.CharacterCodingException) {
+                return invalid("Portable contract JSON is invalid: ${error.message}", dataContract = BackupVerificationStatus.INVALID)
+            }
             val contractSchema = ru.dikora.app.data.core.StoredNumbers.exactInt(contractRoot.opt("schemaVersion"))
                 ?: return invalid("Portable contract schema is invalid.", dataContract = BackupVerificationStatus.INVALID)
             if (contractSchema > PortableDataContractBuilder.PORTABLE_CONTRACT_SCHEMA) return BackupValidationReport(

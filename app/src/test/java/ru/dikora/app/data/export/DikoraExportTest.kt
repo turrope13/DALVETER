@@ -161,6 +161,26 @@ class DikoraExportTest {
         assertProbeRejects(invalidBox)
     }
 
+
+    @Test fun webpProbeRequiresSingleLeadingExtendedHeader() {
+        val image = webpChunk("VP8 ", byteArrayOf(1, 2, 3, 4))
+        val extended = webpChunk("VP8X", ByteArray(10))
+        val animated = webpChunk("VP8X", byteArrayOf(0x02) + ByteArray(9))
+        assertEquals(ExportImageFormat.WEBP, ExportImageVerifier.probe(source(webpFile(image))))
+        assertEquals(ExportImageFormat.WEBP, ExportImageVerifier.probe(source(webpFile(extended + image))))
+        assertProbeRejects(webpFile(image + extended))
+        assertProbeRejects(webpFile(extended + extended + image))
+        assertProbeRejects(webpFile(animated + image))
+    }
+
+    @Test fun jpegProbeRequiresACompletedScan() {
+        val image = jpegBytes()
+        assertEquals(ExportImageFormat.JPEG, ExportImageVerifier.probe(source(image)))
+        assertProbeRejects(image.copyOf(image.size - 1))
+        assertProbeRejects(image + byteArrayOf(0))
+        assertProbeRejects(byteArrayOf(0xff.toByte(), 0xd8.toByte(), 0xff.toByte(), 0xd9.toByte()))
+    }
+
     @Test fun pngProbeVerifiesEveryChunkCrc() {
         val original = pngBytes()
         assertEquals(ExportImageFormat.PNG, ExportImageVerifier.probe(source(original)))
@@ -425,6 +445,33 @@ class DikoraExportTest {
         override fun isAvailable() = true
         override fun lengthBytes() = bytes.size.toLong()
         override fun open(): InputStream = ByteArrayInputStream(bytes)
+    }
+
+
+    private fun webpChunk(type: String, data: ByteArray): ByteArray {
+        val padded = data.size + (data.size and 1)
+        val out = ByteArray(8 + padded)
+        type.toByteArray(Charsets.US_ASCII).copyInto(out, 0)
+        val size = data.size
+        out[4] = size.toByte()
+        out[5] = (size ushr 8).toByte()
+        out[6] = (size ushr 16).toByte()
+        out[7] = (size ushr 24).toByte()
+        data.copyInto(out, 8)
+        return out
+    }
+
+    private fun webpFile(chunks: ByteArray): ByteArray {
+        val payload = "WEBP".toByteArray(Charsets.US_ASCII) + chunks
+        val out = ByteArray(8 + payload.size)
+        "RIFF".toByteArray(Charsets.US_ASCII).copyInto(out, 0)
+        val size = payload.size
+        out[4] = size.toByte()
+        out[5] = (size ushr 8).toByte()
+        out[6] = (size ushr 16).toByte()
+        out[7] = (size ushr 24).toByte()
+        payload.copyInto(out, 8)
+        return out
     }
 
     private fun assertProbeRejects(bytes: ByteArray) = assertRejectedProbe(source(bytes))

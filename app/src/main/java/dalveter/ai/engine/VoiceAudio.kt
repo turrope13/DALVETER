@@ -50,16 +50,20 @@ class VoiceCapture : AutoCloseable {
     }
     @Synchronized fun append(chunk: ShortArray, permissionGranted: Boolean, foreground: Boolean): Boolean {
         val b = buffer ?: return false
-        if(!permissionGranted || !foreground || chunk.size > b.size-size) { close(); return false }
-        chunk.copyInto(b,size); size += chunk.size; return true
+        val accepted = permissionGranted && foreground && chunk.size <= b.size - size
+        if (accepted) { chunk.copyInto(b, size); size += chunk.size } else close()
+        return accepted
     }
     @Synchronized fun finish(permissionGranted: Boolean, foreground: Boolean): VoiceAudio? {
         val b = buffer ?: return null
+        var audio: VoiceAudio? = null
         try {
-            if(!permissionGranted || !foreground || size == 0) return null
-            val copy = b.copyOf(size)
-            try { return VoiceAudio.from(copy) } finally { copy.fill(0) }
+            if (permissionGranted && foreground && size != 0) {
+                val copy = b.copyOf(size)
+                try { audio = VoiceAudio.from(copy) } finally { copy.fill(0) }
+            }
         } finally { close() }
+        return audio
     }
     @Synchronized override fun close() { buffer?.fill(0); buffer=null; size=0 }
 }

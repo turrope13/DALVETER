@@ -24,8 +24,12 @@ class ModelRouter(models: List<Model>) {
     private val catalog = models.toList().also { require(it.map(Model::id).distinct().size == it.size) }
     fun select(request: Request, device: Device): Route {
         fun fallback(reason: String): Route = if (request.capability == Capability.TEXT) Route.KnowledgeOnly(reason) else Route.Unavailable(reason)
-        if (device.lowMemory) return fallback("low_memory")
-        if (request.mode == Mode.CUSTOM && request.customId.isNullOrBlank()) return fallback("custom_id_missing")
+        val early = when {
+            device.lowMemory -> "low_memory"
+            request.mode == Mode.CUSTOM && request.customId.isNullOrBlank() -> "custom_id_missing"
+            else -> null
+        }
+        if (early != null) return fallback(early)
         val eligible = catalog.filter {
             it.installed && it.integrityVerified && it.licenseReviewed && it.runtimeVerified &&
             request.capability in it.capabilities && it.estimatedPeakMiB <= device.budgetMiB &&
