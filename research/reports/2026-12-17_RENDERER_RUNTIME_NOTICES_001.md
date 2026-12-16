@@ -24,4 +24,5 @@
 ## Проверка
 
 - [RED](https://github.com/turrope13/DALVETER/actions/runs/49922967442/job/153866225428) точный `523f89f5f85229c50cadfbe4589939a17f482428`: Android/source и unit Kotlin скомпилировались, граф и отсутствие APK/AAB проверены. Два теста упали ожидаемо: отсутствуют Mapsforge GPL asset и общий map notice index.
-- GREEN: PENDING. Unit tests сверяют байты трёх официальных лицензий, версионное разделение и сохранность всех 11 прежних файлов. Реально установленный APK, UI-прогон на устройстве, release classpath, весь dependency/notice граф и RuStore не проверялись.
+- [GREEN](https://github.com/turrope13/DALVETER/actions/runs/49923864152/job/153869379356) точный `86034d146192f90787850093219b24679538e336`: 2/2 PASS, 0 FAIL/ERROR/SKIP; `:app:compileDebugKotlin` и unit test Kotlin compiled; dry-run/no-APK checks PASS. У трёх официальных лицензий ожидаемые байты, все 11 прежних notices доступны, идентичности обоих релизов отделены. Отдельная Git-проверка списка диалога: 15 ключей соответствуют 15 assets, первые 11 старых ключей в том же порядке. В финальном commit удалены только два временных workflow и записано это доказательство; app/test blobs совпадают.
+- Реально установленный APK, UI-прогон на устройстве, release classpath, весь dependency/notice граф и RuStore не проверялись.
