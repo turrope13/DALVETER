@@ -112,9 +112,9 @@ def check_catalogue_back_to_map(check):
     tap("Карта")
     wait_for(returned_to_map, context="map before catalogue")
     tap("Знания")
-    check("14-knowledge-from-map", wait_for(knowledge_destination, context="catalogue from map"))
+    check("11-knowledge-from-map", wait_for(knowledge_destination, context="catalogue from map"))
     adb("shell", "input", "keyevent", "KEYCODE_BACK")
-    check("15-android-back-to-map", wait_for(returned_to_map, context="map after Android Back"))
+    check("12-android-back-to-map", wait_for(returned_to_map, context="map after Android Back"))
 
 
 GESTURE_OVERLAY = "com.android.internal.systemui.navbar.gestural"
@@ -152,7 +152,7 @@ def check_catalogue_gesture_back_to_map(check):
     tap("Карта")
     wait_for(returned_to_map, context="map after SystemUI mode change")
     size = adb("shell", "wm", "size").decode()
-    for start_step, end_step, edge in ((16, 17, "left"), (18, 19, "right")):
+    for start_step, end_step, edge in ((13, 14, "left"), (15, 16, "right")):
         tap("Знания")
         check(f"{start_step}-knowledge-before-{edge}-gesture", wait_for(knowledge_destination))
         adb("shell", "input", "touchscreen", "swipe", *edge_swipe_arguments(size, edge))
@@ -229,15 +229,17 @@ def main():
             tap(tab)
             predicate = knowledge_destination if name == "09-knowledge" else lambda tree: has_destination(tree, *markers)
             check(name, wait_for(predicate, context=name))
-        # Fresh disposable emulator only. Explicitly record disabled radio settings.
-        configure_offline()
-        check("11-offline-restart", navigate_home())
-        tap("Знания")
-        check("12-offline-knowledge", wait_for(knowledge_destination, context="12-offline-knowledge"))
-        check("13-offline-return-home", navigate_home())
         if os.environ.get("DALVETER_NAVIGATION_GESTURE_SMOKE") == "1":
+            # Android Back is independent of privacy-sensitive radio state.
             check_catalogue_back_to_map(check)
             check_catalogue_gesture_back_to_map(check)
+        else:
+            # Fresh disposable emulator only. Explicitly record disabled radio settings.
+            configure_offline()
+            check("11-offline-restart", navigate_home())
+            tap("Знания")
+            check("12-offline-knowledge", wait_for(knowledge_destination, context="12-offline-knowledge"))
+            check("13-offline-return-home", navigate_home())
     except Exception as exc:
         results["failure"] = str(exc)
         (OUT / "smoke.json").write_text(json.dumps(results, indent=2))
