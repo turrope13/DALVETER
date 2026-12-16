@@ -123,9 +123,7 @@ fun RouteStudioDialog(places: List<PlaceEntry>, startNew: Boolean = false,
                         val bytes = context.contentResolver.openInputStream(uri)?.use { input ->
                             readRouteDocument(input) { operationContext.ensureActive() }
                         } ?: throw IllegalStateException("Не удалось открыть файл")
-                        val decoded = Charsets.UTF_8.newDecoder().decode(java.nio.ByteBuffer.wrap(bytes)).toString()
-                        val root = org.json.JSONObject(decoded)
-                        root.optJSONObject("routeStudioSnapshot") ?: root
+                        decodeRouteImportSnapshot(bytes) { operationContext.ensureActive() }
                     }
                     importPreview = withContext(Dispatchers.IO) { store.previewImport(snapshot).getOrThrow() }
                     importSnapshot = snapshot

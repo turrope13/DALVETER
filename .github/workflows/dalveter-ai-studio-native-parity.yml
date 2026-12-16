@@ -1,7 +1,7 @@
 name: DALVETER candidate native ARM64 verification
 on:
   push:
-    branches: [validation/recovery-offline-native-20261216]
+    branches: [validation/overnight-data-integrity-20261216]
 permissions:
   contents: read
 jobs:
