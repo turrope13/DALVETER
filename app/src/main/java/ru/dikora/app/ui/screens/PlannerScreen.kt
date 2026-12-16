@@ -637,6 +637,7 @@ fun PlannerScreen(
             initial = editingPlan,
             places = places,
             kits = gearKits,
+            gearCatalogReady = gearError == null,
             initialStatus = editingPlan?.status ?: PlannerStatus.DRAFT,
             onDismiss = { if (!mutationInProgress) showEditor = false },
             saving = mutationInProgress,
@@ -1405,15 +1406,15 @@ private fun PlannerDetailLine(label: String, value: String) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun PlannerPlanEditorDialog(
+private fun PlannerPlanEditorDialog(
     initial: PlannerPlan?,
     places: List<PlaceEntry>,
     kits: List<GearKit>,
+    gearCatalogReady: Boolean,
     initialStatus: PlannerStatus,
     saving: Boolean,
     onDismiss: () -> Unit,
-    onSave: (PlannerPlanDraft) -> Unit,
-    kitCatalogReady: Boolean = true
+    onSave: (PlannerPlanDraft) -> Unit
 ) {
     val expectedUpdatedAt = rememberSaveable(initial?.id) { initial?.updatedAt ?: 0L }.takeIf { it > 0L }
     val fields = rememberPlannerPlanEditorFields(initial, initialStatus)
@@ -1511,13 +1512,8 @@ internal fun PlannerPlanEditorDialog(
                         PlannerStatus.entries.forEach { option -> DropdownMenuItem(text = { Text(option.label) }, onClick = { status = option; showStatusMenu = false }) }
                     }
                 }
-                Text("Комплекты GEAR", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
-                if (kits.isEmpty()) Text("Доступных комплектов GEAR нет.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                kits.forEach { kit ->
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Checkbox(checked = kit.id in selectedKitIds, onCheckedChange = { checked -> selectedKitIds = ArrayList(if (checked) selectedKitIds + kit.id else selectedKitIds - kit.id) })
-                        Text("${kit.name} · ${kit.itemIds.size} предметов", style = MaterialTheme.typography.bodySmall)
-                    }
+                PlannerKitLinkEditor(kits, selectedKitIds, catalogReady = gearCatalogReady, saving = saving) {
+                    selectedKitIds = ArrayList(it)
                 }
             }
         },
@@ -1563,6 +1559,25 @@ internal fun PlannerPlanEditorDialog(
             }) { Text("Готово") } },
             dismissButton = { TextButton(onClick = { showTimePicker = false }) { Text("Отмена") } }
         )
+    }
+}
+
+// Extracted so the equipment controls can be verified without Robolectric's dialog window.
+@Composable
+internal fun PlannerKitLinkEditor(
+    kits: List<GearKit>,
+    selectedKitIds: List<String>,
+    catalogReady: Boolean,
+    saving: Boolean,
+    onSelectionChanged: (List<String>) -> Unit
+) {
+    Text("Комплекты GEAR", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+    if (kits.isEmpty()) Text("Доступных комплектов GEAR нет.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    kits.forEach { kit ->
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Checkbox(checked = kit.id in selectedKitIds, onCheckedChange = { checked -> onSelectionChanged(if (checked) selectedKitIds + kit.id else selectedKitIds - kit.id) })
+            Text("${kit.name} · ${kit.itemIds.size} предметов", style = MaterialTheme.typography.bodySmall)
+        }
     }
 }
 
