@@ -19,3 +19,15 @@ internal fun readExportHeaderExactly(input: InputStream, size: Int): ByteArray {
     }
     return bytes
 }
+
+private const val EXPORT_WORD_BYTES = 4
+private const val EXPORT_BYTE_BITS = 8
+
+internal fun exportHeaderU32be(bytes: ByteArray, offset: Int): Long {
+    var result = 0L
+    repeat(EXPORT_WORD_BYTES) { result = (result shl EXPORT_BYTE_BITS) or exportUnsignedByte(bytes[offset + it]).toLong() }
+    return result
+}
+
+internal fun exportHeaderAscii(bytes: ByteArray, offset: Int, length: Int): String =
+    String(bytes, offset, length, Charsets.US_ASCII)

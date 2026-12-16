@@ -134,3 +134,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## GLOBAL-VALIDATION-001
 - [Report](reports/2026-12-16_GLOBAL_VALIDATION_001.md). Consolidate parser primitives and activate six existing validation workflows for unified branch. CI pending.
+
+## GLOBAL-RELIABILITY-002
+- [Report](reports/2026-12-16_GLOBAL_RELIABILITY_002.md). PNG helper consolidation and weather expiry validation. CI pending.

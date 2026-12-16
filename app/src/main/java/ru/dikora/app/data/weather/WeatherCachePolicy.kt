@@ -34,7 +34,10 @@ internal fun forecastPayloadUsable(f: WeatherForecast): Boolean {
 
 /** An expired cache may still be read as stale, but a future fetch time is untrustworthy. */
 internal fun forecastCacheUsable(forecast: WeatherForecast, now: Long): Boolean =
-    forecast.locationId.isNotBlank() && forecast.sourceName.isNotBlank() && forecast.fetchedAt in 1..now && forecastPayloadUsable(forecast)
+    forecast.locationId.isNotBlank() && forecast.sourceName.isNotBlank() && forecast.fetchedAt in 1..now && validForecastExpiry(forecast) && forecastPayloadUsable(forecast)
+
+private fun validForecastExpiry(forecast: WeatherForecast): Boolean =
+    forecast.validUntil?.let { it >= forecast.fetchedAt } ?: true
 
 /** Called inside the storage transaction; null permits replacement or an identical retry. */
 internal fun forecastReplacementProblem(previous: WeatherForecast?, incoming: WeatherForecast, now: Long): String? {

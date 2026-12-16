@@ -18,6 +18,7 @@ internal object PngExportHeader {
     private const val PNG_CRC_LENGTH = 4
     private val PNG_DEPTHS_BY_COLOR = mapOf(0 to setOf(1, 2, 4, 8, 16), 2 to setOf(8, 16), 3 to setOf(1, 2, 4, 8), 4 to setOf(8, 16), 6 to setOf(8, 16))
     private fun validPngDepth(color: Int, depth: Int): Boolean = PNG_DEPTHS_BY_COLOR[color]?.contains(depth) == true
+    private val PNG_ANIMATION_CHUNKS = setOf("acTL", "fcTL", "fdAT")
     private val PNG_INTERLACE = setOf(0, 1)
     private const val CHUNK_OVERHEAD = 12L
     private const val MIN_PNG_BYTES = 33L
@@ -25,7 +26,6 @@ internal object PngExportHeader {
     private const val CRC_BUFFER_BYTES = 8192
     private const val MAX_SOURCE_EDGE = 100_000
     private const val MAX_SOURCE_PIXELS = 100_000_000L
-    private const val BYTE_BITS = 8
 
     fun matches(header: ByteArray): Boolean =
         header.size >= PNG_SIGNATURE.size && PNG_SIGNATURE.indices.all { header[it] == PNG_SIGNATURE[it] }
@@ -51,11 +51,11 @@ internal object PngExportHeader {
         while (offset < fileLength) {
             if (fileLength - offset < CHUNK_OVERHEAD) rejectExportHeader("PNG chunk заголовок или CRC усечён.")
             val chunkHeader = readExportHeaderExactly(input, CHUNK_HEADER_BYTES)
-            val chunkLength = u32be(chunkHeader, 0)
-            val type = ascii(chunkHeader, PNG_TYPE_OFFSET, PNG_TYPE_LENGTH)
+            val chunkLength = exportHeaderU32be(chunkHeader, 0)
+            val type = exportHeaderAscii(chunkHeader, PNG_TYPE_OFFSET, PNG_TYPE_LENGTH)
             if (chunkLength > fileLength - offset - CHUNK_OVERHEAD) rejectExportHeader("PNG chunk выходит за границы файла.")
             if (firstChunk && !validFirst(type, chunkLength)) rejectExportHeader("PNG должен начинаться с полного IHDR chunk.")
-            if (type in setOf("acTL", "fcTL", "fdAT")) rejectExportHeader("Анимированный PNG не поддерживается.")
+            if (type in PNG_ANIMATION_CHUNKS) rejectExportHeader("Анимированный PNG не поддерживается.")
             if (duplicateHeader(type, firstChunk)) rejectExportHeader("PNG содержит повторный IHDR chunk.")
             
             if (type == "IDAT") {
@@ -88,8 +88,8 @@ internal object PngExportHeader {
 
     private fun verifyPngIhdr(input: InputStream, header: ByteArray) {
         val ihdr = readExportHeaderExactly(input, PNG_IHDR_LENGTH.toInt())
-        val width = u32be(ihdr, 0)
-        val height = u32be(ihdr, PNG_IHDR_HEIGHT)
+        val width = exportHeaderU32be(ihdr, 0)
+        val height = exportHeaderU32be(ihdr, PNG_IHDR_HEIGHT)
         if (width !in 1L..MAX_SOURCE_EDGE || height !in 1L..MAX_SOURCE_EDGE || width * height > MAX_SOURCE_PIXELS) {
             rejectExportHeader("Размер или геометрия PNG превышают лимит проверки.")
         }
@@ -101,7 +101,7 @@ internal object PngExportHeader {
         val crc = CRC32()
         crc.update(header, PNG_TYPE_OFFSET, PNG_TYPE_LENGTH)
         crc.update(ihdr)
-        val declared = u32be(readExportHeaderExactly(input, PNG_CRC_LENGTH), 0)
+        val declared = exportHeaderU32be(readExportHeaderExactly(input, PNG_CRC_LENGTH), 0)
         if (crc.value != declared) rejectExportHeader("Контрольная сумма PNG chunk не совпадает.")
     }
 
@@ -117,16 +117,9 @@ internal object PngExportHeader {
             crc.update(buffer, 0, count)
             remaining -= count
         }
-        val declared = u32be(readExportHeaderExactly(input, PNG_CRC_LENGTH), 0)
+        val declared = exportHeaderU32be(readExportHeaderExactly(input, PNG_CRC_LENGTH), 0)
         if (crc.value != declared) rejectExportHeader("Контрольная сумма PNG chunk не совпадает.")
     }
 
 
-    private fun u32be(bytes: ByteArray, offset: Int): Long {
-        var result = 0L
-        repeat(PNG_CRC_LENGTH) { result = (result shl BYTE_BITS) or exportUnsignedByte(bytes[offset + it]).toLong() }
-        return result
-    }
-    private fun ascii(bytes: ByteArray, offset: Int, length: Int): String =
-        String(bytes, offset, length, Charsets.US_ASCII)
 }
