@@ -47,3 +47,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## INTEGRATION-SECURITY-002
 - Storage Android 1246 PASS/1247, host PASS; map host 8/8 PASS. Integrated source changes in candidate, Detekt still FAIL. Restricted two debug activity exports; raw AAPT2 affinity evidence added, emulator diagnostics improved. Combined checks pending. [Report](reports/2026-12-16_INTEGRATION_SECURITY_002.md).
+
+## RELEASE-GATE-TRIAGE-003
+- [Report](reports/2026-12-16_RELEASE_GATE_TRIAGE_003.md). Base Android 1246 PASS / 1247, one skipped; affinity decoder discrepancy confirmed by AAPT2, strict reconciliation and ten regression cases added. Emulator 8/13 PASS then 09-knowledge FAIL; independent failure evidence added, cause unresolved. MobSFscan/Detekt/ktlint remain FAIL. New CI pending; PR #10 not integrated.

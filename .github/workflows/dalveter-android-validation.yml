@@ -138,7 +138,7 @@ jobs:
           PY
 
           "$sdk/build-tools/35.0.0/apksigner" verify --verbose --print-certs "$apk" > android-evidence/debug-signature.txt
-          python3 research/packaged_manifest_policy.py android-evidence/packaged-manifest.xml android-evidence/manifest-policy.json
+          python3 research/packaged_manifest_policy.py android-evidence/packaged-manifest.xml android-evidence/manifest-policy.json --aapt2-dump android-evidence/packaged-manifest-raw.txt
       - name: Upload diagnostic APK
         if: always() && steps.apk.outcome == 'success'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

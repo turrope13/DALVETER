@@ -1,6 +1,6 @@
 import unittest
 import xml.etree.ElementTree as ET
-from packaged_manifest_policy import inspect, A, PACKAGE
+from packaged_manifest_policy import inspect, reconcile_affinities, A, PACKAGE
 
 def fixture():
     return ET.fromstring('''<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="ru.dikora.app">
@@ -49,3 +49,69 @@ class PackagedManifestTests(unittest.TestCase):
         root = fixture()
         root.find("application/activity").set(A+"allowTaskReparenting", "true")
         self.assertTrue(inspect(root)["findings"])
+
+
+def raw_fixture(app_affinity='""', activity_affinity='""'):
+    return f'''  E: manifest (line=1)
+    E: application (line=2)
+      A: http://schemas.android.com/apk/res/android:taskAffinity(0x01010012)={app_affinity}
+      E: activity (line=3)
+        A: http://schemas.android.com/apk/res/android:name(0x01010003)="ru.dikora.app.MainActivity" (Raw: "ru.dikora.app.MainActivity")
+        A: http://schemas.android.com/apk/res/android:taskAffinity(0x01010012)={activity_affinity}
+        E: intent-filter (line=4)
+          E: action (line=5)
+            A: http://schemas.android.com/apk/res/android:name(0x01010003)="android.intent.action.MAIN"
+'''
+
+
+class RawAffinityTests(unittest.TestCase):
+    def placeholder(self):
+        root = fixture()
+        root.find("application").set(A+"taskAffinity", "@string/0x1e")
+        root.find("application/activity").set(A+"taskAffinity", "@string/0x1e")
+        return root
+
+    def test_exact_empty_reconciles(self):
+        original = self.placeholder()
+        self.assertEqual(inspect(reconcile_affinities(original, raw_fixture()))["findings"], [])
+        self.assertEqual(original.find("application").get(A+"taskAffinity"), "@string/0x1e")
+
+    def test_literal_empty_reconciles(self):
+        self.assertEqual(inspect(reconcile_affinities(fixture(), raw_fixture()))["findings"], [])
+
+    def test_nonempty_raw_rejected(self):
+        with self.assertRaises(ValueError):
+            reconcile_affinities(self.placeholder(), raw_fixture(activity_affinity='"other.task"'))
+
+    def test_missing_raw_launcher_rejected(self):
+        with self.assertRaises(ValueError):
+            reconcile_affinities(self.placeholder(), raw_fixture().replace("ru.dikora.app.MainActivity", "ru.dikora.app.Other"))
+
+    def test_missing_raw_affinity_rejected(self):
+        raw = raw_fixture().replace('        A: http://schemas.android.com/apk/res/android:taskAffinity(0x01010012)=""\n', '')
+        with self.assertRaises(ValueError):
+            reconcile_affinities(self.placeholder(), raw)
+
+    def test_resource_reference_without_literal_proof_rejected(self):
+        with self.assertRaises(ValueError):
+            reconcile_affinities(self.placeholder(), raw_fixture(app_affinity='@0x7f010001'))
+
+    def test_unrelated_resource_string_not_normalized(self):
+        root = self.placeholder()
+        root.find("application").set(A+"taskAffinity", "@string/custom")
+        with self.assertRaises(ValueError):
+            reconcile_affinities(root, raw_fixture())
+
+    def test_conflicting_raw_attribute_rejected(self):
+        with self.assertRaises(ValueError):
+            reconcile_affinities(self.placeholder(), raw_fixture(app_affinity='"" (Raw: "other")'))
+
+    def test_duplicate_raw_attribute_rejected(self):
+        raw = raw_fixture().replace('      E: activity', '      A: http://schemas.android.com/apk/res/android:taskAffinity(0x01010012)=""\n      E: activity')
+        with self.assertRaises(ValueError):
+            reconcile_affinities(self.placeholder(), raw)
+
+    def test_extra_raw_activity_rejected(self):
+        raw = raw_fixture() + '      E: activity (line=6)\n        A: http://schemas.android.com/apk/res/android:name(0x01010003)="ru.dikora.app.Other"\n'
+        with self.assertRaises(ValueError):
+            reconcile_affinities(self.placeholder(), raw)

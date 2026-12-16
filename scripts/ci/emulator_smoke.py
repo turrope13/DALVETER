@@ -48,18 +48,22 @@ def point(root, label):
 
 def wait_for(predicate, seconds=60, context="UI state"):
     last_labels = set()
+    hierarchy_errors = 0
     deadline = time.monotonic() + seconds
     while time.monotonic() < deadline:
         try:
             root = hierarchy()
         except (subprocess.SubprocessError, ET.ParseError):
+            hierarchy_errors += 1
             time.sleep(2)
             continue
-        last_labels = labels(root)
+        current_labels = labels(root)
+        if current_labels:
+            last_labels = current_labels
         if predicate(root):
             return root
         time.sleep(2)
-    raise AssertionError(f"{context} not reached; observed labels: {sorted(last_labels)[:40]!r}")
+    raise AssertionError(f"{context} not reached; last app labels: {sorted(last_labels)[:40]!r}; hierarchy errors: {hierarchy_errors}")
 
 def tap(label):
     root = wait_for(lambda tree: point(tree, label) is not None)
@@ -165,9 +169,22 @@ def main():
     except Exception as exc:
         results["failure"] = str(exc)
         (OUT / "smoke.json").write_text(json.dumps(results, indent=2))
+        # Capture screenshot independently even if UiAutomator cannot return a root.
+        for name, args in (
+            ("failure.png", ("exec-out", "screencap", "-p")),
+            ("failure-activity.txt", ("shell", "dumpsys", "activity", "activities")),
+            ("failure-process.txt", ("shell", "pidof", PACKAGE)),
+            ("failure-crash.txt", ("logcat", "-d", "-b", "crash", "-t", "200")),
+        ):
+            try:
+                data = adb(*args, timeout=15)
+                if name != "failure.png" or data.startswith(PNG):
+                    (OUT / name).write_bytes(data)
+            except (subprocess.SubprocessError, OSError):
+                pass
         try:
-            capture("failure", hierarchy())
-        except (subprocess.SubprocessError, ET.ParseError, AssertionError):
+            (OUT / "failure.xml").write_bytes(ET.tostring(hierarchy(), encoding="utf-8"))
+        except (subprocess.SubprocessError, ET.ParseError, OSError):
             pass
         raise
 
