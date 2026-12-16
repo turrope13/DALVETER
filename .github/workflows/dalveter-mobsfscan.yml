@@ -42,6 +42,20 @@ jobs:
           print("Mobile rule findings:",len(results))
           for rule, item in sorted(results.items()):
               print(rule, "files=",len(item.get("files",[])), "severity=",item.get("metadata",{}).get("severity","unknown"))
+              # Emit locations only, not matched source text or possible secrets.
+              files = item.get("files", [])
+              if isinstance(files, list):
+                  for match in files:
+                      if isinstance(match, dict):
+                          path = match.get("file_path", match.get("path", "unknown"))
+                          lines = match.get("match_lines", match.get("lines", []))
+                          if isinstance(path, str) and path.startswith("app/src/"):
+                              if isinstance(lines, list):
+                                  lines = [n for n in lines if type(n) is int]
+                              else:
+                                  lines = []
+                              print("  location:", repr(path), "lines:", lines)
+
           PY
           else
             echo "Scanner produced no report."

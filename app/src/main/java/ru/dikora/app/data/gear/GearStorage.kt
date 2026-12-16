@@ -41,12 +41,15 @@ class SharedPreferencesGearStorage(context: Context) : GearStorage {
                 try {
                     val committed = persistUnsafe(updated)
                     val observed = loadUnsafe(forMutation = true)
-                    if (committed && observed is GearLoadResult.Success && observed.snapshot == updated) {
-                        GearUpdateResult.Updated(updated)
-                    } else if (committed) {
-                        GearUpdateResult.WriteFailed("Сохранение GEAR не подтверждено повторным чтением. Проверь данные перед повтором.")
-                    } else {
-                        GearUpdateResult.WriteFailed("Запись на диск не подтверждена. Проверь данные перед повтором.")
+                    when {
+                        !committed -> GearUpdateResult.WriteFailed(
+                            "Запись на диск не подтверждена. Проверь данные перед повтором.",
+                        )
+                        observed is GearLoadResult.Success && observed.snapshot == updated ->
+                            GearUpdateResult.Updated(updated)
+                        else -> GearUpdateResult.WriteFailed(
+                            "Сохранение GEAR не подтверждено повторным чтением. Проверь данные перед повтором.",
+                        )
                     }
                 } catch (cancelled: CancellationException) {
                     throw cancelled
@@ -61,30 +64,33 @@ class SharedPreferencesGearStorage(context: Context) : GearStorage {
         guardBackupJson(raw, '{')
         val root = JSONObject(raw)
         if (forMutation) root.requireKnownFields(ROOT_FIELDS)
-        val snapshot = run {
-            val itemsArray = root.optJSONArray("items") ?: throw JSONException("Список снаряжения отсутствует.")
-            val kitsArray = root.optJSONArray("kits") ?: throw JSONException("Список комплектов отсутствует.")
-            GearSnapshot(
-                items = buildList {
-                    for (index in 0 until itemsArray.length()) {
-                        val row = itemsArray.optJSONObject(index)
-                            ?: throw JSONException("Предмет №${index + 1} имеет неверный формат.")
-                        if (forMutation) row.requireKnownFields(ITEM_FIELDS)
-                        add(row.toGearItem())
-                    }
-                },
-                kits = buildList {
-                    for (index in 0 until kitsArray.length()) {
-                        val row = kitsArray.optJSONObject(index)
-                            ?: throw JSONException("Комплект №${index + 1} имеет неверный формат.")
-                        if (forMutation) row.requireKnownFields(KIT_FIELDS)
-                        add(row.toGearKit())
-                    }
-                }
-            )
-        }
+        val snapshot = GearSnapshot(
+            items = root.readRows("items", "Список снаряжения отсутствует.", "Предмет", ITEM_FIELDS, forMutation) {
+                it.toGearItem()
+            },
+            kits = root.readRows("kits", "Список комплектов отсутствует.", "Комплект", KIT_FIELDS, forMutation) {
+                it.toGearKit()
+            },
+        )
         validateSnapshot(snapshot)
         return snapshot
+    }
+
+    private fun <T> JSONObject.readRows(
+        key: String,
+        missingMessage: String,
+        rowLabel: String,
+        allowedFields: Set<String>,
+        forMutation: Boolean,
+        decodeRow: (JSONObject) -> T,
+    ): List<T> {
+        val array = optJSONArray(key) ?: throw JSONException(missingMessage)
+        return List(array.length()) { index ->
+            val row = array.optJSONObject(index)
+                ?: throw JSONException("$rowLabel №${index + 1} имеет неверный формат.")
+            if (forMutation) row.requireKnownFields(allowedFields)
+            decodeRow(row)
+        }
     }
 
     private fun JSONObject.requireKnownFields(allowed: Set<String>) {
@@ -95,8 +101,7 @@ class SharedPreferencesGearStorage(context: Context) : GearStorage {
 
     private fun loadUnsafe(forMutation: Boolean = false): GearLoadResult = try {
         val raw = preferences.getString(SNAPSHOT_KEY, null)
-        val snapshot = if (raw == null) GearSnapshot() else decode(raw, forMutation)
-        validateSnapshot(snapshot)
+        val snapshot = if (raw == null) GearSnapshot().also(::validateSnapshot) else decode(raw, forMutation)
         GearLoadResult.Success(snapshot)
     } catch (cancelled: CancellationException) {
         throw cancelled

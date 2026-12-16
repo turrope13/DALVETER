@@ -32,3 +32,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## EMULATOR-SMOKE-001
 - Native candidate run 49727779548 SUCCESS, artifact 16967331672. Preflight 49728369278 SUCCESS, 26 workflows zero policy findings, 13 policy tests and 94 research tests. Semgrep 49728369296 PASS. Dedicated emulator smoke workflow added, selector tests and screenshots/log evidence; actual execution pending. [Report](reports/2026-12-16_EMULATOR_SMOKE_001.md).
+
+## GEAR-STORAGE-REVIEW-004 / SECURITY-GATES-002
+- Integrated Android run 49727779610 SUCCESS, 1244 passed, 0 errors/failures, 1 skipped, 1245 total. Native 49727779548 SUCCESS. Emulator pending; preflight policy 14/14, 27 workflows 0 findings, Actionlint SC2129 open. GEAR decoder refactor and malformed-row regression, MobSF diagnostic locations, new CI pending. [Report](reports/2026-12-16_GEAR_STORAGE_REVIEW_004.md).

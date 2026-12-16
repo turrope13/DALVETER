@@ -126,6 +126,29 @@ class GearRepositoryTest {
     }
 
     @Test
+    fun malformedGearArrayRowsAreNeverSilentlySkipped() = runBlocking {
+        val actual = SharedPreferencesGearStorage(context)
+        GearRepository(actual, photos).saveItem(draft(name = "Компас"), emptySet()).getOrThrow()
+        val prefs = context.getSharedPreferences(SharedPreferencesGearStorage.PREFERENCES_NAME, Context.MODE_PRIVATE)
+        val original = requireNotNull(prefs.getString("snapshot_v1", null))
+        for (key in listOf("items", "kits")) {
+            for (badRow in listOf(org.json.JSONObject.NULL, "invalid", 42, org.json.JSONArray())) {
+                val root = org.json.JSONObject(original)
+                root.getJSONArray(key).put(badRow)
+                val raw = root.toString()
+                assertTrue(prefs.edit().putString("snapshot_v1", raw).commit())
+                assertTrue(actual.load() is GearLoadResult.Failure)
+                var called = false
+                assertTrue(actual.update { called = true; it } is GearUpdateResult.Rejected)
+                assertFalse(called)
+                assertEquals(raw, prefs.getString("snapshot_v1", null))
+            }
+        }
+        assertTrue(prefs.edit().putString("snapshot_v1", original).commit())
+        assertTrue(actual.load() is GearLoadResult.Success)
+    }
+
+    @Test
     fun staleItemDraftCannotReplaceMoreRecentChangesOrMembership() = runBlocking {
         val original = repository.saveItem(draft(name = "Компас"), emptySet()).getOrThrow().item
         val preset = storage.snapshot.kits.first().id
