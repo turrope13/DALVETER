@@ -47,21 +47,6 @@ object ExportImageVerifier {
     private const val MAX_FTYP_BOX_BYTES = 4096
     private const val BMFF_BOX_HEADER = 8
     private const val BMFF_EXTENDED_SIZE = 8
-    private const val MAX_BMP_HEADER_BYTES = 4096
-    private const val BMP_FILE_HEADER = 14
-    private const val BMP_MIN_BYTES = 26L
-    private const val BMP_DIB_OS2 = 12L
-    private const val BMP_DIB_INFO = 40L
-    private const val BMP_DIB_SIZE_BYTES = 4
-    private const val BMP_WIDTH_OFFSET = 4
-    private const val BMP_OS2_HEIGHT_OFFSET = 6
-    private const val BMP_HEIGHT_OFFSET = 8
-    private const val BMP_PLANES_OFFSET = 12
-    private const val BMP_BITCOUNT_OFFSET = 14
-    private const val BMP_COMPRESSION_OFFSET = 16
-    private const val BMP_PLANES_REQUIRED = 1
-    private val BMP_BIT_COUNTS = setOf(1, 4, 8, 16, 24, 32)
-    private val BMP_ALLOWED_COMPRESSION = setOf(0L, 3L)
     private const val WEBP_VP8X_LENGTH = 10
     private const val WEBP_VP8X_ANIMATION = 0x02
     private const val WEBP_VP8X_RESERVED = 0xc1
@@ -273,7 +258,7 @@ object ExportImageVerifier {
             return ExportImageFormat.WEBP
         }
         if (header.size >= 2 && ascii(header, 0, 2) == "BM") {
-            verifyBmpHeader(input, fileLength)
+            BmpExportHeader.verify(input, fileLength)
             return ExportImageFormat.BMP
         }
         if (header.size >= 4 && isTiffSignature(header)) return ExportImageFormat.TIFF
@@ -389,7 +374,7 @@ object ExportImageVerifier {
             if (firstChunk && (type != "IHDR" || chunkLength != PNG_IHDR_LENGTH)) unsupported("PNG должен начинаться с полного IHDR chunk.")
             if (type in setOf("acTL", "fcTL", "fdAT")) unsupported("Анимированный PNG не поддерживается.")
             if (type == "IHDR" && !firstChunk) unsupported("PNG содержит повторный IHDR chunk.")
-            if (type == "IHDR") verifyPngIhdr(input, chunkHeader)
+            
             if (type == "IDAT") {
                 if (idatEnded) unsupported("PNG содержит несмежные IDAT блоки.")
                 sawIdat = true
@@ -397,6 +382,7 @@ object ExportImageVerifier {
                 idatEnded = true
             }
             if (type == "IHDR") {
+                verifyPngIhdr(input, chunkHeader)
                 offset += 12L + chunkLength
                 firstChunk = false
                 continue
@@ -425,7 +411,7 @@ object ExportImageVerifier {
         if (width !in 1L..MAX_SOURCE_EDGE || height !in 1L..MAX_SOURCE_EDGE || width * height > MAX_SOURCE_PIXELS) {
             unsupported("Размер или геометрия PNG превышают лимит проверки.")
         }
-        if (u8(ihdr[PNG_IHDR_DEPTH]) !in PNG_BIT_DEPTHS || u8(ihdr[PNG_IHDR_COLOR]) !in PNG_COLOR_TYPES ||
+        if (!validPngDepth(u8(ihdr[PNG_IHDR_COLOR]), u8(ihdr[PNG_IHDR_DEPTH])) ||
             u8(ihdr[PNG_IHDR_COMPRESSION]) != 0 || u8(ihdr[PNG_IHDR_FILTER]) != 0 ||
             u8(ihdr[PNG_IHDR_INTERLACE]) !in PNG_INTERLACE) {
             unsupported("PNG IHDR использует неподдерживаемые параметры изображения.")
@@ -497,47 +483,6 @@ object ExportImageVerifier {
         if (offset != riffLength || imageChunks != 1 || (hasExtendedHeader && imageChunks != 1)) {
             unsupported("WebP контейнер не содержит ровно одно полное статическое изображение.")
         }
-    }
-
-    private fun verifyBmpHeader(input: BufferedInputStream, fileLength: Long?) {
-        if (fileLength == null || fileLength < BMP_MIN_BYTES) unsupported("BMP файл слишком короткий для заголовка.")
-        input.mark(MAX_BMP_HEADER_BYTES)
-        val prefix = readExactly(input, BMP_FILE_HEADER + BMP_DIB_SIZE_BYTES)
-        val declaredSize = u32le(prefix, 2)
-        val pixelOffset = u32le(prefix, 10)
-        val dibSize = u32le(prefix, 14)
-        if (declaredSize != fileLength || dibSize < BMP_DIB_OS2 || dibSize > MAX_BMP_HEADER_BYTES ||
-            BMP_FILE_HEADER + dibSize > fileLength || pixelOffset < BMP_FILE_HEADER + dibSize || pixelOffset >= fileLength) {
-            unsupported("BMP заголовок или заявленная длина файла некорректны.")
-        }
-        val dibRest = readExactly(input, (dibSize - BMP_DIB_SIZE_BYTES).toInt())
-        val dib = prefix.copyOfRange(BMP_FILE_HEADER, BMP_FILE_HEADER + BMP_DIB_SIZE_BYTES) + dibRest
-        val width = bmpWidth(dib, dibSize)
-        val height = bmpHeight(dib, dibSize)
-        if (width <= 0L || height <= 0L || width > MAX_SOURCE_EDGE || height > MAX_SOURCE_EDGE ||
-            width * height > MAX_SOURCE_PIXELS) {
-            unsupported("Размер или геометрия BMP превышают лимит проверки.")
-        }
-        if (dibSize >= BMP_DIB_INFO && !bmpEncodingSupported(dib)) {
-            unsupported("BMP использует неподдерживаемое сжатие или глубину цвета.")
-        }
-        input.reset()
-    }
-
-    private fun bmpWidth(dib: ByteArray, dibSize: Long): Long =
-        if (dibSize == BMP_DIB_OS2) u16le(dib, BMP_WIDTH_OFFSET).toLong() else i32le(dib, BMP_WIDTH_OFFSET).toLong()
-
-    private fun bmpHeight(dib: ByteArray, dibSize: Long): Long {
-        val raw = if (dibSize == BMP_DIB_OS2) u16le(dib, BMP_OS2_HEIGHT_OFFSET).toLong() else i32le(dib, BMP_HEIGHT_OFFSET).toLong()
-        if (raw == Long.MIN_VALUE) unsupported("Высота BMP некорректна.")
-        return kotlin.math.abs(raw)
-    }
-
-    private fun bmpEncodingSupported(dib: ByteArray): Boolean {
-        val planes = u16le(dib, BMP_PLANES_OFFSET)
-        val bitCount = u16le(dib, BMP_BITCOUNT_OFFSET)
-        val compression = u32le(dib, BMP_COMPRESSION_OFFSET)
-        return planes == BMP_PLANES_REQUIRED && bitCount in BMP_BIT_COUNTS && compression in BMP_ALLOWED_COMPRESSION
     }
 
     private fun detectIsoBmff(input: BufferedInputStream, fileLength: Long?): ExportImageFormat {
@@ -662,11 +607,6 @@ object ExportImageVerifier {
     }
 
     private fun u8(value: Byte): Int = value.toInt() and 0xff
-    private fun u16le(bytes: ByteArray, offset: Int): Int =
-        u8(bytes[offset]) or (u8(bytes[offset + 1]) shl 8)
-    private fun i32le(bytes: ByteArray, offset: Int): Int =
-        (u8(bytes[offset]) or (u8(bytes[offset + 1]) shl 8) or
-            (u8(bytes[offset + 2]) shl 16) or (u8(bytes[offset + 3]) shl 24))
     private fun u32le(bytes: ByteArray, offset: Int): Long =
         u8(bytes[offset]).toLong() or (u8(bytes[offset + 1]).toLong() shl 8) or
             (u8(bytes[offset + 2]).toLong() shl 16) or (u8(bytes[offset + 3]).toLong() shl 24)
@@ -699,8 +639,8 @@ object ExportImageVerifier {
     private const val PNG_TYPE_OFFSET = 4
     private const val PNG_TYPE_LENGTH = 4
     private const val PNG_CRC_LENGTH = 4
-    private val PNG_BIT_DEPTHS = setOf(1, 2, 4, 8, 16)
-    private val PNG_COLOR_TYPES = setOf(0, 2, 3, 4, 6)
+    private val PNG_DEPTHS_BY_COLOR = mapOf(0 to setOf(1, 2, 4, 8, 16), 2 to setOf(8, 16), 3 to setOf(1, 2, 4, 8), 4 to setOf(8, 16), 6 to setOf(8, 16))
+    private fun validPngDepth(color: Int, depth: Int): Boolean = PNG_DEPTHS_BY_COLOR[color]?.contains(depth) == true
     private val PNG_INTERLACE = setOf(0, 1)
     private const val JPEG_PREFIX = 0xff
     private const val JPEG_SOI = 0xd8
