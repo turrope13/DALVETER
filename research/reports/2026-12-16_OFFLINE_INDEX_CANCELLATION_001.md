@@ -12,12 +12,13 @@
 
 `OfflineIndex` now accepts a build-cancellation callback and checks it in bounded batches while copying source rows, parsing optional coordinate positions, and normalizing searchable fields. The Offline Center passes the active coroutine context into the indexes it constructs. Cancellation therefore propagates instead of completing CPU work for a screen refresh that has already been superseded. The index still uses one copied row snapshot and preserves its existing query behavior.
 
-Added focused unit coverage for normalized text search, exact decimal coordinate matching, paging, and cancellation during index construction.
+Added focused unit coverage for normalized text search, exact decimal coordinate matching, paging, and cancellation during index construction. Extended the existing Super Lab `Cycle093Checks.kt` host regression with an explicit cancellation test against a 1,024-row index, asserting that cancellation occurs after the bounded copy batch rather than after full indexing.
 
 ## Validation
 
 - `git diff --check`: PASS.
 - `./gradlew --version`: BLOCKED — no Java executable is installed and `JAVA_HOME` is unset.
+- `bash scripts/local/check-cycle-093.sh`: BLOCKED — `kotlinc` is not installed.
 - Focused Android/JVM unit test: NOT_RUN — blocked by the missing JDK; no Gradle test task could start.
 - Android lint, device/emulator validation: NOT_RUN.
 - APK/AAB build: NOT_RUN by instruction.
@@ -29,6 +30,7 @@ No test, build, or runtime result is claimed beyond the checks above. No externa
 - `app/src/main/java/ru/dikora/app/data/core/OfflineSearch.kt`
 - `app/src/main/java/ru/dikora/app/ui/screens/OfflineCenterScreen.kt`
 - `app/src/test/java/ru/dikora/app/data/core/OfflineSearchTest.kt`
+- `scripts/local/Cycle093Checks.kt`
 - `research/reports/2026-12-16_OFFLINE_INDEX_CANCELLATION_001.md`
 
 ## Remaining work / continuation

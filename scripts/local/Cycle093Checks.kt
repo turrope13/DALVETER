@@ -28,6 +28,16 @@ fun main() {
         var calls = 0
         check(runCatching { index.search("неизвестное") { if (++calls == 5) throw CancellationException() } }.exceptionOrNull() is CancellationException)
     }
+    test("cancellation while building a large local index") {
+        var checks = 0
+        val failure = runCatching {
+            OfflineIndex((1..1024).toList(), checkBuildActive = {
+                if (++checks == 5) throw CancellationException("superseded")
+            }) { sequenceOf("saved record $it") }
+        }.exceptionOrNull()
+        check(failure is CancellationException)
+        check(checks == 5) // Rows are checked at 0, 64, 128, 192, and 256.
+    }
     test("single term lazy short circuit") { check(LocalTextQuery("ёлка").matches(sequence { yield("Елка"); error("unneeded field") })) }
     test("multi term lazy short circuit") { check(LocalTextQuery("ель берег ель").matches(sequence { yield("Берег"); yield("Ель"); error("unneeded field") })) }
     test("multi-term across fields") { check(LocalTextQuery("река лодка").matches(sequenceOf("РЕКА", "моя лодка"))) }
