@@ -1,11 +1,12 @@
 name: DALVETER emulator smoke
 on:
   push:
-    branches: [development/release-integration-20261216]
+    branches: [development/release-integration-20261216, development/knowledge-art-20261216]
     paths:
       - '.github/workflows/dalveter-emulator-smoke.yml'
       - 'scripts/ci/emulator_smoke.py'
       - 'scripts/ci/test_emulator_smoke.py'
+      - 'app/src/main/java/ru/dikora/app/ui/screens/KnowledgeScreen.kt'
   workflow_dispatch:
 permissions:
   contents: read

@@ -53,3 +53,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## KNOWLEDGE-RECOVERY-001 (isolated candidate)
 - [Report](reports/2026-12-16_KNOWLEDGE_RECOVERY_001.md). Bundled asset catalogue now retries failure and caches validated success only; three regression cases. Integration base 997bd817321ad726ff7bb4beb65a679b620bc376. Android/Detekt pending. Emulator root cause unconfirmed. This branch is not merged into PR #7.
+
+## KNOWLEDGE-ART-001 — combined validation candidate
+- [Report](reports/2026-12-16_KNOWLEDGE_ART_001.md). Android 49743745947 PASS (1246/1247), packaged manifest PASS; knowledge recovery 49744248544 PASS (1249/1250), manifest PASS. Emulator 49743746024 fails due to ART VerifyError in KnowledgeScreen; actual crash evidence retrieved from artifact 16973637747. Split screen into non-inline Compose slots; fix root knowledge smoke marker, preserve screen content and state. Stage verified field arithmetic source/test from PR #10 and recovery from PR #11 in isolated candidate. New Android/ART/host/Detekt pending. Not merged into PR #7 or main.

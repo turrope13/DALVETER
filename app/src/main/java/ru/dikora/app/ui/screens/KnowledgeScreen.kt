@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -647,7 +648,8 @@ fun KnowledgeScreen(
     var searchPanelOpen by rememberSaveable { mutableStateOf(false) }
     var catalogueOverviewOpen by rememberSaveable { mutableStateOf(false) }
     val rootCatalogue = selectedEntry == null && selectedCollectionId == null && !showArticleResults
-    Column(Modifier.fillMaxSize()) {
+    KnowledgeScreenLayout(
+        header = {
         if (rootCatalogue) {
             Surface(color = DikoraPalette.ForestGreen, shape = RoundedCornerShape(bottomStart = 14.dp, bottomEnd = 14.dp)) {
                 Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -684,6 +686,8 @@ fun KnowledgeScreen(
                 onRetry = { editingCollection = null; collectionEditorOpen = true }
             )
         }
+        },
+        filters = {
         if (selectedEntry == null && selectedCollectionId == null && (!rootCatalogue || searchPanelOpen)) {
             OutlinedTextField(
                 value = query,
@@ -750,6 +754,7 @@ fun KnowledgeScreen(
                 FilterChip(selected = showAdvancedFilters, onClick = { showAdvancedFilters = !showAdvancedFilters }, label = { Text(if (showAdvancedFilters) "Скрыть фильтры" else "Фильтры") })
             }
             if (showAdvancedFilters) {
+                KnowledgeDialogContent {
                 Row(
                     Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = DikoraTokens.pageGutterCompact),
                     horizontalArrangement = Arrangement.spacedBy(4.dp)
@@ -805,6 +810,7 @@ fun KnowledgeScreen(
                     OutlinedTextField(value = seasonQuery, onValueChange = { seasonQuery = it }, modifier = Modifier.fillMaxWidth(), singleLine = true, label = { Text("Сезон / период") }, placeholder = { Text("Сезонные заметки") })
                 }
                 Text("Фильтры региона и сезона ищут только в записанных полях каталога; они не определяют границы или актуальные сроки автоматически.", modifier = Modifier.padding(horizontal = DikoraTokens.pageGutterCompact), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
             }
             if (selectedSection != null || hasActiveFilters) {
                 TextButton(
@@ -817,6 +823,8 @@ fun KnowledgeScreen(
             }
         }
 
+        },
+        body = {
         if (selectedEntry != null) {
             KnowledgeReader(
                 entry = selectedEntry,
@@ -1143,9 +1151,11 @@ fun KnowledgeScreen(
                 }
             }
         }
-        SnackbarHost(hostState = snackbar, modifier = Modifier.align(Alignment.CenterHorizontally))
-    }
+        },
+        snackbar = snackbar
+    )
 
+    KnowledgeDialogContent {
     if (collectionEditorOpen) {
         CollectionEditorDialog(
             repository = collectionsRepository,
@@ -1242,6 +1252,30 @@ fun KnowledgeScreen(
             dismissButton = { TextButton(onClick = { deleteCollectionTarget = null }, enabled = !collectionMutationInProgress) { Text("Отмена") } }
         )
     }
+    }
+}
+
+// These deliberately non-inline composition boundaries keep the screen's generated
+// DEX method smaller. Keep state and callbacks in KnowledgeScreen; no extra layout
+// or state owner is introduced. Validate on ART, not only on JVM/Robolectric.
+@Composable
+private fun KnowledgeScreenLayout(
+    header: @Composable () -> Unit,
+    filters: @Composable () -> Unit,
+    body: @Composable ColumnScope.() -> Unit,
+    snackbar: SnackbarHostState
+) {
+    Column(Modifier.fillMaxSize()) {
+        header()
+        filters()
+        body()
+        SnackbarHost(hostState = snackbar, modifier = Modifier.align(Alignment.CenterHorizontally))
+    }
+}
+
+@Composable
+private fun KnowledgeDialogContent(content: @Composable () -> Unit) {
+    content()
 }
 
 @Composable
