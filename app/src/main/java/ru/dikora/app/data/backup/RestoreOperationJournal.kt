@@ -30,6 +30,11 @@ internal class RestoreOperationJournal(private val directory: File) {
         // AtomicFile may discard an unfinished .new file during openRead.
         // Without a committed base or legacy backup, its presence is ambiguous.
         val paths = inspectRestoreJournalPaths(directory.toPath())
+        // AtomicFile gives a legacy .bak precedence and can overwrite the base on read.
+        // When both records exist, do not discard either or infer that startup is safe.
+        if (paths.base && paths.backup) {
+            throw IOException("Conflicting restore journal records")
+        }
         if (!paths.base && !paths.backup && paths.pending) {
             throw IOException("Uncommitted restore journal")
         }
@@ -65,7 +70,10 @@ internal class RestoreOperationJournal(private val directory: File) {
     }
 
     private fun validateJournalPaths() {
-        inspectRestoreJournalPaths(directory.toPath())
+        val paths = inspectRestoreJournalPaths(directory.toPath())
+        if (paths.base && paths.backup) {
+            throw IOException("Conflicting restore journal records")
+        }
     }
 
     private fun persist(record: Record) {
