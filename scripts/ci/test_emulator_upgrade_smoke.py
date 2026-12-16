@@ -1,5 +1,6 @@
 """Host tests for the upgrade harness safeguards."""
 import unittest
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from unittest.mock import patch
 
@@ -7,6 +8,18 @@ import emulator_upgrade_smoke as upgrade
 
 
 class UpgradeHarnessTest(unittest.TestCase):
+    def test_scroll_uses_app_vertical_viewport_not_other_windows_or_filter_rows(self):
+        root = ET.fromstring("""
+          <hierarchy>
+            <node package="another.app" scrollable="true" bounds="[0,0][1080,2400]"/>
+            <node package="ru.dikora.app" scrollable="true" bounds="[0,240][1050,380]"/>
+            <node package="ru.dikora.app" scrollable="true" bounds="[20,500][1040,2240]"/>
+          </hierarchy>
+        """)
+        self.assertEqual(upgrade.vertical_scroll_box(root), (20, 500, 1040, 2240))
+        root.remove(root[-1])
+        self.assertIsNone(upgrade.vertical_scroll_box(root))
+
     def test_reads_both_signer_formats_and_ignores_stamp(self):
         digest = "ab" * 32
         old = f"Signer #1 certificate SHA-256 digest: {digest}\n"

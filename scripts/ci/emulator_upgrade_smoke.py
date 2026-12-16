@@ -52,11 +52,38 @@ def wait_labels(*wanted):
     return ui.wait_for(lambda root: set(wanted) <= ui.labels(root), context=", ".join(wanted))
 
 
+def vertical_scroll_box(root):
+    candidates = []
+    for node in root.iter("node"):
+        if node.get("package") != ui.PACKAGE or node.get("scrollable") != "true":
+            continue
+        bounds = re.fullmatch(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", node.get("bounds", ""))
+        if not bounds:
+            continue
+        x1, y1, x2, y2 = map(int, bounds.groups())
+        width, height = x2 - x1, y2 - y1
+        if width > 0 and height >= max(120, width // 2):
+            candidates.append((width * height, (x1, y1, x2, y2)))
+    return max(candidates)[1] if candidates else None
+
+
 def plan_details():
     ui.tap("План")
-    wait_labels(TITLE)
-    ui.tap(TITLE)
-    return wait_labels(TITLE, REMOVE_FAVORITE)
+    root = wait_labels("Создать план", "Найдено: 1")
+    for attempt in range(6):
+        target = ui.point(root, TITLE)
+        if target is not None:
+            ui.adb("shell", "input", "tap", *map(str, target))
+            return wait_labels(TITLE, REMOVE_FAVORITE)
+        box = vertical_scroll_box(root)
+        if box is None or attempt == 5:
+            break
+        x1, y1, x2, y2 = box
+        x = (x1 + x2) // 2
+        height = y2 - y1
+        ui.adb("shell", "input", "swipe", str(x), str(y1 + height * 3 // 4), str(x), str(y1 + height // 4), "400")
+        root = ui.wait_for(lambda tree: not ui.home(tree) and "Создать план" in ui.labels(tree))
+    raise AssertionError(f"Synthetic plan card not visible after bounded scrolling: {sorted(ui.labels(root))[:40]!r}")
 
 
 def seed():
