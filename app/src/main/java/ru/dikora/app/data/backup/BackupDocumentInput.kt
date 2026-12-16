@@ -1,5 +1,8 @@
 package ru.dikora.app.data.backup
 
+import android.content.ContentResolver
+import android.net.Uri
+import java.io.FileNotFoundException
 import java.io.FilterInputStream
 import java.io.IOException
 import java.io.InputStream
@@ -60,4 +63,43 @@ internal class BackupDocumentInput(
             throw BackupDocumentAccessException("Не удалось завершить чтение выбранного архива.", error)
         }
     }
+}
+
+private const val DOCUMENT_UNAVAILABLE = "Выбранный архив больше недоступен. Выберите его заново."
+private const val DOCUMENT_DENIED = "Нет доступа к выбранному архиву. Выберите его заново."
+private const val DOCUMENT_OPEN_FAILED = "Не удалось открыть выбранный архив. Выберите его заново."
+
+internal suspend fun <T> withSelectedBackup(
+    resolver: ContentResolver,
+    uri: Uri,
+    checkCancellation: () -> Unit,
+    operation: suspend (InputStream) -> T,
+): T = BackupDocumentInput(openSelectedBackup(resolver, uri, checkCancellation), checkCancellation).use { input ->
+    checkCancellation()
+    val result = operation(input)
+    input.checkProviderAccess()
+    result
+}
+
+private fun openSelectedBackup(
+    resolver: ContentResolver,
+    uri: Uri,
+    checkCancellation: () -> Unit,
+): InputStream {
+    checkCancellation()
+    val input = try {
+        resolver.openInputStream(uri)
+    } catch (error: FileNotFoundException) {
+        failOpen(DOCUMENT_UNAVAILABLE, error, checkCancellation)
+    } catch (error: SecurityException) {
+        failOpen(DOCUMENT_DENIED, error, checkCancellation)
+    } catch (error: IOException) {
+        failOpen(DOCUMENT_OPEN_FAILED, error, checkCancellation)
+    }
+    return input ?: failOpen(DOCUMENT_UNAVAILABLE, null, checkCancellation)
+}
+
+private fun failOpen(message: String, cause: Exception?, checkCancellation: () -> Unit): Nothing {
+    checkCancellation()
+    throw BackupDocumentAccessException(message, cause)
 }

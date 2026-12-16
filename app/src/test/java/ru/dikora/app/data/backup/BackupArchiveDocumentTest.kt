@@ -48,6 +48,24 @@ class BackupArchiveDocumentTest {
     }
 
     @Test
+    fun providerOpenFailureIsReportedWithoutRetryOrStaging() = runBlocking {
+        val before = stagingDirs()
+        val privateDetail = "synthetic private provider open"
+        var openAttempts = 0
+        shadowOf(context.contentResolver).registerInputStreamSupplier(uri) {
+            openAttempts++
+            throw IOException(privateDetail)
+        }
+
+        val failure = manager.restore(uri, BackupRestoreMode.MERGE_ADD_NEW).exceptionOrNull()
+        assertTrue(failure is IOException)
+        assertEquals("Не удалось открыть выбранный архив. Выберите его заново.", failure?.message)
+        assertFalse(failure?.message.orEmpty().contains(privateDetail))
+        assertEquals(1, openAttempts)
+        assertEquals(before, stagingDirs())
+    }
+
+    @Test
     fun readableButInvalidDocumentIsClosedAndCannotChangeData() = runBlocking {
         val before = stagingDirs()
         val prefs = context.getSharedPreferences("test-backup-document", 0)
