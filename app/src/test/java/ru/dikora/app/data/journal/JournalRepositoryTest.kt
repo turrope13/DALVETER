@@ -4,6 +4,7 @@ import android.Manifest
 import android.app.Application
 import android.content.Context
 import android.content.pm.PackageManager
+import android.database.sqlite.SQLiteException
 import android.net.Uri
 import androidx.test.core.app.ApplicationProvider
 import ru.dikora.app.data.PlaceLinkChange
@@ -353,8 +354,11 @@ class JournalRepositoryTest {
                 listOf(Uri.parse("content://test/photo/new-one"), Uri.parse("content://test/photo/new-two")))
         }.exceptionOrNull()
 
-        assertTrue(failure?.message.orEmpty().contains("forced_journal_photo_insert_failure"))
-        assertTrue(failure?.suppressed?.contains(cleanupError) == true)
+        assertTrue("Expected a SQLite write failure but got: $failure", failure is SQLiteException)
+        assertTrue(
+            "Expected the exact cleanup exception to be suppressed by $failure; actual: ${failure?.suppressed?.toList()}",
+            failure?.suppressed?.any { it === cleanupError } == true
+        )
         assertEquals(event, database.journalDao().getEvent(event.id))
         assertEquals(listOf(originalPhoto), database.journalDao().getEventPhotos(event.id))
         assertEquals(setOf("test-3.jpg"), photoStore.deleted)
