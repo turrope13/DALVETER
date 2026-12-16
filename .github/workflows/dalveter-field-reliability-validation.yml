@@ -8,6 +8,8 @@ on:
       - 'scripts/**'
       - 'gradle/**'
       - '*.gradle.kts'
+  pull_request:
+    branches: [main]
 permissions:
   contents: read
 
@@ -32,17 +34,14 @@ jobs:
         run: |
           set -euo pipefail
           git rev-parse HEAD
-          args=(--no-daemon --continue --console=plain -PdalveterNativeAi=false
-            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
-            :app:testDebugUnitTest :app:lintDebug)
-          bash gradlew "${args[@]}" --dry-run | tee "$RUNNER_TEMP/candidate-tasks.txt"
+          bash gradlew --no-daemon --continue --console=plain -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 :app:testDebugUnitTest :app:lintDebug --dry-run | tee "$RUNNER_TEMP/candidate-tasks.txt"
           grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/candidate-tasks.txt"
           grep -q '^:app:lintDebug SKIPPED$' "$RUNNER_TEMP/candidate-tasks.txt"
           if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/candidate-tasks.txt"; then
             exit 1
           fi
           bash scripts/ci/cache-robolectric-sdks.sh
-          bash gradlew "${args[@]}"
+          bash gradlew --no-daemon --continue --console=plain -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 :app:testDebugUnitTest :app:lintDebug
       - name: Verify package absence and record XML evidence
         if: always() && !cancelled()
         shell: bash
