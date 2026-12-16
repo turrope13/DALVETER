@@ -18,4 +18,4 @@
 3. Доказать на синтетических Room + SharedPreferences + media примерах: отклонение/неопределённость любого модуля, readback несовпадение, прерывания фаз и перезапуск, восстановление только baseline и запрет открытия live stores до подтверждения. Не обещать атомарность разнородных хранилищ по результатам этой матрицы.
 4. Только после интеграционной верификации адаптеров и отдельных устройств/версий обсуждать изменение public gate. До этого оба публичных режима обязаны оставаться fail-closed до любых пользовательских записей.
 
-CI: PENDING. Точный scoped Android JVM/Robolectric, без APK/AAB. Реальный процесс kill/restart, device, production-мультистор и релиз: NOT_RUN.
+[CI #49915382766](https://github.com/turrope13/DALVETER/actions/runs/49915382766): **41 PASS, 0 FAIL, 0 SKIP** на `93b1d0f41bd1b97269df2858b25808a1ecdc04fb`. Android JVM/Robolectric: обе новые synthetic проверки, прежние coordinator/protocol/startup/journal и два публичных fail-closed регресса. Сухой граф и отсутствие APK/AAB проверены. Последующий commit меняет только этот отчёт. Реальный процесс kill/restart, device, production-мультистор и релиз: NOT_RUN.
