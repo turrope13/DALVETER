@@ -487,19 +487,6 @@ object ExportImageVerifier {
         header.size >= 4 && ((ascii(header, 0, 2) == "II" && u8(header[2]) == 42 && u8(header[3]) == 0) ||
             (ascii(header, 0, 2) == "MM" && u8(header[2]) == 0 && u8(header[3]) == 42))
 
-    private fun drain(input: InputStream) {
-        val buffer = ByteArray(16 * 1024)
-        try {
-            while (true) {
-                val count = input.read(buffer)
-                if (count < 0) return
-                if (count == 0) throw IOException("Чтение фотографии остановилось.")
-            }
-        } catch (error: IOException) {
-            throw ExportSourceReadException("Не удалось дочитать фотографию после системной проверки.", error)
-        }
-    }
-
     private fun readAtMost(input: InputStream, max: Int): ByteArray {
         val output = java.io.ByteArrayOutputStream(max)
         val buffer = ByteArray(minOf(max, 1024))

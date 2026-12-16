@@ -61,10 +61,10 @@ internal fun spoolBackupSnapshot(
                 val remaining = maxBytes - total
                 val requested = if (remaining >= buffer.size) buffer.size else remaining.toInt() + 1
                 val count = input.read(buffer, 0, requested)
+                checkCancellation()
                 if (count == -1) break
                 if (count <= 0 || count > requested) throw IOException("Чтение архива остановилось или вернуло неверный размер.")
                 if (count.toLong() > remaining) throw IllegalStateException("Размер архива превышает допустимый лимит ($maxBytes байт).")
-                checkCancellation()
                 bytes.clear()
                 bytes.limit(count)
                 while (bytes.hasRemaining()) {

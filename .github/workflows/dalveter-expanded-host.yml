@@ -1,7 +1,7 @@
 name: DALVETER expanded host regression
 on:
   push:
-    branches: [development/github-super-lab-20261215, development/data-safety-20261215, development/place-integrity-20261215, development/safety-checklists-20261215, development/release-integration-20261216, development/map-coverage-20261216, development/storage-debt-20261216, development/knowledge-art-20261216, development/weather-json-20261216, development/connect-cancel-20261216, development/release-candidate-20261216, development/reliability-batch-20261216]
+    branches: [development/github-super-lab-20261215, development/data-safety-20261215, development/place-integrity-20261215, development/safety-checklists-20261215, development/release-integration-20261216, development/map-coverage-20261216, development/storage-debt-20261216, development/knowledge-art-20261216, development/weather-json-20261216, development/connect-cancel-20261216, development/release-candidate-20261216, development/reliability-batch-20261216, development/data-safety-batch-20261216]
     paths:
       - '.github/workflows/dalveter-expanded-host.yml'
       - 'research/run_expanded_host.py'

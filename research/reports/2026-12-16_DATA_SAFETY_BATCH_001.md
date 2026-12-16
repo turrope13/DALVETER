@@ -1,0 +1,3 @@
+# DATA-SAFETY-BATCH-001
+
+Base ceb133aa1f49e6403203dad7f3dfd2b017fd8c8b (PR #22). Parent Detekt 49775730088 FAIL 13983/14037 solely UnusedPrivateMember 25/24. Remove obsolete drain helper after snapshot refactor. Grok narrowed catches to CharacterCodingException but guardBackupJson throws IOException; restore IOException handling in module and portable contract parsing, retaining specific JSON/argument catches. Add matching-digest malformed module regression. Move snapshot cancellation check immediately after read including EOF; add host cleanup regression. No schema change, no threshold increase, no suppression. Existing Kotlin/JVM host and Android checks reused, no new dependencies. Context Mode unavailable. Android/host/Detekt pending. No main merge or publication.
