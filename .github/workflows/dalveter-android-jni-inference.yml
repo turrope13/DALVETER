@@ -1,7 +1,5 @@
 name: DALVETER Android JNI inference smoke
 on:
-  push:
-    branches: [validation/android-jni-runtime-smoke-20261217]
   pull_request:
     paths:
       - '.github/workflows/dalveter-android-jni-inference.yml'
