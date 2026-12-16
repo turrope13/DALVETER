@@ -1,6 +1,7 @@
 package ru.dikora.app.data.backup
 
 import android.net.Uri
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -69,6 +70,19 @@ class BackupArchiveDocumentTest {
         assertEquals(before, stagingDirs())
         assertEquals("keep", prefs.getString("sentinel", null))
         assertFalse(context.filesDir.resolve("snapshot.dikora").exists())
+    }
+
+    @Test
+    fun cancellationFromDocumentProviderIsNotReturnedAsRestoreFailure() = runBlocking {
+        val before = stagingDirs()
+        shadowOf(context.contentResolver).registerInputStreamSupplier(uri) {
+            throw CancellationException("document selection interrupted")
+        }
+
+        val failure = runCatching { manager.restore(uri, BackupRestoreMode.MERGE_ADD_NEW) }.exceptionOrNull()
+        assertTrue(failure is CancellationException)
+        assertEquals("document selection interrupted", failure?.message)
+        assertEquals(before, stagingDirs())
     }
 
     private fun stagingDirs() = context.cacheDir.list().orEmpty().filter { it.startsWith("restore-staging-") }.toSet()

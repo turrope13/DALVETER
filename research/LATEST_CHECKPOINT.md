@@ -68,3 +68,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## BACKUP-PROVIDER-CANCEL-001
 - [Отчёт](reports/2026-12-16_BACKUP_PROVIDER_CANCEL_001.md): отмена чтения резервной копии больше не подменяется ошибкой провайдера или лимита размера. Kotlin/JVM 84/84, три группы SUPER LAB PASS. [GitHub Actions](https://github.com/turrope13/DALVETER/actions/runs/49810074995): PASS (8/8 задач) на `750585aad5f54b8ac9981759d93cd606285fbd32`; APK/AAB и телефон: NOT_RUN. База `760e9a9`, рабочая ветка `development/backup-provider-cancel-20261216`.
+
+## BACKUP-DOCUMENT-PROVIDER-001
+- [Отчёт](reports/2026-12-16_BACKUP_DOCUMENT_PROVIDER_001.md): отозванный доступ и отсутствующий документ разделены с ошибками содержимого; восстановление остаётся закрыто до доказанной безопасной записи. [RED](https://github.com/turrope13/DALVETER/actions/runs/49811833319): 2 ожидаемые ошибки из 94 тестов; GREEN: PENDING. APK/AAB и телефон: NOT_RUN.
