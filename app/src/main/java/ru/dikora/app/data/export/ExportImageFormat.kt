@@ -46,6 +46,20 @@ object ExportImageVerifier {
     internal const val MAX_ENCODED_IMAGE_BYTES = 16L * 1024 * 1024
     private const val MAX_FTYP_BOX_BYTES = 4096
     private const val MAX_BMP_HEADER_BYTES = 4096
+    private const val BMP_FILE_HEADER = 14
+    private const val BMP_MIN_BYTES = 26L
+    private const val BMP_DIB_OS2 = 12L
+    private const val BMP_DIB_INFO = 40L
+    private const val BMP_DIB_SIZE_BYTES = 4
+    private const val BMP_WIDTH_OFFSET = 4
+    private const val BMP_OS2_HEIGHT_OFFSET = 6
+    private const val BMP_HEIGHT_OFFSET = 8
+    private const val BMP_PLANES_OFFSET = 12
+    private const val BMP_BITCOUNT_OFFSET = 14
+    private const val BMP_COMPRESSION_OFFSET = 16
+    private const val BMP_PLANES_REQUIRED = 1
+    private val BMP_BIT_COUNTS = setOf(1, 4, 8, 16, 24, 32)
+    private val BMP_ALLOWED_COMPRESSION = setOf(0L, 3L)
     private const val MAX_DECODED_EDGE = 1024
     private const val MAX_SOURCE_EDGE = 100_000
     private const val MAX_SOURCE_PIXELS = 100_000_000L
@@ -422,17 +436,44 @@ object ExportImageVerifier {
     }
 
     private fun verifyBmpHeader(input: BufferedInputStream, fileLength: Long?) {
-        if (fileLength == null || fileLength < 26L) unsupported("BMP файл слишком короткий для заголовка.")
+        if (fileLength == null || fileLength < BMP_MIN_BYTES) unsupported("BMP файл слишком короткий для заголовка.")
         input.mark(MAX_BMP_HEADER_BYTES)
-        val first = readExactly(input, 18)
-        val declaredSize = u32le(first, 2)
-        val pixelOffset = u32le(first, 10)
-        val dibSize = u32le(first, 14)
-        if (declaredSize != fileLength || dibSize < 12L || dibSize > MAX_BMP_HEADER_BYTES ||
-            14L + dibSize > fileLength || pixelOffset < 14L + dibSize || pixelOffset >= fileLength) {
+        val prefix = readExactly(input, BMP_FILE_HEADER + BMP_DIB_SIZE_BYTES)
+        val declaredSize = u32le(prefix, 2)
+        val pixelOffset = u32le(prefix, 10)
+        val dibSize = u32le(prefix, 14)
+        if (declaredSize != fileLength || dibSize < BMP_DIB_OS2 || dibSize > MAX_BMP_HEADER_BYTES ||
+            BMP_FILE_HEADER + dibSize > fileLength || pixelOffset < BMP_FILE_HEADER + dibSize || pixelOffset >= fileLength) {
             unsupported("BMP заголовок или заявленная длина файла некорректны.")
         }
+        val dibRest = readExactly(input, (dibSize - BMP_DIB_SIZE_BYTES).toInt())
+        val dib = prefix.copyOfRange(BMP_FILE_HEADER, BMP_FILE_HEADER + BMP_DIB_SIZE_BYTES) + dibRest
+        val width = bmpWidth(dib, dibSize)
+        val height = bmpHeight(dib, dibSize)
+        if (width <= 0L || height <= 0L || width > MAX_SOURCE_EDGE || height > MAX_SOURCE_EDGE ||
+            width * height > MAX_SOURCE_PIXELS) {
+            unsupported("Размер или геометрия BMP превышают лимит проверки.")
+        }
+        if (dibSize >= BMP_DIB_INFO && !bmpEncodingSupported(dib)) {
+            unsupported("BMP использует неподдерживаемое сжатие или глубину цвета.")
+        }
         input.reset()
+    }
+
+    private fun bmpWidth(dib: ByteArray, dibSize: Long): Long =
+        if (dibSize == BMP_DIB_OS2) u16le(dib, BMP_WIDTH_OFFSET).toLong() else i32le(dib, BMP_WIDTH_OFFSET).toLong()
+
+    private fun bmpHeight(dib: ByteArray, dibSize: Long): Long {
+        val raw = if (dibSize == BMP_DIB_OS2) u16le(dib, BMP_OS2_HEIGHT_OFFSET).toLong() else i32le(dib, BMP_HEIGHT_OFFSET).toLong()
+        if (raw == Long.MIN_VALUE) unsupported("Высота BMP некорректна.")
+        return kotlin.math.abs(raw)
+    }
+
+    private fun bmpEncodingSupported(dib: ByteArray): Boolean {
+        val planes = u16le(dib, BMP_PLANES_OFFSET)
+        val bitCount = u16le(dib, BMP_BITCOUNT_OFFSET)
+        val compression = u32le(dib, BMP_COMPRESSION_OFFSET)
+        return planes == BMP_PLANES_REQUIRED && bitCount in BMP_BIT_COUNTS && compression in BMP_ALLOWED_COMPRESSION
     }
 
     private fun detectIsoBmff(input: BufferedInputStream, fileLength: Long?): ExportImageFormat {
@@ -523,6 +564,11 @@ object ExportImageVerifier {
     }
 
     private fun u8(value: Byte): Int = value.toInt() and 0xff
+    private fun u16le(bytes: ByteArray, offset: Int): Int =
+        u8(bytes[offset]) or (u8(bytes[offset + 1]) shl 8)
+    private fun i32le(bytes: ByteArray, offset: Int): Int =
+        (u8(bytes[offset]) or (u8(bytes[offset + 1]) shl 8) or
+            (u8(bytes[offset + 2]) shl 16) or (u8(bytes[offset + 3]) shl 24))
     private fun u32le(bytes: ByteArray, offset: Int): Long =
         u8(bytes[offset]).toLong() or (u8(bytes[offset + 1]).toLong() shl 8) or
             (u8(bytes[offset + 2]).toLong() shl 16) or (u8(bytes[offset + 3]).toLong() shl 24)

@@ -104,3 +104,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## RESTORE-CANCEL-BATCH-001
 - [Report](reports/2026-12-16_RESTORE_CANCEL_BATCH_001.md). Cooperative cancellation at read/EOF, force and final evidence boundaries in four restore components. Two host regressions. Parent Detekt PASS. New checks pending.
+
+## BMP-HEADER-001
+- [Report](reports/2026-12-16_BMP_HEADER_001.md). Export BMP probe now checks geometry, compression and bit depth. One new JUnit method, NOT_RUN here. Local Detekt 13990/14037, no rule increase. Branched from restore-cancel tip. main unchanged.
