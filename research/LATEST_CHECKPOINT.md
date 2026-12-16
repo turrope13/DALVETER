@@ -1,3 +1,8 @@
+## OVERNIGHT-RELEASE-PREPARATION-CANDIDATE-006 — 17 декабря 2026
+
+- Draft поверх #95 `da8a4518d2c2ac42fdea1ee8aae03b9773530419`: перенос проверок #94 с сохранением exact candidate ref, без app changes; [отчёт](reports/2026-12-17_OVERNIGHT_RELEASE_PREPARATION_CANDIDATE_006.md), [чек-лист #96](../docs/rustore/RELEASE_PREPARATION_CHECKLIST_2026-12-17.md).
+- Точное статическое CI новой конфигурации: **PENDING**. Продуктовые проверки наследуются только от `99abbeb3`. Требуемые проверки branch protection, выпуск и публикация не настраивались.
+
 ## OVERNIGHT-KNOWLEDGE-RECEIPTS-NOTICES-CANDIDATE-005 — 17 декабря 2026
 
 - Сводный draft на `1a2b0f94674da7feb41754b9ed85dab75d198606` (#85): поиск подборок #88, кумулятивные внутренние квитанции #86/#89/#90, доступность темы #91, локальные лицензии #92. [Отчёт и Git blobs](reports/2026-12-17_OVERNIGHT_KNOWLEDGE_RECEIPTS_NOTICES_CANDIDATE_005.md).

@@ -41,13 +41,12 @@ jobs:
           set -euo pipefail
           mkdir -p candidate-manifest-evidence
           git rev-parse HEAD > candidate-manifest-evidence/commit.txt
-          args=(--no-daemon --console=plain -PdalveterNativeAi=false :app:processDebugMainManifest)
-          bash gradlew "${args[@]}" --dry-run | tee candidate-manifest-evidence/gradle-tasks.txt
+          bash gradlew --no-daemon --console=plain -PdalveterNativeAi=false :app:processDebugMainManifest --dry-run | tee candidate-manifest-evidence/gradle-tasks.txt
           grep -q '^:app:processDebugMainManifest SKIPPED$' candidate-manifest-evidence/gradle-tasks.txt
           if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' candidate-manifest-evidence/gradle-tasks.txt; then
             exit 1
           fi
-          bash gradlew "${args[@]}"
+          bash gradlew --no-daemon --console=plain -PdalveterNativeAi=false :app:processDebugMainManifest
           mapfile -t manifests < <(find app/build/intermediates/merged_manifest -type f -path '*/processDebugMainManifest/AndroidManifest.xml')
           test "${#manifests[@]}" -eq 1
           test ! -d app/build/outputs/apk && test ! -d app/build/outputs/bundle
