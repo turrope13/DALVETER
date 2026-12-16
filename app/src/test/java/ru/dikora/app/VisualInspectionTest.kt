@@ -11,6 +11,7 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import java.io.File
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.withContext
 import org.junit.Assert.assertSame
 import org.junit.Rule
@@ -22,11 +23,16 @@ import org.robolectric.annotation.GraphicsMode
 import ru.dikora.app.data.knowledge.*
 import ru.dikora.app.ui.screens.KnowledgeScreen
 import ru.dikora.app.ui.theme.DikoraTheme
+@OptIn(ExperimentalTestApi::class)
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk=[34],qualifiers="w392dp-h824dp-xhdpi")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class VisualInspectionTest {
-    @get:Rule val compose=createAndroidComposeRule<ComponentActivity>()
+    // Queue continuations resumed by real IO until the Compose/Robolectric main-thread pump.
+    @get:Rule
+    val compose = createAndroidComposeRule<ComponentActivity>(
+        effectContext = StandardTestDispatcher()
+    )
     @Test fun lynx()=render("mammal-eurasian-lynx",false)
     @Test fun mushroom()=render("fungi-funeral-bell",true)
     @Test fun gear()=render("gear-compass",true)
