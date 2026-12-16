@@ -173,6 +173,13 @@ class DikoraExportTest {
         assertProbeRejects(webpFile(animated + image))
     }
 
+    @Test fun bmpProbeRejectsUnsafeGeometryAndCompression() {
+        val valid = bmpFile(width = 2, height = 2, compression = 0)
+        assertEquals(ExportImageFormat.BMP, ExportImageVerifier.probe(source(valid)))
+        assertProbeRejects(bmpFile(width = 200_000, height = 2, compression = 0))
+        assertProbeRejects(bmpFile(width = 2, height = 2, compression = 1))
+    }
+
     @Test fun jpegProbeRequiresACompletedScan() {
         val image = jpegBytes()
         assertEquals(ExportImageFormat.JPEG, ExportImageVerifier.probe(source(image)))
@@ -503,6 +510,26 @@ class DikoraExportTest {
         return out
     }
 
+
+    private fun bmpFile(width: Int, height: Int, compression: Int): ByteArray {
+        val dib = 40
+        val pixelOffset = 14 + dib
+        val size = pixelOffset + 4
+        val out = ByteArray(size)
+        out[0] = 'B'.code.toByte(); out[1] = 'M'.code.toByte()
+        out[2] = size.toByte(); out[3] = (size ushr 8).toByte()
+        out[4] = (size ushr 16).toByte(); out[5] = (size ushr 24).toByte()
+        out[10] = pixelOffset.toByte(); out[11] = (pixelOffset ushr 8).toByte()
+        out[14] = dib.toByte()
+        out[18] = width.toByte(); out[19] = (width ushr 8).toByte()
+        out[20] = (width ushr 16).toByte(); out[21] = (width ushr 24).toByte()
+        out[22] = height.toByte(); out[23] = (height ushr 8).toByte()
+        out[24] = (height ushr 16).toByte(); out[25] = (height ushr 24).toByte()
+        out[26] = 1
+        out[28] = 24
+        out[30] = compression.toByte()
+        return out
+    }
     private fun assertProbeRejects(bytes: ByteArray) = assertRejectedProbe(source(bytes))
     private fun assertRejectedProbe(source: DikoraExportSource) {
         runCatching { ExportImageVerifier.probe(source) }
