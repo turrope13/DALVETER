@@ -51,6 +51,20 @@ object ExportImageVerifier {
     private const val WEBP_VP8X_RESERVED = 0xc1
     private const val WEBP_CANVAS_WIDTH = 4
     private const val WEBP_CANVAS_HEIGHT = 7
+    private const val WEBP_VP8_HEADER = 10
+    private const val WEBP_VP8_KEYFRAME_BIT = 1
+    private const val WEBP_VP8_SYNC_AT = 3
+    private const val WEBP_VP8_SYNC0 = 0x9d
+    private const val WEBP_VP8_SYNC1 = 0x01
+    private const val WEBP_VP8_SYNC2 = 0x2a
+    private const val WEBP_VP8_WIDTH_AT = 6
+    private const val WEBP_VP8_HEIGHT_AT = 8
+    private const val WEBP_VP8_DIM_MASK = 0x3fff
+    private const val WEBP_VP8L_HEADER = 5
+    private const val WEBP_VP8L_SIGNATURE = 0x2f
+    private const val WEBP_VP8L_DIM_MASK = 0x3fff
+    private const val WEBP_VP8L_HEIGHT_SHIFT = 14
+    private const val WEBP_VP8L_VERSION_SHIFT = 29
     private const val MAX_DECODED_EDGE = 1024
     private const val MAX_SOURCE_EDGE = 100_000
     private const val MAX_SOURCE_PIXELS = 100_000_000L
@@ -296,8 +310,15 @@ object ExportImageVerifier {
                 val pad = (chunkLength and 1L).toInt()
                 if (pad != 0) readExactly(input, pad)
                 offset += 8L + chunkLength + pad
+            } else if (type == "VP8 ") {
+                imageChunks++
+                verifyLossyWebp(input, chunkLength)
+                offset += 8L + consumeWebpPadding(input, chunkLength)
+            } else if (type == "VP8L") {
+                imageChunks++
+                verifyLosslessWebp(input, chunkLength)
+                offset += 8L + consumeWebpPadding(input, chunkLength)
             } else {
-                if (type == "VP8 " || type == "VP8L") imageChunks++
                 if (type == "ANIM" || type == "ANMF") unsupported("Анимированный WebP не поддерживается.")
                 skipExactly(input, paddedLength)
                 offset += 8L + paddedLength
@@ -388,6 +409,46 @@ object ExportImageVerifier {
     }
 
 
+
+    private fun consumeWebpPadding(input: InputStream, chunkLength: Long): Long {
+        val pad = (chunkLength and 1L).toInt()
+        if (pad != 0) readExactly(input, pad)
+        return chunkLength + pad
+    }
+
+    private fun verifyLossyWebp(input: InputStream, chunkLength: Long) {
+        if (chunkLength < WEBP_VP8_HEADER) unsupported("Заголовок VP8 усечён.")
+        val header = readExactly(input, WEBP_VP8_HEADER)
+        if (u8(header[0]) and WEBP_VP8_KEYFRAME_BIT != 0) unsupported("WebP без ключевого кадра не поддерживается.")
+        if (u8(header[WEBP_VP8_SYNC_AT]) != WEBP_VP8_SYNC0 ||
+            u8(header[WEBP_VP8_SYNC_AT + 1]) != WEBP_VP8_SYNC1 ||
+            u8(header[WEBP_VP8_SYNC_AT + 2]) != WEBP_VP8_SYNC2) {
+            unsupported("Сигнатура ключевого кадра VP8 не совпадает.")
+        }
+        val width = u16le(header, WEBP_VP8_WIDTH_AT) and WEBP_VP8_DIM_MASK
+        val height = u16le(header, WEBP_VP8_HEIGHT_AT) and WEBP_VP8_DIM_MASK
+        rejectWebpPixels(width, height)
+        skipExactly(input, chunkLength - WEBP_VP8_HEADER)
+    }
+
+    private fun verifyLosslessWebp(input: InputStream, chunkLength: Long) {
+        if (chunkLength < WEBP_VP8L_HEADER) unsupported("Заголовок VP8L усечён.")
+        val header = readExactly(input, WEBP_VP8L_HEADER)
+        if (u8(header[0]) != WEBP_VP8L_SIGNATURE) unsupported("Сигнатура VP8L не совпадает.")
+        val packed = u8(header[1]) or (u8(header[2]) shl 8) or (u8(header[3]) shl 16) or (u8(header[4]) shl 24)
+        if (packed ushr WEBP_VP8L_VERSION_SHIFT != 0) unsupported("Версия VP8L не поддерживается.")
+        val width = (packed and WEBP_VP8L_DIM_MASK) + 1
+        val height = ((packed ushr WEBP_VP8L_HEIGHT_SHIFT) and WEBP_VP8L_DIM_MASK) + 1
+        rejectWebpPixels(width, height)
+        skipExactly(input, chunkLength - WEBP_VP8L_HEADER)
+    }
+
+    private fun rejectWebpPixels(width: Int, height: Int) {
+        if (width !in 1..MAX_SOURCE_EDGE || height !in 1..MAX_SOURCE_EDGE || width.toLong() * height > MAX_SOURCE_PIXELS) {
+            unsupported("Размер кадра WebP превышает лимит проверки.")
+        }
+    }
+
     private fun webp24(bytes: ByteArray, offset: Int): Int =
         u8(bytes[offset]) or (u8(bytes[offset + 1]) shl 8) or (u8(bytes[offset + 2]) shl 16)
 
@@ -431,6 +492,7 @@ object ExportImageVerifier {
     }
 
     private fun u8(value: Byte): Int = value.toInt() and 0xff
+    private fun u16le(bytes: ByteArray, offset: Int): Int = u8(bytes[offset]) or (u8(bytes[offset + 1]) shl 8)
     private fun u32le(bytes: ByteArray, offset: Int): Long =
         u8(bytes[offset]).toLong() or (u8(bytes[offset + 1]).toLong() shl 8) or
             (u8(bytes[offset + 2]).toLong() shl 16) or (u8(bytes[offset + 3]).toLong() shl 24)

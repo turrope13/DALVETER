@@ -149,3 +149,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## NATIVE-INPUT-SAFETY-001 (isolated candidate)
 - [Report](reports/2026-12-16_NATIVE_INPUT_SAFETY_001.md). Validate bounded nativeEval input before JNI prefix copy; no full-array pin; remove local path from own model-loading logs. Ten added direct/boundary assertions; exact llama/NDK headers for source compiler and Cppcheck, activate agent-kit integrity. CI on `c869865f2230`: native ASan/UBSan, host/ARM64 JNI syntax and Cppcheck PASS (17 assertions, 10000 random, 11 boundary), Gitleaks/provenance PASS. Research integrity and Actionlint PASS on prior unchanged-workflow SHA. No APK/AAB or main merge; actual device inference NOT_RUN.
+
+## WEBP-BITSTREAM-001
+- [Report](reports/2026-12-16_WEBP_BITSTREAM_001.md). WebP probe now checks VP8 and VP8L frame size, not only the VP8X canvas. One new JUnit method, NOT_RUN here. Local Detekt 14003/14037. Branched from native-input-safety. main unchanged.
