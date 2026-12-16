@@ -172,15 +172,16 @@ class SafetyReminderReceiver : BroadcastReceiver() {
                     .setPriority(NotificationCompat.PRIORITY_DEFAULT)
                     .build()
                 try {
-                    // Re-read after constructing the notification: the user may have
-                    // completed or edited the plan while this receiver was working.
-                    val latest = (SharedPreferencesSafetyStorage(context).load() as? SafetyLoadResult.Success)
-                        ?.snapshot?.plans?.singleOrNull { it.id == planId } ?: return@Thread
-                    if (safetyAlarmDecision(latest, scheduledDeadline, kind == SafetyReminderScheduler.WARNING,
-                            System.currentTimeMillis()) != SafetyAlarmDecision.DELIVER) return@Thread
-                    if (kind == SafetyReminderScheduler.DUE)
-                        notificationManager.cancel("safety:$planId:${SafetyReminderScheduler.WARNING}", 0)
-                    notificationManager.notify("safety:$planId:$kind", 0, notification)
+                    // Prevent a notification being posted after a reconciliation has
+                    // already cancelled the obsolete deadline's alarms and notices.
+                    SafetyReminderReconciler.deliverCurrent(
+                        plan, kind == SafetyReminderScheduler.WARNING, System::currentTimeMillis,
+                        { SharedPreferencesSafetyStorage(context).load() }
+                    ) {
+                        if (kind == SafetyReminderScheduler.DUE)
+                            notificationManager.cancel("safety:$planId:${SafetyReminderScheduler.WARNING}", 0)
+                        notificationManager.notify("safety:$planId:$kind", 0, notification)
+                    }
                 } catch (_: SecurityException) {
                     // Permission can be revoked after the check above.
                 } catch (_: Exception) {
