@@ -229,7 +229,7 @@ class SharedPreferencesGearStorage(context: Context) : GearStorage {
         snapshot.items.forEach { item ->
             require(item.id.isNotBlank() && item.name.isNotBlank()) { "У каждого предмета должны быть ID и название." }
             require(item.category.isAvailableFor(item.direction)) { "Категория не подходит выбранному направлению." }
-            require(item.quantity > 0) { "Количество должно быть больше нуля." }
+            require(item.quantity >= 0) { "Количество не может быть отрицательным." }
             require(item.cost == null || (item.cost.isFinite() && item.cost >= 0.0)) { "Стоимость указана неверно." }
             require(item.createdAt > 0L && item.updatedAt >= item.createdAt) { "Даты предмета указаны неверно." }
             require(item.photoFileName == null || isSafePhotoName(item.photoFileName)) { "Имя фото предмета недопустимо." }

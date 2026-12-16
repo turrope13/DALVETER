@@ -59,6 +59,23 @@ class GearRepositoryTest {
     }
 
     @Test
+    fun settingStockToZeroPreservesTheItemAndItsKitAfterReopening() = runBlocking {
+        val first = GearRepository(SharedPreferencesGearStorage(context), photos)
+        val item = first.saveItem(draft(name = "Компас"), emptySet()).getOrThrow().item
+        val kit = first.saveKit(GearKitDraft(null, "Запас", setOf(item.id))).getOrThrow()
+        first.saveItem(draft(id = item.id).copy(quantity = 0), setOf(kit.id)).getOrThrow()
+
+        val reopened = GearRepository(SharedPreferencesGearStorage(context), photos)
+        val snapshot = (reopened.load() as GearLoadResult.Success).snapshot
+        assertEquals(item.id, snapshot.items.single().id)
+        assertEquals(0, snapshot.items.single().quantity)
+        assertEquals(listOf(item.id), snapshot.kits.single { it.id == kit.id }.itemIds)
+        val status = analyzeGearInventory(snapshot).kits.single { it.kitId == kit.id }
+        assertEquals(setOf(item.id), status.outOfStockItemIds)
+        assertEquals(GearKitStatus.NEEDS_ATTENTION, status.status)
+    }
+
+    @Test
     fun persistedCareSurvivesReopeningAndLegacyEdit() = runBlocking {
         val care = GearCare(850, java.time.LocalDate.parse("2028-03-01"), java.time.LocalDate.parse("2027-01-02"))
         val first = GearRepository(SharedPreferencesGearStorage(context), photos)

@@ -1082,7 +1082,7 @@ private fun GearItemEditorDialog(
     val parsedCost = costText.replace(',', '.').toDoubleOrNull()
     val quantity = quantityText.toIntOrNull()
     val care = parseGearCare(massText, expiryText, serviceText)
-    val valid = care != null && name.isNotBlank() && (costText.isBlank() || (parsedCost != null && parsedCost.isFinite() && parsedCost >= 0.0)) && quantity != null && quantity > 0
+    val valid = care != null && name.isNotBlank() && (costText.isBlank() || (parsedCost != null && parsedCost.isFinite() && parsedCost >= 0.0)) && quantity != null && quantity >= 0
 
     AlertDialog(
         onDismissRequest = { releasePhotoGrant(); onDismiss() },
@@ -1125,8 +1125,10 @@ private fun GearItemEditorDialog(
                 }
                 OutlinedTextField(
                     value = quantityText,
-                    onValueChange = { value -> quantityText = value.filter(Char::isDigit).take(7) },
+                    onValueChange = { value -> if (value.length <= 10) quantityText = value },
                     label = { Text("Количество *") },
+                    isError = quantityText.isNotEmpty() && (quantity == null || quantity < 0),
+                    supportingText = { Text("0 — нет в наличии") },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()

@@ -36,6 +36,23 @@ class OfflineSearchTest {
     }
 
     @Test
+    fun coordinatePairsAcceptNonBreakingSpacesWithoutLosingSigns() {
+        val index = OfflineIndex(
+            listOf(
+                Place("western", "55,75\u202f−37,61"),
+                Place("eastern", "55.75,\u00a037.61"),
+                Place("text only 55 75 37 61", null)
+            ),
+            Place::coordinates
+        ) { sequenceOf(it.name) }
+
+        assertEquals(listOf("western"), index.search("55,75\u00a0-37,61").map(Place::name))
+        assertEquals(listOf("western"), index.search("55,75\u202f;\u202f−37,61").map(Place::name))
+        assertEquals(listOf("eastern"), index.search("55.75, 37.61").map(Place::name))
+        assertTrue(index.search("91,0\u00a0-37,61").isEmpty())
+    }
+
+    @Test
     fun indexBuildChecksCancellationDuringCopyAndTokenization() {
         val rows = (0 until 130).map { Place("place $it", null) }
         var checks = 0
