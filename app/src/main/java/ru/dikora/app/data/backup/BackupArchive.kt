@@ -714,31 +714,41 @@ class BackupArchiveManager(private val context: Context) {
         }
     }
 
-    // Provider access failures occur before any archive bytes are checked.
     private fun openSelectedBackup(uri: Uri, checkCancellation: () -> Unit): InputStream {
         checkCancellation()
         val input = try {
             context.contentResolver.openInputStream(uri)
         } catch (error: FileNotFoundException) {
             checkCancellation()
-            throw IOException("Выбранный архив больше недоступен. Выберите его заново.", error)
+            throw BackupDocumentAccessException("Выбранный архив больше недоступен. Выберите его заново.", error)
         } catch (error: SecurityException) {
             checkCancellation()
-            throw IOException("Нет доступа к выбранному архиву. Выберите его заново.", error)
+            throw BackupDocumentAccessException("Нет доступа к выбранному архиву. Выберите его заново.", error)
+        } catch (error: IOException) {
+            checkCancellation()
+            throw BackupDocumentAccessException("Не удалось открыть выбранный архив. Выберите его заново.", error)
         } ?: run {
             checkCancellation()
-            throw IOException("Выбранный архив больше недоступен. Выберите его заново.")
+            throw BackupDocumentAccessException("Выбранный архив больше недоступен. Выберите его заново.")
         }
         return input
+    }
+
+    private suspend fun <T> withSelectedBackup(
+        uri: Uri,
+        checkCancellation: () -> Unit,
+        operation: suspend (InputStream) -> T
+    ): T = BackupDocumentInput(openSelectedBackup(uri, checkCancellation), checkCancellation).use { input ->
+        checkCancellation()
+        val result = operation(input)
+        input.checkProviderAccess()
+        result
     }
 
     suspend fun validate(uri: Uri): BackupValidationReport = withContext(Dispatchers.IO) {
         val operationJob = currentCoroutineContext()[Job]
         val checkCancellation = { operationJob?.ensureActive(); Unit }
-        openSelectedBackup(uri, checkCancellation).use {
-            checkCancellation()
-            validate(it, checkCancellation)
-        }
+        withSelectedBackup(uri, checkCancellation) { validate(it, checkCancellation) }
     }
 
     fun assessRestoreSafety(report: BackupValidationReport): PortableRestorePlan {
@@ -759,14 +769,11 @@ class BackupArchiveManager(private val context: Context) {
     suspend fun restore(uri: Uri, mode: BackupRestoreMode): Result<BackupRestoreOutcome> = withContext(Dispatchers.IO) {
         val operationJob = currentCoroutineContext()[Job]
         val checkCancellation = { operationJob?.ensureActive(); Unit }
-        val stream = try {
-            openSelectedBackup(uri, checkCancellation)
-        } catch (error: IOException) {
-            return@withContext Result.failure(error)
-        }
-        stream.use {
+        try {
+            withSelectedBackup(uri, checkCancellation) { restore(it, mode) }
+        } catch (error: BackupDocumentAccessException) {
             checkCancellation()
-            restore(it, mode)
+            Result.failure(error)
         }
     }
 
