@@ -115,3 +115,7 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## BACKUP-PROVIDER-BOUNDARY-001
 - [Отчёт](reports/2026-12-16_BACKUP_PROVIDER_BOUNDARY_001.md): открытие SAF вынесено в границу документа; добавлена регрессия общей ошибки открытия. Правила и блокировка небезопасного восстановления сохранены. CI PENDING.
+
+## 19:53 МСК — проверка резервных документов
+- [49848843132](https://github.com/turrope13/DALVETER/actions/runs/49848843132) на `1fbb15590ecfd9dfa31b180047f0eaf2a5565f78`: Android JVM 1 268 PASS, 1 skipped, 0 fail; Android Lint 0 ошибок, 134 предупреждения, 32 информации. [SUPER LAB](https://github.com/turrope13/DALVETER/actions/runs/49848843026): 8/8. [Detekt](https://github.com/turrope13/DALVETER/actions/runs/49848843122) 14 017 против 14 037, отдельные пороги и другие статические блокеры ещё не закрыты.
+- [Эмулятор того же приложения](https://github.com/turrope13/DALVETER/actions/runs/49851913322): PENDING. [Отчёт](reports/2026-12-16_UPGRADE_BACKUP_CANDIDATE_001.md). Полное восстановление архива и устройство NOT_RUN.
