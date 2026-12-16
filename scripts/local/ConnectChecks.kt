@@ -24,6 +24,18 @@ fun main() {
     test("invalid coordinates and battery") { reject { ConnectPoint(Double.NaN,0.0) }; reject { ConnectPoint(0.0,181.0) }; reject { DogFix("a",ConnectPoint(0.0,0.0),FeedKind.LIVE,101) }; reject { parseDogGpx(gpx("<trk><trkseg><trkpt lat='91' lon='0'/></trkseg></trk>")) } }
     test("reject DTD/XXE") { reject { parseDogGpx(("<!DOCTYPE gpx [<!ENTITY x SYSTEM 'file:///etc/passwd'>]>"+fixture.toString(Charsets.UTF_8)).toByteArray()) } }
     test("reject wrong namespace, malformed XML, invalid time and route-only") { reject { parseDogGpx("<gpx/>".toByteArray()) }; reject { parseDogGpx(fixture.copyOf(fixture.size-5)) }; reject { parseDogGpx(gpx("<trk><trkseg><trkpt lat='0' lon='0'><time>bad</time></trkpt></trkseg></trk>")) }; reject { parseDogGpx(gpx("<rte><rtept lat='0' lon='0'/></rte>")) } }
+    test("ambiguous duplicate GPX timestamps and names are rejected") {
+        for (version in listOf("1.0", "1.1")) {
+            val point = "<trkpt lat='55' lon='37'/>"
+            val duplicateTimes = "<trk><trkseg><trkpt lat='55' lon='37'>" +
+                "<time>2026-01-01T10:00:00Z</time><time>2026-01-01T11:00:00Z</time>" +
+                "</trkpt></trkseg></trk>"
+            reject { parseDogGpx(gpx(duplicateTimes, version)) }
+            reject { parseDogGpx(gpx("<trk><name/><name>Second</name><trkseg>$point</trkseg></trk>", version)) }
+            val namesAcrossTracks = "<trk><name>First</name><trkseg>$point</trkseg></trk>"
+            check(parseDogGpx(gpx(namesAcrossTracks + namesAcrossTracks, version)).size == 2)
+        }
+    }
     test("bounded bytes, points and cancellation") { reject { readConnectBytes(ByteArrayInputStream(ByteArray(CONNECT_MAX_BYTES+1))) }; reject { parseDogGpx(gpx("<trk><trkseg>"+"<trkpt lat='0' lon='0'/>".repeat(50001)+"</trkseg></trk>")) }; reject { parseDogGpx(fixture) { error("cancelled") } } }
     fun emptyRead()=object:java.io.InputStream(){override fun read()=-1; override fun read(b:ByteArray,off:Int,len:Int)=0}
     test("GPX zero-byte read fails without spinning") { reject { readConnectBytes(emptyRead()) } }
