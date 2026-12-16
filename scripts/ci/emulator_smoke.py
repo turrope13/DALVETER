@@ -81,6 +81,30 @@ def theme(root, enabled):
     # Some Compose versions expose switch state as merged text instead.
     return any("Тёмная тема" in s and expected in s for s in labels(root))
 
+def has_destination(root, *markers):
+    return not home(root) and any(marker in text for marker in markers for text in labels(root))
+
+def navigate_home():
+    adb("shell", "am", "force-stop", PACKAGE)
+    launch()
+    return wait_for(home)
+
+def configure_offline():
+    adb("shell", "cmd", "connectivity", "airplane-mode", "enable")
+    adb("shell", "svc", "wifi", "disable")
+    adb("shell", "svc", "data", "disable")
+    deadline = time.monotonic() + 30
+    while time.monotonic() < deadline:
+        airplane = adb("shell", "settings", "get", "global", "airplane_mode_on").strip()
+        wifi = adb("shell", "settings", "get", "global", "wifi_on").strip()
+        data = adb("shell", "settings", "get", "global", "mobile_data").strip()
+        if (airplane, wifi, data) == (b"1", b"0", b"0"):
+            (OUT / "offline-settings.json").write_text(json.dumps(
+                {"airplane_mode_on": 1, "wifi_on": 0, "mobile_data": 0}, indent=2))
+            return
+        time.sleep(2)
+    raise AssertionError("Offline settings not confirmed")
+
 def launch():
     adb("shell", "am", "start", "-W", "-n", PACKAGE + "/.MainActivity")
 
@@ -112,6 +136,22 @@ def main():
         check("06-theme-persisted", wait_for(lambda tree: theme(tree, True)))
         tap("Главная")
         check("07-return-home", wait_for(home))
+        # Verify destination content, not merely that the navigation tab was tapped.
+        for name, tab, markers in (
+            ("08-map", "Карта", ("Маршруты", "Сохранённое")),
+            ("09-knowledge", "Знания", ("Поиск по энциклопедии", "Определитель")),
+            ("10-planner", "План", ("Путешествия и подготовка к выездам", "Мои путешествия")),
+        ):
+            navigate_home()
+            tap(tab)
+            check(name, wait_for(lambda tree: has_destination(tree, *markers)))
+        # Fresh disposable emulator only. Explicitly record disabled radio settings.
+        configure_offline()
+        check("11-offline-restart", navigate_home())
+        tap("Знания")
+        check("12-offline-knowledge", wait_for(
+            lambda tree: has_destination(tree, "Поиск по энциклопедии", "Определитель")))
+        check("13-offline-return-home", navigate_home())
     except Exception as exc:
         results["failure"] = str(exc)
         (OUT / "smoke.json").write_text(json.dumps(results, indent=2))

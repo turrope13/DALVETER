@@ -1,6 +1,6 @@
 import unittest
 import xml.etree.ElementTree as ET
-from emulator_smoke import point, labels, home, theme
+from emulator_smoke import point, labels, home, theme, has_destination
 
 def tree(body):
     return ET.fromstring("<hierarchy>" + body + "</hierarchy>")
@@ -25,3 +25,10 @@ class SmokeSelectorTests(unittest.TestCase):
         root = tree(''.join(f'<node package="ru.dikora.app" text="{s}"/>' for s in ("Куда сегодня?", "Главная", "Профиль")))
         self.assertTrue(home(root))
         self.assertFalse(home(tree('<node package="ru.dikora.app" text="Главная"/>')))
+    def test_destination_requires_content(self):
+        self.assertFalse(has_destination(tree('<node package="ru.dikora.app" text="Карта"/>'), "Маршруты"))
+        self.assertTrue(has_destination(tree('<node package="ru.dikora.app" text="Маршруты"/>'), "Маршруты"))
+        self.assertFalse(has_destination(tree('<node package="android" text="Маршруты"/>'), "Маршруты"))
+    def test_home_is_not_a_destination(self):
+        root = tree(''.join(f'<node package="ru.dikora.app" text="{s}"/>' for s in ("Куда сегодня?", "Главная", "Профиль", "Маршруты")))
+        self.assertFalse(has_destination(root, "Маршруты"))

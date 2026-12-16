@@ -42,11 +42,15 @@ jobs:
             done
           fi
           test -x "$manager"
-          echo "SDK_MANAGER=$manager" >> "$GITHUB_ENV"
-          echo "ANDROID_HOME=$sdk" >> "$GITHUB_ENV"
-          dirname "$manager" >> "$GITHUB_PATH"
-          echo "$sdk/emulator" >> "$GITHUB_PATH"
-          echo "$sdk/platform-tools" >> "$GITHUB_PATH"
+          {
+            echo "SDK_MANAGER=$manager"
+            echo "ANDROID_HOME=$sdk"
+          } >> "$GITHUB_ENV"
+          {
+            dirname "$manager"
+            echo "$sdk/emulator"
+            echo "$sdk/platform-tools"
+          } >> "$GITHUB_PATH"
       - name: Install emulator system image
         timeout-minutes: 12
         run: |
@@ -89,7 +93,7 @@ jobs:
           sha256sum app/build/outputs/apk/debug/app-debug.apk > emulator-evidence/apk-sha256.txt
           adb shell getprop ro.build.version.sdk > emulator-evidence/api.txt
       - name: Run real Android UI smoke
-        timeout-minutes: 8
+        timeout-minutes: 12
         run: python3 scripts/ci/emulator_smoke.py
       - name: Collect diagnostics
         if: always()
