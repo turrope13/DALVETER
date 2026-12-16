@@ -371,6 +371,35 @@ class BackupArchiveTest {
         assertEquals(PortableDataStatus.PARTIAL, report.archiveCompleteness)
     }
 
+    @Test fun malformedModuleJsonWithMatchingDigestIsRejected() {
+        val manager = BackupArchiveManager(context)
+        val archive = write(manager, validPlan())
+        val target = "data/journal.json"
+        val malformed = """{"schemaVersion":1,"schemaVersion":1}""".toByteArray()
+        val digest = java.security.MessageDigest.getInstance("SHA-256").digest(malformed)
+            .joinToString("") { "%02x".format(it.toInt() and 255) }
+        val changed = rewriteZip(archive) { path, bytes ->
+            when (path) {
+                target -> malformed
+                "manifest.json" -> JSONObject(String(bytes, Charsets.UTF_8)).apply {
+                    val files = getJSONArray("files")
+                    for (i in 0 until files.length()) {
+                        val row = files.getJSONObject(i)
+                        if (row.getString("path") == target) {
+                            row.put("size", malformed.size)
+                            row.put("sha256", digest)
+                        }
+                    }
+                }.toString().toByteArray()
+                else -> bytes
+            }
+        }
+        val report = manager.validate(ByteArrayInputStream(changed))
+        assertEquals(BackupValidationStatus.INVALID, report.status)
+        assertEquals(BackupVerificationStatus.INVALID, report.dataContract)
+        assertTrue(report.errors.any { it.contains("JSON данных повреждён") })
+    }
+
     @Test fun rejectsChangedPayloadWhenSha256DoesNotMatchManifest() {
         val manager = BackupArchiveManager(context)
         val archive = write(manager, validPlan())

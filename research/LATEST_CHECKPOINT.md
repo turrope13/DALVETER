@@ -98,3 +98,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## EXPORT-SNAPSHOT-001
 - [Report](reports/2026-12-16_EXPORT_SNAPSHOT_001.md). Single bounded source snapshot for structural probe, decoder and digest; copy still independently verifies hash. Android/Detekt pending.
+
+## DATA-SAFETY-BATCH-001
+- [Report](reports/2026-12-16_DATA_SAFETY_BATCH_001.md). Restore malformed JSON IOException handling, cancellation after snapshot reads including EOF, remove obsolete photo drain helper. Two regressions. Android/host/Detekt pending.

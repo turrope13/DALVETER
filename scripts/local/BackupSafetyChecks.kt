@@ -178,6 +178,23 @@ fun main() {
             check(runCatching { guardBackupJson(raw, '[') }.exceptionOrNull() is IOException)
         }
     }
+    test("snapshot cancellation at EOF removes staged file") { temp { dir ->
+        val target = dir.resolve("cancelled-eof")
+        var eof = false
+        val source = object : InputStream() {
+            override fun read(): Int = error("unexpected single read")
+            override fun read(b: ByteArray, off: Int, len: Int): Int {
+                eof = true
+                return -1
+            }
+        }
+        val cancelled = CancellationException("EOF cancellation")
+        val error = runCatching {
+            spoolBackupSnapshot(source, target, 10) { if (eof) throw cancelled }
+        }.exceptionOrNull()
+        check(error === cancelled)
+        check(!target.exists())
+    } }
     println("Backup safety: $passed scenarios passed, $failed failed")
     check(failed==0)
 }

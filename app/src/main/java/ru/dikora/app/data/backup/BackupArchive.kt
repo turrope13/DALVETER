@@ -1917,7 +1917,7 @@ class BackupArchiveManager(private val context: Context) {
             return invalid("JSON данных повреждён: ${error.message}", dataContract = BackupVerificationStatus.INVALID)
         } catch (error: IllegalArgumentException) {
             return invalid("JSON данных повреждён: ${error.message}", dataContract = BackupVerificationStatus.INVALID)
-        } catch (error: java.nio.charset.CharacterCodingException) {
+        } catch (error: IOException) {
             return invalid("JSON данных повреждён: ${error.message}", dataContract = BackupVerificationStatus.INVALID)
         }
         unsupportedPayloadSchema?.let { return BackupValidationReport(BackupValidationStatus.UNSUPPORTED_VERSION,
@@ -1982,7 +1982,7 @@ class BackupArchiveManager(private val context: Context) {
                 return invalid("Portable contract JSON is invalid: ${error.message}", dataContract = BackupVerificationStatus.INVALID)
             } catch (error: IllegalArgumentException) {
                 return invalid("Portable contract JSON is invalid: ${error.message}", dataContract = BackupVerificationStatus.INVALID)
-            } catch (error: java.nio.charset.CharacterCodingException) {
+            } catch (error: IOException) {
                 return invalid("Portable contract JSON is invalid: ${error.message}", dataContract = BackupVerificationStatus.INVALID)
             }
             val contractSchema = ru.dikora.app.data.core.StoredNumbers.exactInt(contractRoot.opt("schemaVersion"))
