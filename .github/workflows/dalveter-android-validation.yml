@@ -32,6 +32,18 @@ jobs:
       - name: Run Android JVM and Robolectric tests
         run: bash gradlew --no-daemon -PdalveterNativeAi=false :app:testDebugUnitTest
       - name: Verify debug APK
+        if: always()
         run: |
           test -s app/build/outputs/apk/debug/app-debug.apk
           sha256sum app/build/outputs/apk/debug/app-debug.apk
+      - name: Print failed test diagnostics
+        if: failure()
+        run: |
+          python3 - <<'PY'
+          import pathlib, xml.etree.ElementTree as ET
+          for path in pathlib.Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              for case in ET.parse(path).getroot().iter('testcase'):
+                  for failure in case.findall('failure') + case.findall('error'):
+                      print(case.get('classname'), case.get('name'))
+                      print((failure.text or failure.get('message') or '')[:12000])
+          PY
