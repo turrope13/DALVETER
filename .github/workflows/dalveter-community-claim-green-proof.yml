@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: d5f9937c7956e84b0fba3929c076eee283f2cec7
+          ref: 94091f6a7db029cc705b5e5ff219a9d5797b918f
           persist-credentials: false
       - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
         with:
@@ -26,7 +26,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = 'd5f9937c7956e84b0fba3929c076eee283f2cec7'
+          test "$(git rev-parse HEAD)" = '94091f6a7db029cc705b5e5ff219a9d5797b918f'
           git rev-parse HEAD
           args=(--no-daemon --console=plain -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 :app:testDebugUnitTest --tests ru.dikora.app.ui.CommunityDraftSaveClaimUiTest)
           bash gradlew "${args[@]}" --dry-run | tee "$RUNNER_TEMP/community-tasks.txt"
