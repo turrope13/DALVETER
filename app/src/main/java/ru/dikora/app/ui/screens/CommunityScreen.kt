@@ -284,7 +284,11 @@ fun CommunityScreen(
                 when (saved) {
                     is CommunityWriteResult.Failure -> {
                         screenError = saved.message
-                        editorSaveState = "Не сохранено · изменения остаются в редакторе"
+                        editorSaveState = if (saved.uncertain) {
+                            "Автосохранение не подтверждено · изменения пока в редакторе"
+                        } else {
+                            "Не сохранено · изменения остаются в редакторе"
+                        }
                     }
                     is CommunityWriteResult.Saved -> {
                         snapshot = saved.snapshot
@@ -334,7 +338,11 @@ fun CommunityScreen(
                 when (result) {
                     is CommunityWriteResult.Failure -> {
                         screenError = result.message
-                        editorSaveState = if (prepare) "Черновик сохранён; подготовка не завершена" else "Не удалось подтвердить сохранение"
+                        editorSaveState = when {
+                            prepare && result.uncertain -> "Черновик сохранён; отметка «Подготовлено» не подтверждена"
+                            prepare -> "Черновик сохранён; подготовка не завершена"
+                            else -> "Не удалось подтвердить сохранение"
+                        }
                     }
                     is CommunityWriteResult.Saved -> {
                         snapshot = result.snapshot
