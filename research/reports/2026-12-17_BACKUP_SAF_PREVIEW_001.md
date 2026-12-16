@@ -6,4 +6,10 @@
 
 Синтетический архив в research/fixtures: создан старым writer `95667cb491c442c63eb80c8b43929243922cf3d4` в [#62](https://github.com/turrope13/DALVETER/pull/62), Android 35, [evidence 17051201102](https://github.com/turrope13/DALVETER/actions/runs/49906680513/artifacts/17051201102). В нём искусственные записи и фото. SHA-256 `0b4e58eb1ec46b6d8b46be62c7193f08393b9e8bf7fc8ee8212399b85958022d`, 7 751 байт, ZIP CRC PASS. Никаких реальных резервных копий. Отличается от #62: тестируется guest UI и SAF content URI на новом кандидате, не режимы восстановления.
 
-Локальные проверки поиска selector, синтаксиса Python/YAML/Bash: PASS. Реальный запуск Android 35: PENDING. Реальные пользовательские данные, успешное применение восстановления, релиз, реальный телефон и публикация: NOT_RUN. Откат: убрать или отменить только файлы validation-ветки; миграций и изменений данных нет.
+Локальные проверки поиска selector, синтаксиса Python/YAML/Bash: PASS. Реальный запуск Android 35: FAIL до открытия picker в первой попытке; проверка SAF не выполнена. Реальные пользовательские данные, успешное применение восстановления, релиз, реальный телефон и публикация: NOT_RUN. Откат: убрать или отменить только файлы validation-ветки; миграций и изменений данных нет.
+
+## Первый CI и точная граница
+
+[Прогон 49912500492](https://github.com/turrope13/DALVETER/actions/runs/49912500492), [job 153829231636](https://github.com/turrope13/DALVETER/actions/runs/49912500492/job/153829231636), harness SHA `9315a86a89dfe44d59f4deb644b4e3e56f7fc55d`: 13 host selector/offline тестов PASS; Android 35 SDK/KVM, debug compile, boot и свежая guest welcome PASS. Падение только в UI harness: `Label not visible after bounded scroll: Резервное копирование`. [Артефакт 17051389089](https://github.com/turrope13/DALVETER/actions/runs/49912500492/artifacts/17051389089) содержит screenshot/XML guest welcome, API 35, SHA, emulator и logcat; не содержит окна профиля или picker. Это не свидетельство отсутствия функции в приложении или ошибки SAF. Picker/preview/disabled и контроль неизменности в Android UI: NOT_RUN.
+
+Новый harness `02281aac29604c6a65e295dac74d64fc1eb01163`: явно дожидается признака экрана профиля «Тёмная тема», скроллит меньшим шагом и распознаёт исходный точный подзаголовок строки, сохраняет last-window XML/PNG при сбое. Код приложения и fixture не менялись. Повтор: PENDING.
