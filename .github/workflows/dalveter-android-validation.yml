@@ -20,6 +20,8 @@ concurrency:
   cancel-in-progress: true
 jobs:
   debug:
+    # Preserve approved lab runs; a default-branch manual dispatch cannot build or upload an APK.
+    if: ${{ contains(fromJSON('["refs/heads/development/safety-checklists-20261215","refs/heads/development/release-integration-20261216","refs/heads/development/knowledge-recovery-20261216","refs/heads/development/knowledge-art-20261216","refs/heads/development/release-candidate-20261216"]'), github.ref) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
