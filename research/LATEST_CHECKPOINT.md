@@ -149,3 +149,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## FIELD-RELIABILITY-HANDOFF-002 · 22:02 МСК
 - [Сводка проверки](reports/2026-12-16_FIELD_RELIABILITY_HANDOFF_002.md): PR №57 отдельно; целевой host job PASS, Android JVM/Lint и эмулятор жеста идут. Отдельный допуск совместимости при откате. В основном кандидате только обновлена карта выпуска.
+
+## RECOVERY-OFFLINE-NATIVE-001 · 23:07 МСК
+- [Отчёт](reports/2026-12-16_RECOVERY_OFFLINE_NATIVE_001.md): две непересекающиеся правки PR №55 и №56 в отдельной ветке. Android JVM, Lint и ARM64 NDK проверяются на одном коммите. Изменение нулевого запаса не перенесено. Main не изменена.

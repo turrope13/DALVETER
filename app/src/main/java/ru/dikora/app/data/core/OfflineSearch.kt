@@ -3,8 +3,10 @@ package ru.dikora.app.data.core
 // Pair mode only. A negative longitude must never match an eastern point by token stripping.
 private const val DECIMAL = """[+-]?[0-9]{1,3}(?:[.,][0-9]{1,5})?"""
 private const val DOT_NUMBER = """[+-]?[0-9]{1,3}(?:\.[0-9]{1,5})?"""
-private val pair = Regex("""^($DECIMAL)(?:\s*;\s*|\s+)($DECIMAL)$""")
-private val commaPair = Regex("""^($DOT_NUMBER)\s*,\s*($DOT_NUMBER)$""")
+// Pasted Russian coordinates may contain non-breaking or narrow non-breaking spaces.
+private const val SPACE = """[\s\p{Zs}]"""
+private val pair = Regex("""^($DECIMAL)(?:$SPACE*;$SPACE*|$SPACE+)($DECIMAL)$""")
+private val commaPair = Regex("""^($DOT_NUMBER)$SPACE*,$SPACE*($DOT_NUMBER)$""")
 
 private fun parseLocation(raw: String): Pair<Double, Double>? {
     val value = raw.trim().replace('−', '-')
