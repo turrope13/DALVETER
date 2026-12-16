@@ -308,7 +308,11 @@ fun CommunityScreen(
                 if (revision != editorSaveRevision) return@withLock
                 if (saved is CommunityWriteResult.Failure) {
                     screenError = saved.message
-                    editorSaveState = "Не сохранено · исходные данные оставлены без изменений"
+                    editorSaveState = if (saved.uncertain) {
+                        "Не удалось подтвердить сохранение · проверь черновик перед повтором"
+                    } else {
+                        "Не сохранено · исходные данные оставлены без изменений"
+                    }
                     return@withLock
                 }
                 val savedSnapshot = (saved as CommunityWriteResult.Saved).snapshot
