@@ -23,6 +23,11 @@ internal class OfflineIndex<T>(
     private val checkBuildActive: () -> Unit = {},
     fields: (T) -> Sequence<String>
 ) {
+    init {
+        // Even an empty snapshot should not let already-cancelled work proceed.
+        checkBuildActive()
+    }
+
     // Index creation can include every locally saved place. Check cancellation while
     // copying and deriving records so a refresh does not pin an IO worker on stale data.
     private val records = buildList {

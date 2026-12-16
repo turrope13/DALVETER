@@ -42,12 +42,47 @@ class OfflineSearchTest {
         try {
             OfflineIndex(rows, checkBuildActive = {
                 checks++
-                if (checks == 4) throw CancellationException("test cancellation")
+                if (checks == 5) throw CancellationException("test cancellation")
             }) { sequenceOf(it.name) }
             throw AssertionError("Expected cancellation during index construction")
         } catch (_: CancellationException) {
-            // Three checks occur while copying 130 rows; the fourth is the first tokenization batch.
+            // One initial check, three copy batches, then the first tokenization batch.
         }
-        assertEquals(4, checks)
+        assertEquals(5, checks)
+    }
+
+    @Test
+    fun indexBuildChecksCancellationBeforeCoordinateAndTextDerivation() {
+        val rows = (0 until 130).map { Place("place $it", "55.75, 37.61") }
+        var checks = 0
+        var textFieldsRead = 0
+        try {
+            OfflineIndex(rows, Place::coordinates, checkBuildActive = {
+                checks++
+                if (checks == 5) throw CancellationException("stop before coordinate derivation")
+            }) {
+                textFieldsRead++
+                sequenceOf(it.name)
+            }
+            throw AssertionError("Expected cancellation before deriving index data")
+        } catch (_: CancellationException) {
+            // Initial check + three copy batches + first coordinate batch.
+        }
+        assertEquals(5, checks)
+        assertEquals(0, textFieldsRead)
+    }
+
+    @Test
+    fun emptyIndexStillChecksCancellation() {
+        var checks = 0
+        try {
+            OfflineIndex(emptyList<Int>(), checkBuildActive = {
+                checks++
+                throw CancellationException("already cancelled")
+            }) { sequenceOf(it.toString()) }
+            throw AssertionError("Expected cancellation for an empty snapshot")
+        } catch (_: CancellationException) {
+            assertEquals(1, checks)
+        }
     }
 }

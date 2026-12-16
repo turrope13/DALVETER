@@ -36,7 +36,18 @@ fun main() {
             }) { sequenceOf("saved record $it") }
         }.exceptionOrNull()
         check(failure is CancellationException)
-        check(checks == 5) // Rows are checked at 0, 64, 128, 192, and 256.
+        check(checks == 5) // Initial check, then bounded copy checks at rows 0, 64, 128, and 192.
+    }
+    test("empty index still observes cancellation") {
+        var checks = 0
+        val failure = runCatching {
+            OfflineIndex(emptyList<Int>(), checkBuildActive = {
+                checks++
+                throw CancellationException("already cancelled")
+            }) { sequenceOf(it.toString()) }
+        }.exceptionOrNull()
+        check(failure is CancellationException)
+        check(checks == 1)
     }
     test("single term lazy short circuit") { check(LocalTextQuery("ёлка").matches(sequence { yield("Елка"); error("unneeded field") })) }
     test("multi term lazy short circuit") { check(LocalTextQuery("ель берег ель").matches(sequence { yield("Берег"); yield("Ель"); error("unneeded field") })) }
