@@ -25,6 +25,8 @@ set(LLAMA_BUILD_EXAMPLES OFF CACHE BOOL "Build examples" FORCE)
 set(LLAMA_BUILD_SERVER OFF CACHE BOOL "Build server" FORCE)
 set(BUILD_SHARED_LIBS OFF CACHE BOOL "Build shared libs" FORCE)
 set(GGML_NATIVE OFF CACHE BOOL "Disable -march=native" FORCE)
+set(GGML_KOMPUTE OFF CACHE BOOL "Disable unused Kompute submodule" FORCE)
+set(LLAMA_CURL OFF CACHE BOOL "Disable network model downloads in native library" FORCE)
 
 # DIKORA ships one JNI library. Link the NDK runtimes into it so they inherit
 # the same ELF page alignment as the application code.
