@@ -2,6 +2,12 @@ package ru.dikora.app.ui
 
 import org.junit.Assert.*
 import org.junit.Test
+import java.time.LocalDate
+import ru.dikora.app.data.gear.GearCare
+import ru.dikora.app.data.gear.GearCategory
+import ru.dikora.app.data.gear.GearCondition
+import ru.dikora.app.data.gear.GearDirection
+import ru.dikora.app.data.gear.GearItem
 import ru.dikora.app.data.gear.GearKit
 import ru.dikora.app.data.planner.*
 import ru.dikora.app.ui.screens.plannerPreparationProgress
@@ -11,6 +17,22 @@ import ru.dikora.app.ui.screens.PlannerPreparationProgress
 class PlannerPreparationIntegrityTest {
     private val plan = PlannerPlan("p", "Выезд", PlannerTripType.REST, 1000L, 60, null,
         "", "", PlannerStatus.PREPARING, listOf("kit"), emptyList(), emptyList(), 1L, 1L)
+
+    @Test fun markedSharedKitItemWithOverdueCareKeepsThePlanInPreparation() {
+        val packed = PlannerGearPreparationState(isChecked = true, isPacked = true)
+        val maintenance = LocalDate.of(1970, 1, 1)
+        val shared = GearItem("a", "Аптечка", GearCategory.CAMPING, GearDirection.UNIVERSAL,
+            null, null, null, null, GearCondition.GOOD, null, 1, "", "", 1L, 1L,
+            GearCare(expiresOn = maintenance, serviceOn = maintenance))
+        val kits = listOf(GearKit("kit", "Дневной комплект", listOf("a"), false),
+            GearKit("overnight", "Ночёвка", listOf("a"), false))
+        val progress = plannerPreparationProgress(plan.copy(gearKitIds = listOf("kit", "overnight")),
+            kits, listOf(shared), mapOf(PlannerGearPreparationKey("p", "a") to packed))
+        assertEquals(1, progress.selectedGear)
+        assertEquals(1, progress.packedGear)
+        assertEquals(100, progress.percent)
+        assertTrue("A packed/checked item with recorded overdue care still requires attention", progress.hasIncomplete)
+    }
 
     @Test fun missingKitCannotMarkPreparationComplete() {
         val result = plannerPreparationProgress(plan, emptyList(), emptyList(), emptyMap())
