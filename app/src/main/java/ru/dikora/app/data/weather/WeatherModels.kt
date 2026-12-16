@@ -85,9 +85,20 @@ data class WeatherForecast(
         if (fetchedAt <= 0L || fetchedAt > now || validUntil == null || validUntil <= fetchedAt || validUntil <= now || (metCache != null && hourly.none { it.time >= now && forecastPointHasData(it) })) WeatherDataStatus.STALE else WeatherDataStatus.CURRENT
 }
 
+/** Why a refresh could not supply new data. This does not change cache freshness. */
+enum class WeatherForecastFallback(val label: String) {
+    NOT_CONFIGURED("Источник прогноза не подключён. Показаны сохранённые данные."),
+    UNAVAILABLE("Источник прогноза недоступен. Показаны сохранённые данные."),
+    ERROR("Не удалось обновить прогноз. Показаны сохранённые данные.")
+}
+
 sealed interface WeatherForecastResult {
     data object NotConfigured : WeatherForecastResult
-    data class Available(val forecast: WeatherForecast, val fromCache: Boolean = false) : WeatherForecastResult
+    data class Available(
+        val forecast: WeatherForecast,
+        val fromCache: Boolean = false,
+        val fallback: WeatherForecastFallback? = null
+    ) : WeatherForecastResult
     data class Unavailable(val message: String) : WeatherForecastResult
     data class Failure(val message: String) : WeatherForecastResult
 }

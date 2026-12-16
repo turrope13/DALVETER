@@ -1,3 +1,8 @@
+## OVERNIGHT-FIELD-WEATHER-MAP-CANDIDATE-002 — 17 декабря 2026
+
+- Сводная ветка `validation/overnight-field-weather-map-20261217` на `7edf2dbfca8f25fc80c576a3effe737e284844fa` (#68), нетто-правки #70/#73/#74. [Отчёт и контрольные blob SHA](reports/2026-12-17_OVERNIGHT_FIELD_WEATHER_MAP_CANDIDATE_002.md).
+- Android JVM/Lint, host и native ARM64 на новой версии: **PENDING**. Нативные синтетические и SAF проверки остаются отдельными. Выпуск, публикация, изменение main: нет.
+
 ## OVERNIGHT-INTEGRATED-CANDIDATE-001 — 17 декабря 2026
 
 - Сводная ветка `validation/overnight-integrated-candidate-20261217` на `1080ea66427f70586b6276b2ed40c34bdd7a5501` (#64), с правками #65, #66 и #67. [Отчёт](reports/2026-12-17_OVERNIGHT_INTEGRATED_CANDIDATE_001.md).

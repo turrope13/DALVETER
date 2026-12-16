@@ -1,6 +1,8 @@
 package ru.dikora.app.data.weather
 
 import android.net.Uri
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import ru.dikora.app.data.backup.withRestoreDocumentWrite
 import java.util.concurrent.CancellationException
 import java.io.File
@@ -10,7 +12,8 @@ import java.util.UUID
 class WeatherRepository(
     private val storage: WeatherStorage,
     private val photoStore: WeatherPhotoStore,
-    val forecastProvider: WeatherForecastProvider = NotConfiguredWeatherProvider()
+    val forecastProvider: WeatherForecastProvider = NotConfiguredWeatherProvider(),
+    private val forecastClock: () -> Long = System::currentTimeMillis
 ) {
     fun load(): WeatherLoadResult = storage.load()
 
@@ -151,7 +154,7 @@ class WeatherRepository(
     }
 
     fun cachedForecast(locationId: String): WeatherForecast? =
-        (storage.load() as? WeatherLoadResult.Success)?.let { confirmedWeatherForecasts(it, System.currentTimeMillis()) }
+        (storage.load() as? WeatherLoadResult.Success)?.let { confirmedWeatherForecasts(it, forecastClock()) }
             ?.singleOrNull { it.locationId == locationId }
 
     fun saveForecast(forecast: WeatherForecast): WeatherWriteResult = saveForecastForLocation(forecast, null)
@@ -165,7 +168,7 @@ class WeatherRepository(
         val candidates = snapshot.forecasts.filter { it.locationId == forecast.locationId }
         require(candidates.size <= 1) { "Погодный кэш неоднозначен." }
         val previous = candidates.singleOrNull()
-        forecastReplacementProblem(previous, forecast, System.currentTimeMillis())?.let { error(it) }
+        forecastReplacementProblem(previous, forecast, forecastClock())?.let { error(it) }
         val updated = snapshot.forecasts.filterNot { it.locationId == forecast.locationId } + forecast
         snapshot.copy(forecasts = updated.sortedByDescending(WeatherForecast::fetchedAt))
     }
@@ -196,10 +199,12 @@ class WeatherRepository(
         val location = snapshot.locations.singleOrNull { it.id == requested.id } ?: return null
         if (!sameForecastLocation(location, requested)) return null
         return snapshot.forecasts.singleOrNull { it.locationId == requested.id }
-            ?.takeIf { it.belongsTo(location) && forecastCacheUsable(it, System.currentTimeMillis()) }
+            ?.takeIf { it.belongsTo(location) && forecastCacheUsable(it, forecastClock()) }
     }
 
     suspend fun fetchForecast(location: WeatherLocation): WeatherForecastResult {
+        val context = currentCoroutineContext()
+        context.ensureActive()
         val before = storage.load() as? WeatherLoadResult.Success
             ?: return WeatherForecastResult.Failure("Не удалось прочитать WEATHER перед запросом прогноза.")
         val current = before.locations.singleOrNull { it.id == location.id }
@@ -208,29 +213,46 @@ class WeatherRepository(
         if (current.id.isBlank() || current.name.isBlank()) return WeatherForecastResult.Failure("Не указан идентификатор или название места.")
         val matches = before.forecasts.filter { it.locationId == location.id }
         if (matches.size > 1) return WeatherForecastResult.Failure("Неоднозначный погодный кэш. Проверь сохранённое место.")
-        val cached = matches.singleOrNull()?.takeIf { it.belongsTo(current) && forecastCacheUsable(it, System.currentTimeMillis()) }
-        if (cached != null && forecastMayServeWithoutRequest(cached, System.currentTimeMillis())) {
+        val now = forecastClock()
+        val cached = matches.singleOrNull()?.takeIf { it.belongsTo(current) }
+        if (cached != null && forecastMayServeWithoutRequest(cached, now)) {
+            context.ensureActive()
             return WeatherForecastResult.Available(cached, fromCache = true)
         }
+
+        fun fallback(result: WeatherForecastResult, reason: WeatherForecastFallback): WeatherForecastResult {
+            context.ensureActive()
+            // Re-read persisted data: the original place may have moved or been deleted during the request.
+            val lastGood = cachedForRequest(location)
+            context.ensureActive()
+            return lastGood?.let { WeatherForecastResult.Available(it, fromCache = true, fallback = reason) } ?: result
+        }
+
         return try {
-            when (val result = forecastProvider.fetch(location)) {
+            val result = forecastProvider.fetch(location)
+            context.ensureActive()
+            when (result) {
                 is WeatherForecastResult.Available -> {
                     if (result.forecast.locationId != location.id) {
-                        WeatherForecastResult.Failure("Источник вернул прогноз для другого места.")
+                        fallback(WeatherForecastResult.Failure("Источник вернул прогноз для другого места."),
+                            WeatherForecastFallback.ERROR)
                     } else when (val saved = saveForecastForLocation(result.forecast, location)) {
                         is WeatherWriteResult.Updated -> result
-                        is WeatherWriteResult.Failure -> WeatherForecastResult.Failure("Прогноз получен, но его локальное сохранение не подтверждено: ${saved.message}")
+                        is WeatherWriteResult.Failure -> fallback(
+                            WeatherForecastResult.Failure("Прогноз получен, но его локальное сохранение не подтверждено: ${saved.message}"),
+                            WeatherForecastFallback.ERROR
+                        )
                     }
                 }
-                WeatherForecastResult.NotConfigured -> cachedForRequest(location)?.let { WeatherForecastResult.Available(it, fromCache = true) } ?: result
-                is WeatherForecastResult.Unavailable -> cachedForRequest(location)?.let { WeatherForecastResult.Available(it, fromCache = true) } ?: result
-                is WeatherForecastResult.Failure -> cachedForRequest(location)?.let { WeatherForecastResult.Available(it, fromCache = true) } ?: result
+                WeatherForecastResult.NotConfigured -> fallback(result, WeatherForecastFallback.NOT_CONFIGURED)
+                is WeatherForecastResult.Unavailable -> fallback(result, WeatherForecastFallback.UNAVAILABLE)
+                is WeatherForecastResult.Failure -> fallback(result, WeatherForecastFallback.ERROR)
             }
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (error: Exception) {
-            cachedForRequest(location)?.let { WeatherForecastResult.Available(it, fromCache = true) }
-                ?: WeatherForecastResult.Failure(error.message ?: "Не удалось получить прогноз.")
+            fallback(WeatherForecastResult.Failure(error.message ?: "Не удалось получить прогноз."),
+                WeatherForecastFallback.ERROR)
         }
     }
 
