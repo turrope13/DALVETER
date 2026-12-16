@@ -273,6 +273,29 @@ class RouteImportTest {
         assertEquals(saved.id, restored.linkedRouteId)
     }
 
+    @Test fun documentDecoderRejectsDuplicatesBeforeParsingAndKeepsValidWrapperSupport() {
+        val raw = """{"schemaVersion":1,"library":{"version":1,"routes":[]},"planLinks":{}}"""
+        val ambiguous = raw.replace("\"version\":1", "\"version\":2,\"version\":1")
+        assertEquals(1, JSONObject(ambiguous).getJSONObject("library").getInt("version"))
+        for (value in listOf(ambiguous, """{"routeStudioSnapshot":$ambiguous}""", "$raw trailing")) {
+            assertTrue(runCatching { decodeRouteImportSnapshot(value.toByteArray()) }.isFailure)
+        }
+        val expected = decodeRouteImportSnapshot(raw.toByteArray())
+        val wrapped = decodeRouteImportSnapshot("""{"routeStudioSnapshot":$raw}""".toByteArray())
+        assertEquals(expected.toString(), wrapped.toString())
+        assertEquals(0, store.previewImport(wrapped).getOrThrow().newRoutes)
+    }
+
+    @Test fun documentDecoderDoesNotPublishParsedSnapshotAfterCancellation() {
+        val raw = """{"schemaVersion":1,"library":{"version":1,"routes":[]},"planLinks":{}}"""
+        val cancelled = java.util.concurrent.CancellationException("cancelled after parse")
+        var checkpoints = 0
+        val outcome = runCatching {
+            decodeRouteImportSnapshot(raw.toByteArray()) { if (++checkpoints == 4) throw cancelled }
+        }
+        assertSame(cancelled, outcome.exceptionOrNull())
+    }
+
     @Test fun stringVersionIsRejected() {
         val snapshot = JSONObject(store.exportSnapshot().getOrThrow().toString()).put("schemaVersion", "1")
         assertTrue(store.previewImport(snapshot).isFailure)
