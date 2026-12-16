@@ -1,7 +1,7 @@
 name: DALVETER automatic source quality
 on:
   push:
-    branches: [development/github-super-lab-20261215, development/release-integration-20261216, development/release-candidate-20261216]
+    branches: [development/github-super-lab-20261215, development/release-integration-20261216, development/release-candidate-20261216, development/candidate-quality-20261216]
     paths:
       - '.github/workflows/dalveter-auto-quality.yml'
       - 'research/audit_upstream.py'

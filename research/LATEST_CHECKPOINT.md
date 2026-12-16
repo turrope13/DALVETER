@@ -71,3 +71,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## BACKUP-DOCUMENT-PROVIDER-001
 - [Отчёт](reports/2026-12-16_BACKUP_DOCUMENT_PROVIDER_001.md): отозванный доступ и отсутствующий документ разделены с ошибками содержимого; восстановление остаётся закрыто до доказанной безопасной записи. [RED](https://github.com/turrope13/DALVETER/actions/runs/49811833319): 2 ожидаемые ошибки из 94 тестов; [GitHub Actions GREEN](https://github.com/turrope13/DALVETER/actions/runs/49813752507): 95/95 Android JVM-тестов (4 новых сценария и 91 регрессия), 0 ошибок, 0 пропусков на `e4ccabde685863677f72e6fc9ca91451f95b8a67`. APK/AAB и телефон: NOT_RUN.
+
+## UNIFIED-QUALITY-001
+- [Отчёт](reports/2026-12-16_UNIFIED_QUALITY_001.md): общий кандидат с исправлениями погодного дневника и фоновых расчётов маршрута, точная диагностика офлайн-настроек эмулятора. 78/78 Kotlin/JVM-сценариев и 10/10 Python-проверок; полные Android JVM и Lint без APK/AAB, source-анализ и SUPER LAB: PENDING. Телефон и релиз: NOT_RUN.

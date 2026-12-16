@@ -1,7 +1,7 @@
 name: DALVETER Semgrep local analysis
 on:
   push:
-    branches: [development/github-super-lab-20261215, development/data-safety-20261215, development/safety-checklists-20261215, development/release-integration-20261216, development/release-candidate-20261216]
+    branches: [development/github-super-lab-20261215, development/data-safety-20261215, development/safety-checklists-20261215, development/release-integration-20261216, development/release-candidate-20261216, development/candidate-quality-20261216]
     paths:
       - '.github/workflows/dalveter-semgrep.yml'
       - 'research/semgrep/**'
