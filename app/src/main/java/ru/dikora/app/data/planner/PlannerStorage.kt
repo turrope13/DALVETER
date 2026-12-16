@@ -3,7 +3,9 @@ package ru.dikora.app.data.planner
 import android.content.Context
 import ru.dikora.app.data.backup.LocalRestoreWriteBarrier
 import ru.dikora.app.data.backup.guardBackupJson
+import ru.dikora.app.data.backup.readConfirmedRestorePrimaryDocument
 import java.util.concurrent.CancellationException
+import java.lang.ref.WeakReference
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
@@ -16,6 +18,9 @@ interface PlannerStorage {
 /** Isolated offline document. It has no reads or writes to MAP, JOURNAL, GEAR, or Room. */
 class SharedPreferencesPlannerStorage(context: Context) : PlannerStorage {
     private val preferences = context.applicationContext.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE)
+
+    // Bound to the current store instance without retaining an entire planning snapshot.
+    private var restoreReceipt: WeakReference<PlannerUpdateResult.Updated>? = null
 
     override fun load(): PlannerLoadResult = synchronized(STORAGE_LOCK) { loadUnsafe() }
 
@@ -34,6 +39,7 @@ class SharedPreferencesPlannerStorage(context: Context) : PlannerStorage {
             ?: return PlannerUpdateResult.Rejected("Локальная запись временно заблокирована операцией восстановления.")
         return lease.use {
             synchronized(STORAGE_LOCK) {
+                restoreReceipt = null
                 val before = when (val loaded = loadUnsafe(forMutation = true)) {
                     is PlannerLoadResult.Success -> loaded.plans
                     is PlannerLoadResult.Failure -> return@synchronized PlannerUpdateResult.Rejected(loaded.message)
@@ -46,7 +52,7 @@ class SharedPreferencesPlannerStorage(context: Context) : PlannerStorage {
                     return@synchronized PlannerUpdateResult.Rejected(error.message ?: "Изменение плана отклонено.")
                 }
                 try {
-                    val json = JSONArray().apply { updated.forEach { put(it.toJson()) } }.toString()
+                    val json = encodePlans(updated)
                     require(decode(json, forMutation = true) == updated) {
                         "Новые данные PLANNER не проходят проверку формата."
                     }
@@ -57,7 +63,7 @@ class SharedPreferencesPlannerStorage(context: Context) : PlannerStorage {
                             "Запись на диск не подтверждена. Проверь данные перед повтором.",
                         )
                         observed is PlannerLoadResult.Success && observed.plans == updated ->
-                            PlannerUpdateResult.Updated(updated)
+                            PlannerUpdateResult.Updated(updated).also { restoreReceipt = WeakReference(it) }
                         else -> PlannerUpdateResult.WriteFailed(
                             "Сохранение PLANNER не подтверждено повторным чтением. Проверь данные перед повтором.",
                         )
@@ -69,6 +75,22 @@ class SharedPreferencesPlannerStorage(context: Context) : PlannerStorage {
                 }
             }
         }
+    }
+
+    private fun encodePlans(plans: List<PlannerPlan>): String =
+        JSONArray().apply { plans.forEach { put(it.toJson()) } }.toString()
+
+    internal fun readRestorePrimaryDocument(
+        receipt: PlannerUpdateResult.Updated,
+        expected: List<PlannerPlan>,
+        checkCancellation: () -> Unit
+    ) = synchronized(STORAGE_LOCK) {
+        checkCancellation()
+        if (restoreReceipt?.get() !== receipt) throw java.io.IOException("PLANNER write receipt not held by this store")
+        readConfirmedRestorePrimaryDocument(
+            "PLANNER", expected, { preferences.getString(SNAPSHOT_KEY, null) },
+            { decode(it, forMutation = true) }, ::encodePlans, checkCancellation
+        )
     }
 
     private fun decode(raw: String, forMutation: Boolean): List<PlannerPlan> {
