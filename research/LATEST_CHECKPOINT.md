@@ -143,3 +143,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## AGENT-LAB-GEMMA-001
 - [Отчёт](reports/2026-12-16_AGENT_LAB_GEMMA_001.md): Gemma 4 E2B запущена на CPU, 3/4 строгих теста, локальный OpenCode PASS (0 ₽). JNI DALVETER использует несовместимый старый движок; не заменён. Следующее: локальный набор оценок и отдельный JNI-порт с контролем совместимости.
+
+## AGENT-LAB-TOOL-SELECTION-002
+- [Сравнение инструментов](reports/2026-12-16_AGENT_LAB_TOOL_SELECTION_002.md): ast-grep для Kotlin и Promptfoo для оценок в приоритете, Qwen2.5-Coder как отдельный локальный контроль, снимки Compose через Roborazzi после проверки совместимости. Новые инструменты не запущены; исходники не изменены.
