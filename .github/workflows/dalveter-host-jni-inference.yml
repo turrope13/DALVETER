@@ -1,0 +1,42 @@
+name: DALVETER host JNI inference smoke
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/dalveter-host-jni-inference.yml'
+      - 'app/src/main/cpp/**'
+      - 'app/src/main/assets/licenses/llama-cpp-b4445-mit.txt'
+      - 'scripts/ci/provision-llama-source.sh'
+      - 'scripts/ci/native-smoke/**'
+permissions:
+  contents: read
+jobs:
+  synthetic-gguf:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Provision pinned MIT-licensed llama.cpp
+        run: bash scripts/ci/provision-llama-source.sh
+      - name: Link production JNI on Linux and generate two test tokens
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          java_home=${JAVA_HOME_17_X64:?}
+          smoke="$RUNNER_TEMP/jni-smoke"
+          mkdir -p "$smoke/classes"
+          fixture="$smoke/synthetic.gguf"
+          python3 scripts/ci/native-smoke/synthetic_llama.py "$fixture"
+          printf '%s  %s\n' 'bfa3ec1e279469297f4e5a473dd319dd876c1bdd1ba4f42371356692674ba311' "$fixture" | sha256sum --check --strict
+          cmake -S app/src/main/cpp -B "$smoke/build" \
+            -DCMAKE_BUILD_TYPE=Release -DCMAKE_POSITION_INDEPENDENT_CODE=ON \
+            "-DCMAKE_CXX_FLAGS=-I$java_home/include -I$java_home/include/linux" \
+            -DGGML_OPENMP=OFF
+          cmake --build "$smoke/build" --target dikora_llama_jni --parallel 2
+          "$java_home/bin/javac" -d "$smoke/classes" scripts/ci/native-smoke/LlamaCppRuntime.java
+          "$java_home/bin/java" -cp "$smoke/classes" ru.dikora.app.data.ai.LlamaCppRuntime \
+            "$smoke/build/libdikora_llama_jni.so" "$fixture"
+          test ! -e app/build/outputs/apk
+          test ! -e app/build/outputs/bundle
