@@ -5,7 +5,8 @@ import java.math.BigDecimal
 import java.io.OutputStream
 
 /** Export the accepted geometry, not an inferred route. Monotonic time is not UTC. */
-fun encodePersonalTrackGpx(snapshot: PersonalTrackSnapshot): ByteArray {
+fun encodePersonalTrackGpx(snapshot: PersonalTrackSnapshot, checkCancellation: () -> Unit = {}): ByteArray {
+    checkCancellation()
     require(snapshot.pointCount in 1..10_000 && snapshot.segments.size in 1..snapshot.pointCount) {
         "Нет записанных точек или превышен лимит трека"
     }
@@ -22,6 +23,7 @@ fun encodePersonalTrackGpx(snapshot: PersonalTrackSnapshot): ByteArray {
     for (segment in snapshot.segments) {
         appendBounded("<trkseg>")
         for (fix in segment) {
+            checkCancellation()
             val p = fix.coordinates
             require(CoordinateValidator.isValid(p.latitude, p.longitude) && fix.elapsedNanos >= 0L &&
                 last?.let { fix.elapsedNanos > it } != false && fix.accuracyMeters.isFinite() &&
@@ -35,7 +37,8 @@ fun encodePersonalTrackGpx(snapshot: PersonalTrackSnapshot): ByteArray {
     }
     appendBounded("</trk></gpx>")
     // All generated characters are ASCII; the character budget is the byte budget.
-    return out.toString().toByteArray(Charsets.UTF_8)
+    checkCancellation()
+    return out.toString().toByteArray(Charsets.UTF_8).also { checkCancellation() }
 }
 
 /** Export only the revision explicitly reviewed before opening the destination picker.
@@ -48,8 +51,25 @@ fun exportReviewedPersonalTrackGpx(
     expectedRevision: String,
     openOutput: () -> OutputStream?
 ) {
+    exportReviewedPersonalTrackGpx(store, id, expectedRevision, {}, openOutput)
+}
+
+fun exportReviewedPersonalTrackGpx(
+    store: PersonalTrackStore,
+    id: String,
+    expectedRevision: String,
+    checkCancellation: () -> Unit,
+    openOutput: () -> OutputStream?
+) {
+    checkCancellation()
     val saved = checkNotNull(store.load(id)) { "Файл трека не найден" }
     check(saved.revision == expectedRevision) { "Трек изменился. Проверьте его повторно" }
-    val bytes = encodePersonalTrackGpx(saved.snapshot)
-    checkNotNull(openOutput()) { "Не удалось открыть файл GPX" }.use { it.write(bytes) }
+    val bytes = encodePersonalTrackGpx(saved.snapshot, checkCancellation)
+    checkCancellation()
+    checkNotNull(openOutput()) { "Не удалось открыть файл GPX" }.use {
+        checkCancellation()
+        it.write(bytes)
+        checkCancellation()
+    }
+    checkCancellation()
 }

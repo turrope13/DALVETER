@@ -113,3 +113,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## GPS-TRACK-BATCH-001
 - [Report](reports/2026-12-16_GPS_TRACK_BATCH_001.md). Validate continuation snapshot shape and finite distance before mutating recorder. Two host scenarios. Lab sol reference reviewed, no copied code. CI pending.
+
+## GPX-CANCEL-001
+- [Report](reports/2026-12-16_GPX_CANCEL_001.md). Optional cooperative cancellation for GPX encoding/export, backward-compatible export overload. Host regression pending.

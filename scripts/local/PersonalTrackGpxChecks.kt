@@ -94,5 +94,19 @@ fun main() {
             check(parsed.getElementsByTagNameNS(ns,"trkpt").length==1 && store.load(id)!!.snapshot.pointCount==2)
         }
     }
+    test("cancelled encoding never opens destination") {
+        withStore { _,store,id ->
+            val saved = store.save(id,snapshot(List(100){fix(it.toLong())}),null)
+            var polls=0
+            var opened=false
+            val cancelled=java.util.concurrent.CancellationException("GPX")
+            val result=runCatching {
+                exportReviewedPersonalTrackGpx(store,id,saved.revision,{if(++polls==20) throw cancelled}) {
+                    opened=true; ByteArrayOutputStream()
+                }
+            }
+            check(result.exceptionOrNull() === cancelled && !opened && store.load(id)==saved)
+        }
+    }
     println("Personal track GPX: $passed scenarios passed")
 }
