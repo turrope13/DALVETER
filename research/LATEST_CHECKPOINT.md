@@ -164,3 +164,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## ROUTE-NAVIGATION-WORKER-001
 - [Отчёт](reports/2026-12-16_ROUTE_NAVIGATION_WORKER_001.md): расчёт в фоне, отмена устаревшего результата, две регрессии. CI: PENDING.
+
+## RELEASE-ROADMAP-REFRESH-001
+- [Обновлённая дорожная карта](../docs/RELEASE_ROADMAP_CURRENT.md) и [отчёт](reports/2026-12-16_RELEASE_ROADMAP_REFRESH_001.md). PR #46: Lint PASS, 137 предупреждений, 32 информационных; PR #47: хостовые проверки PASS (51 + 52), Android compile PASS. Никаких артефактов выпуска.
