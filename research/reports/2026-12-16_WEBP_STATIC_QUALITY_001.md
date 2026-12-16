@@ -14,3 +14,5 @@
 
 ## Статическая проверка после рефакторинга
 [49842514713](https://github.com/turrope13/DALVETER/actions/runs/49842514713), `edacb4cb6b6e941eea0072660b68d6ea29555578`: 36 прежних сообщений исчезли, одно заменилось (число функций в ExportImageVerifier снизилось с 31 до 17). Чистое сокращение на 35, общий порог и проверки по каждому правилу не изменены. Detekt остаётся FAIL по отдельным правилам. [Semgrep PASS](https://github.com/turrope13/DALVETER/actions/runs/49842514630), [единая CI](https://github.com/turrope13/DALVETER/actions/runs/49842514667) пока PENDING. Кандидат не готов к релизу.
+
+[49842514667](https://github.com/turrope13/DALVETER/actions/runs/49842514667) завершён: 1 267 Android JVM PASS, 1 skipped, 0 fail; Lint 0 ошибок / 134 предупреждения / 32 информационных сообщения. [XML-результаты](https://github.com/turrope13/DALVETER/actions/runs/49842514667/artifacts/17020932478). Detekt 14 018 против 14 037, но восемь групп превышают пороги. ktlint и MobSFscan остаются FAIL; готовность к релизу не подтверждена.

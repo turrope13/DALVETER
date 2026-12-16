@@ -107,3 +107,8 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## DETEKT-ARTIFACT-DIFF-001
 - [Отчёт](reports/2026-12-16_DETEKT_ARTIFACT_DIFF_001.md): 3/3 локальных теста и проверка реальных CI-архивов. На `edacb4cb6b6e941eea0072660b68d6ea29555578` на 35 меньше сообщений Detekt, по отдельным правилам допуск ещё FAIL; Android JVM прогон проверяется. Следующая работа: проверить резервные архивы по точным находкам, без ослабления fail-closed.
+
+## 19:37 МСК — подтверждение CI
+- [49841276397](https://github.com/turrope13/DALVETER/actions/runs/49841276397): 17/17 хостовых и 8/8 UI на чистом Android 35 для приложения `72c3861`, предыдущая сборка `95667cb`. Два разных debug APK с одинаковым сертификатом; план, избранное и тема сохранены при замене и проверен перезапуск без сети. [Артефакты](https://github.com/turrope13/DALVETER/actions/runs/49841276397/artifacts/17021865817).
+- [49842514667](https://github.com/turrope13/DALVETER/actions/runs/49842514667) на более новом `edacb4c`: 1 267 Android JVM PASS, 1 skipped, 0 fail; Android Lint: 0 ошибок, 134 предупреждения, 32 информационных сообщения. Проверка обновления на этом SHA не выполнялась.
+- [49843054659](https://github.com/turrope13/DALVETER/actions/runs/49843054659): точно воспроизведены 14 037 исторических замечаний по 31 правилу. [Отчёт лаборатории](reports/2026-12-16_DETEKT_BASELINE_EVIDENCE_001.md). Текущий Detekt: 14 018, но восемь отдельных порогов превышены; ktlint и MobSFscan также FAIL. Выпуск и физическое устройство NOT_RUN.
