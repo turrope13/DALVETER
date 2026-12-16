@@ -1,7 +1,7 @@
 name: DALVETER field reliability validation
 on:
   push:
-    branches: [validation/recovery-offline-native-20261216]
+    branches: [validation/overnight-data-integrity-20261216]
     paths:
       - '.github/workflows/dalveter-field-reliability-validation.yml'
       - 'app/**'
@@ -94,6 +94,7 @@ jobs:
           java -version
           kotlinc -version
           bash scripts/local/check-navigation.sh
+          bash scripts/local/check-connect.sh
           bash scripts/local/check-cycle-044.sh
           bash scripts/local/check-cycle-094.sh
           bash scripts/local/check-cycle-093.sh

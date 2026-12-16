@@ -227,6 +227,75 @@ class RouteImportTest {
         assertEquals(listOf(route("one")), store.load().getOrThrow())
     }
 
+    @Test fun importPreviewRejectsUnknownFieldsWithoutHidingSavedRoutesOrChangingBytes() {
+        val saved = route("saved")
+        store.save(saved).getOrThrow()
+        val exported = store.exportSnapshot().getOrThrow()
+        val prefs = RuntimeEnvironment.getApplication().getSharedPreferences("dikora_routes_v1", Context.MODE_PRIVATE)
+        val original = prefs.getString("routes", null)
+        val unsupportedRoot = JSONObject(exported.toString()).put("future", "keep")
+        val unsupportedStop = JSONObject(exported.toString()).apply {
+            getJSONObject("library").getJSONArray("routes").getJSONObject(0)
+                .getJSONArray("stops").getJSONObject(0).put("future", "keep")
+        }
+        for (incoming in listOf(unsupportedRoot, unsupportedStop)) {
+            assertTrue(store.previewImport(incoming).isFailure)
+            assertTrue(store.mergeImport(incoming, emptySet()).isFailure)
+            assertEquals(original, prefs.getString("routes", null))
+        }
+        val localFuture = unsupportedStop.getJSONObject("library").toString()
+        assertTrue(prefs.edit().putString("routes", localFuture).commit())
+        val reopened = RouteStore(RuntimeEnvironment.getApplication())
+        assertEquals(listOf(saved), reopened.load().getOrThrow())
+        assertTrue(reopened.previewImport(exported).isFailure)
+        assertTrue(reopened.mergeImport(exported, emptySet()).isFailure)
+        assertEquals(localFuture, prefs.getString("routes", null))
+    }
+
+    @Test fun repeatedImportOfMaximumRoutePreservesStopIdsLinksAndCoordinateEdgesAcrossInstances() {
+        val stops = List(500) { i ->
+            RouteStop("stop-$i", "Точка $i", PlaceCoordinates(if (i % 2 == 0) -90.0 else 90.0,
+                if (i % 2 == 0) -180.0 else 180.0))
+        }
+        val saved = SavedRoute("route-limit", "Маршрут", stops, true)
+        store.save(saved).getOrThrow()
+        store.linkPlan("plan", saved.id).getOrThrow()
+        val exported = store.exportSnapshot().getOrThrow()
+        store.linkPlan("plan", null).getOrThrow()
+        store.delete(saved.id).getOrThrow()
+        assertEquals(1, store.previewImport(exported).getOrThrow().newRoutes)
+        assertEquals(1, store.mergeImport(exported, setOf("plan")).getOrThrow().newRoutes)
+        val reopened = RouteStore(RuntimeEnvironment.getApplication())
+        assertEquals(1, reopened.previewImport(exported).getOrThrow().identicalRoutes)
+        assertEquals(1, reopened.mergeImport(exported, setOf("plan")).getOrThrow().identicalRoutes)
+        val restored = RouteStore(RuntimeEnvironment.getApplication()).loadForPlan("plan").getOrThrow()
+        assertEquals(listOf(saved), restored.routes)
+        assertEquals(saved.id, restored.linkedRouteId)
+    }
+
+    @Test fun documentDecoderRejectsDuplicatesBeforeParsingAndKeepsValidWrapperSupport() {
+        val raw = """{"schemaVersion":1,"library":{"version":1,"routes":[]},"planLinks":{}}"""
+        val ambiguous = raw.replace("\"version\":1", "\"version\":2,\"version\":1")
+        assertEquals(1, JSONObject(ambiguous).getJSONObject("library").getInt("version"))
+        for (value in listOf(ambiguous, """{"routeStudioSnapshot":$ambiguous}""", "$raw trailing")) {
+            assertTrue(runCatching { decodeRouteImportSnapshot(value.toByteArray()) }.isFailure)
+        }
+        val expected = decodeRouteImportSnapshot(raw.toByteArray())
+        val wrapped = decodeRouteImportSnapshot("""{"routeStudioSnapshot":$raw}""".toByteArray())
+        assertEquals(expected.toString(), wrapped.toString())
+        assertEquals(0, store.previewImport(wrapped).getOrThrow().newRoutes)
+    }
+
+    @Test fun documentDecoderDoesNotPublishParsedSnapshotAfterCancellation() {
+        val raw = """{"schemaVersion":1,"library":{"version":1,"routes":[]},"planLinks":{}}"""
+        val cancelled = java.util.concurrent.CancellationException("cancelled after parse")
+        var checkpoints = 0
+        val outcome = runCatching {
+            decodeRouteImportSnapshot(raw.toByteArray()) { if (++checkpoints == 4) throw cancelled }
+        }
+        assertSame(cancelled, outcome.exceptionOrNull())
+    }
+
     @Test fun stringVersionIsRejected() {
         val snapshot = JSONObject(store.exportSnapshot().getOrThrow().toString()).put("schemaVersion", "1")
         assertTrue(store.previewImport(snapshot).isFailure)

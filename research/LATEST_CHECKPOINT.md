@@ -152,3 +152,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## RECOVERY-OFFLINE-NATIVE-001 · 23:07 МСК
 - [Отчёт](reports/2026-12-16_RECOVERY_OFFLINE_NATIVE_001.md): две непересекающиеся правки PR №55 и №56 в отдельной ветке. Android JVM, Lint и ARM64 NDK проверяются на одном коммите. Изменение нулевого запаса не перенесено. Main не изменена.
+
+## OVERNIGHT-DATA-INTEGRITY-001
+- [Отчёт](reports/2026-12-16_OVERNIGHT_DATA_INTEGRITY_001.md): над повторно проверенным PR №58 собраны GPX, предпросмотр маршрутов и тест отказа восстановления. Новый общий CI ожидается; main не изменялась.

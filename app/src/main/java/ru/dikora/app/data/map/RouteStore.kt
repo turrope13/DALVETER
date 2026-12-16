@@ -2,6 +2,7 @@ package ru.dikora.app.data.map
 
 import android.content.Context
 import android.content.SharedPreferences
+import java.nio.ByteBuffer
 import ru.dikora.app.data.backup.withRestoreDocumentWrite
 import ru.dikora.app.data.backup.guardBackupJson
 import org.json.JSONArray
@@ -24,6 +25,19 @@ data class PlanRouteSnapshot(val routes: List<SavedRoute>, val linkedRouteId: St
 
 /** A damaged link sidecar does not hide a readable route library. Both reads use the same lock. */
 data class RouteLibrarySnapshot(val routes: List<SavedRoute>, val planLinks: Result<Map<String, String>>)
+
+/** Validate the original bytes before JSONObject can collapse duplicate keys. */
+internal fun decodeRouteImportSnapshot(bytes: ByteArray, checkCancellation: () -> Unit = {}): JSONObject {
+    require(bytes.size in 1..MAX_ROUTE_DOCUMENT_BYTES) { "Файл маршрутов пуст или превышает допустимый размер." }
+    checkCancellation()
+    val text = Charsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(bytes)).toString()
+    checkCancellation()
+    guardBackupJson(text, '{', maxTextLength = MAX_ROUTE_DOCUMENT_BYTES)
+    checkCancellation()
+    val root = JSONObject(text)
+    checkCancellation()
+    return root.optJSONObject("routeStudioSnapshot") ?: root
+}
 
 class RouteStore internal constructor(private val prefs: SharedPreferences) {
     constructor(context: Context) : this(context.applicationContext.getSharedPreferences("dikora_routes_v1", Context.MODE_PRIVATE))
@@ -185,7 +199,10 @@ class RouteStore internal constructor(private val prefs: SharedPreferences) {
 
     /** Read-only import preview; never changes local preferences. */
     fun previewImport(snapshot: JSONObject): Result<RouteImportPreview> = synchronized(lock) {
-        runCatching { previewImport(snapshot, read(), decodeLibrary(snapshot.getJSONObject("library"))).getOrThrow() }
+        runCatching {
+            val (stable, local, incoming) = prepareImport(snapshot)
+            previewImport(stable, local, incoming).getOrThrow()
+        }
     }
 
     private fun previewImport(snapshot: JSONObject, localRoutes: List<SavedRoute>, incoming: List<SavedRoute>): Result<RouteImportPreview> =
@@ -212,16 +229,22 @@ class RouteStore internal constructor(private val prefs: SharedPreferences) {
             )
         }
 
+    private data class PreparedImport(val snapshot: JSONObject, val local: List<SavedRoute>, val incoming: List<SavedRoute>)
+
+    private fun prepareImport(snapshot: JSONObject): PreparedImport {
+        val raw = snapshot.toString()
+        guardBackupJson(raw, '{')
+        val stable = JSONObject(raw)
+        requireKnownFields(stable, SNAPSHOT_FIELDS)
+        return PreparedImport(stable, read(forMutation = true),
+            decodeLibrary(stable.getJSONObject("library"), forMutation = true))
+    }
+
     /** Additive import only. Rechecks conflicts under the same lock as the write. */
     fun mergeImport(snapshot: JSONObject, existingPlanIds: Set<String>): Result<RouteImportPreview> = withRestoreDocumentWrite({ Result.failure(IllegalStateException("Запись временно заблокирована.")) }) {
         synchronized(lock) {
             runCatching {
-                val rawSnapshot = snapshot.toString()
-                guardBackupJson(rawSnapshot, '{')
-                val stable = JSONObject(rawSnapshot)
-                requireKnownFields(stable, SNAPSHOT_FIELDS)
-                val local = read(forMutation = true)
-                val incoming = decodeLibrary(stable.getJSONObject("library"), forMutation = true)
+                val (stable, local, incoming) = prepareImport(snapshot)
                 val preview = previewImport(stable, local, incoming).getOrThrow()
                 require(preview.conflictingRouteIds.isEmpty() && preview.danglingPlanIds.isEmpty() &&
                     preview.conflictingPlanIds.isEmpty()) { "Импорт содержит конфликты" }
