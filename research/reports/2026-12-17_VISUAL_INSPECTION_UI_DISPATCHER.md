@@ -1,0 +1,15 @@
+# DALVETER: потоки Compose в визуальной JVM-проверке Knowledge
+
+База: `1080ea66427f70586b6276b2ed40c34bdd7a5501`, PR #64. На [первом запуске](https://github.com/turrope13/DALVETER/actions/runs/49897425105/job/153774581399) XML из [артефакта 17046781690](https://github.com/turrope13/DALVETER/actions/runs/49897425105/artifacts/17046781690) зафиксировал: Gear 60.552 с, остальные 2 визуальных сценария прошли. Android ожидал поток `SDK 34 Main Thread`, но разметку изменил `DefaultDispatcher-worker-10 @coroutine#976`.
+
+`VisualInspectionTest.gear` открывает `gear-compass` внутри `KnowledgeScreen`, не экран снаряжения. Стек: `Recomposer.applyChanges → UiApplier.remove → LayoutNode.detach → AndroidComposeView.scheduleMeasureAndLayout → ViewRootImpl.checkThread`. Ниже в стеке находится `Snapshot.sendApplyNotifications` внутри `ApplyingContinuationInterceptor`, вызванный при `DispatchedCoroutine.afterResume` на `LimitedDispatcher.Worker`. Явного прикладного фрейма, который опознал бы конкретный вызов IO, нет. В `KnowledgeScreen` чтение и регистрация открытия статьи используют `withContext(Dispatchers.IO)`, а состояние изменяется после возврата в композицию, не в блоке IO.
+
+[Исходники Compose UI test 1.7.6](https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-test-android/1.7.6/ui-test-android-1.7.6-sources.jar): тестовый `AndroidComposeUiTestEnvironment` по умолчанию создаёт `UnconfinedTestDispatcher`. `RobolectricIdlingStrategy` выполняет обработку виртуального времени в UI-потоке; `StandardTestDispatcher` возвращает продолжения после реального IO в эту очередь. Обычное выполнение приложения не использует `TestMonotonicFrameClock` или `ApplyingContinuationInterceptor`, поэтому исходная трасса доказывает сбой JVM-фикстуры, а не сбой на телефоне. Код приложения и сохранённые данные не меняются.
+
+Исправление: передать `StandardTestDispatcher` в `createAndroidComposeRule(effectContext=…)` только для `VisualInspectionTest`. Три старых сценария, режимы изображения и сохранение PNG остаются без изменений. Новый сценарий с двумя `CompletableDeferred` отделяет старт IO от его завершения и проверяет, что продолжение композиции вернулось именно на UI-поток. Добавленных зависимостей, затрат и изменений схемы данных нет. Откат — revert коммита с тестом, не затрагивает приложение.
+
+## Проверки
+- Исходный красный запуск PR #64: ошибка `CalledFromWrongThreadException` в Gear, 2/3 целевых тестов прошли.
+- [Воспроизводящий RED](https://github.com/turrope13/DALVETER/actions/runs/49904651241), `5cb601d803199ae665484e443fffb7dad08e833d`: три исходных сценария прошли, новый тест подтвердил переход на `DefaultDispatcher-worker-1` после IO, XML [17049362133](https://github.com/turrope13/DALVETER/actions/runs/49904651241/artifacts/17049362133). Постпроверка отсутствия APK/AAB прошла.
+- [Проверка кандидата](https://github.com/turrope13/DALVETER/actions/runs/49905177363), `3596dd81bdbefeb3e6382a256a91e7fe0021bbc6`, тот же тестовый код, что предложен здесь: **PENDING**.
+- Полный Android JVM набор на исправлении, запуск на устройстве, фактическое сохранение PNG, сборка, подпись и публикация: **NOT_RUN**.
