@@ -27,6 +27,15 @@ jobs:
             ~/.gradle/caches/modules-2
             ~/.gradle/wrapper/dists
           key: dalveter-gradle-mirror-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/*.gradle.kts', 'gradle/**', 'gradle.properties') }}
+      - name: Track recording, store, session and GPX host regressions
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash scripts/local/check-personal-track.sh
+          bash scripts/local/check-personal-track-store.sh
+          bash scripts/local/check-personal-track-session.sh
+          bash scripts/local/check-personal-track-gpx.sh
+          bash scripts/local/check-track-gpx-preview.sh
       - name: Track panel Compose without packaging
         shell: bash
         run: |

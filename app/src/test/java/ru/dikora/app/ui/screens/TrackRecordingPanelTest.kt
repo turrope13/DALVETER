@@ -18,6 +18,9 @@ import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.withContext
+import java.util.concurrent.atomic.AtomicBoolean
 import org.junit.Assert.*
 import org.junit.Rule
 import org.junit.Test
@@ -150,6 +153,44 @@ class TrackRecordingPanelTest {
         waitForText("Файл трека не найден")
         assertNull(store.load(id))
         compose.onNodeWithText("Удалить локальный трек").assertDoesNotExist()
+    }
+
+    @Test fun obsoleteReadCanFinishAfterNewSelectionWithoutAStaleMissingMessage() {
+        val store = PersonalTrackStore(folder)
+        val first = UUID.randomUUID().toString()
+        val second = UUID.randomUUID().toString()
+        val fix = PersonalTrackFix(PlaceCoordinates(55.0, 37.0), 1L, 5f)
+        val single = PersonalTrackSnapshot(listOf(listOf(fix)), 1, 0.0, false, false)
+        store.save(first, single, null)
+        store.save(second, single.copy(segments = listOf(listOf(fix, fix.copy(elapsedNanos = 2L))), pointCount = 2), null)
+        assertTrue(File(folder, "$first.dvt").setLastModified(2000L))
+        assertTrue(File(folder, "$second.dvt").setLastModified(1000L))
+
+        val release = CompletableDeferred<Unit>()
+        val started = AtomicBoolean()
+        val returned = AtomicBoolean()
+        try {
+            render(loadStoredTrack = { dir, selected ->
+                if (selected == first) withContext(NonCancellable) {
+                    started.set(true)
+                    release.await()
+                    returned.set(true)
+                    null
+                } else PersonalTrackStore(dir).load(selected)
+            }) { awaitCancellation() }
+            compose.waitUntil(15000) { started.get() }
+            tap("Старее")
+            waitForText("Точек: 2")
+            release.complete(Unit)
+            compose.waitUntil(15000) { returned.get() }
+            compose.waitForIdle()
+            compose.onNodeWithText("Файл трека не найден", substring = true).assertDoesNotExist()
+            compose.onNodeWithText("Точек: 2", substring = true).assertExists()
+            assertNotNull(store.load(first))
+            assertNotNull(store.load(second))
+        } finally {
+            release.complete(Unit)
+        }
     }
 
     private fun verifyDeleteFeedback(inventoryIo: CoroutineDispatcher) {
