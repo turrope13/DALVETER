@@ -46,4 +46,51 @@ class FishingAnalyticsTest {
         assertEquals(2, lure.outingCount)
         assertEquals(2, lure.resultEntries)
     }
+
+    @Test
+    fun weightOnlyCatchIsRecordedWithoutInventingAFishCount() {
+        val outings = listOf(outing("weight-only"))
+        val events = listOf(result("catch", "weight-only", null).copy(fishWeight = 1.25))
+
+        val report = calculateFishingAnalytics(outings, events)
+        assertEquals(1, report.outingsWithRecordedCatch)
+        assertEquals(0, report.outingsWithExplicitZeroCatch)
+        assertEquals(0, report.outingsWithUnknownResult)
+        assertTrue(report.lures.isEmpty())
+        assertEquals(1, report.luresWithoutKnownCount)
+        assertNull(calculateJournalStatistics(outings, events, java.time.ZoneId.of("Asia/Anadyr"))
+            .recordedFishCountOrNull)
+    }
+
+    @Test
+    fun positiveWeightInTheSameOutingRulesOutZeroAndDuplicateRowsDoNotMultiplyOutings() {
+        val weighed = result("weight", "mixed", null).copy(fishWeight = 0.25)
+        val report = calculateFishingAnalytics(
+            listOf(outing("mixed"), outing("true-zero")),
+            listOf(result("quantity", "mixed", 0), weighed, weighed,
+                result("zero", "true-zero", 0).copy(fishWeight = 0.0))
+        )
+        assertEquals(2, report.completedOutings)
+        assertEquals(1, report.outingsWithRecordedCatch)
+        assertEquals(1, report.outingsWithExplicitZeroCatch)
+        assertEquals(0, report.outingsWithUnknownResult)
+    }
+
+    @Test
+    fun missingZeroInvalidOrAmbiguousWeightsAreNotPositiveEvidence() {
+        val weights = listOf(null, 0.0, -0.5, Double.NaN, Double.POSITIVE_INFINITY)
+        val outings = weights.indices.map { outing("fixture-$it") } + outing("conflict")
+        val events = weights.mapIndexed { index, weight ->
+            result("weight-$index", "fixture-$index", null).copy(fishWeight = weight)
+        } + listOf(
+            result("ambiguous", "conflict", null).copy(fishWeight = 1.0),
+            result("ambiguous", "conflict", null).copy(fishWeight = 2.0),
+        )
+
+        val report = calculateFishingAnalytics(outings, events)
+        assertEquals(0, report.outingsWithRecordedCatch)
+        assertEquals(0, report.outingsWithExplicitZeroCatch)
+        assertEquals(outings.size, report.outingsWithUnknownResult)
+    }
+
 }

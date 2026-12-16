@@ -30,10 +30,16 @@ fun calculateFishingAnalytics(
     val selection = selectJournalEvents(events, confirmed.mapTo(hashSetOf()) { it.id })
     val results = selection.events.filter { it.type == JournalEventType.FISHING_RESULT && it.outingId in completed }
     val byOuting = results.groupBy { it.outingId }
-    val positive = completed.count { id -> byOuting[id].orEmpty().any { (it.fishCount ?: 0) > 0 } }
-    val zero = completed.count { id ->
-        val entries = byOuting[id].orEmpty()
-        id !in selection.affectedOutingIds && entries.isNotEmpty() && entries.all { it.fishCount == 0 }
+    var positive = 0
+    var zero = 0
+    for ((id, entries) in byOuting) {
+        // A saved positive weight shows a catch, but cannot establish the fish count.
+        if (entries.any { (it.fishCount ?: 0) > 0 ||
+                it.fishWeight?.let { weight -> weight.isFinite() && weight > 0.0 } == true }) {
+            positive++
+        } else if (id !in selection.affectedOutingIds && entries.all { it.fishCount == 0 }) {
+            zero++
+        }
     }
     val lureGroups = results.asSequence().filter { !it.lure.isNullOrBlank() }
         .groupBy { normalizeJournalSearchQuery(it.lure.orEmpty()) }.filterKeys { it.isNotBlank() }
