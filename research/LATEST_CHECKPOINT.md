@@ -137,3 +137,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## OPENCODE-DEEPSEEK-FREE-001
 - [Отчёт](reports/2026-12-16_OPENCODE_DEEPSEEK_FREE_001.md): OpenCode 2.5.1 увидел DeepSeek V4.1 Flash 1214 Free, но OpenCode отказал по бесплатному лимиту. Синтетический изолированный тест; приложение и основные ветки не менялись.
+
+## 21:33 МСК — повтор навигации и независимый разбор
+- [Отчёт](reports/2026-12-16_DUAL_MODEL_NAV_REVIEW_001.md): Android JVM на том же продукте — 1 271 PASS, 1 skipped; Android 35 — 15/15, включая один системный Back из «Знаний» на «Карту». Исходный сбой не воспроизведён, причина не доказана. DeepSeek и Qwen4-Max сверены на синтетическом примере, следующий отдельный тест — жест «Назад» и отмена жеста. Код приложения не менялся.
