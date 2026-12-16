@@ -19,6 +19,8 @@ on:
       - 'scripts/local/FieldDeviceChecks.kt'
       - 'scripts/local/check-field-device.sh'
       - 'app/src/main/java/ru/dikora/app/ui/screens/HomeJournalState.kt'
+      - 'app/src/main/java/ru/dikora/app/data/journal/JournalGearStorage.kt'
+      - 'app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeCollectionStorage.kt'
       - 'app/src/main/java/ru/dikora/app/data/journal/JournalActivityComparison.kt'
       - 'app/src/main/java/ru/dikora/app/data/journal/JournalActivitySource.kt'
       - 'app/src/main/java/ru/dikora/app/data/journal/JournalStatistics.kt'

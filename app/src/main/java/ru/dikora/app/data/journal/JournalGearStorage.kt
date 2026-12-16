@@ -32,7 +32,9 @@ class SharedPreferencesJournalGearStorage(context: Context) : JournalGearStorage
             }
             try {
                 val encoded = updated.toJson().toString()
-                guardBackupJson(encoded, '{')
+                require(decode(encoded, forMutation = true) == updated) {
+                    "Новая история снаряжения не проходит проверку формата."
+                }
                 val committed = preferences.edit().putString(SNAPSHOT_KEY, encoded).commit()
                 val observed = loadUnsafe(forMutation = true)
                 if (committed && observed == JournalGearListResult.Success(updated)) {
@@ -52,28 +54,7 @@ class SharedPreferencesJournalGearStorage(context: Context) : JournalGearStorage
         return try {
             val raw = preferences.getString(SNAPSHOT_KEY, null)
                 ?: return JournalGearListResult.Success(emptyMap())
-            guardBackupJson(raw, '{')
-            val root = JSONObject(raw)
-            if (ru.dikora.app.data.core.StoredNumbers.exactInt(root.opt("version")) != FORMAT_VERSION) throw JSONException("Неизвестная версия истории снаряжения.")
-            val outings = root.optJSONArray("outings") ?: throw JSONException("Список связей с выездами отсутствует.")
-            val records = linkedMapOf<String, JournalGearSelection>()
-            for (index in 0 until outings.length()) {
-                val value = outings.optJSONObject(index) ?: throw JSONException("Запись связи №${index + 1} имеет неверный формат.")
-                val record = value.toSelection()
-                if (records.put(record.outingId, record) != null) throw JSONException("Для выезда повторяется запись снаряжения.")
-            }
-            validateJournalGearRecords(records)
-            if (forMutation) {
-                require(root.keys().asSequence().all { it in setOf("version", "outings") })
-                for (index in 0 until outings.length()) {
-                    val row = outings.getJSONObject(index)
-                    val record = records.getValue(row.getString("outingId"))
-                    val canonical = mapOf(record.outingId to record).toJson()
-                        .getJSONArray("outings").getJSONObject(0)
-                    requireSameObjectShape(row, canonical)
-                }
-            }
-            JournalGearListResult.Success(records)
+            JournalGearListResult.Success(decode(raw, forMutation))
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (error: Exception) {
@@ -82,6 +63,31 @@ class SharedPreferencesJournalGearStorage(context: Context) : JournalGearStorage
                     (error.message ?: "Проверь локальное хранилище.")
             )
         }
+    }
+
+    private fun decode(raw: String, forMutation: Boolean): Map<String, JournalGearSelection> {
+        guardBackupJson(raw, '{')
+        val root = JSONObject(raw)
+        if (ru.dikora.app.data.core.StoredNumbers.exactInt(root.opt("version")) != FORMAT_VERSION) throw JSONException("Неизвестная версия истории снаряжения.")
+        val outings = root.optJSONArray("outings") ?: throw JSONException("Список связей с выездами отсутствует.")
+        val records = linkedMapOf<String, JournalGearSelection>()
+        for (index in 0 until outings.length()) {
+            val value = outings.optJSONObject(index) ?: throw JSONException("Запись связи №${index + 1} имеет неверный формат.")
+            val record = value.toSelection()
+            if (records.put(record.outingId, record) != null) throw JSONException("Для выезда повторяется запись снаряжения.")
+        }
+        validateJournalGearRecords(records)
+        if (forMutation) {
+            require(root.keys().asSequence().all { it in setOf("version", "outings") })
+            for (index in 0 until outings.length()) {
+                val row = outings.getJSONObject(index)
+                val record = records.getValue(row.getString("outingId"))
+                val canonical = mapOf(record.outingId to record).toJson()
+                    .getJSONArray("outings").getJSONObject(0)
+                requireSameObjectShape(row, canonical)
+            }
+        }
+        return records
     }
 
     private fun Map<String, JournalGearSelection>.toJson(): JSONObject = JSONObject()
