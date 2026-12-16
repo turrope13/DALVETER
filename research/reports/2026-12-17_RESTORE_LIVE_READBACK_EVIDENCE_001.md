@@ -18,4 +18,4 @@
 ## Проверки
 
 - Синтетические файлы и staged references: успешный exact readback обеих ролей, неправильная фаза, отсутствующий/лишний/дублированный модуль, hash mismatch при равном размере, короткий/длинный поток, ошибка чтения, повреждение staged data до и во время чтения, изменённая ссылка, потеря изоляции/операции, отмена с закрытием потока. Тесты запись live лишь моделируют во временном каталоге.
-- GitHub Actions целевой Android JVM/Robolectric без APK/AAB: PENDING. Включены прежние snapshot/reference/preparation и оба публичных fail-closed теста. Без новых зависимостей, устройств, APK, подписи или публикации.
+- [GitHub Actions #49925823673](https://github.com/turrope13/DALVETER/actions/runs/49925823673): **41 PASS, 0 FAIL, 0 SKIP** на `5e0da461a41bb1495da45f4785d2ab6ad2ae8ac2`. Восемь новых assertions readback, прежние snapshot/reference/checkpoint/preparation и оба публичных fail-closed теста. Сухой граф проверен, APK/AAB отсутствуют. Следующий коммит меняет только отчёт. Без новых зависимостей, устройств, подписи или публикации.
