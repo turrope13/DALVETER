@@ -22,9 +22,11 @@ def tap_visible(label, description=None):
     ui.tap_xy(ui.reveal(lambda tree:smoke.point(tree,label),description or label))
 
 def open_diary():
-    # Verified Home catalog route; no GPS, chart, or field mode entry.
-    tap_visible("Все разделы","Home all-sections menu")
-    tap_visible("Дневник выездов","Journal entry in the feature catalog")
+    # Source-verified existing drawer route; no GPS, chart, or field mode entry.
+    tap_visible("Открыть меню","Home navigation drawer action")
+    smoke.wait_for(lambda t:"Дневник" in smoke.labels(t) and "Все разделы" in smoke.labels(t),
+                   context="actual navigation drawer")
+    tap_visible("Дневник","Diary destination in the open drawer")
     return smoke.wait_for(lambda t: "Дневник" in smoke.labels(t) and any(
         x in smoke.labels(t) for x in ("Начать выезд","Поиск по выездам")
     ),context="actual Diary route")
