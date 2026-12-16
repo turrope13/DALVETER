@@ -68,3 +68,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## EMULATOR-KNOWLEDGE-FLOW-001 (isolated candidate)
 - [Report](reports/2026-12-16_EMULATOR_KNOWLEDGE_FLOW_001.md). Previous candidate 4 of 9 workflows PASS, 3 FAIL, 2 in progress at review. Add four offline knowledge UI scenarios, one crash/ANR event assertion and three selector unit tests; prior 13 scenarios retained. New emulator run pending. No main merge.
+
+## AI-INTEGRITY-001 (isolated candidate)
+- [Report](reports/2026-12-16_AI_INTEGRITY_001.md). Base 956d1cb4b70f8073415bbf74c55b654ac7fd4987; replace persistent size/mtime-only verification hint with process-local full-digest cache keyed by model, hash, precise file timestamp and file identity; four tests. Release candidate Android PASS, emulator FAIL after 10 scenarios because offline radio settings not confirmed (knowledge and planner PASS). Expanded emulator run still active. New Android/Detekt pending. No main merge.

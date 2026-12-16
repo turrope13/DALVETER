@@ -39,6 +39,51 @@ class AiModelFileIntegrityTest {
         assertFalse(verifyModelContent(stalled, bytes.size.toLong(), hash))
     }
 
+    @Test fun verificationCacheRequiresMatchingIdentityHashAndModel() {
+        val stamp = ModelFileStamp(64, java.nio.file.attribute.FileTime.fromMillis(100), "file-a")
+        val cache = ModelVerificationCache()
+        assertFalse(cache.matches("model-a", hash, stamp))
+        cache.remember("model-a", hash, stamp)
+        assertTrue(cache.matches("model-a", hash.uppercase(java.util.Locale.ROOT), stamp))
+        assertFalse(cache.matches("model-b", hash, stamp))
+        assertFalse(cache.matches("model-a", "0".repeat(64), stamp))
+        assertFalse(cache.matches("model-a", hash, stamp.copy(fileKey = "file-b")))
+        assertFalse(cache.matches("model-a", hash, stamp.copy(size = 65)))
+        assertFalse(cache.matches("model-a", hash, stamp.copy(modifiedTime = java.nio.file.attribute.FileTime.fromMillis(101))))
+    }
+
+    @Test fun missingFileIdentityNeverGrantsCachedTrust() {
+        val cache = ModelVerificationCache()
+        val stamp = ModelFileStamp(64, java.nio.file.attribute.FileTime.fromMillis(100), null)
+        cache.remember("model-a", hash, stamp)
+        assertFalse(cache.matches("model-a", hash, stamp))
+    }
+
+    @Test fun newManagerCacheAndExplicitClearRequireFreshVerification() {
+        val stamp = ModelFileStamp(64, java.nio.file.attribute.FileTime.fromMillis(100), "file-a")
+        val first = ModelVerificationCache()
+        first.remember("model-a", hash, stamp)
+        assertFalse(ModelVerificationCache().matches("model-a", hash, stamp))
+        first.clear()
+        assertFalse(first.matches("model-a", hash, stamp))
+    }
+
+    @Test fun replacementWithSameSizeAndTimeCannotReuseOldFileIdentity() {
+        val root = folder.newFolder("replace-model")
+        val original = File(root, "original.gguf").apply { writeBytes(bytes) }
+        val replacement = File(root, "replacement.gguf").apply { writeBytes(ByteArray(bytes.size) { 7 }) }
+        val old = requireNotNull(modelFileStamp(original))
+        Files.setLastModifiedTime(replacement.toPath(), old.modifiedTime)
+        val cache = ModelVerificationCache()
+        cache.remember("model-a", hash, old)
+        Files.move(replacement.toPath(), original.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+        val changed = requireNotNull(modelFileStamp(original))
+        assertEquals(old.size, changed.size)
+        assertEquals(old.modifiedTime, changed.modifiedTime)
+        assertFalse(cache.matches("model-a", hash, changed))
+        assertFalse(original.inputStream().use { verifyModelContent(it, old.size, hash) })
+    }
+
     @Test fun symbolicLinksAndDirectoriesAreNotModelFiles() {
         val root = folder.newFolder("models")
         val file = File(root, "model.gguf").apply { writeBytes(bytes) }
