@@ -33,6 +33,10 @@ import ru.dikora.app.data.gear.GearLoadResult
 import ru.dikora.app.data.gear.GearSnapshot
 import ru.dikora.app.data.gear.SharedPreferencesGearStorage
 import ru.dikora.app.data.journal.JournalDatabase
+import ru.dikora.app.data.journal.JournalPhotoEntity
+import ru.dikora.app.data.journal.OutingEntity
+import ru.dikora.app.data.journal.OutingKind
+import ru.dikora.app.data.journal.OutingStatus
 import ru.dikora.app.data.PlaceVisitLoadResult
 import ru.dikora.app.data.PlaceVisitStore
 import ru.dikora.app.data.weather.WeatherLoadResult
@@ -351,7 +355,14 @@ class BackupArchiveTest {
     @Test fun readsLegacyManifestV1AsPartialWithoutPortableContract() {
         val manager = BackupArchiveManager(context)
         val current = write(manager, validPlan())
-        val legacy = rewriteZip(current) { path, bytes ->
+        val legacy = asLegacyVersionOne(current)
+        val report = manager.validate(ByteArrayInputStream(legacy))
+        assertEquals(BackupValidationStatus.VALID_WITH_WARNINGS, report.status)
+        assertEquals(PortableDataStatus.PARTIAL, report.archiveCompleteness)
+    }
+
+    private fun asLegacyVersionOne(current: ByteArray): ByteArray =
+        rewriteZip(current) { path, bytes ->
             if (path == BackupArchiveManager.PORTABLE_CONTRACT_PATH) null
             else if (path == "manifest.json") {
                 val root = org.json.JSONObject(String(bytes, Charsets.UTF_8)).put("formatVersion", 1)
@@ -366,9 +377,64 @@ class BackupArchiveTest {
                 root.put("files", retained).toString().toByteArray(Charsets.UTF_8)
             } else bytes
         }
-        val report = manager.validate(ByteArrayInputStream(legacy))
-        assertEquals(BackupValidationStatus.VALID_WITH_WARNINGS, report.status)
-        assertEquals(PortableDataStatus.PARTIAL, report.archiveCompleteness)
+
+    @Test fun previewOnlyArchivesCannotMutateRoomPreferencesOrJournalMedia() = runBlocking {
+        val timestamp = 1_760_000_000_000L
+        val place = PlaceEntry("restore-acceptance-place", "Исходное место", "Заметка", timestamp)
+        LocalStore(context).updatePlaces { listOf(place) }
+        val localPrefs = context.getSharedPreferences("dikora_local", Context.MODE_PRIVATE)
+        val savedPlaces = requireNotNull(localPrefs.getString("saved_places", null))
+
+        val dao = JournalDatabase.get(context).journalDao()
+        val outing = OutingEntity(
+            id = "restore-acceptance-outing",
+            kind = OutingKind.FISHING,
+            title = "Исходный выезд",
+            startedAt = timestamp,
+            status = OutingStatus.COMPLETED,
+            completedAt = timestamp,
+            updatedAt = timestamp,
+            openSlot = null,
+        )
+        val mediaFolder = java.io.File(context.filesDir, "journal_photos")
+        assertTrue(mediaFolder.isDirectory || mediaFolder.mkdirs())
+        val originalBytes = byteArrayOf(1, 3, 5, 7)
+        val mediaFile = java.io.File(mediaFolder, "restore-acceptance-photo.jpg").apply { writeBytes(originalBytes) }
+        val photo = JournalPhotoEntity(
+            id = "restore-acceptance-photo",
+            outingId = outing.id,
+            eventId = null,
+            localFileName = mediaFile.name,
+            mimeType = "image/jpeg",
+            addedAt = timestamp,
+        )
+        try {
+            dao.insertOuting(outing)
+            dao.insertPhotos(listOf(photo))
+            val manager = BackupArchiveManager(context)
+            val current = write(manager, validPlan())
+            fun stagingDirs() = context.cacheDir.list().orEmpty().filter { it.startsWith("restore-staging-") }.toSet()
+            val before = stagingDirs()
+
+            for (archive in listOf(asLegacyVersionOne(current), current)) {
+                val preview = manager.validate(ByteArrayInputStream(archive))
+                assertTrue(preview.status == BackupValidationStatus.VALID ||
+                    preview.status == BackupValidationStatus.VALID_WITH_WARNINGS)
+                for (mode in listOf(BackupRestoreMode.MERGE_ADD_NEW, BackupRestoreMode.FULL_REPLACE)) {
+                    val failure = manager.restore(ByteArrayInputStream(archive), mode).exceptionOrNull()
+                    assertTrue(failure is IllegalStateException)
+                    assertTrue(failure?.message?.contains("шлюзом безопасности") == true)
+                    assertEquals(savedPlaces, localPrefs.getString("saved_places", null))
+                    assertEquals(outing, dao.getOuting(outing.id))
+                    assertEquals(listOf(photo), dao.getOutingPhotos(outing.id))
+                    assertTrue(originalBytes.contentEquals(mediaFile.readBytes()))
+                    assertEquals(before, stagingDirs())
+                }
+            }
+        } finally {
+            dao.deleteOuting(outing.id)
+            mediaFile.delete()
+        }
     }
 
     @Test fun rejectsChangedPayloadWhenSha256DoesNotMatchManifest() {
