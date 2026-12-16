@@ -23,6 +23,13 @@ data class OfflineMapCoverage(
             (longitude == 180.0 && minLongitude == -180.0))
 }
 
+/** Mapsforge projects/clamps a linear longitude; retain the header's representation of ±180°. */
+internal fun OfflineMapCoverage.rendererCoordinates(point: PlaceCoordinates): PlaceCoordinates {
+    if (point.longitude != -180.0 && point.longitude != 180.0) return point
+    if (point.longitude in minLongitude..maxLongitude || !contains(point.latitude, point.longitude)) return point
+    return point.copy(longitude = -point.longitude)
+}
+
 data class RouteCoverageAssessment(val inside: Int, val outside: Int, val unknown: Int) {
     val total: Int get() = inside + outside + unknown
 }
@@ -202,5 +209,3 @@ private fun sampleProjectedLeg(
     }
     return LegEvaluation(gapMeters = gap)
 }
-
-internal fun OfflineMapCoverage.rendererCoordinates(point: PlaceCoordinates): PlaceCoordinates = point

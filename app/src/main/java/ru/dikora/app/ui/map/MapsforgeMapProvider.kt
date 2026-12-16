@@ -45,6 +45,7 @@ import org.mapsforge.map.reader.header.MapFileInfo
 import org.mapsforge.map.rendertheme.internal.MapsforgeThemes
 import ru.dikora.app.data.map.OfflineMapCatalogEntry
 import ru.dikora.app.data.map.OfflineMapCoverage
+import ru.dikora.app.data.map.rendererCoordinates
 import java.io.File
 import kotlin.math.cos
 import kotlin.math.pow
@@ -140,7 +141,8 @@ private fun MapsforgeMapSurface(
                   val currentBounds = coverage
                   val target = targetViewport.center
                   if (currentBounds == null || currentBounds.contains(target.latitude, target.longitude)) {
-                      view.setCenter(LatLong(target.latitude, target.longitude))
+                      val projected = currentBounds?.rendererCoordinates(target) ?: target
+                      view.setCenter(LatLong(projected.latitude, projected.longitude))
                       view.setZoomLevel(targetViewport.zoom.coerceIn(0, 22).toByte())
                       view.rotate(Rotation(targetViewport.rotationDegrees, view.width / 2f, view.height / 2f))
                       renderMessage = null
@@ -152,7 +154,7 @@ private fun MapsforgeMapSurface(
                       lastRequestedViewport = requestedViewport
                   )
               }
-              syncPlaceMarkers(view, currentRequest, currentOnPlaceSelected, context)
+              syncPlaceMarkers(view, currentRequest, coverage, currentOnPlaceSelected, context)
           }
         )
       }
@@ -207,7 +209,8 @@ private fun MapsforgeMapSurface(
                 val target = requestedCenter
                     ?: metadata.startPosition?.let { ru.dikora.app.data.PlaceCoordinates(it.latitude, it.longitude) }
                     ?: bounds.centerOrNull()
-                if (target != null) view.setCenter(LatLong(target.latitude, target.longitude))
+                val projected = target?.let(bounds::rendererCoordinates)
+                if (projected != null) view.setCenter(LatLong(projected.latitude, projected.longitude))
                 val zoom = when {
                     currentRequest.cameraCommand != null -> currentRequest.cameraCommand?.viewport?.zoom
                     currentRequest.initialCenter != null -> 14
@@ -282,10 +285,14 @@ private fun MapsforgeMapSurface(
 private fun syncPlaceMarkers(
     mapView: MapView,
     request: MapViewRequest,
+    coverage: OfflineMapCoverage?,
     onPlaceSelected: (String) -> Unit,
     context: Context
 ) {
-    val clusters = PlaceOverlayProvider.clusterPoints(request.points)
+    val clusters = PlaceOverlayProvider.clusterPoints(request.points).map { cluster ->
+        val projected = coverage?.rendererCoordinates(cluster.center) ?: cluster.center
+        if (projected == cluster.center) cluster else cluster.copy(center = projected)
+    }
     val markerKey = buildString {
         append(request.selectedPlaceId.orEmpty())
         request.userPosition?.let { append("|user:").append(it.coordinates.latitude).append(',').append(it.coordinates.longitude).append(':').append(it.accuracyMeters).append(':').append(it.capturedAtEpochMillis) }
