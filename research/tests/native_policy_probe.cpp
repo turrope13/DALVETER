@@ -47,5 +47,9 @@ int main() {
     float score = 1.0f;
     assert(dikora::best_token(&score, 1, {}, std::numeric_limits<float>::infinity()) == -1);
     assert(dikora::best_token(&score, 1, {}, 0.5f) == -1);
-    std::cout << "10000 deterministic randomized cases and 7 boundary assertions passed\n";
+    assert(dikora::valid_eval_input(dikora::max_context_tokens, max));
+    assert(!dikora::valid_eval_input(max, max));
+    assert(!dikora::valid_eval_input(dikora::max_context_tokens, dikora::max_context_tokens - 1));
+    assert(!dikora::valid_eval_input(1, -1));
+    std::cout << "10000 deterministic randomized cases and 11 boundary assertions passed\n";
 }
