@@ -423,7 +423,7 @@ fun PlannerScreen(
         if (favoriteStoreError != null && workspaceSection == PlannerWorkspaceSection.FAVORITES) workspaceSection = PlannerWorkspaceSection.ALL
     }
     val sectionPlans = when (workspaceSection) {
-        PlannerWorkspaceSection.UPCOMING -> filteredPlans.filter { it.startsAt >= now && it.status !in setOf(PlannerStatus.COMPLETED, PlannerStatus.CANCELLED) }
+        PlannerWorkspaceSection.UPCOMING -> filteredPlans.filter { plannerVisibleInUpcomingWorkspace(it, now) }
         PlannerWorkspaceSection.ALL -> filteredPlans
         PlannerWorkspaceSection.CALENDAR -> filteredPlans
         PlannerWorkspaceSection.PREPARATION -> filteredPlans.filter { plan ->
@@ -435,7 +435,7 @@ fun PlannerScreen(
         PlannerWorkspaceSection.FAVORITES -> if (favoriteReady) filteredPlans.filter { it.id in favoritePlanIds } else emptyList()
     }
     val plansByStatus = PlannerStatus.entries.associateWith { status -> currentPlans.count { it.status == status } }
-    val upcomingCount = currentPlans.count { it.startsAt >= now && it.status !in setOf(PlannerStatus.COMPLETED, PlannerStatus.CANCELLED) }
+    val currentAndUpcomingCount = currentPlans.count { plannerVisibleInUpcomingWorkspace(it, now) }
     val completedWithOutings = currentPlans.count { it.status == PlannerStatus.COMPLETED && plannerFactualOutingCount(it, liveOutings) > 0 }
     val plansWithoutPlace = currentPlans.count { it.placeId == null }
     val plansWithIncompletePrep: Int? = if (preparationDataAvailable) currentPlans.count { it.status !in setOf(PlannerStatus.COMPLETED, PlannerStatus.CANCELLED) && progressByPlanId[it.id]?.hasIncomplete != false } else null
@@ -453,7 +453,7 @@ fun PlannerScreen(
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = DikoraTokens.pageGutter), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
             PlannerWorkspaceSection.entries.forEach { section ->
                 val count = when (section) {
-                    PlannerWorkspaceSection.UPCOMING -> upcomingCount
+                    PlannerWorkspaceSection.UPCOMING -> currentAndUpcomingCount
                     PlannerWorkspaceSection.ALL -> currentPlans.size
                     PlannerWorkspaceSection.CALENDAR -> currentPlans.size
                     PlannerWorkspaceSection.PREPARATION -> plansWithIncompletePrep?.toString() ?: "?"
@@ -537,7 +537,7 @@ fun PlannerScreen(
                         }
                         BoxWithConstraints(Modifier.fillMaxWidth()) {
                             val columns = ru.dikora.app.ui.theme.dikoraGridColumns(maxWidth.value, LocalDensity.current.fontScale, 2)
-                            val metrics = listOf("Всего планов" to currentPlans.size.toString(), "Ближайшие" to upcomingCount.toString(),
+                            val metrics = listOf("Всего планов" to currentPlans.size.toString(), "Текущие и ближайшие" to currentAndUpcomingCount.toString(),
                                 "Завершённые" to (plansByStatus[PlannerStatus.COMPLETED] ?: 0).toString(), "Подготовка" to (averageProgress?.let { "$it%" } ?: "—"))
                             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 metrics.chunked(columns).forEach { group ->
@@ -556,7 +556,7 @@ fun PlannerScreen(
                             }
                         }
                         if (summaryExpanded) {
-                        Text("${currentPlans.size} планов · ${upcomingCount} ближайших · запланировано ${plansByStatus[PlannerStatus.PLANNED] ?: 0} · завершено ${plansByStatus[PlannerStatus.COMPLETED] ?: 0} · отменено ${plansByStatus[PlannerStatus.CANCELLED] ?: 0}", style = MaterialTheme.typography.bodySmall)
+                        Text("${currentPlans.size} планов · текущие и ближайшие: $currentAndUpcomingCount · запланировано ${plansByStatus[PlannerStatus.PLANNED] ?: 0} · завершено ${plansByStatus[PlannerStatus.COMPLETED] ?: 0} · отменено ${plansByStatus[PlannerStatus.CANCELLED] ?: 0}", style = MaterialTheme.typography.bodySmall)
                         Text("Черновики ${plansByStatus[PlannerStatus.DRAFT] ?: 0} · подготовка ${plansByStatus[PlannerStatus.PREPARING] ?: 0} · в процессе ${plansByStatus[PlannerStatus.IN_PROGRESS] ?: 0}", style = MaterialTheme.typography.bodySmall)
                         Text("${completedWithOutings} завершённых планов связаны с фактическими выездами · выездов JOURNAL: ${factualOutingIds.size}", style = MaterialTheme.typography.bodySmall)
                         Text("Без места: $plansWithoutPlace · ${plansWithIncompletePrep?.let { "с незавершённой подготовкой: $it" } ?: "прогресс подготовки неизвестен (GEAR или локальные отметки недоступны)"}${averageProgress?.let { " · средний прогресс: $it% (оценено $evaluatedPlans/${currentPlans.size})" }.orEmpty()}", style = MaterialTheme.typography.bodySmall)
@@ -585,7 +585,7 @@ fun PlannerScreen(
                     }
                 } else if (sectionPlans.isEmpty()) {
                     val (title, body) = when (workspaceSection) {
-                        PlannerWorkspaceSection.UPCOMING -> "Ближайших планов нет" to "Создай план и начни подготовку заранее."
+                        PlannerWorkspaceSection.UPCOMING -> "Нет текущих и ближайших планов" to "Создай план и начни подготовку заранее."
                         PlannerWorkspaceSection.ALL -> "Планов пока нет" to "Создай первую поездку — её можно будет подготовить и связать с фактическим выездом."
                         PlannerWorkspaceSection.CALENDAR -> "На эту дату планов нет" to "Выбери день в календаре."
                         PlannerWorkspaceSection.PREPARATION -> "Незавершённых подготовок нет" to "Планы с открытыми задачами и неподготовленным снаряжением появятся здесь."

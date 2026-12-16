@@ -13,6 +13,7 @@ import ru.dikora.app.data.PlaceLinkChange
 import ru.dikora.app.data.PlaceVisitMutationResult
 import ru.dikora.app.data.PlaceVisitStore
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -202,8 +203,9 @@ class JournalRepository(
 
     suspend fun addEvent(outingId: String, draft: JournalEventDraft, photoUris: List<Uri> = emptyList()): JournalEventEntity = MEDIA_MUTATION_MUTEX.withRestoreWriterLock {
         val event = draft.toEntity(outingId)
-        val storedPhotos = copyPhotos(photoUris)
+        val storedPhotos = mutableListOf<StoredJournalPhoto>()
         try {
+            copyPhotos(photoUris, storedPhotos)
             database.withTransaction {
                 val outing = requireNotNull(dao.getOuting(outingId)) { "Выезд не найден." }
                 check(outing.status != OutingStatus.COMPLETED) { "Нельзя добавить событие в завершённый выезд." }
@@ -213,7 +215,7 @@ class JournalRepository(
                 }
             }
         } catch (error: Throwable) {
-            cleanupUnreferencedPhotos(storedPhotos.map { it.localFileName })
+            cleanupFailedPhotoCopies(storedPhotos, error)
             throw error
         }
         event
@@ -229,8 +231,9 @@ class JournalRepository(
             require(expectedEvent.id == event.id && expectedEvent.outingId == event.outingId)
             check(dao.getEvent(event.id) == expectedEvent) { "Событие уже изменилось. Открой актуальную запись." }
         }
-        val storedPhotos = copyPhotos(photoUris)
+        val storedPhotos = mutableListOf<StoredJournalPhoto>()
         try {
+            copyPhotos(photoUris, storedPhotos)
             database.withTransaction {
                 requireNotNull(dao.getOuting(event.outingId)) { "Выезд не найден." }
                 val existing = requireNotNull(dao.getEvent(event.id)) { "Событие больше не существует." }
@@ -242,22 +245,39 @@ class JournalRepository(
                 }
             }
         } catch (error: Throwable) {
-            cleanupUnreferencedPhotos(storedPhotos.map { it.localFileName })
+            cleanupFailedPhotoCopies(storedPhotos, error)
             throw error
         }
     }
 
-    private suspend fun cleanupUnreferencedPhotos(names: List<String>) {
+    /** The caller still holds media serialization and restore admission while reconciling files. */
+    private suspend fun cleanupFailedPhotoCopies(photos: List<StoredJournalPhoto>, failure: Throwable) {
+        if (photos.isEmpty()) return
+        withContext(NonCancellable) {
+            cleanupUnreferencedPhotos(photos.map { it.localFileName }, failure)
+        }
+    }
+
+    private suspend fun cleanupUnreferencedPhotos(names: List<String>, failure: Throwable? = null) {
         for (name in names.distinct()) {
             val count = try {
                 dao.countPhotoReferences(name)
             } catch (cancelled: CancellationException) {
-                throw cancelled
-            } catch (_: Exception) {
+                if (failure == null) throw cancelled
+                if (cancelled !== failure) failure.addSuppressed(cancelled)
+                continue
+            } catch (readError: Exception) {
                 // Unreadable metadata is not evidence that a file is orphaned.
+                if (failure != null && readError !== failure) failure.addSuppressed(readError)
                 continue
             }
-            if (count == 0) withContext(Dispatchers.IO) { photoStore.delete(name) }
+            if (count != 0) continue
+            try {
+                withContext(Dispatchers.IO) { photoStore.delete(name) }
+            } catch (cleanupError: Exception) {
+                if (failure == null) throw cleanupError
+                if (cleanupError !== failure) failure.addSuppressed(cleanupError)
+            }
         }
     }
 
@@ -302,14 +322,15 @@ class JournalRepository(
         return maxOf(System.currentTimeMillis(), previous + 1L)
     }
 
-    private suspend fun copyPhotos(uris: List<Uri>): List<StoredJournalPhoto> = withContext(Dispatchers.IO) {
-        val result = mutableListOf<StoredJournalPhoto>()
-        try {
-            uris.forEach { result += photoStore.copyIntoPrivateStorage(it) }
-            result
-        } catch (error: Throwable) {
-            result.forEach { photoStore.delete(it.localFileName) }
-            throw error
+    private suspend fun copyPhotos(uris: List<Uri>, completed: MutableList<StoredJournalPhoto>) {
+        if (uris.isEmpty()) return
+        withContext(Dispatchers.IO) {
+            for (uri in uris) {
+                currentCoroutineContext().ensureActive()
+                // Publish each copy before returning to the caller's dispatcher, where cancellation
+                // can discard the withContext result even after the IO operation completed.
+                completed += photoStore.copyIntoPrivateStorage(uri)
+            }
         }
     }
 

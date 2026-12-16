@@ -1,3 +1,8 @@
+## OVERNIGHT-INTEGRATED-CANDIDATE-001 — 17 декабря 2026
+
+- Сводная ветка `validation/overnight-integrated-candidate-20261217` на `1080ea66427f70586b6276b2ed40c34bdd7a5501` (#64), с правками #65, #66 и #67. [Отчёт](reports/2026-12-17_OVERNIGHT_INTEGRATED_CANDIDATE_001.md).
+- Комплексная верификация `dfe536331b2368de9c7a066a1d7b27190b99e9a0`: [Android JVM, Lint и host](https://github.com/turrope13/DALVETER/actions/runs/49907511661) PASS; [нативная проверка ARM64](https://github.com/turrope13/DALVETER/actions/runs/49907511548) PASS. Последующие изменения этой записи и отчёта только документальные. Выпуск и публикация не выполнялись. Исторические этапы сохранены ниже.
+
 # ANDROID-VALIDATION-004
 
 [Report](reports/2026-12-16_ANDROID_VALIDATION_004.md). Third APK PASS; 4/4 SDK downloads PASS; tests blocked by Gradle runtime dependency HTTP 429. CI mirror, persistent dependency caches, diagnostic artifact upload configured. New run pending. Original UI test unresolved; native AI/device NOT_RUN.
