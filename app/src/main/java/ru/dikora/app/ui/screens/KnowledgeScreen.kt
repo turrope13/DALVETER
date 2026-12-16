@@ -125,6 +125,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import androidx.compose.runtime.rememberUpdatedState
+import ru.dikora.app.data.knowledge.CollectionBrowseSnapshot
 import ru.dikora.app.data.knowledge.CollectionOperationResult
 import ru.dikora.app.data.knowledge.KnowledgeArticle
 import ru.dikora.app.data.knowledge.KnowledgePhoto
@@ -1414,17 +1415,17 @@ internal fun KnowledgeCollectionDetail(
     var collectionFilter by rememberSaveable(collection.id) { mutableStateOf("ALL") }
     val filter = ru.dikora.app.data.knowledge.CollectionBrowseFilter.entries.firstOrNull { it.name == collectionFilter }
         ?: ru.dikora.app.data.knowledge.CollectionBrowseFilter.ALL
-    val overview = remember(collection, entries, collectionQuery, filter) {
-        ru.dikora.app.data.knowledge.browseCollection(collection, entries, collectionQuery, filter)
+    val snapshot = remember(collection.articleIds, entries) {
+        CollectionBrowseSnapshot(collection.articleIds, entries)
     }
-    val entriesById = remember(entries) { entries.groupBy { it.article.id }.mapNotNull { (id, rows) ->
-        rows.distinct().singleOrNull()?.takeIf { id.isNotBlank() && it.personal.articleId == id }?.let { id to it }
-    }.toMap() }
+    val overview = remember(snapshot, collectionQuery, filter) {
+        snapshot.browse(collectionQuery, filter)
+    }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = DikoraTokens.pageGutter)) {
         if (!collection.description.isNullOrBlank()) {
             Text(collection.description, modifier = Modifier.padding(top = 10.dp), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        val missingCount = unresolvedCollectionArticleCount(collection, entriesById)
+        val missingCount = snapshot.missingCount
         Text(
             "${collection.articleIds.size} материалов${if (missingCount > 0) " · отсутствуют в каталоге: $missingCount" else ""}",
             modifier = Modifier.padding(top = 8.dp), style = MaterialTheme.typography.labelMedium,
@@ -1467,11 +1468,7 @@ internal fun KnowledgeCollectionDetail(
                 CollectionArticleRow(
                     index = index,
                     articleId = articleId,
-                    entry = when (val resolution = resolveCollectionArticle(articleId, entriesById)) {
-                        is KnowledgeCollectionArticleResolution.Available -> resolution.entry
-                        is KnowledgeCollectionArticleResolution.Archived -> resolution.entry
-                        is KnowledgeCollectionArticleResolution.Missing -> null
-                    },
+                    entry = row.entry,
                     count = collection.articleIds.size,
                     busy = busy,
                     canReorder = collectionQuery.isBlank() && filter == ru.dikora.app.data.knowledge.CollectionBrowseFilter.ALL,
