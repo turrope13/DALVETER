@@ -1,0 +1,29 @@
+name: DALVETER polar route sketch host checks
+on:
+  push:
+    branches: [validation/polar-route-sketch-20261217]
+    paths:
+      - '.github/workflows/dalveter-polar-route-sketch-validation.yml'
+      - 'app/src/main/java/ru/dikora/app/data/map/RouteSketch.kt'
+      - 'scripts/local/MapFieldChecks.kt'
+permissions:
+  contents: read
+jobs:
+  map-field:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Run actual route sketch, geodesy and map field regressions
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          java -version
+          kotlinc -version
+          bash scripts/local/check-map-field.sh
+          bash scripts/local/check-navigation.sh
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
