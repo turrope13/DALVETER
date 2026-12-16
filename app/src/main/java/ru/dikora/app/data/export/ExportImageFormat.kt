@@ -45,6 +45,25 @@ object ExportImageVerifier {
     internal const val MAX_ENCODED_IMAGE_BYTES = 16L * 1024 * 1024
     private const val MAX_FTYP_BOX_BYTES = 4096
     private const val MAX_BMP_HEADER_BYTES = 4096
+    private const val WEBP_VP8X_LENGTH = 10
+    private const val WEBP_VP8X_ANIMATION = 0x02
+    private const val WEBP_VP8X_RESERVED = 0xc1
+    private const val WEBP_CANVAS_WIDTH = 4
+    private const val WEBP_CANVAS_HEIGHT = 7
+    private const val WEBP_VP8_HEADER = 10
+    private const val WEBP_VP8_KEYFRAME_BIT = 1
+    private const val WEBP_VP8_SYNC_AT = 3
+    private const val WEBP_VP8_SYNC0 = 0x9d
+    private const val WEBP_VP8_SYNC1 = 0x01
+    private const val WEBP_VP8_SYNC2 = 0x2a
+    private const val WEBP_VP8_WIDTH_AT = 6
+    private const val WEBP_VP8_HEIGHT_AT = 8
+    private const val WEBP_VP8_DIM_MASK = 0x3fff
+    private const val WEBP_VP8L_HEADER = 5
+    private const val WEBP_VP8L_SIGNATURE = 0x2f
+    private const val WEBP_VP8L_DIM_MASK = 0x3fff
+    private const val WEBP_VP8L_HEIGHT_SHIFT = 14
+    private const val WEBP_VP8L_VERSION_SHIFT = 29
     private const val MAX_DECODED_EDGE = 1024
     private const val MAX_SOURCE_EDGE = 100_000
     private const val MAX_SOURCE_PIXELS = 100_000_000L
@@ -283,41 +302,61 @@ object ExportImageVerifier {
     }
 
     private fun verifyWebpChunks(input: BufferedInputStream, header: ByteArray, fileLength: Long?) {
-        if (fileLength == null) throw UnsupportedExportImageException("Невозможно проверить длину контейнера WebP.")
+        if (fileLength == null) rejectWebp("Невозможно проверить длину контейнера WebP.")
         val riffLength = u32le(header, 4) + 8L
-        if (riffLength != fileLength || riffLength < 20L) throw UnsupportedExportImageException("Длина RIFF/WebP контейнера некорректна.")
+        if (riffLength != fileLength || riffLength < 20L) rejectWebp("Длина RIFF/WebP контейнера некорректна.")
         readExactly(input, 12)
         var offset = 12L
         var imageChunks = 0
-        var hasExtendedHeader = false
+        var chunkCount = 0
+        var canvasWidth = 0
+        var canvasHeight = 0
+        var sawCanvas = false
         while (offset < riffLength) {
-            if (riffLength - offset < 8L) throw UnsupportedExportImageException("Усечён заголовок WebP chunk.")
+            if (riffLength - offset < 8L) rejectWebp("Усечён заголовок WebP chunk.")
             val chunkHeader = readExactly(input, 8)
             val type = ascii(chunkHeader, 0, 4)
             val chunkLength = u32le(chunkHeader, 4)
             val paddedLength = chunkLength + (chunkLength and 1L)
-            if (paddedLength > riffLength - offset - 8L) throw UnsupportedExportImageException("Длина WebP chunk выходит за границы RIFF.")
+            if (paddedLength > riffLength - offset - 8L) rejectWebp("Длина WebP chunk выходит за границы RIFF.")
             if (type == "VP8X") {
-                if (chunkLength != 10L) throw UnsupportedExportImageException("Заголовок VP8X имеет неверную длину.")
-                val extended = readExactly(input, 10)
-                if (u8(extended[0]) and 0x02 != 0) throw UnsupportedExportImageException("Анимированный WebP не поддерживается.")
-                hasExtendedHeader = true
-                offset += 18L
+                if (chunkCount != 0) {
+                    rejectWebp("VP8X должен быть первым и единственным расширенным заголовком WebP.")
+                }
+                if (chunkLength != WEBP_VP8X_LENGTH.toLong()) rejectWebp("Заголовок VP8X имеет неверную длину.")
+                val extended = readExactly(input, WEBP_VP8X_LENGTH)
+                if (u8(extended[0]) and WEBP_VP8X_RESERVED != 0) rejectWebp("Заголовок VP8X содержит запрещённые флаги.")
+                if (u8(extended[0]) and WEBP_VP8X_ANIMATION != 0) rejectWebp("Анимированный WebP не поддерживается.")
+                val width = webp24(extended, WEBP_CANVAS_WIDTH) + 1
+                val height = webp24(extended, WEBP_CANVAS_HEIGHT) + 1
+                if (width > MAX_SOURCE_EDGE || height > MAX_SOURCE_EDGE || width.toLong() * height > MAX_SOURCE_PIXELS) {
+                    rejectWebp("Размер холста WebP превышает лимит проверки.")
+                }
+                sawCanvas = true
+                canvasWidth = width
+                canvasHeight = height
+                val pad = (chunkLength and 1L).toInt()
+                if (pad != 0) readExactly(input, pad)
+                offset += 8L + chunkLength + pad
+            } else if (type == "VP8 ") {
+                imageChunks++
+                val frame = verifyLossyWebp(input, chunkLength)
+                if (sawCanvas) requireMatchingCanvas(canvasWidth, canvasHeight, frame)
+                offset += 8L + consumeWebpPadding(input, chunkLength)
+            } else if (type == "VP8L") {
+                imageChunks++
+                val frame = verifyLosslessWebp(input, chunkLength)
+                if (sawCanvas) requireMatchingCanvas(canvasWidth, canvasHeight, frame)
+                offset += 8L + consumeWebpPadding(input, chunkLength)
             } else {
-                if (type == "VP8 " || type == "VP8L") imageChunks++
-                if (type == "ANIM" || type == "ANMF") throw UnsupportedExportImageException("Анимированный WebP не поддерживается.")
+                if (type == "ANIM" || type == "ANMF") rejectWebp("Анимированный WebP не поддерживается.")
                 skipExactly(input, paddedLength)
                 offset += 8L + paddedLength
             }
-            if (type == "VP8X") {
-                if (chunkLength and 1L != 0L) {
-                    readExactly(input, 1)
-                    offset++
-                }
-            }
+            chunkCount++
         }
-        if (offset != riffLength || imageChunks != 1 || (hasExtendedHeader && imageChunks != 1)) {
-            throw UnsupportedExportImageException("WebP контейнер не содержит ровно одно полное статическое изображение.")
+        if (offset != riffLength || imageChunks != 1) {
+            rejectWebp("WebP контейнер не содержит ровно одно полное статическое изображение.")
         }
     }
 
@@ -435,6 +474,58 @@ object ExportImageVerifier {
         }
     }
 
+    private fun consumeWebpPadding(input: InputStream, chunkLength: Long): Long {
+        val pad = (chunkLength and 1L).toInt()
+        if (pad != 0) readExactly(input, pad)
+        return chunkLength + pad
+    }
+
+    private fun verifyLossyWebp(input: InputStream, chunkLength: Long): Pair<Int, Int> {
+        if (chunkLength < WEBP_VP8_HEADER) rejectWebp("Заголовок VP8 усечён.")
+        val header = readExactly(input, WEBP_VP8_HEADER)
+        if (u8(header[0]) and WEBP_VP8_KEYFRAME_BIT != 0) rejectWebp("WebP без ключевого кадра не поддерживается.")
+        if (u8(header[WEBP_VP8_SYNC_AT]) != WEBP_VP8_SYNC0 ||
+            u8(header[WEBP_VP8_SYNC_AT + 1]) != WEBP_VP8_SYNC1 ||
+            u8(header[WEBP_VP8_SYNC_AT + 2]) != WEBP_VP8_SYNC2) {
+            rejectWebp("Сигнатура ключевого кадра VP8 не совпадает.")
+        }
+        val width = u16le(header, WEBP_VP8_WIDTH_AT) and WEBP_VP8_DIM_MASK
+        val height = u16le(header, WEBP_VP8_HEIGHT_AT) and WEBP_VP8_DIM_MASK
+        rejectWebpPixels(width, height)
+        skipExactly(input, chunkLength - WEBP_VP8_HEADER)
+        return width to height
+    }
+
+    private fun verifyLosslessWebp(input: InputStream, chunkLength: Long): Pair<Int, Int> {
+        if (chunkLength < WEBP_VP8L_HEADER) rejectWebp("Заголовок VP8L усечён.")
+        val header = readExactly(input, WEBP_VP8L_HEADER)
+        if (u8(header[0]) != WEBP_VP8L_SIGNATURE) rejectWebp("Сигнатура VP8L не совпадает.")
+        val packed = u8(header[1]) or (u8(header[2]) shl 8) or (u8(header[3]) shl 16) or (u8(header[4]) shl 24)
+        if (packed ushr WEBP_VP8L_VERSION_SHIFT != 0) rejectWebp("Версия VP8L не поддерживается.")
+        val width = (packed and WEBP_VP8L_DIM_MASK) + 1
+        val height = ((packed ushr WEBP_VP8L_HEIGHT_SHIFT) and WEBP_VP8L_DIM_MASK) + 1
+        rejectWebpPixels(width, height)
+        skipExactly(input, chunkLength - WEBP_VP8L_HEADER)
+        return width to height
+    }
+
+    private fun requireMatchingCanvas(canvasWidth: Int, canvasHeight: Int, frame: Pair<Int, Int>) {
+        if (frame.first != canvasWidth || frame.second != canvasHeight) {
+            rejectWebp("Кадр WebP не совпадает с заявленным холстом.")
+        }
+    }
+
+    private fun rejectWebpPixels(width: Int, height: Int) {
+        if (width !in 1..MAX_SOURCE_EDGE || height !in 1..MAX_SOURCE_EDGE || width.toLong() * height > MAX_SOURCE_PIXELS) {
+            rejectWebp("Размер кадра WebP превышает лимит проверки.")
+        }
+    }
+
+    private fun webp24(bytes: ByteArray, offset: Int): Int =
+        u8(bytes[offset]) or (u8(bytes[offset + 1]) shl 8) or (u8(bytes[offset + 2]) shl 16)
+
+    private fun rejectWebp(message: String): Nothing = throw UnsupportedExportImageException(message)
+    private fun u16le(bytes: ByteArray, offset: Int): Int = u8(bytes[offset]) or (u8(bytes[offset + 1]) shl 8)
     private fun u8(value: Byte): Int = value.toInt() and 0xff
     private fun u32le(bytes: ByteArray, offset: Int): Long =
         u8(bytes[offset]).toLong() or (u8(bytes[offset + 1]).toLong() shl 8) or
