@@ -45,6 +45,8 @@ data class ValidatedExportImage(val format: ExportImageFormat, val sha256: ByteA
 object ExportImageVerifier {
     internal const val MAX_ENCODED_IMAGE_BYTES = 16L * 1024 * 1024
     private const val MAX_FTYP_BOX_BYTES = 4096
+    private const val BMFF_BOX_HEADER = 8
+    private const val BMFF_EXTENDED_SIZE = 8
     private const val MAX_BMP_HEADER_BYTES = 4096
     private const val MAX_DECODED_EDGE = 1024
     private const val MAX_SOURCE_EDGE = 100_000
@@ -475,12 +477,42 @@ object ExportImageVerifier {
         if (brands.any { it == "avis" || it == "msf1" }) {
             unsupported("Последовательности AVIF/HEIF не поддерживаются.")
         }
+        verifyStillImageBoxes(input, fileLength)
         return when {
             hasAvif -> ExportImageFormat.AVIF
             hasHeic -> ExportImageFormat.HEIC
             brands.any { it in GENERIC_HEIF_BRANDS } -> ExportImageFormat.HEIF
             else -> unsupported("ISO BMFF brand не определяет поддерживаемый HEIC/HEIF/AVIF формат.")
         }
+    }
+
+    private fun verifyStillImageBoxes(input: BufferedInputStream, fileLength: Long) {
+        input.reset()
+        var offset = 0L
+        var metaCount = 0
+        while (offset < fileLength) {
+            if (fileLength - offset < BMFF_BOX_HEADER) unsupported("ISO BMFF box усечён.")
+            val header = readExactly(input, BMFF_BOX_HEADER)
+            val size32 = u32be(header, 0)
+            val type = ascii(header, 4, 4)
+            val boxSize: Long
+            val consumed: Int
+            if (size32 == 1L) {
+                val extended = readExactly(input, BMFF_EXTENDED_SIZE)
+                boxSize = u64be(extended, 0)
+                consumed = BMFF_BOX_HEADER + BMFF_EXTENDED_SIZE
+            } else {
+                if (size32 == 0L) unsupported("ISO BMFF box с неопределённой длиной не поддерживается.")
+                boxSize = size32
+                consumed = BMFF_BOX_HEADER
+            }
+            if (boxSize < consumed || boxSize > fileLength - offset) unsupported("ISO BMFF box выходит за границы файла.")
+            if (type == "moov") unsupported("Видео ISO BMFF не поддерживается.")
+            if (type == "meta") metaCount++
+            skipExactly(input, boxSize - consumed)
+            offset += boxSize
+        }
+        if (offset != fileLength || metaCount != 1) unsupported("HEIF/AVIF должен содержать ровно один meta box.")
     }
 
     private fun isTiffSignature(header: ByteArray): Boolean =

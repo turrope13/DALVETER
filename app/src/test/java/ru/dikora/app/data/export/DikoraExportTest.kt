@@ -231,7 +231,7 @@ class DikoraExportTest {
     }
 
     @Test fun isoBmffBrandSelectionDoesNotConfuseAvifMif1OrAllowAmbiguousBrands() {
-        val avifWithGenericHeifCompatibleBrand = source(isoFtyp("avif", "avif", "mif1"))
+        val avifWithGenericHeifCompatibleBrand = source(stillImage(isoFtyp("avif", "avif", "mif1")))
         assertEquals(ExportImageFormat.AVIF, ExportImageVerifier.probe(avifWithGenericHeifCompatibleBrand))
         val ambiguous = source(isoFtyp("avif", "mif1", "heic"))
         assertRejectedProbe(ambiguous)
@@ -512,6 +512,21 @@ class DikoraExportTest {
     private fun assertRejected(bytes: ByteArray, mime: String, path: String) {
         runCatching { ExportImageVerifier.validate(source(bytes), mime, path) }
             .onSuccess { throw AssertionError("Expected truncated or unsupported image to be rejected.") }
+    }
+
+    private fun stillImage(ftyp: ByteArray): ByteArray {
+        val meta = ByteArray(8)
+        meta[3] = 8
+        "meta".toByteArray(Charsets.US_ASCII).copyInto(meta, 4)
+        return ftyp + meta
+    }
+
+    @Test fun heifProbeRequiresOneMetaAndRejectsVideo() {
+        val image = stillImage(isoFtyp("heic", "heic", "mif1"))
+        assertEquals(ExportImageFormat.HEIC, ExportImageVerifier.probe(source(image)))
+        assertProbeRejects(isoFtyp("heic", "heic", "mif1"))
+        val video = image + byteArrayOf(0, 0, 0, 8, 'm'.code.toByte(), 'o'.code.toByte(), 'o'.code.toByte(), 'v'.code.toByte())
+        assertProbeRejects(video)
     }
 
     private fun isoFtyp(major: String, vararg compatible: String): ByteArray {

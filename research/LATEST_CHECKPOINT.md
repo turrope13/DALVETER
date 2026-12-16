@@ -104,3 +104,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## RESTORE-CANCEL-BATCH-001
 - [Report](reports/2026-12-16_RESTORE_CANCEL_BATCH_001.md). Cooperative cancellation at read/EOF, force and final evidence boundaries in four restore components. Two host regressions. Parent Detekt PASS. New checks pending.
+
+## HEIF-STILL-001
+- [Report](reports/2026-12-16_HEIF_STILL_001.md). HEIF/AVIF probe now requires one meta box and rejects moov. One new JUnit method, NOT_RUN here. Local Detekt 13984/14037, no rule increase. Branched from restore-cancel tip. main unchanged.
