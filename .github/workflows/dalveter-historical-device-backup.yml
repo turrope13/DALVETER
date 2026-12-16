@@ -32,9 +32,10 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p evidence
-          test -e /dev/kvm || { echo 'BLOCKED: hosted runner has no KVM'; exit 1; }
-          sudo chgrp kvm /dev/kvm
-          sudo chmod g+rw /dev/kvm
+          test -c /dev/kvm || { echo 'BLOCKED: hosted runner has no KVM'; exit 1; }
+          if [[ ! -r /dev/kvm || ! -w /dev/kvm ]]; then
+            sudo setfacl -m "u:$(id -un):rw" /dev/kvm
+          fi
           test -r /dev/kvm && test -w /dev/kvm || { echo 'BLOCKED: KVM permissions'; exit 1; }
           SDK_MANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           yes | "$SDK_MANAGER" --licenses >/dev/null || true
