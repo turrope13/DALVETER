@@ -246,7 +246,7 @@ fun WeatherScreen(
     val showsForecast = selectedSection == WeatherSection.NOW ||
         selectedSection == WeatherSection.FORECAST || selectedSection == WeatherSection.HOURLY
     var forecastRefresh by remember { mutableIntStateOf(0) }
-    val forecastClockTick by produceState(System.currentTimeMillis(), showsForecast) {
+    val forecastClockTick = produceState(System.currentTimeMillis(), showsForecast) {
         if (showsForecast) while (true) { value = System.currentTimeMillis(); delay(30_000L) }
     }
     val mapMismatch = selectedLocation?.let { location ->
@@ -258,8 +258,8 @@ fun WeatherScreen(
         else rememberForecast(repository, selectedLocation, forecastRefresh)
     } else ForecastRead(null)
     val forecast = forecastRead.result
-    // A response can arrive after expiry but before the next 30-second tick.
-    val forecastClock = maxOf(forecastClockTick, System.currentTimeMillis())
+    // Observe the periodic tick for recomposition, but avoid using a pre-expiry or pre-clock-change value.
+    val forecastClock = forecastClockTick.value.let { System.currentTimeMillis() }
 
     fun applyWrite(result: WeatherWriteResult?, onSuccess: (WeatherSnapshot) -> Unit = {}) {
         when (result) {
