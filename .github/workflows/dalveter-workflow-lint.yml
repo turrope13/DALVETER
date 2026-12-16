@@ -1,5 +1,10 @@
 name: DALVETER workflow lint
 on:
+  push:
+    branches: [development/unified-grok-chatgpt-20261216]
+    paths:
+      - '.github/workflows/dalveter-workflow-lint.yml'
+      - '.github/workflows/**'
   workflow_dispatch:
 permissions:
   contents: read

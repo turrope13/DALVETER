@@ -137,3 +137,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## GLOBAL-RELIABILITY-002
 - [Report](reports/2026-12-16_GLOBAL_RELIABILITY_002.md). PNG helper consolidation and weather expiry validation. CI pending.
+
+## GLOBAL-LAB-TOOLS-003
+- [Report](reports/2026-12-16_GLOBAL_LAB_TOOLS_003.md). Twelve existing workflows enabled for unified branch. CI pending.

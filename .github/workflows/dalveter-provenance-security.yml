@@ -1,5 +1,12 @@
 name: DALVETER source provenance and secrets
 on:
+  push:
+    branches: [development/unified-grok-chatgpt-20261216]
+    paths:
+      - '.github/workflows/dalveter-provenance-security.yml'
+      - '.github/workflows/**'
+      - 'research/upstream/**'
+      - 'research/license-evidence/**'
   workflow_dispatch:
 permissions:
   contents: read
