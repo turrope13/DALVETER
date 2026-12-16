@@ -25,12 +25,7 @@ internal fun boundedKnowledgeTypoDistance(
         if (first > 1) current[first - 1] = outside
         if (last < b.length) current[last + 1] = outside
         for (j in first..last) {
-            var value = minOf(previous[j] + 1, current[j - 1] + 1,
-                previous[j - 1] + if (a[i - 1] == b[j - 1]) 0 else 1)
-            if (i > 1 && j > 1 && a[i - 1] == b[j - 2] && a[i - 2] == b[j - 1]) {
-                value = minOf(value, older[j - 2] + 1)
-            }
-            current[j] = minOf(value, outside)
+            current[j] = minOf(typoCell(a, b, i, j, TypoRows(previous, current, older)), outside)
         }
         val reuse = older
         older = previous
@@ -38,6 +33,14 @@ internal fun boundedKnowledgeTypoDistance(
         current = reuse
     }
     return previous[b.length]
+}
+
+private class TypoRows(val previous: IntArray, val current: IntArray, val older: IntArray)
+
+private fun typoCell(a: String, b: String, i: Int, j: Int, rows: TypoRows): Int {
+    var value = minOf(rows.previous[j] + 1, rows.current[j - 1] + 1, rows.previous[j - 1] + if (a[i - 1] == b[j - 1]) 0 else 1)
+    if (i > 1 && j > 1 && a[i - 1] == b[j - 2] && a[i - 2] == b[j - 1]) value = minOf(value, rows.older[j - 2] + 1)
+    return value
 }
 
 /** Offers text-query alternatives, never silently substitutes a query or identifies a species. */

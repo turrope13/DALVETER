@@ -44,28 +44,8 @@ fun routeProjection(position: PlaceCoordinates, stops: List<RouteStop>, returnTo
     val candidates = ArrayList<ProjectionCandidate>(segmentCount * 3)
     var offset = 0.0
     for (index in 0 until segmentCount) {
-        val a = vectors[index]
-        val b = vectors[(index + 1) % vectors.size]
-        val angle = a.angle(b)
-        if (PI - angle < 1e-7) return null
-        fun offer(v: Vec, along: Double) {
-            candidates.add(ProjectionCandidate(pos.angle(v) * R, index, v, along))
-        }
-        offer(a, offset)
-        offer(b, offset + angle * R)
-        if (angle > 1e-10) {
-            val n0 = a.cross(b)
-            val n = n0 * (1 / n0.norm())
-            val q0 = pos - n * pos.dot(n)
-            val qNorm = q0.norm()
-            if (qNorm > 1e-12) {
-                val q = q0 * (1 / qNorm)
-                val fromAngle = a.angle(q)
-                if (abs(fromAngle + q.angle(b) - angle) < 1e-10)
-                    offer(q, offset + fromAngle.coerceIn(0.0, angle) * R)
-            }
-        }
-        offset += angle * R
+        val next = projectSegment(candidates, vectors, pos, index, offset) ?: return null
+        offset = next
     }
     val best = candidates.minByOrNull { it.meters } ?: return null
     // Adjacent legs at a shared vertex are the same route position. Distinct near-equal
@@ -128,4 +108,26 @@ fun routePositionReference(stops: List<RouteStop>, returnToStart: Boolean,
         }
     }
     return RoutePositionReference((along / projection.totalMeters).coerceIn(0.0, 1.0), next, distance)
+}
+
+private fun projectSegment(candidates: MutableList<ProjectionCandidate>, vectors: List<Vec>, pos: Vec, index: Int, offset: Double): Double? {
+    val a = vectors[index]
+    val b = vectors[(index + 1) % vectors.size]
+    val angle = a.angle(b)
+    if (PI - angle < 1e-7) return null
+    fun offer(v: Vec, along: Double) { candidates.add(ProjectionCandidate(pos.angle(v) * R, index, v, along)) }
+    offer(a, offset)
+    offer(b, offset + angle * R)
+    if (angle > 1e-10) {
+        val n0 = a.cross(b)
+        val n = n0 * (1 / n0.norm())
+        val q0 = pos - n * pos.dot(n)
+        val qNorm = q0.norm()
+        if (qNorm > 1e-12) {
+            val q = q0 * (1 / qNorm)
+            val fromAngle = a.angle(q)
+            if (abs(fromAngle + q.angle(b) - angle) < 1e-10) offer(q, offset + fromAngle.coerceIn(0.0, angle) * R)
+        }
+    }
+    return offset + angle * R
 }

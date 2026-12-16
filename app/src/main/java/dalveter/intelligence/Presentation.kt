@@ -89,13 +89,12 @@ class AssistantScreenGate {
         return ScreenTicket(kind,scope).also { current = it; screen = ScreenState.Loading(kind) }
     }
     @Synchronized fun complete(ticket: ScreenTicket, result: ScreenResult): Boolean {
-        if (current !== ticket) return false
-        val compatible = when(result) {
+        val accepted = current === ticket && when (result) {
             is ScreenResult.Answer -> ticket.kind == RequestKind.ANSWER
             is ScreenResult.Review -> ticket.kind == RequestKind.REVIEW && ticket.scope == result.card.scope
         }
-        if(!compatible) return false
-        current = null; screen = ScreenState.Ready(result); return true
+        if (accepted) { current = null; screen = ScreenState.Ready(result) }
+        return accepted
     }
     @Synchronized fun fail(ticket: ScreenTicket): Boolean {
         if(current !== ticket) return false

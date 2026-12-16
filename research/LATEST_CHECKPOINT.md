@@ -83,3 +83,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## CI-EVIDENCE-002
 - [Report](reports/2026-12-16_CI_EVIDENCE_002.md). Android run 49767928665 PASS on 792ec84: 1263/1264, 0 failures, 1 skipped; WebP header test passed. Detekt run 49767928809 FAIL: 14045/14037, ten rule budgets over, baseline not raised. The WebP branch is now included in the Android and Detekt push filters. Emulator, native, MobSFscan and Semgrep NOT_RUN on this SHA.
+
+## DETEKT-BUDGET-001
+- [Report](reports/2026-12-16_DETEKT_BUDGET_001.md). Local Detekt 1.23.8 on the WebP candidate: 13989/14037, zero rule increases, budget script PASS. No threshold or suppression change. Android/emulator/native/MobSFscan/Semgrep for this commit NOT_RUN at report time. main unchanged.

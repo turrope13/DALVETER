@@ -34,10 +34,12 @@ class PersonalMemory(private val store: MemoryStore) {
     fun bookmark(id: String, saved: Boolean): MemoryChange {
         require(memoryId.matches(id))
         val old = snapshot()
-        if (!old.settings.enabled) return MemoryChange.DISABLED
         val next = if (saved) old.bookmarks + id else old.bookmarks - id
-        if (next.size > 500) return MemoryChange.LIMIT
-        return commit(old, old.settings, next)
+        return when {
+            !old.settings.enabled -> MemoryChange.DISABLED
+            next.size > 500 -> MemoryChange.LIMIT
+            else -> commit(old, old.settings, next)
+        }
     }
     /** Clear all explicit data and disable memory; the host must purge old persistent copies separately. */
     fun reset(): MemoryChange { val old = snapshot(); return commit(old, MemorySettings(), emptySet()) }

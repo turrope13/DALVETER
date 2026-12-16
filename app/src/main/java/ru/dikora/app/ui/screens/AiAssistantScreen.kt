@@ -299,7 +299,7 @@ fun AiAssistantScreen(
                     }
                 }
             }
-            error?.let { AiNotice(it, isError = true) }
+            error?.let { aiNotice(it, isError = true) }
             if (current == null && error == null && !processing) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
             } else {
@@ -342,8 +342,8 @@ fun AiAssistantScreen(
                     }
                 }
             }
-            AiNotice("Доступ к личным источникам управляется в «Приватности». Облачные ответы и интернет-поиск зависят от настроек AI.")
-                if (launchContext.module != null) AiNotice("Точка входа: ${launchContext.module.label}${launchContext.title?.let { " · $it" }.orEmpty()}. Контекст читается только при включённом доступе к этому модулю.")
+            aiNotice("Доступ к личным источникам управляется в «Приватности». Облачные ответы и интернет-поиск зависят от настроек AI.")
+                if (launchContext.module != null) aiNotice("Точка входа: ${launchContext.module.label}${launchContext.title?.let { " · $it" }.orEmpty()}. Контекст читается только при включённом доступе к этому модулю.")
                 Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     AiMode.entries.forEach { mode -> FilterChip(selected = selectedMode == mode, enabled = !processing, onClick = { selectedMode = mode; scope.launch { withContext(Dispatchers.IO) { repository.updatePreferences { it.copy(mode = mode) } }.also { if (it is AiWriteResult.Saved) snapshot = it.snapshot } } }, label = { Text(mode.label) }) }
                 }
@@ -382,12 +382,12 @@ fun AiAssistantScreen(
                             Text("Последние выводы по разрешённым данным", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                             Text("Снимок ${insightUpdatedAt?.let { DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(it)) } ?: ""}; может устареть — обнови перед использованием.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             insights.take(2).forEach { insight ->
-                                AiNotice(insight.text + if (insight.insufficientData) "\nНебольшая выборка — вывод ограничен." else "")
+                                aiNotice(insight.text + if (insight.insufficientData) "\nНебольшая выборка — вывод ограничен." else "")
                                 if (insight.evidenceSummary.isNotBlank()) Text("Основание и период: ${insight.evidenceSummary}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 insight.sources.take(2).forEach { source -> TextButton(onClick = { onOpenSource(source) }) { Text("Открыть ${source.module.label}: ${source.title}") } }
                             }
                         } else if (current?.preferences?.usePersonalData != true) {
-                            AiNotice("Личные данные по умолчанию выключены. Включи общий доступ и выбери модули в «Приватность», чтобы построить локальные выводы.")
+                            aiNotice("Личные данные по умолчанию выключены. Включи общий доступ и выбери модули в «Приватность», чтобы построить локальные выводы.")
                         }
                     }
                 } else {
@@ -504,7 +504,7 @@ fun AiAssistantScreen(
             if (insights.isEmpty() && !insightLoading) Text("Пока нет выводов из доступных данных. Проверь разрешения модулей и наличие записей.")
             insights.forEach { insight ->
                 Column {
-                    AiNotice(insight.text + if (insight.insufficientData) "\nНебольшая выборка — вывод ограничен." else "")
+                    aiNotice(insight.text + if (insight.insufficientData) "\nНебольшая выборка — вывод ограничен." else "")
                     if (insight.evidenceSummary.isNotBlank()) Text("Основание и период: ${insight.evidenceSummary}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     if (insight.nextActions.isNotEmpty()) Text("[РЕКОМЕНДАЦИЯ · только предложение] ${insight.nextActions.joinToString(" · ")}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
                     insight.sources.forEach { source -> TextButton(onClick = { showInsights = false; onOpenSource(source) }) { Text("Открыть источник: ${source.module.label} · ${source.title}") } }
@@ -512,7 +512,7 @@ fun AiAssistantScreen(
                 }
             }
             if (current?.preferences?.hiddenInsightKeys?.isNotEmpty() == true) TextButton(onClick = { runWrite({ repository.updatePreferences { it.copy(hiddenInsightKeys = emptySet()) } }) { loadInsights() } }) { Text("Показать скрытые выводы снова") }
-            insightWarnings.forEach { AiNotice(it, isError = true) }
+            insightWarnings.forEach { aiNotice(it, isError = true) }
         } }, confirmButton = { TextButton(onClick = { showInsights = false }) { Text("Закрыть") } },
         dismissButton = { TextButton(onClick = { loadInsights() }) { Text("Обновить") } })
 }
@@ -537,7 +537,7 @@ private fun AiPrivacyDialog(preferences: ru.dikora.app.data.ai.AiPreferences?, o
         title = { Text("AI · приватность и доступ") },
         text = {
             Column(Modifier.heightIn(max = 600.dp).verticalScroll(rememberScrollState())) {
-                AiNotice("Обработка данных модулей локальная. При отдельно разрешённом облачном AI отправляется текст текущего вопроса, но не записи модулей. При отзыве доступа контекст диалогов сбрасывается, сохранённая история остаётся.")
+                aiNotice("Обработка данных модулей локальная. При отдельно разрешённом облачном AI отправляется текст текущего вопроса, но не записи модулей. При отзыве доступа контекст диалогов сбрасывается, сохранённая история остаётся.")
                 Surface(
                     color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f),
                     shape = DikoraTokens.cardRadius,
@@ -1164,7 +1164,7 @@ private fun ActionDraftCard(
 }
 
 @Composable
-private fun AiNotice(text: String, isError: Boolean = false) {
+private fun aiNotice(text: String, isError: Boolean = false) {
     Surface(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 3.dp), shape = DikoraTokens.cardRadius, color = if (isError) MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.6f)) {
         Row(Modifier.padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(if (isError) Icons.Rounded.DeleteOutline else Icons.Rounded.Lock, null, tint = if (isError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary)

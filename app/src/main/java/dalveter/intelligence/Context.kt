@@ -6,9 +6,11 @@ data class Observation<T>(val value: T, val source: String, val observedEpochSec
     init { require(source.isNotBlank() && source.length <= 256); require(observedEpochSeconds == null || observedEpochSeconds >= 0) }
     fun freshness(nowEpochSeconds: Long, maxAgeSeconds: Long): Freshness {
         require(nowEpochSeconds >= 0 && maxAgeSeconds >= 0)
-        val t = observedEpochSeconds ?: return Freshness.UNKNOWN
-        if (t > nowEpochSeconds) return Freshness.FUTURE
-        return if (nowEpochSeconds - t <= maxAgeSeconds) Freshness.FRESH else Freshness.STALE
+        val observed = observedEpochSeconds
+        return if (observed == null) Freshness.UNKNOWN
+            else if (observed > nowEpochSeconds) Freshness.FUTURE
+            else if (nowEpochSeconds - observed <= maxAgeSeconds) Freshness.FRESH
+            else Freshness.STALE
     }
 }
 data class FieldContext(val batteryPercent: Observation<Int>? = null, val offlineMap: Observation<Boolean>? = null, val contactPlan: Observation<Boolean>? = null) {

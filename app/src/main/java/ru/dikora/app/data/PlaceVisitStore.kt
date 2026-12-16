@@ -228,10 +228,10 @@ class PlaceVisitStore(context: Context) {
             preferences.all.keys.filter { it.startsWith(ENTRY_PREFIX) }.forEach { key -> editor.remove(key) }
             links.forEach { link ->
                 if (link.pendingUpdatedAt == null) {
-                    editor.putString(key(link.outingId, ACTIVE_SUFFIX), requireNotNull(link.placeId))
+                    editor.putString("$ENTRY_PREFIX${link.outingId}$ACTIVE_SUFFIX", requireNotNull(link.placeId))
                 } else {
-                    editor.putLong(key(link.outingId, PENDING_AT_SUFFIX), link.pendingUpdatedAt)
-                    link.placeId?.let { editor.putString(key(link.outingId, PENDING_PLACE_SUFFIX), it) }
+                    editor.putLong("$ENTRY_PREFIX${link.outingId}$PENDING_AT_SUFFIX", link.pendingUpdatedAt)
+                    link.placeId?.let { editor.putString("$ENTRY_PREFIX${link.outingId}$PENDING_PLACE_SUFFIX", it) }
                 }
             }
             val committed = editor.commit()
@@ -245,8 +245,6 @@ class PlaceVisitStore(context: Context) {
             PlaceVisitMutationResult.Failure(error.message ?: "Не удалось сохранить связь.")
         }
     }
-
-    private fun key(outingId: String, suffix: String) = "$ENTRY_PREFIX$outingId$suffix"
 
     companion object {
         const val PREFERENCES_NAME = "dikora_place_visits"

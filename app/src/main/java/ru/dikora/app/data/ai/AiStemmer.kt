@@ -83,9 +83,7 @@ object AiRussianStemmer {
     private fun step1(rv: String): String {
         // Try perfective gerund
         for (suffix in PERFECTIVE_GERUND_GROUP2) {
-            if (rv.endsWith(suffix)) {
-                return rv.substring(0, rv.length - suffix.length)
-            }
+            if (rv.endsWith(suffix)) return rv.substring(0, rv.length - suffix.length)
         }
         for (suffix in PERFECTIVE_GERUND_GROUP1) {
             if (rv.endsWith(suffix) && rv.length > suffix.length) {
@@ -95,7 +93,6 @@ object AiRussianStemmer {
                 }
             }
         }
-
         // Try reflexive
         var current = rv
         for (suffix in REFLEXIVE) {

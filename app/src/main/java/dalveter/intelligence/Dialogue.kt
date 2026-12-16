@@ -17,13 +17,15 @@ class Dialogue(private val catalog: EncyclopediaCatalog, private val ranker: Loc
     private var context: ResultContext? = null
     private var lastTime: Long? = null
     private val assistant = GroundedAssistant(catalog, ranker)
-    fun configure(next: DialoguePolicy) { if (next != policy) context = null; policy = next }
+    fun configure(next: DialoguePolicy) {
+        if (next != policy) context = null
+        policy = next
+    }
     fun reset() { context = null; lastTime = null }
     fun retainedCount(): Int = context?.refs?.size ?: 0
     private fun noContext() = DialogueReply(DialogueState.NO_CONTEXT,"Нет сохранённых результатов текущего сеанса. Выполните новый поиск.")
     private fun hit(ref: ResultRef, now: Long, maxAgeSeconds: Long): CatalogHit? {
-        val record = catalog.article(ref.id) ?: return null
-        if (record.revision != ref.revision) return null
+        val record = catalog.article(ref.id)?.takeIf { it.revision == ref.revision } ?: return null
         val freshness = if (record.source == null || record.reviewedEpochSeconds == null) Freshness.UNKNOWN else Observation(Unit,"catalog",record.reviewedEpochSeconds).freshness(now,maxAgeSeconds)
         return CatalogHit(record,ref.score,freshness)
     }

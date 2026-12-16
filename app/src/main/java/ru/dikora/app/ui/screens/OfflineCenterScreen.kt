@@ -182,7 +182,7 @@ private fun entryIndex(entries: List<OfflineCenterEntry>) =
     OfflineIndex(entries) { sequenceOf(it.title, it.detail, it.module.title) }
 
 @Composable
-private fun OverviewPager(label: String, page: OfflinePage<*>, change: (Int) -> Unit) {
+private fun overviewPager(label: String, page: OfflinePage<*>, change: (Int) -> Unit) {
     Column(Modifier.fillMaxWidth()) {
         Text("$label · ${page.total}", style = MaterialTheme.typography.titleMedium)
         if (page.count > 1) {
@@ -359,7 +359,7 @@ internal fun OfflineCenterScreen(
                         OfflineEntryCard(entry) { onOpenModule(entry.module, entry.id) }
                     }
                 }
-                item(key = "offline-fav-pages") { OverviewPager("Избранное", favorites) { favoritePage = it } }
+                item(key = "offline-fav-pages") { overviewPager("Избранное", favorites) { favoritePage = it } }
                 if (visibleFavorites.isEmpty()) {
                     item { OfflineNotice(if (entryQuery.isNotBlank()) "Совпадений в избранном нет." else "Избранных записей нет или хранилище избранного не прочитано; смотри ошибки модулей выше.") }
                 } else {
@@ -367,7 +367,7 @@ internal fun OfflineCenterScreen(
                         OfflineEntryCard(entry) { onOpenModule(entry.module, entry.id) }
                     }
                 }
-                item(key = "offline-place-pages") { OverviewPager("Сохранённые места", places) { placePage = it } }
+                item(key = "offline-place-pages") { overviewPager("Сохранённые места", places) { placePage = it } }
                 if (visiblePlaces.isEmpty()) {
                     item { OfflineNotice(if (entryQuery.isNotBlank()) "Совпадений в сохранённых местах нет." else "Сохранённых мест для показа нет или хранилище MAP не прочитано.") }
                 } else {

@@ -160,13 +160,7 @@ class AiRepository(
             val updatedMessages = current.messages.map { msg ->
                 val d = msg.actionDraft
                 if (msg.id == messageId && d != null) {
-                    val dismissedDraft = when (d) {
-                        is AiActionDraft.GearKit -> d.copy(status = ActionDraftStatus.DISMISSED)
-                        is AiActionDraft.Checklist -> d.copy(status = ActionDraftStatus.DISMISSED)
-                        is AiActionDraft.MapPlaceDraft -> d.copy(status = ActionDraftStatus.DISMISSED)
-                        is AiActionDraft.JournalDraft -> d.copy(status = ActionDraftStatus.DISMISSED)
-                        is AiActionDraft.TripPlanDraft -> d.copy(status = ActionDraftStatus.DISMISSED)
-                    }
+                    val dismissedDraft = dismissDraft(d)
                     msg.copy(actionDraft = dismissedDraft)
                 } else msg
             }
@@ -440,6 +434,14 @@ class AiRepository(
         val snapshot = (storage.load() as? AiLoadResult.Success)?.snapshot ?: return emptyList<AiAnswer>() to listOf("Не удалось прочитать настройки AI.")
         val context = gateway.read(snapshot.preferences, AiLaunchContext(), requested = null, analyzeAll = true)
         return engine.insights(context).filterNot { answer -> answer.insightKey?.let { it in snapshot.preferences.hiddenInsightKeys } == true } to context.warnings
+    }
+
+    private fun dismissDraft(draft: AiActionDraft): AiActionDraft = when (draft) {
+        is AiActionDraft.GearKit -> draft.copy(status = ActionDraftStatus.DISMISSED)
+        is AiActionDraft.Checklist -> draft.copy(status = ActionDraftStatus.DISMISSED)
+        is AiActionDraft.MapPlaceDraft -> draft.copy(status = ActionDraftStatus.DISMISSED)
+        is AiActionDraft.JournalDraft -> draft.copy(status = ActionDraftStatus.DISMISSED)
+        is AiActionDraft.TripPlanDraft -> draft.copy(status = ActionDraftStatus.DISMISSED)
     }
 
     private fun relatedModulesFor(module: AiModule?): Set<AiModule> = when (module) {

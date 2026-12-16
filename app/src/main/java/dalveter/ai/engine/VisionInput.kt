@@ -87,9 +87,9 @@ class VisionPreparation(private val source: PhotoSource, private val decoder: Ph
         finally { encoded?.fill(0) }
     }
     private fun detect(b: ByteArray): PhotoFormat? {
-        if(b.size>=3 && b[0].toInt() and 255==255 && b[1].toInt() and 255==216 && b[2].toInt() and 255==255) return PhotoFormat.JPEG
+        val jpeg = b.size>=3 && b[0].toInt() and 255==255 && b[1].toInt() and 255==216 && b[2].toInt() and 255==255
         val png=intArrayOf(137,80,78,71,13,10,26,10)
-        if(b.size>=8 && png.indices.all { (b[it].toInt() and 255)==png[it] }) return PhotoFormat.PNG
-        return null
+        val pngMatch=b.size>=8 && png.indices.all { (b[it].toInt() and 255)==png[it] }
+        return if (jpeg) PhotoFormat.JPEG else if (pngMatch) PhotoFormat.PNG else null
     }
 }
