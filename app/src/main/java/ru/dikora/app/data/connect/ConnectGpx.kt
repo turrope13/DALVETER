@@ -31,6 +31,7 @@ fun parseDogGpx(bytes: ByteArray, check: () -> Unit = {}): List<DogTrack> {
     require(!xml.contains("<!DOCTYPE") && !xml.contains("<!ENTITY")) { "DTD и сущности запрещены" }
     val tracks = mutableListOf<DogTrack>(); val path = mutableListOf<String>(); var ns = ""
     var segments = mutableListOf<List<ConnectPoint>>(); var segment = mutableListOf<ConnectPoint>()
+    var hasTrackName = false
     var name = ""; var point: ConnectPoint? = null; var capture: StringBuilder? = null; var count=0; var elements=0; var totalSegments=0; var totalTracks=0
     val handler = object: DefaultHandler() {
         override fun resolveEntity(publicId: String?, systemId: String?): InputSource = throw SAXException("Внешние сущности запрещены")
@@ -42,10 +43,18 @@ fun parseDogGpx(bytes: ByteArray, check: () -> Unit = {}): List<DogTrack> {
             val n = if(uri==ns) localName else "#foreign"
             val parent = path.joinToString("/")
             when {
-                n=="trk" && parent=="gpx" -> { require(++totalTracks<=100) { "Слишком много треков GPX" }; name=""; segments=mutableListOf() }
+                n=="trk" && parent=="gpx" -> { require(++totalTracks<=100) { "Слишком много треков GPX" }; name=""; hasTrackName=false; segments=mutableListOf() }
                 n=="trkseg" && parent=="gpx/trk" -> { require(++totalSegments<=2000); segment=mutableListOf() }
                 n=="trkpt" && parent=="gpx/trk/trkseg" -> { require(++count<=MAX_POINTS); point=ConnectPoint(a.getValue("lat").toDouble(), a.getValue("lon").toDouble()) }
-                n=="name" && parent=="gpx/trk" || n=="time" && parent=="gpx/trk/trkseg/trkpt" -> capture=StringBuilder()
+                n=="name" && parent=="gpx/trk" -> {
+                    require(!hasTrackName) { "Повтор названия трека GPX" }
+                    hasTrackName = true
+                    capture = StringBuilder()
+                }
+                n=="time" && parent=="gpx/trk/trkseg/trkpt" -> {
+                    require(requireNotNull(point).time == null) { "Повтор времени точки GPX" }
+                    capture = StringBuilder()
+                }
             }
             path.add(n)
         }
