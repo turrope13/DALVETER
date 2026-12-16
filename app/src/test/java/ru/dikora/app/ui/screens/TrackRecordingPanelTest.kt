@@ -16,6 +16,8 @@ import java.util.UUID
 import ru.dikora.app.data.PlaceCoordinates
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
 import org.junit.Assert.*
 import org.junit.Rule
 import org.junit.Test
@@ -32,10 +34,10 @@ class TrackRecordingPanelTest {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
     private val folder get() = File(compose.activity.noBackupFilesDir, "personal-tracks")
     private fun files() = folder.listFiles().orEmpty().filter { it.extension == "dvt" }
-    private fun render(fix: suspend () -> Location) {
+    private fun render(inventoryIo: CoroutineDispatcher = Dispatchers.IO, fix: suspend () -> Location) {
         compose.setContent {
             ru.dikora.app.ui.theme.DikoraTheme(darkTheme = false) {
-                Column(Modifier.verticalScroll(rememberScrollState())) { TrackRecordingPanel(fix) }
+                Column(Modifier.verticalScroll(rememberScrollState())) { TrackRecordingPanel(fix, inventoryIo) }
             }
         }
         compose.waitForIdle()
@@ -125,7 +127,13 @@ class TrackRecordingPanelTest {
         waitForText("Проверьте разрешение геолокации")
         assertTrue(files().isEmpty())
     }
-    @Test fun refreshKeepsSelectedIdentityAndDeleteRequiresConfirmation() {
+    @Test fun refreshKeepsSelectedIdentityAndDeleteRequiresConfirmation() =
+        verifyDeleteFeedback(Dispatchers.IO)
+
+    @Test fun refreshThatCompletesBeforeTheSiblingReadKeepsDeleteFeedback() =
+        verifyDeleteFeedback(Dispatchers.Unconfined)
+
+    private fun verifyDeleteFeedback(inventoryIo: CoroutineDispatcher) {
         val store = PersonalTrackStore(folder)
         val first = UUID.randomUUID().toString()
         val second = UUID.randomUUID().toString()
@@ -133,7 +141,7 @@ class TrackRecordingPanelTest {
         val single = PersonalTrackSnapshot(listOf(listOf(fix)), 1, 0.0, false, false)
         store.save(first, single, null)
         assertTrue(File(folder, "$first.dvt").setLastModified(1000L))
-        render { awaitCancellation() }
+        render(inventoryIo) { awaitCancellation() }
         waitForText("Точек: 1")
         store.save(second, single.copy(segments=listOf(listOf(fix, fix.copy(elapsedNanos=2L))), pointCount=2), null)
         tap("Обновить список треков")
@@ -145,8 +153,12 @@ class TrackRecordingPanelTest {
         assertNotNull(store.load(first))
         tap("Удалить локальный трек")
         compose.onNodeWithText("Удалить", substring=false).performClick()
-        waitForText("Локальный трек удалён")
+        compose.waitUntil(15000) { store.load(first) == null }
         assertNull(store.load(first))
         assertNotNull(store.load(second))
+        waitForText("Точек: 2")
+        val success = compose.onAllNodesWithText("Локальный трек удалён", substring = true).fetchSemanticsNodes().isNotEmpty()
+        val stale = compose.onAllNodesWithText("Файл трека не найден", substring = true).fetchSemanticsNodes().isNotEmpty()
+        assertTrue("Selected file deleted and second file preserved; success=$success staleMissing=$stale", success && !stale)
     }
 }

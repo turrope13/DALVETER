@@ -34,6 +34,7 @@ import java.text.DateFormat
 import java.util.Date
 import java.util.UUID
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -62,7 +63,10 @@ private data class TrackDeletion(val id: String, val revision: String, val point
 private data class TrackRequest(val sourceId: String?, val revision: String?, val started: Long)
 
 @Composable
-internal fun TrackRecordingPanel(nextFix: (suspend () -> android.location.Location)? = null) {
+internal fun TrackRecordingPanel(
+    nextFix: (suspend () -> android.location.Location)? = null,
+    inventoryIo: CoroutineDispatcher = Dispatchers.IO,
+) {
     val context = LocalContext.current
     val owner = remember(context) { context.connectLifecycleOwner() }
     val folder = remember(context) { File(context.noBackupFilesDir, "personal-tracks") }
@@ -111,7 +115,7 @@ internal fun TrackRecordingPanel(nextFix: (suspend () -> android.location.Locati
         listing = true
         inventoryFailed = false
         try {
-            val fresh = withContext(Dispatchers.IO) { PersonalTrackStore(folder).list() }
+            val fresh = withContext(inventoryIo) { PersonalTrackStore(folder).list() }
             files = fresh
             selectedId = selectPersonalTrackId(fresh, selectedId)
         } catch (e: CancellationException) { throw e }
@@ -127,7 +131,7 @@ internal fun TrackRecordingPanel(nextFix: (suspend () -> android.location.Locati
         val entry = selected ?: run { reading = false; return@LaunchedEffect }
         reading = true
         try {
-            val record = withContext(Dispatchers.IO) { PersonalTrackStore(folder).load(entry.id) }
+            val record = withContext(inventoryIo) { PersonalTrackStore(folder).load(entry.id) }
             if (record != null) loaded = entry.id to record
             else message = "Файл трека не найден. Обновите список."
         } catch (e: CancellationException) { throw e }
