@@ -86,9 +86,47 @@ def plan_details():
     raise AssertionError(f"Synthetic plan card not visible after bounded scrolling: {sorted(ui.labels(root))[:40]!r}")
 
 
-def seed():
+def launcher_anr_close_point(root):
+    android_nodes = [node for node in root.iter("node") if node.get("package") == "android"]
+    if not any(node.get("resource-id") == "android:id/alertTitle"
+               and node.get("text") == "Pixel Launcher isn't responding" for node in android_nodes):
+        return None
+    buttons = [node for node in android_nodes if node.get("resource-id") == "android:id/aerr_close"
+               and node.get("clickable") == "true" and node.get("enabled") == "true"]
+    if len(buttons) != 1:
+        return None
+    bounds = re.fullmatch(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", buttons[0].get("bounds", ""))
+    if not bounds:
+        return None
+    x1, y1, x2, y2 = map(int, bounds.groups())
+    if x2 <= x1 or y2 <= y1:
+        return None
+    return (x1 + x2) // 2, (y1 + y2) // 2
+
+
+def wait_for_baseline_guest(serial):
+    # Only the clean emulator's launcher dialog can be closed, once before seeding data.
+    recovered = False
+
+    def guest_ready(root):
+        nonlocal recovered
+        if GUEST in ui.labels(root):
+            return True
+        point = launcher_anr_close_point(root)
+        if point is not None and not recovered:
+            ui.capture("upgrade-baseline-launcher-anr", root)
+            recovered = True
+            print("RECOVERY: Android Pixel Launcher ANR before baseline seeding; relaunching once", flush=True)
+            ui.adb("-s", serial, "shell", "input", "tap", *map(str, point))
+            ui.launch()
+        return False
+
+    return ui.wait_for(guest_ready, seconds=120, context=GUEST)
+
+
+def seed(serial):
     ui.launch()
-    wait_labels(GUEST)
+    wait_for_baseline_guest(serial)
     ui.tap(GUEST)
     ui.wait_for(ui.home)
     ui.tap("Профиль")
@@ -123,7 +161,7 @@ def main(apk):
     try:
         serial = only_emulator()
         stamp = first_install(serial)
-        save("01-seed-plan-and-favorite", seed())
+        save("01-seed-plan-and-favorite", seed(serial))
         save("02-baseline-restart", ui.navigate_home())
         save("03-baseline-persistence", plan_details())
         replace_package(serial, apk)

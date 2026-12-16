@@ -22,12 +22,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-          fetch-depth: 2
+          fetch-depth: 3
       - name: Verify pinned candidate provenance
         run: |
           set -euo pipefail
           candidate_source="1fbb15590ecfd9dfa31b180047f0eaf2a5565f78"
-          test "$(git rev-parse HEAD^)" = "$candidate_source"
+          test "$(git rev-parse HEAD~2)" = "$candidate_source"
           git diff --exit-code "$candidate_source" HEAD -- app gradle gradlew gradlew.bat gradle.properties settings.gradle.kts build.gradle.kts
       - name: Verify smoke and upgrade test logic
         run: python3 -m unittest discover -s scripts/ci -p 'test_emulator*.py' -v
@@ -119,7 +119,7 @@ jobs:
           sha256sum "$before" "$after" > emulator-evidence/apk-sha256.txt
           git -C prior-dalveter rev-parse HEAD > emulator-evidence/baseline-commit.txt
           git rev-parse HEAD > emulator-evidence/candidate-harness-commit.txt
-          git rev-parse HEAD^ > emulator-evidence/candidate-commit.txt
+          git rev-parse HEAD~2 > emulator-evidence/candidate-commit.txt
       - name: Boot clean Android 35 emulator
         timeout-minutes: 8
         run: |
