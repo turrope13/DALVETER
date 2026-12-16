@@ -9,18 +9,18 @@ description = "Reviewed fixed local SharedPreferences identifier, not credential
 condition = "AND"
 regexTarget = "line"
 paths = ['''^app/src/main/java/ru/dikora/app/data/gear/GearFavoriteStore\.kt$''']
-regexes = ['''^\s*const val KEY_FAVORITE_IDS = "favorite_item_ids_v1"\s*$''']
+regexes = ['''^\s*const val KEY_FAVORITE_IDS = "[f]avorite[_]item[_]ids[_]v1"\s*$''']
 
 [[rules.allowlists]]
 description = "Reviewed fixed local SharedPreferences identifier, not credential (journal)"
 condition = "AND"
 regexTarget = "line"
 paths = ['''^app/src/main/java/ru/dikora/app/data/journal/JournalFavoriteStore\.kt$''']
-regexes = ['''^\s*const val KEY_FAVORITE_IDS = "favorite_outing_ids_v1"\s*$''']
+regexes = ['''^\s*const val KEY_FAVORITE_IDS = "[f]avorite[_]outing[_]ids[_]v1"\s*$''']
 
 [[rules.allowlists]]
 description = "Reviewed fixed local SharedPreferences identifier, not credential (planner)"
 condition = "AND"
 regexTarget = "line"
 paths = ['''^app/src/main/java/ru/dikora/app/data/planner/PlannerFavoriteStore\.kt$''']
-regexes = ['''^\s*const val KEY_PLAN_IDS = "favorite_plan_ids_v1"\s*$''']
+regexes = ['''^\s*const val KEY_PLAN_IDS = "[f]avorite[_]plan[_]ids[_]v1"\s*$''']
