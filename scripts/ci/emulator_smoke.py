@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Android emulator smoke: real UI evidence, never a substitute for device acceptance."""
 import json
+import os
 import re
 import subprocess
 import time
@@ -102,6 +103,62 @@ def knowledge_destination(root):
         for marker in ("База знаний", "Определитель по признакам"))
 
 
+def returned_to_map(root):
+    return not knowledge_destination(root) and has_destination(root, "Маршруты", "Сохранённое")
+
+
+def check_catalogue_back_to_map(check):
+    navigate_home()
+    tap("Карта")
+    wait_for(returned_to_map, context="map before catalogue")
+    tap("Знания")
+    check("14-knowledge-from-map", wait_for(knowledge_destination, context="catalogue from map"))
+    adb("shell", "input", "keyevent", "KEYCODE_BACK")
+    check("15-android-back-to-map", wait_for(returned_to_map, context="map after Android Back"))
+
+
+GESTURE_OVERLAY = "com.android.internal.systemui.navbar.gestural"
+
+
+def configure_gesture_navigation():
+    # This changes Android SystemUI, not the app. Only run on the clean emulator.
+    adb("shell", "cmd", "overlay", "enable-exclusive", "--user", "0", "--category", GESTURE_OVERLAY)
+    deadline = time.monotonic() + 30
+    while time.monotonic() < deadline:
+        overlays = adb("shell", "cmd", "overlay", "list", "--user", "0", "android").decode().splitlines()
+        mode = adb("shell", "settings", "--user", "0", "get", "secure", "navigation_mode").decode().strip()
+        if "[x] " + GESTURE_OVERLAY in [line.strip() for line in overlays] and mode == "2":
+            (OUT / "navigation-mode.json").write_text(json.dumps({"overlay": GESTURE_OVERLAY, "mode": mode}))
+            return
+        time.sleep(1)
+    raise AssertionError("Could not confirm SystemUI gesture mode")
+
+
+def edge_swipe_arguments(wm_size, edge):
+    # When wm reports physical and overridden sizes, input uses the latter.
+    sizes = re.findall(r"(?:Physical|Override) size: (\d+)x(\d+)", wm_size)
+    if not sizes or edge not in ("left", "right"):
+        raise ValueError("Invalid display geometry or edge")
+    width, height = map(int, sizes[-1])
+    if min(width, height) < 100:
+        raise ValueError("Invalid display geometry")
+    inset = min(4, width // 100)
+    start, end = (inset, width // 3) if edge == "left" else (width - 1 - inset, 2 * width // 3)
+    return tuple(map(str, (start, height // 2, end, height // 2, 340)))
+
+
+def check_catalogue_gesture_back_to_map(check):
+    configure_gesture_navigation()
+    tap("Карта")
+    wait_for(returned_to_map, context="map after SystemUI mode change")
+    size = adb("shell", "wm", "size").decode()
+    for start_step, end_step, edge in ((16, 17, "left"), (18, 19, "right")):
+        tap("Знания")
+        check(f"{start_step}-knowledge-before-{edge}-gesture", wait_for(knowledge_destination))
+        adb("shell", "input", "touchscreen", "swipe", *edge_swipe_arguments(size, edge))
+        check(f"{end_step}-{edge}-gesture-back-to-map", wait_for(returned_to_map, context=f"map after {edge} edge swipe"))
+
+
 def navigate_home():
     adb("shell", "am", "force-stop", PACKAGE)
     launch()
@@ -178,6 +235,9 @@ def main():
         tap("Знания")
         check("12-offline-knowledge", wait_for(knowledge_destination, context="12-offline-knowledge"))
         check("13-offline-return-home", navigate_home())
+        if os.environ.get("DALVETER_NAVIGATION_GESTURE_SMOKE") == "1":
+            check_catalogue_back_to_map(check)
+            check_catalogue_gesture_back_to_map(check)
     except Exception as exc:
         results["failure"] = str(exc)
         (OUT / "smoke.json").write_text(json.dumps(results, indent=2))

@@ -1,7 +1,7 @@
 name: DALVETER emulator smoke
 on:
   push:
-    branches: [development/release-integration-20261216, development/knowledge-art-20261216, development/release-candidate-20261216, development/candidate-quality-20261216]
+    branches: [development/release-integration-20261216, development/knowledge-art-20261216, development/release-candidate-20261216, development/candidate-quality-20261216, development/navigation-gesture-back-20261216]
     paths:
       - '.github/workflows/dalveter-emulator-smoke.yml'
       - 'scripts/ci/emulator_smoke.py'
@@ -94,7 +94,9 @@ jobs:
           sha256sum app/build/outputs/apk/debug/app-debug.apk > emulator-evidence/apk-sha256.txt
           adb shell getprop ro.build.version.sdk > emulator-evidence/api.txt
       - name: Run real Android UI smoke
-        timeout-minutes: 12
+        timeout-minutes: 16
+        env:
+          DALVETER_NAVIGATION_GESTURE_SMOKE: ${{ github.ref == 'refs/heads/development/navigation-gesture-back-20261216' && '1' || '0' }}
         run: python3 scripts/ci/emulator_smoke.py
       - name: Collect diagnostics
         if: always()

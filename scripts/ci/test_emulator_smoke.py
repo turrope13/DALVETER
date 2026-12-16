@@ -77,3 +77,17 @@ class SmokeOfflineTests(unittest.TestCase):
         self.assertEqual(self.run_offline(settings, [0, 1]), {
             "confirmed": True, "airplane_mode_on": "1", "wifi_on": "0", "mobile_data": "0"
         })
+
+
+class SmokeGestureGeometryTests(unittest.TestCase):
+    def test_both_edges_and_override_size(self):
+        from emulator_smoke import edge_swipe_arguments
+        display = "Physical size: 720x1280\nOverride size: 1080x2400"
+        self.assertEqual(edge_swipe_arguments(display, "left"), ("4", "1200", "360", "1200", "340"))
+        self.assertEqual(edge_swipe_arguments(display, "right"), ("1075", "1200", "720", "1200", "340"))
+
+    def test_unknown_dimensions_or_edge_do_not_inject(self):
+        from emulator_smoke import edge_swipe_arguments
+        for display, edge in (("", "left"), ("Physical size: 0x0", "left"), ("Physical size: 1080x2400", "middle")):
+            with self.subTest(display=display, edge=edge), self.assertRaises(ValueError):
+                edge_swipe_arguments(display, edge)
