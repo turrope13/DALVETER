@@ -15,6 +15,15 @@ internal fun filterWeatherDiary(rows: List<WeatherObservation>, locations: List<
         if (id.isBlank()) return emptyList()
         locations.singleOrNull { it.id == id }?.takeUnless { it.mapPlaceId?.isBlank() == true } ?: return emptyList()
     }
+    // An observation without a map ID only carries a display name, not a location identity.
+    // Preserve it in unfiltered history, but never assign it to one of several same-name places.
+    val manualName = location?.takeIf { it.mapPlaceId == null }?.let { place ->
+        val name = place.name.trim()
+        if (name.isEmpty() || place.latitude != null || place.longitude != null ||
+            locations.count { it.name.trim().equals(name, ignoreCase = true) } != 1
+        ) return emptyList()
+        name
+    }
     return rows.groupBy { it.id }.values.mapNotNull { it.distinct().singleOrNull() }
         .filter { row ->
             if (row.id.isBlank() || row.observedAt <= 0L || (favoritesOnly && !row.isFavorite)) return@filter false
@@ -23,8 +32,8 @@ internal fun filterWeatherDiary(rows: List<WeatherObservation>, locations: List<
             if (location != null) {
                 val linked = location.mapPlaceId
                 if (linked != null) { if (row.mapPlaceId != linked) return@filter false }
-                else if (location.latitude != null || location.longitude != null || row.mapPlaceId != null ||
-                    !row.locationName.trim().equals(location.name.trim(), ignoreCase = true)) return@filter false
+                else if (row.mapPlaceId != null ||
+                    !row.locationName.trim().equals(manualName, ignoreCase = true)) return@filter false
             }
             text.matchesAll || text.matches(sequenceOf(row.locationName, row.comment))
         }.sortedWith(compareByDescending<WeatherObservation> { it.observedAt }.thenBy { it.id })
