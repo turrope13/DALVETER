@@ -1,13 +1,22 @@
 package ru.dikora.app.data.core
 
-import kotlin.math.floor
+private const val FULL_CHARGE_PERCENT = 100
+private const val MIN_DISCHARGE_MINUTES = 30
+private const val MAX_DISCHARGE_MINUTES = 1440
+private const val MIN_OBSERVED_DROP = 2
+private const val MINUTES_PER_HOUR = 60.0
+private const val DISPLAY_ROUNDING_ALLOWANCE = 1
+
+private fun validCharge(value: Int): Boolean = value in 0..FULL_CHARGE_PERCENT
+private fun validInterval(minutes: Int): Boolean =
+    minutes in MIN_DISCHARGE_MINUTES..MAX_DISCHARGE_MINUTES
 
 data class FieldBatteryReading(val percent: Int, val plugged: Boolean?)
 
 /** Invalid or absent Android extras remain unknown. */
 fun fieldBatteryReading(level: Int, scale: Int, plugged: Int?): FieldBatteryReading? {
     if (scale <= 0 || level !in 0..scale) return null
-    return FieldBatteryReading((level.toLong() * 100 / scale).toInt(), plugged?.takeIf { it >= 0 }?.let { it != 0 })
+    return FieldBatteryReading((level.toLong() * FULL_CHARGE_PERCENT / scale).toInt(), plugged?.takeIf { it >= 0 }?.let { it != 0 })
 }
 
 data class FieldBatteryEstimate(val drainPercentPerHour: Double, val minutesToReserve: Long, val alreadyAtReserve: Boolean)
@@ -16,13 +25,18 @@ data class FieldBatteryEstimate(val drainPercentPerHour: Double, val minutesToRe
  * This is a conservative arithmetic projection, not a measured runtime or guaranteed reserve. */
 fun estimateFieldBatteryRuntime(earlier: Int, current: Int, minutes: Int, reserve: Int,
     uninterruptedDischarge: Boolean): FieldBatteryEstimate? {
-    if (!uninterruptedDischarge || earlier !in 0..100 || current !in 0..100 || reserve !in 0..100 || minutes !in 30..1440) return null
-    val drop = earlier - current
-    if (drop < 2) return null
-    val drain = (drop + 1) * 60.0 / minutes
-    val available = (current - reserve - 1).coerceAtLeast(0)
-    val remaining = floor(available * minutes.toDouble() / (drop + 1)).toLong()
-    return FieldBatteryEstimate(drain, remaining, current <= reserve)
+    val valid = uninterruptedDischarge && validCharge(earlier) &&
+        validCharge(current) && validCharge(reserve) && validInterval(minutes)
+    return if (!valid || earlier - current < MIN_OBSERVED_DROP) {
+        null
+    } else {
+        val conservativeDrop = earlier - current + DISPLAY_ROUNDING_ALLOWANCE
+        val drain = conservativeDrop * MINUTES_PER_HOUR / minutes
+        val available = (current - reserve - DISPLAY_ROUNDING_ALLOWANCE).coerceAtLeast(0)
+        // Bounded positive integer operands: exact floor with no floating-point rounding.
+        val remaining = available.toLong() * minutes / conservativeDrop
+        FieldBatteryEstimate(drain, remaining, current <= reserve)
+    }
 }
 
 sealed class FieldBatteryForecast {
@@ -54,14 +68,14 @@ fun fieldBatteryForecast(
     fun unavailable(reason: FieldBatteryForecastIssue) = FieldBatteryForecast.Unavailable(reason)
     if (earlier == null || current == null) return unavailable(FieldBatteryForecastIssue.MISSING_READING)
     val issue = when {
-        earlier.percent !in 0..100 || current.percent !in 0..100 -> FieldBatteryForecastIssue.INVALID_CHARGE
-        reserve !in 0..100 -> FieldBatteryForecastIssue.INVALID_RESERVE
-        minutes !in 30..1440 -> FieldBatteryForecastIssue.INVALID_INTERVAL
+        !validCharge(earlier.percent) || !validCharge(current.percent) -> FieldBatteryForecastIssue.INVALID_CHARGE
+        !validCharge(reserve) -> FieldBatteryForecastIssue.INVALID_RESERVE
+        !validInterval(minutes) -> FieldBatteryForecastIssue.INVALID_INTERVAL
         earlier.plugged == true || current.plugged == true -> FieldBatteryForecastIssue.EXTERNAL_POWER
         earlier.plugged == null || current.plugged == null -> FieldBatteryForecastIssue.UNKNOWN_POWER
         !uninterruptedDischarge -> FieldBatteryForecastIssue.INTERRUPTED_DISCHARGE
         current.percent > earlier.percent -> FieldBatteryForecastIssue.CHARGE_INCREASED
-        earlier.percent - current.percent < 2 -> FieldBatteryForecastIssue.INSUFFICIENT_DROP
+        earlier.percent - current.percent < MIN_OBSERVED_DROP -> FieldBatteryForecastIssue.INSUFFICIENT_DROP
         else -> null
     }
     if (issue != null) return unavailable(issue)

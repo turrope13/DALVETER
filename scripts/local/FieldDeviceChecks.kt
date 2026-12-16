@@ -50,5 +50,25 @@ fun main() {
             check(result.estimate == estimateFieldBatteryRuntime(start,end,60,20,true))
         }
     }
+    test("exact integer floor at all charge and reserve boundaries") {
+        for (start in 2..100) for (end in 0..start-2) for (reserve in 0..100) {
+            for (minutes in listOf(30, 60, 1439, 1440)) {
+                val r = requireNotNull(estimateFieldBatteryRuntime(start,end,minutes,reserve,true))
+                val numerator = (end-reserve-1).coerceAtLeast(0).toLong()*minutes
+                val denominator = start-end+1L
+                check(r.minutesToReserve*denominator <= numerator)
+                check((r.minutesToReserve+1)*denominator > numerator)
+                check(r.alreadyAtReserve == (end<=reserve))
+            }
+        }
+    }
+    test("invalid extreme integers cannot enter arithmetic") {
+        for (bad in listOf(Int.MIN_VALUE,Int.MAX_VALUE)) {
+            check(estimateFieldBatteryRuntime(bad,70,60,20,true)==null)
+            check(estimateFieldBatteryRuntime(80,bad,60,20,true)==null)
+            check(estimateFieldBatteryRuntime(80,70,bad,20,true)==null)
+            check(estimateFieldBatteryRuntime(80,70,60,bad,true)==null)
+        }
+    }
     println("Field device policy: $passed scenarios passed")
 }
