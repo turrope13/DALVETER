@@ -74,6 +74,8 @@ import kotlinx.coroutines.withContext
 import ru.dikora.app.data.community.CommunityDraft
 import ru.dikora.app.data.community.CommunityDraftSort
 import ru.dikora.app.data.community.matchesCommunityDraft
+import ru.dikora.app.data.community.CommunityDraftStatusFilter
+import ru.dikora.app.data.community.matchesCommunityDraftStatus
 import ru.dikora.app.data.community.sortCommunityDrafts
 import ru.dikora.app.data.community.communityCoordinatePattern
 import ru.dikora.app.data.community.communityDraftContainsCoordinates
@@ -106,7 +108,6 @@ private enum class CommunitySection(val title: String) {
     THEMES("Тематические подборки"), RULES("Правила"), PRIVACY("Приватность")
 }
 
-private enum class CommunityDraftStatusFilter(val label: String) { ALL("Все локальные"), DRAFT("Черновики"), READY("Подготовлено") }
 private enum class CommunityDraftPeriod(val label: String) { ANY("Любая дата"), LAST_7_DAYS("7 дней"), LAST_30_DAYS("30 дней"), CURRENT_YEAR("Этот год") }
 private enum class CommunityPhotoTarget { PROFILE, DRAFT }
 
@@ -366,9 +367,7 @@ fun CommunityScreen(
                 val now = System.currentTimeMillis()
                 val filteredDrafts = sortCommunityDrafts(localDrafts.filter { draft ->
                     matchesCommunityDraft(draft, draftQuery) &&
-                    (draftStatusFilter == CommunityDraftStatusFilter.ALL ||
-                        (draftStatusFilter == CommunityDraftStatusFilter.DRAFT && draft.status == CommunityDraftStatus.DRAFT) ||
-                        (draftStatusFilter == CommunityDraftStatusFilter.READY && draft.status == CommunityDraftStatus.READY_FOR_PUBLICATION)) &&
+                    matchesCommunityDraftStatus(draft.status, draftStatusFilter, readyOnly = section == CommunitySection.READY) &&
                     (draftTypeFilter == null || draft.type == draftTypeFilter) &&
                     (!draftsWithPhotosOnly || draft.photoFileNames.isNotEmpty()) &&
                     (!draftsWithLinksOnly || listOf(draft.outingId, draft.mapPlaceId, draft.gearItemId, draft.gearKitId, draft.knowledgeArticleId, draft.weatherObservationId).any { !it.isNullOrBlank() }) &&
@@ -488,10 +487,10 @@ fun CommunityScreen(
                                 withLinks = draftsWithLinksOnly, onWithLinks = { draftsWithLinksOnly = it },
                                 showStatus = false
                             )
-                            val prepared = filteredDrafts.filter { it.status == CommunityDraftStatus.READY_FOR_PUBLICATION }
+                            val prepared = filteredDrafts
                             Text("Найдено: ${prepared.size} из ${readyDrafts.size}", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             TextButton(onClick = {
-                                draftStatusFilter = CommunityDraftStatusFilter.READY; draftTypeFilter = null
+                                draftTypeFilter = null
                                 draftPeriodFilter = CommunityDraftPeriod.ANY; draftsWithPhotosOnly = false; draftsWithLinksOnly = false
                                 draftQuery = ""; draftSort = CommunityDraftSort.UPDATED
                             }) { Text("Сбросить фильтры") }
