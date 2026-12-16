@@ -24,4 +24,4 @@
 3. Привязать успешные квитанции и readback к текущим UUID, checkpoint role и единому подтверждённому lease, без повторного воспроизведения при отмене. Нужен read-only observer, который не запускает AtomicFile/SharedPreferences reconciliation при проверке; disk/restart proof остаётся отдельной задачей.
 4. Повторить synthetic failure matrix и позже изолированную проверку рестарта для пяти sidecars + primary. Только после доказательства корректных adapters/leases/readback обсуждать следующий шаг для public gate. До этого он обязательно закрыт.
 
-Целевой CI: PENDING. Две новые boundary scenarios, существующие primary/matcher и оба public fail-closed регресса, без APK/AAB, устройства или публикации.
+[Целевой GitHub Actions #49930644057](https://github.com/turrope13/DALVETER/actions/runs/49930644057): **19 PASS, 0 FAIL, 0 SKIP** на `7a011662032c4c73db51d11119f241ed383d14f7`. Две новые boundary scenarios, 7 primary, 8 matcher и оба public fail-closed регресса. Сухой граф и отсутствие APK/AAB подтверждены. Следующий commit меняет только отчёт. Устройство и публикация: NOT_RUN.
