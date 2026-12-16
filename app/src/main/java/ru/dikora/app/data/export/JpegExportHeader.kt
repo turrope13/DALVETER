@@ -34,7 +34,6 @@ internal object JpegExportHeader {
     private const val BYTE_BITS = 8
     private const val LENGTH_BYTES = 2
     private const val BUFFER_BYTES = 8192
-    private const val BYTE_MASK = 0xff
     private const val MAX_SOURCE_EDGE = 100_000
     private const val MAX_SOURCE_PIXELS = 100_000_000L
     private const val MAX_ENCODED_IMAGE_BYTES = ExportImageVerifier.MAX_ENCODED_IMAGE_BYTES
@@ -46,7 +45,7 @@ internal object JpegExportHeader {
 
     fun verify(input: BufferedInputStream, fileLength: Long?) {
         if (fileLength == null || fileLength !in JPEG_MIN_BYTES..MAX_ENCODED_IMAGE_BYTES) {
-            unsupported("JPEG файл слишком короткий или превышает лимит.")
+            rejectExportHeader("JPEG файл слишком короткий или превышает лимит.")
         }
         val reader = JpegReader(input, fileLength)
         reader.byte()
@@ -56,10 +55,10 @@ internal object JpegExportHeader {
         var sawFrame = false
         var segments = 0
         while (marker != JPEG_EOI) {
-            if (++segments > JPEG_MAX_SEGMENTS) unsupported("Слишком много сегментов JPEG.")
-            if (invalidMarker(marker)) unsupported("Вложенный или пустой маркер JPEG.")
+            if (++segments > JPEG_MAX_SEGMENTS) rejectExportHeader("Слишком много сегментов JPEG.")
+            if (invalidMarker(marker)) rejectExportHeader("Вложенный или пустой маркер JPEG.")
             if (marker in JPEG_FRAMES) {
-                if (sawFrame) unsupported("JPEG содержит повторный кадр.")
+                if (sawFrame) rejectExportHeader("JPEG содержит повторный кадр.")
                 verifyJpegFrame(reader)
                 sawFrame = true
             } else if (hasPayload(marker)) {
@@ -67,7 +66,7 @@ internal object JpegExportHeader {
                 reader.segment(length)
             }
             if (marker == JPEG_SOS) {
-                if (!sawFrame) unsupported("JPEG скан расположен до кадра.")
+                if (!sawFrame) rejectExportHeader("JPEG скан расположен до кадра.")
                 sawScan = true
                 marker = reader.scanEnd()
             } else {
@@ -75,27 +74,27 @@ internal object JpegExportHeader {
             }
         }
         if (!complete(sawScan, sawFrame, reader, input)) {
-            unsupported("JPEG конец изображения расположен неверно.")
+            rejectExportHeader("JPEG конец изображения расположен неверно.")
         }
     }
 
 
     private fun verifyJpegFrame(reader: JpegReader) {
         val length = (reader.byte() shl BYTE_BITS) or reader.byte()
-        if (length < JPEG_FRAME_MIN) unsupported("Заголовок кадра JPEG усечён.")
+        if (length < JPEG_FRAME_MIN) rejectExportHeader("Заголовок кадра JPEG усечён.")
         val frame = reader.read(length - LENGTH_BYTES)
-        val height = (u8(frame[JPEG_FRAME_HEIGHT]) shl BYTE_BITS) or u8(frame[JPEG_FRAME_HEIGHT + 1])
-        val width = (u8(frame[JPEG_FRAME_WIDTH]) shl BYTE_BITS) or u8(frame[JPEG_FRAME_WIDTH + 1])
+        val height = (exportUnsignedByte(frame[JPEG_FRAME_HEIGHT]) shl BYTE_BITS) or exportUnsignedByte(frame[JPEG_FRAME_HEIGHT + 1])
+        val width = (exportUnsignedByte(frame[JPEG_FRAME_WIDTH]) shl BYTE_BITS) or exportUnsignedByte(frame[JPEG_FRAME_WIDTH + 1])
         if (width !in 1..MAX_SOURCE_EDGE || height !in 1..MAX_SOURCE_EDGE || width.toLong() * height > MAX_SOURCE_PIXELS) {
-            unsupported("Размер или геометрия JPEG превышают лимит проверки.")
+            rejectExportHeader("Размер или геометрия JPEG превышают лимит проверки.")
         }
     }
 
     private class JpegReader(private val input: InputStream, var remaining: Long) {
         fun byte(): Int {
-            if (remaining <= 0) unsupported("JPEG усечён.")
+            if (remaining <= 0) rejectExportHeader("JPEG усечён.")
             val value = input.read()
-            if (value < 0) unsupported("JPEG усечён.")
+            if (value < 0) rejectExportHeader("JPEG усечён.")
             remaining--
             return value
         }
@@ -107,20 +106,20 @@ internal object JpegExportHeader {
         }
 
         fun marker(): Int {
-            if (byte() != PREFIX) unsupported("Маркер JPEG нарушен.")
+            if (byte() != PREFIX) rejectExportHeader("Маркер JPEG нарушен.")
             return markerCode()
         }
 
         fun segment(length: Int) {
             val payload = length - LENGTH_BYTES.toLong()
-            if (payload !in 0L..remaining) unsupported("Сегмент JPEG выходит за границы файла.")
+            if (payload !in 0L..remaining) rejectExportHeader("Сегмент JPEG выходит за границы файла.")
             skipExactly(input, payload)
             remaining -= payload
         }
 
         fun read(size: Int): ByteArray {
-            if (size < 0 || size.toLong() > remaining) unsupported("Сегмент JPEG выходит за границы файла.")
-            val bytes = readExactly(input, size)
+            if (size < 0 || size.toLong() > remaining) rejectExportHeader("Сегмент JPEG выходит за границы файла.")
+            val bytes = readExportHeaderExactly(input, size)
             remaining -= size
             return bytes
         }
@@ -135,26 +134,14 @@ internal object JpegExportHeader {
     }
 
 
-    private fun u8(value: Byte): Int = value.toInt() and BYTE_MASK
-    private fun readExactly(input: InputStream, size: Int): ByteArray {
-        val bytes = ByteArray(size)
-        var offset = 0
-        while (offset < size) {
-            val count = input.read(bytes, offset, size - offset)
-            if (count !in 1..(size - offset)) unsupported("JPEG усечён.")
-            offset += count
-        }
-        return bytes
-    }
     private fun skipExactly(input: InputStream, size: Long) {
         var remaining = size
         val buffer = ByteArray(BUFFER_BYTES)
         while (remaining > 0) {
             val requested = minOf(buffer.size.toLong(), remaining).toInt()
             val count = input.read(buffer, 0, requested)
-            if (count !in 1..requested) unsupported("JPEG усечён.")
+            if (count !in 1..requested) rejectExportHeader("JPEG усечён.")
             remaining -= count
         }
     }
-    private fun unsupported(message: String): Nothing = throw UnsupportedExportImageException(message)
 }

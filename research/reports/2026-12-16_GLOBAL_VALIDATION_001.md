@@ -1,0 +1,3 @@
+# GLOBAL-VALIDATION-001
+
+Base c67141f92fa6c7f5d5b836f4ea83b3c85d653ba5. Detekt 49787801760: complexity and magic budgets now satisfied, TooManyFunctions +2 only. Consolidate identical bounded header read, unsigned byte and rejection helpers across PNG/JPEG/BMP. BMP invalid read counts now rejected; error text generalized. Enable unified branch for existing emulator, native ARM64, Semgrep, expanded host, MobSFscan and lab preflight workflows; their existing path filters remain. These are existing pinned free GitHub-hosted workflows, not new dependencies. No thresholds changed. All new evidence pending; no claim of device inference or release readiness. No main merge.

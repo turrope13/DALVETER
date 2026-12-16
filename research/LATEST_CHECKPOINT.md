@@ -131,3 +131,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## UNIFIED-STATIC-FIX-003
 - [Report](reports/2026-12-16_UNIFIED_STATIC_FIX_003.md). Isolate PNG parser and simplify BMP bounds. CI pending.
+
+## GLOBAL-VALIDATION-001
+- [Report](reports/2026-12-16_GLOBAL_VALIDATION_001.md). Consolidate parser primitives and activate six existing validation workflows for unified branch. CI pending.

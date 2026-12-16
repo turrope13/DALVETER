@@ -1,7 +1,6 @@
 package ru.dikora.app.data.export
 
 import java.io.BufferedInputStream
-import java.io.IOException
 
 internal object BmpExportHeader {
     private const val MAX_BMP_HEADER_BYTES = 4096
@@ -26,7 +25,6 @@ internal object BmpExportHeader {
     private const val BYTE_BITS = 8
     private const val WORD_BITS = 16
     private const val HIGH_BYTE_BITS = 24
-    private const val BYTE_MASK = 0xff
     private const val BMP_SIZE_OFFSET = 2
     private const val BMP_PIXEL_OFFSET = 10
 
@@ -37,25 +35,25 @@ internal object BmpExportHeader {
         offset in (BMP_FILE_HEADER + dibSize) until length
 
     fun verify(input: BufferedInputStream, fileLength: Long?) {
-        if (fileLength == null || fileLength < BMP_MIN_BYTES) unsupported("BMP файл слишком короткий для заголовка.")
+        if (fileLength == null || fileLength < BMP_MIN_BYTES) rejectExportHeader("BMP файл слишком короткий для заголовка.")
         input.mark(MAX_BMP_HEADER_BYTES + BMP_FILE_HEADER)
-        val prefix = readExactly(input, BMP_FILE_HEADER + BMP_DIB_SIZE_BYTES)
+        val prefix = readExportHeaderExactly(input, BMP_FILE_HEADER + BMP_DIB_SIZE_BYTES)
         val declaredSize = u32le(prefix, BMP_SIZE_OFFSET)
         val pixelOffset = u32le(prefix, BMP_PIXEL_OFFSET)
         val dibSize = u32le(prefix, BMP_FILE_HEADER)
         if (declaredSize != fileLength || !supportedDibSize(dibSize) || !validPixelOffset(dibSize, pixelOffset, fileLength)) {
-            unsupported("BMP заголовок или заявленная длина файла некорректны.")
+            rejectExportHeader("BMP заголовок или заявленная длина файла некорректны.")
         }
-        val dibRest = readExactly(input, (dibSize - BMP_DIB_SIZE_BYTES).toInt())
+        val dibRest = readExportHeaderExactly(input, (dibSize - BMP_DIB_SIZE_BYTES).toInt())
         val dib = prefix.copyOfRange(BMP_FILE_HEADER, BMP_FILE_HEADER + BMP_DIB_SIZE_BYTES) + dibRest
         val width = bmpWidth(dib, dibSize)
         val height = bmpHeight(dib, dibSize)
         if (width <= 0L || height <= 0L || width > MAX_SOURCE_EDGE || height > MAX_SOURCE_EDGE ||
             width * height > MAX_SOURCE_PIXELS) {
-            unsupported("Размер или геометрия BMP превышают лимит проверки.")
+            rejectExportHeader("Размер или геометрия BMP превышают лимит проверки.")
         }
         if (dibSize >= BMP_DIB_INFO && !bmpEncodingSupported(dib)) {
-            unsupported("BMP использует неподдерживаемое сжатие или глубину цвета.")
+            rejectExportHeader("BMP использует неподдерживаемое сжатие или глубину цвета.")
         }
         input.reset()
     }
@@ -77,23 +75,10 @@ internal object BmpExportHeader {
 
 
     private fun u16le(bytes: ByteArray, offset: Int): Int =
-        u8(bytes[offset]) or (u8(bytes[offset + 1]) shl BYTE_BITS)
+        exportUnsignedByte(bytes[offset]) or (exportUnsignedByte(bytes[offset + 1]) shl BYTE_BITS)
     private fun i32le(bytes: ByteArray, offset: Int): Int =
-        (u8(bytes[offset]) or (u8(bytes[offset + 1]) shl BYTE_BITS) or
-            (u8(bytes[offset + WORD_OFFSET]) shl WORD_BITS) or (u8(bytes[offset + HIGH_BYTE_OFFSET]) shl HIGH_BYTE_BITS))
+        (exportUnsignedByte(bytes[offset]) or (exportUnsignedByte(bytes[offset + 1]) shl BYTE_BITS) or
+            (exportUnsignedByte(bytes[offset + WORD_OFFSET]) shl WORD_BITS) or (exportUnsignedByte(bytes[offset + HIGH_BYTE_OFFSET]) shl HIGH_BYTE_BITS))
 
-    private fun u8(value: Byte): Int = value.toInt() and BYTE_MASK
     private fun u32le(bytes: ByteArray, offset: Int): Long = i32le(bytes, offset).toLong() and 0xffffffffL
-    private fun readExactly(input: BufferedInputStream, size: Int): ByteArray {
-        val bytes = ByteArray(size)
-        var offset = 0
-        while (offset < size) {
-            val count = input.read(bytes, offset, size - offset)
-            if (count < 0) unsupported("BMP усечён.")
-            if (count == 0) throw IOException("Чтение BMP остановилось.")
-            offset += count
-        }
-        return bytes
-    }
-    private fun unsupported(message: String): Nothing = throw UnsupportedExportImageException(message)
 }

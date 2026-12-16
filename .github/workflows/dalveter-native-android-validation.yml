@@ -1,7 +1,7 @@
 name: DALVETER native Android validation
 on:
   push:
-    branches: [development/native-android-validation-20261216, development/release-integration-20261216, development/release-candidate-20261216]
+    branches: [development/native-android-validation-20261216, development/release-integration-20261216, development/release-candidate-20261216, development/unified-grok-chatgpt-20261216]
     paths:
       - '.github/workflows/dalveter-native-android-validation.yml'
       - 'app/**'
