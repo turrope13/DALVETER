@@ -30,6 +30,7 @@ import ru.dikora.app.data.journal.SharedPreferencesJournalGearStorage
 import ru.dikora.app.data.planner.PlannerGearPreparationLoadResult
 import ru.dikora.app.data.planner.PlannerGearPreparationStore
 import ru.dikora.app.data.planner.PlannerLoadResult
+import ru.dikora.app.data.planner.PlannerUpdateResult
 import ru.dikora.app.data.planner.PlannerTripLinksLoadResult
 import ru.dikora.app.data.planner.PlannerTripLinksStore
 import ru.dikora.app.data.planner.SharedPreferencesPlannerStorage
@@ -1204,8 +1205,11 @@ class BackupArchiveManager(private val context: Context) {
                         val existingIds = existing.map { it.id }.toSet()
                         existing + incomingPlans.filter { it.id !in existingIds }
                     }
-                    plannerStorage.update { finalPlans }
-                    plansCount = incomingPlans.size
+                    when (val write = plannerStorage.update { finalPlans }) {
+                        is PlannerUpdateResult.Updated -> plansCount = incomingPlans.size
+                        is PlannerUpdateResult.Rejected -> throw IOException("Запись PLANNER отклонена: ${write.message}")
+                        is PlannerUpdateResult.WriteFailed -> throw IOException("Запись PLANNER не подтверждена: ${write.message}")
+                    }
                 }
 
                 val planFavsVal = planObj.optJSONObject("stores")?.optJSONObject("dikora_planner_favorites")?.optJSONObject("favorite_plan_ids_v1")?.optString("value")
