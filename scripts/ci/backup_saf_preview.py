@@ -1,0 +1,160 @@
+#!/usr/bin/env python3
+"""Test-only SAF preview using real DocumentsUI on a fresh Android 35 emulator."""
+import hashlib
+import io
+import json
+import re
+import subprocess
+import time
+import xml.etree.ElementTree as ET
+import zipfile
+from pathlib import Path
+
+import emulator_smoke as smoke
+
+APP = smoke.PACKAGE
+SYSTEM = {"com.android.documentsui", "com.google.android.documentsui"}
+NAME = "DALVETER-SAF-SYNTHETIC.dikora"
+ARCHIVE_SHA = "0b4e58eb1ec46b6d8b46be62c7193f08393b9e8bf7fc8ee8212399b85958022d"
+FIXTURE = Path(__file__).resolve().parents[2] / "research/fixtures/DALVETER_SAF_SYNTHETIC.dikora"
+RESTORE = "Восстановить из архива (временно отключено)"
+
+def matches(node, value):
+    return any(field == value or field.startswith((value + "\n", value + ", "))
+               for field in (node.get("text", ""), node.get("content-desc", "")))
+
+def button(tree, packages, value, enabled=True):
+    parents = {child: parent for parent in tree.iter() for child in parent}
+    nodes = set()
+    for node in tree.iter("node"):
+        if node.get("package") not in packages or not matches(node, value):
+            continue
+        while node is not None and node.get("package") in packages:
+            if node.get("clickable") == "true" or node.get("enabled") == "false":
+                if node.get("enabled") == str(enabled).lower():
+                    bounds = re.fullmatch(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", node.get("bounds", ""))
+                    if bounds:
+                        x1, y1, x2, y2 = map(int, bounds.groups())
+                        if x2 > x1 and y2 > y1:
+                            nodes.add(((x1 + x2)//2, (y1 + y2)//2))
+                break
+            node = parents.get(node)
+    if len(nodes) > 1:
+        raise AssertionError(f"Ambiguous clickable {value!r}")
+    return next(iter(nodes), None)
+
+def tap_point(point):
+    smoke.adb("shell", "input", "tap", *map(str, point))
+
+def tap(packages, label, timeout=35):
+    root = smoke.wait_for(lambda tree: button(tree, packages, label) is not None,
+                          timeout, context=f"clickable {label}")
+    tap_point(button(root, packages, label))
+    return root
+
+def reveal(label, steps=7):
+    point = None
+    for attempt in range(steps + 1):
+        root = smoke.wait_for(lambda tree: bool(smoke.labels(tree)), 15)
+        point = button(root, {APP}, label)
+        if point:
+            return point
+        if attempt < steps:
+            # CI pins the display to 1080x2400. Do not scroll or click outside app.
+            smoke.adb("shell", "input", "swipe", "505", "1760", "505", "800", "290")
+            time.sleep(.45)
+    raise AssertionError(f"Label not visible after bounded scroll: {label}")
+
+def saved_places():
+    def read():
+        file = "shared_prefs/dikora_local.xml"
+        # The key may not exist in a brand-new guest profile. Never create it.
+        return smoke.adb("exec-out", "run-as", APP, "sh", "-c",
+                         "'if test -f " + file + "; then cat " + file + "; fi'")
+    xml = read()
+    if not xml:
+        return None
+    return ET.fromstring(xml).findtext("string[@name='saved_places']")
+
+def staging_names():
+    data = smoke.adb("exec-out", "run-as", APP, "ls", "-1", "cache").decode()
+    return sorted(x for x in data.splitlines() if x.startswith("restore-staging-"))
+
+def pick_archive():
+    def picker(root):
+        return any(n.get("package") in SYSTEM for n in root.iter("node"))
+
+    root = smoke.wait_for(picker, 25, context="system DocumentsUI window")
+    smoke.capture("04-system-picker-open", root)
+    for attempt in range(2):
+        for _ in range(4):
+            root = smoke.wait_for(picker, 12, context="system DocumentsUI active")
+            file = button(root, SYSTEM, NAME)
+            if file:
+                smoke.capture("05-system-picker-with-synthetic-archive", root)
+                tap_point(file)
+                return
+            time.sleep(1)
+        if attempt == 0:
+            roots = next((button(root, SYSTEM, x) for x in
+                          ("Show roots", "Open navigation drawer", "Показать источники")
+                          if button(root, SYSTEM, x)), None)
+            if not roots:
+                break
+            tap_point(roots)
+            tap(SYSTEM, "Downloads", 18)
+    smoke.capture("05-system-picker-file-not-found", root)
+    raise AssertionError(f"System picker never exposed {NAME}")
+
+def main():
+    smoke.OUT.mkdir(exist_ok=True)
+    raw = FIXTURE.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != ARCHIVE_SHA:
+        raise AssertionError("Unexpected fixture digest")
+    with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+        if archive.testzip() is not None:
+            raise AssertionError("Fixture ZIP CRC mismatch")
+        manifest = json.loads(archive.read("manifest.json"))
+    if manifest["formatVersion"] != 2:
+        raise AssertionError("Wrong fixture format")
+    # The target path is public storage only in the isolated runner.
+    target = "/sdcard/Download/" + NAME
+    smoke.adb("push", str(FIXTURE), target)
+    smoke.adb("shell", "am", "broadcast", "-a", "android.intent.action.MEDIA_SCANNER_SCAN_FILE",
+              "-d", "file://" + target)
+    smoke.launch()
+    guest = "Продолжить как гость"
+    root = smoke.wait_for(lambda tree: guest in smoke.labels(tree), 120, context="fresh guest setup")
+    smoke.capture("01-fresh-guest", root)
+    smoke.tap(guest)
+    smoke.wait_for(smoke.home, context="guest home")
+    smoke.tap("Профиль")
+    tap_point(reveal("Резервное копирование"))
+    root = smoke.wait_for(lambda tree: "Проверить архив" in smoke.labels(tree), context="backup screen")
+    if button(root, {APP}, RESTORE, enabled=False) is None or button(root, {APP}, RESTORE) is not None:
+        raise AssertionError("Restore must be explicitly disabled before preview")
+    smoke.capture("02-backup-restore-disabled-before", root)
+    before = (saved_places(), staging_names())
+    smoke.tap("Проверить архив")
+    pick_archive()
+    date = "Создан: " + manifest["createdAt"]
+    result = smoke.wait_for(
+        lambda tree: {"Результат проверки архива", date} <= smoke.labels(tree) and
+        any(re.fullmatch(r"Архив: .+ · VALID(?:_WITH_WARNINGS)?", v) for v in smoke.labels(tree)),
+        seconds=60, context="validated preview for exact archive timestamp")
+    if button(result, {APP}, RESTORE, enabled=False) is None or button(result, {APP}, RESTORE) is not None:
+        raise AssertionError("Restore must remain explicitly disabled after preview")
+    smoke.capture("06-preview-and-restore-disabled-after", result)
+    if before != (saved_places(), staging_names()):
+        raise AssertionError("Preview changed saved places or restore staging")
+    after = smoke.adb("exec-out", "cat", target)
+    if hashlib.sha256(after).hexdigest() != ARCHIVE_SHA:
+        raise AssertionError("Preview changed source archive")
+    (smoke.OUT / "backup-saf.json").write_text(json.dumps({
+        "outcome": "PASS", "preview": "VALID or VALID_WITH_WARNINGS",
+        "fixture_created_at": manifest["createdAt"], "fixture_sha256": ARCHIVE_SHA,
+        "restore_disabled_before_after": True, "saved_places_unchanged": True, "staging_unchanged": True,
+    }, indent=2), encoding="utf-8")
+
+if __name__ == "__main__":
+    main()
