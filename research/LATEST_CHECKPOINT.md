@@ -86,3 +86,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## DETEKT-BUDGET-001
 - [Report](reports/2026-12-16_DETEKT_BUDGET_001.md). Local Detekt 1.23.8 on the WebP candidate: 13989/14037, zero rule increases, budget script PASS. No threshold or suppression change. Android/emulator/native/MobSFscan/Semgrep for this commit NOT_RUN at report time. main unchanged.
+
+## TRACK-DELETE-001
+- [Report](reports/2026-12-16_TRACK_DELETE_001.md). Android run 49769852814 on f2335f0: 1262 passed, 1 failed, 1 skipped. The failed track-delete UI test lost the success text because the refresh replaced it. The success text is kept. main unchanged.
