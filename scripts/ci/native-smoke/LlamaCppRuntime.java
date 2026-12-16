@@ -23,7 +23,11 @@ public final class LlamaCppRuntime {
 
     public static void main(String[] args) {
         System.load(args[0]);
-        new LlamaCppRuntime().runInference(args[1]);
+        verifyInference(args[1]);
+    }
+
+    static void verifyInference(String modelPath) {
+        new LlamaCppRuntime().runInference(modelPath);
     }
 
     private void runInference(String modelPath) {
