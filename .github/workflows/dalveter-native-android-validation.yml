@@ -61,41 +61,7 @@ jobs:
           fi
           test -s "$sdk_root/platforms/android-35/android.jar"
           test -x "$sdk_root/build-tools/35.0.0/zipalign"
-          grep -Eq '^Pkg.Revision[[:space:]]*=[[:space:]]*26\.3\.11579264[[:space:]]*          bash gradlew --version
-      - name: Provision pinned llama.cpp outside CMake
-        run: |
-          bash -n scripts/ci/provision-llama-source.sh
-          bash scripts/ci/provision-llama-source.sh
-      - name: Test native verification and inference policy
-        run: |
-          bash scripts/ci/test-native-verification.sh
-          g++ -std=c++17 -Wall -Wextra -Werror -Iapp/src/main/cpp app/src/test/cpp/inference_policy_test.cpp -o "$RUNNER_TEMP/inference-policy-test"
-          "$RUNNER_TEMP/inference-policy-test"
-      - name: Build ARM64 with native AI
-        run: bash gradlew --no-daemon -PdalveterNativeAi=true -PdalveterNativeAbi=arm64-v8a :app:assembleDebug
-      - name: Verify packaged JNI and APK alignment
-        run: |
-          set -euo pipefail
-          apk=app/build/outputs/apk/debug/app-debug.apk
-          test -s "$apk"
-          mkdir -p native-evidence/libs
-          unzip -q "$apk" 'lib/arm64-v8a/*.so' -d native-evidence/libs
-          bash scripts/check-native-jni.sh native-evidence/libs
-          "$ANDROID_HOME/build-tools/35.0.0/zipalign" -c -P 16 -v 4 "$apk"
-          cp "$apk" native-evidence/DALVETER-arm64-native-debug.apk
-          git rev-parse HEAD > native-evidence/commit.txt
-          (cd native-evidence && sha256sum DALVETER-arm64-native-debug.apk > SHA256SUMS.txt)
-      - name: Upload verified ARM64 diagnostic APK
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: DALVETER-arm64-native-debug
-          path: |
-            native-evidence/DALVETER-arm64-native-debug.apk
-            native-evidence/commit.txt
-            native-evidence/SHA256SUMS.txt
-          retention-days: 3
-          if-no-files-found: error
- "$sdk_root/ndk/26.3.11579264/source.properties"
+          grep -Eq '^Pkg[.]Revision[[:space:]]*=[[:space:]]*26[.]3[.]11579264[[:space:]]*$' "$sdk_root/ndk/26.3.11579264/source.properties"
           "$sdk_root/cmake/3.22.1/bin/cmake" --version
           echo "ANDROID_HOME=$sdk_root" >> "$GITHUB_ENV"
           bash gradlew --version
