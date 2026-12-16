@@ -714,11 +714,31 @@ class BackupArchiveManager(private val context: Context) {
         }
     }
 
+    // Provider access failures occur before any archive bytes are checked.
+    private fun openSelectedBackup(uri: Uri, checkCancellation: () -> Unit): InputStream {
+        checkCancellation()
+        val input = try {
+            context.contentResolver.openInputStream(uri)
+        } catch (error: FileNotFoundException) {
+            checkCancellation()
+            throw IOException("Выбранный архив больше недоступен. Выберите его заново.", error)
+        } catch (error: SecurityException) {
+            checkCancellation()
+            throw IOException("Нет доступа к выбранному архиву. Выберите его заново.", error)
+        } ?: run {
+            checkCancellation()
+            throw IOException("Выбранный архив больше недоступен. Выберите его заново.")
+        }
+        return input
+    }
+
     suspend fun validate(uri: Uri): BackupValidationReport = withContext(Dispatchers.IO) {
         val operationJob = currentCoroutineContext()[Job]
-        val input = context.contentResolver.openInputStream(uri)
-            ?: return@withContext invalid("Выбранный архив больше недоступен через SAF.")
-        input.use { validate(it) { operationJob?.ensureActive(); Unit } }
+        val checkCancellation = { operationJob?.ensureActive(); Unit }
+        openSelectedBackup(uri, checkCancellation).use {
+            checkCancellation()
+            validate(it, checkCancellation)
+        }
     }
 
     fun assessRestoreSafety(report: BackupValidationReport): PortableRestorePlan {
@@ -737,9 +757,17 @@ class BackupArchiveManager(private val context: Context) {
     }
 
     suspend fun restore(uri: Uri, mode: BackupRestoreMode): Result<BackupRestoreOutcome> = withContext(Dispatchers.IO) {
-        val stream = context.contentResolver.openInputStream(uri)
-            ?: return@withContext Result.failure(IOException("Не удалось открыть файл архива через SAF."))
-        stream.use { restore(it, mode) }
+        val operationJob = currentCoroutineContext()[Job]
+        val checkCancellation = { operationJob?.ensureActive(); Unit }
+        val stream = try {
+            openSelectedBackup(uri, checkCancellation)
+        } catch (error: IOException) {
+            return@withContext Result.failure(error)
+        }
+        stream.use {
+            checkCancellation()
+            restore(it, mode)
+        }
     }
 
     suspend fun restore(input: InputStream, mode: BackupRestoreMode): Result<BackupRestoreOutcome> = withContext(Dispatchers.IO) {
