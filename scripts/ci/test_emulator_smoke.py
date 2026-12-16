@@ -1,6 +1,6 @@
 import unittest
 import xml.etree.ElementTree as ET
-from emulator_smoke import point, labels, home, theme, has_destination, knowledge_destination
+from emulator_smoke import point, labels, home, theme, has_destination, knowledge_destination, knowledge_search_panel, knowledge_identifier, app_failure_events
 
 def tree(body):
     return ET.fromstring("<hierarchy>" + body + "</hierarchy>")
@@ -43,3 +43,28 @@ class SmokeSelectorTests(unittest.TestCase):
         self.assertFalse(knowledge_destination(screen("База знаний")))
         self.assertFalse(knowledge_destination(screen("База знаний", "Определитель по признакам", package="android")))
         self.assertFalse(knowledge_destination(screen("Куда сегодня?", "Главная", "Профиль", "База знаний", "Определитель по признакам")))
+
+
+    def test_search_panel_requires_both_labels(self):
+        def screen(*texts):
+            return tree("".join(f'<node package="ru.dikora.app" text="{text}"/>' for text in texts))
+        self.assertTrue(knowledge_search_panel(screen("Поиск и фильтры", "Поиск по энциклопедии")))
+        self.assertFalse(knowledge_search_panel(screen("Поиск и фильтры")))
+        self.assertFalse(knowledge_search_panel(screen("Поиск по энциклопедии")))
+        self.assertFalse(knowledge_search_panel(screen("Куда сегодня?", "Главная", "Профиль", "Поиск и фильтры", "Поиск по энциклопедии")))
+
+    def test_identifier_requires_visible_safety_notice(self):
+        def screen(*texts):
+            return tree("".join(f'<node package="ru.dikora.app" text="{text}"/>' for text in texts))
+        warning = "Поиск показывает совпадения в тексте, а не подтверждённое определение вида."
+        self.assertTrue(knowledge_identifier(screen("Определитель", warning, "Фильтры поиска")))
+        self.assertFalse(knowledge_identifier(screen("Определитель", "Фильтры поиска")))
+        self.assertFalse(knowledge_identifier(screen("Определитель по признакам", "База знаний")))
+
+    def test_app_health_matches_process_not_message(self):
+        crash = "I/am_crash( 42): [0,123,ru.dikora.app,0,java.lang.VerifyError,bad]"
+        anr = "I/am_anr( 42): [0,456,ru.dikora.app:worker,0,timeout]"
+        unrelated = "I/am_crash( 42): [0,789,other.app,0,error,ru.dikora.app]"
+        prefix = "I/am_anr( 42): [0,789,ru.dikora.application,0,timeout]"
+        self.assertEqual(app_failure_events("\n".join([crash, anr, unrelated, prefix])), [crash, anr])
+        self.assertEqual(app_failure_events("--------- beginning of events\n"), [])

@@ -1,0 +1,9 @@
+# EMULATOR-KNOWLEDGE-FLOW-001 — 2026-12-16
+
+Base 760e9a9de232e52a811c1e9fb125cc72de75669c (PR #15); isolated branch development/emulator-knowledge-flow-20261216; previous run 49746033310 verified 13/13 emulator scenarios. Current same-SHA release candidate: host 49747818445 PASS, native ARM64 49747818755 PASS, Semgrep 49747818452 PASS, preflight 49747818385 PASS, Detekt 49747818499 FAIL 14041/14037, auto-quality 49747818495 FAIL ktlint only (five other jobs PASS), MobSFscan 49747818489 FAIL android_task_hijacking2, Android 49747818552 and emulator 49747818417 in progress when reviewed. No prior gate waived.
+
+## Changes
+Retain all 13 prior scenarios. Add four real offline UI captures: open search panel, close search panel, identifier with visible safety warning, dismiss identifier and return to catalogue. Selectors are anchored in current KnowledgeScreen.kt and KnowledgeIdentifierDialog.kt, not navigation labels alone. Add a separate health assertion for am_crash/am_anr events matching exact package or colon process in Android events buffer; archive raw events, reject matching app failures. This is a bounded health check, not proof of all stability. Three selector/parser unit tests cover missing labels, missing warning, unrelated and related process events. No source app code or user data changed, no live external services, native model inference still NOT_RUN.
+
+## Validation
+Enable existing emulator workflow for isolated branch. New unit and emulator runs pending at commit creation. Existing ADB/UiAutomator and Python standard library reused; no new dependencies or paid resources. Context Mode runtime unavailable; bounded reads used. No Figma, DroidBridge, merge or publishing. Next: verify current candidate and new UI evidence, then address remaining security and static analysis findings.
