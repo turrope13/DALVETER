@@ -10,6 +10,6 @@
 ## Доказательства
 
 - RED: [49918705855](https://github.com/turrope13/DALVETER/actions/runs/49918705855/job/153851250058), `e024b4e9aa4a3eac71c4b723d7d0ce2971f1296e`, 2 ожидаемых ASSERTION FAIL, 2 PASS. На базовом коде отсутствует heading (стр. 54) и не видно нового приблизительного доступа после возобновления Activity (стр. 41). Сухой граф без упаковки, проверка отсутствия APK/AAB прошла.
-- Кандидат GREEN: [49919575481](https://github.com/turrope13/DALVETER/actions/runs/49919575481), `8ec58d287c552705962c008a2852b9dfec103ee9`. Результат ожидается. Два новых Robolectric/Compose сценария плюс два существующих ProfileScreenTest. Разрешения только shadow; переход STARTED → RESUMED моделирует возврат.
+- GREEN: [49919575481](https://github.com/turrope13/DALVETER/actions/runs/49919575481), `8ec58d287c552705962c008a2852b9dfec103ee9`. **4 PASS, 0 FAIL, 0 SKIP**. [Артефакт CI](https://github.com/turrope13/DALVETER/actions/runs/49919575481/artifacts/17055876878) проверен: ZIP SHA256 `b0c11263ce02e43be263edc778f53e288464f7b507826888039aace561d89bb0`, только два JVM XML (по 2/2) и сухой граф из 53 строк. Сухой граф не включает упаковку, отсутствие APK/AAB подтверждено workflow. Два новых Robolectric/Compose сценария плюс два существующих ProfileScreenTest. Разрешения только shadow; переход STARTED → RESUMED моделирует возврат.
 - NOT_RUN: TalkBack на смартфоне, системные настройки вручную и Android release/APK/AAB. Семантика Compose не является записью реального звукового уведомления.
 - Откат: не переносить изменения; формат и записи не менялись.
