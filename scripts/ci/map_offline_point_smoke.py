@@ -80,7 +80,31 @@ def radios():
     values = {k: smoke.adb("shell","settings","get","global",k).decode().strip() for k in RADIOS}
     if values != RADIOS:
         raise AssertionError(f"Missing offline flags: {values!r}")
-    return values
+    dump = smoke.adb("shell","dumpsys","connectivity").decode(errors="replace")
+    active = re.findall(r"(?m)^ *Active default network: *(.*?) *\r?$",dump)
+    if active != ["none"]:
+        raise AssertionError(f"Active default network not confirmed absent: {active!r}")
+    return {**values, "active_default_network":"none"}
+
+def configure_candidate_offline():
+    # Standard svc may leave the persistent mobile-data toggle at 1 while the
+    # radio is already in airplane mode. Explicitly disable it on the disposable AVD.
+    smoke.adb("shell","cmd","connectivity","airplane-mode","enable")
+    smoke.adb("shell","svc","wifi","disable")
+    smoke.adb("shell","svc","data","disable")
+    smoke.adb("shell","settings","put","global","mobile_data","0")
+    deadline = time.monotonic()+30
+    last = None
+    while time.monotonic() < deadline:
+        try:
+            result = radios()
+            (smoke.OUT/"offline-settings.json").write_text(json.dumps({"confirmed":True,**result},indent=2))
+            return
+        except AssertionError as exc:
+            last = str(exc)
+            time.sleep(2)
+    (smoke.OUT/"offline-settings.json").write_text(json.dumps({"confirmed":False,"error":last},indent=2))
+    raise AssertionError(last)
 
 def saved_record():
     sandbox = smoke.adb("shell","run-as",APP,"pwd").decode().strip()
@@ -107,7 +131,7 @@ def open_saved():
 
 def main():
     smoke.OUT.mkdir(exist_ok=True)
-    smoke.configure_offline()
+    configure_candidate_offline()
     traces = {"pre_app_launch":radios()}
     smoke.launch()
     guest = "Продолжить как гость"
