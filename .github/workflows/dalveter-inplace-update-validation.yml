@@ -1,0 +1,146 @@
+name: DALVETER isolated Android 35 in-place debug replacement
+on:
+  push:
+    branches: [validation/dot-android-inplace-update-20261217]
+    paths:
+      - '.github/workflows/dalveter-inplace-update-validation.yml'
+      - 'scripts/ci/map_update_ui_helpers.py'
+      - 'scripts/ci/map_inplace_update_smoke.py'
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-inplace-update-validation/dot-android-inplace-update-20261217
+  cancel-in-progress: true
+jobs:
+  android-update:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      OLD_SHA: 8ebff2bdd9d4c63fc9f07615ef762fc7c4ce871c
+      NEW_SHA: 43537e829218d8add219c378d0c9d979bb6b9558
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: proof
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 8ebff2bdd9d4c63fc9f07615ef762fc7c4ce871c
+          path: old
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 43537e829218d8add219c378d0c9d979bb6b9558
+          path: new
+          persist-credentials: false
+      - name: Require KVM and install Android 35 emulator
+        timeout-minutes: 12
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p emulator-evidence
+          test -c /dev/kvm || { echo 'BLOCKED: missing KVM'; exit 1; }
+          if [[ ! -r /dev/kvm || ! -w /dev/kvm ]]; then sudo setfacl -m "u:$(id -un):rw" /dev/kvm; fi
+          test -r /dev/kvm && test -w /dev/kvm
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          "$sdkmanager" --install emulator platform-tools 'system-images;android-35;google_apis;x86_64'
+          "$ANDROID_HOME/emulator/emulator" -accel-check
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: dalveter-gradle-mirror-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('new/**/*.gradle.kts', 'new/gradle/**', 'new/gradle.properties') }}
+      - name: Build exact old and candidate debug APKs without native AI
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C old rev-parse HEAD)" = "$OLD_SHA"
+          test "$(git -C new rev-parse HEAD)" = "$NEW_SHA"
+          for role in old new; do
+            (cd "$role"; bash gradlew --no-daemon --console=plain -PdalveterNativeAi=false :app:assembleDebug)
+            git -C "$role" diff --exit-code HEAD -- app/ gradle/ gradle.properties
+          done
+      - name: Independently check app IDs, version codes, APK hashes and debug certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          tools="$ANDROID_HOME/build-tools/35.0.0"
+          test -x "$tools/apksigner" && test -x "$tools/aapt2"
+          for role in old new; do
+            apk="$role/app/build/outputs/apk/debug/app-debug.apk"
+            "$tools/apksigner" verify --print-certs "$apk" > "emulator-evidence/$role-signer.txt"
+            "$tools/aapt2" dump badging "$apk" > "$RUNNER_TEMP/$role-badging.txt"
+            grep '^package: ' "$RUNNER_TEMP/$role-badging.txt" > "emulator-evidence/$role-package.txt"
+          done
+          python3 - <<'PY'
+          import hashlib, json, os, re
+          from pathlib import Path
+          out = Path("emulator-evidence")
+          contract = {"old_sha":os.environ["OLD_SHA"], "new_sha":os.environ["NEW_SHA"]}
+          digests = []
+          for role in ("old","new"):
+              package = (out/f"{role}-package.txt").read_text()
+              assert re.search(r"^package: name='ru\.dikora\.app' versionCode='2' versionName='1\.1\.0'",package), package
+              signer = (out/f"{role}-signer.txt").read_text()
+              assert re.findall(r"(?m)^Signer #(\d+) certificate DN:",signer) == ["1"], signer
+              assert re.search(r"(?m)^Signer #1 certificate DN: .*CN=Android Debug(?:,|$)",signer), signer
+              found = re.findall(r"(?m)^Signer #1 certificate SHA-256 digest: ([0-9a-f]{64})$",signer)
+              assert len(found) == 1
+              digests.extend(found)
+              apk=Path(role)/"app/build/outputs/apk/debug/app-debug.apk"
+              contract[role+"_apk_sha256"]=hashlib.sha256(apk.read_bytes()).hexdigest()
+          assert digests[0] == digests[1]
+          assert contract["old_apk_sha256"] != contract["new_apk_sha256"], "Expected distinct binary builds"
+          contract.update(package="ru.dikora.app",version_code=2,debug_certificate_sha256=digests[0])
+          (out/"build-contract.json").write_text(json.dumps(contract,indent=2))
+          PY
+      - name: Boot isolated Android 35 without installing an app
+        timeout-minutes: 8
+        shell: bash
+        run: |
+          set -euo pipefail
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/dalveter-upgrade-avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME" >> "$GITHUB_ENV"
+          printf 'no\n' | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd --force --name dalveter-update --package 'system-images;android-35;google_apis;x86_64'
+          test -s "$ANDROID_AVD_HOME/dalveter-update.ini"
+          "$ANDROID_HOME/emulator/emulator" -list-avds | grep -Fx dalveter-update
+          nohup "$ANDROID_HOME/emulator/emulator" -avd dalveter-update -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -accel on -memory 3072 -cores 2 >emulator-evidence/emulator.log 2>&1 </dev/null &
+          pid=$!
+          adb start-server
+          deadline=$((SECONDS + 270))
+          while (( SECONDS < deadline )); do
+            kill -0 "$pid" || { tail -n 60 emulator-evidence/emulator.log; exit 1; }
+            [[ "$(timeout 5 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)" == 1 ]] && break
+            sleep 4
+          done
+          test "$(timeout 5 adb shell getprop sys.boot_completed | tr -d '\r')" = 1
+          test "$(adb shell getprop ro.kernel.qemu | tr -d '\r')" = 1
+          test "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" = 35
+          adb shell getprop ro.build.fingerprint > emulator-evidence/fingerprint.txt
+          adb shell input keyevent 82
+          adb shell wm size 1080x2400
+          adb shell wm density 440
+          adb shell settings put global window_animation_scale 0
+          adb shell settings put global transition_animation_scale 0
+          adb shell settings put global animator_duration_scale 0
+      - name: Create offline point with old APK and check in-place replacement
+        timeout-minutes: 10
+        run: python3 proof/scripts/ci/map_inplace_update_smoke.py old/app/build/outputs/apk/debug/app-debug.apk new/app/build/outputs/apk/debug/app-debug.apk
+      - name: Collect bounded diagnostics
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p emulator-evidence
+          timeout 15 "$ANDROID_HOME/platform-tools/adb" devices -l > emulator-evidence/devices.txt 2>&1 || true
+          timeout 20 "$ANDROID_HOME/platform-tools/adb" logcat -d -t 1000 > emulator-evidence/logcat.txt 2>&1 || true
+          timeout 15 "$ANDROID_HOME/platform-tools/adb" emu kill || true
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && !cancelled()
+        with:
+          name: DALVETER-inplace-debug-update-evidence
+          path: emulator-evidence/
+          retention-days: 3
