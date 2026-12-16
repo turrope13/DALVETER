@@ -350,11 +350,7 @@ fun CommunityScreen(
             DikoraModuleHeader("Сообщество", "Локальная подготовка · сетевые функции не подключены", androidx.compose.material.icons.Icons.Rounded.Person, onBack)
             Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = DikoraTokens.pageGutterCompact), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 CommunitySection.entries.forEach { item ->
-                    FilterChip(selected = section == item, onClick = {
-                        section = item
-                        if (item == CommunitySection.READY) draftStatusFilter = CommunityDraftStatusFilter.READY
-                        if (item == CommunitySection.DRAFTS) draftStatusFilter = CommunityDraftStatusFilter.DRAFT
-                    }, label = { Text(item.title) })
+                    FilterChip(selected = section == item, onClick = { section = item }, label = { Text(item.title) })
                 }
             }
             val current = snapshot
