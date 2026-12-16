@@ -88,4 +88,4 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 - [Отчёт](reports/2026-12-16_CANDIDATE_FIELD_PARITY_001.md): перенесены отмена офлайн-индекса и согласование актуальности напоминаний из #44. WebP требует сверки расходящихся версий. На `aacf7d7`: 1 258 Android JVM прошли, 1 пропущен, Lint без ошибок; 13/13 UI на Android 35; SUPER LAB 8/8 и Semgrep PASS. Detekt, kotlin-style и MobSFscan FAIL. Ссылки и область тестов в отчёте.
 
 ## WEBP-EXPORT-PARITY-001
-- [Отчёт](reports/2026-12-16_WEBP_EXPORT_PARITY_001.md): изолирован перенос предэкспортной проверки WebP; четыре регрессии из #44, Android JVM запущен на исходной и исправленной версиях отдельно. Итоги PENDING, PR #51 и main не менялись.
+- [Отчёт](reports/2026-12-16_WEBP_EXPORT_PARITY_001.md): изолирован перенос предэкспортной проверки WebP; четыре регрессии из #44, Android JVM запущен на исходной и исправленной версиях отдельно. Итог Android JVM: до исправления 23 PASS и 4 ожидаемых FAIL; после исправления 27/27 PASS. PR #51 и main не менялись.
