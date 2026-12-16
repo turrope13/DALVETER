@@ -1,3 +1,3 @@
-# ANDROID-VALIDATION-003
+# ANDROID-VALIDATION-004
 
-[Report](reports/2026-12-16_ANDROID_VALIDATION_003.md). APK verified; test infrastructure blocked by Maven 429. Prefetch verified SDKs before tests. Original UI assertion unresolved. Native AI and physical device NOT_RUN.
+[Report](reports/2026-12-16_ANDROID_VALIDATION_004.md). Third APK PASS; 4/4 SDK downloads PASS; tests blocked by Gradle runtime dependency HTTP 429. CI mirror, persistent dependency caches, diagnostic artifact upload configured. New run pending. Original UI test unresolved; native AI/device NOT_RUN.

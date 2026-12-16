@@ -18,10 +18,26 @@ jobs:
   debug:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - name: Restore Gradle dependencies
+        id: gradle-cache
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: dalveter-gradle-mirror-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/*.gradle.kts', 'gradle/**', 'gradle.properties') }}
+      - name: Restore verified Robolectric SDK cache
+        id: sdk-cache
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: ~/.m2/repository/org/robolectric/android-all-instrumented
+          key: dalveter-robolectric-v1-${{ hashFiles('scripts/ci/cache-robolectric-sdks.sh', 'scripts/diagnostic/robolectric-lock.json') }}
       - name: Verify Android toolchain
         run: |
           java -version
@@ -31,13 +47,56 @@ jobs:
         run: bash gradlew --no-daemon -PdalveterNativeAi=false :app:assembleDebug
       - name: Verify and prefetch Robolectric SDKs
         run: bash scripts/ci/cache-robolectric-sdks.sh
+      - name: Save verified Robolectric SDK cache
+        if: steps.sdk-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: ~/.m2/repository/org/robolectric/android-all-instrumented
+          key: ${{ steps.sdk-cache.outputs.cache-primary-key }}
       - name: Run Android JVM and Robolectric tests
-        run: bash gradlew --no-daemon -PdalveterNativeAi=false :app:testDebugUnitTest
+        id: tests
+        run: bash gradlew --no-daemon -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 :app:testDebugUnitTest
+      - name: Check that test reports exist
+        id: reports
+        if: always()
+        run: |
+          if compgen -G 'app/build/test-results/testDebugUnitTest/TEST-*.xml' >/dev/null; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Save Gradle dependencies after tests execute
+        if: always() && steps.reports.outputs.available == 'true' && steps.gradle-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: ${{ steps.gradle-cache.outputs.cache-primary-key }}
       - name: Verify debug APK
+        id: apk
         if: always()
         run: |
           test -s app/build/outputs/apk/debug/app-debug.apk
-          sha256sum app/build/outputs/apk/debug/app-debug.apk
+          mkdir -p android-evidence
+          cp app/build/outputs/apk/debug/app-debug.apk android-evidence/DALVETER-no-native-debug.apk
+          git rev-parse HEAD > android-evidence/commit.txt
+          (cd android-evidence && sha256sum DALVETER-no-native-debug.apk > SHA256SUMS.txt)
+          cat android-evidence/SHA256SUMS.txt
+      - name: Upload diagnostic APK
+        if: always() && steps.apk.outcome == 'success'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: DALVETER-no-native-debug
+          path: android-evidence/
+          retention-days: 3
+          if-no-files-found: error
+      - name: Upload test reports
+        if: always() && steps.reports.outputs.available == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: DALVETER-android-test-reports
+          path: app/build/test-results/testDebugUnitTest/
+          retention-days: 3
+          if-no-files-found: error
       - name: Print failed test diagnostics
         if: failure()
         run: |
