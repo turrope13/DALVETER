@@ -3,6 +3,7 @@ package ru.dikora.app.data
 import android.content.Context
 import android.content.SharedPreferences
 import ru.dikora.app.data.backup.withRestoreDocumentWrite
+import ru.dikora.app.data.backup.guardBackupJson
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
@@ -20,7 +21,15 @@ class LocalStore internal constructor(private val preferences: SharedPreferences
         get() = preferences.getBoolean(KEY_WELCOME, false)
         set(value) { preferences.edit().putBoolean(KEY_WELCOME, value).apply() }
 
-    fun trips(): List<TripEntry> = readArray(KEY_TRIPS) { item ->
+    fun trips(): List<TripEntry> {
+        val raw = readTripsDocument()
+        guardBackupJson(raw, '[')
+        return decodeTrips(raw)
+    }
+
+    // Compatibility view: unknown legacy entries may not be displayable, but
+    // are never used as the source for rewriting the stored document.
+    private fun decodeTrips(raw: String): List<TripEntry> = readTripArray(raw) { item ->
         TripEntry(
             id = item.optString("id"),
             title = item.optString("title"),
@@ -29,11 +38,22 @@ class LocalStore internal constructor(private val preferences: SharedPreferences
         )
     }
 
+    /** Legacy synchronous API. Invoke from a worker thread: durable commit can block.
+     * Do not automatically retry on an uncertain result; reload the stored document.
+     */
     fun addTrip(title: String, kind: TripKind): List<TripEntry> {
-        val updated = listOf(TripEntry(UUID.randomUUID().toString(), title, kind, System.currentTimeMillis())) + trips()
-        writeArray(KEY_TRIPS, updated.map { it.toJson() })
-        return updated
+        val entry = TripEntry(UUID.randomUUID().toString(), title, kind, System.currentTimeMillis())
+        val confirmed = LegacyTripDocument.append(
+            read = ::readTripsDocument,
+            commit = { raw -> preferences.edit().putString(KEY_TRIPS, raw).commit() },
+            encodedRow = entry.toJson().toString(),
+            validate = { raw -> JSONArray(raw); Unit }
+        )
+        return decodeTrips(confirmed)
     }
+
+    private fun readTripsDocument(): String = preferences.getString(KEY_TRIPS, "[]")
+        ?: error("Локальная история поездок недоступна.")
 
     /** Kept for callers using the previous LocalStore API. Throws rather than hiding corrupt data. */
     fun places(): List<PlaceEntry> = when (val loaded = loadPlaces()) {
@@ -185,17 +205,13 @@ class LocalStore internal constructor(private val preferences: SharedPreferences
         .put("isFavorite", isFavorite)
         .put("isPrivate", isPrivate)
 
-    private fun <T> readArray(key: String, mapper: (JSONObject) -> T): List<T> {
-        val json = JSONArray(preferences.getString(key, "[]"))
+    private fun <T> readTripArray(raw: String, mapper: (JSONObject) -> T): List<T> {
+        val json = JSONArray(raw)
         return buildList {
             for (index in 0 until json.length()) {
                 runCatching { mapper(json.getJSONObject(index)) }.getOrNull()?.let(::add)
             }
         }
-    }
-
-    private fun writeArray(key: String, values: List<JSONObject>) {
-        preferences.edit().putString(key, JSONArray(values).toString()).apply()
     }
 
     private fun TripEntry.toJson() = JSONObject().put("id", id).put("title", title).put("kind", kind.name).put("createdAt", createdAt)

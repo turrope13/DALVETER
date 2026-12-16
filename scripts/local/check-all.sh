@@ -25,6 +25,8 @@ python3 scripts/local/test_journal_sqlite_audit.py
 python3 scripts/local/test_journal_write_guards.py
 bash scripts/local/check-weather-cache.sh
 bash scripts/local/check-backup-safety.sh
+bash scripts/local/check-restore-admission.sh
+bash scripts/local/check-legacy-trip-document.sh
 PYTHONDONTWRITEBYTECODE=1 python3 scripts/local/test_restore_checkpoint.py
 bash scripts/local/check-privacy-search.sh
 
@@ -96,6 +98,7 @@ bash scripts/local/check-cycle-034.sh
 bash scripts/local/check-cycle-035.sh
 
 bash scripts/local/check-weather-repository-host.sh
+bash scripts/local/check-community-repository-host.sh
 
 bash scripts/local/check-cycle-036.sh
 bash scripts/local/check-workspace-store-host.sh

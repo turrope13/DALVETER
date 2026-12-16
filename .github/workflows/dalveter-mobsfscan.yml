@@ -1,7 +1,7 @@
 name: DALVETER mobile source security scan
 on:
   push:
-    branches: [development/github-super-lab-20261215]
+    branches: [development/github-super-lab-20261215, development/data-safety-20261215]
     paths:
       - '.github/workflows/dalveter-mobsfscan.yml'
   workflow_dispatch:

@@ -19,5 +19,5 @@ PY
 kotlin_home=$(cd "$(dirname "$(readlink -f "$(command -v kotlinc)")")/.." && pwd)
 coroutines="$kotlin_home/lib/kotlinx-coroutines-core-jvm.jar"
 test -f "$coroutines"
-kotlinc -jvm-target 17 -cp "$coroutines" "$src/core/"{LocalTextQuery,StoredNumbers}.kt "$src/gear/"{GearModels,GearCare,GearRepository}.kt "$src/backup/RestoreWriteBarrier.kt" "$scratch/Contracts.kt" "$scratch/Uri.kt" "$root/scripts/local/Cycle033RepositoryChecks.kt" -include-runtime -d "$scratch/checks.jar"
+kotlinc -jvm-target 17 -cp "$coroutines" "$src/core/"{LocalTextQuery,StoredNumbers}.kt "$src/gear/"{GearModels,GearCare,GearRepository}.kt "$src/backup/RestoreAdmission.kt" "$src/backup/RestoreWriteBarrier.kt" "$scratch/Contracts.kt" "$scratch/Uri.kt" "$root/scripts/local/Cycle033RepositoryChecks.kt" -include-runtime -d "$scratch/checks.jar"
 java -cp "$scratch/checks.jar:$coroutines" cycle033repository.Cycle033RepositoryChecksKt

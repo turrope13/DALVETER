@@ -2114,8 +2114,29 @@ private fun OutdoorLandscape(modifier: Modifier = Modifier) {
 @Composable
 fun DiaryScreen(store: LocalStore) {
     var selectedKind by remember { mutableStateOf(TripKind.FISHING) }
-    var entries by remember { mutableStateOf(store.trips()) }
+    var entries by remember(store) { mutableStateOf(emptyList<TripEntry>()) }
     var showDialog by remember { mutableStateOf(false) }
+    var loading by remember(store) { mutableStateOf(true) }
+    var saving by remember(store) { mutableStateOf(false) }
+    var readConfirmed by remember(store) { mutableStateOf(false) }
+    var problem by remember(store) { mutableStateOf<String?>(null) }
+    var refresh by remember(store) { mutableStateOf(0) }
+    val scope = rememberCoroutineScope()
+    LaunchedEffect(store, refresh) {
+        loading = true
+        readConfirmed = false
+        try {
+            entries = withContext(Dispatchers.IO) { store.trips() }
+            readConfirmed = true
+            problem = null
+        } catch (cancelled: kotlinx.coroutines.CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            problem = "Не удалось прочитать историю выездов. Исходные данные не изменены."
+        } finally {
+            loading = false
+        }
+    }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = DikoraTokens.pageGutter)) {
         ScreenHeading("Мои выезды", "Истории, которые хочется сохранить")
         Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
@@ -2124,14 +2145,23 @@ fun DiaryScreen(store: LocalStore) {
             }
         }
         Spacer(Modifier.height(18.dp))
-        Button(onClick = { showDialog = true }, modifier = Modifier.fillMaxWidth().height(DikoraTokens.controlHeight), shape = DikoraTokens.controlRadius) {
+        problem?.let { message ->
+            Text(message, color = MaterialTheme.colorScheme.error)
+            TextButton(onClick = { refresh++ }, enabled = !loading && !saving) { Text("Перечитать историю") }
+        }
+        Button(onClick = { showDialog = true }, enabled = readConfirmed && !loading && !saving,
+            modifier = Modifier.fillMaxWidth().height(DikoraTokens.controlHeight), shape = DikoraTokens.controlRadius) {
             Icon(Icons.Rounded.Add, null)
             Spacer(Modifier.width(8.dp))
             Text("Начать выезд", fontWeight = FontWeight.SemiBold)
         }
         Spacer(Modifier.height(DikoraTokens.pageGutter))
         val visibleEntries = entries.filter { it.kind == selectedKind }
-        if (visibleEntries.isEmpty()) {
+        if (loading) {
+            Text("Чтение локальной истории…", color = MaterialTheme.colorScheme.onSurfaceVariant)
+        } else if (!readConfirmed) {
+            Text("История требует повторной проверки.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+        } else if (visibleEntries.isEmpty()) {
             EmptyState(
                 icon = if (selectedKind == TripKind.FISHING) Icons.Rounded.Water else Icons.Rounded.Terrain,
                 title = "Пока здесь тихо",
@@ -2150,11 +2180,28 @@ fun DiaryScreen(store: LocalStore) {
     if (showDialog) {
         AddTripDialog(
             selectedKind = selectedKind,
-            onDismiss = { showDialog = false },
+            saving = saving,
+            onDismiss = { if (!saving) showDialog = false },
             onSave = { title, kind ->
-                entries = store.addTrip(title, kind)
-                selectedKind = kind
-                showDialog = false
+                if (!saving && readConfirmed) {
+                    saving = true
+                    scope.launch {
+                        try {
+                            entries = withContext(Dispatchers.IO) { store.addTrip(title, kind) }
+                            selectedKind = kind
+                            showDialog = false
+                        } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                            throw cancelled
+                        } catch (_: Exception) {
+                            // A commit may have changed memory/disk. No automatic retry.
+                            readConfirmed = false
+                            showDialog = false
+                            problem = "Сохранение не подтверждено. Перечитай историю перед повтором."
+                        } finally {
+                            saving = false
+                        }
+                    }
+                }
             }
         )
     }
@@ -2315,7 +2362,7 @@ private fun FutureFeatureCard(icon: androidx.compose.ui.graphics.vector.ImageVec
 }
 
 @Composable
-private fun AddTripDialog(selectedKind: TripKind, onDismiss: () -> Unit, onSave: (String, TripKind) -> Unit) {
+private fun AddTripDialog(selectedKind: TripKind, saving: Boolean, onDismiss: () -> Unit, onSave: (String, TripKind) -> Unit) {
     var title by remember { mutableStateOf("") }
     var kind by remember { mutableStateOf(selectedKind) }
     AlertDialog(
@@ -2327,14 +2374,17 @@ private fun AddTripDialog(selectedKind: TripKind, onDismiss: () -> Unit, onSave:
                 Spacer(Modifier.height(12.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     TripKind.entries.forEach { option ->
-                        FilterChip(selected = kind == option, onClick = { kind = option }, label = { Text(option.label) })
+                        FilterChip(selected = kind == option, onClick = { kind = option }, enabled = !saving, label = { Text(option.label) })
                     }
                 }
-                OutlinedTextField(value = title, onValueChange = { title = it }, label = { Text("Название выезда") }, placeholder = { Text("Например, выходные у озера") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(value = title, onValueChange = { title = it }, enabled = !saving, label = { Text("Название выезда") }, placeholder = { Text("Например, выходные у озера") }, singleLine = true, modifier = Modifier.fillMaxWidth())
             }
         },
-        confirmButton = { TextButton(onClick = { if (title.isNotBlank()) onSave(title.trim(), kind) }, enabled = title.isNotBlank()) { Text("Сохранить") } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Отмена") } }
+        confirmButton = {
+            TextButton(onClick = { if (title.isNotBlank() && !saving) onSave(title.trim(), kind) },
+                enabled = title.isNotBlank() && !saving) { Text(if (saving) "Сохранение…" else "Сохранить") }
+        },
+        dismissButton = { TextButton(onClick = onDismiss, enabled = !saving) { Text("Отмена") } }
     )
 }
 

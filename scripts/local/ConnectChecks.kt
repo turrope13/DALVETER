@@ -1,4 +1,5 @@
 import ru.dikora.app.data.connect.*
+import ru.dikora.app.data.backup.LocalRestoreWriteBarrier
 import java.time.Instant
 import java.nio.file.Files
 import java.io.ByteArrayInputStream
@@ -684,6 +685,54 @@ fun main() {
             val later=now.plusSeconds(31).plusMillis(1); check(z.observe(sample(later,.002),later,3.0)==null)
             val later2=later.plusSeconds(1); check(z.observe(sample(later2,.002),later2,3.0)==null)
         }
+    }
+    test("restore admission blocks CONNECT profile, history and credential mutations") {
+        val root = Files.createTempDirectory("connect-barrier").toFile()
+        try {
+            val source = ConnectStore(java.io.File(root,"source"))
+            val dog = source.add("Test", DeviceFamily.OTHER, "")
+            source.importTrack(dog.id,fixture)
+            val pref = ConnectDevicePreferences.create("https://test.example", 42, ConnectCadence.BALANCED)
+            source.saveDevicePreferences(dog.id,pref)
+            val profileDir = java.io.File(root,"source/"+dog.id)
+            fun snapshot() = profileDir.listFiles()!!.associate { it.name to it.readBytes().toList() }
+            val before = snapshot()
+            val out = java.io.ByteArrayOutputStream(); source.backup(out)
+            val target = java.io.File(root,"target")
+            val protected = ConnectStore(java.io.File(root,"source"),
+                AesConnectPreferencesProtection(javax.crypto.spec.SecretKeySpec(ByteArray(32),"AES")))
+            requireNotNull(LocalRestoreWriteBarrier.instance.tryExclusive()).use {
+                reject { source.add("Other",DeviceFamily.OTHER,"") }
+                reject { source.edit(dog.id,"Changed",DeviceFamily.OTHER,"") }
+                reject { source.importTrack(dog.id,fixture) }
+                reject { source.deleteEntry(dog.id,source.entries(dog.id).single().key) }
+                reject { source.delete(dog.id) }
+                reject { source.saveDevicePreferences(dog.id,pref) }
+                reject { source.clearDevicePreferences(dog.id) }
+                reject { protected.devicePreferences(dog.id) }
+                reject { ConnectStore(target).restore(ByteArrayInputStream(out.toByteArray())) }
+                check(!target.exists() && before==snapshot() && source.profiles()==listOf(dog))
+            }
+            check(protected.devicePreferences(dog.id)==pref)
+            check(java.nio.ByteBuffer.wrap(java.io.File(profileDir,"device-preferences.bin").readBytes()).int==PROTECTED_PREFS_MAGIC)
+            check(ConnectStore(target).restore(ByteArrayInputStream(out.toByteArray()))==listOf(dog))
+        } finally { root.deleteRecursively() }
+    }
+    test("CONNECT live writer denied before disk mutation") {
+        val root = Files.createTempDirectory("connect-live-barrier").toFile()
+        try {
+            val store = ConnectStore(root)
+            val dog = store.add("Test",DeviceFamily.OTHER,"")
+            val sid = java.util.UUID.randomUUID().toString()
+            val track = DogTrack("Test",listOf(listOf(ConnectPoint(55.0,37.0))))
+            requireNotNull(LocalRestoreWriteBarrier.instance.tryExclusive()).use {
+                reject { store.writeLiveRecording(dog.id,sid,track,0) }
+                check(store.entries(dog.id).isEmpty())
+            }
+            // Failure in a regular write must release admission too.
+            reject { store.delete("bad/id") }
+            requireNotNull(LocalRestoreWriteBarrier.instance.tryExclusive()).close()
+        } finally { root.deleteRecursively() }
     }
     println("$passed checks passed")
 }

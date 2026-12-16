@@ -1,5 +1,6 @@
 import ru.dikora.app.data.PlaceCoordinates
 import ru.dikora.app.data.map.*
+import ru.dikora.app.data.backup.LocalRestoreWriteBarrier
 import java.io.File
 import java.nio.file.Files
 import java.util.UUID
@@ -124,6 +125,82 @@ fun main() {
             bad { s.save(id,base,old.revision) }; check(s.load(id)==newer)
             val f=File(dir,"$id.dvt"); val bytes=f.readBytes().apply { this[0]=0 }; f.writeBytes(bytes)
             bad { s.save(id,extended,newer.revision) }; check(f.readBytes().contentEquals(bytes))
+        }
+    }
+    test("dangling symbolic link is not an absent track") {
+        withStore { dir,s,id ->
+            val link=File(dir,"$id.dvt").toPath()
+            val missing=File(dir,"missing-target").toPath()
+            Files.createSymbolicLink(link,missing)
+            bad { s.load(id) }; bad { s.save(id,base,null) }
+            check(Files.isSymbolicLink(link) && Files.notExists(missing))
+        }
+    }
+    test("non-regular track entry is rejected without replacing it") {
+        withStore { dir,s,id ->
+            val path=File(dir,"$id.dvt").apply { mkdir() }
+            val sentinel=File(path,"keep").apply { writeText("keep") }
+            bad { s.load(id) }; bad { s.save(id,base,null) }
+            check(path.isDirectory && sentinel.readText()=="keep")
+        }
+    }
+    test("oversized and truncated track files remain unchanged") {
+        withStore { dir,s,id ->
+            val path=File(dir,"$id.dvt")
+            for (bytes in listOf(ByteArray(PersonalTrackCodec.MAX_BYTES+1), ByteArray(45))) {
+                path.writeBytes(bytes)
+                bad { s.load(id) }; bad { s.save(id,base,null) }
+                check(path.readBytes().contentEquals(bytes))
+            }
+        }
+    }
+    test("exclusive restore rejects track reads and writes without creating directory") {
+        withStore { dir, _, id ->
+            val missing = File(dir, "not-created")
+            val store = PersonalTrackStore(missing)
+            requireNotNull(LocalRestoreWriteBarrier.instance.tryExclusive()).use {
+                bad { store.load(id) }; bad { store.list() }; bad { store.save(id, base, null) }
+                bad { store.deleteReviewed(id, "unknown") }
+                check(!missing.exists())
+            }
+            check(store.save(id, base, null).snapshot.pointCount == 3)
+        }
+    }
+    test("exclusive restore preserves existing file and rejects new and stale writes") {
+        withStore { dir, store, id ->
+            val saved = store.save(id, base, null)
+            val file = File(dir, "$id.dvt")
+            val bytes = file.readBytes()
+            val mtime = file.lastModified()
+            val other = UUID.randomUUID().toString()
+            requireNotNull(LocalRestoreWriteBarrier.instance.tryExclusive()).use {
+                bad { store.save(id, extended, saved.revision) }
+                bad { store.save(id, base, saved.revision) }
+                bad { store.deleteReviewed(id, saved.revision) }
+                bad { store.save(other, base, null) }
+                check(file.readBytes().contentEquals(bytes) && file.lastModified() == mtime)
+                check(!File(dir, "$other.dvt").exists())
+            }
+            check(store.load(id) == saved)
+        }
+    }
+    test("failed filesystem operation releases admission") {
+        val path = Files.createTempFile("dalveter-track-block", ".tmp").toFile()
+        try {
+            bad { PersonalTrackStore(path).save(UUID.randomUUID().toString(), base, null) }
+            requireNotNull(LocalRestoreWriteBarrier.instance.tryExclusive()).close()
+        } finally { path.delete() }
+    }
+    test("nested writer admission remains held across track operations") {
+        val barrier = LocalRestoreWriteBarrier.instance
+        withStore { _, store, id ->
+            requireNotNull(barrier.tryWriter()).use {
+                val saved = store.save(id, base, null)
+                check(barrier.state().writers == 1 && barrier.tryExclusive() == null)
+                store.deleteReviewed(id, saved.revision)
+                check(barrier.state().writers == 1)
+            }
+            requireNotNull(barrier.tryExclusive()).close()
         }
     }
     println("Personal track store: $passed scenarios passed")

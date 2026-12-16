@@ -14,5 +14,5 @@ pathlib.Path(sys.argv[2]).write_text('package ru.dikora.app.data.planner\n'+m.gr
 PY
 kotlin_home=$(cd "$(dirname "$(readlink -f "$(command -v kotlinc)")")/.." && pwd)
 coroutines="$kotlin_home/lib/kotlinx-coroutines-core-jvm.jar"
-kotlinc -jvm-target 17 -cp "$coroutines" "$src/core/"{LocalTextQuery,StoredNumbers}.kt "$src/gear/"{GearModels,GearCare}.kt "$src/planner/"{PlannerModels,PlannerRepository,TripHistory,TripResourceProfile,ExpeditionResources}.kt "$src/backup/RestoreWriteBarrier.kt" "$scratch/Contract.kt" "$scratch/JournalHostModels.kt" "$root/scripts/local/Cycle039PlannerRepositoryChecks.kt" -include-runtime -d "$scratch/checks.jar"
+kotlinc -jvm-target 17 -cp "$coroutines" "$src/core/"{LocalTextQuery,StoredNumbers}.kt "$src/gear/"{GearModels,GearCare}.kt "$src/planner/"{PlannerModels,PlannerRepository,TripHistory,TripResourceProfile,ExpeditionResources}.kt "$src/backup/RestoreAdmission.kt" "$src/backup/RestoreWriteBarrier.kt" "$scratch/Contract.kt" "$scratch/JournalHostModels.kt" "$root/scripts/local/Cycle039PlannerRepositoryChecks.kt" -include-runtime -d "$scratch/checks.jar"
 java -cp "$scratch/checks.jar:$coroutines" ru.dikora.app.data.planner.Cycle039PlannerRepositoryChecksKt

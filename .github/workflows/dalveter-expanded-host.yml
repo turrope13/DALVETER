@@ -1,10 +1,41 @@
 name: DALVETER expanded host regression
 on:
   push:
-    branches: [development/github-super-lab-20261215]
+    branches: [development/github-super-lab-20261215, development/data-safety-20261215]
     paths:
       - '.github/workflows/dalveter-expanded-host.yml'
       - 'research/run_expanded_host.py'
+      - 'app/src/main/java/ru/dikora/app/data/map/PersonalTrack*.kt'
+      - 'scripts/local/PersonalTrack*Checks.kt'
+      - 'scripts/local/check-personal-track*.sh'
+      - 'scripts/local/check-track-gpx-preview.sh'
+      - 'app/src/main/java/ru/dikora/app/data/backup/**'
+      - 'app/src/main/java/ru/dikora/app/data/LocalStore.kt'
+      - 'app/src/main/java/ru/dikora/app/data/LegacyTripDocument.kt'
+      - 'scripts/local/LegacyTripDocumentChecks.kt'
+      - 'scripts/local/check-legacy-trip-document.sh'
+      - 'app/src/main/java/ru/dikora/app/data/connect/**'
+      - 'app/src/main/java/ru/dikora/app/data/weather/MetRetryStore.kt'
+      - 'app/src/main/java/ru/dikora/app/data/weather/WeatherRepository.kt'
+      - 'app/src/main/java/ru/dikora/app/data/community/**'
+      - 'scripts/local/Cycle035RepositoryChecks.kt'
+      - 'scripts/local/CommunityRepositoryChecks.kt'
+      - 'scripts/local/ConnectChecks.kt'
+      - 'scripts/local/MetForecastChecks.kt'
+      - 'scripts/local/check-connect.sh'
+      - 'scripts/local/check-met-forecast.sh'
+      - 'scripts/local/check-restore-admission.sh'
+      - 'scripts/local/RestoreAdmissionChecks.kt'
+      - 'scripts/local/check-*-repository-host.sh'
+      - 'scripts/local/check-workspace-store-host.sh'
+      - 'scripts/local/check-cycle-034.sh'
+      - 'scripts/local/check-unified-008.sh'
+      - 'scripts/local/check-unified-011.sh'
+      - 'scripts/local/check-unified-012.sh'
+      - 'scripts/local/Cycle092Checks.kt'
+      - 'scripts/local/BackupSafetyChecks.kt'
+      - 'scripts/local/check-cycle-092.sh'
+      - 'scripts/local/check-backup-safety.sh'
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,7 +49,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [maps, tracks, field, data]
+        group: [maps, tracks, field, data, backup, connect, repository, weather-storage]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:

@@ -1,6 +1,7 @@
 package ru.dikora.app.data.weather
 
 import android.net.Uri
+import ru.dikora.app.data.backup.withRestoreDocumentWrite
 import java.util.concurrent.CancellationException
 import java.io.File
 import java.util.Locale
@@ -77,7 +78,7 @@ class WeatherRepository(
         snapshot.copy(locations = snapshot.locations.filterNot { it.id == id }, forecasts = snapshot.forecasts.filterNot { it.locationId == id })
     }
 
-    fun saveObservation(draft: WeatherObservation, expectedUpdatedAt: Long? = null): WeatherWriteResult = synchronized(PHOTO_MUTATION_LOCK) {
+    fun saveObservation(draft: WeatherObservation, expectedUpdatedAt: Long? = null): WeatherWriteResult = photoMutation({ WeatherWriteResult.Failure("Запись временно заблокирована операцией восстановления.") }) {
         var oldPhoto: String? = null
         val result = storage.update { snapshot ->
             val now = System.currentTimeMillis()
@@ -110,7 +111,7 @@ class WeatherRepository(
         result
     }
 
-    fun deleteObservation(id: String, expected: WeatherObservation? = null): WeatherWriteResult = synchronized(PHOTO_MUTATION_LOCK) {
+    fun deleteObservation(id: String, expected: WeatherObservation? = null): WeatherWriteResult = photoMutation({ WeatherWriteResult.Failure("Запись временно заблокирована операцией восстановления.") }) {
         var removedPhoto: String? = null
         val result = storage.update { snapshot ->
             removedPhoto = requireWeatherRecord(snapshot.observations, id, expected, WeatherObservation::id).photoFileName
@@ -130,8 +131,8 @@ class WeatherRepository(
 
     fun copyPhoto(uri: Uri): Result<String> = runCatching { photoStore.copyFrom(uri) }
     fun photoFile(name: String): File = photoStore.file(name)
-    fun discardPhoto(name: String): Boolean = synchronized(PHOTO_MUTATION_LOCK) {
-        val snapshot = storage.load() as? WeatherLoadResult.Success ?: return@synchronized false
+    fun discardPhoto(name: String): Boolean = photoMutation({ false }) {
+        val snapshot = storage.load() as? WeatherLoadResult.Success ?: return@photoMutation false
         if (snapshot.observations.any { it.photoFileName == name }) false else photoStore.delete(name)
     }
 
@@ -139,6 +140,10 @@ class WeatherRepository(
         require(previous != Long.MAX_VALUE) { "Версия погодной записи исчерпана." }
         return maxOf(System.currentTimeMillis(), (previous ?: 0L) + 1L)
     }
+
+    // Admission precedes the photo lock and spans metadata, confirmation and cleanup.
+    private fun <T> photoMutation(rejected: () -> T, block: () -> T): T =
+        withRestoreDocumentWrite(rejected) { synchronized(PHOTO_MUTATION_LOCK) { block() } }
 
     private companion object {
         // All repository instances serialize metadata changes that can add/remove photo references.

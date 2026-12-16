@@ -83,13 +83,13 @@ internal class ZipStreamReader(private val input: InputStream, private val maxPh
     fun readU16(): Int {
         val b0 = read()
         val b1 = read()
-        if (b0 < 0 || b1 < 0) throw IOException("Unexpected EOF while reading U16")
+        if (b0 < 0 || b1 < 0) fail("Unexpected EOF while reading U16")
         return (b0 and 0xFF) or ((b1 and 0xFF) shl 8)
     }
 
     fun readU32(): Long {
         val b = fieldBuffer
-        if (!readExact(b, 0, 4)) throw IOException("Unexpected EOF while reading U32")
+        if (!readExact(b, 0, 4)) fail("Unexpected EOF while reading U32")
         return (b[0].toLong() and 0xFF) or
             ((b[1].toLong() and 0xFF) shl 8) or
             ((b[2].toLong() and 0xFF) shl 16) or
@@ -98,7 +98,7 @@ internal class ZipStreamReader(private val input: InputStream, private val maxPh
 
     fun readU64(): Long {
         val b = fieldBuffer
-        if (!readExact(b, 0, 8)) throw IOException("Unexpected EOF while reading U64")
+        if (!readExact(b, 0, 8)) fail("Unexpected EOF while reading U64")
         var value = 0L
         for (i in 0 until 8) {
             value = value or ((b[i].toLong() and 0xFF) shl (i * 8))
@@ -134,4 +134,89 @@ internal class ZipMetadataBudget(private val maximum: Long) {
         used += amount
         return true
     }
+}
+
+internal class ZipDirectoryLimitException(message: String) : IOException(message)
+
+private const val ZIP_U32_MAX = 0xFFFFFFFFL
+private const val ZIP_U16_MAX = 0xFFFFL
+
+/** Resolve the ZIP64 offset when the 32-bit central header uses a sentinel.
+ * Individual entry sizes are already limited below 4 GiB by the backup policy.
+ * Do not interpret unsupported ZIP64 size or multidisk entries as valid offsets.
+ */
+internal fun resolveZipLocalOffset(offset: Long, uncompressed: Long, compressed: Long, extra: ByteArray): Long {
+    if (uncompressed == ZIP_U32_MAX || compressed == ZIP_U32_MAX)
+        throw IOException("ZIP64 entry sizes are unsupported")
+    if (offset != ZIP_U32_MAX) return offset
+    var cursor = 0
+    var resolved: Long? = null
+    while (cursor < extra.size) {
+        if (extra.size - cursor < 4) throw IOException("Truncated ZIP extra header")
+        fun u16(at: Int) = (extra[at].toInt() and 255) or ((extra[at + 1].toInt() and 255) shl 8)
+        val tag = u16(cursor)
+        val length = u16(cursor + 2)
+        cursor += 4
+        if (length > extra.size - cursor) throw IOException("Truncated ZIP extra field")
+        if (tag == 1) {
+            if (resolved != null || length != 8) throw IOException("Invalid ZIP64 offset field")
+            var value = 0L
+            for (i in 0 until 8) value = value or ((extra[cursor + i].toLong() and 255) shl (8 * i))
+            if (value < 0) throw IOException("ZIP64 offset out of range")
+            resolved = value
+        }
+        cursor += length
+    }
+    return resolved ?: throw IOException("Missing ZIP64 offset field")
+}
+
+/** Validate a single-disk archive footer against measured counts, size and offset.
+ * ZIP64 and legacy records must agree with the measured directory. No sentinel
+ * may bypass verification. The stream is positioned at the end of the directory.
+ */
+internal fun readZipDirectoryEnd(reader: ZipStreamReader, entries: Long, size: Long, offset: Long) {
+    val directoryEnd = reader.position
+    if (entries < 0 || size < 0 || offset < 0 || offset > directoryEnd || size != directoryEnd - offset)
+        throw IOException("Invalid observed ZIP directory")
+    var hasZip64 = false
+    if (reader.peekU32() == 0x06064b50L) {
+        hasZip64 = true
+        reader.readU32()
+        val recordSize = reader.readU64()
+        if (recordSize !in 44L..65536L) throw ZipDirectoryLimitException("Недопустимый размер Zip64 EOCD")
+        reader.readU16() // version made by
+        reader.readU16() // version needed
+        val disk = reader.readU32()
+        val startDisk = reader.readU32()
+        val diskEntries = reader.readU64()
+        val totalEntries = reader.readU64()
+        val declaredSize = reader.readU64()
+        val declaredOffset = reader.readU64()
+        if (disk != 0L || startDisk != 0L || diskEntries != entries || totalEntries != entries ||
+            declaredSize != size || declaredOffset != offset)
+            throw IOException("ZIP64 directory evidence mismatch")
+        if (!reader.readExact(ByteArray((recordSize - 44).toInt())))
+            throw IOException("Truncated ZIP64 end record")
+        if (reader.readU32() != 0x07064b50L || reader.readU32() != 0L ||
+            reader.readU64() != directoryEnd || reader.readU32() != 1L)
+            throw IOException("Invalid ZIP64 locator")
+    }
+    if (reader.readU32() != 0x06054b50L) throw IOException("Missing ZIP end record")
+    val disk = reader.readU16()
+    val startDisk = reader.readU16()
+    val diskEntries = reader.readU16().toLong()
+    val totalEntries = reader.readU16().toLong()
+    val declaredSize = reader.readU32()
+    val declaredOffset = reader.readU32()
+    fun matches(value: Long, observed: Long, sentinel: Long): Boolean =
+        if (value == sentinel && hasZip64) true else value == observed
+    if (disk != 0 || startDisk != 0 || diskEntries != totalEntries ||
+        !matches(diskEntries, entries, ZIP_U16_MAX) ||
+        !matches(totalEntries, entries, ZIP_U16_MAX) ||
+        !matches(declaredSize, size, ZIP_U32_MAX) ||
+        !matches(declaredOffset, offset, ZIP_U32_MAX))
+        throw IOException("ZIP end directory evidence mismatch")
+    // Exact classic maximum values remain legal; larger measured values require ZIP64.
+    if (!reader.readExact(ByteArray(reader.readU16()))) throw IOException("Truncated ZIP comment")
+    if (reader.read() != -1) throw IOException("Trailing ZIP data")
 }

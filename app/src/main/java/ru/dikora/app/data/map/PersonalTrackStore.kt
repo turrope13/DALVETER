@@ -2,6 +2,7 @@ package ru.dikora.app.data.map
 
 import ru.dikora.app.data.CoordinateValidator
 import ru.dikora.app.data.PlaceCoordinates
+import ru.dikora.app.data.backup.withRestoreDocumentWrite
 import java.io.*
 import java.nio.ByteBuffer
 import java.nio.channels.FileChannel
@@ -10,6 +11,7 @@ import java.nio.file.LinkOption.NOFOLLOW_LINKS
 import java.nio.file.StandardCopyOption.ATOMIC_MOVE
 import java.nio.file.StandardCopyOption.REPLACE_EXISTING
 import java.nio.file.StandardOpenOption.CREATE
+import java.nio.file.StandardOpenOption.READ
 import java.nio.file.StandardOpenOption.WRITE
 import java.security.MessageDigest
 import java.util.UUID
@@ -102,21 +104,36 @@ class PersonalTrackStore(directory: File) {
         require(validId(id)) { "Некорректный ID трека" }
         return File(root, "$id.dvt")
     }
-    private fun <T> locked(block: () -> T): T = synchronized(processLock) {
-        Files.createDirectories(root.toPath())
-        val lockPath = File(root, ".track.lock").toPath()
-        FileChannel.open(lockPath, CREATE, WRITE, NOFOLLOW_LINKS).use { channel ->
-            channel.lock().use { block() }
+    // Even list/load create the directory or lock file. Admit before taking
+    // either store lock and retain the lease through verification and cleanup.
+    private fun <T> locked(block: () -> T): T = withRestoreDocumentWrite(
+        { error("Запись временно заблокирована.") }
+    ) {
+        synchronized(processLock) {
+            Files.createDirectories(root.toPath())
+            val lockPath = File(root, ".track.lock").toPath()
+            FileChannel.open(lockPath, CREATE, WRITE, NOFOLLOW_LINKS).use { channel ->
+                channel.lock().use { block() }
+            }
         }
     }
     private fun read(file: File): StoredPersonalTrack? {
         val p = file.toPath()
         if (Files.notExists(p, NOFOLLOW_LINKS)) return null
         require(Files.isRegularFile(p, NOFOLLOW_LINKS)) { "Недопустимый файл трека" }
-        val size = Files.size(p); require(size in 46L..PersonalTrackCodec.MAX_BYTES.toLong())
-        val bytes = ByteArray(size.toInt())
-        DataInputStream(FileInputStream(file)).use { it.readFully(bytes); require(it.read() == -1) }
-        return PersonalTrackCodec.decode(bytes)
+        // The size and bytes must belong to the same opened file. Never follow a
+        // link that replaced the directory entry after the regular-file check.
+        return FileChannel.open(p, READ, NOFOLLOW_LINKS).use { channel ->
+            val size = channel.size()
+            require(size in 46L..PersonalTrackCodec.MAX_BYTES.toLong())
+            val bytes = ByteArray(size.toInt())
+            val buffer = ByteBuffer.wrap(bytes)
+            while (buffer.hasRemaining()) {
+                if (channel.read(buffer) <= 0) throw IOException("Не удалось полностью прочитать трек")
+            }
+            if (channel.read(ByteBuffer.allocate(1)) != -1) throw IOException("Размер трека изменился")
+            PersonalTrackCodec.decode(bytes)
+        }
     }
     fun load(id: String): StoredPersonalTrack? = locked { read(path(id)) }
 

@@ -1,6 +1,7 @@
 package ru.dikora.app.data.community
 
 import android.net.Uri
+import ru.dikora.app.data.backup.withRestoreDocumentWrite
 import java.io.File
 import java.util.Locale
 import java.util.UUID
@@ -14,7 +15,7 @@ class CommunityRepository(
     /** Persists the initial guest profile once; update() refuses to replace damaged data. */
     fun initialize(): CommunityWriteResult = storage.update { it }
 
-    fun saveProfile(draft: CommunityProfile): CommunityWriteResult = synchronized(PHOTO_MUTATION_LOCK) {
+    fun saveProfile(draft: CommunityProfile): CommunityWriteResult = photoMutation({ CommunityWriteResult.Failure("Запись временно заблокирована операцией восстановления.") }) {
         var before: CommunitySnapshot? = null
         val result = storage.update { latest ->
             before = latest
@@ -30,7 +31,7 @@ class CommunityRepository(
         before?.let { finish(result, it) } ?: result
     }
 
-    fun saveDraft(draft: CommunityDraft): CommunityWriteResult = synchronized(PHOTO_MUTATION_LOCK) {
+    fun saveDraft(draft: CommunityDraft): CommunityWriteResult = photoMutation({ CommunityWriteResult.Failure("Запись временно заблокирована операцией восстановления.") }) {
         var before: CommunitySnapshot? = null
         val result = storage.update { latest ->
             before = latest
@@ -54,18 +55,18 @@ class CommunityRepository(
     }
 
     fun markReady(id: String, photoPrivacyConfirmed: Boolean, coordinateDisclosureConfirmed: Boolean,
-        expectedUpdatedAt: Long? = null): CommunityWriteResult = synchronized(PHOTO_MUTATION_LOCK) {
-        val before = successfulSnapshotOrNull() ?: return@synchronized CommunityWriteResult.Failure(loadFailure())
+        expectedUpdatedAt: Long? = null): CommunityWriteResult = photoMutation({ CommunityWriteResult.Failure("Запись временно заблокирована операцией восстановления.") }) {
+        val before = successfulSnapshotOrNull() ?: return@photoMutation CommunityWriteResult.Failure(loadFailure())
         val matches = before.drafts.filter { it.id == id }
-        if (matches.size != 1) return@synchronized CommunityWriteResult.Failure("Черновик не найден или его ID неоднозначен.")
+        if (matches.size != 1) return@photoMutation CommunityWriteResult.Failure("Черновик не найден или его ID неоднозначен.")
         val draft = matches.single()
         if (expectedUpdatedAt != null && draft.updatedAt != expectedUpdatedAt)
-            return@synchronized CommunityWriteResult.Failure("Черновик изменился. Повтори проверку приватности.")
+            return@photoMutation CommunityWriteResult.Failure("Черновик изменился. Повтори проверку приватности.")
         if (draft.updatedAt == Long.MAX_VALUE)
-            return@synchronized CommunityWriteResult.Failure("Версия черновика исчерпана.")
-        if (draft.title.isBlank() || draft.body.isBlank()) return@synchronized CommunityWriteResult.Failure("Для подготовки публикации добавь заголовок и текст.")
-        if (draft.photoFileNames.isNotEmpty() && !photoPrivacyConfirmed) return@synchronized CommunityWriteResult.Failure("Подтверди проверку фотографий: EXIF и геометки могут сохраниться.")
-        if (communityDraftContainsCoordinates(draft) && !coordinateDisclosureConfirmed) return@synchronized CommunityWriteResult.Failure("В тексте обнаружен формат, похожий на координаты. Удали его или отдельно подтверди осознанное раскрытие.")
+            return@photoMutation CommunityWriteResult.Failure("Версия черновика исчерпана.")
+        if (draft.title.isBlank() || draft.body.isBlank()) return@photoMutation CommunityWriteResult.Failure("Для подготовки публикации добавь заголовок и текст.")
+        if (draft.photoFileNames.isNotEmpty() && !photoPrivacyConfirmed) return@photoMutation CommunityWriteResult.Failure("Подтверди проверку фотографий: EXIF и геометки могут сохраниться.")
+        if (communityDraftContainsCoordinates(draft) && !coordinateDisclosureConfirmed) return@photoMutation CommunityWriteResult.Failure("В тексте обнаружен формат, похожий на координаты. Удали его или отдельно подтверди осознанное раскрытие.")
         val updatedDraft = draft.copy(
             visibility = CommunityVisibility.PREPARED,
             status = CommunityDraftStatus.READY_FOR_PUBLICATION,
@@ -74,33 +75,33 @@ class CommunityRepository(
             serverPostId = null,
             updatedAt = maxOf(System.currentTimeMillis(), draft.updatedAt + 1L)
         )
-        return@synchronized finish(storage.update { latest ->
+        return@photoMutation finish(storage.update { latest ->
             require(latest.drafts.singleOrNull { it.id == id } == draft) { "Черновик изменился. Перечитай его перед подготовкой." }
             latest.copy(drafts = latest.drafts.map { if (it.id == id) updatedDraft else it })
         }, before)
     }
 
-    fun duplicateDraft(id: String): CommunityWriteResult = synchronized(PHOTO_MUTATION_LOCK) {
-        val before = successfulSnapshotOrNull() ?: return@synchronized CommunityWriteResult.Failure(loadFailure())
+    fun duplicateDraft(id: String): CommunityWriteResult = photoMutation({ CommunityWriteResult.Failure("Запись временно заблокирована операцией восстановления.") }) {
+        val before = successfulSnapshotOrNull() ?: return@photoMutation CommunityWriteResult.Failure(loadFailure())
         val original = before.drafts.singleOrNull { it.id == id }
-            ?: return@synchronized CommunityWriteResult.Failure("Черновик не найден или его ID неоднозначен.")
+            ?: return@photoMutation CommunityWriteResult.Failure("Черновик не найден или его ID неоднозначен.")
         val now = System.currentTimeMillis()
         val copy = original.copy(
             id = UUID.randomUUID().toString(), status = CommunityDraftStatus.DRAFT, visibility = CommunityVisibility.PERSONAL,
             photoPrivacyConfirmed = false, coordinateDisclosureConfirmed = false, serverPostId = null,
             createdAt = now, updatedAt = now
         )
-        return@synchronized finish(storage.update { latest ->
+        return@photoMutation finish(storage.update { latest ->
             require(latest.drafts == before.drafts) { "Список черновиков изменился. Перечитай его перед дублированием." }
             latest.copy(drafts = listOf(copy) + latest.drafts)
         }, before)
     }
 
-    fun deleteDraft(id: String): CommunityWriteResult = synchronized(PHOTO_MUTATION_LOCK) {
-        val before = successfulSnapshotOrNull() ?: return@synchronized CommunityWriteResult.Failure(loadFailure())
+    fun deleteDraft(id: String): CommunityWriteResult = photoMutation({ CommunityWriteResult.Failure("Запись временно заблокирована операцией восстановления.") }) {
+        val before = successfulSnapshotOrNull() ?: return@photoMutation CommunityWriteResult.Failure(loadFailure())
         val matches = before.drafts.filter { it.id == id }
-        if (matches.size != 1) return@synchronized CommunityWriteResult.Failure("Черновик не найден или его ID неоднозначен.")
-        return@synchronized finish(storage.update { latest ->
+        if (matches.size != 1) return@photoMutation CommunityWriteResult.Failure("Черновик не найден или его ID неоднозначен.")
+        return@photoMutation finish(storage.update { latest ->
             require(latest.drafts.singleOrNull { it.id == id } == matches.single()) { "Черновик изменился. Перечитай список перед удалением." }
             latest.copy(drafts = latest.drafts.filterNot { it.id == id })
         }, before)
@@ -119,8 +120,8 @@ class CommunityRepository(
     fun addPhoto(uri: Uri): Result<String> = runCatching { photoStore.copyFrom(uri) }
     fun photoFile(name: String): File = photoStore.file(name)
 
-    fun discardUnreferencedPhoto(name: String): Boolean = synchronized(PHOTO_MUTATION_LOCK) {
-        val snapshot = (storage.load() as? CommunityLoadResult.Success)?.snapshot ?: return@synchronized false
+    fun discardUnreferencedPhoto(name: String): Boolean = photoMutation({ false }) {
+        val snapshot = (storage.load() as? CommunityLoadResult.Success)?.snapshot ?: return@photoMutation false
         if (referencedPhotos(snapshot).contains(name)) false else photoStore.delete(name)
     }
 
@@ -133,6 +134,10 @@ class CommunityRepository(
         }
         return result
     }
+
+    // Admission precedes the photo lock and spans metadata, confirmation and cleanup.
+    private fun <T> photoMutation(rejected: () -> T, block: () -> T): T =
+        withRestoreDocumentWrite(rejected) { synchronized(PHOTO_MUTATION_LOCK) { block() } }
 
     private companion object {
         val PHOTO_MUTATION_LOCK = Any()

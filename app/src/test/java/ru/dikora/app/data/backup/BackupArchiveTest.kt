@@ -266,6 +266,38 @@ class BackupArchiveTest {
         assertEquals(BackupVerificationStatus.INVALID, result.limitsStatus)
     }
 
+    @Test fun securityAuditorRejectsUnresolvedZip64Sentinels() {
+        val original = securityTestZip()
+        val end = original.size - 22
+        for ((offset, width) in listOf((end + 8) to 4, (end + 12) to 4, (end + 16) to 4,
+            (centralDirectoryOffset(original) + 42) to 4)) {
+            val changed = original.copyOf()
+            changed.fill(0xff.toByte(), offset, offset + width)
+            assertFalse(ZipSecurityAuditor.audit(ByteArrayInputStream(changed)).success)
+        }
+    }
+
+    @Test fun securityAuditorChecksZip64LocatorAndDirectoryEvidence() {
+        val original = securityTestZip()
+        val end = original.size - 22
+        val start = centralDirectoryOffset(original)
+        fun makeZip64(size: Long, locator: Long): ByteArray {
+            val extra = ByteArrayOutputStream()
+            fun field(value: Long, width: Int) {
+                repeat(width) { extra.write((value ushr (8 * it)).toInt() and 255) }
+            }
+            field(0x06064b50, 4); field(44, 8); field(45, 2); field(45, 2)
+            field(0, 4); field(0, 4); field(1, 8); field(1, 8)
+            field(size, 8); field(start.toLong(), 8)
+            field(0x07064b50, 4); field(0, 4); field(locator, 8); field(1, 4)
+            return original.copyOfRange(0, end) + extra.toByteArray() + original.copyOfRange(end, original.size)
+        }
+        val size = (end - start).toLong()
+        assertTrue(ZipSecurityAuditor.audit(ByteArrayInputStream(makeZip64(size, end.toLong()))).success)
+        assertFalse(ZipSecurityAuditor.audit(ByteArrayInputStream(makeZip64(size + 1, end.toLong()))).success)
+        assertFalse(ZipSecurityAuditor.audit(ByteArrayInputStream(makeZip64(size, end.toLong() + 1))).success)
+    }
+
     @Test fun writesAndVerifiesVersionedManifestAndAllRequiredModules() {
         val manager = BackupArchiveManager(context)
         val archive = write(manager, validPlan())
