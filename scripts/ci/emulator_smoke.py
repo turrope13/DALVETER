@@ -145,21 +145,42 @@ def navigate_home():
     launch()
     return wait_for(home)
 
+def offline_settings_confirmed(settings):
+    return settings == {"airplane_mode_on": "1", "wifi_on": "0", "mobile_data": "0"}
+
+
 def configure_offline():
-    adb("shell", "cmd", "connectivity", "airplane-mode", "enable")
-    adb("shell", "svc", "wifi", "disable")
-    adb("shell", "svc", "data", "disable")
-    deadline = time.monotonic() + 30
+    # Keep strict confirmation. Retry only on this disposable CI emulator.
+    history = []
+    deadline = time.monotonic() + 60
+    next_request = 0
     while time.monotonic() < deadline:
-        airplane = adb("shell", "settings", "get", "global", "airplane_mode_on").strip()
-        wifi = adb("shell", "settings", "get", "global", "wifi_on").strip()
-        data = adb("shell", "settings", "get", "global", "mobile_data").strip()
-        if (airplane, wifi, data) == (b"1", b"0", b"0"):
+        now = time.monotonic()
+        if now >= next_request:
+            adb("shell", "cmd", "connectivity", "airplane-mode", "enable")
+            adb("shell", "svc", "wifi", "disable")
+            adb("shell", "svc", "data", "disable")
+            next_request = time.monotonic() + 15
+        settings = {key: adb("shell", "settings", "get", "global", key).decode(
+            "utf-8", errors="replace").strip()
+            for key in ("airplane_mode_on", "wifi_on", "mobile_data")}
+        history.append(settings)
+        (OUT / "offline-settings-history.json").write_text(json.dumps(history, indent=2))
+        if offline_settings_confirmed(settings):
             (OUT / "offline-settings.json").write_text(json.dumps(
-                {"airplane_mode_on": 1, "wifi_on": 0, "mobile_data": 0}, indent=2))
+                {key: int(value) for key, value in settings.items()}, indent=2))
             return
         time.sleep(2)
-    raise AssertionError("Offline settings not confirmed")
+    for name, args in (
+        ("offline-connectivity.txt", ("shell", "dumpsys", "connectivity")),
+        ("offline-wifi.txt", ("shell", "cmd", "wifi", "status")),
+    ):
+        try:
+            (OUT / name).write_bytes(adb(*args, timeout=15))
+        except (subprocess.SubprocessError, OSError):
+            pass
+    raise AssertionError("Offline settings not confirmed: " + repr(history[-1:]))
+
 
 def launch():
     adb("shell", "am", "start", "-W", "-n", PACKAGE + "/.MainActivity")

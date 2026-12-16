@@ -10,6 +10,27 @@ fun main() {
     val file=dir.resolve("test.gguf")
     try {
         checkCase("absent rejected") {!verifyModelHeader(file)}
+        val sample = header()
+        val sha = java.security.MessageDigest.getInstance("SHA-256").digest(sample)
+            .joinToString("") { "%02x".format(it.toInt() and 255) }
+        checkCase("full digest verified") { verifyModelContent(sample.inputStream(), sample.size.toLong(), sha) }
+        checkCase("digest cancelled before reading") {
+            val stream = sample.inputStream()
+            val error = runCatching {
+                verifyModelContent(stream, sample.size.toLong(), sha) {
+                    throw java.util.concurrent.CancellationException()
+                }
+            }.exceptionOrNull()
+            error is java.util.concurrent.CancellationException && stream.available() == sample.size
+        }
+        checkCase("digest cancelled after reading") {
+            val stream = sample.inputStream()
+            runCatching {
+                verifyModelContent(stream, sample.size.toLong(), sha) {
+                    if (stream.available() == 0) throw java.util.concurrent.CancellationException()
+                }
+            }.exceptionOrNull() is java.util.concurrent.CancellationException
+        }
         file.writeBytes(header());checkCase("v3 header accepted") {verifyModelHeader(file)}
         file.writeBytes(header(2));checkCase("v2 header accepted") {verifyModelHeader(file)}
         file.writeBytes(header(1));checkCase("v1 rejected") {!verifyModelHeader(file)}

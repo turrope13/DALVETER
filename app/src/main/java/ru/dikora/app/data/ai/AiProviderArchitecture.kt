@@ -255,16 +255,22 @@ class AiModelManager(private val context: Context) {
         return file.exists() && file.length() == metadata.downloadSizeBytes && verifyGgufHeader(file)
     }
 
-    fun verifyIntegrity(metadata: AiModelMetadata): Boolean {
+    fun verifyIntegrity(metadata: AiModelMetadata, checkCancellation: () -> Unit = {}): Boolean {
+        checkCancellation()
         val file = getModelFile(metadata)
         if (!isModelInstalled(metadata)) return false
         return try {
             val before = modelFileStamp(file) ?: return false
-            val verified = file.inputStream().use {
-                verifyModelContent(it, metadata.downloadSizeBytes, metadata.sha256Checksum)
+            val verified = java.nio.file.Files.newInputStream(file.toPath(), java.nio.file.LinkOption.NOFOLLOW_LINKS).use {
+                verifyModelContent(it, metadata.downloadSizeBytes, metadata.sha256Checksum, checkCancellation)
             }
+            checkCancellation()
             verified && modelFileStamp(file) == before
-        } catch (_: Exception) {
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: java.io.IOException) {
+            false
+        } catch (_: SecurityException) {
             false
         }
     }
@@ -275,7 +281,9 @@ class AiModelManager(private val context: Context) {
      * This cache is a performance hint, not a tamper-proof filesystem boundary.
      */
     @Synchronized
-    fun verifyIntegrityQuick(metadata: AiModelMetadata, forceFresh: Boolean = false): Boolean {
+    fun verifyIntegrityQuick(metadata: AiModelMetadata, forceFresh: Boolean = false,
+        checkCancellation: () -> Unit = {}): Boolean {
+        checkCancellation()
         val file = getModelFile(metadata)
         if (!metadata.sha256Checksum.matches(Regex("[0-9a-fA-F]{64}")) || !isModelInstalled(metadata)) {
             verificationCache.clear()
@@ -291,7 +299,7 @@ class AiModelManager(private val context: Context) {
         }
 
         verificationCache.clear()
-        val isVerified = verifyIntegrity(metadata) && modelFileStamp(file) == before
+        val isVerified = verifyIntegrity(metadata, checkCancellation) && modelFileStamp(file) == before
         if (isVerified) verificationCache.remember(metadata.id, metadata.sha256Checksum, before)
         return isVerified
     }
@@ -413,9 +421,11 @@ class AiModelManager(private val context: Context) {
                             var copied = 0L
                             while (input.read(buffer).also { read = it } != -1) {
                                 currentCoroutineContext().ensureActive()
-                                if (read == 0) throw java.io.IOException("Чтение модели остановилось.")
+                                if (read <= 0 || read > buffer.size) throw java.io.IOException("Некорректное чтение модели.")
+                                if (read.toLong() > metadata.downloadSizeBytes - copied) {
+                                    throw ModelCorruptedException("Размер импортируемого файла превышает ожидаемый.")
+                                }
                                 copied += read
-                                if (copied > metadata.downloadSizeBytes) throw ModelCorruptedException("Размер импортируемого файла превышает ожидаемый.")
                                 output.write(buffer, 0, read)
                                 digest.update(buffer, 0, read)
                             }
@@ -448,7 +458,8 @@ class AiModelManager(private val context: Context) {
                         return@withContext Result.failure(IllegalStateException("Не удалось сохранить файл модели после импорта."))
                     }
 
-                    if (!verifyIntegrityQuick(metadata, forceFresh = true))
+                    val verificationContext = currentCoroutineContext()
+                    if (!verifyIntegrityQuick(metadata, forceFresh = true) { verificationContext.ensureActive() })
                         return@withContext Result.failure(ModelCorruptedException("Не удалось подтвердить установленный файл модели."))
                     Result.success(targetFile)
                 } catch (e: CancellationException) {
@@ -546,7 +557,11 @@ class AiModelDownloadManager(
 
                 require(metadata in AiModelRegistry.ALL_MODELS) { "Загрузка разрешена только для моделей из встроенного проверенного каталога." }
                 val targetFile = modelManager.getModelFile(metadata)
-                if (modelManager.isModelInstalled(metadata) && modelManager.verifyIntegrity(metadata)) {
+                val verificationContext = currentCoroutineContext()
+                if (modelManager.isModelInstalled(metadata) && modelManager.verifyIntegrity(metadata) {
+                        verificationContext.ensureActive()
+                        if (isCancelled) throw CancellationException("Загрузка модели отменена.")
+                    }) {
                     state = DownloadState.Completed
                     withContext(Dispatchers.Main) { onProgress(100) }
                     return@withContext Result.success(targetFile)
@@ -716,7 +731,10 @@ class AiModelDownloadManager(
                     return@withContext Result.failure(IllegalStateException(err))
                 }
 
-                if (!modelManager.verifyIntegrityQuick(metadata, forceFresh = true))
+                if (!modelManager.verifyIntegrityQuick(metadata, forceFresh = true) {
+                        verificationContext.ensureActive()
+                        if (isCancelled) throw CancellationException("Загрузка модели отменена.")
+                    })
                     throw ModelCorruptedException("Не удалось подтвердить установленный файл модели.")
 
                 state = DownloadState.Completed
@@ -932,14 +950,15 @@ class LocalLlmProvider(
 
     private val inferenceMutex = Mutex()
 
-    fun checkReadiness(): Result<Unit> {
+    fun checkReadiness(checkCancellation: () -> Unit = {}): Result<Unit> {
+        checkCancellation()
         if (!modelManager.isAbiSupported()) {
             return Result.failure(UnsupportedAbiException("Устройство с ABI ${Build.SUPPORTED_ABIS?.firstOrNull()} не поддерживается. Требуется arm64-v8a."))
         }
         if (!modelManager.isModelInstalled(activeModel)) {
             return Result.failure(ModelNotInstalledException("Локальная нейросеть ${activeModel.name} не установлена на устройстве. Загрузите модель в настройках AI или используйте встроенное экспертное ядро Core 3.0."))
         }
-        if (!modelManager.verifyIntegrityQuick(activeModel)) {
+        if (!modelManager.verifyIntegrityQuick(activeModel, checkCancellation = checkCancellation)) {
             return Result.failure(ModelCorruptedException("Файл модели ${activeModel.name} повреждён: контрольная сумма SHA-256 не совпадает."))
         }
         if (!modelManager.checkDeviceRamSufficient(activeModel)) {
@@ -1001,7 +1020,8 @@ class LocalLlmProvider(
         context: String,
         conversationTurns: List<QwenChatTurn> = emptyList()
     ): Result<String> = inferenceMutex.withLock {
-        val readiness = checkReadiness()
+        val verificationContext = currentCoroutineContext()
+        val readiness = checkReadiness { verificationContext.ensureActive() }
         if (readiness.isFailure) {
             return Result.failure(readiness.exceptionOrNull()!!)
         }
@@ -1089,7 +1109,11 @@ class LocalLlmProvider(
         responseStream: AiResponseStream,
         conversationTurns: List<QwenChatTurn> = emptyList()
     ): Result<Unit> = inferenceMutex.withLock {
-        val readiness = checkReadiness()
+        val verificationContext = currentCoroutineContext()
+        val readiness = checkReadiness {
+            verificationContext.ensureActive()
+            if (responseStream.isCancelled) throw CancellationException("Генерация остановлена.")
+        }
         if (readiness.isFailure) {
             return@withLock Result.failure(requireNotNull(readiness.exceptionOrNull()))
         }
@@ -1323,7 +1347,8 @@ class AiFallbackController(
 
         // 2. Try Local Neural Model if in AUTO or ONLY_LOCAL
         if ((mode == AiProviderMode.AUTO || mode == AiProviderMode.ONLY_LOCAL)) {
-            val readiness = localLlm.checkReadiness()
+            val verificationContext = currentCoroutineContext()
+            val readiness = localLlm.checkReadiness { verificationContext.ensureActive() }
             if (readiness.isSuccess) {
                 // Grounding step: query Core 3.0 baseline for domain facts & safety rules
                 val coreBaseline = localCoreEngine.answer(

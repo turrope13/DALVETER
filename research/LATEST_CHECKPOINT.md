@@ -71,3 +71,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## AI-INTEGRITY-001 (isolated candidate)
 - [Report](reports/2026-12-16_AI_INTEGRITY_001.md). Base 956d1cb4b70f8073415bbf74c55b654ac7fd4987; replace persistent size/mtime-only verification hint with process-local full-digest cache keyed by model, hash, precise file timestamp and file identity; four tests. Release candidate Android PASS, emulator FAIL after 10 scenarios because offline radio settings not confirmed (knowledge and planner PASS). Expanded emulator run still active. New Android/Detekt pending. No main merge.
+
+## RELIABILITY-BATCH-001 (isolated candidate)
+- [Report](reports/2026-12-16_RELIABILITY_BATCH_001.md). Multi-module source changes: bounded GGUF and staging reads, staged model file force before publish, cooperative model digest cancellation, no-follow model reads, storage snapshot cancellation and consistency, strict offline evidence/retry, dedicated integrated AI host group. Parent Android and expanded emulator still active at review; new Android/host/Detekt/emulator pending. Main unchanged.
