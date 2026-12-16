@@ -9,6 +9,9 @@ import androidx.test.core.app.ApplicationProvider
 import ru.dikora.app.data.PlaceLinkChange
 import ru.dikora.app.data.PlaceVisitLoadResult
 import ru.dikora.app.data.PlaceVisitStore
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.flow.first
@@ -272,6 +275,64 @@ class JournalRepositoryTest {
         assertTrue(photo.localFileName in photoStore.deleted)
     }
 
+
+    @Test
+    fun cancelledAddAfterCopyRemovesTheOrphanWithoutCreatingAnEvent() = runBlocking {
+        val outing = repository.startOuting(OutingKind.FISHING, "Outing", 100, null, null)
+        photoStore.afterCopy = {
+            currentCoroutineContext().cancel(CancellationException("cancel after copy"))
+        }
+        val operation = async {
+            repository.addEvent(outing.id, JournalEventDraft(JournalEventType.FISHING_RESULT),
+                listOf(Uri.parse("content://test/photo/new")))
+        }
+        assertEquals("cancel after copy", runCatching { operation.await() }.exceptionOrNull()?.message)
+        assertTrue(database.journalDao().getEvents(outing.id).isEmpty())
+        assertEquals(setOf("test-1.jpg"), photoStore.deleted)
+    }
+
+    @Test
+    fun cancelledUpdateAfterCopyRemovesOnlyUnreferencedFiles() = runBlocking {
+        val outing = repository.startOuting(OutingKind.FISHING, "Outing", 100, null, null)
+        val event = repository.addEvent(outing.id, JournalEventDraft(JournalEventType.FISHING_RESULT),
+            listOf(Uri.parse("content://test/photo/existing")))
+        val originalPhoto = database.journalDao().getEventPhotos(event.id).single()
+        photoStore.nextFileName = originalPhoto.localFileName
+        photoStore.afterCopy = { photo ->
+            if (photo.localFileName != originalPhoto.localFileName) {
+                currentCoroutineContext().cancel(CancellationException("cancel after second copy"))
+            }
+        }
+
+        val operation = async {
+            repository.updateEvent(event.copy(title = "Not committed"),
+                listOf(Uri.parse("content://test/photo/shared"), Uri.parse("content://test/photo/new")))
+        }
+        assertEquals("cancel after second copy", runCatching { operation.await() }.exceptionOrNull()?.message)
+        assertEquals(event, database.journalDao().getEvent(event.id))
+        assertEquals(listOf(originalPhoto), database.journalDao().getEventPhotos(event.id))
+        assertEquals(setOf("test-3.jpg"), photoStore.deleted)
+    }
+
+    @Test
+    fun failedTransactionRemovesOnlyUnreferencedFilesAndKeepsTheOriginalFailure() = runBlocking {
+        val outing = repository.startOuting(OutingKind.FISHING, "Outing", 100, null, null)
+        val event = repository.addEvent(outing.id, JournalEventDraft(JournalEventType.FISHING_RESULT),
+            listOf(Uri.parse("content://test/photo/existing")))
+        val originalPhoto = database.journalDao().getEventPhotos(event.id).single()
+        photoStore.nextFileName = originalPhoto.localFileName
+
+        val failure = runCatching {
+            repository.addEvent("missing-outing", JournalEventDraft(JournalEventType.FISHING_RESULT),
+                listOf(Uri.parse("content://test/photo/shared"), Uri.parse("content://test/photo/new")))
+        }.exceptionOrNull()
+
+        assertTrue(failure is IllegalArgumentException)
+        assertEquals("Выезд не найден.", failure?.message)
+        assertEquals(listOf(originalPhoto), database.journalDao().getEventPhotos(event.id))
+        assertEquals(setOf("test-3.jpg"), photoStore.deleted)
+    }
+
     @Test
     fun editingEventCannotMoveItToAnotherOutingOrRecreateDeletedEvent() = runBlocking {
         val first = repository.startOuting(OutingKind.FISHING, "First", 100, null, null)
@@ -385,11 +446,16 @@ class JournalRepositoryTest {
     private class FakePhotoStore : JournalPhotoStore {
         private var next = 0
         val deleted = mutableSetOf<String>()
+        var nextFileName: String? = null
+        var afterCopy: suspend (StoredJournalPhoto) -> Unit = {}
         private val directory = File(System.getProperty("java.io.tmpdir"), "dikora-test-photos").apply { mkdirs() }
 
         override suspend fun copyIntoPrivateStorage(uri: Uri): StoredJournalPhoto {
             next += 1
-            return StoredJournalPhoto("test-$next.jpg", "image/jpeg")
+            val photo = StoredJournalPhoto(nextFileName ?: "test-$next.jpg", "image/jpeg")
+            nextFileName = null
+            afterCopy(photo)
+            return photo
         }
 
         override fun delete(localFileName: String) { deleted += localFileName }
