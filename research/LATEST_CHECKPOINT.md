@@ -127,3 +127,7 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 ## 20:34 МСК — проверка эмулятора
 - [Отчёт](reports/2026-12-16_UPGRADE_BACKUP_CANDIDATE_001.md): обнаружено зависание системного Pixel Launcher до запуска сценария. Добавлен один ограниченный повтор только на чистом эмуляторе. Хостовые проверки тестового сценария: 19/19, [Повтор](https://github.com/turrope13/DALVETER/actions/runs/49860618403): PENDING.
 - [Общие проверки локального профиля после переноса](https://github.com/turrope13/DALVETER/actions/runs/49860391990): PENDING на `fcf6638861312302b76e548131cead0eebc9acae`. Изолированный Android JVM 3/3 PASS; main неизменна.
+
+## 20:59 МСК — обновление и навигация
+- [49860618403](https://github.com/turrope13/DALVETER/actions/runs/49860618403): **8/8 UI Android 35**, [артефакты](https://github.com/turrope13/DALVETER/actions/runs/49860618403/artifacts/17030661247). Сохранение плана, избранного и тёмной темы подтверждено на `1fbb155`; проверен перезапуск без сети. Android runtime для более нового `fcf6638` пока проверяется отдельно.
+- [49860391990](https://github.com/turrope13/DALVETER/actions/runs/49860391990), attempt 1, `fcf6638`: 1 270 PASS, 1 FAIL, 1 skipped; Lint 0 ошибок / 134 предупреждения. После Back из «Знаний» Robolectric увидел «Карту» неактивной. Независимый повтор того же job принят; [Проверка Back на Android 35](https://github.com/turrope13/DALVETER/actions/runs/49865939998) PENDING. [Отчёт](reports/2026-12-16_ANDROID_BACK_NAVIGATION_001.md). Detekt, ktlint и MobSFscan ещё FAIL, релиза нет.
