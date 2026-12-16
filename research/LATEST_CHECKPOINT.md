@@ -101,3 +101,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## DATA-SAFETY-BATCH-001
 - [Report](reports/2026-12-16_DATA_SAFETY_BATCH_001.md). Restore malformed JSON IOException handling, cancellation after snapshot reads including EOF, remove obsolete photo drain helper. Two regressions. Android/host/Detekt pending.
+
+## RESTORE-CANCEL-BATCH-001
+- [Report](reports/2026-12-16_RESTORE_CANCEL_BATCH_001.md). Cooperative cancellation at read/EOF, force and final evidence boundaries in four restore components. Two host regressions. Parent Detekt PASS. New checks pending.

@@ -195,6 +195,37 @@ fun main() {
         check(error === cancelled)
         check(!target.exists())
     } }
+    test("snapshot source EOF cancellation precedes verification") { temp { dir ->
+        val cancelled = CancellationException("snapshot EOF")
+        var eof = false
+        val source = object : InputStream() {
+            override fun read(): Int = error("unexpected single read")
+            override fun read(b: ByteArray, off: Int, len: Int): Int {
+                eof = true
+                return -1
+            }
+        }
+        val error = runCatching {
+            RestoreSnapshotStore(dir, 10).create(UUID.randomUUID(), RestoreSnapshotKind.BASELINE,
+                listOf(RestoreSnapshotSource("a") { source })) { if (eof) throw cancelled }
+        }.exceptionOrNull()
+        check(error === cancelled)
+    } }
+    test("checkpoint final cancellation cannot authorize success") { temp { dir ->
+        val payload = byteArrayOf(1)
+        dir.resolve("a").writeBytes(payload)
+        val hash = java.security.MessageDigest.getInstance("SHA-256").digest(payload)
+            .joinToString("") { "%02x".format(it.toInt() and 255) }
+        val manifest = listOf(RestoreCheckpointFile("a", 1, hash))
+        var polls = 0
+        check(verifyRestoreCheckpoint(dir, manifest, 10) { polls++ }.verified)
+        val finalPoll = polls
+        polls = 0
+        val cancelled = CancellationException("final verification")
+        check(runCatching {
+            verifyRestoreCheckpoint(dir, manifest, 10) { if (++polls == finalPoll) throw cancelled }
+        }.exceptionOrNull() === cancelled)
+    } }
     println("Backup safety: $passed scenarios passed, $failed failed")
     check(failed==0)
 }

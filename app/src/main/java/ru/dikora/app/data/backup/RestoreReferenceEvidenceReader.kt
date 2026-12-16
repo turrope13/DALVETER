@@ -32,6 +32,7 @@ internal class RestoreReferenceEvidenceReader(
             val candidate = snapshots.verify(pair.candidate, checkCancellation)
             checkCancellation()
             if (references.read(operationId, checkCancellation) != pair) return unavailable()
+            checkCancellation()
             evidence(RestoreCheckpointRole.BASELINE, baseline) to
                 evidence(RestoreCheckpointRole.CANDIDATE, candidate)
         } catch (_: IOException) {

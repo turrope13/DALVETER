@@ -47,7 +47,9 @@ internal class RestoreSnapshotReferenceStore(private val root: File) {
                 checkCancellation()
                 if (output.write(buffer) <= 0) throw IOException("Reference write stalled")
             }
+            checkCancellation()
             output.force(true)
+            checkCancellation()
         }
         val observed = read(references.operationId, checkCancellation)
         if (observed != references) throw IOException("Reference readback failed")
@@ -67,7 +69,8 @@ internal class RestoreSnapshotReferenceStore(private val root: File) {
             while (size < buffer.size) {
                 checkCancellation()
                 val count = input.read(buffer, size, buffer.size - size)
-                if (count < 0) break
+                checkCancellation()
+                if (count == -1) break
                 if (count !in 1..(buffer.size - size)) throw IOException("Reference read stalled or invalid")
                 size += count
             }
@@ -86,6 +89,7 @@ internal class RestoreSnapshotReferenceStore(private val root: File) {
         )
         if (!valid(references) || !bytes.contentEquals(encode(references)))
             throw IOException("Reference record invalid")
+        checkCancellation()
         references
     }
 

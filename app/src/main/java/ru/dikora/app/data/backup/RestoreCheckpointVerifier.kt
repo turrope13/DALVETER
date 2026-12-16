@@ -71,12 +71,15 @@ internal fun verifyRestoreCheckpoint(
                 while (remaining > 0) {
                     checkCancellation()
                     val count = input.read(buffer, 0, minOf(buffer.size.toLong(), remaining).toInt())
+                    checkCancellation()
                     if (count <= 0 || count > minOf(buffer.size.toLong(), remaining)) return failure("Incomplete or invalid checkpoint read")
                     digest.update(buffer, 0, count)
                     remaining -= count.toLong()
                 }
                 checkCancellation()
-                if (input.read() != -1) return failure("Checkpoint file grew")
+                val terminal = input.read()
+                checkCancellation()
+                if (terminal != -1) return failure("Checkpoint file grew")
             }
             val after = Files.readAttributes(path, BasicFileAttributes::class.java, LinkOption.NOFOLLOW_LINKS)
             if (!sameFile(before, after)) {
@@ -100,6 +103,7 @@ internal fun verifyRestoreCheckpoint(
             rootAfter.lastModifiedTime() != rootBefore.lastModifiedTime()) {
             return failure("Checkpoint directory changed during verification")
         }
+        checkCancellation()
         RestoreCheckpointVerification(true)
     } catch (_: IOException) {
         failure("Checkpoint cannot be read")
