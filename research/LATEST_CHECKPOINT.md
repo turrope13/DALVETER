@@ -134,3 +134,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## 21:03 МСК — актуальная дорожная карта
 - [Карта выпуска](../docs/RELEASE_ROADMAP_CURRENT.md) доступна в PR №51. [Отчёт](reports/2026-12-16_RELEASE_ROADMAP_SYNC_001.md). Повтор Android JVM и эмулятор Back ещё выполняются, новых результатов пока нет. Код приложения не менялся.
+
+## OPENCODE-DEEPSEEK-FREE-001
+- [Отчёт](reports/2026-12-16_OPENCODE_DEEPSEEK_FREE_001.md): OpenCode 2.5.1 увидел DeepSeek V4.1 Flash 1214 Free, но OpenCode отказал по бесплатному лимиту. Синтетический изолированный тест; приложение и основные ветки не менялись.
