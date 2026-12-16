@@ -67,11 +67,11 @@ fun runMetJsonDocumentChecks() {
         var checkpoints = 0
         val error = runCatching {
             MetJsonDocument.parse(document) {
-                if (++checkpoints == 5) throw CancellationException("cancelled")
+                if (++checkpoints == 6) throw CancellationException("cancelled")
             }
         }.exceptionOrNull()
         check(error is CancellationException)
-        check(checkpoints == 5)
+        check(checkpoints == 6)
     }
     test("whitespace and escaped punctuation") {
         check(MetJsonDocument.parse(" \r\n{\"s\":\"a\\/b\\\\c\\\"d\"}\t")["s"] == "a/b\\c\"d")
