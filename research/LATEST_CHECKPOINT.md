@@ -152,3 +152,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## WEBP-BITSTREAM-001
 - [Report](reports/2026-12-16_WEBP_BITSTREAM_001.md). WebP probe now checks VP8 and VP8L frame size, not only the VP8X canvas. One new JUnit method, NOT_RUN here. Local Detekt 14003/14037. Branched from native-input-safety. main unchanged.
+
+## WEBP-CANVAS-MATCH-001
+- [Report](reports/2026-12-16_WEBP_CANVAS_MATCH_001.md). WebP probe rejects a canvas that does not match the VP8 or VP8L frame. One new JUnit method, NOT_RUN here. Local Detekt 14005/14037. main unchanged.

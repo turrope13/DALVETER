@@ -164,7 +164,7 @@ class DikoraExportTest {
 
     @Test fun webpProbeRequiresSingleLeadingExtendedHeader() {
         val image = webpChunk("VP8 ", vp8Keyframe(2, 2))
-        val extended = webpChunk("VP8X", ByteArray(10))
+        val extended = webpChunk("VP8X", vp8xCanvas(2, 2))
         val animated = webpChunk("VP8X", byteArrayOf(0x02) + ByteArray(9))
         assertEquals(ExportImageFormat.WEBP, ExportImageVerifier.probe(source(webpFile(image))))
         assertEquals(ExportImageFormat.WEBP, ExportImageVerifier.probe(source(webpFile(extended + image))))
@@ -196,6 +196,14 @@ class DikoraExportTest {
         assertProbeRejects(webpFile(webpChunk("VP8 ", byteArrayOf(1, 2, 3, 4))))
         assertProbeRejects(webpFile(webpChunk("VP8 ", vp8Keyframe(16383, 16383))))
         assertProbeRejects(webpFile(webpChunk("VP8L", vp8lFrame(16383, 16383))))
+    }
+
+    @Test fun webpProbeRejectsCanvasThatDoesNotMatchTheFrame() {
+        val image = webpChunk("VP8 ", vp8Keyframe(2, 2))
+        val lossless = webpChunk("VP8L", vp8lFrame(2, 2))
+        assertEquals(ExportImageFormat.WEBP, ExportImageVerifier.probe(source(webpFile(webpChunk("VP8X", vp8xCanvas(2, 2)) + image))))
+        assertEquals(ExportImageFormat.WEBP, ExportImageVerifier.probe(source(webpFile(webpChunk("VP8X", vp8xCanvas(2, 2)) + lossless))))
+        assertProbeRejects(webpFile(webpChunk("VP8X", vp8xCanvas(4, 2)) + image))
     }
 
     @Test fun jpegProbeRejectsOversizedFrame() {
@@ -523,6 +531,17 @@ class DikoraExportTest {
     }
 
 
+
+
+    private fun vp8xCanvas(width: Int, height: Int): ByteArray {
+        val canvasWidth = width - 1
+        val canvasHeight = height - 1
+        return byteArrayOf(
+            0, 0, 0, 0,
+            canvasWidth.toByte(), (canvasWidth ushr 8).toByte(), (canvasWidth ushr 16).toByte(),
+            canvasHeight.toByte(), (canvasHeight ushr 8).toByte(), (canvasHeight ushr 16).toByte(),
+        )
+    }
 
     private fun vp8Keyframe(width: Int, height: Int): ByteArray = byteArrayOf(
         0, 0, 0, 0x9d.toByte(), 1, 0x2a,
