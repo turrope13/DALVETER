@@ -2,6 +2,10 @@ package ru.dikora.app.data.weather
 
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.async
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.*
 import org.junit.Before
@@ -112,14 +116,94 @@ class WeatherDataIntegrityTest {
         }
         val rejected = WeatherRepository(storage, photos, provider).fetchForecast(a)
         assertTrue("Invalid provider response must leave the last good forecast visible", rejected is WeatherForecastResult.Available)
-        assertEquals(stored, (rejected as WeatherForecastResult.Available).forecast)
+        val rejectedFallback = rejected as WeatherForecastResult.Available
+        assertEquals(stored, rejectedFallback.forecast)
+        assertEquals(WeatherForecastFallback.ERROR, rejectedFallback.fallback)
         assertNull(repository.cachedForecast(b.id))
         val cached = repository.fetchForecast(a) as WeatherForecastResult.Available
         assertTrue(cached.fromCache)
+        assertEquals(WeatherForecastFallback.NOT_CONFIGURED, cached.fallback)
         assertEquals(stored, cached.forecast)
         assertEquals(WeatherDataStatus.STALE, stored.status(999))
         assertEquals(WeatherDataStatus.STALE, stored.copy(validUntil = 900).status(1500))
         assertEquals(WeatherDataStatus.CURRENT, stored.status(1500))
+    }
+
+
+    private fun forecastFixture(
+        now: () -> Long,
+        fetch: suspend (WeatherLocation) -> WeatherForecastResult
+    ): Pair<WeatherRepository, WeatherLocation> {
+        val provider = object : WeatherForecastProvider {
+            override suspend fun fetch(location: WeatherLocation) = fetch(location)
+        }
+        val subject = WeatherRepository(storage, photos, provider, now)
+        subject.saveMapPlace("Полевой лагерь", "field", 60.0, 30.0)
+        return subject to requireNotNull(subject.locationForMapPlace("field"))
+    }
+
+    private fun storedWeather(location: WeatherLocation) =
+        WeatherForecast(location.id, 1000L, 2000L, "fixture", "fixture",
+            current = WeatherForecastPoint(1100L, temperatureC = 3.0))
+
+    @Test fun freshCacheIsReusedUntilExactExpiryThenOfflineFallbackPreservesTimestamps() = runBlocking {
+        var now = 1999L
+        var calls = 0
+        val (subject, location) = forecastFixture({ now }) {
+            calls++
+            WeatherForecastResult.Unavailable("offline fixture")
+        }
+        val stored = storedWeather(location)
+        assertTrue(subject.saveForecast(stored) is WeatherWriteResult.Updated)
+
+        val fresh = subject.fetchForecast(location) as WeatherForecastResult.Available
+        assertTrue(fresh.fromCache)
+        assertNull(fresh.fallback)
+        assertEquals(0, calls)
+        assertEquals(WeatherDataStatus.CURRENT, fresh.forecast.status(now))
+
+        now = 2000L
+        val fallback = subject.fetchForecast(location) as WeatherForecastResult.Available
+        assertEquals(1, calls)
+        assertTrue(fallback.fromCache)
+        assertEquals(WeatherForecastFallback.UNAVAILABLE, fallback.fallback)
+        assertEquals(stored, fallback.forecast)
+        assertEquals(1000L, fallback.forecast.fetchedAt)
+        assertEquals(1100L, fallback.forecast.current?.time)
+        assertEquals(WeatherDataStatus.STALE, fallback.forecast.status(now))
+        assertNull(fallback.forecast.nearbySample(now))
+        assertEquals(stored, subject.cachedForecast(location.id))
+    }
+
+    @Test fun noCacheReturnsOriginalFailureAndDoesNotCreateForecast() = runBlocking {
+        val failure = WeatherForecastResult.Failure("response fixture")
+        val (subject, location) = forecastFixture({ 2000L }) { failure }
+        assertEquals(failure, subject.fetchForecast(location))
+        assertNull(subject.cachedForecast(location.id))
+    }
+
+    @Test fun rejectedSaveReturnsExplicitErrorWithUnchangedLastGoodForecast() = runBlocking {
+        val (subject, location) = forecastFixture({ 2000L }) { loc ->
+            WeatherForecastResult.Available(storedWeather(loc).copy(sourceName = "conflicting source"))
+        }
+        val stored = storedWeather(location)
+        assertTrue(subject.saveForecast(stored) is WeatherWriteResult.Updated)
+        val result = subject.fetchForecast(location) as WeatherForecastResult.Available
+        assertEquals(WeatherForecastFallback.ERROR, result.fallback)
+        assertEquals(stored, result.forecast)
+        assertEquals(stored, subject.cachedForecast(location.id))
+    }
+
+    @Test fun cancellationDoesNotBecomeAnErrorFallbackOrSaveLateProviderData() = runBlocking {
+        val (subject, location) = forecastFixture({ 2000L }) { loc ->
+            currentCoroutineContext().cancel(CancellationException("cancel refresh fixture"))
+            WeatherForecastResult.Available(storedWeather(loc).copy(fetchedAt = 1500L, validUntil = 2500L))
+        }
+        val stored = storedWeather(location)
+        assertTrue(subject.saveForecast(stored) is WeatherWriteResult.Updated)
+        val operation = async { subject.fetchForecast(location) }
+        assertEquals("cancel refresh fixture", runCatching { operation.await() }.exceptionOrNull()?.message)
+        assertEquals(stored, subject.cachedForecast(location.id))
     }
 
     @Test fun staleObservationCannotOverwriteOrRecreateDeletedRecord() {

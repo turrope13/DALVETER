@@ -253,10 +253,11 @@ fun WeatherScreen(
         location.mapPlaceId != null && confirmedMapPlaces.singleOrNull { it.id == location.mapPlaceId }
             ?.let { matchesWeatherPlace(location, it) } != true
     } == true
-    val forecast = if (showsForecast && selectedLocation != null && loadError == null && initialForecastLocationId == null) {
-        if (mapMismatch) WeatherForecastResult.Unavailable("Связанная точка недоступна или её координаты изменились. Выбери место заново на вкладке «Сейчас».")
+    val forecastRead = if (showsForecast && selectedLocation != null && loadError == null && initialForecastLocationId == null) {
+        if (mapMismatch) ForecastRead(WeatherForecastResult.Unavailable("Связанная точка недоступна или её координаты изменились. Выбери место заново на вкладке «Сейчас»."))
         else rememberForecast(repository, selectedLocation, forecastRefresh)
-    } else null
+    } else ForecastRead(null)
+    val forecast = forecastRead.result
 
     fun applyWrite(result: WeatherWriteResult?, onSuccess: (WeatherSnapshot) -> Unit = {}) {
         when (result) {
@@ -395,7 +396,7 @@ fun WeatherScreen(
                         StatusCard(WeatherDataStatus.UNAVAILABLE, "Выбери сохранённое место MAP или введи населённый пункт. Названия вручную не геокодируются.")
                     } else when (val current = forecast) {
                         is WeatherForecastResult.Available -> {
-                            StatusCard(current.forecast.status(forecastClock), "${if (current.fromCache) "Локальный кэш · " else ""}Источник: ${current.forecast.sourceName} · получено ${formatWeatherTime(current.forecast.fetchedAt)} · ${forecastValidityLabel(current.forecast)} · ${current.forecast.attribution}")
+                            StatusCard(current.forecast.status(forecastClock), forecastStatusDetail(current))
                             val sample = remember(current.forecast, forecastClock) { current.forecast.nearbySample(forecastClock) }
                             if (sample == null) {
                                 Text("Нет свежих значений для этого места. Сохранённые данные можно посмотреть по часам или дням.",
@@ -412,9 +413,9 @@ fun WeatherScreen(
                         is WeatherForecastResult.Failure -> StatusCard(WeatherDataStatus.ERROR, current.message)
                     }
                     if (selectedLocation != null) {
-                        OutlinedButton(onClick = { forecastRefresh++ }, enabled = forecast != null,
+                        OutlinedButton(onClick = { forecastRefresh++ }, enabled = forecast != null && !forecastRead.refreshing,
                             modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
-                            Text("Проверить обновление прогноза")
+                            Text(if (forecastRead.refreshing) "Проверяем обновление…" else "Проверить обновление прогноза")
                         }
                     }
                     OfflineAstronomyPanel(selectedLocation)
@@ -453,7 +454,7 @@ fun WeatherScreen(
                     else when (val result = forecast) {
                         is WeatherForecastResult.Available -> {
                             val status = result.forecast.status(forecastClock)
-                            StatusCard(status, "${if (result.fromCache) "Локальный кэш · " else ""}Источник: ${result.forecast.sourceName} · получено ${formatWeatherTime(result.forecast.fetchedAt)} · ${forecastValidityLabel(result.forecast)} · ${result.forecast.attribution}")
+                            StatusCard(status, forecastStatusDetail(result))
                             val points = if (selectedSection == WeatherSection.HOURLY) result.forecast.hourly else result.forecast.daily
                             var pageIndex by remember(selectedSection, result.forecast) { mutableIntStateOf(0) }
                             val page = remember(points, pageIndex) { forecastPage(points, pageIndex) }
@@ -473,9 +474,9 @@ fun WeatherScreen(
                         is WeatherForecastResult.Failure -> StatusCard(WeatherDataStatus.ERROR, result.message)
                     }
                     if (selectedLocation != null) {
-                        OutlinedButton(onClick = { forecastRefresh++ }, enabled = forecast != null,
+                        OutlinedButton(onClick = { forecastRefresh++ }, enabled = forecast != null && !forecastRead.refreshing,
                             modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
-                            Text("Проверить обновление прогноза")
+                            Text(if (forecastRead.refreshing) "Проверяем обновление…" else "Проверить обновление прогноза")
                         }
                     }
                     Text("Погодные данные не предназначены для решений, связанных с безопасностью. Сверяйся с официальными службами.", modifier = Modifier.padding(top = 12.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -666,16 +667,25 @@ fun WeatherScreen(
     }
 }
 
+private fun forecastStatusDetail(result: WeatherForecastResult.Available): String = buildString {
+    result.fallback?.let { appendLine(it.label) }
+    if (result.fromCache) append("Локальный кэш · ")
+    append("Источник: ${result.forecast.sourceName} · получено ${formatWeatherTime(result.forecast.fetchedAt)}")
+    append(" · ${forecastValidityLabel(result.forecast)} · ${result.forecast.attribution}")
+}
+
+private data class ForecastRead(val result: WeatherForecastResult?, val refreshing: Boolean = false)
+
 @Composable
-private fun rememberForecast(repository: WeatherRepository, location: WeatherLocation, refresh: Int): WeatherForecastResult? {
+private fun rememberForecast(repository: WeatherRepository, location: WeatherLocation, refresh: Int): ForecastRead {
     val requestKey = listOf(location.id, location.mapPlaceId, location.latitude, location.longitude, location.name)
-    var result by remember(repository, requestKey, refresh) { mutableStateOf<WeatherForecastResult?>(null) }
+    // Keep the current place's last result while it refreshes, never across a location change.
+    var completed by remember(repository, requestKey) { mutableStateOf<Pair<Int, WeatherForecastResult>?>(null) }
     LaunchedEffect(repository, requestKey, refresh) {
-        result = withContext(Dispatchers.IO) {
-            repository.fetchForecast(location)
-        }
+        val result = withContext(Dispatchers.IO) { repository.fetchForecast(location) }
+        completed = refresh to result
     }
-    return result
+    return ForecastRead(completed?.second, refreshing = completed?.first != refresh)
 }
 
 @Composable
