@@ -4,6 +4,10 @@ import java.time.LocalDate
 import java.time.YearMonth
 import java.util.Locale
 
+private const val PERCENT_SCALE = 100.0
+private const val MIN_COMPARISON_YEAR = 2
+private const val MAX_COMPARISON_YEAR = 9998
+
 /** Winter belongs to the year containing January and February. */
 enum class JournalActivityPeriod(val label: String, val monthCount: Int, private val first: Int) {
     YEAR("Год", 12, 1),
@@ -33,14 +37,16 @@ data class JournalActivityComparison(
     val recordedOutings: Long? get() = total { it.recorded }
     val previousRecordedOutings: Long? get() = total { it.previousRecorded }
     val difference: Long? get() {
-        val current = recordedOutings ?: return null
-        val previous = previousRecordedOutings ?: return null
-        return current - previous
+        val current = recordedOutings
+        val previous = previousRecordedOutings
+        return if (current != null && previous != null) current - previous else null
     }
     val changePercent: Double? get() {
-        val previous = previousRecordedOutings ?: return null
-        if (previous == 0L) return null
-        return (difference ?: return null).toDouble() * 100.0 / previous
+        val previous = previousRecordedOutings
+        val delta = difference
+        return if (previous != null && previous != 0L && delta != null) {
+            delta.toDouble() * PERCENT_SCALE / previous
+        } else null
     }
 
     private fun total(count: (JournalActivityMonth) -> Int?): Long? =
@@ -74,7 +80,7 @@ fun compareJournalActivity(
     period: JournalActivityPeriod,
     today: LocalDate
 ): JournalActivityComparison {
-    require(year in 2..9998) { "Недопустимый год сравнения." }
+    require(year in MIN_COMPARISON_YEAR..MAX_COMPARISON_YEAR) { "Недопустимый год сравнения." }
     require(outingsByMonth.values.all { it >= 0 })
     require(firstRecordedMonth != null || outingsByMonth.isEmpty())
     require(firstRecordedMonth == null || outingsByMonth.keys.all { it >= firstRecordedMonth })
