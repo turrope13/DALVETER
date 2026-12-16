@@ -3,6 +3,7 @@
 - Date: 2026-12-16 (UTC)
 - Base commit: `8ebff2bdd9d4c63fc9f07615ef762fc7c4ce871c`
 - Working branch: `arena/d9cd02eb-dalveter`
+- Implementation commit: `0dcbc8d`
 - Scope: cooperative cancellation while the offline-center search indexes are built from a local snapshot.
 - Parallel tasks: 0 (no separate agents were available in this session).
 - APK/AAB: not built, as required.
