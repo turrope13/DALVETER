@@ -88,7 +88,24 @@ jobs:
       - name: Check corrected integrity source separately
         run: java -jar "$RUNNER_TEMP/ktlint.jar" app/src/main/java/ru/dikora/app/data/core/IntegritySummary.kt app/src/main/java/ru/dikora/app/data/map/MapViewport.kt app/src/main/java/ru/dikora/app/data/map/RouteDocumentIO.kt app/src/main/java/ru/dikora/app/data/PlaceVisitHistorySource.kt
       - name: Kotlin lint, no auto-format
-        run: java -jar "$RUNNER_TEMP/ktlint.jar" 'app/src/**/*.kt'
+        shell: bash
+        run: |
+          set -euo pipefail
+          status=0
+          java -jar "$RUNNER_TEMP/ktlint.jar" 'app/src/**/*.kt' >"$RUNNER_TEMP/dalveter-ktlint.txt" 2>&1 || status=$?
+          printf 'ktlint exit code: %s; diagnostic lines: ' "$status"
+          wc -l <"$RUNNER_TEMP/dalveter-ktlint.txt"
+          head -n 24 "$RUNNER_TEMP/dalveter-ktlint.txt"
+          tail -n 18 "$RUNNER_TEMP/dalveter-ktlint.txt"
+          exit "$status"
+      - name: Keep full Kotlin style evidence
+        if: failure() && !cancelled()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dalveter-kotlin-style-evidence
+          path: ${{ runner.temp }}/dalveter-ktlint.txt
+          if-no-files-found: ignore
+          retention-days: 7
   integrity-summary:
     runs-on: ubuntu-24.04
     timeout-minutes: 5

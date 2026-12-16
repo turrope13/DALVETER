@@ -77,3 +77,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## CANDIDATE-EMULATOR-001
 - [Отчёт](reports/2026-12-16_CANDIDATE_EMULATOR_001.md): [13/13 UI](https://github.com/turrope13/DALVETER/actions/runs/49817754559), включая перезапуск и базу знаний без сети, на чистом Android 35 (`a809134`, тот же app tree, что в `95667cb`). Временный debug APK без нативного ИИ; физическое устройство, релизный пакет и публикация не проверялись.
+
+## QUALITY-GATE-TRIAGE-001
+- [Отчёт](reports/2026-12-16_QUALITY_GATE_TRIAGE_001.md): отдельная диагностика ktlint без изменения правил или охвата; CI PENDING. MobSFscan не подавлен, minSdk 26 сохранён.
