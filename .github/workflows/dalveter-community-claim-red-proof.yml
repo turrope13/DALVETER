@@ -1,4 +1,3 @@
-# One retry after transient Gradle wrapper download timeout.
 name: DALVETER Community save uncertainty red
 on:
   push:
@@ -15,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: 9da4817a327bb6446a67985109df216816404df9
+          ref: 0b304f6204340f01590cc6558dffe7ca8cba8906
           persist-credentials: false
       - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
         with:
@@ -27,7 +26,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = '9da4817a327bb6446a67985109df216816404df9'
+          test "$(git rev-parse HEAD)" = '0b304f6204340f01590cc6558dffe7ca8cba8906'
           git rev-parse HEAD
           args=(--no-daemon --console=plain -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 :app:testDebugUnitTest --tests ru.dikora.app.ui.CommunityDraftSaveClaimUiTest)
           bash gradlew "${args[@]}" --dry-run | tee "$RUNNER_TEMP/community-tasks.txt"
