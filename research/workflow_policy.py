@@ -6,9 +6,53 @@ from pathlib import Path
 ACTION=re.compile(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_./-]+)?@[a-f0-9]{40}\Z")
 DIRECT_GRADLE=re.compile(r"(?m)^\s*(?:(?:bash|sh)\s+)?(?:\./)?(?:gradlew|gradle)(?:\s|$)")
 ALLOWED_RUNNERS={"ubuntu-latest","ubuntu-24.04"}
+NATIVE_PARITY_WORKFLOW = "dalveter-ai-studio-native-parity.yml"
+NATIVE_PARITY_REFS = frozenset({
+    "validation/overnight-data-integrity-20261216",
+    "validation/overnight-integrated-candidate-20261217",
+    "validation/overnight-field-weather-map-20261217",
+    "validation/overnight-preparation-restore-20261217",
+    "validation/overnight-privacy-journal-20261217",
+})
+FULL_ANDROID_SOURCE = (
+    "bash gradlew --no-daemon --continue --console=plain -PdalveterNativeAi=false "
+    "-ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 "
+    ":app:testDebugUnitTest :app:lintDebug"
+)
+BACKUP_DOCUMENT_SOURCE = (
+    "bash gradlew --no-daemon --console=plain -PdalveterNativeAi=false "
+    "-ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 "
+    ":app:testDebugUnitTest --tests ru.dikora.app.data.backup.BackupArchiveDocumentTest "
+    "--tests ru.dikora.app.data.backup.BackupArchiveTest"
+)
+MANIFEST_SOURCE = (
+    "bash gradlew --no-daemon --console=plain -PdalveterNativeAi=false "
+    ":app:processDebugMainManifest"
+)
+
+def reviewed_source_pair(command, task_graph_path):
+    """Return the two exact accepted shell lines; a runtime argument array is never an allowance."""
+    return frozenset((command, f"{command} --dry-run | tee {task_graph_path}"))
+
+
 # Dedicated Android workflows are authorized; source-only jobs remain restricted.
 # Match the exact reviewed command lines, not merely a filename or task substring.
 ANDROID_GRADLE_LINES = {
+    (NATIVE_PARITY_WORKFLOW, "android-native"): {
+        "bash gradlew --no-daemon -PdalveterNativeAi=true -PdalveterNativeAbi=arm64-v8a :app:assembleDebug",
+    },
+    ("dalveter-backup-document.yml", "backup-document"): reviewed_source_pair(
+        BACKUP_DOCUMENT_SOURCE, '"$RUNNER_TEMP/backup-document-tasks.txt"'
+    ),
+    ("dalveter-candidate-manifest.yml", "candidate-manifest"): reviewed_source_pair(
+        MANIFEST_SOURCE, "candidate-manifest-evidence/gradle-tasks.txt"
+    ),
+    ("dalveter-candidate-quality.yml", "android-source-only"): reviewed_source_pair(
+        FULL_ANDROID_SOURCE, '"$RUNNER_TEMP/candidate-tasks.txt"'
+    ),
+    ("dalveter-field-reliability-validation.yml", "android-source-only"): reviewed_source_pair(
+        FULL_ANDROID_SOURCE, '"$RUNNER_TEMP/candidate-tasks.txt"'
+    ),
     ("dalveter-emulator-smoke.yml", "emulator"): {
         "bash gradlew --no-daemon -PdalveterNativeAi=false :app:assembleDebug",
     },
@@ -32,6 +76,16 @@ def inspect(doc, workflow_name=None):
     if isinstance(events,str): events=[events]
     if "pull_request_target" in events:
         issues.append("Forbidden pull_request_target")
+    if workflow_name == NATIVE_PARITY_WORKFLOW:
+        push = events.get("push") if isinstance(events, dict) else None
+        branches = push.get("branches") if isinstance(push, dict) else None
+        if not (
+            isinstance(events, dict) and set(events) == {"push"}
+            and isinstance(push, dict) and set(push) == {"branches"}
+            and isinstance(branches, list) and branches
+            and all(isinstance(ref, str) and ref in NATIVE_PARITY_REFS for ref in branches)
+        ):
+            issues.append("Native parity must use only its reviewed validation branch push refs")
     for name, job in doc.get("jobs",{}).items():
         if job.get("runs-on") not in ALLOWED_RUNNERS:
             issues.append(name+": unexpected runner")
@@ -42,6 +96,12 @@ def inspect(doc, workflow_name=None):
         for step in job.get("steps",[]):
             uses=step.get("uses")
             if uses:
+                if workflow_name == NATIVE_PARITY_WORKFLOW:
+                    action = uses.split("@", 1)[0].casefold()
+                    if action == "actions/upload-artifact":
+                        issues.append(name+": native parity must not upload artifacts")
+                    elif action != "actions/checkout":
+                        issues.append(name+": native parity only permits the pinned checkout action")
                 if not ACTION.fullmatch(uses):
                     issues.append(name+": action not pinned by full SHA")
                 if uses.startswith("actions/checkout@") and step.get("with",{}).get("persist-credentials")!="false":

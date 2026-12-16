@@ -1,5 +1,6 @@
 import unittest
 import importlib.util
+from pathlib import Path
 from workflow_policy import inspect, parse_workflow
 def fixture():
     return {"permissions":{"contents":"read"},"on":{"push":{}},
@@ -67,6 +68,73 @@ class WorkflowParserTests(unittest.TestCase):
         for text in ("x: !unknown value", "x: &a [*a]", "x: &a value\ny: *a", "x: {<<: {a: b}}"):
             with self.assertRaises(ValueError):
                 parse_workflow(text)
+
+@unittest.skipUnless(importlib.util.find_spec("yaml"), "PyYAML is installed in workflow-review")
+class ConfiguredAndroidWorkflowPolicyTests(unittest.TestCase):
+    native = "dalveter-ai-studio-native-parity.yml"
+    files = (
+        native,
+        "dalveter-backup-document.yml",
+        "dalveter-candidate-manifest.yml",
+        "dalveter-candidate-quality.yml",
+        "dalveter-field-reliability-validation.yml",
+    )
+
+    def load_checked_in(self, name):
+        path = Path(__file__).resolve().parents[1] / ".github" / "workflows" / name
+        return parse_workflow(path.read_text(encoding="utf-8"))
+
+    def test_existing_reviewed_gradle_workflows_pass_policy(self):
+        for name in self.files:
+            with self.subTest(workflow=name):
+                self.assertEqual(inspect(self.load_checked_in(name), name), [])
+
+    def test_full_source_only_command_disallows_packaging_or_arbitrary_args(self):
+        for replacement in (
+            'bash gradlew "${args[@]}"',
+            "bash gradlew --no-daemon -PdalveterNativeAi=false :app:assembleDebug",
+            "bash gradlew --no-daemon :app:bundleRelease",
+        ):
+            with self.subTest(replacement=replacement):
+                name = "dalveter-field-reliability-validation.yml"
+                doc = self.load_checked_in(name)
+                steps = doc["jobs"]["android-source-only"]["steps"]
+                step = next(step for step in steps if step.get("name", "").startswith("Full Android JVM"))
+                step["run"] += "\n" + replacement
+                self.assertIn(
+                    "android-source-only: unreviewed Gradle command in Android workflow",
+                    inspect(doc, name),
+                )
+
+    def test_native_cannot_extend_to_other_refs_events_or_upload(self):
+        for change in ("main", "tag", "pr", "dispatch", "upload", "release", "x86"):
+            with self.subTest(change=change):
+                doc = self.load_checked_in(self.native)
+                steps = doc["jobs"]["android-native"]["steps"]
+                if change == "main":
+                    doc["on"]["push"]["branches"].append("main")
+                elif change == "tag":
+                    doc["on"]["push"]["tags"] = ["release-*"]
+                elif change in ("pr", "dispatch"):
+                    doc["on"]["pull_request" if change == "pr" else "workflow_dispatch"] = {}
+                elif change == "upload":
+                    steps.append({"uses": "actions/upload-artifact@" + "a" * 40})
+                else:
+                    step = next(step for step in steps if step.get("name", "").startswith("Compile ARM64"))
+                    old, new = (":app:assembleDebug", ":app:assembleRelease") if change == "release" else ("-PdalveterNativeAbi=arm64-v8a", "-PdalveterNativeAbi=x86_64")
+                    step["run"] = step["run"].replace(old, new)
+                expected = (
+                    "Native parity must use only its reviewed validation branch push refs"
+                    if change in ("main", "tag", "pr", "dispatch") else
+                    "android-native: native parity must not upload artifacts" if change == "upload" else
+                    "android-native: unreviewed Gradle command in Android workflow"
+                )
+                self.assertIn(expected, inspect(doc, self.native))
+
+    def test_gradle_allowance_does_not_follow_job_rename(self):
+        doc = self.load_checked_in(self.native)
+        doc["jobs"]["other"] = doc["jobs"].pop("android-native")
+        self.assertIn("other: direct Gradle invocation not allowed in source lab", inspect(doc, self.native))
 
 if __name__=="__main__":
     unittest.main()

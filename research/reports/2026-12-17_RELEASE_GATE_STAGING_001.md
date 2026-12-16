@@ -1,0 +1,10 @@
+# DALVETER — перенос проверок для будущей интеграции
+
+Точная основа #85: `1a2b0f94674da7feb41754b9ed85dab75d198606`. Перенесены проверенные изменения из [#78](https://github.com/turrope13/DALVETER/pull/78) и [#84](https://github.com/turrope13/DALVETER/pull/84), не приложение или notices #92. Для изменений сверены Git blobs с исходной версией базы #76; у двух файлов с развитием веток подтверждено, что последующие отличия только в списках refs. Эта ветка не адресована в main.
+
+- Package-free JVM/Lint + host workflow получает обычный PR-триггер для `main` без `paths`, сохраняя все пять действующих push refs и предыдущие path filters. Временный verification ref из #78 не перенесён. Триггер непривилегированный, checkout без persist-credentials; job dry-run/outputs guards не изменены.
+- Два унаследованных debug APK jobs ограничены своим полным старым списком refs; это не включает main, tags, новый staging ref. Upload не запускается при обычном тесте этого кандидата, права доступа не повышены.
+- Четыре source-only job сохранили точные команды и границы из #84. Native parity workflow **побайтно не меняли**: проверяющий allowlist только подогнан к пяти уже существующим refs (добавлены `validation/overnight-preparation-restore-20261217`, `validation/overnight-privacy-journal-20261217`). По-прежнему запрещены другие события/refs, release/иная ABI и upload в native parity.
+- Static Lab/actionlint/Zizmor: PENDING. Для этой стадии не запускаются Gradle, APK/AAB, устройство, расходы, release, публикация или график. Фактический PR в main не открывался; обязательные статусы и enforcement требуют отдельной проверки и настройки, не входят в этот драфт.
+
+Предыдущие точные доказательства: [#78 package-free demo](https://github.com/turrope13/DALVETER/actions/runs/49917735902), [#84 workflow policy](https://github.com/turrope13/DALVETER/actions/runs/49920185384), [Lab exact #84](https://github.com/turrope13/DALVETER/actions/runs/49920451275). Они не подменяют проверку объединённого дерева.
