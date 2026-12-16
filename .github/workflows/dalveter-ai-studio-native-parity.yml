@@ -1,0 +1,55 @@
+name: DALVETER candidate native ARM64 verification
+on:
+  push:
+    branches: [validation/ai-studio-native-parity-20261216]
+permissions:
+  contents: read
+jobs:
+  android-native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify Android toolchain and pinned source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          test -x "${JAVA_HOME_17_X64:?}/bin/java"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          sdk_root="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          test -d "$sdk_root"
+          manager="$sdk_root/cmdline-tools/latest/bin/sdkmanager"
+          if [[ ! -x "$manager" ]]; then manager=$(command -v sdkmanager); fi
+          missing=()
+          test -s "$sdk_root/platforms/android-35/android.jar" || missing+=('platforms;android-35')
+          test -x "$sdk_root/build-tools/35.0.0/zipalign" || missing+=('build-tools;35.0.0')
+          test -s "$sdk_root/ndk/26.3.11579264/source.properties" || missing+=('ndk;26.3.11579264')
+          test -x "$sdk_root/cmake/3.22.1/bin/cmake" || missing+=('cmake;3.22.1')
+          if (( ${#missing[@]} )); then "$manager" --sdk_root="$sdk_root" --install "${missing[@]}"; fi
+          grep -Eq '^Pkg[.]Revision[[:space:]]*=[[:space:]]*26[.]3[.]11579264[[:space:]]*$' "$sdk_root/ndk/26.3.11579264/source.properties"
+          "$sdk_root/cmake/3.22.1/bin/cmake" --version
+          echo "ANDROID_HOME=$sdk_root" >> "$GITHUB_ENV"
+          bash scripts/ci/provision-llama-source.sh
+      - name: Run native verification and policy regressions
+        run: bash scripts/ci/test-native-verification.sh
+      - name: Compile ARM64 diagnostic build and verify JNI and 16 KB alignment
+        shell: bash
+        run: |
+          set -euo pipefail
+          java -version
+          bash gradlew --no-daemon -PdalveterNativeAi=true -PdalveterNativeAbi=arm64-v8a :app:assembleDebug
+          apk=app/build/outputs/apk/debug/app-debug.apk
+          test -s "$apk"
+          libs="$RUNNER_TEMP/native-evidence"
+          mkdir -p "$libs"
+          unzip -q "$apk" 'lib/arm64-v8a/*.so' -d "$libs"
+          bash scripts/check-native-jni.sh "$libs"
+          "$ANDROID_HOME/build-tools/35.0.0/zipalign" -c -P 16 -v 4 "$apk"
+          sha256sum "$apk"
+          test ! -d app/build/outputs/bundle

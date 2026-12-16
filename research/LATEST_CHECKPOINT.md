@@ -149,3 +149,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## FIELD-RELIABILITY-HANDOFF-002 · 22:02 МСК
 - [Сводка проверки](reports/2026-12-16_FIELD_RELIABILITY_HANDOFF_002.md): PR №57 отдельно; целевой host job PASS, Android JVM/Lint и эмулятор жеста идут. Отдельный допуск совместимости при откате. В основном кандидате только обновлена карта выпуска.
+
+## AI-STUDIO-NATIVE-PARITY-001 · 23:05 МСК
+- [Отчёт](reports/2026-12-16_AI_STUDIO_NATIVE_PARITY_001.md): запускается ARM64 debug-проверка текущего кандидата с NDK в отдельной ветке; AI Studio остаётся для ревью, усечённый импорт не отправлялся в GitHub. Приложение, main и релиз не изменены.
