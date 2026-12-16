@@ -1,0 +1,3 @@
+# UNIFIED-GROK-CHATGPT-001
+
+Owner directed takeover of Grok track. Base 67eccfdb9b85360b232b9f01e0bd0cabaf7847e9 (PR #33). Reviewed and combined independent PRs #25 BMP, #28 HEIF, #32 PNG, #34 WebP, #35 JPEG; none is cumulative. Preserved original reports. Fixed JPEG signed-byte arithmetic and replaced impossible 100001 width fixture with representable 20000x20000 pixel-budget violation; added 256x128 regression. Prior BMP/HEIF/PNG Android and Detekt PASS; WebP/JPEG Detekt PASS, Android pending at review. Combined Android/host/Detekt pending. No main merge. Structural probes not full decoders. Further review required for BMP DIB variants, PNG depth/color combinations, HEIF metadata. No paid resources.

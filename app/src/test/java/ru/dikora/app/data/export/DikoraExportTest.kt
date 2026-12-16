@@ -173,6 +173,30 @@ class DikoraExportTest {
         assertProbeRejects(webpFile(animated + image))
     }
 
+    @Test fun bmpProbeRejectsUnsafeGeometryAndCompression() {
+        val valid = bmpFile(width = 2, height = 2, compression = 0)
+        assertEquals(ExportImageFormat.BMP, ExportImageVerifier.probe(source(valid)))
+        assertProbeRejects(bmpFile(width = 200_000, height = 2, compression = 0))
+        assertProbeRejects(bmpFile(width = 2, height = 2, compression = 1))
+    }
+
+    @Test fun webpProbeRejectsOversizedCanvasAndReservedFlags() {
+        val image = webpChunk("VP8 ", byteArrayOf(1, 2, 3, 4))
+        val huge = ByteArray(10)
+        huge[4] = 0xff.toByte(); huge[5] = 0xff.toByte(); huge[6] = 0xff.toByte()
+        assertProbeRejects(webpFile(webpChunk("VP8X", huge) + image))
+        val reserved = ByteArray(10)
+        reserved[0] = 0x80.toByte()
+        assertProbeRejects(webpFile(webpChunk("VP8X", reserved) + image))
+    }
+
+    @Test fun jpegProbeRejectsOversizedFrame() {
+        assertEquals(ExportImageFormat.JPEG, ExportImageVerifier.probe(source(jpegFrame(2, 2))))
+        assertProbeRejects(jpegFrame(20_000, 20_000))
+        assertProbeRejects(jpegFrame(0, 2))
+        assertEquals(ExportImageFormat.JPEG, ExportImageVerifier.probe(source(jpegFrame(256, 128))))
+    }
+
     @Test fun jpegProbeRequiresACompletedScan() {
         val image = jpegBytes()
         assertEquals(ExportImageFormat.JPEG, ExportImageVerifier.probe(source(image)))
@@ -192,6 +216,20 @@ class DikoraExportTest {
         org.junit.Assert.assertThrows(UnsupportedExportImageException::class.java) {
             ExportImageVerifier.probe(misleading)
         }
+    }
+
+    @Test fun pngProbeRejectsUnsafeIhdrGeometry() {
+        val original = pngBytes()
+        assertEquals(ExportImageFormat.PNG, ExportImageVerifier.probe(source(original)))
+        val huge = original.copyOf()
+        // IHDR width is the first 4 payload bytes after the 8-byte signature and 8-byte chunk header.
+        huge[16] = 0; huge[17] = 0x01; huge[18] = 0x86.toByte(); huge[19] = 0xa1.toByte()
+        val crc = java.util.zip.CRC32()
+        crc.update(huge, 12, 4 + 13)
+        val value = crc.value.toInt()
+        huge[29] = (value ushr 24).toByte(); huge[30] = (value ushr 16).toByte()
+        huge[31] = (value ushr 8).toByte(); huge[32] = value.toByte()
+        assertProbeRejects(huge)
     }
 
     @Test fun pngProbeVerifiesEveryChunkCrc() {
@@ -231,7 +269,7 @@ class DikoraExportTest {
     }
 
     @Test fun isoBmffBrandSelectionDoesNotConfuseAvifMif1OrAllowAmbiguousBrands() {
-        val avifWithGenericHeifCompatibleBrand = source(isoFtyp("avif", "avif", "mif1"))
+        val avifWithGenericHeifCompatibleBrand = source(stillImage(isoFtyp("avif", "avif", "mif1")))
         assertEquals(ExportImageFormat.AVIF, ExportImageVerifier.probe(avifWithGenericHeifCompatibleBrand))
         val ambiguous = source(isoFtyp("avif", "mif1", "heic"))
         assertRejectedProbe(ambiguous)
@@ -503,6 +541,38 @@ class DikoraExportTest {
         return out
     }
 
+
+    private fun bmpFile(width: Int, height: Int, compression: Int): ByteArray {
+        val dib = 40
+        val pixelOffset = 14 + dib
+        val size = pixelOffset + 4
+        val out = ByteArray(size)
+        out[0] = 'B'.code.toByte(); out[1] = 'M'.code.toByte()
+        out[2] = size.toByte(); out[3] = (size ushr 8).toByte()
+        out[4] = (size ushr 16).toByte(); out[5] = (size ushr 24).toByte()
+        out[10] = pixelOffset.toByte(); out[11] = (pixelOffset ushr 8).toByte()
+        out[14] = dib.toByte()
+        out[18] = width.toByte(); out[19] = (width ushr 8).toByte()
+        out[20] = (width ushr 16).toByte(); out[21] = (width ushr 24).toByte()
+        out[22] = height.toByte(); out[23] = (height ushr 8).toByte()
+        out[24] = (height ushr 16).toByte(); out[25] = (height ushr 24).toByte()
+        out[26] = 1
+        out[28] = 24
+        out[30] = compression.toByte()
+        return out
+    }
+
+    private fun jpegFrame(width: Int, height: Int): ByteArray {
+        val sof = byteArrayOf(
+            0xff.toByte(), 0xc0.toByte(), 0x00, 0x0b, 0x08,
+            (height ushr 8).toByte(), height.toByte(),
+            (width ushr 8).toByte(), width.toByte(),
+            0x01, 0x01, 0x11,
+        )
+        val sos = byteArrayOf(0xff.toByte(), 0xda.toByte(), 0x00, 0x08, 0x01, 0x01, 0x00, 0x00, 0x3f, 0x00)
+        return byteArrayOf(0xff.toByte(), 0xd8.toByte()) + sof + sos + byteArrayOf(0xff.toByte(), 0xd9.toByte())
+    }
+
     private fun assertProbeRejects(bytes: ByteArray) = assertRejectedProbe(source(bytes))
     private fun assertRejectedProbe(source: DikoraExportSource) {
         runCatching { ExportImageVerifier.probe(source) }
@@ -512,6 +582,21 @@ class DikoraExportTest {
     private fun assertRejected(bytes: ByteArray, mime: String, path: String) {
         runCatching { ExportImageVerifier.validate(source(bytes), mime, path) }
             .onSuccess { throw AssertionError("Expected truncated or unsupported image to be rejected.") }
+    }
+
+    private fun stillImage(ftyp: ByteArray): ByteArray {
+        val meta = ByteArray(8)
+        meta[3] = 8
+        "meta".toByteArray(Charsets.US_ASCII).copyInto(meta, 4)
+        return ftyp + meta
+    }
+
+    @Test fun heifProbeRequiresOneMetaAndRejectsVideo() {
+        val image = stillImage(isoFtyp("heic", "heic", "mif1"))
+        assertEquals(ExportImageFormat.HEIC, ExportImageVerifier.probe(source(image)))
+        assertProbeRejects(isoFtyp("heic", "heic", "mif1"))
+        val video = image + byteArrayOf(0, 0, 0, 8, 'm'.code.toByte(), 'o'.code.toByte(), 'o'.code.toByte(), 'v'.code.toByte())
+        assertProbeRejects(video)
     }
 
     private fun isoFtyp(major: String, vararg compatible: String): ByteArray {

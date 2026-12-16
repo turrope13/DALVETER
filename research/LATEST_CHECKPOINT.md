@@ -119,3 +119,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## GPX-UI-CANCEL-001
 - [Report](reports/2026-12-16_GPX_UI_CANCEL_001.md). Wire composition coroutine cancellation into reviewed GPX export. Parent host and Detekt PASS. Android/Detekt pending.
+
+## UNIFIED-GROK-CHATGPT-001
+- [Report](reports/2026-12-16_UNIFIED_GROK_CHATGPT_001.md). Combined five independent Grok export patches with ChatGPT map track; corrected JPEG unsigned dimensions and fixture. CI pending.
