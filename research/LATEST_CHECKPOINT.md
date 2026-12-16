@@ -23,3 +23,6 @@
 
 ## INTEGRATION-CANDIDATE-001
 - New candidate branch development/release-integration-20261216; source parents f11d049254f1a454a4ee85d821093ad302a5478a, 704388cdec4ca87ea7a1d7a96cc8ae87e993c26b, fef1229f74207641e36865d8aa5145d6c2bf23dc. [Integration report](reports/2026-12-16_INTEGRATION_CANDIDATE_001.md). CI pending, no changes to main. Next: same-SHA validation and security gate repairs.
+
+## TOOL-DISCOVERY-POLICY-001
+Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandatory discovery, verification, integration and real use of free tools. No installs or application code changes in this documentation cycle. Historical records retained. CI on 1102ae8b93dd7139fe9370845480774dc9bd4ac5 unaffected.

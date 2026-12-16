@@ -1,0 +1,2 @@
+# TOOL-DISCOVERY-POLICY-001
+Source 1102ae8b93dd7139fe9370845480774dc9bd4ac5. User removed Figma and requested search/integration/use of alternative tools. Updated R09/R10, mandatory per-task discovery cycle, AGENTS and cross-chat policy. Removed dependent tool rows from active policy. Earlier pause superseded. No application changes, external installations or new runtime tests. Historical documents retained. Candidate tools require independent verification. Existing CI not interrupted.
