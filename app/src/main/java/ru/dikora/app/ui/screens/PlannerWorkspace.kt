@@ -8,6 +8,7 @@ import ru.dikora.app.data.planner.PlannerStatus
 import ru.dikora.app.data.planner.PlannerTripType
 import ru.dikora.app.data.core.LocalTextQuery
 import ru.dikora.app.data.gear.GearCondition
+import ru.dikora.app.data.gear.gearTripReviewDate
 import ru.dikora.app.data.planner.visiblePlannerOutings
 import ru.dikora.app.data.planner.PlannerOutingSummary
 import ru.dikora.app.data.gear.GearItem
@@ -54,14 +55,15 @@ internal data class PlannerPreparationProgress(
     val missingGearCount: Int = 0,
     val unresolvedKitCount: Int = 0,
     val invalidChecklistCount: Int = 0,
-    val repairGearCount: Int = 0
+    val repairGearCount: Int = 0,
+    val dateReviewGearCount: Int = 0
 ) {
     val completedWork: Int get() = completedTasks + completedRequiredItems + checkedGear + packedGear
     val totalWork: Int get() = totalTasks + totalRequiredItems + selectedGear * 2
     val fraction: Float get() = if (totalWork == 0 || unresolvedKitCount > 0 || invalidChecklistCount > 0) 0f else (completedWork.toFloat() / totalWork).coerceIn(0f, 1f)
     val percent: Int? get() = if (totalWork == 0 || unresolvedKitCount > 0 || invalidChecklistCount > 0) null
         else (completedWork.toLong() * 100 / totalWork).toInt().coerceIn(0, 100)
-    val hasIncomplete: Boolean get() = completedWork < totalWork || missingGearCount > 0 || unresolvedKitCount > 0 || invalidChecklistCount > 0 || repairGearCount > 0
+    val hasIncomplete: Boolean get() = completedWork < totalWork || missingGearCount > 0 || unresolvedKitCount > 0 || invalidChecklistCount > 0 || repairGearCount > 0 || dateReviewGearCount > 0
 }
 
 /** Only fully evaluable plans contribute; unknown and empty checklists are not zero or 100%. */
@@ -70,12 +72,14 @@ internal fun averagePlannerPreparationProgress(progress: List<PlannerPreparation
 
 /** Immutable, per-read index. Duplicate catalog IDs remain ambiguous even when rows match. */
 internal class PlannerPreparationIndex(kits: List<GearKit>, items: List<GearItem>,
-    states: Map<PlannerGearPreparationKey, PlannerGearPreparationState>) {
+    states: Map<PlannerGearPreparationKey, PlannerGearPreparationState>,
+    private val zone: ZoneId = ZoneId.systemDefault(),
+    private val today: LocalDate = LocalDate.now(zone)) {
     private val kitById = kits.groupBy { it.id }.mapNotNull { (id, rows) ->
         rows.singleOrNull()?.takeIf { id.isNotBlank() }?.let { id to it.itemIds.toSet() }
     }.toMap()
     private val stocked = items.groupBy { it.id }.mapNotNull { (id, rows) ->
-        rows.singleOrNull()?.takeIf { id.isNotBlank() && it.quantity > 0 }?.let { id to it.condition }
+        rows.singleOrNull()?.takeIf { id.isNotBlank() && it.quantity > 0 }?.let { id to it }
     }.toMap()
     private val marksByPlan = states.entries.groupBy { it.key.planId }.mapValues { (_, entries) ->
         entries.associate { it.key.gearItemId to it.value }
@@ -91,6 +95,8 @@ internal class PlannerPreparationIndex(kits: List<GearKit>, items: List<GearItem
         val marks = marksByPlan[plan.id].orEmpty()
         val selected = kitIds.flatMap { kitById[it].orEmpty() }.toSet() + marks.filterValues { it.isSelected }.keys
         val available = selected.filter { it in stocked }
+        val plannedEnd = gearTripReviewDate(plan.startsAt, plan.durationMinutes, zone)
+        val reviewThrough = maxOf(today, plannedEnd ?: today)
         return PlannerPreparationProgress(
             completedTasks = checklistTasks.count { it.isCompleted }, totalTasks = checklistTasks.size,
             completedRequiredItems = requiredItems.count { it.isCompleted }, totalRequiredItems = requiredItems.size,
@@ -99,7 +105,12 @@ internal class PlannerPreparationIndex(kits: List<GearKit>, items: List<GearItem
             missingGearCount = selected.size - available.size,
             unresolvedKitCount = kitIds.count { it !in kitById },
             invalidChecklistCount = plan.checklist.size - validChecklist.size,
-            repairGearCount = available.count { stocked[it] == GearCondition.REPAIR }
+            repairGearCount = available.count { stocked.getValue(it).condition == GearCondition.REPAIR },
+            dateReviewGearCount = available.count { id ->
+                val care = stocked.getValue(id).care
+                care.expiresOn?.let { it <= reviewThrough } == true ||
+                    care.serviceOn?.let { it <= reviewThrough } == true
+            }
         )
     }
 }

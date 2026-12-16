@@ -3,6 +3,7 @@ package ru.dikora.app.ui
 import org.junit.Assert.*
 import org.junit.Test
 import java.time.LocalDate
+import java.time.ZoneOffset
 import ru.dikora.app.data.gear.GearCare
 import ru.dikora.app.data.gear.GearCategory
 import ru.dikora.app.data.gear.GearCondition
@@ -13,6 +14,7 @@ import ru.dikora.app.data.planner.*
 import ru.dikora.app.ui.screens.plannerPreparationProgress
 import ru.dikora.app.ui.screens.averagePlannerPreparationProgress
 import ru.dikora.app.ui.screens.PlannerPreparationProgress
+import ru.dikora.app.ui.screens.PlannerPreparationIndex
 
 class PlannerPreparationIntegrityTest {
     private val plan = PlannerPlan("p", "Выезд", PlannerTripType.REST, 1000L, 60, null,
@@ -31,7 +33,52 @@ class PlannerPreparationIntegrityTest {
         assertEquals(1, progress.selectedGear)
         assertEquals(1, progress.packedGear)
         assertEquals(100, progress.percent)
+        assertEquals(1, progress.dateReviewGearCount)
         assertTrue("A packed/checked item with recorded overdue care still requires attention", progress.hasIncomplete)
+    }
+
+
+    @Test fun dueOnLastDayCountsButLaterCareAndUnselectedKitDoNot() {
+        val today = LocalDate.of(2026, 12, 17)
+        val lastDay = today.plusDays(2)
+        val zone = ZoneOffset.UTC
+        val trip = plan.copy(startsAt = today.plusDays(1).atTime(23, 59).toInstant(zone).toEpochMilli(),
+            durationMinutes = 1)
+        val item = GearItem("a", "Аптечка", GearCategory.CAMPING, GearDirection.UNIVERSAL,
+            null, null, null, null, GearCondition.GOOD, null, 1, "", "", 1L, 1L,
+            GearCare(expiresOn = lastDay.plusDays(1), serviceOn = lastDay))
+        val unused = item.copy(id = "not-selected", care = GearCare(expiresOn = today.minusDays(1)))
+        val kits = listOf(GearKit("kit", "Ночной комплект", listOf("a"), false),
+            GearKit("other", "Не выбран", listOf(unused.id), false))
+        val states = mapOf(PlannerGearPreparationKey("p", "a") to
+            PlannerGearPreparationState(isChecked = true, isPacked = true))
+        val edge = PlannerPreparationIndex(kits, listOf(item, unused), states, zone, today).progress(trip)
+        assertEquals(1, edge.dateReviewGearCount)
+        assertTrue(edge.hasIncomplete)
+        assertEquals(100, edge.percent)
+
+        val later = PlannerPreparationIndex(kits, listOf(item.copy(care = item.care.copy(serviceOn = lastDay.plusDays(1))),
+            unused), states, zone, today).progress(trip)
+        assertEquals(0, later.dateReviewGearCount)
+        assertFalse(later.hasIncomplete)
+        assertEquals(100, later.percent)
+    }
+
+    @Test fun activePastTripStillFlagsDatesReachedToday() {
+        val today = LocalDate.of(2026, 12, 17)
+        val zone = ZoneOffset.UTC
+        val started = plan.copy(startsAt = today.minusDays(2).atStartOfDay().toInstant(zone).toEpochMilli(),
+            status = PlannerStatus.IN_PROGRESS)
+        val item = GearItem("a", "Аптечка", GearCategory.CAMPING, GearDirection.UNIVERSAL,
+            null, null, null, null, GearCondition.GOOD, null, 1, "", "", 1L, 1L,
+            GearCare(expiresOn = today))
+        val states = mapOf(PlannerGearPreparationKey("p", "a") to
+            PlannerGearPreparationState(isSelected = true, isChecked = true, isPacked = true))
+        val review = PlannerPreparationIndex(emptyList(), listOf(item), states, zone, today)
+            .progress(started.copy(gearKitIds = emptyList()))
+        assertEquals(1, review.dateReviewGearCount)
+        assertEquals(100, review.percent)
+        assertTrue(review.hasIncomplete)
     }
 
     @Test fun missingKitCannotMarkPreparationComplete() {
