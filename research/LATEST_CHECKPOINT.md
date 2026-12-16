@@ -104,3 +104,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## WEBP-STATIC-QUALITY-001
 - [Отчёт](reports/2026-12-16_WEBP_STATIC_QUALITY_001.md): сравнение двух отчётов Detekt с подтверждёнными SHA, изоляция разбора WebP и регрессия выравнивания блоков. Проверки нового SHA: PENDING. Правила, базовый порог и версия Android сохранены.
+
+## DETEKT-ARTIFACT-DIFF-001
+- [Отчёт](reports/2026-12-16_DETEKT_ARTIFACT_DIFF_001.md): 3/3 локальных теста и проверка реальных CI-архивов. На `edacb4cb6b6e941eea0072660b68d6ea29555578` на 35 меньше сообщений Detekt, по отдельным правилам допуск ещё FAIL; Android JVM прогон проверяется. Следующая работа: проверить резервные архивы по точным находкам, без ослабления fail-closed.
