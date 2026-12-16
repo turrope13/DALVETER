@@ -395,6 +395,22 @@ class DikoraExportTest {
         } finally { temp.deleteRecursively() }
     }
 
+    @Test fun validationUsesOneSnapshotForStructureDecodeAndDigest() {
+        val original = jpegBytes()
+        var opens = 0
+        val changing = object : DikoraExportSource {
+            override fun isAvailable() = true
+            override fun open(): InputStream {
+                opens++
+                return ByteArrayInputStream(if (opens == 1) original else byteArrayOf(1))
+            }
+        }
+        val result = ExportImageVerifier.validate(changing, "image/jpeg", "photos/0001.jpg")
+        assertEquals(1, opens)
+        assertEquals(original.size.toLong(), result.byteCount)
+        assertTrue(result.sha256.contentEquals(java.security.MessageDigest.getInstance("SHA-256").digest(original)))
+    }
+
     @Test fun sourceMutationAfterPreflightIsDetectedDuringZipCopy() {
         val directory = Files.createTempDirectory("dikora-source-mutation").toFile()
         val source = File(directory, "source.jpg").apply { writeBytes(jpegBytes()) }
@@ -419,7 +435,7 @@ class DikoraExportTest {
             override fun isAvailable() = true
             override fun open(): InputStream {
                 opens++
-                if (opens < 3) return ByteArrayInputStream(valid)
+                if (opens < 2) return ByteArrayInputStream(valid)
                 return object : InputStream() {
                     var offset = 0
                     override fun read(): Int {

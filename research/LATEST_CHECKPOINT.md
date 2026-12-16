@@ -95,3 +95,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## JPEG-STREAM-001
 - [Report](reports/2026-12-16_JPEG_STREAM_001.md). Stream JPEG structural probe without full encoded allocation; check actual EOF, add regression. Android and Detekt pending. No main merge.
+
+## EXPORT-SNAPSHOT-001
+- [Report](reports/2026-12-16_EXPORT_SNAPSHOT_001.md). Single bounded source snapshot for structural probe, decoder and digest; copy still independently verifies hash. Android/Detekt pending.

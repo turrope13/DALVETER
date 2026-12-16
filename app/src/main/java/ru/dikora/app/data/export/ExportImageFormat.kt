@@ -5,7 +5,6 @@ import android.graphics.BitmapFactory
 import android.graphics.ImageDecoder
 import android.os.Build
 import java.io.BufferedInputStream
-import java.io.FilterInputStream
 import java.io.IOException
 import java.io.InputStream
 import java.security.MessageDigest
@@ -63,32 +62,31 @@ object ExportImageVerifier {
         val fileLength = source.lengthBytes()
         checkEncodedLength(fileLength)
         if (fileLength == 0L) throw EmptyExportPhotoException("Фотография пуста.")
-        val detected = probe(source, checkCancellation)
+        val bytes = readSnapshot(source, checkCancellation)
+        if (fileLength != null && bytes.size.toLong() != fileLength) {
+            unsupported("Фотография усечена или изменилась во время проверки.")
+        }
+        val detected = bytes.inputStream().buffered(MAX_FTYP_BOX_BYTES).use {
+            detectFormat(it, bytes.size.toLong())
+        }
+        checkCancellation()
         if (detected != metadataFormat && !detected.isHeifFamilyWith(metadataFormat)) {
             unsupported("Фактический формат фотографии не совпадает с MIME и расширением.")
         }
         ensureDecoderCanValidate(detected)
-
-        val hash = MessageDigest.getInstance("SHA-256")
-        val input = try {
-            BoundedExportImageInput(source.open(), MAX_ENCODED_IMAGE_BYTES, checkCancellation).buffered(16 * 1024)
-        } catch (error: IOException) {
-            throw ExportSourceReadException("Не удалось открыть фотографию для декодирования.", error)
-        }
-        input.use { stream ->
-            val digesting = DigestingInputStream(stream, hash)
-            val bitmap = decodeWithAndroid(digesting)
-            bitmap.recycle()
-            checkCancellation()
-            drain(digesting)
-            checkCancellation()
-            val count = digesting.byteCount
-            if (fileLength != null && count != fileLength) {
-                unsupported("Фотография усечена или изменилась во время проверки.")
-            }
-            return ValidatedExportImage(detected, hash.digest(), count)
-        }
+        decodeWithAndroid(bytes).recycle()
+        checkCancellation()
+        val hash = MessageDigest.getInstance("SHA-256").digest(bytes)
+        checkCancellation()
+        return ValidatedExportImage(detected, hash, bytes.size.toLong())
     }
+
+    private fun readSnapshot(source: DikoraExportSource, checkCancellation: () -> Unit): ByteArray =
+        try {
+            BoundedExportImageInput(source.open(), MAX_ENCODED_IMAGE_BYTES, checkCancellation).use { it.readBytes() }
+        } catch (error: IOException) {
+            throw ExportSourceReadException("Не удалось прочитать фотографию для проверки.", error)
+        }
 
     /** Signature/container probe exposed for focused format tests; it is not sufficient by itself to export. */
     @Throws(IOException::class)
@@ -173,9 +171,8 @@ object ExportImageVerifier {
         }
     }
 
-    private fun decodeWithAndroid(input: InputStream): Bitmap {
+    private fun decodeWithAndroid(bytes: ByteArray): Bitmap {
         try {
-            val bytes = input.readBytes()
             val bitmap = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
                 val buffer = java.nio.ByteBuffer.wrap(bytes)
                 try {
@@ -556,32 +553,6 @@ object ExportImageVerifier {
     }
     private fun ascii(bytes: ByteArray, offset: Int, length: Int): String =
         String(bytes, offset, length, Charsets.US_ASCII)
-
-    private class DigestingInputStream(input: InputStream, private val digest: MessageDigest) : FilterInputStream(input) {
-        var byteCount: Long = 0L
-            private set
-        override fun read(): Int {
-            val value = super.read()
-            if (value >= 0) {
-                digest.update(value.toByte())
-                byteCount++
-            }
-            return value
-        }
-        override fun read(buffer: ByteArray, offset: Int, length: Int): Int {
-            val count = super.read(buffer, offset, length)
-            if (count > 0) {
-                digest.update(buffer, offset, count)
-                byteCount += count
-            }
-            return count
-        }
-        override fun close() { /* the buffered source is closed by its owner */ }
-    }
-
-    private class NonClosingInputStream(input: InputStream) : FilterInputStream(input) {
-        override fun close() { /* ImageDecoder does not own the repository stream */ }
-    }
 
     private fun unsupported(message: String, cause: Throwable? = null): Nothing =
         throw UnsupportedExportImageException(message, cause)
