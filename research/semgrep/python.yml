@@ -18,6 +18,8 @@ rules:
       - pattern: exec(...)
   - id: unsafe-yaml-load
     languages: [python]
-    message: Use safe_load for untrusted YAML.
+    message: Use a safe loader for untrusted YAML; explicit BaseLoader reads only basic data and preserves YAML keys as strings.
     severity: WARNING
-    pattern: yaml.load(...)
+    patterns:
+      - pattern: yaml.load(...)
+      - pattern-not: yaml.load(..., Loader=yaml.BaseLoader, ...)

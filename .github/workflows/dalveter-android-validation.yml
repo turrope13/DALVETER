@@ -1,7 +1,7 @@
 name: DALVETER Android validation
 on:
   push:
-    branches: [development/safety-checklists-20261215]
+    branches: [development/safety-checklists-20261215, development/release-integration-20261216]
     paths:
       - '.github/workflows/dalveter-android-validation.yml'
       - 'app/**'
@@ -63,6 +63,29 @@ jobs:
           if compgen -G 'app/build/test-results/testDebugUnitTest/TEST-*.xml' >/dev/null; then
             echo "available=true" >> "$GITHUB_OUTPUT"
           fi
+      - name: Summarize actual Android test counts
+        if: always() && steps.reports.outputs.available == 'true'
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, xml.etree.ElementTree as ET
+          paths = sorted(pathlib.Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          counts = dict(tests=0, passed=0, failures=0, errors=0, skipped=0)
+          for path in paths:
+              for case in ET.parse(path).getroot().iter('testcase'):
+                  counts['tests'] += 1
+                  if case.find('error') is not None:
+                      counts['errors'] += 1
+                  elif case.find('failure') is not None:
+                      counts['failures'] += 1
+                  elif case.find('skipped') is not None:
+                      counts['skipped'] += 1
+                  else:
+                      counts['passed'] += 1
+          if not counts['tests']:
+              raise SystemExit('No executed test cases in XML')
+          print('ANDROID_TEST_COUNTS=' + json.dumps(counts, sort_keys=True))
+          pathlib.Path('app/build/test-results/testDebugUnitTest/summary.json').write_text(json.dumps(counts, indent=2) + '\n')
+          PY
       - name: Save Gradle dependencies after tests execute
         if: always() && steps.reports.outputs.available == 'true' && steps.gradle-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684

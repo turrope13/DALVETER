@@ -9,3 +9,5 @@
 - Preserve stored data, Room migrations, stable identifiers, app functionality and user-facing Russian localization. Tests for geographic calculations must cover the antimeridian and poles.
 - Run relevant checks, report PASS/FAIL/BLOCKED/NOT_RUN separately. Do not hide baseline lint issues or auto-format the entire project in a single change.
 - Save small reversible commits, record evidence and open reviewable PRs. No forced pushes, autonomous merge of generated code, or broad credentials. No paid APIs, runners or trials with automatic billing.
+
+- For every DALVETER task consult research/CROSS_CHAT_LAB_POLICY.md, research/ANDROID_DEVELOPMENT_KIT.md and applicable local dalveter skills; use existing verified tools before adding dependencies. Audit the kit with research/audit_agent_kit.py. Older source-only restrictions in kit documents are historical: the 2026-12-16 authorization above governs debug builds and Android tests. Source-only workflows remain isolated. New tools require relevance, license/security review and free terms; no unreviewed external scripts.

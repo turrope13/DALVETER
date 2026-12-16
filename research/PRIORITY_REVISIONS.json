@@ -141,5 +141,71 @@
     "license_evidence": "research/license-evidence/android__compose-samples.txt",
     "integration": "component_audit_required",
     "note": "Review Compose layouts and state handling; no UI replacement without visual verification."
+  },
+  {
+    "repository": "android/android-cli-plugin",
+    "revision": "f5d5c3e69b0a59b32544aea94a3958efda54db6d",
+    "commit_url": "https://github.com/android/android-cli-plugin/commit/f5d5c3e69b0a59b32544aea94a3958efda54db6d",
+    "status": "revision_and_root_license_verified",
+    "license": "Apache-2.0",
+    "upstream_license_path": "LICENSE",
+    "license_evidence": "research/license-evidence/android__android-cli-plugin.txt",
+    "integration": "component_audit_required",
+    "note": "Agent guidance only. Review hooks, installation, network access and release restrictions separately."
+  },
+  {
+    "repository": "android/skills",
+    "revision": "be1f7881aa19e20341208930ef7527eaca102d83",
+    "commit_url": "https://github.com/android/skills/commit/be1f7881aa19e20341208930ef7527eaca102d83",
+    "status": "revision_and_root_license_verified",
+    "license": "Apache-2.0",
+    "upstream_license_path": "LICENSE.txt",
+    "license_evidence": "research/license-evidence/android__skills.txt",
+    "integration": "component_audit_required",
+    "note": "Agent guidance only. Review hooks, installation, network access and release restrictions separately."
+  },
+  {
+    "repository": "obra/superpowers",
+    "revision": "522986dabe61efd8bee711a6ffe30df679cf6195",
+    "commit_url": "https://github.com/obra/superpowers/commit/522986dabe61efd8bee711a6ffe30df679cf6195",
+    "status": "revision_and_root_license_verified",
+    "license": "MIT",
+    "upstream_license_path": "LICENSE",
+    "license_evidence": "research/license-evidence/obra__superpowers.txt",
+    "integration": "component_audit_required",
+    "note": "Agent guidance only. Review hooks, installation, network access and release restrictions separately."
+  },
+  {
+    "repository": "GuillemRoca/agent-skills-android",
+    "revision": "68fd141eec5ad2029ae8393e510dbe46dea48c36",
+    "commit_url": "https://github.com/GuillemRoca/agent-skills-android/commit/68fd141eec5ad2029ae8393e510dbe46dea48c36",
+    "status": "revision_and_root_license_verified",
+    "license": "MIT",
+    "upstream_license_path": "LICENSE",
+    "license_evidence": "research/license-evidence/GuillemRoca__agent-skills-android.txt",
+    "integration": "component_audit_required",
+    "note": "Agent guidance only. Review hooks, installation, network access and release restrictions separately."
+  },
+  {
+    "repository": "ashtanko/compose-android-template",
+    "revision": "80f77cc589c88e6c0d8768bcf11583e5deaed413",
+    "commit_url": "https://github.com/ashtanko/compose-android-template/commit/80f77cc589c88e6c0d8768bcf11583e5deaed413",
+    "status": "revision_and_root_license_verified",
+    "license": "MIT",
+    "upstream_license_path": "LICENSE",
+    "license_evidence": "research/license-evidence/ashtanko__compose-android-template.txt",
+    "integration": "component_audit_required",
+    "note": "Reference only: no project generator or template replacement in DALVETER."
+  },
+  {
+    "repository": "android/architecture-templates",
+    "revision": "4a3b2a141f457f1312c8dc52d6cbea6c9592af72",
+    "commit_url": "https://github.com/android/architecture-templates/commit/4a3b2a141f457f1312c8dc52d6cbea6c9592af72",
+    "status": "revision_and_root_license_verified",
+    "license": "Apache-2.0",
+    "upstream_license_path": "LICENSE",
+    "license_evidence": "research/license-evidence/android__architecture-templates.txt",
+    "integration": "component_audit_required",
+    "note": "Reference only: no project generator or template replacement in DALVETER."
   }
 ]

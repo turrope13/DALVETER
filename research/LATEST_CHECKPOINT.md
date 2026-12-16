@@ -20,3 +20,6 @@
 - Native ARM64 run 49726305733 SUCCESS on fef1229f74207641e36865d8aa5145d6c2bf23dc; pinned llama.cpp, native policy, assembly, JNI and 16KB alignment passed; artifact 16966184613. Inference/device NOT_RUN. PR6 not merged.
 - Detekt 49725692737 FAIL 14074/14037; current merged candidate not established.
 - [Updated 14-gate roadmap](../docs/RELEASE_ROADMAP_2026-12-16.md). Next: integration review and evidence aggregation, security, emulator smoke, data recovery, map and AI device checks.
+
+## INTEGRATION-CANDIDATE-001
+- New candidate branch development/release-integration-20261216; source parents f11d049254f1a454a4ee85d821093ad302a5478a, 704388cdec4ca87ea7a1d7a96cc8ae87e993c26b, fef1229f74207641e36865d8aa5145d6c2bf23dc. [Integration report](reports/2026-12-16_INTEGRATION_CANDIDATE_001.md). CI pending, no changes to main. Next: same-SHA validation and security gate repairs.

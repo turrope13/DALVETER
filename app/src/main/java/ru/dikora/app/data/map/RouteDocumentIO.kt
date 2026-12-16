@@ -7,7 +7,10 @@ import java.io.InputStream
 internal const val MAX_ROUTE_DOCUMENT_BYTES = 4 * 1024 * 1024
 
 /** Bounded document read. A zero-byte read is a provider failure, not progress. */
-internal fun readRouteDocument(input: InputStream, checkCancellation: () -> Unit = {}): ByteArray {
+internal fun readRouteDocument(
+    input: InputStream,
+    checkCancellation: () -> Unit = {},
+): ByteArray {
     val out = ByteArrayOutputStream()
     val buffer = ByteArray(8192)
     while (true) {

@@ -1,7 +1,7 @@
 name: DALVETER research library integrity
 on:
   push:
-    branches: [development/github-super-lab-20261215]
+    branches: [development/github-super-lab-20261215, development/release-integration-20261216]
     paths:
       - '.github/workflows/dalveter-research-integrity.yml'
       - 'research/SOURCE_REGISTRY.json'
@@ -12,6 +12,10 @@ on:
       - 'research/audit_upstream.py'
       - 'research/license-evidence/**'
       - 'research/upstream/**'
+      - 'research/AGENT_KIT_LOCK.json'
+      - 'research/audit_agent_kit.py'
+      - 'research/test_audit_agent_kit.py'
+      - '.agents/skills/dalveter-*/SKILL.md'
   workflow_dispatch:
 permissions:
   contents: read
@@ -31,3 +35,5 @@ jobs:
           python3 -m unittest discover -s research -p test_audit_source_registry.py -v
           python3 research/audit_source_registry.py
           python3 research/audit_upstream.py
+          python3 -m unittest discover -s research -p test_audit_agent_kit.py -v
+          python3 research/audit_agent_kit.py --verify-upstream
