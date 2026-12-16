@@ -21,6 +21,8 @@ internal object BmpExportHeader {
     private val BMP_ALLOWED_COMPRESSION = setOf(0L, 3L)
     private const val MAX_SOURCE_EDGE = 100_000
     private const val MAX_SOURCE_PIXELS = 100_000_000L
+    private const val WORD_OFFSET = 2
+    private const val HIGH_BYTE_OFFSET = 3
     private const val BYTE_BITS = 8
     private const val WORD_BITS = 16
     private const val HIGH_BYTE_BITS = 24
@@ -31,6 +33,9 @@ internal object BmpExportHeader {
     private fun supportedDibSize(size: Long): Boolean =
         size == BMP_DIB_OS2 || size in BMP_DIB_INFO..MAX_BMP_HEADER_BYTES.toLong()
 
+    private fun validPixelOffset(dibSize: Long, offset: Long, length: Long): Boolean =
+        offset in (BMP_FILE_HEADER + dibSize) until length
+
     fun verify(input: BufferedInputStream, fileLength: Long?) {
         if (fileLength == null || fileLength < BMP_MIN_BYTES) unsupported("BMP файл слишком короткий для заголовка.")
         input.mark(MAX_BMP_HEADER_BYTES + BMP_FILE_HEADER)
@@ -38,8 +43,7 @@ internal object BmpExportHeader {
         val declaredSize = u32le(prefix, BMP_SIZE_OFFSET)
         val pixelOffset = u32le(prefix, BMP_PIXEL_OFFSET)
         val dibSize = u32le(prefix, BMP_FILE_HEADER)
-        if (declaredSize != fileLength || !supportedDibSize(dibSize) ||
-            BMP_FILE_HEADER + dibSize > fileLength || pixelOffset < BMP_FILE_HEADER + dibSize || pixelOffset >= fileLength) {
+        if (declaredSize != fileLength || !supportedDibSize(dibSize) || !validPixelOffset(dibSize, pixelOffset, fileLength)) {
             unsupported("BMP заголовок или заявленная длина файла некорректны.")
         }
         val dibRest = readExactly(input, (dibSize - BMP_DIB_SIZE_BYTES).toInt())
@@ -76,7 +80,7 @@ internal object BmpExportHeader {
         u8(bytes[offset]) or (u8(bytes[offset + 1]) shl BYTE_BITS)
     private fun i32le(bytes: ByteArray, offset: Int): Int =
         (u8(bytes[offset]) or (u8(bytes[offset + 1]) shl BYTE_BITS) or
-            (u8(bytes[offset + 2]) shl WORD_BITS) or (u8(bytes[offset + 3]) shl HIGH_BYTE_BITS))
+            (u8(bytes[offset + WORD_OFFSET]) shl WORD_BITS) or (u8(bytes[offset + HIGH_BYTE_OFFSET]) shl HIGH_BYTE_BITS))
 
     private fun u8(value: Byte): Int = value.toInt() and BYTE_MASK
     private fun u32le(bytes: ByteArray, offset: Int): Long = i32le(bytes, offset).toLong() and 0xffffffffL

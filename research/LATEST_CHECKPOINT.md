@@ -128,3 +128,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## UNIFIED-STATIC-FIX-002
 - [Report](reports/2026-12-16_UNIFIED_STATIC_FIX_002.md). Parent Android PASS; extract JPEG parser and simplify WebP state. CI pending.
+
+## UNIFIED-STATIC-FIX-003
+- [Report](reports/2026-12-16_UNIFIED_STATIC_FIX_003.md). Isolate PNG parser and simplify BMP bounds. CI pending.
