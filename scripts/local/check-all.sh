@@ -19,6 +19,7 @@ bash scripts/local/check-gear-care.sh
 bash scripts/local/check-planner-resources.sh
 bash scripts/local/check-trip-history.sh
 bash scripts/local/check-journal-calendar.sh
+bash scripts/local/check-journal-activity-comparison.sh
 bash scripts/local/check-knowledge-typo-distance.sh
 bash scripts/local/check-knowledge-discovery.sh
 bash scripts/local/check-knowledge-overview.sh
@@ -32,6 +33,7 @@ bash scripts/local/check-legacy-trip-document.sh
 bash scripts/local/check-confirmed-preference-write.sh
 bash scripts/local/check-map-viewport-record.sh
 bash scripts/local/check-safety-reminder-reconciler.sh
+bash scripts/local/check-safety-backup-checklist.sh
 PYTHONDONTWRITEBYTECODE=1 python3 scripts/local/test_restore_checkpoint.py
 bash scripts/local/check-privacy-search.sh
 bash scripts/local/check-performance-report.sh

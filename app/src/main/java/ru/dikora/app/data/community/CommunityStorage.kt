@@ -1,11 +1,14 @@
 package ru.dikora.app.data.community
 
 import android.content.Context
+import ru.dikora.app.data.backup.guardBackupJson
+import ru.dikora.app.data.backup.requireSameObjectShape
 import ru.dikora.app.data.backup.LocalRestoreWriteBarrier
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
 import java.util.Locale
+import java.util.concurrent.CancellationException
 
 interface CommunityStorage {
     fun load(): CommunityLoadResult
@@ -23,18 +26,19 @@ class SharedPreferencesCommunityStorage(context: Context) : CommunityStorage {
             ?: return CommunityWriteResult.Failure("Запись временно заблокирована операцией восстановления.")
         return lease.use {
             synchronized(STORE_LOCK) {
-                val before = when (val result = loadUnsafe()) {
+                val before = when (val result = loadUnsafe(forMutation = true)) {
                     is CommunityLoadResult.Success -> result.snapshot
                     is CommunityLoadResult.Failure -> return@synchronized CommunityWriteResult.Failure(result.message)
                 }
-                val updated = try { transform(before).also(::validate) } catch (error: Exception) {
+                val updated = try { transform(before).also(::validate) } catch (cancelled: CancellationException) { throw cancelled } catch (error: Exception) {
                     return@synchronized CommunityWriteResult.Failure(error.message ?: "Изменение COMMUNITY отклонено.")
                 }
-                val encoded = runCatching { updated.toJson().toString() }.getOrElse {
+                val encoded = runCatching { updated.toJson().toString().also { require(decode(it, true) == updated) } }.getOrElse {
+                    if (it is CancellationException) throw it
                     return@synchronized CommunityWriteResult.Failure(it.message ?: "Не удалось подготовить локальную запись COMMUNITY.")
                 }
-                val committed = runCatching { preferences.edit().putString(SNAPSHOT_KEY, encoded).commit() }.getOrDefault(false)
-                val after = loadUnsafe()
+                val committed = runCatching { preferences.edit().putString(SNAPSHOT_KEY, encoded).commit() }.getOrElse { if (it is CancellationException) throw it; false }
+                val after = loadUnsafe(forMutation = true)
                 if (committed && after is CommunityLoadResult.Success && after.snapshot == updated) {
                     CommunityWriteResult.Saved(updated)
                 } else {
@@ -48,13 +52,25 @@ class SharedPreferencesCommunityStorage(context: Context) : CommunityStorage {
         }
     }
 
-    private fun loadUnsafe(): CommunityLoadResult = try {
+    private fun loadUnsafe(forMutation: Boolean = false): CommunityLoadResult = try {
         val raw = preferences.getString(SNAPSHOT_KEY, null)
-        val snapshot = if (raw == null) CommunitySnapshot() else JSONObject(raw).toSnapshot()
+        val snapshot = if (raw == null) CommunitySnapshot() else decode(raw, forMutation)
         validate(snapshot)
         CommunityLoadResult.Success(snapshot)
     } catch (error: Exception) {
         CommunityLoadResult.Failure("Не удалось прочитать локальные данные COMMUNITY. Исходные данные не изменены. ${error.message ?: "Хранилище повреждено."}")
+    }
+
+    private fun decode(raw: String, forMutation: Boolean): CommunitySnapshot {
+        guardBackupJson(raw, '{')
+        val root = JSONObject(raw)
+        val snapshot = root.toSnapshot()
+        if (forMutation) {
+            val encoded = snapshot.toJson()
+            requireSameObjectShape(root, encoded)
+        }
+        validate(snapshot)
+        return snapshot
     }
 
     private fun JSONObject.toSnapshot(): CommunitySnapshot {

@@ -59,7 +59,44 @@ sealed interface SafetyWriteResult {
     data class Failure(val message: String) : SafetyWriteResult
 }
 
-fun defaultSafetyChecklists(): List<SafetyChecklistGroup> = listOf(
+private val backupRouteChecklistItems = mapOf(
+    SafetyChecklistKind.BEFORE_DEPARTURE to listOf(
+        SafetyChecklistItem("departure-backup-route", "Выбрать запасной маршрут и место встречи"),
+        SafetyChecklistItem("departure-backup-contact", "Согласовать контрольный срок и действия при отсутствии связи")
+    ),
+    SafetyChecklistKind.EQUIPMENT to listOf(
+        SafetyChecklistItem("gear-delay-reserve", "Взять запас воды и еды на случай задержки"),
+        SafetyChecklistItem("gear-offline-route", "Сохранить основной и запасной маршруты без интернета")
+    ),
+    SafetyChecklistKind.BEFORE_RETURN to listOf(
+        SafetyChecklistItem("return-route-conditions", "Проверить погоду, видимость и доступность обратного маршрута")
+    )
+)
+
+/** Explicit additive update: preserve custom items, order and existing checked states. */
+fun withBackupRouteChecklistItems(groups: List<SafetyChecklistGroup>): List<SafetyChecklistGroup> {
+    require(groups.size == SafetyChecklistKind.entries.size &&
+        groups.map { it.kind }.toSet() == SafetyChecklistKind.entries.toSet()) {
+        "Список чек-листов неполный или содержит дубликаты."
+    }
+    val allItems = groups.flatMap { it.items }
+    require(allItems.all { it.id.isNotBlank() && it.title.isNotBlank() }) {
+        "Пункт чек-листа должен иметь ID и название."
+    }
+    require(allItems.map { it.id }.distinct().size == allItems.size) {
+        "ID пунктов чек-листа неоднозначны."
+    }
+    val owners = groups.flatMap { group -> group.items.map { it.id to group.kind } }.toMap()
+    return groups.map { group ->
+        val additions = backupRouteChecklistItems.getValue(group.kind)
+        require(additions.all { owners[it.id] == null || owners[it.id] == group.kind }) {
+            "ID резервного пункта уже используется в другом чек-листе."
+        }
+        group.copy(items = group.items + additions.filterNot { it.id in owners })
+    }
+}
+
+fun defaultSafetyChecklists(): List<SafetyChecklistGroup> = withBackupRouteChecklistItems(listOf(
     SafetyChecklistGroup(SafetyChecklistKind.BEFORE_DEPARTURE, listOf(
         SafetyChecklistItem("departure-weather", "Проверить прогноз и предупреждения"),
         SafetyChecklistItem("departure-route", "Сообщить доверенному лицу место и план возвращения"),
@@ -78,7 +115,7 @@ fun defaultSafetyChecklists(): List<SafetyChecklistGroup> = listOf(
         SafetyChecklistItem("return-group", "Проверить, что все участники вместе и в безопасности"),
         SafetyChecklistItem("return-equipment", "Проверить людей, снаряжение и транспорт")
     ))
-)
+))
 
 enum class SafetyReminderState(val label: String) {
     SCHEDULED_INEXACTLY("Напоминания запланированы; доставка зависит от Android и настроек устройства."),

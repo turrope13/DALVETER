@@ -4,6 +4,8 @@ import ru.dikora.app.data.isSafeLocalPhotoName
 
 import android.content.Context
 import ru.dikora.app.data.backup.LocalRestoreWriteBarrier
+import ru.dikora.app.data.backup.guardBackupJson
+import java.util.concurrent.CancellationException
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
@@ -25,18 +27,20 @@ class SharedPreferencesGearStorage(context: Context) : GearStorage {
             ?: return GearUpdateResult.Rejected("Локальная запись временно заблокирована операцией восстановления.")
         return lease.use {
             synchronized(STORAGE_LOCK) {
-                val before = when (val result = loadUnsafe()) {
+                val before = when (val result = loadUnsafe(forMutation = true)) {
                     is GearLoadResult.Success -> result.snapshot
                     is GearLoadResult.Failure -> return@synchronized GearUpdateResult.Rejected(result.message)
                 }
                 val updated = try {
                     transform(before).also(::validateSnapshot)
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
                 } catch (error: Exception) {
                     return@synchronized GearUpdateResult.Rejected(error.message ?: "Изменение снаряжения отклонено.")
                 }
                 try {
                     val committed = persistUnsafe(updated)
-                    val observed = loadUnsafe()
+                    val observed = loadUnsafe(forMutation = true)
                     if (committed && observed is GearLoadResult.Success && observed.snapshot == updated) {
                         GearUpdateResult.Updated(updated)
                     } else if (committed) {
@@ -44,6 +48,8 @@ class SharedPreferencesGearStorage(context: Context) : GearStorage {
                     } else {
                         GearUpdateResult.WriteFailed("Запись на диск не подтверждена. Проверь данные перед повтором.")
                     }
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
                 } catch (error: Exception) {
                     GearUpdateResult.WriteFailed(error.message ?: "Не удалось сохранить DALVETER GEAR.")
                 }
@@ -51,31 +57,49 @@ class SharedPreferencesGearStorage(context: Context) : GearStorage {
         }
     }
 
-    private fun loadUnsafe(): GearLoadResult = try {
-        val raw = preferences.getString(SNAPSHOT_KEY, null)
-        val snapshot = if (raw == null) {
-            GearSnapshot()
-        } else {
-            val root = JSONObject(raw)
+    private fun decode(raw: String, forMutation: Boolean): GearSnapshot {
+        guardBackupJson(raw, '{')
+        val root = JSONObject(raw)
+        if (forMutation) root.requireKnownFields(ROOT_FIELDS)
+        val snapshot = run {
             val itemsArray = root.optJSONArray("items") ?: throw JSONException("Список снаряжения отсутствует.")
             val kitsArray = root.optJSONArray("kits") ?: throw JSONException("Список комплектов отсутствует.")
             GearSnapshot(
                 items = buildList {
                     for (index in 0 until itemsArray.length()) {
-                        add(itemsArray.optJSONObject(index)?.toGearItem()
-                            ?: throw JSONException("Предмет №${index + 1} имеет неверный формат."))
+                        val row = itemsArray.optJSONObject(index)
+                            ?: throw JSONException("Предмет №${index + 1} имеет неверный формат.")
+                        if (forMutation) row.requireKnownFields(ITEM_FIELDS)
+                        add(row.toGearItem())
                     }
                 },
                 kits = buildList {
                     for (index in 0 until kitsArray.length()) {
-                        add(kitsArray.optJSONObject(index)?.toGearKit()
-                            ?: throw JSONException("Комплект №${index + 1} имеет неверный формат."))
+                        val row = kitsArray.optJSONObject(index)
+                            ?: throw JSONException("Комплект №${index + 1} имеет неверный формат.")
+                        if (forMutation) row.requireKnownFields(KIT_FIELDS)
+                        add(row.toGearKit())
                     }
                 }
             )
         }
         validateSnapshot(snapshot)
+        return snapshot
+    }
+
+    private fun JSONObject.requireKnownFields(allowed: Set<String>) {
+        require(keys().asSequence().all { it in allowed }) {
+            "GEAR содержит неизвестные поля. Изменение заблокировано для сохранности данных."
+        }
+    }
+
+    private fun loadUnsafe(forMutation: Boolean = false): GearLoadResult = try {
+        val raw = preferences.getString(SNAPSHOT_KEY, null)
+        val snapshot = if (raw == null) GearSnapshot() else decode(raw, forMutation)
+        validateSnapshot(snapshot)
         GearLoadResult.Success(snapshot)
+    } catch (cancelled: CancellationException) {
+        throw cancelled
     } catch (error: Exception) {
         GearLoadResult.Failure(
             "Не удалось прочитать локальный инвентарь GEAR. Исходные данные не изменены. " +
@@ -87,7 +111,11 @@ class SharedPreferencesGearStorage(context: Context) : GearStorage {
         val root = JSONObject()
             .put("items", JSONArray().apply { snapshot.items.forEach { put(it.toJson()) } })
             .put("kits", JSONArray().apply { snapshot.kits.forEach { put(it.toJson()) } })
-        return preferences.edit().putString(SNAPSHOT_KEY, root.toString()).commit()
+        val encoded = root.toString()
+        require(decode(encoded, forMutation = true) == snapshot) {
+            "Новые данные GEAR не проходят проверку формата."
+        }
+        return preferences.edit().putString(SNAPSHOT_KEY, encoded).commit()
     }
 
     private fun JSONObject.toGearItem(): GearItem = GearItem(
@@ -220,6 +248,13 @@ class SharedPreferencesGearStorage(context: Context) : GearStorage {
     companion object {
         const val PREFERENCES_NAME = "dikora_gear"
         private const val SNAPSHOT_KEY = "snapshot_v1"
+        private val ROOT_FIELDS = setOf("items", "kits")
+        private val ITEM_FIELDS = setOf(
+            "id", "name", "category", "direction", "photoFileName", "brand", "model",
+            "purchasedAt", "condition", "cost", "quantity", "description", "notes",
+            "createdAt", "updatedAt", "unitGrams", "expiresOn", "serviceOn"
+        )
+        private val KIT_FIELDS = setOf("id", "name", "itemIds", "isBuiltIn")
         private val STORAGE_LOCK = Any()
     }
 }

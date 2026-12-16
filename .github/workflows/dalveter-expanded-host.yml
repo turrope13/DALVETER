@@ -1,7 +1,7 @@
 name: DALVETER expanded host regression
 on:
   push:
-    branches: [development/github-super-lab-20261215, development/data-safety-20261215, development/place-integrity-20261215]
+    branches: [development/github-super-lab-20261215, development/data-safety-20261215, development/place-integrity-20261215, development/safety-checklists-20261215]
     paths:
       - '.github/workflows/dalveter-expanded-host.yml'
       - 'research/run_expanded_host.py'
@@ -19,6 +19,18 @@ on:
       - 'scripts/local/FieldDeviceChecks.kt'
       - 'scripts/local/check-field-device.sh'
       - 'app/src/main/java/ru/dikora/app/ui/screens/HomeJournalState.kt'
+      - 'app/src/main/java/ru/dikora/app/data/journal/JournalGearStorage.kt'
+      - 'app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeCollectionStorage.kt'
+      - 'app/src/main/java/ru/dikora/app/data/journal/JournalActivityComparison.kt'
+      - 'app/src/main/java/ru/dikora/app/data/journal/JournalActivitySource.kt'
+      - 'app/src/main/java/ru/dikora/app/data/journal/JournalStatistics.kt'
+      - 'app/src/main/java/ru/dikora/app/data/journal/JournalDatabase.kt'
+      - 'app/src/main/java/ru/dikora/app/data/journal/FishingResultSelection.kt'
+      - 'app/src/main/java/ru/dikora/app/data/journal/JournalHistoryFilter.kt'
+      - 'scripts/local/extract-journal-models.py'
+      - 'app/src/main/java/ru/dikora/app/ui/screens/JournalScreen.kt'
+      - 'scripts/local/JournalActivityComparisonChecks.kt'
+      - 'scripts/local/check-journal-activity-comparison.sh'
       - 'scripts/local/HomeJournalChecks.kt'
       - 'scripts/local/check-home-journal.sh'
       - 'app/src/main/java/ru/dikora/app/data/core/OfflineSearch.kt'
@@ -38,6 +50,9 @@ on:
       - 'app/src/main/java/ru/dikora/app/data/PlaceVisitStore.kt'
       - 'app/src/main/java/ru/dikora/app/data/map/RouteStore.kt'
       - 'app/src/main/java/ru/dikora/app/data/gear/GearMaintenanceStore.kt'
+      - 'app/src/main/java/ru/dikora/app/data/gear/GearStorage.kt'
+      - 'app/src/main/java/ru/dikora/app/data/planner/PlannerStorage.kt'
+      - 'app/src/main/java/ru/dikora/app/data/planner/TripResourceJson.kt'
       - 'app/src/main/java/ru/dikora/app/data/gear/GearPackingProgress.kt'
       - 'app/src/main/java/ru/dikora/app/ui/screens/GearPackCalculatorDialog.kt'
       - 'scripts/local/GearPackingProgressChecks.kt'
@@ -59,6 +74,10 @@ on:
       - 'app/src/main/java/ru/dikora/app/data/safety/SafetyReminder*.kt'
       - 'app/src/main/java/ru/dikora/app/data/safety/SafetyDeadlineStatus.kt'
       - 'app/src/main/java/ru/dikora/app/data/safety/SafetyModels.kt'
+      - 'app/src/main/java/ru/dikora/app/data/safety/SafetyRepository.kt'
+      - 'app/src/main/java/ru/dikora/app/data/safety/SafetyStorage.kt'
+      - 'scripts/local/SafetyBackupChecklistChecks.kt'
+      - 'scripts/local/check-safety-backup-checklist.sh'
       - 'app/src/main/java/ru/dikora/app/ui/screens/SafetyScreen.kt'
       - 'scripts/local/SafetyReminderReconcilerChecks.kt'
       - 'scripts/local/check-safety-reminder-reconciler.sh'
