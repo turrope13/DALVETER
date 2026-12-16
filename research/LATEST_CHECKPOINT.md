@@ -35,3 +35,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## GEAR-STORAGE-REVIEW-004 / SECURITY-GATES-002
 - Integrated Android run 49727779610 SUCCESS, 1244 passed, 0 errors/failures, 1 skipped, 1245 total. Native 49727779548 SUCCESS. Emulator pending; preflight policy 14/14, 27 workflows 0 findings, Actionlint SC2129 open. GEAR decoder refactor and malformed-row regression, MobSF diagnostic locations, new CI pending. [Report](reports/2026-12-16_GEAR_STORAGE_REVIEW_004.md).
+
+## DETEKT-DIFF-001
+- Detekt 49729202920: 14071/14037, 13 rule budgets exceeded. Added per-file/rule comparison and evidence artifacts, six tests; new CI pending. MobSFscan location confirmed manifest line 1; open risk. Android/native and emulator runs ongoing. [Report](reports/2026-12-16_DETEKT_DIFF_001.md).

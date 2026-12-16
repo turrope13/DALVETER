@@ -11,6 +11,8 @@ on:
       - 'research/detekt_budget.py'
       - 'research/test_detekt_budget.py'
       - 'research/detekt-budget.json'
+      - 'research/detekt_diff.py'
+      - 'research/test_detekt_diff.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -51,3 +53,21 @@ jobs:
           if [[ "$rc" != 0 && "$rc" != 2 ]]; then exit "$rc"; fi
           test -s "$RUNNER_TEMP/detekt.xml"
           python3 research/detekt_budget.py "$RUNNER_TEMP/detekt.xml" research/detekt-budget.json
+      - name: Save bounded source analysis evidence
+        if: always()
+        run: |
+          set -euo pipefail
+          mkdir -p detekt-evidence
+          git rev-parse HEAD > detekt-evidence/commit.txt
+          if [[ -s "$RUNNER_TEMP/detekt.xml" ]]; then
+            cp "$RUNNER_TEMP/detekt.xml" detekt-evidence/checkstyle.xml
+            (cd detekt-evidence && sha256sum checkstyle.xml > SHA256SUMS.txt)
+          fi
+      - name: Upload source analysis evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: DALVETER-detekt-evidence
+          path: detekt-evidence/
+          retention-days: 3
+          if-no-files-found: warn
