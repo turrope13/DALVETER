@@ -119,3 +119,7 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 ## 19:53 МСК — проверка резервных документов
 - [49848843132](https://github.com/turrope13/DALVETER/actions/runs/49848843132) на `1fbb15590ecfd9dfa31b180047f0eaf2a5565f78`: Android JVM 1 268 PASS, 1 skipped, 0 fail; Android Lint 0 ошибок, 134 предупреждения, 32 информации. [SUPER LAB](https://github.com/turrope13/DALVETER/actions/runs/49848843026): 8/8. [Detekt](https://github.com/turrope13/DALVETER/actions/runs/49848843122) 14 017 против 14 037, отдельные пороги и другие статические блокеры ещё не закрыты.
 - [Эмулятор того же приложения](https://github.com/turrope13/DALVETER/actions/runs/49851913322): PENDING. [Отчёт](reports/2026-12-16_UPGRADE_BACKUP_CANDIDATE_001.md). Полное восстановление архива и устройство NOT_RUN.
+
+## COMMUNITY-STORAGE-CANCEL-001
+- [Отчёт](reports/2026-12-16_COMMUNITY_STORAGE_CANCEL_001.md): [3 ожидаемых сбоя прежнего кода](https://github.com/turrope13/DALVETER/actions/runs/49852103199), [3/3 после исправления](https://github.com/turrope13/DALVETER/actions/runs/49854118631). Изменение и тесты перенесены в PR #51 без изменения формата хранения. Общая CI ожидается.
+- [Эмулятор обновления](https://github.com/turrope13/DALVETER/actions/runs/49851913322) на `1fbb155`: две debug-сборки и одинаковый сертификат подтверждены; остановка на первом экране старой сборки до обновления. Сохранение данных не проверено в этом запуске; диагностика [в артефакте](https://github.com/turrope13/DALVETER/actions/runs/49851913322/artifacts/17024479024).
