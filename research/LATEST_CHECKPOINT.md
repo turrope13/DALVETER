@@ -1,3 +1,8 @@
+## OVERNIGHT-RELEASE-PREPARATION-CANDIDATE-006 — 17 декабря 2026
+
+- Draft поверх #95 `da8a4518d2c2ac42fdea1ee8aae03b9773530419`: перенос проверок #94 с сохранением exact candidate ref, без app changes; [отчёт](reports/2026-12-17_OVERNIGHT_RELEASE_PREPARATION_CANDIDATE_006.md), [чек-лист #96](../docs/rustore/RELEASE_PREPARATION_CHECKLIST_2026-12-17.md).
+- [Статический PASS](https://github.com/turrope13/DALVETER/actions/runs/49927498420/job/153882071433) на `4d2c9fa375c4c61b263ee230da7dc6d14e0c74cd`: 133 Lab-теста, 32 YAML, Actionlint и offline Zizmor. Продуктовые проверки наследуются только от `99abbeb3`; Gradle и пакеты на новой конфигурации не запускались. Branch protection, выпуск и публикация не настраивались.
+
 ## OVERNIGHT-KNOWLEDGE-RECEIPTS-NOTICES-CANDIDATE-005 — 17 декабря 2026
 
 - Сводный draft на `1a2b0f94674da7feb41754b9ed85dab75d198606` (#85): поиск подборок #88, кумулятивные внутренние квитанции #86/#89/#90, доступность темы #91, локальные лицензии #92. [Отчёт и Git blobs](reports/2026-12-17_OVERNIGHT_KNOWLEDGE_RECEIPTS_NOTICES_CANDIDATE_005.md).
