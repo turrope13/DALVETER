@@ -11,6 +11,6 @@
 
 ## Проверки
 - [RED](https://github.com/turrope13/DALVETER/actions/runs/49919476567/job/153853929346) `6f02b96e9598681fb5c62061966ed2b9ecb9c97b`: 2 ожидаемых ошибки (вес отдельно, и вес плюс ноль в другой записи), 4 PASS. [XML](https://github.com/turrope13/DALVETER/actions/runs/49919476567/artifacts/17054113170).
-- [GREEN — журнал JVM](https://github.com/turrope13/DALVETER/actions/runs/49920240192) `58670fd266042065fe0e2dad75c71f9b930a4bc6`: **PENDING**. Исследовательский workflow остаётся на отдельной validation-ветке.
+- [GREEN — журнал JVM](https://github.com/turrope13/DALVETER/actions/runs/49920240192) `58670fd266042065fe0e2dad75c71f9b930a4bc6`: **PASS 107/107**, без пропусков и ошибок. [XML и граф задач](https://github.com/turrope13/DALVETER/actions/runs/49920240192/artifacts/17055701065). Граф исключил package/assemble/install, постпроверка отсутствия APK/AAB прошла. Git blobs правки (`0b06cba5`) и теста (`037d30fa`) совпадают с PR. Исследовательский workflow остаётся на отдельной validation-ветке.
 - Android устройство, APK/AAB и публикация: **NOT_RUN**. Только синтетические записи, никаких координат/данных пользователей, затрат или платных зависимостей.
 - Откат: revert точечной правки и её тестов, без миграции/восстановления данных.
