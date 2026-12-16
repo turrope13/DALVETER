@@ -91,7 +91,13 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 - [Отчёт](reports/2026-12-16_WEBP_EXPORT_PARITY_001.md): 4 ожидаемых FAIL на прежнем коде, 27/27 PASS после исправления в #52. Перенесены только два проверенных Kotlin-файла; Android JVM на `d0afd91`: 1 262 PASS, 1 пропущен, Lint без ошибок; другие блокирующие проверки не сняты. Отдельная проверка обновления [PR #53](https://github.com/turrope13/DALVETER/pull/53) работает с предшествующим состоянием.
 
 ## CANDIDATE-MANIFEST-PARITY-001
-- [Отчёт](reports/2026-12-16_CANDIDATE_MANIFEST_PARITY_001.md): проверка исходного и объединённого debug-манифеста из #45 и 5 синтетических тестов на кандидате #51. Не заменяет MobSFscan. undefined, код приложения и данные не менялись.
+- [Отчёт](reports/2026-12-16_CANDIDATE_MANIFEST_PARITY_001.md): проверка исходного и объединённого debug-манифеста из #45 и 5 синтетических тестов на кандидате #51. Не заменяет MobSFscan. [49/49 хостовых и объединённый манифест без замечаний](https://github.com/turrope13/DALVETER/actions/runs/49831024456), код приложения и данные не менялись.
 
 ## BACKUP-PROVIDER-LIFECYCLE-001
 - [Отчёт](reports/2026-12-16_BACKUP_PROVIDER_LIFECYCLE_001.md): до исправления 3 ожидаемых сбоя; после 99/99 Android JVM без упаковки. Небезопасное восстановление остаётся заблокированным.
+
+## UPGRADE-DATA-ACCEPTANCE-001 / актуальный кандидат
+
+- [Отчёт](reports/2026-12-16_UPGRADE_DATA_ACCEPTANCE_001.md): [17/17 хостовых, 8/8 UI на Android 35](https://github.com/turrope13/DALVETER/actions/runs/49837036220) на более ранней паре debug-сборок; сохранены гостевой сеанс, тема, план и избранное после замены и проверен офлайн-перезапуск.
+- PR #51, исходники `72c3861d93706bddd1440c50bad110a8aa29d6ff`: [1266 Android JVM PASS, 1 skipped, Lint 0 ошибок / 134 предупреждения](https://github.com/turrope13/DALVETER/actions/runs/49837133237); [Semgrep PASS](https://github.com/turrope13/DALVETER/actions/runs/49837133401); [Detekt FAIL 14053/14037](https://github.com/turrope13/DALVETER/actions/runs/49837133121), [ktlint FAIL](https://github.com/turrope13/DALVETER/actions/runs/49837133164), [MobSFscan FAIL](https://github.com/turrope13/DALVETER/actions/runs/49837133287).
+- [Повтор для актуальных исходников](https://github.com/turrope13/DALVETER/actions/runs/49841276397): PENDING. Следом: разбор Detekt по файлам без ослабления правил, проверка сквозного восстановления без изменения реальных данных. Устройство, выпуск и публикация NOT_RUN.
