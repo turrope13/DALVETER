@@ -160,4 +160,4 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 - [Отчёт](reports/2026-12-16_RELEASE_DATA_GATES_001.md): сохранение избранного и настроек корректно передаёт отмену, добавлена проверка объединённого манифеста и семь групп Android-тестов без APK/AAB. [Хостовый CI PASS](https://github.com/turrope13/DALVETER/actions/runs/49803943826); объединённый манифест: 0 нарушений; компиляция и 125 целевых тестов PASS.
 
 ## RELEASE-LINT-001
-- [Отчёт](reports/2026-12-16_RELEASE_LINT_001.md): Android Lint без упаковки, XML и статистика по уровням; CI: PENDING.
+- [Отчёт](reports/2026-12-16_RELEASE_LINT_001.md): Android Lint без упаковки, [CI PASS](https://github.com/turrope13/DALVETER/actions/runs/49805053954) на `4b90cdecc3f786744190d63b6cc47c7beb793dac`: 0 ошибок, 137 предупреждений, 32 информационных замечания. Debug без нативного ИИ; APK/AAB, устройство и релиз: NOT_RUN.
