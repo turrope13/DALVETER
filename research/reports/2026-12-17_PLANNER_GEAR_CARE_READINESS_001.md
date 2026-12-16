@@ -14,5 +14,6 @@
 
 - RED `ab9da7c43e3c8639391db1bfe861224c28f743e5`: один предмет в двух комплектах, остаток 1, отметки 100%, обслуживание и срок просрочены; план должен оставаться в «Подготовка».
 - GREEN также проверяет включительную границу завершения через полночь, дату после границы, игнорирование невыбранного комплекта и просроченные сегодня позиции уже начатого плана.
-- GitHub Actions: PENDING; целевой Android JVM/Robolectric, сухой граф и проверка отсутствия APK/AAB. Android UI/device и публикация: NOT_RUN. Никаких запросов или платных зависимостей.
+- [RED #49916591881](https://github.com/turrope13/DALVETER/actions/runs/49916591881): **38 PASS и 1 ожидаемый FAIL**: `A packed/checked item with recorded overdue care still requires attention`, без упаковки.
+- [GREEN #49916725400](https://github.com/turrope13/DALVETER/actions/runs/49916725400): **41 PASS, 0 FAIL, 0 SKIP** на `da4e7ba6712b8feb4d52bced42f94a3f13d7617d` (Planner preparation + GearRepository + GearInventoryAnalytics + GearPackCalculator), сухой граф и отсутствие APK/AAB подтверждены. Последующий коммит меняет только отчёт. Compose/device и публикация: NOT_RUN. Никаких платных зависимостей.
 - Откат: отменить кодовый коммит; миграция данных не требуется.
