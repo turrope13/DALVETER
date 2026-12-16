@@ -123,3 +123,7 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 ## COMMUNITY-STORAGE-CANCEL-001
 - [Отчёт](reports/2026-12-16_COMMUNITY_STORAGE_CANCEL_001.md): [3 ожидаемых сбоя прежнего кода](https://github.com/turrope13/DALVETER/actions/runs/49852103199), [3/3 после исправления](https://github.com/turrope13/DALVETER/actions/runs/49854118631). Изменение и тесты перенесены в PR #51 без изменения формата хранения. Общая CI ожидается.
 - [Эмулятор обновления](https://github.com/turrope13/DALVETER/actions/runs/49851913322) на `1fbb155`: две debug-сборки и одинаковый сертификат подтверждены; остановка на первом экране старой сборки до обновления. Сохранение данных не проверено в этом запуске; диагностика [в артефакте](https://github.com/turrope13/DALVETER/actions/runs/49851913322/artifacts/17024479024).
+
+## 20:34 МСК — проверка эмулятора
+- [Отчёт](reports/2026-12-16_UPGRADE_BACKUP_CANDIDATE_001.md): обнаружено зависание системного Pixel Launcher до запуска сценария. Добавлен один ограниченный повтор только на чистом эмуляторе. Хостовые проверки тестового сценария: 19/19, [Повтор](https://github.com/turrope13/DALVETER/actions/runs/49860618403): PENDING.
+- [Общие проверки локального профиля после переноса](https://github.com/turrope13/DALVETER/actions/runs/49860391990): PENDING на `fcf6638861312302b76e548131cead0eebc9acae`. Изолированный Android JVM 3/3 PASS; main неизменна.
