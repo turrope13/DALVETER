@@ -325,6 +325,7 @@ object ExportImageVerifier {
         readExactly(input, 12)
         var offset = 12L
         var imageChunks = 0
+        var chunkCount = 0
         var hasExtendedHeader = false
         while (offset < riffLength) {
             if (riffLength - offset < 8L) throw UnsupportedExportImageException("Усечён заголовок WebP chunk.")
@@ -334,23 +335,23 @@ object ExportImageVerifier {
             val paddedLength = chunkLength + (chunkLength and 1L)
             if (paddedLength > riffLength - offset - 8L) throw UnsupportedExportImageException("Длина WebP chunk выходит за границы RIFF.")
             if (type == "VP8X") {
+                if (chunkCount != 0 || hasExtendedHeader) {
+                    throw UnsupportedExportImageException("VP8X должен быть первым и единственным расширенным заголовком WebP.")
+                }
                 if (chunkLength != 10L) throw UnsupportedExportImageException("Заголовок VP8X имеет неверную длину.")
                 val extended = readExactly(input, 10)
                 if (u8(extended[0]) and 0x02 != 0) throw UnsupportedExportImageException("Анимированный WebP не поддерживается.")
                 hasExtendedHeader = true
-                offset += 18L
+                val pad = (chunkLength and 1L).toInt()
+                if (pad != 0) readExactly(input, pad)
+                offset += 8L + chunkLength + pad
             } else {
                 if (type == "VP8 " || type == "VP8L") imageChunks++
                 if (type == "ANIM" || type == "ANMF") throw UnsupportedExportImageException("Анимированный WebP не поддерживается.")
                 skipExactly(input, paddedLength)
                 offset += 8L + paddedLength
             }
-            if (type == "VP8X") {
-                if (chunkLength and 1L != 0L) {
-                    readExactly(input, 1)
-                    offset++
-                }
-            }
+            chunkCount++
         }
         if (offset != riffLength || imageChunks != 1 || (hasExtendedHeader && imageChunks != 1)) {
             throw UnsupportedExportImageException("WebP контейнер не содержит ровно одно полное статическое изображение.")

@@ -77,3 +77,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## EXPORT-INTEGRITY-001 (isolated candidate)
 - [Report](reports/2026-12-16_EXPORT_INTEGRITY_001.md). Parent a763a61a0c174f27cc601afe68e7c20fa61f9b06: Android 1258/1259 PASS, zero failures/errors, one skipped; emulator 18/18 PASS; host 9/9 PASS; Detekt FAIL 14042/14037. PNG CRC validation, IDAT ordering and animation rejection; cancellation propagated through export preparation, read and copy. Four new JUnit methods. Android/Detekt pending. No main merge.
+
+## EXPORT-INTEGRITY-002 (same candidate branch)
+- [Report](reports/2026-12-16_EXPORT_INTEGRITY_002.md). WebP VP8X must be the first and only extended header; a header after image data or a second VP8X is rejected. Animation bit and ANIM/ANMF rejection kept. One new JUnit method. JUnit, Android and Detekt NOT_RUN in this session. No main merge. New branch creation was refused by the GitHub integration, so the change is committed on development/export-integrity-20261216.
