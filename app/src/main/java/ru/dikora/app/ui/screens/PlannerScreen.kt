@@ -38,6 +38,7 @@ import androidx.compose.material.icons.rounded.CalendarMonth
 import androidx.compose.material.icons.rounded.Cloud
 import androidx.compose.material.icons.rounded.ChevronLeft
 import androidx.compose.material.icons.rounded.ChevronRight
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.Explore
@@ -1572,11 +1573,38 @@ internal fun PlannerKitLinkEditor(
     onSelectionChanged: (List<String>) -> Unit
 ) {
     Text("Комплекты GEAR", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
-    if (kits.isEmpty()) Text("Доступных комплектов GEAR нет.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-    kits.forEach { kit ->
+    if (!catalogReady) {
+        Text("Комплекты не проверены. Связи не сброшены.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        return
+    }
+    // Match the details/packing rule: only one distinct row may resolve a stable ID.
+    val rowsById = kits.distinct().filter { it.id.isNotBlank() }.groupBy { it.id }
+    val available = rowsById.values.mapNotNull { it.singleOrNull() }
+    if (available.isEmpty()) Text("Доступных комплектов GEAR нет.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    available.forEach { kit ->
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Checkbox(checked = kit.id in selectedKitIds, onCheckedChange = { checked -> onSelectionChanged(if (checked) selectedKitIds + kit.id else selectedKitIds - kit.id) })
+            Checkbox(
+                checked = kit.id in selectedKitIds,
+                enabled = !saving,
+                onCheckedChange = { checked -> onSelectionChanged(if (checked) selectedKitIds + kit.id else selectedKitIds - kit.id) }
+            )
             Text("${kit.name} · ${kit.itemIds.size} предметов", style = MaterialTheme.typography.bodySmall)
+        }
+    }
+    selectedKitIds.distinct().filter { rowsById[it]?.size != 1 }.forEach { id ->
+        val status = if (id in rowsById) "Комплект неоднозначен" else "Комплект недоступен"
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                "$status · $id",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.error,
+                modifier = Modifier.weight(1f),
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
+            IconButton(onClick = { onSelectionChanged(selectedKitIds - id) }, enabled = !saving) {
+                Icon(Icons.Rounded.Close, contentDescription = "Убрать связь с комплектом $id")
+            }
         }
     }
 }
