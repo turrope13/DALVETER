@@ -1,0 +1,73 @@
+name: DALVETER native Android validation
+on:
+  push:
+    branches: [development/native-android-validation-20261216]
+    paths:
+      - '.github/workflows/dalveter-native-android-validation.yml'
+      - 'app/**'
+      - 'scripts/ci/provision-llama-source.sh'
+      - 'scripts/check-native-*.sh'
+      - 'gradle/**'
+      - '*.gradle.kts'
+      - 'gradle.properties'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-native-android-validation-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  arm64:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Restore Gradle dependencies
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: dalveter-gradle-mirror-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/*.gradle.kts', 'gradle/**', 'gradle.properties') }}
+      - name: Verify and provision pinned toolchain
+        run: |
+          java -version
+          sdkmanager --install 'platforms;android-35' 'build-tools;35.0.0' 'ndk;26.3.11579264' 'cmake;3.22.1'
+          bash gradlew --version
+      - name: Provision pinned llama.cpp outside CMake
+        run: |
+          bash -n scripts/ci/provision-llama-source.sh
+          bash scripts/ci/provision-llama-source.sh
+      - name: Test native verification and inference policy
+        run: |
+          bash scripts/ci/test-native-verification.sh
+          g++ -std=c++17 -Wall -Wextra -Werror -Iapp/src/main/cpp app/src/test/cpp/inference_policy_test.cpp -o "$RUNNER_TEMP/inference-policy-test"
+          "$RUNNER_TEMP/inference-policy-test"
+      - name: Build ARM64 with native AI
+        run: bash gradlew --no-daemon -PdalveterNativeAi=true -PdalveterNativeAbi=arm64-v8a :app:assembleDebug
+      - name: Verify packaged JNI and APK alignment
+        run: |
+          set -euo pipefail
+          apk=app/build/outputs/apk/debug/app-debug.apk
+          test -s "$apk"
+          mkdir -p native-evidence/libs
+          unzip -q "$apk" 'lib/arm64-v8a/*.so' -d native-evidence/libs
+          bash scripts/check-native-jni.sh native-evidence/libs
+          "$ANDROID_HOME/build-tools/35.0.0/zipalign" -c -P 16 -v 4 "$apk"
+          cp "$apk" native-evidence/DALVETER-arm64-native-debug.apk
+          git rev-parse HEAD > native-evidence/commit.txt
+          (cd native-evidence && sha256sum DALVETER-arm64-native-debug.apk > SHA256SUMS.txt)
+      - name: Upload verified ARM64 diagnostic APK
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: DALVETER-arm64-native-debug
+          path: |
+            native-evidence/DALVETER-arm64-native-debug.apk
+            native-evidence/commit.txt
+            native-evidence/SHA256SUMS.txt
+          retention-days: 3
+          if-no-files-found: error
