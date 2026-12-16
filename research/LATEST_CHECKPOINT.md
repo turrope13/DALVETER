@@ -146,3 +146,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## AGENT-LAB-TOOL-SELECTION-002
 - [Сравнение инструментов](reports/2026-12-16_AGENT_LAB_TOOL_SELECTION_002.md): ast-grep для Kotlin и Promptfoo для оценок в приоритете, Qwen2.5-Coder как отдельный локальный контроль, снимки Compose через Roborazzi после проверки совместимости. Новые инструменты не запущены; исходники не изменены.
+
+## FIELD-RELIABILITY-HANDOFF-002 · 22:02 МСК
+- [Сводка проверки](reports/2026-12-16_FIELD_RELIABILITY_HANDOFF_002.md): PR №57 отдельно; целевой host job PASS, Android JVM/Lint и эмулятор жеста идут. Отдельный допуск совместимости при откате. В основном кандидате только обновлена карта выпуска.
