@@ -1,0 +1,89 @@
+name: DALVETER bounded real Qwen host JNI proof
+on:
+  push:
+    branches: [validation/real-qwen-host-proof-20261217]
+    paths: [.github/workflows/dalveter-host-real-qwen-validation.yml, scripts/ci/real-qwen/LlamaCppRuntime.java]
+permissions:
+  contents: read
+jobs:
+  real-qwen-host:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Provision pinned offline llama.cpp
+        run: bash scripts/ci/provision-llama-source.sh
+      - name: Build production JNI for Linux, without Android packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          java_home=${JAVA_HOME_17_X64:?}
+          work="$RUNNER_TEMP/dalveter-real-qwen"
+          mkdir -p "$work/classes"
+          cmake -S app/src/main/cpp -B "$work/build" \
+            -DCMAKE_BUILD_TYPE=Release -DCMAKE_POSITION_INDEPENDENT_CODE=ON \
+            "-DCMAKE_CXX_FLAGS=-I$java_home/include -I$java_home/include/linux" \
+            -DGGML_OPENMP=OFF
+          cmake --build "$work/build" --target dikora_llama_jni --parallel 2
+          "$java_home/bin/javac" -d "$work/classes" scripts/ci/real-qwen/LlamaCppRuntime.java
+      - name: Verify pinned distribution and generate locally without retaining model
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset HF_TOKEN HUGGING_FACE_HUB_TOKEN HF_HUB_TOKEN
+          java_home=${JAVA_HOME_17_X64:?}
+          work="$RUNNER_TEMP/dalveter-real-qwen"
+          fixture="$work/verified.gguf"
+          headers="$work/hf-head.txt"
+          output="$work/host-jni.log"
+          umask 077
+          trap 'rm -f -- "$fixture" "$headers" "$output"' EXIT
+          base='https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF'
+          revision='9217f5db79a29953eb74d5343926648285ec7e67'
+          filename='qwen2.5-0.5b-instruct-q4_k_m.gguf'
+          expect_size=491400032
+          expect_sha='74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db'
+          curl -q --fail --silent --show-error --proto '=https' --max-time 20 --max-filesize 15000 \
+            "$base/raw/$revision/LICENSE" | sha256sum --check <(printf '%s  -\n' '832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e')
+          curl -q --fail --silent --show-error --proto '=https' --max-time 25 --head \
+            "$base/resolve/$revision/$filename" > "$headers"
+          signed_url=$(python3 - "$headers" "$revision" "$expect_size" "$expect_sha" <<'PY'
+          import sys
+          from urllib.parse import urlsplit
+          raw_path, revision, size, sha = sys.argv[1:]
+          headers = {}
+          with open(raw_path, encoding="latin-1") as response:
+              for line in response:
+                  k, sep, value = line.partition(":")
+                  if sep:
+                      headers[k.lower()] = value.strip()
+          assert headers.get("x-repo-commit") == revision, "unexpected origin revision"
+          assert headers.get("x-linked-size") == size, "unexpected linked size"
+          assert headers.get("x-linked-etag", "").strip('"') == sha, "unexpected LFS SHA-256"
+          target = urlsplit(headers.get("location", ""))
+          assert target.scheme == "https" and not target.username and not target.password and target.port is None
+          assert target.hostname in {"us.aws.cdn.hf.co", "eu.aws.cdn.hf.co", "cas-bridge.xethub.hf.co", "cdn-lfs.hf.co", "cdn-lfs-us-1.hf.co"}
+          assert target.query and not target.fragment, "missing signed CDN request"
+          print(target.geturl())
+          PY
+          )
+          # Exactly one GET of the model, no retries, no redirects, no cache.
+          curl -q --fail --silent --show-error --proto '=https' --retry 0 --max-time 240 \
+            --speed-time 30 --speed-limit 131072 --max-filesize "$expect_size" \
+            --output "$fixture" "$signed_url"
+          unset signed_url
+          test "$(stat -c '%s' "$fixture")" = "$expect_size"
+          printf '%s  %s\n' "$expect_sha" "$fixture" | sha256sum --check --strict
+          test "$(head -c4 "$fixture")" = GGUF
+          if ! timeout 120 "$java_home/bin/java" -cp "$work/classes" ru.dikora.app.data.ai.LlamaCppRuntime \
+            "$work/build/libdikora_llama_jni.so" "$fixture" > "$output" 2>&1; then
+            grep -E '(AssertionError: DALVETER_REAL_QWEN|UnsatisfiedLinkError|NoSuchMethodError)' "$output" || true
+            echo "Host real Qwen did not pass the bounded run" >&2
+            exit 1
+          fi
+          grep '^DALVETER_REAL_QWEN ' "$output"
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
