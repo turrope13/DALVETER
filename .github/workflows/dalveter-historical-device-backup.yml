@@ -40,7 +40,13 @@ jobs:
           SDK_MANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           yes | "$SDK_MANAGER" --licenses >/dev/null || true
           "$SDK_MANAGER" --install emulator platform-tools 'system-images;android-35;google_apis;x86_64'
-          echo no | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd --name dalveter_backup_proof --package 'system-images;android-35;google_apis;x86_64' --force
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/dalveter-backup-avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          printf 'ANDROID_AVD_HOME=%s\n' "$ANDROID_AVD_HOME" >> "$GITHUB_ENV"
+          printf 'no\n' | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd --name dalveter_backup_proof --package 'system-images;android-35;google_apis;x86_64' --force
+          test -s "$ANDROID_AVD_HOME/dalveter_backup_proof.ini"
+          "$ANDROID_HOME/emulator/emulator" -list-avds | tee evidence/avds-created.txt
+          grep -Fxq dalveter_backup_proof evidence/avds-created.txt
       - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
         with:
           path: |
@@ -101,9 +107,27 @@ jobs:
           set -euo pipefail
           export PATH="$ANDROID_HOME/platform-tools:$PATH"
           adb start-server
-          "$ANDROID_HOME/emulator/emulator" @dalveter_backup_proof -no-window -no-audio -no-snapshot -wipe-data -gpu swiftshader_indirect -no-boot-anim >evidence/emulator.log 2>&1 &
-          printf '%s\n' "$!" > evidence/emulator.pid
-          timeout 120 adb wait-for-device
+          test -s "${ANDROID_AVD_HOME:?missing persisted AVD home}/dalveter_backup_proof.ini"
+          "$ANDROID_HOME/emulator/emulator" -list-avds | tee evidence/avds-before-boot.txt
+          grep -Fxq dalveter_backup_proof evidence/avds-before-boot.txt
+          nohup "$ANDROID_HOME/emulator/emulator" -avd dalveter_backup_proof -no-window -no-audio -no-snapshot -gpu swiftshader_indirect -no-boot-anim -accel on -memory 3072 -cores 2 >evidence/emulator.log 2>&1 < /dev/null &
+          emulator_pid=$!
+          printf '%s\n' "$emulator_pid" > evidence/emulator.pid
+          adb_ready=0
+          adb_deadline=$((SECONDS + 120))
+          while (( SECONDS < adb_deadline )); do
+            if ! kill -0 "$emulator_pid" 2>/dev/null; then
+              echo 'Emulator exited before registering with adb' >&2
+              tail -n 80 evidence/emulator.log >&2
+              exit 1
+            fi
+            if [[ "$(timeout 2 adb get-state 2>/dev/null || true)" == device ]]; then
+              adb_ready=1
+              break
+            fi
+            sleep 2
+          done
+          test "$adb_ready" = 1 || { echo 'Emulator did not register with adb' >&2; exit 1; }
           for attempt in {1..120}; do
             if [[ "$(timeout 5 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)" == 1 ]]; then break; fi
             sleep 2
