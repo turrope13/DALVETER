@@ -52,6 +52,31 @@ class RestoreOperationJournalTest {
         assertEquals("interrupted", pending.readText())
     }
 
+    @Test fun conflictingLegacyBackupCannotReplaceApplyingRecord() {
+        val base = File(folder.root, "restore-operation.state")
+        val backup = File(folder.root, "restore-operation.state.bak")
+        val operationId = "54844c41-21c8-431b-b350-bff803c5320d"
+        val applying = "1|$operationId|APPLYING"
+        val terminal = "1|$operationId|ABORTED"
+        base.writeText(applying)
+        backup.writeText(terminal)
+        val journal = RestoreOperationJournal(folder.root)
+
+        assertEquals(RestoreStartupDecision.JOURNAL_UNREADABLE, RestoreStartupPolicy.assess(journal))
+        assertThrows(IOException::class.java) { journal.begin() }
+        assertEquals(applying, base.readText())
+        assertEquals(terminal, backup.readText())
+    }
+
+    @Test fun loneLegacyBackupStillRequiresRecovery() {
+        val backup = File(folder.root, "restore-operation.state.bak")
+        backup.writeText("1|54844c41-21c8-431b-b350-bff803c5320d|APPLYING")
+
+        val journal = RestoreOperationJournal(folder.root)
+        assertEquals(RestoreStartupDecision.RECOVERY_REQUIRED, RestoreStartupPolicy.assess(journal))
+        assertEquals(RestoreJournalPhase.APPLYING, journal.read()!!.state)
+    }
+
     @Test fun symbolicJournalPathsBlockStartupWithoutTouchingTarget() {
         val target = File(folder.root, "unrelated.txt").apply { writeText("keep") }
         val dir = folder.newFolder("journal")
