@@ -1,3 +1,4 @@
+# One retry after transient Gradle wrapper download timeout.
 name: DALVETER Community save uncertainty red
 on:
   push:
