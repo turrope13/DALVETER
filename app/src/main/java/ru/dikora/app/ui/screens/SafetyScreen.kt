@@ -219,7 +219,7 @@ fun SafetyScreen(
         } else reminderState = SafetyReminderState.PERMISSION_REQUIRED
     }
 
-    LaunchedEffect(repository) { refreshSafely() }
+    SafetyReminderForegroundRefresh(repository) { refreshSafely() }
     LaunchedEffect(initialOpenChecklists) {
         if (initialOpenChecklists) {
             section = SafetySection.CHECKLISTS
