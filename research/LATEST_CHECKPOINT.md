@@ -50,3 +50,18 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## RELEASE-GATE-TRIAGE-003
 - [Report](reports/2026-12-16_RELEASE_GATE_TRIAGE_003.md). Base Android 1246 PASS / 1247, one skipped; affinity decoder discrepancy confirmed by AAPT2, strict reconciliation and ten regression cases added. Emulator 8/13 PASS then 09-knowledge FAIL; independent failure evidence added, cause unresolved. MobSFscan/Detekt/ktlint remain FAIL. New CI pending; PR #10 not integrated.
+
+## KNOWLEDGE-RECOVERY-001 (isolated candidate)
+- [Report](reports/2026-12-16_KNOWLEDGE_RECOVERY_001.md). Bundled asset catalogue now retries failure and caches validated success only; three regression cases. Integration base 997bd817321ad726ff7bb4beb65a679b620bc376. Android/Detekt pending. Emulator root cause unconfirmed. This branch is not merged into PR #7.
+
+## KNOWLEDGE-ART-001 — combined validation candidate
+- [Report](reports/2026-12-16_KNOWLEDGE_ART_001.md). Android 49743745947 PASS (1246/1247), packaged manifest PASS; knowledge recovery 49744248544 PASS (1249/1250), manifest PASS. Emulator 49743746024 fails due to ART VerifyError in KnowledgeScreen; actual crash evidence retrieved from artifact 16973637747. Split screen into non-inline Compose slots; fix root knowledge smoke marker, preserve screen content and state. Stage verified field arithmetic source/test from PR #10 and recovery from PR #11 in isolated candidate. New Android/ART/host/Detekt pending. Not merged into PR #7 or main.
+
+## WEATHER-JSON-001 (isolated candidate)
+- [Report](reports/2026-12-16_WEATHER_JSON_001.md). Fix cancellation checkpoint for multi-character escapes; 12 strict parser regression cases added to existing host group. Combined parent host PASS 49746033238; Detekt FAIL 14042/14037; Android/emulator pending at review. New host/Detekt pending. No new dependency/network or main merge.
+
+## CONNECT-CANCEL-001 (isolated candidate)
+- [Report](reports/2026-12-16_CONNECT_CANCEL_001.md). Added cancellation checkpoints before encrypted backup/restore I/O and KDF, after ciphertext reads/decryption and terminal EOF. Four new host scenarios. Weather parent field MET suite PASS, remaining host/Android/emulator gates checked separately. No encryption format change or main merge. New CI pending.
+
+## RELEASE-CANDIDATE-002
+- [Report](reports/2026-12-16_RELEASE_CANDIDATE_002.md). Consolidated candidate development/release-candidate-20261216 based on ccb1bbc9cca60d42bd781cfdbcff142a839d4a17; five commits ahead of PR #7. ART fix verified: emulator 49746033310 PASS 13/13; Android 49746033334 PASS 1249/1250, 1 skipped, 0 failures/errors; manifest PASS. Weather host 49746406806 and CONNECT host 49746781792 PASS 8/8. Detekt 49746781840 FAIL 14043/14037. Enable nine existing workflows for same-SHA acceptance; named weather cancellation interval, unchanged behavior. New CI pending. No merge or release publishing.

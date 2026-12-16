@@ -95,6 +95,13 @@ def theme(root, enabled):
 def has_destination(root, *markers):
     return not home(root) and any(marker in text for marker in markers for text in labels(root))
 
+def knowledge_destination(root):
+    # The search field is collapsed by default; require actual catalogue content.
+    texts = labels(root)
+    return not home(root) and all(any(marker in text for text in texts)
+        for marker in ("База знаний", "Определитель по признакам"))
+
+
 def navigate_home():
     adb("shell", "am", "force-stop", PACKAGE)
     launch()
@@ -151,20 +158,19 @@ def main():
         # Verify destination content, not merely that the navigation tab was tapped.
         for name, tab, markers in (
             ("08-map", "Карта", ("Маршруты", "Сохранённое")),
-            ("09-knowledge", "Знания", ("Поиск по энциклопедии", "Определитель")),
+            ("09-knowledge", "Знания", ()),
             ("10-planner", "План", ("Путешествия и подготовка к выездам", "Мои путешествия")),
         ):
             print("BEGIN", name, flush=True)
             navigate_home()
             tap(tab)
-            check(name, wait_for(lambda tree: has_destination(tree, *markers),
-                                 context=name))
+            predicate = knowledge_destination if name == "09-knowledge" else lambda tree: has_destination(tree, *markers)
+            check(name, wait_for(predicate, context=name))
         # Fresh disposable emulator only. Explicitly record disabled radio settings.
         configure_offline()
         check("11-offline-restart", navigate_home())
         tap("Знания")
-        check("12-offline-knowledge", wait_for(
-            lambda tree: has_destination(tree, "Поиск по энциклопедии", "Определитель")))
+        check("12-offline-knowledge", wait_for(knowledge_destination, context="12-offline-knowledge"))
         check("13-offline-return-home", navigate_home())
     except Exception as exc:
         results["failure"] = str(exc)
