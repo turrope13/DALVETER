@@ -1,0 +1,187 @@
+name: DALVETER historical archive on clean Android 35 (debug test)
+on:
+  push:
+    branches: [validation/dot-historical-device-backup-20261216]
+    paths: ['.github/workflows/dalveter-historical-device-backup.yml']
+permissions:
+  contents: read
+jobs:
+  prior-debug-to-fresh-debug:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      DV_PACKAGE: ru.dikora.app
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: proof
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 95667cb491c442c63eb80c8b43929243922cf3d4
+          path: writer
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 776e8aa2e8705a0a8f96d5649a819f7d1f959e30
+          path: reader
+          persist-credentials: false
+      - name: Require KVM and Android 35 emulator
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          test -c /dev/kvm || { echo 'BLOCKED: hosted runner has no KVM'; exit 1; }
+          if [[ ! -r /dev/kvm || ! -w /dev/kvm ]]; then
+            sudo setfacl -m "u:$(id -un):rw" /dev/kvm
+          fi
+          test -r /dev/kvm && test -w /dev/kvm || { echo 'BLOCKED: KVM permissions'; exit 1; }
+          SDK_MANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDK_MANAGER" --licenses >/dev/null || true
+          "$SDK_MANAGER" --install emulator platform-tools 'system-images;android-35;google_apis;x86_64'
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/dalveter-backup-avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          printf 'ANDROID_AVD_HOME=%s\n' "$ANDROID_AVD_HOME" >> "$GITHUB_ENV"
+          printf 'no\n' | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd --name dalveter_backup_proof --package 'system-images;android-35;google_apis;x86_64' --force
+          test -s "$ANDROID_AVD_HOME/dalveter_backup_proof.ini"
+          "$ANDROID_HOME/emulator/emulator" -list-avds | tee evidence/avds-created.txt
+          grep -Fxq dalveter_backup_proof evidence/avds-created.txt
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: dalveter-gradle-mirror-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('reader/**/*.gradle.kts', 'reader/gradle/**', 'reader/gradle.properties') }}
+      - name: Create temporary instrumentation overlays and debug-only APKs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C writer rev-parse HEAD)" = 95667cb491c442c63eb80c8b43929243922cf3d4
+          test "$(git -C reader rev-parse HEAD)" = 776e8aa2e8705a0a8f96d5649a819f7d1f959e30
+          python3 - <<'PY'
+          from pathlib import Path
+          source = Path("proof/research/fixtures/HistoricalBackupWriterProofTest.kt").read_text()
+          changes = {
+              "import org.robolectric.RobolectricTestRunner": "import androidx.test.ext.junit.runners.AndroidJUnit4",
+              "import org.robolectric.annotation.Config": "import androidx.test.platform.app.InstrumentationRegistry",
+              "import org.robolectric.RuntimeEnvironment\n": "",
+              "@RunWith(RobolectricTestRunner::class)\n@Config(sdk = [34])": "@RunWith(AndroidJUnit4::class)",
+              "RuntimeEnvironment.getApplication()": "InstrumentationRegistry.getInstrumentation().targetContext",
+              'File(requireNotNull(System.getenv("DALVETER_HISTORY_ZIP")))': 'File(context.filesDir, "historical-proof/previous-writer.dikora")',
+              "        archive.outputStream().use { manager.write(it, plan) }": "        check(archive.parentFile?.mkdirs() == true)\n        manager.writeTo(android.net.Uri.fromFile(archive), plan)",
+              "        val report = archive.inputStream().use { manager.validate(it) }": "        val report = manager.validate(android.net.Uri.fromFile(archive))",
+              "            val failure = archive.inputStream().use { manager.restore(it, mode) }.exceptionOrNull()": "            val failure = manager.restore(android.net.Uri.fromFile(archive), mode).exceptionOrNull()",
+          }
+          for original, replacement in changes.items():
+              if original not in source:
+                  raise ValueError(f"stale overlay marker: {original}")
+              source = source.replace(original, replacement)
+          for role in ("writer", "reader"):
+              root = Path(role)
+              test = root / "app/src/dalveterHistoricalAndroidTest/java/ru/dikora/app/data/backup/HistoricalBackupWriterProofTest.kt"
+              test.parent.mkdir(parents=True, exist_ok=True)
+              test.write_text(source)
+              gradle = root / "app/build.gradle.kts"
+              with gradle.open("a") as script:
+                  script.write("""
+          android {
+              defaultConfig { testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner" }
+              sourceSets.getByName("androidTest").setRoot("src/dalveterHistoricalAndroidTest")
+              sourceSets.getByName("androidTest").java.setSrcDirs(listOf("src/dalveterHistoricalAndroidTest/java"))
+          }
+          dependencies {
+              androidTestImplementation("androidx.test:runner:1.6.2")
+              androidTestImplementation("androidx.test.ext:junit:1.2.1")
+          }
+          """)
+          PY
+          for checkout in writer reader; do
+            git -C "$checkout" diff --quiet HEAD -- app/src/main
+            (cd "$checkout"; bash gradlew --no-daemon --console=plain -PdalveterNativeAi=false :app:assembleDebug :app:assembleDebugAndroidTest)
+            printf '%s %s\n' "$checkout" "$(git -C "$checkout" rev-parse HEAD)" >> evidence/revisions.txt
+          done
+      - name: Export on old APK, uninstall it and verify on a fresh candidate installation
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$ANDROID_HOME/platform-tools:$PATH"
+          adb start-server
+          test -s "${ANDROID_AVD_HOME:?missing persisted AVD home}/dalveter_backup_proof.ini"
+          "$ANDROID_HOME/emulator/emulator" -list-avds | tee evidence/avds-before-boot.txt
+          grep -Fxq dalveter_backup_proof evidence/avds-before-boot.txt
+          nohup "$ANDROID_HOME/emulator/emulator" -avd dalveter_backup_proof -no-window -no-audio -no-snapshot -gpu swiftshader_indirect -no-boot-anim -accel on -memory 3072 -cores 2 >evidence/emulator.log 2>&1 < /dev/null &
+          emulator_pid=$!
+          printf '%s\n' "$emulator_pid" > evidence/emulator.pid
+          adb_ready=0
+          adb_deadline=$((SECONDS + 120))
+          while (( SECONDS < adb_deadline )); do
+            if ! kill -0 "$emulator_pid" 2>/dev/null; then
+              echo 'Emulator exited before registering with adb' >&2
+              tail -n 80 evidence/emulator.log >&2
+              exit 1
+            fi
+            if [[ "$(timeout 2 adb get-state 2>/dev/null || true)" == device ]]; then
+              adb_ready=1
+              break
+            fi
+            sleep 2
+          done
+          test "$adb_ready" = 1 || { echo 'Emulator did not register with adb' >&2; exit 1; }
+          for attempt in {1..120}; do
+            if [[ "$(timeout 5 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)" == 1 ]]; then break; fi
+            sleep 2
+          done
+          test "$(timeout 5 adb shell getprop sys.boot_completed | tr -d '\r')" = 1
+          test "$(adb shell getprop ro.kernel.qemu | tr -d '\r')" = 1
+          test "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" = 35
+          adb shell getprop ro.build.fingerprint > evidence/android-fingerprint.txt
+          if adb shell pm path "$DV_PACKAGE" | grep -q '^package:'; then echo 'Expected empty emulator'; exit 1; fi
+          install() {
+            timeout 90 adb install -t "$1/app/build/outputs/apk/debug/app-debug.apk"
+            timeout 90 adb install -t "$1/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk"
+          }
+          instrument() {
+            timeout 180 adb shell am instrument -w -r -e class "ru.dikora.app.data.backup.HistoricalBackupWriterProofTest#$2" "$DV_PACKAGE.test/androidx.test.runner.AndroidJUnitRunner" | tee "evidence/$1-instrumentation.txt"
+            grep -Fq 'OK (1 test)' "evidence/$1-instrumentation.txt"
+            if grep -Eqi 'FAILURES|INSTRUMENTATION_FAILED|Process crashed' "evidence/$1-instrumentation.txt"; then exit 1; fi
+          }
+          install writer
+          instrument writer exportWithHistoricalWriter
+          for filename in previous-writer.dikora expected.tsv; do
+            adb exec-out run-as "$DV_PACKAGE" cat "files/historical-proof/$filename" > "evidence/$filename"
+            test -s "evidence/$filename"
+          done
+          sha256sum evidence/previous-writer.dikora > evidence/archive-sha256.txt
+          timeout 45 adb uninstall "$DV_PACKAGE.test"
+          timeout 45 adb uninstall "$DV_PACKAGE"
+          if adb shell pm path "$DV_PACKAGE" | grep -q '^package:'; then echo 'Prior install still present'; exit 1; fi
+          install reader
+          sandbox="$(adb shell run-as "$DV_PACKAGE" pwd | tr -d '\r')"
+          case "$sandbox" in
+            "/data/user/0/$DV_PACKAGE"|"/data/data/$DV_PACKAGE") ;;
+            *) echo 'Unexpected run-as working directory for candidate' >&2; exit 1 ;;
+          esac
+          adb shell run-as "$DV_PACKAGE" mkdir -p files/historical-proof
+          adb shell run-as "$DV_PACKAGE" test -d files/historical-proof
+          printf '%s\n' "$sandbox" > evidence/reader-sandbox.txt
+          for filename in previous-writer.dikora expected.tsv; do
+            adb shell -T run-as "$DV_PACKAGE" tee "files/historical-proof/$filename" < "evidence/$filename" >/dev/null
+            adb exec-out run-as "$DV_PACKAGE" cat "files/historical-proof/$filename" | cmp - "evidence/$filename"
+          done
+          instrument reader consumeRealHistoricalArchiveWithoutWritingLiveStores
+          sha256sum -c evidence/archive-sha256.txt
+      - name: Collect bounded device diagnostics and stop temporary emulator
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p evidence
+          timeout 15 "$ANDROID_HOME/platform-tools/adb" devices -l > evidence/devices.txt 2>&1 || true
+          timeout 20 "$ANDROID_HOME/platform-tools/adb" logcat -d -t 600 > evidence/logcat.txt 2>&1 || true
+          timeout 15 "$ANDROID_HOME/platform-tools/adb" emu kill || true
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && !cancelled()
+        with:
+          name: historical-device-synthetic-backup-evidence
+          path: evidence/
+          retention-days: 5
