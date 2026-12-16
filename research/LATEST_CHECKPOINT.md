@@ -50,3 +50,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## RELEASE-GATE-TRIAGE-003
 - [Report](reports/2026-12-16_RELEASE_GATE_TRIAGE_003.md). Base Android 1246 PASS / 1247, one skipped; affinity decoder discrepancy confirmed by AAPT2, strict reconciliation and ten regression cases added. Emulator 8/13 PASS then 09-knowledge FAIL; independent failure evidence added, cause unresolved. MobSFscan/Detekt/ktlint remain FAIL. New CI pending; PR #10 not integrated.
+
+## KNOWLEDGE-RECOVERY-001 (isolated candidate)
+- [Report](reports/2026-12-16_KNOWLEDGE_RECOVERY_001.md). Bundled asset catalogue now retries failure and caches validated success only; three regression cases. Integration base 997bd817321ad726ff7bb4beb65a679b620bc376. Android/Detekt pending. Emulator root cause unconfirmed. This branch is not merged into PR #7.
