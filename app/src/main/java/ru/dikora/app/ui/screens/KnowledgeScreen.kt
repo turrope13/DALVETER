@@ -1397,7 +1397,7 @@ private fun CollectionLoadFailure(message: String, onRetry: () -> Unit) {
 }
 
 @Composable
-private fun KnowledgeCollectionDetail(
+internal fun KnowledgeCollectionDetail(
     collection: KnowledgeCollection,
     entries: List<KnowledgeEntry>,
     busy: Boolean,
