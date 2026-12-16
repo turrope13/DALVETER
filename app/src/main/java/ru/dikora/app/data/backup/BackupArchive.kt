@@ -18,6 +18,7 @@ import ru.dikora.app.data.PlaceLoadResult
 import ru.dikora.app.data.PlaceVisitLoadResult
 import ru.dikora.app.data.PlaceVisitStore
 import ru.dikora.app.data.gear.GearLoadResult
+import ru.dikora.app.data.gear.GearUpdateResult
 import ru.dikora.app.data.gear.GearMaintenanceLoadResult
 import ru.dikora.app.data.gear.GearFavoriteStore
 import ru.dikora.app.data.gear.GearMaintenanceStore
@@ -1096,9 +1097,14 @@ class BackupArchiveManager(private val context: Context) {
                         val mergedKits = existing.kits + incomingKits.filter { it.id !in existingKitIds }
                         GearSnapshot(mergedItems, mergedKits)
                     }
-                    gearStorage.update { finalSnapshot }
-                    gearItemsCount = incomingItems.size
-                    gearKitsCount = incomingKits.size
+                    when (val write = gearStorage.update { finalSnapshot }) {
+                        is GearUpdateResult.Updated -> {
+                            gearItemsCount = incomingItems.size
+                            gearKitsCount = incomingKits.size
+                        }
+                        is GearUpdateResult.Rejected -> throw IOException("Запись GEAR отклонена: ${write.message}")
+                        is GearUpdateResult.WriteFailed -> throw IOException("Запись GEAR не подтверждена: ${write.message}")
+                    }
                 }
 
                 val maintObj = gearObj.optJSONObject("stores")?.optJSONObject("dikora_gear_maintenance")
