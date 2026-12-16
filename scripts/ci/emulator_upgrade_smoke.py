@@ -13,6 +13,14 @@ FAVORITE = "В избранное"
 REMOVE_FAVORITE = "Убрать из избранного"
 
 
+
+def signer_fingerprint(text):
+    pattern = r"(?m)^[ \t]*Signer (?:#[0-9]+|\(minSdkVersion=[^\r\n]+\))[ \t]+certificate SHA-256 digest:[ \t]*([0-9a-fA-F]{64})[ \t\r]*$"
+    values = {value.lower() for value in re.findall(pattern, text)}
+    if len(values) != 1:
+        raise ValueError("Expected one verified APK signer fingerprint")
+    return values.pop()
+
 def only_emulator():
     rows = ui.adb("devices").decode("ascii").strip().splitlines()[1:]
     if len(rows) != 1:

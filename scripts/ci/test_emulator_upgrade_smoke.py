@@ -7,6 +7,18 @@ import emulator_upgrade_smoke as upgrade
 
 
 class UpgradeHarnessTest(unittest.TestCase):
+    def test_reads_both_signer_formats_and_ignores_stamp(self):
+        digest = "ab" * 32
+        old = f"Signer #1 certificate SHA-256 digest: {digest}\n"
+        new = f"Signer (minSdkVersion=35, maxSdkVersion=2147483647) certificate SHA-256 digest: {digest.upper()}\r\n"
+        stamp = f"Source Stamp Signer certificate SHA-256 digest: {'11' * 32}\n"
+        for text in (old + stamp, new + stamp, old + new + stamp):
+            self.assertEqual(upgrade.signer_fingerprint(text), digest)
+        with self.assertRaises(ValueError):
+            upgrade.signer_fingerprint(stamp)
+        with self.assertRaises(ValueError):
+            upgrade.signer_fingerprint(old + old.replace(digest, "ff" * 32))
+
     def test_refuses_physical_device_and_multiple_targets(self):
         for devices in (b"List of devices attached\nUSB123\tdevice\n",
                         b"List of devices attached\nemulator-5554\tdevice\nemulator-5556\tdevice\n"):
