@@ -110,7 +110,9 @@ class WeatherDataIntegrityTest {
             override suspend fun fetch(location: WeatherLocation) =
                 WeatherForecastResult.Available(stored.copy(locationId = b.id))
         }
-        assertTrue(WeatherRepository(storage, photos, provider).fetchForecast(a) is WeatherForecastResult.Failure)
+        val rejected = WeatherRepository(storage, photos, provider).fetchForecast(a)
+        assertTrue("Invalid provider response must leave the last good forecast visible", rejected is WeatherForecastResult.Available)
+        assertEquals(stored, (rejected as WeatherForecastResult.Available).forecast)
         assertNull(repository.cachedForecast(b.id))
         val cached = repository.fetchForecast(a) as WeatherForecastResult.Available
         assertTrue(cached.fromCache)
