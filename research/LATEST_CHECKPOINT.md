@@ -1,7 +1,7 @@
 ## OVERNIGHT-FIELD-WEATHER-MAP-CANDIDATE-002 — 17 декабря 2026
 
 - Сводная ветка `validation/overnight-field-weather-map-20261217` на `7edf2dbfca8f25fc80c576a3effe737e284844fa` (#68), нетто-правки #70/#73/#74. [Отчёт и контрольные blob SHA](reports/2026-12-17_OVERNIGHT_FIELD_WEATHER_MAP_CANDIDATE_002.md).
-- Android JVM/Lint, host и native ARM64 на новой версии: **PENDING**. Нативные синтетические и SAF проверки остаются отдельными. Выпуск, публикация, изменение main: нет.
+- Точный проверенный SHA `213e3e894cf81e69521a4df3122151d115893dc3`: [Android JVM/Lint и host](https://github.com/turrope13/DALVETER/actions/runs/49916062614) и [нативная проверка ARM64](https://github.com/turrope13/DALVETER/actions/runs/49916062440) прошли; 1 295 JVM pass, 1 пропуск Qwen, 0 Lint errors. Нативные синтетические и SAF проверки остаются отдельными. Выпуск, публикация, изменение main: нет.
 
 ## OVERNIGHT-INTEGRATED-CANDIDATE-001 — 17 декабря 2026
 
