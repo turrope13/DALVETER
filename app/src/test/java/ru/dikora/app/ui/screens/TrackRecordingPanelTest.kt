@@ -145,7 +145,27 @@ class TrackRecordingPanelTest {
         assertNotNull(store.load(first))
         tap("Удалить локальный трек")
         compose.onNodeWithText("Удалить", substring=false).performClick()
-        waitForText("Локальный трек удалён")
+        try {
+            waitForText("Локальный трек удалён")
+        } catch (timeout: ComposeTimeoutException) {
+            // Only on failure; don't change how the original scenario schedules actions.
+            val sourceExists = File(folder, "$first.dvt").isFile
+            val otherExists = File(folder, "$second.dvt").isFile
+            val visibleStates = runCatching {
+                listOf(
+                    "Удалить локальный трек?",
+                    "Локальный трек удалён",
+                    "Не удалось удалить проверенную версию",
+                    "Загрузка списка треков",
+                    "Не удалось прочитать список треков",
+                    "Файл трека не найден",
+                ).filter {
+                    compose.onAllNodesWithText(it, substring = true, useUnmergedTree = true)
+                        .fetchSemanticsNodes().isNotEmpty()
+                }
+            }.getOrElse { listOf(it.javaClass.simpleName) }
+            throw AssertionError("Track timeout: sourceExists=$sourceExists otherExists=$otherExists visibleStates=$visibleStates", timeout)
+        }
         assertNull(store.load(first))
         assertNotNull(store.load(second))
     }
