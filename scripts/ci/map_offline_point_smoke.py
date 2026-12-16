@@ -129,6 +129,10 @@ def open_saved():
     return smoke.wait_for(lambda t:any("Поиск по названию и описанию" in x or x == "Карточки" for x in smoke.labels(t)),
                           context="saved places pane")
 
+def point_detail(tree):
+    texts = smoke.labels(tree)
+    return {NAME,"Редактировать место"} <= texts
+
 def main():
     smoke.OUT.mkdir(exist_ok=True)
     configure_candidate_offline()
@@ -146,17 +150,15 @@ def main():
     type_field("Долгота",LON)
     smoke.tap("Сохранить")
     smoke.wait_for(lambda t:"Новое место" not in smoke.labels(t),context="place editor closed")
-    reveal(lambda t:smoke.point(t,NAME),"new synthetic saved point")
-    smoke.capture("04-synthetic-point-saved",smoke.wait_for(lambda t:NAME in smoke.labels(t),30,
-                  context="new synthetic saved point appears"))
+    smoke.capture("04-synthetic-point-saved",smoke.wait_for(point_detail,30,
+                  context="new synthetic saved point detail"))
     before = saved_record()
     traces["pre_restart"] = radios()
     smoke.capture("05-cold-offline-restart",smoke.navigate_home())
     traces["post_restart"] = radios()
     open_saved()
     tap_xy(reveal(lambda t:smoke.point(t,NAME),"persisted synthetic point"))
-    detail = smoke.wait_for(lambda t:NAME in smoke.labels(t) and "Редактировать место" in smoke.labels(t),
-                            context="persisted place detail")
+    detail = smoke.wait_for(point_detail,context="persisted place detail")
     smoke.capture("06-persisted-point-detail",detail)
     after = saved_record()
     if after != before:
