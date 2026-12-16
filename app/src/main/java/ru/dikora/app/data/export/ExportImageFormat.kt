@@ -46,6 +46,11 @@ object ExportImageVerifier {
     internal const val MAX_ENCODED_IMAGE_BYTES = 16L * 1024 * 1024
     private const val MAX_FTYP_BOX_BYTES = 4096
     private const val MAX_BMP_HEADER_BYTES = 4096
+    private const val WEBP_VP8X_LENGTH = 10
+    private const val WEBP_VP8X_ANIMATION = 0x02
+    private const val WEBP_VP8X_RESERVED = 0xc1
+    private const val WEBP_CANVAS_WIDTH = 4
+    private const val WEBP_CANVAS_HEIGHT = 7
     private const val MAX_DECODED_EDGE = 1024
     private const val MAX_SOURCE_EDGE = 100_000
     private const val MAX_SOURCE_PIXELS = 100_000_000L
@@ -401,9 +406,15 @@ object ExportImageVerifier {
                 if (chunkCount != 0 || hasExtendedHeader) {
                     unsupported("VP8X должен быть первым и единственным расширенным заголовком WebP.")
                 }
-                if (chunkLength != 10L) unsupported("Заголовок VP8X имеет неверную длину.")
-                val extended = readExactly(input, 10)
-                if (u8(extended[0]) and 0x02 != 0) unsupported("Анимированный WebP не поддерживается.")
+                if (chunkLength != WEBP_VP8X_LENGTH.toLong()) unsupported("Заголовок VP8X имеет неверную длину.")
+                val extended = readExactly(input, WEBP_VP8X_LENGTH)
+                if (u8(extended[0]) and WEBP_VP8X_RESERVED != 0) unsupported("Заголовок VP8X содержит запрещённые флаги.")
+                if (u8(extended[0]) and WEBP_VP8X_ANIMATION != 0) unsupported("Анимированный WebP не поддерживается.")
+                val width = webp24(extended, WEBP_CANVAS_WIDTH) + 1
+                val height = webp24(extended, WEBP_CANVAS_HEIGHT) + 1
+                if (width > MAX_SOURCE_EDGE || height > MAX_SOURCE_EDGE || width.toLong() * height > MAX_SOURCE_PIXELS) {
+                    unsupported("Размер холста WebP превышает лимит проверки.")
+                }
                 hasExtendedHeader = true
                 val pad = (chunkLength and 1L).toInt()
                 if (pad != 0) readExactly(input, pad)
@@ -482,6 +493,10 @@ object ExportImageVerifier {
             else -> unsupported("ISO BMFF brand не определяет поддерживаемый HEIC/HEIF/AVIF формат.")
         }
     }
+
+
+    private fun webp24(bytes: ByteArray, offset: Int): Int =
+        u8(bytes[offset]) or (u8(bytes[offset + 1]) shl 8) or (u8(bytes[offset + 2]) shl 16)
 
     private fun isTiffSignature(header: ByteArray): Boolean =
         header.size >= 4 && ((ascii(header, 0, 2) == "II" && u8(header[2]) == 42 && u8(header[3]) == 0) ||

@@ -173,6 +173,16 @@ class DikoraExportTest {
         assertProbeRejects(webpFile(animated + image))
     }
 
+    @Test fun webpProbeRejectsOversizedCanvasAndReservedFlags() {
+        val image = webpChunk("VP8 ", byteArrayOf(1, 2, 3, 4))
+        val huge = ByteArray(10)
+        huge[4] = 0xff.toByte(); huge[5] = 0xff.toByte(); huge[6] = 0xff.toByte()
+        assertProbeRejects(webpFile(webpChunk("VP8X", huge) + image))
+        val reserved = ByteArray(10)
+        reserved[0] = 0x80.toByte()
+        assertProbeRejects(webpFile(webpChunk("VP8X", reserved) + image))
+    }
+
     @Test fun jpegProbeRequiresACompletedScan() {
         val image = jpegBytes()
         assertEquals(ExportImageFormat.JPEG, ExportImageVerifier.probe(source(image)))
