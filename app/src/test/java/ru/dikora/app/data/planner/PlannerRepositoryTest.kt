@@ -21,6 +21,7 @@ import ru.dikora.app.data.gear.GearDirection
 import ru.dikora.app.data.gear.GearItem
 import ru.dikora.app.data.gear.GearKit
 import ru.dikora.app.data.journal.OutingKind
+import ru.dikora.app.ui.screens.plannerVisibleInUpcomingWorkspace
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
@@ -40,6 +41,26 @@ class PlannerRepositoryTest {
     @After
     fun tearDown() {
         preferences.edit().clear().commit()
+    }
+
+    @Test
+    fun activeExpeditionRemainsDiscoverableAfterReopenEvenAfterPlannedEnd() = runBlocking {
+        val now = 1_700_100_000_000L
+        val old = now - 7 * 24 * 60 * 60 * 1000L
+        val toStart = repository.save(draft("В пути", status = PlannerStatus.PLANNED, start = old)).getOrThrow()
+        repository.setStatus(toStart.id, PlannerStatus.IN_PROGRESS, PlannerStatus.PLANNED).getOrThrow()
+        val future = repository.save(draft("Будущая", status = PlannerStatus.PLANNED, start = now + 1_000L)).getOrThrow()
+        val exactStart = repository.save(draft("Начинается сейчас", status = PlannerStatus.PLANNED, start = now)).getOrThrow()
+        repository.save(draft("Старый черновик", status = PlannerStatus.DRAFT, start = old)).getOrThrow()
+        repository.save(draft("Завершена", status = PlannerStatus.COMPLETED, start = now + 1_000L)).getOrThrow()
+        repository.save(draft("Отменена", status = PlannerStatus.CANCELLED, start = now + 1_000L)).getOrThrow()
+        val persisted = preferences.getString("plans_v1", null)
+        val reopened = PlannerRepository(SharedPreferencesPlannerStorage(context))
+        val restored = (reopened.load() as PlannerLoadResult.Success).plans
+        assertEquals(PlannerStatus.IN_PROGRESS, restored.single { it.id == toStart.id }.status)
+        assertEquals(setOf(toStart.id, future.id, exactStart.id),
+            restored.filter { plannerVisibleInUpcomingWorkspace(it, now) }.map { it.id }.toSet())
+        assertEquals(persisted, preferences.getString("plans_v1", null))
     }
 
     @Test
