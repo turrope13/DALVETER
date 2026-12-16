@@ -1,3 +1,3 @@
-# DALVETER — GLOBAL-STORAGE-HARDENING-001
+# DALVETER — GLOBAL-STORAGE-TESTS-002
 
-Parent 9e8c0b9d31db5dcef5b60d08a95936d763953e66. Report: [GLOBAL_STORAGE_HARDENING_001](reports/2026-12-16_GLOBAL_STORAGE_HARDENING_001.md). Three storage modules changed. Android NOT_RUN. CI pending. No packaging.
+Parent b9aec32d7ef37b75ea19ba7448a8467289f0b215. [Report](reports/2026-12-16_GLOBAL_STORAGE_TESTS_002.md). Previous host and Semgrep PASS, Detekt and MobSFscan FAIL. New Android tests NOT_RUN. Next: verify storage integration and CI.

@@ -23,5 +23,8 @@ private fun requireSameNestedShape(original: Any?, canonical: Any?) {
                 requireSameNestedShape(original.opt(index), canonical.opt(index))
             }
         }
+        else -> require(canonical !is JSONObject && canonical !is JSONArray) {
+            "Структура локального документа не соответствует схеме."
+        }
     }
 }
