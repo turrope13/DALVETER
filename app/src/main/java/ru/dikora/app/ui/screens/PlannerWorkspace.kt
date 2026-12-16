@@ -19,7 +19,7 @@ import java.time.ZoneId
 import java.util.Locale
 
 enum class PlannerWorkspaceSection(val label: String) {
-    UPCOMING("Ближайшие"),
+    UPCOMING("Текущие и ближайшие"),
     ALL("Все планы"),
     CALENDAR("Календарь"),
     PREPARATION("Подготовка"),
@@ -29,7 +29,11 @@ enum class PlannerWorkspaceSection(val label: String) {
 }
 
 internal fun plannerVisibleInUpcomingWorkspace(plan: PlannerPlan, now: Long): Boolean =
-    plan.startsAt >= now && plan.status !in setOf(PlannerStatus.COMPLETED, PlannerStatus.CANCELLED)
+    when (plan.status) {
+        PlannerStatus.IN_PROGRESS -> true
+        PlannerStatus.COMPLETED, PlannerStatus.CANCELLED -> false
+        else -> plan.startsAt >= now
+    }
 
 internal enum class PlannerPlanSort(val label: String) {
     DATE("По дате"), TITLE("По названию"), UPDATED("По изменению")
