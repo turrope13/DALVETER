@@ -8,5 +8,6 @@
 - Один показанный переход после одного входного тапа не равнозначен подсчёту внутреннего callback на устройстве. Callback 1/1 отдельно подтверждён Compose/Robolectric #91. Физическая кнопка/реальный TalkBack/audio, ARM64 и релиз не проверяются.
 
 ## Проверка
-- Три теста селекторов (уникальность, видимость, проверка скролла, экспорт метки и checked) + [Android 35 CI](https://github.com/turrope13/DALVETER/actions/runs/49925722984) `a5c49d0a801d40c245c8ae02c2200db11bfb2279`: **PENDING**.
+- Три теста селекторов (уникальность, видимость, проверка скролла, экспорт метки и checked) + [Android 35 CI](https://github.com/turrope13/DALVETER/actions/runs/49925722984) `a5c49d0a801d40c245c8ae02c2200db11bfb2279`: **FAIL тестового пролога**, не дефект темы: 3/3 селекторов, SDK/KVM, сборка и загрузка Android 35 PASS. Реальный welcome показан; тест ожидал видимого CTA до прокрутки. [Artifact 17056639174](https://github.com/turrope13/DALVETER/actions/runs/49925722984/artifacts/17056639174) SHA256 `c347432fa547e976a27ecdf412eb10c41469e0c04316a2aa520cd4fcad723afd`: viewport ScrollView `[0,0][1080,1920]`, текст описания `[72,1464][1008,1920]`, guest-кнопки в viewport нет. Настройки темы `NOT_RUN`.
+- Повтор только тестового пролога: старт по видимому заголовку Welcome и раскрытие CTA по измеренным bounds. [49927607306](https://github.com/turrope13/DALVETER/actions/runs/49927607306) `03638bdd510f8859592c9ceccb523648922cd7a6` **PENDING**.
 - Откат: не переносить тестовый черновик; изменений продукта нет.
