@@ -80,3 +80,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## QUALITY-GATE-TRIAGE-001
 - [Отчёт](reports/2026-12-16_QUALITY_GATE_TRIAGE_001.md): отдельная диагностика ktlint без изменения правил или охвата; CI PENDING. MobSFscan не подавлен, minSdk 26 сохранён.
+
+## CANDIDATE-STORAGE-PARITY-001
+- [Отчёт](reports/2026-12-16_CANDIDATE_STORAGE_PARITY_001.md): перенесены отмена записи избранного/настроек и 7 регрессий из PR #45, `fc286fc7c9eb40d1cc9fbdb6736a4d7865e9f367`. Проверено совпадение базовых Git blob SHA. CI нового SHA: PENDING; #44 и единая эмуляторная приёмка остаются.

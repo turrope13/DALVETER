@@ -1,5 +1,6 @@
 package ru.dikora.app.data.core
 
+import java.util.concurrent.CancellationException
 import ru.dikora.app.data.backup.withRestoreDocumentWrite
 
 /** Same stable ID sidecar contract for every workspace. No implicit repair or deletion. */
@@ -8,8 +9,18 @@ internal class FavoriteIdStore(
     private val read: () -> List<Any?>,
     private val commit: (List<String>) -> Boolean
 ) {
+    // Ordinary read/write failures retain the Result contract; cancellation and fatal errors do not.
+    private inline fun <T> captureStorageFailure(block: () -> T): Result<T> =
+        try {
+            Result.success(block())
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (error: Exception) {
+            Result.failure(error)
+        }
+
     fun load(): Result<Set<String>> = synchronized(lock) {
-        runCatching {
+        captureStorageFailure {
             buildSet {
                 for (value in read()) {
                     val id = (value as? String)?.takeIf(String::isNotBlank)
@@ -32,7 +43,7 @@ internal class FavoriteIdStore(
                 val updated = if (favorite) current + id else current - id
                 // A failed commit can update SharedPreferences memory without persisting to disk.
                 // Even a no-op must commit again before reporting a confirmed write.
-                val saved = runCatching { commit(updated.sorted()) }.getOrDefault(false)
+                val saved = captureStorageFailure { commit(updated.sorted()) }.getOrDefault(false)
                 val observed = load().getOrNull()
                 if (saved && observed == updated) Result.success(updated)
                 else Result.failure(IllegalStateException("Запись избранного на диск не подтверждена. Проверь данные перед повтором."))

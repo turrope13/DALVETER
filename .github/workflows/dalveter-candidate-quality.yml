@@ -99,6 +99,8 @@ jobs:
           dir="app/src/main/java/ru/dikora/app/data"
           kotlinc -jvm-target 17 "$dir/core/LocalTextQuery.kt" "$dir/weather/WeatherModels.kt" "$dir/weather/WeatherDiaryQuery.kt" scripts/local/WeatherDiaryLocationChecks.kt -include-runtime -d "$RUNNER_TEMP/weather-diary.jar"
           java -jar "$RUNNER_TEMP/weather-diary.jar"
+          kotlinc -jvm-target 17 "$dir/backup/RestoreAdmission.kt" "$dir/ConfirmedPreferenceWrite.kt" "$dir/core/LocalTextQuery.kt" "$dir/core/OfflineOverviewPolicy.kt" "$dir/core/FavoriteIdStore.kt" scripts/local/StorageCancellationChecks.kt -include-runtime -d "$RUNNER_TEMP/storage-cancellation.jar"
+          java -jar "$RUNNER_TEMP/storage-cancellation.jar"
           python3 -m unittest discover -s scripts/ci -p test_emulator_smoke.py -v
           python3 research/audit_agent_kit.py
           python3 research/audit_source_registry.py
