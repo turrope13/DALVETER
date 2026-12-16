@@ -264,57 +264,68 @@ object ExportImageVerifier {
     }
 
     private fun verifyJpegMarkers(input: BufferedInputStream, fileLength: Long?) {
-        if (fileLength == null || fileLength < JPEG_MIN_BYTES || fileLength > MAX_ENCODED_IMAGE_BYTES) {
+        if (fileLength == null || fileLength !in JPEG_MIN_BYTES..MAX_ENCODED_IMAGE_BYTES) {
             unsupported("JPEG файл слишком короткий или превышает лимит.")
         }
-        val data = readExactly(input, fileLength.toInt())
-        var index = 2
+        val reader = JpegReader(input, fileLength)
+        reader.byte()
+        reader.byte()
+        var marker = reader.marker()
         var sawScan = false
         var segments = 0
-        while (index < data.size) {
+        while (marker != JPEG_EOI) {
             if (++segments > JPEG_MAX_SEGMENTS) unsupported("Слишком много сегментов JPEG.")
-            if (u8(data[index]) != JPEG_PREFIX) unsupported("Маркер JPEG нарушен.")
-            index++
-            while (index < data.size && u8(data[index]) == JPEG_PREFIX) index++
-            if (index >= data.size) unsupported("Маркер JPEG усечён.")
-            val marker = u8(data[index])
-            index++
-            if (marker == JPEG_EOI) {
-                if (!sawScan || index != data.size) unsupported("JPEG конец изображения расположен неверно.")
-                return
-            }
             if (marker == JPEG_SOI || marker == JPEG_STUFFED) unsupported("Вложенный или пустой маркер JPEG.")
-            if (marker in JPEG_RST_FIRST..JPEG_RST_LAST || marker == JPEG_TEM) continue
-            if (index + 1 >= data.size) unsupported("Длина сегмента JPEG усечена.")
-            val length = (u8(data[index]) shl 8) or u8(data[index + 1])
-            if (length < 2 || index.toLong() + length > data.size) unsupported("Сегмент JPEG выходит за границы файла.")
-            index += length
+            if (marker !in JPEG_RST_FIRST..JPEG_RST_LAST && marker != JPEG_TEM) {
+                val length = (reader.byte() shl 8) or reader.byte()
+                reader.segment(length)
+            }
             if (marker == JPEG_SOS) {
                 sawScan = true
-                index = jpegScanEnd(data, index)
+                marker = reader.scanEnd()
+            } else {
+                marker = reader.marker()
             }
         }
-        unsupported("JPEG не содержит конец изображения.")
+        if (!sawScan || reader.remaining != 0L || input.read() != -1) {
+            unsupported("JPEG конец изображения расположен неверно.")
+        }
     }
 
-    private fun jpegScanEnd(data: ByteArray, start: Int): Int {
-        var index = start
-        while (index + 1 < data.size) {
-            if (u8(data[index]) != JPEG_PREFIX) {
-                index++
-                continue
-            }
-            var markerAt = index + 1
-            while (markerAt < data.size && u8(data[markerAt]) == JPEG_PREFIX) markerAt++
-            if (markerAt >= data.size) unsupported("Скан JPEG усечён.")
-            val marker = u8(data[markerAt])
-            if (marker == JPEG_STUFFED || marker in JPEG_RST_FIRST..JPEG_RST_LAST) {
-                index = markerAt + 1
-                continue
-            }
-            return index
+    private class JpegReader(private val input: InputStream, var remaining: Long) {
+        fun byte(): Int {
+            if (remaining <= 0) unsupported("JPEG усечён.")
+            val value = input.read()
+            if (value < 0) unsupported("JPEG усечён.")
+            remaining--
+            return value
         }
-        unsupported("Скан JPEG не завершён.")
+
+        private fun markerCode(): Int {
+            var code = byte()
+            while (code == JPEG_PREFIX) code = byte()
+            return code
+        }
+
+        fun marker(): Int {
+            if (byte() != JPEG_PREFIX) unsupported("Маркер JPEG нарушен.")
+            return markerCode()
+        }
+
+        fun segment(length: Int) {
+            val payload = length - 2L
+            if (payload !in 0L..remaining) unsupported("Сегмент JPEG выходит за границы файла.")
+            skipExactly(input, payload)
+            remaining -= payload
+        }
+
+        fun scanEnd(): Int {
+            while (true) {
+                if (byte() != JPEG_PREFIX) continue
+                val code = markerCode()
+                if (code != JPEG_STUFFED && code !in JPEG_RST_FIRST..JPEG_RST_LAST) return code
+            }
+        }
     }
 
     private fun verifyPngChunks(input: BufferedInputStream, fileLength: Long?) {

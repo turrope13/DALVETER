@@ -181,6 +181,19 @@ class DikoraExportTest {
         assertProbeRejects(byteArrayOf(0xff.toByte(), 0xd8.toByte(), 0xff.toByte(), 0xd9.toByte()))
     }
 
+    @Test fun jpegProbeRejectsTrailingBytesEvenWhenSourceUnderreportsLength() {
+        val jpeg = byteArrayOf(0xff.toByte(), 0xd8.toByte(), 0xff.toByte(), 0xda.toByte(),
+            0, 2, 1, 0xff.toByte(), 0xd9.toByte())
+        val misleading = object : DikoraExportSource {
+            override fun isAvailable() = true
+            override fun lengthBytes(): Long = jpeg.size.toLong()
+            override fun open(): java.io.InputStream = (jpeg + byteArrayOf(1)).inputStream()
+        }
+        org.junit.Assert.assertThrows(UnsupportedExportImageException::class.java) {
+            ExportImageVerifier.probe(misleading)
+        }
+    }
+
     @Test fun pngProbeVerifiesEveryChunkCrc() {
         val original = pngBytes()
         assertEquals(ExportImageFormat.PNG, ExportImageVerifier.probe(source(original)))
