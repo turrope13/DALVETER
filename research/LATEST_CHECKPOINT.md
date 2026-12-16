@@ -1,3 +1,8 @@
+## OVERNIGHT-KNOWLEDGE-RECEIPTS-NOTICES-CANDIDATE-005 — 17 декабря 2026
+
+- Сводный draft на `1a2b0f94674da7feb41754b9ed85dab75d198606` (#85): поиск подборок #88, кумулятивные внутренние квитанции #86/#89/#90, доступность темы #91, локальные лицензии #92. [Отчёт и Git blobs](reports/2026-12-17_OVERNIGHT_KNOWLEDGE_RECEIPTS_NOTICES_CANDIDATE_005.md).
+- Общий Android JVM/Lint, host и native ARM64: **PENDING**. Публичный restore остаётся закрытым; main и публикация не менялись.
+
 ## OVERNIGHT-PRIVACY-JOURNAL-CANDIDATE-004 — 17 декабря 2026
 
 - Сводная ветка `validation/overnight-privacy-journal-20261217` поверх `c04f6cabd56b477b7cdc1faaf577550a42af49e7` (#79). Нетто-правки #82 (разрешения Android) и #83 (аналитика веса улова). [Отчёт](reports/2026-12-17_OVERNIGHT_PRIVACY_JOURNAL_CANDIDATE_004.md).
