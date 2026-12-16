@@ -1,3 +1,3 @@
-# ANDROID-VALIDATION-002
+# ANDROID-VALIDATION-003
 
-[Report](reports/2026-12-16_ANDROID_VALIDATION_002.md). Debug assembly PASS, tests 1243/1245 passed, one failed and one skipped. Next: diagnose exact assertion from XML and fix. Native AI and physical device NOT_RUN.
+[Report](reports/2026-12-16_ANDROID_VALIDATION_003.md). APK verified; test infrastructure blocked by Maven 429. Prefetch verified SDKs before tests. Original UI assertion unresolved. Native AI and physical device NOT_RUN.

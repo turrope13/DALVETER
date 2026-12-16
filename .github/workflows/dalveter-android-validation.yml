@@ -29,6 +29,8 @@ jobs:
           bash gradlew --version
       - name: Compile and assemble debug without native AI
         run: bash gradlew --no-daemon -PdalveterNativeAi=false :app:assembleDebug
+      - name: Verify and prefetch Robolectric SDKs
+        run: bash scripts/ci/cache-robolectric-sdks.sh
       - name: Run Android JVM and Robolectric tests
         run: bash gradlew --no-daemon -PdalveterNativeAi=false :app:testDebugUnitTest
       - name: Verify debug APK
