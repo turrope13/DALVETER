@@ -1,6 +1,6 @@
 import unittest
 import xml.etree.ElementTree as ET
-from emulator_smoke import point, labels, home, theme, has_destination
+from emulator_smoke import point, labels, home, theme, has_destination, knowledge_destination
 
 def tree(body):
     return ET.fromstring("<hierarchy>" + body + "</hierarchy>")
@@ -32,3 +32,14 @@ class SmokeSelectorTests(unittest.TestCase):
     def test_home_is_not_a_destination(self):
         root = tree(''.join(f'<node package="ru.dikora.app" text="{s}"/>' for s in ("Куда сегодня?", "Главная", "Профиль", "Маршруты")))
         self.assertFalse(has_destination(root, "Маршруты"))
+
+    def test_knowledge_requires_visible_catalogue_content(self):
+        def screen(*texts, package="ru.dikora.app"):
+            return tree("".join(f'<node package="{package}" text="{text}"/>' for text in texts))
+
+        self.assertTrue(knowledge_destination(screen("База знаний", "Определитель по признакам")))
+        self.assertFalse(knowledge_destination(screen("Знания")))
+        self.assertFalse(knowledge_destination(screen("Поиск по энциклопедии")))
+        self.assertFalse(knowledge_destination(screen("База знаний")))
+        self.assertFalse(knowledge_destination(screen("База знаний", "Определитель по признакам", package="android")))
+        self.assertFalse(knowledge_destination(screen("Куда сегодня?", "Главная", "Профиль", "База знаний", "Определитель по признакам")))
