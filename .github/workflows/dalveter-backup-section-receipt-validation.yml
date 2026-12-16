@@ -39,7 +39,9 @@ jobs:
             --tests 'ru.dikora.app.data.backup.BackupArchiveTest.restoreMergeModeBlockedFailClosedAndLeavesStateUnchanged'
             --tests 'ru.dikora.app.data.backup.BackupArchiveTest.restoreFullReplaceModeBlockedFailClosedAndLeavesStateUnchanged'
             --tests 'ru.dikora.app.data.backup.BackupArchiveTest.restoreAllElevenModulesAndSidecarsFullReplace'
-            --tests 'ru.dikora.app.data.backup.BackupArchiveTest.restoreAllElevenModulesMergeAddNewPreservesExisting')
+            --tests 'ru.dikora.app.data.backup.BackupArchiveTest.restoreAllElevenModulesMergeAddNewPreservesExisting'
+            --tests 'ru.dikora.app.data.backup.BackupGearWriteReceiptTest'
+            --tests 'ru.dikora.app.data.backup.BackupPlannerWriteReceiptTest')
           bash gradlew "${args[@]}" --dry-run | tee "$RUNNER_TEMP/candidate-tasks.txt"
           grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/candidate-tasks.txt"
           if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/candidate-tasks.txt"; then
