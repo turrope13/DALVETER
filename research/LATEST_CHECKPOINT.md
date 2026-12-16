@@ -152,3 +152,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## WEATHER-DIARY-IDENTITY-001 (отдельная ветка)
 - [Отчёт](reports/2026-12-16_WEATHER_DIARY_IDENTITY_001.md): фильтр погодного дневника не приписывает заметки одноимённым местам. [GitHub Kotlin/JVM: 11/11 PASS](https://github.com/turrope13/DALVETER/actions/runs/49801472094); Android и APK/AAB: NOT_RUN.
+
+## FIELD-READINESS-INTEGRATION-001
+- [Отчёт](reports/2026-12-16_FIELD_READINESS_INTEGRATION_001.md): объединены #37, #40, #41, #42 поверх #43, добавлены две регрессии отмены индекса. CI: PENDING; устройство и релиз: NOT_RUN.

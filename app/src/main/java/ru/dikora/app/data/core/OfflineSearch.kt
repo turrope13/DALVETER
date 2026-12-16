@@ -17,11 +17,41 @@ private fun parseLocation(raw: String): Pair<Double, Double>? {
 }
 
 /** Built on an IO worker for one local snapshot. Deliberately excludes hidden notes. */
-internal class OfflineIndex<T>(rows: List<T>, coordinates: ((T) -> String?)? = null, fields: (T) -> Sequence<String>) {
-    private val records = rows.toList()
-    private val positions = coordinates?.let { get -> records.map { get(it)?.let(::parseLocation) } }
-    private val tokens = records.map { row ->
-        fields(row).map(LocalTextQuery::normalize).filter(String::isNotEmpty).toList()
+internal class OfflineIndex<T>(
+    rows: List<T>,
+    coordinates: ((T) -> String?)? = null,
+    private val checkBuildActive: () -> Unit = {},
+    fields: (T) -> Sequence<String>
+) {
+    init {
+        // Even an empty snapshot should not let already-cancelled work proceed.
+        checkBuildActive()
+    }
+
+    // Index creation can include every locally saved place. Check cancellation while
+    // copying and deriving records so a refresh does not pin an IO worker on stale data.
+    private val records = buildList {
+        rows.forEachIndexed { index, row ->
+            if (index % 64 == 0) checkBuildActive()
+            add(row)
+        }
+    }
+    private val positions = coordinates?.let { get ->
+        records.mapIndexed { index, row ->
+            if (index % 64 == 0) checkBuildActive()
+            get(row)?.let(::parseLocation)
+        }
+    }
+    private val tokens = records.mapIndexed { index, row ->
+        if (index % 64 == 0) checkBuildActive()
+        fields(row).mapIndexed { fieldIndex, field ->
+            if (fieldIndex % 64 == 0) checkBuildActive()
+            LocalTextQuery.normalize(field)
+        }.filter(String::isNotEmpty).toList()
+    }
+
+    init {
+        checkBuildActive()
     }
 
     fun search(query: String, checkActive: () -> Unit = {}): List<T> {

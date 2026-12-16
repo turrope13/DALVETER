@@ -1,0 +1,87 @@
+name: DALVETER field readiness gates
+on:
+  push:
+    branches: [development/field-readiness-integration-20261216]
+    paths:
+      - '.github/workflows/dalveter-field-readiness-host.yml'
+      - 'app/**'
+      - 'scripts/local/**'
+
+permissions:
+  contents: read
+
+jobs:
+  host-regressions:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Run field-use and recovery checks on this commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          java -version
+          kotlinc -version
+          for check in check-cycle-093 check-safety-reminder-reconciler check-weather-cache check-verified-backup-export; do
+            echo "BEGIN_SUITE=$check"
+            bash "scripts/local/$check.sh"
+            echo "PASS_SUITE=$check"
+          done
+          src=app/src/main/java/ru/dikora/app/data
+          kotlinc -jvm-target 17 "$src/core/LocalTextQuery.kt" "$src/weather/WeatherModels.kt" "$src/weather/WeatherDiaryQuery.kt" scripts/local/WeatherDiaryLocationChecks.kt -include-runtime -d "$RUNNER_TEMP/weather.jar"
+          java -jar "$RUNNER_TEMP/weather.jar"
+          echo "PASS_SUITE=weather-diary"
+  android-unit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: dalveter-gradle-mirror-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/*.gradle.kts', 'gradle/**', 'gradle.properties') }}
+      - name: Guard task graph and run targeted Android JVM tests without packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          test -d "$ANDROID_HOME/platforms/android-35"
+          args=(--no-daemon --console=plain -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            :app:compileDebugKotlin :app:testDebugUnitTest
+            --tests ru.dikora.app.data.core.OfflineSearchTest
+            --tests ru.dikora.app.data.export.DikoraExportTest)
+          bash gradlew "${args[@]}" --dry-run | tee "$RUNNER_TEMP/dalveter-plan.txt"
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/dalveter-plan.txt"
+          if grep -Eiq '^:[^ ]*:(assemble|bundle|install|sign|package[^ ]*(Apk|Bundle)|package(Debug|Release)(AndroidTest)?[[:space:]])' "$RUNNER_TEMP/dalveter-plan.txt"; then
+            echo "Blocked: the task graph contains packaging, assembly, signing or install."
+            exit 1
+          fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          bash gradlew "${args[@]}"
+      - name: Print verified JUnit counts
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          root = Path("app/build/test-results/testDebugUnitTest")
+          for name in ("ru.dikora.app.data.core.OfflineSearchTest", "ru.dikora.app.data.export.DikoraExportTest"):
+              rows = list(ET.parse(root / f"TEST-{name}.xml").getroot().iter("testcase"))
+              ran = sum(r.find("skipped") is None for r in rows)
+              failed = sum(r.find("failure") is not None or r.find("error") is not None for r in rows)
+              print(f"{name}: passed={ran-failed}, failed={failed}, skipped={len(rows)-ran}")
+              if ran == 0 or failed:
+                  raise SystemExit(1)
+          PY
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
