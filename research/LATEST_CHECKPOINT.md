@@ -149,3 +149,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## FIELD-RELIABILITY-PARALLEL-001 (изолированная валидация)
 - [Отчёт](reports/2026-12-16_FIELD_RELIABILITY_PARALLEL_001.md): офлайн-поиск 6/6, снаряжение 18/18 и 21/21 локально; полный Android JVM по трём направлениям ожидается. Ветка кандидата и main не менялись.
+
+## FIELD-RELIABILITY-CI-003 · 22:32 МСК
+- [Отчёт](reports/2026-12-16_FIELD_RELIABILITY_CI_003.md): исправлен обязательный параметр имени в тесте снаряжения; новый Android CI ожидается. Жест слева в Android 35 не вернул на карту; причина не установлена. Код приложения и main не изменены.

@@ -63,7 +63,7 @@ class GearRepositoryTest {
         val first = GearRepository(SharedPreferencesGearStorage(context), photos)
         val item = first.saveItem(draft(name = "Компас"), emptySet()).getOrThrow().item
         val kit = first.saveKit(GearKitDraft(null, "Запас", setOf(item.id))).getOrThrow()
-        first.saveItem(draft(id = item.id).copy(quantity = 0), setOf(kit.id)).getOrThrow()
+        first.saveItem(draft(id = item.id, name = item.name).copy(quantity = 0), setOf(kit.id)).getOrThrow()
 
         val reopened = GearRepository(SharedPreferencesGearStorage(context), photos)
         val snapshot = (reopened.load() as GearLoadResult.Success).snapshot
