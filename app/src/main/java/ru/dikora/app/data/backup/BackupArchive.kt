@@ -15,6 +15,7 @@ import org.json.JSONException
 import org.json.JSONObject
 import ru.dikora.app.data.LocalStore
 import ru.dikora.app.data.PlaceLoadResult
+import ru.dikora.app.data.PlaceUpdateResult
 import ru.dikora.app.data.PlaceVisitLoadResult
 import ru.dikora.app.data.PlaceVisitStore
 import ru.dikora.app.data.gear.GearLoadResult
@@ -39,17 +40,22 @@ import ru.dikora.app.data.planner.PlannerFavoriteStore
 import ru.dikora.app.data.knowledge.CollectionLoadResult
 import ru.dikora.app.data.knowledge.KnowledgeCatalogLoadResult
 import ru.dikora.app.data.knowledge.KnowledgePersonalLoadResult
+import ru.dikora.app.data.knowledge.KnowledgeWriteResult
 import ru.dikora.app.data.knowledge.KnowledgeSearchHistoryStore
 import ru.dikora.app.data.knowledge.SharedPreferencesKnowledgeCatalogStorage
 import ru.dikora.app.data.knowledge.SharedPreferencesKnowledgeCollectionStorage
 import ru.dikora.app.data.knowledge.SharedPreferencesKnowledgePersonalStorage
 import ru.dikora.app.data.weather.WeatherLoadResult
+import ru.dikora.app.data.weather.WeatherWriteResult
 import ru.dikora.app.data.weather.SharedPreferencesWeatherStorage
 import ru.dikora.app.data.safety.SafetyLoadResult
+import ru.dikora.app.data.safety.SafetyWriteResult
 import ru.dikora.app.data.safety.SharedPreferencesSafetyStorage
 import ru.dikora.app.data.community.CommunityLoadResult
+import ru.dikora.app.data.community.CommunityWriteResult
 import ru.dikora.app.data.community.SharedPreferencesCommunityStorage
 import ru.dikora.app.data.ai.AiLoadResult
+import ru.dikora.app.data.ai.AiWriteResult
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import ru.dikora.app.data.weather.WeatherSnapshot
@@ -1006,8 +1012,11 @@ class BackupArchiveManager(private val context: Context) {
                     val newPlaces = incomingPlaces.filter { it.id !in existingIds }
                     existing + newPlaces
                 }
-                store.updatePlaces { finalPlaces }
-                placesCount = incomingPlaces.size
+                when (val write = store.updatePlaces { finalPlaces }) {
+                    is PlaceUpdateResult.Updated -> placesCount = incomingPlaces.size
+                    is PlaceUpdateResult.Rejected -> throw IOException("Запись MAP отклонена: ${write.message}")
+                    is PlaceUpdateResult.WriteFailed -> throw IOException("Запись MAP не подтверждена: ${write.message}")
+                }
 
                 val viewportObj = mapObj.optJSONObject("stores")?.optJSONObject("dikora_map_viewport_v1")
                 if (viewportObj != null) {
@@ -1434,7 +1443,7 @@ class BackupArchiveManager(private val context: Context) {
                         incomingObservations.add(WeatherObservation(id, obsAt, locName, mapPlaceId, outingId, kind, temp, feels, windSpeed, windDir, precip, cloud, press, humid, vis, comment, pfn, isFav, createdAt, updatedAt))
                     }
 
-                    weatherStorage.update { existing ->
+                    val write = weatherStorage.update { existing ->
                         if (mode == BackupRestoreMode.FULL_REPLACE) {
                             WeatherSnapshot(incomingLocations, incomingObservations, emptyList())
                         } else {
@@ -1445,8 +1454,13 @@ class BackupArchiveManager(private val context: Context) {
                             WeatherSnapshot(mergedLocs, mergedObs, existing.forecasts)
                         }
                     }
-                    weatherLocationsCount = incomingLocations.size
-                    weatherObservationsCount = incomingObservations.size
+                    when (write) {
+                        is WeatherWriteResult.Updated -> {
+                                weatherLocationsCount = incomingLocations.size
+                                weatherObservationsCount = incomingObservations.size
+                            }
+                        is WeatherWriteResult.Failure -> throw IOException("Запись WEATHER не подтверждена: ${write.message}")
+                    }
                 }
             } catch (e: Exception) {
                 warnings.add("Ошибка восстановления погоды: ${e.message}")
@@ -1511,7 +1525,7 @@ class BackupArchiveManager(private val context: Context) {
                         incomingChecklists.add(SafetyChecklistGroup(kind, items))
                     }
 
-                    safetyStorage.update { existing ->
+                    val write = safetyStorage.update { existing ->
                         if (mode == BackupRestoreMode.FULL_REPLACE) {
                             SafetySnapshot(incomingPlans, incomingContacts, if (incomingChecklists.size == SafetyChecklistKind.entries.size) incomingChecklists else existing.checklists)
                         } else {
@@ -1522,8 +1536,13 @@ class BackupArchiveManager(private val context: Context) {
                             SafetySnapshot(mergedPlans, mergedContacts, existing.checklists)
                         }
                     }
-                    safetyPlansCount = incomingPlans.size
-                    safetyContactsCount = incomingContacts.size
+                    when (write) {
+                        is SafetyWriteResult.Success -> {
+                                safetyPlansCount = incomingPlans.size
+                                safetyContactsCount = incomingContacts.size
+                            }
+                        is SafetyWriteResult.Failure -> throw IOException("Запись SAFETY не подтверждена: ${write.message}")
+                    }
                 }
             } catch (e: Exception) {
                 warnings.add("Ошибка восстановления безопасности: ${e.message}")
@@ -1576,7 +1595,7 @@ class BackupArchiveManager(private val context: Context) {
                         incomingDrafts.add(CommunityDraft(id, title, body, type, photoNames, tags, happenedAt, outingId, mapPlaceId, gearItemId, gearKitId, knId, wObsId, region, pDisc, vis, status, photoConf, coordConf, sPostId, createdAt, updatedAt))
                     }
 
-                    communityStorage.update { existing ->
+                    val write = communityStorage.update { existing ->
                         if (mode == BackupRestoreMode.FULL_REPLACE) {
                             val incomingProfile = incomingJson.optJSONObject("profile")?.let { po ->
                                 CommunityProfile(
@@ -1597,7 +1616,10 @@ class BackupArchiveManager(private val context: Context) {
                             CommunitySnapshot(existing.profile, mergedDrafts, existing.settings)
                         }
                     }
-                    communityDraftsCount = incomingDrafts.size
+                    when (write) {
+                        is CommunityWriteResult.Saved -> communityDraftsCount = incomingDrafts.size
+                        is CommunityWriteResult.Failure -> throw IOException("Запись COMMUNITY не подтверждена: ${write.message}")
+                    }
                 }
             } catch (e: Exception) {
                 warnings.add("Ошибка восстановления сообщества: ${e.message}")
@@ -1636,7 +1658,7 @@ class BackupArchiveManager(private val context: Context) {
                         incomingConversations.add(AiConversation(id, title, createdAt, updatedAt, messages = messages))
                     }
 
-                    aiStorage.update { existing ->
+                    val write = aiStorage.update { existing ->
                         if (mode == BackupRestoreMode.FULL_REPLACE) {
                             AiSnapshot(incomingConversations, existing.preferences)
                         } else {
@@ -1645,7 +1667,10 @@ class BackupArchiveManager(private val context: Context) {
                             AiSnapshot(merged, existing.preferences)
                         }
                     }
-                    aiConversationsCount = incomingConversations.size
+                    when (write) {
+                        is AiWriteResult.Saved -> aiConversationsCount = incomingConversations.size
+                        is AiWriteResult.Failure -> throw IOException("Запись INTELLIGENCE не подтверждена: ${write.message}")
+                    }
                 }
             } catch (e: Exception) {
                 warnings.add("Ошибка восстановления интеллекта: ${e.message}")
@@ -1673,14 +1698,17 @@ class BackupArchiveManager(private val context: Context) {
                         incomingRecords.add(KnowledgePersonalRecord(artId, isFav, note, isSaved, lastViewed))
                     }
                     val personalStorage = SharedPreferencesKnowledgePersonalStorage(context)
-                    personalStorage.update { existing ->
+                    val write = personalStorage.update { existing ->
                         if (mode == BackupRestoreMode.FULL_REPLACE) incomingRecords
                         else {
                             val existingArtIds = existing.map { it.articleId }.toSet()
                             existing + incomingRecords.filter { it.articleId !in existingArtIds }
                         }
                     }
-                    knowledgeRecordsCount = incomingRecords.size
+                    when (write) {
+                        KnowledgeWriteResult.Updated -> knowledgeRecordsCount = incomingRecords.size
+                        is KnowledgeWriteResult.Failure -> throw IOException("Запись KNOWLEDGE не подтверждена: ${write.message}")
+                    }
                 }
 
                 val colVal = kObj.optJSONObject("stores")?.optJSONObject("dikora_knowledge_collections")?.optJSONObject("collections_v1")?.optString("value")

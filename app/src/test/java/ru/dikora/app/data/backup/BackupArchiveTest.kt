@@ -1,6 +1,9 @@
 package ru.dikora.app.data.backup
 
 import android.content.Context
+import android.content.ContextWrapper
+import android.content.SharedPreferences
+import java.util.UUID
 import kotlinx.coroutines.async
 import kotlinx.coroutines.runBlocking
 import org.json.JSONObject
@@ -1478,6 +1481,95 @@ class BackupArchiveTest {
         )
 
         return jsonEntries to mediaFiles
+    }
+
+
+    @Test fun remainingRestoreReceiptMatrixDoesNotCountUnadmittedWrites() = runBlocking {
+        verifyRemainingRestoreReceiptMatrix(refuseCommit = false)
+    }
+
+    @Test fun remainingRestoreReceiptMatrixDoesNotCountUnconfirmedCommits() = runBlocking {
+        verifyRemainingRestoreReceiptMatrix(refuseCommit = true)
+    }
+
+    private suspend fun verifyRemainingRestoreReceiptMatrix(refuseCommit: Boolean) {
+        val modules = linkedMapOf(
+            "MAP" to "dikora_local",
+            "WEATHER" to "dikora_weather",
+            "SAFETY" to "dikora_safety",
+            "COMMUNITY" to "dikora_community",
+            "INTELLIGENCE" to "dikora_ai",
+            "KNOWLEDGE" to "dikora_knowledge_personal"
+        )
+        val dependentStores = setOf("dikora_map_viewport_v1", "dikora_knowledge_collections",
+            "dikora_knowledge_search", "dikora_knowledge_preferences")
+        val stores = modules.values.toSet() + dependentStores
+        val namespace = "synthetic_receipt_matrix_${UUID.randomUUID()}_"
+        fun syntheticPrefs(name: String) = context.getSharedPreferences(namespace + name, Context.MODE_PRIVATE)
+        val commits = linkedMapOf<String, Int>()
+
+        val sandbox = object : ContextWrapper(context) {
+            override fun getApplicationContext(): Context = this
+            override fun getSharedPreferences(name: String, mode: Int): SharedPreferences {
+                check(name in stores) { "Unexpected preference store in the receipt matrix: $name" }
+                val pref = syntheticPrefs(name)
+                if (!refuseCommit || name !in modules.values) return pref
+                return object : SharedPreferences by pref {
+                    override fun edit(): SharedPreferences.Editor {
+                        val editor = pref.edit()
+                        return object : SharedPreferences.Editor by editor {
+                            override fun putString(key: String?, value: String?): SharedPreferences.Editor {
+                                editor.putString(key, value)
+                                return this
+                            }
+
+                            override fun commit(): Boolean {
+                                commits[name] = (commits[name] ?: 0) + 1
+                                return false
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        for (name in stores) {
+            assertTrue(syntheticPrefs(name).edit().putString("matrix_original", name).commit())
+        }
+        val original = stores.associateWith { syntheticPrefs(it).all.toMap() }
+        val (fixtures, _) = createFullElevenModulesPayload()
+        val payload = modules.keys.associate { section ->
+            val path = "data/${section.lowercase(java.util.Locale.ROOT)}.json"
+            path to fixtures.getValue(path)
+        }
+        val manager = BackupArchiveManager(sandbox)
+        val result = if (refuseCommit) {
+            manager.applyPayload(payload, emptyList(), BackupRestoreMode.FULL_REPLACE, null)
+        } else {
+            val exclusive = checkNotNull(LocalRestoreWriteBarrier.instance.tryExclusive())
+            exclusive.use { manager.applyPayload(payload, emptyList(), BackupRestoreMode.FULL_REPLACE, null) }
+        }
+        val counts = linkedMapOf(
+            "MAP" to listOf(result.placesRestored),
+            "WEATHER" to listOf(result.weatherLocationsRestored, result.weatherObservationsRestored),
+            "SAFETY" to listOf(result.safetyPlansRestored, result.safetyContactsRestored),
+            "COMMUNITY" to listOf(result.communityDraftsRestored),
+            "INTELLIGENCE" to listOf(result.aiConversationsRestored),
+            "KNOWLEDGE" to listOf(result.knowledgeRecordsRestored)
+        )
+        val problems = mutableListOf<String>()
+        if (result.status != BackupRestoreExecutionStatus.PARTIAL) problems += "status=${result.status}, expected PARTIAL"
+        for ((section, records) in counts) {
+            if (records.any { it != 0 }) problems += "$section false restored count: $records"
+            if (result.warnings.none { section in it }) problems += "$section missing failure receipt warning"
+        }
+        for (name in stores) {
+            if (syntheticPrefs(name).all != original.getValue(name)) problems += "$name changed despite failed primary persistence"
+        }
+        if (refuseCommit && commits != modules.values.associateWith { 1 }) {
+            problems += "Must attempt exactly one real store commit per module, observed $commits"
+        }
+        assertTrue(problems.joinToString("; "), problems.isEmpty())
     }
 
     @Test
