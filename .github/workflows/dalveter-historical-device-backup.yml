@@ -157,7 +157,14 @@ jobs:
           timeout 45 adb uninstall "$DV_PACKAGE"
           if adb shell pm path "$DV_PACKAGE" | grep -q '^package:'; then echo 'Prior install still present'; exit 1; fi
           install reader
-          adb shell run-as "$DV_PACKAGE" mkdir files/historical-proof
+          sandbox="$(adb shell run-as "$DV_PACKAGE" pwd | tr -d '\r')"
+          case "$sandbox" in
+            "/data/user/0/$DV_PACKAGE"|"/data/data/$DV_PACKAGE") ;;
+            *) echo 'Unexpected run-as working directory for candidate' >&2; exit 1 ;;
+          esac
+          adb shell run-as "$DV_PACKAGE" mkdir -p files/historical-proof
+          adb shell run-as "$DV_PACKAGE" test -d files/historical-proof
+          printf '%s\n' "$sandbox" > evidence/reader-sandbox.txt
           for filename in previous-writer.dikora expected.tsv; do
             adb shell -T run-as "$DV_PACKAGE" tee "files/historical-proof/$filename" < "evidence/$filename" >/dev/null
             adb exec-out run-as "$DV_PACKAGE" cat "files/historical-proof/$filename" | cmp - "evidence/$filename"
