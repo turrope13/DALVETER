@@ -1,5 +1,6 @@
 package ru.dikora.app.data
 
+import java.util.concurrent.CancellationException
 import ru.dikora.app.data.backup.withRestoreDocumentWrite
 
 internal enum class PreferenceWriteResult {
@@ -20,6 +21,8 @@ internal object ConfirmedPreferenceWrite {
                     } else {
                         PreferenceWriteResult.UNCERTAIN
                     }
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
                 } catch (_: RuntimeException) {
                     PreferenceWriteResult.UNCERTAIN
                 }
