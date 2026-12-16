@@ -69,7 +69,7 @@ class PlannerKitLinkEditorUiTest {
 
     private fun open(ready: () -> Boolean = { true }) {
         compose.setContent {
-            DikoraTheme {
+            DikoraTheme(darkTheme = false) {
                 PlannerPlanEditorDialog(
                     initial = plan, places = emptyList(), kits = kits, initialStatus = plan.status,
                     saving = false, onDismiss = {}, onSave = { saved = it }, kitCatalogReady = ready()
