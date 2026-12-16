@@ -132,10 +132,10 @@ class WeatherDataIntegrityTest {
 
     private fun forecastFixture(
         now: () -> Long,
-        fetch: suspend (WeatherLocation) -> WeatherForecastResult
+        request: suspend (WeatherLocation) -> WeatherForecastResult
     ): Pair<WeatherRepository, WeatherLocation> {
         val provider = object : WeatherForecastProvider {
-            override suspend fun fetch(location: WeatherLocation) = fetch(location)
+            override suspend fun fetch(location: WeatherLocation): WeatherForecastResult = request(location)
         }
         val subject = WeatherRepository(storage, photos, provider, now)
         subject.saveMapPlace("Полевой лагерь", "field", 60.0, 30.0)
