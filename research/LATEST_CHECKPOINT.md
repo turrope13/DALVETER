@@ -59,3 +59,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## WEATHER-JSON-001 (isolated candidate)
 - [Report](reports/2026-12-16_WEATHER_JSON_001.md). Fix cancellation checkpoint for multi-character escapes; 12 strict parser regression cases added to existing host group. Combined parent host PASS 49746033238; Detekt FAIL 14042/14037; Android/emulator pending at review. New host/Detekt pending. No new dependency/network or main merge.
+
+## CONNECT-CANCEL-001 (isolated candidate)
+- [Report](reports/2026-12-16_CONNECT_CANCEL_001.md). Added cancellation checkpoints before encrypted backup/restore I/O and KDF, after ciphertext reads/decryption and terminal EOF. Four new host scenarios. Weather parent field MET suite PASS, remaining host/Android/emulator gates checked separately. No encryption format change or main merge. New CI pending.

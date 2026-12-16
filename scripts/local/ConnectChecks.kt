@@ -588,6 +588,53 @@ fun main() {
             test("chunk reordering rejected") { val n=65536+20; val first=encrypted.copyOfRange(28,28+n); val second=encrypted.copyOfRange(28+n,encrypted.size); fails("order",encrypted.copyOfRange(0,28)+second+first) }
             test("encrypted restore refuses nonempty store") { reject{restore("source",encrypted)};check(source.profiles()==listOf(dog)) }
             test("short password and plaintext downgrade rejected") { reject{source.backupEncrypted(java.io.ByteArrayOutputStream(),"short".toCharArray())};val old=java.io.ByteArrayOutputStream();source.backup(old);fails("downgrade",old.toByteArray()); check(ConnectStore(java.io.File(temp,"legacy")).restore(ByteArrayInputStream(old.toByteArray()))==listOf(dog)) }
+            test("encrypted backup cancelled before any output or password derivation") {
+                val out = java.io.ByteArrayOutputStream()
+                val invalidPassword = "short".toCharArray()
+                val failure = runCatching {
+                    source.backupEncrypted(out, invalidPassword) {
+                        throw java.util.concurrent.CancellationException("before backup")
+                    }
+                }.exceptionOrNull()
+                check(failure is java.util.concurrent.CancellationException)
+                check(out.size() == 0)
+            }
+            test("encrypted restore cancelled before any input is consumed") {
+                val input = ByteArrayInputStream(encrypted)
+                val target = java.io.File(temp, "cancel-before-read")
+                val failure = runCatching {
+                    ConnectStore(target).restoreEncrypted(input, password) {
+                        throw java.util.concurrent.CancellationException("before input")
+                    }
+                }.exceptionOrNull()
+                check(failure is java.util.concurrent.CancellationException)
+                check(input.available() == encrypted.size && !target.exists())
+            }
+            test("encrypted restore cancelled after header before password derivation") {
+                val input = ByteArrayInputStream(encrypted)
+                val target = java.io.File(temp, "cancel-after-header")
+                var calls = 0
+                val failure = runCatching {
+                    ConnectStore(target).restoreEncrypted(input, "short".toCharArray()) {
+                        if (++calls == 2) throw java.util.concurrent.CancellationException("after header")
+                    }
+                }.exceptionOrNull()
+                check(failure is java.util.concurrent.CancellationException)
+                check(input.available() == encrypted.size - 28 && !target.exists())
+            }
+            test("encrypted restore cancelled after ciphertext read leaves no staging") {
+                val target = java.io.File(temp, "cancel-after-ciphertext")
+                val input = ByteArrayInputStream(encrypted)
+                val failure = runCatching {
+                    ConnectStore(target).restoreEncrypted(input, password) {
+                        if (input.available() < encrypted.size - 28 - 4) {
+                            throw java.util.concurrent.CancellationException("after ciphertext")
+                        }
+                    }
+                }.exceptionOrNull()
+                check(failure is java.util.concurrent.CancellationException)
+                check(!target.exists() && temp.listFiles().orEmpty().none { it.name.startsWith("connect-restore-") })
+            }
             test("cancelled restore leaves no committed store") { var calls=0; reject{ConnectStore(java.io.File(temp,"cancel")).restoreEncrypted(ByteArrayInputStream(encrypted),password){if(++calls==4)error("cancel")}};check(!java.io.File(temp,"cancel").exists()) }
             val key=javax.crypto.spec.SecretKeySpec(ByteArray(32){it.toByte()},"AES")
             val protection=AesConnectPreferencesProtection(key); val pref=ConnectDevicePreferences.create("https://private.example",42,ConnectCadence.BALANCED)
