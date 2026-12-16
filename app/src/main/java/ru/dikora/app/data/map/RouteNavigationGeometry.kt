@@ -32,6 +32,7 @@ fun routeProjection(position: PlaceCoordinates, stops: List<RouteStop>, returnTo
         uncertaintyMeters !in 0.0..1000.0) return null
     // Snapshot once and validate without building a second, unused route geometry.
     val source = stops.toList()
+    if (source.size !in 2..500) return null
     val ids = HashSet<String>(source.size)
     val vectors = source.map { stop ->
         if (stop.id.isBlank() || !ids.add(stop.id)) return null
@@ -72,7 +73,8 @@ data class RoutePositionReference(val fraction: Double, val nextStop: RouteStop?
 fun routePositionReference(stops: List<RouteStop>, returnToStart: Boolean,
     projection: RouteProjection, uncertaintyMeters: Double = 5.0): RoutePositionReference? {
     // A matching length alone does not establish that the stops or loop are unchanged.
-    if (projection.sourceStops != stops || projection.sourceReturnToStart != returnToStart ||
+    val snapshot = stops.toList()
+    if (projection.sourceStops != snapshot || projection.sourceReturnToStart != returnToStart ||
         projection.sourceUncertaintyMeters != uncertaintyMeters) return null
     val along = projection.alongMeters ?: return null
     val remaining = projection.remainingMeters ?: return null
@@ -82,10 +84,10 @@ fun routePositionReference(stops: List<RouteStop>, returnToStart: Boolean,
         abs(along + remaining - projection.totalMeters) > 0.1 ||
         !projection.deviation.meters.isFinite() || projection.deviation.meters < 0.0 ||
         !valid(projection.deviation.closest)) return null
-    val geometry = calculateRouteGeometry(stops, returnToStart)
+    val geometry = calculateRouteGeometry(snapshot, returnToStart)
     val total = geometry.completeMeters ?: return null
     if (abs(total - projection.totalMeters) > 0.1) return null
-    val ordered = if (returnToStart) stops + stops.first() else stops
+    val ordered = if (returnToStart) snapshot + snapshot.first() else snapshot
     val segmentIndex = projection.deviation.segmentIndex
     if (segmentIndex !in geometry.segments.indices) return null
     // A copied or inconsistent projection must not report progress on a different leg.

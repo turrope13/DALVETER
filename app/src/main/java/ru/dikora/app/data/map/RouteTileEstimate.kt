@@ -17,8 +17,9 @@ fun estimateRouteTiles(stops: List<RouteStop>, minZoom: Int, maxZoom: Int,
     marginDegrees: Double = 0.02): RouteTileEstimate? {
     if (stops.isEmpty() || stops.size > 500 || minZoom !in 0..16 || maxZoom !in minZoom..16 ||
         !marginDegrees.isFinite() || marginDegrees !in 0.001..1.0) return null
-    if (stops.any { it.id.isBlank() } || stops.map { it.id }.distinct().size != stops.size) return null
-    val points = stops.map { stop -> stop.coordinates?.takeIf {
+    val snapshot = stops.toList()
+    if (snapshot.any { it.id.isBlank() } || snapshot.map { it.id }.distinct().size != snapshot.size) return null
+    val points = snapshot.map { stop -> stop.coordinates?.takeIf {
         CoordinateValidator.isValid(it.latitude, it.longitude) && abs(it.latitude) <= MERCATOR_MAX_LAT
     } ?: return null }
     val south = (points.minOf { it.latitude } - marginDegrees).coerceAtLeast(-MERCATOR_MAX_LAT)

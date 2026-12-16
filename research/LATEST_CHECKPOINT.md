@@ -104,3 +104,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## RESTORE-CANCEL-BATCH-001
 - [Report](reports/2026-12-16_RESTORE_CANCEL_BATCH_001.md). Cooperative cancellation at read/EOF, force and final evidence boundaries in four restore components. Two host regressions. Parent Detekt PASS. New checks pending.
+
+## MAP-GEOMETRY-BATCH-001
+- [Report](reports/2026-12-16_MAP_GEOMETRY_BATCH_001.md). Independent map track, snapshot route inputs and poll cancellation inside intersection loop; three host scenarios. CI pending. Coordination issue #26.
