@@ -1405,14 +1405,15 @@ private fun PlannerDetailLine(label: String, value: String) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun PlannerPlanEditorDialog(
+internal fun PlannerPlanEditorDialog(
     initial: PlannerPlan?,
     places: List<PlaceEntry>,
     kits: List<GearKit>,
     initialStatus: PlannerStatus,
     saving: Boolean,
     onDismiss: () -> Unit,
-    onSave: (PlannerPlanDraft) -> Unit
+    onSave: (PlannerPlanDraft) -> Unit,
+    kitCatalogReady: Boolean = true
 ) {
     val expectedUpdatedAt = rememberSaveable(initial?.id) { initial?.updatedAt ?: 0L }.takeIf { it > 0L }
     val fields = rememberPlannerPlanEditorFields(initial, initialStatus)
