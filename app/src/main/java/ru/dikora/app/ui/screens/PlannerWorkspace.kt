@@ -28,6 +28,9 @@ enum class PlannerWorkspaceSection(val label: String) {
     FAVORITES("Избранное")
 }
 
+internal fun plannerVisibleInUpcomingWorkspace(plan: PlannerPlan, now: Long): Boolean =
+    plan.startsAt >= now && plan.status !in setOf(PlannerStatus.COMPLETED, PlannerStatus.CANCELLED)
+
 internal enum class PlannerPlanSort(val label: String) {
     DATE("По дате"), TITLE("По названию"), UPDATED("По изменению")
 }

@@ -423,7 +423,7 @@ fun PlannerScreen(
         if (favoriteStoreError != null && workspaceSection == PlannerWorkspaceSection.FAVORITES) workspaceSection = PlannerWorkspaceSection.ALL
     }
     val sectionPlans = when (workspaceSection) {
-        PlannerWorkspaceSection.UPCOMING -> filteredPlans.filter { it.startsAt >= now && it.status !in setOf(PlannerStatus.COMPLETED, PlannerStatus.CANCELLED) }
+        PlannerWorkspaceSection.UPCOMING -> filteredPlans.filter { plannerVisibleInUpcomingWorkspace(it, now) }
         PlannerWorkspaceSection.ALL -> filteredPlans
         PlannerWorkspaceSection.CALENDAR -> filteredPlans
         PlannerWorkspaceSection.PREPARATION -> filteredPlans.filter { plan ->
@@ -435,7 +435,7 @@ fun PlannerScreen(
         PlannerWorkspaceSection.FAVORITES -> if (favoriteReady) filteredPlans.filter { it.id in favoritePlanIds } else emptyList()
     }
     val plansByStatus = PlannerStatus.entries.associateWith { status -> currentPlans.count { it.status == status } }
-    val upcomingCount = currentPlans.count { it.startsAt >= now && it.status !in setOf(PlannerStatus.COMPLETED, PlannerStatus.CANCELLED) }
+    val upcomingCount = currentPlans.count { plannerVisibleInUpcomingWorkspace(it, now) }
     val completedWithOutings = currentPlans.count { it.status == PlannerStatus.COMPLETED && plannerFactualOutingCount(it, liveOutings) > 0 }
     val plansWithoutPlace = currentPlans.count { it.placeId == null }
     val plansWithIncompletePrep: Int? = if (preparationDataAvailable) currentPlans.count { it.status !in setOf(PlannerStatus.COMPLETED, PlannerStatus.CANCELLED) && progressByPlanId[it.id]?.hasIncomplete != false } else null
