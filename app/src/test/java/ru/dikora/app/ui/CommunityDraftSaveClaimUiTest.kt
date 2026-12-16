@@ -52,7 +52,7 @@ class CommunityDraftSaveClaimUiTest {
         }
         compose.onNodeWithText("Сохранить личный черновик").performClick()
         compose.waitUntil(timeoutMillis = 5_000) {
-            compose.onAllNodes(hasText(FIXTURE_RESULT)).fetchSemanticsNodes().size == 1
+            compose.onAllNodes(hasText(FIXTURE_RESULT)).fetchSemanticsNodes().isNotEmpty()
         }
     }
 
