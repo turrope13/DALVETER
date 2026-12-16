@@ -1,3 +1,9 @@
+## OVERNIGHT-PRIVACY-JOURNAL-CANDIDATE-004 — 17 декабря 2026
+
+- Сводная ветка `validation/overnight-privacy-journal-20261217` поверх `c04f6cabd56b477b7cdc1faaf577550a42af49e7` (#79). Нетто-правки #82 (разрешения Android) и #83 (аналитика веса улова). [Отчёт](reports/2026-12-17_OVERNIGHT_PRIVACY_JOURNAL_CANDIDATE_004.md).
+- На базе #79: 1300 JVM-тестов прошли, 1 пропущен, Android Lint без ошибок, host и ARM64 PASS. На точном объединённом SHA `43537e829218d8add219c378d0c9d979bb6b9558`: [Android JVM/Lint](https://github.com/turrope13/DALVETER/actions/runs/49921350075/job/153860548327): **1305 PASS, 1 SKIP, 0 FAIL**; Lint **0 ошибок/fatal**, 134 предупреждения, 32 info; [host/provenance](https://github.com/turrope13/DALVETER/actions/runs/49921350075/job/153860548617) PASS; [ARM64 JNI/16 КБ](https://github.com/turrope13/DALVETER/actions/runs/49921349923/job/153860548538) PASS. Последующие правки статуса только документальные.
+- Основная ветка, публикация, релизная сборка и пользовательские записи не менялись.
+
 ## OVERNIGHT-PREPARATION-RESTORE-CANDIDATE-003 — 17 декабря 2026
 
 - Сводная ветка `validation/overnight-preparation-restore-20261217` поверх `213e3e894cf81e69521a4df3122151d115893dc3` (#76); нетто-правки #77 и тесты readback #75. [Отчёт](reports/2026-12-17_OVERNIGHT_PREPARATION_RESTORE_CANDIDATE_003.md).
