@@ -1,0 +1,112 @@
+name: DALVETER exact runtime notice inventory
+on:
+  push:
+    branches: [validation/overnight-runtime-notices-20261217]
+    paths:
+      - .github/workflows/dalveter-runtime-notice-rehearsal.yml
+permissions:
+  contents: read
+jobs:
+  resolve-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 43537e829218d8add219c378d0c9d979bb6b9558
+          persist-credentials: false
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: dalveter-gradle-mirror-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/*.gradle.kts', 'gradle/**', 'gradle.properties') }}
+      - name: Resolve only debug runtime classpath and inspect published archives
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 43537e829218d8add219c378d0c9d979bb6b9558
+          export DV_RUNTIME_RESULT="$RUNNER_TEMP/runtime-artifacts.json"
+          cat > "$RUNNER_TEMP/runtime-notice.gradle" <<'EOF'
+          import groovy.json.JsonOutput
+          import org.gradle.api.artifacts.component.ModuleComponentIdentifier
+          import org.gradle.api.artifacts.result.ResolvedDependencyResult
+
+          allprojects {
+              if (path == ':app') {
+                  tasks.register("dalveterRuntimeNoticeInventory") {
+                      doLast {
+                          def runtime = configurations.getByName("debugRuntimeClasspath")
+                          if (!runtime.canBeResolved) throw new GradleException("Runtime classpath not resolvable")
+                          def interest = { it instanceof ModuleComponentIdentifier && (it.group == "org.mapsforge" || it.group == "com.caverock") }
+                          def graph = runtime.incoming.resolutionResult
+                          def artifacts = runtime.incoming.artifacts.artifacts
+                          def selected = artifacts.findAll { interest(it.id.componentIdentifier) }
+                          def rows = selected.collect {
+                              def id = it.id.componentIdentifier
+                              [expected: id.group + ":" + id.module + ":" + id.version, file: it.file.absolutePath]
+                          }
+                          def edges = graph.allDependencies.findAll { it instanceof ResolvedDependencyResult && (interest(it.selected.id) || interest(it.from.id)) }.collect {
+                              [it.from.id.displayName, it.selected.id.displayName]
+                          }
+                          def result = [variant: runtime.name, externalCount: graph.allComponents.count { it.id instanceof ModuleComponentIdentifier }, runtime: rows, directOrRelevantEdges: edges]
+                          new File(System.getenv("DV_RUNTIME_RESULT")).text = JsonOutput.toJson(result)
+                      }
+                  }
+              }
+          }
+          EOF
+          args=(--no-daemon --console=plain -PdalveterNativeAi=false -I "$RUNNER_TEMP/runtime-notice.gradle" :app:dalveterRuntimeNoticeInventory)
+          bash gradlew "${args[@]}" --dry-run | tee "$RUNNER_TEMP/runtime-task-graph.txt"
+          grep -qx ':app:dalveterRuntimeNoticeInventory SKIPPED' "$RUNNER_TEMP/runtime-task-graph.txt"
+          test "$(grep -c '^:' "$RUNNER_TEMP/runtime-task-graph.txt")" -eq 1
+          bash gradlew "${args[@]}"
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          from io import BytesIO
+          from hashlib import sha256
+          import json, os, re
+          graph = json.loads(Path(os.environ["DV_RUNTIME_RESULT"]).read_text())
+          expected = {f"org.mapsforge:{name}:0.25.0" for name in
+                      ("mapsforge-core","mapsforge-map","mapsforge-map-reader","mapsforge-themes","mapsforge-map-android")}
+          expected.add("com.caverock:androidsvg:1.4")
+          assert expected == {row["expected"] for row in graph["runtime"]}
+          assert graph["variant"] == "debugRuntimeClasspath"
+          safe_rows = []
+          for row in graph["runtime"]:
+              p = Path(row["file"])
+              assert p.suffix in (".jar", ".aar") and p.stat().st_size < 30_000_000
+              checksum = sha256(p.read_bytes()).hexdigest()
+              def meta(z, prefix=""):
+                  results = []
+                  for name in z.namelist():
+                      if re.search(r"(^|/)(copying|notice|licen[cs]e|copyright|al2\.0|lgpl2\.1)([-_.][^/]*)?$",name,re.I):
+                          assert len(name) < 190 and re.fullmatch(r"[A-Za-z0-9_.\-/]+",name)
+                          f = z.getinfo(name)
+                          if f.is_dir(): continue
+                          assert f.file_size < 200_000
+                          b = z.read(name)
+                          results.append([prefix+name,len(b),sha256(b).hexdigest()])
+                  return results
+              with ZipFile(p) as z:
+                  names = z.namelist()
+                  records = meta(z)
+                  num_classes = sum(n.endswith(".class") for n in names)
+                  has_svg = any(n.endswith("com/caverock/androidsvg/SVG.class") for n in names)
+                  has_theme = any(n.endswith("assets/mapsforge/default.xml") for n in names)
+                  if "classes.jar" in names:
+                      assert z.getinfo("classes.jar").file_size < 20_000_000
+                      with ZipFile(BytesIO(z.read("classes.jar"))) as nested:
+                          records += meta(nested,"classes.jar!")
+                          num_classes += sum(n.endswith(".class") for n in nested.namelist())
+                          has_svg |= "com/caverock/androidsvg/SVG.class" in nested.namelist()
+                          has_theme |= any(n.endswith("assets/mapsforge/default.xml") for n in nested.namelist())
+              safe_rows.append([row["expected"],p.name,p.stat().st_size,checksum,sorted(records),num_classes,has_svg,has_theme])
+          print("RUNTIME_GRAPH",json.dumps({k:graph[k] for k in ("variant","externalCount","directOrRelevantEdges")},sort_keys=True))
+          print("RUNTIME_ARCHIVES",json.dumps(sorted(safe_rows)))
+          PY
