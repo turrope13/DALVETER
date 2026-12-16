@@ -38,3 +38,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## DETEKT-DIFF-001
 - Detekt 49729202920: 14071/14037, 13 rule budgets exceeded. Added per-file/rule comparison and evidence artifacts, six tests; new CI pending. MobSFscan location confirmed manifest line 1; open risk. Android/native and emulator runs ongoing. [Report](reports/2026-12-16_DETEKT_DIFF_001.md).
+
+## STORAGE-DEBT-005 (isolated branch)
+- GEAR row schema and PLANNER strict checklist refactor, six malformed-type cases; pending validation. [Report](reports/2026-12-16_STORAGE_DEBT_005.md).

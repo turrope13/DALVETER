@@ -65,10 +65,10 @@ class SharedPreferencesGearStorage(context: Context) : GearStorage {
         val root = JSONObject(raw)
         if (forMutation) root.requireKnownFields(ROOT_FIELDS)
         val snapshot = GearSnapshot(
-            items = root.readRows("items", "Список снаряжения отсутствует.", "Предмет", ITEM_FIELDS, forMutation) {
+            items = root.readRows(ITEM_SCHEMA, forMutation) {
                 it.toGearItem()
             },
-            kits = root.readRows("kits", "Список комплектов отсутствует.", "Комплект", KIT_FIELDS, forMutation) {
+            kits = root.readRows(KIT_SCHEMA, forMutation) {
                 it.toGearKit()
             },
         )
@@ -77,18 +77,15 @@ class SharedPreferencesGearStorage(context: Context) : GearStorage {
     }
 
     private fun <T> JSONObject.readRows(
-        key: String,
-        missingMessage: String,
-        rowLabel: String,
-        allowedFields: Set<String>,
+        schema: RowSchema,
         forMutation: Boolean,
         decodeRow: (JSONObject) -> T,
     ): List<T> {
-        val array = optJSONArray(key) ?: throw JSONException(missingMessage)
+        val array = optJSONArray(schema.key) ?: throw JSONException(schema.missingMessage)
         return List(array.length()) { index ->
             val row = array.optJSONObject(index)
-                ?: throw JSONException("$rowLabel №${index + 1} имеет неверный формат.")
-            if (forMutation) row.requireKnownFields(allowedFields)
+                ?: throw JSONException("${schema.rowLabel} №${index + 1} имеет неверный формат.")
+            if (forMutation) row.requireKnownFields(schema.allowedFields)
             decodeRow(row)
         }
     }
@@ -250,6 +247,13 @@ class SharedPreferencesGearStorage(context: Context) : GearStorage {
     private fun isSafePhotoName(name: String): Boolean =
         isSafeLocalPhotoName(name) && !name.endsWith(".tmp")
 
+    private data class RowSchema(
+        val key: String,
+        val missingMessage: String,
+        val rowLabel: String,
+        val allowedFields: Set<String>,
+    )
+
     companion object {
         const val PREFERENCES_NAME = "dikora_gear"
         private const val SNAPSHOT_KEY = "snapshot_v1"
@@ -260,6 +264,8 @@ class SharedPreferencesGearStorage(context: Context) : GearStorage {
             "createdAt", "updatedAt", "unitGrams", "expiresOn", "serviceOn"
         )
         private val KIT_FIELDS = setOf("id", "name", "itemIds", "isBuiltIn")
+        private val ITEM_SCHEMA = RowSchema("items", "Список снаряжения отсутствует.", "Предмет", ITEM_FIELDS)
+        private val KIT_SCHEMA = RowSchema("kits", "Список комплектов отсутствует.", "Комплект", KIT_FIELDS)
         private val STORAGE_LOCK = Any()
     }
 }

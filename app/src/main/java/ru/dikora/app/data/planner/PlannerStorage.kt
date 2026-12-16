@@ -52,12 +52,15 @@ class SharedPreferencesPlannerStorage(context: Context) : PlannerStorage {
                     }
                     val committed = preferences.edit().putString(SNAPSHOT_KEY, json).commit()
                     val observed = loadUnsafe(forMutation = true)
-                    if (committed && observed is PlannerLoadResult.Success && observed.plans == updated) {
-                        PlannerUpdateResult.Updated(updated)
-                    } else if (committed) {
-                        PlannerUpdateResult.WriteFailed("Сохранение PLANNER не подтверждено повторным чтением. Проверь данные перед повтором.")
-                    } else {
-                        PlannerUpdateResult.WriteFailed("Запись на диск не подтверждена. Проверь данные перед повтором.")
+                    when {
+                        !committed -> PlannerUpdateResult.WriteFailed(
+                            "Запись на диск не подтверждена. Проверь данные перед повтором.",
+                        )
+                        observed is PlannerLoadResult.Success && observed.plans == updated ->
+                            PlannerUpdateResult.Updated(updated)
+                        else -> PlannerUpdateResult.WriteFailed(
+                            "Сохранение PLANNER не подтверждено повторным чтением. Проверь данные перед повтором.",
+                        )
                     }
                 } catch (cancelled: CancellationException) {
                     throw cancelled
@@ -129,22 +132,26 @@ class SharedPreferencesPlannerStorage(context: Context) : PlannerStorage {
             goals = requiredString("goals", allowBlank = true),
             status = enumValue("status"),
             gearKitIds = stringList(kits, "ID комплекта"),
-            checklist = buildList {
-                for (index in 0 until checklistArray.length()) {
-                    val item = checklistArray.optJSONObject(index) ?: throw JSONException("Пункт чек-листа имеет неверный формат.")
-                    if (!item.has("isCompleted") || item.opt("isCompleted") !is Boolean) throw JSONException("Статус пункта чек-листа повреждён.")
-                    add(PlannerChecklistEntry(
-                        id = item.requiredString("id"),
-                        title = item.requiredString("title"),
-                        kind = item.enumValue("kind"),
-                        isCompleted = item.getBoolean("isCompleted")
-                    ))
-                }
+            checklist = List(checklistArray.length()) { index ->
+                val item = checklistArray.optJSONObject(index)
+                    ?: throw JSONException("Пункт чек-листа имеет неверный формат.")
+                item.toChecklistEntry()
             },
             linkedOutingIds = stringList(outings, "ID выезда"),
             createdAt = requiredLong("createdAt"),
             updatedAt = requiredLong("updatedAt"),
             resourceProfile = readResourceProfile()
+        )
+    }
+
+    private fun JSONObject.toChecklistEntry(): PlannerChecklistEntry {
+        val completed = opt("isCompleted") as? Boolean
+            ?: throw JSONException("Статус пункта чек-листа повреждён.")
+        return PlannerChecklistEntry(
+            id = requiredString("id"),
+            title = requiredString("title"),
+            kind = enumValue("kind"),
+            isCompleted = completed,
         )
     }
 
@@ -195,8 +202,8 @@ class SharedPreferencesPlannerStorage(context: Context) : PlannerStorage {
         plans.forEach { plan ->
             require(plan.resourceProfile?.isValid() != false) { "Ресурсы поездки указаны неверно." }
             require(plan.id.isNotBlank() && plan.title.isNotBlank()) { "У плана должны быть ID и название." }
-            require(plan.startsAt > 0L && plan.durationMinutes in 1..525_600) { "Дата или длительность плана указана неверно." }
-            require(plan.startsAt <= Long.MAX_VALUE - plan.durationMinutes * 60_000L) { "Дата окончания выезда выходит за допустимый диапазон." }
+            require(plan.startsAt > 0L && plan.durationMinutes in 1..MAX_PLAN_DURATION_MINUTES) { "Дата или длительность плана указана неверно." }
+            require(plan.startsAt <= Long.MAX_VALUE - plan.durationMinutes * MILLIS_PER_MINUTE) { "Дата окончания выезда выходит за допустимый диапазон." }
             require(plan.placeId == null || plan.placeId.isNotBlank()) { "ID места указан неверно." }
             require(plan.createdAt > 0L && plan.updatedAt >= plan.createdAt) { "Временные метки плана указаны неверно." }
             require(plan.gearKitIds.none(String::isBlank) && plan.gearKitIds.distinct().size == plan.gearKitIds.size) { "Список комплектов повреждён." }
@@ -209,6 +216,8 @@ class SharedPreferencesPlannerStorage(context: Context) : PlannerStorage {
     companion object {
         const val PREFERENCES_NAME = "dikora_planner"
         private const val SNAPSHOT_KEY = "plans_v1"
+        private const val MAX_PLAN_DURATION_MINUTES = 525_600
+        private const val MILLIS_PER_MINUTE = 60_000L
         private val PLAN_FIELDS = setOf(
             "id", "title", "type", "startsAt", "durationMinutes", "placeId", "notes",
             "goals", "status", "gearKitIds", "checklist", "linkedOutingIds", "createdAt",

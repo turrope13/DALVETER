@@ -117,6 +117,27 @@ class PlannerRepositoryTest {
     }
 
     @Test
+    fun invalidChecklistCompletionNeverCoercesOrRewritesStoredData() = runBlocking {
+        val plan = repository.save(draft("Поход")).getOrThrow()
+        repository.addChecklistEntry(plan.id, "Аптечка", PlannerChecklistKind.REQUIRED_ITEM).getOrThrow()
+        val actual = SharedPreferencesPlannerStorage(context)
+        val original = requireNotNull(preferences.getString("plans_v1", null))
+        for (invalid in listOf(org.json.JSONObject.NULL, "true", "false", 1, 0, org.json.JSONObject())) {
+            val rows = org.json.JSONArray(original)
+            rows.getJSONObject(0).getJSONArray("checklist").getJSONObject(0).put("isCompleted", invalid)
+            val raw = rows.toString()
+            assertTrue(preferences.edit().putString("plans_v1", raw).commit())
+            assertTrue(actual.load() is PlannerLoadResult.Failure)
+            var called = false
+            assertTrue(actual.update { called = true; it } is PlannerUpdateResult.Rejected)
+            assertFalse(called)
+            assertEquals(raw, preferences.getString("plans_v1", null))
+        }
+        assertTrue(preferences.edit().putString("plans_v1", original).commit())
+        assertTrue(actual.load() is PlannerLoadResult.Success)
+    }
+
+    @Test
     fun retryFromRestoredEditorDoesNotDuplicateOrOverwritePlan() = runBlocking {
         val creationId = java.util.UUID.randomUUID()
         val created = repository.save(draft("Исходный план"), creationId).getOrThrow()
