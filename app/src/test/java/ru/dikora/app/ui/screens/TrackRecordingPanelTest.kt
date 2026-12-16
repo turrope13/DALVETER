@@ -34,10 +34,14 @@ class TrackRecordingPanelTest {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
     private val folder get() = File(compose.activity.noBackupFilesDir, "personal-tracks")
     private fun files() = folder.listFiles().orEmpty().filter { it.extension == "dvt" }
-    private fun render(inventoryIo: CoroutineDispatcher = Dispatchers.IO, fix: suspend () -> Location) {
+    private fun render(
+        inventoryIo: CoroutineDispatcher = Dispatchers.IO,
+        loadStoredTrack: suspend (File, String) -> StoredPersonalTrack? = { dir, id -> PersonalTrackStore(dir).load(id) },
+        fix: suspend () -> Location,
+    ) {
         compose.setContent {
             ru.dikora.app.ui.theme.DikoraTheme(darkTheme = false) {
-                Column(Modifier.verticalScroll(rememberScrollState())) { TrackRecordingPanel(fix, inventoryIo) }
+                Column(Modifier.verticalScroll(rememberScrollState())) { TrackRecordingPanel(fix, inventoryIo, loadStoredTrack) }
             }
         }
         compose.waitForIdle()
@@ -132,6 +136,21 @@ class TrackRecordingPanelTest {
 
     @Test fun refreshThatCompletesBeforeTheSiblingReadKeepsDeleteFeedback() =
         verifyDeleteFeedback(Dispatchers.Unconfined)
+
+    @Test fun fileDisappearanceInTheCurrentInventoryStillShowsMissingMessage() {
+        val id = UUID.randomUUID().toString()
+        val store = PersonalTrackStore(folder)
+        val fix = PersonalTrackFix(PlaceCoordinates(55.0, 37.0), 1L, 5f)
+        store.save(id, PersonalTrackSnapshot(listOf(listOf(fix)), 1, 0.0, false, false), null)
+        render(Dispatchers.Unconfined, loadStoredTrack = { dir, selectedId ->
+            val file = File(dir, "$selectedId.dvt")
+            if (file.exists()) assertTrue(file.delete())
+            PersonalTrackStore(dir).load(selectedId)
+        }) { awaitCancellation() }
+        waitForText("Файл трека не найден")
+        assertNull(store.load(id))
+        compose.onNodeWithText("Удалить локальный трек").assertDoesNotExist()
+    }
 
     private fun verifyDeleteFeedback(inventoryIo: CoroutineDispatcher) {
         val store = PersonalTrackStore(folder)
