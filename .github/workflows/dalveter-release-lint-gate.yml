@@ -1,0 +1,70 @@
+name: DALVETER release lint evidence
+on:
+  push:
+    branches: [development/release-lint-20261216]
+    paths:
+      - '.github/workflows/dalveter-release-lint-gate.yml'
+      - 'app/**'
+      - 'gradle/**'
+      - '*.gradle.kts'
+
+permissions:
+  contents: read
+
+jobs:
+  lint-debug:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: dalveter-gradle-mirror-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/*.gradle.kts', 'gradle/**', 'gradle.properties') }}
+      - name: Guard the task graph and run Android Lint
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          args=(--no-daemon --console=plain -PdalveterNativeAi=false :app:lintDebug)
+          bash gradlew "${args[@]}" --dry-run | tee "$RUNNER_TEMP/lint-tasks.txt"
+          grep -q '^:app:lintDebug SKIPPED$' "$RUNNER_TEMP/lint-tasks.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/lint-tasks.txt"; then
+            exit 1
+          fi
+          bash gradlew "${args[@]}"
+      - name: Summarize findings and keep severity gate
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          python3 - <<'PY'
+          from collections import Counter
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          report = Path("app/build/reports/lint-results-debug.xml")
+          if not report.is_file():
+              raise SystemExit("No lint XML: analysis results were not produced")
+          issues = list(ET.parse(report).getroot().iter("issue"))
+          counts = Counter(x.get("severity", "unknown") for x in issues)
+          print("LINT_SEVERITIES=" + repr(dict(sorted(counts.items()))))
+          top = Counter(x.get("id", "unknown") for x in issues)
+          print("LINT_TOP_RULES=" + repr(top.most_common(12)))
+          if any(k.casefold() in {"error", "fatal", "unknown"} for k in counts):
+              raise SystemExit(1)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && !cancelled()
+        with:
+          name: dalveter-lint-debug-evidence
+          path: app/build/reports/lint-results-debug.xml
+          if-no-files-found: warn
+          retention-days: 5
