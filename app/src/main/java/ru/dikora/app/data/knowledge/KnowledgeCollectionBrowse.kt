@@ -1,5 +1,7 @@
 package ru.dikora.app.data.knowledge
 
+import ru.dikora.app.data.core.LocalTextQuery
+
 enum class CollectionBrowseFilter(val label: String) {
     ALL("Все"), UNOPENED("Не открывали"), VERIFIED("Проверенные"), ATTENTION("Требуют внимания")
 }
@@ -22,8 +24,7 @@ fun browseCollection(collection: KnowledgeCollection, entries: List<KnowledgeEnt
         row.entry?.article?.sourceStatus != KnowledgeSourceStatus.OUTDATED &&
         (row.entry?.personal?.lastViewedAt ?: 0L) <= 0L
     fun attention(row: CollectionBrowseRow) = !verified(row)
-    val terms = normalizeKnowledgeSearchText(query).split(' ').filter { it.isNotBlank() }.distinct()
-    val invalidQuery = query.isNotBlank() && terms.isEmpty()
+    val textQuery = LocalTextQuery(query)
     val shown = all.filter { row ->
         val matchesFilter = when (filter) {
             CollectionBrowseFilter.ALL -> true
@@ -31,10 +32,18 @@ fun browseCollection(collection: KnowledgeCollection, entries: List<KnowledgeEnt
             CollectionBrowseFilter.VERIFIED -> verified(row)
             CollectionBrowseFilter.ATTENTION -> attention(row)
         }
-        if (!matchesFilter || invalidQuery) false else if (terms.isEmpty()) true else {
-            val fields = listOf(row.articleId, row.entry?.article?.title.orEmpty(),
-                row.entry?.article?.scientificName.orEmpty(), row.entry?.article?.category?.label.orEmpty()).map(::normalizeKnowledgeSearchText)
-            terms.all { term -> fields.any { term in it } }
+        if (!matchesFilter || !textQuery.valid) false else if (textQuery.matchesAll) true else {
+            // Read structured fields lazily; an unresolved entry remains searchable only by its saved ID.
+            textQuery.matches(sequence {
+                yield(row.articleId)
+                val article = row.entry?.article
+                if (article != null) {
+                    yield(article.title)
+                    yield(article.scientificName.orEmpty())
+                    yield(article.category.label)
+                    yieldAll(article.subjects)
+                }
+            })
         }
     }
     return CollectionBrowseOverview(shown, all.count(::active), all.count(::unopened), all.count(::attention))
