@@ -28,10 +28,15 @@ internal object RestoreStartupPolicy {
     // Only call from the startup gate, before live repositories are opened.
     // The durable protocol requires APPLYING to be committed before any live mutation.
     // A future restore writer must preserve that invariant and exclude concurrent startup recovery.
-    fun abortInterruptedPreparation(journal: RestoreOperationJournal, assessment: RestoreStartupAssessment): RestoreOperationJournal.Record {
+    fun abortInterruptedPreparation(
+        journal: RestoreOperationJournal,
+        assessment: RestoreStartupAssessment
+    ): RestoreOperationJournal.Record {
         val expected = assessment.record
-        require(assessment.decision == RestoreStartupDecision.PREPARATION_INTERRUPTED &&
-            expected != null && classify(expected.state) == RestoreStartupDecision.PREPARATION_INTERRUPTED) {
+        require(assessment.decision == RestoreStartupDecision.PREPARATION_INTERRUPTED) {
+            "Отмена разрешена только до начала применения данных."
+        }
+        require(expected != null && classify(expected.state) == RestoreStartupDecision.PREPARATION_INTERRUPTED) {
             "Отмена разрешена только до начала применения данных."
         }
         // transition compares the exact persisted UUID and phase under the journal lock.
