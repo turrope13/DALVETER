@@ -1,3 +1,3 @@
-# GLOBAL-STORAGE-ROUNDTRIP-003
+# ANDROID-VALIDATION-001
 
-Parent ad117104f4b7479af0591e0380677939038ff6f0. [Report](reports/2026-12-16_GLOBAL_STORAGE_ROUNDTRIP_003.md). Current CI pending. Android NOT_RUN. No packaging.
+Parent c68014fc14aa3141eed914a8a365447e4a44930f. [Report](reports/2026-12-16_ANDROID_VALIDATION_001.md). Intermediate debug builds authorized. Android CI pending. Next: inspect actual compilation/test results and fix failures; native AI and device validation remain open.

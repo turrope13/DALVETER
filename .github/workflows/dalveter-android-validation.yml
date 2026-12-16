@@ -1,0 +1,37 @@
+name: DALVETER Android validation
+on:
+  push:
+    branches: [development/safety-checklists-20261215]
+    paths:
+      - '.github/workflows/dalveter-android-validation.yml'
+      - 'app/**'
+      - 'gradle/**'
+      - '*.gradle.kts'
+      - 'gradle.properties'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-android-validation-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  debug:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify Android toolchain
+        run: |
+          java -version
+          test -d "$ANDROID_HOME/platforms/android-35"
+          bash gradlew --version
+      - name: Compile and assemble debug without native AI
+        run: bash gradlew --no-daemon -PdalveterNativeAi=false :app:assembleDebug
+      - name: Run Android JVM and Robolectric tests
+        run: bash gradlew --no-daemon -PdalveterNativeAi=false :app:testDebugUnitTest
+      - name: Verify debug APK
+        run: |
+          test -s app/build/outputs/apk/debug/app-debug.apk
+          sha256sum app/build/outputs/apk/debug/app-debug.apk
