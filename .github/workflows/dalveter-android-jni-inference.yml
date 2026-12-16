@@ -1,0 +1,52 @@
+name: DALVETER Android JNI inference smoke
+on:
+  push:
+    branches: [validation/android-jni-runtime-smoke-20261217]
+  pull_request:
+    paths:
+      - '.github/workflows/dalveter-android-jni-inference.yml'
+      - 'app/src/main/cpp/**'
+      - 'app/src/main/assets/licenses/llama-cpp-b4445-mit.txt'
+      - 'scripts/ci/provision-llama-source.sh'
+      - 'scripts/ci/native-smoke/**'
+permissions:
+  contents: read
+jobs:
+  android-x86_64:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check free KVM and provision the exact Android SDK components
+        timeout-minutes: 14
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -c /dev/kvm || { echo "::error::KVM unavailable on runner"; exit 1; }
+          if [[ ! -r /dev/kvm || ! -w /dev/kvm ]]; then
+            sudo setfacl -m "u:$(id -un):rw" /dev/kvm
+          fi
+          test -r /dev/kvm && test -w /dev/kvm
+          sdk=${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}
+          test -d "$sdk"
+          manager=$(command -v sdkmanager || true)
+          if [[ -z "$manager" ]]; then
+            for candidate in "$sdk"/cmdline-tools/latest/bin/sdkmanager "$sdk"/cmdline-tools/*/bin/sdkmanager; do
+              if [[ -x "$candidate" ]]; then manager="$candidate"; break; fi
+            done
+          fi
+          test -x "$manager"
+          test -x "$(dirname "$manager")/avdmanager"
+          "$manager" --sdk_root="$sdk"             'emulator' 'platform-tools' 'platforms;android-35' 'build-tools;35.0.0'             'ndk;26.3.11579264' 'cmake;3.22.1' 'system-images;android-35;google_apis;x86_64' </dev/null
+          {
+            echo "ANDROID_HOME=$sdk"
+            echo "AVD_MANAGER=$(dirname "$manager")/avdmanager"
+          } >> "$GITHUB_ENV"
+      - name: Build isolated APK, generate synthetic tokens on Android and discard the APK
+        shell: bash
+        run: |
+          git rev-parse HEAD
+          bash -n scripts/ci/native-smoke/run_android_smoke.sh
+          bash scripts/ci/native-smoke/run_android_smoke.sh
