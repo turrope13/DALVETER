@@ -1,0 +1,43 @@
+"""Host tests for the upgrade harness safeguards."""
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+import emulator_upgrade_smoke as upgrade
+
+
+class UpgradeHarnessTest(unittest.TestCase):
+    def test_refuses_physical_device_and_multiple_targets(self):
+        for devices in (b"List of devices attached\nUSB123\tdevice\n",
+                        b"List of devices attached\nemulator-5554\tdevice\nemulator-5556\tdevice\n"):
+            with self.subTest(devices=devices), patch.object(upgrade.ui, "adb", return_value=devices):
+                with self.assertRaises(AssertionError):
+                    upgrade.only_emulator()
+
+    def test_requires_android_35(self):
+        devices = b"List of devices attached\nemulator-5554\tdevice\n"
+        for api, accepted in ((b"35\n", True), (b"34\n", False)):
+            with self.subTest(api=api), patch.object(upgrade.ui, "adb", side_effect=[devices, api]):
+                if accepted:
+                    self.assertEqual(upgrade.only_emulator(), "emulator-5554")
+                else:
+                    with self.assertRaises(AssertionError):
+                        upgrade.only_emulator()
+
+    def test_replacement_uses_data_preserving_install_without_downgrade(self):
+        with patch.object(upgrade.ui, "adb", side_effect=[b"", b"Success\n"]) as adb:
+            upgrade.replace_package("emulator-5554", Path("candidate.apk"))
+        self.assertEqual(adb.call_args.args, ("-s", "emulator-5554", "install", "-r", "candidate.apk"))
+
+    def test_install_requires_success(self):
+        with patch.object(upgrade.ui, "adb", side_effect=[b"", b"Failed\n"]):
+            with self.assertRaises(AssertionError):
+                upgrade.replace_package("emulator-5554", Path("candidate.apk"))
+
+    def test_requires_unambiguous_original_install_timestamp(self):
+        sample = b"  firstInstallTime=2026-12-16 15:00:00\n  lastUpdateTime=2026-12-16 15:04:00\n"
+        with patch.object(upgrade.ui, "adb", return_value=sample):
+            self.assertEqual(upgrade.first_install("emulator-5554"), "2026-12-16 15:00:00")
+        with patch.object(upgrade.ui, "adb", return_value=sample+b"  firstInstallTime=other\n"):
+            with self.assertRaises(AssertionError):
+                upgrade.first_install("emulator-5554")
