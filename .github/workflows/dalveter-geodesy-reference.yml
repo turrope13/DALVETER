@@ -1,7 +1,7 @@
 name: DALVETER geodesy reference comparison
 on:
   push:
-    branches: [development/github-super-lab-20261215]
+    branches: [development/github-super-lab-20261215, development/unified-grok-chatgpt-20261216]
     paths:
       - '.github/workflows/dalveter-geodesy-reference.yml'
       - 'research/tests/GeodesyReferenceProbe.kt'

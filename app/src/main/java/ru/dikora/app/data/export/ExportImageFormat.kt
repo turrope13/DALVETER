@@ -9,7 +9,6 @@ import java.io.IOException
 import java.io.InputStream
 import java.security.MessageDigest
 import java.util.concurrent.CancellationException
-import java.util.zip.CRC32
 
 /** Formats admitted by DIKORA only after structural probing and a successful platform decode. */
 enum class ExportImageFormat(
@@ -45,7 +44,13 @@ data class ValidatedExportImage(val format: ExportImageFormat, val sha256: ByteA
 object ExportImageVerifier {
     internal const val MAX_ENCODED_IMAGE_BYTES = 16L * 1024 * 1024
     private const val MAX_FTYP_BOX_BYTES = 4096
-    private const val MAX_BMP_HEADER_BYTES = 4096
+    private const val BMFF_BOX_HEADER = 8
+    private const val BMFF_EXTENDED_SIZE = 8
+    private const val WEBP_VP8X_LENGTH = 10
+    private const val WEBP_VP8X_ANIMATION = 0x02
+    private const val WEBP_VP8X_RESERVED = 0xc1
+    private const val WEBP_CANVAS_WIDTH = 4
+    private const val WEBP_CANVAS_HEIGHT = 7
     private const val MAX_DECODED_EDGE = 1024
     private const val MAX_SOURCE_EDGE = 100_000
     private const val MAX_SOURCE_PIXELS = 100_000_000L
@@ -237,13 +242,13 @@ object ExportImageVerifier {
         val header = readAtMost(input, 64)
         input.reset()
         if (header.isEmpty()) throw EmptyExportPhotoException("Фотография пуста.")
-        if (header.size >= 3 && u8(header[0]) == JPEG_PREFIX && u8(header[1]) == JPEG_SOI && u8(header[2]) == JPEG_PREFIX) {
-            if (header.size < 4 || u8(header[3]) == JPEG_STUFFED || u8(header[3]) == JPEG_PREFIX) unsupported("Заголовок JPEG усечён или некорректен.")
-            verifyJpegMarkers(input, fileLength)
+        if (header.size >= 3 && u8(header[0]) == JpegExportHeader.PREFIX && u8(header[1]) == JpegExportHeader.SOI && u8(header[2]) == JpegExportHeader.PREFIX) {
+            if (header.size < 4 || u8(header[3]) == JpegExportHeader.STUFFED || u8(header[3]) == JpegExportHeader.PREFIX) unsupported("Заголовок JPEG усечён или некорректен.")
+            JpegExportHeader.verify(input, fileLength)
             return ExportImageFormat.JPEG
         }
-        if (header.size >= PNG_SIGNATURE.size && PNG_SIGNATURE.indices.all { header[it] == PNG_SIGNATURE[it] }) {
-            verifyPngChunks(input, fileLength)
+        if (PngExportHeader.matches(header)) {
+            PngExportHeader.verify(input, fileLength)
             return ExportImageFormat.PNG
         }
         if (header.size >= 6 && (ascii(header, 0, 6) == "GIF87a" || ascii(header, 0, 6) == "GIF89a")) return ExportImageFormat.GIF
@@ -252,133 +257,12 @@ object ExportImageVerifier {
             return ExportImageFormat.WEBP
         }
         if (header.size >= 2 && ascii(header, 0, 2) == "BM") {
-            verifyBmpHeader(input, fileLength)
+            BmpExportHeader.verify(input, fileLength)
             return ExportImageFormat.BMP
         }
         if (header.size >= 4 && isTiffSignature(header)) return ExportImageFormat.TIFF
         if (header.size >= 8 && ascii(header, 4, 4) == "ftyp") return detectIsoBmff(input, fileLength)
         unsupported("Формат фотографии не распознан или не поддерживается.")
-    }
-
-    private fun verifyJpegMarkers(input: BufferedInputStream, fileLength: Long?) {
-        if (fileLength == null || fileLength !in JPEG_MIN_BYTES..MAX_ENCODED_IMAGE_BYTES) {
-            unsupported("JPEG файл слишком короткий или превышает лимит.")
-        }
-        val reader = JpegReader(input, fileLength)
-        reader.byte()
-        reader.byte()
-        var marker = reader.marker()
-        var sawScan = false
-        var segments = 0
-        while (marker != JPEG_EOI) {
-            if (++segments > JPEG_MAX_SEGMENTS) unsupported("Слишком много сегментов JPEG.")
-            if (marker == JPEG_SOI || marker == JPEG_STUFFED) unsupported("Вложенный или пустой маркер JPEG.")
-            if (marker !in JPEG_RST_FIRST..JPEG_RST_LAST && marker != JPEG_TEM) {
-                val length = (reader.byte() shl 8) or reader.byte()
-                reader.segment(length)
-            }
-            if (marker == JPEG_SOS) {
-                sawScan = true
-                marker = reader.scanEnd()
-            } else {
-                marker = reader.marker()
-            }
-        }
-        if (!sawScan || reader.remaining != 0L || input.read() != -1) {
-            unsupported("JPEG конец изображения расположен неверно.")
-        }
-    }
-
-    private class JpegReader(private val input: InputStream, var remaining: Long) {
-        fun byte(): Int {
-            if (remaining <= 0) unsupported("JPEG усечён.")
-            val value = input.read()
-            if (value < 0) unsupported("JPEG усечён.")
-            remaining--
-            return value
-        }
-
-        private fun markerCode(): Int {
-            var code = byte()
-            while (code == JPEG_PREFIX) code = byte()
-            return code
-        }
-
-        fun marker(): Int {
-            if (byte() != JPEG_PREFIX) unsupported("Маркер JPEG нарушен.")
-            return markerCode()
-        }
-
-        fun segment(length: Int) {
-            val payload = length - 2L
-            if (payload !in 0L..remaining) unsupported("Сегмент JPEG выходит за границы файла.")
-            skipExactly(input, payload)
-            remaining -= payload
-        }
-
-        fun scanEnd(): Int {
-            while (true) {
-                if (byte() != JPEG_PREFIX) continue
-                val code = markerCode()
-                if (code != JPEG_STUFFED && code !in JPEG_RST_FIRST..JPEG_RST_LAST) return code
-            }
-        }
-    }
-
-    private fun verifyPngChunks(input: BufferedInputStream, fileLength: Long?) {
-        if (fileLength == null || fileLength < 8L + 25L) unsupported("PNG файл слишком короткий.")
-        readExactly(input, PNG_SIGNATURE.size)
-        var offset = PNG_SIGNATURE.size.toLong()
-        var firstChunk = true
-        var sawIdat = false
-        var idatEnded = false
-        var sawIend = false
-        val crcBuffer = ByteArray(8192)
-        while (offset < fileLength) {
-            if (fileLength - offset < 12L) unsupported("PNG chunk заголовок или CRC усечён.")
-            val chunkHeader = readExactly(input, 8)
-            val chunkLength = u32be(chunkHeader, 0)
-            val type = ascii(chunkHeader, 4, 4)
-            if (chunkLength > fileLength - offset - 12L) unsupported("PNG chunk выходит за границы файла.")
-            if (firstChunk && (type != "IHDR" || chunkLength != 13L)) unsupported("PNG должен начинаться с полного IHDR chunk.")
-            if (type in setOf("acTL", "fcTL", "fdAT")) unsupported("Анимированный PNG не поддерживается.")
-            if (type == "IHDR" && !firstChunk) unsupported("PNG содержит повторный IHDR chunk.")
-            if (type == "IDAT") {
-                if (idatEnded) unsupported("PNG содержит несмежные IDAT блоки.")
-                sawIdat = true
-            } else if (sawIdat) {
-                idatEnded = true
-            }
-            if (type == "IEND") {
-                if (chunkLength != 0L) unsupported("PNG IEND chunk имеет неверную длину.")
-                if (!sawIdat) unsupported("PNG IEND расположен до IDAT.")
-                verifyPngChunkCrc(input, chunkHeader, chunkLength, crcBuffer)
-                offset += 12L
-                sawIend = true
-                if (offset != fileLength) unsupported("PNG содержит данные за пределами IEND.")
-                break
-            }
-            verifyPngChunkCrc(input, chunkHeader, chunkLength, crcBuffer)
-            offset += 12L + chunkLength
-            firstChunk = false
-        }
-        if (!sawIdat || !sawIend) unsupported("PNG не содержит полный IDAT/IEND блок.")
-    }
-
-    /** PNG CRC covers the four type bytes followed by the chunk data, not its length. */
-    private fun verifyPngChunkCrc(input: InputStream, header: ByteArray, length: Long, buffer: ByteArray) {
-        val crc = CRC32()
-        crc.update(header, 4, 4)
-        var remaining = length
-        while (remaining > 0) {
-            val requested = minOf(buffer.size.toLong(), remaining).toInt()
-            val count = input.read(buffer, 0, requested)
-            if (count !in 1..requested) unsupported("PNG chunk усечён или не читается.")
-            crc.update(buffer, 0, count)
-            remaining -= count
-        }
-        val declared = u32be(readExactly(input, 4), 0)
-        if (crc.value != declared) unsupported("Контрольная сумма PNG chunk не совпадает.")
     }
 
     private fun verifyWebpChunks(input: BufferedInputStream, header: ByteArray, fileLength: Long?) {
@@ -389,7 +273,6 @@ object ExportImageVerifier {
         var offset = 12L
         var imageChunks = 0
         var chunkCount = 0
-        var hasExtendedHeader = false
         while (offset < riffLength) {
             if (riffLength - offset < 8L) unsupported("Усечён заголовок WebP chunk.")
             val chunkHeader = readExactly(input, 8)
@@ -398,13 +281,18 @@ object ExportImageVerifier {
             val paddedLength = chunkLength + (chunkLength and 1L)
             if (paddedLength > riffLength - offset - 8L) unsupported("Длина WebP chunk выходит за границы RIFF.")
             if (type == "VP8X") {
-                if (chunkCount != 0 || hasExtendedHeader) {
+                if (chunkCount != 0) {
                     unsupported("VP8X должен быть первым и единственным расширенным заголовком WebP.")
                 }
-                if (chunkLength != 10L) unsupported("Заголовок VP8X имеет неверную длину.")
-                val extended = readExactly(input, 10)
-                if (u8(extended[0]) and 0x02 != 0) unsupported("Анимированный WebP не поддерживается.")
-                hasExtendedHeader = true
+                if (chunkLength != WEBP_VP8X_LENGTH.toLong()) unsupported("Заголовок VP8X имеет неверную длину.")
+                val extended = readExactly(input, WEBP_VP8X_LENGTH)
+                if (u8(extended[0]) and WEBP_VP8X_RESERVED != 0) unsupported("Заголовок VP8X содержит запрещённые флаги.")
+                if (u8(extended[0]) and WEBP_VP8X_ANIMATION != 0) unsupported("Анимированный WebP не поддерживается.")
+                val width = webp24(extended, WEBP_CANVAS_WIDTH) + 1
+                val height = webp24(extended, WEBP_CANVAS_HEIGHT) + 1
+                if (width > MAX_SOURCE_EDGE || height > MAX_SOURCE_EDGE || width.toLong() * height > MAX_SOURCE_PIXELS) {
+                    unsupported("Размер холста WebP превышает лимит проверки.")
+                }
                 val pad = (chunkLength and 1L).toInt()
                 if (pad != 0) readExactly(input, pad)
                 offset += 8L + chunkLength + pad
@@ -416,23 +304,9 @@ object ExportImageVerifier {
             }
             chunkCount++
         }
-        if (offset != riffLength || imageChunks != 1 || (hasExtendedHeader && imageChunks != 1)) {
+        if (offset != riffLength || imageChunks != 1) {
             unsupported("WebP контейнер не содержит ровно одно полное статическое изображение.")
         }
-    }
-
-    private fun verifyBmpHeader(input: BufferedInputStream, fileLength: Long?) {
-        if (fileLength == null || fileLength < 26L) unsupported("BMP файл слишком короткий для заголовка.")
-        input.mark(MAX_BMP_HEADER_BYTES)
-        val first = readExactly(input, 18)
-        val declaredSize = u32le(first, 2)
-        val pixelOffset = u32le(first, 10)
-        val dibSize = u32le(first, 14)
-        if (declaredSize != fileLength || dibSize < 12L || dibSize > MAX_BMP_HEADER_BYTES ||
-            14L + dibSize > fileLength || pixelOffset < 14L + dibSize || pixelOffset >= fileLength) {
-            unsupported("BMP заголовок или заявленная длина файла некорректны.")
-        }
-        input.reset()
     }
 
     private fun detectIsoBmff(input: BufferedInputStream, fileLength: Long?): ExportImageFormat {
@@ -475,6 +349,7 @@ object ExportImageVerifier {
         if (brands.any { it == "avis" || it == "msf1" }) {
             unsupported("Последовательности AVIF/HEIF не поддерживаются.")
         }
+        verifyStillImageBoxes(input, fileLength)
         return when {
             hasAvif -> ExportImageFormat.AVIF
             hasHeic -> ExportImageFormat.HEIC
@@ -482,6 +357,39 @@ object ExportImageVerifier {
             else -> unsupported("ISO BMFF brand не определяет поддерживаемый HEIC/HEIF/AVIF формат.")
         }
     }
+
+    private fun verifyStillImageBoxes(input: BufferedInputStream, fileLength: Long) {
+        input.reset()
+        var offset = 0L
+        var metaCount = 0
+        while (offset < fileLength) {
+            if (fileLength - offset < BMFF_BOX_HEADER) unsupported("ISO BMFF box усечён.")
+            val header = readExactly(input, BMFF_BOX_HEADER)
+            val size32 = u32be(header, 0)
+            val type = ascii(header, 4, 4)
+            val boxSize: Long
+            val consumed: Int
+            if (size32 == 1L) {
+                val extended = readExactly(input, BMFF_EXTENDED_SIZE)
+                boxSize = u64be(extended, 0)
+                consumed = BMFF_BOX_HEADER + BMFF_EXTENDED_SIZE
+            } else {
+                if (size32 == 0L) unsupported("ISO BMFF box с неопределённой длиной не поддерживается.")
+                boxSize = size32
+                consumed = BMFF_BOX_HEADER
+            }
+            if (boxSize < consumed || boxSize > fileLength - offset) unsupported("ISO BMFF box выходит за границы файла.")
+            if (type == "moov") unsupported("Видео ISO BMFF не поддерживается.")
+            if (type == "meta") metaCount++
+            skipExactly(input, boxSize - consumed)
+            offset += boxSize
+        }
+        if (offset != fileLength || metaCount != 1) unsupported("HEIF/AVIF должен содержать ровно один meta box.")
+    }
+
+
+    private fun webp24(bytes: ByteArray, offset: Int): Int =
+        u8(bytes[offset]) or (u8(bytes[offset + 1]) shl 8) or (u8(bytes[offset + 2]) shl 16)
 
     private fun isTiffSignature(header: ByteArray): Boolean =
         header.size >= 4 && ((ascii(header, 0, 2) == "II" && u8(header[2]) == 42 && u8(header[3]) == 0) ||
@@ -544,17 +452,6 @@ object ExportImageVerifier {
     private fun unsupported(message: String, cause: Throwable? = null): Nothing =
         throw UnsupportedExportImageException(message, cause)
 
-    private val PNG_SIGNATURE = byteArrayOf(0x89.toByte(), 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a)
-    private const val JPEG_PREFIX = 0xff
-    private const val JPEG_SOI = 0xd8
-    private const val JPEG_EOI = 0xd9
-    private const val JPEG_SOS = 0xda
-    private const val JPEG_TEM = 0x01
-    private const val JPEG_STUFFED = 0x00
-    private const val JPEG_RST_FIRST = 0xd0
-    private const val JPEG_RST_LAST = 0xd7
-    private const val JPEG_MAX_SEGMENTS = 1024
-    private const val JPEG_MIN_BYTES = 4L
     private val AVIF_BRANDS = setOf("avif", "avis")
     private val HEIC_BRANDS = setOf("heic", "heix", "hevc", "hevx", "heis", "hevm")
     private val GENERIC_HEIF_BRANDS = setOf("mif1", "msf1")

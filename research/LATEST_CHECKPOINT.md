@@ -119,3 +119,27 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## GPX-UI-CANCEL-001
 - [Report](reports/2026-12-16_GPX_UI_CANCEL_001.md). Wire composition coroutine cancellation into reviewed GPX export. Parent host and Detekt PASS. Android/Detekt pending.
+
+## UNIFIED-GROK-CHATGPT-001
+- [Report](reports/2026-12-16_UNIFIED_GROK_CHATGPT_001.md). Combined five independent Grok export patches with ChatGPT map track; corrected JPEG unsigned dimensions and fixture. CI pending.
+
+## UNIFIED-CI-FIX-001
+- [Report](reports/2026-12-16_UNIFIED_CI_FIX_001.md). Fix JPEG fixture, extract BMP parser, validate PNG color/depth. CI pending.
+
+## UNIFIED-STATIC-FIX-002
+- [Report](reports/2026-12-16_UNIFIED_STATIC_FIX_002.md). Parent Android PASS; extract JPEG parser and simplify WebP state. CI pending.
+
+## UNIFIED-STATIC-FIX-003
+- [Report](reports/2026-12-16_UNIFIED_STATIC_FIX_003.md). Isolate PNG parser and simplify BMP bounds. CI pending.
+
+## GLOBAL-VALIDATION-001
+- [Report](reports/2026-12-16_GLOBAL_VALIDATION_001.md). Consolidate parser primitives and activate six existing validation workflows for unified branch. CI pending.
+
+## GLOBAL-RELIABILITY-002
+- [Report](reports/2026-12-16_GLOBAL_RELIABILITY_002.md). PNG helper consolidation and weather expiry validation. CI pending.
+
+## GLOBAL-LAB-TOOLS-003
+- [Report](reports/2026-12-16_GLOBAL_LAB_TOOLS_003.md). Twelve existing workflows enabled for unified branch. CI pending.
+
+## GLOBAL-SECURITY-TRIAGE-004
+- [Report](reports/2026-12-16_GLOBAL_SECURITY_TRIAGE_004.md). Nine lab workflows PASS; three FAIL. Redacted Gitleaks metadata diagnostics added. CI pending.

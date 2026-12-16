@@ -1,7 +1,7 @@
 name: DALVETER mobile source security scan
 on:
   push:
-    branches: [development/github-super-lab-20261215, development/data-safety-20261215, development/place-integrity-20261215, development/safety-checklists-20261215, development/release-integration-20261216, development/release-candidate-20261216]
+    branches: [development/github-super-lab-20261215, development/data-safety-20261215, development/place-integrity-20261215, development/safety-checklists-20261215, development/release-integration-20261216, development/release-candidate-20261216, development/unified-grok-chatgpt-20261216]
     paths:
       - '.github/workflows/dalveter-mobsfscan.yml'
       - 'app/src/main/AndroidManifest.xml'

@@ -1,0 +1,3 @@
+# GLOBAL-SECURITY-TRIAGE-004
+
+Base 302166e2d7e26f3c13140e5353f4a869e3337148. Twelve lab workflows: nine PASS, three FAIL. Native ASan/UBSan PASS; Cppcheck fails on missing JNI/Android/llama headers, not a demonstrated memory defect. Source quality five jobs PASS, ktlint FAIL (legacy style debt). Provenance PASS, Gitleaks reports six potential findings; validity unknown. Add metadata-only diagnostic output (rule, file, line), preserve redaction and exit status; do not expose matches or secrets, do not suppress findings. No application changes or release claim. New CI pending. Next: inspect metadata, remediate actual credentials if present, provision exact native headers, address style debt in isolated batches.

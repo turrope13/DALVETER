@@ -98,5 +98,15 @@ fun main() {
         check(homeWeatherHasIssues(good.copy(observations=listOf(obs,obs)), now))
         check(!homeWeatherHasIssues(good.copy(observations=listOf(obs.copy(temperatureC=null))), now))
     }
+    test("expiry before fetch rejects inconsistent cache") {
+        val invalid = forecast.copy(validUntil=forecast.fetchedAt-1)
+        check(!forecastCacheUsable(invalid,now))
+        check(forecastReplacementProblem(null,invalid,now)!=null)
+    }
+    test("equal expiry remains readable as stale") {
+        val expired = forecast.copy(validUntil=forecast.fetchedAt)
+        check(forecastCacheUsable(expired,now))
+        check(!forecastMayServeWithoutRequest(expired,now))
+    }
     println("Weather cache: $passed scenarios")
 }
