@@ -1,3 +1,8 @@
+## OVERNIGHT-READBACK-KNOWLEDGE-CONSENT-CANDIDATE-007 — 17 декабря 2026
+
+- [Черновик #108](https://github.com/turrope13/DALVETER/pull/108) над #102 `f917d9bc578dab635221e59752995c874f556809`: 17 проверенных файлов #98/#101/#100/#104/#106, [отчёт и проверенные Git blobs](reports/2026-12-17_OVERNIGHT_READBACK_KNOWLEDGE_CONSENT_CANDIDATE_007.md). Публичное восстановление не открыто.
+- Точный `67126f16efe56c9e7618ce40a4fad0ea2be7b8cb`: host и статическая workflow-policy **PASS**; Lint **0 ошибок/fatal**; Android JVM **FAIL** (1 334 прошли, 1 пропуск, единственный повторившийся таймаут экранного теста удаления локального трека, не затронутого интеграцией). [Один rerun Android-job](https://github.com/turrope13/DALVETER/actions/runs/49930360240/job/153897974429) **BLOCKED** на скачивании Gradle; тесты не стартовали. Не считать кандидата прошедшим полную проверку.
+
 ## OVERNIGHT-RELEASE-PREPARATION-CANDIDATE-006 — 17 декабря 2026
 
 - Draft поверх #95 `da8a4518d2c2ac42fdea1ee8aae03b9773530419`: перенос проверок #94 с сохранением exact candidate ref, без app changes; [отчёт](reports/2026-12-17_OVERNIGHT_RELEASE_PREPARATION_CANDIDATE_006.md), [чек-лист #96](../docs/rustore/RELEASE_PREPARATION_CHECKLIST_2026-12-17.md).
