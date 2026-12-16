@@ -391,7 +391,8 @@ class DikoraExportTest {
         override fun open(): InputStream = ByteArrayInputStream(bytes)
     }
 
-    @Test fun webpProbeRequiresSingleLeadingExtendedHeader() {
+    @Test
+    fun webpProbeRequiresSingleLeadingExtendedHeader() {
         val image = webpChunk("VP8 ", vp8Keyframe(2, 2))
         val extended = webpChunk("VP8X", vp8xCanvas(2, 2))
         val animated = webpChunk("VP8X", byteArrayOf(0x02) + ByteArray(9))
@@ -402,30 +403,57 @@ class DikoraExportTest {
         assertProbeRejects(webpFile(animated + image))
     }
 
-    @Test fun webpProbeRejectsOversizedCanvasAndReservedFlags() {
+    @Test
+    fun webpProbeRejectsOversizedCanvasAndReservedFlags() {
         val image = webpChunk("VP8 ", vp8Keyframe(2, 2))
         val huge = ByteArray(10)
-        huge[4] = 0xff.toByte(); huge[5] = 0xff.toByte(); huge[6] = 0xff.toByte()
+        huge[4] = 0xff.toByte()
+        huge[5] = 0xff.toByte()
+        huge[6] = 0xff.toByte()
         assertProbeRejects(webpFile(webpChunk("VP8X", huge) + image))
         val reserved = ByteArray(10)
         reserved[0] = 0x80.toByte()
         assertProbeRejects(webpFile(webpChunk("VP8X", reserved) + image))
     }
 
-    @Test fun webpProbeRejectsUnsafeBitstreamGeometry() {
-        assertEquals(ExportImageFormat.WEBP, ExportImageVerifier.probe(source(webpFile(webpChunk("VP8 ", vp8Keyframe(2, 2))))))
-        assertEquals(ExportImageFormat.WEBP, ExportImageVerifier.probe(source(webpFile(webpChunk("VP8L", vp8lFrame(2, 2))))))
+    @Test
+    fun webpProbeRejectsUnsafeBitstreamGeometry() {
+        assertEquals(
+            ExportImageFormat.WEBP,
+            ExportImageVerifier.probe(source(webpFile(webpChunk("VP8 ", vp8Keyframe(2, 2))))),
+        )
+        assertEquals(
+            ExportImageFormat.WEBP,
+            ExportImageVerifier.probe(source(webpFile(webpChunk("VP8L", vp8lFrame(2, 2))))),
+        )
         assertProbeRejects(webpFile(webpChunk("VP8 ", byteArrayOf(1, 2, 3, 4))))
         assertProbeRejects(webpFile(webpChunk("VP8 ", vp8Keyframe(16383, 16383))))
         assertProbeRejects(webpFile(webpChunk("VP8L", vp8lFrame(16383, 16383))))
     }
 
-    @Test fun webpProbeRejectsCanvasThatDoesNotMatchTheFrame() {
+    @Test
+    fun webpProbeRejectsCanvasThatDoesNotMatchTheFrame() {
         val image = webpChunk("VP8 ", vp8Keyframe(2, 2))
         val lossless = webpChunk("VP8L", vp8lFrame(2, 2))
-        assertEquals(ExportImageFormat.WEBP, ExportImageVerifier.probe(source(webpFile(webpChunk("VP8X", vp8xCanvas(2, 2)) + image))))
-        assertEquals(ExportImageFormat.WEBP, ExportImageVerifier.probe(source(webpFile(webpChunk("VP8X", vp8xCanvas(2, 2)) + lossless))))
+        assertEquals(
+            ExportImageFormat.WEBP,
+            ExportImageVerifier.probe(source(webpFile(webpChunk("VP8X", vp8xCanvas(2, 2)) + image))),
+        )
+        assertEquals(
+            ExportImageFormat.WEBP,
+            ExportImageVerifier.probe(source(webpFile(webpChunk("VP8X", vp8xCanvas(2, 2)) + lossless))),
+        )
         assertProbeRejects(webpFile(webpChunk("VP8X", vp8xCanvas(4, 2)) + image))
+    }
+
+    @Test
+    fun webpProbeKeepsChunkAlignmentAfterOddMetadataAndLosslessFrame() {
+        val extended = webpChunk("VP8X", vp8xCanvas(3, 2))
+        val leading = webpChunk("JUNK", byteArrayOf(7))
+        val frame = webpChunk("VP8L", vp8lFrame(3, 2))
+        val trailing = webpChunk("JUNK", byteArrayOf(1, 2, 3))
+        val image = source(webpFile(extended + leading + frame + trailing))
+        assertEquals(ExportImageFormat.WEBP, ExportImageVerifier.probe(image))
     }
 
     private fun vp8xCanvas(width: Int, height: Int): ByteArray {
