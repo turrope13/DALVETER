@@ -43,6 +43,9 @@ class PersonalTrackRecorder(private val maxPoints: Int = 10_000) {
     internal fun seedPaused(saved: PersonalTrackSnapshot, requestedAtNanos: Long) {
         check(count == 0 && segments.isEmpty())
         require(!saved.full && saved.pointCount in 1 until maxPoints)
+        require(saved.segments.isNotEmpty() && saved.segments.all { it.isNotEmpty() } &&
+            saved.segments.sumOf { it.size.toLong() } == saved.pointCount.toLong())
+        require(saved.estimatedMeters.isFinite() && saved.estimatedMeters >= 0.0)
         val last = saved.segments.last().last().elapsedNanos
         require(requestedAtNanos >= last) { "Время устройства сброшено. Начните новый трек." }
         segments.addAll(saved.segments.map { it.toMutableList() })

@@ -110,3 +110,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## MAP-IMPORT-BATCH-001
 - [Report](reports/2026-12-16_MAP_IMPORT_BATCH_001.md). Early prefix budget rejection and cancellation after source/target I/O. Three host scenarios. CI pending.
+
+## GPS-TRACK-BATCH-001
+- [Report](reports/2026-12-16_GPS_TRACK_BATCH_001.md). Validate continuation snapshot shape and finite distance before mutating recorder. Two host scenarios. Lab sol reference reviewed, no copied code. CI pending.

@@ -34,5 +34,25 @@ fun main() {
         check(!fix(20, lat = 91.0).isUsableAt(start, start))
         check(!fix(20).isUsableAt(start, -1))
     }
+    test("invalid continuation snapshot rejected before mutation") {
+        val r = PersonalTrackRecorder()
+        val invalid = PersonalTrackSnapshot(emptyList(), 1, 0.0, true, false)
+        check(runCatching { r.seedPaused(invalid, 0) }.exceptionOrNull() is IllegalArgumentException)
+        check(r.snapshot().pointCount == 0)
+        val badDistance = invalid.copy(segments=listOf(listOf(fix(0))), estimatedMeters=Double.NaN)
+        check(runCatching { r.seedPaused(badDistance, 0) }.exceptionOrNull() is IllegalArgumentException)
+        check(r.snapshot().segments.isEmpty())
+    }
+    test("continuation preserves geometry and opens a new segment") {
+        val original = PersonalTrackRecorder()
+        original.add(0); original.add(5,37.01)
+        val saved = original.snapshot()
+        val resumed = PersonalTrackRecorder()
+        resumed.seedPaused(saved, 10_000_000_000L)
+        resumed.resume()
+        check(resumed.add(11,37.02)==PersonalTrackDecision.RECORDED)
+        check(resumed.snapshot().segments.map { it.size } == listOf(2,1))
+        check(resumed.snapshot().estimatedMeters == saved.estimatedMeters)
+    }
     println("Personal track: $passed scenarios passed")
 }
