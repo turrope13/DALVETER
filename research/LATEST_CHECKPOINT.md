@@ -91,4 +91,4 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 - [Отчёт](reports/2026-12-16_WEBP_EXPORT_PARITY_001.md): 4 ожидаемых FAIL на прежнем коде, 27/27 PASS после исправления в #52. Перенесены только два проверенных Kotlin-файла; полный CI нового кандидата PENDING. Отдельная проверка обновления [PR #53](https://github.com/turrope13/DALVETER/pull/53) работает с предшествующим состоянием.
 
 ## CANDIDATE-MANIFEST-PARITY-001
-- [Отчёт](reports/2026-12-16_CANDIDATE_MANIFEST_PARITY_001.md): проверка исходного и объединённого debug-манифеста из #45 и 5 синтетических тестов на кандидате #51. Не заменяет MobSFscan. Новый GitHub Actions PENDING, код приложения и данные не менялись.
+- [Отчёт](reports/2026-12-16_CANDIDATE_MANIFEST_PARITY_001.md): проверка исходного и объединённого debug-манифеста из #45 и 5 синтетических тестов на кандидате #51. Не заменяет MobSFscan. undefined, код приложения и данные не менялись.
