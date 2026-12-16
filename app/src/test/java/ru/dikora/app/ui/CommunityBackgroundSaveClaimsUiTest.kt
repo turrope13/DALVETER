@@ -5,7 +5,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.test.hasAnySibling
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
@@ -84,7 +86,7 @@ class CommunityBackgroundSaveClaimsUiTest {
         awaitText("Проверить приватность")
         compose.onNodeWithText("Проверить приватность").performClick()
         val consent = "Я вручную проверил заголовок, текст, теги и регион на личные данные и случайные координаты."
-        compose.onNodeWithText(consent).performScrollTo().performClick()
+        compose.onNode(isToggleable() and hasAnySibling(hasText(consent))).performScrollTo().performClick()
         compose.onNodeWithText("Подготовить локально").performClick()
     }
 
