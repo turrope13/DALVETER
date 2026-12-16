@@ -9,6 +9,7 @@ GROUPS = {
   "weather-storage": ["weather-repository-host", "unified-008", "unified-011", "unified-012"],
   "maps": [
     "map-viewport-record",
+    "map-field",
     "route-area",
     "route-tile-estimate",
     "map-verification-gate",

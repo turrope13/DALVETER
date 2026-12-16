@@ -1,7 +1,13 @@
 package ru.dikora.app.data.map
 
 import ru.dikora.app.data.CoordinateValidator
-import kotlin.math.*
+import ru.dikora.app.data.PlaceCoordinates
+import kotlin.math.PI
+import kotlin.math.abs
+import kotlin.math.atan2
+import kotlin.math.ceil
+import kotlin.math.cos
+import kotlin.math.sin
 
 data class OfflineMapCoverage(
     val minLatitude: Double, val minLongitude: Double,
@@ -68,70 +74,131 @@ fun assessRouteLegCoverage(stops: List<RouteStop>, returnToStart: Boolean,
     bounds: OfflineMapCoverage?, checkCancellation: () -> Unit = {}): RouteLegCoverage =
     inspectLegs(stops, returnToStart, bounds, checkCancellation) { _, _ -> }
 
-private fun inspectLegs(stops: List<RouteStop>, returnToStart: Boolean,
-    bounds: OfflineMapCoverage?, checkCancellation: () -> Unit, problem: (Int, LegIssue) -> Unit): RouteLegCoverage {
+private const val MAX_COVERAGE_STOPS = 500
+private const val MAX_PROJECTED_LEG_METERS = 10_000_000.0
+private const val TURNING_POINT_MARGIN_METERS = 0.001
+private const val TARGET_SAMPLE_GAP_METERS = 5_000.0
+private const val MAX_SAMPLE_PARTS = 64
+private const val MIN_SAMPLE_PARTS = 2
+
+private data class LegEvaluation(val issue: LegIssue? = null, val gapMeters: Double = 0.0)
+
+private fun inspectLegs(
+    stops: List<RouteStop>,
+    returnToStart: Boolean,
+    bounds: OfflineMapCoverage?,
+    checkCancellation: () -> Unit,
+    problem: (Int, LegIssue) -> Unit,
+): RouteLegCoverage {
     checkCancellation()
     val snapshot = stops.toList()
     val count = if (snapshot.size < 2) 0 else snapshot.size - 1 + if (returnToStart) 1 else 0
-    if (count == 0 || snapshot.size > 500 || bounds?.valid != true) return RouteLegCoverage(0, 0, count, 0.0)
+    if (count == 0 || snapshot.size > MAX_COVERAGE_STOPS || bounds?.valid != true) {
+        return RouteLegCoverage(0, 0, count, 0.0)
+    }
     val geometry = calculateRouteGeometry(snapshot, returnToStart)
     val ordered = if (returnToStart) snapshot + snapshot.first() else snapshot
-    var inside = 0; var outside = 0; var unknown = 0; var gap = 0.0
+    var inside = 0
+    var outside = 0
+    var unknown = 0
+    var gap = 0.0
     for ((i, segment) in geometry.segments.withIndex()) {
         checkCancellation()
-        val a = ordered[i].coordinates
-        val b = ordered[i + 1].coordinates
-        val leg = segment.geometry
-        if (a == null || b == null || leg == null) { problem(i, LegIssue.MISSING); unknown++; continue }
-        if (!bounds.contains(a.latitude, a.longitude) || !bounds.contains(b.latitude, b.longitude)) {
-            problem(i, LegIssue.OUTSIDE); outside++; continue
+        val evaluation = evaluateLeg(ordered[i], ordered[i + 1], segment, bounds, checkCancellation)
+        gap = maxOf(gap, evaluation.gapMeters)
+        val issue = evaluation.issue
+        when (issue) {
+            null -> inside++
+            LegIssue.OUTSIDE -> outside++
+            LegIssue.MISSING, LegIssue.UNCERTAIN -> unknown++
         }
-        if (leg.meters == 0.0) { inside++; continue }
-        // Even a very narrow gap at the date line can fall between two samples.
-        // At +/-180 the stored representation may differ from the side of
-        // the date line actually covered by this non-wrapping rectangle.
-        fun longitudeInBounds(lon: Double): Double = when {
-            lon == 180.0 && bounds.maxLongitude < 180.0 -> -180.0
-            lon == -180.0 && bounds.minLongitude > -180.0 -> 180.0
-            else -> lon
-        }
-        val crosses = abs(longitudeInBounds(a.longitude) - longitudeInBounds(b.longitude)) > 180.0
-        if (crosses && (bounds.minLongitude > -180.0 || bounds.maxLongitude < 180.0)) {
-            problem(i, LegIssue.OUTSIDE); outside++; continue
-        }
-        // A nonzero tiny leg may still cross a narrow excluded date-line gap.
-        // Only truly coincident endpoints can bypass the longitude check above.
-        val bearing = leg.bearingDegrees
-        // The destination engine has a 10,000 km bound; near-coincident or
-        // polar starts can have no defined bearing. Do not certify them.
-        if (bearing == null || leg.meters > 10_000_000.0) {
-            problem(i, LegIssue.UNCERTAIN); unknown++; continue
-        }
-        // sin(latitude) = A cos(t) + B sin(t). Check the interior extremum as well as the grid.
-        val lat = Math.toRadians(a.latitude)
-        val turningAngle = atan2(cos(lat) * cos(Math.toRadians(bearing)), sin(lat))
-        val turningMeters = (if (turningAngle < 0) turningAngle + PI else turningAngle) * OfflineGeodesy.EARTH_RADIUS_METERS
-        if (turningMeters > 0.001 && turningMeters < leg.meters - 0.001) {
-            val peak = OfflineGeodesy.destination(a, bearing, turningMeters)
-            if (peak == null) { problem(i, LegIssue.UNCERTAIN); unknown++; continue }
-            if (peak.latitude !in bounds.minLatitude..bounds.maxLatitude) {
-                problem(i, LegIssue.OUTSIDE); outside++; continue
-            }
-        }
-        val parts = kotlin.math.ceil(leg.meters / 5_000.0).toInt().coerceIn(2, 64)
-        gap = maxOf(gap, leg.meters / parts)
-        var failed = false; var left = false
-        for (j in 1 until parts) {
-            checkCancellation()
-            val p = OfflineGeodesy.destination(a, bearing, leg.meters * j / parts)
-            if (p == null) { failed = true; break }
-            if (!bounds.contains(p.latitude, p.longitude)) { left = true; break }
-        }
-        when {
-            left -> { problem(i, LegIssue.OUTSIDE); outside++ }
-            failed -> { problem(i, LegIssue.UNCERTAIN); unknown++ }
-            else -> inside++
-        }
+        if (issue != null) problem(i, issue)
     }
     return RouteLegCoverage(inside, outside, unknown, gap)
+}
+
+private fun evaluateLeg(
+    from: RouteStop,
+    to: RouteStop,
+    segment: RouteSegment,
+    bounds: OfflineMapCoverage,
+    checkCancellation: () -> Unit,
+): LegEvaluation {
+    val a = from.coordinates
+    val b = to.coordinates
+    val leg = segment.geometry
+    return when {
+        a == null || b == null || leg == null -> LegEvaluation(LegIssue.MISSING)
+        !bounds.contains(a.latitude, a.longitude) ||
+            !bounds.contains(b.latitude, b.longitude) -> LegEvaluation(LegIssue.OUTSIDE)
+        leg.meters == 0.0 -> LegEvaluation()
+        crossesExcludedDateLine(a.longitude, b.longitude, bounds) -> LegEvaluation(LegIssue.OUTSIDE)
+        else -> evaluateProjectedLeg(a, leg, bounds, checkCancellation)
+    }
+}
+
+private fun crossesExcludedDateLine(
+    from: Double,
+    to: Double,
+    bounds: OfflineMapCoverage,
+): Boolean {
+    // At +/-180 the representation may differ from the covered side.
+    fun longitudeInBounds(lon: Double): Double = when {
+        lon == 180.0 && bounds.maxLongitude < 180.0 -> -180.0
+        lon == -180.0 && bounds.minLongitude > -180.0 -> 180.0
+        else -> lon
+    }
+    val crosses = abs(longitudeInBounds(from) - longitudeInBounds(to)) > 180.0
+    return crosses && (bounds.minLongitude > -180.0 || bounds.maxLongitude < 180.0)
+}
+
+private fun evaluateProjectedLeg(
+    start: PlaceCoordinates,
+    leg: DirectLeg,
+    bounds: OfflineMapCoverage,
+    checkCancellation: () -> Unit,
+): LegEvaluation {
+    val bearing = leg.bearingDegrees
+    if (bearing == null || leg.meters > MAX_PROJECTED_LEG_METERS) {
+        return LegEvaluation(LegIssue.UNCERTAIN)
+    }
+    // sin(latitude) = A cos(t) + B sin(t); inspect the interior extremum.
+    val lat = Math.toRadians(start.latitude)
+    val turningAngle = atan2(cos(lat) * cos(Math.toRadians(bearing)), sin(lat))
+    val turningMeters = (if (turningAngle < 0) turningAngle + PI else turningAngle) *
+        OfflineGeodesy.EARTH_RADIUS_METERS
+    val interior = turningMeters > TURNING_POINT_MARGIN_METERS &&
+        turningMeters < leg.meters - TURNING_POINT_MARGIN_METERS
+    val peakIssue = if (interior) {
+        val peak = OfflineGeodesy.destination(start, bearing, turningMeters)
+        when {
+            peak == null -> LegIssue.UNCERTAIN
+            peak.latitude !in bounds.minLatitude..bounds.maxLatitude -> LegIssue.OUTSIDE
+            else -> null
+        }
+    } else null
+    return if (peakIssue != null) LegEvaluation(peakIssue)
+        else sampleProjectedLeg(start, bearing, leg.meters, bounds, checkCancellation)
+}
+
+private fun sampleProjectedLeg(
+    start: PlaceCoordinates,
+    bearing: Double,
+    meters: Double,
+    bounds: OfflineMapCoverage,
+    checkCancellation: () -> Unit,
+): LegEvaluation {
+    val parts = ceil(meters / TARGET_SAMPLE_GAP_METERS).toInt().coerceIn(MIN_SAMPLE_PARTS, MAX_SAMPLE_PARTS)
+    val gap = meters / parts
+    for (j in 1 until parts) {
+        checkCancellation()
+        val point = OfflineGeodesy.destination(start, bearing, meters * j / parts)
+        val issue = when {
+            point == null -> LegIssue.UNCERTAIN
+            !bounds.contains(point.latitude, point.longitude) -> LegIssue.OUTSIDE
+            else -> null
+        }
+        if (issue != null) return LegEvaluation(issue, gap)
+    }
+    return LegEvaluation(gapMeters = gap)
 }

@@ -1,10 +1,13 @@
 name: DALVETER expanded host regression
 on:
   push:
-    branches: [development/github-super-lab-20261215, development/data-safety-20261215, development/place-integrity-20261215, development/safety-checklists-20261215, development/release-integration-20261216]
+    branches: [development/github-super-lab-20261215, development/data-safety-20261215, development/place-integrity-20261215, development/safety-checklists-20261215, development/release-integration-20261216, development/map-coverage-20261216]
     paths:
       - '.github/workflows/dalveter-expanded-host.yml'
       - 'research/run_expanded_host.py'
+      - 'app/src/main/java/ru/dikora/app/data/map/OfflineMapCoverage.kt'
+      - 'scripts/local/MapFieldChecks.kt'
+      - 'scripts/local/check-map-field.sh'
       - 'app/src/main/java/ru/dikora/app/data/map/PersonalTrack*.kt'
       - 'app/src/main/java/ru/dikora/app/data/map/MapViewport*.kt'
       - 'scripts/local/MapViewportRecordChecks.kt'

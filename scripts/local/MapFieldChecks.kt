@@ -168,5 +168,46 @@ fun main() {
         val stalled=object:InputStream(){override fun read()=0; override fun read(b:ByteArray,off:Int,len:Int)=0}
         check(runCatching{readRouteDocument(stalled)}.exceptionOrNull() is IOException)
     }
+    test("coverage: closed route counts all legs and preserves gap") {
+        val route = listOf(s("a",55.0,37.0),s("b",55.1,37.2),s("c",55.2,37.0))
+        val r = assessRouteLegCoverage(route,true,OfflineMapCoverage(54.0,36.0,56.0,39.0))
+        check(r.total==3 && r.sampledInside==3 && r.maxSampleGapMeters>0)
+    }
+    test("coverage: missing and duplicate stops never bridged") {
+        val route = listOf(s("a",55.0,37.0),RouteStop("b","b",null),s("c",55.1,37.0),s("c",55.2,37.0))
+        val r = assessRouteLegCoverage(route,false,OfflineMapCoverage(54.0,36.0,56.0,39.0))
+        check(r.unknown==3 && r.sampledInside==0 && r.maxSampleGapMeters==0.0)
+    }
+    test("coverage: antimeridian gap is outside") {
+        val route = listOf(s("a",65.0,179.5),s("b",65.0,-179.5))
+        val r = assessRouteLegCoverage(route,false,OfflineMapCoverage(64.0,-179.9,66.0,179.9))
+        check(r.sampledOutside==1 && r.unknown==0)
+    }
+    test("coverage: full longitude allows date line crossing") {
+        val route = listOf(s("a",65.0,179.5),s("b",65.0,-179.5))
+        val r = assessRouteLegCoverage(route,false,OfflineMapCoverage(64.0,-180.0,66.0,180.0))
+        check(r.sampledInside==1 && r.unknown==0)
+    }
+    test("coverage: interior latitude peak outside") {
+        val route = listOf(s("a",70.0,-40.0),s("b",70.0,40.0))
+        val r = assessRouteLegCoverage(route,false,OfflineMapCoverage(69.0,-180.0,71.0,180.0))
+        check(r.sampledOutside==1)
+    }
+    test("coverage: invalid bounds and polar departure remain unknown") {
+        val route = listOf(s("a",90.0,0.0),s("b",85.0,0.0))
+        check(assessRouteLegCoverage(route,false,null).unknown==1)
+        check(assessRouteLegCoverage(route,false,OfflineMapCoverage(80.0,-180.0,90.0,180.0)).unknown==1)
+    }
+    test("coverage: cancellation is propagated") {
+        val cancelled = java.util.concurrent.CancellationException("test")
+        var calls = 0
+        val route = listOf(s("a",55.0,37.0),s("b",55.3,37.0))
+        val result = runCatching {
+            assessRouteLegCoverage(route,false,OfflineMapCoverage(54.0,36.0,56.0,39.0)) {
+                if (++calls == 3) throw cancelled
+            }
+        }
+        check(result.exceptionOrNull()===cancelled)
+    }
     println("Map/field JVM checks: $passed passed, $failed failed"); check(failed==0)
 }
