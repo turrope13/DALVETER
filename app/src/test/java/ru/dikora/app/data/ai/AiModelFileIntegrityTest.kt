@@ -23,6 +23,27 @@ class AiModelFileIntegrityTest {
         assertFalse(verifyModelContent(bytes.inputStream(), bytes.size.toLong() + 1, hash))
     }
 
+    @Test fun cancellationBeforeReadingDoesNotConsumeModelBytes() {
+        val stream = bytes.inputStream()
+        val failure = runCatching {
+            verifyModelContent(stream, bytes.size.toLong(), hash) {
+                throw java.util.concurrent.CancellationException("before read")
+            }
+        }.exceptionOrNull()
+        assertTrue(failure is java.util.concurrent.CancellationException)
+        assertEquals(bytes.size, stream.available())
+    }
+
+    @Test fun cancellationAfterReadPropagatesBeforeDigestSucceeds() {
+        val stream = bytes.inputStream()
+        val failure = runCatching {
+            verifyModelContent(stream, bytes.size.toLong(), hash) {
+                if (stream.available() == 0) throw java.util.concurrent.CancellationException("after read")
+            }
+        }.exceptionOrNull()
+        assertTrue(failure is java.util.concurrent.CancellationException)
+    }
+
     @Test fun impossibleReadCountFailsWithoutHashingUninitializedBytes() {
         val invalid = object : InputStream() {
             override fun read(): Int = -1

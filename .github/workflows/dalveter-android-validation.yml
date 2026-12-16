@@ -1,7 +1,7 @@
 name: DALVETER Android validation
 on:
   push:
-    branches: [development/safety-checklists-20261215, development/release-integration-20261216, development/knowledge-recovery-20261216, development/knowledge-art-20261216, development/release-candidate-20261216, development/ai-integrity-20261216]
+    branches: [development/safety-checklists-20261215, development/release-integration-20261216, development/knowledge-recovery-20261216, development/knowledge-art-20261216, development/release-candidate-20261216, development/ai-integrity-20261216, development/reliability-batch-20261216]
     paths:
       - '.github/workflows/dalveter-android-validation.yml'
       - 'app/**'

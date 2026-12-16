@@ -5,6 +5,7 @@ from pathlib import Path
 GROUPS = {
   "backup": ["cycle-092", "backup-safety", "verified-backup-export"],
   "connect": ["connect"],
+  "ai": ["integrated-model-header", "integrated-engines"],
   "repository": ["legacy-trip-document", "confirmed-preference-write", "community-repository-host", "restore-admission", "gear-repository-host", "planner-repository-host", "journal-gear-repository-host", "workspace-store-host", "cycle-034"],
   "weather-storage": ["weather-repository-host", "unified-008", "unified-011", "unified-012"],
   "maps": [
@@ -52,7 +53,7 @@ def main():
     results = []
     for name in GROUPS[args.group]:
         try:
-            proc = subprocess.run(["bash", f"scripts/local/check-{name}.sh"], cwd=ROOT, capture_output=True, text=True, errors="replace", timeout=240 if name == "connect" else 120)
+            proc = subprocess.run(["bash", f"scripts/local/check-{name}.sh"], cwd=ROOT, capture_output=True, text=True, errors="replace", timeout=240 if name in {"connect", "integrated-engines"} else 120)
             ok = proc.returncode == 0
             print(f"{'PASS' if ok else 'FAIL'} {name}", flush=True)
             if not ok:

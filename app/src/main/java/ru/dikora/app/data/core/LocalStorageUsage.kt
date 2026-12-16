@@ -60,6 +60,7 @@ fun inspectLocalStorage(root: File, maxEntries: Int = 20_000, checkCancellation:
     }
 
     visit(root, 0)
+    checkCancellation()
     return LocalStorageUsage(bytes, files, visited, skipped, complete, entryLimitReached, depthLimitReached, rootUnavailable)
 }
 
@@ -69,7 +70,10 @@ fun inspectOptionalStorage(root: File, maxEntries: Int = 20_000, checkCancellati
     checkCancellation()
     try {
         Files.readAttributes(root.toPath(), BasicFileAttributes::class.java, LinkOption.NOFOLLOW_LINKS)
-    } catch (_: java.nio.file.NoSuchFileException) { return LocalStorageUsage(0, 0, 0, 0, true) }
+    } catch (_: java.nio.file.NoSuchFileException) {
+        checkCancellation()
+        return LocalStorageUsage(0, 0, 0, 0, true)
+    }
     catch (_: java.io.IOException) { return LocalStorageUsage(0, 0, 0, 1, false, rootUnavailable = true) }
     catch (_: SecurityException) { return LocalStorageUsage(0, 0, 0, 1, false, rootUnavailable = true) }
     return inspectLocalStorage(root, maxEntries, checkCancellation)
@@ -81,7 +85,8 @@ fun summarizeStorageUsage(roots: List<LocalStorageUsage>): StorageUsageSummary {
     var incomplete = 0
     for (root in roots) {
         val invalidSize = root.observedBytes < 0 || root.observedBytes > Long.MAX_VALUE - total
-        if (!root.complete || root.rootUnavailable || invalidSize) incomplete++
+        if (!root.complete || root.rootUnavailable || root.overlappingRoot ||
+            root.entryLimitReached || root.depthLimitReached || root.skippedEntries > 0 || invalidSize) incomplete++
         if (!invalidSize) total += root.observedBytes
     }
     return StorageUsageSummary(total, roots.isNotEmpty() && incomplete == 0, incomplete)
@@ -134,5 +139,5 @@ fun <T> inspectOptionalStorageBatch(roots: List<Pair<T, File>>, maxEntries: Int 
         if (!overlap) previousRoots.add(path)
         remaining -= usage.inspectedEntries
         label to usage
-    }
+    }.also { checkCancellation() }
 }

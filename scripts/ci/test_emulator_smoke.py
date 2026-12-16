@@ -1,6 +1,6 @@
 import unittest
 import xml.etree.ElementTree as ET
-from emulator_smoke import point, labels, home, theme, has_destination, knowledge_destination, knowledge_search_panel, knowledge_identifier, app_failure_events
+from emulator_smoke import point, labels, home, theme, has_destination, knowledge_destination, knowledge_search_panel, knowledge_identifier, app_failure_events, offline_settings_confirmed
 
 def tree(body):
     return ET.fromstring("<hierarchy>" + body + "</hierarchy>")
@@ -68,3 +68,13 @@ class SmokeSelectorTests(unittest.TestCase):
         prefix = "I/am_anr( 42): [0,789,ru.dikora.application,0,timeout]"
         self.assertEqual(app_failure_events("\n".join([crash, anr, unrelated, prefix])), [crash, anr])
         self.assertEqual(app_failure_events("--------- beginning of events\n"), [])
+
+    def test_offline_confirmation_rejects_unknown_or_enabled_radios(self):
+        off = {"airplane_mode_on": "1", "wifi_on": "0", "mobile_data": "0"}
+        self.assertTrue(offline_settings_confirmed(off))
+        for key in off:
+            for value in ("null", "", "2"):
+                self.assertFalse(offline_settings_confirmed({**off, key: value}))
+        self.assertFalse(offline_settings_confirmed({**off, "airplane_mode_on": "0"}))
+        self.assertFalse(offline_settings_confirmed({**off, "wifi_on": "1"}))
+        self.assertFalse(offline_settings_confirmed({**off, "mobile_data": "1"}))

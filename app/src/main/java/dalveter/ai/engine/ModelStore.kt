@@ -3,6 +3,8 @@ package dalveter.ai.engine
 import java.io.InputStream
 import java.io.IOException
 import java.nio.file.Files
+import java.nio.channels.FileChannel
+import java.nio.file.StandardOpenOption.WRITE
 import java.nio.file.Path
 import java.nio.file.LinkOption.NOFOLLOW_LINKS
 import java.nio.file.StandardCopyOption.ATOMIC_MOVE
@@ -61,13 +63,19 @@ class PrivateModelStore(directory: Path, private val reserveBytes: Long = 256L *
                 val buffer = ByteArray(128 * 1024); var remaining = a.bytes
                 while (remaining > 0) {
                     budget.check()
-                    val n = input.read(buffer, 0, minOf(buffer.size.toLong(), remaining).toInt())
-                    if (n <= 0) throw StoreFailure(StoreCode.SIZE)
+                    val requested = minOf(buffer.size.toLong(), remaining).toInt()
+                    val n = input.read(buffer, 0, requested)
+                    budget.check()
+                    if (n <= 0 || n > requested) throw StoreFailure(StoreCode.SIZE)
                     output.write(buffer, 0, n); remaining -= n
                 }
                 budget.check()
                 if (input.read() != -1) throw StoreFailure(StoreCode.SIZE)
             } }
+            // Flush staged bytes before verifying and publishing. Directory-entry
+            // durability across power loss is a separate platform guarantee.
+            FileChannel.open(tmp, WRITE, NOFOLLOW_LINKS).use { it.force(true) }
+            budget.check()
             val verified = verify(tmp, a, budget)
             budget.check()
             // Publish only verified immutable content. A failed atomic move is not downgraded to a copy.

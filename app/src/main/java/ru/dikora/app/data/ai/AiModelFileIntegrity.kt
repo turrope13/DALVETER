@@ -14,7 +14,9 @@ internal fun modelFileStamp(file: File): ModelFileStamp? = try {
     val attrs = Files.readAttributes(file.toPath(), BasicFileAttributes::class.java, LinkOption.NOFOLLOW_LINKS)
     if (!attrs.isRegularFile || file.parentFile?.let { Files.isSymbolicLink(it.toPath()) } == true) null
     else ModelFileStamp(attrs.size(), attrs.lastModifiedTime(), attrs.fileKey())
-} catch (_: Exception) {
+} catch (_: java.io.IOException) {
+    null
+} catch (_: SecurityException) {
     null
 }
 
@@ -44,19 +46,26 @@ internal class ModelVerificationCache {
 }
 
 /** Caller owns the stream. Exact size, progress and an expected cryptographic digest are required. */
-internal fun verifyModelContent(input: InputStream, expectedBytes: Long, expectedHash: String): Boolean {
+internal fun verifyModelContent(input: InputStream, expectedBytes: Long, expectedHash: String,
+    checkCancellation: () -> Unit = {}): Boolean {
+    checkCancellation()
     if (expectedBytes <= 0 || !expectedHash.matches(Regex("[0-9a-fA-F]{64}"))) return false
     val digest = MessageDigest.getInstance("SHA-256")
-    val buffer = ByteArray(65536)
+    val buffer = ByteArray(64 * 1024)
     var remaining = expectedBytes
     while (remaining > 0) {
+        checkCancellation()
         val requested = minOf(remaining, buffer.size.toLong()).toInt()
         val count = input.read(buffer, 0, requested)
+        checkCancellation()
         if (count <= 0 || count > requested) return false
         digest.update(buffer, 0, count)
         remaining -= count
     }
-    if (input.read() != -1) return false
+    checkCancellation()
+    val trailing = input.read()
+    checkCancellation()
+    if (trailing != -1) return false
     return digest.digest().joinToString("") { "%02x".format(it.toInt() and 0xff) }
         .equals(expectedHash, ignoreCase = true)
 }
@@ -66,7 +75,9 @@ internal fun verifyModelContent(input: InputStream, expectedBytes: Long, expecte
 internal fun verifyModelHeader(file: File): Boolean {
     val before = modelFileStamp(file) ?: return false
     return try {
-        file.inputStream().use { dalveter.ai.engine.GgufProbe.inspect(it, before.size) }
+        Files.newInputStream(file.toPath(), LinkOption.NOFOLLOW_LINKS).use {
+            dalveter.ai.engine.GgufProbe.inspect(it, before.size)
+        }
         modelFileStamp(file) == before
     } catch (_: Exception) { false }
 }
