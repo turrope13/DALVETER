@@ -56,3 +56,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## KNOWLEDGE-ART-001 — combined validation candidate
 - [Report](reports/2026-12-16_KNOWLEDGE_ART_001.md). Android 49743745947 PASS (1246/1247), packaged manifest PASS; knowledge recovery 49744248544 PASS (1249/1250), manifest PASS. Emulator 49743746024 fails due to ART VerifyError in KnowledgeScreen; actual crash evidence retrieved from artifact 16973637747. Split screen into non-inline Compose slots; fix root knowledge smoke marker, preserve screen content and state. Stage verified field arithmetic source/test from PR #10 and recovery from PR #11 in isolated candidate. New Android/ART/host/Detekt pending. Not merged into PR #7 or main.
+
+## WEATHER-JSON-001 (isolated candidate)
+- [Report](reports/2026-12-16_WEATHER_JSON_001.md). Fix cancellation checkpoint for multi-character escapes; 12 strict parser regression cases added to existing host group. Combined parent host PASS 49746033238; Detekt FAIL 14042/14037; Android/emulator pending at review. New host/Detekt pending. No new dependency/network or main merge.

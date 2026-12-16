@@ -152,5 +152,6 @@ fun main() {
             check(store.record(now,now+60_000)==now+120_000)
         } finally { dir.deleteRecursively() }
     }
+    test("strict JSON parser regression suite") { runMetJsonDocumentChecks() }
     println("MET adapter: $passed scenarios")
 }

@@ -54,16 +54,25 @@ internal object MetJsonDocument {
             expect(']'); return result
         }
         private fun string(): String {
-            expect('"'); val result = StringBuilder()
+            expect('"')
+            val result = StringBuilder()
+            var nextCancellationCheck = pos + 1024
             while (pos < text.length) {
-                if (pos % 1024 == 0) cancel()
+                // Escape sequences advance by several characters and may skip a modulo boundary.
+                if (pos >= nextCancellationCheck) {
+                    cancel()
+                    nextCancellationCheck = pos + 1024
+                }
                 val c = text[pos++]
                 if (c == '"') {
                     var i = 0
                     while (i < result.length) {
                         val ch = result[i++]
-                        if (ch.isHighSurrogate()) { if (i >= result.length || !result[i++].isLowSurrogate()) invalid() }
-                        else if (ch.isLowSurrogate()) invalid()
+                        if (ch.isHighSurrogate()) {
+                            if (i >= result.length || !result[i++].isLowSurrogate()) invalid()
+                        } else if (ch.isLowSurrogate()) {
+                            invalid()
+                        }
                     }
                     return result.toString()
                 }

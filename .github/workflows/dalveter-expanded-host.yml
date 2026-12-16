@@ -1,7 +1,7 @@
 name: DALVETER expanded host regression
 on:
   push:
-    branches: [development/github-super-lab-20261215, development/data-safety-20261215, development/place-integrity-20261215, development/safety-checklists-20261215, development/release-integration-20261216, development/map-coverage-20261216, development/storage-debt-20261216, development/knowledge-art-20261216]
+    branches: [development/github-super-lab-20261215, development/data-safety-20261215, development/place-integrity-20261215, development/safety-checklists-20261215, development/release-integration-20261216, development/map-coverage-20261216, development/storage-debt-20261216, development/knowledge-art-20261216, development/weather-json-20261216]
     paths:
       - '.github/workflows/dalveter-expanded-host.yml'
       - 'research/run_expanded_host.py'
@@ -84,6 +84,8 @@ on:
       - 'app/src/main/java/ru/dikora/app/ui/screens/SafetyScreen.kt'
       - 'scripts/local/SafetyReminderReconcilerChecks.kt'
       - 'scripts/local/check-safety-reminder-reconciler.sh'
+      - 'app/src/main/java/ru/dikora/app/data/weather/MetJsonDocument.kt'
+      - 'scripts/local/MetJsonDocumentChecks.kt'
       - 'app/src/main/java/ru/dikora/app/data/weather/MetRetryStore.kt'
       - 'app/src/main/java/ru/dikora/app/data/weather/MetCacheWarning.kt'
       - 'app/src/main/java/ru/dikora/app/data/weather/MetRefreshPipeline.kt'
