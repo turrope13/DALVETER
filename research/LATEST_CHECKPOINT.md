@@ -92,3 +92,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## CANDIDATE-MANIFEST-PARITY-001
 - [Отчёт](reports/2026-12-16_CANDIDATE_MANIFEST_PARITY_001.md): проверка исходного и объединённого debug-манифеста из #45 и 5 синтетических тестов на кандидате #51. Не заменяет MobSFscan. undefined, код приложения и данные не менялись.
+
+## BACKUP-PROVIDER-LIFECYCLE-001
+- [Отчёт](reports/2026-12-16_BACKUP_PROVIDER_LIFECYCLE_001.md): отличаем ошибки SAF при чтении/закрытии от испорченного архива; четыре сценария, CI PENDING. Формат и запрет небезопасного восстановления не менялись.
