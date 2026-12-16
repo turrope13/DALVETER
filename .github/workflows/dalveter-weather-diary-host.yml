@@ -23,6 +23,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          git rev-parse HEAD
+          java -version
           kotlinc -version
           dir="app/src/main/java/ru/dikora/app/data"
           git show '690cf6c8462d5a30a484f3a7294051f784bf6304:app/src/main/java/ru/dikora/app/data/weather/WeatherDiaryQuery.kt' > "$RUNNER_TEMP/WeatherDiaryQuery.kt"
