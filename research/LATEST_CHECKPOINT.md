@@ -140,3 +140,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## GLOBAL-LAB-TOOLS-003
 - [Report](reports/2026-12-16_GLOBAL_LAB_TOOLS_003.md). Twelve existing workflows enabled for unified branch. CI pending.
+
+## GLOBAL-SECURITY-TRIAGE-004
+- [Report](reports/2026-12-16_GLOBAL_SECURITY_TRIAGE_004.md). Nine lab workflows PASS; three FAIL. Redacted Gitleaks metadata diagnostics added. CI pending.
