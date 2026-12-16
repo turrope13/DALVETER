@@ -47,7 +47,8 @@ class HistoricalBackupWriterProofTest {
         assertTrue(media.isDirectory || media.mkdirs())
         val file = File(media, "$prefix-photo.png").apply {
             writeBytes(java.util.Base64.getDecoder().decode(
-                "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jK8sAAAAASUVORK5CYII="
+                if (prefix == "historical") "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAEElEQVR4AQEFAPr/ACZKOv8C7gGqgz6LcgAAAABJRU5ErkJggg=="
+                else "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAEElEQVR4AQEFAPr/AJQNXP8EMwH9HdnA8AAAAABJRU5ErkJggg=="
             ))
         }
         val photo = JournalPhotoEntity("$prefix-photo", outing.id, null, file.name, "image/png", timestamp)
@@ -109,6 +110,7 @@ class HistoricalBackupWriterProofTest {
         val plansBefore = (planner.load() as PlannerLoadResult.Success).plans
         assertEquals(listOf("candidate-plan"), plansBefore.map { it.id })
         val photoSha = sha(before.file.readBytes())
+        assertNotEquals(expected[3], photoSha)
         fun staging() = context.cacheDir.list().orEmpty().filter { it.startsWith("restore-staging-") }.toSet()
         val stagingBefore = staging()
         for (mode in listOf(BackupRestoreMode.MERGE_ADD_NEW, BackupRestoreMode.FULL_REPLACE)) {
