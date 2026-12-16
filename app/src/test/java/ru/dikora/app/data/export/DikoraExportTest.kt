@@ -173,6 +173,14 @@ class DikoraExportTest {
         assertProbeRejects(webpFile(animated + image))
     }
 
+    @Test fun jpegProbeRequiresACompletedScan() {
+        val image = jpegBytes()
+        assertEquals(ExportImageFormat.JPEG, ExportImageVerifier.probe(source(image)))
+        assertProbeRejects(image.copyOf(image.size - 1))
+        assertProbeRejects(image + byteArrayOf(0))
+        assertProbeRejects(byteArrayOf(0xff.toByte(), 0xd8.toByte(), 0xff.toByte(), 0xd9.toByte()))
+    }
+
     @Test fun pngProbeVerifiesEveryChunkCrc() {
         val original = pngBytes()
         assertEquals(ExportImageFormat.PNG, ExportImageVerifier.probe(source(original)))

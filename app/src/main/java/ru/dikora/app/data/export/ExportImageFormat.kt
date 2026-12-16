@@ -240,8 +240,9 @@ object ExportImageVerifier {
         val header = readAtMost(input, 64)
         input.reset()
         if (header.isEmpty()) throw EmptyExportPhotoException("Фотография пуста.")
-        if (header.size >= 3 && u8(header[0]) == 0xff && u8(header[1]) == 0xd8 && u8(header[2]) == 0xff) {
-            if (header.size < 4 || u8(header[3]) == 0x00 || u8(header[3]) == 0xff) unsupported("Заголовок JPEG усечён или некорректен.")
+        if (header.size >= 3 && u8(header[0]) == JPEG_PREFIX && u8(header[1]) == JPEG_SOI && u8(header[2]) == JPEG_PREFIX) {
+            if (header.size < 4 || u8(header[3]) == JPEG_STUFFED || u8(header[3]) == JPEG_PREFIX) unsupported("Заголовок JPEG усечён или некорректен.")
+            verifyJpegMarkers(input, fileLength)
             return ExportImageFormat.JPEG
         }
         if (header.size >= PNG_SIGNATURE.size && PNG_SIGNATURE.indices.all { header[it] == PNG_SIGNATURE[it] }) {
@@ -260,6 +261,60 @@ object ExportImageVerifier {
         if (header.size >= 4 && isTiffSignature(header)) return ExportImageFormat.TIFF
         if (header.size >= 8 && ascii(header, 4, 4) == "ftyp") return detectIsoBmff(input, fileLength)
         unsupported("Формат фотографии не распознан или не поддерживается.")
+    }
+
+    private fun verifyJpegMarkers(input: BufferedInputStream, fileLength: Long?) {
+        if (fileLength == null || fileLength < JPEG_MIN_BYTES || fileLength > MAX_ENCODED_IMAGE_BYTES) {
+            unsupported("JPEG файл слишком короткий или превышает лимит.")
+        }
+        val data = readExactly(input, fileLength.toInt())
+        var index = 2
+        var sawScan = false
+        var segments = 0
+        while (index < data.size) {
+            if (++segments > JPEG_MAX_SEGMENTS) unsupported("Слишком много сегментов JPEG.")
+            if (u8(data[index]) != JPEG_PREFIX) unsupported("Маркер JPEG нарушен.")
+            index++
+            while (index < data.size && u8(data[index]) == JPEG_PREFIX) index++
+            if (index >= data.size) unsupported("Маркер JPEG усечён.")
+            val marker = u8(data[index])
+            index++
+            if (marker == JPEG_EOI) {
+                if (!sawScan || index != data.size) unsupported("JPEG конец изображения расположен неверно.")
+                return
+            }
+            if (marker == JPEG_SOI || marker == JPEG_STUFFED) unsupported("Вложенный или пустой маркер JPEG.")
+            if (marker in JPEG_RST_FIRST..JPEG_RST_LAST || marker == JPEG_TEM) continue
+            if (index + 1 >= data.size) unsupported("Длина сегмента JPEG усечена.")
+            val length = (u8(data[index]) shl 8) or u8(data[index + 1])
+            if (length < 2 || index.toLong() + length > data.size) unsupported("Сегмент JPEG выходит за границы файла.")
+            index += length
+            if (marker == JPEG_SOS) {
+                sawScan = true
+                index = jpegScanEnd(data, index)
+            }
+        }
+        unsupported("JPEG не содержит конец изображения.")
+    }
+
+    private fun jpegScanEnd(data: ByteArray, start: Int): Int {
+        var index = start
+        while (index + 1 < data.size) {
+            if (u8(data[index]) != JPEG_PREFIX) {
+                index++
+                continue
+            }
+            var markerAt = index + 1
+            while (markerAt < data.size && u8(data[markerAt]) == JPEG_PREFIX) markerAt++
+            if (markerAt >= data.size) unsupported("Скан JPEG усечён.")
+            val marker = u8(data[markerAt])
+            if (marker == JPEG_STUFFED || marker in JPEG_RST_FIRST..JPEG_RST_LAST) {
+                index = markerAt + 1
+                continue
+            }
+            return index
+        }
+        unsupported("Скан JPEG не завершён.")
     }
 
     private fun verifyPngChunks(input: BufferedInputStream, fileLength: Long?) {
@@ -521,6 +576,16 @@ object ExportImageVerifier {
         throw UnsupportedExportImageException(message, cause)
 
     private val PNG_SIGNATURE = byteArrayOf(0x89.toByte(), 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a)
+    private const val JPEG_PREFIX = 0xff
+    private const val JPEG_SOI = 0xd8
+    private const val JPEG_EOI = 0xd9
+    private const val JPEG_SOS = 0xda
+    private const val JPEG_TEM = 0x01
+    private const val JPEG_STUFFED = 0x00
+    private const val JPEG_RST_FIRST = 0xd0
+    private const val JPEG_RST_LAST = 0xd7
+    private const val JPEG_MAX_SEGMENTS = 1024
+    private const val JPEG_MIN_BYTES = 4L
     private val AVIF_BRANDS = setOf("avif", "avis")
     private val HEIC_BRANDS = setOf("heic", "heix", "hevc", "hevx", "heis", "hevm")
     private val GENERIC_HEIF_BRANDS = setOf("mif1", "msf1")

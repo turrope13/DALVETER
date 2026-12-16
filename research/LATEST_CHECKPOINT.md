@@ -89,3 +89,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## TRACK-DELETE-001
 - [Report](reports/2026-12-16_TRACK_DELETE_001.md). Android run 49769852814 on f2335f0: 1262 passed, 1 failed, 1 skipped. The failed track-delete UI test lost the success text because the refresh replaced it. The success text is kept. main unchanged.
+
+## EXPORT-INTEGRITY-003
+- [Report](reports/2026-12-16_EXPORT_INTEGRITY_003.md). JPEG probe now requires a completed scan and an end marker at the last byte. One new JUnit method, NOT_RUN here. Local Detekt remains 13989/14037 with no rule increase. main unchanged.
