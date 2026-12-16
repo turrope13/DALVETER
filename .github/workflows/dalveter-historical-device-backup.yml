@@ -41,8 +41,6 @@ jobs:
           yes | "$SDK_MANAGER" --licenses >/dev/null || true
           "$SDK_MANAGER" --install emulator platform-tools 'system-images;android-35;google_apis;x86_64'
           echo no | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd --name dalveter_backup_proof --package 'system-images;android-35;google_apis;x86_64' --force
-          "$ANDROID_HOME/emulator/emulator" @dalveter_backup_proof -no-window -no-audio -no-snapshot -wipe-data -gpu swiftshader_indirect -no-boot-anim >evidence/emulator.log 2>&1 &
-          echo "$!" > evidence/emulator.pid
       - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
         with:
           path: |
@@ -75,7 +73,7 @@ jobs:
               source = source.replace(original, replacement)
           for role in ("writer", "reader"):
               root = Path(role)
-              test = root / "app/src/androidTest/java/ru/dikora/app/data/backup/HistoricalBackupWriterProofTest.kt"
+              test = root / "app/src/dalveterHistoricalAndroidTest/java/ru/dikora/app/data/backup/HistoricalBackupWriterProofTest.kt"
               test.parent.mkdir(parents=True, exist_ok=True)
               test.write_text(source)
               gradle = root / "app/build.gradle.kts"
@@ -83,6 +81,8 @@ jobs:
                   script.write("""
           android {
               defaultConfig { testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner" }
+              sourceSets.getByName("androidTest").setRoot("src/dalveterHistoricalAndroidTest")
+              sourceSets.getByName("androidTest").java.setSrcDirs(listOf("src/dalveterHistoricalAndroidTest/java"))
           }
           dependencies {
               androidTestImplementation("androidx.test:runner:1.6.2")
@@ -100,6 +100,9 @@ jobs:
         run: |
           set -euo pipefail
           export PATH="$ANDROID_HOME/platform-tools:$PATH"
+          adb start-server
+          "$ANDROID_HOME/emulator/emulator" @dalveter_backup_proof -no-window -no-audio -no-snapshot -wipe-data -gpu swiftshader_indirect -no-boot-anim >evidence/emulator.log 2>&1 &
+          printf '%s\n' "$!" > evidence/emulator.pid
           timeout 120 adb wait-for-device
           for attempt in {1..120}; do
             if [[ "$(timeout 5 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)" == 1 ]]; then break; fi
