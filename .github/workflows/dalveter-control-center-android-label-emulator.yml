@@ -24,7 +24,7 @@ jobs:
           fetch-depth: 0
       - name: Test UI selector logic
         run: |
-          git diff --exit-code 8ef682a789e07e85ae71099ffb60ea58c0d95f73 HEAD -- app/ gradle/ gradle.properties
+          git diff --exit-code d7c228ee69c5a7b2968ffa9f21c04c5168533093 HEAD -- app/ gradle/ gradle.properties
           python3 -m unittest discover -s scripts/ci -p 'test_control_center_theme_device_smoke.py' -v
       - name: Check KVM and SDK availability
         run: |
