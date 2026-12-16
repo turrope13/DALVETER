@@ -82,19 +82,25 @@ def reveal(label, steps=12):
     raise AssertionError(f"Label not visible after bounded scroll: {label}; app labels={sorted(smoke.labels(root))[:35]!r}")
 
 def saved_places():
-    def read():
-        file = "shared_prefs/dikora_local.xml"
-        # The key may not exist in a brand-new guest profile. Never create it.
-        return smoke.adb("exec-out", "run-as", APP, "sh", "-c",
-                         "'if test -f " + file + "; then cat " + file + "; fi'")
-    xml = read()
-    if not xml:
+    relative = "shared_prefs/dikora_local.xml"
+    sandbox = smoke.adb("shell", "run-as", APP, "pwd").decode().strip()
+    if sandbox not in ("/data/user/0/" + APP, "/data/data/" + APP):
+        raise AssertionError("Unexpected DALVETER run-as working directory")
+    # Use direct argv and a checked shell exit. Nested exec-out sh -c quoting is
+    # not portable across adb versions; it can return shell text instead of XML.
+    files = smoke.adb("shell", "run-as", APP, "find", ".", "-maxdepth", "2", "-type", "f")
+    if "./" + relative not in files.decode().splitlines():
         return None
-    return ET.fromstring(xml).findtext("string[@name='saved_places']")
+    xml = smoke.adb("shell", "run-as", APP, "cat", relative)
+    root = ET.fromstring(xml)
+    if root.tag != "map":
+        raise AssertionError("Unexpected SharedPreferences XML root")
+    return root.findtext("string[@name='saved_places']")
 
 def staging_names():
-    data = smoke.adb("exec-out", "run-as", APP, "ls", "-1", "cache").decode()
-    return sorted(x for x in data.splitlines() if x.startswith("restore-staging-"))
+    paths = smoke.adb("shell", "run-as", APP, "find", ".", "-maxdepth", "2", "-type", "d")
+    prefix = "./cache/restore-staging-"
+    return sorted(x for x in paths.decode().splitlines() if x.startswith(prefix))
 
 def pick_archive():
     def picker(root):
