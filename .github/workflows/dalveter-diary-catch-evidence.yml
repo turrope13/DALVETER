@@ -1,4 +1,4 @@
-name: DALVETER diary catch evidence
+name: DALVETER diary catch regression matrix
 on:
   push:
     branches: [validation/journal-catch-weight-evidence-20261217]
@@ -27,14 +27,14 @@ jobs:
             ~/.gradle/caches/modules-2
             ~/.gradle/wrapper/dists
           key: dalveter-gradle-mirror-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/*.gradle.kts', 'gradle/**', 'gradle.properties') }}
-      - name: Run FishingAnalytics JVM check without packaging
+      - name: Run diary JVM regressions without packaging
         shell: bash
         run: |
           set -euo pipefail
           git rev-parse HEAD
           args=(--no-daemon --continue --console=plain -PdalveterNativeAi=false
             -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
-            :app:testDebugUnitTest --tests 'ru.dikora.app.data.journal.FishingAnalyticsTest')
+            :app:testDebugUnitTest --tests 'ru.dikora.app.data.journal.*')
           bash gradlew "${args[@]}" --dry-run | tee "$RUNNER_TEMP/candidate-tasks.txt"
           grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/candidate-tasks.txt"
           if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/candidate-tasks.txt"; then
@@ -61,7 +61,7 @@ jobs:
               return next((k for k in ("error", "failure", "skipped") if case.find(k) is not None), "pass")
           tests = Counter(outcome(c) for c in cases)
           print("ANDROID_TESTS", dumps(tests, sort_keys=True))
-          if tests['error'] or tests['failure'] or tests['pass'] != 6:
+          if tests['error'] or tests['failure'] or not tests['pass']:
               raise SystemExit(1)
           PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
