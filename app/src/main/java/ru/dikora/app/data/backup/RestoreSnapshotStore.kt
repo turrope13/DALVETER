@@ -109,7 +109,23 @@ internal class RestoreSnapshotStore(private val root: File, private val maxBytes
     }
 
     /** Reopen only against an independently retained reference; never trust a manifest on its own. */
-    fun verify(reference: RestoreSnapshotReference, checkCancellation: () -> Unit = {}): RestoreCheckpointVerification {
+    fun verify(reference: RestoreSnapshotReference, checkCancellation: () -> Unit = {}): RestoreCheckpointVerification =
+        verifyGeneration(reference, checkCancellation, null)
+
+    /** Compare live logical exports only after authenticating the pinned staged generation. */
+    internal fun verifyReadback(
+        reference: RestoreSnapshotReference,
+        readbackSources: () -> List<RestoreSnapshotSource>,
+        checkCancellation: () -> Unit
+    ): RestoreCheckpointVerification = verifyGeneration(reference, checkCancellation) { expected ->
+        compareRestoreReadback(expected, readbackSources(), checkCancellation)
+    }
+
+    private fun verifyGeneration(
+        reference: RestoreSnapshotReference,
+        checkCancellation: () -> Unit,
+        verifyReadback: ((List<RestoreCheckpointFile>) -> RestoreCheckpointVerification)?
+    ): RestoreCheckpointVerification {
         fun fail(reason: String) = RestoreCheckpointVerification(false, reason)
         if (maxBytes <= 0 || !hashPattern.matches(reference.manifestSha256)) return fail("Invalid snapshot reference")
         return try {
@@ -151,6 +167,13 @@ internal class RestoreSnapshotStore(private val root: File, private val maxBytes
                 return fail("Noncanonical snapshot manifest")
             val verified = verifyRestoreCheckpoint(generation.resolve("data").toFile(), files, maxBytes, checkCancellation)
             if (!verified.verified) return verified
+            if (verifyReadback != null) {
+                val matched = verifyReadback(files)
+                if (!matched.verified) return matched
+                // The staged evidence must still agree after potentially lengthy live reads.
+                val rechecked = verifyRestoreCheckpoint(generation.resolve("data").toFile(), files, maxBytes, checkCancellation)
+                if (!rechecked.verified) return rechecked
+            }
             if (!exactGeneration() || !manifest.contentEquals(readBounded(manifestPath, checkCancellation)) ||
                 !sameRestoreFile(manifestBefore, restoreAttributes(manifestPath)) ||
                 directories.indices.any { !sameRestoreDirectory(identities[it], restoreAttributes(directories[it])) })
