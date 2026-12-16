@@ -1,11 +1,13 @@
 package ru.dikora.app.data.knowledge
 
 import android.content.Context
+import ru.dikora.app.data.backup.guardBackupJson
 import ru.dikora.app.data.backup.LocalRestoreWriteBarrier
 import android.content.SharedPreferences
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
+import java.util.concurrent.CancellationException
 
 interface KnowledgeCollectionStorage {
     fun load(): CollectionLoadResult
@@ -51,7 +53,7 @@ class SharedPreferencesKnowledgeCollectionStorage internal constructor(
                 }
                 val after = try {
                     transform(before).also(::validateCollectionDocument)
-                } catch (error: Exception) {
+                } catch (cancelled: CancellationException) { throw cancelled } catch (error: Exception) {
                     return@synchronized CollectionWriteResult.NotWritten(
                         error.message ?: "Изменение подборок отклонено.",
                         observedDocument = before
@@ -61,8 +63,8 @@ class SharedPreferencesKnowledgeCollectionStorage internal constructor(
                 // Confirm even an idempotent retry; do not infer durability from equality.
 
                 val encoded = try {
-                    after.toJson().toString()
-                } catch (error: Exception) {
+                    after.toJson().toString().also { require(it.toCollectionDocument() == after) }
+                } catch (cancelled: CancellationException) { throw cancelled } catch (error: Exception) {
                     return@synchronized CollectionWriteResult.NotWritten(
                         error.message ?: "Не удалось подготовить данные подборок к записи.",
                         observedDocument = before
@@ -74,7 +76,7 @@ class SharedPreferencesKnowledgeCollectionStorage internal constructor(
                     preferences.commitString(COLLECTIONS_KEY, encoded).also { succeeded ->
                         if (!succeeded) commitFailureMessage = "commit() вернул false."
                     }
-                } catch (error: Exception) {
+                } catch (cancelled: CancellationException) { throw cancelled } catch (error: Exception) {
                     commitFailureMessage = error.message ?: "commit() завершился исключением."
                     false
                 }
@@ -137,7 +139,7 @@ class SharedPreferencesKnowledgeCollectionStorage internal constructor(
         val document = if (raw == null) CollectionDocument() else raw.toCollectionDocument()
         validateCollectionDocument(document)
         CollectionLoadResult.Success(document)
-    } catch (error: Exception) {
+    } catch (cancelled: CancellationException) { throw cancelled } catch (error: Exception) {
         CollectionLoadResult.Failure("Не удалось прочитать локальные подборки. ${error.message ?: "Хранилище повреждено."}")
     }
 
@@ -149,6 +151,7 @@ class SharedPreferencesKnowledgeCollectionStorage internal constructor(
 }
 
 private fun String.toCollectionDocument(): CollectionDocument {
+    guardBackupJson(this, '{')
     val root = JSONObject(this)
     root.requireKeys(setOf("schemaVersion", "collections"))
     val schemaVersion = root.requiredInt("schemaVersion")

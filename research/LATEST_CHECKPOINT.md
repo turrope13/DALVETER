@@ -1,5 +1,3 @@
-# DALVETER — RESTORE-GATE-DEBT-001
+# DALVETER — GLOBAL-STORAGE-HARDENING-001
 
-2026-12-16. Parent b338511f535c16a28549e8930b98069b3a875cf8.
-Report: [RESTORE_GATE_DEBT_001](reports/2026-12-16_RESTORE_GATE_DEBT_001.md).
-Previous CI runs 49714972347, 49714972327, 49714972335, 49714972469 pending at observation. Current checks pending. Android NOT_RUN. Next: verify CI, continue targeted debt reduction. No packaging.
+Parent 9e8c0b9d31db5dcef5b60d08a95936d763953e66. Report: [GLOBAL_STORAGE_HARDENING_001](reports/2026-12-16_GLOBAL_STORAGE_HARDENING_001.md). Three storage modules changed. Android NOT_RUN. CI pending. No packaging.
