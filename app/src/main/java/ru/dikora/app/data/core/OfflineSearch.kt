@@ -34,11 +34,48 @@ internal class OfflineIndex<T>(rows: List<T>, coordinates: ((T) -> String?)? = n
         val point = if (numeric) parseLocation(query) ?: return emptyList() else null
         val matcher = LocalTextQuery(query)
         if (point == null && !matcher.valid) return emptyList()
-        return records.filterIndexed { index, _ ->
+        if (point != null) {
+            return records.filterIndexed { index, _ ->
+                if (index % 64 == 0) checkActive()
+                positions?.get(index) == point
+            }
+        }
+        val needle = LocalTextQuery.normalize(query)
+        val buckets = List(4) { ArrayList<T>() }
+        records.forEachIndexed { index, record ->
             if (index % 64 == 0) checkActive()
-            if (point != null) positions?.get(index) == point else matcher.matchesNormalized(tokens[index].asSequence(), checkActive)
+            val fields = tokens[index]
+            if (matcher.matchesNormalized(fields.asSequence(), checkActive)) {
+                buckets[offlineMatchRank(fields, needle, checkActive)].add(record)
+            }
+        }
+        checkActive()
+        return buckets.flatten()
+    }
+}
+
+/** Rank accepted matches only. Lower is better; the best visible field wins. */
+private fun offlineMatchRank(fields: List<String>, needle: String, checkActive: () -> Unit): Int {
+    if (needle.isEmpty()) return 3
+    var best = 3
+    fields.forEachIndexed { index, field ->
+        if (index % 64 == 0) checkActive()
+        if (field == needle) return 0
+        if (field.startsWith(needle)) {
+            best = 1
+        } else if (best > 2) {
+            var offset = field.indexOf(needle, startIndex = 1)
+            while (offset >= 0) {
+                if (field[offset - 1] == ' ') {
+                    best = 2
+                    break
+                }
+                checkActive()
+                offset = field.indexOf(needle, startIndex = offset + 1)
+            }
         }
     }
+    return best
 }
 
 internal data class OfflinePage<T>(val rows: List<T>, val total: Int, val number: Int, val count: Int) {

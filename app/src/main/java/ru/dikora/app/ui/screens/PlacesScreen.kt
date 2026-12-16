@@ -110,6 +110,9 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import ru.dikora.app.data.PreferenceWriteResult
 import ru.dikora.app.R
 import androidx.compose.ui.res.painterResource
 import ru.dikora.app.data.CoordinateDisplayFormat
@@ -361,6 +364,8 @@ fun PlacesScreen(
     // A renderer and its pending callbacks may only access their own camera state.
     var mapViewport by remember(viewportKey) { mutableStateOf<MapViewport?>(null) }
     var viewportReady by remember(viewportKey) { mutableStateOf(viewportKey == null) }
+    var viewportSaveWarning by remember(viewportKey) { mutableStateOf<String?>(null) }
+    val viewportWriteMutex = remember { Mutex() }
     var mapCameraCommandId by remember(viewportKey) { mutableLongStateOf(0L) }
     var mapCameraCommand by remember(viewportKey) { mutableStateOf<MapCameraCommand?>(null) }
     LaunchedEffect(viewportKey) {
@@ -373,7 +378,17 @@ fun PlacesScreen(
         val current = mapViewport ?: return@LaunchedEffect
         if (!viewportReady) return@LaunchedEffect
         kotlinx.coroutines.delay(600L)
-        withContext(Dispatchers.IO) { mapViewportStore.save(key, current) }
+        val result = withContext(Dispatchers.IO) {
+            viewportWriteMutex.withLock {
+                ensureActive()
+                mapViewportStore.save(key, current)
+            }
+        }
+        viewportSaveWarning = when (result) {
+            PreferenceWriteResult.CONFIRMED -> null
+            PreferenceWriteResult.BLOCKED -> "Положение карты не сохранено: запись отклонена."
+            PreferenceWriteResult.UNCERTAIN -> "Сохранение положения карты не подтверждено."
+        }
     }
     val mapGpsProvider = remember(context) { GpsLocationProvider(context) }
     fun requestMapGps() {
@@ -789,6 +804,7 @@ fun PlacesScreen(
                         Text("Подложка пока недоступна. GPS и сохранённые места работают без неё.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     mapRendererMessage?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
+                    viewportSaveWarning?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
                     mapImportMessage?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
                     OutlinedButton(onClick = {
                         nearbyOrigin = mapViewport?.center

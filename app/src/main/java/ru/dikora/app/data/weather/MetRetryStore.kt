@@ -1,6 +1,7 @@
 package ru.dikora.app.data.weather
 
 import java.io.File
+import ru.dikora.app.data.backup.withRestoreDocumentWrite
 import java.io.FileOutputStream
 import java.nio.file.Files
 import java.nio.file.LinkOption.NOFOLLOW_LINKS
@@ -14,16 +15,22 @@ internal class MetRetryStore(private val file: File) {
     /** Reserve a provider-wide local request window before issuing any network I/O.
      * Single Android process only; no cross-device quota or global provider compliance implied.
      * An interrupted/failed request deliberately consumes its window. */
-    fun reserve(now: Long, minimumIntervalMillis: Long): Boolean = synchronized(lock) {
-        require(now > 0 && minimumIntervalMillis in 60_000L..86_400_000L &&
-            now <= Long.MAX_VALUE - minimumIntervalMillis)
-        if (read() > now) return@synchronized false
-        record(now, now + minimumIntervalMillis)
-        true
+    fun reserve(now: Long, minimumIntervalMillis: Long): Boolean = withRestoreDocumentWrite({ false }) {
+        synchronized(lock) {
+            require(now > 0 && minimumIntervalMillis in 60_000L..86_400_000L &&
+                now <= Long.MAX_VALUE - minimumIntervalMillis)
+            if (read() > now) return@synchronized false
+            recordLocked(now, now + minimumIntervalMillis)
+            true
+        }
     }
 
     /** Keep the longest known deadline; a late response must not shorten another cooldown. */
-    fun record(now: Long, deadline: Long): Long = synchronized(lock) {
+    fun record(now: Long, deadline: Long): Long = withRestoreDocumentWrite({ error("Запись временно заблокирована.") }) {
+        synchronized(lock) { recordLocked(now, deadline) }
+    }
+
+    private fun recordLocked(now: Long, deadline: Long): Long {
         require(now > 0 && deadline > now)
         val next = maxOf(read(), deadline)
         val parent = requireNotNull(file.absoluteFile.parentFile)
@@ -35,7 +42,7 @@ internal class MetRetryStore(private val file: File) {
             Files.move(temp, file.toPath(), StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING)
         } finally { Files.deleteIfExists(temp) }
         check(read() == next) { "Запись ограничения MET не подтверждена." }
-        next
+        return next
     }
 
     private fun read(): Long {

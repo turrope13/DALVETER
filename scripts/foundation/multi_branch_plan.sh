@@ -4,7 +4,7 @@
 set -eu
 [ "$#" -ge 3 ] && [ "$#" -le 33 ] || { echo "usage: $0 base.sha256 branch1.sha256 branch2.sha256 [branch3...]" >&2; exit 2; }
 export LC_ALL=C
-HERE=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+HERE=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
 TMP=$(mktemp -d "${TMPDIR:-$HERE}/dv-multi.XXXXXX")
 trap 'rm -rf -- "$TMP"' EXIT
 trap 'exit 2' HUP INT TERM

@@ -1,0 +1,59 @@
+name: DALVETER deep data and permission regression
+on:
+  push:
+    branches: [development/github-super-lab-20261215]
+    paths:
+      - '.github/workflows/dalveter-deep-regression.yml'
+      - 'scripts/local/check-plus-code.sh'
+      - 'scripts/local/OpenLocationCodeUpstreamChecks.java'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-deep-regression-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  deep-regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - group: storage
+            checks: 'cycle-088 cycle-091 cycle-092 cycle-093 cycle-094'
+          - group: interface-data
+            checks: 'cycle-095-096 cycle-097-098 multimodule'
+          - group: map-permissions
+            checks: 'read-gate map-layer-policy map-import-copy plus-code'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Execute existing host checks independently
+        shell: bash
+        env:
+          CHECKS: ${{ matrix.checks }}
+        run: |
+          set -euo pipefail
+          read -r -a names <<< "$CHECKS"
+          failed=0
+          for name in "${names[@]}"; do
+            [[ "$name" =~ ^[a-z0-9-]+$ ]]
+            script="scripts/local/check-$name.sh"
+            args=()
+            if [[ "$name" == plus-code ]]; then args+=(--upstream); fi
+            if timeout 150 bash "$script" "${args[@]}" > "$RUNNER_TEMP/check.log" 2>&1; then
+              echo "PASS $name"
+              if [[ "$name" == plus-code ]]; then
+                grep -E "DALVETER adapter|PASS total|UPSTREAM_|DEGREE_BOUNDARY_DIFFERENCE" "$RUNNER_TEMP/check.log"
+              else
+                tail -n 2 "$RUNNER_TEMP/check.log"
+              fi
+            else
+              echo "FAIL $name"
+              tail -n 25 "$RUNNER_TEMP/check.log"
+              failed=1
+            fi
+          done
+          exit "$failed"

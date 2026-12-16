@@ -1,0 +1,326 @@
+[
+  {
+    "path": "research/upstream/sol/units/Bearing.kt",
+    "repository": "kylecorry31/sol",
+    "revision": "b3d288ac5bebeabe4439eb8853b25d00d43e3f3d",
+    "upstream_path": "src/main/kotlin/com/kylecorry/sol/units/Bearing.kt",
+    "git_blob_sha1": "fbb7ec8a495e6a3e409deeb7f8ffb4815894a68b",
+    "license_evidence": "research/license-evidence/kylecorry31__sol.txt",
+    "status": "reference_only"
+  },
+  {
+    "path": "research/upstream/sol/units/CompassDirection.kt",
+    "repository": "kylecorry31/sol",
+    "revision": "b3d288ac5bebeabe4439eb8853b25d00d43e3f3d",
+    "upstream_path": "src/main/kotlin/com/kylecorry/sol/units/CompassDirection.kt",
+    "git_blob_sha1": "32598ff481388e7e0aff660c7f0618d77d38d5c8",
+    "license_evidence": "research/license-evidence/kylecorry31__sol.txt",
+    "status": "reference_only"
+  },
+  {
+    "path": "research/upstream/sol/units/Distance.kt",
+    "repository": "kylecorry31/sol",
+    "revision": "b3d288ac5bebeabe4439eb8853b25d00d43e3f3d",
+    "upstream_path": "src/main/kotlin/com/kylecorry/sol/units/Distance.kt",
+    "git_blob_sha1": "926dd42e21e05d7a3729e43ea022c2b3a2db864d",
+    "license_evidence": "research/license-evidence/kylecorry31__sol.txt",
+    "status": "reference_only"
+  },
+  {
+    "path": "research/upstream/sol/units/DistanceUnits.kt",
+    "repository": "kylecorry31/sol",
+    "revision": "b3d288ac5bebeabe4439eb8853b25d00d43e3f3d",
+    "upstream_path": "src/main/kotlin/com/kylecorry/sol/units/DistanceUnits.kt",
+    "git_blob_sha1": "c8ee05e4e7ab47d709e21a2c0f52dfe88317ed74",
+    "license_evidence": "research/license-evidence/kylecorry31__sol.txt",
+    "status": "reference_only"
+  },
+  {
+    "path": "research/upstream/sol/units/Pressure.kt",
+    "repository": "kylecorry31/sol",
+    "revision": "b3d288ac5bebeabe4439eb8853b25d00d43e3f3d",
+    "upstream_path": "src/main/kotlin/com/kylecorry/sol/units/Pressure.kt",
+    "git_blob_sha1": "8cabdd7c93a936190d26224dcc56ff9dbbdb664f",
+    "license_evidence": "research/license-evidence/kylecorry31__sol.txt",
+    "status": "reference_only"
+  },
+  {
+    "path": "research/upstream/sol/units/PressureUnits.kt",
+    "repository": "kylecorry31/sol",
+    "revision": "b3d288ac5bebeabe4439eb8853b25d00d43e3f3d",
+    "upstream_path": "src/main/kotlin/com/kylecorry/sol/units/PressureUnits.kt",
+    "git_blob_sha1": "94f6d7c2cd66a597992ac473bcf0f9d47c441015",
+    "license_evidence": "research/license-evidence/kylecorry31__sol.txt",
+    "status": "reference_only"
+  },
+  {
+    "path": "research/upstream/sol/units/Temperature.kt",
+    "repository": "kylecorry31/sol",
+    "revision": "b3d288ac5bebeabe4439eb8853b25d00d43e3f3d",
+    "upstream_path": "src/main/kotlin/com/kylecorry/sol/units/Temperature.kt",
+    "git_blob_sha1": "9fb65dde00fa8e736ce6bfa6d379a1330f9ec01f",
+    "license_evidence": "research/license-evidence/kylecorry31__sol.txt",
+    "status": "reference_only"
+  },
+  {
+    "path": "research/upstream/sol/units/TemperatureUnits.kt",
+    "repository": "kylecorry31/sol",
+    "revision": "b3d288ac5bebeabe4439eb8853b25d00d43e3f3d",
+    "upstream_path": "src/main/kotlin/com/kylecorry/sol/units/TemperatureUnits.kt",
+    "git_blob_sha1": "f2ef277d61a7bed3a13c2e4b6a9133fa6102733a",
+    "license_evidence": "research/license-evidence/kylecorry31__sol.txt",
+    "status": "reference_only"
+  },
+  {
+    "path": "research/upstream/nowinandroid/SyncUtilities.kt",
+    "repository": "android/nowinandroid",
+    "revision": "2982e63cb691ad49cd009aab43dc206fee6699c2",
+    "upstream_path": "core/data/src/main/kotlin/com/google/samples/apps/nowinandroid/core/data/SyncUtilities.kt",
+    "git_blob_sha1": "878c8ee2fbb756502b0983b53cfabc6a594cf46e",
+    "license_evidence": "research/license-evidence/android__nowinandroid.txt",
+    "status": "reference_only"
+  },
+  {
+    "path": "research/upstream/nowinandroid/repository/OfflineFirstNewsRepository.kt",
+    "repository": "android/nowinandroid",
+    "revision": "2982e63cb691ad49cd009aab43dc206fee6699c2",
+    "upstream_path": "core/data/src/main/kotlin/com/google/samples/apps/nowinandroid/core/data/repository/OfflineFirstNewsRepository.kt",
+    "git_blob_sha1": "d33c904e5bc260c78dbbbd9439596e42904899f7",
+    "license_evidence": "research/license-evidence/android__nowinandroid.txt",
+    "status": "reference_only"
+  },
+  {
+    "path": "research/upstream/nowinandroid/repository/DefaultSearchContentsRepository.kt",
+    "repository": "android/nowinandroid",
+    "revision": "2982e63cb691ad49cd009aab43dc206fee6699c2",
+    "upstream_path": "core/data/src/main/kotlin/com/google/samples/apps/nowinandroid/core/data/repository/DefaultSearchContentsRepository.kt",
+    "git_blob_sha1": "87531399ad000d060e46f55a175e4913038f98f6",
+    "license_evidence": "research/license-evidence/android__nowinandroid.txt",
+    "status": "reference_only"
+  },
+  {
+    "path": "research/upstream/trail-sense/shared/AltitudeCorrection.kt",
+    "repository": "kylecorry31/Trail-Sense",
+    "revision": "149973ab6d8c2c60b26508b92b23e3d424f654ee",
+    "upstream_path": "app/src/main/java/com/kylecorry/trail_sense/shared/AltitudeCorrection.kt",
+    "git_blob_sha1": "e442ca012ec291f595384b6421ae38b3526195fa",
+    "license_evidence": "research/license-evidence/kylecorry31__Trail-Sense.txt",
+    "status": "reference_only"
+  },
+  {
+    "path": "research/upstream/trail-sense/shared/ApproximateCoordinate.kt",
+    "repository": "kylecorry31/Trail-Sense",
+    "revision": "149973ab6d8c2c60b26508b92b23e3d424f654ee",
+    "upstream_path": "app/src/main/java/com/kylecorry/trail_sense/shared/ApproximateCoordinate.kt",
+    "git_blob_sha1": "b7661e14a497c08b3002a3c3e037b6908749fa68",
+    "license_evidence": "research/license-evidence/kylecorry31__Trail-Sense.txt",
+    "status": "reference_only"
+  },
+  {
+    "path": "research/upstream/trail-sense/shared/DistanceUtils.kt",
+    "repository": "kylecorry31/Trail-Sense",
+    "revision": "149973ab6d8c2c60b26508b92b23e3d424f654ee",
+    "upstream_path": "app/src/main/java/com/kylecorry/trail_sense/shared/DistanceUtils.kt",
+    "git_blob_sha1": "21aa245cd95a5cb7e342c4aee4427dce81e3519a",
+    "license_evidence": "research/license-evidence/kylecorry31__Trail-Sense.txt",
+    "status": "reference_only"
+  },
+  {
+    "path": "research/upstream/trail-sense/tools/battery/domain/BatteryReading.kt",
+    "repository": "kylecorry31/Trail-Sense",
+    "revision": "149973ab6d8c2c60b26508b92b23e3d424f654ee",
+    "upstream_path": "app/src/main/java/com/kylecorry/trail_sense/tools/battery/domain/BatteryReading.kt",
+    "git_blob_sha1": "cedf4900ece66d8eb2cce2d728ac0cc3d0947c66",
+    "license_evidence": "research/license-evidence/kylecorry31__Trail-Sense.txt",
+    "status": "reference_only"
+  },
+  {
+    "path": "research/upstream/trail-sense/tools/battery/domain/BatteryUsage.kt",
+    "repository": "kylecorry31/Trail-Sense",
+    "revision": "149973ab6d8c2c60b26508b92b23e3d424f654ee",
+    "upstream_path": "app/src/main/java/com/kylecorry/trail_sense/tools/battery/domain/BatteryUsage.kt",
+    "git_blob_sha1": "978a142ef466846b90e6360a8e0f28237fe907c3",
+    "license_evidence": "research/license-evidence/kylecorry31__Trail-Sense.txt",
+    "status": "reference_only"
+  },
+  {
+    "path": "research/upstream/trail-sense/tools/battery/domain/PowerService.kt",
+    "repository": "kylecorry31/Trail-Sense",
+    "revision": "149973ab6d8c2c60b26508b92b23e3d424f654ee",
+    "upstream_path": "app/src/main/java/com/kylecorry/trail_sense/tools/battery/domain/PowerService.kt",
+    "git_blob_sha1": "955a714f6919b0e277bf816ba3ff5da4b72e3a01",
+    "license_evidence": "research/license-evidence/kylecorry31__Trail-Sense.txt",
+    "status": "reference_only"
+  },
+  {
+    "path": "research/upstream/trail-sense/tools/battery/domain/DeepSleep.kt",
+    "repository": "kylecorry31/Trail-Sense",
+    "revision": "149973ab6d8c2c60b26508b92b23e3d424f654ee",
+    "upstream_path": "app/src/main/java/com/kylecorry/trail_sense/tools/battery/domain/DeepSleep.kt",
+    "git_blob_sha1": "2f3798f27e5993322b88245abeb3de3475f222f8",
+    "license_evidence": "research/license-evidence/kylecorry31__Trail-Sense.txt",
+    "status": "reference_only"
+  },
+  {
+    "path": "research/upstream/trail-sense/tools/turn_back/services/TurnBackToolService.kt",
+    "repository": "kylecorry31/Trail-Sense",
+    "revision": "149973ab6d8c2c60b26508b92b23e3d424f654ee",
+    "upstream_path": "app/src/main/java/com/kylecorry/trail_sense/tools/turn_back/services/TurnBackToolService.kt",
+    "git_blob_sha1": "cfdde40e5363a2608f34f338c63fda5de5d921b8",
+    "license_evidence": "research/license-evidence/kylecorry31__Trail-Sense.txt",
+    "status": "reference_only"
+  },
+  {
+    "path": "research/upstream/brouter/util/CheapAngleMeter.java",
+    "repository": "abrensch/brouter",
+    "revision": "785a0e02ef630f24a1bf36dacde40cfa1fd0b1dd",
+    "upstream_path": "brouter-util/src/main/java/btools/util/CheapAngleMeter.java",
+    "git_blob_sha1": "36b6c33c76e17b7c01d683222e99eebac073db36",
+    "license_evidence": "research/license-evidence/abrensch__brouter.txt",
+    "status": "reference_only"
+  },
+  {
+    "path": "research/upstream/brouter/util/CheapRuler.java",
+    "repository": "abrensch/brouter",
+    "revision": "785a0e02ef630f24a1bf36dacde40cfa1fd0b1dd",
+    "upstream_path": "brouter-util/src/main/java/btools/util/CheapRuler.java",
+    "git_blob_sha1": "454b2b964efb64e353c388214c148fa02a35527c",
+    "license_evidence": "research/license-evidence/abrensch__brouter.txt",
+    "status": "reference_only"
+  },
+  {
+    "path": "research/upstream/brouter/util/ReducedMedianFilter.java",
+    "repository": "abrensch/brouter",
+    "revision": "785a0e02ef630f24a1bf36dacde40cfa1fd0b1dd",
+    "upstream_path": "brouter-util/src/main/java/btools/util/ReducedMedianFilter.java",
+    "git_blob_sha1": "2c1f69887959b1b56df6ff4f0e6c64aaef303abf",
+    "license_evidence": "research/license-evidence/abrensch__brouter.txt",
+    "status": "reference_only"
+  },
+  {
+    "path": "research/upstream/brouter/util/SortedHeap.java",
+    "repository": "abrensch/brouter",
+    "revision": "785a0e02ef630f24a1bf36dacde40cfa1fd0b1dd",
+    "upstream_path": "brouter-util/src/main/java/btools/util/SortedHeap.java",
+    "git_blob_sha1": "b350d63c3d98733b1413c084b85e22d44716ae84",
+    "license_evidence": "research/license-evidence/abrensch__brouter.txt",
+    "status": "reference_only"
+  },
+  {
+    "path": "research/upstream/astronomy/astronomy.kt",
+    "repository": "cosinekitty/astronomy",
+    "revision": "865d3da7d8112bbc7911238052c6af4aaf877181",
+    "upstream_path": "source/kotlin/src/main/kotlin/io/github/cosinekitty/astronomy/astronomy.kt",
+    "git_blob_sha1": "53aba32901804ae06fcec696e10d20d6a70a752a",
+    "license_evidence": "research/license-evidence/cosinekitty__astronomy.txt",
+    "status": "reference_only"
+  },
+  {
+    "path": "research/upstream/sol/science/geography/Geography.kt",
+    "repository": "kylecorry31/sol",
+    "revision": "b3d288ac5bebeabe4439eb8853b25d00d43e3f3d",
+    "upstream_path": "src/main/kotlin/com/kylecorry/sol/science/geography/Geography.kt",
+    "git_blob_sha1": "5bb643cb7d0eed918ec6a78001a5b60fecfe8be2",
+    "license_evidence": "research/license-evidence/kylecorry31__sol.txt",
+    "status": "reference_only"
+  },
+  {
+    "path": "research/upstream/sol/science/geography/TrilaterationResult.kt",
+    "repository": "kylecorry31/sol",
+    "revision": "b3d288ac5bebeabe4439eb8853b25d00d43e3f3d",
+    "upstream_path": "src/main/kotlin/com/kylecorry/sol/science/geography/TrilaterationResult.kt",
+    "git_blob_sha1": "55d65ebdc091e6a87bb27ad69dadfc7f66fcc510",
+    "license_evidence": "research/license-evidence/kylecorry31__sol.txt",
+    "status": "reference_only"
+  },
+  {
+    "path": "research/upstream/sol/science/meteorology/Meteorology.kt",
+    "repository": "kylecorry31/sol",
+    "revision": "b3d288ac5bebeabe4439eb8853b25d00d43e3f3d",
+    "upstream_path": "src/main/kotlin/com/kylecorry/sol/science/meteorology/Meteorology.kt",
+    "git_blob_sha1": "92513080220dc0d5d256f3fb65a1609d759981a6",
+    "license_evidence": "research/license-evidence/kylecorry31__sol.txt",
+    "status": "reference_only"
+  },
+  {
+    "path": "research/upstream/sol/science/meteorology/PressureTide.kt",
+    "repository": "kylecorry31/sol",
+    "revision": "b3d288ac5bebeabe4439eb8853b25d00d43e3f3d",
+    "upstream_path": "src/main/kotlin/com/kylecorry/sol/science/meteorology/PressureTide.kt",
+    "git_blob_sha1": "b36df9fc145bf8b146f57d47c329d49f23c033d2",
+    "license_evidence": "research/license-evidence/kylecorry31__sol.txt",
+    "status": "reference_only"
+  },
+  {
+    "path": "research/upstream/sol/math/filters/ComplementaryFilter.kt",
+    "repository": "kylecorry31/sol",
+    "revision": "b3d288ac5bebeabe4439eb8853b25d00d43e3f3d",
+    "upstream_path": "src/main/kotlin/com/kylecorry/sol/math/filters/ComplementaryFilter.kt",
+    "git_blob_sha1": "b84662cd628d56ca9cc1f1e1b49b4afc81e66373",
+    "license_evidence": "research/license-evidence/kylecorry31__sol.txt",
+    "status": "reference_only"
+  },
+  {
+    "path": "research/upstream/sol/math/filters/KalmanFilter.kt",
+    "repository": "kylecorry31/sol",
+    "revision": "b3d288ac5bebeabe4439eb8853b25d00d43e3f3d",
+    "upstream_path": "src/main/kotlin/com/kylecorry/sol/math/filters/KalmanFilter.kt",
+    "git_blob_sha1": "df6e1c73360eec4b5aaa74273a9419b5e0bbe0bd",
+    "license_evidence": "research/license-evidence/kylecorry31__sol.txt",
+    "status": "reference_only"
+  },
+  {
+    "path": "research/upstream/sol/math/filters/RDPFilter.kt",
+    "repository": "kylecorry31/sol",
+    "revision": "b3d288ac5bebeabe4439eb8853b25d00d43e3f3d",
+    "upstream_path": "src/main/kotlin/com/kylecorry/sol/math/filters/RDPFilter.kt",
+    "git_blob_sha1": "31bd504b00684d3d4c87c18ef9ee71bd418a4b2c",
+    "license_evidence": "research/license-evidence/kylecorry31__sol.txt",
+    "status": "reference_only"
+  },
+  {
+    "path": "research/upstream/sol/math/filters/MedianFilter1D.kt",
+    "repository": "kylecorry31/sol",
+    "revision": "b3d288ac5bebeabe4439eb8853b25d00d43e3f3d",
+    "upstream_path": "src/main/kotlin/com/kylecorry/sol/math/filters/MedianFilter1D.kt",
+    "git_blob_sha1": "321faa3029f8a822af65641c058e94a54c2a665d",
+    "license_evidence": "research/license-evidence/kylecorry31__sol.txt",
+    "status": "reference_only"
+  },
+  {
+    "path": "research/upstream/architecture-samples/DefaultTaskRepository.kt",
+    "repository": "android/architecture-samples",
+    "revision": "ee66e1526b84c026615df032c705842b7d2a521f",
+    "upstream_path": "app/src/main/java/com/example/android/architecture/blueprints/todoapp/data/DefaultTaskRepository.kt",
+    "git_blob_sha1": "7d61755a656ae1d366662c50bc2eceb6b2783100",
+    "license_evidence": "research/license-evidence/android__architecture-samples.txt",
+    "status": "reference_only"
+  },
+  {
+    "path": "research/upstream/architecture-samples/ModelMappingExt.kt",
+    "repository": "android/architecture-samples",
+    "revision": "ee66e1526b84c026615df032c705842b7d2a521f",
+    "upstream_path": "app/src/main/java/com/example/android/architecture/blueprints/todoapp/data/ModelMappingExt.kt",
+    "git_blob_sha1": "38b14282fc7ea34a9ccc9b61c551bca6e606ac39",
+    "license_evidence": "research/license-evidence/android__architecture-samples.txt",
+    "status": "reference_only"
+  },
+  {
+    "path": "research/upstream/architecture-samples/Task.kt",
+    "repository": "android/architecture-samples",
+    "revision": "ee66e1526b84c026615df032c705842b7d2a521f",
+    "upstream_path": "app/src/main/java/com/example/android/architecture/blueprints/todoapp/data/Task.kt",
+    "git_blob_sha1": "91377071c9d49deab552fc685a8668a791fae051",
+    "license_evidence": "research/license-evidence/android__architecture-samples.txt",
+    "status": "reference_only"
+  },
+  {
+    "path": "research/upstream/architecture-samples/TaskRepository.kt",
+    "repository": "android/architecture-samples",
+    "revision": "ee66e1526b84c026615df032c705842b7d2a521f",
+    "upstream_path": "app/src/main/java/com/example/android/architecture/blueprints/todoapp/data/TaskRepository.kt",
+    "git_blob_sha1": "6f0ee0bb525a2def0842cd146d13f66ac30f5bc0",
+    "license_evidence": "research/license-evidence/android__architecture-samples.txt",
+    "status": "reference_only"
+  }
+]

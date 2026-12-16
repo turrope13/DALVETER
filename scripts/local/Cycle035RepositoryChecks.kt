@@ -1,14 +1,20 @@
 package cycle035repository
 import ru.dikora.app.data.weather.*
+import ru.dikora.app.data.backup.LocalRestoreWriteBarrier
 import android.net.Uri
 import java.io.File
 
 private class MemoryStorage(var snapshot: WeatherSnapshot = WeatherSnapshot()): WeatherStorage {
     var failed = false
+    var afterUpdate: () -> Unit = {}
+    var updates = 0
+    var uncertain = false
     override fun load(): WeatherLoadResult = if(failed) WeatherLoadResult.Failure("read") else WeatherLoadResult.Success(snapshot.locations,snapshot.observations,snapshot.forecasts)
     override fun update(transform:(WeatherSnapshot)->WeatherSnapshot):WeatherWriteResult {
+        updates++
         if(failed) return WeatherWriteResult.Failure("read")
-        return try { snapshot=transform(snapshot); WeatherWriteResult.Updated(snapshot) } catch(e:Exception) { WeatherWriteResult.Failure(e.message ?: "rejected") }
+        if(uncertain) return WeatherWriteResult.Failure("uncertain", uncertain=true)
+        return try { snapshot=transform(snapshot); afterUpdate(); WeatherWriteResult.Updated(snapshot) } catch(e:Exception) { WeatherWriteResult.Failure(e.message ?: "rejected") }
     }
 }
 suspend fun main() {
@@ -46,5 +52,42 @@ suspend fun main() {
     test("056 missing MET binding blocked"){cache(met.copy(metCache=null));check(repo.cachedForecast(l.id)==null)}
     test("056 provider name without binding rejected on save"){reset();check(repo.saveForecast(met.copy(metCache=null)) is WeatherWriteResult.Failure)}
     test("056 empty location name blocks dispatch"){reset();val blank=l.copy(name=" ");s.snapshot=s.snapshot.copy(locations=listOf(blank));check(repo.fetchForecast(blank) is WeatherForecastResult.Failure && calls==0)}
+    test("restore admission denies weather photo operations before storage access") {
+        reset(); val before=s.snapshot; val n=s.updates
+        requireNotNull(LocalRestoreWriteBarrier.instance.tryExclusive()).use {
+            check(repo.saveObservation(a.copy(photoFileName="new.jpg"),a.updatedAt) is WeatherWriteResult.Failure)
+            check(repo.deleteObservation(a.id,a) is WeatherWriteResult.Failure)
+            check(!repo.discardPhoto("unused.jpg"))
+            check(s.snapshot==before && s.updates==n && photos.deleted.isEmpty())
+        }
+    }
+    test("weather admission survives metadata update and photo cleanup") {
+        reset()
+        val barrier=LocalRestoreWriteBarrier.instance
+        s.afterUpdate={check(barrier.state().writers>0 && barrier.tryExclusive()==null)}
+        photos.beforeDelete={check(barrier.state().writers>0 && barrier.tryExclusive()==null)}
+        try {
+            check(repo.saveObservation(a.copy(photoFileName="new.jpg"),a.updatedAt) is WeatherWriteResult.Updated)
+            check(photos.deleted==listOf("one.jpg"))
+        } finally { s.afterUpdate={}; photos.beforeDelete={} }
+        requireNotNull(barrier.tryExclusive()).close()
+    }
+    test("uncertain weather metadata never deletes old photo") {
+        reset(); s.uncertain=true
+        try {
+            check(repo.deleteObservation(a.id,a) is WeatherWriteResult.Failure)
+            check(photos.deleted.isEmpty() && s.snapshot.observations==listOf(a))
+        } finally { s.uncertain=false }
+        requireNotNull(LocalRestoreWriteBarrier.instance.tryExclusive()).close()
+    }
+    test("weather cleanup cancellation releases outer and nested leases") {
+        reset()
+        val cancelled=java.util.concurrent.CancellationException("fixture")
+        photos.beforeDelete={throw cancelled}
+        try { check(runCatching { repo.deleteObservation(a.id,a) }.exceptionOrNull()===cancelled) }
+        finally { photos.beforeDelete={} }
+        check(photos.deleted.isEmpty())
+        requireNotNull(LocalRestoreWriteBarrier.instance.tryExclusive()).close()
+    }
     println("WeatherRepository: $passed scenarios")
 }

@@ -48,5 +48,53 @@ fun main() {
     test("battery conversion integrates with power budget") { battery("20000","3.7")?.let{estimateFieldPower(it,"10".toBigDecimal(),80)}?.runtimeHours?.compareTo("5.92".toBigDecimal())==0 }
     test("battery exact maximum energy") { battery("100000000","10")?.compareTo("1000000".toBigDecimal())==0 }
     test("battery unsupported precision rejected") { battery("1.1234567","3.7")==null }
+    test("travel boundary and ceiling") {
+        estimateFieldTravel("0.000001".toBigDecimal(), "300".toBigDecimal(), 0) == FieldTravelEstimate(1, 1)
+    }
+    test("travel rejects excess precision and negative scale") {
+        estimateFieldTravel("0.0000001".toBigDecimal(), "1".toBigDecimal(), 0) == null &&
+            estimateFieldTravel("1E+1".toBigDecimal(), "1".toBigDecimal(), 0) == null
+    }
+    test("fuel rate endpoints") {
+        estimateFieldFuel("0".toBigDecimal(), "0.000001".toBigDecimal(), 100) != null &&
+            estimateFieldFuel("1".toBigDecimal(), "0".toBigDecimal(), 0) == null
+    }
+    test("supplies available zero versus absent") {
+        val zero = estimateFieldSupplies("24".toBigDecimal(), 1, "1".toBigDecimal(), "0".toBigDecimal(), 0)
+        val absent = estimateFieldSupplies("24".toBigDecimal(), 1, "1".toBigDecimal(), null, 0)
+        zero?.deficit?.compareTo("1".toBigDecimal()) == 0 && absent?.deficit == null
+    }
+    test("supplies reject invalid availability precision") {
+        estimateFieldSupplies("24".toBigDecimal(), 1, "1".toBigDecimal(), "1.0000000".toBigDecimal(), 0) == null
+    }
+    test("route rejects nonfinite geometry") {
+        estimateFieldRouteBudget(Double.NaN, "1".toBigDecimal(), "10".toBigDecimal(), 0, null, 0) == null &&
+            estimateFieldRouteBudget(Double.POSITIVE_INFINITY, "1".toBigDecimal(), "10".toBigDecimal(), 0, null, 0) == null
+    }
+    test("return budget rejects overflow and impossible estimate") {
+        compareFieldReturnBudget(FieldTravelEstimate(0, Long.MAX_VALUE), 1, 1) == null &&
+            compareTripToPlan(FieldTravelEstimate(2, 1), 5) == null
+    }
+    test("money exact maximum and just beyond") {
+        parseFieldMoneyKopecks("1000000000,00") == 100000000000L &&
+            parseFieldMoneyKopecks("1000000000,01") == null
+    }
+    test("expedition rates accept consistent Russian grouping") {
+        listOf("12 500,50", "12\u00A0500,50", "12\u202F500.50").all {
+            ru.dikora.app.data.planner.parseExpeditionRate(it)?.compareTo("12500.50".toBigDecimal()) == 0
+        } && ru.dikora.app.data.planner.parseExpeditionRate("1 000 000") == "1000000".toBigDecimal()
+    }
+    test("expedition rates reject invalid grouping precision and range") {
+        listOf("12 50,50", "1 000\u00A0000", "0 123", "1 000 001", "12 000,12345", "1\t000", "1e3").all {
+            ru.dikora.app.data.planner.parseExpeditionRate(it) == null
+        }
+    }
+    test("grouped expedition rates integrate with resource totals and stock") {
+        val rate = ru.dikora.app.data.planner.parseExpeditionRate("12 500,50")
+        val estimate = ru.dikora.app.data.planner.estimateExpeditionResources(1440, 2, null, null, rate, 10)
+        val stock = ru.dikora.app.data.planner.compareExpeditionStock(estimate?.budget, "30000".toBigDecimal())
+        estimate?.budget?.compareTo("27501.10".toBigDecimal()) == 0 &&
+            stock?.surplus?.compareTo("2498.90".toBigDecimal()) == 0
+    }
     println("TOTAL $count passed")
 }

@@ -137,6 +137,9 @@ import ru.dikora.app.data.planner.summarizeTripDurations
 import ru.dikora.app.data.journal.personalActivitySummary
 import ru.dikora.app.data.journal.recentJournalCalendarMonths
 import ru.dikora.app.data.journal.calculateJournalStatistics
+import ru.dikora.app.data.journal.JournalActivityPeriod
+import ru.dikora.app.data.journal.compareJournalActivity
+import ru.dikora.app.data.journal.journalActivitySource
 import ru.dikora.app.data.journal.calculateHuntingJournalSummary
 import ru.dikora.app.data.journal.selectJournalEvents
 import ru.dikora.app.data.journal.unambiguousJournalOutings
@@ -899,6 +902,14 @@ private fun JournalAnalyticsScreen(
     val busiestMonthCount = recentMonths.maxOfOrNull { it.value } ?: 1
     val calendarMonths = remember(outings, kindFilter, today, zone) { recentJournalCalendarMonths(outings, kindFilter, today, zone) }
     val calendarMax = (calendarMonths.values.maxOrNull() ?: 0).coerceAtLeast(1)
+    var comparisonYear by rememberSaveable { mutableStateOf(today.year.coerceIn(2, 9998)) }
+    var comparisonPeriod by rememberSaveable { mutableStateOf(JournalActivityPeriod.YEAR) }
+    val comparisonSource = remember(outings, kindFilter, zone, today) {
+        journalActivitySource(outings, kindFilter, today, zone)
+    }
+    val comparison = remember(comparisonSource, comparisonYear, comparisonPeriod, today) {
+        compareJournalActivity(comparisonSource.counts, comparisonSource.firstRecordedMonth, comparisonYear, comparisonPeriod, today)
+    }
     val fishResultsByMonth = fishingEvents.groupBy { event ->
         YearMonth.from(Instant.ofEpochMilli(event.occurredAt).atZone(zone).toLocalDate())
     }.toSortedMap(compareByDescending<YearMonth> { it })
@@ -1068,6 +1079,27 @@ private fun JournalAnalyticsScreen(
                             Box(Modifier.fillMaxWidth(count.toFloat() / calendarMax).height(6.dp).background(MaterialTheme.colorScheme.primary, CircleShape))
                         }
                     }
+                }
+            }
+            item {
+                JournalAnalyticsCard(title = "Сравнение годовой и сезонной активности") {
+                    Text("По выбранному виду выездов за всю загруженную историю, независимо от фильтра дат. Только завершённые месяцы в часовом поясе устройства.", style = MaterialTheme.typography.bodySmall)
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
+                        TextButton(enabled = comparisonYear > 2, onClick = { comparisonYear-- }) { Text("Раньше") }
+                        Text(comparisonPeriod.labelFor(comparisonYear), style = MaterialTheme.typography.titleSmall)
+                        TextButton(enabled = comparisonYear < today.year.coerceIn(2, 9998), onClick = { comparisonYear++ }) { Text("Позже") }
+                    }
+                    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        JournalActivityPeriod.entries.forEach { option ->
+                            FilterChip(selected = comparisonPeriod == option, onClick = { comparisonPeriod = option }, label = { Text(option.label) })
+                        }
+                    }
+                    Text("Сравнение с: ${comparisonPeriod.labelFor(comparisonYear - 1)}", style = MaterialTheme.typography.bodySmall)
+                    Text(comparison.summaryRu(), style = MaterialTheme.typography.bodyMedium)
+                    comparison.months.forEach { entry ->
+                        Text("${formatJournalMonth(entry.month)}: ${entry.recorded?.toString() ?: "—"} · ${formatJournalMonth(entry.previousMonth)}: ${entry.previousRecorded?.toString() ?: "—"}", style = MaterialTheme.typography.bodySmall)
+                    }
+                    Text("0 — нет сохранённых записей в доступном диапазоне; — нет истории. Не показатель фактического числа поездок.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
             item {

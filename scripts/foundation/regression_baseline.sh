@@ -6,7 +6,7 @@ root=$(realpath "$1")
 manifest=$(realpath "$2")
 gradle=$(realpath "$3")
 resources=$(realpath "$4")
-HERE=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+HERE=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
 export LC_ALL=C
 TMP=$(mktemp -d "${TMPDIR:-$HERE}/dv-regress.XXXXXX")
 trap 'rm -rf -- "$TMP"' EXIT

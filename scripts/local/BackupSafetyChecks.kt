@@ -128,6 +128,56 @@ fun main() {
         val result = verifyRestoreCheckpoint(dir, manifest, 10) { manifest[0] = RestoreCheckpointFile("a", 1, hash(2)) }
         check(!result.verified)
     } }
+    test("journal paths distinguish absent root and actual journal files") { temp { dir ->
+        val root = dir.resolve("journal").toPath()
+        check(!inspectRestoreJournalPaths(root).anyPresent)
+        Files.createDirectory(root)
+        check(!inspectRestoreJournalPaths(root).anyPresent)
+        Files.write(root.resolve("restore-operation.state.new"), byteArrayOf(1))
+        check(inspectRestoreJournalPaths(root) == RestoreJournalPaths(false, false, true))
+        Files.write(root.resolve("restore-operation.state.bak"), byteArrayOf(2))
+        check(inspectRestoreJournalPaths(root) == RestoreJournalPaths(false, true, true))
+        Files.write(root.resolve("restore-operation.state"), byteArrayOf(3))
+        check(inspectRestoreJournalPaths(root) == RestoreJournalPaths(true, true, true))
+    } }
+    test("journal path access failure is never interpreted as absence") { temp { dir ->
+        val root = dir.toPath()
+        val denied = java.nio.file.AccessDeniedException(root.resolve("restore-operation.state").toString())
+        val result = runCatching { inspectRestoreJournalPaths(root) { path ->
+            if (path == root) restoreAttributes(path) else throw denied
+        } }
+        check(result.exceptionOrNull() === denied)
+    } }
+    test("journal root access failure is not an empty operation") { temp { dir ->
+        val denied = java.nio.file.AccessDeniedException(dir.path)
+        check(runCatching { inspectRestoreJournalPaths(dir.toPath()) { throw denied } }.exceptionOrNull() === denied)
+    } }
+    test("journal root and entries reject symlinks and incorrect types") { temp { dir ->
+        val root = dir.resolve("journal").apply { mkdir() }
+        val target = dir.resolve("unrelated").apply { writeText("keep") }
+        val link = root.resolve("restore-operation.state")
+        Files.createSymbolicLink(link.toPath(), target.toPath())
+        check(runCatching { inspectRestoreJournalPaths(root.toPath()) }.exceptionOrNull() is IOException)
+        check(Files.isSymbolicLink(link.toPath()) && target.readText()=="keep")
+        Files.delete(link.toPath())
+        Files.createDirectory(link.toPath())
+        check(runCatching { inspectRestoreJournalPaths(root.toPath()) }.exceptionOrNull() is IOException)
+        check(runCatching { inspectRestoreJournalPaths(target.toPath()) }.exceptionOrNull() is IOException)
+    } }
+    test("strict sidecar JSON keeps valid nested future fields readable") {
+        guardBackupJson("""[{"id":"a","future":{"nested":[1,true]}}]""", '[')
+        check(runCatching { guardBackupJson("""[{"id":"a","future":{"nested":[1,true]}}]""", '[', maxDepth = 2) }.isFailure)
+    }
+    test("strict route JSON accepts five-level schema and rejects deeper values") {
+        val route = """{"version":1,"routes":[{"id":"a","stops":[{"lat":55.0,"lon":37.0}]}]}"""
+        guardBackupJson(route, '{', maxDepth = 5)
+        check(runCatching { guardBackupJson(route, '{', maxDepth = 4) }.isFailure)
+    }
+    test("sidecar JSON rejects duplicate fields and trailing content") {
+        for (raw in listOf("""[{"id":"a","id":"b"}]""", """[{"id":"a"}] trailing""")) {
+            check(runCatching { guardBackupJson(raw, '[') }.exceptionOrNull() is IOException)
+        }
+    }
     println("Backup safety: $passed scenarios passed, $failed failed")
     check(failed==0)
 }

@@ -1,4 +1,5 @@
 import ru.dikora.app.data.connect.*
+import ru.dikora.app.data.backup.LocalRestoreWriteBarrier
 import java.time.Instant
 import java.nio.file.Files
 import java.io.ByteArrayInputStream
@@ -8,6 +9,11 @@ private fun test(name: String, run: () -> Unit) { run(); passed++; println("PASS
 private fun reject(run: () -> Unit) { check(runCatching(run).isFailure) }
 private fun gpx(body: String, version: String="1.1")="<gpx xmlns=\"http://www.topografix.com/GPX/${version.replace('.','/')}\" version=\"$version\">$body</gpx>".toByteArray()
 private val fixture=gpx("""<trk><name>Гром &amp; Тайга</name><trkseg><trkpt lat="55.0" lon="37.0"><time>2026-01-01T10:00:00Z</time></trkpt><trkpt lat="55.01" lon="37.0"/></trkseg><trkseg><trkpt lat="60" lon="40"/></trkseg></trk><trk><trkseg><trkpt lat="0" lon="0"/></trkseg></trk>""")
+private fun isolatedBackgroundLease(durationMs: Long = 7_200_000, launchMs: Long = 30_000): ConnectBackgroundLease {
+    val barrier = ru.dikora.app.data.backup.RestoreWriteBarrier()
+    return ConnectBackgroundLease(durationMs, launchMs, barrier::tryWriter)
+}
+
 fun main() {
     test("multiple tracks, segments, XML escape, optional time") { val t=parseDogGpx(fixture); check(t.size==2 && t[0].name=="Гром & Тайга" && t[0].segments.size==2 && t[0].pointCount==3); check(t[0].segments[0][0].time==Instant.parse("2026-01-01T10:00:00Z")); check(t[0].lastPoint.time==null) }
     test("segment gaps excluded from distance") { check(parseDogGpx(fixture)[0].distanceMeters in 1110.0..1113.0) }
@@ -201,22 +207,22 @@ fun main() {
         test("backup cancellation leaves no partial restored store") { val dir=java.io.File(backupRoot,"cancel"); var n=0; reject { ConnectStore(dir).restore(ByteArrayInputStream(bytes)){if(++n==2) error("cancelled")} }; check(!dir.exists() && backupRoot.listFiles()!!.none{it.name.startsWith("connect-restore-")}) }
     } finally { backupRoot.deleteRecursively() }
     test("background lease single owner and claim exactly once") {
-        val g=ConnectBackgroundLease(); val a=g.reserve("dog",100)!!; check(g.reserve("other",101)==null); check(!g.active(a.id,101)); check(!g.claim("wrong",101)); check(g.claim(a.id,101)); check(!g.claim(a.id,102)); check(g.active(a.id,102))
+        val g=isolatedBackgroundLease(); val a=g.reserve("dog",100)!!; check(g.reserve("other",101)==null); check(!g.active(a.id,101)); check(!g.claim("wrong",101)); check(g.claim(a.id,101)); check(!g.claim(a.id,102)); check(g.active(a.id,102))
     }
     test("background lease rejects late or backwards launch") {
-        val g=ConnectBackgroundLease(); val a=g.reserve("dog",100)!!; check(!g.claim(a.id,99)); check(!g.claim(a.id,30_100)); check(g.release(a.id)); check(g.current()==null)
+        val g=isolatedBackgroundLease(); val a=g.reserve("dog",100)!!; check(!g.claim(a.id,99)); check(!g.claim(a.id,30_100)); check(g.release(a.id)); check(g.current()==null)
     }
     test("background lease expiry uses monotonic elapsed time") {
-        val g=ConnectBackgroundLease(1000,100); val a=g.reserve("dog",10)!!; check(g.claim(a.id,11)); check(g.active(a.id,1009)); check(!g.active(a.id,1010)); check(!g.active(a.id,9))
+        val g=isolatedBackgroundLease(1000,100); val a=g.reserve("dog",10)!!; check(g.claim(a.id,11)); check(g.active(a.id,1009)); check(!g.active(a.id,1010)); check(!g.active(a.id,9))
     }
     test("background lease stop before claim rejects pending secret") {
-        val g=ConnectBackgroundLease(); val a=g.reserve("dog",0)!!; check(g.stop(a.id)); check(!g.claim(a.id,1)); check(!g.active(a.id,1)); check(g.reserve("other",1)==null); check(g.release(a.id)); check(g.reserve("other",2)!=null)
+        val g=isolatedBackgroundLease(); val a=g.reserve("dog",0)!!; check(g.stop(a.id)); check(!g.claim(a.id,1)); check(!g.active(a.id,1)); check(g.reserve("other",1)==null); check(g.release(a.id)); check(g.reserve("other",2)!=null)
     }
     test("background lease stopped callbacks cannot affect new session") {
-        val g=ConnectBackgroundLease(); val a=g.reserve("dog",0)!!; check(g.claim(a.id,1)); check(g.stop(a.id)); check(!g.active(a.id,2)); check(g.release(a.id)); val b=g.reserve("dog",3)!!; check(g.claim(b.id,4)); check(!g.stop(a.id)); check(!g.release(a.id)); check(g.active(b.id,5))
+        val g=isolatedBackgroundLease(); val a=g.reserve("dog",0)!!; check(g.claim(a.id,1)); check(g.stop(a.id)); check(!g.active(a.id,2)); check(g.release(a.id)); val b=g.reserve("dog",3)!!; check(g.claim(b.id,4)); check(!g.stop(a.id)); check(!g.release(a.id)); check(g.active(b.id,5))
     }
     test("background lease validates limits and dog id") {
-        reject { ConnectBackgroundLease(0) }; reject { ConnectBackgroundLease(7_200_001) }; reject { ConnectBackgroundLease(100,30_001) }; reject { ConnectBackgroundLease().reserve("../dog",0) }
+        reject { isolatedBackgroundLease(0) }; reject { isolatedBackgroundLease(7_200_001) }; reject { isolatedBackgroundLease(100,30_001) }; reject { isolatedBackgroundLease().reserve("../dog",0) }
     }
     val group=ConnectGroup(linkedMapOf(7L to "dog",8L to "other"))
     fun other(sec:Long,lat:Double=0.0)=TraccarFix(fix(sec,lat,id="other"),3.0)
@@ -683,6 +689,160 @@ fun main() {
             for(i in 0L..1L){val t=now.plusSeconds(i);check(z.observe(sample(t,0.0),t,3.0)==null)}
             val later=now.plusSeconds(31).plusMillis(1); check(z.observe(sample(later,.002),later,3.0)==null)
             val later2=later.plusSeconds(1); check(z.observe(sample(later2,.002),later2,3.0)==null)
+        }
+    }
+    test("restore admission blocks CONNECT profile, history and credential mutations") {
+        val root = Files.createTempDirectory("connect-barrier").toFile()
+        try {
+            val source = ConnectStore(java.io.File(root,"source"))
+            val dog = source.add("Test", DeviceFamily.OTHER, "")
+            source.importTrack(dog.id,fixture)
+            val pref = ConnectDevicePreferences.create("https://test.example", 42, ConnectCadence.BALANCED)
+            source.saveDevicePreferences(dog.id,pref)
+            val profileDir = java.io.File(root,"source/"+dog.id)
+            fun snapshot() = profileDir.listFiles()!!.associate { it.name to it.readBytes().toList() }
+            val before = snapshot()
+            val out = java.io.ByteArrayOutputStream(); source.backup(out)
+            val target = java.io.File(root,"target")
+            val protected = ConnectStore(java.io.File(root,"source"),
+                AesConnectPreferencesProtection(javax.crypto.spec.SecretKeySpec(ByteArray(32),"AES")))
+            requireNotNull(LocalRestoreWriteBarrier.instance.tryExclusive()).use {
+                reject { source.add("Other",DeviceFamily.OTHER,"") }
+                reject { source.edit(dog.id,"Changed",DeviceFamily.OTHER,"") }
+                reject { source.importTrack(dog.id,fixture) }
+                reject { source.deleteEntry(dog.id,source.entries(dog.id).single().key) }
+                reject { source.delete(dog.id) }
+                reject { source.saveDevicePreferences(dog.id,pref) }
+                reject { source.clearDevicePreferences(dog.id) }
+                reject { protected.devicePreferences(dog.id) }
+                reject { ConnectStore(target).restore(ByteArrayInputStream(out.toByteArray())) }
+                check(!target.exists() && before==snapshot() && source.profiles()==listOf(dog))
+            }
+            check(protected.devicePreferences(dog.id)==pref)
+            check(java.nio.ByteBuffer.wrap(java.io.File(profileDir,"device-preferences.bin").readBytes()).int==PROTECTED_PREFS_MAGIC)
+            check(ConnectStore(target).restore(ByteArrayInputStream(out.toByteArray()))==listOf(dog))
+        } finally { root.deleteRecursively() }
+    }
+    test("CONNECT live writer denied before disk mutation") {
+        val root = Files.createTempDirectory("connect-live-barrier").toFile()
+        try {
+            val store = ConnectStore(root)
+            val dog = store.add("Test",DeviceFamily.OTHER,"")
+            val sid = java.util.UUID.randomUUID().toString()
+            val track = DogTrack("Test",listOf(listOf(ConnectPoint(55.0,37.0))))
+            requireNotNull(LocalRestoreWriteBarrier.instance.tryExclusive()).use {
+                reject { store.writeLiveRecording(dog.id,sid,track,0) }
+                check(store.entries(dog.id).isEmpty())
+            }
+            // Failure in a regular write must release admission too.
+            reject { store.delete("bad/id") }
+            requireNotNull(LocalRestoreWriteBarrier.instance.tryExclusive()).close()
+        } finally { root.deleteRecursively() }
+    }
+    test("background admission rejects restore and holds through stopping") {
+        val barrier = LocalRestoreWriteBarrier.instance
+        val g = ConnectBackgroundLease()
+        requireNotNull(barrier.tryExclusive()).use { check(g.reserve("dog", 0) == null) }
+        val a = requireNotNull(g.reserve("dog", 0))
+        try {
+            check(barrier.tryExclusive() == null)
+            check(g.claim(a.id, 1))
+            check(g.stop(a.id))
+            check(!g.expireUnclaimed(a.id, 100_000))
+            check(!g.discardUnclaimed(a.id))
+            check(!g.release("wrong"))
+            check(barrier.tryExclusive() == null)
+        } finally { check(g.release(a.id)) }
+        requireNotNull(barrier.tryExclusive()).close()
+    }
+    test("unclaimed launch expiry releases admission, never a later owner") {
+        val barrier = LocalRestoreWriteBarrier.instance
+        val g = ConnectBackgroundLease(1000, 100)
+        val a = requireNotNull(g.reserve("dog", 10))
+        try {
+            check(!g.expireUnclaimed(a.id, 109))
+            check(g.stop(a.id))
+            check(barrier.tryExclusive() == null)
+            check(g.expireUnclaimed(a.id, 110))
+            check(!g.claim(a.id, 110))
+            requireNotNull(barrier.tryExclusive()).close()
+            val b = requireNotNull(g.reserve("other", 111))
+            try {
+                check(!g.expireUnclaimed(a.id, 1000))
+                check(!g.release(a.id))
+                check(g.claim(b.id, 112))
+                check(barrier.tryExclusive() == null)
+            } finally { check(g.release(b.id)) }
+        } finally { g.release(a.id) }
+        requireNotNull(barrier.tryExclusive()).close()
+    }
+    test("rejected start cannot release a claimed or different owner") {
+        val barrier = LocalRestoreWriteBarrier.instance
+        val g = ConnectBackgroundLease()
+        val a = requireNotNull(g.reserve("dog", 0))
+        check(!g.discardUnclaimed("wrong"))
+        check(g.discardUnclaimed(a.id))
+        requireNotNull(barrier.tryExclusive()).close()
+        val b = requireNotNull(g.reserve("other", 1))
+        try {
+            check(!g.discardUnclaimed(a.id))
+            check(g.claim(b.id, 2))
+            check(!g.discardUnclaimed(b.id))
+            check(barrier.tryExclusive() == null)
+        } finally { check(g.release(b.id)) }
+        requireNotNull(barrier.tryExclusive()).close()
+    }
+    test("claimed duration expiry never proves quiescence") {
+        val barrier = LocalRestoreWriteBarrier.instance
+        val g = ConnectBackgroundLease(100, 10)
+        val a = requireNotNull(g.reserve("dog", 0))
+        try {
+            check(g.claim(a.id, 1))
+            check(!g.active(a.id, 100))
+            check(!g.expireUnclaimed(a.id, 100))
+            check(barrier.tryExclusive() == null)
+        } finally { check(g.release(a.id)) }
+        requireNotNull(barrier.tryExclusive()).close()
+    }
+    test("CONNECT symbolic profile and history are rejected without touching targets") {
+        val root = Files.createTempDirectory("connect-links").toFile()
+        try {
+            val store = ConnectStore(java.io.File(root, "store"))
+            val dog = store.add("Dog", DeviceFamily.OTHER, "")
+            val other = java.io.File(root, "other").apply { mkdir() }
+            val external = java.io.File(other, "external.gpx").apply { writeBytes(fixture) }
+            val profile = java.io.File(root, "store/${dog.id}")
+            val link = java.io.File(profile, "history.gpx")
+            Files.createSymbolicLink(link.toPath(), external.toPath())
+            reject { store.entries(dog.id) }
+            reject { store.importTrack(dog.id, fixture) }
+            reject { store.backup(java.io.ByteArrayOutputStream()) }
+            check(external.readBytes().contentEquals(fixture))
+            Files.delete(link.toPath())
+            val alias = java.io.File(root, "store/alias")
+            Files.createSymbolicLink(alias.toPath(), other.toPath())
+            reject { store.profiles() }
+            reject { store.delete("alias") }
+            check(external.isFile)
+        } finally { root.deleteRecursively() }
+    }
+    test("CONNECT invalid existing root is not an empty store") {
+        val root = Files.createTempDirectory("connect-invalid-root").toFile()
+        try {
+            val invalid = java.io.File(root, "store").apply { writeText("keep") }
+            val store = ConnectStore(invalid)
+            reject { store.profiles() }
+            reject { store.add("Dog", DeviceFamily.OTHER, "") }
+            check(invalid.readText() == "keep")
+        } finally { root.deleteRecursively() }
+    }
+    test("bounded CONNECT reader rejects impossible stream counts") {
+        for (count in listOf(-2, 0, 100)) {
+            val input = object : java.io.InputStream() {
+                override fun read(): Int = -1
+                override fun read(b: ByteArray, off: Int, len: Int): Int = count
+            }
+            reject { readBoundedConnect(input, 1, 8) }
         }
     }
     println("$passed checks passed")

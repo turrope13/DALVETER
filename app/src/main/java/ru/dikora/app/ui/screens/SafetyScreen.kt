@@ -87,7 +87,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import ru.dikora.app.data.safety.obsoleteSafetyReminderIds
 import ru.dikora.app.data.safety.SafetyChecklistGroup
 import ru.dikora.app.data.safety.SafetyChecklistItem
 import ru.dikora.app.data.safety.SafetyChecklistKind
@@ -154,16 +153,11 @@ fun SafetyScreen(
     suspend fun refresh() = refreshMutex.withLock {
         when (val result = withContext(Dispatchers.IO) { repository.load() }) {
             is SafetyLoadResult.Success -> {
-                val obsolete = obsoleteSafetyReminderIds(snapshot?.plans.orEmpty(), result.snapshot.plans)
+                val previousPlans = snapshot?.plans.orEmpty()
                 snapshot = result.snapshot
                 loadError = null
                 reminderState = withContext(Dispatchers.IO) {
-                    var cancelledAll = true
-                    obsolete.forEach { id ->
-                        if (runCatching { reminderScheduler.cancel(id) }.isFailure) cancelledAll = false
-                    }
-                    val scheduled = reminderScheduler.scheduleAll(result.snapshot.plans)
-                    if (cancelledAll) scheduled else SafetyReminderState.SYSTEM_UNAVAILABLE
+                    reminderScheduler.reconcile(previousPlans, repository::load)
                 }
             }
             is SafetyLoadResult.Failure -> {
@@ -322,6 +316,11 @@ fun SafetyScreen(
                     onAdd = { checklistToAdd = it },
                     onEdit = { kind, item -> checklistItemToEdit = kind to item },
                     onDelete = { kind, item -> mutate({ repository.deleteChecklistItem(kind, item.id, item) }) },
+                    onAddBackup = {
+                        snapshot?.checklists?.let { baseline ->
+                            mutate({ repository.addBackupRouteChecklistItems(baseline) })
+                        }
+                    },
                     onRestore = { restoreBaseline = snapshot?.checklists }
                 )
                 SafetySection.GUIDES -> SafetyGuidesSection()
@@ -570,8 +569,10 @@ private fun SafetyContactDialog(contact: SafetyContact?, onDismiss: () -> Unit, 
 }
 
 @Composable
-private fun ColumnScope.ChecklistsSection(groups: List<SafetyChecklistGroup>, busy: Boolean, onToggle: (SafetyChecklistKind, SafetyChecklistItem) -> Unit, onAdd: (SafetyChecklistKind) -> Unit, onEdit: (SafetyChecklistKind, SafetyChecklistItem) -> Unit, onDelete: (SafetyChecklistKind, SafetyChecklistItem) -> Unit, onRestore: () -> Unit) {
+private fun ColumnScope.ChecklistsSection(groups: List<SafetyChecklistGroup>, busy: Boolean, onToggle: (SafetyChecklistKind, SafetyChecklistItem) -> Unit, onAdd: (SafetyChecklistKind) -> Unit, onEdit: (SafetyChecklistKind, SafetyChecklistItem) -> Unit, onDelete: (SafetyChecklistKind, SafetyChecklistItem) -> Unit, onAddBackup: () -> Unit, onRestore: () -> Unit) {
     Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = DikoraTokens.pageGutter)) {
+        Text("Общий чек-лист безопасности для всех поездок. Резервные пункты можно добавить без сброса отметок.", style = MaterialTheme.typography.bodySmall)
+        TextButton(enabled = !busy, onClick = onAddBackup) { Text("Добавить недостающие резервные пункты") }
         TextButton(enabled = !busy, onClick = onRestore, modifier = Modifier.align(Alignment.End)) { Icon(painterResource(R.drawable.dv_action_refresh), null, Modifier.size(17.dp)); Spacer(Modifier.width(4.dp)); Text("Восстановить стандартные") }
         groups.sortedBy { it.kind.ordinal }.forEach { group ->
             Card(Modifier.fillMaxWidth().padding(bottom = 10.dp), shape = DikoraTokens.cardRadius, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {

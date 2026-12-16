@@ -1,0 +1,52 @@
+# ANDROID-VALIDATION-004
+
+[Report](reports/2026-12-16_ANDROID_VALIDATION_004.md). Third APK PASS; 4/4 SDK downloads PASS; tests blocked by Gradle runtime dependency HTTP 429. CI mirror, persistent dependency caches, diagnostic artifact upload configured. New run pending. Original UI test unresolved; native AI/device NOT_RUN.
+
+## Current diagnosis
+- [ANDROID_THEME_TRIAGE_001](reports/2026-12-16_ANDROID_THEME_TRIAGE_001.md): potential asynchronous theme assertion race; unconfirmed. Current Android CI [49723545212](https://github.com/turrope13/DALVETER/actions/runs/49723545212) in progress on 16a7056e7c23c9266417afc26a20d2c79fc4875e.
+
+## Prior verified evidence and outstanding gates
+- All 13 archived parallel packages adapted in working branch, not yet release-accepted or merged.
+- Host CI 49633156812: 8/8 jobs and 44/44 named groups passed on b15bfdb24bd098f10ddf782892336244f8b73c53. Later global storage source host run 49715194004 succeeded; individual groups not recounted.
+- Semgrep passed on historical source. Historical Detekt 14073/14037, 11 rule budgets exceeded; MobSFscan android_task_hijacking2 unresolved. Current source static/security acceptance not established.
+- Android run 49719475173: assembly passed, 1243 passed / 1 failed / 1 skipped of 1245. Run 49721220902: APK verified, 702 test failures amid Maven 429. Run 49722550566: APK verified, SDK 4/4 verified, tests blocked before execution by runtime dependency 429. Current run introduces fixed Maven mirror and persistent caches, plus diagnostic APK/test report upload.
+- Native AI build, real emulator/phone validation, release signing and RuStore acceptance NOT_RUN. Debug builds authorized 2026-12-16; no publication or paid resources. PR5 remains working integration branch.
+
+## ANDROID-THEME-SYNC-002
+- [Report](reports/2026-12-16_ANDROID_THEME_SYNC_002.md). Run 49723545212: 1238 PASS, 6 FAIL, 1 skipped of 1245. Maven mirror/cache verified; APK and XML uploaded. Theme test now waits for confirmed UI state and asserts persisted setting. Conditional isolated Compose tests added; no full-suite bypass. New CI pending.
+
+## 2026-12-16 — release roadmap refresh
+- Android no-native run 49725692625 SUCCESS on 1381af9079c09ea61fb11ee0ac525ea0ef9265b5; test suite successful, exact XML counts not recounted. APK 16966825950, reports 16965284909.
+- Native ARM64 run 49726305733 SUCCESS on fef1229f74207641e36865d8aa5145d6c2bf23dc; pinned llama.cpp, native policy, assembly, JNI and 16KB alignment passed; artifact 16966184613. Inference/device NOT_RUN. PR6 not merged.
+- Detekt 49725692737 FAIL 14074/14037; current merged candidate not established.
+- [Updated 14-gate roadmap](../docs/RELEASE_ROADMAP_2026-12-16.md). Next: integration review and evidence aggregation, security, emulator smoke, data recovery, map and AI device checks.
+
+## INTEGRATION-CANDIDATE-001
+- New candidate branch development/release-integration-20261216; source parents f11d049254f1a454a4ee85d821093ad302a5478a, 704388cdec4ca87ea7a1d7a96cc8ae87e993c26b, fef1229f74207641e36865d8aa5145d6c2bf23dc. [Integration report](reports/2026-12-16_INTEGRATION_CANDIDATE_001.md). CI pending, no changes to main. Next: same-SHA validation and security gate repairs.
+
+## TOOL-DISCOVERY-POLICY-001
+Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandatory discovery, verification, integration and real use of free tools. No installs or application code changes in this documentation cycle. Historical records retained. CI on 1102ae8b93dd7139fe9370845480774dc9bd4ac5 unaffected.
+
+## WORKFLOW-POLICY-001
+- [Report](reports/2026-12-16_WORKFLOW_POLICY_001.md): dedicated debug CI exact command policy, source-only restrictions retained. New regression/preflight pending. Existing Android/native runs not restarted by these paths.
+
+## EMULATOR-SMOKE-001
+- Native candidate run 49727779548 SUCCESS, artifact 16967331672. Preflight 49728369278 SUCCESS, 26 workflows zero policy findings, 13 policy tests and 94 research tests. Semgrep 49728369296 PASS. Dedicated emulator smoke workflow added, selector tests and screenshots/log evidence; actual execution pending. [Report](reports/2026-12-16_EMULATOR_SMOKE_001.md).
+
+## GEAR-STORAGE-REVIEW-004 / SECURITY-GATES-002
+- Integrated Android run 49727779610 SUCCESS, 1244 passed, 0 errors/failures, 1 skipped, 1245 total. Native 49727779548 SUCCESS. Emulator pending; preflight policy 14/14, 27 workflows 0 findings, Actionlint SC2129 open. GEAR decoder refactor and malformed-row regression, MobSF diagnostic locations, new CI pending. [Report](reports/2026-12-16_GEAR_STORAGE_REVIEW_004.md).
+
+## DETEKT-DIFF-001
+- Detekt 49729202920: 14071/14037, 13 rule budgets exceeded. Added per-file/rule comparison and evidence artifacts, six tests; new CI pending. MobSFscan location confirmed manifest line 1; open risk. Android/native and emulator runs ongoing. [Report](reports/2026-12-16_DETEKT_DIFF_001.md).
+
+## EMULATOR-SMOKE-002
+- First emulator run 49728949065 PASS (7 scenarios; artifact 16967198958). GEAR Android run 49729202926 PASS 1245/1246, 1 skipped, 0 failures; native 49729202955 PASS artifact 16968375521. Extended smoke to 13 intended captures including offline radio settings and module navigation; SC2129 repaired. New CI pending. [Report](reports/2026-12-16_EMULATOR_SMOKE_002.md).
+
+## PACKAGED-MANIFEST-001
+- Added actual diagnostic APK manifest extraction, component policy tests and signature verification evidence. New Android CI pending. Legacy MobSF finding still open. [Report](reports/2026-12-16_PACKAGED_MANIFEST_001.md).
+
+## INTEGRATION-SECURITY-002
+- Storage Android 1246 PASS/1247, host PASS; map host 8/8 PASS. Integrated source changes in candidate, Detekt still FAIL. Restricted two debug activity exports; raw AAPT2 affinity evidence added, emulator diagnostics improved. Combined checks pending. [Report](reports/2026-12-16_INTEGRATION_SECURITY_002.md).
+
+## RELEASE-GATE-TRIAGE-003
+- [Report](reports/2026-12-16_RELEASE_GATE_TRIAGE_003.md). Base Android 1246 PASS / 1247, one skipped; affinity decoder discrepancy confirmed by AAPT2, strict reconciliation and ten regression cases added. Emulator 8/13 PASS then 09-knowledge FAIL; independent failure evidence added, cause unresolved. MobSFscan/Detekt/ktlint remain FAIL. New CI pending; PR #10 not integrated.

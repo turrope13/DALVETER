@@ -1,0 +1,26 @@
+name: DALVETER workflow lint
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-workflow-lint-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  actionlint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned actionlint
+        env:
+          GOTOOLCHAIN: local
+        run: |
+          command -v go
+          GOBIN="$RUNNER_TEMP/bin" go install github.com/rhysd/actionlint/cmd/actionlint@03d0035246f3e81f36aed592ffb4bebf33a03106
+      - name: Check workflow syntax
+        run: |
+          "$RUNNER_TEMP/bin/actionlint" -version
+          "$RUNNER_TEMP/bin/actionlint" -color

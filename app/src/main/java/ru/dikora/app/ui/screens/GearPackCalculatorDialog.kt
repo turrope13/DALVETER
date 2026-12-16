@@ -19,6 +19,8 @@ internal fun GearPackCalculatorDialog(kit: GearKit, items: List<GearItem>, unres
     var participants by remember(kit.id, initialParticipants) { mutableStateOf(initialParticipants?.takeIf { it in 1..1000 }?.toString().orEmpty()) }
     var groupLimit by remember(kit.id) { mutableStateOf("") }
     val ids = kit.itemIds.distinct()
+    var packedCounts by remember(kit.id, ids) { mutableStateOf(emptyMap<String, String>()) }
+    val positionNumbers = remember(ids) { packingPositionNumbers(ids) }
     val grouped = remember(items) { items.distinct().groupBy { it.id } }
     fun weightText(id: String): String = weights[id] ?: grouped[id]?.singleOrNull()?.takeIf { id.isNotBlank() && it.quantity >= 0 }?.care?.unitGrams?.toString().orEmpty()
     val today = LocalDate.now()
@@ -32,6 +34,9 @@ internal fun GearPackCalculatorDialog(kit: GearKit, items: List<GearItem>, unres
     val estimate = if (parsed.values.any { it == null }) null
         else estimateGearPack(kit, items, parsed.mapValues { it.value!! })
     val linesById = estimate?.lines?.associateBy { it.id }.orEmpty()
+    val packing = estimate?.let { current ->
+        reviewGearPackingProgress(current, packedCounts.filterKeys { it in linesById }, unresolvedKitCount)
+    }
     val limit = parseGearUnsignedInput(weightLimit, 9, 100_000_000)
     val review = estimate?.let { if (weightLimit.isEmpty() || limit != null) reviewGearPacking(it, limit, unresolvedKitCount) else null }
     fun kg(grams: Long) = BigDecimal.valueOf(grams, 3).stripTrailingZeros().toPlainString() + " кг"
@@ -46,12 +51,33 @@ internal fun GearPackCalculatorDialog(kit: GearKit, items: List<GearItem>, unres
                     Text("Текущий известный вес: ${kg(it.knownGrams)} · ${it.units} шт.", style = MaterialTheme.typography.titleSmall)
                     if (it.completeGrams == null || unresolvedKitCount > 0) Text("Итог пока неполный", style = MaterialTheme.typography.bodySmall)
                 }
+                packing?.let { progress ->
+                    HorizontalDivider()
+                    Text("Контроль упаковки", style = MaterialTheme.typography.titleSmall)
+                    Text("Отмечайте фактически уложенное количество. Отметки действуют до закрытия окна и не списывают остатки.", style = MaterialTheme.typography.bodySmall)
+                    Text("Подтверждено: ${progress.packedUnits} из ${estimate?.units ?: 0L} шт. · Осталось подтвердить: ${progress.remainingUnits} шт.")
+                    Text("Известный вес уложенного: ${kg(progress.knownPackedGrams)}")
+                    if (packedCounts.isNotEmpty()) TextButton(onClick = { packedCounts = emptyMap() }) { Text("Сбросить все отметки") }
+                    if (progress.completePackedGrams == null) Text("Полный вес уложенного не рассчитан.", style = MaterialTheme.typography.bodySmall)
+                    if (progress.invalidIds.isNotEmpty()) Text("Проверьте отметки упаковки: ${progress.invalidIds.size} поз. Они не включены в подтверждённое количество.", color = MaterialTheme.colorScheme.error)
+                    when {
+                        progress.allPacked -> Text("Все запланированные единицы уложены.", style = MaterialTheme.typography.titleSmall)
+                        unresolvedKitCount > 0 -> Text("Комплектность не подтверждена: есть недоступные комплекты.", color = MaterialTheme.colorScheme.error)
+                        progress.remainingUnits > 0 -> Text("Ещё нужно уложить или проверить:", style = MaterialTheme.typography.titleSmall)
+                        else -> Unit
+                    }
+                    progress.remainingById.forEach { (id, count) ->
+                        val line = linesById[id]
+                        Text("Позиция №${positionNumbers.getValue(id)} · ${line?.name ?: "Недоступная позиция"} · $count шт.", style = MaterialTheme.typography.bodySmall)
+                    }
+                    HorizontalDivider()
+                }
                 if (ids.isEmpty()) Text("Комплект пуст.")
                 Text("Проверка дат по $horizon включительно (календарь устройства).", style = MaterialTheme.typography.bodySmall)
                 ids.forEach { id ->
                     val matches = grouped[id].orEmpty()
                     val item = matches.singleOrNull()?.takeIf { id.isNotBlank() && it.quantity >= 0 }
-                    Text(item?.name ?: "Недоступная позиция", style = MaterialTheme.typography.titleSmall)
+                    Text("№${positionNumbers.getValue(id)} · ${item?.name ?: "Недоступная позиция"}", style = MaterialTheme.typography.titleSmall)
                     Text(if (item == null) "Нет однозначной записи инвентаря" else "В наличии: ${item.quantity} · ${item.condition.label}", style = MaterialTheme.typography.bodySmall)
                     OutlinedTextField(quantities[id] ?: "1", { quantities = quantities + (id to it.take(7)) },
                         label = { Text("Взять, шт.") }, singleLine = true, modifier = Modifier.fillMaxWidth())
@@ -65,6 +91,24 @@ internal fun GearPackCalculatorDialog(kit: GearKit, items: List<GearItem>, unres
                     }
                     linesById[id]?.shortage?.takeIf { it > 0 }?.let {
                         Text("Не хватает: $it шт.", color = MaterialTheme.colorScheme.error)
+                    }
+                    val requested = parsed[id]?.quantity
+                    val packedText = packedCounts[id] ?: "0"
+                    if ((requested ?: 0) > 0 || packedText != "0") {
+                        val invalidPacked = packing?.invalidIds?.contains(id) == true
+                        val positionLabel = "№${positionNumbers.getValue(id)} · " + (item?.name ?: "Недоступная позиция")
+                        OutlinedTextField(packedText, { packedCounts = packedCounts + (id to it.take(7)) },
+                            label = { Text("Уложено, шт. · $positionLabel") },
+                            singleLine = true, isError = invalidPacked, modifier = Modifier.fillMaxWidth())
+                        if (invalidPacked) Text("Введите целое число от 0 до запланированного количества в пределах известного остатка. При неизвестном остатке можно подтвердить только 0.", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+                        if (requested != null && requested > 0 && item != null && item.quantity >= requested && packedText != requested.toString()) {
+                            TextButton(onClick = { packedCounts = packedCounts + (id to requested.toString()) }) {
+                                Text("Уложено всё: $positionLabel · $requested шт.")
+                            }
+                        }
+                        if (packedText != "0") TextButton(onClick = { packedCounts = packedCounts - id }) {
+                            Text("Снять отметку: $positionLabel")
+                        }
                     }
                     HorizontalDivider()
                 }
@@ -121,7 +165,7 @@ internal fun GearPackCalculatorDialog(kit: GearKit, items: List<GearItem>, unres
                         Text("Что проверить перед выездом", style = MaterialTheme.typography.titleSmall)
                         if (details.shortages.isNotEmpty()) Text("Не хватает:", color = MaterialTheme.colorScheme.error)
                         details.shortages.forEach { line -> Text("${line.name} · ещё ${line.shortage} шт.") }
-                        if (details.unknownStock.isNotEmpty()) Text("Неизвестный остаток: ${details.unknownStock.joinToString { it.name + " · " + it.id.take(8) }}")
+                        if (details.unknownStock.isNotEmpty()) Text("Неизвестный остаток: ${details.unknownStock.joinToString { "№" + positionNumbers.getValue(it.id) + " · " + it.name }}")
                         if (details.unknownWeight.isNotEmpty()) Text("Без веса: ${details.unknownWeight.joinToString { it.name }}")
                         if (details.conditionIssues.isNotEmpty()) Text("Проверить состояние: ${details.conditionIssues.joinToString { it.name + " · " + it.condition?.label.orEmpty() }}")
                     }
