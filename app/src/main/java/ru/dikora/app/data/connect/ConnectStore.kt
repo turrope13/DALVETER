@@ -114,7 +114,7 @@ class ConnectStore(private val root: File, private val protection: ConnectPrefer
         require(a.isRegularFile && a.size() in 1..CONNECT_MAX_BYTES.toLong())
         val key=cacheKey(file)
         counts[key]?.let { if(it.size==a.size() && it.modified==a.lastModifiedTime() && it.key==a.fileKey()) return it.points }
-        val count=parseDogGpx(readFile(file)).sumOf { it.pointCount }
+        val count=parseSavedDogGpx(readFile(file)).sumOf { it.pointCount }
         counts[key]=CountStamp(a.size(),a.lastModifiedTime(),a.fileKey(),count)
         return count
     }
@@ -126,7 +126,7 @@ class ConnectStore(private val root: File, private val protection: ConnectPrefer
     fun importTrack(id: String, bytes: ByteArray, check: () -> Unit = {}): List<DogTrack> = writing {
         val dir=directory(id); require(File(dir,"profile.bin").isFile); val tracks=parseDogGpx(bytes,check); val existing=files(dir)
         val digest=hash(bytes); val old=mutableListOf<DogTrack>(); var duplicate=false
-        existing.forEach { f -> check(); val original=readFile(f,check); if(hash(original).contentEquals(digest)) duplicate=true; old.addAll(parseDogGpx(original,check)) }
+        existing.forEach { f -> check(); val original=readFile(f,check); if(hash(original).contentEquals(digest)) duplicate=true; old.addAll(parseSavedDogGpx(original,check)) }
         if(duplicate) return@writing old.toList()
         require(existing.size<CONNECT_MAX_SESSIONS) { "Лимит файлов истории достигнут" }; require(old.sumOf{it.pointCount}+tracks.sumOf{it.pointCount}<=CONNECT_MAX_HISTORY_POINTS) { "Лимит точек истории достигнут" }
         val next=(existing.mapNotNull{it.name.removePrefix("session-").removeSuffix(".gpx").toIntOrNull()}.maxOrNull()?:0)+1
@@ -146,12 +146,12 @@ class ConnectStore(private val root: File, private val protection: ConnectPrefer
         val bytes=encodeLiveGpx(track); require(bytes.size<=CONNECT_MAX_BYTES)
         checkActive(); atomic(target) { it.write(bytes) }; rememberCount(target,track.pointCount)
     }
-    fun entries(id: String, check: () -> Unit = {}): List<ConnectHistoryEntry> = synchronized(lock) { files(directory(id)).map { ConnectHistoryEntry(it.name,parseDogGpx(readFile(it,check),check)) } }
+    fun entries(id: String, check: () -> Unit = {}): List<ConnectHistoryEntry> = synchronized(lock) { files(directory(id)).map { ConnectHistoryEntry(it.name,parseSavedDogGpx(readFile(it,check),check)) } }
     fun latestPosition(dog: DogProfile, check: () -> Unit = {}): HistoricalDogPosition? = synchronized(lock) {
         var latest: HistoricalDogPosition? = null
         for (file in files(directory(dog.id))) {
             check()
-            val current = latestHistoricalPosition(dog, listOf(ConnectHistoryEntry(file.name, parseDogGpx(readFile(file,check),check)))) ?: continue
+            val current = latestHistoricalPosition(dog, listOf(ConnectHistoryEntry(file.name, parseSavedDogGpx(readFile(file,check),check)))) ?: continue
             val before = latest?.point?.time
             val after = current.point.time
             if (latest == null || (before == null) || (after != null && !after.isBefore(before))) latest = current

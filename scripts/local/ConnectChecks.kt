@@ -55,6 +55,25 @@ fun main() {
     val root=Files.createTempDirectory("connect-test").toFile()
     try {
         val store=ConnectStore(root); val dog=store.add("Гром",DeviceFamily.GARMIN,"TT25")
+        test("new ambiguous GPX leaves previously accepted sessions intact and readable") {
+            val legacyRoot = Files.createTempDirectory("connect-legacy-gpx-test").toFile()
+            try {
+                val legacy = ConnectStore(legacyRoot)
+                val profile = legacy.add("Legacy", DeviceFamily.GARMIN, "TT25")
+                val ambiguous = gpx("<trk><name>First</name><name>Second</name><trkseg>" +
+                    "<trkpt lat='55' lon='37'><time>2026-01-01T10:00:00Z</time>" +
+                    "<time>2026-01-01T11:00:00Z</time></trkpt></trkseg></trk>")
+                val directory = java.io.File(legacyRoot, profile.id)
+                val file = java.io.File(directory, "history.gpx")
+                file.writeBytes(ambiguous)
+                check(legacy.entries(profile.id).single().tracks.single().lastPoint.time == Instant.parse("2026-01-01T11:00:00Z"))
+                val before = directory.list()!!.sorted()
+                reject { legacy.importTrack(profile.id, ambiguous) }
+                check(directory.list()!!.sorted() == before && file.readBytes().contentEquals(ambiguous))
+                check(legacy.importTrack(profile.id, fixture).size == 3)
+                check(file.readBytes().contentEquals(ambiguous))
+            } finally { legacyRoot.deleteRecursively() }
+        }
         test("profile persistent across instances") { check(ConnectStore(root).profiles().single()==dog) }
         test("profile rejects trailing bytes and oversized content without altering file") {
             val file=java.io.File(root,dog.id+"/profile.bin"); val original=file.readBytes()

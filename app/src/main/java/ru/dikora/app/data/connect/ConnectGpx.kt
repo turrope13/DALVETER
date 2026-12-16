@@ -25,7 +25,14 @@ fun readConnectBytes(input: InputStream, check: () -> Unit = {}): ByteArray {
     return out.toByteArray()
 }
 /** GPX 1.0/1.1 tracks only; preserve segment breaks and optional timestamps. Never infer live status. */
-fun parseDogGpx(bytes: ByteArray, check: () -> Unit = {}): List<DogTrack> {
+fun parseDogGpx(bytes: ByteArray, check: () -> Unit = {}): List<DogTrack> =
+    parseDogGpx(bytes, check, rejectDuplicateFields = true)
+
+// Older versions accepted these documents. Keep existing sessions readable without rewriting them.
+internal fun parseSavedDogGpx(bytes: ByteArray, check: () -> Unit = {}): List<DogTrack> =
+    parseDogGpx(bytes, check, rejectDuplicateFields = false)
+
+private fun parseDogGpx(bytes: ByteArray, check: () -> Unit, rejectDuplicateFields: Boolean): List<DogTrack> {
     require(bytes.size in 1..CONNECT_MAX_BYTES) { "Пустой или слишком большой GPX" }
     val xml = Charsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(bytes)).toString().removePrefix("\uFEFF")
     require(!xml.contains("<!DOCTYPE") && !xml.contains("<!ENTITY")) { "DTD и сущности запрещены" }
@@ -47,12 +54,12 @@ fun parseDogGpx(bytes: ByteArray, check: () -> Unit = {}): List<DogTrack> {
                 n=="trkseg" && parent=="gpx/trk" -> { require(++totalSegments<=2000); segment=mutableListOf() }
                 n=="trkpt" && parent=="gpx/trk/trkseg" -> { require(++count<=MAX_POINTS); point=ConnectPoint(a.getValue("lat").toDouble(), a.getValue("lon").toDouble()) }
                 n=="name" && parent=="gpx/trk" -> {
-                    require(!hasTrackName) { "Повтор названия трека GPX" }
+                    require(!rejectDuplicateFields || !hasTrackName) { "Повтор названия трека GPX" }
                     hasTrackName = true
                     capture = StringBuilder()
                 }
                 n=="time" && parent=="gpx/trk/trkseg/trkpt" -> {
-                    require(requireNotNull(point).time == null) { "Повтор времени точки GPX" }
+                    require(!rejectDuplicateFields || requireNotNull(point).time == null) { "Повтор времени точки GPX" }
                     capture = StringBuilder()
                 }
             }
