@@ -1,0 +1,30 @@
+name: DALVETER exact Lab asset host only
+on:
+  push:
+    branches: [validation/lab-asset-gate-exact-host-20261217]
+    paths: ['.github/workflows/dalveter-lab-asset-gate-exact-host.yml']
+permissions:
+  contents: read
+jobs:
+  exact-host:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 7c37e447e52ea044cf981aa7b2ab4d698d049d92
+          persist-credentials: false
+      - name: Run exact preflight research commands
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = '7c37e447e52ea044cf981aa7b2ab4d698d049d92'
+          git rev-parse HEAD
+          python3 -m unittest discover -s research -p 'test_*.py' -v
+          python3 research/audit_source_registry.py
+          python3 research/audit_upstream.py
+          python3 research/manifest_policy.py
+          python3 research/release_inventory.py
+          python3 research/audit_android_knowledge_assets.py
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
