@@ -72,4 +72,33 @@ class KnowledgeCollectionBrowseTest {
         assertEquals(listOf("a"), report.rows.map { it.articleId })
         assertEquals(1, report.unopened)
     }
+
+    @Test fun savedSubjectCanMatchAlongsideTitleWithPunctuationAndYoFolding() {
+        val plain = entry("plain", "Полевой блокнот")
+        val tagged = entry("tagged", "Полевой блокнот").let {
+            it.copy(article = it.article.copy(subjects = setOf("Тёмный карман")))
+        }
+        val rows = listOf(plain, tagged)
+        val query = "КАРМАН — блокнот темный"
+        assertEquals(listOf(tagged), searchKnowledge(rows, query))
+        val report = browseCollection(collection("plain", "tagged"), rows, query)
+        assertEquals(listOf("tagged"), report.rows.map { it.articleId })
+        assertEquals(listOf(1), report.rows.map { it.index })
+        assertEquals(2, report.available)
+        assertTrue(browseCollection(collection("plain"), rows, query).rows.isEmpty())
+    }
+
+    @Test fun conflictingArticleCopiesCannotExposeSubjectsButTheSavedIdRemainsSearchable() {
+        val one = entry("conflict", "Чехол").let {
+            it.copy(article = it.article.copy(subjects = setOf("Тёмный карман")))
+        }
+        val two = one.copy(article = one.article.copy(subjects = setOf("Светлый карман")))
+        val articles = listOf(one, two)
+        val saved = collection("conflict")
+        assertTrue(browseCollection(saved, articles, "темный карман").rows.isEmpty())
+        assertTrue(browseCollection(saved, articles, "светлый карман").rows.isEmpty())
+        val byId = browseCollection(saved, articles, "conflict").rows.single()
+        assertEquals(0, byId.index)
+        assertNull(byId.entry)
+    }
 }
