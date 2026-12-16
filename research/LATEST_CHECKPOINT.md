@@ -74,3 +74,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## RELIABILITY-BATCH-001 (isolated candidate)
 - [Report](reports/2026-12-16_RELIABILITY_BATCH_001.md). Multi-module source changes: bounded GGUF and staging reads, staged model file force before publish, cooperative model digest cancellation, no-follow model reads, storage snapshot cancellation and consistency, strict offline evidence/retry, dedicated integrated AI host group. Parent Android and expanded emulator still active at review; new Android/host/Detekt/emulator pending. Main unchanged.
+
+## EXPORT-INTEGRITY-001 (isolated candidate)
+- [Report](reports/2026-12-16_EXPORT_INTEGRITY_001.md). Parent a763a61a0c174f27cc601afe68e7c20fa61f9b06: Android 1258/1259 PASS, zero failures/errors, one skipped; emulator 18/18 PASS; host 9/9 PASS; Detekt FAIL 14042/14037. PNG CRC validation, IDAT ordering and animation rejection; cancellation propagated through export preparation, read and copy. Four new JUnit methods. Android/Detekt pending. No main merge.

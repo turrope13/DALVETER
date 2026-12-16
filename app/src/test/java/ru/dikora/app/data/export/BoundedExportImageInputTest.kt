@@ -43,6 +43,41 @@ class BoundedExportImageInputTest {
         assertTrue(output.size() <= 2)
     }
 
+    @Test fun cancellationAfterSourceReadPreventsWritingPhotoBytes() {
+        var readStarted = false
+        val bytes = byteArrayOf(1, 2, 3)
+        val source = object : DikoraExportSource {
+            override fun isAvailable() = true
+            override fun open(): InputStream = object : ByteArrayInputStream(bytes) {
+                override fun read(b: ByteArray, off: Int, len: Int): Int {
+                    readStarted = true
+                    return super.read(b, off, len)
+                }
+            }
+        }
+        val verified = ValidatedExportImage(ExportImageFormat.JPEG,
+            MessageDigest.getInstance("SHA-256").digest(bytes), bytes.size.toLong())
+        val output = ByteArrayOutputStream()
+        assertThrows(CancellationException::class.java) {
+            ExportImageVerifier.copyIfUnchanged(source, verified, output) {
+                if (readStarted) throw CancellationException()
+            }
+        }
+        assertEquals(0, output.size())
+    }
+
+    @Test fun cancellationBeforePreflightDoesNotOpenSource() {
+        val source = object : DikoraExportSource {
+            override fun isAvailable() = error("Must not inspect")
+            override fun open(): InputStream = error("Must not open")
+        }
+        assertThrows(CancellationException::class.java) {
+            ExportImageVerifier.validate(source, "image/png", "photos/0001.png") {
+                throw CancellationException()
+            }
+        }
+    }
+
     @Test fun cancellationBeforeCopyDoesNotOpenSource() {
         val source = object : DikoraExportSource {
             override fun isAvailable() = true

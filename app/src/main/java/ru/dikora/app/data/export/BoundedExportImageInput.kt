@@ -7,7 +7,8 @@ import java.io.InputStream
 /** Enforces the actual byte budget before buffering or allocating decoded data.
  * A one-byte EOF probe distinguishes an exact-size file from a growing source.
  */
-internal class BoundedExportImageInput(input: InputStream, private val maxBytes: Long) : FilterInputStream(input) {
+internal class BoundedExportImageInput(input: InputStream, private val maxBytes: Long,
+    private val checkCancellation: () -> Unit = {}) : FilterInputStream(input) {
     init { require(maxBytes >= 0L) }
     private var consumed = 0L
     private var failed = false
@@ -26,7 +27,9 @@ internal class BoundedExportImageInput(input: InputStream, private val maxBytes:
 
     override fun read(): Int {
         ensureReadable()
+        checkCancellation()
         val value = readSource { super.read() }
+        checkCancellation()
         if (value !in -1..255) fail("Источник фотографии вернул неверный байт.")
         if (value >= 0) {
             if (consumed == maxBytes) fail("Фотография превышает лимит чтения.")
@@ -41,7 +44,9 @@ internal class BoundedExportImageInput(input: InputStream, private val maxBytes:
         if (length == 0) return 0
         if (consumed == maxBytes) return if (read() == -1) -1 else error("Unreachable")
         val allowed = minOf(length.toLong(), maxBytes - consumed).toInt()
+        checkCancellation()
         val count = readSource { super.read(buffer, offset, allowed) }
+        checkCancellation()
         if (count < -1 || count == 0 || count > allowed) fail("Чтение фотографии остановилось или вернуло неверный размер.")
         if (count > 0) consumed += count
         return count
