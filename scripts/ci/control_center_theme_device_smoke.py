@@ -112,7 +112,9 @@ def main():
     if scale != 2.0:
         raise AssertionError("Android system font scale is not 2.0")
     smoke.launch()
-    smoke.capture("01-guest", smoke.wait_for(lambda t: GUEST in smoke.labels(t), 120))
+    # At font scale 2.0, the first screenshot proves welcome, but the CTA is below the fold.
+    smoke.capture("01-guest", smoke.wait_for(
+        lambda t: "Подготовьтесь к пути" in smoke.labels(t), 120, context="welcome scroll surface"))
     tap_named(GUEST)
     smoke.capture("02-home", smoke.wait_for(smoke.home, context="synthetic guest Home"))
     open_settings_tab()
