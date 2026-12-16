@@ -20,7 +20,7 @@ FIXTURE = Path(__file__).resolve().parents[2] / "research/fixtures/DALVETER_SAF_
 RESTORE = "Восстановить из архива (временно отключено)"
 
 def matches(node, value):
-    return any(field == value or field.startswith((value + "\n", value + ", "))
+    return any(field == value or field.startswith((value + "\n", value + ", ", value + " "))
                for field in (node.get("text", ""), node.get("content-desc", "")))
 
 def button(tree, packages, value, enabled=True):
@@ -52,18 +52,19 @@ def tap(packages, label, timeout=35):
     tap_point(button(root, packages, label))
     return root
 
-def reveal(label, steps=7):
+def reveal(label, steps=12):
     point = None
     for attempt in range(steps + 1):
         root = smoke.wait_for(lambda tree: bool(smoke.labels(tree)), 15)
-        point = button(root, {APP}, label)
+        point = button(root, {APP}, label) or button(root, {APP}, "Создать или проверить архив")
         if point:
             return point
         if attempt < steps:
             # CI pins the display to 1080x2400. Do not scroll or click outside app.
-            smoke.adb("shell", "input", "swipe", "505", "1760", "505", "800", "290")
+            smoke.adb("shell", "input", "swipe", "505", "1700", "505", "1300", "420")
             time.sleep(.45)
-    raise AssertionError(f"Label not visible after bounded scroll: {label}")
+    smoke.capture("03-profile-backup-search-failed", root)
+    raise AssertionError(f"Label not visible after bounded scroll: {label}; app labels={sorted(smoke.labels(root))[:35]!r}")
 
 def saved_places():
     def read():
@@ -129,6 +130,9 @@ def main():
     smoke.tap(guest)
     smoke.wait_for(smoke.home, context="guest home")
     smoke.tap("Профиль")
+    profile = smoke.wait_for(lambda tree: any("Тёмная тема" in value for value in smoke.labels(tree)),
+                             seconds=35, context="actual profile destination")
+    smoke.capture("02-profile-loaded", profile)
     tap_point(reveal("Резервное копирование"))
     root = smoke.wait_for(lambda tree: "Проверить архив" in smoke.labels(tree), context="backup screen")
     if button(root, {APP}, RESTORE, enabled=False) is None or button(root, {APP}, RESTORE) is not None:
@@ -157,4 +161,11 @@ def main():
     }, indent=2), encoding="utf-8")
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception:
+        try:
+            smoke.capture("99-last-window-on-failure", smoke.hierarchy())
+        except (subprocess.SubprocessError, ET.ParseError, AssertionError):
+            pass
+        raise
