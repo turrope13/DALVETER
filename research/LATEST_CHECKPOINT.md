@@ -149,3 +149,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## NATIVE-INPUT-SAFETY-001 (isolated candidate)
 - [Report](reports/2026-12-16_NATIVE_INPUT_SAFETY_001.md). Validate bounded nativeEval input before JNI prefix copy; no full-array pin; remove local path from own model-loading logs. Ten added direct/boundary assertions; exact llama/NDK headers for source compiler and Cppcheck, activate agent-kit integrity. CI on `c869865f2230`: native ASan/UBSan, host/ARM64 JNI syntax and Cppcheck PASS (17 assertions, 10000 random, 11 boundary), Gitleaks/provenance PASS. Research integrity and Actionlint PASS on prior unchanged-workflow SHA. No APK/AAB or main merge; actual device inference NOT_RUN.
+
+## SAFETY-DELIVERY-001 (isolated candidate)
+- [Report](reports/2026-12-16_SAFETY_DELIVERY_001.md). Serialize final reminder validation and notification delivery with existing alarm reconciliation; three additional host scenarios. Base PR #39; Arena #37 offline search and PR #40 WebP remain independent. Host, Detekt and Actionlint pending. Android packaging/device NOT_RUN; main unchanged.
