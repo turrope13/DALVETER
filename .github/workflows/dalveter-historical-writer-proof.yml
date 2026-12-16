@@ -1,0 +1,89 @@
+name: DALVETER historical writer archive proof (source only)
+on:
+  push:
+    branches: [validation/dot-historical-writer-proof-20261216]
+    paths: ['.github/workflows/dalveter-historical-writer-proof.yml', 'research/fixtures/HistoricalBackupWriterProofTest.kt']
+permissions:
+  contents: read
+jobs:
+  historical-archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: proof
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 95667cb491c442c63eb80c8b43929243922cf3d4
+          path: writer
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 776e8aa2e8705a0a8f96d5649a819f7d1f959e30
+          path: reader
+          persist-credentials: false
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: dalveter-gradle-mirror-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('reader/**/*.gradle.kts', 'reader/gradle/**', 'reader/gradle.properties') }}
+      - name: Export with previous writer and verify with current reader without packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          evidence="$root/evidence"
+          mkdir "$evidence"
+          export DALVETER_HISTORY_ZIP="$evidence/previous-writer.dikora"
+          proof_test="$root/proof/research/fixtures/HistoricalBackupWriterProofTest.kt"
+          test_class='ru.dikora.app.data.backup.HistoricalBackupWriterProofTest'
+          check() (
+            cd "$1"
+            revision="$(git rev-parse HEAD)"
+            test "$revision" = "$2"
+            printf '%s %s\n' "$1" "$revision" >> "$evidence/revisions.txt"
+            cp "$proof_test" "app/src/test/java/ru/dikora/app/data/backup/HistoricalBackupWriterProofTest.kt"
+            git diff --quiet HEAD -- app/src/main
+            args=(--no-daemon --console=plain -PdalveterNativeAi=false
+              -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+              :app:testDebugUnitTest --tests "$test_class.$3")
+            bash gradlew "${args[@]}" --dry-run | tee "$evidence/$1-graph.txt"
+            grep -q '^:app:testDebugUnitTest SKIPPED$' "$evidence/$1-graph.txt"
+            if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$evidence/$1-graph.txt"; then
+              exit 1
+            fi
+            bash scripts/ci/cache-robolectric-sdks.sh
+            status=0
+            bash gradlew "${args[@]}" || status=$?
+            test ! -d app/build/outputs/apk
+            test ! -d app/build/outputs/bundle
+            xml="app/build/test-results/testDebugUnitTest/TEST-$test_class.xml"
+            if [ -f "$xml" ]; then cp "$xml" "$evidence/$1.xml"; fi
+            return "$status"
+          )
+          check writer 95667cb491c442c63eb80c8b43929243922cf3d4 exportWithHistoricalWriter
+          test -s "$DALVETER_HISTORY_ZIP"
+          sha256sum "$DALVETER_HISTORY_ZIP" | tee "$evidence/archive-sha256.txt"
+          check reader 776e8aa2e8705a0a8f96d5649a819f7d1f959e30 consumeRealHistoricalArchiveWithoutWritingLiveStores
+          sha256sum -c "$evidence/archive-sha256.txt"
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          for role in ("writer", "reader"):
+              root = ET.parse(Path("evidence") / (role + ".xml")).getroot()
+              cases = list(root.iter("testcase"))
+              assert len(cases) == 1, (role, len(cases))
+              assert not any(list(root.iter(tag)) for tag in ("error", "failure", "skipped")), role
+              print(role, cases[0].attrib["name"], "PASS")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && !cancelled()
+        with:
+          name: historical-writer-synthetic-archive-and-evidence
+          path: evidence/
+          retention-days: 5
