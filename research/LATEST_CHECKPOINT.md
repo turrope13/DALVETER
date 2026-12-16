@@ -1,7 +1,7 @@
 ## OVERNIGHT-KNOWLEDGE-RECEIPTS-NOTICES-CANDIDATE-005 — 17 декабря 2026
 
 - Сводный draft на `1a2b0f94674da7feb41754b9ed85dab75d198606` (#85): поиск подборок #88, кумулятивные внутренние квитанции #86/#89/#90, доступность темы #91, локальные лицензии #92. [Отчёт и Git blobs](reports/2026-12-17_OVERNIGHT_KNOWLEDGE_RECEIPTS_NOTICES_CANDIDATE_005.md).
-- Общий Android JVM/Lint, host и native ARM64: **PENDING**. Публичный restore остаётся закрытым; main и публикация не менялись.
+- Проверенный SHA `99abbeb3cecaf9fb4a9034befec4ea3a0a6c96e7`: [Android JVM/Lint и host](https://github.com/turrope13/DALVETER/actions/runs/49925576210) и [ARM64 JNI/16 KB](https://github.com/turrope13/DALVETER/actions/runs/49925576236) **PASS**, 1 317 JVM pass, 1 skip, 0 fail, 0 Lint errors. Публичный restore закрыт; main и публикация не менялись.
 
 ## OVERNIGHT-PRIVACY-JOURNAL-CANDIDATE-004 — 17 декабря 2026
 
