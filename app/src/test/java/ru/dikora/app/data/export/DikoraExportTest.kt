@@ -391,6 +391,94 @@ class DikoraExportTest {
         override fun open(): InputStream = ByteArrayInputStream(bytes)
     }
 
+    @Test fun webpProbeRequiresSingleLeadingExtendedHeader() {
+        val image = webpChunk("VP8 ", vp8Keyframe(2, 2))
+        val extended = webpChunk("VP8X", vp8xCanvas(2, 2))
+        val animated = webpChunk("VP8X", byteArrayOf(0x02) + ByteArray(9))
+        assertEquals(ExportImageFormat.WEBP, ExportImageVerifier.probe(source(webpFile(image))))
+        assertEquals(ExportImageFormat.WEBP, ExportImageVerifier.probe(source(webpFile(extended + image))))
+        assertProbeRejects(webpFile(image + extended))
+        assertProbeRejects(webpFile(extended + extended + image))
+        assertProbeRejects(webpFile(animated + image))
+    }
+
+    @Test fun webpProbeRejectsOversizedCanvasAndReservedFlags() {
+        val image = webpChunk("VP8 ", vp8Keyframe(2, 2))
+        val huge = ByteArray(10)
+        huge[4] = 0xff.toByte(); huge[5] = 0xff.toByte(); huge[6] = 0xff.toByte()
+        assertProbeRejects(webpFile(webpChunk("VP8X", huge) + image))
+        val reserved = ByteArray(10)
+        reserved[0] = 0x80.toByte()
+        assertProbeRejects(webpFile(webpChunk("VP8X", reserved) + image))
+    }
+
+    @Test fun webpProbeRejectsUnsafeBitstreamGeometry() {
+        assertEquals(ExportImageFormat.WEBP, ExportImageVerifier.probe(source(webpFile(webpChunk("VP8 ", vp8Keyframe(2, 2))))))
+        assertEquals(ExportImageFormat.WEBP, ExportImageVerifier.probe(source(webpFile(webpChunk("VP8L", vp8lFrame(2, 2))))))
+        assertProbeRejects(webpFile(webpChunk("VP8 ", byteArrayOf(1, 2, 3, 4))))
+        assertProbeRejects(webpFile(webpChunk("VP8 ", vp8Keyframe(16383, 16383))))
+        assertProbeRejects(webpFile(webpChunk("VP8L", vp8lFrame(16383, 16383))))
+    }
+
+    @Test fun webpProbeRejectsCanvasThatDoesNotMatchTheFrame() {
+        val image = webpChunk("VP8 ", vp8Keyframe(2, 2))
+        val lossless = webpChunk("VP8L", vp8lFrame(2, 2))
+        assertEquals(ExportImageFormat.WEBP, ExportImageVerifier.probe(source(webpFile(webpChunk("VP8X", vp8xCanvas(2, 2)) + image))))
+        assertEquals(ExportImageFormat.WEBP, ExportImageVerifier.probe(source(webpFile(webpChunk("VP8X", vp8xCanvas(2, 2)) + lossless))))
+        assertProbeRejects(webpFile(webpChunk("VP8X", vp8xCanvas(4, 2)) + image))
+    }
+
+    private fun vp8xCanvas(width: Int, height: Int): ByteArray {
+        val canvasWidth = width - 1
+        val canvasHeight = height - 1
+        return byteArrayOf(
+            0, 0, 0, 0,
+            canvasWidth.toByte(), (canvasWidth ushr 8).toByte(), (canvasWidth ushr 16).toByte(),
+            canvasHeight.toByte(), (canvasHeight ushr 8).toByte(), (canvasHeight ushr 16).toByte(),
+        )
+    }
+
+    private fun vp8Keyframe(width: Int, height: Int): ByteArray = byteArrayOf(
+        0, 0, 0, 0x9d.toByte(), 1, 0x2a,
+        width.toByte(), (width ushr 8).toByte(),
+        height.toByte(), (height ushr 8).toByte(),
+    )
+
+    private fun vp8lFrame(width: Int, height: Int): ByteArray {
+        val packed = (width - 1) or ((height - 1) shl 14)
+        return byteArrayOf(
+            0x2f,
+            packed.toByte(), (packed ushr 8).toByte(), (packed ushr 16).toByte(), (packed ushr 24).toByte(),
+        )
+    }
+
+    private fun webpChunk(type: String, data: ByteArray): ByteArray {
+        val padded = data.size + (data.size and 1)
+        val out = ByteArray(8 + padded)
+        type.toByteArray(Charsets.US_ASCII).copyInto(out, 0)
+        val size = data.size
+        out[4] = size.toByte()
+        out[5] = (size ushr 8).toByte()
+        out[6] = (size ushr 16).toByte()
+        out[7] = (size ushr 24).toByte()
+        data.copyInto(out, 8)
+        return out
+    }
+
+    private fun webpFile(chunks: ByteArray): ByteArray {
+        val payload = "WEBP".toByteArray(Charsets.US_ASCII) + chunks
+        val out = ByteArray(8 + payload.size)
+        "RIFF".toByteArray(Charsets.US_ASCII).copyInto(out, 0)
+        val size = payload.size
+        out[4] = size.toByte()
+        out[5] = (size ushr 8).toByte()
+        out[6] = (size ushr 16).toByte()
+        out[7] = (size ushr 24).toByte()
+        payload.copyInto(out, 8)
+        return out
+    }
+
+
     private fun assertProbeRejects(bytes: ByteArray) = assertRejectedProbe(source(bytes))
     private fun assertRejectedProbe(source: DikoraExportSource) {
         runCatching { ExportImageVerifier.probe(source) }
