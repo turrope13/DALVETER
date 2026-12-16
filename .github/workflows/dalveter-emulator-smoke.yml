@@ -1,7 +1,7 @@
 name: DALVETER emulator smoke
 on:
   push:
-    branches: [development/release-integration-20261216, development/knowledge-art-20261216, development/release-candidate-20261216, development/candidate-quality-20261216]
+    branches: [development/navigation-back-android-20261216]
     paths:
       - '.github/workflows/dalveter-emulator-smoke.yml'
       - 'scripts/ci/emulator_smoke.py'
@@ -23,6 +23,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+          fetch-depth: 2
+      - name: Confirm exact product source
+        run: |
+          set -euo pipefail
+          expected="317ea43bd32f431ef4b8b56241b431db393ff8ba"
+          test "$(git rev-parse HEAD^)" = "$expected"
+          git diff --exit-code "$expected" HEAD -- app gradle gradlew gradlew.bat gradle.properties settings.gradle.kts build.gradle.kts
       - name: Test UI selector logic
         run: python3 -m unittest discover -s scripts/ci -p test_emulator_smoke.py -v
       - name: Check KVM and SDK availability

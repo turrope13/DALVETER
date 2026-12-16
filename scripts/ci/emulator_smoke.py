@@ -102,6 +102,21 @@ def knowledge_destination(root):
         for marker in ("База знаний", "Определитель по признакам"))
 
 
+def returned_to_map(root):
+    return (has_destination(root, "Маршруты", "Сохранённое")
+            and not knowledge_destination(root))
+
+
+def check_catalogue_back_to_map(check):
+    navigate_home()
+    tap("Карта")
+    wait_for(returned_to_map, context="map before catalogue")
+    tap("Знания")
+    check("14-knowledge-from-map", wait_for(knowledge_destination, context="catalogue from map"))
+    adb("shell", "input", "keyevent", "KEYCODE_BACK")
+    check("15-android-back-to-map", wait_for(returned_to_map, context="map after Android Back"))
+
+
 def navigate_home():
     adb("shell", "am", "force-stop", PACKAGE)
     launch()
@@ -172,6 +187,7 @@ def main():
             tap(tab)
             predicate = knowledge_destination if name == "09-knowledge" else lambda tree: has_destination(tree, *markers)
             check(name, wait_for(predicate, context=name))
+        check_catalogue_back_to_map(check)
         # Fresh disposable emulator only. Explicitly record disabled radio settings.
         configure_offline()
         check("11-offline-restart", navigate_home())
