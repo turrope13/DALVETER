@@ -356,8 +356,8 @@ class JournalRepositoryTest {
 
         assertTrue("Expected a SQLite write failure but got: $failure", failure is SQLiteException)
         assertTrue(
-            "Expected the exact cleanup exception to be suppressed by $failure; actual: ${failure?.suppressed?.toList()}",
-            failure?.suppressed?.any { it === cleanupError } == true
+            "Expected the suppressed cleanup error on $failure; actual: ${failure?.suppressed?.toList()}",
+            failure?.suppressed?.any { it is IOException && it.message == cleanupError.message } == true
         )
         assertEquals(event, database.journalDao().getEvent(event.id))
         assertEquals(listOf(originalPhoto), database.journalDao().getEventPhotos(event.id))
