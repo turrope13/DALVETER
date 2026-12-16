@@ -96,6 +96,8 @@ jobs:
           bash scripts/local/check-navigation.sh
           bash scripts/local/check-cycle-044.sh
           bash scripts/local/check-cycle-094.sh
+          bash scripts/local/check-cycle-093.sh
+          bash scripts/local/check-safety-reminder-reconciler.sh
           dir="app/src/main/java/ru/dikora/app/data"
           kotlinc -jvm-target 17 "$dir/core/LocalTextQuery.kt" "$dir/weather/WeatherModels.kt" "$dir/weather/WeatherDiaryQuery.kt" scripts/local/WeatherDiaryLocationChecks.kt -include-runtime -d "$RUNNER_TEMP/weather-diary.jar"
           java -jar "$RUNNER_TEMP/weather-diary.jar"

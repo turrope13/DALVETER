@@ -83,3 +83,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## CANDIDATE-STORAGE-PARITY-001
 - [Отчёт](reports/2026-12-16_CANDIDATE_STORAGE_PARITY_001.md): перенесены отмена записи избранного/настроек и 7 регрессий из PR #45, `fc286fc7c9eb40d1cc9fbdb6736a4d7865e9f367`. Проверено совпадение базовых Git blob SHA. CI нового SHA: PENDING; #44 и единая эмуляторная приёмка остаются.
+
+## CANDIDATE-FIELD-PARITY-001
+- [Отчёт](reports/2026-12-16_CANDIDATE_FIELD_PARITY_001.md): перенесены отмена офлайн-индекса и согласование актуальности напоминаний из #44. WebP требует сверки расходящихся версий. Новый GitHub CI и debug-эмулятор Android 35: PENDING на одном SHA.

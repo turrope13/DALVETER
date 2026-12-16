@@ -46,6 +46,22 @@ internal object SafetyReminderReconciler {
         scheduleSafely(current, schedule)
     }
 
+    /** Serialize the final durable-state check and notification with alarm reconciliation.
+     * This is read-only with respect to documents, so restore admission is not acquired.
+     * A subsequent successful reconciliation can remove an already delivered obsolete notice. */
+    fun deliverCurrent(
+        expected: SafetyPlan, warning: Boolean, clock: () -> Long,
+        load: () -> SafetyLoadResult, deliver: () -> Unit
+    ): Boolean = synchronized(lock) {
+        val deadline = expected.returnAt ?: return@synchronized false
+        val current = readPlans(load)?.singleOrNull { it.id == expected.id }
+            ?: return@synchronized false
+        if (safetyAlarmDecision(current, deadline, warning, clock()) != SafetyAlarmDecision.DELIVER)
+            return@synchronized false
+        deliver()
+        true
+    }
+
     private fun readPlans(load: () -> SafetyLoadResult): List<SafetyPlan>? = try {
         (load() as? SafetyLoadResult.Success)?.snapshot?.plans?.toList()
             ?.takeIf(::validSafetyReminderIdentities)
