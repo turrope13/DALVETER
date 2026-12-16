@@ -143,3 +143,6 @@ Updated active roadmap, AGENTS.md and cross-chat policy: Figma excluded, mandato
 
 ## GLOBAL-SECURITY-TRIAGE-004
 - [Report](reports/2026-12-16_GLOBAL_SECURITY_TRIAGE_004.md). Nine lab workflows PASS; three FAIL. Redacted Gitleaks metadata diagnostics added. CI pending.
+
+## PLANNER-INPUT-SECURITY-001 (isolated candidate)
+- [Report](reports/2026-12-16_PLANNER_INPUT_SECURITY_001.md). Prevent silent truncation in planner resource editor; four host scenarios and one JUnit regression. Gitleaks narrowly reviewed preference identifiers with exact-path fixture controls; full source scan and failure gate retained. New host/Detekt/provenance/workflow lint pending. Arena PR #37 independent, main unchanged.

@@ -27,6 +27,7 @@ GROUPS = {
     "field-device",
     "field-barometer",
     "field-budget",
+    "planner-resources",
     "fuel-range",
     "astronomy",
     "met-forecast"

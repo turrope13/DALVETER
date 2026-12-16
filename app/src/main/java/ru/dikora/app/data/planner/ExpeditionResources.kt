@@ -42,6 +42,9 @@ fun estimateExpeditionResources(
 /** Accept ordinary nonnegative decimal input in Russian or international notation. */
 internal const val MAX_RESOURCE_INPUT_LENGTH = 64
 
+/** Keep oversized input invalid instead of silently turning it into a different valid value. */
+internal fun boundedExpeditionInput(raw: String): String = raw.take(MAX_RESOURCE_INPUT_LENGTH + 1)
+
 private val expeditionRatePattern = Regex(
     "(?:[0-9]{1,7}|[1-9][0-9]{0,2}([ \u00A0\u202F])[0-9]{3}(?:\\1[0-9]{3})?)(?:[.,][0-9]{1,4})?"
 )

@@ -35,12 +35,12 @@ internal fun PlannerResourcePanel(plan: PlannerPlan, saving: Boolean, onSave: (T
     if (expanded) {
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text("Расчёт по вашим нормам на человека за 24 часа. Не является рекомендацией по безопасному запасу воды или питания.", style = MaterialTheme.typography.bodySmall)
-            OutlinedTextField(participants, { participants = it.take(4) }, label = { Text("Участников (1–1000)") }, singleLine = true, modifier = Modifier.fillMaxWidth())
-            OutlinedTextField(water, { water = it.take(12) }, label = { Text("Вода, л/чел./сутки") }, singleLine = true, modifier = Modifier.fillMaxWidth())
-            OutlinedTextField(food, { food = it.take(12) }, label = { Text("Еда, кг/чел./сутки") }, singleLine = true, modifier = Modifier.fillMaxWidth())
-            OutlinedTextField(cost, { cost = it.take(12) }, label = { Text("Расходы, ₽/чел./сутки") }, singleLine = true, modifier = Modifier.fillMaxWidth())
-            OutlinedTextField(reserve, { reserve = it.take(3) }, label = { Text("Резерв, % (0–100)") }, singleLine = true, modifier = Modifier.fillMaxWidth())
-            OutlinedTextField(fixedCost, { fixedCost = it.take(12) }, label = { Text("Разовые расходы группы, ₽") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(participants, { participants = boundedExpeditionInput(it) }, label = { Text("Участников (1–1000)") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(water, { water = boundedExpeditionInput(it) }, label = { Text("Вода, л/чел./сутки") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(food, { food = boundedExpeditionInput(it) }, label = { Text("Еда, кг/чел./сутки") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(cost, { cost = boundedExpeditionInput(it) }, label = { Text("Расходы, ₽/чел./сутки") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(reserve, { reserve = boundedExpeditionInput(it) }, label = { Text("Резерв, % (0–100)") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(fixedCost, { fixedCost = boundedExpeditionInput(it) }, label = { Text("Разовые расходы группы, ₽") }, singleLine = true, modifier = Modifier.fillMaxWidth())
             // Keep stock inputs visible even when the target is unknown or another field is invalid.
             val profile = parseTripResourceProfile(participants, water, food, cost, reserve, waterStock, foodStock, budgetStock, fixedCost)
             val result = profile?.let { estimateTripProfile(plan.durationMinutes, it) }
@@ -73,11 +73,12 @@ internal fun PlannerResourcePanel(plan: PlannerPlan, saving: Boolean, onSave: (T
 
 @Composable
 private fun ExpeditionStockField(label: String, units: String, raw: String, onChange: (String) -> Unit, target: java.math.BigDecimal?, partialTarget: Boolean = false) {
-    OutlinedTextField(raw, { onChange(it.take(12)) }, label = { Text("$label: в наличии, $units") }, singleLine = true, modifier = Modifier.fillMaxWidth())
-    val comparison = compareExpeditionStock(target, parseExpeditionRate(raw))
+    OutlinedTextField(raw, { onChange(boundedExpeditionInput(it)) }, label = { Text("$label: в наличии, $units") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+    val amount = parseExpeditionRate(raw)
+    val comparison = compareExpeditionStock(target, amount)
     when {
         raw.isBlank() -> Text("Наличие не указано", style = MaterialTheme.typography.bodySmall)
-        parseExpeditionRate(raw) == null -> Text("Проверьте количество", color = MaterialTheme.colorScheme.error)
+        amount == null -> Text("Проверьте количество", color = MaterialTheme.colorScheme.error)
         comparison == null -> Text("Расчётная цель не задана или неверна", style = MaterialTheme.typography.bodySmall)
         comparison.deficit.signum() > 0 -> Text("До расчётной цели не хватает ${if (partialTarget) "как минимум " else ""}${comparison.deficit.stripTrailingZeros().toPlainString()} $units", color = MaterialTheme.colorScheme.error)
         partialTarget -> Text("Известная часть покрыта. Полный бюджет не подтверждён: укажите обе статьи расходов.", style = MaterialTheme.typography.bodySmall)
