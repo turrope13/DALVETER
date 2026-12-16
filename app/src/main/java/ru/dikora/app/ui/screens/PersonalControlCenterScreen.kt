@@ -55,6 +55,9 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.toggleableState
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -571,20 +574,21 @@ internal fun PersonalControlCenterScreen(
             val themeLabel = if (darkTheme) "Тёмная" else "Светлая"
             Row(
                 modifier = Modifier.fillMaxWidth()
-                    .toggleable(value = darkTheme, role = Role.Switch, onValueChange = onDarkThemeChange)
-                    .semantics {
-                        // Android accessibility bridges can export the unmerged title as a child.
+                    .toggleable(value = darkTheme, onValueChange = onDarkThemeChange)
+                    .clearAndSetSemantics {
+                        // Publish one toggle; merging alone can export an Android description child.
                         contentDescription = themeName
                         stateDescription = themeLabel
+                        toggleableState = ToggleableState(darkTheme)
+                        role = Role.Switch
                     }
                     .padding(16.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Column(Modifier.weight(1f)) {
-                    Text(themeName, Modifier.clearAndSetSemantics {}, fontWeight = FontWeight.SemiBold)
+                    Text(themeName, fontWeight = FontWeight.SemiBold)
                     Text(
                         themeLabel,
-                        modifier = Modifier.clearAndSetSemantics {},
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
