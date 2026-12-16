@@ -19,4 +19,7 @@
 
 ## Верификация
 
-Сводный exact SHA и ссылки запусков добавляются в черновой PR. Повторная полная проверка Android JVM/Lint, host и native ARM64: PENDING. Нет слияния, релизной сборки, подписи или публикации. 
+- Сводный проверенный SHA: `20cdf0452b8b9a0cfff75f487650f8db66c84a04`. [Source-only JVM/Lint и host #49917982049](https://github.com/turrope13/DALVETER/actions/runs/49917982049): **1300 PASS, 1 SKIP, 0 FAIL**; Lint **0 error/fatal**, 134 warnings, 32 information; host/provenance PASS. Сухой граф и отсутствие APK/AAB подтверждены.
+- [ARM64 #49917981889](https://github.com/turrope13/DALVETER/actions/runs/49917981889): PASS, JNI/проверки ELF и zipalign 16 KB. Тестовый APK использовался внутри одноразового runner и не загружался. Android на телефоне, native inference на устройстве, релиз и публикация: NOT_RUN.
+- Целевая #76 продвинулась только отчётным коммитом `9bf682becc6fb857cdb7fe0bccb60b5e04d59cbc`; GitHub подтвердил отсутствие конфликта (#79 mergeable clean). Никакие производственные blobs на базе не менялись. Этот потомок меняет только два Markdown-документа; дорогие CI не повторены ради записи доказательств.
+- Без слияния, подписи или публикации; публичное восстановление по-прежнему закрыто. 

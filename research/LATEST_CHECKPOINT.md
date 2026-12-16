@@ -1,7 +1,7 @@
 ## OVERNIGHT-PREPARATION-RESTORE-CANDIDATE-003 — 17 декабря 2026
 
 - Сводная ветка `validation/overnight-preparation-restore-20261217` поверх `213e3e894cf81e69521a4df3122151d115893dc3` (#76); нетто-правки #77 и тесты readback #75. [Отчёт](reports/2026-12-17_OVERNIGHT_PREPARATION_RESTORE_CANDIDATE_003.md).
-- База #76 подтверждена: 1295 JVM PASS и 1 SKIP, Lint без ошибок, host и native ARM64 PASS. Новый exact SHA проверяется отдельно: **PENDING**. Public restore не открывался, main не изменялся.
+- База #76 подтверждена: 1295 JVM PASS и 1 SKIP, Lint без ошибок, host и native ARM64 PASS. На отдельном сводном SHA `20cdf0452b8b9a0cfff75f487650f8db66c84a04` [Android JVM/Lint + host](https://github.com/turrope13/DALVETER/actions/runs/49917982049): **1300 PASS, 1 SKIP**, Lint без ошибок; [ARM64](https://github.com/turrope13/DALVETER/actions/runs/49917981889) PASS. Public restore не открывался, main не изменялся.
 
 ## OVERNIGHT-FIELD-WEATHER-MAP-CANDIDATE-002 — 17 декабря 2026
 
