@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Placemark>
+    <name>DV-KML-СИНТЕТИКА</name>
+    <LineString>
+      <coordinates>40.0000,60.0000 40.0000,60.0100 40.0300,60.0100</coordinates>
+    </LineString>
+  </Placemark>
+</kml>
