@@ -1,0 +1,30 @@
+name: DALVETER reading queue return
+on:
+  push:
+    branches: [development/dot-knowledge-queue-return-20261218]
+    paths:
+      - '.github/workflows/dalveter-knowledge-queue-return.yml'
+      - 'app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeQueueSession.kt'
+      - 'scripts/local/KnowledgeQueueSessionChecks.kt'
+      - 'app/src/main/java/ru/dikora/app/ui/screens/KnowledgeScreen.kt'
+      - 'app/src/main/java/ru/dikora/app/ui/screens/KnowledgeReadingQueueDialog.kt'
+      - 'app/src/main/java/ru/dikora/app/ui/screens/KnowledgeQueueFeedback.kt'
+      - 'app/src/test/java/ru/dikora/app/ui/KnowledgeQueueRecoveryUiTest.kt'
+permissions:
+  contents: read
+jobs:
+  reading-queue-host:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          kotlinc -version
+          kotlinc -jvm-target 17 'app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeQueueSession.kt' 'scripts/local/KnowledgeQueueSessionChecks.kt' -include-runtime -d "$RUNNER_TEMP/knowledge-queue.jar"
+          java -jar "$RUNNER_TEMP/knowledge-queue.jar"
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
