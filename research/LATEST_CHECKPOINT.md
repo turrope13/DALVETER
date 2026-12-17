@@ -1,3 +1,9 @@
+# DALVETER · почасовой срез 22:45 МСК
+
+[Отчёт 22:45](reports/2026-12-17_DALVETER_HOURLY_2245.md). Объединённые правки погоды — 9 целевых тестов PASS; общий CI №042 ещё не подтверждён. Нативный Gradle Sync ранее завершён успешно.
+
+---
+
 # DALVETER 3.0-008 · Gradle Sync с llama.cpp подтверждён в Studio
 
 [Доказательства и границы результата](reports/2026-12-17_DALVETER_AUTONOMY_3_008.md). Native Gradle Sync **PASS, 2 мин 45,253 с**, сгенерирован CMake build.ninja, локальный ИИ по-прежнему включён. [№042 / #320](https://github.com/turrope13/DALVETER/pull/320) на [общем CI](https://github.com/turrope13/DALVETER/actions/runs/50141287851); общая проверенная база №041. APK/AAB = 0.
