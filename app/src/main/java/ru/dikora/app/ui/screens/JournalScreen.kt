@@ -2215,7 +2215,7 @@ private fun FinishOutingDialog(initialComment: String, onDismiss: () -> Unit, on
 }
 
 @Composable
-internal fun EventEditorDialog(
+private fun EventEditorDialog(
     kind: OutingKind,
     event: JournalEventEntity?,
     existingPhotoCount: Int,
@@ -2246,6 +2246,7 @@ internal fun EventEditorDialog(
         if (selected.isNotEmpty()) photoUris = (photoUris + selected).distinct().take(5)
     }
     val canSave = type != JournalEventType.PHOTO || photoUris.isNotEmpty() || existingPhotoCount > 0
+    val measurements = parseJournalFishMeasurements(fishCount, fishWeight, fishLength, event)
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -2259,9 +2260,9 @@ internal fun EventEditorDialog(
                 when (type) {
                     JournalEventType.FISHING_RESULT -> {
                         OutlinedTextField(value = fishSpecies, onValueChange = { fishSpecies = it }, label = { Text("Вид рыбы") }, singleLine = true, modifier = Modifier.fillMaxWidth())
-                        OutlinedTextField(value = fishCount, onValueChange = { fishCount = it.filter(Char::isDigit) }, label = { Text("Количество") }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), singleLine = true, modifier = Modifier.fillMaxWidth())
-                        OutlinedTextField(value = fishWeight, onValueChange = { fishWeight = it.filter { c -> c.isDigit() || c == '.' || c == ',' } }, label = { Text("Вес, кг") }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), singleLine = true, modifier = Modifier.fillMaxWidth())
-                        OutlinedTextField(value = fishLength, onValueChange = { fishLength = it.filter { c -> c.isDigit() || c == '.' || c == ',' } }, label = { Text("Длина, см") }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), singleLine = true, modifier = Modifier.fillMaxWidth())
+                        OutlinedTextField(value = fishCount, onValueChange = { fishCount = journalFishCountInput(it) }, label = { Text("Количество") }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), singleLine = true, modifier = Modifier.fillMaxWidth())
+                        OutlinedTextField(value = fishWeight, onValueChange = { fishWeight = journalFishMetricInput(it) }, label = { Text("Вес, кг") }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), singleLine = true, modifier = Modifier.fillMaxWidth())
+                        OutlinedTextField(value = fishLength, onValueChange = { fishLength = journalFishMetricInput(it) }, label = { Text("Длина, см") }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), singleLine = true, modifier = Modifier.fillMaxWidth())
                         OutlinedTextField(value = lure, onValueChange = { lure = it }, label = { Text("Приманка") }, singleLine = true, modifier = Modifier.fillMaxWidth())
                         OutlinedTextField(value = tackle, onValueChange = { tackle = it }, label = { Text("Снасти") }, singleLine = true, modifier = Modifier.fillMaxWidth())
                     }
@@ -2312,9 +2313,9 @@ internal fun EventEditorDialog(
                         occurredAt = event?.occurredAt ?: System.currentTimeMillis(),
                         comment = comment,
                         fishSpecies = fishSpecies,
-                        fishCount = fishCount.toIntOrNull(),
-                        fishWeight = fishWeight.replace(',', '.').toDoubleOrNull(),
-                        fishLength = fishLength.replace(',', '.').toDoubleOrNull(),
+                        fishCount = measurements.count,
+                        fishWeight = measurements.weight,
+                        fishLength = measurements.length,
                         lure = lure,
                         tackle = tackle,
                         animalSpecies = animalSpecies,

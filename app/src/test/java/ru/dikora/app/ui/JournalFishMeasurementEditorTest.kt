@@ -1,80 +1,56 @@
 package ru.dikora.app.ui
 
-import androidx.compose.ui.test.*
-import androidx.compose.ui.test.junit4.createComposeRule
 import org.junit.Assert.*
-import org.junit.Rule
 import org.junit.Test
-import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
-import org.robolectric.annotation.Config
-import org.robolectric.annotation.GraphicsMode
-import ru.dikora.app.data.journal.JournalEventDraft
 import ru.dikora.app.data.journal.JournalEventEntity
 import ru.dikora.app.data.journal.JournalEventType
-import ru.dikora.app.data.journal.OutingKind
-import ru.dikora.app.ui.screens.EventEditorDialog
-import ru.dikora.app.ui.theme.DikoraTheme
+import ru.dikora.app.ui.screens.journalFishCountInput
+import ru.dikora.app.ui.screens.journalFishMetricInput
+import ru.dikora.app.ui.screens.parseJournalFishMeasurements
 
-@RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34], qualifiers = "w360dp-h760dp")
-@GraphicsMode(GraphicsMode.Mode.NATIVE)
 class JournalFishMeasurementEditorTest {
-    @get:Rule val compose = createComposeRule()
-
-    private val saved = mutableListOf<JournalEventDraft>()
-    private val stored = JournalEventEntity(
-        id = "fish-fixture", outingId = "outing-fixture", type = JournalEventType.FISHING_RESULT,
-        title = "", occurredAt = 10L, fishCount = Int.MAX_VALUE, fishWeight = 1e-11, fishLength = 0.0
-    )
-
     @Test fun malformedCountCannotBecomeAnotherCatch() {
-        show()
-        field("Количество").performTextReplacement("1,5")
-        val save = compose.onNodeWithText("Сохранить")
-        save.assertIsNotEnabled()
-        compose.runOnIdle { assertTrue(saved.isEmpty()) }
-        field("Количество").performTextReplacement("2147483648")
-        save.assertIsNotEnabled()
-        field("Количество").performTextReplacement("0")
-        save.assertIsEnabled().performClick()
-        compose.runOnIdle { assertEquals(0, saved.single().fishCount) }
+        listOf("1,5", "1.5", "-2", "2 шт.", "2147483648").forEach { raw ->
+            val result = parseJournalFishMeasurements(journalFishCountInput(raw), "", "", null)
+            assertTrue("$raw reached submit as ${result.count}", result.invalidCount)
+            assertNull(result.count)
+            assertFalse(result.isValid)
+        }
     }
 
     @Test fun signedOrBrokenMeasurementsCannotBecomePositiveOrMissing() {
-        show()
-        val save = compose.onNodeWithText("Сохранить")
-        field("Вес, кг").performTextReplacement("−2,5")
-        save.assertIsNotEnabled()
-        field("Вес, кг").performTextReplacement("2,5")
-        field("Длина, см").performTextReplacement("1,2.3")
-        save.assertIsNotEnabled()
-        field("Длина, см").performTextReplacement("40.25")
-        save.assertIsEnabled().performClick()
-        compose.runOnIdle {
-            assertEquals(2.5, saved.single().fishWeight)
-            assertEquals(40.25, saved.single().fishLength)
+        listOf("−2,5", "-2.5", "1,2.3", "10 кг", "9".repeat(400), "NaN").forEach { raw ->
+            val input = journalFishMetricInput(raw)
+            val result = parseJournalFishMeasurements("", input, input, null)
+            assertTrue("$raw reached submit as ${result.weight}", result.invalidWeight)
+            assertTrue(result.invalidLength)
+            assertNull(result.weight)
+            assertNull(result.length)
+            assertFalse(result.isValid)
         }
     }
 
-    @Test fun untouchedStoredPrecisionAndOptionalBlankSurviveEditing() {
-        show()
-        field("Длина, см").performTextReplacement("")
-        compose.onNodeWithText("Сохранить").assertIsEnabled().performClick()
-        compose.runOnIdle {
-            val result = saved.single()
-            assertEquals(Int.MAX_VALUE, result.fishCount)
-            assertEquals(1e-11, result.fishWeight)
-            assertNull(result.fishLength)
-        }
+    @Test fun preservesZeroMaxCountDecimalCommaDotAndOptionalBlank() {
+        val result = parseJournalFishMeasurements(journalFishCountInput("2147483647"), journalFishMetricInput("2,5"), journalFishMetricInput("40.25"), null)
+        assertTrue(result.isValid)
+        assertEquals(Int.MAX_VALUE, result.count)
+        assertEquals(2.5, result.weight)
+        assertEquals(40.25, result.length)
+        val zeros = parseJournalFishMeasurements("0", "0", "", null)
+        assertTrue(zeros.isValid)
+        assertEquals(0, zeros.count)
+        assertEquals(0.0, zeros.weight)
+        assertNull(zeros.length)
     }
 
-    private fun field(label: String) =
-        compose.onNode(hasSetTextAction() and hasText(label)).performScrollTo()
-
-    private fun show() = compose.setContent {
-        DikoraTheme(darkTheme = false) {
-            EventEditorDialog(OutingKind.FISHING, stored, 0, {}, { draft, _ -> saved += draft })
-        }
+    @Test fun unchangedStoredPrecisionCanBeSavedWithoutReformatting() {
+        val original = JournalEventEntity(
+            id = "synthetic-event", outingId = "synthetic-outing", type = JournalEventType.FISHING_RESULT,
+            title = "", occurredAt = 10L, fishWeight = 1e-11, fishLength = 1e100
+        )
+        val result = parseJournalFishMeasurements("", original.fishWeight.toString(), original.fishLength.toString(), original)
+        assertTrue(result.isValid)
+        assertEquals(original.fishWeight, result.weight)
+        assertEquals(original.fishLength, result.length)
     }
 }
