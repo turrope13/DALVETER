@@ -1,0 +1,31 @@
+name: DALVETER Gear packing draft seam
+on:
+  push:
+    branches: [development/dot-gear-packing-draft-seam-20261218]
+    paths:
+      - '.github/workflows/dalveter-gear-packing-draft-seam.yml'
+      - 'app/src/main/java/ru/dikora/app/data/gear/GearPackingDraft.kt'
+      - 'scripts/local/GearPackingDraftChecks.kt'
+      - 'app/src/main/java/ru/dikora/app/ui/screens/GearPackCalculatorDialog.kt'
+permissions:
+  contents: read
+jobs:
+  packing-draft-host:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify exact Kotlin state and existing packing calculations, no Gradle
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          kotlinc -version
+          src=app/src/main/java/ru/dikora/app/data
+          kotlinc -jvm-target 17 "$src/core/LocalTextQuery.kt" "$src/core/StoredNumbers.kt" "$src/gear/GearModels.kt" "$src/gear/GearCare.kt" "$src/gear/GearPackCalculator.kt" "$src/gear/GearPackingProgress.kt" "$src/gear/GearPackingDraft.kt" scripts/local/GearPackingDraftChecks.kt -include-runtime -d "$RUNNER_TEMP/gear-packing-draft.jar"
+          java -jar "$RUNNER_TEMP/gear-packing-draft.jar"
+          bash scripts/local/check-gear-packing-progress.sh
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
