@@ -8,7 +8,7 @@ internal suspend fun readJournalExportRows(
     readTogether: suspend (suspend () -> JournalExportRows?) -> JournalExportRows?,
     loadOuting: suspend (String) -> OutingWithEvents?,
     loadPhotos: suspend (String) -> List<JournalPhotoEntity>
-): JournalExportRows? {
-    val outing = loadOuting(outingId) ?: return null
-    return JournalExportRows(outing, loadPhotos(outingId))
+): JournalExportRows? = readTogether {
+    val outing = loadOuting(outingId) ?: return@readTogether null
+    JournalExportRows(outing, loadPhotos(outingId))
 }

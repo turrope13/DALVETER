@@ -1,5 +1,9 @@
 package ru.dikora.app.data.export
 
+import android.content.Context
+import android.net.Uri
+import androidx.room.Room
+import androidx.test.core.app.ApplicationProvider
 import kotlinx.coroutines.runBlocking
 import org.json.JSONObject
 import org.junit.Assert.*
@@ -51,6 +55,42 @@ class JournalExportRowConsistencyTest {
             readJournalExportRows(outing.id, { it() }, { before.outing }, { error("fixture read failed") })
         }
         assertEquals("fixture read failed", failure.exceptionOrNull()?.message)
+    }
+
+    @Test fun productionRoomPathRetainsOrdinaryUnassignedRowsAndPropagatesGearReadFailure() = runBlocking {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val db = Room.inMemoryDatabaseBuilder(context, JournalDatabase::class.java).build()
+        try {
+            db.journalDao().insertOuting(outing)
+            db.journalDao().insertEvent(event)
+            val unassigned = photo.copy(id = "fixture-unassigned", eventId = null, localFileName = "unassigned.jpg")
+            db.journalDao().insertPhotos(listOf(photo, unassigned))
+            val store = object : JournalPhotoStore {
+                override suspend fun copyIntoPrivateStorage(uri: Uri): StoredJournalPhoto = error("No writes in export")
+                override fun delete(localFileName: String) = error("No deletes in export")
+                override fun file(localFileName: String) = File("synthetic-not-opened", localFileName)
+            }
+            val repository = JournalRepository(db, store)
+            var selection: JournalGearListResult = JournalGearListResult.Success(emptyMap())
+            val gear = JournalGearRepository(object : JournalGearStorage {
+                override fun load() = selection
+                override fun update(transform: (Map<String, JournalGearSelection>) -> Map<String, JournalGearSelection>): JournalGearUpdateResult =
+                    error("No gear writes in export")
+            })
+            val record = prepareJournalExport(outing.id, repository, gear)
+            val json = JSONObject(record.json)
+            assertEquals(unassigned.id, json.getJSONArray("unassignedPhotos").getJSONObject(0).getString("id"))
+            assertEquals(photo.id, json.getJSONArray("events").getJSONObject(0)
+                .getJSONArray("photos").getJSONObject(0).getString("id"))
+            assertTrue(json.isNull("gearSnapshot"))
+            assertEquals(2, record.attachments.size)
+
+            selection = JournalGearListResult.Failure("Gear fixture unavailable")
+            val blocked = runCatching { prepareJournalExport(outing.id, repository, gear) }
+            assertEquals("Gear fixture unavailable", blocked.exceptionOrNull()?.message)
+        } finally {
+            db.close()
+        }
     }
 
     /** Models the visibility of two SQL reads in the same Room transaction, not real file IO. */
