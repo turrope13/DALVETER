@@ -2,6 +2,7 @@ package ru.dikora.app.data.journal
 
 import java.io.ByteArrayOutputStream
 import java.io.IOException
+import java.io.InputStream
 import java.util.concurrent.CancellationException
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.*
@@ -71,6 +72,68 @@ class YearReviewTransferTest {
             transferYearReview(payload, { it() }, { output }, { error("Unexpected deletion") })
         }
         assertEquals(YearReviewTransfer.Transferred, outcome)
+        assertArrayEquals(payload.toByteArray(Charsets.UTF_8), output.toByteArray())
+    }
+
+    @Test fun verifiesExactUtf8ReadbackOnlyAfterOutputCloses() {
+        val output = ByteArrayOutputStream()
+        var closed = false
+        val result = runBlocking {
+            transferYearReview(payload, { it() }, {
+                object : ByteArrayOutputStream() {
+                    override fun close() { writeTo(output); closed = true }
+                }
+            }, { error("Do not delete closed report") }, {
+                assertTrue("Readback must occur after output closes", closed)
+                output.toByteArray().inputStream()
+            })
+        }
+        assertEquals(YearReviewTransfer.Verified, result)
+    }
+
+    @Test fun reportsDifferentTruncatedAndTrailingBytesWithoutDeletingClosedOutput() {
+        val expected = payload.toByteArray()
+        for (actual in listOf(expected.clone().apply { this[0] = 0 }, expected.dropLast(1).toByteArray(), expected + 0.toByte())) {
+            val result = runBlocking {
+                transferYearReview(payload, { it() }, { ByteArrayOutputStream() },
+                    { error("Do not delete a closed mismatch") }, { actual.inputStream() })
+            }
+            assertEquals(YearReviewTransfer.ContentMismatch, result)
+        }
+    }
+
+    @Test fun unavailableOrStalledReadbackLeavesTransferredDocumentUnverified() {
+        val cases: List<() -> InputStream?> = listOf(
+            { null },
+            { throw IOException("provider refused duplicate open") },
+            {
+                object : InputStream() {
+                    override fun read(): Int = 0
+                    override fun read(b: ByteArray, off: Int, len: Int): Int = 0
+                }
+            }
+        )
+        var attempts = 0
+        for (source in cases) {
+            val result = runBlocking {
+                transferYearReview(payload, { it() }, { ByteArrayOutputStream() },
+                    { error("Do not delete a closed unverified report") }, { attempts++; source() })
+            }
+            assertEquals(YearReviewTransfer.Transferred, result)
+        }
+        assertEquals(cases.size, attempts)
+    }
+
+    @Test fun readbackCancellationPropagatesAndDoesNotDeleteClosedOutput() {
+        val cancellation = CancellationException("cancelled on readback")
+        val output = ByteArrayOutputStream()
+        val actual = assertThrows(CancellationException::class.java) {
+            runBlocking {
+                transferYearReview(payload, { it() }, { output },
+                    { error("Do not delete a closed cancelled report") }, { throw cancellation })
+            }
+        }
+        assertSame(cancellation, actual)
         assertArrayEquals(payload.toByteArray(Charsets.UTF_8), output.toByteArray())
     }
 }
