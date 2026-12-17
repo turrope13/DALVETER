@@ -16,7 +16,21 @@ internal fun aiLocalModelStatusText(state: AiModelState, observedNativeLibrary: 
         }
         AiModelState.NotInstalled -> "Статус: Не установлена (файлы весов отсутствуют)"
         is AiModelState.Error -> "Статус: ✗ Ошибка: ${state.message}"
-        is AiModelState.InsufficientStorage -> "Статус: ✗ Недостаточно места на накопителе"
+        is AiModelState.InsufficientStorage -> buildString {
+            append("Статус: ✗ Недостаточно места на накопителе. ")
+            val size = state.requiredBytes.coerceAtLeast(0L)
+            // This field is the model's weight size, not the complete download reservation.
+            val fileMb = size / MODEL_STATUS_BYTES_PER_MB + if (size % MODEL_STATUS_BYTES_PER_MB == 0L) 0L else 1L
+            append("Размер файла модели: ≈${fileMb} МБ. ")
+            val available = state.availableBytes.coerceAtLeast(0L)
+            val freeLabel = if (available in 1 until MODEL_STATUS_BYTES_PER_MB) "менее 1 МБ"
+                else "${available / MODEL_STATUS_BYTES_PER_MB} МБ"
+            append("Свободно: $freeLabel. Для загрузки нужен запас сверх размера файла. ")
+            append("Освободите место или выберите более компактную модель.")
+        }
         is AiModelState.UnsupportedDevice -> "Статус: ✗ Неподдерживаемое устройство: ${state.reason}"
         else -> "Статус: Проверка..."
     }
+
+
+private const val MODEL_STATUS_BYTES_PER_MB = 1_000_000L

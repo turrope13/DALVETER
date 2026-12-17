@@ -54,6 +54,24 @@ class AiLocalModelStatusTest {
         assertFalse(status.contains("Нативная библиотека загружена"))
     }
 
+    @Test fun diskShortageShowsModelSizeAndFreeSpace() {
+        val status = aiLocalModelStatusText(AiModelState.InsufficientStorage(491_400_032L, 299_900_000L))
+        assertTrue(status, status.contains("Размер файла модели: ≈492 МБ"))
+        assertTrue(status, status.contains("Свободно: 299 МБ"))
+    }
+
+    @Test fun modelThatFitsStillExplainsTheExtraDownloadReserve() {
+        val status = aiLocalModelStatusText(AiModelState.InsufficientStorage(491_400_032L, 505_000_000L))
+        assertTrue(status, status.contains("Свободно: 505 МБ"))
+        assertTrue(status, status.contains("Для загрузки нужен запас сверх размера файла"))
+        assertTrue(status, status.contains("Освободите место или выберите более компактную модель"))
+    }
+
+    @Test fun almostFullDiskIsNotReportedAsExactlyEmpty() {
+        val status = aiLocalModelStatusText(AiModelState.InsufficientStorage(491_400_032L, 250_000L))
+        assertTrue(status, status.contains("Свободно: менее 1 МБ"))
+    }
+
     @Test fun missingMalformedAndUnsupportedRemainDistinct() {
         assertTrue(aiLocalModelStatusText(AiModelState.NotInstalled, null).contains("Не установлена"))
         assertTrue(aiLocalModelStatusText(AiModelState.Error("Синтетическая ошибка"), null).contains("Синтетическая ошибка"))
