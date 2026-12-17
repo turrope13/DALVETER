@@ -89,13 +89,12 @@ fun safetyPlanExportRecord(plan: SafetyPlan): DikoraExportRecord {
 }
 
 suspend fun prepareJournalExport(outingId: String, repository: JournalRepository, gearRepository: JournalGearRepository): DikoraExportRecord {
-    val outing = repository.loadOutingWithEventsForExport(outingId) ?: error("Выезд не найден.")
-    val photos = repository.loadOutingPhotosForExport(outingId)
+    val rows = repository.loadExportRows(outingId) ?: error("Выезд не найден.")
     val gear = when (val loaded = gearRepository.load(outingId)) {
         is JournalGearListResult.Success -> loaded.records[outingId]
         is JournalGearListResult.Failure -> error(loaded.message)
     }
-    return journalExportRecord(outing, gear, repository, photos)
+    return journalExportRecord(rows.outing, gear, repository, rows.photos)
 }
 
 fun journalExportRecord(
