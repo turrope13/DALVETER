@@ -447,6 +447,31 @@ class BackupArchiveTest {
             } else bytes
         }
 
+    @Test fun blockedRestoreDoesNotCreateAnyTemporaryArchiveDuringInputRead() = runBlocking {
+        val manager = BackupArchiveManager(context)
+        val archive = write(manager, validPlan())
+        fun stagingDirs() = context.cacheDir.list().orEmpty().filter { it.startsWith("restore-staging-") }.toSet()
+        val before = stagingDirs()
+        for (mode in BackupRestoreMode.entries) {
+            var read = false
+            var observedAdditionalStaging = false
+            val input = object : ByteArrayInputStream(archive) {
+                override fun read(buffer: ByteArray, offset: Int, length: Int): Int {
+                    read = true
+                    observedAdditionalStaging = observedAdditionalStaging || (stagingDirs() - before).isNotEmpty()
+                    return super.read(buffer, offset, length)
+                }
+            }
+            val result = manager.restore(input, mode)
+            assertTrue(read)
+            assertTrue(result.isFailure)
+            assertTrue(result.exceptionOrNull()?.message.orEmpty().contains("временно заблокировано"))
+            assertEquals(before, stagingDirs())
+            assertFalse("A blocked operation must not make temporary archive copies even during reads",
+                observedAdditionalStaging)
+        }
+    }
+
     @Test fun previewOnlyArchivesCannotMutateRoomPreferencesOrJournalMedia() = runBlocking {
         val timestamp = 1_760_000_000_000L
         val place = PlaceEntry("restore-acceptance-place", "Исходное место", "Заметка", timestamp)

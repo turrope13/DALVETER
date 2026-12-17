@@ -268,6 +268,8 @@ fun WeatherScreen(
         else -> held
     }
 
+    val canRefreshForecast = !mapMismatch && forecast != null && !forecastRead.refreshing
+
     fun applyWrite(result: WeatherWriteResult?, onSuccess: (WeatherSnapshot) -> Unit = {}) {
         when (result) {
             is WeatherWriteResult.Updated -> onSuccess(result.snapshot)
@@ -422,7 +424,7 @@ fun WeatherScreen(
                         is WeatherForecastResult.Failure -> StatusCard(WeatherDataStatus.ERROR, current.message)
                     }
                     if (selectedLocation != null) {
-                        OutlinedButton(onClick = { forecastRefresh++ }, enabled = forecast != null && !forecastRead.refreshing,
+                        OutlinedButton(onClick = { forecastRefresh++ }, enabled = canRefreshForecast,
                             modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
                             Text(if (forecastRead.refreshing) "Проверяем обновление…" else "Проверить обновление прогноза")
                         }
@@ -484,7 +486,7 @@ fun WeatherScreen(
                         is WeatherForecastResult.Failure -> StatusCard(WeatherDataStatus.ERROR, result.message)
                     }
                     if (selectedLocation != null) {
-                        OutlinedButton(onClick = { forecastRefresh++ }, enabled = forecast != null && !forecastRead.refreshing,
+                        OutlinedButton(onClick = { forecastRefresh++ }, enabled = canRefreshForecast,
                             modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
                             Text(if (forecastRead.refreshing) "Проверяем обновление…" else "Проверить обновление прогноза")
                         }
