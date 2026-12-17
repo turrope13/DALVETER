@@ -523,7 +523,7 @@ fun KnowledgeScreen(
         comparisonIds.mapNotNull(byId::get)
     }
     if (readingQueue.phase == KnowledgeQueuePhase.QUEUE) {
-        KnowledgeReadingQueueDialog(allEntries, selectedRegion, personalWarning != null, readingQueue,
+        KnowledgeReadingQueueDialog(allEntries, selectedRegion, personalWarning != null || loadError != null, readingQueue,
             opening = articleNavigationInProgress, reloading = readingQueueReloading,
             onChange = { readingQueue = it },
             onDismiss = { readingQueue = readingQueue.close() },
@@ -761,7 +761,7 @@ fun KnowledgeScreen(
                     enabled = personalWarning == null,
                     label = { Text(if (personalWarning == null) "Недавно просмотренные" else "История чтения недоступна") }
                 )
-                FilterChip(selected = false, onClick = { readingQueue = readingQueue.show(selectedRegion != null) }, enabled = personalWarning == null, label = { Text("К чтению") })
+                FilterChip(selected = false, onClick = { readingQueue = readingQueue.show(selectedRegion != null) }, enabled = !articleNavigationInProgress, label = { Text("К чтению") })
                 Box {
                     FilterChip(selected = sourceFilter != KnowledgeSourceFilter.ALL,
                         onClick = { sourceMenu = true }, label = { Text(sourceFilter.label) })
