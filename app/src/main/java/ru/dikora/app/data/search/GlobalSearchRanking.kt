@@ -3,6 +3,10 @@ package ru.dikora.app.data.search
 import java.util.Locale
 
 internal const val GLOBAL_SEARCH_QUERY_LIMIT = 256
+
+internal fun boundedGlobalSearchInput(raw: String): String = raw.take(GLOBAL_SEARCH_QUERY_LIMIT)
+
+internal fun isGlobalSearchInputTooLong(raw: String): Boolean = raw.length > GLOBAL_SEARCH_QUERY_LIMIT
 internal fun normalizeGlobalSearch(value: String): String = java.text.Normalizer.normalize(value, java.text.Normalizer.Form.NFC)
     .lowercase(Locale.ROOT).replace('ё', 'е').replace(SEARCH_WHITESPACE, " ").trim()
 private val SEARCH_WHITESPACE = Regex("[\\s\\p{Z}]+")
