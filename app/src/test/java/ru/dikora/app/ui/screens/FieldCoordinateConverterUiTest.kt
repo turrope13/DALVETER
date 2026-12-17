@@ -39,6 +39,30 @@ class FieldCoordinateConverterUiTest {
         compose.onNodeWithText(RESULT).assertDoesNotExist()
     }
 
+    @Test fun pastedPrecisionCannotTurnOutOfRangeCoordinatesIntoBoundaries() {
+        open()
+        fill(LAT, "55,75")
+        fill(LON, "37,61")
+        compose.onNodeWithText(COPY).assertExists()
+
+        fill(LAT, "90," + "0".repeat(18) + "1")
+        compose.onNodeWithText(RANGE_ERROR).assertExists()
+        compose.onNodeWithText(COPY).assertDoesNotExist()
+
+        fill(LAT, "55,75")
+        fill(LON, "-180." + "0".repeat(18) + "1")
+        compose.onNodeWithText(RANGE_ERROR).assertExists()
+        compose.onNodeWithText(COPY).assertDoesNotExist()
+    }
+
+    @Test fun pasteBeyondTheParserBudgetIsStillInvalid() {
+        open()
+        fill(LAT, "90" + " ".repeat(400))
+        fill(LON, "30")
+        compose.onNodeWithText("Слишком длинная запись координат.").assertExists()
+        compose.onNodeWithText(COPY).assertDoesNotExist()
+    }
+
     @Test fun signedCommaDecimalsSurviveSwitchingToolsAndKeepExistingCopyFormat() {
         open()
         fill(LAT, "-0,125")
@@ -66,6 +90,7 @@ class FieldCoordinateConverterUiTest {
     }
 
     private companion object {
+        const val RANGE_ERROR = "Широта: от −90 до 90, долгота: от −180 до 180."
         const val LAT = "Широта, десятичные градусы"
         const val LON = "Долгота, десятичные градусы"
         const val COPY = "Копировать: Десятичные градусы"
