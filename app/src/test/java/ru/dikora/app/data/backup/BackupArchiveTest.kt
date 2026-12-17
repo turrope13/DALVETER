@@ -722,6 +722,52 @@ class BackupArchiveTest {
         assertFalse(manifest.optBoolean("complete"))
     }
 
+    @Test fun preparedBackupRejectsSameLengthPhotoReplacement() = runBlocking {
+        val dao = JournalDatabase.get(context).journalDao()
+        val outing = OutingEntity(
+            id = "synthetic-backup-photo-pin-outing",
+            kind = OutingKind.FISHING,
+            title = "Synthetic backup photo",
+            startedAt = 1_760_000_000_000,
+            status = OutingStatus.COMPLETED,
+            completedAt = 1_760_000_000_000,
+            openSlot = null
+        )
+        val folder = java.io.File(context.filesDir, "journal_photos")
+        assertTrue(folder.isDirectory || folder.mkdirs())
+        val original = jpegBytes()
+        val replacement = original.copyOf().apply { this[lastIndex] = 1 }
+        assertEquals(original.size, replacement.size)
+        val file = java.io.File(folder, "synthetic-backup-photo-pin.jpg").apply { writeBytes(original) }
+        val photo = JournalPhotoEntity(
+            id = "synthetic-backup-photo-pin",
+            outingId = outing.id,
+            eventId = null,
+            localFileName = file.name,
+            mimeType = "image/jpeg",
+            addedAt = outing.startedAt
+        )
+        try {
+            dao.insertOuting(outing)
+            dao.insertPhotos(listOf(photo))
+            val manager = BackupArchiveManager(context)
+            val plan = manager.prepare()
+            assertTrue(plan.sources.any { it.mediaId == photo.id && it.module == "JOURNAL" })
+            val completedBeforeChange = write(manager, plan)
+            assertTrue(completedBeforeChange.isNotEmpty())
+
+            file.writeBytes(replacement)
+            val failure = runCatching { write(manager, plan) }.exceptionOrNull()
+            assertTrue("Changed photo bytes must invalidate the reviewed backup plan",
+                failure?.message.orEmpty().contains("Source checksum changed during export"))
+            assertTrue(replacement.contentEquals(file.readBytes()))
+            assertEquals(listOf(photo), dao.getOutingPhotos(outing.id))
+        } finally {
+            dao.deleteOuting(outing.id)
+            file.delete()
+        }
+    }
+
     @Test fun detectsFileContentChangeEvenWhenByteSizeRemainsIdentical() {
         val original = "12345678".toByteArray()
         val modified = "87654321".toByteArray()
