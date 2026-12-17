@@ -224,14 +224,25 @@ fun AiAssistantScreen(
             conversationListState.scrollToItem(messageCount + if (processing) 1 else 0)
         }
     }
-    fun runWrite(action: () -> AiWriteResult, onDone: (() -> Unit)? = null) {
+    fun runWrite(
+        action: () -> AiWriteResult,
+        refreshOnFailure: Boolean = false,
+        onDone: (() -> Unit)? = null,
+    ) {
         if (mutationLoading) return
         mutationLoading = true
         scope.launch {
             val result = withContext(Dispatchers.IO) { action() }
             when (result) {
                 is AiWriteResult.Saved -> { snapshot = result.snapshot; error = null; onDone?.invoke() }
-                is AiWriteResult.Failure -> error = result.message
+                is AiWriteResult.Failure -> {
+                    error = result.message
+                    if (refreshOnFailure) {
+                        val current = withContext(Dispatchers.IO) { repository.load() }
+                        // On read failure do not keep showing permissions from the rejected draft's old snapshot.
+                        snapshot = (current as? AiLoadResult.Success)?.snapshot
+                    }
+                }
             }
             mutationLoading = false
         }
@@ -523,10 +534,10 @@ fun AiAssistantScreen(
         dismissButton = { TextButton(onClick = { showClearHistory = false }) { Text("Отмена") } })
 
     if (showPrivacy) AiPrivacyDialog(current?.preferences, onDismiss = { showPrivacy = false }) { opened, changed ->
-        runWrite({ repository.updatePreferences { latest -> latest.mergePrivacyDialog(opened, changed) } })
+        runWrite({ repository.updatePreferences { latest -> latest.mergePrivacyDialog(opened, changed) } }, refreshOnFailure = true)
     }
     if (showAiSettings) AiProviderSettingsDialog(current?.preferences, onDismiss = { showAiSettings = false }) { opened, changed ->
-        runWrite({ repository.updatePreferences { latest -> latest.mergeProviderDialog(opened, changed) } })
+        runWrite({ repository.updatePreferences { latest -> latest.mergeProviderDialog(opened, changed) } }, refreshOnFailure = true)
     }
     if (showInsights) AlertDialog(onDismissRequest = { showInsights = false }, title = { Text("Аналитика DALVETER") },
         text = { Column(Modifier.heightIn(max = 520.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {

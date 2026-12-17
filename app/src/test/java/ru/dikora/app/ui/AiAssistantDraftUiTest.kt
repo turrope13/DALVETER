@@ -311,6 +311,7 @@ class AiAssistantDraftUiTest {
         assertTrue("Reject a stale module draft rather than restoring a revoked module",
             aiPreferencesFrom(storage).enabledModules.isEmpty())
         compose.onNode(conflict).assertExists()
+        waitFor(hasText("Личные данные включены: модули не выбраны"))
     }
 
     private fun aiPreferencesFrom(storage: SharedPreferencesAiStorage) =
