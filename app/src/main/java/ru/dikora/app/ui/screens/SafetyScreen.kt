@@ -177,9 +177,8 @@ fun SafetyScreen(
         }
     }
     fun launchRefresh() { scope.launch { refreshSafely() } }
-    val notificationSettingsLauncher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
-        launchRefresh()
-    }
+    // The foreground observation also covers Settings opened outside this launcher.
+    val notificationSettingsLauncher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {}
     fun openNotificationSettings() {
         try {
             notificationSettingsLauncher.launch(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).apply {
@@ -219,7 +218,11 @@ fun SafetyScreen(
         } else reminderState = SafetyReminderState.PERMISSION_REQUIRED
     }
 
-    LaunchedEffect(repository) { refreshSafely() }
+    SafetyReminderForegroundRefresh(repository) {
+        // Don't keep advertising the last scheduling result while foreground settings are checked.
+        reminderState = null
+        refreshSafely()
+    }
     LaunchedEffect(initialOpenChecklists) {
         if (initialOpenChecklists) {
             section = SafetySection.CHECKLISTS

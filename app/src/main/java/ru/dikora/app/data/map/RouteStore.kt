@@ -3,6 +3,7 @@ package ru.dikora.app.data.map
 import android.content.Context
 import android.content.SharedPreferences
 import java.nio.ByteBuffer
+import java.util.concurrent.CancellationException
 import ru.dikora.app.data.backup.withRestoreDocumentWrite
 import ru.dikora.app.data.backup.guardBackupJson
 import org.json.JSONArray
@@ -119,6 +120,31 @@ class RouteStore internal constructor(private val prefs: SharedPreferences) {
         runCatching {
             require(planId.isNotBlank())
             PlanRouteSnapshot(read(), prefs.getString("plan_route:" + planId, null))
+        }
+    }
+
+    /** Interactive selection must not publish a link from a missing or unreadable parent plan.
+     * Keep explicit unlink available for repair; lock order: restore admission -> planner -> routes. */
+    internal fun changePlanLinkForExistingPlan(
+        planner: ru.dikora.app.data.planner.SharedPreferencesPlannerStorage,
+        planId: String,
+        expectedRouteId: String?,
+        routeId: String?
+    ): Result<PlanRouteSnapshot> {
+        if (routeId == null) return changePlanLink(planId, expectedRouteId, null)
+        return withRestoreDocumentWrite({ Result.failure(IllegalStateException("Запись временно заблокирована.")) }) {
+            try {
+                planner.withStablePlans { plans ->
+                    require(planId.isNotBlank() && plans.count { it.id == planId } == 1) {
+                        "Экспедиция не найдена или её ID неоднозначен. Открой актуальный план."
+                    }
+                    changePlanLink(planId, expectedRouteId, routeId)
+                }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                Result.failure(error)
+            }
         }
     }
 

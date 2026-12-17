@@ -1,3 +1,11 @@
+# DALVETER — overnight candidate 010 (source-only PASS)
+
+Candidate `validation/overnight-safety-field-route-owner-20261217` combines Safety foreground notification refresh, local coordinate and budget input validation, and the Planner owner check for interactive route links. [Scope and exact donor checks](reports/2026-12-17_OVERNIGHT_SAFETY_FIELD_ROUTE_OWNER_CANDIDATE_010.md).
+
+Status: **PASS** on `d72208ec6a12409af3e285ddc792bc3394e0bd76`. [Integrated Android JVM/Lint + host](https://github.com/turrope13/DALVETER/actions/runs/49939891418): 1,358 passed, 1 RealQwen skip, 0 failed; Lint 0 errors, 134 warnings, 32 information; host navigation 51, map/field 43. No native/device, merge, release, package or public restore activation.
+
+---
+
 # DALVETER — overnight candidate 009 (source-only PASS)
 
 Candidate `validation/overnight-planner-community-polar-20261217` combines tested Planner missing-kit repair, local Community receipt messaging, and polar route sketch fixes on accepted #119 docs head `40210dd94910f475d0d1e75860a0691aa5520d89`. [Scope and exact donor evidence](reports/2026-12-17_OVERNIGHT_PLANNER_COMMUNITY_POLAR_CANDIDATE_009.md).
