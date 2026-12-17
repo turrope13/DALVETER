@@ -287,7 +287,7 @@ internal fun TrackRecordingPanel(
                             context.contentResolver.openOutputStream(uri, "wt")
                         }
                     }
-                    message = "Файл GPX сохранён."
+                    message = "Данные GPX переданы в выбранное хранилище. Содержимое файла не проверялось."
                 } catch (e: CancellationException) { throw e }
                 catch (_: Exception) {
                     message = "Не удалось записать GPX. Исходный трек сохранён. Проверьте файл назначения и повторите экспорт."
