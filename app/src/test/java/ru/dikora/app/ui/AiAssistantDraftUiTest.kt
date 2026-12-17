@@ -1,6 +1,7 @@
 package ru.dikora.app.ui
 
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -237,6 +238,84 @@ class AiAssistantDraftUiTest {
             file.delete()
         }
     }
+
+    @Test
+    fun wifiEditDoesNotRestoreLocalConsentRevokedWhileProviderDialogWasOpen() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val storage = SharedPreferencesAiStorage(context)
+        assertTrue(storage.update {
+            it.copy(preferences = it.preferences.copy(usePersonalData = true, enabledModules = setOf(AiModule.PLANNER)))
+        } is AiWriteResult.Saved)
+        showAssistant()
+        val settings = hasText("Авто (Core 3.0)", substring = true)
+        waitFor(settings)
+        compose.onNode(settings).performClick()
+        val wifi = SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Switch)
+        compose.onNode(wifi).performScrollTo().assertIsOn().performClick().assertIsOff()
+
+        assertTrue(storage.update {
+            it.copy(preferences = it.preferences.copy(usePersonalData = false, enabledModules = emptySet()))
+        } is AiWriteResult.Saved)
+        compose.onNodeWithText("Сохранить").performClick()
+        compose.waitUntil(timeoutMillis = 10_000) { !aiPreferencesFrom(storage).downloadOverWifiOnly }
+        val saved = aiPreferencesFrom(storage)
+        assertFalse("Wi-Fi settings must not restore revoked personal access", saved.usePersonalData)
+        assertTrue(saved.enabledModules.isEmpty())
+    }
+
+    @Test
+    fun localConsentEditDoesNotRestoreCloudConsentRevokedWhilePrivacyDialogWasOpen() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val storage = SharedPreferencesAiStorage(context)
+        assertTrue(storage.update {
+            it.copy(preferences = it.preferences.copy(isCloudConsentGranted = true))
+        } is AiWriteResult.Saved)
+        showAssistant()
+        waitFor(hasText("Доступ"))
+        compose.onNodeWithText("Доступ").performClick()
+        val switch = SemanticsMatcher.keyIsDefined(SemanticsProperties.ToggleableState) and
+            hasText("Разрешить анализ личных данных")
+        compose.onNode(switch).performScrollTo().assertIsOff().performClick().assertIsOn()
+
+        assertTrue(storage.update {
+            it.copy(preferences = it.preferences.copy(isCloudConsentGranted = false))
+        } is AiWriteResult.Saved)
+        compose.onNodeWithText("Сохранить локально").performClick()
+        compose.waitUntil(timeoutMillis = 10_000) { aiPreferencesFrom(storage).usePersonalData }
+        assertFalse("Local access settings must not restore revoked cloud consent",
+            aiPreferencesFrom(storage).isCloudConsentGranted)
+    }
+
+    @Test
+    fun staleModuleEditDoesNotRestoreAnotherModuleJustRevoked() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val storage = SharedPreferencesAiStorage(context)
+        assertTrue(storage.update {
+            it.copy(preferences = it.preferences.copy(usePersonalData = true, enabledModules = setOf(AiModule.JOURNAL)))
+        } is AiWriteResult.Saved)
+        showAssistant()
+        waitFor(hasText("Доступ"))
+        compose.onNodeWithText("Доступ").performClick()
+        val gear = SemanticsMatcher.keyIsDefined(SemanticsProperties.ToggleableState) and hasText(AiModule.GEAR.label)
+        compose.onNode(gear).performScrollTo().assertIsOff().performClick().assertIsOn()
+
+        assertTrue(storage.update {
+            it.copy(preferences = it.preferences.copy(enabledModules = emptySet()))
+        } is AiWriteResult.Saved)
+        compose.onNodeWithText("Сохранить локально").performClick()
+        val conflict = hasText("Настройки AI изменились после открытия", substring = true)
+        compose.waitUntil(timeoutMillis = 10_000) {
+            aiPreferencesFrom(storage).enabledModules.isNotEmpty() ||
+                compose.onAllNodes(conflict).fetchSemanticsNodes().isNotEmpty()
+        }
+        assertTrue("Reject a stale module draft rather than restoring a revoked module",
+            aiPreferencesFrom(storage).enabledModules.isEmpty())
+        compose.onNode(conflict).assertExists()
+        waitFor(hasText("Личные данные включены: модули не выбраны"))
+    }
+
+    private fun aiPreferencesFrom(storage: SharedPreferencesAiStorage) =
+        (storage.load() as ru.dikora.app.data.ai.AiLoadResult.Success).snapshot.preferences
 
     private fun openConversation(title: String) {
         compose.onNodeWithText("История (2)").performClick()

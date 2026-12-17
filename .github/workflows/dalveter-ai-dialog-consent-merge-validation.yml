@@ -1,0 +1,80 @@
+name: DALVETER local AI dialog consent integrity verification
+on:
+  push:
+    branches: ['validation/dot-ai-dialog-consent-merge-20261218']
+    paths:
+      - '.github/workflows/dalveter-ai-dialog-consent-merge-validation.yml'
+      - 'app/**'
+permissions:
+  contents: read
+
+jobs:
+  android-source-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: dalveter-gradle-mirror-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/*.gradle.kts', 'gradle/**', 'gradle.properties') }}
+      - name: Full Android JVM and debug Lint without packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          bash gradlew --no-daemon --continue --console=plain -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 :app:testDebugUnitTest :app:lintDebug --dry-run | tee "$RUNNER_TEMP/candidate-tasks.txt"
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/candidate-tasks.txt"
+          grep -q '^:app:lintDebug SKIPPED$' "$RUNNER_TEMP/candidate-tasks.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/candidate-tasks.txt"; then
+            exit 1
+          fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          bash gradlew --no-daemon --continue --console=plain -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 :app:testDebugUnitTest :app:lintDebug
+      - name: Verify package absence and record XML evidence
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          python3 - <<'PY'
+          from collections import Counter
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          from json import dumps
+          cases = [c for path in Path("app/build/test-results/testDebugUnitTest").glob("TEST-*.xml")
+                   for c in ET.parse(path).getroot().iter("testcase")]
+          assert cases, "Missing JVM test cases"
+          names = {"wifiEditDoesNotRestoreLocalConsentRevokedWhileProviderDialogWasOpen", "localConsentEditDoesNotRestoreCloudConsentRevokedWhilePrivacyDialogWasOpen", "staleModuleEditDoesNotRestoreAnotherModuleJustRevoked"}
+          consent = [c for c in cases if c.attrib.get("name") in names]
+          assert len(consent) == len(names) and all(not len(c) for c in consent), "Consent settings regressions missing or failed"
+          for c in consent:
+              print("AI_DIALOG_CONSENT", c.attrib["name"], "PASS")
+          def outcome(case):
+              return next((k for k in ("error", "failure", "skipped") if case.find(k) is not None), "pass")
+          tests = Counter(outcome(c) for c in cases)
+          print("ANDROID_TESTS", dumps(tests, sort_keys=True))
+          lint_path = Path("app/build/reports/lint-results-debug.xml")
+          assert lint_path.is_file(), "Missing Android Lint XML"
+          lint = Counter(i.get("severity", "Unknown").lower() for i in ET.parse(lint_path).getroot().iter("issue"))
+          print("ANDROID_LINT", dumps(lint, sort_keys=True))
+          if tests["error"] or tests["failure"] or not tests["pass"] or lint["error"] or lint["fatal"] or lint["unknown"]:
+              raise SystemExit(1)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && !cancelled()
+        with:
+          name: dalveter-unified-android-evidence
+          path: |
+            app/build/test-results/testDebugUnitTest/TEST-*.xml
+            app/build/reports/lint-results-debug.xml
+            ${{ runner.temp }}/candidate-tasks.txt
+          if-no-files-found: warn
+          retention-days: 5
