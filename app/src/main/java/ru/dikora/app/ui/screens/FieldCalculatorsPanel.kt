@@ -295,13 +295,23 @@ private fun FieldSuppliesCalculator() {
     FieldNumericInput(hours, { hours = it }, "Длительность, ч")
     FieldNumericInput(participants, { participants = it }, "Участники")
     FieldNumericInput(rate, { if (food) foodRate = it else waterRate = it }, "Ваша норма на человека в сутки, $unit")
-    FieldNumericInput(stock, { if (food) foodStock = it else waterStock = it }, "В наличии, $unit (необязательно)")
+    val stockLimit = 64 // Match parseFieldDecimal; retain one extra character to reject an oversized paste.
+    val a = parseFieldDecimal(stock)
+    val invalidStock = stock.length > stockLimit || (stock.isNotBlank() && a == null)
+    OutlinedTextField(stock, { input ->
+        val bounded = input.take(stockLimit + 1)
+        if (food) foodStock = bounded else waterStock = bounded
+    }, label = { Text("В наличии, $unit (необязательно)") }, singleLine = true,
+        isError = invalidStock, modifier = Modifier.fillMaxWidth())
     FieldNumericInput(reserve, { reserve = it }, "Запас, %")
     val h = parseFieldDecimal(hours); val n = participants.toIntOrNull(); val r = parseFieldDecimal(rate)
-    val a = parseFieldDecimal(stock); val percent = reserve.toIntOrNull()
-    val result = if (h != null && n != null && r != null && percent != null && (stock.isBlank() || a != null))
+    val percent = reserve.toIntOrNull()
+    val result = if (h != null && n != null && r != null && percent != null && !invalidStock)
         estimateFieldSupplies(h, n, r, a, percent) else null
-    if (result != null) {
+    if (invalidStock) {
+        Text("Проверьте значение «В наличии». Если количество неизвестно, оставьте поле пустым.",
+            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+    } else if (result != null) {
         Text("По вашим данным: ${result.required.toPlainString()} $unit", style = MaterialTheme.typography.titleMedium)
         result.deficit?.let { deficit ->
             if (deficit.signum() > 0) Text("Не хватает до расчётного количества: ${deficit.toPlainString()} $unit", color = MaterialTheme.colorScheme.error)
