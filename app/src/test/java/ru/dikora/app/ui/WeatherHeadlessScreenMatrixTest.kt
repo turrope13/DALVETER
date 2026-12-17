@@ -1,12 +1,15 @@
 package ru.dikora.app.ui
 
 import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.view.View
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.*
@@ -58,7 +61,9 @@ class WeatherHeadlessScreenMatrixTest {
         }
         // The default NotConfiguredWeatherProvider has no transport.
         val repository = WeatherRepository(storage, WeatherPhotoStore(context), forecastClock = { now })
+        lateinit var host: View
         compose.setContent {
+            host = LocalView.current
             val density = LocalDensity.current
             CompositionLocalProvider(LocalDensity provides Density(density.density, fontScale)) {
                 DikoraTheme(darkTheme = dark) {
@@ -85,14 +90,21 @@ class WeatherHeadlessScreenMatrixTest {
             compose.onNodeWithText(WeatherDataStatus.CURRENT.label).assertDoesNotExist()
         }
         // Only an in-memory render probe: no goldens, disk writes, uploads, or Android device.
-        val image = compose.onNodeWithTag("weather-headless-surface").captureToImage()
-        assertTrue("Headless image must have positive dimensions", image.width > 0 && image.height > 0)
-        val pixels = image.toPixelMap()
-        val first = pixels[0, 0]
-        val drawn = (0 until image.height step 8).any { y ->
-            (0 until image.width step 8).any { x -> pixels[x, y] != first }
+        compose.onNodeWithTag("weather-headless-surface").assertIsDisplayed()
+        compose.runOnIdle {
+            assertTrue("Headless host must have positive dimensions", host.width > 0 && host.height > 0)
+            val image = Bitmap.createBitmap(host.width, host.height, Bitmap.Config.ARGB_8888)
+            try {
+                host.draw(Canvas(image))
+                val first = image.getPixel(0, 0)
+                val drawn = (0 until image.height step 8).any { y ->
+                    (0 until image.width step 8).any { x -> image.getPixel(x, y) != first }
+                }
+                assertTrue("Rendered surface must contain more than one sampled pixel color", drawn)
+            } finally {
+                image.recycle()
+            }
         }
-        assertTrue("Rendered surface must contain more than one sampled pixel color", drawn)
     }
 
     private fun checkTextLayout(text: String, substring: Boolean = false) {
@@ -103,6 +115,15 @@ class WeatherHeadlessScreenMatrixTest {
             assertTrue("Text layout result not exposed: $text", action(layouts))
         }
         assertTrue("Empty text layout: $text", layouts.isNotEmpty())
-        assertFalse("Text layout overflows: $text", layouts.any { it.hasVisualOverflow })
+        // The existing Home/Field matrix permits 1px for fractional paragraph rounding.
+        val overflow = layouts.firstOrNull { layout ->
+            layout.multiParagraph.didExceedMaxLines ||
+                layout.multiParagraph.height > layout.size.height + 1f ||
+                (0 until layout.lineCount).any { line ->
+                    layout.isLineEllipsized(line) || layout.getLineLeft(line) < -1f ||
+                        layout.getLineRight(line) - layout.getLineLeft(line) > layout.size.width + 1f
+                }
+        }
+        assertFalse("Text layout overflows: $text ${overflow?.size} h=${overflow?.multiParagraph?.height}", overflow != null)
     }
 }

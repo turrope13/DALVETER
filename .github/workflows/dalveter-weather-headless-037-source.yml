@@ -53,6 +53,9 @@ jobs:
           directory = Path("app/build/test-results/testDebugUnitTest")
           for name, expected in [("WeatherHeadlessScreenMatrixTest", 8)]:
               root = ET.parse(directory / f"TEST-ru.dikora.app.ui.{name}.xml").getroot()
+              for case in root.iter("testcase"):
+                  if (failure := case.find("failure")) is not None:
+                      print(case.attrib.get("name"), "FAIL", failure.get("message", "")[:350])
               assert int(root.attrib["tests"]) == expected
               assert all(int(root.attrib[k]) == 0 for k in ("errors", "failures", "skipped"))
               print(name, expected, "PASS; APK/AAB absent")
