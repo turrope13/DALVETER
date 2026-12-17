@@ -82,7 +82,7 @@ private fun rememberPlannerResourceInput(planId: String, baseline: String, initi
         restore = { row ->
             row.getOrNull(2)?.takeIf {
                 row.size == 3 && row[0] == planId && row[1] == baseline && it.length <= MAX_RESOURCE_INPUT_LENGTH + 1
-            }
+            } ?: initial // A MutableState saver may wrap null rather than invoke the initializer.
         }),
     ) { mutableStateOf(initial) }
 
