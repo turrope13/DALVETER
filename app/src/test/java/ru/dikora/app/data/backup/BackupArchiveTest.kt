@@ -364,6 +364,29 @@ class BackupArchiveTest {
         assertEquals(PortableDataStatus.PARTIAL, report.archiveCompleteness)
     }
 
+    @Test fun incompleteCoverageCannotBeReportedAsFullyValid() {
+        val manager = BackupArchiveManager(context)
+        val legacy = asLegacyVersionOne(write(manager, validPlan()))
+        val inconsistent = rewriteZip(legacy) { path, bytes ->
+            if (path != "manifest.json") bytes else {
+                val manifest = JSONObject(String(bytes, Charsets.UTF_8))
+                    .put("complete", true)
+                    .put("consistency", BackupConsistencyStatus.CONSISTENT.name)
+                    .put("coverage", PortableDataStatus.PARTIAL.name)
+                manifest.remove("warnings")
+                manifest.toString().toByteArray(Charsets.UTF_8)
+            }
+        }
+
+        val report = manager.validate(ByteArrayInputStream(inconsistent))
+        assertEquals(PortableDataStatus.PARTIAL, report.coverage)
+        assertEquals(BackupVerificationStatus.VALID, report.sha256Integrity)
+        assertEquals("Readable bytes do not prove complete coverage", BackupValidationStatus.VALID_WITH_WARNINGS, report.status)
+        assertEquals(BackupVerificationStatus.PARTIAL, report.overallVerification)
+        assertEquals(BackupRestoreReadiness.UNSUPPORTED, report.restoreReadiness)
+        assertTrue(report.warnings.isNotEmpty())
+    }
+
     private fun asLegacyVersionOne(current: ByteArray): ByteArray =
         rewriteZip(current) { path, bytes ->
             if (path == BackupArchiveManager.PORTABLE_CONTRACT_PATH) null
