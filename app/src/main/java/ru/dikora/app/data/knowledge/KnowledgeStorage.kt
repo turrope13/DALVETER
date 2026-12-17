@@ -3,6 +3,7 @@ package ru.dikora.app.data.knowledge
 import android.content.Context
 import android.content.SharedPreferences
 import ru.dikora.app.data.backup.LocalRestoreWriteBarrier
+import ru.dikora.app.data.backup.guardBackupJson
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
@@ -135,6 +136,8 @@ class SharedPreferencesKnowledgePersonalStorage internal constructor(private val
             cachedPersonalDocument = null
             cachedPersonalRecords = null
             val records = if (raw == null) emptyList() else {
+                // Do not read a lossy interpretation of ambiguous or partially valid JSON.
+                guardBackupJson(raw, '[')
                 val array = JSONArray(raw)
                 buildList {
                     for (index in 0 until array.length()) {
@@ -170,6 +173,8 @@ class SharedPreferencesKnowledgePersonalStorage internal constructor(private val
                 }
                 try {
                     val encoded = JSONArray().apply { updated.forEach { put(it.toJson()) } }.toString()
+                    // Confirm strict JSON before touching the old document or cache.
+                    guardBackupJson(encoded, '[')
                     cachedPersonalDocument = null
                     cachedPersonalRecords = null
                     val committed = preferences.edit().putString(PERSONAL_KEY, encoded).commit()

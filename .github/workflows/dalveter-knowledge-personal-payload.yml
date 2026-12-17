@@ -1,0 +1,54 @@
+name: DALVETER Knowledge personal payload integrity
+on:
+  push:
+    branches: [validation/dot-knowledge-personal-payload-20261217]
+    paths:
+      - 'app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeStorage.kt'
+      - 'app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeCacheIntegrityTest.kt'
+permissions:
+  contents: read
+jobs:
+  knowledge-source-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: dalveter-gradle-mirror-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/*.gradle.kts', 'gradle/**', 'gradle.properties') }}
+      - name: Guard the package-free task graph
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          bash gradlew --no-daemon --console=plain -PdalveterNativeAi=false :app:testDebugUnitTest --tests 'ru.dikora.app.data.knowledge.KnowledgeCacheIntegrityTest' --dry-run | tee "$RUNNER_TEMP/knowledge-tasks.txt"
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/knowledge-tasks.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/knowledge-tasks.txt"; then exit 1; fi
+      - name: Run targeted knowledge storage JVM tests
+        run: |
+          bash scripts/ci/cache-robolectric-sdks.sh
+          bash gradlew --no-daemon --console=plain -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 :app:testDebugUnitTest --tests 'ru.dikora.app.data.knowledge.KnowledgeCacheIntegrityTest'
+      - name: Check package absence and print XML outcomes
+        if: always() && !cancelled()
+        run: |
+          set -euo pipefail
+          test ! -e app/build/outputs/apk
+          test ! -e app/build/outputs/bundle
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          base = Path("app/build/test-results/testDebugUnitTest")
+          for suffix in ["data.knowledge.KnowledgeCacheIntegrityTest"]:
+              root = ET.parse(base / f"TEST-ru.dikora.app.{suffix}.xml").getroot()
+              print(suffix, root.attrib, flush=True)
+              for case in root.iter("testcase"):
+                  print(case.attrib["name"], "PASS" if not len(case) else "NOT_PASS", flush=True)
+              assert int(root.attrib["tests"]) > 0
+              assert all(root.attrib[k] == "0" for k in ["failures", "errors", "skipped"])
+          PY
