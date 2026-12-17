@@ -4,7 +4,12 @@ import android.app.Application
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -29,6 +34,7 @@ class PlannerResourceInputUiTest {
     private val reserve = hasSetTextAction() and hasText("Резерв, % (0–100)")
     private val water = hasSetTextAction() and hasText("Вода, л/чел./сутки")
     private var receipt: TripResourceProfile? = null
+    private var expectedProfile: TripResourceProfile? = null
 
     @Test fun oversizedParticipantAndReservePasteCannotSilentlyBecomeValid() {
         open()
@@ -97,14 +103,59 @@ class PlannerResourceInputUiTest {
         compose.runOnIdle { assertNull(receipt) }
     }
 
-    private fun open(restoration: StateRestorationTester? = null, stored: () -> TripResourceProfile? = { null }) {
+    @Test fun invalidDraftExplainsExactFieldsAndCanBeCorrectedAtDoubleTextSize() {
+        val storedProfile = TripResourceProfile(participants = 3, waterRate = java.math.BigDecimal("2"))
+        open(fontScale = 2f) { storedProfile }
+        val save = compose.onNodeWithText("Сохранить параметры ресурсов")
+        val hasError = SemanticsMatcher.keyIsDefined(SemanticsProperties.Error)
+        val availableWater = hasSetTextAction() and hasText("Вода: в наличии, л")
+        val budget = hasSetTextAction() and hasText("Бюджет: в наличии, ₽")
+        compose.onNode(participants).performScrollTo().performTextReplacement("1001")
+        compose.onNode(water).performScrollTo().performTextReplacement("-1")
+        compose.onNode(availableWater).performScrollTo().performTextReplacement("0")
+        compose.onNode(budget).performScrollTo().performTextReplacement("1,00001")
+        save.assertIsNotEnabled()
+        compose.onNode(participants).assert(hasError)
+        compose.onNode(water).assert(hasError)
+        compose.onNode(budget).assert(hasError)
+        compose.onNode(availableWater).assert(!hasError)
+        val message = "Исправьте поля: 3. Сохранённые параметры плана не изменены."
+        compose.onNode(hasText(message) and SemanticsMatcher.expectValue(SemanticsProperties.LiveRegion, LiveRegionMode.Polite))
+            .performScrollTo().assertIsDisplayed()
+        compose.runOnIdle { assertNull(receipt) }
+
+        compose.onNode(participants).performScrollTo().performTextReplacement("2")
+        compose.onNode(water).performScrollTo().performTextReplacement("1,5")
+        compose.onNode(budget).performScrollTo().performTextReplacement("")
+        compose.onNode(participants).assert(!hasError)
+        compose.onNode(water).assert(!hasError)
+        compose.onNode(budget).assert(!hasError)
+        compose.onNodeWithText(message).assertDoesNotExist()
+        save.performScrollTo().assertIsEnabled().performClick()
+        compose.runOnIdle {
+            assertEquals(storedProfile, expectedProfile)
+            assertEquals(2, receipt?.participants)
+            assertEquals("1.5", receipt?.waterRate?.stripTrailingZeros()?.toPlainString())
+            assertEquals(0, receipt?.waterStock?.signum())
+            assertNull(receipt?.budgetStock)
+        }
+    }
+
+    private fun open(restoration: StateRestorationTester? = null, fontScale: Float = 1f,
+        stored: () -> TripResourceProfile? = { null }) {
         val row = PlannerPlan("synthetic", "Синтетический план", PlannerTripType.REST,
             1_700_000_000_000L, 60, null, "", "", PlannerStatus.PLANNED,
             emptyList(), emptyList(), emptyList(), 1L, 1L)
         val content: @androidx.compose.runtime.Composable () -> Unit = {
-            DikoraTheme(darkTheme = false) {
-                Column(Modifier.verticalScroll(rememberScrollState())) {
-                    PlannerResourcePanel(row.copy(resourceProfile = stored()), saving = false) { profile, _ -> receipt = profile }
+            val density = LocalDensity.current
+            CompositionLocalProvider(LocalDensity provides Density(density.density, fontScale)) {
+                DikoraTheme(darkTheme = false) {
+                    Column(Modifier.verticalScroll(rememberScrollState())) {
+                        PlannerResourcePanel(row.copy(resourceProfile = stored()), saving = false) { profile, expected ->
+                            receipt = profile
+                            expectedProfile = expected
+                        }
+                    }
                 }
             }
         }
