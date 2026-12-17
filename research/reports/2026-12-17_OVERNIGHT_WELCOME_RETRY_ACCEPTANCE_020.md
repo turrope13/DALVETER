@@ -1,0 +1,7 @@
+# DALVETER — overnight candidate 020: Welcome retry test-only acceptance
+
+Based on #191 docs `48038e9be8951870206fad1ee70c4242fee6fdf8` with product source `c9fd6cbd36a9bdc403f516d9989eb014e732c191`. Production and build bytes are unchanged. [#191 full original FAIL](https://github.com/turrope13/DALVETER/actions/runs/49966840795) preserved: warning status was visible, then previously captured Compose semantics node was no longer in the tree; XML did not prove fresh CTA disabled or a production fault.
+
+Only #193 revised test plus [donor report](2026-12-17_WELCOME_RETRY_SEMANTICS_001.md) transferred; temporary donor workflow omitted. Donor source `f3e4ed9377bd9f07f7364d55f0982f0731565323`, exact test blob `e19b7bca90857e1c8047382225d55bb9c058a2ef`, [targeted 1/1 PASS](https://github.com/turrope13/DALVETER/actions/runs/49968708167) launcher `16327c92e3810ae609c659d6dc9c42df297849a6`. It did not reproduce the removed-node state (`WELCOME_RETRY_SEMANTICS_REPLACED=false`), so no causal proof from that run. The scenario still requires the real blocked local lease, uncompleted Welcome, displayed polite status, current tagged/text/clickable enabled retry target, explicit click after release and confirmed Home navigation. No fixture weakening.
+
+**PENDING** one new guarded full package-free Android JVM/Lint + host; this is not a retry of original #191. No device/native/package, main, approvals, spending or release.

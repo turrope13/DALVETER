@@ -1,3 +1,9 @@
+# DALVETER — overnight candidate 020 (test-only acceptance pending)
+
+`validation/overnight-welcome-retry-acceptance-20261217`: retry test reacquires the current tagged/text/clickable enabled guest action while retaining real recovery assertions. Product/build bytes same as #191. [Exact proof and limits](reports/2026-12-17_OVERNIGHT_WELCOME_RETRY_ACCEPTANCE_020.md). Combined package-free JVM/Lint and host **PENDING**; last fully green source #187. #191 failure preserved. No device or release claims.
+
+---
+
 # DALVETER — overnight candidate 019 (full JVM FAIL)
 
 `validation/overnight-planner-duration-20261217`: valid Planner duration input without silent rewriting. [Exact donor scope](reports/2026-12-17_OVERNIGHT_PLANNER_DURATION_CANDIDATE_019.md). **FAIL** on exact `c9fd6cbd36a9bdc403f516d9989eb014e732c191` [combined Android JVM/Lint and host](https://github.com/turrope13/DALVETER/actions/runs/49966840795). Android JVM 1,430 passed, 1 skipped, 1 failed. First and only test failure: inherited `WelcomeSaveFeedbackTest.blockedGuestSaveStaysOnWelcomeWithReadableRetryThenConfirmedSaveOpensHome`, `WelcomeSaveFeedbackTest.kt:69` AssertIsEnabled on the guest button after the retry message. No Welcome paths changed in this candidate; cause not yet established, no rerun. Android Lint 0 errors/fatal, 134 warnings, 31 information; host PASS and package absence guard reached. [Evidence ZIP](https://github.com/turrope13/DALVETER/actions/runs/49966840795/artifacts/17077560408) associated exact SHA from metadata; raw logs and source line inspected, ZIP not independently extracted. Last accepted integrated source #187; isolated Planner donor proof remains 3/3 but does not promote this draft. Mapsforge visible-frame acceptance remains separate.
