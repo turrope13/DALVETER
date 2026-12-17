@@ -1,0 +1,69 @@
+name: Offline map retry synthetic source check
+on:
+  push:
+    branches: [validation/offline-maps-source-retry-20261218]
+    paths: ['app/src/main/java/ru/dikora/app/ui/screens/PlacesScreen.kt', 'app/src/test/java/ru/dikora/app/ui/OfflineMapSourceRetryUiTest.kt', '.github/workflows/dalveter-offline-map-source-retry.yml']
+permissions:
+  contents: read
+jobs:
+  source-only:
+    strategy:
+      fail-fast: false
+      matrix:
+        phase: [red, green]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PHASE: ${{ matrix.phase }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: dalveter-gradle-mirror-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/*.gradle.kts', 'gradle/**', 'gradle.properties') }}
+      - shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          if [[ "$PHASE" == red ]]; then
+            git show bdc5431886f2f3f1dd1adf6abc26362aa3282684:app/src/main/java/ru/dikora/app/ui/screens/PlacesScreen.kt > "app/src/main/java/ru/dikora/app/ui/screens/PlacesScreen.kt"
+          fi
+          args=(--no-daemon --console=plain -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest --tests ru.dikora.app.ui.OfflineMapSourceRetryUiTest)
+          bash gradlew "${args[@]}" --dry-run | tee "$RUNNER_TEMP/tasks.txt"
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/tasks.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/tasks.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          result=0
+          bash gradlew "${args[@]}" || result=$?
+          if [[ "$PHASE" == red ]]; then test "$result" -ne 0; else test "$result" -eq 0; fi
+          test -z "$(find app/build -type f \( -name '*.apk' -o -name '*.aab' \) -print -quit)"
+          python3 - <<'PY'
+          import os
+          import xml.etree.ElementTree as ET
+          suite = ET.parse("app/build/test-results/testDebugUnitTest/TEST-ru.dikora.app.ui.OfflineMapSourceRetryUiTest.xml").getroot()
+          assert len(suite.findall("testcase")) == 1
+          case = suite.find("testcase")
+          assert case.find("skipped") is None and case.find("error") is None
+          f = case.find("failure")
+          if os.environ["PHASE"] == "red":
+              assert f is not None, "expected the absent-button regression"
+              reason = f.get("message", "")
+              assert "Повторить чтение офлайн-карты" in reason and "assertIsDisplayed" in reason, reason
+              print("RED: absent offline retry button reproduced")
+          else:
+              assert f is None, (f.get("message") if f is not None else "")
+              print("GREEN: selected offline source recovered without catalog writes or online fallback")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && !cancelled()
+        with:
+          name: offline-map-retry-${{ matrix.phase }}
+          path: app/build/test-results/testDebugUnitTest/TEST-*.xml
+          if-no-files-found: warn
+          retention-days: 5
