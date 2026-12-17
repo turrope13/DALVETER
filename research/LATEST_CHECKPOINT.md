@@ -1,3 +1,9 @@
+# DALVETER — overnight candidate 013 (integration pending)
+
+`validation/overnight-gear-battery-preview-journal-20261217`: Gear kit text and selection recovery, battery-presence guard, factual backup preview and accessible Diary mode tabs. [Donors and scope](reports/2026-12-17_OVERNIGHT_GEAR_BATTERY_PREVIEW_JOURNAL_CANDIDATE_013.md). Full exact Android JVM/Lint and host **PENDING**. Last verified #158 `59b487806d0c32ae33621f2a1f465e4b74a43875`. No package or release evidence.
+
+---
+
 # DALVETER — overnight candidate 012 (source-only PASS)
 
 `validation/overnight-diary-planner-kml-20261217`: consistent Diary export, recoverable Diary and Safety edits, correct Planner DST/accessibility, Weather count identity, KML preview and safely canonicalized new-route signed zero. [Donors and evidence](reports/2026-12-17_OVERNIGHT_DIARY_PLANNER_KML_CANDIDATE_012.md). **PASS** on exact `59b487806d0c32ae33621f2a1f465e4b74a43875`: [GitHub Actions 49949819517](https://github.com/turrope13/DALVETER/actions/runs/49949819517). Android JVM: 1,389 passed, 1 skipped, 0 failed. Android Lint: 0 errors/fatal, 134 warnings, 32 informational. Source-only task graph and no package outputs confirmed by the successful guards. Host/provenance PASS: CONNECT 225, navigation 51, map/field 43, fake-only MET 6, unified 011/012 21/26, Python selector 10. [Source-only evidence ZIP](https://github.com/turrope13/DALVETER/actions/runs/49949819517/artifacts/17068573084): associated exact SHA confirmed in Actions metadata; counts from raw job logs, ZIP not independently extracted. No integrated native, device or release proof.
