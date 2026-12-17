@@ -1,6 +1,6 @@
-# DALVETER — overnight candidate 013 (integration pending)
+# DALVETER — overnight candidate 013 (source-only PASS)
 
-`validation/overnight-gear-battery-preview-journal-20261217`: Gear kit text and selection recovery, battery-presence guard, factual backup preview and accessible Diary mode tabs. [Donors and scope](reports/2026-12-17_OVERNIGHT_GEAR_BATTERY_PREVIEW_JOURNAL_CANDIDATE_013.md). Full exact Android JVM/Lint and host **PENDING**. Last verified #158 `59b487806d0c32ae33621f2a1f465e4b74a43875`. No package or release evidence.
+`validation/overnight-gear-battery-preview-journal-20261217`: Gear kit text and selection recovery, battery-presence guard, factual backup preview and accessible Diary mode tabs. [Donors and scope](reports/2026-12-17_OVERNIGHT_GEAR_BATTERY_PREVIEW_JOURNAL_CANDIDATE_013.md). **PASS** on exact `71d1fe087bca4544d1a792e3195b874321a99ebe`: [GitHub Actions 49951568180](https://github.com/turrope13/DALVETER/actions/runs/49951568180). Android JVM: 1,400 passed, 1 skipped, 0 failed. Android Lint: 0 errors/fatal, 134 warnings, 32 informational. Source-only task graph and no package outputs confirmed by the successful guards. Host/provenance PASS: navigation 51, map/field 43, CONNECT 225, fake-only MET 6, unified 011/012 21/26, Python selectors 10. [Source-only evidence ZIP](https://github.com/turrope13/DALVETER/actions/runs/49951568180/artifacts/17070121778): producer SHA confirmed from Actions metadata; counts confirmed in raw logs, ZIP not independently extracted. No integrated native, device or release proof.
 
 ---
 
