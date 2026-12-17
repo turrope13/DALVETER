@@ -1,0 +1,29 @@
+name: DALVETER local queue receipt proof
+on:
+  push:
+    branches: [lab/dot-local-queue-receipt-20261217]
+    paths:
+      - '.github/workflows/dalveter-local-queue-receipt.yml'
+      - 'scripts/local/dalveter_queue_receipt.py'
+      - 'scripts/local/test_dalveter_queue_receipt.py'
+permissions:
+  contents: read
+jobs:
+  synthetic-source-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Run receipt and unmodified lane contract tests
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          python3 -B -m unittest discover -v -s scripts/local -p test_dalveter_queue_receipt.py 2>&1 | tee "$RUNNER_TEMP/receipt-tests.txt"
+          grep -Eq '^Ran 7 tests ' "$RUNNER_TEMP/receipt-tests.txt"
+          python3 -B -m unittest discover -v -s scripts/local -p test_dalveter_lane_reservation.py 2>&1 | tee "$RUNNER_TEMP/lane-tests.txt"
+          grep -Eq '^Ran 15 tests ' "$RUNNER_TEMP/lane-tests.txt"
+          test -z "$(git status --porcelain)"
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
