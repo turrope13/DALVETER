@@ -1,0 +1,54 @@
+name: DALVETER route JSON icon lint
+on:
+  push:
+    branches: [dot/route-json-download-icon-047-20261218]
+    paths:
+      - '.github/workflows/dalveter-route-json-icon-lint.yml'
+      - 'app/src/main/java/ru/dikora/app/ui/screens/RouteStudioDialog.kt'
+permissions:
+  contents: read
+jobs:
+  route-json-icon-source-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: dalveter-gradle-mirror-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/*.gradle.kts', 'gradle/**', 'gradle.properties') }}
+      - name: Verify package-free graph and run Android Lint
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          tasks=(--no-daemon --console=plain -PdalveterNativeAi=false :app:lintDebug)
+          bash gradlew "${tasks[@]}" --dry-run | tee "$RUNNER_TEMP/route-json-icon-tasks.txt"
+          grep -q '^:app:lintDebug SKIPPED$' "$RUNNER_TEMP/route-json-icon-tasks.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/route-json-icon-tasks.txt"; then
+            exit 1
+          fi
+          bash gradlew "${tasks[@]}"
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          python3 - <<'PY'
+          import collections
+          import xml.etree.ElementTree as ET
+          issues = ET.parse('app/build/reports/lint-results-debug.xml').findall('issue')
+          severity = collections.Counter(issue.get('severity') for issue in issues)
+          print(severity)
+          assert not any(i.get('severity') in ('Error', 'Fatal') for i in issues)
+          assert not any(i.get('id') == 'UnusedResources' and 'dv_action_download' in i.get('message', '') for i in issues)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dalveter-route-json-icon-lint-evidence
+          path: app/build/reports/lint-results-debug.xml
+          if-no-files-found: error
+          retention-days: 5
