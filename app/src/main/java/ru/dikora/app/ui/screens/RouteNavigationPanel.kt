@@ -86,6 +86,9 @@ internal fun RouteNavigationPanel(route: SavedRoute) {
     val point = if (staleFix) null else (CoordinateValidator.parse(latitude, longitude) as? CoordinateInputResult.Valid)?.coordinates
     val uncertainty = (gpsUncertainty ?: 5.0).coerceAtMost(1000.0)
     val preciseEnough = (gpsUncertainty ?: 0.0) <= 1000.0
+    val routeReference = remember(route.stops, route.returnToStart) {
+        RouteReferenceSession(route.stops, route.returnToStart)
+    }
     var calculation by remember(point, route.stops, route.returnToStart, uncertainty, preciseEnough) {
         mutableStateOf<NavigationCalculation?>(null)
     }
@@ -95,7 +98,7 @@ internal fun RouteNavigationPanel(route: SavedRoute) {
             val checkActive = { ensureActive() }
             val projected = routeProjection(position, route.stops, route.returnToStart, uncertainty, checkActive)
             val reference = if (preciseEnough && projected != null) {
-                routePositionReference(route.stops, route.returnToStart, projected, uncertainty, checkActive)
+                routeReference.reference(projected, uncertainty, checkActive)
             } else null
             checkActive()
             NavigationCalculation(projected, reference)

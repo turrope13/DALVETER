@@ -1,0 +1,65 @@
+name: DALVETER offline route geometry reuse
+on:
+  push:
+    branches: [development/dot-route-reference-geometry-20261217]
+    paths:
+      - 'app/src/main/java/ru/dikora/app/data/map/RouteNavigationGeometry.kt'
+      - 'app/src/main/java/ru/dikora/app/ui/screens/RouteNavigationPanel.kt'
+      - 'scripts/local/NavigationChecks.kt'
+      - '.github/workflows/dalveter-route-reference-geometry.yml'
+permissions:
+  contents: read
+jobs:
+  host:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Run existing pure-Kotlin navigation checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          kotlinc -version
+          bash scripts/local/check-navigation.sh
+      - name: Verify no APK or AAB
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print -quit)"
+  android-kotlin-source-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: dalveter-gradle-mirror-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/*.gradle.kts', 'gradle/**', 'gradle.properties') }}
+      - name: Check Gradle task graph and compile the Compose caller without packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          args=(--no-daemon --console=plain -PdalveterNativeAi=false)
+          bash gradlew "${args[@]}" :app:compileDebugKotlin --dry-run | tee "$RUNNER_TEMP/route-reference-tasks.txt"
+          grep -q '^:app:compileDebugKotlin SKIPPED$' "$RUNNER_TEMP/route-reference-tasks.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/route-reference-tasks.txt"; then
+            exit 1
+          fi
+          bash gradlew "${args[@]}" :app:compileDebugKotlin
+      - name: Verify no APK or AAB
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print -quit)"
