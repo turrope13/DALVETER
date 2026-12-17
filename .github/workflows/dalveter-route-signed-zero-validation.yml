@@ -24,7 +24,7 @@ jobs:
             ~/.gradle/caches/modules-2
             ~/.gradle/wrapper/dists
           key: dalveter-gradle-mirror-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/*.gradle.kts', 'gradle/**', 'gradle.properties') }}
-      - name: Compile app and run only route parser tests without packaging
+      - name: Compile app and run only route storage tests without packaging
         shell: bash
         run: |
           set -euo pipefail
@@ -49,6 +49,6 @@ jobs:
           result = ET.parse(Path('app/build/test-results/testDebugUnitTest/TEST-ru.dikora.app.data.map.RouteSignedZeroStorageTest.xml')).getroot()
           for case in result.iter('testcase'):
               print(case.attrib['name'], 'PASS' if len(case) == 0 else 'NOT_PASS')
-          assert result.attrib['tests'] == '3'
+          assert result.attrib['tests'] == '5'
           assert all(result.attrib[key] == '0' for key in ('failures', 'errors', 'skipped'))
           PY
