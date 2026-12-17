@@ -56,14 +56,17 @@ internal data class PlannerPreparationProgress(
     val unresolvedKitCount: Int = 0,
     val invalidChecklistCount: Int = 0,
     val repairGearCount: Int = 0,
-    val dateReviewGearCount: Int = 0
+    val dateReviewGearCount: Int = 0,
+    val wornGearCount: Int = 0
 ) {
     val completedWork: Int get() = completedTasks + completedRequiredItems + checkedGear + packedGear
     val totalWork: Int get() = totalTasks + totalRequiredItems + selectedGear * 2
     val fraction: Float get() = if (totalWork == 0 || unresolvedKitCount > 0 || invalidChecklistCount > 0) 0f else (completedWork.toFloat() / totalWork).coerceIn(0f, 1f)
     val percent: Int? get() = if (totalWork == 0 || unresolvedKitCount > 0 || invalidChecklistCount > 0) null
         else (completedWork.toLong() * 100 / totalWork).toInt().coerceIn(0, 100)
-    val hasIncomplete: Boolean get() = completedWork < totalWork || missingGearCount > 0 || unresolvedKitCount > 0 || invalidChecklistCount > 0 || repairGearCount > 0 || dateReviewGearCount > 0
+    val hasIncomplete: Boolean get() = completedWork < totalWork || missingGearCount > 0 ||
+        unresolvedKitCount > 0 || invalidChecklistCount > 0 ||
+        repairGearCount > 0 || dateReviewGearCount > 0 || wornGearCount > 0
 }
 
 /** Only fully evaluable plans contribute; unknown and empty checklists are not zero or 100%. */
@@ -106,6 +109,7 @@ internal class PlannerPreparationIndex(kits: List<GearKit>, items: List<GearItem
             unresolvedKitCount = kitIds.count { it !in kitById },
             invalidChecklistCount = plan.checklist.size - validChecklist.size,
             repairGearCount = available.count { stocked.getValue(it).condition == GearCondition.REPAIR },
+            wornGearCount = available.count { stocked.getValue(it).condition == GearCondition.WORN },
             dateReviewGearCount = available.count { id ->
                 val care = stocked.getValue(id).care
                 care.expiresOn?.let { it <= reviewThrough } == true ||

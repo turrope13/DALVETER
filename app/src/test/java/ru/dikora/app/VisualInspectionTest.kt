@@ -62,6 +62,17 @@ class VisualInspectionTest {
         }
     }
 
+    @Test fun galleryThumbnailsExposeDistinctActionsAndOpenSelectedPhoto() {
+        render("fish-atlantic-cod", false)
+        val first = compose.onNodeWithContentDescription("Открыть фотографию 1 из 2")
+        val second = compose.onNodeWithContentDescription("Открыть фотографию 2 из 2")
+        first.assertHasClickAction()
+        second.assertHasClickAction()
+        second.performClick()
+        compose.onNodeWithText("2 из 2", substring = false).assertExists()
+        compose.onNodeWithContentDescription("Дополнительный ракурс атлантической трески.").assertExists()
+    }
+
     private fun render(id:String,dark:Boolean){
         val context=compose.activity.applicationContext
         val repository=KnowledgeRepository(SharedPreferencesKnowledgeCatalogStorage(context),SharedPreferencesKnowledgePersonalStorage(context),AssetKnowledgeCatalogProvider(context))

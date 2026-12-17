@@ -44,6 +44,13 @@ internal fun RouteMapCoveragePanel(route: SavedRoute) {
             loading -> Text("Читаем локальный каталог…")
             error -> Text("Локальный каталог недоступен. Проверьте раздел карт.", color = MaterialTheme.colorScheme.error)
             data == null -> Text("Проверка ещё не выполнена")
+            active == null && data.requestedActiveMapId != null -> {
+                val requested = data.entries.singleOrNull { it.id == data.requestedActiveMapId }
+                Text("Карта выбрана, но недоступна", color = MaterialTheme.colorScheme.error)
+                requested?.let { Text(it.displayName, style = MaterialTheme.typography.titleSmall) }
+                requested?.stateMessage?.takeIf { it.isNotBlank() }?.let { Text(it) }
+                Text("Проверьте файл или выберите другую карту в разделе карт.")
+            }
             active == null -> Text("Нет активной карты Mapsforge. Выберите её в разделе карт.")
             else -> {
                 Text(active.displayName, style = MaterialTheme.typography.titleSmall)
