@@ -40,14 +40,26 @@ internal fun boundedKnowledgeTypoDistance(
     return previous[b.length]
 }
 
+internal class KnowledgeSuggestionCandidates(private val limit: Int) {
+    private data class Candidate(val display: String, val key: String, val distance: Int)
+    private val ranking = compareBy<Candidate> { it.distance }.thenBy { it.key }.thenBy { it.display }
+    private val candidates = mutableListOf<Candidate>()
+    internal val retainedCount: Int get() = candidates.size
+
+    fun offer(display: String, key: String, distance: Int) {
+        candidates += Candidate(display, key, distance)
+    }
+
+    fun displays(): List<String> = candidates.sortedWith(ranking).distinctBy { it.key }.take(limit).map { it.display }
+}
+
 /** Offers text-query alternatives, never silently substitutes a query or identifies a species. */
 internal fun suggestKnowledgeQueries(entries: List<KnowledgeEntry>, query: String, limit: Int = 3, checkCancellation: () -> Unit = {}): List<String> {
     if (limit <= 0 || query.length > 160) return emptyList()
     val key = normalizeKnowledgeSearchText(query)
     if (key.length !in 4..80) return emptyList()
     val maxDistance = if (key.length < 8) 1 else 2
-    data class Candidate(val display: String, val key: String, val distance: Int)
-    val candidates = mutableListOf<Candidate>()
+    val candidates = KnowledgeSuggestionCandidates(limit.coerceAtMost(10))
     for (entry in activeDiscoveryEntries(entries)) {
         checkCancellation()
         for (name in listOfNotNull(entry.article.title, entry.article.scientificName)) {
@@ -56,11 +68,10 @@ internal fun suggestKnowledgeQueries(entries: List<KnowledgeEntry>, query: Strin
             if (normalized == key) return emptyList()
             if (normalized.length !in 4..80 || kotlin.math.abs(normalized.length - key.length) > maxDistance) continue
             val distance = boundedKnowledgeTypoDistance(key, normalized, maxDistance, checkCancellation)
-            if (distance in 1..maxDistance) candidates += Candidate(name, normalized, distance)
+            if (distance in 1..maxDistance) candidates.offer(name, normalized, distance)
         }
     }
-    return candidates.sortedWith(compareBy<Candidate> { it.distance }.thenBy { it.key }.thenBy { it.display })
-        .distinctBy { it.key }.take(limit.coerceAtMost(10)).map { it.display }
+    return candidates.displays()
 }
 
 /** Textual topic proximity; not a claim about taxonomic relationships or source accuracy. */
