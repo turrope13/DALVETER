@@ -1,3 +1,8 @@
+## Проверенная база №045
+
+- `628d04c328604d2760a4b870729941b4b58c937a` [#338](https://github.com/turrope13/DALVETER/pull/338): [CI](https://github.com/turrope13/DALVETER/actions/runs/50156783382) 1611 PASS / 1 SKIP.
+- Следом: отдельные работы по восстановлению выбранного города Weather, Gear packing draft и бюджетному проходу медиа экспорта.
+
 ## Проверенная база после повтора №044
 
 - №044 `b727567e45352794f09fe33c5dbd8a0efa36160d` ([#337](https://github.com/turrope13/DALVETER/pull/337)): [общий PASS](https://github.com/turrope13/DALVETER/actions/runs/50154771537).

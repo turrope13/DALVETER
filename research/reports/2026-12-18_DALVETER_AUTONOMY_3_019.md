@@ -1,0 +1,7 @@
+# DALVETER 3.0-019 · общий CI кандидата №045
+
+[Черновик #338](https://github.com/turrope13/DALVETER/pull/338), точный `628d04c328604d2760a4b870729941b4b58c937a`. [CI 50156783382](https://github.com/turrope13/DALVETER/actions/runs/50156783382) завершился SUCCESS: **1611 PASS / 1 SKIP / 0 FAIL**, Android Lint 0 errors/fatal, 134 warning и 31 information; host/provenance PASS. Android source-only job 154668693032, guard task graph и отсутствие APK/AAB. **№045 — новая проверенная основа**, не подписанный релиз и не тест реального устройства.
+
+Вместе проверены справочная геометрия маршрута, защита от случайного завершения активного плана, readback годового TXT и точные ошибки полей планировщика. [Файлы, точные доноры и независимые проверки](https://github.com/turrope13/DALVETER/blob/628d04c328604d2760a4b870729941b4b58c937a/research/reports/2026-12-17_PARALLEL_PRODUCT_CANDIDATE_045.md).
+
+Следующее: №046 не повышать и не объявлять готовым. Три независимые ветки: подтверждённый сбой восстановления выбранного места в Weather [#340](https://github.com/turrope13/DALVETER/pull/340), исходные Compose-проверки черновика сборов Gear, индексация медиа в переносимом экспорте [#339](https://github.com/turrope13/DALVETER/pull/339) с воспроизведением лишних обходов. Полные проверки исправлений ещё не подтверждены на момент контрольной точки. Публичный restore, эмулятор, устройство, APK/AAB, подпись, платные возможности и RuStore NOT_RUN.
