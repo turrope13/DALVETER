@@ -1,0 +1,55 @@
+name: DALVETER route GPS manual retention
+on:
+  push:
+    branches: [validation/route-gps-manual-retention-20261217]
+    paths:
+      - '.github/workflows/dalveter-route-gps-manual-retention-validation.yml'
+      - 'app/**'
+permissions:
+  contents: read
+jobs:
+  route-gps-source-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 17
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: dalveter-gradle-mirror-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/*.gradle.kts', 'gradle/**', 'gradle.properties') }}
+      - name: Verify graph and run only route GPS manual retention JVM UI tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          args=(--no-daemon --console=plain -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 :app:testDebugUnitTest --tests ru.dikora.app.ui.screens.RouteGpsManualRetentionUiTest)
+          bash gradlew "${args[@]}" --dry-run | tee "$RUNNER_TEMP/route-gps-tasks.txt"
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/route-gps-tasks.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/route-gps-tasks.txt"; then
+            exit 1
+          fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          bash gradlew "${args[@]}"
+      - name: Verify exact results and package absence
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          python3 - <<'PY'
+          from pathlib import Path
+          from xml.etree import ElementTree as ET
+          path = Path("app/build/test-results/testDebugUnitTest/TEST-ru.dikora.app.ui.screens.RouteGpsManualRetentionUiTest.xml")
+          root = ET.parse(path).getroot()
+          for case in root.findall("testcase"):
+              print(case.attrib["name"], "PASS" if not len(case) else "NOT_PASS")
+          assert root.attrib["tests"] == "2"
+          assert all(root.attrib[key] == "0" for key in ("failures", "errors", "skipped"))
+          PY
