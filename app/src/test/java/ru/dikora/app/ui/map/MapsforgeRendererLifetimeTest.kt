@@ -42,7 +42,14 @@ class MapsforgeRendererLifetimeTest {
         compose.setContent {
             DikoraTheme(darkTheme = false) {
                 Box(Modifier.size(320.dp)) {
-                    chosen.value?.Content(request = MapViewRequest(emptyList()))
+                    val provider: MapBasemapProvider? = chosen.value
+                    if (provider != null) provider.Content(
+                        request = MapViewRequest(emptyList()),
+                        modifier = Modifier,
+                        onPlaceSelected = {},
+                        onViewportChanged = {},
+                        onRendererError = {}
+                    )
                 }
             }
         }
