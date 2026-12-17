@@ -7,6 +7,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
+import ru.dikora.app.data.gear.GearCondition
 import ru.dikora.app.data.gear.GearItem
 
 /** One filter result in the kit's inventory picker. All selection stays keyed by item ID. */
@@ -17,8 +18,17 @@ internal fun GearKitInventoryCandidateRow(item: GearItem, selected: Boolean, onS
         Column {
             Text(item.name, style = MaterialTheme.typography.bodyMedium)
             Text(
-                listOf(item.category.label, if (item.quantity == 0) "Нет в наличии" else "В наличии: ${item.quantity}").joinToString(" · "),
+                listOf(item.category.label, if (item.quantity == 0) "Нет в наличии" else "Учтено: ${item.quantity} шт.").joinToString(" · "),
                 style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Text(
+                "Состояние: ${item.condition.label}",
+                style = MaterialTheme.typography.labelSmall,
+                color = when (item.condition) {
+                    GearCondition.REPAIR -> MaterialTheme.colorScheme.error
+                    GearCondition.WORN -> MaterialTheme.colorScheme.tertiary
+                    else -> MaterialTheme.colorScheme.onSurfaceVariant
+                }
             )
         }
     }
