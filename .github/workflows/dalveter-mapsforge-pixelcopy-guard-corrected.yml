@@ -1,0 +1,184 @@
+name: "DALVETER synthetic Mapsforge window PixelCopy API35, reviewed debug-class-jar guard correction"
+on:
+  push:
+    # A fresh execution branch would be created only after explicit GO; this text is not a workflow.
+    branches: [validation/dot-mapsforge-pixelcopy-guard-corrected-20261217]
+    paths:
+      - '.github/workflows/dalveter-mapsforge-pixelcopy-guard-corrected.yml'
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-pixelcopy-debug-guard-corrected-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  single-free-android35-trial:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Check exact main-source equivalence
+        run: |
+          set -euo pipefail
+          git diff --exit-code c19d4c42a5fdfb05d25bcdb9bf0a9c492c21782c HEAD -- app/src/main app/build.gradle.kts gradle gradle.properties build.gradle.kts settings.gradle.kts
+      - name: Prepare standard Android 35 x86_64 tooling
+        timeout-minutes: 10
+        run: |
+          set -euo pipefail
+          test -c /dev/kvm || { echo BLOCKED_NO_KVM; exit 1; }
+          if [[ ! -r /dev/kvm || ! -w /dev/kvm ]]; then sudo setfacl -m "u:$(id -un):rw" /dev/kvm; fi
+          test -r /dev/kvm && test -w /dev/kvm
+          sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          manager=$(command -v sdkmanager || true)
+          if [[ -z "$manager" ]]; then
+            for p in "$sdk"/cmdline-tools/latest/bin/sdkmanager "$sdk"/cmdline-tools/*/bin/sdkmanager; do
+              if [[ -x "$p" ]]; then manager="$p"; break; fi
+            done
+          fi
+          test -x "$manager"
+          printf '%s\n' "$(dirname "$manager")" "$sdk/emulator" "$sdk/platform-tools" >> "$GITHUB_PATH"
+          "$manager" --sdk_root="$sdk" --install 'emulator' 'platform-tools' 'system-images;android-35;google_apis;x86_64'
+      - name: Compile only disposable debug subject and test packages
+        timeout-minutes: 12
+        run: |
+          set -euo pipefail
+          trap 'git restore --source=HEAD -- app/build.gradle.kts' EXIT
+          cat >> app/build.gradle.kts <<'GRADLE'
+          // Local-runner-only overlay; not a committed build configuration change.
+          android {
+              defaultConfig { testInstrumentationRunner = "ru.dikora.app.diagnostics.MapsforgeWindowPixelCopyInstrumentation" }
+              sourceSets.getByName("androidTest").setRoot("src/dalveterPixelCopyAndroidTest")
+              sourceSets.getByName("androidTest").java.setSrcDirs(listOf("src/dalveterPixelCopyAndroidTest/java"))
+          }
+          GRADLE
+          args=(--no-daemon --console=plain -PdalveterNativeAi=false :app:assembleDebug :app:assembleDebugAndroidTest)
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/task-graph.txt"
+          python3 - "$RUNNER_TEMP/task-graph.txt" <<'PY'
+          import json,re,sys
+          from pathlib import Path
+          allowed_intermediate=":app:bundleDebugClassesToCompileJar"
+          expected_packages={":app:packageDebug",":app:packageDebugAndroidTest"}
+          expected_targets={":app:assembleDebug",":app:assembleDebugAndroidTest"}
+          valid=re.compile(r"((?::[A-Za-z0-9_-]+)*:[A-Za-z][A-Za-z0-9_]*)[ \t]+SKIPPED")
+          legacy=re.compile(r"^:[^ ]*:(assemble[^ ]*Release|bundle[^ ]*|publish[^ ]*|install[^ ]*|sign[^ ]*Release|package[^ ]*Release)[ \t]",re.I)
+          final_package=re.compile(r"(?i)package[A-Z0-9_]*(?:Debug|Release)(?:AndroidTest)?")
+          release_or_sign=re.compile(r"(?i)(?:.*Release.*|sign.*(?:Bundle|Apk|AndroidTest))")
+          tasks=[]
+          blocked=set()
+          malformed=0
+          primary_packages=set()
+          for line in Path(sys.argv[1]).read_text(encoding="utf-8").splitlines():
+              match=valid.fullmatch(line)
+              if not match:
+                  if line.startswith(":") or legacy.search(line): malformed+=1
+                  continue
+              task=match[1]
+              name=task.rsplit(":",1)[1]
+              tasks.append(task)
+              if task!=allowed_intermediate and (legacy.search(line) or release_or_sign.fullmatch(name)):
+                  blocked.add(task)
+              if final_package.fullmatch(name):
+                  primary_packages.add(task)
+                  if task not in expected_packages: blocked.add(task)
+          print("PIXELCOPY_GATE_BLOCKED_SAFE_TASK_IDS="+json.dumps(sorted(blocked)[:25]))
+          if malformed or len(tasks)!=81 or len(set(tasks))!=len(tasks) or blocked:
+              raise SystemExit("BLOCKED_UNEXPECTED_OR_AMBIGUOUS_DRY_GRAPH")
+          if primary_packages!=expected_packages or not expected_targets <= set(tasks) or allowed_intermediate not in tasks:
+              raise SystemExit("BLOCKED_DRY_GRAPH_EXPECTED_DEBUG_TARGETS_NOT_EXACT")
+          print("PIXELCOPY_GATE_ALLOWED_ONLY_PROVEN_DEBUG_CLASS_JAR_AND_EXACT_TWO_DEBUG_PACKAGES")
+          PY
+          bash gradlew "${args[@]}"
+      - name: One clean Android boot and offline preconditions
+        timeout-minutes: 8
+        run: |
+          set -euo pipefail
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/pixelcopy-avd"
+          echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME" >> "$GITHUB_ENV"
+          mkdir -p "$ANDROID_AVD_HOME"
+          printf 'no\n' | avdmanager create avd --force --name dalveter-pixelcopy --package 'system-images;android-35;google_apis;x86_64' > "$RUNNER_TEMP/avd-create.txt"
+          nohup emulator -avd dalveter-pixelcopy -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -accel on -memory 3072 -cores 2 > "$RUNNER_TEMP/emulator-local.txt" 2>&1 < /dev/null &
+          adb start-server
+          deadline=$((SECONDS+360))
+          while (( SECONDS < deadline )); do
+            if [[ "$(timeout 10 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)" == 1 ]]; then break; fi
+            sleep 5
+          done
+          test "$(timeout 10 adb shell getprop sys.boot_completed | tr -d '\r')" = 1 || { echo BLOCKED_BOOT_TIMEOUT; exit 1; }
+          test "$(adb shell getprop ro.kernel.qemu | tr -d '\r')" = 1
+          test "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" = 35
+          adb shell input keyevent 82
+          adb shell cmd connectivity airplane-mode enable
+          adb shell svc wifi disable
+          adb shell svc data disable
+          adb shell settings put global mobile_data 0
+          check_offline() {
+            test "$(adb shell settings get global airplane_mode_on | tr -d '\r')" = 1 &&
+            test "$(adb shell settings get global wifi_on | tr -d '\r')" = 0 &&
+            test "$(adb shell settings get global mobile_data | tr -d '\r')" = 0 &&
+            adb shell dumpsys connectivity | grep -E '^ *Active default network: *none[[:space:]]*$' >/dev/null
+          }
+          deadline=$((SECONDS+30))
+          while (( SECONDS < deadline )); do
+            if check_offline; then break; fi
+            sleep 1
+          done
+          check_offline || { echo BLOCKED_ANDROID_NETWORK_ACTIVE; exit 1; }
+          if ! timeout 25 adb shell uiautomator dump /sdcard/dalveter-pixelcopy-preflight.xml > "$RUNNER_TEMP/launcher-dump.txt" 2>&1; then
+            echo BLOCKED_LAUNCHER_UI_UNAVAILABLE
+            exit 1
+          fi
+          adb exec-out cat /sdcard/dalveter-pixelcopy-preflight.xml > "$RUNNER_TEMP/launcher.xml"
+          python3 - "$RUNNER_TEMP/launcher.xml" <<'PY'
+          import sys, xml.etree.ElementTree as ET
+          tree=ET.parse(sys.argv[1])
+          labels={n.get("text") for n in tree.iter("node") if n.get("package")=="android"}
+          if {"Pixel Launcher isn't responding","Close app","Wait"} <= labels:
+              raise SystemExit("BLOCKED_SYSTEM_LAUNCHER_ANR")
+          PY
+          if adb shell pm path ru.dikora.app | grep -q '^package:'; then echo BLOCKED_NOT_PRISTINE; exit 1; fi
+      - name: One PixelCopy protocol with sanitized evidence only
+        timeout-minutes: 5
+        run: |
+          set -euo pipefail
+          mapfile -t app < <(find app/build/outputs/apk/debug -maxdepth 1 -name '*.apk' -type f)
+          mapfile -t test_apk < <(find app/build/outputs/apk/androidTest/debug -maxdepth 1 -name '*.apk' -type f)
+          [[ ${#app[@]} == 1 && ${#test_apk[@]} == 1 ]] || { echo BLOCKED_AMBIGUOUS_DEBUG_PACKAGES; exit 1; }
+          adb install "${app[0]}" > "$RUNNER_TEMP/app-install.txt"
+          adb install "${test_apk[0]}" > "$RUNNER_TEMP/test-install.txt"
+          component='ru.dikora.app.test/ru.dikora.app.diagnostics.MapsforgeWindowPixelCopyInstrumentation'
+          adb shell pm list instrumentation | grep -F "instrumentation:$component (target=ru.dikora.app)" >/dev/null || { echo BLOCKED_TEST_COMPONENT; exit 1; }
+          check_offline() {
+            test "$(adb shell settings get global airplane_mode_on | tr -d '\r')" = 1 &&
+            test "$(adb shell settings get global wifi_on | tr -d '\r')" = 0 &&
+            test "$(adb shell settings get global mobile_data | tr -d '\r')" = 0 &&
+            adb shell dumpsys connectivity | grep -E '^ *Active default network: *none[[:space:]]*$' >/dev/null
+          }
+          check_offline || { echo BLOCKED_ANDROID_NETWORK_ACTIVE; exit 1; }
+          if adb shell dumpsys package ru.dikora.app | grep -E 'android\.permission\.ACCESS_(COARSE|FINE|BACKGROUND)_LOCATION: +granted=true' >/dev/null; then
+            echo BLOCKED_LOCATION_ALREADY_GRANTED
+            exit 1
+          fi
+          set +e
+          timeout 160 adb shell am instrument -w -r "$component" > "$RUNNER_TEMP/instrumentation-raw.txt" 2>&1
+          instrument=$?
+          set -e
+          check_offline || { echo BLOCKED_ANDROID_NETWORK_CHANGED; exit 1; }
+          python3 - "$RUNNER_TEMP/instrumentation-raw.txt" "$instrument" <<'PY'
+          import re,sys
+          from pathlib import Path
+          raw=Path(sys.argv[1]).read_text(encoding="utf-8",errors="replace")
+          codes=re.findall(r"(?m)^INSTRUMENTATION_RESULT: DV_OFFLINE_WINDOW_RESULT=([A-Z0-9_]{1,80})\s*$",raw)
+          flags=re.findall(r"(?m)^INSTRUMENTATION_CODE: (-?\d+)\s*$",raw)
+          if len(codes)!=1:
+              raise SystemExit("BLOCKED_NO_SANITIZED_INSTRUMENTATION_RESULT")
+          print("DV_OFFLINE_WINDOW_RESULT="+codes[0])
+          if sys.argv[2]!="0" or codes!=["PASS_TWO_ZOOMS_AND_NEGATIVE_CONTROL"] or flags!=["-1"]:
+              raise SystemExit(1)
+          PY
+      - name: Stop disposable emulator
+        if: always()
+        run: timeout 15 adb emu kill >/dev/null 2>&1 || true

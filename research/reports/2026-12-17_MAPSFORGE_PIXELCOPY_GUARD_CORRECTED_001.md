@@ -1,0 +1,5 @@
+# Corrected guard: one Android 35 synthetic compositor validation
+
+Root explicitly approved one distinct corrected harness following [#206 BLOCKED](https://github.com/turrope13/DALVETER/pull/206) and [#210 dry graph](https://github.com/turrope13/DALVETER/actions/runs/49984857875), which reproduced one false legacy match for an intermediate debug compile JAR. Exact #205 debug/test fixture and #200 production remain unchanged; this commit adds a new isolated workflow and this report only, leaving earlier workflows untouched.
+
+The existing deny list still applies. The only exemption is exact `:app:bundleDebugClassesToCompileJar`. Revalidate strict identifiers, unique 81 task graph, exact required debug package tasks and expected targets; print only bounded safe task IDs if blocked. One free Ubuntu24.04 runner, one instrumentation; no maps/models/real data uploaded or downloaded, no raw screenshots/logs/packages uploaded, no main/release/product changes. PENDING exact outcome; synthetic debug-only window scope, not official map/SAF/DALVETER viewport proof. Stop first failure; no retries.
