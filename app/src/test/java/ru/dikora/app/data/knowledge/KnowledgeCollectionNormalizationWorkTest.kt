@@ -42,6 +42,23 @@ class KnowledgeCollectionNormalizationWorkTest {
         assertEquals(2, visited.count { it == oversized })
     }
 
+    @Test fun distinctOverflowStillMatchesWithoutRetainingEveryField() {
+        val catalogue = List(KNOWLEDGE_COLLECTION_ARTICLES_MAX_COUNT) { i ->
+            entry(i).let { it.copy(article = it.article.copy(subjects = (1..6).map { s -> "тема $i $s" }.toSet())) }
+        }
+        var calls = 0
+        val snapshot = CollectionBrowseSnapshot(catalogue.map { it.article.id }, catalogue) {
+            calls++
+            LocalTextQuery.normalize(it)
+        }
+        assertTrue(snapshot.browse("невозможная фраза", CollectionBrowseFilter.ALL).rows.isEmpty())
+        val first = calls
+        assertTrue(snapshot.browse("невозможная фраза", CollectionBrowseFilter.ALL).rows.isEmpty())
+        val reused = first - (calls - first)
+        assertEquals(2048, reused)
+        assertEquals(listOf("fixture-499"), snapshot.browse("тема 499 6", CollectionBrowseFilter.ALL).rows.map { it.articleId })
+    }
+
     private fun entry(i: Int): KnowledgeEntry {
         val id = "fixture-$i"
         return KnowledgeEntry(KnowledgeArticle(id, "Ёрш речной $i", KnowledgeCategory.FISH, "", "", null,
