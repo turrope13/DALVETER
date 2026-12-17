@@ -722,8 +722,30 @@ class BackupArchiveTest {
         assertFalse(manifest.optBoolean("complete"))
     }
 
+    // Robolectric can reuse the Kotlin singleton across test Applications with
+    // different database directories. Keep the real Room path and production
+    // BackupArchiveManager lookup while isolating this one fixture.
+    private suspend fun withFreshJournalFixture(block: suspend (JournalDatabase) -> Unit) {
+        val singleton = JournalDatabase::class.java.getDeclaredField("instance").apply { isAccessible = true }
+        val previous = singleton.get(null)
+        val database = JournalDatabase.create(context, "dikora_journal.db")
+        try {
+            singleton.set(null, database)
+            block(database)
+        } finally {
+            singleton.set(null, previous)
+            database.close()
+        }
+    }
+
     @Test fun preparedBackupRejectsSameLengthPhotoReplacement() = runBlocking {
-        val dao = JournalDatabase.get(context).journalDao()
+        withFreshJournalFixture { database ->
+            verifyPreparedPhotoPin(database)
+        }
+    }
+
+    private suspend fun verifyPreparedPhotoPin(database: JournalDatabase) {
+        val dao = database.journalDao()
         val outing = OutingEntity(
             id = "synthetic-backup-photo-pin-outing",
             kind = OutingKind.FISHING,
@@ -750,11 +772,21 @@ class BackupArchiveTest {
         try {
             dao.insertOuting(outing)
             dao.insertPhotos(listOf(photo))
+            val expectedDatabase = context.getDatabasePath("dikora_journal.db")
+            assertTrue("Fixture database must exist where backup looks for it", expectedDatabase.isFile)
+            assertEquals(expectedDatabase.canonicalPath,
+                java.io.File(database.openHelper.writableDatabase.path!!).canonicalPath)
+            assertEquals(listOf(photo), dao.getOutingPhotos(outing.id))
             val manager = BackupArchiveManager(context)
             val plan = manager.prepare()
-            assertTrue(plan.sources.any { it.mediaId == photo.id && it.module == "JOURNAL" })
+            val preparedPhoto = plan.sources.single { it.mediaId == photo.id && it.module == "JOURNAL" }
             val completedBeforeChange = write(manager, plan)
-            assertTrue(completedBeforeChange.isNotEmpty())
+            val archivedPhoto = ZipInputStream(ByteArrayInputStream(completedBeforeChange)).use { zip ->
+                generateSequence { zip.nextEntry }.firstOrNull { it.name == preparedPhoto.path }
+                    ?.let { zip.readBytes() }
+            }
+            assertTrue("Original photo bytes must be included before replacement",
+                archivedPhoto?.contentEquals(original) == true)
 
             file.writeBytes(replacement)
             val failure = runCatching { write(manager, plan) }.exceptionOrNull()
