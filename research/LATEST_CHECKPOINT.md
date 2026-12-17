@@ -1,8 +1,8 @@
-# DALVETER — overnight candidate 010 (integration pending)
+# DALVETER — overnight candidate 010 (source-only PASS)
 
 Candidate `validation/overnight-safety-field-route-owner-20261217` combines Safety foreground notification refresh, local coordinate and budget input validation, and the Planner owner check for interactive route links. [Scope and exact donor checks](reports/2026-12-17_OVERNIGHT_SAFETY_FIELD_ROUTE_OWNER_CANDIDATE_010.md).
 
-Status: **PENDING** combined Android JVM/Lint and host; last accepted exact source-only app remains #127 `cdb7cfd14948415072df0b90f31bbd124270b80b`. No native/device, merge, release, package or public restore activation.
+Status: **PASS** on `d72208ec6a12409af3e285ddc792bc3394e0bd76`. [Integrated Android JVM/Lint + host](https://github.com/turrope13/DALVETER/actions/runs/49939891418): 1,358 passed, 1 RealQwen skip, 0 failed; Lint 0 errors, 134 warnings, 32 information; host navigation 51, map/field 43. No native/device, merge, release, package or public restore activation.
 
 ---
 
