@@ -1,3 +1,9 @@
+# DALVETER — overnight candidate 016 (integration pending)
+
+`validation/overnight-community-text-recovery-20261217`: Community restores the current text edit and original row revision without autosaving or recovering attachments. [Exact test scope](reports/2026-12-17_OVERNIGHT_COMMUNITY_TEXT_RECOVERY_CANDIDATE_016.md). Combined package-free JVM/Lint and host **PENDING**; last fully verified source #180 `c87d0f5e547262d86b87296fce059a0a794e55e2`.
+
+---
+
 # DALVETER — overnight candidate 015 (source-only PASS)
 
 `validation/overnight-community-ai-privacy-20261217`: Community stale-edit protection, fail-closed Wi-Fi-only model download, Kotlin and C++ path redaction. [Exact donor scope](reports/2026-12-17_OVERNIGHT_COMMUNITY_AI_PRIVACY_CANDIDATE_015.md). **PASS** on exact `c87d0f5e547262d86b87296fce059a0a794e55e2`: [GitHub Actions 49956919569](https://github.com/turrope13/DALVETER/actions/runs/49956919569). Android JVM: 1,421 passed, 1 skipped, 0 failed. Android Lint: 0 errors/fatal, 134 warnings, 32 informational. Source-only task graph and no package outputs confirmed by the successful guards. Host/provenance PASS: navigation 51, map/field 43, CONNECT 225, fake-only MET 6, unified 011/012 21/26, Python selectors 10. [Source-only evidence ZIP](https://github.com/turrope13/DALVETER/actions/runs/49956919569/artifacts/17072137323) producer SHA confirmed in metadata; counts from raw logs, ZIP not independently extracted. C++ syntax proof only so far; native proof from #164 does not cover these bytes. Device/release NOT_RUN.

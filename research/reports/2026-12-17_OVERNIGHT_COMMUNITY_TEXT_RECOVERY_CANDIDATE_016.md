@@ -1,0 +1,7 @@
+# DALVETER — overnight candidate 016: Community text draft recovery
+
+Draft over #180 docs `a072d437ae80af66576d0a36da606a447af0390e` with exact tested app `c87d0f5e547262d86b87296fce059a0a794e55e2`. [#177](https://github.com/turrope13/DALVETER/pull/177) was verified at exact `8e36a4d744d5aa5ec2ccc18a4273c045a7c4e095`: [5/5 targeted case PASS, guarded/no package](https://github.com/turrope13/DALVETER/actions/runs/49958057932), final report `5370f50d73cd60af34d97535c1a235d358e5ac87`. All donor parent paths match the base, and finished app/test blobs match the exact targeted tested donor.
+
+Only the cumulative CommunityScreen, CommunityTextEditorSavedState, targeted recovery tests and report transfer. Preserve #172 full-row revision/CAS (no overwrite of newer rows), owner identity and original baseline. Recover the current local text draft after recreation without autosaving; explicit cancel/discard stays. No attachment/media recovery, cross-owner restoration or persistent data/schema changes. Donor-only workflow omitted. Offline accessibility remains a separate track.
+
+**PENDING** integrated source-only full Android JVM/Lint and host; exact workflow branch literal only. Detached ARM64 proof [49960427205](https://github.com/turrope13/DALVETER/actions/runs/49960427205) is linked exclusively to previous #180; no native rerun for this successor. No APK/AAB, public restore, publishing, provider/activation, main or paid resources on this branch.
