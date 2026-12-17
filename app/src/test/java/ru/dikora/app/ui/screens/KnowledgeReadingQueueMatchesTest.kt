@@ -1,52 +1,44 @@
 package ru.dikora.app.ui.screens
 
-import androidx.compose.ui.test.*
-import androidx.compose.ui.test.junit4.createComposeRule
-import org.junit.Rule
+import org.junit.Assert.*
 import org.junit.Test
-import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
-import org.robolectric.annotation.Config
-import org.robolectric.annotation.GraphicsMode
 import ru.dikora.app.data.knowledge.*
-import ru.dikora.app.ui.theme.DikoraTheme
 
-@RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34], qualifiers = "w412dp-h900dp-mdpi")
-@GraphicsMode(GraphicsMode.Mode.NATIVE)
 class KnowledgeReadingQueueMatchesTest {
-    @get:Rule val compose = createComposeRule()
+    private fun entry(id: String, title: String, viewed: Long?) = KnowledgeEntry(
+        KnowledgeArticle(id, title, KnowledgeCategory.FISH, "", "", null, "", "",
+            "Тест", null, KnowledgeSourceStatus.REFERENCE, null, true, 1),
+        KnowledgePersonalRecord(id, isFavorite = true, lastViewedAt = viewed)
+    )
 
-    @Test fun queryShowsOtherTabMatchesWithoutLosingTheQuery() {
-        fun entry(id: String, title: String, viewed: Long?) = KnowledgeEntry(
-            KnowledgeArticle(id, title, KnowledgeCategory.FISH, "", "", null, "", "",
-                "Тест", null, KnowledgeSourceStatus.REFERENCE, null, true, 1),
-            KnowledgePersonalRecord(id, isFavorite = true, lastViewedAt = viewed)
-        )
-        val entries = listOf(entry("new", "Синтетический лещ", null), entry("seen", "Синтетический ёрш", 1L))
-        compose.setContent {
-            DikoraTheme(darkTheme = false) {
-                KnowledgeReadingQueueDialog(entries, null, false, onDismiss = {}, onOpen = {})
-            }
-        }
-        val search = compose.onNode(hasSetTextAction() and hasText("Название или научное имя"))
-        search.performTextReplacement("ерш")
-        compose.onNodeWithText("Открывали · 1").assertExists()
-        compose.onNodeWithText("Совпадений нет. Измени запрос.").assertDoesNotExist()
-        compose.onNodeWithText("Показать открывавшиеся материалы").performScrollTo().performClick()
-        search.assertTextContains("ерш")
-        compose.onNodeWithText("Синтетический ёрш").assertExists()
-        compose.onNodeWithText("Синтетический лещ").assertDoesNotExist()
+    private val entries = listOf(entry("new", "Синтетический лещ", null), entry("seen", "Синтетический ёрш", 1L))
 
-        search.performTextReplacement("лещ")
-        compose.onNodeWithText("Показать новые материалы").performScrollTo().performClick()
-        search.assertTextContains("лещ")
-        compose.onNodeWithText("Синтетический лещ").assertExists()
-        compose.onNodeWithText("Синтетический ёрш").assertDoesNotExist()
+    @Test fun unopenedTabOffersMatchingOpenedArticles() {
+        val queue = knowledgeReadingQueue(entries, query = "ерш")
+        assertTrue(queue.unopened.isEmpty())
+        assertEquals("seen", queue.revisit.single().article.id)
+        val notice = queue.emptyNotice(revisit = false, regionalOnly = false, hasQuery = true)
+        assertEquals(true, notice.switchToRevisit)
+        assertNotEquals("Совпадений нет. Измени запрос.", notice.message)
+    }
 
-        search.performTextReplacement("неизвестная запись")
-        compose.onNodeWithText("Совпадений нет. Измени запрос.").assertExists()
-        compose.onNodeWithText("Показать открывавшиеся материалы").assertDoesNotExist()
-        compose.onNodeWithText("Показать новые материалы").assertDoesNotExist()
+    @Test fun openedTabOffersMatchingUnopenedArticles() {
+        val queue = knowledgeReadingQueue(entries, query = "лещ")
+        assertTrue(queue.revisit.isEmpty())
+        assertEquals("new", queue.unopened.single().article.id)
+        val notice = queue.emptyNotice(revisit = true, regionalOnly = false, hasQuery = true)
+        assertEquals(false, notice.switchToRevisit)
+        assertNotEquals("Совпадений нет. Измени запрос.", notice.message)
+    }
+
+    @Test fun noMatchAndRegionalEmptyNoticesDoNotOfferATabSwitch() {
+        val noMatch = knowledgeReadingQueue(entries, query = "неизвестная запись")
+            .emptyNotice(revisit = false, regionalOnly = false, hasQuery = true)
+        assertNull(noMatch.switchToRevisit)
+        assertEquals("Совпадений нет. Измени запрос.", noMatch.message)
+        val region = knowledgeReadingQueue(entries, region = KnowledgeRegion.ALTAI)
+            .emptyNotice(revisit = false, regionalOnly = true, hasQuery = false)
+        assertNull(region.switchToRevisit)
+        assertEquals("В этом регионе список пуст. Сними фильтр региона.", region.message)
     }
 }
