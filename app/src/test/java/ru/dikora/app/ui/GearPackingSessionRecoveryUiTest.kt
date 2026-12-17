@@ -1,5 +1,6 @@
 package ru.dikora.app.ui
 
+import android.app.Application
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.platform.LocalDensity
@@ -20,8 +21,8 @@ import ru.dikora.app.ui.screens.GearPackCalculatorDialog
 import ru.dikora.app.ui.theme.DikoraTheme
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34], qualifiers = "w360dp-h720dp")
-@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [34], application = Application::class, qualifiers = "w360dp-h720dp")
+@GraphicsMode(GraphicsMode.Mode.LEGACY)
 class GearPackingSessionRecoveryUiTest {
     @get:Rule val compose = createComposeRule()
     private val restoration = StateRestorationTester(compose)
