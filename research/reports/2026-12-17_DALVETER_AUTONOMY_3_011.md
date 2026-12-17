@@ -1,0 +1,12 @@
+# DALVETER 3.0-011 · независимые продуктовые этапы
+
+Общий CI №042 на `7a917ca0c69547010a716ace673819581124d730` по-прежнему FAIL. Из XML артефакта 17157332913 установлен точный assert: `BackupArchiveTest.kt:755` — `plan.sources` не включил исходное фото. Сравнение checksum при подмене файла не выполнялось. [Черновик #326](https://github.com/turrope13/DALVETER/pull/326), `9914a150d442ba5717222fb440208d5bdbb5fa0c`, меняет только тестовую изоляцию и его доказательства/trigger. [Общий пакетно-безопасный повтор 50144518698](https://github.com/turrope13/DALVETER/actions/runs/50144518698) ещё идёт. №041 остаётся проверенной основой. Причина — рабочая гипотеза о повторном использовании Room singleton, не заявлять окончательно до контрольного подтверждения.
+
+| Черновик | Точный протестированный источник | Целевое доказательство |
+|---|---|---|
+| [#323 Journal: не терять привязку выезда при отмене после коммита](https://github.com/turrope13/DALVETER/pull/323) | `a5d93fd5627244e33cc3a8655a2766f9a08e8b8e` | [4/4 PASS](https://github.com/turrope13/DALVETER/actions/runs/50143796488/job/154622880437), начало и правка, повтор и обычный SQL-отказ; только синтетические данные |
+| [#324 Weather: −0 не вызывает ложную ошибку сохранения](https://github.com/turrope13/DALVETER/pull/324) | `f744800c9f8178207c496fc83da24e04495feab3` | [2/2 Robolectric PASS](https://github.com/turrope13/DALVETER/actions/runs/50143267556/job/154621001890) |
+| [#325 Planner: отдельные имена флажков](https://github.com/turrope13/DALVETER/pull/325) | `4cf2949fb29b5f933abd24ef2657dc34613e0988` | [1/1 Compose/Robolectric PASS](https://github.com/turrope13/DALVETER/actions/runs/50143799474/job/154622888943), 200% шрифт, реальный TalkBack NOT_RUN |
+| [#322 offline: одинаковая оценка полярного участка в обоих направлениях](https://github.com/turrope13/DALVETER/pull/322) | `196810e305e61cc1a8c4a3e1a949274ffcf459c5` | 43/43 Kotlin/JVM, карты с полным охватом долгот; не устройство |
+
+Для будущего общего кандидата проверено отсутствие совпадающих путей в четырёх донорах: `JournalRepository.kt` и новый boundary test; `WeatherStorage.kt` и новый signed-zero test; `PlannerChecklistRow.kt` и новый accessibility test; `OfflineMapCoverage.kt` и `MapFieldChecks.kt`. Не переносить временные workflow доноров. Не интегрировать до отдельного общего PASS базы. Публичный restore, фактическое устройство, APK/AAB, подпись, публикация NOT_RUN. Новых платных инструментов не подключено.
