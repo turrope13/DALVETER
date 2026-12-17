@@ -1,7 +1,7 @@
 name: DALVETER candidate native ARM64 verification
 on:
   push:
-    branches: [validation/overnight-data-integrity-20261216, validation/overnight-integrated-candidate-20261217, validation/overnight-field-weather-map-20261217, validation/overnight-preparation-restore-20261217, validation/overnight-privacy-journal-20261217, validation/overnight-knowledge-receipts-notices-20261217]
+    branches: [validation/overnight-data-integrity-20261216, validation/overnight-integrated-candidate-20261217, validation/overnight-field-weather-map-20261217, validation/overnight-preparation-restore-20261217, validation/overnight-privacy-journal-20261217, validation/overnight-knowledge-receipts-notices-20261217, validation/overnight-native-parity-180-20261217]
 permissions:
   contents: read
 jobs:

@@ -14,6 +14,7 @@ NATIVE_PARITY_REFS = frozenset({
     "validation/overnight-preparation-restore-20261217",
     "validation/overnight-privacy-journal-20261217",
     "validation/overnight-knowledge-receipts-notices-20261217",
+    "validation/overnight-native-parity-180-20261217",
 })
 FULL_ANDROID_SOURCE = (
     "bash gradlew --no-daemon --continue --console=plain -PdalveterNativeAi=false "
