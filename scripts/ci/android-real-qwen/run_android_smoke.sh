@@ -18,13 +18,19 @@ export ANDROID_AVD_HOME="$work/avd"
 export ANDROID_SERIAL=emulator-5554
 adb="$sdk/platform-tools/adb"
 emu_pid=""
+emu_group_ready=0
+# shellcheck source=scripts/ci/android-real-qwen/ordered_cleanup.sh
+source "$test_dir/ordered_cleanup.sh"
+request_emulator_exit() {
+    timeout 15 "$adb" uninstall "$pkg" >/dev/null 2>&1 || true
+    timeout 15 "$adb" emu kill >/dev/null 2>&1
+}
 cleanup() {
-    if [[ -n "$emu_pid" ]]; then
-        timeout 15 "$adb" uninstall "$pkg" >/dev/null 2>&1 || true
-        timeout 15 "$adb" emu kill >/dev/null 2>&1 || true
-        kill "$emu_pid" >/dev/null 2>&1 || true
-    fi
-    rm -rf -- "$work"
+    local primary=$?
+    trap - EXIT
+    local result=0
+    dalveter_finish_runner "$primary" "$emu_pid" "$emu_group_ready" "$work" request_emulator_exit 120 40 30 || result=$?
+    exit "$result"
 }
 trap cleanup EXIT
 
@@ -60,9 +66,23 @@ cp "$work/dex/classes.dex" "$work/payload/"
 
 printf 'no\n' | "$AVD_MANAGER" create avd --force --name dalveter-jni --package 'system-images;android-35;google_apis;x86_64'
 "$sdk/emulator/emulator" -accel-check
-"$sdk/emulator/emulator" -avd dalveter-jni -port 5554 -no-window -no-audio -no-boot-anim \
+# A private session lets cleanup wait for QEMU/helper descendants that
+# outlive the launcher. Confirm the group before allowing cleanup to signal it.
+setsid bash -c 'printf "%s\n" "$" > "$1"; shift; exec "$@"' bash "$work/emulator-group" \
+    "$sdk/emulator/emulator" -avd dalveter-jni -port 5554 -no-window -no-audio -no-boot-anim \
     -no-snapshot -gpu swiftshader_indirect -accel on -memory 3072 -cores 2 > "$work/emulator.log" 2>&1 &
 emu_pid=$!
+for ((attempt=0; attempt<30; attempt++)); do
+    if [[ -s "$work/emulator-group" ]]; then
+        if [[ "$(cat "$work/emulator-group")" == "$emu_pid" ]]; then emu_group_ready=1; fi
+        break
+    fi
+    sleep 0.1
+done
+if ((emu_group_ready != 1)); then
+    echo "Could not confirm isolated emulator process group" >&2
+    exit 1
+fi
 
 
 deadline=$((SECONDS + 360))

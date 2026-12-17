@@ -1,0 +1,42 @@
+name: DALVETER generic ordered shutdown proof
+on:
+  push:
+    branches: [validation/emulator-ordered-cleanup-20261217]
+    paths:
+      - '.github/workflows/dalveter-ordered-cleanup-proof.yml'
+      - 'scripts/ci/android-real-qwen/**'
+permissions:
+  contents: read
+jobs:
+  synthetic-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Check isolated shell syntax and preserve verified inference protocol
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          bash -n 'scripts/ci/android-real-qwen/ordered_cleanup.sh'
+          bash -n 'scripts/ci/android-real-qwen/test_ordered_cleanup.sh'
+          bash -n 'scripts/ci/android-real-qwen/run_android_smoke.sh'
+          git diff --exit-code 'e40d027f8ec8e30cbec96d3cda5d50cc8ca01252' HEAD -- app/ '.github/workflows/dalveter-android-real-qwen-validation.yml'
+          python3 - <<'PY'
+          from pathlib import Path
+          from subprocess import check_output
+          runner = 'scripts/ci/android-real-qwen/run_android_smoke.sh'
+          before = check_output(['git', 'show', 'e40d027f8ec8e30cbec96d3cda5d50cc8ca01252:' + runner], text=True)
+          after = Path(runner).read_text()
+          packaging = 'mkdir -p "$ANDROID_AVD_HOME"'
+          launch = "printf 'no"
+          body = 'deadline=$((SECONDS + 360))'
+          assert before[before.index(packaging):before.index(launch)] == after[after.index(packaging):after.index(launch)]
+          assert before[before.index(body):] == after[after.index(body):]
+          assert 'setsid bash -c' in after and 'emu_group_ready=1' in after
+          PY
+      - name: Run generic process-group tests only
+        run: bash 'scripts/ci/android-real-qwen/test_ordered_cleanup.sh'
