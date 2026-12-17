@@ -172,9 +172,14 @@ private fun FieldCoordinateConverter() {
     val clipboard = LocalClipboardManager.current
     FieldNumericInput(latitude, { latitude = it }, "Широта, десятичные градусы")
     FieldNumericInput(longitude, { longitude = it }, "Долгота, десятичные градусы")
-    val coordinates = (CoordinateValidator.parse(latitude, longitude) as? CoordinateInputResult.Valid)?.coordinates
+    val input = CoordinateValidator.parse(latitude, longitude)
+    val coordinates = (input as? CoordinateInputResult.Valid)?.coordinates
     if (coordinates == null) {
-        Text("Введите обе координаты. Отрицательные значения соответствуют югу и западу.", style = MaterialTheme.typography.bodySmall)
+        if (input is CoordinateInputResult.Invalid) {
+            Text(input.message, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+        } else {
+            Text("Введите обе координаты. Отрицательные значения соответствуют югу и западу.", style = MaterialTheme.typography.bodySmall)
+        }
     } else {
         CoordinateDisplayFormat.entries.forEach { format ->
             val result = PlaceCoordinateFormatter.format(coordinates.latitude, coordinates.longitude, format)
