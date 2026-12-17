@@ -2,6 +2,8 @@
 
 Exact `c3d371de329dc7f02442d295b4c44af8843ed818`: 1,466 JVM PASS / 1 SKIP / 0 FAIL, Lint 0 errors, host PASS in [50078032317](https://github.com/turrope13/DALVETER/actions/runs/50078032317). One native ARM64 test APK built and verified, delivered privately. [Build and checksum evidence](reports/2026-12-17_CANDIDATE_032_ARM64_TEST_APK.md). Device launch, actual upgrade and RuStore NOT_RUN. Do not build another APK on this authorization.
 
+[Приёмка на чистом Android ARM64](reports/2026-12-17_CANDIDATE_032_PHYSICAL_QA.md): пять сценариев для уже собранного APK; все NOT_RUN. Не устанавливать поверх существующего DALVETER.
+
 ---
 
 # DALVETER — candidate 032 (source CI pending)
