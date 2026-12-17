@@ -60,10 +60,14 @@ class WorkspaceShortcutRecoveryTest {
             compose.runOnIdle { save("GEAR,SAFETY", "COMFORT") }
 
             confirm.performClick()
-            awaitText(problem)
+            val oldError = "Не удалось подтвердить сохранение. Возможно, настройки изменились. Обновите их перед повторной правкой."
+            compose.waitUntil(20_000) {
+                compose.onAllNodesWithText(problem).fetchSemanticsNodes().isNotEmpty() ||
+                    compose.onAllNodesWithText(oldError).fetchSemanticsNodes().isNotEmpty()
+            }
+            confirm.assertIsNotEnabled()
             compose.onNode(hasText(problem) and SemanticsMatcher.expectValue(SemanticsProperties.LiveRegion, LiveRegionMode.Polite))
                 .performScrollTo().assertIsDisplayed()
-            confirm.assertIsNotEnabled()
             compose.onNodeWithText("Сохранённый порядок: Снаряжение → Безопасность").performScrollTo().assertIsDisplayed()
             assertEquals("GEAR,SAFETY", prefs.getString("shortcuts", null))
             compose.onNodeWithText("Оставить мой черновик").performScrollTo().performClick()
