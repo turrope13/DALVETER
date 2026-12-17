@@ -1,0 +1,5 @@
+# DALVETER: prevent replacement of pasted Planner duration
+
+- #184 exact accepted source `b2da938f158b3d6ad3eab3e53b4d0f880d0b2135`, draft parent `97ab8a8b817a611fb3a2ada396935d3fe102e837`. The full Plan editor (not individual itinerary stops) filters `Char::isDigit` and truncates to six before verifying minutes. Pasted signed/fractional/overlong values may become different positive durations, affecting computed end time. Existing accepted domain 1–525600 minutes remains authoritative.
+- No overlap with #65 visibility, #130 route ownership, #140 export snapshot, #145 clock/DST, #146 Diary recreation. No real plans or itinerary/account data.
+- RED: actual Planner editor via synthetic Robolectric Compose, challenges pasted sign/fraction/extra digit, tests an ordinary duration as control. No product edit in opening commit; exact guard forbids packaging. Result PENDING.
