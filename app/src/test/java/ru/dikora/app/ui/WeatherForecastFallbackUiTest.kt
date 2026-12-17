@@ -46,7 +46,11 @@ class WeatherForecastFallbackUiTest {
         waitFor(hasText(WeatherForecastFallback.UNAVAILABLE.label, substring = true))
         compose.onNodeWithText(stale).assertIsDisplayed()
         compose.onNodeWithText(WeatherDataStatus.CURRENT.label).assertDoesNotExist()
-        compose.onNodeWithText(oldTemperature).assertDoesNotExist()
+        // Last-known cache is allowed on Now only when it is explicitly labeled not current.
+        compose.onNodeWithText("Последние сохранённые значения · не текущая погода").assertIsDisplayed()
+        compose.onNodeWithText(oldTemperature).assertIsDisplayed()
+        compose.onNodeWithText("Расчёт на указанное время").assertDoesNotExist()
+        compose.onNodeWithText("Ближайший почасовой прогноз").assertDoesNotExist()
         compose.onNodeWithText("Прогноз").performClick()
         compose.onNodeWithText(oldTemperature).assertIsDisplayed()
         val receiptBefore = cachedReceipt()
