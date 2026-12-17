@@ -3,7 +3,7 @@ on:
   push:
     branches: [development/dot-planner-preparation-recovery-20261218]
     paths:
-      - '.github/workflows/dalveter-planner-preparation-return.yml'
+      - '.github/workflows/dalveter-planner-preparation-recovery.yml'
       - 'app/src/main/java/ru/dikora/app/data/planner/PlannerPreparationNotice.kt'
       - 'scripts/local/PlannerPreparationNoticeChecks.kt'
       - 'app/src/main/java/ru/dikora/app/ui/screens/PlannerScreen.kt'
@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-          fetch-depth: 3
+          fetch-depth: 4
       - run: |
           set -euo pipefail
           git rev-parse HEAD
