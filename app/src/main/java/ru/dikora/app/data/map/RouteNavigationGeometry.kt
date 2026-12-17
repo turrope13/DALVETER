@@ -126,8 +126,6 @@ private fun projectSegment(candidates: MutableList<ProjectionCandidate>, vectors
     val angle = a.angle(b)
     if (PI - angle < 1e-7) return null
     fun offer(v: Vec, along: Double) { candidates.add(ProjectionCandidate(pos.angle(v) * R, index, v, along)) }
-    offer(a, offset)
-    offer(b, offset + angle * R)
     if (angle > 1e-10) {
         val n0 = a.cross(b)
         val n = n0 * (1 / n0.norm())
@@ -136,8 +134,16 @@ private fun projectSegment(candidates: MutableList<ProjectionCandidate>, vectors
         if (qNorm > 1e-12) {
             val q = q0 * (1 / qNorm)
             val fromAngle = a.angle(q)
-            if (abs(fromAngle + q.angle(b) - angle) < 1e-10) offer(q, offset + fromAngle.coerceIn(0.0, angle) * R)
+            if (abs(fromAngle + q.angle(b) - angle) < 1e-10) {
+                // This arc already has a unique nearest point. Its endpoints do not
+                // represent alternative passes merely because GPS uncertainty is large.
+                offer(q, offset + fromAngle.coerceIn(0.0, angle) * R)
+                return offset + angle * R
+            }
         }
     }
+    // Without an interior minimum, either endpoint can be nearest (including ties).
+    offer(a, offset)
+    offer(b, offset + angle * R)
     return offset + angle * R
 }

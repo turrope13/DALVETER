@@ -407,7 +407,8 @@ fun WeatherScreen(
                         StatusCard(WeatherDataStatus.UNAVAILABLE, "Выбери сохранённое место MAP или введи населённый пункт. Названия вручную не геокодируются.")
                     } else when (val current = forecast) {
                         is WeatherForecastResult.Available -> {
-                            StatusCard(current.forecast.status(forecastClock), forecastStatusDetail(current))
+                            val status = current.forecast.status(forecastClock)
+                            StatusCard(status, forecastStatusDetail(current, status, forecastClock))
                             val sample = remember(current.forecast, forecastClock) { current.forecast.nearbySample(forecastClock) }
                             if (sample == null) {
                                 Text("Нет свежих значений для этого места. Сохранённые данные можно посмотреть по часам или дням.",
@@ -466,7 +467,7 @@ fun WeatherScreen(
                     else when (val result = forecast) {
                         is WeatherForecastResult.Available -> {
                             val status = result.forecast.status(forecastClock)
-                            StatusCard(status, forecastStatusDetail(result))
+                            StatusCard(status, forecastStatusDetail(result, status, forecastClock))
                             val points = if (selectedSection == WeatherSection.HOURLY) result.forecast.hourly else result.forecast.daily
                             var pageIndex by remember(selectedSection, result.forecast) { mutableIntStateOf(0) }
                             val page = remember(points, pageIndex) { forecastPage(points, pageIndex) }
@@ -682,11 +683,15 @@ fun WeatherScreen(
     }
 }
 
-private fun forecastStatusDetail(result: WeatherForecastResult.Available): String = buildString {
+private fun forecastStatusDetail(
+    result: WeatherForecastResult.Available,
+    status: WeatherDataStatus,
+    now: Long
+): String = buildString {
     result.fallback?.let { appendLine(it.label) }
     if (result.fromCache) append("Локальный кэш · ")
     append("Источник: ${result.forecast.sourceName} · получено ${formatWeatherForecastTime(result.forecast.fetchedAt)}")
-    append(" · ${forecastValidityLabel(result.forecast)} · ${result.forecast.attribution}")
+    append(" · ${forecastValidityLabel(result.forecast, status, now)} · ${result.forecast.attribution}")
 }
 
 private data class ForecastRead(val result: WeatherForecastResult?, val refreshing: Boolean = false)
@@ -1056,6 +1061,14 @@ internal fun formatWeatherForecastTime(timestamp: Long, zone: ZoneId = ZoneId.sy
     } else label
 }
 
-private fun forecastValidityLabel(forecast: WeatherForecast): String = forecast.validUntil?.let { "действует до ${formatWeatherForecastTime(it)}" } ?: "срок действия не указан"
+private fun forecastValidityLabel(forecast: WeatherForecast, status: WeatherDataStatus, now: Long): String {
+    val until = forecast.validUntil ?: return "срок действия не указан"
+    val label = formatWeatherForecastTime(until)
+    return when {
+        until <= now -> "срок действия истёк: $label"
+        status == WeatherDataStatus.CURRENT -> "действует до $label"
+        else -> "указанный источником срок: $label"
+    }
+}
 private fun formatWeatherDate(timestamp: Long): String = DateTimeFormatter.ofPattern("dd.MM.yyyy", Locale("ru")).withZone(ZoneId.systemDefault()).format(Instant.ofEpochMilli(timestamp))
 private fun formatNumber(number: Double?): String = number?.let { String.format(Locale.ROOT, "%.1f", it).trimEnd('0').trimEnd('.') } ?: "—"

@@ -415,6 +415,40 @@ class BackupArchiveTest {
         assertEquals(BackupRestoreReadiness.UNSUPPORTED, report.restoreReadiness)
     }
 
+    @Test fun unrecognisedExplicitCoverageDoesNotImplyComplete() {
+        val manager = BackupArchiveManager(context)
+        val original = declaredCompleteLegacyCopy(write(manager, planWithMapPhoto(jpegBytes())))
+        for (raw in listOf("FUTURE_COVERAGE", JSONObject.NULL, 1, "")) {
+            val changed = rewriteZip(original) { path, bytes ->
+                if (path != "manifest.json") bytes else JSONObject(String(bytes, Charsets.UTF_8))
+                    .put("coverage", raw).toString().toByteArray(Charsets.UTF_8)
+            }
+            val report = manager.validate(ByteArrayInputStream(changed))
+            assertEquals(BackupVerificationStatus.VALID, report.sha256Integrity)
+            assertEquals("Explicit coverage must not become COMPLETE: $raw", PortableDataStatus.PARTIAL, report.coverage)
+            assertEquals(BackupValidationStatus.VALID_WITH_WARNINGS, report.status)
+            assertEquals(BackupVerificationStatus.PARTIAL, report.overallVerification)
+            assertEquals(BackupRestoreReadiness.UNSUPPORTED, report.restoreReadiness)
+        }
+    }
+
+    @Test fun absentLegacyCoverageKeepsCompatibility() {
+        val manager = BackupArchiveManager(context)
+        val original = declaredCompleteLegacyCopy(write(manager, planWithMapPhoto(jpegBytes())))
+        val changed = rewriteZip(original) { path, bytes ->
+            if (path != "manifest.json") bytes else {
+                val manifest = JSONObject(String(bytes, Charsets.UTF_8))
+                manifest.remove("coverage")
+                manifest.toString().toByteArray(Charsets.UTF_8)
+            }
+        }
+        val report = manager.validate(ByteArrayInputStream(changed))
+        assertEquals(BackupVerificationStatus.VALID, report.sha256Integrity)
+        assertEquals(PortableDataStatus.COMPLETE, report.coverage)
+        assertEquals(BackupValidationStatus.VALID, report.status)
+        assertEquals(BackupRestoreReadiness.UNSUPPORTED, report.restoreReadiness)
+    }
+
     private fun declaredCompleteLegacyCopy(source: ByteArray): ByteArray =
         rewriteZip(asLegacyVersionOne(source)) { path, bytes ->
             if (path != "manifest.json") bytes else {
