@@ -142,10 +142,11 @@ import ru.dikora.app.data.planner.compareTripDuration
 import java.text.SimpleDateFormat
 import java.time.Instant
 import java.time.LocalDate
-import java.time.LocalDateTime
 import java.time.YearMonth
 import java.time.ZoneId
 import java.time.ZoneOffset
+import ru.dikora.app.data.planner.plannerPickedCalendarDate
+import ru.dikora.app.data.planner.resolvePlannerLocalStart
 import java.util.Date
 import java.util.Locale
 import java.util.UUID
@@ -1533,30 +1534,58 @@ private fun PlannerPlanEditorDialog(
         dismissButton = { TextButton(onClick = onDismiss, enabled = !saving) { Text("Отмена") } }
     )
     if (showDatePicker) {
-        val localDate = Instant.ofEpochMilli(startsAt).atZone(ZoneId.systemDefault()).toLocalDate()
-        val state = rememberDatePickerState(initialSelectedDateMillis = localDate.atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli())
+        val zone = remember { ZoneId.systemDefault() }
+        val localStart = Instant.ofEpochMilli(startsAt).atZone(zone)
+        val state = rememberDatePickerState(initialSelectedDateMillis = localStart.toLocalDate().atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli())
+        var rejectedDate by remember { mutableStateOf<Long?>(null) }
         DatePickerDialog(
             onDismissRequest = { showDatePicker = false },
             confirmButton = { TextButton(onClick = {
-                state.selectedDateMillis?.let { selected ->
-                    val day = Instant.ofEpochMilli(selected).atZone(ZoneOffset.UTC).toLocalDate()
-                    val time = Instant.ofEpochMilli(startsAt).atZone(ZoneId.systemDefault()).toLocalTime()
-                    startsAt = LocalDateTime.of(day, time).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
+                val selected = state.selectedDateMillis ?: return@TextButton
+                val resolved = resolvePlannerLocalStart(plannerPickedCalendarDate(selected), localStart.toLocalTime(), zone, startsAt)
+                if (resolved == null) {
+                    rejectedDate = selected
+                } else {
+                    startsAt = resolved
+                    showDatePicker = false
                 }
-                showDatePicker = false
-            }) { Text("Готово") } },
+            }, enabled = state.selectedDateMillis != null) { Text("Готово") } },
             dismissButton = { TextButton(onClick = { showDatePicker = false }) { Text("Отмена") } }
-        ) { DatePicker(state = state) }
+        ) {
+            DatePicker(state = state)
+            if (rejectedDate != null && rejectedDate == state.selectedDateMillis) {
+                Text("Такого времени в выбранную дату нет из-за перевода часов. Выберите другую дату или сначала измените время.",
+                    modifier = Modifier.padding(horizontal = 16.dp), color = MaterialTheme.colorScheme.error)
+            }
+        }
     }
     if (showTimePicker) {
-        val time = Instant.ofEpochMilli(startsAt).atZone(ZoneId.systemDefault()).toLocalTime()
-        val state = rememberTimePickerState(initialHour = time.hour, initialMinute = time.minute, is24Hour = true)
+        val zone = remember { ZoneId.systemDefault() }
+        val localStart = Instant.ofEpochMilli(startsAt).atZone(zone)
+        val state = rememberTimePickerState(initialHour = localStart.hour, initialMinute = localStart.minute, is24Hour = true)
+        val pickedMinute = state.hour * 60 + state.minute
+        var rejectedMinute by remember { mutableStateOf<Int?>(null) }
         AlertDialog(
-            onDismissRequest = { showTimePicker = false }, title = { Text("Время начала") }, text = { TimePicker(state = state) },
+            onDismissRequest = { showTimePicker = false },
+            title = { Text("Время начала") },
+            text = {
+                Column {
+                    TimePicker(state = state)
+                    if (rejectedMinute == pickedMinute) {
+                        Text("Такого местного времени нет из-за перевода часов. Выберите другое время.",
+                            color = MaterialTheme.colorScheme.error)
+                    }
+                }
+            },
             confirmButton = { TextButton(onClick = {
-                val date = Instant.ofEpochMilli(startsAt).atZone(ZoneId.systemDefault()).toLocalDate()
-                startsAt = LocalDateTime.of(date, java.time.LocalTime.of(state.hour, state.minute)).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
-                showTimePicker = false
+                val time = java.time.LocalTime.of(state.hour, state.minute)
+                val resolved = resolvePlannerLocalStart(localStart.toLocalDate(), time, zone, startsAt)
+                if (resolved == null) {
+                    rejectedMinute = pickedMinute
+                } else {
+                    startsAt = resolved
+                    showTimePicker = false
+                }
             }) { Text("Готово") } },
             dismissButton = { TextButton(onClick = { showTimePicker = false }) { Text("Отмена") } }
         )
