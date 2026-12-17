@@ -1,0 +1,59 @@
+name: DALVETER local AI cancellation during token callback GREEN proof
+on:
+  push:
+    branches: [validation/local-ai-token-cancel-green-20261217]
+    paths: ['.github/workflows/dalveter-local-ai-token-cancel-green.yml']
+permissions:
+  contents: read
+jobs:
+  green:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 84979385c9c23f45551538a57b0a2db692c942b1
+          persist-credentials: false
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: dalveter-gradle-mirror-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/*.gradle.kts', 'gradle/**', 'gradle.properties') }}
+      - name: Exact local AI cancellation during token callback GREEN regression without packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = '84979385c9c23f45551538a57b0a2db692c942b1'
+          git rev-parse HEAD
+          args=(--no-daemon --console=plain -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 :app:testDebugUnitTest --tests ru.dikora.app.data.ai.AiStreamingIntegrityTest --tests ru.dikora.app.ui.screens.AiReplyDeliveryTest)
+          bash gradlew "${args[@]}" --dry-run | tee "$RUNNER_TEMP/community-tasks.txt"
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/community-tasks.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/community-tasks.txt"; then
+            exit 1
+          fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          code=0
+          bash gradlew "${args[@]}" || code=$?
+          test "$code" -eq 0
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          suites = {"data.ai.AiStreamingIntegrityTest": 6, "ui.screens.AiReplyDeliveryTest": 5}
+          for suite, expected in suites.items():
+              path = Path("app/build/test-results/testDebugUnitTest/TEST-ru.dikora.app." + suite + ".xml")
+              tests = ET.parse(path).getroot().findall("testcase")
+              assert len(tests) == expected
+              assert not any(any(t.find(tag) is not None for tag in ("error", "failure", "skipped")) for t in tests)
+              print("GREEN:", suite, "passed", len(tests))
+          PY
+      - name: Confirm no package outputs
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          echo "No APK/AAB outputs."
