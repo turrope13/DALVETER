@@ -1,0 +1,23 @@
+{
+  "source_commit": "d16fd567283fd04a2b749ef1b8219d124b3ea649",
+  "entries": [
+    {
+      "file": "fish-atlantic-cod.webp",
+      "bytes": 300476,
+      "sha256": "b291b4c18d3a8e64be2baadf102fe8052ebde03eb9aa635536ea0dbcb9905260",
+      "git_blob": "addbbac0364c3fd9767ed706da630af0e455964a",
+      "width": 784,
+      "height": 1648
+    },
+    {
+      "file": "mammal-eurasian-lynx.webp",
+      "bytes": 353148,
+      "sha256": "f3af6ffecdaf913065817e70fdde179cc02eb9a61d8a915d66e760556e7f65d9",
+      "git_blob": "aa2b3439231342a282b446a9c841558170f27e52",
+      "width": 784,
+      "height": 1648
+    }
+  ],
+  "licence_credits": "README.md",
+  "fixture": "bundled public catalogue; no user records"
+}
