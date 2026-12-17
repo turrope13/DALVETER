@@ -194,6 +194,31 @@ fun main() {
         val stalled=object:InputStream(){override fun read()=0; override fun read(b:ByteArray,off:Int,len:Int)=0}
         check(runCatching{readRouteDocument(stalled)}.exceptionOrNull() is IOException)
     }
+    test("offline initial camera does not inherit zoom or rotation from an outside command") {
+        val bounds = OfflineMapCoverage(50.0, 30.0, 60.0, 40.0)
+        val saved = MapViewport(p(55.0, 37.0), 9, 12f)
+        val outside = MapViewport(p(65.0, 37.0), 21, 95f)
+        val chosen = offlineInitialCamera(bounds, outside, null, saved, p(52.0, 32.0), 6)
+        check(chosen == OfflineInitialCamera(saved.center, 9, 12f)) { "$chosen" }
+    }
+    test("offline initial camera ignores out-of-coverage launch and saved positions") {
+        val bounds = OfflineMapCoverage(50.0, 30.0, 60.0, 40.0)
+        val outside = p(65.0, 37.0)
+        val chosen = offlineInitialCamera(bounds, null, outside, MapViewport(outside, 20, 87f), outside, 6)
+        check(chosen == OfflineInitialCamera(p(55.0, 35.0), 6, 0f)) { "$chosen" }
+    }
+    test("offline initial camera keeps one accepted command across the dateline alias") {
+        val bounds = OfflineMapCoverage(50.0, 170.0, 60.0, 180.0)
+        val valid = MapViewport(p(55.0, -180.0), 16, 12f)
+        val chosen = offlineInitialCamera(bounds, valid, p(54.0, 173.0), null, null, 6)
+        check(chosen == OfflineInitialCamera(p(55.0, 180.0), 16, 12f))
+    }
+    test("offline initial camera keeps launch fix priority without borrowing saved rotation") {
+        val bounds = OfflineMapCoverage(50.0, 30.0, 60.0, 40.0)
+        val launch = p(54.0, 35.0)
+        val chosen = offlineInitialCamera(bounds, null, launch, MapViewport(p(55.0, 37.0), 9, 45f), null, null)
+        check(chosen == OfflineInitialCamera(launch, 14, 0f)) { "$chosen" }
+    }
     test("coverage: closed route counts all legs and preserves gap") {
         val route = listOf(s("a",55.0,37.0),s("b",55.1,37.2),s("c",55.2,37.0))
         val r = assessRouteLegCoverage(route,true,OfflineMapCoverage(54.0,36.0,56.0,39.0))
