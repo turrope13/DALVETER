@@ -1,3 +1,9 @@
+# DALVETER №039 — общий CI в ожидании
+
+[Пять направлений](reports/2026-12-17_PARALLEL_PRODUCT_CANDIDATE_039.md), включая четыре продуктовые правки и визуальные тесты погоды. До совместимого прогона проверенная база — №038. Нет нового APK/AAB.
+
+---
+
 # DALVETER №038 — общий CI пройден при повторе
 
 Точный исходник `287b4695ef39edacc0f7ad9635cdb2a666982c68`: [тот же SHA, попытка 2](https://github.com/turrope13/DALVETER/actions/runs/50109089267/attempts/2) **1538 PASS / 1 SKIP / 0 FAIL**, Lint 0 ошибок, проверки исходников PASS. Попытка 1: четыре тайм-аута до проверок, причина не доказана; не скрыта. APK/AAB, физический Android и RuStore NOT_RUN. [Подробный отчёт](reports/2026-12-17_PARALLEL_PRODUCT_CANDIDATE_038.md).

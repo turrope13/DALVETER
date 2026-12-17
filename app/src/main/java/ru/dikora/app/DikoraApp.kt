@@ -439,7 +439,7 @@ private fun WelcomeScreen(saving: Boolean, saveProblem: String?, onContinue: () 
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 LogoMark(size = 42.dp)
-                Text("DALVETER", modifier = Modifier.padding(start = 12.dp), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, letterSpacing = 2.sp)
+                Text("DALVETER", modifier = Modifier.padding(start = 12.dp), color = colors.onBackground, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, letterSpacing = 2.sp)
             }
             Spacer(Modifier.height(30.dp))
             Surface(
@@ -468,7 +468,7 @@ private fun WelcomeScreen(saving: Boolean, saveProblem: String?, onContinue: () 
                 }
             }
             Spacer(Modifier.height(30.dp))
-            Text("Подготовьтесь к пути", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold, lineHeight = 35.sp)
+            Text("Подготовьтесь к пути", color = colors.onBackground, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold, lineHeight = 35.sp)
             Spacer(Modifier.height(12.dp))
             Text(
                 "Сохраните места, соберите снаряжение и импортируйте карту заранее. Дневник и справочник работают без связи.",
