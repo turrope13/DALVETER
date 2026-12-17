@@ -1443,7 +1443,9 @@ private fun PlannerPlanEditorDialog(
     var showStatusMenu by remember { mutableStateOf(false) }
     var showDatePicker by remember { mutableStateOf(false) }
     var showTimePicker by remember { mutableStateOf(false) }
-    val parsedMinutes = durationMinutes.toIntOrNull()?.takeIf { it in 1..525_600 }
+    val parsedMinutes = durationMinutes.takeIf { raw ->
+        raw.length in 1..6 && raw.all { it in '0'..'9' }
+    }?.toIntOrNull()?.takeIf { it in 1..525_600 }
     val valid = title.isNotBlank() && parsedMinutes != null
 
     AlertDialog(
@@ -1480,10 +1482,14 @@ private fun PlannerPlanEditorDialog(
                 }
                 OutlinedTextField(
                     value = durationMinutes,
-                    onValueChange = { durationMinutes = it.filter(Char::isDigit).take(6) },
+                    // Keep invalid pasted input and one overflow character rather than changing its value.
+                    onValueChange = { durationMinutes = it.take(7) },
                     label = { Text("Продолжительность, минут") },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                    isError = durationMinutes.isNotBlank() && parsedMinutes == null,
+                    isError = durationMinutes.isNotEmpty() && parsedMinutes == null,
+                    supportingText = if (durationMinutes.isNotEmpty() && parsedMinutes == null) {
+                        { Text("Введите целое число от 1 до 525 600 без знаков и дробной части.") }
+                    } else null,
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
