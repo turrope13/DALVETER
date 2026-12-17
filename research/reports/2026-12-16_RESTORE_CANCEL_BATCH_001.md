@@ -1,3 +1,0 @@
-# RESTORE-CANCEL-BATCH-001
-
-Base 255b3114217d5ed5807417a019515cb98b6a398c (PR #23). Parent Detekt run 49776066920 PASS; Android and host pending at review. Add cooperative cancellation immediately after checkpoint/snapshot/reference reads, including EOF, around force and before final success/evidence. Reject invalid negative metadata read counts other than -1. Two host regression scenarios. Blocking I/O and force remain non-interruptible; no change to journal protocol, restore admission, durable reference semantics or existing partial-generation retention policy. Reuse existing Kotlin/JVM host and Android CI; no new dependencies or paid resources. New tests pending, no main merge.
