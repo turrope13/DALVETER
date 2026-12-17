@@ -1,3 +1,9 @@
+# DALVETER — смена типа выезда не скрывает сохранённые события
+
+[Отчёт](reports/2026-12-17_JOURNAL_OUTING_KIND_COMPAT_001.md) · [черновик #271](https://github.com/turrope13/DALVETER/pull/271). Exact `a053dcc73dac44f6e5c91ae466b1bad31b4c0700`: 3/3 JVM/Robolectric PASS без APK/AAB. Отдельный донор; Android-устройство NOT_RUN.
+
+---
+
 # DALVETER №034 — общий исходниковый CI ожидается
 
 [Вторая интеграция](reports/2026-12-17_PARALLEL_PRODUCT_CANDIDATE_034.md): пять проверенных исправлений поверх №033; мобильный запуск и новая сборка NOT_RUN.
