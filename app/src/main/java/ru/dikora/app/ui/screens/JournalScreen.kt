@@ -185,7 +185,6 @@ import ru.dikora.app.ui.PlannerJournalLaunchSaver
 import java.io.File
 import java.time.Instant
 import java.time.LocalDate
-import java.time.LocalDateTime
 import java.time.YearMonth
 import java.time.ZoneId
 import java.time.ZoneOffset
@@ -2168,8 +2167,7 @@ private fun OutingFormDialog(
                 TextButton(onClick = {
                     pickerState.selectedDateMillis?.let { selected ->
                         val selectedDate = Instant.ofEpochMilli(selected).atZone(ZoneOffset.UTC).toLocalDate()
-                        val currentTime = Instant.ofEpochMilli(startedAt).atZone(zone).toLocalTime()
-                        startedAt = LocalDateTime.of(selectedDate, currentTime).atZone(zone).toInstant().toEpochMilli()
+                        startedAt = ru.dikora.app.data.journal.applyJournalStartDate(startedAt, selectedDate, zone)
                     }
                     showDatePicker = false
                 }) { Text("Готово") }
@@ -2179,7 +2177,8 @@ private fun OutingFormDialog(
     }
 
     if (showTimePicker) {
-        val localTime = Instant.ofEpochMilli(startedAt).atZone(ZoneId.systemDefault()).toLocalTime()
+        val zone = ZoneId.systemDefault()
+        val localTime = Instant.ofEpochMilli(startedAt).atZone(zone).toLocalTime()
         val state = rememberTimePickerState(initialHour = localTime.hour, initialMinute = localTime.minute, is24Hour = true)
         AlertDialog(
             onDismissRequest = { showTimePicker = false },
@@ -2187,8 +2186,7 @@ private fun OutingFormDialog(
             text = { TimePicker(state = state) },
             confirmButton = {
                 TextButton(onClick = {
-                    val local = Instant.ofEpochMilli(startedAt).atZone(ZoneId.systemDefault()).toLocalDate().atTime(state.hour, state.minute)
-                    startedAt = local.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
+                    startedAt = ru.dikora.app.data.journal.applyJournalStartMinute(startedAt, state.hour, state.minute, zone)
                     showTimePicker = false
                 }) { Text("Готово") }
             },
