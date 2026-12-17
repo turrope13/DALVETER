@@ -1412,6 +1412,9 @@ internal fun KnowledgeCollectionDetail(
     onReorder: (List<String>) -> Unit
 ) {
     var collectionQuery by rememberSaveable(collection.id) { mutableStateOf("") }
+    // Keep one extra code unit so an overlong paste cannot masquerade as a valid prefix.
+    val queryLimit = 200
+    val queryTooLong = collectionQuery.length > queryLimit
     var collectionFilter by rememberSaveable(collection.id) { mutableStateOf("ALL") }
     val filter = ru.dikora.app.data.knowledge.CollectionBrowseFilter.entries.firstOrNull { it.name == collectionFilter }
         ?: ru.dikora.app.data.knowledge.CollectionBrowseFilter.ALL
@@ -1419,8 +1422,11 @@ internal fun KnowledgeCollectionDetail(
         CollectionBrowseSnapshot(collection.articleIds, entries)
     }
     val overview = remember(snapshot, collectionQuery, filter) {
-        snapshot.browse(collectionQuery, filter)
+        if (queryTooLong) snapshot.browse("", ru.dikora.app.data.knowledge.CollectionBrowseFilter.ALL).copy(rows = emptyList())
+        else snapshot.browse(collectionQuery, filter)
     }
+    val canReorder = !queryTooLong && collectionQuery.isBlank() &&
+        filter == ru.dikora.app.data.knowledge.CollectionBrowseFilter.ALL
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = DikoraTokens.pageGutter)) {
         if (!collection.description.isNullOrBlank()) {
             Text(collection.description, modifier = Modifier.padding(top = 10.dp), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -1446,20 +1452,29 @@ internal fun KnowledgeCollectionDetail(
         }
         Text("Доступных: ${overview.available} · не открывали: ${overview.unopened} · требуют внимания: ${overview.attention}",
             style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(vertical = 6.dp))
-        OutlinedTextField(collectionQuery, { collectionQuery = it.take(200) }, label = { Text("Поиск внутри подборки") },
-            singleLine = true, modifier = Modifier.fillMaxWidth())
+        OutlinedTextField(
+            value = collectionQuery,
+            onValueChange = { collectionQuery = it.take(queryLimit + 1) },
+            label = { Text("Поиск внутри подборки") },
+            isError = queryTooLong,
+            supportingText = if (queryTooLong) {
+                { Text("Сократите запрос до $queryLimit символов.", Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
+            } else null,
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth()
+        )
         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             ru.dikora.app.data.knowledge.CollectionBrowseFilter.entries.forEach { option ->
                 FilterChip(selected = filter == option, onClick = { collectionFilter = option.name }, label = { Text(option.label) })
             }
         }
         Text("Показано: ${overview.rows.size} из ${collection.articleIds.size}", style = MaterialTheme.typography.bodySmall)
-        if (collectionQuery.isNotBlank() || filter != ru.dikora.app.data.knowledge.CollectionBrowseFilter.ALL) {
+        if (!canReorder) {
             Text("Для изменения порядка сбросьте поиск и фильтр.", style = MaterialTheme.typography.bodySmall)
         }
         if (collection.articleIds.isEmpty()) {
             KnowledgeEmptyState("В подборке пока нет материалов")
-        } else if (overview.rows.isEmpty()) {
+        } else if (overview.rows.isEmpty() && !queryTooLong) {
             KnowledgeEmptyState("Нет материалов по выбранному фильтру")
         } else {
             overview.rows.forEach { row ->
@@ -1471,11 +1486,11 @@ internal fun KnowledgeCollectionDetail(
                     entry = row.entry,
                     count = collection.articleIds.size,
                     busy = busy,
-                    canReorder = collectionQuery.isBlank() && filter == ru.dikora.app.data.knowledge.CollectionBrowseFilter.ALL,
+                    canReorder = canReorder,
                     onOpen = { entry -> onOpenArticle(entry) },
                     onRemove = { onRemoveArticle(articleId) },
                     onMove = { offset ->
-                        if (collectionQuery.isBlank() && filter == ru.dikora.app.data.knowledge.CollectionBrowseFilter.ALL) {
+                        if (canReorder) {
                             moveCollectionArticle(collection.articleIds, index, offset)?.let(onReorder)
                         }
                     }

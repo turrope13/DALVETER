@@ -420,7 +420,8 @@ fun WeatherScreen(
                             Text(if (forecastRead.refreshing) "Проверяем обновление…" else "Проверить обновление прогноза")
                         }
                     }
-                    OfflineAstronomyPanel(selectedLocation)
+                    // Solar events, like forecasts, need the currently confirmed MAP coordinates.
+                    OfflineAstronomyPanel(selectedLocation.takeUnless { mapMismatch })
                     OutlinedButton(onClick = { showNamedPlaceForm = true }, modifier = Modifier.fillMaxWidth().padding(top = 10.dp)) {
                         DalveterAssetIcon(R.drawable.dv_action_add); Spacer(Modifier.width(6.dp)); Text("Добавить населённый пункт вручную")
                     }
