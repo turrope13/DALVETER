@@ -275,8 +275,10 @@ fun SafetyScreen(
                 val reminderLabel = when (reminderStatus) {
                     null -> "Проверяем локальные напоминания…"
                     SafetyReminderState.PERMISSION_REQUIRED ->
-                        "Напоминания заблокированы Android. Не рассчитывай на уведомление. " +
-                            "Контрольное время сохранено в плане; его можно проверить вручную."
+                        "Напоминания заблокированы Android. Не рассчитывай на уведомление." +
+                            if (snapshot?.plans.orEmpty().any { it.status == SafetyPlanStatus.ACTIVE && (it.returnAt ?: 0L) > 0L })
+                                " Контрольное время сохранено в плане; его можно проверить вручную."
+                            else ""
                     else -> reminderStatus.label
                 }
                 Text(reminderLabel, style = MaterialTheme.typography.labelSmall,
