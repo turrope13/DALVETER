@@ -1,3 +1,19 @@
+# DALVETER — candidate 030: package-free release preflight
+
+Source unchanged: `7ae682455374eea96d821dfdee1c0e069393ba19`, [1 461 PASS / 1 SKIP / 0 FAIL, Lint 0 errors](https://github.com/turrope13/DALVETER/actions/runs/50023378232). [Parallel release preflight ledger](https://github.com/turrope13/DALVETER/blob/9b1c392b6539c03bfa3949cdeb9f4575d8c70849/research/reports/2026-12-17_RELEASE_SOURCE_PARALLEL_PREFLIGHT_001.md).
+
+- Data preflight [#239](https://github.com/turrope13/DALVETER/pull/239): byte-identical KSP Room v1 regeneration and 6 targeted tests PASS; signed upgrade and physical restore NOT_RUN.
+- Map preflight [#238](https://github.com/turrope13/DALVETER/pull/238): targeted 20/20 confirmed from exact CI; real-product rendering, GPS and handset NOT_RUN on this SHA.
+- RuStore source audit [#236](https://github.com/turrope13/DALVETER/pull/236): 12/12 static. Genuine release manifest [#240 / exact Actions](https://github.com/turrope13/DALVETER/actions/runs/50033977441/job/154238686014) PASS after pinned NDK/CMake, five exact manifest/dependency tasks, no package/sign/device; [#237](https://github.com/turrope13/DALVETER/pull/237) earlier BLOCKED baseline preserved. Effective min26/target35; no background location, cleartext or Android system backup. Store listing/history and submission not verified. [JNI parity #241](https://github.com/turrope13/DALVETER/pull/241) supports matching native inputs to historical ARM64 proof, not actual runtime of #234. No APK/AAB, publication or main writes.
+
+---
+
+# DALVETER — candidate 030 (source-only PASS)
+
+`validation/planner-minute-noop-candidate-20261217`: unchanged minute confirmation preserves the exact Planner timestamp, without changing explicit DST edits or the storage format. [Scope and proof](reports/2026-12-17_PLANNER_MINUTE_NOOP_CANDIDATE_030.md). **PASS** exact `7ae682455374eea96d821dfdee1c0e069393ba19`: [Android JVM/Lint and host](https://github.com/turrope13/DALVETER/actions/runs/50023378232). 1,461 JVM passed, 1 skipped, 0 failures; Android Lint 0 errors/fatal, 134 warnings, 31 information. Package graph/output absence PASS. Host 16 groups PASS, 81 NOT_RUN. Device, export file, native and release NOT_RUN.
+
+---
+
 # DALVETER — candidate 029 (source-only PASS)
 
 `validation/backup-export-interrupted-candidate-20261217`: the interrupted backup export now gives a distinct message and requires a fresh explicit export without writing to the original destination. [Donor and proof scope](reports/2026-12-17_BACKUP_EXPORT_INTERRUPTED_CANDIDATE_029.md). **PASS** exact `a73c8f5528430a5aca68968cd8578aaefea0a6cb`: [combined JVM/Lint and host](https://github.com/turrope13/DALVETER/actions/runs/50011461249). 1,459 JVM passed, 1 skipped, 0 failures; Android Lint 0 errors/fatal, 134 warnings, 31 information; package guard and output absence PASS. [Evidence ZIP](https://github.com/turrope13/DALVETER/actions/runs/50011461249/artifacts/17095359048) SHA-256 `2dba5d2b46bf25986c69a36f6de37d21da5b756c43862280d8afcfbbd45e0bc7`. No device, real SAF provider, restore or release test.
