@@ -24,7 +24,10 @@ sealed interface GearMaintenanceLoadResult {
 }
 
 /** Append-only local sidecar keyed by stable GEAR item IDs; existing GearSnapshot JSON is untouched. */
-class GearMaintenanceStore internal constructor(private val preferences: SharedPreferences) {
+class GearMaintenanceStore internal constructor(
+    private val preferences: SharedPreferences,
+    internal val nowMillis: () -> Long = System::currentTimeMillis
+) {
     constructor(context: Context) : this(context.applicationContext.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE))
 
     fun load(): GearMaintenanceLoadResult = synchronized(STORE_LOCK) { loadUnsafe() }
@@ -34,7 +37,7 @@ class GearMaintenanceStore internal constructor(private val preferences: SharedP
             if (gearItemId.isBlank()) return@synchronized Result.failure(IllegalArgumentException("ID предмета указан неверно."))
             val cleanSummary = summary.trim()
             if (cleanSummary.isBlank()) return@synchronized Result.failure(IllegalArgumentException("Укажи выполненное обслуживание."))
-            if (performedAt <= 0L || performedAt > System.currentTimeMillis()) {
+            if (performedAt <= 0L || performedAt > nowMillis()) {
                 return@synchronized Result.failure(IllegalArgumentException("Дата обслуживания должна быть в прошлом или сегодня."))
             }
             val existing = when (val loaded = loadUnsafe(forMutation = true)) {
