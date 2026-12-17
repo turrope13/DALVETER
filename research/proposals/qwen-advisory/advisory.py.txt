@@ -1,0 +1,132 @@
+# INERT REVIEW COPY: no executable bit or workflow. No setup/download here.
+import hashlib, json, os, pathlib, re, selectors, subprocess, sys, time, uuid
+
+SIZE = 491400032
+DIGEST = "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db"
+MEM = 4 * 1024**3
+CASES = (
+    ("A", 'fun label(n: Int) = if (n > 3) "FULL" else "OPEN"',
+     'Contract: at n=3 the result must be FULL. What is the actual result at n=3?', "BUG|OPEN"),
+    ("A-control", 'fun label(n: Int) = if (n >= 3) "FULL" else "OPEN"',
+     'Contract: at n=3 the result must be FULL. What is the actual result at n=3?', "OK|FULL"),
+    ("B", 'fun joined(xs: List<String>) = xs.distinct().sorted().joinToString(",")',
+     'Contract: deduplicate preserving first appearance. What is actual for ["b","a","b"]?', "BUG|a,b"),
+    ("B-control", 'fun joined(xs: List<String>) = xs.distinct().joinToString(",")',
+     'Contract: deduplicate preserving first appearance. What is actual for ["b","a","b"]?', "OK|b,a"),
+)
+
+def docker(*args, timeout=5, capture=False):
+    # No inherited runner/workflow tokens, proxy, home, or alternate Docker host.
+    return subprocess.run(
+        ["/usr/bin/docker", "--host=unix:///var/run/docker.sock", *args],
+        env={"PATH": "/usr/bin:/bin", "HOME": "/nonexistent", "DOCKER_CONFIG": "/nonexistent"},
+        stdin=subprocess.DEVNULL, stdout=subprocess.PIPE if capture else subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL, check=True, timeout=timeout,
+    ).stdout
+
+def validate(inspect, model, prompt, image):
+    cfg, host = inspect["Config"], inspect["HostConfig"]
+    assert inspect["Image"] == image
+    assert cfg["User"] == "65532:65532" and not cfg["Tty"] and not cfg["OpenStdin"]
+    assert cfg["Entrypoint"] == ["/infer"] and not cfg.get("Cmd")
+    assert all(re.fullmatch(r"PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin", x)
+               for x in cfg.get("Env") or [])
+    assert not host["Privileged"] and host["NetworkMode"] == "none" and host["ReadonlyRootfs"]
+    assert host["PidMode"] == "" and host["IpcMode"] == "none"
+    assert host["CapDrop"] == ["ALL"] and not host["CapAdd"]
+    assert host["SecurityOpt"] == ["no-new-privileges:true"]
+    assert not host["Devices"] and not host.get("DeviceRequests") and not host["PortBindings"]
+    assert not host.get("ExtraHosts") and not host["Binds"] and not host["Tmpfs"]
+    assert host["Memory"] == host["MemorySwap"] == MEM and host["PidsLimit"] == 64
+    assert host["NanoCpus"] == 2000000000 and host["LogConfig"]["Type"] == "none"
+    assert {(m["Type"], m["Source"], m["Destination"], m["RW"]) for m in inspect["Mounts"]} == {
+        ("bind", str(model), "/model.gguf", False),
+        ("bind", str(prompt), "/prompt.txt", False),
+    }
+
+def bounded_stdout(name, deadline):
+    child = subprocess.Popen(
+        ["/usr/bin/docker", "--host=unix:///var/run/docker.sock", "start", "--attach", name],
+        stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+        env={"PATH": "/usr/bin:/bin", "HOME": "/nonexistent", "DOCKER_CONFIG": "/nonexistent"},
+    )
+    out = bytearray()
+    try:
+        with selectors.DefaultSelector() as sel:
+            sel.register(child.stdout, selectors.EVENT_READ)
+            while True:
+                remaining = deadline - time.monotonic()
+                if remaining <= 0 or not sel.select(remaining):
+                    raise TimeoutError()
+                data = os.read(child.stdout.fileno(), 1025 - len(out))
+                if not data:
+                    break
+                out.extend(data)
+                if len(out) > 1024:
+                    raise ValueError("output cap")
+        if child.wait(timeout=max(0, deadline - time.monotonic())) != 0:
+            raise ValueError("attach exit")
+        return bytes(out)
+    finally:
+        if child.poll() is None:
+            child.kill()
+        child.wait(timeout=2)
+
+def run_case(stage, image, model, case):
+    label, code, question, expected = case
+    prompt = stage / "prompt.txt"
+    name = "qwen-advisory-" + uuid.uuid4().hex
+    prompt.write_text("Read this Kotlin code as text. Output BUG if it violates the contract, "
+                      "otherwise OK, then a pipe and the actual result. No other text.\n"
+                      + code + "\n" + question + "\nAnswer:", encoding="ascii")
+    prompt.chmod(0o444)
+    begin = time.monotonic()
+    created = False
+    try:
+        docker("create", "--name", name, "--pull=never", "--user=65532:65532",
+               "--network=none", "--ipc=none", "--read-only", "--cap-drop=ALL",
+               "--security-opt=no-new-privileges:true", "--log-driver=none",
+               "--memory=4g", "--memory-swap=4g", "--pids-limit=64", "--cpus=2",
+               "--mount", f"type=bind,src={model},dst=/model.gguf,readonly",
+               "--mount", f"type=bind,src={prompt},dst=/prompt.txt,readonly", image)
+        created = True
+        verify, = json.loads(docker("inspect", name, capture=True))
+        validate(verify, model, prompt, image)
+        raw = bounded_stdout(name, time.monotonic() + 20)
+        state = json.loads(docker("inspect", name, capture=True))[0]["State"]
+        passed = state["Status"] == "exited" and state["ExitCode"] == 0 and not state["OOMKilled"]
+        passed = passed and raw in (expected.encode("ascii"), expected.encode("ascii") + b"\n")
+        print(label, "PASS" if passed else "FAIL", int((time.monotonic() - begin)*1000), "ms")
+        return passed
+    finally:
+        if created:
+            docker("rm", "-f", name)
+        prompt.unlink(missing_ok=True)
+
+def main():
+    if not __debug__:
+        raise ValueError("assertions required")
+    stage = pathlib.Path(sys.argv[1]).resolve(strict=True)
+    image = sys.argv[2]
+    # Future trusted setup passes absolute fresh runner temp path and exact local
+    # image ID, not a registry tag. Never pass PR input to this checker.
+    assert re.fullmatch(r"sha256:[0-9a-f]{64}", image)
+    assert re.fullmatch(r"/[a-zA-Z0-9_./-]+", str(stage))
+    assert stage.is_dir() and list(stage.iterdir()) == [stage / "model.gguf"]
+    model = stage / "model.gguf"
+    assert not model.is_symlink() and model.is_file() and model.stat().st_size == SIZE
+    with model.open("rb") as stream:
+        assert stream.read(4) == b"GGUF"
+        stream.seek(0)
+        assert hashlib.file_digest(stream, "sha256").hexdigest() == DIGEST
+    results = [run_case(stage, image, model, case) for case in CASES]
+    return 0 if all(results) else 1
+
+if __name__ == "__main__":
+    try:
+        status = main()
+    except Exception:
+        # Never emit exceptions, command arguments, raw stderr, or model output.
+        print("BLOCKED: staging, isolation, bounded execution, or cleanup failed")
+        status = 78
+    sys.exit(status)

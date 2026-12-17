@@ -1,0 +1,16 @@
+# INERT REVIEW COPY. This path is not .github/workflows; no trigger is defined.
+name: DALVETER isolated Qwen advisory proposal
+on: {}
+permissions: {}
+jobs:
+  review-proposal:
+    if: ${{ false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Deliberately not runnable
+        run: exit 78
+# Activation is a separate reviewed change. No pull_request, output permissions,
+# secrets, OIDC, cache, uploads or second job. Use one trusted exact ref on a
+# standard public runner. Stage and static-verify as specified in README first.
+# Do not bypass failures in staging or in the checker.
