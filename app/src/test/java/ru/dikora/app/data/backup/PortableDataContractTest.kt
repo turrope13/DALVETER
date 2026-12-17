@@ -326,6 +326,71 @@ class PortableDataContractTest {
         assertFalse(snapshot.status == PortableDataStatus.COMPLETE)
     }
 
+    @Test fun portableMediaInputTraversalsDoNotGrowWithEveryRecord() {
+        val recordCount = 120
+        val items = JSONArray().apply {
+            repeat(recordCount) { i -> put(JSONObject().put("id", "gear-$i")) }
+        }
+        val gear = JSONObject().put("schemaVersion", 1).put("stores", JSONObject()
+            .put("dikora_gear", JSONObject().put("snapshot_v1", JSONObject().put("type", "string")
+                .put("value", JSONObject().put("items", items).put("kits", JSONArray()).toString()))))
+        val entries = (0 until recordCount).flatMap { i ->
+            listOf(1, 0).map { slot ->
+                PortableMediaInput("GEAR", "media/gear-$i-$slot.jpg", "gear-$i", "$slot.jpg",
+                    null, "image/jpeg", 5L, (i * 2 + slot).toString(16).padStart(64, '0'), true)
+            }
+        }
+        var elementReads = 0
+        val counted = object : AbstractList<PortableMediaInput>() {
+            override val size: Int get() = entries.size
+            override fun get(index: Int): PortableMediaInput {
+                elementReads++
+                return entries[index]
+            }
+        }
+        val snapshot = PortableDataContractBuilder.build(
+            emptyModulePayloads().plus("GEAR" to gear), counted, emptyRelationships()
+        )
+        val records = snapshot.records.filter { it.entityType == "GEAR_ITEM" }
+        assertEquals(recordCount, records.size)
+        assertEquals(entries.size, snapshot.media.size)
+        records.forEachIndexed { i, record ->
+            assertEquals("gear-$i", record.stableId)
+            assertEquals(listOf(0, 1), record.mediaReferences.map { it.position })
+            assertEquals(entries.subList(i * 2, i * 2 + 2).map { "sha256:${it.sha256}" },
+                record.mediaReferences.map { it.mediaId })
+        }
+        assertTrue("Expected no more than two media passes: $elementReads reads for ${entries.size} entries",
+            elementReads <= entries.size * 2)
+    }
+
+    @Test fun portableMediaOwnerScopeKeepsPhotoOfflineMapAndJournalIdentitySeparate() {
+        val journal = JSONObject().put("schemaVersion", 1)
+            .put("outings", JSONArray().put(JSONObject().put("id", "outing")))
+            .put("events", JSONArray())
+            .put("photos", JSONArray().put(JSONObject().put("id", "shared").put("outingId", "outing")))
+        val map = JSONObject().put("schemaVersion", 1)
+            .put("stores", JSONObject().put("dikora_local", JSONObject().put("saved_places", JSONObject()
+                .put("type", "string").put("value", "[{\"id\":\"shared\"}]"))))
+            .put("offlineMaps", JSONArray().put(JSONObject().put("id", "shared")))
+        val placePhoto = PortableMediaInput("MAP", "media/place.jpg", "shared", "same.jpg", null,
+            "image/jpeg", 5L, "a".repeat(64), true)
+        val offlineMap = PortableMediaInput("MAP_OFFLINE", "media/area.map", "shared", null, null,
+            "application/octet-stream", 9L, "b".repeat(64), true)
+        val journalPhoto = PortableMediaInput("JOURNAL", "media/journal.jpg", "outing", "same.jpg", "shared",
+            "image/jpeg", 5L, "c".repeat(64), true)
+        val wrongJournalId = journalPhoto.copy(archivePath = "media/other.jpg", ownerRecordId = "shared", sourceMediaId = "different")
+        val snapshot = PortableDataContractBuilder.build(emptyModulePayloads() + mapOf("MAP" to map, "JOURNAL" to journal),
+            listOf(wrongJournalId, offlineMap, journalPhoto, placePhoto), emptyRelationships())
+        fun attachment(entityType: String) = snapshot.records.single { it.entityType == entityType }
+            .mediaReferences.single().mediaId
+        assertEquals("sha256:${placePhoto.sha256}", attachment("MAP_PLACE"))
+        assertEquals("sha256:${offlineMap.sha256}", attachment("MAP_OFFLINE_MAP"))
+        assertEquals("id:JOURNAL:shared", attachment("JOURNAL_PHOTO"))
+        assertTrue(snapshot.records.single { it.entityType == "JOURNAL_OUTING" }.mediaReferences.isEmpty())
+        assertEquals("UNKNOWN_MEDIA_OWNER", snapshot.media.single { it.mediaId == "id:JOURNAL:different" }.owner.entityType)
+    }
+
     private fun partialSnapshot(
         records: List<PortableRecord>,
         media: List<PortableMediaManifestEntry> = emptyList(),
