@@ -2222,22 +2222,8 @@ fun ProfileScreen(
     if (showDataNotice) {
         androidx.compose.material3.AlertDialog(
             onDismissRequest = { showDataNotice = false },
-            title = { Text("Данные и доступ") },
-            text = {
-                Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Text("На устройстве", style = MaterialTheme.typography.titleMedium)
-                    Text("Дневник, места, снаряжение и планы сохраняются локально. Файлы, которые вы экспортировали, остаются в выбранной папке и после удаления приложения.")
-                    Text("Геолокация и карта", style = MaterialTheme.typography.titleMedium)
-                    Text("Для точного положения нужен доступ к геолокации. Разрешение можно отозвать в настройках Android. При просмотре онлайн-карты OpenStreetMap получает IP-адрес и номера тайлов, по которым виден участок карты.")
-                    Text("Помощник и поиск", style = MaterialTheme.typography.titleMedium)
-                    Text("В локальном режиме помощник обрабатывает вопросы на устройстве. Уже загруженная модель работает без сети. Её загрузка из приложения обращается к Hugging Face за файлом модели, не передавая переписку.")
-                    Text("Сетевой поиск отправляет текст запроса внешнему сервису. Если вы разрешили облачные ответы и указали личный API-ключ, помощник может отправить вопрос и ключ в OpenRouter, в том числе в автоматическом режиме. Не вводите личные данные и координаты.")
-                    Text("Подключение к оборудованию", style = MaterialTheme.typography.titleMedium)
-                    Text("При включении CONNECT приложение отправляет токен на указанный вами сервер Traccar и получает позиции оборудования. Опрос можно остановить в разделе CONNECT.")
-                    Text("Передача и резервные копии", style = MaterialTheme.typography.titleMedium)
-                    Text("Перед отправкой проверьте текст, фотографии и геометки. Доступ к файлу за пределами DALVETER зависит от выбранного приложения и получателя.")
-                }
-            },
+            title = { ProfileDataNoticeTitle() },
+            text = { ProfileDataNoticeContent() },
             confirmButton = { androidx.compose.material3.TextButton(onClick = { showDataNotice = false }) { Text("Закрыть") } }
         )
     }
@@ -2301,6 +2287,28 @@ fun ProfileScreen(
                 }
             }
         }
+    }
+}
+
+@Composable
+internal fun ProfileDataNoticeTitle() {
+    Text("Данные и доступ")
+}
+
+@Composable
+internal fun ProfileDataNoticeContent() {
+    Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text("На устройстве", style = MaterialTheme.typography.titleMedium)
+        Text("Дневник, места, снаряжение и планы сохраняются локально. Файлы, которые вы экспортировали, остаются в выбранной папке и после удаления приложения.")
+        Text("Геолокация и карта", style = MaterialTheme.typography.titleMedium)
+        Text("Для точного положения нужен доступ к геолокации. Разрешение можно отозвать в настройках Android. При просмотре онлайн-карты OpenStreetMap получает IP-адрес и номера тайлов, по которым виден участок карты.")
+        Text("Помощник и поиск", style = MaterialTheme.typography.titleMedium)
+        Text("В локальном режиме помощник обрабатывает вопросы на устройстве. Уже загруженная модель работает без сети. Её загрузка из приложения обращается к Hugging Face за файлом модели, не передавая переписку.")
+        Text("Сетевой поиск отправляет текст запроса внешнему сервису. Если вы разрешили облачные ответы и указали личный API-ключ, помощник может отправить вопрос и ключ в OpenRouter, в том числе в автоматическом режиме. Не вводите личные данные и координаты.")
+        Text("Подключение к оборудованию", style = MaterialTheme.typography.titleMedium)
+        Text("При включении CONNECT приложение отправляет токен на указанный вами сервер Traccar и получает позиции оборудования. Опрос можно остановить в разделе CONNECT.")
+        Text("Передача и резервные копии", style = MaterialTheme.typography.titleMedium)
+        Text("Перед отправкой проверьте текст, фотографии и геометки. Доступ к файлу за пределами DALVETER зависит от выбранного приложения и получателя.")
     }
 }
 
