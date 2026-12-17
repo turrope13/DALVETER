@@ -44,6 +44,8 @@ class BackupExportInterruptedUiTest {
             assertTrue(scratch.isFile)
             assertEquals(0L, scratch.length())
             compose.onNodeWithText("Место было выбрано, но экспорт не начался", substring = true).assertExists()
+            compose.onNodeWithText("Выбранный документ может остаться пустым.", substring = true).assertExists()
+            compose.onNodeWithText("заново выберите место.", substring = true).assertExists()
             compose.onNodeWithText("Создание отменено.", substring = true).assertDoesNotExist()
             compose.onNodeWithText("Архив проверен до записи", substring = true).assertDoesNotExist()
             compose.onNodeWithText("Создать копию").assertIsEnabled()
