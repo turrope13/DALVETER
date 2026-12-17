@@ -122,6 +122,13 @@ class RouteStore internal constructor(private val prefs: SharedPreferences) {
         }
     }
 
+    internal fun changePlanLinkForExistingPlan(
+        planner: ru.dikora.app.data.planner.SharedPreferencesPlannerStorage,
+        planId: String,
+        expectedRouteId: String?,
+        routeId: String?
+    ): Result<PlanRouteSnapshot> = changePlanLink(planId, expectedRouteId, routeId)
+
     fun changePlanLink(planId: String, expectedRouteId: String?, routeId: String?): Result<PlanRouteSnapshot> = withRestoreDocumentWrite({ Result.failure(IllegalStateException("Запись временно заблокирована.")) }) {
         synchronized(lock) {
             runCatching {
