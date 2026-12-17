@@ -9,7 +9,7 @@ import org.xml.sax.Attributes
 import org.xml.sax.InputSource
 import org.xml.sax.SAXException
 import org.xml.sax.SAXParseException
-import org.xml.sax.helpers.DefaultHandler
+import org.xml.sax.ext.DefaultHandler2
 
 /** Read-only geometry, not a recorded session. Never invents times or GPS accuracy. */
 data class GpxTrackPreview(val name: String, val segments: List<List<PlaceCoordinates>>, val estimatedMeters: Double) {
@@ -38,7 +38,6 @@ fun previewTrackGpx(bytes: ByteArray, checkCancellation: () -> Unit = {}): GpxTr
     require(bytes.size in 1..MAX_ROUTE_DOCUMENT_BYTES) { "GPX пуст или превышает 4 МиБ" }
     checkCancellation()
     val xml = Charsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(bytes)).toString().removePrefix("\uFEFF")
-    require(!xml.contains("<!DOCTYPE") && !xml.contains("<!ENTITY")) { "DTD и сущности запрещены" }
     val ns = "http://www.topografix.com/GPX/1/1"
     val decimal = Regex("[+-]?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)")
     val path = ArrayList<String>()
@@ -49,7 +48,12 @@ fun previewTrackGpx(bytes: ByteArray, checkCancellation: () -> Unit = {}): GpxTr
     var capture: StringBuilder? = null
     var points = 0; var segmentCount = 0; var elements = 0; var routes = 0; var waypoints = 0
     var meters = 0.0
-    val handler = object : DefaultHandler() {
+    val handler = object : DefaultHandler2() {
+        override fun startDTD(name: String?, publicId: String?, systemId: String?) {
+            throw SAXException("DTD и сущности запрещены")
+        }
+        override fun resolveEntity(name: String?, publicId: String?, baseURI: String?, systemId: String?): InputSource =
+            throw SAXException("Внешние сущности запрещены")
         override fun error(e: SAXParseException) { throw e }
         override fun fatalError(e: SAXParseException) { throw e }
         override fun resolveEntity(publicId: String?, systemId: String?): InputSource = throw SAXException("Внешние сущности запрещены")
@@ -106,6 +110,9 @@ fun previewTrackGpx(bytes: ByteArray, checkCancellation: () -> Unit = {}): GpxTr
         }
     }
     val reader = SAXParserFactory.newInstance().apply { isNamespaceAware = true; isValidating = false }.newSAXParser().xmlReader
+    reader.setFeature("http://xml.org/sax/features/external-general-entities", false)
+    reader.setFeature("http://xml.org/sax/features/external-parameter-entities", false)
+    reader.setProperty("http://xml.org/sax/properties/lexical-handler", handler)
     reader.contentHandler = handler; reader.entityResolver = handler; reader.errorHandler = handler
     reader.parse(InputSource(StringReader(xml)))
     checkCancellation()
