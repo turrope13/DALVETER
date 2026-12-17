@@ -219,10 +219,18 @@ fun main() {
         val r = assessRouteLegCoverage(route,false,OfflineMapCoverage(69.0,-180.0,71.0,180.0))
         check(r.sampledOutside==1)
     }
-    test("coverage: invalid bounds and polar departure remain unknown") {
-        val route = listOf(s("a",90.0,0.0),s("b",85.0,0.0))
-        check(assessRouteLegCoverage(route,false,null).unknown==1)
-        check(assessRouteLegCoverage(route,false,OfflineMapCoverage(80.0,-180.0,90.0,180.0)).unknown==1)
+    test("coverage: polar departures equal arrivals only with full longitude bounds") {
+        for (sign in listOf(1.0, -1.0)) {
+            val route = listOf(s("pole", sign * 90.0, 170.0), s("mid", sign * 85.0, -179.0))
+            val bounds = if (sign > 0) OfflineMapCoverage(80.0,-180.0,90.0,180.0)
+                else OfflineMapCoverage(-90.0,-180.0,-80.0,180.0)
+            val forward = assessRouteLegCoverage(route,false,bounds)
+            val reverse = assessRouteLegCoverage(route.reversed(),false,bounds)
+            check(forward == reverse && forward.sampledInside == 1) { "$forward != $reverse" }
+            check(assessRouteLegCoverage(route,false,null).unknown == 1)
+            val narrowRoute = listOf(s("pole", sign * 90.0, 20.0), s("mid", sign * 85.0, 20.0))
+            check(assessRouteLegCoverage(narrowRoute,false,bounds.copy(minLongitude=19.0,maxLongitude=21.0)).unknown == 1)
+        }
     }
     test("coverage: cancellation is propagated") {
         val cancelled = java.util.concurrent.CancellationException("test")
