@@ -1,0 +1,31 @@
+name: DALVETER offline typo suggestion budget
+on:
+  push:
+    branches: [development/dot-knowledge-suggestion-budget-20261217]
+    paths:
+      - 'app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeDiscovery.kt'
+      - 'scripts/local/KnowledgeDiscoveryChecks.kt'
+      - '.github/workflows/dalveter-knowledge-suggestion-budget.yml'
+permissions:
+  contents: read
+jobs:
+  host:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Run existing pure-Kotlin discovery and OSA checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          kotlinc -version
+          bash scripts/local/check-knowledge-typo-distance.sh
+      - name: Verify no APK or AAB
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print -quit)"
