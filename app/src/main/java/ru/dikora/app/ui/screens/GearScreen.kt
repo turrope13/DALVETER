@@ -876,7 +876,7 @@ private fun GearItemDetailsDialog(
     var showMaintenanceEditor by rememberSaveable(item.id) { mutableStateOf(false) }
     var maintenanceSummary by rememberSaveable(item.id) { mutableStateOf("") }
     var maintenanceNotes by rememberSaveable(item.id) { mutableStateOf("") }
-    var maintenanceDate by rememberSaveable(item.id) { mutableLongStateOf(System.currentTimeMillis()) }
+    var maintenanceDate by rememberSaveable(item.id) { mutableLongStateOf(maintenanceStore.nowMillis()) }
     var showMaintenanceDatePicker by rememberSaveable(item.id) { mutableStateOf(false) }
     var maintenanceSaveError by rememberSaveable(item.id) { mutableStateOf<String?>(null) }
     var maintenanceSaving by remember(item.id) { mutableStateOf(false) }
