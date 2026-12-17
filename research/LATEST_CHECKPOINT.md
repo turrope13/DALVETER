@@ -1,6 +1,6 @@
-# DALVETER — AI SUPER LAB / DOT 003 (batch dispatch preparation, CI pending)
+# DALVETER — AI SUPER LAB / DOT 003 (batch reservation, CI PASS)
 
-PR #220. Предыдущий точный CI [PASS](https://github.com/turrope13/DALVETER/actions/runs/49994627098), 23 теста. Новый этап: пакетная резервация до 10 задач, MANUAL_REQUIRED, строгие границы intake и проверка seed. Локально 26/26 PASS. 49 задач, 11 каналов-кандидатов, 0 подтверждённых внешних запусков. [Отчёт 003](reports/2026-12-17_AI_SUPER_LAB_DOT_003.md). Новый CI ожидается; main и Android не изменены.
+PR #220. Предыдущий точный CI [PASS](https://github.com/turrope13/DALVETER/actions/runs/49994627098), 23 теста. Новый этап: пакетная резервация до 10 задач, MANUAL_REQUIRED, строгие границы intake и проверка seed. Локально 26/26 PASS. 49 задач, 11 каналов-кандидатов, 0 подтверждённых внешних запусков. [Отчёт 003](reports/2026-12-17_AI_SUPER_LAB_DOT_003.md). [Новый CI PASS](https://github.com/turrope13/DALVETER/actions/runs/49995046038) на `5d780d71a67c5a1bde13cfc2f4d0ada21bb9437a`: 26/26, agent-kit и live inventory PASS. Main и Android не изменены.
 
 ---
 

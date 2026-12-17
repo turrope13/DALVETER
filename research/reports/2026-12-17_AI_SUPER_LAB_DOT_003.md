@@ -6,4 +6,7 @@
 - Live публичный GitHub inventory запущен локально PASS (30 PR/20 runs); verify_run на реальном run 49990396644 для точного SHA #217 вернул True. Push workflow дополнительно проверяет live inventory; checkout — точный verified pin существующей лаборатории 3d3c42e5aac5ba805825da76410c181273ba90b1. Workflow policy 0 findings.
 - PASS 26/26 локальных unittest (фиксированные синтетические квоты, атомарность seed и batching, scope, binary/symlink, threshold/конкуренция, точный CI receipt). Agent-kit PASS на исходной базе (5 skills/7 pins, 0 errors).
 - NOT_RUN: реальные квоты/доступ Gemini/Qwen/DeepSeek/Grok и остальные модели, отправка/получение промптов, runtime Dot, плановый запуск cron в default branch. 49 запланированных задач, 0 подтверждённых внешних запусков. Никаких APK/AAB, Android-кода, платных вызовов и merge.
-- PENDING: новый CI после push. Следующее: проверить head CI, затем подтвердить каналы и активировать batch только в доступных официальных сессиях.
+- CI: PASS на точном SHA, подтверждение ниже. Следующее: проверить head CI, затем подтвердить каналы и активировать batch только в доступных официальных сессиях.
+
+## Подтверждение нового CI
+[Actions 49995046038](https://github.com/turrope13/DALVETER/actions/runs/49995046038) **PASS** на точном source SHA `5d780d71a67c5a1bde13cfc2f4d0ada21bb9437a`: runner log 26 tests OK; 5 local skills / 7 pins / 0 errors; Bounded GitHub summary success. Никаких model calls, продуктовых тестов или сборок в этом CI. Этот коммит содержит только фиксацию доказательств, код и workflow не меняются.
