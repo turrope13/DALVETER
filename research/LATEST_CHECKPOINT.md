@@ -1,6 +1,6 @@
-# DALVETER — overnight candidate 019 (integration pending)
+# DALVETER — overnight candidate 019 (full JVM FAIL)
 
-`validation/overnight-planner-duration-20261217`: valid Planner duration input without silent rewriting. [Exact donor scope](reports/2026-12-17_OVERNIGHT_PLANNER_DURATION_CANDIDATE_019.md). Combined package-free JVM/Lint and host **PENDING**. Last source-only green #187 `9d3d47b2d901b8dd42fce65d9c6d7d4589fff4c2`. Mapsforge visible-frame acceptance remains separate.
+`validation/overnight-planner-duration-20261217`: valid Planner duration input without silent rewriting. [Exact donor scope](reports/2026-12-17_OVERNIGHT_PLANNER_DURATION_CANDIDATE_019.md). **FAIL** on exact `c9fd6cbd36a9bdc403f516d9989eb014e732c191` [combined Android JVM/Lint and host](https://github.com/turrope13/DALVETER/actions/runs/49966840795). Android JVM 1,430 passed, 1 skipped, 1 failed. First and only test failure: inherited `WelcomeSaveFeedbackTest.blockedGuestSaveStaysOnWelcomeWithReadableRetryThenConfirmedSaveOpensHome`, `WelcomeSaveFeedbackTest.kt:69` AssertIsEnabled on the guest button after the retry message. No Welcome paths changed in this candidate; cause not yet established, no rerun. Android Lint 0 errors/fatal, 134 warnings, 31 information; host PASS and package absence guard reached. [Evidence ZIP](https://github.com/turrope13/DALVETER/actions/runs/49966840795/artifacts/17077560408) associated exact SHA from metadata; raw logs and source line inspected, ZIP not independently extracted. Last accepted integrated source #187; isolated Planner donor proof remains 3/3 but does not promote this draft. Mapsforge visible-frame acceptance remains separate.
 
 ---
 
