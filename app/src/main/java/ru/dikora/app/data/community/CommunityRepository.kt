@@ -31,9 +31,24 @@ class CommunityRepository(
         before?.let { finish(result, it) } ?: result
     }
 
-    fun saveDraft(draft: CommunityDraft): CommunityWriteResult = photoMutation({ CommunityWriteResult.Failure("Запись временно заблокирована операцией восстановления.") }) {
+    /** Null means this editor has not confirmed any row for this new draft. */
+    internal fun saveEditorDraft(draft: CommunityDraft, expected: CommunityDraft?): CommunityWriteResult =
+        saveDraftChecked(draft) { latest ->
+            require(draft.id.isNotBlank() && (expected == null || expected.id == draft.id)) {
+                "Не удалось подтвердить исходный черновик редактора."
+            }
+            val matches = latest.drafts.filter { it.id == draft.id }
+            require(if (expected == null) matches.isEmpty() else matches.singleOrNull() == expected) {
+                "Черновик изменился. Открой актуальную запись перед сохранением."
+            }
+        }
+
+    fun saveDraft(draft: CommunityDraft): CommunityWriteResult = saveDraftChecked(draft) {}
+
+    private fun saveDraftChecked(draft: CommunityDraft, verify: (CommunitySnapshot) -> Unit): CommunityWriteResult = photoMutation({ CommunityWriteResult.Failure("Запись временно заблокирована операцией восстановления.") }) {
         var before: CommunitySnapshot? = null
         val result = storage.update { latest ->
+            verify(latest)
             before = latest
             val old = latest.drafts.singleOrNull { it.id == draft.id }
             require(old?.updatedAt != Long.MAX_VALUE) { "Версия черновика исчерпана." }

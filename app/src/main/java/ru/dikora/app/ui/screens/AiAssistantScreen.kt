@@ -731,6 +731,9 @@ private fun AiProviderSettingsDialog(
                     Spacer(Modifier.width(8.dp))
                     Text("Загружать модель только по Wi-Fi", style = MaterialTheme.typography.bodySmall)
                 }
+                if (!local.downloadOverWifiOnly) {
+                    Text("Загрузка может использовать мобильный интернет.", style = MaterialTheme.typography.labelSmall)
+                }
                 Text(
                     "При отсутствии скачанной модели или native-библиотеки ассистент использует экспертное ядро Core 3.0.",
                     style = MaterialTheme.typography.labelSmall,
@@ -798,34 +801,41 @@ private fun AiProviderSettingsDialog(
                         if (modelState !is ru.dikora.app.data.ai.AiModelState.FileHeaderMatched && !isDownloading) {
                             Button(
                                 onClick = {
-                                    isDownloading = true
-                                    downloadPercent = 0
-                                    downloadBytesDownloaded = 0L
-                                    downloadSpeedBytesPerSec = 0L
-                                    downloadJob = scope.launch {
-                                        val res = withContext(Dispatchers.IO) {
-                                            downloadMgr.downloadModel(
-                                                metadata = ru.dikora.app.data.ai.AiModelRegistry.QWEN_2_5_0_5B,
-                                                isWifiConnected = true,
-                                                allowCellular = !local.downloadOverWifiOnly
-                                            ) { pct ->
-                                                scope.launch(Dispatchers.Main) {
-                                                    downloadPercent = pct
-                                                    val st = downloadMgr.state
-                                                    if (st is ru.dikora.app.data.ai.AiModelDownloadManager.DownloadState.InProgress) {
-                                                        downloadBytesDownloaded = st.bytesDownloaded
-                                                        downloadSpeedBytesPerSec = st.speedBytesPerSec
+                                    dispatchAiModelDownload(
+                                        wifiOnly = local.downloadOverWifiOnly,
+                                        // The application declares no network-state permission.
+                                        safeWifiConfirmed = null,
+                                        onBlocked = { importMessage = it },
+                                    ) { confirmedWifi, allowCellular ->
+                                        isDownloading = true
+                                        downloadPercent = 0
+                                        downloadBytesDownloaded = 0L
+                                        downloadSpeedBytesPerSec = 0L
+                                        downloadJob = scope.launch {
+                                            val res = withContext(Dispatchers.IO) {
+                                                downloadMgr.downloadModel(
+                                                    metadata = ru.dikora.app.data.ai.AiModelRegistry.QWEN_2_5_0_5B,
+                                                    isWifiConnected = confirmedWifi,
+                                                    allowCellular = allowCellular
+                                                ) { pct ->
+                                                    scope.launch(Dispatchers.Main) {
+                                                        downloadPercent = pct
+                                                        val st = downloadMgr.state
+                                                        if (st is ru.dikora.app.data.ai.AiModelDownloadManager.DownloadState.InProgress) {
+                                                            downloadBytesDownloaded = st.bytesDownloaded
+                                                            downloadSpeedBytesPerSec = st.speedBytesPerSec
+                                                        }
                                                     }
                                                 }
                                             }
+                                            isDownloading = false
+                                            importMessage = if (res.isSuccess) {
+                                                "✓ Модель Qwen2.5 успешно загружена и верифицирована!"
+                                            } else {
+                                                ru.dikora.app.data.ai.modelDownloadFailureNotice(res.exceptionOrNull())
+                                            }
+                                            modelRefreshTrigger++
                                         }
-                                        isDownloading = false
-                                        importMessage = if (res.isSuccess) {
-                                            "✓ Модель Qwen2.5 успешно загружена и верифицирована!"
-                                        } else {
-                                            "Ошибка загрузки: ${res.exceptionOrNull()?.message}"
-                                        }
-                                        modelRefreshTrigger++
                                     }
                                 }
                             ) {
