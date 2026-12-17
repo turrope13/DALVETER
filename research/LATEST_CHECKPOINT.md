@@ -1,6 +1,6 @@
-# DALVETER — overnight candidate 018 (integration pending)
+# DALVETER — overnight candidate 018 (source-only PASS)
 
-`validation/overnight-mapsforge-renderer-p0-20261217`: targeted Mapsforge map-view lifetime correction. [Exact donor scope and proof](reports/2026-12-17_OVERNIGHT_MAPSFORGE_RENDERER_CANDIDATE_018.md). Combined package-free JVM/Lint and host **PENDING**. Last source-only green #184 `b2da938f158b3d6ad3eab3e53b4d0f880d0b2135`. Real Android activation acceptance remains separate.
+`validation/overnight-mapsforge-renderer-p0-20261217`: targeted Mapsforge map-view lifetime correction. [Exact donor scope and proof](reports/2026-12-17_OVERNIGHT_MAPSFORGE_RENDERER_CANDIDATE_018.md). **PASS** exact `9d3d47b2d901b8dd42fce65d9c6d7d4589fff4c2`: [combined Android JVM/Lint and host](https://github.com/turrope13/DALVETER/actions/runs/49963849594). 1,428 JVM passed, 1 skipped, 0 failed; Android Lint 0 errors/fatal, 134 warnings, 31 informational. Package-free guard and output absence passed. Host PASS: navigation 51, map/field 43, CONNECT 225, fake MET 6, unified 011/012 21/26, Python 10. [Evidence ZIP](https://github.com/turrope13/DALVETER/actions/runs/49963849594/artifacts/17075479589) exact SHA confirmed in Actions metadata; counts from raw logs, ZIP not independently extracted. This is source-only evidence, not proof of the separate Android activation acceptance or a release. Real Android activation acceptance remains separate.
 
 ---
 
