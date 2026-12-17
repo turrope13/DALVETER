@@ -53,6 +53,7 @@ import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.mapSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -103,6 +104,7 @@ fun AiAssistantScreen(
     onOpenSource: (AiSource) -> Unit
 ) {
     val scope = rememberCoroutineScope()
+    val visibleLaunchContext by rememberUpdatedState(launchContext)
     val clipboard = LocalClipboardManager.current
     val conversationListState = rememberLazyListState()
     var snapshot by remember { mutableStateOf<ru.dikora.app.data.ai.AiSnapshot?>(null) }
@@ -117,7 +119,9 @@ fun AiAssistantScreen(
     var selectedMode by remember { mutableStateOf(AiMode.LOCAL) }
     var processing by remember { mutableStateOf(false) }
     var activeJob by remember { mutableStateOf<Job?>(null) }
+    var activeReplyOwner by remember { mutableStateOf<AiReplyOwner?>(null) }
     var streamingOutput by remember { mutableStateOf<String?>(null) }
+    val visibleStream = streamingOutput.takeIf { activeReplyOwner?.matches(launchContext, selectedConversationId) == true }
     var showAiSettings by remember { mutableStateOf(false) }
     var showPrivacy by remember { mutableStateOf(false) }
     var deleteTarget by remember { mutableStateOf<AiConversation?>(null) }
@@ -222,46 +226,61 @@ fun AiAssistantScreen(
         if (processing || mutationLoading || value.isBlank()) return
         val submittedDraft = question.takeIf { fromComposer }
         val mode = selectedMode
-        var targetConversationId = selectedConversationId
+        var owner = AiReplyOwner(launchContext, selectedConversationId)
+        activeReplyOwner = owner
         error = null
         processing = true
         streamingOutput = ""
         activeJob = scope.launch {
             val responseJob = coroutineContext[Job]
             try {
-                if (targetConversationId == null) {
+                if (owner.conversationId == null) {
                     when (val created = withContext(Dispatchers.IO) { repository.createConversation(launchContext) }) {
-                        is AiWriteResult.Failure -> { error = created.message; return@launch }
+                        is AiWriteResult.Failure -> {
+                            if (owner.matches(visibleLaunchContext, selectedConversationId)) error = created.message
+                            return@launch
+                        }
                         is AiWriteResult.Saved -> {
+                            if (!owner.matches(visibleLaunchContext, selectedConversationId)) return@launch
                             snapshot = created.snapshot
                             val createdId = created.snapshot.conversations.firstOrNull()?.id ?: return@launch
-                            targetConversationId = createdId
                             selectCreatedConversation(createdId)
+                            owner = owner.copy(conversationId = createdId)
+                            activeReplyOwner = owner
                         }
                     }
                 }
-                val id = targetConversationId ?: return@launch
-                when (val result = withContext(Dispatchers.IO) {
+                val id = owner.conversationId ?: return@launch
+                val result = deliverAiReply(perform = {
                     repository.askStream(id, value, mode) { token ->
                         withContext(Dispatchers.Main) {
-                            if (activeJob === responseJob && processing) {
+                            if (activeJob === responseJob && processing &&
+                                owner.matches(visibleLaunchContext, selectedConversationId)) {
                                 streamingOutput = streamingOutput.orEmpty() + token
                             }
                         }
                     }
-                }) {
-                    is AiWriteResult.Saved -> {
-                        snapshot = result.snapshot
+                }) { saved, cancelledHandoff ->
+                    if (activeJob === responseJob && visibleLaunchContext == owner.launchContext) {
+                        snapshot = saved.snapshot
                         if (submittedDraft != null && drafts[id] == submittedDraft) updateDraft(id, "")
+                        if (cancelledHandoff && owner.matches(visibleLaunchContext, selectedConversationId)) {
+                            actionNotice = "Ответ уже был сохранён к моменту остановки."
+                        }
                     }
-                    is AiWriteResult.Failure -> error = result.message
+                }
+                if (result is AiWriteResult.Failure && owner.matches(visibleLaunchContext, selectedConversationId)) {
+                    error = result.message
                 }
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (exception: Exception) {
-                error = exception.message ?: "Локальный анализ не выполнен."
+                if (owner.matches(visibleLaunchContext, selectedConversationId)) {
+                    error = exception.message ?: "Локальный анализ не выполнен."
+                }
             } finally {
                 streamingOutput = null
+                activeReplyOwner = null
                 processing = false
                 activeJob = null
             }
@@ -437,15 +456,15 @@ fun AiAssistantScreen(
                                             CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
                                             Spacer(Modifier.width(8.dp))
                                             Text(
-                                                if (streamingOutput.isNullOrBlank()) "DALVETER AI · Локальный анализ…" else "DALVETER AI · Генерация ответа",
+                                                if (visibleStream.isNullOrBlank()) "DALVETER AI · Локальный анализ…" else "DALVETER AI · Генерация ответа",
                                                 style = MaterialTheme.typography.labelMedium,
                                                 fontWeight = FontWeight.Bold
                                             )
                                         }
-                                        if (!streamingOutput.isNullOrBlank()) {
+                                        if (!visibleStream.isNullOrBlank()) {
                                             Spacer(Modifier.height(8.dp))
                                             Text(
-                                                streamingOutput.orEmpty() + " ▌",
+                                                visibleStream.orEmpty() + " ▌",
                                                 style = MaterialTheme.typography.bodyMedium
                                             )
                                         }

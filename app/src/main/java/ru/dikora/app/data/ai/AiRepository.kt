@@ -346,12 +346,9 @@ class AiRepository(
         // The non-streaming path already loads and validates the context in ask().
         // Avoid building the full catalog twice when no native model is ready.
         if (AiTopicRouting.isFixedAppHelp(question) || useLocalEvidence(requested, mode, conversation.context) || !isLocalLlmReady) {
-            val askResult = ask(conversationId, prompt, mode)
-            if (askResult is AiWriteResult.Saved) {
-                val lastAssistantMsg = askResult.snapshot.conversations.singleOrNull { it.id == conversationId }?.messages?.lastOrNull()
-                lastAssistantMsg?.text?.let { onToken(it) }
-            }
-            return askResult
+            // Non-streaming answers already have an authoritative persisted result.
+            // Do not suspend in a fake final token callback after committing it.
+            return ask(conversationId, prompt, mode)
         }
         val context = try {
             gateway.read(
