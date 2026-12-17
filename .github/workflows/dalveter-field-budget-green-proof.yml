@@ -1,0 +1,59 @@
+name: DALVETER Field budget green proof
+on:
+  push:
+    branches: [validation/field-budget-green-proof-20261217]
+    paths: ['.github/workflows/dalveter-field-budget-green-proof.yml']
+permissions:
+  contents: read
+jobs:
+  green:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: f3498f7d38b695d046b4015d751dcf3bcb05871b
+          persist-credentials: false
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: dalveter-gradle-mirror-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/*.gradle.kts', 'gradle/**', 'gradle.properties') }}
+      - name: Exact Field budget green regression without packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 'f3498f7d38b695d046b4015d751dcf3bcb05871b'
+          git rev-parse HEAD
+          args=(--no-daemon --console=plain -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 :app:testDebugUnitTest --tests ru.dikora.app.ui.screens.FieldBudgetPasteUiTest)
+          bash gradlew "${args[@]}" --dry-run | tee "$RUNNER_TEMP/community-tasks.txt"
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/community-tasks.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/community-tasks.txt"; then
+            exit 1
+          fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          code=0
+          bash gradlew "${args[@]}" || code=$?
+          test "$code" -eq 0
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          report = Path("app/build/test-results/testDebugUnitTest/TEST-ru.dikora.app.ui.screens.FieldBudgetPasteUiTest.xml")
+          tests = ET.parse(report).getroot().findall("testcase")
+          assert len(tests) == 2
+          failed = {t.attrib["name"] for t in tests if t.find("failure") is not None}
+          assert not any(t.find("error") is not None or t.find("skipped") is not None for t in tests)
+          assert failed == set(), failed
+          print("GREEN XML confirmed:", len(failed), "expected assertion failures;", len(tests)-len(failed), "passing")
+          PY
+      - name: Confirm no package outputs
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          echo "No APK/AAB outputs."
