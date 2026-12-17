@@ -1,0 +1,7 @@
+# DALVETER: Android search compass reading expiry
+
+- Verified source base: `cdb7cfd14948415072df0b90f31bbd124270b80b` (#127). Parent `93da06759b29aed4212c2a1a7ed8726c10c64378` has identical three affected source/test blobs.
+- Before: the update loop refreshed the display timestamp once per second. For a sensor timestamp 10,010 ms, previous tick 12,000 ms, and actual elapsed 12,500 ms, the exact former displayed-angle predicate returns true even though the age is 2,490 ms. A local source-predicate reproduction failed `assert not visible` at this exact timestamp. This is arithmetic/source evidence, not a physical Android sensor run.
+- After: admission and drawing share the same freshness policy using a newly sampled monotonic timestamp; one timer per reading session clears the visible reading at the first schedulable boundary without depending on a subsequent sensor frame or the one-second wall-clock UI tick. The timer checks for a newer current sample before expiring it. Untrusted, absent, non-horizontal and lifecycle-stopped sensor handling, direction math and saved preferences are unchanged. It makes no precision or real-device claim.
+- Targeted host suite: PENDING. Android Compose runtime, real hardware, any actual GPS, Android package, publication: NOT_RUN.
+- Net: ConnectSearch.kt, ConnectSearchPanel.kt, ConnectChecks.kt, this report. The disposable proof workflow should not be imported into an integration branch; reverse the single source stage to roll back (no schema or persisted data change).
