@@ -1617,6 +1617,11 @@ private fun PlannerPlanEditorDialog(
                 }
             },
             confirmButton = { TextButton(onClick = {
+                // The picker only displays minutes. Confirming the shown minute is not a timestamp edit.
+                if (state.hour == localStart.hour && state.minute == localStart.minute) {
+                    showTimePicker = false
+                    return@TextButton
+                }
                 val time = java.time.LocalTime.of(state.hour, state.minute)
                 val resolved = resolvePlannerLocalStart(localStart.toLocalDate(), time, zone, startsAt)
                 if (resolved == null) {
