@@ -28,7 +28,8 @@
     "vscode": {
       "settings": {
         "task.allowAutomaticTasks": "off",
-        "git.autofetch": false
+        "git.autofetch": false,
+        "java.import.gradle.java.home": "/usr/lib/jvm/msopenjdk-current"
       }
     }
   },
