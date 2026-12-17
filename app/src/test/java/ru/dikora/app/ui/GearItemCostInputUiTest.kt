@@ -6,6 +6,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.test.core.app.ApplicationProvider
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -13,6 +14,10 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import ru.dikora.app.data.gear.GearCategory
+import ru.dikora.app.data.gear.GearCondition
+import ru.dikora.app.data.gear.GearDirection
+import ru.dikora.app.data.gear.GearDraft
 import ru.dikora.app.data.gear.GearFavoriteStore
 import ru.dikora.app.data.gear.GearLoadResult
 import ru.dikora.app.data.gear.GearMaintenanceStore
@@ -68,7 +73,21 @@ class GearItemCostInputUiTest {
         assertEquals(1234.5, saved.cost ?: Double.NaN, 0.0)
     }
 
-    private fun openNewItem(): GearRepository {
+    @Test fun editingNameDoesNotRoundAnUntouchedStoredPrice() {
+        val repository = openEditor(existingCost = 1234.56789)
+        compose.onNode(costInput).performScrollTo().assertTextContains("1234.56789")
+        compose.onNode(name).performScrollTo().performTextReplacement("Переименованный фонарь")
+        compose.onNodeWithText("Сохранить").assertIsEnabled().performClick()
+        compose.waitUntil(timeoutMillis = 10_000) {
+            (repository.load() as? GearLoadResult.Success)?.snapshot?.items?.any { it.name == "Переименованный фонарь" } == true
+        }
+        val saved = (repository.load() as GearLoadResult.Success).snapshot.items.single { it.name == "Переименованный фонарь" }
+        assertEquals(1234.56789, saved.cost ?: Double.NaN, 0.0)
+    }
+
+    private fun openNewItem(): GearRepository = openEditor(existingCost = null)
+
+    private fun openEditor(existingCost: Double?): GearRepository {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val storage = SharedPreferencesGearStorage(context)
         val repository = GearRepository(storage, InternalGearPhotoStorage(context))
@@ -76,16 +95,32 @@ class GearItemCostInputUiTest {
         val maintenance = GearMaintenanceStore(context)
         val planner = PlannerRepository(SharedPreferencesPlannerStorage(context))
         val journal = JournalGearRepository(SharedPreferencesJournalGearStorage(context))
-        val creating = mutableIntStateOf(1)
+        val original = existingCost?.let { amount ->
+            runBlocking {
+                repository.saveItem(
+                    GearDraft(id = null, name = "Сохранённый фонарь", category = GearCategory.OTHER,
+                        direction = GearDirection.UNIVERSAL, photoFileName = null, brand = "", model = "",
+                        purchasedAt = null, condition = GearCondition.GOOD, cost = amount, quantity = 1,
+                        description = "", notes = ""), emptySet()
+                ).getOrThrow().item
+            }
+        }
+        val creating = mutableIntStateOf(if (original == null) 1 else 0)
         compose.setContent {
             DikoraTheme(darkTheme = false) {
                 GearScreen(repository, favorites, maintenance, planner, journal,
-                    onBack = {}, initialCreateRequest = creating.intValue,
+                    onBack = {}, initialItemId = original?.id, initialCreateRequest = creating.intValue,
                     onInitialCreateConsumed = { creating.intValue = 0 })
             }
         }
+        if (original != null) {
+            compose.waitUntil(timeoutMillis = 10_000) {
+                compose.onAllNodesWithContentDescription("Редактировать").fetchSemanticsNodes().isNotEmpty()
+            }
+            compose.onNodeWithContentDescription("Редактировать").performClick()
+        }
         compose.waitUntil(timeoutMillis = 10_000) { compose.onAllNodes(name).fetchSemanticsNodes().isNotEmpty() }
-        compose.onNode(name).performTextReplacement("Тестовый фонарь")
+        if (original == null) compose.onNode(name).performTextReplacement("Тестовый фонарь")
         return repository
     }
 }
