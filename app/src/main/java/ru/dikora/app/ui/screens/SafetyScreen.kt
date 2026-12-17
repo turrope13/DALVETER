@@ -152,6 +152,8 @@ fun SafetyScreen(
 
     val refreshMutex = remember(repository) { Mutex() }
     suspend fun refresh() = refreshMutex.withLock {
+        // A previous scheduling receipt cannot describe a refresh that is still running.
+        reminderState = null
         when (val result = withContext(Dispatchers.IO) { repository.load() }) {
             is SafetyLoadResult.Success -> {
                 val previousPlans = snapshot?.plans.orEmpty()
@@ -220,8 +222,6 @@ fun SafetyScreen(
     }
 
     SafetyReminderForegroundRefresh(repository) {
-        // Don't keep advertising the last scheduling result while foreground settings are checked.
-        reminderState = null
         refreshSafely()
     }
     LaunchedEffect(initialOpenChecklists) {
@@ -271,11 +271,19 @@ fun SafetyScreen(
                     Spacer(Modifier.width(6.dp))
                     Text("Настроить напоминания")
                 }
-                reminderState?.let {
-                    Text(it.label, style = MaterialTheme.typography.labelSmall,
-                        color = if (it == SafetyReminderState.SYSTEM_UNAVAILABLE || it == SafetyReminderState.PERMISSION_REQUIRED)
-                            MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant)
+                val reminderStatus = reminderState
+                val reminderLabel = when (reminderStatus) {
+                    null -> "Проверяем локальные напоминания…"
+                    SafetyReminderState.PERMISSION_REQUIRED ->
+                        "Напоминания заблокированы Android. Не рассчитывай на уведомление." +
+                            if (snapshot?.plans.orEmpty().any { it.status == SafetyPlanStatus.ACTIVE && (it.returnAt ?: 0L) > 0L })
+                                " Контрольное время сохранено в плане; его можно проверить вручную."
+                            else ""
+                    else -> reminderStatus.label
                 }
+                Text(reminderLabel, style = MaterialTheme.typography.labelSmall,
+                    color = if (reminderStatus == SafetyReminderState.SYSTEM_UNAVAILABLE || reminderStatus == SafetyReminderState.PERMISSION_REQUIRED)
+                        MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant)
                 if (reminderState == SafetyReminderState.PERMISSION_REQUIRED) {
                     TextButton(onClick = ::openNotificationSettings) { Text("Открыть настройки уведомлений Android") }
                 }
