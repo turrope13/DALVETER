@@ -1,0 +1,160 @@
+{
+  "checked": 22,
+  "below_4_5": 0,
+  "pairs": [
+    {
+      "theme": "light",
+      "foreground": "onPrimary",
+      "background": "primary",
+      "ratio": 11.897,
+      "normal_text_4_5": true
+    },
+    {
+      "theme": "light",
+      "foreground": "onPrimaryContainer",
+      "background": "primaryContainer",
+      "ratio": 9.525,
+      "normal_text_4_5": true
+    },
+    {
+      "theme": "light",
+      "foreground": "onSecondary",
+      "background": "secondary",
+      "ratio": 9.34,
+      "normal_text_4_5": true
+    },
+    {
+      "theme": "light",
+      "foreground": "onSecondaryContainer",
+      "background": "secondaryContainer",
+      "ratio": 10.881,
+      "normal_text_4_5": true
+    },
+    {
+      "theme": "light",
+      "foreground": "onTertiary",
+      "background": "tertiary",
+      "ratio": 6.443,
+      "normal_text_4_5": true
+    },
+    {
+      "theme": "light",
+      "foreground": "onTertiaryContainer",
+      "background": "tertiaryContainer",
+      "ratio": 12.332,
+      "normal_text_4_5": true
+    },
+    {
+      "theme": "light",
+      "foreground": "onBackground",
+      "background": "background",
+      "ratio": 14.445,
+      "normal_text_4_5": true
+    },
+    {
+      "theme": "light",
+      "foreground": "onSurface",
+      "background": "surface",
+      "ratio": 15.379,
+      "normal_text_4_5": true
+    },
+    {
+      "theme": "light",
+      "foreground": "onSurfaceVariant",
+      "background": "surfaceVariant",
+      "ratio": 4.83,
+      "normal_text_4_5": true
+    },
+    {
+      "theme": "light",
+      "foreground": "onError",
+      "background": "error",
+      "ratio": 7.034,
+      "normal_text_4_5": true
+    },
+    {
+      "theme": "light",
+      "foreground": "onErrorContainer",
+      "background": "errorContainer",
+      "ratio": 13.26,
+      "normal_text_4_5": true
+    },
+    {
+      "theme": "dark",
+      "foreground": "onPrimary",
+      "background": "primary",
+      "ratio": 7.326,
+      "normal_text_4_5": true
+    },
+    {
+      "theme": "dark",
+      "foreground": "onPrimaryContainer",
+      "background": "primaryContainer",
+      "ratio": 10.083,
+      "normal_text_4_5": true
+    },
+    {
+      "theme": "dark",
+      "foreground": "onSecondary",
+      "background": "secondary",
+      "ratio": 7.483,
+      "normal_text_4_5": true
+    },
+    {
+      "theme": "dark",
+      "foreground": "onSecondaryContainer",
+      "background": "secondaryContainer",
+      "ratio": 8.333,
+      "normal_text_4_5": true
+    },
+    {
+      "theme": "dark",
+      "foreground": "onTertiary",
+      "background": "tertiary",
+      "ratio": 8.17,
+      "normal_text_4_5": true
+    },
+    {
+      "theme": "dark",
+      "foreground": "onTertiaryContainer",
+      "background": "tertiaryContainer",
+      "ratio": 7.487,
+      "normal_text_4_5": true
+    },
+    {
+      "theme": "dark",
+      "foreground": "onBackground",
+      "background": "background",
+      "ratio": 15.787,
+      "normal_text_4_5": true
+    },
+    {
+      "theme": "dark",
+      "foreground": "onSurface",
+      "background": "surface",
+      "ratio": 13.368,
+      "normal_text_4_5": true
+    },
+    {
+      "theme": "dark",
+      "foreground": "onSurfaceVariant",
+      "background": "surfaceVariant",
+      "ratio": 6.537,
+      "normal_text_4_5": true
+    },
+    {
+      "theme": "dark",
+      "foreground": "onError",
+      "background": "error",
+      "ratio": 7.717,
+      "normal_text_4_5": true
+    },
+    {
+      "theme": "dark",
+      "foreground": "onErrorContainer",
+      "background": "errorContainer",
+      "ratio": 7.239,
+      "normal_text_4_5": true
+    }
+  ]
+}

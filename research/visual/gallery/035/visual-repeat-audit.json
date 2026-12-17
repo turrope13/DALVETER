@@ -1,0 +1,7 @@
+{
+  "expected_frames": 96,
+  "present_frames": 96,
+  "baseline_comparison": true,
+  "changed_frames": [],
+  "failures": []
+}
