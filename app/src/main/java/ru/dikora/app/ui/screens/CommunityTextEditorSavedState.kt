@@ -3,6 +3,7 @@ package ru.dikora.app.ui.screens
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.listSaver
@@ -76,7 +77,7 @@ private fun communityTextSessionSaver(canRecoverText: () -> Boolean) =
 
 @Composable
 internal fun <T> rememberCommunityEditorInput(draftId: String, initial: T): MutableState<T> =
-    rememberSaveable(draftId) { mutableStateOf(initial) }
+    key(draftId) { rememberSaveable { mutableStateOf(initial) } }
 
 @Composable
 internal fun CommunityEditorAutosave(draft: CommunityDraft, changed: Boolean, recoveringText: Boolean,

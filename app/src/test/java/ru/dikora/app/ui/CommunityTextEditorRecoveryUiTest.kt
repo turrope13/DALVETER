@@ -122,7 +122,12 @@ class CommunityTextEditorRecoveryUiTest {
                     editor.draft.value = source.value
                     editor.baseline.value = CommunityEditorDraftBaseline(source.value.id, source.value)
                 }) { BasicText("Открыть") }
-                if (editor.open.value) BasicText("Редактор открыт")
+                if (editor.open.value) {
+                    val draft = checkNotNull(editor.draft.value)
+                    val input = rememberCommunityEditorInput(draft.id, draft.body)
+                    BasicTextField(input.value, { input.value = it }, Modifier.testTag("media-bound-text"))
+                    BasicText("Редактор открыт")
+                }
             }
         }
         compose.onNodeWithText("Открыть").performClick()
@@ -132,8 +137,12 @@ class CommunityTextEditorRecoveryUiTest {
         compose.runOnIdle { allowed.value = true; source.value = baselineWithMedia }
         compose.onNodeWithText("Открыть").performClick()
         compose.onNodeWithText("Редактор открыт").assertExists()
+        compose.onNodeWithTag("media-bound-text").performTextReplacement("Текст другого владельца")
         restoration.emulateSavedInstanceStateRestore()
         compose.onNodeWithText("Редактор открыт").assertDoesNotExist()
+        compose.runOnIdle { source.value = newRow.copy(id = "unrelated-owner") }
+        compose.onNodeWithText("Открыть").performClick()
+        compose.onNodeWithTag("media-bound-text").assertTextEquals(newRow.body)
         compose.runOnIdle { assertEquals(0, attempts); assertEquals(0, automatic) }
     }
 
