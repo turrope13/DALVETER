@@ -1,0 +1,12 @@
+{
+  "agent_servers": {
+    "DALVETER OpenCode Gemini (staged only)": {
+      "command": "/absolute/path/to/opencode",
+      "args": [
+        "acp"
+      ],
+      "use_idea_mcp": false,
+      "use_custom_mcp": false
+    }
+  }
+}
