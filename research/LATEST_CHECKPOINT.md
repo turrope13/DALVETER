@@ -1,3 +1,15 @@
+# DALVETER — package-free policy synchronized in review draft
+
+The previous intermediate APK/AAB permission is superseded. See [trigger audit and handoff](reports/2026-12-17_PACKAGE_FREE_DIRECTIVE_SYNC_001.md). Documentation only; current candidate application source and CI below are unchanged.
+
+Independent follow-up: [ProfileInstaller evidence #244](https://github.com/turrope13/DALVETER/pull/244) confirms `android.permission.DUMP` in the official library receiver declaration. The earlier merged manifest output did not retain that field; exact merged protection remains unverified. DUMP is not an app permission request. No CI rerun, package, device or deployment.
+
+Release history preflight (2026-12-17 16:02 MSK): [current main](https://github.com/turrope13/DALVETER/blob/8ebff2bdd9d4c63fc9f07615ef762fc7c4ce871c/app/build.gradle.kts#L33-L37) and [exact tested candidate](https://github.com/turrope13/DALVETER/blob/7ae682455374eea96d821dfdee1c0e069393ba19/app/build.gradle.kts#L33-L37) carry the same `ru.dikora.app`, `versionCode=2`, and `versionName=1.1.0`. GitHub Releases API returned no release records; it is not a source for RuStore console history. Treat code 2 as a source fact, not as proof that it is acceptable for an update. If updating an existing listing, verify the latest accepted versionCode and public signer fingerprint in authorized store/build records before preparing the test package; use a strictly greater code and matching signer for the update. Do not copy signing keys or uninstall a real user installation. Prior published package/signature and physical update: NOT_RUN.
+
+17 Dec 16:32 MSK, independent follow-up: exact tested candidate and public main share the Room v1 journal schema and database definition. A real upgrade should exercise a synthetic Diary note (Room) and a saved point (separate store), prove both visible before and after a supported in-place update, and repeat after cold restart without reset, import or `run-as`. This is version/signer and data-preservation evidence, not a schema migration test. New GPX receipt regression runs separately on test-only `1acbff6709e5c4f10e74d79393e5b2acc1a93512`: [50064309715](https://github.com/turrope13/DALVETER/actions/runs/50064309715) finished FAIL; the output/absence guard did not complete successfully, so the reason and expected product regression must be confirmed from the scoped job before counting RED. Candidate remains unchanged.
+
+---
+
 # DALVETER — candidate 030: package-free release preflight
 
 Source unchanged: `7ae682455374eea96d821dfdee1c0e069393ba19`, [1 461 PASS / 1 SKIP / 0 FAIL, Lint 0 errors](https://github.com/turrope13/DALVETER/actions/runs/50023378232). [Parallel release preflight ledger](https://github.com/turrope13/DALVETER/blob/9b1c392b6539c03bfa3949cdeb9f4575d8c70849/research/reports/2026-12-17_RELEASE_SOURCE_PARALLEL_PREFLIGHT_001.md).
