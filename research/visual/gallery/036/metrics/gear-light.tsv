@@ -1,0 +1,5 @@
+file	orientation	width	height	scale	layouts	overflow	colors	sha256
+gear-light-portrait-100.png	portrait	360	760	100	6	0	152	5f2c6c5ca1d15292b8ae1dc4e9891a026f3a7a77db73cb0fcc1f5a958c13d7ce
+gear-light-landscape-100.png	landscape	760	360	100	6	0	152	0acce6d93a59752bf8cb118f1d5acec5eaa1f634798c602082d59287030ef10b
+gear-light-portrait-200.png	portrait	360	760	200	6	0	241	f0f24ccc67d975cb6507844d5a2d712c1cf6151d471a0bf59de2e07b73641789
+gear-light-landscape-200.png	landscape	760	360	200	6	0	278	339c730f1e108b601bd7996a759cc693fdae47748b60d247eb0fe90670a3ce91

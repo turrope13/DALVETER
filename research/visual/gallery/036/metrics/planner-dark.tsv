@@ -1,0 +1,5 @@
+file	orientation	width	height	scale	layouts	overflow	colors	sha256
+planner-dark-portrait-100.png	portrait	360	760	100	24	0	334	30daa4f633d9d64f5269b735067a219fb2f3675c1787db763356edc67988b1db
+planner-dark-landscape-100.png	landscape	760	360	100	12	0	234	f57bccb66e2f22c5b6d1691811feca2cbff088960022f1bc13a0218e4b4694f4
+planner-dark-portrait-200.png	portrait	360	760	200	12	0	368	915669f2d4db970fedd84fba10d23078a9ba38944c02d2376d8ad35a42f85195
+planner-dark-landscape-200.png	landscape	760	360	200	8	0	302	f51cbf4ab1f76183786a6a17df4825bf81a232faf8cbc1fa94d6fc006a0fd285
