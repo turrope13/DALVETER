@@ -31,6 +31,9 @@ class PlannerRepository(private val storage: PlannerStorage) {
                             matches.singleOrNull()
                         }
                         if (previous != null) {
+                            require(draft.matchesExistingCreation(previous)) {
+                                "План уже сохранён. Эти правки не применены. Скопируй их и открой сохранённый план для редактирования."
+                            }
                             saved = previous
                             current
                         } else {
@@ -186,3 +189,16 @@ class PlannerRepository(private val storage: PlannerStorage) {
         val PLANNER_MUTATION_MUTEX = Mutex()
     }
 }
+
+// Compare only the editable creation payload. Retry creates fresh template IDs,
+// but order, text, kind and completion must still describe the same checklist.
+private fun PlannerPlanDraft.matchesExistingCreation(plan: PlannerPlan): Boolean =
+    title.trim() == plan.title && type == plan.type &&
+        startsAt == plan.startsAt && durationMinutes == plan.durationMinutes &&
+        placeId == plan.placeId && notes.trim() == plan.notes && goals.trim() == plan.goals &&
+        status == plan.status && gearKitIds == plan.gearKitIds.toSet() &&
+        checklist.size == plan.checklist.size &&
+        checklist.zip(plan.checklist).all { (submitted, existing) ->
+            submitted.title == existing.title && submitted.kind == existing.kind &&
+                submitted.isCompleted == existing.isCompleted
+        }
