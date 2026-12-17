@@ -3,6 +3,7 @@ package ru.dikora.app.ui.screens
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -16,16 +17,17 @@ import java.util.Locale
 internal fun PlannerResourcePanel(plan: PlannerPlan, saving: Boolean, onSave: (TripResourceProfile?, TripResourceProfile?) -> Unit) {
     val stored = plan.resourceProfile
     val initial = stored ?: TripResourceProfile()
+    val baseline = remember(stored) { stored?.toString().orEmpty() }
     var expanded by rememberSaveable(plan.id) { mutableStateOf(false) }
-    var participants by remember(plan.id, stored) { mutableStateOf(initial.participants.toString()) }
-    var water by remember(plan.id, stored) { mutableStateOf(initial.waterRate?.toPlainString().orEmpty()) }
-    var food by remember(plan.id, stored) { mutableStateOf(initial.foodRate?.toPlainString().orEmpty()) }
-    var cost by remember(plan.id, stored) { mutableStateOf(initial.costRate?.toPlainString().orEmpty()) }
-    var reserve by remember(plan.id, stored) { mutableStateOf(initial.reservePercent.toString()) }
-    var waterStock by remember(plan.id, stored) { mutableStateOf(initial.waterStock?.toPlainString().orEmpty()) }
-    var foodStock by remember(plan.id, stored) { mutableStateOf(initial.foodStock?.toPlainString().orEmpty()) }
-    var budgetStock by remember(plan.id, stored) { mutableStateOf(initial.budgetStock?.toPlainString().orEmpty()) }
-    var fixedCost by remember(plan.id, stored) { mutableStateOf(initial.fixedCost?.toPlainString().orEmpty()) }
+    var participants by rememberPlannerResourceInput(plan.id, baseline, initial.participants.toString())
+    var water by rememberPlannerResourceInput(plan.id, baseline, initial.waterRate?.toPlainString().orEmpty())
+    var food by rememberPlannerResourceInput(plan.id, baseline, initial.foodRate?.toPlainString().orEmpty())
+    var cost by rememberPlannerResourceInput(plan.id, baseline, initial.costRate?.toPlainString().orEmpty())
+    var reserve by rememberPlannerResourceInput(plan.id, baseline, initial.reservePercent.toString())
+    var waterStock by rememberPlannerResourceInput(plan.id, baseline, initial.waterStock?.toPlainString().orEmpty())
+    var foodStock by rememberPlannerResourceInput(plan.id, baseline, initial.foodStock?.toPlainString().orEmpty())
+    var budgetStock by rememberPlannerResourceInput(plan.id, baseline, initial.budgetStock?.toPlainString().orEmpty())
+    var fixedCost by rememberPlannerResourceInput(plan.id, baseline, initial.fixedCost?.toPlainString().orEmpty())
     val end = plannedExpeditionEnd(plan.startsAt, plan.durationMinutes)
     val endLabel = end?.let { Instant.ofEpochMilli(it).atZone(ZoneId.systemDefault())
         .format(DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm", Locale.ROOT)) }
@@ -70,6 +72,19 @@ internal fun PlannerResourcePanel(plan: PlannerPlan, saving: Boolean, onSave: (T
         }
     }
 }
+
+/** Restore bounded draft text only for the same plan and saved profile. Input keys alone
+ * are not checked when rememberSaveable restores a value from the saved-state registry. */
+@Composable
+private fun rememberPlannerResourceInput(planId: String, baseline: String, initial: String): MutableState<String> =
+    rememberSaveable(planId, baseline, stateSaver = listSaver<String, String>(
+        save = { listOf(planId, baseline, boundedExpeditionInput(it)) },
+        restore = { row ->
+            row.getOrNull(2)?.takeIf {
+                row.size == 3 && row[0] == planId && row[1] == baseline && it.length <= MAX_RESOURCE_INPUT_LENGTH + 1
+            } ?: initial // A MutableState saver may wrap null rather than invoke the initializer.
+        }),
+    ) { mutableStateOf(initial) }
 
 @Composable
 private fun ExpeditionStockField(label: String, units: String, raw: String, onChange: (String) -> Unit, target: java.math.BigDecimal?, partialTarget: Boolean = false) {
