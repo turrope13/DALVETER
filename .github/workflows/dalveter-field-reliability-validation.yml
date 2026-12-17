@@ -1,3 +1,4 @@
+# Candidate 035 CI: Android source and host checks only; no packaging.
 name: DALVETER field reliability validation
 on:
   push:
