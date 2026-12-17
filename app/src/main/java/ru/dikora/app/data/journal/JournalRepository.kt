@@ -113,6 +113,10 @@ class JournalRepository(
                 dao.insertOuting(created)
                 created
             }
+        } catch (cancelled: CancellationException) {
+            // The caller can be cancelled before or after Room commits. Only the stored
+            // revision can resolve the staged edge; keep it available for reconciliation.
+            throw cancelled
         } catch (error: Throwable) {
             staged?.let { (id, version) -> placeVisitStore?.rollbackChange(id, version) }
             throw error
@@ -202,6 +206,9 @@ class JournalRepository(
                     )
                 )
             }
+        } catch (cancelled: CancellationException) {
+            // Preserve the staged edge until Room's revision can resolve it.
+            throw cancelled
         } catch (error: Throwable) {
             staged?.let { (outingId, version) -> placeVisitStore?.rollbackChange(outingId, version) }
             throw error
