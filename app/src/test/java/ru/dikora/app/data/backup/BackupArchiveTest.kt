@@ -394,7 +394,7 @@ class BackupArchiveTest {
         val archive = declaredCompleteLegacyCopy(write(manager, planWithMapPhoto(heicHeader, "image/heic")))
         val report = manager.validate(ByteArrayInputStream(archive))
 
-        assertEquals(1, report.photoCount)
+        assertEquals(report.errors.joinToString(), 1, report.photoCount)
         assertEquals(BackupVerificationStatus.VALID, report.sha256Integrity)
         assertEquals(BackupVerificationStatus.NOT_VERIFIED, report.mediaValidation)
         assertEquals(BackupVerificationStatus.PARTIAL, report.overallVerification)
@@ -408,7 +408,7 @@ class BackupArchiveTest {
         val manager = BackupArchiveManager(context)
         val archive = declaredCompleteLegacyCopy(write(manager, planWithMapPhoto(jpegBytes())))
         val report = manager.validate(ByteArrayInputStream(archive))
-        assertEquals(1, report.photoCount)
+        assertEquals(report.errors.joinToString(), 1, report.photoCount)
         assertEquals(BackupVerificationStatus.VALID, report.mediaValidation)
         assertEquals(BackupVerificationStatus.VALID, report.sha256Integrity)
         assertEquals(BackupValidationStatus.VALID, report.status)
@@ -423,6 +423,9 @@ class BackupArchiveTest {
                     .put("consistency", BackupConsistencyStatus.CONSISTENT.name)
                     .put("coverage", PortableDataStatus.COMPLETE.name)
                 manifest.remove("warnings")
+                val modules = manifest.getJSONArray("modules")
+                (0 until modules.length()).map { modules.getJSONObject(it) }
+                    .single { it.getString("id") == "MAP" }.put("recordCount", 1)
                 manifest.toString().toByteArray(Charsets.UTF_8)
             }
         }
