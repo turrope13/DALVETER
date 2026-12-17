@@ -4,6 +4,8 @@ The previous intermediate APK/AAB permission is superseded. See [trigger audit a
 
 Independent follow-up: [ProfileInstaller evidence #244](https://github.com/turrope13/DALVETER/pull/244) confirms `android.permission.DUMP` in the official library receiver declaration. The earlier merged manifest output did not retain that field; exact merged protection remains unverified. DUMP is not an app permission request. No CI rerun, package, device or deployment.
 
+Release history preflight (2026-12-17 16:02 MSK): [current main](https://github.com/turrope13/DALVETER/blob/8ebff2bdd9d4c63fc9f07615ef762fc7c4ce871c/app/build.gradle.kts#L33-L37) and [exact tested candidate](https://github.com/turrope13/DALVETER/blob/7ae682455374eea96d821dfdee1c0e069393ba19/app/build.gradle.kts#L33-L37) carry the same `ru.dikora.app`, `versionCode=2`, and `versionName=1.1.0`. GitHub Releases API returned no release records; it is not a source for RuStore console history. Treat code 2 as a source fact, not as proof that it is acceptable for an update. If updating an existing listing, verify the latest accepted versionCode and public signer fingerprint in authorized store/build records before preparing the test package; use a strictly greater code and matching signer for the update. Do not copy signing keys or uninstall a real user installation. Prior published package/signature and physical update: NOT_RUN.
+
 ---
 
 # DALVETER — candidate 030: package-free release preflight
