@@ -1,3 +1,9 @@
+# DALVETER — candidate 025 (integration pending)
+
+`validation/ai-cancel-raster-guard-candidate-20261217`: local AI stream honours cancellation before emission; synthetic Mapsforge raster check without device claims. [Donor and proof scope](reports/2026-12-17_AI_CANCEL_RASTER_GUARD_CANDIDATE_025.md). Combined package-free JVM/Lint and host **PENDING**. Last fully green #202 `d8417eb75d4b32db4e5ce98ad0a8ae98b9fe4f19`.
+
+---
+
 # DALVETER — candidate 024 (source-only PASS)
 
 `validation/knowledge-normalization-candidate-20261217`: bounded, lazy Knowledge collection matching with exact fallback and saved order/IDs. [Evidence](reports/2026-12-17_KNOWLEDGE_NORMALIZATION_CANDIDATE_024.md). **PASS** exact `d8417eb75d4b32db4e5ce98ad0a8ae98b9fe4f19`: [combined Android JVM/Lint and host](https://github.com/turrope13/DALVETER/actions/runs/49978652593). 1,443 JVM passed, 1 skipped, 0 failed; Android Lint 0 errors/fatal, 134 warnings, 31 information. Host PASS: navigation 51, map/field 43, CONNECT 225, fake MET 6, unified 011/012 21/26, Python 10. Source-only task graph and package absence passed. [Evidence ZIP](https://github.com/turrope13/DALVETER/actions/runs/49978652593/artifacts/17082327049) exact SHA confirmed in Actions metadata; counts from raw logs. No device/native or release proof.
