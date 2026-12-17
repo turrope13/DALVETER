@@ -43,9 +43,9 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 @Composable
-internal fun OfflineAstronomyPanel(location: WeatherLocation?) {
-    val now by produceState(Instant.now()) {
-        while (true) { value = Instant.now(); delay(60_000L) }
+internal fun OfflineAstronomyPanel(location: WeatherLocation?, nowProvider: () -> Instant = Instant::now) {
+    val now by produceState(nowProvider(), nowProvider) {
+        while (true) { value = nowProvider(); delay(60_000L) }
     }
     val lat = location?.latitude
     val lon = location?.longitude
