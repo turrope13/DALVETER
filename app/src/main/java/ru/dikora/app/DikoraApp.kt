@@ -146,6 +146,7 @@ import ru.dikora.app.ui.screens.PlannerScreen
 import ru.dikora.app.ui.screens.PlannerWorkspaceSection
 import ru.dikora.app.ui.screens.FieldModeScreen
 import ru.dikora.app.ui.screens.GlobalSearchScreen
+import ru.dikora.app.data.search.boundedGlobalSearchInput
 import ru.dikora.app.ui.screens.RouteStudioDialog
 import ru.dikora.app.ui.screens.KnowledgeScreen
 import ru.dikora.app.ui.screens.SafetyScreen
@@ -695,7 +696,7 @@ private fun MainShell(
     fun openGlobalSearch(initialQuery: String = "", fromCatalog: Boolean = false) {
         pendingSearchRouteId = null
         globalSearchState.removeState("global-search")
-        globalSearchQuery = initialQuery.take(ru.dikora.app.data.search.GLOBAL_SEARCH_QUERY_LIMIT)
+        globalSearchQuery = boundedGlobalSearchInput(initialQuery)
         globalSearchOriginTab = selectedTab
         globalSearchReturnToCatalog = fromCatalog
         returnToGlobalSearchFromJournal = false
@@ -1636,7 +1637,7 @@ private fun MainShell(
                     GlobalSearchScreen(
                         coordinator = globalSearchCoordinator,
                         query = globalSearchQuery,
-                        onQueryChange = { globalSearchQuery = it.take(ru.dikora.app.data.search.GLOBAL_SEARCH_QUERY_LIMIT) },
+                        onQueryChange = { globalSearchQuery = boundedGlobalSearchInput(it) },
                         onBack = ::closeGlobalSearch,
                         onOpenResult = ::openGlobalSearchResult,
                         onOpenFieldMode = ::openGlobalSearchFieldMode,
