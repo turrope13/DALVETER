@@ -2,6 +2,11 @@ package ru.dikora.app.ui
 
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
@@ -161,6 +166,33 @@ class AiAssistantDraftUiTest {
 
         val refreshed = repository.loadInsights().first
         assertFalse(refreshed.any { insight -> insight.sources.any { it.module == AiModule.PLANNER } })
+    }
+
+    @Test
+    fun consentTogglesExposeTheirNamesAndStillRequireSave() {
+        showAssistant()
+        waitFor(hasText("Доступ"))
+        compose.onNodeWithText("Доступ").performClick()
+        val namedToggle = SemanticsMatcher.keyIsDefined(SemanticsProperties.ToggleableState)
+        val master = namedToggle and hasText("Разрешить анализ личных данных")
+        val journal = namedToggle and hasText(AiModule.JOURNAL.label)
+
+        compose.onAllNodes(master).assertCountEquals(1)
+        compose.onAllNodes(journal).assertCountEquals(1)
+        compose.onNode(journal).performScrollTo().assertIsNotEnabled()
+        compose.onNode(master).performScrollTo().assertIsOff().performClick().assertIsOn()
+        compose.onNode(journal).performScrollTo().assertIsOff().performClick().assertIsOn()
+
+        val store = SharedPreferencesAiStorage(ApplicationProvider.getApplicationContext<Context>())
+        val beforeSave = (store.load() as ru.dikora.app.data.ai.AiLoadResult.Success).snapshot.preferences
+        assertFalse(beforeSave.usePersonalData)
+        assertFalse(AiModule.JOURNAL in beforeSave.enabledModules)
+
+        compose.onNodeWithText("Сохранить локально").performClick()
+        waitFor(hasText("Личные данные включены: JOURNAL"))
+        val saved = (store.load() as ru.dikora.app.data.ai.AiLoadResult.Success).snapshot.preferences
+        assertTrue(saved.usePersonalData)
+        assertTrue(AiModule.JOURNAL in saved.enabledModules)
     }
 
     private fun openConversation(title: String) {
