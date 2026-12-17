@@ -4,6 +4,11 @@ import android.content.res.Configuration
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.assertIsSelected
@@ -75,6 +80,10 @@ class DikoraBottomNavigationTest {
                 }
             }
         }
+        val tab = SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Tab)
+        compose.onAllNodes(hasClickAction(), useUnmergedTree = true).assertCountEquals(5)
+        compose.onAllNodes(tab and hasClickAction(), useUnmergedTree = true).assertCountEquals(5)
+        compose.onAllNodes(tab and SemanticsMatcher.expectValue(SemanticsProperties.Selected, true)).assertCountEquals(1)
         compose.onNodeWithContentDescription("Главная").assertIsSelected()
         compose.onNodeWithContentDescription("Карта").performClick()
         assertEquals(AppTab.PLACES, selected)
