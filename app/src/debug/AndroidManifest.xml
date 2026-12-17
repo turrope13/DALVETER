@@ -1,6 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
     <application>
+        <activity android:name="ru.dikora.app.diagnostics.MapsforgeWindowFixtureActivity"
+            android:exported="false" android:hardwareAccelerated="true" />
         <activity android:name="androidx.compose.ui.tooling.PreviewActivity"
             android:exported="false" tools:replace="android:exported" />
         <activity android:name="androidx.activity.ComponentActivity"
