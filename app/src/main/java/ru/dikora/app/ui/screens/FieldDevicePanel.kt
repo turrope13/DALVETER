@@ -36,11 +36,15 @@ private fun readFieldDevice(context: Context): FieldDeviceReport {
     return FieldDeviceReport(sensors, battery)
 }
 
-internal fun parseFieldBatteryIntent(it: Intent): FieldBatteryReading? = fieldBatteryReading(
-    it.getIntExtra(BatteryManager.EXTRA_LEVEL, -1),
-    it.getIntExtra(BatteryManager.EXTRA_SCALE, -1),
-    it.getIntExtra(BatteryManager.EXTRA_PLUGGED, -1)
-)
+internal fun parseFieldBatteryIntent(it: Intent): FieldBatteryReading? {
+    // An omitted presence flag is not the same as explicit absence.
+    if (!it.getBooleanExtra(BatteryManager.EXTRA_PRESENT, true)) return null
+    return fieldBatteryReading(
+        it.getIntExtra(BatteryManager.EXTRA_LEVEL, -1),
+        it.getIntExtra(BatteryManager.EXTRA_SCALE, -1),
+        it.getIntExtra(BatteryManager.EXTRA_PLUGGED, -1)
+    )
+}
 
 @Composable
 internal fun FieldDevicePanel() {
