@@ -43,6 +43,17 @@ class ExpeditionResourcesTest {
         assertEquals(BigDecimal("5.00"),compareExpeditionStock(target,BigDecimal("10"))!!.deficit)
         assertEquals(BigDecimal("1.00"),compareExpeditionStock(target,BigDecimal("16"))!!.surplus)
     }
+    @Test fun editorInputDoesNotTurnInvalidNumbersIntoValidOnes() {
+        assertEquals("10000", boundedExpeditionInput("10000"))
+        assertEquals("1000", boundedExpeditionInput("1000"))
+        assertNull(parseTripResourceProfile(boundedExpeditionInput("10000"), "", "", "", "0", "", "", "", ""))
+        assertNull(parseTripResourceProfile("1", "", "", "", boundedExpeditionInput("1000"), "", "", "", ""))
+        val oversized = boundedExpeditionInput("1" + " ".repeat(MAX_RESOURCE_INPUT_LENGTH + 10))
+        assertEquals(MAX_RESOURCE_INPUT_LENGTH + 1, oversized.length)
+        assertNull(parseExpeditionRate(oversized))
+        assertEquals(BigDecimal("1000000.0000"), parseExpeditionRate(boundedExpeditionInput("1 000 000,0000")))
+        assertNull(parseExpeditionRate(boundedExpeditionInput("1 000 000,00001")))
+    }
     @Test fun oversizedResourceInputsAreRejected() {
         val large = " ".repeat(100_000)
         assertNull(parseExpeditionRate(large + "1"))

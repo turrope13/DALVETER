@@ -1,3 +1,9 @@
+# DALVETER — candidate 032 (source CI pending)
+
+[Integration report](reports/2026-12-17_INTEGRATED_GPX_PLANNER_CANDIDATE_032.md). Exact Planner donor GREEN with GPX receipt preserved; aggregate CI must pass on this candidate before any controlled test APK. Candidate 031 evidence below remains valid only on its previous SHA.
+
+---
+
 # DALVETER — candidate 031 (source-only PASS, not packaged)
 
 [Report](reports/2026-12-17_INTEGRATED_GPX_RECEIPT_CANDIDATE_031.md). Exact `18471af83fbaa3c5755b13df95200a4d89922fe5` [CI 50072890741](https://github.com/turrope13/DALVETER/actions/runs/50072890741): 1,463 JVM PASS / 1 SKIP / 0 FAIL, Lint 0 errors, host/provenance PASS, no packages. Planner port remains separate pending exact GREEN.
