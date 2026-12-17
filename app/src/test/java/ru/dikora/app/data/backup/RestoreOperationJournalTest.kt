@@ -77,6 +77,35 @@ class RestoreOperationJournalTest {
         assertEquals(RestoreJournalPhase.APPLYING, journal.read()!!.state)
     }
 
+    @Test fun startupInspectionDoesNotDeletePendingBytesBesideCommittedEvidence() {
+        val id = "54844c41-21c8-431b-b350-bff803c5320d"
+        val committed = File(folder.root, "restore-operation.state").apply { writeText("1|$id|APPLYING") }
+        val pending = File(folder.root, "restore-operation.state.new").apply { writeText("partly-written-marker") }
+        val journal = RestoreOperationJournal(folder.root)
+
+        repeat(2) {
+            assertEquals(RestoreStartupDecision.RECOVERY_REQUIRED, RestoreStartupPolicy.inspect(journal).decision)
+            assertEquals("1|$id|APPLYING", committed.readText())
+            assertTrue("inspection removed pending evidence", pending.isFile)
+            assertEquals("partly-written-marker", pending.readText())
+        }
+    }
+
+    @Test fun startupInspectionDoesNotPromoteLegacyBackupBeforeAnExplicitWrite() {
+        val id = "54844c41-21c8-431b-b350-bff803c5320d"
+        val base = File(folder.root, "restore-operation.state")
+        val backup = File(folder.root, "restore-operation.state.bak").apply { writeText("1|$id|PREPARED") }
+        val journal = RestoreOperationJournal(folder.root)
+        val assessment = RestoreStartupPolicy.inspect(journal)
+
+        assertEquals(RestoreStartupDecision.PREPARATION_INTERRUPTED, assessment.decision)
+        assertFalse("inspection moved legacy evidence into the base path", base.exists())
+        assertEquals("1|$id|PREPARED", backup.readText())
+        val aborted = RestoreStartupPolicy.abortInterruptedPreparation(journal, assessment)
+        assertEquals(RestoreJournalPhase.ABORTED, aborted.state)
+        assertEquals(aborted, journal.read())
+    }
+
     @Test fun symbolicJournalPathsBlockStartupWithoutTouchingTarget() {
         val target = File(folder.root, "unrelated.txt").apply { writeText("keep") }
         val dir = folder.newFolder("journal")
