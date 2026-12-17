@@ -270,16 +270,20 @@ private fun MapsforgeMapSurface(
         onDispose {
             lifecycle?.removeObserver(lifecycleObserver)
             mainHandler.removeCallbacks(pendingUpdate)
-            position?.removeObserver(observer)
-            view?.let { map ->
-                runCatching { map.destroyAll() }
-            }
+            stopMapsforgeViewportObservation(view, observer)
             openedMap?.let { runCatching { it.close() } }
             openedMap = null
             mapView = null
         }
     }
 
+}
+
+internal fun stopMapsforgeViewportObservation(view: MapView?, observer: org.mapsforge.map.model.common.Observer) {
+    view?.model?.mapViewPosition?.removeObserver(observer)
+    view?.let { map ->
+        runCatching { map.destroyAll() }
+    }
 }
 
 private fun syncPlaceMarkers(
