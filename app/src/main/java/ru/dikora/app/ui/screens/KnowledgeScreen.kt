@@ -125,6 +125,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import androidx.compose.runtime.rememberUpdatedState
+import ru.dikora.app.data.knowledge.KnowledgeQueuePhase
 import ru.dikora.app.data.knowledge.CollectionBrowseSnapshot
 import ru.dikora.app.data.knowledge.CollectionOperationResult
 import ru.dikora.app.data.knowledge.KnowledgeArticle
@@ -209,7 +210,8 @@ fun KnowledgeScreen(
     var selectedRegion by rememberSaveable { mutableStateOf<KnowledgeRegion?>(null) }
     var comparisonIds by rememberSaveable { mutableStateOf<List<String>>(emptyList()) }
     var identifierOpen by rememberSaveable { mutableStateOf(false) }
-    var readingQueueOpen by rememberSaveable { mutableStateOf(false) }
+    var readingQueue by rememberKnowledgeQueueSession()
+    var readingQueueReloading by remember { mutableStateOf(false) }
     var comparisonOpen by rememberSaveable { mutableStateOf(false) }
     var compactCards by rememberSaveable { mutableStateOf(false) }
     val catalogueScroll = rememberLazyListState()
@@ -436,7 +438,7 @@ fun KnowledgeScreen(
 
     fun openArticle(
         entry: KnowledgeEntry, followArticleTrail: Boolean, recordView: Boolean = true,
-        onFinished: ((Boolean) -> Unit)? = null
+        reportFailureWithSnackbar: Boolean = true, onFinished: ((Boolean) -> Unit)? = null
     ) {
         if (articleNavigationInProgress || entry.article.id == selectedArticleId) return
         val sourceArticleId = selectedArticleId
@@ -467,7 +469,7 @@ fun KnowledgeScreen(
                 throw cancelled
             } catch (error: Exception) {
                 onFinished?.invoke(false)
-                snackbar.showSnackbar(error.message ?: "Не удалось открыть материал.")
+                if (reportFailureWithSnackbar) snackbar.showSnackbar(error.message ?: "Не удалось открыть материал.")
             } finally {
                 articleNavigationInProgress = false
             }
@@ -520,10 +522,23 @@ fun KnowledgeScreen(
         val byId = allEntries.associateBy { it.article.id }
         comparisonIds.mapNotNull(byId::get)
     }
-    if (readingQueueOpen) {
-        KnowledgeReadingQueueDialog(allEntries, selectedRegion, personalWarning != null, onDismiss = { readingQueueOpen = false }) { entry ->
-            readingQueueOpen = false
-            openArticle(entry, followArticleTrail = false)
+    if (readingQueue.phase == KnowledgeQueuePhase.QUEUE) {
+        KnowledgeReadingQueueDialog(allEntries, selectedRegion, personalWarning != null || loadError != null, readingQueue,
+            opening = articleNavigationInProgress, reloading = readingQueueReloading,
+            onChange = { readingQueue = it },
+            onDismiss = { readingQueue = readingQueue.close() },
+            onRetryRead = {
+                if (!readingQueueReloading) {
+                    readingQueueReloading = true
+                    scope.launch {
+                        try { refresh() } finally { readingQueueReloading = false }
+                    }
+                }
+            }) { entry ->
+            readingQueue = readingQueue.copy(articleFailure = false)
+            openArticle(entry, followArticleTrail = false, reportFailureWithSnackbar = false) { opened ->
+                readingQueue = readingQueue.articleOpened(opened)
+            }
         }
     }
     if (identifierOpen) {
@@ -639,6 +654,7 @@ fun KnowledgeScreen(
                 } else {
                     selectedArticleId = null
                     articleTrail = emptyList()
+                    readingQueue = readingQueue.returnFromReader()
                 }
             }
             selectedCollectionId != null -> selectedCollectionId = null
@@ -745,7 +761,7 @@ fun KnowledgeScreen(
                     enabled = personalWarning == null,
                     label = { Text(if (personalWarning == null) "Недавно просмотренные" else "История чтения недоступна") }
                 )
-                FilterChip(selected = false, onClick = { readingQueueOpen = true }, enabled = personalWarning == null, label = { Text("К чтению") })
+                FilterChip(selected = false, onClick = { readingQueue = readingQueue.show(selectedRegion != null) }, enabled = !articleNavigationInProgress, label = { Text("К чтению") })
                 Box {
                     FilterChip(selected = sourceFilter != KnowledgeSourceFilter.ALL,
                         onClick = { sourceMenu = true }, label = { Text(sourceFilter.label) })
