@@ -24,7 +24,29 @@ fun main() {
     test("invalid negative read count") { val source=object: ByteArrayInputStream(bytes) { override fun read(b:ByteArray,off:Int,len:Int)=if(pos>=24) -2 else super.read(b,off,len) }; rejected { copy(input=source) } }
     test("cancellation after read before write") { val out=ByteArrayOutputStream(); var stopped=false; val source=object: ByteArrayInputStream(bytes) { override fun read(b:ByteArray,off:Int,len:Int):Int { val n=super.read(b,off,len); if(pos>24) stopped=true; return n } }; check(runCatching { copy(input=source,out=out,cancel={if(stopped) throw CancellationException()}) }.exceptionOrNull() is CancellationException); check(out.size()==24) }
     test("write error propagated") { val target=object:OutputStream(){ override fun write(b:Int) { throw IOException("disk full") } }; rejected { copyMapCandidate(bytes.inputStream(),target,100000,100000,null) } }
-    test("minimum prefix bound") { val out=ByteArrayOutputStream(); rejected { copy(out=out,max=23) }; check(out.size()==0) }
+    test("impossible prefix budgets never read or write") {
+        val cases = listOf(Triple(23L, 100L, null), Triple(100L, 0L, null),
+            Triple(100L, 23L, null), Triple(100L, 100L, 23L))
+        val violations = cases.filter { (max, space, declared) ->
+            var reads = 0
+            val source = object : ByteArrayInputStream(bytes) {
+                override fun read(b: ByteArray, off: Int, len: Int): Int {
+                    reads++
+                    return super.read(b, off, len)
+                }
+            }
+            val out = ByteArrayOutputStream()
+            rejected { copy(input=source, out=out, max=max, space=space, declared=declared) }
+            reads != 0 || out.size() != 0
+        }
+        check(violations.isEmpty()) { "impossible budget called provider: $violations" }
+    }
+    test("exact prefix budget admits prefix without claiming a complete map") {
+        val prefix = bytes.copyOf(24)
+        val out = ByteArrayOutputStream()
+        check(copy(input=prefix.inputStream(), out=out, max=24, space=24, declared=24).bytes == 24L)
+        check(out.toByteArray().contentEquals(prefix))
+    }
     test("caller owns streams") { var closed=false; val source=object:ByteArrayInputStream(bytes){override fun close(){closed=true;super.close()}}; copy(input=source); check(!closed) }
     println("PASS $passes/$passes map import copy")
 }
