@@ -1,3 +1,9 @@
+# DALVETER — проверка неизменности выбранных фото экспорта
+
+[Отчёт](reports/2026-12-17_BACKUP_REVIEWED_PHOTO_SHA_001.md) · [черновик #309](https://github.com/turrope13/DALVETER/pull/309). Exact `d8ce2e2c1ef1b282a61320a3eb371c72c6a654a6`: 3/3 JVM/Robolectric PASS; без APK/AAB, физического устройства и восстановления. Изолированный донор.
+
+---
+
 # DALVETER №041 — общий CI ожидается
 
 [Шесть независимо проверенных исправлений](reports/2026-12-17_PARALLEL_PRODUCT_CANDIDATE_041.md). №040 остаётся общей проверенной базой до результата. Новые APK/AAB: NOT_RUN.
