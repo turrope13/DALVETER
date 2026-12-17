@@ -1,7 +1,7 @@
 name: DALVETER Context Mode offline MCP probe
 on:
   push:
-    branches: [validation/dot-context-mode-offline-mcp-20261217]
+    branches: [validation/dot-context-mode-offline-scope-20261217]
     paths: ['.github/workflows/dalveter-context-mode-offline-mcp.yml']
 permissions: {}
 jobs:
@@ -57,7 +57,7 @@ jobs:
           assert.match(readFileSync('/proc/self/status', 'utf8'), /^NoNewPrivs:\s+1$/m);
           assert.equal(existsSync('/var/run/docker.sock'), false);
           mkdirSync('/tmp/ctx-home', {mode:0o700});
-          const child=spawn(process.execPath,['/probe/server.mjs'],{cwd:'/tmp/ctx-home',env:{HOME:'/tmp/ctx-home',CONTEXT_MODE_DATA_DIR:'/tmp/ctx-home/ctx',PATH:'/usr/local/bin:/usr/bin:/bin'},stdio:['pipe','pipe','ignore']});
+          const child=spawn(process.execPath,['/probe/server.mjs','--agent','gemini'],{cwd:'/tmp/ctx-home',env:{HOME:'/tmp/ctx-home',CONTEXT_MODE_DATA_DIR:'/tmp/ctx-home/ctx',PATH:'/usr/local/bin:/usr/bin:/bin'},stdio:['pipe','pipe','ignore']});
           const asks=new Map(); let id=0, success=false;
           const stop=setTimeout(()=>{console.log('CTX_MCP=BLOCKED_TIMEOUT'); child.kill('SIGKILL'); process.exit(1)},20000);
           function send(method,params) {
@@ -77,7 +77,12 @@ jobs:
           child.on('error',()=>process.exit(1));
           child.on('exit',()=>{if(!success){console.log('CTX_MCP=BLOCKED_EARLY_EXIT');process.exit(1)}});
           const result=r=>{assert.equal(r.error,undefined);assert.ok(r.result);assert.notEqual(r.result.isError,true);return r.result};
-          const txt=r=>result(r).content.filter(x=>x.type==='text').map(x=>x.text).join('\n');
+          const txt=r=>{
+            if(r.error!==undefined) throw Error('RPC_ERROR');
+            if(!r.result||r.result.isError===true) throw Error('MCP_TOOL_ERROR');
+            if(!Array.isArray(r.result.content)) throw Error('BAD_ENVELOPE');
+            return r.result.content.filter(x=>x.type==='text').map(x=>x.text).join('\n');
+          };
           let stage='INITIALIZE';
           try {
             const hello=result(await send('initialize',{protocolVersion:'2025-03-26',capabilities:{},clientInfo:{name:'synthetic-offline-probe',version:'1.0.0'}}));
@@ -91,18 +96,24 @@ jobs:
             const key='dalveterbeacontest';
             const marker='syntheticresultninehundredfortyone';
             const lookup=()=>send('tools/call',{name:'ctx_search',arguments:{queries:[key]}});
-            assert.ok(!txt(await lookup()).includes(marker));
+            const empty=txt(await lookup());
+            if(!empty.startsWith('No hits in scope "worktree" across 0 source(s).')||empty.includes(marker)) throw Error('SEMANTIC_RESULT');
+            console.log('CTX_MCP=PASS_SCOPED_EMPTY');
             stage='SYNTHETIC_INDEX';
             const source='offline-probe-fixture';
             txt(await send('tools/call',{name:'ctx_index',arguments:{source,content:'# Probe\n\n'+key+' has marker '+marker+' in synthetic plaintext only.'}}));
             stage='SYNTHETIC_SEARCH';
-            const hit=txt(await lookup());
-            assert.ok(hit.includes(marker)&&hit.includes(source));
-            assert.ok(!txt(await send('tools/call',{name:'ctx_search',arguments:{queries:['isolatednonmatchingcontrol']}})).includes(marker));
+            const hit=txt(await send('tools/call',{name:'ctx_search',arguments:{queries:[key],source}}));
+            if(!hit.includes(marker)||!hit.includes(source)) throw Error('SEMANTIC_RESULT');
+            console.log('CTX_MCP=PASS_SCOPED_SOURCE_AND_MARKER');
+            stage='UNRELATED_SEARCH';
+            const unrelated=txt(await send('tools/call',{name:'ctx_search',arguments:{queries:['isolatednonmatchingcontrol'],source}}));
+            if(!unrelated.startsWith('No hits in scope "worktree"')||unrelated.includes(marker)) throw Error('SEMANTIC_RESULT');
             success=true;
             console.log('CTX_MCP=PASS_INIT_LIST_INDEX_SEARCH_NEGATIVE');
-          } catch {
-            console.log('CTX_MCP=BLOCKED_'+stage);
+          } catch(error) {
+            const code=['RPC_ERROR','MCP_TOOL_ERROR','BAD_ENVELOPE','SEMANTIC_RESULT'].includes(error?.message)?error.message:'ASSERTION';
+            console.log('CTX_MCP=BLOCKED_'+stage+'_'+code);
             process.exitCode=1;
           } finally {
             clearTimeout(stop);
@@ -121,8 +132,10 @@ jobs:
           status=$?
           set -e
           if [ "$status" -ne 0 ]; then
-            printf '%s\n' "$output" | grep -E '^CTX_MCP=BLOCKED_(TIMEOUT|EARLY_EXIT|INITIALIZE|TOOL_LIST|EMPTY_INDEX|SYNTHETIC_INDEX|SYNTHETIC_SEARCH)$' || printf 'CTX_MCP=BLOCKED_CONTAINER_OR_PROCESS\n'
+            printf '%s\n' "$output" | grep -E '^CTX_MCP=(PASS_SCOPED_(EMPTY|SOURCE_AND_MARKER)|BLOCKED_(TIMEOUT|EARLY_EXIT|((INITIALIZE|TOOL_LIST|EMPTY_INDEX|SYNTHETIC_INDEX|SYNTHETIC_SEARCH|UNRELATED_SEARCH)_(RPC_ERROR|MCP_TOOL_ERROR|BAD_ENVELOPE|SEMANTIC_RESULT|ASSERTION))))$' || printf 'CTX_MCP=BLOCKED_CONTAINER_OR_PROCESS\n'
             exit 1
           fi
           test "$(docker inspect --format '{{.State.ExitCode}}' "$cid")" = 0
+          printf '%s\n' "$output" | grep -x 'CTX_MCP=PASS_SCOPED_EMPTY'
+          printf '%s\n' "$output" | grep -x 'CTX_MCP=PASS_SCOPED_SOURCE_AND_MARKER'
           printf '%s\n' "$output" | grep -x 'CTX_MCP=PASS_INIT_LIST_INDEX_SEARCH_NEGATIVE'
