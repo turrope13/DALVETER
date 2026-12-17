@@ -107,6 +107,7 @@ import ru.dikora.app.data.safety.safetyPlanPage
 import ru.dikora.app.data.safety.safetyRemainingMinutes
 import ru.dikora.app.data.safety.SafetyDeadlineStatus
 import ru.dikora.app.data.safety.classifySafetyDeadline
+import ru.dikora.app.data.safety.resolveSafetyDeadlineSelection
 import ru.dikora.app.data.safety.SafetyTripType
 import java.text.SimpleDateFormat
 import java.util.Calendar
@@ -486,6 +487,7 @@ private fun SafetyPlanDialog(plan: SafetyPlan?, prefill: SafetyPlanDraft? = null
     var type by rememberSaveable(plan?.id, prefill) { mutableStateOf(plan?.type ?: prefill?.type ?: SafetyTripType.FISHING) }
     var place by rememberSaveable(plan?.id, prefill) { mutableStateOf(plan?.place ?: prefill?.place.orEmpty()) }
     var returnAt by rememberSaveable(plan?.id, prefill) { mutableStateOf(plan?.returnAt ?: prefill?.returnAt) }
+    var invalidDeadlineSelection by rememberSaveable(plan?.id, prefill) { mutableStateOf(false) }
     var participants by rememberSaveable(plan?.id, prefill) { mutableStateOf(plan?.participants ?: prefill?.participants.orEmpty()) }
     var trusted by rememberSaveable(plan?.id, prefill) { mutableStateOf(plan?.trustedContact ?: prefill?.trustedContact.orEmpty()) }
     var notes by rememberSaveable(plan?.id, prefill) { mutableStateOf(plan?.notes ?: prefill?.notes.orEmpty()) }
@@ -504,13 +506,24 @@ private fun SafetyPlanDialog(plan: SafetyPlan?, prefill: SafetyPlanDraft? = null
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     TextButton(onClick = {
                         val calendar = Calendar.getInstance().apply { timeInMillis = returnAt ?: (System.currentTimeMillis() + 2 * 60 * 60 * 1000L) }
+                        val zone = calendar.timeZone.toZoneId()
                         DatePickerDialog(context, { _, year, month, day ->
-                            val selected = Calendar.getInstance().apply { timeInMillis = returnAt ?: System.currentTimeMillis(); set(Calendar.YEAR, year); set(Calendar.MONTH, month); set(Calendar.DAY_OF_MONTH, day) }
-                            TimePickerDialog(context, { _, hour, minute -> selected.set(Calendar.HOUR_OF_DAY, hour); selected.set(Calendar.MINUTE, minute); selected.set(Calendar.SECOND, 0); returnAt = selected.timeInMillis }, calendar.get(Calendar.HOUR_OF_DAY), calendar.get(Calendar.MINUTE), true).show()
+                            TimePickerDialog(context, { _, hour, minute ->
+                                val selected = resolveSafetyDeadlineSelection(returnAt, year, month, day, hour, minute, zone)
+                                invalidDeadlineSelection = selected == null
+                                if (selected != null) returnAt = selected
+                            }, calendar.get(Calendar.HOUR_OF_DAY), calendar.get(Calendar.MINUTE), true).show()
                         }, calendar.get(Calendar.YEAR), calendar.get(Calendar.MONTH), calendar.get(Calendar.DAY_OF_MONTH)).show()
                     }) { Text(returnAt?.let(::formatSafetyDate) ?: "Выбрать дату и время") }
-                    if (returnAt != null) TextButton(onClick = { returnAt = null }) { Text("Очистить") }
+                    if (returnAt != null || invalidDeadlineSelection) TextButton(onClick = {
+                        returnAt = null
+                        invalidDeadlineSelection = false
+                    }) { Text("Очистить") }
                 }
+                if (invalidDeadlineSelection) Text(
+                    "Это время не существует или повторяется в текущем часовом поясе. Выбери другое время или очисти поле.",
+                    color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall
+                )
                 DikoraInputField(participants, { participants = it }, label = "Участники", minLines = 1, maxLines = 3, keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words))
                 DikoraInputField(trusted, { trusted = it }, label = "Доверенное лицо / контакт", minLines = 1, maxLines = 2)
                 DikoraInputField(notes, { notes = it }, label = "Дополнительная информация", minLines = 2, maxLines = 5)
@@ -518,7 +531,7 @@ private fun SafetyPlanDialog(plan: SafetyPlan?, prefill: SafetyPlanDraft? = null
                 Text("Поля необязательны, кроме названия. Данные остаются в отдельном локальном хранилище.", modifier = Modifier.padding(top = 8.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         },
-        confirmButton = { TextButton(enabled = canSave, modifier = Modifier.dvTestTag("dv_safety_save"), onClick = {
+        confirmButton = { TextButton(enabled = canSave && !invalidDeadlineSelection, modifier = Modifier.dvTestTag("dv_safety_save"), onClick = {
             if (title.isBlank()) error = "Укажи название поездки."
             else onSave(SafetyPlanDraft(plan?.id, title, type, place, returnAt, participants, trusted, notes), originalVersion)
         }) { Text("Сохранить") } },
