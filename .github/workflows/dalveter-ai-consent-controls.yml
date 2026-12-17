@@ -1,0 +1,74 @@
+name: DALVETER isolate consent and Android permissions tests
+on:
+  push:
+    branches: ['validation/dot-ai-consent-controls-20261217']
+    paths: ['.github/workflows/dalveter-ai-consent-controls.yml']
+permissions:
+  contents: read
+jobs:
+  isolated-source-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: baseline-permissions
+            ref: 'c3d371de329dc7f02442d295b4c44af8843ed818'
+            expected: '2'
+          - name: candidate-permissions-and-insight
+            ref: 'aa9364b295de92fdcc8a021413aa6e014c78a153'
+            expected: '3'
+    name: ${{ matrix.name }}
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      QA_HEAD: ${{ matrix.ref }}
+      QA_COUNT: ${{ matrix.expected }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          ref: ${{ matrix.ref }}
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: dalveter-gradle-mirror-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/*.gradle.kts', 'gradle/**', 'gradle.properties') }}
+      - name: Execute only the selected Android JVM tests without packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$QA_HEAD"
+          git rev-parse HEAD
+          args=(--no-daemon --console=plain -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 :app:testDebugUnitTest --tests 'ru.dikora.app.ui.screens.SystemPermissionsPanelTest')
+          if [ "$QA_COUNT" = 3 ]; then
+            args+=(--tests 'ru.dikora.app.ui.AiAssistantDraftUiTest.anInFlightInsightDropsResultsWhenModuleAccessIsRevoked')
+          fi
+          bash gradlew "${args[@]}" --dry-run | tee "$RUNNER_TEMP/scoped-tasks.txt"
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/scoped-tasks.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/scoped-tasks.txt"; then
+            exit 1
+          fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          bash gradlew "${args[@]}"
+      - name: Record XML and package absence
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          cases = [c for path in Path("app/build/test-results/testDebugUnitTest").glob("TEST-*.xml")
+                   for c in ET.parse(path).getroot().iter("testcase")]
+          for c in cases:
+              print("CASE", c.attrib["classname"], c.attrib["name"], [
+                  (child.tag, child.get("message")) for child in c if child.tag in ("failure", "skipped", "error")
+              ] or "PASS")
+          assert len(cases) == int(os.environ["QA_COUNT"])
+          assert not any(child.tag in ("failure", "skipped", "error") for c in cases for child in c)
+          PY
