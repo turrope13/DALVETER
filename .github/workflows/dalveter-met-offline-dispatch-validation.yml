@@ -1,0 +1,31 @@
+name: DALVETER dormant MET dispatch policy checks
+on:
+  push:
+    branches: [validation/met-offline-dispatch-guard-20261217]
+    paths:
+      - '.github/workflows/dalveter-met-offline-dispatch-validation.yml'
+      - 'app/src/main/java/ru/dikora/app/data/weather/**'
+      - 'scripts/local/MetDispatchChecks.kt'
+      - 'scripts/local/check-met-dispatch.sh'
+permissions:
+  contents: read
+jobs:
+  weather-host:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Execute weather cache and sealed fake HTTPS regressions
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          java -version
+          kotlinc -version
+          bash scripts/local/check-weather-cache.sh
+          bash scripts/local/check-met-forecast.sh
+          bash scripts/local/check-met-dispatch.sh
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
