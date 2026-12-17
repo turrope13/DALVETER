@@ -17,6 +17,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -62,6 +63,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -572,13 +574,21 @@ private fun AiPrivacyDialog(preferences: ru.dikora.app.data.ai.AiPreferences?, o
                     shape = DikoraTokens.cardRadius,
                     modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp)
                 ) {
+                    // Give the accessible control the visible label and the full row touch target.
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.padding(10.dp)
+                        modifier = Modifier.fillMaxWidth()
+                            .heightIn(min = 48.dp)
+                            .toggleable(
+                                value = local.usePersonalData,
+                                role = Role.Switch,
+                                onValueChange = { local = local.copy(usePersonalData = it) }
+                            )
+                            .padding(10.dp)
                     ) {
                         androidx.compose.material3.Switch(
                             checked = local.usePersonalData,
-                            onCheckedChange = { local = local.copy(usePersonalData = it) }
+                            onCheckedChange = null
                         )
                         Spacer(Modifier.width(10.dp))
                         Column(Modifier.weight(1f)) {
@@ -591,14 +601,22 @@ private fun AiPrivacyDialog(preferences: ru.dikora.app.data.ai.AiPreferences?, o
                 AiModule.entries.forEach { module ->
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
+                        modifier = Modifier.fillMaxWidth()
+                            .heightIn(min = 48.dp)
+                            .toggleable(
+                                value = module in local.enabledModules,
+                                enabled = local.usePersonalData,
+                                role = Role.Checkbox,
+                                onValueChange = { enabled ->
+                                    local = local.copy(enabledModules = if (enabled) local.enabledModules + module else local.enabledModules - module)
+                                }
+                            )
+                            .padding(vertical = 4.dp)
                     ) {
                         androidx.compose.material3.Checkbox(
                             checked = module in local.enabledModules,
                             enabled = local.usePersonalData,
-                            onCheckedChange = { enabled ->
-                                local = local.copy(enabledModules = if (enabled) local.enabledModules + module else local.enabledModules - module)
-                            }
+                            onCheckedChange = null
                         )
                         Column(Modifier.weight(1f).padding(start = 4.dp)) {
                             Text(module.label, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)

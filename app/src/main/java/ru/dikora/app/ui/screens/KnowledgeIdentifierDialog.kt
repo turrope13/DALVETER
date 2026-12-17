@@ -38,13 +38,7 @@ internal fun KnowledgeIdentifierDialog(
     var observations by rememberSaveable { mutableStateOf("") }
     var category by rememberSaveable { mutableStateOf<KnowledgeCategory?>(null) }
     var submitted by rememberSaveable { mutableStateOf("") }
-    val candidates by produceState<List<KnowledgeCandidate>?>(null, entries, submitted, category, region) {
-        value = null
-        value = withContext(Dispatchers.Default) {
-            val searchContext = currentCoroutineContext()
-            identifyKnowledgeCandidates(entries, submitted, category, region) { searchContext.ensureActive() }
-        }
-    }
+    val candidates = rememberKnowledgeIdentifierCandidates(entries, submitted, category, region)
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -126,4 +120,29 @@ internal fun KnowledgeIdentifierDialog(
             }
         }
     }
+}
+
+@Composable
+internal fun rememberKnowledgeIdentifierCandidates(
+    entries: List<KnowledgeEntry>,
+    submitted: String,
+    category: KnowledgeCategory?,
+    region: KnowledgeRegion?,
+    search: suspend (List<KnowledgeEntry>, String, KnowledgeCategory?, KnowledgeRegion?) -> List<KnowledgeCandidate> =
+        { rows, query, group, area ->
+            withContext(Dispatchers.Default) {
+                val searchContext = currentCoroutineContext()
+                identifyKnowledgeCandidates(rows, query, group, area) { searchContext.ensureActive() }
+            }
+        }
+): List<KnowledgeCandidate>? {
+    // produceState retains the previous value across key changes until the new job runs.
+    // Only expose results tagged by the request represented by the current composition.
+    val request = remember(entries, submitted, category, region) { Any() }
+    val completed by produceState<Pair<Any, List<KnowledgeCandidate>>?>(null, request) {
+        val candidates = search(entries, submitted, category, region)
+        currentCoroutineContext().ensureActive()
+        value = request to candidates
+    }
+    return completed?.takeIf { it.first === request }?.second
 }
