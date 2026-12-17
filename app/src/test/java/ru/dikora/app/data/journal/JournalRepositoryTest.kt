@@ -213,6 +213,53 @@ class JournalRepositoryTest {
     }
 
     @Test
+    fun changingKindCannotHideExistingFishingResult() = runBlocking {
+        val outing = repository.startOuting(OutingKind.FISHING, "Синтетическая рыбалка", 100, null, null)
+        val event = repository.addEvent(outing.id, JournalEventDraft(JournalEventType.FISHING_RESULT, fishCount = 2),
+            listOf(Uri.parse("content://test/photo/classification")))
+        val dao = database.journalDao()
+        val previous = dao.getOuting(outing.id)
+        val photos = dao.getEventPhotos(event.id)
+        assertEquals(1, photos.size)
+
+        val rejected = runCatching {
+            repository.updateOuting(outing.id, OutingKind.REST, "Другой тип", 100, null, null, null)
+        }
+
+        assertEquals("An incompatible kind must leave the outing intact", previous, dao.getOuting(outing.id))
+        assertEquals(event, dao.getEvent(event.id))
+        assertEquals(photos, dao.getEventPhotos(event.id))
+        assertTrue(rejected.exceptionOrNull() is IllegalStateException)
+    }
+
+    @Test
+    fun kindCanChangeWithOnlyNeutralNotes() = runBlocking {
+        val outing = repository.startOuting(OutingKind.FISHING, "Синтетический выезд", 100, null, null)
+        val event = repository.addEvent(outing.id, JournalEventDraft(JournalEventType.NOTE, title = "Заметка"))
+
+        repository.updateOuting(outing.id, OutingKind.REST, "Отдых", 100, null, null, null)
+
+        val dao = database.journalDao()
+        assertEquals(OutingKind.REST, dao.getOuting(outing.id)?.kind)
+        assertEquals(event, dao.getEvent(event.id))
+    }
+
+    @Test
+    fun legacyMismatchRemainsEditableAndCanBeReclassifiedToMatch() = runBlocking {
+        val outing = repository.startOuting(OutingKind.REST, "Строка старого формата", 100, null, null)
+        val dao = database.journalDao()
+        val oldEvent = JournalEventEntity(outingId = outing.id, type = JournalEventType.FISHING_RESULT, fishCount = 2)
+        dao.insertEvent(oldEvent)
+
+        repository.updateOuting(outing.id, OutingKind.REST, "Обычная правка", 100, null, null, null)
+        assertEquals("Обычная правка", dao.getOuting(outing.id)?.title)
+
+        repository.updateOuting(outing.id, OutingKind.FISHING, "Поправлен тип", 100, null, null, null)
+        assertEquals(OutingKind.FISHING, dao.getOuting(outing.id)?.kind)
+        assertEquals(oldEvent, dao.getEvent(oldEvent.id))
+    }
+
+    @Test
     fun outingTypesEventsCompletionEditingAndPhotoRelationsWorkOffline() = runBlocking {
         val fishing = repository.startOuting(OutingKind.FISHING, "Спиннинг", 1_700_000_000_000, "Река", null)
         var catchEvent = repository.addEvent(
