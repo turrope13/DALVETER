@@ -49,6 +49,6 @@ jobs:
           result = ET.parse(Path('app/build/test-results/testDebugUnitTest/TEST-ru.dikora.app.data.planner.PlannerRepositoryTest.xml')).getroot()
           for case in result.iter('testcase'):
               print(case.attrib['name'], 'PASS' if len(case) == 0 else 'NOT_PASS')
-          assert result.attrib['tests'] == '2'
+          assert result.attrib['tests'] == '4'
           assert all(result.attrib[key] == '0' for key in ('failures', 'errors', 'skipped'))
           PY
