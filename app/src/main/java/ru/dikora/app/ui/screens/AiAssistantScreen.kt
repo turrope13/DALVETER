@@ -810,7 +810,7 @@ private fun AiProviderSettingsDialog(
                                         importMessage = if (res.isSuccess) {
                                             "✓ Модель Qwen2.5 успешно загружена и верифицирована!"
                                         } else {
-                                            "Ошибка загрузки: ${res.exceptionOrNull()?.message}"
+                                            ru.dikora.app.data.ai.modelDownloadFailureNotice(res.exceptionOrNull())
                                         }
                                         modelRefreshTrigger++
                                     }
