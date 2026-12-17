@@ -57,7 +57,9 @@ fun main() {
         val transport=MetHttpsTransport({u->onOpen();Reply(u,status,json,exp,retry,onStatus)})
         return MetRefreshPipeline(MetRequestSession(MetRequestCoordinator(MetRetryStore(file)),transport),s::load,s::update)
     }
-    fun refresh(p:MetRefreshPipeline, clock:()->Long={now}, consent:()->Boolean={true}, terms:()->Boolean={true}, requested:WeatherLocation=loc, cancel:()->Unit={})=p.refresh(requested,clock,terms,consent,contact,cancel)
+    val fixtureAccess = { MetForegroundAccess(inUse = true, online = true, locationPermissionGranted = true) }
+    val threeHours = 3 * 60 * 60 * 1000L
+    fun refresh(p:MetRefreshPipeline, clock:()->Long={now}, consent:()->Boolean={true}, terms:()->Boolean={true}, requested:WeatherLocation=loc, cancel:()->Unit={})=p.refresh(requested,clock,terms,consent,contact,cancel,fixtureAccess)
     try {
         test("MET interval persists independently of freshness") {
             val file = storeFile()
@@ -88,8 +90,8 @@ fun main() {
         test("clock rollback prevents cache commit") {var t=now;val s=MemoryStore(base);s.beforeUpdate={t=now-1};check(refresh(pipeline(s),clock={t}) is WeatherForecastResult.Failure&&s.snapshot==base)}
         test("expiry during commit rejected") {var t=now;val s=MemoryStore(base);s.beforeUpdate={t=now+7200000};check(refresh(pipeline(s),clock={t}) is WeatherForecastResult.Failure&&s.snapshot==base)}
         test("past-only cache with future expiry allows unconditional recovery") {val f=old.copy(validUntil=now+1000,hourly=listOf(WeatherForecastPoint(now-1,temperatureC=1.0)));val s=MemoryStore(base.copy(forecasts=listOf(f)));check(refresh(pipeline(s)) is WeatherForecastResult.Available)}
-        test("429 after consent revocation persists Retry-After") {var allowed=true;val s=MemoryStore(base);val file=storeFile();check(refresh(pipeline(s,429,retry="3600",file=file,onStatus={allowed=false}),consent={allowed}) is WeatherForecastResult.Unavailable);check(MetRetryStore(file).retryUntil()==now+3600000&&s.updates==0)}
-        test("503 after cancellation persists Retry-After first") {var cancelled=false;val s=MemoryStore(base);val file=storeFile();val p=pipeline(s,503,retry="120",file=file,onStatus={cancelled=true});check(runCatching{refresh(p,cancel={if(cancelled)throw CancellationException()})}.exceptionOrNull() is CancellationException);check(MetRetryStore(file).retryUntil()==now+120000&&s.updates==0)}
+        test("429 after consent revocation cannot shorten reservation") {var allowed=true;val s=MemoryStore(base);val file=storeFile();check(refresh(pipeline(s,429,retry="3600",file=file,onStatus={allowed=false}),consent={allowed}) is WeatherForecastResult.Unavailable);check(MetRetryStore(file).retryUntil()==now+threeHours&&s.updates==0)}
+        test("503 cancellation cannot shorten reservation") {var cancelled=false;val s=MemoryStore(base);val file=storeFile();val p=pipeline(s,503,retry="120",file=file,onStatus={cancelled=true});check(runCatching{refresh(p,cancel={if(cancelled)throw CancellationException()})}.exceptionOrNull() is CancellationException);check(MetRetryStore(file).retryUntil()==now+threeHours&&s.updates==0)}
         test("cancel before load does not reserve or write") {val s=MemoryStore(base);val file=storeFile();check(runCatching{refresh(pipeline(s,file=file),cancel={throw CancellationException()})}.exceptionOrNull() is CancellationException);check(!file.exists()&&s.updates==0)}
         test("MET warning expiry boundary and Moscow receipt timestamp") {
             val receipt = Instant.parse("2026-12-11T12:00:00Z").toEpochMilli()
@@ -124,7 +126,7 @@ fun main() {
             }
         }
         test("map scan rejects root replacement") {val dir=root.resolve("maps").apply{mkdir()};val id=UUID.randomUUID().toString();dir.resolve("$id.map").writeBytes("mapsforge binary OSM".toByteArray()+ByteArray(100));var n=0;check(runCatching{MapOrphanRecovery.scan(dir,emptySet()){if(++n==2){check(dir.renameTo(root.resolve("maps-old")));check(dir.mkdir())}}}.isFailure)}
-        test("failed server cooldown write disables later sessions in process") {val s=MemoryStore(base);val file=storeFile();val p=pipeline(s,429,retry="3600",file=file,onStatus={check(file.delete());check(file.mkdir())});check(refresh(p) is WeatherForecastResult.Unavailable);var opened=false;val q=pipeline(s,onOpen={opened=true});check(refresh(q,clock={now+7200000}) is WeatherForecastResult.Unavailable&&!opened&&s.updates==0)}
+        test("failed server cooldown write disables later sessions in process") {val s=MemoryStore(base);val file=storeFile();val p=pipeline(s,429,retry="3600",file=file,onStatus={check(file.delete());check(file.mkdir())});check(refresh(p) is WeatherForecastResult.Unavailable);var opened=false;val q=pipeline(s,onOpen={opened=true});check(refresh(q,clock={now+2*threeHours}) is WeatherForecastResult.Unavailable&&!opened&&s.updates==0)}
     } finally {root.deleteRecursively()}
     println("Unified 012: $count scenarios")
 }
