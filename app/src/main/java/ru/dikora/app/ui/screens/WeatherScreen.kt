@@ -574,12 +574,15 @@ fun WeatherScreen(
                             }, modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp)) { Text("${mapPlace.name} · выбрать", maxLines = 1, overflow = TextOverflow.Ellipsis) }
                         }
                     }
+                    val observationCounts = remember(rows, places) {
+                        ru.dikora.app.data.weather.weatherDiaryLocationCounts(rows, places)
+                    }
                     places.sortedWith(compareByDescending<WeatherLocation> { it.isFavorite }.thenByDescending { it.lastUsedAt }).forEach { location ->
                         Card(Modifier.fillMaxWidth().padding(vertical = 4.dp), shape = DikoraTokens.cardRadius, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
                             Column(Modifier.padding(13.dp)) {
                                 Text(location.name, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
                                 Text(location.mapPlaceId?.let { "Связь с MAP ID: $it" } ?: if (location.latitude != null) "Одноразовая GPS-точка · координаты только в WEATHER" else "Ручное название · без геокодирования", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                Text("Наблюдений: ${rows.count { it.mapPlaceId == location.mapPlaceId && location.mapPlaceId != null }} · последнее использование: ${formatWeatherTime(location.lastUsedAt)}", style = MaterialTheme.typography.labelSmall)
+                                Text("Наблюдений: ${observationCounts[location.id] ?: 0} · последнее использование: ${formatWeatherTime(location.lastUsedAt)}", style = MaterialTheme.typography.labelSmall)
                                 Row {
                                     TextButton(onClick = { selectedLocationId = location.id; selectedSection = WeatherSection.NOW }) { Text("Выбрать") }
                                     TextButton(onClick = { applyWrite(repository.setLocationFavorite(location.id, !location.isFavorite, location), { snapshot = it }) }) { Text(if (location.isFavorite) "Убрать из избранного" else "В избранное") }

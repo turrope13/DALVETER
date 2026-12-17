@@ -38,3 +38,8 @@ internal fun filterWeatherDiary(rows: List<WeatherObservation>, locations: List<
             text.matchesAll || text.matches(sequenceOf(row.locationName, row.comment))
         }.sortedWith(compareByDescending<WeatherObservation> { it.observedAt }.thenBy { it.id })
 }
+
+internal fun weatherDiaryLocationCounts(rows: List<WeatherObservation>, locations: List<WeatherLocation>): Map<String, Int> =
+    locations.associate { location ->
+        location.id to rows.count { it.mapPlaceId == location.mapPlaceId && location.mapPlaceId != null }
+    }
