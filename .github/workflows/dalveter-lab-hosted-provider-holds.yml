@@ -1,0 +1,25 @@
+name: DALVETER blocked hosted provider holds
+on:
+  push:
+    branches: [validation/lab-hosted-provider-holds-20261217]
+    paths: ['.github/workflows/dalveter-lab-hosted-provider-holds.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 4541a0b4f476bb1aa11d5507d77f9e3cf5ace362
+          persist-credentials: false
+      - name: Run the complete offline lab coordination tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = '4541a0b4f476bb1aa11d5507d77f9e3cf5ace362'
+          cd research/agent-lab/coordination
+          python3 -B -m unittest discover -v
+          test -z "$(find ../../.. \( -name '*.apk' -o -name '*.aab' \) -print -quit)" 
+          echo "Offline tests complete; no model, Gradle, package or upload invoked."
