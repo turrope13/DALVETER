@@ -90,6 +90,38 @@ class GatewayTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.gateway().packet("task0")
 
+    def test_invalid_quota_status_has_no_actionable_entitlement_or_raw_fields(self):
+        self.grant()
+        with sqlite3.connect(self.path) as db:
+            db.execute("UPDATE quota SET remaining=101 WHERE agent='gemini'")
+        g = self.gateway("gemini")
+        self.assertEqual(g.quota("gemini"), {"state": "HOLD_INVALID"})
+        self.assertEqual(g.status()["counts"], {"queued": 3})
+
+    def test_invalid_persisted_quota_remains_held_in_packet_and_reservation(self):
+        self.grant(slots=2)
+        g = self.gateway("gemini", True)
+        self.assertEqual(g.call("reserve_tasks", {"limit": 1})["reserved"], ["task0"])
+        for remaining, slots, expiry in [
+            (50, 11, "2099-01-01T00:00:00+00:00"),
+            (50, 1, "2099-01-01T00:00:00"),
+            (50, 1, "synthetic-invalid-clock"),
+            ("synthetic-invalid-counter", 1, "2099-01-01T00:00:00+00:00"),
+        ]:
+            with self.subTest(remaining=remaining, slots=slots, expiry=expiry):
+                with sqlite3.connect(self.path) as db:
+                    db.execute("UPDATE quota SET remaining=?,slots=?,until=? WHERE agent='gemini'",
+                               (remaining, slots, expiry))
+                    old = db.execute("SELECT remaining,slots,until FROM quota WHERE agent='gemini'").fetchone()
+                self.assertEqual(g.quota("gemini"), {"state": "HOLD_INVALID"})
+                with self.assertRaisesRegex(ValueError, "HOLD: quota invalid"):
+                    g.packet("task0")
+                with self.assertRaisesRegex(ValueError, "HOLD: quota invalid"):
+                    g.call("reserve_tasks", {"limit": 1})
+                self.assertEqual(g.status()["counts"], {"assigned": 1, "queued": 2})
+                with sqlite3.connect(self.path) as db:
+                    self.assertEqual(db.execute("SELECT remaining,slots,until FROM quota WHERE agent='gemini'").fetchone(), old)
+
     def test_threshold(self):
         self.grant(remaining=10)
         g = self.gateway("gemini", True)
