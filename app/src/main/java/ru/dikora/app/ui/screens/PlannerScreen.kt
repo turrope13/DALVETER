@@ -779,6 +779,8 @@ fun PlannerScreen(
                             append("\nНедоступные предметы: ${it.missingGearCount}; недоступные или неоднозначные комплекты: ${it.unresolvedKitCount}.")
                         if (it.repairGearCount > 0)
                             append("\nТребуют ремонта: ${it.repairGearCount}.")
+                        if (it.wornGearCount > 0)
+                            append("\nПроверить изношенное снаряжение: ${it.wornGearCount}.")
                         if (it.dateReviewGearCount > 0)
                             append("\nПроверить сроки годности или обслуживания: ${it.dateReviewGearCount}.")
                     }
