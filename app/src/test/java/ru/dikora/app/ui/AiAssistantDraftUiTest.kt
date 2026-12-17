@@ -19,6 +19,9 @@ import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.text.AnnotatedString
 import androidx.test.core.app.ApplicationProvider
 import android.content.Context
+import java.io.RandomAccessFile
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertTrue
 import org.junit.Assert.assertFalse
@@ -37,6 +40,9 @@ import ru.dikora.app.data.ai.AiLaunchContext
 import ru.dikora.app.data.ai.AiMessage
 import ru.dikora.app.data.ai.AiMessageRole
 import ru.dikora.app.data.ai.AiModule
+import ru.dikora.app.data.ai.AiModelManager
+import ru.dikora.app.data.ai.AiModelRegistry
+import ru.dikora.app.data.backup.LocalRestoreWriteBarrier
 import ru.dikora.app.data.ai.AiRepository
 import ru.dikora.app.data.ai.AiStorage
 import ru.dikora.app.data.ai.AiWriteResult
@@ -193,6 +199,43 @@ class AiAssistantDraftUiTest {
         val saved = (store.load() as ru.dikora.app.data.ai.AiLoadResult.Success).snapshot.preferences
         assertTrue(saved.usePersonalData)
         assertTrue(AiModule.JOURNAL in saved.enabledModules)
+    }
+
+    @Test
+    fun localModelDeletionReportsRefusalAndCanBeRetried() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val metadata = AiModelRegistry.QWEN_2_5_0_5B
+        val file = AiModelManager(context).getModelFile(metadata)
+        val header = ByteBuffer.allocate(24).order(ByteOrder.LITTLE_ENDIAN)
+            .put(byteArrayOf(0x47, 0x47, 0x55, 0x46)).putInt(3).putLong(1).putLong(0).array()
+        // Only the 24-byte header is written; the remaining length is a sparse test fixture.
+        RandomAccessFile(file, "rw").use {
+            it.setLength(metadata.downloadSizeBytes)
+            it.write(header)
+        }
+        try {
+            showAssistant()
+            val settings = hasText("Авто (Core 3.0)", substring = true)
+            waitFor(settings)
+            compose.onNode(settings).performClick()
+            fun openDeleteConfirmation() {
+                compose.onNodeWithText("Удалить модель").performScrollTo().performClick()
+                compose.onNodeWithText("Удалить модель?").assertExists()
+            }
+            openDeleteConfirmation()
+            requireNotNull(LocalRestoreWriteBarrier.instance.tryExclusive()).use {
+                compose.onNodeWithText("Удалить").performClick()
+                assertTrue("The local file must remain when deletion is refused", file.exists())
+                compose.onNodeWithText("Модель Qwen2.5 удалена.").assertDoesNotExist()
+                compose.onNodeWithText("Не удалось удалить модель Qwen2.5. Повторите попытку позже.").assertExists()
+            }
+            openDeleteConfirmation()
+            compose.onNodeWithText("Удалить").performClick()
+            compose.onNodeWithText("Модель Qwen2.5 удалена.").assertExists()
+            assertFalse("Retry after releasing the barrier must delete the synthetic file", file.exists())
+        } finally {
+            file.delete()
+        }
     }
 
     private fun openConversation(title: String) {
