@@ -66,3 +66,29 @@ internal fun fieldReadingPage(entries: List<KnowledgeEntry>, linkedIds: Set<Stri
     val page = requested.coerceIn(0, (pages - 1).coerceAtLeast(0))
     return FieldReadingPage(rows.drop(page * 8).take(8), page, pages, linked.size, linkedIds.size - linked.size)
 }
+
+// One presentation decision used only when the currently selected page has no rows.
+internal data class ReadingQueueEmptyNotice(val message: String, val switchToRevisit: Boolean? = null)
+
+internal fun KnowledgeReadingQueue.emptyNotice(
+    revisit: Boolean,
+    regionalOnly: Boolean,
+    hasQuery: Boolean
+): ReadingQueueEmptyNotice {
+    val otherTotal = if (revisit) unopenedTotal else revisitTotal
+    if (hasQuery && otherTotal > 0) {
+        return ReadingQueueEmptyNotice(
+            message = if (revisit) "Совпадения есть среди новых материалов."
+            else "Совпадения есть среди ранее открытых материалов.",
+            switchToRevisit = !revisit
+        )
+    }
+    return ReadingQueueEmptyNotice(
+        when {
+            hasQuery -> "Совпадений нет. Измени запрос."
+            regionalOnly -> "В этом регионе список пуст. Сними фильтр региона."
+            revisit -> "Нет ранее открытых материалов."
+            else -> "Новых материалов нет. Добавь статью в избранное или сохрани её офлайн."
+        }
+    )
+}

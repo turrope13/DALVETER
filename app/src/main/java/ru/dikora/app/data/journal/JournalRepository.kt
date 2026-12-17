@@ -170,6 +170,11 @@ class JournalRepository(
         try {
             database.withTransaction {
                 val old = requireNotNull(dao.getOuting(id)) { "Выезд не найден." }
+                if (kind != old.kind) {
+                    check(dao.getEvents(id).all { isJournalEventCompatible(kind, it.type) }) {
+                        "Нельзя изменить тип выезда: сохранённые события не подходят для выбранного типа."
+                    }
+                }
                 reconcilePlaceLinkIfReadable(old.id, old.updatedAt)
                 val updatedAt = nextUpdatedAt(old.updatedAt)
                 val store = placeVisitStore

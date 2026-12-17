@@ -7,6 +7,9 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import ru.dikora.app.data.knowledge.*
 
@@ -42,11 +45,17 @@ internal fun KnowledgeReadingQueueDialog(entries: List<KnowledgeEntry>, region: 
             key(revisit, regionalOnly, query, page) {
                 LazyColumn(Modifier.fillMaxWidth().weight(1f, fill = false).heightIn(max = 360.dp)) {
                     if (rows.isEmpty()) item {
-                        Text(if (query.isNotBlank()) "Совпадений нет. Измени запрос."
-                            else if (regionalOnly) "В этом регионе список пуст. Сними фильтр региона."
-                            else if (revisit) "Нет ранее открытых материалов."
-                            else "Новых материалов нет. Добавь статью в избранное или сохрани её офлайн.",
-                            style = MaterialTheme.typography.bodyMedium)
+                        val notice = queue.emptyNotice(revisit, regionalOnly, query.isNotBlank())
+                        Column {
+                            Text(notice.message,
+                                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                                style = MaterialTheme.typography.bodyMedium)
+                            notice.switchToRevisit?.let { target ->
+                                TextButton(onClick = { revisit = target }) {
+                                    Text(if (target) "Показать открывавшиеся материалы" else "Показать новые материалы")
+                                }
+                            }
+                        }
                     }
                     items(rows, key = { it.article.id }) { entry ->
                         TextButton(onClick = { onOpen(entry) }, modifier = Modifier.fillMaxWidth()) {
