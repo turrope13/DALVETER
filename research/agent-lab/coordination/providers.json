@@ -1,0 +1,79 @@
+{
+  "gemini": {
+    "channel": "manual",
+    "parallel": 10,
+    "docs": "https://ai.google.dev/gemini-api/docs/pricing",
+    "activation": "NOT_RUN",
+    "automated_api": false
+  },
+  "qwen": {
+    "channel": "manual",
+    "parallel": 10,
+    "docs": "https://qwenlm.github.io/qwen-code-docs/en/users/configuration/auth/",
+    "activation": "NOT_RUN",
+    "automated_api": false
+  },
+  "deepseek": {
+    "channel": "manual",
+    "parallel": 10,
+    "docs": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "activation": "NOT_RUN",
+    "automated_api": false
+  },
+  "grok": {
+    "channel": "manual",
+    "parallel": 5,
+    "docs": "https://docs.x.ai/",
+    "activation": "NOT_RUN",
+    "automated_api": false
+  },
+  "mistral": {
+    "channel": "manual",
+    "parallel": 3,
+    "docs": "https://docs.mistral.ai/",
+    "activation": "NOT_RUN",
+    "automated_api": false
+  },
+  "claude": {
+    "channel": "manual",
+    "parallel": 3,
+    "docs": "https://docs.anthropic.com/",
+    "activation": "NOT_RUN",
+    "automated_api": false
+  },
+  "codex": {
+    "channel": "manual",
+    "parallel": 2,
+    "docs": "https://developers.openai.com/codex/",
+    "activation": "NOT_RUN",
+    "automated_api": false
+  },
+  "chatgpt": {
+    "channel": "manual",
+    "parallel": 2,
+    "docs": "https://chatgpt.com/",
+    "activation": "NOT_RUN",
+    "automated_api": false
+  },
+  "arena": {
+    "channel": "manual",
+    "parallel": 3,
+    "docs": "https://arena.ai/",
+    "activation": "NOT_RUN",
+    "automated_api": false
+  },
+  "local-opencode": {
+    "channel": "manual",
+    "parallel": 1,
+    "docs": "../README.md",
+    "activation": "NOT_RUN",
+    "automated_api": false
+  },
+  "dot": {
+    "channel": "manual",
+    "parallel": 1,
+    "docs": "../README.md",
+    "activation": "NOT_RUN",
+    "automated_api": false
+  }
+}

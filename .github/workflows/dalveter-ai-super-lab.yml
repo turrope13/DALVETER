@@ -1,0 +1,35 @@
+name: DALVETER AI Super Lab coordination
+on:
+  push:
+    branches: [development/ai-super-lab-dot-20261217]
+    paths:
+      - 'research/agent-lab/coordination/**'
+      - '.github/workflows/dalveter-ai-super-lab.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '13,43 * * * *'
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-ai-super-lab-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  coordination:
+    if: github.event.repository.visibility == 'public'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Offline regression
+        run: python3 -m unittest discover -s research/agent-lab/coordination -p 'test_*.py' -v
+      - name: Existing agent-kit audit
+        run: python3 research/audit_agent_kit.py
+      - name: Bounded GitHub summary
+        if: github.event_name != 'push'
+        run: |
+          python3 research/agent-lab/coordination/github_report.py > "$RUNNER_TEMP/lab-summary.json"
+          printf '## DALVETER public activity (not agent liveness)\n\n```json\n' >> "$GITHUB_STEP_SUMMARY"
+          cat "$RUNNER_TEMP/lab-summary.json" >> "$GITHUB_STEP_SUMMARY"
+          printf '\n```\n' >> "$GITHUB_STEP_SUMMARY"
