@@ -111,6 +111,16 @@ class PersonalTrackSession private constructor(private val store: PersonalTrackS
             PersonalTrackSession(store, newId, recorder, copy)
         }
 
+        /** Foreground entry: admit the first valid fix before publishing any file. */
+        internal fun startWithFirstFix(
+            store: PersonalTrackStore, id: String, fix: PersonalTrackFix, nowNanos: Long
+        ): PersonalTrackSession? {
+            val recorder = PersonalTrackRecorder()
+            if (recorder.observe(fix, nowNanos) != PersonalTrackDecision.RECORDED) return null
+            val saved = store.save(id, recorder.snapshot(), null)
+            return PersonalTrackSession(store, id, recorder, saved).apply { flushNextPoint = false }
+        }
+
         /** Creates a new ID only; old snapshots can be viewed but never resumed implicitly. */
         fun start(store: PersonalTrackStore, id: String, maxPoints: Int = 10_000): PersonalTrackSession {
             val recorder = PersonalTrackRecorder(maxPoints)
