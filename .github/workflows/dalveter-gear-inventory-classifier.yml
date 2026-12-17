@@ -5,6 +5,7 @@ on:
     paths:
       - 'app/src/main/java/ru/dikora/app/data/gear/GearInventoryAnalytics.kt'
       - 'scripts/local/GearInventoryAnalyticsChecks.kt'
+      - 'scripts/local/check-gear-inventory-analytics.sh'
       - '.github/workflows/dalveter-gear-inventory-classifier.yml'
 permissions:
   contents: read
@@ -23,9 +24,7 @@ jobs:
           git rev-parse HEAD
           kotlinc -version
           bash scripts/local/check-gear-review.sh
-          gear=app/src/main/java/ru/dikora/app/data/gear
-          kotlinc -jvm-target 17 "$gear/../core/LocalTextQuery.kt" "$gear/GearModels.kt" "$gear/GearCare.kt" "$gear/../core/StoredNumbers.kt" "$gear/GearInventoryAnalytics.kt" 'scripts/local/GearInventoryAnalyticsChecks.kt' -include-runtime -d "$RUNNER_TEMP/gear-inventory.jar"
-          java -jar "$RUNNER_TEMP/gear-inventory.jar"
+          bash scripts/local/check-gear-inventory-analytics.sh
       - name: Verify no APK or AAB
         if: always()
         shell: bash

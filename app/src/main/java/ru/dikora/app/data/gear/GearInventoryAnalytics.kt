@@ -58,19 +58,36 @@ fun analyzeGearInventory(snapshot: GearSnapshot, reviewThrough: java.time.LocalD
     )
 }
 
+/** Classify in saved reference order with one confirmed inventory lookup per distinct ID. */
 internal fun classifyGearKitHealth(
     kit: GearKit,
     byId: Map<String, GearItem>,
     reviewThrough: java.time.LocalDate?
 ): GearKitHealth {
-    val ids = kit.itemIds.toSet()
-    return GearKitHealth(
-        kit.id, ids.size, ids - byId.keys,
-        ids.filter { byId[it]?.condition == GearCondition.REPAIR }.toSet(),
-        ids.filter { byId[it]?.condition == GearCondition.WORN }.toSet(),
-        ids.filter { byId[it]?.quantity == 0 }.toSet(),
-        if (reviewThrough == null) emptySet() else ids.filter { id ->
-            byId[id]?.care?.let { care -> listOfNotNull(care.expiresOn, care.serviceOn).any { it <= reviewThrough } } == true
-        }.toSet()
-    )
+    val seen = hashSetOf<String>()
+    val missing = linkedSetOf<String>()
+    val repair = linkedSetOf<String>()
+    val worn = linkedSetOf<String>()
+    val outOfStock = linkedSetOf<String>()
+    val dateReview = linkedSetOf<String>()
+    for (id in kit.itemIds) {
+        if (!seen.add(id)) continue
+        val row = byId[id]
+        if (row == null) {
+            missing += id
+            continue
+        }
+        when (row.condition) {
+            GearCondition.REPAIR -> repair += id
+            GearCondition.WORN -> worn += id
+            else -> Unit
+        }
+        if (row.quantity == 0) outOfStock += id
+        if (reviewThrough != null &&
+            (row.care.expiresOn?.let { it <= reviewThrough } == true ||
+                row.care.serviceOn?.let { it <= reviewThrough } == true)) {
+            dateReview += id
+        }
+    }
+    return GearKitHealth(kit.id, seen.size, missing, repair, worn, outOfStock, dateReview)
 }
