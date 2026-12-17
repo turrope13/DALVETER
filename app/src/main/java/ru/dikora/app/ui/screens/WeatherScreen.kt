@@ -542,25 +542,35 @@ fun WeatherScreen(
                     if (historyLocationId != null && places.count { it.id == historyLocationId } != 1) {
                         Text("Выбранное место недоступно. Сбрось фильтр.", color = MaterialTheme.colorScheme.error)
                     }
-                    WeatherDiaryStats(visible)
-                    if (visible.isEmpty()) {
-                        if (rows.isEmpty()) {
-                            WeatherEmptyState("Наблюдений пока нет", "Добавь личную запись. Приложение не подставит температуру или другие показатели автоматически.")
-                        } else {
-                            WeatherEmptyState("Наблюдения не найдены", "Поиск или фильтры скрывают сохранённые записи.") {
-                                DikoraSecondaryButton(onClick = ::resetDiaryFilters) { Text("Сбросить поиск и фильтры") }
+                    val from = historyFrom
+                    val to = historyTo
+                    if (from != null && to != null && from.isAfter(to)) {
+                        Text("Начальная дата позже конечной.", color = MaterialTheme.colorScheme.error)
+                        TextButton(onClick = {
+                            historyFrom = to
+                            historyTo = from
+                        }) { Text("Поменять даты местами") }
+                    } else {
+                        WeatherDiaryStats(visible)
+                        if (visible.isEmpty()) {
+                            if (rows.isEmpty()) {
+                                WeatherEmptyState("Наблюдений пока нет", "Добавь личную запись. Приложение не подставит температуру или другие показатели автоматически.")
+                            } else {
+                                WeatherEmptyState("Наблюдения не найдены", "Поиск или фильтры скрывают сохранённые записи.") {
+                                    DikoraSecondaryButton(onClick = ::resetDiaryFilters) { Text("Сбросить поиск и фильтры") }
+                                }
                             }
                         }
-                    }
-                    val focusedRow = visible.singleOrNull { it.id == focusedObservationId }
-                    focusedRow?.let { Text("Открыто из DALVETER AI · ${formatWeatherTime(it.observedAt)}", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary) }
-                    visible.sortedBy { if (it.id == focusedObservationId) 0 else 1 }.take(diaryLimit).forEach { row ->
-                        WeatherObservationCard(row, onEdit = { openObservationEditor(row) }, onDelete = { deleteTarget = row }, onFavorite = {
-                            applyWrite(repository.setObservationFavorite(row.id, !row.isFavorite, row), { snapshot = it })
-                        }, onOpenOuting = { row.outingId?.let { outingFilter = it; selectedSection = WeatherSection.OUTINGS } })
-                    }
-                    if (visible.size > diaryLimit) {
-                        TextButton(onClick = { diaryLimit += 30 }) { Text("Показать ещё · ${visible.size - diaryLimit}") }
+                        val focusedRow = visible.singleOrNull { it.id == focusedObservationId }
+                        focusedRow?.let { Text("Открыто из DALVETER AI · ${formatWeatherTime(it.observedAt)}", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary) }
+                        visible.sortedBy { if (it.id == focusedObservationId) 0 else 1 }.take(diaryLimit).forEach { row ->
+                            WeatherObservationCard(row, onEdit = { openObservationEditor(row) }, onDelete = { deleteTarget = row }, onFavorite = {
+                                applyWrite(repository.setObservationFavorite(row.id, !row.isFavorite, row), { snapshot = it })
+                            }, onOpenOuting = { row.outingId?.let { outingFilter = it; selectedSection = WeatherSection.OUTINGS } })
+                        }
+                        if (visible.size > diaryLimit) {
+                            TextButton(onClick = { diaryLimit += 30 }) { Text("Показать ещё · ${visible.size - diaryLimit}") }
+                        }
                     }
                 }
                 WeatherSection.OUTINGS -> {
