@@ -19,6 +19,11 @@ fun main(args: Array<String>) {
     fun bad(body: String) = check(runCatching { read(body) }.isFailure)
     fun fix(t: Long, lat: Double = 55.0, lon: Double = 37.0) = PersonalTrackFix(PlaceCoordinates(lat,lon),t,5f)
     fun snapshot(vararg segments: List<PersonalTrackFix>) = PersonalTrackSnapshot(segments.toList(),segments.sumOf { it.size },0.0,false,false)
+    test("CDATA title and comment preserve literal declaration markers") {
+        val d = read("<!-- literal <!ENTITY is comment text -->" +
+            track("<name><![CDATA[Трек <!DOCTYPE не декларация]]></name>",seg(pt())))
+        check(d.tracks.single().name == "Трек <!DOCTYPE не декларация")
+    }
     test("multiple tracks and segments never bridged") {
         val d = read(track("<name>Первый</name>",seg(pt(),pt("55","38")),seg(pt("70","100")))+track(seg(pt("80","-180"))))
         check(d.tracks.size==2 && d.pointCount==4 && d.tracks[0].name=="Первый" && d.tracks[1].name=="Трек 2")
