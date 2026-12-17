@@ -2,9 +2,10 @@ package ru.dikora.app.ui.screens
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
-import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.SaveableStateHolder
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import ru.dikora.app.data.gear.GearKit
@@ -14,15 +15,19 @@ internal const val GEAR_KIT_NEW_DRAFT_KEY = "gear-kit:create"
 internal fun gearKitEditDraftKey(id: String) = "gear-kit:edit:$id"
 
 @Composable
-internal fun rememberGearKitDraftRetention(): GearKitDraftRetention = remember { GearKitDraftRetention() }
+internal fun rememberGearKitDraftRetention(): GearKitDraftRetention {
+    val saved = rememberSaveableStateHolder()
+    return remember(saved) { GearKitDraftRetention(saved) }
+}
 
-internal class GearKitDraftRetention {
+/** Temporary catalog errors may hide a kit dialog without ending its editing session. */
+internal class GearKitDraftRetention(private val saved: SaveableStateHolder) {
     @Composable
     fun Content(sessionKey: String, catalogReady: Boolean, body: @Composable () -> Unit) {
-        if (catalogReady) key(sessionKey) { body() }
+        if (catalogReady) saved.SaveableStateProvider(sessionKey, content = body)
     }
 
-    fun discard(sessionKey: String) = Unit
+    fun discard(sessionKey: String) = saved.removeState(sessionKey)
 }
 
 internal data class GearKitEditorDraftState(
