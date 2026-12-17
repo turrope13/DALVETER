@@ -18,4 +18,4 @@ Exact copied blobs:
 - `research/agent-lab/coordination/orchestrator.py`: `64986a946d9ab80adb3a540c0cfd2247002216d5`
 - `research/agent-lab/coordination/test_mcp_gateway.py`: `8521cb54a547d9656a18638d55659ca6fe2b8f22`
 
-**PENDING** one normal existing public standard-runner lab coordination proof. No scoped donor workflow, private ledger, secret credentials, model calls, APK/AAB, upload, workload dispatch, paid spend, release or main. This is not an update to #220.
+**PASS** [50023503117/job154202695119](https://github.com/turrope13/DALVETER/actions/runs/50023503117/job/154202695119) on exact `a14f323a45b75f059e493bcac6a461d8468b9e02`: 55/55 tests, including five dashboard, five recovery and sixteen Gateway tests, existing audit and actual bounded Markdown summary PASS. Artifact list empty. No scoped donor workflow, private ledger, secret credentials, model calls, APK/AAB, upload, workload dispatch, paid spend, release or main. This is not an update to #220.
