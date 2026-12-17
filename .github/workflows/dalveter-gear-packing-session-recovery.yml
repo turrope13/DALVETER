@@ -29,7 +29,19 @@ jobs:
         run: |
           set -euo pipefail
           git rev-parse HEAD
-          args=(--no-daemon --console=plain -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 :app:testDebugUnitTest --tests ru.dikora.app.ui.GearPackingSessionRecoveryUiTest)
+          cat > "$RUNNER_TEMP/gear-compose-test-memory.gradle" <<'GRADLE'
+          gradle.projectsEvaluated {
+              allprojects {
+                  tasks.withType(org.gradle.api.tasks.testing.Test).configureEach {
+                      if (name == 'testDebugUnitTest') {
+                          maxHeapSize = '1280m'
+                          maxParallelForks = 1
+                      }
+                  }
+              }
+          }
+          GRADLE
+          args=(--init-script "$RUNNER_TEMP/gear-compose-test-memory.gradle" --no-daemon --console=plain -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 :app:testDebugUnitTest --tests ru.dikora.app.ui.GearPackingSessionRecoveryUiTest)
           bash gradlew "${args[@]}" --dry-run | tee "$RUNNER_TEMP/planner-tasks.txt"
           grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/planner-tasks.txt"
           if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/planner-tasks.txt"; then exit 1; fi
