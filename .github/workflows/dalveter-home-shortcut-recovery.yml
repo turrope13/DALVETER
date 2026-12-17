@@ -6,6 +6,7 @@ on:
       - '.github/workflows/dalveter-home-shortcut-recovery.yml'
       - 'app/src/main/java/ru/dikora/app/ui/screens/WorkspaceShortcutPanel.kt'
       - 'app/src/test/java/ru/dikora/app/ui/WorkspaceShortcutRecoveryTest.kt'
+      - 'app/src/main/java/ru/dikora/app/data/core/WorkspaceShortcuts.kt'
 permissions:
   contents: read
 jobs:
@@ -23,7 +24,7 @@ jobs:
         run: |
           set -euo pipefail
           git rev-parse HEAD
-          args=(--no-daemon --console=plain -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 :app:testDebugUnitTest --tests ru.dikora.app.ui.WorkspaceShortcutRecoveryTest)
+          args=(--no-daemon --console=plain -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 :app:testDebugUnitTest --tests ru.dikora.app.ui.WorkspaceShortcutRecoveryTest --tests ru.dikora.app.data.core.WorkspaceCustomizationTest --tests ru.dikora.app.data.core.WorkspaceDensityTest --tests ru.dikora.app.data.core.WorkspaceShortcutsTest)
           bash gradlew "${args[@]}" --dry-run | tee "$RUNNER_TEMP/planner-tasks.txt"
           grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/planner-tasks.txt"
           if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/planner-tasks.txt"; then exit 1; fi
@@ -40,7 +41,7 @@ jobs:
           from pathlib import Path
           from xml.etree import ElementTree as ET
           root=Path('app/build/test-results/testDebugUnitTest')
-          suites=('ru.dikora.app.ui.WorkspaceShortcutRecoveryTest',)
+          suites=('ru.dikora.app.ui.WorkspaceShortcutRecoveryTest', 'ru.dikora.app.data.core.WorkspaceCustomizationTest', 'ru.dikora.app.data.core.WorkspaceDensityTest', 'ru.dikora.app.data.core.WorkspaceShortcutsTest')
           for suite in suites:
               s=ET.parse(root / f'TEST-{suite}.xml').getroot()
               print(suite, {k:s.get(k) for k in ('tests','failures','errors','skipped')})
