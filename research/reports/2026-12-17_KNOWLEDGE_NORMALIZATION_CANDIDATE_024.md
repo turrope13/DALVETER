@@ -1,0 +1,7 @@
+# DALVETER — candidate 024: collection search normalization
+
+Based on verified #200 app `c19d4c42a5fdfb05d25bcdb9bf0a9c492c21782c` and docs `3e66316ee6ac7ef364b41e97b4af66cb9d5c2895`. Three exact donor paths from [#199](https://github.com/turrope13/DALVETER/pull/199): KnowledgeCollectionBrowse.kt (CollectionBrowseSnapshot), deterministic normalization test and [donor report](2026-12-17_KNOWLEDGE_COLLECTION_NORMALIZATION_001.md). All parent blob identities verified against #200; app/test exact `2b49abe4833f340412fad3f8b80a88d6b28430de` and [targeted 13/13 PASS](https://github.com/turrope13/DALVETER/actions/runs/49977925647/job/154051786646). No donor workflow.
+
+Search keeps prior saved ID lookup (including unresolved entries), normalized grammar and all matching fields, article order and eligibility/withdrawn/filter logic. Lazy per-snapshot cache is not allocated for blank search; bounded by 2,048 fields and 65,536 total code units. Longer-than-512-code-unit fields and cap-exhausted misses are normalized and matched normally, not dropped. This is a deterministic work-reduction test, not a measured device performance claim. No catalog, storage, user data, network, parser, restore or permissions change.
+
+**PENDING** exact existing guarded package-free Android JVM/Lint and host; single added push branch literal. Separate ARM64 parity [49978572304](https://github.com/turrope13/DALVETER/actions/runs/49978572304) belongs to #200 only. No pixel/stream donor, device/native, APK/AAB, costs, merge, main or release.

@@ -1,3 +1,9 @@
+# DALVETER — candidate 024 (integration pending)
+
+`validation/knowledge-normalization-candidate-20261217`: bounded, lazy Knowledge collection matching with exact fallback and saved order/IDs. [Evidence](reports/2026-12-17_KNOWLEDGE_NORMALIZATION_CANDIDATE_024.md). Combined package-free JVM/Lint and host **PENDING**. Last green #200 `c19d4c42a5fdfb05d25bcdb9bf0a9c492c21782c`.
+
+---
+
 # DALVETER — candidate 023 (source-only PASS)
 
 `validation/backup-invalid-preview-candidate-20261217`: accurate read-only status for rejected backup previews. Public restoration remains blocked. [Donor and proof scope](reports/2026-12-17_BACKUP_INVALID_PREVIEW_CANDIDATE_023.md). **PASS** exact `c19d4c42a5fdfb05d25bcdb9bf0a9c492c21782c`: [combined Android JVM/Lint and host](https://github.com/turrope13/DALVETER/actions/runs/49977370644). 1,440 JVM passed, 1 skipped, 0 failed; Android Lint 0 errors/fatal, 134 warnings, 31 information. Host PASS: navigation 51, map/field 43, CONNECT 225, fake MET 6, unified 011/012 21/26, Python 10. Source-only task graph and package absence passed. [Evidence ZIP](https://github.com/turrope13/DALVETER/actions/runs/49977370644/artifacts/17080364632) exact SHA confirmed in Actions metadata; counts confirmed from runner logs. No device/native or release proof; public restore remains disabled.
