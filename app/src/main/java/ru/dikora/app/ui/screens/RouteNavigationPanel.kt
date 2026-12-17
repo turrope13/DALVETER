@@ -58,7 +58,11 @@ internal fun RouteNavigationPanel(route: SavedRoute) {
     fun requestFix() {
         if (gpsBusy || !expanded) return
         gpsBusy = true; gpsInfo = "Получение свежего GPS-фикса…"
-        latitude = ""; longitude = ""; gpsUncertainty = null; fixElapsed = null; fixExpired = false
+        // A previous GPS fix is not a fallback for a failed request. Manual coordinates are.
+        if (fixElapsed != null) {
+            latitude = ""; longitude = ""
+        }
+        gpsUncertainty = null; fixElapsed = null; fixExpired = false
         scope.launch {
             try {
                 val fix = gps.requestSingleFix()
