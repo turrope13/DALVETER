@@ -215,8 +215,15 @@ internal fun TrackRecordingPanel(
                             val current = session ?: run {
                                 val store = PersonalTrackStore(folder)
                                 val id = UUID.randomUUID().toString()
-                                if (request.sourceId == null) PersonalTrackSession.start(store, id)
-                                else PersonalTrackSession.continueCopy(store, request.sourceId,
+                                if (request.sourceId == null) {
+                                    ensureActive()
+                                    val first = PersonalTrackSession.startWithFirstFix(
+                                        store, id, observation, SystemClock.elapsedRealtimeNanos()
+                                    ) ?: return@withContext null
+                                    session = first
+                                    return@withContext first.status()
+                                }
+                                PersonalTrackSession.continueCopy(store, request.sourceId,
                                     requireNotNull(request.revision), id, request.started).apply { resume() }
                             }.also { session = it }
                             ensureActive()
