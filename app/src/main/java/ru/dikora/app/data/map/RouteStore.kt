@@ -187,6 +187,18 @@ class RouteStore internal constructor(private val prefs: SharedPreferences) {
         }
     }
 
+    /** Portable route-only document; leave the source planner sidecar and full snapshot intact. */
+    internal fun exportRouteTransferSnapshot(): Result<JSONObject> = synchronized(lock) {
+        runCatching {
+            val raw = prefs.getString("routes", null) ?: "{\"version\":1,\"routes\":[]}"
+            guardBackupJson(raw, '{')
+            val library = JSONObject(raw)
+            // Use the same strict schema as the receiving importer, rather than stripping unknown data.
+            decodeLibrary(library, forMutation = true)
+            JSONObject().put("schemaVersion", 1).put("library", library).put("planLinks", JSONObject())
+        }
+    }
+
     /** Read-only diagnosis of the current route library and its route references. */
     fun inspectIntegrity(existingPlanIds: Collection<String>? = null): Result<RouteIntegrityReport> = synchronized(lock) {
         runCatching {

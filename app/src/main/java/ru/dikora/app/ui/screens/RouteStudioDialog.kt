@@ -10,6 +10,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -55,15 +56,19 @@ fun RouteStudioDialog(places: List<PlaceEntry>, startNew: Boolean = false,
     LaunchedEffect(lastPage) { routePage = routePage.coerceIn(0, lastPage) }
     val visibleRoutes = remember(filteredRoutes, page) { filteredRoutes.drop(page * pageSize).take(pageSize) }
     var exportMessage by remember { mutableStateOf<String?>(null) }
+    var pendingLinkedJson by rememberSaveable { mutableStateOf<Boolean?>(null) }
     val exportPicker = androidx.activity.compose.rememberLauncherForActivityResult(
         androidx.activity.result.contract.ActivityResultContracts.CreateDocument("application/json")
     ) { uri ->
-        if (uri != null) {
+        val linked = pendingLinkedJson
+        pendingLinkedJson = null
+        if (uri != null && linked != null) {
             busy = true
             scope.launch {
                 try {
                     withContext(Dispatchers.IO) {
-                        val bytes = store.exportSnapshot().getOrThrow().toString().toByteArray(Charsets.UTF_8)
+                        val snapshot = if (linked) store.exportSnapshot() else store.exportRouteTransferSnapshot()
+                        val bytes = snapshot.getOrThrow().toString().toByteArray(Charsets.UTF_8)
                         require(bytes.size <= 4 * 1024 * 1024) { "Снимок превышает лимит импорта 4 МБ" }
                         val output = context.contentResolver.openOutputStream(uri, "wt")
                             ?: throw IllegalStateException("Не удалось открыть файл для записи")
@@ -74,12 +79,29 @@ fun RouteStudioDialog(places: List<PlaceEntry>, startNew: Boolean = false,
                         } ?: error("Не удалось открыть записанный файл для проверки")
                         check(observed.contentEquals(bytes)) { "Контрольное чтение не подтвердило экспорт." }
                     }
-                    exportMessage = "Файл маршрутов записан и проверен контрольным чтением"
+                    exportMessage = if (linked) "Диагностический JSON записан и проверен. Связи экспедиций не импортируются."
+                    else "JSON для переноса записан и проверен. Связи экспедиций в файл не включены."
                     error = null
                 } catch (e: kotlinx.coroutines.CancellationException) { throw e }
                 catch (e: Exception) { error = e.message ?: "Ошибка экспорта"; exportMessage = null }
                 finally { busy = false }
             }
+        } else {
+            busy = false
+            if (uri != null) error = "Тип экспорта не удалось восстановить. Повторите выбор файла."
+        }
+    }
+    fun launchRouteJsonExport(includePlanLinks: Boolean) {
+        exportMessage = null
+        error = null
+        pendingLinkedJson = includePlanLinks
+        busy = true
+        try {
+            exportPicker.launch(if (includePlanLinks) "dalveter-routes-diagnostics.json" else "dalveter-routes.json")
+        } catch (cancelled: kotlinx.coroutines.CancellationException) {
+            pendingLinkedJson = null; busy = false; throw cancelled
+        } catch (_: Exception) {
+            pendingLinkedJson = null; busy = false; error = "Не удалось открыть выбор файла JSON"
         }
     }
     // Export only an explicitly selected saved route; never modify the local library.
@@ -263,7 +285,11 @@ fun RouteStudioDialog(places: List<PlaceEntry>, startNew: Boolean = false,
                         }
                     }
                 }
-                OutlinedButton(onClick = { exportMessage = null; exportPicker.launch("dalveter-routes.json") }, enabled = !busy && routes != null) { DalveterAssetIcon(R.drawable.dv_action_download, Modifier.size(18.dp), tint = LocalContentColor.current); Spacer(Modifier.width(4.dp)); Text("Экспорт JSON маршрутов") }
+                OutlinedButton(onClick = { launchRouteJsonExport(false) }, enabled = !busy && routes != null,
+                    modifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.touchTarget)) { Text("Экспорт JSON для переноса") }
+                Text("Маршруты и остановки без связей с экспедициями. Связи на этом устройстве сохраняются.", style = MaterialTheme.typography.bodySmall)
+                OutlinedButton(onClick = { launchRouteJsonExport(true) }, enabled = !busy && routes != null,
+                    modifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.touchTarget)) { Text("Диагностический JSON со связями") }
                 OutlinedButton(onClick = { importPicker.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) }, enabled = !busy && routes != null) { DalveterAssetIcon(R.drawable.dv_action_upload, Modifier.size(18.dp), tint = LocalContentColor.current); Spacer(Modifier.width(4.dp)); Text("Проверить JSON маршрутов") }
                 OutlinedButton(onClick = { routeDocumentNotice = null; gpxImportPicker.launch(arrayOf("application/gpx+xml", "application/xml", "text/xml", "application/octet-stream", "text/plain")) }, enabled = !busy && routes != null, modifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.touchTarget)) { DalveterAssetIcon(R.drawable.dv_action_upload, Modifier.size(18.dp), tint = LocalContentColor.current); Spacer(Modifier.width(4.dp)); Text("Импорт GPX") }
                 Text("Один маршрут или трек с одним сегментом, GPX 1.1. Сначала просмотр, затем сохранение.", style = MaterialTheme.typography.bodySmall)
