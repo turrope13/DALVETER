@@ -1,3 +1,9 @@
+# DALVETER — черновик ресурсов при пересоздании
+
+Изолированный PR #263 · [Отчёт](reports/2026-12-17_PLANNER_RESOURCE_DRAFT_RECREATION_001.md) · `d8f815aa3ec8233436009d9f55192d053f309f7a`, [50095542408](https://github.com/turrope13/DALVETER/actions/runs/50095542408): 14/14. Android на телефоне не проверен; APK/AAB нет. Не переносить workflow.
+
+---
+
 # DALVETER №033 — общий исходниковый CI пройден
 
 Точный source `47080a375493409f2b74f50368edb7874de609a9`, [Actions 50087461411](https://github.com/turrope13/DALVETER/actions/runs/50087461411): 1 482 JVM PASS / 1 SKIP / 0 FAIL, Lint 0 errors/fatal / 134 warnings / 31 informational, host/provenance PASS и package-free gate PASS. [Первая параллельная интеграция](reports/2026-12-17_PARALLEL_PRODUCT_CANDIDATE_033.md): семь продуктовых исправлений. Релиз, физическое устройство и APK/AAB NOT_RUN для этого SHA. Ранее переданный APK №032 не изменён.
