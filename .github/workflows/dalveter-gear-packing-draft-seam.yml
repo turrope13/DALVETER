@@ -24,7 +24,7 @@ jobs:
           git rev-parse HEAD
           kotlinc -version
           src=app/src/main/java/ru/dikora/app/data
-          kotlinc -jvm-target 17 "$src/core/LocalTextQuery.kt" "$src/core/StoredNumbers.kt" "$src/gear/GearModels.kt" "$src/gear/GearCare.kt" "$src/gear/GearPackCalculator.kt" "$src/gear/GearPackingProgress.kt" "$src/gear/GearPackingDraft.kt" scripts/local/GearPackingDraftChecks.kt -include-runtime -d "$RUNNER_TEMP/gear-packing-draft.jar"
+          kotlinc -jvm-target 17 "$src/core/LocalTextQuery.kt" "$src/core/StoredNumbers.kt" "$src/gear/GearModels.kt" "$src/gear/GearCare.kt" "$src/gear/GearPackCalculator.kt" "$src/gear/GearPackingProgress.kt" "$src/gear/GearPackingDraft.kt" "$src/gear/GearGroupLoad.kt" scripts/local/GearPackingDraftChecks.kt -include-runtime -d "$RUNNER_TEMP/gear-packing-draft.jar"
           java -jar "$RUNNER_TEMP/gear-packing-draft.jar"
           bash scripts/local/check-gear-packing-progress.sh
           test ! -d app/build/outputs/apk
