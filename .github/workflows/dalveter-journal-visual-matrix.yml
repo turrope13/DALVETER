@@ -57,10 +57,17 @@ jobs:
           from pathlib import Path
           from struct import unpack
           from xml.etree import ElementTree
-          directory = Path(os.environ['RUNNER_TEMP']) / 'dalveter-journal-captures/planner-gear'
+          directory = Path(os.environ['RUNNER_TEMP']) / 'dalveter-journal-captures/journal'
           xml = ElementTree.parse('app/build/test-results/testDebugUnitTest/TEST-ru.dikora.app.ui.JournalVisualMatrixTest.xml').getroot()
           print('JOURNAL_VISUAL_TESTS', {k: xml.get(k) for k in ('tests', 'failures', 'errors', 'skipped')})
           tests = [c.get('name') for c in xml.iter('testcase')]
+          for c in xml.iter('testcase'):
+              print(c.get('name'), 'PASS' if not len(c) else 'NOT_PASS')
+              for failure in c.findall('failure'):
+                  print((failure.get('message') or '')[:3000])
+          for evidence in sorted(directory.glob('*overflow.txt')):
+              if violations := evidence.read_text().strip():
+                  print('OVERFLOW', evidence.name, violations)
           assert set(tests) == {'emptyLight', 'emptyDark', 'activeLight', 'activeDark'}, tests
           seen = {}
           overflow = 0
