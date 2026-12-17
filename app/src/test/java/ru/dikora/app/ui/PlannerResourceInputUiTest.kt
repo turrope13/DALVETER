@@ -84,14 +84,27 @@ class PlannerResourceInputUiTest {
         compose.runOnIdle { assertNull(receipt) }
     }
 
-    private fun open(restoration: StateRestorationTester? = null) {
+    @Test fun oldDraftDoesNotOverwriteAChangedStoredProfileOnRecreation() {
+        val restoration = StateRestorationTester(compose)
+        var stored = TripResourceProfile(participants = 2)
+        open(restoration) { stored }
+        compose.onNode(participants).performScrollTo().performTextReplacement("4")
+        compose.onNodeWithText("Сохранить параметры ресурсов").assertIsEnabled()
+        compose.runOnIdle { stored = TripResourceProfile(participants = 3) }
+        restoration.emulateSavedInstanceStateRestore()
+        compose.onNode(participants).assertTextContains("3")
+        compose.onNodeWithText("Сохранить параметры ресурсов").assertIsNotEnabled()
+        compose.runOnIdle { assertNull(receipt) }
+    }
+
+    private fun open(restoration: StateRestorationTester? = null, stored: () -> TripResourceProfile? = { null }) {
         val row = PlannerPlan("synthetic", "Синтетический план", PlannerTripType.REST,
             1_700_000_000_000L, 60, null, "", "", PlannerStatus.PLANNED,
             emptyList(), emptyList(), emptyList(), 1L, 1L)
         val content: @androidx.compose.runtime.Composable () -> Unit = {
             DikoraTheme(darkTheme = false) {
                 Column(Modifier.verticalScroll(rememberScrollState())) {
-                    PlannerResourcePanel(row, saving = false) { profile, _ -> receipt = profile }
+                    PlannerResourcePanel(row.copy(resourceProfile = stored()), saving = false) { profile, _ -> receipt = profile }
                 }
             }
         }
