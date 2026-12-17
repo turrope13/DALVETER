@@ -1,3 +1,9 @@
+# DALVETER — резервное копирование: preview не выдаёт частичный охват за полный
+
+[Отчёт](reports/2026-12-17_BACKUP_PREVIEW_COVERAGE_001.md) · [черновик #259](https://github.com/turrope13/DALVETER/pull/259). Exact `683c2716a5fa8702139acc002c2d1884ab7ce8ba`: 4/4 package-free JVM/Robolectric PASS. Только donor; общий кандидат и телефон NOT_RUN, восстановление заблокировано.
+
+---
+
 # DALVETER — candidate 032 (source CI pending)
 
 [Integration report](reports/2026-12-17_INTEGRATED_GPX_PLANNER_CANDIDATE_032.md). Exact Planner donor GREEN with GPX receipt preserved; aggregate CI must pass on this candidate before any controlled test APK. Candidate 031 evidence below remains valid only on its previous SHA.
