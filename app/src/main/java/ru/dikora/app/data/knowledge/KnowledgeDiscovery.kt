@@ -40,17 +40,30 @@ internal fun boundedKnowledgeTypoDistance(
     return previous[b.length]
 }
 
+/** Sorted top-K unique keys, at most ten candidates. No full candidate pool or final sort. */
 internal class KnowledgeSuggestionCandidates(private val limit: Int) {
+    init { require(limit in 1..10) }
+
     private data class Candidate(val display: String, val key: String, val distance: Int)
     private val ranking = compareBy<Candidate> { it.distance }.thenBy { it.key }.thenBy { it.display }
-    private val candidates = mutableListOf<Candidate>()
+    private val candidates = ArrayList<Candidate>(limit)
     internal val retainedCount: Int get() = candidates.size
 
     fun offer(display: String, key: String, distance: Int) {
-        candidates += Candidate(display, key, distance)
+        val candidate = Candidate(display, key, distance)
+        val sameKey = candidates.indexOfFirst { it.key == key }
+        if (sameKey >= 0) {
+            if (ranking.compare(candidate, candidates[sameKey]) >= 0) return
+            candidates.removeAt(sameKey)
+        }
+        val position = candidates.binarySearch(candidate, ranking).let { if (it >= 0) it else -it - 1 }
+        if (position == limit) return
+        // Discard the tail first so even a replacement never grows the list above the limit.
+        if (candidates.size == limit) candidates.removeAt(limit - 1)
+        candidates.add(position, candidate)
     }
 
-    fun displays(): List<String> = candidates.sortedWith(ranking).distinctBy { it.key }.take(limit).map { it.display }
+    fun displays(): List<String> = candidates.map { it.display }
 }
 
 /** Offers text-query alternatives, never silently substitutes a query or identifies a species. */

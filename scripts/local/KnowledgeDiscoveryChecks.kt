@@ -92,5 +92,17 @@ fun main() {
     }
     println("TYPO_CANDIDATES offered=${variations.size} peak_retained=$peak limit=10")
     test("retained typo candidates bounded by result cap", peak <= 10 && retained.displays() == oracle(variations, 10))
+    data class Offered(val display: String, val key: String, val distance: Int)
+    val mixed = (0 until 500).map { i ->
+        Offered("variant-${i % 71}", "k-${i % 29}", 1 + (i / 9 % 2))
+    }
+    val mixedComparator = compareBy<Offered> { it.distance }.thenBy { it.key }.thenBy { it.display }
+    test("top-K matches distinct mixed ranking and late better duplicate", (1..10).all { cap ->
+        val buffer = KnowledgeSuggestionCandidates(cap)
+        val sample = mixed.shuffled(kotlin.random.Random(cap))
+        sample.forEach { buffer.offer(it.display, it.key, it.distance) }
+        buffer.retainedCount <= cap && buffer.displays() ==
+            sample.sortedWith(mixedComparator).distinctBy { it.key }.take(cap).map { it.display }
+    })
     println("$count knowledge discovery scenarios passed")
 }
