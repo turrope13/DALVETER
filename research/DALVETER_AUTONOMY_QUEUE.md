@@ -1,3 +1,8 @@
+## Проверенная база №051
+
+- Exact `5a3ec0517a99119b42f3269575acc9b5bb240c8c` [#359](https://github.com/turrope13/DALVETER/pull/359): [CI](https://github.com/turrope13/DALVETER/actions/runs/50181293961) 1626 PASS / 1 SKIP.
+- №052 `05608b64267870da0f99c3f884ea6d76731a9f9d` [#362](https://github.com/turrope13/DALVETER/pull/362): [CI 50183237096](https://github.com/turrope13/DALVETER/actions/runs/50183237096) `in_progress`. Не повышать до общего PASS.
+
 ## Проверенная база №050
 
 - Exact `bdc5431886f2f3f1dd1adf6abc26362aa3282684` [#356](https://github.com/turrope13/DALVETER/pull/356): [CI](https://github.com/turrope13/DALVETER/actions/runs/50179367541) 1625 PASS / 1 SKIP, Lint без errors/fatal.
