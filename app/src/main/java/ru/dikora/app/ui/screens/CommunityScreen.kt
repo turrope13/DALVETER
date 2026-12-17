@@ -66,7 +66,6 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -143,25 +142,29 @@ fun CommunityScreen(
     var region by remember { mutableStateOf("") }
     var interests by remember { mutableStateOf(setOf<CommunityInterest>()) }
     var profileVisibility by remember { mutableStateOf(CommunityProfileVisibility.DEVICE_ONLY) }
-    var editorOpen by remember { mutableStateOf(false) }
-    var editorDraft by remember { mutableStateOf<CommunityDraft?>(null) }
-    var editorBaseline by remember { mutableStateOf<CommunityEditorDraftBaseline?>(null) }
     var editorPhotos by remember { mutableStateOf<List<String>>(emptyList()) }
+    var pendingPhotoDiscards by remember { mutableStateOf<Set<String>>(emptySet()) }
+    var photoTarget by remember { mutableStateOf<CommunityPhotoTarget?>(null) }
+    val editorSession = rememberCommunityEditorSession {
+        editorPhotos.isEmpty() && pendingPhotoDiscards.isEmpty() && photoTarget == null
+    }
+    var editorOpen by editorSession.open
+    var editorDraft by editorSession.draft
+    var editorBaseline by editorSession.baseline
     var editorSaveState by remember { mutableStateOf("") }
     var editorSaveRevision by remember { mutableIntStateOf(0) }
-    var pendingPhotoDiscards by remember { mutableStateOf<Set<String>>(emptySet()) }
     val draftWriteMutex = remember { Mutex() }
     var previewDraft by remember { mutableStateOf<CommunityDraft?>(null) }
     var deleteDraft by remember { mutableStateOf<CommunityDraft?>(null) }
     var reportDialog by remember { mutableStateOf(false) }
     var pendingBlockedTopic by remember { mutableStateOf("") }
     var screenError by remember { mutableStateOf<String?>(null) }
-    var photoTarget by remember { mutableStateOf<CommunityPhotoTarget?>(null) }
 
     LaunchedEffect(initialOutingId, snapshot) {
         if (initialOutingId != null && snapshot != null) {
             val draft = CommunityDraft(outingId = initialOutingId)
             editorDraft = draft
+            editorSession.recoveringText = false
             editorBaseline = CommunityEditorDraftBaseline(draft.id, null)
             editorPhotos = emptyList()
             pendingPhotoDiscards = emptySet()
@@ -179,6 +182,7 @@ fun CommunityScreen(
             screenError = "Черновик COMMUNITY больше не найден. Сохранённая запись не изменена."
         } else {
             editorDraft = target
+            editorSession.recoveringText = false
             editorBaseline = CommunityEditorDraftBaseline(target.id, target)
             editorPhotos = target.photoFileNames
             pendingPhotoDiscards = emptySet()
@@ -243,6 +247,7 @@ fun CommunityScreen(
     fun openNewDraft() {
         val draft = CommunityDraft()
         editorDraft = draft
+        editorSession.recoveringText = false
         editorBaseline = CommunityEditorDraftBaseline(draft.id, null)
         editorPhotos = emptyList()
         pendingPhotoDiscards = emptySet()
@@ -252,6 +257,7 @@ fun CommunityScreen(
     }
     fun openEditDraft(draft: CommunityDraft) {
         editorDraft = draft
+        editorSession.recoveringText = false
         editorBaseline = CommunityEditorDraftBaseline(draft.id, draft)
         editorPhotos = draft.photoFileNames
         pendingPhotoDiscards = emptySet()
@@ -631,6 +637,7 @@ fun CommunityScreen(
     if (editorOpen && editorDraft != null) {
         CommunityDraftEditorDialog(
             initial = editorDraft!!,
+            recoveringText = editorSession.recoveringText,
             photoFileNames = editorPhotos,
             references = references,
             error = screenError,
@@ -752,25 +759,25 @@ private fun CommunityDraftCard(draft: CommunityDraft, references: List<Community
 
 @Composable
 private fun CommunityDraftEditorDialog(
-    initial: CommunityDraft, photoFileNames: List<String>, references: List<CommunityReference>, error: String?, saveState: String,
+    initial: CommunityDraft, recoveringText: Boolean, photoFileNames: List<String>, references: List<CommunityReference>, error: String?, saveState: String,
     onDismiss: () -> Unit, onSaveState: (String) -> Unit, onAutoSave: (CommunityDraft) -> Unit,
     onAddPhoto: () -> Unit, onRemovePhoto: (String) -> Unit, onSave: (CommunityDraft) -> Unit,
     onPrepare: (CommunityDraft, Boolean, Boolean) -> Unit
 ) {
     val context = LocalContext.current
-    var title by remember(initial.id) { mutableStateOf(initial.title) }
-    var body by remember(initial.id) { mutableStateOf(initial.body) }
-    var type by remember(initial.id) { mutableStateOf(initial.type) }
-    var tagsText by remember(initial.id) { mutableStateOf(initial.tags.joinToString(", ")) }
-    var happenedAt by remember(initial.id) { mutableStateOf(initial.happenedAt) }
-    var outingId by remember(initial.id) { mutableStateOf(initial.outingId) }
-    var mapPlaceId by remember(initial.id) { mutableStateOf(initial.mapPlaceId) }
-    var gearItemId by remember(initial.id) { mutableStateOf(initial.gearItemId) }
-    var gearKitId by remember(initial.id) { mutableStateOf(initial.gearKitId) }
-    var knowledgeId by remember(initial.id) { mutableStateOf(initial.knowledgeArticleId) }
-    var weatherId by remember(initial.id) { mutableStateOf(initial.weatherObservationId) }
-    var region by remember(initial.id) { mutableStateOf(initial.region) }
-    var disclosure by remember(initial.id) { mutableStateOf(initial.placeDisclosure) }
+    var title by rememberCommunityEditorInput(initial.id, initial.title)
+    var body by rememberCommunityEditorInput(initial.id, initial.body)
+    var type by rememberCommunityEditorInput(initial.id, initial.type)
+    var tagsText by rememberCommunityEditorInput(initial.id, initial.tags.joinToString(", "))
+    var happenedAt by rememberCommunityEditorInput(initial.id, initial.happenedAt)
+    var outingId by rememberCommunityEditorInput(initial.id, initial.outingId)
+    var mapPlaceId by rememberCommunityEditorInput(initial.id, initial.mapPlaceId)
+    var gearItemId by rememberCommunityEditorInput(initial.id, initial.gearItemId)
+    var gearKitId by rememberCommunityEditorInput(initial.id, initial.gearKitId)
+    var knowledgeId by rememberCommunityEditorInput(initial.id, initial.knowledgeArticleId)
+    var weatherId by rememberCommunityEditorInput(initial.id, initial.weatherObservationId)
+    var region by rememberCommunityEditorInput(initial.id, initial.region)
+    var disclosure by rememberCommunityEditorInput(initial.id, initial.placeDisclosure)
     var typeMenu by remember { mutableStateOf(false) }
     var disclosureMenu by remember { mutableStateOf(false) }
     var privacyReviewOpen by remember(initial.id) { mutableStateOf(false) }
@@ -785,12 +792,8 @@ private fun CommunityDraftEditorDialog(
     )
     val draftSnapshot = toDraft()
     val hasUnsavedChanges = !sameCommunityDraftContent(initial, draftSnapshot)
-    LaunchedEffect(initial.id, draftSnapshot) {
-        if (!hasUnsavedChanges) return@LaunchedEffect
-        onSaveState("Изменения ещё сохраняются…")
-        delay(700)
-        onAutoSave(draftSnapshot)
-    }
+    CommunityEditorAutosave(draftSnapshot, hasUnsavedChanges, recoveringText,
+        onPending = { onSaveState("Изменения ещё сохраняются…") }, onAutoSave = onAutoSave)
     fun requestClose() {
         if (hasUnsavedChanges) confirmClose = true else onDismiss()
     }
