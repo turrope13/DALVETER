@@ -35,5 +35,23 @@ fun main() {
     test("oversized optional fields") {
         check(listOf(parse(water=large), parse(food=large), parse(cost=large), parse(ws=large), parse(fs=large), parse(bs=large), parse(fixed=large)).all { it == null })
     }
+    test("participant input is never silently truncated") {
+        check(boundedExpeditionInput("10000") == "10000")
+        check(parse(people = boundedExpeditionInput("10000")) == null)
+    }
+    test("reserve input is never silently truncated") {
+        check(boundedExpeditionInput("1000") == "1000")
+        check(parse(reserve = boundedExpeditionInput("1000")) == null)
+    }
+    test("grouped maximum rate retains all digits") {
+        check(parseExpeditionRate(boundedExpeditionInput("1 000 000,0000")) == BigDecimal("1000000.0000"))
+        check(parseExpeditionRate(boundedExpeditionInput("1 000 000,00001")) == null)
+    }
+    test("oversized editor input is bounded but remains invalid") {
+        val raw = boundedExpeditionInput("1" + " ".repeat(100_000))
+        check(raw.length == MAX_RESOURCE_INPUT_LENGTH + 1)
+        check(parseExpeditionRate(raw) == null)
+        check(parse(ws = raw) == null)
+    }
     println("$count planner resource scenarios passed")
 }
