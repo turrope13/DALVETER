@@ -1,9 +1,0 @@
-{
-  "checks": [
-    "registry",
-    "provenance",
-    "research-tests",
-    "navigation",
-    "read-gate"
-  ]
-}

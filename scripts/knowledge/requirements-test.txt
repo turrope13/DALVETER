@@ -1,2 +1,0 @@
-# Pillow is required by fetch_commons.py; test runner uses an isolated virtualenv.
-Pillow==13.0.0
