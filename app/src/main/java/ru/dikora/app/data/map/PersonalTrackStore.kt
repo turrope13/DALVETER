@@ -7,7 +7,10 @@ import java.io.*
 import java.nio.ByteBuffer
 import java.nio.channels.FileChannel
 import java.nio.file.Files
+import java.nio.file.Path
+import java.nio.file.attribute.BasicFileAttributes
 import java.nio.file.LinkOption.NOFOLLOW_LINKS
+import java.nio.file.NoSuchFileException
 import java.nio.file.StandardCopyOption.ATOMIC_MOVE
 import java.nio.file.StandardCopyOption.REPLACE_EXISTING
 import java.nio.file.StandardOpenOption.CREATE
@@ -97,7 +100,14 @@ internal object PersonalTrackCodec {
 }
 
 /** Caller supplies an app-private directory, not external storage. All I/O belongs on an IO thread. */
-class PersonalTrackStore(directory: File) {
+class PersonalTrackStore internal constructor(
+    directory: File,
+    private val readInventoryAttributes: (Path) -> BasicFileAttributes
+) {
+    constructor(directory: File) : this(directory, {
+        Files.readAttributes(it, BasicFileAttributes::class.java, NOFOLLOW_LINKS)
+    })
+
     private val root = directory.canonicalFile
     private fun validId(id: String) = runCatching { UUID.fromString(id).toString() == id }.getOrDefault(false)
     private fun path(id: String): File {
@@ -142,8 +152,14 @@ class PersonalTrackStore(directory: File) {
         Files.newDirectoryStream(root.toPath(), "*.dvt").use { stream ->
             stream.mapNotNull { entry ->
                 val id = entry.fileName.toString().removeSuffix(".dvt")
-                if (!validId(id) || !Files.isRegularFile(entry, NOFOLLOW_LINKS)) null
-                else PersonalTrackEntry(id, Files.getLastModifiedTime(entry, NOFOLLOW_LINKS).toMillis())
+                if (!validId(id)) return@mapNotNull null
+                // One no-follow observation supplies both the type and timestamp.
+                val attributes = try {
+                    readInventoryAttributes(entry)
+                } catch (_: NoSuchFileException) {
+                    return@mapNotNull null // Entry disappeared after directory iteration.
+                }
+                if (attributes.isRegularFile) PersonalTrackEntry(id, attributes.lastModifiedTime().toMillis()) else null
             }.sortedWith(compareByDescending<PersonalTrackEntry> { it.modified }.thenBy { it.id })
         }
     }
