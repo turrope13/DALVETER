@@ -1,8 +1,8 @@
-# DALVETER — overnight candidate 011 (integration pending)
+# DALVETER — overnight candidate 011 (source-only PASS)
 
 `validation/overnight-offline-welcome-met-compass-20261217`: offline recents, Welcome save feedback, dormant MET safe dispatch plus backward-compatible synthetic fixtures, export regression-only tests, and monotonic Compass stale-reading handling. [Scope and donor evidence](reports/2026-12-17_OVERNIGHT_OFFLINE_WELCOME_MET_COMPASS_CANDIDATE_011.md).
 
-Status: **PENDING** one full candidate Android JVM/Lint + host, including unified 011+012 and fake-only MET. Last exact full source-only PASS #134 `d72208ec6a12409af3e285ddc792bc3394e0bd76`. MET is not registered/enabled. No packages, native/device claim, public restore, main edit or release.
+Status: **PASS** on exact application/source SHA `0dd73fee92e98cdf423521983094a4fe399df6d6`: [Android JVM/Lint](https://github.com/turrope13/DALVETER/actions/runs/49943369082/job/153936818612) 1,364 passed, 1 skipped, no failures; Lint 0 errors/fatal, 134 warnings and 32 informational findings. [Host](https://github.com/turrope13/DALVETER/actions/runs/49943369082/job/153936819188) PASS, including 21 Unified011, 26 Unified012, and reviewed fake-only MET scenarios. No package, native/device claim, public restore, main edit or release. MET remains NOT_CONFIGURED and disabled.
 
 ---
 
