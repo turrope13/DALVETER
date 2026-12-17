@@ -100,6 +100,9 @@ import ru.dikora.app.data.gear.GearFavoriteStore
 import ru.dikora.app.data.gear.GearMaintenanceEntry
 import ru.dikora.app.data.gear.GearMaintenanceLoadResult
 import ru.dikora.app.data.gear.GearMaintenanceStore
+import ru.dikora.app.data.gear.displayedGearMaintenanceDate
+import ru.dikora.app.data.gear.gearMaintenanceUtcDay
+import ru.dikora.app.data.gear.initialGearMaintenanceDate
 import ru.dikora.app.data.gear.GearDraft
 import ru.dikora.app.data.gear.parseGearCare
 import ru.dikora.app.data.gear.parseGearUnsignedInput
@@ -876,7 +879,7 @@ private fun GearItemDetailsDialog(
     var showMaintenanceEditor by rememberSaveable(item.id) { mutableStateOf(false) }
     var maintenanceSummary by rememberSaveable(item.id) { mutableStateOf("") }
     var maintenanceNotes by rememberSaveable(item.id) { mutableStateOf("") }
-    var maintenanceDate by rememberSaveable(item.id) { mutableLongStateOf(System.currentTimeMillis()) }
+    var selectedMaintenanceDate by rememberSaveable(item.id) { mutableLongStateOf(0L) }
     var showMaintenanceDatePicker by rememberSaveable(item.id) { mutableStateOf(false) }
     var maintenanceSaveError by rememberSaveable(item.id) { mutableStateOf<String?>(null) }
     var maintenanceSaving by remember(item.id) { mutableStateOf(false) }
@@ -950,7 +953,7 @@ private fun GearItemDetailsDialog(
                     maintenanceLoadError != null -> Text("История обслуживания недоступна: $maintenanceLoadError", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
                     maintenanceEntries.isEmpty() -> Text("В локальном журнале нет событий обслуживания.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     else -> maintenanceEntries.forEach { entry ->
-                        GearDetailLine(formatGearDate(entry.performedAt), entry.summary + if (entry.notes.isBlank()) "" else "\n${entry.notes}")
+                        GearDetailLine(formatGearMaintenanceDate(entry.performedAt), entry.summary + if (entry.notes.isBlank()) "" else "\n${entry.notes}")
                     }
                 }
                 maintenanceSaveError?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
@@ -968,6 +971,8 @@ private fun GearItemDetailsDialog(
         }
     )
     if (showMaintenanceEditor) {
+        val maintenanceDate = selectedMaintenanceDate.takeIf { it != 0L }
+            ?: initialGearMaintenanceDate(System.currentTimeMillis())
         AlertDialog(
             onDismissRequest = { showMaintenanceEditor = false },
             title = { Text("Записать обслуживание") },
@@ -975,7 +980,7 @@ private fun GearItemDetailsDialog(
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("Добавляется только новое подтверждённое событие. Заметки предмета не превращаются в историю.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     OutlinedButton(onClick = { showMaintenanceDatePicker = true }, modifier = Modifier.fillMaxWidth()) {
-                        DalveterAssetIcon(R.drawable.dv_action_calendar, contentDescription = null); Spacer(Modifier.width(6.dp)); Text("Дата: ${formatGearDate(maintenanceDate)}")
+                        DalveterAssetIcon(R.drawable.dv_action_calendar, contentDescription = null); Spacer(Modifier.width(6.dp)); Text("Дата: ${formatGearMaintenanceDate(maintenanceDate)}")
                     }
                     OutlinedTextField(value = maintenanceSummary, onValueChange = { maintenanceSummary = it }, label = { Text("Что сделано *") }, modifier = Modifier.fillMaxWidth(), minLines = 2)
                     OutlinedTextField(value = maintenanceNotes, onValueChange = { maintenanceNotes = it }, label = { Text("Дополнительные заметки") }, modifier = Modifier.fillMaxWidth(), minLines = 2)
@@ -984,13 +989,14 @@ private fun GearItemDetailsDialog(
             },
             confirmButton = {
                 TextButton(enabled = maintenanceSummary.isNotBlank() && !maintenanceSaving, onClick = {
-                    val normalizedDate = Instant.ofEpochMilli(maintenanceDate).atZone(ZoneOffset.UTC).toLocalDate().atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()
+                    val normalizedDate = gearMaintenanceUtcDay(maintenanceDate)
                     maintenanceSaving = true
                     maintenanceScope.launch {
                         val result = withContext(Dispatchers.IO) { maintenanceStore.add(item.id, normalizedDate, maintenanceSummary, maintenanceNotes) }
                         result.onSuccess {
                             maintenanceSummary = ""
                             maintenanceNotes = ""
+                            selectedMaintenanceDate = 0L
                             maintenanceSaveError = null
                             showMaintenanceEditor = false
                             onMaintenanceAdded()
@@ -1007,7 +1013,7 @@ private fun GearItemDetailsDialog(
                 onDismissRequest = { showMaintenanceDatePicker = false },
                 confirmButton = {
                     TextButton(onClick = {
-                        picker.selectedDateMillis?.let { maintenanceDate = it }
+                        picker.selectedDateMillis?.let { selectedMaintenanceDate = it }
                         showMaintenanceDatePicker = false
                     }) { Text("Готово") }
                 },
@@ -1354,3 +1360,6 @@ private fun gearCategoryResource(category: GearCategory): Int = when (category) 
     GearCategory.ELECTRONICS -> R.drawable.dv_outdoor_gear_powerbank
     GearCategory.OTHER -> R.drawable.dv_outdoor_gear_checklist
 }
+
+private fun formatGearMaintenanceDate(millis: Long): String = displayedGearMaintenanceDate(millis)
+    .format(java.time.format.DateTimeFormatter.ofPattern("dd.MM.yyyy", Locale("ru")))

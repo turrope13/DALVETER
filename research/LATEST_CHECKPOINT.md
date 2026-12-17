@@ -1,3 +1,17 @@
+# DALVETER №041 — общий CI пройден
+
+[Точный CI 50124138943](https://github.com/turrope13/DALVETER/actions/runs/50124138943), ревизия `ad27a3a5cf02040b3d4ce877ef4a6895928538cd`: **1579 PASS / 1 SKIP / 0 FAIL**, Android Lint: 0 ошибок/fatal, 134 предупреждения, 31 информационное; host/provenance и защита от упаковки PASS. Ни устройство, ни RuStore не проверялись.
+
+[Шесть исправлений и точные независимые проверки](reports/2026-12-17_PARALLEL_PRODUCT_CANDIDATE_041.md). Следующий рабочий исходник — точный проверенный №041. Нового APK/AAB нет.
+
+---
+
+# DALVETER №041 — общий CI ожидается
+
+[Шесть независимо проверенных исправлений](reports/2026-12-17_PARALLEL_PRODUCT_CANDIDATE_041.md). №040 остаётся общей проверенной базой до результата. Новые APK/AAB: NOT_RUN.
+
+---
+
 # DALVETER №040 — общий CI пройден
 
 **Итог №040:** точный исходник `74a21cd2f9b69116037624ca40bd641025a281d0`, [CI 50117432422](https://github.com/turrope13/DALVETER/actions/runs/50117432422) — **1565 PASS / 1 SKIP / 0 FAIL**, Android Lint 0 ошибок/fatal, 134 предупреждения, 31 информационное, host/provenance и запрет упаковки PASS. [Проверки и изменения](reports/2026-12-17_PARALLEL_PRODUCT_CANDIDATE_040.md). Физический телефон, APK/AAB, подпись и RuStore NOT_RUN.
