@@ -675,7 +675,7 @@ fun WeatherScreen(
 private fun forecastStatusDetail(result: WeatherForecastResult.Available): String = buildString {
     result.fallback?.let { appendLine(it.label) }
     if (result.fromCache) append("Локальный кэш · ")
-    append("Источник: ${result.forecast.sourceName} · получено ${formatWeatherTime(result.forecast.fetchedAt)}")
+    append("Источник: ${result.forecast.sourceName} · получено ${formatWeatherForecastTime(result.forecast.fetchedAt)}")
     append(" · ${forecastValidityLabel(result.forecast)} · ${result.forecast.attribution}")
 }
 
@@ -750,7 +750,7 @@ private fun WeatherEmptyState(title: String, body: String, action: (@Composable 
 private fun WeatherForecastPointCard(point: ru.dikora.app.data.weather.WeatherForecastPoint) {
     Card(Modifier.fillMaxWidth().padding(vertical = 3.dp), shape = DikoraTokens.cardRadius, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
         Column(Modifier.padding(12.dp)) {
-            Text(formatWeatherTime(point.time), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(formatWeatherForecastTime(point.time), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
             point.temperatureC?.let { temperature ->
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     DalveterAssetIcon(R.drawable.dv_weather_metric_temperature, Modifier.size(32.dp), tint = MaterialTheme.colorScheme.primary)
@@ -771,8 +771,8 @@ private fun WeatherForecastPointCard(point: ru.dikora.app.data.weather.WeatherFo
                 point.pressureHpa?.let { add(R.drawable.dv_weather_metric_pressure to "Давление: ${formatNumber(it)} гПа") }
                 point.cloudCoverPercent?.let { add(R.drawable.dv_weather_metric_cloud_cover to "Облачность: $it%") }
                 point.visibilityKm?.let { add(R.drawable.dv_weather_metric_visibility to "Видимость: ${formatNumber(it)} км") }
-                point.sunriseAt?.let { add(R.drawable.dv_weather_condition_sunrise to "Восход: ${formatWeatherTime(it)}") }
-                point.sunsetAt?.let { add(R.drawable.dv_weather_condition_sunset to "Закат: ${formatWeatherTime(it)}") }
+                point.sunriseAt?.let { add(R.drawable.dv_weather_condition_sunrise to "Восход: ${formatWeatherForecastTime(it)}") }
+                point.sunsetAt?.let { add(R.drawable.dv_weather_condition_sunset to "Закат: ${formatWeatherForecastTime(it)}") }
             }
             if (known.isEmpty() && point.temperatureC == null) Text("Источник не предоставил значений для этой точки времени.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             else known.forEach { (icon, label) -> WeatherMetricRow(icon, label) }
@@ -1035,6 +1035,17 @@ private fun WeatherPhotoPreview(fileName: String) {
 }
 
 private fun formatWeatherTime(timestamp: Long): String = DateTimeFormatter.ofPattern("dd.MM.yyyy · HH:mm", Locale("ru")).withZone(ZoneId.systemDefault()).format(Instant.ofEpochMilli(timestamp))
-private fun forecastValidityLabel(forecast: WeatherForecast): String = forecast.validUntil?.let { "действует до ${formatWeatherTime(it)}" } ?: "срок действия не указан"
+private val forecastTimeLabel = DateTimeFormatter.ofPattern("dd.MM.yyyy · HH:mm", Locale("ru"))
+private val forecastOffsetLabel = DateTimeFormatter.ofPattern("xxx", Locale.ROOT)
+
+internal fun formatWeatherForecastTime(timestamp: Long, zone: ZoneId = ZoneId.systemDefault()): String {
+    val time = Instant.ofEpochMilli(timestamp).atZone(zone)
+    val label = forecastTimeLabel.format(time)
+    return if (zone.rules.getValidOffsets(time.toLocalDateTime()).size > 1) {
+        "$label UTC${forecastOffsetLabel.format(time)}"
+    } else label
+}
+
+private fun forecastValidityLabel(forecast: WeatherForecast): String = forecast.validUntil?.let { "действует до ${formatWeatherForecastTime(it)}" } ?: "срок действия не указан"
 private fun formatWeatherDate(timestamp: Long): String = DateTimeFormatter.ofPattern("dd.MM.yyyy", Locale("ru")).withZone(ZoneId.systemDefault()).format(Instant.ofEpochMilli(timestamp))
 private fun formatNumber(number: Double?): String = number?.let { String.format(Locale.ROOT, "%.1f", it).trimEnd('0').trimEnd('.') } ?: "—"
