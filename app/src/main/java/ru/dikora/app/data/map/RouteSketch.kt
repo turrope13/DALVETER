@@ -28,14 +28,22 @@ fun routeSketch(stops: List<RouteStop>, returnToStart: Boolean): RouteSketch {
     val valid = stops.filter { it.id !in invalid }.mapNotNull { stop -> stop.coordinates?.let { stop.id to it } }
     if (valid.isEmpty()) return RouteSketch(emptyMap(), emptyList())
     fun positive(lon: Double) = (lon + 360.0) % 360.0
-    val sorted = valid.map { positive(it.second.longitude) }.sorted()
+    // At an exact pole every longitude represents the same point. It must not pick the
+    // wrap seam or widen the schematic. Draw it on the center of the nonpolar span.
+    val sorted = valid.asSequence().map { it.second }.filter { abs(it.latitude) < 90.0 }
+        .map { positive(it.longitude) }.sorted().toList()
     val cut = sorted.indices.maxByOrNull { i ->
         (if (i == sorted.lastIndex) sorted.first()+360.0 else sorted[i+1]) - sorted[i]
-    } ?: 0
-    val origin = sorted[(cut+1)%sorted.size]
+    }
+    val origin = cut?.let { sorted[(it + 1) % sorted.size] } ?: 0.0
+    fun wrapped(lon: Double) = (lon - origin + 360.0) % 360.0
+    val poleX = cut?.let { wrapped(sorted[it]) / 2.0 } ?: 0.0
     val middleLat = (valid.minOf { it.second.latitude } + valid.maxOf { it.second.latitude }) / 2
     val factor = if (abs(middleLat) == 90.0) 0.0 else cos(Math.toRadians(middleLat))
-    val points = valid.associate { (id, p) -> id to SketchPoint(((positive(p.longitude)-origin+360.0)%360.0)*factor, p.latitude) }
+    val points = valid.associate { (id, p) ->
+        val x = if (abs(p.latitude) == 90.0) poleX else wrapped(positive(p.longitude))
+        id to SketchPoint(x * factor, p.latitude)
+    }
     val lines = geometry.segments.filter { it.geometry != null }.map { it.fromId to it.toId }
         // If a world-spanning route crosses the chosen seam, do not draw a misleading long chord.
         .filter { (a,b) -> factor == 0.0 || abs(points.getValue(a).x-points.getValue(b).x) <= 180.0*factor + 1e-9 }

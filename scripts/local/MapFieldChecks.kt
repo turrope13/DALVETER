@@ -75,6 +75,32 @@ fun main() {
         check(abs(v.points.getValue("a").x-v.points.getValue("b").x)<1.0)
         check(v.lines.size==2)
     }
+    test("sketch polar longitude aliases are coincident on a dateline route") {
+        val route = listOf(s("east", 88.0, 179.5), s("west", 88.0, -179.5),
+            s("pole-a", 90.0, 0.0), s("pole-b", 90.0, 150.0))
+        val geometry = calculateRouteGeometry(route, false)
+        check(geometry.segments.last().geometry?.meters == 0.0)
+        val preview = routeSketch(route, false).fit(280.0, 160.0, 16.0)
+        check(preview.points.getValue("pole-a") == preview.points.getValue("pole-b")) {
+            "same exact pole drawn at two positions: ${preview.points.getValue("pole-a")} vs ${preview.points.getValue("pole-b")}"
+        }
+        check(preview.lines == listOf("east" to "west", "west" to "pole-a", "pole-a" to "pole-b"))
+    }
+    test("sketch is invariant when synthetic pole representation changes") {
+        val near = listOf(s("east", 87.0, 179.5), s("west", 87.0, -179.5))
+        for (lat in listOf(90.0, -90.0)) {
+            val local = near.map { it.copy(coordinates = it.coordinates!!.copy(latitude = if (lat > 0.0) 87.0 else -87.0)) }
+            val first = routeSketch(local + s("pole", lat, 0.0), true)
+            val second = routeSketch(local + s("pole", lat, -179.9), true)
+            check(first == second) { "arbitrary longitude changed polar sketch at latitude $lat" }
+        }
+    }
+    test("sketch keeps real longitude differences near but not exactly at the pole") {
+        val sketch = routeSketch(listOf(s("west", 89.999, -179.5), s("east", 89.999, 179.5)), false)
+        val separation = abs(sketch.points.getValue("east").x - sketch.points.getValue("west").x)
+        near(separation, kotlin.math.cos(Math.toRadians(89.999)), 1e-10)
+        check(separation > 0.0 && sketch.lines == listOf("west" to "east"))
+    }
     test("sketch excludes ambiguous and missing stops without bridging") {
         val v=routeSketch(listOf(s("a",0.0,0.0),RouteStop("b","b",null),s("c",1.0,1.0),s("c",2.0,2.0),s("d",3.0,3.0)),false)
         check(v.points.keys==setOf("a","d") && v.lines.isEmpty())
