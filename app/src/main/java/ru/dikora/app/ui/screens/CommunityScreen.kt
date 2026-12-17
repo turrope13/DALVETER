@@ -145,8 +145,9 @@ fun CommunityScreen(
     var editorPhotos by remember { mutableStateOf<List<String>>(emptyList()) }
     var pendingPhotoDiscards by remember { mutableStateOf<Set<String>>(emptySet()) }
     var photoTarget by remember { mutableStateOf<CommunityPhotoTarget?>(null) }
+    var draftPhotoCopies by remember { mutableIntStateOf(0) }
     val editorSession = rememberCommunityEditorSession {
-        editorPhotos.isEmpty() && pendingPhotoDiscards.isEmpty() && photoTarget == null
+        editorPhotos.isEmpty() && pendingPhotoDiscards.isEmpty() && photoTarget == null && draftPhotoCopies == 0
     }
     var editorOpen by editorSession.open
     var editorDraft by editorSession.draft
@@ -221,26 +222,33 @@ fun CommunityScreen(
     val photoPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         val target = photoTarget
         photoTarget = null
-        if (uri != null && target != null) scope.launch {
-            val copied = withContext(Dispatchers.IO) { repository.addPhoto(uri) }
-            if (copied.isFailure) {
-                screenError = copied.exceptionOrNull()?.message ?: "Не удалось добавить фото."
-            } else {
-                val fileName = copied.getOrThrow()
-                when (target) {
-                    CommunityPhotoTarget.PROFILE -> {
-                        val current = snapshot?.profile
-                        if (current == null) {
-                            screenError = "Профиль недоступен. Выбранное фото оставлено в локальном хранилище и не прикреплено."
-                        } else {
-                            val result = withContext(Dispatchers.IO) { repository.saveProfile(current.copy(avatarFileName = fileName)) }
-                            applyCommunityWrite(result, { updated -> snapshot = updated }, { screenError = "$it Выбранный файл сохранён и не удалён; повторно прочитай профиль перед новой попыткой." })
+        if (uri != null && target != null) {
+            if (target == CommunityPhotoTarget.DRAFT) draftPhotoCopies++
+            scope.launch {
+                try {
+                    val copied = withContext(Dispatchers.IO) { repository.addPhoto(uri) }
+                    if (copied.isFailure) {
+                        screenError = copied.exceptionOrNull()?.message ?: "Не удалось добавить фото."
+                    } else {
+                        val fileName = copied.getOrThrow()
+                        when (target) {
+                            CommunityPhotoTarget.PROFILE -> {
+                                val current = snapshot?.profile
+                                if (current == null) {
+                                    screenError = "Профиль недоступен. Выбранное фото оставлено в локальном хранилище и не прикреплено."
+                                } else {
+                                    val result = withContext(Dispatchers.IO) { repository.saveProfile(current.copy(avatarFileName = fileName)) }
+                                    applyCommunityWrite(result, { updated -> snapshot = updated }, { screenError = "$it Выбранный файл сохранён и не удалён; повторно прочитай профиль перед новой попыткой." })
+                                }
+                            }
+                            CommunityPhotoTarget.DRAFT -> {
+                                if (editorOpen && editorPhotos.size < CommunityPhotoStore.MAX_PHOTOS_PER_DRAFT) editorPhotos = (editorPhotos + fileName).distinct()
+                                else withContext(Dispatchers.IO) { repository.discardUnreferencedPhoto(fileName) }
+                            }
                         }
                     }
-                    CommunityPhotoTarget.DRAFT -> {
-                        if (editorOpen && editorPhotos.size < CommunityPhotoStore.MAX_PHOTOS_PER_DRAFT) editorPhotos = (editorPhotos + fileName).distinct()
-                        else withContext(Dispatchers.IO) { repository.discardUnreferencedPhoto(fileName) }
-                    }
+                } finally {
+                    if (target == CommunityPhotoTarget.DRAFT) draftPhotoCopies--
                 }
             }
         }

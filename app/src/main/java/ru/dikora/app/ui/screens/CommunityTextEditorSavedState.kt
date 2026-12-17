@@ -39,7 +39,7 @@ private fun communityTextSessionSaver(canRecoverText: () -> Boolean) =
             if (!editor.open.value || !canRecoverText() || draft == null || baseline == null ||
                 baseline.draftId != draft.id || anchor == null || anchor.id != draft.id ||
                 draft.photoFileNames.isNotEmpty() || anchor.photoFileNames.isNotEmpty() ||
-                anchor.status == CommunityDraftStatus.PUBLISHED
+                anchor.status == CommunityDraftStatus.PUBLISHED || !anchor.fitsExistingTextEditorBounds()
             ) emptyList()
             else listOf(
                 committed != null, anchor.id, anchor.title, anchor.body, anchor.type.name, ArrayList(anchor.tags),
@@ -94,3 +94,10 @@ internal fun CommunityEditorAutosave(draft: CommunityDraft, changed: Boolean, re
         onAutoSave(draft)
     }
 }
+
+// Ordinary text already uses the existing widget/store bounds. Reject abnormal legacy anchors without truncation.
+private fun CommunityDraft.fitsExistingTextEditorBounds(): Boolean =
+    title.length <= 120 && body.length <= 12_000 && region.length <= 100 &&
+        tags.size <= 20 && tags.all { it.length <= 40 } &&
+        listOfNotNull(id, outingId, mapPlaceId, gearItemId, gearKitId, knowledgeArticleId,
+            weatherObservationId, serverPostId).sumOf { it.length.toLong() } <= 4096L

@@ -109,6 +109,34 @@ class CommunityTextEditorRecoveryUiTest {
         compose.onNodeWithTag("community-text").assertTextEquals(newRow.body)
     }
 
+    @Test fun editorWithInFlightOrCommittedMediaDoesNotRestoreAnIncompleteTextSession() {
+        val restoration = StateRestorationTester(compose)
+        val allowed = androidx.compose.runtime.mutableStateOf(false)
+        val baselineWithMedia = old.copy(photoFileNames = listOf("synthetic-private-filename.jpg"))
+        val source = androidx.compose.runtime.mutableStateOf(old)
+        restoration.setContent {
+            val editor = rememberCommunityEditorSession { allowed.value }
+            Column {
+                TextButton(onClick = {
+                    editor.open.value = true
+                    editor.draft.value = source.value
+                    editor.baseline.value = CommunityEditorDraftBaseline(source.value.id, source.value)
+                }) { BasicText("Открыть") }
+                if (editor.open.value) BasicText("Редактор открыт")
+            }
+        }
+        compose.onNodeWithText("Открыть").performClick()
+        compose.onNodeWithText("Редактор открыт").assertExists()
+        restoration.emulateSavedInstanceStateRestore()
+        compose.onNodeWithText("Редактор открыт").assertDoesNotExist()
+        compose.runOnIdle { allowed.value = true; source.value = baselineWithMedia }
+        compose.onNodeWithText("Открыть").performClick()
+        compose.onNodeWithText("Редактор открыт").assertExists()
+        restoration.emulateSavedInstanceStateRestore()
+        compose.onNodeWithText("Редактор открыт").assertDoesNotExist()
+        compose.runOnIdle { assertEquals(0, attempts); assertEquals(0, automatic) }
+    }
+
     private inner class FixtureStorage : CommunityStorage {
         var row = old
         var reject = true
