@@ -180,7 +180,15 @@ class JournalRepository(
                     }
                 }
                 reconcilePlaceLinkIfReadable(old.id, old.updatedAt)
-                val updatedAt = nextUpdatedAt(old.updatedAt)
+                val normalized = old.copy(
+                    kind = kind,
+                    title = title.trim(),
+                    startedAt = startedAt,
+                    place = place.cleanOrNull(),
+                    note = note.cleanOrNull(),
+                    finalComment = finalComment.cleanOrNull()
+                )
+                val updatedAt by lazy(LazyThreadSafetyMode.NONE) { nextUpdatedAt(old.updatedAt) }
                 val store = placeVisitStore
                 if (placeLinkChange is PlaceLinkChange.Set) {
                     requireNotNull(store) { "Связь с сохранённым местом недоступна." }
@@ -194,17 +202,11 @@ class JournalRepository(
                         staged = old.id to updatedAt
                     }
                 }
-                dao.updateOuting(
-                    old.copy(
-                        kind = kind,
-                        title = title.trim(),
-                        startedAt = startedAt,
-                        place = place.cleanOrNull(),
-                        note = note.cleanOrNull(),
-                        finalComment = finalComment.cleanOrNull(),
-                        updatedAt = updatedAt
-                    )
-                )
+                // The editor can autosave without any user change. Keep the durable revision
+                // unless either a normalized field or the saved-place link actually changed.
+                if (normalized != old || staged != null) {
+                    dao.updateOuting(normalized.copy(updatedAt = updatedAt))
+                }
             }
         } catch (cancelled: CancellationException) {
             // Preserve the staged edge until Room's revision can resolve it.

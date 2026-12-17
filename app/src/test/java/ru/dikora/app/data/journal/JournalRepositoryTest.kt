@@ -133,6 +133,35 @@ class JournalRepositoryTest {
     }
 
     @Test
+    fun openingAutosaveAndEquivalentPlaceSelectionDoNotWriteAnOutingRow() = runBlocking {
+        val original = repository.startOuting(OutingKind.FISHING, "Выезд", 100, null, null, "lake")
+        database.openHelper.writableDatabase.execSQL("""
+            CREATE TRIGGER reject_unnecessary_outing_update
+            BEFORE UPDATE ON journal_outings
+            BEGIN SELECT RAISE(ABORT, 'unexpected Room write'); END
+        """.trimIndent())
+        repository.updateOuting(original.id, original.kind, "  Выезд  ", original.startedAt, "", " ", null)
+        repository.updateOuting(original.id, original.kind, original.title, original.startedAt, null, null, null,
+            PlaceLinkChange.Set("lake"))
+        assertEquals(original, database.journalDao().getOuting(original.id))
+        val links = (placeVisitStore.load() as PlaceVisitLoadResult.Success).links
+        assertEquals("lake", placeVisitStore.effectivePlaceId(links, original.id, original.updatedAt))
+        assertTrue(links.none { it.outingId == original.id && it.pendingUpdatedAt != null })
+    }
+
+    @Test
+    fun actualPlaceOnlyChangeAdvancesVersionAndPreservesFields() = runBlocking {
+        val original = repository.startOuting(OutingKind.FISHING, "Выезд", 100, null, null, "lake")
+        repository.updateOuting(original.id, original.kind, original.title, original.startedAt, null, null, null,
+            PlaceLinkChange.Set("river"))
+        val changed = requireNotNull(database.journalDao().getOuting(original.id))
+        assertTrue(changed.updatedAt > original.updatedAt)
+        assertEquals(original, changed.copy(updatedAt = original.updatedAt))
+        val links = (placeVisitStore.load() as PlaceVisitLoadResult.Success).links
+        assertEquals("river", placeVisitStore.effectivePlaceId(links, changed.id, changed.updatedAt))
+    }
+
+    @Test
     fun statusChangesKeepOutingVersionIncreasingAfterClockMovesBack() = runBlocking {
         val created = repository.startOuting(OutingKind.FISHING, "Выезд", 100, null, null)
         val futureVersion = System.currentTimeMillis() + 86_400_000L

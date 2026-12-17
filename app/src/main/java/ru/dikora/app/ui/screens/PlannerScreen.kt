@@ -141,6 +141,7 @@ import ru.dikora.app.data.planner.ExpeditionTemplate
 import ru.dikora.app.data.planner.PlannerTripType
 import ru.dikora.app.data.planner.activePlannerGearItems
 import ru.dikora.app.data.planner.visiblePlannerOutings
+import ru.dikora.app.data.planner.plannerPreparationNotice
 import ru.dikora.app.data.planner.reviewChecklist
 import ru.dikora.app.data.planner.compareTripDuration
 import java.text.SimpleDateFormat
@@ -237,6 +238,7 @@ fun PlannerScreen(
     var calendarMonth by remember { mutableStateOf(YearMonth.now()) }
     var selectedCalendarDate by remember { mutableStateOf(LocalDate.now()) }
     var mutationInProgress by remember { mutableStateOf(false) }
+    var reloadInProgress by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     val snackbar = remember { SnackbarHostState() }
 
@@ -275,9 +277,32 @@ fun PlannerScreen(
         refreshFavorites()
     }
 
-    fun reload() { scope.launch { runCatching { refresh() }.onFailure { loadError = it.message ?: "Не удалось обновить Planner." } } }
+    fun reload() {
+        if (reloadInProgress || mutationInProgress) return
+        reloadInProgress = true
+        scope.launch {
+            try {
+                refresh()
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                loadError = error.message ?: "Не удалось обновить Planner."
+            } finally {
+                reloadInProgress = false
+            }
+        }
+    }
+
+    fun clearPreparationFilters() {
+        query = ""
+        gearKitFilterId = null
+        typeFilter = null
+        statusFilter = null
+        period = PlannerPeriod.ANY
+    }
+
     fun mutate(action: suspend () -> Unit, onSuccess: (() -> Unit)? = null) {
-        if (mutationInProgress) return
+        if (mutationInProgress || reloadInProgress) return
         mutationInProgress = true
         scope.launch {
             try {
@@ -444,7 +469,13 @@ fun PlannerScreen(
     val currentAndUpcomingCount = currentPlans.count { plannerVisibleInUpcomingWorkspace(it, now) }
     val completedWithOutings = currentPlans.count { it.status == PlannerStatus.COMPLETED && plannerFactualOutingCount(it, liveOutings) > 0 }
     val plansWithoutPlace = currentPlans.count { it.placeId == null }
-    val plansWithIncompletePrep: Int? = if (preparationDataAvailable) currentPlans.count { it.status !in setOf(PlannerStatus.COMPLETED, PlannerStatus.CANCELLED) && progressByPlanId[it.id]?.hasIncomplete != false } else null
+    val plansWithIncompletePrep: Int? = if (plans != null && loadError == null && preparationDataAvailable) currentPlans.count { it.status !in setOf(PlannerStatus.COMPLETED, PlannerStatus.CANCELLED) && progressByPlanId[it.id]?.hasIncomplete != false } else null
+    val preparationFiltersActive = query.isNotBlank() || gearKitFilterId != null ||
+        period != PlannerPeriod.ANY || typeFilter != null || statusFilter != null
+    val preparationNotice = plannerPreparationNotice(
+        visible = sectionPlans.size,
+        unfilteredCount = plansWithIncompletePrep.takeUnless { placesError != null && query.isNotBlank() },
+    )
     val scheduleIndex = remember(currentPlans) { TripScheduleIndex(currentPlans) }
     val selectedPlan = currentPlans.singleOrNull { it.id == selectedPlanId }
 
@@ -514,7 +545,7 @@ fun PlannerScreen(
             plans == null -> Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
                 if (loadError == null) CircularProgressIndicator() else Column(Modifier.padding(DikoraTokens.pageGutter)) {
                     Text(loadError.orEmpty(), color = MaterialTheme.colorScheme.error)
-                    TextButton(onClick = ::reload) { Text("Повторить") }
+                    TextButton(onClick = ::reload, enabled = !reloadInProgress) { Text("Повторить") }
                 }
             }
             else -> Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = DikoraTokens.pageGutter)) {
@@ -571,6 +602,17 @@ fun PlannerScreen(
                     }
                 }
                 favoriteStoreError?.let { Text("Избранное недоступно: $it.", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall); TextButton(onClick = { scope.launch { refreshFavorites() } }, enabled = !favoriteBusy) { Text("Обновить избранное") } }
+                if (workspaceSection == PlannerWorkspaceSection.PREPARATION) {
+                    PlannerPreparationFeedback(
+                        notice = preparationNotice,
+                        canClearFilters = preparationFiltersActive,
+                        updating = reloadInProgress,
+                        canRetry = !mutationInProgress,
+                        onClearFilters = ::clearPreparationFilters,
+                        onRetry = ::reload,
+                        onAllPlans = { clearPreparationFilters(); workspaceSection = PlannerWorkspaceSection.ALL },
+                    )
+                }
                 if (workspaceSection == PlannerWorkspaceSection.CALENDAR) {
                     PlannerMonthCalendar(
                         month = calendarMonth,
@@ -589,18 +631,18 @@ fun PlannerScreen(
                             favoriteAvailable = favoriteReady && !favoriteBusy, onFavorite = { toggleFavorite(plan.id) }, onOpen = { selectedPlanId = plan.id })
                         Spacer(Modifier.height(8.dp))
                     }
-                } else if (sectionPlans.isEmpty()) {
+                } else if (sectionPlans.isEmpty() && workspaceSection != PlannerWorkspaceSection.PREPARATION) {
                     val (title, body) = when (workspaceSection) {
                         PlannerWorkspaceSection.UPCOMING -> "Нет текущих и ближайших планов" to "Создай план и начни подготовку заранее."
                         PlannerWorkspaceSection.ALL -> "Планов пока нет" to "Создай первую поездку — её можно будет подготовить и связать с фактическим выездом."
                         PlannerWorkspaceSection.CALENDAR -> "На эту дату планов нет" to "Выбери день в календаре."
-                        PlannerWorkspaceSection.PREPARATION -> "Незавершённых подготовок нет" to "Планы с открытыми задачами и неподготовленным снаряжением появятся здесь."
+                        PlannerWorkspaceSection.PREPARATION -> "Подготовка" to ""
                         PlannerWorkspaceSection.COMPLETED -> "Завершённых планов пока нет" to "Статус плана меняется вручную; фактические выезды JOURNAL не меняют его автоматически."
                         PlannerWorkspaceSection.CANCELLED -> "Отменённых планов пока нет" to "Здесь отображаются отменённые планы поездок."
                         PlannerWorkspaceSection.FAVORITES -> "Избранных планов пока нет" to "Добавляй планы в избранное значком сердца на карточке."
                     }
                     PlannerEmptyState(title, body)
-                } else {
+                } else if (sectionPlans.isNotEmpty()) {
                     if (workspaceSection == PlannerWorkspaceSection.PREPARATION) {
                         Text("РАБОЧАЯ ПОДГОТОВКА · ${sectionPlans.size} планов", modifier = Modifier.padding(top = 10.dp), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
                         Text(if (preparationDataAvailable) "Открой план, чтобы отмечать задачи, отдельные предметы и состав комплекта." else "Показаны активные планы: полный прогресс неизвестен, пока локальные данные GEAR и подготовки недоступны.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -624,7 +666,7 @@ fun PlannerScreen(
                 Spacer(Modifier.height(DikoraTokens.spaceSmall))
             }
         }
-        Button(onClick = { editingPlanId = null; showEditor = true }, enabled = plans != null && !mutationInProgress, modifier = Modifier.fillMaxWidth().padding(horizontal = DikoraTokens.pageGutter, vertical = 10.dp).heightIn(min = DikoraTokens.controlHeight), shape = DikoraTokens.controlRadius) {
+        Button(onClick = { editingPlanId = null; showEditor = true }, enabled = plans != null && !mutationInProgress && !reloadInProgress, modifier = Modifier.fillMaxWidth().padding(horizontal = DikoraTokens.pageGutter, vertical = 10.dp).heightIn(min = DikoraTokens.controlHeight), shape = DikoraTokens.controlRadius) {
             Icon(Icons.Rounded.Add, null); Spacer(Modifier.width(7.dp)); Text("Создать план")
         }
         SnackbarHost(hostState = snackbar, modifier = Modifier.align(Alignment.CenterHorizontally))
@@ -647,7 +689,7 @@ fun PlannerScreen(
             gearCatalogReady = gearError == null,
             initialStatus = editingPlan?.status ?: PlannerStatus.DRAFT,
             onDismiss = { if (!mutationInProgress) showEditor = false },
-            saving = mutationInProgress,
+            saving = mutationInProgress || reloadInProgress,
             saveError = saveError,
             onSave = { draft ->
                 saveError = null
@@ -700,7 +742,7 @@ fun PlannerScreen(
             onAskAi = { onAskAiAboutPlan(plan) },
             onSetTripLink = { type, targetId, linked -> changeTripLink(plan.id, type, targetId, linked) },
             onOpenWeather = { onOpenWeather(plan.id) },
-            mutationInProgress = mutationInProgress,
+            mutationInProgress = mutationInProgress || reloadInProgress,
             onDismiss = { selectedPlanId = null },
             onFavorite = { toggleFavorite(plan.id) },
             onOpenMapPlace = onOpenMapPlace,
