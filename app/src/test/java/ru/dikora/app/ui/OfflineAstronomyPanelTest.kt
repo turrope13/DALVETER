@@ -21,7 +21,7 @@ class OfflineAstronomyPanelTest {
     @Test fun selectTimezoneAndDate() {
         val location = WeatherLocation(name = "Москва", latitude = 55.75, longitude = 37.62)
         compose.setContent { DikoraTheme(darkTheme = false) { OfflineAstronomyPanel(location) } }
-        compose.onNodeWithText("Часовой пояс · UTC").performClick()
+        compose.onNodeWithText("Часовой пояс · Солнечная дата (время UTC)").performClick()
         compose.onNodeWithText("Москва").performClick()
         compose.onNodeWithText("Часовой пояс · Москва").assertExists()
         compose.onNodeWithText("Световой день", substring = true).assertExists()
