@@ -43,25 +43,26 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 @Composable
-internal fun OfflineAstronomyPanel(location: WeatherLocation?) {
-    val now by produceState(Instant.now()) {
-        while (true) { value = Instant.now(); delay(60_000L) }
+internal fun OfflineAstronomyPanel(location: WeatherLocation?, nowProvider: () -> Instant = Instant::now) {
+    val now by produceState(nowProvider(), nowProvider) {
+        while (true) { value = nowProvider(); delay(60_000L) }
     }
     val lat = location?.latitude
     val lon = location?.longitude
     val zones = remember {
-        listOf("UTC" to "UTC", "Europe/Kaliningrad" to "Калининград", "Europe/Moscow" to "Москва",
+        listOf("UTC" to "Солнечная дата (время UTC)", "Europe/Kaliningrad" to "Калининград", "Europe/Moscow" to "Москва",
             "Europe/Samara" to "Самара", "Asia/Yekaterinburg" to "Екатеринбург", "Asia/Omsk" to "Омск",
             "Asia/Krasnoyarsk" to "Красноярск", "Asia/Irkutsk" to "Иркутск", "Asia/Yakutsk" to "Якутск",
             "Asia/Vladivostok" to "Владивосток", "Asia/Magadan" to "Магадан",
-            "Asia/Kamchatka" to "Камчатка", "Asia/Anadyr" to "Анадырь")
+            "Asia/Kamchatka" to "Камчатка", "Asia/Anadyr" to "Анадырь", "UTC" to "UTC")
     }
     var selected by rememberSaveable(location?.id) { mutableIntStateOf(0) }
     var shift by rememberSaveable(location?.id) { mutableIntStateOf(0) }
     var choosing by remember { mutableStateOf(false) }
+    val solarDateMode = selected == 0 // Keep saved indices for existing zones.
     val zone = remember(selected) { ZoneId.of(zones[selected].first) }
     val civilDate = now.atZone(zone).toLocalDate().plusDays(shift.toLong())
-    val date = lon?.let { if (selected == 0) localMeanSolarDate(now, it)?.plusDays(shift.toLong())
+    val date = lon?.let { if (solarDateMode) localMeanSolarDate(now, it)?.plusDays(shift.toLong())
         else solarDateForCivilDay(civilDate, it, zone) }
     val twilight = remember(date, lat, lon) {
         if (date != null && lat != null) estimateCivilTwilight(date, lat, lon) else null
@@ -69,7 +70,7 @@ internal fun OfflineAstronomyPanel(location: WeatherLocation?) {
     val estimate = remember(date, lat, lon) { if (date != null && lat != null) estimateSolarDay(date, lat, lon) else null }
     val phase = remember(civilDate, zone, shift, now) { estimateMoonPhase(when {
         shift == 0 -> now
-        selected == 0 -> now.plusSeconds(shift * 86400L)
+        solarDateMode -> now.plusSeconds(shift * 86400L)
         else -> civilDate.atTime(12, 0).atZone(zone).toInstant()
     }) }
     val fmt = remember(zone) { DateTimeFormatter.ofPattern("dd.MM HH:mm XXX", Locale.ROOT).withZone(zone) }
@@ -92,7 +93,7 @@ internal fun OfflineAstronomyPanel(location: WeatherLocation?) {
                 TextButton(onClick = { shift = 0 }) { Text("Сегодня") }
                 TextButton(enabled = shift < 365, onClick = { shift++ }) { Text("+1 день") }
             }
-            Text(if (selected == 0 && date != null) "Солнечная дата · $date" else "Дата · $civilDate",
+            Text(if (solarDateMode && date != null) "Солнечная дата · $date" else "Дата · $civilDate",
                 style = MaterialTheme.typography.labelMedium)
             when (estimate?.kind) {
                 null -> Text("Для восхода и заката нужны координаты сохранённого места (широта до 89°).", style = MaterialTheme.typography.bodySmall)
