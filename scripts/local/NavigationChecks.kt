@@ -104,6 +104,24 @@ fun main(){
  test("area rejects bow tie collinear invalid and large extent") {for(pts in listOf(listOf(p(0.0,0.0),p(0.01,0.01),p(0.0,0.01),p(0.01,0.0)),listOf(p(0.0,0.0),p(0.0,0.01),p(0.0,0.02)),listOf(p(91.0,0.0),p(0.0,0.01),p(0.01,0.0)),listOf(p(0.0,0.0),p(0.0,2.0),p(2.0,0.0))))check(localPolygonArea(pts)==null)}
  test("projection midpoint and remainder") {val x=routeProjection(p(0.0,0.5),listOf(s("a",0.0,0.0),s("b",0.0,2.0)),false)!!;near(x.alongMeters!!,55597.54,1.0);near(x.remainingMeters!!,166792.62,1.0);near(x.deviation.meters,0.0,0.01)}
  test("projection shared vertex is not ambiguous") {val x=routeProjection(p(0.0,1.0),listOf(s("a",0.0,0.0),s("b",0.0,1.0),s("c",1.0,1.0)),false)!!;near(x.alongMeters!!,111195.08,1.0)}
+ test("single leg progress is not ambiguous due to a nearby endpoint candidate") {
+     val stops=listOf(s("start",55.0,37.0),s("finish",55.01,37.0))
+     val x=routeProjection(p(55.00973,37.01),stops,false)!!
+     check(x.deviation.meters in 630.0..650.0)
+     val remaining=checkNotNull(x.remainingMeters) { "one leg and one nearest route position must report remaining distance" }
+     near(remaining,30.0,0.25)
+     check(routePositionReference(stops,false,x)?.nextStop?.id=="finish")
+ }
+ test("single date-line leg progress is not ambiguous due to a nearby endpoint candidate") {
+     val stops=listOf(s("start",0.0,179.99),s("finish",0.0,-179.99))
+     val x=routeProjection(p(0.005,-179.99027),stops,false)!!
+     near(checkNotNull(x.remainingMeters),30.0,0.1)
+ }
+ test("equatorial leg is genuinely ambiguous from the exact pole") {
+     val stops=listOf(s("start",0.0,179.99),s("finish",0.0,-179.99))
+     val x=routeProjection(p(90.0,0.0),stops,false)!!
+     check(x.alongMeters==null && x.remainingMeters==null)
+ }
  test("projection overlapping return legs are ambiguous") {val x=routeProjection(p(0.0,0.5),listOf(s("a",0.0,0.0),s("b",0.0,1.0)),true)!!;check(x.alongMeters==null && x.remainingMeters==null && x.deviation.meters<0.01)}
  test("projection crossing ambiguity") {val x=routeProjection(p(0.0,0.0),listOf(s("a",0.0,-1.0),s("b",0.0,1.0),s("c",-1.0,0.0),s("d",1.0,0.0)),false)!!;check(x.alongMeters==null && x.deviation.meters<0.01)}
  test("projection closed route start ambiguous") {val x=routeProjection(p(0.0,0.0),listOf(s("a",0.0,0.0),s("b",0.0,1.0),s("c",1.0,1.0)),true)!!;check(x.alongMeters==null)}
