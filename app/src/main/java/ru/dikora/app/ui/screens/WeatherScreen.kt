@@ -611,7 +611,13 @@ fun WeatherScreen(
                                 Text(location.mapPlaceId?.let { "Связь с MAP ID: $it" } ?: if (location.latitude != null) "Одноразовая GPS-точка · координаты только в WEATHER" else "Ручное название · без геокодирования", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 Text("Наблюдений: ${observationCounts[location.id] ?: 0} · последнее использование: ${formatWeatherTime(location.lastUsedAt)}", style = MaterialTheme.typography.labelSmall)
                                 Row {
-                                    TextButton(onClick = { selectedLocationId = location.id; selectedSection = WeatherSection.NOW }) { Text("Выбрать") }
+                                    TextButton(onClick = {
+                                        applyWrite(repository.selectSavedLocation(location)) { updated ->
+                                            snapshot = updated
+                                            selectedLocationId = location.id
+                                            selectedSection = WeatherSection.NOW
+                                        }
+                                    }) { Text("Выбрать") }
                                     TextButton(onClick = { applyWrite(repository.setLocationFavorite(location.id, !location.isFavorite, location), { snapshot = it }) }) { Text(if (location.isFavorite) "Убрать из избранного" else "В избранное") }
                                     TextButton(onClick = { deleteLocationTarget = location }) { Text("Забыть") }
                                     location.mapPlaceId?.let { id -> TextButton(onClick = { onOpenMapPlace(id) }) { Text("Открыть MAP") } }
