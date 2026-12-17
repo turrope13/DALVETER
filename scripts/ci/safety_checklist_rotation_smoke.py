@@ -5,6 +5,7 @@ import json
 import re
 import struct
 import subprocess
+import time
 import xml.etree.ElementTree as ET
 import safety_status_smoke_helpers as ui
 from safety_checklist_rotation_support import open_safety, check_denial_and_no_dispatch
@@ -113,7 +114,6 @@ def main():
         after=dimensions()
         if after[0]>after[1]:
             break
-        import time
         time.sleep(1)
     else:
         raise AssertionError("Android display never reached real landscape")
@@ -121,7 +121,46 @@ def main():
         lambda t:edit_text_visible(t,DRAFT) and {"Сохранить","Отмена"} <= smoke.labels(t),
         context="same unsaved draft and edit actions after Android landscape rotation"))
     assert read_original()==original
-    smoke.tap("Отмена")
+    # Rotation can refocus the dialog editor and open Gboard in full-screen
+    # landscape mode after the first app hierarchy. Dismiss only an actual
+    # Gboard-owned window; BACK must never substitute for the app's Cancel.
+    time.sleep(3)
+    ime_dismissed=False
+    consecutive_app_frames=0
+    cancel_point=None
+    deadline=time.monotonic()+50
+    while time.monotonic()<deadline:
+        try:
+            t=smoke.hierarchy()
+        except (subprocess.SubprocessError,ET.ParseError):
+            consecutive_app_frames=0
+            continue
+        window=t.find("node")
+        pkg=window.get("package") if window is not None else None
+        if pkg=="com.google.android.inputmethod.latin":
+            if ime_dismissed:
+                consecutive_app_frames=0
+                time.sleep(1)
+                continue
+            smoke.capture("04b-visible-fullscreen-gboard",t)
+            smoke.adb("shell","input","keyevent","4")
+            ime_dismissed=True
+            consecutive_app_frames=0
+            continue
+        target=smoke.point(t,"Отмена") if pkg==APP and edit_text_visible(t,DRAFT) else None
+        if target:
+            consecutive_app_frames+=1
+            if consecutive_app_frames==2:
+                smoke.capture("04c-landscape-app-draft-before-explicit-cancel",t)
+                cancel_point=target
+                break
+        else:
+            consecutive_app_frames=0
+        time.sleep(1)
+    if not cancel_point:
+        raise AssertionError("Cannot confirm stable DALVETER landscape dialog with exact draft after observed IME")
+    assert read_original()==original
+    ui.tap_xy(cancel_point)
     smoke.wait_for(lambda t:not edit_text_visible(t,DRAFT) and "Чек-листы" in smoke.labels(t),context="Cancel closes edit")
     ui.reveal(lambda t:same_row(t,ORIGINAL,EDIT),"unchanged saved checklist item after Cancel")
     smoke.capture("05-cancel-keeps-original",smoke.hierarchy())
@@ -133,7 +172,8 @@ def main():
         "unsaved_draft_visible_before_after_rotation":True,"saved_original_visible_after_cancel":True,
         "exact_original_row_and_safety_preferences_unchanged_before_after_rotation_and_cancel":True,
         "snapshot_sha256":original[1],"synthetic_item_id_sha256":hashlib.sha256(original[0]["id"].encode()).hexdigest(),
-        "no_safety_plans_or_contacts":True,"offline":offline,"safety_checks":checks
+        "no_safety_plans_or_contacts":True,"observed_gboard_dismissed_before_cancel":ime_dismissed,
+        "offline":offline,"safety_checks":checks
     },indent=2),encoding="utf-8")
 
 if __name__=="__main__":
