@@ -642,20 +642,14 @@ private fun AiProviderSettingsDialog(
 
                 val storageBytes = remember(modelRefreshTrigger) { ru.dikora.app.data.ai.AiModelManager(context).checkAvailableStorageBytes() }
 
-                val statusText = when (modelState) {
-                    is ru.dikora.app.data.ai.AiModelState.Ready -> "Статус: ✓ Готова к локальному инференсу (GGUF верифицирован)"
-                    is ru.dikora.app.data.ai.AiModelState.NotInstalled -> "Статус: Не установлена (файлы весов отсутствуют)"
-                    is ru.dikora.app.data.ai.AiModelState.Error -> "Статус: ✗ Ошибка: ${modelState.message}"
-                    is ru.dikora.app.data.ai.AiModelState.InsufficientStorage -> "Статус: ✗ Недостаточно места на накопителе"
-                    is ru.dikora.app.data.ai.AiModelState.UnsupportedDevice -> "Статус: ✗ Неподдерживаемое устройство: ${modelState.reason}"
-                    else -> "Статус: Проверка..."
-                }
+                // Only the explicitly requested diagnostic may observe the native runtime.
+                val statusText = aiLocalModelStatusText(modelState, diagnosticReport?.runtimeLoaded)
 
                 Text(
                     statusText,
                     style = MaterialTheme.typography.bodySmall,
                     fontWeight = FontWeight.SemiBold,
-                    color = if (modelState is ru.dikora.app.data.ai.AiModelState.Ready) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(top = 2.dp)
                 )
 
@@ -782,7 +776,7 @@ private fun AiProviderSettingsDialog(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
-                        if (modelState !is ru.dikora.app.data.ai.AiModelState.Ready && !isDownloading) {
+                        if (modelState !is ru.dikora.app.data.ai.AiModelState.FileHeaderMatched && !isDownloading) {
                             Button(
                                 onClick = {
                                     isDownloading = true
@@ -819,7 +813,7 @@ private fun AiProviderSettingsDialog(
                                 Text("Скачать модель (491 МБ)")
                             }
                         }
-                        if (modelState is ru.dikora.app.data.ai.AiModelState.Ready) {
+                        if (modelState is ru.dikora.app.data.ai.AiModelState.FileHeaderMatched) {
                             TextButton(
                                 onClick = { showDeleteConfirmDialog = true }
                             ) {
@@ -900,7 +894,8 @@ private fun AiProviderSettingsDialog(
                                 Text("• Native runtime: ${if (report.runtimeLoaded) "✓ Загружен" else "✗ Не загружен"}")
                                 Text("• Статус: ${report.runtimeStatus}", style = MaterialTheme.typography.bodySmall)
                                 Text("• Модель: ${if (report.modelInstalled) "✓ Установлена" else "✗ Отсутствует"}")
-                                Text("• Архитектура: ${report.modelArchitecture}")
+                                Text("• SHA-256 файла: ${if (report.modelSha256Verified) "совпадает" else "не подтверждена"}")
+                                if (report.modelSha256Verified) Text("• Модель из дистрибутива: ${report.modelArchitecture}")
                                 Text("• Процессор / ABI: ${report.deviceAbi} (${if (report.isAbiSupported) "поддерживается" else "не поддерживается"})")
                                 Text("• Доступная RAM: ${report.memoryStatus.availableBytes / (1024 * 1024)} МБ / ${report.memoryStatus.totalBytes / (1024 * 1024)} МБ")
                                 Text("• Контекст: ${report.contextWindowTokens} токенов")
@@ -910,8 +905,7 @@ private fun AiProviderSettingsDialog(
                                     Text(report.failureReason, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
                                 } else {
                                     Spacer(Modifier.height(8.dp))
-                                    Text("Тестовый запрос 1: «Объясни по-русски, какие преимущества у плетёного шнура при ловле щуки»", style = MaterialTheme.typography.labelSmall)
-                                    Text("Тестовый запрос 2: «Какие три правила безопасности обязательны при выходе на осеннюю воду на лодке?»", style = MaterialTheme.typography.labelSmall)
+                                    Text("Предварительные проверки пройдены. Загрузка модели в память и генерация не проверялись.", style = MaterialTheme.typography.labelSmall)
                                 }
                             }
                         },
