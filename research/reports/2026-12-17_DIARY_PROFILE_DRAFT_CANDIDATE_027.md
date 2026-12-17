@@ -1,0 +1,8 @@
+# DALVETER — candidate 027: Diary finish draft and Profile data-notice headings
+
+Based on verified #209 product `69da5c64f14eb164ce4768ef2a3f885fe5a5d0aa`, docs `289243184c636027ecee783f8190b65f8e20aa64`. Two independently tested compatible donors, six net files; all source/test blobs and parent bases verified, both temporary workflows omitted.
+
+- [#216](https://github.com/turrope13/DALVETER/pull/216) exact `[object Object],[object Object],[object Object]`, [3/3 actual Diary Compose/Robolectric PASS](https://github.com/turrope13/DALVETER/actions/runs/49989534429/job/154089557156); JournalScreen, test and [donor report](2026-12-17_DIARY_FINISH_COMMENT_DRAFT_001.md). Pending finish comment survives recreation for the same outing up to 16 Ki characters; longer drafts are warned about, not silently truncated. Cancel clears and opening remains read-only; actual completion still needs an explicit command. Tests preserved ACTIVE/outcome-null before confirmation.
+- [#212](https://github.com/turrope13/DALVETER/pull/212) exact `127a10a6770f9266189c81e7dd96ef505d28d947`, [3/3 targeted Compose PASS](https://github.com/turrope13/DALVETER/actions/runs/49989660477/job/154089959166); Screens.kt, test and [donor report](2026-12-17_PROFILE_DATA_NOTICE_HEADINGS_001.md). Profile data notices have separately accessible headings without altering copy/actions/links, disclosure policy or data.
+
+**PENDING** exact existing guarded package-free Android JVM/Lint and host; one added literal push branch. Track remains separate until independently accepted. No imports of harnesses, storage schema, permissions, provider, APK/AAB, device/native, costs, merge, main or release.
