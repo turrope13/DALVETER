@@ -1,0 +1,95 @@
+name: DALVETER Planner and Gear visual matrix
+on:
+  push:
+    branches: [validation/dot-planner-gear-visual-matrix-20261217]
+    paths:
+      - '.github/workflows/dalveter-planner-gear-visual-matrix.yml'
+      - 'app/src/test/java/ru/dikora/app/ui/PlannerGearVisualMatrixTest.kt'
+permissions:
+  contents: read
+jobs:
+  planner-gear-visual-source-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      TZ: UTC
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check source-only graph and render synthetic fixtures
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          export DV_CAPTURE_DIR="$RUNNER_TEMP/dalveter-planner-gear-captures"
+          mkdir -p "$DV_CAPTURE_DIR"
+          cat > "$RUNNER_TEMP/capture.init.gradle" <<'GRADLE'
+          gradle.projectsEvaluated {
+              gradle.rootProject.project(':app').tasks.withType(org.gradle.api.tasks.testing.Test).configureEach {
+                  if (name == 'testDebugUnitTest') {
+                      systemProperty 'dalveter.screenshotDir', System.getenv('DV_CAPTURE_DIR')
+                      systemProperty 'user.timezone', 'UTC'
+                      outputs.upToDateWhen { false }
+                  }
+              }
+          }
+          GRADLE
+          args=(--no-daemon --console=plain -I gradle/verify-no-packaging.init.gradle -I "$RUNNER_TEMP/capture.init.gradle" -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 :app:testDebugUnitTest --tests ru.dikora.app.ui.PlannerGearVisualMatrixTest)
+          bash gradlew "${args[@]}" --dry-run | tee "$RUNNER_TEMP/visual-tasks.txt"
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/visual-tasks.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/visual-tasks.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          bash gradlew "${args[@]}"
+      - name: Verify frame structure, pixel diversity, and XML without uploading images
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          python3 - <<'PY'
+          from collections import Counter
+          from csv import DictReader
+          from hashlib import sha256
+          import os
+          from pathlib import Path
+          from struct import unpack
+          from xml.etree import ElementTree
+          directory = Path(os.environ['RUNNER_TEMP']) / 'dalveter-planner-gear-captures/planner-gear'
+          xml = ElementTree.parse('app/build/test-results/testDebugUnitTest/TEST-ru.dikora.app.ui.PlannerGearVisualMatrixTest.xml').getroot()
+          print('PLANNER_GEAR_TESTS', {k: xml.get(k) for k in ('tests', 'failures', 'errors', 'skipped')})
+          tests = [c.get('name') for c in xml.iter('testcase')]
+          assert set(tests) == {'plannerLight', 'plannerDark', 'gearLight', 'gearDark'}, tests
+          seen = {}
+          overflow = 0
+          for surface in ('planner', 'gear'):
+              for theme in ('light', 'dark'):
+                  label = f'{surface}-{theme}'
+                  with (directory / f'{label}.tsv').open() as table:
+                      rows=list(DictReader(table, delimiter='\t'))
+                  assert len(rows) == 4, (label, rows)
+                  for row in rows:
+                      dims={'portrait': (360,760), 'landscape': (760,360)}
+                      orient, scale = row['orientation'], int(row['scale'])
+                      assert orient in dims and scale in (100,200)
+                      name=f'{label}-{orient}-{scale}.png'
+                      assert name == row['file'] and name not in seen, name
+                      content=(directory / name).read_bytes()
+                      assert content[:8] == b'\x89PNG\r\n\x1a\n' and content[12:16] == b'IHDR', name
+                      assert unpack('>II', content[16:24]) == dims[orient] == (int(row['width']), int(row['height'])), name
+                      assert sha256(content).hexdigest() == row['sha256']
+                      assert int(row['colors']) >= 8 and int(row['layouts']) >= 4
+                      overflow += int(row['overflow'])
+                      seen[name]=row['sha256']
+                      print('FRAME', name, len(content), row['sha256'], 'layouts='+row['layouts'], 'overflow='+row['overflow'])
+          assert len(seen) == len(list(directory.glob('*.png'))) == len(set(seen.values())) == 16
+          print('PLANNER_GEAR_FRAME_TOTAL', len(seen), 'overflow', overflow, 'unique hashes', len(set(seen.values())))
+          if overflow:
+              for path in directory.glob('*overflow.txt'):
+                  if (violations:=path.read_text().strip()):
+                      print(violations)
+          assert overflow == 0
+          assert all(xml.get(name) == '0' for name in ('failures', 'errors', 'skipped'))
+          PY
