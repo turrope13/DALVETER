@@ -71,6 +71,15 @@ class WeatherRepository(
         }
     }
 
+    /** Selecting an existing WEATHER record changes only its local recency, never its MAP link or forecast. */
+    fun selectSavedLocation(expected: WeatherLocation): WeatherWriteResult = storage.update { snapshot ->
+        val target = requireWeatherRecord(snapshot.locations, expected.id, expected)
+        val timestamp = nextWeatherVersion(snapshot.locations.maxOfOrNull(WeatherLocation::lastUsedAt))
+        snapshot.copy(locations = snapshot.locations.map {
+            if (it.id == target.id) target.copy(lastUsedAt = timestamp) else it
+        }.sortedByDescending(WeatherLocation::lastUsedAt))
+    }
+
     fun setLocationFavorite(id: String, favorite: Boolean, expected: WeatherLocation? = null): WeatherWriteResult = storage.update { snapshot ->
         requireWeatherRecord(snapshot.locations, id, expected, WeatherLocation::id)
         snapshot.copy(locations = snapshot.locations.map { if (it.id == id) it.copy(isFavorite = favorite) else it })
