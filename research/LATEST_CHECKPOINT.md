@@ -1,3 +1,11 @@
+# DALVETER — AI MCP GATEWAY 003 / candidate 029
+
+[Подтверждённая локальная активация](reports/2026-12-17_AI_MCP_GATEWAY_LOCAL_ACTIVATION_003.md), точная документационная ветка `74f9077e83860691af99d086bc376f21b7709c43`: реальный stdio MCP read-only (2025‑11‑25), 43/43, 49 queued, 17 каталог, 4 конфигурационных фрагмента, 0 model calls и 0 ₽; не авторизация vendor CLI. Не включать выдачу по некорректным/неизвестным квотам; резерв задания не означает выполнение модели. Copilot заблокирован проверкой профиля, Context Mode проверяется отдельным хостовым запуском. Следующие пакеты — проверка квот, dashboard/recovery и исправление времени Planner после подтверждения.
+
+Последний проверенный продукт [#228](https://github.com/turrope13/DALVETER/actions/runs/50011461249) exact `a73c8f5528430a5aca68968cd8578aaefea0a6cb` docs `39bed7225fc3869755c344c30174edfbbb36382f`: 1 459 PASS / 1 SKIP / 0 FAIL, Lint 0 errors/fatal. Экспорт честно отличает прерывание от отмены; реальный Android SAF и восстановление не прогонялись на этом SHA. Не собирать APK/AAB, не изменять main без отдельного решения, не публиковать.
+
+---
+
 # MCP Gateway verified checkpoint — 2026-12-17
 
 PR #220 source `6396a7822db42d7607ed2cbc0eaddaddca0350f1`; [Actions 50013514518](https://github.com/turrope13/DALVETER/actions/runs/50013514518) PASS (43/43 tests, kit audit and bounded summary). [CI evidence](reports/2026-12-17_AI_MCP_GATEWAY_002.md). Vendor model activation and actual Context Mode NOT_RUN; no APK/AAB, paid calls or merge.
