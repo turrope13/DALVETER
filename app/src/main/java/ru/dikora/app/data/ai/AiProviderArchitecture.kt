@@ -200,6 +200,23 @@ data class DeviceMemoryStatus(
     val thresholdBytes: Long
 )
 
+/** Returns the first actual admission blocker using a single observed Android memory snapshot. */
+private fun DeviceMemoryStatus.modelRamProblem(metadata: AiModelMetadata): String? {
+    if (isLowMemory) return "Android сообщает о нехватке памяти. Закройте другие приложения и повторите проверку."
+    val minAvailable = (metadata.requiredRamBytes * 0.75).toLong().coerceAtLeast(650_000_000L)
+    val minTotal = metadata.requiredRamBytes + 1_200_000_000L
+    // UI uses decimal MB. Round the observed quantity down and the required one up.
+    val mb = 1_000_000L
+    fun minimumMb(bytes: Long) = bytes / mb + if (bytes % mb == 0L) 0L else 1L
+    return when {
+        totalBytes < minTotal ->
+            "Недостаточно общей оперативной памяти: всего ${totalBytes / mb} МБ, нужно не менее ${minimumMb(minTotal)} МБ. Выберите более лёгкую модель."
+        availableBytes < minAvailable ->
+            "Недостаточно свободной оперативной памяти: свободно ${availableBytes / mb} МБ, нужно не менее ${minimumMb(minAvailable)} МБ."
+        else -> null
+    }
+}
+
 /**
  * Lifecycle states of an on-device AI model.
  */
@@ -373,14 +390,8 @@ class AiModelManager(private val context: Context) {
         return arch.contains("aarch64") || arch.contains("arm64") || arch.contains("x86_64") || arch.contains("amd64")
     }
 
-    fun checkDeviceRamSufficient(metadata: AiModelMetadata): Boolean {
-        val mem = getDeviceMemoryInfo()
-        if (mem.isLowMemory) return false
-        // Realistic RAM requirement: model weights + active KV-cache + Android system reserve
-        val minRequiredAvailable = (metadata.requiredRamBytes * 0.75).toLong().coerceAtLeast(650_000_000L)
-        val minTotalRam = metadata.requiredRamBytes + 1_200_000_000L
-        return mem.totalBytes >= minTotalRam && mem.availableBytes >= minRequiredAvailable
-    }
+    fun checkDeviceRamSufficient(metadata: AiModelMetadata): Boolean =
+        getDeviceMemoryInfo().modelRamProblem(metadata) == null
 
     /**
      * Imports a GGUF model file safely via Android Storage Access Framework (SAF).
@@ -947,9 +958,8 @@ class LocalLlmProvider(
         if (!modelManager.verifyIntegrityQuick(activeModel)) {
             return Result.failure(ModelCorruptedException("Файл модели ${activeModel.name} повреждён: контрольная сумма SHA-256 не совпадает."))
         }
-        if (!modelManager.checkDeviceRamSufficient(activeModel)) {
-            val mem = modelManager.getDeviceMemoryInfo()
-            return Result.failure(InsufficientMemoryException("Недостаточно свободной оперативной памяти (${mem.availableBytes / (1024 * 1024)} МБ доступно, требуется от 500 МБ)."))
+        modelManager.getDeviceMemoryInfo().modelRamProblem(activeModel)?.let { problem ->
+            return Result.failure(InsufficientMemoryException(problem))
         }
         if (!LlamaCppRuntime.isRuntimeAvailable()) {
             return Result.failure(NativeRuntimeMissingException("Библиотека нативного инференса llama.cpp JNI (.so) не найдена на текущем устройстве/эмуляторе."))
@@ -965,7 +975,7 @@ class LocalLlmProvider(
         val abi = Build.SUPPORTED_ABIS?.firstOrNull() ?: "unknown"
         val abiSupported = modelManager.isAbiSupported()
         val mem = modelManager.getDeviceMemoryInfo()
-        val memOk = modelManager.checkDeviceRamSufficient(activeModel)
+        val memoryProblem = mem.modelRamProblem(activeModel)
         val file = modelManager.getModelFile(activeModel)
         val installed = modelManager.isModelInstalled(activeModel)
         val integrity = if (installed) modelManager.verifyIntegrity(activeModel) else false
@@ -974,7 +984,7 @@ class LocalLlmProvider(
 
         val failure = when {
             !abiSupported -> "Неподдерживаемый процессор ($abi). Требуется 64-битный arm64-v8a."
-            !memOk -> "Недостаточно RAM (доступно ${mem.availableBytes / (1024 * 1024)} МБ, требуется от 500 МБ)."
+            memoryProblem != null -> memoryProblem
             !installed -> "Файл весов Qwen2.5 GGUF не установлен на устройстве."
             !integrity -> "Повреждён файл модели (контрольная сумма SHA-256 не совпадает)."
             !runtimeOk -> "Native-библиотека llama.cpp JNI (.so) не загружена в процесс ОС ($runtimeStatus)."
@@ -992,7 +1002,7 @@ class LocalLlmProvider(
             deviceAbi = abi,
             isAbiSupported = abiSupported,
             memoryStatus = mem,
-            isMemorySufficient = memOk,
+            isMemorySufficient = memoryProblem == null,
             contextWindowTokens = 1024,
             failureReason = failure
         )
