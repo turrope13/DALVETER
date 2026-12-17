@@ -6,4 +6,9 @@ internal fun plannerPreparationNotice(
     visible: Int,
     unfilteredCount: Int?,
 ): PlannerPreparationNotice =
-    if (visible == 0) PlannerPreparationNotice.VERIFIED_EMPTY else PlannerPreparationNotice.RESULTS
+    when {
+        unfilteredCount == null -> PlannerPreparationNotice.UNAVAILABLE
+        visible > 0 -> PlannerPreparationNotice.RESULTS
+        unfilteredCount > 0 -> PlannerPreparationNotice.FILTERED_OUT
+        else -> PlannerPreparationNotice.VERIFIED_EMPTY
+    }
