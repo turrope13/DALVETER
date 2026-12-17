@@ -590,20 +590,37 @@ object PortableDataContractBuilder {
         )
     }
 
-    private fun attachMediaReferences(records: List<PortableRecord>, inputs: List<PortableMediaInput>): Map<PortableEntityKey, List<PortableMediaReference>> = records.associate { record ->
-        val refs = inputs.filter { input ->
-            when (record.entityType) {
-                "JOURNAL_PHOTO" -> input.module == "JOURNAL" && input.sourceMediaId == record.stableId
-                "MAP_PLACE" -> input.module == "MAP" && input.ownerRecordId == record.stableId && input.localReference != null
-                "GEAR_ITEM" -> input.module == "GEAR" && input.ownerRecordId == record.stableId && input.localReference != null
-                "WEATHER_OBSERVATION" -> input.module == "WEATHER" && input.ownerRecordId == record.stableId && input.localReference != null
-                "COMMUNITY_PROFILE" -> input.module == "COMMUNITY" && input.ownerRecordId == record.stableId && input.localReference != null
-                "COMMUNITY_DRAFT" -> input.module == "COMMUNITY" && input.ownerRecordId == record.stableId && input.localReference != null
-                "MAP_OFFLINE_MAP" -> input.module == "MAP_OFFLINE" && input.ownerRecordId == record.stableId && input.localReference == null
-                else -> false
+    private fun attachMediaReferences(
+        records: List<PortableRecord>,
+        inputs: List<PortableMediaInput>
+    ): Map<PortableEntityKey, List<PortableMediaReference>> {
+        // Scope identifiers by source module and preserve input order within each owner.
+        // Journal photos use their own stable media ID; offline maps have no local photo reference.
+        val mediaIdsByOwner = mutableMapOf<Pair<String, String>, MutableList<String>>()
+        inputs.forEach { input ->
+            val scopedId = when (input.module) {
+                "JOURNAL" -> input.sourceMediaId
+                "MAP_OFFLINE" -> input.ownerRecordId.takeIf { input.localReference == null }
+                "MAP", "GEAR", "WEATHER", "COMMUNITY" -> input.ownerRecordId.takeIf { input.localReference != null }
+                else -> null
             }
-        }.map { it.mediaId() }
-        record.key to refs.mapIndexed { position, id -> PortableMediaReference(mediaRole(record.entityType), id, position) }
+            if (scopedId != null) {
+                mediaIdsByOwner.getOrPut(input.module to scopedId) { mutableListOf() }.add(input.mediaId())
+            }
+        }
+        return records.associate { record ->
+            val sourceModule = when (record.entityType) {
+                "JOURNAL_PHOTO" -> "JOURNAL"
+                "MAP_PLACE" -> "MAP"
+                "GEAR_ITEM" -> "GEAR"
+                "WEATHER_OBSERVATION" -> "WEATHER"
+                "COMMUNITY_PROFILE", "COMMUNITY_DRAFT" -> "COMMUNITY"
+                "MAP_OFFLINE_MAP" -> "MAP_OFFLINE"
+                else -> null
+            }
+            val ids = if (sourceModule == null) emptyList() else mediaIdsByOwner[sourceModule to record.stableId].orEmpty()
+            record.key to ids.mapIndexed { position, id -> PortableMediaReference(mediaRole(record.entityType), id, position) }
+        }
     }
 
     private fun buildMediaManifest(records: List<PortableRecord>, inputs: List<PortableMediaInput>): List<PortableMediaManifestEntry> {
