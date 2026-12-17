@@ -1,0 +1,5 @@
+# DALVETER: read-only feedback for rejected backup archives
+
+Green base #195 `ca8e53080744a9e956d3716e7deef34b51b8c7a5`; relevant screen and test blobs byte-identical in #197's candidate. This narrowly changes the INVALID result card. Early reject has no confirmed content counts; do not show inferred “0 файлов”, standalone integrity subsections or unverified checksum/media/relationship results. Preserve rejection reason, make blocked restore explicit, retain accepted PARTIAL and unsupported version behavior. Restore button remains disabled. Parser, safety coordinator, file picker, archive format and storage unchanged.
+
+RED exact test commit `95cd176259d20a7b9795ffa36feb256f4a847dc9`: new real Compose/Robolectric screen-card regression on synthetic rejection must report false zero files before correction. Existing unsupported and accepted PARTIAL controls unchanged. One branch-push source-only CI checks exact RED production bytes then restores exact GREEN bytes, all three tests, package graph and package absence. PENDING until verified; no emulator, APK/AAB, native, actual restore, data changes, main or release.
