@@ -2,6 +2,7 @@ package ru.dikora.app.ui
 
 import android.content.Context
 import androidx.compose.ui.test.*
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.test.core.app.ApplicationProvider
 import org.junit.Assert.assertEquals
@@ -23,7 +24,7 @@ class SafetyTerminalConfirmationUiTest {
 
     @Test fun dismissingCancellationKeepsPlanActive() {
         val stored = show()
-        compose.onNodeWithText("Отменить").performScrollTo().performClick()
+        compose.onNodeWithText("Отменить").performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithText("Отменить план?").assertExists()
         assertEquals(SafetyPlanStatus.ACTIVE, stored())
         compose.onNodeWithText("Оставить активным").performClick()
@@ -33,7 +34,7 @@ class SafetyTerminalConfirmationUiTest {
 
     @Test fun returnIsRecordedOnlyAfterConfirmation() {
         val stored = show()
-        compose.onNodeWithText("Я вернулся").performScrollTo().performClick()
+        compose.onNodeWithText("Я вернулся").performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithText("Подтвердить возвращение?").assertExists()
         assertEquals(SafetyPlanStatus.ACTIVE, stored())
         compose.onNodeWithText("Подтвердить возвращение").performClick()
@@ -42,7 +43,7 @@ class SafetyTerminalConfirmationUiTest {
 
     @Test fun cancellationIsRecordedOnlyAfterConfirmation() {
         val stored = show()
-        compose.onNodeWithText("Отменить").performScrollTo().performClick()
+        compose.onNodeWithText("Отменить").performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithText("Отменить план?").assertExists()
         assertEquals(SafetyPlanStatus.ACTIVE, stored())
         compose.onNodeWithText("Отменить план").performClick()
