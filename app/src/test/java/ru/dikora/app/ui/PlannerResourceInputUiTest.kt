@@ -6,8 +6,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.*
+import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.createComposeRule
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -51,17 +53,49 @@ class PlannerResourceInputUiTest {
         }
     }
 
-    private fun open() {
+    @Test fun editedResourcesSurviveRecreationWithoutSavingUntilExplicitTap() {
+        val restoration = StateRestorationTester(compose)
+        open(restoration)
+        compose.onNode(participants).performScrollTo().performTextReplacement("4")
+        compose.onNode(water).performScrollTo().performTextReplacement("1,5")
+        val budget = hasSetTextAction() and hasText("Бюджет: в наличии, ₽")
+        compose.onNode(budget).performScrollTo().performTextReplacement("3000")
+        restoration.emulateSavedInstanceStateRestore()
+        compose.onNode(participants).assertTextContains("4")
+        compose.onNode(water).assertTextContains("1,5")
+        compose.onNode(budget).assertTextContains("3000")
+        compose.runOnIdle { assertNull(receipt) }
+        compose.onNodeWithText("Сохранить параметры ресурсов").performScrollTo().assertIsEnabled().performClick()
+        compose.runOnIdle {
+            assertEquals(4, receipt?.participants)
+            assertEquals("1.5", receipt?.waterRate?.stripTrailingZeros()?.toPlainString())
+            assertEquals("3000", receipt?.budgetStock?.toPlainString())
+        }
+    }
+
+    @Test fun invalidOpenDraftCannotRecreateAsAValidDefault() {
+        val restoration = StateRestorationTester(compose)
+        open(restoration)
+        compose.onNode(participants).performScrollTo().performTextReplacement("10001")
+        compose.onNodeWithText("Сохранить параметры ресурсов").assertIsNotEnabled()
+        restoration.emulateSavedInstanceStateRestore()
+        compose.onNodeWithText("Сохранить параметры ресурсов").assertIsNotEnabled()
+        compose.onNode(participants).assertTextContains("10001")
+        compose.runOnIdle { assertNull(receipt) }
+    }
+
+    private fun open(restoration: StateRestorationTester? = null) {
         val row = PlannerPlan("synthetic", "Синтетический план", PlannerTripType.REST,
             1_700_000_000_000L, 60, null, "", "", PlannerStatus.PLANNED,
             emptyList(), emptyList(), emptyList(), 1L, 1L)
-        compose.setContent {
+        val content: @androidx.compose.runtime.Composable () -> Unit = {
             DikoraTheme(darkTheme = false) {
                 Column(Modifier.verticalScroll(rememberScrollState())) {
                     PlannerResourcePanel(row, saving = false) { profile, _ -> receipt = profile }
                 }
             }
         }
+        if (restoration == null) compose.setContent(content) else restoration.setContent(content)
         compose.onNodeWithText("Рассчитать ресурсы группы").performScrollTo().performClick()
     }
 }
