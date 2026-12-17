@@ -15,9 +15,9 @@ internal fun globalSearchEmptyMessage(load: GlobalSearchLoad, module: GlobalSear
     return when {
         load.errors.isNotEmpty() && !anySourceWorked -> GlobalSearchEmptyMessage(
             "Источники недоступны", "Не удалось прочитать локальные данные. Проверьте сообщения выше и повторите поиск.")
-        visibleErrors.isNotEmpty() -> GlobalSearchEmptyMessage(
+        module != GlobalSearchModule.ALL && visibleErrors.isNotEmpty() -> GlobalSearchEmptyMessage(
             "Модуль недоступен", "Не удалось прочитать выбранный модуль. Повторите поиск.")
-        visibleWarnings.isNotEmpty() -> GlobalSearchEmptyMessage(
+        visibleWarnings.isNotEmpty() || visibleErrors.isNotEmpty() -> GlobalSearchEmptyMessage(
             "В прочитанных данных совпадений нет", "Некоторые источники или связи недоступны. Повторите поиск после проверки предупреждений.")
         searchResultsLimited(load.limitedModules, module) -> GlobalSearchEmptyMessage(
             "Выдача ограничена", "Уточните запрос или сбросьте фильтры.")
