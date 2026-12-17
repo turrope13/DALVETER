@@ -72,6 +72,17 @@ enum class GearKitIssueCause(val label: String) {
 
 data class GearKitIssue(val position: Int, val name: String?, val causes: List<GearKitIssueCause>)
 
-// Isolated RED scaffold. The comparison UI does not call it yet.
+/** Only recorded stock/condition evidence, in the original kit's unique slot order. */
 fun gearKitIssueRows(kit: GearKit, review: GearKitReview, names: Map<String, String>): List<GearKitIssue> =
-    emptyList()
+    kit.itemIds.distinct().mapIndexedNotNull { index, id ->
+        if (id in review.unresolvedIds) {
+            GearKitIssue(index + 1, null, listOf(GearKitIssueCause.UNCONFIRMED))
+        } else {
+            val causes = buildList {
+                if (id in review.outOfStockIds) add(GearKitIssueCause.OUT_OF_STOCK)
+                if (id in review.repairIds) add(GearKitIssueCause.REPAIR)
+                if (id in review.wornIds) add(GearKitIssueCause.WORN)
+            }
+            if (causes.isEmpty()) null else GearKitIssue(index + 1, names[id]?.takeIf { it.isNotBlank() }, causes)
+        }
+    }

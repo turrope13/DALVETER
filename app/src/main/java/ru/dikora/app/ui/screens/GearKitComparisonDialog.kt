@@ -11,7 +11,8 @@ import androidx.compose.ui.unit.dp
 import ru.dikora.app.data.gear.*
 
 @Composable
-internal fun GearKitComparisonDialog(kits: List<GearKit>, items: List<GearItem>, onDismiss: () -> Unit) {
+internal fun GearKitComparisonDialog(kits: List<GearKit>, items: List<GearItem>,
+    onOpenKit: (GearKit) -> Unit, onDismiss: () -> Unit) {
     val options = remember(kits) {
         kits.groupBy { it.id }.values.mapNotNull { rows -> rows.singleOrNull()?.takeIf { it.id.isNotBlank() } }
     }
@@ -32,8 +33,12 @@ internal fun GearKitComparisonDialog(kits: List<GearKit>, items: List<GearItem>,
                 Text("Выберите два разных доступных комплекта.")
             } else {
                 GearComparisonSide(left.name, result.left)
+                val leftIssues = remember(left, result) { gearKitIssueRows(left, result.left, result.names) }
+                GearComparisonIssues("Первый комплект", left, leftIssues, onOpenKit)
                 HorizontalDivider()
                 GearComparisonSide(right.name, result.right)
+                val rightIssues = remember(right, result) { gearKitIssueRows(right, result.right, result.names) }
+                GearComparisonIssues("Второй комплект", right, rightIssues, onOpenKit)
                 HorizontalDivider()
                 GearComparisonNames("Общие позиции", result.sharedIds, result.names)
                 GearComparisonNames("Только в первом", result.leftOnlyIds, result.names)
