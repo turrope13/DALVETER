@@ -1,0 +1,50 @@
+name: DALVETER model file error RED
+on:
+  push:
+    branches: [validation/model-download-file-error-red-20261217]
+    paths: ['.github/workflows/dalveter-model-download-file-error-red.yml']
+permissions:
+  contents: read
+jobs:
+  red:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 13
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 8d315414e947de07fdfab9eff23b01f55912c125
+          persist-credentials: false
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: dalveter-gradle-mirror-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/*.gradle.kts', 'gradle/**', 'gradle.properties') }}
+      - name: RED exact source, inactive model/network, no packages
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = '8d315414e947de07fdfab9eff23b01f55912c125'
+          test_class='ru.dikora.app.data.ai.ModelDownloadDisplayErrorTest'
+          args=(--no-daemon --console=plain -PdalveterNativeAi=false :app:testDebugUnitTest --tests "$test_class")
+          bash gradlew "${args[@]}" --dry-run | tee "$RUNNER_TEMP/dalveter-model-display-tasks.txt"
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/dalveter-model-display-tasks.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/dalveter-model-display-tasks.txt"; then exit 1; fi
+          code=0
+          bash gradlew "${args[@]}" || code=$?
+          test "$code" -ne 0
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          root = ET.parse("app/build/test-results/testDebugUnitTest/TEST-ru.dikora.app.data.ai.ModelDownloadDisplayErrorTest.xml").getroot()
+          tests = root.findall("testcase")
+          assert len(tests) == 2
+          assert not any(t.find("skipped") is not None or t.find("error") is not None for t in tests)
+          assert {t.get("name") for t in tests if t.find("failure") is not None} == {"fileErrorDoesNotExposeAppPrivatePath"}
+          print("RED synthetic file pathname assertion failed as expected; control passed.")
+          PY
+      - name: Confirm no packages
+        if: always() && !cancelled()
+        run: |
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
