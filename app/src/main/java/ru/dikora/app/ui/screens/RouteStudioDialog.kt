@@ -134,7 +134,7 @@ fun RouteStudioDialog(places: List<PlaceEntry>, startNew: Boolean = false,
             }
         }
     }
-    var gpxNotice by remember { mutableStateOf<String?>(null) }
+    var routeDocumentNotice by remember { mutableStateOf<String?>(null) }
     val gpxImportPicker = androidx.activity.compose.rememberLauncherForActivityResult(
         androidx.activity.result.contract.ActivityResultContracts.OpenDocument()
     ) { uri ->
@@ -152,11 +152,38 @@ fun RouteStudioDialog(places: List<PlaceEntry>, startNew: Boolean = false,
                     editBaseline = null
                     draft = SavedRoute(UUID.randomUUID().toString(), imported.title,
                         imported.points.map { RouteStop(UUID.randomUUID().toString(), it.title, it.coordinates) }, imported.returnToStart)
-                    gpxNotice = if (imported.fromTrack) "Трек преобразован в плановые точки. Время, высота и другие метаданные не перенесены."
+                    routeDocumentNotice = if (imported.fromTrack) "Трек преобразован в плановые точки. Время, высота и другие метаданные не перенесены."
                         else "Импортированы названия и координаты. Прочие метаданные GPX не перенесены."
                     error = null; exportMessage = null
                 } catch (e: kotlinx.coroutines.CancellationException) { throw e }
                 catch (e: Exception) { error = e.message ?: "Ошибка чтения GPX" }
+                finally { busy = false }
+            }
+        }
+    }
+    val kmlImportPicker = androidx.activity.compose.rememberLauncherForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.OpenDocument()
+    ) { uri ->
+        if (uri != null) {
+            busy = true
+            scope.launch {
+                try {
+                    val imported = withContext(Dispatchers.IO) {
+                        val operationContext = currentCoroutineContext()
+                        val bytes = context.contentResolver.openInputStream(uri)?.use {
+                            readRouteDocument(it) { operationContext.ensureActive() }
+                        } ?: error("Не удалось открыть KML")
+                        decodeRouteKml(bytes) { operationContext.ensureActive() }
+                    }
+                    editBaseline = null
+                    draft = SavedRoute(UUID.randomUUID().toString(), imported.title,
+                        imported.points.mapIndexed { index, point ->
+                            RouteStop(UUID.randomUUID().toString(), "Точка ${index + 1}", point)
+                        }, false)
+                    routeDocumentNotice = "Из линии KML перенесены координаты в исходном порядке, без высот и иных метаданных."
+                    error = null; exportMessage = null
+                } catch (e: kotlinx.coroutines.CancellationException) { throw e }
+                catch (e: Exception) { error = e.message ?: "Ошибка чтения KML" }
                 finally { busy = false }
             }
         }
@@ -234,8 +261,17 @@ fun RouteStudioDialog(places: List<PlaceEntry>, startNew: Boolean = false,
                 }
                 OutlinedButton(onClick = { exportMessage = null; exportPicker.launch("dalveter-routes.json") }, enabled = !busy && routes != null) { DalveterAssetIcon(R.drawable.dv_action_download, Modifier.size(18.dp), tint = LocalContentColor.current); Spacer(Modifier.width(4.dp)); Text("Экспорт JSON маршрутов") }
                 OutlinedButton(onClick = { importPicker.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) }, enabled = !busy && routes != null) { DalveterAssetIcon(R.drawable.dv_action_upload, Modifier.size(18.dp), tint = LocalContentColor.current); Spacer(Modifier.width(4.dp)); Text("Проверить JSON маршрутов") }
-                OutlinedButton(onClick = { gpxNotice = null; gpxImportPicker.launch(arrayOf("application/gpx+xml", "application/xml", "text/xml", "application/octet-stream", "text/plain")) }, enabled = !busy && routes != null, modifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.touchTarget)) { DalveterAssetIcon(R.drawable.dv_action_upload, Modifier.size(18.dp), tint = LocalContentColor.current); Spacer(Modifier.width(4.dp)); Text("Импорт GPX") }
+                OutlinedButton(onClick = { routeDocumentNotice = null; gpxImportPicker.launch(arrayOf("application/gpx+xml", "application/xml", "text/xml", "application/octet-stream", "text/plain")) }, enabled = !busy && routes != null, modifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.touchTarget)) { DalveterAssetIcon(R.drawable.dv_action_upload, Modifier.size(18.dp), tint = LocalContentColor.current); Spacer(Modifier.width(4.dp)); Text("Импорт GPX") }
                 Text("Один маршрут или трек с одним сегментом, GPX 1.1. Сначала просмотр, затем сохранение.", style = MaterialTheme.typography.bodySmall)
+                OutlinedButton(onClick = {
+                    routeDocumentNotice = null
+                    kmlImportPicker.launch(arrayOf("application/vnd.google-earth.kml+xml", "application/xml", "text/xml", "application/octet-stream", "text/plain"))
+                }, enabled = !busy && routes != null, modifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.touchTarget)) {
+                    DalveterAssetIcon(R.drawable.dv_action_upload, Modifier.size(18.dp), tint = LocalContentColor.current)
+                    Spacer(Modifier.width(4.dp))
+                    Text("Импорт KML")
+                }
+                Text("KML 2.2: одна линия без других объектов и внешних ресурсов. KMZ не поддерживается.", style = MaterialTheme.typography.bodySmall)
                 Button(onClick = { editBaseline = null; draft = SavedRoute(UUID.randomUUID().toString(), "", emptyList()); error = null }, enabled = routes != null && !busy, modifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.touchTarget)) { DalveterAssetIcon(R.drawable.dv_action_add, Modifier.size(18.dp), tint = LocalContentColor.current); Spacer(Modifier.width(4.dp)); Text("Новый маршрут") }
             } else {
                 OutlinedTextField(current.title, { draft = current.copy(title = it) }, label = { Text("Название") }, enabled = !busy, modifier = Modifier.fillMaxWidth())
@@ -248,7 +284,7 @@ fun RouteStudioDialog(places: List<PlaceEntry>, startNew: Boolean = false,
                         Text("${current.stops.size} остановок · приближённая длина по сфере, без оценки времени или проходимости", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onPrimaryContainer)
                     }
                 }
-                gpxNotice?.let { Text(it + " Данные не сохранены до нажатия «Сохранить».", style = MaterialTheme.typography.bodySmall) }
+                routeDocumentNotice?.let { Text(it + " Данные не сохранены до нажатия «Сохранить».", style = MaterialTheme.typography.bodySmall) }
                 RoutePreview(current)
                 RouteAreaPanel(current)
                 RouteLegDetails(current)
@@ -298,13 +334,13 @@ fun RouteStudioDialog(places: List<PlaceEntry>, startNew: Boolean = false,
             scope.launch {
                 try {
                     val result = withContext(Dispatchers.IO) { store.saveIfUnchanged(current, baseline).getOrThrow(); store.load().getOrThrow() }
-                    routes = result; draft = null; editBaseline = null; gpxNotice = null; error = null
+                    routes = result; draft = null; editBaseline = null; routeDocumentNotice = null; error = null
                 } catch (e: kotlinx.coroutines.CancellationException) { throw e }
                 catch (e: Exception) { error = e.message ?: "Ошибка сохранения" }
                 finally { busy = false }
             }
         }) { Text("Сохранить") }
-    }, dismissButton = { TextButton(enabled = !busy, onClick = { if (draft != null) { draft = null; editBaseline = null; gpxNotice = null; error = null; scope.launch {
+    }, dismissButton = { TextButton(enabled = !busy, onClick = { if (draft != null) { draft = null; editBaseline = null; routeDocumentNotice = null; error = null; scope.launch {
         withContext(Dispatchers.IO) { store.load() }.fold({ routes = it }, { error = it.message ?: "Ошибка чтения" })
     } } else onDismiss() }) { Text(if (draft != null) "Отмена" else "Закрыть") } })
     importPreview?.let { preview ->
