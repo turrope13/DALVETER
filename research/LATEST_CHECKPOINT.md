@@ -1,3 +1,51 @@
+# DALVETER — AI MCP GATEWAY 003 / candidate 029
+
+[Подтверждённая локальная активация](reports/2026-12-17_AI_MCP_GATEWAY_LOCAL_ACTIVATION_003.md), точная документационная ветка `74f9077e83860691af99d086bc376f21b7709c43`: реальный stdio MCP read-only (2025‑11‑25), 43/43, 49 queued, 17 каталог, 4 конфигурационных фрагмента, 0 model calls и 0 ₽; не авторизация vendor CLI. Не включать выдачу по некорректным/неизвестным квотам; резерв задания не означает выполнение модели. Copilot заблокирован проверкой профиля, Context Mode проверяется отдельным хостовым запуском. Следующие пакеты — проверка квот, dashboard/recovery и исправление времени Planner после подтверждения.
+
+Последний проверенный продукт [#228](https://github.com/turrope13/DALVETER/actions/runs/50011461249) exact `a73c8f5528430a5aca68968cd8578aaefea0a6cb` docs `39bed7225fc3869755c344c30174edfbbb36382f`: 1 459 PASS / 1 SKIP / 0 FAIL, Lint 0 errors/fatal. Экспорт честно отличает прерывание от отмены; реальный Android SAF и восстановление не прогонялись на этом SHA. Не собирать APK/AAB, не изменять main без отдельного решения, не публиковать.
+
+---
+
+# MCP Gateway verified checkpoint — 2026-12-17
+
+PR #220 source `6396a7822db42d7607ed2cbc0eaddaddca0350f1`; [Actions 50013514518](https://github.com/turrope13/DALVETER/actions/runs/50013514518) PASS (43/43 tests, kit audit and bounded summary). [CI evidence](reports/2026-12-17_AI_MCP_GATEWAY_002.md). Vendor model activation and actual Context Mode NOT_RUN; no APK/AAB, paid calls or merge.
+
+---
+
+# MCP Gateway checkpoint — 2026-12-17
+
+PR #220, baseline `e874312086078674f7a0ebf0f3e148cd90e939e0`. Gateway v0.1 local 43/43 PASS; hosted authorization/quotas and inference NOT_RUN, CI pending. [Report](reports/2026-12-17_AI_MCP_GATEWAY_001.md). Existing queue unchanged, no APK/AAB or paid calls.
+
+---
+
+# DALVETER — AI SUPER LAB / DOT 004
+
+[PR #220](https://github.com/turrope13/DALVETER/pull/220): hosted registry exact source `4541a0b4f476bb1aa11d5507d77f9e3cf5ace362`, [29/29 проверок](https://github.com/turrope13/DALVETER/actions/runs/50007716049/job/154149235980), docs `2e66c7de24253fa43f2e13d48745c01baa528446` включены fast-forward. Antigravity, Jules, Qwen Code OAuth, Kilo Code, Copilot CLI и Mistral Vibe не получают задания без допуска. Для Antigravity/Jules отказ доступа, для Copilot на текущем этапе только установка v1.0.128 с проверкой SHA‑256; фактическая квота/отсутствие доплат ещё не доказаны. Credentials не в CI; нет автоматического подбора платной модели.
+
+[Локальный OpenCode + Qwen](https://github.com/turrope13/DALVETER/blob/9d0be52abf04d087bad7c711653f5ea54c45a856/research/reports/2026-12-17_AI_SUPER_LAB_FREE_PROVIDER_CHECK_001.md): exact OpenCode 2.5.1, llama.cpp b13378, Qwen2.5‑0.5B‑Instruct; 2 PASS / 1 FAIL, cost 0, tool events 0. Один простой Kotlin‑кейс не пройден; не делегировать изменения кода и не давать инструменты/файлы. Context Mode: provenance/package проверены, MCP NOT_RUN. Следующие независимые этапы: read-only панель с честной свежестью данных; безопасное восстановление очереди без дублирования исполнителя; свободные провайдеры только с проверенной квотой, без credits/fallback.
+
+Проверенный продукт: [#219](https://github.com/turrope13/DALVETER/actions/runs/49993016014) exact `1e9572f7238fe25d0d3b2df875b6dafc0cb3c48e`, 1457 passed/1 skip/0 fail, lint 0 errors, host guards PASS; кандидат с исправлением экспорта #224 проходит отдельную интеграцию. Отдельные ветки, независимая проверка, main без изменений, APK/AAB не собирать до полной готовности, публикация отдельно согласуется.
+
+---
+
+# DALVETER — AI SUPER LAB / DOT 003 (batch reservation, CI PASS)
+
+PR #220. Предыдущий точный CI [PASS](https://github.com/turrope13/DALVETER/actions/runs/49994627098), 23 теста. Новый этап: пакетная резервация до 10 задач, MANUAL_REQUIRED, строгие границы intake и проверка seed. Локально 26/26 PASS. 49 задач, 11 каналов-кандидатов, 0 подтверждённых внешних запусков. [Отчёт 003](reports/2026-12-17_AI_SUPER_LAB_DOT_003.md). [Новый CI PASS](https://github.com/turrope13/DALVETER/actions/runs/49995046038) на `5d780d71a67c5a1bde13cfc2f4d0ada21bb9437a`: 26/26, agent-kit и live inventory PASS. Main и Android не изменены.
+
+---
+
+# DALVETER — AI SUPER LAB / DOT 002 (source-only CI PASS)
+
+[Отчёт 002](reports/2026-12-17_AI_SUPER_LAB_DOT_002.md): первая CI проверка FAIL, причины исправлены; 23/23 локальных тестов PASS, 49 queued без запуска моделей. [CI 49994627098](https://github.com/turrope13/DALVETER/actions/runs/49994627098) **PASS** на `eb1e06ae442a72c95a7b6c15d20ba1c7e0c9cda3`, 23 tests OK, agent-kit PASS. Документальное дополнение не меняет проверенный код. [PR #220](https://github.com/turrope13/DALVETER/pull/220).
+
+---
+
+# DALVETER — AI SUPER LAB / DOT 001 (отдельная ветка, интеграция pending)
+
+`development/ai-super-lab-dot-20261217`: координатор, лимиты, очередь, независимый аудит, отчётность. [Отчёт и точка продолжения](reports/2026-12-17_AI_SUPER_LAB_DOT_001.md), [инструкция Dot](agent-lab/coordination/README.md). Локально 21 тест PASS, workflow policy PASS, публичный GitHub inventory PASS; новый CI ожидается. Последний проверенный кандидат продукта #217 сохранён ниже. Не сливать автоматически.
+
+---
+
 # DALVETER — candidate 027 (source-only PASS)
 
 `validation/diary-profile-draft-candidate-20261217`: retain pending Diary finish comment without autosaving and expose Profile data-notice headings. [Evidence](reports/2026-12-17_DIARY_PROFILE_DRAFT_CANDIDATE_027.md). **PASS** exact `9f48979130ac64c5e03ed2f084bfef2ecbb70d33`: [combined Android JVM/Lint and host](https://github.com/turrope13/DALVETER/actions/runs/49990396644). 1,454 JVM passed, 1 skipped, 0 failed; Android Lint 0 errors/fatal, 134 warnings, 31 information. Host PASS: navigation 51, map/field 43, CONNECT 225, fake MET 6, unified 011/012 21/26, Python 10. Source-only task graph and package absence passed. [Evidence ZIP](https://github.com/turrope13/DALVETER/actions/runs/49990396644/artifacts/17087246672) exact SHA confirmed in Actions metadata; counts confirmed from raw logs. No device/native or release proof.

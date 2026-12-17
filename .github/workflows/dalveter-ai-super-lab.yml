@@ -1,0 +1,41 @@
+name: DALVETER AI Super Lab coordination
+on:
+  push:
+    branches: [development/ai-super-lab-dot-20261217, validation/ai-super-lab-panel-recovery-quota-20261217]
+    paths:
+      - 'research/agent-lab/coordination/**'
+      - '.github/workflows/dalveter-ai-super-lab.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '13,43 * * * *'
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-ai-super-lab-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  coordination:
+    if: github.event.repository.visibility == 'public'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Offline regression (including MCP stdio gateway)
+        run: python3 -m unittest discover -s research/agent-lab/coordination -p 'test_*.py' -v
+      - name: Existing agent-kit audit
+        run: python3 research/audit_agent_kit.py
+      - name: Bounded Markdown monitoring panel
+        shell: bash
+        run: |
+          set -euo pipefail
+          inventory="$RUNNER_TEMP/lab-summary.json"
+          queue="research/agent-lab/coordination/initial-queue.json"
+          if python3 research/agent-lab/coordination/github_report.py > "$inventory"; then
+            python3 research/agent-lab/coordination/markdown_dashboard.py \
+              --inventory "$inventory" --planned-queue "$queue" >> "$GITHUB_STEP_SUMMARY"
+          else
+            python3 research/agent-lab/coordination/markdown_dashboard.py \
+              --planned-queue "$queue" >> "$GITHUB_STEP_SUMMARY"
+          fi
