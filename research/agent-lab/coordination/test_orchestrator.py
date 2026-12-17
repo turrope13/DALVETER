@@ -23,6 +23,37 @@ class LabTests(unittest.TestCase):
         self.tmp.cleanup()
     def attest(self,a="gemini",remaining=90,slots=10):
         self.l.attest(a,remaining,slots,2,"synthetic")
+    def test_blocked_antigravity_refuses_attest_and_both_claim_paths(self):
+        self.attest("gemini")
+        self.l.add(spec("waiting"))
+        before = self.l.report()["providers"]["gemini"]["quota"]
+        with self.assertRaisesRegex(ValueError, "Provider unavailable"):
+            self.attest("antigravity")
+        self.assertIsNone(self.l.db.execute("SELECT agent FROM quota WHERE agent=?", ("antigravity",)).fetchone())
+        for claim in (self.l.claim, lambda agent: self.l.claim_many(agent, 2)):
+            with self.assertRaisesRegex(ValueError, "Provider unavailable"):
+                claim("antigravity")
+        self.assertEqual(self.l.report()["counts"]["queued"], 1)
+        self.assertEqual(self.l.report()["providers"]["gemini"]["quota"], before)
+
+    def test_blocked_antigravity_status_and_no_entitlement_survive_reopen(self):
+        # Stale ledger data may exist from a prior version/configuration. Do not expose or use it.
+        self.l.db.execute("INSERT INTO quota VALUES(?,?,?,?,?)",
+                          ("antigravity", 99, 5, "2099-01-01T00:00:00+00:00", "synthetic"))
+        reopened = Ledger(self.path)
+        try:
+            report = reopened.report()
+            self.assertEqual(report["providers"]["antigravity"], {
+                "channel": "disabled", "activation": "BLOCKED_UNAVAILABLE", "quota": None,
+            })
+            self.assertEqual(report["providers"]["gemini"]["activation"], "NOT_VERIFIED_BY_LAB")
+            self.assertEqual(report["provider_calls_by_lab"], 0)
+            self.assertEqual(report["budget_rub"], 0)
+            with self.assertRaisesRegex(ValueError, "Provider unavailable"):
+                reopened.claim_many("antigravity", 2)
+        finally:
+            reopened.db.close()
+
     def test_unknown_quota(self):
         self.l.add(spec("one"))
         with self.assertRaises(ValueError): self.l.claim("gemini")

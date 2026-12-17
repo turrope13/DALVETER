@@ -19,10 +19,15 @@ ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}\Z")
 SAFE_PATH = re.compile(r"[A-Za-z0-9_.@+/-]{1,300}\Z")
 ACTIVE = ("assigned", "submitted", "reviewed", "blocked")
 CHECKS = {"PASS", "FAIL", "BLOCKED", "NOT_RUN"}
+PROVIDER_BLOCKED = "BLOCKED_UNAVAILABLE"
 
 def require(condition, message):
     if not condition:
         raise ValueError(message)
+
+def provider_can_admit(info):
+    # Manual channel and explicit availability are checked before the quota ledger.
+    return info.get("channel") == "manual" and info.get("activation") != PROVIDER_BLOCKED
 
 def utc():
     return dt.datetime.now(dt.timezone.utc)
@@ -125,7 +130,7 @@ class Ledger:
 
 
     def attest(self, agent, remaining, slots, hours, source):
-        require(agent in AGENTS and AGENTS[agent]["channel"] != "disabled", "Provider unavailable")
+        require(provider_can_admit(AGENTS.get(agent, {})), "Provider unavailable")
         require(type(remaining) is int and 0 <= remaining <= 100, "Quota percentage 0..100")
         require(type(slots) is int and 0 <= slots <= 10 and 0 < hours <= 24, "Bound slots/validity")
         require(source and len(source) <= 300, "Quota/zero-cost evidence reference required")
@@ -140,7 +145,7 @@ class Ledger:
 
     def claim_many(self, agent, limit):
         """Atomically reserve up to limit eligible tasks; does not dispatch any model."""
-        require(agent in AGENTS and AGENTS[agent]["channel"] != "disabled", "Provider unavailable")
+        require(provider_can_admit(AGENTS.get(agent, {})), "Provider unavailable")
         require(type(limit) is int and 1 <= limit <= 10, "Batch limit 1..10")
         with self.transaction():
             q = self.db.execute("SELECT * FROM quota WHERE agent=?", (agent,)).fetchone()
@@ -237,7 +242,11 @@ class Ledger:
         tasks=[dict(r) for r in self.db.execute("SELECT id,state,agent,assigned_at FROM tasks ORDER BY id")]
         q={r["agent"]:dict(r) for r in self.db.execute("SELECT agent,remaining,slots,until FROM quota")}
         return {"generated_at":stamp(),"budget_rub":0,"provider_calls_by_lab":0,
-                "tasks":tasks,"providers":{agent: {"channel":info["channel"],"activation":"NOT_VERIFIED_BY_LAB","quota":q.get(agent)} for agent,info in AGENTS.items()},
+                "tasks":tasks,"providers":{
+                    agent: {"channel":info["channel"],"activation":"NOT_VERIFIED_BY_LAB","quota":q.get(agent)}
+                    if provider_can_admit(info) else
+                    {"channel":info["channel"],"activation":PROVIDER_BLOCKED,"quota":None}
+                    for agent,info in AGENTS.items()},
                 "counts":{s:sum(t["state"]==s for t in tasks) for s in ("queued",*ACTIVE,"accepted")}}
 
     def packet(self, task):
