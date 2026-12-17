@@ -1,3 +1,29 @@
+# DALVETER — candidate 032 (source PASS, single test APK verified)
+
+Exact `c3d371de329dc7f02442d295b4c44af8843ed818`: 1,466 JVM PASS / 1 SKIP / 0 FAIL, Lint 0 errors, host PASS in [50078032317](https://github.com/turrope13/DALVETER/actions/runs/50078032317). One native ARM64 test APK built and verified, delivered privately. [Build and checksum evidence](reports/2026-12-17_CANDIDATE_032_ARM64_TEST_APK.md). Device launch, actual upgrade and RuStore NOT_RUN. Do not build another APK on this authorization.
+
+[Приёмка на чистом Android ARM64](reports/2026-12-17_CANDIDATE_032_PHYSICAL_QA.md): пять сценариев для уже собранного APK; все NOT_RUN. Не устанавливать поверх существующего DALVETER.
+
+---
+
+# DALVETER — candidate 032 (source CI pending)
+
+[Integration report](reports/2026-12-17_INTEGRATED_GPX_PLANNER_CANDIDATE_032.md). Exact Planner donor GREEN with GPX receipt preserved; aggregate CI must pass on this candidate before any controlled test APK. Candidate 031 evidence below remains valid only on its previous SHA.
+
+---
+
+# DALVETER — candidate 031 (source-only PASS, not packaged)
+
+[Report](reports/2026-12-17_INTEGRATED_GPX_RECEIPT_CANDIDATE_031.md). Exact `18471af83fbaa3c5755b13df95200a4d89922fe5` [CI 50072890741](https://github.com/turrope13/DALVETER/actions/runs/50072890741): 1,463 JVM PASS / 1 SKIP / 0 FAIL, Lint 0 errors, host/provenance PASS, no packages. Planner port remains separate pending exact GREEN.
+
+---
+
+# DALVETER — unified candidate 031 (validation pending)
+
+Starting from [the current checkpoint](https://github.com/turrope13/DALVETER/commit/aab2a73cd400bcce73e9b6efd7b6ee6ced75b39f) with unchanged candidate 030 app and no-APK/AAB policy. Integrates only verified TrackRecordingPanel GPX handoff wording and its package-free regression from [#245](https://github.com/turrope13/DALVETER/pull/245); [2/2 scoped CI](https://github.com/turrope13/DALVETER/actions/runs/50065991980) applies solely to donor `6f673ee42ee28d8ed14778441a4bfdd63f36930f`. The existing package-free candidate workflow only gains this isolated branch in its allowlist; new aggregate results pending. No persistence/schema, actual GPX writes, Android device, release packaging or deployment changes. Preserve the archive separately; do not merge it wholesale or claim other donor integration. See [donor test scope](reports/2026-12-17_PERSONAL_GPX_EXPORT_RECEIPT_001.md).
+
+---
+
 # DALVETER — контрольная точка сохранения GitHub-истории (17.12.2026)
 
 Рабочая копия кандидата 030 сохранена без изменения Android-кода. [Архив всех 317 наблюдавшихся веток и 243 PR](https://github.com/turrope13/DALVETER/tree/archive/all-development-20261217) / [реестр точных SHA](https://github.com/turrope13/DALVETER/blob/d6b301082dae4c36487a689dbdfaa265ec078fda/INVENTORY.json); архив только для восстановления, НЕ merge. [Отчёт](reports/2026-12-17_ALL_DEVELOPMENT_ARCHIVE_001.md).
