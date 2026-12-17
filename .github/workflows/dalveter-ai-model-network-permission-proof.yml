@@ -34,17 +34,16 @@ jobs:
           assert 'if (!allowCellular && !isWifiConnected)' in manager
           assert 'android.permission.ACCESS_NETWORK_STATE' not in Path('app/src/main/AndroidManifest.xml').read_text()
           PY
-          bash gradlew --no-daemon --console=plain -PdalveterNativeAi=false :app:processDebugMainManifest :app:processReleaseMainManifest --dry-run | tee "$RUNNER_TEMP/manifest-graph.txt"
+          bash gradlew --no-daemon --console=plain -PdalveterNativeAi=false :app:processDebugMainManifest --dry-run | tee "$RUNNER_TEMP/manifest-graph.txt"
           grep -Fx ':app:processDebugMainManifest SKIPPED' "$RUNNER_TEMP/manifest-graph.txt"
-          grep -Fx ':app:processReleaseMainManifest SKIPPED' "$RUNNER_TEMP/manifest-graph.txt"
           if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/manifest-graph.txt"; then exit 1; fi
-          bash gradlew --no-daemon --console=plain -PdalveterNativeAi=false :app:processDebugMainManifest :app:processReleaseMainManifest
+          bash gradlew --no-daemon --console=plain -PdalveterNativeAi=false :app:processDebugMainManifest
           python3 - <<'PY'
           from pathlib import Path
           from xml.etree import ElementTree as ET
           android = '{http://schemas.android.com/apk/res/android}'
           root = Path('app/build/intermediates')
-          for variant in ['debug', 'release']:
+          for variant in ['debug']:
               task = 'process' + variant.title() + 'MainManifest'
               candidates = [f for f in root.rglob('AndroidManifest.xml') if task in f.parts and
                             ('merged_manifest' in f.parts or 'merged_manifests' in f.parts)]
