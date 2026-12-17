@@ -187,6 +187,8 @@ class RouteStore internal constructor(private val prefs: SharedPreferences) {
         }
     }
 
+    internal fun exportRouteTransferSnapshot(): Result<JSONObject> = exportSnapshot()
+
     /** Read-only diagnosis of the current route library and its route references. */
     fun inspectIntegrity(existingPlanIds: Collection<String>? = null): Result<RouteIntegrityReport> = synchronized(lock) {
         runCatching {
