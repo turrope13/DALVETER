@@ -710,7 +710,8 @@ private fun YearReviewExportButton(review: ru.dikora.app.data.journal.YearReview
                         },
                     )
                     message = when (outcome) {
-                        ru.dikora.app.data.journal.YearReviewTransfer.Transferred -> "Отчёт сохранён"
+                        ru.dikora.app.data.journal.YearReviewTransfer.Transferred ->
+                            "Данные отчёта переданы. Содержимое файла не проверялось."
                         is ru.dikora.app.data.journal.YearReviewTransfer.Failed ->
                             if (outcome.incompleteDocumentDeleted) "Не удалось сохранить отчёт; неполный файл удалён"
                             else "Не удалось сохранить отчёт; проверь и удали неполный файл вручную"

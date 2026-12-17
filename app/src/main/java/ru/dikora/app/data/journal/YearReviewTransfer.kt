@@ -2,6 +2,7 @@ package ru.dikora.app.data.journal
 
 import java.io.OutputStream
 import java.util.concurrent.CancellationException
+import java.util.concurrent.atomic.AtomicBoolean
 
 internal sealed interface YearReviewTransfer {
     data object Transferred : YearReviewTransfer
@@ -15,15 +16,19 @@ internal suspend fun transferYearReview(
     openDestination: () -> OutputStream,
     removeIncompleteDocument: suspend () -> Boolean,
 ): YearReviewTransfer {
+    val closed = AtomicBoolean(false)
     try {
         writeOnIo {
             openDestination().use { it.write(report.toByteArray(Charsets.UTF_8)) }
+            // The IO result can be discarded by prompt cancellation on its return dispatch.
+            closed.set(true)
         }
         return YearReviewTransfer.Transferred
     } catch (cancelled: CancellationException) {
-        removeIncompleteDocument()
+        if (!closed.get()) removeIncompleteDocument()
         throw cancelled
     } catch (_: Exception) {
-        return YearReviewTransfer.Failed(removeIncompleteDocument())
+        return if (closed.get()) YearReviewTransfer.Transferred
+        else YearReviewTransfer.Failed(removeIncompleteDocument())
     }
 }
