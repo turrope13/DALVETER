@@ -1,7 +1,6 @@
 package ru.dikora.app.data.journal
 
 import ru.dikora.app.data.planner.PlannerPlan
-import java.math.BigInteger
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
@@ -25,21 +24,6 @@ fun selectJournalDashboard(outings: List<OutingEntity>, period: JournalDashboard
         (kind == null || outing.kind == kind) && (start == null || (date >= start && date <= today))
     }.sortedWith(compareByDescending<OutingEntity> { it.startedAt }.thenBy { it.id })
     return JournalDashboardScope(selected, outings.map { it.id }.distinct().size - confirmed.size)
-}
-
-data class JournalDurationSummary(val validCount: Int, val invalidCount: Int, val totalMillis: Long?, val averageMillis: Long?, val longestMillis: Long?)
-
-/** Wall-clock elapsed time only; pauses are not subtracted. Reject invalid or overflowing intervals. */
-fun journalDurationSummary(outings: List<OutingEntity>): JournalDurationSummary {
-    val completed = unambiguousJournalOutings(outings).filter { it.status == OutingStatus.COMPLETED }
-    val durations = completed.mapNotNull { outing ->
-        val end = outing.completedAt ?: return@mapNotNull null
-        runCatching { Math.subtractExact(end, outing.startedAt) }.getOrNull()?.takeIf { it >= 0 }
-    }
-    val total = durations.fold(BigInteger.ZERO) { sum, value -> sum.add(BigInteger.valueOf(value)) }
-    return JournalDurationSummary(durations.size, completed.size - durations.size,
-        total.takeIf { durations.isNotEmpty() && it <= BigInteger.valueOf(Long.MAX_VALUE) }?.toLong(),
-        if (durations.isEmpty()) null else total.divide(BigInteger.valueOf(durations.size.toLong())).toLong(), durations.maxOrNull())
 }
 
 data class JournalPlanCoverage(val linkedOutings: Int, val unlinkedOutings: Int, val uncertainOutings: Int, val linkedCompletedOutings: Int, val multiplePlanOutings: Int, val plansWithEvidence: Int, val excludedPlanIdentities: Int)

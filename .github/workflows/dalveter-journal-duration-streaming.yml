@@ -1,0 +1,33 @@
+name: DALVETER offline journal duration (source only)
+on:
+  push:
+    branches: [development/dot-journal-duration-streaming-20261218]
+    paths:
+      - 'app/src/main/java/ru/dikora/app/data/journal/JournalDashboard.kt'
+      - 'app/src/main/java/ru/dikora/app/data/journal/JournalDurationSummary.kt'
+      - 'scripts/local/JournalDurationSummaryChecks.kt'
+      - 'scripts/local/check-journal-duration-summary.sh'
+      - '.github/workflows/dalveter-journal-duration-streaming.yml'
+permissions:
+  contents: read
+jobs:
+  host:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Compile exact extracted Room models and exercise duration logic on JVM
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          kotlinc -version
+          bash scripts/local/check-journal-duration-summary.sh
+      - name: Verify no APK or AAB
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print -quit)"
