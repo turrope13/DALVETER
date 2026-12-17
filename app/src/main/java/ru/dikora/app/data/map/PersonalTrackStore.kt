@@ -10,6 +10,7 @@ import java.nio.file.Files
 import java.nio.file.Path
 import java.nio.file.attribute.BasicFileAttributes
 import java.nio.file.LinkOption.NOFOLLOW_LINKS
+import java.nio.file.NoSuchFileException
 import java.nio.file.StandardCopyOption.ATOMIC_MOVE
 import java.nio.file.StandardCopyOption.REPLACE_EXISTING
 import java.nio.file.StandardOpenOption.CREATE
@@ -152,9 +153,13 @@ class PersonalTrackStore internal constructor(
             stream.mapNotNull { entry ->
                 val id = entry.fileName.toString().removeSuffix(".dvt")
                 if (!validId(id)) return@mapNotNull null
-                val regular = try { readInventoryAttributes(entry).isRegularFile }
-                catch (_: IOException) { false }
-                if (!regular) null else PersonalTrackEntry(id, readInventoryAttributes(entry).lastModifiedTime().toMillis())
+                // One no-follow observation supplies both the type and timestamp.
+                val attributes = try {
+                    readInventoryAttributes(entry)
+                } catch (_: NoSuchFileException) {
+                    return@mapNotNull null // Entry disappeared after directory iteration.
+                }
+                if (attributes.isRegularFile) PersonalTrackEntry(id, attributes.lastModifiedTime().toMillis()) else null
             }.sortedWith(compareByDescending<PersonalTrackEntry> { it.modified }.thenBy { it.id })
         }
     }
