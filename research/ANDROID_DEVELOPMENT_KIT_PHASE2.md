@@ -1,7 +1,0 @@
-# Android Development Kit — phase 2 (2026-12-15)
-
-Baseline: 4c4d50118cf17f1143ef9624224ded58b45298ce. Five original project-local skills added, with seven exact upstream SKILL.md blob identifiers from four pinned repositories. References were inspected by heading and selected excerpts; linked reference documents are not exhaustively audited. No raw third-party instructions are activated automatically. The source verifier retrieves only bounded HTTPS text at exact revisions and checks Git blob hashes without running it. It rejects redirects and path traversal and is covered by seven offline test cases. The existing research-integrity workflow was expanded, not duplicated.
-
-Previous quality run 49619010098: shell-analysis, provenance and workflow-security passed; kotlin-style failed on existing formatting issues (including KnowledgeV2Parser.kt, IntegritySummary.kt and GearScreen.kt). No source files changed here and no failures suppressed.
-
-Official Android CLI plugin contains instructions, not the binary. The pinned skill lists Linux ARM64 support, but compatibility with Android/Termux is not established. Binary install remains blocked until exact release, integrity and telemetry review. No paid model calls, no APK/AAB, no DroidBridge, no main merge. External plugin installation and live agent discovery remain NOT_RUN. New CI result must be checked after push; do not claim PASS before evidence.
