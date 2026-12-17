@@ -32,6 +32,25 @@ def provider_can_admit(info):
 def utc():
     return dt.datetime.now(dt.timezone.utc)
 
+def manual_quota_state(row):
+    """Classify persisted quota without trusting counter types or an invalid clock."""
+    if row is None:
+        return "HOLD_UNKNOWN"
+    if (type(row["remaining"]) is not int or not 0 <= row["remaining"] <= 100
+            or type(row["slots"]) is not int or not 0 <= row["slots"] <= 10):
+        return "HOLD_INVALID"
+    try:
+        until = dt.datetime.fromisoformat(row["until"])
+        if until.utcoffset() is None:
+            return "HOLD_INVALID"
+        if until <= utc():
+            return "HOLD_STALE"
+    except (TypeError, ValueError, OverflowError):
+        return "HOLD_INVALID"
+    if row["remaining"] <= 10:
+        return "HOLD_RESERVE"
+    return "HOLD_SLOTS" if row["slots"] <= 0 else "OPERATOR_ATTESTED_MANUAL"
+
 def stamp():
     return utc().isoformat(timespec="seconds")
 
@@ -149,8 +168,8 @@ class Ledger:
         require(type(limit) is int and 1 <= limit <= 10, "Batch limit 1..10")
         with self.transaction():
             q = self.db.execute("SELECT * FROM quota WHERE agent=?", (agent,)).fetchone()
-            require(q and q["remaining"] > 10 and q["slots"] > 0 and dt.datetime.fromisoformat(q["until"]) > utc(),
-                    "HOLD: quota unknown, stale, exhausted or <=10%")
+            require(manual_quota_state(q) == "OPERATOR_ATTESTED_MANUAL",
+                    "HOLD: quota invalid, unknown, stale, exhausted or <=10%")
             active = list(self.db.execute("SELECT * FROM tasks WHERE state IN (?,?,?,?)", ACTIVE))
             global_available = 48 - len(active)
             provider_available = AGENTS[agent]["parallel"] - sum(r["agent"] == agent for r in active)

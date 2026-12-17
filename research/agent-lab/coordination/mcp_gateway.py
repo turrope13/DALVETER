@@ -6,8 +6,7 @@ import sqlite3
 import sys
 from pathlib import Path
 
-from orchestrator import AGENTS, ID, Ledger, provider_can_admit, utc
-from datetime import datetime
+from orchestrator import AGENTS, ID, Ledger, manual_quota_state, provider_can_admit
 
 VERSIONS = ("2025-11-25", "2025-06-18", "2025-03-26")
 MAX_FRAME = 65536
@@ -104,16 +103,10 @@ class Gateway:
         if not provider_can_admit(AGENTS[agent]):
             return {"state": "BLOCKED_UNAVAILABLE"}
         row = self.db.execute("SELECT remaining,slots,until FROM quota WHERE agent=?", (agent,)).fetchone()
-        if row is None:
-            return {"state": "HOLD_UNKNOWN"}
-        q = dict(row)
-        try:
-            valid = datetime.fromisoformat(q["until"]) > utc()
-        except (TypeError, ValueError):
-            valid = False
-        q["state"] = ("HOLD_STALE" if not valid else "HOLD_RESERVE" if q["remaining"] <= 10
-                      else "HOLD_SLOTS" if q["slots"] <= 0 else "OPERATOR_ATTESTED_MANUAL")
-        return q
+        state = manual_quota_state(row)
+        if state in ("HOLD_UNKNOWN", "HOLD_INVALID"):
+            return {"state": state}
+        return dict(row) | {"state": state}
 
     def catalog(self):
         data = {}
