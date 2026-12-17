@@ -73,7 +73,7 @@ class WeatherRepository(
 
     /** Selecting an existing WEATHER record changes only its local recency, never its MAP link or forecast. */
     fun selectSavedLocation(expected: WeatherLocation): WeatherWriteResult = storage.update { snapshot ->
-        val target = requireWeatherRecord(snapshot.locations, expected.id, expected)
+        val target = requireWeatherRecord(snapshot.locations, expected.id, expected, WeatherLocation::id)
         val timestamp = nextWeatherVersion(snapshot.locations.maxOfOrNull(WeatherLocation::lastUsedAt))
         snapshot.copy(locations = snapshot.locations.map {
             if (it.id == target.id) target.copy(lastUsedAt = timestamp) else it
