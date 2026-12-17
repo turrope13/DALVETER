@@ -1,0 +1,13 @@
+gradle.settingsEvaluated { settings ->
+    def location = System.getenv('DALVETER_LOCAL_BUILD_CACHE')
+    if (location != null && !location.isBlank()) {
+        settings.buildCache {
+            local {
+                enabled = true
+                directory = new File(location)
+                removeUnusedEntriesAfterDays = 7
+            }
+            if (remote != null) remote.enabled = false
+        }
+    }
+}
