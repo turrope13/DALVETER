@@ -86,6 +86,20 @@ class Ledger:
         return row
 
     def add(self, spec):
+        with self.transaction():
+            self._add(spec)
+
+    def seed(self, specs):
+        require(isinstance(specs, list) and len(specs) <= 250, 'Invalid seed list')
+        with self.transaction():
+            for spec in specs:
+                existing=self.db.execute('SELECT spec FROM tasks WHERE id=?',(spec['id'],)).fetchone()
+                if existing:
+                    require(json.loads(existing['spec'])==spec,'Seed task ID conflict')
+                else:
+                    self._add(spec)
+
+    def _add(self, spec):
         require(set(spec) == {"id", "title", "base", "priority", "files", "acceptance", "depends"}, "Invalid spec keys")
         require(isinstance(spec["id"], str) and ID.fullmatch(spec["id"]), "Invalid ID")
         require(safe_sha(spec["base"]), "Exact base SHA required")
@@ -97,12 +111,11 @@ class Ledger:
         require(len(set(files)) == len(files), "Duplicate scope")
         deps = spec["depends"]
         require(isinstance(deps,list) and len(deps)<=20 and all(isinstance(d,str) for d in deps) and len(set(deps)) == len(deps), "Invalid dependencies")
-        with self.transaction():
-            for dep in deps:
-                self.row(dep)  # only backward dependencies; no cycles
-            self.db.execute("INSERT INTO tasks(id,spec,priority,state) VALUES(?,?,?,'queued')",
-                            (spec["id"], json.dumps(spec, ensure_ascii=False), spec["priority"]))
-            self.event(spec["id"], "queued")
+        for dep in deps:
+            self.row(dep)  # only backward dependencies; no cycles
+        self.db.execute("INSERT INTO tasks(id,spec,priority,state) VALUES(?,?,?,'queued')",
+                        (spec["id"], json.dumps(spec, ensure_ascii=False), spec["priority"]))
+        self.event(spec["id"], "queued")
 
     def attest(self, agent, remaining, slots, hours, source):
         require(agent in AGENTS and AGENTS[agent]["channel"] != "disabled", "Provider unavailable")
@@ -155,7 +168,16 @@ class Ledger:
             for name in names:
                 entry = git("ls-tree","-z",head,"--",name)
                 require(not entry or entry.startswith((b"100644 blob ",b"100755 blob ")), "Symlink/submodule change rejected")
-            # Do not execute or apply the result; Dot separately checks binaries and secrets.
+                if entry:
+                    blob = entry.split(b"\t",1)[0].split()[2].decode("ascii")
+                    require(int(git("cat-file","-s",blob)) <= 1_048_576, "Oversized result requires separate review")
+                    content = git("cat-file","blob",blob)
+                    require(b"\x00" not in content, "Binary change rejected")
+                    try:
+                        content.decode("utf-8")
+                    except UnicodeDecodeError as exc:
+                        raise ValueError("Non-UTF8 result rejected") from exc
+            # Do not execute or apply the result; Dot separately checks secrets and content.
             self.db.execute("UPDATE tasks SET state='submitted',result=? WHERE id=?",
                             (json.dumps({"head":head,"files":names}),task))
             self.event(task,"submitted",head)
@@ -233,12 +255,7 @@ def main():
     l=Ledger(a.db)
     try:
         if a.command=="add": l.add(read_json(a.spec))
-        elif a.command=="seed":
-            for spec in read_json(a.specs):
-                existing=l.db.execute("SELECT spec FROM tasks WHERE id=?",(spec["id"],)).fetchone()
-                if existing:
-                    require(json.loads(existing["spec"])==spec,"Seed task ID conflict")
-                else: l.add(spec)
+        elif a.command=="seed": l.seed(read_json(a.specs))
         elif a.command=="attest": l.attest(a.agent,a.remaining,a.slots,a.hours,a.source)
         elif a.command=="claim": print(json.dumps(l.claim(a.agent),ensure_ascii=False,indent=2))
         elif a.command=="submit": l.submit(a.task,a.agent,a.head,a.repo)
