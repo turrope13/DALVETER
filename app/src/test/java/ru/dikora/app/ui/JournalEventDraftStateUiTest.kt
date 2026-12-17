@@ -58,6 +58,7 @@ class JournalEventDraftStateUiTest {
         compose.runOnIdle { currentRow.value = original.copy(comment = "Изменено в другом окне") }
         restoration.emulateSavedInstanceStateRestore()
         compose.onNodeWithTag("comment").assertTextEquals("Правка А")
+        compose.runOnIdle { assertEquals(1, queue.attempts) }
         compose.onNodeWithText("Сохранить").performClick()
         compose.runOnIdle {
             assertEquals(original, queue.expected)
