@@ -33,11 +33,12 @@ def verify_file(path, content):
         raise ValueError("a different or nonprivate profile already exists")
 
 
-def prepare(root):
+def prepare(root, no_native_preview=False):
     private_directory(root)
     gradle = root / "gradle"
     private_directory(gradle)
-    paths = [(root / "studio.vmoptions", STUDIO_OPTIONS), (gradle / "gradle.properties", GRADLE_PROPERTIES)]
+    gradle_properties = GRADLE_PROPERTIES + (b"\ndalveterNativeAi=false\n" if no_native_preview else b"")
+    paths = [(root / "studio.vmoptions", STUDIO_OPTIONS), (gradle / "gradle.properties", gradle_properties)]
     # Preflight both paths before installing either. Hard-link a same-directory private tempfile
     # to create the target atomically without overwriting an existing operator profile.
     for path, content in paths:
@@ -64,6 +65,19 @@ class ProfileTests(unittest.TestCase):
             self.assertIn(b"org.gradle.workers.max=1", out[1][0].read_bytes())
             self.assertIn(b"kotlin.compiler.execution.strategy=in-process", out[1][0].read_bytes())
             self.assertTrue(all((f.stat().st_mode & 0o077) == 0 for f, _ in out))
+
+    def test_no_native_preview_is_opt_in(self):
+        with tempfile.TemporaryDirectory() as d:
+            parent = Path(d)
+            default = prepare(parent / "default")[1][0].read_bytes()
+            path = parent / "preview"
+            preview = prepare(path, no_native_preview=True)[1][0]
+            self.assertNotIn(b"dalveterNativeAi", default)
+            self.assertEqual(preview.read_bytes(), default + b"\ndalveterNativeAi=false\n")
+            prepare(path, no_native_preview=True)
+            with self.assertRaises(ValueError):
+                prepare(path)
+            self.assertIn(b"dalveterNativeAi=false", preview.read_bytes())
 
     def test_idempotence(self):
         with tempfile.TemporaryDirectory() as d:
@@ -104,6 +118,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--profile-dir", type=Path)
     ap.add_argument("--self-test", action="store_true")
+    ap.add_argument("--no-native-preview", action="store_true",
+                    help="DALVETER debug/Kotlin only: disable native AI in this Gradle home")
     args = ap.parse_args()
     if args.self_test:
         results = unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(ProfileTests))
@@ -111,7 +127,7 @@ def main():
     if args.profile_dir is None or not args.profile_dir.is_absolute() or ".." in args.profile_dir.parts:
         ap.error("choose an explicit absolute dedicated --profile-dir")
     try:
-        prepare(args.profile_dir)
+        prepare(args.profile_dir, no_native_preview=args.no_native_preview)
     except (OSError, ValueError):
         print("BLOCKED: profile directory or existing options could not be verified", file=sys.stderr)
         return 2
