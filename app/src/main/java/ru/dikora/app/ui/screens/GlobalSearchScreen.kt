@@ -153,8 +153,6 @@ fun GlobalSearchScreen(
     }
     val visibleErrors = searchVisibleDiagnostics(currentLoad?.errors.orEmpty(), moduleFilter)
     val visibleWarnings = searchVisibleDiagnostics(currentLoad?.warnings.orEmpty(), moduleFilter)
-    val failedModuleCount = currentLoad?.errors?.keys?.count { it != GlobalSearchModule.ALL } ?: 0
-    val anySearchSourceWorked = GlobalSearchModule.ALL !in currentLoad?.errors.orEmpty() && failedModuleCount < SEARCHABLE_MODULE_COUNT
 
     Column(Modifier.fillMaxSize()) {
         DikoraModuleHeader("Глобальный поиск", "Локальный поиск по данным DALVETER", Icons.Rounded.Search, onBack)
@@ -307,11 +305,10 @@ fun GlobalSearchScreen(
                                 }
                             }
                         }
-                        currentLoad.errors.isNotEmpty() && !anySearchSourceWorked -> item(key = "search-result-message") { SearchMessage("Источники недоступны", "Не удалось прочитать локальные данные. Проверьте сообщения выше и повторите поиск.") }
-                        visibleErrors.isNotEmpty() && filteredResults.isEmpty() -> item(key = "search-result-message") { SearchMessage("Модуль недоступен", "Не удалось прочитать выбранный модуль. Повторите поиск.") }
-                        visibleWarnings.isNotEmpty() -> item(key = "search-result-message") { SearchMessage("В прочитанных данных совпадений нет", "Некоторые источники или связи недоступны. Повторите поиск после проверки предупреждений.") }
-                        resultsLimited -> item(key = "search-result-message") { SearchMessage("Выдача ограничена", "Уточните запрос или сбросьте фильтры.") }
-                        else -> item(key = "search-result-message") { SearchMessage("Совпадений нет", "Попробуйте изменить запрос или фильтры. Совпадения ищутся буквально, без приблизительных догадок.") }
+                        else -> item(key = "search-result-message") {
+                            val message = globalSearchEmptyMessage(currentLoad, moduleFilter)
+                            SearchMessage(message.title, message.detail)
+                        }
                     }
                 }
             }
@@ -372,5 +369,4 @@ private fun iconFor(module: GlobalSearchModule): ImageVector = when (module) {
 
 private fun formatSearchDate(value: Long): String = SimpleDateFormat("dd MMM yyyy", Locale.getDefault()).format(Date(value))
 
-private const val SEARCHABLE_MODULE_COUNT = 8
 private const val MAX_TYPE_CHIPS = 8
