@@ -93,6 +93,8 @@ import ru.dikora.app.data.journal.JournalRepository
 import ru.dikora.app.data.journal.OutingEntity
 import ru.dikora.app.data.journal.OutingStatus
 import ru.dikora.app.data.knowledge.AssetKnowledgeCatalogProvider
+import ru.dikora.app.data.knowledge.KnowledgeArticle
+import ru.dikora.app.data.knowledge.KnowledgeEntry
 import ru.dikora.app.data.knowledge.KnowledgeRepository
 import ru.dikora.app.data.knowledge.KnowledgePersonalRecord
 import ru.dikora.app.data.knowledge.KnowledgeSourceStatus
@@ -791,13 +793,9 @@ private suspend fun loadOfflineCenterData(
     plans.filter { it.status !in setOf(PlannerStatus.COMPLETED, PlannerStatus.CANCELLED) }.sortedByDescending { it.updatedAt }.take(2).forEach { plan ->
         recent += OfflineCenterEntry(plan.id, plan.title, "План · ${plan.status.label} · чек-лист ${plan.checklist.count { it.isCompleted }}/${plan.checklist.size}", ControlCenterModule.PLANNER, plan.updatedAt, plan.id in planFavorites.getOrNull().orEmpty())
     }
-    articles.filter { it.isOfflineAvailable && !it.isArchived && it.sourceStatus != KnowledgeSourceStatus.WITHDRAWN }.associateBy { it.id }.let { articlesById ->
-        knowledge.sortedByDescending { it.lastViewedAt ?: 0L }.take(3).forEach { personal ->
-            val article = articlesById[personal.articleId]
-            if (article != null && personal.lastViewedAt != null) {
-                recent += OfflineCenterEntry(personal.articleId, article.title, "Недавно открыто · ${article.sourceStatus.label}", ControlCenterModule.KNOWLEDGE, personal.lastViewedAt, personal.isFavorite)
-            }
-        }
+    selectOfflineRecentKnowledge(articles, knowledge).forEach { (article, personal) ->
+        recent += OfflineCenterEntry(personal.articleId, article.title, "Недавно открыто · ${article.sourceStatus.label}",
+            ControlCenterModule.KNOWLEDGE, requireNotNull(personal.lastViewedAt), personal.isFavorite)
     }
     observations.sortedByDescending { it.observedAt }.take(3).forEach { observation ->
         recent += OfflineCenterEntry(observation.id, observation.locationName.ifBlank { "Погодное наблюдение" }, "Фактическая запись пользователя · не прогноз", ControlCenterModule.WEATHER, observation.observedAt, observation.isFavorite)
@@ -949,3 +947,20 @@ private suspend fun <T> captureOfflineSuspend(block: suspend () -> T): Result<T>
     Result.failure(error)
 }
 
+
+internal fun selectOfflineRecentKnowledge(
+    articles: List<KnowledgeArticle>,
+    personalRecords: List<KnowledgePersonalRecord>
+): List<KnowledgeEntry> {
+    val articlesById = articles.filter {
+        it.isOfflineAvailable && !it.isArchived && it.sourceStatus != KnowledgeSourceStatus.WITHDRAWN
+    }.associateBy { it.id }
+    return personalRecords.asSequence()
+        .sortedByDescending { it.lastViewedAt ?: 0L }
+        .take(3)
+        .mapNotNull { personal ->
+            val article = articlesById[personal.articleId]
+            if (article != null && personal.lastViewedAt != null) KnowledgeEntry(article, personal) else null
+        }
+        .toList()
+}
