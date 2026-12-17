@@ -42,5 +42,12 @@ class GearMaintenanceDatesTest {
         assertFalse(isGearMaintenanceDateAllowed(0L, beforeUtcMidnight, moscow))
     }
 
+    @Test fun tomorrowOnTheLocalCalendarIsRejectedEvenAfterItsUtcMidnight() {
+        val west = ZoneId.of("America/New_York")
+        val nextUtcDay = utc("2026-02-02T00:10:00Z")
+        assertTrue(isGearMaintenanceDateAllowed(utc("2026-02-01T00:00:00Z"), nextUtcDay, west))
+        assertFalse(isGearMaintenanceDateAllowed(feb2, nextUtcDay, west))
+    }
+
     private fun utc(iso: String): Long = Instant.parse(iso).toEpochMilli()
 }

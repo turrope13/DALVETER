@@ -879,7 +879,7 @@ private fun GearItemDetailsDialog(
     var showMaintenanceEditor by rememberSaveable(item.id) { mutableStateOf(false) }
     var maintenanceSummary by rememberSaveable(item.id) { mutableStateOf("") }
     var maintenanceNotes by rememberSaveable(item.id) { mutableStateOf("") }
-    var maintenanceDate by rememberSaveable(item.id) { mutableLongStateOf(initialGearMaintenanceDate(System.currentTimeMillis())) }
+    var selectedMaintenanceDate by rememberSaveable(item.id) { mutableLongStateOf(0L) }
     var showMaintenanceDatePicker by rememberSaveable(item.id) { mutableStateOf(false) }
     var maintenanceSaveError by rememberSaveable(item.id) { mutableStateOf<String?>(null) }
     var maintenanceSaving by remember(item.id) { mutableStateOf(false) }
@@ -971,6 +971,8 @@ private fun GearItemDetailsDialog(
         }
     )
     if (showMaintenanceEditor) {
+        val maintenanceDate = selectedMaintenanceDate.takeIf { it != 0L }
+            ?: initialGearMaintenanceDate(System.currentTimeMillis())
         AlertDialog(
             onDismissRequest = { showMaintenanceEditor = false },
             title = { Text("Записать обслуживание") },
@@ -994,6 +996,7 @@ private fun GearItemDetailsDialog(
                         result.onSuccess {
                             maintenanceSummary = ""
                             maintenanceNotes = ""
+                            selectedMaintenanceDate = 0L
                             maintenanceSaveError = null
                             showMaintenanceEditor = false
                             onMaintenanceAdded()
@@ -1010,7 +1013,7 @@ private fun GearItemDetailsDialog(
                 onDismissRequest = { showMaintenanceDatePicker = false },
                 confirmButton = {
                     TextButton(onClick = {
-                        picker.selectedDateMillis?.let { maintenanceDate = it }
+                        picker.selectedDateMillis?.let { selectedMaintenanceDate = it }
                         showMaintenanceDatePicker = false
                     }) { Text("Готово") }
                 },
