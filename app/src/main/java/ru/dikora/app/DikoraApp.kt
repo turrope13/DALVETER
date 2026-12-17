@@ -58,6 +58,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -258,6 +261,7 @@ fun DikoraApp() {
     var darkTheme by remember { mutableStateOf(store.isDarkTheme) }
     var showSplash by rememberSaveable { mutableStateOf(true) }
     var welcomeDone by remember { mutableStateOf(store.hasCompletedWelcome) }
+    var welcomeSaveProblem by rememberSaveable { mutableStateOf<String?>(null) }
     val settingsScope = rememberCoroutineScope()
     var settingsWriting by remember { mutableStateOf(false) }
     fun showSettingFailure(result: PreferenceWriteResult) {
@@ -304,14 +308,20 @@ fun DikoraApp() {
         }
         when {
             showSplash -> SplashScreen()
-            !welcomeDone -> WelcomeScreen(saving = settingsWriting) {
+            !welcomeDone -> WelcomeScreen(saving = settingsWriting, saveProblem = welcomeSaveProblem) {
                 if (!settingsWriting) {
                     settingsWriting = true
+                    welcomeSaveProblem = null
                     settingsScope.launch {
                         try {
                             val result = withContext(Dispatchers.IO) { store.saveWelcome(true) }
-                            if (result == PreferenceWriteResult.CONFIRMED) welcomeDone = true
-                            else showSettingFailure(result)
+                            when (result) {
+                                PreferenceWriteResult.CONFIRMED -> welcomeDone = true
+                                PreferenceWriteResult.BLOCKED -> welcomeSaveProblem =
+                                    "Не удалось начать работу: запись настроек временно заблокирована. Повторите попытку."
+                                PreferenceWriteResult.UNCERTAIN -> welcomeSaveProblem =
+                                    "Не удалось подтвердить сохранение. Повторите попытку."
+                            }
                         } finally {
                             settingsWriting = false
                         }
@@ -417,7 +427,7 @@ private fun SplashScreen() {
 }
 
 @Composable
-private fun WelcomeScreen(saving: Boolean, onContinue: () -> Unit) {
+private fun WelcomeScreen(saving: Boolean, saveProblem: String?, onContinue: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     Box(Modifier.fillMaxSize().background(colors.background)) {
         Column(
@@ -467,6 +477,15 @@ private fun WelcomeScreen(saving: Boolean, onContinue: () -> Unit) {
                 lineHeight = 25.sp
             )
             Spacer(Modifier.height(28.dp))
+            if (saveProblem != null) {
+                Text(
+                    saveProblem,
+                    modifier = Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite },
+                    color = colors.error,
+                    style = MaterialTheme.typography.bodyMedium
+                )
+                Spacer(Modifier.height(12.dp))
+            }
             androidx.compose.material3.Button(
                 onClick = onContinue,
                 enabled = !saving,

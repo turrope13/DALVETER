@@ -2,13 +2,21 @@ package ru.dikora.app.data.weather
 
 import java.util.concurrent.atomic.AtomicBoolean
 
+/** Provided live by a future consent owner; unknown or incomplete access denies dispatch. */
+internal data class MetForegroundAccess(
+    val inUse: Boolean = false,
+    val online: Boolean = false,
+    val locationPermissionGranted: Boolean = false,
+) {
+    val allowsDispatch: Boolean get() = inUse && online && locationPermissionGranted
+}
+
 /** Candidate single-process dispatch boundary; not wired to Android UI.
  * Call off the main thread, supply live consent and use validated cache transaction.
  * This is not a fleet-wide rate limiter. */
 internal class MetRequestSession(
     private val coordinator: MetRequestCoordinator,
-    private val transport: MetHttpsTransport,
-    private val minimumIntervalMillis: Long = 60_000L
+    private val transport: MetHttpsTransport
 ) {
     sealed interface Result {
         data class Blocked(val reason: String) : Result
@@ -20,19 +28,22 @@ internal class MetRequestSession(
     fun dispatch(location: WeatherLocation, clock: () -> Long, terms: () -> Boolean,
                  consent: () -> Boolean, developerContact: String?,
                  cache: MetForecastAdapter.CacheHeaders? = null,
-                 checkCancellation: () -> Unit = {}): Result {
+                 checkCancellation: () -> Unit = {},
+                 access: () -> MetForegroundAccess = { MetForegroundAccess() }): Result {
         checkCancellation()
+        fun authorized() = terms() && consent() && access().allowsDispatch
+        if (!authorized()) return Result.Blocked("Передача координат MET не разрешена или сеть недоступна")
         if (persistenceFailed.get()) return Result.Blocked("Сетевые запросы MET отключены после ошибки записи ограничения")
         if (!active.compareAndSet(false, true)) return Result.Blocked("Запрос MET уже выполняется")
         try {
             if (persistenceFailed.get()) return Result.Blocked("Сетевые запросы MET отключены после ошибки записи ограничения")
-            val plan = coordinator.reserveRequest(location, clock(), terms(), consent(), developerContact,
-                cache, minimumIntervalMillis)
+            if (!authorized()) return Result.Blocked("Передача координат MET больше не разрешена")
+            val plan = coordinator.reserveRequest(location, clock(), terms(), consent(), developerContact, cache)
             when (plan) {
                 is MetForecastAdapter.RequestPlan.Blocked -> return Result.Blocked(plan.reason)
                 MetForecastAdapter.RequestPlan.ReuseCache -> return Result.ReuseCache
                 is MetForecastAdapter.RequestPlan.Request -> {
-                    val response = transport.execute(location, plan, { terms() && consent() }, checkCancellation)
+                    val response = transport.execute(location, plan, ::authorized, checkCancellation)
                     val receivedAt = clock()
                     if (response.status == 200 || response.status == 304) {
                         try {
@@ -57,7 +68,7 @@ internal class MetRequestSession(
                         }
                     }
                     checkCancellation()
-                    if (!terms() || !consent()) return Result.Blocked("Согласие отозвано")
+                    if (!authorized()) return Result.Blocked("Передача координат MET больше не разрешена")
                     return Result.Received(plan, response, receivedAt)
                 }
             }

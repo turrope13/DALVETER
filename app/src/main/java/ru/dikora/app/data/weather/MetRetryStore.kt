@@ -83,15 +83,16 @@ internal class MetRequestCoordinator(private val retryStore: MetRetryStore) {
         return if (deadline > now) MetForecastAdapter.RequestPlan.Blocked("Повторный запрос MET временно запрещён") else plan
     }
 
-    /** Unlike plan(), this consumes the local window. Recompute plan at dispatch time.
+    /** Unlike plan(), this consumes the conservative non-Nordic window before I/O, even
+     * if the network fails or a response cannot be committed. Recompute plan at dispatch time.
+     * No per-place identifier is stored.
      * Future transport must use this entry point, run a single worker, and recheck consent
      * at actual I/O. It must not treat a reservation as consent or release the window early. */
     fun reserveRequest(location: WeatherLocation, now: Long, terms: Boolean, consent: Boolean,
-                       contact: String?, cache: MetForecastAdapter.CacheHeaders? = null,
-                       minimumIntervalMillis: Long = 60_000L): MetForecastAdapter.RequestPlan {
+                       contact: String?, cache: MetForecastAdapter.CacheHeaders? = null): MetForecastAdapter.RequestPlan {
         val plan = MetForecastAdapter.plan(location, now, terms, consent, contact, cache)
         if (plan !is MetForecastAdapter.RequestPlan.Request) return plan
-        val reserved = try { retryStore.reserve(now, minimumIntervalMillis) } catch (_: Exception) {
+        val reserved = try { retryStore.reserve(now, minimumForecastIntervalMillis) } catch (_: Exception) {
             return MetForecastAdapter.RequestPlan.Blocked("Не удалось сохранить ограничение запросов MET")
         }
         return if (reserved) plan else MetForecastAdapter.RequestPlan.Blocked("Повторный запрос MET временно запрещён")
@@ -101,14 +102,17 @@ internal class MetRequestCoordinator(private val retryStore: MetRetryStore) {
     // Conservative device-wide window keeps no additional coordinate identifiers.
     // This is a request limit only. It must never extend the forecast's freshness.
     fun recordForecastResponse(now: Long, expires: String?) {
-        val interval = 3 * 60 * 60 * 1000L
-        require(now in 1..Long.MAX_VALUE - interval)
+        require(now in 1..Long.MAX_VALUE - minimumForecastIntervalMillis)
         val expiry = expires?.let(MetForecastAdapter::parseHttpDate) ?: 0L
-        retryStore.record(now, maxOf(now + interval, expiry))
+        retryStore.record(now, maxOf(now + minimumForecastIntervalMillis, expiry))
     }
 
     /** Caller must handle persistence failure by keeping transport disabled. */
     fun recordUnavailable(now: Long, outcome: MetResponsePolicy.Outcome.Unavailable) {
         outcome.retryAt?.let { retryStore.record(now, it) }
+    }
+
+    private companion object {
+        const val minimumForecastIntervalMillis = 3 * 60 * 60 * 1000L
     }
 }

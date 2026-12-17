@@ -176,9 +176,10 @@ class WeatherRepository(
     /** Candidate refresh using real storage; no production caller until provider activation gates pass. */
     internal fun refreshMetCandidate(session: MetRequestSession, clock: () -> Long,
         terms: () -> Boolean, consent: () -> Boolean, contact: String?,
-        location: WeatherLocation, checkCancellation: () -> Unit = {}): WeatherForecastResult =
+        location: WeatherLocation, checkCancellation: () -> Unit = {},
+        access: () -> MetForegroundAccess = { MetForegroundAccess() }): WeatherForecastResult =
         MetRefreshPipeline(session, storage::load, storage::update)
-            .refresh(location, clock, terms, consent, contact, checkCancellation)
+            .refresh(location, clock, terms, consent, contact, checkCancellation, access)
 
     /** Offline integration seam. Not called by the disabled network provider. */
     internal fun commitMetResponse(requested: WeatherLocation, expected: WeatherForecast?,
