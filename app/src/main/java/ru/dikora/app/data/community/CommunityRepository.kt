@@ -31,6 +31,9 @@ class CommunityRepository(
         before?.let { finish(result, it) } ?: result
     }
 
+    internal fun saveEditorDraft(draft: CommunityDraft, expected: CommunityDraft?): CommunityWriteResult =
+        saveDraft(draft)
+
     fun saveDraft(draft: CommunityDraft): CommunityWriteResult = photoMutation({ CommunityWriteResult.Failure("Запись временно заблокирована операцией восстановления.") }) {
         var before: CommunitySnapshot? = null
         val result = storage.update { latest ->
