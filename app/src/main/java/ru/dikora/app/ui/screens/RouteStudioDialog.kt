@@ -286,7 +286,11 @@ fun RouteStudioDialog(places: List<PlaceEntry>, startNew: Boolean = false,
                     }
                 }
                 OutlinedButton(onClick = { launchRouteJsonExport(false) }, enabled = !busy && routes != null,
-                    modifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.touchTarget)) { Text("Экспорт JSON для переноса") }
+                    modifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.touchTarget)) {
+                    DalveterAssetIcon(R.drawable.dv_action_download, Modifier.size(18.dp), tint = LocalContentColor.current)
+                    Spacer(Modifier.width(4.dp))
+                    Text("Экспорт JSON для переноса")
+                }
                 Text("Маршруты и остановки без связей с экспедициями. Связи на этом устройстве сохраняются.", style = MaterialTheme.typography.bodySmall)
                 OutlinedButton(onClick = { launchRouteJsonExport(true) }, enabled = !busy && routes != null,
                     modifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.touchTarget)) { Text("Диагностический JSON со связями") }
