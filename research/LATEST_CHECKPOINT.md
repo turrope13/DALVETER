@@ -1,6 +1,6 @@
-# DALVETER — overnight candidate 020 (test-only acceptance pending)
+# DALVETER — overnight candidate 020 (source-only PASS)
 
-`validation/overnight-welcome-retry-acceptance-20261217`: retry test reacquires the current tagged/text/clickable enabled guest action while retaining real recovery assertions. Product/build bytes same as #191. [Exact proof and limits](reports/2026-12-17_OVERNIGHT_WELCOME_RETRY_ACCEPTANCE_020.md). Combined package-free JVM/Lint and host **PENDING**; last fully green source #187. #191 failure preserved. No device or release claims.
+`validation/overnight-welcome-retry-acceptance-20261217`: retry test reacquires the current tagged/text/clickable enabled guest action while retaining real recovery assertions. Product/build bytes same as #191. [Exact proof and limits](reports/2026-12-17_OVERNIGHT_WELCOME_RETRY_ACCEPTANCE_020.md). **PASS** exact `5a8079dbf64bab175f2a97ead81ce78a6c9d8bcc`: [combined Android JVM/Lint and host](https://github.com/turrope13/DALVETER/actions/runs/49969416484). 1,431 JVM passed, 1 skipped, 0 failed; Android Lint 0 errors/fatal, 134 warnings, 31 information. Host PASS: navigation 51, map/field 43, CONNECT 225, fake MET 6, unified 011/012 21/26, Python 10. Source-only task graph and package absence passed. [Evidence ZIP](https://github.com/turrope13/DALVETER/actions/runs/49969416484/artifacts/17078555714) associated with this exact SHA in metadata; combined totals verified in raw logs. Original #191 failure still stands; this acceptance used the revised test on unchanged production/build bytes and does not establish its original underlying cause. No native/device or release proof. #191 failure preserved. No device or release claims.
 
 ---
 
