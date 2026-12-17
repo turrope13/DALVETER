@@ -1,3 +1,9 @@
+# DALVETER — candidate 029 (source-only PASS)
+
+`validation/backup-export-interrupted-candidate-20261217`: the interrupted backup export now gives a distinct message and requires a fresh explicit export without writing to the original destination. [Donor and proof scope](reports/2026-12-17_BACKUP_EXPORT_INTERRUPTED_CANDIDATE_029.md). **PASS** exact `a73c8f5528430a5aca68968cd8578aaefea0a6cb`: [combined JVM/Lint and host](https://github.com/turrope13/DALVETER/actions/runs/50011461249). 1,459 JVM passed, 1 skipped, 0 failures; Android Lint 0 errors/fatal, 134 warnings, 31 information; package guard and output absence PASS. [Evidence ZIP](https://github.com/turrope13/DALVETER/actions/runs/50011461249/artifacts/17095359048) SHA-256 `2dba5d2b46bf25986c69a36f6de37d21da5b756c43862280d8afcfbbd45e0bc7`. No device, real SAF provider, restore or release test.
+
+---
+
 # DALVETER — candidate 028 (source-only PASS)
 
 `validation/gps-first-durable-point-candidate-20261217`: foreground tracks only become durable after the first valid fix. [Donor and proof scope](reports/2026-12-17_GPS_FIRST_DURABLE_POINT_CANDIDATE_028.md). **PASS** exact `1e9572f7238fe25d0d3b2df875b6dafc0cb3c48e`: [combined Android JVM/Lint and host](https://github.com/turrope13/DALVETER/actions/runs/49993016014). 1,457 JVM passed, 1 skipped, 0 failed; Android Lint 0 errors/fatal, 134 warnings, 31 information. Host PASS: navigation 51, map/field 43, CONNECT 225, fake MET 6, unified 011/012 21/26, Python 10. Source-only task graph and package absence passed. [Evidence ZIP](https://github.com/turrope13/DALVETER/actions/runs/49993016014/artifacts/17088651002) exact SHA confirmed in Actions metadata; counts from raw logs. No real GPS/device/native or release proof.
