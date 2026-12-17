@@ -1424,8 +1424,9 @@ private fun JournalDetailScreen(
     var editingOuting by rememberSaveable(outingId) { mutableStateOf(false) }
     var showFinish by remember { mutableStateOf(false) }
     var showDeleteOuting by remember { mutableStateOf(false) }
-    var editingEvent by remember { mutableStateOf<JournalEventEntity?>(null) }
-    var creatingEvent by remember { mutableStateOf(false) }
+    val eventEditor = rememberJournalEventEditorSelection(outingId)
+    var editingEvent by eventEditor.editingEvent
+    var creatingEvent by eventEditor.creatingEvent
     var deletingEvent by remember { mutableStateOf<JournalEventEntity?>(null) }
     var viewingPhoto by remember { mutableStateOf<JournalPhotoEntity?>(null) }
     var showGearPicker by remember(outingId) { mutableStateOf(false) }
@@ -2223,18 +2224,19 @@ private fun EventEditorDialog(
         OutingKind.HUNTING -> listOf(JournalEventType.NOTE, JournalEventType.PHOTO, JournalEventType.HUNT_OBSERVATION, JournalEventType.PLACE)
         OutingKind.REST -> listOf(JournalEventType.NOTE, JournalEventType.PHOTO, JournalEventType.PLACE)
     }
-    var type by remember(event?.id) { mutableStateOf(event?.type ?: JournalEventType.NOTE) }
-    var title by remember(event?.id) { mutableStateOf(event?.title.orEmpty()) }
-    var comment by remember(event?.id) { mutableStateOf(event?.comment.orEmpty()) }
-    var fishSpecies by remember(event?.id) { mutableStateOf(event?.fishSpecies.orEmpty()) }
-    var fishCount by remember(event?.id) { mutableStateOf(event?.fishCount?.toString().orEmpty()) }
-    var fishWeight by remember(event?.id) { mutableStateOf(event?.fishWeight?.toString().orEmpty()) }
-    var fishLength by remember(event?.id) { mutableStateOf(event?.fishLength?.toString().orEmpty()) }
-    var lure by remember(event?.id) { mutableStateOf(event?.lure.orEmpty()) }
-    var tackle by remember(event?.id) { mutableStateOf(event?.tackle.orEmpty()) }
-    var animalSpecies by remember(event?.id) { mutableStateOf(event?.animalSpecies.orEmpty()) }
-    var outcome by remember(event?.id) { mutableStateOf(event?.huntOutcome ?: HuntOutcome.OBSERVATION) }
-    var placeName by remember(event?.id) { mutableStateOf(event?.placeName.orEmpty()) }
+    val textDraft = rememberJournalEventTextDraft(event)
+    var type by textDraft.type
+    var title by textDraft.title
+    var comment by textDraft.comment
+    var fishSpecies by textDraft.fishSpecies
+    var fishCount by textDraft.fishCount
+    var fishWeight by textDraft.fishWeight
+    var fishLength by textDraft.fishLength
+    var lure by textDraft.lure
+    var tackle by textDraft.tackle
+    var animalSpecies by textDraft.animalSpecies
+    var outcome by textDraft.outcome
+    var placeName by textDraft.placeName
     var photoUris by remember(event?.id) { mutableStateOf(emptyList<Uri>()) }
     val photoPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(5)) { selected ->
         // Picker cancellation returns an empty list; keep the form's current attachments unchanged.
