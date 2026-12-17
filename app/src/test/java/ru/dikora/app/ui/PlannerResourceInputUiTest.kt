@@ -1,0 +1,67 @@
+package ru.dikora.app.ui
+
+import android.app.Application
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.*
+import androidx.compose.ui.test.junit4.createComposeRule
+import org.junit.Assert.assertEquals
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import ru.dikora.app.data.planner.*
+import ru.dikora.app.ui.screens.PlannerResourcePanel
+import ru.dikora.app.ui.theme.DikoraTheme
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34], application = Application::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+class PlannerResourceInputUiTest {
+    @get:Rule val compose = createComposeRule()
+    private val participants = hasSetTextAction() and hasText("Участников (1–1000)")
+    private val reserve = hasSetTextAction() and hasText("Резерв, % (0–100)")
+    private val water = hasSetTextAction() and hasText("Вода, л/чел./сутки")
+    private var receipt: TripResourceProfile? = null
+
+    @Test fun oversizedParticipantAndReservePasteCannotSilentlyBecomeValid() {
+        open()
+        val save = compose.onNodeWithText("Сохранить параметры ресурсов")
+        compose.onNode(participants).performScrollTo().performTextReplacement("10001")
+        save.assertIsNotEnabled()
+        compose.onNode(participants).assertTextContains("10001")
+        compose.onNode(participants).performTextReplacement("2")
+        compose.onNode(reserve).performScrollTo().performTextReplacement("1001")
+        save.assertIsNotEnabled()
+        compose.onNode(reserve).assertTextContains("1001")
+    }
+
+    @Test fun russianDecimalAndOrdinaryIntStillReachSaveCallbackUnchanged() {
+        open()
+        compose.onNode(participants).performScrollTo().performTextReplacement("2")
+        compose.onNode(water).performScrollTo().performTextReplacement("1,5")
+        compose.onNodeWithText("Сохранить параметры ресурсов").performScrollTo().assertIsEnabled().performClick()
+        compose.runOnIdle {
+            assertEquals(2, receipt?.participants)
+            assertEquals("1.5", receipt?.waterRate?.stripTrailingZeros()?.toPlainString())
+        }
+    }
+
+    private fun open() {
+        val row = PlannerPlan("synthetic", "Синтетический план", PlannerTripType.REST,
+            1_700_000_000_000L, 60, null, "", "", PlannerStatus.PLANNED,
+            emptyList(), emptyList(), emptyList(), 1L, 1L)
+        compose.setContent {
+            DikoraTheme(darkTheme = false) {
+                Column(Modifier.verticalScroll(rememberScrollState())) {
+                    PlannerResourcePanel(row, saving = false) { profile, _ -> receipt = profile }
+                }
+            }
+        }
+        compose.onNodeWithText("Рассчитать ресурсы группы").performScrollTo().performClick()
+    }
+}
