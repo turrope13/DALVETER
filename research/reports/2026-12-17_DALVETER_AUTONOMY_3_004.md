@@ -1,0 +1,7 @@
+# DALVETER · подтверждение двух дополнительных исправлений
+
+17.12.2026 · около 21:59 МСК · отдельные черновики, не общий кандидат и не доказательство Android Studio.
+
+- [Weather #310](https://github.com/turrope13/DALVETER/pull/310) `44b09cd0b7b1fc9407e17901790bccaf6364e669`: сохранённая запись с отсутствующей связью не привязывается к выбранной карте или поездке при обычном редактировании; новая запись по-прежнему наследует выбор. [Точный GREEN](https://github.com/turrope13/DALVETER/actions/runs/50131512310/job/154579796688), 3/3 JVM/Robolectric, пакетный guard PASS. Источники: WeatherScreen.kt и WeatherDiaryLinkPreservationUiTest.kt, не переносить донорский workflow.
+- [Knowledge #313](https://github.com/turrope13/DALVETER/pull/313) `ce7b6d0ac230dcaefa5ef45599a9072bb1d5e9ae`: стрелка и системный Back закрывают пустой поиск прежде выхода из энциклопедии. [Точный GREEN](https://github.com/turrope13/DALVETER/actions/runs/50131526399), 2/2 Compose/Robolectric API34, отсутствие пакетов проверено. Источники: KnowledgeScreen.kt и KnowledgeSearchPanelBackTest.kt, не переносить донорский workflow. Физический Android и TalkBack не проверены.
+- Закрытие порога интеграции: приватность ИИ #311 ожидает точный финальный результат; только после проверки пересечений, независимого ревью и общего exact-SHA CI делать новый интегрированный кандидат. №041 остаётся базой. Проект IDE сохранён на `studio/ide-042-kotlin-20261217`; состояние графической сессии не изменилось. Следующая попытка старта — 22:05 МСК, отдельный почасовой отчёт — 22:45 МСК.
