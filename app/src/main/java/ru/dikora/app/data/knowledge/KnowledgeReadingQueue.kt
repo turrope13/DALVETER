@@ -74,11 +74,21 @@ internal fun KnowledgeReadingQueue.emptyNotice(
     revisit: Boolean,
     regionalOnly: Boolean,
     hasQuery: Boolean
-): ReadingQueueEmptyNotice = ReadingQueueEmptyNotice(
-    when {
-        hasQuery -> "Совпадений нет. Измени запрос."
-        regionalOnly -> "В этом регионе список пуст. Сними фильтр региона."
-        revisit -> "Нет ранее открытых материалов."
-        else -> "Новых материалов нет. Добавь статью в избранное или сохрани её офлайн."
+): ReadingQueueEmptyNotice {
+    val otherTotal = if (revisit) unopenedTotal else revisitTotal
+    if (hasQuery && otherTotal > 0) {
+        return ReadingQueueEmptyNotice(
+            message = if (revisit) "Совпадения есть среди новых материалов."
+            else "Совпадения есть среди ранее открытых материалов.",
+            switchToRevisit = !revisit
+        )
     }
-)
+    return ReadingQueueEmptyNotice(
+        when {
+            hasQuery -> "Совпадений нет. Измени запрос."
+            regionalOnly -> "В этом регионе список пуст. Сними фильтр региона."
+            revisit -> "Нет ранее открытых материалов."
+            else -> "Новых материалов нет. Добавь статью в избранное или сохрани её офлайн."
+        }
+    )
+}
