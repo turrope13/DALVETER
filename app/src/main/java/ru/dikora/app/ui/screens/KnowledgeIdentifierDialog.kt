@@ -136,9 +136,13 @@ internal fun rememberKnowledgeIdentifierCandidates(
             }
         }
 ): List<KnowledgeCandidate>? {
-    val candidates by produceState<List<KnowledgeCandidate>?>(null, entries, submitted, category, region) {
-        value = null
-        value = search(entries, submitted, category, region)
+    // produceState retains the previous value across key changes until the new job runs.
+    // Only expose results tagged by the request represented by the current composition.
+    val request = remember(entries, submitted, category, region) { Any() }
+    val completed by produceState<Pair<Any, List<KnowledgeCandidate>>?>(null, request) {
+        val candidates = search(entries, submitted, category, region)
+        currentCoroutineContext().ensureActive()
+        value = request to candidates
     }
-    return candidates
+    return completed?.takeIf { it.first === request }?.second
 }
