@@ -713,7 +713,16 @@ fun HomeScreen(
                     HomeOutingMode.CREATE -> "Нет незавершённых выездов" to "Создать новый выезд"
                 }
                 HomeReferenceMini(outingTitle, outingDetail, Icons.Rounded.EditNote,
-                    { if (outingMode == HomeOutingMode.CREATE) onCreateOuting() else onNavigate(AppTab.DIARY) },
+                    {
+                        when (outingMode) {
+                            HomeOutingMode.CREATE -> onCreateOuting()
+                            HomeOutingMode.RESUME -> {
+                                val id = openOuting?.id
+                                if (id != null) onOpenOuting(id) else onNavigate(AppTab.DIARY)
+                            }
+                            else -> onNavigate(AppTab.DIARY)
+                        }
+                    },
                     Modifier.fillMaxWidth(), R.drawable.dv_tabler_notebook)
                 val plan = upcomingPlan
                 HomeReferenceMini(
