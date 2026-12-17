@@ -797,7 +797,10 @@ private fun GearKitsPanel(
             DalveterAssetIcon(R.drawable.dv_action_add, contentDescription = null); Spacer(Modifier.width(6.dp)); Text("Создать комплект")
         }
     }
-    if (compareKits) GearKitComparisonDialog(kits, items) { compareKits = false }
+    if (compareKits) GearKitComparisonDialog(kits, items, onOpenKit = { kit ->
+        compareKits = false
+        onEdit(kit)
+    }) { compareKits = false }
     kits.singleOrNull { it.id == loadKitId }?.let { kit ->
         GearPackCalculatorDialog(kit, items) { loadKitId = null }
     }
