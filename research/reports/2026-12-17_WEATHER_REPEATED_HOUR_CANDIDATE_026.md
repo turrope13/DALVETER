@@ -1,0 +1,7 @@
+# DALVETER — candidate 026: repeated local hour in forecast labels
+
+Based on verified #208 product `6c60610b589aebc6d8b84aaa142f81070ae8953e` and docs `110f21da307f6202c44d9e8e662cf8d069079bf0`. Exact three donor paths from [#207](https://github.com/turrope13/DALVETER/pull/207): WeatherScreen.kt, forecast label test and [donor report](2026-12-17_WEATHER_FORECAST_TIME_LABELS_001.md). Parent WeatherScreen blob `a0d8c1903952c52af57464871920761eba59ce85` matches #208. App/test bytes equal donor product `0c419dc735e9be544d7375914a5248251b196249` and workflow launcher `28de7e5e140651ae2cf0d7e87c7b96eaa59b4937` used by [targeted 3/3 PASS](https://github.com/turrope13/DALVETER/actions/runs/49979903953/job/154058262224). No scoped donor workflow.
+
+Forecast display uses the reader's device time zone, not the location's regional zone. Numeric UTC offset appears only when a local hour is repeated and distinguishes separate instants with the same wall time. This applies to receipt time, validity, forecast point, sunrise and sunset labels only. Ordinary times unchanged. Diary display, forecast data/provider, timezone policy, cache, network and permissions unchanged. No actual forecast/provider/device accuracy or release claim.
+
+**PENDING** exact existing guarded package-free Android JVM/Lint and host; one new literal push ref. No unrelated donors, device/native, APK/AAB, costs, merge, main or release.
