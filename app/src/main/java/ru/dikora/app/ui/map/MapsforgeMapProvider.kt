@@ -25,8 +25,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleEventObserver
-import androidx.lifecycle.LifecycleOwner
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.viewinterop.AndroidView
 import kotlinx.coroutines.CancellationException
@@ -103,14 +101,12 @@ private fun MapsforgeMapSurface(
     onRendererError: (String) -> Unit
 ) {
     val viewContext = LocalContext.current
-    val lifecycleOwner = viewContext as? LifecycleOwner
     val context = viewContext.applicationContext
     val currentRequest by rememberUpdatedState(request)
     val currentOnPlaceSelected by rememberUpdatedState(onPlaceSelected)
     val currentOnViewportChanged by rememberUpdatedState(onViewportChanged)
     val currentOnRendererError by rememberUpdatedState(onRendererError)
     var mapView by remember(entry.id) { mutableStateOf<MapView?>(null) }
-    var openedMap by remember(entry.id) { mutableStateOf<MapFile?>(null) }
     var coverage by remember(entry.id) { mutableStateOf<OfflineMapCoverage?>(entry.coverage) }
     var renderMessage by remember(entry.id) { mutableStateOf<String?>("Открываем карту движком Mapsforge…") }
     val mainHandler = remember { Handler(Looper.getMainLooper()) }
@@ -125,6 +121,12 @@ private fun MapsforgeMapSurface(
                   view.setBuiltInZoomControls(false)
                   mapView = view
               }
+          },
+          // An observer-key change does not release this AndroidView or its bitmap resources.
+          onReset = null,
+          onRelease = { released ->
+              if (mapView === released) mapView = null
+              runCatching { released.destroyAll() }
           },
           update = { view ->
               val command = currentRequest.cameraCommand
@@ -174,8 +176,8 @@ private fun MapsforgeMapSurface(
         renderMessage = "Открываем заголовок карты…"
         var candidate: MapFile? = null
         try {
-            val opened = withContext(Dispatchers.IO) { MapFile(file) }
-            candidate = opened
+            // Retain the handle even if cancellation occurs while returning from IO.
+            val opened = withContext(Dispatchers.IO) { MapFile(file).also { candidate = it } }
             val metadata = opened.getMapFileInfo()
             val bounds = metadata.toCoverage()
             coverage = bounds
@@ -201,8 +203,7 @@ private fun MapsforgeMapSurface(
                 view.setZoomLevelMax(metadata.zoomLevelMax)
                 view.model.mapViewPosition.setMapLimit(opened.boundingBox())
                 view.layerManager.layers.add(0, layer)
-                openedMap = opened
-                candidate = null // MapView.destroyAll()/layer teardown now owns the data-store lifetime.
+                candidate = null // TileRendererLayer.onDestroy owns this store after attachment.
                 val requestedCenter = currentRequest.cameraCommand?.viewport?.center?.takeIf { bounds.contains(it.latitude, it.longitude) }
                     ?: currentRequest.initialCenter?.takeIf { bounds.contains(it.latitude, it.longitude) }
                     ?: currentRequest.viewport?.center?.takeIf { bounds.contains(it.latitude, it.longitude) }
@@ -238,14 +239,13 @@ private fun MapsforgeMapSurface(
         }
     }
 
-    DisposableEffect(mapView, lifecycleOwner, entry.id) {
-        val view = mapView
-        val position = view?.model?.mapViewPosition
-        val lifecycle = lifecycleOwner?.lifecycle
-        val lifecycleObserver = LifecycleEventObserver { _, _ -> }
-        lifecycle?.addObserver(lifecycleObserver)
+    // Capture the same view for the effect key and its observer. Factory can change mapView during apply.
+    val observedView = mapView
+    DisposableEffect(observedView, entry.id) {
+        val position = observedView?.model?.mapViewPosition
         val pendingUpdate = Runnable {
-            val current = view ?: return@Runnable
+            val current = observedView ?: return@Runnable
+            if (mapView !== current) return@Runnable
             val center = current.model.mapViewPosition.center
             val update = MapViewport(
                 center = ru.dikora.app.data.PlaceCoordinates(center.latitude, center.longitude),
@@ -268,18 +268,15 @@ private fun MapsforgeMapSurface(
         }
         position?.addObserver(observer)
         onDispose {
-            lifecycle?.removeObserver(lifecycleObserver)
             mainHandler.removeCallbacks(pendingUpdate)
-            position?.removeObserver(observer)
-            view?.let { map ->
-                runCatching { map.destroyAll() }
-            }
-            openedMap?.let { runCatching { it.close() } }
-            openedMap = null
-            mapView = null
+            stopMapsforgeViewportObservation(observedView, observer)
         }
     }
 
+}
+
+internal fun stopMapsforgeViewportObservation(view: MapView?, observer: org.mapsforge.map.model.common.Observer) {
+    view?.model?.mapViewPosition?.removeObserver(observer)
 }
 
 private fun syncPlaceMarkers(

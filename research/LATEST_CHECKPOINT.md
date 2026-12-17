@@ -1,3 +1,9 @@
+# DALVETER — overnight candidate 018 (integration pending)
+
+`validation/overnight-mapsforge-renderer-p0-20261217`: targeted Mapsforge map-view lifetime correction. [Exact donor scope and proof](reports/2026-12-17_OVERNIGHT_MAPSFORGE_RENDERER_CANDIDATE_018.md). Combined package-free JVM/Lint and host **PENDING**. Last source-only green #184 `b2da938f158b3d6ad3eab3e53b4d0f880d0b2135`. Real Android activation acceptance remains separate.
+
+---
+
 # DALVETER — overnight candidate 017 (source-only PASS)
 
 `validation/overnight-offline-pager-gear-quantity-20261217`: separate and accessible offline page controls; safe Gear quantity input without silent rewrite. [Exact donor evidence](reports/2026-12-17_OVERNIGHT_OFFLINE_PAGER_GEAR_QUANTITY_CANDIDATE_017.md). **PASS** exact `b2da938f158b3d6ad3eab3e53b4d0f880d0b2135`: [combined Android JVM/Lint and host](https://github.com/turrope13/DALVETER/actions/runs/49962094935). 1,427 JVM passed, 1 skipped, 0 failed; Android Lint 0 errors/fatal, 134 warnings, 31 informational. Package-free guard and output absence passed. Host PASS: navigation 51, map/field 43, CONNECT 225, fake MET 6, unified 011/012 21/26, Python 10. [Evidence ZIP](https://github.com/turrope13/DALVETER/actions/runs/49962094935/artifacts/17075191499) exact SHA verified from Actions metadata; counts from raw logs, ZIP not independently extracted. Mapsforge renderer P0 remains separate. No native/device or release proof on this candidate. Separate Mapsforge P0 not included.
