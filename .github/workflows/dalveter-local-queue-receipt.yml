@@ -20,8 +20,10 @@ jobs:
         run: |
           set -euo pipefail
           git rev-parse HEAD
-          python3 -B scripts/local/test_dalveter_queue_receipt.py -v
-          python3 -B scripts/local/test_dalveter_lane_reservation.py -v
+          python3 -B -m unittest discover -v -s scripts/local -p test_dalveter_queue_receipt.py 2>&1 | tee "$RUNNER_TEMP/receipt-tests.txt"
+          grep -Eq '^Ran 7 tests ' "$RUNNER_TEMP/receipt-tests.txt"
+          python3 -B -m unittest discover -v -s scripts/local -p test_dalveter_lane_reservation.py 2>&1 | tee "$RUNNER_TEMP/lane-tests.txt"
+          grep -Eq '^Ran 15 tests ' "$RUNNER_TEMP/lane-tests.txt"
           test -z "$(git status --porcelain)"
           test ! -d app/build/outputs/apk
           test ! -d app/build/outputs/bundle
