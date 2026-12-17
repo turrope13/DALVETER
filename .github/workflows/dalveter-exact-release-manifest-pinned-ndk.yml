@@ -1,0 +1,169 @@
+name: DALVETER exact release manifest with pinned SDK
+on:
+  push:
+    branches: [validation/exact-release-manifest-pinned-ndk-20261217]
+    paths:
+      - '.github/workflows/dalveter-exact-release-manifest-pinned-ndk.yml'
+permissions:
+  contents: read
+jobs:
+  release-manifest-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: dalveter-gradle-mirror-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/*.gradle.kts', 'gradle/**', 'gradle.properties') }}
+      - name: Prove exact release-only graph, then merge main manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          export JAVA_HOME="${JAVA_HOME_17_X64:?CI JDK 17 unavailable}"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          base=7ae682455374eea96d821dfdee1c0e069393ba19
+          test "$(git rev-parse HEAD^)" = "$base"
+          test "$(git diff --name-only "$base" HEAD)" = '.github/workflows/dalveter-exact-release-manifest-pinned-ndk.yml'
+          test -z "$(git status --porcelain)"
+          printf 'PRODUCT_SHA=%s\n' "$base"
+          trap 'code=$?; echo "STAGE=TOOLCHAIN_PREFLIGHT_BLOCKED"; exit "$code"' ERR
+          first_sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          test -n "$first_sdk"
+          sdk="$(realpath -e "$first_sdk")"
+          if [[ -n "${ANDROID_HOME:-}" && -n "${ANDROID_SDK_ROOT:-}" ]]; then
+            test "$(realpath -e "$ANDROID_HOME")" = "$(realpath -e "$ANDROID_SDK_ROOT")"
+          fi
+          export ANDROID_HOME="$sdk" ANDROID_SDK_ROOT="$sdk"
+          test -s "$sdk/platforms/android-35/android.jar"
+          ndk="$sdk/ndk/26.3.11579264"
+          cmake="$sdk/cmake/3.22.1"
+          wanted=()
+          if [[ ! -e "$ndk" ]]; then wanted+=('ndk;26.3.11579264'); fi
+          if [[ ! -e "$cmake" ]]; then wanted+=('cmake;3.22.1'); fi
+          # An incomplete or wrong existing package is an identity failure; never overwrite it.
+          if [[ -e "$ndk" ]]; then
+            grep -Eq '^Pkg[.]Revision[[:space:]]*=[[:space:]]*26[.]3[.]11579264[[:space:]]*$' "$ndk/source.properties"
+          fi
+          if [[ -e "$cmake" ]]; then
+            test -x "$cmake/bin/cmake"
+            grep -Eq '^Pkg[.]Revision[[:space:]]*=[[:space:]]*3[.]22[.]1[[:space:]]*$' "$cmake/source.properties"
+          fi
+          if (( ${#wanted[@]} > 0 )); then
+            manager="$sdk/cmdline-tools/latest/bin/sdkmanager"
+            test -x "$manager"
+            # Previously accepted SDK licenses only. No new license acceptance.
+            if ! "$manager" --sdk_root="$sdk" --channel=0 --install "${wanted[@]}" </dev/null > "$RUNNER_TEMP/pinned-sdk.log" 2>&1; then
+              echo 'STAGE=PINNED_SDK_PROVISION_BLOCKED'
+              exit 1
+            fi
+          fi
+          test -x "$ndk/ndk-build"
+          test -d "$ndk/toolchains/llvm/prebuilt"
+          grep -Eq '^Pkg[.]Revision[[:space:]]*=[[:space:]]*26[.]3[.]11579264[[:space:]]*$' "$ndk/source.properties"
+          test -x "$cmake/bin/cmake"
+          grep -Eq '^Pkg[.]Revision[[:space:]]*=[[:space:]]*3[.]22[.]1[[:space:]]*$' "$cmake/source.properties"
+          "$cmake/bin/cmake" --version | grep -Eq '^cmake version 3[.]22[.]1(-g[0-9a-f]+)?[[:space:]]*$'
+          trap - ERR
+          echo 'TOOLCHAIN_IDENTITY=API35_NDK_26.3.11579264_CMAKE_3.22.1_PASS'
+          cat > "$RUNNER_TEMP/guard-manifest.gradle" <<'GROOVY'
+          gradle.taskGraph.whenReady { graph ->
+              final allowed = [
+                  ':app:preBuild', ':app:preReleaseBuild',
+                  ':app:generateReleaseResValues', ':app:extractDeepLinksRelease',
+                  ':app:processReleaseMainManifest'
+              ] as Set
+              final paths = graph.allTasks.collect { it.path }
+              if (!paths.contains(':app:processReleaseMainManifest') || !allowed.containsAll(paths)) {
+                  throw new GradleException('RELEASE_MANIFEST_GRAPH_REJECTED')
+              }
+              final expectedFile = System.getenv('DV_EXPECTED_TASK_GRAPH')
+              if (expectedFile != null && !expectedFile.isEmpty()) {
+                  final expected = new File(expectedFile).readLines()
+                  if (paths != expected) { throw new GradleException('RELEASE_MANIFEST_GRAPH_CHANGED') }
+              }
+          }
+          GROOVY
+          args=(--no-daemon --console=plain --no-configuration-cache --no-parallel
+            -Pandroid.builder.sdkDownload=false -PdalveterNativeAi=true -PdalveterNativeAbi=arm64-v8a
+            --init-script "$RUNNER_TEMP/guard-manifest.gradle" :app:processReleaseMainManifest)
+          # Dry-run can never execute tasks. Parse and independently validate identifiers before any real task runs.
+          if ! bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/manifest-dry.log" 2>&1; then
+            grep -oE 'RELEASE_MANIFEST_GRAPH_REJECTED|SDK location not found|Could not resolve|GradleWrapperMain|NDK not configured|Could not determine' "$RUNNER_TEMP/manifest-dry.log" | sort -u || true
+            echo 'STAGE=DRY_RUN_BLOCKED'
+            exit 1
+          fi
+          python3 - <<'PY'
+          import os, re
+          from pathlib import Path
+          temp = Path(os.environ["RUNNER_TEMP"])
+          lines = (temp / "manifest-dry.log").read_text().splitlines()
+          graph = [m.group(1) for line in lines if (m := re.fullmatch(r"(:[A-Za-z0-9_:]+) SKIPPED", line.strip()))]
+          allowed = {":app:preBuild", ":app:preReleaseBuild", ":app:generateReleaseResValues",
+                     ":app:extractDeepLinksRelease", ":app:processReleaseMainManifest"}
+          assert graph and len(graph) == len(set(graph)) and set(graph) <= allowed
+          assert graph[-1] == ":app:processReleaseMainManifest"
+          (temp / "manifest-allowed.txt").write_text("\n".join(graph) + "\n")
+          print("DRY_RUN_ALLOWLIST_PASS=" + ",".join(graph))
+          PY
+          export DV_EXPECTED_TASK_GRAPH="$RUNNER_TEMP/manifest-allowed.txt"
+          if ! bash gradlew "${args[@]}" > "$RUNNER_TEMP/manifest-only.log" 2>&1; then
+            grep -oE 'RELEASE_MANIFEST_GRAPH_REJECTED|RELEASE_MANIFEST_GRAPH_CHANGED|Could not resolve|Manifest merger failed|SDK location not found|NDK not configured' "$RUNNER_TEMP/manifest-only.log" | sort -u || true
+            echo 'STAGE=MANIFEST_TASK_BLOCKED'
+            exit 1
+          fi
+          python3 - <<'PY'
+          from pathlib import Path
+          import json, re, xml.etree.ElementTree as ET
+          p = Path("app/build/intermediates/merged_manifest/release/processReleaseMainManifest/AndroidManifest.xml")
+          if not p.is_file():
+              raise SystemExit("STAGE=MERGED_RELEASE_MANIFEST_NOT_FOUND")
+          manifest = ET.parse(p).getroot()
+          a = "{http://schemas.android.com/apk/res/android}"
+          app, sdk = manifest.find("application"), manifest.find("uses-sdk")
+          assert app is not None and sdk is not None
+          assert manifest.get("package") == "ru.dikora.app"
+          assert sdk.get(a+"minSdkVersion") == "26" and sdk.get(a+"targetSdkVersion") == "35"
+          assert app.get(a+"debuggable") in (None,"false")
+          def identifier(v):
+              assert v is not None and re.fullmatch(r"[A-Za-z0-9_.]+",v)
+              return v
+          def flag(v):
+              assert v in (None,"true","false")
+              return v
+          permissions = sorted([
+              {"name": identifier(e.get(a+"name")), "maxSdk": e.get(a+"maxSdkVersion")}
+              for e in list(manifest.findall("uses-permission")) + list(manifest.findall("uses-permission-sdk-23"))
+          ], key=lambda e:(e["name"],str(e["maxSdk"])))
+          assert all(e["maxSdk"] is None or re.fullmatch(r"[0-9]+",e["maxSdk"]) for e in permissions)
+          for e in app:
+              if e.tag in ("activity","activity-alias","service","receiver","provider"):
+                  fg = e.get(a+"foregroundServiceType")
+                  assert fg is None or re.fullmatch(r"[A-Za-z0-9_|]+",fg)
+                  print("COMPONENT="+json.dumps({
+                      "kind":e.tag,"name":identifier(e.get(a+"name")),
+                      "exported":flag(e.get(a+"exported")),"enabled":flag(e.get(a+"enabled")),
+                      "foregroundServiceType":fg},sort_keys=True))
+          print("PERMISSIONS="+json.dumps(permissions,sort_keys=True))
+          print("RELEASE_FLAGS="+json.dumps({
+              "package":manifest.get("package"),"minSdk":sdk.get(a+"minSdkVersion"),
+              "targetSdk":sdk.get(a+"targetSdkVersion"),
+              "debuggable":flag(app.get(a+"debuggable")),"allowBackup":flag(app.get(a+"allowBackup")),
+              "usesCleartextTraffic":flag(app.get(a+"usesCleartextTraffic"))},sort_keys=True))
+          PY
+      - name: Prove package absence (also if blocked)
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find . -type f \( -iname '*.apk' -o -iname '*.aab' \) -print -quit)"
+          echo 'PACKAGE_ABSENCE=PASS'
