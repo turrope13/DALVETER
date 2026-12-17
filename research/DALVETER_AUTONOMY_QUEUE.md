@@ -1,3 +1,9 @@
+## Проверенная база после повтора №044
+
+- №044 `b727567e45352794f09fe33c5dbd8a0efa36160d` ([#337](https://github.com/turrope13/DALVETER/pull/337)): [общий PASS](https://github.com/turrope13/DALVETER/actions/runs/50154771537).
+- №045 `628d04c328604d2760a4b870729941b4b58c937a` ([#338](https://github.com/turrope13/DALVETER/pull/338)): [CI 50156783382](https://github.com/turrope13/DALVETER/actions/runs/50156783382) `in_progress`.
+- Следом: отдельные работы по офлайн-Weather, Gear и пользовательскому экспорту.
+
 # Очередь DALVETER 3.0
 
 Начальная точка: [кандидат №041, PR #304](https://github.com/turrope13/DALVETER/pull/304), проверенный код `ad27a3a5cf02040b3d4ce877ef4a6895928538cd`, docs `1912ba771f4221d1a564b95fcff6157c5e1bc5a5`. Каждый результат ниже, кроме явно подписанного исторического доказательства, ещё не является частью проверенного кандидата.
