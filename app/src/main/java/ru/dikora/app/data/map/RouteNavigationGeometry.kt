@@ -88,6 +88,12 @@ internal class RouteReferenceSession(
     private val buildGeometry: (List<RouteStop>, Boolean) -> RouteGeometry = ::calculateRouteGeometry
 ) {
     private val snapshot = stops.toList()
+    // Worker-thread callers share one exact geometry for this unchanged route.
+    // Lazy initialization keeps invalid or ambiguous projections from building it.
+    private val preparedGeometry by lazy {
+        val geometry = buildGeometry(snapshot, returnToStart)
+        geometry to geometry.completeMeters
+    }
 
     fun reference(projection: RouteProjection, uncertaintyMeters: Double = 5.0,
         checkActive: () -> Unit = {}): RoutePositionReference? {
@@ -103,9 +109,9 @@ internal class RouteReferenceSession(
             abs(along + remaining - projection.totalMeters) > 0.1 ||
             !projection.deviation.meters.isFinite() || projection.deviation.meters < 0.0 ||
             !valid(projection.deviation.closest)) return null
-        val geometry = buildGeometry(snapshot, returnToStart)
+        val (geometry, completeMeters) = preparedGeometry
         checkActive()
-        val total = geometry.completeMeters ?: return null
+        val total = completeMeters ?: return null
         if (abs(total - projection.totalMeters) > 0.1) return null
         val ordered = if (returnToStart) snapshot + snapshot.first() else snapshot
         val segmentIndex = projection.deviation.segmentIndex
