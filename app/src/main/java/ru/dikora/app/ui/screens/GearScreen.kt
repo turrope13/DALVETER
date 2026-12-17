@@ -102,6 +102,7 @@ import ru.dikora.app.data.gear.GearMaintenanceLoadResult
 import ru.dikora.app.data.gear.GearMaintenanceStore
 import ru.dikora.app.data.gear.GearDraft
 import ru.dikora.app.data.gear.parseGearCare
+import ru.dikora.app.data.gear.parseGearUnsignedInput
 import ru.dikora.app.data.gear.summarizeGearMass
 import ru.dikora.app.data.gear.gearDueStatus
 import ru.dikora.app.data.gear.requiresReview
@@ -1092,9 +1093,10 @@ private fun GearItemEditorDialog(
     }
     val availableCategories = GearCategory.entries.filter { it.isAvailableFor(direction) }
     val parsedCost = costText.replace(',', '.').toDoubleOrNull()
-    val quantity = quantityText.toIntOrNull()
+    val quantity = parseGearUnsignedInput(quantityText, 10, Int.MAX_VALUE.toLong())
+        ?.toInt()?.takeIf { it > 0 }
     val care = parseGearCare(massText, expiryText, serviceText)
-    val valid = care != null && name.isNotBlank() && (costText.isBlank() || (parsedCost != null && parsedCost.isFinite() && parsedCost >= 0.0)) && quantity != null && quantity > 0
+    val valid = care != null && name.isNotBlank() && (costText.isBlank() || (parsedCost != null && parsedCost.isFinite() && parsedCost >= 0.0)) && quantity != null
 
     AlertDialog(
         onDismissRequest = { releasePhotoGrant(); onDismiss() },
@@ -1137,8 +1139,13 @@ private fun GearItemEditorDialog(
                 }
                 OutlinedTextField(
                     value = quantityText,
-                    onValueChange = { value -> quantityText = value.filter(Char::isDigit).take(7) },
+                    // Retain invalid characters and one overflow digit so paste cannot become a different count.
+                    onValueChange = { value -> quantityText = value.take(11) },
                     label = { Text("Количество *") },
+                    isError = quantity == null,
+                    supportingText = if (quantity == null) {
+                        { Text("Введите целое число от 1 до 2 147 483 647 без знаков и дробной части.") }
+                    } else null,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
