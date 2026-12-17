@@ -391,39 +391,50 @@ internal fun BackupValidationResultCard(report: BackupValidationReport, diagnost
                 BackupValidationStatus.UNSUPPORTED_VERSION -> "Версия не поддерживается"
             }, style = MaterialTheme.typography.titleSmall, color = if (report.status == BackupValidationStatus.VALID) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error)
             Text("Архив: ${report.archiveCompleteness ?: "v1/не указан"} · ${report.status}", style = MaterialTheme.typography.bodySmall)
-            Text("Создан: ${report.createdAt ?: "не указан"}", style = MaterialTheme.typography.bodySmall)
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text("Полнота: ${report.coverage}", style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Medium)
-                Text("Согласованность: ${report.consistency}", style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Medium)
-                Text("Целостность: ${report.integrity}", style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Medium)
+            val unsupported = report.status == BackupValidationStatus.UNSUPPORTED_VERSION
+            val dateLabel = if (unsupported) "Дата по манифесту" else "Создан"
+            Text("$dateLabel: ${report.createdAt ?: "не указан"}", style = MaterialTheme.typography.bodySmall)
+            if (unsupported) {
+                // The version gate can return before any detailed checks or counts are available.
+                Text("Полная проверка не завершена. Контрольные суммы, медиа, связи и состав архива не подтверждены.",
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("Формат: ${report.formatCompatibility}", style = MaterialTheme.typography.bodySmall)
+                Text("Готовность: ${report.restoreReadiness}", style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.error)
+            } else {
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text("Полнота: ${report.coverage}", style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Medium)
+                    Text("Согласованность: ${report.consistency}", style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Medium)
+                    Text("Целостность: ${report.integrity}", style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Medium)
+                }
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text("Формат: ${report.formatCompatibility}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+                    Text("Связи: ${report.relationshipIntegrity}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+                    Text("Готовность: ${report.restoreReadiness}", style = MaterialTheme.typography.bodySmall, color = if (report.restoreReadiness == ru.dikora.app.data.backup.BackupRestoreReadiness.BLOCKED) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.tertiary)
+                }
+                Text("Проверки целостности и безопасности", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text("Структура ZIP: ${report.archiveStructure}", style = MaterialTheme.typography.bodySmall)
+                    Text("CRC-32: ${report.crcIntegrity}", style = MaterialTheme.typography.bodySmall)
+                    Text("SHA-256: ${report.sha256Integrity}", style = MaterialTheme.typography.bodySmall)
+                }
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text("Медиа: ${report.mediaValidation}", style = MaterialTheme.typography.bodySmall)
+                    Text("Контракт: ${report.dataContract}", style = MaterialTheme.typography.bodySmall)
+                    Text("Связи: ${report.relationshipValidation}", style = MaterialTheme.typography.bodySmall)
+                }
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text("Лимиты ресурсов: ${report.resourceLimits}", style = MaterialTheme.typography.bodySmall)
+                    Text("Общий итог: ${report.overallVerification}", style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Medium, color = if (report.overallVerification == ru.dikora.app.data.backup.BackupVerificationStatus.VALID) MaterialTheme.colorScheme.primary else if (report.overallVerification == ru.dikora.app.data.backup.BackupVerificationStatus.INVALID) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.tertiary)
+                }
+                val completeCount = report.modules.count { it.exportStatus == ru.dikora.app.data.backup.PortableDataStatus.COMPLETE }
+                val partialCount = report.modules.count { it.exportStatus == ru.dikora.app.data.backup.PortableDataStatus.PARTIAL }
+                val unsupportedCount = report.modules.count { it.exportStatus == ru.dikora.app.data.backup.PortableDataStatus.UNSUPPORTED }
+                val invalidCount = report.modules.count { it.exportStatus == ru.dikora.app.data.backup.PortableDataStatus.INVALID }
+                Text("Статусы модулей: COMPLETE $completeCount · PARTIAL $partialCount · UNSUPPORTED $unsupportedCount · INVALID $invalidCount", style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Medium)
+                Text("${report.entryCount} файлов · ${formatBytes(report.totalBytes)} · ${report.photoCount} фото · portable-записей ${report.portableRecordCount ?: "н/д"} · связей ${report.relationshipCount ?: "н/д"}", style = MaterialTheme.typography.bodySmall)
+                report.modules.forEach { Text("${it.id}: исходных ${it.recordCount} · portable ${it.portableRecordCount ?: "н/д"} · ${it.exportStatus ?: "статус не указан"} · схема ${it.schemaVersion}", style = MaterialTheme.typography.bodySmall) }
             }
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text("Формат: ${report.formatCompatibility}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
-                Text("Связи: ${report.relationshipIntegrity}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
-                Text("Готовность: ${report.restoreReadiness}", style = MaterialTheme.typography.bodySmall, color = if (report.restoreReadiness == ru.dikora.app.data.backup.BackupRestoreReadiness.BLOCKED) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.tertiary)
-            }
-            Text("Проверки целостности и безопасности", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text("Структура ZIP: ${report.archiveStructure}", style = MaterialTheme.typography.bodySmall)
-                Text("CRC-32: ${report.crcIntegrity}", style = MaterialTheme.typography.bodySmall)
-                Text("SHA-256: ${report.sha256Integrity}", style = MaterialTheme.typography.bodySmall)
-            }
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text("Медиа: ${report.mediaValidation}", style = MaterialTheme.typography.bodySmall)
-                Text("Контракт: ${report.dataContract}", style = MaterialTheme.typography.bodySmall)
-                Text("Связи: ${report.relationshipValidation}", style = MaterialTheme.typography.bodySmall)
-            }
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text("Лимиты ресурсов: ${report.resourceLimits}", style = MaterialTheme.typography.bodySmall)
-                Text("Общий итог: ${report.overallVerification}", style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Medium, color = if (report.overallVerification == ru.dikora.app.data.backup.BackupVerificationStatus.VALID) MaterialTheme.colorScheme.primary else if (report.overallVerification == ru.dikora.app.data.backup.BackupVerificationStatus.INVALID) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.tertiary)
-            }
-            val completeCount = report.modules.count { it.exportStatus == ru.dikora.app.data.backup.PortableDataStatus.COMPLETE }
-            val partialCount = report.modules.count { it.exportStatus == ru.dikora.app.data.backup.PortableDataStatus.PARTIAL }
-            val unsupportedCount = report.modules.count { it.exportStatus == ru.dikora.app.data.backup.PortableDataStatus.UNSUPPORTED }
-            val invalidCount = report.modules.count { it.exportStatus == ru.dikora.app.data.backup.PortableDataStatus.INVALID }
-            Text("Статусы модулей: COMPLETE $completeCount · PARTIAL $partialCount · UNSUPPORTED $unsupportedCount · INVALID $invalidCount", style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Medium)
-            Text("${report.entryCount} файлов · ${formatBytes(report.totalBytes)} · ${report.photoCount} фото · portable-записей ${report.portableRecordCount ?: "н/д"} · связей ${report.relationshipCount ?: "н/д"}", style = MaterialTheme.typography.bodySmall)
-            report.modules.forEach { Text("${it.id}: исходных ${it.recordCount} · portable ${it.portableRecordCount ?: "н/д"} · ${it.exportStatus ?: "статус не указан"} · схема ${it.schemaVersion}", style = MaterialTheme.typography.bodySmall) }
             report.portableLimitations.take(8).forEach { Text("Ограничение контракта: $it", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.tertiary) }
             report.warnings.take(diagnosticLimit).forEach { Text("Предупреждение: $it", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.tertiary) }
             report.errors.take(diagnosticLimit).forEach { err ->
