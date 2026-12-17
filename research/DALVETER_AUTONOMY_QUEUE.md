@@ -1,3 +1,8 @@
+## Проверенная база №047
+
+- Exact `f4181f16daf832d8e7a823c9005f207677eabf6f` [#346](https://github.com/turrope13/DALVETER/pull/346): [CI](https://github.com/turrope13/DALVETER/actions/runs/50165275788) 1620 PASS / 1 SKIP, Lint 0 ошибок, 135 предупреждений.
+- №048 `176bf9e962c5f63bc35615f4b9c70c20effa4c2b` [#348](https://github.com/turrope13/DALVETER/pull/348): [CI 50167466104](https://github.com/turrope13/DALVETER/actions/runs/50167466104) `in_progress`. Карта и другие темы отдельно.
+
 ## Проверенная база №046
 
 - `0599cfb50db197d5acac76574517c37b78db73ab`, [#343](https://github.com/turrope13/DALVETER/pull/343): [точный повтор CI](https://github.com/turrope13/DALVETER/actions/runs/50160035961/attempts/2) 1614 PASS / 1 SKIP; историю тайм-аутов сохранять.
