@@ -1,3 +1,9 @@
+# DALVETER — package-free policy synchronized in review draft
+
+The previous intermediate APK/AAB permission is superseded. See [trigger audit and handoff](reports/2026-12-17_PACKAGE_FREE_DIRECTIVE_SYNC_001.md). Documentation only; current candidate application source and CI below are unchanged.
+
+---
+
 # DALVETER — candidate 030: package-free release preflight
 
 Source unchanged: `7ae682455374eea96d821dfdee1c0e069393ba19`, [1 461 PASS / 1 SKIP / 0 FAIL, Lint 0 errors](https://github.com/turrope13/DALVETER/actions/runs/50023378232). [Parallel release preflight ledger](https://github.com/turrope13/DALVETER/blob/9b1c392b6539c03bfa3949cdeb9f4575d8c70849/research/reports/2026-12-17_RELEASE_SOURCE_PARALLEL_PREFLIGHT_001.md).
