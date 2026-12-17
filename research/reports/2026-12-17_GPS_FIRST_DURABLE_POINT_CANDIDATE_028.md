@@ -1,0 +1,7 @@
+# DALVETER — candidate 028: Track first durable point
+
+Based on verified #217 product `9f48979130ac64c5e03ed2f084bfef2ecbb70d33`, docs `e66d6b6f61b17659a2d212d9a4613773ea0aa917`. Four net paths from [#218](https://github.com/turrope13/DALVETER/pull/218): PersonalTrackSession, TrackRecordingPanel, first checkpoint test, and [donor report](2026-12-17_GPS_FIRST_DURABLE_CHECKPOINT_001.md). Parent blobs match #217 and tested app/test blobs match exact donor `8b6ad40fcdc11986ec95df0b6415d12b60f2184a` and CI launcher `9dbe283eec6252b4bb6c01a4849cdae033c72743`. [Targeted PASS 12/12](https://github.com/turrope13/DALVETER/actions/runs/49990552232/job/154092891639): three real temporary-store checks and nine foreground Robolectric recording checks. No scoped workflow.
+
+New foreground recording persists only after accepting a first valid fix, avoiding a discoverable zero-point session after a start boundary interruption. A rejected fix writes no canonical track; unchanged atomic store checks and legacy-existing sessions retain prior outcome. Subsequent fixes append without replay; continuing a saved source still uses the existing explicit copy path. No actual GPS, background activity, permission, device/power loss, data migration, or physical-location accuracy claims.
+
+**PENDING** exact guarded package-free Android JVM/Lint and host, one new literal existing push ref. No package, device/native, main, merge, spending or release.
