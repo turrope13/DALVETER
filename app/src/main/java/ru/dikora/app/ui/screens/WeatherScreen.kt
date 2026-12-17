@@ -896,9 +896,14 @@ private fun WeatherObservationDialog(
 ) {
     val now = remember(initial?.id) { initial?.observedAt ?: System.currentTimeMillis() }
     var observedAt by remember(initial?.id) { mutableStateOf(now) }
-    var mapPlaceId by remember(initial?.id, initial?.mapPlaceId, defaultLocation?.id) { mutableStateOf(initial?.mapPlaceId ?: defaultLocation?.mapPlaceId) }
+    // A missing link in an existing observation is saved data, not a request to use context defaults.
+    var mapPlaceId by remember(initial?.id, initial?.mapPlaceId, defaultLocation?.id) {
+        mutableStateOf(if (initial == null) defaultLocation?.mapPlaceId else initial.mapPlaceId)
+    }
     var locationName by remember(initial?.id, defaultLocation?.id) { mutableStateOf(initial?.locationName ?: defaultLocation?.name.orEmpty()) }
-    var outingId by remember(initial?.id, initialOutingId) { mutableStateOf(initial?.outingId ?: initialOutingId) }
+    var outingId by remember(initial?.id, initialOutingId) {
+        mutableStateOf(if (initial == null) initialOutingId else initial.outingId)
+    }
     var kind by remember(initial?.id, initialOutingId) { mutableStateOf(initial?.kind ?: if (initialOutingId != null) WeatherObservationKind.OUTING_ACTUAL else WeatherObservationKind.MANUAL) }
     var kindMenu by remember { mutableStateOf(false) }
     var temperature by remember(initial?.id) { mutableStateOf(initial?.temperatureC?.toString().orEmpty()) }
