@@ -1,3 +1,9 @@
+# DALVETER — candidate 027 (source-only PASS)
+
+`validation/diary-profile-draft-candidate-20261217`: retain pending Diary finish comment without autosaving and expose Profile data-notice headings. [Evidence](reports/2026-12-17_DIARY_PROFILE_DRAFT_CANDIDATE_027.md). **PASS** exact `9f48979130ac64c5e03ed2f084bfef2ecbb70d33`: [combined Android JVM/Lint and host](https://github.com/turrope13/DALVETER/actions/runs/49990396644). 1,454 JVM passed, 1 skipped, 0 failed; Android Lint 0 errors/fatal, 134 warnings, 31 information. Host PASS: navigation 51, map/field 43, CONNECT 225, fake MET 6, unified 011/012 21/26, Python 10. Source-only task graph and package absence passed. [Evidence ZIP](https://github.com/turrope13/DALVETER/actions/runs/49990396644/artifacts/17087246672) exact SHA confirmed in Actions metadata; counts confirmed from raw logs. No device/native or release proof.
+
+---
+
 # DALVETER — candidate 026 (source-only PASS)
 
 `validation/weather-forecast-repeated-hour-candidate-20261217`: the reader’s repeated local hour in forecast labels includes its UTC offset. [Donor and proof scope](reports/2026-12-17_WEATHER_REPEATED_HOUR_CANDIDATE_026.md). **PASS** exact `69da5c64f14eb164ce4768ef2a3f885fe5a5d0aa`: [combined Android JVM/Lint and host](https://github.com/turrope13/DALVETER/actions/runs/49984291693). 1,450 JVM passed, 1 skipped, 0 failed; Android Lint 0 errors/fatal, 134 warnings, 31 information. Host PASS: navigation 51, map/field 43, CONNECT 225, fake MET 6, unified 011/012 21/26, Python 10. Source-only task graph and package absence passed. [Evidence ZIP](https://github.com/turrope13/DALVETER/actions/runs/49984291693/artifacts/17083733716) exact SHA confirmed in Actions metadata; counts confirmed from raw logs. No actual forecasts, provider/device/native or release proof.
