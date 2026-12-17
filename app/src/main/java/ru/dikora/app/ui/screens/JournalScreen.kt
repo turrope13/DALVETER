@@ -2215,7 +2215,7 @@ private fun FinishOutingDialog(initialComment: String, onDismiss: () -> Unit, on
 }
 
 @Composable
-private fun EventEditorDialog(
+internal fun EventEditorDialog(
     kind: OutingKind,
     event: JournalEventEntity?,
     existingPhotoCount: Int,
