@@ -1,3 +1,9 @@
+# DALVETER №038 — общий CI пройден при повторе
+
+Точный исходник `287b4695ef39edacc0f7ad9635cdb2a666982c68`: [тот же SHA, попытка 2](https://github.com/turrope13/DALVETER/actions/runs/50109089267/attempts/2) **1538 PASS / 1 SKIP / 0 FAIL**, Lint 0 ошибок, проверки исходников PASS. Попытка 1: четыре тайм-аута до проверок, причина не доказана; не скрыта. APK/AAB, физический Android и RuStore NOT_RUN. [Подробный отчёт](reports/2026-12-17_PARALLEL_PRODUCT_CANDIDATE_038.md).
+
+---
+
 # DALVETER №038 — общий CI: первая попытка не прошла
 
 Точный исходник `287b4695ef39edacc0f7ad9635cdb2a666982c68`: [50109089267](https://github.com/turrope13/DALVETER/actions/runs/50109089267/attempts/1), 1534 PASS / 4 FAIL / 1 SKIP, Lint 0 ошибок. Четыре тайм-аута Compose при запуске тестовых экранов; расследование открыто. Повтор Android-задачи на том же SHA запущен без изменений. №037 остаётся последней полностью подтверждённой базой. APK/AAB не создавались.
