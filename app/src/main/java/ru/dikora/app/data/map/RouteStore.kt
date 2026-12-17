@@ -3,6 +3,7 @@ package ru.dikora.app.data.map
 import android.content.Context
 import android.content.SharedPreferences
 import java.nio.ByteBuffer
+import java.nio.charset.CharacterCodingException
 import java.util.concurrent.CancellationException
 import ru.dikora.app.data.backup.withRestoreDocumentWrite
 import ru.dikora.app.data.backup.guardBackupJson
@@ -31,7 +32,11 @@ data class RouteLibrarySnapshot(val routes: List<SavedRoute>, val planLinks: Res
 internal fun decodeRouteImportSnapshot(bytes: ByteArray, checkCancellation: () -> Unit = {}): JSONObject {
     require(bytes.size in 1..MAX_ROUTE_DOCUMENT_BYTES) { "Файл маршрутов пуст или превышает допустимый размер." }
     checkCancellation()
-    val text = Charsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(bytes)).toString()
+    val text = try {
+        Charsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(bytes)).toString().removePrefix("\uFEFF")
+    } catch (error: CharacterCodingException) {
+        throw IllegalArgumentException("Не удалось прочитать кодировку файла маршрутов. Сохраните JSON в UTF-8 и повторите импорт.", error)
+    }
     checkCancellation()
     guardBackupJson(text, '{', maxTextLength = MAX_ROUTE_DOCUMENT_BYTES)
     checkCancellation()
