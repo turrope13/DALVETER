@@ -5,8 +5,8 @@ on:
     paths:
       - '.github/workflows/dalveter-year-review-confirmed-readback.yml'
       - 'app/src/main/java/ru/dikora/app/data/journal/YearReviewTransfer.kt'
-      - 'app/src/test/java/ru/dikora/app/data/journal/YearReviewTransferTest.kt
-      - 'app/src/main/java/ru/dikora/app/ui/screens/PersonalControlCenterScreen.kt''
+      - 'app/src/test/java/ru/dikora/app/data/journal/YearReviewTransferTest.kt'
+      - 'app/src/main/java/ru/dikora/app/ui/screens/PersonalControlCenterScreen.kt'
 permissions:
   contents: read
 jobs:
