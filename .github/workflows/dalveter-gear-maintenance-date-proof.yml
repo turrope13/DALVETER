@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/dalveter-gear-maintenance-date-proof.yml'
       - 'app/src/main/java/ru/dikora/app/ui/screens/GearScreen.kt'
+      - 'app/src/main/java/ru/dikora/app/data/gear/GearMaintenanceStore.kt'
 permissions:
   contents: read
 jobs:
@@ -45,4 +46,6 @@ jobs:
               print(suite, {k:s.get(k) for k in ('tests','failures','errors','skipped')})
               for c in s.iter('testcase'):
                   print(c.get('name'), 'PASS' if not len(c) else 'NOT_PASS')
+              for failure in c.findall('failure'):
+                  print((failure.get('message') or '')[:2000])
           PY
