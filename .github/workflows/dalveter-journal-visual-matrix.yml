@@ -1,10 +1,10 @@
 name: DALVETER Journal visual matrix
 on:
   push:
-    branches: [validation/dot-journal-visual-matrix-20261217]
+    branches: [development/dot-journal-adaptive-outing-controls-20261217]
     paths:
       - '.github/workflows/dalveter-journal-visual-matrix.yml'
-      - 'app/src/test/java/ru/dikora/app/ui/JournalVisualMatrixTest.kt'
+      - 'app/src/main/java/ru/dikora/app/ui/screens/JournalScreen.kt'
 permissions:
   contents: read
 jobs:
@@ -68,10 +68,10 @@ jobs:
           for evidence in sorted(directory.glob('*overflow.txt')):
               if violations := evidence.read_text().strip():
                   print('OVERFLOW', evidence.name, violations)
-          assert set(tests) == {'emptyLight', 'emptyDark', 'activeLight', 'activeDark'}, tests
+          assert set(tests) == {'emptyLight', 'emptyDark', 'activeLight', 'activeDark', 'pausedLight', 'pausedDark'}, tests
           seen = {}
           overflow = 0
-          for surface in ('empty', 'active'):
+          for surface in ('empty', 'active', 'paused'):
               for theme in ('light', 'dark'):
                   label = f'{surface}-{theme}'
                   with (directory / f'{label}.tsv').open() as table:
@@ -93,10 +93,10 @@ jobs:
                       overflow += int(row['overflow'])
                       seen[name]=row['sha256']
                       print('FRAME', name, len(content), row['sha256'], 'layouts='+row['layouts'], 'overflow='+row['overflow'])
-          assert len(seen) == len(list(directory.glob('*.png'))) == 32
+          assert len(seen) == len(list(directory.glob('*.png'))) == 48
           # A matching header across empty and active variants is allowed when the body is below the fold.
           state_hashes = [v for k,v in seen.items() if k.endswith('-state.png')]
-          assert len(state_hashes) == len(set(state_hashes)) == 16
+          assert len(state_hashes) == len(set(state_hashes)) == 24
           print('JOURNAL_VISUAL_FRAME_TOTAL', len(seen), 'overflow', overflow, 'unique hashes', len(set(seen.values())))
           if overflow:
               for path in directory.glob('*overflow.txt'):
