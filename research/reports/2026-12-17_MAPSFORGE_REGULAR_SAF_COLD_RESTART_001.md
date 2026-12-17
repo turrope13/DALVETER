@@ -1,0 +1,5 @@
+# DALVETER regular offline SAF and cold-app restart
+
+Root-approved single non-pixel stage of #214, exact product #209 `69da5c64f14eb164ce4768ef2a3f885fe5a5d0aa` ([package-free source gate 49984291693](https://github.com/turrope13/DALVETER/actions/runs/49984291693)). New scripts/report only, no product or debug source, test fixture hook, Android manifest, store/phone or main change. Reviewed sequence: strict offline guest before single capped known official host request, matching bytes and checksum before local-only SAF source, exact Mapsforge v5/test block/OSM attribution, explicit active map same identity/content, exact PID disappearance and true new process without data reset/reinstall, same active ID/owned SHA plus real offline Layers credit before and after. Scratch cleanup of only this Downloads source and pristine runner disposal, no imported app file deletion.
+
+One standard 18-minute Android35 x86_64 job planned. No device GPS grant, model/paid tools, artifact upload, official data file retained, raw screenshots/logs/prefs, or visual/pixel/zoom assertions. Exact first failure stops without repeat. Pending independent run evidence.
