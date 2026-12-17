@@ -19,12 +19,19 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+          fetch-depth: 3
       - run: |
           set -euo pipefail
           git rev-parse HEAD
           kotlinc -version
-          kotlinc -jvm-target 17 'app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeQueueSession.kt' 'scripts/local/KnowledgeQueueSessionChecks.kt' -include-runtime -d "$RUNNER_TEMP/planner-preparation.jar"
+          kotlinc -jvm-target 17 'app/src/main/java/ru/dikora/app/data/planner/PlannerPreparationNotice.kt' 'scripts/local/PlannerPreparationNoticeChecks.kt' -include-runtime -d "$RUNNER_TEMP/planner-preparation.jar"
           java -jar "$RUNNER_TEMP/planner-preparation.jar"
+          git show 'deb6eb86e6869439a7d07d8a308b48e6c519b3a0:app/src/main/java/ru/dikora/app/data/planner/PlannerPreparationNotice.kt' > "$RUNNER_TEMP/PlannerPreparationNoticeScaffold.kt"
+          kotlinc -jvm-target 17 "$RUNNER_TEMP/PlannerPreparationNoticeScaffold.kt" 'scripts/local/PlannerPreparationNoticeChecks.kt' -include-runtime -d "$RUNNER_TEMP/planner-preparation-red.jar"
+          if java -jar "$RUNNER_TEMP/planner-preparation-red.jar" > "$RUNNER_TEMP/planner-preparation-red.txt" 2>&1; then
+            echo "Baseline-defect scaffold unexpectedly passed"; exit 1
+          fi
+          grep -F 'expected FILTERED_OUT but saw VERIFIED_EMPTY' "$RUNNER_TEMP/planner-preparation-red.txt"
           test ! -d app/build/outputs/apk
           test ! -d app/build/outputs/bundle
   planner-preparation-small-component:
