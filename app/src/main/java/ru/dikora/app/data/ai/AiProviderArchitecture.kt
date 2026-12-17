@@ -728,7 +728,7 @@ class AiModelDownloadManager(
                 state = DownloadState.Idle
                 throw cancelled
             } catch (e: Exception) {
-                val msg = e.message ?: "Ошибка загрузки файла модели."
+                val msg = modelDownloadDisplayError(e)
                 state = DownloadState.Error(msg)
                 return@withContext Result.failure(e)
             } finally {

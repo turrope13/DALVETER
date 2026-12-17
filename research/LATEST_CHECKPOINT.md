@@ -1,3 +1,9 @@
+# DALVETER — overnight candidate 015 (integration pending)
+
+`validation/overnight-community-ai-privacy-20261217`: Community stale-edit protection, fail-closed Wi-Fi-only model download, Kotlin and C++ path redaction. [Exact donor scope](reports/2026-12-17_OVERNIGHT_COMMUNITY_AI_PRIVACY_CANDIDATE_015.md). Combined package-free JVM/Lint/host **PENDING**; last verified #173 source `a1d3f89d94ad189b82f97590dbbef3df9276393f`. Changed C++ has syntax evidence only.
+
+---
+
 # DALVETER — overnight candidate 014 (source-only PASS)
 
 `validation/overnight-local-ai-route-gear-20261217`: local-AI cancellation receipts and truthful model checks, accessible Route Studio import status, and kit-picker condition/quantity. [Sources and checks](reports/2026-12-17_OVERNIGHT_LOCAL_AI_ROUTE_GEAR_CANDIDATE_014.md). **PASS** on exact `a1d3f89d94ad189b82f97590dbbef3df9276393f`: [GitHub Actions 49954367038](https://github.com/turrope13/DALVETER/actions/runs/49954367038). Android JVM: 1,412 passed, 1 skipped, 0 failed. Android Lint: 0 errors/fatal, 134 warnings, 32 informational. Source-only task graph and no package outputs confirmed by the successful guards. Host/provenance PASS: navigation 51, map/field 43, CONNECT 225, fake-only MET 6, unified 011/012 21/26, Python selectors 10. [Source-only evidence ZIP](https://github.com/turrope13/DALVETER/actions/runs/49954367038/artifacts/17072286140): producer SHA confirmed from Actions metadata; counts confirmed in raw logs, ZIP not independently extracted. [Native ARM64/JNI/16 KB](https://github.com/turrope13/DALVETER/actions/runs/49953187652) is a separate proof for #164’s earlier application tree only; no native/device or release proof on this integrated source.
