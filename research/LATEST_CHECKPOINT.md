@@ -1,6 +1,6 @@
-# DALVETER — overnight candidate 021 (integration pending)
+# DALVETER — overnight candidate 021 (source-only PASS)
 
-`validation/overnight-diary-measurements-20261217`: reject malformed Diary catch measurements without silently changing recorded values. [Exact donor scope](reports/2026-12-17_OVERNIGHT_DIARY_MEASUREMENTS_CANDIDATE_021.md). Combined package-free JVM/Lint and host **PENDING**. Last fully green #194 `5a8079dbf64bab175f2a97ead81ce78a6c9d8bcc`.
+`validation/overnight-diary-measurements-20261217`: reject malformed Diary catch measurements without silently changing recorded values. [Exact donor scope](reports/2026-12-17_OVERNIGHT_DIARY_MEASUREMENTS_CANDIDATE_021.md). **PASS** exact `ca8e53080744a9e956d3716e7deef34b51b8c7a5`: [combined Android JVM/Lint and host](https://github.com/turrope13/DALVETER/actions/runs/49970680236). 1,435 JVM passed, 1 skipped, 0 failed; Android Lint 0 errors/fatal, 134 warnings, 31 information. Host PASS: navigation 51, map/field 43, CONNECT 225, fake MET 6, unified 011/012 21/26, Python 10. Source-only task graph and package absence passed. [Evidence ZIP](https://github.com/turrope13/DALVETER/actions/runs/49970680236/artifacts/17078976492) exact SHA confirmed in Actions metadata; counts confirmed from runner logs. No native/device or release proof.
 
 ---
 
