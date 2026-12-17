@@ -100,6 +100,7 @@ import ru.dikora.app.data.planner.PlannerPlan
 import ru.dikora.app.data.weather.WeatherDataStatus
 import ru.dikora.app.data.weather.WeatherForecast
 import ru.dikora.app.data.weather.nearbySample
+import ru.dikora.app.data.weather.forecastPointHasData
 import ru.dikora.app.data.weather.resolveWeatherObservationTime
 import ru.dikora.app.data.map.matchesWeatherPlace
 import ru.dikora.app.data.map.weatherStartId
@@ -410,14 +411,28 @@ fun WeatherScreen(
                         is WeatherForecastResult.Available -> {
                             val status = current.forecast.status(forecastClock)
                             StatusCard(status, forecastStatusDetail(current, status, forecastClock))
-                            val sample = remember(current.forecast, forecastClock) { current.forecast.nearbySample(forecastClock) }
-                            if (sample == null) {
-                                Text("Нет свежих значений для этого места. Сохранённые данные можно посмотреть по часам или дням.",
+                            val sample = remember(current.forecast, forecastClock, status) {
+                                current.forecast.nearbySample(forecastClock).takeIf { status == WeatherDataStatus.CURRENT }
+                            }
+                            val lastKnown = remember(current.forecast, forecastClock, sample) {
+                                if (sample != null) null else sequenceOf(current.forecast.current)
+                                    .filterNotNull().plus(current.forecast.hourly.asSequence())
+                                    .filter { it.time in 1L..forecastClock && forecastPointHasData(it) }
+                                    .maxByOrNull { it.time }
+                            }
+                            when {
+                                sample != null -> {
+                                    Text(if (sample.upcoming) "Ближайший почасовой прогноз" else "Расчёт на указанное время",
+                                        style = MaterialTheme.typography.titleSmall)
+                                    WeatherForecastPointCard(sample.point)
+                                }
+                                lastKnown != null -> {
+                                    Text("Последние сохранённые значения · не текущая погода",
+                                        modifier = Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleSmall)
+                                    WeatherForecastPointCard(lastKnown)
+                                }
+                                else -> Text("Нет сохранённых значений, которые можно показать как текущие или предыдущие.",
                                     modifier = Modifier.padding(top = 8.dp), style = MaterialTheme.typography.bodyMedium)
-                            } else {
-                                Text(if (sample.upcoming) "Ближайший почасовой прогноз" else "Расчёт на указанное время",
-                                    style = MaterialTheme.typography.titleSmall)
-                                WeatherForecastPointCard(sample.point)
                             }
                         }
                         null -> Text("Проверяем доступность прогноза…")

@@ -65,5 +65,44 @@ fun main() {
             if (++polls == 30) throw java.util.concurrent.CancellationException()
         }
     }.exceptionOrNull() is java.util.concurrent.CancellationException)
+    val budgetKey = "щукарыба"
+    val variations = (0 until 990).map { i ->
+        val text = "щукарыб" + ('а' + (i % 31 + 1))
+        entry("typo-$i", if (i % 3 == 0) text.uppercase(java.util.Locale.ROOT) else text,
+            scientific = if (i % 5 == 0) text.uppercase(java.util.Locale.ROOT) else null)
+    }
+    fun oracle(rows: List<KnowledgeEntry>, cap: Int): List<String> = rows
+        .flatMap { listOfNotNull(it.article.title, it.article.scientificName) }
+        .map { name -> name to normalizeKnowledgeSearchText(name) }
+        .filter { (_, key) -> key != budgetKey && key.startsWith("щукарыб") }
+        .sortedWith(compareBy<Pair<String, String>> { it.second }.thenBy { it.first })
+        .distinctBy { it.second }.take(cap.coerceAtMost(10)).map { it.first }
+    test("adversarial typo output matches full sort", listOf(1, 3, 10, 99).all { cap ->
+        val sample = variations.shuffled(kotlin.random.Random(cap))
+        suggestKnowledgeQueries(sample, budgetKey, cap) == oracle(sample, cap)
+    })
+    test("late exact hit suppresses prior suggestions", suggestKnowledgeQueries(
+        variations + entry("exact-late", "ЩУКАРЫБА"), budgetKey, 3).isEmpty())
+    val retained = KnowledgeSuggestionCandidates(10)
+    var peak = 0
+    variations.forEach { row ->
+        val title = row.article.title
+        retained.offer(title, normalizeKnowledgeSearchText(title), 1)
+        peak = maxOf(peak, retained.retainedCount)
+    }
+    println("TYPO_CANDIDATES offered=${variations.size} peak_retained=$peak limit=10")
+    test("retained typo candidates bounded by result cap", peak <= 10 && retained.displays() == oracle(variations, 10))
+    data class Offered(val display: String, val key: String, val distance: Int)
+    val mixed = (0 until 500).map { i ->
+        Offered("variant-${i % 71}", "k-${i % 29}", 1 + (i / 9 % 2))
+    }
+    val mixedComparator = compareBy<Offered> { it.distance }.thenBy { it.key }.thenBy { it.display }
+    test("top-K matches distinct mixed ranking and late better duplicate", (1..10).all { cap ->
+        val buffer = KnowledgeSuggestionCandidates(cap)
+        val sample = mixed.shuffled(kotlin.random.Random(cap))
+        sample.forEach { buffer.offer(it.display, it.key, it.distance) }
+        buffer.retainedCount <= cap && buffer.displays() ==
+            sample.sortedWith(mixedComparator).distinctBy { it.key }.take(cap).map { it.display }
+    })
     println("$count knowledge discovery scenarios passed")
 }

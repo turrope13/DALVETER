@@ -3,12 +3,14 @@ package ru.dikora.app.data.backup
 import android.util.AtomicFile
 import java.io.File
 import java.io.IOException
+import java.nio.file.Files
+import java.nio.file.LinkOption
 import java.util.UUID
 
 /** Single-process journal foundation. Not a writer barrier or restore authorization. */
 internal class RestoreOperationJournal(private val directory: File) {
     internal fun storageRoot() = checkedRestoreRoot(directory)
-    private val file = AtomicFile(File(directory, "restore-operation.state"))
+    private val file = AtomicFile(File(directory, FILE_NAME))
 
     data class Record(val id: UUID, val state: RestoreJournalPhase)
 
@@ -27,26 +29,23 @@ internal class RestoreOperationJournal(private val directory: File) {
     }
 
     private fun readLocked(): Record? {
-        // AtomicFile may discard an unfinished .new file during openRead.
-        // Without a committed base or legacy backup, its presence is ambiguous.
-        val paths = inspectRestoreJournalPaths(directory.toPath())
-        // AtomicFile gives a legacy .bak precedence and can overwrite the base on read.
-        // When both records exist, do not discard either or infer that startup is safe.
+        val root = directory.toPath()
+        val paths = inspectRestoreJournalPaths(root)
         if (paths.base && paths.backup) {
             throw IOException("Conflicting restore journal records")
         }
         if (!paths.base && !paths.backup && paths.pending) {
             throw IOException("Uncommitted restore journal")
         }
-        val input = try {
-            file.openRead()
-        } catch (e: java.io.FileNotFoundException) {
-            // FileNotFoundException also represents permission and provider errors.
-            // Treat only independently confirmed absence as no pending restore.
-            if (inspectRestoreJournalPaths(directory.toPath()).anyPresent) throw e
-            return null
+
+        // AtomicFile.openRead() can rename a legacy backup and delete a pending write.
+        // Read only the authoritative record here; only explicit writes may normalize files.
+        val source = when {
+            paths.base -> root.resolve(FILE_NAME)
+            paths.backup -> root.resolve("$FILE_NAME.bak")
+            else -> return null
         }
-        val bytes = input.use {
+        val bytes = Files.newInputStream(source, LinkOption.NOFOLLOW_LINKS).use {
             val buffer = ByteArray(257)
             var size = 0
             while (size < buffer.size) {
@@ -91,6 +90,7 @@ internal class RestoreOperationJournal(private val directory: File) {
     }
 
     private companion object {
+        const val FILE_NAME = "restore-operation.state"
         val lock = Any()
     }
 }

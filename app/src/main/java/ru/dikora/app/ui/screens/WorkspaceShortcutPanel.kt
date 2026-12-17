@@ -5,7 +5,11 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
@@ -39,18 +43,31 @@ fun WorkspaceShortcutPanel(onOpen: (WorkspaceShortcut) -> Unit) {
     var revision by remember { mutableIntStateOf(0) }
     val ready = loadedSnapshot != null
     var saving by remember { mutableStateOf(false) }
-    var error by remember { mutableStateOf(false) }
+    var loadError by remember { mutableStateOf(false) }
+    var writeNotConfirmed by rememberSaveable { mutableStateOf(false) }
+    fun adoptSnapshot(snapshot: WorkspaceSettingsSnapshot) {
+        selected = snapshot.shortcuts
+        density = snapshot.density
+        loadedSnapshot = snapshot
+    }
+    fun captureBaseline(snapshot: WorkspaceSettingsSnapshot) {
+        baselineShortcuts = snapshot.shortcutsRaw
+        baselineDensity = snapshot.densityRaw
+        baselineCaptured = true
+    }
+    fun closeEditor() {
+        updateDraft(null)
+        baselineCaptured = false
+        writeNotConfirmed = false
+    }
     LaunchedEffect(store, revision) {
         loadedSnapshot = null
-        error = false
+        loadError = false
         try {
-            val loaded = withContext(Dispatchers.IO) { store.loadSnapshot() }
-            selected = loaded.shortcuts; density = loaded.density; loadedSnapshot = loaded
-            if (draft != null && baseline != loaded) error = true
+            adoptSnapshot(withContext(Dispatchers.IO) { store.loadSnapshot() })
         } catch (e: kotlinx.coroutines.CancellationException) { throw e }
-        catch (_: Exception) { error = true }
+        catch (_: Exception) { loadError = true }
     }
-    fun discardAndRefresh() { updateDraft(null); baselineCaptured = false; revision++ }
     val fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
     BoxWithConstraints(Modifier.fillMaxWidth()) {
       val columns = workspaceShortcutColumns(maxWidth.value, fontScale, density)
@@ -67,21 +84,45 @@ fun WorkspaceShortcutPanel(onOpen: (WorkspaceShortcut) -> Unit) {
     }
     TextButton(onClick = {
         loadedSnapshot?.let { current ->
-            baselineShortcuts = current.shortcutsRaw; baselineDensity = current.densityRaw; baselineCaptured = true
-            updateDraft(selected); draftDensityName = density.name; error = false
+            captureBaseline(current)
+            updateDraft(selected); draftDensityName = density.name; writeNotConfirmed = false
         }
     }, enabled = ready && !saving) { Text("Настроить инструменты") }
-    if (!ready) Text(if (error) "Настройки не прочитаны; показаны временные инструменты." else "Чтение настроек…", style = MaterialTheme.typography.bodySmall)
-    if (error && draft == null) {
-        Text("Не удалось прочитать или сохранить настройки.", color = MaterialTheme.colorScheme.error)
+    if (!ready) Text(if (loadError) "Настройки не прочитаны; показаны временные инструменты." else "Чтение настроек…", style = MaterialTheme.typography.bodySmall)
+    if (loadError && draft == null) {
+        Text("Не удалось прочитать настройки.", color = MaterialTheme.colorScheme.error,
+            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
         TextButton(onClick = { revision++ }, enabled = !saving) { Text("Обновить настройки") }
     }
     draft?.let { values ->
-        AlertDialog(onDismissRequest = { if (!saving) { updateDraft(null); baselineCaptured = false } }, title = { Text("Мои инструменты") },
+        val conflict = loadedSnapshot?.takeIf { it != baseline }
+        AlertDialog(onDismissRequest = { if (!saving) closeEditor() }, title = { Text("Мои инструменты") },
             text = {
                 BoxWithConstraints(Modifier.fillMaxWidth()) {
                 val stacked = workspaceShortcutEditorStacked(maxWidth.value, fontScale)
                 Column(Modifier.heightIn(max = 420.dp).verticalScroll(rememberScrollState())) {
+                    if (conflict != null) {
+                        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text("Настройки изменились. Ваш черновик сохранён.",
+                                color = MaterialTheme.colorScheme.error,
+                                modifier = Modifier.semantics { heading(); liveRegion = LiveRegionMode.Polite })
+                            Text("Сохранённый порядок: ${conflict.shortcuts.joinToString(" → ") { it.label }}")
+                            Text("Сохранённый размер кнопок: ${conflict.density.label}")
+                            Text("Можно оставить черновик и затем подтвердить его кнопкой «Сохранить».")
+                            TextButton(onClick = { captureBaseline(conflict); writeNotConfirmed = false },
+                                enabled = !saving, modifier = Modifier.fillMaxWidth()) { Text("Оставить мой черновик") }
+                            TextButton(onClick = { closeEditor(); revision++ },
+                                enabled = !saving, modifier = Modifier.fillMaxWidth()) { Text("Отменить правки и обновить") }
+                        }
+                        HorizontalDivider()
+                    } else if (loadError) {
+                        Text("Не удалось прочитать настройки. Черновик сохранён; повторите чтение.",
+                            color = MaterialTheme.colorScheme.error, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+                        TextButton(onClick = { revision++ }, enabled = !saving) { Text("Повторить чтение") }
+                    } else if (writeNotConfirmed) {
+                        Text("Не удалось подтвердить сохранение. Черновик сохранён; можно повторить попытку.",
+                            color = MaterialTheme.colorScheme.error, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+                    }
                     Text("Размер кнопок", style = MaterialTheme.typography.titleSmall)
                     Column(Modifier.selectableGroup()) {
                         WorkspaceDensity.entries.forEach { option ->
@@ -105,11 +146,9 @@ fun WorkspaceShortcutPanel(onOpen: (WorkspaceShortcut) -> Unit) {
                         }
                     }
                     HorizontalDivider()
-                    if (error) {
-                        Text("Не удалось подтвердить сохранение. Возможно, настройки изменились. Обновите их перед повторной правкой.", color = MaterialTheme.colorScheme.error)
-                        TextButton(onClick = { discardAndRefresh() }, enabled = !saving) { Text("Отменить правки и обновить") }
-                    }
                     Text("Порядок на главной", style = MaterialTheme.typography.titleSmall)
+                    if (values.isEmpty()) Text("Выберите хотя бы один инструмент, чтобы сохранить.",
+                        style = MaterialTheme.typography.bodySmall, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
                     values.forEachIndexed { index, shortcut ->
                         if (stacked) {
                             Column(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
@@ -153,18 +192,24 @@ fun WorkspaceShortcutPanel(onOpen: (WorkspaceShortcut) -> Unit) {
                     saving = true
                     scope.launch {
                         try {
-                            if (withContext(Dispatchers.IO) { store.saveIfUnchanged(expected, values, densityToSave) }) {
-                                selected = values; density = densityToSave; loadedSnapshot = WorkspaceSettingsSnapshot(values.joinToString(",") { it.name }, densityToSave.name)
-                                updateDraft(null); baselineCaptured = false; revision++; error = false
+                            when (val result = withContext(Dispatchers.IO) { store.saveForEditor(expected, values, densityToSave) }) {
+                                WorkspaceSettingsSaveResult.Saved -> {
+                                    adoptSnapshot(WorkspaceSettingsSnapshot(values.joinToString(",") { it.name }, densityToSave.name))
+                                    closeEditor(); revision++
+                                }
+                                is WorkspaceSettingsSaveResult.Conflict -> {
+                                    adoptSnapshot(result.current)
+                                    writeNotConfirmed = false
+                                }
+                                WorkspaceSettingsSaveResult.NotConfirmed -> writeNotConfirmed = true
                             }
-                            else error = true
                         } catch (e: kotlinx.coroutines.CancellationException) { throw e }
-                        catch (e: Exception) { error = true }
+                        catch (_: Exception) { writeNotConfirmed = true }
                         finally { saving = false }
                     }
                 }) { Text("Сохранить") }
             },
-            dismissButton = { TextButton(enabled = !saving, onClick = { updateDraft(null); baselineCaptured = false }) { Text("Отмена") } }
+            dismissButton = { TextButton(enabled = !saving, onClick = ::closeEditor) { Text("Отмена") } }
         )
     }
 }
