@@ -1,0 +1,66 @@
+name: DALVETER Mapsforge offline synthetic raster diagnostic
+on:
+  push:
+    branches: [validation/dot-mapsforge-synthetic-raster-20261217]
+    paths:
+      - '.github/workflows/dalveter-mapsforge-synthetic-raster.yml'
+permissions:
+  contents: read
+jobs:
+  android-source-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: dalveter-gradle-mirror-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/*.gradle.kts', 'gradle/**', 'gradle.properties') }}
+      - name: Check unchanged production and run exact two offline Robolectric cases
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 'be10eb9b4e740757212589e01af14bda91412978'
+          git diff --exit-code 'be10eb9b4e740757212589e01af14bda91412978' HEAD -- app/src/main app/build.gradle.kts gradle gradle.properties build.gradle.kts settings.gradle.kts
+          args=(--no-daemon --continue --console=plain -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            :app:testDebugUnitTest --tests 'ru.dikora.app.ui.map.MapsforgeSyntheticRasterTest'
+            --tests 'ru.dikora.app.ui.map.MapsforgeRendererLifetimeTest')
+          bash gradlew "${args[@]}" --dry-run | tee "$RUNNER_TEMP/synthetic-raster-tasks.txt"
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/synthetic-raster-tasks.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/synthetic-raster-tasks.txt"; then
+            exit 1
+          fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          bash gradlew "${args[@]}"
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as E
+          files=list(Path("app/build/test-results/testDebugUnitTest").glob("TEST-*Mapsforge*Test.xml"))
+          cases=[c for p in files for c in E.parse(p).getroot().iter("testcase")]
+          assert len(cases)==2 and not any(any(c.find(k) is not None for k in ("error","failure","skipped")) for c in cases)
+          print("MAPSFORGE_SOURCE_ONLY_TESTS_PASS=2")
+          PY
+      - name: Verify package outputs absent
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && !cancelled()
+        with:
+          name: synthetic-raster-xml-and-task-graph
+          path: |
+            app/build/test-results/testDebugUnitTest/TEST-*Mapsforge*Test.xml
+            ${{ runner.temp }}/synthetic-raster-tasks.txt
+          if-no-files-found: warn
+          retention-days: 3
