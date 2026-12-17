@@ -2,7 +2,6 @@ package ru.dikora.app.ui
 
 import android.app.Application
 import android.content.Context
-import android.os.SystemClock
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.test.core.app.ApplicationProvider
@@ -35,6 +34,7 @@ class GearMaintenanceCalendarUiTest {
     private val localDay = LocalDate.of(2026, 2, 2)
     private val moscow = ZoneId.of("Europe/Moscow")
     private val midnightUtc = localDay.atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()
+    private val earlyNow = localDay.atTime(1, 20).atZone(moscow).toInstant().toEpochMilli()
 
     @Test fun defaultDateShownInTheEditorIsExactlyTheDateSaved() = atMoscowEarlyMorning {
         val ctx = ApplicationProvider.getApplicationContext<Context>()
@@ -45,7 +45,7 @@ class GearMaintenanceCalendarUiTest {
                 purchasedAt = null, condition = GearCondition.GOOD, cost = null, quantity = 1,
                 description = "", notes = ""), emptySet()).getOrThrow().item
         }
-        val maintenance = GearMaintenanceStore(ctx)
+        val maintenance = testStore(ctx)
         val favorites = GearFavoriteStore(ctx)
         val planner = PlannerRepository(SharedPreferencesPlannerStorage(ctx))
         val journalGear = JournalGearRepository(SharedPreferencesJournalGearStorage(ctx))
@@ -69,14 +69,14 @@ class GearMaintenanceCalendarUiTest {
     }
 
     @Test fun utcCalendarEncodingOfLocalTodayCanBeSavedBeforeUtcMidnight() = atMoscowEarlyMorning {
-        val maintenance = GearMaintenanceStore(ApplicationProvider.getApplicationContext<Context>())
-        assertTrue(midnightUtc > System.currentTimeMillis())
+        val maintenance = testStore(ApplicationProvider.getApplicationContext<Context>())
+        assertTrue(midnightUtc > earlyNow)
         maintenance.add("synthetic", midnightUtc, "Заменил ремешок", "").getOrThrow()
         assertEquals(midnightUtc, observed(maintenance).single().performedAt)
     }
 
     @Test fun tomorrowAndFutureClockTimeRemainRejectedWithoutWritingHistory() = atMoscowEarlyMorning {
-        val maintenance = GearMaintenanceStore(ApplicationProvider.getApplicationContext<Context>())
+        val maintenance = testStore(ApplicationProvider.getApplicationContext<Context>())
         val yesterday = localDay.minusDays(1).atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()
         maintenance.add("synthetic", yesterday, "Исходная запись", "").getOrThrow()
         val before = observed(maintenance)
@@ -87,6 +87,10 @@ class GearMaintenanceCalendarUiTest {
         assertEquals(before, observed(maintenance))
     }
 
+    private fun testStore(ctx: Context) = GearMaintenanceStore(
+        ctx.getSharedPreferences("gear-maintenance-calendar-test", Context.MODE_PRIVATE), nowMillis = { earlyNow }
+    )
+
     private fun observed(store: GearMaintenanceStore) =
         (store.load() as GearMaintenanceLoadResult.Success).entries
 
@@ -94,10 +98,8 @@ class GearMaintenanceCalendarUiTest {
         val original = TimeZone.getDefault()
         TimeZone.setDefault(TimeZone.getTimeZone(moscow.id))
         try {
-            val fakeNow = localDay.atTime(1, 20).atZone(moscow).toInstant().toEpochMilli()
-            assertTrue(SystemClock.setCurrentTimeMillis(fakeNow))
-            assertEquals(localDay, Instant.ofEpochMilli(System.currentTimeMillis()).atZone(moscow).toLocalDate())
-            assertTrue(System.currentTimeMillis() < midnightUtc)
+            assertEquals(localDay, Instant.ofEpochMilli(earlyNow).atZone(ZoneId.systemDefault()).toLocalDate())
+            assertTrue(earlyNow < midnightUtc)
             block()
         } finally {
             TimeZone.setDefault(original)
