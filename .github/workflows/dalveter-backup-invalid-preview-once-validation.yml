@@ -1,0 +1,89 @@
+name: DALVETER invalid backup preview bounded RED and GREEN
+on:
+  push:
+    branches: [development/dot-backup-invalid-preview-feedback-20261217]
+    paths:
+      - '.github/workflows/dalveter-backup-invalid-preview-once-validation.yml'
+permissions:
+  contents: read
+jobs:
+  journal-recovery-preview-source-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 24
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: dalveter-gradle-mirror-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/*.gradle.kts', 'gradle/**', 'gradle.properties') }}
+      - name: Check unchanged engine, prove targeted RED then GREEN without packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = '95cd176259d20a7b9795ffa36feb256f4a847dc9'
+          git diff --exit-code 'ca8e53080744a9e956d3716e7deef34b51b8c7a5' HEAD -- app/src/main/java/ru/dikora/app/data/backup app/build.gradle.kts
+          git diff --exit-code '95cd176259d20a7b9795ffa36feb256f4a847dc9' HEAD -- 'app/src/test/java/ru/dikora/app/ui/BackupValidationPreviewUiTest.kt'
+          args=(--no-daemon --continue --console=plain -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            :app:testDebugUnitTest --tests 'ru.dikora.app.ui.BackupValidationPreviewUiTest')
+          bash gradlew "${args[@]}" --dry-run | tee "$RUNNER_TEMP/backup-tasks.txt"
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/backup-tasks.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/backup-tasks.txt"; then
+            exit 1
+          fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          prod='app/src/main/java/ru/dikora/app/ui/screens/BackupCenterSection.kt'
+          trap 'git restore --source=HEAD -- "$prod"' EXIT
+          git show '95cd176259d20a7b9795ffa36feb256f4a847dc9:'"$prod" > "$prod"
+          test "$(git hash-object "$prod")" = "$(git rev-parse '95cd176259d20a7b9795ffa36feb256f4a847dc9:'"$prod")"
+          if bash gradlew "${args[@]}"; then
+            echo 'Expected RED assertion was not reproduced'
+            exit 1
+          fi
+          tests=app/build/test-results/testDebugUnitTest/TEST-ru.dikora.app.ui.BackupValidationPreviewUiTest.xml
+          cp "$tests" "$RUNNER_TEMP/backup-preview-red.xml"
+          python3 - "$RUNNER_TEMP/backup-preview-red.xml" <<'PY'
+          import sys
+          import xml.etree.ElementTree as E
+          cases=list(E.parse(sys.argv[1]).getroot().iter("testcase"))
+          failures=[c for c in cases if c.find("failure") is not None]
+          assert len(cases)==3 and len(failures)==1 and not any(c.find("error") is not None or c.find("skipped") is not None for c in cases)
+          assert failures[0].get("name")=="rejectedArchiveShowsReasonAndBlockWithoutUnobservedZeroOrCompletedChecks"
+          finding=failures[0].find("failure")
+          assert "0 файлов" in (finding.get("message","") + (finding.text or "")), "Wrong RED assertion"
+          print("RED: one expected false zero-file assertion and two existing controls passed.")
+          PY
+          git restore --source=HEAD -- "$prod"
+          git diff --exit-code
+          bash gradlew "${args[@]}"
+          cp "$tests" "$RUNNER_TEMP/backup-preview-green.xml"
+          python3 - "$RUNNER_TEMP/backup-preview-green.xml" <<'PY'
+          import sys
+          import xml.etree.ElementTree as E
+          cases=list(E.parse(sys.argv[1]).getroot().iter("testcase"))
+          assert len(cases)==3 and not any(any(c.find(k) is not None for k in ("error","failure","skipped")) for c in cases)
+          print("GREEN: all three preview UI cases passed.")
+          PY
+      - name: Verify no package outputs
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && !cancelled()
+        with:
+          name: dalveter-backup-invalid-preview-synthetic-evidence
+          path: |
+            ${{ runner.temp }}/backup-tasks.txt
+            ${{ runner.temp }}/backup-preview-red.xml
+            ${{ runner.temp }}/backup-preview-green.xml
+          if-no-files-found: warn
+          retention-days: 3
