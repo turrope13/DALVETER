@@ -1,3 +1,9 @@
+# DALVETER — candidate 022 (integration pending)
+
+`validation/overnight-planner-retry-receipt-20261217`: exact saved-plan receipt on identical retry; fail closed and preserve the editor on changes. [Donor and proof scope](reports/2026-12-17_OVERNIGHT_PLANNER_RETRY_RECEIPT_CANDIDATE_022.md). Combined package-free JVM/Lint and host **PENDING**. Last green #195 `ca8e53080744a9e956d3716e7deef34b51b8c7a5`.
+
+---
+
 # DALVETER — overnight candidate 021 (source-only PASS)
 
 `validation/overnight-diary-measurements-20261217`: reject malformed Diary catch measurements without silently changing recorded values. [Exact donor scope](reports/2026-12-17_OVERNIGHT_DIARY_MEASUREMENTS_CANDIDATE_021.md). **PASS** exact `ca8e53080744a9e956d3716e7deef34b51b8c7a5`: [combined Android JVM/Lint and host](https://github.com/turrope13/DALVETER/actions/runs/49970680236). 1,435 JVM passed, 1 skipped, 0 failed; Android Lint 0 errors/fatal, 134 warnings, 31 information. Host PASS: navigation 51, map/field 43, CONNECT 225, fake MET 6, unified 011/012 21/26, Python 10. Source-only task graph and package absence passed. [Evidence ZIP](https://github.com/turrope13/DALVETER/actions/runs/49970680236/artifacts/17078976492) exact SHA confirmed in Actions metadata; counts confirmed from runner logs. No native/device or release proof.
