@@ -90,6 +90,14 @@ class GatewayTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.gateway().packet("task0")
 
+    def test_invalid_quota_status_has_no_actionable_entitlement_or_raw_fields(self):
+        self.grant()
+        with sqlite3.connect(self.path) as db:
+            db.execute("UPDATE quota SET remaining=101 WHERE agent='gemini'")
+        g = self.gateway("gemini")
+        self.assertEqual(g.quota("gemini"), {"state": "HOLD_INVALID"})
+        self.assertEqual(g.status()["counts"], {"queued": 3})
+
     def test_threshold(self):
         self.grant(remaining=10)
         g = self.gateway("gemini", True)
