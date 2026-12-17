@@ -1,0 +1,33 @@
+name: DALVETER MCP quota integrity RED
+on:
+  push:
+    branches: [validation/lab-mcp-quota-integrity-red-20261217]
+    paths: ['.github/workflows/dalveter-lab-mcp-quota-integrity-red.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 8097318804aa90c7fc7c647cb0f6cdffa89c8919
+          persist-credentials: false
+      - name: Confirm incorrect classification of a synthetic quota
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = '8097318804aa90c7fc7c647cb0f6cdffa89c8919'
+          cd research/agent-lab/coordination
+          python3 -B - <<'PY'
+          import unittest
+          from test_mcp_gateway import GatewayTests
+          test = GatewayTests("test_invalid_quota_status_has_no_actionable_entitlement_or_raw_fields")
+          result = unittest.TextTestRunner(verbosity=2).run(test)
+          assert result.testsRun == 1 and not result.errors and not result.skipped
+          assert len(result.failures) == 1
+          assert "OPERATOR_ATTESTED_MANUAL" in result.failures[0][1]
+          assert "HOLD_INVALID" in result.failures[0][1]
+          print("MCP_QUOTA_REPORTED_MANUAL_FOR_INVALID_SYNTHETIC_COUNTER")
+          PY
