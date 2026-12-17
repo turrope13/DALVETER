@@ -927,9 +927,13 @@ private fun AiProviderSettingsDialog(
                         confirmButton = {
                             TextButton(
                                 onClick = {
-                                    downloadMgr.deleteModel(ru.dikora.app.data.ai.AiModelRegistry.QWEN_2_5_0_5B)
+                                    val removed = downloadMgr.deleteModel(ru.dikora.app.data.ai.AiModelRegistry.QWEN_2_5_0_5B)
                                     showDeleteConfirmDialog = false
-                                    importMessage = "Модель Qwen2.5 удалена."
+                                    importMessage = if (removed) {
+                                        "Модель Qwen2.5 удалена."
+                                    } else {
+                                        "Не удалось удалить модель Qwen2.5. Повторите попытку позже."
+                                    }
                                     modelRefreshTrigger++
                                 }
                             ) {
