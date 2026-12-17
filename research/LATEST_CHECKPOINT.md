@@ -1,6 +1,6 @@
-# DALVETER — AI SUPER LAB / DOT 002 (CI повторная проверка)
+# DALVETER — AI SUPER LAB / DOT 002 (source-only CI PASS)
 
-[Отчёт 002](reports/2026-12-17_AI_SUPER_LAB_DOT_002.md): первая CI проверка FAIL, причины исправлены; 23/23 локальных тестов PASS, 49 queued без запуска моделей. Новый CI pending. [PR #220](https://github.com/turrope13/DALVETER/pull/220).
+[Отчёт 002](reports/2026-12-17_AI_SUPER_LAB_DOT_002.md): первая CI проверка FAIL, причины исправлены; 23/23 локальных тестов PASS, 49 queued без запуска моделей. [CI 49994627098](https://github.com/turrope13/DALVETER/actions/runs/49994627098) **PASS** на `eb1e06ae442a72c95a7b6c15d20ba1c7e0c9cda3`, 23 tests OK, agent-kit PASS. Документальное дополнение не меняет проверенный код. [PR #220](https://github.com/turrope13/DALVETER/pull/220).
 
 ---
 
