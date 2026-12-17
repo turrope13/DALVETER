@@ -392,9 +392,18 @@ internal fun BackupValidationResultCard(report: BackupValidationReport, diagnost
             }, style = MaterialTheme.typography.titleSmall, color = if (report.status == BackupValidationStatus.VALID) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error)
             Text("Архив: ${report.archiveCompleteness ?: "v1/не указан"} · ${report.status}", style = MaterialTheme.typography.bodySmall)
             val unsupported = report.status == BackupValidationStatus.UNSUPPORTED_VERSION
-            val dateLabel = if (unsupported) "Дата по манифесту" else "Создан"
-            Text("$dateLabel: ${report.createdAt ?: "не указан"}", style = MaterialTheme.typography.bodySmall)
-            if (unsupported) {
+            val rejected = report.status == BackupValidationStatus.INVALID
+            if (!rejected) {
+                val dateLabel = if (unsupported) "Дата по манифесту" else "Создан"
+                Text("$dateLabel: ${report.createdAt ?: "не указан"}", style = MaterialTheme.typography.bodySmall)
+            }
+            if (rejected) {
+                // Rejected archives may return before observed counts and verification stages are available.
+                Text("Состав и полная целостность архива не подтверждены.",
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("Восстановление из этого архива заблокировано.",
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+            } else if (unsupported) {
                 // The version gate can return before any detailed checks or counts are available.
                 Text("Полная проверка не завершена. Контрольные суммы, медиа, связи и состав архива не подтверждены.",
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
