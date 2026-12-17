@@ -1,3 +1,9 @@
+# DALVETER — именованные флажки в комплекте
+
+[Отчёт](reports/2026-12-17_GEAR_KIT_NAMED_CHECKBOX_001.md) · PR #268 · [Точный 50101078592](https://github.com/turrope13/DALVETER/actions/runs/50101078592) `258053b757b8cd41feb6a332d66ce59ff9812543`: 21/21. Проверка Compose при 200%, физический TalkBack NOT_RUN, APK/AAB нет.
+
+---
+
 # DALVETER №034 — общий исходниковый CI ожидается
 
 [Вторая интеграция](reports/2026-12-17_PARALLEL_PRODUCT_CANDIDATE_034.md): пять проверенных исправлений поверх №033; мобильный запуск и новая сборка NOT_RUN.
