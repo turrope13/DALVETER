@@ -14,7 +14,9 @@ import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.text.AnnotatedString
 import androidx.test.core.app.ApplicationProvider
 import android.content.Context
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertTrue
+import org.junit.Assert.assertFalse
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -29,6 +31,7 @@ import ru.dikora.app.data.ai.AiConversation
 import ru.dikora.app.data.ai.AiLaunchContext
 import ru.dikora.app.data.ai.AiMessage
 import ru.dikora.app.data.ai.AiMessageRole
+import ru.dikora.app.data.ai.AiModule
 import ru.dikora.app.data.ai.AiRepository
 import ru.dikora.app.data.ai.AiStorage
 import ru.dikora.app.data.ai.AiWriteResult
@@ -57,6 +60,9 @@ import ru.dikora.app.data.knowledge.KnowledgeRepository
 import ru.dikora.app.data.knowledge.SharedPreferencesKnowledgePersonalStorage
 import ru.dikora.app.data.planner.PlannerGearPreparationStore
 import ru.dikora.app.data.planner.PlannerRepository
+import ru.dikora.app.data.planner.PlannerPlanDraft
+import ru.dikora.app.data.planner.PlannerStatus
+import ru.dikora.app.data.planner.PlannerTripType
 import ru.dikora.app.data.planner.PlannerTripLinksStore
 import ru.dikora.app.data.planner.SharedPreferencesPlannerStorage
 import ru.dikora.app.data.safety.SafetyRepository
@@ -121,6 +127,42 @@ class AiAssistantDraftUiTest {
         compose.onNode(hasSetTextAction()).assertTextContains(draft)
     }
 
+    @Test
+    fun anInFlightInsightDropsResultsWhenModuleAccessIsRevoked() = runBlocking {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val storage = SharedPreferencesAiStorage(context)
+        assertTrue(storage.update {
+            it.copy(preferences = it.preferences.copy(usePersonalData = true, enabledModules = setOf(AiModule.PLANNER)))
+        } is AiWriteResult.Saved)
+        val planner = PlannerRepository(SharedPreferencesPlannerStorage(context))
+        val fixture = planner.save(PlannerPlanDraft(
+            title = "Синтетический план проверки", type = PlannerTripType.REST, startsAt = 1_700_000_000_000L,
+            durationMinutes = 60, placeId = null, notes = "", goals = "", status = PlannerStatus.PLANNED,
+            gearKitIds = emptySet()
+        )).getOrThrow()
+        var revokeOnCatalogueRead = false
+        var revoked = false
+        val repository = buildRepository(context, storage, planner) {
+            if (revokeOnCatalogueRead && !revoked) {
+                val written = storage.update { it.copy(preferences = it.preferences.copy(enabledModules = emptySet())) }
+                revoked = written is AiWriteResult.Saved
+            }
+        }
+        val stillAllowed = repository.loadInsights().first
+        assertTrue("Granted input must produce a real Planner citation",
+            stillAllowed.any { insight -> insight.sources.any { it.id == fixture.id } })
+
+        // Planner was already read when the later catalogue lookup revokes access.
+        revokeOnCatalogueRead = true
+        val (results, _) = repository.loadInsights()
+        assertTrue("Expected the synthetic revocation to be committed inside the read", revoked)
+        assertFalse("An in-flight result must no longer include the revoked Planner citation",
+            results.any { insight -> insight.sources.any { it.module == AiModule.PLANNER } })
+
+        val refreshed = repository.loadInsights().first
+        assertFalse(refreshed.any { insight -> insight.sources.any { it.module == AiModule.PLANNER } })
+    }
+
     private fun openConversation(title: String) {
         compose.onNodeWithText("История (2)").performClick()
         compose.onNodeWithText(title).performClick()
@@ -139,8 +181,24 @@ class AiAssistantDraftUiTest {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val storage = SharedPreferencesAiStorage(context)
         assertTrue(storage.update { it.copy(conversations = conversations.toList()) } is AiWriteResult.Saved)
+        val repository = buildRepository(context, storage)
+        return StateRestorationTester(compose).also { restoration ->
+            restoration.setContent {
+                DikoraTheme(darkTheme = false) {
+                    AiAssistantScreen(repository, AiLaunchContext(), onBack = {}, onOpenSource = {})
+                }
+            }
+        }
+    }
+
+    private fun buildRepository(
+        context: Context,
+        storage: AiStorage,
+        planner: PlannerRepository = PlannerRepository(SharedPreferencesPlannerStorage(context)),
+        beforeCatalogueRead: () -> Unit = {},
+    ): AiRepository {
         val placeVisits = PlaceVisitStore(context)
-        val repository = AiRepository(
+        return AiRepository(
             storage = storage,
             gateway = AiContextGateway(
                 journal = JournalRepository(JournalDatabase.get(context), InternalJournalPhotoStore(context), placeVisits),
@@ -149,13 +207,16 @@ class AiAssistantDraftUiTest {
                 gear = GearRepository(SharedPreferencesGearStorage(context), InternalGearPhotoStorage(context)),
                 gearMaintenance = GearMaintenanceStore(context),
                 journalGear = JournalGearRepository(SharedPreferencesJournalGearStorage(context)),
-                planner = PlannerRepository(SharedPreferencesPlannerStorage(context)),
+                planner = planner,
                 plannerGearPreparation = PlannerGearPreparationStore(context),
                 plannerTripLinks = PlannerTripLinksStore(context),
                 knowledge = KnowledgeRepository(
                     object : KnowledgeCatalogStorage {
                         private var catalog: KnowledgeCatalog? = null
-                        override fun load() = KnowledgeCatalogLoadResult.Success(catalog)
+                        override fun load(): KnowledgeCatalogLoadResult {
+                            beforeCatalogueRead()
+                            return KnowledgeCatalogLoadResult.Success(catalog)
+                        }
                         override fun replace(catalog: KnowledgeCatalog): KnowledgeWriteResult {
                             this.catalog = catalog
                             return KnowledgeWriteResult.Updated
@@ -178,12 +239,5 @@ class AiAssistantDraftUiTest {
                 community = CommunityRepository(SharedPreferencesCommunityStorage(context), CommunityPhotoStore(context))
             )
         )
-        return StateRestorationTester(compose).also { restoration ->
-            restoration.setContent {
-                DikoraTheme(darkTheme = false) {
-                    AiAssistantScreen(repository, AiLaunchContext(), onBack = {}, onOpenSource = {})
-                }
-            }
-        }
     }
 }

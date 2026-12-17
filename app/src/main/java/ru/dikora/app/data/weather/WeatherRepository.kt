@@ -17,6 +17,9 @@ class WeatherRepository(
 ) {
     fun load(): WeatherLoadResult = storage.load()
 
+    /** Shared wall-clock source for cache admission and on-screen display. */
+    internal fun forecastTimeNow(): Long = forecastClock()
+
     fun saveMapPlace(name: String, placeId: String, latitude: Double?, longitude: Double?): WeatherWriteResult {
         require(name.isNotBlank() && placeId.isNotBlank()) { "Место MAP имеет неверные данные." }
         require((latitude == null) == (longitude == null)) { "У места MAP отсутствует пара координат." }

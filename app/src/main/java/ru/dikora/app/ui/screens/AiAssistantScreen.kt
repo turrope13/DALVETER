@@ -77,6 +77,8 @@ import ru.dikora.app.data.ai.ActionDraftStatus
 import ru.dikora.app.data.ai.AiActionDraft
 import ru.dikora.app.data.ai.AiAnswerRating
 import ru.dikora.app.data.ai.AiConversation
+import ru.dikora.app.data.ai.AiInsightBatch
+import ru.dikora.app.data.ai.insightAccess
 import ru.dikora.app.data.ai.AiLaunchContext
 import ru.dikora.app.data.ai.AiLoadResult
 import ru.dikora.app.data.ai.AiMessage
@@ -128,10 +130,13 @@ fun AiAssistantScreen(
     var showClearHistory by remember { mutableStateOf(false) }
     var showHistory by remember { mutableStateOf(false) }
     var showInsights by remember { mutableStateOf(false) }
-    var insights by remember { mutableStateOf<List<ru.dikora.app.data.ai.AiAnswer>>(emptyList()) }
-    var insightWarnings by remember { mutableStateOf<List<String>>(emptyList()) }
-    var insightLoading by remember { mutableStateOf(false) }
-    var insightUpdatedAt by remember { mutableStateOf<Long?>(null) }
+    val insightAccess = snapshot?.preferences?.insightAccess()
+    var insightBatch by remember(repository, insightAccess) { mutableStateOf<AiInsightBatch?>(null) }
+    var insightLoading by remember(repository, insightAccess) { mutableStateOf(false) }
+    var insightUpdatedAt by remember(repository, insightAccess) { mutableStateOf<Long?>(null) }
+    var insightRefresh by remember(repository) { mutableIntStateOf(0) }
+    val insights = insightBatch?.takeIf { it.access == insightAccess }?.answers.orEmpty()
+    val insightWarnings = insightBatch?.warnings.orEmpty()
     var mutationLoading by remember { mutableStateOf(false) }
     var actionNotice by remember { mutableStateOf<String?>(null) }
 
@@ -179,12 +184,25 @@ fun AiAssistantScreen(
                 } else if (result.snapshot.conversations.none { it.id == selectedConversationId }) {
                     selectedConversationId = null
                 }
-                val insightResult = withContext(Dispatchers.IO) { repository.loadInsights() }
-                insights = insightResult.first
-                insightWarnings = insightResult.second
-                insightUpdatedAt = System.currentTimeMillis()
             }
             is AiLoadResult.Failure -> error = result.message
+        }
+    }
+
+    LaunchedEffect(repository, insightAccess, insightRefresh) {
+        if (insightAccess == null) return@LaunchedEffect
+        insightLoading = true
+        try {
+            val result = withContext(Dispatchers.IO) { repository.loadInsightBatch() }
+            insightBatch = result.takeIf { it.access == insightAccess || it.access == null }
+            insightUpdatedAt = System.currentTimeMillis().takeIf { result.access == insightAccess }
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            insightBatch = AiInsightBatch(null, emptyList(), listOf("Локальная аналитика временно недоступна."))
+            insightUpdatedAt = null
+        } finally {
+            insightLoading = false
         }
     }
 
@@ -287,15 +305,7 @@ fun AiAssistantScreen(
         }
     }
     fun loadInsights() {
-        if (insightLoading) return
-        insightLoading = true
-        scope.launch {
-            val result = withContext(Dispatchers.IO) { repository.loadInsights() }
-            insights = result.first
-            insightWarnings = result.second
-            insightUpdatedAt = System.currentTimeMillis()
-            insightLoading = false
-        }
+        if (!insightLoading) insightRefresh++
     }
 
     Scaffold { padding ->
@@ -510,7 +520,7 @@ fun AiAssistantScreen(
         dismissButton = { TextButton(onClick = { showClearHistory = false }) { Text("Отмена") } })
 
     if (showPrivacy) AiPrivacyDialog(current?.preferences, onDismiss = { showPrivacy = false }) { changed ->
-        runWrite({ repository.updatePreferences { changed } }) { loadInsights() }
+        runWrite({ repository.updatePreferences { changed } })
     }
     if (showAiSettings) AiProviderSettingsDialog(current?.preferences, onDismiss = { showAiSettings = false }) { changed ->
         runWrite({ repository.updatePreferences { changed } })
@@ -527,10 +537,10 @@ fun AiAssistantScreen(
                     if (insight.evidenceSummary.isNotBlank()) Text("Основание и период: ${insight.evidenceSummary}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     if (insight.nextActions.isNotEmpty()) Text("[РЕКОМЕНДАЦИЯ · только предложение] ${insight.nextActions.joinToString(" · ")}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
                     insight.sources.forEach { source -> TextButton(onClick = { showInsights = false; onOpenSource(source) }) { Text("Открыть источник: ${source.module.label} · ${source.title}") } }
-                    insight.insightKey?.let { key -> TextButton(onClick = { runWrite({ repository.hideInsight(key, true) }) { loadInsights() } }) { Text("Скрыть этот вывод") } }
+                    insight.insightKey?.let { key -> TextButton(onClick = { runWrite({ repository.hideInsight(key, true) }) }) { Text("Скрыть этот вывод") } }
                 }
             }
-            if (current?.preferences?.hiddenInsightKeys?.isNotEmpty() == true) TextButton(onClick = { runWrite({ repository.updatePreferences { it.copy(hiddenInsightKeys = emptySet()) } }) { loadInsights() } }) { Text("Показать скрытые выводы снова") }
+            if (current?.preferences?.hiddenInsightKeys?.isNotEmpty() == true) TextButton(onClick = { runWrite({ repository.updatePreferences { it.copy(hiddenInsightKeys = emptySet()) } }) }) { Text("Показать скрытые выводы снова") }
             insightWarnings.forEach { AiNotice(it, isError = true) }
         } }, confirmButton = { TextButton(onClick = { showInsights = false }) { Text("Закрыть") } },
         dismissButton = { TextButton(onClick = { loadInsights() }) { Text("Обновить") } })

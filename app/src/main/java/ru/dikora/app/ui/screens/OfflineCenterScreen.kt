@@ -677,6 +677,8 @@ private suspend fun loadOfflineCenterData(
             reviewRouteLinks(links, library.routes.map { it.id }, (plansResult as? PlannerLoadResult.Success)?.plans?.map { it.id })
         } }
         val activeMap = mapCatalog?.activeMap
+        val unavailableMapId = mapCatalog?.requestedActiveMapId?.takeIf { activeMap == null }
+        val unavailableMap = unavailableMapId?.let { id -> mapCatalog?.entries?.singleOrNull { it.id == id } }
         val mapSummary = buildString {
             if (placesResult is PlaceLoadResult.Success) append("${places.size} личных мест · ${places.count(PlaceEntry::isFavorite)} избранных")
             else append("Места не прочитаны")
@@ -686,14 +688,22 @@ private suspend fun loadOfflineCenterData(
             } else append(" · маршруты не прочитаны")
             if (mapCatalog != null) {
                 append(" · ${mapCatalog.entries.size} локальных карт · ${formatOfflineBytes(mapCatalog.totalBytes)}")
-                append(if (activeMap == null) " · базовая карта не выбрана" else " · активна: ${activeMap.displayName}")
+                when {
+                    activeMap != null -> append(" · активна: ${activeMap.displayName}")
+                    unavailableMapId != null -> {
+                        append(" · выбранная карта недоступна")
+                        unavailableMap?.let { append(": ${it.displayName}") }
+                    }
+                    else -> append(" · базовая карта не выбрана")
+                }
             }
         }
         val mapDetail = placesRead.exceptionOrNull()?.message ?: (placesResult as? PlaceLoadResult.Failure)?.message
             ?: visitsRead.exceptionOrNull()?.message ?: (visits as? PlaceVisitLoadResult.Failure)?.message
             ?: mapCatalogRead.exceptionOrNull()?.message
             ?: if (activeMap == null) {
-                "Места и координаты локальны. Офлайн-базовая карта не выбрана; сетевые тайлы не используются."
+                if (unavailableMapId != null) "Места и координаты локальны."
+                else "Места и координаты локальны. Офлайн-базовая карта не выбрана; сетевые тайлы не используются."
             } else {
                 val coverage = ru.dikora.app.data.map.savedPlaceCoverage(
                     (placesResult as? PlaceLoadResult.Success)?.places.orEmpty(), activeMap.coverage)
@@ -706,6 +716,10 @@ private suspend fun loadOfflineCenterData(
                     append("Проверены только границы из заголовка. Наличие деталей карты нужно проверить при открытии.")
                 }
             }
+        val mapSelectionDetail = if (unavailableMapId == null) "" else buildString {
+            unavailableMap?.stateMessage?.takeIf { it.isNotBlank() }?.let { append(" $it") }
+            append(" Откройте раздел карт для проверки. Офлайн-центр не меняет выбор или файлы.")
+        }
         val routeDetail = when {
             routeStats == null -> " Библиотека маршрутов недоступна для чтения."
             routeStats.excludedRouteCount > 0 -> " Исключены неоднозначные маршруты: ${routeStats.excludedRouteCount}."
@@ -720,7 +734,7 @@ private suspend fun loadOfflineCenterData(
                 if ((routeLinks.ambiguousPlans ?: 0) > 0) append(" Неоднозначных связей с планами: ${routeLinks.ambiguousPlans}.")
             }
         }
-        add(OfflineModuleState(ControlCenterModule.MAP, mapStatus, mapSummary, mapDetail + routeDetail + routeLinkDetail))
+        add(OfflineModuleState(ControlCenterModule.MAP, mapStatus, mapSummary, mapDetail + mapSelectionDetail + routeDetail + routeLinkDetail))
         val gearRepositoryError = gearRead.exceptionOrNull()?.message ?: (gearResult as? GearLoadResult.Failure)?.message
         val gearSidecarError = gearFavorites.exceptionOrNull()?.message ?: maintenanceRead.exceptionOrNull()?.message
             ?: (maintenanceRead.getOrNull() as? GearMaintenanceLoadResult.Failure)?.message

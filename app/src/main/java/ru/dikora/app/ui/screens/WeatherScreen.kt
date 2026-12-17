@@ -246,8 +246,8 @@ fun WeatherScreen(
     val showsForecast = selectedSection == WeatherSection.NOW ||
         selectedSection == WeatherSection.FORECAST || selectedSection == WeatherSection.HOURLY
     var forecastRefresh by remember { mutableIntStateOf(0) }
-    val forecastClockTick = produceState(System.currentTimeMillis(), showsForecast) {
-        if (showsForecast) while (true) { value = System.currentTimeMillis(); delay(30_000L) }
+    val forecastClockTick = produceState(repository.forecastTimeNow(), repository, showsForecast) {
+        if (showsForecast) while (true) { value = repository.forecastTimeNow(); delay(30_000L) }
     }
     val mapMismatch = selectedLocation?.let { location ->
         location.mapPlaceId != null && confirmedMapPlaces.singleOrNull { it.id == location.mapPlaceId }
@@ -257,9 +257,16 @@ fun WeatherScreen(
         if (mapMismatch) ForecastRead(WeatherForecastResult.Unavailable("Связанная точка недоступна или её координаты изменились. Выбери место заново на вкладке «Сейчас»."))
         else rememberForecast(repository, selectedLocation, forecastRefresh)
     } else ForecastRead(null)
-    val forecast = forecastRead.result
-    // Observe the periodic tick for recomposition, but avoid using a pre-expiry or pre-clock-change value.
-    val forecastClock = forecastClockTick.value.let { System.currentTimeMillis() }
+    // Recheck the held result against the same clock used for cache admission.
+    val forecastClock = forecastClockTick.value.let { repository.forecastTimeNow() }
+    val forecast = when (val held = forecastRead.result) {
+        is WeatherForecastResult.Available -> if (held.forecast.fetchedAt > forecastClock) {
+            WeatherForecastResult.Unavailable(
+                "Время получения прогноза ещё не наступило по часам устройства. Проверь дату и время."
+            )
+        } else held
+        else -> held
+    }
 
     fun applyWrite(result: WeatherWriteResult?, onSuccess: (WeatherSnapshot) -> Unit = {}) {
         when (result) {
