@@ -1,3 +1,9 @@
+# MCP Gateway checkpoint — 2026-12-17
+
+PR #220, baseline `e874312086078674f7a0ebf0f3e148cd90e939e0`. Gateway v0.1 local 43/43 PASS; hosted authorization/quotas and inference NOT_RUN, CI pending. [Report](reports/2026-12-17_AI_MCP_GATEWAY_001.md). Existing queue unchanged, no APK/AAB or paid calls.
+
+---
+
 # DALVETER — AI SUPER LAB / DOT 004
 
 [PR #220](https://github.com/turrope13/DALVETER/pull/220): hosted registry exact source `4541a0b4f476bb1aa11d5507d77f9e3cf5ace362`, [29/29 проверок](https://github.com/turrope13/DALVETER/actions/runs/50007716049/job/154149235980), docs `2e66c7de24253fa43f2e13d48745c01baa528446` включены fast-forward. Antigravity, Jules, Qwen Code OAuth, Kilo Code, Copilot CLI и Mistral Vibe не получают задания без допуска. Для Antigravity/Jules отказ доступа, для Copilot на текущем этапе только установка v1.0.128 с проверкой SHA‑256; фактическая квота/отсутствие доплат ещё не доказаны. Credentials не в CI; нет автоматического подбора платной модели.

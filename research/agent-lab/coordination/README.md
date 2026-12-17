@@ -59,3 +59,6 @@ Antigravity зарегистрирован как отключённый: нет
 PATH-проверка на облачном компьютере: `kilo`/`qwen` не найдены, `node`/`npm` присутствуют. Не ставили CLI, не открывали сеансы, не читали учётные данные, не вызывали модели/платные API и не назначали реальные задачи.
 
 [Host CI 50007716049/job 154149235980](https://github.com/turrope13/DALVETER/actions/runs/50007716049/job/154149235980) проверил `4541a0b4f476bb1aa11d5507d77f9e3cf5ace362`: 29/29 офлайн-тестов. Для всех пяти: нет `attest` и одиночного/пакетного `claim` даже с синтетической старой квотой; статус общий, quota скрыта, доступный слот Dot не расходуется и задача остаётся в очереди. Остальные 12 записей по содержанию прежние. Только стандартный runner, без Gradle/пакетов/артефактов; проверочный workflow `91253025c0f866c04f5bc1b29e04fb9b0f26258b` отдельно, не в черновике. `main` и #220 не изменены.
+
+### Local MCP integration
+See [MCP_GATEWAY.md](MCP_GATEWAY.md) for the stdio gateway, generated client configs, read-only default, quota-controlled operator reservations and exact limitations. No hosted model calls are enabled.

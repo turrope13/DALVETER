@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - name: Offline regression
+      - name: Offline regression (including MCP stdio gateway)
         run: python3 -m unittest discover -s research/agent-lab/coordination -p 'test_*.py' -v
       - name: Existing agent-kit audit
         run: python3 research/audit_agent_kit.py
