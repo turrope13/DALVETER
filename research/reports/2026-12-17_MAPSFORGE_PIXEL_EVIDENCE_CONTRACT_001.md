@@ -4,7 +4,7 @@ Read-only follow-up to [#188](https://github.com/turrope13/DALVETER/pull/188). E
 
 ## Why there is no automatic visual helper in this draft
 
-A Unity/Compose/Android accessibility hierarchy tells us whether controls have semantics, not whether the native map tile reached the display. A parsed file and changed saved camera prove input/storage behavior only. A whole-screen image hash can differ even when only a scale label, compass, tile placeholder, controls, or UI state changed. Colors/variance, hashes and inter-frame difference over a central window are still not positive map evidence by themselves: a legal atlas view can be uniform water or background, and a placeholder can contain edges. Even a real callback that says a cache tile completed is not proof the tile was composited into the current frame.
+An Android accessibility hierarchy tells us whether controls have semantics, not whether the native map tile reached the display. A parsed file and changed saved camera prove input/storage behavior only. A whole-screen image hash can differ even when only a scale label, compass, tile placeholder, controls, or UI state changed. Colors/variance, hashes and inter-frame difference over a central window are still not positive map evidence by themselves: a legal atlas view can be uniform water or background, and a placeholder can contain edges. Even a real callback that says a cache tile completed is not proof the tile was composited into the current frame.
 
 Read-only synthetic counterexamples (symbolic color samples; O=overlay, B=background, W=real uniform water, F=known fixture feature):
 - `[[O1,O1,O1],[O1,B,O1],[O1,O1,O1]]` versus `[[O2,O2,O2],[O2,B,O2],[O2,O2,O2]]`: overall frame changes, but the map center does not.
