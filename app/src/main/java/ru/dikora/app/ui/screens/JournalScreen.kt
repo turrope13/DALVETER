@@ -93,7 +93,9 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -1425,7 +1427,9 @@ private fun JournalDetailScreen(
 ) {
     val detail by remember(repository, outingId) { repository.observeOutingWithEvents(outingId) }.collectAsState(initial = null)
     var editingOuting by rememberSaveable(outingId) { mutableStateOf(false) }
-    var showFinish by remember { mutableStateOf(false) }
+    var finishingComment by key(outingId) {
+        rememberSaveable(stateSaver = FinishOutingDraftSaver) { mutableStateOf<String?>(null) }
+    }
     var showDeleteOuting by remember { mutableStateOf(false) }
     val eventEditor = rememberJournalEventEditorSelection(outingId)
     var editingEvent by eventEditor.editingEvent
@@ -1590,7 +1594,9 @@ private fun JournalDetailScreen(
             Button(onClick = { creatingEvent = true }, modifier = Modifier.fillMaxWidth().padding(top = 10.dp).height(DikoraTokens.controlHeight), shape = DikoraTokens.controlRadius) {
                 Icon(Icons.Rounded.Add, null); Spacer(Modifier.width(7.dp)); Text("Добавить событие")
             }
-            DikoraSecondaryButton(onClick = { showFinish = true }, modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
+            DikoraSecondaryButton(onClick = {
+                if (outing.id == outingId) finishingComment = outing.finalComment.orEmpty()
+            }, modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
                 Icon(painterResource(R.drawable.dv_action_success), null); Spacer(Modifier.width(7.dp)); Text("Завершить выезд")
             }
         }
@@ -1637,8 +1643,14 @@ private fun JournalDetailScreen(
             perform({ repository.updateOuting(outing.id, values.kind, values.title, values.startedAt, values.place, values.note, values.finalComment, values.placeLinkChange) }, null)
         }
     )
-    if (showFinish) FinishOutingDialog(outing.finalComment.orEmpty(), onDismiss = { showFinish = false }) { comment ->
-        perform({ repository.completeOuting(outing.id, comment) }) { showFinish = false }
+    finishingComment?.takeIf { outing.id == outingId && outing.status != OutingStatus.COMPLETED }?.let { comment ->
+        FinishOutingDialog(
+            comment = comment,
+            onCommentChange = { finishingComment = it },
+            onDismiss = { finishingComment = null }
+        ) {
+            perform({ repository.completeOuting(outing.id, comment) }) { finishingComment = null }
+        }
     }
     if (showDeleteOuting) ConfirmDeleteDialog(
         title = "Удалить выезд?",
@@ -2196,9 +2208,20 @@ private data class OutingFormValues(
     val placeLinkChange: PlaceLinkChange
 )
 
+// Keep the saved-instance text bounded without changing what can be explicitly saved to Room.
+private const val MAX_RESTORED_FINISH_COMMENT_CHARS = 16 * 1024
+private val FinishOutingDraftSaver = Saver<String?, String>(
+    save = { draft -> draft?.takeIf { it.length <= MAX_RESTORED_FINISH_COMMENT_CHARS } },
+    restore = { it }
+)
+
 @Composable
-private fun FinishOutingDialog(initialComment: String, onDismiss: () -> Unit, onFinish: (String) -> Unit) {
-    var comment by remember { mutableStateOf(initialComment) }
+private fun FinishOutingDialog(
+    comment: String,
+    onCommentChange: (String) -> Unit,
+    onDismiss: () -> Unit,
+    onFinish: () -> Unit
+) {
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text("Завершить выезд?", fontWeight = FontWeight.Bold) },
@@ -2206,10 +2229,17 @@ private fun FinishOutingDialog(initialComment: String, onDismiss: () -> Unit, on
             Column {
                 Text("Запись и события останутся в дневнике. Добавь итог, если хочешь.", color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.height(DikoraTokens.spaceSmall))
-                OutlinedTextField(value = comment, onValueChange = { comment = it }, label = { Text("Итоговый комментарий") }, modifier = Modifier.fillMaxWidth(), minLines = 2, maxLines = 4)
+                OutlinedTextField(
+                    value = comment, onValueChange = onCommentChange,
+                    label = { Text("Итоговый комментарий") },
+                    modifier = Modifier.fillMaxWidth(), minLines = 2, maxLines = 4,
+                    supportingText = if (comment.length > MAX_RESTORED_FINISH_COMMENT_CHARS) {
+                        { Text("Этот длинный черновик не восстановится при пересоздании экрана.") }
+                    } else null
+                )
             }
         },
-        confirmButton = { TextButton(onClick = { onFinish(comment) }) { Text("Завершить") } },
+        confirmButton = { TextButton(onClick = onFinish) { Text("Завершить") } },
         dismissButton = { TextButton(onClick = onDismiss) { Text("Продолжить выезд") } }
     )
 }

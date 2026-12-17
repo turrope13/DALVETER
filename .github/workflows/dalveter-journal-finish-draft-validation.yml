@@ -49,6 +49,6 @@ jobs:
           screen = ET.parse(Path('app/build/test-results/testDebugUnitTest/TEST-ru.dikora.app.ui.JournalFinishDraftUiTest.xml')).getroot()
           for case in screen.iter('testcase'):
               print(case.attrib['name'], 'PASS' if len(case) == 0 else 'NOT_PASS')
-          assert screen.attrib['tests'] == '2'
+          assert screen.attrib['tests'] == '3'
           assert all(screen.attrib[k] == '0' for k in ('failures', 'errors', 'skipped'))
           PY

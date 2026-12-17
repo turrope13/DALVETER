@@ -62,6 +62,20 @@ class JournalFinishDraftUiTest {
         assertUnchanged()
     }
 
+    @Test fun oversizeCommentWarnsAndNeverRestoresATruncatedDraft() {
+        val restoration = openOuting()
+        openFinish()
+        compose.onNode(comment).performTextReplacement("а".repeat(16 * 1024 + 1))
+        compose.onNodeWithText("Этот длинный черновик не восстановится при пересоздании экрана.")
+            .assertExists()
+        restoration.emulateSavedInstanceStateRestore()
+        compose.waitUntil(timeoutMillis = 10_000) {
+            compose.onAllNodes(hasText("Синтетический выезд")).fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithText("Завершить выезд?").assertDoesNotExist()
+        assertUnchanged()
+    }
+
     private fun openFinish() {
         val finish = hasText("Завершить выезд")
         compose.waitUntil(timeoutMillis = 10_000) {
