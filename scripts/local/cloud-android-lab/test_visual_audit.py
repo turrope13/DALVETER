@@ -2,6 +2,7 @@ import csv
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from PIL import Image
 from visual_audit import WIDTHS, SCALES, SCENARIOS, audit, different
@@ -39,6 +40,33 @@ class VisualAuditTest(unittest.TestCase):
             self.assertTrue(any("uniform frame" in error for error in bad))
             self.assertTrue(any("text overflow" in error for error in bad))
             self.assertTrue(any("incomplete TSV matrix" in error for error in bad))
+
+    def test_alpha_only_change_is_not_a_valid_full_window_capture(self):
+        widths = {w: 8 for w in range(8, 14)}
+        with tempfile.TemporaryDirectory() as tmp, patch.multiple(
+            "visual_audit", WIDTHS=widths, SCENARIOS=("home-dark",)
+        ):
+            folder = Path(tmp)
+            baseline = folder / "baseline"
+            baseline.mkdir()
+            with (folder / "home-dark.tsv").open("w", newline="", encoding="utf-8") as f:
+                table = csv.writer(f, delimiter="\t")
+                table.writerow(["width", "height", "scale", "texts", "overflow"])
+                for w, h in widths.items():
+                    for scale in SCALES:
+                        table.writerow([w, h, scale, 5, 0])
+                        name = f"home-dark-{w}-{scale}.png"
+                        pixels = Image.new("RGBA", (w, h), (12, 14, 16, 255))
+                        pixels.putpixel((2, 2), (85, 90, 95, 255))
+                        pixels.save(baseline / name)
+                        if (w, scale) == (8, 100):
+                            pixels.putpixel((2, 2), (85, 90, 95, 0))
+                        pixels.save(folder / name)
+            result = audit(folder, baseline)
+            self.assertEqual(["home-dark-8-100.png"], result["changed_frames"])
+            self.assertEqual(
+                ["non-opaque full-window frame: home-dark-8-100.png"], result["failures"]
+            )
 
 
 if __name__ == "__main__":

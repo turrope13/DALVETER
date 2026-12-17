@@ -32,8 +32,8 @@ def audit(path: Path, baseline: Path | None = None) -> dict:
                 if image.format != "PNG" or image.size != expected[filename]:
                     errors.append(f"wrong format or dimensions: {filename}")
                 rgba = image.convert("RGBA")
-                if rgba.getchannel("A").getextrema() == (0, 0):
-                    errors.append(f"transparent frame: {filename}")
+                if rgba.getchannel("A").getextrema() != (255, 255):
+                    errors.append(f"non-opaque full-window frame: {filename}")
                 rgb = rgba.convert("RGB")
                 if all(lo == hi for lo, hi in rgb.getextrema()):
                     errors.append(f"uniform frame: {filename}")
