@@ -5,14 +5,18 @@ import java.io.InputStream
 import java.nio.file.Files
 import java.nio.file.LinkOption
 import java.nio.file.attribute.BasicFileAttributes
+import java.nio.file.attribute.FileTime
 import java.security.MessageDigest
 
-internal data class ModelFileStamp(val size: Long, val modifiedMillis: Long, val fileKey: Any?)
+internal data class ModelFileStamp(val size: Long, val modifiedAt: FileTime, val fileKey: Any?) {
+    /** Legacy persisted metadata still uses milliseconds; in-process equality uses full precision. */
+    val modifiedMillis: Long get() = modifiedAt.toMillis()
+}
 
 internal fun modelFileStamp(file: File): ModelFileStamp? = try {
     val attrs = Files.readAttributes(file.toPath(), BasicFileAttributes::class.java, LinkOption.NOFOLLOW_LINKS)
     if (!attrs.isRegularFile || file.parentFile?.let { Files.isSymbolicLink(it.toPath()) } == true) null
-    else ModelFileStamp(attrs.size(), attrs.lastModifiedTime().toMillis(), attrs.fileKey())
+    else ModelFileStamp(attrs.size(), attrs.lastModifiedTime(), attrs.fileKey())
 } catch (_: Exception) {
     null
 }

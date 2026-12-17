@@ -24,18 +24,19 @@ jobs:
             ~/.gradle/caches/modules-2
             ~/.gradle/wrapper/dists
           key: dalveter-gradle-mirror-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/*.gradle.kts', 'gradle/**', 'gradle.properties') }}
-      - name: Run synthetic file metadata precision check without packaging
+      - name: Full Android JVM and debug Lint without packaging
         shell: bash
         run: |
           set -euo pipefail
           git rev-parse HEAD
-          bash gradlew --no-daemon --continue --console=plain -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 :app:testDebugUnitTest --tests 'ru.dikora.app.data.ai.AiModelFileIntegrityTest.inspectionStampRetainsFilesystemPrecision' --dry-run | tee "$RUNNER_TEMP/candidate-tasks.txt"
+          bash gradlew --no-daemon --continue --console=plain -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 :app:testDebugUnitTest :app:lintDebug --dry-run | tee "$RUNNER_TEMP/candidate-tasks.txt"
           grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/candidate-tasks.txt"
+          grep -q '^:app:lintDebug SKIPPED$' "$RUNNER_TEMP/candidate-tasks.txt"
           if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/candidate-tasks.txt"; then
             exit 1
           fi
           bash scripts/ci/cache-robolectric-sdks.sh
-          bash gradlew --no-daemon --continue --console=plain -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 :app:testDebugUnitTest --tests 'ru.dikora.app.data.ai.AiModelFileIntegrityTest.inspectionStampRetainsFilesystemPrecision'
+          bash gradlew --no-daemon --continue --console=plain -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 :app:testDebugUnitTest :app:lintDebug
       - name: Verify package absence and record XML evidence
         if: always() && !cancelled()
         shell: bash
@@ -51,14 +52,18 @@ jobs:
           cases = [c for path in Path("app/build/test-results/testDebugUnitTest").glob("TEST-*.xml")
                    for c in ET.parse(path).getroot().iter("testcase")]
           assert cases, "Missing JVM test cases"
+          integrity = [c for c in cases if c.attrib.get("classname") == "ru.dikora.app.data.ai.AiModelFileIntegrityTest"]
+          assert len(integrity) == 5 and all(not len(c) for c in integrity), "Synthetic model integrity checks missing or failed"
+          print("AI_MODEL_METADATA_TESTS", len(integrity), "PASS")
           def outcome(case):
               return next((k for k in ("error", "failure", "skipped") if case.find(k) is not None), "pass")
           tests = Counter(outcome(c) for c in cases)
           print("ANDROID_TESTS", dumps(tests, sort_keys=True))
-          assert len(cases) == 1
-          for case in cases:
-              print(case.attrib.get("name"), outcome(case), case.find("failure").get("message") if case.find("failure") is not None else "")
-          if tests["error"] or tests["failure"] or tests["skipped"] or not tests["pass"]:
+          lint_path = Path("app/build/reports/lint-results-debug.xml")
+          assert lint_path.is_file(), "Missing Android Lint XML"
+          lint = Counter(i.get("severity", "Unknown").lower() for i in ET.parse(lint_path).getroot().iter("issue"))
+          print("ANDROID_LINT", dumps(lint, sort_keys=True))
+          if tests["error"] or tests["failure"] or not tests["pass"] or lint["error"] or lint["fatal"] or lint["unknown"]:
               raise SystemExit(1)
           PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -67,6 +72,7 @@ jobs:
           name: dalveter-unified-android-evidence
           path: |
             app/build/test-results/testDebugUnitTest/TEST-*.xml
+            app/build/reports/lint-results-debug.xml
             ${{ runner.temp }}/candidate-tasks.txt
           if-no-files-found: warn
           retention-days: 5
