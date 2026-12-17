@@ -101,11 +101,19 @@ internal fun BackupCenterSection() {
 
     fun writeArchive(uri: Uri?) {
         val selected = plan
-        if (uri == null || selected == null) {
+        if (uri == null) {
             busy = false
             plan = null
             status = "Создание отменено. Локальные записи не изменены."
             addHistory("${Date()} · создание отменено")
+            return
+        }
+        if (selected == null) {
+            // The picker can return after recreation, when the reviewed in-memory snapshot no longer exists.
+            busy = false
+            status = "Место было выбрано, но экспорт не начался: состав архива больше недоступен. " +
+                "Выбранный документ может остаться пустым. Нажмите «Создать копию» и заново выберите место."
+            addHistory("${Date()} · экспорт не начался")
             return
         }
         busy = true
