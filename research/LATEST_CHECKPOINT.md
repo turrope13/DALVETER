@@ -1,3 +1,9 @@
+# MCP Gateway verified checkpoint — 2026-12-17
+
+PR #220 source `6396a7822db42d7607ed2cbc0eaddaddca0350f1`; [Actions 50013514518](https://github.com/turrope13/DALVETER/actions/runs/50013514518) PASS (43/43 tests, kit audit and bounded summary). [CI evidence](reports/2026-12-17_AI_MCP_GATEWAY_002.md). Vendor model activation and actual Context Mode NOT_RUN; no APK/AAB, paid calls or merge.
+
+---
+
 # MCP Gateway checkpoint — 2026-12-17
 
 PR #220, baseline `e874312086078674f7a0ebf0f3e148cd90e939e0`. Gateway v0.1 local 43/43 PASS; hosted authorization/quotas and inference NOT_RUN, CI pending. [Report](reports/2026-12-17_AI_MCP_GATEWAY_001.md). Existing queue unchanged, no APK/AAB or paid calls.
