@@ -599,10 +599,7 @@ private fun JournalListScreen(
     ) {
         item(key = "journal-heading") {
             DikoraScenicHeading("Дневник", "Выезды, наблюдения и воспоминания", "images/planner_hero.jpg")
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilterChip(selected = true, onClick = {}, label = { Text("История") })
-                FilterChip(selected = false, onClick = onShowAnalytics, label = { Text("Аналитика") })
-            }
+            JournalModeTabs(analyticsSelected = false, onShowHistory = {}, onShowAnalytics = onShowAnalytics)
         }
         if (gearLoadError != null) {
             item(key = "gear-load-error") {
@@ -916,10 +913,12 @@ private fun JournalAnalyticsScreen(
 
     Column(Modifier.fillMaxSize()) {
         DikoraPageHeading("Статистика выездов", "Локальная статистика по сохранённым записям", modifier = Modifier.padding(horizontal = DikoraTokens.pageGutter))
-        Row(Modifier.fillMaxWidth().padding(horizontal = DikoraTokens.pageGutter), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            FilterChip(selected = false, onClick = onBackToHistory, label = { Text("История") })
-            FilterChip(selected = true, onClick = {}, label = { Text("Аналитика") })
-        }
+        JournalModeTabs(
+            analyticsSelected = true,
+            onShowHistory = onBackToHistory,
+            onShowAnalytics = {},
+            modifier = Modifier.padding(horizontal = DikoraTokens.pageGutter)
+        )
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = DikoraTokens.pageGutter), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             JournalDashboardPeriod.entries.forEach { option ->
                 FilterChip(selected = period == option, onClick = { onPeriodChange(option) }, label = { Text(option.label) })
@@ -2391,3 +2390,19 @@ private fun JournalEventDraft.toEntity(original: JournalEventEntity) = JournalEv
     huntOutcome = huntOutcome,
     placeName = placeName?.trim()?.takeIf(String::isNotEmpty)
 )
+
+@Composable
+internal fun JournalModeTabs(
+    analyticsSelected: Boolean,
+    onShowHistory: () -> Unit,
+    onShowAnalytics: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Row(
+        Modifier.fillMaxWidth().then(modifier),
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        FilterChip(selected = !analyticsSelected, onClick = onShowHistory, label = { Text("История") })
+        FilterChip(selected = analyticsSelected, onClick = onShowAnalytics, label = { Text("Аналитика") })
+    }
+}
