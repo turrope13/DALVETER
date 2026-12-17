@@ -1,0 +1,38 @@
+{
+  "source": "e449936e2c36b3d875ea1b6b1363eeb126397517",
+  "test": "WelcomeHeadlessVisualTest",
+  "frames": [
+    {
+      "file": "welcome-dark-360x760-100-wordmark.webp",
+      "viewport": [
+        360,
+        760
+      ],
+      "crop_xyxy": [
+        78,
+        28,
+        215,
+        63
+      ],
+      "sha256": "6a6b29afb69195601212a4b92c33b57e7105a14714994e4ce82df956d946d4f8",
+      "source_png_sha256": "5e1456123b52534276176896de89e6c061210899a1e305393073e2a40efe4603",
+      "git_blob": "30465cab8a2d348648668fe47e587880b97891de"
+    },
+    {
+      "file": "welcome-light-360x760-100-wordmark.webp",
+      "viewport": [
+        360,
+        760
+      ],
+      "crop_xyxy": [
+        78,
+        28,
+        215,
+        63
+      ],
+      "sha256": "caf2d6f9f8abc66446e920a66662903ba9e8fec377443be61be95d0c3342c383",
+      "source_png_sha256": "1b5b7f5f6e650219f80aebc7b34dcec4068d4ff0e94e07237e637010f4fa0690",
+      "git_blob": "2ee860f454fbb6406fbb0e896714f2daba66625e"
+    }
+  ]
+}
