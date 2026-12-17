@@ -319,9 +319,17 @@ internal fun TrackRecordingPanel(
                     deletion = TrackDeletion(selected.id, reviewed.revision, snapshot.pointCount)
                 }, enabled = idle, modifier = button) { Text("Удалить локальный трек") }
                 if (snapshot.pointCount > 0) {
-                    if (!snapshot.full) OutlinedButton(onClick = {
-                        start(TrackRequest(selected.id, reviewed.revision, SystemClock.elapsedRealtimeNanos()))
-                    }, enabled = idle, modifier = button) { Text("Продолжить в новой копии") }
+                    if (!snapshot.full) {
+                        // Match the recorder's monotonic-clock precondition before asking for GPS.
+                        val lastElapsedNanos = snapshot.segments.last().last().elapsedNanos
+                        if (lastElapsedNanos <= SystemClock.elapsedRealtimeNanos()) {
+                            OutlinedButton(onClick = {
+                                start(TrackRequest(selected.id, reviewed.revision, SystemClock.elapsedRealtimeNanos()))
+                            }, enabled = idle, modifier = button) { Text("Продолжить в новой копии") }
+                        } else {
+                            Text("Время последней точки опережает текущий счётчик устройства. Начните новый трек; этот трек можно экспортировать в GPX.")
+                        }
+                    }
                     Text("GPX содержит точные координаты. Выберите безопасное место для файла. После удаления приложения локальные треки могут быть потеряны.")
                     OutlinedButton(onClick = {
                         exporting = selected.id
