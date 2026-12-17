@@ -12,6 +12,10 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
@@ -202,9 +206,9 @@ fun RouteStudioDialog(places: List<PlaceEntry>, startNew: Boolean = false,
             }
         }, { error = it.message ?: "Ошибка чтения" })
     }
-    AlertDialog(onDismissRequest = { if (!busy) onDismiss() }, title = { Column { Text("DALVETER", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary); Text(if (draft == null) "Маршруты" else "Редактор маршрута", fontWeight = FontWeight.Bold) } }, text = {
+    AlertDialog(onDismissRequest = { if (!busy) onDismiss() }, title = { Column { Text("DALVETER", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary); RouteDialogTitle(if (draft == null) "Маршруты" else "Редактор маршрута", bold = true) } }, text = {
         Column(Modifier.heightIn(max = 480.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+            error?.let { RouteDialogFeedback(it, isError = true) }
             exportMessage?.let { Text(it) }
             val current = draft
             if (current != null) placesWarning?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
@@ -284,7 +288,7 @@ fun RouteStudioDialog(places: List<PlaceEntry>, startNew: Boolean = false,
                         Text("${current.stops.size} остановок · приближённая длина по сфере, без оценки времени или проходимости", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onPrimaryContainer)
                     }
                 }
-                routeDocumentNotice?.let { Text(it + " Данные не сохранены до нажатия «Сохранить».", style = MaterialTheme.typography.bodySmall) }
+                routeDocumentNotice?.let { RouteDialogFeedback(it + " Данные не сохранены до нажатия «Сохранить».") }
                 RoutePreview(current)
                 RouteAreaPanel(current)
                 RouteLegDetails(current)
@@ -345,7 +349,7 @@ fun RouteStudioDialog(places: List<PlaceEntry>, startNew: Boolean = false,
     } } else onDismiss() }) { Text(if (draft != null) "Отмена" else "Закрыть") } })
     importPreview?.let { preview ->
         AlertDialog(onDismissRequest = { if (!busy) { importPreview = null; importSnapshot = null } },
-            title = { Text("Предварительный анализ") },
+            title = { RouteDialogTitle("Предварительный анализ") },
             text = { Column(Modifier.verticalScroll(rememberScrollState())) {
                 Text("Новые: ${preview.newRoutes}")
                 Text("Идентичные: ${preview.identicalRoutes}")
@@ -422,5 +426,20 @@ private fun ManualRouteStopEditor(enabled: Boolean, onAdd: (String, PlaceCoordin
                 title = ""; latitude = ""; longitude = ""; expanded = false
             }
         }) { Text("Добавить точку") }
+    }
+}
+
+@Composable
+internal fun RouteDialogTitle(text: String, bold: Boolean = false) {
+    Text(text, modifier = Modifier.semantics { heading() }, fontWeight = if (bold) FontWeight.Bold else null)
+}
+
+@Composable
+internal fun RouteDialogFeedback(text: String, isError: Boolean = false) {
+    val status = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
+    if (isError) {
+        Text(text, modifier = status, color = MaterialTheme.colorScheme.error)
+    } else {
+        Text(text, modifier = status, style = MaterialTheme.typography.bodySmall)
     }
 }
