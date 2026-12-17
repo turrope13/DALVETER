@@ -54,6 +54,34 @@ class LabTests(unittest.TestCase):
         finally:
             reopened.db.close()
 
+    def test_hosted_provider_holds_cannot_claim_or_fall_back_to_another_agent(self):
+        from orchestrator import AGENTS
+
+        self.attest("dot")
+        self.l.add(spec("waiting"))
+        dot_before = self.l.report()["providers"]["dot"]["quota"]
+        for agent in ("google-jules", "qwen-code", "kilo-code", "github-copilot-cli", "mistral-vibe"):
+            with self.subTest(agent=agent):
+                self.assertEqual(AGENTS[agent]["parallel"], 0)
+                self.assertIs(AGENTS[agent]["automated_api"], False)
+                with self.assertRaisesRegex(ValueError, "Provider unavailable"):
+                    self.attest(agent)
+                self.assertIsNone(self.l.db.execute("SELECT agent FROM quota WHERE agent=?", (agent,)).fetchone())
+                self.l.db.execute("INSERT INTO quota VALUES(?,?,?,?,?)",
+                                  (agent, 99, 5, "2099-01-01T00:00:00+00:00", "synthetic"))
+                with self.assertRaisesRegex(ValueError, "Provider unavailable"):
+                    self.l.claim(agent)
+                with self.assertRaisesRegex(ValueError, "Provider unavailable"):
+                    self.l.claim_many(agent, 2)
+                report = self.l.report()
+                self.assertEqual(report["providers"][agent], {
+                    "channel": "disabled", "activation": "BLOCKED_UNAVAILABLE", "quota": None,
+                })
+                self.assertEqual(report["counts"]["queued"], 1)
+                self.assertEqual(report["counts"]["assigned"], 0)
+                self.assertEqual(report["providers"]["dot"]["quota"], dot_before)
+                self.assertEqual(report["provider_calls_by_lab"], 0)
+
     def test_unknown_quota(self):
         self.l.add(spec("one"))
         with self.assertRaises(ValueError): self.l.claim("gemini")

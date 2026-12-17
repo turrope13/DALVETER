@@ -81,5 +81,45 @@
     "parallel": 0,
     "activation": "BLOCKED_UNAVAILABLE",
     "automated_api": false
+  },
+  "google-jules": {
+    "channel": "disabled",
+    "parallel": 0,
+    "docs": "https://jules.google/docs/changelog/2026-10-29",
+    "activation": "BLOCKED_UNAVAILABLE",
+    "automated_api": false,
+    "hold_reason": "SERVICE_READ_ONLY"
+  },
+  "qwen-code": {
+    "channel": "disabled",
+    "parallel": 0,
+    "docs": "https://qwenlm.github.io/qwen-code-docs/en/users/support/tos-privacy/",
+    "activation": "BLOCKED_UNAVAILABLE",
+    "automated_api": false,
+    "hold_reason": "LEGACY_FREE_OAUTH_RETIRED"
+  },
+  "kilo-code": {
+    "channel": "disabled",
+    "parallel": 0,
+    "docs": "https://kilo.ai/docs/gateway/usage-and-billing#free-model-rate-limits",
+    "activation": "BLOCKED_UNAVAILABLE",
+    "automated_api": false,
+    "hold_reason": "WEEKLY_QUOTA_AND_ZERO_COST_UNVERIFIED"
+  },
+  "github-copilot-cli": {
+    "channel": "disabled",
+    "parallel": 0,
+    "docs": "https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/authenticate-copilot-cli",
+    "activation": "BLOCKED_UNAVAILABLE",
+    "automated_api": false,
+    "hold_reason": "AUTH_AND_QUOTA_UNVERIFIED"
+  },
+  "mistral-vibe": {
+    "channel": "disabled",
+    "parallel": 0,
+    "docs": "https://docs.mistral.ai/admin/billing-usage/subscriptions",
+    "activation": "BLOCKED_UNAVAILABLE",
+    "automated_api": false,
+    "hold_reason": "ENTITLEMENT_AND_PAYG_UNVERIFIED"
   }
 }
