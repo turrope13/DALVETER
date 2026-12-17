@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 4
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
       - name: Offline regression
@@ -27,7 +27,6 @@ jobs:
       - name: Existing agent-kit audit
         run: python3 research/audit_agent_kit.py
       - name: Bounded GitHub summary
-        if: github.event_name != 'push'
         run: |
           python3 research/agent-lab/coordination/github_report.py > "$RUNNER_TEMP/lab-summary.json"
           printf '## DALVETER public activity (not agent liveness)\n\n```json\n' >> "$GITHUB_STEP_SUMMARY"

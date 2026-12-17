@@ -31,14 +31,16 @@ def stamp():
     return utc().isoformat(timespec="seconds")
 
 def read_json(path):
-    return json.loads(Path(path).read_text(encoding="utf-8"))
+    p = Path(path)
+    require(p.stat().st_size <= 2_000_000, "JSON input too large")
+    return json.loads(p.read_text(encoding="utf-8"))
 
 def path_ok(path):
     return (isinstance(path, str) and SAFE_PATH.fullmatch(path)
             and all(p not in {"", ".", ".."} for p in path.split("/"))
             and not path.startswith((".git/", ".github/", "research/agent-lab/coordination/"))
-            and path not in {".github", "research/agent-lab/coordination"}
-            and path != ".git" and not path.endswith((".apk", ".aab", ".jks", ".keystore"))
+            and path not in {".github", "AGENTS.md", "research/agent-lab/coordination"}
+            and path != ".git" and not path.casefold().endswith((".apk", ".aab", ".jks", ".keystore", ".pem", ".p12", ".key"))
             and not any(p.casefold() == ".git" or p.casefold().startswith(".env") for p in path.split("/")))
 
 def overlapping(a, b):
@@ -85,21 +87,8 @@ class Ledger:
         require(row is not None, "Unknown task")
         return row
 
-    def add(self, spec):
-        with self.transaction():
-            self._add(spec)
-
-    def seed(self, specs):
-        require(isinstance(specs, list) and len(specs) <= 250, 'Invalid seed list')
-        with self.transaction():
-            for spec in specs:
-                existing=self.db.execute('SELECT spec FROM tasks WHERE id=?',(spec['id'],)).fetchone()
-                if existing:
-                    require(json.loads(existing['spec'])==spec,'Seed task ID conflict')
-                else:
-                    self._add(spec)
-
-    def _add(self, spec):
+    def validate_spec(self, spec):
+        require(isinstance(spec, dict), "Task must be an object")
         require(set(spec) == {"id", "title", "base", "priority", "files", "acceptance", "depends"}, "Invalid spec keys")
         require(isinstance(spec["id"], str) and ID.fullmatch(spec["id"]), "Invalid ID")
         require(safe_sha(spec["base"]), "Exact base SHA required")
@@ -111,11 +100,29 @@ class Ledger:
         require(len(set(files)) == len(files), "Duplicate scope")
         deps = spec["depends"]
         require(isinstance(deps,list) and len(deps)<=20 and all(isinstance(d,str) for d in deps) and len(set(deps)) == len(deps), "Invalid dependencies")
-        for dep in deps:
-            self.row(dep)  # only backward dependencies; no cycles
+    def _insert(self, spec):
+        self.validate_spec(spec)
+        for dep in spec["depends"]:
+            self.row(dep)
         self.db.execute("INSERT INTO tasks(id,spec,priority,state) VALUES(?,?,?,'queued')",
                         (spec["id"], json.dumps(spec, ensure_ascii=False), spec["priority"]))
         self.event(spec["id"], "queued")
+
+    def add(self, spec):
+        with self.transaction():
+            self._insert(spec)
+
+    def seed(self, specs):
+        require(isinstance(specs, list) and 0 < len(specs) <= 200, "Invalid batch size")
+        with self.transaction():
+            for spec in specs:
+                self.validate_spec(spec)
+                existing = self.db.execute("SELECT spec FROM tasks WHERE id=?", (spec["id"],)).fetchone()
+                if existing:
+                    require(json.loads(existing["spec"]) == spec, "Seed task ID conflict")
+                else:
+                    self._insert(spec)
+
 
     def attest(self, agent, remaining, slots, hours, source):
         require(agent in AGENTS and AGENTS[agent]["channel"] != "disabled", "Provider unavailable")
@@ -128,15 +135,25 @@ class Ledger:
             self.event(None, "quota_attested", agent)
 
     def claim(self, agent):
+        batch = self.claim_many(agent, 1)
+        return batch[0] if batch else None
+
+    def claim_many(self, agent, limit):
+        """Atomically reserve up to limit eligible tasks; does not dispatch any model."""
         require(agent in AGENTS and AGENTS[agent]["channel"] != "disabled", "Provider unavailable")
+        require(type(limit) is int and 1 <= limit <= 10, "Batch limit 1..10")
         with self.transaction():
             q = self.db.execute("SELECT * FROM quota WHERE agent=?", (agent,)).fetchone()
             require(q and q["remaining"] > 10 and q["slots"] > 0 and dt.datetime.fromisoformat(q["until"]) > utc(),
                     "HOLD: quota unknown, stale, exhausted or <=10%")
             active = list(self.db.execute("SELECT * FROM tasks WHERE state IN (?,?,?,?)", ACTIVE))
-            require(len(active) < 48, "Global active limit")
-            require(sum(r["agent"] == agent for r in active) < AGENTS[agent]["parallel"], "Agent parallel limit")
+            global_available = 48 - len(active)
+            provider_available = AGENTS[agent]["parallel"] - sum(r["agent"] == agent for r in active)
+            require(global_available > 0, "Global active limit")
+            require(provider_available > 0, "Agent parallel limit")
+            cap = min(limit, q["slots"], global_available, provider_available)
             locked = [p for r in active for p in json.loads(r["spec"])["files"]]
+            batch = []
             for row in self.db.execute("SELECT * FROM tasks WHERE state='queued' ORDER BY priority,id"):
                 spec = json.loads(row["spec"])
                 if any(self.row(dep)["state"] != "accepted" for dep in spec["depends"]):
@@ -144,11 +161,14 @@ class Ledger:
                 if any(overlapping(a,b) for a in spec["files"] for b in locked):
                     continue
                 self.db.execute("UPDATE tasks SET state='assigned',agent=?,assigned_at=? WHERE id=?", (agent,stamp(),row["id"]))
-                self.db.execute("UPDATE quota SET slots=slots-1 WHERE agent=?", (agent,))
                 self.event(row["id"], "assigned", agent)
-                return spec | {"agent":agent, "branch":"agent/"+row["id"], "instructions":
-                    "Read AGENTS.md. Only assigned files. Return patch/commit and test evidence; no secrets, packaging, paid calls or merges."}
-            return None
+                locked.extend(spec["files"])
+                batch.append(spec | {"agent":agent, "branch":"agent/"+row["id"], "dispatch":"MANUAL_REQUIRED",
+                    "instructions":"Read AGENTS.md. Only assigned files. Return patch/commit and test evidence; no secrets, packaging, paid calls or merges."})
+                if len(batch) >= cap:
+                    break
+            self.db.execute("UPDATE quota SET slots=slots-? WHERE agent=?", (len(batch),agent))
+            return batch
 
     def submit(self, task, agent, head, repo):
         require(safe_sha(head), "Exact head SHA required")
@@ -165,19 +185,18 @@ class Ledger:
             git("merge-base","--is-ancestor",base,head)
             names = git("diff","--name-only","--no-renames","-z",base,head).decode("utf-8").split("\0")[:-1]
             require(names and all(path_ok(n) and any(n == p or n.startswith(p+"/") for p in spec["files"]) for n in names), "Diff violates ownership")
+            require(len(names) <= 100, "Diff too broad")
             for name in names:
                 entry = git("ls-tree","-z",head,"--",name)
-                require(not entry or entry.startswith((b"100644 blob ",b"100755 blob ")), "Symlink/submodule change rejected")
-                if entry:
-                    blob = entry.split(b"\t",1)[0].split()[2].decode("ascii")
-                    require(int(git("cat-file","-s",blob)) <= 1_048_576, "Oversized result requires separate review")
-                    content = git("cat-file","blob",blob)
-                    require(b"\x00" not in content, "Binary change rejected")
-                    try:
-                        content.decode("utf-8")
-                    except UnicodeDecodeError as exc:
-                        raise ValueError("Non-UTF8 result rejected") from exc
-            # Do not execute or apply the result; Dot separately checks secrets and content.
+                require(entry.startswith((b"100644 blob ",b"100755 blob ")), "Deleted/linked/non-regular output")
+                require(int(git("cat-file","-s",head+":"+name)) <= 256*1024, "Oversized output")
+                blob=git("cat-file","blob",head+":"+name)
+                require(len(blob)<=256*1024 and b"\0" not in blob,"Binary or oversized output")
+                try:
+                    blob.decode("utf-8")
+                except UnicodeDecodeError as exc:
+                    raise ValueError("Non-UTF-8 output") from exc
+            # Do not execute or apply a result; security review remains independent.
             self.db.execute("UPDATE tasks SET state='submitted',result=? WHERE id=?",
                             (json.dumps({"head":head,"files":names}),task))
             self.event(task,"submitted",head)
@@ -218,7 +237,7 @@ class Ledger:
         tasks=[dict(r) for r in self.db.execute("SELECT id,state,agent,assigned_at FROM tasks ORDER BY id")]
         q={r["agent"]:dict(r) for r in self.db.execute("SELECT agent,remaining,slots,until FROM quota")}
         return {"generated_at":stamp(),"budget_rub":0,"provider_calls_by_lab":0,
-                "tasks":tasks,"providers":{agent: {"channel":info["channel"],"quota":q.get(agent)} for agent,info in AGENTS.items()},
+                "tasks":tasks,"providers":{agent: {"channel":info["channel"],"activation":"NOT_VERIFIED_BY_LAB","quota":q.get(agent)} for agent,info in AGENTS.items()},
                 "counts":{s:sum(t["state"]==s for t in tasks) for s in ("queued",*ACTIVE,"accepted")}}
 
     def packet(self, task):
@@ -243,6 +262,7 @@ def main():
     a=sub.add_parser("seed"); a.add_argument("specs")
     a=sub.add_parser("attest"); a.add_argument("agent"); a.add_argument("remaining",type=int); a.add_argument("slots",type=int); a.add_argument("hours",type=int); a.add_argument("source")
     a=sub.add_parser("claim"); a.add_argument("agent")
+    a=sub.add_parser("claim-many"); a.add_argument("agent"); a.add_argument("limit",type=int)
     a=sub.add_parser("submit"); a.add_argument("task"); a.add_argument("agent"); a.add_argument("head"); a.add_argument("repo")
     a=sub.add_parser("review"); a.add_argument("task"); a.add_argument("reviewer"); a.add_argument("head"); a.add_argument("verdict"); a.add_argument("reference")
     a=sub.add_parser("accept"); a.add_argument("task"); a.add_argument("evidence")
@@ -258,6 +278,7 @@ def main():
         elif a.command=="seed": l.seed(read_json(a.specs))
         elif a.command=="attest": l.attest(a.agent,a.remaining,a.slots,a.hours,a.source)
         elif a.command=="claim": print(json.dumps(l.claim(a.agent),ensure_ascii=False,indent=2))
+        elif a.command=="claim-many": print(json.dumps(l.claim_many(a.agent,a.limit),ensure_ascii=False,indent=2))
         elif a.command=="submit": l.submit(a.task,a.agent,a.head,a.repo)
         elif a.command=="review": l.review(a.task,a.reviewer,a.head,a.verdict,a.reference)
         elif a.command=="accept": l.accept(a.task,read_json(a.evidence))

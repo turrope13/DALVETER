@@ -41,6 +41,24 @@ class LabTests(unittest.TestCase):
         self.l.add(spec("slow",priority=5))
         self.l.add(spec("fast"))
         self.assertEqual(self.l.claim("gemini")["id"],"fast")
+    def test_batch_caps_and_scope(self):
+        self.attest(slots=2)
+        self.l.seed([spec("a",["app/src"]),spec("b",["app/src/x.kt"]),spec("c"),spec("d")])
+        # c and d have scopes under app/src so add truly independent candidates
+        self.l.seed([spec("e",["docs/e.md"]),spec("f",["docs/f.md"])])
+        rows=self.l.claim_many("gemini",10)
+        self.assertEqual([r["id"] for r in rows],["a","e"])
+        self.assertTrue(all(r["dispatch"]=="MANUAL_REQUIRED" for r in rows))
+        self.assertEqual(self.l.report()["providers"]["gemini"]["quota"]["slots"],0)
+        with self.assertRaises(ValueError):
+            self.l.claim_many("gemini",10)
+    def test_batch_fails_closed(self):
+        self.l.add(spec("a"))
+        with self.assertRaises(ValueError): self.l.claim_many("gemini",10)
+        self.assertEqual(self.l.report()["counts"]["assigned"],0)
+        self.attest("dot")
+        self.l.seed([spec("b"),spec("c")])
+        self.assertEqual(len(self.l.claim_many("dot",10)),1)
     def test_conflict_and_parallel(self):
         self.attest(); self.attest("qwen")
         self.l.add(spec("a",["app/src"])); self.l.add(spec("b",["app/src/Foo.kt"]))
@@ -53,6 +71,16 @@ class LabTests(unittest.TestCase):
         self.l.add(spec("a")); self.l.add(spec("b",depends=["a"]))
         self.l.claim("gemini")
         self.assertIsNone(self.l.claim("gemini"))
+    def test_seed_atomic_and_idempotent(self):
+        with self.assertRaises(ValueError):
+            self.l.seed([spec("a"),spec("b",depends=["missing"])])
+        self.assertEqual(self.l.report()["counts"]["queued"],0)
+        self.l.seed([spec("a"),spec("b",depends=["a"])])
+        self.l.seed([spec("a"),spec("b",depends=["a"])])
+        self.assertEqual(self.l.report()["counts"]["queued"],2)
+        with self.assertRaises(ValueError):
+            self.l.seed([spec("c"),spec("a",priority=3)])
+        self.assertEqual(self.l.report()["counts"]["queued"],2)
     def test_initial_queue(self):
         tasks = json.loads(Path(__file__).with_name("initial-queue.json").read_text())
         self.l.seed(tasks)
