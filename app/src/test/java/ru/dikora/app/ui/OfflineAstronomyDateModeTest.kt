@@ -23,7 +23,7 @@ class OfflineAstronomyDateModeTest {
         show(0.0, 179.0, Instant.parse("2026-03-20T23:30:00Z"))
         compose.onNodeWithText("Солнечная дата · 2026-03-21").assertExists()
         compose.onNodeWithText("Часовой пояс · ", substring = true).performClick()
-        compose.onNodeWithText("UTC").performClick()
+        compose.onNodeWithText("UTC").performScrollTo().performClick()
         compose.onNodeWithText("Дата · 2026-03-20").assertExists()
         compose.onNodeWithText("Солнечная дата · 2026-03-21").assertDoesNotExist()
         compose.onNodeWithText("+1 день").performClick()
