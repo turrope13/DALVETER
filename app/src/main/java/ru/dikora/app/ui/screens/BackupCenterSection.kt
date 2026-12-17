@@ -2,6 +2,7 @@ package ru.dikora.app.ui.screens
 
 import ru.dikora.app.R
 import androidx.compose.ui.res.painterResource
+import android.content.ActivityNotFoundException
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -195,9 +196,13 @@ internal fun BackupCenterSection() {
         }
     }
 
+    fun withPreviousVerification(message: String): String =
+        if (latestReport == null) message else "$message Ниже показан предыдущий результат."
+
     val verifyLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri == null) {
-            status = "Выбор архива отменён."
+            busy = false
+            status = withPreviousVerification("Выбор архива отменён.")
             addHistory("${Date()} · проверка отменена")
         } else {
             busy = true
@@ -261,7 +266,21 @@ internal fun BackupCenterSection() {
                         }
                     }
                 }, modifier = Modifier.fillMaxWidth()) { Text("Создать копию") }
-                OutlinedButton(enabled = !busy, onClick = { latestReport = null; verifyLauncher.launch(arrayOf("*/*")) }, modifier = Modifier.fillMaxWidth()) { Text("Проверить архив") }
+                OutlinedButton(enabled = !busy, onClick = {
+                    busy = true
+                    status = withPreviousVerification("Выберите архив для проверки.")
+                    try {
+                        verifyLauncher.launch(arrayOf("*/*"))
+                    } catch (_: ActivityNotFoundException) {
+                        busy = false
+                        status = withPreviousVerification("Не удалось открыть выбор архива. Проверьте доступность системного выбора файлов и повторите.")
+                        addHistory("${Date()} · выбор архива недоступен")
+                    } catch (_: SecurityException) {
+                        busy = false
+                        status = withPreviousVerification("Система не разрешила выбрать архив. Проверьте ограничения доступа и повторите.")
+                        addHistory("${Date()} · доступ к выбору архива отклонён")
+                    }
+                }, modifier = Modifier.fillMaxWidth()) { Text("Проверить архив") }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                 Button(
