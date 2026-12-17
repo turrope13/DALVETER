@@ -1,0 +1,31 @@
+name: DALVETER offline track inventory metadata (source only)
+on:
+  push:
+    branches: [development/dot-track-inventory-metadata-20261217]
+    paths:
+      - 'app/src/main/java/ru/dikora/app/data/map/PersonalTrackStore.kt'
+      - 'scripts/local/PersonalTrackStoreChecks.kt'
+      - '.github/workflows/dalveter-track-inventory-metadata.yml'
+permissions:
+  contents: read
+jobs:
+  host:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Run existing pure-Kotlin track store checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          kotlinc -version
+          bash scripts/local/check-personal-track-store.sh
+      - name: Verify no APK or AAB
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print -quit)"

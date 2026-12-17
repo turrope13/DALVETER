@@ -243,5 +243,49 @@ fun main() {
             check(store.load(id) == saved)
         }
     }
+    test("large inventory uses one metadata read per valid filename") {
+        withStore { dir, _, _ ->
+            val start = 1_700_000_000_000L
+            val expected = (1L..500L).map { n ->
+                val id = UUID(0L, n).toString()
+                val marker = start + (n % 5) * 1000
+                val file = File(dir, "$id.dvt").apply { writeText("damaged $n") }
+                Files.setLastModifiedTime(file.toPath(), java.nio.file.attribute.FileTime.fromMillis(marker))
+                PersonalTrackEntry(id, marker)
+            }.sortedWith(compareByDescending<PersonalTrackEntry> { it.modified }.thenBy { it.id })
+            File(dir, "invalid.dvt").writeText("skip")
+            val target = File(dir, "outside-dvt-name").apply { writeText("target") }
+            Files.createSymbolicLink(File(dir, "${UUID(0L, 501L)}.dvt").toPath(), target.toPath())
+            var probes = 0
+            val store = PersonalTrackStore(dir) { path ->
+                probes++
+                check(path.fileName.toString() != "invalid.dvt")
+                Files.readAttributes(path, java.nio.file.attribute.BasicFileAttributes::class.java,
+                    java.nio.file.LinkOption.NOFOLLOW_LINKS)
+            }
+            check(store.list() == expected)
+            println("TRACK_INVENTORY regular=500 link=1 metadata_reads=$probes")
+            check(probes == 501) { "valid regular records were queried twice" }
+            check(target.readText() == "target")
+        }
+    }
+    test("directory inventory skips a concurrent disappearance but surfaces unexpected metadata I/O") {
+        withStore { dir, _, id ->
+            val missing = File(dir, "$id.dvt").apply { writeText("durable") }
+            val survivorId = UUID(0L, 113L).toString()
+            File(dir, "$survivorId.dvt").writeText("keep")
+            val disappeared = PersonalTrackStore(dir) { path ->
+                if (path == missing.toPath()) throw java.nio.file.NoSuchFileException(path.toString())
+                Files.readAttributes(path, java.nio.file.attribute.BasicFileAttributes::class.java,
+                    java.nio.file.LinkOption.NOFOLLOW_LINKS)
+            }
+            check(disappeared.list().single().id == survivorId)
+            val inaccessible = PersonalTrackStore(dir) { path ->
+                throw java.nio.file.AccessDeniedException(path.toString())
+            }
+            check(runCatching { inaccessible.list() }.exceptionOrNull() is java.nio.file.AccessDeniedException)
+            check(missing.readText() == "durable")
+        }
+    }
     println("Personal track store: $passed scenarios passed")
 }
