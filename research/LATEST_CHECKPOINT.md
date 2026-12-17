@@ -1,3 +1,9 @@
+# DALVETER — fail-closed восстановление без временной копии
+
+[Отчёт](reports/2026-12-17_BACKUP_BLOCKED_RESTORE_NO_STAGING_001.md) · [черновик #292](https://github.com/turrope13/DALVETER/pull/292). Exact `2031bf252c47efa867db6a587f621ec611ce3e0d`: 4/4 package-free JVM/Robolectric PASS, пользовательское восстановление заблокировано. Только donor; телефон NOT_RUN.
+
+---
+
 # DALVETER №037 — общий исходниковый CI ожидается
 
 [Пятая интеграция и откат](reports/2026-12-17_PARALLEL_PRODUCT_CANDIDATE_037.md): четыре независимо проверенных исправления поверх зелёного №036. Новый APK/AAB, устройство и RuStore NOT_RUN.
