@@ -1,0 +1,36 @@
+name: DALVETER Unified MET fixture contract
+on:
+  push:
+    branches: [validation/met-unified-fixture-policy-20261217]
+    paths:
+      - '.github/workflows/dalveter-met-unified-fixture-validation.yml'
+      - 'scripts/local/Unified011Checks.kt'
+      - 'scripts/local/Unified012Checks.kt'
+permissions:
+  contents: read
+jobs:
+  weather-host:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Run prior suites and dormant MET tests with sealed synthetic transports
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          failed=0
+          for script in check-unified-011 check-unified-012 check-weather-cache check-met-forecast check-met-dispatch; do
+            echo "BEGIN $script"
+            if bash "scripts/local/$script.sh"; then
+              echo "PASS SUITE $script"
+            else
+              echo "FAIL SUITE $script"
+              failed=1
+            fi
+          done
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          exit "$failed"
