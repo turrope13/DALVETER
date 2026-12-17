@@ -1,11 +1,14 @@
 package ru.dikora.app.data.journal
 
+import java.io.InputStream
 import java.io.OutputStream
 import java.util.concurrent.CancellationException
 import java.util.concurrent.atomic.AtomicBoolean
 
 internal sealed interface YearReviewTransfer {
     data object Transferred : YearReviewTransfer
+    data object Verified : YearReviewTransfer
+    data object ContentMismatch : YearReviewTransfer
     data class Failed(val incompleteDocumentDeleted: Boolean) : YearReviewTransfer
 }
 
@@ -15,6 +18,7 @@ internal suspend fun transferYearReview(
     writeOnIo: suspend (() -> Unit) -> Unit,
     openDestination: () -> OutputStream,
     removeIncompleteDocument: suspend () -> Boolean,
+    reopenDestination: (() -> InputStream?)? = null,
 ): YearReviewTransfer {
     val closed = AtomicBoolean(false)
     try {
