@@ -123,13 +123,21 @@ class OfflineMapCatalog(context: Context) {
                         "Заголовок Mapsforge содержит некорректные географические границы покрытия."
                     }
 
-                    // Render verification: read actual tile data block from the map file
-                    val start = info.startPosition ?: box.centerPoint
-                    val zoom = (info.startZoomLevel?.toInt() ?: ((info.zoomLevelMin + info.zoomLevelMax) / 2)).coerceIn(0, 22).toByte()
-                    val tileX = MercatorProjection.longitudeToTileX(start.longitude, zoom)
-                    val tileY = MercatorProjection.latitudeToTileY(start.latitude, zoom)
-                    val testTile = Tile(tileX, tileY, zoom, 256)
-                    val testRead = runCatching { mapFile.readMapData(testTile) }.getOrNull()
+                    val coverage = OfflineMapCoverage(box.minLatitude, box.minLongitude, box.maxLatitude, box.maxLongitude)
+                    val probe = mapVerificationProbe(
+                        coverage,
+                        info.startPosition?.let { ru.dikora.app.data.PlaceCoordinates(it.latitude, it.longitude) },
+                        info.startZoomLevel?.toInt(),
+                        info.zoomLevelMin.toInt(),
+                        info.zoomLevelMax.toInt(),
+                    )
+                    // A header-guided tile read is diagnostic, not pixel or coverage evidence.
+                    val testRead = probe?.let {
+                        val zoom = it.zoom.toByte()
+                        val tileX = MercatorProjection.longitudeToTileX(it.point.longitude, zoom)
+                        val tileY = MercatorProjection.latitudeToTileY(it.point.latitude, zoom)
+                        runCatching { mapFile.readMapData(Tile(tileX, tileY, zoom, 256)) }.getOrNull()
+                    }
 
                     val verifiedState = if (testRead != null) OfflineMapState.RENDER_VERIFIED else OfflineMapState.RENDERER_OPENED
                     val stateMsg = if (testRead != null) {
@@ -142,12 +150,7 @@ class OfflineMapCatalog(context: Context) {
                         state = verifiedState,
                         stateMessage = stateMsg,
                         formatVersion = info.fileVersion,
-                        coverage = OfflineMapCoverage(
-                            box.minLatitude,
-                            box.minLongitude,
-                            box.maxLatitude,
-                            box.maxLongitude
-                        ),
+                        coverage = coverage,
                         mapDateEpochMillis = info.mapDate,
                         createdBy = info.createdBy,
                         sourceComment = info.comment
