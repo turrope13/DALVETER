@@ -84,6 +84,9 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -636,6 +639,7 @@ fun PlannerScreen(
     }
     if (showEditor && plans != null && (editingPlanId == null || editingPlan != null)) {
         val creationId = rememberSaveable { UUID.randomUUID().toString() }
+        var saveError by rememberSaveable(editingPlanId) { mutableStateOf<String?>(null) }
         PlannerPlanEditorDialog(
             initial = editingPlan,
             places = places,
@@ -644,9 +648,20 @@ fun PlannerScreen(
             initialStatus = editingPlan?.status ?: PlannerStatus.DRAFT,
             onDismiss = { if (!mutationInProgress) showEditor = false },
             saving = mutationInProgress,
+            saveError = saveError,
             onSave = { draft ->
+                saveError = null
                 var savedId: String? = null
-                mutate({ savedId = repository.save(draft, UUID.fromString(creationId)).getOrThrow().id }) {
+                mutate({
+                    try {
+                        savedId = repository.save(draft, UUID.fromString(creationId)).getOrThrow().id
+                    } catch (cancelled: CancellationException) {
+                        throw cancelled
+                    } catch (error: Exception) {
+                        saveError = error.message ?: "Не удалось сохранить план."
+                        throw error
+                    }
+                }) {
                     showEditor = false
                     selectedPlanId = savedId
                 }
@@ -1424,6 +1439,7 @@ private fun PlannerPlanEditorDialog(
     gearCatalogReady: Boolean,
     initialStatus: PlannerStatus,
     saving: Boolean,
+    saveError: String?,
     onDismiss: () -> Unit,
     onSave: (PlannerPlanDraft) -> Unit
 ) {
@@ -1450,7 +1466,15 @@ private fun PlannerPlanEditorDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(if (initial == null) "Новый план" else "Редактировать план", fontWeight = FontWeight.Bold) },
+        title = {
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(if (initial == null) "Новый план" else "Редактировать план", fontWeight = FontWeight.Bold)
+                saveError?.let {
+                    Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall,
+                        modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+                }
+            }
+        },
         text = {
             Column(Modifier.heightIn(max = 590.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (initial == null) {
