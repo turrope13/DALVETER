@@ -1,3 +1,9 @@
+# DALVETER — Gear cost correction (isolated donor)
+ 
+[Отчёт](reports/2026-12-17_GEAR_COST_EDIT_001.md) · [PR #252](https://github.com/turrope13/DALVETER/pull/252) · [exact GREEN 50086057991](https://github.com/turrope13/DALVETER/actions/runs/50086057991). `58b3e7f81975c31e9002c7ff3002ee6906380e57`: 24/24 targeted; no package or device. Только два app-файла для переноса, донорский workflow не переносить.
+
+---
+
 # DALVETER — candidate 032 (source CI pending)
 
 [Integration report](reports/2026-12-17_INTEGRATED_GPX_PLANNER_CANDIDATE_032.md). Exact Planner donor GREEN with GPX receipt preserved; aggregate CI must pass on this candidate before any controlled test APK. Candidate 031 evidence below remains valid only on its previous SHA.
