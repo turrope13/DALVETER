@@ -16,6 +16,8 @@ internal fun copyMapCandidate(
     require(maxBytes > 0 && availableBytes >= 0)
     if (declaredBytes != null && declaredBytes !in 1..maxBytes) throw IOException("Недопустимый размер источника карты.")
     val limit = minOf(maxBytes, availableBytes, declaredBytes ?: Long.MAX_VALUE)
+    // Do not ask a potentially remote provider for prefix bytes we cannot admit.
+    if (limit < MAPSFORGE_PREFIX_BYTES) throw IOException("Недостаточно байтов для заголовка Mapsforge.")
     val digest = MessageDigest.getInstance("SHA-256")
     var copied = 0L
     fun append(buffer: ByteArray, count: Int) {

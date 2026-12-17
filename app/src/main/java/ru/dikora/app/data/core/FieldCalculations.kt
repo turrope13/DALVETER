@@ -26,7 +26,7 @@ private fun validFieldDistance(distance: BigDecimal): Boolean =
 private fun validTravelEstimate(travel: FieldTravelEstimate): Boolean =
     travel.movingMinutes >= 0 && travel.totalMinutes >= travel.movingMinutes
 private const val FIELD_RAW_INPUT_LIMIT = 64
-private val fieldDecimalPattern = Regex("[0-9]{1,8}(?:\\.[0-9]{1,6})?")
+private val fieldDecimalPattern = Regex("[0-9]{0,8}(?:\\.[0-9]{1,6})?")
 private val fieldMoneyPattern = Regex("(?:[0-9]{1,9}|1000000000)(?:[.,][0-9]{1,2})?")
 
 data class FieldTravelEstimate(val movingMinutes: Long, val totalMinutes: Long)

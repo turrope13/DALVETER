@@ -285,6 +285,9 @@ class OfflineMapCatalog(context: Context) {
                 return@withContext OfflineMapImportResult.Rejected("Выберите файл .map. MBTiles и PMTiles не подходят для движка Mapsforge.")
             }
             val declaredSize = querySize(uri)
+            if (declaredSize != null && declaredSize < MAPSFORGE_PREFIX_BYTES) {
+                return@withContext OfflineMapImportResult.Rejected("Файл карты слишком короткий.")
+            }
             if (declaredSize != null && declaredSize > maxImportBytes) {
                 return@withContext OfflineMapImportResult.Rejected("Файл больше допустимого лимита 2 ГиБ.")
             }
@@ -295,7 +298,8 @@ class OfflineMapCatalog(context: Context) {
                 return@withContext OfflineMapImportResult.Rejected("Не удалось создать локальный каталог карт.")
             }
             val availableBeforeCopy = root.usableSpace
-            if (declaredSize != null && declaredSize > availableBeforeCopy) {
+            if (availableBeforeCopy < MAPSFORGE_PREFIX_BYTES ||
+                (declaredSize != null && declaredSize > availableBeforeCopy)) {
                 return@withContext OfflineMapImportResult.Rejected("Недостаточно свободного места для импорта.")
             }
             val temp = File(root, ".import-${UUID.randomUUID()}.tmp")

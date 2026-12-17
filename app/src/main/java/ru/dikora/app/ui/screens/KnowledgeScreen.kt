@@ -610,6 +610,8 @@ fun KnowledgeScreen(
     val querySuggestions = suggestionResult?.takeIf { it.first === searchKey }?.second.orEmpty()
     val showArticleResults = selectedSection != null || hasActiveFilters
 
+    var searchPanelOpen by rememberSaveable { mutableStateOf(false) }
+
     fun resetBrowseState() {
         selectedSection = null
         query = ""
@@ -641,12 +643,16 @@ fun KnowledgeScreen(
             }
             selectedCollectionId != null -> selectedCollectionId = null
             selectedSection != null || hasActiveFilters -> resetBrowseState()
+            searchPanelOpen -> searchPanelOpen = false
             else -> onBack()
         }
     }
-    BackHandler(enabled = selectedArticleId != null || selectedCollectionId != null || selectedSection != null || hasActiveFilters, onBack = ::navigateBack)
+    BackHandler(
+        enabled = selectedArticleId != null || selectedCollectionId != null || selectedSection != null ||
+            hasActiveFilters || searchPanelOpen,
+        onBack = ::navigateBack
+    )
 
-    var searchPanelOpen by rememberSaveable { mutableStateOf(false) }
     var catalogueOverviewOpen by rememberSaveable { mutableStateOf(false) }
     val rootCatalogue = selectedEntry == null && selectedCollectionId == null && !showArticleResults
     KnowledgeScreenLayout(

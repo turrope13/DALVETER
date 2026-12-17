@@ -100,6 +100,7 @@ import ru.dikora.app.data.planner.PlannerPlan
 import ru.dikora.app.data.weather.WeatherDataStatus
 import ru.dikora.app.data.weather.WeatherForecast
 import ru.dikora.app.data.weather.nearbySample
+import ru.dikora.app.data.weather.resolveWeatherObservationTime
 import ru.dikora.app.data.map.matchesWeatherPlace
 import ru.dikora.app.data.map.weatherStartId
 import ru.dikora.app.data.weather.forecastPage
@@ -896,9 +897,14 @@ private fun WeatherObservationDialog(
 ) {
     val now = remember(initial?.id) { initial?.observedAt ?: System.currentTimeMillis() }
     var observedAt by remember(initial?.id) { mutableStateOf(now) }
-    var mapPlaceId by remember(initial?.id, initial?.mapPlaceId, defaultLocation?.id) { mutableStateOf(initial?.mapPlaceId ?: defaultLocation?.mapPlaceId) }
+    // A missing link in an existing observation is saved data, not a request to use context defaults.
+    var mapPlaceId by remember(initial?.id, initial?.mapPlaceId, defaultLocation?.id) {
+        mutableStateOf(if (initial == null) defaultLocation?.mapPlaceId else initial.mapPlaceId)
+    }
     var locationName by remember(initial?.id, defaultLocation?.id) { mutableStateOf(initial?.locationName ?: defaultLocation?.name.orEmpty()) }
-    var outingId by remember(initial?.id, initialOutingId) { mutableStateOf(initial?.outingId ?: initialOutingId) }
+    var outingId by remember(initial?.id, initialOutingId) {
+        mutableStateOf(if (initial == null) initialOutingId else initial.outingId)
+    }
     var kind by remember(initial?.id, initialOutingId) { mutableStateOf(initial?.kind ?: if (initialOutingId != null) WeatherObservationKind.OUTING_ACTUAL else WeatherObservationKind.MANUAL) }
     var kindMenu by remember { mutableStateOf(false) }
     var temperature by remember(initial?.id) { mutableStateOf(initial?.temperatureC?.toString().orEmpty()) }
@@ -915,15 +921,11 @@ private fun WeatherObservationDialog(
     var placeMenu by remember { mutableStateOf(false) }
     var outingMenu by remember { mutableStateOf(false) }
     val context = LocalContext.current
-    fun setDate(year: Int, month: Int, day: Int) {
-        val zone = ZoneId.systemDefault()
-        val current = Instant.ofEpochMilli(observedAt).atZone(zone)
-        observedAt = LocalDateTime.of(year, month + 1, day, current.hour, current.minute).atZone(zone).toInstant().toEpochMilli()
-    }
-    fun setTime(hour: Int, minute: Int) {
-        val zone = ZoneId.systemDefault()
-        val current = Instant.ofEpochMilli(observedAt).atZone(zone)
-        observedAt = current.toLocalDate().atTime(hour, minute).atZone(zone).toInstant().toEpochMilli()
+    var invalidObservationTime by remember(initial?.id) { mutableStateOf(false) }
+    fun applyObservationTime(selected: LocalDateTime, zone: ZoneId) {
+        val resolved = resolveWeatherObservationTime(observedAt, selected, zone)
+        invalidObservationTime = resolved == null
+        resolved?.let { observedAt = it }
     }
     fun optionalDouble(value: String, label: String): Double? {
         if (value.isBlank()) return null
@@ -942,14 +944,24 @@ private fun WeatherObservationDialog(
                 Text("Личная запись · не официальное измерение", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     OutlinedButton(onClick = {
-                        val local = Instant.ofEpochMilli(observedAt).atZone(ZoneId.systemDefault())
-                        DatePickerDialog(context, { _, y, m, d -> setDate(y, m, d) }, local.year, local.monthValue - 1, local.dayOfMonth).show()
+                        val zone = ZoneId.systemDefault()
+                        val local = Instant.ofEpochMilli(observedAt).atZone(zone)
+                        DatePickerDialog(context, { _, y, m, d ->
+                            applyObservationTime(LocalDateTime.of(y, m + 1, d, local.hour, local.minute), zone)
+                        }, local.year, local.monthValue - 1, local.dayOfMonth).show()
                     }, modifier = Modifier.weight(1f)) { DalveterAssetIcon(R.drawable.dv_action_calendar); Spacer(Modifier.width(6.dp)); Text(formatWeatherDate(observedAt)) }
                     OutlinedButton(onClick = {
-                        val local = Instant.ofEpochMilli(observedAt).atZone(ZoneId.systemDefault())
-                        TimePickerDialog(context, { _, h, m -> setTime(h, m) }, local.hour, local.minute, true).show()
+                        val zone = ZoneId.systemDefault()
+                        val local = Instant.ofEpochMilli(observedAt).atZone(zone)
+                        TimePickerDialog(context, { _, h, m ->
+                            applyObservationTime(local.toLocalDate().atTime(h, m), zone)
+                        }, local.hour, local.minute, true).show()
                     }, modifier = Modifier.weight(1f)) { Text(Instant.ofEpochMilli(observedAt).atZone(ZoneId.systemDefault()).format(DateTimeFormatter.ofPattern("HH:mm"))) }
                 }
+                if (invalidObservationTime) Text(
+                    "Это местное время отсутствует или повторяется. Выбери другое время.",
+                    color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall
+                )
                 Box {
                     OutlinedButton(onClick = { placeMenu = true }, modifier = Modifier.fillMaxWidth()) { Text(mapPlaceId?.let { id -> mapPlaces.firstOrNull { it.id == id }?.name } ?: "Связать с местом MAP (необязательно)") }
                     DropdownMenu(expanded = placeMenu, onDismissRequest = { placeMenu = false }) {
@@ -996,7 +1008,7 @@ private fun WeatherObservationDialog(
             }
         },
         confirmButton = {
-            TextButton(onClick = {
+            TextButton(enabled = !invalidObservationTime, onClick = {
                 try {
                     val draft = (initial ?: WeatherObservation()).copy(
                         observedAt = observedAt,
