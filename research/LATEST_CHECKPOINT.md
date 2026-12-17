@@ -1,3 +1,9 @@
+# DALVETER 3.0-006 · подтверждена Kotlin-правка в Android Studio
+
+[Отчёт оптимизации 8 ГБ](reports/2026-12-17_DALVETER_AUTONOMY_3_006.md) · [очередь задач](DALVETER_AUTONOMY_QUEUE.md). [PR #318](https://github.com/turrope13/DALVETER/pull/318): реальная правка редактора Studio, 18/18 host. Отдельные #314 и #316 прошли целевые проверки; текущая общая база №041. Первичный Gradle Sync ограничен отсутствием исходников llama.cpp; повтор с приватным Kotlin-only профилем проверяется.
+
+---
+
 # DALVETER 3.0-005 · ранний контроль IDE и финальный GREEN приватности
 
 [Отчёт 22:05 МСК](reports/2026-12-17_DALVETER_AUTONOMY_3_005.md) · [очередь](DALVETER_AUTONOMY_QUEUE.md). Studio при 871 MiB не запущена. #311 финальный exact-SHA PASS. Общая база №041 не сменилась.
