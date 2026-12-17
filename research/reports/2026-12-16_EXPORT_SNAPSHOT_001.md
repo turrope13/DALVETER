@@ -1,3 +1,0 @@
-# EXPORT-SNAPSHOT-001
-
-Base e8595d21dc28617ff18c05eb427ae2244741b335 (PR #21). Previously probe and decode reopened the source, allowing different bytes to be structurally checked and decoded. Read one bounded snapshot (16 MiB cap), probe that snapshot, decode it, hash it. Independent ZIP copy still checks length and SHA-256. One new regression and adjusted copy failure fixture for one fewer open. No archive format changes. Decoder still requires encoded allocation, no measured memory savings. Cancellation checked around operations; blocking decode not interruptible. Existing Java SHA-256 and Android CI reused; no new dependency or paid resource. Android and Detekt pending. No main merge.
