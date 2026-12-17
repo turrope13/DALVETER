@@ -2,6 +2,11 @@
 
 Начальная точка: [кандидат №041, PR #304](https://github.com/turrope13/DALVETER/pull/304), проверенный код `ad27a3a5cf02040b3d4ce877ef4a6895928538cd`, docs `1912ba771f4221d1a564b95fcff6157c5e1bc5a5`. Каждый результат ниже, кроме явно подписанного исторического доказательства, ещё не является частью проверенного кандидата.
 
+## Актуальная проверенная база
+
+- №042 / [#326](https://github.com/turrope13/DALVETER/pull/326), точный `9914a150d442ba5717222fb440208d5bdbb5fa0c`; [CI](https://github.com/turrope13/DALVETER/actions/runs/50144518698) PASS. №041 ниже сохраняется только как история.
+- №043 / [#327](https://github.com/turrope13/DALVETER/pull/327), точный `be1ae0bcbd43d99335cfa6b90ab85a3676f88588`; [CI](https://github.com/turrope13/DALVETER/actions/runs/50146305493) pending.
+
 ## Приоритеты после 22:47 МСК
 
 - 80% усилий на продукт, 20% на среду. №042 заменяет №041 только после полного CI на точном SHA; никакого merge в main автоматически.
