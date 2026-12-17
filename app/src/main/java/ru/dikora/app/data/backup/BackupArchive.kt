@@ -2102,9 +2102,11 @@ class BackupArchiveManager(private val context: Context) {
                 else -> runCatching { BackupConsistencyStatus.valueOf(it) }.getOrDefault(BackupConsistencyStatus.UNKNOWN)
             }
         } ?: BackupConsistencyStatus.BEST_EFFORT
-        val manifestCoverage = root.optString("coverage").takeIf(String::isNotBlank)?.let {
-            runCatching { PortableDataStatus.valueOf(it) }.getOrDefault(completeness)
-        } ?: completeness
+        val declaredCoverage = (root.opt("coverage") as? String)?.let { raw ->
+            PortableDataStatus.entries.firstOrNull { it.name == raw }
+        }
+        val unrecognisedCoverage = root.has("coverage") && declaredCoverage == null
+        val manifestCoverage = declaredCoverage ?: if (unrecognisedCoverage) PortableDataStatus.PARTIAL else completeness
         val complete = completeness == PortableDataStatus.COMPLETE &&
             manifestCoverage == PortableDataStatus.COMPLETE &&
             manifestConsistency == BackupConsistencyStatus.CONSISTENT && root.optBoolean("complete", false)
@@ -2131,6 +2133,7 @@ class BackupArchiveManager(private val context: Context) {
             photoCount = photoCount,
             warnings = warnings + buildList {
                 if (!complete) add("Архив помечен как PARTIAL/best-effort; полное восстановление недоступно.")
+                if (unrecognisedCoverage) add("Поле покрытия архива не распознано; полный состав не подтверждён.")
                 if (mediaFinalStatus == BackupVerificationStatus.NOT_VERIFIED) {
                     add("Медиафайлы не проверены полностью; сохраните оригиналы.")
                 }
