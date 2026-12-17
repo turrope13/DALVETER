@@ -31,8 +31,8 @@ jobs:
           args=(--no-daemon --console=plain -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2)
           tests=(:app:testDebugUnitTest --tests ru.dikora.app.ui.WeatherHeadlessScreenMatrixTest)
           bash gradlew "${args[@]}" "${tests[@]}" --dry-run | tee "$RUNNER_TEMP/weather-headless-tasks.txt"
-          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/astronomy-tasks.txt"
-          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/astronomy-tasks.txt"; then
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/weather-headless-tasks.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/weather-headless-tasks.txt"; then
             exit 1
           fi
           bash scripts/ci/cache-robolectric-sdks.sh
@@ -44,7 +44,9 @@ jobs:
           set -euo pipefail
           test ! -d app/build/outputs/apk
           test ! -d app/build/outputs/bundle
-          test -z "$(find app/build -type f \( -name '*.apk' -o -name '*.aab' \) -print -quit)"
+          if test -d app/build; then
+            test -z "$(find app/build -type f \( -name '*.apk' -o -name '*.aab' \) -print -quit)"
+          fi
           python3 - <<'PY'
           from pathlib import Path
           import xml.etree.ElementTree as ET
