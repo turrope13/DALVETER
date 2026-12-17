@@ -5,7 +5,12 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.listSaver
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import ru.dikora.app.data.gear.*
 import java.math.BigDecimal
@@ -13,20 +18,31 @@ import java.time.LocalDate
 
 @Composable
 internal fun GearPackCalculatorDialog(kit: GearKit, items: List<GearItem>, unresolvedKitCount: Int = 0, reviewThrough: LocalDate? = null, initialParticipants: Int? = null, onDismiss: () -> Unit) {
-    var quantities by remember(kit.id) { mutableStateOf(emptyMap<String, String>()) }
-    var weights by remember(kit.id) { mutableStateOf(emptyMap<String, String>()) }
-    var weightLimit by remember(kit.id) { mutableStateOf("") }
-    var participants by remember(kit.id, initialParticipants) { mutableStateOf(initialParticipants?.takeIf { it in 1..1000 }?.toString().orEmpty()) }
-    var groupLimit by remember(kit.id) { mutableStateOf("") }
-    val ids = kit.itemIds.distinct()
-    var packedCounts by remember(kit.id, ids) { mutableStateOf(emptyMap<String, String>()) }
+    val scope = remember(kit.id, kit.itemIds) { gearPackingDraftScope(kit) }
+    val saver = remember(scope) { listSaver<GearPackingDraft, String>(
+        save = { saveGearPackingDraft(scope, it) },
+        restore = { restoreGearPackingDraft(scope, it) }
+    ) }
+    var retained by rememberSaveable(stateSaver = saver) { mutableStateOf(GearPackingDraft(scope.key)) }
+    val draft = retained.takeIf { it.scopeKey == scope.key }
+        ?: GearPackingDraft(scope.key, notice = GearPackingDraftNotice.CHANGED_SCOPE)
+    SideEffect { if (retained.scopeKey != scope.key) retained = draft }
+    val ids = scope.ids
+    val packedCounts = draft.positions.mapNotNull { (id, row) -> row.packed?.let { id to it } }.toMap()
+    val weightLimit = draft.weightLimit
+    val participants = draft.participants ?: initialParticipants?.takeIf { it in 1..1000 }?.toString().orEmpty()
+    val groupLimit = draft.groupLimit
+    fun quantityText(id: String) = draft.positions[id]?.quantity ?: "1"
+    fun edit(id: String, field: GearPackingField, raw: String?) {
+        retained = draft.editGearPackingPosition(scope, id, field, raw)
+    }
     val positionNumbers = remember(ids) { packingPositionNumbers(ids) }
     val grouped = remember(items) { items.distinct().groupBy { it.id } }
-    fun weightText(id: String): String = weights[id] ?: grouped[id]?.singleOrNull()?.takeIf { id.isNotBlank() && it.quantity >= 0 }?.care?.unitGrams?.toString().orEmpty()
+    fun weightText(id: String): String = draft.positions[id]?.weight ?: grouped[id]?.singleOrNull()?.takeIf { id.isNotBlank() && it.quantity >= 0 }?.care?.unitGrams?.toString().orEmpty()
     val today = LocalDate.now()
     val horizon = maxOf(today, reviewThrough ?: today)
     val parsed = ids.associateWith { id ->
-        val quantity = parseGearUnsignedInput(quantities[id] ?: "1", 6, 100_000)?.toInt()
+        val quantity = parseGearUnsignedInput(quantityText(id), 6, 100_000)?.toInt()
         val rawWeight = weightText(id)
         val weight = parseGearUnsignedInput(rawWeight, 9, 100_000_000)
         if (quantity == null || (rawWeight.isNotEmpty() && weight == null)) null else GearPackInput(quantity, weight)
@@ -45,8 +61,19 @@ internal fun GearPackCalculatorDialog(kit: GearKit, items: List<GearItem>, unres
             Column(Modifier.heightIn(max = 480.dp).verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text("Введите количество для поездки и вес одной единицы в граммах. Пустой вес неизвестен, а не равен нулю. Сохранённый вес подставляется автоматически. Изменения здесь временные.", style = MaterialTheme.typography.bodySmall)
+                val recovery = when (draft.notice) {
+                    GearPackingDraftNotice.CHANGED_SCOPE -> "Состав комплекта изменился. Проверьте упаковку заново."
+                    GearPackingDraftNotice.TOO_MANY_EDITS -> "Не удалось восстановить все позиции. Проверьте упаковку заново."
+                    GearPackingDraftNotice.INVALID_STATE -> "Временные отметки не восстановлены. Проверьте упаковку заново."
+                    null -> null
+                }
+                recovery?.let { Text(it, color = MaterialTheme.colorScheme.error,
+                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
+                if (draft.positions.size > MAX_SAVED_GEAR_PACKING_EDITS) Text(
+                    "После пересоздания окна позиции не восстановятся: изменено больше $MAX_SAVED_GEAR_PACKING_EDITS поз.",
+                    style = MaterialTheme.typography.bodySmall)
                 if (unresolvedKitCount > 0) Text("Недоступных или неоднозначных комплектов: $unresolvedKitCount. Итог неполный.", color = MaterialTheme.colorScheme.error)
-                OutlinedTextField(weightLimit, { weightLimit = it.take(10) }, label = { Text("Предел веса всего комплекта, г (необязательно)") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(weightLimit, { retained = draft.copy(weightLimit = it.take(10)) }, label = { Text("Предел веса всего комплекта, г (необязательно)") }, singleLine = true, modifier = Modifier.fillMaxWidth())
                 estimate?.let {
                     Text("Текущий известный вес: ${kg(it.knownGrams)} · ${it.units} шт.", style = MaterialTheme.typography.titleSmall)
                     if (it.completeGrams == null || unresolvedKitCount > 0) Text("Итог пока неполный", style = MaterialTheme.typography.bodySmall)
@@ -57,9 +84,10 @@ internal fun GearPackCalculatorDialog(kit: GearKit, items: List<GearItem>, unres
                     Text("Отмечайте фактически уложенное количество. Отметки действуют до закрытия окна и не списывают остатки.", style = MaterialTheme.typography.bodySmall)
                     Text("Подтверждено: ${progress.packedUnits} из ${estimate?.units ?: 0L} шт. · Осталось подтвердить: ${progress.remainingUnits} шт.")
                     Text("Известный вес уложенного: ${kg(progress.knownPackedGrams)}")
-                    if (packedCounts.isNotEmpty()) TextButton(onClick = { packedCounts = emptyMap() }) { Text("Сбросить все отметки") }
+                    if (packedCounts.isNotEmpty()) TextButton(onClick = { retained = draft.clearGearPackingMarks() }) { Text("Сбросить все отметки") }
                     if (progress.completePackedGrams == null) Text("Полный вес уложенного не рассчитан.", style = MaterialTheme.typography.bodySmall)
-                    if (progress.invalidIds.isNotEmpty()) Text("Проверьте отметки упаковки: ${progress.invalidIds.size} поз. Они не включены в подтверждённое количество.", color = MaterialTheme.colorScheme.error)
+                    if (progress.invalidIds.isNotEmpty()) Text("Проверьте отметки упаковки: ${progress.invalidIds.size} поз. Они не включены в подтверждённое количество.", color = MaterialTheme.colorScheme.error,
+                        modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
                     when {
                         progress.allPacked -> Text("Все запланированные единицы уложены.", style = MaterialTheme.typography.titleSmall)
                         unresolvedKitCount > 0 -> Text("Комплектность не подтверждена: есть недоступные комплекты.", color = MaterialTheme.colorScheme.error)
@@ -79,9 +107,9 @@ internal fun GearPackCalculatorDialog(kit: GearKit, items: List<GearItem>, unres
                     val item = matches.singleOrNull()?.takeIf { id.isNotBlank() && it.quantity >= 0 }
                     Text("№${positionNumbers.getValue(id)} · ${item?.name ?: "Недоступная позиция"}", style = MaterialTheme.typography.titleSmall)
                     Text(if (item == null) "Нет однозначной записи инвентаря" else "В наличии: ${item.quantity} · ${item.condition.label}", style = MaterialTheme.typography.bodySmall)
-                    OutlinedTextField(quantities[id] ?: "1", { quantities = quantities + (id to it.take(7)) },
+                    OutlinedTextField(quantityText(id), { edit(id, GearPackingField.QUANTITY, it) },
                         label = { Text("Взять, шт.") }, singleLine = true, modifier = Modifier.fillMaxWidth())
-                    OutlinedTextField(weightText(id), { weights = weights + (id to it.take(10)) },
+                    OutlinedTextField(weightText(id), { edit(id, GearPackingField.WEIGHT, it) },
                         label = { Text("Вес одной единицы, г") }, singleLine = true, modifier = Modifier.fillMaxWidth())
                     if (item != null && parsed[id]?.quantity?.let { it > 0 } == true) {
                         val care = item.care
@@ -97,16 +125,16 @@ internal fun GearPackCalculatorDialog(kit: GearKit, items: List<GearItem>, unres
                     if ((requested ?: 0) > 0 || packedText != "0") {
                         val invalidPacked = packing?.invalidIds?.contains(id) == true
                         val positionLabel = "№${positionNumbers.getValue(id)} · " + (item?.name ?: "Недоступная позиция")
-                        OutlinedTextField(packedText, { packedCounts = packedCounts + (id to it.take(7)) },
+                        OutlinedTextField(packedText, { edit(id, GearPackingField.PACKED, it) },
                             label = { Text("Уложено, шт. · $positionLabel") },
                             singleLine = true, isError = invalidPacked, modifier = Modifier.fillMaxWidth())
                         if (invalidPacked) Text("Введите целое число от 0 до запланированного количества в пределах известного остатка. При неизвестном остатке можно подтвердить только 0.", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
                         if (requested != null && requested > 0 && item != null && item.quantity >= requested && packedText != requested.toString()) {
-                            TextButton(onClick = { packedCounts = packedCounts + (id to requested.toString()) }) {
+                            TextButton(onClick = { edit(id, GearPackingField.PACKED, requested.toString()) }) {
                                 Text("Уложено всё: $positionLabel · $requested шт.")
                             }
                         }
-                        if (packedText != "0") TextButton(onClick = { packedCounts = packedCounts - id }) {
+                        if (packedText != "0") TextButton(onClick = { edit(id, GearPackingField.PACKED, null) }) {
                             Text("Снять отметку: $positionLabel")
                         }
                     }
@@ -137,9 +165,9 @@ internal fun GearPackCalculatorDialog(kit: GearKit, items: List<GearItem>, unres
                     }
                     HorizontalDivider()
                     Text("Нагрузка на группу", style = MaterialTheme.typography.titleSmall)
-                    OutlinedTextField(participants, { participants = it.take(5) },
+                    OutlinedTextField(participants, { retained = draft.copy(participants = it.take(5)) },
                         label = { Text("Участники (1–1000)") }, singleLine = true, modifier = Modifier.fillMaxWidth())
-                    OutlinedTextField(groupLimit, { groupLimit = it.take(10) },
+                    OutlinedTextField(groupLimit, { retained = draft.copy(groupLimit = it.take(10)) },
                         label = { Text("Предел на одного, г (необязательно)") }, singleLine = true, modifier = Modifier.fillMaxWidth())
                     val people = parseGearUnsignedInput(participants, 4, 1000)?.toInt()
                     val perPerson = parseGearUnsignedInput(groupLimit, 9, 100_000_000)
