@@ -151,5 +151,43 @@ fun main(){
         if (++checks == 3) throw cancel
     }) }.exceptionOrNull() === cancel)
  }
+ test("route reference builds at most one exact geometry across twelve position fixes") {
+    val stops = (0 until 500).map { s("step-$it", 55.0, 37.0 + it * 0.001) }
+    var builds = 0
+    var segmentsBuilt = 0
+    val session = RouteReferenceSession(stops, false) { preceding, loop ->
+        builds++
+        calculateRouteGeometry(preceding, loop).also { segmentsBuilt += it.segments.size }
+    }
+    repeat(12) { i ->
+        val p = stops[20 + 30 * i].coordinates!!
+        val projection = routeProjection(p, stops, false)!!
+        val legacy = routePositionReference(stops, false, projection)
+        check(legacy != null && session.reference(projection) == legacy)
+    }
+    println("ROUTE_REFERENCE fixes=12 stops=${stops.size} geometry_builds=$builds segments_built=$segmentsBuilt")
+    check(builds == 1 && segmentsBuilt == 499) { "same unchanged route geometry rebuilt for position fixes" }
+ }
+ test("route reference session uses defensive snapshot and rejects changed provenance") {
+    val stops = mutableListOf(s("a", 60.0, 179.0), s("b", 60.0, -179.0), s("c", 61.0, -178.0))
+    val session = RouteReferenceSession(stops, false)
+    val point = p(60.0, 180.0)
+    val valid = routeProjection(point, stops, false)!!
+    check(session.reference(valid)?.nextStop?.id == "b")
+    check(session.reference(valid.copy(remainingMeters = 0.0)) == null)
+    check(session.reference(valid, 30.0) == null)
+    stops[1] = stops[1].copy(coordinates = p(61.0, -179.0))
+    check(session.reference(valid)?.nextStop?.id == "b")
+    val changed = routeProjection(point, stops, false)!!
+    check(session.reference(changed) == null)
+ }
+ test("route reference session retains pole and closing-arc behavior") {
+    val stops = listOf(s("a", 90.0, 70.0), s("b", 79.0, 30.0), s("c", 79.0, 100.0))
+    val position = p(85.0, 30.0)
+    val projected = routeProjection(position, stops, true)!!
+    val expected = routePositionReference(stops, true, projected)!!
+    check(RouteReferenceSession(stops, true).reference(projected) == expected)
+    check(expected.nextStop?.id == "b")
+ }
  println("Navigation JVM checks: $passed passed, $failed failed");check(failed==0)
 }
