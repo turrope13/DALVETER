@@ -211,6 +211,7 @@ fun KnowledgeScreen(
     var comparisonIds by rememberSaveable { mutableStateOf<List<String>>(emptyList()) }
     var identifierOpen by rememberSaveable { mutableStateOf(false) }
     var readingQueue by rememberKnowledgeQueueSession()
+    var readingQueueReloading by remember { mutableStateOf(false) }
     var comparisonOpen by rememberSaveable { mutableStateOf(false) }
     var compactCards by rememberSaveable { mutableStateOf(false) }
     val catalogueScroll = rememberLazyListState()
@@ -437,7 +438,7 @@ fun KnowledgeScreen(
 
     fun openArticle(
         entry: KnowledgeEntry, followArticleTrail: Boolean, recordView: Boolean = true,
-        onFinished: ((Boolean) -> Unit)? = null
+        reportFailureWithSnackbar: Boolean = true, onFinished: ((Boolean) -> Unit)? = null
     ) {
         if (articleNavigationInProgress || entry.article.id == selectedArticleId) return
         val sourceArticleId = selectedArticleId
@@ -468,7 +469,7 @@ fun KnowledgeScreen(
                 throw cancelled
             } catch (error: Exception) {
                 onFinished?.invoke(false)
-                snackbar.showSnackbar(error.message ?: "Не удалось открыть материал.")
+                if (reportFailureWithSnackbar) snackbar.showSnackbar(error.message ?: "Не удалось открыть материал.")
             } finally {
                 articleNavigationInProgress = false
             }
@@ -523,12 +524,19 @@ fun KnowledgeScreen(
     }
     if (readingQueue.phase == KnowledgeQueuePhase.QUEUE) {
         KnowledgeReadingQueueDialog(allEntries, selectedRegion, personalWarning != null, readingQueue,
-            opening = articleNavigationInProgress,
+            opening = articleNavigationInProgress, reloading = readingQueueReloading,
             onChange = { readingQueue = it },
             onDismiss = { readingQueue = readingQueue.close() },
-            onRetryRead = { scope.launch { refresh() } }) { entry ->
+            onRetryRead = {
+                if (!readingQueueReloading) {
+                    readingQueueReloading = true
+                    scope.launch {
+                        try { refresh() } finally { readingQueueReloading = false }
+                    }
+                }
+            }) { entry ->
             readingQueue = readingQueue.copy(articleFailure = false)
-            openArticle(entry, followArticleTrail = false) { opened ->
+            openArticle(entry, followArticleTrail = false, reportFailureWithSnackbar = false) { opened ->
                 readingQueue = readingQueue.articleOpened(opened)
             }
         }

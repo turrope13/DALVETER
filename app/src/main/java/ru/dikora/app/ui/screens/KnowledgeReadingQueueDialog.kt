@@ -11,7 +11,7 @@ import ru.dikora.app.data.knowledge.*
 
 @Composable
 internal fun KnowledgeReadingQueueDialog(entries: List<KnowledgeEntry>, region: KnowledgeRegion?,
-    personalUnavailable: Boolean, session: KnowledgeQueueSession, opening: Boolean,
+    personalUnavailable: Boolean, session: KnowledgeQueueSession, opening: Boolean, reloading: Boolean,
     onChange: (KnowledgeQueueSession) -> Unit, onDismiss: () -> Unit,
     onRetryRead: () -> Unit, onOpen: (KnowledgeEntry) -> Unit) {
     val regionalOnly = session.regionalOnly && region != null
@@ -28,8 +28,9 @@ internal fun KnowledgeReadingQueueDialog(entries: List<KnowledgeEntry>, region: 
     val last = (total - 1).coerceAtLeast(0) / pageSize
     val page = index.coerceIn(0, last)
     AlertDialog(onDismissRequest = { if (!opening) onDismiss() }, title = { Text("К чтению") }, text = {
-        if (personalUnavailable) KnowledgeQueueFeedback("Личные данные недоступны. Запрос и фильтры сохранены.",
-            enabled = !opening, onRetry = onRetryRead, isError = true)
+        if (personalUnavailable) KnowledgeQueueFeedback(
+            if (reloading) "Повторяем чтение локальных данных…" else "Личные данные недоступны. Запрос и фильтры сохранены.",
+            enabled = !opening && !reloading, onRetry = onRetryRead, isError = !reloading)
         else Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             if (opening) KnowledgeQueueFeedback("Открываем материал…", enabled = false)
             else if (session.articleFailure) KnowledgeQueueFeedback(
