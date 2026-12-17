@@ -1,0 +1,6 @@
+# DALVETER: signed zero and newly imported route saves
+
+- Base `0d9e96f417edf7c8320f8369e975d9216a88463a` (#144 docs, tested application 2d8f6094); all baseline and #144 branches left unchanged.
+- Obvious range validation accepts zero, and Kotlin route identity preserves an incoming Double sign bit. [AOSP JSONObject](https://android.googlesource.com/platform/libcore/+/refs/heads/main/json/src/main/java/org/json/JSONObject.java#757) emits negative zero without fractional part; [AOSP JSONTokener](https://android.googlesource.com/platform/libcore/+/a77a1743a20573f61092f14e5d4b3fc133b6e7be/json/src/main/java/org/json/JSONTokener.java#294) tries integer decoding first. The existing exact library readback might therefore refuse an otherwise valid newly imported zero-valued coordinate before commit. This opening commit includes only tests, not a verified failure or product change yet.
+- Three synthetic Robolectric API 34 scenarios target actual RouteStore new-route writer, unchanged ordinary positive-zero control plus both GPX and KML signs. The tests check also whether an attempted failure preserves the ordinary preexisting JSON byte-for-byte. Package output disabled, no physical Android, user data, coordinates from users, or release work.
+- Actual result: PENDING.
