@@ -1,3 +1,13 @@
+# DALVETER — AI SUPER LAB / DOT 004
+
+[PR #220](https://github.com/turrope13/DALVETER/pull/220): hosted registry exact source `4541a0b4f476bb1aa11d5507d77f9e3cf5ace362`, [29/29 проверок](https://github.com/turrope13/DALVETER/actions/runs/50007716049/job/154149235980), docs `2e66c7de24253fa43f2e13d48745c01baa528446` включены fast-forward. Antigravity, Jules, Qwen Code OAuth, Kilo Code, Copilot CLI и Mistral Vibe не получают задания без допуска. Для Antigravity/Jules отказ доступа, для Copilot на текущем этапе только установка v1.0.128 с проверкой SHA‑256; фактическая квота/отсутствие доплат ещё не доказаны. Credentials не в CI; нет автоматического подбора платной модели.
+
+[Локальный OpenCode + Qwen](https://github.com/turrope13/DALVETER/blob/9d0be52abf04d087bad7c711653f5ea54c45a856/research/reports/2026-12-17_AI_SUPER_LAB_FREE_PROVIDER_CHECK_001.md): exact OpenCode 2.5.1, llama.cpp b13378, Qwen2.5‑0.5B‑Instruct; 2 PASS / 1 FAIL, cost 0, tool events 0. Один простой Kotlin‑кейс не пройден; не делегировать изменения кода и не давать инструменты/файлы. Context Mode: provenance/package проверены, MCP NOT_RUN. Следующие независимые этапы: read-only панель с честной свежестью данных; безопасное восстановление очереди без дублирования исполнителя; свободные провайдеры только с проверенной квотой, без credits/fallback.
+
+Проверенный продукт: [#219](https://github.com/turrope13/DALVETER/actions/runs/49993016014) exact `1e9572f7238fe25d0d3b2df875b6dafc0cb3c48e`, 1457 passed/1 skip/0 fail, lint 0 errors, host guards PASS; кандидат с исправлением экспорта #224 проходит отдельную интеграцию. Отдельные ветки, независимая проверка, main без изменений, APK/AAB не собирать до полной готовности, публикация отдельно согласуется.
+
+---
+
 # DALVETER — AI SUPER LAB / DOT 003 (batch reservation, CI PASS)
 
 PR #220. Предыдущий точный CI [PASS](https://github.com/turrope13/DALVETER/actions/runs/49994627098), 23 теста. Новый этап: пакетная резервация до 10 задач, MANUAL_REQUIRED, строгие границы intake и проверка seed. Локально 26/26 PASS. 49 задач, 11 каналов-кандидатов, 0 подтверждённых внешних запусков. [Отчёт 003](reports/2026-12-17_AI_SUPER_LAB_DOT_003.md). [Новый CI PASS](https://github.com/turrope13/DALVETER/actions/runs/49995046038) на `5d780d71a67c5a1bde13cfc2f4d0ada21bb9437a`: 26/26, agent-kit и live inventory PASS. Main и Android не изменены.
