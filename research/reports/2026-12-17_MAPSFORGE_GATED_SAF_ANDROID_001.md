@@ -1,0 +1,7 @@
+# Android Mapsforge exact local import with passive readiness gate
+
+One separately authorized gated attempt (#178 passive classifier) following [#175's launcher-blocked Android run](https://github.com/turrope13/DALVETER/pull/175). Earlier overall FAIL remains unchanged. App exact `a1d3f89d94ad189b82f97590dbbef3df9276393f` (#173 source PASS [49954367038](https://github.com/turrope13/DALVETER/actions/runs/49954367038)); 59 map/provider/UI/entry/Gradle blobs unchanged versus #164. No product edits.
+
+Android 35 x86_64, normal activity launch, true offline guest choice then Home verified with two distinct app-owned frames per phase. An exact observed Android Launcher ANR (or 120s guest-choice/60s Home deadline) blocks before an outbound request; never touch system dialogs. Only after offline Home: one capped canonical public host HTTPS attempt, [Kaliningrad Mapsforge map](https://download.mapsforge.org/maps/v5/russia/kaliningrad.map), 29,318,818 bytes, SHA-256 `90edb74c8285899f17e0f80db5a71403634f8c5964e07f70fad1ceaed2467717`, successor sanity pin of [#170](https://github.com/turrope13/DALVETER/pull/170) not publisher checksum, no retry/redirect. [ODbL / © OpenStreetMap contributors](https://download.mapsforge.org/). Android stays offline, location ungranted, maps not uploaded. No paid resources, APK/model/raw data uploads or release.
+
+PENDING resulting actual device stages; separate report will distinguish stages not reached from failed behavior. No visual tile correctness/full coverage or real device claim.
