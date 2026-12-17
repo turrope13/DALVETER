@@ -1,3 +1,9 @@
+# DALVETER 3.0-008 · Gradle Sync с llama.cpp подтверждён в Studio
+
+[Доказательства и границы результата](reports/2026-12-17_DALVETER_AUTONOMY_3_008.md). Native Gradle Sync **PASS, 2 мин 45,253 с**, сгенерирован CMake build.ninja, локальный ИИ по-прежнему включён. [№042 / #320](https://github.com/turrope13/DALVETER/pull/320) на [общем CI](https://github.com/turrope13/DALVETER/actions/runs/50141287851); общая проверенная база №041. APK/AAB = 0.
+
+---
+
 # DALVETER 3.0-007 · источники локального ИИ восстановлены, №042 на общем CI
 
 [Отчёт и точка продолжения](reports/2026-12-17_DALVETER_AUTONOMY_3_007.md) · [очередь](DALVETER_AUTONOMY_QUEUE.md). Kotlin-only Sync прошёл; новый Sync с включённым JNI начат, итог не подтверждён. Девять исправлений сведены в [№042 / #320](https://github.com/turrope13/DALVETER/pull/320), [общий CI](https://github.com/turrope13/DALVETER/actions/runs/50141287851) выполняется. Проверенная база №041. APK/AAB не создавались.
