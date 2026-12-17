@@ -1,7 +1,7 @@
 name: DALVETER AI Super Lab coordination
 on:
   push:
-    branches: [development/ai-super-lab-dot-20261217]
+    branches: [development/ai-super-lab-dot-20261217, validation/ai-super-lab-markdown-panel-20261217]
     paths:
       - 'research/agent-lab/coordination/**'
       - '.github/workflows/dalveter-ai-super-lab.yml'
@@ -26,9 +26,16 @@ jobs:
         run: python3 -m unittest discover -s research/agent-lab/coordination -p 'test_*.py' -v
       - name: Existing agent-kit audit
         run: python3 research/audit_agent_kit.py
-      - name: Bounded GitHub summary
+      - name: Bounded Markdown monitoring panel
+        shell: bash
         run: |
-          python3 research/agent-lab/coordination/github_report.py > "$RUNNER_TEMP/lab-summary.json"
-          printf '## DALVETER public activity (not agent liveness)\n\n```json\n' >> "$GITHUB_STEP_SUMMARY"
-          cat "$RUNNER_TEMP/lab-summary.json" >> "$GITHUB_STEP_SUMMARY"
-          printf '\n```\n' >> "$GITHUB_STEP_SUMMARY"
+          set -euo pipefail
+          inventory="$RUNNER_TEMP/lab-summary.json"
+          queue="research/agent-lab/coordination/initial-queue.json"
+          if python3 research/agent-lab/coordination/github_report.py > "$inventory"; then
+            python3 research/agent-lab/coordination/markdown_dashboard.py \
+              --inventory "$inventory" --planned-queue "$queue" >> "$GITHUB_STEP_SUMMARY"
+          else
+            python3 research/agent-lab/coordination/markdown_dashboard.py \
+              --planned-queue "$queue" >> "$GITHUB_STEP_SUMMARY"
+          fi
