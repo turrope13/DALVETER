@@ -11,30 +11,42 @@ internal fun filterWeatherDiary(rows: List<WeatherObservation>, locations: List<
     if (from != null && to != null && from > to) return emptyList()
     val text = LocalTextQuery(query)
     if (!text.valid) return emptyList()
-    val location = locationId?.let { id ->
-        if (id.isBlank()) return emptyList()
-        locations.singleOrNull { it.id == id }?.takeUnless { it.mapPlaceId?.isBlank() == true } ?: return emptyList()
+    val matchLocation = locationId?.let { weatherDiaryLocationMatcher(locations, it) ?: return emptyList() }
+    return confirmedWeatherDiaryRows(rows)
+        .filter { row ->
+            if (favoritesOnly && !row.isFavorite) return@filter false
+            val date = Instant.ofEpochMilli(row.observedAt).atZone(zone).toLocalDate()
+            if (from != null && date < from || to != null && date > to) return@filter false
+            if (matchLocation != null && !matchLocation(row)) return@filter false
+            text.matchesAll || text.matches(sequenceOf(row.locationName, row.comment))
+        }.sortedWith(compareByDescending<WeatherObservation> { it.observedAt }.thenBy { it.id })
+}
+
+/** Use the same confirmed place identity for card totals and the Diary place filter. */
+internal fun weatherDiaryLocationCounts(rows: List<WeatherObservation>, locations: List<WeatherLocation>): Map<String, Int> {
+    val confirmed = confirmedWeatherDiaryRows(rows)
+    return locations.associate { location ->
+        val match = weatherDiaryLocationMatcher(locations, location.id)
+        location.id to (match?.let { confirmed.count(it) } ?: 0)
+    }
+}
+
+private fun confirmedWeatherDiaryRows(rows: List<WeatherObservation>): List<WeatherObservation> =
+    rows.groupBy { it.id }.values.mapNotNull { it.distinct().singleOrNull() }
+        .filter { it.id.isNotBlank() && it.observedAt > 0L }
+
+private fun weatherDiaryLocationMatcher(locations: List<WeatherLocation>, id: String): ((WeatherObservation) -> Boolean)? {
+    if (id.isBlank()) return null
+    val location = locations.singleOrNull { it.id == id } ?: return null
+    location.mapPlaceId?.let { linked ->
+        if (linked.isBlank()) return null
+        return { row -> row.mapPlaceId == linked }
     }
     // An observation without a map ID only carries a display name, not a location identity.
     // Preserve it in unfiltered history, but never assign it to one of several same-name places.
-    val manualName = location?.takeIf { it.mapPlaceId == null }?.let { place ->
-        val name = place.name.trim()
-        if (name.isEmpty() || place.latitude != null || place.longitude != null ||
-            locations.count { it.name.trim().equals(name, ignoreCase = true) } != 1
-        ) return emptyList()
-        name
-    }
-    return rows.groupBy { it.id }.values.mapNotNull { it.distinct().singleOrNull() }
-        .filter { row ->
-            if (row.id.isBlank() || row.observedAt <= 0L || (favoritesOnly && !row.isFavorite)) return@filter false
-            val date = Instant.ofEpochMilli(row.observedAt).atZone(zone).toLocalDate()
-            if (from != null && date < from || to != null && date > to) return@filter false
-            if (location != null) {
-                val linked = location.mapPlaceId
-                if (linked != null) { if (row.mapPlaceId != linked) return@filter false }
-                else if (row.mapPlaceId != null ||
-                    !row.locationName.trim().equals(manualName, ignoreCase = true)) return@filter false
-            }
-            text.matchesAll || text.matches(sequenceOf(row.locationName, row.comment))
-        }.sortedWith(compareByDescending<WeatherObservation> { it.observedAt }.thenBy { it.id })
+    val name = location.name.trim()
+    if (name.isEmpty() || location.latitude != null || location.longitude != null ||
+        locations.count { it.name.trim().equals(name, ignoreCase = true) } != 1
+    ) return null
+    return { row -> row.mapPlaceId == null && row.locationName.trim().equals(name, ignoreCase = true) }
 }

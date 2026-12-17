@@ -1,0 +1,18 @@
+# DALVETER — overnight candidate 012: Diary, Planner, KML and local safety
+
+Base #149 docs `cd5924156a0c7d1135de28f2b14e8e5144f279ce`; last verified app `0dd73fee92e98cdf423521983094a4fe399df6d6`. This draft combines the following independently checked changes:
+
+- [#140](https://github.com/turrope13/DALVETER/pull/140) Diary export read snapshot: [targeted PASS](https://github.com/turrope13/DALVETER/actions/runs/49941688401) exact `28b018c1e851e806abef88ab7105bd3acee13cba`; app/test donor blobs compared byte-for-byte to the tested commit.
+- [#144](https://github.com/turrope13/DALVETER/pull/144) bounded, separate KML preview and cancel: [targeted PASS](https://github.com/turrope13/DALVETER/actions/runs/49941244688) exact `2d8f6094a5188f1403966a12be7c1ab978a47ec8`; app/test donor blobs compared byte-for-byte to the tested commit.
+- [#145](https://github.com/turrope13/DALVETER/pull/145) Planner DST edits: [targeted PASS](https://github.com/turrope13/DALVETER/actions/runs/49942282199) exact `29f4ade8350c32e6bda0224f97c1c89f5ff7a21b`; app/test donor blobs compared byte-for-byte to the tested commit.
+- [#146](https://github.com/turrope13/DALVETER/pull/146) Diary draft recovery after failed save: [targeted PASS](https://github.com/turrope13/DALVETER/actions/runs/49943400595) exact `06bef9d2bd4815be0515216fd4746402d8cddc78`; app/test donor blobs compared byte-for-byte to the tested commit.
+- [#147](https://github.com/turrope13/DALVETER/pull/147) Planner named accessible card actions: [targeted PASS](https://github.com/turrope13/DALVETER/actions/runs/49943216883) exact `1a8a915e32d356d5f10377c6f396a9878cb277ec`; app/test donor blobs compared byte-for-byte to the tested commit.
+- [#148](https://github.com/turrope13/DALVETER/pull/148) Weather diary count matches unique identity: [targeted PASS](https://github.com/turrope13/DALVETER/actions/runs/49943409954) exact `9c56021ffbbbfafb2614ba6fba71503f52c0b223`; app/test donor blobs compared byte-for-byte to the tested commit.
+- [#150](https://github.com/turrope13/DALVETER/pull/150) canonical signed zero only on new confirmed route save: [targeted PASS](https://github.com/turrope13/DALVETER/actions/runs/49947354281) exact `950d26ccfa3fcc0e0edf46a465de079318ddbac6`; app/test donor blobs compared byte-for-byte to the tested commit.
+- [#152](https://github.com/turrope13/DALVETER/pull/152) Safety Checklist draft and CAS recovery: [targeted PASS](https://github.com/turrope13/DALVETER/actions/runs/49945190137) exact `a539f8d6e8e5f2039d2e671415b1759aa13b4820`; app/test donor blobs compared byte-for-byte to the tested commit.
+
+PlannerScreen contains both independent contextual #145/#147 hunks on the shared base, retaining both donor suites. RouteStore receives only the two #150 hunks over the newer #149 blob: they reverse to the byte-identical #149 version, preserving route-owner checks, strict durable readback, existing-route edits and historical data. No route schema or global signed-zero rewrite. #150 source report is supplemented by the exact green run above. [#151 device preview/cancel](https://github.com/turrope13/DALVETER/pull/151) applies to the earlier #144 isolated preview only, not new-route storage or this integrated source. No real user records or external app requests used.
+
+## Combined evidence
+
+**PENDING** single existing guarded source-only Android JVM/debug Lint + host push on this draft; exact branch allowlist addition only. No donor temporary workflows or device runner transferred. Existing policy, PR/main refs, native, packages, public restore, MET activation, permissions, signing, publishing and main untouched. Roll back this isolated candidate without rewriting user data or prior branches.

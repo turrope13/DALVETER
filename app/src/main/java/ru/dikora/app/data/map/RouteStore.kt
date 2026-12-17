@@ -75,9 +75,12 @@ class RouteStore internal constructor(private val prefs: SharedPreferences) {
                     val routes = read()
                     val current = routes.singleOrNull { it.id == route.id }
                     check(current == expected) { "Маршрут изменился или удалён. Сохрани изменения отдельно или открой актуальную версию." }
+                    // AOSP JSON writes -0.0 as -0 and reads it back as unsigned integer zero.
+                    // Canonicalize only a newly created route, never the library or an existing edit.
+                    val candidate = if (expected == null) canonicalNewRouteZeros(route) else route
                     // An earlier failed disk write can already have changed preferences in memory.
                     // Confirm even a no-op retry, without changing route order.
-                    write(if (current == route) routes else routes.filterNot { it.id == route.id } + route)
+                    write(if (current == candidate) routes else routes.filterNot { it.id == candidate.id } + candidate)
                 }
             }
         }
@@ -335,6 +338,17 @@ class RouteStore internal constructor(private val prefs: SharedPreferences) {
         require(route.stops.all { it.id.isNotBlank() && it.title.isNotBlank() })
         require(route.stops.map { it.id }.distinct().size == route.stops.size)
         require(route.stops.all { stop -> stop.coordinates?.let { OfflineGeodesy.leg(it,it) != null } ?: true })
+    }
+
+    private fun canonicalNewRouteZeros(route: SavedRoute): SavedRoute {
+        val negativeZero = (-0.0).toRawBits()
+        return route.copy(stops = route.stops.map { stop ->
+            val point = stop.coordinates ?: return@map stop
+            val latitude = if (point.latitude.toRawBits() == negativeZero) 0.0 else point.latitude
+            val longitude = if (point.longitude.toRawBits() == negativeZero) 0.0 else point.longitude
+            if (latitude.toRawBits() == point.latitude.toRawBits() && longitude.toRawBits() == point.longitude.toRawBits()) stop
+            else stop.copy(coordinates = PlaceCoordinates(latitude, longitude))
+        })
     }
 
     private fun encodeLibrary(routes: List<SavedRoute>): String {

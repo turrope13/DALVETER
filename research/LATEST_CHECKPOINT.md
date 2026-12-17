@@ -1,3 +1,9 @@
+# DALVETER — overnight candidate 012 (integration pending)
+
+`validation/overnight-diary-planner-kml-20261217`: consistent Diary export, recoverable Diary and Safety edits, correct Planner DST/accessibility, Weather count identity, KML preview and safely canonicalized new-route signed zero. [Donors and evidence](reports/2026-12-17_OVERNIGHT_DIARY_PLANNER_KML_CANDIDATE_012.md). Full candidate Android JVM/Lint and host **PENDING**. Last verified app #149 `0dd73fee92e98cdf423521983094a4fe399df6d6`. No device or release proof on this integrated candidate.
+
+---
+
 # DALVETER — overnight candidate 011 (source-only PASS)
 
 `validation/overnight-offline-welcome-met-compass-20261217`: offline recents, Welcome save feedback, dormant MET safe dispatch plus backward-compatible synthetic fixtures, export regression-only tests, and monotonic Compass stale-reading handling. [Scope and donor evidence](reports/2026-12-17_OVERNIGHT_OFFLINE_WELCOME_MET_COMPASS_CANDIDATE_011.md).
