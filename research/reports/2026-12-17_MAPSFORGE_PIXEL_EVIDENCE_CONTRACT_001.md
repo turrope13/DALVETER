@@ -1,0 +1,35 @@
+# Android offline map: visible raster acceptance contract
+
+Read-only follow-up to [#188](https://github.com/turrope13/DALVETER/pull/188). Exact post-fix map became active, passed file identity and reader-block checks, and stayed in the same process during the bounded 60 s check with no matching fatal. The requested metric scale plus usable zoom predicate did not complete. No first visible map pixels, viewport change, Layers credit or restart acceptance follows from that result.
+
+## Why there is no automatic visual helper in this draft
+
+A Unity/Compose/Android accessibility hierarchy tells us whether controls have semantics, not whether the native map tile reached the display. A parsed file and changed saved camera prove input/storage behavior only. A whole-screen image hash can differ even when only a scale label, compass, tile placeholder, controls, or UI state changed. Colors/variance, hashes and inter-frame difference over a central window are still not positive map evidence by themselves: a legal atlas view can be uniform water or background, and a placeholder can contain edges. Even a real callback that says a cache tile completed is not proof the tile was composited into the current frame.
+
+Read-only synthetic counterexamples (symbolic color samples; O=overlay, B=background, W=real uniform water, F=known fixture feature):
+- `[[O1,O1,O1],[O1,B,O1],[O1,O1,O1]]` versus `[[O2,O2,O2],[O2,B,O2],[O2,O2,O2]]`: overall frame changes, but the map center does not.
+- `[[B,B],[B,B]]` and `[[W,W],[W,W]]` can be byte-identical when W uses the background color. Absence of change is inconclusive, not automatically blank.
+- A prevalidated fixture with an actual land/water or road boundary can put `F` into several independently specified windows after a non-clamped move; certify feature placement only with stable renderer/fixture/style/camera/bounds provenance, not a generic `F != B` test.
+No screenshot was accessed or transmitted by this follow-up; no synthetic pixel unit test is claimed.
+
+## Future two-frame offline draw evidence, only on separately approved run
+
+1. **Input and rendering contract.** Use a licensed, checked local fixture with known diagnostic feature geometry and theme, or a reviewed debug-only callback that can observe actual local map draw rather than queued tiles. Pin exact file SHA, Mapsforge/style version, viewport density, expected coverage and actual runtime zoomMin/zoomMax from this validated file. A syntactically valid empty map (such as the small #185 lifecycle fixture) can test observer lifetime, not positive visible geometry. A single pinned local fixture suffices for two frames if it has a stable known boundary. No additional source requests are needed for frame two or for app restart. A file prefix, GPX/KML or an empty map is not a replacement.
+2. **Valid region, no overlay contamination.** Derive the map drawable extent from its actual screen-space native/Compose clip; do not hard-code physical dimensions. Intersect with the visible application window. Exclude actual overlay bounds plus a small safety margin: scales, compass, plus/minus, GPS, drawers, toolbars, status/navigation chrome, dialogs/toasts, and markers or callouts if any. No map-geometry assertion when fewer than two declared interior diagnostic windows remain, when a system window overlays the region, or when capture is not of the live app surface. Take a blank active-layer-control baseline or use a verified renderer-background oracle with matching theme/device; it is a negative control, not a substitute for fixture-specific positive samples.
+3. **Frame A.** At an interior fixture camera with known feature projection, wait within a bounded deadline for an actual completed local tile draw appropriate to the generation and view bounds, and then for an ensuing visible/composited frame. Record sanitized booleans and counts (not image/raw coordinates): current map/source identity, tile draws in range, distinct monotonic draw/frame receipt, surviving app PID, radio isolation, and reference matches within two interior windows that cannot be explained by the negative blank reference. If instrumentation can observe only tile load and no draw-to-display, this frame has not been proven.
+4. **Frame B.** Choose an actual non-clamped change using trusted validated runtime zoom bounds **before** acting: increment only if current < zoomMax, otherwise decrement only if current > zoomMin; reject a fixed interval for zoom and consider a separately validated in-coverage pan only if the fixture projection is known. Reject camera drift outside fixture interior or camera no-op, do not fall back to new clicks. Read back actual camera/visible viewport and verify it reached the target. Require a second distinct actual local draw receipt plus new composited frame and the same two independent interior-window reference checks for its known projection; confirm expected feature relocation or change **inside** those windows, no reliance on changes confined to overlays or whole-frame hashes. Use the same session/hash, no refetch. For a legitimate uniform region or unstable oracle do not claim pixel proof. Zoom/camera callbacks and sanitized observer receipts should be reported separately from pixels.
+5. **Data privacy and staged claims.** Capture pixels locally on the authorized disposable runner only if needed; discard raw captures and report only allowlisted codes, booleans, counts, scale/zoom values and pinned identifiers. No map, private paths, user data, raw screenshot, app storage, XML or raw logs. Keep existing process/fatal and active-ID checks and separate true offline cold restart, no clearing/reinstall; no implication that a second map was swapped.
+
+### Terminal outcomes
+
+| Status | Sufficient evidence |
+|---|---|
+| `PASS_TWO_OFFLINE_RASTER_FRAMES` | Two correctly attributed actual local draws and corresponding composited app frames; camera definitely changed within validated bounds, expected fixture content in two clean interior windows for each frame and expected feature change, blank/overlay controls rejected. |
+| `BLOCKED_UNKNOWN_VIEWPORT` | Map rect/zoom bounds/camera or usable inner crop not independently established. |
+| `NOT_RUN_NO_OBSERVABLE_DRAW` | File/catalog/camera may pass, but no actual frame receipt or fixture pixel oracle available. |
+| `INCONCLUSIVE_UNIFORM_OR_MASKED` | Sampled region legitimately uniform, obscured or insufficient; cannot distinguish old frame/blank/atlas. |
+| `FAIL_CAM_NO_CHANGE` | A verified non-clamped command was sent, but actual camera remained unaltered at its bounded deadline. |
+| `FAIL_EXPECTED_RASTER_ABSENT` | Known nonuniform fixture windows and safe bounds were confirmed, but positive reference was missing in a valid captured draw (not inferred from generic low variance). |
+| `FAIL_APP_CRASH` | Actual app-wide fatal/process evidence; report causal exact stage. |
+
+This draft specifies evidence, not an implementation or device result. App, CI, workflow, CDN and device not changed or run. No attempt to retrieve screenshots or binary fixtures.
