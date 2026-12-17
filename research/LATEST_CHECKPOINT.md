@@ -1,3 +1,11 @@
+# DALVETER — контрольная точка сохранения GitHub-истории (17.12.2026)
+
+Рабочая копия кандидата 030 сохранена без изменения Android-кода. [Архив всех 317 наблюдавшихся веток и 243 PR](https://github.com/turrope13/DALVETER/tree/archive/all-development-20261217) / [реестр точных SHA](https://github.com/turrope13/DALVETER/blob/d6b301082dae4c36487a689dbdfaa265ec078fda/INVENTORY.json); архив только для восстановления, НЕ merge. [Отчёт](reports/2026-12-17_ALL_DEVELOPMENT_ARCHIVE_001.md).
+
+Последний подтверждённый кандидат: [#234](https://github.com/turrope13/DALVETER/pull/234), source-only Actions `7ae682455374eea96d821dfdee1c0e069393ba19` [50023378232](https://github.com/turrope13/DALVETER/actions/runs/50023378232); no-APK/AAB policy [#243](https://github.com/turrope13/DALVETER/pull/243). AI SUPER LAB [#220](https://github.com/turrope13/DALVETER/pull/220) сохранён отдельно; ни один непроверенный PR автоматически не интегрирован.
+
+---
+
 # DALVETER — package-free policy synchronized in review draft
 
 The previous intermediate APK/AAB permission is superseded. See [trigger audit and handoff](reports/2026-12-17_PACKAGE_FREE_DIRECTIVE_SYNC_001.md). Documentation only; current candidate application source and CI below are unchanged.
