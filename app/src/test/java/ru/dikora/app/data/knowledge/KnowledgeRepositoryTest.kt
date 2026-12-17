@@ -399,6 +399,46 @@ class KnowledgeRepositoryTest {
     }
 
     @Test
+    fun confirmedBundledUpgradeDoesNotRequireASecondPostCommitRead() {
+        val underlying = SharedPreferencesKnowledgeCatalogStorage(context)
+        assertEquals(KnowledgeWriteResult.Updated, underlying.replace(catalog))
+        val retiredId = "mammal-fox"
+        repository.setFavorite(retiredId, true).getOrThrow()
+        repository.saveNote(retiredId, "Моя заметка").getOrThrow()
+        val upgraded = KnowledgeCatalog(2, listOf(catalog.articles.first().copy(
+            title = "Обновлённая статья", catalogRevision = 2
+        )))
+        var confirmed = false
+        var postCommitReadAttempts = 0
+        val storage = object : KnowledgeCatalogStorage {
+            override fun load(): KnowledgeCatalogLoadResult {
+                if (confirmed) {
+                    postCommitReadAttempts++
+                    return KnowledgeCatalogLoadResult.Failure("Simulated extra catalogue read failure")
+                }
+                return underlying.load()
+            }
+
+            override fun replace(catalog: KnowledgeCatalog): KnowledgeWriteResult =
+                underlying.replace(catalog).also { confirmed = it == KnowledgeWriteResult.Updated }
+        }
+
+        val result = KnowledgeRepository(storage, SharedPreferencesKnowledgePersonalStorage(context),
+            KnowledgeCatalogProvider { Result.success(upgraded) }).load()
+        assertTrue("Confirmed catalogue should stay readable: $result", result is KnowledgeLoadResult.Success)
+        result as KnowledgeLoadResult.Success
+        assertEquals(2, result.catalogRevision)
+        assertEquals(null, result.catalogWarning)
+        assertEquals("Обновлённая статья", result.entries.single { it.article.id == upgraded.articles.single().id }.article.title)
+        val retired = result.entries.single { it.article.id == retiredId }
+        assertTrue(retired.article.isArchived)
+        assertTrue(retired.personal.isFavorite)
+        assertEquals("Моя заметка", retired.personal.note)
+        assertEquals(0, postCommitReadAttempts)
+        assertEquals(2, (underlying.load() as KnowledgeCatalogLoadResult.Success).catalog?.revision)
+    }
+
+    @Test
     fun unreadableBundleWarnsWhenStoredCatalogRemainsReadable() {
         val underlying = SharedPreferencesKnowledgeCatalogStorage(context)
         assertEquals(KnowledgeWriteResult.Updated, underlying.replace(catalog))
