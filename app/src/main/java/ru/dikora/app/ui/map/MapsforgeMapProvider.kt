@@ -44,6 +44,7 @@ import org.mapsforge.map.rendertheme.internal.MapsforgeThemes
 import ru.dikora.app.data.map.OfflineMapCatalogEntry
 import ru.dikora.app.data.map.OfflineMapCoverage
 import ru.dikora.app.data.map.rendererCoordinates
+import ru.dikora.app.data.map.offlineInitialCamera
 import java.io.File
 import kotlin.math.cos
 import kotlin.math.pow
@@ -204,25 +205,20 @@ private fun MapsforgeMapSurface(
                 view.model.mapViewPosition.setMapLimit(opened.boundingBox())
                 view.layerManager.layers.add(0, layer)
                 candidate = null // TileRendererLayer.onDestroy owns this store after attachment.
-                val requestedCenter = currentRequest.cameraCommand?.viewport?.center?.takeIf { bounds.contains(it.latitude, it.longitude) }
-                    ?: currentRequest.initialCenter?.takeIf { bounds.contains(it.latitude, it.longitude) }
-                    ?: currentRequest.viewport?.center?.takeIf { bounds.contains(it.latitude, it.longitude) }
-                val target = requestedCenter
-                    ?: metadata.startPosition?.let { ru.dikora.app.data.PlaceCoordinates(it.latitude, it.longitude) }
-                    ?: bounds.centerOrNull()
-                val projected = target?.let(bounds::rendererCoordinates)
-                if (projected != null) view.setCenter(LatLong(projected.latitude, projected.longitude))
-                val zoom = when {
-                    currentRequest.cameraCommand != null -> currentRequest.cameraCommand?.viewport?.zoom
-                    currentRequest.initialCenter != null -> 14
-                    requestedCenter != null -> currentRequest.viewport?.zoom
-                    else -> metadata.startZoomLevel?.toInt()
+                offlineInitialCamera(
+                    bounds,
+                    currentRequest.cameraCommand?.viewport,
+                    currentRequest.initialCenter,
+                    currentRequest.viewport,
+                    metadata.startPosition?.let { ru.dikora.app.data.PlaceCoordinates(it.latitude, it.longitude) },
+                    metadata.startZoomLevel?.toInt(),
+                )?.let { camera ->
+                    view.setCenter(LatLong(camera.center.latitude, camera.center.longitude))
+                    camera.zoom?.let { zoom ->
+                        view.setZoomLevel(zoom.coerceIn(metadata.zoomLevelMin.toInt(), metadata.zoomLevelMax.toInt()).toByte())
+                    }
+                    view.rotate(Rotation(camera.rotationDegrees, view.width / 2f, view.height / 2f))
                 }
-                if (zoom != null) view.setZoomLevel(zoom.coerceIn(metadata.zoomLevelMin.toInt(), metadata.zoomLevelMax.toInt()).toByte())
-                val rotation = currentRequest.cameraCommand?.viewport?.rotationDegrees
-                    ?: currentRequest.viewport?.rotationDegrees
-                    ?: 0f
-                view.rotate(Rotation(rotation, view.width / 2f, view.height / 2f))
                 renderMessage = null
             }
         } catch (cancelled: CancellationException) {
@@ -517,5 +513,3 @@ private fun MapFileInfo.toCoverage() = OfflineMapCoverage(
     boundingBox.maxLongitude
 )
 
-private fun OfflineMapCoverage.centerOrNull(): ru.dikora.app.data.PlaceCoordinates? =
-    ru.dikora.app.data.PlaceCoordinates((minLatitude + maxLatitude) / 2.0, (minLongitude + maxLongitude) / 2.0)
