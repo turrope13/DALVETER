@@ -84,6 +84,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
@@ -142,10 +143,11 @@ import ru.dikora.app.data.planner.compareTripDuration
 import java.text.SimpleDateFormat
 import java.time.Instant
 import java.time.LocalDate
-import java.time.LocalDateTime
 import java.time.YearMonth
 import java.time.ZoneId
 import java.time.ZoneOffset
+import ru.dikora.app.data.planner.plannerPickedCalendarDate
+import ru.dikora.app.data.planner.resolvePlannerLocalStart
 import java.util.Date
 import java.util.Locale
 import java.util.UUID
@@ -803,7 +805,7 @@ fun PlannerScreen(
 }
 
 @Composable
-private fun PlannerPlanCard(
+internal fun PlannerPlanCard(
     plan: PlannerPlan,
     places: List<PlaceEntry>,
     liveOutings: List<PlannerOutingSummary>,
@@ -818,33 +820,41 @@ private fun PlannerPlanCard(
     Card(shape = DikoraTokens.cardRadiusLarge, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)) {
         Column(Modifier.fillMaxWidth()) {
-            DikoraAssetImage(assetPath = "images/planner_hero.jpg", contentDescription = null,
-                modifier = Modifier.fillMaxWidth().height(96.dp).clickable(onClick = onOpen), shape = DikoraTokens.cardRadiusLarge, maxEdge = 640)
-            Column(Modifier.fillMaxWidth().padding(14.dp)) {
-            Column(Modifier.fillMaxWidth().clickable(onClick = onOpen)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(plan.type.label.uppercase(Locale("ru")), modifier = Modifier.weight(1f), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold, letterSpacing = 0.8.sp)
-                    Text(plan.status.label, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    IconButton(onClick = onFavorite, enabled = favoriteAvailable, modifier = Modifier.size(DikoraTokens.touchTarget)) {
-                        Icon(if (favorite) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder, contentDescription = if (favorite) "Убрать из избранного" else "В избранное", tint = if (favorite) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
+            Column(
+                Modifier.fillMaxWidth().clickable(
+                    onClickLabel = "Открыть план",
+                    role = Role.Button,
+                    onClick = onOpen
+                )
+            ) {
+                DikoraAssetImage(assetPath = "images/planner_hero.jpg", contentDescription = null,
+                    modifier = Modifier.fillMaxWidth().height(96.dp), shape = DikoraTokens.cardRadiusLarge, maxEdge = 640)
+                Column(Modifier.fillMaxWidth().padding(start = 14.dp, top = 14.dp, end = 14.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(plan.type.label.uppercase(Locale("ru")), modifier = Modifier.weight(1f), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold, letterSpacing = 0.8.sp)
+                        Text(plan.status.label, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        IconButton(onClick = onFavorite, enabled = favoriteAvailable, modifier = Modifier.size(DikoraTokens.touchTarget)) {
+                            Icon(if (favorite) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder, contentDescription = if (favorite) "Убрать из избранного" else "В избранное", tint = if (favorite) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
                     }
-                }
-                Text(plan.title, modifier = Modifier.padding(top = 5.dp), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                Text("${formatPlannerDate(plan.startsAt)} · ${formatDuration(plan.durationMinutes)}", modifier = Modifier.padding(top = 4.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                placeName?.let {
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Rounded.Place, contentDescription = null, modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.primary)
-                        Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(plan.title, modifier = Modifier.padding(top = 5.dp), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    Text("${formatPlannerDate(plan.startsAt)} · ${formatDuration(plan.durationMinutes)}", modifier = Modifier.padding(top = 4.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    placeName?.let {
+                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Icon(Icons.Rounded.Place, contentDescription = null, modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.primary)
+                            Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
                     }
+                    PlannerPreparationPanel(progress)
+                    PlannerInsightsPanel(plan, conflictCount)
+                    val outingCount = visiblePlannerOutings(plan, liveOutings).size
+                    if (outingCount > 0) Text("Фактических выездов: $outingCount", modifier = Modifier.padding(top = 4.dp), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
                 }
-                PlannerPreparationPanel(progress)
-                PlannerInsightsPanel(plan, conflictCount)
-                val outingCount = visiblePlannerOutings(plan, liveOutings).size
-                if (outingCount > 0) Text("Фактических выездов: $outingCount", modifier = Modifier.padding(top = 4.dp), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
             }
-            LocalExportButton(
-                request = ru.dikora.app.data.export.LocalExportRequest("PLANNER", "PLAN", plan.id, "PLANNER-${plan.title}")
-            )
+            Box(Modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, bottom = 14.dp)) {
+                LocalExportButton(
+                    request = ru.dikora.app.data.export.LocalExportRequest("PLANNER", "PLAN", plan.id, "PLANNER-${plan.title}")
+                )
             }
         }
     }
@@ -1533,30 +1543,58 @@ private fun PlannerPlanEditorDialog(
         dismissButton = { TextButton(onClick = onDismiss, enabled = !saving) { Text("Отмена") } }
     )
     if (showDatePicker) {
-        val localDate = Instant.ofEpochMilli(startsAt).atZone(ZoneId.systemDefault()).toLocalDate()
-        val state = rememberDatePickerState(initialSelectedDateMillis = localDate.atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli())
+        val zone = remember { ZoneId.systemDefault() }
+        val localStart = Instant.ofEpochMilli(startsAt).atZone(zone)
+        val state = rememberDatePickerState(initialSelectedDateMillis = localStart.toLocalDate().atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli())
+        var rejectedDate by remember { mutableStateOf<Long?>(null) }
         DatePickerDialog(
             onDismissRequest = { showDatePicker = false },
             confirmButton = { TextButton(onClick = {
-                state.selectedDateMillis?.let { selected ->
-                    val day = Instant.ofEpochMilli(selected).atZone(ZoneOffset.UTC).toLocalDate()
-                    val time = Instant.ofEpochMilli(startsAt).atZone(ZoneId.systemDefault()).toLocalTime()
-                    startsAt = LocalDateTime.of(day, time).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
+                val selected = state.selectedDateMillis ?: return@TextButton
+                val resolved = resolvePlannerLocalStart(plannerPickedCalendarDate(selected), localStart.toLocalTime(), zone, startsAt)
+                if (resolved == null) {
+                    rejectedDate = selected
+                } else {
+                    startsAt = resolved
+                    showDatePicker = false
                 }
-                showDatePicker = false
-            }) { Text("Готово") } },
+            }, enabled = state.selectedDateMillis != null) { Text("Готово") } },
             dismissButton = { TextButton(onClick = { showDatePicker = false }) { Text("Отмена") } }
-        ) { DatePicker(state = state) }
+        ) {
+            DatePicker(state = state)
+            if (rejectedDate != null && rejectedDate == state.selectedDateMillis) {
+                Text("Такого времени в выбранную дату нет из-за перевода часов. Выберите другую дату или сначала измените время.",
+                    modifier = Modifier.padding(horizontal = 16.dp), color = MaterialTheme.colorScheme.error)
+            }
+        }
     }
     if (showTimePicker) {
-        val time = Instant.ofEpochMilli(startsAt).atZone(ZoneId.systemDefault()).toLocalTime()
-        val state = rememberTimePickerState(initialHour = time.hour, initialMinute = time.minute, is24Hour = true)
+        val zone = remember { ZoneId.systemDefault() }
+        val localStart = Instant.ofEpochMilli(startsAt).atZone(zone)
+        val state = rememberTimePickerState(initialHour = localStart.hour, initialMinute = localStart.minute, is24Hour = true)
+        val pickedMinute = state.hour * 60 + state.minute
+        var rejectedMinute by remember { mutableStateOf<Int?>(null) }
         AlertDialog(
-            onDismissRequest = { showTimePicker = false }, title = { Text("Время начала") }, text = { TimePicker(state = state) },
+            onDismissRequest = { showTimePicker = false },
+            title = { Text("Время начала") },
+            text = {
+                Column {
+                    TimePicker(state = state)
+                    if (rejectedMinute == pickedMinute) {
+                        Text("Такого местного времени нет из-за перевода часов. Выберите другое время.",
+                            color = MaterialTheme.colorScheme.error)
+                    }
+                }
+            },
             confirmButton = { TextButton(onClick = {
-                val date = Instant.ofEpochMilli(startsAt).atZone(ZoneId.systemDefault()).toLocalDate()
-                startsAt = LocalDateTime.of(date, java.time.LocalTime.of(state.hour, state.minute)).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
-                showTimePicker = false
+                val time = java.time.LocalTime.of(state.hour, state.minute)
+                val resolved = resolvePlannerLocalStart(localStart.toLocalDate(), time, zone, startsAt)
+                if (resolved == null) {
+                    rejectedMinute = pickedMinute
+                } else {
+                    startsAt = resolved
+                    showTimePicker = false
+                }
             }) { Text("Готово") } },
             dismissButton = { TextButton(onClick = { showTimePicker = false }) { Text("Отмена") } }
         )

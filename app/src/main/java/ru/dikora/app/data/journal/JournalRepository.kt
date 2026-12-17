@@ -58,6 +58,9 @@ class JournalRepository(
     suspend fun loadAllEventsForAnalytics(): List<JournalEventEntity> = dao.getAllEventsForAnalytics()
     fun observeAllEventsForAnalytics(): Flow<List<JournalEventEntity>> = dao.observeAllEventsForAnalytics().distinctUntilChanged()
     suspend fun loadOutingPhotosForExport(id: String): List<JournalPhotoEntity> = dao.getOutingPhotos(id)
+    internal suspend fun loadExportRows(id: String): JournalExportRows? = readJournalExportRows(
+        id, { read -> database.withTransaction { read() } }, dao::getOutingWithEventsForExport, dao::getOutingPhotos
+    )
     fun photoFile(localFileName: String): File = photoStore.file(localFileName)
 
     suspend fun restoreJournal(
