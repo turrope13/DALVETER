@@ -1,6 +1,6 @@
-# DALVETER — candidate 028 (integration pending)
+# DALVETER — candidate 028 (source-only PASS)
 
-`validation/gps-first-durable-point-candidate-20261217`: foreground tracks only become durable after the first valid fix. [Donor and proof scope](reports/2026-12-17_GPS_FIRST_DURABLE_POINT_CANDIDATE_028.md). Combined package-free JVM/Lint and host **PENDING**. Last green #217 `9f48979130ac64c5e03ed2f084bfef2ecbb70d33`.
+`validation/gps-first-durable-point-candidate-20261217`: foreground tracks only become durable after the first valid fix. [Donor and proof scope](reports/2026-12-17_GPS_FIRST_DURABLE_POINT_CANDIDATE_028.md). **PASS** exact `1e9572f7238fe25d0d3b2df875b6dafc0cb3c48e`: [combined Android JVM/Lint and host](https://github.com/turrope13/DALVETER/actions/runs/49993016014). 1,457 JVM passed, 1 skipped, 0 failed; Android Lint 0 errors/fatal, 134 warnings, 31 information. Host PASS: navigation 51, map/field 43, CONNECT 225, fake MET 6, unified 011/012 21/26, Python 10. Source-only task graph and package absence passed. [Evidence ZIP](https://github.com/turrope13/DALVETER/actions/runs/49993016014/artifacts/17088651002) exact SHA confirmed in Actions metadata; counts from raw logs. No real GPS/device/native or release proof.
 
 ---
 
