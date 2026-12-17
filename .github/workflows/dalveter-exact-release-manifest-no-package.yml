@@ -16,6 +16,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+          fetch-depth: 3
       - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
         with:
           path: |
@@ -29,7 +30,11 @@ jobs:
           export JAVA_HOME="${JAVA_HOME_17_X64:?CI JDK 17 unavailable}"
           export PATH="$JAVA_HOME/bin:$PATH"
           base=7ae682455374eea96d821dfdee1c0e069393ba19
-          test "$(git rev-parse HEAD^)" = "$base"
+          first=9bcd87eaa42cd1e9145768396f3fc7a537fc7122
+          test "$(git rev-parse HEAD^)" = "$first"
+          test "$(git rev-parse "$first^")" = "$base"
+          test "$(git diff --name-only "$base" "$first")" = '.github/workflows/dalveter-exact-release-manifest-no-package.yml'
+          test "$(git diff --name-only "$first" HEAD)" = '.github/workflows/dalveter-exact-release-manifest-no-package.yml'
           test "$(git diff --name-only "$base" HEAD)" = '.github/workflows/dalveter-exact-release-manifest-no-package.yml'
           test -z "$(git status --porcelain)"
           printf 'PRODUCT_SHA=%s\n' "$base"
