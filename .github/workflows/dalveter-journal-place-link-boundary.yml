@@ -49,7 +49,7 @@ jobs:
           import xml.etree.ElementTree as ET
           root = Path('app/build/test-results/testDebugUnitTest')
           failures = 0
-          for name, expected in [('JournalPlaceLinkCommitBoundaryTest', 2)]:
+          for name, expected in [('JournalPlaceLinkCommitBoundaryTest', 4)]:
               suite = ET.parse(root / f'TEST-ru.dikora.app.data.journal.{name}.xml').getroot()
               cases = list(suite.iter('testcase'))
               assert len(cases) == expected
