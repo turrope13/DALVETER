@@ -1,3 +1,9 @@
+# DALVETER — предупреждение о неполной проверке медиа в архиве
+
+[Отчёт](reports/2026-12-17_BACKUP_MEDIA_PREVIEW_001.md) · [черновик #280](https://github.com/turrope13/DALVETER/pull/280). Exact `1c50b40df116b865123007d62071350d73001a7e`: 4/4 JVM/Robolectric PASS, без APK/AAB. Только donor; восстановление и устройство NOT_RUN.
+
+---
+
 # DALVETER №036 — общий исходниковый CI ожидается
 
 [Четвёртая интеграция](reports/2026-12-17_PARALLEL_PRODUCT_CANDIDATE_036.md): пять независимых исправлений поверх точного зелёного №035 `683687530ecbd528da03660c3af4f3fbed4417e5` ([1500 JVM PASS](https://github.com/turrope13/DALVETER/actions/runs/50096325279)). Новый кандидат ещё не подтверждён общим CI. Новый APK/AAB, устройство и RuStore NOT_RUN.
