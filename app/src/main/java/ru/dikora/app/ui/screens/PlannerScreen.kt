@@ -803,7 +803,7 @@ fun PlannerScreen(
 }
 
 @Composable
-private fun PlannerPlanCard(
+internal fun PlannerPlanCard(
     plan: PlannerPlan,
     places: List<PlaceEntry>,
     liveOutings: List<PlannerOutingSummary>,
