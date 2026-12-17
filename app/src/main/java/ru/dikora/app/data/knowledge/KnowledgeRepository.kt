@@ -102,7 +102,10 @@ class KnowledgeRepository(
         }
 
     /** Replaces catalogue content by stable ID while retaining retired content as archived entries. */
-    fun updateCatalog(incoming: KnowledgeCatalog): Result<Unit> = synchronized(catalogUpdateLock) {
+    fun updateCatalog(incoming: KnowledgeCatalog): Result<Unit> = updateCatalogSnapshot(incoming).map { Unit }
+
+    /** Return precisely the merged snapshot accepted by the storage's confirmed replace. */
+    private fun updateCatalogSnapshot(incoming: KnowledgeCatalog): Result<KnowledgeCatalog> = synchronized(catalogUpdateLock) {
         val current = when (val loaded = catalogStorage.load()) {
             is KnowledgeCatalogLoadResult.Success -> loaded.catalog
             is KnowledgeCatalogLoadResult.Failure -> return Result.failure(IllegalStateException(loaded.message))
@@ -127,7 +130,7 @@ class KnowledgeRepository(
                 current?.articles.orEmpty().filterNot { it.id in incomingIds }.map { it.copy(isArchived = true) }
         )
         return when (val write = catalogStorage.replace(merged)) {
-            KnowledgeWriteResult.Updated -> Result.success(Unit)
+            KnowledgeWriteResult.Updated -> Result.success(merged)
             is KnowledgeWriteResult.Failure -> Result.failure(IllegalStateException(write.message))
         }
     }
@@ -174,9 +177,11 @@ class KnowledgeRepository(
             }
         }
         if (bundled.revision <= existing.revision) return KnowledgeCatalogLoadResult.Success(existing)
-        val result = updateCatalog(bundled)
+        val result = updateCatalogSnapshot(bundled)
         return if (result.isSuccess) {
-            catalogStorage.load()
+            // Updated already means the merged snapshot was committed and read back.
+            // Don't invalidate a confirmed offline upgrade with a redundant independent read.
+            KnowledgeCatalogLoadResult.Success(result.getOrThrow())
         } else {
             // Preserve readable offline data when an app-bundled catalogue upgrade cannot be committed.
             onWarning("Не удалось сохранить обновление каталога до версии ${bundled.revision}. Используется сохранённая версия ${existing.revision}.")

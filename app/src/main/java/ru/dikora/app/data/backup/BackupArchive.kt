@@ -2121,9 +2121,9 @@ class BackupArchiveManager(private val context: Context) {
         val complete = completeness == PortableDataStatus.COMPLETE &&
             manifestCoverage == PortableDataStatus.COMPLETE &&
             manifestConsistency == BackupConsistencyStatus.CONSISTENT && root.optBoolean("complete", false)
-        val status = if (complete && warnings.isEmpty()) BackupValidationStatus.VALID else BackupValidationStatus.VALID_WITH_WARNINGS
         val mediaFinalStatus = if (audit.mediaStatus == BackupVerificationStatus.NOT_VERIFIED) BackupVerificationStatus.NOT_VERIFIED else BackupVerificationStatus.VALID
         val overallStatus = if (complete && warnings.isEmpty() && mediaFinalStatus == BackupVerificationStatus.VALID) BackupVerificationStatus.VALID else BackupVerificationStatus.PARTIAL
+        val status = if (overallStatus == BackupVerificationStatus.VALID) BackupValidationStatus.VALID else BackupValidationStatus.VALID_WITH_WARNINGS
 
         val computedReadiness = if (status == BackupValidationStatus.INVALID) {
             BackupRestoreReadiness.BLOCKED
@@ -2142,7 +2142,12 @@ class BackupArchiveManager(private val context: Context) {
             entryCount = actual.size,
             totalBytes = totalBytes,
             photoCount = photoCount,
-            warnings = warnings + if (!complete) listOf("Архив помечен как PARTIAL/best-effort; полное восстановление недоступно.") else emptyList(),
+            warnings = warnings + buildList {
+                if (!complete) add("Архив помечен как PARTIAL/best-effort; полное восстановление недоступно.")
+                if (mediaFinalStatus == BackupVerificationStatus.NOT_VERIFIED) {
+                    add("Медиафайлы не проверены полностью; сохраните оригиналы.")
+                }
+            },
             archiveCompleteness = completeness,
             portableLimitations = portableSnapshot?.limitations.orEmpty(),
             portableRecordCount = portableSnapshot?.records?.size,

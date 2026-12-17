@@ -387,6 +387,49 @@ class BackupArchiveTest {
         assertTrue(report.warnings.isNotEmpty())
     }
 
+    @Test fun completeClaimsCannotHideUnverifiedBackupMedia() {
+        val manager = BackupArchiveManager(context)
+        // Identifiable HEIC container header only, not a claim that a photo decodes.
+        val heicHeader = byteArrayOf(0, 0, 0, 16) + "ftypheic".toByteArray(Charsets.US_ASCII) + ByteArray(4)
+        val archive = declaredCompleteLegacyCopy(write(manager, planWithMapPhoto(heicHeader, "image/heic")))
+        val report = manager.validate(ByteArrayInputStream(archive))
+
+        assertEquals(report.errors.joinToString(), 1, report.photoCount)
+        assertEquals(BackupVerificationStatus.VALID, report.sha256Integrity)
+        assertEquals(BackupVerificationStatus.NOT_VERIFIED, report.mediaValidation)
+        assertEquals(BackupVerificationStatus.PARTIAL, report.overallVerification)
+        assertEquals(BackupRestoreReadiness.UNSUPPORTED, report.restoreReadiness)
+        assertEquals("Unverified media must be visible in the overall preview status",
+            BackupValidationStatus.VALID_WITH_WARNINGS, report.status)
+        assertTrue(report.warnings.any { it.contains("медиа", ignoreCase = true) })
+    }
+
+    @Test fun unchangedCompletePreviewWithVerifiedImageMetadata() {
+        val manager = BackupArchiveManager(context)
+        val archive = declaredCompleteLegacyCopy(write(manager, planWithMapPhoto(jpegBytes())))
+        val report = manager.validate(ByteArrayInputStream(archive))
+        assertEquals(report.errors.joinToString(), 1, report.photoCount)
+        assertEquals(BackupVerificationStatus.VALID, report.mediaValidation)
+        assertEquals(BackupVerificationStatus.VALID, report.sha256Integrity)
+        assertEquals(BackupValidationStatus.VALID, report.status)
+        assertEquals(BackupRestoreReadiness.UNSUPPORTED, report.restoreReadiness)
+    }
+
+    private fun declaredCompleteLegacyCopy(source: ByteArray): ByteArray =
+        rewriteZip(asLegacyVersionOne(source)) { path, bytes ->
+            if (path != "manifest.json") bytes else {
+                val manifest = JSONObject(String(bytes, Charsets.UTF_8))
+                    .put("complete", true)
+                    .put("consistency", BackupConsistencyStatus.CONSISTENT.name)
+                    .put("coverage", PortableDataStatus.COMPLETE.name)
+                manifest.remove("warnings")
+                val modules = manifest.getJSONArray("modules")
+                (0 until modules.length()).map { modules.getJSONObject(it) }
+                    .single { it.getString("id") == "MAP" }.put("recordCount", 1)
+                manifest.toString().toByteArray(Charsets.UTF_8)
+            }
+        }
+
     private fun asLegacyVersionOne(current: ByteArray): ByteArray =
         rewriteZip(current) { path, bytes ->
             if (path == BackupArchiveManager.PORTABLE_CONTRACT_PATH) null
