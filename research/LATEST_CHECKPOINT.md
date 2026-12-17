@@ -1,3 +1,9 @@
+# DALVETER — точное начало выезда при неизменной дате/минуте
+
+[Отчёт](reports/2026-12-17_JOURNAL_START_NOOP_001.md) · [черновик #264](https://github.com/turrope13/DALVETER/pull/264). Exact `6065c8c1bfb51e74c86816764aa87ba9062b5123`: 4/4 JVM PASS без APK/AAB. Отдельный донор; Android-устройство NOT_RUN.
+
+---
+
 # DALVETER №033 — общий исходниковый CI ожидается
 
 [Первая параллельная интеграция](reports/2026-12-17_PARALLEL_PRODUCT_CANDIDATE_033.md): 7 проверенных доноров без специфичных workflows. Ни новой сборки, ни проверок на устройстве. APK №032 не менялся.
