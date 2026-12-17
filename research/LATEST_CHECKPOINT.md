@@ -1,6 +1,8 @@
-# DALVETER №038 — общий исходниковый CI ожидается
+# DALVETER №038 — общий CI: первая попытка не прошла
 
-[Пять проверенных доноров](reports/2026-12-17_PARALLEL_PRODUCT_CANDIDATE_038.md): три продуктовые правки и две визуальные/геометрические матрицы. №037 остаётся последней зелёной общей базой до проверки. Нового APK нет.
+Точный исходник `287b4695ef39edacc0f7ad9635cdb2a666982c68`: [50109089267](https://github.com/turrope13/DALVETER/actions/runs/50109089267/attempts/1), 1534 PASS / 4 FAIL / 1 SKIP, Lint 0 ошибок. Четыре тайм-аута Compose при запуске тестовых экранов; расследование открыто. Повтор Android-задачи на том же SHA запущен без изменений. №037 остаётся последней полностью подтверждённой базой. APK/AAB не создавались.
+
+[Отчёт №038](reports/2026-12-17_PARALLEL_PRODUCT_CANDIDATE_038.md). Отдельные кандидаты: [контраст приветствия #288](https://github.com/turrope13/DALVETER/pull/288), [погода #287](https://github.com/turrope13/DALVETER/pull/287), [обрезка «Пауза» #286](https://github.com/turrope13/DALVETER/pull/286), [визуальная галерея](https://github.com/turrope13/DALVETER/blob/6335f8b784050739b6a7d158ffa4b2887cf474f1/research/visual/gallery/README.md).
 
 ---
 
