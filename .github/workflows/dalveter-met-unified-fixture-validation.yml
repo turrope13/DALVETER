@@ -6,6 +6,7 @@ on:
       - '.github/workflows/dalveter-met-unified-fixture-validation.yml'
       - 'scripts/local/Unified011Checks.kt'
       - 'scripts/local/Unified012Checks.kt'
+      - 'scripts/local/check-unified-011.sh'
 permissions:
   contents: read
 jobs:
