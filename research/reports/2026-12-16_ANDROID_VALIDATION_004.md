@@ -1,3 +1,0 @@
-# ANDROID-VALIDATION-004
-
-Run 49722550566: assembleDebug PASS 4m26s, verified all four pinned SDKs PASS, APK SHA256 4f6476a7fb99080beffd2bee22180f69455ab35654f34b9efa7875798f47e137. Android tests BLOCKED before execution by HTTP 429 on org.robolectric:nativeruntime-dist-compat:1.0.16. CI now selects fixed Google Maven Central mirror via opt-in environment flag; default local repositories unchanged. Separate persistent SDK and Gradle dependency caches, SDK hashes revalidated every run. Cache and upload actions pinned to verified release commit SHA (v4.2.3 and v4.6.2). Diagnostic APK with SHA256 and commit, XML reports retained 3 days when present. No test disabled. New run pending. Native AI and physical device NOT_RUN; original UI assertion unresolved.

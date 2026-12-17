@@ -1,7 +1,0 @@
-# DALVETER — candidate 022: Planner creation retry receipt
-
-Based on #195 docs `75f191330a2642863f78ee82bae07bb3e01b5f58`, verified product `ca8e53080744a9e956d3716e7deef34b51b8c7a5`. Five exact donor paths from [#196](https://github.com/turrope13/DALVETER/pull/196), no temporary workflow. All app/test donor bytes match `49bfcc90957fde59bab75a8e4324c4f6cbfaf229` and target evidence; parent PlannerScreen `dd65ebedc051da58ef542ff42eaf2b0b8707c9e4` matches #195, so the #189 duration fix is retained. [Targeted PASS](https://github.com/turrope13/DALVETER/actions/runs/49973913166/job/154038592092): four repository scenarios and one actual PlannerScreen Compose scenario, source compiled. [Donor report](2026-12-17_PLANNER_CREATION_RETRY_RECEIPT_001.md).
-
-Under creation retry, the previous saved row may be recognized only by a matching exact editable creation payload (normalized text, status/place/kit membership, and ordered checklist title/type/completion). Identical retry can confirm the previous row; a changed retry fails closed, leaving the previous row untouched and not creating a duplicate. A polite inline status keeps the editor on screen so the changed text can be copied. No automatic overwrite, retry or user-data mutation in testing; cancellation propagates. No schema, storage, provider, permissions or main changes.
-
-**PENDING** one guarded full package-free Android JVM/Lint and host on the exact combined source, only one literal existing push ref added. No device/native, APK/AAB, costs, merge or release.
