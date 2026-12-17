@@ -6,6 +6,7 @@ on:
       - 'app/src/main/java/ru/dikora/app/data/journal/JournalDashboard.kt'
       - 'app/src/main/java/ru/dikora/app/data/journal/JournalDurationSummary.kt'
       - 'scripts/local/JournalDurationSummaryChecks.kt'
+      - 'scripts/local/check-journal-duration-summary.sh'
       - '.github/workflows/dalveter-journal-duration-streaming.yml'
 permissions:
   contents: read
@@ -23,10 +24,7 @@ jobs:
           set -euo pipefail
           git rev-parse HEAD
           kotlinc -version
-          root=app/src/main/java/ru/dikora/app/data/journal
-          python3 scripts/local/extract-journal-models.py "$root/JournalDatabase.kt" "$RUNNER_TEMP/JournalModels.kt"
-          kotlinc -jvm-target 17 "$root/JournalDurationSummary.kt" "$root/FishingResultSelection.kt" "$RUNNER_TEMP/JournalModels.kt" 'scripts/local/JournalDurationSummaryChecks.kt' -include-runtime -d "$RUNNER_TEMP/journal-duration.jar"
-          java -jar "$RUNNER_TEMP/journal-duration.jar"
+          bash scripts/local/check-journal-duration-summary.sh
       - name: Verify no APK or AAB
         if: always()
         shell: bash
