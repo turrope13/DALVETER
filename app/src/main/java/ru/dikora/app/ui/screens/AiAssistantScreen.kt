@@ -86,6 +86,7 @@ import ru.dikora.app.data.ai.AiLoadResult
 import ru.dikora.app.data.ai.AiMessage
 import ru.dikora.app.data.ai.AiMessageRole
 import ru.dikora.app.data.ai.AiMode
+import ru.dikora.app.data.ai.AiPreferences
 import ru.dikora.app.data.ai.AiModule
 import ru.dikora.app.data.ai.AiRepository
 import ru.dikora.app.data.ai.AiSource
@@ -521,11 +522,11 @@ fun AiAssistantScreen(
         confirmButton = { TextButton(onClick = { runWrite({ repository.clearHistory() }) { drafts = emptyMap(); selectedConversationId = null; showClearHistory = false; showHistory = false } }) { Text("Очистить историю") } },
         dismissButton = { TextButton(onClick = { showClearHistory = false }) { Text("Отмена") } })
 
-    if (showPrivacy) AiPrivacyDialog(current?.preferences, onDismiss = { showPrivacy = false }) { changed ->
-        runWrite({ repository.updatePreferences { changed } })
+    if (showPrivacy) AiPrivacyDialog(current?.preferences, onDismiss = { showPrivacy = false }) { opened, changed ->
+        runWrite({ repository.updatePreferences { latest -> latest.mergePrivacyDialog(opened, changed) } })
     }
-    if (showAiSettings) AiProviderSettingsDialog(current?.preferences, onDismiss = { showAiSettings = false }) { changed ->
-        runWrite({ repository.updatePreferences { changed } })
+    if (showAiSettings) AiProviderSettingsDialog(current?.preferences, onDismiss = { showAiSettings = false }) { opened, changed ->
+        runWrite({ repository.updatePreferences { latest -> latest.mergeProviderDialog(opened, changed) } })
     }
     if (showInsights) AlertDialog(onDismissRequest = { showInsights = false }, title = { Text("Аналитика DALVETER") },
         text = { Column(Modifier.heightIn(max = 520.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -548,8 +549,40 @@ fun AiAssistantScreen(
         dismissButton = { TextButton(onClick = { loadInsights() }) { Text("Обновить") } })
 }
 
+// Called with fresh persisted preferences inside the repository's synchronized update.
+private fun AiPreferences.mergePrivacyDialog(opened: AiPreferences, draft: AiPreferences): AiPreferences {
+    val (personal, modules) = mergeAiDialogSetting(
+        opened.usePersonalData to opened.enabledModules,
+        draft.usePersonalData to draft.enabledModules,
+        usePersonalData to enabledModules,
+    )
+    return copy(usePersonalData = personal, enabledModules = modules)
+}
+
+private fun AiPreferences.mergeProviderDialog(opened: AiPreferences, draft: AiPreferences): AiPreferences {
+    val (cloud, key) = mergeAiDialogSetting(
+        opened.isCloudConsentGranted to opened.userCloudApiKey,
+        draft.isCloudConsentGranted to draft.userCloudApiKey,
+        isCloudConsentGranted to userCloudApiKey,
+    )
+    return copy(
+        providerMode = mergeAiDialogSetting(opened.providerMode, draft.providerMode, providerMode),
+        downloadOverWifiOnly = mergeAiDialogSetting(opened.downloadOverWifiOnly, draft.downloadOverWifiOnly, downloadOverWifiOnly),
+        isCloudConsentGranted = cloud,
+        userCloudApiKey = key,
+    )
+}
+
+private fun <T> mergeAiDialogSetting(opened: T, draft: T, persisted: T): T {
+    if (draft == opened) return persisted
+    require(persisted == opened || persisted == draft) {
+        "Настройки AI изменились после открытия. Откройте окно заново и повторите действие."
+    }
+    return draft
+}
+
 @Composable
-private fun AiPrivacyDialog(preferences: ru.dikora.app.data.ai.AiPreferences?, onDismiss: () -> Unit, onChange: (ru.dikora.app.data.ai.AiPreferences) -> Unit) {
+private fun AiPrivacyDialog(preferences: AiPreferences?, onDismiss: () -> Unit, onChange: (AiPreferences, AiPreferences) -> Unit) {
     if (preferences == null) return
     var local by remember(preferences) { mutableStateOf(preferences) }
     fun moduleDescription(module: AiModule): String = when (module) {
@@ -628,16 +661,16 @@ private fun AiPrivacyDialog(preferences: ru.dikora.app.data.ai.AiPreferences?, o
                 Text("Режимы и быстрые действия не обходят эти разрешения. SAFETY-контакты и точные координаты не включаются в общие ответы; если контекст не разрешён, помощник сообщит об этом.", style = MaterialTheme.typography.bodySmall)
             }
         },
-        confirmButton = { TextButton(onClick = { onChange(local); onDismiss() }) { Text("Сохранить локально") } },
+        confirmButton = { TextButton(onClick = { onChange(preferences, local); onDismiss() }) { Text("Сохранить локально") } },
         dismissButton = { TextButton(onClick = onDismiss) { Text("Отмена") } }
     )
 }
 
 @Composable
 private fun AiProviderSettingsDialog(
-    preferences: ru.dikora.app.data.ai.AiPreferences?,
+    preferences: AiPreferences?,
     onDismiss: () -> Unit,
-    onChange: (ru.dikora.app.data.ai.AiPreferences) -> Unit
+    onChange: (AiPreferences, AiPreferences) -> Unit
 ) {
     if (preferences == null) return
     var local by remember(preferences) { mutableStateOf(preferences) }
@@ -1018,7 +1051,7 @@ private fun AiProviderSettingsDialog(
         },
         confirmButton = {
             TextButton(onClick = {
-                onChange(local)
+                onChange(preferences, local)
                 onDismiss()
             }) {
                 Text("Сохранить")
