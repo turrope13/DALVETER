@@ -172,9 +172,14 @@ private fun FieldCoordinateConverter() {
     val clipboard = LocalClipboardManager.current
     FieldNumericInput(latitude, { latitude = it }, "Широта, десятичные градусы")
     FieldNumericInput(longitude, { longitude = it }, "Долгота, десятичные градусы")
-    val coordinates = (CoordinateValidator.parse(latitude, longitude) as? CoordinateInputResult.Valid)?.coordinates
+    val input = CoordinateValidator.parse(latitude, longitude)
+    val coordinates = (input as? CoordinateInputResult.Valid)?.coordinates
     if (coordinates == null) {
-        Text("Введите обе координаты. Отрицательные значения соответствуют югу и западу.", style = MaterialTheme.typography.bodySmall)
+        if (input is CoordinateInputResult.Invalid) {
+            Text(input.message, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+        } else {
+            Text("Введите обе координаты. Отрицательные значения соответствуют югу и западу.", style = MaterialTheme.typography.bodySmall)
+        }
     } else {
         CoordinateDisplayFormat.entries.forEach { format ->
             val result = PlaceCoordinateFormatter.format(coordinates.latitude, coordinates.longitude, format)
@@ -312,21 +317,26 @@ private fun FieldBudgetCalculator() {
     var reserve by rememberSaveable { mutableStateOf("0") }
     var participants by rememberSaveable { mutableStateOf("1") }
     Text("Плановые расходы в рублях. Пустая категория считается нулём; суммы не сохраняются в журнале.", style = MaterialTheme.typography.bodySmall)
-    FieldNumericInput(budget, { budget = it }, "Планируемый бюджет, ₽")
-    FieldNumericInput(transport, { transport = it }, "Транспорт, ₽")
-    FieldNumericInput(food, { food = it }, "Продукты, ₽")
-    FieldNumericInput(gear, { gear = it }, "Снаряжение, ₽")
-    FieldNumericInput(stay, { stay = it }, "Проживание, ₽")
-    FieldNumericInput(other, { other = it }, "Прочее, ₽")
-    FieldNumericInput(reserve, { reserve = it }, "Резерв на непредвиденные расходы, %")
-    FieldNumericInput(participants, { participants = it }, "Количество участников")
+    FieldBudgetInput(budget, { budget = it }, "Планируемый бюджет, ₽")
+    FieldBudgetInput(transport, { transport = it }, "Транспорт, ₽")
+    FieldBudgetInput(food, { food = it }, "Продукты, ₽")
+    FieldBudgetInput(gear, { gear = it }, "Снаряжение, ₽")
+    FieldBudgetInput(stay, { stay = it }, "Проживание, ₽")
+    FieldBudgetInput(other, { other = it }, "Прочее, ₽")
+    FieldBudgetInput(reserve, { reserve = it }, "Резерв на непредвиденные расходы, %")
+    FieldBudgetInput(participants, { participants = it }, "Количество участников")
+    val categories = listOf(transport, food, gear, stay, other)
+    val tooLong = (categories + listOf(budget, reserve, participants)).any { it.length > FIELD_BUDGET_INPUT_LIMIT }
     val planned = parseFieldMoneyKopecks(budget)
-    val costs = listOf(transport, food, gear, stay, other).map { if (it.isBlank()) 0L else parseFieldMoneyKopecks(it) }
+    val costs = categories.map { if (it.isBlank()) 0L else parseFieldMoneyKopecks(it) }
     val reservePercent = reserve.toIntOrNull()
     val people = participants.toIntOrNull()
-    val estimate = if (planned != null && costs.all { it != null } && reservePercent != null && people != null)
+    val estimate = if (!tooLong && planned != null && costs.all { it != null } && reservePercent != null && people != null)
         estimateFieldGroupBudget(planned, costs.filterNotNull(), reservePercent, people) else null
-    if (estimate == null) {
+    if (tooLong) {
+        Text("Слишком длинное значение. Проверь вставленные суммы и числа.", style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.error)
+    } else if (estimate == null) {
         Text("Введите неотрицательные суммы с точностью до двух знаков после запятой, резерв 0–100% и 1–100 участников.", style = MaterialTheme.typography.bodySmall)
     } else {
         Text("Расходы без резерва: ${formatFieldMoney(estimate.baseKopecks)}")
@@ -344,6 +354,16 @@ private fun FieldBudgetCalculator() {
         Text("Резерв не является фактически потраченной суммой.", style = MaterialTheme.typography.bodySmall)
         TextButton(onClick = { budget = ""; transport = ""; food = ""; gear = ""; stay = ""; other = ""; reserve = "0"; participants = "1" }) { Text("Очистить расчёт") }
     }
+}
+
+private const val FIELD_BUDGET_INPUT_LIMIT = 64
+
+@Composable
+private fun FieldBudgetInput(value: String, onChange: (String) -> Unit, label: String) {
+    // Preserve one extra character as an invalid-length marker instead of calculating a valid prefix.
+    OutlinedTextField(value, { onChange(it.take(FIELD_BUDGET_INPUT_LIMIT + 1)) },
+        label = { Text(label) }, singleLine = true, isError = value.length > FIELD_BUDGET_INPUT_LIMIT,
+        modifier = Modifier.fillMaxWidth())
 }
 
 @Composable

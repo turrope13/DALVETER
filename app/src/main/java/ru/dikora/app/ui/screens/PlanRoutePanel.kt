@@ -21,6 +21,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import ru.dikora.app.data.map.RouteStore
 import ru.dikora.app.data.map.SavedRoute
+import ru.dikora.app.data.planner.SharedPreferencesPlannerStorage
 import ru.dikora.app.data.search.filterSavedRoutes
 import ru.dikora.app.data.search.routePickerPage
 import ru.dikora.app.data.search.GLOBAL_SEARCH_QUERY_LIMIT
@@ -35,6 +36,7 @@ fun PlanRoutePanel(planId: String, editable: Boolean = false, planMinutes: Int? 
 private fun PlanRoutePanelContent(planId: String, editable: Boolean, planMinutes: Int?) {
     val context = LocalContext.current
     val store = remember(context) { RouteStore(context) }
+    val plannerStorage = remember(context) { SharedPreferencesPlannerStorage(context) }
     val scope = rememberCoroutineScope()
     var routes by remember(planId) { mutableStateOf<List<SavedRoute>?>(null) }
     var linkedId by remember(planId) { mutableStateOf<String?>(null) }
@@ -63,7 +65,7 @@ private fun PlanRoutePanelContent(planId: String, editable: Boolean, planMinutes
         busy = true
         scope.launch {
             try {
-                val result = withContext(Dispatchers.IO) { store.changePlanLink(planId, expected, id).getOrThrow() }
+                val result = withContext(Dispatchers.IO) { store.changePlanLinkForExistingPlan(plannerStorage, planId, expected, id).getOrThrow() }
                 routes = result.routes
                 linkedId = result.linkedRouteId; choosing = false; error = null
             } catch (e: kotlinx.coroutines.CancellationException) { throw e }
