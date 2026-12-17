@@ -1,0 +1,109 @@
+name: DALVETER official Mapsforge regional file host proof
+on:
+  push:
+    branches: [validation/mapsforge-region-source-proof-20261217]
+    paths: ['.github/workflows/dalveter-map-region-source-proof.yml']
+permissions:
+  contents: read
+jobs:
+  host-proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 59b487806d0c32ae33621f2a1f465e4b74a43875
+          persist-credentials: false
+      - name: One bounded official regional file and exact host parser
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = '59b487806d0c32ae33621f2a1f465e4b74a43875'
+          bash scripts/local/check-map-import-copy.sh
+          scratch="$(mktemp -d)"
+          trap 'rm -rf -- "$scratch"' EXIT
+          cat > "$scratch/MapCheck.kt" <<'KOTLIN'
+          package ru.dikora.app.data.map
+          import java.io.File
+          fun main(args: Array<String>) {
+              val prefix = File(args.single()).inputStream().use(::readFilePrefix)
+              check(prefix.size == 24)
+              println("exact_app_prefix=PASS")
+          }
+          private fun readFilePrefix(source: java.io.InputStream) = readMapsforgePrefix(source)
+          KOTLIN
+          kotlinc -jvm-target 17 app/src/main/java/ru/dikora/app/data/map/MapsforgePrefix.kt "$scratch/MapCheck.kt" -include-runtime -d "$scratch/probe.jar"
+          url='https://download.mapsforge.org/maps/v5/russia/kaliningrad.map'
+          status="$(curl -q --silent --show-error --fail --proto '=https' --tlsv1.2 --retry 0 --connect-timeout 12 --max-time 100 --max-filesize 60000000 --header 'Accept-Encoding: identity' --dump-header "$scratch/headers" --write-out '%{http_code}' --output "$scratch/sample.map" "$url")"
+          test "$status" = 200
+          java -jar "$scratch/probe.jar" "$scratch/sample.map"
+          python3 - "$scratch/sample.map" "$scratch/headers" <<'PY'
+          import base64, hashlib, pathlib, re, struct, sys
+          p=pathlib.Path(sys.argv[1])
+          size=p.stat().st_size
+          assert 0 < size <= 60_000_000
+          headers={}
+          for line in pathlib.Path(sys.argv[2]).read_bytes().splitlines():
+              if b":" in line:
+                  k,v=line.split(b":",1); headers[k.lower()]=v.strip()
+          assert b"content-length" not in headers or int(headers[b"content-length"]) == size
+          sha=hashlib.sha256()
+          with p.open("rb") as f:
+              while chunk := f.read(1024*1024): sha.update(chunk)
+          digest=None
+          for k in (b"content-digest", b"digest"):
+              m=re.search(rb"(?:^|,\s*)sha-256\s*=\s*:?([A-Za-z0-9+/]+={0,2}):?",headers.get(k,b""),re.I)
+              if m:
+                  digest=base64.b64decode(m[1],validate=True)
+                  assert digest == sha.digest()
+          with p.open("rb") as f:
+              assert f.read(20) == b"mapsforge binary OSM"
+              header_len=struct.unpack(">i",f.read(4))[0]
+              assert 70 <= header_len <= 1_000_000 and header_len+24 < size
+              h=f.read(header_len)
+          idx=0
+          def get(fmt):
+              global idx
+              val=struct.unpack_from(">"+fmt,h,idx)
+              idx+=struct.calcsize(">"+fmt)
+              return val if len(val)>1 else val[0]
+          def string():
+              global idx
+              n=0
+              for s in range(0,35,7):
+                  b=get("B")
+                  n|=(b&127)<<s
+                  if not b&128: break
+              else: raise ValueError("invalid string size prefix")
+              assert n<=len(h)-idx
+              out=h[idx:idx+n].decode("utf-8");idx+=n
+              return out
+          version,declared,created,lat0,lon0,lat1,lon1,tile=get("iqqiiiih")
+          assert version == 5 and declared == size and created > 0
+          assert -90_000_000<=lat0<lat1<=90_000_000 and -180_000_000<=lon0<lon1<=180_000_000
+          assert tile==256 and string()=="Mercator"
+          flags=get("B")
+          if flags&64: get("ii")
+          if flags&32: get("B")
+          if flags&16: string()
+          comment=string() if flags&8 else ""
+          if flags&4: string()
+          for _ in range(2):
+              n=get("H")
+              for _ in range(n): string()
+          intervals=get("B")
+          assert 1<=intervals<=23
+          prev_end=24+header_len
+          prev_z=-1
+          for _ in range(intervals):
+              base_z,z0,z1,start,length=get("BBBqq")
+              assert prev_z<z0<=base_z<=z1<=22
+              assert prev_end<=start and length>0 and start+length<=size
+              prev_z=z1;prev_end=start+length
+          assert idx==len(h) and prev_end==size
+          print("official_download_HTTP=200 bytes="+str(size))
+          print("aggregate_sha256="+sha.hexdigest())
+          print("official_digest_header="+("verified_sha256" if digest else "not_provided_as_sha256"))
+          print("header=PASS version=5 bbox_valid=true file_size_matches=true zoom_intervals="+str(intervals)+" bounded_subfiles=true")
+          print("embedded_comment="+("present_with_OpenStreetMap_marker" if "openstreetmap" in comment.lower() else "present_without_OpenStreetMap_marker" if comment.strip() else "absent"))
+          PY
