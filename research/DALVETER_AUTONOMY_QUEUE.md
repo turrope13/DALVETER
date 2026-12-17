@@ -1,3 +1,8 @@
+## Проверенная база №046
+
+- `0599cfb50db197d5acac76574517c37b78db73ab`, [#343](https://github.com/turrope13/DALVETER/pull/343): [точный повтор CI](https://github.com/turrope13/DALVETER/actions/runs/50160035961/attempts/2) 1614 PASS / 1 SKIP; историю тайм-аутов сохранять.
+- №047 `f4181f16daf832d8e7a823c9005f207677eabf6f` [#346](https://github.com/turrope13/DALVETER/pull/346), [CI 50165275788](https://github.com/turrope13/DALVETER/actions/runs/50165275788) `in_progress`. #345 отдельный донор, полный диалог NOT_RUN.
+
 ## Проверенная база №045
 
 - `628d04c328604d2760a4b870729941b4b58c937a` [#338](https://github.com/turrope13/DALVETER/pull/338): [CI](https://github.com/turrope13/DALVETER/actions/runs/50156783382) 1611 PASS / 1 SKIP.
