@@ -1,0 +1,16 @@
+{
+  "agent_servers": {
+    "DALVETER Navigation fixture": {
+      "command": "/usr/bin/python3",
+      "args": ["/workspaces/DALVETER/.devcontainer/agent-studio/acp-fixture.py", "NAVIGATION"],
+      "use_idea_mcp": false,
+      "use_custom_mcp": false
+    },
+    "DALVETER Backup fixture": {
+      "command": "/usr/bin/python3",
+      "args": ["/workspaces/DALVETER/.devcontainer/agent-studio/acp-fixture.py", "BACKUP"],
+      "use_idea_mcp": false,
+      "use_custom_mcp": false
+    }
+  }
+}
