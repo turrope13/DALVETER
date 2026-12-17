@@ -1,0 +1,30 @@
+name: DALVETER native model diagnostic syntax only
+on:
+  push:
+    branches: [validation/native-model-log-privacy-syntax-20261217]
+    paths: ['.github/workflows/dalveter-native-model-log-syntax.yml']
+permissions:
+  contents: read
+jobs:
+  cpp-source-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 13a5ccbb5fb2d9c856b598367127888ee0eafc45
+          persist-credentials: false
+      - name: Syntax only against verified pinned public upstream headers
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = '13a5ccbb5fb2d9c856b598367127888ee0eafc45'
+          bash scripts/ci/provision-llama-source.sh
+          jdk="${JAVA_HOME_17_X64:?need runner JDK 17}"
+          dir=app/src/main/cpp
+          clang++ --version | head -n1
+          clang++ -std=c++17 -fsyntax-only -I "$jdk/include" -I "$jdk/include/linux" -I "$dir/llama.cpp/include" -I "$dir/llama.cpp/ggml/include" "$dir/llama_jni.cpp"
+          echo "Exact host JNI translation unit syntax PASS (not linked or executed)"
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          rm -rf -- "$dir/llama.cpp"
