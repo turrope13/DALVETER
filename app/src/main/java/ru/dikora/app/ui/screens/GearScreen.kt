@@ -119,7 +119,6 @@ import ru.dikora.app.ui.components.LocalExportButton
 import ru.dikora.app.data.gear.GearSnapshot
 import ru.dikora.app.data.gear.GearSort
 import ru.dikora.app.data.gear.filterGear
-import ru.dikora.app.data.gear.editorToken
 import ru.dikora.app.data.gear.gearPage
 import ru.dikora.app.data.gear.reviewGearAttention
 import ru.dikora.app.data.gear.GearAttentionReason
@@ -178,6 +177,7 @@ fun GearScreen(
     var editingKitId by rememberSaveable { mutableStateOf<String?>(null) }
     val editingKit = snapshot?.kits?.singleOrNull { it.id == editingKitId }
     var creatingKit by rememberSaveable { mutableStateOf(false) }
+    val kitDraftRetention = rememberGearKitDraftRetention()
     var deletingKit by remember { mutableStateOf<GearKit?>(null) }
     var query by rememberSaveable { mutableStateOf("") }
     var direction by rememberSaveable { mutableStateOf<GearDirection?>(null) }
@@ -610,21 +610,33 @@ fun GearScreen(
             }
         )
     }
-    if (creatingKit && snapshot != null && loadError == null) {
+    kitDraftRetention.Content(GEAR_KIT_NEW_DRAFT_KEY, creatingKit && snapshot != null && loadError == null) {
+        fun closeEditor() {
+            kitDraftRetention.discard(GEAR_KIT_NEW_DRAFT_KEY)
+            creatingKit = false
+        }
         GearKitEditorDialog(
             initial = null,
             items = items,
-            onDismiss = { creatingKit = false },
-            onSave = { draft -> runMutation({ repository.saveKit(draft).getOrThrow() }) { creatingKit = false } }
+            onDismiss = ::closeEditor,
+            onSave = { draft -> runMutation({ repository.saveKit(draft).getOrThrow() }, ::closeEditor) }
         )
     }
-    editingKit?.takeIf { loadError == null }?.let { kit ->
-        GearKitEditorDialog(
-            initial = kit,
-            items = items,
-            onDismiss = { editingKitId = null },
-            onSave = { draft -> runMutation({ repository.saveKit(draft).getOrThrow() }) { editingKitId = null } }
-        )
+    editingKitId?.let { id ->
+        val draftKey = gearKitEditDraftKey(id)
+        kitDraftRetention.Content(draftKey, editingKit != null && loadError == null) {
+            val kit = checkNotNull(editingKit)
+            fun closeEditor() {
+                kitDraftRetention.discard(draftKey)
+                editingKitId = null
+            }
+            GearKitEditorDialog(
+                initial = kit,
+                items = items,
+                onDismiss = ::closeEditor,
+                onSave = { draft -> runMutation({ repository.saveKit(draft).getOrThrow() }, ::closeEditor) }
+            )
+        }
     }
     deletingKit?.takeIf { loadError == null }?.let { kit ->
         AlertDialog(
@@ -1230,9 +1242,10 @@ private fun GearKitEditorDialog(
     onDismiss: () -> Unit,
     onSave: (GearKitDraft) -> Unit
 ) {
-    val expectedToken = rememberSaveable(initial?.id) { initial?.editorToken().orEmpty() }.takeIf { it.isNotEmpty() }
-    var name by rememberSaveable(initial?.id) { mutableStateOf(initial?.name.orEmpty()) }
-    var selectedItemIds by rememberSaveable(initial?.id, stateSaver = listSaver<Set<String>, String>(save = { it.toList() }, restore = { it.toSet() })) { mutableStateOf(initial?.itemIds?.toSet().orEmpty()) }
+    val draft = rememberGearKitEditorDraft(initial)
+    val expectedToken = draft.expectedToken
+    var name by draft.name
+    var selectedItemIds by draft.selectedItemIds
     val selectableItems = remember(items) { items.groupBy { it.id }.values.mapNotNull { rows -> rows.singleOrNull()?.takeIf { it.id.isNotBlank() } } }
     val missingSelectedIds = selectedItemIds - selectableItems.mapTo(hashSetOf()) { it.id }
     var itemQuery by rememberSaveable(initial?.id) { mutableStateOf("") }
