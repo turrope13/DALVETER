@@ -1,0 +1,84 @@
+name: DALVETER PixelCopy Gradle task graph only
+on:
+  push:
+    branches: [validation/dot-mapsforge-pixelcopy-graph-only-20261217]
+    paths:
+      - '.github/workflows/dalveter-mapsforge-pixelcopy-task-graph.yml'
+permissions:
+  contents: read
+jobs:
+  dry-graph-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Check exact original subject and Android host
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = '704c53c54d4b5069e19b7aab90de4c8905c05a91'
+          git diff --exit-code '704c53c54d4b5069e19b7aab90de4c8905c05a91' HEAD -- app gradle gradle.properties build.gradle.kts settings.gradle.kts
+          sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          test -f "$sdk/platforms/android-35/android.jar" || { echo BLOCKED_ANDROID_PLATFORM_35_UNAVAILABLE; exit 1; }
+          java -version
+      - name: Reproduce original dry-run without executing any tasks
+        shell: bash
+        run: |
+          set -euo pipefail
+          trap 'git restore --source=HEAD -- app/build.gradle.kts' EXIT
+          cat >> app/build.gradle.kts <<'GRADLE'
+          // Local-runner-only overlay; not a committed build configuration change.
+          android {
+              defaultConfig { testInstrumentationRunner = "ru.dikora.app.diagnostics.MapsforgeWindowPixelCopyInstrumentation" }
+              sourceSets.getByName("androidTest").setRoot("src/dalveterPixelCopyAndroidTest")
+              sourceSets.getByName("androidTest").java.setSrcDirs(listOf("src/dalveterPixelCopyAndroidTest/java"))
+          }
+          GRADLE
+          args=(--no-daemon --console=plain -PdalveterNativeAi=false :app:assembleDebug :app:assembleDebugAndroidTest)
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/task-graph.txt"
+          python3 - "$RUNNER_TEMP/task-graph.txt" <<'PY'
+          import json,re,sys
+          from pathlib import Path
+          lines=Path(sys.argv[1]).read_text(encoding="utf-8").splitlines()
+          grammar=re.compile(r"((?::[A-Za-z0-9_-]+)*:[A-Za-z][A-Za-z0-9_]*)[ \t]+SKIPPED")
+          # Same broad classifier as #206, used only to explain its result.
+          legacy=re.compile(r"^:[^ ]*:(assemble[^ ]*Release|bundle[^ ]*|publish[^ ]*|install[^ ]*|sign[^ ]*Release|package[^ ]*Release)[ \t]",re.I)
+          ids=[]
+          matches=[]
+          for line in lines:
+              m=grammar.fullmatch(line)
+              if m:
+                  ids.append(m.group(1))
+                  if legacy.search(line): matches.append(m.group(1))
+              elif line.startswith(":") or legacy.search(line):
+                  raise SystemExit("BLOCKED_TASK_LINE_OUTSIDE_DRY_RUN_GRAMMAR")
+          if len(ids)>420 or len(set(ids))!=len(ids) or not {":app:assembleDebug",":app:assembleDebugAndroidTest"}<=set(ids):
+              raise SystemExit("BLOCKED_INCOMPLETE_OR_AMBIGUOUS_DRY_GRAPH")
+          classes={k:[] for k in ("intermediate_debug_class_jar","strict_release_task","app_bundle_task",
+                                  "installed_package_task","sign_package_task","unclassified_legacy_match",
+                                  "expected_debug_package_task")}
+          for task in ids:
+              name=task.rsplit(":",1)[1]
+              if re.fullmatch(r"bundleDebug(?:AndroidTest)?ClassesTo(?:Runtime|Compile)Jar",name):
+                  classes["intermediate_debug_class_jar"].append(task)
+              if re.search(r"(?i)release",name):
+                  classes["strict_release_task"].append(task)
+              if re.fullmatch(r"bundle(?:Debug|Release|[A-Z][a-z0-9_]*?(?:Debug|Release))",name) or re.fullmatch(r"(?:package|sign|finalize)\w*Bundle",name):
+                  classes["app_bundle_task"].append(task)
+              if name.startswith("install"):
+                  classes["installed_package_task"].append(task)
+              if re.fullmatch(r"sign(?:Debug|Release)(?:Bundle|Apk|AndroidTest)?|sign[A-Z][A-Za-z0-9]*(?:Bundle|Apk)",name):
+                  classes["sign_package_task"].append(task)
+              if name in {"packageDebug","packageDebugAndroidTest"}:
+                  classes["expected_debug_package_task"].append(task)
+              if task in matches and not any(task in v for k,v in classes.items() if k!="unclassified_legacy_match"):
+                  classes["unclassified_legacy_match"].append(task)
+          if len(matches)>40 or any(len(v)>40 for v in classes.values()):
+              raise SystemExit("BLOCKED_DIAGNOSTIC_TASK_OUTPUT_LIMIT")
+          print("PIXELCOPY_DRY_GRAPH "+json.dumps({"count":len(ids),"legacy_guard_matching_ids":matches,**classes},sort_keys=True))
+          PY
