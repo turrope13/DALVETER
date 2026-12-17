@@ -142,7 +142,7 @@ fun SafetyScreen(
     var showPlanForm by rememberSaveable { mutableStateOf(false) }
     var contactToEdit by remember { mutableStateOf<SafetyContact?>(null) }
     var showContactForm by remember { mutableStateOf(false) }
-    var checklistItemToEdit by remember { mutableStateOf<Pair<SafetyChecklistKind, SafetyChecklistItem>?>(null) }
+    var checklistItemToEdit by rememberSafetyChecklistEditSelection(repository)
     var checklistToAdd by rememberSaveable { mutableStateOf<SafetyChecklistKind?>(null) }
     var restoreBaseline by remember { mutableStateOf<List<SafetyChecklistGroup>?>(null) }
     var showReminderExplanation by remember { mutableStateOf(false) }
@@ -601,7 +601,7 @@ private fun ColumnScope.ChecklistsSection(groups: List<SafetyChecklistGroup>, bu
 
 @Composable
 private fun SafetyChecklistTextDialog(title: String, label: String, initial: String = "", onDismiss: () -> Unit, onSave: (String) -> Unit) {
-    var text by rememberSaveable(title, initial) { mutableStateOf(initial) }
+    var text by rememberSafetyChecklistDraftText(title, initial)
     AlertDialog(onDismissRequest = onDismiss, title = { Text(title) }, text = { DikoraInputField(text, { text = it }, label = label, singleLine = true) },
         confirmButton = { TextButton(onClick = { if (text.isNotBlank()) onSave(text) }) { Text("Сохранить") } },
         dismissButton = { TextButton(onClick = onDismiss) { Text("Отмена") } })
