@@ -1,24 +1,22 @@
 package ru.dikora.app.ui
 
 import android.content.Context
-import androidx.activity.ComponentActivity
+import android.widget.Toast
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
-import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.hasText
-import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.Density
 import androidx.test.core.app.ApplicationProvider
-import kotlinx.coroutines.test.StandardTestDispatcher
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -27,18 +25,20 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
-import org.robolectric.shadows.ShadowToast
+import org.robolectric.annotation.Implementation
+import org.robolectric.annotation.Implements
+import org.robolectric.annotation.Resetter
+import java.util.concurrent.atomic.AtomicReference
 import ru.dikora.app.DikoraApp
 import ru.dikora.app.data.LocalStore
 import ru.dikora.app.data.backup.LocalRestoreWriteBarrier
 
-@OptIn(ExperimentalTestApi::class)
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34])
+@Config(sdk = [34], shadows = [FirstRunToastProbe::class])
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class WelcomeSaveFeedbackTest {
     @get:Rule
-    val compose = createAndroidComposeRule<ComponentActivity>(effectContext = StandardTestDispatcher())
+    val compose = createComposeRule()
 
     @Test
     fun blockedGuestSaveStaysOnWelcomeWithReadableRetryThenConfirmedSaveOpensHome() {
@@ -60,7 +60,7 @@ class WelcomeSaveFeedbackTest {
         checkNotNull(LocalRestoreWriteBarrier.instance.tryExclusive()).use {
             guest.performScrollTo().assertIsEnabled().performClick()
             compose.waitUntil(15_000) {
-                ShadowToast.getTextOfLatestToast() == previousToast ||
+                FirstRunToastProbe.latest.get() == previousToast ||
                     compose.onAllNodesWithText(inline).fetchSemanticsNodes().isNotEmpty()
             }
             assertFalse(store.hasCompletedWelcome)
@@ -76,5 +76,30 @@ class WelcomeSaveFeedbackTest {
         assertTrue(store.hasCompletedWelcome)
         compose.onNodeWithText(inline).assertDoesNotExist()
         compose.onNodeWithText(guestLabel).assertDoesNotExist()
+    }
+}
+
+/** Record the legacy path without depending on Robolectric Compose's IO continuation Looper. */
+@Implements(Toast::class)
+class FirstRunToastProbe {
+    @Implementation
+    protected fun __constructor__(context: Context) = Unit
+
+    @Implementation
+    protected fun show() = Unit
+
+    companion object {
+        val latest = AtomicReference<String?>(null)
+
+        @JvmStatic
+        @Implementation
+        protected fun makeText(context: Context, text: CharSequence, duration: Int): Toast {
+            latest.set(text.toString())
+            return Toast(context)
+        }
+
+        @JvmStatic
+        @Resetter
+        fun reset() { latest.set(null) }
     }
 }
