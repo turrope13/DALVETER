@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx xmlns="http://www.topografix.com/GPX/1/1" version="1.1" creator="DALVETER Synthetic Test">
+  <rte>
+    <name>DV-SYNTHETIC-GPX-ROUTE</name>
+    <rtept lat="64.5000" lon="50.0000"><name>DV-SYNTH-A</name></rtept>
+    <rtept lat="64.5100" lon="50.0150"><name>DV-SYNTH-B</name></rtept>
+    <rtept lat="64.5225" lon="50.0200"><name>DV-SYNTH-C</name></rtept>
+  </rte>
+</gpx>
