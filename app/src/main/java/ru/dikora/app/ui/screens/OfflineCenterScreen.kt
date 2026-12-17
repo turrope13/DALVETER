@@ -185,7 +185,7 @@ private fun entryIndex(entries: List<OfflineCenterEntry>, checkBuildActive: () -
     OfflineIndex(entries, checkBuildActive = checkBuildActive) { sequenceOf(it.title, it.detail, it.module.title) }
 
 @Composable
-private fun OverviewPager(label: String, page: OfflinePage<*>, change: (Int) -> Unit) {
+internal fun OverviewPager(label: String, page: OfflinePage<*>, change: (Int) -> Unit) {
     Column(Modifier.fillMaxWidth()) {
         Text("$label · ${page.total}", style = MaterialTheme.typography.titleMedium)
         if (page.count > 1) {
