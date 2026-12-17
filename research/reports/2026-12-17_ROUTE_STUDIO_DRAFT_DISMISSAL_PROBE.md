@@ -1,0 +1,7 @@
+# DALVETER Route Studio draft dismissal — test harness blocked
+
+17.12.2026. [Draft #282](https://github.com/turrope13/DALVETER/pull/282), base package-free verified №037 `a3d4c7270feb9f8e68ffbf58a56739cd01666cf4`. The product code is unchanged. Source review shows `RouteStudioDialog` hardware/outside dismissal calls its parent directly and the editor Cancel path clears the draft. Intended follow-up: test whether an edited draft needs a discard confirmation; unchanged draft remains a direct cancel.
+
+- Probe [50108561503](https://github.com/turrope13/DALVETER/actions/runs/50108561503) exact `7217f4ad112f989f1ce1bf6fbecd24c38250a199`: all three cases fail before their functional assertions with Espresso AppNotIdleException at button interaction. Not a reproduced product regression.
+- Probe [50110588792](https://github.com/turrope13/DALVETER/actions/runs/50110588792) exact `8c29ebfe480f70f8eb0163f3af97af8dc55f3a6e` invokes actual Compose button semantics instead of pointer injection. Same AppNotIdleException on all three cases before their functional assertions, so not evidence of product behavior either.
+- Current state: BLOCKED on test harness; closure behavior and proposed protection NOT_RUN; no code fix, no changes to stores, no package or device. Do not integrate this branch. First isolate the legacy dialog's idle failure or extract the dismissal policy with behavior-preserving characterization and test it before changing behavior. Keep package guards.
