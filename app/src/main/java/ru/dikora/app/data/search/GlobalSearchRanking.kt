@@ -4,7 +4,7 @@ import java.util.Locale
 
 internal const val GLOBAL_SEARCH_QUERY_LIMIT = 256
 
-internal fun boundedGlobalSearchInput(raw: String): String = raw.take(GLOBAL_SEARCH_QUERY_LIMIT)
+internal fun boundedGlobalSearchInput(raw: String): String = raw.take(GLOBAL_SEARCH_QUERY_LIMIT + 1)
 
 internal fun isGlobalSearchInputTooLong(raw: String): Boolean = raw.length > GLOBAL_SEARCH_QUERY_LIMIT
 internal fun normalizeGlobalSearch(value: String): String = java.text.Normalizer.normalize(value, java.text.Normalizer.Form.NFC)
