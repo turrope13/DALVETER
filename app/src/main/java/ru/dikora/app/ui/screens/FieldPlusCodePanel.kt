@@ -19,8 +19,8 @@ internal fun FieldPlusCodePanel() {
     var longitude by remember { mutableStateOf("") }
     var inputCode by remember { mutableStateOf("") }
     Text("Координаты → полный Plus Code", style = MaterialTheme.typography.titleSmall)
-    FieldNumericInput(latitude, { latitude = it }, "Широта, десятичные градусы")
-    FieldNumericInput(longitude, { longitude = it }, "Долгота, десятичные градусы")
+    FieldCoordinateInput(latitude, { latitude = it }, "Широта, десятичные градусы")
+    FieldCoordinateInput(longitude, { longitude = it }, "Долгота, десятичные градусы")
     val p = (CoordinateValidator.parse(latitude, longitude) as? CoordinateInputResult.Valid)?.coordinates
     val code = p?.let { FieldPlusCode.encode(it.latitude, it.longitude) }
     if (code != null) {

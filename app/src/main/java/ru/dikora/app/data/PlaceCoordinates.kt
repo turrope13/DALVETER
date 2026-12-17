@@ -58,6 +58,9 @@ object PlaceCoordinateFormatter {
 object CoordinateValidator {
     // Bound raw pasted text before trimming, matching the GPX coordinate budget.
     private const val MAX_INPUT_LENGTH = 350
+
+    /** Preserve exact accepted input; keep at most one overflow unit so parse still rejects it. */
+    internal fun boundedEditorInput(text: String): String = text.take(MAX_INPUT_LENGTH + 1)
     private val decimalPattern = Regex("[+-]?(?:[0-9]+(?:[.,][0-9]*)?|[.,][0-9]+)")
 
     private fun parseDecimal(text: String): Double? =
