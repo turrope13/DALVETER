@@ -83,8 +83,40 @@ object AiFuzzyMatcher {
             queryToken.length in 4..6 -> 1
             else -> 2
         }
-        if (Math.abs(queryToken.length - targetToken.length) > maxDist) return false
-        return distance(queryToken, targetToken) <= maxDist
+        if (maxDist == 0 || Math.abs(queryToken.length - targetToken.length) > maxDist) return false
+        return withinDistance(queryToken, targetToken, maxDist)
+    }
+
+    /** A result within the tolerance cannot leave the diagonal band. The outer slots are guards. */
+    private fun withinDistance(query: String, target: String, tolerance: Int): Boolean {
+        val unreachable = tolerance + 1
+        val center = tolerance + 1
+        var previous = IntArray(2 * tolerance + 3) { unreachable }
+        var current = IntArray(previous.size) { unreachable }
+        for (col in 0..minOf(target.length, tolerance)) previous[center + col] = col
+
+        for (row in 1..query.length) {
+            current.fill(unreachable)
+            var best = unreachable
+            val start = maxOf(0, row - tolerance)
+            val end = minOf(target.length, row + tolerance)
+            for (col in start..end) {
+                val slot = center + col - row
+                val value = if (col == 0) {
+                    row
+                } else {
+                    val substitution = if (query[row - 1] == target[col - 1]) 0 else 1
+                    minOf(previous[slot + 1] + 1, current[slot - 1] + 1, previous[slot] + substitution)
+                }
+                current[slot] = minOf(value, unreachable)
+                best = minOf(best, current[slot])
+            }
+            if (best > tolerance) return false
+            val swap = previous
+            previous = current
+            current = swap
+        }
+        return previous[center + target.length - query.length] <= tolerance
     }
 }
 
