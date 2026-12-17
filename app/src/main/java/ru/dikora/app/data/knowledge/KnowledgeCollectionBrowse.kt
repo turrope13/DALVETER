@@ -17,7 +17,8 @@ fun browseCollection(collection: KnowledgeCollection, entries: List<KnowledgeEnt
 /** Snapshot for one ordered collection and catalogue; interactive changes need only its own rows. */
 internal class CollectionBrowseSnapshot(
     articleIds: List<String>,
-    entries: List<KnowledgeEntry>
+    entries: List<KnowledgeEntry>,
+    private val fieldNormalizer: (String) -> String = LocalTextQuery.Companion::normalize
 ) {
     private val all: List<CollectionBrowseRow> = run {
         val index = unambiguousKnowledgeEntries(entries).associateBy { it.article.id }
@@ -52,7 +53,7 @@ internal class CollectionBrowseSnapshot(
                     CollectionBrowseFilter.VERIFIED -> verified(row)
                     CollectionBrowseFilter.ATTENTION -> !verified(row)
                 }
-                matchesFilter && (textQuery.matchesAll || textQuery.matches(sequence {
+                matchesFilter && (textQuery.matchesAll || textQuery.matchesNormalized(sequence {
                     // An unresolved entry remains searchable only by its saved ID.
                     yield(row.articleId)
                     val article = row.entry?.article
@@ -62,7 +63,7 @@ internal class CollectionBrowseSnapshot(
                         yield(article.category.label)
                         yieldAll(article.subjects)
                     }
-                }))
+                }.map(fieldNormalizer)))
             }
         }
         return CollectionBrowseOverview(shown, available, unopened, attention)
