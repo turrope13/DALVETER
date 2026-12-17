@@ -923,5 +923,22 @@ fun main() {
             reject { readBoundedConnect(input, 1, 8) }
         }
     }
+    test("compass freshness uses exact monotonic age, not the wall-clock UI tick") {
+        check(searchHeadingMillisUntilHidden(10_010, 10_010) == 2_001L)
+        check(searchHeadingMillisUntilHidden(10_010, 12_009) == 2L)
+        check(searchHeadingMillisUntilHidden(10_010, 12_010) == 1L)
+        check(searchHeadingMillisUntilHidden(10_010, 12_011) == null)
+        check(searchHeadingMillisUntilHidden(10_010, 12_500) == null)
+        check(searchHeadingMillisUntilHidden(10_010, 10_009) == null)
+        check(searchHeadingMillisUntilHidden(-1, 0) == null)
+    }
+    test("compass timer rechecks the newest reading instead of hiding it at the older deadline") {
+        val first = 10_010L
+        val replacement = 11_900L
+        val firstDeadline = first + requireNotNull(searchHeadingMillisUntilHidden(first, first))
+        check(searchHeadingMillisUntilHidden(first, firstDeadline) == null)
+        check(searchHeadingMillisUntilHidden(replacement, firstDeadline) == 1_890L)
+        check(searchHeadingMillisUntilHidden(replacement, 13_901L) == null)
+    }
     println("$passed checks passed")
 }

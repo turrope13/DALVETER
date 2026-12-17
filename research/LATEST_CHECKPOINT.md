@@ -1,3 +1,11 @@
+# DALVETER — overnight candidate 011 (source-only PASS)
+
+`validation/overnight-offline-welcome-met-compass-20261217`: offline recents, Welcome save feedback, dormant MET safe dispatch plus backward-compatible synthetic fixtures, export regression-only tests, and monotonic Compass stale-reading handling. [Scope and donor evidence](reports/2026-12-17_OVERNIGHT_OFFLINE_WELCOME_MET_COMPASS_CANDIDATE_011.md).
+
+Status: **PASS** on exact application/source SHA `0dd73fee92e98cdf423521983094a4fe399df6d6`: [Android JVM/Lint](https://github.com/turrope13/DALVETER/actions/runs/49943369082/job/153936818612) 1,364 passed, 1 skipped, no failures; Lint 0 errors/fatal, 134 warnings and 32 informational findings. [Host](https://github.com/turrope13/DALVETER/actions/runs/49943369082/job/153936819188) PASS, including 21 Unified011, 26 Unified012, and reviewed fake-only MET scenarios. No package, native/device claim, public restore, main edit or release. MET remains NOT_CONFIGURED and disabled.
+
+---
+
 # DALVETER — overnight candidate 010 (source-only PASS)
 
 Candidate `validation/overnight-safety-field-route-owner-20261217` combines Safety foreground notification refresh, local coordinate and budget input validation, and the Planner owner check for interactive route links. [Scope and exact donor checks](reports/2026-12-17_OVERNIGHT_SAFETY_FIELD_ROUTE_OWNER_CANDIDATE_010.md).
