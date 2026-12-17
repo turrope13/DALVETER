@@ -142,10 +142,11 @@ import ru.dikora.app.data.planner.compareTripDuration
 import java.text.SimpleDateFormat
 import java.time.Instant
 import java.time.LocalDate
-import java.time.LocalDateTime
 import java.time.YearMonth
 import java.time.ZoneId
 import java.time.ZoneOffset
+import ru.dikora.app.data.planner.plannerPickedCalendarDate
+import ru.dikora.app.data.planner.resolvePlannerLocalStart
 import java.util.Date
 import java.util.Locale
 import java.util.UUID
@@ -1539,9 +1540,9 @@ private fun PlannerPlanEditorDialog(
             onDismissRequest = { showDatePicker = false },
             confirmButton = { TextButton(onClick = {
                 state.selectedDateMillis?.let { selected ->
-                    val day = Instant.ofEpochMilli(selected).atZone(ZoneOffset.UTC).toLocalDate()
+                    val day = plannerPickedCalendarDate(selected)
                     val time = Instant.ofEpochMilli(startsAt).atZone(ZoneId.systemDefault()).toLocalTime()
-                    startsAt = LocalDateTime.of(day, time).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
+                    startsAt = requireNotNull(resolvePlannerLocalStart(day, time, ZoneId.systemDefault(), startsAt))
                 }
                 showDatePicker = false
             }) { Text("Готово") } },
@@ -1555,7 +1556,7 @@ private fun PlannerPlanEditorDialog(
             onDismissRequest = { showTimePicker = false }, title = { Text("Время начала") }, text = { TimePicker(state = state) },
             confirmButton = { TextButton(onClick = {
                 val date = Instant.ofEpochMilli(startsAt).atZone(ZoneId.systemDefault()).toLocalDate()
-                startsAt = LocalDateTime.of(date, java.time.LocalTime.of(state.hour, state.minute)).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
+                startsAt = requireNotNull(resolvePlannerLocalStart(date, java.time.LocalTime.of(state.hour, state.minute), ZoneId.systemDefault(), startsAt))
                 showTimePicker = false
             }) { Text("Готово") } },
             dismissButton = { TextButton(onClick = { showTimePicker = false }) { Text("Отмена") } }
