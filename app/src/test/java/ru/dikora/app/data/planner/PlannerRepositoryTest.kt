@@ -164,8 +164,19 @@ class PlannerRepositoryTest {
         val created = repository.save(draft("Исходный план"), creationId).getOrThrow()
         val reopened = PlannerRepository(SharedPreferencesPlannerStorage(context))
 
-        assertEquals(created, reopened.save(draft("Повторная отправка"), creationId).getOrThrow())
+        assertEquals(created, reopened.save(draft("Исходный план"), creationId).getOrThrow())
         assertEquals(listOf(created), (reopened.load() as PlannerLoadResult.Success).plans)
+    }
+
+    @Test
+    fun retryWithChangedTitleOrMinutesDoesNotReportSuccessfulSave() = runBlocking {
+        val token = java.util.UUID.randomUUID()
+        val first = draft("Исходный план")
+        val original = repository.save(first, token).getOrThrow()
+        val reopened = PlannerRepository(SharedPreferencesPlannerStorage(context))
+        assertTrue(reopened.save(first.copy(title = "Изменённое название"), token).isFailure)
+        assertTrue(reopened.save(first.copy(durationMinutes = 90), token).isFailure)
+        assertEquals(listOf(original), (reopened.load() as PlannerLoadResult.Success).plans)
     }
 
     @Test
