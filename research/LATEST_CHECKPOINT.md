@@ -1,3 +1,9 @@
+# DALVETER — сохранение годового TXT при отмене (изолированный donor)
+
+[Доказательства](reports/2026-12-17_YEAR_REVIEW_SAF_CANCELLATION_001.md) · [черновик #248](https://github.com/turrope13/DALVETER/pull/248). Exact `27fe47c3e748e13363361a2b16b3ba115e596fb9`: 7 JVM PASS / 0 FAIL / 0 SKIP, пакет отсутствует. Не интегрирован в #246, Android/SAF/релиз NOT_RUN.
+
+---
+
 # DALVETER — candidate 032 (source CI pending)
 
 [Integration report](reports/2026-12-17_INTEGRATED_GPX_PLANNER_CANDIDATE_032.md). Exact Planner donor GREEN with GPX receipt preserved; aggregate CI must pass on this candidate before any controlled test APK. Candidate 031 evidence below remains valid only on its previous SHA.
