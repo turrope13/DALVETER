@@ -1,7 +1,7 @@
 name: DALVETER field reliability validation
 on:
   push:
-    branches: [validation/overnight-data-integrity-20261216, validation/overnight-integrated-candidate-20261217, validation/overnight-field-weather-map-20261217, validation/overnight-preparation-restore-20261217, validation/overnight-privacy-journal-20261217, validation/overnight-knowledge-receipts-notices-20261217, validation/overnight-readback-knowledge-consent-20261217, validation/overnight-track-community-accessibility-20261217]
+    branches: [validation/overnight-data-integrity-20261216, validation/overnight-integrated-candidate-20261217, validation/overnight-field-weather-map-20261217, validation/overnight-preparation-restore-20261217, validation/overnight-privacy-journal-20261217, validation/overnight-knowledge-receipts-notices-20261217, validation/overnight-readback-knowledge-consent-20261217, validation/overnight-track-community-accessibility-20261217, validation/overnight-planner-community-polar-20261217]
     paths:
       - '.github/workflows/dalveter-field-reliability-validation.yml'
       - 'app/**'
@@ -93,6 +93,7 @@ jobs:
           java -version
           kotlinc -version
           bash scripts/local/check-navigation.sh
+          bash scripts/local/check-map-field.sh
           bash scripts/local/check-connect.sh
           bash scripts/local/check-cycle-044.sh
           bash scripts/local/check-cycle-094.sh

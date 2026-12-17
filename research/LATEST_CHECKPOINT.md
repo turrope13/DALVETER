@@ -1,3 +1,11 @@
+# DALVETER — overnight candidate 009 (integration pending)
+
+Candidate `validation/overnight-planner-community-polar-20261217` combines tested Planner missing-kit repair, local Community receipt messaging, and polar route sketch fixes on accepted #119 docs head `40210dd94910f475d0d1e75860a0691aa5520d89`. [Scope and exact donor evidence](reports/2026-12-17_OVERNIGHT_PLANNER_COMMUNITY_POLAR_CANDIDATE_009.md).
+
+Status: **PENDING** one source-only combined Android JVM/Lint and host run. No packages, new native/device proof, public restore, or release. Last full acceptance remains #119 app `8b801bffed0a18d5ecc248ec6400ed2c2e2aa731` until this run completes.
+
+---
+
 ## OVERNIGHT-TRACK-COMMUNITY-ACCESSIBILITY-CANDIDATE-008 — 17 декабря 2026
 
 - [Черновик #119](https://github.com/turrope13/DALVETER/pull/119) над #108 `d56277782d52ac290636489f58e6612d6b3511ef`, проверено `8b801bffed0a18d5ecc248ec6400ed2c2e2aa731`: треки #118, Android-доступность темы #112, Community #111/#116 и аудит ресурсов #109. [Отчёт и blob SHA](reports/2026-12-17_OVERNIGHT_TRACK_COMMUNITY_ACCESSIBILITY_CANDIDATE_008.md).
