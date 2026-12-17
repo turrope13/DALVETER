@@ -140,6 +140,11 @@ private fun evaluateLeg(
             !bounds.contains(b.latitude, b.longitude) -> LegEvaluation(LegIssue.OUTSIDE)
         leg.meters == 0.0 -> LegEvaluation()
         crossesExcludedDateLine(a.longitude, b.longitude, bounds) -> LegEvaluation(LegIssue.OUTSIDE)
+        // An exact pole has no unique initial bearing. With complete longitude
+        // coverage, sampling the same non-antipodal arc in reverse is equivalent.
+        abs(a.latitude) == 90.0 && abs(b.latitude) < 90.0 &&
+            bounds.minLongitude == -180.0 && bounds.maxLongitude == 180.0 ->
+            evaluateProjectedLeg(b, requireNotNull(OfflineGeodesy.leg(b, a)), bounds, checkCancellation)
         else -> evaluateProjectedLeg(a, leg, bounds, checkCancellation)
     }
 }
