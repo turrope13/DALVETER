@@ -1,0 +1,50 @@
+name: DALVETER studio preview compile only
+on:
+  push:
+    branches: [lab/studio-compose-preview-planner-045]
+    paths:
+      - '.github/workflows/dalveter-studio-preview-compile.yml'
+      - 'app/src/debug/java/ru/dikora/app/ui/screens/PlannerGearLinkStudioPreview.kt'
+permissions:
+  contents: read
+jobs:
+  preview-source-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Audit resolved graph and compile debug Kotlin only
+        shell: bash
+        run: |
+          set -euo pipefail
+          guard="$RUNNER_TEMP/preview-guard.gradle"
+          cat >"$guard" <<'GROOVY'
+          gradle.taskGraph.whenReady { graph ->
+              graph.allTasks.each { task ->
+                  println("PREVIEW_GRAPH " + task.path)
+                  def name = task.name.toLowerCase(java.util.Locale.ROOT)
+                  if (name ==~ /(?:assemble|install|bundle|sign|publish|connected|device).*/ ||
+                      (name.startsWith("package") && name != "packagedebugresources") ||
+                      name.contains("apk") || name.contains("aab")) {
+                      throw new GradleException("Forbidden package/deploy task: " + task.path)
+                  }
+              }
+              if (!graph.allTasks.any { it.path == ":app:compileDebugKotlin" }) {
+                  throw new GradleException("Expected compileDebugKotlin missing")
+              }
+          }
+          GROOVY
+          args=(--no-daemon --console=plain -I "$guard" -PdalveterNativeAi=false :app:compileDebugKotlin)
+          bash gradlew "${args[@]}" --dry-run
+          bash gradlew "${args[@]}"
+          find app/build -name 'PlannerGearLinkStudioPreviewKt.class' -print | grep -q .
+      - name: Confirm no APK or AAB output
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -z "$(find app/build -type f \( -iname '*.apk' -o -iname '*.aab' \) -print 2>/dev/null || true)"
