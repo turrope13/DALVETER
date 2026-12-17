@@ -2,6 +2,11 @@
 
 Начальная точка: [кандидат №041, PR #304](https://github.com/turrope13/DALVETER/pull/304), проверенный код `ad27a3a5cf02040b3d4ce877ef4a6895928538cd`, docs `1912ba771f4221d1a564b95fcff6157c5e1bc5a5`. Каждый результат ниже, кроме явно подписанного исторического доказательства, ещё не является частью проверенного кандидата.
 
+## Текущая проверенная база после повтора
+
+- №043 `be1ae0bcbd43d99335cfa6b90ab85a3676f88588`: [общий PASS на повторе](https://github.com/turrope13/DALVETER/actions/runs/50146305493/attempts/2); сохранять историю первого FAIL.
+- №044 `b6e3e3213a8b68d13da78e12439956ae54f2ea53` [#333](https://github.com/turrope13/DALVETER/pull/333) проверяется. Следующий этап на точном PASS, #331 независим.
+
 ## Актуальная проверенная база
 
 - №042 / [#326](https://github.com/turrope13/DALVETER/pull/326), точный `9914a150d442ba5717222fb440208d5bdbb5fa0c`; [CI](https://github.com/turrope13/DALVETER/actions/runs/50144518698) PASS. №041 ниже сохраняется только как история.
