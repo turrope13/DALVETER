@@ -1,0 +1,74 @@
+name: DALVETER reviewed host coverage sample
+on:
+  push:
+    branches: [validation/reviewed-host-gap-proof-20261217]
+    paths: ['.github/workflows/dalveter-reviewed-host-gap-proof.yml']
+permissions:
+  contents: read
+jobs:
+  reviewed-host-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: cdb7cfd14948415072df0b90f31bbd124270b80b
+          persist-credentials: false
+      - name: Run only the closed reviewed host allowlist
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 'cdb7cfd14948415072df0b90f31bbd124270b80b'
+          git rev-parse HEAD
+          kotlinc -version
+          status=0
+          for name in check-trip-map check-journal-calendar check-journal-activity-comparison check-knowledge-typo-distance check-knowledge-overview check-route-area check-route-tile-estimate check-field-budget check-fuel-range check-personal-track check-plus-code; do
+            if timeout 90s bash "scripts/local/$name.sh" > "$RUNNER_TEMP/$name.log" 2>&1; then
+              echo "HOST_RESULT $name PASS"
+              tail -n 2 "$RUNNER_TEMP/$name.log"
+            else
+              code=$?
+              echo "HOST_RESULT $name FAIL $code"
+              tail -n 16 "$RUNNER_TEMP/$name.log"
+              status=1
+            fi
+          done
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          exit "$status"
+      - name: Unified013 classpath compile only, never run fixture
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          src="$PWD/app/src/main/java/ru/dikora/app/data"
+          root="$PWD"
+          scratch=$(mktemp -d)
+          trap 'rm -rf -- "$scratch"' EXIT
+          grep -Fx 'java -jar "$scratch/checks.jar"' scripts/local/check-unified-013.sh > /dev/null
+          if ( kotlinc -jvm-target 17 "$src/backup/RestoreStorageRoots.kt" "$src/backup/RestoreCheckpointVerifier.kt" "$src/backup/RestoreSnapshotStore.kt" "$src/backup/RestoreSnapshotReferenceStore.kt" "$src/map/MapUnlinkGuard.kt" "$src/map/MapRemovalTransaction.kt" "$root/scripts/local/Unified013Checks.kt" -include-runtime -d "$scratch/checks.jar" ) > "$scratch/baseline.txt" 2>&1; then
+            echo "UNIFIED013_EXACT_LIST PASS"
+          else
+            echo "UNIFIED013_EXACT_LIST FAILED"
+            tail -n 12 "$scratch/baseline.txt"
+            grep -q 'unresolved reference.*compareRestoreReadback' "$scratch/baseline.txt"
+          fi
+          cat > "$scratch/AtomicFile.kt" <<'KT'
+          package android.util
+          import java.io.File
+          import java.io.FileInputStream
+          import java.io.FileOutputStream
+          
+          @Suppress("UNUSED_PARAMETER")
+          class AtomicFile(base: File) {
+              fun openRead(): FileInputStream = error("Android AtomicFile is outside Unified013 compile-only host scope")
+              fun startWrite(): FileOutputStream = error("Android AtomicFile is outside Unified013 compile-only host scope")
+              fun finishWrite(stream: FileOutputStream): Unit = error("Android AtomicFile is outside Unified013 compile-only host scope")
+              fun failWrite(stream: FileOutputStream): Unit = error("Android AtomicFile is outside Unified013 compile-only host scope")
+          }
+          KT
+          kotlinc -jvm-target 17 "$src/backup/RestoreStorageRoots.kt" "$src/backup/RestoreCheckpointVerifier.kt" "$src/backup/RestoreSnapshotStore.kt" "$src/backup/RestoreLiveReadbackVerifier.kt" "$src/backup/RestoreOperationJournal.kt" "$src/backup/RestoreJournalPhase.kt" "$src/backup/RestoreTransactionProtocol.kt" "$scratch/AtomicFile.kt" "$src/backup/RestoreSnapshotReferenceStore.kt" "$src/map/MapUnlinkGuard.kt" "$src/map/MapRemovalTransaction.kt" "$root/scripts/local/Unified013Checks.kt" -include-runtime -d "$scratch/checks.jar"
+          test -s "$scratch/checks.jar"
+          echo "UNIFIED013_PROPOSED_LIST COMPILE_PASS NOT_EXECUTED"
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
