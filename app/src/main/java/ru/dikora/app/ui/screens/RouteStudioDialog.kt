@@ -12,6 +12,10 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
@@ -427,14 +431,15 @@ private fun ManualRouteStopEditor(enabled: Boolean, onAdd: (String, PlaceCoordin
 
 @Composable
 internal fun RouteDialogTitle(text: String, bold: Boolean = false) {
-    Text(text, fontWeight = if (bold) FontWeight.Bold else null)
+    Text(text, modifier = Modifier.semantics { heading() }, fontWeight = if (bold) FontWeight.Bold else null)
 }
 
 @Composable
 internal fun RouteDialogFeedback(text: String, isError: Boolean = false) {
+    val status = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
     if (isError) {
-        Text(text, color = MaterialTheme.colorScheme.error)
+        Text(text, modifier = status, color = MaterialTheme.colorScheme.error)
     } else {
-        Text(text, style = MaterialTheme.typography.bodySmall)
+        Text(text, modifier = status, style = MaterialTheme.typography.bodySmall)
     }
 }
