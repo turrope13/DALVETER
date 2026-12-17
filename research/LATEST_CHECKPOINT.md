@@ -2,6 +2,8 @@
 
 The previous intermediate APK/AAB permission is superseded. See [trigger audit and handoff](reports/2026-12-17_PACKAGE_FREE_DIRECTIVE_SYNC_001.md). Documentation only; current candidate application source and CI below are unchanged.
 
+Independent follow-up: [ProfileInstaller evidence #244](https://github.com/turrope13/DALVETER/pull/244) confirms `android.permission.DUMP` in the official library receiver declaration. The earlier merged manifest output did not retain that field; exact merged protection remains unverified. DUMP is not an app permission request. No CI rerun, package, device or deployment.
+
 ---
 
 # DALVETER — candidate 030: package-free release preflight
