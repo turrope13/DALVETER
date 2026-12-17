@@ -1,0 +1,79 @@
+name: DALVETER 038 Compose isolation
+on:
+  push:
+    branches: [validation/dalveter-038-compose-isolation-20261217]
+    paths: ['.github/workflows/dalveter-038-compose-isolation.yml']
+permissions:
+  contents: read
+jobs:
+  source-only:
+    name: Compose JVM - ${{ matrix.group }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [focused, with-new-visuals]
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      DALVETER_COMPOSE_PROBE_GROUP: ${{ matrix.group }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: dalveter-gradle-mirror-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/*.gradle.kts', 'gradle/**', 'gradle.properties') }}
+      - name: Replay exact groups on separate runners after package-free graph guard
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          tests=(--tests ru.dikora.app.ui.screens.RouteGpsManualRetentionUiTest --tests ru.dikora.app.ui.screens.SystemPermissionsPanelTest)
+          if [[ "$DALVETER_COMPOSE_PROBE_GROUP" == with-new-visuals ]]; then
+            tests+=(--tests ru.dikora.app.ui.HomeMeasuredGeometryTest --tests ru.dikora.app.ui.PlannerGearVisualMatrixTest)
+          fi
+          args=(--no-daemon --console=plain -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 :app:testDebugUnitTest "${tests[@]}")
+          bash gradlew "${args[@]}" --dry-run | tee "$RUNNER_TEMP/compose-probe-tasks.txt"
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/compose-probe-tasks.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/compose-probe-tasks.txt"; then
+            exit 1
+          fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          bash gradlew "${args[@]}"
+      - name: Verify no packages and show case errors with bounded traces
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          python3 - <<'PY'
+          import os
+          from collections import Counter
+          from pathlib import Path
+          from xml.etree import ElementTree as ET
+          group = os.environ["DALVETER_COMPOSE_PROBE_GROUP"]
+          expected = {"RouteGpsManualRetentionUiTest": 2, "SystemPermissionsPanelTest": 2}
+          if group == "with-new-visuals":
+              expected.update({"HomeMeasuredGeometryTest": 4, "PlannerGearVisualMatrixTest": 4})
+          counted = {}
+          passed = 0
+          for path in sorted(Path("app/build/test-results/testDebugUnitTest").glob("TEST-*.xml")):
+              root = ET.parse(path).getroot()
+              name = root.attrib["name"].rsplit(".", 1)[-1]
+              counted[name] = int(root.attrib["tests"])
+              for case in root.findall("testcase"):
+                  status = next(iter(case), None)
+                  result = "PASS" if status is None else status.tag
+                  print(group, name, case.attrib["name"], result)
+                  if status is None:
+                      passed += 1
+                  else:
+                      print((status.text or "")[:3500])
+          print(group, "test counts:", counted, "passed:", passed)
+          assert counted == expected and passed == sum(expected.values()), (counted, expected, passed)
+          PY
