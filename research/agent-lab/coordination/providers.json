@@ -75,5 +75,11 @@
     "docs": "../README.md",
     "activation": "NOT_RUN",
     "automated_api": false
+  },
+  "antigravity": {
+    "channel": "disabled",
+    "parallel": 0,
+    "activation": "BLOCKED_UNAVAILABLE",
+    "automated_api": false
   }
 }
