@@ -1,0 +1,25 @@
+name: DALVETER blocked held recovery report
+on:
+  push:
+    branches: [validation/lab-held-recovery-report-20261217]
+    paths: ['.github/workflows/dalveter-lab-held-recovery-report.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 128b875f70772c143e15f37b723f6bb513d95b9c
+          persist-credentials: false
+      - name: Run the complete offline lab coordination tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = '128b875f70772c143e15f37b723f6bb513d95b9c'
+          cd research/agent-lab/coordination
+          python3 -B -m unittest discover -v
+          test -z "$(find ../../.. \( -name '*.apk' -o -name '*.aab' \) -print -quit)" 
+          echo "Offline tests complete; no model, Gradle, package or upload invoked."
