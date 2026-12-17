@@ -1,0 +1,27 @@
+name: DALVETER Gear comparison diagnosis
+on:
+  push:
+    branches: [development/dot-gear-compare-diagnose-20261218]
+    paths:
+      - '.github/workflows/dalveter-gear-compare-diagnose.yml'
+      - 'app/src/main/java/ru/dikora/app/data/gear/GearReview.kt'
+      - 'scripts/local/GearReviewChecks.kt'
+      - 'app/src/main/java/ru/dikora/app/ui/screens/Gear*'
+      - 'app/src/test/java/ru/dikora/app/ui/GearComparisonIssuesUiTest.kt'
+permissions:
+  contents: read
+jobs:
+  gear-comparison-host:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          kotlinc -version
+          bash scripts/local/check-gear-review.sh
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle

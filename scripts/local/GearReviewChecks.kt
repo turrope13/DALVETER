@@ -35,5 +35,34 @@ fun main() {
         val ids=(0 until 10000).map { "i$it" }
         check(estimateGearPack(GearKit("large","Large",ids,false),emptyList(),mapOf("absent" to GearPackInput(1,1L)))==null)
     }
+    scenario("kit issues retain stable ordinal, exact diagnosis and no assumption from costs") {
+        val left = kit("left", "good", "lantern", "lantern", "missing", "boots", "bad-stock")
+        val right = kit("right", "lantern")
+        val inventory = listOf(item("good", cost = null), item("lantern", quantity = 0, condition = GearCondition.REPAIR),
+            item("boots", condition = GearCondition.WORN), item("bad-stock", quantity = -3))
+        val r = compareGearKits(left,right,inventory)
+        val rows = gearKitIssueRows(left,r.left,r.names)
+        check(rows.map { it.position } == listOf(2,3,4,5)) { "Gear issue ordinals must identify each actionable entry once" }
+        check(rows[0] == GearKitIssue(2,"Предмет lantern",listOf(GearKitIssueCause.OUT_OF_STOCK,GearKitIssueCause.REPAIR)))
+        check(rows[1] == GearKitIssue(3,null,listOf(GearKitIssueCause.UNCONFIRMED)))
+        check(rows[2].causes == listOf(GearKitIssueCause.WORN))
+        check(rows[3] == GearKitIssue(5,null,listOf(GearKitIssueCause.UNCONFIRMED)))
+        check(gearKitIssueRows(right,r.right,r.names).single().position == 1)
+        check(gearKitIssueRows(kit("empty"),r.left,r.names).isEmpty())
+    }
+    scenario("conflicting duplicate inventory has no arbitrary name or optimistic condition") {
+        val k = kit("k","duplicate")
+        val r = compareGearKits(k,kit("empty"),listOf(item("duplicate",quantity=0),item("duplicate",quantity=1)))
+        check(gearKitIssueRows(k,r.left,r.names).single() ==
+            GearKitIssue(1,null,listOf(GearKitIssueCause.UNCONFIRMED)))
+    }
+    scenario("large issue list is strictly scoped to kit order") {
+        val ids = (0 until 1500).map { "fixture-$it" }
+        val k = GearKit("large","Large",ids,false)
+        val r = compareGearKits(k,kit("empty"),emptyList())
+        val rows = gearKitIssueRows(k,r.left,r.names)
+        check(rows.size == ids.size && rows.first().position == 1 && rows.last().position == ids.size)
+        check(rows.all { it.name == null && it.causes == listOf(GearKitIssueCause.UNCONFIRMED) })
+    }
     println("DALVETER gear review: $count scenarios passed")
 }

@@ -62,3 +62,16 @@ fun formatGearRecordedValue(value: BigDecimal): String = value.stripTrailingZero
     if (it.precision() - it.scale() > 15 || it.scale() > 12) it.round(java.math.MathContext(12)).toEngineeringString()
     else it.toPlainString()
 }
+
+enum class GearKitIssueCause(val label: String) {
+    UNCONFIRMED("Запись недоступна"),
+    OUT_OF_STOCK("Нет в наличии"),
+    REPAIR("Требуется ремонт"),
+    WORN("Износ")
+}
+
+data class GearKitIssue(val position: Int, val name: String?, val causes: List<GearKitIssueCause>)
+
+// Isolated RED scaffold. The comparison UI does not call it yet.
+fun gearKitIssueRows(kit: GearKit, review: GearKitReview, names: Map<String, String>): List<GearKitIssue> =
+    emptyList()
