@@ -8,3 +8,7 @@
 - Триггер только этой ветки, один бесплатный стандартный runner, `contents: read` и `actions: read`, существующий официальный GitHub token. Никаких ключей провайдера, автослияния, загрузки APK, build apps или изменения main. Входы не исполняются как шаблоны или shell.
 
 Провайдеры: [Actions стандартных публичных репозиториев](https://docs.github.com/en/actions/concepts/billing-and-usage) бесплатны; это не квота моделей. [GitHub Models закрыт](https://docs.github.com/en/github-models). [Gemini в GitHub Agentic Workflows](https://github.github.com/gh-aw/engines/gemini/) требует ключ или Google WIF; включать только после проверки конкретной нулевой квоты, биллинга и безопасности. Codex/Work не запускаются этой схемой по указанию владельца использовать их только в Android-приложении. Веб-предложения Gemini/Qwen/DeepSeek/Grok служат входом для обычной проверки кода и тестов; браузерные токены не переносятся в Actions.
+
+## Подтверждённый результат
+
+[GitHub Actions 49979486769/job 154056865122](https://github.com/turrope13/DALVETER/actions/runs/49979486769/job/154056865122), точный коммит `37f3ec459569f5f8447224ff42aba7cf9fae3d0a`: 9/9 self-tests PASS. По API совпали обязательные job для #200 source и отдельной ARM64-сборки с утверждённым harness SHA и одной попыткой. Native artifacts = 0. Сам #203 ничего не собирал, не менял main или реестр секретов, не активировал модели. Другие ветки продолжают свои сборки и тесты независимо.
