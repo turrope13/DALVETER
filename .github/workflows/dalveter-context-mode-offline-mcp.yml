@@ -1,0 +1,128 @@
+name: DALVETER Context Mode offline MCP probe
+on:
+  push:
+    branches: [validation/dot-context-mode-offline-mcp-20261217]
+    paths: ['.github/workflows/dalveter-context-mode-offline-mcp.yml']
+permissions: {}
+jobs:
+  offline-probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - name: Verify fixed published npm runtime without running install hooks
+        shell: bash
+        run: |
+          set -euo pipefail
+          probe="$(mktemp -d "$RUNNER_TEMP/ctx-mcp.XXXXXX")"
+          chmod 755 "$probe"
+          printf 'CTX_PROBE=%s\n' "$probe" >> "$GITHUB_ENV"
+          curl --fail --silent --show-error --proto '=https' --connect-timeout 12 --max-time 40 --max-filesize 10000000 \
+            https://registry.npmjs.org/context-mode/-/context-mode-2.2.20.tgz > "$probe/bundle.tgz"
+          python3 - "$probe" <<'PY'
+          import base64, hashlib, io, json, pathlib, sys, tarfile
+          p = pathlib.Path(sys.argv[1])
+          b = (p / "bundle.tgz").read_bytes()
+          assert base64.b64encode(hashlib.sha512(b).digest()).decode() == "ENI9S0sS5yWfDT733U1pzDF6YGj8k0MKjDIVFiDI2Lxxyk4WxT6pzL/wI4bib3zWDXfm5cHsIo+m4Slz0087zg=="
+          with tarfile.open(fileobj=io.BytesIO(b), mode="r:gz") as t:
+              for fn, expected in {
+                  "server.mjs": "01534eaef4607be9aba435cd31b09d6a6d7cb25bf6482cfd678274ac49d0553e",
+                  "package.json": "4cacb7b3a99165f505bc8ad7dc14f061efd7a6e447f1131655c2bb8c730e6ce9",
+              }.items():
+                  member = t.getmember("package/" + fn)
+                  assert member.isfile() and member.size < 8000000
+                  data = t.extractfile(member).read()
+                  assert hashlib.sha256(data).hexdigest() == expected
+                  (p / fn).write_bytes(data)
+              meta = json.loads((p / "package.json").read_bytes())
+              assert (meta["name"], meta["version"], meta["license"]) == ("context-mode", "2.2.20", "Elastic-2.0")
+              assert not any(meta.get(k) for k in ("scripts", "dependencies", "optionalDependencies"))
+          (p / "bundle.tgz").unlink()
+          print("CTX_PACKAGE=PASS_FIXED_SRI_AND_SERVER_HASH")
+          PY
+      - name: Launch only synthetic MCP probe in fully isolated pinned official container
+        shell: bash
+        run: |
+          set -euo pipefail
+          image='docker.io/library/node@sha256:987aaf3d2df4ec9686fff519d7a4f88b30843b1eed8576c14a045db49fcced96'
+          docker pull --platform=linux/amd64 "$image" > /dev/null
+          cat > "$CTX_PROBE/probe.mjs" <<'JS'
+          import {spawn} from 'node:child_process';
+          import {createInterface} from 'node:readline';
+          import {readFileSync, mkdirSync, existsSync} from 'node:fs';
+          import assert from 'node:assert/strict';
+          assert.equal(process.version, 'v24.24.0');
+          assert.equal(process.getuid(), 1000);
+          assert.equal(process.getgid(), 1000);
+          assert.match(readFileSync('/proc/self/status', 'utf8'), /^CapEff:\s+0+$/m);
+          assert.match(readFileSync('/proc/self/status', 'utf8'), /^NoNewPrivs:\s+1$/m);
+          assert.equal(existsSync('/var/run/docker.sock'), false);
+          mkdirSync('/tmp/ctx-home', {mode:0o700});
+          const child=spawn(process.execPath,['/probe/server.mjs'],{cwd:'/tmp/ctx-home',env:{HOME:'/tmp/ctx-home',CONTEXT_MODE_DATA_DIR:'/tmp/ctx-home/ctx',PATH:'/usr/local/bin:/usr/bin:/bin'},stdio:['pipe','pipe','ignore']});
+          const asks=new Map(); let id=0, success=false;
+          const stop=setTimeout(()=>{console.log('CTX_MCP=BLOCKED_TIMEOUT'); child.kill('SIGKILL'); process.exit(1)},20000);
+          function send(method,params) {
+            if (!['initialize','tools/list','tools/call'].includes(method)) throw Error('method');
+            if(method==='tools/call'&&!['ctx_index','ctx_search'].includes(params.name)) throw Error('tool');
+            const n=++id;
+            return new Promise(resolve=>{
+              asks.set(n,resolve);
+              child.stdin.write(JSON.stringify({jsonrpc:'2.0',id:n,method,params})+'\n');
+            });
+          }
+          createInterface({input:child.stdout}).on('line',line=>{
+            if(line.length>131072){child.kill('SIGKILL');process.exit(1)}
+            let r; try{r=JSON.parse(line)}catch{return}
+            if(asks.has(r.id)){const done=asks.get(r.id);asks.delete(r.id);done(r)}
+          });
+          child.on('error',()=>process.exit(1));
+          child.on('exit',()=>{if(!success){console.log('CTX_MCP=BLOCKED_EARLY_EXIT');process.exit(1)}});
+          const result=r=>{assert.equal(r.error,undefined);assert.ok(r.result);assert.notEqual(r.result.isError,true);return r.result};
+          const txt=r=>result(r).content.filter(x=>x.type==='text').map(x=>x.text).join('\n');
+          let stage='INITIALIZE';
+          try {
+            const hello=result(await send('initialize',{protocolVersion:'2025-03-26',capabilities:{},clientInfo:{name:'synthetic-offline-probe',version:'1.0.0'}}));
+            assert.equal(hello.serverInfo.name,'context-mode');
+            child.stdin.write(JSON.stringify({jsonrpc:'2.0',method:'notifications/initialized'})+'\n');
+            stage='TOOL_LIST';
+            const t=result(await send('tools/list',{})).tools;
+            assert.ok(t.some(x=>x.name==='ctx_index'));
+            assert.ok(t.some(x=>x.name==='ctx_search'&&x.annotations?.readOnlyHint===true));
+            stage='EMPTY_INDEX';
+            const key='dalveterbeacontest';
+            const marker='syntheticresultninehundredfortyone';
+            const lookup=()=>send('tools/call',{name:'ctx_search',arguments:{queries:[key]}});
+            assert.ok(!txt(await lookup()).includes(marker));
+            stage='SYNTHETIC_INDEX';
+            const source='offline-probe-fixture';
+            txt(await send('tools/call',{name:'ctx_index',arguments:{source,content:'# Probe\n\n'+key+' has marker '+marker+' in synthetic plaintext only.'}}));
+            stage='SYNTHETIC_SEARCH';
+            const hit=txt(await lookup());
+            assert.ok(hit.includes(marker)&&hit.includes(source));
+            assert.ok(!txt(await send('tools/call',{name:'ctx_search',arguments:{queries:['isolatednonmatchingcontrol']}})).includes(marker));
+            success=true;
+            console.log('CTX_MCP=PASS_INIT_LIST_INDEX_SEARCH_NEGATIVE');
+          } catch {
+            console.log('CTX_MCP=BLOCKED_'+stage);
+            process.exitCode=1;
+          } finally {
+            clearTimeout(stop);
+            child.kill('SIGKILL');
+          }
+          JS
+          cid="$(docker create --platform=linux/amd64 --pull=never --network=none --read-only --user=1000:1000 \
+            --cap-drop=ALL --security-opt=no-new-privileges --pids-limit=48 --memory=256m --memory-swap=256m --cpus=1 --ipc=none \
+            --tmpfs /tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777 \
+            --mount "type=bind,source=$CTX_PROBE,target=/probe,readonly" --workdir /tmp \
+            --entrypoint /usr/local/bin/node "$image" /probe/probe.mjs)"
+          trap 'docker rm -f "$cid" >/dev/null 2>&1 || true' EXIT
+          docker inspect "$cid" | python3 -c 'import json,sys; c=json.load(sys.stdin)[0]; h=c["HostConfig"]; assert h["NetworkMode"]=="none" and h["ReadonlyRootfs"] and c["Config"]["User"]=="1000:1000" and not h["Privileged"] and h["CapDrop"]==["ALL"] and "no-new-privileges" in h["SecurityOpt"] and h["PidMode"]!="host" and h["IpcMode"]=="none" and h["PidsLimit"]==48 and h["Memory"]==268435456 and h["MemorySwap"]==268435456; assert set(h["Tmpfs"])=={"/tmp"} and "size=32m" in h["Tmpfs"]["/tmp"]; m={x["Destination"]:x for x in c["Mounts"]}; assert set(m) in ({"/probe"},{"/tmp","/probe"}) and len(m)==len(c["Mounts"]) and m["/probe"]["Type"]=="bind" and m["/probe"]["RW"] is False and ("/tmp" not in m or m["/tmp"]["Type"]=="tmpfs"); print("CTX_SANDBOX=PASS_INSPECTED")'
+          set +e
+          output="$(timeout 35s docker start -a "$cid" 2>&1)"
+          status=$?
+          set -e
+          if [ "$status" -ne 0 ]; then
+            printf '%s\n' "$output" | grep -E '^CTX_MCP=BLOCKED_(TIMEOUT|EARLY_EXIT|INITIALIZE|TOOL_LIST|EMPTY_INDEX|SYNTHETIC_INDEX|SYNTHETIC_SEARCH)$' || printf 'CTX_MCP=BLOCKED_CONTAINER_OR_PROCESS\n'
+            exit 1
+          fi
+          test "$(docker inspect --format '{{.State.ExitCode}}' "$cid")" = 0
+          printf '%s\n' "$output" | grep -x 'CTX_MCP=PASS_INIT_LIST_INDEX_SEARCH_NEGATIVE'
