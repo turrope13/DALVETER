@@ -1,3 +1,9 @@
+# DALVETER — candidate 031 (source-only PASS, not packaged)
+
+[Report](reports/2026-12-17_INTEGRATED_GPX_RECEIPT_CANDIDATE_031.md). Exact `18471af83fbaa3c5755b13df95200a4d89922fe5` [CI 50072890741](https://github.com/turrope13/DALVETER/actions/runs/50072890741): 1,463 JVM PASS / 1 SKIP / 0 FAIL, Lint 0 errors, host/provenance PASS, no packages. Planner port remains separate pending exact GREEN.
+
+---
+
 # DALVETER — unified candidate 031 (validation pending)
 
 Starting from [the current checkpoint](https://github.com/turrope13/DALVETER/commit/aab2a73cd400bcce73e9b6efd7b6ee6ced75b39f) with unchanged candidate 030 app and no-APK/AAB policy. Integrates only verified TrackRecordingPanel GPX handoff wording and its package-free regression from [#245](https://github.com/turrope13/DALVETER/pull/245); [2/2 scoped CI](https://github.com/turrope13/DALVETER/actions/runs/50065991980) applies solely to donor `6f673ee42ee28d8ed14778441a4bfdd63f36930f`. The existing package-free candidate workflow only gains this isolated branch in its allowlist; new aggregate results pending. No persistence/schema, actual GPX writes, Android device, release packaging or deployment changes. Preserve the archive separately; do not merge it wholesale or claim other donor integration. See [donor test scope](reports/2026-12-17_PERSONAL_GPX_EXPORT_RECEIPT_001.md).

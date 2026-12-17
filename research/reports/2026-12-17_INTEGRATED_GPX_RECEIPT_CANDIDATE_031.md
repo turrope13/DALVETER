@@ -1,0 +1,9 @@
+# DALVETER — candidate 031, package-free source CI PASS
+
+Base checkpoint `aab2a73cd400bcce73e9b6efd7b6ee6ced75b39f` preserves the #234 app tree and the archive inventory, without merging the archive. Exact candidate source `18471af83fbaa3c5755b13df95200a4d89922fe5`, [PR #246](https://github.com/turrope13/DALVETER/pull/246), [run 50072890741](https://github.com/turrope13/DALVETER/actions/runs/50072890741).
+
+- App change: GPX export confirms handoff to the selected storage provider, not verified file contents. Production line and 2 UI tests transferred unchanged from exact #245 green; no byte encoding, data schema, source track, or SAF workflow changes.
+- [Android job](https://github.com/turrope13/DALVETER/actions/runs/50072890741/job/154372800361): **1,463 passed, 1 skipped, 0 failed**. Debug Lint 0 errors/fatal, 134 warnings, 31 informational. Checked package absence in the runner; only XML/task-graph diagnostics [artifact 17127425278](https://github.com/turrope13/DALVETER/actions/runs/50072890741/artifacts/17127425278), SHA-256 `59adeaf40b36372f64281ce02e1d6c5664a671bb817e05f83a96233a9c972b54`.
+- [Targeted and provenance job](https://github.com/turrope13/DALVETER/actions/runs/50072890741/job/154372800021): PASS, for example field/map 43, CONNECT 225, safety 10, weather diary 11 and storage cancellation 7. Not physical-device tests.
+- Planner input port: [50073035571](https://github.com/turrope13/DALVETER/actions/runs/50073035571/job/154373304763) confirmed expected regression in oversized paste (1 failed, valid control passed). Follow-up [50076348559](https://github.com/turrope13/DALVETER/actions/runs/50076348559) is separate; not yet integrated here.
+- No APK/AAB, no device, no store release or signed upgrade. main untouched. Rollback: leave draft unmerged; isolate GPX line and two tests from the source-only validator allowlist change.
