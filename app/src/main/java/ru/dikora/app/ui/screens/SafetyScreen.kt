@@ -390,6 +390,7 @@ private fun ColumnScope.PlansSection(
     onAdd: () -> Unit, onEdit: (SafetyPlan) -> Unit, onReturned: (SafetyPlan) -> Unit,
     onCancel: (SafetyPlan) -> Unit, onDelete: (SafetyPlan) -> Unit, onExtend: (SafetyPlan) -> Unit
 ) {
+    var terminalAction by remember { mutableStateOf<Pair<SafetyPlan, SafetyPlanStatus>?>(null) }
     var deleteTarget by remember { mutableStateOf<SafetyPlan?>(null) }
     var filter by rememberSaveable { mutableStateOf(SafetyPlanFilter.ALL) }
     var planQuery by rememberSaveable { mutableStateOf("") }
@@ -455,9 +456,9 @@ private fun ColumnScope.PlansSection(
                     )
                     Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(3.dp), verticalAlignment = Alignment.CenterVertically) {
                         if (plan.status == SafetyPlanStatus.ACTIVE) {
-                            TextButton(enabled = !busy, onClick = { onReturned(plan) }) { Icon(painterResource(R.drawable.dv_action_success), null, Modifier.size(16.dp)); Spacer(Modifier.width(4.dp)); Text("Я вернулся") }
+                            TextButton(enabled = !busy, onClick = { terminalAction = plan to SafetyPlanStatus.RETURNED }) { Icon(painterResource(R.drawable.dv_action_success), null, Modifier.size(16.dp)); Spacer(Modifier.width(4.dp)); Text("Я вернулся") }
                             TextButton(enabled = !busy, onClick = { onExtend(plan) }) { Text("Продлить / изменить время") }
-                            TextButton(enabled = !busy, onClick = { onCancel(plan) }) { Text("Отменить") }
+                            TextButton(enabled = !busy, onClick = { terminalAction = plan to SafetyPlanStatus.CANCELLED }) { Text("Отменить") }
                         }
                     }
                 }
@@ -468,6 +469,25 @@ private fun ColumnScope.PlansSection(
             TextButton(onClick = { requestedPage = page.page + 1 }, enabled = page.page + 1 < page.pages) { Text("Далее") }
         }
         Spacer(Modifier.height(DikoraTokens.pageGutter))
+    }
+    terminalAction?.let { (plan, status) ->
+        val returning = status == SafetyPlanStatus.RETURNED
+        val current = plans.singleOrNull { it.id == plan.id } == plan
+        AlertDialog(
+            onDismissRequest = { terminalAction = null },
+            title = { Text(if (returning) "Подтвердить возвращение?" else "Отменить план?") },
+            text = {
+                Text(if (current) "«${plan.title}» перестанет быть активным. Напоминания о возвращении по этому плану будут отключены."
+                    else "План изменился. Закрой окно и проверь актуальный план.")
+            },
+            confirmButton = {
+                TextButton(enabled = !busy && current, onClick = {
+                    terminalAction = null
+                    if (returning) onReturned(plan) else onCancel(plan)
+                }) { Text(if (returning) "Подтвердить возвращение" else "Отменить план") }
+            },
+            dismissButton = { TextButton(onClick = { terminalAction = null }) { Text("Оставить активным") } }
+        )
     }
     deleteTarget?.let { plan -> DikoraConfirmationDialog(
         title = "Удалить план?",
