@@ -28,11 +28,12 @@ class AiLocalModelStatusTest {
         file.writeBytes(bytes)
         try {
             val state = manager.getModelState(meta)
-            assertEquals(AiModelState.Ready, state)
+            assertEquals(AiModelState.FileHeaderMatched, state)
             assertFalse(manager.verifyIntegrity(meta))
-            val status = statusForScreen(state, true)
+            val status = aiLocalModelStatusText(state, true)
             assertFalse(status.contains("GGUF верифицирован"))
             assertFalse(status.contains("Готова к локальному инференсу"))
+            assertTrue(status.contains("размер и заголовок GGUF"))
             assertTrue(status.contains("Генерация не проверялась"))
         } finally {
             file.delete()
@@ -40,25 +41,23 @@ class AiLocalModelStatusTest {
     }
 
     @Test fun installedCandidateWithMissingRuntimeIsAnExplicitBlocker() {
-        val status = statusForScreen(AiModelState.Ready, false)
+        val status = aiLocalModelStatusText(AiModelState.FileHeaderMatched, false)
         assertTrue(status.contains("библиотека не загружена", ignoreCase = true))
         assertFalse(status.contains("Готова к локальному инференсу"))
     }
 
-    @Test fun missingMalformedAndUnsupportedRemainDistinct() {
-        assertTrue(statusForScreen(AiModelState.NotInstalled, null).contains("Не установлена"))
-        assertTrue(statusForScreen(AiModelState.Error("Синтетическая ошибка"), null).contains("Синтетическая ошибка"))
-        assertTrue(statusForScreen(AiModelState.UnsupportedDevice("Синтетический ABI"), null).contains("Синтетический ABI"))
+    @Test fun fileOnlyStatusKeepsRuntimeUnknownUntilExplicitlyObserved() {
+        val status = aiLocalModelStatusText(AiModelState.FileHeaderMatched)
+        assertTrue(status.contains("Нативная библиотека не проверялась"))
+        assertTrue(status.contains("SHA-256 здесь не проверяется"))
+        assertTrue(status.contains("Генерация не проверялась"))
+        assertFalse(status.contains("Нативная библиотека загружена"))
     }
 
-    // Exact previous UI label semantics; the runtime value was not read at all.
-    private fun statusForScreen(state: AiModelState, @Suppress("UNUSED_PARAMETER") runtimeLoaded: Boolean?): String =
-        when (state) {
-            AiModelState.Ready -> "Статус: ✓ Готова к локальному инференсу (GGUF верифицирован)"
-            AiModelState.NotInstalled -> "Статус: Не установлена (файлы весов отсутствуют)"
-            is AiModelState.Error -> "Статус: ✗ Ошибка: ${state.message}"
-            is AiModelState.InsufficientStorage -> "Статус: ✗ Недостаточно места на накопителе"
-            is AiModelState.UnsupportedDevice -> "Статус: ✗ Неподдерживаемое устройство: ${state.reason}"
-            else -> "Статус: Проверка..."
-        }
+    @Test fun missingMalformedAndUnsupportedRemainDistinct() {
+        assertTrue(aiLocalModelStatusText(AiModelState.NotInstalled, null).contains("Не установлена"))
+        assertTrue(aiLocalModelStatusText(AiModelState.Error("Синтетическая ошибка"), null).contains("Синтетическая ошибка"))
+        assertTrue(aiLocalModelStatusText(AiModelState.UnsupportedDevice("Синтетический ABI"), null).contains("Синтетический ABI"))
+    }
+
 }
