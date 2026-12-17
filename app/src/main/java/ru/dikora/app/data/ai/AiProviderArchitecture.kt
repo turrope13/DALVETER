@@ -93,6 +93,9 @@ class AiResponseStream(private val onToken: (suspend (String) -> Unit)? = null) 
         currentCoroutineContext().ensureActive()
         if (isCancelled) throw CancellationException("Генерация остановлена.")
         onToken?.invoke(token)
+        // A callback may request cancellation without suspending; do not replay or advance after it.
+        currentCoroutineContext().ensureActive()
+        if (isCancelled) throw CancellationException("Генерация остановлена.")
         _tokens.emit(token)
     }
 

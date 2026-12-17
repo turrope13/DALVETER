@@ -37,12 +37,15 @@ class AiStreamingIntegrityTest {
             preview.add(piece)
             stream.cancel()
         }
+        var stops = 0
+        stream.onCancelListener = { stops++ }
         var nextStep = false
         val outcome = runCatching {
             stream.emitToken("fixture")
             nextStep = true
         }.exceptionOrNull()
         assertEquals(listOf("fixture"), preview)
+        assertEquals(1, stops)
         assertTrue("Cancellation must leave the emitter before the next caller step", outcome is CancellationException)
         assertFalse(nextStep)
         val replay = mutableListOf<String>()
@@ -68,6 +71,19 @@ class AiStreamingIntegrityTest {
         assertTrue(request.isCancelled)
         assertTrue("The emitter must propagate request-job cancellation", boundarySawCancellation)
         assertFalse(nextStep)
+    }
+
+    @Test fun ordinaryCallbackRemainsVisibleAndReplaysExactlyOnce() = runBlocking {
+        val preview = mutableListOf<String>()
+        val stream = AiResponseStream { preview.add(it); Unit }
+        stream.emitToken("fixture")
+        val replay = mutableListOf<String>()
+        val collector = launch(start = CoroutineStart.UNDISPATCHED) {
+            stream.tokens.collect { replay.add(it) }
+        }
+        collector.cancelAndJoin()
+        assertEquals(listOf("fixture"), preview)
+        assertEquals(listOf("fixture"), replay)
     }
 
     @Test fun resetOrPrivacyChangeRejectsStaleResult() {
