@@ -49,6 +49,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.liveRegion
@@ -187,13 +189,28 @@ private fun entryIndex(entries: List<OfflineCenterEntry>, checkBuildActive: () -
 @Composable
 internal fun OverviewPager(label: String, page: OfflinePage<*>, change: (Int) -> Unit) {
     Column(Modifier.fillMaxWidth()) {
-        Text("$label · ${page.total}", style = MaterialTheme.typography.titleMedium)
+        Text("$label · ${page.total}", modifier = Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
         if (page.count > 1) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween) {
-                TextButton(enabled = page.hasPrevious, onClick = { change(page.number - 1) }) { Text("Назад") }
-                Text("${page.number + 1} из ${page.count}", style = MaterialTheme.typography.labelLarge)
-                TextButton(enabled = page.hasNext, onClick = { change(page.number + 1) }) { Text("Далее") }
+                TextButton(
+                    enabled = page.hasPrevious,
+                    onClick = { change(page.number - 1) },
+                    modifier = Modifier.semantics { contentDescription = "$label: предыдущая страница" }
+                ) { Text("Назад", Modifier.clearAndSetSemantics {}) }
+                Text(
+                    "${page.number + 1} из ${page.count}",
+                    modifier = Modifier.clearAndSetSemantics {
+                        contentDescription = "$label: страница ${page.number + 1} из ${page.count}"
+                        liveRegion = LiveRegionMode.Polite
+                    },
+                    style = MaterialTheme.typography.labelLarge
+                )
+                TextButton(
+                    enabled = page.hasNext,
+                    onClick = { change(page.number + 1) },
+                    modifier = Modifier.semantics { contentDescription = "$label: следующая страница" }
+                ) { Text("Далее", Modifier.clearAndSetSemantics {}) }
             }
         }
     }
