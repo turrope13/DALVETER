@@ -708,10 +708,15 @@ private fun YearReviewExportButton(review: ru.dikora.app.data.journal.YearReview
                                 ru.dikora.app.ui.components.deleteCurrentDocument(context, uri)
                             }
                         },
+                        reopenDestination = { context.contentResolver.openInputStream(uri) },
                     )
                     message = when (outcome) {
+                        ru.dikora.app.data.journal.YearReviewTransfer.Verified ->
+                            "Содержимое сохранённого отчёта проверено."
+                        ru.dikora.app.data.journal.YearReviewTransfer.ContentMismatch ->
+                            "Содержимое файла отличается от отчёта. Возможно, он неполный. Файл не удалён."
                         ru.dikora.app.data.journal.YearReviewTransfer.Transferred ->
-                            "Данные отчёта переданы. Содержимое файла не проверялось."
+                            "Данные отчёта переданы, но содержимое файла проверить не удалось."
                         is ru.dikora.app.data.journal.YearReviewTransfer.Failed ->
                             if (outcome.incompleteDocumentDeleted) "Не удалось сохранить отчёт; неполный файл удалён"
                             else "Не удалось сохранить отчёт; проверь и удали неполный файл вручную"
