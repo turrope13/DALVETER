@@ -9,6 +9,8 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
@@ -57,8 +59,13 @@ class WelcomeSaveFeedbackTest {
             compose.onAllNodesWithText(guestLabel).fetchSemanticsNodes().isNotEmpty()
         }
         val guest = compose.onNodeWithText(guestLabel)
+        fun currentGuest() = compose.onNode(
+            hasTestTag("dv_welcome_guest") and hasText(guestLabel) and hasClickAction()
+        )
         checkNotNull(LocalRestoreWriteBarrier.instance.tryExclusive()).use {
-            guest.performScrollTo().assertIsEnabled().performClick()
+            guest.performScrollTo().assertIsEnabled()
+            val previousGuestId = guest.fetchSemanticsNode().id
+            guest.performClick()
             compose.waitUntil(15_000) {
                 FirstRunToastProbe.latest.get() == previousToast ||
                     compose.onAllNodesWithText(inline).fetchSemanticsNodes().isNotEmpty()
@@ -66,9 +73,11 @@ class WelcomeSaveFeedbackTest {
             assertFalse(store.hasCompletedWelcome)
             val status = SemanticsMatcher.expectValue(SemanticsProperties.LiveRegion, LiveRegionMode.Polite)
             compose.onNode(hasText(inline) and status).assertIsDisplayed()
-            guest.assertIsEnabled()
+            // Inserting the inline status can replace the previously selected Compose node.
+            val retry = currentGuest().assertIsEnabled()
+            println("WELCOME_RETRY_SEMANTICS_REPLACED=" + (retry.fetchSemanticsNode().id != previousGuestId))
         }
-        guest.performScrollTo().performClick()
+        currentGuest().performScrollTo().assertIsEnabled().performClick()
         compose.waitUntil(15_000) {
             store.hasCompletedWelcome &&
                 compose.onAllNodesWithText("Куда сегодня", substring = true).fetchSemanticsNodes().isNotEmpty()
