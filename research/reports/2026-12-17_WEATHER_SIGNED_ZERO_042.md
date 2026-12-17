@@ -1,0 +1,9 @@
+# WEATHER: подтверждение записи знакового нуля
+
+17.12.2026; [#324](https://github.com/turrope13/DALVETER/pull/324), база №042 `7a917ca0c69547010a716ace673819581124d730`, исправление `f744800c9f8178207c496fc83da24e04495feab3`.
+
+Android [JSONObject](https://android.googlesource.com/platform/prebuilts/fullsdk/sources/+/refs/heads/androidx-constraintlayout-release/android-35/org/json/JSONObject.java) сериализует `-0.0` как `-0`; [JSONTokener](https://android.googlesource.com/platform/prebuilts/fullsdk/sources/+/refs/heads/androidx-constraintlayout-release/android-35/org/json/JSONTokener.java) читает это как целый ноль. Строгая проверка WeatherSnapshot после записи ошибочно выдавала неопределённый результат, хотя запись уже была на месте. Повтор мог создать дубликат. Теперь ноль ручных измерений приводится к хранимому виду до проверки и записи. Отрицательные ненулевые значения, null, ID, даты, связи и модель хранения не меняются. Прогнозы и координаты вне объёма.
+
+- [RED 50142094697](https://github.com/turrope13/DALVETER/actions/runs/50142094697): 1 ожидаемый FAIL после успешного чтения нуля и -0.5, затем получен `Failure(uncertain=true)`; 1 контроль PASS.
+- [GREEN 50143267556](https://github.com/turrope13/DALVETER/actions/runs/50143267556), job 154621001890, exact источник выше: 2/2 Robolectric/API34 с Android SharedPreferences, 0 FAIL/SKIP. `:app:testDebugUnitTest --tests ru.dikora.app.ui.WeatherStorageSignedZeroTest`; проверенный dry-run и отсутствие APK/AAB. Использован существующий Kotlin/Robolectric без новых зависимостей. Устройство, полный CI донора и RuStore NOT_RUN.
+- Следующий шаг: независимая интеграция после кандидатного CI. Переносить `WeatherStorage.kt` и `WeatherStorageSignedZeroTest.kt`, не workflow донора. Откат: revert исходника и ожидающего это поведение теста; миграций нет.
