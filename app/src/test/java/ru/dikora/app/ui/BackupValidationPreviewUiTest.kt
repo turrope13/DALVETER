@@ -56,6 +56,27 @@ class BackupValidationPreviewUiTest {
         compose.onNodeWithText("Synthetic incomplete coverage", substring = true).assertExists()
     }
 
+    @Test fun rejectedArchiveShowsReasonAndBlockWithoutUnobservedZeroOrCompletedChecks() {
+        val report = BackupValidationReport(
+            status = BackupValidationStatus.INVALID,
+            errors = listOf("Архив не содержит читаемой структуры ZIP."),
+            archiveStructure = BackupVerificationStatus.INVALID,
+            crcIntegrity = BackupVerificationStatus.NOT_VERIFIED,
+            sha256Integrity = BackupVerificationStatus.NOT_VERIFIED,
+            restoreReadiness = BackupRestoreReadiness.BLOCKED
+        )
+        show(report)
+        compose.onNodeWithText("Архив не прошёл проверку").assertExists()
+        compose.onNodeWithText("Архив не содержит читаемой структуры ZIP.", substring = true).assertExists()
+        compose.onNodeWithText("0 файлов", substring = true).assertDoesNotExist()
+        compose.onNodeWithText("Состав и полная целостность архива не подтверждены.").assertExists()
+        compose.onNodeWithText("Восстановление из этого архива заблокировано.").assertExists()
+        compose.onNodeWithText("Проверки целостности и безопасности").assertDoesNotExist()
+        compose.onNodeWithText("SHA-256:", substring = true).assertDoesNotExist()
+        compose.onNodeWithText("Медиа:", substring = true).assertDoesNotExist()
+        compose.onNodeWithText("Связи:", substring = true).assertDoesNotExist()
+    }
+
     private fun show(report: BackupValidationReport) {
         compose.setContent {
             DikoraTheme(darkTheme = false) {
