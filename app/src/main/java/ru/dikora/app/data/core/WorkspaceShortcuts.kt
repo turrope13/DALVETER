@@ -3,6 +3,12 @@ package ru.dikora.app.data.core
 import ru.dikora.app.data.backup.withRestoreDocumentWrite
 import android.content.Context
 
+internal sealed interface WorkspaceSettingsSaveResult {
+    data object Saved : WorkspaceSettingsSaveResult
+    data class Conflict(val current: WorkspaceSettingsSnapshot) : WorkspaceSettingsSaveResult
+    data object NotConfirmed : WorkspaceSettingsSaveResult
+}
+
 class WorkspaceShortcutStore(context: Context) {
     private val prefs = context.applicationContext.getSharedPreferences("dikora_workspace_v1", Context.MODE_PRIVATE)
     internal fun loadSnapshot(): WorkspaceSettingsSnapshot = synchronized(LOCK) { readWorkspaceSettings(prefs.all) }
@@ -17,12 +23,22 @@ class WorkspaceShortcutStore(context: Context) {
     }
 
     internal fun saveIfUnchanged(expected: WorkspaceSettingsSnapshot, values: List<WorkspaceShortcut>, density: WorkspaceDensity): Boolean =
-        withRestoreDocumentWrite({ false }) {
-            synchronized(LOCK) {
-                if (!workspaceSettingsEditAllowed(expected, readWorkspaceSettings(prefs.all), values)) false
-                else prefs.edit().putString("shortcuts", values.joinToString(",") { it.name }).putString("density", density.name).commit()
+        saveForEditor(expected, values, density) == WorkspaceSettingsSaveResult.Saved
+
+    internal fun saveForEditor(
+        expected: WorkspaceSettingsSnapshot, values: List<WorkspaceShortcut>, density: WorkspaceDensity
+    ): WorkspaceSettingsSaveResult = withRestoreDocumentWrite({ WorkspaceSettingsSaveResult.NotConfirmed }) {
+        synchronized(LOCK) {
+            val current = readWorkspaceSettings(prefs.all)
+            when {
+                expected != current -> WorkspaceSettingsSaveResult.Conflict(current)
+                !workspaceSettingsEditAllowed(expected, current, values) -> WorkspaceSettingsSaveResult.NotConfirmed
+                prefs.edit().putString("shortcuts", values.joinToString(",") { it.name })
+                    .putString("density", density.name).commit() -> WorkspaceSettingsSaveResult.Saved
+                else -> WorkspaceSettingsSaveResult.NotConfirmed
             }
         }
+    }
 
     private companion object { val LOCK = Any() }
 }
