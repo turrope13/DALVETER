@@ -53,6 +53,7 @@ import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.mapSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -103,6 +104,7 @@ fun AiAssistantScreen(
     onOpenSource: (AiSource) -> Unit
 ) {
     val scope = rememberCoroutineScope()
+    val visibleLaunchContext by rememberUpdatedState(launchContext)
     val clipboard = LocalClipboardManager.current
     val conversationListState = rememberLazyListState()
     var snapshot by remember { mutableStateOf<ru.dikora.app.data.ai.AiSnapshot?>(null) }
@@ -117,7 +119,9 @@ fun AiAssistantScreen(
     var selectedMode by remember { mutableStateOf(AiMode.LOCAL) }
     var processing by remember { mutableStateOf(false) }
     var activeJob by remember { mutableStateOf<Job?>(null) }
+    var activeReplyOwner by remember { mutableStateOf<AiReplyOwner?>(null) }
     var streamingOutput by remember { mutableStateOf<String?>(null) }
+    val visibleStream = streamingOutput.takeIf { activeReplyOwner?.matches(launchContext, selectedConversationId) == true }
     var showAiSettings by remember { mutableStateOf(false) }
     var showPrivacy by remember { mutableStateOf(false) }
     var deleteTarget by remember { mutableStateOf<AiConversation?>(null) }
@@ -222,46 +226,61 @@ fun AiAssistantScreen(
         if (processing || mutationLoading || value.isBlank()) return
         val submittedDraft = question.takeIf { fromComposer }
         val mode = selectedMode
-        var targetConversationId = selectedConversationId
+        var owner = AiReplyOwner(launchContext, selectedConversationId)
+        activeReplyOwner = owner
         error = null
         processing = true
         streamingOutput = ""
         activeJob = scope.launch {
             val responseJob = coroutineContext[Job]
             try {
-                if (targetConversationId == null) {
+                if (owner.conversationId == null) {
                     when (val created = withContext(Dispatchers.IO) { repository.createConversation(launchContext) }) {
-                        is AiWriteResult.Failure -> { error = created.message; return@launch }
+                        is AiWriteResult.Failure -> {
+                            if (owner.matches(visibleLaunchContext, selectedConversationId)) error = created.message
+                            return@launch
+                        }
                         is AiWriteResult.Saved -> {
+                            if (!owner.matches(visibleLaunchContext, selectedConversationId)) return@launch
                             snapshot = created.snapshot
                             val createdId = created.snapshot.conversations.firstOrNull()?.id ?: return@launch
-                            targetConversationId = createdId
                             selectCreatedConversation(createdId)
+                            owner = owner.copy(conversationId = createdId)
+                            activeReplyOwner = owner
                         }
                     }
                 }
-                val id = targetConversationId ?: return@launch
-                when (val result = withContext(Dispatchers.IO) {
+                val id = owner.conversationId ?: return@launch
+                val result = deliverAiReply(perform = {
                     repository.askStream(id, value, mode) { token ->
                         withContext(Dispatchers.Main) {
-                            if (activeJob === responseJob && processing) {
+                            if (activeJob === responseJob && processing &&
+                                owner.matches(visibleLaunchContext, selectedConversationId)) {
                                 streamingOutput = streamingOutput.orEmpty() + token
                             }
                         }
                     }
-                }) {
-                    is AiWriteResult.Saved -> {
-                        snapshot = result.snapshot
+                }) { saved, cancelledHandoff ->
+                    if (activeJob === responseJob && visibleLaunchContext == owner.launchContext) {
+                        snapshot = saved.snapshot
                         if (submittedDraft != null && drafts[id] == submittedDraft) updateDraft(id, "")
+                        if (cancelledHandoff && owner.matches(visibleLaunchContext, selectedConversationId)) {
+                            actionNotice = "Ответ уже был сохранён к моменту остановки."
+                        }
                     }
-                    is AiWriteResult.Failure -> error = result.message
+                }
+                if (result is AiWriteResult.Failure && owner.matches(visibleLaunchContext, selectedConversationId)) {
+                    error = result.message
                 }
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (exception: Exception) {
-                error = exception.message ?: "Локальный анализ не выполнен."
+                if (owner.matches(visibleLaunchContext, selectedConversationId)) {
+                    error = exception.message ?: "Локальный анализ не выполнен."
+                }
             } finally {
                 streamingOutput = null
+                activeReplyOwner = null
                 processing = false
                 activeJob = null
             }
@@ -437,15 +456,15 @@ fun AiAssistantScreen(
                                             CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
                                             Spacer(Modifier.width(8.dp))
                                             Text(
-                                                if (streamingOutput.isNullOrBlank()) "DALVETER AI · Локальный анализ…" else "DALVETER AI · Генерация ответа",
+                                                if (visibleStream.isNullOrBlank()) "DALVETER AI · Локальный анализ…" else "DALVETER AI · Генерация ответа",
                                                 style = MaterialTheme.typography.labelMedium,
                                                 fontWeight = FontWeight.Bold
                                             )
                                         }
-                                        if (!streamingOutput.isNullOrBlank()) {
+                                        if (!visibleStream.isNullOrBlank()) {
                                             Spacer(Modifier.height(8.dp))
                                             Text(
-                                                streamingOutput.orEmpty() + " ▌",
+                                                visibleStream.orEmpty() + " ▌",
                                                 style = MaterialTheme.typography.bodyMedium
                                             )
                                         }
@@ -642,20 +661,14 @@ private fun AiProviderSettingsDialog(
 
                 val storageBytes = remember(modelRefreshTrigger) { ru.dikora.app.data.ai.AiModelManager(context).checkAvailableStorageBytes() }
 
-                val statusText = when (modelState) {
-                    is ru.dikora.app.data.ai.AiModelState.Ready -> "Статус: ✓ Готова к локальному инференсу (GGUF верифицирован)"
-                    is ru.dikora.app.data.ai.AiModelState.NotInstalled -> "Статус: Не установлена (файлы весов отсутствуют)"
-                    is ru.dikora.app.data.ai.AiModelState.Error -> "Статус: ✗ Ошибка: ${modelState.message}"
-                    is ru.dikora.app.data.ai.AiModelState.InsufficientStorage -> "Статус: ✗ Недостаточно места на накопителе"
-                    is ru.dikora.app.data.ai.AiModelState.UnsupportedDevice -> "Статус: ✗ Неподдерживаемое устройство: ${modelState.reason}"
-                    else -> "Статус: Проверка..."
-                }
+                // Only the explicitly requested diagnostic may observe the native runtime.
+                val statusText = aiLocalModelStatusText(modelState, diagnosticReport?.runtimeLoaded)
 
                 Text(
                     statusText,
                     style = MaterialTheme.typography.bodySmall,
                     fontWeight = FontWeight.SemiBold,
-                    color = if (modelState is ru.dikora.app.data.ai.AiModelState.Ready) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(top = 2.dp)
                 )
 
@@ -782,7 +795,7 @@ private fun AiProviderSettingsDialog(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
-                        if (modelState !is ru.dikora.app.data.ai.AiModelState.Ready && !isDownloading) {
+                        if (modelState !is ru.dikora.app.data.ai.AiModelState.FileHeaderMatched && !isDownloading) {
                             Button(
                                 onClick = {
                                     isDownloading = true
@@ -819,7 +832,7 @@ private fun AiProviderSettingsDialog(
                                 Text("Скачать модель (491 МБ)")
                             }
                         }
-                        if (modelState is ru.dikora.app.data.ai.AiModelState.Ready) {
+                        if (modelState is ru.dikora.app.data.ai.AiModelState.FileHeaderMatched) {
                             TextButton(
                                 onClick = { showDeleteConfirmDialog = true }
                             ) {
@@ -900,7 +913,8 @@ private fun AiProviderSettingsDialog(
                                 Text("• Native runtime: ${if (report.runtimeLoaded) "✓ Загружен" else "✗ Не загружен"}")
                                 Text("• Статус: ${report.runtimeStatus}", style = MaterialTheme.typography.bodySmall)
                                 Text("• Модель: ${if (report.modelInstalled) "✓ Установлена" else "✗ Отсутствует"}")
-                                Text("• Архитектура: ${report.modelArchitecture}")
+                                Text("• SHA-256 файла: ${if (report.modelSha256Verified) "совпадает" else "не подтверждена"}")
+                                if (report.modelSha256Verified) Text("• Модель из дистрибутива: ${report.modelArchitecture}")
                                 Text("• Процессор / ABI: ${report.deviceAbi} (${if (report.isAbiSupported) "поддерживается" else "не поддерживается"})")
                                 Text("• Доступная RAM: ${report.memoryStatus.availableBytes / (1024 * 1024)} МБ / ${report.memoryStatus.totalBytes / (1024 * 1024)} МБ")
                                 Text("• Контекст: ${report.contextWindowTokens} токенов")
@@ -910,8 +924,7 @@ private fun AiProviderSettingsDialog(
                                     Text(report.failureReason, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
                                 } else {
                                     Spacer(Modifier.height(8.dp))
-                                    Text("Тестовый запрос 1: «Объясни по-русски, какие преимущества у плетёного шнура при ловле щуки»", style = MaterialTheme.typography.labelSmall)
-                                    Text("Тестовый запрос 2: «Какие три правила безопасности обязательны при выходе на осеннюю воду на лодке?»", style = MaterialTheme.typography.labelSmall)
+                                    Text("Предварительные проверки пройдены. Загрузка модели в память и генерация не проверялись.", style = MaterialTheme.typography.labelSmall)
                                 }
                             }
                         },

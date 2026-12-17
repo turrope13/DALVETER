@@ -204,7 +204,8 @@ sealed interface AiModelState {
     object NotInstalled : AiModelState
     data class Importing(val progressPercent: Int, val bytesCopied: Long, val totalBytes: Long) : AiModelState
     object Verifying : AiModelState
-    object Ready : AiModelState
+    /** Only size and header matched; not a digest or runtime claim. */
+    object FileHeaderMatched : AiModelState
     object Loading : AiModelState
     object Loaded : AiModelState
     data class Error(val message: String) : AiModelState
@@ -334,7 +335,7 @@ class AiModelManager(private val context: Context) {
         if (!verifyGgufHeader(file) || file.length() != metadata.downloadSizeBytes) {
             return AiModelState.Error("Файл модели повреждён или имеет некорректный формат GGUF.")
         }
-        return AiModelState.Ready
+        return AiModelState.FileHeaderMatched
     }
 
     fun getDeviceMemoryInfo(): DeviceMemoryStatus {

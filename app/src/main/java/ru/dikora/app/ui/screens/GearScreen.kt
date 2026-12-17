@@ -1278,17 +1278,8 @@ private fun GearKitEditorDialog(
                 } else if (matches.isEmpty()) {
                     Text("По этому запросу ничего не найдено.", color = MaterialTheme.colorScheme.onSurfaceVariant)
                 } else itemSlice.rows.forEach { item ->
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Checkbox(checked = item.id in selectedItemIds, onCheckedChange = { checked ->
-                            selectedItemIds = if (checked) selectedItemIds + item.id else selectedItemIds - item.id
-                        })
-                        Column {
-                            Text(item.name, style = MaterialTheme.typography.bodyMedium)
-                            Text(
-                                listOf(item.category.label, if (item.quantity == 0) "Нет в наличии" else "В наличии: ${item.quantity}").joinToString(" · "),
-                                style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
+                    GearKitInventoryCandidateRow(item, selected = item.id in selectedItemIds) { checked ->
+                        selectedItemIds = if (checked) selectedItemIds + item.id else selectedItemIds - item.id
                     }
                 }
             }
