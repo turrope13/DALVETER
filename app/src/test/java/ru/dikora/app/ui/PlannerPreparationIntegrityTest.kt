@@ -81,6 +81,26 @@ class PlannerPreparationIntegrityTest {
         assertTrue(review.hasIncomplete)
     }
 
+    @Test fun markedWornGearKeepsTripInPreparationWithoutChangingProgress() {
+        val gear = GearItem("a", "Палатка", GearCategory.CAMPING, GearDirection.UNIVERSAL,
+            null, null, null, null, GearCondition.WORN, null, 1, "", "", 1L, 1L)
+        val extra = gear.copy(id = "unselected")
+        val trip = plan.copy(gearKitIds = listOf("kit", "overnight"))
+        val kits = listOf(GearKit("kit", "Дневной комплект", listOf("a"), false),
+            GearKit("overnight", "Ночёвка", listOf("a"), false))
+        val state = PlannerGearPreparationState(isSelected = true, isChecked = true, isPacked = true)
+        val marks = mapOf(PlannerGearPreparationKey(plan.id, gear.id) to state)
+        val worn = plannerPreparationProgress(trip, kits, listOf(gear, extra), marks)
+        assertEquals(1, worn.selectedGear)
+        assertEquals(1, worn.checkedGear)
+        assertEquals(1, worn.packedGear)
+        assertEquals(100, worn.percent)
+        assertTrue("The Preparation filter must keep a trip with worn gear", worn.hasIncomplete)
+        val good = plannerPreparationProgress(trip, kits, listOf(gear.copy(condition = GearCondition.GOOD), extra), marks)
+        assertEquals(100, good.percent)
+        assertFalse("Unselected worn gear must not keep another trip outstanding", good.hasIncomplete)
+    }
+
     @Test fun missingKitCannotMarkPreparationComplete() {
         val result = plannerPreparationProgress(plan, emptyList(), emptyList(), emptyMap())
         assertEquals(1, result.unresolvedKitCount)

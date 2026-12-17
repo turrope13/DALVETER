@@ -1,3 +1,9 @@
+# DALVETER — изношенное снаряжение в «Подготовке»
+
+Ветка-донор PR #256 · [Отчёт](reports/2026-12-17_PLANNER_WORN_GEAR_PREPARATION_001.md). Точный `cb4178cc6b78000a31b14bb5f0c373f420a9f464`, [source-only CI 50088763902](https://github.com/turrope13/DALVETER/actions/runs/50088763902): 20/20, без APK/AAB или устройства. Не переносить donor CI.
+
+---
+
 # DALVETER №033 — общий исходниковый CI ожидается
 
 [Первая параллельная интеграция](reports/2026-12-17_PARALLEL_PRODUCT_CANDIDATE_033.md): 7 проверенных доноров без специфичных workflows. Ни новой сборки, ни проверок на устройстве. APK №032 не менялся.

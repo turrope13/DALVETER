@@ -42,6 +42,8 @@ import ru.dikora.app.data.planner.PlannerTripType
 import ru.dikora.app.ui.components.LocalExportActions
 import ru.dikora.app.ui.components.LocalExportActionsLocal
 import ru.dikora.app.ui.screens.PlannerPlanCard
+import ru.dikora.app.ui.screens.PlannerPreparationPanel
+import ru.dikora.app.ui.screens.PlannerPreparationProgress
 import ru.dikora.app.ui.theme.DikoraTheme
 
 @OptIn(ExperimentalTestApi::class)
@@ -57,6 +59,22 @@ class PlannerPlanCardAccessibilityTest {
 
     @Test
     fun noExtraHeroFocusTargetAtDoubleTextSize() = verifyCard(2f)
+
+    @Test
+    fun wornGearWarningAndOpenStatusRemainVisibleAtFullMarks() {
+        val progress = PlannerPreparationProgress(
+            completedTasks = 0, totalTasks = 0, completedRequiredItems = 0, totalRequiredItems = 0,
+            checkedGear = 1, packedGear = 1, selectedGear = 1, wornGearCount = 1
+        )
+        compose.setContent {
+            DikoraTheme(darkTheme = false) {
+                PlannerPreparationPanel(progress)
+            }
+        }
+        compose.onNodeWithText("100%").assertExists()
+        compose.onNodeWithText("Есть открытые пункты").assertExists()
+        compose.onNodeWithText("Проверить изношенное снаряжение: 1.").assertExists()
+    }
 
     private fun verifyCard(fontScale: Float) {
         val title = "Лесная прогулка"

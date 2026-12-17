@@ -64,6 +64,7 @@ internal fun PlannerPreparationPanel(progress: PlannerPreparationProgress?) {
                     }
                 }
                 if (progress.repairGearCount > 0) Text("Требуют ремонта: ${progress.repairGearCount}. Отметки не подтверждают исправность.", color = colors.error, style = MaterialTheme.typography.bodySmall)
+                if (progress.wornGearCount > 0) Text("Проверить изношенное снаряжение: ${progress.wornGearCount}.", color = colors.error, style = MaterialTheme.typography.bodySmall)
                 if (progress.dateReviewGearCount > 0) Text("Проверить сроки годности или обслуживания: ${progress.dateReviewGearCount}. Отметки упаковки сохраняются.", color = colors.error, style = MaterialTheme.typography.bodySmall)
                 if (progress.missingGearCount > 0) Text("Недоступные предметы: ${progress.missingGearCount}", color = colors.error, style = MaterialTheme.typography.bodySmall)
             }
