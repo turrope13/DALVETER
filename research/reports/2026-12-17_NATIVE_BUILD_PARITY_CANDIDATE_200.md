@@ -1,0 +1,5 @@
+# DALVETER: exact #200 no-upload ARM64/JNI/ELF/16 KB parity
+
+[PASS, GitHub Actions 49978572304](https://github.com/turrope13/DALVETER/actions/runs/49978572304/job/154053881758) on detached harness `24595921f9bf5c0ac3d32fb5341bf6e8917088e7`, app and build bytes equal to accepted #200 source `c19d4c42a5fdfb05d25bcdb9bf0a9c492c21782c`, app tree `f23481f495ff00c2594142b62a2363a153be426c`. Only exact ref literals in existing no-upload native workflow and workflow policy differ from the tested app commit. Standard ubuntu-24.04 runner. Pinned llama.cpp `c07d437bbd417f42b122e767ad42b3298767dca0`, tree `7c5456dd885cd2a53d71400869c9c0de6423d24a`.
+
+Runner-only debug assembly succeeded. The actual packaged ARM64 JNI ELF passed checks (one library; harness synthetic fixtures separate), archive passed 16 KB alignment and there was no bundle. Explicit Actions artifact list empty; no uploaded debug package, no release signature, no hosted release, no real model load/inference, and no device/runtime QA. This applies only to #200’s exact application tree, not #202 or another successor. No rerun.
