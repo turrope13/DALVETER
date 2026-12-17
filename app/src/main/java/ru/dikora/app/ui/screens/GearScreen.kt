@@ -132,6 +132,7 @@ import ru.dikora.app.data.journal.JournalGearRepository
 import ru.dikora.app.data.planner.PlannerLoadResult
 import ru.dikora.app.data.planner.PlannerRepository
 import java.io.File
+import java.math.BigDecimal
 import java.time.Instant
 import java.time.ZoneOffset
 import java.text.SimpleDateFormat
@@ -1057,7 +1058,10 @@ private fun GearItemEditorDialog(
     var brand by rememberSaveable(initial?.id) { mutableStateOf(initial?.brand.orEmpty()) }
     var model by rememberSaveable(initial?.id) { mutableStateOf(initial?.model.orEmpty()) }
     var condition by rememberSaveable(initial?.id) { mutableStateOf(initial?.condition ?: GearCondition.GOOD) }
-    var costText by rememberSaveable(initial?.id) { mutableStateOf(initial?.cost?.let(::formatCost).orEmpty()) }
+    val originalCostText = remember(initial?.cost) {
+        initial?.cost?.let { BigDecimal.valueOf(it).stripTrailingZeros().toPlainString() }.orEmpty()
+    }
+    var costText by rememberSaveable(initial?.id) { mutableStateOf(originalCostText) }
     var quantityText by rememberSaveable(initial?.id) { mutableStateOf(initial?.quantity?.toString() ?: "1") }
     var massText by rememberSaveable(initial?.id) { mutableStateOf(initial?.care?.unitGrams?.toString().orEmpty()) }
     var expiryText by rememberSaveable(initial?.id) { mutableStateOf(initial?.care?.expiresOn?.toString().orEmpty()) }
@@ -1092,11 +1096,13 @@ private fun GearItemEditorDialog(
         }
     }
     val availableCategories = GearCategory.entries.filter { it.isAvailableFor(direction) }
-    val parsedCost = costText.replace(',', '.').toDoubleOrNull()
+    // Preserve stored values exactly when the field was not changed, including older long decimals.
+    val parsedCost = if (costText == originalCostText) initial?.cost else parseGearEditorCost(costText)
+    val costError = costText.isNotEmpty() && parsedCost == null
     val quantity = parseGearUnsignedInput(quantityText, 10, Int.MAX_VALUE.toLong())
         ?.toInt()?.takeIf { it > 0 }
     val care = parseGearCare(massText, expiryText, serviceText)
-    val valid = care != null && name.isNotBlank() && (costText.isBlank() || (parsedCost != null && parsedCost.isFinite() && parsedCost >= 0.0)) && quantity != null
+    val valid = care != null && name.isNotBlank() && !costError && quantity != null
 
     AlertDialog(
         onDismissRequest = { releasePhotoGrant(); onDismiss() },
@@ -1152,8 +1158,13 @@ private fun GearItemEditorDialog(
                 )
                 OutlinedTextField(
                     value = costText,
-                    onValueChange = { value -> costText = value.filter { it.isDigit() || it == '.' || it == ',' }.take(15) },
+                    // Keep malformed input intact and retain one overflow character so an overlong paste cannot become valid.
+                    onValueChange = { value -> costText = value.take(MAX_GEAR_COST_INPUT_LENGTH + 1) },
                     label = { Text("Стоимость (необязательно)") },
+                    isError = costError,
+                    supportingText = if (costError) {
+                        { Text("Укажите неотрицательное число (до $MAX_GEAR_COST_INPUT_LENGTH знаков), с точкой или запятой.") }
+                    } else null,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
@@ -1190,9 +1201,6 @@ private fun GearItemEditorDialog(
                         }
                     }
                 }
-                if (costText.isNotBlank() && (parsedCost == null || !parsedCost.isFinite() || parsedCost < 0.0)) {
-                    Text("Укажи неотрицательную стоимость.", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
-                }
             }
         },
         confirmButton = {
@@ -1210,7 +1218,7 @@ private fun GearItemEditorDialog(
                         model = model,
                         purchasedAt = purchasedAt,
                         condition = condition,
-                        cost = if (costText.isBlank()) null else parsedCost,
+                        cost = parsedCost,
                         quantity = quantity!!,
                         description = description,
                         notes = notes,
@@ -1319,6 +1327,14 @@ private fun GearPhotoThumb(file: File?, modifier: Modifier = Modifier, category:
 }
 
 private fun formatGearDate(millis: Long): String = SimpleDateFormat("dd.MM.yyyy", Locale("ru")).format(Date(millis))
+private const val MAX_GEAR_COST_INPUT_LENGTH = 15
+private val gearEditorCostPattern = Regex("(?:[0-9]+(?:[.,][0-9]*)?|[.,][0-9]+)")
+
+private fun parseGearEditorCost(raw: String): Double? {
+    if (raw.length !in 1..MAX_GEAR_COST_INPUT_LENGTH || !gearEditorCostPattern.matches(raw)) return null
+    return raw.replace(',', '.').toDoubleOrNull()?.takeIf { it.isFinite() && it >= 0.0 }
+}
+
 private fun formatCost(value: Double): String = String.format(Locale.ROOT, "%.2f", value).trimEnd('0').trimEnd('.')
 private fun formatBytes(value: Long): String = if (value < 1024L * 1024L) "${value / 1024} КБ" else String.format(Locale.ROOT, "%.1f МБ", value / (1024.0 * 1024.0))
 

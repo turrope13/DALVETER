@@ -1,3 +1,15 @@
+# DALVETER №033 — общий исходниковый CI пройден
+
+Точный source `47080a375493409f2b74f50368edb7874de609a9`, [Actions 50087461411](https://github.com/turrope13/DALVETER/actions/runs/50087461411): 1 482 JVM PASS / 1 SKIP / 0 FAIL, Lint 0 errors/fatal / 134 warnings / 31 informational, host/provenance PASS и package-free gate PASS. [Первая параллельная интеграция](reports/2026-12-17_PARALLEL_PRODUCT_CANDIDATE_033.md): семь продуктовых исправлений. Релиз, физическое устройство и APK/AAB NOT_RUN для этого SHA. Ранее переданный APK №032 не изменён.
+
+---
+
+# DALVETER №033 — общий исходниковый CI ожидается
+
+[Первая параллельная интеграция](reports/2026-12-17_PARALLEL_PRODUCT_CANDIDATE_033.md): 7 проверенных доноров без специфичных workflows. Ни новой сборки, ни проверок на устройстве. APK №032 не менялся.
+
+---
+
 # DALVETER — candidate 032 (source PASS, single test APK verified)
 
 Exact `c3d371de329dc7f02442d295b4c44af8843ed818`: 1,466 JVM PASS / 1 SKIP / 0 FAIL, Lint 0 errors, host PASS in [50078032317](https://github.com/turrope13/DALVETER/actions/runs/50078032317). One native ARM64 test APK built and verified, delivered privately. [Build and checksum evidence](reports/2026-12-17_CANDIDATE_032_ARM64_TEST_APK.md). Device launch, actual upgrade and RuStore NOT_RUN. Do not build another APK on this authorization.

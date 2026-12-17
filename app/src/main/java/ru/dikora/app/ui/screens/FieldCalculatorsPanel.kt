@@ -98,6 +98,12 @@ internal fun FieldNumericInput(value: String, onChange: (String) -> Unit, label:
 }
 
 @Composable
+internal fun FieldCoordinateInput(value: String, onChange: (String) -> Unit, label: String) {
+    OutlinedTextField(value, { onChange(CoordinateValidator.boundedEditorInput(it)) }, label = { Text(label) },
+        singleLine = true, modifier = Modifier.fillMaxWidth())
+}
+
+@Composable
 private fun FieldTravelCalculator() {
     var distance by rememberSaveable { mutableStateOf("") }
     var speed by rememberSaveable { mutableStateOf("") }
@@ -134,10 +140,10 @@ private fun FieldBearingCalculator() {
     var lonA by rememberSaveable { mutableStateOf("") }
     var latB by rememberSaveable { mutableStateOf("") }
     var lonB by rememberSaveable { mutableStateOf("") }
-    FieldNumericInput(latA, { latA = it }, "Широта точки A")
-    FieldNumericInput(lonA, { lonA = it }, "Долгота точки A")
-    FieldNumericInput(latB, { latB = it }, "Широта точки B")
-    FieldNumericInput(lonB, { lonB = it }, "Долгота точки B")
+    FieldCoordinateInput(latA, { latA = it }, "Широта точки A")
+    FieldCoordinateInput(lonA, { lonA = it }, "Долгота точки A")
+    FieldCoordinateInput(latB, { latB = it }, "Широта точки B")
+    FieldCoordinateInput(lonB, { lonB = it }, "Долгота точки B")
     val from = (CoordinateValidator.parse(latA, lonA) as? CoordinateInputResult.Valid)?.coordinates
     val to = (CoordinateValidator.parse(latB, lonB) as? CoordinateInputResult.Valid)?.coordinates
     val forward = if (from != null && to != null) OfflineGeodesy.leg(from, to) else null
@@ -170,8 +176,8 @@ private fun FieldCoordinateConverter() {
     var latitude by rememberSaveable { mutableStateOf("") }
     var longitude by rememberSaveable { mutableStateOf("") }
     val clipboard = LocalClipboardManager.current
-    FieldNumericInput(latitude, { latitude = it }, "Широта, десятичные градусы")
-    FieldNumericInput(longitude, { longitude = it }, "Долгота, десятичные градусы")
+    FieldCoordinateInput(latitude, { latitude = it }, "Широта, десятичные градусы")
+    FieldCoordinateInput(longitude, { longitude = it }, "Долгота, десятичные градусы")
     val input = CoordinateValidator.parse(latitude, longitude)
     val coordinates = (input as? CoordinateInputResult.Valid)?.coordinates
     if (coordinates == null) {
@@ -253,8 +259,8 @@ private fun FieldDestinationCalculator() {
     var bearing by rememberSaveable { mutableStateOf("") }
     var distance by rememberSaveable { mutableStateOf("") }
     val clipboard = LocalClipboardManager.current
-    FieldNumericInput(latitude, { latitude = it }, "Начальная широта")
-    FieldNumericInput(longitude, { longitude = it }, "Начальная долгота")
+    FieldCoordinateInput(latitude, { latitude = it }, "Начальная широта")
+    FieldCoordinateInput(longitude, { longitude = it }, "Начальная долгота")
     FieldNumericInput(bearing, { bearing = it }, "Истинный азимут, °")
     FieldNumericInput(distance, { distance = it }, "Расстояние, км")
     val origin = (CoordinateValidator.parse(latitude, longitude) as? CoordinateInputResult.Valid)?.coordinates
