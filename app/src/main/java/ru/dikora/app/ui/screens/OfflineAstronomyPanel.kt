@@ -68,7 +68,7 @@ internal fun OfflineAstronomyPanel(location: WeatherLocation?, nowProvider: () -
         if (date != null && lat != null) estimateCivilTwilight(date, lat, lon) else null
     }
     val estimate = remember(date, lat, lon) { if (date != null && lat != null) estimateSolarDay(date, lat, lon) else null }
-    val phase = remember(civilDate, zone, shift, now) { estimateMoonPhase(when {
+    val phase = remember(civilDate, zone, shift, now, solarDateMode) { estimateMoonPhase(when {
         shift == 0 -> now
         solarDateMode -> now.plusSeconds(shift * 86400L)
         else -> civilDate.atTime(12, 0).atZone(zone).toInstant()
