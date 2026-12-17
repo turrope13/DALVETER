@@ -34,6 +34,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -99,6 +100,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -2399,10 +2403,20 @@ internal fun JournalModeTabs(
     modifier: Modifier = Modifier
 ) {
     Row(
-        Modifier.fillMaxWidth().then(modifier),
+        Modifier.fillMaxWidth().then(modifier).selectableGroup(),
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        FilterChip(selected = !analyticsSelected, onClick = onShowHistory, label = { Text("История") })
-        FilterChip(selected = analyticsSelected, onClick = onShowAnalytics, label = { Text("Аналитика") })
+        FilterChip(
+            selected = !analyticsSelected,
+            onClick = onShowHistory,
+            modifier = Modifier.semantics { role = Role.Tab },
+            label = { Text("История") }
+        )
+        FilterChip(
+            selected = analyticsSelected,
+            onClick = onShowAnalytics,
+            modifier = Modifier.semantics { role = Role.Tab },
+            label = { Text("Аналитика") }
+        )
     }
 }
