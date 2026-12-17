@@ -34,6 +34,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -99,6 +100,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -599,10 +603,7 @@ private fun JournalListScreen(
     ) {
         item(key = "journal-heading") {
             DikoraScenicHeading("Дневник", "Выезды, наблюдения и воспоминания", "images/planner_hero.jpg")
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilterChip(selected = true, onClick = {}, label = { Text("История") })
-                FilterChip(selected = false, onClick = onShowAnalytics, label = { Text("Аналитика") })
-            }
+            JournalModeTabs(analyticsSelected = false, onShowHistory = {}, onShowAnalytics = onShowAnalytics)
         }
         if (gearLoadError != null) {
             item(key = "gear-load-error") {
@@ -916,10 +917,12 @@ private fun JournalAnalyticsScreen(
 
     Column(Modifier.fillMaxSize()) {
         DikoraPageHeading("Статистика выездов", "Локальная статистика по сохранённым записям", modifier = Modifier.padding(horizontal = DikoraTokens.pageGutter))
-        Row(Modifier.fillMaxWidth().padding(horizontal = DikoraTokens.pageGutter), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            FilterChip(selected = false, onClick = onBackToHistory, label = { Text("История") })
-            FilterChip(selected = true, onClick = {}, label = { Text("Аналитика") })
-        }
+        JournalModeTabs(
+            analyticsSelected = true,
+            onShowHistory = onBackToHistory,
+            onShowAnalytics = {},
+            modifier = Modifier.padding(horizontal = DikoraTokens.pageGutter)
+        )
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = DikoraTokens.pageGutter), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             JournalDashboardPeriod.entries.forEach { option ->
                 FilterChip(selected = period == option, onClick = { onPeriodChange(option) }, label = { Text(option.label) })
@@ -2391,3 +2394,29 @@ private fun JournalEventDraft.toEntity(original: JournalEventEntity) = JournalEv
     huntOutcome = huntOutcome,
     placeName = placeName?.trim()?.takeIf(String::isNotEmpty)
 )
+
+@Composable
+internal fun JournalModeTabs(
+    analyticsSelected: Boolean,
+    onShowHistory: () -> Unit,
+    onShowAnalytics: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Row(
+        Modifier.fillMaxWidth().then(modifier).selectableGroup(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        FilterChip(
+            selected = !analyticsSelected,
+            onClick = onShowHistory,
+            modifier = Modifier.semantics { role = Role.Tab },
+            label = { Text("История") }
+        )
+        FilterChip(
+            selected = analyticsSelected,
+            onClick = onShowAnalytics,
+            modifier = Modifier.semantics { role = Role.Tab },
+            label = { Text("Аналитика") }
+        )
+    }
+}
