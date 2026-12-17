@@ -2429,10 +2429,14 @@ internal fun KnowledgeAssetImage(articleId: String, path: String, modifier: Modi
 }
 
 @Composable
-private fun KnowledgeReviewedThumbnail(path: String, modifier: Modifier = Modifier) {
+private fun KnowledgeReviewedThumbnail(
+    path: String,
+    modifier: Modifier = Modifier,
+    imageDescription: String? = "Иллюстрация к материалу"
+) {
     DikoraAssetImage(
         assetPath = path,
-        contentDescription = "Иллюстрация к материалу",
+        contentDescription = imageDescription,
         modifier = modifier,
         contentScale = ContentScale.Fit,
         shape = DikoraTokens.subtleRadius,
@@ -2518,7 +2522,13 @@ private fun KnowledgeGalleryContent(articleId: String, title: String, primary: S
     TextButton(onClick = { selected = 0; expanded = true }) { Text("Фотогалерея · ${photos.size}") }
     if (photos.size > 1) Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(5.dp)) {
         photos.take(4).forEachIndexed { index, photo ->
-            KnowledgeReviewedThumbnail(photo.path, Modifier.size(width = 72.dp, height = 60.dp).clickable { selected = index; expanded = true })
+            KnowledgeReviewedThumbnail(
+                path = photo.path,
+                modifier = Modifier.size(width = 72.dp, height = 60.dp)
+                    .semantics { contentDescription = "Открыть фотографию ${index + 1} из ${photos.size}" }
+                    .clickable(role = androidx.compose.ui.semantics.Role.Button) { selected = index; expanded = true },
+                imageDescription = null
+            )
         }
     }
     PhotoAttribution(photos.first())
