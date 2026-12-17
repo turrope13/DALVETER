@@ -40,8 +40,56 @@ internal fun GearPackingDraft.clearGearPackingMarks(): GearPackingDraft = copy(
         .filterValues { it != GearPackingPositionDraft() }
 )
 
-// Isolated RED scaffold: no app caller and deliberately no retained edits yet.
-internal fun saveGearPackingDraft(scope: GearPackingDraftScope, draft: GearPackingDraft): List<String> =
-    listOf(scope.key)
-internal fun restoreGearPackingDraft(scope: GearPackingDraftScope, record: List<String>): GearPackingDraft =
-    GearPackingDraft(scope.key)
+private const val PACKING_HEADER_SIZE = 5
+private const val PACKING_ROW_SIZE = 4
+
+private fun packingValue(raw: String?): String = raw?.let { "+$it" }.orEmpty()
+private fun readPackingValue(encoded: String): String? = encoded.takeIf { it.isNotEmpty() }?.drop(1)
+private fun validPackingValue(encoded: String, max: Int): Boolean =
+    encoded.isEmpty() || (encoded.length <= max + 1 && encoded[0] == '+')
+
+/** Bounded UI-only state. Ordinals are usable only after the ordered kit fingerprint matches. */
+internal fun saveGearPackingDraft(scope: GearPackingDraftScope, draft: GearPackingDraft): List<String> {
+    val settings = listOf(draft.weightLimit, packingValue(draft.participants), draft.groupLimit)
+    fun header(notice: GearPackingDraftNotice?) = listOf(scope.key) + settings + notice?.name.orEmpty()
+    if (draft.scopeKey != scope.key) return listOf(scope.key, "", "", "", GearPackingDraftNotice.CHANGED_SCOPE.name)
+    if (draft.weightLimit.length > 10 || draft.groupLimit.length > 10 || (draft.participants?.length ?: 0) > 5)
+        return listOf(scope.key, "", "", "", GearPackingDraftNotice.INVALID_STATE.name)
+    if (draft.positions.size > MAX_SAVED_GEAR_PACKING_EDITS) return header(GearPackingDraftNotice.TOO_MANY_EDITS)
+    val indexes = scope.ids.withIndex().associate { (index, id) -> id to index }
+    val rows = mutableListOf<Pair<Int, GearPackingPositionDraft>>()
+    for ((id, position) in draft.positions) {
+        val index = indexes[id] ?: return header(GearPackingDraftNotice.INVALID_STATE)
+        if ((position.quantity?.length ?: 0) > GearPackingField.QUANTITY.limit ||
+            (position.weight?.length ?: 0) > GearPackingField.WEIGHT.limit ||
+            (position.packed?.length ?: 0) > GearPackingField.PACKED.limit) {
+            return header(GearPackingDraftNotice.INVALID_STATE)
+        }
+        rows += index to position
+    }
+    return header(draft.notice) + rows.sortedBy { it.first }.flatMap { (index, edit) ->
+        listOf(index.toString(), packingValue(edit.quantity), packingValue(edit.weight), packingValue(edit.packed))
+    }
+}
+
+internal fun restoreGearPackingDraft(scope: GearPackingDraftScope, record: List<String>): GearPackingDraft {
+    val invalid = GearPackingDraft(scope.key, notice = GearPackingDraftNotice.INVALID_STATE)
+    if (record.size !in PACKING_HEADER_SIZE..(PACKING_HEADER_SIZE + MAX_SAVED_GEAR_PACKING_EDITS * PACKING_ROW_SIZE) ||
+        (record.size - PACKING_HEADER_SIZE) % PACKING_ROW_SIZE != 0) return invalid
+    if (record[0] != scope.key) return GearPackingDraft(scope.key, notice = GearPackingDraftNotice.CHANGED_SCOPE)
+    if (record[1].length > 10 || !validPackingValue(record[2], 5) || record[3].length > 10) return invalid
+    val notice = record[4].takeIf { it.isNotEmpty() }?.let { raw ->
+        GearPackingDraftNotice.entries.firstOrNull { it.name == raw } ?: return invalid
+    }
+    val positions = mutableMapOf<String, GearPackingPositionDraft>()
+    for (offset in PACKING_HEADER_SIZE until record.size step PACKING_ROW_SIZE) {
+        val index = record[offset].takeIf { it.length in 1..10 }?.toIntOrNull() ?: return invalid
+        val id = scope.ids.getOrNull(index) ?: return invalid
+        if (id in positions || !validPackingValue(record[offset + 1], GearPackingField.QUANTITY.limit) ||
+            !validPackingValue(record[offset + 2], GearPackingField.WEIGHT.limit) ||
+            !validPackingValue(record[offset + 3], GearPackingField.PACKED.limit)) return invalid
+        positions[id] = GearPackingPositionDraft(readPackingValue(record[offset + 1]),
+            readPackingValue(record[offset + 2]), readPackingValue(record[offset + 3]))
+    }
+    return GearPackingDraft(scope.key, positions, record[1], readPackingValue(record[2]), record[3], notice)
+}
