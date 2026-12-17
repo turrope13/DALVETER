@@ -49,6 +49,7 @@ class JournalPlaceLinkCommitBoundaryTest {
                 .setTransactionExecutor(Executor { roomTasks.add(it) })
                 .build()
             val scope = CoroutineScope(SupervisorJob() + dispatcher)
+            var heldReturn: Runnable? = null
             try {
                 val caller = scope.async(start = CoroutineStart.UNDISPATCHED) {
                     update(JournalRepository(active, unusedPhotos, store), original)
@@ -56,8 +57,9 @@ class JournalPlaceLinkCommitBoundaryTest {
                 // The transaction cannot finish before the caller has suspended.
                 worker.submit(takeTask(roomTasks)).get(10, TimeUnit.SECONDS)
                 val deliver = takeTask(returnTasks)
+                heldReturn = deliver
                 // A separate Room connection can already see the exact new committed revision.
-                val committed = JournalDatabase.create(context, name).use {
+                val committed = JournalDatabase.create(context, name).closeAfter {
                     requireNotNull(it.journalDao().getOuting(original.id))
                 }
                 assertEquals("changed outing", committed.title)
@@ -66,15 +68,18 @@ class JournalPlaceLinkCommitBoundaryTest {
                     it.outingId == committed.id && it.pendingUpdatedAt == committed.updatedAt && it.placeId == "new-place"
                 })
                 caller.cancel()
+                heldReturn = null
                 deliver.run()
                 assertTrue("Caller received cancellation", caller.isCancelled && caller.isCompleted)
 
-                JournalDatabase.create(context, name).use {
+                JournalDatabase.create(context, name).closeAfter {
                     assertEquals(committed, it.journalDao().getOuting(original.id))
                 }
                 val reopenedStore = PlaceVisitStore(context)
                 assertEquals("new-place", reopenedStore.effectivePlaceId(links(reopenedStore), committed.id, committed.updatedAt))
             } finally {
+                scope.coroutineContext[kotlinx.coroutines.Job]?.cancel()
+                heldReturn?.run()
                 active.close()
                 worker.shutdownNow()
             }
@@ -114,7 +119,7 @@ class JournalPlaceLinkCommitBoundaryTest {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val name = "journal-boundary-${UUID.randomUUID()}.db"
         val store = PlaceVisitStore(context)
-        JournalDatabase.create(context, name).use { database ->
+        JournalDatabase.create(context, name).closeAfter { database ->
             val original = JournalRepository(database, unusedPhotos, store)
                 .startOuting(OutingKind.FISHING, "original outing", 100, null, null, "old-place")
             try {
@@ -125,6 +130,9 @@ class JournalPlaceLinkCommitBoundaryTest {
         }
         context.deleteDatabase(name)
     }
+
+    private inline fun <T> JournalDatabase.closeAfter(block: (JournalDatabase) -> T): T =
+        try { block(this) } finally { close() }
 
     private fun links(store: PlaceVisitStore) = (store.load() as PlaceVisitLoadResult.Success).links
 
