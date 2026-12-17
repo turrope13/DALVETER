@@ -1,0 +1,23 @@
+name: DALVETER Compass expiry source proof
+on:
+  push:
+    branches: [development/dot-compass-reading-expiry-20261217]
+    paths:
+      - '.github/workflows/dalveter-compass-expiry-validation.yml'
+      - 'app/src/main/java/ru/dikora/app/data/connect/ConnectSearch.kt'
+      - 'app/src/main/java/ru/dikora/app/ui/screens/ConnectSearchPanel.kt'
+      - 'scripts/local/ConnectChecks.kt'
+permissions:
+  contents: read
+jobs:
+  connect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: |
+          java -version
+          kotlinc -version
+          bash scripts/local/check-connect.sh

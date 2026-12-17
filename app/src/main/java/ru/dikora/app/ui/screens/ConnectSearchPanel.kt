@@ -63,7 +63,7 @@ private fun rememberSearchHeading(enabled: Boolean): CompassReading? {
                 SensorManager.getOrientation(remapped,orientation)
                 val heading = Math.toDegrees(orientation[0].toDouble())
                 val elapsed = event.timestamp / 1_000_000L
-                reading = if (heading.isFinite() && elapsed in (SystemClock.elapsedRealtime()-2000)..SystemClock.elapsedRealtime()) CompassReading(normalizeHeading(heading),elapsed) else null
+                reading = if (heading.isFinite() && searchHeadingMillisUntilHidden(elapsed, SystemClock.elapsedRealtime()) != null) CompassReading(normalizeHeading(heading),elapsed) else null
             }
         }
         fun stop() { if (registered) manager?.unregisterListener(listener); registered = false; reading = null }
@@ -79,6 +79,18 @@ private fun rememberSearchHeading(enabled: Boolean): CompassReading? {
         if (owner?.lifecycle?.currentState?.isAtLeast(Lifecycle.State.RESUMED) == true) start()
         onDispose { owner?.lifecycle?.removeObserver(observer); stop() }
     }
+    // One expiry coroutine per active reading session, not per sensor frame.
+    LaunchedEffect(reading != null) {
+        while (true) {
+            val current = reading ?: break
+            val remaining = searchHeadingMillisUntilHidden(current.elapsedMs, SystemClock.elapsedRealtime())
+            if (remaining == null) {
+                reading = null
+                break
+            }
+            delay(remaining)
+        }
+    }
     return reading
 }
 
@@ -88,8 +100,7 @@ internal fun ConnectSearchPanel(dogId: String, sample: TelemetrySnapshot?, histo
     OutlinedButton(onClick={expanded=!expanded}) { Text(if(expanded) "Закрыть поиск" else "Поиск собаки · компас") }
     if (!expanded) return
     var now by remember { mutableStateOf(Instant.now()) }
-    var elapsed by remember { mutableLongStateOf(SystemClock.elapsedRealtime()) }
-    LaunchedEffect(Unit) { while(true) { now=Instant.now(); elapsed=SystemClock.elapsedRealtime(); delay(1000) } }
+    LaunchedEffect(Unit) { while(true) { now=Instant.now(); delay(1000) } }
     val target = selectSearchTarget(dogId,sample,historical,now)
     val origin = user?.let { ConnectPoint(it.coordinates.latitude,it.coordinates.longitude,Instant.ofEpochMilli(it.capturedAtEpochMillis)) }
     OutlinedButton(onClick=onRefreshGps,enabled=!gpsBusy) { Text(if(gpsBusy) "Получение GPS…" else "Обновить мою GPS-позицию") }
@@ -99,7 +110,7 @@ internal fun ConnectSearchPanel(dogId: String, sample: TelemetrySnapshot?, histo
     val reading = rememberSearchHeading(guidance.trueBearing!=null)
     val bearing = guidance.trueBearing
     val declination = remember(origin) { origin?.let { GeomagneticField(it.latitude.toFloat(),it.longitude.toFloat(),0f,requireNotNull(it.time).toEpochMilli()).declination.toDouble() } }
-    val angle = if(bearing!=null && declination!=null && declination.isFinite() && reading!=null && elapsed-reading.elapsedMs<=2000 && reading.elapsedMs<=SystemClock.elapsedRealtime()) relativeSearchHeading(bearing,reading.magnetic,declination) else null
+    val angle = if(bearing!=null && declination!=null && declination.isFinite() && reading!=null && searchHeadingMillisUntilHidden(reading.elapsedMs, SystemClock.elapsedRealtime()) != null) relativeSearchHeading(bearing,reading.magnetic,declination) else null
     Text(when(target.kind) { SearchTargetKind.FRESH -> "Свежая позиция по данным источника"; SearchTargetKind.LAST_KNOWN -> "Последняя известная позиция · не текущая"; SearchTargetKind.HISTORICAL -> "Историческая точка GPX · не текущая" },style=MaterialTheme.typography.titleMedium)
     Text(searchCoordinateText(target.point))
     Text("Возраст координаты: ${guidance.targetAgeSeconds?.let { "$it с" } ?: "неизвестен"}")
