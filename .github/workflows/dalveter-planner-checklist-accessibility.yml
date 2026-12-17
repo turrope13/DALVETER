@@ -1,0 +1,51 @@
+name: DALVETER Planner checklist accessibility source proof
+on:
+  push:
+    branches: [development/dot-planner-checklist-accessibility-20261217]
+    paths:
+      - '.github/workflows/dalveter-planner-checklist-accessibility.yml'
+      - 'app/src/main/java/ru/dikora/app/ui/screens/PlannerChecklistRow.kt'
+      - 'app/src/test/java/ru/dikora/app/ui/PlannerChecklistRowAccessibilityTest.kt'
+permissions:
+  contents: read
+jobs:
+  planner-checklist-source-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Audit Gradle graph and run targeted tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          args=(--no-daemon --console=plain -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 :app:testDebugUnitTest --tests ru.dikora.app.ui.PlannerChecklistRowAccessibilityTest)
+          bash gradlew "${args[@]}" --dry-run | tee "$RUNNER_TEMP/planner-tasks.txt"
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/planner-tasks.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/planner-tasks.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          bash gradlew "${args[@]}"
+      - name: Record exact XML results and package absence
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          python3 - <<'PY'
+          from pathlib import Path
+          from xml.etree import ElementTree as ET
+          root=Path('app/build/test-results/testDebugUnitTest')
+          suites=('ru.dikora.app.ui.PlannerChecklistRowAccessibilityTest',)
+          for suite in suites:
+              s=ET.parse(root / f'TEST-{suite}.xml').getroot()
+              print(suite, {k:s.get(k) for k in ('tests','failures','errors','skipped')})
+              for c in s.iter('testcase'):
+                  print(c.get('name'), 'PASS' if not len(c) else 'NOT_PASS')
+                  for failure in c.findall('failure'):
+                      print((failure.get('message') or '')[:2000])
+          PY
