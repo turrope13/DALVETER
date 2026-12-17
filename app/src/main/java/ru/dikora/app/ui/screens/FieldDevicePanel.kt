@@ -31,13 +31,16 @@ private fun readFieldDevice(context: Context): FieldDeviceReport {
         name to runCatching { manager?.let { it.getDefaultSensor(type) != null } }.getOrNull()
     }
     val battery = runCatching {
-        context.registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))?.let {
-            fieldBatteryReading(it.getIntExtra(BatteryManager.EXTRA_LEVEL, -1),
-                it.getIntExtra(BatteryManager.EXTRA_SCALE, -1), it.getIntExtra(BatteryManager.EXTRA_PLUGGED, -1))
-        }
+        context.registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))?.let(::parseFieldBatteryIntent)
     }.getOrNull()
     return FieldDeviceReport(sensors, battery)
 }
+
+internal fun parseFieldBatteryIntent(it: Intent): FieldBatteryReading? = fieldBatteryReading(
+    it.getIntExtra(BatteryManager.EXTRA_LEVEL, -1),
+    it.getIntExtra(BatteryManager.EXTRA_SCALE, -1),
+    it.getIntExtra(BatteryManager.EXTRA_PLUGGED, -1)
+)
 
 @Composable
 internal fun FieldDevicePanel() {
