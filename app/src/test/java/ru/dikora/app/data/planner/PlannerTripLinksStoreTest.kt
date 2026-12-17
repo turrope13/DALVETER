@@ -104,6 +104,47 @@ class PlannerTripLinksStoreTest {
     }
 
     @Test
+    fun addingNewLinkDoesNotDiscardExtensionOnAnotherPlan() = runBlocking {
+        val planPrefs = context.getSharedPreferences(SharedPreferencesPlannerStorage.PREFERENCES_NAME, Context.MODE_PRIVATE)
+        planPrefs.edit().clear().commit()
+        try {
+            val type = PlannerTripLinkType.KNOWLEDGE_ARTICLE
+            val owner = PlannerRepository(SharedPreferencesPlannerStorage(context)).save(
+                PlannerPlanDraft(title = "Выезд", type = PlannerTripType.REST, startsAt = 1000L,
+                    durationMinutes = 60, placeId = null, notes = "", goals = "",
+                    status = PlannerStatus.DRAFT, gearKitIds = emptySet())
+            ).getOrThrow()
+            val raw = """{"schemaVersion":1,"links":[{"planId":"another-plan","type":"KNOWLEDGE_ARTICLE","targetId":"existing","futureLink":{"label":"Сохранить"}}]}"""
+            assertTrue(prefs.edit().putString(PlannerTripLinksStore.KEY_LINKS, raw).commit())
+
+            val known = PlannerTripLinksLoadResult.Success(listOf(PlannerTripLink("another-plan", type, "existing")))
+            assertEquals(known, store.load())
+            val result = store.setLinkedForExistingPlan(owner.id, type, "new-article", true, emptySet())
+            assertEquals("Adding a link must preserve unrecognized fields of every stored link", raw,
+                prefs.getString(PlannerTripLinksStore.KEY_LINKS, null))
+            assertTrue(result is PlannerTripLinksWriteResult.Failure)
+            assertEquals(known, PlannerTripLinksStore(context).load())
+        } finally {
+            planPrefs.edit().clear().commit()
+        }
+    }
+
+    @Test
+    fun removingOrphanLinkDoesNotDiscardRootExtension() {
+        val type = PlannerTripLinkType.SAFETY_PLAN
+        val raw = """{ "schemaVersion":1, "links":[{"planId":"missing","type":"SAFETY_PLAN","targetId":"saved"}], "futureIndex":{"enabled":true} }"""
+        assertTrue(prefs.edit().putString(PlannerTripLinksStore.KEY_LINKS, raw).commit())
+
+        val known = PlannerTripLinksLoadResult.Success(listOf(PlannerTripLink("missing", type, "saved")))
+        assertEquals(known, store.load())
+        val result = store.setLinkedForExistingPlan("missing", type, "saved", false, setOf("saved"))
+        assertEquals("Unlinking must preserve original bytes when a root extension is not understood", raw,
+            prefs.getString(PlannerTripLinksStore.KEY_LINKS, null))
+        assertTrue(result is PlannerTripLinksWriteResult.Failure)
+        assertEquals(known, PlannerTripLinksStore(context).load())
+    }
+
+    @Test
     fun invalidIdsDoNotCreateDocument() {
         assertTrue(store.setLinked("", PlannerTripLinkType.KNOWLEDGE_ARTICLE, "article", true) is PlannerTripLinksWriteResult.Failure)
         assertTrue(store.setLinked("plan", PlannerTripLinkType.SAFETY_PLAN, "x".repeat(121), true) is PlannerTripLinksWriteResult.Failure)
