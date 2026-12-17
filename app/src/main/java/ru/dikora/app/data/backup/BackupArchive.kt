@@ -333,6 +333,11 @@ class BackupArchiveManager(private val context: Context) {
         val checkCancellation = { operationJob?.ensureActive(); Unit }
         checkCancellation()
         val sources = mutableListOf<BackupSource>()
+        var remainingPhotoBytes = MAX_TOTAL_BYTES
+        fun capturePhoto(module: String, mediaId: String, ownerId: String, name: String, file: File, mime: String?) {
+            remainingPhotoBytes -= addPhoto(sources, module, mediaId, ownerId, name, file, mime,
+                remainingPhotoBytes, checkCancellation)
+        }
         val counts = linkedMapOf<String, Int>()
         val warnings = mutableListOf(
             "Источники читаются последовательно: приложение пока не имеет общего lock для всех локальных writers.",
@@ -408,7 +413,7 @@ class BackupArchiveManager(private val context: Context) {
         photos.forEach { photo ->
             require(photo.outingId in liveOutingIds) { "Фото JOURNAL ссылается на отсутствующий выезд ${photo.outingId}." }
             val file = safeChild(File(context.filesDir, "journal_photos"), photo.localFileName)
-            addPhoto(sources, "JOURNAL", photo.id, photo.outingId, photo.localFileName, file, photo.mimeType)
+            capturePhoto("JOURNAL", photo.id, photo.outingId, photo.localFileName, file, photo.mimeType)
             journal.getJSONArray("photos").put(JSONObject().put("id", photo.id).put("outingId", photo.outingId)
                 .put("eventId", photo.eventId ?: JSONObject.NULL).put("archivePath", sources.last().path)
                 .put("mimeType", sources.last().expectedMime ?: photo.mimeType).put("addedAt", photo.addedAt))
@@ -437,7 +442,7 @@ class BackupArchiveManager(private val context: Context) {
                     val name = names.optString(n).takeIf(String::isNotBlank) ?: throw JSONException("MAP photo filename is invalid.")
                     placePhotoNames += name
                     val file = safeChild(File(context.filesDir, "places/photos"), name)
-                    addPhoto(sources, "MAP", "${id}#photo-$n", id, name, file, null)
+                    capturePhoto("MAP", "${id}#photo-$n", id, name, file, null)
                 }
             }
         }
@@ -470,7 +475,7 @@ class BackupArchiveManager(private val context: Context) {
             require(gearItemIds.add(id)) { "GEAR contains duplicate item ID $id." }
             val name = item.optString("photoFileName").takeIf(String::isNotBlank) ?: continue
             gearPhotoNames += name
-            addPhoto(sources, "GEAR", id, id, name, safeChild(File(context.filesDir, "gear_photos"), name), null)
+            capturePhoto("GEAR", id, id, name, safeChild(File(context.filesDir, "gear_photos"), name), null)
         }
         val kits = gearSnapshot?.optJSONArray("kits") ?: JSONArray()
         val maintenance = rawArray(maintenancePrefs.all["events_v1"])
@@ -522,7 +527,7 @@ class BackupArchiveManager(private val context: Context) {
             val name = row.optString("photoFileName").takeIf(String::isNotBlank) ?: continue
             val id = requiredString(row, "id")
             weatherPhotoNames += name
-            addPhoto(sources, "WEATHER", id, id, name, safeChild(File(context.filesDir, "weather/photos"), name), null)
+            capturePhoto("WEATHER", id, id, name, safeChild(File(context.filesDir, "weather/photos"), name), null)
         }
         warnAboutUnreferencedMedia(warnings, "WEATHER", File(context.filesDir, "weather/photos"), weatherPhotoNames)
         val locations = weatherRoot?.optJSONArray("locations")?.length() ?: 0
@@ -549,7 +554,7 @@ class BackupArchiveManager(private val context: Context) {
             profileRow.optString("avatarFileName").takeIf(String::isNotBlank)?.let { name ->
                 communityPhotoNames += name
                 val id = profileRow.optString("id").ifBlank { "local-community-profile" }
-                addPhoto(sources, "COMMUNITY", "$id#avatar", id, name, safeChild(File(context.filesDir, "community_media"), name), null)
+                capturePhoto("COMMUNITY", "$id#avatar", id, name, safeChild(File(context.filesDir, "community_media"), name), null)
             }
         }
         val drafts = communityRoot?.optJSONArray("drafts") ?: JSONArray()
@@ -560,7 +565,7 @@ class BackupArchiveManager(private val context: Context) {
             for (n in 0 until names.length()) {
                 val name = names.optString(n).takeIf(String::isNotBlank) ?: throw JSONException("COMMUNITY photo filename is invalid.")
                 communityPhotoNames += name
-                addPhoto(sources, "COMMUNITY", "$id#photo-$n", id, name, safeChild(File(context.filesDir, "community_media"), name), null)
+                capturePhoto("COMMUNITY", "$id#photo-$n", id, name, safeChild(File(context.filesDir, "community_media"), name), null)
             }
         }
         warnAboutUnreferencedMedia(warnings, "COMMUNITY", File(context.filesDir, "community_media"), communityPhotoNames)
@@ -2431,15 +2436,31 @@ class BackupArchiveManager(private val context: Context) {
 
     private fun addPhoto(
         sources: MutableList<BackupSource>, module: String, mediaId: String, ownerId: String,
-        originalName: String, file: File, expectedMime: String?
-    ) {
+        originalName: String, file: File, expectedMime: String?, remainingBytes: Long,
+        checkCancellation: () -> Unit
+    ): Long {
+        checkCancellation()
         require(file.isFile && file.canRead()) { "$module photo is missing or unreadable: $originalName" }
-        require(file.length() in 1L..MAX_ENTRY_BYTES) { "$module photo size is invalid or above the archive limit." }
-        val prefix = file.inputStream().use { input ->
-            val buffer = ByteArray(16)
-            val count = input.read(buffer)
-            if (count <= 0) ByteArray(0) else buffer.copyOf(count)
+        val expectedBytes = file.length()
+        require(expectedBytes in 1L..minOf(MAX_ENTRY_BYTES, remainingBytes)) {
+            "$module photo size is invalid or above the archive limit."
         }
+        val (prefix, evidence) = file.inputStream().buffered().use { input ->
+            // Keep type and digest tied to one bounded read of the reviewed file.
+            val signature = ByteArray(16)
+            input.mark(signature.size)
+            var length = 0
+            while (length < signature.size) {
+                checkCancellation()
+                val count = input.read(signature, length, signature.size - length)
+                if (count < 0) break
+                if (count == 0) throw IOException("Чтение фотографии остановилось.")
+                length += count
+            }
+            input.reset()
+            signature.copyOf(length) to backupByteEvidence(input, expectedBytes, checkCancellation = checkCancellation)
+        }
+        require(evidence.size == expectedBytes) { "$module photo length changed while reviewing backup." }
         val detectedMime = detectImageMime(prefix) ?: throw IOException("Unsupported or invalid image content: $originalName")
         require(expectedMime == null || mimeCompatible(expectedMime, detectedMime)) { "Image MIME does not match file content: $originalName" }
         val extension = when (detectedMime) {
@@ -2459,8 +2480,10 @@ class BackupArchiveManager(private val context: Context) {
         val safeId = stableSegment(mediaId)
         val path = "media/photos/$safeModule/$safeOwner/$safeId.$extension"
         require(sources.none { it.path == path }) { "Duplicate media archive path: $path" }
-        sources += BackupSource(path, module, file.length(), file = file, expectedMime = detectedMime,
-            ownerRecordId = ownerId, mediaId = mediaId, mediaKind = "photo", localReference = originalName)
+        sources += BackupSource(path, module, expectedBytes, file = file, expectedMime = detectedMime,
+            expectedSha256 = evidence.sha256, ownerRecordId = ownerId, mediaId = mediaId,
+            mediaKind = "photo", localReference = originalName)
+        return expectedBytes
     }
 
     private fun addOfflineMaps(sources: MutableList<BackupSource>, filesDir: File, checkCancellation: () -> Unit): List<JSONObject> {
