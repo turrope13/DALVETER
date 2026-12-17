@@ -1,10 +1,8 @@
-# Layout
-- `app/`: canonical Android module, original package and resources.
-- `gradle/`, `gradlew`, root Gradle configuration: reproducible build entrypoints.
-- `docs/`, `scripts/`, `integration/`: original project documentation, QA scripts, integration sources.
-- `development/master-docs/`, `development/02_ROADMAP.md`: current master documentation and roadmap.
-- `development/pending/`: unmerged expansion candidates.
-- `development/validation/`: confirmed Kotlin/JVM evidence.
-- `development/tools/`: Termux Context Mode and release automation.
-- `development/disabled-workflows/`: original CI files, deliberately not activated.
-- `development/import-manifest.json`: SHA-256 of imported files and exclusions.
+# Карта репозитория DALVETER
+
+- **Приложение:** `app/src/main` (Kotlin/Compose, JNI, ресурсы, локальные данные); тесты рядом в `app/src/test` и `app/src/androidTest`. Идентификаторы каталогов функций не менялись. `app/schemas` и миграции Room обязательны.
+- **Инструменты:** `gradle/`, корневые конфигурации и обёртка Gradle, `scripts/`, `tests/`, `.github/workflows/` и `.agents/`. Историческая конфигурация CI в архиве не запускается из рабочей ветки.
+- **Документация:** `docs/`, архитектура, пользовательский справочник, лицензии, правила релиза; `research/` — действующие реестры, материалы о происхождении, контрольная точка и доказательства проверок. `research/upstream/` только справочная папка, не исходники приложения.
+- **Материалы интеграции:** `integration/` — токены дизайна, исходные материалы стилей и карт. `development/master-docs/`, `development/02_ROADMAP.md`, `development/validation/`, `development/tools/` и исходный манифест импорта оставлены. Манифест отражает прежний снимок; ссылки на убранные материалы следует открывать в архиве.
+- **Архив:** [неизменный снимок](https://github.com/turrope13/DALVETER/tree/25512a442b3cadb751f0ce8e9b9758679f9603c0); [точный индекс](../research/ARCHIVE_FILE_INDEX.tsv). Снимки старых интеграций, неслитые варианты `.candidate`, отключённые примеры CI и старые отчёты не нужны для обычного рабочего дерева. Файл `docs/local-lab-071-075/taxonomy-review.json` сохранён на месте: его читает тест справочника.
+- **Пауза разработки:** [список сохранённых веток](../research/PAUSED_HANDOFF.md). Состояние кандидатов, отчётов и галереи проверяется по тем коммитам, что указаны в ссылках.

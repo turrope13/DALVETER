@@ -1,39 +1,26 @@
-# DALVETER — Android
+# DALVETER · Android
 
-Нативное Android-приложение на Kotlin и Jetpack Compose для выездов на природу: журнал, места и карты, планирование, снаряжение, безопасность, погода, база знаний, AI и резервное копирование.
+Офлайн-приложение для выездов на природу: карты и маршруты, дневник, погода, планировщик, снаряжение, безопасность, справочник и локальный ИИ. Kotlin / Jetpack Compose.
 
-## Продолжение работы с контрольной версии 016
+## Где что находится
 
-Начните с [отчёта о передаче](FINAL_DEVELOPMENT_REPORT.md), [текущего состояния](DEVELOPMENT_STATE.json), [проверок](TEST_REPORT.json) и [оставшихся задач](REMAINING_TASKS.md). Номер архива отличается от Android versionCode. Последующие архивы начинайте с 017. Снимки предыдущих версий в integration/verification относятся только к указанному номеру.
+| Нужно | Путь |
+| --- | --- |
+| Исходники, манифест, ресурсы, база знаний и нативный код | [`app/src/main/`](app/src/main/) |
+| JVM/Robolectric и проверки Android | [`app/src/test/`](app/src/test/), [`app/src/androidTest/`](app/src/androidTest/) |
+| Схемы Room и история изменений хранения | [`app/schemas/`](app/schemas/), [отчёт о миграциях](DATA_MIGRATION_REPORT.md) |
+| Gradle, версии зависимостей и условия сборки | [`gradle/`](gradle/), [инструкция](BUILD_INSTRUCTIONS.md) |
+| Офлайн-проверки и действующие конфигурации CI | [`scripts/`](scripts/), [`.github/workflows/`](.github/workflows/) |
+| Документация, лицензии и происхождение исходников | [`docs/`](docs/), [отчёт о лицензиях](LICENSES_REPORT.md), [реестр](research/SOURCE_REGISTRY.json) |
+| Текущее состояние, история и откат | [Контрольная точка](research/LATEST_CHECKPOINT.md), [отчёты](research/reports/), [карта репозитория](development/REPOSITORY_LAYOUT.md) |
+| Наработки из отдельных веток и прежние отчёты | [Точка остановки](research/PAUSED_HANDOFF.md) |
 
-## Продолжение работы с контрольной версии 016
+## Как проверить исходники
 
-Начните с [отчёта о передаче](FINAL_DEVELOPMENT_REPORT.md), [текущего состояния](DEVELOPMENT_STATE.json), [проверок](TEST_REPORT.json) и [оставшихся задач](REMAINING_TASKS.md). Номер архива отличается от Android versionCode. Последующие архивы начинайте с 017. Снимки предыдущих версий в integration/verification относятся только к указанному номеру.
+- Android/JVM: JDK 17, Gradle 8.9, Android SDK 35. Без создания пакета: `./gradlew -PdalveterNativeAi=false -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest :app:lintDebug`.
+- Независимые офлайн-проверки без Android SDK: `bash scripts/local/check-jvm.sh`. Список и ограничения расширенного набора: [`scripts/local/check-all.sh`](scripts/local/check-all.sh).
+- [Правила разработки](AGENTS.md) и [статус готовности](research/LATEST_CHECKPOINT.md). Пройденный JVM-тест не заменяет проверку на телефоне, сборку или готовность к RuStore. APK/AAB до отдельной команды не создавать.
 
-## Сборка
+## Архив
 
-См. [инструкции](BUILD_INSTRUCTIONS.md). Используйте локальный Gradle 8.9, JDK 17, Android Platform 35 и для стандартной сборки Build Tools 34.0.0. Не загружайте дистрибутив через обёртку с внешним перенаправлением. Диагностический вариант отключает JNI llama.cpp и предназначен для испытаний. Установка на Android ещё не подтверждена. Версия с JNI требует проверенной локальной копии llama.cpp, NDK и CMake.
-
-## Структура
-
-- `app/src/main/` — Kotlin, Compose, JNI, манифест, ресурсы и данные базы знаний.
-- `app/src/test/`, `app/src/androidTest/` — тесты.
-- `app/schemas/` — схемы Room. При изменении базы нужны явная миграция, экспорт схемы и тесты; не использовать destructive fallback.
-- `gradle/`, `*.gradle.kts`, `gradlew*` — сборка и каталог зависимостей.
-- `scripts/` — контроль нативной сборки и обслуживание каталога знаний/фотографий.
-- `.github/workflows/` — исторические конфигурации, сохранённые в исходниках; не используются при локальной разработке.
-- `docs/` — выбранные материалы о лицензиях, данных и актуальных критериях проверки. Исторические локальные отчёты сохранены в docs.
-
-## Проверки и права
-
-Результаты автономных проверок и JUnit приведены раздельно в TEST_REPORT.json. Android-сборка и [ручные проверки](docs/CYCLE_007_DEVICE_ACCEPTANCE.md) остаются обязательными для выпуска.
-
-Сведения об источниках изображений хранятся в `app/src/main/assets/knowledge/photo-credits.json`. См. [лицензирование карт](docs/DIKORA_MAP_DATA_LICENSING.md) и [контракт каталога знаний](docs/KNOWLEDGE_V2_CONTRACT.md). Перед выпуском отдельно проверить условия источников данных и лицензии точных версий зависимостей.
-
-## Автономная локальная разработка DALVETER
-
-Без Android SDK и без сетевых запросов доступны независимые JVM-проверки и аудит каталога: `bash scripts/local/check-jvm.sh` и `bash scripts/local/check-all.sh`. Это не замена проверке полного Android-приложения. Ранний отчёт [DALVETER_LOCAL_060](docs/local-lab-055-060/cycle-report.md) сохранён для истории.
-
-## DALVETER LOCAL LAB
-
-Run `python3 scripts/lab/run.py` from the project directory for independent offline checks. The command produces `lab-results/report.md`, `report.json`, per-check logs, and a catalog review queue. It never invokes Gradle or a network downloader. An offline PASS is not an Android release approval. For a future local Android build, supply all dependencies and vendored llama.cpp; use the CMake option `-DDALVETER_OFFLINE_BUILD=ON` to disallow its upstream fallback.
+[Снимок до очистки](https://github.com/turrope13/DALVETER/tree/25512a442b3cadb751f0ce8e9b9758679f9603c0) сохранён в GitHub; [перечень убранных из рабочей ветки файлов](research/ARCHIVE_FILE_INDEX.tsv) содержит исходные пути и Git-хеши. Галерея скриншотов и параллельные черновики тоже сохранены отдельно.
