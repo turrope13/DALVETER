@@ -18,6 +18,7 @@ import androidx.compose.foundation.clickable
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
@@ -63,6 +64,7 @@ import androidx.compose.material.icons.rounded.Water
 import androidx.compose.material.icons.rounded.Terrain
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
@@ -107,6 +109,8 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -114,6 +118,8 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collect
@@ -1302,26 +1308,66 @@ private fun ActiveOutingCard(
                 )
             }
             Spacer(Modifier.height(14.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                OutlinedButton(
-                    onClick = onPauseResume,
-                    modifier = Modifier.weight(1f).heightIn(min = 56.dp),
-                    shape = DikoraTokens.controlRadius
-                ) {
-                    Icon(if (outing.status == OutingStatus.ACTIVE) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, null)
-                    Spacer(Modifier.width(4.dp))
-                    Text(if (outing.status == OutingStatus.ACTIVE) "Пауза" else "Продолжить", maxLines = 1, overflow = TextOverflow.Ellipsis)
-                }
-                OutlinedButton(
-                    onClick = onOpen,
-                    modifier = Modifier.weight(1f).heightIn(min = 56.dp),
-                    shape = DikoraTokens.controlRadius
-                ) { Text("Подробнее") }
-            }
+            ActiveOutingActions(outing.status == OutingStatus.ACTIVE, onPauseResume, onOpen)
             DikoraSecondaryButton(onClick = onFinish, modifier = Modifier.fillMaxWidth().padding(top = 6.dp)) {
                 Icon(painterResource(R.drawable.dv_action_success), null)
                 Spacer(Modifier.width(6.dp))
                 Text("Завершить выезд")
+            }
+        }
+    }
+}
+
+@Composable
+private fun ActiveOutingActions(active: Boolean, onPauseResume: () -> Unit, onOpen: () -> Unit) {
+    val pauseLabel = "Пауза"
+    val resumeLabel = "Продолжить"
+    val detailsLabel = "Подробнее"
+    val style = MaterialTheme.typography.labelLarge
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    val direction = LocalLayoutDirection.current
+    val padding = ButtonDefaults.ContentPadding
+    val horizontalPadding = padding.calculateLeftPadding(direction) + padding.calculateRightPadding(direction)
+    val toggleLabelWidth = with(density) {
+        maxOf(
+            measurer.measure(AnnotatedString(pauseLabel), style, maxLines = 1, softWrap = false).size.width,
+            measurer.measure(AnnotatedString(resumeLabel), style, maxLines = 1, softWrap = false).size.width
+        ).toDp()
+    }
+    val detailsLabelWidth = with(density) {
+        measurer.measure(AnnotatedString(detailsLabel), style, maxLines = 1, softWrap = false).size.width.toDp()
+    }
+    val gap = 8.dp
+    val iconSize = 24.dp
+    val iconGap = 4.dp
+    val minimumWidth = horizontalPadding + maxOf(toggleLabelWidth + iconSize + iconGap, detailsLabelWidth)
+    val toggle: @Composable (Modifier) -> Unit = { modifier ->
+        OutlinedButton(onClick = onPauseResume, modifier = modifier.heightIn(min = 56.dp),
+            contentPadding = padding, shape = DikoraTokens.controlRadius) {
+            Icon(if (active) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, contentDescription = null,
+                modifier = Modifier.size(iconSize))
+            Spacer(Modifier.width(iconGap))
+            Text(if (active) pauseLabel else resumeLabel)
+        }
+    }
+    val details: @Composable (Modifier) -> Unit = { modifier ->
+        OutlinedButton(onClick = onOpen, modifier = modifier.heightIn(min = 56.dp),
+            contentPadding = padding, shape = DikoraTokens.controlRadius) {
+            Text(detailsLabel)
+        }
+    }
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        // Reserve room for either status, so pausing cannot move the other action.
+        if ((maxWidth - gap) / 2 < minimumWidth + 1.dp) {
+            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(gap)) {
+                toggle(Modifier.fillMaxWidth())
+                details(Modifier.fillMaxWidth())
+            }
+        } else {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(gap)) {
+                toggle(Modifier.weight(1f))
+                details(Modifier.weight(1f))
             }
         }
     }
