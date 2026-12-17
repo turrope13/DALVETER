@@ -757,52 +757,34 @@ class BackupArchiveManager(private val context: Context) {
     suspend fun restore(input: InputStream, mode: BackupRestoreMode): Result<BackupRestoreOutcome> = withContext(Dispatchers.IO) {
         globalOperationLock.withLock {
             val operationJob = currentCoroutineContext()[Job]
-            val stagingDir = try {
-                java.nio.file.Files.createTempDirectory(context.cacheDir.toPath(), "restore-staging-").toFile()
-            } catch (e: IOException) {
-                return@withContext Result.failure(IOException("Не удалось создать временный каталог восстановления.", e))
+            // Public restore is fail-closed. Inspect the stream without staging a second copy
+            // of the user's archive; keep the existing restore-specific physical byte cap.
+            val report: BackupValidationReport = try {
+                validateWithPhysicalLimit(input, MAX_ARCHIVE_STREAM_BYTES) { operationJob?.ensureActive() }
+            } catch (c: CancellationException) {
+                throw c
+            } catch (e: Exception) {
+                return@withContext Result.failure(IllegalStateException("Сбой проверки архива: ${e.message}", e))
             }
-            val stagingFile = File(stagingDir, "snapshot.dikora")
-            try {
-                try {
-                    spoolBoundedStream(input, stagingFile, maxBytes = MAX_ARCHIVE_STREAM_BYTES) {
-                        operationJob?.ensureActive()
-                    }
-                } catch (c: CancellationException) {
-                    throw c
-                } catch (e: Exception) {
-                    return@withContext Result.failure(IOException("Не удалось прочитать архив: ${e.message}", e))
-                }
+            operationJob?.ensureActive()
 
-                val report: BackupValidationReport = try {
-                    FileInputStream(stagingFile).use { validate(it) { operationJob?.ensureActive() } }
-                } catch (c: CancellationException) {
-                    throw c
-                } catch (e: Exception) {
-                    return@withContext Result.failure(IllegalStateException("Сбой проверки архива: ${e.message}", e))
-                }
+            if (report.status == BackupValidationStatus.INVALID || report.status == BackupValidationStatus.UNSUPPORTED_VERSION) {
+                val err = report.errors.firstOrNull() ?: "Архив повреждён или имеет неподдерживаемую версию."
+                return@withContext Result.failure(IllegalStateException("Восстановление заблокировано: $err"))
+            }
 
-                if (report.status == BackupValidationStatus.INVALID || report.status == BackupValidationStatus.UNSUPPORTED_VERSION) {
-                    val err = report.errors.firstOrNull() ?: "Архив повреждён или имеет неподдерживаемую версию."
-                    return@withContext Result.failure(IllegalStateException("Восстановление заблокировано: $err"))
-                }
-
-                val gatePlan = assessRestoreSafety(report)
-                if (gatePlan.status != PortableDataStatus.COMPLETE) {
-                    val reasons = gatePlan.reasons.joinToString("; ")
-                    return@withContext Result.failure(
-                        IllegalStateException("Восстановление временно заблокировано шлюзом безопасности: $reasons. Восстановление заблокировано для защиты данных пользователей до реализации доказуемой транзакционности.")
-                    )
-                }
-
-                // Under Option 2, restoration is fail-closed blocked at domain/data layer
+            val gatePlan = assessRestoreSafety(report)
+            if (gatePlan.status != PortableDataStatus.COMPLETE) {
+                val reasons = gatePlan.reasons.joinToString("; ")
                 return@withContext Result.failure(
-                    IllegalStateException("Восстановление временно заблокировано: доказуемая транзакционность и изолированный откат для гетерогенных хранилищ (Room + SharedPreferences) не подтверждены. Все хранилища сохранены без изменений.")
+                    IllegalStateException("Восстановление временно заблокировано шлюзом безопасности: $reasons. Восстановление заблокировано для защиты данных пользователей до реализации доказуемой транзакционности.")
                 )
-            } finally {
-                stagingFile.delete()
-                stagingDir.delete()
             }
+
+            // Under Option 2, restoration is fail-closed blocked at domain/data layer
+            return@withContext Result.failure(
+                IllegalStateException("Восстановление временно заблокировано: доказуемая транзакционность и изолированный откат для гетерогенных хранилищ (Room + SharedPreferences) не подтверждены. Все хранилища сохранены без изменений.")
+            )
         }
     }
 
@@ -1838,8 +1820,13 @@ class BackupArchiveManager(private val context: Context) {
         )
     }
 
-    fun validate(input: InputStream, checkCancellation: () -> Unit = {}): BackupValidationReport {
-        val audit = ZipSecurityAuditor.audit(input, checkCancellation)
+    fun validate(input: InputStream, checkCancellation: () -> Unit = {}): BackupValidationReport =
+        validateWithPhysicalLimit(input, MAX_ARCHIVE_PHYSICAL_BYTES, checkCancellation)
+
+    private fun validateWithPhysicalLimit(
+        input: InputStream, maxPhysicalBytes: Long, checkCancellation: () -> Unit
+    ): BackupValidationReport {
+        val audit = ZipSecurityAuditor.audit(input, maxPhysicalBytes, checkCancellation)
         if (!audit.success) {
             return invalid(
                 audit.errors.firstOrNull() ?: "Архив повреждён или не соответствует формату.",
@@ -2813,8 +2800,11 @@ internal data class ZipAuditResult(
 
 
 internal object ZipSecurityAuditor {
-    fun audit(input: InputStream, checkCancellation: () -> Unit = {}): ZipAuditResult {
-        val reader = ZipStreamReader(input.buffered(), BackupArchiveManager.MAX_ARCHIVE_PHYSICAL_BYTES)
+    fun audit(input: InputStream, checkCancellation: () -> Unit = {}): ZipAuditResult =
+        audit(input, BackupArchiveManager.MAX_ARCHIVE_PHYSICAL_BYTES, checkCancellation)
+
+    fun audit(input: InputStream, maxPhysicalBytes: Long, checkCancellation: () -> Unit): ZipAuditResult {
+        val reader = ZipStreamReader(input.buffered(), maxPhysicalBytes)
         val localHeaders = mutableListOf<ZipLocalHeader>()
         val centralHeaders = mutableListOf<ZipCentralDirectoryHeader>()
         val entries = linkedMapOf<String, ZipAuditEntry>()
