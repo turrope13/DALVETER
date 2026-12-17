@@ -1,0 +1,40 @@
+name: DALVETER exact CI evidence check
+on:
+  push:
+    branches: [validation/dot-ci-evidence-20261217]
+    paths:
+      - .github/workflows/dalveter-ci-evidence-check.yml
+      - scripts/ci/verify_dalveter_ci_evidence.py
+      - scripts/ci/test_verify_dalveter_ci_evidence.py
+permissions:
+  contents: read
+  actions: read
+jobs:
+  ci-evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Deterministic negative and positive tests
+        working-directory: scripts/ci
+        run: python3 -m unittest -v test_verify_dalveter_ci_evidence
+      - name: Verify exact source and native Actions evidence
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          files=$(mktemp -d)
+          trap 'rm -rf -- "$files"' EXIT
+          gh api repos/turrope13/DALVETER/actions/runs/49977370644 > "$files/source-run.json"
+          gh api 'repos/turrope13/DALVETER/actions/runs/49977370644/attempts/1/jobs?per_page=100' > "$files/source-jobs.json"
+          python3 scripts/ci/verify_dalveter_ci_evidence.py --profile source --id 49977370644 \
+            --sha c19d4c42a5fdfb05d25bcdb9bf0a9c492c21782c --run "$files/source-run.json" --jobs "$files/source-jobs.json"
+          gh api repos/turrope13/DALVETER/actions/runs/49978572304 > "$files/native-run.json"
+          gh api 'repos/turrope13/DALVETER/actions/runs/49978572304/attempts/1/jobs?per_page=100' > "$files/native-jobs.json"
+          gh api 'repos/turrope13/DALVETER/actions/runs/49978572304/artifacts?per_page=100' > "$files/native-artifacts.json"
+          python3 scripts/ci/verify_dalveter_ci_evidence.py --profile native --id 49978572304 \
+            --sha 24595921f9bf5c0ac3d32fb5341bf6e8917088e7 --run "$files/native-run.json" \
+            --jobs "$files/native-jobs.json" --artifacts "$files/native-artifacts.json"
