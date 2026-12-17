@@ -31,13 +31,14 @@ jobs:
         run: |
           set -euo pipefail
           git rev-parse HEAD
-          bash gradlew --no-daemon --console=plain -PdalveterNativeAi=false :app:testDebugUnitTest --tests 'ru.dikora.app.ui.screens.AiReplyDeliveryTest' --dry-run | tee "$RUNNER_TEMP/candidate-tasks.txt"
+          bash gradlew --no-daemon --console=plain -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 :app:testDebugUnitTest --tests 'ru.dikora.app.ui.screens.AiReplyDeliveryTest' --tests 'ru.dikora.app.ui.AiAssistantDraftUiTest' --dry-run | tee "$RUNNER_TEMP/candidate-tasks.txt"
           grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/candidate-tasks.txt"
           if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/candidate-tasks.txt"; then
             exit 1
           fi
-          bash gradlew --no-daemon --console=plain -PdalveterNativeAi=false :app:testDebugUnitTest --tests 'ru.dikora.app.ui.screens.AiReplyDeliveryTest'
-      - name: Verify parser results and no packages
+          bash scripts/ci/cache-robolectric-sdks.sh
+          bash gradlew --no-daemon --console=plain -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 :app:testDebugUnitTest --tests 'ru.dikora.app.ui.screens.AiReplyDeliveryTest' --tests 'ru.dikora.app.ui.AiAssistantDraftUiTest'
+      - name: Verify AI unit and Compose results and no packages
         if: always() && !cancelled()
         shell: bash
         run: |
@@ -50,6 +51,9 @@ jobs:
           result = ET.parse(Path('app/build/test-results/testDebugUnitTest/TEST-ru.dikora.app.ui.screens.AiReplyDeliveryTest.xml')).getroot()
           for case in result.iter('testcase'):
               print(case.attrib['name'], 'PASS' if len(case) == 0 else 'NOT_PASS')
-          assert result.attrib['tests'] == '3'
+          assert result.attrib['tests'] == '5'
+          compose = ET.parse(Path('app/build/test-results/testDebugUnitTest/TEST-ru.dikora.app.ui.AiAssistantDraftUiTest.xml')).getroot()
+          assert compose.attrib['tests'] == '2'
+          assert all(compose.attrib[key] == '0' for key in ('failures', 'errors', 'skipped'))
           assert all(result.attrib[key] == '0' for key in ('failures', 'errors', 'skipped'))
           PY

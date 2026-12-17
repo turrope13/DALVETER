@@ -2,16 +2,16 @@ package ru.dikora.app.ui.screens
 
 import java.util.concurrent.atomic.AtomicInteger
 import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.withContext
 import org.junit.Assert.*
 import org.junit.Test
 import ru.dikora.app.data.ai.AiConversation
 import ru.dikora.app.data.ai.AiMessage
+import ru.dikora.app.data.ai.AiLaunchContext
+import ru.dikora.app.data.ai.AiModule
 import ru.dikora.app.data.ai.AiMessageRole
 import ru.dikora.app.data.ai.AiSnapshot
 import ru.dikora.app.data.ai.AiWriteResult
@@ -26,13 +26,15 @@ class AiReplyDeliveryTest {
         val drafts = mutableMapOf("own" to "Вопрос", "other" to "Другой черновик")
         var visible = AiSnapshot()
         var wasCancelled = false
+        var reconciledAfterCancel = false
         launch(request) {
             try {
-                deliver({
+                deliverAiReply({
                     storageWrites.incrementAndGet()
                     request.cancel()
                     committed
-                }) { saved, _ ->
+                }) { saved, cancelled ->
+                    reconciledAfterCancel = cancelled
                     visible = saved.snapshot
                     if (drafts["own"] == "Вопрос") drafts.remove("own")
                 }
@@ -43,6 +45,7 @@ class AiReplyDeliveryTest {
         }.join()
         assertEquals(1, storageWrites.get())
         assertTrue(wasCancelled)
+        assertTrue(reconciledAfterCancel)
         assertEquals("Готовый ответ", visible.conversations.single().messages.last().text)
         assertNull(drafts["own"])
         assertEquals("Другой черновик", drafts["other"])
@@ -53,7 +56,7 @@ class AiReplyDeliveryTest {
         val storageWrites = AtomicInteger()
         var completed = false
         launch(request) {
-            deliver({
+            deliverAiReply({
                 request.cancel()
                 if (currentCoroutineContext()[Job]?.isActive != true) throw CancellationException()
                 storageWrites.incrementAndGet()
@@ -67,13 +70,36 @@ class AiReplyDeliveryTest {
     @Test fun ordinaryResponseIsDeliveredAndNotTreatedAsCancelled() = runBlocking {
         val committed = committedAnswer()
         var deliveries = 0
-        val result = deliver({ committed }) { saved, cancelled ->
+        val result = deliverAiReply({ committed }) { saved, cancelled ->
             assertSame(committed, saved)
             assertFalse(cancelled)
             deliveries++
         }
         assertSame(committed, result)
         assertEquals(1, deliveries)
+    }
+
+    @Test fun streamingOwnerRejectsAnotherContextSelectionOrUnsavedDraft() {
+        val first = AiLaunchContext(module = AiModule.KNOWLEDGE, recordId = "one")
+        val second = AiLaunchContext(module = AiModule.KNOWLEDGE, recordId = "two")
+        val owner = AiReplyOwner(first, "own")
+        assertTrue(owner.matches(first, "own"))
+        assertFalse(owner.matches(first, "other"))
+        assertFalse(owner.matches(first, null))
+        assertFalse(owner.matches(second, "own"))
+        assertFalse(AiReplyOwner(first, null).matches(first, "own"))
+    }
+
+    @Test fun cancelledUnconfirmedFailureDoesNotBecomeAReceipt() = runBlocking {
+        val request = Job()
+        var delivered = false
+        launch(request) {
+            deliverAiReply({
+                request.cancel()
+                AiWriteResult.Failure("Synthetic store failure")
+            }) { _, _ -> delivered = true }
+        }.join()
+        assertFalse(delivered)
     }
 
     private fun committedAnswer(): AiWriteResult.Saved {
@@ -84,14 +110,4 @@ class AiReplyDeliveryTest {
             )))))
     }
 
-    // This is the exact pre-change dispatcher handoff shape in AiAssistantScreen:
-    // the Saved result is acted on only after withContext(IO) returns to the caller.
-    private suspend fun deliver(
-        perform: suspend () -> AiWriteResult,
-        onSaved: (AiWriteResult.Saved, Boolean) -> Unit,
-    ): AiWriteResult {
-        val result = withContext(Dispatchers.IO) { perform() }
-        if (result is AiWriteResult.Saved) onSaved(result, false)
-        return result
-    }
 }
