@@ -1,0 +1,4 @@
+# DALVETER: confirmed response at cancellation handoff
+- Base: #149 application `0dd73fee92e98cdf423521983094a4fe399df6d6`. Diagnostic uses a fake completed provider and in-memory save result; no AI model, network, accounts or actual user data.
+- The baseline mirrors the current Android screen dispatcher handoff: user cancellation after the store committed but before IO can deliver the result to Main may discard an already persisted reply. Test asserts one fake write, UI cancelled, actual archived answer reflected, only sent draft cleared. Separate cases check a cancel before commit cannot produce a write/completion and ordinary response completes once.
+- RED pending. No production change in this diagnostic commit. Compile/JVM source-only guard forbids APK/AAB.
