@@ -248,7 +248,7 @@ class JournalRepositoryTest {
     fun legacyMismatchRemainsEditableAndCanBeReclassifiedToMatch() = runBlocking {
         val outing = repository.startOuting(OutingKind.REST, "Строка старого формата", 100, null, null)
         val dao = database.journalDao()
-        val oldEvent = JournalEventEntity(outingId = outing.id, type = JournalEventType.FISHING_RESULT, fishCount = 2)
+        val oldEvent = JournalEventEntity(outingId = outing.id, type = JournalEventType.FISHING_RESULT, title = "Старый улов", fishCount = 2)
         dao.insertEvent(oldEvent)
 
         repository.updateOuting(outing.id, OutingKind.REST, "Обычная правка", 100, null, null, null)
