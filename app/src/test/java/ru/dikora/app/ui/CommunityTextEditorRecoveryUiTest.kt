@@ -96,6 +96,13 @@ class CommunityTextEditorRecoveryUiTest {
             assertEquals(newRow, storage.row)
             assertEquals(2, attempts)
         }
+        compose.onNodeWithTag("community-text").performTextReplacement("Новая ручная правка")
+        compose.mainClock.advanceTimeBy(900)
+        compose.waitUntil(timeoutMillis = 5_000L) { automatic > autoBefore }
+        compose.runOnIdle {
+            assertEquals(autoBefore + 1, automatic)
+            assertEquals(newRow, storage.row)
+        }
         compose.onNodeWithText("Отмена").performClick()
         compose.onNodeWithTag("community-text").assertDoesNotExist()
         compose.onNodeWithText("Открыть").performClick()

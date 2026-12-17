@@ -151,7 +151,9 @@ fun CommunityScreen(
     var editorOpen by editorSession.open
     var editorDraft by editorSession.draft
     var editorBaseline by editorSession.baseline
-    var editorSaveState by remember { mutableStateOf("") }
+    var editorSaveState by remember {
+        mutableStateOf(if (editorSession.recoveringText) "Текст восстановлен в редакторе · сохранение не повторялось" else "")
+    }
     var editorSaveRevision by remember { mutableIntStateOf(0) }
     val draftWriteMutex = remember { Mutex() }
     var previewDraft by remember { mutableStateOf<CommunityDraft?>(null) }
