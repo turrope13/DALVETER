@@ -1,0 +1,34 @@
+name: DALVETER offline gear classifier (source only)
+on:
+  push:
+    branches: [development/dot-gear-inventory-classifier-20261218]
+    paths:
+      - 'app/src/main/java/ru/dikora/app/data/gear/GearInventoryAnalytics.kt'
+      - 'scripts/local/GearInventoryAnalyticsChecks.kt'
+      - '.github/workflows/dalveter-gear-inventory-classifier.yml'
+permissions:
+  contents: read
+jobs:
+  host:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Run existing and focused pure-Kotlin gear checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          kotlinc -version
+          bash scripts/local/check-gear-review.sh
+          gear=app/src/main/java/ru/dikora/app/data/gear
+          kotlinc -jvm-target 17 "$gear/../core/LocalTextQuery.kt" "$gear/GearModels.kt" "$gear/GearCare.kt" "$gear/../core/StoredNumbers.kt" "$gear/GearInventoryAnalytics.kt" 'scripts/local/GearInventoryAnalyticsChecks.kt' -include-runtime -d "$RUNNER_TEMP/gear-inventory.jar"
+          java -jar "$RUNNER_TEMP/gear-inventory.jar"
+      - name: Verify no APK or AAB
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print -quit)"

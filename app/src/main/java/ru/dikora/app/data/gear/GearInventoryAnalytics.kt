@@ -43,18 +43,7 @@ fun analyzeGearInventory(snapshot: GearSnapshot, reviewThrough: java.time.LocalD
     val confirmedKits = kitGroups.values.mapNotNull { rows ->
         rows.singleOrNull()?.takeIf { it.id.isNotBlank() }
     }
-    val kits = confirmedKits.map { kit ->
-        val ids = kit.itemIds.toSet()
-        GearKitHealth(
-            kit.id, ids.size, ids - byId.keys,
-            ids.filter { byId[it]?.condition == GearCondition.REPAIR }.toSet(),
-            ids.filter { byId[it]?.condition == GearCondition.WORN }.toSet(),
-            ids.filter { byId[it]?.quantity == 0 }.toSet(),
-            if (reviewThrough == null) emptySet() else ids.filter { id ->
-                byId[id]?.care?.let { care -> listOfNotNull(care.expiresOn, care.serviceOn).any { it <= reviewThrough } } == true
-            }.toSet()
-        )
-    }
+    val kits = confirmedKits.map { classifyGearKitHealth(it, byId, reviewThrough) }
     return GearInventoryAnalytics(
         items.size,
         items.sumOf { it.quantity.coerceAtLeast(0).toLong() },
@@ -66,5 +55,22 @@ fun analyzeGearInventory(snapshot: GearSnapshot, reviewThrough: java.time.LocalD
         kits,
         itemGroups.keys - byId.keys,
         kitGroups.keys - confirmedKits.mapTo(hashSetOf()) { it.id }
+    )
+}
+
+internal fun classifyGearKitHealth(
+    kit: GearKit,
+    byId: Map<String, GearItem>,
+    reviewThrough: java.time.LocalDate?
+): GearKitHealth {
+    val ids = kit.itemIds.toSet()
+    return GearKitHealth(
+        kit.id, ids.size, ids - byId.keys,
+        ids.filter { byId[it]?.condition == GearCondition.REPAIR }.toSet(),
+        ids.filter { byId[it]?.condition == GearCondition.WORN }.toSet(),
+        ids.filter { byId[it]?.quantity == 0 }.toSet(),
+        if (reviewThrough == null) emptySet() else ids.filter { id ->
+            byId[id]?.care?.let { care -> listOfNotNull(care.expiresOn, care.serviceOn).any { it <= reviewThrough } } == true
+        }.toSet()
     )
 }
