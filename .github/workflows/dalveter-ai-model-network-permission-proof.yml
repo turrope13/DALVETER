@@ -1,0 +1,61 @@
+name: DALVETER AI model Wi-Fi permission source proof
+on:
+  push:
+    branches: [validation/ai-model-network-permission-20261217]
+    paths: ['.github/workflows/dalveter-ai-model-network-permission-proof.yml']
+permissions:
+  contents: read
+jobs:
+  manifest-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: dalveter-gradle-mirror-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/*.gradle.kts', 'gradle/**', 'gradle.properties') }}
+      - name: Check exact underlying bug and merged manifests without Android packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          python3 - <<'PY'
+          from pathlib import Path
+          source = Path('app/src/main/java/ru/dikora/app/ui/screens/AiAssistantScreen.kt').read_text()
+          manager = Path('app/src/main/java/ru/dikora/app/data/ai/AiProviderArchitecture.kt').read_text()
+          assert 'isWifiConnected = true' in source
+          assert 'if (!allowCellular && !isWifiConnected)' in manager
+          assert 'android.permission.ACCESS_NETWORK_STATE' not in Path('app/src/main/AndroidManifest.xml').read_text()
+          PY
+          bash gradlew --no-daemon --console=plain -PdalveterNativeAi=false :app:processDebugMainManifest :app:processReleaseMainManifest --dry-run | tee "$RUNNER_TEMP/manifest-graph.txt"
+          grep -Fx ':app:processDebugMainManifest SKIPPED' "$RUNNER_TEMP/manifest-graph.txt"
+          grep -Fx ':app:processReleaseMainManifest SKIPPED' "$RUNNER_TEMP/manifest-graph.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/manifest-graph.txt"; then exit 1; fi
+          bash gradlew --no-daemon --console=plain -PdalveterNativeAi=false :app:processDebugMainManifest :app:processReleaseMainManifest
+          python3 - <<'PY'
+          from pathlib import Path
+          from xml.etree import ElementTree as ET
+          android = '{http://schemas.android.com/apk/res/android}'
+          root = Path('app/build/intermediates')
+          for variant in ['debug', 'release']:
+              task = 'process' + variant.title() + 'MainManifest'
+              candidates = [f for f in root.rglob('AndroidManifest.xml') if task in f.parts and
+                            ('merged_manifest' in f.parts or 'merged_manifests' in f.parts)]
+              assert candidates, 'No main merged manifest: ' + variant
+              for file in candidates:
+                  meta = ET.parse(file).getroot()
+                  items = {node.get(android + 'name') for node in meta if node.tag.startswith('uses-permission')}
+                  for name in ['ACCESS_NETWORK_STATE', 'ACCESS_WIFI_STATE']:
+                      print('MERGED_NETWORK_PERMISSION', variant, name, 'present' if ('android.permission.' + name) in items else 'absent')
+                  assert 'android.permission.INTERNET' in items
+                  assert not any(('android.permission.' + name) in items for name in ['ACCESS_NETWORK_STATE', 'ACCESS_WIFI_STATE'])
+          PY
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
