@@ -1,3 +1,9 @@
+# DALVETER — candidate 032 (source PASS, single test APK verified)
+
+Exact `c3d371de329dc7f02442d295b4c44af8843ed818`: 1,466 JVM PASS / 1 SKIP / 0 FAIL, Lint 0 errors, host PASS in [50078032317](https://github.com/turrope13/DALVETER/actions/runs/50078032317). One native ARM64 test APK built and verified, delivered privately. [Build and checksum evidence](reports/2026-12-17_CANDIDATE_032_ARM64_TEST_APK.md). Device launch, actual upgrade and RuStore NOT_RUN. Do not build another APK on this authorization.
+
+---
+
 # DALVETER — candidate 032 (source CI pending)
 
 [Integration report](reports/2026-12-17_INTEGRATED_GPX_PLANNER_CANDIDATE_032.md). Exact Planner donor GREEN with GPX receipt preserved; aggregate CI must pass on this candidate before any controlled test APK. Candidate 031 evidence below remains valid only on its previous SHA.
