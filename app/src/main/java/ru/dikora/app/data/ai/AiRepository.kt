@@ -433,10 +433,23 @@ class AiRepository(
         return analytics.generateReport(context.records, snapshot.preferences.userProfile)
     }
 
-    suspend fun loadInsights(): Pair<List<AiAnswer>, List<String>> {
-        val snapshot = (storage.load() as? AiLoadResult.Success)?.snapshot ?: return emptyList<AiAnswer>() to listOf("Не удалось прочитать настройки AI.")
-        val context = gateway.read(snapshot.preferences, AiLaunchContext(), requested = null, analyzeAll = true)
-        return engine.insights(context).filterNot { answer -> answer.insightKey?.let { it in snapshot.preferences.hiddenInsightKeys } == true } to context.warnings
+    suspend fun loadInsights(): Pair<List<AiAnswer>, List<String>> =
+        loadInsightBatch().let { it.answers to it.warnings }
+
+    internal suspend fun loadInsightBatch(): AiInsightBatch {
+        val preferences = (storage.load() as? AiLoadResult.Success)?.snapshot?.preferences
+            ?: return AiInsightBatch(null, emptyList(), listOf("Не удалось прочитать настройки AI."))
+        val access = preferences.insightAccess()
+        val context = gateway.read(preferences, AiLaunchContext(), requested = null, analyzeAll = true)
+        val answers = engine.insights(context).filterNot { answer -> answer.insightKey?.let(access.hiddenKeys::contains) == true }
+        currentCoroutineContext().ensureActive()
+        val latest = (storage.load() as? AiLoadResult.Success)?.snapshot?.preferences
+            ?: return AiInsightBatch(null, emptyList(), listOf("Не удалось подтвердить настройки AI."))
+        // Derived summaries can mix modules; dropping the whole result is safer than filtering citations.
+        if (latest.insightAccess() != access) {
+            return AiInsightBatch(null, emptyList(), listOf("Доступ или видимость выводов изменились. Обновите сводку."))
+        }
+        return AiInsightBatch(access, answers, context.warnings)
     }
 
     private fun relatedModulesFor(module: AiModule?): Set<AiModule> = when (module) {
@@ -454,6 +467,21 @@ class AiRepository(
     }
 }
 
+
+internal data class AiInsightAccess(
+    val personalDataEnabled: Boolean,
+    val modules: Set<AiModule>,
+    val hiddenKeys: Set<String>,
+)
+
+internal fun AiPreferences.insightAccess(): AiInsightAccess =
+    AiInsightAccess(usePersonalData, allowedPersonalModules(), hiddenInsightKeys.toSet())
+
+internal data class AiInsightBatch(
+    val access: AiInsightAccess?,
+    val answers: List<AiAnswer>,
+    val warnings: List<String>,
+)
 
 /** Reject results produced from a previous conversation or privacy/provider configuration. */
 internal fun requireAiRequestUnchanged(
