@@ -1,3 +1,11 @@
+# DALVETER 3.0-001 · Android Studio и проверенный №041
+
+17.12.2026 21:49 МСК. [Стартовый отчёт](reports/2026-12-17_DALVETER_AUTONOMY_3_001.md) · [очередь независимых задач](DALVETER_AUTONOMY_QUEUE.md).
+
+Проверенная продуктовая база — [№041 / PR #304](https://github.com/turrope13/DALVETER/pull/304), `ad27a3a5cf02040b3d4ce877ef4a6895928538cd`, [общий CI](https://github.com/turrope13/DALVETER/actions/runs/50124138943). Операционная точка 3.0-001 не является новым кандидатом. Android Studio в существующем Codespace — основная; приватный noVNC ожидает восстановления процесса, CLI и CI вспомогательные. Все предыдущие контрольные точки сохранены ниже.
+
+---
+
 # DALVETER №041 — общий CI пройден
 
 [Точный CI 50124138943](https://github.com/turrope13/DALVETER/actions/runs/50124138943), ревизия `ad27a3a5cf02040b3d4ce877ef4a6895928538cd`: **1579 PASS / 1 SKIP / 0 FAIL**, Android Lint: 0 ошибок/fatal, 134 предупреждения, 31 информационное; host/provenance и защита от упаковки PASS. Ни устройство, ни RuStore не проверялись.
