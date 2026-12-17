@@ -2118,7 +2118,9 @@ class BackupArchiveManager(private val context: Context) {
         val manifestCoverage = root.optString("coverage").takeIf(String::isNotBlank)?.let {
             runCatching { PortableDataStatus.valueOf(it) }.getOrDefault(completeness)
         } ?: completeness
-        val complete = completeness == PortableDataStatus.COMPLETE && manifestConsistency == BackupConsistencyStatus.CONSISTENT && root.optBoolean("complete", false)
+        val complete = completeness == PortableDataStatus.COMPLETE &&
+            manifestCoverage == PortableDataStatus.COMPLETE &&
+            manifestConsistency == BackupConsistencyStatus.CONSISTENT && root.optBoolean("complete", false)
         val status = if (complete && warnings.isEmpty()) BackupValidationStatus.VALID else BackupValidationStatus.VALID_WITH_WARNINGS
         val mediaFinalStatus = if (audit.mediaStatus == BackupVerificationStatus.NOT_VERIFIED) BackupVerificationStatus.NOT_VERIFIED else BackupVerificationStatus.VALID
         val overallStatus = if (complete && warnings.isEmpty() && mediaFinalStatus == BackupVerificationStatus.VALID) BackupVerificationStatus.VALID else BackupVerificationStatus.PARTIAL
