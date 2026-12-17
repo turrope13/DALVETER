@@ -6,6 +6,10 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.error
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import ru.dikora.app.data.planner.*
 import java.time.Instant
@@ -35,20 +39,43 @@ internal fun PlannerResourcePanel(plan: PlannerPlan, saving: Boolean, onSave: (T
     TextButton(onClick = { expanded = !expanded }) { Text(if (expanded) "Скрыть расчёт ресурсов" else "Рассчитать ресурсы группы") }
     Text(if (stored == null) "Параметры ресурсов не сохранены" else "Параметры ресурсов сохранены в плане", style = MaterialTheme.typography.bodySmall)
     if (expanded) {
+        val participantIssue = resourceIntegerIssue(participants, 1..1000)
+        val reserveIssue = resourceIntegerIssue(reserve, 0..100)
+        val waterIssue = resourceDecimalIssue(water)
+        val foodIssue = resourceDecimalIssue(food)
+        val costIssue = resourceDecimalIssue(cost)
+        val fixedCostIssue = resourceDecimalIssue(fixedCost)
+        val waterStockIssue = resourceDecimalIssue(waterStock)
+        val foodStockIssue = resourceDecimalIssue(foodStock)
+        val budgetStockIssue = resourceDecimalIssue(budgetStock)
+        val invalidCount = listOf(participantIssue, reserveIssue, waterIssue, foodIssue, costIssue,
+            fixedCostIssue, waterStockIssue, foodStockIssue, budgetStockIssue).count { it != null }
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text("Расчёт по вашим нормам на человека за 24 часа. Не является рекомендацией по безопасному запасу воды или питания.", style = MaterialTheme.typography.bodySmall)
-            OutlinedTextField(participants, { participants = boundedExpeditionInput(it) }, label = { Text("Участников (1–1000)") }, singleLine = true, modifier = Modifier.fillMaxWidth())
-            OutlinedTextField(water, { water = boundedExpeditionInput(it) }, label = { Text("Вода, л/чел./сутки") }, singleLine = true, modifier = Modifier.fillMaxWidth())
-            OutlinedTextField(food, { food = boundedExpeditionInput(it) }, label = { Text("Еда, кг/чел./сутки") }, singleLine = true, modifier = Modifier.fillMaxWidth())
-            OutlinedTextField(cost, { cost = boundedExpeditionInput(it) }, label = { Text("Расходы, ₽/чел./сутки") }, singleLine = true, modifier = Modifier.fillMaxWidth())
-            OutlinedTextField(reserve, { reserve = boundedExpeditionInput(it) }, label = { Text("Резерв, % (0–100)") }, singleLine = true, modifier = Modifier.fillMaxWidth())
-            OutlinedTextField(fixedCost, { fixedCost = boundedExpeditionInput(it) }, label = { Text("Разовые расходы группы, ₽") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+            Text("Пустое необязательное поле означает, что значение неизвестно. Если известно, что значение равно нулю, введите 0.",
+                style = MaterialTheme.typography.bodySmall)
+            if (invalidCount > 0) {
+                val savedStatus = if (stored != null) " Сохранённые параметры плана не изменены." else " Параметры ещё не сохранены."
+                Text("Исправьте поля: $invalidCount.$savedStatus", color = MaterialTheme.colorScheme.error,
+                    modifier = Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite })
+            }
+            ResourceNumberInput("Участников (1–1000)", participants, participantIssue) { participants = it }
+            ResourceNumberInput("Вода, л/чел./сутки", water, waterIssue) { water = it }
+            ResourceNumberInput("Еда, кг/чел./сутки", food, foodIssue) { food = it }
+            ResourceNumberInput("Расходы, ₽/чел./сутки", cost, costIssue) { cost = it }
+            ResourceNumberInput("Резерв, % (0–100)", reserve, reserveIssue) { reserve = it }
+            ResourceNumberInput("Разовые расходы группы, ₽", fixedCost, fixedCostIssue) { fixedCost = it }
             // Keep stock inputs visible even when the target is unknown or another field is invalid.
             val profile = parseTripResourceProfile(participants, water, food, cost, reserve, waterStock, foodStock, budgetStock, fixedCost)
             val result = profile?.let { estimateTripProfile(plan.durationMinutes, it) }
             val percent = profile?.reservePercent
-            if (result == null) Text("Проверьте числовые значения.", color = MaterialTheme.colorScheme.error)
-            else {
+            if (profile == null && invalidCount == 0) {
+                Text("Не удалось проверить параметры ресурсов.", color = MaterialTheme.colorScheme.error)
+            } else if (profile != null && result == null) {
+                Text("Расчёт недоступен: проверьте продолжительность плана.", color = MaterialTheme.colorScheme.error)
+            } else if (result != null) {
+                if (profile != stored) Text("Предварительный расчёт. Эти изменения ещё не сохранены.",
+                    style = MaterialTheme.typography.bodySmall)
                 Text("Человеко-суток: ${result.participantDays.toPlainString()}", style = MaterialTheme.typography.titleSmall)
                 Text("Вода: ${result.waterLiters?.toPlainString()?.plus(" л") ?: "норма не задана"}")
                 Text("Еда: ${result.foodKilograms?.toPlainString()?.plus(" кг") ?: "норма не задана"}")
@@ -56,9 +83,10 @@ internal fun PlannerResourcePanel(plan: PlannerPlan, saving: Boolean, onSave: (T
                 Text("Резерв $percent% включён в указанные нормы и расходы. Если часть расходов не задана, итог неполный.", style = MaterialTheme.typography.bodySmall)
             }
             Text("Сверка с имеющимися запасами", style = MaterialTheme.typography.titleSmall)
-            ExpeditionStockField("Вода", "л", waterStock, { waterStock = it }, result?.waterLiters)
-            ExpeditionStockField("Еда", "кг", foodStock, { foodStock = it }, result?.foodKilograms)
-            ExpeditionStockField("Бюджет", "₽", budgetStock, { budgetStock = it }, result?.budget, profile?.budgetIsPartial == true)
+            ExpeditionStockField("Вода", "л", waterStock, { waterStock = it }, result?.waterLiters, waterStockIssue)
+            ExpeditionStockField("Еда", "кг", foodStock, { foodStock = it }, result?.foodKilograms, foodStockIssue)
+            ExpeditionStockField("Бюджет", "₽", budgetStock, { budgetStock = it }, result?.budget, budgetStockIssue,
+                profile?.budgetIsPartial == true)
             Button(onClick = { onSave(profile, stored) }, enabled = profile != null && profile != stored && !saving, modifier = Modifier.fillMaxWidth()) { Text("Сохранить параметры ресурсов") }
             if (stored != null) {
                 var confirmReset by remember(plan.id, stored) { mutableStateOf(false) }
@@ -86,9 +114,39 @@ private fun rememberPlannerResourceInput(planId: String, baseline: String, initi
         }),
     ) { mutableStateOf(initial) }
 
+private fun resourceIntegerIssue(raw: String, bounds: IntRange): String? {
+    if (raw.length > MAX_RESOURCE_INPUT_LENGTH) return "Не более $MAX_RESOURCE_INPUT_LENGTH символов."
+    val value = raw.trim().toIntOrNull()
+    return if (value == null || value !in bounds) "Введите целое число от ${bounds.first} до ${bounds.last}." else null
+}
+
+private fun resourceDecimalIssue(raw: String): String? = when {
+    raw.length > MAX_RESOURCE_INPUT_LENGTH -> "Не более $MAX_RESOURCE_INPUT_LENGTH символов."
+    raw.isBlank() -> null
+    parseExpeditionRate(raw) == null -> "Введите число от 0 до 1 000 000, не более четырёх знаков после запятой или точки."
+    else -> null
+}
+
 @Composable
-private fun ExpeditionStockField(label: String, units: String, raw: String, onChange: (String) -> Unit, target: java.math.BigDecimal?, partialTarget: Boolean = false) {
-    OutlinedTextField(raw, { onChange(boundedExpeditionInput(it)) }, label = { Text("$label: в наличии, $units") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+private fun ResourceNumberInput(label: String, raw: String, issue: String?, onChange: (String) -> Unit) {
+    OutlinedTextField(
+        value = raw,
+        onValueChange = { onChange(boundedExpeditionInput(it)) },
+        label = { Text(label) },
+        singleLine = true,
+        isError = issue != null,
+        supportingText = if (issue != null) { { Text(issue) } } else null,
+        modifier = Modifier.fillMaxWidth().semantics { if (issue != null) error(issue) }
+    )
+}
+
+@Composable
+private fun ExpeditionStockField(
+    label: String, units: String, raw: String, onChange: (String) -> Unit,
+    target: java.math.BigDecimal?, issue: String?, partialTarget: Boolean = false
+) {
+    ResourceNumberInput("$label: в наличии, $units", raw, issue, onChange)
+    if (issue != null) return
     val amount = parseExpeditionRate(raw)
     val comparison = compareExpeditionStock(target, amount)
     when {

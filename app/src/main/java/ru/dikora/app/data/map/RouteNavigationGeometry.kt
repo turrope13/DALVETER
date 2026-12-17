@@ -78,46 +78,66 @@ fun routePositionReference(stops: List<RouteStop>, returnToStart: Boolean,
     projection: RouteProjection, uncertaintyMeters: Double = 5.0,
     checkActive: () -> Unit = {}): RoutePositionReference? {
     checkActive()
-    // A matching length alone does not establish that the stops or loop are unchanged.
-    val snapshot = stops.toList()
-    if (projection.sourceStops != snapshot || projection.sourceReturnToStart != returnToStart ||
-        projection.sourceUncertaintyMeters != uncertaintyMeters) return null
-    val along = projection.alongMeters ?: return null
-    val remaining = projection.remainingMeters ?: return null
-    if (!uncertaintyMeters.isFinite() || uncertaintyMeters !in 0.0..1000.0 || stops.size !in 2..500 ||
-        !along.isFinite() || !remaining.isFinite() || !projection.totalMeters.isFinite() || projection.totalMeters < 0.01 ||
-        along !in 0.0..projection.totalMeters || remaining < 0.0 ||
-        abs(along + remaining - projection.totalMeters) > 0.1 ||
-        !projection.deviation.meters.isFinite() || projection.deviation.meters < 0.0 ||
-        !valid(projection.deviation.closest)) return null
-    val geometry = calculateRouteGeometry(snapshot, returnToStart)
-    checkActive()
-    val total = geometry.completeMeters ?: return null
-    if (abs(total - projection.totalMeters) > 0.1) return null
-    val ordered = if (returnToStart) snapshot + snapshot.first() else snapshot
-    val segmentIndex = projection.deviation.segmentIndex
-    if (segmentIndex !in geometry.segments.indices) return null
-    // A copied or inconsistent projection must not report progress on a different leg.
-    val startOffset = geometry.segments.take(segmentIndex).sumOf { it.geometry!!.meters }
-    val segmentMeters = geometry.segments[segmentIndex].geometry!!.meters
-    val closest = projection.deviation.closest
-    val fromClosest = OfflineGeodesy.leg(ordered[segmentIndex].coordinates!!, closest)?.meters ?: return null
-    val toClosest = OfflineGeodesy.leg(closest, ordered[segmentIndex + 1].coordinates!!)?.meters ?: return null
-    if (along < startOffset - 0.1 || along > startOffset + segmentMeters + 0.1 ||
-        abs(fromClosest + toClosest - segmentMeters) > 0.1 ||
-        abs(startOffset + fromClosest - along) > 0.1) return null
-    var offset = 0.0
-    var next: RouteStop? = null
-    var distance: Double? = null
-    // Only describe the next marker strictly beyond the projection uncertainty band.
-    for ((i, leg) in geometry.segments.withIndex()) {
-        checkActive()
-        offset += leg.geometry!!.meters
-        if (offset > along + maxOf(0.1, uncertaintyMeters)) {
-            next = ordered[i + 1]; distance = offset - along; break
-        }
+    return RouteReferenceSession(stops, returnToStart).reference(projection, uncertaintyMeters, checkActive)
+}
+
+/** The route reference consumes one defensive snapshot and never trusts a projection for another route. */
+internal class RouteReferenceSession(
+    stops: List<RouteStop>,
+    private val returnToStart: Boolean,
+    private val buildGeometry: (List<RouteStop>, Boolean) -> RouteGeometry = ::calculateRouteGeometry
+) {
+    private val snapshot = stops.toList()
+    // Worker-thread callers share one exact geometry for this unchanged route.
+    // Lazy initialization keeps invalid or ambiguous projections from building it.
+    private val preparedGeometry by lazy {
+        val geometry = buildGeometry(snapshot, returnToStart)
+        geometry to geometry.completeMeters
     }
-    return RoutePositionReference((along / projection.totalMeters).coerceIn(0.0, 1.0), next, distance)
+
+    fun reference(projection: RouteProjection, uncertaintyMeters: Double = 5.0,
+        checkActive: () -> Unit = {}): RoutePositionReference? {
+        checkActive()
+        // A matching length alone does not establish that the stops or loop are unchanged.
+        if (projection.sourceStops != snapshot || projection.sourceReturnToStart != returnToStart ||
+            projection.sourceUncertaintyMeters != uncertaintyMeters) return null
+        val along = projection.alongMeters ?: return null
+        val remaining = projection.remainingMeters ?: return null
+        if (!uncertaintyMeters.isFinite() || uncertaintyMeters !in 0.0..1000.0 || snapshot.size !in 2..500 ||
+            !along.isFinite() || !remaining.isFinite() || !projection.totalMeters.isFinite() || projection.totalMeters < 0.01 ||
+            along !in 0.0..projection.totalMeters || remaining < 0.0 ||
+            abs(along + remaining - projection.totalMeters) > 0.1 ||
+            !projection.deviation.meters.isFinite() || projection.deviation.meters < 0.0 ||
+            !valid(projection.deviation.closest)) return null
+        val (geometry, completeMeters) = preparedGeometry
+        checkActive()
+        val total = completeMeters ?: return null
+        if (abs(total - projection.totalMeters) > 0.1) return null
+        val ordered = if (returnToStart) snapshot + snapshot.first() else snapshot
+        val segmentIndex = projection.deviation.segmentIndex
+        if (segmentIndex !in geometry.segments.indices) return null
+        // A copied or inconsistent projection must not report progress on a different leg.
+        val startOffset = geometry.segments.take(segmentIndex).sumOf { it.geometry!!.meters }
+        val segmentMeters = geometry.segments[segmentIndex].geometry!!.meters
+        val closest = projection.deviation.closest
+        val fromClosest = OfflineGeodesy.leg(ordered[segmentIndex].coordinates!!, closest)?.meters ?: return null
+        val toClosest = OfflineGeodesy.leg(closest, ordered[segmentIndex + 1].coordinates!!)?.meters ?: return null
+        if (along < startOffset - 0.1 || along > startOffset + segmentMeters + 0.1 ||
+            abs(fromClosest + toClosest - segmentMeters) > 0.1 ||
+            abs(startOffset + fromClosest - along) > 0.1) return null
+        var offset = 0.0
+        var next: RouteStop? = null
+        var distance: Double? = null
+        // Only describe the next marker strictly beyond the projection uncertainty band.
+        for ((i, leg) in geometry.segments.withIndex()) {
+            checkActive()
+            offset += leg.geometry!!.meters
+            if (offset > along + maxOf(0.1, uncertaintyMeters)) {
+                next = ordered[i + 1]; distance = offset - along; break
+            }
+        }
+        return RoutePositionReference((along / projection.totalMeters).coerceIn(0.0, 1.0), next, distance)
+    }
 }
 
 private fun projectSegment(candidates: MutableList<ProjectionCandidate>, vectors: List<Vec>, pos: Vec, index: Int, offset: Double): Double? {
