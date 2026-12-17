@@ -1,0 +1,11 @@
+gradle.projectsEvaluated {
+    gradle.rootProject.project(':app').tasks.withType(org.gradle.api.tasks.testing.Test).configureEach {
+        if (name == 'testDebugUnitTest') {
+            def output = System.getenv('DV_CAPTURE_DIR')
+            if (output == null || !new File(output).isAbsolute()) throw new GradleException('Require absolute DV_CAPTURE_DIR')
+            systemProperty 'dalveter.screenshotDir', output
+            outputs.upToDateWhen { false }
+            outputs.cacheIf { false }
+        }
+    }
+}

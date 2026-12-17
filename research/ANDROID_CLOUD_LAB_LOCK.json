@@ -1,0 +1,50 @@
+{
+  "platform": "linux-x86_64",
+  "app": {
+    "source": "683687530ecbd528da03660c3af4f3fbed4417e5",
+    "agp": "8.7.3",
+    "gradle": "8.9",
+    "kotlin": "2.0.21",
+    "compileSdk": 35,
+    "ndk": "26.3.11579264",
+    "cmake": "3.22.1",
+    "robolectric": "4.14.1"
+  },
+  "verifiedDownloads": {
+    "studio": {
+      "version": "2026.2.3.6",
+      "sha256": "bf835cefceb7caaa38666d89b67b6b2502cd75e33f0d7e1c39a33b5f349f0889",
+      "source": "https://developer.android.com/studio"
+    },
+    "kotlin": {
+      "version": "2.0.21",
+      "sha256": "0352c0a45bd22f80f6b26e485cd04da8047baa5de54865281fb9f89a4a7bcf2a",
+      "source": "https://github.com/JetBrains/kotlin/releases/tag/v2.0.21"
+    },
+    "xvfb": {
+      "version": "2:21.1.16-1.3+deb13u4",
+      "sha256": "893d87bf159b6de077a929fc796a73c39f837d45310b2076e3eeebebb80552b6",
+      "source": "https://packages.debian.org/trixie/amd64/xvfb/download"
+    },
+    "actionlint": {
+      "version": "1.7.12",
+      "sha256": "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8",
+      "source": "https://github.com/rhysd/actionlint/releases/tag/v1.7.12"
+    },
+    "shellcheck": {
+      "version": "0.11.0",
+      "sha256": "8c3be12b05d5c177a04c29e3c78ce89ac86f1595681cab149b65b97c4e227198",
+      "source": "https://github.com/koalaman/shellcheck/releases/tag/v0.11.0"
+    },
+    "gitleaks": {
+      "version": "8.30.0",
+      "sha256": "79a3ab579b53f71efd634f3aaf7e04a0fa0cf206b7ed434638d1547a2470a66e",
+      "source": "https://github.com/gitleaks/gitleaks/releases/tag/v8.30.0"
+    },
+    "contextMode": {
+      "version": "2.2.20",
+      "source": "https://registry.npmjs.org/context-mode/-/context-mode-2.2.20.tgz",
+      "integrity": "sha512-ENI9S0sS5yWfDT733U1pzDF6YGj8k0MKjDIVFiDI2Lxxyk4WxT6pzL/wI4bib3zWDXfm5cHsIo+m4Slz0087zg=="
+    }
+  }
+}

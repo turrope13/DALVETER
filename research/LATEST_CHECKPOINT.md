@@ -1,3 +1,9 @@
+# Cloud Android Studio Super Lab — CLI работает, GUI заблокирован
+
+[Проверки среды, инструменты, воспроизведение](reports/2026-12-17_CLOUD_ANDROID_STUDIO_SUPER_LAB_001.md). Отдельная ветка инструментов на проверенном №035. Две визуальные матрицы 96/96 без эмулятора; новых APK/AAB не было.
+
+---
+
 # DALVETER №035 — общий исходниковый CI пройден
 
 Точный source `683687530ecbd528da03660c3af4f3fbed4417e5`, [Actions 50096325279](https://github.com/turrope13/DALVETER/actions/runs/50096325279): 1 500 JVM PASS / 1 SKIP / 0 FAIL, Android Lint 0 errors/fatal (134 warnings, 31 informational), host/provenance и отсутствие упаковки подтверждены. [Пять изменений](reports/2026-12-17_PARALLEL_PRODUCT_CANDIDATE_035.md). APK №032 не изменён; физический Android и RuStore NOT_RUN.
