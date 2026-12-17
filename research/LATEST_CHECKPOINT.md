@@ -1,3 +1,11 @@
+# DALVETER №037 — общий исходниковый CI пройден
+
+Точный исходник `d16fd567283fd04a2b749ef1b8219d124b3ea649` — [общий CI 50105645405](https://github.com/turrope13/DALVETER/actions/runs/50105645405): Android JVM 1524 PASS / 1 SKIP / 0 FAIL; Lint 0 ошибок/fatal, 134 warnings и 31 info; host/provenance PASS; граф без упаковки, APK/AAB в выводах нет. Устройство, новый APK/AAB и RuStore NOT_RUN.
+
+[Пятая интеграция и откат](reports/2026-12-17_PARALLEL_PRODUCT_CANDIDATE_037.md). APK №032 не изменён.
+
+---
+
 # DALVETER №037 — общий исходниковый CI ожидается
 
 [Пятая интеграция и откат](reports/2026-12-17_PARALLEL_PRODUCT_CANDIDATE_037.md): четыре независимо проверенных исправления поверх зелёного №036. Новый APK/AAB, устройство и RuStore NOT_RUN.
