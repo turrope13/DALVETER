@@ -885,6 +885,7 @@ private fun GearItemDetailsDialog(
     var selectedMaintenanceDate by rememberSaveable(item.id) { mutableLongStateOf(0L) }
     var showMaintenanceDatePicker by rememberSaveable(item.id) { mutableStateOf(false) }
     var maintenanceSaveError by rememberSaveable(item.id) { mutableStateOf<String?>(null) }
+    var maintenanceAttemptId by rememberSaveable(item.id) { mutableStateOf<String?>(null) }
     var maintenanceSaving by remember(item.id) { mutableStateOf(false) }
     val relatedOutingIds = remember(journalGearResult, item.id) {
         (journalGearResult as? JournalGearListResult.Success)?.records.orEmpty().entries
@@ -993,14 +994,20 @@ private fun GearItemDetailsDialog(
             confirmButton = {
                 TextButton(enabled = maintenanceSummary.isNotBlank() && !maintenanceSaving, onClick = {
                     val normalizedDate = gearMaintenanceUtcDay(maintenanceDate)
+                    selectedMaintenanceDate = normalizedDate
+                    val summary = maintenanceSummary
+                    val notes = maintenanceNotes
+                    val attempt = maintenanceAttemptId?.let { java.util.UUID.fromString(it) }
+                        ?: java.util.UUID.randomUUID().also { maintenanceAttemptId = it.toString() }
                     maintenanceSaving = true
                     maintenanceScope.launch {
-                        val result = withContext(Dispatchers.IO) { maintenanceStore.add(item.id, normalizedDate, maintenanceSummary, maintenanceNotes) }
+                        val result = withContext(Dispatchers.IO) { maintenanceStore.add(item.id, normalizedDate, summary, notes, attempt) }
                         result.onSuccess {
                             maintenanceSummary = ""
                             maintenanceNotes = ""
                             selectedMaintenanceDate = 0L
                             maintenanceSaveError = null
+                            maintenanceAttemptId = null
                             showMaintenanceEditor = false
                             onMaintenanceAdded()
                         }.onFailure { maintenanceSaveError = it.message ?: "Не удалось сохранить событие обслуживания." }
