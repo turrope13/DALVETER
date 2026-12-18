@@ -1,0 +1,6 @@
+# DALVETER 3.0-050 · 18.12.2026
+
+- №060 `a7e0be8d3c339cbbc21119918f62459345b67928` проверен общим CI: 1652 PASS / 1 SKIP. [№061 / #391](https://github.com/turrope13/DALVETER/pull/391), exact `dba13fac52fb581eedcabd57db8b1309473875c7`, [общий CI](https://github.com/turrope13/DALVETER/actions/runs/50214714913) требуется до смены базы.
+- №062 подготовлен: exact Git object `00f07a2e7b25e7290758cf9be688099770e13bbf`, родитель только №061, рабочая ветка `validation/parallel-product-candidate-062-20261218`. Не публиковать до полного exact PASS №061. Переносится ровно два продуктовых и тестовых пути из [#390](https://github.com/turrope13/DALVETER/pull/390), один существующий workflow trigger и две записи отчётности.
+- [#390](https://github.com/turrope13/DALVETER/pull/390) exact `5c2f120d76da99808cacfd41adbe436161c1d7a8`: ручные координаты восстанавливаются для того же маршрута, очищенная ось остаётся очищенной, GPS-позиция не подставляется как ручная. [CI](https://github.com/turrope13/DALVETER/actions/runs/50214708230) подтверждает исходный сбой восстановления и 3/3 после исправления, Kotlin compile и отсутствие APK/AAB. Реальное устройство и GPS NOT_RUN.
+- Main не менялся, платных ресурсов нет, APK/AAB не создавались.

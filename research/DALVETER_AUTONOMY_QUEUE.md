@@ -1,3 +1,7 @@
+## Кандидат №062 подготовлен
+
+- Exact объект `00f07a2e7b25e7290758cf9be688099770e13bbf`, родитель №061 `dba13fac52fb581eedcabd57db8b1309473875c7`, ветка `validation/parallel-product-candidate-062-20261218`. Публикация только после [общего PASS 50214714913](https://github.com/turrope13/DALVETER/actions/runs/50214714913). Только #390, без его workflow.
+
 ## Проверенная база №060
 
 - Exact `a7e0be8d3c339cbbc21119918f62459345b67928` [#388](https://github.com/turrope13/DALVETER/pull/388), [CI](https://github.com/turrope13/DALVETER/actions/runs/50212114016) 1652 PASS / 1 SKIP.
