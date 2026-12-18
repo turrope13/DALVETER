@@ -166,7 +166,7 @@ def main(expected):
     record("offline_before_app",offline())
     stage="clean-app"
     dismiss_intro()
-    ui.wait_for(lambda root:any("Подложка пока недоступна" in v for v in ui.labels(root)),35,"unselected basemap")
+    ui.wait_for(lambda root:any("Сначала импортируйте, проверьте и активируйте" in v for v in ui.labels(root)),35,"unselected basemap viewport")
     get_frame("00-without-map",False)
     stage="saf"
     ui.tap("Карты и офлайн")

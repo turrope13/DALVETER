@@ -16,15 +16,15 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-          fetch-depth: 3
+          fetch-depth: 4
       - name: Guard exact app baseline and fixture-only diagnostic
         shell: bash
         run: |
           set -euo pipefail
-          git rev-parse HEAD~2 | grep -Fx '5ff1e934996712b07248fb018af50e535a16e968'
-          [ -z "$(git diff --name-only HEAD~2 HEAD | grep -Ev '^(research/synthetic-mapsforge/|research/validation/product-map-render-068/|\.github/workflows/dalveter-product-map-render-068\.yml$)' || true)" ]
+          git rev-parse HEAD~3 | grep -Fx '5ff1e934996712b07248fb018af50e535a16e968'
+          [ -z "$(git diff --name-only HEAD~3 HEAD | grep -Ev '^(research/synthetic-mapsforge/|research/validation/product-map-render-068/|\.github/workflows/dalveter-product-map-render-068\.yml$)' || true)" ]
           mkdir -p product-map-evidence
-          git rev-parse HEAD~2 > product-map-evidence/source.txt
+          git rev-parse HEAD~3 > product-map-evidence/source.txt
           python3 -c 'import ast,pathlib; ast.parse(pathlib.Path("research/validation/product-map-render-068/product_map_probe.py").read_text())'
       - name: Make own Mapsforge fixture from pinned Central libraries
         timeout-minutes: 6
@@ -115,7 +115,7 @@ jobs:
           adb shell settings put global window_animation_scale 0
           adb shell settings put global transition_animation_scale 0
           adb shell settings put global animator_duration_scale 0
-          PYTHONPATH=scripts/ci python3 -c 'import emulator_smoke as ui; ui.configure_offline()'
+          PYTHONPATH=scripts/ci python3 -c 'import emulator_smoke as ui; ui.OUT.mkdir(exist_ok=True); ui.configure_offline()'
           PYTHONPATH=scripts/ci:research/validation/product-map-render-068/ python3 -c 'import product_map_probe as probe; print(probe.offline())'
           if adb shell pm path ru.dikora.app | grep -q '^package:'; then echo 'Emulator is not clean'; exit 1; fi
           adb install app/build/outputs/apk/debug/app-debug.apk
