@@ -29,7 +29,7 @@ class GearMaintenanceStore internal constructor(private val preferences: SharedP
 
     fun load(): GearMaintenanceLoadResult = synchronized(STORE_LOCK) { loadUnsafe() }
 
-    fun add(gearItemId: String, performedAt: Long, summary: String, notes: String): Result<GearMaintenanceEntry> = withRestoreDocumentWrite({ Result.failure(IllegalStateException("Запись временно заблокирована.")) }) {
+    fun add(gearItemId: String, performedAt: Long, summary: String, notes: String, operationId: UUID = UUID.randomUUID()): Result<GearMaintenanceEntry> = withRestoreDocumentWrite({ Result.failure(IllegalStateException("Запись временно заблокирована.")) }) {
         synchronized(STORE_LOCK) {
             if (gearItemId.isBlank()) return@synchronized Result.failure(IllegalArgumentException("ID предмета указан неверно."))
             val cleanSummary = summary.trim()
