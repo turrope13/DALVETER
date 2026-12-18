@@ -1,0 +1,223 @@
+[
+  {
+    "case": "exact_2x_center_shift",
+    "expected": "MATCH_2X",
+    "actual": "MATCH_2X",
+    "pass": true,
+    "details": {
+      "guard": null,
+      "candidates": [
+        {
+          "ratio": 1.0,
+          "compared": 7680,
+          "mismatches": 2268,
+          "uncovered": 596,
+          "conflicts": 0,
+          "exact": false
+        },
+        {
+          "ratio": 2.0,
+          "compared": 7680,
+          "mismatches": 0,
+          "uncovered": 0,
+          "conflicts": 0,
+          "exact": true
+        }
+      ],
+      "features_before": 896,
+      "features_after": 1792,
+      "measurement_clipped_before": false,
+      "measurement_clipped_after": false,
+      "exact_ratios": [
+        2.0
+      ]
+    }
+  },
+  {
+    "case": "old_1x",
+    "expected": "REJECT_STALE_1X",
+    "actual": "REJECT_STALE_1X",
+    "pass": true,
+    "details": {
+      "guard": "stale_1x",
+      "candidates": [
+        {
+          "ratio": 1.0,
+          "compared": 7680,
+          "mismatches": 0,
+          "uncovered": 0,
+          "conflicts": 0,
+          "exact": true
+        },
+        {
+          "ratio": 2.0,
+          "compared": 7680,
+          "mismatches": 1584,
+          "uncovered": 0,
+          "conflicts": 0,
+          "exact": false
+        }
+      ],
+      "features_before": 896,
+      "features_after": 896,
+      "measurement_clipped_before": false,
+      "measurement_clipped_after": false,
+      "exact_ratios": [
+        1.0
+      ]
+    }
+  },
+  {
+    "case": "empty",
+    "expected": "REJECT_EMPTY",
+    "actual": "REJECT_EMPTY",
+    "pass": true,
+    "details": {
+      "guard": "empty",
+      "candidates": [],
+      "features_before": 896,
+      "features_after": 0
+    }
+  },
+  {
+    "case": "measurement_crop_only",
+    "expected": "MATCH_2X_MEASUREMENT_ROI_CLIPPED",
+    "actual": "MATCH_2X_MEASUREMENT_ROI_CLIPPED",
+    "pass": true,
+    "details": {
+      "guard": "measurement_roi",
+      "candidates": [
+        {
+          "ratio": 1.0,
+          "compared": 7680,
+          "mismatches": 2268,
+          "uncovered": 596,
+          "conflicts": 0,
+          "exact": false
+        },
+        {
+          "ratio": 2.0,
+          "compared": 7680,
+          "mismatches": 0,
+          "uncovered": 0,
+          "conflicts": 0,
+          "exact": true
+        }
+      ],
+      "features_before": 896,
+      "features_after": 1792,
+      "measurement_clipped_before": true,
+      "measurement_clipped_after": true,
+      "exact_ratios": [
+        2.0
+      ]
+    }
+  },
+  {
+    "case": "container_clipping",
+    "expected": "REJECT_CONTAINER_CLIPPED",
+    "actual": "REJECT_CONTAINER_CLIPPED",
+    "pass": true,
+    "details": {
+      "guard": "container_clipped",
+      "candidates": [],
+      "features_before": 896,
+      "features_after": 1536
+    }
+  },
+  {
+    "case": "visible_area_change",
+    "expected": "REJECT_VIEWPORT_CHANGED",
+    "actual": "REJECT_VIEWPORT_CHANGED",
+    "pass": true,
+    "details": {
+      "guard": "viewport_changed",
+      "candidates": [],
+      "features_before": 896,
+      "features_after": 1632
+    }
+  },
+  {
+    "case": "one_pixel_shift",
+    "expected": "REJECT_NO_EXACT_TRANSFORM",
+    "actual": "REJECT_NO_EXACT_TRANSFORM",
+    "pass": true,
+    "details": {
+      "guard": "no_exact_transform",
+      "candidates": [
+        {
+          "ratio": 1.0,
+          "compared": 7680,
+          "mismatches": 2266,
+          "uncovered": 596,
+          "conflicts": 0,
+          "exact": false
+        },
+        {
+          "ratio": 2.0,
+          "compared": 7680,
+          "mismatches": 196,
+          "uncovered": 0,
+          "conflicts": 0,
+          "exact": false
+        }
+      ],
+      "features_before": 896,
+      "features_after": 1780,
+      "measurement_clipped_before": false,
+      "measurement_clipped_after": false,
+      "exact_ratios": [],
+      "control_evidence": {
+        "control": "one_pixel_shift",
+        "dx": 1,
+        "dy": 0,
+        "changed_pixels_vs_exact_2x": 196,
+        "features_after": 1780,
+        "not_stale_1x": true,
+        "not_empty": true
+      }
+    }
+  },
+  {
+    "case": "changed_boundary_rasterization",
+    "expected": "REJECT_NO_EXACT_TRANSFORM",
+    "actual": "REJECT_NO_EXACT_TRANSFORM",
+    "pass": true,
+    "details": {
+      "guard": "no_exact_transform",
+      "candidates": [
+        {
+          "ratio": 1.0,
+          "compared": 7680,
+          "mismatches": 2270,
+          "uncovered": 596,
+          "conflicts": 0,
+          "exact": false
+        },
+        {
+          "ratio": 2.0,
+          "compared": 7680,
+          "mismatches": 764,
+          "uncovered": 0,
+          "conflicts": 0,
+          "exact": false
+        }
+      ],
+      "features_before": 896,
+      "features_after": 1792,
+      "measurement_clipped_before": false,
+      "measurement_clipped_after": false,
+      "exact_ratios": [],
+      "control_evidence": {
+        "control": "changed_boundary_rasterization",
+        "changed_pixels": 764,
+        "source_boundary_pixels": 764,
+        "all_changes_on_source_boundaries": true,
+        "unchanged_visible_pixels": 6916,
+        "features_after": 1792,
+        "not_stale_1x": true,
+        "not_empty": true
+      }
+    }
+  }
+]
