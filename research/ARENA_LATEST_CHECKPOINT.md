@@ -7,8 +7,8 @@
 ## Arena cycle 001 — CONNECT protocol bare CR at EOF
 
 **Статус:** code-bearing `d8b3c8f6b905c9c7d60d34d85ed4c6a0b530ce2e` — локальный и exact-SHA Actions **GREEN**; integration base `766f975` — **BLOCKED** существующим Android FAIL.<br>
-**Ветка:** `arena/99db60a7-dalveter`  
-**База:** `e5873452e5af1d4a1c92e8f1c8bbde4d8eac320d`  
+**Ветка:** `arena/99db60a7-dalveter`<br>
+**База:** `e5873452e5af1d4a1c92e8f1c8bbde4d8eac320d`<br>
 **Отчёт:** [ARENA_2026-12-18_CYCLE_001.md](reports/ARENA_2026-12-18_CYCLE_001.md)
 
 ### Сохранённый результат
