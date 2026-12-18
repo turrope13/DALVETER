@@ -13,6 +13,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.*
+import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.core.app.ActivityOptionsCompat
 import org.junit.Assert.*
@@ -33,6 +34,8 @@ import java.io.IOException
 import java.io.OutputStream
 import java.util.UUID
 import java.util.concurrent.atomic.AtomicInteger
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], qualifiers = "w390dp-h844dp-mdpi")
@@ -49,6 +52,56 @@ class PersonalTrackExportReceiptUiTest {
     @Test fun closeFailureIsNotReportedAsHandoffAndLeavesSourceUntouched() {
         export(failOnClose = true, expected = "Не удалось записать GPX")
         compose.onNodeWithText("Данные GPX переданы", substring = true).assertDoesNotExist()
+    }
+
+    @Test fun interruptedWriteReportsUncertaintyAfterRestoration() {
+        val app = compose.activity.application
+        val store = PersonalTrackStore(File(app.noBackupFilesDir, "personal-tracks"))
+        val id = UUID.randomUUID().toString()
+        val fix = PersonalTrackFix(PlaceCoordinates(0.01, 0.01), 1L, 5f)
+        val original = store.save(id, PersonalTrackSnapshot(listOf(listOf(fix)), 1, 0.0, true, false), null)
+        val registry = Picker()
+        val owner = object : ActivityResultRegistryOwner { override val activityResultRegistry = registry }
+        val uri = Uri.parse("content://synthetic-track-provider/receipt")
+        val started = CountDownLatch(1)
+        val release = CountDownLatch(1)
+        val opened = AtomicInteger()
+        shadowOf(compose.activity.contentResolver).registerOutputStream(uri, object : OutputStream() {
+            override fun write(value: Int) = error("Expected bulk output")
+            override fun write(bytes: ByteArray, off: Int, len: Int) {
+                opened.incrementAndGet()
+                started.countDown()
+                check(release.await(20, TimeUnit.SECONDS))
+            }
+        })
+        val restoration = StateRestorationTester(compose)
+        restoration.setContent {
+            CompositionLocalProvider(LocalActivityResultRegistryOwner provides owner) {
+                DikoraTheme(darkTheme = false) {
+                    Column(Modifier.verticalScroll(rememberScrollState())) { TrackRecordingPanel() }
+                }
+            }
+        }
+        compose.waitUntil(timeoutMillis = 15_000) {
+            compose.onAllNodes(hasText("Сохранить GPX")).fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithText("Сохранить GPX").performScrollTo().performClick()
+        compose.runOnIdle { assertTrue(registry.dispatchResult(registry.code, uri)) }
+        try {
+            assertTrue("Synthetic stream never started", started.await(10, TimeUnit.SECONDS))
+            restoration.emulateSavedInstanceStateRestore()
+        } finally {
+            release.countDown()
+        }
+        val unknown = "Состояние файла GPX неизвестно"
+        compose.waitUntil(timeoutMillis = 15_000) {
+            compose.onAllNodesWithText(unknown, substring = true).fetchSemanticsNodes().isNotEmpty() ||
+                compose.onAllNodes(hasText("Сохранить GPX") and isEnabled()).fetchSemanticsNodes().isNotEmpty()
+        }
+        assertTrue("Missing restored GPX uncertainty",
+            compose.onAllNodesWithText(unknown, substring = true).fetchSemanticsNodes().isNotEmpty())
+        assertEquals(1, opened.get())
+        assertEquals(original.revision, store.load(id)?.revision)
     }
 
     private fun export(failOnClose: Boolean, expected: String) {
