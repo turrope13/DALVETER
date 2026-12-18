@@ -1,0 +1,71 @@
+name: DALVETER 066 isolated Compose worker A-B
+on:
+  push:
+    branches: [validation/dot-066-compose-worker-ab-20261218]
+    paths: ['.github/workflows/dalveter-compose-worker-ab-066.yml']
+permissions:
+  contents: read
+jobs:
+  compose-worker-ab:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Compare shared worker and one fork per class, with unchanged test assertions
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          mkdir -p compose-ab/A compose-ab/B
+          common=(--no-daemon --max-workers=1 --console=plain --info -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 :app:testDebugUnitTest)
+          for name in PersonalTrackExportReceiptUiTest RouteGpsManualRetentionUiTest RouteManualRestorationUiTest SystemPermissionsPanelTest; do
+            common+=(--tests "ru.dikora.app.ui.screens.$name")
+          done
+          cat > "$RUNNER_TEMP/compose-ab.gradle" <<'GROOVY'
+          allprojects {
+            tasks.withType(org.gradle.api.tasks.testing.Test).configureEach {
+              if (name == 'testDebugUnitTest') {
+                maxParallelForks = 1
+                forkEvery = 1
+                outputs.upToDateWhen { false }
+              }
+            }
+          }
+          GROOVY
+          Bflags=(-I "$RUNNER_TEMP/compose-ab.gradle")
+          for variant in A B; do
+            flags=()
+            if [[ "$variant" == B ]]; then flags=("${Bflags[@]}"); fi
+            bash gradlew "${flags[@]}" "${common[@]}" --dry-run > "compose-ab/$variant/tasks.txt"
+            grep -q '^:app:testDebugUnitTest SKIPPED$' "compose-ab/$variant/tasks.txt"
+            grep -q '^:app:compileDebugKotlin SKIPPED$' "compose-ab/$variant/tasks.txt"
+            if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "compose-ab/$variant/tasks.txt"; then exit 1; fi
+          done
+          bash scripts/ci/cache-robolectric-sdks.sh
+          for variant in A B; do
+            flags=()
+            if [[ "$variant" == B ]]; then flags=("${Bflags[@]}"); fi
+            status=0
+            timeout --kill-after=15s 10m bash gradlew "${flags[@]}" "${common[@]}" > "compose-ab/$variant/gradle.log" 2>&1 || status=$?
+            printf '%s\n' "$status" > "compose-ab/$variant/exit.txt"
+            printf 'Variant %s exit=%s\n' "$variant" "$status"
+            grep -E 'Gradle Test Executor| FAILED| tests completed|OutOfMemory|AppNotIdle' "compose-ab/$variant/gradle.log" | tail -40 || true
+            cp -n app/build/test-results/testDebugUnitTest/TEST-*.xml "compose-ab/$variant/" || true
+            test ! -d app/build/outputs/apk
+            test ! -d app/build/outputs/bundle
+          done
+      - name: Prove package output absence
+        if: always() && !cancelled()
+        run: |
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && !cancelled()
+        with:
+          name: compose-worker-ab-066
+          path: compose-ab/
+          retention-days: 7
