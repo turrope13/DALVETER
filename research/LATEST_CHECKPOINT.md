@@ -6,10 +6,10 @@
 
 ## CI
 
-`50358162191` FAILED: `compileDebugUnitTestKotlin` — Conflicting declarations `val wrap` in `OfflineDatelineRendererTest` lines 49 and 61.
+`015ee8f` Super Lab `50361297781`: compile-kotlin SUCCESS, compose-sensitive SUCCESS, **remainder FAILURE** (tests ran: artifact 249 KB). Job logs blob EOF.
 
 ## This push
 
-Rename to `headerWrap` / `occupancyWrap`. Compile-kotlin job before shards. Gradle Job Summary. MODULE LAB val-name guard.
+Gradle runner tees stdout+stderr and keeps PIPESTATUS. Product tests: SAFETY clock, backup path, plus-code, knowledge queue, AI truncate, route search.
 
 No APK/`main`.

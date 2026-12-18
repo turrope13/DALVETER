@@ -12,9 +12,16 @@ def main() -> None:
         raise SystemExit("FAIL Super Lab must not assemble APK")
     if "super-lab-gradle.txt" not in text:
         raise SystemExit("FAIL Super Lab must persist the Gradle console log")
+    runner = (ROOT / "scripts/ci/super-lab-run-gradle.sh").read_text(encoding="utf-8")
+    if "2>&1" not in runner or "PIPESTATUS[0]" not in runner:
+        raise SystemExit("FAIL Super Lab Gradle runner must keep stdout, stderr and the exit code")
+    if "super-lab-run-gradle.sh" not in text:
+        raise SystemExit("FAIL Super Lab workflow must use the Gradle runner")
+    if ":app:compileDebugKotlin :" in text.replace("\n", " "):
+        raise SystemExit("FAIL compile job must not duplicate compileDebugKotlin")
     if "compile-kotlin:" not in text or ":app:compileDebugUnitTestKotlin" not in text:
         raise SystemExit("FAIL Super Lab must compile Kotlin before JVM shards")
-    if "super-lab-gradle-summary.py" not in text or "GITHUB_STEP_SUMMARY" not in Path(
+    if "super-lab-gradle-summary.py" not in runner or "GITHUB_STEP_SUMMARY" not in (
         ROOT / "scripts/ci/super-lab-gradle-summary.py"
     ).read_text(encoding="utf-8"):
         raise SystemExit("FAIL Super Lab must write a Gradle Job Summary")

@@ -90,12 +90,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          set +e
-          bash gradlew --no-daemon -I gradle/verify-no-packaging.init.gradle --console=plain -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 :app:compileDebugKotlin :app:compileDebugUnitTestKotlin | tee "$RUNNER_TEMP/super-lab-compile.txt"
-          rc=${PIPESTATUS[0]}
-          set -e
-          python3 scripts/ci/super-lab-gradle-summary.py --log "$RUNNER_TEMP/super-lab-compile.txt" --title "Compile Kotlin" --exit "$rc"
-          exit "$rc"
+          bash scripts/ci/super-lab-run-gradle.sh "$RUNNER_TEMP/super-lab-compile.txt" "Compile Kotlin" \
+            bash gradlew --no-daemon -I gradle/verify-no-packaging.init.gradle --console=plain -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 :app:compileDebugUnitTestKotlin
       - name: Save Gradle dependencies
         if: success() && steps.gradle-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684
@@ -188,19 +184,15 @@ jobs:
               }
           }
           GROOVY
-          bash gradlew --no-daemon -I "$RUNNER_TEMP/super-lab-shards.gradle" -I gradle/verify-no-packaging.init.gradle --continue --console=plain -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 :app:testDebugUnitTest :app:lintDebug --dry-run | tee "$RUNNER_TEMP/super-lab-tasks.txt"
+          bash gradlew --no-daemon -I "$RUNNER_TEMP/super-lab-shards.gradle" -I gradle/verify-no-packaging.init.gradle --continue --console=plain -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 :app:testDebugUnitTest :app:lintDebug --dry-run 2>&1 | tee "$RUNNER_TEMP/super-lab-tasks.txt"
           grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/super-lab-tasks.txt"
           grep -q '^:app:lintDebug SKIPPED$' "$RUNNER_TEMP/super-lab-tasks.txt"
           if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/super-lab-tasks.txt"; then
             exit 1
           fi
           bash scripts/ci/cache-robolectric-sdks.sh
-          set +e
-          bash gradlew --no-daemon -I "$RUNNER_TEMP/super-lab-shards.gradle" -I gradle/verify-no-packaging.init.gradle --continue --console=plain -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 :app:testDebugUnitTest :app:lintDebug | tee "$RUNNER_TEMP/super-lab-gradle.txt"
-          rc=${PIPESTATUS[0]}
-          set -e
-          python3 scripts/ci/super-lab-gradle-summary.py --log "$RUNNER_TEMP/super-lab-gradle.txt" --title "Android JVM ${DALVETER_DIAGNOSTIC_SHARD}" --exit "$rc"
-          exit "$rc"
+          bash scripts/ci/super-lab-run-gradle.sh "$RUNNER_TEMP/super-lab-gradle.txt" "Android JVM ${DALVETER_DIAGNOSTIC_SHARD}" \
+            bash gradlew --no-daemon -I "$RUNNER_TEMP/super-lab-shards.gradle" -I gradle/verify-no-packaging.init.gradle --continue --console=plain -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 :app:testDebugUnitTest :app:lintDebug
       - name: Verify class partition, results, Lint and package absence
         if: always() && !cancelled()
         shell: bash

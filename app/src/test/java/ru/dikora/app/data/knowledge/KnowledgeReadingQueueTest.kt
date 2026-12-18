@@ -71,4 +71,18 @@ class KnowledgeReadingQueueTest {
         assertEquals(30, knowledgeReadingQueue(rows).unopened.size)
         assertEquals(knowledgeReadingQueue(rows), knowledgeReadingQueue(rows.reversed()))
     }
+
+    @Test fun overlongQueryDoesNotMatchSavedTitles() {
+        val a = entry("лещ")
+        assertTrue(knowledgeReadingQueue(listOf(a), query = "x".repeat(129)).unopened.isEmpty())
+        assertEquals(listOf(a), knowledgeReadingQueue(listOf(a), query = "лещ").unopened)
+    }
+
+    @Test fun fieldPageCountsMissingLinkedArticles() {
+        val a = entry("a")
+        val page = fieldReadingPage(listOf(a), setOf("a", "ghost"), setOf(KnowledgeCategory.FISH), 0)
+        assertEquals(1, page.linked)
+        assertEquals(1, page.missing)
+        assertEquals(listOf(a), page.rows)
+    }
 }
