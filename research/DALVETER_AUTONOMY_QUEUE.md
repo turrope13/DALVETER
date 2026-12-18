@@ -1,3 +1,8 @@
+## Кандидат №056 подготовлен
+
+- №055 `7ad35532c563e910ec349dbec7916d5ddd18f5b7` [#373](https://github.com/turrope13/DALVETER/pull/373), [CI](https://github.com/turrope13/DALVETER/actions/runs/50193485823) `in_progress`.
+- №056 Git object `27d1edfe105369f40bd344856f09c36faa675df3`, `validation/parallel-product-candidate-056-20261218`, только после общего PASS №055. Точные доноры #372 и #374. #371 отдельный, полный редактор BLOCKED.
+
 ## Проверенная база №054
 
 - `b1423c4b5f949392d3a842997fab3704b40e681a`, [#368](https://github.com/turrope13/DALVETER/pull/368): [точный повтор CI](https://github.com/turrope13/DALVETER/actions/runs/50188603252/attempts/2) 1630 PASS / 1 SKIP; историю тайм-аутов сохранять.
