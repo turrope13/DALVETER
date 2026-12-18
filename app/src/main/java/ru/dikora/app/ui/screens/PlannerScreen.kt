@@ -681,13 +681,15 @@ fun PlannerScreen(
     }
     if (showEditor && plans != null && (editingPlanId == null || editingPlan != null)) {
         val creationId = rememberSaveable { UUID.randomUUID().toString() }
-        var saveError by rememberSaveable(editingPlanId) { mutableStateOf<String?>(null) }
+        val draftScope = plannerDraftScopeKey(editingPlanId, creationId)
+        var saveError by rememberScopedPlannerDraftValue<String?>(draftScope) { null }
         PlannerPlanEditorDialog(
             initial = editingPlan,
             places = places,
             kits = gearKits,
             gearCatalogReady = gearError == null,
             initialStatus = editingPlan?.status ?: PlannerStatus.DRAFT,
+            draftScope = draftScope,
             onDismiss = { if (!mutationInProgress) showEditor = false },
             saving = mutationInProgress || reloadInProgress,
             saveError = saveError,
@@ -1482,13 +1484,15 @@ private fun PlannerPlanEditorDialog(
     kits: List<GearKit>,
     gearCatalogReady: Boolean,
     initialStatus: PlannerStatus,
+    draftScope: String,
     saving: Boolean,
     saveError: String?,
     onDismiss: () -> Unit,
     onSave: (PlannerPlanDraft) -> Unit
 ) {
-    val expectedUpdatedAt = rememberSaveable(initial?.id) { initial?.updatedAt ?: 0L }.takeIf { it > 0L }
-    val fields = rememberPlannerPlanEditorFields(initial, initialStatus)
+    val expectedRevision by rememberScopedPlannerDraftValue(draftScope) { initial?.updatedAt ?: 0L }
+    val expectedUpdatedAt = expectedRevision.takeIf { it > 0L }
+    val fields = rememberPlannerPlanEditorFields(initial, initialStatus, draftScope)
     var title by fields.title
     var type by fields.type
     var startsAt by fields.startsAt
