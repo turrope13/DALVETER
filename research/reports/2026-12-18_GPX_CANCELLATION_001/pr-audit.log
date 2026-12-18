@@ -1,0 +1,15 @@
+=== Exact blob/audit evidence on 2026-12-18 ===
+HEAD:app/src/main/java/ru/dikora/app/ui/screens/PlannerScreen.kt  a9744c124f1d85521a918ea0a77647428bb98ccd
+origin/pr/427:app/src/main/java/ru/dikora/app/ui/screens/PlannerScreen.kt  1932c7befba482119333de812f8022b6eeeafbb1
+origin/pr/434:app/src/main/java/ru/dikora/app/ui/screens/PlannerScreen.kt  a9744c124f1d85521a918ea0a77647428bb98ccd
+HEAD:app/src/main/java/ru/dikora/app/data/connect/ConnectProtocols.kt  5a00968a428477179b5e329e94c33c9bb24be2e9
+origin/pr/435:app/src/main/java/ru/dikora/app/data/connect/ConnectProtocols.kt  5a00968a428477179b5e329e94c33c9bb24be2e9
+HEAD:scripts/local/ConnectChecks.kt  41d5a2f3bc86d6c75b1b106627e5c7a60caf88b5
+origin/pr/435:scripts/local/ConnectChecks.kt  41d5a2f3bc86d6c75b1b106627e5c7a60caf88b5
+HEAD:app/src/main/java/ru/dikora/app/data/backup/RestoreTransactionCoordinator.kt  7e9242c07048fc0e25b8e26572505eb0b5829f6c
+origin/pr/430:app/src/main/java/ru/dikora/app/data/backup/RestoreTransactionCoordinator.kt  d5ed15d9a1fd5b5fb34ce52469876c6969873e8d
+origin/pr/433:app/src/main/java/ru/dikora/app/data/backup/RestoreTransactionCoordinator.kt  7e9242c07048fc0e25b8e26572505eb0b5829f6c
+=== Current GPX product/test vs donor ===
+=== Current branch/status ===
+## arena/dalveter-super-lab-20261218...origin/pr/422 [ahead 7]
+?? research/reports/2026-12-18_GPX_CANCELLATION_001/

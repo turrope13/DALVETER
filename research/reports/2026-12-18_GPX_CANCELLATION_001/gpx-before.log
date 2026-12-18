@@ -1,0 +1,17 @@
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+PASS namespace and segment boundaries
+PASS monotonic values are never exported as UTC
+PASS decimal representation and date line alias
+PASS empty inconsistent or oversized snapshots rejected
+PASS nonincreasing timestamps across segments rejected
+PASS invalid coordinates and accuracy rejected
+PASS recording gaps survive export
+PASS maximum ordinary track exports within budget
+PASS unusual decimal expansion bounded
+PASS reviewed revision repeat export matches independent XML parser
+PASS changed revision cannot open destination
+PASS missing damaged and empty source cannot open destination
+PASS destination open write and close failures preserve source and allow retry
+PASS concurrent append after validation cannot change reviewed export geometry
+Personal track GPX: 14 scenarios passed

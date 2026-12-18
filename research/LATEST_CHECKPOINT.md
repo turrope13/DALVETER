@@ -1,3 +1,9 @@
+# DALVETER · GPX cancellation and targeted PR audit · 2026-12-18
+
+[Отчёт и сырые логи](reports/2026-12-18_GPX_CANCELLATION_001.md). Локальный коммит `718c08239c957ec9991305eca59abb1554be9b77`: cooperative cancellation добавлен в reviewed GPX export и передан из актуального `TrackRecordingPanel`, без замены более новых UI-изменений. Изолированный A/B: базовый GPX **14/14 PASS**, после переноса **15/15 PASS**; session **17/17 PASS**, workflow policy **33 файла / 0 findings**, policy-тесты **19/19 PASS**. Android/Compose compilation, Lint, device tests, remote Actions и APK/AAB — **NOT_RUN**. Push/PR — **BLOCKED** из-за отсутствия GitHub-аутентификации. Подлинный `DALVETER_ASSETS_FINAL.zip` не верифицирован; archive comparison остаётся **NOT_RUN**, gate не отключён. Аудит показал, что #434/#435 уже в HEAD, #427 не переносить поверх #434, а #430 нельзя заменять более поздним fail-closed состоянием #433.
+
+---
+
 # DALVETER · Super Lab Android CI stage · 2026-12-18
 
 [Отчёт и доказательства](reports/2026-12-18_SUPER_LAB_CI_001.md). Добавлен branch-scoped source-only workflow с двумя Android shard, pinned toolchain и Gradle/Robolectric cache. Workflow policy: 33 файла, 0 findings; 19 policy-тестов OK; offline dry-run и packaging guard PASS. Remote Actions run и фактические Android tests/Lint ещё не выполнены из-за отсутствия GitHub-аутентификации; APK/AAB не создаются.
