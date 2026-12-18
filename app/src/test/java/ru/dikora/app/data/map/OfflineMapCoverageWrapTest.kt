@@ -69,6 +69,15 @@ class OfflineMapCoverageWrapTest {
         assertFalse(coverageFromHeaderAndTiles(europeToChukotka) { _, _ -> false }.wrapsDateline)
     }
 
+    @Test fun tileReadErrorsAreUnknownNotEmpty() {
+        val header = coverageFromLinearHeaderBounds(64.0, -170.0, 68.0, 170.0)
+        val erred = coverageFromHeaderAndTiles(header) { _, lon ->
+            if (kotlin.math.abs(lon) < 90.0) null else true
+        }
+        assertFalse(erred.wrapsDateline)
+        assertTrue(erred.contains(66.0, 0.0))
+    }
+
     @Test fun shortWrapRequiresMissingGapTileAndPresentSeamTile() {
         val header = coverageFromLinearHeaderBounds(64.0, -170.0, 68.0, 170.0)
         val wrap = coverageFromHeaderAndTiles(header) { _, lon -> kotlin.math.abs(lon) >= 170.0 }

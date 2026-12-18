@@ -40,7 +40,13 @@ internal fun mapsforgeTilePresent(
     val z = zoom.toByte()
     val tileX = org.mapsforge.core.util.MercatorProjection.longitudeToTileX(longitude, z)
     val tileY = org.mapsforge.core.util.MercatorProjection.latitudeToTileY(latitude, z)
-    return runCatching { readable(z, tileX, tileY) }.getOrNull()
+    return try {
+        readable(z, tileX, tileY)
+    } catch (cancelled: java.util.concurrent.CancellationException) {
+        throw cancelled
+    } catch (_: Exception) {
+        null
+    }
 }
 
 /** Two diagnostic tile reads. Unknown or mixed occupancy keeps the linear Mapsforge header. */
@@ -56,7 +62,7 @@ internal fun MapFile.offlineCoverageFromHeaderAndTiles(): OfflineMapCoverage {
     val zoom = (info.startZoomLevel?.toInt() ?: (low + high) / 2).let { if (low > high) it else it.coerceIn(low, high) }
     return coverageFromHeaderAndTiles(header, start) { lat, lon ->
         mapsforgeTilePresent({ z, x, y ->
-            runCatching { readMapData(Tile(x, y, z, 256)) }.getOrNull() != null
+            readMapData(Tile(x, y, z, 256)) != null
         }, lat, lon, zoom)
     }
 }

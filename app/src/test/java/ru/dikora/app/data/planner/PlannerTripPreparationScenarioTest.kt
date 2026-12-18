@@ -53,11 +53,13 @@ class PlannerTripPreparationScenarioTest {
             PlannerGearPreparationKey("trip", "tent") to packed,
         ))
         assertEquals(0, ready.unresolvedKitCount)
-        assertEquals(100, ready.percent)
+        assertEquals(100, ready.percent ?: -1)
         assertTrue(ready.isPreparationComplete)
-        assertEquals(100, plannerPreparationProgress(linked, listOf(day), listOf(stove, tent), mapOf(
+        val workspace = plannerPreparationProgress(linked, listOf(day), listOf(stove, tent), mapOf(
             PlannerGearPreparationKey("trip", "stove") to packed,
             PlannerGearPreparationKey("trip", "tent") to packed,
-        )).percent)
+        ))
+        assertEquals(100, workspace.percent ?: -1)
+        assertEquals(0, workspace.unresolvedKitCount)
     }
 }

@@ -54,4 +54,9 @@ class MapsforgeHeaderCoverageTest {
         assertNull(readMapsforgeHeaderCoverage(header(0, 0, 1_000_000, 1_000_000, version = 2)))
         assertNull(readMapsforgeHeaderCoverage(header(0, 0, 1_000_000, 1_000_000, remaining = 69)))
     }
+
+    @Test fun tileReadExceptionIsUnknownOccupancy() {
+        assertNull(mapsforgeTilePresent({ _, _, _ -> error("io") }, 66.0, 0.0, 8))
+        assertTrue(mapsforgeTilePresent({ _, _, _ -> true }, 66.0, 175.0, 8) == true)
+    }
 }

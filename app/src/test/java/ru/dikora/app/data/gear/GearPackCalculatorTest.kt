@@ -56,4 +56,11 @@ class GearPackCalculatorTest {
         assertNull(estimateGearPack(kit("a"), emptyList(), mapOf("a" to GearPackInput(1, -1L))))
         assertNull(estimateGearPack(kit("a"), emptyList(), mapOf("other" to GearPackInput(1, 100L))))
     }
+
+    @Test fun tripSelectionDropsBlankExtrasAndKeepsUnresolvedKits() {
+        val kit = GearKit("day", "День", listOf("a"), false)
+        val selection = resolveGearTripSelection(listOf("day", "ghost"), listOf(kit), listOf("a", "", " "))
+        assertEquals(listOf("a"), selection.itemIds)
+        assertEquals(setOf("ghost"), selection.unresolvedKitIds)
+    }
 }

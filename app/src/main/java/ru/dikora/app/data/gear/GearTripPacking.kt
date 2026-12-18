@@ -11,7 +11,7 @@ fun resolveGearTripSelection(kitIds: Collection<String>, kits: List<GearKit>, ex
         val kit = groups[id]?.singleOrNull()?.takeIf { id.isNotBlank() }
         if (kit == null) unresolved.add(id) else selected.addAll(kit.itemIds)
     }
-    selected.addAll(extraIds)
+    selected.addAll(extraIds.filter { it.isNotBlank() })
     return GearTripSelection(selected.toList(), unresolved)
 }
 

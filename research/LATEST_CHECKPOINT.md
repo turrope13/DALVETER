@@ -6,12 +6,12 @@
 
 ## CI
 
-Super Lab `50353990871` on `436bca0`: **SUCCESS**. Prior remainder **FAILURE** was `50351938261` on `b342a58`.
+Super Lab `50356443039` on `5d2d090`: **FAILURE** (compose-sensitive and remainder). Likely `assertEquals(100, Int?)` overload in the new planner scenario test.
 
-## Working tree (push after Super Lab on `436bca0`)
+## This batch (push after that failure)
 
-- Mapsforge wrap is **not** inferred from two longitudes. Tile gap/seam occupancy required. Wide maps stay linear.
-- `assessPlannerReadiness(plan, kits, items, states)` resolves kits; Field Mode uses `unresolvedKitCount`. Trip scenario: missing kit → pack → complete.
-- Astronomy copy remains approximate (not an ephemeris).
+- Tile **errors are unknown**, not empty. Wrap needs all gap samples empty and all seam samples present (min/mid/max lat). Two points are not a coverage census.
+- Planner scenario assertions use `percent ?: -1`. Field Mode still calls `assessPlannerReadiness(plan, kits, items, states)`.
+- Blank extra gear IDs are not packed.
 
 No APK/`main`. llama.cpp/RAM untouched.

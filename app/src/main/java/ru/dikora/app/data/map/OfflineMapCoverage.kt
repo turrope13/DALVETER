@@ -58,8 +58,9 @@ internal fun coverageFromLinearHeaderBounds(
 ): OfflineMapCoverage = OfflineMapCoverage(minLatitude, minLongitude, maxLatitude, maxLongitude)
 
 /**
- * A complementary short wrap is used only when a diagnostic tile in the linear gap is absent
- * and a tile on the short Pacific arc is present. Unknown tiles keep the linear header.
+ * Occupancy samples, not a census of tiles or a proof of full coverage.
+ * A read error (null) is unknown and never treated as an empty tile.
+ * A complementary short wrap is used only when every gap sample is empty and every seam sample is present.
  */
 internal fun coverageFromHeaderAndTiles(
     header: OfflineMapCoverage,
@@ -73,13 +74,17 @@ internal fun coverageFromHeaderAndTiles(
     val wrap = OfflineMapCoverage(header.minLatitude, header.maxLongitude, header.maxLatitude, header.minLongitude)
     if (!wrap.valid || !wrap.wrapsDateline) return header
     val midLat = (header.minLatitude + header.maxLatitude) / 2.0
-    val gap = tilePresent(midLat, header.centralLongitude())
-    val seam = tilePresent(midLat, wrap.centralLongitude())
+    val lats = listOf(header.minLatitude, midLat, header.maxLatitude).distinct()
+    val gapLon = header.centralLongitude()
+    val seamLon = wrap.centralLongitude()
+    val gap = lats.map { tilePresent(it, gapLon) }
+    val seam = lats.map { tilePresent(it, seamLon) }
     val startInGap = start != null &&
         header.contains(start.latitude, start.longitude) &&
         !wrap.contains(start.latitude, start.longitude)
-    if (gap == true || startInGap) return header
-    if (gap == false && seam == true) return wrap
+    if (startInGap || gap.any { it == true } || seam.any { it == false }) return header
+    if (gap.any { it == null } || seam.any { it == null }) return header
+    if (gap.isNotEmpty() && gap.all { it == false } && seam.isNotEmpty() && seam.all { it == true }) return wrap
     return header
 }
 
