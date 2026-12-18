@@ -196,6 +196,8 @@ fun KnowledgeScreen(
     var selectedArticleId by rememberSaveable { mutableStateOf<String?>(null) }
     var initialArticleNotice by remember { mutableStateOf<String?>(null) }
     var articleTrail by rememberSaveable { mutableStateOf<List<String>>(emptyList()) }
+    var articleOffsets by rememberSaveable { mutableStateOf(arrayListOf<String>()) }
+    val readerScroll = rememberKnowledgeReaderTrailScroll(selectedArticleId, articleOffsets)
     var articleNavigationInProgress by remember { mutableStateOf(false) }
     var selectedSection by rememberSaveable { mutableStateOf<KnowledgeBrowseSection?>(null) }
     var query by rememberSaveable { mutableStateOf("") }
@@ -461,13 +463,17 @@ fun KnowledgeScreen(
                 }
                 if (followArticleTrail && sourceArticleId != null) {
                     val existingPosition = articleTrail.indexOf(entry.article.id)
+                    if (existingPosition < 0) articleOffsets =
+                        saveKnowledgeReaderOffset(articleOffsets, sourceArticleId, readerScroll.value)
                     articleTrail = if (existingPosition >= 0) {
                         articleTrail.take(existingPosition)
                     } else {
                         (articleTrail + sourceArticleId).distinct()
                     }
+                    articleOffsets = retainKnowledgeReaderOffsets(articleOffsets, articleTrail + entry.article.id)
                 } else {
                     articleTrail = emptyList()
+                    articleOffsets = arrayListOf()
                 }
                 selectedArticleId = entry.article.id
                 onFinished?.invoke(true)
@@ -659,9 +665,11 @@ fun KnowledgeScreen(
                 if (previousArticleId != null && allEntries.any { it.article.id == previousArticleId }) {
                     selectedArticleId = previousArticleId
                     articleTrail = articleTrail.dropLast(1)
+                    articleOffsets = retainKnowledgeReaderOffsets(articleOffsets, articleTrail + previousArticleId)
                 } else {
                     selectedArticleId = null
                     articleTrail = emptyList()
+                    articleOffsets = arrayListOf()
                     readingQueue = readingQueue.returnFromReader()
                 }
             }
@@ -859,6 +867,7 @@ fun KnowledgeScreen(
         if (selectedEntry != null) {
             KnowledgeReader(
                 entry = selectedEntry,
+                readerScroll = readerScroll,
                 onAskArticle = if (selectedEntry.article.isArchived || selectedEntry.article.sourceStatus == KnowledgeSourceStatus.WITHDRAWN) null
                     else onAskArticle?.let { ask -> { ask(selectedEntry.article) } },
                 comparisonSelected = selectedEntry.article.id in comparisonIds,
@@ -2086,6 +2095,7 @@ private fun TextStyle.scaledKnowledgeText(percent: Int): TextStyle {
 @Composable
 private fun KnowledgeReader(
     entry: KnowledgeEntry,
+    readerScroll: androidx.compose.foundation.ScrollState,
     onAskArticle: (() -> Unit)?,
     comparisonSelected: Boolean,
     comparisonCount: Int,
@@ -2126,7 +2136,6 @@ private fun KnowledgeReader(
     var sourceOpenError by remember(entry.article.id) { mutableStateOf(false) }
     val uriHandler = LocalUriHandler.current
     val article = entry.article
-    val readerScroll = androidx.compose.runtime.key(article.id) { rememberScrollState() }
     Column(Modifier.fillMaxSize().verticalScroll(readerScroll).padding(horizontal = DikoraTokens.pageGutter)) {
         article.imageAssetPath?.let { path ->
             if (article.category in setOf(KnowledgeCategory.FUNGI, KnowledgeCategory.PLANTS, KnowledgeCategory.REPTILES)) {
