@@ -1,3 +1,8 @@
+## Проверенная база №055
+
+- Exact `7ad35532c563e910ec349dbec7916d5ddd18f5b7` [#373](https://github.com/turrope13/DALVETER/pull/373): [CI](https://github.com/turrope13/DALVETER/actions/runs/50193485823) 1634 PASS / 1 SKIP.
+- №056 `27d1edfe105369f40bd344856f09c36faa675df3` [#376](https://github.com/turrope13/DALVETER/pull/376): [CI 50196545387](https://github.com/turrope13/DALVETER/actions/runs/50196545387) `in_progress`. #375 отдельный донор; #371 полный редактор BLOCKED.
+
 ## Кандидат №056 подготовлен
 
 - №055 `7ad35532c563e910ec349dbec7916d5ddd18f5b7` [#373](https://github.com/turrope13/DALVETER/pull/373), [CI](https://github.com/turrope13/DALVETER/actions/runs/50193485823) `in_progress`.
