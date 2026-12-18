@@ -1,3 +1,7 @@
+## Параллельная эмуляторная приёмка
+
+- [Состояние и точные прогоны](reports/2026-12-18_DALVETER_AUTONOMY_3_064.md). Android 35 №065, Backup SAF №066 и GPS/GPX №066 идут; API26 BLOCKED до APK. Реальные пиксели карты NOT_RUN. Основное CI №067 source-only.
+
 ## Проверенная база №066
 
 - Exact `2f8e4a906f6923b7867f5abc5ce80ee7bcafa6c6`, [#401](https://github.com/turrope13/DALVETER/pull/401), [CI attempt 2](https://github.com/turrope13/DALVETER/actions/runs/50226617728/attempts/2) 1666 PASS / 1 SKIP; исходные AppNotIdle не скрывать.
