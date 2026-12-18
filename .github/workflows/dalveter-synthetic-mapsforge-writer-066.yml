@@ -1,0 +1,37 @@
+name: DALVETER synthetic Mapsforge writer proof
+on:
+  push:
+    branches: [validation/dot-synthetic-mapsforge-writer-066-20261218]
+    paths: ['.github/workflows/dalveter-synthetic-mapsforge-writer-066.yml', 'research/synthetic-mapsforge/**']
+permissions:
+  contents: read
+jobs:
+  host:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Verify isolated source and generate/read synthetic map with JDK 17
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD^ | grep -Fx '2f8e4a906f6923b7867f5abc5ce80ee7bcafa6c6'
+          java -version
+          mvn -version
+          fixture="$RUNNER_TEMP/mapsforge-fixture"
+          mkdir -p "$fixture/classes"
+          mvn --batch-mode --no-transfer-progress --strict-checksums -f 'research/synthetic-mapsforge/pom.xml' org.apache.maven.plugins:maven-dependency-plugin:3.8.1:build-classpath "-Dmdep.outputFile=$fixture/classpath.txt" "-Dmaven.repo.local=$fixture/repository"
+          find "$fixture/repository" -name '*.jar' -type f -print0 | sort -z | xargs -0 sha256sum | sed "s#$fixture/repository/##"
+          cp=$(cat "$fixture/classpath.txt")
+          javac --release 17 -cp "$cp" -d "$fixture/classes" 'research/synthetic-mapsforge/SyntheticMapFixture.java'
+          timeout 90 java -Xmx768m -cp "$fixture/classes:$cp" org.mapsforge.map.writer.osmosis.SyntheticMapFixture 'research/synthetic-mapsforge/contrast.osm' "$fixture/contrast.map"
+      - name: Remove synthetic binary and verify no Android packages existed
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -f "$RUNNER_TEMP/mapsforge-fixture/contrast.map"
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
