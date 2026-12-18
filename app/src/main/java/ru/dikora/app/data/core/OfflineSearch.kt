@@ -81,10 +81,11 @@ internal class OfflineIndex<T>(
         }
         val needle = LocalTextQuery.normalize(query)
         val buckets = List(4) { ArrayList<T>() }
+        val matchState = if (records.isEmpty()) allocate else matcher.reuseMatchState(allocate)
         records.forEachIndexed { index, record ->
             if (index % 64 == 0) checkActive()
             val fields = tokens[index]
-            if (matcher.matchesNormalizedUsing(fields.asSequence(), checkActive, allocate)) {
+            if (matcher.matchesNormalizedUsing(fields.asSequence(), checkActive, matchState)) {
                 buckets[offlineMatchRank(fields, needle, checkActive)].add(record)
             }
         }

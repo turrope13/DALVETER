@@ -18,6 +18,13 @@ internal class LocalTextQuery(raw: String) {
     internal fun matchesNormalized(fields: Sequence<String>, checkActive: () -> Unit = {}): Boolean =
         matchesNormalizedUsing(fields, checkActive, ::BooleanArray)
 
+    /** Allocate at most once for this scan. The provider belongs to one query invocation. */
+    internal fun reuseMatchState(allocate: (Int) -> BooleanArray): (Int) -> BooleanArray {
+        if (terms.size <= 1) return allocate
+        val matched = allocate(terms.size)
+        return { matched.apply { fill(false) } }
+    }
+
     internal fun matchesNormalizedUsing(
         fields: Sequence<String>,
         checkActive: () -> Unit,
