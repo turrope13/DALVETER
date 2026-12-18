@@ -104,17 +104,21 @@ class WeatherRepository(
                 "Наблюдение изменилось или удалено. Открой актуальную запись."
             }
             require(previous?.updatedAt != Long.MAX_VALUE) { "Версия наблюдения исчерпана." }
-            oldPhoto = previous?.photoFileName
-            val saved = draft.copy(
+            val candidate = draft.copy(
                 id = previous?.id ?: draft.id.takeIf(String::isNotBlank) ?: UUID.randomUUID().toString(),
                 locationName = draft.locationName.trim(),
                 comment = draft.comment.trim(),
                 createdAt = previous?.createdAt ?: now,
-                updatedAt = maxOf(now, (previous?.updatedAt ?: now - 1L) + 1L),
+                updatedAt = previous?.updatedAt ?: now,
                 isFavorite = previous?.isFavorite ?: draft.isFavorite
             )
+            val missingLocation = candidate.mapPlaceId != null && snapshot.locations.none { it.mapPlaceId == candidate.mapPlaceId }
+            // An unchanged confirmation must not invalidate another editor's revision.
+            if (candidate == previous && !missingLocation) return@update snapshot
+            oldPhoto = previous?.photoFileName
+            val saved = candidate.copy(updatedAt = maxOf(now, (previous?.updatedAt ?: now - 1L) + 1L))
             val updated = if (previous == null) listOf(saved) + snapshot.observations else snapshot.observations.map { if (it.id == saved.id) saved else it }
-            val locations = if (saved.mapPlaceId != null && snapshot.locations.none { it.mapPlaceId == saved.mapPlaceId }) {
+            val locations = if (missingLocation) {
                 listOf(WeatherLocation(name = saved.locationName.ifBlank { "Место MAP" }, mapPlaceId = saved.mapPlaceId, lastUsedAt = now)) + snapshot.locations
             } else snapshot.locations
             snapshot.copy(locations = locations, observations = updated.sortedByDescending(WeatherObservation::observedAt))

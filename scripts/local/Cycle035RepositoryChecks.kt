@@ -52,6 +52,23 @@ suspend fun main() {
     test("056 missing MET binding blocked"){cache(met.copy(metCache=null));check(repo.cachedForecast(l.id)==null)}
     test("056 provider name without binding rejected on save"){reset();check(repo.saveForecast(met.copy(metCache=null)) is WeatherWriteResult.Failure)}
     test("056 empty location name blocks dispatch"){reset();val blank=l.copy(name=" ");s.snapshot=s.snapshot.copy(locations=listOf(blank));check(repo.fetchForecast(blank) is WeatherForecastResult.Failure && calls==0)}
+    test("saving an unchanged weather observation keeps the revision for a second editor") {
+        reset()
+        val before = s.snapshot
+        check(repo.saveObservation(a.copy(comment = "  ${a.comment}  "), a.updatedAt) is WeatherWriteResult.Updated)
+        check(s.snapshot == before && photos.deleted.isEmpty())
+        check(repo.saveObservation(a.copy(comment = "new"), a.updatedAt) is WeatherWriteResult.Updated)
+        check(s.snapshot.observations.single().updatedAt > a.updatedAt)
+        check(repo.saveObservation(a, a.updatedAt) is WeatherWriteResult.Failure)
+        check(s.snapshot.observations.single().comment == "new")
+    }
+    test("an unchanged linked observation still restores its missing weather location") {
+        reset()
+        val linked = a.copy(mapPlaceId = "missing-map-place")
+        s.snapshot = s.snapshot.copy(observations = listOf(linked))
+        check(repo.saveObservation(linked, linked.updatedAt) is WeatherWriteResult.Updated)
+        check(s.snapshot.locations.any { it.mapPlaceId == "missing-map-place" })
+    }
     test("restore admission denies weather photo operations before storage access") {
         reset(); val before=s.snapshot; val n=s.updates
         requireNotNull(LocalRestoreWriteBarrier.instance.tryExclusive()).use {
