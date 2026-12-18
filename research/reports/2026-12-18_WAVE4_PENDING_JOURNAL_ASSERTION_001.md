@@ -1,0 +1,5 @@
+# Wave 4: keep pending recovery evidence and update previous startup assertion
+
+Exact integrated source `01737c603bd5ddbe59b53d990f00b2c9518319a8`: [full run 50272674914](https://github.com/turrope13/DALVETER/actions/runs/50272674914) failed at `RestoreOperationJournalTest.startupInspectionDoesNotDeletePendingBytesBesideCommittedEvidence`, line 87. 1688 passed / 1 failed / 1 skipped. Host passed. Lint 134 warnings / 30 information / no errors. Donor focus did not include this earlier assertion.
+
+The existing test expected `RECOVERY_REQUIRED` for committed APPLYING plus a pending .new file. The intentionally stricter startup policy now calls `readForRecovery()`, which blocks for any pending write with `UNCOMMITTED_RECORD` rather than authorizing on the committed record alone. Update the old assertion to require JOURNAL_UNREADABLE, the exact cause, and no authorization record. Preserve the two repeated checks that both files and their bytes remain untouched. No production/source, package, runner, or workflow change. Public restore stays disabled. Exact combined CI on this test-only amendment is pending, not claimed PASS.

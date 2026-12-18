@@ -84,7 +84,10 @@ class RestoreOperationJournalTest {
         val journal = RestoreOperationJournal(folder.root)
 
         repeat(2) {
-            assertEquals(RestoreStartupDecision.RECOVERY_REQUIRED, RestoreStartupPolicy.inspect(journal).decision)
+            val assessment = RestoreStartupPolicy.inspect(journal)
+            assertEquals(RestoreStartupDecision.JOURNAL_UNREADABLE, assessment.decision)
+            assertEquals(RestoreJournalProblem.UNCOMMITTED_RECORD, assessment.problem)
+            assertNull("an uncommitted write must not authorize recovery", assessment.record)
             assertEquals("1|$id|APPLYING", committed.readText())
             assertTrue("inspection removed pending evidence", pending.isFile)
             assertEquals("partly-written-marker", pending.readText())
