@@ -1,3 +1,7 @@
+## №066: расследование цепочки Compose AppNotIdle
+
+- Exact `2f8e4a906f6923b7867f5abc5ce80ee7bcafa6c6`: [50226617728](https://github.com/turrope13/DALVETER/actions/runs/50226617728), 1657 PASS / 9 FAIL / 1 SKIP, Lint без ошибок; host PASS. Оставить №065. Разобрать GPX и непересекающиеся тесты Route/Permission, не скрывать регрессию. №067 ждёт.
+
 ## №066: повтор после исправления отмены экспорта
 
 - №065 остаётся проверенной базой. №066 exact `2f8e4a906f6923b7867f5abc5ce80ee7bcafa6c6`, [#401](https://github.com/turrope13/DALVETER/pull/401), [50226617728](https://github.com/turrope13/DALVETER/actions/runs/50226617728) pending. Старый [CI](https://github.com/turrope13/DALVETER/actions/runs/50224648800) 1664 PASS / 1 FAIL / 1 SKIP. #402 целевой 6/6, только два пути перенесены.
