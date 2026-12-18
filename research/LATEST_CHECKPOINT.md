@@ -1,15 +1,8 @@
 # DALVETER latest checkpoint
 
-**Дата:** 2026-12-18  
-**Ветка:** `arena/f693796a-dalveter`  
-**PR:** https://github.com/turrope13/DALVETER/pull/436
+2026-12-19 (Moscow). Working branch: dot/ultra-super-lab-20261219.
+Product/test source: 95ab77848b18d92fe5aed21b5788d7b08c799706, based on exact #436 105582a18c582f303de2e961f1ec1b8f812bd7a6. Green integration reference: #422 b4a1bfcac90081cbec77f8469b892661a655542f.
 
-## CI
+First cycle: route search regression corrected, GPS continuation validated, internal restore cancellation preserved, fishing measurements bounded, exact package-free Gradle policy restored. Host and native results and archive comparison: [cycle 001](reports/2026-12-19_DOT_ULTRA_INTEGRATION_001.md). This is not a release or device acceptance.
 
-`015ee8f` Super Lab `50361297781`: compile-kotlin SUCCESS, compose-sensitive SUCCESS, **remainder FAILURE** (tests ran: artifact 249 KB). Job logs blob EOF.
-
-## This push
-
-Gradle runner tees stdout+stderr and keeps PIPESTATUS. Product tests: SAFETY clock, backup path, plus-code, knowledge queue, AI truncate, route search.
-
-No APK/`main`.
+Next: verify exact combined Android JVM and Lint; keep public restore blocked and no APK/AAB, no main changes and no merge. Latest Arena 5cbef2d package has not been received.

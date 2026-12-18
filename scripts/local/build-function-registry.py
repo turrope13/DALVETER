@@ -99,6 +99,21 @@ def main() -> None:
             "offline": "CI",
         },
     ]
+    for key, section, label, screen, impl, result in [
+        ("ROUTE-SEARCH", "Маршруты", "Поиск маршрута по названию без индексации координат",
+         "RouteStudioDialog", "filterSavedRoutes", "JUnit 2/2; device NOT_RUN"),
+        ("GPS-CONTINUATION", "Маршруты", "Отказ при повреждённом снимке возобновления трека",
+         "TrackRecordingPanel", "PersonalTrackRecorder.seedPaused", "Host 19/19; device NOT_RUN"),
+        ("RESTORE-IO-CANCEL", "Резервирование", "Отмена внутренней подготовки снимка восстановления",
+         "none (not public restore)", "RestoreSnapshotStore", "Host backup-safety 87/87; public restore disabled"),
+        ("JOURNAL-FISH-INPUT", "Дневник", "Проверка длинного ввода и малых ненулевых измерений",
+         "JournalScreen", "parseJournalFishMeasurements", "JUnit 6/6 with host models; device NOT_RUN"),
+    ]:
+        extra.append({
+            "id": f"DOT-{key}", "section": section, "function": label,
+            "screen": screen, "implementation": impl, "android_status": "NOT_CONFIRMED",
+            "matrix_status": result, "registry_status": "partially_works", "offline": "локально",
+        })
     mentioned_stems = set()
     for r in rows + extra:
         screen = (r.get("screen") or "").split("/")[-1]
@@ -128,7 +143,7 @@ def main() -> None:
     out_json = ROOT / "research" / "FUNCTION_REGISTRY.json"
     out_tsv = ROOT / "research" / "FUNCTION_REGISTRY.tsv"
     payload = {
-        "date": "2026-12-18",
+        "date": "2026-12-19",
         "head_note": "Android device/UI not confirmed. Host-only where listed.",
         "counts": {},
         "features": rows,

@@ -80,6 +80,10 @@ SL-WEATHER-NAME	Погода	Name-only diary attribution fail-closed vs GPS-only
 SL-SCOPED-CODEC	Резервирование	Isolated scoped restore metadata codec	partially_works	NOT_CONFIRMED	none (not public restore)	RestoreScopedOperationMetadataCodec
 SL-LLAMA-BACKEND	Помощник	LlamaCppRuntime fail-closed backend init before generate	requires_improvement	NOT_CONFIRMED	AiAssistantScreen	LlamaCppRuntime.initializeBackend/LocalLlmProvider.checkReadiness
 SL-CI-SUPERLAB-DEDUPE	Сборка	Super Lab Android CI: PR-only for arena/f693796a-dalveter	works	NOT_APPLICABLE	none	.github/workflows/dalveter-super-lab-android.yml
+DOT-ROUTE-SEARCH	Маршруты	Поиск маршрута по названию без индексации координат	partially_works	NOT_CONFIRMED	RouteStudioDialog	filterSavedRoutes
+DOT-GPS-CONTINUATION	Маршруты	Отказ при повреждённом снимке возобновления трека	partially_works	NOT_CONFIRMED	TrackRecordingPanel	PersonalTrackRecorder.seedPaused
+DOT-RESTORE-IO-CANCEL	Резервирование	Отмена внутренней подготовки снимка восстановления	partially_works	NOT_CONFIRMED	none (not public restore)	RestoreSnapshotStore
+DOT-JOURNAL-FISH-INPUT	Дневник	Проверка длинного ввода и малых ненулевых измерений	partially_works	NOT_CONFIRMED	JournalScreen	parseJournalFishMeasurements
 UI-AiLocalModelStatus	Интерфейс	Экран/панель AiLocalModelStatus (инвентарь, без Android-подтверждения)	requires_improvement	NOT_CONFIRMED	AiLocalModelStatus	app/src/main/java/ru/dikora/app/ui/screens/AiLocalModelStatus.kt
 UI-AiModelDownloadAdmission	Интерфейс	Экран/панель AiModelDownloadAdmission (инвентарь, без Android-подтверждения)	requires_improvement	NOT_CONFIRMED	AiModelDownloadAdmission	app/src/main/java/ru/dikora/app/ui/screens/AiModelDownloadAdmission.kt
 UI-AiReplyDelivery	Интерфейс	Экран/панель AiReplyDelivery (инвентарь, без Android-подтверждения)	requires_improvement	NOT_CONFIRMED	AiReplyDelivery	app/src/main/java/ru/dikora/app/ui/screens/AiReplyDelivery.kt
@@ -147,7 +151,6 @@ UI-RouteLegDetails	Интерфейс	Экран/панель RouteLegDetails (�
 UI-RouteMapCoveragePanel	Интерфейс	Экран/панель RouteMapCoveragePanel (инвентарь, без Android-подтверждения)	requires_improvement	NOT_CONFIRMED	RouteMapCoveragePanel	app/src/main/java/ru/dikora/app/ui/screens/RouteMapCoveragePanel.kt
 UI-RouteNavigationPanel	Интерфейс	Экран/панель RouteNavigationPanel (инвентарь, без Android-подтверждения)	requires_improvement	NOT_CONFIRMED	RouteNavigationPanel	app/src/main/java/ru/dikora/app/ui/screens/RouteNavigationPanel.kt
 UI-RoutePreview	Интерфейс	Экран/панель RoutePreview (инвентарь, без Android-подтверждения)	requires_improvement	NOT_CONFIRMED	RoutePreview	app/src/main/java/ru/dikora/app/ui/screens/RoutePreview.kt
-UI-RouteStudioDialog	Интерфейс	Экран/панель RouteStudioDialog (инвентарь, без Android-подтверждения)	requires_improvement	NOT_CONFIRMED	RouteStudioDialog	app/src/main/java/ru/dikora/app/ui/screens/RouteStudioDialog.kt
 UI-SafetyChecklistEditState	Интерфейс	Экран/панель SafetyChecklistEditState (инвентарь, без Android-подтверждения)	requires_improvement	NOT_CONFIRMED	SafetyChecklistEditState	app/src/main/java/ru/dikora/app/ui/screens/SafetyChecklistEditState.kt
 UI-SafetyReminderForegroundRefresh	Интерфейс	Экран/панель SafetyReminderForegroundRefresh (инвентарь, без Android-подтверждения)	requires_improvement	NOT_CONFIRMED	SafetyReminderForegroundRefresh	app/src/main/java/ru/dikora/app/ui/screens/SafetyReminderForegroundRefresh.kt
 UI-Screens	Интерфейс	Экран/панель Screens (инвентарь, без Android-подтверждения)	requires_improvement	NOT_CONFIRMED	Screens	app/src/main/java/ru/dikora/app/ui/screens/Screens.kt

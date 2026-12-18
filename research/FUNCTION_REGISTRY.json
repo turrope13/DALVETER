@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-18",
+  "date": "2026-12-19",
   "head_note": "Android device/UI not confirmed. Host-only where listed.",
   "counts": {
-    "requires_improvement": 139,
-    "partially_works": 12,
+    "requires_improvement": 138,
+    "partially_works": 16,
     "not_working": 1,
     "works": 5
   },
@@ -900,6 +900,50 @@
       "offline": "CI"
     },
     {
+      "id": "DOT-ROUTE-SEARCH",
+      "section": "Маршруты",
+      "function": "Поиск маршрута по названию без индексации координат",
+      "screen": "RouteStudioDialog",
+      "implementation": "filterSavedRoutes",
+      "android_status": "NOT_CONFIRMED",
+      "matrix_status": "JUnit 2/2; device NOT_RUN",
+      "registry_status": "partially_works",
+      "offline": "локально"
+    },
+    {
+      "id": "DOT-GPS-CONTINUATION",
+      "section": "Маршруты",
+      "function": "Отказ при повреждённом снимке возобновления трека",
+      "screen": "TrackRecordingPanel",
+      "implementation": "PersonalTrackRecorder.seedPaused",
+      "android_status": "NOT_CONFIRMED",
+      "matrix_status": "Host 19/19; device NOT_RUN",
+      "registry_status": "partially_works",
+      "offline": "локально"
+    },
+    {
+      "id": "DOT-RESTORE-IO-CANCEL",
+      "section": "Резервирование",
+      "function": "Отмена внутренней подготовки снимка восстановления",
+      "screen": "none (not public restore)",
+      "implementation": "RestoreSnapshotStore",
+      "android_status": "NOT_CONFIRMED",
+      "matrix_status": "Host backup-safety 87/87; public restore disabled",
+      "registry_status": "partially_works",
+      "offline": "локально"
+    },
+    {
+      "id": "DOT-JOURNAL-FISH-INPUT",
+      "section": "Дневник",
+      "function": "Проверка длинного ввода и малых ненулевых измерений",
+      "screen": "JournalScreen",
+      "implementation": "parseJournalFishMeasurements",
+      "android_status": "NOT_CONFIRMED",
+      "matrix_status": "JUnit 6/6 with host models; device NOT_RUN",
+      "registry_status": "partially_works",
+      "offline": "локально"
+    },
+    {
       "id": "UI-AiLocalModelStatus",
       "section": "Интерфейс",
       "function": "Экран/панель AiLocalModelStatus (инвентарь, без Android-подтверждения)",
@@ -1631,17 +1675,6 @@
       "function": "Экран/панель RoutePreview (инвентарь, без Android-подтверждения)",
       "screen": "RoutePreview",
       "implementation": "app/src/main/java/ru/dikora/app/ui/screens/RoutePreview.kt",
-      "android_status": "NOT_CONFIRMED",
-      "matrix_status": "Source present; device/UI NOT_RUN",
-      "registry_status": "requires_improvement",
-      "offline": "неизвестно"
-    },
-    {
-      "id": "UI-RouteStudioDialog",
-      "section": "Интерфейс",
-      "function": "Экран/панель RouteStudioDialog (инвентарь, без Android-подтверждения)",
-      "screen": "RouteStudioDialog",
-      "implementation": "app/src/main/java/ru/dikora/app/ui/screens/RouteStudioDialog.kt",
       "android_status": "NOT_CONFIRMED",
       "matrix_status": "Source present; device/UI NOT_RUN",
       "registry_status": "requires_improvement",
