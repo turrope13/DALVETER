@@ -221,7 +221,7 @@ fun PlannerScreen(
     var deletingPlan by remember { mutableStateOf<PlannerPlan?>(null) }
     var startingPlan by remember { mutableStateOf<PlannerPlan?>(null) }
     var checklistEditor by remember { mutableStateOf<Pair<String, PlannerChecklistEntry>?>(null) }
-    var creatingChecklistKind by remember { mutableStateOf<Pair<String, PlannerChecklistKind>?>(null) }
+    var creatingChecklistDraft by rememberSaveable { mutableStateOf<ArrayList<String>?>(null) }
     var deletingChecklistEntry by remember { mutableStateOf<Pair<String, PlannerChecklistEntry>?>(null) }
     var typeFilter by rememberSaveable { mutableStateOf<PlannerTripType?>(null) }
     var statusFilter by rememberSaveable { mutableStateOf<PlannerStatus?>(null) }
@@ -757,7 +757,7 @@ fun PlannerScreen(
             onSaveResources = { profile, expected -> mutate({ repository.setResourceProfile(plan.id, profile, expected).getOrThrow() }) },
             onStart = { startingPlan = plan },
             onDelete = { deletingPlan = plan },
-            onAddEntry = { creatingChecklistKind = plan.id to it },
+            onAddEntry = { kind -> creatingChecklistDraft = arrayListOf(plan.id, kind.name, UUID.randomUUID().toString()) },
             onToggleEntry = { entry, checked -> mutate({ repository.setChecklistCompleted(plan.id, entry.id, checked, entry).getOrThrow() }) },
             onEditEntry = { checklistEditor = plan.id to it },
             onDeleteEntry = { deletingChecklistEntry = plan.id to it },
@@ -781,9 +781,16 @@ fun PlannerScreen(
             }
         )
     }
-    creatingChecklistKind?.let { (ownerId, kind) ->
-        ChecklistEntryDialog(null, kind, onDismiss = { creatingChecklistKind = null }) { title ->
-            mutate({ repository.addChecklistEntry(ownerId, title, kind).getOrThrow() }) { creatingChecklistKind = null }
+    creatingChecklistDraft?.let { (ownerId, kindName, creationId) ->
+        if (currentPlans.any { it.id == ownerId }) {
+            val kind = PlannerChecklistKind.valueOf(kindName)
+            androidx.compose.runtime.key(creationId) {
+                ChecklistEntryDialog(null, kind, onDismiss = { creatingChecklistDraft = null }) { title ->
+                    mutate({ repository.addChecklistEntry(ownerId, title, kind, creationId).getOrThrow() }) {
+                        creatingChecklistDraft = null
+                    }
+                }
+            }
         }
     }
     checklistEditor?.let { (ownerId, entry) ->
@@ -1732,7 +1739,7 @@ internal fun PlannerKitLinkEditor(
 
 @Composable
 private fun ChecklistEntryDialog(initial: PlannerChecklistEntry?, kind: PlannerChecklistKind, onDismiss: () -> Unit, onSave: (String) -> Unit) {
-    var title by remember(initial?.id) { mutableStateOf(initial?.title.orEmpty()) }
+    var title by rememberSaveable(initial?.id) { mutableStateOf(initial?.title.orEmpty()) }
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(if (initial == null) if (kind == PlannerChecklistKind.TASK) "Новая задача" else "Нужная вещь" else "Изменить пункт") },
