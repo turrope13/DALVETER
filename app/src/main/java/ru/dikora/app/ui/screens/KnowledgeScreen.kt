@@ -327,6 +327,12 @@ fun KnowledgeScreen(
             collectionLoadError = error.message ?: "Не удалось прочитать личные подборки."
         }
     }
+    var browseRetrying by remember(repository) { mutableStateOf(false) }
+    fun reloadBrowse() {
+        if (browseRetrying) return
+        browseRetrying = true
+        scope.launch { try { refresh() } finally { browseRetrying = false } }
+    }
     fun reload() { scope.launch { refresh() } }
     fun mutate(action: () -> Unit, onSuccess: (() -> Unit)? = null) {
         if (mutationInProgress) return
@@ -554,6 +560,8 @@ fun KnowledgeScreen(
     val selectedCollection = collections?.firstOrNull { it.id == selectedCollectionId }
     val recommendations = remember(selectedEntry, allEntries) { selectedEntry?.let { recommendKnowledgeEntries(it, allEntries) }.orEmpty() }
     val adjacentArticles = remember(selectedEntry, allEntries) { selectedEntry?.let { adjacentKnowledgeEntries(it, allEntries) } }
+    val unavailablePersonalBrowse = (favoritesOnly || offlineOnly || recentOnly) &&
+        (personalWarning != null || loadError != null)
     val hasActiveFilters = query.isNotBlank() || favoritesOnly || offlineOnly || availableOfflineOnly || recentOnly ||
         materialTypeFilter != null || sourceFilter != KnowledgeSourceFilter.ALL || sourceStatusFilter != null || selectedRegion != null || withPhoto || showArchive || regionQuery.isNotBlank() || seasonQuery.isNotBlank()
     val unfilteredSection = remember(allEntries, selectedSection, query.isNotBlank(), showArchive, favoritesOnly, recentOnly, availableOfflineOnly) {
@@ -959,7 +967,15 @@ fun KnowledgeScreen(
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold
                     )
-                    if (searchPending) {
+                    if (unavailablePersonalBrowse) {
+                        KnowledgeBrowseRecovery(
+                            personalUnavailable = true,
+                            busy = browseRetrying,
+                            onRetry = ::reloadBrowse,
+                            onBrowseCatalogue = { favoritesOnly = false; offlineOnly = false; recentOnly = false },
+                            onClearQuery = null,
+                        )
+                    } else if (searchPending) {
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                             CircularProgressIndicator(modifier = Modifier.size(24.dp), strokeWidth = 2.dp)
                             Text("Поиск материалов…", style = MaterialTheme.typography.bodyMedium)
@@ -969,7 +985,7 @@ fun KnowledgeScreen(
                     } else {
                         Text("${visibleEntries.size} материалов", modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
-                    if (!searchPending && !searchFailed && visibleEntries.isEmpty()) {
+                    if (!unavailablePersonalBrowse && !searchPending && !searchFailed && visibleEntries.isEmpty()) {
                         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             KnowledgeEmptyState(if (favoritesOnly && query.isBlank()) "Избранное пока пусто" else "Материалы не найдены")
                             Text("Проверь формулировку запроса, региональные и сезонные поля или выбранные фильтры. Поиск выполняется только по данным, реально сохранённым в каталоге.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -979,6 +995,10 @@ fun KnowledgeScreen(
                                     TextButton(onClick = { query = suggestion }) { Text(suggestion) }
                                 }
                             }
+                            if (query.isNotBlank()) KnowledgeBrowseRecovery(
+                                personalUnavailable = false, busy = false, onRetry = {}, onBrowseCatalogue = {},
+                                onClearQuery = { query = "" },
+                            )
                             TextButton(onClick = ::resetBrowseState) { Text("Сбросить поиск и фильтры") }
                         }
                     }
@@ -993,7 +1013,7 @@ fun KnowledgeScreen(
                     }
                 }
                 if (showArticleResults) {
-                    items(visibleEntries, key = { "article:${it.article.id}" }) { entry ->
+                    items(if (unavailablePersonalBrowse) emptyList() else visibleEntries, key = { "article:${it.article.id}" }) { entry ->
                         Column {
                         if (compactCards) {
                             TextButton(onClick = { openArticle(entry, followArticleTrail = false) }) {
