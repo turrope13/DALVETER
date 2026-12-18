@@ -89,6 +89,9 @@ internal fun BackupCenterSection() {
     val scope = rememberCoroutineScope()
     var plan by remember { mutableStateOf<BackupPlan?>(null) }
     var showPreview by remember { mutableStateOf(false) }
+    var previewNotice by remember { mutableStateOf<String?>(null) }
+    // Never persist reviewed archive data or carry permission to use a result across recreation.
+    var armedExportPlan by remember { mutableStateOf<BackupPlan?>(null) }
     var busy by remember { mutableStateOf(false) }
     var status by remember { mutableStateOf("Резервная копия создаётся локально и сохраняется только в выбранное вами место.") }
     var latestReport by remember { mutableStateOf<BackupValidationReport?>(null) }
@@ -101,28 +104,38 @@ internal fun BackupCenterSection() {
     }
 
     fun writeArchive(uri: Uri?) {
-        val selected = plan
-        if (uri == null) {
-            busy = false
-            plan = null
-            status = "Создание отменено. Локальные записи не изменены."
-            addHistory("${Date()} · создание отменено")
-            return
+        val armed = armedExportPlan
+        armedExportPlan = null
+        val destination = backupExportDestination(plan, uri, armed)
+        when (destination) {
+            is BackupExportDestination.Retry -> {
+                busy = false
+                plan = destination.plan
+                previewNotice = "Выбор места отменён. Состав сохранён для повторного выбора; экспорт не начался."
+                showPreview = true
+                return
+            }
+            BackupExportDestination.Cancelled -> {
+                busy = false
+                status = "Выбор места отменён. Локальные записи не изменены."
+                return
+            }
+            BackupExportDestination.SnapshotUnavailable -> {
+                busy = false
+                status = "Место было выбрано, но экспорт не начался: состав архива больше недоступен. " +
+                    "Выбранный документ может остаться пустым. Нажмите «Создать копию» и заново выберите место."
+                addHistory("${Date()} · экспорт не начался")
+                return
+            }
+            is BackupExportDestination.Write -> Unit
         }
-        if (selected == null) {
-            // The picker can return after recreation, when the reviewed in-memory snapshot no longer exists.
-            busy = false
-            status = "Место было выбрано, но экспорт не начался: состав архива больше недоступен. " +
-                "Выбранный документ может остаться пустым. Нажмите «Создать копию» и заново выберите место."
-            addHistory("${Date()} · экспорт не начался")
-            return
-        }
+        val selected = destination.plan
         busy = true
         latestReport = null
         status = "Создаём и проверяем временный архив, затем сверяем запись в выбранном хранилище…"
         scope.launch {
             try {
-                manager.writeTo(uri, selected)
+                manager.writeTo(destination.uri, selected)
                 status = "Архив проверен до записи, затем подтверждено совпадение всех байтов (SHA-256). Полнота и согласованность данных не гарантированы; восстановление остаётся заблокированным."
                 addHistory("${Date()} · контрольное чтение пройдено (${selected.preview.modules.sumOf { it.recordCount }} записей, ${selected.preview.photoCount} фото)")
             } catch (cancelled: CancellationException) {
@@ -253,6 +266,7 @@ internal fun BackupCenterSection() {
                     scope.launch {
                         try {
                             plan = manager.prepare()
+                            previewNotice = null
                             showPreview = true
                             status = "Проверьте состав перед сохранением."
                         } catch (cancelled: CancellationException) {
@@ -314,6 +328,7 @@ internal fun BackupCenterSection() {
             title = { Text("Состав локального архива") },
             text = {
                 Column(Modifier.heightIn(max = 420.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                    previewNotice?.let { Text(it, color = MaterialTheme.colorScheme.tertiary) }
                     Text("Снимок: ${preview.createdAt}")
                     val completeCount = preview.modules.count { it.exportStatus == ru.dikora.app.data.backup.PortableDataStatus.COMPLETE }
                     val partialCount = preview.modules.count { it.exportStatus == ru.dikora.app.data.backup.PortableDataStatus.PARTIAL }
@@ -337,10 +352,17 @@ internal fun BackupCenterSection() {
             },
             confirmButton = {
                 TextButton(onClick = {
+                    armedExportPlan = plan ?: return@TextButton
                     showPreview = false
                     busy = true
                     val timestamp = SimpleDateFormat("yyyyMMdd-HHmmss", Locale.ROOT).format(Date())
-                    saveLauncher.launch("DALVETER-$timestamp.dikora-backup")
+                    val failure = launchBackupExportDestination { saveLauncher.launch("DALVETER-$timestamp.dikora-backup") }
+                    if (failure != null) {
+                        armedExportPlan = null
+                        busy = false
+                        previewNotice = failure
+                        showPreview = true
+                    }
                 }) { Text("Выбрать место") }
             },
             dismissButton = { TextButton(onClick = { showPreview = false; plan = null }) { Text("Отмена") } }
