@@ -77,10 +77,18 @@ class PlannerRepository(private val storage: PlannerStorage) {
         it.copy(gearKitIds = kitIds.toList())
     }
 
-    suspend fun addChecklistEntry(planId: String, title: String, kind: PlannerChecklistKind): Result<PlannerPlan> = mutatePlan(planId) { plan ->
+    suspend fun addChecklistEntry(planId: String, title: String, kind: PlannerChecklistKind, creationId: String = UUID.randomUUID().toString()): Result<PlannerPlan> = mutatePlan(planId) { plan ->
         val cleanTitle = title.trim()
-        require(cleanTitle.isNotEmpty()) { "Укажи название пункта." }
-        plan.copy(checklist = plan.checklist + PlannerChecklistEntry(title = cleanTitle, kind = kind))
+        require(cleanTitle.isNotEmpty() && creationId.isNotBlank()) { "Укажи название пункта." }
+        val matching = plan.checklist.filter { it.id == creationId }
+        require(matching.size <= 1) { "ID создаваемого пункта неоднозначен." }
+        val saved = matching.singleOrNull()
+        if (saved != null) {
+            require(saved.title == cleanTitle && saved.kind == kind) { "Пункт уже сохранён. Открой актуальную запись." }
+            plan
+        } else {
+            plan.copy(checklist = plan.checklist + PlannerChecklistEntry(id = creationId, title = cleanTitle, kind = kind))
+        }
     }
 
     suspend fun updateChecklistEntry(planId: String, entryId: String, title: String, isCompleted: Boolean, expected: PlannerChecklistEntry? = null): Result<PlannerPlan> =
