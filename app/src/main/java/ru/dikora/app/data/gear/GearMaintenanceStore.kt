@@ -51,7 +51,8 @@ class GearMaintenanceStore internal constructor(private val preferences: SharedP
             // Recommit identical bytes after an uncertain receipt. A memory read alone does
             // not establish durable success, and a retry must never append a duplicate.
             val updated = if (previousAttempt == null) listOf(entry) + existing else existing
-            val encoded = JSONArray().apply { updated.forEach { put(it.toJson()) } }.toString()
+            val encoded = if (previousAttempt == null) JSONArray().apply { updated.forEach { put(it.toJson()) } }.toString()
+                else requireNotNull(preferences.getString(KEY_EVENTS, null))
             val checked = runCatching { guardBackupJson(encoded, '[', maxDepth = 2) }
             if (checked.isFailure) return@synchronized Result.failure(requireNotNull(checked.exceptionOrNull()))
             val committed = runCatching { preferences.edit().putString(KEY_EVENTS, encoded).commit() }.getOrDefault(false)
