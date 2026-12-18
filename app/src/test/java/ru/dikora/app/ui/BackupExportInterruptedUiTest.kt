@@ -61,6 +61,20 @@ class BackupExportInterruptedUiTest {
         compose.onNodeWithText("Создать копию").assertIsEnabled()
     }
 
+    @Test fun previousReviewedPlanCanBeResumedAndPickerCancelledAgain() {
+        launchDestination()
+        compose.runOnIdle { assertTrue(registry.dispatchResult<Uri?>(registry.requestCode, null)) }
+        compose.onNodeWithText("Вернуться к составу копии").performClick()
+        compose.onNodeWithText("Состав локального архива").assertExists()
+        compose.onNodeWithText("Выбрать место").performClick()
+        compose.runOnIdle {
+            assertEquals(2, registry.launchCount)
+            assertTrue(registry.dispatchResult<Uri?>(registry.requestCode, null))
+        }
+        compose.onNodeWithText("Создание отменено.", substring = true).assertExists()
+        compose.onNodeWithText("Архив проверен до записи", substring = true).assertDoesNotExist()
+    }
+
     private fun launchDestination(): StateRestorationTester {
         val owner = object : ActivityResultRegistryOwner { override val activityResultRegistry = registry }
         val state = StateRestorationTester(compose)
@@ -79,12 +93,14 @@ class BackupExportInterruptedUiTest {
     }
 
     private class SyntheticPicker : ActivityResultRegistry() {
+        var launchCount = 0
+            private set
         var requestCode = -1
             private set
 
         override fun <I, O> onLaunch(requestCode: Int, contract: ActivityResultContract<I, O>, input: I, options: ActivityOptionsCompat?) {
             check(contract is ActivityResultContracts.CreateDocument)
-            check(this.requestCode < 0)
+            launchCount++
             this.requestCode = requestCode
         }
     }
