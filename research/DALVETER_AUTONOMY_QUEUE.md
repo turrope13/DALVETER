@@ -1,3 +1,8 @@
+## Проверенная база №066
+
+- Exact `2f8e4a906f6923b7867f5abc5ce80ee7bcafa6c6`, [#401](https://github.com/turrope13/DALVETER/pull/401), [CI attempt 2](https://github.com/turrope13/DALVETER/actions/runs/50226617728/attempts/2) 1666 PASS / 1 SKIP; исходные AppNotIdle не скрывать.
+- №067 `9ec6075e14e96816055baf13dd72db3c70588f2c`, [#405](https://github.com/turrope13/DALVETER/pull/405): [CI](https://github.com/turrope13/DALVETER/actions/runs/50231739007) pending. Эмулятор API35 — отдельно, проверяем №065.
+
 ## Отдельная приёмка Android 35 на эмуляторе
 
 - Владелец разрешил временный тестовый debug APK только для описанного лабораторного прогона. [Границы и план](reports/2026-12-18_ANDROID35_EMULATOR_ACCEPTANCE_SCOPE_001.md). Основа №065; no release/APK upload/AAB. Общий CI кандидатов source-only. Emulator-run подготавливается, фактический результат ещё не получен.

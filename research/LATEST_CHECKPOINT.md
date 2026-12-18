@@ -1,3 +1,9 @@
+# DALVETER 3.0-063 · №066 прошёл точный повтор, №067 открыт
+
+[Доказательства и продолжение](reports/2026-12-18_DALVETER_AUTONOMY_3_063.md). №066: 1666 PASS / 1 SKIP, Lint без ошибок. Первый FAIL сохранён. [№067](https://github.com/turrope13/DALVETER/actions/runs/50231739007) ждёт общего CI. Эмуляторный тест отдельный, с разрешённым временным APK.
+
+---
+
 # DALVETER 3.0-062 · A/B прошёл, один exact повтор общего CI №066
 
 [Доказательства и продолжение](reports/2026-12-18_DALVETER_AUTONOMY_3_062.md). №065 остаётся проверенной базой. Отдельные тесты PASS; полный [повтор](https://github.com/turrope13/DALVETER/actions/runs/50226617728/attempts/2) не подтверждён.
