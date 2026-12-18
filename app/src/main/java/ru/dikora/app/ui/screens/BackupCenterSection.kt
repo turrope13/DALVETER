@@ -111,8 +111,10 @@ internal fun BackupCenterSection() {
             is BackupExportDestination.Retry -> {
                 busy = false
                 plan = destination.plan
-                previewNotice = "Выбор места отменён. Состав сохранён для повторного выбора; экспорт не начался."
-                showPreview = true
+                status = "Создание отменено. Локальные записи не изменены. Можно вернуться к просмотренному составу копии."
+                previewNotice = null
+                showPreview = false
+                addHistory("${Date()} · создание отменено")
                 return
             }
             BackupExportDestination.Cancelled -> {
@@ -280,6 +282,11 @@ internal fun BackupCenterSection() {
                         }
                     }
                 }, modifier = Modifier.fillMaxWidth()) { Text("Создать копию") }
+                if (plan != null && !showPreview && !busy) {
+                    OutlinedButton(onClick = { showPreview = true }, modifier = Modifier.fillMaxWidth()) {
+                        Text("Вернуться к составу копии")
+                    }
+                }
                 OutlinedButton(enabled = !busy, onClick = {
                     busy = true
                     status = withPreviousVerification("Выберите архив для проверки.")
