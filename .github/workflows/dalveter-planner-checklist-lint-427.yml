@@ -1,0 +1,55 @@
+name: DALVETER Planner checklist lint 427
+on:
+  push:
+    branches: [validation/planner-checklist-lint-427-20261218]
+    paths: ['.github/workflows/dalveter-planner-checklist-lint-427.yml']
+permissions:
+  contents: read
+jobs:
+  package-free:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 24
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Verify exact base and files
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 'ad024d5ed8675dbc3728df8e034f85a30ad1ce63'
+          printf '%s\n' '.github/workflows/dalveter-planner-checklist-lint-427.yml' 'app/src/main/java/ru/dikora/app/ui/screens/PlannerScreen.kt' | sort > "$RUNNER_TEMP/expected"
+          git diff --name-only HEAD^ HEAD | sort > "$RUNNER_TEMP/actual"
+          cmp "$RUNNER_TEMP/expected" "$RUNNER_TEMP/actual"
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: dalveter-gradle-mirror-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/*.gradle.kts', 'gradle/**', 'gradle.properties') }}
+      - name: Guard task graph and run focused tests
+        run: |
+          set -euo pipefail
+          args=(--no-daemon --console=plain -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 :app:testDebugUnitTest --tests ru.dikora.app.ui.PlannerChecklistCreationRestoreUiTest)
+          bash gradlew "${args[@]}" :app:lintDebug --dry-run | tee "$RUNNER_TEMP/tasks"
+          grep -q ':app:testDebugUnitTest' "$RUNNER_TEMP/tasks"
+          if grep -Ei '^:[^[:space:]]*:(assemble|bundle|install|package|sign)(Debug|Release|AndroidTest)\b' "$RUNNER_TEMP/tasks"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          bash gradlew "${args[@]}" :app:lintDebug
+      - name: Verify Planner collection warning absent
+        run: |
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          root = ET.parse("app/build/reports/lint-results-debug.xml")
+          warnings = [issue for issue in root.iter("issue")
+                      if issue.get("id") == "MutableCollectionMutableState"
+                      and any(loc.get("file", "").endswith("/PlannerScreen.kt")
+                              for loc in issue.findall("location"))]
+          assert not warnings, f"Planner collection state warnings: {len(warnings)}"
+          print("PASS: no MutableCollectionMutableState on PlannerScreen.kt")
+          PY
+      - name: Verify no Android package was generated
+        if: always()
+        run: test -z "$(find . -type f \( -name '*.apk' -o -name '*.aab' \) -print -quit)"
