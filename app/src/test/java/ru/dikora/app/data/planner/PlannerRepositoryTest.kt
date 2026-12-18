@@ -64,6 +64,19 @@ class PlannerRepositoryTest {
     }
 
     @Test
+    fun confirmingUnchangedPlanDoesNotInvalidateAnOpenEditor() = runBlocking {
+        val saved = repository.save(draft("Выезд")).getOrThrow()
+        val openEditor = draft("  Выезд  ", id = saved.id).copy(expectedUpdatedAt = saved.updatedAt)
+        assertEquals(saved, repository.save(openEditor).getOrThrow())
+        val reopened = PlannerRepository(SharedPreferencesPlannerStorage(context))
+        assertEquals(saved, (reopened.load() as PlannerLoadResult.Success).plans.single())
+        val changed = reopened.save(openEditor.copy(notes = "Новые данные")).getOrThrow()
+        assertTrue(changed.updatedAt > saved.updatedAt)
+        assertTrue(repository.save(openEditor).isFailure)
+        assertEquals(changed, (repository.load() as PlannerLoadResult.Success).plans.single())
+    }
+
+    @Test
     fun resourceProfileSurvivesReopenAndOrdinaryEditAndRejectsStaleWrite() = runBlocking {
         val plan = repository.save(draft("Поход")).getOrThrow()
         val profile = requireNotNull(parseTripResourceProfile("3", "2,5", "1", "200", "15", "8", "2", "1000", "300"))

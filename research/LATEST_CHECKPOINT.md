@@ -1,15 +1,15 @@
 # DALVETER latest checkpoint
 
-19 декабря 2026, 02:20 МСК. Working draft: [#437](https://github.com/turrope13/DALVETER/pull/437). Integration base: #422 at `b4a1bfcac90081cbec77f8469b892661a655542f`. No merge or release authorization.
+19 декабря 2026, 02:50 МСК. Working draft: [#437](https://github.com/turrope13/DALVETER/pull/437). Integration base: #422 at `b4a1bfcac90081cbec77f8469b892661a655542f`. No merge or release authorization.
 
 ## Last fully verified revision
 
-- `ee0892ed182b2ff774dabb12b0479c330156deb5`, [Android source-only run 50405227607](https://github.com/turrope13/DALVETER/actions/runs/50405227607). Both checksum-verified Android artifacts: **1,760 passed, 1 skipped, 0 failures**; Lint **0 errors, 133 warnings, 30 informational findings**; package absence verified.
-- Empty Mapsforge tiles no longer count as diagnostic data, and offline Plus Codes reject Unicode expansions before recognizing the code. See [report 003](reports/2026-12-19_DOT_ULTRA_MAP_TILE_DIAGNOSTIC_003.md) and [report 004](reports/2026-12-19_DOT_ULTRA_PLUS_CODE_ASCII_004.md).
+- `68831ffb70ba7ce9577fc7efdf18197162634784`, [Android source-only run 50409747768](https://github.com/turrope13/DALVETER/actions/runs/50409747768). Both checksum-verified Android artifacts: **1,761 passed, 1 skipped, 0 failures**; Lint **0 errors, 133 warnings, 30 informational findings**; package absence verified.
+- The weather observation revision is unchanged on an unchanged save. The Robolectric SharedPreferences reopen case passed; see [report 005](reports/2026-12-19_DOT_ULTRA_WEATHER_NOOP_005.md).
 
 ## Following candidate
 
-- Saving an unchanged local weather observation preserves its revision. [Report 005](reports/2026-12-19_DOT_ULTRA_WEATHER_NOOP_005.md): host RED→GREEN, 28 repository and 62 cache scenarios. Android CI pending; no claim about skipped disk writes or actual weather provider behavior.
+- The plan editor preserves the revision on an unchanged confirmation, without relaxing stale-draft rejection. [Report 006](reports/2026-12-19_DOT_ULTRA_PLANNER_NOOP_006.md). Android CI pending.
 
 ## Not verified / next
 
