@@ -18,11 +18,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-          fetch-depth: 2
+          fetch-depth: 3
       - name: Confirm pinned source parent
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD^)" = '9ec6075e14e96816055baf13dd72db3c70588f2c'
+          test "$(git rev-parse HEAD^)" = '64e1da6cf48b68608c8d654e924bca05d361150b'
+          test "$(git rev-parse HEAD^^)" = '9ec6075e14e96816055baf13dd72db3c70588f2c'
+          test -z "$(git diff --name-only HEAD^^ HEAD -- app gradle)"
           printf '%s\n' '.github/workflows/dalveter-emulator-067-local-ai.yml' 'scripts/ci/local_ai_device_smoke.py' | LC_ALL=C sort > "$RUNNER_TEMP/ai-expected"
           git diff --name-only HEAD^ HEAD | LC_ALL=C sort > "$RUNNER_TEMP/ai-actual"
           diff -u "$RUNNER_TEMP/ai-expected" "$RUNNER_TEMP/ai-actual"

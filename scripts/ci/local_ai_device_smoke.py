@@ -20,12 +20,17 @@ MISSING = "Статус: Не установлена (файлы весов от
 HISTORY = "История (0)"
 LOCAL_HISTORY = "История диалогов · только устройство"
 RESULT = {name: "NOT_RUN" for name in (
-    "offline_before", "open_ai", "personal_data_default_off", "empty_local_history",
+    "offline_before", "guest_welcome", "home_ready", "catalog_open",
+    "ai_destination", "open_ai", "personal_data_default_off", "empty_local_history",
     "model_absent", "enable_local_consent", "revoke_local_consent", "revocation_persists",
     "offline_after")}
 RESULT.update({"native_inference": "NOT_RUN", "cloud_or_external_network": "NOT_RUN",
                "model_download": "NOT_RUN", "physical_device": "NOT_RUN"})
 PHASE = "preflight"
+KNOWN = {"Продолжить как гость", "Главная", "Профиль", "Все разделы DALVETER",
+         "Все возможности DALVETER", "Локальный помощник", TITLE, "Доступ", HISTORY,
+         PROVIDERS, MISSING, PRIVACY, ALLOW, ACCESS_OFF, LOCAL_HISTORY}
+LAST = {}
 
 
 def shell(*args):
@@ -76,10 +81,13 @@ def foreground():
 
 def ui(predicate, *, seconds=40):
     deadline = time.monotonic() + seconds
+    LAST.clear()
     while time.monotonic() < deadline:
         try:
             root = smoke.hierarchy()
-            if predicate(root):
+            labels = smoke.labels(root)
+            LAST.update({"app_present": bool(labels), "known_labels": sorted(labels & KNOWN)})
+            if labels and foreground() and predicate(root):
                 return root
         except (subprocess.SubprocessError, ET.ParseError):
             pass
@@ -100,12 +108,16 @@ def tap(label, *, scroll=0):
         try:
             node = ui(lambda root: smoke.point(root, label) is not None, seconds=7 if scroll else 30)
             x, y = smoke.point(node, label)
+            if not foreground():
+                raise AssertionError("App no longer foreground before touch")
             shell("input", "tap", str(x), str(y))
             return
         except AssertionError:
             if attempt == scroll:
                 raise
-            shell("input", "swipe", "540", "1780", "540", "770", "450")
+            if not LAST.get("app_present") or not foreground():
+                raise AssertionError("App window no longer verified; refusing scroll")
+            shell("input", "swipe", "540", "1780", "540", "680", "540")
 
 
 def capture(name, predicate):
@@ -118,9 +130,23 @@ def capture(name, predicate):
     (ROOT / (name + ".png")).write_bytes(data)
 
 
-def open_assistant():
-    tap(TITLE, scroll=4)
-    ui(lambda root: has(root, TITLE, "Доступ", HISTORY) and contains(root, "Core 3.0"))
+def open_assistant(*, mark_changes=False):
+    global PHASE
+    if mark_changes:
+        PHASE = "catalog_open"
+    tap("Все разделы DALVETER", scroll=9)
+    ui(lambda root: has(root, "Все возможности DALVETER"))
+    if mark_changes:
+        passed(PHASE)
+        PHASE = "ai_destination"
+    tap("Локальный помощник", scroll=9)
+    ui(lambda root: has(root, TITLE) and not has(root, "Все возможности DALVETER"))
+    if mark_changes:
+        passed(PHASE)
+        PHASE = "open_ai"
+    ui(lambda root: has(root, TITLE, "Доступ", HISTORY))
+    if mark_changes:
+        passed(PHASE)
 
 
 def main():
@@ -138,12 +164,15 @@ def main():
         shell("svc", "data", "disable")
         observed_offline("before")
         passed(PHASE)
-        PHASE = "open_ai"
+        PHASE = "guest_welcome"
         smoke.launch()
+        ui(lambda root: has(root, "Продолжить как гость"))
+        passed(PHASE)
+        PHASE = "home_ready"
         tap("Продолжить как гость")
         ui(smoke.home)
-        open_assistant()
         passed(PHASE)
+        open_assistant(mark_changes=True)
         PHASE = "personal_data_default_off"
         capture("ai-default-private", lambda root: has(root, TITLE, ACCESS_OFF, HISTORY))
         passed(PHASE)
@@ -195,6 +224,12 @@ def main():
             RESULT[PHASE] = "FAIL"
         RESULT["first_failed_phase"] = PHASE
         RESULT["error_type"] = type(exc).__name__
+        RESULT["last_known_ui"] = LAST
+        try:
+            RESULT["app_foreground"] = foreground()
+            RESULT["app_pid_present"] = bool(re.fullmatch(r"[0-9 ]+", shell("pidof", smoke.PACKAGE)))
+        except (subprocess.SubprocessError, OSError):
+            pass
         record()
         print(f"{PHASE}: FAIL ({type(exc).__name__})", flush=True)
         return 1
