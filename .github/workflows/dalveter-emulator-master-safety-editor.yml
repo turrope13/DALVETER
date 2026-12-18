@@ -19,14 +19,16 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-          fetch-depth: 2
-      - name: Confirm exact 068 app parent and isolated harness paths
+          fetch-depth: 3
+      - name: Confirm exact integration source and isolated harness paths
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD^)" = 'e5873452e5af1d4a1c92e8f1c8bbde4d8eac320d'
-          test "$(git diff --name-only HEAD^ HEAD)" = '.github/workflows/dalveter-emulator-master-safety-editor.yml'
-          test -z "$(git diff --name-only HEAD^ HEAD -- app gradle gradlew gradlew.bat)"
+          source=e5873452e5af1d4a1c92e8f1c8bbde4d8eac320d
+          git merge-base --is-ancestor "$source" HEAD
+          expected=$'.github/workflows/dalveter-emulator-master-safety-editor.yml\nscripts/ci/safety_editor_geometry.py\nscripts/ci/test_safety_editor_geometry.py'
+          test "$(git diff --name-only "$source" HEAD)" = "$expected"
+          test -z "$(git diff --name-only "$source" HEAD -- app gradle gradlew gradlew.bat)"
           test -z "$(find . -type f \( -name '*.apk' -o -name '*.aab' \) -print -quit)"
       - name: Obtain exact proven guarded Safety entry helpers
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -42,6 +44,7 @@ jobs:
           test "$(git -C .diagnostic-reference rev-parse HEAD)" = '815456562aff679d635c5ffff5faef8729720a7e'
           PYTHONPATH=.diagnostic-reference/scripts/ci python3 -B -m unittest discover -s .diagnostic-reference/scripts/ci -p 'test_android_ui_geometry.py' -v
           PYTHONPATH=.diagnostic-reference/scripts/ci python3 -B -m unittest discover -s .diagnostic-reference/scripts/ci -p 'test_local_ai_068_profile_smoke.py' -v
+          PYTHONPATH=scripts/ci python3 -B -m unittest discover -s scripts/ci -p 'test_safety_editor_geometry.py' -v
       - name: Check KVM and SDK availability
         run: |
           set -euo pipefail
@@ -125,13 +128,14 @@ jobs:
       - name: Verify guarded Safety editor and type-only exact readback
         timeout-minutes: 10
         run: |
-          PYTHONPATH=.diagnostic-reference/scripts/ci python3 -B - <<'PY'
+          PYTHONPATH=.diagnostic-reference/scripts/ci:scripts/ci python3 -B - <<'PY'
           import json
           import re
           import subprocess
           import time
           import xml.etree.ElementTree as ET
           import local_ai_068_profile_smoke as d
+          from safety_editor_geometry import assess_editor_bounds
 
           def record():
               (d.ROOT / "safety-editor.json").write_text(json.dumps(d.RESULT, indent=2) + "\n", encoding="utf-8")
@@ -160,10 +164,6 @@ jobs:
           def inside(inner, outer):
               return (positive(inner) and positive(outer) and outer[0] <= inner[0] < inner[2] <= outer[2]
                       and outer[1] <= inner[1] < inner[3] <= outer[3])
-
-
-          def overlaps(a, b):
-              return a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
 
 
           def exactly(values, why):
@@ -205,7 +205,7 @@ jobs:
               frame = window_frame(section)
               if not inside(frame, viewport):
                   raise d.Blocked("focused_window_outside_display")
-              blockers = []
+              upper_windows = []
               # AOSP dumps windows in top-to-bottom z order (RootWindowContainer.dumpWindowsNoHeader).
               for _, layer in sections[:index]:
                   if not re.search(r"(?m)^\s*mDisplayId=0\b", layer):
@@ -215,9 +215,10 @@ jobs:
                       overlay = window_frame(layer)
                       if not inside(overlay, viewport):
                           raise d.Blocked("overlay_outside_display")
-                      blockers.append(overlay)
+                      upper_windows.append(overlay)
               # Require measured screen bars, even if the dialog does not border them.
               ime = []
+              bars = []
               for kind in ("statusBars", "navigationBars", "ime"):
                   matched = set()
                   for line in dump.splitlines():
@@ -230,11 +231,12 @@ jobs:
                       matched.add(box)
                   if kind != "ime" and len(matched) != 1 or kind == "ime" and len(matched) > 1:
                       raise d.Blocked("inset_ambiguous")
-                  blockers.extend(sorted(matched))
                   if kind == "ime":
                       ime.extend(matched)
+                  else:
+                      bars.extend(sorted(matched))
               ime_targets = re.findall(r"(?m)^[ \t]*imeInputTarget in display# 0 Window\{([0-9a-f]+)\b", dump)
-              return token, frame, viewport, tuple(blockers), tuple(ime), tuple(ime_targets)
+              return token, frame, viewport, tuple(upper_windows), tuple(bars), tuple(ime), tuple(ime_targets)
 
 
           def editor_snapshot(require_focus=False, require_text=False):
@@ -242,7 +244,7 @@ jobs:
               tree = d.smoke.hierarchy()
               if tree.get("rotation") != "0" or not d.has(tree, PROMPT):
                   raise d.Blocked("dialog_or_display_rotation_unconfirmed")
-              token, frame, viewport, blockers, ime, ime_targets = geom
+              token, frame, viewport, upper_windows, bars, ime, ime_targets = geom
               nodes = [n for n in tree.iter("node") if n.get("package") == APP and
                        n.get("visible-to-user") != "false" and n.get("displayed") != "false"]
               target = exactly([n for n in nodes if n.get("resource-id") in {TAG, APP+":id/"+TAG}
@@ -250,9 +252,14 @@ jobs:
                                 and n.get("enabled") == "true" and n.get("focusable") == "true"
                                 and n.get("clickable") == "true"], "unique_owned_title_editor_unobserved")
               box = tuple(map(int, exactly(re.findall("^"+B+"$", target.get("bounds", "")), "editor_bounds_missing")))
-              if not inside(box, frame) or not inside(box, viewport) or any(overlaps(box, n) for n in blockers):
+              focused = target.get("focused") == "true"
+              owns_ime = ime_targets == (token,)
+              safe, evidence = assess_editor_bounds(box, frame, viewport, upper_windows, bars, ime, focused, owns_ime)
+              sample_key = "editor_bounds_post_tap" if require_focus else "editor_bounds_pre_tap"
+              d.RESULT[sample_key] = evidence  # Allowlisted numbers/bools only, never raw XML/dumps or text.
+              if not safe:
                   raise d.Blocked("editor_clipped_or_overlaid")
-              if require_focus and (target.get("focused") != "true" or len(ime) != 1 or ime_targets != (token,)):
+              if require_focus and (not focused or len(ime) != 1 or not owns_ime):
                   raise d.Blocked("exact_editor_focus_or_ime_ownership_unproven")
               if require_text and target.get("text") != NAME:
                   raise d.Blocked("exact_synthetic_title_unobserved")
