@@ -32,6 +32,8 @@ fun main() {
     scenario("linked names also make name-only attribution ambiguous", select(listOf(lake, linked)).isEmpty())
     scenario("linked coordinates still make name-only attribution ambiguous",
         select(listOf(lake, linked.copy(latitude = 55.0, longitude = 37.0))).isEmpty())
+    scenario("valid GPS-only same-name place does not create name ambiguity",
+        select(listOf(lake, lake.copy(id = "gps-only", latitude = 55.0, longitude = 37.0))) == listOf(observation))
     scenario("invalid coordinates cannot be ignored for name attribution",
         select(listOf(lake, lake.copy(id = "invalid-gps", latitude = Double.NaN, longitude = 37.0))).isEmpty())
     scenario("coordinates alone cannot identify a diary observation",
