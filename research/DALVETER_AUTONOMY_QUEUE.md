@@ -1,3 +1,8 @@
+## №058: отладка ожидания рендерера
+
+- №057 остаётся проверенной базой. [№058 exact CI](https://github.com/turrope13/DALVETER/actions/runs/50204505602): host PASS, один Android FAIL. [Донор теста](https://github.com/turrope13/DALVETER/actions/runs/50206373606) pending, переносить только файл теста после целевого PASS.
+- Следом: отдельный продуктовый #383 после проверки базы; выводов об end-to-end и реальном устройстве не делать.
+
 ## Точный повтор проверки кандидата №058
 
 - №057 остаётся проверенной базой. Первоначальный №058: Android PASS / host FAIL. Исправление `61c1489963676ff9e6f2f572892dca87d05250df`, [CI 50204505602](https://github.com/turrope13/DALVETER/actions/runs/50204505602) pending. После обеих PASS сверить exact SHA и отчёты; офлайн-донор ещё отдельный.

@@ -1,3 +1,9 @@
+# DALVETER 3.0-044 · №057 проверен, №058: Android-тест FAIL
+
+[Диагностика, доказательства и очередь](reports/2026-12-18_DALVETER_AUTONOMY_3_044.md). Host исправлен, Android: 1643 PASS / 1 FAIL / 1 SKIP. Тест ожидания рендерера проверяется отдельно. #383 сохранён как проверенный донор, но не включён.
+
+---
+
 # DALVETER 3.0-043 · отчёт 04:45, №057 проверен, №058 перепроверяется
 
 [Почасовой отчёт](reports/2026-12-18_DALVETER_HOURLY_0445.md). №057: 1639 PASS / 1 SKIP. №058: Android PASS; host-компиляция FAIL на исходном SHA, исправление `61c1489963676ff9e6f2f572892dca87d05250df` в [новом CI](https://github.com/turrope13/DALVETER/actions/runs/50204505602). APK/AAB не создавались.
