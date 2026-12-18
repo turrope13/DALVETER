@@ -59,3 +59,4 @@ jobs:
           if failures:
               raise SystemExit(1)
           PY
+# Exact corrected journal authorization control.
