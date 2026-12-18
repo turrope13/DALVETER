@@ -8,6 +8,11 @@
 namespace dikora {
 inline constexpr int max_context_tokens = 4096;
 inline constexpr int max_threads = 8;
+inline constexpr int max_batch_tokens = 256;
+inline int bounded_batch(int n_ctx) {
+    if (n_ctx <= 0 || n_ctx > max_context_tokens) return 0;
+    return n_ctx < max_batch_tokens ? n_ctx : max_batch_tokens;
+}
 inline bool valid_batch(int count, int array_length, int consumed, int capacity) {
     return count > 0 && count <= array_length && consumed >= 0 && capacity > 0 &&
         consumed <= capacity && count <= capacity - consumed;

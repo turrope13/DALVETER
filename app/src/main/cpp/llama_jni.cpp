@@ -49,6 +49,7 @@ namespace {
         std::shared_ptr<ModelEntry> model_entry; // Strong reference keeps ModelEntry allocated
         llama_context* ctx = nullptr;
         int context_capacity = 0;
+        int batch_capacity = 0;
         int consumed_tokens = 0;
         bool decode_failed = false;
         float repeat_penalty = 1.15f;
@@ -248,8 +249,10 @@ Java_ru_dikora_app_data_ai_LlamaCppRuntime_nativeCreateContext(
         if (nCtx < 0 || nCtx > dikora::max_context_tokens || nThreads < 0 || nThreads > dikora::max_threads) return 0;
         struct llama_context_params ctx_params = llama_context_default_params();
         ctx_params.n_ctx = static_cast<uint32_t>(nCtx > 0 ? nCtx : 1024);
-        ctx_params.n_batch = ctx_params.n_ctx;
-        ctx_params.n_threads = nThreads > 0 ? nThreads : 4;
+        const int batch_tokens = dikora::bounded_batch(static_cast<int>(ctx_params.n_ctx));
+        if (batch_tokens <= 0) return 0;
+        ctx_params.n_batch = static_cast<uint32_t>(batch_tokens);
+        ctx_params.n_threads = nThreads > 0 ? nThreads : 2;
         ctx_params.n_threads_batch = ctx_params.n_threads;
         ctx_params.logits_all = false;
 
@@ -271,6 +274,7 @@ Java_ru_dikora_app_data_ai_LlamaCppRuntime_nativeCreateContext(
 
         auto ctxEntry = std::make_shared<ContextEntry>();
         ctxEntry->context_capacity = static_cast<int>(ctx_params.n_ctx);
+        ctxEntry->batch_capacity = batch_tokens;
         ctxEntry->recent_tokens.reserve(64);
         int64_t handle = 0;
         {
@@ -379,27 +383,43 @@ Java_ru_dikora_app_data_ai_LlamaCppRuntime_nativeEval(
                 LOGW("nativeEval aborted: context %lld was already freed or model is closing", (long long)ctxHandle);
                 return JNI_FALSE;
             }
+            const jsize token_len = env->GetArrayLength(tokens);
             if (ctxEntry->decode_failed || !ctxEntry->model_entry || !ctxEntry->model_entry->model ||
-                !dikora::valid_batch(nTokens, env->GetArrayLength(tokens), ctxEntry->consumed_tokens, ctxEntry->context_capacity)) return JNI_FALSE;
+                !dikora::valid_batch(nTokens, token_len, ctxEntry->consumed_tokens, ctxEntry->context_capacity)) return JNI_FALSE;
             const int vocab = llama_n_vocab(ctxEntry->model_entry->model);
+            jint *raw = tokenArr.data();
             for (jint i = 0; i < nTokens; ++i) {
-                if (!dikora::valid_token(tokenArr.data()[i], vocab)) return JNI_FALSE;
+                if (!dikora::valid_token(raw[i], vocab)) return JNI_FALSE;
             }
             llama_context* ctx = ctxEntry->ctx;
-            struct llama_batch batch = llama_batch_get_one(reinterpret_cast<llama_token *>(tokenArr.data()), nTokens);
+            const int batch_cap = ctxEntry->batch_capacity > 0 ? ctxEntry->batch_capacity : nTokens;
             // Treat a failed/throwing decode as unusable: the KV cache may have changed.
             ctxEntry->decode_failed = true;
-            ret = llama_decode(ctx, batch);
-            if (ret == 0) {
-                const int start = std::max(0, nTokens - 64);
-                const size_t keep = static_cast<size_t>(64 - (nTokens - start));
-                if (ctxEntry->recent_tokens.size() > keep) {
-                    ctxEntry->recent_tokens.erase(ctxEntry->recent_tokens.begin(), ctxEntry->recent_tokens.end() - keep);
+            ret = 0;
+            int offset = 0;
+            int remaining = nTokens;
+            while (remaining > 0) {
+                const int chunk = remaining < batch_cap ? remaining : batch_cap;
+                if (!dikora::valid_batch(chunk, token_len, ctxEntry->consumed_tokens, ctxEntry->context_capacity)) {
+                    ret = -1;
+                    break;
                 }
-                for (jint i = start; i < nTokens; ++i) ctxEntry->recent_tokens.push_back(tokenArr.data()[i]);
-                ctxEntry->consumed_tokens += nTokens;
-                ctxEntry->decode_failed = false;
+                struct llama_batch batch = llama_batch_get_one(
+                    reinterpret_cast<llama_token *>(raw + offset), chunk);
+                ret = llama_decode(ctx, batch);
+                if (ret != 0) break;
+                const int start = std::max(0, chunk - 64);
+                const size_t keep = static_cast<size_t>(64 - (chunk - start));
+                if (ctxEntry->recent_tokens.size() > keep) {
+                    ctxEntry->recent_tokens.erase(
+                        ctxEntry->recent_tokens.begin(), ctxEntry->recent_tokens.end() - keep);
+                }
+                for (int i = start; i < chunk; ++i) ctxEntry->recent_tokens.push_back(raw[offset + i]);
+                ctxEntry->consumed_tokens += chunk;
+                offset += chunk;
+                remaining -= chunk;
             }
+            if (ret == 0) ctxEntry->decode_failed = false;
         }
 
         return ret == 0 ? JNI_TRUE : JNI_FALSE;
@@ -523,13 +543,13 @@ Java_ru_dikora_app_data_ai_LlamaCppRuntime_nativeIsEog(
 ) {
     try {
         auto modelEntry = get_model(modelHandle);
-        if (!modelEntry || modelEntry->is_closing.load()) return JNI_TRUE;
+        if (!modelEntry || modelEntry->is_closing.load()) return JNI_FALSE;
 
         std::lock_guard<std::mutex> lock(g_inference_mutex);
         // TOCTOU check under lock: verify pointer and closing state
-        if (modelEntry->is_closing.load() || !modelEntry->model) return JNI_TRUE;
+        if (modelEntry->is_closing.load() || !modelEntry->model) return JNI_FALSE;
 
-        if (!dikora::valid_token(token, llama_n_vocab(modelEntry->model))) return JNI_TRUE;
+        if (!dikora::valid_token(token, llama_n_vocab(modelEntry->model))) return JNI_FALSE;
         // Canonical verification via upstream llama.cpp model vocab
         if (llama_token_is_eog(modelEntry->model, static_cast<llama_token>(token))) {
             return JNI_TRUE;
@@ -543,7 +563,7 @@ Java_ru_dikora_app_data_ai_LlamaCppRuntime_nativeIsEog(
 
         return JNI_FALSE;
     } catch (...) {
-        return JNI_TRUE;
+        return JNI_FALSE;
     }
 }
 

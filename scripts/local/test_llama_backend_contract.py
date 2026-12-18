@@ -34,6 +34,8 @@ def main() -> None:
     must("dikora_llama_jni" in cmake, "CMake library name mismatch")
     must("Java_ru_dikora_app_data_ai_LlamaCppRuntime_nativeInit" in jni, "JNI nativeInit missing")
     must("llama_backend_init" in jni, "JNI backend init missing")
+    must("dikora::bounded_batch" in jni, "JNI must cap decode batch for weak devices")
+    must("if (!modelEntry || modelEntry->is_closing.load()) return JNI_FALSE;" in jni, "nativeIsEog must not fake EOG when model is missing")
     must("assertFalse(LlamaCppRuntime.initializeBackend())" in test, "JVM test must assert fail-closed init")
     print("PASS llama backend fail-closed source contract")
 

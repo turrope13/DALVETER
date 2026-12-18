@@ -25,6 +25,16 @@ bash -n scripts/local/arena-headless-env.sh
 bash -n scripts/local/check-restore-scoped-metadata.sh
 bash -n scripts/local/super-lab-session.sh
 
+if command -v g++ >/dev/null; then
+    exe=$(mktemp)
+    g++ -std=c++17 -Wall -Wextra -Werror -UNDEBUG -Iapp/src/main/cpp \
+        app/src/test/cpp/inference_policy_test.cpp -o "$exe"
+    "$exe"
+    rm -f "$exe"
+else
+    echo "NATIVE_POLICY_COMPILE=NOT_RUN (no g++)"
+fi
+
 if command -v kotlinc >/dev/null && command -v java >/dev/null; then
     bash scripts/local/check-restore-scoped-metadata.sh
     bash scripts/local/check-connect.sh
