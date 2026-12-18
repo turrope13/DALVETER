@@ -79,6 +79,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -221,7 +222,9 @@ fun PlannerScreen(
     var deletingPlan by remember { mutableStateOf<PlannerPlan?>(null) }
     var startingPlan by remember { mutableStateOf<PlannerPlan?>(null) }
     var checklistEditor by remember { mutableStateOf<Pair<String, PlannerChecklistEntry>?>(null) }
-    var creatingChecklistKind by remember { mutableStateOf<Pair<String, PlannerChecklistKind>?>(null) }
+    var creatingChecklistDraft by rememberSaveable(stateSaver = checklistStringListSaver) {
+        mutableStateOf<List<String>>(emptyList())
+    }
     var deletingChecklistEntry by remember { mutableStateOf<Pair<String, PlannerChecklistEntry>?>(null) }
     var typeFilter by rememberSaveable { mutableStateOf<PlannerTripType?>(null) }
     var statusFilter by rememberSaveable { mutableStateOf<PlannerStatus?>(null) }
@@ -757,7 +760,7 @@ fun PlannerScreen(
             onSaveResources = { profile, expected -> mutate({ repository.setResourceProfile(plan.id, profile, expected).getOrThrow() }) },
             onStart = { startingPlan = plan },
             onDelete = { deletingPlan = plan },
-            onAddEntry = { creatingChecklistKind = plan.id to it },
+            onAddEntry = { kind -> creatingChecklistDraft = listOf(plan.id, kind.name, UUID.randomUUID().toString()) },
             onToggleEntry = { entry, checked -> mutate({ repository.setChecklistCompleted(plan.id, entry.id, checked, entry).getOrThrow() }) },
             onEditEntry = { checklistEditor = plan.id to it },
             onDeleteEntry = { deletingChecklistEntry = plan.id to it },
@@ -781,9 +784,16 @@ fun PlannerScreen(
             }
         )
     }
-    creatingChecklistKind?.let { (ownerId, kind) ->
-        ChecklistEntryDialog(null, kind, onDismiss = { creatingChecklistKind = null }) { title ->
-            mutate({ repository.addChecklistEntry(ownerId, title, kind).getOrThrow() }) { creatingChecklistKind = null }
+    creatingChecklistDraft.takeIf { it.size == 3 }?.let { (ownerId, kindName, creationId) ->
+        val kind = PlannerChecklistKind.entries.singleOrNull { it.name == kindName }
+        if (kind != null && currentPlans.count { it.id == ownerId } == 1) {
+            androidx.compose.runtime.key(creationId) {
+                ChecklistEntryDialog(null, kind, onDismiss = { creatingChecklistDraft = emptyList() }) { title ->
+                    mutate({ repository.addChecklistEntry(ownerId, title, kind, creationId).getOrThrow() }) {
+                        creatingChecklistDraft = emptyList()
+                    }
+                }
+            }
         }
     }
     checklistEditor?.let { (ownerId, entry) ->
@@ -1730,14 +1740,46 @@ internal fun PlannerKitLinkEditor(
     }
 }
 
+private val checklistStringListSaver = listSaver<List<String>, String>(
+    save = { it },
+    restore = { it.toList() }
+)
+
 @Composable
 private fun ChecklistEntryDialog(initial: PlannerChecklistEntry?, kind: PlannerChecklistKind, onDismiss: () -> Unit, onSave: (String) -> Unit) {
-    var title by remember(initial?.id) { mutableStateOf(initial?.title.orEmpty()) }
+    val maxDraftLength = 1024
+    // Only new titles go into the Activity Bundle. Existing titles remain readable.
+    var savedDraft by rememberSaveable(stateSaver = checklistStringListSaver) {
+        mutableStateOf(listOf("", "accepted"))
+    }
+    var editedTitle by remember(initial?.id) { mutableStateOf(initial?.title.orEmpty()) }
+    val newTitle = savedDraft[0]
+    val inputRejected = initial == null && savedDraft[1] == "rejected"
+    val title = if (initial == null) newTitle else editedTitle
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(if (initial == null) if (kind == PlannerChecklistKind.TASK) "Новая задача" else "Нужная вещь" else "Изменить пункт") },
-        text = { OutlinedTextField(value = title, onValueChange = { title = it }, label = { Text("Название") }, singleLine = true, modifier = Modifier.fillMaxWidth()) },
-        confirmButton = { TextButton(enabled = title.isNotBlank(), onClick = { onSave(title.trim()) }) { Text("Сохранить") } },
+        text = {
+            OutlinedTextField(
+                value = title,
+                onValueChange = { input ->
+                    if (initial != null) editedTitle = input
+                    else if (input.length > maxDraftLength) {
+                        savedDraft = listOf(newTitle, "rejected")
+                    } else if (input != newTitle) {
+                        savedDraft = listOf(input, "accepted")
+                    }
+                },
+                label = { Text("Название") },
+                isError = inputRejected,
+                supportingText = if (inputRejected) {
+                    { Text("Слишком длинный текст (максимум 1024). Он не принят. Измени название.") }
+                } else null,
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth()
+            )
+        },
+        confirmButton = { TextButton(enabled = title.isNotBlank() && !inputRejected, onClick = { onSave(title.trim()) }) { Text("Сохранить") } },
         dismissButton = { TextButton(onClick = onDismiss) { Text("Отмена") } }
     )
 }

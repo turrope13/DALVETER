@@ -78,6 +78,22 @@ class BackupPreviewPickerUiTest {
         verifyButton().assertIsEnabled()
     }
 
+    @Test fun restoreUnavailablePublishesNoActionWhileReadOnlyVerificationWorks() {
+        val picker = FakePicker()
+        show(picker)
+
+        compose.onNodeWithText("Восстановить из архива (временно отключено)")
+            .assertIsNotEnabled()
+            .assertHasNoClickAction()
+        assertEquals(0, picker.launches)
+
+        chooseInvalidArchive(picker)
+        assertEquals(1, picker.launches)
+        compose.onNodeWithText("Восстановить из архива (временно отключено)")
+            .assertIsNotEnabled()
+            .assertHasNoClickAction()
+    }
+
     private fun verifyButton() = compose.onNodeWithText("Проверить архив")
 
     private fun chooseInvalidArchive(picker: FakePicker) {

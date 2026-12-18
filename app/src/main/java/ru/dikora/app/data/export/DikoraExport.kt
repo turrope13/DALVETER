@@ -60,10 +60,14 @@ object DikoraExportFormat {
     }
 
     /** Fully validate metadata, references, decodability, and source hashes before opening SAF output. */
-    fun prepare(record: DikoraExportRecord): PreparedDikoraExport =
-        PreparedDikoraExport(record, preflightImagesAndReferences(record))
+    fun prepare(record: DikoraExportRecord): PreparedDikoraExport = prepare(record) {}
 
-    private fun preflightImagesAndReferences(record: DikoraExportRecord): Map<String, ValidatedExportImage> {
+    private fun prepare(record: DikoraExportRecord, checkCancellation: () -> Unit): PreparedDikoraExport =
+        PreparedDikoraExport(record, preflightImagesAndReferences(record, checkCancellation))
+
+    private fun preflightImagesAndReferences(record: DikoraExportRecord,
+        checkCancellation: () -> Unit): Map<String, ValidatedExportImage> {
+        checkCancellation()
         validateRecord(record)
         val attachments = record.attachments.associateBy { it.archivePath }
         val references = payloadPhotoReferences(record)
@@ -72,7 +76,7 @@ object DikoraExportFormat {
             "MIME-тип фотографии в record.json не совпадает с manifest."
         }
         return record.attachments.associate { attachment ->
-            attachment.archivePath to ExportImageVerifier.validate(attachment.source, attachment.mimeType, attachment.archivePath)
+            attachment.archivePath to ExportImageVerifier.validate(attachment.source, attachment.mimeType, attachment.archivePath, checkCancellation)
         }
     }
 
@@ -85,7 +89,7 @@ object DikoraExportFormat {
         checkCancellation: () -> Unit = {}
     ) {
         val prepared = try {
-            prepare(record)
+            prepare(record, checkCancellation)
         } catch (failure: Exception) {
             try { output.close() } catch (closeFailure: Exception) { failure.addSuppressed(closeFailure) }
             throw failure

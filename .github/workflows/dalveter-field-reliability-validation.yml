@@ -2,7 +2,7 @@
 name: DALVETER field reliability validation
 on:
   push:
-    branches: [validation/overnight-data-integrity-20261216, validation/overnight-integrated-candidate-20261217, validation/overnight-field-weather-map-20261217, validation/overnight-preparation-restore-20261217, validation/overnight-privacy-journal-20261217, validation/overnight-knowledge-receipts-notices-20261217, validation/overnight-readback-knowledge-consent-20261217, validation/overnight-track-community-accessibility-20261217, validation/overnight-planner-community-polar-20261217, validation/overnight-safety-field-route-owner-20261217, validation/overnight-offline-welcome-met-compass-20261217, validation/overnight-diary-planner-kml-20261217, validation/overnight-gear-battery-preview-journal-20261217, validation/overnight-local-ai-route-gear-20261217, validation/overnight-community-ai-privacy-20261217, validation/overnight-community-text-recovery-20261217, validation/overnight-offline-pager-gear-quantity-20261217, validation/overnight-mapsforge-renderer-p0-20261217, validation/overnight-planner-duration-20261217, validation/overnight-welcome-retry-acceptance-20261217, validation/overnight-diary-measurements-20261217, validation/overnight-planner-retry-receipt-20261217, validation/backup-invalid-preview-candidate-20261217, validation/knowledge-normalization-candidate-20261217, validation/ai-cancel-raster-guard-candidate-20261217, validation/weather-forecast-repeated-hour-candidate-20261217, validation/diary-profile-draft-candidate-20261217, validation/gps-first-durable-point-candidate-20261217, validation/backup-export-interrupted-candidate-20261217, validation/planner-minute-noop-candidate-20261217, validation/integrated-gpx-receipt-candidate-20261217, validation/parallel-product-candidate-033-20261217, validation/parallel-product-candidate-034-20261217, validation/parallel-product-candidate-035-retry-20261217, validation/parallel-product-candidate-036-20261217, validation/parallel-product-candidate-037-20261217, validation/parallel-product-candidate-038-20261217, validation/parallel-product-candidate-039-20261217, validation/parallel-product-candidate-040-20261217, validation/parallel-product-candidate-041-20261217, validation/parallel-product-candidate-042-20261217, validation/backup-photo-room-fixture-042-20261217, validation/parallel-product-candidate-043-20261217, validation/parallel-product-candidate-044-20261217, validation/dot-weather-fallback-contract-044-20261218, validation/parallel-product-candidate-045-20261217, validation/parallel-product-candidate-046-20261218, validation/parallel-product-candidate-047-20261218, validation/parallel-product-candidate-048-20261218, validation/parallel-product-candidate-049-20261218, validation/parallel-product-candidate-050-20261218, validation/parallel-product-candidate-051-20261218, validation/parallel-product-candidate-052-20261218, validation/parallel-product-candidate-053-20261218, validation/parallel-product-candidate-054-20261218, validation/parallel-product-candidate-055-20261218, validation/parallel-product-candidate-056-20261218, validation/parallel-product-candidate-057-20261218, validation/parallel-product-candidate-058-20261218, validation/parallel-product-candidate-059-20261218, validation/parallel-product-candidate-060-20261218, validation/parallel-product-candidate-061-20261218, validation/parallel-product-candidate-062-20261218, validation/parallel-product-candidate-063-20261218, validation/parallel-product-candidate-064-20261218, validation/parallel-product-candidate-065-20261218, validation/parallel-product-candidate-066-20261218, validation/parallel-product-candidate-067-20261218, validation/parallel-product-candidate-068-20261218]
+    branches: [validation/overnight-data-integrity-20261216, validation/overnight-integrated-candidate-20261217, validation/overnight-field-weather-map-20261217, validation/overnight-preparation-restore-20261217, validation/overnight-privacy-journal-20261217, validation/overnight-knowledge-receipts-notices-20261217, validation/overnight-readback-knowledge-consent-20261217, validation/overnight-track-community-accessibility-20261217, validation/overnight-planner-community-polar-20261217, validation/overnight-safety-field-route-owner-20261217, validation/overnight-offline-welcome-met-compass-20261217, validation/overnight-diary-planner-kml-20261217, validation/overnight-gear-battery-preview-journal-20261217, validation/overnight-local-ai-route-gear-20261217, validation/overnight-community-ai-privacy-20261217, validation/overnight-community-text-recovery-20261217, validation/overnight-offline-pager-gear-quantity-20261217, validation/overnight-mapsforge-renderer-p0-20261217, validation/overnight-planner-duration-20261217, validation/overnight-welcome-retry-acceptance-20261217, validation/overnight-diary-measurements-20261217, validation/overnight-planner-retry-receipt-20261217, validation/backup-invalid-preview-candidate-20261217, validation/knowledge-normalization-candidate-20261217, validation/ai-cancel-raster-guard-candidate-20261217, validation/weather-forecast-repeated-hour-candidate-20261217, validation/diary-profile-draft-candidate-20261217, validation/gps-first-durable-point-candidate-20261217, validation/backup-export-interrupted-candidate-20261217, validation/planner-minute-noop-candidate-20261217, validation/integrated-gpx-receipt-candidate-20261217, validation/parallel-product-candidate-033-20261217, validation/parallel-product-candidate-034-20261217, validation/parallel-product-candidate-035-retry-20261217, validation/parallel-product-candidate-036-20261217, validation/parallel-product-candidate-037-20261217, validation/parallel-product-candidate-038-20261217, validation/parallel-product-candidate-039-20261217, validation/parallel-product-candidate-040-20261217, validation/parallel-product-candidate-041-20261217, validation/parallel-product-candidate-042-20261217, validation/backup-photo-room-fixture-042-20261217, validation/parallel-product-candidate-043-20261217, validation/parallel-product-candidate-044-20261217, validation/dot-weather-fallback-contract-044-20261218, validation/parallel-product-candidate-045-20261217, validation/parallel-product-candidate-046-20261218, validation/parallel-product-candidate-047-20261218, validation/parallel-product-candidate-048-20261218, validation/parallel-product-candidate-049-20261218, validation/parallel-product-candidate-050-20261218, validation/parallel-product-candidate-051-20261218, validation/parallel-product-candidate-052-20261218, validation/parallel-product-candidate-053-20261218, validation/parallel-product-candidate-054-20261218, validation/parallel-product-candidate-055-20261218, validation/parallel-product-candidate-056-20261218, validation/parallel-product-candidate-057-20261218, validation/parallel-product-candidate-058-20261218, validation/parallel-product-candidate-059-20261218, validation/parallel-product-candidate-060-20261218, validation/parallel-product-candidate-061-20261218, validation/parallel-product-candidate-062-20261218, validation/parallel-product-candidate-063-20261218, validation/parallel-product-candidate-064-20261218, validation/parallel-product-candidate-065-20261218, validation/parallel-product-candidate-066-20261218, validation/parallel-product-candidate-067-20261218, validation/parallel-product-candidate-068-20261218, integration/dalveter-unified-dot-20261218]
     paths:
       - '.github/workflows/dalveter-field-reliability-validation.yml'
       - 'app/**'
@@ -15,70 +15,121 @@ permissions:
   contents: read
 
 jobs:
-  android-source-only:
+  android-jvm-partition:
+    name: Android JVM (${{ matrix.shard }})
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON((github.ref == 'refs/heads/integration/dalveter-unified-dot-20261218' || github.head_ref == 'integration/dalveter-unified-dot-20261218') && '["compose-sensitive","remainder"]' || '["all"]') }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 22
     env:
       DALVETER_CI_MAVEN_MIRROR: '1'
+      DALVETER_DIAGNOSTIC_SHARD: ${{ matrix.shard }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
-        with:
-          path: |
-            ~/.gradle/caches/modules-2
-            ~/.gradle/wrapper/dists
-          key: dalveter-gradle-mirror-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/*.gradle.kts', 'gradle/**', 'gradle.properties') }}
-      - name: Full Android JVM and debug Lint without packaging
+          fetch-depth: 1
+      - name: Record exact source
         shell: bash
         run: |
           set -euo pipefail
           git rev-parse HEAD
-          bash gradlew --no-daemon --continue --console=plain -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 :app:testDebugUnitTest :app:lintDebug --dry-run | tee "$RUNNER_TEMP/candidate-tasks.txt"
+          mkdir -p shard-evidence
+      - name: Set complementary shard filters and audit source-only tasks
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/compose-shards.gradle" <<'GROOVY'
+          import org.gradle.api.tasks.testing.Test
+          def shard = System.getenv('DALVETER_DIAGNOSTIC_SHARD')
+          assert shard in ['compose-sensitive', 'remainder', 'all']
+          def classes = ["*.DalveterLaunchTest","*.PersonalTrackExportReceiptUiTest","*.RouteGpsManualRetentionUiTest","*.RouteManualRestorationUiTest","*.SystemPermissionsPanelTest"]
+          gradle.beforeProject { p ->
+              if (p.path == ':app') {
+                  p.tasks.withType(Test).configureEach { t ->
+                      if (t.name == 'testDebugUnitTest') {
+                          classes.each { name ->
+                              if (shard == 'compose-sensitive') {
+                                  t.filter.includeTestsMatching(name)
+                              } else if (shard == 'remainder') {
+                                  t.filter.excludeTestsMatching(name)
+                              }
+                          }
+                      }
+                  }
+              }
+          }
+          GROOVY
+          bash gradlew --no-daemon -I "$RUNNER_TEMP/compose-shards.gradle" --continue --console=plain -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 :app:testDebugUnitTest :app:lintDebug --dry-run | tee "$RUNNER_TEMP/candidate-tasks.txt"
           grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/candidate-tasks.txt"
           grep -q '^:app:lintDebug SKIPPED$' "$RUNNER_TEMP/candidate-tasks.txt"
           if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/candidate-tasks.txt"; then
             exit 1
           fi
           bash scripts/ci/cache-robolectric-sdks.sh
-          bash gradlew --no-daemon --continue --console=plain -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 :app:testDebugUnitTest :app:lintDebug
-      - name: Verify package absence and record XML evidence
+          bash gradlew --no-daemon -I "$RUNNER_TEMP/compose-shards.gradle" --continue --console=plain -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 :app:testDebugUnitTest :app:lintDebug
+      - name: Verify class partition, outcomes and Lint without packaging
         if: always() && !cancelled()
         shell: bash
         run: |
           set -euo pipefail
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
           test ! -d app/build/outputs/apk
           test ! -d app/build/outputs/bundle
-          python3 - <<'PY'
+          printf 'No APK/AAB produced\n' > shard-evidence/no-packages.txt
+          python3 - <<'PY' | tee shard-evidence/summary.txt
+          import os
+          import xml.etree.ElementTree as ET
           from collections import Counter
           from pathlib import Path
-          import xml.etree.ElementTree as ET
           from json import dumps
-          cases = [c for path in Path("app/build/test-results/testDebugUnitTest").glob("TEST-*.xml")
-                   for c in ET.parse(path).getroot().iter("testcase")]
-          assert cases, "Missing JVM test cases"
-          def outcome(case):
-              return next((k for k in ("error", "failure", "skipped") if case.find(k) is not None), "pass")
-          tests = Counter(outcome(c) for c in cases)
-          print("ANDROID_TESTS", dumps(tests, sort_keys=True))
-          lint_path = Path("app/build/reports/lint-results-debug.xml")
-          assert lint_path.is_file(), "Missing Android Lint XML"
-          lint = Counter(i.get("severity", "Unknown").lower() for i in ET.parse(lint_path).getroot().iter("issue"))
-          print("ANDROID_LINT", dumps(lint, sort_keys=True))
-          if tests["error"] or tests["failure"] or not tests["pass"] or lint["error"] or lint["fatal"] or lint["unknown"]:
-              raise SystemExit(1)
+          shard = os.environ['DALVETER_DIAGNOSTIC_SHARD']
+          sensitive = set(["DalveterLaunchTest","PersonalTrackExportReceiptUiTest","RouteGpsManualRetentionUiTest","RouteManualRestorationUiTest","SystemPermissionsPanelTest"])
+          count = Counter()
+          seen = set()
+          for f in Path("app/build/test-results/testDebugUnitTest").glob("TEST-*.xml"):
+              for c in ET.parse(f).getroot().iter("testcase"):
+                  cls = c.attrib['classname'].split('.')[-1]
+                  if shard != 'all':
+                      assert (cls in sensitive) == (shard == 'compose-sensitive'), (shard, cls)
+                  seen.add(cls)
+                  status = next((k for k in ('failure','error','skipped') if c.find(k) is not None), 'pass')
+                  count[status] += 1
+          print("ANDROID_TEST_SHARD", shard, dumps(dict(count), sort_keys=True))
+          if shard == 'compose-sensitive':
+              assert seen == sensitive
+              assert sum(count.values()) >= 12, count
+          else:
+              assert sum(count.values()) > 0, count
+          lint = Counter(i.get("severity", "Unknown").lower() for i in ET.parse("app/build/reports/lint-results-debug.xml").getroot().iter("issue"))
+          print("ANDROID_LINT", dumps(dict(lint), sort_keys=True))
+          assert not any(lint[x] for x in ('error','fatal','unknown')), lint
+          assert count['pass'] and not (count['failure'] or count['error']), count
           PY
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - name: Preserve bounded aggregate evidence
         if: always() && !cancelled()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: dalveter-unified-android-evidence
+          name: dalveter-android-shard-${{ matrix.shard }}
           path: |
             app/build/test-results/testDebugUnitTest/TEST-*.xml
             app/build/reports/lint-results-debug.xml
+            shard-evidence/summary.txt
+            shard-evidence/no-packages.txt
             ${{ runner.temp }}/candidate-tasks.txt
-          if-no-files-found: warn
           retention-days: 5
+  android-source-only:
+    needs: [android-jvm-partition]
+    if: always() && !cancelled()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Require every Android test partition to pass
+        env:
+          RESULT: ${{ needs.android-jvm-partition.result }}
+        run: test "$RESULT" = success
   targeted-and-provenance:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
@@ -95,6 +146,7 @@ jobs:
           kotlinc -version
           bash scripts/local/check-navigation.sh
           bash scripts/local/check-map-field.sh
+          bash scripts/local/check-offline-search-workspace.sh
           bash scripts/local/check-met-dispatch.sh
           bash scripts/local/check-unified-011.sh
           bash scripts/local/check-unified-012.sh

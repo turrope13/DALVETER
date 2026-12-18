@@ -43,6 +43,10 @@ internal fun forecastReplacementProblem(previous: WeatherForecast?, incoming: We
     if (previous.locationId != incoming.locationId) return "Прогноз относится к другому месту."
     // Recover from a previously saved future timestamp after a clock correction.
     if (!forecastCacheUsable(previous, now)) return null
+    // Keep readable history when a replacement claims an expiry at/before its own receipt.
+    // Such payloads remain readable as stale when no usable prior forecast exists.
+    if (incoming != previous && incoming.validUntil?.let { it <= incoming.fetchedAt } == true)
+        return "Некорректный срок прогноза. Последние сохранённые данные не заменены."
     if (incoming.fetchedAt < previous.fetchedAt) return "Более свежий прогноз уже сохранён."
     if (incoming.fetchedAt == previous.fetchedAt && incoming != previous) return "Получены разные прогнозы с одинаковым временем обновления."
     if (previous.status(now) == WeatherDataStatus.CURRENT && incoming.status(now) != WeatherDataStatus.CURRENT)

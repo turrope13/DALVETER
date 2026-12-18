@@ -54,6 +54,66 @@ class RestoreTransactionCoordinatorTest {
             live == role && !(role == RestoreCheckpointRole.CANDIDATE && rejectCandidateLive)
     }
 
+    @Test fun participatingWriterBlocksBeforeApplyingEvenWhenSessionClaimsIsolation() {
+        val journal = RestoreOperationJournal(folder.root)
+        val prepared = journal.transition(journal.begin(), RestoreJournalPhase.PREPARED)
+        val session = FakeSession(prepared.id, journal)
+        requireNotNull(LocalRestoreWriteBarrier.instance.tryWriter()).use {
+            assertTrue(RestoreTransactionCoordinator(journal).execute(session, recoverInterrupted = false) is RestoreExecutionOutcome.Blocked)
+            assertEquals(prepared, journal.read())
+            assertTrue(session.writes.isEmpty())
+        }
+        assertTrue(RestoreTransactionCoordinator(journal).execute(session, recoverInterrupted = false) is RestoreExecutionOutcome.Terminal)
+    }
+
+    @Test fun participatingWriterIsExcludedAcrossCandidateReadbackAndByteExactRollback() {
+        val journal = RestoreOperationJournal(folder.root)
+        val prepared = journal.transition(journal.begin(), RestoreJournalPhase.PREPARED)
+        val base = byteArrayOf(1, 2, 3)
+        val live = folder.newFile("live-fixture").apply { writeBytes(base) }
+        val writes = mutableListOf<RestoreCheckpointRole>()
+        val session = object : RestoreExecutionSession {
+            override val operationId = prepared.id
+            override fun isolationStillHeld() = true
+            override fun verifyCheckpoint(role: RestoreCheckpointRole) = RestoreCheckpointVerification(true)
+            override fun applyCheckpoint(role: RestoreCheckpointRole) {
+                assertPilotWriterRejected()
+                writes += role
+                live.writeBytes(if (role == RestoreCheckpointRole.BASELINE) base else byteArrayOf(4, 5))
+            }
+            override fun verifyLiveAgainst(role: RestoreCheckpointRole): Boolean {
+                assertPilotWriterRejected()
+                return role == RestoreCheckpointRole.BASELINE && live.readBytes().contentEquals(base)
+            }
+        }
+        assertTrue(RestoreTransactionCoordinator(journal).execute(session, recoverInterrupted = false) is RestoreExecutionOutcome.Terminal)
+        assertEquals(RestoreJournalPhase.ROLLED_BACK, journal.read()?.state)
+        assertEquals(listOf(RestoreCheckpointRole.CANDIDATE, RestoreCheckpointRole.BASELINE), writes)
+        assertArrayEquals(base, live.readBytes())
+        requireNotNull(LocalRestoreWriteBarrier.instance.tryWriter()).close()
+    }
+
+    @Test fun operationIdentityCannotChangeDuringCheckpointVerification() {
+        val journal = RestoreOperationJournal(folder.root)
+        val prepared = journal.transition(journal.begin(), RestoreJournalPhase.PREPARED)
+        val primary = FakeSession(prepared.id, journal)
+        val session = object : RestoreExecutionSession by primary {
+            override var operationId = prepared.id
+            override fun verifyCheckpoint(role: RestoreCheckpointRole): RestoreCheckpointVerification {
+                operationId = UUID.randomUUID()
+                return primary.verifyCheckpoint(role)
+            }
+        }
+        assertTrue(RestoreTransactionCoordinator(journal).execute(session, recoverInterrupted = false) is RestoreExecutionOutcome.Blocked)
+        assertEquals(prepared, journal.read())
+        assertTrue(primary.writes.isEmpty())
+        requireNotNull(LocalRestoreWriteBarrier.instance.tryWriter()).close()
+    }
+
+    private fun assertPilotWriterRejected() {
+        LocalRestoreWriteBarrier.instance.tryWriter().use { assertNull(it) }
+    }
+
     @Test fun confirmedApplicationCommits() {
         val journal = RestoreOperationJournal(folder.root)
         val session = FakeSession(journal.begin().id, journal)

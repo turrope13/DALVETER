@@ -504,6 +504,22 @@ fun main() {
         reject { inspectProtocol(ByteArrayInputStream(ByteArray(1024*1024+1)),GpsProtocol.NMEA_RMC,Instant.now()) }
         var calls=0; reject { inspectProtocol(ByteArrayInputStream(rmc.toByteArray()),GpsProtocol.NMEA_RMC,Instant.now()) { if(++calls==2) error("cancel") } }; check(calls==2)
     }
+    fun diagnoseProtocol(text:String,protocol:GpsProtocol)=inspectProtocol(ByteArrayInputStream(text.toByteArray()),protocol,Instant.parse("2026-12-12T12:35:20Z"))
+    val protocolLines=listOf(GpsProtocol.NMEA_RMC to rmc,GpsProtocol.DALVETER_JSON_V1 to json)
+    test("protocol diagnostics preserve valid CRLF at EOF") {
+        for((protocol,line) in protocolLines){
+            val report=diagnoseProtocol(line+"\r\n",protocol)
+            check(report.accepted==1 && report.rejected==0 && report.freshTimestamp==1 && report.last!=null)
+        }
+    }
+    test("protocol diagnostics reject bare CR at EOF") {
+        for((protocol,line) in protocolLines){
+            val report=diagnoseProtocol(line+"\r",protocol)
+            check(report.accepted==0 && report.rejected==1 && report.ignored==0 && report.freshTimestamp==0 && report.last==null) { "Bare CR at EOF must reject $protocol" }
+        }
+        val empty=diagnoseProtocol("\r",GpsProtocol.NMEA_RMC)
+        check(empty.accepted==0 && empty.rejected==1 && empty.ignored==0 && empty.last==null) { "A bare CR-only line must be rejected" }
+    }
     fun retry()=ConnectRetry { 0 }
     test("retry exponential backoff and cap") {
         val r=retry(); check(listOf(20L,40L,60L,60L)==List(4){r.fail(java.io.IOException(),now).delaySeconds}); check(r.decision.consecutiveFailures==4)

@@ -29,7 +29,7 @@ class WeatherRepository(
             val existing = candidates.singleOrNull()
             val row = (existing ?: WeatherLocation(name = name.trim(), mapPlaceId = placeId)).copy(
                 name = name.trim(), latitude = latitude, longitude = longitude,
-                lastUsedAt = nextWeatherVersion(existing?.lastUsedAt)
+                lastUsedAt = nextLocationRecency(snapshot)
             )
             val forecasts = if (existing != null && !sameForecastLocation(existing, row)) {
                 snapshot.forecasts.filterNot { it.locationId == existing.id }
@@ -49,7 +49,7 @@ class WeatherRepository(
             val existing = candidates.singleOrNull()
             val row = (existing ?: WeatherLocation(name = clean)).copy(
                 name = clean,
-                lastUsedAt = nextWeatherVersion(existing?.lastUsedAt)
+                lastUsedAt = nextLocationRecency(snapshot)
             )
             snapshot.copy(locations = (listOf(row) + snapshot.locations.filterNot { it.id == row.id }).sortedByDescending(WeatherLocation::lastUsedAt))
         }
@@ -65,7 +65,7 @@ class WeatherRepository(
             require(candidates.size <= 1) { "GPS-место WEATHER неоднозначно." }
             val existing = candidates.singleOrNull()
             val row = (existing ?: WeatherLocation(name = "Текущая точка", latitude = lat, longitude = lon)).copy(
-                lastUsedAt = nextWeatherVersion(existing?.lastUsedAt)
+                lastUsedAt = nextLocationRecency(snapshot)
             )
             snapshot.copy(locations = (listOf(row) + snapshot.locations.filterNot { it.id == row.id }).sortedByDescending(WeatherLocation::lastUsedAt))
         }
@@ -74,7 +74,7 @@ class WeatherRepository(
     /** Selecting an existing WEATHER record changes only its local recency, never its MAP link or forecast. */
     fun selectSavedLocation(expected: WeatherLocation): WeatherWriteResult = storage.update { snapshot ->
         val target = requireWeatherRecord(snapshot.locations, expected.id, expected, WeatherLocation::id)
-        val timestamp = nextWeatherVersion(snapshot.locations.maxOfOrNull(WeatherLocation::lastUsedAt))
+        val timestamp = nextLocationRecency(snapshot)
         snapshot.copy(locations = snapshot.locations.map {
             if (it.id == target.id) target.copy(lastUsedAt = timestamp) else it
         }.sortedByDescending(WeatherLocation::lastUsedAt))
@@ -150,6 +150,10 @@ class WeatherRepository(
         val snapshot = storage.load() as? WeatherLoadResult.Success ?: return@photoMutation false
         if (snapshot.observations.any { it.photoFileName == name }) false else photoStore.delete(name)
     }
+
+    // Keep actual selection order even after a wall-clock rollback or same-millisecond saves.
+    private fun nextLocationRecency(snapshot: WeatherSnapshot): Long =
+        nextWeatherVersion(snapshot.locations.maxOfOrNull(WeatherLocation::lastUsedAt))
 
     private fun nextWeatherVersion(previous: Long?): Long {
         require(previous != Long.MAX_VALUE) { "Версия погодной записи исчерпана." }
