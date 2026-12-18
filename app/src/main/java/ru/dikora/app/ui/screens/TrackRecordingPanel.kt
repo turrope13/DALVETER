@@ -285,7 +285,7 @@ internal fun TrackRecordingPanel(
             writingPersonalTrackExport = true
             message = ""
             exportReceipt = "Состояние файла GPX неизвестно. Проверьте выбранный файл перед повторным экспортом. Исходный трек сохранён."
-            scope.launch(start = CoroutineStart.UNDISPATCHED) {
+            scope.launch(Dispatchers.Main.immediate, start = CoroutineStart.UNDISPATCHED) {
                 try {
                     withContext(Dispatchers.IO) {
                         exportReviewedPersonalTrackGpx(PersonalTrackStore(folder), id, revision) {
