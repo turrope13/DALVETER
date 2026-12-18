@@ -1,0 +1,11 @@
+# DALVETER Master: Safety editor diagnostic on Android 35
+
+[Run 50257729952](https://github.com/turrope13/DALVETER/actions/runs/50257729952) / [job 155008414527](https://github.com/turrope13/DALVETER/actions/runs/50257729952/job/155008414527): FAIL overall; type-only diagnostic safely BLOCKED. Exact product `e5873452e5af1d4a1c92e8f1c8bbde4d8eac320d`, harness `bba9ec64f72c4a9f683bec447c401f17f7348112`. SafetyScreen, DikoraApp, PersonalControlCenterScreen, DalveterTestTags, SafetyReminderScheduler and manifest blobs match exact №068.
+
+- **PASS:** build/install on the disposable Android 35 emulator; guest → Home → Profile → Control Center → My Data → SAFETY; opened the app-owned dialog “Новый план безопасности”. The title editor was uniquely visible within measured safe bounds before the tap; the initial synthetic store check found no plans.
+- **BLOCKED after the field tap:** `editor_focus_ime`, reason `editor_clipped_or_overlaid`. The tap returned, then the post-tap re-observation rejected title editor geometry. The final recorded app anchor remained the dialog title. That shared reason means the field was not fully inside the measured dialog/display or intersected a measured blocker; the artifact contains no post-tap geometry identifying which case or which overlay. Keyboard ownership and actual title-field focus were **not confirmed**. This is not proof of an application layout defect.
+- **NOT_RUN:** typing and exact title readback; post-input persisted-plan count. The script did not request notification permission or invoke Save. No date/time, plan creation/save, WARNING/DUE, cancellation or physical-phone validation.
+- **PASS:** effective offline at both ends: two consecutive samples each, airplane mode on, Wi-Fi off, no active default network. Raw mobile_data was 1 both times and was not treated as connectivity.
+- **PASS:** independently verified package absence in the checkout and stopped/removed the AVD. No APK/AAB or screenshots uploaded; no retry.
+
+[Artifact 17209936486](https://github.com/turrope13/DALVETER/actions/runs/50257729952/artifacts/17209936486): independently verified 1973 bytes, SHA-256 `21beaa4a5627bee137f1aa1908bc28250464f5f9544d5fbfbfa9f83d93464ad2`, exactly nine allowlisted TXT/JSON entries. This document does not change the product or trigger the workflow.
