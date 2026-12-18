@@ -1,0 +1,31 @@
+name: DALVETER Plus Code entry recovery
+on:
+  push:
+    branches: [development/dot-plus-code-recovery-20261218]
+    paths:
+      - '.github/workflows/dalveter-plus-code-recovery.yml'
+      - 'app/src/main/java/ru/dikora/app/data/map/FieldPlusCodeInput.kt'
+      - 'scripts/local/FieldPlusCodeInputChecks.kt'
+      - 'app/src/main/java/ru/dikora/app/ui/screens/FieldPlusCodePanel.kt'
+      - 'app/src/test/java/ru/dikora/app/ui/screens/FieldPlusCodePanelUiTest.kt'
+permissions:
+  contents: read
+jobs:
+  plus-code-host:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          kotlinc -version
+          javaDir="$RUNNER_TEMP/plus-code-java"
+          mkdir -p "$javaDir"
+          javac -d "$javaDir" 'app/src/main/java/com/google/openlocationcode/OpenLocationCode.java' 'app/src/main/java/ru/dikora/app/data/map/FieldPlusCode.java'
+          kotlinc -jvm-target 17 -classpath "$javaDir" 'app/src/main/java/ru/dikora/app/data/PlaceCoordinates.kt' 'app/src/main/java/ru/dikora/app/data/map/FieldPlusCodeInput.kt' 'scripts/local/FieldPlusCodeInputChecks.kt' -include-runtime -d "$RUNNER_TEMP/plus-code.jar"
+          java -cp "$RUNNER_TEMP/plus-code.jar:$javaDir" ru.dikora.app.data.map.FieldPlusCodeInputChecksKt
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
