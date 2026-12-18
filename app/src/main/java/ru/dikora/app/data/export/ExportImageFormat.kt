@@ -48,7 +48,9 @@ object ExportImageVerifier {
     private const val MAX_DECODED_EDGE = 1024
 
     @Throws(IOException::class)
-    fun validate(source: DikoraExportSource, declaredMime: String, archivePath: String): ValidatedExportImage {
+    fun validate(source: DikoraExportSource, declaredMime: String, archivePath: String,
+        checkCancellation: () -> Unit = {}): ValidatedExportImage {
+        checkCancellation()
         if (!source.isAvailable()) throw MissingExportFileException("Фотография отсутствует или недоступна для чтения.")
         val extension = archivePath.substringAfterLast('.', "")
         val metadataFormat = ExportImageFormat.forMetadata(declaredMime, extension)
@@ -57,29 +59,43 @@ object ExportImageVerifier {
         val fileLength = source.lengthBytes()
         checkEncodedLength(fileLength)
         if (fileLength == 0L) throw EmptyExportPhotoException("Фотография пуста.")
-        val detected = probe(source)
-        if (detected != metadataFormat && !detected.isHeifFamilyWith(metadataFormat)) {
-            throw UnsupportedExportImageException("Фактический формат фотографии не совпадает с MIME и расширением.")
-        }
-        ensureDecoderCanValidate(detected)
-
-        val hash = MessageDigest.getInstance("SHA-256")
-        val input = try {
-            BoundedExportImageInput(source.open(), MAX_ENCODED_IMAGE_BYTES).buffered(16 * 1024)
-        } catch (error: IOException) {
-            throw ExportSourceReadException("Не удалось открыть фотографию для декодирования.", error)
-        }
-        input.use { stream ->
-            val digesting = DigestingInputStream(stream, hash)
-            val bitmap = decodeWithAndroid(digesting)
-            bitmap.recycle()
-            drain(digesting)
-            val count = digesting.byteCount
-            if (fileLength != null && count != fileLength) {
-                throw UnsupportedExportImageException("Фотография усечена или изменилась во время проверки.")
+        // Freeze one capped read: the format decision, decoder and receipt see
+        // the same bytes even when a provider returns a different stream later.
+        val encoded = try {
+            BoundedExportImageInput(source.open(), MAX_ENCODED_IMAGE_BYTES).use { stream ->
+                val output = java.io.ByteArrayOutputStream(16 * 1024)
+                val block = ByteArray(16 * 1024)
+                while (true) {
+                    checkCancellation()
+                    val count = stream.read(block)
+                    if (count < 0) break
+                    output.write(block, 0, count)
+                }
+                output.toByteArray()
             }
-            return ValidatedExportImage(detected, hash.digest(), count)
+        } catch (error: IOException) {
+            throw ExportSourceReadException("Не удалось прочитать снимок фотографии для проверки.", error)
         }
+        checkCancellation()
+        if (fileLength != null && fileLength != encoded.size.toLong())
+            throw UnsupportedExportImageException("Фотография усечена или изменилась во время проверки.")
+        val detected = object : FilterInputStream(encoded.inputStream()) {
+            override fun read(): Int { checkCancellation(); return super.read() }
+            override fun read(bytes: ByteArray, offset: Int, length: Int): Int {
+                checkCancellation()
+                return super.read(bytes, offset, length)
+            }
+            override fun skip(count: Long): Long { checkCancellation(); return super.skip(count) }
+        }.buffered(MAX_FTYP_BOX_BYTES).use { detectFormat(it, encoded.size.toLong()) }
+        if (detected != metadataFormat && !detected.isHeifFamilyWith(metadataFormat))
+            throw UnsupportedExportImageException("Фактический формат фотографии не совпадает с MIME и расширением.")
+        ensureDecoderCanValidate(detected)
+        checkCancellation()
+        decodeWithAndroid(encoded).recycle()
+        checkCancellation()
+        val digest = MessageDigest.getInstance("SHA-256").digest(encoded)
+        checkCancellation()
+        return ValidatedExportImage(detected, digest, encoded.size.toLong())
     }
 
     /** Signature/container probe exposed for focused format tests; it is not sufficient by itself to export. */
@@ -162,9 +178,8 @@ object ExportImageVerifier {
         }
     }
 
-    private fun decodeWithAndroid(input: InputStream): Bitmap {
+    private fun decodeWithAndroid(bytes: ByteArray): Bitmap {
         try {
-            val bytes = input.readBytes()
             val bitmap = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
                 val buffer = java.nio.ByteBuffer.wrap(bytes)
                 try {
@@ -343,19 +358,6 @@ object ExportImageVerifier {
         header.size >= 4 && ((ascii(header, 0, 2) == "II" && u8(header[2]) == 42 && u8(header[3]) == 0) ||
             (ascii(header, 0, 2) == "MM" && u8(header[2]) == 0 && u8(header[3]) == 42))
 
-    private fun drain(input: InputStream) {
-        val buffer = ByteArray(16 * 1024)
-        try {
-            while (true) {
-                val count = input.read(buffer)
-                if (count < 0) return
-                if (count == 0) throw IOException("Чтение фотографии остановилось.")
-            }
-        } catch (error: IOException) {
-            throw ExportSourceReadException("Не удалось дочитать фотографию после системной проверки.", error)
-        }
-    }
-
     private fun readAtMost(input: InputStream, max: Int): ByteArray {
         val output = java.io.ByteArrayOutputStream(max)
         val buffer = ByteArray(minOf(max, 1024))
@@ -380,32 +382,6 @@ object ExportImageVerifier {
         }
         return value
     }
-    private class DigestingInputStream(input: InputStream, private val digest: MessageDigest) : FilterInputStream(input) {
-        var byteCount: Long = 0L
-            private set
-        override fun read(): Int {
-            val value = super.read()
-            if (value >= 0) {
-                digest.update(value.toByte())
-                byteCount++
-            }
-            return value
-        }
-        override fun read(buffer: ByteArray, offset: Int, length: Int): Int {
-            val count = super.read(buffer, offset, length)
-            if (count > 0) {
-                digest.update(buffer, offset, count)
-                byteCount += count
-            }
-            return count
-        }
-        override fun close() { /* the buffered source is closed by its owner */ }
-    }
-
-    private class NonClosingInputStream(input: InputStream) : FilterInputStream(input) {
-        override fun close() { /* ImageDecoder does not own the repository stream */ }
-    }
-
     private val PNG_SIGNATURE = byteArrayOf(0x89.toByte(), 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a)
     private val AVIF_BRANDS = setOf("avif", "avis")
     private val HEIC_BRANDS = setOf("heic", "heix", "hevc", "hevx", "heis", "hevm")
