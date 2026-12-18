@@ -1,0 +1,71 @@
+name: DALVETER exact Wave 3 cold launch JUnit
+on:
+  push:
+    branches: [validation/dot-wave3-launch-test-cold-20261218]
+    paths: ['.github/workflows/dalveter-wave3-launch-test-cold.yml']
+permissions:
+  contents: read
+jobs:
+  focused-launch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Pin unchanged Wave 3 sources and both test methods
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p launch-evidence
+          git rev-parse HEAD^ | grep -Fx 'a9e43f38d351245050392e35292089abcca2cb91' | tee launch-evidence/app-source.txt
+          test "$(git diff --name-only HEAD^ HEAD)" = '.github/workflows/dalveter-wave3-launch-test-cold.yml'
+          git rev-parse "HEAD:app/src/test/java/ru/dikora/app/DalveterLaunchTest.kt" | grep -Fx '67b0968e67c6a2382775cc6aa0745b01a19daa11' | tee launch-evidence/test-blob.txt
+          java -version
+      - name: Audit unchanged source-only Gradle mode; run exactly the launch test class
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=(--no-daemon --continue --console=plain -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 :app:testDebugUnitTest --tests ru.dikora.app.DalveterLaunchTest)
+          bash gradlew "${args[@]}" --dry-run | tee launch-evidence/task-graph.txt
+          grep -q '^:app:testDebugUnitTest SKIPPED$' launch-evidence/task-graph.txt
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' launch-evidence/task-graph.txt; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          bash gradlew "${args[@]}"
+      - name: Check packaging absence and exact XML coverage
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          printf 'No APK/AAB produced\n' > launch-evidence/no-packages.txt
+          xml=app/build/test-results/testDebugUnitTest/TEST-ru.dikora.app.DalveterLaunchTest.xml
+          test -f "$xml"
+          cp "$xml" launch-evidence/
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          suite = ET.parse("launch-evidence/TEST-ru.dikora.app.DalveterLaunchTest.xml").getroot()
+          tests = {c.get("name"): ("FAIL" if c.find("failure") is not None or c.find("error") is not None else "SKIP" if c.find("skipped") is not None else "PASS") for c in suite.findall("testcase")}
+          print({k:suite.get(k) for k in ("tests","failures","errors","skipped")})
+          print(tests)
+          for failure in suite.iter("failure"):
+              print(failure.get("message"))
+          assert tests == {"allDestinationsAndBackStack":"PASS","startupProfileAndReturn":"PASS"}, tests
+          PY
+      - name: Upload source-only launch diagnostics
+        if: always() && !cancelled()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dalveter-wave3-cold-launch-evidence
+          path: |
+            launch-evidence/app-source.txt
+            launch-evidence/test-blob.txt
+            launch-evidence/task-graph.txt
+            launch-evidence/no-packages.txt
+            launch-evidence/TEST-ru.dikora.app.DalveterLaunchTest.xml
+          retention-days: 5
