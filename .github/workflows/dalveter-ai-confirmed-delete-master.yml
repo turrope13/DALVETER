@@ -15,13 +15,13 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          fetch-depth: 2
+          fetch-depth: 4
           persist-credentials: false
       - name: Verify exact master parent and focused diff
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD^)" = '9562152fb8e04969a3d105093d4c57107529724e'
-          cmp <(printf '%s\n' '.github/workflows/dalveter-ai-confirmed-delete-master.yml' 'app/src/main/java/ru/dikora/app/data/ai/AiRepository.kt' 'app/src/main/java/ru/dikora/app/ui/screens/AiAssistantScreen.kt' 'app/src/test/java/ru/dikora/app/data/ai/AiConfirmedDeleteTest.kt' | LC_ALL=C sort) <(git diff --name-only HEAD^ HEAD | LC_ALL=C sort)
+          test "$(git rev-parse HEAD~3)" = '9562152fb8e04969a3d105093d4c57107529724e'
+          cmp <(printf '%s\n' '.github/workflows/dalveter-ai-confirmed-delete-master.yml' 'app/src/main/java/ru/dikora/app/data/ai/AiRepository.kt' 'app/src/main/java/ru/dikora/app/ui/screens/AiAssistantScreen.kt' 'app/src/test/java/ru/dikora/app/data/ai/AiConfirmedDeleteTest.kt' | LC_ALL=C sort) <(git diff --name-only HEAD~3 HEAD -- . ':!research/reports/2026-12-18_MASTER_AI_CONFIRMED_DELETE_001.md' | LC_ALL=C sort)
       - name: Restore Gradle dependencies
         id: gradle-cache
         uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
@@ -42,7 +42,15 @@ jobs:
         run: |
           set -euo pipefail
           bash gradlew --no-daemon -PdalveterNativeAi=false :app:testDebugUnitTest --tests '*.AiConfirmedDeleteTest' --dry-run > "$RUNNER_TEMP/tasks.txt"
-          if grep -Ei ':app:(assemble|bundle|package(Debug|Release)( |$)|sign)' "$RUNNER_TEMP/tasks.txt"; then exit 1; fi
+          awk '
+            /^:app:(assemble|bundle|package(Debug|Release)([[:space:]]|$)|sign)/ {
+              if ($1 != ":app:bundleDebugClassesToRuntimeJar" && $1 != ":app:bundleDebugClassesToCompileJar") {
+                print "Forbidden Android package task: " $1
+                bad = 1
+              }
+            }
+            END {exit bad}
+          ' "$RUNNER_TEMP/tasks.txt"
       - name: Test confirmed delete against local storage
         run: |
           set -euo pipefail
