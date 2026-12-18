@@ -24,16 +24,13 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CloudUpload
-import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -46,18 +43,18 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.disabled
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import ru.dikora.app.data.backup.BackupArchiveManager
 import ru.dikora.app.data.backup.BackupPlan
-import ru.dikora.app.data.backup.BackupRestoreMode
 import ru.dikora.app.data.backup.BackupValidationReport
 import ru.dikora.app.data.backup.BackupValidationStatus
 import ru.dikora.app.ui.theme.DikoraModuleHeader
 import ru.dikora.app.ui.theme.DikoraTokens
-import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -153,64 +150,6 @@ internal fun BackupCenterSection() {
     }
 
     val saveLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/zip")) { uri -> writeArchive(uri) }
-    var pendingRestoreUri by remember { mutableStateOf<Uri?>(null) }
-    var showRestoreDialog by remember { mutableStateOf(false) }
-    var selectedRestoreMode by remember { mutableStateOf(BackupRestoreMode.MERGE_ADD_NEW) }
-
-    fun executeRestore(uri: Uri, mode: BackupRestoreMode) {
-        busy = true
-        status = "Проверяем архив и шлюз безопасности…"
-        scope.launch {
-            try {
-                val result = manager.restore(uri, mode)
-                if (result.isSuccess) {
-                    val outcome = result.getOrThrow()
-                    val backupNotice = outcome.preRestoreBackupPath?.let { "Автокопия: ${File(it).name}. " } ?: ""
-                    status = when (outcome.status) {
-                        ru.dikora.app.data.backup.BackupRestoreExecutionStatus.SUCCESS -> {
-                            "Восстановление успешно завершено: ${outcome.journalOutingsRestored} выездов, " +
-                            "${outcome.placesRestored} мест, ${outcome.gearItemsRestored} предметов снаряжения, " +
-                            "${outcome.plannerPlansRestored} планов, погода (${outcome.weatherLocationsRestored}/${outcome.weatherObservationsRestored}), " +
-                            "безопасность (${outcome.safetyPlansRestored}/${outcome.safetyContactsRestored}), " +
-                            "${outcome.communityDraftsRestored} черновиков, ${outcome.aiConversationsRestored} диалогов AI, " +
-                            "${outcome.knowledgeRecordsRestored} заметок знаний, ${outcome.photosRestored} фото. $backupNotice"
-                        }
-                        ru.dikora.app.data.backup.BackupRestoreExecutionStatus.PARTIAL -> {
-                            "Восстановление завершено частично (есть предупреждения/пропущенные данные): ${outcome.warnings.joinToString("; ")}. $backupNotice"
-                        }
-                        ru.dikora.app.data.backup.BackupRestoreExecutionStatus.FAILED -> {
-                            "Восстановление не удалось: ${outcome.errorMessage ?: outcome.warnings.joinToString("; ")}. $backupNotice"
-                        }
-                    }
-                    addHistory("${Date()} · восстановление ${outcome.status} (${mode.name})")
-                } else {
-                    val err = result.exceptionOrNull()?.message ?: "неизвестная ошибка"
-                    status = "Восстановление отклонено: $err"
-                    addHistory("${Date()} · отказ восстановления")
-                }
-            } catch (cancelled: CancellationException) {
-                throw cancelled
-            } catch (error: Exception) {
-                status = "Ошибка при восстановлении: ${error.message ?: "сбой операции"}. Состояние данных требует проверки."
-                addHistory("${Date()} · сбой восстановления")
-            } finally {
-                busy = false
-                showRestoreDialog = false
-                pendingRestoreUri = null
-            }
-        }
-    }
-
-    val restoreLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        if (uri == null) {
-            status = "Выбор архива для восстановления отменён."
-            addHistory("${Date()} · восстановление отменено")
-        } else {
-            pendingRestoreUri = uri
-            showRestoreDialog = true
-        }
-    }
-
     fun withPreviousVerification(message: String): String =
         if (latestReport == null) message else "$message Ниже показан предыдущий результат."
 
@@ -303,16 +242,21 @@ internal fun BackupCenterSection() {
                     }
                 }, modifier = Modifier.fillMaxWidth()) { Text("Проверить архив") }
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                Button(
-                    enabled = false,
-                    onClick = { restoreLauncher.launch(arrayOf("*/*")) },
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.tertiary)
+            // Informational only: there is deliberately no launcher or public restore callback.
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
+            ) {
+                Row(
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
                     Icon(painterResource(R.drawable.dv_action_refresh), contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text("Восстановить из архива (временно отключено)")
+                    Text(
+                        "Восстановить из архива (временно отключено)",
+                        modifier = Modifier.semantics { disabled() }
+                    )
                 }
             }
             Text("Восстановление временно недоступно. Даже успешно проверенный архив не означает, что восстановление данных уже поддерживается.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
@@ -376,56 +320,7 @@ internal fun BackupCenterSection() {
         )
     }
 
-    if (showRestoreDialog && pendingRestoreUri != null) {
-        AlertDialog(
-            onDismissRequest = { if (!busy) { showRestoreDialog = false; pendingRestoreUri = null } },
-            title = { Text("Восстановление данных", fontWeight = FontWeight.Bold) },
-            text = {
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text("Архив будет проверен на целостность перед изменением хранилищ. Перед применением автоматически создаётся страховочная копия текущего состояния.", style = MaterialTheme.typography.bodySmall)
-                    Text("Выберите режим восстановления:", fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.bodyMedium)
-                    Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-                        RadioButton(
-                            selected = selectedRestoreMode == BackupRestoreMode.MERGE_ADD_NEW,
-                            onClick = { selectedRestoreMode = BackupRestoreMode.MERGE_ADD_NEW }
-                        )
-                        Spacer(Modifier.width(6.dp))
-                        Column {
-                            Text("Объединить записи", fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.bodySmall)
-                            Text("Добавить только новые записи по стабильным ID, сохранив текущие", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        }
-                    }
-                    Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-                        RadioButton(
-                            selected = selectedRestoreMode == BackupRestoreMode.FULL_REPLACE,
-                            onClick = { selectedRestoreMode = BackupRestoreMode.FULL_REPLACE }
-                        )
-                        Spacer(Modifier.width(6.dp))
-                        Column {
-                            Text("Полное замещение", fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.bodySmall)
-                            Text("Заменить данные содержимым архива (с автокопией текущих)", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error)
-                        }
-                    }
-                }
-            },
-            confirmButton = {
-                Button(
-                    enabled = !busy,
-                    onClick = { pendingRestoreUri?.let { executeRestore(it, selectedRestoreMode) } }
-                ) {
-                    Text(if (busy) "Восстановление…" else "Применить")
-                }
-            },
-            dismissButton = {
-                TextButton(
-                    enabled = !busy,
-                    onClick = { showRestoreDialog = false; pendingRestoreUri = null }
-                ) {
-                    Text("Отмена")
-                }
-            }
-        )
-    }
+
 }
 
 private fun formatBytes(value: Long): String = when {
