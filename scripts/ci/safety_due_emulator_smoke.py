@@ -10,7 +10,7 @@ import re
 import time
 import xml.etree.ElementTree as ET
 
-import emulator_smoke as smoke
+import emulator_smoke as smoke  # Existing repo Android helper.
 
 APP = smoke.PACKAGE
 FIXTURE = "SAFETYDUE065"
@@ -120,6 +120,8 @@ def active_app_records():
     lines = shell("dumpsys", "notification").splitlines()
     heading = [(i, len(line) - len(line.lstrip())) for i, line in enumerate(lines)
                if line.strip() == "Notification List:"]
+    if not heading and any("Current Notification Manager state" in line for line in lines):
+        return []  # AOSP omits the section when the active list is empty.
     if len(heading) != 1:
         raise AssertionError("Android active Notification List section is unavailable")
     start, indent = heading[0]
@@ -142,7 +144,7 @@ def create_overdue_plan():
 
     def prior_year(tree):
         boxes = {middle(r) for n in tree.iter("node") if n.get("package") in {"android", APP}
-                 and n.get("text")==previous_year and n.get("clickable")=="true" and (r := rect(n))}
+                 and n.get("text")==previous_year and n.get("enabled")=="true" and (r := rect(n))}
         if len(boxes) > 1:
             raise AssertionError("Ambiguous native year selector")
         return next(iter(boxes), None)
@@ -150,7 +152,7 @@ def create_overdue_plan():
     tap(prior_year(smoke.wait_for(prior_year, 20, context="previous year in real DatePicker")))
     system_tap("button1")  # DatePicker positive button
     smoke.wait_for(lambda t: any(n.get("class")=="android.widget.TimePicker" or
-        n.get("resource-id","").endswith(":id/radial_picker") for n in t.iter("node")), 20, context="native TimePicker")
+        n.get("resource-id","").rsplit("/", 1)[-1] in {"radial_picker", "hours", "minutes"} for n in t.iter("node")), 20, context="native TimePicker")
     system_tap("button1")  # TimePicker positive button
     reveal("Сохранить")
 
