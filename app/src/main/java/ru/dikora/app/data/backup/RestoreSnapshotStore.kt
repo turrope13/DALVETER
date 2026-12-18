@@ -69,6 +69,7 @@ internal class RestoreSnapshotStore(private val root: File, private val maxBytes
                             val remaining = maxBytes - total
                             val requested = if (remaining >= buffer.size) buffer.size else remaining.toInt() + 1
                             val count = input.read(buffer, 0, requested)
+                            checkCancellation()
                             if (count == -1) break
                             if (count <= 0 || count > requested) throw IOException("Snapshot input stalled or invalid")
                             if (count.toLong() > remaining) throw IOException("Snapshot exceeds byte budget")
@@ -83,7 +84,9 @@ internal class RestoreSnapshotStore(private val root: File, private val maxBytes
                             size += count.toLong()
                         }
                     }
+                    checkCancellation()
                     output.force(true)
+                    checkCancellation()
                 }
                 RestoreCheckpointFile(source.name, size, digest.digest().hex())
             }
@@ -100,11 +103,14 @@ internal class RestoreSnapshotStore(private val root: File, private val maxBytes
                 checkCancellation()
                 if (output.write(bytes) <= 0) throw IOException("Manifest output stalled")
             }
+            checkCancellation()
             output.force(true)
+            checkCancellation()
         }
         val reference = RestoreSnapshotReference(operationId, kind, sha256(manifest))
         val reopened = verify(reference, checkCancellation)
         if (!reopened.verified) throw IOException("Snapshot readback failed: " + reopened.reason)
+        checkCancellation()
         return reference
     }
 
@@ -195,7 +201,8 @@ internal class RestoreSnapshotStore(private val root: File, private val maxBytes
             while (size < buffer.size) {
                 checkCancellation()
                 val count = input.read(buffer, size, buffer.size - size)
-                if (count < 0) break
+                checkCancellation()
+                if (count == -1) break
                 if (count !in 1..(buffer.size - size)) throw IOException("Manifest read stalled or invalid")
                 size += count
             }

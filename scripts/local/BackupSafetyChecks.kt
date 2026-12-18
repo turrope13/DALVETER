@@ -205,6 +205,33 @@ fun main() {
             check(runCatching { guardBackupJson(raw, '[') }.exceptionOrNull() is IOException)
         }
     }
+    for ((label, count) in listOf("stall" to 0, "invalid negative" to -2, "oversize" to 11)) {
+        test("restore snapshot cancellation after provider $label wins over IO classification") { temp { dir ->
+            val cancelled = CancellationException("Synthetic snapshot cancellation")
+            val operationId = UUID.randomUUID()
+            var returned = false
+            val source = object : InputStream() {
+                override fun read(): Int = error("Unexpected single-byte read")
+                override fun read(b: ByteArray, off: Int, len: Int): Int {
+                    returned = true
+                    return count
+                }
+            }
+            val result = runCatching {
+                RestoreSnapshotStore(dir, 10).create(operationId, RestoreSnapshotKind.BASELINE,
+                    listOf(RestoreSnapshotSource("a") { source })) {
+                    if (returned) throw cancelled
+                }
+            }
+            check(returned && result.exceptionOrNull() === cancelled) {
+                "Original cancellation must be propagated, got ${result.exceptionOrNull()}"
+            }
+            // The write-once store keeps incomplete evidence, but must not publish a manifest.
+            val generation = dir.resolve(operationId.toString()).resolve(RestoreSnapshotKind.BASELINE.name)
+            check(generation.resolve("data/a").isFile && generation.resolve("data/a").length() == 0L)
+            check(!generation.resolve("manifest.txt").exists())
+        } }
+    }
     println("Backup safety: $passed scenarios passed, $failed failed")
     check(failed==0)
 }
