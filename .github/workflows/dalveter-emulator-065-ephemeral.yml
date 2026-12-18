@@ -1,0 +1,201 @@
+name: DALVETER 065 ephemeral emulator evidence
+on:
+  push:
+    branches: [validation/emulator-065-ephemeral-20261218]
+    paths: ['.github/workflows/dalveter-emulator-065-ephemeral.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-065-ephemeral-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  emulator:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 4
+      - name: Confirm pinned source parent
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = '0a2c84d5a8a79af1dc4a32f14570b57c908b2cd3'
+          test "$(git rev-parse HEAD^^)" = 'b25affb8584889e1c739b98710530e797f5bb29a'
+          test "$(git rev-parse HEAD^^^)" = '851b7f36fc6ade24fa05c1adf2c09efc628f2b00'
+          test "$(git diff --name-only HEAD^ HEAD)" = '.github/workflows/dalveter-emulator-065-ephemeral.yml'
+          test -z "$(git diff --name-only '851b7f36fc6ade24fa05c1adf2c09efc628f2b00' HEAD -- app gradle)"
+          test -z "$(git diff --name-only 'b25affb8584889e1c739b98710530e797f5bb29a' HEAD -- scripts/ci)"
+          test "$(git rev-parse HEAD:scripts/ci/safety_due_emulator_smoke.py)" = '53943e1770280d3c56889545c93867038f6635a2'
+      - name: Test UI selector logic
+        run: python3 -m unittest discover -s scripts/ci -p test_emulator_smoke.py -v
+      - name: Check KVM and SDK availability
+        run: |
+          set -euo pipefail
+          mkdir -p emulator-evidence
+          test -c /dev/kvm || { echo "::error::KVM unavailable"; exit 1; }
+          if [[ ! -r /dev/kvm || ! -w /dev/kvm ]]; then
+            sudo setfacl -m "u:$(id -un):rw" /dev/kvm
+          fi
+          test -r /dev/kvm && test -w /dev/kvm
+          sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          test -d "$sdk"
+          manager=$(command -v sdkmanager || true)
+          if [[ -z "$manager" ]]; then
+            for path in "$sdk"/cmdline-tools/latest/bin/sdkmanager "$sdk"/cmdline-tools/*/bin/sdkmanager; do
+              if [[ -x "$path" ]]; then manager="$path"; break; fi
+            done
+          fi
+          test -x "$manager"
+          {
+            echo "SDK_MANAGER=$manager"
+            echo "ANDROID_HOME=$sdk"
+          } >> "$GITHUB_ENV"
+          {
+            dirname "$manager"
+            echo "$sdk/emulator"
+            echo "$sdk/platform-tools"
+          } >> "$GITHUB_PATH"
+      - name: Install emulator system image
+        timeout-minutes: 12
+        run: |
+          set -euo pipefail
+          "$SDK_MANAGER" --sdk_root="$ANDROID_HOME" --install 'emulator' 'platform-tools' 'build-tools;35.0.0' 'system-images;android-35;google_apis;x86_64'
+          emulator -accel-check
+      - name: Restore Gradle dependencies
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: dalveter-gradle-mirror-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/*.gradle.kts', 'gradle/**', 'gradle.properties') }}
+      - name: Compile emulator diagnostic APK without native AI
+        run: |
+          set -euo pipefail
+          test -z "$(find . -type f \( -name '*.apk' -o -name '*.aab' \) -print -quit)"
+          bash gradlew --no-daemon -PdalveterNativeAi=false :app:assembleDebug
+          apk=app/build/outputs/apk/debug/app-debug.apk
+          test -f "$apk"
+          bt="$ANDROID_HOME/build-tools/35.0.0"
+          "$bt/apksigner" verify --print-certs "$apk" | grep -E '^Signer #1 certificate (DN|SHA-256 digest):' > emulator-evidence/debug-signature.txt
+          "$bt/aapt" dump badging "$apk" | grep '^package:' > emulator-evidence/apk-package-version.txt
+          grep -F "name='ru.dikora.app'" emulator-evidence/apk-package-version.txt
+          git rev-parse HEAD '851b7f36fc6ade24fa05c1adf2c09efc628f2b00' > emulator-evidence/commit.txt
+          sha256sum "$apk" > emulator-evidence/apk-sha256.txt
+          test -z "$(find app/build -type f -name '*.aab' -print -quit)"
+      - name: Boot clean Android 35 emulator
+        timeout-minutes: 8
+        run: |
+          set -euo pipefail
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/dalveter-avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME" >> "$GITHUB_ENV"
+          printf 'no\n' | avdmanager create avd --force --name dalveter-smoke --package 'system-images;android-35;google_apis;x86_64'
+          nohup emulator -avd dalveter-smoke -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -accel on -memory 3072 -cores 2 > "$RUNNER_TEMP/emulator.log" 2>&1 < /dev/null &
+          adb start-server
+          deadline=$((SECONDS + 360))
+          while (( SECONDS < deadline )); do
+            if [[ "$(timeout 10 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)" == 1 ]]; then break; fi
+            sleep 5
+          done
+          test "$(timeout 10 adb shell getprop sys.boot_completed | tr -d '\r')" = 1
+          adb shell input keyevent 82
+          adb shell wm size 1080x2400
+          adb shell wm density 440
+          adb shell settings put global window_animation_scale 0
+          adb shell settings put global transition_animation_scale 0
+          adb shell settings put global animator_duration_scale 0
+          mkdir -p emulator-evidence
+          adb install app/build/outputs/apk/debug/app-debug.apk | tee emulator-evidence/install.txt
+          grep -Fx 'Success' emulator-evidence/install.txt
+          adb shell getprop ro.build.version.sdk > emulator-evidence/api.txt
+      - name: Run real Android UI smoke with observed network gate
+        timeout-minutes: 12
+        run: |
+          python3 - <<'PY'
+          import json, re, sys, time
+          sys.path.insert(0, "scripts/ci")
+          import emulator_smoke as smoke
+
+          def shell(*args):
+              return smoke.adb("shell", *args, timeout=10).decode("utf-8", "replace").strip()
+
+          def confirm(phase):
+              deadline = time.monotonic() + 60
+              consecutive = 0
+              observed = {}
+              try:
+                  while time.monotonic() < deadline:
+                      observed = {key: shell("settings", "get", "global", key)
+                                  for key in ("airplane_mode_on", "wifi_on", "mobile_data")}
+                      active = re.findall(r"(?m)^[ \t]*Active default network:[ \t]*([^\r\n]*)", shell("dumpsys", "connectivity"))
+                      # Do not upload real network IDs or addresses.
+                      observed["active_default_report"] = ("none" if active == ["none"]
+                                                           else "missing" if not active else "present_or_ambiguous")
+                      ok = (observed["airplane_mode_on"] == "1" and observed["wifi_on"] == "0"
+                            and observed["mobile_data"] in ("0", "1") and active == ["none"])
+                      consecutive = consecutive + 1 if ok else 0
+                      if consecutive == 2:
+                          return
+                      time.sleep(2)
+                  raise AssertionError("Offline connectivity not confirmed: " + str(observed))
+              finally:
+                  (smoke.OUT / f"offline-{phase}.json").write_text(json.dumps({
+                      "confirmed": consecutive == 2, "consecutive": consecutive, **observed
+                  }, indent=2), encoding="utf-8")
+
+          def go_offline():
+              shell("cmd", "connectivity", "airplane-mode", "enable")
+              shell("svc", "wifi", "disable")
+              shell("svc", "data", "disable")
+              confirm("before")
+
+          smoke.configure_offline = go_offline
+          smoke.main()
+          confirm("after")
+          PY
+      - name: Safety overdue local notification via actual UI
+        timeout-minutes: 8
+        run: |
+          set -euo pipefail
+          mobile="$(adb shell settings get global mobile_data | tr -d '\r')"
+          if [[ "$mobile" != 0 ]]; then
+            printf '%s\n' '{"result":"NOT_RUN","reason":"stricter fixture requires observed mobile_data=0"}' > emulator-evidence/safety-overdue-due-delivery.json
+            exit 0
+          fi
+          python3 scripts/ci/safety_due_emulator_smoke.py
+      - name: Erase debug package and clean emulator
+        if: always()
+        run: |
+          set -euo pipefail
+          rm -rf -- app/build
+          test -z "$(find "$GITHUB_WORKSPACE" -type f \( -name '*.apk' -o -name '*.aab' \) -print -quit)"
+          mkdir -p emulator-evidence
+          printf 'PASS: no APK/AAB remains in workspace\n' > emulator-evidence/cleanup.txt
+      - name: Tear down disposable emulator
+        if: always()
+        run: |
+          timeout 20 adb uninstall ru.dikora.app >/dev/null 2>&1 || true
+          timeout 20 adb emu kill >/dev/null 2>&1 || true
+          rm -rf -- "$RUNNER_TEMP/dalveter-avd"
+      - name: Upload allowlisted text receipts only
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: DALVETER-065-emulator-receipts
+          path: |
+            emulator-evidence/commit.txt
+            emulator-evidence/apk-sha256.txt
+            emulator-evidence/apk-package-version.txt
+            emulator-evidence/debug-signature.txt
+            emulator-evidence/install.txt
+            emulator-evidence/api.txt
+            emulator-evidence/offline-before.json
+            emulator-evidence/offline-after.json
+            emulator-evidence/smoke.json
+            emulator-evidence/safety-overdue-due-delivery.json
+            emulator-evidence/cleanup.txt
+          retention-days: 3
+          if-no-files-found: warn
