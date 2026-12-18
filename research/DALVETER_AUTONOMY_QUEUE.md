@@ -1,3 +1,8 @@
+## Проверенная база №065
+
+- Exact `851b7f36fc6ade24fa05c1adf2c09efc628f2b00`, [#399](https://github.com/turrope13/DALVETER/pull/399), [CI](https://github.com/turrope13/DALVETER/actions/runs/50221772060) 1661 PASS / 1 SKIP.
+- Следом: #398, [целевой CI](https://github.com/turrope13/DALVETER/actions/runs/50222482894) FAIL 2/3, жди точного зелёного сценария. Резервное копирование в отдельной работе.
+
 ## Проверенная база №064
 
 - Exact `280c6565cfce3fcedc548d2a9a4b41428cb3bba9`, [#396](https://github.com/turrope13/DALVETER/pull/396), [CI](https://github.com/turrope13/DALVETER/actions/runs/50220103939) 1660 PASS / 1 SKIP.
