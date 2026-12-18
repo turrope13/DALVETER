@@ -248,18 +248,77 @@ def run():
         raise AssertionError("Cancel modified source track or created a GPX")
     mark("saf_cancel_kept_source_no_file")
     reveal("Сохранить GPX")
-    picker()
-    # On a disposable image the CreateDocument default is normally Downloads.
-    # Do not claim a saved file without byte readback from that exact directory.
-    system_tap(DOC,ids=("action_menu_save","button1"),named=("save","сохранить"))
-    wait_label(RECEIPT,45)
-    generated=exported_files()-existing
-    if len(generated)!=1 or file_track()!=digest:
-        raise AssertionError("SAF receipt without exactly one new Downloads GPX or source changed")
-    mark("saf_save_gpx_readback",inspect_gpx(next(iter(generated))))
+    tree=picker()
+
+    def picker_values(root):
+        return {(n.get("text") or "").strip() for n in root.iter("node") if n.get("package") in DOC}
+
+    roots=("downloads","загрузки")
+    if not any(label.casefold() in roots for label in picker_values(tree)):
+        system_tap(DOC,ids=("toolbar_nav",),named=("show roots","show locations","показать корневые папки","показать места"))
+        system_tap(DOC,named=roots)
+        tree=picker()
+    folder=next((v for v in picker_values(tree) if v.casefold() in roots),None)
+    packages=sorted({n.get("package") for n in tree.iter("node") if n.get("package") in DOC})
+    names={v for v in picker_values(tree) if re.fullmatch(r"DALVETER-\d{10,16}(?:\.gpx)?",v,re.IGNORECASE)}
+    mark("saf_save_picker",{"packages":packages,"downloads_label_observed":bool(folder),
+                           "synthetic_name_count":len(names),"safe_fixture_name":next(iter(names),None) if len(names)==1 else None})
+    if not folder or len(names)!=1:
+        raise AssertionError("Expected Downloads destination and one synthetic default filename")
+    name=next(iter(names))
+    expected="/sdcard/Download/"+(name if name.lower().endswith(".gpx") else name+".gpx")
+    system_tap(DOC,ids=("action_menu_save",),named=("save","сохранить"))
+    mark("saf_save_tap_sent")
+    until=time.monotonic()+70
+    receipt=False
+    returned=False
+    readback=None
+    last_package=None
+    failure_signs=set()
+    last_error=None
+    while time.monotonic() < until:
+        generated=exported_files()-existing
+        if generated == {expected} and readback is None:
+            try:
+                readback=inspect_gpx(expected)
+                mark("saf_save_gpx_readback",readback)
+            except (AssertionError,ET.ParseError,ValueError,KeyError) as err:
+                last_error=type(err).__name__  # No raw file contents or coordinates.
+        elif generated and generated != {expected}:
+            mark("unexpected_downloads_gpx_count",len(generated))
+        try:
+            state=smoke.hierarchy()
+            node_packages={n.get("package") for n in state.iter("node")}
+            labels=smoke.labels(state)
+            last_package="documentsui" if node_packages & DOC else "app" if APP in node_packages else "other"
+            returned=returned or last_package=="app"
+            receipt=receipt or RECEIPT in labels
+            for key, prefix in {
+                "cancelled":"Экспорт отменён.",
+                "write_failed":"Не удалось записать GPX.",
+                "stale_selection":"Не удалось подтвердить выбранную версию трека.",
+                "pending":"Завершение записи GPX…",
+                "unconfirmed":"Состояние файла GPX неизвестно."
+            }.items():
+                if any(label.startswith(prefix) for label in labels):
+                    failure_signs.add(key)
+        except (subprocess.SubprocessError,ET.ParseError):
+            last_package="hierarchy_unavailable"
+        if readback is not None and receipt:
+            break
+        time.sleep(2)
+    if file_track()!=digest:
+        raise AssertionError("Source track changed during SAF save")
     offline()
     mark("offline_after")
+    mark("saf_save_diagnostic",{"returned_to_app":returned,"last_surface":last_package,
+                                "observed_ui_markers":sorted(failure_signs),
+                                "positive_ui_receipt":receipt,"validated_gpx_bytes":readback is not None,
+                                "readonly_gpx_parse_status":last_error})
     mark("not_run",["real GPS", "physical Android", "map tiles", "background recording", "RuStore"])
+    if readback is None or not receipt:
+        raise AssertionError("SAF save not accepted: requires both verified GPX bytes and positive app receipt")
+
 
 
 if __name__=="__main__":
