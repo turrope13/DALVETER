@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Save a synthetic guest archive via real SAF and independently verify device and host bytes."""
 import hashlib
+import io
 import json
 import os
 import zipfile
@@ -139,6 +140,30 @@ def names(root):
     return {n.get("text", "") for n in docs_nodes(root)
             if re.fullmatch(r"DALVETER-\d{8}-\d{6}\.dikora-backup", n.get("text", ""))}
 
+DOWNLOADS = "/storage/emulated/0/Download"
+
+def archive_candidates(basename):
+    stem = re.fullmatch(r"(DALVETER-[0-9]{8}-[0-9]{6})\.dikora-backup", basename)
+    if stem is None:
+        raise AssertionError("Unexpected synthetic picker basename")
+    return [DOWNLOADS + "/" + stem[1] + suffix
+            for suffix in (".dikora-backup", ".dikora-backup.zip", ".zip")]
+
+def assert_downloads():
+    physical = ui.adb("shell", "readlink", "-f", "/sdcard/Download").decode().strip()
+    if physical != DOWNLOADS:
+        raise AssertionError("Downloads does not resolve to the expected emulator directory")
+    ui.adb("shell", f"test -d {DOWNLOADS} && test ! -L {DOWNLOADS}")
+
+def archive_state(target):
+    # target is exclusively from archive_candidates, never arbitrary shell input.
+    observed = ui.adb("shell", f"if test -L {target}; then echo invalid; "
+        f"elif test -f {target}; then echo regular; "
+        f"elif test -e {target}; then echo invalid; else echo absent; fi").decode().strip()
+    if observed not in {"absent", "regular"}:
+        raise AssertionError("An allowed synthetic archive pathname is not a regular file")
+    return observed
+
 def picker_and_save():
     root = ui.wait_for(lambda tree: len(names(tree)) == 1, seconds=45, context="real SAF populated filename")
     basename = names(root).pop()
@@ -153,26 +178,41 @@ def picker_and_save():
     root = ui.wait_for(lambda tree: names(tree) == {basename} and bool(docs_named(tree, download))
                        and bool(docs_named(tree, actions)), seconds=35, context="Downloads selected with exact filename and Save")
     record("downloads")
-    target = "/sdcard/Download/" + basename
-    # Name is a fixed-choice pattern authored by DALVETER and observed in the system dialog.
-    ui.adb("shell", "test", "!", "-e", target)
+    assert_downloads()
+    candidates = archive_candidates(basename)
+    baseline = [archive_state(path) for path in candidates]
+    if baseline != ["absent"] * len(candidates):
+        raise AssertionError("Synthetic archive candidates were not all absent before Save")
+    results["candidate_baseline"] = baseline
     tracked = Path(os.environ["RUNNER_TEMP"]) / "dalveter-backup-save-basename.txt"
     tracked.write_text(basename, encoding="ascii")
     docs_click(root, actions)
-    return target
+    return candidates
 
 def contains_success(root):
     return any(s.startswith("Архив проверен до записи, затем подтверждено совпадение всех байтов (SHA-256).")
                and "восстановление остаётся заблокированным" in s for s in ui.labels(root))
 
-def verify_archive(target):
+def verify_archive(candidates):
+    assert_downloads()
+    after = [archive_state(path) for path in candidates]
+    results["candidate_after_save"] = after
+    if after.count("regular") != 1:
+        raise AssertionError("Expected exactly one newly created regular file among the allowed synthetic variants")
+    selected = after.index("regular")
+    target = candidates[selected]
     host = Path(os.environ["RUNNER_TEMP"]) / "dalveter-backup-save-synthetic.bin"
     size_before = int(ui.adb("shell", "stat", "-c", "%s", target).decode().strip())
     if not 0 < size_before <= 2 * 1024 * 1024:
         raise AssertionError("Synthetic archive size outside safety bound")
     hash_before = ui.adb("shell", "sha256sum", target).decode().split()[0]
     ui.adb("pull", target, str(host))
+    if host.is_symlink() or not host.is_file() or host.stat().st_size != size_before:
+        raise AssertionError("Host archive copy is not the expected regular file or length")
     data = host.read_bytes()
+    assert_downloads()
+    if [archive_state(path) for path in candidates] != after:
+        raise AssertionError("Synthetic file selection changed during pull")
     size_after = int(ui.adb("shell", "stat", "-c", "%s", target).decode().strip())
     hash_after = ui.adb("shell", "sha256sum", target).decode().split()[0]
     if not size_before == size_after == len(data) or not hash_before == hash_after == hashlib.sha256(data).hexdigest():
@@ -180,7 +220,7 @@ def verify_archive(target):
     expected = {"data/" + n + ".json" for n in ("journal", "map", "gear", "planner", "knowledge",
                 "weather", "safety", "community", "intelligence", "relationships", "settings")}
     expected.add("contract/portable-data.json")
-    with zipfile.ZipFile(host) as z:
+    with zipfile.ZipFile(io.BytesIO(data)) as z:
         infos = z.infolist()
         if len(infos) != len(expected) + 1 or {i.filename for i in infos} != expected | {"manifest.json"}:
             raise AssertionError("Archive entry set differs from documented empty guest archive")
@@ -201,7 +241,7 @@ def verify_archive(target):
             raise AssertionError("Synthetic dark-theme marker missing")
         if "userCloudApiKey" in z.read("data/intelligence.json").decode():
             raise AssertionError("Backup includes disallowed credential field")
-    results["verified_archive"] = {"bytes": len(data), "sha256": hash_before, "entry_count": len(expected) + 1,
+    results["verified_archive"] = {"variant": ["original", "appended_zip", "normalized_zip"][selected], "bytes": len(data), "sha256": hash_before, "entry_count": len(expected) + 1,
                                    "synthetic_theme_marker": True, "crc_and_manifest_payloads_verified": True}
     record("archive_save_readback")
 
@@ -263,14 +303,16 @@ def run():
     ui.wait_for(preview, seconds=75, context="new reviewed backup preview")
     record("preview")
     ui.tap("Выбрать место")
-    target = picker_and_save()
+    candidates = picker_and_save()
     ui.wait_for(contains_success, seconds=85, context="app confirmed archive readback and blocked restore")
     record("app_receipt")
-    verify_archive(target)
-    results["offline_sample_after_ui"] = offline_sample()
-    if not is_offline(results["offline_sample_after_ui"]):
-        raise AssertionError("Effective offline state changed during scenario")
-    record("offline_after_ui")
+    try:
+        verify_archive(candidates)
+    finally:
+        results["offline_sample_after_ui"] = offline_sample()
+        if not is_offline(results["offline_sample_after_ui"]):
+            raise AssertionError("Effective offline state changed during scenario")
+        record("offline_after_ui")
 
 if __name__ == "__main__":
     try:
