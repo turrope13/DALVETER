@@ -16,16 +16,17 @@
 - `origin/pr/422` сейчас `b4a1bfcac90081cbec77f8469b892661a655542f` и уже содержит тот же blob `ConnectProtocols.kt`, что и PR #435.
 - Diff `HEAD`…`origin/pr/422`: 1240 files — wholesale integration **не применялся**.
 
-## 2. Резервная копия (только сверка метаданных)
+## 2. Резервная копия Google Drive → GitHub
 
-Google Drive файл `DALVETER_backup_2026-12-18.zip`:
+Google Drive файл `DALVETER_backup_2026-12-18.zip` скачан, SHA-256 повторно совпал:
 
 - id `1Ey_VknzJKOK95Vudgo26ToN3vurkxsjP`
 - size `53330910`
-- SHA-256 `448b785142968142c6a910617c358875ce4c0b07594080d9a09343690790c798` — совпадает с заявленным
-- md5 `77743adb7a444017942d3e8d9fe4e0df`
+- SHA-256 `448b785142968142c6a910617c358875ce4c0b07594080d9a09343690790c798`
 
-Архив **не скачивался повторно** (53 MiB binary download в этот контекст не выполнялся). Исторический `DALVETER_ASSETS_FINAL.zip` по-прежнему **не верифицирован**.
+В git на этой ветке: `research/drive-backup-2026-12-18/` (README, SHA256SUMS, список 10 коммитов, format-patch). Outer ZIP и git bundle — GitHub Release asset (draft), не git blob. Patch на эту ветку **не применялся**.
+
+Исторический `DALVETER_ASSETS_FINAL.zip` по-прежнему **не верифицирован**.
 
 ## 3. Targeted audit — кандидат PR #435
 
