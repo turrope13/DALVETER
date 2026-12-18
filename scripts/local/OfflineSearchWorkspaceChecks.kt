@@ -51,6 +51,8 @@ fun main() {
         check(source.searchWithMatchAllocation("%%!!", unexpected).isEmpty())
         check(source.searchWithMatchAllocation(" ", unexpected) == rows)
         check(source.searchWithMatchAllocation("бор", unexpected) == listOf(rows[0]))
+        check(source.searchWithMatchAllocation("бор бор", unexpected) == listOf(rows[0]))
+        check(index(emptyList()).searchWithMatchAllocation("речной окунь", unexpected).isEmpty())
     }
     test("cancellation and overlapping queries do not share match bits") {
         val source = index(fixtures)
@@ -59,9 +61,10 @@ fun main() {
         check(runCatching { source.search("речной окунь") { if (++polls == 4) throw signal } }.exceptionOrNull() === signal)
         var nested = false
         val rows = source.search("речной окунь") {
-            if (++polls == 9) {
+            // Trigger between matching the first and second outer fields.
+            if (++polls == 8) {
                 nested = true
-                check(source.search("окунь сад").isEmpty())
+                check(source.search("сад окунь").isEmpty())
             }
         }
         check(nested && rows == reference(fixtures, "речной окунь"))
