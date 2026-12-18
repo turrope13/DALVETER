@@ -18,13 +18,15 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-          fetch-depth: 3
+          fetch-depth: 8
       - name: Confirm pinned source parent
         run: |
           set -euo pipefail
           verified='5ff1e934996712b07248fb018af50e535a16e968'
-          test "$(git rev-parse HEAD^^)" = "$verified"
-          diff -u <(printf '%s\n' '.github/workflows/dalveter-backup-save-068-ephemeral.yml' 'scripts/ci/backup_save_068_emulator.py') <(git diff --name-only "$verified" HEAD)
+          test "$(git rev-parse HEAD^^)" = 'f17182781635fa164e9740cda0eea23ae075a5e5'
+          git merge-base --is-ancestor "$verified" HEAD
+          test "$(git rev-parse HEAD:app)" = "$(git rev-parse "$verified":app)"
+          git diff --exit-code "$verified" HEAD -- . ':!.github/workflows/dalveter-backup-save-068-ephemeral.yml' ':!scripts/ci/backup_save_068_emulator.py' ':!research/reports/2026-12-18_ANDROID35_BACKUP_SAF_SAVE_068.md'
       - name: Test UI selector logic
         run: python3 -m unittest discover -s scripts/ci -p test_emulator_smoke.py -v
       - name: Check KVM and SDK availability
@@ -136,8 +138,15 @@ jobs:
           if [[ -f "$marker" ]]; then
             name="$(cat "$marker")"
             [[ "$name" =~ ^DALVETER-[0-9]{8}-[0-9]{6}\.dikora-backup$ ]]
-            timeout 15 adb shell rm -f -- "/sdcard/Download/$name"
-            timeout 15 adb shell test '!' -e "/sdcard/Download/$name"
+            dir=/storage/emulated/0/Download
+            [[ "$(timeout 10 adb shell readlink -f /sdcard/Download)" == "$dir" ]]
+            timeout 10 adb shell "test -d $dir && test ! -L $dir"
+            stem="${name%.dikora-backup}"
+            for suffix in .dikora-backup .dikora-backup.zip .zip; do
+              path="$dir/$stem$suffix"
+              timeout 10 adb shell rm -f -- "$path"
+              timeout 10 adb shell "test ! -e $path && test ! -L $path"
+            done
             rm -f -- "$marker"
           fi
           mkdir -p emulator-evidence
