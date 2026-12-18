@@ -1,3 +1,8 @@
+## Проверенная база №063
+
+- Exact `7b159387068f7d0ee5fb3c29334e99cce3a83e5b`, [#395](https://github.com/turrope13/DALVETER/pull/395), [CI](https://github.com/turrope13/DALVETER/actions/runs/50218554260) 1659 PASS / 1 SKIP.
+- №064 `280c6565cfce3fcedc548d2a9a4b41428cb3bba9` [#396](https://github.com/turrope13/DALVETER/pull/396): [CI](https://github.com/turrope13/DALVETER/actions/runs/50220103939) pending. Проверенный целевой донор #394; не повышать без точного полного PASS. Трёхчасовой контроль проведён, следующий 09:45 МСК.
+
 ## Проверенная база №062
 
 - Exact `00f07a2e7b25e7290758cf9be688099770e13bbf`, [#393](https://github.com/turrope13/DALVETER/pull/393), [CI](https://github.com/turrope13/DALVETER/actions/runs/50216383687) 1656 PASS / 1 SKIP.
