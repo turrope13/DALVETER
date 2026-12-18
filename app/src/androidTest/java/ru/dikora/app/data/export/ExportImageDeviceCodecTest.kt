@@ -1,15 +1,22 @@
 package ru.dikora.app.data.export
 
 import android.graphics.Bitmap
-import android.os.Build
-import android.test.AndroidTestCase
+import android.app.Application
+import androidx.test.core.app.ApplicationProvider
+import androidx.test.filters.SdkSuppress
 import java.io.ByteArrayOutputStream
 import java.io.File
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.junit.runners.JUnit4
 
 /** Real-device codec checks; platform codec availability differs from Robolectric and across vendors. */
-class ExportImageDeviceCodecTest : AndroidTestCase() {
-    fun testJpegAndPngAreActuallyDecodedWithoutReencoding() {
-        if (Build.VERSION.SDK_INT < 28) return // The verifier deliberately refuses image exports below API 28.
+@RunWith(JUnit4::class)
+@SdkSuppress(minSdkVersion = 28) // The verifier deliberately refuses image exports below API 28.
+class ExportImageDeviceCodecTest {
+    @Test fun testJpegAndPngAreActuallyDecodedWithoutReencoding() {
         val bitmap = Bitmap.createBitmap(2, 2, Bitmap.Config.ARGB_8888)
         try {
             val jpeg = encode(bitmap, Bitmap.CompressFormat.JPEG)
@@ -21,8 +28,7 @@ class ExportImageDeviceCodecTest : AndroidTestCase() {
         }
     }
 
-    fun testTruncatedJpegIsRejectedByThePlatformDecoder() {
-        if (Build.VERSION.SDK_INT < 28) return
+    @Test fun testTruncatedJpegIsRejectedByThePlatformDecoder() {
         val bitmap = Bitmap.createBitmap(8, 8, Bitmap.Config.ARGB_8888)
         try {
             val bytes = encode(bitmap, Bitmap.CompressFormat.JPEG)
@@ -55,5 +61,6 @@ class ExportImageDeviceCodecTest : AndroidTestCase() {
         ByteArrayOutputStream().also { output -> check(bitmap.compress(format, 95, output)) }.toByteArray()
 
     private fun writeFixture(bytes: ByteArray): File =
-        File.createTempFile("dikora-export-codec-", ".image", context.cacheDir).apply { writeBytes(bytes) }
+        File.createTempFile("dikora-export-codec-", ".image",
+            ApplicationProvider.getApplicationContext<Application>().cacheDir).apply { writeBytes(bytes) }
 }
