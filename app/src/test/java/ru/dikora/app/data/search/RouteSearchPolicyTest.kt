@@ -22,8 +22,8 @@ class RouteSearchPolicyTest {
 
     @Test fun coordinatesAreNotSearchable() {
         val a = route("a", "Обход")
-        assertNull(routeSearchRelevance("52.0", a))
-        assertTrue(routeSearchRelevance("Обход", a) != null)
+        assertTrue(filterSavedRoutes(listOf(a), "52.0").isEmpty())
+        assertEquals(listOf(a), filterSavedRoutes(listOf(a), "Обход"))
         assertNull(resolveSavedRoute(listOf(a, a.copy(title = "x")), "a"))
     }
 }
