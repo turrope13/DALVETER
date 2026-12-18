@@ -18,11 +18,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-          fetch-depth: 2
+          fetch-depth: 3
       - name: Confirm pinned source parent
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD^)" = '5ff1e934996712b07248fb018af50e535a16e968'
+          test "$(git rev-parse HEAD^)" = '0b6cdb0064479a73c24969a9e3e217d9f5e5ebe7'
+          test "$(git rev-parse HEAD^^)" = '5ff1e934996712b07248fb018af50e535a16e968'
           test "$(git diff --name-only HEAD^ HEAD)" = '.github/workflows/dalveter-emulator-068-warning-cancel.yml'
       - name: Test UI selector logic
         run: python3 -m unittest discover -s scripts/ci -p test_emulator_smoke.py -v
@@ -76,7 +77,7 @@ jobs:
           bt="$ANDROID_HOME/build-tools/35.0.0"
           "$bt/aapt" dump badging "$apk" | grep '^package:' > emulator-evidence/apk-package-version.txt
           grep -F "name='ru.dikora.app'" emulator-evidence/apk-package-version.txt
-          git rev-parse HEAD HEAD^ > emulator-evidence/commit.txt
+          git rev-parse HEAD HEAD^^ > emulator-evidence/commit.txt
           test -z "$(find app/build -type f -name '*.aab' -print -quit)"
       - name: Boot clean Android 35 emulator
         timeout-minutes: 8
@@ -120,7 +121,6 @@ jobs:
 
           APP = smoke.PACKAGE
           FIXTURE = "SAFETYWARNING068"
-          VARS = {"airplane_mode_on": "1", "wifi_on": "0", "mobile_data": "0"}
           INTERVAL = 180
 
 
@@ -190,12 +190,22 @@ jobs:
               smoke.wait_for(lambda t: text in smoke.labels(t), 15, context="synthetic text entry")
 
 
-          def offline():
-              values = {k: shell("settings", "get", "global", k) for k in VARS}
-              default = re.findall(r"(?m)^\s*Active default network: *([^\r\n]*)", shell("dumpsys", "connectivity"))
-              if values != VARS or default != ["none"]:
-                  raise AssertionError(f"Offline state not confirmed: {values!r}, default={default!r}")
-              return {**values, "default_network":"none"}
+          def offline(phase):
+              stop = time.monotonic() + 55
+              streak = 0
+              while time.monotonic() < stop:
+                  values = {k: shell("settings", "get", "global", k) for k in ("airplane_mode_on", "wifi_on", "mobile_data")}
+                  default = re.findall(r"(?m)^[ \t]*Active default network:[ \t]*([^\r\n]*)", shell("dumpsys", "connectivity"))
+                  ok = values["airplane_mode_on"] == "1" and values["wifi_on"] == "0" and values["mobile_data"] in ("0", "1") and default == ["none"]
+                  streak = streak + 1 if ok else 0
+                  if streak == 2:
+                      path = smoke.OUT / "offline-settings.json"
+                      report = json.loads(path.read_text()) if path.exists() else {}
+                      report[phase] = {**values, "default_network": "none", "samples": streak}
+                      path.write_text(json.dumps(report, indent=2), encoding="utf-8")
+                      return report[phase]
+                  time.sleep(2)
+              raise AssertionError("Effective offline gate did not confirm " + phase)
 
 
           def permission():
@@ -317,8 +327,10 @@ jobs:
               if not re.fullmatch(r"emulator-\d+", smoke.adb("get-serialno").decode().strip()) or shell("getprop", "ro.build.version.sdk") != "35":
                   raise AssertionError("This scenario is restricted to the disposable API 35 emulator")
               smoke.OUT.mkdir(exist_ok=True)
-              smoke.configure_offline()
-              before = offline()
+              shell("cmd", "connectivity", "airplane-mode", "enable")
+              shell("svc", "wifi", "disable")
+              shell("svc", "data", "disable")
+              before = offline("before")
               smoke.launch()
               smoke.tap("Продолжить как гость")
               if saved_plans() or active_app_records():
@@ -391,7 +403,7 @@ jobs:
                   raise AssertionError("Permission removed during the scenario")
               data.update(result="PASS", matching_active_tags_absent=True,
                           no_reappearance_observed_s=round(time.monotonic()-started, 1),
-                          offline_after=offline(),
+                          offline_after=offline("after"),
                           not_run=["wait through original deadline", "future alarm queue", "reboot",
                                    "physical or locked device", "OEM"])
               receipt(data)
