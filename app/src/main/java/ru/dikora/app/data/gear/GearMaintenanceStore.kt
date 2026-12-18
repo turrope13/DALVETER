@@ -41,8 +41,16 @@ class GearMaintenanceStore internal constructor(private val preferences: SharedP
                 is GearMaintenanceLoadResult.Success -> loaded.entries
                 is GearMaintenanceLoadResult.Failure -> return@synchronized Result.failure(IllegalStateException(loaded.message))
             }
-            val entry = GearMaintenanceEntry(UUID.randomUUID().toString(), gearItemId, performedAt, cleanSummary, notes.trim())
-            val updated = listOf(entry) + existing
+            val entry = GearMaintenanceEntry(operationId.toString(), gearItemId, performedAt, cleanSummary, notes.trim())
+            val previousAttempt = existing.firstOrNull { it.id == entry.id }
+            if (previousAttempt != null && previousAttempt != entry) {
+                return@synchronized Result.failure(IllegalStateException(
+                    "Предыдущая попытка уже видна в истории. Проверьте запись и откройте карточку заново перед добавлением другого события."
+                ))
+            }
+            // Recommit identical bytes after an uncertain receipt. A memory read alone does
+            // not establish durable success, and a retry must never append a duplicate.
+            val updated = if (previousAttempt == null) listOf(entry) + existing else existing
             val encoded = JSONArray().apply { updated.forEach { put(it.toJson()) } }.toString()
             val checked = runCatching { guardBackupJson(encoded, '[', maxDepth = 2) }
             if (checked.isFailure) return@synchronized Result.failure(requireNotNull(checked.exceptionOrNull()))
