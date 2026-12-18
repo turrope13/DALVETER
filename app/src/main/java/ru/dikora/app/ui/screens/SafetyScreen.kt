@@ -109,10 +109,8 @@ import ru.dikora.app.data.safety.SafetyDeadlineStatus
 import ru.dikora.app.data.safety.classifySafetyDeadline
 import ru.dikora.app.data.safety.resolveSafetyDeadlineSelection
 import ru.dikora.app.data.safety.SafetyTripType
-import java.text.SimpleDateFormat
+import ru.dikora.app.data.safety.formatSafetyDate
 import java.util.Calendar
-import java.util.Date
-import java.util.Locale
 
 private enum class SafetySection(val title: String) {
     PLANS("Планы"), CONTACTS("Контакты"), CHECKLISTS("Чек-листы"), GUIDES("Памятки")
@@ -679,4 +677,3 @@ private fun SafetyEmpty(title: String, body: String, plans: Boolean = false) = D
     fallbackIcon = Icons.Rounded.Security
 )
 
-private fun formatSafetyDate(millis: Long): String = SimpleDateFormat("dd.MM.yyyy HH:mm", Locale("ru")).format(Date(millis))
