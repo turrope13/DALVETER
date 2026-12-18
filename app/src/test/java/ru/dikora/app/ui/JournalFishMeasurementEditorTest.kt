@@ -53,4 +53,42 @@ class JournalFishMeasurementEditorTest {
         assertEquals(original.fishWeight, result.weight)
         assertEquals(original.fishLength, result.length)
     }
+
+    @Test fun oversizedPasteNeverBecomesValidOrMissing() {
+        for (raw in listOf("0".repeat(100_000) + "1", " ".repeat(100_000) + "2")) {
+            val count = journalFishCountInput(raw)
+            val metric = journalFishMetricInput(raw)
+            assertEquals(351, count.length)
+            assertEquals(351, metric.length)
+            for (result in listOf(
+                parseJournalFishMeasurements(count, metric, metric, null),
+                parseJournalFishMeasurements(raw, raw, raw, null),
+            )) {
+                assertTrue(result.invalidCount)
+                assertTrue(result.invalidWeight)
+                assertTrue(result.invalidLength)
+                assertFalse(result.isValid)
+                assertNull(result.count)
+                assertNull(result.weight)
+                assertNull(result.length)
+            }
+        }
+    }
+
+    @Test fun nonzeroUnderflowCannotBecomeZeroCatchWeightOrLength() {
+        val tiny = "0," + "0".repeat(330) + "1"
+        val result = parseJournalFishMeasurements("0", tiny, tiny, null)
+        assertTrue(result.invalidWeight)
+        assertTrue(result.invalidLength)
+        assertFalse(result.isValid)
+        assertNull(result.weight)
+        assertNull(result.length)
+        val zero = parseJournalFishMeasurements("0", "0,0", "0." + "0".repeat(348), null)
+        assertTrue(zero.isValid)
+        assertEquals(0.0, zero.weight)
+        assertEquals(0.0, zero.length)
+        val subnormal = parseJournalFishMeasurements("", "0." + "0".repeat(323) + "5", "", null)
+        assertTrue(subnormal.isValid)
+        assertEquals(Double.MIN_VALUE, subnormal.weight)
+    }
 }
