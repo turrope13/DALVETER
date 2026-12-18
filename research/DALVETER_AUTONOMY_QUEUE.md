@@ -1,3 +1,7 @@
+## Точный повтор проверки кандидата №058
+
+- №057 остаётся проверенной базой. Первоначальный №058: Android PASS / host FAIL. Исправление `61c1489963676ff9e6f2f572892dca87d05250df`, [CI 50204505602](https://github.com/turrope13/DALVETER/actions/runs/50204505602) pending. После обеих PASS сверить exact SHA и отчёты; офлайн-донор ещё отдельный.
+
 ## Проверенная база №057
 
 - Exact `e7f3cd67038ec1ec747cef61b79a2c435560d54c` [#379](https://github.com/turrope13/DALVETER/pull/379): [50201029582](https://github.com/turrope13/DALVETER/actions/runs/50201029582) 1639 PASS / 1 SKIP.
