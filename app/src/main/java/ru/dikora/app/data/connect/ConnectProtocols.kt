@@ -96,6 +96,8 @@ fun inspectProtocol(input: InputStream, protocol: GpsProtocol, now: Instant, che
             if(b !in 32..126 || line.length>=limit) invalid=true else if(!invalid) line.append(b.toChar())
         }
     }
-    if(line.isNotEmpty() || invalid || pendingCr) finish()
+    // A CR not followed by LF is malformed even when it is the final byte.
+    if(pendingCr) { invalid=true; pendingCr=false }
+    if(line.isNotEmpty() || invalid) finish()
     return ProtocolReport(accepted,rejected,ignored,fresh,last)
 }
