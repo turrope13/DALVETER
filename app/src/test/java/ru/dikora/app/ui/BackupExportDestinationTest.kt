@@ -34,5 +34,8 @@ class BackupExportDestinationTest {
     @Test fun recreatedScreenWithoutSnapshotCannotWriteSelectedDestination() {
         assertEquals(BackupExportDestination.SnapshotUnavailable, backupExportDestination(null, uri))
         assertEquals(BackupExportDestination.Cancelled, backupExportDestination(null, null))
+        assertEquals(BackupExportDestination.SnapshotUnavailable, backupExportDestination(reviewed, uri, armed = null))
+        val older = BackupPlan("older", "2026-12-17T00:00:00Z", emptyList(), emptyList(), emptyList())
+        assertEquals(BackupExportDestination.SnapshotUnavailable, backupExportDestination(reviewed, uri, armed = older))
     }
 }
