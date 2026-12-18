@@ -9,3 +9,9 @@
 - [Только JVM/Robolectric, job 154972939636](https://github.com/turrope13/DALVETER/actions/runs/50247005797/job/154972939636): результат при записи отчёта ожидается. APK/AAB, публикация, реальный SAF и измерение RAM на телефоне не выполнялись.
 
 Уточнение: предел 16 МиБ уже был в exact MASTER (ExportImageFormat.kt:45, 68, 93, 142–144); это не новый продуктовый лимит. Оценка до 32 МиБ касается двух перекрывающихся буферов закодированных данных одной фотографии и не является пределом RSS: память системного декодера, GC и конкурентных вызовов не измерялась. В пределах одного экспорта фотографии проходят последовательно. Корневой LocalExportCoordinator использует ворота одного UI-запроса, но Dispatchers.IO и API не задают общего лимита параллелизма для других вызывающих. Текущий UI prepare(record) не передаёт callback отмены; это изменение не распространяет гарантию активной отмены на этот вызов.
+
+## Подтверждённый результат
+
+[Job 154972939636](https://github.com/turrope13/DALVETER/actions/runs/50247005797/job/154972939636) на `e1af4afbc9e6f8e88f6a29b53c5b4d7d81604f04`: **30/30 PASS**, в XML 0 failures, 0 errors, 0 skipped. `BUILD SUCCESSFUL` (2 мин 44 с). Проверки точного исходного коммита и разрешённых файлов, графа JVM-задач без сборки Android-пакетов, отсутствия APK/AAB — PASS. Результат относится к Robolectric, не к физическому устройству или реальному SAF.
+
+Портируемые пути: `app/src/main/java/ru/dikora/app/data/export/ExportImageFormat.kt`, `app/src/main/java/ru/dikora/app/data/export/DikoraExport.kt`, `app/src/test/java/ru/dikora/app/data/export/DikoraExportTest.kt`. Изолированный workflow и отчёт не переносить в продуктовый patch.
