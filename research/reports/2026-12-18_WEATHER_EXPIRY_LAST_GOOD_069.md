@@ -12,6 +12,7 @@ A distinct write-side gap remained: a newer response with `validUntil <= fetched
 
 - Exact baseline unchanged product `cb5571c137f527c5c3d66828b094740f57ae11ce`: [50248657834](https://github.com/turrope13/DALVETER/actions/runs/50248657834).
 - Exact fixed product `0bb183ce71cc16173e3fa4b0e4760e67b633df07`: [50248672668](https://github.com/turrope13/DALVETER/actions/runs/50248672668).
-- Expected: three tests against the synthetic repository fetch/save path (including both earlier and equal expiry in the replacement regression), and all three existing #301 Weather stale presentation tests. Source-only, no real weather/provider calls, no APK/AAB or device claim. CI pending at checkpoint.
+- **RED 5 PASS / 1 FAIL**, job `154978391701`: `impossibleNewExpiryDoesNotOverwriteReadableExpiredCache` line 26 expected prior sample (received 1000, expiry 2000, 7°C), but the impossible new expiry displaced it. The first reversed-expiry case exposed the defect; the equal-expiry case is also covered on the fixed source.
+- **GREEN 6/6 PASS**, job `154978439308`: all three repository expiry cases and all three existing #301 UI stale-presentation cases. Guarded source-only task graph and APK/AAB absence PASS. No real weather/provider or device tested.
 
 Rollback: revert only the policy commit; do not remove or rewrite persisted historical data.
