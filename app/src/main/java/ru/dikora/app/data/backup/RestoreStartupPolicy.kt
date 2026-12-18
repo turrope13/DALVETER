@@ -28,7 +28,7 @@ internal object RestoreStartupPolicy {
     fun assess(journal: RestoreOperationJournal): RestoreStartupDecision = inspect(journal).decision
 
     fun inspect(journal: RestoreOperationJournal): RestoreStartupAssessment = try {
-        val record = journal.read()
+        val record = journal.readForRecovery()
         RestoreStartupAssessment(classify(record?.state), record)
     } catch (e: RestoreJournalReadException) {
         RestoreStartupAssessment(RestoreStartupDecision.JOURNAL_UNREADABLE, problem = e.problem)
@@ -54,7 +54,7 @@ internal object RestoreStartupPolicy {
         }
         // transition compares the exact persisted UUID and phase under the journal lock.
         // Do not delete the journal, temporary archives or user files.
-        return journal.transition(expected, RestoreJournalPhase.ABORTED)
+        return journal.transitionForRecovery(expected, RestoreJournalPhase.ABORTED)
     }
 
     fun classify(state: RestoreJournalPhase?): RestoreStartupDecision = when (state) {

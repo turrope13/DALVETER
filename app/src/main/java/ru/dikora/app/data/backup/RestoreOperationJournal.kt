@@ -16,6 +16,9 @@ internal class RestoreOperationJournal(private val directory: File) {
 
     fun read(): Record? = synchronized(lock) { readLocked() }
 
+    /** Authorization must never normalize or overlook an interrupted journal write. */
+    fun readForRecovery(): Record? = synchronized(lock) { readLocked(rejectPending = true) }
+
     fun begin(): Record = synchronized(lock) {
         val previous = readLocked()
         check(previous == null || previous.state.isTerminal) { "Unfinished restore operation" }
@@ -28,13 +31,19 @@ internal class RestoreOperationJournal(private val directory: File) {
         expected.copy(state = next).also { persist(it) }
     }
 
-    private fun readLocked(): Record? {
+    fun transitionForRecovery(expected: Record, next: RestoreJournalPhase): Record = synchronized(lock) {
+        check(readLocked(rejectPending = true) == expected) { "Stale restore operation" }
+        check(expected.state.canTransitionTo(next)) { "Invalid restore transition" }
+        expected.copy(state = next).also { persist(it) }
+    }
+
+    private fun readLocked(rejectPending: Boolean = false): Record? {
         val root = directory.toPath()
         val paths = inspectRestoreJournalPaths(root)
         if (paths.base && paths.backup) {
             throw RestoreJournalReadException(RestoreJournalProblem.CONFLICTING_RECORDS, "Conflicting restore journal records")
         }
-        if (!paths.base && !paths.backup && paths.pending) {
+        if (paths.pending && (rejectPending || (!paths.base && !paths.backup))) {
             throw RestoreJournalReadException(RestoreJournalProblem.UNCOMMITTED_RECORD, "Uncommitted restore journal")
         }
 

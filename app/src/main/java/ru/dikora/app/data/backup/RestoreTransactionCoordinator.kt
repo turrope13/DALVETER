@@ -52,7 +52,7 @@ internal class RestoreTransactionCoordinator(private val journal: RestoreOperati
         var enteredApplying = false
         try {
             repeat(8) {
-                val record = journal.read() ?: return RestoreExecutionOutcome.Blocked("Missing journal")
+                val record = journal.readForRecovery() ?: return RestoreExecutionOutcome.Blocked("Missing journal")
                 if (record.id != operationId) return RestoreExecutionOutcome.Blocked("Operation mismatch")
                 if (record.state.isTerminal) return RestoreExecutionOutcome.Terminal(record)
                 if (!admissionHeld()) return RestoreExecutionOutcome.Blocked("Isolation not confirmed")
@@ -66,7 +66,7 @@ internal class RestoreTransactionCoordinator(private val journal: RestoreOperati
                     RestoreProtocolAction.APPLY_CANDIDATE, RestoreProtocolAction.RESTORE_BASELINE -> {
                         val role = if (action == RestoreProtocolAction.APPLY_CANDIDATE)
                             RestoreCheckpointRole.CANDIDATE else RestoreCheckpointRole.BASELINE
-                        if (!admissionHeld() || journal.read() != record)
+                        if (!admissionHeld() || journal.readForRecovery() != record)
                             return RestoreExecutionOutcome.Blocked("Operation changed before mutation")
                         val verified = try {
                             session.applyCheckpoint(role)
@@ -76,7 +76,7 @@ internal class RestoreTransactionCoordinator(private val journal: RestoreOperati
                         } catch (_: Exception) {
                             false
                         }
-                        if (!admissionHeld() || journal.read() != record)
+                        if (!admissionHeld() || journal.readForRecovery() != record)
                             return RestoreExecutionOutcome.Blocked("Isolation or journal changed during mutation")
                         // Only accept live verification from this invocation and this role.
                         nextRestoreAction(evidence(record, session, false).copy(
@@ -87,10 +87,10 @@ internal class RestoreTransactionCoordinator(private val journal: RestoreOperati
                     else -> action.targetPhase()
                 } ?: return RestoreExecutionOutcome.Blocked("No safe journal transition")
 
-                if (!admissionHeld() || journal.read() != record)
+                if (!admissionHeld() || journal.readForRecovery() != record)
                     return RestoreExecutionOutcome.Blocked("Operation changed before transition")
-                val persisted = journal.transition(record, next)
-                if (!admissionHeld() || journal.read() != persisted)
+                val persisted = journal.transitionForRecovery(record, next)
+                if (!admissionHeld() || journal.readForRecovery() != persisted)
                     return RestoreExecutionOutcome.Blocked("Transition or isolation not confirmed")
                 if (next == RestoreJournalPhase.APPLYING) enteredApplying = true
                 if (next.isTerminal) return RestoreExecutionOutcome.Terminal(persisted)
