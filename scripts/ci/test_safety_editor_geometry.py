@@ -1,7 +1,7 @@
 import json
 import unittest
 
-from safety_editor_geometry import assess_editor_bounds
+from safety_editor_geometry import assess_editor_bounds, describe_blocking_upper_layers
 
 DISPLAY = (0, 0, 1000, 2000)
 FRAME = (100, 200, 900, 1700)
@@ -61,3 +61,74 @@ class SafetyEditorGeometryTest(unittest.TestCase):
                          "ime_visible_count", "editor_bounds_permille", "focused_frame_permille",
                          "ime_bounds_permille", "reasons"})
         self.assertIsInstance(json.dumps(report), str)
+
+
+class SafetyUpperLayerDiagnosticTest(unittest.TestCase):
+    def describe(self, frame, dump, ime=()):
+        return describe_blocking_upper_layers(EDITOR, DISPLAY, [(frame, dump)], ime)["observations"][0]
+
+    def test_ime_frame_overlaps_but_touchable_and_inset_do_not(self):
+        e = self.describe(DISPLAY, """
+  mAttrs={(0,0)(fillxfill) ty=INPUT_METHOD fl=8}
+  isOnScreen=true
+  mViewVisibility=0x0 mHaveFrame=true
+  touchable region=SkRegion((0,1200,1000,2000))
+""", ((0, 1200, 1000, 2000),))
+        self.assertEqual(e["kind"], "ime")
+        self.assertTrue(e["reported_on_screen"])
+        self.assertEqual(e["reported_view_visibility"], "visible")
+        self.assertEqual(e["frame_overlap_editor_permille"], 1000)
+        self.assertFalse(e["any_reported_touchable_rect_intersects_editor"])
+        self.assertEqual(e["display_ime_inset_overlap_editor_permille"], 0)
+        self.assertTrue(e["display_ime_inset_inside_reported_frame"])
+
+    def test_other_overlay_real_touch_region_intersects_editor(self):
+        e = self.describe((200, 1000, 500, 1400), """
+  mAttrs={(0,0) ty=2038}
+  touchable region=SkRegion((200,1000,300,1200)(350,1050,500,1150))
+""", ((0, 1200, 1000, 2000),))
+        self.assertEqual(e["kind"], "application_overlay")
+        self.assertEqual(e["frame_overlap_editor_permille"], 500)
+        self.assertIsNone(e["reported_on_screen"])
+        self.assertTrue(e["any_reported_touchable_rect_intersects_editor"])
+        self.assertEqual(e["max_reported_touchable_rect_overlap_editor_permille"], 166)
+        self.assertIsNone(e["display_ime_inset_overlap_editor_permille"])
+
+    def test_unknown_type_and_ambiguous_region_do_not_leak_or_imply_no_overlap(self):
+        e = self.describe(DISPLAY, """
+  mAttrs={com.sensitive.identity ty=SECRET_TITLE}
+  isOnScreen=true
+  isOnScreen=false
+  touchable region=unexpected sensitive syntax
+""")
+        self.assertEqual(e["kind"], "unknown")
+        self.assertIsNone(e["reported_on_screen"])
+        self.assertEqual(e["touchable_status"], "unknown")
+        self.assertIsNone(e["any_reported_touchable_rect_intersects_editor"])
+        self.assertNotIn("sensitive", json.dumps(e))
+        self.assertNotIn("SECRET_TITLE", json.dumps(e))
+
+    def test_distinguishes_empty_absent_ambiguous_and_outside_regions(self):
+        for suffix, expected, intersects in (
+            ("", "absent", None),
+            ("  touchable region=SkRegion()", "reported_empty", False),
+            ("  touchable region=SkRegion((-1,0,100,200))", "unknown", None),
+            ("  touchable region=SkRegion()\n  touchable region=SkRegion()", "unknown", None),
+        ):
+            with self.subTest(suffix=suffix):
+                e = self.describe(DISPLAY, "  mAttrs={ty=2011}\n" + suffix)
+                self.assertEqual(e["touchable_status"], expected)
+                self.assertEqual(e["any_reported_touchable_rect_intersects_editor"], intersects)
+
+    def test_does_not_link_separate_ime_dialog_to_display_ime_inset(self):
+        e = self.describe(DISPLAY, " mAttrs={ty=2012}\n mViewVisibility=0x4", ((0, 1000, 1000, 2000),))
+        self.assertEqual(e["kind"], "ime_dialog")
+        self.assertEqual(e["reported_view_visibility"], "invisible")
+        self.assertIsNone(e["display_ime_inset_overlap_editor_permille"])
+
+    def test_emits_only_intersecting_layers_and_bounds_observation_count(self):
+        r = describe_blocking_upper_layers(EDITOR, DISPLAY,
+            [((0, 0, 1000, 1000), "")] + [(DISPLAY, "")] * 10, ())
+        self.assertEqual(r["intersecting_frame_count"], 10)
+        self.assertEqual(len(r["observations"]), 8)
+        self.assertTrue(r["truncated"])

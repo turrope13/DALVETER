@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-          fetch-depth: 4
+          fetch-depth: 5
       - name: Confirm exact integration source and isolated harness paths
         shell: bash
         run: |
@@ -135,7 +135,7 @@ jobs:
           import time
           import xml.etree.ElementTree as ET
           import local_ai_068_profile_smoke as d
-          from safety_editor_geometry import assess_editor_bounds
+          from safety_editor_geometry import assess_editor_bounds, describe_blocking_upper_layers
 
           def record():
               (d.ROOT / "safety-editor.json").write_text(json.dumps(d.RESULT, indent=2) + "\n", encoding="utf-8")
@@ -181,7 +181,7 @@ jobs:
               return frame
 
 
-          def own_geometry():
+          def own_geometry(upper_observations=None):
               focus_dump = d.shell("dumpsys", "window", "displays")
               token, owner = exactly(re.findall(
                   r"(?m)^[ \t]*mCurrentFocus=Window\{([0-9a-f]+)\s+u0\s+([A-Za-z0-9_.]+)/", focus_dump),
@@ -216,6 +216,8 @@ jobs:
                       if not inside(overlay, viewport):
                           raise d.Blocked("overlay_outside_display")
                       upper_windows.append(overlay)
+                      if upper_observations is not None:
+                          upper_observations.append((overlay, layer))
               # Require measured screen bars, even if the dialog does not border them.
               ime = []
               bars = []
@@ -240,7 +242,8 @@ jobs:
 
 
           def editor_snapshot(require_focus=False, require_text=False):
-              geom = own_geometry()
+              upper_observations = []
+              geom = own_geometry(upper_observations)
               tree = d.smoke.hierarchy()
               if tree.get("rotation") != "0" or not d.has(tree, PROMPT):
                   raise d.Blocked("dialog_or_display_rotation_unconfirmed")
@@ -258,6 +261,9 @@ jobs:
               sample_key = "editor_bounds_post_tap" if require_focus else "editor_bounds_pre_tap"
               d.RESULT[sample_key] = evidence  # Allowlisted numbers/bools only, never raw XML/dumps or text.
               if not safe:
+                  if "upper_window_intersects_editor" in evidence["reasons"]:
+                      evidence["upper_layer_intersections"] = describe_blocking_upper_layers(
+                          box, viewport, upper_observations, ime)
                   raise d.Blocked("editor_clipped_or_overlaid")
               if require_focus and (not focused or len(ime) != 1 or not owns_ime):
                   raise d.Blocked("exact_editor_focus_or_ime_ownership_unproven")
