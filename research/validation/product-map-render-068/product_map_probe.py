@@ -1,5 +1,6 @@
 """Read-only evidence around the actual app; writes occur only through guest/SAF UI."""
 import hashlib
+from concurrent.futures import ThreadPoolExecutor
 import json
 import re
 import struct
@@ -62,8 +63,9 @@ def focused(expected):
         raise AssertionError("Wrong or ambiguous foreground window")
     return next(iter(packages))
 
-def app_tap(label):
-    root = ui.wait_for(lambda tree: ui.point(tree, label) is not None, 25, "product clickable node")
+def app_tap(label, required=None):
+    root = ui.wait_for(lambda tree: (required is None or required(tree)) and ui.point(tree, label) is not None,
+                       25, "product clickable node in expected window")
     coords = ui.point(root, label)
     assert coords is not None
     focused({APK_PACKAGE})
@@ -131,6 +133,62 @@ def assert_catalog_active(expected):
     stored = ui.adb("exec-out","run-as",APK_PACKAGE,"cat",f"files/offline-map-catalog/{mid}.map")
     assert hashlib.sha256(stored).hexdigest() == expected
     return mid
+
+EXPECTED_CATALOG = "Локальный каталог карт"
+ACTIVATE_TITLE = "Переключить офлайн-карту?"
+REMOVE_SELECTION = "Снять выбор офлайн-карты (без удаления)"
+
+def catalog_summary(root):
+    labels = ui.labels(root)
+    return {
+        "catalog": EXPECTED_CATALOG in labels,
+        "fixture": FIXTURE in labels,
+        "header_v5": any("Формат: Mapsforge binary v5" in v for v in labels),
+        "choose_enabled": ui.point(root, "Выбрать") is not None,
+        "activation_dialog": ACTIVATE_TITLE in labels,
+        "confirm_enabled": ui.point(root, "Переключить") is not None,
+        "deselect_visible": REMOVE_SELECTION in labels,
+        "active_card_visible": "Используется" in labels or any(" · АКТИВНА" in v for v in labels),
+    }
+
+def pending_activation(root):
+    labels = ui.labels(root)
+    return ACTIVATE_TITLE in labels and any(FIXTURE in v and "Будет активирован файл" in v for v in labels)
+
+def observe_active_catalog():
+    samples = []
+    deadline = time.monotonic() + 38
+    attempts = 0
+    while time.monotonic() < deadline:
+        focused({APK_PACKAGE})
+        root = ui.hierarchy()
+        sample = catalog_summary(root)
+        if not samples or sample != samples[-1]:
+            samples.append(sample)
+        if sample["catalog"] and not sample["activation_dialog"]:
+            if sample["active_card_visible"]:
+                record("active_catalog_samples", samples)
+                return True
+            if sample["deselect_visible"] and attempts < 3:
+                # The catalog has already responded; reveal its card only inside its own live viewport.
+                try:
+                    scroll_catalog()
+                except AssertionError:
+                    record("active_catalog_samples", samples)
+                    return False
+                attempts += 1
+        time.sleep(2)
+    record("active_catalog_samples", samples)
+    return False
+
+def observe_active_identity(expected):
+    deadline = time.monotonic() + 38
+    while time.monotonic() < deadline:
+        try:
+            return assert_catalog_active(expected)
+        except (AssertionError, KeyError, subprocess.SubprocessError, ValueError):
+            time.sleep(2)
+    return None
 
 def await_camera(mid,zoom):
     deadline = time.monotonic()+35
@@ -250,12 +308,26 @@ def main(expected):
     else:
         raise AssertionError("Import/header confirmation not obtained; no activation")
     record("saf_header_v5",True)
-    app_tap("Выбрать")
-    ui.wait_for(lambda root: "Переключить офлайн-карту?" in ui.labels(root),25)
-    app_tap("Переключить")
-    ui.wait_for(lambda root: "Используется" in ui.labels(root),25)
-    mid=assert_catalog_active(expected)
-    record("active_fixture",{"id":mid,"sha256":expected})
+    stage="select-verified-card"
+    app_tap("Выбрать", required=preview)
+    record("select_verified_card_tapped",True)
+    stage="activation-dialog-visible"
+    dialog=ui.wait_for(pending_activation,25,"own activation dialog naming exact synthetic fixture")
+    focused({APK_PACKAGE})
+    record("activation_dialog",catalog_summary(dialog))
+    stage="confirm-activation"
+    app_tap("Переключить", required=pending_activation)
+    record("confirm_activation_tapped",True)
+    stage="observe-active-ui-and-index"
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        identity = pool.submit(observe_active_identity, expected)
+        active_ui = observe_active_catalog()
+        mid = identity.result()
+    record("active_ui_confirmed",active_ui)
+    record("active_identity_confirmed",bool(mid))
+    if mid is not None:
+        record("active_fixture",{"id":mid,"sha256":expected})
+    assert active_ui and mid is not None, "Both active product card and identity are required"
     app_tap("Готово")
     stage="render-z14"
     z14=await_camera(mid,14)

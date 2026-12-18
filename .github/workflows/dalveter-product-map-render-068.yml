@@ -2,7 +2,7 @@ name: DALVETER verified synthetic product map on API35
 on:
   push:
     branches: [validation/dot-product-synthetic-map-render-068-20261218]
-    paths: ['.github/workflows/dalveter-product-map-render-068.yml']
+    paths: ['.github/workflows/dalveter-product-map-render-068.yml', 'research/validation/product-map-render-068/product_map_probe.py']
 permissions:
   contents: read
 jobs:
