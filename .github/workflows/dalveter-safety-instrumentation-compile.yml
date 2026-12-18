@@ -1,0 +1,54 @@
+name: DALVETER Safety instrumentation compile without packaging
+on:
+  push:
+    branches: [validation/dot-safety-instrumentation-compile-20261218]
+    paths: ['.github/workflows/dalveter-safety-instrumentation-compile.yml']
+permissions:
+  contents: read
+jobs:
+  compile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 4
+      - name: Pin scope and audit task graph
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 'e7e6a2ed5628e411d27f06879ef58e7dabae29a1'
+          test "$(git rev-parse HEAD~3)" = '176dea4444fcc759ffd82b7264cf90192a402e43'
+          test "$(git diff --name-only HEAD~3 HEAD)" = $'.github/workflows/dalveter-safety-instrumentation-compile.yml\napp/build.gradle.kts\napp/src/androidTest/java/ru/dikora/app/data/export/ExportImageDeviceCodecTest.kt\napp/src/androidTest/java/ru/dikora/app/ui/SafetyEditorDeviceTest.kt\ngradle/libs.versions.toml'
+          git diff --check HEAD~3 HEAD
+          mkdir -p instrumentation-evidence
+          git rev-parse HEAD~3 > instrumentation-evidence/app-source.txt
+          args=(--no-daemon --console=plain -PdalveterNativeAi=false :app:compileDebugAndroidTestKotlin)
+          bash gradlew "${args[@]}" --dry-run | tee instrumentation-evidence/task-graph.txt
+          grep -q '^:app:compileDebugAndroidTestKotlin SKIPPED$' instrumentation-evidence/task-graph.txt
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' instrumentation-evidence/task-graph.txt; then exit 1; fi
+          bash gradlew "${args[@]}"
+          printf 'compileDebugAndroidTestKotlin PASS; emulator NOT_RUN\n' > instrumentation-evidence/compilation.txt
+      - name: Check that no APK or bundle exists
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          printf 'No APK/AAB produced\n' > instrumentation-evidence/no-packages.txt
+      - name: Keep allowlisted compilation evidence
+        if: always() && !cancelled()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dalveter-safety-instrumentation-compile
+          path: |
+            instrumentation-evidence/app-source.txt
+            instrumentation-evidence/task-graph.txt
+            instrumentation-evidence/compilation.txt
+            instrumentation-evidence/no-packages.txt
+          retention-days: 4
