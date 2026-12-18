@@ -1,0 +1,65 @@
+name: DALVETER 057 Safety channel settings (source only)
+on:
+  push:
+    branches: [validation/dot-safety-channel-settings-057-20261218]
+    paths:
+      - 'app/src/test/java/ru/dikora/app/ui/SafetyChannelSettingsTest.kt'
+      - '.github/workflows/dalveter-safety-channel-settings-057-source.yml'
+      - 'app/src/main/java/ru/dikora/app/ui/screens/SafetyScreen.kt'
+      - 'app/src/main/java/ru/dikora/app/data/safety/SafetyReminderScheduler.kt'
+      - 'app/src/main/java/ru/dikora/app/data/weather/WeatherRepository.kt'
+permissions:
+  contents: read
+jobs:
+  safety-channel-settings-source-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: dalveter-gradle-mirror-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/*.gradle.kts', 'gradle/**', 'gradle.properties') }}
+      - name: Verify exact candidate and run focused Robolectric regression without packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          args=(--no-daemon --console=plain -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2)
+          tests=(:app:testDebugUnitTest --tests ru.dikora.app.ui.SafetyChannelSettingsTest)
+          bash gradlew "${args[@]}" "${tests[@]}" --dry-run | tee "$RUNNER_TEMP/safety-channel-settings-tasks.txt"
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/safety-channel-settings-tasks.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/safety-channel-settings-tasks.txt"; then
+            exit 1
+          fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          bash gradlew "${args[@]}" "${tests[@]}"
+      - name: Assert exact regression count and absence of APK/AAB
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          if test -d app/build; then
+            test -z "$(find app/build -type f \( -name '*.apk' -o -name '*.aab' \) -print -quit)"
+          fi
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          directory = Path("app/build/test-results/testDebugUnitTest")
+          for name, expected in [("SafetyChannelSettingsTest", 3)]:
+              root = ET.parse(directory / f"TEST-ru.dikora.app.ui.{name}.xml").getroot()
+              for case in root.iter("testcase"):
+                  if (failure := case.find("failure")) is not None:
+                      print(case.attrib.get("name"), "FAIL", failure.get("message", "")[:350])
+              assert int(root.attrib["tests"]) == expected
+              assert all(int(root.attrib[k]) == 0 for k in ("errors", "failures", "skipped"))
+              print(name, expected, "PASS; APK/AAB absent")
+          PY
