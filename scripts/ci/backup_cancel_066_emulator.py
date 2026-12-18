@@ -2,6 +2,7 @@
 """Exercise real Android document chooser cancellation without writing an archive."""
 import json
 import re
+import time
 from pathlib import Path
 
 import emulator_smoke as ui
@@ -43,12 +44,38 @@ def preview(root):
 def snapshot(root):
     return next(s for s in ui.labels(root) if s.startswith("Снимок:"))
 
+def offline_sample():
+    settings = {key: ui.adb("shell", "settings", "get", "global", key).decode().strip()
+                for key in ("airplane_mode_on", "wifi_on", "mobile_data")}
+    state = ui.adb("shell", "dumpsys", "connectivity").decode("utf-8", "replace")
+    defaults = re.findall(r"^\s*Active default network:\s*(.*?)\s*$", state, re.MULTILINE)
+    settings["unique_no_active_default_network"] = [s.strip() for s in defaults] == ["none"]
+    return settings
+
+def is_offline(sample):
+    return (sample["airplane_mode_on"] == "1" and sample["wifi_on"] == "0"
+            and sample["unique_no_active_default_network"])
+
+def enforce_offline():
+    ui.adb("shell", "cmd", "connectivity", "airplane-mode", "enable")
+    ui.adb("shell", "svc", "wifi", "disable")
+    ui.adb("shell", "svc", "data", "disable")
+    deadline = time.monotonic() + 40
+    consecutive = []
+    observed = None
+    while time.monotonic() < deadline:
+        observed = offline_sample()
+        consecutive = consecutive + [observed] if is_offline(observed) else []
+        if len(consecutive) == 2:
+            results["offline_samples_before_ui"] = consecutive
+            return
+        time.sleep(2)
+    results["last_offline_sample"] = observed
+    raise AssertionError("Effective offline state could not be verified twice")
+
 def run():
     ui.OUT.mkdir(exist_ok=True)
-    ui.configure_offline()
-    connectivity = ui.adb("shell", "dumpsys", "connectivity").decode("utf-8", "replace")
-    if not re.search(r"^\s*Active default network: none\s*$", connectivity, re.MULTILINE):
-        raise AssertionError("Offline active default network not confirmed")
+    enforce_offline()
     record("offline")
     ui.launch()
     guest = "Продолжить как гость"
@@ -79,6 +106,10 @@ def run():
     picker()
     cancel()
     record("second_cancel")
+    results["offline_sample_after_ui"] = offline_sample()
+    if not is_offline(results["offline_sample_after_ui"]):
+        raise AssertionError("Effective offline state changed during scenario")
+    record("offline_after_ui")
 
 if __name__ == "__main__":
     try:
