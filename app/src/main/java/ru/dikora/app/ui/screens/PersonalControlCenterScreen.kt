@@ -31,8 +31,6 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.*
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.FilterChip
 import ru.dikora.app.data.core.ControlSection
@@ -62,7 +60,6 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.ui.platform.LocalDensity
-import ru.dikora.app.ui.theme.DikoraFilterChip
 import ru.dikora.app.ui.theme.stackDikoraSection
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -105,7 +102,7 @@ internal fun PersonalControlCenterScreen(
     onBack: () -> Unit,
     journalRepository: ru.dikora.app.data.journal.JournalRepository? = null
 ) {
-    var sectionKey by rememberSaveable { mutableStateOf(ControlSection.ALL.name) }
+    var sectionKey by rememberControlCenterSectionKey()
     val section = controlSectionFromKey(sectionKey)
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp)) {
         Spacer(Modifier.height(8.dp))
@@ -116,9 +113,7 @@ internal fun PersonalControlCenterScreen(
                 onBack = onBack
             )
         Spacer(Modifier.height(20.dp))
-        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            ControlSection.entries.forEach { option -> DikoraFilterChip(selected = section == option, onClick = { sectionKey = option.name }, label = { Text(option.label) }) }
-        }
+        ControlCenterSectionMenu(section, onSelect = { sectionKey = it.name })
         Spacer(Modifier.height(12.dp))
         if (section.includes(ControlSection.OVERVIEW)) CenterSection("Личный обзор") {
             if (journalRepository != null) {
