@@ -18,6 +18,8 @@ python3 scripts/local/check-integrated-vectors.py
 python3 scripts/local/test_journal_sqlite_audit.py
 python3 scripts/local/test_journal_write_guards.py
 python3 scripts/local/test_restore_checkpoint.py
+python3 scripts/local/test_llama_backend_contract.py
+python3 scripts/local/test_superlab_ci_dedupe.py
 python3 research/test_workflow_policy.py -q
 bash -n scripts/local/arena-headless-env.sh
 bash -n scripts/local/check-restore-scoped-metadata.sh

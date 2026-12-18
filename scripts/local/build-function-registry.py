@@ -76,7 +76,54 @@ def main() -> None:
             "registry_status": "partially_works",
             "offline": "локально",
         },
+        {
+            "id": "SL-LLAMA-BACKEND",
+            "section": "Помощник",
+            "function": "LlamaCppRuntime fail-closed backend init before generate",
+            "screen": "AiAssistantScreen",
+            "implementation": "LlamaCppRuntime.initializeBackend/LocalLlmProvider.checkReadiness",
+            "android_status": "NOT_CONFIRMED",
+            "matrix_status": "Host source contract; JNI device NOT_RUN",
+            "registry_status": "requires_improvement",
+            "offline": "локально",
+        },
+        {
+            "id": "SL-CI-SUPERLAB-DEDUPE",
+            "section": "Сборка",
+            "function": "Super Lab Android CI: PR-only for arena/f693796a-dalveter",
+            "screen": "none",
+            "implementation": ".github/workflows/dalveter-super-lab-android.yml",
+            "android_status": "NOT_APPLICABLE",
+            "matrix_status": "Push trigger limited to arena/dalveter-super-lab-20261218",
+            "registry_status": "works",
+            "offline": "CI",
+        },
     ]
+    mentioned_stems = set()
+    for r in rows + extra:
+        screen = (r.get("screen") or "").split("/")[-1]
+        if screen.endswith(".kt"):
+            screen = screen[:-3]
+        if screen:
+            mentioned_stems.add(screen)
+    screens_dir = ROOT / "app/src/main/java/ru/dikora/app/ui/screens"
+    for path in sorted(screens_dir.glob("*.kt")):
+        stem = path.stem
+        if stem in mentioned_stems:
+            continue
+        extra.append(
+            {
+                "id": f"UI-{stem}",
+                "section": "Интерфейс",
+                "function": f"Экран/панель {stem} (инвентарь, без Android-подтверждения)",
+                "screen": stem,
+                "implementation": str(path.relative_to(ROOT)),
+                "android_status": "NOT_CONFIRMED",
+                "matrix_status": "Source present; device/UI NOT_RUN",
+                "registry_status": "requires_improvement",
+                "offline": "неизвестно",
+            }
+        )
     rows.extend(extra)
     out_json = ROOT / "research" / "FUNCTION_REGISTRY.json"
     out_tsv = ROOT / "research" / "FUNCTION_REGISTRY.tsv"

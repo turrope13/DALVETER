@@ -1,31 +1,25 @@
-# Master cycle — Super Lab + function registry
+# Master cycle — Llama fail-closed + registry expansion
 
 **Дата:** 2026-12-18  
-**HEAD before this cycle:** `7f3447e`  
 **Ветка:** `arena/f693796a-dalveter`  
-**PR:** https://github.com/turrope13/DALVETER/pull/436 (base `integration/dalveter-unified-dot-20261218`)
+**PR:** https://github.com/turrope13/DALVETER/pull/436
 
-## Archive vs product
+## Fixes
 
-`research/drive-backup-2026-12-18/DALVETER_backup_2026-12-18.zip` removed from HEAD. Provenance files stay. Outer ZIP remains on Drive and in git history `259dd25`. Not in `app/`.
+- `LlamaCppRuntime.initializeBackend()` fail-closed without native `.so`
+- `LocalLlmProvider.checkReadiness` / `runDiagnostics` refuse generate if backend init fails
+- Super Lab workflow push no longer lists `arena/f693796a-dalveter` (PR run covers the SHA)
 
-## Super Lab
+## Registry
 
-- `scripts/local/super-lab-session.sh` — branch pin + host python/shell (Kotlin optional)
-- `scripts/local/audit-open-pr-blobs.py` — fetched `origin/pr/*` vs HEAD
-- `scripts/local/build-function-registry.py` + `research/FUNCTION_REGISTRY.json|.tsv`
-- `development/SUPER_LAB.md`
+157 rows: FEATURE_MATRIX + super-lab extras + unmentioned `ui/screens` inventory.  
+Counts: requires_improvement 139, partially_works 12, works 5, not_working 1 (`DV-674900a77b` LLM).  
+Android device status not flipped.
 
-Host session: **SUPER_LAB_SESSION_HOST=PASS** (vectors 82, journal 12+11, restore 23, workflow policy 19/8 skip). Kotlin NOT_RUN.
+## Host
 
-## Parallel PRs vs HEAD
+SUPER_LAB_SESSION_HOST=PASS. Kotlin NOT_RUN.
 
-Older PRs 423–435 diverge because they lack super-lab files and later 422 safeguards. **Not wholesale merged.** Isolated missing hunks already on HEAD: GPX cancel, weather fail-closed, scoped codec, connect CR-EOF. Planner #434 not applied over `766f975`.
+## Constraints
 
-## Function registry
-
-79 rows from FEATURE_MATRIX + three super-lab items. Android device status remains NOT_CONFIRMED. Counts: requires_improvement 62, partially_works 12, works 4, not_working 1. This is not Android acceptance.
-
-## Actions
-
-Field reliability Android JVM (all) **PASS** on previous SHA. Super Lab compose/remainder were still running when this cycle started; a new push re-runs them.
+No APK/AAB, no Codex/Figma/DroidBridge, no `main`, ZIP not in product HEAD.

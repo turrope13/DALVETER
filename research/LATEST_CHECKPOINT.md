@@ -3,22 +3,20 @@
 **Дата:** 2026-12-18  
 **Ветка:** `arena/f693796a-dalveter`  
 **PR:** https://github.com/turrope13/DALVETER/pull/436  
-**База:** `integration/dalveter-unified-dot-20261218` (`b4a1bfc`)
+**База:** `integration/dalveter-unified-dot-20261218`
 
 ## Product
 
-- Verified PR #422 + ten super-lab commits (blobs matched `8a7056c`)
-- Backup ZIP **removed from HEAD**; Drive + git history `259dd25` keep bytes
-- `kotlin.coroutines.coroutineContext` import on GPX export cancellation path
+- LlamaCppRuntime fail-closed `initializeBackend()` before generate/diagnostics
+- Super Lab Android CI: no duplicate push on this Arena branch (PR-only)
+- Backup ZIP **not** in HEAD; Drive + git history `259dd25`
 
 ## Lab
 
 `bash scripts/local/super-lab-session.sh` → SUPER_LAB_SESSION_HOST=PASS  
-Registry: `research/FUNCTION_REGISTRY.tsv` (79 rows; Android NOT_CONFIRMED)
+New host contracts: `test_llama_backend_contract.py`, `test_superlab_ci_dedupe.py`  
+Registry: `research/FUNCTION_REGISTRY.tsv` (157 rows; Android NOT_CONFIRMED; LLM still `not_working`)
 
-## CI (previous SHA `7f3447e`)
+## Not claimed
 
-- research-tests, workflow-review, targeted-and-provenance, toolchain, Android JVM (all): PASS
-- Super Lab compose-sensitive / remainder: were IN_PROGRESS
-
-Kotlin host and device tests: NOT_RUN here. No APK/AAB. No `main` merge.
+Kotlin host and device tests: NOT_RUN (no JDK). No APK/AAB. No `main` merge.

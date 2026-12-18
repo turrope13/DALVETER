@@ -864,6 +864,16 @@ object LlamaCppRuntime {
         "Native runtime (.so) отсутствует: $loadError"
     }
 
+    /** Fail-closed backend init. Never throws when the .so is missing. */
+    fun initializeBackend(): Boolean {
+        if (!isNativeLoaded) return false
+        return try {
+            nativeInit("")
+        } catch (_: LinkageError) {
+            false
+        }
+    }
+
     external fun nativeInit(nativeLibDir: String): Boolean
     external fun nativeLoadModel(modelPath: String, nThreads: Int, nCtx: Int): Long
     external fun nativeCreateContext(modelPtr: Long, nCtx: Int, nThreads: Int): Long
@@ -955,6 +965,9 @@ class LocalLlmProvider(
         if (!LlamaCppRuntime.isRuntimeAvailable()) {
             return Result.failure(NativeRuntimeMissingException("Библиотека нативного инференса llama.cpp JNI (.so) не найдена на текущем устройстве/эмуляторе."))
         }
+        if (!LlamaCppRuntime.initializeBackend()) {
+            return Result.failure(NativeRuntimeMissingException("Не удалось инициализировать backend llama.cpp. Генерация недоступна."))
+        }
         return Result.success(Unit)
     }
 
@@ -972,6 +985,7 @@ class LocalLlmProvider(
         val integrity = if (installed) modelManager.verifyIntegrity(activeModel) else false
         val runtimeOk = LlamaCppRuntime.isRuntimeAvailable()
         val runtimeStatus = LlamaCppRuntime.getRuntimeStatus()
+        val backendOk = runtimeOk && LlamaCppRuntime.initializeBackend()
 
         val failure = when {
             !abiSupported -> "Неподдерживаемый процессор ($abi). Требуется 64-битный arm64-v8a."
@@ -979,6 +993,7 @@ class LocalLlmProvider(
             !installed -> "Файл весов Qwen2.5 GGUF не установлен на устройстве."
             !integrity -> "Повреждён файл модели (контрольная сумма SHA-256 не совпадает)."
             !runtimeOk -> "Native-библиотека llama.cpp JNI (.so) не загружена в процесс ОС ($runtimeStatus)."
+            !backendOk -> "Native-библиотека загружена, но backend llama.cpp не инициализировался."
             else -> null
         }
 

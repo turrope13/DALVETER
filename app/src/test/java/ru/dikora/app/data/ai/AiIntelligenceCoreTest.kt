@@ -1028,6 +1028,7 @@ class AiIntelligenceCoreTest {
         assertFalse(LlamaCppRuntime.isRuntimeAvailable())
         val status = LlamaCppRuntime.getRuntimeStatus()
         assertTrue(status.contains("отсутствует") || status.contains("активен"))
+        assertFalse(LlamaCppRuntime.initializeBackend())
     }
 
     @Test
