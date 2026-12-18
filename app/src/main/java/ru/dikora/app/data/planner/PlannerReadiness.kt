@@ -63,11 +63,15 @@ fun assessPlannerReadiness(
     states: Map<PlannerGearPreparationKey, PlannerGearPreparationState>,
 ): PlannerReadiness {
     val refs = resolvePlannerGearReferences(plan, kits, items.map { it.id })
-    val stocked = items.groupingBy { it.id }.eachCount()
-        .filter { (id, count) -> id.isNotBlank() && count == 1 }
-        .keys
-        .filter { id -> items.singleOrNull { it.id == id }?.quantity?.let { it > 0 } == true }
-        .toSet()
+    val seen = hashSetOf<String>()
+    val stocked = linkedSetOf<String>()
+    for (item in items) {
+        val id = item.id
+        if (id.isBlank()) continue
+        // Every duplicate is ambiguous, including an out-of-stock or identical row.
+        if (!seen.add(id)) stocked.remove(id)
+        else if (item.quantity > 0) stocked.add(id)
+    }
     return assessPlannerReadiness(plan, refs.expectedIds, stocked, states, refs.unresolvedKitIds.size)
 }
 

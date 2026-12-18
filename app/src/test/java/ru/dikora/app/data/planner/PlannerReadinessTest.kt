@@ -2,6 +2,10 @@ package ru.dikora.app.data.planner
 
 import org.junit.Assert.*
 import org.junit.Test
+import ru.dikora.app.data.gear.GearCategory
+import ru.dikora.app.data.gear.GearCondition
+import ru.dikora.app.data.gear.GearDirection
+import ru.dikora.app.data.gear.GearItem
 import ru.dikora.app.data.gear.GearKit
 
 class PlannerReadinessTest {
@@ -105,5 +109,60 @@ class PlannerReadinessTest {
         assertEquals(1, result.totalGear)
         assertEquals(100, result.percent)
         assertTrue(result.isPreparationComplete)
+    }
+
+    private fun item(id: String, quantity: Int = 1) = GearItem(
+        id = id, name = "Synthetic", category = GearCategory.OTHER, direction = GearDirection.UNIVERSAL,
+        photoFileName = null, brand = null, model = null, purchasedAt = null,
+        condition = GearCondition.entries.first(), cost = null, quantity = quantity,
+        description = "", notes = "", createdAt = 1L, updatedAt = 1L,
+    )
+
+    @Test
+    fun inventoryIsScannedLinearlyRegardlessOfCatalogSize() {
+        val counts = listOf(128, 1024).map { size ->
+            val rows = List(size) { item("item-$it") }
+            var reads = 0
+            val instrumented = object : AbstractList<GearItem>() {
+                override val size: Int get() = rows.size
+                override fun get(index: Int): GearItem {
+                    reads++
+                    return rows[index]
+                }
+            }
+            val result = assessPlannerReadiness(
+                plan().copy(gearKitIds = listOf("kit")),
+                listOf(GearKit("kit", "Kit", listOf("item-1", "item-${size - 1}"), false)),
+                instrumented,
+                mapOf(PlannerGearPreparationKey("p", "item-1") to PlannerGearPreparationState(isPacked = true)),
+            )
+            assertEquals(2, result.totalGear)
+            assertEquals(1, result.packedGear)
+            assertEquals(50, result.percent)
+            assertTrue(result.missingGearIds.isEmpty())
+            size to reads
+        }
+        println("Planner inventory reads: $counts")
+        assertTrue("Inventory exceeded a fixed number of passes: $counts", counts.all { (size, reads) -> reads <= size * 3 })
+    }
+
+    @Test
+    fun stockedInventoryRefusesEveryDuplicateAndPreservesMissingReferenceOrder() {
+        val requested = listOf("missing", "dup", "stocked", "empty", " ", "identical")
+        val duplicate = item("identical")
+        val rows = listOf(item("dup", 0), item("dup"), item("stocked"), item("empty", 0), item(" "), duplicate, duplicate)
+        val states = requested.associate { PlannerGearPreparationKey("p", it) to PlannerGearPreparationState(isPacked = true) }
+        for (order in listOf(rows, rows.reversed())) {
+            val result = assessPlannerReadiness(
+                plan().copy(gearKitIds = listOf("kit")),
+                listOf(GearKit("kit", "Kit", requested, false)),
+                order,
+                states,
+            )
+            assertEquals(listOf("missing", "dup", "empty", " ", "identical"), result.missingGearIds.toList())
+            assertEquals(6, result.totalGear)
+            assertEquals(1, result.packedGear)
+            assertFalse(result.isPreparationComplete)
+        }
     }
 }
