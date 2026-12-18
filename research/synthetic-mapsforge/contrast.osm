@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6" generator="DALVETER synthetic fixture (no real geographic data)">
+  <bounds minlat="-0.012" minlon="-145.012" maxlat="0.012" maxlon="-144.988"/>
+  <node id="1" version="1" lat="-0.011" lon="-145.011"/>
+  <node id="2" version="1" lat="-0.011" lon="-144.989"/>
+  <node id="3" version="1" lat="0.011" lon="-144.989"/>
+  <node id="4" version="1" lat="0.011" lon="-145.011"/>
+  <node id="5" version="1" lat="-0.009" lon="-145.009"/>
+  <node id="6" version="1" lat="-0.003" lon="-145.008"/>
+  <node id="7" version="1" lat="0.004" lon="-145.01"/>
+  <node id="8" version="1" lat="0.009" lon="-145.005"/>
+  <node id="9" version="1" lat="-0.008" lon="-144.997"/>
+  <node id="10" version="1" lat="-0.007" lon="-144.991"/>
+  <node id="11" version="1" lat="0.005" lon="-144.99"/>
+  <node id="12" version="1" lat="0.009" lon="-144.995"/>
+  <way id="101" version="1">
+    <nd ref="1"/>
+    <nd ref="2"/>
+    <nd ref="3"/>
+    <nd ref="4"/>
+    <nd ref="1"/>
+    <tag k="landuse" v="grass"/>
+  </way>
+  <way id="102" version="1">
+    <nd ref="5"/>
+    <nd ref="6"/>
+    <nd ref="7"/>
+    <nd ref="8"/>
+    <tag k="highway" v="motorway"/>
+  </way>
+  <way id="103" version="1">
+    <nd ref="9"/>
+    <nd ref="10"/>
+    <nd ref="11"/>
+    <nd ref="12"/>
+    <nd ref="9"/>
+    <tag k="natural" v="water"/>
+  </way>
+</osm>
