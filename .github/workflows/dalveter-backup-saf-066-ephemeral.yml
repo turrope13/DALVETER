@@ -18,12 +18,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-          fetch-depth: 3
+          fetch-depth: 4
       - name: Confirm pinned source parent
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD^^)" = '2f8e4a906f6923b7867f5abc5ce80ee7bcafa6c6'
-          diff -u <(printf '%s\n' '.github/workflows/dalveter-backup-saf-066-ephemeral.yml' 'scripts/ci/backup_cancel_066_emulator.py') <(git diff --name-only HEAD^^ HEAD)
+          test "$(git rev-parse HEAD^^^)" = '2f8e4a906f6923b7867f5abc5ce80ee7bcafa6c6'
+          diff -u <(printf '%s\n' '.github/workflows/dalveter-backup-saf-066-ephemeral.yml' 'scripts/ci/backup_cancel_066_emulator.py') <(git diff --name-only HEAD^^^ HEAD)
       - name: Test UI selector logic
         run: python3 -m unittest discover -s scripts/ci -p test_emulator_smoke.py -v
       - name: Check KVM and SDK availability
@@ -71,72 +71,7 @@ jobs:
           set -euo pipefail
           test -z "$(find . -type f \( -name '*.apk' -o -name '*.aab' \) -print -quit)"
           bash gradlew --no-daemon -PdalveterNativeAi=false :app:assembleDebug --dry-run | tee "$RUNNER_TEMP/backup-ephemeral-graph.txt"
-          grep -q '^:app:assembleDebug SKIPPED          apk=app/build/outputs/apk/debug/app-debug.apk
-          test -f "$apk"
-          bt="$ANDROID_HOME/build-tools/35.0.0"
-          "$bt/apksigner" verify --print-certs "$apk" | grep -E '^Signer #1 certificate (DN|SHA-256 digest):' > emulator-evidence/debug-signature.txt
-          "$bt/aapt" dump badging "$apk" | grep '^package:' > emulator-evidence/apk-package-version.txt
-          grep -F "name='ru.dikora.app'" emulator-evidence/apk-package-version.txt
-          git rev-parse HEAD HEAD^^ > emulator-evidence/commit.txt
-          sha256sum "$apk" > emulator-evidence/apk-sha256.txt
-          test -z "$(find app/build -type f -name '*.aab' -print -quit)"
-      - name: Boot clean Android 35 emulator
-        timeout-minutes: 8
-        run: |
-          set -euo pipefail
-          export ANDROID_AVD_HOME="$RUNNER_TEMP/dalveter-avd"
-          mkdir -p "$ANDROID_AVD_HOME"
-          echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME" >> "$GITHUB_ENV"
-          printf 'no\n' | avdmanager create avd --force --name dalveter-smoke --package 'system-images;android-35;google_apis;x86_64'
-          nohup emulator -avd dalveter-smoke -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -accel on -memory 3072 -cores 2 > "$RUNNER_TEMP/emulator.log" 2>&1 < /dev/null &
-          adb start-server
-          deadline=$((SECONDS + 360))
-          while (( SECONDS < deadline )); do
-            if [[ "$(timeout 10 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)" == 1 ]]; then break; fi
-            sleep 5
-          done
-          test "$(timeout 10 adb shell getprop sys.boot_completed | tr -d '\r')" = 1
-          adb shell input keyevent 82
-          adb shell wm size 1080x2400
-          adb shell wm density 440
-          adb shell settings put global window_animation_scale 0
-          adb shell settings put global transition_animation_scale 0
-          adb shell settings put global animator_duration_scale 0
-          mkdir -p emulator-evidence
-          adb install app/build/outputs/apk/debug/app-debug.apk | tee emulator-evidence/install.txt
-          grep -Fx 'Success' emulator-evidence/install.txt
-          adb shell getprop ro.build.version.sdk > emulator-evidence/api.txt
-      - name: Verify offline backup preview and two real SAF cancellations
-        timeout-minutes: 10
-        run: python3 scripts/ci/backup_cancel_066_emulator.py
-      - name: Erase debug package and clean emulator
-        if: always()
-        run: |
-          set -euo pipefail
-          timeout 20 adb uninstall ru.dikora.app >/dev/null 2>&1 || true
-          timeout 20 adb emu kill >/dev/null 2>&1 || true
-          rm -rf -- app/build "$RUNNER_TEMP/dalveter-avd"
-          test -z "$(find "$GITHUB_WORKSPACE" -type f \( -name '*.apk' -o -name '*.aab' \) -print -quit)"
-          mkdir -p emulator-evidence
-          printf 'PASS: no APK/AAB remains in workspace\n' > emulator-evidence/cleanup.txt
-      - name: Upload allowlisted text receipts only
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: DALVETER-066-backup-SAF-text-receipts
-          path: |
-            emulator-evidence/commit.txt
-            emulator-evidence/apk-sha256.txt
-            emulator-evidence/apk-package-version.txt
-            emulator-evidence/debug-signature.txt
-            emulator-evidence/install.txt
-            emulator-evidence/api.txt
-            emulator-evidence/offline-settings.json
-            emulator-evidence/backup-saf-cancel.json
-            emulator-evidence/cleanup.txt
-          retention-days: 3
-          if-no-files-found: warn
- "$RUNNER_TEMP/backup-ephemeral-graph.txt"
+          grep -q '^:app:assembleDebug SKIPPED$' "$RUNNER_TEMP/backup-ephemeral-graph.txt"
           if grep -Eiq '^:[^ ]*:(assemble[^ ]*(Release|AndroidTest)[^ ]*|bundle(Debug|Release)|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Release|AndroidTest)[^ ]*)[[:space:]]' "$RUNNER_TEMP/backup-ephemeral-graph.txt"; then
             exit 1
           fi
@@ -147,7 +82,7 @@ jobs:
           "$bt/apksigner" verify --print-certs "$apk" | grep -E '^Signer #1 certificate (DN|SHA-256 digest):' > emulator-evidence/debug-signature.txt
           "$bt/aapt" dump badging "$apk" | grep '^package:' > emulator-evidence/apk-package-version.txt
           grep -F "name='ru.dikora.app'" emulator-evidence/apk-package-version.txt
-          git rev-parse HEAD HEAD^^ > emulator-evidence/commit.txt
+          git rev-parse HEAD HEAD^^^ > emulator-evidence/commit.txt
           sha256sum "$apk" > emulator-evidence/apk-sha256.txt
           test -z "$(find app/build -type f -name '*.aab' -print -quit)"
       - name: Boot clean Android 35 emulator
