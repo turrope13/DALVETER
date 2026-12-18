@@ -1,3 +1,9 @@
+# DALVETER 3.0-058 · №065 проверен, №066 открыт
+
+[Доказательства и продолжение](reports/2026-12-18_DALVETER_AUTONOMY_3_058.md). №065: 1661 PASS / 1 SKIP, Lint без ошибок. [№066](https://github.com/turrope13/DALVETER/actions/runs/50224648800) ждёт общего CI. APK/AAB не создавались.
+
+---
+
 # DALVETER 3.0-057 · №065 подтверждён общим CI
 
 [Доказательства и продолжение](reports/2026-12-18_DALVETER_AUTONOMY_3_057.md). №065: 1661 PASS / 1 SKIP, Lint без ошибок. #398 отдельно: новый тест GPX пока не прошёл. APK/AAB не создавались.

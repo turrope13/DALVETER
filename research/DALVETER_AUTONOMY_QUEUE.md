@@ -1,3 +1,7 @@
+## Кандидат №066 опубликован на базе №065
+
+- Exact `e0727b91c6a8b61ec70ddbcbfa3bd59413032305`, [#401](https://github.com/turrope13/DALVETER/pull/401), [CI](https://github.com/turrope13/DALVETER/actions/runs/50224648800) pending. Точные доноры #398 и #400, по 3/3 целевых проверки. Повышать только после общего PASS.
+
 ## Проверенная база №065
 
 - Exact `851b7f36fc6ade24fa05c1adf2c09efc628f2b00`, [#399](https://github.com/turrope13/DALVETER/pull/399), [CI](https://github.com/turrope13/DALVETER/actions/runs/50221772060) 1661 PASS / 1 SKIP.
