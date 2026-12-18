@@ -50,10 +50,8 @@ class AiRepository(
         snapshot.copy(conversations = listOf(fresh) + snapshot.conversations)
     }
 
-    fun deleteConversation(id: String): AiWriteResult = storage.update { snapshot ->
-        require(snapshot.conversations.count { it.id == id } == 1) { "Диалог не найден или его ID неоднозначен." }
-        snapshot.copy(conversations = snapshot.conversations.filterNot { it.id == id })
-    }
+    fun deleteConversation(expected: AiConversation): AiWriteResult =
+        deleteConfirmedLocalAiConversation(storage, expected)
 
     fun clearConversationContext(id: String): AiWriteResult = storage.update { snapshot ->
         val conversation = snapshot.conversations.singleOrNull { it.id == id } ?: error("Диалог не найден.")
@@ -496,3 +494,11 @@ internal fun dismissLocalAiActionDraft(storage: AiStorage, conversationId: Strin
         is AiWriteResult.Failure -> Result.failure(IllegalStateException(receipt.message))
     }
 }
+
+/** Unrelated preferences do not invalidate a confirmation; changed target data does. */
+internal fun deleteConfirmedLocalAiConversation(storage: AiStorage, expected: AiConversation): AiWriteResult =
+    storage.update { snapshot ->
+        val current = snapshot.conversations.singleOrNull { it.id == expected.id }
+        require(current == expected) { "Диалог изменился или уже удалён. Проверь историю и подтверди удаление заново." }
+        snapshot.copy(conversations = snapshot.conversations.filterNot { it.id == expected.id })
+    }
