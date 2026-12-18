@@ -137,6 +137,21 @@ class ConfiguredAndroidWorkflowPolicyTests(unittest.TestCase):
         doc["jobs"]["other"] = doc["jobs"].pop("android-native")
         self.assertIn("other: direct Gradle invocation not allowed in source lab", inspect(doc, self.native))
 
+    def test_super_lab_exact_source_commands_pass(self):
+        name = "dalveter-super-lab-android.yml"
+        self.assertEqual([], inspect(self.load_checked_in(name), name))
+
+    def test_super_lab_compile_rejects_packaging_and_removal_of_gate(self):
+        name = "dalveter-super-lab-android.yml"
+        for replacement in (
+            lambda run: run.replace(":app:compileDebugUnitTestKotlin", ":app:assembleDebug"),
+            lambda run: run.replace("-I gradle/verify-no-packaging.init.gradle ", ""),
+        ):
+            doc = self.load_checked_in(name)
+            step = next(s for s in doc["jobs"]["compile-kotlin"]["steps"] if s.get("id") == "compile")
+            step["run"] = replacement(step["run"])
+            self.assertTrue(any(issue.startswith("compile-kotlin:") for issue in inspect(doc, name)))
+
     def test_super_lab_is_scoped_and_cannot_add_packaging(self):
         name = "dalveter-super-lab-android.yml"
         doc = self.load_checked_in(name)
