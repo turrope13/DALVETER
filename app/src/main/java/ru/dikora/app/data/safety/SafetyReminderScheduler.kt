@@ -10,6 +10,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
+import android.provider.Settings
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
@@ -29,6 +30,9 @@ class SafetyReminderScheduler(private val context: Context) {
         if (channel != null && channel.importance == NotificationManager.IMPORTANCE_NONE) return false
         return true
     }
+
+    internal fun reminderNotificationSettingsIntent(): Intent =
+        Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, appContext.packageName)
 
     fun schedule(plan: SafetyPlan): SafetyReminderState =
         SafetyReminderReconciler.scheduleCurrent(plan,
