@@ -1474,6 +1474,24 @@ private fun PlannerDetailLine(label: String, value: String) {
     }
 }
 
+internal enum class PlannerDismissAction { Wait, Close, ConfirmDiscard }
+
+internal fun plannerDismissAction(saving: Boolean, dirty: Boolean): PlannerDismissAction = when {
+    saving -> PlannerDismissAction.Wait
+    dirty -> PlannerDismissAction.ConfirmDiscard
+    else -> PlannerDismissAction.Close
+}
+
+@Composable
+internal fun PlannerKeepEditingAction(onClick: () -> Unit) {
+    TextButton(onClick = onClick) { Text("Продолжить редактирование") }
+}
+
+@Composable
+internal fun PlannerDiscardEditingAction(enabled: Boolean, onClick: () -> Unit) {
+    TextButton(onClick = onClick, enabled = enabled) { Text("Не сохранять") }
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun PlannerPlanEditorDialog(
@@ -1522,8 +1540,10 @@ internal fun PlannerPlanEditorDialog(
     val originalFingerprint = rememberSaveable(initial?.id) { draftFingerprint }
     var confirmDiscard by rememberSaveable(initial?.id) { mutableStateOf(false) }
     val requestDismiss: () -> Unit = {
-        if (!saving) {
-            if (draftFingerprint == originalFingerprint) onDismiss() else confirmDiscard = true
+        when (plannerDismissAction(saving, draftFingerprint != originalFingerprint)) {
+            PlannerDismissAction.Wait -> Unit
+            PlannerDismissAction.Close -> onDismiss()
+            PlannerDismissAction.ConfirmDiscard -> confirmDiscard = true
         }
     }
 
@@ -1640,8 +1660,8 @@ internal fun PlannerPlanEditorDialog(
         onDismissRequest = { confirmDiscard = false },
         title = { Text("Закрыть без сохранения?") },
         text = { Text("Изменения плана ещё не сохранены.") },
-        confirmButton = { TextButton(onClick = { confirmDiscard = false }) { Text("Продолжить редактирование") } },
-        dismissButton = { TextButton(onClick = { confirmDiscard = false; onDismiss() }, enabled = !saving) { Text("Не сохранять") } }
+        confirmButton = { PlannerKeepEditingAction { confirmDiscard = false } },
+        dismissButton = { PlannerDiscardEditingAction(enabled = !saving) { confirmDiscard = false; onDismiss() } }
     )
     if (showDatePicker) {
         val zone = remember { ZoneId.systemDefault() }
