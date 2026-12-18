@@ -23,9 +23,10 @@ jobs:
         run: |
           set -euo pipefail
           verified='5ff1e934996712b07248fb018af50e535a16e968'
-          test "$(git rev-parse HEAD^^)" = "$verified"
+          test "$(git rev-parse HEAD^^)" = '4130a5a25f5b2ce39722e6fb3b96870bf84bb04e'
+          git merge-base --is-ancestor "$verified" HEAD
           test "$(git rev-parse HEAD:app)" = "$(git rev-parse "$verified":app)"
-          diff -u <(printf '%s\n' '.github/workflows/dalveter-journal-restart-068-ephemeral.yml' 'scripts/ci/journal_restart_068_emulator.py') <(git diff --name-only "$verified" HEAD)
+          diff -u <(printf '%s\n' '.github/workflows/dalveter-journal-restart-068-ephemeral.yml' 'research/reports/2026-12-18_ANDROID35_JOURNAL_RESTART_068.md' 'scripts/ci/journal_restart_068_emulator.py') <(git diff --name-only "$verified" HEAD)
       - name: Test UI selector logic
         run: python3 -m unittest discover -s scripts/ci -p test_emulator_smoke.py -v
       - name: Check KVM and SDK availability
