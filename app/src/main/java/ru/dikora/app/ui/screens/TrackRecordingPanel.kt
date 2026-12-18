@@ -44,6 +44,7 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlin.coroutines.coroutineContext
 import ru.dikora.app.data.GpsLocationProvider
 import ru.dikora.app.data.PlaceCoordinates
 import ru.dikora.app.data.map.PersonalTrackEntry

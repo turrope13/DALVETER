@@ -1,35 +1,18 @@
-# Google Drive backup mirrored to GitHub
+# Google Drive backup — provenance only (not in the product tree)
 
-**Дата зеркалирования:** 2026-12-18  
-**Ветка:** `arena/f693796a-dalveter`  
-**PR:** https://github.com/turrope13/DALVETER/pull/436
+**PR:** https://github.com/turrope13/DALVETER/pull/436  
+**Ветка:** `arena/f693796a-dalveter`
 
-## Outer ZIP (Drive → workspace)
+The 53 MiB outer ZIP is **not** part of the application product. It was removed from HEAD so review diffs stay source-sized. Bytes remain:
 
-| Поле | Значение |
-|---|---|
-| Drive file | `DALVETER_backup_2026-12-18.zip` |
-| Drive id | `1Ey_VknzJKOK95Vudgo26ToN3vurkxsjP` |
-| Bytes | 53330910 |
-| SHA-256 | `448b785142968142c6a910617c358875ce4c0b07594080d9a09343690790c798` |
-| Drive view | https://drive.google.com/file/d/1Ey_VknzJKOK95Vudgo26ToN3vurkxsjP/view?usp=drivesdk |
+- Google Drive `1Ey_VknzJKOK95Vudgo26ToN3vurkxsjP` SHA-256 `448b785142968142c6a910617c358875ce4c0b07594080d9a09343690790c798`
+- Git history of this branch at `259dd25` (`research/drive-backup-2026-12-18/DALVETER_backup_2026-12-18.zip`)
+- Draft tag `arena-drive-backup-2026-12-18` (asset upload to uploads.github.com failed from the sandbox)
 
-SHA-256 повторно посчитан после download и совпал с Drive `sha256Checksum` и с заявленным в предыдущей сессии.
+## Kept in git (small)
 
-Полный zip сохранён в git на этой ветке как `DALVETER_backup_2026-12-18.zip` (53 MiB; GitHub предупреждает выше 50 MiB, hard limit 100 MiB). Draft GitHub Release `arena-drive-backup-2026-12-18` создан, но загрузка asset на `uploads.github.com` из этой среды получила EOF — байты зеркала поэтому в git.
+- `README.md`, `SHA256SUMS.txt` — inner artifact checksums
+- `local-commits.txt` — ten super-lab commit ids
+- `local-commits.patch` — format-patch vs `origin/pr/422`
 
-## Extracted into this directory (git)
-
-Проверены SHA-256 из вложенного `SHA256SUMS.txt`:
-
-- `README.md`
-- `SHA256SUMS.txt`
-- `local-commits.txt` — 10 коммитов супер-лаба на базе `origin/pr/422`
-- `local-commits.patch` — `git format-patch --stdout --binary origin/pr/422..HEAD`
-
-Не распаковывались в рабочее дерево и не применялись:
-
-- `source-head.zip` (git archive HEAD супер-лаба)
-- `local-history.bundle`
-
-Они остаются внутри outer ZIP / Release asset. Не накатывать patch на `arena/f693796a-dalveter`: другая база (`main` `8ebff2b`, не `origin/pr/422`).
+Do not copy the ZIP into `app/`. Do not treat history blob as an Android acceptance artifact.
