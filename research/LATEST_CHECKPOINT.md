@@ -1,3 +1,9 @@
+# DALVETER 3.0-047 · №060 подготовлен, база №058
+
+[Состав, точный SHA и порядок продолжения](reports/2026-12-18_DALVETER_AUTONOMY_3_047.md). №060 не запускать без общего PASS №059. APK/AAB не создавались.
+
+---
+
 # DALVETER 3.0-046 · №058 проверен, №059 открыт
 
 [Доказательства и продолжение](reports/2026-12-18_DALVETER_AUTONOMY_3_046.md). №058: 1644 PASS / 1 SKIP, 0 ошибок Lint. [№059](https://github.com/turrope13/DALVETER/pull/387) ещё в общем CI. APK/AAB не создавались.
