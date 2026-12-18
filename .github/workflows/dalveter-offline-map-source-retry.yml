@@ -19,7 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          fetch-depth: 2
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
         with:
@@ -54,7 +54,7 @@ jobs:
           if os.environ["PHASE"] == "red":
               assert f is not None, "expected the absent-button regression"
               reason = f.get("message", "")
-              assert "Повторить чтение офлайн-карты" in reason and "assertIsDisplayed" in reason, reason
+              assert "Повторить чтение офлайн-карты" in reason and "Retry button missing" in reason, reason
               print("RED: absent offline retry button reproduced")
           else:
               assert f is None, (f.get("message") if f is not None else "")
