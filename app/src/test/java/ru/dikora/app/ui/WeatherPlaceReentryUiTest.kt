@@ -66,6 +66,65 @@ class WeatherPlaceReentryUiTest {
         assertEquals(caches, storage.saved.forecasts)
     }
 
+    @Test fun mapChipSelectionSurvivesColdReentryAfterClockRollback() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val olderChoice = WeatherLocation(id = "other", name = "Прежний город", lastUsedAt = 4_102_444_800_000L)
+        val place = ru.dikora.app.data.PlaceEntry("map-recency", "Тестовая точка MAP", "", 1L,
+            latitude = 0.0, longitude = 20.0)
+        val savedMap = WeatherLocation(id = "weather-map-recency", name = place.name, mapPlaceId = place.id,
+            latitude = place.latitude, longitude = place.longitude, lastUsedAt = 1L)
+        val storage = fixtureStorage(listOf(olderChoice, savedMap))
+        val entry = mutableIntStateOf(0)
+        val chip = "Тестовая точка MAP"
+        compose.setContent { key(entry.intValue) {
+            val repository = androidx.compose.runtime.remember {
+                WeatherRepository(storage, WeatherPhotoStore(context))
+            }
+            DikoraTheme(darkTheme = false) {
+                WeatherScreen(repository, listOf(place), null, emptyList(), emptyList(),
+                    onOpenMapPlace = {}, onBack = {})
+            }
+        } }
+        awaitText(chip)
+        compose.onNode(hasText(chip) and isSelectable()).assertIsNotSelected()
+        compose.onNode(hasText(chip) and isSelectable()).performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNode(hasText(chip) and isSelectable()).assertIsSelected()
+        compose.runOnIdle { entry.intValue++ }
+        compose.waitUntil(timeoutMillis = 10_000L) {
+            compose.onAllNodes(hasText(chip) and isSelected()).fetchSemanticsNodes().size == 1
+        }
+        assertEquals(savedMap.id, storage.saved.locations.first().id)
+        assertEquals(olderChoice, storage.saved.locations.single { it.id == olderChoice.id })
+    }
+
+    @Test fun namedAndGpsSavesRankAheadOfAnUnrelatedFutureTimestamp() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val other = WeatherLocation(id = "other", name = "Прежний город", lastUsedAt = 4_102_444_800_000L)
+        val storage = fixtureStorage(listOf(other))
+        val repository = WeatherRepository(storage, WeatherPhotoStore(context))
+        val named = repository.saveNamedPlace("Новый город") as WeatherWriteResult.Updated
+        val city = named.snapshot.locations.first()
+        assertEquals("Новый город", city.name)
+        val gps = repository.saveGpsPlace(12.34567, -34.56789) as WeatherWriteResult.Updated
+        val point = gps.snapshot.locations.first()
+        assertEquals("Текущая точка", point.name)
+        assertEquals(12.3457, point.latitude!!, 0.0)
+        assertEquals(-34.5679, point.longitude!!, 0.0)
+        assertEquals(city, gps.snapshot.locations[1])
+        assertEquals(other, gps.snapshot.locations[2])
+    }
+
+    private class FixtureStorage(locations: List<WeatherLocation>) : WeatherStorage {
+        @Volatile var saved = WeatherSnapshot(locations = locations)
+        override fun load(): WeatherLoadResult = WeatherLoadResult.Success(saved.locations, saved.observations, saved.forecasts)
+        override fun update(transform: (WeatherSnapshot) -> WeatherSnapshot): WeatherWriteResult {
+            saved = transform(saved)
+            return WeatherWriteResult.Updated(saved)
+        }
+    }
+
+    private fun fixtureStorage(locations: List<WeatherLocation>) = FixtureStorage(locations)
+
     private fun awaitText(text: String) {
         compose.waitUntil(timeoutMillis = 10_000L) {
             compose.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()
