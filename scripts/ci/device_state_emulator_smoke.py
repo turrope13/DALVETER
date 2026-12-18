@@ -90,8 +90,9 @@ def pid():
     return int(result.stdout.strip())
 
 def go_home():
-    # The target home item can be visible in the bottom bar on every destination.
-    switch_tab("Главная")
+    # DikoraApp hides its bottom navigation while showPlanner is true.
+    # Return through Planner's own DikoraModuleHeader toolbar.
+    tap("Назад")
     wait(ui.home, "home")
 
 def planner():
@@ -181,6 +182,7 @@ def run():
     phase = "dark_theme"
     # Confirm the setting through app UI, not Android's global night setting alone.
     shell("settings", "put", "system", "font_scale", "1.0")
+    go_home()
     switch_tab("Профиль")
     wait(lambda t: ui.theme(t, False), "light theme in profile")
     tap("Тёмная тема")

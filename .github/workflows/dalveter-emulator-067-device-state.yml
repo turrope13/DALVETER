@@ -18,15 +18,16 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-          fetch-depth: 2
+          fetch-depth: 3
       - name: Confirm pinned source parent
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD^)" = '9ec6075e14e96816055baf13dd72db3c70588f2c'
+          test "$(git rev-parse HEAD^)" = '0014cb5ddd6d91da531820d3331ff5743546d744'
+          test "$(git rev-parse HEAD^^)" = '9ec6075e14e96816055baf13dd72db3c70588f2c'
           printf '%s\n' '.github/workflows/dalveter-emulator-067-device-state.yml' 'scripts/ci/device_state_emulator_smoke.py' | sort > "$RUNNER_TEMP/expected-paths"
           git diff --name-only HEAD^ HEAD | sort > "$RUNNER_TEMP/actual-paths"
           cmp "$RUNNER_TEMP/expected-paths" "$RUNNER_TEMP/actual-paths"
-          test -z "$(git diff --name-only HEAD^ HEAD -- app gradle gradlew gradlew.bat)"
+          test -z "$(git diff --name-only HEAD^^ HEAD -- app gradle gradlew gradlew.bat)"
       - name: Test UI selector logic
         run: |
           python3 -m py_compile scripts/ci/device_state_emulator_smoke.py
