@@ -738,6 +738,114 @@ class BackupArchiveTest {
         }
     }
 
+    @Test fun interruptionAfterMapBeforeRoomCannotExposeMixedState() = runBlocking {
+        withFreshJournalFixture { database ->
+            val oldPlace = PlaceEntry("synthetic-old-map", "Old MAP", "old", 1L)
+            val oldOuting = OutingEntity(
+                id = "synthetic-old-room",
+                kind = OutingKind.FISHING,
+                title = "Old Room",
+                startedAt = 1L,
+                status = OutingStatus.COMPLETED,
+                completedAt = 1L,
+                updatedAt = 1L,
+                openSlot = null,
+            )
+            LocalStore(context).updatePlaces { listOf(oldPlace) }
+            val dao = database.journalDao()
+            dao.deleteAllPhotos()
+            dao.deleteAllEvents()
+            dao.deleteAllOutings()
+            dao.insertOuting(oldOuting)
+
+            // Reuse the existing synthetic fixture, but leave exactly two store writes:
+            // MAP places first, then the JOURNAL Room transaction.
+            val (fixtures, _) = createFullElevenModulesPayload()
+            val payload = mapOf(
+                "data/map.json" to JSONObject(fixtures.getValue("data/map.json"))
+                    .apply { remove("stores") }.toString(),
+                "data/journal.json" to JSONObject(fixtures.getValue("data/journal.json"))
+                    .apply {
+                        remove("events")
+                        remove("photos")
+                        remove("sidecars")
+                    }.toString(),
+            )
+
+            var mapCommits = 0
+            val interruption = object : Error("synthetic interruption after MAP before Room") {}
+            val sandbox = object : ContextWrapper(context) {
+                override fun getApplicationContext(): Context = this
+
+                override fun getSharedPreferences(name: String, mode: Int): SharedPreferences {
+                    val preferences = super.getSharedPreferences(name, mode)
+                    if (name != "dikora_local") return preferences
+                    return object : SharedPreferences by preferences {
+                        override fun edit(): SharedPreferences.Editor {
+                            val editor = preferences.edit()
+                            return object : SharedPreferences.Editor by editor {
+                                private var writesPlaces = false
+
+                                override fun putString(key: String?, value: String?): SharedPreferences.Editor {
+                                    if (key == "saved_places") writesPlaces = true
+                                    editor.putString(key, value)
+                                    return this
+                                }
+
+                                override fun commit(): Boolean {
+                                    val committed = editor.commit()
+                                    if (!committed || !writesPlaces) return committed
+                                    mapCommits++
+                                    // Fatal test-only interruption: an Exception would be
+                                    // swallowed by applyPayload's per-module catch and Room
+                                    // would still be reached.
+                                    throw interruption
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            val outcome = runCatching {
+                BackupArchiveManager(sandbox).applyPayload(
+                    payload,
+                    emptyList(),
+                    BackupRestoreMode.FULL_REPLACE,
+                    null,
+                )
+            }
+            assertEquals("fault injection must fire once, immediately after MAP commit", 1, mapCommits)
+
+            val mapIds = (LocalStore(context).loadPlaces() as PlaceLoadResult.Success)
+                .places.map { it.id }
+            val roomIds = dao.getAllOutingsForBackup().map { it.id }
+            val newMapId = "place-1"
+            val newRoomId = "outing-1"
+            val mixed = (mapIds == listOf(oldPlace.id) && roomIds == listOf(newRoomId)) ||
+                (mapIds == listOf(newMapId) && roomIds == listOf(oldOuting.id))
+            val status = outcome.getOrNull()?.status
+            val refused = outcome.isFailure ||
+                status == BackupRestoreExecutionStatus.PARTIAL ||
+                status == BackupRestoreExecutionStatus.FAILED
+            val reason = outcome.exceptionOrNull()?.stackTraceToString()
+                ?: outcome.getOrNull()?.warnings.orEmpty().joinToString(" | ")
+            assertTrue("exact interruption cause missing: $reason",
+                reason.contains("synthetic interruption after MAP before Room"))
+
+            // RED detector: this is the mixed generation, not a safe refusal.
+            assertFalse(
+                "MIXED STATE after MAP->Room interruption: MAP=$mapIds, Room=$roomIds, reason=$reason",
+                mixed,
+            )
+            // SAFE REFUSAL: an error/PARTIAL/FAILED result is required, and both
+            // stores must still contain the complete old generation.
+            assertTrue("SAFE REFUSAL expected, outcome=$outcome", refused)
+            assertEquals("SAFE REFUSAL must preserve MAP", listOf(oldPlace.id), mapIds)
+            assertEquals("SAFE REFUSAL must preserve Room", listOf(oldOuting.id), roomIds)
+        }
+    }
+
     @Test fun preparedBackupRejectsSameLengthPhotoReplacement() = runBlocking {
         withFreshJournalFixture { database ->
             verifyPreparedPhotoPin(database)

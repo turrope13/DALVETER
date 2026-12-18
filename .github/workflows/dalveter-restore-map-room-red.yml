@@ -1,0 +1,84 @@
+name: DALVETER exact restore MAP Room interruption RED
+on:
+  push:
+    branches: [validation/dot-restore-interruption-red-20261218]
+    paths: ['.github/workflows/dalveter-restore-map-room-red.yml']
+permissions:
+  contents: read
+jobs:
+  expected-red:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Pin product sources and scoped test paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = '176dea4444fcc759ffd82b7264cf90192a402e43'
+          expected=$'.github/workflows/dalveter-restore-map-room-red.yml\napp/src/test/java/ru/dikora/app/data/backup/BackupArchiveTest.kt'
+          test "$(git diff --name-only HEAD^ HEAD)" = "$expected"
+          git diff --check HEAD^ HEAD
+          mkdir -p restore-evidence
+          git rev-parse HEAD^ > restore-evidence/app-source.txt
+      - name: Guard task graph and run only one synthetic fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=(--no-daemon --no-parallel --max-workers=2 --console=plain -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 :app:testDebugUnitTest --tests 'ru.dikora.app.data.backup.BackupArchiveTest.interruptionAfterMapBeforeRoomCannotExposeMixedState')
+          bash gradlew "${args[@]}" --dry-run | tee restore-evidence/task-graph.txt
+          grep -q '^:app:testDebugUnitTest SKIPPED$' restore-evidence/task-graph.txt
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' restore-evidence/task-graph.txt; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          set +e
+          bash gradlew "${args[@]}"
+          rc=$?
+          set -e
+          printf '%s\n' "$rc" > restore-evidence/gradle-exit.txt
+      - name: Require observed synthetic RED and exact safe metadata
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          printf 'No APK/AAB produced\n' > restore-evidence/no-packages.txt
+          python3 - <<'PY' | tee restore-evidence/status.txt
+          import pathlib
+          import xml.etree.ElementTree as ET
+          path = pathlib.Path('app/build/test-results/testDebugUnitTest/TEST-ru.dikora.app.data.backup.BackupArchiveTest.xml')
+          if not path.is_file():
+              raise SystemExit('NOT_RUN: exact JUnit XML unavailable; no claim of RED')
+          cases = ET.parse(path).getroot().findall('testcase')
+          assert len(cases) == 1 and cases[0].get('name') == 'interruptionAfterMapBeforeRoomCannotExposeMixedState', 'coverage mismatch'
+          failure = cases[0].find('failure')
+          if failure is None:
+              print('PASS or SKIP: expected mixed-state RED was not reproduced')
+              raise SystemExit(1)
+          message = failure.get('message', '')
+          required = ('MIXED STATE after MAP->Room interruption', 'MAP=[place-1]', 'Room=[synthetic-old-room]', 'synthetic interruption after MAP before Room')
+          if not all(token in message for token in required):
+              print('FAIL_OTHER: exact mixed generation not proven')
+              raise SystemExit(1)
+          assert pathlib.Path('restore-evidence/gradle-exit.txt').read_text().strip() != '0'
+          print('EXPECTED_RED: legacy internal writer exposes new synthetic MAP plus old synthetic Room in process')
+          print('NOT_RUN: process death, durable restart, production caller and public restore')
+          PY
+      - name: Upload allowlisted synthetic summary
+        if: always() && !cancelled()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dalveter-restore-map-room-expected-red
+          path: |
+            restore-evidence/app-source.txt
+            restore-evidence/task-graph.txt
+            restore-evidence/gradle-exit.txt
+            restore-evidence/no-packages.txt
+            restore-evidence/status.txt
+          retention-days: 5
