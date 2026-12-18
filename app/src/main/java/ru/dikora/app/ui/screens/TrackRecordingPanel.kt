@@ -288,7 +288,8 @@ internal fun TrackRecordingPanel(
             scope.launch(Dispatchers.Main.immediate, start = CoroutineStart.UNDISPATCHED) {
                 try {
                     withContext(Dispatchers.IO) {
-                        exportReviewedPersonalTrackGpx(PersonalTrackStore(folder), id, revision) {
+                        val exportContext = coroutineContext
+                        exportReviewedPersonalTrackGpx(PersonalTrackStore(folder), id, revision, { exportContext.ensureActive() }) {
                             context.contentResolver.openOutputStream(uri, "wt")
                         }
                     }
