@@ -13,7 +13,8 @@ fun main() {
         val maps=File(root,"maps").apply{mkdirs()}
         val id=UUID.randomUUID().toString()
         val valid=File(maps,"$id.map").apply{writeBytes("mapsforge binary OSM".toByteArray()+ByteArray(100){it.toByte()})}
-        val candidate=MapRecoveryCandidate(id, valid.length())
+        val candidate=MapOrphanRecovery.scan(maps,emptySet()).candidates.single()
+        check(candidate.id==id && candidate.byteCount==valid.length())
         test("missing directory") { check(MapOrphanRecovery.scan(File(root,"missing"), emptySet()).candidates.isEmpty()) }
         test("find orphan") { check(MapOrphanRecovery.scan(maps,emptySet()).candidates==listOf(candidate)) }
         test("exclude indexed") { check(MapOrphanRecovery.scan(maps,setOf(id)).candidates.isEmpty()) }
@@ -22,7 +23,7 @@ fun main() {
         test("ignore symlink") { Files.createSymbolicLink(File(maps,"${UUID.randomUUID()}.map").toPath(),valid.toPath());check(MapOrphanRecovery.scan(maps,emptySet()).candidates==listOf(candidate)) }
         test("reject symlink root") { val link=File(root,"link");Files.createSymbolicLink(link.toPath(),maps.toPath());check(runCatching{MapOrphanRecovery.scan(link,emptySet())}.isFailure) }
         test("hash and keep original") { val bytes=valid.readBytes();val result=MapOrphanRecovery.inspect(maps,candidate);check(result.byteCount==bytes.size.toLong()&&result.sha256==MessageDigest.getInstance("SHA-256").digest(bytes).joinToString(""){"%02x".format(it.toInt() and 255)}&&valid.readBytes().contentEquals(bytes)) }
-        test("reject traversal") { check(runCatching{MapOrphanRecovery.inspect(maps,MapRecoveryCandidate("../x",24))}.isFailure) }
+        test("reject traversal") { check(runCatching{MapOrphanRecovery.inspect(maps,candidate.copy(id="../x",byteCount=24))}.isFailure) }
         test("reject changed length") { check(runCatching{MapOrphanRecovery.inspect(maps,candidate.copy(byteCount=24))}.isFailure) }
         test("reject missing candidate") { check(runCatching{MapOrphanRecovery.inspect(maps,candidate.copy(id=UUID.randomUUID().toString()))}.isFailure) }
         test("cancellation propagates") { check(runCatching{MapOrphanRecovery.inspect(maps,candidate){error("cancel")}}.exceptionOrNull()?.message=="cancel");check(valid.isFile) }

@@ -38,11 +38,12 @@ class MapOrphanRecoveryIntegrationTest {
 
     @Test fun corruptedIndexIsNotReplacedByRecovery() = runBlocking {
         val file = orphan()
+        val catalog = OfflineMapCatalog(context)
+        val candidate = catalog.scanRecoveryCandidates().candidates.single { it.id == file.nameWithoutExtension }
         val index = File(root, "catalog.properties").apply { writeText("count=invalid\n") }
         val before = index.readBytes()
-        val catalog = OfflineMapCatalog(context)
         assertTrue(runCatching { catalog.scanRecoveryCandidates() }.isFailure)
-        assertTrue(runCatching { catalog.recoverCandidate(MapRecoveryCandidate(file.nameWithoutExtension, file.length())) }.isFailure)
+        assertTrue(runCatching { catalog.recoverCandidate(candidate) }.isFailure)
         assertArrayEquals(before, index.readBytes())
         assertTrue(file.isFile)
     }
