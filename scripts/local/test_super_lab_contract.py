@@ -12,6 +12,12 @@ def main() -> None:
         raise SystemExit("FAIL Super Lab must not assemble APK")
     if "super-lab-gradle.txt" not in text:
         raise SystemExit("FAIL Super Lab must persist the Gradle console log")
+    if "compile-kotlin:" not in text or ":app:compileDebugUnitTestKotlin" not in text:
+        raise SystemExit("FAIL Super Lab must compile Kotlin before JVM shards")
+    if "super-lab-gradle-summary.py" not in text or "GITHUB_STEP_SUMMARY" not in Path(
+        ROOT / "scripts/ci/super-lab-gradle-summary.py"
+    ).read_text(encoding="utf-8"):
+        raise SystemExit("FAIL Super Lab must write a Gradle Job Summary")
     if "if-no-files-found: warn" not in text:
         raise SystemExit("FAIL Super Lab artifacts must tolerate a compile-time miss")
     if "dalveterNativeAi=false" not in text:

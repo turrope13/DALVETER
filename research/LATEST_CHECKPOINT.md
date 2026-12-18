@@ -6,10 +6,10 @@
 
 ## CI
 
-Super Lab `50358162191` on `6e1f632`: **FAILURE** both JVM shards at Gradle (step 7). Artifacts ~10.8KB (no TEST XML). Job logs blob EOF. Next run tees Gradle console.
+`50358162191` FAILED: `compileDebugUnitTestKotlin` — Conflicting declarations `val wrap` in `OfflineDatelineRendererTest` lines 49 and 61.
 
 ## This push
 
-Mapsforge `Tile` is constructed from Mercator indices without retyping X/Y. Super Lab persists `super-lab-gradle.txt`. Field Mode packing uses `plannerTripGearSelection`. GPS/weather/safety/journal/AI tests.
+Rename to `headerWrap` / `occupancyWrap`. Compile-kotlin job before shards. Gradle Job Summary. MODULE LAB val-name guard.
 
 No APK/`main`.

@@ -46,9 +46,75 @@ jobs:
         with:
           path: ~/.cache/dalveter-tools
           key: ${{ steps.tools-cache.outputs.cache-primary-key }}
+  compile-kotlin:
+    name: Compile app and unit-test Kotlin
+    needs: [toolchain]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Restore pinned headless tools
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: ~/.cache/dalveter-tools
+          key: dalveter-headless-tools-v1-${{ hashFiles('scripts/local/arena-headless-env.sh') }}
+      - name: Materialize toolchain and export environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash scripts/local/arena-headless-env.sh
+          . "$HOME/.cache/dalveter-tools/env.sh"
+          {
+            printf 'JAVA_HOME=%s\n' "$JAVA_HOME"
+            printf 'ANDROID_HOME=%s\n' "$ANDROID_HOME"
+            printf 'ANDROID_SDK_ROOT=%s\n' "$ANDROID_SDK_ROOT"
+            printf 'DALVETER_TOOLS_DIR=%s\n' "$DALVETER_TOOLS_DIR"
+            printf 'GRADLE_USER_HOME=%s\n' "$HOME/.gradle"
+            printf 'JAVA_TOOL_OPTIONS=%s\n' "${JAVA_TOOL_OPTIONS:-}"
+            printf 'PATH=%s\n' "$JAVA_HOME/bin:$DALVETER_TOOLS_DIR/kotlinc-bin/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
+          } >> "$GITHUB_ENV"
+      - name: Restore Gradle dependencies
+        id: gradle-cache
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: dalveter-gradle-mirror-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/*.gradle.kts', 'gradle/**', 'gradle.properties') }}
+      - name: Compile main and unit-test Kotlin without packaging
+        id: compile
+        shell: bash
+        run: |
+          set -euo pipefail
+          set +e
+          bash gradlew --no-daemon -I gradle/verify-no-packaging.init.gradle --console=plain -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 :app:compileDebugKotlin :app:compileDebugUnitTestKotlin | tee "$RUNNER_TEMP/super-lab-compile.txt"
+          rc=${PIPESTATUS[0]}
+          set -e
+          python3 scripts/ci/super-lab-gradle-summary.py --log "$RUNNER_TEMP/super-lab-compile.txt" --title "Compile Kotlin" --exit "$rc"
+          exit "$rc"
+      - name: Save Gradle dependencies
+        if: success() && steps.gradle-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: ${{ steps.gradle-cache.outputs.cache-primary-key }}
+      - name: Upload compile log
+        if: always() && !cancelled()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dalveter-super-lab-compile
+          path: ${{ runner.temp }}/super-lab-compile.txt
+          if-no-files-found: warn
+          retention-days: 5
   android-jvm:
     name: Android JVM and Lint (${{ matrix.shard }})
-    needs: [toolchain]
+    needs: [compile-kotlin]
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     strategy:
@@ -129,7 +195,12 @@ jobs:
             exit 1
           fi
           bash scripts/ci/cache-robolectric-sdks.sh
+          set +e
           bash gradlew --no-daemon -I "$RUNNER_TEMP/super-lab-shards.gradle" -I gradle/verify-no-packaging.init.gradle --continue --console=plain -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 :app:testDebugUnitTest :app:lintDebug | tee "$RUNNER_TEMP/super-lab-gradle.txt"
+          rc=${PIPESTATUS[0]}
+          set -e
+          python3 scripts/ci/super-lab-gradle-summary.py --log "$RUNNER_TEMP/super-lab-gradle.txt" --title "Android JVM ${DALVETER_DIAGNOSTIC_SHARD}" --exit "$rc"
+          exit "$rc"
       - name: Verify class partition, results, Lint and package absence
         if: always() && !cancelled()
         shell: bash

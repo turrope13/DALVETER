@@ -37,6 +37,7 @@ def main():
     run('kotlin_jvm',['bash','scripts/local/check-jvm.sh'],('bash','kotlinc','java'),kind='production Kotlin compiled on host',timeout=240)
     run('map_wrap_contract',[sys.executable,'scripts/local/test_map_wrap_contract.py'],kind='static wrapping header and Mapsforge tile-index contract')
     run('super_lab_contract',[sys.executable,'scripts/local/test_super_lab_contract.py'],kind='static Super Lab log and packaging contract')
+    run('kotlin_test_val_names',[sys.executable,'scripts/local/test_kotlin_test_val_names.py'],kind='static Conflicting declarations guard for test vals')
     run('map_field_jvm',['bash','scripts/local/check-map-field.sh'],('bash','kotlinc','java'),kind='production map, GPS policy, GPX and field Kotlin compiled on host',timeout=180)
     run('navigation_jvm',['bash','scripts/local/check-navigation.sh'],('bash','kotlinc','java'),kind='production GPX import and navigation geometry on JVM',timeout=180)
     run('trip_map_jvm',['bash','scripts/local/check-trip-map.sh'],('bash','kotlinc','java'),kind='map header, bounds and plan comparison on JVM',timeout=180)

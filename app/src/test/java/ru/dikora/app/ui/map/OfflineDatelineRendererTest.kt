@@ -46,10 +46,10 @@ class OfflineDatelineRendererTest {
     }
 
     @Test fun wrappingPacificHeaderCannotBeAMapsforgeBoundingBox() {
-        val wrap = OfflineMapCoverage(64.0, 170.0, 68.0, -170.0)
-        assertTrue(wrap.wrapsDateline)
+        val headerWrap = OfflineMapCoverage(64.0, 170.0, 68.0, -170.0)
+        assertTrue(headerWrap.wrapsDateline)
         try {
-            BoundingBox(wrap.minLatitude, wrap.minLongitude, wrap.maxLatitude, wrap.maxLongitude)
+            BoundingBox(headerWrap.minLatitude, headerWrap.minLongitude, headerWrap.maxLatitude, headerWrap.maxLongitude)
             throw AssertionError("Mapsforge BoundingBox must reject wrapping longitude")
         } catch (_: IllegalArgumentException) {
         }
@@ -58,9 +58,9 @@ class OfflineDatelineRendererTest {
         val header = ru.dikora.app.data.map.coverageFromLinearHeaderBounds(64.0, -170.0, 68.0, 170.0)
         assertFalse(header.wrapsDateline)
         assertTrue(header.contains(66.0, 0.0))
-        val wrap = ru.dikora.app.data.map.coverageFromHeaderAndTiles(header) { _, lon -> kotlin.math.abs(lon) >= 170.0 }
-        assertTrue(wrap.wrapsDateline)
-        assertFalse(wrap.contains(66.0, 0.0))
+        val occupancyWrap = ru.dikora.app.data.map.coverageFromHeaderAndTiles(header) { _, lon -> kotlin.math.abs(lon) >= 170.0 }
+        assertTrue(occupancyWrap.wrapsDateline)
+        assertFalse(occupancyWrap.contains(66.0, 0.0))
         val wide = ru.dikora.app.data.map.coverageFromHeaderAndTiles(header) { _, lon -> kotlin.math.abs(lon) < 90.0 }
         assertFalse(wide.wrapsDateline)
         assertTrue(wide.contains(66.0, 0.0))
