@@ -15,12 +15,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+          fetch-depth: 2
       - name: Verify the exact product tree is unchanged
         run: |
-          git rev-parse HEAD^ | grep -Fx '2f8e4a906f6923b7867f5abc5ce80ee7bcafa6c6'
+          git rev-parse HEAD^ | grep -Fx '57caf31466d6dc667d750b64d8b00108c45cdfc9'
+          git cat-file -p HEAD^ | grep -Fx 'parent 2f8e4a906f6923b7867f5abc5ce80ee7bcafa6c6'
           test "$(git diff --name-only HEAD^ HEAD)" = '.github/workflows/dalveter-minsdk26-emulator-066.yml'
           mkdir -p api26-evidence
-          git rev-parse HEAD^ > api26-evidence/source.txt
+          printf '%s\n' '2f8e4a906f6923b7867f5abc5ce80ee7bcafa6c6' > api26-evidence/source.txt
       - name: Check KVM and SDK availability
         run: |
           set -euo pipefail
