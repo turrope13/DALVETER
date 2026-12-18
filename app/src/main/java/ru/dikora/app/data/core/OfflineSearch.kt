@@ -15,7 +15,13 @@ private fun parseLocation(raw: String): Pair<Double, Double>? {
     val lat = number(1)
     val lon = number(2)
     if (lat !in -90.0..90.0 || lon !in -180.0..180.0) return null
-    return (if (lat == 0.0) 0.0 else lat) to (if (lon == 0.0) 0.0 else lon)
+    // +180 and -180 name the same meridian. Normalize both the indexed point and the query.
+    val canonicalLon = when (lon) {
+        180.0 -> -180.0
+        0.0 -> 0.0
+        else -> lon
+    }
+    return (if (lat == 0.0) 0.0 else lat) to canonicalLon
 }
 
 /** Built on an IO worker for one local snapshot. Deliberately excludes hidden notes. */
