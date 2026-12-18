@@ -141,45 +141,8 @@ class AiRepository(
         return result
     }
 
-    suspend fun dismissActionDraft(conversationId: String, messageId: String): Result<Unit> {
-        val before = (storage.load() as? AiLoadResult.Success)?.snapshot
-            ?: return Result.failure(IllegalStateException("Не удалось прочитать историю AI."))
-        val conversation = before.conversations.singleOrNull { it.id == conversationId }
-            ?: return Result.failure(IllegalStateException("Диалог не найден."))
-        val message = conversation.messages.singleOrNull { it.id == messageId }
-            ?: return Result.failure(IllegalStateException("Сообщение не найдено."))
-        val draft = message.actionDraft
-            ?: return Result.failure(IllegalStateException("В сообщении нет черновика действия."))
-
-        if (draft.status == ActionDraftStatus.APPLIED) {
-            return Result.failure(IllegalStateException("Уже применённое действие нельзя отклонить."))
-        }
-
-        storage.update { latest ->
-            val current = latest.conversations.singleOrNull { it.id == conversationId } ?: return@update latest
-            val updatedMessages = current.messages.map { msg ->
-                val d = msg.actionDraft
-                if (msg.id == messageId && d != null) {
-                    val dismissedDraft = when (d) {
-                        is AiActionDraft.GearKit -> d.copy(status = ActionDraftStatus.DISMISSED)
-                        is AiActionDraft.Checklist -> d.copy(status = ActionDraftStatus.DISMISSED)
-                        is AiActionDraft.MapPlaceDraft -> d.copy(status = ActionDraftStatus.DISMISSED)
-                        is AiActionDraft.JournalDraft -> d.copy(status = ActionDraftStatus.DISMISSED)
-                        is AiActionDraft.TripPlanDraft -> d.copy(status = ActionDraftStatus.DISMISSED)
-                    }
-                    msg.copy(actionDraft = dismissedDraft)
-                } else msg
-            }
-            val updatedFp = latest.preferences.feedbackProfile.withAction(draft.type, applied = false)
-            latest.copy(
-                preferences = latest.preferences.copy(feedbackProfile = updatedFp),
-                conversations = latest.conversations.map {
-                    if (it.id == conversationId) current.copy(messages = updatedMessages) else it
-                }
-            )
-        }
-        return Result.success(Unit)
-    }
+    suspend fun dismissActionDraft(conversationId: String, messageId: String): Result<Unit> =
+        dismissLocalAiActionDraft(storage, conversationId, messageId)
 
     suspend fun ask(conversationId: String, prompt: String, mode: AiMode): AiWriteResult {
         val question = sanitizeAiText(prompt).trim()
@@ -500,4 +463,44 @@ internal fun requireAiRequestUnchanged(
     require(latest.preferences.copy(mode = before.preferences.mode) == before.preferences) {
         "Настройки AI изменились во время генерации. Ответ не сохранён."
     }
+}
+
+internal fun dismissLocalAiActionDraft(storage: AiStorage, conversationId: String, messageId: String): Result<Unit> {
+    val before = (storage.load() as? AiLoadResult.Success)?.snapshot
+        ?: return Result.failure(IllegalStateException("Не удалось прочитать историю AI."))
+    val conversation = before.conversations.singleOrNull { it.id == conversationId }
+        ?: return Result.failure(IllegalStateException("Диалог не найден."))
+    val message = conversation.messages.singleOrNull { it.id == messageId }
+        ?: return Result.failure(IllegalStateException("Сообщение не найдено."))
+    val draft = message.actionDraft
+        ?: return Result.failure(IllegalStateException("В сообщении нет черновика действия."))
+
+    if (draft.status == ActionDraftStatus.APPLIED) {
+        return Result.failure(IllegalStateException("Уже применённое действие нельзя отклонить."))
+    }
+
+    storage.update { latest ->
+        val current = latest.conversations.singleOrNull { it.id == conversationId } ?: return@update latest
+        val updatedMessages = current.messages.map { msg ->
+            val d = msg.actionDraft
+            if (msg.id == messageId && d != null) {
+                val dismissedDraft = when (d) {
+                    is AiActionDraft.GearKit -> d.copy(status = ActionDraftStatus.DISMISSED)
+                    is AiActionDraft.Checklist -> d.copy(status = ActionDraftStatus.DISMISSED)
+                    is AiActionDraft.MapPlaceDraft -> d.copy(status = ActionDraftStatus.DISMISSED)
+                    is AiActionDraft.JournalDraft -> d.copy(status = ActionDraftStatus.DISMISSED)
+                    is AiActionDraft.TripPlanDraft -> d.copy(status = ActionDraftStatus.DISMISSED)
+                }
+                msg.copy(actionDraft = dismissedDraft)
+            } else msg
+        }
+        val updatedFp = latest.preferences.feedbackProfile.withAction(draft.type, applied = false)
+        latest.copy(
+            preferences = latest.preferences.copy(feedbackProfile = updatedFp),
+            conversations = latest.conversations.map {
+                if (it.id == conversationId) current.copy(messages = updatedMessages) else it
+            }
+        )
+    }
+    return Result.success(Unit)
 }
