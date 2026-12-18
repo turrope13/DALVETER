@@ -1,0 +1,160 @@
+# Inactive review copy. No workflow triggers until reviewed and explicitly authorized.
+name: DALVETER verified synthetic product map on API35
+on:
+  push:
+    branches: [validation/dot-product-synthetic-map-render-068-20261218]
+    paths: ['.github/workflows/dalveter-product-map-render-068.yml']
+permissions:
+  contents: read
+jobs:
+  product-map:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 33
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 3
+      - name: Guard exact app baseline and fixture-only diagnostic
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD~2 | grep -Fx '5ff1e934996712b07248fb018af50e535a16e968'
+          [ -z "$(git diff --name-only HEAD~2 HEAD | grep -Ev '^(research/synthetic-mapsforge/|research/validation/product-map-render-068/|\.github/workflows/dalveter-product-map-render-068\.yml$)' || true)" ]
+          mkdir -p product-map-evidence
+          git rev-parse HEAD~2 > product-map-evidence/source.txt
+          python3 -c 'import ast,pathlib; ast.parse(pathlib.Path("research/validation/product-map-render-068/product_map_probe.py").read_text())'
+      - name: Make own Mapsforge fixture from pinned Central libraries
+        timeout-minutes: 6
+        shell: bash
+        run: |
+          set -euo pipefail
+          fixture="$RUNNER_TEMP/mapsforge-product"
+          mkdir -p "$fixture/classes"
+          mvn -B -ntp -C -f 'research/synthetic-mapsforge/pom.xml' org.apache.maven.plugins:maven-dependency-plugin:3.8.1:build-classpath "-Dmdep.outputFile=$fixture/classpath.txt" "-Dmaven.repo.local=$fixture/repository"
+          cp=$(cat "$fixture/classpath.txt")
+          javac --release 17 -cp "$cp" -d "$fixture/classes" 'research/synthetic-mapsforge/SyntheticMapFixture.java'
+          timeout 90 java -Xmx768m -cp "$fixture/classes:$cp" org.mapsforge.map.writer.osmosis.SyntheticMapFixture 'research/synthetic-mapsforge/contrast.osm' "$fixture/DALVETER_SYNTHETIC_068.map" | tee product-map-evidence/fixture.txt
+          sha256sum "$fixture/DALVETER_SYNTHETIC_068.map" | cut -d' ' -f1 > "$fixture/sha.txt"
+      - name: Check KVM and SDK availability
+        run: |
+          set -euo pipefail
+          test -c /dev/kvm || { echo "::error::KVM unavailable"; exit 1; }
+          if [[ ! -r /dev/kvm || ! -w /dev/kvm ]]; then
+            sudo setfacl -m "u:$(id -un):rw" /dev/kvm
+          fi
+          test -r /dev/kvm && test -w /dev/kvm
+          sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          test -d "$sdk"
+          manager=$(command -v sdkmanager || true)
+          if [[ -z "$manager" ]]; then
+            for path in "$sdk"/cmdline-tools/latest/bin/sdkmanager "$sdk"/cmdline-tools/*/bin/sdkmanager; do
+              if [[ -x "$path" ]]; then manager="$path"; break; fi
+            done
+          fi
+          test -x "$manager"
+          {
+            echo "SDK_MANAGER=$manager"
+            echo "ANDROID_HOME=$sdk"
+          } >> "$GITHUB_ENV"
+          {
+            dirname "$manager"
+            echo "$sdk/emulator"
+            echo "$sdk/platform-tools"
+          } >> "$GITHUB_PATH"
+      - name: Install official Google API 35 x86_64 image while host networking is available
+        timeout-minutes: 8
+        run: |
+          "$SDK_MANAGER" --sdk_root="$ANDROID_HOME" --install emulator platform-tools 'system-images;android-35;google_apis;x86_64'
+          emulator -accel-check
+      - name: Restore dependency caches, not package output
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: dalveter-gradle-mirror-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/*.gradle.kts', 'gradle/**', 'gradle.properties') }}
+      - name: Build exactly one temporary debug APK after checking tasks
+        timeout-minutes: 8
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=(--no-daemon --console=plain -PdalveterNativeAi=false :app:assembleDebug)
+          bash gradlew "${args[@]}" --dry-run > product-map-evidence/debug-task-graph.txt
+          grep -q '^:app:assembleDebug SKIPPED$' product-map-evidence/debug-task-graph.txt
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*Release[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign[^ ]*Release[^ ]*|package[^ ]*Release[^ ]*|assemble[^ ]*AndroidTest)[[:space:]]' product-map-evidence/debug-task-graph.txt; then exit 1; fi
+          bash gradlew "${args[@]}"
+          apk=app/build/outputs/apk/debug/app-debug.apk
+          test -s "$apk"
+          [[ "$(find app/build/outputs/apk -type f -name '*.apk' | wc -l)" == 1 ]]
+          sha256sum "$apk" | cut -d' ' -f1 > product-map-evidence/debug-apk-sha256.txt
+      - name: Boot API35 once; take radios and default network offline before app UI
+        timeout-minutes: 8
+        shell: bash
+        run: |
+          set -euo pipefail
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/product-map-avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME" >> "$GITHUB_ENV"
+          printf 'no\n' | avdmanager create avd --force --name dalveter-product-map --package 'system-images;android-35;google_apis;x86_64'
+          nohup emulator -avd dalveter-product-map -no-window -no-audio -no-boot-anim -no-snapshot -wipe-data -gpu swiftshader_indirect -accel on -memory 3072 -cores 2 > "$RUNNER_TEMP/product-map-emulator.log" 2>&1 < /dev/null &
+          adb start-server
+          deadline=$((SECONDS+330))
+          while ((SECONDS < deadline)); do
+            if [[ "$(timeout 10 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)" == 1 ]]; then break; fi
+            sleep 4
+          done
+          test "$(timeout 10 adb shell getprop sys.boot_completed | tr -d '\r')" = 1
+          test "$(timeout 10 adb shell getprop ro.build.version.sdk | tr -d '\r')" = 35
+          printf '35\n' > product-map-evidence/api.txt
+          adb shell input keyevent 82
+          adb shell wm size 720x1280
+          adb shell wm density 280
+          adb shell settings put global window_animation_scale 0
+          adb shell settings put global transition_animation_scale 0
+          adb shell settings put global animator_duration_scale 0
+          PYTHONPATH=scripts/ci python3 -c 'import emulator_smoke as ui; ui.configure_offline()'
+          PYTHONPATH=scripts/ci:research/validation/product-map-render-068/ python3 -c 'import product_map_probe as probe; print(probe.offline())'
+          if adb shell pm path ru.dikora.app | grep -q '^package:'; then echo 'Emulator is not clean'; exit 1; fi
+          adb install app/build/outputs/apk/debug/app-debug.apk
+          fixture="$RUNNER_TEMP/mapsforge-product"
+          dest=/sdcard/Download/DALVETER_SYNTHETIC_068.map
+          adb shell mkdir -p /sdcard/Download
+          adb push "$fixture/DALVETER_SYNTHETIC_068.map" "$dest"
+          adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d "file://$dest" > /dev/null
+          device_hash="$(adb exec-out cat "$dest" | sha256sum | cut -d' ' -f1)"
+          [[ "$device_hash" == "$(cat "$fixture/sha.txt")" ]]
+      - name: Verify genuine app import, renderer, zoom and offline restart
+        timeout-minutes: 8
+        shell: bash
+        run: |
+          set -euo pipefail
+          PYTHONPATH=scripts/ci python3 'research/validation/product-map-render-068/product_map_probe.py' "$(cat "$RUNNER_TEMP/mapsforge-product/sha.txt")"
+      - name: Erase temporary packages and binary fixture, always
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          timeout 10 adb shell rm -f /sdcard/Download/DALVETER_SYNTHETIC_068.map || true
+          timeout 15 adb emu kill || true
+          rm -rf "$RUNNER_TEMP/product-map-avd"
+          rm -f "$RUNNER_TEMP/mapsforge-product/DALVETER_SYNTHETIC_068.map"
+          if [[ -d app/build ]]; then
+            find app/build -type f \( -name '*.apk' -o -name '*.aab' \) -delete
+            test -z "$(find app/build -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          fi
+          test ! -f "$RUNNER_TEMP/mapsforge-product/DALVETER_SYNTHETIC_068.map"
+          mkdir -p product-map-evidence
+          echo 'No local APK/AAB or synthetic binary map remain' > product-map-evidence/cleanup.txt
+      - name: Upload only synthetic window screenshots and fixed summaries
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dalveter-068-synthetic-product-map
+          path: |
+            product-map-evidence/*.json
+            product-map-evidence/*.png
+            product-map-evidence/*.txt
+          retention-days: 3

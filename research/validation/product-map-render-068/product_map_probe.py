@@ -1,0 +1,235 @@
+"""Read-only evidence around the actual app; writes occur only through guest/SAF UI."""
+import hashlib
+import json
+import re
+import struct
+import subprocess
+import sys
+import time
+import xml.etree.ElementTree as ET
+import zlib
+from pathlib import Path
+import emulator_smoke as ui
+
+APK_PACKAGE = ui.PACKAGE
+FIXTURE = "DALVETER_SYNTHETIC_068.map"
+OUT = Path("product-map-evidence")
+OUT.mkdir(exist_ok=True)
+results = {}
+stage = "start"
+
+def record(k, v):
+    results[k] = v
+    (OUT / "checks.json").write_text(json.dumps(results, indent=2, ensure_ascii=False))
+    print(k, v, flush=True)
+
+def offline():
+    actual = {k: ui.adb("shell", "settings", "get", "global", k).decode().strip()
+              for k in ("airplane_mode_on", "wifi_on", "mobile_data")}
+    assert actual == {"airplane_mode_on":"1", "wifi_on":"0", "mobile_data":"0"}, "Radios not disabled"
+    connectivity = ui.adb("shell", "dumpsys", "connectivity").decode("utf-8", "replace")
+    assert re.search(r"Active default network:\s*(?:none|null)\s*(?:\r?\n|$)", connectivity, re.I), "Default network still present or cannot prove offline"
+    return actual
+
+def tap_picker(label):
+    def locate(root):
+        candidates = set()
+        parents = {child:parent for parent in root.iter() for child in parent}
+        for node in root.iter("node"):
+            if not node.get("package", "").endswith("documentsui"):
+                continue
+            if label not in (node.get("text"),node.get("content-desc")):
+                continue
+            while node is not None and node.get("package","").endswith("documentsui"):
+                if node.get("clickable") == node.get("enabled") == "true":
+                    m = re.fullmatch(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", node.get("bounds",""))
+                    if m:
+                        x,y,X,Y = map(int,m.groups())
+                        if X>x and Y>y: candidates.add(((x+X)//2,(y+Y)//2))
+                    break
+                node = parents.get(node)
+        assert len(candidates) <= 1, "Ambiguous DocumentsUI target"
+        return next(iter(candidates),None)
+    t = ui.wait_for(lambda root: locate(root) is not None, 25, "DocumentsUI target")
+    ui.adb("shell","input","tap",*map(str,locate(t)))
+
+def dismiss_intro():
+    ui.launch()
+    guest = "Продолжить как гость"
+    ui.wait_for(lambda root: guest in ui.labels(root), 70, "clean guest welcome")
+    ui.tap(guest)
+    ui.wait_for(ui.home, 45, "guest home")
+    ui.tap("Карта")
+    ui.wait_for(lambda root: "Карты и офлайн" in ui.labels(root), 45, "product map")
+
+def assert_catalog_active(expected):
+    raw = ui.adb("exec-out", "run-as", APK_PACKAGE, "cat", "files/offline-map-catalog/catalog.properties")
+    catalog = dict(line.split("=",1) for line in raw.decode("iso-8859-1").splitlines()
+                   if "=" in line and not line.startswith(("#","!")))
+    mid = catalog["activeMapId"]
+    assert re.fullmatch(r"[a-f0-9-]{36}",mid)
+    assert catalog["count"] == "1" and catalog["entry.0.id"] == mid
+    assert catalog["entry.0.sha256"] == expected
+    assert catalog["entry.0.state"] in ("RENDERER_OPENED","RENDER_VERIFIED")
+    stored = ui.adb("exec-out","run-as",APK_PACKAGE,"cat",f"files/offline-map-catalog/{mid}.map")
+    assert hashlib.sha256(stored).hexdigest() == expected
+    return mid
+
+def await_camera(mid,zoom):
+    deadline = time.monotonic()+35
+    while time.monotonic() < deadline:
+        try:
+            root = ET.fromstring(ui.adb("exec-out","run-as",APK_PACKAGE,"cat",
+                           "shared_prefs/dikora_map_viewport_v1.xml"))
+            # Never read or write a camera outside this one verified synthetic UUID.
+            entries = {node.get("name"): node.get("value", node.text) for node in root}
+            for k,val in entries.items():
+                if not k.startswith("viewport.") or not k.endswith(".zoom") or mid not in k or int(val) != zoom: continue
+                pre=k[:-4]
+                lat,lon=float(entries[pre+"lat"]),float(entries[pre+"lon"])
+                assert abs(lat) < .012 and abs(lon+145)<.012, "Camera is outside synthetic fixture"
+                return (lat,lon,zoom)
+        except (ET.ParseError, subprocess.SubprocessError, TypeError, KeyError, ValueError):
+            pass
+        time.sleep(2)
+    raise AssertionError("Expected persisted synthetic camera zoom missing")
+
+def png_pixels(data):
+    assert data.startswith(ui.PNG) and len(data) < 14_000_000
+    width=height=channels=0
+    payload=[]
+    i=8
+    while i+12<=len(data):
+        n,typ=struct.unpack_from(">I4s",data,i)
+        chunk=data[i+8:i+8+n]
+        if typ==b"IHDR":
+            width,height,depth,color,_,_,interlace=struct.unpack(">IIBBBBB",chunk)
+            assert (width,height)==(720,1280) and depth==8 and color in (2,6) and interlace==0
+            channels=3 if color==2 else 4
+        if typ==b"IDAT": payload.append(chunk)
+        if typ==b"IEND": break
+        i+=12+n
+    assert channels
+    row_size=width*channels
+    inflated=zlib.decompress(b"".join(payload))
+    assert len(inflated)==height*(row_size+1)
+    prior=bytearray(row_size)
+    crop=(int(width*.13),int(width*.87),int(height*.26),int(height*.71))
+    masks={"road":[],"water":[]}
+    def paeth(a,b,c):
+        p=a+b-c
+        vals=(abs(p-a),abs(p-b),abs(p-c))
+        return (a,b,c)[vals.index(min(vals))]
+    for y in range(height):
+        offset=y*(row_size+1)
+        mode=inflated[offset]
+        row=bytearray(inflated[offset+1:offset+1+row_size])
+        assert mode<=4
+        if mode:
+            for j in range(row_size):
+                a=row[j-channels] if j>=channels else 0
+                b=prior[j]
+                c=prior[j-channels] if j>=channels else 0
+                pred=(a,b,(a+b)//2,paeth(a,b,c) if mode==4 else 0)[mode-1]
+                row[j]=(row[j]+pred)&255
+        prior=row
+        if not crop[2] <= y < crop[3]: continue
+        for x in range(crop[0],crop[1]):
+            r,g,b=row[x*channels:x*channels+3]
+            if abs(r-179)<=9 and abs(g-221)<=9 and b>=247: masks["water"].append((x,y))
+            if r>=245 and ((g>=245 and b<=20) or (g<=20 and b<=20)): masks["road"].append((x,y))
+    def summarize(points):
+        if not points: return {"n":0,"x":0,"width":0}
+        xs=[u for u,_ in points]
+        return {"n":len(xs),"x":round(sum(xs)/len(xs),2),"width":max(xs)-min(xs)+1}
+    return {k:summarize(points) for k,points in masks.items()}
+
+def has_geometry(stats):
+    r,w=stats["road"],stats["water"]
+    return r["n"]>=25 and w["n"]>=250 and r["width"]>=10 and w["width"]>=20 and w["x"]-r["x"]>=40
+
+def get_frame(name, expect):
+    deadline=time.monotonic()+40
+    while time.monotonic()<deadline:
+        data=ui.adb("exec-out","screencap","-p")
+        stats=png_pixels(data)
+        if has_geometry(stats)==expect:
+            (OUT/(name+".png")).write_bytes(data)
+            record(name,stats)
+            return stats
+        time.sleep(2)
+    raise AssertionError("Expected raster color/geometry controls not met")
+
+def main(expected):
+    global stage
+    assert re.fullmatch(r"[a-f0-9]{64}",expected)
+    record("offline_before_app",offline())
+    stage="clean-app"
+    dismiss_intro()
+    ui.wait_for(lambda root:any("Подложка пока недоступна" in v for v in ui.labels(root)),35,"unselected basemap")
+    get_frame("00-without-map",False)
+    stage="saf"
+    ui.tap("Карты и офлайн")
+    ui.wait_for(lambda root:"Локальный каталог карт" in ui.labels(root),30)
+    ui.tap("Импорт .map")
+    # Use the system DocumentsUI only. Fail closed if its expected roots are absent.
+    tap_picker("Show roots")
+    tap_picker("Downloads")
+    tap_picker(FIXTURE)
+    stage="catalog-header"
+    def preview(root):
+        labels=ui.labels(root)
+        return ("Локальный каталог карт" in labels and FIXTURE in labels
+                and any("Формат: Mapsforge binary v5" in v for v in labels)
+                and ui.point(root,"Выбрать") is not None)
+    # Catalog text/card is vertically scrollable; allow two bounded scrolls before confirmation.
+    for _ in range(3):
+        try:
+            ui.wait_for(preview,18,"parsed Mapsforge header and selectable card")
+            break
+        except AssertionError:
+            ui.adb("shell","input","swipe","360","880","360","430","500")
+    else:
+        raise AssertionError("Import/header confirmation not obtained; no activation")
+    record("saf_header_v5",True)
+    ui.tap("Выбрать")
+    ui.wait_for(lambda root: "Переключить офлайн-карту?" in ui.labels(root),25)
+    ui.tap("Переключить")
+    ui.wait_for(lambda root: "Используется" in ui.labels(root),25)
+    mid=assert_catalog_active(expected)
+    record("active_fixture",{"id":mid,"sha256":expected})
+    ui.tap("Готово")
+    stage="render-z14"
+    z14=await_camera(mid,14)
+    frame14=get_frame("14-ready",True)
+    stage="render-z15"
+    ui.tap("Приблизить")
+    z15=await_camera(mid,15)
+    assert z14 != z15 and abs(z14[0]-z15[0])<.001 and abs(z14[1]-z15[1])<.001
+    frame15=get_frame("15-ready",True)
+    ratio=frame15["water"]["width"]/frame14["water"]["width"]
+    shift=frame15["water"]["x"]-frame14["water"]["x"]
+    assert 1.55 <= ratio <= 2.45 and shift >= 12, "Same/stale, wrongly centered or clipped raster"
+    record("zoom_geometry",{"zoom_before":14,"zoom_after":15,"water_width_ratio":round(ratio,3),"east_shift":round(shift,2)})
+    stage="attribution"
+    ui.tap("Слои карты")
+    ui.wait_for(lambda root:any("DALVETER synthetic fixture" in v and "Источник:" in v for v in ui.labels(root)),20)
+    ui.tap("Готово")
+    record("attribution",True)
+    stage="offline-restart"
+    ui.adb("shell","am","force-stop",APK_PACKAGE)
+    ui.launch()
+    ui.wait_for(ui.home,45)
+    ui.tap("Карта")
+    assert assert_catalog_active(expected)==mid
+    await_camera(mid,15)
+    get_frame("15-restart",True)
+    record("offline_after_app",offline())
+
+if __name__=="__main__":
+    try:
+        main(sys.argv[1])
+    except (AssertionError, KeyError, ValueError, OSError, subprocess.SubprocessError, ET.ParseError) as error:
+        # Only the stage and exception class leave the runner, not dumps/labels/URI.
+        record("failure",{"stage":stage,"type":type(error).__name__})
+        sys.exit(1)
