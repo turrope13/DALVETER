@@ -6,4 +6,4 @@ internal fun plannerDraftScopeKey(planId: String?, creationId: String): String =
 internal fun plannerDraftStateEnvelope(scope: String, value: Any?): List<Any?> = listOf(scope, value)
 
 internal fun plannerDraftStateMatches(scope: String, envelope: List<Any?>): Boolean =
-    envelope.size == 2
+    envelope.size == 2 && envelope[0] == scope
