@@ -2,8 +2,11 @@
 """Actual DALVETER recording and system SAF save/cancel on disposable Android 35."""
 import hashlib
 import json
+import os
+from pathlib import Path
 import re
 import subprocess
+import tempfile
 import threading
 import time
 import xml.etree.ElementTree as ET
@@ -198,13 +201,23 @@ def exported_files():
 
 
 def inspect_gpx(path):
-    if not re.fullmatch(r"/sdcard/Download/[A-Za-z0-9_.() -]+\.gpx",path,re.IGNORECASE):
+    if not re.fullmatch(r"/sdcard/Download/DALVETER-\d{10,16}\.gpx",path,re.IGNORECASE):
         raise AssertionError("Unrecognized synthetic export filename")
-    # Quote a verified path, since adb shell reassembles argv.
-    raw=smoke.adb("exec-out","cat","'"+path+"'")
-    if not (1 < len(raw) < 100_000):
-        raise AssertionError("Invalid exported GPX size")
-    doc=ET.fromstring(raw)
+    remote_size = int(shell("stat", "-c", "%s", path))
+    if not 1 < remote_size < 100_000:
+        raise AssertionError("Unexpected remote GPX byte length")
+    remote_hash = shell("sha256sum", path).split()
+    if not remote_hash or not re.fullmatch(r"[a-f0-9]{64}", remote_hash[0]):
+        raise AssertionError("Remote GPX SHA-256 unavailable")
+    with tempfile.TemporaryDirectory(prefix="dalveter-gpx-probe-", dir=os.environ.get("RUNNER_TEMP")) as scratch:
+        local = Path(scratch) / "readback.gpx"
+        # adb pull's file-sync protocol uses argv directly, with no shell or quote characters.
+        smoke.adb("pull", path, str(local))
+        raw = local.read_bytes()
+        local_sum = hashlib.sha256(raw).hexdigest()
+        if len(raw) != remote_size or local_sum != remote_hash[0]:
+            raise AssertionError("Transferred GPX length or digest does not match the device")
+        doc = ET.fromstring(raw)
     if doc.tag.rsplit("}",1)[-1]!="gpx":
         raise AssertionError("Export is not GPX")
     points=[(float(n.attrib["lon"]),float(n.attrib["lat"])) for n in doc.iter()
@@ -214,7 +227,7 @@ def inspect_gpx(path):
     if len(points)<2 or not (near(points[0],POINTS[0]) and near(points[-1],POINTS[1])) or \
             any(not any(near(point,expected) for expected in POINTS) for point in points):
         raise AssertionError("GPX does not contain only both expected synthetic fixes in order")
-    return {"point_count":len(points),"gpx_sha256":hashlib.sha256(raw).hexdigest()}
+    return {"point_count":len(points),"gpx_sha256":local_sum,"bytes":remote_size,"remote_local_integrity_match":True}
 
 
 def run():
@@ -282,8 +295,10 @@ def run():
             try:
                 readback=inspect_gpx(expected)
                 mark("saf_save_gpx_readback",readback)
-            except (AssertionError,ET.ParseError,ValueError,KeyError) as err:
-                last_error=type(err).__name__  # No raw file contents or coordinates.
+            except ET.ParseError as err:
+                last_error={"type":"ParseError","code":err.code,"position":list(err.position)}
+            except (AssertionError,subprocess.SubprocessError,OSError,ValueError,KeyError) as err:
+                last_error={"type":type(err).__name__}  # No raw file contents or coordinates.
         elif generated and generated != {expected}:
             mark("unexpected_downloads_gpx_count",len(generated))
         try:
