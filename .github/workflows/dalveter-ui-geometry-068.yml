@@ -1,0 +1,36 @@
+name: DALVETER 068 Python UI geometry
+on:
+  push:
+    branches: [validation/android-ui-geometry-068-20261218]
+    paths: ['.github/workflows/dalveter-ui-geometry-068.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-068-python-ui-geometry
+  cancel-in-progress: false
+jobs:
+  xml-fixtures:
+    if: github.repository == 'turrope13/DALVETER' && github.event_name == 'push' && github.ref == 'refs/heads/validation/android-ui-geometry-068-20261218'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Check exact 068 parent, narrow diff and no Android packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = '5ff1e934996712b07248fb018af50e535a16e968'
+          cmp <(printf '%s\n' '.github/workflows/dalveter-ui-geometry-068.yml' 'research/reports/2026-12-18_ANDROID_UI_GEOMETRY_068_001.md' 'scripts/ci/android_ui_geometry.py' 'scripts/ci/test_android_ui_geometry.py' | LC_ALL=C sort) <(git diff --name-only HEAD^ HEAD | LC_ALL=C sort)
+          test -z "$(find . -type f \( -iname '*.apk' -o -iname '*.aab' \) -print -quit)"
+      - name: Run deterministic geometry unit tests
+        shell: bash
+        run: |
+          python3 --version
+          python3 -B -m unittest discover -s scripts/ci -p 'test_android_ui_geometry.py' -v
+      - name: Confirm no Android packages were produced
+        if: always()
+        shell: bash
+        run: test -z "$(find . -type f \( -iname '*.apk' -o -iname '*.aab' \) -print -quit)"
