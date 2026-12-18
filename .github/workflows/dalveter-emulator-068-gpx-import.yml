@@ -18,14 +18,15 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-          fetch-depth: 2
+          fetch-depth: 3
       - name: Confirm pinned source parent
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD^)" = '5ff1e934996712b07248fb018af50e535a16e968'
+          test "$(git rev-parse HEAD^)" = '99ae8634f3b78720300322b59ce0cac93503c73c'
+          test "$(git rev-parse HEAD^^)" = '5ff1e934996712b07248fb018af50e535a16e968'
           test -z "$(git diff --name-only '5ff1e934996712b07248fb018af50e535a16e968' HEAD -- app gradle gradlew gradle.properties settings.gradle.kts build.gradle.kts)"
           test "$(git rev-parse HEAD:scripts/ci/android_ui_geometry.py)" = '5ce6d920bfa3e8ab7ccac6d7cb588ee21a64a9b1'
-          git diff --name-only HEAD^ HEAD | sort | diff -u - <(printf '%s\n' '.github/workflows/dalveter-emulator-068-gpx-import.yml' 'scripts/ci/android_ui_geometry.py' 'scripts/ci/gpx_import_068_emulator_smoke.py' | sort)
+          git diff --name-only HEAD^ HEAD | sort | diff -u - <(printf '%s\n' '.github/workflows/dalveter-emulator-068-gpx-import.yml' 'scripts/ci/gpx_import_068_emulator_smoke.py' | sort)
       - name: Test UI selector logic
         run: |
           python3 -m py_compile scripts/ci/gpx_import_068_emulator_smoke.py
@@ -81,7 +82,7 @@ jobs:
           "$bt/apksigner" verify --print-certs "$apk" | grep -E '^Signer #1 certificate (DN|SHA-256 digest):' > emulator-evidence/debug-signature.txt
           "$bt/aapt" dump badging "$apk" | grep '^package:' > emulator-evidence/apk-package-version.txt
           grep -F "name='ru.dikora.app'" emulator-evidence/apk-package-version.txt
-          git rev-parse HEAD HEAD^ '5ff1e934996712b07248fb018af50e535a16e968' > emulator-evidence/commit.txt
+          git rev-parse HEAD HEAD^^ '5ff1e934996712b07248fb018af50e535a16e968' > emulator-evidence/commit.txt
           sha256sum "$apk" > emulator-evidence/apk-sha256.txt
           test -z "$(find app/build -type f -name '*.aab' -print -quit)"
       - name: Boot clean Android 35 emulator

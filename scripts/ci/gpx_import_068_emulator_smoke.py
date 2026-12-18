@@ -56,7 +56,12 @@ def viewport():
     return Rect(w // 30, h // 23, w - w // 30, h - h // 20)
 
 
-def command(labels, packages, scroll=False, seconds=30):
+def picker_labels(root, owner):
+    return {value for n in root.iter("node") if n.get("package") == owner and owner in DOCS
+            for value in (n.get("text"), n.get("content-desc")) if value}
+
+
+def command(labels, packages, scroll=False, seconds=30, *, toolbar=False):
     end = time.monotonic() + seconds
     reasons = set()
     previous = None
@@ -69,6 +74,11 @@ def command(labels, packages, scroll=False, seconds=30):
         # Translate only alternate exact known control labels within this local UI dump.
         root = ET.fromstring(xml)
         for n in root.iter("node"):
+            if n.get("package") != current:
+                continue
+            if (toolbar and current in DOCS
+                    and n.get("resource-id") in {f"{pkg}:id/toolbar_nav" for pkg in DOCS}):
+                n.set("content-desc", labels[0])
             for k in ("text", "content-desc"):
                 if n.get(k) in labels:
                     n.set(k, labels[0])
@@ -133,12 +143,21 @@ def offline(step):
 def import_preview():
     app("Импорт GPX", scroll=True)
     smoke.wait_for(lambda _: focus() in DOCS, 25, context="Android DocumentsUI focus")
-    visible = smoke.labels(smoke.hierarchy())
-    if NAME not in visible and any(x in visible for x in ("Show roots", "Open navigation drawer", "Показать корневые папки")):
-        command(("Show roots", "Open navigation drawer", "Показать корневые папки"), DOCS)
-    if NAME not in smoke.labels(smoke.hierarchy()):
-        command(("Downloads", "Download", "Загрузки"), DOCS)
-    command((NAME,), DOCS)
+    owner = focus()
+    if owner not in DOCS:
+        raise AssertionError("DocumentsUI focus changed before file selection")
+    folders = ("Downloads", "Download", "Загрузки")
+    folded_folders = {value.casefold() for value in folders}
+    visible = picker_labels(smoke.hierarchy(), owner)
+    mark("picker_window_" + str(1 if "picker_window_1" not in receipts else 2),
+         {"package": owner, "fixture_visible": NAME in visible,
+          "downloads_visible": any(v.casefold() in folded_folders for v in visible)})
+    if NAME not in visible and not any(v.casefold() in folded_folders for v in visible):
+        command(("Show roots", "Show locations", "Open navigation drawer",
+                 "Показать корневые папки", "Показать места", "Показать расположения"),
+                {owner}, toolbar=True)
+        command(folders, {owner})
+    command((NAME,), {owner})
     label("Редактор маршрута")
     label(TITLE)
     label("2 остановок · приближённая длина по сфере, без оценки времени или проходимости")
