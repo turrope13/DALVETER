@@ -10,7 +10,7 @@ import emulator_smoke as ui
 RECEIPT = Path("emulator-evidence/journal-restart.json")
 TITLE = "DALVETERSYNTHJOURNAL068"
 FIELD = "Название выезда *"
-results = {k: "NOT_RUN" for k in ("offline_pre", "fresh_journal", "title_typed",
+results = {k: "NOT_RUN" for k in ("offline_pre", "fresh_create_entry", "title_typed",
            "created", "process_absent", "new_process", "same_active_outing", "offline_post",
            "inner_event", "photo")}
 
@@ -128,11 +128,11 @@ def run():
     ui.launch()
     action("Продолжить как гость")
     ui.wait_for(ui.home, seconds=90)
-    action("Дневник")
-    ui.wait_for(lambda t: ui.point(t, "Начать выезд") is not None and TITLE not in ui.labels(t),
-                seconds=50, context="synthetic empty journal, start action and no existing marker")
-    results["fresh_journal"] = "PASS"
-    action("Начать выезд")
+    ui.wait_for(lambda t: ui.home(t) and ui.point(t, "Создать выезд") is not None
+                and TITLE not in ui.labels(t), seconds=50,
+                context="fresh guest Home with exact create-outing action and no fixture marker")
+    results["fresh_create_entry"] = "PASS"
+    action("Создать выезд")
     type_title()
     # Creation navigates to details after repository startOuting returns. Go via the
     # dialog-free app detail back event, then read the normal active outing card.
@@ -161,7 +161,7 @@ def run():
     if new is None or old == new:
         raise AssertionError("Cold start did not have a new PID")
     results["new_process"] = "PASS"
-    action("Дневник")
+    action("Открыть дневник")
     after = ui.wait_for(lambda t: active_signature(t) == signature, seconds=60,
                         context="same synthetic active outing title and kind/start display after restart")
     assert active_signature(after) == signature
