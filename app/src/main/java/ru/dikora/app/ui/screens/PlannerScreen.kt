@@ -1507,9 +1507,29 @@ internal fun PlannerPlanEditorDialog(
         raw.length in 1..6 && raw.all { it in '0'..'9' }
     }?.toIntOrNull()?.takeIf { it in 1..525_600 }
     val valid = title.isNotBlank() && parsedMinutes != null
+    val draftFingerprint = remember(title, type, startsAt, durationMinutes, placeId, notes, goals,
+        status, selectedKitIds, selectedTemplate) {
+        val snapshot = org.json.JSONArray().apply {
+            put(title); put(type.name); put(startsAt); put(durationMinutes)
+            put(placeId ?: org.json.JSONObject.NULL); put(notes); put(goals); put(status.name)
+            put(org.json.JSONArray(selectedKitIds.sorted()))
+            put(selectedTemplate?.name ?: org.json.JSONObject.NULL)
+        }
+        java.util.Base64.getEncoder().encodeToString(
+            java.security.MessageDigest.getInstance("SHA-256").digest(snapshot.toString().toByteArray(Charsets.UTF_8))
+        )
+    }
+    val originalFingerprint = rememberSaveable(initial?.id) { draftFingerprint }
+    var confirmDiscard by rememberSaveable(initial?.id) { mutableStateOf(false) }
+    val requestDismiss: () -> Unit = {
+        if (!saving) {
+            if (draftFingerprint == originalFingerprint) onDismiss() else confirmDiscard = true
+        }
+    }
+
 
     AlertDialog(
-        onDismissRequest = onDismiss,
+        onDismissRequest = requestDismiss,
         title = {
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(if (initial == null) "Новый план" else "Редактировать план", fontWeight = FontWeight.Bold)
@@ -1614,7 +1634,14 @@ internal fun PlannerPlanEditorDialog(
                 ))
             }) { Text("Сохранить") }
         },
-        dismissButton = { TextButton(onClick = onDismiss, enabled = !saving) { Text("Отмена") } }
+        dismissButton = { TextButton(onClick = requestDismiss, enabled = !saving) { Text("Отмена") } }
+    )
+    if (confirmDiscard) AlertDialog(
+        onDismissRequest = { confirmDiscard = false },
+        title = { Text("Закрыть без сохранения?") },
+        text = { Text("Изменения плана ещё не сохранены.") },
+        confirmButton = { TextButton(onClick = { confirmDiscard = false }) { Text("Продолжить редактирование") } },
+        dismissButton = { TextButton(onClick = { confirmDiscard = false; onDismiss() }, enabled = !saving) { Text("Не сохранять") } }
     )
     if (showDatePicker) {
         val zone = remember { ZoneId.systemDefault() }
