@@ -11,5 +11,5 @@ s=pathlib.Path(sys.argv[1]).read_text()
 a=s.index('data class PlannerGearPreparationState('); b=s.index('sealed interface PlannerGearPreparationLoadResult',a)
 pathlib.Path(sys.argv[2]).write_text('package ru.dikora.app.data.planner\n'+s[a:b])
 PY
-kotlinc -jvm-target 17 "$src/core/LocalTextQuery.kt" "$src/core/StoredNumbers.kt" "$src/gear/GearModels.kt" "$src/gear/GearCare.kt" "$src/planner/PlannerModels.kt" "$src/planner/TripResourceProfile.kt" "$src/planner/ExpeditionResources.kt" "$src/planner/TripInsights.kt" "$root/app/src/main/java/ru/dikora/app/ui/screens/PlannerWorkspace.kt" "$scratch/JournalHostModels.kt" "$scratch/PreparationModels.kt" "$root/scripts/local/Cycle046Checks.kt" -include-runtime -d "$scratch/checks.jar"
+kotlinc -jvm-target 17 "$src/core/LocalTextQuery.kt" "$src/core/StoredNumbers.kt" "$src/gear/GearModels.kt" "$src/gear/GearCare.kt" "$src/gear/GearAttention.kt" "$src/planner/PlannerModels.kt" "$src/planner/TripResourceProfile.kt" "$src/planner/ExpeditionResources.kt" "$src/planner/TripInsights.kt" "$root/app/src/main/java/ru/dikora/app/ui/screens/PlannerWorkspace.kt" "$scratch/JournalHostModels.kt" "$scratch/PreparationModels.kt" "$root/scripts/local/Cycle046Checks.kt" -include-runtime -d "$scratch/checks.jar"
 java -jar "$scratch/checks.jar"

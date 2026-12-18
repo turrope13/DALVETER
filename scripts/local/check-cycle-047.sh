@@ -13,5 +13,5 @@ a=s.index('interface KnowledgeCatalogStorage {')
 b=s.index('/** Reads only',a)
 Path(sys.argv[2]).write_text('package ru.dikora.app.data.knowledge\n'+s[a:b])
 PY
-kotlinc -jvm-target 17 "$src/"{KnowledgeCatalogValidation,KnowledgeRepository,KnowledgeArticleOrder,KnowledgeModels,KnowledgeBrowseScope,KnowledgeSearchRanking,KnowledgeReadingQueue,KnowledgeIdentifier,KnowledgeCollectionBrowse,KnowledgeCollectionModels}.kt "$scratch/Contracts.kt" "$root/scripts/local/Cycle047KnowledgeChecks.kt" -include-runtime -d "$scratch/checks.jar"
+kotlinc -jvm-target 17 "$root/app/src/main/java/ru/dikora/app/data/core/LocalTextQuery.kt" "$src/"{KnowledgeCatalogValidation,KnowledgeRepository,KnowledgeArticleOrder,KnowledgeModels,KnowledgeBrowseScope,KnowledgeSearchRanking,KnowledgeReadingQueue,KnowledgeIdentifier,KnowledgeCollectionBrowse,KnowledgeCollectionModels}.kt "$scratch/Contracts.kt" "$root/scripts/local/Cycle047KnowledgeChecks.kt" -include-runtime -d "$scratch/checks.jar"
 java -cp "$scratch/checks.jar" ru.dikora.app.data.knowledge.Cycle047KnowledgeChecksKt
