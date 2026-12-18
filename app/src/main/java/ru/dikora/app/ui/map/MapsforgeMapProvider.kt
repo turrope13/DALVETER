@@ -178,9 +178,10 @@ private fun MapsforgeMapSurface(
         var candidate: MapFile? = null
         try {
             // Retain the handle even if cancellation occurs while returning from IO.
-            val opened = withContext(Dispatchers.IO) { MapFile(file).also { candidate = it } }
-            val metadata = opened.getMapFileInfo()
-            val bounds = opened.offlineCoverageFromHeaderAndTiles()
+            val (opened, metadata, bounds) = withContext(Dispatchers.IO) {
+                val opened = MapFile(file).also { candidate = it }
+                Triple(opened, opened.getMapFileInfo(), opened.offlineCoverageFromHeaderAndTiles())
+            }
             coverage = bounds
             withContext(Dispatchers.Main.immediate) {
                 val tileCache = AndroidUtil.createTileCache(

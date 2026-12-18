@@ -48,6 +48,22 @@ def main() -> None:
         raise SystemExit("FAIL mapsforgeTilePresent must construct Mapsforge Tile without retyping indices")
     if "offlineCoverageFromHeaderAndTiles" not in catalog or "offlineCoverageFromHeaderAndTiles" not in renderer:
         raise SystemExit("FAIL catalog/renderer still convert Mapsforge bounds without tile reads")
+    # Opening the store and reading its diagnostic tiles must stay on the
+    # same background I/O path. The Compose state update follows that block.
+    effect = renderer.split("LaunchedEffect(mapView, entry.id, file.absolutePath)", 1)[1]
+    opening = effect.split("withContext(Dispatchers.IO) {", 1)[1]
+    depth = 1
+    for end, char in enumerate(opening):
+        depth += (char == "{") - (char == "}")
+        if depth == 0:
+            break
+    else:
+        raise SystemExit("FAIL Mapsforge diagnostic I/O block does not close")
+    io_body, after_io = opening[:end], opening[end + 1:]
+    if "MapFile(file)" not in io_body or "offlineCoverageFromHeaderAndTiles()" not in io_body:
+        raise SystemExit("FAIL Mapsforge diagnostic tile reads must execute inside Dispatchers.IO")
+    if "coverage = bounds" in io_body or "coverage = bounds" not in after_io:
+        raise SystemExit("FAIL Mapsforge coverage state must be updated after Dispatchers.IO")
     print("PASS wrapping Pacific map header contract")
 
 
