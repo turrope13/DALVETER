@@ -1,0 +1,46 @@
+{
+  "repository": "turrope13/DALVETER",
+  "base": "9562152fb8e04969a3d105093d4c57107529724e",
+  "productBaseline": "5ff1e934996712b07248fb018af50e535a16e968",
+  "mainSha": "8ebff2bdd9d4c63fc9f07615ef762fc7c4ce871c",
+  "cutoffPullRequest": 422,
+  "branches": 524,
+  "pullRequests": 421,
+  "openPRs": 415,
+  "closedPRs": 6,
+  "tags": 0,
+  "publicReleases": 0,
+  "reachableFromBaseline": 518,
+  "uniqueOutsideBaseline": 1431,
+  "branchStatus": {
+    "BASE": 1,
+    "ANCESTOR_HISTORY_PRESENT": 90,
+    "TODO_SEMANTIC_PRODUCT_REVIEW": 293,
+    "TODO_NONPRODUCT_REVIEW": 139,
+    "ARCHIVE_HISTORY_REVIEW_ONLY_DO_NOT_MERGE_TIP": 1
+  },
+  "branchFiles": [
+    "branches-01.jsonl",
+    "branches-02.jsonl",
+    "branches-03.jsonl",
+    "branches-04.jsonl",
+    "branches-05.jsonl",
+    "branches-06.jsonl",
+    "branches-07.jsonl",
+    "branches-08.jsonl"
+  ],
+  "pullFiles": [
+    "pulls-01.jsonl",
+    "pulls-02.jsonl",
+    "pulls-03.jsonl",
+    "pulls-04.jsonl",
+    "pulls-05.jsonl"
+  ],
+  "notes": [
+    "Git local refs snapshot and GitHub REST PR snapshot are independently taken; new refs may arrive after either.",
+    "Ahead/behind use graph history relative to integration starter. Modules and app path totals are merge-base-to-tip net tree paths, not semantic uniqueness.",
+    "PR author is the GitHub PR opener, not proven author of each patch.",
+    "No claims about private archives or refs absent from snapshot. Historical archive tip deletes source; audit its ancestor commits, not the tip tree.",
+    "Per-donor patch, license, CI and conflict review is still required. This census does not admit any donor."
+  ]
+}

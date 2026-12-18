@@ -1,10 +1,19 @@
 package ru.dikora.app
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import android.os.Looper
 import androidx.activity.ComponentActivity
+import androidx.compose.material3.Text
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import java.io.File
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.withContext
+import org.junit.Assert.assertSame
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -14,14 +23,56 @@ import org.robolectric.annotation.GraphicsMode
 import ru.dikora.app.data.knowledge.*
 import ru.dikora.app.ui.screens.KnowledgeScreen
 import ru.dikora.app.ui.theme.DikoraTheme
+@OptIn(ExperimentalTestApi::class)
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk=[34],qualifiers="w392dp-h824dp-xhdpi")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class VisualInspectionTest {
-    @get:Rule val compose=createAndroidComposeRule<ComponentActivity>()
+    // Queue continuations resumed by real IO until the Compose/Robolectric main-thread pump.
+    @get:Rule
+    val compose = createAndroidComposeRule<ComponentActivity>(
+        effectContext = StandardTestDispatcher()
+    )
     @Test fun lynx()=render("mammal-eurasian-lynx",false)
     @Test fun mushroom()=render("fungi-funeral-bell",true)
     @Test fun gear()=render("gear-compass",true)
+    @Test fun ioCompletionResumesCompositionOnUiThread() {
+        val started = CompletableDeferred<Unit>()
+        val release = CompletableDeferred<Unit>()
+        val complete = mutableStateOf(false)
+        compose.setContent {
+            LaunchedEffect(Unit) {
+                withContext(Dispatchers.IO) {
+                    started.complete(Unit)
+                    release.await()
+                }
+                assertSame(Looper.getMainLooper().thread, Thread.currentThread())
+                complete.value = true
+            }
+            if (complete.value) Text("Загрузка завершена")
+        }
+        try {
+            compose.waitUntil(5_000) { started.isCompleted }
+            release.complete(Unit)
+            compose.waitUntil(5_000) {
+                compose.onAllNodesWithText("Загрузка завершена").fetchSemanticsNodes().isNotEmpty()
+            }
+        } finally {
+            release.cancel()
+        }
+    }
+
+    @Test fun galleryThumbnailsExposeDistinctActionsAndOpenSelectedPhoto() {
+        render("fish-atlantic-cod", false)
+        val first = compose.onNodeWithContentDescription("Открыть фотографию 1 из 2")
+        val second = compose.onNodeWithContentDescription("Открыть фотографию 2 из 2")
+        first.assertHasClickAction()
+        second.assertHasClickAction()
+        second.performClick()
+        compose.onNodeWithText("2 из 2", substring = false).assertExists()
+        compose.onNodeWithContentDescription("Дополнительный ракурс атлантической трески.").assertExists()
+    }
+
     private fun render(id:String,dark:Boolean){
         val context=compose.activity.applicationContext
         val repository=KnowledgeRepository(SharedPreferencesKnowledgeCatalogStorage(context),SharedPreferencesKnowledgePersonalStorage(context),AssetKnowledgeCatalogProvider(context))

@@ -13,6 +13,7 @@ import ru.dikora.app.data.PlaceLinkChange
 import ru.dikora.app.data.PlaceVisitMutationResult
 import ru.dikora.app.data.PlaceVisitStore
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -57,6 +58,9 @@ class JournalRepository(
     suspend fun loadAllEventsForAnalytics(): List<JournalEventEntity> = dao.getAllEventsForAnalytics()
     fun observeAllEventsForAnalytics(): Flow<List<JournalEventEntity>> = dao.observeAllEventsForAnalytics().distinctUntilChanged()
     suspend fun loadOutingPhotosForExport(id: String): List<JournalPhotoEntity> = dao.getOutingPhotos(id)
+    internal suspend fun loadExportRows(id: String): JournalExportRows? = readJournalExportRows(
+        id, { read -> database.withTransaction { read() } }, dao::getOutingWithEventsForExport, dao::getOutingPhotos
+    )
     fun photoFile(localFileName: String): File = photoStore.file(localFileName)
 
     suspend fun restoreJournal(
@@ -109,6 +113,10 @@ class JournalRepository(
                 dao.insertOuting(created)
                 created
             }
+        } catch (cancelled: CancellationException) {
+            // The caller can be cancelled before or after Room commits. Only the stored
+            // revision can resolve the staged edge; keep it available for reconciliation.
+            throw cancelled
         } catch (error: Throwable) {
             staged?.let { (id, version) -> placeVisitStore?.rollbackChange(id, version) }
             throw error
@@ -166,8 +174,21 @@ class JournalRepository(
         try {
             database.withTransaction {
                 val old = requireNotNull(dao.getOuting(id)) { "Выезд не найден." }
+                if (kind != old.kind) {
+                    check(dao.getEvents(id).all { isJournalEventCompatible(kind, it.type) }) {
+                        "Нельзя изменить тип выезда: сохранённые события не подходят для выбранного типа."
+                    }
+                }
                 reconcilePlaceLinkIfReadable(old.id, old.updatedAt)
-                val updatedAt = nextUpdatedAt(old.updatedAt)
+                val normalized = old.copy(
+                    kind = kind,
+                    title = title.trim(),
+                    startedAt = startedAt,
+                    place = place.cleanOrNull(),
+                    note = note.cleanOrNull(),
+                    finalComment = finalComment.cleanOrNull()
+                )
+                val updatedAt by lazy(LazyThreadSafetyMode.NONE) { nextUpdatedAt(old.updatedAt) }
                 val store = placeVisitStore
                 if (placeLinkChange is PlaceLinkChange.Set) {
                     requireNotNull(store) { "Связь с сохранённым местом недоступна." }
@@ -181,18 +202,15 @@ class JournalRepository(
                         staged = old.id to updatedAt
                     }
                 }
-                dao.updateOuting(
-                    old.copy(
-                        kind = kind,
-                        title = title.trim(),
-                        startedAt = startedAt,
-                        place = place.cleanOrNull(),
-                        note = note.cleanOrNull(),
-                        finalComment = finalComment.cleanOrNull(),
-                        updatedAt = updatedAt
-                    )
-                )
+                // The editor can autosave without any user change. Keep the durable revision
+                // unless either a normalized field or the saved-place link actually changed.
+                if (normalized != old || staged != null) {
+                    dao.updateOuting(normalized.copy(updatedAt = updatedAt))
+                }
             }
+        } catch (cancelled: CancellationException) {
+            // Preserve the staged edge until Room's revision can resolve it.
+            throw cancelled
         } catch (error: Throwable) {
             staged?.let { (outingId, version) -> placeVisitStore?.rollbackChange(outingId, version) }
             throw error
@@ -202,8 +220,9 @@ class JournalRepository(
 
     suspend fun addEvent(outingId: String, draft: JournalEventDraft, photoUris: List<Uri> = emptyList()): JournalEventEntity = MEDIA_MUTATION_MUTEX.withRestoreWriterLock {
         val event = draft.toEntity(outingId)
-        val storedPhotos = copyPhotos(photoUris)
+        val storedPhotos = mutableListOf<StoredJournalPhoto>()
         try {
+            copyPhotos(photoUris, storedPhotos)
             database.withTransaction {
                 val outing = requireNotNull(dao.getOuting(outingId)) { "Выезд не найден." }
                 check(outing.status != OutingStatus.COMPLETED) { "Нельзя добавить событие в завершённый выезд." }
@@ -213,7 +232,7 @@ class JournalRepository(
                 }
             }
         } catch (error: Throwable) {
-            cleanupUnreferencedPhotos(storedPhotos.map { it.localFileName })
+            cleanupFailedPhotoCopies(storedPhotos, error)
             throw error
         }
         event
@@ -229,8 +248,9 @@ class JournalRepository(
             require(expectedEvent.id == event.id && expectedEvent.outingId == event.outingId)
             check(dao.getEvent(event.id) == expectedEvent) { "Событие уже изменилось. Открой актуальную запись." }
         }
-        val storedPhotos = copyPhotos(photoUris)
+        val storedPhotos = mutableListOf<StoredJournalPhoto>()
         try {
+            copyPhotos(photoUris, storedPhotos)
             database.withTransaction {
                 requireNotNull(dao.getOuting(event.outingId)) { "Выезд не найден." }
                 val existing = requireNotNull(dao.getEvent(event.id)) { "Событие больше не существует." }
@@ -242,28 +262,50 @@ class JournalRepository(
                 }
             }
         } catch (error: Throwable) {
-            cleanupUnreferencedPhotos(storedPhotos.map { it.localFileName })
+            cleanupFailedPhotoCopies(storedPhotos, error)
             throw error
         }
     }
 
-    private suspend fun cleanupUnreferencedPhotos(names: List<String>) {
+    /** The caller still holds media serialization and restore admission while reconciling files. */
+    private suspend fun cleanupFailedPhotoCopies(photos: List<StoredJournalPhoto>, failure: Throwable) {
+        if (photos.isEmpty()) return
+        withContext(NonCancellable) {
+            cleanupUnreferencedPhotos(photos.map { it.localFileName }, failure)
+        }
+    }
+
+    private suspend fun cleanupUnreferencedPhotos(names: List<String>, failure: Throwable? = null) {
         for (name in names.distinct()) {
             val count = try {
                 dao.countPhotoReferences(name)
             } catch (cancelled: CancellationException) {
-                throw cancelled
-            } catch (_: Exception) {
+                if (failure == null) throw cancelled
+                if (cancelled !== failure) failure.addSuppressed(cancelled)
+                continue
+            } catch (readError: Exception) {
                 // Unreadable metadata is not evidence that a file is orphaned.
+                if (failure != null && readError !== failure) failure.addSuppressed(readError)
                 continue
             }
-            if (count == 0) withContext(Dispatchers.IO) { photoStore.delete(name) }
+            if (count != 0) continue
+            try {
+                withContext(Dispatchers.IO) { photoStore.delete(name) }
+            } catch (cleanupError: Exception) {
+                if (failure == null) throw cleanupError
+                if (cleanupError !== failure) failure.addSuppressed(cleanupError)
+            }
         }
     }
 
-    suspend fun deleteEvent(eventId: String) = MEDIA_MUTATION_MUTEX.withRestoreWriterLock {
+    suspend fun deleteEvent(eventId: String, expected: JournalEventWithPhotos? = null) = MEDIA_MUTATION_MUTEX.withRestoreWriterLock {
         val photos = database.withTransaction {
             val before = dao.getEventPhotos(eventId)
+            if (expected != null) {
+                check(dao.getEvent(eventId) == expected.event && before.toSet() == expected.photos.toSet()) {
+                    "Событие или фотографии изменились. Откройте актуальную запись перед удалением."
+                }
+            }
             dao.deleteEvent(eventId)
             before
         }
@@ -302,14 +344,15 @@ class JournalRepository(
         return maxOf(System.currentTimeMillis(), previous + 1L)
     }
 
-    private suspend fun copyPhotos(uris: List<Uri>): List<StoredJournalPhoto> = withContext(Dispatchers.IO) {
-        val result = mutableListOf<StoredJournalPhoto>()
-        try {
-            uris.forEach { result += photoStore.copyIntoPrivateStorage(it) }
-            result
-        } catch (error: Throwable) {
-            result.forEach { photoStore.delete(it.localFileName) }
-            throw error
+    private suspend fun copyPhotos(uris: List<Uri>, completed: MutableList<StoredJournalPhoto>) {
+        if (uris.isEmpty()) return
+        withContext(Dispatchers.IO) {
+            for (uri in uris) {
+                currentCoroutineContext().ensureActive()
+                // Publish each copy before returning to the caller's dispatcher, where cancellation
+                // can discard the withContext result even after the IO operation completed.
+                completed += photoStore.copyIntoPrivateStorage(uri)
+            }
         }
     }
 

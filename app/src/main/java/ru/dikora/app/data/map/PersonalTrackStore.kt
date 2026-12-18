@@ -2,14 +2,19 @@ package ru.dikora.app.data.map
 
 import ru.dikora.app.data.CoordinateValidator
 import ru.dikora.app.data.PlaceCoordinates
+import ru.dikora.app.data.backup.withRestoreDocumentWrite
 import java.io.*
 import java.nio.ByteBuffer
 import java.nio.channels.FileChannel
 import java.nio.file.Files
+import java.nio.file.Path
+import java.nio.file.attribute.BasicFileAttributes
 import java.nio.file.LinkOption.NOFOLLOW_LINKS
+import java.nio.file.NoSuchFileException
 import java.nio.file.StandardCopyOption.ATOMIC_MOVE
 import java.nio.file.StandardCopyOption.REPLACE_EXISTING
 import java.nio.file.StandardOpenOption.CREATE
+import java.nio.file.StandardOpenOption.READ
 import java.nio.file.StandardOpenOption.WRITE
 import java.security.MessageDigest
 import java.util.UUID
@@ -95,28 +100,50 @@ internal object PersonalTrackCodec {
 }
 
 /** Caller supplies an app-private directory, not external storage. All I/O belongs on an IO thread. */
-class PersonalTrackStore(directory: File) {
+class PersonalTrackStore internal constructor(
+    directory: File,
+    private val readInventoryAttributes: (Path) -> BasicFileAttributes
+) {
+    constructor(directory: File) : this(directory, {
+        Files.readAttributes(it, BasicFileAttributes::class.java, NOFOLLOW_LINKS)
+    })
+
     private val root = directory.canonicalFile
     private fun validId(id: String) = runCatching { UUID.fromString(id).toString() == id }.getOrDefault(false)
     private fun path(id: String): File {
         require(validId(id)) { "Некорректный ID трека" }
         return File(root, "$id.dvt")
     }
-    private fun <T> locked(block: () -> T): T = synchronized(processLock) {
-        Files.createDirectories(root.toPath())
-        val lockPath = File(root, ".track.lock").toPath()
-        FileChannel.open(lockPath, CREATE, WRITE, NOFOLLOW_LINKS).use { channel ->
-            channel.lock().use { block() }
+    // Even list/load create the directory or lock file. Admit before taking
+    // either store lock and retain the lease through verification and cleanup.
+    private fun <T> locked(block: () -> T): T = withRestoreDocumentWrite(
+        { error("Запись временно заблокирована.") }
+    ) {
+        synchronized(processLock) {
+            Files.createDirectories(root.toPath())
+            val lockPath = File(root, ".track.lock").toPath()
+            FileChannel.open(lockPath, CREATE, WRITE, NOFOLLOW_LINKS).use { channel ->
+                channel.lock().use { block() }
+            }
         }
     }
     private fun read(file: File): StoredPersonalTrack? {
         val p = file.toPath()
         if (Files.notExists(p, NOFOLLOW_LINKS)) return null
         require(Files.isRegularFile(p, NOFOLLOW_LINKS)) { "Недопустимый файл трека" }
-        val size = Files.size(p); require(size in 46L..PersonalTrackCodec.MAX_BYTES.toLong())
-        val bytes = ByteArray(size.toInt())
-        DataInputStream(FileInputStream(file)).use { it.readFully(bytes); require(it.read() == -1) }
-        return PersonalTrackCodec.decode(bytes)
+        // The size and bytes must belong to the same opened file. Never follow a
+        // link that replaced the directory entry after the regular-file check.
+        return FileChannel.open(p, READ, NOFOLLOW_LINKS).use { channel ->
+            val size = channel.size()
+            require(size in 46L..PersonalTrackCodec.MAX_BYTES.toLong())
+            val bytes = ByteArray(size.toInt())
+            val buffer = ByteBuffer.wrap(bytes)
+            while (buffer.hasRemaining()) {
+                if (channel.read(buffer) <= 0) throw IOException("Не удалось полностью прочитать трек")
+            }
+            if (channel.read(ByteBuffer.allocate(1)) != -1) throw IOException("Размер трека изменился")
+            PersonalTrackCodec.decode(bytes)
+        }
     }
     fun load(id: String): StoredPersonalTrack? = locked { read(path(id)) }
 
@@ -125,8 +152,14 @@ class PersonalTrackStore(directory: File) {
         Files.newDirectoryStream(root.toPath(), "*.dvt").use { stream ->
             stream.mapNotNull { entry ->
                 val id = entry.fileName.toString().removeSuffix(".dvt")
-                if (!validId(id) || !Files.isRegularFile(entry, NOFOLLOW_LINKS)) null
-                else PersonalTrackEntry(id, Files.getLastModifiedTime(entry, NOFOLLOW_LINKS).toMillis())
+                if (!validId(id)) return@mapNotNull null
+                // One no-follow observation supplies both the type and timestamp.
+                val attributes = try {
+                    readInventoryAttributes(entry)
+                } catch (_: NoSuchFileException) {
+                    return@mapNotNull null // Entry disappeared after directory iteration.
+                }
+                if (attributes.isRegularFile) PersonalTrackEntry(id, attributes.lastModifiedTime().toMillis()) else null
             }.sortedWith(compareByDescending<PersonalTrackEntry> { it.modified }.thenBy { it.id })
         }
     }
@@ -156,6 +189,14 @@ class PersonalTrackStore(directory: File) {
                 require(new.size >= old.size && old.indices.all { i ->
                     if (i < old.lastIndex) old[i] == new[i] else new[i].size >= old[i].size && new[i].subList(0, old[i].size) == old[i]
                 }) { "Контрольный снимок теряет записанные точки" }
+                if (current.snapshot.paused && old.isNotEmpty()) {
+                    require(new[old.lastIndex].size == old.last().size) {
+                        "После паузы необходим новый сегмент трека"
+                    }
+                    require(next.snapshot.paused || next.snapshot.pointCount > current.snapshot.pointCount) {
+                        "До первой новой точки контрольный снимок должен сохранять паузу"
+                    }
+                }
                 require(!current.snapshot.full || next.snapshot.full && next.snapshot.pointCount == current.snapshot.pointCount)
             }
             val temp = Files.createTempFile(root.toPath(), ".track-", ".tmp")

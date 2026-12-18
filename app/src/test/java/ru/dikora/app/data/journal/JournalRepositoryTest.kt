@@ -4,11 +4,15 @@ import android.Manifest
 import android.app.Application
 import android.content.Context
 import android.content.pm.PackageManager
+import android.database.sqlite.SQLiteException
 import android.net.Uri
 import androidx.test.core.app.ApplicationProvider
 import ru.dikora.app.data.PlaceLinkChange
 import ru.dikora.app.data.PlaceVisitLoadResult
 import ru.dikora.app.data.PlaceVisitStore
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.flow.first
@@ -32,6 +36,7 @@ import ru.dikora.app.data.planner.PlannerTripType
 import ru.dikora.app.data.planner.PlannerStatus
 import ru.dikora.app.data.planner.PlannerLoadResult
 import java.io.File
+import java.io.IOException
 import java.util.UUID
 
 @RunWith(RobolectricTestRunner::class)
@@ -128,6 +133,35 @@ class JournalRepositoryTest {
     }
 
     @Test
+    fun openingAutosaveAndEquivalentPlaceSelectionDoNotWriteAnOutingRow() = runBlocking {
+        val original = repository.startOuting(OutingKind.FISHING, "Выезд", 100, null, null, "lake")
+        database.openHelper.writableDatabase.execSQL("""
+            CREATE TRIGGER reject_unnecessary_outing_update
+            BEFORE UPDATE ON journal_outings
+            BEGIN SELECT RAISE(ABORT, 'unexpected Room write'); END
+        """.trimIndent())
+        repository.updateOuting(original.id, original.kind, "  Выезд  ", original.startedAt, "", " ", null)
+        repository.updateOuting(original.id, original.kind, original.title, original.startedAt, null, null, null,
+            PlaceLinkChange.Set("lake"))
+        assertEquals(original, database.journalDao().getOuting(original.id))
+        val links = (placeVisitStore.load() as PlaceVisitLoadResult.Success).links
+        assertEquals("lake", placeVisitStore.effectivePlaceId(links, original.id, original.updatedAt))
+        assertTrue(links.none { it.outingId == original.id && it.pendingUpdatedAt != null })
+    }
+
+    @Test
+    fun actualPlaceOnlyChangeAdvancesVersionAndPreservesFields() = runBlocking {
+        val original = repository.startOuting(OutingKind.FISHING, "Выезд", 100, null, null, "lake")
+        repository.updateOuting(original.id, original.kind, original.title, original.startedAt, null, null, null,
+            PlaceLinkChange.Set("river"))
+        val changed = requireNotNull(database.journalDao().getOuting(original.id))
+        assertTrue(changed.updatedAt > original.updatedAt)
+        assertEquals(original, changed.copy(updatedAt = original.updatedAt))
+        val links = (placeVisitStore.load() as PlaceVisitLoadResult.Success).links
+        assertEquals("river", placeVisitStore.effectivePlaceId(links, changed.id, changed.updatedAt))
+    }
+
+    @Test
     fun statusChangesKeepOutingVersionIncreasingAfterClockMovesBack() = runBlocking {
         val created = repository.startOuting(OutingKind.FISHING, "Выезд", 100, null, null)
         val futureVersion = System.currentTimeMillis() + 86_400_000L
@@ -138,6 +172,43 @@ class JournalRepositoryTest {
         assertEquals(futureVersion + 2, database.journalDao().getOuting(created.id)?.updatedAt)
         repository.completeOuting(created.id, null)
         assertEquals(futureVersion + 3, database.journalDao().getOuting(created.id)?.updatedAt)
+    }
+
+    @Test
+    fun staleEventDeletionPreservesNewPhotoAndAllowsFreshConfirmation() = runBlocking {
+        val outing = repository.startOuting(OutingKind.FISHING, "Выезд", 100, null, null)
+        val event = repository.addEvent(outing.id, JournalEventDraft(type = JournalEventType.NOTE, title = "Заметка"),
+            listOf(Uri.parse("content://fixture/first")))
+        val dao = database.journalDao()
+        val expected = JournalEventWithPhotos(event, dao.getEventPhotos(event.id))
+        repository.updateEvent(event, listOf(Uri.parse("content://fixture/second")), expectedEvent = event)
+        val latest = JournalEventWithPhotos(event, dao.getEventPhotos(event.id))
+        assertEquals(2, latest.photos.size)
+
+        val failure = runCatching { repository.deleteEvent(event.id, expected) }.exceptionOrNull()
+        assertTrue(failure?.message.orEmpty().contains("Откройте актуальную запись"))
+        assertEquals(event, dao.getEvent(event.id))
+        assertEquals(latest.photos.toSet(), dao.getEventPhotos(event.id).toSet())
+        assertTrue(photoStore.deleted.isEmpty())
+        assertEquals(outing, dao.getOuting(outing.id))
+
+        repository.deleteEvent(event.id, latest.copy(photos = latest.photos.reversed()))
+        assertNull(dao.getEvent(event.id))
+        assertTrue(dao.getEventPhotos(event.id).isEmpty())
+        assertEquals(latest.photos.map { it.localFileName }.toSet(), photoStore.deleted)
+        assertEquals(outing, dao.getOuting(outing.id))
+    }
+
+    @Test
+    fun staleDeleteDoesNotDiscardChangedEventFields() = runBlocking {
+        val outing = repository.startOuting(OutingKind.FISHING, "Выезд", 100, null, null)
+        val event = repository.addEvent(outing.id, JournalEventDraft(type = JournalEventType.NOTE, title = "Исходная"))
+        val expected = JournalEventWithPhotos(event, emptyList())
+        val changed = event.copy(title = "Изменённая")
+        repository.updateEvent(changed, expectedEvent = event)
+        assertTrue(runCatching { repository.deleteEvent(event.id, expected) }.isFailure)
+        assertEquals(changed, database.journalDao().getEvent(event.id))
+        assertTrue(photoStore.deleted.isEmpty())
     }
 
     @Test
@@ -208,6 +279,53 @@ class JournalRepositoryTest {
     }
 
     @Test
+    fun changingKindCannotHideExistingFishingResult() = runBlocking {
+        val outing = repository.startOuting(OutingKind.FISHING, "Синтетическая рыбалка", 100, null, null)
+        val event = repository.addEvent(outing.id, JournalEventDraft(JournalEventType.FISHING_RESULT, fishCount = 2),
+            listOf(Uri.parse("content://test/photo/classification")))
+        val dao = database.journalDao()
+        val previous = dao.getOuting(outing.id)
+        val photos = dao.getEventPhotos(event.id)
+        assertEquals(1, photos.size)
+
+        val rejected = runCatching {
+            repository.updateOuting(outing.id, OutingKind.REST, "Другой тип", 100, null, null, null)
+        }
+
+        assertEquals("An incompatible kind must leave the outing intact", previous, dao.getOuting(outing.id))
+        assertEquals(event, dao.getEvent(event.id))
+        assertEquals(photos, dao.getEventPhotos(event.id))
+        assertTrue(rejected.exceptionOrNull() is IllegalStateException)
+    }
+
+    @Test
+    fun kindCanChangeWithOnlyNeutralNotes() = runBlocking {
+        val outing = repository.startOuting(OutingKind.FISHING, "Синтетический выезд", 100, null, null)
+        val event = repository.addEvent(outing.id, JournalEventDraft(JournalEventType.NOTE, title = "Заметка"))
+
+        repository.updateOuting(outing.id, OutingKind.REST, "Отдых", 100, null, null, null)
+
+        val dao = database.journalDao()
+        assertEquals(OutingKind.REST, dao.getOuting(outing.id)?.kind)
+        assertEquals(event, dao.getEvent(event.id))
+    }
+
+    @Test
+    fun legacyMismatchRemainsEditableAndCanBeReclassifiedToMatch() = runBlocking {
+        val outing = repository.startOuting(OutingKind.REST, "Строка старого формата", 100, null, null)
+        val dao = database.journalDao()
+        val oldEvent = JournalEventEntity(outingId = outing.id, type = JournalEventType.FISHING_RESULT, title = "Старый улов", fishCount = 2)
+        dao.insertEvent(oldEvent)
+
+        repository.updateOuting(outing.id, OutingKind.REST, "Обычная правка", 100, null, null, null)
+        assertEquals("Обычная правка", dao.getOuting(outing.id)?.title)
+
+        repository.updateOuting(outing.id, OutingKind.FISHING, "Поправлен тип", 100, null, null, null)
+        assertEquals(OutingKind.FISHING, dao.getOuting(outing.id)?.kind)
+        assertEquals(oldEvent, dao.getEvent(oldEvent.id))
+    }
+
+    @Test
     fun outingTypesEventsCompletionEditingAndPhotoRelationsWorkOffline() = runBlocking {
         val fishing = repository.startOuting(OutingKind.FISHING, "Спиннинг", 1_700_000_000_000, "Река", null)
         var catchEvent = repository.addEvent(
@@ -270,6 +388,93 @@ class JournalRepositoryTest {
         assertEquals(photo.localFileName, database.journalDao().getEventPhotos(b.id).single().localFileName)
         repository.deleteOuting(second.id)
         assertTrue(photo.localFileName in photoStore.deleted)
+    }
+
+
+    @Test
+    fun cancelledAddAfterCopyRemovesTheOrphanWithoutCreatingAnEvent() = runBlocking {
+        val outing = repository.startOuting(OutingKind.FISHING, "Outing", 100, null, null)
+        photoStore.afterCopy = {
+            currentCoroutineContext().cancel(CancellationException("cancel after copy"))
+        }
+        val operation = async {
+            repository.addEvent(outing.id, JournalEventDraft(JournalEventType.FISHING_RESULT),
+                listOf(Uri.parse("content://test/photo/new")))
+        }
+        assertEquals("cancel after copy", runCatching { operation.await() }.exceptionOrNull()?.message)
+        assertTrue(database.journalDao().getEvents(outing.id).isEmpty())
+        assertEquals(setOf("test-1.jpg"), photoStore.deleted)
+    }
+
+    @Test
+    fun cancelledUpdateAfterCopyRemovesOnlyUnreferencedFiles() = runBlocking {
+        val outing = repository.startOuting(OutingKind.FISHING, "Outing", 100, null, null)
+        val event = repository.addEvent(outing.id, JournalEventDraft(JournalEventType.FISHING_RESULT),
+            listOf(Uri.parse("content://test/photo/existing")))
+        val originalPhoto = database.journalDao().getEventPhotos(event.id).single()
+        photoStore.nextFileName = originalPhoto.localFileName
+        photoStore.afterCopy = { photo ->
+            if (photo.localFileName != originalPhoto.localFileName) {
+                currentCoroutineContext().cancel(CancellationException("cancel after second copy"))
+            }
+        }
+
+        val operation = async {
+            repository.updateEvent(event.copy(title = "Not committed"),
+                listOf(Uri.parse("content://test/photo/shared"), Uri.parse("content://test/photo/new")))
+        }
+        assertEquals("cancel after second copy", runCatching { operation.await() }.exceptionOrNull()?.message)
+        assertEquals(event, database.journalDao().getEvent(event.id))
+        assertEquals(listOf(originalPhoto), database.journalDao().getEventPhotos(event.id))
+        assertEquals(setOf("test-3.jpg"), photoStore.deleted)
+    }
+
+    @Test
+    fun failedTransactionRemovesOnlyUnreferencedFilesAndKeepsTheOriginalFailure() = runBlocking {
+        val outing = repository.startOuting(OutingKind.FISHING, "Outing", 100, null, null)
+        val event = repository.addEvent(outing.id, JournalEventDraft(JournalEventType.FISHING_RESULT),
+            listOf(Uri.parse("content://test/photo/existing")))
+        val originalPhoto = database.journalDao().getEventPhotos(event.id).single()
+        photoStore.nextFileName = originalPhoto.localFileName
+
+        val failure = runCatching {
+            repository.addEvent("missing-outing", JournalEventDraft(JournalEventType.FISHING_RESULT),
+                listOf(Uri.parse("content://test/photo/shared"), Uri.parse("content://test/photo/new")))
+        }.exceptionOrNull()
+
+        assertTrue(failure is IllegalArgumentException)
+        assertEquals("Выезд не найден.", failure?.message)
+        assertEquals(listOf(originalPhoto), database.journalDao().getEventPhotos(event.id))
+        assertEquals(setOf("test-3.jpg"), photoStore.deleted)
+    }
+
+
+    @Test
+    fun rolledBackPhotoInsertKeepsOriginalErrorAndAttemptsRemainingOrphanDeletes() = runBlocking {
+        val outing = repository.startOuting(OutingKind.FISHING, "Outing", 100, null, null)
+        val event = repository.addEvent(outing.id, JournalEventDraft(JournalEventType.FISHING_RESULT),
+            listOf(Uri.parse("content://test/photo/existing")))
+        val originalPhoto = database.journalDao().getEventPhotos(event.id).single()
+        database.openHelper.writableDatabase.execSQL(
+            "CREATE TRIGGER reject_test_journal_photo BEFORE INSERT ON journal_photos " +
+                "BEGIN SELECT RAISE(ABORT, 'forced_journal_photo_insert_failure'); END"
+        )
+        val cleanupError = IOException("forced orphan delete failure")
+        photoStore.beforeDelete = { name -> if (name == "test-2.jpg") throw cleanupError }
+
+        val failure = runCatching {
+            repository.updateEvent(event.copy(title = "Must roll back"),
+                listOf(Uri.parse("content://test/photo/new-one"), Uri.parse("content://test/photo/new-two")))
+        }.exceptionOrNull()
+
+        assertTrue("Expected a SQLite write failure but got: $failure", failure is SQLiteException)
+        assertTrue(
+            "Expected the suppressed cleanup error on $failure; actual: ${failure?.suppressed?.toList()}",
+            failure?.suppressed?.any { it is IOException && it.message == cleanupError.message } == true
+        )
+        assertEquals(event, database.journalDao().getEvent(event.id))
+        assertEquals(listOf(originalPhoto), database.journalDao().getEventPhotos(event.id))
+        assertEquals(setOf("test-3.jpg"), photoStore.deleted)
     }
 
     @Test
@@ -385,14 +590,23 @@ class JournalRepositoryTest {
     private class FakePhotoStore : JournalPhotoStore {
         private var next = 0
         val deleted = mutableSetOf<String>()
+        var nextFileName: String? = null
+        var beforeDelete: (String) -> Unit = {}
+        var afterCopy: suspend (StoredJournalPhoto) -> Unit = {}
         private val directory = File(System.getProperty("java.io.tmpdir"), "dikora-test-photos").apply { mkdirs() }
 
         override suspend fun copyIntoPrivateStorage(uri: Uri): StoredJournalPhoto {
             next += 1
-            return StoredJournalPhoto("test-$next.jpg", "image/jpeg")
+            val photo = StoredJournalPhoto(nextFileName ?: "test-$next.jpg", "image/jpeg")
+            nextFileName = null
+            afterCopy(photo)
+            return photo
         }
 
-        override fun delete(localFileName: String) { deleted += localFileName }
+        override fun delete(localFileName: String) {
+            beforeDelete(localFileName)
+            deleted += localFileName
+        }
         override fun file(localFileName: String): File = File(directory, localFileName)
     }
 }

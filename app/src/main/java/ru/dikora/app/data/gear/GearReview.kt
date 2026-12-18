@@ -62,3 +62,27 @@ fun formatGearRecordedValue(value: BigDecimal): String = value.stripTrailingZero
     if (it.precision() - it.scale() > 15 || it.scale() > 12) it.round(java.math.MathContext(12)).toEngineeringString()
     else it.toPlainString()
 }
+
+enum class GearKitIssueCause(val label: String) {
+    UNCONFIRMED("Запись недоступна"),
+    OUT_OF_STOCK("Нет в наличии"),
+    REPAIR("Требуется ремонт"),
+    WORN("Износ")
+}
+
+data class GearKitIssue(val position: Int, val name: String?, val causes: List<GearKitIssueCause>)
+
+/** Only recorded stock/condition evidence, in the original kit's unique slot order. */
+fun gearKitIssueRows(kit: GearKit, review: GearKitReview, names: Map<String, String>): List<GearKitIssue> =
+    kit.itemIds.distinct().mapIndexedNotNull { index, id ->
+        if (id in review.unresolvedIds) {
+            GearKitIssue(index + 1, null, listOf(GearKitIssueCause.UNCONFIRMED))
+        } else {
+            val causes = buildList {
+                if (id in review.outOfStockIds) add(GearKitIssueCause.OUT_OF_STOCK)
+                if (id in review.repairIds) add(GearKitIssueCause.REPAIR)
+                if (id in review.wornIds) add(GearKitIssueCause.WORN)
+            }
+            if (causes.isEmpty()) null else GearKitIssue(index + 1, names[id]?.takeIf { it.isNotBlank() }, causes)
+        }
+    }

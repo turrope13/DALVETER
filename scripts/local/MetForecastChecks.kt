@@ -1,4 +1,5 @@
 import ru.dikora.app.data.weather.*
+import ru.dikora.app.data.backup.LocalRestoreWriteBarrier
 import ru.dikora.app.data.weather.MetForecastAdapter as A
 import java.time.Instant
 
@@ -119,5 +120,38 @@ fun main() {
     test("304 without conditional request fails") {check(runCatching{apply(s=expiredSnapshot,expected=expired,req=initial,status=304,payload=null,lm=null)}.isFailure)}
     test("200 replaces expired cache atomically") {check(apply(s=expiredSnapshot,expected=expired,req=expiredRequest).forecasts.single{it.locationId==loc.id}==savedForecast)}
     test("duplicate cached records rejected") {check(runCatching{apply(s=expiredSnapshot.copy(forecasts=expiredSnapshot.forecasts+expired),expected=expired,req=expiredRequest)}.isFailure)}
+    test("MET restore barrier denies new reservation without creating cooldown file") {
+        val dir=java.nio.file.Files.createTempDirectory("met-barrier").toFile()
+        try {
+            val file=java.io.File(dir,"missing/retry")
+            val store=MetRetryStore(file)
+            requireNotNull(LocalRestoreWriteBarrier.instance.tryExclusive()).use {
+                check(!store.reserve(now,60_000))
+                check(runCatching { store.record(now,now+120_000) }.isFailure)
+                check(!file.parentFile.exists())
+                val decision=MetRequestCoordinator(store).reserveRequest(loc,now,true,true,contact)
+                check(decision is A.RequestPlan.Blocked)
+            }
+            check(store.reserve(now,60_000) && store.retryUntil()==now+60_000)
+        } finally { dir.deleteRecursively() }
+    }
+    test("MET restore barrier preserves existing deadline and releases on failure") {
+        val dir=java.nio.file.Files.createTempDirectory("met-barrier-existing").toFile()
+        try {
+            val file=java.io.File(dir,"retry")
+            val store=MetRetryStore(file)
+            check(store.record(now,now+120_000)==now+120_000)
+            val before=file.readBytes()
+            requireNotNull(LocalRestoreWriteBarrier.instance.tryExclusive()).use {
+                check(!store.reserve(now+180_000,60_000))
+                check(runCatching { store.record(now,now+240_000) }.isFailure)
+                check(file.readBytes().contentEquals(before) && store.retryUntil()==now+120_000)
+            }
+            check(runCatching { store.record(now,now) }.isFailure)
+            requireNotNull(LocalRestoreWriteBarrier.instance.tryExclusive()).close()
+            check(store.record(now,now+60_000)==now+120_000)
+        } finally { dir.deleteRecursively() }
+    }
+    test("strict JSON parser regression suite") { runMetJsonDocumentChecks() }
     println("MET adapter: $passed scenarios")
 }

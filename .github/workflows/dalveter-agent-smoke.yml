@@ -1,0 +1,105 @@
+name: DALVETER agent and secret scan smoke checks
+on:
+  push:
+    branches: [development/github-super-lab-20261215]
+    paths:
+      - '.github/workflows/dalveter-agent-smoke.yml'
+      - 'research/gitleaks-reviewed.toml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-agent-smoke-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  agent-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4710d4507903
+        with:
+          node-version: '24.15.0'
+          package-manager-cache: false
+      - name: Install verified OpenCode CLI into temporary environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/agent-bin" "$RUNNER_TEMP/agent-empty"
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 120 -o "$RUNNER_TEMP/opencode.tar.gz" https://github.com/anomalyco/opencode/releases/download/v2.5.1/opencode-linux-x64-baseline.tar.gz
+          printf '%s  %s\n' 44fb9fb3de611c98ea42a1f5b5fc016952044f69afafd392b86f867b64291def "$RUNNER_TEMP/opencode.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/opencode.tar.gz" -C "$RUNNER_TEMP/agent-bin"
+          exe="$(find "$RUNNER_TEMP/agent-bin" -type f -name opencode -print -quit)"
+          test -n "$exe"
+          chmod 0755 "$exe"
+          "$exe" --version
+          dirname "$exe" >> "$GITHUB_PATH"
+      - name: Install and inspect Context Mode without a model or project files
+        shell: bash
+        env:
+          OPENCODE_DISABLE_AUTOUPDATE: 'true'
+        run: |
+          set -euo pipefail
+          export HOME="$RUNNER_TEMP/agent-home"
+          export XDG_CONFIG_HOME="$HOME/config" XDG_CACHE_HOME="$HOME/cache" XDG_DATA_HOME="$HOME/data"
+          mkdir -p "$HOME"
+          cd "$RUNNER_TEMP/agent-empty"
+          node --version
+          opencode plugin add context-mode@2.2.20
+          npm exec --yes --package=context-mode@2.2.20 -- context-mode setup --yes --agents opencode
+          npm exec --yes --package=context-mode@2.2.20 -- context-mode doctor --agents opencode
+          opencode mcp list --standalone
+  secret-scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install verified Gitleaks 8.30.0
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/gitleaks"
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 120 -o "$RUNNER_TEMP/gitleaks.tar.gz" https://github.com/gitleaks/gitleaks/releases/download/v8.30.0/gitleaks_8.30.0_linux_x64.tar.gz
+          printf '%s  %s\n' 79a3ab579b53f71efd634f3aaf7e04a0fa0cf206b7ed434638d1547a2470a66e "$RUNNER_TEMP/gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/gitleaks.tar.gz" -C "$RUNNER_TEMP/gitleaks"
+          "$RUNNER_TEMP/gitleaks/gitleaks" version
+      - name: Positive control for exact allowlist scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          config="$GITHUB_WORKSPACE/research/gitleaks-reviewed.toml"
+          mkdir -p "$RUNNER_TEMP/leak-fixture/app/src/main/java/ru/dikora/app/data/gear"
+          cd "$RUNNER_TEMP/leak-fixture"
+          python3 - <<'PY'
+          import secrets
+          from pathlib import Path
+          p = Path("app/src/main/java/ru/dikora/app/data/gear/GearFavoriteStore.kt")
+          p.write_text('const val KEY_FAVORITE_IDS = "' + secrets.token_hex(24) + '"\n')
+          PY
+          rc=0
+          "$RUNNER_TEMP/gitleaks/gitleaks" dir . --config "$config" --redact=100 --no-banner --report-format json --report-path "$RUNNER_TEMP/fixture-report.json" || rc=$?
+          test "$rc" -eq 1
+          python3 - "$RUNNER_TEMP/fixture-report.json" <<'PY'
+          import json, sys
+          from pathlib import Path
+          report=json.loads(Path(sys.argv[1]).read_text())
+          assert any(row["RuleID"]=="generic-api-key" for row in report)
+          print("Positive control: modified synthetic preference identifier detected.")
+          PY
+          rm -rf "$RUNNER_TEMP/leak-fixture" "$RUNNER_TEMP/fixture-report.json"
+      - name: Scan checkout and report only finding locations
+        shell: bash
+        run: |
+          set -euo pipefail
+          rc=0
+          "$RUNNER_TEMP/gitleaks/gitleaks" dir . --config research/gitleaks-reviewed.toml --redact=100 --no-banner --report-format json --report-path "$RUNNER_TEMP/gitleaks-report.json" || rc=$?
+          if [[ -s "$RUNNER_TEMP/gitleaks-report.json" ]]; then
+            python3 - "$RUNNER_TEMP/gitleaks-report.json" <<'PY'
+          import json, pathlib, sys
+          for item in json.loads(pathlib.Path(sys.argv[1]).read_text()):
+              print(json.dumps({k: item.get(k) for k in ("RuleID", "File", "StartLine")}, ensure_ascii=True))
+          PY
+          fi
+          rm -f "$RUNNER_TEMP/gitleaks-report.json"
+          exit "$rc"

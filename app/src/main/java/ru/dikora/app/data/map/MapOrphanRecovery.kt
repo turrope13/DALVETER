@@ -5,6 +5,8 @@ import java.nio.file.Files
 import java.nio.file.LinkOption.NOFOLLOW_LINKS
 import java.nio.file.Path
 import java.nio.file.attribute.BasicFileAttributes
+import java.nio.file.attribute.FileTime
+import java.nio.file.NoSuchFileException
 import java.security.MessageDigest
 import java.util.UUID
 
@@ -39,7 +41,7 @@ internal object MapOrphanRecovery {
                 val after = try { attributes(path) } catch (_: java.nio.file.NoSuchFileException) { continue }
                 if (!sameFile(attr, after)) continue
                 if (found.size == MAX_RESULTS) { limited = true; break }
-                found += MapRecoveryCandidate(id, size)
+                found += MapRecoveryCandidate(id, size, after.lastModifiedTime(), after.fileKey())
             }
         }
         checkCancellation()
@@ -54,8 +56,13 @@ internal object MapOrphanRecovery {
         val rootBefore = attributes(dir)
         require(rootBefore.isDirectory) { "Каталог карт недоступен." }
         val path = dir.resolve("${candidate.id}.map")
-        val before = attributes(path)
-        require(before.isRegularFile && before.size() == candidate.byteCount && before.size() in 24..MAX_BYTES) { "Файл карты изменился." }
+        val before = try { attributes(path) } catch (_: NoSuchFileException) {
+            error("Файл карты больше недоступен. Повторите поиск.")
+        }
+        require(before.isRegularFile && before.size() == candidate.byteCount && before.size() in 24..MAX_BYTES &&
+            before.lastModifiedTime() == candidate.scanModifiedTime && before.fileKey() == candidate.scanFileKey) {
+            "Файл карты изменился после поиска. Повторите поиск."
+        }
         val digest = MessageDigest.getInstance("SHA-256")
         var size = 0L
         Files.newInputStream(path, NOFOLLOW_LINKS).use { input ->
@@ -94,5 +101,10 @@ internal object MapOrphanRecovery {
     data class RecoveredMap(val byteCount: Long, val sha256: String)
 }
 
-data class MapRecoveryCandidate(val id: String, val byteCount: Long)
+data class MapRecoveryCandidate(
+    val id: String,
+    val byteCount: Long,
+    internal val scanModifiedTime: FileTime,
+    internal val scanFileKey: Any?,
+)
 data class MapRecoveryScan(val candidates: List<MapRecoveryCandidate>, val limited: Boolean)

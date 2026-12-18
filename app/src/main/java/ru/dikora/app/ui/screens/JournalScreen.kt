@@ -18,6 +18,7 @@ import androidx.compose.foundation.clickable
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
@@ -34,6 +35,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -62,6 +64,7 @@ import androidx.compose.material.icons.rounded.Water
 import androidx.compose.material.icons.rounded.Terrain
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
@@ -92,15 +95,22 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -108,6 +118,8 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collect
@@ -137,6 +149,9 @@ import ru.dikora.app.data.planner.summarizeTripDurations
 import ru.dikora.app.data.journal.personalActivitySummary
 import ru.dikora.app.data.journal.recentJournalCalendarMonths
 import ru.dikora.app.data.journal.calculateJournalStatistics
+import ru.dikora.app.data.journal.JournalActivityPeriod
+import ru.dikora.app.data.journal.compareJournalActivity
+import ru.dikora.app.data.journal.journalActivitySource
 import ru.dikora.app.data.journal.calculateHuntingJournalSummary
 import ru.dikora.app.data.journal.selectJournalEvents
 import ru.dikora.app.data.journal.unambiguousJournalOutings
@@ -176,7 +191,6 @@ import ru.dikora.app.ui.PlannerJournalLaunchSaver
 import java.io.File
 import java.time.Instant
 import java.time.LocalDate
-import java.time.LocalDateTime
 import java.time.YearMonth
 import java.time.ZoneId
 import java.time.ZoneOffset
@@ -596,10 +610,7 @@ private fun JournalListScreen(
     ) {
         item(key = "journal-heading") {
             DikoraScenicHeading("Дневник", "Выезды, наблюдения и воспоминания", "images/planner_hero.jpg")
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilterChip(selected = true, onClick = {}, label = { Text("История") })
-                FilterChip(selected = false, onClick = onShowAnalytics, label = { Text("Аналитика") })
-            }
+            JournalModeTabs(analyticsSelected = false, onShowHistory = {}, onShowAnalytics = onShowAnalytics)
         }
         if (gearLoadError != null) {
             item(key = "gear-load-error") {
@@ -899,16 +910,26 @@ private fun JournalAnalyticsScreen(
     val busiestMonthCount = recentMonths.maxOfOrNull { it.value } ?: 1
     val calendarMonths = remember(outings, kindFilter, today, zone) { recentJournalCalendarMonths(outings, kindFilter, today, zone) }
     val calendarMax = (calendarMonths.values.maxOrNull() ?: 0).coerceAtLeast(1)
+    var comparisonYear by rememberSaveable { mutableStateOf(today.year.coerceIn(2, 9998)) }
+    var comparisonPeriod by rememberSaveable { mutableStateOf(JournalActivityPeriod.YEAR) }
+    val comparisonSource = remember(outings, kindFilter, zone, today) {
+        journalActivitySource(outings, kindFilter, today, zone)
+    }
+    val comparison = remember(comparisonSource, comparisonYear, comparisonPeriod, today) {
+        compareJournalActivity(comparisonSource.counts, comparisonSource.firstRecordedMonth, comparisonYear, comparisonPeriod, today)
+    }
     val fishResultsByMonth = fishingEvents.groupBy { event ->
         YearMonth.from(Instant.ofEpochMilli(event.occurredAt).atZone(zone).toLocalDate())
     }.toSortedMap(compareByDescending<YearMonth> { it })
 
     Column(Modifier.fillMaxSize()) {
         DikoraPageHeading("Статистика выездов", "Локальная статистика по сохранённым записям", modifier = Modifier.padding(horizontal = DikoraTokens.pageGutter))
-        Row(Modifier.fillMaxWidth().padding(horizontal = DikoraTokens.pageGutter), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            FilterChip(selected = false, onClick = onBackToHistory, label = { Text("История") })
-            FilterChip(selected = true, onClick = {}, label = { Text("Аналитика") })
-        }
+        JournalModeTabs(
+            analyticsSelected = true,
+            onShowHistory = onBackToHistory,
+            onShowAnalytics = {},
+            modifier = Modifier.padding(horizontal = DikoraTokens.pageGutter)
+        )
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = DikoraTokens.pageGutter), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             JournalDashboardPeriod.entries.forEach { option ->
                 FilterChip(selected = period == option, onClick = { onPeriodChange(option) }, label = { Text(option.label) })
@@ -1068,6 +1089,27 @@ private fun JournalAnalyticsScreen(
                             Box(Modifier.fillMaxWidth(count.toFloat() / calendarMax).height(6.dp).background(MaterialTheme.colorScheme.primary, CircleShape))
                         }
                     }
+                }
+            }
+            item {
+                JournalAnalyticsCard(title = "Сравнение годовой и сезонной активности") {
+                    Text("По выбранному виду выездов за всю загруженную историю, независимо от фильтра дат. Только завершённые месяцы в часовом поясе устройства.", style = MaterialTheme.typography.bodySmall)
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
+                        TextButton(enabled = comparisonYear > 2, onClick = { comparisonYear-- }) { Text("Раньше") }
+                        Text(comparisonPeriod.labelFor(comparisonYear), style = MaterialTheme.typography.titleSmall)
+                        TextButton(enabled = comparisonYear < today.year.coerceIn(2, 9998), onClick = { comparisonYear++ }) { Text("Позже") }
+                    }
+                    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        JournalActivityPeriod.entries.forEach { option ->
+                            FilterChip(selected = comparisonPeriod == option, onClick = { comparisonPeriod = option }, label = { Text(option.label) })
+                        }
+                    }
+                    Text("Сравнение с: ${comparisonPeriod.labelFor(comparisonYear - 1)}", style = MaterialTheme.typography.bodySmall)
+                    Text(comparison.summaryRu(), style = MaterialTheme.typography.bodyMedium)
+                    comparison.months.forEach { entry ->
+                        Text("${formatJournalMonth(entry.month)}: ${entry.recorded?.toString() ?: "—"} · ${formatJournalMonth(entry.previousMonth)}: ${entry.previousRecorded?.toString() ?: "—"}", style = MaterialTheme.typography.bodySmall)
+                    }
+                    Text("0 — нет сохранённых записей в доступном диапазоне; — нет истории. Не показатель фактического числа поездок.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
             item {
@@ -1266,26 +1308,66 @@ private fun ActiveOutingCard(
                 )
             }
             Spacer(Modifier.height(14.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                OutlinedButton(
-                    onClick = onPauseResume,
-                    modifier = Modifier.weight(1f).heightIn(min = 56.dp),
-                    shape = DikoraTokens.controlRadius
-                ) {
-                    Icon(if (outing.status == OutingStatus.ACTIVE) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, null)
-                    Spacer(Modifier.width(4.dp))
-                    Text(if (outing.status == OutingStatus.ACTIVE) "Пауза" else "Продолжить", maxLines = 1, overflow = TextOverflow.Ellipsis)
-                }
-                OutlinedButton(
-                    onClick = onOpen,
-                    modifier = Modifier.weight(1f).heightIn(min = 56.dp),
-                    shape = DikoraTokens.controlRadius
-                ) { Text("Подробнее") }
-            }
+            ActiveOutingActions(outing.status == OutingStatus.ACTIVE, onPauseResume, onOpen)
             DikoraSecondaryButton(onClick = onFinish, modifier = Modifier.fillMaxWidth().padding(top = 6.dp)) {
                 Icon(painterResource(R.drawable.dv_action_success), null)
                 Spacer(Modifier.width(6.dp))
                 Text("Завершить выезд")
+            }
+        }
+    }
+}
+
+@Composable
+private fun ActiveOutingActions(active: Boolean, onPauseResume: () -> Unit, onOpen: () -> Unit) {
+    val pauseLabel = "Пауза"
+    val resumeLabel = "Продолжить"
+    val detailsLabel = "Подробнее"
+    val style = MaterialTheme.typography.labelLarge
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    val direction = LocalLayoutDirection.current
+    val padding = ButtonDefaults.ContentPadding
+    val horizontalPadding = padding.calculateLeftPadding(direction) + padding.calculateRightPadding(direction)
+    val toggleLabelWidth = with(density) {
+        maxOf(
+            measurer.measure(AnnotatedString(pauseLabel), style, maxLines = 1, softWrap = false).size.width,
+            measurer.measure(AnnotatedString(resumeLabel), style, maxLines = 1, softWrap = false).size.width
+        ).toDp()
+    }
+    val detailsLabelWidth = with(density) {
+        measurer.measure(AnnotatedString(detailsLabel), style, maxLines = 1, softWrap = false).size.width.toDp()
+    }
+    val gap = 8.dp
+    val iconSize = 24.dp
+    val iconGap = 4.dp
+    val minimumWidth = horizontalPadding + maxOf(toggleLabelWidth + iconSize + iconGap, detailsLabelWidth)
+    val toggle: @Composable (Modifier) -> Unit = { modifier ->
+        OutlinedButton(onClick = onPauseResume, modifier = modifier.heightIn(min = 56.dp),
+            contentPadding = padding, shape = DikoraTokens.controlRadius) {
+            Icon(if (active) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, contentDescription = null,
+                modifier = Modifier.size(iconSize))
+            Spacer(Modifier.width(iconGap))
+            Text(if (active) pauseLabel else resumeLabel)
+        }
+    }
+    val details: @Composable (Modifier) -> Unit = { modifier ->
+        OutlinedButton(onClick = onOpen, modifier = modifier.heightIn(min = 56.dp),
+            contentPadding = padding, shape = DikoraTokens.controlRadius) {
+            Text(detailsLabel)
+        }
+    }
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        // Reserve room for either status, so pausing cannot move the other action.
+        if ((maxWidth - gap) / 2 < minimumWidth + 1.dp) {
+            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(gap)) {
+                toggle(Modifier.fillMaxWidth())
+                details(Modifier.fillMaxWidth())
+            }
+        } else {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(gap)) {
+                toggle(Modifier.weight(1f))
+                details(Modifier.weight(1f))
             }
         }
     }
@@ -1390,11 +1472,14 @@ private fun JournalDetailScreen(
 ) {
     val detail by remember(repository, outingId) { repository.observeOutingWithEvents(outingId) }.collectAsState(initial = null)
     var editingOuting by rememberSaveable(outingId) { mutableStateOf(false) }
-    var showFinish by remember { mutableStateOf(false) }
+    var finishingComment by key(outingId) {
+        rememberSaveable(stateSaver = FinishOutingDraftSaver) { mutableStateOf<String?>(null) }
+    }
     var showDeleteOuting by remember { mutableStateOf(false) }
-    var editingEvent by remember { mutableStateOf<JournalEventEntity?>(null) }
-    var creatingEvent by remember { mutableStateOf(false) }
-    var deletingEvent by remember { mutableStateOf<JournalEventEntity?>(null) }
+    val eventEditor = rememberJournalEventEditorSelection(outingId)
+    var editingEvent by eventEditor.editingEvent
+    var creatingEvent by eventEditor.creatingEvent
+    var deletingEvent by remember { mutableStateOf<JournalEventWithPhotos?>(null) }
     var viewingPhoto by remember { mutableStateOf<JournalPhotoEntity?>(null) }
     var showGearPicker by remember(outingId) { mutableStateOf(false) }
     var gearExpected by remember(outingId) { mutableStateOf<JournalGearExpectation?>(null) }
@@ -1554,7 +1639,9 @@ private fun JournalDetailScreen(
             Button(onClick = { creatingEvent = true }, modifier = Modifier.fillMaxWidth().padding(top = 10.dp).height(DikoraTokens.controlHeight), shape = DikoraTokens.controlRadius) {
                 Icon(Icons.Rounded.Add, null); Spacer(Modifier.width(7.dp)); Text("Добавить событие")
             }
-            DikoraSecondaryButton(onClick = { showFinish = true }, modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
+            DikoraSecondaryButton(onClick = {
+                if (outing.id == outingId) finishingComment = outing.finalComment.orEmpty()
+            }, modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
                 Icon(painterResource(R.drawable.dv_action_success), null); Spacer(Modifier.width(7.dp)); Text("Завершить выезд")
             }
         }
@@ -1570,7 +1657,7 @@ private fun JournalDetailScreen(
                 JournalEventCard(
                     item = eventWithPhotos,
                     onEdit = { editingEvent = eventWithPhotos.event },
-                    onDelete = { deletingEvent = eventWithPhotos.event },
+                    onDelete = { deletingEvent = eventWithPhotos },
                     onPhotoClick = { viewingPhoto = it }
                 )
                 Spacer(Modifier.height(DikoraTokens.spaceSmall))
@@ -1601,8 +1688,14 @@ private fun JournalDetailScreen(
             perform({ repository.updateOuting(outing.id, values.kind, values.title, values.startedAt, values.place, values.note, values.finalComment, values.placeLinkChange) }, null)
         }
     )
-    if (showFinish) FinishOutingDialog(outing.finalComment.orEmpty(), onDismiss = { showFinish = false }) { comment ->
-        perform({ repository.completeOuting(outing.id, comment) }) { showFinish = false }
+    finishingComment?.takeIf { outing.id == outingId && outing.status != OutingStatus.COMPLETED }?.let { comment ->
+        FinishOutingDialog(
+            comment = comment,
+            onCommentChange = { finishingComment = it },
+            onDismiss = { finishingComment = null }
+        ) {
+            perform({ repository.completeOuting(outing.id, comment) }) { finishingComment = null }
+        }
     }
     if (showDeleteOuting) ConfirmDeleteDialog(
         title = "Удалить выезд?",
@@ -1635,12 +1728,15 @@ private fun JournalDetailScreen(
             }
         }
     }
-    deletingEvent?.let { event ->
+    deletingEvent?.let { observed ->
         ConfirmDeleteDialog(
             title = "Удалить событие?",
             body = "Событие и прикреплённые к нему фотографии будут удалены.",
             onDismiss = { deletingEvent = null }
-        ) { perform({ repository.deleteEvent(event.id) }) { deletingEvent = null } }
+        ) {
+            deletingEvent = null
+            perform({ repository.deleteEvent(observed.event.id, expected = observed) }, null)
+        }
     }
     viewingPhoto?.let { photo ->
         val context = LocalContext.current
@@ -2120,8 +2216,7 @@ private fun OutingFormDialog(
                 TextButton(onClick = {
                     pickerState.selectedDateMillis?.let { selected ->
                         val selectedDate = Instant.ofEpochMilli(selected).atZone(ZoneOffset.UTC).toLocalDate()
-                        val currentTime = Instant.ofEpochMilli(startedAt).atZone(zone).toLocalTime()
-                        startedAt = LocalDateTime.of(selectedDate, currentTime).atZone(zone).toInstant().toEpochMilli()
+                        startedAt = ru.dikora.app.data.journal.applyJournalStartDate(startedAt, selectedDate, zone)
                     }
                     showDatePicker = false
                 }) { Text("Готово") }
@@ -2131,7 +2226,8 @@ private fun OutingFormDialog(
     }
 
     if (showTimePicker) {
-        val localTime = Instant.ofEpochMilli(startedAt).atZone(ZoneId.systemDefault()).toLocalTime()
+        val zone = ZoneId.systemDefault()
+        val localTime = Instant.ofEpochMilli(startedAt).atZone(zone).toLocalTime()
         val state = rememberTimePickerState(initialHour = localTime.hour, initialMinute = localTime.minute, is24Hour = true)
         AlertDialog(
             onDismissRequest = { showTimePicker = false },
@@ -2139,8 +2235,7 @@ private fun OutingFormDialog(
             text = { TimePicker(state = state) },
             confirmButton = {
                 TextButton(onClick = {
-                    val local = Instant.ofEpochMilli(startedAt).atZone(ZoneId.systemDefault()).toLocalDate().atTime(state.hour, state.minute)
-                    startedAt = local.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
+                    startedAt = ru.dikora.app.data.journal.applyJournalStartMinute(startedAt, state.hour, state.minute, zone)
                     showTimePicker = false
                 }) { Text("Готово") }
             },
@@ -2160,9 +2255,20 @@ private data class OutingFormValues(
     val placeLinkChange: PlaceLinkChange
 )
 
+// Keep the saved-instance text bounded without changing what can be explicitly saved to Room.
+private const val MAX_RESTORED_FINISH_COMMENT_CHARS = 16 * 1024
+private val FinishOutingDraftSaver = Saver<String?, String>(
+    save = { draft -> draft?.takeIf { it.length <= MAX_RESTORED_FINISH_COMMENT_CHARS } },
+    restore = { it }
+)
+
 @Composable
-private fun FinishOutingDialog(initialComment: String, onDismiss: () -> Unit, onFinish: (String) -> Unit) {
-    var comment by remember { mutableStateOf(initialComment) }
+private fun FinishOutingDialog(
+    comment: String,
+    onCommentChange: (String) -> Unit,
+    onDismiss: () -> Unit,
+    onFinish: () -> Unit
+) {
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text("Завершить выезд?", fontWeight = FontWeight.Bold) },
@@ -2170,10 +2276,17 @@ private fun FinishOutingDialog(initialComment: String, onDismiss: () -> Unit, on
             Column {
                 Text("Запись и события останутся в дневнике. Добавь итог, если хочешь.", color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.height(DikoraTokens.spaceSmall))
-                OutlinedTextField(value = comment, onValueChange = { comment = it }, label = { Text("Итоговый комментарий") }, modifier = Modifier.fillMaxWidth(), minLines = 2, maxLines = 4)
+                OutlinedTextField(
+                    value = comment, onValueChange = onCommentChange,
+                    label = { Text("Итоговый комментарий") },
+                    modifier = Modifier.fillMaxWidth(), minLines = 2, maxLines = 4,
+                    supportingText = if (comment.length > MAX_RESTORED_FINISH_COMMENT_CHARS) {
+                        { Text("Этот длинный черновик не восстановится при пересоздании экрана.") }
+                    } else null
+                )
             }
         },
-        confirmButton = { TextButton(onClick = { onFinish(comment) }) { Text("Завершить") } },
+        confirmButton = { TextButton(onClick = onFinish) { Text("Завершить") } },
         dismissButton = { TextButton(onClick = onDismiss) { Text("Продолжить выезд") } }
     )
 }
@@ -2191,24 +2304,27 @@ private fun EventEditorDialog(
         OutingKind.HUNTING -> listOf(JournalEventType.NOTE, JournalEventType.PHOTO, JournalEventType.HUNT_OBSERVATION, JournalEventType.PLACE)
         OutingKind.REST -> listOf(JournalEventType.NOTE, JournalEventType.PHOTO, JournalEventType.PLACE)
     }
-    var type by remember(event?.id) { mutableStateOf(event?.type ?: JournalEventType.NOTE) }
-    var title by remember(event?.id) { mutableStateOf(event?.title.orEmpty()) }
-    var comment by remember(event?.id) { mutableStateOf(event?.comment.orEmpty()) }
-    var fishSpecies by remember(event?.id) { mutableStateOf(event?.fishSpecies.orEmpty()) }
-    var fishCount by remember(event?.id) { mutableStateOf(event?.fishCount?.toString().orEmpty()) }
-    var fishWeight by remember(event?.id) { mutableStateOf(event?.fishWeight?.toString().orEmpty()) }
-    var fishLength by remember(event?.id) { mutableStateOf(event?.fishLength?.toString().orEmpty()) }
-    var lure by remember(event?.id) { mutableStateOf(event?.lure.orEmpty()) }
-    var tackle by remember(event?.id) { mutableStateOf(event?.tackle.orEmpty()) }
-    var animalSpecies by remember(event?.id) { mutableStateOf(event?.animalSpecies.orEmpty()) }
-    var outcome by remember(event?.id) { mutableStateOf(event?.huntOutcome ?: HuntOutcome.OBSERVATION) }
-    var placeName by remember(event?.id) { mutableStateOf(event?.placeName.orEmpty()) }
+    val textDraft = rememberJournalEventTextDraft(event)
+    var type by textDraft.type
+    var title by textDraft.title
+    var comment by textDraft.comment
+    var fishSpecies by textDraft.fishSpecies
+    var fishCount by textDraft.fishCount
+    var fishWeight by textDraft.fishWeight
+    var fishLength by textDraft.fishLength
+    var lure by textDraft.lure
+    var tackle by textDraft.tackle
+    var animalSpecies by textDraft.animalSpecies
+    var outcome by textDraft.outcome
+    var placeName by textDraft.placeName
     var photoUris by remember(event?.id) { mutableStateOf(emptyList<Uri>()) }
     val photoPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(5)) { selected ->
         // Picker cancellation returns an empty list; keep the form's current attachments unchanged.
         if (selected.isNotEmpty()) photoUris = (photoUris + selected).distinct().take(5)
     }
-    val canSave = type != JournalEventType.PHOTO || photoUris.isNotEmpty() || existingPhotoCount > 0
+    val photoReady = type != JournalEventType.PHOTO || photoUris.isNotEmpty() || existingPhotoCount > 0
+    val measurements = parseJournalFishMeasurements(fishCount, fishWeight, fishLength, event)
+    val canSave = photoReady && (type != JournalEventType.FISHING_RESULT || measurements.isValid)
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -2222,9 +2338,18 @@ private fun EventEditorDialog(
                 when (type) {
                     JournalEventType.FISHING_RESULT -> {
                         OutlinedTextField(value = fishSpecies, onValueChange = { fishSpecies = it }, label = { Text("Вид рыбы") }, singleLine = true, modifier = Modifier.fillMaxWidth())
-                        OutlinedTextField(value = fishCount, onValueChange = { fishCount = it.filter(Char::isDigit) }, label = { Text("Количество") }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), singleLine = true, modifier = Modifier.fillMaxWidth())
-                        OutlinedTextField(value = fishWeight, onValueChange = { fishWeight = it.filter { c -> c.isDigit() || c == '.' || c == ',' } }, label = { Text("Вес, кг") }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), singleLine = true, modifier = Modifier.fillMaxWidth())
-                        OutlinedTextField(value = fishLength, onValueChange = { fishLength = it.filter { c -> c.isDigit() || c == '.' || c == ',' } }, label = { Text("Длина, см") }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), singleLine = true, modifier = Modifier.fillMaxWidth())
+                        OutlinedTextField(value = fishCount, onValueChange = { fishCount = journalFishCountInput(it) }, label = { Text("Количество") },
+                            isError = measurements.invalidCount,
+                            supportingText = if (measurements.invalidCount) { { Text("Введите целое число от 0 до 2 147 483 647.") } } else null,
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), singleLine = true, modifier = Modifier.fillMaxWidth())
+                        OutlinedTextField(value = fishWeight, onValueChange = { fishWeight = journalFishMetricInput(it) }, label = { Text("Вес, кг") },
+                            isError = measurements.invalidWeight,
+                            supportingText = if (measurements.invalidWeight) { { Text("Введите неотрицательное число, например 2,5.") } } else null,
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), singleLine = true, modifier = Modifier.fillMaxWidth())
+                        OutlinedTextField(value = fishLength, onValueChange = { fishLength = journalFishMetricInput(it) }, label = { Text("Длина, см") },
+                            isError = measurements.invalidLength,
+                            supportingText = if (measurements.invalidLength) { { Text("Введите неотрицательное число, например 40,5.") } } else null,
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), singleLine = true, modifier = Modifier.fillMaxWidth())
                         OutlinedTextField(value = lure, onValueChange = { lure = it }, label = { Text("Приманка") }, singleLine = true, modifier = Modifier.fillMaxWidth())
                         OutlinedTextField(value = tackle, onValueChange = { tackle = it }, label = { Text("Снасти") }, singleLine = true, modifier = Modifier.fillMaxWidth())
                     }
@@ -2262,7 +2387,7 @@ private fun EventEditorDialog(
                         TextButton(onClick = { photoUris = photoUris - uri }) { Text("Убрать") }
                     }
                 }
-                if (!canSave) Text("Для события «Фотография» выбери хотя бы одно изображение.", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+                if (!photoReady) Text("Для события «Фотография» выбери хотя бы одно изображение.", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
             }
         },
         confirmButton = {
@@ -2275,9 +2400,9 @@ private fun EventEditorDialog(
                         occurredAt = event?.occurredAt ?: System.currentTimeMillis(),
                         comment = comment,
                         fishSpecies = fishSpecies,
-                        fishCount = fishCount.toIntOrNull(),
-                        fishWeight = fishWeight.replace(',', '.').toDoubleOrNull(),
-                        fishLength = fishLength.replace(',', '.').toDoubleOrNull(),
+                        fishCount = measurements.count,
+                        fishWeight = measurements.weight,
+                        fishLength = measurements.length,
                         lure = lure,
                         tackle = tackle,
                         animalSpecies = animalSpecies,
@@ -2359,3 +2484,29 @@ private fun JournalEventDraft.toEntity(original: JournalEventEntity) = JournalEv
     huntOutcome = huntOutcome,
     placeName = placeName?.trim()?.takeIf(String::isNotEmpty)
 )
+
+@Composable
+internal fun JournalModeTabs(
+    analyticsSelected: Boolean,
+    onShowHistory: () -> Unit,
+    onShowAnalytics: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Row(
+        Modifier.fillMaxWidth().then(modifier).selectableGroup(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        FilterChip(
+            selected = !analyticsSelected,
+            onClick = onShowHistory,
+            modifier = Modifier.semantics { role = Role.Tab },
+            label = { Text("История") }
+        )
+        FilterChip(
+            selected = analyticsSelected,
+            onClick = onShowAnalytics,
+            modifier = Modifier.semantics { role = Role.Tab },
+            label = { Text("Аналитика") }
+        )
+    }
+}

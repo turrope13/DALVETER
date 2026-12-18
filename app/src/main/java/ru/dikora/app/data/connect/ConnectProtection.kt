@@ -35,7 +35,9 @@ private fun crypt(mode:Int,key:SecretKey,header:ByteArray,index:Int,size:Int,byt
 }
 /** An authenticated terminal record and EOF are required before the store commits. */
 fun ConnectStore.backupEncrypted(output:OutputStream,password:CharArray,check:()->Unit={}) {
+    check()
     val header=ByteBuffer.allocate(28).putInt(MAGIC).put(ByteArray(16).also(random::nextBytes)).put(ByteArray(8).also(random::nextBytes)).array()
+    check()
     val key=backupKey(password,header.copyOfRange(4,20)); check()
     val data=DataOutputStream(output); data.write(header)
     val chunk=object:OutputStream(){
@@ -56,7 +58,9 @@ fun ConnectStore.backupEncrypted(output:OutputStream,password:CharArray,check:()
     try { backup(chunk,check); chunk.finish() } finally { chunk.buffer.fill(0) }
 }
 fun ConnectStore.restoreEncrypted(input:InputStream,password:CharArray,check:()->Unit={}):List<DogProfile> {
+    check()
     val data=DataInputStream(input); val header=ByteArray(28); data.readFully(header)
+    check()
     require(ByteBuffer.wrap(header).int==MAGIC) { "Неизвестный формат защищённой копии" }
     val key=backupKey(password,header.copyOfRange(4,20)); check()
     val plain=object:InputStream(){
@@ -66,8 +70,10 @@ fun ConnectStore.restoreEncrypted(input:InputStream,password:CharArray,check:()-
             buffer.fill(0); if(done) return false
             check(); val n=data.readInt(); require(n in 0..CHUNK && (!short || n==0)); total+=n; require(total<=MAX_PLAIN)
             val encrypted=ByteArray(n+TAG); data.readFully(encrypted)
+            check()
             buffer=crypt(Cipher.DECRYPT_MODE,key,header,index++,n,encrypted); pos=0
-            if(n==0){require(data.read()==-1); done=true; return false}
+            check()
+            if(n==0){require(data.read()==-1); check(); done=true; return false}
             short=n<CHUNK; return true
         }
         override fun read():Int=if(next()) buffer[pos++].toInt() and 255 else -1

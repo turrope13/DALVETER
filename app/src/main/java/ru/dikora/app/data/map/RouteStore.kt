@@ -2,7 +2,11 @@ package ru.dikora.app.data.map
 
 import android.content.Context
 import android.content.SharedPreferences
+import java.nio.ByteBuffer
+import java.nio.charset.CharacterCodingException
+import java.util.concurrent.CancellationException
 import ru.dikora.app.data.backup.withRestoreDocumentWrite
+import ru.dikora.app.data.backup.guardBackupJson
 import org.json.JSONArray
 import org.json.JSONObject
 import ru.dikora.app.data.PlaceCoordinates
@@ -23,6 +27,23 @@ data class PlanRouteSnapshot(val routes: List<SavedRoute>, val linkedRouteId: St
 
 /** A damaged link sidecar does not hide a readable route library. Both reads use the same lock. */
 data class RouteLibrarySnapshot(val routes: List<SavedRoute>, val planLinks: Result<Map<String, String>>)
+
+/** Validate the original bytes before JSONObject can collapse duplicate keys. */
+internal fun decodeRouteImportSnapshot(bytes: ByteArray, checkCancellation: () -> Unit = {}): JSONObject {
+    require(bytes.size in 1..MAX_ROUTE_DOCUMENT_BYTES) { "Файл маршрутов пуст или превышает допустимый размер." }
+    checkCancellation()
+    val text = try {
+        Charsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(bytes)).toString().removePrefix("\uFEFF")
+    } catch (error: CharacterCodingException) {
+        throw IllegalArgumentException("Не удалось прочитать кодировку файла маршрутов. Сохраните JSON в UTF-8 и повторите импорт.", error)
+    }
+    checkCancellation()
+    guardBackupJson(text, '{', maxTextLength = MAX_ROUTE_DOCUMENT_BYTES)
+    checkCancellation()
+    val root = JSONObject(text)
+    checkCancellation()
+    return root.optJSONObject("routeStudioSnapshot") ?: root
+}
 
 class RouteStore internal constructor(private val prefs: SharedPreferences) {
     constructor(context: Context) : this(context.applicationContext.getSharedPreferences("dikora_routes_v1", Context.MODE_PRIVATE))
@@ -59,9 +80,12 @@ class RouteStore internal constructor(private val prefs: SharedPreferences) {
                     val routes = read()
                     val current = routes.singleOrNull { it.id == route.id }
                     check(current == expected) { "Маршрут изменился или удалён. Сохрани изменения отдельно или открой актуальную версию." }
+                    // AOSP JSON writes -0.0 as -0 and reads it back as unsigned integer zero.
+                    // Canonicalize only a newly created route, never the library or an existing edit.
+                    val candidate = if (expected == null) canonicalNewRouteZeros(route) else route
                     // An earlier failed disk write can already have changed preferences in memory.
                     // Confirm even a no-op retry, without changing route order.
-                    write(if (current == route) routes else routes.filterNot { it.id == route.id } + route)
+                    write(if (current == candidate) routes else routes.filterNot { it.id == candidate.id } + candidate)
                 }
             }
         }
@@ -107,6 +131,31 @@ class RouteStore internal constructor(private val prefs: SharedPreferences) {
         }
     }
 
+    /** Interactive selection must not publish a link from a missing or unreadable parent plan.
+     * Keep explicit unlink available for repair; lock order: restore admission -> planner -> routes. */
+    internal fun changePlanLinkForExistingPlan(
+        planner: ru.dikora.app.data.planner.SharedPreferencesPlannerStorage,
+        planId: String,
+        expectedRouteId: String?,
+        routeId: String?
+    ): Result<PlanRouteSnapshot> {
+        if (routeId == null) return changePlanLink(planId, expectedRouteId, null)
+        return withRestoreDocumentWrite({ Result.failure(IllegalStateException("Запись временно заблокирована.")) }) {
+            try {
+                planner.withStablePlans { plans ->
+                    require(planId.isNotBlank() && plans.count { it.id == planId } == 1) {
+                        "Экспедиция не найдена или её ID неоднозначен. Открой актуальный план."
+                    }
+                    changePlanLink(planId, expectedRouteId, routeId)
+                }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                Result.failure(error)
+            }
+        }
+    }
+
     fun changePlanLink(planId: String, expectedRouteId: String?, routeId: String?): Result<PlanRouteSnapshot> = withRestoreDocumentWrite({ Result.failure(IllegalStateException("Запись временно заблокирована.")) }) {
         synchronized(lock) {
             runCatching {
@@ -140,6 +189,18 @@ class RouteStore internal constructor(private val prefs: SharedPreferences) {
             val routes = prefs.getString("routes", null)?.let(::JSONObject)
                 ?: JSONObject().put("version", 1).put("routes", JSONArray())
             JSONObject().put("schemaVersion", 1).put("library", routes).put("planLinks", links)
+        }
+    }
+
+    /** Portable route-only document; leave the source planner sidecar and full snapshot intact. */
+    internal fun exportRouteTransferSnapshot(): Result<JSONObject> = synchronized(lock) {
+        runCatching {
+            val raw = prefs.getString("routes", null) ?: "{\"version\":1,\"routes\":[]}"
+            guardBackupJson(raw, '{')
+            val library = JSONObject(raw)
+            // Use the same strict schema as the receiving importer, rather than stripping unknown data.
+            decodeLibrary(library, forMutation = true)
+            JSONObject().put("schemaVersion", 1).put("library", library).put("planLinks", JSONObject())
         }
     }
 
@@ -184,7 +245,10 @@ class RouteStore internal constructor(private val prefs: SharedPreferences) {
 
     /** Read-only import preview; never changes local preferences. */
     fun previewImport(snapshot: JSONObject): Result<RouteImportPreview> = synchronized(lock) {
-        runCatching { previewImport(snapshot, read(), decodeLibrary(snapshot.getJSONObject("library"))).getOrThrow() }
+        runCatching {
+            val (stable, local, incoming) = prepareImport(snapshot)
+            previewImport(stable, local, incoming).getOrThrow()
+        }
     }
 
     private fun previewImport(snapshot: JSONObject, localRoutes: List<SavedRoute>, incoming: List<SavedRoute>): Result<RouteImportPreview> =
@@ -211,13 +275,22 @@ class RouteStore internal constructor(private val prefs: SharedPreferences) {
             )
         }
 
+    private data class PreparedImport(val snapshot: JSONObject, val local: List<SavedRoute>, val incoming: List<SavedRoute>)
+
+    private fun prepareImport(snapshot: JSONObject): PreparedImport {
+        val raw = snapshot.toString()
+        guardBackupJson(raw, '{')
+        val stable = JSONObject(raw)
+        requireKnownFields(stable, SNAPSHOT_FIELDS)
+        return PreparedImport(stable, read(forMutation = true),
+            decodeLibrary(stable.getJSONObject("library"), forMutation = true))
+    }
+
     /** Additive import only. Rechecks conflicts under the same lock as the write. */
     fun mergeImport(snapshot: JSONObject, existingPlanIds: Set<String>): Result<RouteImportPreview> = withRestoreDocumentWrite({ Result.failure(IllegalStateException("Запись временно заблокирована.")) }) {
         synchronized(lock) {
             runCatching {
-                val stable = JSONObject(snapshot.toString())
-                val local = read()
-                val incoming = decodeLibrary(stable.getJSONObject("library"))
+                val (stable, local, incoming) = prepareImport(snapshot)
                 val preview = previewImport(stable, local, incoming).getOrThrow()
                 require(preview.conflictingRouteIds.isEmpty() && preview.danglingPlanIds.isEmpty() &&
                     preview.conflictingPlanIds.isEmpty()) { "Импорт содержит конфликты" }
@@ -248,19 +321,24 @@ class RouteStore internal constructor(private val prefs: SharedPreferences) {
         return links
     }
 
-    private fun read(): List<SavedRoute> {
+    private fun read(forMutation: Boolean = false): List<SavedRoute> {
         val raw = prefs.getString("routes", null) ?: return emptyList()
-        return decodeLibrary(JSONObject(raw))
+        guardBackupJson(raw, '{')
+        return decodeLibrary(JSONObject(raw), forMutation)
     }
 
-    private fun decodeLibrary(root: JSONObject): List<SavedRoute> {
+    private fun decodeLibrary(root: JSONObject, forMutation: Boolean = false): List<SavedRoute> {
+        if (forMutation) requireKnownFields(root, LIBRARY_FIELDS)
         require(ru.dikora.app.data.core.StoredNumbers.exactInt(root.get("version")) == 1) { "Неизвестная версия маршрутов" }
         val array = root.getJSONArray("routes")
         val routes = (0 until array.length()).map { i ->
             val row = array.getJSONObject(i)
+            if (forMutation) requireKnownFields(row, ROUTE_FIELDS)
             val stops = row.getJSONArray("stops")
+            require(stops.length() <= 500)
             SavedRoute(row.get("id") as String, row.get("title") as String, (0 until stops.length()).map { j ->
                 val stop = stops.getJSONObject(j)
+                if (forMutation) requireKnownFields(stop, STOP_FIELDS)
                 require(stop.has("lat") && stop.has("lon")) { "Координаты отсутствуют в записи" }
                 val point = if (stop.isNull("lat") && stop.isNull("lon")) null else
                     PlaceCoordinates((stop.get("lat") as Number).toDouble(), (stop.get("lon") as Number).toDouble())
@@ -279,6 +357,17 @@ class RouteStore internal constructor(private val prefs: SharedPreferences) {
         require(route.stops.all { stop -> stop.coordinates?.let { OfflineGeodesy.leg(it,it) != null } ?: true })
     }
 
+    private fun canonicalNewRouteZeros(route: SavedRoute): SavedRoute {
+        val negativeZero = (-0.0).toRawBits()
+        return route.copy(stops = route.stops.map { stop ->
+            val point = stop.coordinates ?: return@map stop
+            val latitude = if (point.latitude.toRawBits() == negativeZero) 0.0 else point.latitude
+            val longitude = if (point.longitude.toRawBits() == negativeZero) 0.0 else point.longitude
+            if (latitude.toRawBits() == point.latitude.toRawBits() && longitude.toRawBits() == point.longitude.toRawBits()) stop
+            else stop.copy(coordinates = PlaceCoordinates(latitude, longitude))
+        })
+    }
+
     private fun encodeLibrary(routes: List<SavedRoute>): String {
         val array = JSONArray()
         routes.forEach { route ->
@@ -291,13 +380,32 @@ class RouteStore internal constructor(private val prefs: SharedPreferences) {
             array.put(JSONObject().put("id",route.id).put("title",route.title)
                 .put("returnToStart",route.returnToStart).put("stops",stops))
         }
-        return JSONObject().put("version",1).put("routes",array).toString()
+        return JSONObject().put("version",1).put("routes",array).toString().also {
+            guardBackupJson(it, '{', maxDepth = 5)
+            require(decodeLibrary(JSONObject(it), forMutation = true) == routes) {
+                "Маршруты не проходят проверку перед записью."
+            }
+        }
     }
 
     private fun write(routes: List<SavedRoute>) {
+        // A readable newer document may contain fields this version cannot preserve.
+        read(forMutation = true)
         check(prefs.edit().putString("routes",encodeLibrary(routes)).commit()) { "Запись маршрутов на диск не подтверждена" }
         check(read() == routes) { "Запись маршрутов не подтверждена повторным чтением" }
     }
 
-    private companion object { val lock = Any() }
+    private fun requireKnownFields(value: JSONObject, known: Set<String>) {
+        require(value.keys().asSequence().all { it in known }) {
+            "Маршруты содержат неизвестные поля. Изменение заблокировано для сохранности данных."
+        }
+    }
+
+    private companion object {
+        val lock = Any()
+        val SNAPSHOT_FIELDS = setOf("schemaVersion", "library", "planLinks")
+        val LIBRARY_FIELDS = setOf("version", "routes")
+        val ROUTE_FIELDS = setOf("id", "title", "returnToStart", "stops")
+        val STOP_FIELDS = setOf("id", "title", "lat", "lon")
+    }
 }

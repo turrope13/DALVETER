@@ -63,6 +63,8 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import ru.dikora.app.data.search.GlobalSearchSort
+import ru.dikora.app.data.search.GLOBAL_SEARCH_QUERY_LIMIT
+import ru.dikora.app.data.search.isGlobalSearchInputTooLong
 import ru.dikora.app.data.search.GlobalSearchSelection
 import ru.dikora.app.data.search.GlobalSearchCoordinator
 import ru.dikora.app.data.search.GlobalSearchLoad
@@ -108,9 +110,10 @@ fun GlobalSearchScreen(
 
     val selection = GlobalSearchSelection(moduleFilter, favoritesOnly, recentOnly, period,
         categoryFilter, statusFilter, photosOnly, linkedOnly, sort)
-    val request = Triple(query.trim(), selection, retry to externalRefreshKey)
+    val inputTooLong = isGlobalSearchInputTooLong(query)
+    val request = Triple(if (inputTooLong) "" else query.trim(), selection, retry to externalRefreshKey)
     val currentLoad = load.takeIf { loadedRequest == request }
-    val loading = currentLoad == null && query.isNotBlank()
+    val loading = !inputTooLong && currentLoad == null && query.isNotBlank()
     LaunchedEffect(coordinator, request) {
         val normalized = request.first
         if (normalized.isBlank()) {
@@ -153,8 +156,6 @@ fun GlobalSearchScreen(
     }
     val visibleErrors = searchVisibleDiagnostics(currentLoad?.errors.orEmpty(), moduleFilter)
     val visibleWarnings = searchVisibleDiagnostics(currentLoad?.warnings.orEmpty(), moduleFilter)
-    val failedModuleCount = currentLoad?.errors?.keys?.count { it != GlobalSearchModule.ALL } ?: 0
-    val anySearchSourceWorked = GlobalSearchModule.ALL !in currentLoad?.errors.orEmpty() && failedModuleCount < SEARCHABLE_MODULE_COUNT
 
     Column(Modifier.fillMaxSize()) {
         DikoraModuleHeader("Глобальный поиск", "Локальный поиск по данным DALVETER", Icons.Rounded.Search, onBack)
@@ -164,6 +165,7 @@ fun GlobalSearchScreen(
             modifier = Modifier.fillMaxWidth().padding(horizontal = DikoraTokens.pageGutter, vertical = 6.dp),
             label = { Text("Что найти?") },
             placeholder = { Text("Выезды, места, маршруты, планы…") },
+            isError = inputTooLong,
             singleLine = true,
             shape = DikoraTokens.controlRadius,
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
@@ -174,7 +176,7 @@ fun GlobalSearchScreen(
                     if (query.isNotEmpty()) IconButton(onClick = { onQueryChange("") }) {
                         Icon(Icons.Rounded.Close, contentDescription = "Очистить запрос")
                     }
-                    IconButton(onClick = { retry++ }, enabled = query.isNotBlank() && !loading) {
+                    IconButton(onClick = { retry++ }, enabled = !inputTooLong && query.isNotBlank() && !loading) {
                         Icon(Icons.Rounded.Refresh, contentDescription = "Повторить поиск")
                     }
                 }
@@ -271,6 +273,9 @@ fun GlobalSearchScreen(
             }
 
             when {
+                inputTooLong -> item(key = "search-invalid-query") {
+                    SearchMessage("Запрос слишком длинный", "Сократите запрос до $GLOBAL_SEARCH_QUERY_LIMIT символов.")
+                }
                 query.isBlank() -> item(key = "search-empty-query") { SearchMessage("Введите запрос", "Поиск выполняется только по сохранённым данным на этом устройстве.") }
                 currentLoad == null -> item(key = "search-loading") { SearchMessage("Ищем…", "Проверяем подключённые локальные модули.") }
                 else -> {
@@ -307,11 +312,10 @@ fun GlobalSearchScreen(
                                 }
                             }
                         }
-                        currentLoad.errors.isNotEmpty() && !anySearchSourceWorked -> item(key = "search-result-message") { SearchMessage("Источники недоступны", "Не удалось прочитать локальные данные. Проверьте сообщения выше и повторите поиск.") }
-                        visibleErrors.isNotEmpty() && filteredResults.isEmpty() -> item(key = "search-result-message") { SearchMessage("Модуль недоступен", "Не удалось прочитать выбранный модуль. Повторите поиск.") }
-                        visibleWarnings.isNotEmpty() -> item(key = "search-result-message") { SearchMessage("В прочитанных данных совпадений нет", "Некоторые источники или связи недоступны. Повторите поиск после проверки предупреждений.") }
-                        resultsLimited -> item(key = "search-result-message") { SearchMessage("Выдача ограничена", "Уточните запрос или сбросьте фильтры.") }
-                        else -> item(key = "search-result-message") { SearchMessage("Совпадений нет", "Попробуйте изменить запрос или фильтры. Совпадения ищутся буквально, без приблизительных догадок.") }
+                        else -> item(key = "search-result-message") {
+                            val message = globalSearchEmptyMessage(currentLoad, moduleFilter)
+                            SearchMessage(message.title, message.detail)
+                        }
                     }
                 }
             }
@@ -372,5 +376,4 @@ private fun iconFor(module: GlobalSearchModule): ImageVector = when (module) {
 
 private fun formatSearchDate(value: Long): String = SimpleDateFormat("dd MMM yyyy", Locale.getDefault()).format(Date(value))
 
-private const val SEARCHABLE_MODULE_COUNT = 8
 private const val MAX_TYPE_CHIPS = 8

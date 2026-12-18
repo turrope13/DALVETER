@@ -2,9 +2,11 @@ package ru.dikora.app.data.safety
 
 import android.content.Context
 import ru.dikora.app.data.backup.LocalRestoreWriteBarrier
+import ru.dikora.app.data.backup.guardBackupJson
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
+import java.util.concurrent.CancellationException
 
 /** SAFETY's own private JSON document. It does not share preferences with other modules. */
 class SharedPreferencesSafetyStorage(context: Context) : SafetyStorage {
@@ -17,24 +19,36 @@ class SharedPreferencesSafetyStorage(context: Context) : SafetyStorage {
             ?: return SafetyWriteResult.Failure("Запись временно заблокирована операцией восстановления.")
         return lease.use {
             synchronized(LOCK) {
-                val before = when (val loaded = readUnsafe()) {
+                val before = when (val loaded = readUnsafe(forMutation = true)) {
                     is SafetyLoadResult.Success -> loaded.snapshot
                     is SafetyLoadResult.Failure -> return@synchronized SafetyWriteResult.Failure(loaded.message)
                 }
                 val changed = try {
                     transform(before).also(::validate)
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
                 } catch (error: Exception) {
                     return@synchronized SafetyWriteResult.Failure(error.message ?: "Изменение SAFETY отклонено.")
                 }
                 try {
                     val encoded = changed.toJson().toString()
-                    val committed = preferences.edit().putString(SNAPSHOT_KEY, encoded).commit()
-                    val observed = readUnsafe()
-                    if (committed && observed is SafetyLoadResult.Success && observed.snapshot == changed) {
-                        return@synchronized SafetyWriteResult.Success(changed)
+                    require(decode(encoded, forMutation = true) == changed) {
+                        "Новые данные SAFETY не проходят проверку формата."
                     }
-                    if (committed) return@synchronized SafetyWriteResult.Failure("Сохранение SAFETY не подтверждено повторным чтением. Проверь данные перед повтором.")
-                    SafetyWriteResult.Failure("Запись SAFETY на диск не подтверждена. Проверь данные перед повтором.")
+                    val committed = preferences.edit().putString(SNAPSHOT_KEY, encoded).commit()
+                    val observed = readUnsafe(forMutation = true)
+                    when {
+                        committed && observed is SafetyLoadResult.Success && observed.snapshot == changed ->
+                            SafetyWriteResult.Success(changed)
+                        committed -> SafetyWriteResult.Failure(
+                            "Сохранение SAFETY не подтверждено повторным чтением. Проверь данные перед повтором."
+                        )
+                        else -> SafetyWriteResult.Failure(
+                            "Запись SAFETY на диск не подтверждена. Проверь данные перед повтором."
+                        )
+                    }
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
                 } catch (error: Exception) {
                     SafetyWriteResult.Failure(error.message ?: "Не удалось сохранить данные SAFETY.")
                 }
@@ -42,13 +56,44 @@ class SharedPreferencesSafetyStorage(context: Context) : SafetyStorage {
         }
     }
 
-    private fun readUnsafe(): SafetyLoadResult = try {
+    private fun readUnsafe(forMutation: Boolean = false): SafetyLoadResult = try {
         val raw = preferences.getString(SNAPSHOT_KEY, null)
-        val snapshot = if (raw == null) SafetySnapshot() else JSONObject(raw).toSnapshot()
+        val snapshot = if (raw == null) SafetySnapshot() else decode(raw, forMutation)
         validate(snapshot)
         SafetyLoadResult.Success(snapshot)
+    } catch (cancelled: CancellationException) {
+        throw cancelled
     } catch (error: Exception) {
         SafetyLoadResult.Failure("Не удалось прочитать локальные данные SAFETY. Исходные данные не изменены. ${error.message ?: "Хранилище повреждено."}")
+    }
+
+    private fun decode(raw: String, forMutation: Boolean): SafetySnapshot {
+        guardBackupJson(raw, '{')
+        val document = JSONObject(raw)
+        if (forMutation) document.requireKnownFieldsRecursively()
+        return document.toSnapshot().also(::validate)
+    }
+
+    /** Unknown schema is readable when possible, but must never be silently discarded by a rewrite. */
+    private fun JSONObject.requireKnownFieldsRecursively() {
+        requireKnownFields(SNAPSHOT_FIELDS)
+        requiredArray("plans").requireObjectFields(PLAN_FIELDS)
+        requiredArray("contacts").requireObjectFields(CONTACT_FIELDS)
+        val groups = requiredArray("checklists")
+        groups.requireObjectFields(GROUP_FIELDS)
+        for (index in 0 until groups.length()) {
+            groups.getJSONObject(index).requiredArray("items").requireObjectFields(ITEM_FIELDS)
+        }
+    }
+
+    private fun JSONArray.requireObjectFields(allowed: Set<String>) {
+        for (index in 0 until length()) getJSONObject(index).requireKnownFields(allowed)
+    }
+
+    private fun JSONObject.requireKnownFields(allowed: Set<String>) {
+        require(keys().asSequence().all { it in allowed }) {
+            "SAFETY содержит неизвестные поля. Изменение заблокировано для сохранности данных."
+        }
     }
 
     private fun JSONObject.toSnapshot(): SafetySnapshot {
@@ -102,10 +147,10 @@ class SharedPreferencesSafetyStorage(context: Context) : SafetyStorage {
         is Number -> ru.dikora.app.data.core.StoredNumbers.exactLong(value) ?: throw JSONException("Поле $key имеет неверный формат.")
         else -> throw JSONException("Поле $key имеет неверный формат.")
     }
-    private inline fun <reified T : Enum<T>> JSONObject.requiredEnum(key: String): T = try {
-        enumValueOf<T>(requiredString(key))
-    } catch (_: IllegalArgumentException) {
-        throw JSONException("Поле $key содержит неизвестное значение.")
+    private inline fun <reified T : Enum<T>> JSONObject.requiredEnum(key: String): T {
+        val stored = requiredString(key)
+        return enumValues<T>().firstOrNull { it.name == stored }
+            ?: throw JSONException("Поле $key содержит неизвестное значение.")
     }
 
     private fun SafetySnapshot.toJson() = JSONObject()
@@ -140,6 +185,12 @@ class SharedPreferencesSafetyStorage(context: Context) : SafetyStorage {
     companion object {
         const val PREFERENCES_NAME = "dikora_safety"
         private const val SNAPSHOT_KEY = "safety_v1"
+        private val SNAPSHOT_FIELDS = setOf("plans", "contacts", "checklists")
+        private val PLAN_FIELDS = setOf("id", "title", "type", "place", "returnAt", "participants",
+            "trustedContact", "notes", "status", "createdAt", "updatedAt")
+        private val CONTACT_FIELDS = setOf("id", "name", "phone", "relationship")
+        private val GROUP_FIELDS = setOf("kind", "items")
+        private val ITEM_FIELDS = setOf("id", "title", "checked")
         private val LOCK = Any()
     }
 }

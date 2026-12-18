@@ -54,6 +54,25 @@ class KnowledgeSearchHistoryNormalizationTest {
         assertEquals(listOf("Озеро", "Лес"), store.remember("Озеро").getOrThrow())
     }
 
+    @Test fun nonstandardJsonIsNeverSilentlyRewritten() {
+        val prefs = context.getSharedPreferences("dikora_knowledge_search", Context.MODE_PRIVATE)
+        val store = KnowledgeSearchHistoryStore(context)
+        for (raw in listOf("[\"Лес\"] trailing", "['Лес']", "[\"Лес\",]", "[[\"Лес\"]]", "[\"\\uD800\"]")) {
+            check(prefs.edit().putString("queries_v1", raw).commit())
+            assertTrue(store.load().isFailure)
+            assertTrue(store.remember("Озеро").isFailure)
+            assertTrue(store.clear().isFailure)
+            assertEquals(raw, prefs.getString("queries_v1", null))
+        }
+    }
+
+    @Test fun invalidUnicodeInputDoesNotChangeHistory() {
+        val store = KnowledgeSearchHistoryStore(context)
+        store.remember("Лес").getOrThrow()
+        assertTrue(store.remember("\uD800").isFailure)
+        assertEquals(listOf("Лес"), store.load().getOrThrow())
+    }
+
     @Test fun historyLimitRetainsMostRecentQueries() {
         val store = KnowledgeSearchHistoryStore(context)
         repeat(10) { store.remember("Запрос $it").getOrThrow() }

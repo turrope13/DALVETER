@@ -25,8 +25,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleEventObserver
-import androidx.lifecycle.LifecycleOwner
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.viewinterop.AndroidView
 import kotlinx.coroutines.CancellationException
@@ -45,6 +43,8 @@ import org.mapsforge.map.reader.header.MapFileInfo
 import org.mapsforge.map.rendertheme.internal.MapsforgeThemes
 import ru.dikora.app.data.map.OfflineMapCatalogEntry
 import ru.dikora.app.data.map.OfflineMapCoverage
+import ru.dikora.app.data.map.rendererCoordinates
+import ru.dikora.app.data.map.offlineInitialCamera
 import java.io.File
 import kotlin.math.cos
 import kotlin.math.pow
@@ -102,14 +102,12 @@ private fun MapsforgeMapSurface(
     onRendererError: (String) -> Unit
 ) {
     val viewContext = LocalContext.current
-    val lifecycleOwner = viewContext as? LifecycleOwner
     val context = viewContext.applicationContext
     val currentRequest by rememberUpdatedState(request)
     val currentOnPlaceSelected by rememberUpdatedState(onPlaceSelected)
     val currentOnViewportChanged by rememberUpdatedState(onViewportChanged)
     val currentOnRendererError by rememberUpdatedState(onRendererError)
     var mapView by remember(entry.id) { mutableStateOf<MapView?>(null) }
-    var openedMap by remember(entry.id) { mutableStateOf<MapFile?>(null) }
     var coverage by remember(entry.id) { mutableStateOf<OfflineMapCoverage?>(entry.coverage) }
     var renderMessage by remember(entry.id) { mutableStateOf<String?>("Открываем карту движком Mapsforge…") }
     val mainHandler = remember { Handler(Looper.getMainLooper()) }
@@ -124,6 +122,12 @@ private fun MapsforgeMapSurface(
                   view.setBuiltInZoomControls(false)
                   mapView = view
               }
+          },
+          // An observer-key change does not release this AndroidView or its bitmap resources.
+          onReset = null,
+          onRelease = { released ->
+              if (mapView === released) mapView = null
+              runCatching { released.destroyAll() }
           },
           update = { view ->
               val command = currentRequest.cameraCommand
@@ -140,7 +144,8 @@ private fun MapsforgeMapSurface(
                   val currentBounds = coverage
                   val target = targetViewport.center
                   if (currentBounds == null || currentBounds.contains(target.latitude, target.longitude)) {
-                      view.setCenter(LatLong(target.latitude, target.longitude))
+                      val projected = currentBounds?.rendererCoordinates(target) ?: target
+                      view.setCenter(LatLong(projected.latitude, projected.longitude))
                       view.setZoomLevel(targetViewport.zoom.coerceIn(0, 22).toByte())
                       view.rotate(Rotation(targetViewport.rotationDegrees, view.width / 2f, view.height / 2f))
                       renderMessage = null
@@ -152,7 +157,7 @@ private fun MapsforgeMapSurface(
                       lastRequestedViewport = requestedViewport
                   )
               }
-              syncPlaceMarkers(view, currentRequest, currentOnPlaceSelected, context)
+              syncPlaceMarkers(view, currentRequest, coverage, currentOnPlaceSelected, context)
           }
         )
       }
@@ -172,8 +177,8 @@ private fun MapsforgeMapSurface(
         renderMessage = "Открываем заголовок карты…"
         var candidate: MapFile? = null
         try {
-            val opened = withContext(Dispatchers.IO) { MapFile(file) }
-            candidate = opened
+            // Retain the handle even if cancellation occurs while returning from IO.
+            val opened = withContext(Dispatchers.IO) { MapFile(file).also { candidate = it } }
             val metadata = opened.getMapFileInfo()
             val bounds = metadata.toCoverage()
             coverage = bounds
@@ -199,26 +204,21 @@ private fun MapsforgeMapSurface(
                 view.setZoomLevelMax(metadata.zoomLevelMax)
                 view.model.mapViewPosition.setMapLimit(opened.boundingBox())
                 view.layerManager.layers.add(0, layer)
-                openedMap = opened
-                candidate = null // MapView.destroyAll()/layer teardown now owns the data-store lifetime.
-                val requestedCenter = currentRequest.cameraCommand?.viewport?.center?.takeIf { bounds.contains(it.latitude, it.longitude) }
-                    ?: currentRequest.initialCenter?.takeIf { bounds.contains(it.latitude, it.longitude) }
-                    ?: currentRequest.viewport?.center?.takeIf { bounds.contains(it.latitude, it.longitude) }
-                val target = requestedCenter
-                    ?: metadata.startPosition?.let { ru.dikora.app.data.PlaceCoordinates(it.latitude, it.longitude) }
-                    ?: bounds.centerOrNull()
-                if (target != null) view.setCenter(LatLong(target.latitude, target.longitude))
-                val zoom = when {
-                    currentRequest.cameraCommand != null -> currentRequest.cameraCommand?.viewport?.zoom
-                    currentRequest.initialCenter != null -> 14
-                    requestedCenter != null -> currentRequest.viewport?.zoom
-                    else -> metadata.startZoomLevel?.toInt()
+                candidate = null // TileRendererLayer.onDestroy owns this store after attachment.
+                offlineInitialCamera(
+                    bounds,
+                    currentRequest.cameraCommand?.viewport,
+                    currentRequest.initialCenter,
+                    currentRequest.viewport,
+                    metadata.startPosition?.let { ru.dikora.app.data.PlaceCoordinates(it.latitude, it.longitude) },
+                    metadata.startZoomLevel?.toInt(),
+                )?.let { camera ->
+                    view.setCenter(LatLong(camera.center.latitude, camera.center.longitude))
+                    camera.zoom?.let { zoom ->
+                        view.setZoomLevel(zoom.coerceIn(metadata.zoomLevelMin.toInt(), metadata.zoomLevelMax.toInt()).toByte())
+                    }
+                    view.rotate(Rotation(camera.rotationDegrees, view.width / 2f, view.height / 2f))
                 }
-                if (zoom != null) view.setZoomLevel(zoom.coerceIn(metadata.zoomLevelMin.toInt(), metadata.zoomLevelMax.toInt()).toByte())
-                val rotation = currentRequest.cameraCommand?.viewport?.rotationDegrees
-                    ?: currentRequest.viewport?.rotationDegrees
-                    ?: 0f
-                view.rotate(Rotation(rotation, view.width / 2f, view.height / 2f))
                 renderMessage = null
             }
         } catch (cancelled: CancellationException) {
@@ -235,14 +235,13 @@ private fun MapsforgeMapSurface(
         }
     }
 
-    DisposableEffect(mapView, lifecycleOwner, entry.id) {
-        val view = mapView
-        val position = view?.model?.mapViewPosition
-        val lifecycle = lifecycleOwner?.lifecycle
-        val lifecycleObserver = LifecycleEventObserver { _, _ -> }
-        lifecycle?.addObserver(lifecycleObserver)
+    // Capture the same view for the effect key and its observer. Factory can change mapView during apply.
+    val observedView = mapView
+    DisposableEffect(observedView, entry.id) {
+        val position = observedView?.model?.mapViewPosition
         val pendingUpdate = Runnable {
-            val current = view ?: return@Runnable
+            val current = observedView ?: return@Runnable
+            if (mapView !== current) return@Runnable
             val center = current.model.mapViewPosition.center
             val update = MapViewport(
                 center = ru.dikora.app.data.PlaceCoordinates(center.latitude, center.longitude),
@@ -265,27 +264,28 @@ private fun MapsforgeMapSurface(
         }
         position?.addObserver(observer)
         onDispose {
-            lifecycle?.removeObserver(lifecycleObserver)
             mainHandler.removeCallbacks(pendingUpdate)
-            position?.removeObserver(observer)
-            view?.let { map ->
-                runCatching { map.destroyAll() }
-            }
-            openedMap?.let { runCatching { it.close() } }
-            openedMap = null
-            mapView = null
+            stopMapsforgeViewportObservation(observedView, observer)
         }
     }
 
 }
 
+internal fun stopMapsforgeViewportObservation(view: MapView?, observer: org.mapsforge.map.model.common.Observer) {
+    view?.model?.mapViewPosition?.removeObserver(observer)
+}
+
 private fun syncPlaceMarkers(
     mapView: MapView,
     request: MapViewRequest,
+    coverage: OfflineMapCoverage?,
     onPlaceSelected: (String) -> Unit,
     context: Context
 ) {
-    val clusters = PlaceOverlayProvider.clusterPoints(request.points)
+    val clusters = PlaceOverlayProvider.clusterPoints(request.points).map { cluster ->
+        val projected = coverage?.rendererCoordinates(cluster.center) ?: cluster.center
+        if (projected == cluster.center) cluster else cluster.copy(center = projected)
+    }
     val markerKey = buildString {
         append(request.selectedPlaceId.orEmpty())
         request.userPosition?.let { append("|user:").append(it.coordinates.latitude).append(',').append(it.coordinates.longitude).append(':').append(it.accuracyMeters).append(':').append(it.capturedAtEpochMillis) }
@@ -513,5 +513,3 @@ private fun MapFileInfo.toCoverage() = OfflineMapCoverage(
     boundingBox.maxLongitude
 )
 
-private fun OfflineMapCoverage.centerOrNull(): ru.dikora.app.data.PlaceCoordinates? =
-    ru.dikora.app.data.PlaceCoordinates((minLatitude + maxLatitude) / 2.0, (minLongitude + maxLongitude) / 2.0)

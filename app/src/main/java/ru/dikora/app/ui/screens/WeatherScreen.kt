@@ -100,6 +100,8 @@ import ru.dikora.app.data.planner.PlannerPlan
 import ru.dikora.app.data.weather.WeatherDataStatus
 import ru.dikora.app.data.weather.WeatherForecast
 import ru.dikora.app.data.weather.nearbySample
+import ru.dikora.app.data.weather.forecastPointHasData
+import ru.dikora.app.data.weather.resolveWeatherObservationTime
 import ru.dikora.app.data.map.matchesWeatherPlace
 import ru.dikora.app.data.map.weatherStartId
 import ru.dikora.app.data.weather.forecastPage
@@ -245,18 +247,37 @@ fun WeatherScreen(
     val selectedLocation = places.singleOrNull { it.id == selectedLocationId }
     val showsForecast = selectedSection == WeatherSection.NOW ||
         selectedSection == WeatherSection.FORECAST || selectedSection == WeatherSection.HOURLY
-    var forecastRefresh by remember { mutableIntStateOf(0) }
-    val forecastClock by produceState(System.currentTimeMillis(), showsForecast) {
-        if (showsForecast) while (true) { value = System.currentTimeMillis(); delay(30_000L) }
+    val forecastClockTick = produceState(repository.forecastTimeNow(), repository, showsForecast) {
+        if (showsForecast) while (true) { value = repository.forecastTimeNow(); delay(30_000L) }
     }
     val mapMismatch = selectedLocation?.let { location ->
         location.mapPlaceId != null && confirmedMapPlaces.singleOrNull { it.id == location.mapPlaceId }
             ?.let { matchesWeatherPlace(location, it) } != true
     } == true
-    val forecast = if (showsForecast && selectedLocation != null && loadError == null && initialForecastLocationId == null) {
-        if (mapMismatch) WeatherForecastResult.Unavailable("Связанная точка недоступна или её координаты изменились. Выбери место заново на вкладке «Сейчас».")
+    var forecastRefresh by remember(repository, selectedLocation?.id, selectedLocation?.mapPlaceId,
+        selectedLocation?.latitude, selectedLocation?.longitude, selectedLocation?.name,
+        showsForecast, mapMismatch, loadError, initialForecastLocationId) { mutableIntStateOf(0) }
+    val forecastRead = if (showsForecast && selectedLocation != null && loadError == null && initialForecastLocationId == null) {
+        if (mapMismatch) ForecastRead(WeatherForecastResult.Unavailable("Связанная точка недоступна или её координаты изменились. Выбери место заново на вкладке «Сейчас»."))
         else rememberForecast(repository, selectedLocation, forecastRefresh)
-    } else null
+    } else ForecastRead(null)
+    // Recheck the held result against the same clock used for cache admission.
+    val forecastClock = forecastClockTick.value.let { repository.forecastTimeNow() }
+    val forecast = when (val held = forecastRead.result) {
+        is WeatherForecastResult.Available -> if (held.forecast.fetchedAt > forecastClock) {
+            WeatherForecastResult.Unavailable(
+                "Время получения прогноза ещё не наступило по часам устройства. Проверь дату и время."
+            )
+        } else held
+        else -> held
+    }
+
+    val canRefreshForecast = !mapMismatch && forecast != null && !forecastRead.refreshing
+
+    fun recheckForecast() {
+        // Compare with the live counter: a second tap before recomposition must not start another request.
+        if (canRefreshForecast && forecastRead.completedRefresh == forecastRefresh) forecastRefresh++
+    }
 
     fun applyWrite(result: WeatherWriteResult?, onSuccess: (WeatherSnapshot) -> Unit = {}) {
         when (result) {
@@ -395,15 +416,30 @@ fun WeatherScreen(
                         StatusCard(WeatherDataStatus.UNAVAILABLE, "Выбери сохранённое место MAP или введи населённый пункт. Названия вручную не геокодируются.")
                     } else when (val current = forecast) {
                         is WeatherForecastResult.Available -> {
-                            StatusCard(current.forecast.status(forecastClock), "${if (current.fromCache) "Локальный кэш · " else ""}Источник: ${current.forecast.sourceName} · получено ${formatWeatherTime(current.forecast.fetchedAt)} · ${forecastValidityLabel(current.forecast)} · ${current.forecast.attribution}")
-                            val sample = remember(current.forecast, forecastClock) { current.forecast.nearbySample(forecastClock) }
-                            if (sample == null) {
-                                Text("Нет свежих значений для этого места. Сохранённые данные можно посмотреть по часам или дням.",
+                            val status = current.forecast.status(forecastClock)
+                            StatusCard(status, forecastStatusDetail(current, status, forecastClock))
+                            val sample = remember(current.forecast, forecastClock, status) {
+                                current.forecast.nearbySample(forecastClock).takeIf { status == WeatherDataStatus.CURRENT }
+                            }
+                            val lastKnown = remember(current.forecast, forecastClock, sample) {
+                                if (sample != null) null else sequenceOf(current.forecast.current)
+                                    .filterNotNull().plus(current.forecast.hourly.asSequence())
+                                    .filter { it.time in 1L..forecastClock && forecastPointHasData(it) }
+                                    .maxByOrNull { it.time }
+                            }
+                            when {
+                                sample != null -> {
+                                    Text(if (sample.upcoming) "Ближайший почасовой прогноз" else "Расчёт на указанное время",
+                                        style = MaterialTheme.typography.titleSmall)
+                                    WeatherForecastPointCard(sample.point)
+                                }
+                                lastKnown != null -> {
+                                    Text("Последние сохранённые значения · не текущая погода",
+                                        modifier = Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleSmall)
+                                    WeatherForecastPointCard(lastKnown)
+                                }
+                                else -> Text("Нет сохранённых значений, которые можно показать как текущие или предыдущие.",
                                     modifier = Modifier.padding(top = 8.dp), style = MaterialTheme.typography.bodyMedium)
-                            } else {
-                                Text(if (sample.upcoming) "Ближайший почасовой прогноз" else "Расчёт на указанное время",
-                                    style = MaterialTheme.typography.titleSmall)
-                                WeatherForecastPointCard(sample.point)
                             }
                         }
                         null -> Text("Проверяем доступность прогноза…")
@@ -412,12 +448,13 @@ fun WeatherScreen(
                         is WeatherForecastResult.Failure -> StatusCard(WeatherDataStatus.ERROR, current.message)
                     }
                     if (selectedLocation != null) {
-                        OutlinedButton(onClick = { forecastRefresh++ }, enabled = forecast != null,
+                        OutlinedButton(onClick = ::recheckForecast, enabled = canRefreshForecast,
                             modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
-                            Text("Проверить обновление прогноза")
+                            Text(if (forecastRead.refreshing) "Проверяем обновление…" else "Проверить обновление прогноза")
                         }
                     }
-                    OfflineAstronomyPanel(selectedLocation)
+                    // Solar events, like forecasts, need the currently confirmed MAP coordinates.
+                    OfflineAstronomyPanel(selectedLocation.takeUnless { mapMismatch })
                     OutlinedButton(onClick = { showNamedPlaceForm = true }, modifier = Modifier.fillMaxWidth().padding(top = 10.dp)) {
                         DalveterAssetIcon(R.drawable.dv_action_add); Spacer(Modifier.width(6.dp)); Text("Добавить населённый пункт вручную")
                     }
@@ -453,7 +490,7 @@ fun WeatherScreen(
                     else when (val result = forecast) {
                         is WeatherForecastResult.Available -> {
                             val status = result.forecast.status(forecastClock)
-                            StatusCard(status, "${if (result.fromCache) "Локальный кэш · " else ""}Источник: ${result.forecast.sourceName} · получено ${formatWeatherTime(result.forecast.fetchedAt)} · ${forecastValidityLabel(result.forecast)} · ${result.forecast.attribution}")
+                            StatusCard(status, forecastStatusDetail(result, status, forecastClock))
                             val points = if (selectedSection == WeatherSection.HOURLY) result.forecast.hourly else result.forecast.daily
                             var pageIndex by remember(selectedSection, result.forecast) { mutableIntStateOf(0) }
                             val page = remember(points, pageIndex) { forecastPage(points, pageIndex) }
@@ -473,9 +510,9 @@ fun WeatherScreen(
                         is WeatherForecastResult.Failure -> StatusCard(WeatherDataStatus.ERROR, result.message)
                     }
                     if (selectedLocation != null) {
-                        OutlinedButton(onClick = { forecastRefresh++ }, enabled = forecast != null,
+                        OutlinedButton(onClick = ::recheckForecast, enabled = canRefreshForecast,
                             modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
-                            Text("Проверить обновление прогноза")
+                            Text(if (forecastRead.refreshing) "Проверяем обновление…" else "Проверить обновление прогноза")
                         }
                     }
                     Text("Погодные данные не предназначены для решений, связанных с безопасностью. Сверяйся с официальными службами.", modifier = Modifier.padding(top = 12.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -512,25 +549,35 @@ fun WeatherScreen(
                     if (historyLocationId != null && places.count { it.id == historyLocationId } != 1) {
                         Text("Выбранное место недоступно. Сбрось фильтр.", color = MaterialTheme.colorScheme.error)
                     }
-                    WeatherDiaryStats(visible)
-                    if (visible.isEmpty()) {
-                        if (rows.isEmpty()) {
-                            WeatherEmptyState("Наблюдений пока нет", "Добавь личную запись. Приложение не подставит температуру или другие показатели автоматически.")
-                        } else {
-                            WeatherEmptyState("Наблюдения не найдены", "Поиск или фильтры скрывают сохранённые записи.") {
-                                DikoraSecondaryButton(onClick = ::resetDiaryFilters) { Text("Сбросить поиск и фильтры") }
+                    val from = historyFrom
+                    val to = historyTo
+                    if (from != null && to != null && from.isAfter(to)) {
+                        Text("Начальная дата позже конечной.", color = MaterialTheme.colorScheme.error)
+                        TextButton(onClick = {
+                            historyFrom = to
+                            historyTo = from
+                        }) { Text("Поменять даты местами") }
+                    } else {
+                        WeatherDiaryStats(visible)
+                        if (visible.isEmpty()) {
+                            if (rows.isEmpty()) {
+                                WeatherEmptyState("Наблюдений пока нет", "Добавь личную запись. Приложение не подставит температуру или другие показатели автоматически.")
+                            } else {
+                                WeatherEmptyState("Наблюдения не найдены", "Поиск или фильтры скрывают сохранённые записи.") {
+                                    DikoraSecondaryButton(onClick = ::resetDiaryFilters) { Text("Сбросить поиск и фильтры") }
+                                }
                             }
                         }
-                    }
-                    val focusedRow = visible.singleOrNull { it.id == focusedObservationId }
-                    focusedRow?.let { Text("Открыто из DALVETER AI · ${formatWeatherTime(it.observedAt)}", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary) }
-                    visible.sortedBy { if (it.id == focusedObservationId) 0 else 1 }.take(diaryLimit).forEach { row ->
-                        WeatherObservationCard(row, onEdit = { openObservationEditor(row) }, onDelete = { deleteTarget = row }, onFavorite = {
-                            applyWrite(repository.setObservationFavorite(row.id, !row.isFavorite, row), { snapshot = it })
-                        }, onOpenOuting = { row.outingId?.let { outingFilter = it; selectedSection = WeatherSection.OUTINGS } })
-                    }
-                    if (visible.size > diaryLimit) {
-                        TextButton(onClick = { diaryLimit += 30 }) { Text("Показать ещё · ${visible.size - diaryLimit}") }
+                        val focusedRow = visible.singleOrNull { it.id == focusedObservationId }
+                        focusedRow?.let { Text("Открыто из DALVETER AI · ${formatWeatherTime(it.observedAt)}", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary) }
+                        visible.sortedBy { if (it.id == focusedObservationId) 0 else 1 }.take(diaryLimit).forEach { row ->
+                            WeatherObservationCard(row, onEdit = { openObservationEditor(row) }, onDelete = { deleteTarget = row }, onFavorite = {
+                                applyWrite(repository.setObservationFavorite(row.id, !row.isFavorite, row), { snapshot = it })
+                            }, onOpenOuting = { row.outingId?.let { outingFilter = it; selectedSection = WeatherSection.OUTINGS } })
+                        }
+                        if (visible.size > diaryLimit) {
+                            TextButton(onClick = { diaryLimit += 30 }) { Text("Показать ещё · ${visible.size - diaryLimit}") }
+                        }
                     }
                 }
                 WeatherSection.OUTINGS -> {
@@ -571,14 +618,23 @@ fun WeatherScreen(
                             }, modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp)) { Text("${mapPlace.name} · выбрать", maxLines = 1, overflow = TextOverflow.Ellipsis) }
                         }
                     }
+                    val observationCounts = remember(rows, places) {
+                        ru.dikora.app.data.weather.weatherDiaryLocationCounts(rows, places)
+                    }
                     places.sortedWith(compareByDescending<WeatherLocation> { it.isFavorite }.thenByDescending { it.lastUsedAt }).forEach { location ->
                         Card(Modifier.fillMaxWidth().padding(vertical = 4.dp), shape = DikoraTokens.cardRadius, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
                             Column(Modifier.padding(13.dp)) {
                                 Text(location.name, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
                                 Text(location.mapPlaceId?.let { "Связь с MAP ID: $it" } ?: if (location.latitude != null) "Одноразовая GPS-точка · координаты только в WEATHER" else "Ручное название · без геокодирования", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                Text("Наблюдений: ${rows.count { it.mapPlaceId == location.mapPlaceId && location.mapPlaceId != null }} · последнее использование: ${formatWeatherTime(location.lastUsedAt)}", style = MaterialTheme.typography.labelSmall)
+                                Text("Наблюдений: ${observationCounts[location.id] ?: 0} · последнее использование: ${formatWeatherTime(location.lastUsedAt)}", style = MaterialTheme.typography.labelSmall)
                                 Row {
-                                    TextButton(onClick = { selectedLocationId = location.id; selectedSection = WeatherSection.NOW }) { Text("Выбрать") }
+                                    TextButton(onClick = {
+                                        applyWrite(repository.selectSavedLocation(location)) { updated ->
+                                            snapshot = updated
+                                            selectedLocationId = location.id
+                                            selectedSection = WeatherSection.NOW
+                                        }
+                                    }) { Text("Выбрать") }
                                     TextButton(onClick = { applyWrite(repository.setLocationFavorite(location.id, !location.isFavorite, location), { snapshot = it }) }) { Text(if (location.isFavorite) "Убрать из избранного" else "В избранное") }
                                     TextButton(onClick = { deleteLocationTarget = location }) { Text("Забыть") }
                                     location.mapPlaceId?.let { id -> TextButton(onClick = { onOpenMapPlace(id) }) { Text("Открыть MAP") } }
@@ -666,16 +722,29 @@ fun WeatherScreen(
     }
 }
 
+private fun forecastStatusDetail(
+    result: WeatherForecastResult.Available,
+    status: WeatherDataStatus,
+    now: Long
+): String = buildString {
+    result.fallback?.let { appendLine(it.label) }
+    if (result.fromCache) append("Локальный кэш · ")
+    append("Источник: ${result.forecast.sourceName} · получено ${formatWeatherForecastTime(result.forecast.fetchedAt)}")
+    append(" · ${forecastValidityLabel(result.forecast, status, now)} · ${result.forecast.attribution}")
+}
+
+private data class ForecastRead(val result: WeatherForecastResult?, val refreshing: Boolean = false, val completedRefresh: Int? = null)
+
 @Composable
-private fun rememberForecast(repository: WeatherRepository, location: WeatherLocation, refresh: Int): WeatherForecastResult? {
+private fun rememberForecast(repository: WeatherRepository, location: WeatherLocation, refresh: Int): ForecastRead {
     val requestKey = listOf(location.id, location.mapPlaceId, location.latitude, location.longitude, location.name)
-    var result by remember(repository, requestKey, refresh) { mutableStateOf<WeatherForecastResult?>(null) }
+    // Keep the current place's last result while it refreshes, never across a location change.
+    var completed by remember(repository, requestKey) { mutableStateOf<Pair<Int, WeatherForecastResult>?>(null) }
     LaunchedEffect(repository, requestKey, refresh) {
-        result = withContext(Dispatchers.IO) {
-            repository.fetchForecast(location)
-        }
+        val result = withContext(Dispatchers.IO) { repository.fetchForecast(location, explicitRecheck = refresh != 0) }
+        completed = refresh to result
     }
-    return result
+    return ForecastRead(completed?.second, refreshing = completed?.first != refresh, completedRefresh = completed?.first)
 }
 
 @Composable
@@ -735,7 +804,7 @@ private fun WeatherEmptyState(title: String, body: String, action: (@Composable 
 private fun WeatherForecastPointCard(point: ru.dikora.app.data.weather.WeatherForecastPoint) {
     Card(Modifier.fillMaxWidth().padding(vertical = 3.dp), shape = DikoraTokens.cardRadius, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
         Column(Modifier.padding(12.dp)) {
-            Text(formatWeatherTime(point.time), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(formatWeatherForecastTime(point.time), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
             point.temperatureC?.let { temperature ->
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     DalveterAssetIcon(R.drawable.dv_weather_metric_temperature, Modifier.size(32.dp), tint = MaterialTheme.colorScheme.primary)
@@ -756,8 +825,8 @@ private fun WeatherForecastPointCard(point: ru.dikora.app.data.weather.WeatherFo
                 point.pressureHpa?.let { add(R.drawable.dv_weather_metric_pressure to "Давление: ${formatNumber(it)} гПа") }
                 point.cloudCoverPercent?.let { add(R.drawable.dv_weather_metric_cloud_cover to "Облачность: $it%") }
                 point.visibilityKm?.let { add(R.drawable.dv_weather_metric_visibility to "Видимость: ${formatNumber(it)} км") }
-                point.sunriseAt?.let { add(R.drawable.dv_weather_condition_sunrise to "Восход: ${formatWeatherTime(it)}") }
-                point.sunsetAt?.let { add(R.drawable.dv_weather_condition_sunset to "Закат: ${formatWeatherTime(it)}") }
+                point.sunriseAt?.let { add(R.drawable.dv_weather_condition_sunrise to "Восход: ${formatWeatherForecastTime(it)}") }
+                point.sunsetAt?.let { add(R.drawable.dv_weather_condition_sunset to "Закат: ${formatWeatherForecastTime(it)}") }
             }
             if (known.isEmpty() && point.temperatureC == null) Text("Источник не предоставил значений для этой точки времени.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             else known.forEach { (icon, label) -> WeatherMetricRow(icon, label) }
@@ -866,9 +935,14 @@ private fun WeatherObservationDialog(
 ) {
     val now = remember(initial?.id) { initial?.observedAt ?: System.currentTimeMillis() }
     var observedAt by remember(initial?.id) { mutableStateOf(now) }
-    var mapPlaceId by remember(initial?.id, initial?.mapPlaceId, defaultLocation?.id) { mutableStateOf(initial?.mapPlaceId ?: defaultLocation?.mapPlaceId) }
+    // A missing link in an existing observation is saved data, not a request to use context defaults.
+    var mapPlaceId by remember(initial?.id, initial?.mapPlaceId, defaultLocation?.id) {
+        mutableStateOf(if (initial == null) defaultLocation?.mapPlaceId else initial.mapPlaceId)
+    }
     var locationName by remember(initial?.id, defaultLocation?.id) { mutableStateOf(initial?.locationName ?: defaultLocation?.name.orEmpty()) }
-    var outingId by remember(initial?.id, initialOutingId) { mutableStateOf(initial?.outingId ?: initialOutingId) }
+    var outingId by remember(initial?.id, initialOutingId) {
+        mutableStateOf(if (initial == null) initialOutingId else initial.outingId)
+    }
     var kind by remember(initial?.id, initialOutingId) { mutableStateOf(initial?.kind ?: if (initialOutingId != null) WeatherObservationKind.OUTING_ACTUAL else WeatherObservationKind.MANUAL) }
     var kindMenu by remember { mutableStateOf(false) }
     var temperature by remember(initial?.id) { mutableStateOf(initial?.temperatureC?.toString().orEmpty()) }
@@ -885,22 +959,21 @@ private fun WeatherObservationDialog(
     var placeMenu by remember { mutableStateOf(false) }
     var outingMenu by remember { mutableStateOf(false) }
     val context = LocalContext.current
-    fun setDate(year: Int, month: Int, day: Int) {
-        val zone = ZoneId.systemDefault()
-        val current = Instant.ofEpochMilli(observedAt).atZone(zone)
-        observedAt = LocalDateTime.of(year, month + 1, day, current.hour, current.minute).atZone(zone).toInstant().toEpochMilli()
-    }
-    fun setTime(hour: Int, minute: Int) {
-        val zone = ZoneId.systemDefault()
-        val current = Instant.ofEpochMilli(observedAt).atZone(zone)
-        observedAt = current.toLocalDate().atTime(hour, minute).atZone(zone).toInstant().toEpochMilli()
+    var invalidObservationTime by remember(initial?.id) { mutableStateOf(false) }
+    fun applyObservationTime(selected: LocalDateTime, zone: ZoneId) {
+        val resolved = resolveWeatherObservationTime(observedAt, selected, zone)
+        invalidObservationTime = resolved == null
+        resolved?.let { observedAt = it }
     }
     fun optionalDouble(value: String, label: String): Double? {
-        if (value.isBlank()) return null
-        return value.trim().replace(',', '.').toDoubleOrNull()?.takeIf(Double::isFinite)
+        val trimmed = value.trim()
+        if (value.length > WEATHER_NUMBER_INPUT_LIMIT) throw IllegalArgumentException("Поле «$label» слишком длинное.")
+        if (trimmed.isEmpty()) return null
+        return trimmed.takeIf(weatherDecimalInput::matches)?.replace(',', '.')?.toDoubleOrNull()?.takeIf(Double::isFinite)
             ?: throw IllegalArgumentException("Поле «$label» должно быть числом.")
     }
     fun optionalInt(value: String, label: String): Int? {
+        if (value.length > WEATHER_NUMBER_INPUT_LIMIT) throw IllegalArgumentException("Поле «$label» слишком длинное.")
         if (value.isBlank()) return null
         return value.trim().toIntOrNull() ?: throw IllegalArgumentException("Поле «$label» должно быть целым числом.")
     }
@@ -912,14 +985,24 @@ private fun WeatherObservationDialog(
                 Text("Личная запись · не официальное измерение", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     OutlinedButton(onClick = {
-                        val local = Instant.ofEpochMilli(observedAt).atZone(ZoneId.systemDefault())
-                        DatePickerDialog(context, { _, y, m, d -> setDate(y, m, d) }, local.year, local.monthValue - 1, local.dayOfMonth).show()
+                        val zone = ZoneId.systemDefault()
+                        val local = Instant.ofEpochMilli(observedAt).atZone(zone)
+                        DatePickerDialog(context, { _, y, m, d ->
+                            applyObservationTime(LocalDateTime.of(y, m + 1, d, local.hour, local.minute), zone)
+                        }, local.year, local.monthValue - 1, local.dayOfMonth).show()
                     }, modifier = Modifier.weight(1f)) { DalveterAssetIcon(R.drawable.dv_action_calendar); Spacer(Modifier.width(6.dp)); Text(formatWeatherDate(observedAt)) }
                     OutlinedButton(onClick = {
-                        val local = Instant.ofEpochMilli(observedAt).atZone(ZoneId.systemDefault())
-                        TimePickerDialog(context, { _, h, m -> setTime(h, m) }, local.hour, local.minute, true).show()
+                        val zone = ZoneId.systemDefault()
+                        val local = Instant.ofEpochMilli(observedAt).atZone(zone)
+                        TimePickerDialog(context, { _, h, m ->
+                            applyObservationTime(local.toLocalDate().atTime(h, m), zone)
+                        }, local.hour, local.minute, true).show()
                     }, modifier = Modifier.weight(1f)) { Text(Instant.ofEpochMilli(observedAt).atZone(ZoneId.systemDefault()).format(DateTimeFormatter.ofPattern("HH:mm"))) }
                 }
+                if (invalidObservationTime) Text(
+                    "Это местное время отсутствует или повторяется. Выбери другое время.",
+                    color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall
+                )
                 Box {
                     OutlinedButton(onClick = { placeMenu = true }, modifier = Modifier.fillMaxWidth()) { Text(mapPlaceId?.let { id -> mapPlaces.firstOrNull { it.id == id }?.name } ?: "Связать с местом MAP (необязательно)") }
                     DropdownMenu(expanded = placeMenu, onDismissRequest = { placeMenu = false }) {
@@ -966,7 +1049,7 @@ private fun WeatherObservationDialog(
             }
         },
         confirmButton = {
-            TextButton(onClick = {
+            TextButton(enabled = !invalidObservationTime, onClick = {
                 try {
                     val draft = (initial ?: WeatherObservation()).copy(
                         observedAt = observedAt,
@@ -994,11 +1077,15 @@ private fun WeatherObservationDialog(
     )
 }
 
+private const val WEATHER_NUMBER_INPUT_LIMIT = 64
+private val weatherDecimalInput = Regex("""[+-]?(?:[0-9]+(?:[.,][0-9]*)?|[.,][0-9]+)(?:[eE][+-]?[0-9]+)?""")
+
 @Composable
 private fun WeatherNumberField(value: String, onValueChange: (String) -> Unit, label: String, decimal: Boolean) {
     OutlinedTextField(
         value = value,
-        onValueChange = { input -> onValueChange(input.filter { it.isDigit() || it == '-' || it == ',' || it == '.' }.take(16)) },
+        // Keep an overflow marker character so a truncated paste cannot become a valid reading.
+        onValueChange = { input -> onValueChange(input.take(WEATHER_NUMBER_INPUT_LIMIT + 1)) },
         label = { Text(label) },
         singleLine = true,
         keyboardOptions = KeyboardOptions(keyboardType = if (decimal) KeyboardType.Decimal else KeyboardType.Number),
@@ -1020,6 +1107,25 @@ private fun WeatherPhotoPreview(fileName: String) {
 }
 
 private fun formatWeatherTime(timestamp: Long): String = DateTimeFormatter.ofPattern("dd.MM.yyyy · HH:mm", Locale("ru")).withZone(ZoneId.systemDefault()).format(Instant.ofEpochMilli(timestamp))
-private fun forecastValidityLabel(forecast: WeatherForecast): String = forecast.validUntil?.let { "действует до ${formatWeatherTime(it)}" } ?: "срок действия не указан"
+private val forecastTimeLabel = DateTimeFormatter.ofPattern("dd.MM.yyyy · HH:mm", Locale("ru"))
+private val forecastOffsetLabel = DateTimeFormatter.ofPattern("xxx", Locale.ROOT)
+
+internal fun formatWeatherForecastTime(timestamp: Long, zone: ZoneId = ZoneId.systemDefault()): String {
+    val time = Instant.ofEpochMilli(timestamp).atZone(zone)
+    val label = forecastTimeLabel.format(time)
+    return if (zone.rules.getValidOffsets(time.toLocalDateTime()).size > 1) {
+        "$label UTC${forecastOffsetLabel.format(time)}"
+    } else label
+}
+
+private fun forecastValidityLabel(forecast: WeatherForecast, status: WeatherDataStatus, now: Long): String {
+    val until = forecast.validUntil ?: return "срок действия не указан"
+    val label = formatWeatherForecastTime(until)
+    return when {
+        until <= now -> "срок действия истёк: $label"
+        status == WeatherDataStatus.CURRENT -> "действует до $label"
+        else -> "указанный источником срок: $label"
+    }
+}
 private fun formatWeatherDate(timestamp: Long): String = DateTimeFormatter.ofPattern("dd.MM.yyyy", Locale("ru")).withZone(ZoneId.systemDefault()).format(Instant.ofEpochMilli(timestamp))
 private fun formatNumber(number: Double?): String = number?.let { String.format(Locale.ROOT, "%.1f", it).trimEnd('0').trimEnd('.') } ?: "—"

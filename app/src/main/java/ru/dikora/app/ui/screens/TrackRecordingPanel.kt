@@ -6,9 +6,22 @@ import android.content.pm.PackageManager
 import android.os.SystemClock
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.layout.*
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -20,16 +33,46 @@ import java.io.File
 import java.text.DateFormat
 import java.util.Date
 import java.util.UUID
-import kotlinx.coroutines.*
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import ru.dikora.app.data.GpsLocationProvider
 import ru.dikora.app.data.PlaceCoordinates
-import ru.dikora.app.data.map.*
+import ru.dikora.app.data.map.PersonalTrackEntry
+import ru.dikora.app.data.map.PersonalTrackFix
+import ru.dikora.app.data.map.PersonalTrackSession
+import ru.dikora.app.data.map.PersonalTrackSessionState
+import ru.dikora.app.data.map.PersonalTrackStore
+import ru.dikora.app.data.map.StoredPersonalTrack
+import ru.dikora.app.data.map.exportReviewedPersonalTrackGpx
+import ru.dikora.app.data.map.isUsableAt
+import ru.dikora.app.data.map.selectPersonalTrackId
+
+private const val TRACK_POLL_INTERVAL_MS = 10_000L
+private const val TRACK_MAX_ACCURACY_METERS = 50f
+
+// Main-thread gate also covers a blocked provider call after composition disposal.
+private var writingPersonalTrackExport by mutableStateOf(false)
 
 private data class TrackDeletion(val id: String, val revision: String, val pointCount: Int)
 private data class TrackRequest(val sourceId: String?, val revision: String?, val started: Long)
 
 @Composable
-internal fun TrackRecordingPanel(nextFix: (suspend () -> android.location.Location)? = null) {
+internal fun TrackRecordingPanel(
+    nextFix: (suspend () -> android.location.Location)? = null,
+    inventoryIo: CoroutineDispatcher = Dispatchers.IO,
+    loadStoredTrack: suspend (File, String) -> StoredPersonalTrack? = { dir, id ->
+        PersonalTrackStore(dir).load(id)
+    },
+) {
     val context = LocalContext.current
     val owner = remember(context) { context.connectLifecycleOwner() }
     val folder = remember(context) { File(context.noBackupFilesDir, "personal-tracks") }
@@ -47,8 +90,8 @@ internal fun TrackRecordingPanel(nextFix: (suspend () -> android.location.Locati
     var loaded by remember { mutableStateOf<Pair<String, StoredPersonalTrack>?>(null) }
     var exporting by rememberSaveable { mutableStateOf<String?>(null) }
     var exportRevision by rememberSaveable { mutableStateOf<String?>(null) }
-    var writingExport by remember { mutableStateOf(false) }
-    val idle = active == null && exporting == null && !writingExport && !deleting && deletion == null
+    var exportReceipt by rememberSaveable { mutableStateOf("") }
+    val idle = active == null && exporting == null && !writingPersonalTrackExport && !deleting && deletion == null
     val index = files.indexOfFirst { it.id == selectedId }
     val selected = files.getOrNull(index)
     val reviewed = loaded?.takeIf { !listing && !reading && !inventoryFailed && it.first == selected?.id }?.second
@@ -78,7 +121,7 @@ internal fun TrackRecordingPanel(nextFix: (suspend () -> android.location.Locati
         listing = true
         inventoryFailed = false
         try {
-            val fresh = withContext(Dispatchers.IO) { PersonalTrackStore(folder).list() }
+            val fresh = withContext(inventoryIo) { PersonalTrackStore(folder).list() }
             files = fresh
             selectedId = selectPersonalTrackId(fresh, selectedId)
         } catch (e: CancellationException) { throw e }
@@ -88,18 +131,34 @@ internal fun TrackRecordingPanel(nextFix: (suspend () -> android.location.Locati
             message = "Не удалось прочитать список треков. Повторите обновление."
         } finally { listing = false }
     }
-    LaunchedEffect(selected, listing, reload) {
-        if (listing) return@LaunchedEffect
+    // Capture the selection and permission to read from the same composition as the effect keys.
+    // An inventory refresh can finish before an older sibling effect is launched.
+    val readInventoryRevision = reload
+    val canReadSelection = !listing && !inventoryFailed && !deleting
+    LaunchedEffect(selected, canReadSelection, readInventoryRevision) {
+        if (!canReadSelection) return@LaunchedEffect
+        fun stillCurrent(id: String?) =
+            reload == readInventoryRevision && selectedId == id && !listing && !inventoryFailed && !deleting
+        val entry = selected
+        if (!stillCurrent(entry?.id)) return@LaunchedEffect
         loaded = null
-        val entry = selected ?: run { reading = false; return@LaunchedEffect }
+        if (entry == null) {
+            reading = false
+            return@LaunchedEffect
+        }
         reading = true
         try {
-            val record = withContext(Dispatchers.IO) { PersonalTrackStore(folder).load(entry.id) }
-            if (record != null) loaded = entry.id to record
-            else message = "Файл трека не найден. Обновите список."
+            val record = withContext(inventoryIo) { loadStoredTrack(folder, entry.id) }
+            if (stillCurrent(entry.id)) {
+                if (record != null) loaded = entry.id to record
+                else message = "Файл трека не найден. Обновите список."
+            }
         } catch (e: CancellationException) { throw e }
-        catch (_: Exception) { message = "Не удалось проверить трек. Исходный файл сохранён." }
-        finally { reading = false }
+        catch (_: Exception) {
+            if (stillCurrent(entry.id)) message = "Не удалось проверить трек. Исходный файл сохранён."
+        } finally {
+            if (stillCurrent(entry.id)) reading = false
+        }
     }
 
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
@@ -117,6 +176,12 @@ internal fun TrackRecordingPanel(nextFix: (suspend () -> android.location.Locati
             return
         }
         val task = scope.launch(start = CoroutineStart.LAZY) {
+            val recordingLease = PersonalTrackSession.tryAcquireRecordingLease()
+            if (recordingLease == null) {
+                message = "Запись GPS временно заблокирована."
+                active = null
+                return@launch
+            }
             var session: PersonalTrackSession? = null
             var result = "Запись остановлена."
             try {
@@ -134,7 +199,7 @@ internal fun TrackRecordingPanel(nextFix: (suspend () -> android.location.Locati
                     ensureActive()
                     verifyForegroundAccess()
                     val observation = PersonalTrackFix(PlaceCoordinates(fix.latitude, fix.longitude), fix.elapsedRealtimeNanos, fix.accuracy)
-                    if (!fix.hasAccuracy() || fix.accuracy !in 0f..50f) {
+                    if (!fix.hasAccuracy() || fix.accuracy !in 0f..TRACK_MAX_ACCURACY_METERS) {
                         message = "Низкая точность GPS. Ждём сигнал с погрешностью до 50 м."
                         session?.markGap()
                     } else if (!observation.isUsableAt(SystemClock.elapsedRealtimeNanos(), requestedAt)) {
@@ -153,8 +218,15 @@ internal fun TrackRecordingPanel(nextFix: (suspend () -> android.location.Locati
                             val current = session ?: run {
                                 val store = PersonalTrackStore(folder)
                                 val id = UUID.randomUUID().toString()
-                                if (request.sourceId == null) PersonalTrackSession.start(store, id)
-                                else PersonalTrackSession.continueCopy(store, request.sourceId,
+                                if (request.sourceId == null) {
+                                    ensureActive()
+                                    val first = PersonalTrackSession.startWithFirstFix(
+                                        store, id, observation, SystemClock.elapsedRealtimeNanos()
+                                    ) ?: return@withContext null
+                                    session = first
+                                    return@withContext first.status()
+                                }
+                                PersonalTrackSession.continueCopy(store, request.sourceId,
                                     requireNotNull(request.revision), id, request.started).apply { resume() }
                             }.also { session = it }
                             ensureActive()
@@ -168,7 +240,7 @@ internal fun TrackRecordingPanel(nextFix: (suspend () -> android.location.Locati
                             if (snapshot.full) { result = "Достигнут предел точек. Трек сохранён."; break }
                         }
                     }
-                    delay(10_000)
+                    delay(TRACK_POLL_INTERVAL_MS)
                 }
             } catch (e: CancellationException) { throw e }
             catch (_: SecurityException) { result = "Запись остановлена. Проверьте разрешение геолокации." }
@@ -176,12 +248,16 @@ internal fun TrackRecordingPanel(nextFix: (suspend () -> android.location.Locati
             finally {
                 // Keep final UI cleanup in the non-cancellable scope, but do storage on IO.
                 withContext(NonCancellable) {
-                    withContext(Dispatchers.IO) {
-                        val current = session
-                        if (current != null && current.status().state == PersonalTrackSessionState.ACTIVE) {
-                            try { current.finish() }
-                            catch (_: Exception) { result = "Ошибка сохранения. Проверьте последнюю доступную копию." }
+                    try {
+                        withContext(Dispatchers.IO) {
+                            val current = session
+                            if (current != null && current.status().state == PersonalTrackSessionState.ACTIVE) {
+                                try { current.finish() }
+                                catch (_: Exception) { result = "Ошибка сохранения. Проверьте последнюю доступную копию." }
+                            }
                         }
+                    } finally {
+                        recordingLease.close()
                     }
                     message = result
                     active = null
@@ -202,30 +278,34 @@ internal fun TrackRecordingPanel(nextFix: (suspend () -> android.location.Locati
         exporting = null
         exportRevision = null
         if (uri == null) {
-            message = "Экспорт отменён. Исходный трек сохранён."
-        } else if (id == null || revision == null || writingExport) {
+            if (!writingPersonalTrackExport) message = "Экспорт отменён. Исходный трек сохранён."
+        } else if (id == null || revision == null || writingPersonalTrackExport) {
             message = "Не удалось подтвердить выбранную версию трека. Повторите экспорт."
         } else {
-            writingExport = true
-            scope.launch {
+            writingPersonalTrackExport = true
+            message = ""
+            exportReceipt = "Состояние файла GPX неизвестно. Проверьте выбранный файл перед повторным экспортом. Исходный трек сохранён."
+            scope.launch(Dispatchers.Main.immediate, start = CoroutineStart.UNDISPATCHED) {
                 try {
                     withContext(Dispatchers.IO) {
                         exportReviewedPersonalTrackGpx(PersonalTrackStore(folder), id, revision) {
                             context.contentResolver.openOutputStream(uri, "wt")
                         }
                     }
-                    message = "Файл GPX сохранён."
+                    exportReceipt = "Данные GPX переданы в выбранное хранилище. Содержимое файла не проверялось."
                 } catch (e: CancellationException) { throw e }
                 catch (_: Exception) {
-                    message = "Не удалось записать GPX. Исходный трек сохранён. Проверьте файл назначения и повторите экспорт."
+                    exportReceipt = "Не удалось записать GPX. Исходный трек сохранён. Проверьте файл назначения и повторите экспорт."
                     refresh()
-                } finally { writingExport = false }
+                } finally { writingPersonalTrackExport = false }
             }
         }
     }
 
     Text("Запись работает только на этом экране. При сворачивании или выходе она остановится. Треки хранятся на устройстве и не входят в резервную копию приложения.")
     if (message.isNotBlank()) Text(message)
+    if (writingPersonalTrackExport) Text("Завершение записи GPX…")
+    else if (exportReceipt.isNotBlank()) Text(exportReceipt)
     val button = Modifier.fillMaxWidth().heightIn(min = 48.dp)
     if (active != null) {
         Button(onClick = { active?.cancel() }, modifier = button) { Text("Остановить запись") }
@@ -246,9 +326,17 @@ internal fun TrackRecordingPanel(nextFix: (suspend () -> android.location.Locati
                     deletion = TrackDeletion(selected.id, reviewed.revision, snapshot.pointCount)
                 }, enabled = idle, modifier = button) { Text("Удалить локальный трек") }
                 if (snapshot.pointCount > 0) {
-                    if (!snapshot.full) OutlinedButton(onClick = {
-                        start(TrackRequest(selected.id, reviewed.revision, SystemClock.elapsedRealtimeNanos()))
-                    }, enabled = idle, modifier = button) { Text("Продолжить в новой копии") }
+                    if (!snapshot.full) {
+                        // Match the recorder's monotonic-clock precondition before asking for GPS.
+                        val lastElapsedNanos = snapshot.segments.last().last().elapsedNanos
+                        if (lastElapsedNanos <= SystemClock.elapsedRealtimeNanos()) {
+                            OutlinedButton(onClick = {
+                                start(TrackRequest(selected.id, reviewed.revision, SystemClock.elapsedRealtimeNanos()))
+                            }, enabled = idle, modifier = button) { Text("Продолжить в новой копии") }
+                        } else {
+                            Text("Время последней точки опережает текущий счётчик устройства. Начните новый трек; этот трек можно экспортировать в GPX.")
+                        }
+                    }
                     Text("GPX содержит точные координаты. Выберите безопасное место для файла. После удаления приложения локальные треки могут быть потеряны.")
                     OutlinedButton(onClick = {
                         exporting = selected.id

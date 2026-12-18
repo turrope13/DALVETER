@@ -29,7 +29,9 @@ class SharedPreferencesWeatherStorage(context: Context) : WeatherStorage {
                     is WeatherLoadResult.Failure -> return@synchronized WeatherWriteResult.Failure(result.message)
                 }
                 val updated = try {
-                    transform(before).also(::validate)
+                    transform(before).let { snapshot ->
+                        snapshot.copy(observations = snapshot.observations.map(::normalizeObservationZeros))
+                    }.also(::validate)
                 } catch (error: Exception) {
                     return@synchronized WeatherWriteResult.Failure(error.message ?: "Изменение WEATHER отклонено.")
                 }
@@ -222,6 +224,21 @@ class SharedPreferencesWeatherStorage(context: Context) : WeatherStorage {
                 require(point.windDirectionDegrees == null || point.windDirectionDegrees in 0..359) { "Направление ветра прогноза указано неверно." }
             }
         }
+    }
+
+    // Android JSONObject emits -0 as an integer literal; read-back restores it as +0.0.
+    // Use the persisted form for measurements before validation and strict receipt comparison.
+    private fun normalizeObservationZeros(row: WeatherObservation): WeatherObservation {
+        fun Double?.zeroNormalized(): Double? = if (this == 0.0) 0.0 else this
+        val normalized = row.copy(
+            temperatureC = row.temperatureC.zeroNormalized(),
+            feelsLikeC = row.feelsLikeC.zeroNormalized(),
+            windSpeedMps = row.windSpeedMps.zeroNormalized(),
+            precipitationMm = row.precipitationMm.zeroNormalized(),
+            pressureHpa = row.pressureHpa.zeroNormalized(),
+            visibilityKm = row.visibilityKm.zeroNormalized()
+        )
+        return if (normalized == row) row else normalized
     }
 
     private fun isSafePhotoName(value: String): Boolean = ru.dikora.app.data.isSafeLocalPhotoName(value) && value.endsWith(".jpg")

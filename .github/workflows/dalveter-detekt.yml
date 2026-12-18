@@ -1,0 +1,73 @@
+name: DALVETER Kotlin static analysis
+on:
+  push:
+    branches: [development/github-super-lab-20261215, development/data-safety-20261215, development/place-integrity-20261215, development/safety-checklists-20261215, development/release-integration-20261216, development/storage-debt-20261216, development/knowledge-recovery-20261216, development/knowledge-art-20261216, development/weather-json-20261216, development/connect-cancel-20261216, development/release-candidate-20261216, development/candidate-quality-20261216]
+    paths:
+      - '.github/workflows/dalveter-detekt.yml'
+      - 'app/src/main/java/**/*.kt'
+      - 'app/src/test/java/**/*.kt'
+      - 'research/detekt_triage.py'
+      - 'research/test_detekt_triage.py'
+      - 'research/detekt_budget.py'
+      - 'research/test_detekt_budget.py'
+      - 'research/detekt-budget.json'
+      - 'research/detekt_diff.py'
+      - 'research/test_detekt_diff.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-detekt-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  detekt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install Detekt 1.23.8 using independently published SHA-256
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 120 --output "$RUNNER_TEMP/detekt.jar" https://github.com/detekt/detekt/releases/download/v1.23.8/detekt-cli-1.23.8-all.jar
+          printf '%s  %s\n' 2ce2ff952e150baf28a29cda70a363b0340b3e81a55f43e51ec5edffc3d066c1 "$RUNNER_TEMP/detekt.jar" | sha256sum -c -
+          java -jar "$RUNNER_TEMP/detekt.jar" --version
+      - name: Test report summarizer
+        run: |
+          python3 -m unittest discover -s research -p 'test_detekt*.py' -v
+      - name: Analyze Kotlin and summarize rule counts without Gradle
+        shell: bash
+        run: |
+          set -euo pipefail
+          rc=0
+          java -jar "$RUNNER_TEMP/detekt.jar" --input app/src/main/java,app/src/test/java --base-path "$GITHUB_WORKSPACE" --report "xml:$RUNNER_TEMP/detekt.xml" > "$RUNNER_TEMP/detekt.log" 2>&1 || rc=$?
+          if [[ -s "$RUNNER_TEMP/detekt.xml" ]]; then
+            python3 research/detekt_triage.py "$RUNNER_TEMP/detekt.xml"
+          else
+            tail -n 30 "$RUNNER_TEMP/detekt.log"
+          fi
+          echo "Detekt raw exit code: $rc"
+          # Exit 2 denotes findings. Never reinterpret a tool or configuration failure as a pass.
+          if [[ "$rc" != 0 && "$rc" != 2 ]]; then exit "$rc"; fi
+          test -s "$RUNNER_TEMP/detekt.xml"
+          python3 research/detekt_budget.py "$RUNNER_TEMP/detekt.xml" research/detekt-budget.json
+      - name: Save bounded source analysis evidence
+        if: always()
+        run: |
+          set -euo pipefail
+          mkdir -p detekt-evidence
+          git rev-parse HEAD > detekt-evidence/commit.txt
+          if [[ -s "$RUNNER_TEMP/detekt.xml" ]]; then
+            cp "$RUNNER_TEMP/detekt.xml" detekt-evidence/checkstyle.xml
+            (cd detekt-evidence && sha256sum checkstyle.xml > SHA256SUMS.txt)
+          fi
+      - name: Upload source analysis evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: DALVETER-detekt-evidence
+          path: detekt-evidence/
+          retention-days: 3
+          if-no-files-found: warn

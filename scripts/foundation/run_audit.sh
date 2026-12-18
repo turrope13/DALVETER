@@ -2,7 +2,7 @@
 # Local read-only preflight, not a release gate.
 set -eu
 [ "$#" -eq 4 ] || { echo "usage: $0 catalog.toml registry.tsv gradle.zip wrapper.jar" >&2; exit 2; }
-HERE=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+HERE=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
 TMP=$(mktemp -d "${TMPDIR:-${HERE}}/dalveter-preflight.XXXXXX")
 trap 'rm -rf -- "$TMP"' EXIT
 trap 'exit 1' HUP INT TERM

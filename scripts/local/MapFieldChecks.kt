@@ -75,6 +75,32 @@ fun main() {
         check(abs(v.points.getValue("a").x-v.points.getValue("b").x)<1.0)
         check(v.lines.size==2)
     }
+    test("sketch polar longitude aliases are coincident on a dateline route") {
+        val route = listOf(s("east", 88.0, 179.5), s("west", 88.0, -179.5),
+            s("pole-a", 90.0, 0.0), s("pole-b", 90.0, 150.0))
+        val geometry = calculateRouteGeometry(route, false)
+        check(geometry.segments.last().geometry?.meters == 0.0)
+        val preview = routeSketch(route, false).fit(280.0, 160.0, 16.0)
+        check(preview.points.getValue("pole-a") == preview.points.getValue("pole-b")) {
+            "same exact pole drawn at two positions: ${preview.points.getValue("pole-a")} vs ${preview.points.getValue("pole-b")}"
+        }
+        check(preview.lines == listOf("east" to "west", "west" to "pole-a", "pole-a" to "pole-b"))
+    }
+    test("sketch is invariant when synthetic pole representation changes") {
+        val near = listOf(s("east", 87.0, 179.5), s("west", 87.0, -179.5))
+        for (lat in listOf(90.0, -90.0)) {
+            val local = near.map { it.copy(coordinates = it.coordinates!!.copy(latitude = if (lat > 0.0) 87.0 else -87.0)) }
+            val first = routeSketch(local + s("pole", lat, 0.0), true)
+            val second = routeSketch(local + s("pole", lat, -179.9), true)
+            check(first == second) { "arbitrary longitude changed polar sketch at latitude $lat" }
+        }
+    }
+    test("sketch keeps real longitude differences near but not exactly at the pole") {
+        val sketch = routeSketch(listOf(s("west", 89.999, -179.5), s("east", 89.999, 179.5)), false)
+        val separation = abs(sketch.points.getValue("east").x - sketch.points.getValue("west").x)
+        near(separation, kotlin.math.cos(Math.toRadians(89.999)), 1e-10)
+        check(separation > 0.0 && sketch.lines == listOf("west" to "east"))
+    }
     test("sketch excludes ambiguous and missing stops without bridging") {
         val v=routeSketch(listOf(s("a",0.0,0.0),RouteStop("b","b",null),s("c",1.0,1.0),s("c",2.0,2.0),s("d",3.0,3.0)),false)
         check(v.points.keys==setOf("a","d") && v.lines.isEmpty())
@@ -167,6 +193,80 @@ fun main() {
     test("route document refuses stalled provider") {
         val stalled=object:InputStream(){override fun read()=0; override fun read(b:ByteArray,off:Int,len:Int)=0}
         check(runCatching{readRouteDocument(stalled)}.exceptionOrNull() is IOException)
+    }
+    test("offline initial camera does not inherit zoom or rotation from an outside command") {
+        val bounds = OfflineMapCoverage(50.0, 30.0, 60.0, 40.0)
+        val saved = MapViewport(p(55.0, 37.0), 9, 12f)
+        val outside = MapViewport(p(65.0, 37.0), 21, 95f)
+        val chosen = offlineInitialCamera(bounds, outside, null, saved, p(52.0, 32.0), 6)
+        check(chosen == OfflineInitialCamera(saved.center, 9, 12f)) { "$chosen" }
+    }
+    test("offline initial camera ignores out-of-coverage launch and saved positions") {
+        val bounds = OfflineMapCoverage(50.0, 30.0, 60.0, 40.0)
+        val outside = p(65.0, 37.0)
+        val chosen = offlineInitialCamera(bounds, null, outside, MapViewport(outside, 20, 87f), outside, 6)
+        check(chosen == OfflineInitialCamera(p(55.0, 35.0), 6, 0f)) { "$chosen" }
+    }
+    test("offline initial camera keeps one accepted command across the dateline alias") {
+        val bounds = OfflineMapCoverage(50.0, 170.0, 60.0, 180.0)
+        val valid = MapViewport(p(55.0, -180.0), 16, 12f)
+        val chosen = offlineInitialCamera(bounds, valid, p(54.0, 173.0), null, null, 6)
+        check(chosen == OfflineInitialCamera(p(55.0, 180.0), 16, 12f))
+    }
+    test("offline initial camera keeps launch fix priority without borrowing saved rotation") {
+        val bounds = OfflineMapCoverage(50.0, 30.0, 60.0, 40.0)
+        val launch = p(54.0, 35.0)
+        val chosen = offlineInitialCamera(bounds, null, launch, MapViewport(p(55.0, 37.0), 9, 45f), null, null)
+        check(chosen == OfflineInitialCamera(launch, 14, 0f)) { "$chosen" }
+    }
+    test("coverage: closed route counts all legs and preserves gap") {
+        val route = listOf(s("a",55.0,37.0),s("b",55.1,37.2),s("c",55.2,37.0))
+        val r = assessRouteLegCoverage(route,true,OfflineMapCoverage(54.0,36.0,56.0,39.0))
+        check(r.total==3 && r.sampledInside==3 && r.maxSampleGapMeters>0)
+    }
+    test("coverage: missing and duplicate stops never bridged") {
+        val route = listOf(s("a",55.0,37.0),RouteStop("b","b",null),s("c",55.1,37.0),s("c",55.2,37.0))
+        val r = assessRouteLegCoverage(route,false,OfflineMapCoverage(54.0,36.0,56.0,39.0))
+        check(r.unknown==3 && r.sampledInside==0 && r.maxSampleGapMeters==0.0)
+    }
+    test("coverage: antimeridian gap is outside") {
+        val route = listOf(s("a",65.0,179.5),s("b",65.0,-179.5))
+        val r = assessRouteLegCoverage(route,false,OfflineMapCoverage(64.0,-179.9,66.0,179.9))
+        check(r.sampledOutside==1 && r.unknown==0)
+    }
+    test("coverage: full longitude allows date line crossing") {
+        val route = listOf(s("a",65.0,179.5),s("b",65.0,-179.5))
+        val r = assessRouteLegCoverage(route,false,OfflineMapCoverage(64.0,-180.0,66.0,180.0))
+        check(r.sampledInside==1 && r.unknown==0)
+    }
+    test("coverage: interior latitude peak outside") {
+        val route = listOf(s("a",70.0,-40.0),s("b",70.0,40.0))
+        val r = assessRouteLegCoverage(route,false,OfflineMapCoverage(69.0,-180.0,71.0,180.0))
+        check(r.sampledOutside==1)
+    }
+    test("coverage: polar departures equal arrivals only with full longitude bounds") {
+        for (sign in listOf(1.0, -1.0)) {
+            val route = listOf(s("pole", sign * 90.0, 170.0), s("mid", sign * 85.0, -179.0))
+            val bounds = if (sign > 0) OfflineMapCoverage(80.0,-180.0,90.0,180.0)
+                else OfflineMapCoverage(-90.0,-180.0,-80.0,180.0)
+            val forward = assessRouteLegCoverage(route,false,bounds)
+            val reverse = assessRouteLegCoverage(route.reversed(),false,bounds)
+            check(forward == reverse && forward.sampledInside == 1) { "$forward != $reverse" }
+            check(assessRouteLegCoverage(route,false,null).unknown == 1)
+            val narrowRoute = listOf(s("pole", sign * 90.0, 20.0), s("mid", sign * 85.0, 20.0))
+            check(assessRouteLegCoverage(narrowRoute,false,bounds.copy(minLongitude=19.0,maxLongitude=21.0)).unknown == 1)
+        }
+    }
+    test("coverage: cancellation is propagated") {
+        val cancelled = java.util.concurrent.CancellationException("test")
+        var calls = 0
+        val route = listOf(s("a",55.0,37.0),s("b",55.3,37.0))
+        val result = runCatching {
+            assessRouteLegCoverage(route,false,OfflineMapCoverage(54.0,36.0,56.0,39.0)) {
+                if (++calls == 3) throw cancelled
+            }
+        }
+        check(result.exceptionOrNull()===cancelled)
     }
     println("Map/field JVM checks: $passed passed, $failed failed"); check(failed==0)
 }

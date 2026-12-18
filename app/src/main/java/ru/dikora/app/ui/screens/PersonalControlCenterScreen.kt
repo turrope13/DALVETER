@@ -31,8 +31,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.*
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.FilterChip
 import ru.dikora.app.data.core.ControlSection
 import ru.dikora.app.data.core.controlSectionFromKey
@@ -50,11 +49,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.toggleableState
+import androidx.compose.ui.state.ToggleableState
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.ui.platform.LocalDensity
-import ru.dikora.app.ui.theme.DikoraFilterChip
 import ru.dikora.app.ui.theme.stackDikoraSection
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -97,7 +102,7 @@ internal fun PersonalControlCenterScreen(
     onBack: () -> Unit,
     journalRepository: ru.dikora.app.data.journal.JournalRepository? = null
 ) {
-    var sectionKey by rememberSaveable { mutableStateOf(ControlSection.ALL.name) }
+    var sectionKey by rememberControlCenterSectionKey()
     val section = controlSectionFromKey(sectionKey)
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp)) {
         Spacer(Modifier.height(8.dp))
@@ -108,9 +113,7 @@ internal fun PersonalControlCenterScreen(
                 onBack = onBack
             )
         Spacer(Modifier.height(20.dp))
-        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            ControlSection.entries.forEach { option -> DikoraFilterChip(selected = section == option, onClick = { sectionKey = option.name }, label = { Text(option.label) }) }
-        }
+        ControlCenterSectionMenu(section, onSelect = { sectionKey = it.name })
         Spacer(Modifier.height(12.dp))
         if (section.includes(ControlSection.OVERVIEW)) CenterSection("Личный обзор") {
             if (journalRepository != null) {
@@ -562,12 +565,30 @@ internal fun PersonalControlCenterScreen(
         }
         Spacer(Modifier.height(18.dp))
         if (section.includes(ControlSection.SETTINGS)) CenterSection("Настройки приложения") {
-            Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+            val themeName = "Тема оформления"
+            val themeLabel = if (darkTheme) "Тёмная" else "Светлая"
+            Row(
+                modifier = Modifier.fillMaxWidth()
+                    .toggleable(value = darkTheme, onValueChange = onDarkThemeChange)
+                    .clearAndSetSemantics {
+                        // Publish one toggle; merging alone can export an Android description child.
+                        contentDescription = themeName
+                        stateDescription = themeLabel
+                        toggleableState = ToggleableState(darkTheme)
+                        role = Role.Switch
+                    }
+                    .padding(16.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
                 Column(Modifier.weight(1f)) {
-                    Text("Тема оформления", fontWeight = FontWeight.SemiBold)
-                    Text(if (darkTheme) "Тёмная" else "Светлая", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(themeName, fontWeight = FontWeight.SemiBold)
+                    Text(
+                        themeLabel,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
                 }
-                Switch(checked = darkTheme, onCheckedChange = onDarkThemeChange)
+                Switch(checked = darkTheme, onCheckedChange = null)
             }
             CenterRow("Версия приложения", version ?: "Не удалось определить", null)
         }
@@ -671,25 +692,31 @@ private fun YearReviewExportButton(review: ru.dikora.app.data.journal.YearReview
             busy = true
             scope.launch {
                 try {
-                    withContext(Dispatchers.IO) {
-                        val stream = context.contentResolver.openOutputStream(uri, "wt")
-                            ?: error("Output unavailable")
-                        stream.use { it.write(report.toByteArray(Charsets.UTF_8)) }
+                    val outcome = ru.dikora.app.data.journal.transferYearReview(
+                        report = report,
+                        writeOnIo = { write -> withContext(Dispatchers.IO) { write() } },
+                        openDestination = {
+                            context.contentResolver.openOutputStream(uri, "wt") ?: error("Output unavailable")
+                        },
+                        removeIncompleteDocument = {
+                            withContext(kotlinx.coroutines.NonCancellable + Dispatchers.IO) {
+                                ru.dikora.app.ui.components.deleteCurrentDocument(context, uri)
+                            }
+                        },
+                        reopenDestination = { context.contentResolver.openInputStream(uri) },
+                    )
+                    message = when (outcome) {
+                        ru.dikora.app.data.journal.YearReviewTransfer.Verified ->
+                            "Содержимое сохранённого отчёта проверено."
+                        ru.dikora.app.data.journal.YearReviewTransfer.ContentMismatch ->
+                            "Содержимое файла отличается от отчёта. Возможно, он неполный. Файл не удалён."
+                        ru.dikora.app.data.journal.YearReviewTransfer.Transferred ->
+                            "Данные отчёта переданы, но содержимое файла проверить не удалось."
+                        is ru.dikora.app.data.journal.YearReviewTransfer.Failed ->
+                            if (outcome.incompleteDocumentDeleted) "Не удалось сохранить отчёт; неполный файл удалён"
+                            else "Не удалось сохранить отчёт; проверь и удали неполный файл вручную"
                     }
-                    message = "Отчёт сохранён"
-                } catch (e: kotlinx.coroutines.CancellationException) {
-                    withContext(kotlinx.coroutines.NonCancellable + Dispatchers.IO) {
-                        ru.dikora.app.ui.components.deleteCurrentDocument(context, uri)
-                    }
-                    throw e
-                } catch (e: Exception) {
-                    val deleted = withContext(kotlinx.coroutines.NonCancellable + Dispatchers.IO) {
-                        ru.dikora.app.ui.components.deleteCurrentDocument(context, uri)
-                    }
-                    message = if (deleted) "Не удалось сохранить отчёт; неполный файл удалён"
-                    else "Не удалось сохранить отчёт; проверь и удали неполный файл вручную"
-                }
-                finally { busy = false }
+                } finally { busy = false }
             }
         }
     }

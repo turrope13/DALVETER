@@ -3,6 +3,8 @@ package ru.dikora.app.data.ai
 import java.io.File
 import java.io.InputStream
 import java.nio.file.Files
+import java.nio.file.attribute.FileTime
+import java.time.Instant
 import java.security.MessageDigest
 import org.junit.Assert.*
 import org.junit.Rule
@@ -37,6 +39,24 @@ class AiModelFileIntegrityTest {
             override fun read(buffer: ByteArray, offset: Int, length: Int): Int = 0
         }
         assertFalse(verifyModelContent(stalled, bytes.size.toLong(), hash))
+    }
+
+    @Test fun inspectionStampRetainsFilesystemPrecision() {
+        val file = folder.newFile("synthetic-stamp-only.gguf").apply { writeBytes(bytes) }
+        val path = file.toPath()
+        val second = 1_700_000_000L
+        Files.setLastModifiedTime(path, FileTime.from(Instant.ofEpochSecond(second, 101_000L)))
+        val firstTime = Files.getLastModifiedTime(path)
+        val first = requireNotNull(modelFileStamp(file))
+        assertEquals(first, modelFileStamp(file))
+
+        Files.setLastModifiedTime(path, FileTime.from(Instant.ofEpochSecond(second, 809_000L)))
+        val secondTime = Files.getLastModifiedTime(path)
+        val secondStamp = requireNotNull(modelFileStamp(file))
+        org.junit.Assume.assumeTrue("Temporary filesystem must expose sub-millisecond modification times",
+            firstTime != secondTime && firstTime.toMillis() == secondTime.toMillis())
+        assertEquals(first.modifiedMillis, secondStamp.modifiedMillis)
+        assertNotEquals("Inspections must compare full filesystem precision", first, secondStamp)
     }
 
     @Test fun symbolicLinksAndDirectoriesAreNotModelFiles() {

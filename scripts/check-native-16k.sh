@@ -20,7 +20,7 @@ while IFS= read -r -d '' library; do
         continue
     fi
     loads=0
-    while read -r kind offset address physical file_size memory_size rest; do
+    while read -r kind offset address _physical _file_size _memory_size rest; do
         [[ "$kind" == LOAD ]] || continue
         (( loads += 1 ))
         alignment=${rest##* }

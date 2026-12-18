@@ -38,6 +38,7 @@ import androidx.compose.material.icons.rounded.CalendarMonth
 import androidx.compose.material.icons.rounded.Cloud
 import androidx.compose.material.icons.rounded.ChevronLeft
 import androidx.compose.material.icons.rounded.ChevronRight
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.Explore
@@ -78,11 +79,16 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
@@ -136,15 +142,17 @@ import ru.dikora.app.data.planner.ExpeditionTemplate
 import ru.dikora.app.data.planner.PlannerTripType
 import ru.dikora.app.data.planner.activePlannerGearItems
 import ru.dikora.app.data.planner.visiblePlannerOutings
+import ru.dikora.app.data.planner.plannerPreparationNotice
 import ru.dikora.app.data.planner.reviewChecklist
 import ru.dikora.app.data.planner.compareTripDuration
 import java.text.SimpleDateFormat
 import java.time.Instant
 import java.time.LocalDate
-import java.time.LocalDateTime
 import java.time.YearMonth
 import java.time.ZoneId
 import java.time.ZoneOffset
+import ru.dikora.app.data.planner.plannerPickedCalendarDate
+import ru.dikora.app.data.planner.resolvePlannerLocalStart
 import java.util.Date
 import java.util.Locale
 import java.util.UUID
@@ -214,7 +222,9 @@ fun PlannerScreen(
     var deletingPlan by remember { mutableStateOf<PlannerPlan?>(null) }
     var startingPlan by remember { mutableStateOf<PlannerPlan?>(null) }
     var checklistEditor by remember { mutableStateOf<Pair<String, PlannerChecklistEntry>?>(null) }
-    var creatingChecklistKind by remember { mutableStateOf<Pair<String, PlannerChecklistKind>?>(null) }
+    var creatingChecklistDraft by rememberSaveable(stateSaver = checklistStringListSaver) {
+        mutableStateOf<List<String>>(emptyList())
+    }
     var deletingChecklistEntry by remember { mutableStateOf<Pair<String, PlannerChecklistEntry>?>(null) }
     var typeFilter by rememberSaveable { mutableStateOf<PlannerTripType?>(null) }
     var statusFilter by rememberSaveable { mutableStateOf<PlannerStatus?>(null) }
@@ -231,6 +241,7 @@ fun PlannerScreen(
     var calendarMonth by remember { mutableStateOf(YearMonth.now()) }
     var selectedCalendarDate by remember { mutableStateOf(LocalDate.now()) }
     var mutationInProgress by remember { mutableStateOf(false) }
+    var reloadInProgress by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     val snackbar = remember { SnackbarHostState() }
 
@@ -269,9 +280,32 @@ fun PlannerScreen(
         refreshFavorites()
     }
 
-    fun reload() { scope.launch { runCatching { refresh() }.onFailure { loadError = it.message ?: "Не удалось обновить Planner." } } }
+    fun reload() {
+        if (reloadInProgress || mutationInProgress) return
+        reloadInProgress = true
+        scope.launch {
+            try {
+                refresh()
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                loadError = error.message ?: "Не удалось обновить Planner."
+            } finally {
+                reloadInProgress = false
+            }
+        }
+    }
+
+    fun clearPreparationFilters() {
+        query = ""
+        gearKitFilterId = null
+        typeFilter = null
+        statusFilter = null
+        period = PlannerPeriod.ANY
+    }
+
     fun mutate(action: suspend () -> Unit, onSuccess: (() -> Unit)? = null) {
-        if (mutationInProgress) return
+        if (mutationInProgress || reloadInProgress) return
         mutationInProgress = true
         scope.launch {
             try {
@@ -397,9 +431,9 @@ fun PlannerScreen(
             is PlannerTripLinksLoadResult.Failure -> tripLinksLoadError = result.message
         }
     }
-    val today = LocalDate.now(ZoneId.systemDefault())
-    val now = System.currentTimeMillis()
     val zone = ZoneId.systemDefault()
+    val today = LocalDate.now(zone)
+    val now = System.currentTimeMillis()
     val basePlans = currentPlans.filter { gearKitFilterId == null || gearKitFilterId in it.gearKitIds }
         .filter { period == PlannerPeriod.ANY || plannerMatchesPeriod(it, period, today, zone) }
         .filter { typeFilter == null || it.type == typeFilter }
@@ -411,9 +445,9 @@ fun PlannerScreen(
         PlannerPlanSort.UPDATED -> basePlans.sortedWith(compareByDescending<PlannerPlan> { it.updatedAt }.thenBy { it.title.lowercase(Locale.ROOT) })
     }
     val preparationDataAvailable = gearError == null && gearPreparationError == null
-    val progressByPlanId = remember(preparationDataAvailable, currentPlans, gearKits, gearItems, gearPreparation) {
+    val progressByPlanId = remember(preparationDataAvailable, currentPlans, gearKits, gearItems, gearPreparation, zone, today) {
         if (preparationDataAvailable) {
-            val index = PlannerPreparationIndex(gearKits, gearItems, gearPreparation)
+            val index = PlannerPreparationIndex(gearKits, gearItems, gearPreparation, zone, today)
             currentPlans.groupBy { it.id }.mapNotNull { (id, rows) ->
                 rows.singleOrNull()?.takeIf { id.isNotBlank() }?.let { id to index.progress(it) }
             }.toMap()
@@ -423,7 +457,7 @@ fun PlannerScreen(
         if (favoriteStoreError != null && workspaceSection == PlannerWorkspaceSection.FAVORITES) workspaceSection = PlannerWorkspaceSection.ALL
     }
     val sectionPlans = when (workspaceSection) {
-        PlannerWorkspaceSection.UPCOMING -> filteredPlans.filter { it.startsAt >= now && it.status !in setOf(PlannerStatus.COMPLETED, PlannerStatus.CANCELLED) }
+        PlannerWorkspaceSection.UPCOMING -> filteredPlans.filter { plannerVisibleInUpcomingWorkspace(it, now) }
         PlannerWorkspaceSection.ALL -> filteredPlans
         PlannerWorkspaceSection.CALENDAR -> filteredPlans
         PlannerWorkspaceSection.PREPARATION -> filteredPlans.filter { plan ->
@@ -435,10 +469,16 @@ fun PlannerScreen(
         PlannerWorkspaceSection.FAVORITES -> if (favoriteReady) filteredPlans.filter { it.id in favoritePlanIds } else emptyList()
     }
     val plansByStatus = PlannerStatus.entries.associateWith { status -> currentPlans.count { it.status == status } }
-    val upcomingCount = currentPlans.count { it.startsAt >= now && it.status !in setOf(PlannerStatus.COMPLETED, PlannerStatus.CANCELLED) }
+    val currentAndUpcomingCount = currentPlans.count { plannerVisibleInUpcomingWorkspace(it, now) }
     val completedWithOutings = currentPlans.count { it.status == PlannerStatus.COMPLETED && plannerFactualOutingCount(it, liveOutings) > 0 }
     val plansWithoutPlace = currentPlans.count { it.placeId == null }
-    val plansWithIncompletePrep: Int? = if (preparationDataAvailable) currentPlans.count { it.status !in setOf(PlannerStatus.COMPLETED, PlannerStatus.CANCELLED) && progressByPlanId[it.id]?.hasIncomplete != false } else null
+    val plansWithIncompletePrep: Int? = if (plans != null && loadError == null && preparationDataAvailable) currentPlans.count { it.status !in setOf(PlannerStatus.COMPLETED, PlannerStatus.CANCELLED) && progressByPlanId[it.id]?.hasIncomplete != false } else null
+    val preparationFiltersActive = query.isNotBlank() || gearKitFilterId != null ||
+        period != PlannerPeriod.ANY || typeFilter != null || statusFilter != null
+    val preparationNotice = plannerPreparationNotice(
+        visible = sectionPlans.size,
+        unfilteredCount = plansWithIncompletePrep.takeUnless { placesError != null && query.isNotBlank() },
+    )
     val scheduleIndex = remember(currentPlans) { TripScheduleIndex(currentPlans) }
     val selectedPlan = currentPlans.singleOrNull { it.id == selectedPlanId }
 
@@ -453,7 +493,7 @@ fun PlannerScreen(
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = DikoraTokens.pageGutter), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
             PlannerWorkspaceSection.entries.forEach { section ->
                 val count = when (section) {
-                    PlannerWorkspaceSection.UPCOMING -> upcomingCount
+                    PlannerWorkspaceSection.UPCOMING -> currentAndUpcomingCount
                     PlannerWorkspaceSection.ALL -> currentPlans.size
                     PlannerWorkspaceSection.CALENDAR -> currentPlans.size
                     PlannerWorkspaceSection.PREPARATION -> plansWithIncompletePrep?.toString() ?: "?"
@@ -508,7 +548,7 @@ fun PlannerScreen(
             plans == null -> Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
                 if (loadError == null) CircularProgressIndicator() else Column(Modifier.padding(DikoraTokens.pageGutter)) {
                     Text(loadError.orEmpty(), color = MaterialTheme.colorScheme.error)
-                    TextButton(onClick = ::reload) { Text("Повторить") }
+                    TextButton(onClick = ::reload, enabled = !reloadInProgress) { Text("Повторить") }
                 }
             }
             else -> Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = DikoraTokens.pageGutter)) {
@@ -537,7 +577,7 @@ fun PlannerScreen(
                         }
                         BoxWithConstraints(Modifier.fillMaxWidth()) {
                             val columns = ru.dikora.app.ui.theme.dikoraGridColumns(maxWidth.value, LocalDensity.current.fontScale, 2)
-                            val metrics = listOf("Всего планов" to currentPlans.size.toString(), "Ближайшие" to upcomingCount.toString(),
+                            val metrics = listOf("Всего планов" to currentPlans.size.toString(), "Текущие и ближайшие" to currentAndUpcomingCount.toString(),
                                 "Завершённые" to (plansByStatus[PlannerStatus.COMPLETED] ?: 0).toString(), "Подготовка" to (averageProgress?.let { "$it%" } ?: "—"))
                             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 metrics.chunked(columns).forEach { group ->
@@ -556,7 +596,7 @@ fun PlannerScreen(
                             }
                         }
                         if (summaryExpanded) {
-                        Text("${currentPlans.size} планов · ${upcomingCount} ближайших · запланировано ${plansByStatus[PlannerStatus.PLANNED] ?: 0} · завершено ${plansByStatus[PlannerStatus.COMPLETED] ?: 0} · отменено ${plansByStatus[PlannerStatus.CANCELLED] ?: 0}", style = MaterialTheme.typography.bodySmall)
+                        Text("${currentPlans.size} планов · текущие и ближайшие: $currentAndUpcomingCount · запланировано ${plansByStatus[PlannerStatus.PLANNED] ?: 0} · завершено ${plansByStatus[PlannerStatus.COMPLETED] ?: 0} · отменено ${plansByStatus[PlannerStatus.CANCELLED] ?: 0}", style = MaterialTheme.typography.bodySmall)
                         Text("Черновики ${plansByStatus[PlannerStatus.DRAFT] ?: 0} · подготовка ${plansByStatus[PlannerStatus.PREPARING] ?: 0} · в процессе ${plansByStatus[PlannerStatus.IN_PROGRESS] ?: 0}", style = MaterialTheme.typography.bodySmall)
                         Text("${completedWithOutings} завершённых планов связаны с фактическими выездами · выездов JOURNAL: ${factualOutingIds.size}", style = MaterialTheme.typography.bodySmall)
                         Text("Без места: $plansWithoutPlace · ${plansWithIncompletePrep?.let { "с незавершённой подготовкой: $it" } ?: "прогресс подготовки неизвестен (GEAR или локальные отметки недоступны)"}${averageProgress?.let { " · средний прогресс: $it% (оценено $evaluatedPlans/${currentPlans.size})" }.orEmpty()}", style = MaterialTheme.typography.bodySmall)
@@ -565,6 +605,17 @@ fun PlannerScreen(
                     }
                 }
                 favoriteStoreError?.let { Text("Избранное недоступно: $it.", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall); TextButton(onClick = { scope.launch { refreshFavorites() } }, enabled = !favoriteBusy) { Text("Обновить избранное") } }
+                if (workspaceSection == PlannerWorkspaceSection.PREPARATION) {
+                    PlannerPreparationFeedback(
+                        notice = preparationNotice,
+                        canClearFilters = preparationFiltersActive,
+                        updating = reloadInProgress,
+                        canRetry = !mutationInProgress,
+                        onClearFilters = ::clearPreparationFilters,
+                        onRetry = ::reload,
+                        onAllPlans = { clearPreparationFilters(); workspaceSection = PlannerWorkspaceSection.ALL },
+                    )
+                }
                 if (workspaceSection == PlannerWorkspaceSection.CALENDAR) {
                     PlannerMonthCalendar(
                         month = calendarMonth,
@@ -583,18 +634,18 @@ fun PlannerScreen(
                             favoriteAvailable = favoriteReady && !favoriteBusy, onFavorite = { toggleFavorite(plan.id) }, onOpen = { selectedPlanId = plan.id })
                         Spacer(Modifier.height(8.dp))
                     }
-                } else if (sectionPlans.isEmpty()) {
+                } else if (sectionPlans.isEmpty() && workspaceSection != PlannerWorkspaceSection.PREPARATION) {
                     val (title, body) = when (workspaceSection) {
-                        PlannerWorkspaceSection.UPCOMING -> "Ближайших планов нет" to "Создай план и начни подготовку заранее."
+                        PlannerWorkspaceSection.UPCOMING -> "Нет текущих и ближайших планов" to "Создай план и начни подготовку заранее."
                         PlannerWorkspaceSection.ALL -> "Планов пока нет" to "Создай первую поездку — её можно будет подготовить и связать с фактическим выездом."
                         PlannerWorkspaceSection.CALENDAR -> "На эту дату планов нет" to "Выбери день в календаре."
-                        PlannerWorkspaceSection.PREPARATION -> "Незавершённых подготовок нет" to "Планы с открытыми задачами и неподготовленным снаряжением появятся здесь."
+                        PlannerWorkspaceSection.PREPARATION -> "Подготовка" to ""
                         PlannerWorkspaceSection.COMPLETED -> "Завершённых планов пока нет" to "Статус плана меняется вручную; фактические выезды JOURNAL не меняют его автоматически."
                         PlannerWorkspaceSection.CANCELLED -> "Отменённых планов пока нет" to "Здесь отображаются отменённые планы поездок."
                         PlannerWorkspaceSection.FAVORITES -> "Избранных планов пока нет" to "Добавляй планы в избранное значком сердца на карточке."
                     }
                     PlannerEmptyState(title, body)
-                } else {
+                } else if (sectionPlans.isNotEmpty()) {
                     if (workspaceSection == PlannerWorkspaceSection.PREPARATION) {
                         Text("РАБОЧАЯ ПОДГОТОВКА · ${sectionPlans.size} планов", modifier = Modifier.padding(top = 10.dp), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
                         Text(if (preparationDataAvailable) "Открой план, чтобы отмечать задачи, отдельные предметы и состав комплекта." else "Показаны активные планы: полный прогресс неизвестен, пока локальные данные GEAR и подготовки недоступны.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -618,7 +669,7 @@ fun PlannerScreen(
                 Spacer(Modifier.height(DikoraTokens.spaceSmall))
             }
         }
-        Button(onClick = { editingPlanId = null; showEditor = true }, enabled = plans != null && !mutationInProgress, modifier = Modifier.fillMaxWidth().padding(horizontal = DikoraTokens.pageGutter, vertical = 10.dp).heightIn(min = DikoraTokens.controlHeight), shape = DikoraTokens.controlRadius) {
+        Button(onClick = { editingPlanId = null; showEditor = true }, enabled = plans != null && !mutationInProgress && !reloadInProgress, modifier = Modifier.fillMaxWidth().padding(horizontal = DikoraTokens.pageGutter, vertical = 10.dp).heightIn(min = DikoraTokens.controlHeight), shape = DikoraTokens.controlRadius) {
             Icon(Icons.Rounded.Add, null); Spacer(Modifier.width(7.dp)); Text("Создать план")
         }
         SnackbarHost(hostState = snackbar, modifier = Modifier.align(Alignment.CenterHorizontally))
@@ -633,16 +684,31 @@ fun PlannerScreen(
     }
     if (showEditor && plans != null && (editingPlanId == null || editingPlan != null)) {
         val creationId = rememberSaveable { UUID.randomUUID().toString() }
+        val draftScope = plannerDraftScopeKey(editingPlanId, creationId)
+        var saveError by rememberScopedPlannerDraftValue<String?>(draftScope) { null }
         PlannerPlanEditorDialog(
             initial = editingPlan,
             places = places,
             kits = gearKits,
+            gearCatalogReady = gearError == null,
             initialStatus = editingPlan?.status ?: PlannerStatus.DRAFT,
+            draftScope = draftScope,
             onDismiss = { if (!mutationInProgress) showEditor = false },
-            saving = mutationInProgress,
+            saving = mutationInProgress || reloadInProgress,
+            saveError = saveError,
             onSave = { draft ->
+                saveError = null
                 var savedId: String? = null
-                mutate({ savedId = repository.save(draft, UUID.fromString(creationId)).getOrThrow().id }) {
+                mutate({
+                    try {
+                        savedId = repository.save(draft, UUID.fromString(creationId)).getOrThrow().id
+                    } catch (cancelled: CancellationException) {
+                        throw cancelled
+                    } catch (error: Exception) {
+                        saveError = error.message ?: "Не удалось сохранить план."
+                        throw error
+                    }
+                }) {
                     showEditor = false
                     selectedPlanId = savedId
                 }
@@ -681,7 +747,7 @@ fun PlannerScreen(
             onAskAi = { onAskAiAboutPlan(plan) },
             onSetTripLink = { type, targetId, linked -> changeTripLink(plan.id, type, targetId, linked) },
             onOpenWeather = { onOpenWeather(plan.id) },
-            mutationInProgress = mutationInProgress,
+            mutationInProgress = mutationInProgress || reloadInProgress,
             onDismiss = { selectedPlanId = null },
             onFavorite = { toggleFavorite(plan.id) },
             onOpenMapPlace = onOpenMapPlace,
@@ -694,7 +760,7 @@ fun PlannerScreen(
             onSaveResources = { profile, expected -> mutate({ repository.setResourceProfile(plan.id, profile, expected).getOrThrow() }) },
             onStart = { startingPlan = plan },
             onDelete = { deletingPlan = plan },
-            onAddEntry = { creatingChecklistKind = plan.id to it },
+            onAddEntry = { kind -> creatingChecklistDraft = listOf(plan.id, kind.name, UUID.randomUUID().toString()) },
             onToggleEntry = { entry, checked -> mutate({ repository.setChecklistCompleted(plan.id, entry.id, checked, entry).getOrThrow() }) },
             onEditEntry = { checklistEditor = plan.id to it },
             onDeleteEntry = { deletingChecklistEntry = plan.id to it },
@@ -718,9 +784,16 @@ fun PlannerScreen(
             }
         )
     }
-    creatingChecklistKind?.let { (ownerId, kind) ->
-        ChecklistEntryDialog(null, kind, onDismiss = { creatingChecklistKind = null }) { title ->
-            mutate({ repository.addChecklistEntry(ownerId, title, kind).getOrThrow() }) { creatingChecklistKind = null }
+    creatingChecklistDraft.takeIf { it.size == 3 }?.let { (ownerId, kindName, creationId) ->
+        val kind = PlannerChecklistKind.entries.singleOrNull { it.name == kindName }
+        if (kind != null && currentPlans.count { it.id == ownerId } == 1) {
+            androidx.compose.runtime.key(creationId) {
+                ChecklistEntryDialog(null, kind, onDismiss = { creatingChecklistDraft = emptyList() }) { title ->
+                    mutate({ repository.addChecklistEntry(ownerId, title, kind, creationId).getOrThrow() }) {
+                        creatingChecklistDraft = emptyList()
+                    }
+                }
+            }
         }
     }
     checklistEditor?.let { (ownerId, entry) ->
@@ -758,6 +831,12 @@ fun PlannerScreen(
                     prep?.let {
                         if (it.missingGearCount > 0 || it.unresolvedKitCount > 0)
                             append("\nНедоступные предметы: ${it.missingGearCount}; недоступные или неоднозначные комплекты: ${it.unresolvedKitCount}.")
+                        if (it.repairGearCount > 0)
+                            append("\nТребуют ремонта: ${it.repairGearCount}.")
+                        if (it.wornGearCount > 0)
+                            append("\nПроверить изношенное снаряжение: ${it.wornGearCount}.")
+                        if (it.dateReviewGearCount > 0)
+                            append("\nПроверить сроки годности или обслуживания: ${it.dateReviewGearCount}.")
                     }
                     if (openTasks > 0 || prep?.hasIncomplete == true) {
                         append("\n\nПодготовка ещё не завершена: $openTasks пунктов чек-листа не выполнено")
@@ -797,7 +876,7 @@ fun PlannerScreen(
 }
 
 @Composable
-private fun PlannerPlanCard(
+internal fun PlannerPlanCard(
     plan: PlannerPlan,
     places: List<PlaceEntry>,
     liveOutings: List<PlannerOutingSummary>,
@@ -812,33 +891,41 @@ private fun PlannerPlanCard(
     Card(shape = DikoraTokens.cardRadiusLarge, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)) {
         Column(Modifier.fillMaxWidth()) {
-            DikoraAssetImage(assetPath = "images/planner_hero.jpg", contentDescription = null,
-                modifier = Modifier.fillMaxWidth().height(96.dp).clickable(onClick = onOpen), shape = DikoraTokens.cardRadiusLarge, maxEdge = 640)
-            Column(Modifier.fillMaxWidth().padding(14.dp)) {
-            Column(Modifier.fillMaxWidth().clickable(onClick = onOpen)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(plan.type.label.uppercase(Locale("ru")), modifier = Modifier.weight(1f), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold, letterSpacing = 0.8.sp)
-                    Text(plan.status.label, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    IconButton(onClick = onFavorite, enabled = favoriteAvailable, modifier = Modifier.size(DikoraTokens.touchTarget)) {
-                        Icon(if (favorite) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder, contentDescription = if (favorite) "Убрать из избранного" else "В избранное", tint = if (favorite) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
+            Column(
+                Modifier.fillMaxWidth().clickable(
+                    onClickLabel = "Открыть план",
+                    role = Role.Button,
+                    onClick = onOpen
+                )
+            ) {
+                DikoraAssetImage(assetPath = "images/planner_hero.jpg", contentDescription = null,
+                    modifier = Modifier.fillMaxWidth().height(96.dp), shape = DikoraTokens.cardRadiusLarge, maxEdge = 640)
+                Column(Modifier.fillMaxWidth().padding(start = 14.dp, top = 14.dp, end = 14.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(plan.type.label.uppercase(Locale("ru")), modifier = Modifier.weight(1f), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold, letterSpacing = 0.8.sp)
+                        Text(plan.status.label, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        IconButton(onClick = onFavorite, enabled = favoriteAvailable, modifier = Modifier.size(DikoraTokens.touchTarget)) {
+                            Icon(if (favorite) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder, contentDescription = if (favorite) "Убрать из избранного" else "В избранное", tint = if (favorite) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
                     }
-                }
-                Text(plan.title, modifier = Modifier.padding(top = 5.dp), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                Text("${formatPlannerDate(plan.startsAt)} · ${formatDuration(plan.durationMinutes)}", modifier = Modifier.padding(top = 4.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                placeName?.let {
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Rounded.Place, contentDescription = null, modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.primary)
-                        Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(plan.title, modifier = Modifier.padding(top = 5.dp), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    Text("${formatPlannerDate(plan.startsAt)} · ${formatDuration(plan.durationMinutes)}", modifier = Modifier.padding(top = 4.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    placeName?.let {
+                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Icon(Icons.Rounded.Place, contentDescription = null, modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.primary)
+                            Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
                     }
+                    PlannerPreparationPanel(progress)
+                    PlannerInsightsPanel(plan, conflictCount)
+                    val outingCount = visiblePlannerOutings(plan, liveOutings).size
+                    if (outingCount > 0) Text("Фактических выездов: $outingCount", modifier = Modifier.padding(top = 4.dp), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
                 }
-                PlannerPreparationPanel(progress)
-                PlannerInsightsPanel(plan, conflictCount)
-                val outingCount = visiblePlannerOutings(plan, liveOutings).size
-                if (outingCount > 0) Text("Фактических выездов: $outingCount", modifier = Modifier.padding(top = 4.dp), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
             }
-            LocalExportButton(
-                request = ru.dikora.app.data.export.LocalExportRequest("PLANNER", "PLAN", plan.id, "PLANNER-${plan.title}")
-            )
+            Box(Modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, bottom = 14.dp)) {
+                LocalExportButton(
+                    request = ru.dikora.app.data.export.LocalExportRequest("PLANNER", "PLAN", plan.id, "PLANNER-${plan.title}")
+                )
             }
         }
     }
@@ -927,9 +1014,12 @@ private fun PlannerPlanDetailsDialog(
     val filteredGearItems = remember(items, gearSearch) {
         ru.dikora.app.data.gear.filterGear(ru.dikora.app.data.gear.confirmedGearById(items).values.toList(), query = gearSearch)
     }
-    val gearReviewDate = ru.dikora.app.data.gear.gearTripReviewDate(plan.startsAt, plan.durationMinutes, java.time.ZoneId.systemDefault())
-    val tripGearAttention = remember(items, tripPacking, gearReviewDate) {
-        gearReviewDate?.let { ru.dikora.app.data.gear.reviewGearAttention(items, tripPacking.itemIds, it) }.orEmpty()
+    val gearZone = ZoneId.systemDefault()
+    val gearToday = LocalDate.now(gearZone)
+    val gearReviewDate = ru.dikora.app.data.gear.gearTripReviewDate(plan.startsAt, plan.durationMinutes, gearZone)
+    val gearReviewThrough = maxOf(gearToday, gearReviewDate ?: gearToday)
+    val tripGearAttention = remember(items, tripPacking, gearReviewThrough) {
+        ru.dikora.app.data.gear.reviewGearAttention(items, tripPacking.itemIds, gearReviewThrough)
     }
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -1063,7 +1153,7 @@ private fun PlannerPlanDetailsDialog(
                 }
                 if (gearError == null && preparationError == null && (tripPacking.itemIds.isNotEmpty() || tripPacking.unresolvedKitIds.isNotEmpty())) {
                     Text("Проверка снаряжения к завершению поездки", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-                    if (gearReviewDate == null) Text("Дата завершения не определена; проверка сроков недоступна.", color = MaterialTheme.colorScheme.error)
+                    if (gearReviewDate == null) Text("Дата завершения не определена; сроки проверены только на сегодня.", color = MaterialTheme.colorScheme.error)
                     if (tripPacking.unresolvedKitIds.isNotEmpty()) Text("Недоступные комплекты: ${tripPacking.unresolvedKitIds.size}", color = MaterialTheme.colorScheme.error)
                     if (tripGearAttention.isEmpty() && gearReviewDate != null && tripPacking.unresolvedKitIds.isEmpty()) Text("По сохранённым данным замечаний нет; это не подтверждает исправность.", style = MaterialTheme.typography.bodySmall)
                     tripGearAttention.take(8).forEach { line ->
@@ -1402,13 +1492,17 @@ private fun PlannerPlanEditorDialog(
     initial: PlannerPlan?,
     places: List<PlaceEntry>,
     kits: List<GearKit>,
+    gearCatalogReady: Boolean,
     initialStatus: PlannerStatus,
+    draftScope: String,
     saving: Boolean,
+    saveError: String?,
     onDismiss: () -> Unit,
     onSave: (PlannerPlanDraft) -> Unit
 ) {
-    val expectedUpdatedAt = rememberSaveable(initial?.id) { initial?.updatedAt ?: 0L }.takeIf { it > 0L }
-    val fields = rememberPlannerPlanEditorFields(initial, initialStatus)
+    val expectedRevision by rememberScopedPlannerDraftValue(draftScope) { initial?.updatedAt ?: 0L }
+    val expectedUpdatedAt = expectedRevision.takeIf { it > 0L }
+    val fields = rememberPlannerPlanEditorFields(initial, initialStatus, draftScope)
     var title by fields.title
     var type by fields.type
     var startsAt by fields.startsAt
@@ -1423,12 +1517,22 @@ private fun PlannerPlanEditorDialog(
     var showStatusMenu by remember { mutableStateOf(false) }
     var showDatePicker by remember { mutableStateOf(false) }
     var showTimePicker by remember { mutableStateOf(false) }
-    val parsedMinutes = durationMinutes.toIntOrNull()?.takeIf { it in 1..525_600 }
+    val parsedMinutes = durationMinutes.takeIf { raw ->
+        raw.length in 1..6 && raw.all { it in '0'..'9' }
+    }?.toIntOrNull()?.takeIf { it in 1..525_600 }
     val valid = title.isNotBlank() && parsedMinutes != null
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(if (initial == null) "Новый план" else "Редактировать план", fontWeight = FontWeight.Bold) },
+        title = {
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(if (initial == null) "Новый план" else "Редактировать план", fontWeight = FontWeight.Bold)
+                saveError?.let {
+                    Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall,
+                        modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+                }
+            }
+        },
         text = {
             Column(Modifier.heightIn(max = 590.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (initial == null) {
@@ -1460,10 +1564,14 @@ private fun PlannerPlanEditorDialog(
                 }
                 OutlinedTextField(
                     value = durationMinutes,
-                    onValueChange = { durationMinutes = it.filter(Char::isDigit).take(6) },
+                    // Keep invalid pasted input and one overflow character rather than changing its value.
+                    onValueChange = { durationMinutes = it.take(7) },
                     label = { Text("Продолжительность, минут") },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                    isError = durationMinutes.isNotBlank() && parsedMinutes == null,
+                    isError = durationMinutes.isNotEmpty() && parsedMinutes == null,
+                    supportingText = if (durationMinutes.isNotEmpty() && parsedMinutes == null) {
+                        { Text("Введите целое число от 1 до 525 600 без знаков и дробной части.") }
+                    } else null,
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -1503,13 +1611,8 @@ private fun PlannerPlanEditorDialog(
                         PlannerStatus.entries.forEach { option -> DropdownMenuItem(text = { Text(option.label) }, onClick = { status = option; showStatusMenu = false }) }
                     }
                 }
-                Text("Комплекты GEAR", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
-                if (kits.isEmpty()) Text("Доступных комплектов GEAR нет.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                kits.forEach { kit ->
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Checkbox(checked = kit.id in selectedKitIds, onCheckedChange = { checked -> selectedKitIds = ArrayList(if (checked) selectedKitIds + kit.id else selectedKitIds - kit.id) })
-                        Text("${kit.name} · ${kit.itemIds.size} предметов", style = MaterialTheme.typography.bodySmall)
-                    }
+                PlannerKitLinkEditor(kits, selectedKitIds, catalogReady = gearCatalogReady, saving = saving) {
+                    selectedKitIds = ArrayList(it)
                 }
             }
         },
@@ -1528,44 +1631,155 @@ private fun PlannerPlanEditorDialog(
         dismissButton = { TextButton(onClick = onDismiss, enabled = !saving) { Text("Отмена") } }
     )
     if (showDatePicker) {
-        val localDate = Instant.ofEpochMilli(startsAt).atZone(ZoneId.systemDefault()).toLocalDate()
-        val state = rememberDatePickerState(initialSelectedDateMillis = localDate.atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli())
+        val zone = remember { ZoneId.systemDefault() }
+        val localStart = Instant.ofEpochMilli(startsAt).atZone(zone)
+        val state = rememberDatePickerState(initialSelectedDateMillis = localStart.toLocalDate().atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli())
+        var rejectedDate by remember { mutableStateOf<Long?>(null) }
         DatePickerDialog(
             onDismissRequest = { showDatePicker = false },
             confirmButton = { TextButton(onClick = {
-                state.selectedDateMillis?.let { selected ->
-                    val day = Instant.ofEpochMilli(selected).atZone(ZoneOffset.UTC).toLocalDate()
-                    val time = Instant.ofEpochMilli(startsAt).atZone(ZoneId.systemDefault()).toLocalTime()
-                    startsAt = LocalDateTime.of(day, time).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
+                val selected = state.selectedDateMillis ?: return@TextButton
+                val resolved = resolvePlannerLocalStart(plannerPickedCalendarDate(selected), localStart.toLocalTime(), zone, startsAt)
+                if (resolved == null) {
+                    rejectedDate = selected
+                } else {
+                    startsAt = resolved
+                    showDatePicker = false
                 }
-                showDatePicker = false
-            }) { Text("Готово") } },
+            }, enabled = state.selectedDateMillis != null) { Text("Готово") } },
             dismissButton = { TextButton(onClick = { showDatePicker = false }) { Text("Отмена") } }
-        ) { DatePicker(state = state) }
+        ) {
+            DatePicker(state = state)
+            if (rejectedDate != null && rejectedDate == state.selectedDateMillis) {
+                Text("Такого времени в выбранную дату нет из-за перевода часов. Выберите другую дату или сначала измените время.",
+                    modifier = Modifier.padding(horizontal = 16.dp), color = MaterialTheme.colorScheme.error)
+            }
+        }
     }
     if (showTimePicker) {
-        val time = Instant.ofEpochMilli(startsAt).atZone(ZoneId.systemDefault()).toLocalTime()
-        val state = rememberTimePickerState(initialHour = time.hour, initialMinute = time.minute, is24Hour = true)
+        val zone = remember { ZoneId.systemDefault() }
+        val localStart = Instant.ofEpochMilli(startsAt).atZone(zone)
+        val state = rememberTimePickerState(initialHour = localStart.hour, initialMinute = localStart.minute, is24Hour = true)
+        val pickedMinute = state.hour * 60 + state.minute
+        var rejectedMinute by remember { mutableStateOf<Int?>(null) }
         AlertDialog(
-            onDismissRequest = { showTimePicker = false }, title = { Text("Время начала") }, text = { TimePicker(state = state) },
+            onDismissRequest = { showTimePicker = false },
+            title = { Text("Время начала") },
+            text = {
+                Column {
+                    TimePicker(state = state)
+                    if (rejectedMinute == pickedMinute) {
+                        Text("Такого местного времени нет из-за перевода часов. Выберите другое время.",
+                            color = MaterialTheme.colorScheme.error)
+                    }
+                }
+            },
             confirmButton = { TextButton(onClick = {
-                val date = Instant.ofEpochMilli(startsAt).atZone(ZoneId.systemDefault()).toLocalDate()
-                startsAt = LocalDateTime.of(date, java.time.LocalTime.of(state.hour, state.minute)).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
-                showTimePicker = false
+                // The picker only displays minutes. Confirming the shown minute is not a timestamp edit.
+                if (state.hour == localStart.hour && state.minute == localStart.minute) {
+                    showTimePicker = false
+                    return@TextButton
+                }
+                val time = java.time.LocalTime.of(state.hour, state.minute)
+                val resolved = resolvePlannerLocalStart(localStart.toLocalDate(), time, zone, startsAt)
+                if (resolved == null) {
+                    rejectedMinute = pickedMinute
+                } else {
+                    startsAt = resolved
+                    showTimePicker = false
+                }
             }) { Text("Готово") } },
             dismissButton = { TextButton(onClick = { showTimePicker = false }) { Text("Отмена") } }
         )
     }
 }
 
+// Extracted so the equipment controls can be verified without Robolectric's dialog window.
+@Composable
+internal fun PlannerKitLinkEditor(
+    kits: List<GearKit>,
+    selectedKitIds: List<String>,
+    catalogReady: Boolean,
+    saving: Boolean,
+    onSelectionChanged: (List<String>) -> Unit
+) {
+    Text("Комплекты GEAR", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+    if (!catalogReady) {
+        Text("Комплекты не проверены. Связи не сброшены.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        return
+    }
+    // Match the details/packing rule: only one distinct row may resolve a stable ID.
+    val rowsById = kits.distinct().filter { it.id.isNotBlank() }.groupBy { it.id }
+    val available = rowsById.values.mapNotNull { it.singleOrNull() }
+    if (available.isEmpty()) Text("Доступных комплектов GEAR нет.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    available.forEach { kit ->
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Checkbox(
+                checked = kit.id in selectedKitIds,
+                enabled = !saving,
+                onCheckedChange = { checked -> onSelectionChanged(if (checked) selectedKitIds + kit.id else selectedKitIds - kit.id) }
+            )
+            Text("${kit.name} · ${kit.itemIds.size} предметов", style = MaterialTheme.typography.bodySmall)
+        }
+    }
+    selectedKitIds.distinct().filter { rowsById[it]?.size != 1 }.forEach { id ->
+        val status = if (id in rowsById) "Комплект неоднозначен" else "Комплект недоступен"
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                "$status · $id",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.error,
+                modifier = Modifier.weight(1f),
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
+            IconButton(onClick = { onSelectionChanged(selectedKitIds - id) }, enabled = !saving) {
+                Icon(Icons.Rounded.Close, contentDescription = "Убрать связь с комплектом $id")
+            }
+        }
+    }
+}
+
+private val checklistStringListSaver = listSaver<List<String>, String>(
+    save = { it },
+    restore = { it.toList() }
+)
+
 @Composable
 private fun ChecklistEntryDialog(initial: PlannerChecklistEntry?, kind: PlannerChecklistKind, onDismiss: () -> Unit, onSave: (String) -> Unit) {
-    var title by remember(initial?.id) { mutableStateOf(initial?.title.orEmpty()) }
+    val maxDraftLength = 1024
+    // Only new titles go into the Activity Bundle. Existing titles remain readable.
+    var savedDraft by rememberSaveable(stateSaver = checklistStringListSaver) {
+        mutableStateOf(listOf("", "accepted"))
+    }
+    var editedTitle by remember(initial?.id) { mutableStateOf(initial?.title.orEmpty()) }
+    val newTitle = savedDraft[0]
+    val inputRejected = initial == null && savedDraft[1] == "rejected"
+    val title = if (initial == null) newTitle else editedTitle
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(if (initial == null) if (kind == PlannerChecklistKind.TASK) "Новая задача" else "Нужная вещь" else "Изменить пункт") },
-        text = { OutlinedTextField(value = title, onValueChange = { title = it }, label = { Text("Название") }, singleLine = true, modifier = Modifier.fillMaxWidth()) },
-        confirmButton = { TextButton(enabled = title.isNotBlank(), onClick = { onSave(title.trim()) }) { Text("Сохранить") } },
+        text = {
+            OutlinedTextField(
+                value = title,
+                onValueChange = { input ->
+                    if (initial != null) editedTitle = input
+                    else if (input.length > maxDraftLength) {
+                        savedDraft = listOf(newTitle, "rejected")
+                    } else if (input != newTitle) {
+                        savedDraft = listOf(input, "accepted")
+                    }
+                },
+                label = { Text("Название") },
+                isError = inputRejected,
+                supportingText = if (inputRejected) {
+                    { Text("Слишком длинный текст (максимум 1024). Он не принят. Измени название.") }
+                } else null,
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth()
+            )
+        },
+        confirmButton = { TextButton(enabled = title.isNotBlank() && !inputRejected, onClick = { onSave(title.trim()) }) { Text("Сохранить") } },
         dismissButton = { TextButton(onClick = onDismiss) { Text("Отмена") } }
     )
 }

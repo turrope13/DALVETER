@@ -83,7 +83,8 @@ class SafetyRepository(private val storage: SafetyStorage) {
         require(clean.isNotEmpty()) { "Укажи название пункта." }
         val group = snapshot.checklists.singleOrNull { it.kind == kind } ?: error("Чек-лист не найден.")
         val item = SafetyChecklistItem(title = clean)
-        snapshot.copy(checklists = snapshot.checklists.map { if (it.kind == kind) it.copy(items = it.items + item) else it }) to item
+        val changed = group.copy(items = group.items + item)
+        snapshot.copy(checklists = snapshot.checklists.map { if (it.kind == kind) changed else it }) to item
     }
 
     fun updateChecklistItem(kind: SafetyChecklistKind, itemId: String, title: String, expected: SafetyChecklistItem? = null): Result<Unit> = mutate { snapshot ->
@@ -102,6 +103,11 @@ class SafetyRepository(private val storage: SafetyStorage) {
         require(expected == null || group.items.single { it.id == itemId } == expected) { "Пункт изменился. Обнови данные." }
         val changed = group.copy(items = group.items.filterNot { it.id == itemId })
         snapshot.copy(checklists = snapshot.checklists.map { if (it.kind == kind) changed else it }) to Unit
+    }
+
+    fun addBackupRouteChecklistItems(expected: List<SafetyChecklistGroup>): Result<Unit> = mutate { snapshot ->
+        require(snapshot.checklists == expected) { "Чек-листы изменились. Обнови данные." }
+        snapshot.copy(checklists = withBackupRouteChecklistItems(snapshot.checklists)) to Unit
     }
 
     fun restoreDefaultChecklists(expected: List<SafetyChecklistGroup>? = null): Result<Unit> = mutate { snapshot ->

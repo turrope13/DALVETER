@@ -66,14 +66,16 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import ru.dikora.app.data.community.CommunityEditorDraftBaseline
 import ru.dikora.app.data.community.CommunityDraft
 import ru.dikora.app.data.community.CommunityDraftSort
 import ru.dikora.app.data.community.matchesCommunityDraft
+import ru.dikora.app.data.community.CommunityDraftStatusFilter
+import ru.dikora.app.data.community.matchesCommunityDraftStatus
 import ru.dikora.app.data.community.sortCommunityDrafts
 import ru.dikora.app.data.community.communityCoordinatePattern
 import ru.dikora.app.data.community.communityDraftContainsCoordinates
@@ -106,7 +108,6 @@ private enum class CommunitySection(val title: String) {
     THEMES("Тематические подборки"), RULES("Правила"), PRIVACY("Приватность")
 }
 
-private enum class CommunityDraftStatusFilter(val label: String) { ALL("Все локальные"), DRAFT("Черновики"), READY("Подготовлено") }
 private enum class CommunityDraftPeriod(val label: String) { ANY("Любая дата"), LAST_7_DAYS("7 дней"), LAST_30_DAYS("30 дней"), CURRENT_YEAR("Этот год") }
 private enum class CommunityPhotoTarget { PROFILE, DRAFT }
 
@@ -141,23 +142,33 @@ fun CommunityScreen(
     var region by remember { mutableStateOf("") }
     var interests by remember { mutableStateOf(setOf<CommunityInterest>()) }
     var profileVisibility by remember { mutableStateOf(CommunityProfileVisibility.DEVICE_ONLY) }
-    var editorOpen by remember { mutableStateOf(false) }
-    var editorDraft by remember { mutableStateOf<CommunityDraft?>(null) }
     var editorPhotos by remember { mutableStateOf<List<String>>(emptyList()) }
-    var editorSaveState by remember { mutableStateOf("") }
-    var editorSaveRevision by remember { mutableIntStateOf(0) }
     var pendingPhotoDiscards by remember { mutableStateOf<Set<String>>(emptySet()) }
+    var photoTarget by remember { mutableStateOf<CommunityPhotoTarget?>(null) }
+    var draftPhotoCopies by remember { mutableIntStateOf(0) }
+    val editorSession = rememberCommunityEditorSession {
+        editorPhotos.isEmpty() && pendingPhotoDiscards.isEmpty() && photoTarget == null && draftPhotoCopies == 0
+    }
+    var editorOpen by editorSession.open
+    var editorDraft by editorSession.draft
+    var editorBaseline by editorSession.baseline
+    var editorSaveState by remember {
+        mutableStateOf(if (editorSession.recoveringText) "Текст восстановлен в редакторе · сохранение не повторялось" else "")
+    }
+    var editorSaveRevision by remember { mutableIntStateOf(0) }
     val draftWriteMutex = remember { Mutex() }
     var previewDraft by remember { mutableStateOf<CommunityDraft?>(null) }
     var deleteDraft by remember { mutableStateOf<CommunityDraft?>(null) }
     var reportDialog by remember { mutableStateOf(false) }
     var pendingBlockedTopic by remember { mutableStateOf("") }
     var screenError by remember { mutableStateOf<String?>(null) }
-    var photoTarget by remember { mutableStateOf<CommunityPhotoTarget?>(null) }
 
     LaunchedEffect(initialOutingId, snapshot) {
         if (initialOutingId != null && snapshot != null) {
-            editorDraft = CommunityDraft(outingId = initialOutingId)
+            val draft = CommunityDraft(outingId = initialOutingId)
+            editorDraft = draft
+            editorSession.recoveringText = false
+            editorBaseline = CommunityEditorDraftBaseline(draft.id, null)
             editorPhotos = emptyList()
             pendingPhotoDiscards = emptySet()
             editorSaveState = "Новый материал ещё не сохранён"
@@ -174,6 +185,8 @@ fun CommunityScreen(
             screenError = "Черновик COMMUNITY больше не найден. Сохранённая запись не изменена."
         } else {
             editorDraft = target
+            editorSession.recoveringText = false
+            editorBaseline = CommunityEditorDraftBaseline(target.id, target)
             editorPhotos = target.photoFileNames
             pendingPhotoDiscards = emptySet()
             editorSaveState = "Сохранено на устройстве"
@@ -209,33 +222,43 @@ fun CommunityScreen(
     val photoPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         val target = photoTarget
         photoTarget = null
-        if (uri != null && target != null) scope.launch {
-            val copied = withContext(Dispatchers.IO) { repository.addPhoto(uri) }
-            if (copied.isFailure) {
-                screenError = copied.exceptionOrNull()?.message ?: "Не удалось добавить фото."
-            } else {
-                val fileName = copied.getOrThrow()
-                when (target) {
-                    CommunityPhotoTarget.PROFILE -> {
-                        val current = snapshot?.profile
-                        if (current == null) {
-                            screenError = "Профиль недоступен. Выбранное фото оставлено в локальном хранилище и не прикреплено."
-                        } else {
-                            val result = withContext(Dispatchers.IO) { repository.saveProfile(current.copy(avatarFileName = fileName)) }
-                            applyCommunityWrite(result, { updated -> snapshot = updated }, { screenError = "$it Выбранный файл сохранён и не удалён; повторно прочитай профиль перед новой попыткой." })
+        if (uri != null && target != null) {
+            if (target == CommunityPhotoTarget.DRAFT) draftPhotoCopies++
+            scope.launch {
+                try {
+                    val copied = withContext(Dispatchers.IO) { repository.addPhoto(uri) }
+                    if (copied.isFailure) {
+                        screenError = copied.exceptionOrNull()?.message ?: "Не удалось добавить фото."
+                    } else {
+                        val fileName = copied.getOrThrow()
+                        when (target) {
+                            CommunityPhotoTarget.PROFILE -> {
+                                val current = snapshot?.profile
+                                if (current == null) {
+                                    screenError = "Профиль недоступен. Выбранное фото оставлено в локальном хранилище и не прикреплено."
+                                } else {
+                                    val result = withContext(Dispatchers.IO) { repository.saveProfile(current.copy(avatarFileName = fileName)) }
+                                    applyCommunityWrite(result, { updated -> snapshot = updated }, { screenError = "$it Выбранный файл сохранён и не удалён; повторно прочитай профиль перед новой попыткой." })
+                                }
+                            }
+                            CommunityPhotoTarget.DRAFT -> {
+                                if (editorOpen && editorPhotos.size < CommunityPhotoStore.MAX_PHOTOS_PER_DRAFT) editorPhotos = (editorPhotos + fileName).distinct()
+                                else withContext(Dispatchers.IO) { repository.discardUnreferencedPhoto(fileName) }
+                            }
                         }
                     }
-                    CommunityPhotoTarget.DRAFT -> {
-                        if (editorOpen && editorPhotos.size < CommunityPhotoStore.MAX_PHOTOS_PER_DRAFT) editorPhotos = (editorPhotos + fileName).distinct()
-                        else withContext(Dispatchers.IO) { repository.discardUnreferencedPhoto(fileName) }
-                    }
+                } finally {
+                    if (target == CommunityPhotoTarget.DRAFT) draftPhotoCopies--
                 }
             }
         }
     }
 
     fun openNewDraft() {
-        editorDraft = CommunityDraft()
+        val draft = CommunityDraft()
+        editorDraft = draft
+        editorSession.recoveringText = false
+        editorBaseline = CommunityEditorDraftBaseline(draft.id, null)
         editorPhotos = emptyList()
         pendingPhotoDiscards = emptySet()
         editorSaveState = "Новый материал ещё не сохранён"
@@ -244,6 +267,8 @@ fun CommunityScreen(
     }
     fun openEditDraft(draft: CommunityDraft) {
         editorDraft = draft
+        editorSession.recoveringText = false
+        editorBaseline = CommunityEditorDraftBaseline(draft.id, draft)
         editorPhotos = draft.photoFileNames
         pendingPhotoDiscards = emptySet()
         editorSaveState = "Сохранено на устройстве"
@@ -255,6 +280,7 @@ fun CommunityScreen(
         editorSaveRevision++
         editorOpen = false
         editorDraft = null
+        editorBaseline = null
         editorPhotos = emptyList()
         pendingPhotoDiscards = emptySet()
         screenError = null
@@ -272,22 +298,30 @@ fun CommunityScreen(
         }
     }
     fun autoSaveEditorDraft(draft: CommunityDraft) {
+        val baseline = editorBaseline?.takeIf { it.draftId == draft.id } ?: return
         if (!editorOpen || editorDraft?.id != draft.id) return
         val revision = ++editorSaveRevision
         editorSaveState = "Сохраняю локально…"
         scope.launch {
             draftWriteMutex.withLock {
-                if (revision != editorSaveRevision || !editorOpen) return@withLock
-                val saved = withContext(Dispatchers.IO) { repository.saveDraft(draft) }
-                if (revision != editorSaveRevision || !editorOpen) return@withLock
+                if (revision != editorSaveRevision || !editorOpen || editorBaseline !== baseline) return@withLock
+                val saved = withContext(Dispatchers.IO) { repository.saveEditorDraft(draft, baseline.committed) }
+                if (!editorOpen || editorBaseline !== baseline) return@withLock
+                // A completed write may be superseded in the UI but is still this session's next baseline.
+                val confirmed = baseline.observeConfirmed(saved)
+                if (revision != editorSaveRevision) return@withLock
                 when (saved) {
                     is CommunityWriteResult.Failure -> {
                         screenError = saved.message
-                        editorSaveState = "Не сохранено · изменения остаются в редакторе"
+                        editorSaveState = if (saved.uncertain) {
+                            "Автосохранение не подтверждено · изменения пока в редакторе"
+                        } else {
+                            "Не сохранено · изменения остаются в редакторе"
+                        }
                     }
                     is CommunityWriteResult.Saved -> {
                         snapshot = saved.snapshot
-                        editorDraft = saved.snapshot.drafts.singleOrNull { it.id == draft.id } ?: draft
+                        editorDraft = confirmed ?: draft
                         editorSaveState = "Автосохранено на устройстве"
                         screenError = null
                         val cleanup = pendingPhotoDiscards
@@ -299,19 +333,29 @@ fun CommunityScreen(
         }
     }
     fun saveEditorDraft(draft: CommunityDraft, prepare: Boolean, photoConfirmed: Boolean, coordinatesConfirmed: Boolean) {
+        val baseline = editorBaseline?.takeIf { it.draftId == draft.id } ?: return
+        if (!editorOpen) return
         val revision = ++editorSaveRevision
         editorSaveState = "Сохраняю локально…"
         scope.launch {
             draftWriteMutex.withLock {
-                val saved = withContext(Dispatchers.IO) { repository.saveDraft(draft.copy(photoFileNames = editorPhotos)) }
+                if (!editorOpen || editorBaseline !== baseline) return@withLock
+                val forSave = draft.copy(photoFileNames = editorPhotos)
+                val saved = withContext(Dispatchers.IO) { repository.saveEditorDraft(forSave, baseline.committed) }
+                if (!editorOpen || editorBaseline !== baseline) return@withLock
+                val confirmed = baseline.observeConfirmed(saved)
                 if (revision != editorSaveRevision) return@withLock
                 if (saved is CommunityWriteResult.Failure) {
                     screenError = saved.message
-                    editorSaveState = "Не сохранено · исходные данные оставлены без изменений"
+                    editorSaveState = if (saved.uncertain) {
+                        "Не удалось подтвердить сохранение · проверь черновик перед повтором"
+                    } else {
+                        "Не сохранено · исходные данные оставлены без изменений"
+                    }
                     return@withLock
                 }
                 val savedSnapshot = (saved as CommunityWriteResult.Saved).snapshot
-                val savedDraft = savedSnapshot.drafts.singleOrNull { it.id == draft.id }
+                val savedDraft = confirmed
                 if (savedDraft == null) {
                     screenError = "Сохранение подтвердилось, но черновик не найден при повторном чтении. Перечитай список перед повтором."
                     editorSaveState = "Нужно перечитать данные"
@@ -325,17 +369,22 @@ fun CommunityScreen(
                 val result = if (prepare) withContext(Dispatchers.IO) {
                     repository.markReady(savedDraft.id, photoConfirmed, coordinatesConfirmed, expectedUpdatedAt = savedDraft.updatedAt)
                 } else saved
-                if (revision != editorSaveRevision) return@withLock
+                if (revision != editorSaveRevision || editorBaseline !== baseline) return@withLock
                 when (result) {
                     is CommunityWriteResult.Failure -> {
                         screenError = result.message
-                        editorSaveState = if (prepare) "Черновик сохранён; подготовка не завершена" else "Не удалось подтвердить сохранение"
+                        editorSaveState = when {
+                            prepare && result.uncertain -> "Черновик сохранён; отметка «Подготовлено» не подтверждена"
+                            prepare -> "Черновик сохранён; подготовка не завершена"
+                            else -> "Не удалось подтвердить сохранение"
+                        }
                     }
                     is CommunityWriteResult.Saved -> {
                         snapshot = result.snapshot
                         editorSaveState = if (prepare) "Подготовлено локально · отправки нет" else "Сохранено на устройстве"
                         editorOpen = false
                         editorDraft = null
+                        editorBaseline = null
                         editorPhotos = emptyList()
                         screenError = null
                     }
@@ -349,11 +398,7 @@ fun CommunityScreen(
             DikoraModuleHeader("Сообщество", "Локальная подготовка · сетевые функции не подключены", androidx.compose.material.icons.Icons.Rounded.Person, onBack)
             Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = DikoraTokens.pageGutterCompact), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 CommunitySection.entries.forEach { item ->
-                    FilterChip(selected = section == item, onClick = {
-                        section = item
-                        if (item == CommunitySection.READY) draftStatusFilter = CommunityDraftStatusFilter.READY
-                        if (item == CommunitySection.DRAFTS) draftStatusFilter = CommunityDraftStatusFilter.DRAFT
-                    }, label = { Text(item.title) })
+                    FilterChip(selected = section == item, onClick = { section = item }, label = { Text(item.title) })
                 }
             }
             val current = snapshot
@@ -366,9 +411,7 @@ fun CommunityScreen(
                 val now = System.currentTimeMillis()
                 val filteredDrafts = sortCommunityDrafts(localDrafts.filter { draft ->
                     matchesCommunityDraft(draft, draftQuery) &&
-                    (draftStatusFilter == CommunityDraftStatusFilter.ALL ||
-                        (draftStatusFilter == CommunityDraftStatusFilter.DRAFT && draft.status == CommunityDraftStatus.DRAFT) ||
-                        (draftStatusFilter == CommunityDraftStatusFilter.READY && draft.status == CommunityDraftStatus.READY_FOR_PUBLICATION)) &&
+                    matchesCommunityDraftStatus(draft.status, draftStatusFilter, readyOnly = section == CommunitySection.READY) &&
                     (draftTypeFilter == null || draft.type == draftTypeFilter) &&
                     (!draftsWithPhotosOnly || draft.photoFileNames.isNotEmpty()) &&
                     (!draftsWithLinksOnly || listOf(draft.outingId, draft.mapPlaceId, draft.gearItemId, draft.gearKitId, draft.knowledgeArticleId, draft.weatherObservationId).any { !it.isNullOrBlank() }) &&
@@ -488,10 +531,10 @@ fun CommunityScreen(
                                 withLinks = draftsWithLinksOnly, onWithLinks = { draftsWithLinksOnly = it },
                                 showStatus = false
                             )
-                            val prepared = filteredDrafts.filter { it.status == CommunityDraftStatus.READY_FOR_PUBLICATION }
+                            val prepared = filteredDrafts
                             Text("Найдено: ${prepared.size} из ${readyDrafts.size}", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             TextButton(onClick = {
-                                draftStatusFilter = CommunityDraftStatusFilter.READY; draftTypeFilter = null
+                                draftTypeFilter = null
                                 draftPeriodFilter = CommunityDraftPeriod.ANY; draftsWithPhotosOnly = false; draftsWithLinksOnly = false
                                 draftQuery = ""; draftSort = CommunityDraftSort.UPDATED
                             }) { Text("Сбросить фильтры") }
@@ -604,6 +647,7 @@ fun CommunityScreen(
     if (editorOpen && editorDraft != null) {
         CommunityDraftEditorDialog(
             initial = editorDraft!!,
+            recoveringText = editorSession.recoveringText,
             photoFileNames = editorPhotos,
             references = references,
             error = screenError,
@@ -725,25 +769,25 @@ private fun CommunityDraftCard(draft: CommunityDraft, references: List<Community
 
 @Composable
 private fun CommunityDraftEditorDialog(
-    initial: CommunityDraft, photoFileNames: List<String>, references: List<CommunityReference>, error: String?, saveState: String,
+    initial: CommunityDraft, recoveringText: Boolean, photoFileNames: List<String>, references: List<CommunityReference>, error: String?, saveState: String,
     onDismiss: () -> Unit, onSaveState: (String) -> Unit, onAutoSave: (CommunityDraft) -> Unit,
     onAddPhoto: () -> Unit, onRemovePhoto: (String) -> Unit, onSave: (CommunityDraft) -> Unit,
     onPrepare: (CommunityDraft, Boolean, Boolean) -> Unit
 ) {
     val context = LocalContext.current
-    var title by remember(initial.id) { mutableStateOf(initial.title) }
-    var body by remember(initial.id) { mutableStateOf(initial.body) }
-    var type by remember(initial.id) { mutableStateOf(initial.type) }
-    var tagsText by remember(initial.id) { mutableStateOf(initial.tags.joinToString(", ")) }
-    var happenedAt by remember(initial.id) { mutableStateOf(initial.happenedAt) }
-    var outingId by remember(initial.id) { mutableStateOf(initial.outingId) }
-    var mapPlaceId by remember(initial.id) { mutableStateOf(initial.mapPlaceId) }
-    var gearItemId by remember(initial.id) { mutableStateOf(initial.gearItemId) }
-    var gearKitId by remember(initial.id) { mutableStateOf(initial.gearKitId) }
-    var knowledgeId by remember(initial.id) { mutableStateOf(initial.knowledgeArticleId) }
-    var weatherId by remember(initial.id) { mutableStateOf(initial.weatherObservationId) }
-    var region by remember(initial.id) { mutableStateOf(initial.region) }
-    var disclosure by remember(initial.id) { mutableStateOf(initial.placeDisclosure) }
+    var title by rememberCommunityEditorInput(initial.id, initial.title)
+    var body by rememberCommunityEditorInput(initial.id, initial.body)
+    var type by rememberCommunityEditorInput(initial.id, initial.type)
+    var tagsText by rememberCommunityEditorInput(initial.id, initial.tags.joinToString(", "))
+    var happenedAt by rememberCommunityEditorInput(initial.id, initial.happenedAt)
+    var outingId by rememberCommunityEditorInput(initial.id, initial.outingId)
+    var mapPlaceId by rememberCommunityEditorInput(initial.id, initial.mapPlaceId)
+    var gearItemId by rememberCommunityEditorInput(initial.id, initial.gearItemId)
+    var gearKitId by rememberCommunityEditorInput(initial.id, initial.gearKitId)
+    var knowledgeId by rememberCommunityEditorInput(initial.id, initial.knowledgeArticleId)
+    var weatherId by rememberCommunityEditorInput(initial.id, initial.weatherObservationId)
+    var region by rememberCommunityEditorInput(initial.id, initial.region)
+    var disclosure by rememberCommunityEditorInput(initial.id, initial.placeDisclosure)
     var typeMenu by remember { mutableStateOf(false) }
     var disclosureMenu by remember { mutableStateOf(false) }
     var privacyReviewOpen by remember(initial.id) { mutableStateOf(false) }
@@ -758,12 +802,8 @@ private fun CommunityDraftEditorDialog(
     )
     val draftSnapshot = toDraft()
     val hasUnsavedChanges = !sameCommunityDraftContent(initial, draftSnapshot)
-    LaunchedEffect(initial.id, draftSnapshot) {
-        if (!hasUnsavedChanges) return@LaunchedEffect
-        onSaveState("Изменения ещё сохраняются…")
-        delay(700)
-        onAutoSave(draftSnapshot)
-    }
+    CommunityEditorAutosave(draftSnapshot, hasUnsavedChanges, recoveringText,
+        onPending = { onSaveState("Изменения ещё сохраняются…") }, onAutoSave = onAutoSave)
     fun requestClose() {
         if (hasUnsavedChanges) confirmClose = true else onDismiss()
     }

@@ -49,6 +49,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.liveRegion
@@ -57,6 +59,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import ru.dikora.app.ui.theme.DikoraSecondaryButton
 import ru.dikora.app.ui.theme.DikoraClickableCard
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
@@ -92,6 +95,8 @@ import ru.dikora.app.data.journal.JournalRepository
 import ru.dikora.app.data.journal.OutingEntity
 import ru.dikora.app.data.journal.OutingStatus
 import ru.dikora.app.data.knowledge.AssetKnowledgeCatalogProvider
+import ru.dikora.app.data.knowledge.KnowledgeArticle
+import ru.dikora.app.data.knowledge.KnowledgeEntry
 import ru.dikora.app.data.knowledge.KnowledgeRepository
 import ru.dikora.app.data.knowledge.KnowledgePersonalRecord
 import ru.dikora.app.data.knowledge.KnowledgeSourceStatus
@@ -178,19 +183,34 @@ private data class OverviewMatches(
     val places: List<OfflineSavedPlace>
 )
 
-private fun entryIndex(entries: List<OfflineCenterEntry>) =
-    OfflineIndex(entries) { sequenceOf(it.title, it.detail, it.module.title) }
+private fun entryIndex(entries: List<OfflineCenterEntry>, checkBuildActive: () -> Unit) =
+    OfflineIndex(entries, checkBuildActive = checkBuildActive) { sequenceOf(it.title, it.detail, it.module.title) }
 
 @Composable
-private fun OverviewPager(label: String, page: OfflinePage<*>, change: (Int) -> Unit) {
+internal fun OverviewPager(label: String, page: OfflinePage<*>, change: (Int) -> Unit) {
     Column(Modifier.fillMaxWidth()) {
-        Text("$label · ${page.total}", style = MaterialTheme.typography.titleMedium)
+        Text("$label · ${page.total}", modifier = Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
         if (page.count > 1) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween) {
-                TextButton(enabled = page.hasPrevious, onClick = { change(page.number - 1) }) { Text("Назад") }
-                Text("${page.number + 1} из ${page.count}", style = MaterialTheme.typography.labelLarge)
-                TextButton(enabled = page.hasNext, onClick = { change(page.number + 1) }) { Text("Далее") }
+                TextButton(
+                    enabled = page.hasPrevious,
+                    onClick = { change(page.number - 1) },
+                    modifier = Modifier.semantics { contentDescription = "$label: предыдущая страница" }
+                ) { Text("Назад", Modifier.clearAndSetSemantics {}) }
+                Text(
+                    "${page.number + 1} из ${page.count}",
+                    modifier = Modifier.clearAndSetSemantics {
+                        contentDescription = "$label: страница ${page.number + 1} из ${page.count}"
+                        liveRegion = LiveRegionMode.Polite
+                    },
+                    style = MaterialTheme.typography.labelLarge
+                )
+                TextButton(
+                    enabled = page.hasNext,
+                    onClick = { change(page.number + 1) },
+                    modifier = Modifier.semantics { contentDescription = "$label: следующая страница" }
+                ) { Text("Далее", Modifier.clearAndSetSemantics {}) }
             }
         }
     }
@@ -320,6 +340,7 @@ internal fun OfflineCenterScreen(
             }
         }
         item(key = "offline-storage-usage") { OfflineStorageUsagePanel(context) }
+        item(key = "offline-performance") { OfflinePerformancePanel() }
         if (report == null && !loading) {
             item { OfflineNotice("${loadError ?: "Не удалось подготовить обзор локальных данных."} Повтори открытие раздела.", error = true) }
         }
@@ -576,6 +597,9 @@ private suspend fun loadOfflineCenterData(
     communityPhotoStore: CommunityPhotoStore,
     aiRepository: AiRepository
 ): OfflineCenterData {
+    val buildContext = currentCoroutineContext()
+    val checkBuildActive = { buildContext.ensureActive() }
+    checkBuildActive()
     val now = System.currentTimeMillis()
     val journalRead = captureOfflineSuspend { journalRepository.observeOutings().first() }
     val journalFavorites = journalFavoriteStore.load()
@@ -653,6 +677,8 @@ private suspend fun loadOfflineCenterData(
             reviewRouteLinks(links, library.routes.map { it.id }, (plansResult as? PlannerLoadResult.Success)?.plans?.map { it.id })
         } }
         val activeMap = mapCatalog?.activeMap
+        val unavailableMapId = mapCatalog?.requestedActiveMapId?.takeIf { activeMap == null }
+        val unavailableMap = unavailableMapId?.let { id -> mapCatalog?.entries?.singleOrNull { it.id == id } }
         val mapSummary = buildString {
             if (placesResult is PlaceLoadResult.Success) append("${places.size} личных мест · ${places.count(PlaceEntry::isFavorite)} избранных")
             else append("Места не прочитаны")
@@ -662,14 +688,22 @@ private suspend fun loadOfflineCenterData(
             } else append(" · маршруты не прочитаны")
             if (mapCatalog != null) {
                 append(" · ${mapCatalog.entries.size} локальных карт · ${formatOfflineBytes(mapCatalog.totalBytes)}")
-                append(if (activeMap == null) " · базовая карта не выбрана" else " · активна: ${activeMap.displayName}")
+                when {
+                    activeMap != null -> append(" · активна: ${activeMap.displayName}")
+                    unavailableMapId != null -> {
+                        append(" · выбранная карта недоступна")
+                        unavailableMap?.let { append(": ${it.displayName}") }
+                    }
+                    else -> append(" · базовая карта не выбрана")
+                }
             }
         }
         val mapDetail = placesRead.exceptionOrNull()?.message ?: (placesResult as? PlaceLoadResult.Failure)?.message
             ?: visitsRead.exceptionOrNull()?.message ?: (visits as? PlaceVisitLoadResult.Failure)?.message
             ?: mapCatalogRead.exceptionOrNull()?.message
             ?: if (activeMap == null) {
-                "Места и координаты локальны. Офлайн-базовая карта не выбрана; сетевые тайлы не используются."
+                if (unavailableMapId != null) "Места и координаты локальны."
+                else "Места и координаты локальны. Офлайн-базовая карта не выбрана; сетевые тайлы не используются."
             } else {
                 val coverage = ru.dikora.app.data.map.savedPlaceCoverage(
                     (placesResult as? PlaceLoadResult.Success)?.places.orEmpty(), activeMap.coverage)
@@ -682,6 +716,10 @@ private suspend fun loadOfflineCenterData(
                     append("Проверены только границы из заголовка. Наличие деталей карты нужно проверить при открытии.")
                 }
             }
+        val mapSelectionDetail = if (unavailableMapId == null) "" else buildString {
+            unavailableMap?.stateMessage?.takeIf { it.isNotBlank() }?.let { append(" $it") }
+            append(" Откройте раздел карт для проверки. Офлайн-центр не меняет выбор или файлы.")
+        }
         val routeDetail = when {
             routeStats == null -> " Библиотека маршрутов недоступна для чтения."
             routeStats.excludedRouteCount > 0 -> " Исключены неоднозначные маршруты: ${routeStats.excludedRouteCount}."
@@ -696,7 +734,7 @@ private suspend fun loadOfflineCenterData(
                 if ((routeLinks.ambiguousPlans ?: 0) > 0) append(" Неоднозначных связей с планами: ${routeLinks.ambiguousPlans}.")
             }
         }
-        add(OfflineModuleState(ControlCenterModule.MAP, mapStatus, mapSummary, mapDetail + routeDetail + routeLinkDetail))
+        add(OfflineModuleState(ControlCenterModule.MAP, mapStatus, mapSummary, mapDetail + mapSelectionDetail + routeDetail + routeLinkDetail))
         val gearRepositoryError = gearRead.exceptionOrNull()?.message ?: (gearResult as? GearLoadResult.Failure)?.message
         val gearSidecarError = gearFavorites.exceptionOrNull()?.message ?: maintenanceRead.exceptionOrNull()?.message
             ?: (maintenanceRead.getOrNull() as? GearMaintenanceLoadResult.Failure)?.message
@@ -786,13 +824,9 @@ private suspend fun loadOfflineCenterData(
     plans.filter { it.status !in setOf(PlannerStatus.COMPLETED, PlannerStatus.CANCELLED) }.sortedByDescending { it.updatedAt }.take(2).forEach { plan ->
         recent += OfflineCenterEntry(plan.id, plan.title, "План · ${plan.status.label} · чек-лист ${plan.checklist.count { it.isCompleted }}/${plan.checklist.size}", ControlCenterModule.PLANNER, plan.updatedAt, plan.id in planFavorites.getOrNull().orEmpty())
     }
-    articles.filter { it.isOfflineAvailable && !it.isArchived && it.sourceStatus != KnowledgeSourceStatus.WITHDRAWN }.associateBy { it.id }.let { articlesById ->
-        knowledge.sortedByDescending { it.lastViewedAt ?: 0L }.take(3).forEach { personal ->
-            val article = articlesById[personal.articleId]
-            if (article != null && personal.lastViewedAt != null) {
-                recent += OfflineCenterEntry(personal.articleId, article.title, "Недавно открыто · ${article.sourceStatus.label}", ControlCenterModule.KNOWLEDGE, personal.lastViewedAt, personal.isFavorite)
-            }
-        }
+    selectOfflineRecentKnowledge(articles, knowledge).forEach { (article, personal) ->
+        recent += OfflineCenterEntry(personal.articleId, article.title, "Недавно открыто · ${article.sourceStatus.label}",
+            ControlCenterModule.KNOWLEDGE, requireNotNull(personal.lastViewedAt), personal.isFavorite)
     }
     observations.sortedByDescending { it.observedAt }.take(3).forEach { observation ->
         recent += OfflineCenterEntry(observation.id, observation.locationName.ifBlank { "Погодное наблюдение" }, "Фактическая запись пользователя · не прогноз", ControlCenterModule.WEATHER, observation.observedAt, observation.isFavorite)
@@ -914,9 +948,11 @@ private suspend fun loadOfflineCenterData(
     }
     return OfflineCenterData(
         modules = reviewedModules,
-        recent = entryIndex(recent.sortedByDescending(OfflineCenterEntry::occurredAt).take(10)),
-        favorites = entryIndex(favorites.sortedByDescending(OfflineCenterEntry::occurredAt)),
-        savedPlaces = OfflineIndex(savedPlaces, OfflineSavedPlace::coordinates) { sequenceOf(it.title, it.detail, ControlCenterModule.MAP.title) },
+        recent = entryIndex(recent.sortedByDescending(OfflineCenterEntry::occurredAt).take(10), checkBuildActive),
+        favorites = entryIndex(favorites.sortedByDescending(OfflineCenterEntry::occurredAt), checkBuildActive),
+        savedPlaces = OfflineIndex(savedPlaces, OfflineSavedPlace::coordinates, checkBuildActive) {
+            sequenceOf(it.title, it.detail, ControlCenterModule.MAP.title)
+        },
         photos = photos,
         activeOutingId = if ((identityIssues[ControlCenterModule.JOURNAL] ?: 0) > 0) null else uniqueActiveRecord(outings) { it.status == OutingStatus.ACTIVE || it.status == OutingStatus.PAUSED }?.id,
         localInsight = lastAssistantMessage?.text,
@@ -942,3 +978,20 @@ private suspend fun <T> captureOfflineSuspend(block: suspend () -> T): Result<T>
     Result.failure(error)
 }
 
+
+internal fun selectOfflineRecentKnowledge(
+    articles: List<KnowledgeArticle>,
+    personalRecords: List<KnowledgePersonalRecord>
+): List<KnowledgeEntry> {
+    val articlesById = articles.filter {
+        it.isOfflineAvailable && !it.isArchived && it.sourceStatus != KnowledgeSourceStatus.WITHDRAWN
+    }.associateBy { it.id }
+    return personalRecords.asSequence()
+        .mapNotNull { personal ->
+            val article = articlesById[personal.articleId]
+            if (article != null && personal.lastViewedAt != null) KnowledgeEntry(article, personal) else null
+        }
+        .sortedByDescending { it.personal.lastViewedAt }
+        .take(3)
+        .toList()
+}

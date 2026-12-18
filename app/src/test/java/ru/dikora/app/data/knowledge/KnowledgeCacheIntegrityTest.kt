@@ -76,6 +76,77 @@ class KnowledgeCacheIntegrityTest {
         assertEquals(listOf(entry), unambiguousKnowledgeEntries(listOf(entry, entry)))
     }
 
+    @Test fun bundledProviderRetriesReadFailureAndCachesSuccess() {
+        val catalog = sampleCatalog()
+        var calls = 0
+        val provider = AssetKnowledgeCatalogProvider {
+            calls++
+            if (calls == 1) throw java.io.IOException("Transient read failure")
+            catalog
+        }
+        assertTrue(provider.load().isFailure)
+        assertSame(catalog, provider.load().getOrThrow())
+        assertSame(catalog, provider.load().getOrThrow())
+        assertEquals(2, calls)
+    }
+
+    @Test fun bundledProviderDoesNotCacheInvalidCatalogue() {
+        val catalog = sampleCatalog()
+        var calls = 0
+        val provider = AssetKnowledgeCatalogProvider {
+            calls++
+            if (calls == 1) catalog.copy(articles = emptyList()) else catalog
+        }
+        assertTrue(provider.load().isFailure)
+        assertSame(catalog, provider.load().getOrThrow())
+        assertEquals(2, calls)
+    }
+
+    @Test fun bundledProviderPropagatesCancellationAndAllowsRetry() {
+        val catalog = sampleCatalog()
+        var calls = 0
+        val provider = AssetKnowledgeCatalogProvider {
+            calls++
+            if (calls == 1) throw java.util.concurrent.CancellationException("Cancelled")
+            catalog
+        }
+        try {
+            provider.load()
+            fail("Cancellation must propagate")
+        } catch (_: java.util.concurrent.CancellationException) {
+            assertEquals(1, calls)
+        }
+        assertSame(catalog, provider.load().getOrThrow())
+    }
+
+    @Test fun ambiguousOrTrailingPersonalJsonCannotBeSilentlyRewritten() {
+        val prefs = isolatedPreferences()
+        val store = SharedPreferencesKnowledgePersonalStorage(prefs)
+        val row = """{"articleId":"a","note":"saved note","isFavorite":true,"isSavedOffline":true,"lastViewedAt":1}"""
+        val ambiguous = "[${row.replace("\"isFavorite\":true", "\"isFavorite\":true,\"isFavorite\":false")}]"
+        for ((label, raw) in listOf("duplicate key" to ambiguous, "trailing content" to "[$row] trailing")) {
+            assertTrue(prefs.edit().putString("personal_v1", raw).commit())
+            assertTrue("$label was treated as a trustworthy favorite", store.load() is KnowledgePersonalLoadResult.Failure)
+            assertTrue(store.update { fail("$label reached the write transform"); it } is KnowledgeWriteResult.Failure)
+            assertEquals(raw, prefs.getString("personal_v1", null))
+        }
+
+        assertTrue(prefs.edit().putString("personal_v1", "[$row]").commit())
+        assertEquals(KnowledgePersonalRecord("a", isFavorite = true, note = "saved note", isSavedOffline = true, lastViewedAt = 1),
+            (store.load() as KnowledgePersonalLoadResult.Success).records.single())
+    }
+
+    @Test fun invalidUnicodeInEditedNoteDoesNotReplaceConfirmedPersonalDocument() {
+        val prefs = isolatedPreferences()
+        val store = SharedPreferencesKnowledgePersonalStorage(prefs)
+        val record = KnowledgePersonalRecord("a", isFavorite = true, note = "original", isSavedOffline = true)
+        assertEquals(KnowledgeWriteResult.Updated, store.update { listOf(record) })
+        val original = prefs.getString("personal_v1", null)
+        assertTrue(store.update { listOf(record.copy(note = "\uD800")) } is KnowledgeWriteResult.Failure)
+        assertEquals(original, prefs.getString("personal_v1", null))
+        assertEquals(listOf(record), (store.load() as KnowledgePersonalLoadResult.Success).records)
+    }
+
     private fun sampleCatalog() = KnowledgeCatalog(1, listOf(
         KnowledgeArticle("sample", "Sample", KnowledgeCategory.FISH, "summary", "body", null,
             "", "", "source", null, KnowledgeSourceStatus.REFERENCE, null, true, 1)

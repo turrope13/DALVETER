@@ -1,6 +1,9 @@
 package ru.dikora.app.data.backup
 
 import android.content.Context
+import android.content.ContextWrapper
+import android.content.SharedPreferences
+import java.util.UUID
 import kotlinx.coroutines.async
 import kotlinx.coroutines.runBlocking
 import org.json.JSONObject
@@ -33,6 +36,10 @@ import ru.dikora.app.data.gear.GearLoadResult
 import ru.dikora.app.data.gear.GearSnapshot
 import ru.dikora.app.data.gear.SharedPreferencesGearStorage
 import ru.dikora.app.data.journal.JournalDatabase
+import ru.dikora.app.data.journal.JournalPhotoEntity
+import ru.dikora.app.data.journal.OutingEntity
+import ru.dikora.app.data.journal.OutingKind
+import ru.dikora.app.data.journal.OutingStatus
 import ru.dikora.app.data.PlaceVisitLoadResult
 import ru.dikora.app.data.PlaceVisitStore
 import ru.dikora.app.data.weather.WeatherLoadResult
@@ -266,6 +273,38 @@ class BackupArchiveTest {
         assertEquals(BackupVerificationStatus.INVALID, result.limitsStatus)
     }
 
+    @Test fun securityAuditorRejectsUnresolvedZip64Sentinels() {
+        val original = securityTestZip()
+        val end = original.size - 22
+        for ((offset, width) in listOf((end + 8) to 4, (end + 12) to 4, (end + 16) to 4,
+            (centralDirectoryOffset(original) + 42) to 4)) {
+            val changed = original.copyOf()
+            changed.fill(0xff.toByte(), offset, offset + width)
+            assertFalse(ZipSecurityAuditor.audit(ByteArrayInputStream(changed)).success)
+        }
+    }
+
+    @Test fun securityAuditorChecksZip64LocatorAndDirectoryEvidence() {
+        val original = securityTestZip()
+        val end = original.size - 22
+        val start = centralDirectoryOffset(original)
+        fun makeZip64(size: Long, locator: Long): ByteArray {
+            val extra = ByteArrayOutputStream()
+            fun field(value: Long, width: Int) {
+                repeat(width) { extra.write((value ushr (8 * it)).toInt() and 255) }
+            }
+            field(0x06064b50, 4); field(44, 8); field(45, 2); field(45, 2)
+            field(0, 4); field(0, 4); field(1, 8); field(1, 8)
+            field(size, 8); field(start.toLong(), 8)
+            field(0x07064b50, 4); field(0, 4); field(locator, 8); field(1, 4)
+            return original.copyOfRange(0, end) + extra.toByteArray() + original.copyOfRange(end, original.size)
+        }
+        val size = (end - start).toLong()
+        assertTrue(ZipSecurityAuditor.audit(ByteArrayInputStream(makeZip64(size, end.toLong()))).success)
+        assertFalse(ZipSecurityAuditor.audit(ByteArrayInputStream(makeZip64(size + 1, end.toLong()))).success)
+        assertFalse(ZipSecurityAuditor.audit(ByteArrayInputStream(makeZip64(size, end.toLong() + 1))).success)
+    }
+
     @Test fun writesAndVerifiesVersionedManifestAndAllRequiredModules() {
         val manager = BackupArchiveManager(context)
         val archive = write(manager, validPlan())
@@ -319,7 +358,114 @@ class BackupArchiveTest {
     @Test fun readsLegacyManifestV1AsPartialWithoutPortableContract() {
         val manager = BackupArchiveManager(context)
         val current = write(manager, validPlan())
-        val legacy = rewriteZip(current) { path, bytes ->
+        val legacy = asLegacyVersionOne(current)
+        val report = manager.validate(ByteArrayInputStream(legacy))
+        assertEquals(BackupValidationStatus.VALID_WITH_WARNINGS, report.status)
+        assertEquals(PortableDataStatus.PARTIAL, report.archiveCompleteness)
+    }
+
+    @Test fun incompleteCoverageCannotBeReportedAsFullyValid() {
+        val manager = BackupArchiveManager(context)
+        val legacy = asLegacyVersionOne(write(manager, validPlan()))
+        val inconsistent = rewriteZip(legacy) { path, bytes ->
+            if (path != "manifest.json") bytes else {
+                val manifest = JSONObject(String(bytes, Charsets.UTF_8))
+                    .put("complete", true)
+                    .put("consistency", BackupConsistencyStatus.CONSISTENT.name)
+                    .put("coverage", PortableDataStatus.PARTIAL.name)
+                manifest.remove("warnings")
+                manifest.toString().toByteArray(Charsets.UTF_8)
+            }
+        }
+
+        val report = manager.validate(ByteArrayInputStream(inconsistent))
+        assertEquals(PortableDataStatus.PARTIAL, report.coverage)
+        assertEquals(BackupVerificationStatus.VALID, report.sha256Integrity)
+        assertEquals("Readable bytes do not prove complete coverage", BackupValidationStatus.VALID_WITH_WARNINGS, report.status)
+        assertEquals(BackupVerificationStatus.PARTIAL, report.overallVerification)
+        assertEquals(BackupRestoreReadiness.UNSUPPORTED, report.restoreReadiness)
+        assertTrue(report.warnings.isNotEmpty())
+    }
+
+    @Test fun completeClaimsCannotHideUnverifiedBackupMedia() {
+        val manager = BackupArchiveManager(context)
+        // Identifiable HEIC container header only, not a claim that a photo decodes.
+        val heicHeader = byteArrayOf(0, 0, 0, 16) + "ftypheic".toByteArray(Charsets.US_ASCII) + ByteArray(4)
+        val archive = declaredCompleteLegacyCopy(write(manager, planWithMapPhoto(heicHeader, "image/heic")))
+        val report = manager.validate(ByteArrayInputStream(archive))
+
+        assertEquals(report.errors.joinToString(), 1, report.photoCount)
+        assertEquals(BackupVerificationStatus.VALID, report.sha256Integrity)
+        assertEquals(BackupVerificationStatus.NOT_VERIFIED, report.mediaValidation)
+        assertEquals(BackupVerificationStatus.PARTIAL, report.overallVerification)
+        assertEquals(BackupRestoreReadiness.UNSUPPORTED, report.restoreReadiness)
+        assertEquals("Unverified media must be visible in the overall preview status",
+            BackupValidationStatus.VALID_WITH_WARNINGS, report.status)
+        assertTrue(report.warnings.any { it.contains("медиа", ignoreCase = true) })
+    }
+
+    @Test fun unchangedCompletePreviewWithVerifiedImageMetadata() {
+        val manager = BackupArchiveManager(context)
+        val archive = declaredCompleteLegacyCopy(write(manager, planWithMapPhoto(jpegBytes())))
+        val report = manager.validate(ByteArrayInputStream(archive))
+        assertEquals(report.errors.joinToString(), 1, report.photoCount)
+        assertEquals(BackupVerificationStatus.VALID, report.mediaValidation)
+        assertEquals(BackupVerificationStatus.VALID, report.sha256Integrity)
+        assertEquals(BackupValidationStatus.VALID, report.status)
+        assertEquals(BackupRestoreReadiness.UNSUPPORTED, report.restoreReadiness)
+    }
+
+    @Test fun unrecognisedExplicitCoverageDoesNotImplyComplete() {
+        val manager = BackupArchiveManager(context)
+        val original = declaredCompleteLegacyCopy(write(manager, planWithMapPhoto(jpegBytes())))
+        for (raw in listOf("FUTURE_COVERAGE", JSONObject.NULL, 1, "")) {
+            val changed = rewriteZip(original) { path, bytes ->
+                if (path != "manifest.json") bytes else JSONObject(String(bytes, Charsets.UTF_8))
+                    .put("coverage", raw).toString().toByteArray(Charsets.UTF_8)
+            }
+            val report = manager.validate(ByteArrayInputStream(changed))
+            assertEquals(BackupVerificationStatus.VALID, report.sha256Integrity)
+            assertEquals("Explicit coverage must not become COMPLETE: $raw", PortableDataStatus.PARTIAL, report.coverage)
+            assertEquals(BackupValidationStatus.VALID_WITH_WARNINGS, report.status)
+            assertEquals(BackupVerificationStatus.PARTIAL, report.overallVerification)
+            assertEquals(BackupRestoreReadiness.UNSUPPORTED, report.restoreReadiness)
+        }
+    }
+
+    @Test fun absentLegacyCoverageKeepsCompatibility() {
+        val manager = BackupArchiveManager(context)
+        val original = declaredCompleteLegacyCopy(write(manager, planWithMapPhoto(jpegBytes())))
+        val changed = rewriteZip(original) { path, bytes ->
+            if (path != "manifest.json") bytes else {
+                val manifest = JSONObject(String(bytes, Charsets.UTF_8))
+                manifest.remove("coverage")
+                manifest.toString().toByteArray(Charsets.UTF_8)
+            }
+        }
+        val report = manager.validate(ByteArrayInputStream(changed))
+        assertEquals(BackupVerificationStatus.VALID, report.sha256Integrity)
+        assertEquals(PortableDataStatus.COMPLETE, report.coverage)
+        assertEquals(BackupValidationStatus.VALID, report.status)
+        assertEquals(BackupRestoreReadiness.UNSUPPORTED, report.restoreReadiness)
+    }
+
+    private fun declaredCompleteLegacyCopy(source: ByteArray): ByteArray =
+        rewriteZip(asLegacyVersionOne(source)) { path, bytes ->
+            if (path != "manifest.json") bytes else {
+                val manifest = JSONObject(String(bytes, Charsets.UTF_8))
+                    .put("complete", true)
+                    .put("consistency", BackupConsistencyStatus.CONSISTENT.name)
+                    .put("coverage", PortableDataStatus.COMPLETE.name)
+                manifest.remove("warnings")
+                val modules = manifest.getJSONArray("modules")
+                (0 until modules.length()).map { modules.getJSONObject(it) }
+                    .single { it.getString("id") == "MAP" }.put("recordCount", 1)
+                manifest.toString().toByteArray(Charsets.UTF_8)
+            }
+        }
+
+    private fun asLegacyVersionOne(current: ByteArray): ByteArray =
+        rewriteZip(current) { path, bytes ->
             if (path == BackupArchiveManager.PORTABLE_CONTRACT_PATH) null
             else if (path == "manifest.json") {
                 val root = org.json.JSONObject(String(bytes, Charsets.UTF_8)).put("formatVersion", 1)
@@ -334,9 +480,89 @@ class BackupArchiveTest {
                 root.put("files", retained).toString().toByteArray(Charsets.UTF_8)
             } else bytes
         }
-        val report = manager.validate(ByteArrayInputStream(legacy))
-        assertEquals(BackupValidationStatus.VALID_WITH_WARNINGS, report.status)
-        assertEquals(PortableDataStatus.PARTIAL, report.archiveCompleteness)
+
+    @Test fun blockedRestoreDoesNotCreateAnyTemporaryArchiveDuringInputRead() = runBlocking {
+        val manager = BackupArchiveManager(context)
+        val archive = write(manager, validPlan())
+        fun stagingDirs() = context.cacheDir.list().orEmpty().filter { it.startsWith("restore-staging-") }.toSet()
+        val before = stagingDirs()
+        for (mode in BackupRestoreMode.entries) {
+            var read = false
+            var observedAdditionalStaging = false
+            val input = object : ByteArrayInputStream(archive) {
+                override fun read(buffer: ByteArray, offset: Int, length: Int): Int {
+                    read = true
+                    observedAdditionalStaging = observedAdditionalStaging || (stagingDirs() - before).isNotEmpty()
+                    return super.read(buffer, offset, length)
+                }
+            }
+            val result = manager.restore(input, mode)
+            assertTrue(read)
+            assertTrue(result.isFailure)
+            assertTrue(result.exceptionOrNull()?.message.orEmpty().contains("временно заблокировано"))
+            assertEquals(before, stagingDirs())
+            assertFalse("A blocked operation must not make temporary archive copies even during reads",
+                observedAdditionalStaging)
+        }
+    }
+
+    @Test fun previewOnlyArchivesCannotMutateRoomPreferencesOrJournalMedia() = runBlocking {
+        val timestamp = 1_760_000_000_000L
+        val place = PlaceEntry("restore-acceptance-place", "Исходное место", "Заметка", timestamp)
+        LocalStore(context).updatePlaces { listOf(place) }
+        val localPrefs = context.getSharedPreferences("dikora_local", Context.MODE_PRIVATE)
+        val savedPlaces = requireNotNull(localPrefs.getString("saved_places", null))
+
+        val dao = JournalDatabase.get(context).journalDao()
+        val outing = OutingEntity(
+            id = "restore-acceptance-outing",
+            kind = OutingKind.FISHING,
+            title = "Исходный выезд",
+            startedAt = timestamp,
+            status = OutingStatus.COMPLETED,
+            completedAt = timestamp,
+            updatedAt = timestamp,
+            openSlot = null,
+        )
+        val mediaFolder = java.io.File(context.filesDir, "journal_photos")
+        assertTrue(mediaFolder.isDirectory || mediaFolder.mkdirs())
+        val originalBytes = byteArrayOf(1, 3, 5, 7)
+        val mediaFile = java.io.File(mediaFolder, "restore-acceptance-photo.jpg").apply { writeBytes(originalBytes) }
+        val photo = JournalPhotoEntity(
+            id = "restore-acceptance-photo",
+            outingId = outing.id,
+            eventId = null,
+            localFileName = mediaFile.name,
+            mimeType = "image/jpeg",
+            addedAt = timestamp,
+        )
+        try {
+            dao.insertOuting(outing)
+            dao.insertPhotos(listOf(photo))
+            val manager = BackupArchiveManager(context)
+            val current = write(manager, validPlan())
+            fun stagingDirs() = context.cacheDir.list().orEmpty().filter { it.startsWith("restore-staging-") }.toSet()
+            val before = stagingDirs()
+
+            for (archive in listOf(asLegacyVersionOne(current), current)) {
+                val preview = manager.validate(ByteArrayInputStream(archive))
+                assertTrue(preview.status == BackupValidationStatus.VALID ||
+                    preview.status == BackupValidationStatus.VALID_WITH_WARNINGS)
+                for (mode in listOf(BackupRestoreMode.MERGE_ADD_NEW, BackupRestoreMode.FULL_REPLACE)) {
+                    val failure = manager.restore(ByteArrayInputStream(archive), mode).exceptionOrNull()
+                    assertTrue(failure is IllegalStateException)
+                    assertTrue(failure?.message?.contains("шлюзом безопасности") == true)
+                    assertEquals(savedPlaces, localPrefs.getString("saved_places", null))
+                    assertEquals(outing, dao.getOuting(outing.id))
+                    assertEquals(listOf(photo), dao.getOutingPhotos(outing.id))
+                    assertTrue(originalBytes.contentEquals(mediaFile.readBytes()))
+                    assertEquals(before, stagingDirs())
+                }
+            }
+        } finally {
+            dao.deleteOuting(outing.id)
+            mediaFile.delete()
+        }
     }
 
     @Test fun rejectsChangedPayloadWhenSha256DoesNotMatchManifest() {
@@ -494,6 +720,84 @@ class BackupArchiveTest {
             .put("consistency", plan.consistency.name)
             .put("coverage", plan.coverage.name)
         assertFalse(manifest.optBoolean("complete"))
+    }
+
+    // Robolectric can reuse the Kotlin singleton across test Applications with
+    // different database directories. Keep the real Room path and production
+    // BackupArchiveManager lookup while isolating this one fixture.
+    private suspend fun withFreshJournalFixture(block: suspend (JournalDatabase) -> Unit) {
+        val singleton = JournalDatabase::class.java.getDeclaredField("instance").apply { isAccessible = true }
+        val previous = singleton.get(null)
+        val database = JournalDatabase.create(context, "dikora_journal.db")
+        try {
+            singleton.set(null, database)
+            block(database)
+        } finally {
+            singleton.set(null, previous)
+            database.close()
+        }
+    }
+
+    @Test fun preparedBackupRejectsSameLengthPhotoReplacement() = runBlocking {
+        withFreshJournalFixture { database ->
+            verifyPreparedPhotoPin(database)
+        }
+    }
+
+    private suspend fun verifyPreparedPhotoPin(database: JournalDatabase) {
+        val dao = database.journalDao()
+        val outing = OutingEntity(
+            id = "synthetic-backup-photo-pin-outing",
+            kind = OutingKind.FISHING,
+            title = "Synthetic backup photo",
+            startedAt = 1_760_000_000_000,
+            status = OutingStatus.COMPLETED,
+            completedAt = 1_760_000_000_000,
+            openSlot = null
+        )
+        val folder = java.io.File(context.filesDir, "journal_photos")
+        assertTrue(folder.isDirectory || folder.mkdirs())
+        val original = jpegBytes()
+        val replacement = original.copyOf().apply { this[lastIndex] = 1 }
+        assertEquals(original.size, replacement.size)
+        val file = java.io.File(folder, "synthetic-backup-photo-pin.jpg").apply { writeBytes(original) }
+        val photo = JournalPhotoEntity(
+            id = "synthetic-backup-photo-pin",
+            outingId = outing.id,
+            eventId = null,
+            localFileName = file.name,
+            mimeType = "image/jpeg",
+            addedAt = outing.startedAt
+        )
+        try {
+            dao.insertOuting(outing)
+            dao.insertPhotos(listOf(photo))
+            val expectedDatabase = context.getDatabasePath("dikora_journal.db")
+            assertTrue("Fixture database must exist where backup looks for it", expectedDatabase.isFile)
+            assertEquals(expectedDatabase.canonicalPath,
+                java.io.File(database.openHelper.writableDatabase.path!!).canonicalPath)
+            assertEquals(listOf(photo), dao.getOutingPhotos(outing.id))
+            val manager = BackupArchiveManager(context)
+            val plan = manager.prepare()
+            val preparedPhoto = plan.sources.single { it.mediaId == photo.id && it.module == "JOURNAL" }
+            val completedBeforeChange = write(manager, plan)
+            val archivedPhoto = ZipInputStream(ByteArrayInputStream(completedBeforeChange)).use { zip ->
+                generateSequence { zip.nextEntry }.firstOrNull { it.name == preparedPhoto.path }
+                    ?.let { zip.readBytes() }
+            }
+            assertTrue("Original photo bytes must be included before replacement",
+                archivedPhoto?.contentEquals(original) == true)
+
+            file.writeBytes(replacement)
+            val failure = runCatching { write(manager, plan) }.exceptionOrNull()
+            assertTrue("Changed photo bytes must invalidate the reviewed backup plan",
+                failure?.message.orEmpty().contains("Source checksum changed during export"))
+            assertTrue(replacement.contentEquals(file.readBytes()))
+            assertEquals(listOf(photo), dao.getOutingPhotos(outing.id))
+        } finally {
+            dao.deleteOuting(outing.id)
+            file.delete()
+        }
     }
 
     @Test fun detectsFileContentChangeEvenWhenByteSizeRemainsIdentical() {
@@ -1380,6 +1684,95 @@ class BackupArchiveTest {
         )
 
         return jsonEntries to mediaFiles
+    }
+
+
+    @Test fun remainingRestoreReceiptMatrixDoesNotCountUnadmittedWrites() = runBlocking {
+        verifyRemainingRestoreReceiptMatrix(refuseCommit = false)
+    }
+
+    @Test fun remainingRestoreReceiptMatrixDoesNotCountUnconfirmedCommits() = runBlocking {
+        verifyRemainingRestoreReceiptMatrix(refuseCommit = true)
+    }
+
+    private suspend fun verifyRemainingRestoreReceiptMatrix(refuseCommit: Boolean) {
+        val modules = linkedMapOf(
+            "MAP" to "dikora_local",
+            "WEATHER" to "dikora_weather",
+            "SAFETY" to "dikora_safety",
+            "COMMUNITY" to "dikora_community",
+            "INTELLIGENCE" to "dikora_ai",
+            "KNOWLEDGE" to "dikora_knowledge_personal"
+        )
+        val dependentStores = setOf("dikora_map_viewport_v1", "dikora_knowledge_collections",
+            "dikora_knowledge_search", "dikora_knowledge_preferences")
+        val stores = modules.values.toSet() + dependentStores
+        val namespace = "synthetic_receipt_matrix_${UUID.randomUUID()}_"
+        fun syntheticPrefs(name: String) = context.getSharedPreferences(namespace + name, Context.MODE_PRIVATE)
+        val commits = linkedMapOf<String, Int>()
+
+        val sandbox = object : ContextWrapper(context) {
+            override fun getApplicationContext(): Context = this
+            override fun getSharedPreferences(name: String, mode: Int): SharedPreferences {
+                check(name in stores) { "Unexpected preference store in the receipt matrix: $name" }
+                val pref = syntheticPrefs(name)
+                if (!refuseCommit || name !in modules.values) return pref
+                return object : SharedPreferences by pref {
+                    override fun edit(): SharedPreferences.Editor {
+                        val editor = pref.edit()
+                        return object : SharedPreferences.Editor by editor {
+                            override fun putString(key: String?, value: String?): SharedPreferences.Editor {
+                                editor.putString(key, value)
+                                return this
+                            }
+
+                            override fun commit(): Boolean {
+                                commits[name] = (commits[name] ?: 0) + 1
+                                return false
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        for (name in stores) {
+            assertTrue(syntheticPrefs(name).edit().putString("matrix_original", name).commit())
+        }
+        val original = stores.associateWith { syntheticPrefs(it).all.toMap() }
+        val (fixtures, _) = createFullElevenModulesPayload()
+        val payload = modules.keys.associate { section ->
+            val path = "data/${section.lowercase(java.util.Locale.ROOT)}.json"
+            path to fixtures.getValue(path)
+        }
+        val manager = BackupArchiveManager(sandbox)
+        val result = if (refuseCommit) {
+            manager.applyPayload(payload, emptyList(), BackupRestoreMode.FULL_REPLACE, null)
+        } else {
+            val exclusive = checkNotNull(LocalRestoreWriteBarrier.instance.tryExclusive())
+            exclusive.use { manager.applyPayload(payload, emptyList(), BackupRestoreMode.FULL_REPLACE, null) }
+        }
+        val counts = linkedMapOf(
+            "MAP" to listOf(result.placesRestored),
+            "WEATHER" to listOf(result.weatherLocationsRestored, result.weatherObservationsRestored),
+            "SAFETY" to listOf(result.safetyPlansRestored, result.safetyContactsRestored),
+            "COMMUNITY" to listOf(result.communityDraftsRestored),
+            "INTELLIGENCE" to listOf(result.aiConversationsRestored),
+            "KNOWLEDGE" to listOf(result.knowledgeRecordsRestored)
+        )
+        val problems = mutableListOf<String>()
+        if (result.status != BackupRestoreExecutionStatus.PARTIAL) problems += "status=${result.status}, expected PARTIAL"
+        for ((section, records) in counts) {
+            if (records.any { it != 0 }) problems += "$section false restored count: $records"
+            if (result.warnings.none { section in it }) problems += "$section missing failure receipt warning"
+        }
+        for (name in stores) {
+            if (syntheticPrefs(name).all != original.getValue(name)) problems += "$name changed despite failed primary persistence"
+        }
+        if (refuseCommit && commits != modules.values.associateWith { 1 }) {
+            problems += "Must attempt exactly one real store commit per module, observed $commits"
+        }
+        assertTrue(problems.joinToString("; "), problems.isEmpty())
     }
 
     @Test

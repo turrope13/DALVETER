@@ -4,6 +4,8 @@ import java.io.IOException
 
 /** Strict, bounded JSON reader for untrusted MET responses; no Android or network dependency. */
 internal object MetJsonDocument {
+    private const val STRING_CANCELLATION_INTERVAL = 1024
+
     fun parse(text: String, checkCancellation: () -> Unit = {}): Map<String, Any?> =
         Reader(text, checkCancellation).document()
 
@@ -54,16 +56,25 @@ internal object MetJsonDocument {
             expect(']'); return result
         }
         private fun string(): String {
-            expect('"'); val result = StringBuilder()
+            expect('"')
+            val result = StringBuilder()
+            var nextCancellationCheck = pos + STRING_CANCELLATION_INTERVAL
             while (pos < text.length) {
-                if (pos % 1024 == 0) cancel()
+                // Escape sequences advance by several characters and may skip a modulo boundary.
+                if (pos >= nextCancellationCheck) {
+                    cancel()
+                    nextCancellationCheck = pos + STRING_CANCELLATION_INTERVAL
+                }
                 val c = text[pos++]
                 if (c == '"') {
                     var i = 0
                     while (i < result.length) {
                         val ch = result[i++]
-                        if (ch.isHighSurrogate()) { if (i >= result.length || !result[i++].isLowSurrogate()) invalid() }
-                        else if (ch.isLowSurrogate()) invalid()
+                        if (ch.isHighSurrogate()) {
+                            if (i >= result.length || !result[i++].isLowSurrogate()) invalid()
+                        } else if (ch.isLowSurrogate()) {
+                            invalid()
+                        }
                     }
                     return result.toString()
                 }

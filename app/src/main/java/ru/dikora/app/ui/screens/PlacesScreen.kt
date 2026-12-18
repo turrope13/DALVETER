@@ -110,6 +110,9 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import ru.dikora.app.data.PreferenceWriteResult
 import ru.dikora.app.R
 import androidx.compose.ui.res.painterResource
 import ru.dikora.app.data.CoordinateDisplayFormat
@@ -254,6 +257,19 @@ fun PlacesScreen(
             throw failure
         }
     }
+    fun retryMapSource() {
+        if (catalogReadState == MapSourceReadState.LOADING || importingMap) return
+        catalogReadState = MapSourceReadState.LOADING
+        scope.launch {
+            try {
+                refreshMapCatalog()
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (failure: Exception) {
+                mapImportMessage = failure.message ?: "Не удалось прочитать каталог карт."
+            }
+        }
+    }
     val mapFilePicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) scope.launch {
             importingMap = true
@@ -309,6 +325,8 @@ fun PlacesScreen(
     var allowOnlineMap by rememberSaveable { mutableStateOf(mapNetworkPreferences.getBoolean("enabled", networkMapsEnabled)) }
     val defaultOnlineProvider = remember { OnlineRasterBasemapProvider() }
     val hasSelectedOffline = mapCatalog.requestedActiveMapId != null
+    val canRetryMapSource = !importingMap && (catalogReadState == MapSourceReadState.FAILED ||
+        (catalogReadState == MapSourceReadState.READY && hasSelectedOffline && activeFileReadState == MapSourceReadState.FAILED))
     val blockedSourceReason = mapSourceBlockReason(catalogReadState, hasSelectedOffline, activeFileReadState)
     val mapProvider = remember(basemapProvider, mapCatalog.activeMap, activeMapFile, onlineBasemapProvider, allowOnlineMap, blockedSourceReason, hasSelectedOffline) {
         val suppliedOnline = basemapProvider?.takeIf { (it.availability as? MapBasemapAvailability.Available)?.offlineCapable == false }
@@ -361,6 +379,8 @@ fun PlacesScreen(
     // A renderer and its pending callbacks may only access their own camera state.
     var mapViewport by remember(viewportKey) { mutableStateOf<MapViewport?>(null) }
     var viewportReady by remember(viewportKey) { mutableStateOf(viewportKey == null) }
+    var viewportSaveWarning by remember(viewportKey) { mutableStateOf<String?>(null) }
+    val viewportWriteMutex = remember { Mutex() }
     var mapCameraCommandId by remember(viewportKey) { mutableLongStateOf(0L) }
     var mapCameraCommand by remember(viewportKey) { mutableStateOf<MapCameraCommand?>(null) }
     LaunchedEffect(viewportKey) {
@@ -373,7 +393,17 @@ fun PlacesScreen(
         val current = mapViewport ?: return@LaunchedEffect
         if (!viewportReady) return@LaunchedEffect
         kotlinx.coroutines.delay(600L)
-        withContext(Dispatchers.IO) { mapViewportStore.save(key, current) }
+        val result = withContext(Dispatchers.IO) {
+            viewportWriteMutex.withLock {
+                ensureActive()
+                mapViewportStore.save(key, current)
+            }
+        }
+        viewportSaveWarning = when (result) {
+            PreferenceWriteResult.CONFIRMED -> null
+            PreferenceWriteResult.BLOCKED -> "Положение карты не сохранено: запись отклонена."
+            PreferenceWriteResult.UNCERTAIN -> "Сохранение положения карты не подтверждено."
+        }
     }
     val mapGpsProvider = remember(context) { GpsLocationProvider(context) }
     fun requestMapGps() {
@@ -581,7 +611,10 @@ fun PlacesScreen(
                             loadResult is PlaceLoadResult.Failure -> ErrorCard((loadResult as PlaceLoadResult.Failure).message) { reload() }
                             !viewportReady -> DikoraLoadingState(label = "Восстанавливаем положение карты")
                             else -> when (val availability = mapProvider.availability) {
-                                is MapBasemapAvailability.Unavailable -> MapUnavailableCard(pointsForMap.size, selectedMapPlace?.name, availability.explanation)
+                                is MapBasemapAvailability.Unavailable -> MapUnavailableCard(
+                                    pointsForMap.size, selectedMapPlace?.name, availability.explanation,
+                                    onRetrySource = if (canRetryMapSource) ::retryMapSource else null,
+                                )
                                 is MapBasemapAvailability.Available -> {
                                     androidx.compose.runtime.key(viewportKey) {
                                     mapProvider.Content(
@@ -789,6 +822,7 @@ fun PlacesScreen(
                         Text("Подложка пока недоступна. GPS и сохранённые места работают без неё.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     mapRendererMessage?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
+                    viewportSaveWarning?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
                     mapImportMessage?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
                     OutlinedButton(onClick = {
                         nearbyOrigin = mapViewport?.center
@@ -1387,7 +1421,12 @@ private fun ErrorCard(message: String, onRetry: () -> Unit) {
 }
 
 @Composable
-private fun MapUnavailableCard(pointCount: Int, selectedPlaceName: String?, explanation: String? = null) {
+private fun MapUnavailableCard(
+    pointCount: Int,
+    selectedPlaceName: String?,
+    explanation: String? = null,
+    onRetrySource: (() -> Unit)? = null,
+) {
     Card(shape = DikoraTokens.cardRadiusLarge, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
         Column(Modifier.fillMaxWidth().padding(20.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
             Icon(Icons.Rounded.Place, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(32.dp))
@@ -1403,6 +1442,7 @@ private fun MapUnavailableCard(pointCount: Int, selectedPlaceName: String?, expl
                 color = MaterialTheme.colorScheme.primary
             )
             selectedPlaceName?.let { Text("Выбрано место: $it", style = MaterialTheme.typography.bodySmall) }
+            onRetrySource?.let { retry -> TextButton(onClick = retry) { Text("Повторить чтение офлайн-карты") } }
             Text("Координаты не отправляются внешним сервисам. Открыть внешнюю карту можно только вручную из карточки места.", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }

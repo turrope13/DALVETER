@@ -104,6 +104,24 @@ fun main(){
  test("area rejects bow tie collinear invalid and large extent") {for(pts in listOf(listOf(p(0.0,0.0),p(0.01,0.01),p(0.0,0.01),p(0.01,0.0)),listOf(p(0.0,0.0),p(0.0,0.01),p(0.0,0.02)),listOf(p(91.0,0.0),p(0.0,0.01),p(0.01,0.0)),listOf(p(0.0,0.0),p(0.0,2.0),p(2.0,0.0))))check(localPolygonArea(pts)==null)}
  test("projection midpoint and remainder") {val x=routeProjection(p(0.0,0.5),listOf(s("a",0.0,0.0),s("b",0.0,2.0)),false)!!;near(x.alongMeters!!,55597.54,1.0);near(x.remainingMeters!!,166792.62,1.0);near(x.deviation.meters,0.0,0.01)}
  test("projection shared vertex is not ambiguous") {val x=routeProjection(p(0.0,1.0),listOf(s("a",0.0,0.0),s("b",0.0,1.0),s("c",1.0,1.0)),false)!!;near(x.alongMeters!!,111195.08,1.0)}
+ test("single leg progress is not ambiguous due to a nearby endpoint candidate") {
+     val stops=listOf(s("start",55.0,37.0),s("finish",55.01,37.0))
+     val x=routeProjection(p(55.00973,37.01),stops,false)!!
+     check(x.deviation.meters in 630.0..650.0)
+     val remaining=checkNotNull(x.remainingMeters) { "one leg and one nearest route position must report remaining distance" }
+     near(remaining,30.0,0.25)
+     check(routePositionReference(stops,false,x)?.nextStop?.id=="finish")
+ }
+ test("single date-line leg progress is not ambiguous due to a nearby endpoint candidate") {
+     val stops=listOf(s("start",0.0,179.99),s("finish",0.0,-179.99))
+     val x=routeProjection(p(0.005,-179.99027),stops,false)!!
+     near(checkNotNull(x.remainingMeters),30.0,0.1)
+ }
+ test("equatorial leg is genuinely ambiguous from the exact pole") {
+     val stops=listOf(s("start",0.0,179.99),s("finish",0.0,-179.99))
+     val x=routeProjection(p(90.0,0.0),stops,false)!!
+     check(x.alongMeters==null && x.remainingMeters==null)
+ }
  test("projection overlapping return legs are ambiguous") {val x=routeProjection(p(0.0,0.5),listOf(s("a",0.0,0.0),s("b",0.0,1.0)),true)!!;check(x.alongMeters==null && x.remainingMeters==null && x.deviation.meters<0.01)}
  test("projection crossing ambiguity") {val x=routeProjection(p(0.0,0.0),listOf(s("a",0.0,-1.0),s("b",0.0,1.0),s("c",-1.0,0.0),s("d",1.0,0.0)),false)!!;check(x.alongMeters==null && x.deviation.meters<0.01)}
  test("projection closed route start ambiguous") {val x=routeProjection(p(0.0,0.0),listOf(s("a",0.0,0.0),s("b",0.0,1.0),s("c",1.0,1.0)),true)!!;check(x.alongMeters==null)}
@@ -115,5 +133,61 @@ fun main(){
  test("projection maximum 500-stop route retains correct length") { val stops=(0 until 500).map{s("$it",55.0,37.0+it*0.001)};val x=routeProjection(stops[250].coordinates!!,stops,false)!!;near(x.totalMeters,calculateRouteGeometry(stops).completeMeters!!,0.1);check(x.alongMeters!=null && routePositionReference(stops,false,x)!=null);check(routeProjection(p(55.0,37.0),stops+s("extra",56.0,37.0),false)==null) }
  test("projection reference remains valid across antimeridian") { val stops=listOf(s("a",60.0,179.0),s("b",60.0,-179.0)); val x=routeProjection(p(60.0,180.0),stops,false)!!;val r=routePositionReference(stops,false,x)!!;near(r.fraction,0.5,1e-8);check(r.nextStop?.id=="b") }
  test("projection reference on closing segment") { val stops=listOf(s("a",0.0,0.0),s("b",0.0,1.0),s("c",1.0,1.0));val x=routeProjection(p(0.5,0.5),stops,true)!!;check(routePositionReference(stops,true,x)?.nextStop?.id=="a") }
+ test("route projection stops while scanning segments") {
+    val stops=(0 until 500).map{s("$it",55.0,37.0+it*0.001)}
+    val cancel=java.util.concurrent.CancellationException("obsolete route fix")
+    var checks=0
+    val failure=runCatching { routeProjection(p(55.0,37.1),stops,false,checkActive={
+        if (++checks == 700) throw cancel
+    }) }.exceptionOrNull()
+    check(failure === cancel && checks == 700)
+ }
+ test("route reference propagates cancellation before returning a marker") {
+    val stops=listOf(s("a",60.0,179.0),s("b",60.0,-179.0))
+    val projection=routeProjection(p(60.0,180.0),stops,false)!!
+    val cancel=java.util.concurrent.CancellationException("obsolete reference")
+    var checks=0
+    check(runCatching { routePositionReference(stops,false,projection,checkActive={
+        if (++checks == 3) throw cancel
+    }) }.exceptionOrNull() === cancel)
+ }
+ test("route reference builds at most one exact geometry across twelve position fixes") {
+    val stops = (0 until 500).map { s("step-$it", 55.0, 37.0 + it * 0.001) }
+    var builds = 0
+    var segmentsBuilt = 0
+    val session = RouteReferenceSession(stops, false) { preceding, loop ->
+        builds++
+        calculateRouteGeometry(preceding, loop).also { segmentsBuilt += it.segments.size }
+    }
+    repeat(12) { i ->
+        val p = stops[20 + 30 * i].coordinates!!
+        val projection = routeProjection(p, stops, false)!!
+        val legacy = routePositionReference(stops, false, projection)
+        check(legacy != null && session.reference(projection) == legacy)
+    }
+    println("ROUTE_REFERENCE fixes=12 stops=${stops.size} geometry_builds=$builds segments_built=$segmentsBuilt")
+    check(builds == 1 && segmentsBuilt == 499) { "same unchanged route geometry rebuilt for position fixes" }
+ }
+ test("route reference session uses defensive snapshot and rejects changed provenance") {
+    val stops = mutableListOf(s("a", 60.0, 179.0), s("b", 60.0, -179.0), s("c", 61.0, -178.0))
+    val session = RouteReferenceSession(stops, false)
+    val point = p(60.0, 180.0)
+    val valid = routeProjection(point, stops, false)!!
+    check(session.reference(valid)?.nextStop?.id == "b")
+    check(session.reference(valid.copy(remainingMeters = 0.0)) == null)
+    check(session.reference(valid, 30.0) == null)
+    stops[1] = stops[1].copy(coordinates = p(61.0, -179.0))
+    check(session.reference(valid)?.nextStop?.id == "b")
+    val changed = routeProjection(point, stops, false)!!
+    check(session.reference(changed) == null)
+ }
+ test("route reference session retains pole and closing-arc behavior") {
+    val stops = listOf(s("a", 90.0, 70.0), s("b", 79.0, 30.0), s("c", 79.0, 100.0))
+    val position = p(85.0, 30.0)
+    val projected = routeProjection(position, stops, true)!!
+    val expected = routePositionReference(stops, true, projected)!!
+    check(RouteReferenceSession(stops, true).reference(projected) == expected)
+    check(expected.nextStop?.id == "b")
+ }
  println("Navigation JVM checks: $passed passed, $failed failed");check(failed==0)
 }

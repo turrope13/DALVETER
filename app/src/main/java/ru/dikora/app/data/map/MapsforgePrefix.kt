@@ -4,10 +4,11 @@ import java.io.IOException
 import java.io.InputStream
 
 internal const val MAPSFORGE_MAGIC = "mapsforge binary OSM"
+internal const val MAPSFORGE_PREFIX_BYTES = 24
 
 /** Reads only the 20-byte signature and four following bytes; does not validate the full header. */
 internal fun readMapsforgePrefix(input: InputStream, checkCancellation: () -> Unit = {}): ByteArray {
-    val prefix = ByteArray(24)
+    val prefix = ByteArray(MAPSFORGE_PREFIX_BYTES)
     var offset = 0
     while (offset < prefix.size) {
         checkCancellation()

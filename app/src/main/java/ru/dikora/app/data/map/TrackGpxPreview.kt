@@ -9,7 +9,7 @@ import org.xml.sax.Attributes
 import org.xml.sax.InputSource
 import org.xml.sax.SAXException
 import org.xml.sax.SAXParseException
-import org.xml.sax.helpers.DefaultHandler
+import org.xml.sax.ext.DefaultHandler2
 
 /** Read-only geometry, not a recorded session. Never invents times or GPS accuracy. */
 data class GpxTrackPreview(val name: String, val segments: List<List<PlaceCoordinates>>, val estimatedMeters: Double) {
@@ -22,12 +22,22 @@ data class GpxTrackDocument(val tracks: List<GpxTrackPreview>, val ignoredRoutes
     val estimatedMeters: Double get() = tracks.sumOf { it.estimatedMeters }
 }
 
+private fun parseGpxCoordinate(attribute: String?, latitude: Boolean, decimal: Regex, location: () -> String): Double {
+    val label = if (latitude) "широта (lat)" else "долгота (lon)"
+    requireNotNull(attribute) { "${location()}: отсутствует $label" }
+    require(attribute.length <= 350) { "${location()}: $label — слишком длинное значение" }
+    val raw = attribute.trim()
+    require(raw.isNotEmpty()) { "${location()}: $label — пустое значение" }
+    require(decimal.matches(raw)) { "${location()}: $label — ожидается число с десятичной точкой" }
+    require(CoordinateValidator.isDecimalInRange(raw, latitude)) { "${location()}: $label вне диапазона" }
+    return raw.toDouble()
+}
+
 /** Bounded GPX 1.1 geometry reader. Metadata, times, elevations and extensions are not interpreted. */
 fun previewTrackGpx(bytes: ByteArray, checkCancellation: () -> Unit = {}): GpxTrackDocument {
     require(bytes.size in 1..MAX_ROUTE_DOCUMENT_BYTES) { "GPX пуст или превышает 4 МиБ" }
     checkCancellation()
     val xml = Charsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(bytes)).toString().removePrefix("\uFEFF")
-    require(!xml.contains("<!DOCTYPE") && !xml.contains("<!ENTITY")) { "DTD и сущности запрещены" }
     val ns = "http://www.topografix.com/GPX/1/1"
     val decimal = Regex("[+-]?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)")
     val path = ArrayList<String>()
@@ -38,7 +48,12 @@ fun previewTrackGpx(bytes: ByteArray, checkCancellation: () -> Unit = {}): GpxTr
     var capture: StringBuilder? = null
     var points = 0; var segmentCount = 0; var elements = 0; var routes = 0; var waypoints = 0
     var meters = 0.0
-    val handler = object : DefaultHandler() {
+    val handler = object : DefaultHandler2() {
+        override fun startDTD(name: String?, publicId: String?, systemId: String?) {
+            throw SAXException("DTD и сущности запрещены")
+        }
+        override fun resolveEntity(name: String?, publicId: String?, baseURI: String?, systemId: String?): InputSource =
+            throw SAXException("Внешние сущности запрещены")
         override fun error(e: SAXParseException) { throw e }
         override fun fatalError(e: SAXParseException) { throw e }
         override fun resolveEntity(publicId: String?, systemId: String?): InputSource = throw SAXException("Внешние сущности запрещены")
@@ -59,17 +74,12 @@ fun previewTrackGpx(bytes: ByteArray, checkCancellation: () -> Unit = {}): GpxTr
                 }
                 tag == "trkpt" && parent == "gpx/trk/trkseg" -> {
                     require(++points <= 10_000) { "Слишком много точек: максимум 10000" }
-                    fun coord(key: String): Double {
-                        val attribute = attributes.getValue(key).orEmpty()
-                        require(attribute.length <= 350) { "Некорректная координата GPX" }
-                        val raw = attribute.trim()
-                        require(decimal.matches(raw) && CoordinateValidator.isDecimalInRange(raw, key == "lat")) { "Координата GPX вне диапазона" }
-                        return raw.toDouble()
-                    }
-                    val lat = coord("lat"); val lon = coord("lon")
-                    require(CoordinateValidator.isValid(lat, lon)) { "Координата GPX вне диапазона" }
-                    val p = PlaceCoordinates(lat, lon)
                     val current = requireNotNull(segment)
+                    fun location() = "GPX: трек ${tracks.size + 1}, сегмент ${requireNotNull(segments).size + 1}, точка ${current.size + 1}"
+                    val lat = parseGpxCoordinate(attributes.getValue("lat"), true, decimal, ::location)
+                    val lon = parseGpxCoordinate(attributes.getValue("lon"), false, decimal, ::location)
+                    require(CoordinateValidator.isValid(lat, lon)) { "${location()}: координаты вне диапазона" }
+                    val p = PlaceCoordinates(lat, lon)
                     current.lastOrNull()?.let { meters += requireNotNull(OfflineGeodesy.leg(it, p)).meters }
                     current.add(p)
                 }
@@ -100,6 +110,9 @@ fun previewTrackGpx(bytes: ByteArray, checkCancellation: () -> Unit = {}): GpxTr
         }
     }
     val reader = SAXParserFactory.newInstance().apply { isNamespaceAware = true; isValidating = false }.newSAXParser().xmlReader
+    reader.setFeature("http://xml.org/sax/features/external-general-entities", false)
+    reader.setFeature("http://xml.org/sax/features/external-parameter-entities", false)
+    reader.setProperty("http://xml.org/sax/properties/lexical-handler", handler)
     reader.contentHandler = handler; reader.entityResolver = handler; reader.errorHandler = handler
     reader.parse(InputSource(StringReader(xml)))
     checkCancellation()

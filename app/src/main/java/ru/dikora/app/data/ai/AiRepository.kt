@@ -50,10 +50,8 @@ class AiRepository(
         snapshot.copy(conversations = listOf(fresh) + snapshot.conversations)
     }
 
-    fun deleteConversation(id: String): AiWriteResult = storage.update { snapshot ->
-        require(snapshot.conversations.count { it.id == id } == 1) { "Диалог не найден или его ID неоднозначен." }
-        snapshot.copy(conversations = snapshot.conversations.filterNot { it.id == id })
-    }
+    fun deleteConversation(expected: AiConversation): AiWriteResult =
+        deleteConfirmedLocalAiConversation(storage, expected)
 
     fun clearConversationContext(id: String): AiWriteResult = storage.update { snapshot ->
         val conversation = snapshot.conversations.singleOrNull { it.id == id } ?: error("Диалог не найден.")
@@ -141,45 +139,8 @@ class AiRepository(
         return result
     }
 
-    suspend fun dismissActionDraft(conversationId: String, messageId: String): Result<Unit> {
-        val before = (storage.load() as? AiLoadResult.Success)?.snapshot
-            ?: return Result.failure(IllegalStateException("Не удалось прочитать историю AI."))
-        val conversation = before.conversations.singleOrNull { it.id == conversationId }
-            ?: return Result.failure(IllegalStateException("Диалог не найден."))
-        val message = conversation.messages.singleOrNull { it.id == messageId }
-            ?: return Result.failure(IllegalStateException("Сообщение не найдено."))
-        val draft = message.actionDraft
-            ?: return Result.failure(IllegalStateException("В сообщении нет черновика действия."))
-
-        if (draft.status == ActionDraftStatus.APPLIED) {
-            return Result.failure(IllegalStateException("Уже применённое действие нельзя отклонить."))
-        }
-
-        storage.update { latest ->
-            val current = latest.conversations.singleOrNull { it.id == conversationId } ?: return@update latest
-            val updatedMessages = current.messages.map { msg ->
-                val d = msg.actionDraft
-                if (msg.id == messageId && d != null) {
-                    val dismissedDraft = when (d) {
-                        is AiActionDraft.GearKit -> d.copy(status = ActionDraftStatus.DISMISSED)
-                        is AiActionDraft.Checklist -> d.copy(status = ActionDraftStatus.DISMISSED)
-                        is AiActionDraft.MapPlaceDraft -> d.copy(status = ActionDraftStatus.DISMISSED)
-                        is AiActionDraft.JournalDraft -> d.copy(status = ActionDraftStatus.DISMISSED)
-                        is AiActionDraft.TripPlanDraft -> d.copy(status = ActionDraftStatus.DISMISSED)
-                    }
-                    msg.copy(actionDraft = dismissedDraft)
-                } else msg
-            }
-            val updatedFp = latest.preferences.feedbackProfile.withAction(draft.type, applied = false)
-            latest.copy(
-                preferences = latest.preferences.copy(feedbackProfile = updatedFp),
-                conversations = latest.conversations.map {
-                    if (it.id == conversationId) current.copy(messages = updatedMessages) else it
-                }
-            )
-        }
-        return Result.success(Unit)
-    }
+    suspend fun dismissActionDraft(conversationId: String, messageId: String): Result<Unit> =
+        dismissLocalAiActionDraft(storage, conversationId, messageId)
 
     suspend fun ask(conversationId: String, prompt: String, mode: AiMode): AiWriteResult {
         val question = sanitizeAiText(prompt).trim()
@@ -346,12 +307,9 @@ class AiRepository(
         // The non-streaming path already loads and validates the context in ask().
         // Avoid building the full catalog twice when no native model is ready.
         if (AiTopicRouting.isFixedAppHelp(question) || useLocalEvidence(requested, mode, conversation.context) || !isLocalLlmReady) {
-            val askResult = ask(conversationId, prompt, mode)
-            if (askResult is AiWriteResult.Saved) {
-                val lastAssistantMsg = askResult.snapshot.conversations.singleOrNull { it.id == conversationId }?.messages?.lastOrNull()
-                lastAssistantMsg?.text?.let { onToken(it) }
-            }
-            return askResult
+            // Non-streaming answers already have an authoritative persisted result.
+            // Do not suspend in a fake final token callback after committing it.
+            return ask(conversationId, prompt, mode)
         }
         val context = try {
             gateway.read(
@@ -436,10 +394,23 @@ class AiRepository(
         return analytics.generateReport(context.records, snapshot.preferences.userProfile)
     }
 
-    suspend fun loadInsights(): Pair<List<AiAnswer>, List<String>> {
-        val snapshot = (storage.load() as? AiLoadResult.Success)?.snapshot ?: return emptyList<AiAnswer>() to listOf("Не удалось прочитать настройки AI.")
-        val context = gateway.read(snapshot.preferences, AiLaunchContext(), requested = null, analyzeAll = true)
-        return engine.insights(context).filterNot { answer -> answer.insightKey?.let { it in snapshot.preferences.hiddenInsightKeys } == true } to context.warnings
+    suspend fun loadInsights(): Pair<List<AiAnswer>, List<String>> =
+        loadInsightBatch().let { it.answers to it.warnings }
+
+    internal suspend fun loadInsightBatch(): AiInsightBatch {
+        val preferences = (storage.load() as? AiLoadResult.Success)?.snapshot?.preferences
+            ?: return AiInsightBatch(null, emptyList(), listOf("Не удалось прочитать настройки AI."))
+        val access = preferences.insightAccess()
+        val context = gateway.read(preferences, AiLaunchContext(), requested = null, analyzeAll = true)
+        val answers = engine.insights(context).filterNot { answer -> answer.insightKey?.let(access.hiddenKeys::contains) == true }
+        currentCoroutineContext().ensureActive()
+        val latest = (storage.load() as? AiLoadResult.Success)?.snapshot?.preferences
+            ?: return AiInsightBatch(null, emptyList(), listOf("Не удалось подтвердить настройки AI."))
+        // Derived summaries can mix modules; dropping the whole result is safer than filtering citations.
+        if (latest.insightAccess() != access) {
+            return AiInsightBatch(null, emptyList(), listOf("Доступ или видимость выводов изменились. Обновите сводку."))
+        }
+        return AiInsightBatch(access, answers, context.warnings)
     }
 
     private fun relatedModulesFor(module: AiModule?): Set<AiModule> = when (module) {
@@ -457,6 +428,21 @@ class AiRepository(
     }
 }
 
+
+internal data class AiInsightAccess(
+    val personalDataEnabled: Boolean,
+    val modules: Set<AiModule>,
+    val hiddenKeys: Set<String>,
+)
+
+internal fun AiPreferences.insightAccess(): AiInsightAccess =
+    AiInsightAccess(usePersonalData, allowedPersonalModules(), hiddenInsightKeys.toSet())
+
+internal data class AiInsightBatch(
+    val access: AiInsightAccess?,
+    val answers: List<AiAnswer>,
+    val warnings: List<String>,
+)
 
 /** Reject results produced from a previous conversation or privacy/provider configuration. */
 internal fun requireAiRequestUnchanged(
@@ -476,3 +462,43 @@ internal fun requireAiRequestUnchanged(
         "Настройки AI изменились во время генерации. Ответ не сохранён."
     }
 }
+
+internal fun dismissLocalAiActionDraft(storage: AiStorage, conversationId: String, messageId: String): Result<Unit> {
+    val receipt = storage.update { snapshot ->
+        val conversation = snapshot.conversations.singleOrNull { it.id == conversationId } ?: error("Диалог не найден.")
+        val message = conversation.messages.singleOrNull { it.id == messageId } ?: error("Сообщение не найдено.")
+        val draft = message.actionDraft ?: error("В сообщении нет черновика действия.")
+        check(draft.status != ActionDraftStatus.APPLIED) { "Уже применённое действие нельзя отклонить." }
+        // Retry can confirm an already visible dismissal, but must not count it again.
+        if (draft.status == ActionDraftStatus.DISMISSED) return@update snapshot
+
+        val dismissed = when (draft) {
+            is AiActionDraft.GearKit -> draft.copy(status = ActionDraftStatus.DISMISSED)
+            is AiActionDraft.Checklist -> draft.copy(status = ActionDraftStatus.DISMISSED)
+            is AiActionDraft.MapPlaceDraft -> draft.copy(status = ActionDraftStatus.DISMISSED)
+            is AiActionDraft.JournalDraft -> draft.copy(status = ActionDraftStatus.DISMISSED)
+            is AiActionDraft.TripPlanDraft -> draft.copy(status = ActionDraftStatus.DISMISSED)
+        }
+        val changed = conversation.copy(messages = conversation.messages.map {
+            if (it.id == messageId) it.copy(actionDraft = dismissed) else it
+        })
+        snapshot.copy(
+            preferences = snapshot.preferences.copy(
+                feedbackProfile = snapshot.preferences.feedbackProfile.withAction(draft.type, applied = false)
+            ),
+            conversations = snapshot.conversations.map { if (it.id == conversationId) changed else it }
+        )
+    }
+    return when (receipt) {
+        is AiWriteResult.Saved -> Result.success(Unit)
+        is AiWriteResult.Failure -> Result.failure(IllegalStateException(receipt.message))
+    }
+}
+
+/** Unrelated preferences do not invalidate a confirmation; changed target data does. */
+internal fun deleteConfirmedLocalAiConversation(storage: AiStorage, expected: AiConversation): AiWriteResult =
+    storage.update { snapshot ->
+        val current = snapshot.conversations.singleOrNull { it.id == expected.id }
+        require(current == expected) { "Диалог изменился или уже удалён. Проверь историю и подтверди удаление заново." }
+        snapshot.copy(conversations = snapshot.conversations.filterNot { it.id == expected.id })
+    }

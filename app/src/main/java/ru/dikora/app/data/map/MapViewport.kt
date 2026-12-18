@@ -6,5 +6,5 @@ import ru.dikora.app.data.PlaceCoordinates
 data class MapViewport(
     val center: PlaceCoordinates,
     val zoom: Int,
-    val rotationDegrees: Float = 0f
+    val rotationDegrees: Float = 0f,
 )

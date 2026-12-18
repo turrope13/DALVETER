@@ -123,13 +123,21 @@ class OfflineMapCatalog(context: Context) {
                         "Заголовок Mapsforge содержит некорректные географические границы покрытия."
                     }
 
-                    // Render verification: read actual tile data block from the map file
-                    val start = info.startPosition ?: box.centerPoint
-                    val zoom = (info.startZoomLevel?.toInt() ?: ((info.zoomLevelMin + info.zoomLevelMax) / 2)).coerceIn(0, 22).toByte()
-                    val tileX = MercatorProjection.longitudeToTileX(start.longitude, zoom)
-                    val tileY = MercatorProjection.latitudeToTileY(start.latitude, zoom)
-                    val testTile = Tile(tileX, tileY, zoom, 256)
-                    val testRead = runCatching { mapFile.readMapData(testTile) }.getOrNull()
+                    val coverage = OfflineMapCoverage(box.minLatitude, box.minLongitude, box.maxLatitude, box.maxLongitude)
+                    val probe = mapVerificationProbe(
+                        coverage,
+                        info.startPosition?.let { ru.dikora.app.data.PlaceCoordinates(it.latitude, it.longitude) },
+                        info.startZoomLevel?.toInt(),
+                        info.zoomLevelMin.toInt(),
+                        info.zoomLevelMax.toInt(),
+                    )
+                    // A header-guided tile read is diagnostic, not pixel or coverage evidence.
+                    val testRead = probe?.let {
+                        val zoom = it.zoom.toByte()
+                        val tileX = MercatorProjection.longitudeToTileX(it.point.longitude, zoom)
+                        val tileY = MercatorProjection.latitudeToTileY(it.point.latitude, zoom)
+                        runCatching { mapFile.readMapData(Tile(tileX, tileY, zoom, 256)) }.getOrNull()
+                    }
 
                     val verifiedState = if (testRead != null) OfflineMapState.RENDER_VERIFIED else OfflineMapState.RENDERER_OPENED
                     val stateMsg = if (testRead != null) {
@@ -142,12 +150,7 @@ class OfflineMapCatalog(context: Context) {
                         state = verifiedState,
                         stateMessage = stateMsg,
                         formatVersion = info.fileVersion,
-                        coverage = OfflineMapCoverage(
-                            box.minLatitude,
-                            box.minLongitude,
-                            box.maxLatitude,
-                            box.maxLongitude
-                        ),
+                        coverage = coverage,
                         mapDateEpochMillis = info.mapDate,
                         createdBy = info.createdBy,
                         sourceComment = info.comment
@@ -285,6 +288,9 @@ class OfflineMapCatalog(context: Context) {
                 return@withContext OfflineMapImportResult.Rejected("Выберите файл .map. MBTiles и PMTiles не подходят для движка Mapsforge.")
             }
             val declaredSize = querySize(uri)
+            if (declaredSize != null && declaredSize < MAPSFORGE_PREFIX_BYTES) {
+                return@withContext OfflineMapImportResult.Rejected("Файл карты слишком короткий.")
+            }
             if (declaredSize != null && declaredSize > maxImportBytes) {
                 return@withContext OfflineMapImportResult.Rejected("Файл больше допустимого лимита 2 ГиБ.")
             }
@@ -295,7 +301,8 @@ class OfflineMapCatalog(context: Context) {
                 return@withContext OfflineMapImportResult.Rejected("Не удалось создать локальный каталог карт.")
             }
             val availableBeforeCopy = root.usableSpace
-            if (declaredSize != null && declaredSize > availableBeforeCopy) {
+            if (availableBeforeCopy < MAPSFORGE_PREFIX_BYTES ||
+                (declaredSize != null && declaredSize > availableBeforeCopy)) {
                 return@withContext OfflineMapImportResult.Rejected("Недостаточно свободного места для импорта.")
             }
             val temp = File(root, ".import-${UUID.randomUUID()}.tmp")
@@ -325,13 +332,21 @@ class OfflineMapCatalog(context: Context) {
                     val latest = readIndex()
                     require(latest.entries.size < 100_000) { "Каталог карт заполнен." }
                     importContext.ensureActive()
-                    promoteAtomically(temp, file)
-                    try {
-                        writeIndex(latest.copy(entries = latest.entries + entry))
-                    } catch (failure: Exception) {
-                        file.delete()
-                        throw failure
+                    check(java.nio.file.Files.notExists(file.toPath(), java.nio.file.LinkOption.NOFOLLOW_LINKS)) {
+                        "Локальный файл карты уже существует. Повторите импорт."
                     }
+                    commitPromotedMapImport(
+                        promote = { promoteAtomically(temp, file) },
+                        writeIndex = { writeIndex(latest.copy(entries = latest.entries + entry)) },
+                        observeIndex = {
+                            val found = readIndex().entries.singleOrNull { it.id == id }
+                            when {
+                                found == null -> MapImportIndexReceipt.MISSING
+                                found == entry && file.isFile && file.length() == entry.byteCount -> MapImportIndexReceipt.PRESENT
+                                else -> MapImportIndexReceipt.UNKNOWN
+                            }
+                        },
+                    )
                 }
                 OfflineMapImportResult.Imported(entry)
             } catch (cancelled: CancellationException) {

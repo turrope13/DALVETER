@@ -52,6 +52,63 @@ class RestoreOperationJournalTest {
         assertEquals("interrupted", pending.readText())
     }
 
+    @Test fun conflictingLegacyBackupCannotReplaceApplyingRecord() {
+        val base = File(folder.root, "restore-operation.state")
+        val backup = File(folder.root, "restore-operation.state.bak")
+        val operationId = "54844c41-21c8-431b-b350-bff803c5320d"
+        val applying = "1|$operationId|APPLYING"
+        val terminal = "1|$operationId|ABORTED"
+        base.writeText(applying)
+        backup.writeText(terminal)
+        val journal = RestoreOperationJournal(folder.root)
+
+        assertEquals(RestoreStartupDecision.JOURNAL_UNREADABLE, RestoreStartupPolicy.assess(journal))
+        assertThrows(IOException::class.java) { journal.begin() }
+        assertEquals(applying, base.readText())
+        assertEquals(terminal, backup.readText())
+    }
+
+    @Test fun loneLegacyBackupStillRequiresRecovery() {
+        val backup = File(folder.root, "restore-operation.state.bak")
+        backup.writeText("1|54844c41-21c8-431b-b350-bff803c5320d|APPLYING")
+
+        val journal = RestoreOperationJournal(folder.root)
+        assertEquals(RestoreStartupDecision.RECOVERY_REQUIRED, RestoreStartupPolicy.assess(journal))
+        assertEquals(RestoreJournalPhase.APPLYING, journal.read()!!.state)
+    }
+
+    @Test fun startupInspectionDoesNotDeletePendingBytesBesideCommittedEvidence() {
+        val id = "54844c41-21c8-431b-b350-bff803c5320d"
+        val committed = File(folder.root, "restore-operation.state").apply { writeText("1|$id|APPLYING") }
+        val pending = File(folder.root, "restore-operation.state.new").apply { writeText("partly-written-marker") }
+        val journal = RestoreOperationJournal(folder.root)
+
+        repeat(2) {
+            val assessment = RestoreStartupPolicy.inspect(journal)
+            assertEquals(RestoreStartupDecision.JOURNAL_UNREADABLE, assessment.decision)
+            assertEquals(RestoreJournalProblem.UNCOMMITTED_RECORD, assessment.problem)
+            assertNull("an uncommitted write must not authorize recovery", assessment.record)
+            assertEquals("1|$id|APPLYING", committed.readText())
+            assertTrue("inspection removed pending evidence", pending.isFile)
+            assertEquals("partly-written-marker", pending.readText())
+        }
+    }
+
+    @Test fun startupInspectionDoesNotPromoteLegacyBackupBeforeAnExplicitWrite() {
+        val id = "54844c41-21c8-431b-b350-bff803c5320d"
+        val base = File(folder.root, "restore-operation.state")
+        val backup = File(folder.root, "restore-operation.state.bak").apply { writeText("1|$id|PREPARED") }
+        val journal = RestoreOperationJournal(folder.root)
+        val assessment = RestoreStartupPolicy.inspect(journal)
+
+        assertEquals(RestoreStartupDecision.PREPARATION_INTERRUPTED, assessment.decision)
+        assertFalse("inspection moved legacy evidence into the base path", base.exists())
+        assertEquals("1|$id|PREPARED", backup.readText())
+        val aborted = RestoreStartupPolicy.abortInterruptedPreparation(journal, assessment)
+        assertEquals(RestoreJournalPhase.ABORTED, aborted.state)
+        assertEquals(aborted, journal.read())
+    }
+
     @Test fun symbolicJournalPathsBlockStartupWithoutTouchingTarget() {
         val target = File(folder.root, "unrelated.txt").apply { writeText("keep") }
         val dir = folder.newFolder("journal")
@@ -68,6 +125,15 @@ class RestoreOperationJournalTest {
         val alias = File(folder.root, "alias")
         java.nio.file.Files.createSymbolicLink(alias.toPath(), dir.toPath())
         assertEquals(RestoreStartupDecision.JOURNAL_UNREADABLE, RestoreStartupPolicy.assess(RestoreOperationJournal(alias)))
+    }
+
+    @Test fun directoryInPlaceOfJournalBlocksStartupAndPreservesIt() {
+        val directory = File(folder.root, "restore-operation.state").apply { mkdir() }
+        val sentinel = File(directory, "user-data").apply { writeText("keep") }
+        val journal = RestoreOperationJournal(folder.root)
+        assertEquals(RestoreStartupDecision.JOURNAL_UNREADABLE, RestoreStartupPolicy.assess(journal))
+        assertThrows(IOException::class.java) { journal.begin() }
+        assertEquals("keep", sentinel.readText())
     }
 
     @Test fun abbreviatedUuidIsRejected() {

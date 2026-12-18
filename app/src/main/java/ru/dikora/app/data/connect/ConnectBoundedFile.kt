@@ -14,8 +14,8 @@ internal fun readBoundedConnect(input: InputStream, min: Int, max: Int): ByteArr
         var used = 0
         while (used < buffer.size) {
             val n = input.read(buffer, used, buffer.size - used)
-            if (n < 0) break
-            require(n > 0) { "Источник не возвращает данные" }
+            if (n == -1) break
+            require(n in 1..(buffer.size - used)) { "Источник возвращает недопустимое число байтов" }
             used += n
         }
         require(used in min..max) { "Недопустимый размер файла настроек или профиля" }

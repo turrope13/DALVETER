@@ -182,7 +182,7 @@ Java_ru_dikora_app_data_ai_LlamaCppRuntime_nativeLoadModel(
             return 0;
         }
 
-        LOGI("Loading GGUF model from path: %s", path.c_str());
+        LOGI("Loading GGUF model.");
 
         std::call_once(g_init_flag, []() {
             LOGI("Ensuring llama.cpp backend runtime is initialized...");
@@ -219,8 +219,8 @@ Java_ru_dikora_app_data_ai_LlamaCppRuntime_nativeLoadModel(
 
         LOGI("GGUF model loaded successfully. Assigned safe handle: %lld", (long long)handle);
         return handle;
-    } catch (const std::exception& e) {
-        LOGE("Exception in nativeLoadModel: %s", e.what());
+    } catch (const std::exception&) {
+        LOGE("nativeLoadModel failed (std::exception).");
         return 0;
     } catch (...) {
         LOGE("Unknown exception in nativeLoadModel");

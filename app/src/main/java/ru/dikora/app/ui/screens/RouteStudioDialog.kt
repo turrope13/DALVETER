@@ -10,8 +10,13 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
@@ -51,15 +56,19 @@ fun RouteStudioDialog(places: List<PlaceEntry>, startNew: Boolean = false,
     LaunchedEffect(lastPage) { routePage = routePage.coerceIn(0, lastPage) }
     val visibleRoutes = remember(filteredRoutes, page) { filteredRoutes.drop(page * pageSize).take(pageSize) }
     var exportMessage by remember { mutableStateOf<String?>(null) }
+    var pendingLinkedJson by rememberSaveable { mutableStateOf<Boolean?>(null) }
     val exportPicker = androidx.activity.compose.rememberLauncherForActivityResult(
         androidx.activity.result.contract.ActivityResultContracts.CreateDocument("application/json")
     ) { uri ->
-        if (uri != null) {
+        val linked = pendingLinkedJson
+        pendingLinkedJson = null
+        if (uri != null && linked != null) {
             busy = true
             scope.launch {
                 try {
                     withContext(Dispatchers.IO) {
-                        val bytes = store.exportSnapshot().getOrThrow().toString().toByteArray(Charsets.UTF_8)
+                        val snapshot = if (linked) store.exportSnapshot() else store.exportRouteTransferSnapshot()
+                        val bytes = snapshot.getOrThrow().toString().toByteArray(Charsets.UTF_8)
                         require(bytes.size <= 4 * 1024 * 1024) { "Снимок превышает лимит импорта 4 МБ" }
                         val output = context.contentResolver.openOutputStream(uri, "wt")
                             ?: throw IllegalStateException("Не удалось открыть файл для записи")
@@ -70,12 +79,29 @@ fun RouteStudioDialog(places: List<PlaceEntry>, startNew: Boolean = false,
                         } ?: error("Не удалось открыть записанный файл для проверки")
                         check(observed.contentEquals(bytes)) { "Контрольное чтение не подтвердило экспорт." }
                     }
-                    exportMessage = "Файл маршрутов записан и проверен контрольным чтением"
+                    exportMessage = if (linked) "Диагностический JSON записан и проверен. Связи экспедиций не импортируются."
+                    else "JSON для переноса записан и проверен. Связи экспедиций в файл не включены."
                     error = null
                 } catch (e: kotlinx.coroutines.CancellationException) { throw e }
                 catch (e: Exception) { error = e.message ?: "Ошибка экспорта"; exportMessage = null }
                 finally { busy = false }
             }
+        } else {
+            busy = false
+            if (uri != null) error = "Тип экспорта не удалось восстановить. Повторите выбор файла."
+        }
+    }
+    fun launchRouteJsonExport(includePlanLinks: Boolean) {
+        exportMessage = null
+        error = null
+        pendingLinkedJson = includePlanLinks
+        busy = true
+        try {
+            exportPicker.launch(if (includePlanLinks) "dalveter-routes-diagnostics.json" else "dalveter-routes.json")
+        } catch (cancelled: kotlinx.coroutines.CancellationException) {
+            pendingLinkedJson = null; busy = false; throw cancelled
+        } catch (_: Exception) {
+            pendingLinkedJson = null; busy = false; error = "Не удалось открыть выбор файла JSON"
         }
     }
     // Export only an explicitly selected saved route; never modify the local library.
@@ -123,9 +149,7 @@ fun RouteStudioDialog(places: List<PlaceEntry>, startNew: Boolean = false,
                         val bytes = context.contentResolver.openInputStream(uri)?.use { input ->
                             readRouteDocument(input) { operationContext.ensureActive() }
                         } ?: throw IllegalStateException("Не удалось открыть файл")
-                        val decoded = Charsets.UTF_8.newDecoder().decode(java.nio.ByteBuffer.wrap(bytes)).toString()
-                        val root = org.json.JSONObject(decoded)
-                        root.optJSONObject("routeStudioSnapshot") ?: root
+                        decodeRouteImportSnapshot(bytes) { operationContext.ensureActive() }
                     }
                     importPreview = withContext(Dispatchers.IO) { store.previewImport(snapshot).getOrThrow() }
                     importSnapshot = snapshot
@@ -136,7 +160,7 @@ fun RouteStudioDialog(places: List<PlaceEntry>, startNew: Boolean = false,
             }
         }
     }
-    var gpxNotice by remember { mutableStateOf<String?>(null) }
+    var routeDocumentNotice by remember { mutableStateOf<String?>(null) }
     val gpxImportPicker = androidx.activity.compose.rememberLauncherForActivityResult(
         androidx.activity.result.contract.ActivityResultContracts.OpenDocument()
     ) { uri ->
@@ -154,11 +178,38 @@ fun RouteStudioDialog(places: List<PlaceEntry>, startNew: Boolean = false,
                     editBaseline = null
                     draft = SavedRoute(UUID.randomUUID().toString(), imported.title,
                         imported.points.map { RouteStop(UUID.randomUUID().toString(), it.title, it.coordinates) }, imported.returnToStart)
-                    gpxNotice = if (imported.fromTrack) "Трек преобразован в плановые точки. Время, высота и другие метаданные не перенесены."
+                    routeDocumentNotice = if (imported.fromTrack) "Трек преобразован в плановые точки. Время, высота и другие метаданные не перенесены."
                         else "Импортированы названия и координаты. Прочие метаданные GPX не перенесены."
                     error = null; exportMessage = null
                 } catch (e: kotlinx.coroutines.CancellationException) { throw e }
                 catch (e: Exception) { error = e.message ?: "Ошибка чтения GPX" }
+                finally { busy = false }
+            }
+        }
+    }
+    val kmlImportPicker = androidx.activity.compose.rememberLauncherForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.OpenDocument()
+    ) { uri ->
+        if (uri != null) {
+            busy = true
+            scope.launch {
+                try {
+                    val imported = withContext(Dispatchers.IO) {
+                        val operationContext = currentCoroutineContext()
+                        val bytes = context.contentResolver.openInputStream(uri)?.use {
+                            readRouteDocument(it) { operationContext.ensureActive() }
+                        } ?: error("Не удалось открыть KML")
+                        decodeRouteKml(bytes) { operationContext.ensureActive() }
+                    }
+                    editBaseline = null
+                    draft = SavedRoute(UUID.randomUUID().toString(), imported.title,
+                        imported.points.mapIndexed { index, point ->
+                            RouteStop(UUID.randomUUID().toString(), "Точка ${index + 1}", point)
+                        }, false)
+                    routeDocumentNotice = "Из линии KML перенесены координаты в исходном порядке, без высот и иных метаданных."
+                    error = null; exportMessage = null
+                } catch (e: kotlinx.coroutines.CancellationException) { throw e }
+                catch (e: Exception) { error = e.message ?: "Ошибка чтения KML" }
                 finally { busy = false }
             }
         }
@@ -177,9 +228,9 @@ fun RouteStudioDialog(places: List<PlaceEntry>, startNew: Boolean = false,
             }
         }, { error = it.message ?: "Ошибка чтения" })
     }
-    AlertDialog(onDismissRequest = { if (!busy) onDismiss() }, title = { Column { Text("DALVETER", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary); Text(if (draft == null) "Маршруты" else "Редактор маршрута", fontWeight = FontWeight.Bold) } }, text = {
+    AlertDialog(onDismissRequest = { if (!busy) onDismiss() }, title = { Column { Text("DALVETER", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary); RouteDialogTitle(if (draft == null) "Маршруты" else "Редактор маршрута", bold = true) } }, text = {
         Column(Modifier.heightIn(max = 480.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+            error?.let { RouteDialogFeedback(it, isError = true) }
             exportMessage?.let { Text(it) }
             val current = draft
             if (current != null) placesWarning?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
@@ -234,10 +285,27 @@ fun RouteStudioDialog(places: List<PlaceEntry>, startNew: Boolean = false,
                         }
                     }
                 }
-                OutlinedButton(onClick = { exportMessage = null; exportPicker.launch("dalveter-routes.json") }, enabled = !busy && routes != null) { DalveterAssetIcon(R.drawable.dv_action_download, Modifier.size(18.dp), tint = LocalContentColor.current); Spacer(Modifier.width(4.dp)); Text("Экспорт JSON маршрутов") }
+                OutlinedButton(onClick = { launchRouteJsonExport(false) }, enabled = !busy && routes != null,
+                    modifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.touchTarget)) {
+                    DalveterAssetIcon(R.drawable.dv_action_download, Modifier.size(18.dp), tint = LocalContentColor.current)
+                    Spacer(Modifier.width(4.dp))
+                    Text("Экспорт JSON для переноса")
+                }
+                Text("Маршруты и остановки без связей с экспедициями. Связи на этом устройстве сохраняются.", style = MaterialTheme.typography.bodySmall)
+                OutlinedButton(onClick = { launchRouteJsonExport(true) }, enabled = !busy && routes != null,
+                    modifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.touchTarget)) { Text("Диагностический JSON со связями") }
                 OutlinedButton(onClick = { importPicker.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) }, enabled = !busy && routes != null) { DalveterAssetIcon(R.drawable.dv_action_upload, Modifier.size(18.dp), tint = LocalContentColor.current); Spacer(Modifier.width(4.dp)); Text("Проверить JSON маршрутов") }
-                OutlinedButton(onClick = { gpxNotice = null; gpxImportPicker.launch(arrayOf("application/gpx+xml", "application/xml", "text/xml", "application/octet-stream", "text/plain")) }, enabled = !busy && routes != null, modifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.touchTarget)) { DalveterAssetIcon(R.drawable.dv_action_upload, Modifier.size(18.dp), tint = LocalContentColor.current); Spacer(Modifier.width(4.dp)); Text("Импорт GPX") }
+                OutlinedButton(onClick = { routeDocumentNotice = null; gpxImportPicker.launch(arrayOf("application/gpx+xml", "application/xml", "text/xml", "application/octet-stream", "text/plain")) }, enabled = !busy && routes != null, modifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.touchTarget)) { DalveterAssetIcon(R.drawable.dv_action_upload, Modifier.size(18.dp), tint = LocalContentColor.current); Spacer(Modifier.width(4.dp)); Text("Импорт GPX") }
                 Text("Один маршрут или трек с одним сегментом, GPX 1.1. Сначала просмотр, затем сохранение.", style = MaterialTheme.typography.bodySmall)
+                OutlinedButton(onClick = {
+                    routeDocumentNotice = null
+                    kmlImportPicker.launch(arrayOf("application/vnd.google-earth.kml+xml", "application/xml", "text/xml", "application/octet-stream", "text/plain"))
+                }, enabled = !busy && routes != null, modifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.touchTarget)) {
+                    DalveterAssetIcon(R.drawable.dv_action_upload, Modifier.size(18.dp), tint = LocalContentColor.current)
+                    Spacer(Modifier.width(4.dp))
+                    Text("Импорт KML")
+                }
+                Text("KML 2.2: одна линия без других объектов и внешних ресурсов. KMZ не поддерживается.", style = MaterialTheme.typography.bodySmall)
                 Button(onClick = { editBaseline = null; draft = SavedRoute(UUID.randomUUID().toString(), "", emptyList()); error = null }, enabled = routes != null && !busy, modifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.touchTarget)) { DalveterAssetIcon(R.drawable.dv_action_add, Modifier.size(18.dp), tint = LocalContentColor.current); Spacer(Modifier.width(4.dp)); Text("Новый маршрут") }
             } else {
                 OutlinedTextField(current.title, { draft = current.copy(title = it) }, label = { Text("Название") }, enabled = !busy, modifier = Modifier.fillMaxWidth())
@@ -250,7 +318,7 @@ fun RouteStudioDialog(places: List<PlaceEntry>, startNew: Boolean = false,
                         Text("${current.stops.size} остановок · приближённая длина по сфере, без оценки времени или проходимости", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onPrimaryContainer)
                     }
                 }
-                gpxNotice?.let { Text(it + " Данные не сохранены до нажатия «Сохранить».", style = MaterialTheme.typography.bodySmall) }
+                routeDocumentNotice?.let { RouteDialogFeedback(it + " Данные не сохранены до нажатия «Сохранить».") }
                 RoutePreview(current)
                 RouteAreaPanel(current)
                 RouteLegDetails(current)
@@ -300,18 +368,18 @@ fun RouteStudioDialog(places: List<PlaceEntry>, startNew: Boolean = false,
             scope.launch {
                 try {
                     val result = withContext(Dispatchers.IO) { store.saveIfUnchanged(current, baseline).getOrThrow(); store.load().getOrThrow() }
-                    routes = result; draft = null; editBaseline = null; gpxNotice = null; error = null
+                    routes = result; draft = null; editBaseline = null; routeDocumentNotice = null; error = null
                 } catch (e: kotlinx.coroutines.CancellationException) { throw e }
                 catch (e: Exception) { error = e.message ?: "Ошибка сохранения" }
                 finally { busy = false }
             }
         }) { Text("Сохранить") }
-    }, dismissButton = { TextButton(enabled = !busy, onClick = { if (draft != null) { draft = null; editBaseline = null; gpxNotice = null; error = null; scope.launch {
+    }, dismissButton = { TextButton(enabled = !busy, onClick = { if (draft != null) { draft = null; editBaseline = null; routeDocumentNotice = null; error = null; scope.launch {
         withContext(Dispatchers.IO) { store.load() }.fold({ routes = it }, { error = it.message ?: "Ошибка чтения" })
     } } else onDismiss() }) { Text(if (draft != null) "Отмена" else "Закрыть") } })
     importPreview?.let { preview ->
         AlertDialog(onDismissRequest = { if (!busy) { importPreview = null; importSnapshot = null } },
-            title = { Text("Предварительный анализ") },
+            title = { RouteDialogTitle("Предварительный анализ") },
             text = { Column(Modifier.verticalScroll(rememberScrollState())) {
                 Text("Новые: ${preview.newRoutes}")
                 Text("Идентичные: ${preview.identicalRoutes}")
@@ -388,5 +456,20 @@ private fun ManualRouteStopEditor(enabled: Boolean, onAdd: (String, PlaceCoordin
                 title = ""; latitude = ""; longitude = ""; expanded = false
             }
         }) { Text("Добавить точку") }
+    }
+}
+
+@Composable
+internal fun RouteDialogTitle(text: String, bold: Boolean = false) {
+    Text(text, modifier = Modifier.semantics { heading() }, fontWeight = if (bold) FontWeight.Bold else null)
+}
+
+@Composable
+internal fun RouteDialogFeedback(text: String, isError: Boolean = false) {
+    val status = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
+    if (isError) {
+        Text(text, modifier = status, color = MaterialTheme.colorScheme.error)
+    } else {
+        Text(text, modifier = status, style = MaterialTheme.typography.bodySmall)
     }
 }

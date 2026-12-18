@@ -1,6 +1,9 @@
 package ru.dikora.app.data.weather
 
 import android.net.Uri
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
+import ru.dikora.app.data.backup.withRestoreDocumentWrite
 import java.util.concurrent.CancellationException
 import java.io.File
 import java.util.Locale
@@ -9,9 +12,13 @@ import java.util.UUID
 class WeatherRepository(
     private val storage: WeatherStorage,
     private val photoStore: WeatherPhotoStore,
-    val forecastProvider: WeatherForecastProvider = NotConfiguredWeatherProvider()
+    val forecastProvider: WeatherForecastProvider = NotConfiguredWeatherProvider(),
+    private val forecastClock: () -> Long = System::currentTimeMillis
 ) {
     fun load(): WeatherLoadResult = storage.load()
+
+    /** Shared wall-clock source for cache admission and on-screen display. */
+    internal fun forecastTimeNow(): Long = forecastClock()
 
     fun saveMapPlace(name: String, placeId: String, latitude: Double?, longitude: Double?): WeatherWriteResult {
         require(name.isNotBlank() && placeId.isNotBlank()) { "Место MAP имеет неверные данные." }
@@ -22,7 +29,7 @@ class WeatherRepository(
             val existing = candidates.singleOrNull()
             val row = (existing ?: WeatherLocation(name = name.trim(), mapPlaceId = placeId)).copy(
                 name = name.trim(), latitude = latitude, longitude = longitude,
-                lastUsedAt = nextWeatherVersion(existing?.lastUsedAt)
+                lastUsedAt = nextLocationRecency(snapshot)
             )
             val forecasts = if (existing != null && !sameForecastLocation(existing, row)) {
                 snapshot.forecasts.filterNot { it.locationId == existing.id }
@@ -42,7 +49,7 @@ class WeatherRepository(
             val existing = candidates.singleOrNull()
             val row = (existing ?: WeatherLocation(name = clean)).copy(
                 name = clean,
-                lastUsedAt = nextWeatherVersion(existing?.lastUsedAt)
+                lastUsedAt = nextLocationRecency(snapshot)
             )
             snapshot.copy(locations = (listOf(row) + snapshot.locations.filterNot { it.id == row.id }).sortedByDescending(WeatherLocation::lastUsedAt))
         }
@@ -58,10 +65,19 @@ class WeatherRepository(
             require(candidates.size <= 1) { "GPS-место WEATHER неоднозначно." }
             val existing = candidates.singleOrNull()
             val row = (existing ?: WeatherLocation(name = "Текущая точка", latitude = lat, longitude = lon)).copy(
-                lastUsedAt = nextWeatherVersion(existing?.lastUsedAt)
+                lastUsedAt = nextLocationRecency(snapshot)
             )
             snapshot.copy(locations = (listOf(row) + snapshot.locations.filterNot { it.id == row.id }).sortedByDescending(WeatherLocation::lastUsedAt))
         }
+    }
+
+    /** Selecting an existing WEATHER record changes only its local recency, never its MAP link or forecast. */
+    fun selectSavedLocation(expected: WeatherLocation): WeatherWriteResult = storage.update { snapshot ->
+        val target = requireWeatherRecord(snapshot.locations, expected.id, expected, WeatherLocation::id)
+        val timestamp = nextLocationRecency(snapshot)
+        snapshot.copy(locations = snapshot.locations.map {
+            if (it.id == target.id) target.copy(lastUsedAt = timestamp) else it
+        }.sortedByDescending(WeatherLocation::lastUsedAt))
     }
 
     fun setLocationFavorite(id: String, favorite: Boolean, expected: WeatherLocation? = null): WeatherWriteResult = storage.update { snapshot ->
@@ -77,7 +93,7 @@ class WeatherRepository(
         snapshot.copy(locations = snapshot.locations.filterNot { it.id == id }, forecasts = snapshot.forecasts.filterNot { it.locationId == id })
     }
 
-    fun saveObservation(draft: WeatherObservation, expectedUpdatedAt: Long? = null): WeatherWriteResult = synchronized(PHOTO_MUTATION_LOCK) {
+    fun saveObservation(draft: WeatherObservation, expectedUpdatedAt: Long? = null): WeatherWriteResult = photoMutation({ WeatherWriteResult.Failure("Запись временно заблокирована операцией восстановления.") }) {
         var oldPhoto: String? = null
         val result = storage.update { snapshot ->
             val now = System.currentTimeMillis()
@@ -110,7 +126,7 @@ class WeatherRepository(
         result
     }
 
-    fun deleteObservation(id: String, expected: WeatherObservation? = null): WeatherWriteResult = synchronized(PHOTO_MUTATION_LOCK) {
+    fun deleteObservation(id: String, expected: WeatherObservation? = null): WeatherWriteResult = photoMutation({ WeatherWriteResult.Failure("Запись временно заблокирована операцией восстановления.") }) {
         var removedPhoto: String? = null
         val result = storage.update { snapshot ->
             removedPhoto = requireWeatherRecord(snapshot.observations, id, expected, WeatherObservation::id).photoFileName
@@ -130,15 +146,23 @@ class WeatherRepository(
 
     fun copyPhoto(uri: Uri): Result<String> = runCatching { photoStore.copyFrom(uri) }
     fun photoFile(name: String): File = photoStore.file(name)
-    fun discardPhoto(name: String): Boolean = synchronized(PHOTO_MUTATION_LOCK) {
-        val snapshot = storage.load() as? WeatherLoadResult.Success ?: return@synchronized false
+    fun discardPhoto(name: String): Boolean = photoMutation({ false }) {
+        val snapshot = storage.load() as? WeatherLoadResult.Success ?: return@photoMutation false
         if (snapshot.observations.any { it.photoFileName == name }) false else photoStore.delete(name)
     }
+
+    // Keep actual selection order even after a wall-clock rollback or same-millisecond saves.
+    private fun nextLocationRecency(snapshot: WeatherSnapshot): Long =
+        nextWeatherVersion(snapshot.locations.maxOfOrNull(WeatherLocation::lastUsedAt))
 
     private fun nextWeatherVersion(previous: Long?): Long {
         require(previous != Long.MAX_VALUE) { "Версия погодной записи исчерпана." }
         return maxOf(System.currentTimeMillis(), (previous ?: 0L) + 1L)
     }
+
+    // Admission precedes the photo lock and spans metadata, confirmation and cleanup.
+    private fun <T> photoMutation(rejected: () -> T, block: () -> T): T =
+        withRestoreDocumentWrite(rejected) { synchronized(PHOTO_MUTATION_LOCK) { block() } }
 
     private companion object {
         // All repository instances serialize metadata changes that can add/remove photo references.
@@ -146,7 +170,7 @@ class WeatherRepository(
     }
 
     fun cachedForecast(locationId: String): WeatherForecast? =
-        (storage.load() as? WeatherLoadResult.Success)?.let { confirmedWeatherForecasts(it, System.currentTimeMillis()) }
+        (storage.load() as? WeatherLoadResult.Success)?.let { confirmedWeatherForecasts(it, forecastClock()) }
             ?.singleOrNull { it.locationId == locationId }
 
     fun saveForecast(forecast: WeatherForecast): WeatherWriteResult = saveForecastForLocation(forecast, null)
@@ -160,7 +184,7 @@ class WeatherRepository(
         val candidates = snapshot.forecasts.filter { it.locationId == forecast.locationId }
         require(candidates.size <= 1) { "Погодный кэш неоднозначен." }
         val previous = candidates.singleOrNull()
-        forecastReplacementProblem(previous, forecast, System.currentTimeMillis())?.let { error(it) }
+        forecastReplacementProblem(previous, forecast, forecastClock())?.let { error(it) }
         val updated = snapshot.forecasts.filterNot { it.locationId == forecast.locationId } + forecast
         snapshot.copy(forecasts = updated.sortedByDescending(WeatherForecast::fetchedAt))
     }
@@ -168,9 +192,10 @@ class WeatherRepository(
     /** Candidate refresh using real storage; no production caller until provider activation gates pass. */
     internal fun refreshMetCandidate(session: MetRequestSession, clock: () -> Long,
         terms: () -> Boolean, consent: () -> Boolean, contact: String?,
-        location: WeatherLocation, checkCancellation: () -> Unit = {}): WeatherForecastResult =
+        location: WeatherLocation, checkCancellation: () -> Unit = {},
+        access: () -> MetForegroundAccess = { MetForegroundAccess() }): WeatherForecastResult =
         MetRefreshPipeline(session, storage::load, storage::update)
-            .refresh(location, clock, terms, consent, contact, checkCancellation)
+            .refresh(location, clock, terms, consent, contact, checkCancellation, access)
 
     /** Offline integration seam. Not called by the disabled network provider. */
     internal fun commitMetResponse(requested: WeatherLocation, expected: WeatherForecast?,
@@ -191,10 +216,12 @@ class WeatherRepository(
         val location = snapshot.locations.singleOrNull { it.id == requested.id } ?: return null
         if (!sameForecastLocation(location, requested)) return null
         return snapshot.forecasts.singleOrNull { it.locationId == requested.id }
-            ?.takeIf { it.belongsTo(location) && forecastCacheUsable(it, System.currentTimeMillis()) }
+            ?.takeIf { it.belongsTo(location) && forecastCacheUsable(it, forecastClock()) }
     }
 
-    suspend fun fetchForecast(location: WeatherLocation): WeatherForecastResult {
+    suspend fun fetchForecast(location: WeatherLocation, explicitRecheck: Boolean = false): WeatherForecastResult {
+        val context = currentCoroutineContext()
+        context.ensureActive()
         val before = storage.load() as? WeatherLoadResult.Success
             ?: return WeatherForecastResult.Failure("Не удалось прочитать WEATHER перед запросом прогноза.")
         val current = before.locations.singleOrNull { it.id == location.id }
@@ -203,29 +230,46 @@ class WeatherRepository(
         if (current.id.isBlank() || current.name.isBlank()) return WeatherForecastResult.Failure("Не указан идентификатор или название места.")
         val matches = before.forecasts.filter { it.locationId == location.id }
         if (matches.size > 1) return WeatherForecastResult.Failure("Неоднозначный погодный кэш. Проверь сохранённое место.")
-        val cached = matches.singleOrNull()?.takeIf { it.belongsTo(current) && forecastCacheUsable(it, System.currentTimeMillis()) }
-        if (cached != null && forecastMayServeWithoutRequest(cached, System.currentTimeMillis())) {
+        val now = forecastClock()
+        val cached = matches.singleOrNull()?.takeIf { it.belongsTo(current) }
+        if (!explicitRecheck && cached != null && forecastMayServeWithoutRequest(cached, now)) {
+            context.ensureActive()
             return WeatherForecastResult.Available(cached, fromCache = true)
         }
+
+        fun fallback(result: WeatherForecastResult, reason: WeatherForecastFallback): WeatherForecastResult {
+            context.ensureActive()
+            // Re-read persisted data: the original place may have moved or been deleted during the request.
+            val lastGood = cachedForRequest(location)
+            context.ensureActive()
+            return lastGood?.let { WeatherForecastResult.Available(it, fromCache = true, fallback = reason) } ?: result
+        }
+
         return try {
-            when (val result = forecastProvider.fetch(location)) {
+            val result = forecastProvider.fetch(location)
+            context.ensureActive()
+            when (result) {
                 is WeatherForecastResult.Available -> {
                     if (result.forecast.locationId != location.id) {
-                        WeatherForecastResult.Failure("Источник вернул прогноз для другого места.")
+                        fallback(WeatherForecastResult.Failure("Источник вернул прогноз для другого места."),
+                            WeatherForecastFallback.ERROR)
                     } else when (val saved = saveForecastForLocation(result.forecast, location)) {
                         is WeatherWriteResult.Updated -> result
-                        is WeatherWriteResult.Failure -> WeatherForecastResult.Failure("Прогноз получен, но его локальное сохранение не подтверждено: ${saved.message}")
+                        is WeatherWriteResult.Failure -> fallback(
+                            WeatherForecastResult.Failure("Прогноз получен, но его локальное сохранение не подтверждено: ${saved.message}"),
+                            WeatherForecastFallback.ERROR
+                        )
                     }
                 }
-                WeatherForecastResult.NotConfigured -> cachedForRequest(location)?.let { WeatherForecastResult.Available(it, fromCache = true) } ?: result
-                is WeatherForecastResult.Unavailable -> cachedForRequest(location)?.let { WeatherForecastResult.Available(it, fromCache = true) } ?: result
-                is WeatherForecastResult.Failure -> cachedForRequest(location)?.let { WeatherForecastResult.Available(it, fromCache = true) } ?: result
+                WeatherForecastResult.NotConfigured -> fallback(result, WeatherForecastFallback.NOT_CONFIGURED)
+                is WeatherForecastResult.Unavailable -> fallback(result, WeatherForecastFallback.UNAVAILABLE)
+                is WeatherForecastResult.Failure -> fallback(result, WeatherForecastFallback.ERROR)
             }
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (error: Exception) {
-            cachedForRequest(location)?.let { WeatherForecastResult.Available(it, fromCache = true) }
-                ?: WeatherForecastResult.Failure(error.message ?: "Не удалось получить прогноз.")
+            fallback(WeatherForecastResult.Failure(error.message ?: "Не удалось получить прогноз."),
+                WeatherForecastFallback.ERROR)
         }
     }
 

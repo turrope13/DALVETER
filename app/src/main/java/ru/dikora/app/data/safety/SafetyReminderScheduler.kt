@@ -10,6 +10,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
+import android.provider.Settings
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
@@ -30,11 +31,25 @@ class SafetyReminderScheduler(private val context: Context) {
         return true
     }
 
-    fun schedule(plan: SafetyPlan): SafetyReminderState {
+    internal fun reminderNotificationSettingsIntent(preferChannel: Boolean = true): Intent {
+        val manager = appContext.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
+        val onlyChannelBlocked = preferChannel && runtimeNotificationPermissionGranted() &&
+            NotificationManagerCompat.from(appContext).areNotificationsEnabled() &&
+            manager?.getNotificationChannel(CHANNEL_ID)?.importance == NotificationManager.IMPORTANCE_NONE
+        return Intent(if (onlyChannelBlocked) Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS else Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+            .putExtra(Settings.EXTRA_APP_PACKAGE, appContext.packageName)
+            .apply { if (onlyChannelBlocked) putExtra(Settings.EXTRA_CHANNEL_ID, CHANNEL_ID) }
+    }
+
+    fun schedule(plan: SafetyPlan): SafetyReminderState =
+        SafetyReminderReconciler.scheduleCurrent(plan,
+            { SharedPreferencesSafetyStorage(appContext).load() }, ::scheduleUnsafe)
+
+    private fun scheduleUnsafe(plan: SafetyPlan): SafetyReminderState {
         if (plan.id.isBlank()) return SafetyReminderState.SYSTEM_UNAVAILABLE
         try {
             if (plan.status != SafetyPlanStatus.ACTIVE || plan.returnAt == null || plan.returnAt <= 0L) {
-                cancel(plan.id)
+                cancelUnsafe(plan.id)
                 return SafetyReminderState.NO_ACTIVE_DEADLINE
             }
             cancelAlarms(plan.id)
@@ -51,12 +66,16 @@ class SafetyReminderScheduler(private val context: Context) {
             SafetyReminderState.SCHEDULED_INEXACTLY
         } catch (_: Exception) {
             // Avoid leaving a partially scheduled pair after an alarm registration failure.
-            runCatching { cancel(plan.id) }
+            runCatching { cancelUnsafe(plan.id) }
             SafetyReminderState.SYSTEM_UNAVAILABLE
         }
     }
 
-    fun cancel(planId: String) {
+    fun cancel(planId: String) = SafetyReminderReconciler.mutate(
+        { error("Запись временно заблокирована.") }
+    ) { cancelUnsafe(planId) }
+
+    private fun cancelUnsafe(planId: String) {
         try {
             cancelAlarms(planId)
         } finally {
@@ -75,10 +94,13 @@ class SafetyReminderScheduler(private val context: Context) {
     }
 
     /** Report failures across every plan, not just the last scheduled alarm. */
-    fun scheduleAll(plans: List<SafetyPlan>): SafetyReminderState {
-        if (!validSafetyReminderIdentities(plans)) return SafetyReminderState.SYSTEM_UNAVAILABLE
-        return summarizeSafetyReminderStates(plans.map(::schedule))
-    }
+    fun scheduleAll(plans: List<SafetyPlan>): SafetyReminderState =
+        reconcile(plans)
+
+    /** Re-read the current durable plan set inside the scheduler lock. */
+    fun reconcile(previous: List<SafetyPlan>, load: () -> SafetyLoadResult = {
+        SharedPreferencesSafetyStorage(appContext).load()
+    }): SafetyReminderState = SafetyReminderReconciler.reconcile(previous, load, ::cancelUnsafe, ::scheduleUnsafe)
 
     private fun scheduleAlarm(planId: String, kind: String, at: Long, deadline: Long) {
         val manager = appContext.getSystemService(Context.ALARM_SERVICE) as? AlarmManager ?: error("Будильник Android недоступен")
@@ -161,15 +183,16 @@ class SafetyReminderReceiver : BroadcastReceiver() {
                     .setPriority(NotificationCompat.PRIORITY_DEFAULT)
                     .build()
                 try {
-                    // Re-read after constructing the notification: the user may have
-                    // completed or edited the plan while this receiver was working.
-                    val latest = (SharedPreferencesSafetyStorage(context).load() as? SafetyLoadResult.Success)
-                        ?.snapshot?.plans?.singleOrNull { it.id == planId } ?: return@Thread
-                    if (safetyAlarmDecision(latest, scheduledDeadline, kind == SafetyReminderScheduler.WARNING,
-                            System.currentTimeMillis()) != SafetyAlarmDecision.DELIVER) return@Thread
-                    if (kind == SafetyReminderScheduler.DUE)
-                        notificationManager.cancel("safety:$planId:${SafetyReminderScheduler.WARNING}", 0)
-                    notificationManager.notify("safety:$planId:$kind", 0, notification)
+                    // Prevent a notification being posted after a reconciliation has
+                    // already cancelled the obsolete deadline's alarms and notices.
+                    SafetyReminderReconciler.deliverCurrent(
+                        plan, kind == SafetyReminderScheduler.WARNING, System::currentTimeMillis,
+                        { SharedPreferencesSafetyStorage(context).load() }
+                    ) {
+                        if (kind == SafetyReminderScheduler.DUE)
+                            notificationManager.cancel("safety:$planId:${SafetyReminderScheduler.WARNING}", 0)
+                        notificationManager.notify("safety:$planId:$kind", 0, notification)
+                    }
                 } catch (_: SecurityException) {
                     // Permission can be revoked after the check above.
                 } catch (_: Exception) {
@@ -190,9 +213,7 @@ class SafetyBootReceiver : BroadcastReceiver() {
         val pending = goAsync()
         Thread {
             try {
-                val snapshot = (SharedPreferencesSafetyStorage(context).load() as? SafetyLoadResult.Success)?.snapshot ?: return@Thread
-                val scheduler = SafetyReminderScheduler(context)
-                scheduler.scheduleAll(snapshot.plans)
+                SafetyReminderScheduler(context).reconcile(emptyList())
             } catch (_: Exception) {
                 // Android service or storage failure must not crash the broadcast receiver.
             } finally {

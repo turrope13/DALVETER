@@ -9,6 +9,8 @@ import android.hardware.Sensor
 import android.hardware.SensorManager
 import android.os.BatteryManager
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.ui.semantics.Role
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -31,12 +33,19 @@ private fun readFieldDevice(context: Context): FieldDeviceReport {
         name to runCatching { manager?.let { it.getDefaultSensor(type) != null } }.getOrNull()
     }
     val battery = runCatching {
-        context.registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))?.let {
-            fieldBatteryReading(it.getIntExtra(BatteryManager.EXTRA_LEVEL, -1),
-                it.getIntExtra(BatteryManager.EXTRA_SCALE, -1), it.getIntExtra(BatteryManager.EXTRA_PLUGGED, -1))
-        }
+        context.registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))?.let(::parseFieldBatteryIntent)
     }.getOrNull()
     return FieldDeviceReport(sensors, battery)
+}
+
+internal fun parseFieldBatteryIntent(it: Intent): FieldBatteryReading? {
+    // An omitted presence flag is not the same as explicit absence.
+    if (!it.getBooleanExtra(BatteryManager.EXTRA_PRESENT, true)) return null
+    return fieldBatteryReading(
+        it.getIntExtra(BatteryManager.EXTRA_LEVEL, -1),
+        it.getIntExtra(BatteryManager.EXTRA_SCALE, -1),
+        it.getIntExtra(BatteryManager.EXTRA_PLUGGED, -1)
+    )
 }
 
 @Composable
@@ -71,16 +80,37 @@ internal fun FieldDevicePanel() {
     FieldNumericInput(current, { current = it; confirmed = false }, "Заряд в конце, %")
     FieldNumericInput(minutes, { minutes = it; confirmed = false }, "Интервал измерения, мин")
     FieldNumericInput(reserve, { reserve = it }, "Резерв заряда, %")
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Checkbox(checked = confirmed, onCheckedChange = { confirmed = it })
-        Text("Весь интервал без зарядки, с сопоставимой нагрузкой", modifier = Modifier.weight(1f))
-    }
-    val a = earlier.toIntOrNull(); val b = current.toIntOrNull(); val t = minutes.toIntOrNull(); val r = reserve.toIntOrNull()
-    val estimate = if (a != null && b != null && t != null && r != null) estimateFieldBatteryRuntime(a,b,t,r,confirmed) else null
-    if (estimate == null) Text("Нужны два замера, падение не менее 2%, интервал 30–1440 мин и подтверждение условий.")
-    else {
-        Text(String.format(Locale.getDefault(), "Расчётный расход с поправкой: %.1f %%/ч", estimate.drainPercentPerHour))
-        Text(if (estimate.alreadyAtReserve) "Резерв уже достигнут." else "Оценка до резерва: ${estimate.minutesToReserve / 60} ч ${estimate.minutesToReserve % 60} мин")
+    val a = earlier.toIntOrNull(); val b = current.toIntOrNull(); val t = minutes.toIntOrNull()
+    // Reserve is a what-if threshold, not part of the observed discharge interval.
+    val preflight = fieldManualBatteryForecast(a, b, t ?: -1, 0, true)
+    val canConfirm = preflight is FieldBatteryForecast.Available
+    FieldBatteryConfirmation(enabled = canConfirm, confirmed = confirmed, onConfirm = { confirmed = it })
+    val forecast = fieldManualBatteryForecast(a, b, t ?: -1, reserve.toIntOrNull() ?: -1, confirmed && canConfirm)
+    when (forecast) {
+        is FieldBatteryForecast.Unavailable -> Text(
+            if (!canConfirm) {
+                (preflight as? FieldBatteryForecast.Unavailable)?.reason?.message ?: forecast.reason.message
+            } else forecast.reason.message
+        )
+        is FieldBatteryForecast.Available -> {
+            val estimate = forecast.estimate
+            Text(String.format(Locale.getDefault(), "Расчётный расход с поправкой: %.1f %%/ч", estimate.drainPercentPerHour))
+            Text(if (estimate.alreadyAtReserve) "Резерв уже достигнут." else "Оценка до резерва: ${estimate.minutesToReserve / 60} ч ${estimate.minutesToReserve % 60} мин")
+        }
     }
     Text("Это приблизительный расчёт, не гарантия времени работы. Холод, GPS, экран и связь меняют расход. Датчики не опрашиваются в фоне.", style = MaterialTheme.typography.bodySmall)
+}
+
+@Composable
+internal fun FieldBatteryConfirmation(enabled: Boolean, confirmed: Boolean, onConfirm: (Boolean) -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
+            .toggleable(value = enabled && confirmed, enabled = enabled, role = Role.Checkbox, onValueChange = onConfirm)
+            .padding(vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Checkbox(checked = enabled && confirmed, enabled = enabled, onCheckedChange = null)
+        Spacer(Modifier.width(8.dp))
+        Text("Весь интервал без зарядки, с сопоставимой нагрузкой", modifier = Modifier.weight(1f))
+    }
 }

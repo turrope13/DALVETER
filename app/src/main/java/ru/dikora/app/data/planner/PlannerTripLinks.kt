@@ -43,7 +43,7 @@ class PlannerTripLinksStore(context: Context) {
             if (planId.isBlank() || planId.length > 120 || targetId.isBlank() || targetId.length > 120) {
                 return@synchronized PlannerTripLinksWriteResult.Failure("ID связи поездки указан неверно.")
             }
-            val before = when (val read = readUnsafe()) {
+            val before = when (val read = readUnsafe(forMutation = true)) {
                 is PlannerTripLinksLoadResult.Success -> read.links
                 is PlannerTripLinksLoadResult.Failure -> return@synchronized PlannerTripLinksWriteResult.Failure(read.message)
             }
@@ -54,22 +54,29 @@ class PlannerTripLinksStore(context: Context) {
                 normalized.forEach { link -> put(JSONObject().put("planId", link.planId).put("type", link.type.name).put("targetId", link.targetId)) }
             }).toString()
             val committed = runCatching { preferences.edit().putString(KEY_LINKS, encoded).commit() }.getOrDefault(false)
-            val observed = readUnsafe()
+            val observed = readUnsafe(forMutation = true)
             if (committed && observed == PlannerTripLinksLoadResult.Success(normalized)) PlannerTripLinksWriteResult.Saved(normalized)
             else PlannerTripLinksWriteResult.Failure("Не удалось подтвердить сохранение связи поездки. Перечитай список перед повтором.")
         }
     }
 
-    private fun readUnsafe(): PlannerTripLinksLoadResult {
+    /** The v1 writer cannot round-trip fields it does not know; allow reads but block rewrites. */
+    private fun readUnsafe(forMutation: Boolean = false): PlannerTripLinksLoadResult {
         return try {
             val raw = preferences.getString(KEY_LINKS, null) ?: return PlannerTripLinksLoadResult.Success(emptyList())
             val root = JSONObject(raw)
             if (ru.dikora.app.data.core.StoredNumbers.exactInt(root.opt("schemaVersion")) != SCHEMA_VERSION) throw JSONException("Неизвестная версия связей поездок.")
+            if (forMutation && root.keys().asSequence().any { it !in ROOT_FIELDS }) {
+                throw JSONException("Документ связей содержит неизвестные поля. Изменение заблокировано.")
+            }
             val array = root.optJSONArray("links") ?: throw JSONException("Список связей поездок повреждён.")
             if (array.length() > MAX_LINKS) throw JSONException("Список связей поездок превышает лимит.")
             val links = buildList {
                 for (index in 0 until array.length()) {
                     val item = array.optJSONObject(index) ?: throw JSONException("Связь №${index + 1} имеет неверный формат.")
+                    if (forMutation && item.keys().asSequence().any { it !in LINK_FIELDS }) {
+                        throw JSONException("Связь №${index + 1} содержит неизвестные поля. Изменение заблокировано.")
+                    }
                     val planId = item.requiredString("planId")
                     val targetId = item.requiredString("targetId")
                     if (planId.length > 120 || targetId.length > 120) throw JSONException("ID связи поездки превышает лимит.")
@@ -99,6 +106,8 @@ class PlannerTripLinksStore(context: Context) {
         const val KEY_LINKS = "trip_links_v1"
         private const val SCHEMA_VERSION = 1
         private const val MAX_LINKS = 3_000
+        private val ROOT_FIELDS = setOf("schemaVersion", "links")
+        private val LINK_FIELDS = setOf("planId", "type", "targetId")
         private val STORE_LOCK = Any()
     }
 }

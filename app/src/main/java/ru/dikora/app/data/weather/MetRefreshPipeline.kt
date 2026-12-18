@@ -11,7 +11,9 @@ internal class MetRefreshPipeline(
     private val update: ((WeatherSnapshot) -> WeatherSnapshot) -> WeatherWriteResult
 ) {
     fun refresh(requested: WeatherLocation, clock: () -> Long, terms: () -> Boolean,
-                consent: () -> Boolean, contact: String?, checkCancellation: () -> Unit = {}): WeatherForecastResult {
+                consent: () -> Boolean, contact: String?, checkCancellation: () -> Unit = {},
+                access: () -> MetForegroundAccess = { MetForegroundAccess() }): WeatherForecastResult {
+        fun authorized() = terms() && consent() && access().allowsDispatch
         fun failure(message: String) = WeatherForecastResult.Failure(message)
         fun unavailable(message: String) = WeatherForecastResult.Unavailable(message)
         fun sameLocation(a: WeatherLocation, b: WeatherLocation) = a.id == b.id &&
@@ -27,6 +29,10 @@ internal class MetRefreshPipeline(
             val now = clock()
             if (now <= 0L) return failure("Некорректное время")
             val cached = previous?.let { MetCacheTransaction.cached(location, it) }
+            fun withCacheWarning(message: String): String {
+                val warning = cached?.forecast?.let { MetCacheWarning.describe(it.fetchedAt, it.validUntil, clock()) }
+                return if (warning == null) message else "$message\n$warning"
+            }
             if (cached != null && forecastMayServeWithoutRequest(previous, now)) {
                 checkCancellation()
                 return WeatherForecastResult.Available(cached.forecast, fromCache = true)
@@ -34,19 +40,19 @@ internal class MetRefreshPipeline(
             // A 304 cannot recover a cache without future usable points or with a future receipt time.
             val headers = cached?.takeIf { forecastCacheUsable(it.forecast, now) &&
                 it.forecast.hourly.any { p -> p.time >= now && forecastPointHasData(p) } }?.headers
-            val dispatched = session.dispatch(location, clock, terms, consent, contact, headers, checkCancellation)
+            val dispatched = session.dispatch(location, clock, terms, consent, contact, headers, checkCancellation, access)
             when (dispatched) {
-                is MetRequestSession.Result.Blocked -> return unavailable(dispatched.reason)
-                MetRequestSession.Result.ReuseCache -> return unavailable("Кэш требует повторной проверки")
+                is MetRequestSession.Result.Blocked -> return unavailable(withCacheWarning(dispatched.reason))
+                MetRequestSession.Result.ReuseCache -> return unavailable(withCacheWarning("Кэш требует повторной проверки"))
                 is MetRequestSession.Result.Received -> {
                     val response = dispatched.response
-                    if (response.status !in setOf(200, 304)) return unavailable("Источник временно недоступен (HTTP ${response.status})")
+                    if (response.status !in setOf(200, 304)) return unavailable(withCacheWarning("Источник временно недоступен (HTTP ${response.status})"))
                     checkCancellation()
-                    if (!terms() || !consent()) return unavailable("Согласие отозвано")
+                    if (!authorized()) return unavailable("Нет разрешения на обновление MET")
                     val document = response.document(checkCancellation)
                     val saved = update { snapshot ->
                         checkCancellation()
-                        require(terms() && consent()) { "Согласие отозвано" }
+                        require(authorized()) { "Нет разрешения на обновление MET" }
                         val commitAt = clock()
                         require(dispatched.receivedAt in now..commitAt) { "Время изменилось во время запроса" }
                         val updated = MetCacheTransaction.apply(snapshot, location, previous, dispatched.request,
@@ -55,11 +61,11 @@ internal class MetRefreshPipeline(
                         val forecast = updated.forecasts.single { it.locationId == location.id }
                         require(forecastMayServeWithoutRequest(forecast, commitAt)) { "Прогноз устарел до сохранения" }
                         checkCancellation()
-                        require(terms() && consent()) { "Согласие отозвано" }
+                        require(authorized()) { "Нет разрешения на обновление MET" }
                         updated
                     }
                     checkCancellation()
-                    if (!terms() || !consent()) return unavailable("Согласие отозвано")
+                    if (!authorized()) return unavailable("Нет разрешения на обновление MET")
                     if (saved !is WeatherWriteResult.Updated) return failure("Сохранение прогноза не подтверждено")
                     val storedLocation = saved.snapshot.locations.singleOrNull { it.id == location.id }
                     val forecast = saved.snapshot.forecasts.singleOrNull { it.locationId == location.id }

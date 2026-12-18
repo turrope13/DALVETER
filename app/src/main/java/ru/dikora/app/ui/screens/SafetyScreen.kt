@@ -87,7 +87,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import ru.dikora.app.data.safety.obsoleteSafetyReminderIds
 import ru.dikora.app.data.safety.SafetyChecklistGroup
 import ru.dikora.app.data.safety.SafetyChecklistItem
 import ru.dikora.app.data.safety.SafetyChecklistKind
@@ -108,11 +107,10 @@ import ru.dikora.app.data.safety.safetyPlanPage
 import ru.dikora.app.data.safety.safetyRemainingMinutes
 import ru.dikora.app.data.safety.SafetyDeadlineStatus
 import ru.dikora.app.data.safety.classifySafetyDeadline
+import ru.dikora.app.data.safety.resolveSafetyDeadlineSelection
 import ru.dikora.app.data.safety.SafetyTripType
-import java.text.SimpleDateFormat
+import ru.dikora.app.data.safety.formatSafetyDate
 import java.util.Calendar
-import java.util.Date
-import java.util.Locale
 
 private enum class SafetySection(val title: String) {
     PLANS("Планы"), CONTACTS("Контакты"), CHECKLISTS("Чек-листы"), GUIDES("Памятки")
@@ -143,7 +141,7 @@ fun SafetyScreen(
     var showPlanForm by rememberSaveable { mutableStateOf(false) }
     var contactToEdit by remember { mutableStateOf<SafetyContact?>(null) }
     var showContactForm by remember { mutableStateOf(false) }
-    var checklistItemToEdit by remember { mutableStateOf<Pair<SafetyChecklistKind, SafetyChecklistItem>?>(null) }
+    var checklistItemToEdit by rememberSafetyChecklistEditSelection(repository)
     var checklistToAdd by rememberSaveable { mutableStateOf<SafetyChecklistKind?>(null) }
     var restoreBaseline by remember { mutableStateOf<List<SafetyChecklistGroup>?>(null) }
     var showReminderExplanation by remember { mutableStateOf(false) }
@@ -152,18 +150,15 @@ fun SafetyScreen(
 
     val refreshMutex = remember(repository) { Mutex() }
     suspend fun refresh() = refreshMutex.withLock {
+        // A previous scheduling receipt cannot describe a refresh that is still running.
+        reminderState = null
         when (val result = withContext(Dispatchers.IO) { repository.load() }) {
             is SafetyLoadResult.Success -> {
-                val obsolete = obsoleteSafetyReminderIds(snapshot?.plans.orEmpty(), result.snapshot.plans)
+                val previousPlans = snapshot?.plans.orEmpty()
                 snapshot = result.snapshot
                 loadError = null
                 reminderState = withContext(Dispatchers.IO) {
-                    var cancelledAll = true
-                    obsolete.forEach { id ->
-                        if (runCatching { reminderScheduler.cancel(id) }.isFailure) cancelledAll = false
-                    }
-                    val scheduled = reminderScheduler.scheduleAll(result.snapshot.plans)
-                    if (cancelledAll) scheduled else SafetyReminderState.SYSTEM_UNAVAILABLE
+                    reminderScheduler.reconcile(previousPlans, repository::load)
                 }
             }
             is SafetyLoadResult.Failure -> {
@@ -183,14 +178,17 @@ fun SafetyScreen(
         }
     }
     fun launchRefresh() { scope.launch { refreshSafely() } }
-    val notificationSettingsLauncher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
-        launchRefresh()
-    }
+    // The foreground observation also covers Settings opened outside this launcher.
+    val notificationSettingsLauncher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {}
     fun openNotificationSettings() {
         try {
-            notificationSettingsLauncher.launch(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).apply {
-                putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
-            })
+            val destination = reminderScheduler.reminderNotificationSettingsIntent()
+            try {
+                notificationSettingsLauncher.launch(destination)
+            } catch (missing: android.content.ActivityNotFoundException) {
+                if (destination.action != Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS) throw missing
+                notificationSettingsLauncher.launch(reminderScheduler.reminderNotificationSettingsIntent(preferChannel = false))
+            }
         } catch (_: Exception) {
             scope.launch { snackbar.showSnackbar("Открой настройки Android → Приложения → DALVETER → Уведомления.") }
         }
@@ -225,7 +223,9 @@ fun SafetyScreen(
         } else reminderState = SafetyReminderState.PERMISSION_REQUIRED
     }
 
-    LaunchedEffect(repository) { refreshSafely() }
+    SafetyReminderForegroundRefresh(repository) {
+        refreshSafely()
+    }
     LaunchedEffect(initialOpenChecklists) {
         if (initialOpenChecklists) {
             section = SafetySection.CHECKLISTS
@@ -273,11 +273,19 @@ fun SafetyScreen(
                     Spacer(Modifier.width(6.dp))
                     Text("Настроить напоминания")
                 }
-                reminderState?.let {
-                    Text(it.label, style = MaterialTheme.typography.labelSmall,
-                        color = if (it == SafetyReminderState.SYSTEM_UNAVAILABLE || it == SafetyReminderState.PERMISSION_REQUIRED)
-                            MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant)
+                val reminderStatus = reminderState
+                val reminderLabel = when (reminderStatus) {
+                    null -> "Проверяем локальные напоминания…"
+                    SafetyReminderState.PERMISSION_REQUIRED ->
+                        "Напоминания заблокированы Android. Не рассчитывай на уведомление." +
+                            if (snapshot?.plans.orEmpty().any { it.status == SafetyPlanStatus.ACTIVE && (it.returnAt ?: 0L) > 0L })
+                                " Контрольное время сохранено в плане; его можно проверить вручную."
+                            else ""
+                    else -> reminderStatus.label
                 }
+                Text(reminderLabel, style = MaterialTheme.typography.labelSmall,
+                    color = if (reminderStatus == SafetyReminderState.SYSTEM_UNAVAILABLE || reminderStatus == SafetyReminderState.PERMISSION_REQUIRED)
+                        MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant)
                 if (reminderState == SafetyReminderState.PERMISSION_REQUIRED) {
                     TextButton(onClick = ::openNotificationSettings) { Text("Открыть настройки уведомлений Android") }
                 }
@@ -322,6 +330,11 @@ fun SafetyScreen(
                     onAdd = { checklistToAdd = it },
                     onEdit = { kind, item -> checklistItemToEdit = kind to item },
                     onDelete = { kind, item -> mutate({ repository.deleteChecklistItem(kind, item.id, item) }) },
+                    onAddBackup = {
+                        snapshot?.checklists?.let { baseline ->
+                            mutate({ repository.addBackupRouteChecklistItems(baseline) })
+                        }
+                    },
                     onRestore = { restoreBaseline = snapshot?.checklists }
                 )
                 SafetySection.GUIDES -> SafetyGuidesSection()
@@ -387,6 +400,7 @@ private fun ColumnScope.PlansSection(
     onAdd: () -> Unit, onEdit: (SafetyPlan) -> Unit, onReturned: (SafetyPlan) -> Unit,
     onCancel: (SafetyPlan) -> Unit, onDelete: (SafetyPlan) -> Unit, onExtend: (SafetyPlan) -> Unit
 ) {
+    var terminalAction by remember { mutableStateOf<Pair<SafetyPlan, SafetyPlanStatus>?>(null) }
     var deleteTarget by remember { mutableStateOf<SafetyPlan?>(null) }
     var filter by rememberSaveable { mutableStateOf(SafetyPlanFilter.ALL) }
     var planQuery by rememberSaveable { mutableStateOf("") }
@@ -452,9 +466,9 @@ private fun ColumnScope.PlansSection(
                     )
                     Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(3.dp), verticalAlignment = Alignment.CenterVertically) {
                         if (plan.status == SafetyPlanStatus.ACTIVE) {
-                            TextButton(enabled = !busy, onClick = { onReturned(plan) }) { Icon(painterResource(R.drawable.dv_action_success), null, Modifier.size(16.dp)); Spacer(Modifier.width(4.dp)); Text("Я вернулся") }
+                            TextButton(enabled = !busy, onClick = { terminalAction = plan to SafetyPlanStatus.RETURNED }) { Icon(painterResource(R.drawable.dv_action_success), null, Modifier.size(16.dp)); Spacer(Modifier.width(4.dp)); Text("Я вернулся") }
                             TextButton(enabled = !busy, onClick = { onExtend(plan) }) { Text("Продлить / изменить время") }
-                            TextButton(enabled = !busy, onClick = { onCancel(plan) }) { Text("Отменить") }
+                            TextButton(enabled = !busy, onClick = { terminalAction = plan to SafetyPlanStatus.CANCELLED }) { Text("Отменить") }
                         }
                     }
                 }
@@ -465,6 +479,25 @@ private fun ColumnScope.PlansSection(
             TextButton(onClick = { requestedPage = page.page + 1 }, enabled = page.page + 1 < page.pages) { Text("Далее") }
         }
         Spacer(Modifier.height(DikoraTokens.pageGutter))
+    }
+    terminalAction?.let { (plan, status) ->
+        val returning = status == SafetyPlanStatus.RETURNED
+        val current = plans.singleOrNull { it.id == plan.id } == plan
+        AlertDialog(
+            onDismissRequest = { terminalAction = null },
+            title = { Text(if (returning) "Подтвердить возвращение?" else "Отменить план?") },
+            text = {
+                Text(if (current) "«${plan.title}» перестанет быть активным. Напоминания о возвращении по этому плану будут отключены."
+                    else "План изменился. Закрой окно и проверь актуальный план.")
+            },
+            confirmButton = {
+                TextButton(enabled = !busy && current, onClick = {
+                    terminalAction = null
+                    if (returning) onReturned(plan) else onCancel(plan)
+                }) { Text(if (returning) "Подтвердить возвращение" else "Отменить план") }
+            },
+            dismissButton = { TextButton(onClick = { terminalAction = null }) { Text("Оставить активным") } }
+        )
     }
     deleteTarget?.let { plan -> DikoraConfirmationDialog(
         title = "Удалить план?",
@@ -484,6 +517,7 @@ private fun SafetyPlanDialog(plan: SafetyPlan?, prefill: SafetyPlanDraft? = null
     var type by rememberSaveable(plan?.id, prefill) { mutableStateOf(plan?.type ?: prefill?.type ?: SafetyTripType.FISHING) }
     var place by rememberSaveable(plan?.id, prefill) { mutableStateOf(plan?.place ?: prefill?.place.orEmpty()) }
     var returnAt by rememberSaveable(plan?.id, prefill) { mutableStateOf(plan?.returnAt ?: prefill?.returnAt) }
+    var invalidDeadlineSelection by rememberSaveable(plan?.id, prefill) { mutableStateOf(false) }
     var participants by rememberSaveable(plan?.id, prefill) { mutableStateOf(plan?.participants ?: prefill?.participants.orEmpty()) }
     var trusted by rememberSaveable(plan?.id, prefill) { mutableStateOf(plan?.trustedContact ?: prefill?.trustedContact.orEmpty()) }
     var notes by rememberSaveable(plan?.id, prefill) { mutableStateOf(plan?.notes ?: prefill?.notes.orEmpty()) }
@@ -502,13 +536,24 @@ private fun SafetyPlanDialog(plan: SafetyPlan?, prefill: SafetyPlanDraft? = null
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     TextButton(onClick = {
                         val calendar = Calendar.getInstance().apply { timeInMillis = returnAt ?: (System.currentTimeMillis() + 2 * 60 * 60 * 1000L) }
+                        val zone = calendar.timeZone.toZoneId()
                         DatePickerDialog(context, { _, year, month, day ->
-                            val selected = Calendar.getInstance().apply { timeInMillis = returnAt ?: System.currentTimeMillis(); set(Calendar.YEAR, year); set(Calendar.MONTH, month); set(Calendar.DAY_OF_MONTH, day) }
-                            TimePickerDialog(context, { _, hour, minute -> selected.set(Calendar.HOUR_OF_DAY, hour); selected.set(Calendar.MINUTE, minute); selected.set(Calendar.SECOND, 0); returnAt = selected.timeInMillis }, calendar.get(Calendar.HOUR_OF_DAY), calendar.get(Calendar.MINUTE), true).show()
+                            TimePickerDialog(context, { _, hour, minute ->
+                                val selected = resolveSafetyDeadlineSelection(returnAt, year, month, day, hour, minute, zone)
+                                invalidDeadlineSelection = selected == null
+                                if (selected != null) returnAt = selected
+                            }, calendar.get(Calendar.HOUR_OF_DAY), calendar.get(Calendar.MINUTE), true).show()
                         }, calendar.get(Calendar.YEAR), calendar.get(Calendar.MONTH), calendar.get(Calendar.DAY_OF_MONTH)).show()
                     }) { Text(returnAt?.let(::formatSafetyDate) ?: "Выбрать дату и время") }
-                    if (returnAt != null) TextButton(onClick = { returnAt = null }) { Text("Очистить") }
+                    if (returnAt != null || invalidDeadlineSelection) TextButton(onClick = {
+                        returnAt = null
+                        invalidDeadlineSelection = false
+                    }) { Text("Очистить") }
                 }
+                if (invalidDeadlineSelection) Text(
+                    "Это время не существует или повторяется в текущем часовом поясе. Выбери другое время или очисти поле.",
+                    color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall
+                )
                 DikoraInputField(participants, { participants = it }, label = "Участники", minLines = 1, maxLines = 3, keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words))
                 DikoraInputField(trusted, { trusted = it }, label = "Доверенное лицо / контакт", minLines = 1, maxLines = 2)
                 DikoraInputField(notes, { notes = it }, label = "Дополнительная информация", minLines = 2, maxLines = 5)
@@ -516,7 +561,7 @@ private fun SafetyPlanDialog(plan: SafetyPlan?, prefill: SafetyPlanDraft? = null
                 Text("Поля необязательны, кроме названия. Данные остаются в отдельном локальном хранилище.", modifier = Modifier.padding(top = 8.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         },
-        confirmButton = { TextButton(enabled = canSave, modifier = Modifier.dvTestTag("dv_safety_save"), onClick = {
+        confirmButton = { TextButton(enabled = canSave && !invalidDeadlineSelection, modifier = Modifier.dvTestTag("dv_safety_save"), onClick = {
             if (title.isBlank()) error = "Укажи название поездки."
             else onSave(SafetyPlanDraft(plan?.id, title, type, place, returnAt, participants, trusted, notes), originalVersion)
         }) { Text("Сохранить") } },
@@ -570,8 +615,10 @@ private fun SafetyContactDialog(contact: SafetyContact?, onDismiss: () -> Unit, 
 }
 
 @Composable
-private fun ColumnScope.ChecklistsSection(groups: List<SafetyChecklistGroup>, busy: Boolean, onToggle: (SafetyChecklistKind, SafetyChecklistItem) -> Unit, onAdd: (SafetyChecklistKind) -> Unit, onEdit: (SafetyChecklistKind, SafetyChecklistItem) -> Unit, onDelete: (SafetyChecklistKind, SafetyChecklistItem) -> Unit, onRestore: () -> Unit) {
+private fun ColumnScope.ChecklistsSection(groups: List<SafetyChecklistGroup>, busy: Boolean, onToggle: (SafetyChecklistKind, SafetyChecklistItem) -> Unit, onAdd: (SafetyChecklistKind) -> Unit, onEdit: (SafetyChecklistKind, SafetyChecklistItem) -> Unit, onDelete: (SafetyChecklistKind, SafetyChecklistItem) -> Unit, onAddBackup: () -> Unit, onRestore: () -> Unit) {
     Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = DikoraTokens.pageGutter)) {
+        Text("Общий чек-лист безопасности для всех поездок. Резервные пункты можно добавить без сброса отметок.", style = MaterialTheme.typography.bodySmall)
+        TextButton(enabled = !busy, onClick = onAddBackup) { Text("Добавить недостающие резервные пункты") }
         TextButton(enabled = !busy, onClick = onRestore, modifier = Modifier.align(Alignment.End)) { Icon(painterResource(R.drawable.dv_action_refresh), null, Modifier.size(17.dp)); Spacer(Modifier.width(4.dp)); Text("Восстановить стандартные") }
         groups.sortedBy { it.kind.ordinal }.forEach { group ->
             Card(Modifier.fillMaxWidth().padding(bottom = 10.dp), shape = DikoraTokens.cardRadius, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
@@ -597,7 +644,7 @@ private fun ColumnScope.ChecklistsSection(groups: List<SafetyChecklistGroup>, bu
 
 @Composable
 private fun SafetyChecklistTextDialog(title: String, label: String, initial: String = "", onDismiss: () -> Unit, onSave: (String) -> Unit) {
-    var text by rememberSaveable(title, initial) { mutableStateOf(initial) }
+    var text by rememberSafetyChecklistDraftText(title, initial)
     AlertDialog(onDismissRequest = onDismiss, title = { Text(title) }, text = { DikoraInputField(text, { text = it }, label = label, singleLine = true) },
         confirmButton = { TextButton(onClick = { if (text.isNotBlank()) onSave(text) }) { Text("Сохранить") } },
         dismissButton = { TextButton(onClick = onDismiss) { Text("Отмена") } })
@@ -634,4 +681,3 @@ private fun SafetyEmpty(title: String, body: String, plans: Boolean = false) = D
     fallbackIcon = Icons.Rounded.Security
 )
 
-private fun formatSafetyDate(millis: Long): String = SimpleDateFormat("dd.MM.yyyy HH:mm", Locale("ru")).format(Date(millis))

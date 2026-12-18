@@ -16,6 +16,11 @@ import java.util.UUID
 import ru.dikora.app.data.PlaceCoordinates
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.withContext
+import java.util.concurrent.atomic.AtomicBoolean
 import org.junit.Assert.*
 import org.junit.Rule
 import org.junit.Test
@@ -32,10 +37,14 @@ class TrackRecordingPanelTest {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
     private val folder get() = File(compose.activity.noBackupFilesDir, "personal-tracks")
     private fun files() = folder.listFiles().orEmpty().filter { it.extension == "dvt" }
-    private fun render(fix: suspend () -> Location) {
+    private fun render(
+        inventoryIo: CoroutineDispatcher = Dispatchers.IO,
+        loadStoredTrack: suspend (File, String) -> StoredPersonalTrack? = { dir, id -> PersonalTrackStore(dir).load(id) },
+        fix: suspend () -> Location,
+    ) {
         compose.setContent {
             ru.dikora.app.ui.theme.DikoraTheme(darkTheme = false) {
-                Column(Modifier.verticalScroll(rememberScrollState())) { TrackRecordingPanel(fix) }
+                Column(Modifier.verticalScroll(rememberScrollState())) { TrackRecordingPanel(fix, inventoryIo, loadStoredTrack) }
             }
         }
         compose.waitForIdle()
@@ -125,7 +134,66 @@ class TrackRecordingPanelTest {
         waitForText("Проверьте разрешение геолокации")
         assertTrue(files().isEmpty())
     }
-    @Test fun refreshKeepsSelectedIdentityAndDeleteRequiresConfirmation() {
+    @Test fun refreshKeepsSelectedIdentityAndDeleteRequiresConfirmation() =
+        verifyDeleteFeedback(Dispatchers.IO)
+
+    @Test fun refreshThatCompletesBeforeTheSiblingReadKeepsDeleteFeedback() =
+        verifyDeleteFeedback(Dispatchers.Unconfined)
+
+    @Test fun fileDisappearanceInTheCurrentInventoryStillShowsMissingMessage() {
+        val id = UUID.randomUUID().toString()
+        val store = PersonalTrackStore(folder)
+        val fix = PersonalTrackFix(PlaceCoordinates(55.0, 37.0), 1L, 5f)
+        store.save(id, PersonalTrackSnapshot(listOf(listOf(fix)), 1, 0.0, false, false), null)
+        render(Dispatchers.Unconfined, loadStoredTrack = { dir, selectedId ->
+            val file = File(dir, "$selectedId.dvt")
+            if (file.exists()) assertTrue(file.delete())
+            PersonalTrackStore(dir).load(selectedId)
+        }) { awaitCancellation() }
+        waitForText("Файл трека не найден")
+        assertNull(store.load(id))
+        compose.onNodeWithText("Удалить локальный трек").assertDoesNotExist()
+    }
+
+    @Test fun obsoleteReadCanFinishAfterNewSelectionWithoutAStaleMissingMessage() {
+        val store = PersonalTrackStore(folder)
+        val first = UUID.randomUUID().toString()
+        val second = UUID.randomUUID().toString()
+        val fix = PersonalTrackFix(PlaceCoordinates(55.0, 37.0), 1L, 5f)
+        val single = PersonalTrackSnapshot(listOf(listOf(fix)), 1, 0.0, false, false)
+        store.save(first, single, null)
+        store.save(second, single.copy(segments = listOf(listOf(fix, fix.copy(elapsedNanos = 2L))), pointCount = 2), null)
+        assertTrue(File(folder, "$first.dvt").setLastModified(2000L))
+        assertTrue(File(folder, "$second.dvt").setLastModified(1000L))
+
+        val release = CompletableDeferred<Unit>()
+        val started = AtomicBoolean()
+        val returned = AtomicBoolean()
+        try {
+            render(loadStoredTrack = { dir, selected ->
+                if (selected == first) withContext(NonCancellable) {
+                    started.set(true)
+                    release.await()
+                    returned.set(true)
+                    null
+                } else PersonalTrackStore(dir).load(selected)
+            }) { awaitCancellation() }
+            compose.waitUntil(15000) { started.get() }
+            tap("Старее")
+            waitForText("Точек: 2")
+            release.complete(Unit)
+            compose.waitUntil(15000) { returned.get() }
+            compose.waitForIdle()
+            compose.onNodeWithText("Файл трека не найден", substring = true).assertDoesNotExist()
+            compose.onNodeWithText("Точек: 2", substring = true).assertExists()
+            assertNotNull(store.load(first))
+            assertNotNull(store.load(second))
+        } finally {
+            release.complete(Unit)
+        }
+    }
+
+    private fun verifyDeleteFeedback(inventoryIo: CoroutineDispatcher) {
         val store = PersonalTrackStore(folder)
         val first = UUID.randomUUID().toString()
         val second = UUID.randomUUID().toString()
@@ -133,7 +201,7 @@ class TrackRecordingPanelTest {
         val single = PersonalTrackSnapshot(listOf(listOf(fix)), 1, 0.0, false, false)
         store.save(first, single, null)
         assertTrue(File(folder, "$first.dvt").setLastModified(1000L))
-        render { awaitCancellation() }
+        render(inventoryIo) { awaitCancellation() }
         waitForText("Точек: 1")
         store.save(second, single.copy(segments=listOf(listOf(fix, fix.copy(elapsedNanos=2L))), pointCount=2), null)
         tap("Обновить список треков")
@@ -145,8 +213,12 @@ class TrackRecordingPanelTest {
         assertNotNull(store.load(first))
         tap("Удалить локальный трек")
         compose.onNodeWithText("Удалить", substring=false).performClick()
-        waitForText("Локальный трек удалён")
+        compose.waitUntil(15000) { store.load(first) == null }
         assertNull(store.load(first))
         assertNotNull(store.load(second))
+        waitForText("Точек: 2")
+        val success = compose.onAllNodesWithText("Локальный трек удалён", substring = true).fetchSemanticsNodes().isNotEmpty()
+        val stale = compose.onAllNodesWithText("Файл трека не найден", substring = true).fetchSemanticsNodes().isNotEmpty()
+        assertTrue("Selected file deleted and second file preserved; success=$success staleMissing=$stale", success && !stale)
     }
 }

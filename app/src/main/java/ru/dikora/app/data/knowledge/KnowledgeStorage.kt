@@ -3,6 +3,7 @@ package ru.dikora.app.data.knowledge
 import android.content.Context
 import android.content.SharedPreferences
 import ru.dikora.app.data.backup.LocalRestoreWriteBarrier
+import ru.dikora.app.data.backup.guardBackupJson
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
@@ -22,20 +23,35 @@ fun interface KnowledgeCatalogProvider {
 }
 
 /** Reads only the app-bundled, versioned catalogue; no web requests or runtime account are used. */
-class AssetKnowledgeCatalogProvider(context: Context) : KnowledgeCatalogProvider {
-    private val appContext = context.applicationContext
+class AssetKnowledgeCatalogProvider internal constructor(
+    private val readCatalog: () -> KnowledgeCatalog
+) : KnowledgeCatalogProvider {
+    constructor(context: Context) : this(assetReader(context.applicationContext))
 
-    private val bundledCatalog by lazy {
-        runCatching {
-            val json = appContext.assets.open(CATALOG_ASSET).bufferedReader(Charsets.UTF_8).use { it.readText() }
-            json.toCatalog()
+    private var bundledCatalog: KnowledgeCatalog? = null
+
+    /** Failed reads must be retryable; only successful immutable content is cached. */
+    @Synchronized
+    override fun load(): Result<KnowledgeCatalog> {
+        bundledCatalog?.let { return Result.success(it) }
+        return try {
+            val catalog = readCatalog()
+            validateCatalog(catalog)
+            bundledCatalog = catalog
+            Result.success(catalog)
+        } catch (cancelled: java.util.concurrent.CancellationException) {
+            throw cancelled
+        } catch (error: Exception) {
+            Result.failure(error)
         }
     }
 
-    override fun load(): Result<KnowledgeCatalog> = bundledCatalog
-
     companion object {
         const val CATALOG_ASSET = "knowledge/catalog-v1.json"
+
+        private fun assetReader(context: Context): () -> KnowledgeCatalog = {
+            context.assets.open(CATALOG_ASSET).bufferedReader(Charsets.UTF_8).use { it.readText() }.toCatalog()
+        }
     }
 }
 
@@ -120,6 +136,8 @@ class SharedPreferencesKnowledgePersonalStorage internal constructor(private val
             cachedPersonalDocument = null
             cachedPersonalRecords = null
             val records = if (raw == null) emptyList() else {
+                // Do not read a lossy interpretation of ambiguous or partially valid JSON.
+                guardBackupJson(raw, '[')
                 val array = JSONArray(raw)
                 buildList {
                     for (index in 0 until array.length()) {
@@ -155,6 +173,8 @@ class SharedPreferencesKnowledgePersonalStorage internal constructor(private val
                 }
                 try {
                     val encoded = JSONArray().apply { updated.forEach { put(it.toJson()) } }.toString()
+                    // Confirm strict JSON before touching the old document or cache.
+                    guardBackupJson(encoded, '[')
                     cachedPersonalDocument = null
                     cachedPersonalRecords = null
                     val committed = preferences.edit().putString(PERSONAL_KEY, encoded).commit()

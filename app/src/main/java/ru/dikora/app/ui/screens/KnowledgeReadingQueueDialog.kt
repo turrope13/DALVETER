@@ -5,18 +5,19 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import ru.dikora.app.data.knowledge.*
 
 @Composable
 internal fun KnowledgeReadingQueueDialog(entries: List<KnowledgeEntry>, region: KnowledgeRegion?,
-    personalUnavailable: Boolean, onDismiss: () -> Unit, onOpen: (KnowledgeEntry) -> Unit) {
-    var regionalOnly by rememberSaveable(region) { mutableStateOf(region != null) }
-    var revisit by rememberSaveable { mutableStateOf(false) }
-    var query by rememberSaveable { mutableStateOf("") }
-    var index by rememberSaveable(region, regionalOnly, revisit, query) { mutableIntStateOf(0) }
+    personalUnavailable: Boolean, session: KnowledgeQueueSession, opening: Boolean, reloading: Boolean,
+    onChange: (KnowledgeQueueSession) -> Unit, onDismiss: () -> Unit,
+    onRetryRead: () -> Unit, onOpen: (KnowledgeEntry) -> Unit) {
+    val regionalOnly = session.regionalOnly && region != null
+    val revisit = session.revisit
+    val query = session.query
+    val index = session.page
     val pageSize = 12
     val queue = remember(entries, region, regionalOnly, query, index, personalUnavailable) {
         knowledgeReadingQueue(if (personalUnavailable) emptyList() else entries,
@@ -26,30 +27,42 @@ internal fun KnowledgeReadingQueueDialog(entries: List<KnowledgeEntry>, region: 
     val total = if (revisit) queue.revisitTotal else queue.unopenedTotal
     val last = (total - 1).coerceAtLeast(0) / pageSize
     val page = index.coerceIn(0, last)
-    AlertDialog(onDismissRequest = onDismiss, title = { Text("К чтению") }, text = {
-        if (personalUnavailable) Text("Личные данные недоступны.", color = MaterialTheme.colorScheme.error)
+    AlertDialog(onDismissRequest = { if (!opening) onDismiss() }, title = { Text("К чтению") }, text = {
+        if (personalUnavailable) KnowledgeQueueFeedback(
+            if (reloading) "Повторяем чтение локальных данных…" else "Личные данные недоступны. Запрос и фильтры сохранены.",
+            enabled = !opening && !reloading, onRetry = onRetryRead, isError = !reloading)
         else Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            OutlinedTextField(value = query, onValueChange = { query = it.take(128) },
+            if (opening) KnowledgeQueueFeedback("Открываем материал…", enabled = false)
+            else if (session.articleFailure) KnowledgeQueueFeedback(
+                "Не удалось открыть выбранный материал. Запрос и фильтры сохранены.",
+                enabled = true, isError = true)
+            OutlinedTextField(value = query, onValueChange = { onChange(session.editQuery(it)) }, enabled = !opening,
                 label = { Text("Название или научное имя") }, singleLine = true,
                 modifier = Modifier.fillMaxWidth())
-            if (region != null) FilterChip(regionalOnly, onClick = { regionalOnly = !regionalOnly }, label = { Text(region.label) })
+            if (region != null) FilterChip(regionalOnly, onClick = { onChange(session.chooseRegionalOnly(!regionalOnly)) }, enabled = !opening, label = { Text(region.label) })
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                FilterChip(!revisit, onClick = { revisit = false }, modifier = Modifier.weight(1f),
+                FilterChip(!revisit, onClick = { onChange(session.chooseRevisit(false)) }, enabled = !opening, modifier = Modifier.weight(1f),
                     label = { Text("Новые · ${queue.unopenedTotal}") })
-                FilterChip(revisit, onClick = { revisit = true }, modifier = Modifier.weight(1f),
+                FilterChip(revisit, onClick = { onChange(session.chooseRevisit(true)) }, enabled = !opening, modifier = Modifier.weight(1f),
                     label = { Text("Открывали · ${queue.revisitTotal}") })
             }
             key(revisit, regionalOnly, query, page) {
                 LazyColumn(Modifier.fillMaxWidth().weight(1f, fill = false).heightIn(max = 360.dp)) {
                     if (rows.isEmpty()) item {
-                        Text(if (query.isNotBlank()) "Совпадений нет. Измени запрос."
-                            else if (regionalOnly) "В этом регионе список пуст. Сними фильтр региона."
-                            else if (revisit) "Нет ранее открытых материалов."
-                            else "Новых материалов нет. Добавь статью в избранное или сохрани её офлайн.",
-                            style = MaterialTheme.typography.bodyMedium)
+                        val notice = queue.emptyNotice(revisit, regionalOnly, query.isNotBlank())
+                        Column {
+                            KnowledgeQueueFeedback(notice.message, enabled = !opening,
+                                onClearQuery = if (query.isNotBlank()) { { onChange(session.editQuery("")) } } else null,
+                                onUseAllRegions = if (regionalOnly) { { onChange(session.chooseRegionalOnly(false)) } } else null)
+                            notice.switchToRevisit?.let { target ->
+                                TextButton(onClick = { onChange(session.chooseRevisit(target)) }, enabled = !opening) {
+                                    Text(if (target) "Показать открывавшиеся материалы" else "Показать новые материалы")
+                                }
+                            }
+                        }
                     }
                     items(rows, key = { it.article.id }) { entry ->
-                        TextButton(onClick = { onOpen(entry) }, modifier = Modifier.fillMaxWidth()) {
+                        TextButton(onClick = { onOpen(entry) }, enabled = !opening, modifier = Modifier.fillMaxWidth()) {
                             Column(Modifier.fillMaxWidth()) {
                                 Text(entry.article.title, style = MaterialTheme.typography.titleSmall)
                                 Text(entry.article.sourceStatus.label, style = MaterialTheme.typography.bodySmall)
@@ -65,10 +78,10 @@ internal fun KnowledgeReadingQueueDialog(entries: List<KnowledgeEntry>, region: 
             }
             if (last > 0) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-                TextButton(enabled = page > 0, onClick = { index = page - 1 }) { Text("Назад") }
+                TextButton(enabled = page > 0 && !opening, onClick = { onChange(session.changePage(page - 1)) }) { Text("Назад") }
                 Text("${page + 1} / ${last + 1}", style = MaterialTheme.typography.bodySmall)
-                TextButton(enabled = page < last, onClick = { index = page + 1 }) { Text("Далее") }
+                TextButton(enabled = page < last && !opening, onClick = { onChange(session.changePage(page + 1)) }) { Text("Далее") }
             }
         }
-    }, confirmButton = { TextButton(onClick = onDismiss) { Text("Закрыть") } })
+    }, confirmButton = { TextButton(onClick = onDismiss, enabled = !opening) { Text("Закрыть") } })
 }

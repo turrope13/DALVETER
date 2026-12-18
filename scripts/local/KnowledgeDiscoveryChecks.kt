@@ -47,5 +47,62 @@ fun main() {
     test("related normalized ties and cap", relatedKnowledgeEntries(perch, tied.reversed(), emptySet(), 100) == expected)
     test("related stable large permutation", relatedKnowledgeEntries(perch, tied.shuffled(kotlin.random.Random(42)), emptySet(), 50) == expected)
     test("related zero limit", relatedKnowledgeEntries(perch, tied, emptySet(), 0).isEmpty())
+    fun seasonal(id: String, notes: String) = entry(id, id).let { it.copy(article = it.article.copy(seasonalNotes = notes)) }
+    val months = listOf("январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь")
+    test("all twelve month names match independent of case", months.withIndex().all { (i, month) ->
+        val rows = months.mapIndexed { n, name -> seasonal("$n", name.uppercase(java.util.Locale.ROOT)) }
+        searchKnowledge(rows, seasonQuery = month).single().article.id == "$i"
+    })
+    val notes = listOf(seasonal("false", "занимает и понимаем"), seasonal("may", "в мае"), seasonal("wrap", "с ноября по февраль"), seasonal("dash", "апрель\u202F—\u00A0июнь"), seasonal("notRange", "апрель, июнь"))
+    test("month forms never match embedded unrelated words", searchKnowledge(notes, seasonQuery="мае").map { it.article.id }.toSet() == setOf("may","dash"))
+    test("year wrap and inclusive endpoints", listOf("ноябрь","декабре","январём","февраль").all { searchKnowledge(notes, seasonQuery=it).map { e -> e.article.id } == listOf("wrap") })
+    test("arbitrary seasonal text retains substring search", searchKnowledge(notes, seasonQuery="нима").single().article.id == "false")
+    test("commas do not create a range", !knowledgeSeasonMentionsMonth("апрель, июнь", 5))
+    test("malformed through separator does not create a range", !knowledgeSeasonMentionsMonth("апрель по, июнь", 5))
+    test("cancellation during multiple range scan", runCatching {
+        var polls = 0
+        knowledgeSeasonMentionsMonth("апрель — июнь ".repeat(1000), 1) {
+            if (++polls == 30) throw java.util.concurrent.CancellationException()
+        }
+    }.exceptionOrNull() is java.util.concurrent.CancellationException)
+    val budgetKey = "щукарыба"
+    val variations = (0 until 990).map { i ->
+        val text = "щукарыб" + ('а' + (i % 31 + 1))
+        entry("typo-$i", if (i % 3 == 0) text.uppercase(java.util.Locale.ROOT) else text,
+            scientific = if (i % 5 == 0) text.uppercase(java.util.Locale.ROOT) else null)
+    }
+    fun oracle(rows: List<KnowledgeEntry>, cap: Int): List<String> = rows
+        .flatMap { listOfNotNull(it.article.title, it.article.scientificName) }
+        .map { name -> name to normalizeKnowledgeSearchText(name) }
+        .filter { (_, key) -> key != budgetKey && key.startsWith("щукарыб") }
+        .sortedWith(compareBy<Pair<String, String>> { it.second }.thenBy { it.first })
+        .distinctBy { it.second }.take(cap.coerceAtMost(10)).map { it.first }
+    test("adversarial typo output matches full sort", listOf(1, 3, 10, 99).all { cap ->
+        val sample = variations.shuffled(kotlin.random.Random(cap))
+        suggestKnowledgeQueries(sample, budgetKey, cap) == oracle(sample, cap)
+    })
+    test("late exact hit suppresses prior suggestions", suggestKnowledgeQueries(
+        variations + entry("exact-late", "ЩУКАРЫБА"), budgetKey, 3).isEmpty())
+    val retained = KnowledgeSuggestionCandidates(10)
+    var peak = 0
+    variations.forEach { row ->
+        val title = row.article.title
+        retained.offer(title, normalizeKnowledgeSearchText(title), 1)
+        peak = maxOf(peak, retained.retainedCount)
+    }
+    println("TYPO_CANDIDATES offered=${variations.size} peak_retained=$peak limit=10")
+    test("retained typo candidates bounded by result cap", peak <= 10 && retained.displays() == oracle(variations, 10))
+    data class Offered(val display: String, val key: String, val distance: Int)
+    val mixed = (0 until 500).map { i ->
+        Offered("variant-${i % 71}", "k-${i % 29}", 1 + (i / 9 % 2))
+    }
+    val mixedComparator = compareBy<Offered> { it.distance }.thenBy { it.key }.thenBy { it.display }
+    test("top-K matches distinct mixed ranking and late better duplicate", (1..10).all { cap ->
+        val buffer = KnowledgeSuggestionCandidates(cap)
+        val sample = mixed.shuffled(kotlin.random.Random(cap))
+        sample.forEach { buffer.offer(it.display, it.key, it.distance) }
+        buffer.retainedCount <= cap && buffer.displays() ==
+            sample.sortedWith(mixedComparator).distinctBy { it.key }.take(cap).map { it.display }
+    })
     println("$count knowledge discovery scenarios passed")
 }

@@ -100,8 +100,12 @@ import ru.dikora.app.data.gear.GearFavoriteStore
 import ru.dikora.app.data.gear.GearMaintenanceEntry
 import ru.dikora.app.data.gear.GearMaintenanceLoadResult
 import ru.dikora.app.data.gear.GearMaintenanceStore
+import ru.dikora.app.data.gear.displayedGearMaintenanceDate
+import ru.dikora.app.data.gear.gearMaintenanceUtcDay
+import ru.dikora.app.data.gear.initialGearMaintenanceDate
 import ru.dikora.app.data.gear.GearDraft
 import ru.dikora.app.data.gear.parseGearCare
+import ru.dikora.app.data.gear.parseGearUnsignedInput
 import ru.dikora.app.data.gear.summarizeGearMass
 import ru.dikora.app.data.gear.gearDueStatus
 import ru.dikora.app.data.gear.requiresReview
@@ -119,7 +123,6 @@ import ru.dikora.app.ui.components.LocalExportButton
 import ru.dikora.app.data.gear.GearSnapshot
 import ru.dikora.app.data.gear.GearSort
 import ru.dikora.app.data.gear.filterGear
-import ru.dikora.app.data.gear.editorToken
 import ru.dikora.app.data.gear.gearPage
 import ru.dikora.app.data.gear.reviewGearAttention
 import ru.dikora.app.data.gear.GearAttentionReason
@@ -132,6 +135,7 @@ import ru.dikora.app.data.journal.JournalGearRepository
 import ru.dikora.app.data.planner.PlannerLoadResult
 import ru.dikora.app.data.planner.PlannerRepository
 import java.io.File
+import java.math.BigDecimal
 import java.time.Instant
 import java.time.ZoneOffset
 import java.text.SimpleDateFormat
@@ -178,6 +182,7 @@ fun GearScreen(
     var editingKitId by rememberSaveable { mutableStateOf<String?>(null) }
     val editingKit = snapshot?.kits?.singleOrNull { it.id == editingKitId }
     var creatingKit by rememberSaveable { mutableStateOf(false) }
+    val kitDraftRetention = rememberGearKitDraftRetention()
     var deletingKit by remember { mutableStateOf<GearKit?>(null) }
     var query by rememberSaveable { mutableStateOf("") }
     var direction by rememberSaveable { mutableStateOf<GearDirection?>(null) }
@@ -610,21 +615,33 @@ fun GearScreen(
             }
         )
     }
-    if (creatingKit && snapshot != null && loadError == null) {
+    kitDraftRetention.Content(GEAR_KIT_NEW_DRAFT_KEY, creatingKit && snapshot != null && loadError == null) {
+        fun closeEditor() {
+            kitDraftRetention.discard(GEAR_KIT_NEW_DRAFT_KEY)
+            creatingKit = false
+        }
         GearKitEditorDialog(
             initial = null,
             items = items,
-            onDismiss = { creatingKit = false },
-            onSave = { draft -> runMutation({ repository.saveKit(draft).getOrThrow() }) { creatingKit = false } }
+            onDismiss = ::closeEditor,
+            onSave = { draft -> runMutation({ repository.saveKit(draft).getOrThrow() }, ::closeEditor) }
         )
     }
-    editingKit?.takeIf { loadError == null }?.let { kit ->
-        GearKitEditorDialog(
-            initial = kit,
-            items = items,
-            onDismiss = { editingKitId = null },
-            onSave = { draft -> runMutation({ repository.saveKit(draft).getOrThrow() }) { editingKitId = null } }
-        )
+    editingKitId?.let { id ->
+        val draftKey = gearKitEditDraftKey(id)
+        kitDraftRetention.Content(draftKey, editingKit != null && loadError == null) {
+            val kit = checkNotNull(editingKit)
+            fun closeEditor() {
+                kitDraftRetention.discard(draftKey)
+                editingKitId = null
+            }
+            GearKitEditorDialog(
+                initial = kit,
+                items = items,
+                onDismiss = ::closeEditor,
+                onSave = { draft -> runMutation({ repository.saveKit(draft).getOrThrow() }, ::closeEditor) }
+            )
+        }
     }
     deletingKit?.takeIf { loadError == null }?.let { kit ->
         AlertDialog(
@@ -780,7 +797,10 @@ private fun GearKitsPanel(
             DalveterAssetIcon(R.drawable.dv_action_add, contentDescription = null); Spacer(Modifier.width(6.dp)); Text("Создать комплект")
         }
     }
-    if (compareKits) GearKitComparisonDialog(kits, items) { compareKits = false }
+    if (compareKits) GearKitComparisonDialog(kits, items, onOpenKit = { kit ->
+        compareKits = false
+        onEdit(kit)
+    }) { compareKits = false }
     kits.singleOrNull { it.id == loadKitId }?.let { kit ->
         GearPackCalculatorDialog(kit, items) { loadKitId = null }
     }
@@ -862,9 +882,10 @@ private fun GearItemDetailsDialog(
     var showMaintenanceEditor by rememberSaveable(item.id) { mutableStateOf(false) }
     var maintenanceSummary by rememberSaveable(item.id) { mutableStateOf("") }
     var maintenanceNotes by rememberSaveable(item.id) { mutableStateOf("") }
-    var maintenanceDate by rememberSaveable(item.id) { mutableLongStateOf(System.currentTimeMillis()) }
+    var selectedMaintenanceDate by rememberSaveable(item.id) { mutableLongStateOf(0L) }
     var showMaintenanceDatePicker by rememberSaveable(item.id) { mutableStateOf(false) }
     var maintenanceSaveError by rememberSaveable(item.id) { mutableStateOf<String?>(null) }
+    var maintenanceAttemptId by rememberSaveable(item.id) { mutableStateOf<String?>(null) }
     var maintenanceSaving by remember(item.id) { mutableStateOf(false) }
     val relatedOutingIds = remember(journalGearResult, item.id) {
         (journalGearResult as? JournalGearListResult.Success)?.records.orEmpty().entries
@@ -936,7 +957,7 @@ private fun GearItemDetailsDialog(
                     maintenanceLoadError != null -> Text("История обслуживания недоступна: $maintenanceLoadError", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
                     maintenanceEntries.isEmpty() -> Text("В локальном журнале нет событий обслуживания.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     else -> maintenanceEntries.forEach { entry ->
-                        GearDetailLine(formatGearDate(entry.performedAt), entry.summary + if (entry.notes.isBlank()) "" else "\n${entry.notes}")
+                        GearDetailLine(formatGearMaintenanceDate(entry.performedAt), entry.summary + if (entry.notes.isBlank()) "" else "\n${entry.notes}")
                     }
                 }
                 maintenanceSaveError?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
@@ -954,6 +975,8 @@ private fun GearItemDetailsDialog(
         }
     )
     if (showMaintenanceEditor) {
+        val maintenanceDate = selectedMaintenanceDate.takeIf { it != 0L }
+            ?: initialGearMaintenanceDate(System.currentTimeMillis())
         AlertDialog(
             onDismissRequest = { showMaintenanceEditor = false },
             title = { Text("Записать обслуживание") },
@@ -961,7 +984,7 @@ private fun GearItemDetailsDialog(
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("Добавляется только новое подтверждённое событие. Заметки предмета не превращаются в историю.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     OutlinedButton(onClick = { showMaintenanceDatePicker = true }, modifier = Modifier.fillMaxWidth()) {
-                        DalveterAssetIcon(R.drawable.dv_action_calendar, contentDescription = null); Spacer(Modifier.width(6.dp)); Text("Дата: ${formatGearDate(maintenanceDate)}")
+                        DalveterAssetIcon(R.drawable.dv_action_calendar, contentDescription = null); Spacer(Modifier.width(6.dp)); Text("Дата: ${formatGearMaintenanceDate(maintenanceDate)}")
                     }
                     OutlinedTextField(value = maintenanceSummary, onValueChange = { maintenanceSummary = it }, label = { Text("Что сделано *") }, modifier = Modifier.fillMaxWidth(), minLines = 2)
                     OutlinedTextField(value = maintenanceNotes, onValueChange = { maintenanceNotes = it }, label = { Text("Дополнительные заметки") }, modifier = Modifier.fillMaxWidth(), minLines = 2)
@@ -970,14 +993,21 @@ private fun GearItemDetailsDialog(
             },
             confirmButton = {
                 TextButton(enabled = maintenanceSummary.isNotBlank() && !maintenanceSaving, onClick = {
-                    val normalizedDate = Instant.ofEpochMilli(maintenanceDate).atZone(ZoneOffset.UTC).toLocalDate().atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()
+                    val normalizedDate = gearMaintenanceUtcDay(maintenanceDate)
+                    selectedMaintenanceDate = normalizedDate
+                    val summary = maintenanceSummary
+                    val notes = maintenanceNotes
+                    val attempt = maintenanceAttemptId?.let { java.util.UUID.fromString(it) }
+                        ?: java.util.UUID.randomUUID().also { maintenanceAttemptId = it.toString() }
                     maintenanceSaving = true
                     maintenanceScope.launch {
-                        val result = withContext(Dispatchers.IO) { maintenanceStore.add(item.id, normalizedDate, maintenanceSummary, maintenanceNotes) }
+                        val result = withContext(Dispatchers.IO) { maintenanceStore.add(item.id, normalizedDate, summary, notes, attempt) }
                         result.onSuccess {
                             maintenanceSummary = ""
                             maintenanceNotes = ""
+                            selectedMaintenanceDate = 0L
                             maintenanceSaveError = null
+                            maintenanceAttemptId = null
                             showMaintenanceEditor = false
                             onMaintenanceAdded()
                         }.onFailure { maintenanceSaveError = it.message ?: "Не удалось сохранить событие обслуживания." }
@@ -993,7 +1023,7 @@ private fun GearItemDetailsDialog(
                 onDismissRequest = { showMaintenanceDatePicker = false },
                 confirmButton = {
                     TextButton(onClick = {
-                        picker.selectedDateMillis?.let { maintenanceDate = it }
+                        picker.selectedDateMillis?.let { selectedMaintenanceDate = it }
                         showMaintenanceDatePicker = false
                     }) { Text("Готово") }
                 },
@@ -1044,7 +1074,10 @@ private fun GearItemEditorDialog(
     var brand by rememberSaveable(initial?.id) { mutableStateOf(initial?.brand.orEmpty()) }
     var model by rememberSaveable(initial?.id) { mutableStateOf(initial?.model.orEmpty()) }
     var condition by rememberSaveable(initial?.id) { mutableStateOf(initial?.condition ?: GearCondition.GOOD) }
-    var costText by rememberSaveable(initial?.id) { mutableStateOf(initial?.cost?.let(::formatCost).orEmpty()) }
+    val originalCostText = remember(initial?.cost) {
+        initial?.cost?.let { BigDecimal.valueOf(it).stripTrailingZeros().toPlainString() }.orEmpty()
+    }
+    var costText by rememberSaveable(initial?.id) { mutableStateOf(originalCostText) }
     var quantityText by rememberSaveable(initial?.id) { mutableStateOf(initial?.quantity?.toString() ?: "1") }
     var massText by rememberSaveable(initial?.id) { mutableStateOf(initial?.care?.unitGrams?.toString().orEmpty()) }
     var expiryText by rememberSaveable(initial?.id) { mutableStateOf(initial?.care?.expiresOn?.toString().orEmpty()) }
@@ -1079,10 +1112,13 @@ private fun GearItemEditorDialog(
         }
     }
     val availableCategories = GearCategory.entries.filter { it.isAvailableFor(direction) }
-    val parsedCost = costText.replace(',', '.').toDoubleOrNull()
-    val quantity = quantityText.toIntOrNull()
+    // Preserve stored values exactly when the field was not changed, including older long decimals.
+    val parsedCost = if (costText == originalCostText) initial?.cost else parseGearEditorCost(costText)
+    val costError = costText.isNotEmpty() && parsedCost == null
+    val quantity = parseGearUnsignedInput(quantityText, 10, Int.MAX_VALUE.toLong())
+        ?.toInt()?.takeIf { it > 0 }
     val care = parseGearCare(massText, expiryText, serviceText)
-    val valid = care != null && name.isNotBlank() && (costText.isBlank() || (parsedCost != null && parsedCost.isFinite() && parsedCost >= 0.0)) && quantity != null && quantity > 0
+    val valid = care != null && name.isNotBlank() && !costError && quantity != null
 
     AlertDialog(
         onDismissRequest = { releasePhotoGrant(); onDismiss() },
@@ -1125,16 +1161,26 @@ private fun GearItemEditorDialog(
                 }
                 OutlinedTextField(
                     value = quantityText,
-                    onValueChange = { value -> quantityText = value.filter(Char::isDigit).take(7) },
+                    // Retain invalid characters and one overflow digit so paste cannot become a different count.
+                    onValueChange = { value -> quantityText = value.take(11) },
                     label = { Text("Количество *") },
+                    isError = quantity == null,
+                    supportingText = if (quantity == null) {
+                        { Text("Введите целое число от 1 до 2 147 483 647 без знаков и дробной части.") }
+                    } else null,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
                 OutlinedTextField(
                     value = costText,
-                    onValueChange = { value -> costText = value.filter { it.isDigit() || it == '.' || it == ',' }.take(15) },
+                    // Keep malformed input intact and retain one overflow character so an overlong paste cannot become valid.
+                    onValueChange = { value -> costText = value.take(MAX_GEAR_COST_INPUT_LENGTH + 1) },
                     label = { Text("Стоимость (необязательно)") },
+                    isError = costError,
+                    supportingText = if (costError) {
+                        { Text("Укажите неотрицательное число (до $MAX_GEAR_COST_INPUT_LENGTH знаков), с точкой или запятой.") }
+                    } else null,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
@@ -1171,9 +1217,6 @@ private fun GearItemEditorDialog(
                         }
                     }
                 }
-                if (costText.isNotBlank() && (parsedCost == null || !parsedCost.isFinite() || parsedCost < 0.0)) {
-                    Text("Укажи неотрицательную стоимость.", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
-                }
             }
         },
         confirmButton = {
@@ -1191,7 +1234,7 @@ private fun GearItemEditorDialog(
                         model = model,
                         purchasedAt = purchasedAt,
                         condition = condition,
-                        cost = if (costText.isBlank()) null else parsedCost,
+                        cost = parsedCost,
                         quantity = quantity!!,
                         description = description,
                         notes = notes,
@@ -1230,9 +1273,10 @@ private fun GearKitEditorDialog(
     onDismiss: () -> Unit,
     onSave: (GearKitDraft) -> Unit
 ) {
-    val expectedToken = rememberSaveable(initial?.id) { initial?.editorToken().orEmpty() }.takeIf { it.isNotEmpty() }
-    var name by rememberSaveable(initial?.id) { mutableStateOf(initial?.name.orEmpty()) }
-    var selectedItemIds by rememberSaveable(initial?.id, stateSaver = listSaver<Set<String>, String>(save = { it.toList() }, restore = { it.toSet() })) { mutableStateOf(initial?.itemIds?.toSet().orEmpty()) }
+    val draft = rememberGearKitEditorDraft(initial)
+    val expectedToken = draft.expectedToken
+    var name by draft.name
+    var selectedItemIds by draft.selectedItemIds
     val selectableItems = remember(items) { items.groupBy { it.id }.values.mapNotNull { rows -> rows.singleOrNull()?.takeIf { it.id.isNotBlank() } } }
     val missingSelectedIds = selectedItemIds - selectableItems.mapTo(hashSetOf()) { it.id }
     var itemQuery by rememberSaveable(initial?.id) { mutableStateOf("") }
@@ -1265,17 +1309,8 @@ private fun GearKitEditorDialog(
                 } else if (matches.isEmpty()) {
                     Text("По этому запросу ничего не найдено.", color = MaterialTheme.colorScheme.onSurfaceVariant)
                 } else itemSlice.rows.forEach { item ->
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Checkbox(checked = item.id in selectedItemIds, onCheckedChange = { checked ->
-                            selectedItemIds = if (checked) selectedItemIds + item.id else selectedItemIds - item.id
-                        })
-                        Column {
-                            Text(item.name, style = MaterialTheme.typography.bodyMedium)
-                            Text(
-                                listOf(item.category.label, if (item.quantity == 0) "Нет в наличии" else "В наличии: ${item.quantity}").joinToString(" · "),
-                                style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
+                    GearKitInventoryCandidateRow(item, selected = item.id in selectedItemIds) { checked ->
+                        selectedItemIds = if (checked) selectedItemIds + item.id else selectedItemIds - item.id
                     }
                 }
             }
@@ -1308,6 +1343,14 @@ private fun GearPhotoThumb(file: File?, modifier: Modifier = Modifier, category:
 }
 
 private fun formatGearDate(millis: Long): String = SimpleDateFormat("dd.MM.yyyy", Locale("ru")).format(Date(millis))
+private const val MAX_GEAR_COST_INPUT_LENGTH = 15
+private val gearEditorCostPattern = Regex("(?:[0-9]+(?:[.,][0-9]*)?|[.,][0-9]+)")
+
+private fun parseGearEditorCost(raw: String): Double? {
+    if (raw.length !in 1..MAX_GEAR_COST_INPUT_LENGTH || !gearEditorCostPattern.matches(raw)) return null
+    return raw.replace(',', '.').toDoubleOrNull()?.takeIf { it.isFinite() && it >= 0.0 }
+}
+
 private fun formatCost(value: Double): String = String.format(Locale.ROOT, "%.2f", value).trimEnd('0').trimEnd('.')
 private fun formatBytes(value: Long): String = if (value < 1024L * 1024L) "${value / 1024} КБ" else String.format(Locale.ROOT, "%.1f МБ", value / (1024.0 * 1024.0))
 
@@ -1327,3 +1370,6 @@ private fun gearCategoryResource(category: GearCategory): Int = when (category) 
     GearCategory.ELECTRONICS -> R.drawable.dv_outdoor_gear_powerbank
     GearCategory.OTHER -> R.drawable.dv_outdoor_gear_checklist
 }
+
+private fun formatGearMaintenanceDate(millis: Long): String = displayedGearMaintenanceDate(millis)
+    .format(java.time.format.DateTimeFormatter.ofPattern("dd.MM.yyyy", Locale("ru")))

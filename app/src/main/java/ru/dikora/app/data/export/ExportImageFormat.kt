@@ -10,7 +10,7 @@ import java.io.IOException
 import java.io.InputStream
 import java.security.MessageDigest
 
-/** Formats admitted by DIKORA only after structural probing and a successful platform decode. */
+/** Formats admitted by DALVETER only after structural probing and a successful platform decode. */
 enum class ExportImageFormat(
     val mimeType: String,
     val extension: String,
@@ -46,11 +46,11 @@ object ExportImageVerifier {
     private const val MAX_FTYP_BOX_BYTES = 4096
     private const val MAX_BMP_HEADER_BYTES = 4096
     private const val MAX_DECODED_EDGE = 1024
-    private const val MAX_SOURCE_EDGE = 100_000
-    private const val MAX_SOURCE_PIXELS = 100_000_000L
 
     @Throws(IOException::class)
-    fun validate(source: DikoraExportSource, declaredMime: String, archivePath: String): ValidatedExportImage {
+    fun validate(source: DikoraExportSource, declaredMime: String, archivePath: String,
+        checkCancellation: () -> Unit = {}): ValidatedExportImage {
+        checkCancellation()
         if (!source.isAvailable()) throw MissingExportFileException("Фотография отсутствует или недоступна для чтения.")
         val extension = archivePath.substringAfterLast('.', "")
         val metadataFormat = ExportImageFormat.forMetadata(declaredMime, extension)
@@ -59,29 +59,43 @@ object ExportImageVerifier {
         val fileLength = source.lengthBytes()
         checkEncodedLength(fileLength)
         if (fileLength == 0L) throw EmptyExportPhotoException("Фотография пуста.")
-        val detected = probe(source)
-        if (detected != metadataFormat && !detected.isHeifFamilyWith(metadataFormat)) {
-            throw UnsupportedExportImageException("Фактический формат фотографии не совпадает с MIME и расширением.")
-        }
-        ensureDecoderCanValidate(detected)
-
-        val hash = MessageDigest.getInstance("SHA-256")
-        val input = try {
-            BoundedExportImageInput(source.open(), MAX_ENCODED_IMAGE_BYTES).buffered(16 * 1024)
-        } catch (error: IOException) {
-            throw ExportSourceReadException("Не удалось открыть фотографию для декодирования.", error)
-        }
-        input.use { stream ->
-            val digesting = DigestingInputStream(stream, hash)
-            val bitmap = decodeWithAndroid(digesting)
-            bitmap.recycle()
-            drain(digesting)
-            val count = digesting.byteCount
-            if (fileLength != null && count != fileLength) {
-                throw UnsupportedExportImageException("Фотография усечена или изменилась во время проверки.")
+        // Freeze one capped read: the format decision, decoder and receipt see
+        // the same bytes even when a provider returns a different stream later.
+        val encoded = try {
+            BoundedExportImageInput(source.open(), MAX_ENCODED_IMAGE_BYTES).use { stream ->
+                val output = java.io.ByteArrayOutputStream(16 * 1024)
+                val block = ByteArray(16 * 1024)
+                while (true) {
+                    checkCancellation()
+                    val count = stream.read(block)
+                    if (count < 0) break
+                    output.write(block, 0, count)
+                }
+                output.toByteArray()
             }
-            return ValidatedExportImage(detected, hash.digest(), count)
+        } catch (error: IOException) {
+            throw ExportSourceReadException("Не удалось прочитать снимок фотографии для проверки.", error)
         }
+        checkCancellation()
+        if (fileLength != null && fileLength != encoded.size.toLong())
+            throw UnsupportedExportImageException("Фотография усечена или изменилась во время проверки.")
+        val detected = object : FilterInputStream(encoded.inputStream()) {
+            override fun read(): Int { checkCancellation(); return super.read() }
+            override fun read(bytes: ByteArray, offset: Int, length: Int): Int {
+                checkCancellation()
+                return super.read(bytes, offset, length)
+            }
+            override fun skip(count: Long): Long { checkCancellation(); return super.skip(count) }
+        }.buffered(MAX_FTYP_BOX_BYTES).use { detectFormat(it, encoded.size.toLong()) }
+        if (detected != metadataFormat && !detected.isHeifFamilyWith(metadataFormat))
+            throw UnsupportedExportImageException("Фактический формат фотографии не совпадает с MIME и расширением.")
+        ensureDecoderCanValidate(detected)
+        checkCancellation()
+        decodeWithAndroid(encoded).recycle()
+        checkCancellation()
+        val digest = MessageDigest.getInstance("SHA-256").digest(encoded)
+        checkCancellation()
+        return ValidatedExportImage(detected, digest, encoded.size.toLong())
     }
 
     /** Signature/container probe exposed for focused format tests; it is not sufficient by itself to export. */
@@ -164,17 +178,15 @@ object ExportImageVerifier {
         }
     }
 
-    private fun decodeWithAndroid(input: InputStream): Bitmap {
+    private fun decodeWithAndroid(bytes: ByteArray): Bitmap {
         try {
-            val bytes = input.readBytes()
             val bitmap = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
                 val buffer = java.nio.ByteBuffer.wrap(bytes)
                 try {
                     ImageDecoder.decodeBitmap(ImageDecoder.createSource(buffer)) { decoder, info, _ ->
                         val width = info.size.width
                         val height = info.size.height
-                        if (width <= 0 || height <= 0 || width > MAX_SOURCE_EDGE || height > MAX_SOURCE_EDGE ||
-                            width.toLong() * height.toLong() > MAX_SOURCE_PIXELS) {
+                        if (!dimensionsWithinLimit(width, height)) {
                             throw UnsupportedExportImageException("Размер или геометрия фотографии превышают лимит проверки.")
                         }
                         val sampleX = (width + MAX_DECODED_EDGE - 1) / MAX_DECODED_EDGE
@@ -207,15 +219,13 @@ object ExportImageVerifier {
         BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
         val width = bounds.outWidth
         val height = bounds.outHeight
-        if (width <= 0 || height <= 0 || width > MAX_SOURCE_EDGE || height > MAX_SOURCE_EDGE ||
-            width.toLong() * height.toLong() > MAX_SOURCE_PIXELS)
+        if (!dimensionsWithinLimit(width, height))
             throw UnsupportedExportImageException("Размер или геометрия фотографии превышают лимит проверки.", decoderError)
         var sample = 1
         while ((maxOf(width, height) + sample - 1) / sample > MAX_DECODED_EDGE) sample *= 2
         val bmp = BitmapFactory.decodeByteArray(bytes, 0, bytes.size, BitmapFactory.Options().apply { inSampleSize = sample })
             ?: throw UnsupportedExportImageException("Системный декодер отклонил повреждённое или неподдерживаемое изображение.", decoderError)
-        if (bmp.width <= 0 || bmp.height <= 0 || bmp.width > MAX_SOURCE_EDGE || bmp.height > MAX_SOURCE_EDGE ||
-            bmp.width.toLong() * bmp.height.toLong() > MAX_SOURCE_PIXELS) {
+        if (!dimensionsWithinLimit(bmp.width, bmp.height)) {
             bmp.recycle()
             throw UnsupportedExportImageException("Размер или геометрия фотографии превышают лимит проверки.")
         }
@@ -237,7 +247,7 @@ object ExportImageVerifier {
         }
         if (header.size >= 6 && (ascii(header, 0, 6) == "GIF87a" || ascii(header, 0, 6) == "GIF89a")) return ExportImageFormat.GIF
         if (header.size >= 4 && ascii(header, 0, 4) == "RIFF" && header.size >= 12 && ascii(header, 8, 4) == "WEBP") {
-            verifyWebpChunks(input, header, fileLength)
+            StaticWebpProbe.verify(input, header, fileLength)
             return ExportImageFormat.WEBP
         }
         if (header.size >= 2 && ascii(header, 0, 2) == "BM") {
@@ -280,45 +290,6 @@ object ExportImageVerifier {
             firstChunk = false
         }
         if (!sawIdat || !sawIend) throw UnsupportedExportImageException("PNG не содержит полный IDAT/IEND блок.")
-    }
-
-    private fun verifyWebpChunks(input: BufferedInputStream, header: ByteArray, fileLength: Long?) {
-        if (fileLength == null) throw UnsupportedExportImageException("Невозможно проверить длину контейнера WebP.")
-        val riffLength = u32le(header, 4) + 8L
-        if (riffLength != fileLength || riffLength < 20L) throw UnsupportedExportImageException("Длина RIFF/WebP контейнера некорректна.")
-        readExactly(input, 12)
-        var offset = 12L
-        var imageChunks = 0
-        var hasExtendedHeader = false
-        while (offset < riffLength) {
-            if (riffLength - offset < 8L) throw UnsupportedExportImageException("Усечён заголовок WebP chunk.")
-            val chunkHeader = readExactly(input, 8)
-            val type = ascii(chunkHeader, 0, 4)
-            val chunkLength = u32le(chunkHeader, 4)
-            val paddedLength = chunkLength + (chunkLength and 1L)
-            if (paddedLength > riffLength - offset - 8L) throw UnsupportedExportImageException("Длина WebP chunk выходит за границы RIFF.")
-            if (type == "VP8X") {
-                if (chunkLength != 10L) throw UnsupportedExportImageException("Заголовок VP8X имеет неверную длину.")
-                val extended = readExactly(input, 10)
-                if (u8(extended[0]) and 0x02 != 0) throw UnsupportedExportImageException("Анимированный WebP не поддерживается.")
-                hasExtendedHeader = true
-                offset += 18L
-            } else {
-                if (type == "VP8 " || type == "VP8L") imageChunks++
-                if (type == "ANIM" || type == "ANMF") throw UnsupportedExportImageException("Анимированный WebP не поддерживается.")
-                skipExactly(input, paddedLength)
-                offset += 8L + paddedLength
-            }
-            if (type == "VP8X") {
-                if (chunkLength and 1L != 0L) {
-                    readExactly(input, 1)
-                    offset++
-                }
-            }
-        }
-        if (offset != riffLength || imageChunks != 1 || (hasExtendedHeader && imageChunks != 1)) {
-            throw UnsupportedExportImageException("WebP контейнер не содержит ровно одно полное статическое изображение.")
-        }
     }
 
     private fun verifyBmpHeader(input: BufferedInputStream, fileLength: Long?) {
@@ -387,19 +358,6 @@ object ExportImageVerifier {
         header.size >= 4 && ((ascii(header, 0, 2) == "II" && u8(header[2]) == 42 && u8(header[3]) == 0) ||
             (ascii(header, 0, 2) == "MM" && u8(header[2]) == 0 && u8(header[3]) == 42))
 
-    private fun drain(input: InputStream) {
-        val buffer = ByteArray(16 * 1024)
-        try {
-            while (true) {
-                val count = input.read(buffer)
-                if (count < 0) return
-                if (count == 0) throw IOException("Чтение фотографии остановилось.")
-            }
-        } catch (error: IOException) {
-            throw ExportSourceReadException("Не удалось дочитать фотографию после системной проверки.", error)
-        }
-    }
-
     private fun readAtMost(input: InputStream, max: Int): ByteArray {
         val output = java.io.ByteArrayOutputStream(max)
         val buffer = ByteArray(minOf(max, 1024))
@@ -412,33 +370,6 @@ object ExportImageVerifier {
         return output.toByteArray()
     }
 
-    private fun readExactly(input: InputStream, size: Int): ByteArray {
-        val bytes = ByteArray(size)
-        var offset = 0
-        while (offset < size) {
-            val count = input.read(bytes, offset, size - offset)
-            if (count < 0) throw UnsupportedExportImageException("Контейнер изображения усечён.")
-            if (count == 0) throw IOException("Чтение фотографии остановилось.")
-            offset += count
-        }
-        return bytes
-    }
-
-    private fun skipExactly(input: InputStream, size: Long) {
-        var remaining = size
-        val buffer = ByteArray(8192)
-        while (remaining > 0L) {
-            val count = input.read(buffer, 0, minOf(buffer.size.toLong(), remaining).toInt())
-            if (count < 0) throw UnsupportedExportImageException("WebP chunk усечён.")
-            if (count == 0) throw IOException("Чтение фотографии остановилось.")
-            remaining -= count
-        }
-    }
-
-    private fun u8(value: Byte): Int = value.toInt() and 0xff
-    private fun u32le(bytes: ByteArray, offset: Int): Long =
-        u8(bytes[offset]).toLong() or (u8(bytes[offset + 1]).toLong() shl 8) or
-            (u8(bytes[offset + 2]).toLong() shl 16) or (u8(bytes[offset + 3]).toLong() shl 24)
     private fun u32be(bytes: ByteArray, offset: Int): Long =
         (u8(bytes[offset]).toLong() shl 24) or (u8(bytes[offset + 1]).toLong() shl 16) or
             (u8(bytes[offset + 2]).toLong() shl 8) or u8(bytes[offset + 3]).toLong()
@@ -451,40 +382,190 @@ object ExportImageVerifier {
         }
         return value
     }
-    private fun ascii(bytes: ByteArray, offset: Int, length: Int): String =
-        String(bytes, offset, length, Charsets.US_ASCII)
-
-    private class DigestingInputStream(input: InputStream, private val digest: MessageDigest) : FilterInputStream(input) {
-        var byteCount: Long = 0L
-            private set
-        override fun read(): Int {
-            val value = super.read()
-            if (value >= 0) {
-                digest.update(value.toByte())
-                byteCount++
-            }
-            return value
-        }
-        override fun read(buffer: ByteArray, offset: Int, length: Int): Int {
-            val count = super.read(buffer, offset, length)
-            if (count > 0) {
-                digest.update(buffer, offset, count)
-                byteCount += count
-            }
-            return count
-        }
-        override fun close() { /* the buffered source is closed by its owner */ }
-    }
-
-    private class NonClosingInputStream(input: InputStream) : FilterInputStream(input) {
-        override fun close() { /* ImageDecoder does not own the repository stream */ }
-    }
-
     private val PNG_SIGNATURE = byteArrayOf(0x89.toByte(), 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a)
     private val AVIF_BRANDS = setOf("avif", "avis")
     private val HEIC_BRANDS = setOf("heic", "heix", "hevc", "hevx", "heis", "hevm")
     private val GENERIC_HEIF_BRANDS = setOf("mif1", "msf1")
 }
+
+/** A structural WebP check, never a substitute for the platform decoder. */
+private object StaticWebpProbe {
+    private const val WEBP_VP8X_LENGTH = 10
+    private const val WEBP_VP8X_ANIMATION = 0x02
+    private const val WEBP_VP8X_RESERVED = 0xc1
+    private const val WEBP_CANVAS_WIDTH = 4
+    private const val WEBP_CANVAS_HEIGHT = 7
+    private const val WEBP_VP8_HEADER = 10
+    private const val WEBP_VP8_KEYFRAME_BIT = 1
+    private const val WEBP_VP8_SYNC_AT = 3
+    private const val WEBP_VP8_SYNC0 = 0x9d
+    private const val WEBP_VP8_SYNC1 = 0x01
+    private const val WEBP_VP8_SYNC2 = 0x2a
+    private const val WEBP_VP8_WIDTH_AT = 6
+    private const val WEBP_VP8_HEIGHT_AT = 8
+    private const val WEBP_VP8_DIM_MASK = 0x3fff
+    private const val WEBP_VP8L_HEADER = 5
+    private const val WEBP_VP8L_SIGNATURE = 0x2f
+    private const val WEBP_VP8L_DIM_MASK = 0x3fff
+    private const val WEBP_VP8L_HEIGHT_SHIFT = 14
+    private const val WEBP_VP8L_VERSION_SHIFT = 29
+    private const val RIFF_HEADER_SIZE = 12
+    private const val CHUNK_HEADER_SIZE = 8
+    private const val FOUR_CC_SIZE = 4
+    private const val CANVAS_DIMENSION_BYTES = 3
+    private const val VP8L_PACKED_OFFSET = 1
+
+    fun verify(input: InputStream, header: ByteArray, fileLength: Long?) {
+        if (fileLength == null) rejectWebp("Невозможно проверить длину контейнера WebP.")
+        val riffLength = u32le(header, FOUR_CC_SIZE) + CHUNK_HEADER_SIZE
+        if (riffLength != fileLength || riffLength < RIFF_HEADER_SIZE + CHUNK_HEADER_SIZE) {
+            rejectWebp("Длина RIFF/WebP контейнера некорректна.")
+        }
+        readExactly(input, RIFF_HEADER_SIZE)
+        var offset = RIFF_HEADER_SIZE.toLong()
+        var frameCount = 0
+        var canvas: Dimensions? = null
+        while (offset < riffLength) {
+            val chunk = readChunk(input, riffLength - offset)
+            when (chunk.type) {
+                "VP8X" -> canvas = readCanvas(input, chunk, offset)
+                "VP8 ", "VP8L" -> {
+                    frameCount++
+                    val frame = readFrame(input, chunk)
+                    if (canvas != null && frame != canvas) {
+                        rejectWebp("Кадр WebP не совпадает с заявленным холстом.")
+                    }
+                    readPadding(input, chunk)
+                }
+                "ANIM", "ANMF" -> rejectWebp("Анимированный WebP не поддерживается.")
+                else -> skipExactly(input, chunk.paddedSize)
+            }
+            offset += CHUNK_HEADER_SIZE + chunk.paddedSize
+        }
+        if (offset != riffLength || frameCount != 1) {
+            rejectWebp("WebP контейнер не содержит ровно одно полное статическое изображение.")
+        }
+    }
+
+    private fun readChunk(input: InputStream, remaining: Long): Chunk {
+        if (remaining < CHUNK_HEADER_SIZE) rejectWebp("Усечён заголовок WebP chunk.")
+        val bytes = readExactly(input, CHUNK_HEADER_SIZE)
+        val chunk = Chunk(ascii(bytes, 0, FOUR_CC_SIZE), u32le(bytes, FOUR_CC_SIZE))
+        if (chunk.paddedSize > remaining - CHUNK_HEADER_SIZE) {
+            rejectWebp("Длина WebP chunk выходит за границы RIFF.")
+        }
+        return chunk
+    }
+
+    private fun readCanvas(input: InputStream, chunk: Chunk, offset: Long): Dimensions {
+        if (offset != RIFF_HEADER_SIZE.toLong()) {
+            rejectWebp("VP8X должен быть первым и единственным расширенным заголовком WebP.")
+        }
+        if (chunk.size != WEBP_VP8X_LENGTH.toLong()) rejectWebp("Заголовок VP8X имеет неверную длину.")
+        val extended = readExactly(input, WEBP_VP8X_LENGTH)
+        val flags = u8(extended[0])
+        if (flags and WEBP_VP8X_RESERVED != 0) rejectWebp("Заголовок VP8X содержит запрещённые флаги.")
+        if (flags and WEBP_VP8X_ANIMATION != 0) rejectWebp("Анимированный WebP не поддерживается.")
+        val width = littleEndianInt(extended, WEBP_CANVAS_WIDTH, CANVAS_DIMENSION_BYTES) + 1
+        val height = littleEndianInt(extended, WEBP_CANVAS_HEIGHT, CANVAS_DIMENSION_BYTES) + 1
+        if (!dimensionsWithinLimit(width, height)) rejectWebp("Размер холста WebP превышает лимит проверки.")
+        return Dimensions(width, height)
+    }
+
+    private fun readFrame(input: InputStream, chunk: Chunk): Dimensions =
+        if (chunk.type == "VP8 ") verifyLossyWebp(input, chunk.size) else verifyLosslessWebp(input, chunk.size)
+
+    private fun readPadding(input: InputStream, chunk: Chunk) {
+        if (chunk.padding != 0) readExactly(input, chunk.padding)
+    }
+
+    private fun verifyLossyWebp(input: InputStream, chunkLength: Long): Dimensions {
+        if (chunkLength < WEBP_VP8_HEADER) rejectWebp("Заголовок VP8 усечён.")
+        val header = readExactly(input, WEBP_VP8_HEADER)
+        if (u8(header[0]) and WEBP_VP8_KEYFRAME_BIT != 0) rejectWebp("WebP без ключевого кадра не поддерживается.")
+        if (u8(header[WEBP_VP8_SYNC_AT]) != WEBP_VP8_SYNC0 ||
+            u8(header[WEBP_VP8_SYNC_AT + 1]) != WEBP_VP8_SYNC1 ||
+            u8(header[WEBP_VP8_SYNC_AT + 2]) != WEBP_VP8_SYNC2) {
+            rejectWebp("Сигнатура ключевого кадра VP8 не совпадает.")
+        }
+        val width = littleEndianInt(header, WEBP_VP8_WIDTH_AT, Short.SIZE_BYTES) and WEBP_VP8_DIM_MASK
+        val height = littleEndianInt(header, WEBP_VP8_HEIGHT_AT, Short.SIZE_BYTES) and WEBP_VP8_DIM_MASK
+        rejectWebpPixels(width, height)
+        skipExactly(input, chunkLength - WEBP_VP8_HEADER)
+        return Dimensions(width, height)
+    }
+
+    private fun verifyLosslessWebp(input: InputStream, chunkLength: Long): Dimensions {
+        if (chunkLength < WEBP_VP8L_HEADER) rejectWebp("Заголовок VP8L усечён.")
+        val header = readExactly(input, WEBP_VP8L_HEADER)
+        if (u8(header[0]) != WEBP_VP8L_SIGNATURE) rejectWebp("Сигнатура VP8L не совпадает.")
+        val packed = littleEndianInt(header, VP8L_PACKED_OFFSET, Int.SIZE_BYTES)
+        if (packed ushr WEBP_VP8L_VERSION_SHIFT != 0) rejectWebp("Версия VP8L не поддерживается.")
+        val width = (packed and WEBP_VP8L_DIM_MASK) + 1
+        val height = ((packed ushr WEBP_VP8L_HEIGHT_SHIFT) and WEBP_VP8L_DIM_MASK) + 1
+        rejectWebpPixels(width, height)
+        skipExactly(input, chunkLength - WEBP_VP8L_HEADER)
+        return Dimensions(width, height)
+    }
+
+    private fun rejectWebpPixels(width: Int, height: Int) {
+        if (!dimensionsWithinLimit(width, height)) rejectWebp("Размер кадра WebP превышает лимит проверки.")
+    }
+
+    private fun littleEndianInt(bytes: ByteArray, offset: Int, size: Int): Int {
+        var value = 0
+        repeat(size) { index ->
+            value = value or (u8(bytes[offset + index]) shl (index * Byte.SIZE_BITS))
+        }
+        return value
+    }
+
+    private fun rejectWebp(message: String): Nothing = throw UnsupportedExportImageException(message)
+
+    private data class Dimensions(val width: Int, val height: Int)
+
+    private data class Chunk(val type: String, val size: Long) {
+        val padding: Int get() = (size and 1L).toInt()
+        val paddedSize: Long get() = size + padding
+    }
+}
+
+private const val MAX_SOURCE_EDGE = 100_000
+private const val MAX_SOURCE_PIXELS = 100_000_000L
+
+private fun dimensionsWithinLimit(width: Int, height: Int): Boolean =
+    width in 1..MAX_SOURCE_EDGE && height in 1..MAX_SOURCE_EDGE && width.toLong() * height <= MAX_SOURCE_PIXELS
+
+private fun readExactly(input: InputStream, size: Int): ByteArray {
+    val bytes = ByteArray(size)
+    var offset = 0
+    while (offset < size) {
+        val count = input.read(bytes, offset, size - offset)
+        if (count < 0) throw UnsupportedExportImageException("Контейнер изображения усечён.")
+        if (count == 0) throw IOException("Чтение фотографии остановилось.")
+        offset += count
+    }
+    return bytes
+}
+
+private fun skipExactly(input: InputStream, size: Long) {
+    var remaining = size
+    val buffer = ByteArray(8192)
+    while (remaining > 0L) {
+        val count = input.read(buffer, 0, minOf(buffer.size.toLong(), remaining).toInt())
+        if (count < 0) throw UnsupportedExportImageException("WebP chunk усечён.")
+        if (count == 0) throw IOException("Чтение фотографии остановилось.")
+        remaining -= count
+    }
+}
+
+private fun u8(value: Byte): Int = value.toInt() and 0xff
+private fun u32le(bytes: ByteArray, offset: Int): Long =
+    u8(bytes[offset]).toLong() or (u8(bytes[offset + 1]).toLong() shl 8) or
+        (u8(bytes[offset + 2]).toLong() shl 16) or (u8(bytes[offset + 3]).toLong() shl 24)
+
+private fun ascii(bytes: ByteArray, offset: Int, length: Int): String =
+    String(bytes, offset, length, Charsets.US_ASCII)
 
 class EmptyExportPhotoException(message: String) : IOException(message)
 class UnsupportedExportImageException(message: String, cause: Throwable? = null) : IOException(message, cause)

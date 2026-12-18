@@ -1,0 +1,118 @@
+{
+  "cpu_direct": {
+    "pass": 3,
+    "total": 4,
+    "cases": [
+      {
+        "name": "arithmetic",
+        "pass": false,
+        "output": "1750",
+        "expected": "2500",
+        "duration_s": 0.491,
+        "usage": {
+          "completion_tokens": 5,
+          "prompt_tokens": 48,
+          "total_tokens": 53,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 48,
+          "prompt_ms": 256.792,
+          "prompt_per_token_ms": 5.349833333333333,
+          "prompt_per_second": 186.92171095672765,
+          "predicted_n": 5,
+          "predicted_ms": 219.355,
+          "predicted_per_token_ms": 54.83875,
+          "predicted_per_second": 18.23528070935242
+        }
+      },
+      {
+        "name": "extract_place",
+        "pass": true,
+        "output": "Берёзовка",
+        "expected": "Берёзовка",
+        "duration_s": 0.428,
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 37,
+          "total_tokens": 43,
+          "prompt_tokens_details": {
+            "cached_tokens": 1
+          }
+        },
+        "timings": {
+          "cache_n": 1,
+          "prompt_n": 36,
+          "prompt_ms": 163.147,
+          "prompt_per_token_ms": 4.531861111111111,
+          "prompt_per_second": 220.6598956769049,
+          "predicted_n": 6,
+          "predicted_ms": 256.821,
+          "predicted_per_token_ms": 51.364200000000004,
+          "predicted_per_second": 19.46881290860171
+        }
+      },
+      {
+        "name": "missing_data",
+        "pass": true,
+        "output": "НЕТ ДАННЫХ",
+        "expected": "НЕТ ДАННЫХ",
+        "duration_s": 0.512,
+        "usage": {
+          "completion_tokens": 7,
+          "prompt_tokens": 37,
+          "total_tokens": 44,
+          "prompt_tokens_details": {
+            "cached_tokens": 1
+          }
+        },
+        "timings": {
+          "cache_n": 1,
+          "prompt_n": 36,
+          "prompt_ms": 149.331,
+          "prompt_per_token_ms": 4.148083333333333,
+          "prompt_per_second": 241.07519537135627,
+          "predicted_n": 7,
+          "predicted_ms": 348.622,
+          "predicted_per_token_ms": 58.10366666666667,
+          "predicted_per_second": 17.21061780381043
+        }
+      },
+      {
+        "name": "kotlin_output",
+        "pass": true,
+        "output": "6",
+        "expected": "6",
+        "duration_s": 0.258,
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 50,
+          "total_tokens": 52,
+          "prompt_tokens_details": {
+            "cached_tokens": 1
+          }
+        },
+        "timings": {
+          "cache_n": 1,
+          "prompt_n": 49,
+          "prompt_ms": 199.174,
+          "prompt_per_token_ms": 4.064775510204082,
+          "prompt_per_second": 246.01604627109964,
+          "predicted_n": 2,
+          "predicted_ms": 51.791,
+          "predicted_per_token_ms": 51.791,
+          "predicted_per_second": 19.30837404182194
+        }
+      }
+    ]
+  },
+  "opencode": {
+    "response": "13",
+    "cost": 0,
+    "tool_events": 0
+  },
+  "max_rss_kib": 4066312
+}

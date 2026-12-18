@@ -1,0 +1,1141 @@
+{
+  "schema": 1,
+  "baseline_source": "84311d141206d9ef45faa5736e4bba56e3e7e5ef",
+  "historical_matrix": "FEATURE_MATRIX.json",
+  "coverage": "Acceptance inventory; not exhaustive; targeted host evidence belongs to baseline_source only, not Android certification. Android-specific adapters remain NOT_RUN.",
+  "gates": [
+    {
+      "id": "R01",
+      "state": "IN_PROGRESS"
+    },
+    {
+      "id": "R02",
+      "state": "IN_PROGRESS"
+    },
+    {
+      "id": "R03",
+      "state": "IN_PROGRESS"
+    },
+    {
+      "id": "R04",
+      "state": "IN_PROGRESS"
+    },
+    {
+      "id": "R05",
+      "state": "IN_PROGRESS"
+    },
+    {
+      "id": "R06",
+      "state": "IN_PROGRESS"
+    },
+    {
+      "id": "R07",
+      "state": "IN_PROGRESS"
+    },
+    {
+      "id": "R08",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "R09",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "R10",
+      "state": "IN_PROGRESS"
+    },
+    {
+      "id": "R11",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "R12",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "R13",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "R14",
+      "state": "NOT_RUN"
+    }
+  ],
+  "features": [
+    {
+      "id": "DV-0359e35d05",
+      "section": "Навигация",
+      "requirement": "Нижняя навигация",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-d3def6a5c6",
+      "section": "Карта",
+      "requirement": "Поиск ближайших мест",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-59c2f7f266",
+      "section": "Карта",
+      "requirement": "Офлайн-карта",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-f023c4eef4",
+      "section": "Карта",
+      "requirement": "MAP 007",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-73d358432b",
+      "section": "Маршруты",
+      "requirement": "Маршруты",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-4f7637e3dc",
+      "section": "Погода",
+      "requirement": "Погода",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-1f19a3e20e",
+      "section": "Энциклопедия",
+      "requirement": "Энциклопедия",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-8501412010",
+      "section": "Помощник",
+      "requirement": "Локальный ИИ",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-674900a77b",
+      "section": "Помощник",
+      "requirement": "LLM",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-9eb508eda2",
+      "section": "Резервирование",
+      "requirement": "Резервная копия",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-c2fd3c5d27",
+      "section": "Снаряжение",
+      "requirement": "Снаряжение",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-6e327a2e14",
+      "section": "Планировщик",
+      "requirement": "Планировщик",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-77bde73edb",
+      "section": "Дневник",
+      "requirement": "Дневник",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-4602c9bfea",
+      "section": "Аналитика",
+      "requirement": "Аналитика",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-d901217459",
+      "section": "Безопасность",
+      "requirement": "Безопасность",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-557e75a8a3",
+      "section": "Сообщество",
+      "requirement": "Сообщество",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-359497aff5",
+      "section": "Профиль",
+      "requirement": "Профиль",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-f694c85edc",
+      "section": "Маршруты",
+      "requirement": "Площадь замкнутого маршрута",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-052241cd74",
+      "section": "Карта",
+      "requirement": "Оценка тайлов",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-3a404ee544",
+      "section": "Интерфейс",
+      "requirement": "Векторные иконки",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-9fa0b4b19d",
+      "section": "Интерфейс",
+      "requirement": "Категорийные иконки",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-4b3579c89d",
+      "section": "Астрономия",
+      "requirement": "Солнце и Луна",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-afa56e0658",
+      "section": "Погода",
+      "requirement": "Свежий погодный кэш",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-e4a637881d",
+      "section": "Карта",
+      "requirement": "Предварительная проверка MBTiles",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-c855919280",
+      "section": "Аналитика",
+      "requirement": "Календарная аналитика",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-94c301959f",
+      "section": "Резервирование",
+      "requirement": "ZIP reader и лимиты",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-995074455c",
+      "section": "Карта",
+      "requirement": "MBTiles растровая выборка",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-6d23b4065f",
+      "section": "Интерфейс",
+      "requirement": "Иконки дневника и профиля",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-7bf61fdc96",
+      "section": "Маршруты",
+      "requirement": "GPX возврат к старту",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-207d182801",
+      "section": "Погода",
+      "requirement": "MET Norway кандидат",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-be8c9022dd",
+      "section": "Погода",
+      "requirement": "Свежесть прогноза",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-25e2440562",
+      "section": "Главная",
+      "requirement": "Погодная карточка главной",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-7a20526176",
+      "section": "Погода",
+      "requirement": "MET HTTP policy",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-00f9816e55",
+      "section": "Карта",
+      "requirement": "Каталог Mapsforge",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-489f4f080b",
+      "section": "Погода",
+      "requirement": "MET кэш и валидатор",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-14e45e23e0",
+      "section": "Карта",
+      "requirement": "Удаление карты",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-d9d528cae6",
+      "section": "Офлайн-центр",
+      "requirement": "Офлайн-центр и разрешения",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-4ee7b0d67b",
+      "section": "Карта",
+      "requirement": "Ручное восстановление карты",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-8c5a7511f2",
+      "section": "Погода",
+      "requirement": "MET Retry-After",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-85cf778475",
+      "section": "Астрономия",
+      "requirement": "Фазы Луны и действия карты",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-8f853ed69a",
+      "section": "Сборка",
+      "requirement": "Android diagnostics",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-9f8a2d2b48",
+      "section": "Погода",
+      "requirement": "MET HTTPS transport",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-ff0aea42e2",
+      "section": "Погода",
+      "requirement": "MET server expiry",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-b1196421f4",
+      "section": "Резервирование",
+      "requirement": "ZIP short peek",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-6f16755731",
+      "section": "Карта",
+      "requirement": "Map scan hardening",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-7e4702d776",
+      "section": "Энциклопедия",
+      "requirement": "Safety evidence revision 31",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-5a7b841028",
+      "section": "Планировщик",
+      "requirement": "Route selection icon",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-93814f0121",
+      "section": "Погода",
+      "requirement": "MET bounded JSON",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-10f8178005",
+      "section": "Погода",
+      "requirement": "MET redirects and apparent temperature",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-57aa408158",
+      "section": "Резервирование",
+      "requirement": "Snapshot generation checks",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-5544260a4c",
+      "section": "Карта",
+      "requirement": "Map prefix and cancellation",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-276cecfb80",
+      "section": "Энциклопедия",
+      "requirement": "Knowledge safety review 32",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-09c1e2c016",
+      "section": "Интерфейс",
+      "requirement": "Knowledge and AI icons",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-011-met-reservation",
+      "section": "Погода",
+      "requirement": "Локальный интервал запросов MET",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-011-met-session",
+      "section": "Погода",
+      "requirement": "Диспетчер MET",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-011-map-mutation",
+      "section": "Карта",
+      "requirement": "Проверка изменения файла карты",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-011-snapshot-read",
+      "section": "Резервирование",
+      "requirement": "Проверка чтения снимка",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-ccc247408e",
+      "section": "Погода",
+      "requirement": "Сквозное обновление MET",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-8e61d15166",
+      "section": "Погода",
+      "requirement": "Сохранение ограничений MET при отмене",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-eb2861313a",
+      "section": "Карта",
+      "requirement": "Проверка идентичности каталога карт",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-013-1",
+      "section": "Резервирование",
+      "requirement": "Проверка неизменности снимка",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-013-2",
+      "section": "Резервирование",
+      "requirement": "Проверка независимой записи контрольных сумм",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-013-3",
+      "section": "Карта",
+      "requirement": "Защита удаления карты",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-014-1",
+      "section": "Карта",
+      "requirement": "Просмотр растровых MBTiles",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-014-2",
+      "section": "Погода",
+      "requirement": "Период обновления MET",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-015-1",
+      "section": "Астрономия",
+      "requirement": "Гражданские сумерки и длительность дня",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-015-2",
+      "section": "Профиль",
+      "requirement": "Первый запуск и профиль",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-016-1",
+      "section": "Профиль",
+      "requirement": "Данные и доступ",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-016-2",
+      "section": "Профиль",
+      "requirement": "Переключение темы и возврат",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-016-3",
+      "section": "Сборка",
+      "requirement": "Диагностическая сборка без llama.cpp",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-021-01",
+      "section": "Помощник",
+      "requirement": "Морфологический поиск по энциклопедии",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-021-02",
+      "section": "Помощник",
+      "requirement": "Проверка формата GGUF",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-021-03",
+      "section": "Карта",
+      "requirement": "Устройства и история треков CONNECT",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-021-04",
+      "section": "Карта",
+      "requirement": "Телеметрия и фоновый режим CONNECT",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-021-05",
+      "section": "Карта",
+      "requirement": "Слой позиций и треков собак",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "DV-021-06",
+      "section": "Полевой режим",
+      "requirement": "Калькулятор бюджета поездки",
+      "origin": "historical",
+      "scope": "REVIEW_REQUIRED",
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "REL-001",
+      "section": "Резервирование",
+      "requirement": "ZIP64 directory evidence and bounded stream",
+      "origin": "current",
+      "scope": "REVIEW_REQUIRED",
+      "files": [
+        "app/src/main/java/ru/dikora/app/data/backup/ZipStreamReader.kt",
+        "app/src/main/java/ru/dikora/app/data/backup/BackupArchive.kt"
+      ],
+      "host_status": "PASS",
+      "host_evidence": {
+        "sha": "84311d141206d9ef45faa5736e4bba56e3e7e5ef",
+        "run": "https://github.com/turrope13/DALVETER/actions/runs/49617364861",
+        "groups": [
+          "cycle-092"
+        ],
+        "scope": "targeted host check only"
+      },
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "REL-002",
+      "section": "Резервирование",
+      "requirement": "Fail-closed restore journal filesystem evidence",
+      "origin": "current",
+      "scope": "REVIEW_REQUIRED",
+      "files": [
+        "app/src/main/java/ru/dikora/app/data/backup/RestoreOperationJournal.kt",
+        "app/src/main/java/ru/dikora/app/data/backup/RestoreStorageRoots.kt"
+      ],
+      "host_status": "PASS",
+      "host_evidence": {
+        "sha": "84311d141206d9ef45faa5736e4bba56e3e7e5ef",
+        "run": "https://github.com/turrope13/DALVETER/actions/runs/49617364861",
+        "groups": [
+          "backup-safety"
+        ],
+        "scope": "targeted host check only"
+      },
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "REL-003",
+      "section": "Резервирование",
+      "requirement": "In-process writer admission and cancellation",
+      "origin": "current",
+      "scope": "REVIEW_REQUIRED",
+      "files": [
+        "app/src/main/java/ru/dikora/app/data/backup/RestoreAdmission.kt"
+      ],
+      "host_status": "PASS",
+      "host_evidence": {
+        "sha": "84311d141206d9ef45faa5736e4bba56e3e7e5ef",
+        "run": "https://github.com/turrope13/DALVETER/actions/runs/49617364861",
+        "groups": [
+          "restore-admission"
+        ],
+        "scope": "targeted host check only"
+      },
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "REL-004",
+      "section": "Карта",
+      "requirement": "GPS store and checkpoint admission",
+      "origin": "current",
+      "scope": "REVIEW_REQUIRED",
+      "files": [
+        "app/src/main/java/ru/dikora/app/data/map/PersonalTrackStore.kt",
+        "app/src/main/java/ru/dikora/app/data/map/PersonalTrackSession.kt"
+      ],
+      "host_status": "PASS",
+      "host_evidence": {
+        "sha": "84311d141206d9ef45faa5736e4bba56e3e7e5ef",
+        "run": "https://github.com/turrope13/DALVETER/actions/runs/49617364861",
+        "groups": [
+          "personal-track-store",
+          "personal-track-session"
+        ],
+        "scope": "targeted host check only"
+      },
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "REL-005",
+      "section": "CONNECT",
+      "requirement": "Profile, credential migration and live recording admission",
+      "origin": "current",
+      "scope": "REVIEW_REQUIRED",
+      "files": [
+        "app/src/main/java/ru/dikora/app/data/connect/ConnectStore.kt"
+      ],
+      "host_status": "PASS",
+      "host_evidence": {
+        "sha": "84311d141206d9ef45faa5736e4bba56e3e7e5ef",
+        "run": "https://github.com/turrope13/DALVETER/actions/runs/49617364861",
+        "groups": [
+          "connect"
+        ],
+        "scope": "targeted host check only"
+      },
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "REL-006",
+      "section": "Погода",
+      "requirement": "MET cooldown reservation and durable deadline admission",
+      "origin": "current",
+      "scope": "REVIEW_REQUIRED",
+      "files": [
+        "app/src/main/java/ru/dikora/app/data/weather/MetRetryStore.kt"
+      ],
+      "host_status": "PASS",
+      "host_evidence": {
+        "sha": "84311d141206d9ef45faa5736e4bba56e3e7e5ef",
+        "run": "https://github.com/turrope13/DALVETER/actions/runs/49617364861",
+        "groups": [
+          "met-forecast"
+        ],
+        "scope": "targeted host check only"
+      },
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "REL-007",
+      "section": "Погода",
+      "requirement": "Photo and observation operation admission",
+      "origin": "current",
+      "scope": "REVIEW_REQUIRED",
+      "files": [
+        "app/src/main/java/ru/dikora/app/data/weather/WeatherRepository.kt"
+      ],
+      "host_status": "PASS",
+      "host_evidence": {
+        "sha": "84311d141206d9ef45faa5736e4bba56e3e7e5ef",
+        "run": "https://github.com/turrope13/DALVETER/actions/runs/49617364861",
+        "groups": [
+          "weather-repository-host"
+        ],
+        "scope": "targeted host check only"
+      },
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "REL-008",
+      "section": "Сообщество",
+      "requirement": "Photo, profile and draft operation admission",
+      "origin": "current",
+      "scope": "REVIEW_REQUIRED",
+      "files": [
+        "app/src/main/java/ru/dikora/app/data/community/CommunityRepository.kt"
+      ],
+      "host_status": "PASS",
+      "host_evidence": {
+        "sha": "84311d141206d9ef45faa5736e4bba56e3e7e5ef",
+        "run": "https://github.com/turrope13/DALVETER/actions/runs/49617364861",
+        "groups": [
+          "community-repository-host"
+        ],
+        "scope": "targeted host check only"
+      },
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "REL-009",
+      "section": "Дневник",
+      "requirement": "Lossless legacy trip append and confirmation",
+      "origin": "current",
+      "scope": "REVIEW_REQUIRED",
+      "files": [
+        "app/src/main/java/ru/dikora/app/data/LocalStore.kt",
+        "app/src/main/java/ru/dikora/app/data/LegacyTripDocument.kt"
+      ],
+      "host_status": "PASS",
+      "host_evidence": {
+        "sha": "84311d141206d9ef45faa5736e4bba56e3e7e5ef",
+        "run": "https://github.com/turrope13/DALVETER/actions/runs/49617364861",
+        "groups": [
+          "legacy-trip-document"
+        ],
+        "scope": "targeted host check only"
+      },
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "REL-010",
+      "section": "Настройки",
+      "requirement": "Confirmed preference writes and restore admission",
+      "origin": "current",
+      "scope": "REVIEW_REQUIRED",
+      "files": [
+        "app/src/main/java/ru/dikora/app/data/ConfirmedPreferenceWrite.kt"
+      ],
+      "host_status": "PASS",
+      "host_evidence": {
+        "sha": "84311d141206d9ef45faa5736e4bba56e3e7e5ef",
+        "run": "https://github.com/turrope13/DALVETER/actions/runs/49617364861",
+        "groups": [
+          "confirmed-preference-write"
+        ],
+        "scope": "targeted host check only"
+      },
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "REL-011",
+      "section": "Карта",
+      "requirement": "Viewport codec bounds and identity",
+      "origin": "current",
+      "scope": "REVIEW_REQUIRED",
+      "files": [
+        "app/src/main/java/ru/dikora/app/data/map/MapViewportRecord.kt"
+      ],
+      "host_status": "PASS",
+      "host_evidence": {
+        "sha": "84311d141206d9ef45faa5736e4bba56e3e7e5ef",
+        "run": "https://github.com/turrope13/DALVETER/actions/runs/49617364861",
+        "groups": [
+          "map-viewport-record"
+        ],
+        "scope": "targeted host check only"
+      },
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "REL-012",
+      "section": "Безопасность",
+      "requirement": "Safety reminder reconciliation with fresh storage",
+      "origin": "current",
+      "scope": "REVIEW_REQUIRED",
+      "files": [
+        "app/src/main/java/ru/dikora/app/data/safety/SafetyReminderReconciler.kt"
+      ],
+      "host_status": "PASS",
+      "host_evidence": {
+        "sha": "84311d141206d9ef45faa5736e4bba56e3e7e5ef",
+        "run": "https://github.com/turrope13/DALVETER/actions/runs/49617364861",
+        "groups": [
+          "safety-reminder-reconciler"
+        ],
+        "scope": "targeted host check only"
+      },
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "REL-013",
+      "section": "Резервное копирование",
+      "requirement": "Staged export cancellation, size and readback verification",
+      "origin": "current",
+      "scope": "REVIEW_REQUIRED",
+      "files": [
+        "app/src/main/java/ru/dikora/app/data/backup/VerifiedBackupExport.kt"
+      ],
+      "host_status": "PASS",
+      "host_evidence": {
+        "sha": "84311d141206d9ef45faa5736e4bba56e3e7e5ef",
+        "run": "https://github.com/turrope13/DALVETER/actions/runs/49617364861",
+        "groups": [
+          "verified-backup-export"
+        ],
+        "scope": "targeted host check only"
+      },
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "REL-014",
+      "section": "Резервное копирование",
+      "requirement": "Bounded strict JSON syntax checking",
+      "origin": "current",
+      "scope": "REVIEW_REQUIRED",
+      "files": [
+        "app/src/main/java/ru/dikora/app/data/backup/BackupJsonGuard.kt"
+      ],
+      "host_status": "PASS",
+      "host_evidence": {
+        "sha": "84311d141206d9ef45faa5736e4bba56e3e7e5ef",
+        "run": "https://github.com/turrope13/DALVETER/actions/runs/49617364861",
+        "groups": [
+          "backup-safety"
+        ],
+        "scope": "targeted host check only"
+      },
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "REL-015",
+      "section": "Полевой режим",
+      "requirement": "Field budget and supplies boundary calculations",
+      "origin": "current",
+      "scope": "REVIEW_REQUIRED",
+      "files": [
+        "app/src/main/java/ru/dikora/app/data/core/FieldCalculations.kt"
+      ],
+      "host_status": "PASS",
+      "host_evidence": {
+        "sha": "84311d141206d9ef45faa5736e4bba56e3e7e5ef",
+        "run": "https://github.com/turrope13/DALVETER/actions/runs/49617364861",
+        "groups": [
+          "field-budget"
+        ],
+        "scope": "targeted host check only"
+      },
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "REL-016",
+      "section": "CONNECT",
+      "requirement": "Background lease admission and file integrity",
+      "origin": "current",
+      "scope": "REVIEW_REQUIRED",
+      "files": [
+        "app/src/main/java/ru/dikora/app/data/connect/ConnectBackgroundLease.kt",
+        "app/src/main/java/ru/dikora/app/data/connect/ConnectBoundedFile.kt",
+        "app/src/main/java/ru/dikora/app/data/connect/ConnectStore.kt"
+      ],
+      "host_status": "PASS",
+      "host_evidence": {
+        "sha": "84311d141206d9ef45faa5736e4bba56e3e7e5ef",
+        "run": "https://github.com/turrope13/DALVETER/actions/runs/49617364861",
+        "groups": [
+          "connect"
+        ],
+        "scope": "targeted host check only"
+      },
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "REL-017",
+      "section": "Карта",
+      "requirement": "Saved route document preservation and import checks",
+      "origin": "current",
+      "scope": "REVIEW_REQUIRED",
+      "files": [
+        "app/src/main/java/ru/dikora/app/data/map/RouteStore.kt"
+      ],
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "REL-018",
+      "section": "Снаряжение и планировщик",
+      "requirement": "Sidecar unknown-field and malformed-document preservation",
+      "origin": "current",
+      "scope": "REVIEW_REQUIRED",
+      "files": [
+        "app/src/main/java/ru/dikora/app/data/gear/GearMaintenanceStore.kt",
+        "app/src/main/java/ru/dikora/app/data/planner/PlannerGearPreparationStore.kt"
+      ],
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "REL-019",
+      "section": "Дневник",
+      "requirement": "Exact pending Room commit marker for map links",
+      "origin": "current",
+      "scope": "REVIEW_REQUIRED",
+      "files": [
+        "app/src/main/java/ru/dikora/app/data/PlaceVisitStore.kt"
+      ],
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "REL-020",
+      "section": "Энциклопедия",
+      "requirement": "Strict search history and favorites document handling",
+      "origin": "current",
+      "scope": "REVIEW_REQUIRED",
+      "files": [
+        "app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeSearchHistoryStore.kt",
+        "app/src/main/java/ru/dikora/app/data/core/PreferenceFavoriteIds.kt"
+      ],
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    },
+    {
+      "id": "REL-021",
+      "section": "Карта",
+      "requirement": "Saved places JSON integrity and settings adapter",
+      "origin": "current",
+      "scope": "REVIEW_REQUIRED",
+      "files": [
+        "app/src/main/java/ru/dikora/app/data/SavedPlaceDocumentCodec.kt",
+        "app/src/main/java/ru/dikora/app/data/LocalStore.kt"
+      ],
+      "host_status": "NOT_RUN",
+      "android_status": "NOT_RUN"
+    }
+  ],
+  "baseline_app_tree": "a059d32e43c4e4655c5e6bc0442d440f097e5d1b"
+}

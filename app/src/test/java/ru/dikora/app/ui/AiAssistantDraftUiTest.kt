@@ -1,7 +1,13 @@
 package ru.dikora.app.ui
 
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
@@ -14,7 +20,12 @@ import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.text.AnnotatedString
 import androidx.test.core.app.ApplicationProvider
 import android.content.Context
+import java.io.RandomAccessFile
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertTrue
+import org.junit.Assert.assertFalse
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -29,6 +40,10 @@ import ru.dikora.app.data.ai.AiConversation
 import ru.dikora.app.data.ai.AiLaunchContext
 import ru.dikora.app.data.ai.AiMessage
 import ru.dikora.app.data.ai.AiMessageRole
+import ru.dikora.app.data.ai.AiModule
+import ru.dikora.app.data.ai.AiModelManager
+import ru.dikora.app.data.ai.AiModelRegistry
+import ru.dikora.app.data.backup.LocalRestoreWriteBarrier
 import ru.dikora.app.data.ai.AiRepository
 import ru.dikora.app.data.ai.AiStorage
 import ru.dikora.app.data.ai.AiWriteResult
@@ -57,6 +72,9 @@ import ru.dikora.app.data.knowledge.KnowledgeRepository
 import ru.dikora.app.data.knowledge.SharedPreferencesKnowledgePersonalStorage
 import ru.dikora.app.data.planner.PlannerGearPreparationStore
 import ru.dikora.app.data.planner.PlannerRepository
+import ru.dikora.app.data.planner.PlannerPlanDraft
+import ru.dikora.app.data.planner.PlannerStatus
+import ru.dikora.app.data.planner.PlannerTripType
 import ru.dikora.app.data.planner.PlannerTripLinksStore
 import ru.dikora.app.data.planner.SharedPreferencesPlannerStorage
 import ru.dikora.app.data.safety.SafetyRepository
@@ -121,6 +139,184 @@ class AiAssistantDraftUiTest {
         compose.onNode(hasSetTextAction()).assertTextContains(draft)
     }
 
+    @Test
+    fun anInFlightInsightDropsResultsWhenModuleAccessIsRevoked() = runBlocking {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val storage = SharedPreferencesAiStorage(context)
+        assertTrue(storage.update {
+            it.copy(preferences = it.preferences.copy(usePersonalData = true, enabledModules = setOf(AiModule.PLANNER)))
+        } is AiWriteResult.Saved)
+        val planner = PlannerRepository(SharedPreferencesPlannerStorage(context))
+        val fixture = planner.save(PlannerPlanDraft(
+            title = "Синтетический план проверки", type = PlannerTripType.REST, startsAt = 1_700_000_000_000L,
+            durationMinutes = 60, placeId = null, notes = "", goals = "", status = PlannerStatus.PLANNED,
+            gearKitIds = emptySet()
+        )).getOrThrow()
+        var revokeOnCatalogueRead = false
+        var revoked = false
+        val repository = buildRepository(context, storage, planner) {
+            if (revokeOnCatalogueRead && !revoked) {
+                val written = storage.update { it.copy(preferences = it.preferences.copy(enabledModules = emptySet())) }
+                revoked = written is AiWriteResult.Saved
+            }
+        }
+        val stillAllowed = repository.loadInsights().first
+        assertTrue("Granted input must produce a real Planner citation",
+            stillAllowed.any { insight -> insight.sources.any { it.id == fixture.id } })
+
+        // Planner was already read when the later catalogue lookup revokes access.
+        revokeOnCatalogueRead = true
+        val (results, _) = repository.loadInsights()
+        assertTrue("Expected the synthetic revocation to be committed inside the read", revoked)
+        assertFalse("An in-flight result must no longer include the revoked Planner citation",
+            results.any { insight -> insight.sources.any { it.module == AiModule.PLANNER } })
+
+        val refreshed = repository.loadInsights().first
+        assertFalse(refreshed.any { insight -> insight.sources.any { it.module == AiModule.PLANNER } })
+    }
+
+    @Test
+    fun consentTogglesExposeTheirNamesAndStillRequireSave() {
+        showAssistant()
+        waitFor(hasText("Доступ"))
+        compose.onNodeWithText("Доступ").performClick()
+        val namedToggle = SemanticsMatcher.keyIsDefined(SemanticsProperties.ToggleableState)
+        val master = namedToggle and hasText("Разрешить анализ личных данных")
+        val journal = namedToggle and hasText(AiModule.JOURNAL.label)
+
+        compose.onAllNodes(master).assertCountEquals(1)
+        compose.onAllNodes(journal).assertCountEquals(1)
+        compose.onNode(journal).performScrollTo().assertIsNotEnabled()
+        compose.onNode(master).performScrollTo().assertIsOff().performClick().assertIsOn()
+        compose.onNode(journal).performScrollTo().assertIsOff().performClick().assertIsOn()
+
+        val store = SharedPreferencesAiStorage(ApplicationProvider.getApplicationContext<Context>())
+        val beforeSave = (store.load() as ru.dikora.app.data.ai.AiLoadResult.Success).snapshot.preferences
+        assertFalse(beforeSave.usePersonalData)
+        assertFalse(AiModule.JOURNAL in beforeSave.enabledModules)
+
+        compose.onNodeWithText("Сохранить локально").performClick()
+        waitFor(hasText("Личные данные включены: JOURNAL"))
+        val saved = (store.load() as ru.dikora.app.data.ai.AiLoadResult.Success).snapshot.preferences
+        assertTrue(saved.usePersonalData)
+        assertTrue(AiModule.JOURNAL in saved.enabledModules)
+    }
+
+    @Test
+    fun localModelDeletionReportsRefusalAndCanBeRetried() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val metadata = AiModelRegistry.QWEN_2_5_0_5B
+        val file = AiModelManager(context).getModelFile(metadata)
+        val header = ByteBuffer.allocate(24).order(ByteOrder.LITTLE_ENDIAN)
+            .put(byteArrayOf(0x47, 0x47, 0x55, 0x46)).putInt(3).putLong(1).putLong(0).array()
+        // Only the 24-byte header is written; the remaining length is a sparse test fixture.
+        RandomAccessFile(file, "rw").use {
+            it.setLength(metadata.downloadSizeBytes)
+            it.write(header)
+        }
+        try {
+            showAssistant()
+            val settings = hasText("Авто (Core 3.0)", substring = true)
+            waitFor(settings)
+            compose.onNode(settings).performClick()
+            fun openDeleteConfirmation() {
+                compose.onNodeWithText("Удалить модель").performScrollTo().performClick()
+                compose.onNodeWithText("Удалить модель?").assertExists()
+            }
+            openDeleteConfirmation()
+            requireNotNull(LocalRestoreWriteBarrier.instance.tryExclusive()).use {
+                compose.onNodeWithText("Удалить").performClick()
+                assertTrue("The local file must remain when deletion is refused", file.exists())
+                compose.onNodeWithText("Модель Qwen2.5 удалена.").assertDoesNotExist()
+                compose.onNodeWithText("Не удалось удалить модель Qwen2.5. Повторите попытку позже.").assertExists()
+            }
+            openDeleteConfirmation()
+            compose.onNodeWithText("Удалить").performClick()
+            compose.onNodeWithText("Модель Qwen2.5 удалена.").assertExists()
+            assertFalse("Retry after releasing the barrier must delete the synthetic file", file.exists())
+        } finally {
+            file.delete()
+        }
+    }
+
+    @Test
+    fun wifiEditDoesNotRestoreLocalConsentRevokedWhileProviderDialogWasOpen() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val storage = SharedPreferencesAiStorage(context)
+        assertTrue(storage.update {
+            it.copy(preferences = it.preferences.copy(usePersonalData = true, enabledModules = setOf(AiModule.PLANNER)))
+        } is AiWriteResult.Saved)
+        showAssistant()
+        val settings = hasText("Авто (Core 3.0)", substring = true)
+        waitFor(settings)
+        compose.onNode(settings).performClick()
+        val wifi = SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Switch)
+        compose.onNode(wifi).performScrollTo().assertIsOn().performClick().assertIsOff()
+
+        assertTrue(storage.update {
+            it.copy(preferences = it.preferences.copy(usePersonalData = false, enabledModules = emptySet()))
+        } is AiWriteResult.Saved)
+        compose.onNodeWithText("Сохранить").performClick()
+        compose.waitUntil(timeoutMillis = 10_000) { !aiPreferencesFrom(storage).downloadOverWifiOnly }
+        val saved = aiPreferencesFrom(storage)
+        assertFalse("Wi-Fi settings must not restore revoked personal access", saved.usePersonalData)
+        assertTrue(saved.enabledModules.isEmpty())
+    }
+
+    @Test
+    fun localConsentEditDoesNotRestoreCloudConsentRevokedWhilePrivacyDialogWasOpen() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val storage = SharedPreferencesAiStorage(context)
+        assertTrue(storage.update {
+            it.copy(preferences = it.preferences.copy(isCloudConsentGranted = true))
+        } is AiWriteResult.Saved)
+        showAssistant()
+        waitFor(hasText("Доступ"))
+        compose.onNodeWithText("Доступ").performClick()
+        val switch = SemanticsMatcher.keyIsDefined(SemanticsProperties.ToggleableState) and
+            hasText("Разрешить анализ личных данных")
+        compose.onNode(switch).performScrollTo().assertIsOff().performClick().assertIsOn()
+
+        assertTrue(storage.update {
+            it.copy(preferences = it.preferences.copy(isCloudConsentGranted = false))
+        } is AiWriteResult.Saved)
+        compose.onNodeWithText("Сохранить локально").performClick()
+        compose.waitUntil(timeoutMillis = 10_000) { aiPreferencesFrom(storage).usePersonalData }
+        assertFalse("Local access settings must not restore revoked cloud consent",
+            aiPreferencesFrom(storage).isCloudConsentGranted)
+    }
+
+    @Test
+    fun staleModuleEditDoesNotRestoreAnotherModuleJustRevoked() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val storage = SharedPreferencesAiStorage(context)
+        assertTrue(storage.update {
+            it.copy(preferences = it.preferences.copy(usePersonalData = true, enabledModules = setOf(AiModule.JOURNAL)))
+        } is AiWriteResult.Saved)
+        showAssistant()
+        waitFor(hasText("Доступ"))
+        compose.onNodeWithText("Доступ").performClick()
+        val gear = SemanticsMatcher.keyIsDefined(SemanticsProperties.ToggleableState) and hasText(AiModule.GEAR.label)
+        compose.onNode(gear).performScrollTo().assertIsOff().performClick().assertIsOn()
+
+        assertTrue(storage.update {
+            it.copy(preferences = it.preferences.copy(enabledModules = emptySet()))
+        } is AiWriteResult.Saved)
+        compose.onNodeWithText("Сохранить локально").performClick()
+        val conflict = hasText("Настройки AI изменились после открытия", substring = true)
+        compose.waitUntil(timeoutMillis = 10_000) {
+            aiPreferencesFrom(storage).enabledModules.isNotEmpty() ||
+                compose.onAllNodes(conflict).fetchSemanticsNodes().isNotEmpty()
+        }
+        assertTrue("Reject a stale module draft rather than restoring a revoked module",
+            aiPreferencesFrom(storage).enabledModules.isEmpty())
+        compose.onNode(conflict).assertExists()
+        waitFor(hasText("Личные данные включены: модули не выбраны"))
+    }
+
+    private fun aiPreferencesFrom(storage: SharedPreferencesAiStorage) =
+        (storage.load() as ru.dikora.app.data.ai.AiLoadResult.Success).snapshot.preferences
+
     private fun openConversation(title: String) {
         compose.onNodeWithText("История (2)").performClick()
         compose.onNodeWithText(title).performClick()
@@ -139,8 +335,24 @@ class AiAssistantDraftUiTest {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val storage = SharedPreferencesAiStorage(context)
         assertTrue(storage.update { it.copy(conversations = conversations.toList()) } is AiWriteResult.Saved)
+        val repository = buildRepository(context, storage)
+        return StateRestorationTester(compose).also { restoration ->
+            restoration.setContent {
+                DikoraTheme(darkTheme = false) {
+                    AiAssistantScreen(repository, AiLaunchContext(), onBack = {}, onOpenSource = {})
+                }
+            }
+        }
+    }
+
+    private fun buildRepository(
+        context: Context,
+        storage: AiStorage,
+        planner: PlannerRepository = PlannerRepository(SharedPreferencesPlannerStorage(context)),
+        beforeCatalogueRead: () -> Unit = {},
+    ): AiRepository {
         val placeVisits = PlaceVisitStore(context)
-        val repository = AiRepository(
+        return AiRepository(
             storage = storage,
             gateway = AiContextGateway(
                 journal = JournalRepository(JournalDatabase.get(context), InternalJournalPhotoStore(context), placeVisits),
@@ -149,13 +361,16 @@ class AiAssistantDraftUiTest {
                 gear = GearRepository(SharedPreferencesGearStorage(context), InternalGearPhotoStorage(context)),
                 gearMaintenance = GearMaintenanceStore(context),
                 journalGear = JournalGearRepository(SharedPreferencesJournalGearStorage(context)),
-                planner = PlannerRepository(SharedPreferencesPlannerStorage(context)),
+                planner = planner,
                 plannerGearPreparation = PlannerGearPreparationStore(context),
                 plannerTripLinks = PlannerTripLinksStore(context),
                 knowledge = KnowledgeRepository(
                     object : KnowledgeCatalogStorage {
                         private var catalog: KnowledgeCatalog? = null
-                        override fun load() = KnowledgeCatalogLoadResult.Success(catalog)
+                        override fun load(): KnowledgeCatalogLoadResult {
+                            beforeCatalogueRead()
+                            return KnowledgeCatalogLoadResult.Success(catalog)
+                        }
                         override fun replace(catalog: KnowledgeCatalog): KnowledgeWriteResult {
                             this.catalog = catalog
                             return KnowledgeWriteResult.Updated
@@ -178,12 +393,5 @@ class AiAssistantDraftUiTest {
                 community = CommunityRepository(SharedPreferencesCommunityStorage(context), CommunityPhotoStore(context))
             )
         )
-        return StateRestorationTester(compose).also { restoration ->
-            restoration.setContent {
-                DikoraTheme(darkTheme = false) {
-                    AiAssistantScreen(repository, AiLaunchContext(), onBack = {}, onOpenSource = {})
-                }
-            }
-        }
     }
 }

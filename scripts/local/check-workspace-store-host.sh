@@ -20,5 +20,5 @@ interface SharedPreferences {
 KT
 kotlin_home=$(cd "$(dirname "$(readlink -f "$(command -v kotlinc)")")/.." && pwd)
 coroutines="$kotlin_home/lib/kotlinx-coroutines-core-jvm.jar"
-kotlinc -jvm-target 17 -cp "$coroutines" "$src/core/WorkspaceShortcutPolicy.kt" "$src/core/WorkspaceShortcuts.kt" "$src/backup/RestoreWriteBarrier.kt" "$scratch/Android.kt" "$root/scripts/local/Cycle036WorkspaceStoreChecks.kt" -include-runtime -d "$scratch/checks.jar"
+kotlinc -jvm-target 17 -cp "$coroutines" "$src/core/WorkspaceShortcutPolicy.kt" "$src/core/WorkspaceShortcuts.kt" "$src/backup/RestoreAdmission.kt" "$src/backup/RestoreWriteBarrier.kt" "$scratch/Android.kt" "$root/scripts/local/Cycle036WorkspaceStoreChecks.kt" -include-runtime -d "$scratch/checks.jar"
 java -cp "$scratch/checks.jar:$coroutines" ru.dikora.app.data.core.Cycle036WorkspaceStoreChecksKt

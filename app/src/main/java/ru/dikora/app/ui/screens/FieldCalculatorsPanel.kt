@@ -1,6 +1,10 @@
 package ru.dikora.app.ui.screens
 
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import kotlinx.coroutines.launch
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -15,6 +19,7 @@ import ru.dikora.app.ui.theme.DalveterAssetIcon
 import ru.dikora.app.ui.theme.DikoraTokens
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.AnnotatedString
 import ru.dikora.app.data.CoordinateDisplayFormat
 import ru.dikora.app.data.PlaceCoordinateFormatter
@@ -26,10 +31,13 @@ import ru.dikora.app.data.map.OfflineGeodesy
 import java.util.Locale
 import kotlin.math.roundToInt
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 internal fun FieldCalculatorsPanel() {
     var tool by rememberSaveable { mutableStateOf("") }
     val savedForms = rememberSaveableStateHolder()
+    val scope = rememberCoroutineScope()
+    val focus = LocalFocusManager.current
     val tools = listOf(
         Triple("travel", "Время движения", R.drawable.dv_phosphor_path_bold),
         Triple("bearing", "Расстояние и азимут", R.drawable.dv_phosphor_compass_bold),
@@ -48,9 +56,11 @@ internal fun FieldCalculatorsPanel() {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         tools.forEach { (id, label, icon) ->
             val expanded = tool == id
+            val header = remember(id) { BringIntoViewRequester() }
             OutlinedButton(
                 onClick = { tool = if (expanded) "" else id },
                 modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)
+                    .bringIntoViewRequester(header)
                     .semantics { stateDescription = if (expanded) "Развёрнуто" else "Свёрнуто" },
                 shape = DikoraTokens.controlRadius,
                 colors = if (expanded) ButtonDefaults.outlinedButtonColors(
@@ -82,6 +92,18 @@ internal fun FieldCalculatorsPanel() {
                             "supplies" -> FieldSuppliesCalculator()
                             "budget" -> FieldBudgetCalculator()
                         }
+                        TextButton(
+                            onClick = {
+                                focus.clearFocus()
+                                tool = ""
+                                scope.launch {
+                                    // Let the expanded body leave layout before scrolling to its header.
+                                    withFrameNanos { }
+                                    header.bringIntoView()
+                                }
+                            },
+                            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                        ) { Text("Свернуть: $label") }
                     }
                 }
             }
@@ -94,6 +116,12 @@ internal fun FieldCalculatorsPanel() {
 @Composable
 internal fun FieldNumericInput(value: String, onChange: (String) -> Unit, label: String) {
     OutlinedTextField(value, { onChange(it.take(20)) }, label = { Text(label) },
+        singleLine = true, modifier = Modifier.fillMaxWidth())
+}
+
+@Composable
+internal fun FieldCoordinateInput(value: String, onChange: (String) -> Unit, label: String) {
+    OutlinedTextField(value, { onChange(CoordinateValidator.boundedEditorInput(it)) }, label = { Text(label) },
         singleLine = true, modifier = Modifier.fillMaxWidth())
 }
 
@@ -134,10 +162,10 @@ private fun FieldBearingCalculator() {
     var lonA by rememberSaveable { mutableStateOf("") }
     var latB by rememberSaveable { mutableStateOf("") }
     var lonB by rememberSaveable { mutableStateOf("") }
-    FieldNumericInput(latA, { latA = it }, "Широта точки A")
-    FieldNumericInput(lonA, { lonA = it }, "Долгота точки A")
-    FieldNumericInput(latB, { latB = it }, "Широта точки B")
-    FieldNumericInput(lonB, { lonB = it }, "Долгота точки B")
+    FieldCoordinateInput(latA, { latA = it }, "Широта точки A")
+    FieldCoordinateInput(lonA, { lonA = it }, "Долгота точки A")
+    FieldCoordinateInput(latB, { latB = it }, "Широта точки B")
+    FieldCoordinateInput(lonB, { lonB = it }, "Долгота точки B")
     val from = (CoordinateValidator.parse(latA, lonA) as? CoordinateInputResult.Valid)?.coordinates
     val to = (CoordinateValidator.parse(latB, lonB) as? CoordinateInputResult.Valid)?.coordinates
     val forward = if (from != null && to != null) OfflineGeodesy.leg(from, to) else null
@@ -170,11 +198,16 @@ private fun FieldCoordinateConverter() {
     var latitude by rememberSaveable { mutableStateOf("") }
     var longitude by rememberSaveable { mutableStateOf("") }
     val clipboard = LocalClipboardManager.current
-    FieldNumericInput(latitude, { latitude = it }, "Широта, десятичные градусы")
-    FieldNumericInput(longitude, { longitude = it }, "Долгота, десятичные градусы")
-    val coordinates = (CoordinateValidator.parse(latitude, longitude) as? CoordinateInputResult.Valid)?.coordinates
+    FieldCoordinateInput(latitude, { latitude = it }, "Широта, десятичные градусы")
+    FieldCoordinateInput(longitude, { longitude = it }, "Долгота, десятичные градусы")
+    val input = CoordinateValidator.parse(latitude, longitude)
+    val coordinates = (input as? CoordinateInputResult.Valid)?.coordinates
     if (coordinates == null) {
-        Text("Введите обе координаты. Отрицательные значения соответствуют югу и западу.", style = MaterialTheme.typography.bodySmall)
+        if (input is CoordinateInputResult.Invalid) {
+            Text(input.message, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+        } else {
+            Text("Введите обе координаты. Отрицательные значения соответствуют югу и западу.", style = MaterialTheme.typography.bodySmall)
+        }
     } else {
         CoordinateDisplayFormat.entries.forEach { format ->
             val result = PlaceCoordinateFormatter.format(coordinates.latitude, coordinates.longitude, format)
@@ -248,8 +281,8 @@ private fun FieldDestinationCalculator() {
     var bearing by rememberSaveable { mutableStateOf("") }
     var distance by rememberSaveable { mutableStateOf("") }
     val clipboard = LocalClipboardManager.current
-    FieldNumericInput(latitude, { latitude = it }, "Начальная широта")
-    FieldNumericInput(longitude, { longitude = it }, "Начальная долгота")
+    FieldCoordinateInput(latitude, { latitude = it }, "Начальная широта")
+    FieldCoordinateInput(longitude, { longitude = it }, "Начальная долгота")
     FieldNumericInput(bearing, { bearing = it }, "Истинный азимут, °")
     FieldNumericInput(distance, { distance = it }, "Расстояние, км")
     val origin = (CoordinateValidator.parse(latitude, longitude) as? CoordinateInputResult.Valid)?.coordinates
@@ -284,13 +317,23 @@ private fun FieldSuppliesCalculator() {
     FieldNumericInput(hours, { hours = it }, "Длительность, ч")
     FieldNumericInput(participants, { participants = it }, "Участники")
     FieldNumericInput(rate, { if (food) foodRate = it else waterRate = it }, "Ваша норма на человека в сутки, $unit")
-    FieldNumericInput(stock, { if (food) foodStock = it else waterStock = it }, "В наличии, $unit (необязательно)")
+    val stockLimit = 64 // Match parseFieldDecimal; retain one extra character to reject an oversized paste.
+    val a = parseFieldDecimal(stock)
+    val invalidStock = stock.length > stockLimit || (stock.isNotBlank() && a == null)
+    OutlinedTextField(stock, { input ->
+        val bounded = input.take(stockLimit + 1)
+        if (food) foodStock = bounded else waterStock = bounded
+    }, label = { Text("В наличии, $unit (необязательно)") }, singleLine = true,
+        isError = invalidStock, modifier = Modifier.fillMaxWidth())
     FieldNumericInput(reserve, { reserve = it }, "Запас, %")
     val h = parseFieldDecimal(hours); val n = participants.toIntOrNull(); val r = parseFieldDecimal(rate)
-    val a = parseFieldDecimal(stock); val percent = reserve.toIntOrNull()
-    val result = if (h != null && n != null && r != null && percent != null && (stock.isBlank() || a != null))
+    val percent = reserve.toIntOrNull()
+    val result = if (h != null && n != null && r != null && percent != null && !invalidStock)
         estimateFieldSupplies(h, n, r, a, percent) else null
-    if (result != null) {
+    if (invalidStock) {
+        Text("Проверьте значение «В наличии». Если количество неизвестно, оставьте поле пустым.",
+            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+    } else if (result != null) {
         Text("По вашим данным: ${result.required.toPlainString()} $unit", style = MaterialTheme.typography.titleMedium)
         result.deficit?.let { deficit ->
             if (deficit.signum() > 0) Text("Не хватает до расчётного количества: ${deficit.toPlainString()} $unit", color = MaterialTheme.colorScheme.error)
@@ -312,21 +355,26 @@ private fun FieldBudgetCalculator() {
     var reserve by rememberSaveable { mutableStateOf("0") }
     var participants by rememberSaveable { mutableStateOf("1") }
     Text("Плановые расходы в рублях. Пустая категория считается нулём; суммы не сохраняются в журнале.", style = MaterialTheme.typography.bodySmall)
-    FieldNumericInput(budget, { budget = it }, "Планируемый бюджет, ₽")
-    FieldNumericInput(transport, { transport = it }, "Транспорт, ₽")
-    FieldNumericInput(food, { food = it }, "Продукты, ₽")
-    FieldNumericInput(gear, { gear = it }, "Снаряжение, ₽")
-    FieldNumericInput(stay, { stay = it }, "Проживание, ₽")
-    FieldNumericInput(other, { other = it }, "Прочее, ₽")
-    FieldNumericInput(reserve, { reserve = it }, "Резерв на непредвиденные расходы, %")
-    FieldNumericInput(participants, { participants = it }, "Количество участников")
+    FieldBudgetInput(budget, { budget = it }, "Планируемый бюджет, ₽")
+    FieldBudgetInput(transport, { transport = it }, "Транспорт, ₽")
+    FieldBudgetInput(food, { food = it }, "Продукты, ₽")
+    FieldBudgetInput(gear, { gear = it }, "Снаряжение, ₽")
+    FieldBudgetInput(stay, { stay = it }, "Проживание, ₽")
+    FieldBudgetInput(other, { other = it }, "Прочее, ₽")
+    FieldBudgetInput(reserve, { reserve = it }, "Резерв на непредвиденные расходы, %")
+    FieldBudgetInput(participants, { participants = it }, "Количество участников")
+    val categories = listOf(transport, food, gear, stay, other)
+    val tooLong = (categories + listOf(budget, reserve, participants)).any { it.length > FIELD_BUDGET_INPUT_LIMIT }
     val planned = parseFieldMoneyKopecks(budget)
-    val costs = listOf(transport, food, gear, stay, other).map { if (it.isBlank()) 0L else parseFieldMoneyKopecks(it) }
+    val costs = categories.map { if (it.isBlank()) 0L else parseFieldMoneyKopecks(it) }
     val reservePercent = reserve.toIntOrNull()
     val people = participants.toIntOrNull()
-    val estimate = if (planned != null && costs.all { it != null } && reservePercent != null && people != null)
+    val estimate = if (!tooLong && planned != null && costs.all { it != null } && reservePercent != null && people != null)
         estimateFieldGroupBudget(planned, costs.filterNotNull(), reservePercent, people) else null
-    if (estimate == null) {
+    if (tooLong) {
+        Text("Слишком длинное значение. Проверь вставленные суммы и числа.", style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.error)
+    } else if (estimate == null) {
         Text("Введите неотрицательные суммы с точностью до двух знаков после запятой, резерв 0–100% и 1–100 участников.", style = MaterialTheme.typography.bodySmall)
     } else {
         Text("Расходы без резерва: ${formatFieldMoney(estimate.baseKopecks)}")
@@ -344,6 +392,16 @@ private fun FieldBudgetCalculator() {
         Text("Резерв не является фактически потраченной суммой.", style = MaterialTheme.typography.bodySmall)
         TextButton(onClick = { budget = ""; transport = ""; food = ""; gear = ""; stay = ""; other = ""; reserve = "0"; participants = "1" }) { Text("Очистить расчёт") }
     }
+}
+
+private const val FIELD_BUDGET_INPUT_LIMIT = 64
+
+@Composable
+private fun FieldBudgetInput(value: String, onChange: (String) -> Unit, label: String) {
+    // Preserve one extra character as an invalid-length marker instead of calculating a valid prefix.
+    OutlinedTextField(value, { onChange(it.take(FIELD_BUDGET_INPUT_LIMIT + 1)) },
+        label = { Text(label) }, singleLine = true, isError = value.length > FIELD_BUDGET_INPUT_LIMIT,
+        modifier = Modifier.fillMaxWidth())
 }
 
 @Composable

@@ -17,6 +17,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -53,6 +54,7 @@ import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.mapSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -61,6 +63,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -76,11 +79,14 @@ import ru.dikora.app.data.ai.ActionDraftStatus
 import ru.dikora.app.data.ai.AiActionDraft
 import ru.dikora.app.data.ai.AiAnswerRating
 import ru.dikora.app.data.ai.AiConversation
+import ru.dikora.app.data.ai.AiInsightBatch
+import ru.dikora.app.data.ai.insightAccess
 import ru.dikora.app.data.ai.AiLaunchContext
 import ru.dikora.app.data.ai.AiLoadResult
 import ru.dikora.app.data.ai.AiMessage
 import ru.dikora.app.data.ai.AiMessageRole
 import ru.dikora.app.data.ai.AiMode
+import ru.dikora.app.data.ai.AiPreferences
 import ru.dikora.app.data.ai.AiModule
 import ru.dikora.app.data.ai.AiRepository
 import ru.dikora.app.data.ai.AiSource
@@ -103,6 +109,7 @@ fun AiAssistantScreen(
     onOpenSource: (AiSource) -> Unit
 ) {
     val scope = rememberCoroutineScope()
+    val visibleLaunchContext by rememberUpdatedState(launchContext)
     val clipboard = LocalClipboardManager.current
     val conversationListState = rememberLazyListState()
     var snapshot by remember { mutableStateOf<ru.dikora.app.data.ai.AiSnapshot?>(null) }
@@ -117,17 +124,22 @@ fun AiAssistantScreen(
     var selectedMode by remember { mutableStateOf(AiMode.LOCAL) }
     var processing by remember { mutableStateOf(false) }
     var activeJob by remember { mutableStateOf<Job?>(null) }
+    var activeReplyOwner by remember { mutableStateOf<AiReplyOwner?>(null) }
     var streamingOutput by remember { mutableStateOf<String?>(null) }
+    val visibleStream = streamingOutput.takeIf { activeReplyOwner?.matches(launchContext, selectedConversationId) == true }
     var showAiSettings by remember { mutableStateOf(false) }
     var showPrivacy by remember { mutableStateOf(false) }
     var deleteTarget by remember { mutableStateOf<AiConversation?>(null) }
     var showClearHistory by remember { mutableStateOf(false) }
     var showHistory by remember { mutableStateOf(false) }
     var showInsights by remember { mutableStateOf(false) }
-    var insights by remember { mutableStateOf<List<ru.dikora.app.data.ai.AiAnswer>>(emptyList()) }
-    var insightWarnings by remember { mutableStateOf<List<String>>(emptyList()) }
-    var insightLoading by remember { mutableStateOf(false) }
-    var insightUpdatedAt by remember { mutableStateOf<Long?>(null) }
+    val insightAccess = snapshot?.preferences?.insightAccess()
+    var insightBatch by remember(repository, insightAccess) { mutableStateOf<AiInsightBatch?>(null) }
+    var insightLoading by remember(repository, insightAccess) { mutableStateOf(false) }
+    var insightUpdatedAt by remember(repository, insightAccess) { mutableStateOf<Long?>(null) }
+    var insightRefresh by remember(repository) { mutableIntStateOf(0) }
+    val insights = insightBatch?.takeIf { it.access == insightAccess }?.answers.orEmpty()
+    val insightWarnings = insightBatch?.warnings.orEmpty()
     var mutationLoading by remember { mutableStateOf(false) }
     var actionNotice by remember { mutableStateOf<String?>(null) }
 
@@ -175,12 +187,25 @@ fun AiAssistantScreen(
                 } else if (result.snapshot.conversations.none { it.id == selectedConversationId }) {
                     selectedConversationId = null
                 }
-                val insightResult = withContext(Dispatchers.IO) { repository.loadInsights() }
-                insights = insightResult.first
-                insightWarnings = insightResult.second
-                insightUpdatedAt = System.currentTimeMillis()
             }
             is AiLoadResult.Failure -> error = result.message
+        }
+    }
+
+    LaunchedEffect(repository, insightAccess, insightRefresh) {
+        if (insightAccess == null) return@LaunchedEffect
+        insightLoading = true
+        try {
+            val result = withContext(Dispatchers.IO) { repository.loadInsightBatch() }
+            insightBatch = result.takeIf { it.access == insightAccess || it.access == null }
+            insightUpdatedAt = System.currentTimeMillis().takeIf { result.access == insightAccess }
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            insightBatch = AiInsightBatch(null, emptyList(), listOf("Локальная аналитика временно недоступна."))
+            insightUpdatedAt = null
+        } finally {
+            insightLoading = false
         }
     }
 
@@ -199,14 +224,25 @@ fun AiAssistantScreen(
             conversationListState.scrollToItem(messageCount + if (processing) 1 else 0)
         }
     }
-    fun runWrite(action: () -> AiWriteResult, onDone: (() -> Unit)? = null) {
+    fun runWrite(
+        action: () -> AiWriteResult,
+        refreshOnFailure: Boolean = false,
+        onDone: (() -> Unit)? = null,
+    ) {
         if (mutationLoading) return
         mutationLoading = true
         scope.launch {
             val result = withContext(Dispatchers.IO) { action() }
             when (result) {
                 is AiWriteResult.Saved -> { snapshot = result.snapshot; error = null; onDone?.invoke() }
-                is AiWriteResult.Failure -> error = result.message
+                is AiWriteResult.Failure -> {
+                    error = result.message
+                    if (refreshOnFailure) {
+                        val current = withContext(Dispatchers.IO) { repository.load() }
+                        // On read failure do not keep showing permissions from the rejected draft's old snapshot.
+                        snapshot = (current as? AiLoadResult.Success)?.snapshot
+                    }
+                }
             }
             mutationLoading = false
         }
@@ -222,61 +258,68 @@ fun AiAssistantScreen(
         if (processing || mutationLoading || value.isBlank()) return
         val submittedDraft = question.takeIf { fromComposer }
         val mode = selectedMode
-        var targetConversationId = selectedConversationId
+        var owner = AiReplyOwner(launchContext, selectedConversationId)
+        activeReplyOwner = owner
         error = null
         processing = true
         streamingOutput = ""
         activeJob = scope.launch {
             val responseJob = coroutineContext[Job]
             try {
-                if (targetConversationId == null) {
+                if (owner.conversationId == null) {
                     when (val created = withContext(Dispatchers.IO) { repository.createConversation(launchContext) }) {
-                        is AiWriteResult.Failure -> { error = created.message; return@launch }
+                        is AiWriteResult.Failure -> {
+                            if (owner.matches(visibleLaunchContext, selectedConversationId)) error = created.message
+                            return@launch
+                        }
                         is AiWriteResult.Saved -> {
+                            if (!owner.matches(visibleLaunchContext, selectedConversationId)) return@launch
                             snapshot = created.snapshot
                             val createdId = created.snapshot.conversations.firstOrNull()?.id ?: return@launch
-                            targetConversationId = createdId
                             selectCreatedConversation(createdId)
+                            owner = owner.copy(conversationId = createdId)
+                            activeReplyOwner = owner
                         }
                     }
                 }
-                val id = targetConversationId ?: return@launch
-                when (val result = withContext(Dispatchers.IO) {
+                val id = owner.conversationId ?: return@launch
+                val result = deliverAiReply(perform = {
                     repository.askStream(id, value, mode) { token ->
                         withContext(Dispatchers.Main) {
-                            if (activeJob === responseJob && processing) {
+                            if (activeJob === responseJob && processing &&
+                                owner.matches(visibleLaunchContext, selectedConversationId)) {
                                 streamingOutput = streamingOutput.orEmpty() + token
                             }
                         }
                     }
-                }) {
-                    is AiWriteResult.Saved -> {
-                        snapshot = result.snapshot
+                }) { saved, cancelledHandoff ->
+                    if (activeJob === responseJob && visibleLaunchContext == owner.launchContext) {
+                        snapshot = saved.snapshot
                         if (submittedDraft != null && drafts[id] == submittedDraft) updateDraft(id, "")
+                        if (cancelledHandoff && owner.matches(visibleLaunchContext, selectedConversationId)) {
+                            actionNotice = "Ответ уже был сохранён к моменту остановки."
+                        }
                     }
-                    is AiWriteResult.Failure -> error = result.message
+                }
+                if (result is AiWriteResult.Failure && owner.matches(visibleLaunchContext, selectedConversationId)) {
+                    error = result.message
                 }
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (exception: Exception) {
-                error = exception.message ?: "Локальный анализ не выполнен."
+                if (owner.matches(visibleLaunchContext, selectedConversationId)) {
+                    error = exception.message ?: "Локальный анализ не выполнен."
+                }
             } finally {
                 streamingOutput = null
+                activeReplyOwner = null
                 processing = false
                 activeJob = null
             }
         }
     }
     fun loadInsights() {
-        if (insightLoading) return
-        insightLoading = true
-        scope.launch {
-            val result = withContext(Dispatchers.IO) { repository.loadInsights() }
-            insights = result.first
-            insightWarnings = result.second
-            insightUpdatedAt = System.currentTimeMillis()
-            insightLoading = false
-        }
+        if (!insightLoading) insightRefresh++
     }
 
     Scaffold { padding ->
@@ -417,9 +460,10 @@ fun AiAssistantScreen(
                                         }
                                     }
                                 },
-                                onDismissAction = { draft ->
+                                onDismissAction = {
                                     scope.launch {
-                                        withContext(Dispatchers.IO) { repository.dismissActionDraft(conversation.id, message.id) }
+                                        val result = withContext(Dispatchers.IO) { repository.dismissActionDraft(conversation.id, message.id) }
+                                        result.onFailure { error = it.message ?: "Не удалось подтвердить отклонение черновика." }
                                         reloadSnapshot()
                                     }
                                 }
@@ -437,15 +481,15 @@ fun AiAssistantScreen(
                                             CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
                                             Spacer(Modifier.width(8.dp))
                                             Text(
-                                                if (streamingOutput.isNullOrBlank()) "DALVETER AI · Локальный анализ…" else "DALVETER AI · Генерация ответа",
+                                                if (visibleStream.isNullOrBlank()) "DALVETER AI · Локальный анализ…" else "DALVETER AI · Генерация ответа",
                                                 style = MaterialTheme.typography.labelMedium,
                                                 fontWeight = FontWeight.Bold
                                             )
                                         }
-                                        if (!streamingOutput.isNullOrBlank()) {
+                                        if (!visibleStream.isNullOrBlank()) {
                                             Spacer(Modifier.height(8.dp))
                                             Text(
-                                                streamingOutput.orEmpty() + " ▌",
+                                                visibleStream.orEmpty() + " ▌",
                                                 style = MaterialTheme.typography.bodyMedium
                                             )
                                         }
@@ -483,18 +527,23 @@ fun AiAssistantScreen(
         } }, confirmButton = { TextButton(onClick = { showHistory = false }) { Text("Готово") } })
 
     deleteTarget?.let { target -> AlertDialog(onDismissRequest = { deleteTarget = null }, title = { Text("Удалить диалог?") }, text = { Text("Будут удалены сообщения и локальные источники этого диалога. Данные модулей не изменятся.") },
-        confirmButton = { TextButton(onClick = { runWrite({ repository.deleteConversation(target.id) }) { deleteTarget = null; if (selectedConversationId == target.id) selectedConversationId = null } }) { Text("Удалить") } },
+        confirmButton = { TextButton(enabled = !mutationLoading, onClick = {
+            deleteTarget = null
+            runWrite({ repository.deleteConversation(target) }, refreshOnFailure = true) {
+                if (selectedConversationId == target.id) selectedConversationId = null
+            }
+        }) { Text("Удалить") } },
         dismissButton = { TextButton(onClick = { deleteTarget = null }) { Text("Отмена") } }) }
 
     if (showClearHistory) AlertDialog(onDismissRequest = { showClearHistory = false }, title = { Text("Очистить всю историю AI?") }, text = { Text("Удалятся все диалоги и локальные ответы. Профиль, настройки доступа и данные модулей останутся.") },
         confirmButton = { TextButton(onClick = { runWrite({ repository.clearHistory() }) { drafts = emptyMap(); selectedConversationId = null; showClearHistory = false; showHistory = false } }) { Text("Очистить историю") } },
         dismissButton = { TextButton(onClick = { showClearHistory = false }) { Text("Отмена") } })
 
-    if (showPrivacy) AiPrivacyDialog(current?.preferences, onDismiss = { showPrivacy = false }) { changed ->
-        runWrite({ repository.updatePreferences { changed } }) { loadInsights() }
+    if (showPrivacy) AiPrivacyDialog(current?.preferences, onDismiss = { showPrivacy = false }) { opened, changed ->
+        runWrite({ repository.updatePreferences { latest -> latest.mergePrivacyDialog(opened, changed) } }, refreshOnFailure = true)
     }
-    if (showAiSettings) AiProviderSettingsDialog(current?.preferences, onDismiss = { showAiSettings = false }) { changed ->
-        runWrite({ repository.updatePreferences { changed } })
+    if (showAiSettings) AiProviderSettingsDialog(current?.preferences, onDismiss = { showAiSettings = false }) { opened, changed ->
+        runWrite({ repository.updatePreferences { latest -> latest.mergeProviderDialog(opened, changed) } }, refreshOnFailure = true)
     }
     if (showInsights) AlertDialog(onDismissRequest = { showInsights = false }, title = { Text("Аналитика DALVETER") },
         text = { Column(Modifier.heightIn(max = 520.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -508,17 +557,49 @@ fun AiAssistantScreen(
                     if (insight.evidenceSummary.isNotBlank()) Text("Основание и период: ${insight.evidenceSummary}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     if (insight.nextActions.isNotEmpty()) Text("[РЕКОМЕНДАЦИЯ · только предложение] ${insight.nextActions.joinToString(" · ")}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
                     insight.sources.forEach { source -> TextButton(onClick = { showInsights = false; onOpenSource(source) }) { Text("Открыть источник: ${source.module.label} · ${source.title}") } }
-                    insight.insightKey?.let { key -> TextButton(onClick = { runWrite({ repository.hideInsight(key, true) }) { loadInsights() } }) { Text("Скрыть этот вывод") } }
+                    insight.insightKey?.let { key -> TextButton(onClick = { runWrite({ repository.hideInsight(key, true) }) }) { Text("Скрыть этот вывод") } }
                 }
             }
-            if (current?.preferences?.hiddenInsightKeys?.isNotEmpty() == true) TextButton(onClick = { runWrite({ repository.updatePreferences { it.copy(hiddenInsightKeys = emptySet()) } }) { loadInsights() } }) { Text("Показать скрытые выводы снова") }
+            if (current?.preferences?.hiddenInsightKeys?.isNotEmpty() == true) TextButton(onClick = { runWrite({ repository.updatePreferences { it.copy(hiddenInsightKeys = emptySet()) } }) }) { Text("Показать скрытые выводы снова") }
             insightWarnings.forEach { AiNotice(it, isError = true) }
         } }, confirmButton = { TextButton(onClick = { showInsights = false }) { Text("Закрыть") } },
         dismissButton = { TextButton(onClick = { loadInsights() }) { Text("Обновить") } })
 }
 
+// Called with fresh persisted preferences inside the repository's synchronized update.
+private fun AiPreferences.mergePrivacyDialog(opened: AiPreferences, draft: AiPreferences): AiPreferences {
+    val (personal, modules) = mergeAiDialogSetting(
+        opened.usePersonalData to opened.enabledModules,
+        draft.usePersonalData to draft.enabledModules,
+        usePersonalData to enabledModules,
+    )
+    return copy(usePersonalData = personal, enabledModules = modules)
+}
+
+private fun AiPreferences.mergeProviderDialog(opened: AiPreferences, draft: AiPreferences): AiPreferences {
+    val (cloud, key) = mergeAiDialogSetting(
+        opened.isCloudConsentGranted to opened.userCloudApiKey,
+        draft.isCloudConsentGranted to draft.userCloudApiKey,
+        isCloudConsentGranted to userCloudApiKey,
+    )
+    return copy(
+        providerMode = mergeAiDialogSetting(opened.providerMode, draft.providerMode, providerMode),
+        downloadOverWifiOnly = mergeAiDialogSetting(opened.downloadOverWifiOnly, draft.downloadOverWifiOnly, downloadOverWifiOnly),
+        isCloudConsentGranted = cloud,
+        userCloudApiKey = key,
+    )
+}
+
+private fun <T> mergeAiDialogSetting(opened: T, draft: T, persisted: T): T {
+    if (draft == opened) return persisted
+    require(persisted == opened || persisted == draft) {
+        "Настройки AI изменились после открытия. Откройте окно заново и повторите действие."
+    }
+    return draft
+}
+
 @Composable
-private fun AiPrivacyDialog(preferences: ru.dikora.app.data.ai.AiPreferences?, onDismiss: () -> Unit, onChange: (ru.dikora.app.data.ai.AiPreferences) -> Unit) {
+private fun AiPrivacyDialog(preferences: AiPreferences?, onDismiss: () -> Unit, onChange: (AiPreferences, AiPreferences) -> Unit) {
     if (preferences == null) return
     var local by remember(preferences) { mutableStateOf(preferences) }
     fun moduleDescription(module: AiModule): String = when (module) {
@@ -543,13 +624,21 @@ private fun AiPrivacyDialog(preferences: ru.dikora.app.data.ai.AiPreferences?, o
                     shape = DikoraTokens.cardRadius,
                     modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp)
                 ) {
+                    // Give the accessible control the visible label and the full row touch target.
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.padding(10.dp)
+                        modifier = Modifier.fillMaxWidth()
+                            .heightIn(min = 48.dp)
+                            .toggleable(
+                                value = local.usePersonalData,
+                                role = Role.Switch,
+                                onValueChange = { local = local.copy(usePersonalData = it) }
+                            )
+                            .padding(10.dp)
                     ) {
                         androidx.compose.material3.Switch(
                             checked = local.usePersonalData,
-                            onCheckedChange = { local = local.copy(usePersonalData = it) }
+                            onCheckedChange = null
                         )
                         Spacer(Modifier.width(10.dp))
                         Column(Modifier.weight(1f)) {
@@ -562,14 +651,22 @@ private fun AiPrivacyDialog(preferences: ru.dikora.app.data.ai.AiPreferences?, o
                 AiModule.entries.forEach { module ->
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
+                        modifier = Modifier.fillMaxWidth()
+                            .heightIn(min = 48.dp)
+                            .toggleable(
+                                value = module in local.enabledModules,
+                                enabled = local.usePersonalData,
+                                role = Role.Checkbox,
+                                onValueChange = { enabled ->
+                                    local = local.copy(enabledModules = if (enabled) local.enabledModules + module else local.enabledModules - module)
+                                }
+                            )
+                            .padding(vertical = 4.dp)
                     ) {
                         androidx.compose.material3.Checkbox(
                             checked = module in local.enabledModules,
                             enabled = local.usePersonalData,
-                            onCheckedChange = { enabled ->
-                                local = local.copy(enabledModules = if (enabled) local.enabledModules + module else local.enabledModules - module)
-                            }
+                            onCheckedChange = null
                         )
                         Column(Modifier.weight(1f).padding(start = 4.dp)) {
                             Text(module.label, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
@@ -581,16 +678,16 @@ private fun AiPrivacyDialog(preferences: ru.dikora.app.data.ai.AiPreferences?, o
                 Text("Режимы и быстрые действия не обходят эти разрешения. SAFETY-контакты и точные координаты не включаются в общие ответы; если контекст не разрешён, помощник сообщит об этом.", style = MaterialTheme.typography.bodySmall)
             }
         },
-        confirmButton = { TextButton(onClick = { onChange(local); onDismiss() }) { Text("Сохранить локально") } },
+        confirmButton = { TextButton(onClick = { onChange(preferences, local); onDismiss() }) { Text("Сохранить локально") } },
         dismissButton = { TextButton(onClick = onDismiss) { Text("Отмена") } }
     )
 }
 
 @Composable
 private fun AiProviderSettingsDialog(
-    preferences: ru.dikora.app.data.ai.AiPreferences?,
+    preferences: AiPreferences?,
     onDismiss: () -> Unit,
-    onChange: (ru.dikora.app.data.ai.AiPreferences) -> Unit
+    onChange: (AiPreferences, AiPreferences) -> Unit
 ) {
     if (preferences == null) return
     var local by remember(preferences) { mutableStateOf(preferences) }
@@ -642,20 +739,14 @@ private fun AiProviderSettingsDialog(
 
                 val storageBytes = remember(modelRefreshTrigger) { ru.dikora.app.data.ai.AiModelManager(context).checkAvailableStorageBytes() }
 
-                val statusText = when (modelState) {
-                    is ru.dikora.app.data.ai.AiModelState.Ready -> "Статус: ✓ Готова к локальному инференсу (GGUF верифицирован)"
-                    is ru.dikora.app.data.ai.AiModelState.NotInstalled -> "Статус: Не установлена (файлы весов отсутствуют)"
-                    is ru.dikora.app.data.ai.AiModelState.Error -> "Статус: ✗ Ошибка: ${modelState.message}"
-                    is ru.dikora.app.data.ai.AiModelState.InsufficientStorage -> "Статус: ✗ Недостаточно места на накопителе"
-                    is ru.dikora.app.data.ai.AiModelState.UnsupportedDevice -> "Статус: ✗ Неподдерживаемое устройство: ${modelState.reason}"
-                    else -> "Статус: Проверка..."
-                }
+                // Only the explicitly requested diagnostic may observe the native runtime.
+                val statusText = aiLocalModelStatusText(modelState, diagnosticReport?.runtimeLoaded)
 
                 Text(
                     statusText,
                     style = MaterialTheme.typography.bodySmall,
                     fontWeight = FontWeight.SemiBold,
-                    color = if (modelState is ru.dikora.app.data.ai.AiModelState.Ready) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(top = 2.dp)
                 )
 
@@ -717,6 +808,9 @@ private fun AiProviderSettingsDialog(
                     )
                     Spacer(Modifier.width(8.dp))
                     Text("Загружать модель только по Wi-Fi", style = MaterialTheme.typography.bodySmall)
+                }
+                if (!local.downloadOverWifiOnly) {
+                    Text("Загрузка может использовать мобильный интернет.", style = MaterialTheme.typography.labelSmall)
                 }
                 Text(
                     "При отсутствии скачанной модели или native-библиотеки ассистент использует экспертное ядро Core 3.0.",
@@ -782,44 +876,51 @@ private fun AiProviderSettingsDialog(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
-                        if (modelState !is ru.dikora.app.data.ai.AiModelState.Ready && !isDownloading) {
+                        if (modelState !is ru.dikora.app.data.ai.AiModelState.FileHeaderMatched && !isDownloading) {
                             Button(
                                 onClick = {
-                                    isDownloading = true
-                                    downloadPercent = 0
-                                    downloadBytesDownloaded = 0L
-                                    downloadSpeedBytesPerSec = 0L
-                                    downloadJob = scope.launch {
-                                        val res = withContext(Dispatchers.IO) {
-                                            downloadMgr.downloadModel(
-                                                metadata = ru.dikora.app.data.ai.AiModelRegistry.QWEN_2_5_0_5B,
-                                                isWifiConnected = true,
-                                                allowCellular = !local.downloadOverWifiOnly
-                                            ) { pct ->
-                                                scope.launch(Dispatchers.Main) {
-                                                    downloadPercent = pct
-                                                    val st = downloadMgr.state
-                                                    if (st is ru.dikora.app.data.ai.AiModelDownloadManager.DownloadState.InProgress) {
-                                                        downloadBytesDownloaded = st.bytesDownloaded
-                                                        downloadSpeedBytesPerSec = st.speedBytesPerSec
+                                    dispatchAiModelDownload(
+                                        wifiOnly = local.downloadOverWifiOnly,
+                                        // The application declares no network-state permission.
+                                        safeWifiConfirmed = null,
+                                        onBlocked = { importMessage = it },
+                                    ) { confirmedWifi, allowCellular ->
+                                        isDownloading = true
+                                        downloadPercent = 0
+                                        downloadBytesDownloaded = 0L
+                                        downloadSpeedBytesPerSec = 0L
+                                        downloadJob = scope.launch {
+                                            val res = withContext(Dispatchers.IO) {
+                                                downloadMgr.downloadModel(
+                                                    metadata = ru.dikora.app.data.ai.AiModelRegistry.QWEN_2_5_0_5B,
+                                                    isWifiConnected = confirmedWifi,
+                                                    allowCellular = allowCellular
+                                                ) { pct ->
+                                                    scope.launch(Dispatchers.Main) {
+                                                        downloadPercent = pct
+                                                        val st = downloadMgr.state
+                                                        if (st is ru.dikora.app.data.ai.AiModelDownloadManager.DownloadState.InProgress) {
+                                                            downloadBytesDownloaded = st.bytesDownloaded
+                                                            downloadSpeedBytesPerSec = st.speedBytesPerSec
+                                                        }
                                                     }
                                                 }
                                             }
+                                            isDownloading = false
+                                            importMessage = if (res.isSuccess) {
+                                                "✓ Модель Qwen2.5 успешно загружена и верифицирована!"
+                                            } else {
+                                                ru.dikora.app.data.ai.modelDownloadFailureNotice(res.exceptionOrNull())
+                                            }
+                                            modelRefreshTrigger++
                                         }
-                                        isDownloading = false
-                                        importMessage = if (res.isSuccess) {
-                                            "✓ Модель Qwen2.5 успешно загружена и верифицирована!"
-                                        } else {
-                                            "Ошибка загрузки: ${res.exceptionOrNull()?.message}"
-                                        }
-                                        modelRefreshTrigger++
                                     }
                                 }
                             ) {
                                 Text("Скачать модель (491 МБ)")
                             }
                         }
-                        if (modelState is ru.dikora.app.data.ai.AiModelState.Ready) {
+                        if (modelState is ru.dikora.app.data.ai.AiModelState.FileHeaderMatched) {
                             TextButton(
                                 onClick = { showDeleteConfirmDialog = true }
                             ) {
@@ -876,9 +977,13 @@ private fun AiProviderSettingsDialog(
                         confirmButton = {
                             TextButton(
                                 onClick = {
-                                    downloadMgr.deleteModel(ru.dikora.app.data.ai.AiModelRegistry.QWEN_2_5_0_5B)
+                                    val removed = downloadMgr.deleteModel(ru.dikora.app.data.ai.AiModelRegistry.QWEN_2_5_0_5B)
                                     showDeleteConfirmDialog = false
-                                    importMessage = "Модель Qwen2.5 удалена."
+                                    importMessage = if (removed) {
+                                        "Модель Qwen2.5 удалена."
+                                    } else {
+                                        "Не удалось удалить модель Qwen2.5. Повторите попытку позже."
+                                    }
                                     modelRefreshTrigger++
                                 }
                             ) {
@@ -900,7 +1005,8 @@ private fun AiProviderSettingsDialog(
                                 Text("• Native runtime: ${if (report.runtimeLoaded) "✓ Загружен" else "✗ Не загружен"}")
                                 Text("• Статус: ${report.runtimeStatus}", style = MaterialTheme.typography.bodySmall)
                                 Text("• Модель: ${if (report.modelInstalled) "✓ Установлена" else "✗ Отсутствует"}")
-                                Text("• Архитектура: ${report.modelArchitecture}")
+                                Text("• SHA-256 файла: ${if (report.modelSha256Verified) "совпадает" else "не подтверждена"}")
+                                if (report.modelSha256Verified) Text("• Модель из дистрибутива: ${report.modelArchitecture}")
                                 Text("• Процессор / ABI: ${report.deviceAbi} (${if (report.isAbiSupported) "поддерживается" else "не поддерживается"})")
                                 Text("• Доступная RAM: ${report.memoryStatus.availableBytes / (1024 * 1024)} МБ / ${report.memoryStatus.totalBytes / (1024 * 1024)} МБ")
                                 Text("• Контекст: ${report.contextWindowTokens} токенов")
@@ -910,8 +1016,7 @@ private fun AiProviderSettingsDialog(
                                     Text(report.failureReason, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
                                 } else {
                                     Spacer(Modifier.height(8.dp))
-                                    Text("Тестовый запрос 1: «Объясни по-русски, какие преимущества у плетёного шнура при ловле щуки»", style = MaterialTheme.typography.labelSmall)
-                                    Text("Тестовый запрос 2: «Какие три правила безопасности обязательны при выходе на осеннюю воду на лодке?»", style = MaterialTheme.typography.labelSmall)
+                                    Text("Предварительные проверки пройдены. Загрузка модели в память и генерация не проверялись.", style = MaterialTheme.typography.labelSmall)
                                 }
                             }
                         },
@@ -963,7 +1068,7 @@ private fun AiProviderSettingsDialog(
         },
         confirmButton = {
             TextButton(onClick = {
-                onChange(local)
+                onChange(preferences, local)
                 onDismiss()
             }) {
                 Text("Сохранить")

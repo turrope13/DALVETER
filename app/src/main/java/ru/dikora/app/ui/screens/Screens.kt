@@ -130,6 +130,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -576,6 +578,7 @@ fun HomeScreen(
                         }
                     }
                     Spacer(Modifier.height(8.dp))
+                    HomeDrawerCatalogEntry(onClick = { drawerScope.launch { drawer.close(); onOpenCatalog() } })
                     val destinations = listOf(
                         Triple("Главная", Icons.Rounded.Explore, { onNavigate(AppTab.HOME) }),
                         Triple("Карта и места", Icons.Rounded.Map, { onNavigate(AppTab.PLACES) }),
@@ -587,8 +590,7 @@ fun HomeScreen(
                         Triple("Сезоны", Icons.Rounded.Terrain, { onOpenSearch("сезон") }),
                         Triple("Уведомления и обзор", Icons.Rounded.Notifications, { overviewOpen = true }),
                         Triple("Настройки", Icons.Rounded.Settings, { onNavigate(AppTab.PROFILE) }),
-                        Triple("Офлайн-центр", Icons.Rounded.Download, onOpenOfflineCenter),
-                        Triple("Все разделы", Icons.Rounded.Search, onOpenCatalog)
+                        Triple("Офлайн-центр", Icons.Rounded.Download, onOpenOfflineCenter)
                     )
                     destinations.forEachIndexed { index, (label, glyph, action) ->
                         NavigationDrawerItem(
@@ -711,7 +713,16 @@ fun HomeScreen(
                     HomeOutingMode.CREATE -> "Нет незавершённых выездов" to "Создать новый выезд"
                 }
                 HomeReferenceMini(outingTitle, outingDetail, Icons.Rounded.EditNote,
-                    { if (outingMode == HomeOutingMode.CREATE) onCreateOuting() else onNavigate(AppTab.DIARY) },
+                    {
+                        when (outingMode) {
+                            HomeOutingMode.CREATE -> onCreateOuting()
+                            HomeOutingMode.RESUME -> {
+                                val id = openOuting?.id
+                                if (id != null) onOpenOuting(id) else onNavigate(AppTab.DIARY)
+                            }
+                            else -> onNavigate(AppTab.DIARY)
+                        }
+                    },
                     Modifier.fillMaxWidth(), R.drawable.dv_tabler_notebook)
                 val plan = upcomingPlan
                 HomeReferenceMini(
@@ -1861,14 +1872,7 @@ fun FeatureCatalogScreen(
         }
     }
 
-    Column(
-        Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = DikoraTokens.pageGutter)
-    ) {
-        ScreenHeading("Все возможности DALVETER", "Единый каталог инструментов экосистемы")
-
+    FeatureCatalogChrome(onBack = onBack) {
         OutlinedTextField(
             value = searchQuery,
             onValueChange = { searchQuery = it },
@@ -1977,8 +1981,6 @@ fun FeatureCatalogScreen(
         }
 
         Spacer(Modifier.height(DikoraTokens.spaceLarge))
-        TextButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) { Text("Назад на Главную") }
-        Spacer(Modifier.height(88.dp))
     }
 }
 
@@ -2114,8 +2116,29 @@ private fun OutdoorLandscape(modifier: Modifier = Modifier) {
 @Composable
 fun DiaryScreen(store: LocalStore) {
     var selectedKind by remember { mutableStateOf(TripKind.FISHING) }
-    var entries by remember { mutableStateOf(store.trips()) }
+    var entries by remember(store) { mutableStateOf(emptyList<TripEntry>()) }
     var showDialog by remember { mutableStateOf(false) }
+    var loading by remember(store) { mutableStateOf(true) }
+    var saving by remember(store) { mutableStateOf(false) }
+    var readConfirmed by remember(store) { mutableStateOf(false) }
+    var problem by remember(store) { mutableStateOf<String?>(null) }
+    var refresh by remember(store) { mutableStateOf(0) }
+    val scope = rememberCoroutineScope()
+    LaunchedEffect(store, refresh) {
+        loading = true
+        readConfirmed = false
+        try {
+            entries = withContext(Dispatchers.IO) { store.trips() }
+            readConfirmed = true
+            problem = null
+        } catch (cancelled: kotlinx.coroutines.CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            problem = "Не удалось прочитать историю выездов. Исходные данные не изменены."
+        } finally {
+            loading = false
+        }
+    }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = DikoraTokens.pageGutter)) {
         ScreenHeading("Мои выезды", "Истории, которые хочется сохранить")
         Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
@@ -2124,14 +2147,23 @@ fun DiaryScreen(store: LocalStore) {
             }
         }
         Spacer(Modifier.height(18.dp))
-        Button(onClick = { showDialog = true }, modifier = Modifier.fillMaxWidth().height(DikoraTokens.controlHeight), shape = DikoraTokens.controlRadius) {
+        problem?.let { message ->
+            Text(message, color = MaterialTheme.colorScheme.error)
+            TextButton(onClick = { refresh++ }, enabled = !loading && !saving) { Text("Перечитать историю") }
+        }
+        Button(onClick = { showDialog = true }, enabled = readConfirmed && !loading && !saving,
+            modifier = Modifier.fillMaxWidth().height(DikoraTokens.controlHeight), shape = DikoraTokens.controlRadius) {
             Icon(Icons.Rounded.Add, null)
             Spacer(Modifier.width(8.dp))
             Text("Начать выезд", fontWeight = FontWeight.SemiBold)
         }
         Spacer(Modifier.height(DikoraTokens.pageGutter))
         val visibleEntries = entries.filter { it.kind == selectedKind }
-        if (visibleEntries.isEmpty()) {
+        if (loading) {
+            Text("Чтение локальной истории…", color = MaterialTheme.colorScheme.onSurfaceVariant)
+        } else if (!readConfirmed) {
+            Text("История требует повторной проверки.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+        } else if (visibleEntries.isEmpty()) {
             EmptyState(
                 icon = if (selectedKind == TripKind.FISHING) Icons.Rounded.Water else Icons.Rounded.Terrain,
                 title = "Пока здесь тихо",
@@ -2150,11 +2182,28 @@ fun DiaryScreen(store: LocalStore) {
     if (showDialog) {
         AddTripDialog(
             selectedKind = selectedKind,
-            onDismiss = { showDialog = false },
+            saving = saving,
+            onDismiss = { if (!saving) showDialog = false },
             onSave = { title, kind ->
-                entries = store.addTrip(title, kind)
-                selectedKind = kind
-                showDialog = false
+                if (!saving && readConfirmed) {
+                    saving = true
+                    scope.launch {
+                        try {
+                            entries = withContext(Dispatchers.IO) { store.addTrip(title, kind) }
+                            selectedKind = kind
+                            showDialog = false
+                        } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                            throw cancelled
+                        } catch (_: Exception) {
+                            // A commit may have changed memory/disk. No automatic retry.
+                            readConfirmed = false
+                            showDialog = false
+                            problem = "Сохранение не подтверждено. Перечитай историю перед повтором."
+                        } finally {
+                            saving = false
+                        }
+                    }
+                }
             }
         )
     }
@@ -2175,19 +2224,8 @@ fun ProfileScreen(
     if (showDataNotice) {
         androidx.compose.material3.AlertDialog(
             onDismissRequest = { showDataNotice = false },
-            title = { Text("Данные и доступ") },
-            text = {
-                Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Text("На устройстве", style = MaterialTheme.typography.titleMedium)
-                    Text("Дневник, места, снаряжение и планы сохраняются локально. Файлы, которые вы экспортировали, остаются в выбранной папке и после удаления приложения.")
-                    Text("Геолокация и карта", style = MaterialTheme.typography.titleMedium)
-                    Text("Для точного положения нужен доступ к геолокации. Разрешение можно отозвать в настройках Android. При просмотре онлайн-карты OpenStreetMap получает IP-адрес и номера тайлов, по которым виден участок карты.")
-                    Text("Помощник и поиск", style = MaterialTheme.typography.titleMedium)
-                    Text("Сетевой поиск передаёт запрос внешнему сервису. Облачный режим с личным ключом передаёт запрос в OpenRouter. Не вводите личные данные и координаты. Для работы без передачи запроса выбирайте локальный режим.")
-                    Text("Передача и резервные копии", style = MaterialTheme.typography.titleMedium)
-                    Text("Перед отправкой проверьте текст, фотографии и геометки. Доступ к файлу за пределами DALVETER зависит от выбранного приложения и получателя.")
-                }
-            },
+            title = { ProfileDataNoticeTitle() },
+            text = { ProfileDataNoticeContent() },
             confirmButton = { androidx.compose.material3.TextButton(onClick = { showDataNotice = false }) { Text("Закрыть") } }
         )
     }
@@ -2255,6 +2293,28 @@ fun ProfileScreen(
 }
 
 @Composable
+internal fun ProfileDataNoticeTitle() {
+    Text("Данные и доступ", modifier = Modifier.semantics { heading() })
+}
+
+@Composable
+internal fun ProfileDataNoticeContent() {
+    Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text("На устройстве", modifier = Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
+        Text("Дневник, места, снаряжение и планы сохраняются локально. Файлы, которые вы экспортировали, остаются в выбранной папке и после удаления приложения.")
+        Text("Геолокация и карта", modifier = Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
+        Text("Для точного положения нужен доступ к геолокации. Разрешение можно отозвать в настройках Android. При просмотре онлайн-карты OpenStreetMap получает IP-адрес и номера тайлов, по которым виден участок карты.")
+        Text("Помощник и поиск", modifier = Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
+        Text("В локальном режиме помощник обрабатывает вопросы на устройстве. Уже загруженная модель работает без сети. Её загрузка из приложения обращается к Hugging Face за файлом модели, не передавая переписку.")
+        Text("Сетевой поиск отправляет текст запроса внешнему сервису. Если вы разрешили облачные ответы и указали личный API-ключ, помощник может отправить вопрос и ключ в OpenRouter, в том числе в автоматическом режиме. Не вводите личные данные и координаты.")
+        Text("Подключение к оборудованию", modifier = Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
+        Text("При включении CONNECT приложение отправляет токен на указанный вами сервер Traccar и получает позиции оборудования. Опрос можно остановить в разделе CONNECT.")
+        Text("Передача и резервные копии", modifier = Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
+        Text("Перед отправкой проверьте текст, фотографии и геометки. Доступ к файлу за пределами DALVETER зависит от выбранного приложения и получателя.")
+    }
+}
+
+@Composable
 private fun ScreenHeading(title: String, subtitle: String) {
     DikoraPageHeading(title, subtitle)
 }
@@ -2315,7 +2375,7 @@ private fun FutureFeatureCard(icon: androidx.compose.ui.graphics.vector.ImageVec
 }
 
 @Composable
-private fun AddTripDialog(selectedKind: TripKind, onDismiss: () -> Unit, onSave: (String, TripKind) -> Unit) {
+private fun AddTripDialog(selectedKind: TripKind, saving: Boolean, onDismiss: () -> Unit, onSave: (String, TripKind) -> Unit) {
     var title by remember { mutableStateOf("") }
     var kind by remember { mutableStateOf(selectedKind) }
     AlertDialog(
@@ -2327,14 +2387,17 @@ private fun AddTripDialog(selectedKind: TripKind, onDismiss: () -> Unit, onSave:
                 Spacer(Modifier.height(12.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     TripKind.entries.forEach { option ->
-                        FilterChip(selected = kind == option, onClick = { kind = option }, label = { Text(option.label) })
+                        FilterChip(selected = kind == option, onClick = { kind = option }, enabled = !saving, label = { Text(option.label) })
                     }
                 }
-                OutlinedTextField(value = title, onValueChange = { title = it }, label = { Text("Название выезда") }, placeholder = { Text("Например, выходные у озера") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(value = title, onValueChange = { title = it }, enabled = !saving, label = { Text("Название выезда") }, placeholder = { Text("Например, выходные у озера") }, singleLine = true, modifier = Modifier.fillMaxWidth())
             }
         },
-        confirmButton = { TextButton(onClick = { if (title.isNotBlank()) onSave(title.trim(), kind) }, enabled = title.isNotBlank()) { Text("Сохранить") } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Отмена") } }
+        confirmButton = {
+            TextButton(onClick = { if (title.isNotBlank() && !saving) onSave(title.trim(), kind) },
+                enabled = title.isNotBlank() && !saving) { Text(if (saving) "Сохранение…" else "Сохранить") }
+        },
+        dismissButton = { TextButton(onClick = onDismiss, enabled = !saving) { Text("Отмена") } }
     )
 }
 

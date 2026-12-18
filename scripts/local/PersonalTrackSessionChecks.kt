@@ -1,5 +1,6 @@
 import ru.dikora.app.data.PlaceCoordinates
 import ru.dikora.app.data.map.*
+import ru.dikora.app.data.backup.LocalRestoreWriteBarrier
 import java.io.File
 import java.nio.file.Files
 import java.util.UUID
@@ -121,6 +122,81 @@ fun main() {
                 check(session.status().state == PersonalTrackSessionState.STORAGE_FAILED && session.status().savedPointCount == 1)
             } finally { check(lock.delete()) }
             check(store.load(id) == before)
+        }
+    }
+    test("exclusive restore blocks session creation and reviewed continuation") {
+        withStore { dir, store, id ->
+            val session = PersonalTrackSession.start(store, id)
+            session.add(0)
+            val saved = store.load(id)!!
+            val copyId = UUID.randomUUID().toString()
+            requireNotNull(LocalRestoreWriteBarrier.instance.tryExclusive()).use {
+                check(runCatching { PersonalTrackSession.start(store, copyId) }.isFailure)
+                check(runCatching { PersonalTrackSession.continueCopy(store, id, saved.revision, copyId, 1) }.isFailure)
+                check(!File(dir, "$copyId.dvt").exists())
+            }
+            check(store.load(id) == saved)
+            check(PersonalTrackSession.continueCopy(store, id, saved.revision, copyId, 1).status().savedPointCount == 1)
+        }
+    }
+    test("blocked checkpoint retains durable track and stops recording") {
+        withStore { _, store, id ->
+            val session = PersonalTrackSession.start(store, id)
+            session.add(0); session.add(1)
+            val before = store.load(id)!!
+            requireNotNull(LocalRestoreWriteBarrier.instance.tryExclusive()).use {
+                check(runCatching { session.checkpoint() }.isFailure)
+                check(session.status().state == PersonalTrackSessionState.STORAGE_FAILED)
+                check(session.status().savedPointCount == 1 && session.status().snapshot.pointCount == 2)
+            }
+            check(store.load(id) == before)
+        }
+    }
+    test("foreground recording lease spans GPS gaps and final checkpoint") {
+        withStore { _, store, id ->
+            val lease = requireNotNull(PersonalTrackSession.tryAcquireRecordingLease())
+            lease.use {
+                check(LocalRestoreWriteBarrier.instance.tryExclusive() == null)
+                val session = PersonalTrackSession.start(store, id)
+                session.add(0)
+                session.markGap()
+                check(LocalRestoreWriteBarrier.instance.tryExclusive() == null)
+                session.finish()
+                check(LocalRestoreWriteBarrier.instance.tryExclusive() == null)
+            }
+            requireNotNull(LocalRestoreWriteBarrier.instance.tryExclusive()).use {
+                check(PersonalTrackSession.tryAcquireRecordingLease() == null)
+            }
+            check(store.load(id)!!.snapshot.paused)
+        }
+    }
+    test("resume checkpoint before GPS fix preserves durable pause across reopen") {
+        withStore { dir, store, id ->
+            val session = PersonalTrackSession.start(store, id)
+            session.add(0); session.add(1); session.pause()
+            val saved = store.load(id)!!
+            session.resume()
+            check(session.status().state == PersonalTrackSessionState.ACTIVE && !session.status().snapshot.paused)
+            repeat(3) { session.checkpoint() }
+            val reopened = PersonalTrackStore(dir)
+            check(reopened.load(id) == saved && saved.snapshot.paused)
+            session.add(40)
+            val resumed = reopened.load(id)!!.snapshot
+            check(!resumed.paused && resumed.segments.map { it.size } == listOf(2, 1))
+            check(resumed.estimatedMeters == saved.snapshot.estimatedMeters)
+            session.add(41); session.finish()
+            check(reopened.load(id)!!.snapshot.segments.map { it.size } == listOf(2, 2))
+        }
+    }
+    test("resume before fix detects stale disk and halts recording") {
+        withStore { _, store, id ->
+            val session = PersonalTrackSession.start(store, id)
+            session.add(0); session.pause()
+            val saved = store.load(id)!!
+            val external = saved.snapshot.copy(full = true)
+            val newer = store.save(id, external, saved.revision)
+            check(runCatching { session.resume() }.isFailure)
+            check(session.status().state == PersonalTrackSessionState.STORAGE_FAILED && store.load(id) == newer)
         }
     }
     println("Personal track session: $passed scenarios passed")

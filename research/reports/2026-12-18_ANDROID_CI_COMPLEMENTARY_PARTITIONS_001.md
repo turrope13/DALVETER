@@ -1,0 +1,5 @@
+# Complementary Android JVM partitions for Master Integration
+
+Exact product source `176dea4444fcc759ffd82b7264cf90192a402e43`: [monolithic run 50276344625](https://github.com/turrope13/DALVETER/actions/runs/50276344625) preserved with the nine recurring Robolectric/Compose AppNotIdle failures. [Controlled split 50279286700](https://github.com/turrope13/DALVETER/actions/runs/50279286700) on unchanged app and tests: 12 PASS in the five sensitive classes, 1677 PASS / 1 SKIP in the complementary remainder, both with Android Lint 134 warnings / 30 info / no errors. Combined 1689 PASS / 1 SKIP. This demonstrates a practical isolation strategy; it does not identify a root cause.
+
+Adopt the same complementary include/exclude filters for integration and PRs originating there. All other branches run a single unfiltered partition. A summary gate fails unless every Android partition passed; targeted host work remains unchanged. Each partition validates XML, runs Android Lint, and checks for absence of APK/AAB. No tests removed, no timeouts raised, no app code changed. Exact regular CI for this change still must complete before importing the Arena donor.

@@ -1,0 +1,3 @@
+# ANDROID-VALIDATION-001
+
+2026-12-16. Parent c68014fc14aa3141eed914a8a365447e4a44930f. User explicitly lifted packaging restriction. Updated AGENTS and added dedicated public GitHub hosted Android debug workflow with read-only permissions, pinned checkout, bounded runtime, SDK 35 check, debug assembly, full debug unit/Robolectric tests and APK checksum. First pass disables native AI via existing debug-only flag to isolate Kotlin/Android failures; native AI and release variants remain unverified. No publication, signing credentials or paid runners. APK not uploaded by this workflow. CI pending, no claim of successful build.

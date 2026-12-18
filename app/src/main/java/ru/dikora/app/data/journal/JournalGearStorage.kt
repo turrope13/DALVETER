@@ -1,6 +1,8 @@
 package ru.dikora.app.data.journal
 
 import android.content.Context
+import ru.dikora.app.data.backup.guardBackupJson
+import ru.dikora.app.data.backup.requireSameObjectShape
 import kotlinx.coroutines.CancellationException
 import org.json.JSONArray
 import org.json.JSONException
@@ -17,7 +19,7 @@ class SharedPreferencesJournalGearStorage(context: Context) : JournalGearStorage
         transform: (Map<String, JournalGearSelection>) -> Map<String, JournalGearSelection>
     ): JournalGearUpdateResult = withRestoreDocumentWrite({ JournalGearUpdateResult.Rejected("Запись временно заблокирована.") }) {
         synchronized(STORAGE_LOCK) {
-            val before = when (val loaded = loadUnsafe()) {
+            val before = when (val loaded = loadUnsafe(forMutation = true)) {
                 is JournalGearListResult.Success -> loaded.records
                 is JournalGearListResult.Failure -> return@synchronized JournalGearUpdateResult.Rejected(loaded.message)
             }
@@ -29,40 +31,63 @@ class SharedPreferencesJournalGearStorage(context: Context) : JournalGearStorage
                 return@synchronized JournalGearUpdateResult.Rejected(error.message ?: "Изменение истории снаряжения отклонено.")
             }
             try {
-                val committed = preferences.edit().putString(SNAPSHOT_KEY, updated.toJson().toString()).commit()
-                val observed = loadUnsafe()
+                val encoded = updated.toJson().toString()
+                require(decode(encoded, forMutation = true) == updated) {
+                    "Новая история снаряжения не проходит проверку формата."
+                }
+                val committed = preferences.edit().putString(SNAPSHOT_KEY, encoded).commit()
+                val observed = loadUnsafe(forMutation = true)
                 if (committed && observed == JournalGearListResult.Success(updated)) {
                     JournalGearUpdateResult.Updated(updated)
                 } else {
                     JournalGearUpdateResult.WriteFailed("Сохранение на диск не подтверждено. Перечитай историю перед повтором.")
                 }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
             } catch (error: Exception) {
                 JournalGearUpdateResult.WriteFailed(error.message ?: "Не удалось сохранить историю снаряжения.")
             }
         }
     }
 
-    private fun loadUnsafe(): JournalGearListResult {
+    private fun loadUnsafe(forMutation: Boolean = false): JournalGearListResult {
         return try {
             val raw = preferences.getString(SNAPSHOT_KEY, null)
                 ?: return JournalGearListResult.Success(emptyMap())
-            val root = JSONObject(raw)
-            if (ru.dikora.app.data.core.StoredNumbers.exactInt(root.opt("version")) != FORMAT_VERSION) throw JSONException("Неизвестная версия истории снаряжения.")
-            val outings = root.optJSONArray("outings") ?: throw JSONException("Список связей с выездами отсутствует.")
-            val records = linkedMapOf<String, JournalGearSelection>()
-            for (index in 0 until outings.length()) {
-                val value = outings.optJSONObject(index) ?: throw JSONException("Запись связи №${index + 1} имеет неверный формат.")
-                val record = value.toSelection()
-                if (records.put(record.outingId, record) != null) throw JSONException("Для выезда повторяется запись снаряжения.")
-            }
-            validateJournalGearRecords(records)
-            JournalGearListResult.Success(records)
+            JournalGearListResult.Success(decode(raw, forMutation))
+        } catch (cancelled: CancellationException) {
+            throw cancelled
         } catch (error: Exception) {
             JournalGearListResult.Failure(
                 "Не удалось прочитать историю снаряжения. Исходные данные не изменены. " +
                     (error.message ?: "Проверь локальное хранилище.")
             )
         }
+    }
+
+    private fun decode(raw: String, forMutation: Boolean): Map<String, JournalGearSelection> {
+        guardBackupJson(raw, '{')
+        val root = JSONObject(raw)
+        if (ru.dikora.app.data.core.StoredNumbers.exactInt(root.opt("version")) != FORMAT_VERSION) throw JSONException("Неизвестная версия истории снаряжения.")
+        val outings = root.optJSONArray("outings") ?: throw JSONException("Список связей с выездами отсутствует.")
+        val records = linkedMapOf<String, JournalGearSelection>()
+        for (index in 0 until outings.length()) {
+            val value = outings.optJSONObject(index) ?: throw JSONException("Запись связи №${index + 1} имеет неверный формат.")
+            val record = value.toSelection()
+            if (records.put(record.outingId, record) != null) throw JSONException("Для выезда повторяется запись снаряжения.")
+        }
+        validateJournalGearRecords(records)
+        if (forMutation) {
+            require(root.keys().asSequence().all { it in setOf("version", "outings") })
+            for (index in 0 until outings.length()) {
+                val row = outings.getJSONObject(index)
+                val record = records.getValue(row.getString("outingId"))
+                val canonical = mapOf(record.outingId to record).toJson()
+                    .getJSONArray("outings").getJSONObject(0)
+                requireSameObjectShape(row, canonical)
+            }
+        }
+        return records
     }
 
     private fun Map<String, JournalGearSelection>.toJson(): JSONObject = JSONObject()

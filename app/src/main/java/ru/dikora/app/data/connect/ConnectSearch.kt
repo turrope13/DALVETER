@@ -30,6 +30,16 @@ fun normalizeHeading(degrees: Double): Double {
 fun relativeSearchHeading(trueBearing: Double, magneticHeading: Double, declination: Double): Double =
     normalizeHeading(normalizeHeading(trueBearing) - normalizeHeading(magneticHeading + declination) + 180) - 180
 
+/**
+ * Milliseconds to the first instant outside the inclusive 2-second reading window.
+ * A future, invalid or already expired sensor timestamp is not displayable.
+ */
+internal fun searchHeadingMillisUntilHidden(sampleElapsedMs: Long, nowElapsedMs: Long): Long? {
+    if (sampleElapsedMs < 0 || nowElapsedMs < sampleElapsedMs) return null
+    val age = nowElapsedMs - sampleElapsedMs
+    return if (age <= 2_000L) 2_001L - age else null
+}
+
 fun searchAgeSeconds(point: ConnectPoint, now: Instant): Long? = point.time?.takeUnless { it.isAfter(now) }?.let { Duration.between(it, now).seconds }
 
 enum class SearchOriginState { MISSING, STALE, INACCURATE, READY }

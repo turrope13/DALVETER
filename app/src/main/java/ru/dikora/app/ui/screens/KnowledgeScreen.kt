@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -124,6 +125,8 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import androidx.compose.runtime.rememberUpdatedState
+import ru.dikora.app.data.knowledge.KnowledgeQueuePhase
+import ru.dikora.app.data.knowledge.CollectionBrowseSnapshot
 import ru.dikora.app.data.knowledge.CollectionOperationResult
 import ru.dikora.app.data.knowledge.KnowledgeArticle
 import ru.dikora.app.data.knowledge.KnowledgePhoto
@@ -146,6 +149,7 @@ import ru.dikora.app.data.knowledge.riskNotice
 import ru.dikora.app.data.knowledge.KnowledgeLoadResult
 import ru.dikora.app.data.knowledge.KnowledgeRepository
 import ru.dikora.app.data.knowledge.KnowledgeReaderPreferences
+import ru.dikora.app.data.PreferenceWriteResult
 import ru.dikora.app.data.knowledge.KnowledgePersonalRecord
 import ru.dikora.app.data.export.knowledgePersonalExportRecord
 import ru.dikora.app.ui.components.LocalExportButton
@@ -182,6 +186,7 @@ fun KnowledgeScreen(
     var textScalePercent by remember(applicationContext) {
         mutableIntStateOf(KnowledgeReaderPreferences.readTextScalePercent(applicationContext))
     }
+    var textScaleWriting by remember { mutableStateOf(false) }
     var entries by remember(repository) { mutableStateOf<List<KnowledgeEntry>?>(null) }
     var catalogRevision by remember(repository) { mutableIntStateOf(0) }
     var personalWarning by remember(repository) { mutableStateOf<String?>(null) }
@@ -191,6 +196,8 @@ fun KnowledgeScreen(
     var selectedArticleId by rememberSaveable { mutableStateOf<String?>(null) }
     var initialArticleNotice by remember { mutableStateOf<String?>(null) }
     var articleTrail by rememberSaveable { mutableStateOf<List<String>>(emptyList()) }
+    var articleOffsets by rememberSaveable { mutableStateOf<List<String>>(emptyList()) }
+    val readerScroll = rememberKnowledgeReaderTrailScroll(selectedArticleId, articleOffsets)
     var articleNavigationInProgress by remember { mutableStateOf(false) }
     var selectedSection by rememberSaveable { mutableStateOf<KnowledgeBrowseSection?>(null) }
     var query by rememberSaveable { mutableStateOf("") }
@@ -205,7 +212,8 @@ fun KnowledgeScreen(
     var selectedRegion by rememberSaveable { mutableStateOf<KnowledgeRegion?>(null) }
     var comparisonIds by rememberSaveable { mutableStateOf<List<String>>(emptyList()) }
     var identifierOpen by rememberSaveable { mutableStateOf(false) }
-    var readingQueueOpen by rememberSaveable { mutableStateOf(false) }
+    var readingQueue by rememberKnowledgeQueueSession()
+    var readingQueueReloading by remember { mutableStateOf(false) }
     var comparisonOpen by rememberSaveable { mutableStateOf(false) }
     var compactCards by rememberSaveable { mutableStateOf(false) }
     val catalogueScroll = rememberLazyListState()
@@ -262,9 +270,24 @@ fun KnowledgeScreen(
     }
 
     fun updateTextScalePercent(percent: Int) {
-        if (percent !in KnowledgeReaderPreferences.supportedTextScales) return
-        textScalePercent = percent
-        KnowledgeReaderPreferences.saveTextScalePercent(applicationContext, percent)
+        if (textScaleWriting || percent !in KnowledgeReaderPreferences.supportedTextScales) return
+        textScaleWriting = true
+        scope.launch {
+            val result = try {
+                withContext(Dispatchers.IO) {
+                    KnowledgeReaderPreferences.saveTextScalePercent(applicationContext, percent)
+                }
+            } finally {
+                textScaleWriting = false
+            }
+            when (result) {
+                PreferenceWriteResult.CONFIRMED -> textScalePercent = percent
+                PreferenceWriteResult.BLOCKED ->
+                    snackbar.showSnackbar("Изменение размера текста временно заблокировано.")
+                PreferenceWriteResult.UNCERTAIN ->
+                    snackbar.showSnackbar("Сохранение размера текста не подтверждено.")
+            }
+        }
     }
 
     suspend fun refreshCollections() = collectionRefreshMutex.withLock {
@@ -305,6 +328,12 @@ fun KnowledgeScreen(
         } catch (error: Exception) {
             collectionLoadError = error.message ?: "Не удалось прочитать личные подборки."
         }
+    }
+    var browseRetrying by remember(repository) { mutableStateOf(false) }
+    fun reloadBrowse() {
+        if (browseRetrying) return
+        browseRetrying = true
+        scope.launch { try { refresh() } finally { browseRetrying = false } }
     }
     fun reload() { scope.launch { refresh() } }
     fun mutate(action: () -> Unit, onSuccess: (() -> Unit)? = null) {
@@ -417,7 +446,7 @@ fun KnowledgeScreen(
 
     fun openArticle(
         entry: KnowledgeEntry, followArticleTrail: Boolean, recordView: Boolean = true,
-        onFinished: ((Boolean) -> Unit)? = null
+        reportFailureWithSnackbar: Boolean = true, onFinished: ((Boolean) -> Unit)? = null
     ) {
         if (articleNavigationInProgress || entry.article.id == selectedArticleId) return
         val sourceArticleId = selectedArticleId
@@ -434,13 +463,17 @@ fun KnowledgeScreen(
                 }
                 if (followArticleTrail && sourceArticleId != null) {
                     val existingPosition = articleTrail.indexOf(entry.article.id)
+                    if (existingPosition < 0) articleOffsets =
+                        saveKnowledgeReaderOffset(articleOffsets, sourceArticleId, readerScroll.value)
                     articleTrail = if (existingPosition >= 0) {
                         articleTrail.take(existingPosition)
                     } else {
                         (articleTrail + sourceArticleId).distinct()
                     }
+                    articleOffsets = retainKnowledgeReaderOffsets(articleOffsets, articleTrail + entry.article.id)
                 } else {
                     articleTrail = emptyList()
+                    articleOffsets = arrayListOf()
                 }
                 selectedArticleId = entry.article.id
                 onFinished?.invoke(true)
@@ -448,7 +481,7 @@ fun KnowledgeScreen(
                 throw cancelled
             } catch (error: Exception) {
                 onFinished?.invoke(false)
-                snackbar.showSnackbar(error.message ?: "Не удалось открыть материал.")
+                if (reportFailureWithSnackbar) snackbar.showSnackbar(error.message ?: "Не удалось открыть материал.")
             } finally {
                 articleNavigationInProgress = false
             }
@@ -501,10 +534,23 @@ fun KnowledgeScreen(
         val byId = allEntries.associateBy { it.article.id }
         comparisonIds.mapNotNull(byId::get)
     }
-    if (readingQueueOpen) {
-        KnowledgeReadingQueueDialog(allEntries, selectedRegion, personalWarning != null, onDismiss = { readingQueueOpen = false }) { entry ->
-            readingQueueOpen = false
-            openArticle(entry, followArticleTrail = false)
+    if (readingQueue.phase == KnowledgeQueuePhase.QUEUE) {
+        KnowledgeReadingQueueDialog(allEntries, selectedRegion, personalWarning != null || loadError != null, readingQueue,
+            opening = articleNavigationInProgress, reloading = readingQueueReloading,
+            onChange = { readingQueue = it },
+            onDismiss = { readingQueue = readingQueue.close() },
+            onRetryRead = {
+                if (!readingQueueReloading) {
+                    readingQueueReloading = true
+                    scope.launch {
+                        try { refresh() } finally { readingQueueReloading = false }
+                    }
+                }
+            }) { entry ->
+            readingQueue = readingQueue.copy(articleFailure = false)
+            openArticle(entry, followArticleTrail = false, reportFailureWithSnackbar = false) { opened ->
+                readingQueue = readingQueue.articleOpened(opened)
+            }
         }
     }
     if (identifierOpen) {
@@ -520,6 +566,8 @@ fun KnowledgeScreen(
     val selectedCollection = collections?.firstOrNull { it.id == selectedCollectionId }
     val recommendations = remember(selectedEntry, allEntries) { selectedEntry?.let { recommendKnowledgeEntries(it, allEntries) }.orEmpty() }
     val adjacentArticles = remember(selectedEntry, allEntries) { selectedEntry?.let { adjacentKnowledgeEntries(it, allEntries) } }
+    val unavailablePersonalBrowse = (favoritesOnly || offlineOnly || recentOnly) &&
+        (personalWarning != null || loadError != null)
     val hasActiveFilters = query.isNotBlank() || favoritesOnly || offlineOnly || availableOfflineOnly || recentOnly ||
         materialTypeFilter != null || sourceFilter != KnowledgeSourceFilter.ALL || sourceStatusFilter != null || selectedRegion != null || withPhoto || showArchive || regionQuery.isNotBlank() || seasonQuery.isNotBlank()
     val unfilteredSection = remember(allEntries, selectedSection, query.isNotBlank(), showArchive, favoritesOnly, recentOnly, availableOfflineOnly) {
@@ -591,6 +639,8 @@ fun KnowledgeScreen(
     val querySuggestions = suggestionResult?.takeIf { it.first === searchKey }?.second.orEmpty()
     val showArticleResults = selectedSection != null || hasActiveFilters
 
+    var searchPanelOpen by rememberSaveable { mutableStateOf(false) }
+
     fun resetBrowseState() {
         selectedSection = null
         query = ""
@@ -615,22 +665,30 @@ fun KnowledgeScreen(
                 if (previousArticleId != null && allEntries.any { it.article.id == previousArticleId }) {
                     selectedArticleId = previousArticleId
                     articleTrail = articleTrail.dropLast(1)
+                    articleOffsets = retainKnowledgeReaderOffsets(articleOffsets, articleTrail + previousArticleId)
                 } else {
                     selectedArticleId = null
                     articleTrail = emptyList()
+                    articleOffsets = arrayListOf()
+                    readingQueue = readingQueue.returnFromReader()
                 }
             }
             selectedCollectionId != null -> selectedCollectionId = null
             selectedSection != null || hasActiveFilters -> resetBrowseState()
+            searchPanelOpen -> searchPanelOpen = false
             else -> onBack()
         }
     }
-    BackHandler(enabled = selectedArticleId != null || selectedCollectionId != null || selectedSection != null || hasActiveFilters, onBack = ::navigateBack)
+    BackHandler(
+        enabled = selectedArticleId != null || selectedCollectionId != null || selectedSection != null ||
+            hasActiveFilters || searchPanelOpen,
+        onBack = ::navigateBack
+    )
 
-    var searchPanelOpen by rememberSaveable { mutableStateOf(false) }
     var catalogueOverviewOpen by rememberSaveable { mutableStateOf(false) }
     val rootCatalogue = selectedEntry == null && selectedCollectionId == null && !showArticleResults
-    Column(Modifier.fillMaxSize()) {
+    KnowledgeScreenLayout(
+        header = {
         if (rootCatalogue) {
             Surface(color = DikoraPalette.ForestGreen, shape = RoundedCornerShape(bottomStart = 14.dp, bottomEnd = 14.dp)) {
                 Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -667,6 +725,8 @@ fun KnowledgeScreen(
                 onRetry = { editingCollection = null; collectionEditorOpen = true }
             )
         }
+        },
+        filters = {
         if (selectedEntry == null && selectedCollectionId == null && (!rootCatalogue || searchPanelOpen)) {
             OutlinedTextField(
                 value = query,
@@ -717,7 +777,7 @@ fun KnowledgeScreen(
                     enabled = personalWarning == null,
                     label = { Text(if (personalWarning == null) "Недавно просмотренные" else "История чтения недоступна") }
                 )
-                FilterChip(selected = false, onClick = { readingQueueOpen = true }, enabled = personalWarning == null, label = { Text("К чтению") })
+                FilterChip(selected = false, onClick = { readingQueue = readingQueue.show(selectedRegion != null) }, enabled = !articleNavigationInProgress, label = { Text("К чтению") })
                 Box {
                     FilterChip(selected = sourceFilter != KnowledgeSourceFilter.ALL,
                         onClick = { sourceMenu = true }, label = { Text(sourceFilter.label) })
@@ -733,6 +793,7 @@ fun KnowledgeScreen(
                 FilterChip(selected = showAdvancedFilters, onClick = { showAdvancedFilters = !showAdvancedFilters }, label = { Text(if (showAdvancedFilters) "Скрыть фильтры" else "Фильтры") })
             }
             if (showAdvancedFilters) {
+                KnowledgeDialogContent {
                 Row(
                     Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = DikoraTokens.pageGutterCompact),
                     horizontalArrangement = Arrangement.spacedBy(4.dp)
@@ -788,6 +849,7 @@ fun KnowledgeScreen(
                     OutlinedTextField(value = seasonQuery, onValueChange = { seasonQuery = it }, modifier = Modifier.fillMaxWidth(), singleLine = true, label = { Text("Сезон / период") }, placeholder = { Text("Сезонные заметки") })
                 }
                 Text("Фильтры региона и сезона ищут только в записанных полях каталога; они не определяют границы или актуальные сроки автоматически.", modifier = Modifier.padding(horizontal = DikoraTokens.pageGutterCompact), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
             }
             if (selectedSection != null || hasActiveFilters) {
                 TextButton(
@@ -800,9 +862,12 @@ fun KnowledgeScreen(
             }
         }
 
+        },
+        body = {
         if (selectedEntry != null) {
             KnowledgeReader(
                 entry = selectedEntry,
+                readerScroll = readerScroll,
                 onAskArticle = if (selectedEntry.article.isArchived || selectedEntry.article.sourceStatus == KnowledgeSourceStatus.WITHDRAWN) null
                     else onAskArticle?.let { ask -> { ask(selectedEntry.article) } },
                 comparisonSelected = selectedEntry.article.id in comparisonIds,
@@ -911,7 +976,15 @@ fun KnowledgeScreen(
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold
                     )
-                    if (searchPending) {
+                    if (unavailablePersonalBrowse) {
+                        KnowledgeBrowseRecovery(
+                            personalUnavailable = true,
+                            busy = browseRetrying,
+                            onRetry = ::reloadBrowse,
+                            onBrowseCatalogue = { favoritesOnly = false; offlineOnly = false; recentOnly = false },
+                            onClearQuery = null,
+                        )
+                    } else if (searchPending) {
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                             CircularProgressIndicator(modifier = Modifier.size(24.dp), strokeWidth = 2.dp)
                             Text("Поиск материалов…", style = MaterialTheme.typography.bodyMedium)
@@ -921,7 +994,7 @@ fun KnowledgeScreen(
                     } else {
                         Text("${visibleEntries.size} материалов", modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
-                    if (!searchPending && !searchFailed && visibleEntries.isEmpty()) {
+                    if (!unavailablePersonalBrowse && !searchPending && !searchFailed && visibleEntries.isEmpty()) {
                         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             KnowledgeEmptyState(if (favoritesOnly && query.isBlank()) "Избранное пока пусто" else "Материалы не найдены")
                             Text("Проверь формулировку запроса, региональные и сезонные поля или выбранные фильтры. Поиск выполняется только по данным, реально сохранённым в каталоге.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -931,6 +1004,10 @@ fun KnowledgeScreen(
                                     TextButton(onClick = { query = suggestion }) { Text(suggestion) }
                                 }
                             }
+                            if (query.isNotBlank()) KnowledgeBrowseRecovery(
+                                personalUnavailable = false, busy = false, onRetry = {}, onBrowseCatalogue = {},
+                                onClearQuery = { query = "" },
+                            )
                             TextButton(onClick = ::resetBrowseState) { Text("Сбросить поиск и фильтры") }
                         }
                     }
@@ -945,7 +1022,7 @@ fun KnowledgeScreen(
                     }
                 }
                 if (showArticleResults) {
-                    items(visibleEntries, key = { "article:${it.article.id}" }) { entry ->
+                    items(if (unavailablePersonalBrowse) emptyList() else visibleEntries, key = { "article:${it.article.id}" }) { entry ->
                         Column {
                         if (compactCards) {
                             TextButton(onClick = { openArticle(entry, followArticleTrail = false) }) {
@@ -1126,9 +1203,11 @@ fun KnowledgeScreen(
                 }
             }
         }
-        SnackbarHost(hostState = snackbar, modifier = Modifier.align(Alignment.CenterHorizontally))
-    }
+        },
+        snackbar = snackbar
+    )
 
+    KnowledgeDialogContent {
     if (collectionEditorOpen) {
         CollectionEditorDialog(
             repository = collectionsRepository,
@@ -1225,6 +1304,30 @@ fun KnowledgeScreen(
             dismissButton = { TextButton(onClick = { deleteCollectionTarget = null }, enabled = !collectionMutationInProgress) { Text("Отмена") } }
         )
     }
+    }
+}
+
+// These deliberately non-inline composition boundaries keep the screen's generated
+// DEX method smaller. Keep state and callbacks in KnowledgeScreen; no extra layout
+// or state owner is introduced. Validate on ART, not only on JVM/Robolectric.
+@Composable
+private fun KnowledgeScreenLayout(
+    header: @Composable () -> Unit,
+    filters: @Composable () -> Unit,
+    body: @Composable ColumnScope.() -> Unit,
+    snackbar: SnackbarHostState
+) {
+    Column(Modifier.fillMaxSize()) {
+        header()
+        filters()
+        body()
+        SnackbarHost(hostState = snackbar, modifier = Modifier.align(Alignment.CenterHorizontally))
+    }
+}
+
+@Composable
+private fun KnowledgeDialogContent(content: @Composable () -> Unit) {
+    content()
 }
 
 @Composable
@@ -1346,7 +1449,7 @@ private fun CollectionLoadFailure(message: String, onRetry: () -> Unit) {
 }
 
 @Composable
-private fun KnowledgeCollectionDetail(
+internal fun KnowledgeCollectionDetail(
     collection: KnowledgeCollection,
     entries: List<KnowledgeEntry>,
     busy: Boolean,
@@ -1360,20 +1463,26 @@ private fun KnowledgeCollectionDetail(
     onReorder: (List<String>) -> Unit
 ) {
     var collectionQuery by rememberSaveable(collection.id) { mutableStateOf("") }
+    // Keep one extra code unit so an overlong paste cannot masquerade as a valid prefix.
+    val queryLimit = 200
+    val queryTooLong = collectionQuery.length > queryLimit
     var collectionFilter by rememberSaveable(collection.id) { mutableStateOf("ALL") }
     val filter = ru.dikora.app.data.knowledge.CollectionBrowseFilter.entries.firstOrNull { it.name == collectionFilter }
         ?: ru.dikora.app.data.knowledge.CollectionBrowseFilter.ALL
-    val overview = remember(collection, entries, collectionQuery, filter) {
-        ru.dikora.app.data.knowledge.browseCollection(collection, entries, collectionQuery, filter)
+    val snapshot = remember(collection.articleIds, entries) {
+        CollectionBrowseSnapshot(collection.articleIds, entries)
     }
-    val entriesById = remember(entries) { entries.groupBy { it.article.id }.mapNotNull { (id, rows) ->
-        rows.distinct().singleOrNull()?.takeIf { id.isNotBlank() && it.personal.articleId == id }?.let { id to it }
-    }.toMap() }
+    val overview = remember(snapshot, collectionQuery, filter) {
+        if (queryTooLong) snapshot.browse("", ru.dikora.app.data.knowledge.CollectionBrowseFilter.ALL).copy(rows = emptyList())
+        else snapshot.browse(collectionQuery, filter)
+    }
+    val canReorder = !queryTooLong && collectionQuery.isBlank() &&
+        filter == ru.dikora.app.data.knowledge.CollectionBrowseFilter.ALL
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = DikoraTokens.pageGutter)) {
         if (!collection.description.isNullOrBlank()) {
             Text(collection.description, modifier = Modifier.padding(top = 10.dp), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        val missingCount = unresolvedCollectionArticleCount(collection, entriesById)
+        val missingCount = snapshot.missingCount
         Text(
             "${collection.articleIds.size} материалов${if (missingCount > 0) " · отсутствуют в каталоге: $missingCount" else ""}",
             modifier = Modifier.padding(top = 8.dp), style = MaterialTheme.typography.labelMedium,
@@ -1394,20 +1503,29 @@ private fun KnowledgeCollectionDetail(
         }
         Text("Доступных: ${overview.available} · не открывали: ${overview.unopened} · требуют внимания: ${overview.attention}",
             style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(vertical = 6.dp))
-        OutlinedTextField(collectionQuery, { collectionQuery = it.take(200) }, label = { Text("Поиск внутри подборки") },
-            singleLine = true, modifier = Modifier.fillMaxWidth())
+        OutlinedTextField(
+            value = collectionQuery,
+            onValueChange = { collectionQuery = it.take(queryLimit + 1) },
+            label = { Text("Поиск внутри подборки") },
+            isError = queryTooLong,
+            supportingText = if (queryTooLong) {
+                { Text("Сократите запрос до $queryLimit символов.", Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
+            } else null,
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth()
+        )
         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             ru.dikora.app.data.knowledge.CollectionBrowseFilter.entries.forEach { option ->
                 FilterChip(selected = filter == option, onClick = { collectionFilter = option.name }, label = { Text(option.label) })
             }
         }
         Text("Показано: ${overview.rows.size} из ${collection.articleIds.size}", style = MaterialTheme.typography.bodySmall)
-        if (collectionQuery.isNotBlank() || filter != ru.dikora.app.data.knowledge.CollectionBrowseFilter.ALL) {
+        if (!canReorder) {
             Text("Для изменения порядка сбросьте поиск и фильтр.", style = MaterialTheme.typography.bodySmall)
         }
         if (collection.articleIds.isEmpty()) {
             KnowledgeEmptyState("В подборке пока нет материалов")
-        } else if (overview.rows.isEmpty()) {
+        } else if (overview.rows.isEmpty() && !queryTooLong) {
             KnowledgeEmptyState("Нет материалов по выбранному фильтру")
         } else {
             overview.rows.forEach { row ->
@@ -1416,18 +1534,14 @@ private fun KnowledgeCollectionDetail(
                 CollectionArticleRow(
                     index = index,
                     articleId = articleId,
-                    entry = when (val resolution = resolveCollectionArticle(articleId, entriesById)) {
-                        is KnowledgeCollectionArticleResolution.Available -> resolution.entry
-                        is KnowledgeCollectionArticleResolution.Archived -> resolution.entry
-                        is KnowledgeCollectionArticleResolution.Missing -> null
-                    },
+                    entry = row.entry,
                     count = collection.articleIds.size,
                     busy = busy,
-                    canReorder = collectionQuery.isBlank() && filter == ru.dikora.app.data.knowledge.CollectionBrowseFilter.ALL,
+                    canReorder = canReorder,
                     onOpen = { entry -> onOpenArticle(entry) },
                     onRemove = { onRemoveArticle(articleId) },
                     onMove = { offset ->
-                        if (collectionQuery.isBlank() && filter == ru.dikora.app.data.knowledge.CollectionBrowseFilter.ALL) {
+                        if (canReorder) {
                             moveCollectionArticle(collection.articleIds, index, offset)?.let(onReorder)
                         }
                     }
@@ -1981,6 +2095,7 @@ private fun TextStyle.scaledKnowledgeText(percent: Int): TextStyle {
 @Composable
 private fun KnowledgeReader(
     entry: KnowledgeEntry,
+    readerScroll: androidx.compose.foundation.ScrollState,
     onAskArticle: (() -> Unit)?,
     comparisonSelected: Boolean,
     comparisonCount: Int,
@@ -2021,7 +2136,6 @@ private fun KnowledgeReader(
     var sourceOpenError by remember(entry.article.id) { mutableStateOf(false) }
     val uriHandler = LocalUriHandler.current
     val article = entry.article
-    val readerScroll = androidx.compose.runtime.key(article.id) { rememberScrollState() }
     Column(Modifier.fillMaxSize().verticalScroll(readerScroll).padding(horizontal = DikoraTokens.pageGutter)) {
         article.imageAssetPath?.let { path ->
             if (article.category in setOf(KnowledgeCategory.FUNGI, KnowledgeCategory.PLANTS, KnowledgeCategory.REPTILES)) {
@@ -2366,10 +2480,14 @@ internal fun KnowledgeAssetImage(articleId: String, path: String, modifier: Modi
 }
 
 @Composable
-private fun KnowledgeReviewedThumbnail(path: String, modifier: Modifier = Modifier) {
+private fun KnowledgeReviewedThumbnail(
+    path: String,
+    modifier: Modifier = Modifier,
+    imageDescription: String? = "Иллюстрация к материалу"
+) {
     DikoraAssetImage(
         assetPath = path,
-        contentDescription = "Иллюстрация к материалу",
+        contentDescription = imageDescription,
         modifier = modifier,
         contentScale = ContentScale.Fit,
         shape = DikoraTokens.subtleRadius,
@@ -2455,7 +2573,13 @@ private fun KnowledgeGalleryContent(articleId: String, title: String, primary: S
     TextButton(onClick = { selected = 0; expanded = true }) { Text("Фотогалерея · ${photos.size}") }
     if (photos.size > 1) Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(5.dp)) {
         photos.take(4).forEachIndexed { index, photo ->
-            KnowledgeReviewedThumbnail(photo.path, Modifier.size(width = 72.dp, height = 60.dp).clickable { selected = index; expanded = true })
+            KnowledgeReviewedThumbnail(
+                path = photo.path,
+                modifier = Modifier.size(width = 72.dp, height = 60.dp)
+                    .semantics { contentDescription = "Открыть фотографию ${index + 1} из ${photos.size}" }
+                    .clickable(role = androidx.compose.ui.semantics.Role.Button) { selected = index; expanded = true },
+                imageDescription = null
+            )
         }
     }
     PhotoAttribution(photos.first())

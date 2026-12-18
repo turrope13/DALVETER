@@ -3,16 +3,21 @@ package ru.dikora.app.data.backup
 import android.util.AtomicFile
 import java.io.File
 import java.io.IOException
+import java.nio.file.Files
+import java.nio.file.LinkOption
 import java.util.UUID
 
 /** Single-process journal foundation. Not a writer barrier or restore authorization. */
 internal class RestoreOperationJournal(private val directory: File) {
     internal fun storageRoot() = checkedRestoreRoot(directory)
-    private val file = AtomicFile(File(directory, "restore-operation.state"))
+    private val file = AtomicFile(File(directory, FILE_NAME))
 
     data class Record(val id: UUID, val state: RestoreJournalPhase)
 
     fun read(): Record? = synchronized(lock) { readLocked() }
+
+    /** Authorization must never normalize or overlook an interrupted journal write. */
+    fun readForRecovery(): Record? = synchronized(lock) { readLocked(rejectPending = true) }
 
     fun begin(): Record = synchronized(lock) {
         val previous = readLocked()
@@ -26,22 +31,30 @@ internal class RestoreOperationJournal(private val directory: File) {
         expected.copy(state = next).also { persist(it) }
     }
 
-    private fun readLocked(): Record? {
-        // AtomicFile may discard an unfinished .new file during openRead.
-        // Without a committed base or legacy backup, its presence is ambiguous.
-        val base = file.baseFile
-        validateJournalPaths()
-        if (!base.exists() && !File(base.path + ".bak").exists() && File(base.path + ".new").exists()) {
-            throw IOException("Uncommitted restore journal")
+    fun transitionForRecovery(expected: Record, next: RestoreJournalPhase): Record = synchronized(lock) {
+        check(readLocked(rejectPending = true) == expected) { "Stale restore operation" }
+        check(expected.state.canTransitionTo(next)) { "Invalid restore transition" }
+        expected.copy(state = next).also { persist(it) }
+    }
+
+    private fun readLocked(rejectPending: Boolean = false): Record? {
+        val root = directory.toPath()
+        val paths = inspectRestoreJournalPaths(root)
+        if (paths.base && paths.backup) {
+            throw RestoreJournalReadException(RestoreJournalProblem.CONFLICTING_RECORDS, "Conflicting restore journal records")
         }
-        val input = try {
-            file.openRead()
-        } catch (e: java.io.FileNotFoundException) {
-            if (file.baseFile.exists() || File(file.baseFile.path + ".bak").exists() ||
-                File(file.baseFile.path + ".new").exists()) throw e
-            return null
+        if (paths.pending && (rejectPending || (!paths.base && !paths.backup))) {
+            throw RestoreJournalReadException(RestoreJournalProblem.UNCOMMITTED_RECORD, "Uncommitted restore journal")
         }
-        val bytes = input.use {
+
+        // AtomicFile.openRead() can rename a legacy backup and delete a pending write.
+        // Read only the authoritative record here; only explicit writes may normalize files.
+        val source = when {
+            paths.base -> root.resolve(FILE_NAME)
+            paths.backup -> root.resolve("$FILE_NAME.bak")
+            else -> return null
+        }
+        val bytes = Files.newInputStream(source, LinkOption.NOFOLLOW_LINKS).use {
             val buffer = ByteArray(257)
             var size = 0
             while (size < buffer.size) {
@@ -50,30 +63,24 @@ internal class RestoreOperationJournal(private val directory: File) {
                 if (count == 0) throw IOException("Journal read stalled")
                 size += count
             }
-            if (size > 256) throw IOException("Journal too large")
+            if (size > 256) throw RestoreJournalReadException(RestoreJournalProblem.INVALID_RECORD, "Journal too large")
             buffer.copyOf(size)
         }
         val fields = bytes.toString(Charsets.UTF_8).split('|')
-        if (fields.size != 3 || fields[0] != "1") throw IOException("Invalid restore journal")
+        if (fields.size != 3 || fields[0] != "1") throw RestoreJournalReadException(RestoreJournalProblem.INVALID_RECORD, "Invalid restore journal")
         return try {
             val id = UUID.fromString(fields[1])
-            if (id.toString() != fields[1]) throw IOException("Noncanonical restore identifier")
+            if (id.toString() != fields[1]) throw RestoreJournalReadException(RestoreJournalProblem.INVALID_RECORD, "Noncanonical restore identifier")
             Record(id, RestoreJournalPhase.valueOf(fields[2]))
         } catch (e: IllegalArgumentException) {
-            throw IOException("Invalid restore journal", e)
+            throw RestoreJournalReadException(RestoreJournalProblem.INVALID_RECORD, "Invalid restore journal", e)
         }
     }
 
     private fun validateJournalPaths() {
-        val noFollow = java.nio.file.LinkOption.NOFOLLOW_LINKS
-        val root = directory.toPath()
-        val files = listOf(file.baseFile, File(file.baseFile.path + ".bak"), File(file.baseFile.path + ".new"))
-        if (java.nio.file.Files.exists(root, noFollow) && !java.nio.file.Files.isDirectory(root, noFollow))
-            throw IOException("Invalid restore journal directory")
-        for (candidate in files) {
-            val path = candidate.toPath()
-            if (java.nio.file.Files.exists(path, noFollow) && !java.nio.file.Files.isRegularFile(path, noFollow))
-                throw IOException("Invalid restore journal file")
+        val paths = inspectRestoreJournalPaths(directory.toPath())
+        if (paths.base && paths.backup) {
+            throw IOException("Conflicting restore journal records")
         }
     }
 
@@ -92,6 +99,7 @@ internal class RestoreOperationJournal(private val directory: File) {
     }
 
     private companion object {
+        const val FILE_NAME = "restore-operation.state"
         val lock = Any()
     }
 }

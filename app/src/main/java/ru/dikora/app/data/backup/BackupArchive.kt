@@ -15,9 +15,11 @@ import org.json.JSONException
 import org.json.JSONObject
 import ru.dikora.app.data.LocalStore
 import ru.dikora.app.data.PlaceLoadResult
+import ru.dikora.app.data.PlaceUpdateResult
 import ru.dikora.app.data.PlaceVisitLoadResult
 import ru.dikora.app.data.PlaceVisitStore
 import ru.dikora.app.data.gear.GearLoadResult
+import ru.dikora.app.data.gear.GearUpdateResult
 import ru.dikora.app.data.gear.GearMaintenanceLoadResult
 import ru.dikora.app.data.gear.GearFavoriteStore
 import ru.dikora.app.data.gear.GearMaintenanceStore
@@ -29,6 +31,7 @@ import ru.dikora.app.data.journal.SharedPreferencesJournalGearStorage
 import ru.dikora.app.data.planner.PlannerGearPreparationLoadResult
 import ru.dikora.app.data.planner.PlannerGearPreparationStore
 import ru.dikora.app.data.planner.PlannerLoadResult
+import ru.dikora.app.data.planner.PlannerUpdateResult
 import ru.dikora.app.data.planner.PlannerTripLinksLoadResult
 import ru.dikora.app.data.planner.PlannerTripLinksStore
 import ru.dikora.app.data.planner.SharedPreferencesPlannerStorage
@@ -37,17 +40,22 @@ import ru.dikora.app.data.planner.PlannerFavoriteStore
 import ru.dikora.app.data.knowledge.CollectionLoadResult
 import ru.dikora.app.data.knowledge.KnowledgeCatalogLoadResult
 import ru.dikora.app.data.knowledge.KnowledgePersonalLoadResult
+import ru.dikora.app.data.knowledge.KnowledgeWriteResult
 import ru.dikora.app.data.knowledge.KnowledgeSearchHistoryStore
 import ru.dikora.app.data.knowledge.SharedPreferencesKnowledgeCatalogStorage
 import ru.dikora.app.data.knowledge.SharedPreferencesKnowledgeCollectionStorage
 import ru.dikora.app.data.knowledge.SharedPreferencesKnowledgePersonalStorage
 import ru.dikora.app.data.weather.WeatherLoadResult
+import ru.dikora.app.data.weather.WeatherWriteResult
 import ru.dikora.app.data.weather.SharedPreferencesWeatherStorage
 import ru.dikora.app.data.safety.SafetyLoadResult
+import ru.dikora.app.data.safety.SafetyWriteResult
 import ru.dikora.app.data.safety.SharedPreferencesSafetyStorage
 import ru.dikora.app.data.community.CommunityLoadResult
+import ru.dikora.app.data.community.CommunityWriteResult
 import ru.dikora.app.data.community.SharedPreferencesCommunityStorage
 import ru.dikora.app.data.ai.AiLoadResult
+import ru.dikora.app.data.ai.AiWriteResult
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import ru.dikora.app.data.weather.WeatherSnapshot
@@ -325,6 +333,11 @@ class BackupArchiveManager(private val context: Context) {
         val checkCancellation = { operationJob?.ensureActive(); Unit }
         checkCancellation()
         val sources = mutableListOf<BackupSource>()
+        var remainingPhotoBytes = MAX_TOTAL_BYTES
+        fun capturePhoto(module: String, mediaId: String, ownerId: String, name: String, file: File, mime: String?) {
+            remainingPhotoBytes -= addPhoto(sources, module, mediaId, ownerId, name, file, mime,
+                remainingPhotoBytes, checkCancellation)
+        }
         val counts = linkedMapOf<String, Int>()
         val warnings = mutableListOf(
             "Источники читаются последовательно: приложение пока не имеет общего lock для всех локальных writers.",
@@ -400,7 +413,7 @@ class BackupArchiveManager(private val context: Context) {
         photos.forEach { photo ->
             require(photo.outingId in liveOutingIds) { "Фото JOURNAL ссылается на отсутствующий выезд ${photo.outingId}." }
             val file = safeChild(File(context.filesDir, "journal_photos"), photo.localFileName)
-            addPhoto(sources, "JOURNAL", photo.id, photo.outingId, photo.localFileName, file, photo.mimeType)
+            capturePhoto("JOURNAL", photo.id, photo.outingId, photo.localFileName, file, photo.mimeType)
             journal.getJSONArray("photos").put(JSONObject().put("id", photo.id).put("outingId", photo.outingId)
                 .put("eventId", photo.eventId ?: JSONObject.NULL).put("archivePath", sources.last().path)
                 .put("mimeType", sources.last().expectedMime ?: photo.mimeType).put("addedAt", photo.addedAt))
@@ -429,7 +442,7 @@ class BackupArchiveManager(private val context: Context) {
                     val name = names.optString(n).takeIf(String::isNotBlank) ?: throw JSONException("MAP photo filename is invalid.")
                     placePhotoNames += name
                     val file = safeChild(File(context.filesDir, "places/photos"), name)
-                    addPhoto(sources, "MAP", "${id}#photo-$n", id, name, file, null)
+                    capturePhoto("MAP", "${id}#photo-$n", id, name, file, null)
                 }
             }
         }
@@ -462,7 +475,7 @@ class BackupArchiveManager(private val context: Context) {
             require(gearItemIds.add(id)) { "GEAR contains duplicate item ID $id." }
             val name = item.optString("photoFileName").takeIf(String::isNotBlank) ?: continue
             gearPhotoNames += name
-            addPhoto(sources, "GEAR", id, id, name, safeChild(File(context.filesDir, "gear_photos"), name), null)
+            capturePhoto("GEAR", id, id, name, safeChild(File(context.filesDir, "gear_photos"), name), null)
         }
         val kits = gearSnapshot?.optJSONArray("kits") ?: JSONArray()
         val maintenance = rawArray(maintenancePrefs.all["events_v1"])
@@ -514,7 +527,7 @@ class BackupArchiveManager(private val context: Context) {
             val name = row.optString("photoFileName").takeIf(String::isNotBlank) ?: continue
             val id = requiredString(row, "id")
             weatherPhotoNames += name
-            addPhoto(sources, "WEATHER", id, id, name, safeChild(File(context.filesDir, "weather/photos"), name), null)
+            capturePhoto("WEATHER", id, id, name, safeChild(File(context.filesDir, "weather/photos"), name), null)
         }
         warnAboutUnreferencedMedia(warnings, "WEATHER", File(context.filesDir, "weather/photos"), weatherPhotoNames)
         val locations = weatherRoot?.optJSONArray("locations")?.length() ?: 0
@@ -541,7 +554,7 @@ class BackupArchiveManager(private val context: Context) {
             profileRow.optString("avatarFileName").takeIf(String::isNotBlank)?.let { name ->
                 communityPhotoNames += name
                 val id = profileRow.optString("id").ifBlank { "local-community-profile" }
-                addPhoto(sources, "COMMUNITY", "$id#avatar", id, name, safeChild(File(context.filesDir, "community_media"), name), null)
+                capturePhoto("COMMUNITY", "$id#avatar", id, name, safeChild(File(context.filesDir, "community_media"), name), null)
             }
         }
         val drafts = communityRoot?.optJSONArray("drafts") ?: JSONArray()
@@ -552,7 +565,7 @@ class BackupArchiveManager(private val context: Context) {
             for (n in 0 until names.length()) {
                 val name = names.optString(n).takeIf(String::isNotBlank) ?: throw JSONException("COMMUNITY photo filename is invalid.")
                 communityPhotoNames += name
-                addPhoto(sources, "COMMUNITY", "$id#photo-$n", id, name, safeChild(File(context.filesDir, "community_media"), name), null)
+                capturePhoto("COMMUNITY", "$id#photo-$n", id, name, safeChild(File(context.filesDir, "community_media"), name), null)
             }
         }
         warnAboutUnreferencedMedia(warnings, "COMMUNITY", File(context.filesDir, "community_media"), communityPhotoNames)
@@ -716,9 +729,8 @@ class BackupArchiveManager(private val context: Context) {
 
     suspend fun validate(uri: Uri): BackupValidationReport = withContext(Dispatchers.IO) {
         val operationJob = currentCoroutineContext()[Job]
-        val input = context.contentResolver.openInputStream(uri)
-            ?: return@withContext invalid("Выбранный архив больше недоступен через SAF.")
-        input.use { validate(it) { operationJob?.ensureActive(); Unit } }
+        val checkCancellation = { operationJob?.ensureActive(); Unit }
+        withSelectedBackup(context.contentResolver, uri, checkCancellation) { validate(it, checkCancellation) }
     }
 
     fun assessRestoreSafety(report: BackupValidationReport): PortableRestorePlan {
@@ -737,60 +749,47 @@ class BackupArchiveManager(private val context: Context) {
     }
 
     suspend fun restore(uri: Uri, mode: BackupRestoreMode): Result<BackupRestoreOutcome> = withContext(Dispatchers.IO) {
-        val stream = context.contentResolver.openInputStream(uri)
-            ?: return@withContext Result.failure(IOException("Не удалось открыть файл архива через SAF."))
-        stream.use { restore(it, mode) }
+        val operationJob = currentCoroutineContext()[Job]
+        val checkCancellation = { operationJob?.ensureActive(); Unit }
+        try {
+            withSelectedBackup(context.contentResolver, uri, checkCancellation) { restore(it, mode) }
+        } catch (error: BackupDocumentAccessException) {
+            checkCancellation()
+            Result.failure(error)
+        }
     }
 
     suspend fun restore(input: InputStream, mode: BackupRestoreMode): Result<BackupRestoreOutcome> = withContext(Dispatchers.IO) {
         globalOperationLock.withLock {
             val operationJob = currentCoroutineContext()[Job]
-            val stagingDir = try {
-                java.nio.file.Files.createTempDirectory(context.cacheDir.toPath(), "restore-staging-").toFile()
-            } catch (e: IOException) {
-                return@withContext Result.failure(IOException("Не удалось создать временный каталог восстановления.", e))
+            // Public restore is fail-closed. Inspect the stream without staging a second copy
+            // of the user's archive; keep the existing restore-specific physical byte cap.
+            val report: BackupValidationReport = try {
+                validateWithPhysicalLimit(input, MAX_ARCHIVE_STREAM_BYTES) { operationJob?.ensureActive() }
+            } catch (c: CancellationException) {
+                throw c
+            } catch (e: Exception) {
+                return@withContext Result.failure(IllegalStateException("Сбой проверки архива: ${e.message}", e))
             }
-            val stagingFile = File(stagingDir, "snapshot.dikora")
-            try {
-                try {
-                    spoolBoundedStream(input, stagingFile, maxBytes = MAX_ARCHIVE_STREAM_BYTES) {
-                        operationJob?.ensureActive()
-                    }
-                } catch (c: CancellationException) {
-                    throw c
-                } catch (e: Exception) {
-                    return@withContext Result.failure(IOException("Не удалось прочитать архив: ${e.message}", e))
-                }
+            operationJob?.ensureActive()
 
-                val report: BackupValidationReport = try {
-                    FileInputStream(stagingFile).use { validate(it) { operationJob?.ensureActive() } }
-                } catch (c: CancellationException) {
-                    throw c
-                } catch (e: Exception) {
-                    return@withContext Result.failure(IllegalStateException("Сбой проверки архива: ${e.message}", e))
-                }
+            if (report.status == BackupValidationStatus.INVALID || report.status == BackupValidationStatus.UNSUPPORTED_VERSION) {
+                val err = report.errors.firstOrNull() ?: "Архив повреждён или имеет неподдерживаемую версию."
+                return@withContext Result.failure(IllegalStateException("Восстановление заблокировано: $err"))
+            }
 
-                if (report.status == BackupValidationStatus.INVALID || report.status == BackupValidationStatus.UNSUPPORTED_VERSION) {
-                    val err = report.errors.firstOrNull() ?: "Архив повреждён или имеет неподдерживаемую версию."
-                    return@withContext Result.failure(IllegalStateException("Восстановление заблокировано: $err"))
-                }
-
-                val gatePlan = assessRestoreSafety(report)
-                if (gatePlan.status != PortableDataStatus.COMPLETE) {
-                    val reasons = gatePlan.reasons.joinToString("; ")
-                    return@withContext Result.failure(
-                        IllegalStateException("Восстановление временно заблокировано шлюзом безопасности: $reasons. Восстановление заблокировано для защиты данных пользователей до реализации доказуемой транзакционности.")
-                    )
-                }
-
-                // Under Option 2, restoration is fail-closed blocked at domain/data layer
+            val gatePlan = assessRestoreSafety(report)
+            if (gatePlan.status != PortableDataStatus.COMPLETE) {
+                val reasons = gatePlan.reasons.joinToString("; ")
                 return@withContext Result.failure(
-                    IllegalStateException("Восстановление временно заблокировано: доказуемая транзакционность и изолированный откат для гетерогенных хранилищ (Room + SharedPreferences) не подтверждены. Все хранилища сохранены без изменений.")
+                    IllegalStateException("Восстановление временно заблокировано шлюзом безопасности: $reasons. Восстановление заблокировано для защиты данных пользователей до реализации доказуемой транзакционности.")
                 )
-            } finally {
-                stagingFile.delete()
-                stagingDir.delete()
             }
+
+            // Under Option 2, restoration is fail-closed blocked at domain/data layer
+            return@withContext Result.failure(
+                IllegalStateException("Восстановление временно заблокировано: доказуемая транзакционность и изолированный откат для гетерогенных хранилищ (Room + SharedPreferences) не подтверждены. Все хранилища сохранены без изменений.")
+            )
         }
     }
 
@@ -1000,8 +999,11 @@ class BackupArchiveManager(private val context: Context) {
                     val newPlaces = incomingPlaces.filter { it.id !in existingIds }
                     existing + newPlaces
                 }
-                store.updatePlaces { finalPlaces }
-                placesCount = incomingPlaces.size
+                when (val write = store.updatePlaces { finalPlaces }) {
+                    is PlaceUpdateResult.Updated -> placesCount = incomingPlaces.size
+                    is PlaceUpdateResult.Rejected -> throw IOException("Запись MAP отклонена: ${write.message}")
+                    is PlaceUpdateResult.WriteFailed -> throw IOException("Запись MAP не подтверждена: ${write.message}")
+                }
 
                 val viewportObj = mapObj.optJSONObject("stores")?.optJSONObject("dikora_map_viewport_v1")
                 if (viewportObj != null) {
@@ -1092,9 +1094,14 @@ class BackupArchiveManager(private val context: Context) {
                         val mergedKits = existing.kits + incomingKits.filter { it.id !in existingKitIds }
                         GearSnapshot(mergedItems, mergedKits)
                     }
-                    gearStorage.update { finalSnapshot }
-                    gearItemsCount = incomingItems.size
-                    gearKitsCount = incomingKits.size
+                    when (val write = gearStorage.update { finalSnapshot }) {
+                        is GearUpdateResult.Updated -> {
+                            gearItemsCount = incomingItems.size
+                            gearKitsCount = incomingKits.size
+                        }
+                        is GearUpdateResult.Rejected -> throw IOException("Запись GEAR отклонена: ${write.message}")
+                        is GearUpdateResult.WriteFailed -> throw IOException("Запись GEAR не подтверждена: ${write.message}")
+                    }
                 }
 
                 val maintObj = gearObj.optJSONObject("stores")?.optJSONObject("dikora_gear_maintenance")
@@ -1194,8 +1201,11 @@ class BackupArchiveManager(private val context: Context) {
                         val existingIds = existing.map { it.id }.toSet()
                         existing + incomingPlans.filter { it.id !in existingIds }
                     }
-                    plannerStorage.update { finalPlans }
-                    plansCount = incomingPlans.size
+                    when (val write = plannerStorage.update { finalPlans }) {
+                        is PlannerUpdateResult.Updated -> plansCount = incomingPlans.size
+                        is PlannerUpdateResult.Rejected -> throw IOException("Запись PLANNER отклонена: ${write.message}")
+                        is PlannerUpdateResult.WriteFailed -> throw IOException("Запись PLANNER не подтверждена: ${write.message}")
+                    }
                 }
 
                 val planFavsVal = planObj.optJSONObject("stores")?.optJSONObject("dikora_planner_favorites")?.optJSONObject("favorite_plan_ids_v1")?.optString("value")
@@ -1420,7 +1430,7 @@ class BackupArchiveManager(private val context: Context) {
                         incomingObservations.add(WeatherObservation(id, obsAt, locName, mapPlaceId, outingId, kind, temp, feels, windSpeed, windDir, precip, cloud, press, humid, vis, comment, pfn, isFav, createdAt, updatedAt))
                     }
 
-                    weatherStorage.update { existing ->
+                    val write = weatherStorage.update { existing ->
                         if (mode == BackupRestoreMode.FULL_REPLACE) {
                             WeatherSnapshot(incomingLocations, incomingObservations, emptyList())
                         } else {
@@ -1431,8 +1441,13 @@ class BackupArchiveManager(private val context: Context) {
                             WeatherSnapshot(mergedLocs, mergedObs, existing.forecasts)
                         }
                     }
-                    weatherLocationsCount = incomingLocations.size
-                    weatherObservationsCount = incomingObservations.size
+                    when (write) {
+                        is WeatherWriteResult.Updated -> {
+                                weatherLocationsCount = incomingLocations.size
+                                weatherObservationsCount = incomingObservations.size
+                            }
+                        is WeatherWriteResult.Failure -> throw IOException("Запись WEATHER не подтверждена: ${write.message}")
+                    }
                 }
             } catch (e: Exception) {
                 warnings.add("Ошибка восстановления погоды: ${e.message}")
@@ -1497,7 +1512,7 @@ class BackupArchiveManager(private val context: Context) {
                         incomingChecklists.add(SafetyChecklistGroup(kind, items))
                     }
 
-                    safetyStorage.update { existing ->
+                    val write = safetyStorage.update { existing ->
                         if (mode == BackupRestoreMode.FULL_REPLACE) {
                             SafetySnapshot(incomingPlans, incomingContacts, if (incomingChecklists.size == SafetyChecklistKind.entries.size) incomingChecklists else existing.checklists)
                         } else {
@@ -1508,8 +1523,13 @@ class BackupArchiveManager(private val context: Context) {
                             SafetySnapshot(mergedPlans, mergedContacts, existing.checklists)
                         }
                     }
-                    safetyPlansCount = incomingPlans.size
-                    safetyContactsCount = incomingContacts.size
+                    when (write) {
+                        is SafetyWriteResult.Success -> {
+                                safetyPlansCount = incomingPlans.size
+                                safetyContactsCount = incomingContacts.size
+                            }
+                        is SafetyWriteResult.Failure -> throw IOException("Запись SAFETY не подтверждена: ${write.message}")
+                    }
                 }
             } catch (e: Exception) {
                 warnings.add("Ошибка восстановления безопасности: ${e.message}")
@@ -1562,7 +1582,7 @@ class BackupArchiveManager(private val context: Context) {
                         incomingDrafts.add(CommunityDraft(id, title, body, type, photoNames, tags, happenedAt, outingId, mapPlaceId, gearItemId, gearKitId, knId, wObsId, region, pDisc, vis, status, photoConf, coordConf, sPostId, createdAt, updatedAt))
                     }
 
-                    communityStorage.update { existing ->
+                    val write = communityStorage.update { existing ->
                         if (mode == BackupRestoreMode.FULL_REPLACE) {
                             val incomingProfile = incomingJson.optJSONObject("profile")?.let { po ->
                                 CommunityProfile(
@@ -1583,7 +1603,10 @@ class BackupArchiveManager(private val context: Context) {
                             CommunitySnapshot(existing.profile, mergedDrafts, existing.settings)
                         }
                     }
-                    communityDraftsCount = incomingDrafts.size
+                    when (write) {
+                        is CommunityWriteResult.Saved -> communityDraftsCount = incomingDrafts.size
+                        is CommunityWriteResult.Failure -> throw IOException("Запись COMMUNITY не подтверждена: ${write.message}")
+                    }
                 }
             } catch (e: Exception) {
                 warnings.add("Ошибка восстановления сообщества: ${e.message}")
@@ -1622,7 +1645,7 @@ class BackupArchiveManager(private val context: Context) {
                         incomingConversations.add(AiConversation(id, title, createdAt, updatedAt, messages = messages))
                     }
 
-                    aiStorage.update { existing ->
+                    val write = aiStorage.update { existing ->
                         if (mode == BackupRestoreMode.FULL_REPLACE) {
                             AiSnapshot(incomingConversations, existing.preferences)
                         } else {
@@ -1631,7 +1654,10 @@ class BackupArchiveManager(private val context: Context) {
                             AiSnapshot(merged, existing.preferences)
                         }
                     }
-                    aiConversationsCount = incomingConversations.size
+                    when (write) {
+                        is AiWriteResult.Saved -> aiConversationsCount = incomingConversations.size
+                        is AiWriteResult.Failure -> throw IOException("Запись INTELLIGENCE не подтверждена: ${write.message}")
+                    }
                 }
             } catch (e: Exception) {
                 warnings.add("Ошибка восстановления интеллекта: ${e.message}")
@@ -1659,14 +1685,17 @@ class BackupArchiveManager(private val context: Context) {
                         incomingRecords.add(KnowledgePersonalRecord(artId, isFav, note, isSaved, lastViewed))
                     }
                     val personalStorage = SharedPreferencesKnowledgePersonalStorage(context)
-                    personalStorage.update { existing ->
+                    val write = personalStorage.update { existing ->
                         if (mode == BackupRestoreMode.FULL_REPLACE) incomingRecords
                         else {
                             val existingArtIds = existing.map { it.articleId }.toSet()
                             existing + incomingRecords.filter { it.articleId !in existingArtIds }
                         }
                     }
-                    knowledgeRecordsCount = incomingRecords.size
+                    when (write) {
+                        KnowledgeWriteResult.Updated -> knowledgeRecordsCount = incomingRecords.size
+                        is KnowledgeWriteResult.Failure -> throw IOException("Запись KNOWLEDGE не подтверждена: ${write.message}")
+                    }
                 }
 
                 val colVal = kObj.optJSONObject("stores")?.optJSONObject("dikora_knowledge_collections")?.optJSONObject("collections_v1")?.optString("value")
@@ -1796,8 +1825,13 @@ class BackupArchiveManager(private val context: Context) {
         )
     }
 
-    fun validate(input: InputStream, checkCancellation: () -> Unit = {}): BackupValidationReport {
-        val audit = ZipSecurityAuditor.audit(input, checkCancellation)
+    fun validate(input: InputStream, checkCancellation: () -> Unit = {}): BackupValidationReport =
+        validateWithPhysicalLimit(input, MAX_ARCHIVE_PHYSICAL_BYTES, checkCancellation)
+
+    private fun validateWithPhysicalLimit(
+        input: InputStream, maxPhysicalBytes: Long, checkCancellation: () -> Unit
+    ): BackupValidationReport {
+        val audit = ZipSecurityAuditor.audit(input, maxPhysicalBytes, checkCancellation)
         if (!audit.success) {
             return invalid(
                 audit.errors.firstOrNull() ?: "Архив повреждён или не соответствует формату.",
@@ -2073,13 +2107,17 @@ class BackupArchiveManager(private val context: Context) {
                 else -> runCatching { BackupConsistencyStatus.valueOf(it) }.getOrDefault(BackupConsistencyStatus.UNKNOWN)
             }
         } ?: BackupConsistencyStatus.BEST_EFFORT
-        val manifestCoverage = root.optString("coverage").takeIf(String::isNotBlank)?.let {
-            runCatching { PortableDataStatus.valueOf(it) }.getOrDefault(completeness)
-        } ?: completeness
-        val complete = completeness == PortableDataStatus.COMPLETE && manifestConsistency == BackupConsistencyStatus.CONSISTENT && root.optBoolean("complete", false)
-        val status = if (complete && warnings.isEmpty()) BackupValidationStatus.VALID else BackupValidationStatus.VALID_WITH_WARNINGS
+        val declaredCoverage = (root.opt("coverage") as? String)?.let { raw ->
+            PortableDataStatus.entries.firstOrNull { it.name == raw }
+        }
+        val unrecognisedCoverage = root.has("coverage") && declaredCoverage == null
+        val manifestCoverage = declaredCoverage ?: if (unrecognisedCoverage) PortableDataStatus.PARTIAL else completeness
+        val complete = completeness == PortableDataStatus.COMPLETE &&
+            manifestCoverage == PortableDataStatus.COMPLETE &&
+            manifestConsistency == BackupConsistencyStatus.CONSISTENT && root.optBoolean("complete", false)
         val mediaFinalStatus = if (audit.mediaStatus == BackupVerificationStatus.NOT_VERIFIED) BackupVerificationStatus.NOT_VERIFIED else BackupVerificationStatus.VALID
         val overallStatus = if (complete && warnings.isEmpty() && mediaFinalStatus == BackupVerificationStatus.VALID) BackupVerificationStatus.VALID else BackupVerificationStatus.PARTIAL
+        val status = if (overallStatus == BackupVerificationStatus.VALID) BackupValidationStatus.VALID else BackupValidationStatus.VALID_WITH_WARNINGS
 
         val computedReadiness = if (status == BackupValidationStatus.INVALID) {
             BackupRestoreReadiness.BLOCKED
@@ -2098,7 +2136,13 @@ class BackupArchiveManager(private val context: Context) {
             entryCount = actual.size,
             totalBytes = totalBytes,
             photoCount = photoCount,
-            warnings = warnings + if (!complete) listOf("Архив помечен как PARTIAL/best-effort; полное восстановление недоступно.") else emptyList(),
+            warnings = warnings + buildList {
+                if (!complete) add("Архив помечен как PARTIAL/best-effort; полное восстановление недоступно.")
+                if (unrecognisedCoverage) add("Поле покрытия архива не распознано; полный состав не подтверждён.")
+                if (mediaFinalStatus == BackupVerificationStatus.NOT_VERIFIED) {
+                    add("Медиафайлы не проверены полностью; сохраните оригиналы.")
+                }
+            },
             archiveCompleteness = completeness,
             portableLimitations = portableSnapshot?.limitations.orEmpty(),
             portableRecordCount = portableSnapshot?.records?.size,
@@ -2392,15 +2436,31 @@ class BackupArchiveManager(private val context: Context) {
 
     private fun addPhoto(
         sources: MutableList<BackupSource>, module: String, mediaId: String, ownerId: String,
-        originalName: String, file: File, expectedMime: String?
-    ) {
+        originalName: String, file: File, expectedMime: String?, remainingBytes: Long,
+        checkCancellation: () -> Unit
+    ): Long {
+        checkCancellation()
         require(file.isFile && file.canRead()) { "$module photo is missing or unreadable: $originalName" }
-        require(file.length() in 1L..MAX_ENTRY_BYTES) { "$module photo size is invalid or above the archive limit." }
-        val prefix = file.inputStream().use { input ->
-            val buffer = ByteArray(16)
-            val count = input.read(buffer)
-            if (count <= 0) ByteArray(0) else buffer.copyOf(count)
+        val expectedBytes = file.length()
+        require(expectedBytes in 1L..minOf(MAX_ENTRY_BYTES, remainingBytes)) {
+            "$module photo size is invalid or above the archive limit."
         }
+        val (prefix, evidence) = file.inputStream().buffered().use { input ->
+            // Keep type and digest tied to one bounded read of the reviewed file.
+            val signature = ByteArray(16)
+            input.mark(signature.size)
+            var length = 0
+            while (length < signature.size) {
+                checkCancellation()
+                val count = input.read(signature, length, signature.size - length)
+                if (count < 0) break
+                if (count == 0) throw IOException("Чтение фотографии остановилось.")
+                length += count
+            }
+            input.reset()
+            signature.copyOf(length) to backupByteEvidence(input, expectedBytes, checkCancellation = checkCancellation)
+        }
+        require(evidence.size == expectedBytes) { "$module photo length changed while reviewing backup." }
         val detectedMime = detectImageMime(prefix) ?: throw IOException("Unsupported or invalid image content: $originalName")
         require(expectedMime == null || mimeCompatible(expectedMime, detectedMime)) { "Image MIME does not match file content: $originalName" }
         val extension = when (detectedMime) {
@@ -2420,8 +2480,10 @@ class BackupArchiveManager(private val context: Context) {
         val safeId = stableSegment(mediaId)
         val path = "media/photos/$safeModule/$safeOwner/$safeId.$extension"
         require(sources.none { it.path == path }) { "Duplicate media archive path: $path" }
-        sources += BackupSource(path, module, file.length(), file = file, expectedMime = detectedMime,
-            ownerRecordId = ownerId, mediaId = mediaId, mediaKind = "photo", localReference = originalName)
+        sources += BackupSource(path, module, expectedBytes, file = file, expectedMime = detectedMime,
+            expectedSha256 = evidence.sha256, ownerRecordId = ownerId, mediaId = mediaId,
+            mediaKind = "photo", localReference = originalName)
+        return expectedBytes
     }
 
     private fun addOfflineMaps(sources: MutableList<BackupSource>, filesDir: File, checkCancellation: () -> Unit): List<JSONObject> {
@@ -2769,8 +2831,11 @@ internal data class ZipAuditResult(
 
 
 internal object ZipSecurityAuditor {
-    fun audit(input: InputStream, checkCancellation: () -> Unit = {}): ZipAuditResult {
-        val reader = ZipStreamReader(input.buffered(), BackupArchiveManager.MAX_ARCHIVE_PHYSICAL_BYTES)
+    fun audit(input: InputStream, checkCancellation: () -> Unit = {}): ZipAuditResult =
+        audit(input, BackupArchiveManager.MAX_ARCHIVE_PHYSICAL_BYTES, checkCancellation)
+
+    fun audit(input: InputStream, maxPhysicalBytes: Long, checkCancellation: () -> Unit): ZipAuditResult {
+        val reader = ZipStreamReader(input.buffered(), maxPhysicalBytes)
         val localHeaders = mutableListOf<ZipLocalHeader>()
         val centralHeaders = mutableListOf<ZipCentralDirectoryHeader>()
         val entries = linkedMapOf<String, ZipAuditEntry>()
@@ -3049,7 +3114,7 @@ internal object ZipSecurityAuditor {
                 val diskStart = reader.readU16()
                 val intAttr = reader.readU16()
                 val extAttr = reader.readU32()
-                val localOffset = reader.readU32()
+                val declaredLocalOffset = reader.readU32()
                 if (!metadataBudget.consume(46, nameLen, extraLen, commentLen)) return auditError("Слишком много метаданных ZIP", limitsStatus = BackupVerificationStatus.INVALID)
 
                 if (nameLen !in 1..BackupArchiveManager.MAX_PATH_LENGTH) return auditError("Недопустимая длина имени Central Directory", structureStatus = BackupVerificationStatus.INVALID)
@@ -3059,6 +3124,10 @@ internal object ZipSecurityAuditor {
 
                 val cdExtraBytes = ByteArray(extraLen)
                 if (!reader.readExact(cdExtraBytes)) return auditError("Неожиданный конец потока при чтении extra field в Central Directory", structureStatus = BackupVerificationStatus.INVALID)
+
+                // Per-entry sizes are bounded below ZIP64 size sentinels; only large
+                // archive offsets need the ZIP64 extended information field.
+                val localOffset = resolveZipLocalOffset(declaredLocalOffset, cdUSize, cdCSize, cdExtraBytes)
 
                 val cdCommentBytes = ByteArray(commentLen)
                 if (!reader.readExact(cdCommentBytes)) return auditError("Неожиданный конец потока при чтении комментария в Central Directory", structureStatus = BackupVerificationStatus.INVALID)
@@ -3086,51 +3155,15 @@ internal object ZipSecurityAuditor {
             }
 
             val actualCdSize = reader.position - cdStartOffset
-            // 3. Optional Zip64 EOCD Record and Locator
-            if (reader.peekU32() == 0x06064b50L) {
-                reader.readU32() // consume 0x06064b50
-                val recordSize = reader.readU64()
-                if (recordSize !in 44L..65536L) return auditError("Недопустимый размер Zip64 EOCD", limitsStatus = BackupVerificationStatus.INVALID)
-                if (!reader.readExact(ByteArray(recordSize.toInt()))) return auditError("Неполная запись Zip64 EOCD", structureStatus = BackupVerificationStatus.INVALID)
-            }
-            if (reader.peekU32() == 0x07064b50L) {
-                reader.readU32() // consume 0x07064b50
-                val locatorBuf = ByteArray(16)
-                if (!reader.readExact(locatorBuf)) return auditError("Неполный Zip64 locator", structureStatus = BackupVerificationStatus.INVALID)
+            // Bind all end records (including ZIP64 sentinels) to the observed directory.
+            try {
+                readZipDirectoryEnd(reader, centralHeaders.size.toLong(), actualCdSize, cdStartOffset)
+            } catch (limit: ZipDirectoryLimitException) {
+                return auditError(limit.message ?: "Недопустимый размер ZIP64", limitsStatus = BackupVerificationStatus.INVALID)
             }
 
-            // 4. End of Central Directory (EOCD)
-            val eocdSig = reader.peekU32()
-            if (eocdSig != 0x06054b50L) {
-                return auditError("Отсутствует или повреждена запись End of Central Directory (EOCD)", structureStatus = BackupVerificationStatus.INVALID)
-            }
-            reader.readU32() // consume 0x06054b50
-            val diskNumber = reader.readU16()
-            val cdStartDisk = reader.readU16()
-            val cdEntriesThisDisk = reader.readU16()
-            val totalCdEntries = reader.readU16()
-            val cdSize = reader.readU32()
-            val cdOffsetDeclared = reader.readU32()
-            val commentLen = reader.readU16()
-            val commentBytes = ByteArray(commentLen)
-            if (!reader.readExact(commentBytes)) return auditError("Неполный комментарий EOCD", structureStatus = BackupVerificationStatus.INVALID)
-            if (diskNumber != 0 || cdStartDisk != 0 || cdEntriesThisDisk != totalCdEntries) return auditError("Многотомные ZIP архивы не поддерживаются", structureStatus = BackupVerificationStatus.INVALID)
-            if (cdSize != actualCdSize && cdSize != 0xFFFFFFFFL) return auditError("Неверный размер Central Directory", structureStatus = BackupVerificationStatus.INVALID)
-
-            // 5. Check for trailing garbage
-            if (reader.read() != -1) {
-                return auditError("Архив содержит несанкционированные данные после End of Central Directory (trailing garbage)", structureStatus = BackupVerificationStatus.INVALID)
-            }
-
-            // 6. Cross-Validation between local headers and Central Directory
             if (localHeaders.size != centralHeaders.size) {
-                return auditError("Несовпадение количества записей: локальные заголовки (${localHeaders.size}) != Central Directory (${centralHeaders.size})", structureStatus = BackupVerificationStatus.INVALID)
-            }
-            if (totalCdEntries != centralHeaders.size && totalCdEntries != 0xFFFF) {
-                return auditError("Несовпадение количества записей в EOCD ($totalCdEntries) и Central Directory (${centralHeaders.size})", structureStatus = BackupVerificationStatus.INVALID)
-            }
-            if (cdOffsetDeclared != cdStartOffset && cdOffsetDeclared != 0xFFFFFFFFL) {
-                return auditError("Несовпадение смещения Central Directory: заявлено $cdOffsetDeclared, фактически $cdStartOffset", structureStatus = BackupVerificationStatus.INVALID)
+                return auditError("Несовпадение количества локальных и центральных заголовков ZIP", structureStatus = BackupVerificationStatus.INVALID)
             }
 
             val localByName = localHeaders.associateBy { it.name }
@@ -3153,7 +3186,7 @@ internal object ZipSecurityAuditor {
                 if (central.compressedSize != auditEntry.compressedSize) {
                     return auditError("Несовпадение сжатого размера в Central Directory для ${central.name}", structureStatus = BackupVerificationStatus.INVALID)
                 }
-                if (central.localHeaderOffset != local.offset && central.localHeaderOffset != 0xFFFFFFFFL) {
+                if (central.localHeaderOffset != local.offset) {
                     return auditError("Несовпадение смещения локального заголовка в Central Directory для ${central.name}: заявлено ${central.localHeaderOffset}, фактически ${local.offset}", structureStatus = BackupVerificationStatus.INVALID)
                 }
             }

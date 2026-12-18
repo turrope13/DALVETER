@@ -40,6 +40,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import android.app.Activity
+import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.core.view.WindowCompat
 import androidx.compose.runtime.Composable
@@ -50,12 +51,16 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -66,8 +71,10 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.platform.LocalContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import ru.dikora.app.data.LocalStore
+import ru.dikora.app.data.PreferenceWriteResult
 import ru.dikora.app.data.LocalPlaceRepository
 import ru.dikora.app.data.InternalPlacePhotoStorage
 import ru.dikora.app.data.PlaceRepository
@@ -139,6 +146,7 @@ import ru.dikora.app.ui.screens.PlannerScreen
 import ru.dikora.app.ui.screens.PlannerWorkspaceSection
 import ru.dikora.app.ui.screens.FieldModeScreen
 import ru.dikora.app.ui.screens.GlobalSearchScreen
+import ru.dikora.app.data.search.boundedGlobalSearchInput
 import ru.dikora.app.ui.screens.RouteStudioDialog
 import ru.dikora.app.ui.screens.KnowledgeScreen
 import ru.dikora.app.ui.screens.SafetyScreen
@@ -254,6 +262,17 @@ fun DikoraApp() {
     var darkTheme by remember { mutableStateOf(store.isDarkTheme) }
     var showSplash by rememberSaveable { mutableStateOf(true) }
     var welcomeDone by remember { mutableStateOf(store.hasCompletedWelcome) }
+    var welcomeSaveProblem by rememberSaveable { mutableStateOf<String?>(null) }
+    val settingsScope = rememberCoroutineScope()
+    var settingsWriting by remember { mutableStateOf(false) }
+    fun showSettingFailure(result: PreferenceWriteResult) {
+        val message = when (result) {
+            PreferenceWriteResult.CONFIRMED -> return
+            PreferenceWriteResult.BLOCKED -> "Запись настроек временно заблокирована."
+            PreferenceWriteResult.UNCERTAIN -> "Сохранение не подтверждено. Повторите действие при необходимости."
+        }
+        Toast.makeText(context.applicationContext, message, Toast.LENGTH_LONG).show()
+    }
     var selectedTab by rememberSaveable { mutableStateOf(AppTab.HOME) }
     var tabHistory by rememberSaveable(stateSaver = listSaver<List<String>, String>(save = { it }, restore = { it.toList() })) { mutableStateOf(emptyList<String>()) }
     var collectionCreateRetry by remember { mutableStateOf<KnowledgeCollectionCreateRetry?>(null) }
@@ -290,9 +309,25 @@ fun DikoraApp() {
         }
         when {
             showSplash -> SplashScreen()
-            !welcomeDone -> WelcomeScreen {
-                store.hasCompletedWelcome = true
-                welcomeDone = true
+            !welcomeDone -> WelcomeScreen(saving = settingsWriting, saveProblem = welcomeSaveProblem) {
+                if (!settingsWriting) {
+                    settingsWriting = true
+                    welcomeSaveProblem = null
+                    settingsScope.launch {
+                        try {
+                            val result = withContext(Dispatchers.IO) { store.saveWelcome(true) }
+                            when (result) {
+                                PreferenceWriteResult.CONFIRMED -> welcomeDone = true
+                                PreferenceWriteResult.BLOCKED -> welcomeSaveProblem =
+                                    "Не удалось начать работу: запись настроек временно заблокирована. Повторите попытку."
+                                PreferenceWriteResult.UNCERTAIN -> welcomeSaveProblem =
+                                    "Не удалось подтвердить сохранение. Повторите попытку."
+                            }
+                        } finally {
+                            settingsWriting = false
+                        }
+                    }
+                }
             }
             else -> {
                 val globalSearchCoordinator = remember {
@@ -353,9 +388,19 @@ fun DikoraApp() {
                 safetyRepository = safetyRepository,
                 safetyReminderScheduler = safetyReminderScheduler,
                 darkTheme = darkTheme,
-                onDarkThemeChange = {
-                    darkTheme = it
-                    store.isDarkTheme = it
+                onDarkThemeChange = { requested ->
+                    if (!settingsWriting) {
+                        settingsWriting = true
+                        settingsScope.launch {
+                            try {
+                                val result = withContext(Dispatchers.IO) { store.saveDarkTheme(requested) }
+                                if (result == PreferenceWriteResult.CONFIRMED) darkTheme = requested
+                                else showSettingFailure(result)
+                            } finally {
+                                settingsWriting = false
+                            }
+                        }
+                    }
                 }
                 )
             }
@@ -383,7 +428,7 @@ private fun SplashScreen() {
 }
 
 @Composable
-private fun WelcomeScreen(onContinue: () -> Unit) {
+private fun WelcomeScreen(saving: Boolean, saveProblem: String?, onContinue: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     Box(Modifier.fillMaxSize().background(colors.background)) {
         Column(
@@ -395,7 +440,7 @@ private fun WelcomeScreen(onContinue: () -> Unit) {
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 LogoMark(size = 42.dp)
-                Text("DALVETER", modifier = Modifier.padding(start = 12.dp), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, letterSpacing = 2.sp)
+                Text("DALVETER", modifier = Modifier.padding(start = 12.dp), color = colors.onBackground, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, letterSpacing = 2.sp)
             }
             Spacer(Modifier.height(30.dp))
             Surface(
@@ -424,7 +469,7 @@ private fun WelcomeScreen(onContinue: () -> Unit) {
                 }
             }
             Spacer(Modifier.height(30.dp))
-            Text("Подготовьтесь к пути", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold, lineHeight = 35.sp)
+            Text("Подготовьтесь к пути", color = colors.onBackground, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold, lineHeight = 35.sp)
             Spacer(Modifier.height(12.dp))
             Text(
                 "Сохраните места, соберите снаряжение и импортируйте карту заранее. Дневник и справочник работают без связи.",
@@ -433,12 +478,22 @@ private fun WelcomeScreen(onContinue: () -> Unit) {
                 lineHeight = 25.sp
             )
             Spacer(Modifier.height(28.dp))
+            if (saveProblem != null) {
+                Text(
+                    saveProblem,
+                    modifier = Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite },
+                    color = colors.error,
+                    style = MaterialTheme.typography.bodyMedium
+                )
+                Spacer(Modifier.height(12.dp))
+            }
             androidx.compose.material3.Button(
                 onClick = onContinue,
+                enabled = !saving,
                 modifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.controlHeight).dvTestTag("dv_welcome_guest"),
                 shape = DikoraTokens.controlRadius
             ) {
-                Text("Продолжить как гость", fontWeight = FontWeight.SemiBold)
+                Text(if (saving) "Сохранение…" else "Продолжить как гость", fontWeight = FontWeight.SemiBold)
             }
             Spacer(Modifier.height(12.dp))
             Text("Без регистрации. Онлайн-карты и сетевые функции могут передавать данные поставщикам.", modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center, style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)
@@ -641,7 +696,7 @@ private fun MainShell(
     fun openGlobalSearch(initialQuery: String = "", fromCatalog: Boolean = false) {
         pendingSearchRouteId = null
         globalSearchState.removeState("global-search")
-        globalSearchQuery = initialQuery.take(ru.dikora.app.data.search.GLOBAL_SEARCH_QUERY_LIMIT)
+        globalSearchQuery = boundedGlobalSearchInput(initialQuery)
         globalSearchOriginTab = selectedTab
         globalSearchReturnToCatalog = fromCatalog
         returnToGlobalSearchFromJournal = false
@@ -1582,7 +1637,7 @@ private fun MainShell(
                     GlobalSearchScreen(
                         coordinator = globalSearchCoordinator,
                         query = globalSearchQuery,
-                        onQueryChange = { globalSearchQuery = it.take(ru.dikora.app.data.search.GLOBAL_SEARCH_QUERY_LIMIT) },
+                        onQueryChange = { globalSearchQuery = boundedGlobalSearchInput(it) },
                         onBack = ::closeGlobalSearch,
                         onOpenResult = ::openGlobalSearchResult,
                         onOpenFieldMode = ::openGlobalSearchFieldMode,

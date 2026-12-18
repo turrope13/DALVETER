@@ -16,6 +16,8 @@
     </queries>
     <application
         android:allowBackup="false"
+        android:allowTaskReparenting="false"
+        android:taskAffinity=""
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@drawable/ic_dikora"
@@ -39,7 +41,9 @@
         </receiver>
         <activity
             android:name=".MainActivity"
-            android:exported="true">
+            android:exported="true"
+            android:taskAffinity=""
+            android:allowTaskReparenting="false">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />

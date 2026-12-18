@@ -1,6 +1,7 @@
 package ru.dikora.app.data.weather
 
 import java.io.File
+import ru.dikora.app.data.backup.withRestoreDocumentWrite
 import java.io.FileOutputStream
 import java.nio.file.Files
 import java.nio.file.LinkOption.NOFOLLOW_LINKS
@@ -14,16 +15,22 @@ internal class MetRetryStore(private val file: File) {
     /** Reserve a provider-wide local request window before issuing any network I/O.
      * Single Android process only; no cross-device quota or global provider compliance implied.
      * An interrupted/failed request deliberately consumes its window. */
-    fun reserve(now: Long, minimumIntervalMillis: Long): Boolean = synchronized(lock) {
-        require(now > 0 && minimumIntervalMillis in 60_000L..86_400_000L &&
-            now <= Long.MAX_VALUE - minimumIntervalMillis)
-        if (read() > now) return@synchronized false
-        record(now, now + minimumIntervalMillis)
-        true
+    fun reserve(now: Long, minimumIntervalMillis: Long): Boolean = withRestoreDocumentWrite({ false }) {
+        synchronized(lock) {
+            require(now > 0 && minimumIntervalMillis in 60_000L..86_400_000L &&
+                now <= Long.MAX_VALUE - minimumIntervalMillis)
+            if (read() > now) return@synchronized false
+            recordLocked(now, now + minimumIntervalMillis)
+            true
+        }
     }
 
     /** Keep the longest known deadline; a late response must not shorten another cooldown. */
-    fun record(now: Long, deadline: Long): Long = synchronized(lock) {
+    fun record(now: Long, deadline: Long): Long = withRestoreDocumentWrite({ error("Запись временно заблокирована.") }) {
+        synchronized(lock) { recordLocked(now, deadline) }
+    }
+
+    private fun recordLocked(now: Long, deadline: Long): Long {
         require(now > 0 && deadline > now)
         val next = maxOf(read(), deadline)
         val parent = requireNotNull(file.absoluteFile.parentFile)
@@ -35,7 +42,7 @@ internal class MetRetryStore(private val file: File) {
             Files.move(temp, file.toPath(), StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING)
         } finally { Files.deleteIfExists(temp) }
         check(read() == next) { "Запись ограничения MET не подтверждена." }
-        next
+        return next
     }
 
     private fun read(): Long {
@@ -76,15 +83,16 @@ internal class MetRequestCoordinator(private val retryStore: MetRetryStore) {
         return if (deadline > now) MetForecastAdapter.RequestPlan.Blocked("Повторный запрос MET временно запрещён") else plan
     }
 
-    /** Unlike plan(), this consumes the local window. Recompute plan at dispatch time.
+    /** Unlike plan(), this consumes the conservative non-Nordic window before I/O, even
+     * if the network fails or a response cannot be committed. Recompute plan at dispatch time.
+     * No per-place identifier is stored.
      * Future transport must use this entry point, run a single worker, and recheck consent
      * at actual I/O. It must not treat a reservation as consent or release the window early. */
     fun reserveRequest(location: WeatherLocation, now: Long, terms: Boolean, consent: Boolean,
-                       contact: String?, cache: MetForecastAdapter.CacheHeaders? = null,
-                       minimumIntervalMillis: Long = 60_000L): MetForecastAdapter.RequestPlan {
+                       contact: String?, cache: MetForecastAdapter.CacheHeaders? = null): MetForecastAdapter.RequestPlan {
         val plan = MetForecastAdapter.plan(location, now, terms, consent, contact, cache)
         if (plan !is MetForecastAdapter.RequestPlan.Request) return plan
-        val reserved = try { retryStore.reserve(now, minimumIntervalMillis) } catch (_: Exception) {
+        val reserved = try { retryStore.reserve(now, minimumForecastIntervalMillis) } catch (_: Exception) {
             return MetForecastAdapter.RequestPlan.Blocked("Не удалось сохранить ограничение запросов MET")
         }
         return if (reserved) plan else MetForecastAdapter.RequestPlan.Blocked("Повторный запрос MET временно запрещён")
@@ -94,14 +102,17 @@ internal class MetRequestCoordinator(private val retryStore: MetRetryStore) {
     // Conservative device-wide window keeps no additional coordinate identifiers.
     // This is a request limit only. It must never extend the forecast's freshness.
     fun recordForecastResponse(now: Long, expires: String?) {
-        val interval = 3 * 60 * 60 * 1000L
-        require(now in 1..Long.MAX_VALUE - interval)
+        require(now in 1..Long.MAX_VALUE - minimumForecastIntervalMillis)
         val expiry = expires?.let(MetForecastAdapter::parseHttpDate) ?: 0L
-        retryStore.record(now, maxOf(now + interval, expiry))
+        retryStore.record(now, maxOf(now + minimumForecastIntervalMillis, expiry))
     }
 
     /** Caller must handle persistence failure by keeping transport disabled. */
     fun recordUnavailable(now: Long, outcome: MetResponsePolicy.Outcome.Unavailable) {
         outcome.retryAt?.let { retryStore.record(now, it) }
+    }
+
+    private companion object {
+        const val minimumForecastIntervalMillis = 3 * 60 * 60 * 1000L
     }
 }

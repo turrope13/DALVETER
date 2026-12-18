@@ -18,3 +18,6 @@ __pycache__/
 
 # Connector downloads (large binaries; GitHub Release assets, not git blobs)
 google_drive/
+
+# Isolated bundle restore (not product)
+.lab-restore/

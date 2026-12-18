@@ -93,6 +93,9 @@ class AiResponseStream(private val onToken: (suspend (String) -> Unit)? = null) 
         currentCoroutineContext().ensureActive()
         if (isCancelled) throw CancellationException("Генерация остановлена.")
         onToken?.invoke(token)
+        // A callback may request cancellation without suspending; do not replay or advance after it.
+        currentCoroutineContext().ensureActive()
+        if (isCancelled) throw CancellationException("Генерация остановлена.")
         _tokens.emit(token)
     }
 
@@ -197,6 +200,23 @@ data class DeviceMemoryStatus(
     val thresholdBytes: Long
 )
 
+/** Returns the first actual admission blocker using a single observed Android memory snapshot. */
+private fun DeviceMemoryStatus.modelRamProblem(metadata: AiModelMetadata): String? {
+    if (isLowMemory) return "Android сообщает о нехватке памяти. Закройте другие приложения и повторите проверку."
+    val minAvailable = (metadata.requiredRamBytes * 0.75).toLong().coerceAtLeast(650_000_000L)
+    val minTotal = metadata.requiredRamBytes + 1_200_000_000L
+    // UI uses decimal MB. Round the observed quantity down and the required one up.
+    val mb = 1_000_000L
+    fun minimumMb(bytes: Long) = bytes / mb + if (bytes % mb == 0L) 0L else 1L
+    return when {
+        totalBytes < minTotal ->
+            "Недостаточно общей оперативной памяти: всего ${totalBytes / mb} МБ, нужно не менее ${minimumMb(minTotal)} МБ. Выберите более лёгкую модель."
+        availableBytes < minAvailable ->
+            "Недостаточно свободной оперативной памяти: свободно ${availableBytes / mb} МБ, нужно не менее ${minimumMb(minAvailable)} МБ."
+        else -> null
+    }
+}
+
 /**
  * Lifecycle states of an on-device AI model.
  */
@@ -204,7 +224,8 @@ sealed interface AiModelState {
     object NotInstalled : AiModelState
     data class Importing(val progressPercent: Int, val bytesCopied: Long, val totalBytes: Long) : AiModelState
     object Verifying : AiModelState
-    object Ready : AiModelState
+    /** Only size and header matched; not a digest or runtime claim. */
+    object FileHeaderMatched : AiModelState
     object Loading : AiModelState
     object Loaded : AiModelState
     data class Error(val message: String) : AiModelState
@@ -224,6 +245,8 @@ class NativeRuntimeMissingException(message: String) : IllegalStateException(mes
 class AiModelManager(private val context: Context) {
 
     private val importMutex = Mutex()
+    private data class VerifiedModel(val id: String, val sha256: String, val stamp: ModelFileStamp)
+    private var verifiedModel: VerifiedModel? = null
 
     private val modelsDir: File
         get() = File(context.filesDir, "ai_models").apply {
@@ -268,38 +291,27 @@ class AiModelManager(private val context: Context) {
         }
     }
 
-    /**
-     * Fast launch integrity verification using cached file metadata (mtime + size + GGUF header).
-     * Avoids re-hashing the full model on every query. Metadata caching is not a fresh cryptographic verification.
-     */
+    // A disk-backed observation from a previous manager cannot authenticate the file.
+    // Reuse is an in-process optimization; forceFresh still computes a new digest.
+    @Synchronized
     fun verifyIntegrityQuick(metadata: AiModelMetadata, forceFresh: Boolean = false): Boolean {
         val file = getModelFile(metadata)
-        if (!metadata.sha256Checksum.matches(Regex("[0-9a-fA-F]{64}")) || !isModelInstalled(metadata)) return false
-        val before = modelFileStamp(file) ?: return false
-        val prefs = context.getSharedPreferences("dikora_ai_model_meta", Context.MODE_PRIVATE)
-        val cachedHash = prefs.getString("verified_sha256_${metadata.id}", null)
-        val cachedTimestamp = prefs.getLong("verified_timestamp_${metadata.id}", 0L)
-        val cachedLength = prefs.getLong("verified_length_${metadata.id}", 0L)
-
-        if (!forceFresh && cachedHash != null && cachedTimestamp == before.modifiedMillis && cachedLength == before.size &&
-            cachedHash.equals(metadata.sha256Checksum, ignoreCase = true)) {
-            return modelFileStamp(file) == before
+        val stamp = modelFileStamp(file)
+        if (stamp == null || !isModelInstalled(metadata)) {
+            verifiedModel = null
+            return false
         }
-
-        val isVerified = verifyIntegrity(metadata) && modelFileStamp(file) == before
-        if (isVerified) {
-            LocalRestoreWriteBarrier.instance.tryWriter()?.use {
-                prefs.edit()
-                    .putString("verified_sha256_${metadata.id}", metadata.sha256Checksum)
-                    .putLong("verified_timestamp_${metadata.id}", before.modifiedMillis)
-                    .putLong("verified_length_${metadata.id}", before.size)
-                    .commit()
-            }
-        }
-        return isVerified
+        val key = VerifiedModel(metadata.id, metadata.sha256Checksum.lowercase(java.util.Locale.ROOT), stamp)
+        if (!forceFresh && stamp.fileKey != null && verifiedModel == key && modelFileStamp(file) == stamp) return true
+        verifiedModel = null
+        if (!verifyIntegrity(metadata) || modelFileStamp(file) != stamp) return false
+        if (stamp.fileKey != null) verifiedModel = key
+        return true
     }
 
+    @Synchronized
     fun deleteModel(metadata: AiModelMetadata): Boolean {
+        verifiedModel = null
         val restoreLease = LocalRestoreWriteBarrier.instance.tryWriter() ?: return false
         try {
             val file = getModelFile(metadata)
@@ -334,7 +346,7 @@ class AiModelManager(private val context: Context) {
         if (!verifyGgufHeader(file) || file.length() != metadata.downloadSizeBytes) {
             return AiModelState.Error("Файл модели повреждён или имеет некорректный формат GGUF.")
         }
-        return AiModelState.Ready
+        return AiModelState.FileHeaderMatched
     }
 
     fun getDeviceMemoryInfo(): DeviceMemoryStatus {
@@ -369,14 +381,8 @@ class AiModelManager(private val context: Context) {
         return arch.contains("aarch64") || arch.contains("arm64") || arch.contains("x86_64") || arch.contains("amd64")
     }
 
-    fun checkDeviceRamSufficient(metadata: AiModelMetadata): Boolean {
-        val mem = getDeviceMemoryInfo()
-        if (mem.isLowMemory) return false
-        // Realistic RAM requirement: model weights + active KV-cache + Android system reserve
-        val minRequiredAvailable = (metadata.requiredRamBytes * 0.75).toLong().coerceAtLeast(650_000_000L)
-        val minTotalRam = metadata.requiredRamBytes + 1_200_000_000L
-        return mem.totalBytes >= minTotalRam && mem.availableBytes >= minRequiredAvailable
-    }
+    fun checkDeviceRamSufficient(metadata: AiModelMetadata): Boolean =
+        getDeviceMemoryInfo().modelRamProblem(metadata) == null
 
     /**
      * Imports a GGUF model file safely via Android Storage Access Framework (SAF).
@@ -727,7 +733,7 @@ class AiModelDownloadManager(
                 state = DownloadState.Idle
                 throw cancelled
             } catch (e: Exception) {
-                val msg = e.message ?: "Ошибка загрузки файла модели."
+                val msg = modelDownloadDisplayError(e)
                 state = DownloadState.Error(msg)
                 return@withContext Result.failure(e)
             } finally {
@@ -943,9 +949,8 @@ class LocalLlmProvider(
         if (!modelManager.verifyIntegrityQuick(activeModel)) {
             return Result.failure(ModelCorruptedException("Файл модели ${activeModel.name} повреждён: контрольная сумма SHA-256 не совпадает."))
         }
-        if (!modelManager.checkDeviceRamSufficient(activeModel)) {
-            val mem = modelManager.getDeviceMemoryInfo()
-            return Result.failure(InsufficientMemoryException("Недостаточно свободной оперативной памяти (${mem.availableBytes / (1024 * 1024)} МБ доступно, требуется от 500 МБ)."))
+        modelManager.getDeviceMemoryInfo().modelRamProblem(activeModel)?.let { problem ->
+            return Result.failure(InsufficientMemoryException(problem))
         }
         if (!LlamaCppRuntime.isRuntimeAvailable()) {
             return Result.failure(NativeRuntimeMissingException("Библиотека нативного инференса llama.cpp JNI (.so) не найдена на текущем устройстве/эмуляторе."))
@@ -961,7 +966,7 @@ class LocalLlmProvider(
         val abi = Build.SUPPORTED_ABIS?.firstOrNull() ?: "unknown"
         val abiSupported = modelManager.isAbiSupported()
         val mem = modelManager.getDeviceMemoryInfo()
-        val memOk = modelManager.checkDeviceRamSufficient(activeModel)
+        val memoryProblem = mem.modelRamProblem(activeModel)
         val file = modelManager.getModelFile(activeModel)
         val installed = modelManager.isModelInstalled(activeModel)
         val integrity = if (installed) modelManager.verifyIntegrity(activeModel) else false
@@ -970,7 +975,7 @@ class LocalLlmProvider(
 
         val failure = when {
             !abiSupported -> "Неподдерживаемый процессор ($abi). Требуется 64-битный arm64-v8a."
-            !memOk -> "Недостаточно RAM (доступно ${mem.availableBytes / (1024 * 1024)} МБ, требуется от 500 МБ)."
+            memoryProblem != null -> memoryProblem
             !installed -> "Файл весов Qwen2.5 GGUF не установлен на устройстве."
             !integrity -> "Повреждён файл модели (контрольная сумма SHA-256 не совпадает)."
             !runtimeOk -> "Native-библиотека llama.cpp JNI (.so) не загружена в процесс ОС ($runtimeStatus)."
@@ -988,7 +993,7 @@ class LocalLlmProvider(
             deviceAbi = abi,
             isAbiSupported = abiSupported,
             memoryStatus = mem,
-            isMemorySufficient = memOk,
+            isMemorySufficient = memoryProblem == null,
             contextWindowTokens = 1024,
             failureReason = failure
         )

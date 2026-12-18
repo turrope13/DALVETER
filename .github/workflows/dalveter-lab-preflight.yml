@@ -1,0 +1,76 @@
+name: DALVETER Super Lab integration preflight
+on:
+  push:
+    branches: [development/github-super-lab-20261215, development/data-safety-20261215, development/place-integrity-20261215, development/safety-checklists-20261215, development/release-integration-20261216, development/release-candidate-20261216]
+    paths:
+      - '.github/workflows/dalveter-lab-preflight.yml'
+      - 'research/workflow_policy.py'
+      - 'research/test_workflow_policy.py'
+      - 'research/manifest_policy.py'
+      - 'research/launcher_policy.py'
+      - 'research/test_launcher_policy.py'
+      - 'research/test_manifest_policy.py'
+      - 'research/release_inventory.py'
+      - 'research/test_release_inventory.py'
+      - 'research/RELEASE_MATRIX.json'
+      - 'FEATURE_MATRIX.json'
+      - 'app/src/**/AndroidManifest.xml'
+      - 'app/src/**/xml*/backup_rules.xml'
+      - 'app/src/**/xml*/data_extraction_rules.xml'
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/**'
+      - 'research/**'
+      - 'AGENTS.md'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-lab-preflight-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  research-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Test local research utilities and verify archived sources
+        run: |
+          python3 -m unittest discover -s research -p 'test_*.py' -v
+          python3 research/audit_source_registry.py
+          python3 research/audit_upstream.py
+          python3 research/manifest_policy.py
+          python3 research/release_inventory.py
+          python3 research/audit_android_knowledge_assets.py
+  workflow-review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify explicit source-only workflow policy
+        run: |
+          python3 -m venv "$RUNNER_TEMP/policy"
+          "$RUNNER_TEMP/policy/bin/pip" --disable-pip-version-check install 'PyYAML==6.0.3'
+          "$RUNNER_TEMP/policy/bin/python" -m unittest discover -s research -p 'test_workflow_policy.py' -v
+          "$RUNNER_TEMP/policy/bin/python" research/workflow_policy.py
+      - name: Verify workflow syntax
+        env:
+          GOTOOLCHAIN: local
+        run: |
+          GOBIN="$RUNNER_TEMP/bin" go install github.com/rhysd/actionlint/cmd/actionlint@03d0035246f3e81f36aed592ffb4bebf33a03106
+          "$RUNNER_TEMP/bin/actionlint" -color
+      - name: Verify workflow security
+        run: |
+          mkdir -p "$RUNNER_TEMP/zizmor"
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 120 -o "$RUNNER_TEMP/zizmor.tar.gz" https://github.com/zizmorcore/zizmor/releases/download/v1.16.3/zizmor-x86_64-unknown-linux-gnu.tar.gz
+          printf '%s  %s\n' f0070985e94dd7b29e30abe249f6c7b2f14078c35a8f2de78e2d6ce89de0c132 "$RUNNER_TEMP/zizmor.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/zizmor.tar.gz" -C "$RUNNER_TEMP/zizmor"
+          exe="$(find "$RUNNER_TEMP/zizmor" -type f -name zizmor -print -quit)"
+          test -n "$exe"
+          chmod 0755 "$exe"
+          "$exe" --offline .github/workflows
