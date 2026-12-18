@@ -4,6 +4,7 @@ import ru.dikora.app.data.gear.GearItem
 import ru.dikora.app.data.gear.GearKit
 import ru.dikora.app.data.gear.GearTripSelection
 import ru.dikora.app.data.gear.resolveGearTripSelection
+import ru.dikora.app.data.gear.uniqueGearKitsById
 
 data class PlannerReadiness(
     val completedTasks: Int,
@@ -34,9 +35,7 @@ internal data class PlannerGearReferences(
 
 internal fun resolvePlannerGearReferences(plan: PlannerPlan, kits: List<GearKit>,
     itemIds: List<String>): PlannerGearReferences {
-    val uniqueKits = kits.groupBy { it.id }.mapNotNull { (id, rows) ->
-        rows.singleOrNull()?.takeIf { id.isNotBlank() }?.let { id to it }
-    }.toMap()
+    val uniqueKits = uniqueGearKitsById(kits)
     val requested = plan.gearKitIds.toSet()
     val expected = requested.flatMap { uniqueKits[it]?.itemIds.orEmpty() }.toSet()
     val available = itemIds.groupingBy { it }.eachCount().filter { (id, count) ->

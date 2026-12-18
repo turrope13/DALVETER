@@ -324,7 +324,8 @@ fun FieldModeScreen(
 
     var showTripPacking by rememberSaveable { mutableStateOf(false) }
     val selectedKitIds = plan?.gearKitIds.orEmpty().distinct()
-    val selectedKits = selectedKitIds.mapNotNull { id -> gearSnapshot?.kits?.singleOrNull { it.id == id } }
+    val uniqueKits = ru.dikora.app.data.gear.uniqueGearKitsById(gearSnapshot?.kits.orEmpty())
+    val selectedKits = selectedKitIds.mapNotNull { id -> uniqueKits[id] }
     val tripPacking = if (plan != null && gearSnapshot != null && prepStates != null)
         plannerTripGearSelection(plan, gearSnapshot.kits, prepStates) else null
     val kitItemIds = selectedKits.flatMap { kit -> activePlannerGearItems(kit, gearSnapshot?.items.orEmpty()) }
@@ -440,13 +441,21 @@ fun FieldModeScreen(
                     }
                     when (deadlineStatus) {
                         ru.dikora.app.data.safety.SafetyDeadlineStatus.DUE_OR_OVERDUE -> {
-                            FieldNotice("Контрольное время наступило. Проверь состояние плана.", error = true)
+                            FieldNotice(
+                                linkedSafety?.let { ru.dikora.app.data.safety.safetyFieldDeadlineNotice(it, deadlineNow) }
+                                    ?: "Контрольное время наступило. Это локальная отметка, не сигнал бедствия.",
+                                error = true
+                            )
                             OutlinedButton(onClick = { onOpenSafety(linkedSafety?.id) }, modifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.controlHeight)) {
                                 Text("Открыть план безопасности")
                             }
                         }
                         ru.dikora.app.data.safety.SafetyDeadlineStatus.APPROACHING -> {
-                            FieldNotice("До контрольного времени не более 30 минут.", error = false)
+                            FieldNotice(
+                                linkedSafety?.let { ru.dikora.app.data.safety.safetyFieldDeadlineNotice(it, deadlineNow) }
+                                    ?: "Контрольное время близко.",
+                                error = false
+                            )
                             TextButton(onClick = { onOpenSafety(linkedSafety?.id) }, modifier = Modifier.fillMaxWidth()) { Text("Проверить план безопасности") }
                         }
                         else -> Unit
@@ -731,7 +740,7 @@ fun FieldModeScreen(
                                 else if (safetyLinksForPlan.isEmpty()) Text("Связанный SAFETY-план не выбран.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 else if (safetyLinksForPlan.size > 1) FieldNotice("Для плана найдено несколько SAFETY-связей. Ничего не выбрано автоматически.", error = true)
                                 else if (linkedSafety == null) FieldNotice("Связанный SAFETY ID отсутствует в доступных записях; связь сохранена.", error = true)
-                                else FieldSafetyPlan(linkedSafety)
+                                else FieldSafetyPlan(linkedSafety, deadlineNow)
                             }
                             if (result.snapshot.checklists.isEmpty()) Text("Чек-листы SAFETY недоступны.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             else {
@@ -997,11 +1006,15 @@ private fun FieldActualGear(selection: JournalGearSelection?, recordExists: Bool
 }
 
 @Composable
-private fun FieldSafetyPlan(plan: SafetyPlan) {
+private fun FieldSafetyPlan(plan: SafetyPlan, now: Long) {
     FieldInfoLine("План SAFETY", plan.title)
     FieldInfoLine("Состояние", plan.status.label)
     FieldInfoLine("Контроль возвращения", plan.returnAt?.let(::fieldDateTime) ?: "Не указано")
     FieldInfoLine("Место в SAFETY", plan.place.ifBlank { "Не указано" })
+    ru.dikora.app.data.safety.safetyFieldDeadlineNotice(plan, now)?.let { notice ->
+        FieldNotice(notice, error = ru.dikora.app.data.safety.classifySafetyDeadline(plan, now) ==
+            ru.dikora.app.data.safety.SafetyDeadlineStatus.DUE_OR_OVERDUE)
+    }
     if (plan.status == SafetyPlanStatus.ACTIVE) FieldNotice("Это локальная отметка. Автоматическая отправка или GPS-контроль не выполняются.", error = false)
 }
 
@@ -1029,6 +1042,9 @@ private fun FieldForecast(forecast: WeatherForecast, placeName: String?, now: Lo
         Text("Источник: ${forecast.sourceName} · ${forecast.attribution}", style = MaterialTheme.typography.bodySmall)
         Text("Получен ${fieldDateTime(forecast.fetchedAt)} · действует до ${forecast.validUntil?.let(::fieldDateTime) ?: "срок не указан"}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Text(if (forecast.status(now) == ru.dikora.app.data.weather.WeatherDataStatus.CURRENT) "Срок актуальности не истёк" else "Прогноз устарел", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        ru.dikora.app.data.weather.MetCacheWarning.describe(forecast.fetchedAt, forecast.validUntil, now)?.let { warning ->
+            FieldNotice(warning, error = true)
+        }
         val sample = forecast.nearbySample(now)
         val current = sample?.point
         val values = listOfNotNull(current?.temperatureC?.let { "${fieldNumber(it)} °C" }, current?.windSpeedMps?.let { "ветер ${fieldNumber(it)} м/с" }, current?.precipitationMm?.let { "осадки ${fieldNumber(it)} мм" })

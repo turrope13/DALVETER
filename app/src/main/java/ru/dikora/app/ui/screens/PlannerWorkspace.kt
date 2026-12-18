@@ -13,6 +13,7 @@ import ru.dikora.app.data.planner.visiblePlannerOutings
 import ru.dikora.app.data.planner.PlannerOutingSummary
 import ru.dikora.app.data.gear.GearItem
 import ru.dikora.app.data.gear.GearKit
+import ru.dikora.app.data.gear.uniqueGearKitsById
 import java.time.Instant
 import java.time.LocalDate
 import java.time.YearMonth
@@ -78,9 +79,9 @@ internal class PlannerPreparationIndex(kits: List<GearKit>, items: List<GearItem
     states: Map<PlannerGearPreparationKey, PlannerGearPreparationState>,
     private val zone: ZoneId = ZoneId.systemDefault(),
     private val today: LocalDate = LocalDate.now(zone)) {
-    private val kitById = kits.groupBy { it.id }.mapNotNull { (id, rows) ->
-        rows.singleOrNull()?.takeIf { id.isNotBlank() }?.let { id to it.itemIds.toSet() }
-    }.toMap()
+    private val kitById = uniqueGearKitsById(kits)
+
+    fun kit(id: String): GearKit? = kitById[id]
     private val stocked = items.groupBy { it.id }.mapNotNull { (id, rows) ->
         rows.singleOrNull()?.takeIf { id.isNotBlank() && it.quantity > 0 }?.let { id to it }
     }.toMap()
@@ -96,7 +97,7 @@ internal class PlannerPreparationIndex(kits: List<GearKit>, items: List<GearItem
         val requiredItems = validChecklist.filter { it.kind == PlannerChecklistKind.REQUIRED_ITEM }
         val kitIds = plan.gearKitIds.toSet()
         val marks = marksByPlan[plan.id].orEmpty()
-        val selected = kitIds.flatMap { kitById[it].orEmpty() }.toSet() + marks.filterValues { it.isSelected }.keys
+        val selected = kitIds.flatMap { kitById[it]?.itemIds.orEmpty() }.toSet() + marks.filterValues { it.isSelected }.keys
         val available = selected.filter { it in stocked }
         val plannedEnd = gearTripReviewDate(plan.startsAt, plan.durationMinutes, zone)
         val reviewThrough = maxOf(today, plannedEnd ?: today)
@@ -141,3 +142,23 @@ internal fun plannerMatchesQuery(plan: PlannerPlan, placeName: String?, query: S
 
 internal fun plannerFactualOutingCount(plan: PlannerPlan, liveOutings: List<PlannerOutingSummary>): Int =
     visiblePlannerOutings(plan, liveOutings).distinctBy { it.id }.size
+
+/** Same kit inventory and section rules for list, calendar, favorites, and preparation. */
+internal fun plannerWorkspacePlans(
+    plans: List<PlannerPlan>,
+    section: PlannerWorkspaceSection,
+    now: Long,
+    favoritePlanIds: Set<String>?,
+    progressByPlanId: Map<String, PlannerPreparationProgress>,
+    preparationDataAvailable: Boolean,
+): List<PlannerPlan> = when (section) {
+    PlannerWorkspaceSection.UPCOMING -> plans.filter { plannerVisibleInUpcomingWorkspace(it, now) }
+    PlannerWorkspaceSection.ALL, PlannerWorkspaceSection.CALENDAR -> plans
+    PlannerWorkspaceSection.PREPARATION -> plans.filter { plan ->
+        plan.status !in setOf(PlannerStatus.COMPLETED, PlannerStatus.CANCELLED) &&
+            (if (preparationDataAvailable) progressByPlanId[plan.id]?.hasIncomplete != false else true)
+    }
+    PlannerWorkspaceSection.COMPLETED -> plans.filter { it.status == PlannerStatus.COMPLETED }
+    PlannerWorkspaceSection.CANCELLED -> plans.filter { it.status == PlannerStatus.CANCELLED }
+    PlannerWorkspaceSection.FAVORITES -> favoritePlanIds?.let { ids -> plans.filter { it.id in ids } }.orEmpty()
+}

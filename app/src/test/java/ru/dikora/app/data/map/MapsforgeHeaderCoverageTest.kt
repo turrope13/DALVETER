@@ -37,7 +37,10 @@ class MapsforgeHeaderCoverageTest {
         )!!
         assertFalse(coverage.wrapsDateline)
         assertTrue(coverage.contains(66.0, 0.0))
-        assertTrue(coverage.contains(66.0, 175.0))
+        assertTrue(coverage.contains(66.0, 170.0))
+        assertTrue(coverage.contains(66.0, -170.0))
+        assertFalse(coverage.contains(66.0, 175.0))
+        assertFalse(coverage.contains(66.0, -175.0))
     }
 
     @Test fun russiaAndWorldHeadersStayLinear() {

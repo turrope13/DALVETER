@@ -78,3 +78,16 @@ internal fun safetyReminderTimes(plan: SafetyPlan, now: Long): SafetyReminderTim
         .takeIf { it < deadline }
     return SafetyReminderTimes(warning, maxOf(deadline, earliest))
 }
+
+/** Field Mode copy only; never claims GPS tracking or an emergency. */
+internal fun safetyFieldDeadlineNotice(plan: SafetyPlan, now: Long): String? = when (classifySafetyDeadline(plan, now)) {
+    SafetyDeadlineStatus.DUE_OR_OVERDUE ->
+        "Контрольное время наступило. Это локальная отметка, не сигнал бедствия."
+    SafetyDeadlineStatus.APPROACHING -> {
+        val minutes = safetyRemainingMinutes(plan, now)
+        if (minutes != null && minutes > 0L) "До контрольного времени не более $minutes мин."
+        else "Контрольное время близко."
+    }
+    SafetyDeadlineStatus.NOT_SET -> "Контрольное время не задано."
+    else -> null
+}

@@ -104,6 +104,7 @@ import ru.dikora.app.data.PlaceRepository
 import ru.dikora.app.data.gear.GearKit
 import ru.dikora.app.data.gear.GearLoadResult
 import ru.dikora.app.data.gear.GearRepository
+import ru.dikora.app.data.gear.uniqueGearKitsById
 import ru.dikora.app.data.knowledge.KnowledgeCategory
 import ru.dikora.app.data.knowledge.KnowledgeEntry
 import ru.dikora.app.data.knowledge.KnowledgeLoadResult
@@ -445,6 +446,7 @@ fun PlannerScreen(
         PlannerPlanSort.UPDATED -> basePlans.sortedWith(compareByDescending<PlannerPlan> { it.updatedAt }.thenBy { it.title.lowercase(Locale.ROOT) })
     }
     val preparationDataAvailable = gearError == null && gearPreparationError == null
+    val uniqueGearKits = uniqueGearKitsById(gearKits)
     val progressByPlanId = remember(preparationDataAvailable, currentPlans, gearKits, gearItems, gearPreparation, zone, today) {
         if (preparationDataAvailable) {
             val index = PlannerPreparationIndex(gearKits, gearItems, gearPreparation, zone, today)
@@ -456,18 +458,10 @@ fun PlannerScreen(
     LaunchedEffect(favoriteStoreError, workspaceSection) {
         if (favoriteStoreError != null && workspaceSection == PlannerWorkspaceSection.FAVORITES) workspaceSection = PlannerWorkspaceSection.ALL
     }
-    val sectionPlans = when (workspaceSection) {
-        PlannerWorkspaceSection.UPCOMING -> filteredPlans.filter { plannerVisibleInUpcomingWorkspace(it, now) }
-        PlannerWorkspaceSection.ALL -> filteredPlans
-        PlannerWorkspaceSection.CALENDAR -> filteredPlans
-        PlannerWorkspaceSection.PREPARATION -> filteredPlans.filter { plan ->
-            plan.status !in setOf(PlannerStatus.COMPLETED, PlannerStatus.CANCELLED) &&
-                (if (preparationDataAvailable) progressByPlanId[plan.id]?.hasIncomplete != false else true)
-        }
-        PlannerWorkspaceSection.COMPLETED -> filteredPlans.filter { it.status == PlannerStatus.COMPLETED }
-        PlannerWorkspaceSection.CANCELLED -> filteredPlans.filter { it.status == PlannerStatus.CANCELLED }
-        PlannerWorkspaceSection.FAVORITES -> if (favoriteReady) filteredPlans.filter { it.id in favoritePlanIds } else emptyList()
-    }
+    val sectionPlans = plannerWorkspacePlans(
+        filteredPlans, workspaceSection, now,
+        favoritePlanIds.takeIf { favoriteReady }, progressByPlanId, preparationDataAvailable
+    )
     val plansByStatus = PlannerStatus.entries.associateWith { status -> currentPlans.count { it.status == status } }
     val currentAndUpcomingCount = currentPlans.count { plannerVisibleInUpcomingWorkspace(it, now) }
     val completedWithOutings = currentPlans.count { it.status == PlannerStatus.COMPLETED && plannerFactualOutingCount(it, liveOutings) > 0 }
@@ -556,7 +550,7 @@ fun PlannerScreen(
                     Text("${loadError ?: placesError ?: gearError ?: gearPreparationError}. Подготовка может быть показана не полностью; исходные записи не перезаписаны.", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(vertical = 6.dp))
                 }
                 gearKitFilterId?.let { kitId ->
-                    val kitName = gearKits.distinct().singleOrNull { it.id == kitId && it.id.isNotBlank() }?.name ?: "выбранным комплектом"
+                    val kitName = uniqueGearKits[kitId]?.name ?: "выбранным комплектом"
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                         Text("Связанные планы · $kitName", modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
                         TextButton(onClick = { gearKitFilterId = null }) { Text("Сбросить") }
@@ -817,7 +811,7 @@ fun PlannerScreen(
             text = {
                 val prep = progressByPlanId[plan.id]
                 val openTasks = plan.checklist.count { !it.isCompleted }
-                val selectedKitRows = plan.gearKitIds.mapNotNull { kitId -> gearKits.distinct().singleOrNull { it.id == kitId && it.id.isNotBlank() } }
+                val selectedKitRows = plan.gearKitIds.mapNotNull { kitId -> uniqueGearKits[kitId] }
                 val selectedKitItemIds = selectedKitRows.flatMap { kit -> activePlannerGearItems(kit, gearItems) }.mapTo(mutableSetOf()) { it.id }
                 val selectedExtraGear = gearPreparation.filter { (key, state) -> key.planId == plan.id && state.isSelected }
                     .keys.mapNotNull { key -> gearItems.firstOrNull { it.id == key.gearItemId } }.filterNot { it.id in selectedKitItemIds }
@@ -997,6 +991,7 @@ private fun PlannerPlanDetailsDialog(
     var showTripPacking by remember(plan.id) { mutableStateOf(false) }
     var unlinkOutingId by remember(plan) { mutableStateOf<String?>(null) }
     val tripPacking = ru.dikora.app.data.planner.plannerTripGearSelection(plan, kits, preparation)
+    val uniqueKits = uniqueGearKitsById(kits)
     val place = plan.placeId?.let { id -> places.firstOrNull { it.id == id } }
     val linkedOutings = visiblePlannerOutings(plan, liveOutings)
     val checklistReview = remember(plan.checklist, checklistSearch, onlyUnfinishedChecklist) {
@@ -1007,7 +1002,7 @@ private fun PlannerPlanDetailsDialog(
     val displayedTaskEntries = checklistReview.shown.filter { it.kind == PlannerChecklistKind.TASK }
     val displayedRequiredEntries = checklistReview.shown.filter { it.kind == PlannerChecklistKind.REQUIRED_ITEM }
     val durationComparison = remember(plan, liveOutings) { compareTripDuration(plan, liveOutings) }
-    val selectedKitItemIdsForProgress = plan.gearKitIds.mapNotNull { kitId -> kits.distinct().singleOrNull { it.id == kitId && it.id.isNotBlank() } }
+    val selectedKitItemIdsForProgress = plan.gearKitIds.mapNotNull { kitId -> uniqueKits[kitId] }
         .flatMap { activePlannerGearItems(it, items) }.mapTo(mutableSetOf()) { it.id }
     val selectedGearIdsForProgress = selectedKitItemIdsForProgress + preparation.filter { (key, state) -> key.planId == plan.id && state.isSelected }.keys.map { it.gearItemId }
     val filteredGearItems = remember(items, gearSearch) {
@@ -1138,7 +1133,7 @@ private fun PlannerPlanDetailsDialog(
                 Text("КОМПЛЕКТЫ GEAR · ${plan.gearKitIds.size}", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
                 if (plan.gearKitIds.isEmpty()) Text("Комплекты не выбраны.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 plan.gearKitIds.forEach { kitId ->
-                    val kit = kits.distinct().singleOrNull { it.id == kitId && it.id.isNotBlank() }
+                    val kit = uniqueKits[kitId]
                     if (kit == null) Text("Комплект недоступен в GEAR", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     else {
                         Text(kit.name, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
@@ -1160,7 +1155,7 @@ private fun PlannerPlanDetailsDialog(
                     }
                     if (tripGearAttention.size > 8) Text("И ещё ${tripGearAttention.size - 8} поз. — откройте снаряжение.", style = MaterialTheme.typography.bodySmall)
                 }
-                val selectedKitItemIds = plan.gearKitIds.mapNotNull { kitId -> kits.distinct().singleOrNull { it.id == kitId && it.id.isNotBlank() } }
+                val selectedKitItemIds = plan.gearKitIds.mapNotNull { kitId -> uniqueKits[kitId] }
                     .flatMap { activePlannerGearItems(it, items) }.mapTo(mutableSetOf()) { it.id }
                 if (items.isNotEmpty()) {
                     Text("ПОДГОТОВКА СНАРЯЖЕНИЯ · ТОЛЬКО ДЛЯ ЭТОГО ПЛАНА", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
@@ -1707,9 +1702,9 @@ internal fun PlannerKitLinkEditor(
         Text("Комплекты не проверены. Связи не сброшены.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         return
     }
-    // Match the details/packing rule: only one distinct row may resolve a stable ID.
-    val rowsById = kits.distinct().filter { it.id.isNotBlank() }.groupBy { it.id }
-    val available = rowsById.values.mapNotNull { it.singleOrNull() }
+    // Duplicate catalog IDs stay unselectable even when the rows match.
+    val rowsById = kits.filter { it.id.isNotBlank() }.groupBy { it.id }
+    val available = uniqueGearKitsById(kits).values.toList()
     if (available.isEmpty()) Text("Доступных комплектов GEAR нет.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     available.forEach { kit ->
         Row(verticalAlignment = Alignment.CenterVertically) {

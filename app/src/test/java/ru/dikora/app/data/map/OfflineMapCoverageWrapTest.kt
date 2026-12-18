@@ -99,4 +99,19 @@ class OfflineMapCoverageWrapTest {
         assertEquals(180.0, kotlin.math.abs(fallback!!.point.longitude), 0.0)
         assertTrue(chukotka.contains(fallback.point.latitude, fallback.point.longitude))
     }
+
+    @Test fun linearPacificHeaderDoesNotCountGapPlacesAsCovered() {
+        val linear = OfflineMapCoverage(64.0, -170.0, 68.0, 170.0)
+        assertFalse(linear.wrapsDateline)
+        val meridian = ru.dikora.app.data.PlaceEntry("in", "Меридиан", "", 1L, latitude = 66.0, longitude = 0.0)
+        val gap = ru.dikora.app.data.PlaceEntry("gap", "Разрыв", "", 1L, latitude = 66.0, longitude = 175.0, isFavorite = true)
+        val linearCount = savedPlaceCoverage(listOf(meridian, gap), linear)
+        assertEquals(1, linearCount.inside)
+        assertEquals(1, linearCount.outside)
+        assertEquals(1, linearCount.favoritesOutside)
+        val wrapCount = savedPlaceCoverage(listOf(meridian, gap), chukotka)
+        assertEquals(1, wrapCount.inside)
+        assertEquals(1, wrapCount.outside)
+        assertEquals(0, wrapCount.favoritesOutside)
+    }
 }

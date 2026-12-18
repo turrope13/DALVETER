@@ -62,6 +62,11 @@ class GearPackCalculatorTest {
         val selection = resolveGearTripSelection(listOf("day", "ghost"), listOf(kit), listOf("a", "", " "))
         assertEquals(listOf("a"), selection.itemIds)
         assertEquals(setOf("ghost"), selection.unresolvedKitIds)
+        val twins = resolveGearTripSelection(listOf("day"), listOf(kit, kit), emptyList())
+        assertTrue(twins.itemIds.isEmpty())
+        assertEquals(setOf("day"), twins.unresolvedKitIds)
+        assertTrue(uniqueGearKitsById(listOf(kit, kit)).isEmpty())
+        assertEquals(kit, uniqueGearKitsById(listOf(kit))["day"])
     }
 
     @Test fun blankKitItemIdsAreNotPackedAndGhostKeepsWeightUnknown() {
