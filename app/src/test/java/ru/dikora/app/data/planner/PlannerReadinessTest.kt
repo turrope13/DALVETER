@@ -67,6 +67,34 @@ class PlannerReadinessTest {
     }
 
     @Test
+    fun unresolvedKitsCannotAppearComplete() {
+        val result = assessPlannerReadiness(
+            plan().copy(gearKitIds = listOf("missing")),
+            emptyList(),
+            emptyList(),
+            emptyMap(),
+        )
+        assertEquals(1, result.unresolvedKitCount)
+        assertNull(result.percent)
+        assertFalse(result.isPreparationComplete)
+    }
+
+    @Test
+    fun identicalDuplicateKitsStayUnresolvedInSelectionAndReadiness() {
+        val kit = GearKit("day", "День", listOf("a"), false)
+        val twins = plan().copy(gearKitIds = listOf("day"))
+        val refs = resolvePlannerGearReferences(twins, listOf(kit, kit), listOf("a"))
+        assertEquals(setOf("day"), refs.unresolvedKitIds)
+        assertTrue(refs.expectedIds.isEmpty())
+        val packing = plannerTripGearSelection(twins, listOf(kit, kit), emptyMap())
+        assertEquals(setOf("day"), packing.unresolvedKitIds)
+        assertTrue(packing.itemIds.isEmpty())
+        val result = assessPlannerReadiness(twins, listOf(kit, kit), emptyList(), emptyMap())
+        assertEquals(1, result.unresolvedKitCount)
+        assertNull(result.percent)
+    }
+
+    @Test
     fun selectedGearIsDeduplicatedAndOtherPlansAreIgnored() {
         val result = assessPlannerReadiness(plan(listOf(
             PlannerChecklistEntry(title = "Аптечка", kind = PlannerChecklistKind.REQUIRED_ITEM, isCompleted = true)

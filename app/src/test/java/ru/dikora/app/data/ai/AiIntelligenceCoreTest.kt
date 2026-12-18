@@ -861,6 +861,7 @@ class AiIntelligenceCoreTest {
         val metadata = AiModelRegistry.QWEN_2_5_0_5B
         val session = LocalLlmSession(metadata, maxContextTokens = 1024, predictLength = 256)
 
+        assertTrue(session.numThreads in 1..2)
         assertFalse(session.isCancelled)
         session.cancel()
         assertTrue(session.isCancelled)
@@ -1028,6 +1029,7 @@ class AiIntelligenceCoreTest {
         assertFalse(LlamaCppRuntime.isRuntimeAvailable())
         val status = LlamaCppRuntime.getRuntimeStatus()
         assertTrue(status.contains("отсутствует") || status.contains("активен"))
+        assertFalse(LlamaCppRuntime.initializeBackend())
     }
 
     @Test

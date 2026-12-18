@@ -1,0 +1,12 @@
+=== Scoped metadata source provenance ===
+Donor commit: 9a1b68d6bde95970b28b96bb817bbfc7ae46db09
+app/src/main/java/ru/dikora/app/data/backup/RestoreScopedOperationMetadata.kt
+  HEAD=4da2de505746da8700692cbd6629604aefca2b90
+  donor=4da2de505746da8700692cbd6629604aefca2b90
+app/src/test/java/ru/dikora/app/data/backup/RestoreScopedOperationMetadataTest.kt
+  HEAD=282c57bb602cc20edd338260776411ef3e293db8
+  donor=282c57bb602cc20edd338260776411ef3e293db8
+=== Production references outside codec and its test ===
+No production references; codec is not wired to restore.
+=== Standalone host script ===
+de6c5d9f2c80edc99d6e74a6f34f1f1d229c40ff

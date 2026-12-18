@@ -1,0 +1,1394 @@
+...........................................
+----------------------------------------------------------------------
+Ran 43 tests in 0.479s
+
+OK
+{
+  "revision": 36,
+  "total": 686,
+  "active": 684,
+  "status_counts": {
+    "NEEDS_VERIFICATION": 370,
+    "PARTIALLY_VERIFIED": 314
+  },
+  "category_counts": {
+    "AMPHIBIANS": 18,
+    "ARACHNIDS": 25,
+    "BIRDS": 140,
+    "FISH": 54,
+    "FUNGI": 50,
+    "GEAR": 27,
+    "GUIDES": 50,
+    "INSECTS": 82,
+    "MAMMALS": 72,
+    "PLANTS": 93,
+    "REGULATIONS": 10,
+    "REPTILES": 12,
+    "SAFETY": 10,
+    "SEASONAL": 13,
+    "TRACKS": 28
+  },
+  "missing_https_source": 349,
+  "missing_structured_evidence": 410,
+  "taxon_records": 546,
+  "taxon_records_without_evidence": 275,
+  "verified_or_partial_without_date": 45,
+  "cover_count": 133,
+  "referenced_photo_files": 141,
+  "unreferenced_photo_files": [],
+  "category_coverage": {
+    "AMPHIBIANS": {
+      "active": 18,
+      "source_url_present": 5,
+      "structured_evidence_present": 2,
+      "verified_with_source_and_date": 0,
+      "with_cover": 4
+    },
+    "ARACHNIDS": {
+      "active": 25,
+      "source_url_present": 1,
+      "structured_evidence_present": 0,
+      "verified_with_source_and_date": 0,
+      "with_cover": 1
+    },
+    "BIRDS": {
+      "active": 140,
+      "source_url_present": 127,
+      "structured_evidence_present": 126,
+      "verified_with_source_and_date": 0,
+      "with_cover": 67
+    },
+    "FISH": {
+      "active": 54,
+      "source_url_present": 53,
+      "structured_evidence_present": 53,
+      "verified_with_source_and_date": 0,
+      "with_cover": 14
+    },
+    "FUNGI": {
+      "active": 50,
+      "source_url_present": 11,
+      "structured_evidence_present": 6,
+      "verified_with_source_and_date": 0,
+      "with_cover": 3
+    },
+    "GEAR": {
+      "active": 27,
+      "source_url_present": 2,
+      "structured_evidence_present": 0,
+      "verified_with_source_and_date": 0,
+      "with_cover": 0
+    },
+    "GUIDES": {
+      "active": 50,
+      "source_url_present": 27,
+      "structured_evidence_present": 0,
+      "verified_with_source_and_date": 0,
+      "with_cover": 0
+    },
+    "INSECTS": {
+      "active": 82,
+      "source_url_present": 2,
+      "structured_evidence_present": 2,
+      "verified_with_source_and_date": 0,
+      "with_cover": 2
+    },
+    "MAMMALS": {
+      "active": 72,
+      "source_url_present": 57,
+      "structured_evidence_present": 57,
+      "verified_with_source_and_date": 0,
+      "with_cover": 28
+    },
+    "PLANTS": {
+      "active": 93,
+      "source_url_present": 26,
+      "structured_evidence_present": 23,
+      "verified_with_source_and_date": 0,
+      "with_cover": 12
+    },
+    "REGULATIONS": {
+      "active": 10,
+      "source_url_present": 10,
+      "structured_evidence_present": 0,
+      "verified_with_source_and_date": 0,
+      "with_cover": 0
+    },
+    "REPTILES": {
+      "active": 12,
+      "source_url_present": 4,
+      "structured_evidence_present": 2,
+      "verified_with_source_and_date": 0,
+      "with_cover": 2
+    },
+    "SAFETY": {
+      "active": 10,
+      "source_url_present": 10,
+      "structured_evidence_present": 3,
+      "verified_with_source_and_date": 0,
+      "with_cover": 0
+    },
+    "SEASONAL": {
+      "active": 13,
+      "source_url_present": 0,
+      "structured_evidence_present": 0,
+      "verified_with_source_and_date": 0,
+      "with_cover": 0
+    },
+    "TRACKS": {
+      "active": 28,
+      "source_url_present": 0,
+      "structured_evidence_present": 0,
+      "verified_with_source_and_date": 0,
+      "with_cover": 0
+    }
+  },
+  "high_risk_review_count": 163,
+  "contact_risk_review_count": 119,
+  "integrity_errors": []
+}
+Checking /tmp/tmp.S8qiXEy21W/build/second/libdikora_llama_jni.so
+/tmp/tmp.S8qiXEy21W/build/second/libdikora_llama_jni.so
+  [libc.so]
+Checking /tmp/tmp.S8qiXEy21W/build/first/libdikora_llama_jni.so
+/tmp/tmp.S8qiXEy21W/build/first/libdikora_llama_jni.so
+  [libc.so]
+Verified 2 ARM64 JNI libraries
+Checking /tmp/tmp.S8qiXEy21W/build/second/libdikora_llama_jni.so
+Expected ELF64 AArch64: /tmp/tmp.S8qiXEy21W/build/second/libdikora_llama_jni.so
+Checking /tmp/tmp.S8qiXEy21W/build/second/libdikora_llama_jni.so
+Missing defined JNI function: Java_ru_dikora_app_data_ai_LlamaCppRuntime_nativeInit in /tmp/tmp.S8qiXEy21W/build/second/libdikora_llama_jni.so
+Checking /tmp/tmp.S8qiXEy21W/build/second/libdikora_llama_jni.so
+Missing defined JNI function: Java_ru_dikora_app_data_ai_LlamaCppRuntime_nativeInit in /tmp/tmp.S8qiXEy21W/build/second/libdikora_llama_jni.so
+Checking /tmp/tmp.S8qiXEy21W/build/second/libdikora_llama_jni.so
+/tmp/tmp.S8qiXEy21W/build/second/libdikora_llama_jni.so
+  Несовместимый сегмент LOAD: смещение 0x0, адрес 0x0, выравнивание 0x1000
+  [libc.so]
+Checking /tmp/tmp.S8qiXEy21W/build/second/libdikora_llama_jni.so
+/tmp/tmp.S8qiXEy21W/build/second/libdikora_llama_jni.so
+  Некорректные поля сегмента LOAD
+  [libc.so]
+Checking /tmp/tmp.S8qiXEy21W/build/second/libdikora_llama_jni.so
+/tmp/tmp.S8qiXEy21W/build/second/libdikora_llama_jni.so
+  Несовместимый сегмент LOAD: смещение 0x4000, адрес 0x0, выравнивание 0x8000
+  [libc.so]
+Checking /tmp/tmp.S8qiXEy21W/build/second/libdikora_llama_jni.so
+/tmp/tmp.S8qiXEy21W/build/second/libdikora_llama_jni.so
+  Сегменты LOAD отсутствуют
+  [libc.so]
+No JNI libraries found
+Native verification policy tests passed
+Robolectric SDK test-a: attempt 1 at https://repo.maven.apache.org/maven2
+Robolectric SDK test-a: checksum mismatch at https://repo.maven.apache.org/maven2
+Robolectric SDK test-a: attempt 1 at https://maven-central.storage-download.googleapis.com/maven2
+Verified Robolectric SDK test-a
+Verified cached Robolectric SDK test-a
+Robolectric SDK test-a: attempt 1 at https://repo.maven.apache.org/maven2
+Robolectric SDK test-a: download failed at https://repo.maven.apache.org/maven2
+Robolectric SDK test-a: attempt 1 at https://maven-central.storage-download.googleapis.com/maven2
+Robolectric SDK test-a: download failed at https://maven-central.storage-download.googleapis.com/maven2
+Robolectric SDK test-a: attempt 2 at https://repo.maven.apache.org/maven2
+Robolectric SDK test-a: download failed at https://repo.maven.apache.org/maven2
+Robolectric SDK test-a: attempt 2 at https://maven-central.storage-download.googleapis.com/maven2
+Robolectric SDK test-a: download failed at https://maven-central.storage-download.googleapis.com/maven2
+Unable to download and verify Robolectric SDK test-a
+Robolectric SDK test-b: attempt 1 at https://repo.maven.apache.org/maven2
+Robolectric SDK test-b: checksum mismatch at https://repo.maven.apache.org/maven2
+Robolectric SDK test-b: attempt 1 at https://maven-central.storage-download.googleapis.com/maven2
+Robolectric SDK test-b: checksum mismatch at https://maven-central.storage-download.googleapis.com/maven2
+Robolectric SDK test-b: attempt 2 at https://repo.maven.apache.org/maven2
+Robolectric SDK test-b: checksum mismatch at https://repo.maven.apache.org/maven2
+Robolectric SDK test-b: attempt 2 at https://maven-central.storage-download.googleapis.com/maven2
+Robolectric SDK test-b: checksum mismatch at https://maven-central.storage-download.googleapis.com/maven2
+Unable to download and verify Robolectric SDK test-b
+Robolectric SDK test-c: attempt 1 at https://repo.maven.apache.org/maven2
+Robolectric SDK test-c: checksum mismatch at https://repo.maven.apache.org/maven2
+Robolectric SDK test-c: attempt 1 at https://maven-central.storage-download.googleapis.com/maven2
+mv: cannot overwrite directory '/tmp/tmp.FATjtdOV11/home/.m2/repository/org/robolectric/android-all-instrumented/test-c/android-all-instrumented-test-c.jar' with non-directory '/tmp/tmp.FATjtdOV11/home/.m2/repository/org/robolectric/android-all-instrumented/test-c/.sdk.KfBwIN'
+Robolectric SDK test-c: cache promotion failed
+Robolectric cache policy tests passed
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+PASS travel
+PASS paper map scale
+PASS decimal parser
+PASS fuel reserve computed before rounding
+PASS fuel normal and invalid
+PASS power conservative runtime
+PASS known empty tasks
+PASS partial safety tasks
+PASS unavailable safety rejects stale advice
+PASS home refuses ambiguous outing
+PASS home prioritizes safety
+PASS workspace missing is loading
+PASS numeric bounds
+PASS integrity unknown not clear
+PASS coordinate validation
+PASS coordinate rounding carries minutes
+PASS geodesy crosses date line
+PASS inventory estimate shortage
+PASS inventory conflict is unknown
+PASS inventory analytics excludes invalid
+PASS photo copy exact limit
+PASS photo copy rejects oversized
+PASS expedition overflow
+PASS expedition reserve
+PASS search cache expires
+PASS search rejects ambiguous identity
+PASS UTF8 across token boundaries
+PASS model verifies exact bytes
+PASS network rejects lookalikes
+PASS storage budget and file size
+PASS performance sample bounded
+PASS tab back removes current
+PASS accessible layout
+PASS safety boundary
+PASS safety obsolete alarms
+PASS safety duplicate identifiers
+PASS safety notification uncertainty
+PASS safety remaining rounds up
+PASS route loop length
+PASS route missing coordinates
+PASS route duplicate identifiers
+PASS map namespaces and online zoom
+PASS restore phase transition matrix
+PASS restore checkpoint tamper detection
+PASS knowledge Unicode normalization
+PASS knowledge exact name ranks first
+PASS knowledge identifier whole tokens
+PASS knowledge ambiguous or withdrawn identity
+PASS knowledge comparison bounded
+PASS weather forecast expiry
+PASS weather observed statistics
+PASS weather invalid and conflicting records
+PASS community excludes linked private details
+PASS community warns on sharing
+PASS destination east across antimeridian
+PASS destination roundtrip distance and bearing across latitudes
+PASS destination validates inputs and exact poles
+PASS route budget estimates multiplier, time and fuel together
+PASS route budget rounds up and fuel optional
+PASS route budget rejects incomplete or impossible estimates
+PASS supply deficit compares reserve-inclusive target
+PASS supply stock surplus, exact and unknown
+PASS trip packing combines kits and extras without duplication
+PASS trip packing reports missing and conflicting kits
+PASS packing review counts conditions and shortage
+PASS packing limit unknown until all weights and kits are resolved
+PASS packing review validates bounds and excludes unrequested repair items
+PASS journal dashboard local date bounds and kind
+PASS journal scope resolves identities before filters
+PASS journal duration rejects missing reversed overflow and open rows
+PASS journal duration aggregate overflow retains average
+PASS journal coverage deduplicates links and separates uncertain
+PASS journal activity comparison respects adjacent calendar windows
+PASS journal fishing analytics distinguishes zero missing and positive
+PASS journal search normalizes whitespace and yo, review has 12 months
+PASS control section fallback and isolation
+PASS location permission distinction
+PASS notification permission precedence
+PASS optional storage absent vs regular root
+PASS storage summary partial and overflow
+PASS safety overview priority
+PASS safety overview filters
+PASS only active missing place requires attention even with time and contact
+PASS complete active plan does not require attention
+PASS contact and private notes excluded from safety text search
+PASS safety overview ambiguous identities never actionable
+PASS weather quality distinguishes zero missing invalid
+PASS weather quality resolves identity before scope
+PASS weather empty quality does not invent data
+PASS community local multi-field query
+PASS community sort keeps missing dates last
+PASS global search normalizes Russian and Unicode spaces
+PASS global relevance exact prefix phrase and split terms
+PASS global ranking redacts email and coordinate pairs
+PASS bounded search stable ties and limit
+PASS global result sorting preserves default and unknown dates last
+PASS global search facets retain active missing value and global errors
+PASS knowledge content ranks above source URL, metadata still searchable
+PASS knowledge normalized region and season filters
+PASS knowledge photos exclude empty paths
+PASS knowledge recent stable ordering and invalid dates
+PASS backup safe archive paths and bounds
+PASS backup timestamp calendar and legacy compatibility
+PASS backup spool exact boundary and bytes
+PASS backup spool reads no more than one byte past limit
+PASS backup spool rejects stalled or malformed streams
+PASS backup spool cleans cancelled snapshot and propagates exception
+PASS backup spool invalid limit leaves destination untouched
+PASS performance distinguishes thrown exception and cancellation
+PASS performance successful percentile and counters
+PASS performance summary max numeric boundary
+PASS search sorting missing timestamps do not collide with max date
+PASS search precomputed title sort stable ordering at scale
+PASS UTF8 finish idempotent and truncated sequence replaced once
+PASS UTF8 malformed pieces and all split positions
+PASS optional storage propagates scan callback failure
+PASS storage ignores symbolic links and reports partial result
+PASS planner journal valid and empty links
+PASS planner journal source unknown distinct from empty
+PASS planner journal repeats and ambiguous target
+PASS planner journal shared outing and duplicate plan identity
+PASS storage batch enforces global budget
+PASS storage batch absent optional root does not spend budget
+PASS storage batch propagates cancellation before next root
+PASS home retains known safety evidence when overdue count unavailable
+PASS home rejects safety data from unavailable source
+PASS collapsed recommendations retain all urgent and first normal
+PASS tile grid exact gaps and limit
+PASS tile grid font scale
+PASS tile grid invalid constraints fallback
+PASS tile grid multi-column cells fit actual width
+Local JVM checks: 131 passed, 0 failed
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+PASS periodic tile layout at extreme finite x
+PASS wrapped tile layouts equal across many worlds
+PASS vertical camera clamped before converting to tile index
+PASS relative projection cannot overflow finite pixels
+PASS relative projection rejects nonfinite inputs
+PASS GPS deadline rejects callback at and after timeout
+PASS GPS extreme timestamps safely rejected or accepted
+PASS route read rejects illegal negative counts instead of accepting EOF
+PASS route read rejects count larger than buffer
+PASS route read preserves short chunks
+PASS sketch preserves common scale
+PASS sketch crosses date line locally
+PASS sketch polar longitude aliases are coincident on a dateline route
+PASS sketch is invariant when synthetic pole representation changes
+PASS sketch keeps real longitude differences near but not exactly at the pole
+PASS sketch excludes ambiguous and missing stops without bridging
+PASS sketch narrow viewport stays bounded
+PASS sketch coincident stops centered
+PASS GPX XML roundtrip escapes names and uses decimal coordinates
+PASS GPX closed route repeats start
+PASS GPX normalizes east date line and preserves CR
+PASS GPX rejects incomplete duplicate and invalid coordinates
+PASS GPX rejects illegal XML control and unpaired surrogate
+PASS GPX rejects oversized output
+PASS supplies uses reserve before rounding
+PASS supplies rounds requirement up and preserves measured stock
+PASS supplies distinguishes missing and surplus
+PASS supplies rejects invalid ranges
+PASS GPS rejects invalid monotonic timestamps
+PASS GPS accepts fresh boundary and rejects stale future inaccurate
+PASS Mercator roundtrip across supported latitudes and zooms
+PASS tile coordinate agrees with projection
+PASS visible tile wrap deduplicated and bounded
+PASS visible selection reports limited count
+PASS route document bounded and cancellation propagates
+PASS route document refuses stalled provider
+PASS offline initial camera does not inherit zoom or rotation from an outside command
+PASS offline initial camera ignores out-of-coverage launch and saved positions
+PASS offline initial camera keeps one accepted command across the dateline alias
+PASS offline initial camera keeps launch fix priority without borrowing saved rotation
+PASS coverage: closed route counts all legs and preserves gap
+PASS coverage: missing and duplicate stops never bridged
+PASS coverage: antimeridian gap is outside
+PASS coverage: full longitude allows date line crossing
+PASS coverage: interior latitude peak outside
+PASS coverage: polar departures equal arrivals only with full longitude bounds
+PASS coverage: cancellation is propagated
+Map/field JVM checks: 47 passed, 0 failed
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+PASS Route import reads exactly the configured limit
+PASS Oversized provider is consumed by at most limit plus one byte
+PASS Provider returning too many bytes for requested length fails
+PASS Provider returning zero bytes fails without spinning
+PASS Cancellation after provider read is propagated
+PASS GPX checks cancellation before decoding malformed input
+PASS GPX round trip Cyrillic and closed route
+PASS GPX unnamed points use defaults
+PASS GPX single track segment converted explicitly
+PASS GPX rejects multiple routes or segments
+PASS GPX rejects missing or invalid coordinates
+PASS decimal coordinates reject values rounded to legal boundaries
+PASS GPX rejects rounded out-of-range decimals and oversized raw attributes
+PASS GPX rejects malformed UTF8 and wrong namespace
+PASS GPX rejects DTD and external entity
+PASS GPX rejects XML 1.1-only character references in names
+PASS GPX Unicode name roundtrip
+PASS GPX rejects nested fake point and duplicate name
+PASS GPX limits bytes depth and points
+PASS GPX reimports very small decimal coordinates
+PASS GPX full closed export reimports without truncation
+PASS GPX rejects foreign unmarked 501 explicit points
+PASS GPX preserves deliberate repeated stop in open route
+PASS GPX legacy small route preserves explicit end point
+PASS GPX marker requires repeated endpoint
+PASS GPX foreign lookalike is ignored
+PASS GPX rejects misplaced duplicate and nonempty marker
+PASS deviation on equatorial segment
+PASS deviation clamps outside segment
+PASS deviation date line
+PASS deviation includes return segment
+PASS deviation rejects gaps antipodes and invalid fix
+PASS deviation handles duplicate coordinates
+PASS area local rectangle and reversal
+PASS area date line and repeated end
+PASS area rejects bow tie collinear invalid and large extent
+PASS projection midpoint and remainder
+PASS projection shared vertex is not ambiguous
+PASS single leg progress is not ambiguous due to a nearby endpoint candidate
+PASS single date-line leg progress is not ambiguous due to a nearby endpoint candidate
+PASS equatorial leg is genuinely ambiguous from the exact pole
+PASS projection overlapping return legs are ambiguous
+PASS projection crossing ambiguity
+PASS projection closed route start ambiguous
+PASS projection date line
+PASS projection outside clamps to endpoint
+PASS projection zero length and invalid uncertainty
+PASS projection uncertainty exposes nearby parallel legs
+PASS projection rejects duplicate and blank identities
+PASS projection maximum 500-stop route retains correct length
+PASS projection reference remains valid across antimeridian
+PASS projection reference on closing segment
+PASS route projection stops while scanning segments
+PASS route reference propagates cancellation before returning a marker
+ROUTE_REFERENCE fixes=12 stops=500 geometry_builds=1 segments_built=499
+PASS route reference builds at most one exact geometry across twelve position fixes
+PASS route reference session uses defensive snapshot and rejects changed provenance
+PASS route reference session retains pole and closing-arc behavior
+Navigation JVM checks: 57 passed, 0 failed
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+PASS coverage inside and boundary
+PASS coverage outside and missing
+PASS coverage unknown bounds never implies inside
+PASS coverage duplicate and invalid IDs unknown
+PASS coverage invalid bounds unknown
+PASS coverage exact antimeridian alias
+PASS coverage empty route
+PASS map prefix preserves bytes and leaves payload
+PASS map prefix rejects short and wrong header
+PASS map prefix handles short reads
+PASS map prefix rejects zero progress
+PASS map prefix propagates cancellation
+PASS plan comparison shorter scenario
+PASS plan comparison overrun includes stops
+PASS plan comparison exact match
+PASS plan comparison rejects missing invalid and inconsistent duration
+PASS plan comparison real budget includes multiplier stops and reserve
+PASS plan comparison closed route accounts for return
+Trip/map JVM checks: 18 passed, 0 failed
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+PASS empty inventory
+PASS decimal addition
+PASS record cost not multiplied
+PASS unknown price not zero
+PASS explicit zero cost known
+PASS invalid cost rejected
+PASS conflicting inventory rows excluded
+PASS identical duplicates counted once
+PASS invalid ids and quantities
+PASS large values finite sum
+PASS shared and unique references
+PASS missing record and incomplete cost
+PASS conflicting item unresolved
+PASS condition and stock issues
+PASS empty kits
+PASS unrelated inventory excluded
+PASS packing exact shortage rows
+PASS unknown stock distinct from shortage
+PASS zero requested not flagged
+PASS unknown weight and condition independent
+PASS large kit preserves order and membership
+PASS large kit rejects unknown input
+PASS kit issues retain stable ordinal, exact diagnosis and no assumption from costs
+PASS conflicting duplicate inventory has no arbitrary name or optimistic condition
+PASS large issue list is strictly scoped to kit order
+DALVETER gear review: 25 scenarios passed
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+PASS equal split
+PASS round up fractional gram
+PASS zero load and zero limit
+PASS exact group capacity
+PASS known overload
+PASS partial overload remains visible
+PASS partial within capacity stays unknown
+PASS no chosen capacity
+PASS invalid participant count
+PASS invalid mass and limit
+PASS maximum capacity
+PASS Long maximum rounding
+PASS unsigned input boundaries
+PASS reject ambiguous and oversized input
+PASS overflow input and caller limits
+PASS 5000 randomized cases against BigInteger
+GEAR_GROUP_PASS=16; GENERATED_CASES=5000
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+PASS duplicate references and independent identical labels
+PASS conflicting and missing inventory cannot confirm positive counts
+PASS invalid edits are excluded and can recover without inventory mutation
+PASS zero quantity stock and known zero mass
+PASS unknown packed mass and unresolved kit remain distinct
+PASS maximum supported quantity and unit weight
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+PASS legacy fields absent
+PASS stored properties roundtrip
+PASS invalid stored mass
+PASS zero distinct from missing
+PASS invalid stored dates
+PASS leap date
+PASS blank fields clear properties
+PASS invalid form
+PASS legacy edits preserve properties
+PASS explicit edit clears properties
+PASS packing default mass
+PASS temporary override
+PASS explicit unknown override
+PASS ambiguous inventory mass
+PASS inventory mass uses available quantity
+PASS inventory mass unknown not zero
+PASS inventory mass conflicts
+PASS past and today
+PASS trip horizon inclusive
+PASS outside horizon
+PASS unknown date
+DALVETER gear care: 21 scenarios passed
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+PASS Russian decimals
+PASS blank stock unknown
+PASS explicit zero stock
+PASS invalid stock rejected
+PASS negative rate rejected
+PASS exponent rejected
+PASS people lower bound
+PASS people upper bound
+PASS reserve upper bound
+PASS invalid fixed cost
+PASS daily and fixed budget plus reserve
+PASS fixed only budget
+PASS missing all budget
+PASS water reserve
+PASS duration invalid
+PASS fixed cost rounded once
+PASS stock deficit
+PASS invalid constructed profile
+PASS invalid constructed decimal
+PASS blank inputs retain unknown
+PASS oversized direct rate
+PASS oversized digits
+PASS rate input boundary
+PASS oversized participant count
+PASS oversized reserve
+PASS oversized optional fields
+PASS participant input is never silently truncated
+PASS reserve input is never silently truncated
+PASS grouped maximum rate retains all digits
+PASS oversized editor input is bounded but remains invalid
+30 planner resource scenarios passed
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+PASS checklist normalization and search
+PASS checklist pending filter
+PASS checklist completed retained in totals
+PASS checklist no match
+PASS ambiguous checklist mutation denied
+PASS blank or missing checklist ID denied
+PASS unique checklist entry accepted
+PASS visible links deduplicated
+PASS ambiguous live outing excluded
+PASS blank live outing excluded
+PASS exact duration
+PASS longer duration
+PASS shorter duration
+PASS active not compared
+PASS missing end not compared
+PASS negative interval not compared
+PASS overflow interval not compared
+PASS invalid planned duration
+PASS multiple or repeated links not compared
+PASS aggregate selected cohort
+PASS shared outing excluded even outside selected plans
+PASS duplicate plan ID excluded
+PASS duplicate live IDs excluded from aggregate
+23 trip history scenarios passed
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+PASS empty keeps every bucket
+PASS Monday first and Sunday last
+PASS four ordered time blocks
+PASS same day multiple outings and completion
+PASS all seven weekdays
+PASS hour boundaries
+PASS future date excluded not future hour today
+PASS zone changes date and weekday
+PASS zone changes time block
+PASS zone future boundary
+PASS leap day
+PASS DST repeated hour counted as two outings but one date
+PASS extreme timestamps do not overflow
+PASS independent reference 5000 generated records across zones
+JOURNAL_CALENDAR_PASS=14; GENERATED_RECORDS=5000; ZONES=4
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+PASS winter crosses calendar year and compares matching months
+PASS incomplete winter excludes January and February
+PASS unavailable earlier months never become a zero baseline
+PASS partial earlier coverage cannot yield total comparison
+PASS covered empty months are zero records not unknown
+PASS both zero returns zero delta without percentage
+PASS future and current month excluded
+PASS current year matches only completed months
+PASS empty history cannot imply a zero baseline
+PASS annual counts use Long and do not overflow Int
+PASS invalid coverage and negative counts rejected
+PASS production source uses Moscow year boundary and global identity resolution
+PASS other kinds establish local history but do not inflate selected counts
+PASS current future and ambiguous records never establish historical coverage
+PASS same instant respects selected calendar zone
+Journal activity comparison: 15 scenarios passed
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+PASS 401994 independent distance comparisons; 3 cancellation/bounds checks
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+PASS substitution
+PASS transposition
+PASS scientific
+PASS short not guessed
+PASS exact not suggested
+PASS punctuation
+PASS long bounded
+PASS archive excluded
+PASS withdrawn excluded
+PASS conflicting id excluded
+PASS limit zero
+PASS no distant guesses
+PASS related subject above alphabet
+PASS cross category explicit subject
+PASS unrelated category excluded
+PASS no self
+PASS archive excluded from related
+PASS withdrawn excluded from related
+PASS related conflicting id excluded
+PASS related stable
+PASS related limit
+PASS fungi caution
+PASS plant caution
+PASS regulation caution
+PASS safety caution
+PASS ordinary category no special caution
+PASS outdated excluded from suggestions
+PASS outdated excluded from related
+PASS outdated duplicate invalidates active
+PASS related normalized ties and cap
+PASS related stable large permutation
+PASS related zero limit
+PASS all twelve month names match independent of case
+PASS month forms never match embedded unrelated words
+PASS year wrap and inclusive endpoints
+PASS arbitrary seasonal text retains substring search
+PASS commas do not create a range
+PASS malformed through separator does not create a range
+PASS cancellation during multiple range scan
+PASS adversarial typo output matches full sort
+PASS late exact hit suppresses prior suggestions
+TYPO_CANDIDATES offered=990 peak_retained=10 limit=10
+PASS retained typo candidates bounded by result cap
+PASS top-K matches distinct mixed ranking and late better duplicate
+43 knowledge discovery scenarios passed
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+PASS substitution
+PASS transposition
+PASS scientific
+PASS short not guessed
+PASS exact not suggested
+PASS punctuation
+PASS long bounded
+PASS archive excluded
+PASS withdrawn excluded
+PASS conflicting id excluded
+PASS limit zero
+PASS no distant guesses
+PASS related subject above alphabet
+PASS cross category explicit subject
+PASS unrelated category excluded
+PASS no self
+PASS archive excluded from related
+PASS withdrawn excluded from related
+PASS related conflicting id excluded
+PASS related stable
+PASS related limit
+PASS fungi caution
+PASS plant caution
+PASS regulation caution
+PASS safety caution
+PASS ordinary category no special caution
+PASS outdated excluded from suggestions
+PASS outdated excluded from related
+PASS outdated duplicate invalidates active
+PASS related normalized ties and cap
+PASS related stable large permutation
+PASS related zero limit
+PASS all twelve month names match independent of case
+PASS month forms never match embedded unrelated words
+PASS year wrap and inclusive endpoints
+PASS arbitrary seasonal text retains substring search
+PASS commas do not create a range
+PASS malformed through separator does not create a range
+PASS cancellation during multiple range scan
+PASS adversarial typo output matches full sort
+PASS late exact hit suppresses prior suggestions
+TYPO_CANDIDATES offered=990 peak_retained=10 limit=10
+PASS retained typo candidates bounded by result cap
+PASS top-K matches distinct mixed ranking and late better duplicate
+43 knowledge discovery scenarios passed
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+PASS valid metadata inclusive boundary
+PASS unmarked cannot be counted
+PASS missing zero negative and future dates
+PASS nonpositive clock
+PASS blank or missing source title
+PASS unsafe source or empty body
+PASS empty catalogue
+PASS retired excludes all other buckets
+PASS outdated overrides metadata
+PASS offline and metadata independent
+PASS mixed counts
+PASS 5000 randomized rows against independent filters
+KNOWLEDGE_OVERVIEW_PASS=12; GENERATED_ROWS=5000
+test_bad_status_slot_gap_detected (__main__.JournalSchemaTests.test_bad_status_slot_gap_detected) ... ok
+test_cross_outing_gap_detected (__main__.JournalSchemaTests.test_cross_outing_gap_detected) ... ok
+test_delete_event_cascades (__main__.JournalSchemaTests.test_delete_event_cascades) ... ok
+test_delete_outing_cascades (__main__.JournalSchemaTests.test_delete_outing_cascades) ... ok
+test_failed_transaction_restores_rows (__main__.JournalSchemaTests.test_failed_transaction_restores_rows) ... ok
+test_missing_event_rejected (__main__.JournalSchemaTests.test_missing_event_rejected) ... ok
+test_missing_outing_rejected (__main__.JournalSchemaTests.test_missing_outing_rejected) ... ok
+test_orphan_detected_even_if_fk_disabled_during_write (__main__.JournalSchemaTests.test_orphan_detected_even_if_fk_disabled_during_write) ... ok
+test_outing_photo_without_event (__main__.JournalSchemaTests.test_outing_photo_without_event) ... ok
+test_readonly_copy (__main__.JournalSchemaTests.test_readonly_copy) ... ok
+test_unique_open_slot (__main__.JournalSchemaTests.test_unique_open_slot) ... ok
+test_valid (__main__.JournalSchemaTests.test_valid) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.030s
+
+OK
+test_cascade (__main__.WriteGuardTests.test_cascade) ... ok
+test_event_update (__main__.WriteGuardTests.test_event_update) ... ok
+test_idempotent (__main__.WriteGuardTests.test_idempotent) ... ok
+test_ignore (__main__.WriteGuardTests.test_ignore) ... ok
+test_legacy_repair (__main__.WriteGuardTests.test_legacy_repair) ... ok
+test_lifecycle (__main__.WriteGuardTests.test_lifecycle) ... ok
+test_photo_insert (__main__.WriteGuardTests.test_photo_insert) ... ok
+test_photo_update (__main__.WriteGuardTests.test_photo_update) ... ok
+test_status (__main__.WriteGuardTests.test_status) ... ok
+test_transaction (__main__.WriteGuardTests.test_transaction) ... ok
+test_valid_move (__main__.WriteGuardTests.test_valid_move) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.028s
+
+OK
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+PASS future current sample does not replace observation
+PASS missing current temperature falls back to observation
+PASS nonfinite current temperature is not displayed
+PASS zero is genuine temperature
+PASS valid forecast wins
+PASS out-of-range observation not selected
+PASS newer empty observation does not hide measured temperature
+PASS reject future fetch
+PASS reject invalid fetch timestamp
+PASS reject older response
+PASS reject conflicting same-version response
+PASS allow identical cache retry
+PASS reject stale response replacing current cache
+PASS allow newer current forecast
+PASS allow first stale forecast for offline reading
+PASS allow recovery from future cached timestamp
+PASS reject wrong cache identity
+PASS do not return future cache
+PASS stale cache remains available with its timestamp
+PASS fresh cache avoids request
+PASS missing cache requests provider
+PASS expiry boundary requests provider
+PASS future fetched timestamp cannot suppress request
+PASS missing expiry cannot suppress request
+PASS blank source cannot suppress request
+PASS empty forecast cannot suppress requests
+PASS timestamp-only forecast cannot suppress requests
+PASS duplicate hourly timestamps rejected
+PASS unsorted daily timestamps rejected
+PASS zero wind and precipitation are real data
+PASS invalid pressure rejects payload
+PASS invalid humidity rejects payload
+PASS valid hourly-only forecast can be cached
+PASS invalid legacy payload recovers from older valid response
+PASS home does not display corrupted forecast
+PASS bounded number of points
+PASS hourly forecast displayed separately from observation
+PASS past hourly sample not displayed as current
+PASS far future forecast not displayed
+PASS hourly forecast expiry enforced
+PASS nearest valid temperature chosen
+PASS exact current time hourly forecast explicitly marked
+PASS conflicting cached forecast suppressed
+PASS missing place suppresses hourly forecast
+PASS explicit current forecast preferred over upcoming
+PASS fresh sample wins over newer download
+PASS earlier upcoming sample still wins
+PASS equal current sample uses newer download
+PASS empty forecast page has zero page number
+PASS sparse forecast pages preserve order
+PASS out-of-range page selects final partial page
+PASS every individual metric constitutes weather data
+PASS exactly 500 combined points accepted
+PASS 501 combined points across series rejected
+PASS one real metric among timestamp-only rows accepted
+PASS invalid final daily point rejects otherwise usable forecast
+PASS each forecast series has independent timestamp order
+PASS valid snapshot and expired forecast are not corruption
+PASS orphan forecast degrades Home health even when observation is usable
+PASS duplicate identical cache rows are ambiguous
+PASS clock rollback invalidates previously healthy forecast
+PASS invalid and future observations reported; missing temperature is legitimate
+Weather cache: 62 scenarios
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+PASS existing archive never overwritten
+PASS existing archive survives cancelled attempt
+PASS existing empty file never claimed
+PASS directory is not deleted on write failure
+PASS symlink and its target preserved
+PASS broken symlink not followed
+PASS new destination exact limit
+PASS oversized staging removed
+PASS staging read failure removed
+PASS cancelled new staging removed
+PASS snapshot propagates cancellation before handling стоп чтения
+PASS snapshot propagates cancellation before handling отрицательный размер
+PASS snapshot propagates cancellation before handling сверх лимита
+PASS snapshot propagates cancellation before handling конец потока
+PASS checkpoint rejects invalid negative stream result
+PASS checkpoint never requests more than remaining plus one
+PASS checkpoint rejects return larger than requested
+PASS checkpoint rejects stalled stream
+PASS checkpoint exact budget across files
+PASS checkpoint detects changed bytes
+PASS checkpoint detects unexpected entries
+PASS checkpoint retains original on repeated generation
+PASS checkpoint refuses forged reference
+PASS JSON standard object
+PASS JSON standard array
+PASS JSON escaped brackets inside string
+PASS JSON separate objects may reuse keys
+PASS JSON exact depth bound
+PASS JSON beyond depth bound
+PASS JSON 100000 nested arrays safely rejected
+PASS JSON 100000 nested objects safely rejected
+PASS JSON duplicate literal keys
+PASS JSON duplicate Unicode escaped keys
+PASS JSON duplicate escaped slash keys
+PASS JSON nested duplicate keys
+PASS JSON Unicode escaped surrogate keys
+PASS JSON rejects trailing document
+PASS JSON rejects trailing comment
+PASS JSON rejects unquoted key
+PASS JSON rejects single quotes
+PASS JSON rejects equals separator
+PASS JSON rejects missing object comma
+PASS JSON rejects trailing object comma
+PASS JSON rejects trailing array comma
+PASS JSON rejects sparse array
+PASS JSON rejects invalid number spellings
+PASS JSON rejects invalid literal
+PASS JSON rejects unescaped control
+PASS JSON rejects invalid escapes
+PASS JSON rejects truncated input
+PASS JSON rejects incorrect root
+PASS JSON exact decoded string budget
+PASS JSON exceeds decoded string budget
+PASS JSON exceeds key budget
+PASS JSON object key count limit
+PASS JSON text length limit
+PASS JSON errors do not disclose field values
+PASS JSON exact total value budget
+PASS JSON global nested value budget
+PASS JSON wide arrays rejected before allocation
+PASS JSON exact numeric token length
+PASS JSON huge numeric token rejected
+PASS JSON paired surrogate accepted
+PASS JSON lone high surrogate rejected
+PASS JSON lone low surrogate rejected
+PASS JSON high surrogate followed by ordinary char rejected
+PASS spool handles full and short chunks
+PASS snapshot handles multiple chunks and sources
+PASS JSON rejects long mantissa early
+PASS JSON counts exponent sign in number budget
+PASS snapshot clears temporary buffer: success
+PASS snapshot clears temporary buffer: read-failure
+PASS snapshot clears temporary buffer: oversize
+PASS snapshot clears temporary buffer: close-failure
+PASS snapshot clears temporary buffer: cancel
+PASS checkpoint hashes original manifest even when caller clears list
+PASS checkpoint uses initial manifest rather than replacement digest
+PASS journal paths distinguish absent root and actual journal files
+PASS journal path access failure is never interpreted as absence
+PASS journal root access failure is not an empty operation
+PASS journal root and entries reject symlinks and incorrect types
+PASS strict sidecar JSON keeps valid nested future fields readable
+PASS strict route JSON accepts five-level schema and rejects deeper values
+PASS sidecar JSON rejects duplicate fields and trailing content
+Backup safety: 84 scenarios passed, 0 failed
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+PASS exact limit and byte evidence
+PASS limit failure before destination
+PASS cancellation during large write aborts before validation
+PASS caught cancellation poisons staged writer
+PASS invalid archive never opens destination
+PASS mismatching provider readback fails
+PASS primary failure retains cleanup failure as suppressed
+PASS cleanup failure after verified copy is not success
+PASS caught validation cancellation is still fatal before destination
+PASS validation skip is cancellable
+PASS unexpected error caught by validator cannot authorize export
+PASS validation cancellation retains exact error on subsequent reads
+PASS caught single-byte cancellation retains exact error on write and flush
+PASS cancellation during destination copy retains error and cleans staging
+PASS cancellation during destination readback retains error
+Verified backup export: 15 scenarios passed
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+PASS admitted writer blocks exclusive across threads until cleanup
+PASS exclusive denies synchronous blocks without invoking mutation
+PASS nested writer cancellation releases both leases
+PASS closed exclusive lease never regains authority
+Restore admission: 4 scenarios passed
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+PASS empty array preserves whitespace
+PASS old unknown fields and unsupported records preserved verbatim
+PASS invalid documents and duplicate keys never invoke commit
+PASS invalid new row fails without writing
+PASS adapter validation failure before commit leaves document unchanged
+PASS confirmed append requires exact readback
+PASS false commit with changed memory never reports success
+PASS true commit without matching readback never reports success
+PASS exclusive rejects before read or commit
+PASS concurrent appends preserve all records and block exclusive during commit
+PASS scanner rejects excessive nesting before mutation
+Legacy trip document: 11 scenarios
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+PASS: confirmed, blocked, false commit, readback mismatch, commit exception, read exception, concurrent serialized writers and exclusive denial during readback
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+PASS round trip
+PASS separate maps including online
+PASS legacy missing rotation defaults north
+PASS malformed fields rejected
+PASS finite coordinate and zoom bounds
+PASS blank keys rejected
+PASS polar antimeridian and online camera limits
+Map viewport record: 7 scenarios passed
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+PASS fresh plan set replaces obsolete deadline and removed ID
+PASS corrupt or ambiguous snapshot changes no alarms
+PASS stale receiver cannot replace updated or removed plan
+PASS partial cancellation or registration failure remains visible
+PASS exclusive restore rejects registration before reading or cancelling
+PASS cancellation propagates and releases admission
+PASS registration serialized and admission held through callback
+PASS delivery rejects obsolete, early and ambiguous reminders
+PASS read-only notification delivery remains available during restore admission
+PASS notification delivery and obsolete cancellation are serialized
+Safety reminder reconciliation: 10 scenarios passed
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+PASS fresh 17 unique unchecked items
+PASS backup items in correct stages
+PASS additive upgrade preserves custom and checked states
+PASS existing edited reserve item and repeat are preserved
+PASS ambiguous reserved ID in wrong group rejected
+PASS missing or duplicate groups and IDs rejected
+PASS repository add is explicit and persists through storage contract
+PASS stale edit and failed write preserve current snapshot
+PASS creating plans never silently resets global checklist
+Safety checklist: 9 scenarios passed
+.......................
+----------------------------------------------------------------------
+Ran 23 tests in 0.075s
+
+OK
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+PASS AI whitespace coordinates
+PASS AI newline coordinates
+PASS AI dotted phone
+PASS AI unicode email
+PASS AI bearer token
+PASS AI quoted secret
+PASS AI ISO date preserved
+PASS search hemispheric coordinates
+PASS search DMS coordinates
+PASS search newline coordinates
+PASS search explicit API key
+PASS search bearer token
+PASS community hemispheric warning
+PASS community newline warning
+PASS community dotted phone warning
+PASS community date not phone
+PASS plain Russian stays readable
+PASS AI explicit and legacy labels
+PASS AI idempotence
+PASS search existing coordinate and date behavior
+PASS community sharing still explicit and unchanged
+PASS AI hides before truncation
+PASS coordinate before sentence punctuation
+PASS quoted secret escaped quote
+PASS unclosed quoted secret
+PASS global search does not hide unlabeled ordinary key
+PASS AI multiline explicit secret
+PASS AI multiline legacy secret
+PASS search JSON quoted key
+PASS multiline phone remains masked in global search
+PASS access token
+PASS refresh token JSON
+PASS client secret
+PASS basic auth
+PASS share credential warning
+PASS share password warning
+PASS ordinary text not credentials
+PASS expanded redaction idempotence
+PASS folded Basic header
+PASS folded Bearer header
+PASS JSON Basic authorization
+PASS JSON Bearer authorization
+PASS URL userinfo without domain suffix
+PASS URL encoded password
+PASS URL credential warning
+PASS JSON authorization warning
+PASS folded header warning
+PASS ordinary URL preserved
+PASS new masks idempotent
+PASS long quoted secret does not exhaust stack
+PASS long escaped quoted secret does not exhaust stack
+PASS long unclosed quoted secret does not exhaust stack
+PASS URL key parameter hidden
+PASS URL fragment token hidden
+PASS OAuth code masked in URL
+PASS signed URL signature masked
+PASS API key header masked
+PASS API key JSON header masked
+PASS URL and header credential warnings
+PASS normal query remains readable
+PASS new URL masks idempotent
+Privacy/search: 61 scenarios passed, 0 failed
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+PASS empty session and clear
+PASS mixed outcomes and sensitive operation names excluded
+PASS successful percentile calculation
+PASS no successful timings
+PASS bounded history reassigns report numbers after eviction
+PASS concurrent recording clearing and report snapshots
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+AI_METADATA_PARITY=181440; ACCEPTED=12; MISMATCHES=0
+PASS 049 shared verification metadata parity
+PASS identical article copies count once
+PASS conflicting article copies excluded
+PASS withdrawn duplicate invalidates live copy
+PASS archive flag case insensitive
+PASS 047 malformed archive flag rejected
+PASS 047 explicit active flag accepted
+PASS 047 withdrawn status case-insensitive
+PASS 047 withdrawn enum alias rejected
+PASS outdated not used in search
+PASS outdated alias not used
+PASS outdated not used in composition
+PASS outdated direct answer not used
+PASS outdated conflict not used
+PASS 047 nonarticle excluded
+PASS 047 verified missing URL insufficient
+PASS 047 verified insecure URL insufficient
+PASS blank article id rejected
+PASS source URL not a topical match
+PASS status not a topical match
+PASS scientific name searchable
+PASS empty season does not boost
+PASS composer without sources insufficient
+PASS composer unknown status insufficient
+PASS composer missing source insufficient
+PASS composer excludes withdrawn evidence
+PASS direct answer unknown status insufficient
+PASS direct answer conflicting article refused
+PASS direct answer source metadata not topical
+PASS direct answer plant warning by category
+PASS fishing prep no phantom source
+PASS fishing prep only real article excerpts
+PASS direct answer valid article retained
+PASS integrated inflected query returns original source
+PASS integrated ranking preserves withdrawn gate
+PASS integrated ranking preserves archive gate
+PASS integrated ranking rejects conflicting duplicate
+PASS integrated ranking does not use source labels
+PASS integrated ranking requires all terms
+PASS integrated ranking retains unverified warning
+PASS integrated ranking ignores non-article records
+PASS integrated ranking refuses oversized query
+PASS integrated ranking bounded results
+PASS 026 repository routing and core choose same inherited module
+PASS 026 explicit weather overrides old gear in answer
+PASS 026 explicit mode respected in answer
+PASS 026 inherited topic cannot bypass personal data consent
+PASS 027 route query not substituted with place citation
+PASS 027 map file question empty context honest
+PASS 027 route query respects disabled privacy
+PASS 027 saved places still searchable
+PASS 034 map unknown count stays unknown
+PASS 034 hidden JOURNAL count not exposed
+PASS 034 incomplete history cannot rank
+PASS 034 malformed negative count cannot rank
+PASS 034 confirmed zero is distinct from unknown
+PASS 034 contradictory favorite records excluded
+PASS 034 identical place copies count once
+PASS 037 backup guidance does not invent local archive status
+PASS 037 backup explicit query overrides prior map topic
+PASS 037 backup no personal warnings or records exposed
+PASS 037 backup morphology and ordinary reserve supplies distinct
+PASS 038 SAFETY audit independent of KNOWLEDGE permission
+PASS 038 KNOWLEDGE audit independent of SAFETY permission
+PASS 038 unavailable SAFETY is not a missing target
+PASS 038 unavailable planner suppresses both audits
+PASS 038 available safety target not reported missing
+PASS 039 confirmed pending tasks counted
+PASS 039 missing counts unknown
+PASS 039 partial count not treated as complete
+PASS 039 negative pending count rejected
+PASS 039 pending above total rejected
+PASS 039 confirmed zero remains zero
+PASS 040 historical removed item still counted
+PASS 040 missing kit not counted as empty
+PASS 040 unknown kit members not counted as empty
+PASS 040 missing live member not silently discarded
+PASS 040 conflicting kit refused
+PASS 040 missing permission prevents history comparison
+PASS 040 duplicate outing references counted once
+PASS 040 empty recorded kit distinct from unknown history
+PASS 041 fishing outing count not catch count
+PASS 041 catch count from journal
+PASS 041 unknown not zero
+PASS 041 explicit zero valid
+PASS 041 negative invalid
+PASS 041 identical events collapsed
+PASS 041 cross-parent duplicate rejected
+PASS 041 wrong event type excluded
+PASS 041 catch sum long
+PASS 041 incomplete events indicated
+PASS 041 personal catch respects privacy
+PASS 042 cross engine unknown kind not fishing
+PASS 042 cross engine wrong kind rejected
+PASS 042 cross engine mismatched owner rejected
+PASS 042 cross engine blank event ID rejected
+PASS 042 cross engine event identity resolved before scope
+PASS 042 cross engine exact copies count once
+PASS 042 cross engine explicit zero
+PASS 042 cross engine negative count unknown
+PASS 042 cross engine long aggregate
+PASS 042 incomplete catch distinguished from complete
+PASS 042 producer incomplete flag respected
+PASS 042 animal species excluded from fish ranking
+PASS 042 equivalent fish names merged
+PASS 042 weather physical range checked
+PASS 042 simultaneous conflicting weather unknown
+PASS 042 simultaneous agreeing pressure retained
+PASS 042 latest invalid observation ignored
+PASS 042 duplicated outings do not inflate weather sample
+PASS 042 separate weather sample counts
+PASS 042 five same metric samples sufficient
+PASS 042 incomplete catch excluded from weather correlation
+PASS 042 cross report unknown catch text
+PASS 042 cross report explicit zero text
+PASS 042 refuse arbitrary comparison from three outings
+PASS 042 disabled weather data not used
+PASS 043 global search help local and source-free
+PASS 043 search help ignores private context
+PASS 043 ordinary personal search not intercepted
+PASS 043 explicit feature help triggers fixed routing
+PASS 043 backup help still fixed
+PASS 044 navigation help is source free
+PASS 044 map coverage help no tile claim
+PASS 044 personal route query not intercepted
+PASS 044 navigation local routing matches answer
+PASS 044 help does not leak context
+PASS 045 safety verified checklist count
+PASS 045 safety absent counter unknown
+PASS 045 safety negative count unknown
+PASS 045 safety impossible count unknown
+PASS 045 safety duplicates unknown
+PASS 045 safety long total
+PASS 045 safety zero known
+PASS 045 safety missing checklist in answer
+PASS 045 safety direct valid checklist
+PASS 045 safety checklist routes explicitly
+PASS 045 generic planner checklist routing preserved
+PASS 045 actual danger warning retained
+PASS 046 checked packed separate
+PASS 046 zero stock not packed
+PASS 046 missing member remains in denominator
+PASS 046 conflicting member not selected arbitrarily
+PASS 046 missing kit cannot imply empty selection
+PASS 046 extra selection does not mean packed
+PASS 046 stale marks not selection
+PASS 046 unknown sidecar not zero
+PASS 046 disabled gear no title exposure
+PASS 046 repair status explicit
+PASS 048 verified hostless HTTPS insufficient
+PASS 048 verified credentials HTTPS insufficient
+PASS 048 verified unusual port insufficient
+PASS 048 verified invalid URL insufficient
+PASS 051 exact weather sample and credit
+PASS 051 old sample never enters dialogue
+PASS 051 stale cache never enters dialogue
+PASS 051 future sample labelled hourly
+PASS 051 tomorrow never substitutes current values
+PASS 051 ambiguous owners
+PASS 051 ambiguous forecasts
+PASS 051 expiry rechecked after read
+PASS 051 invalid sample time refused
+PASS 051 missing owner
+PASS 051 missing permission
+PASS 054 article context takes priority over incidental hits
+PASS 054 deleted selection no unrelated substitution
+PASS 054 ambiguous selection no substitution
+PASS 054 withdrawn selection no substitution
+PASS 054 unsafe link invisible
+PASS 054 default question shows actual scope
+PASS 054 no scope invented
+PASS 054 scope not searchable as topic
+PASS 057 all 684 accessible
+PASS 057 selected article first even after old limit
+PASS 057 independent private cap and warning
+PASS 057 journal siblings preserved
+PASS 057 catalog bound and pinned id
+PASS knowledge conflict beyond context limit excluded before slicing
+PASS identical article duplicates do not consume context budget
+PASS 057 structured mode without other context
+PASS 057 pinned article local
+PASS 057 weather grounded
+PASS 057 other module keeps normal path
+PASS 058 cross-module IDs independent
+PASS 058 irrelevant leading records not cited
+PASS 058 no baseline no records
+PASS 058 order follows references
+PASS 058 duplicates excluded
+PASS 058 disabled personal data blocks personal sources
+PASS 058 unread module suppressed
+PASS 058 ambiguous target excluded
+PASS 058 withdrawn omitted
+PASS 058 changed title omitted
+PASS 058 bounded excerpts
+PASS 058 invalid limit
+PASS future verification timestamp cannot support full metadata
+PASS duplicate ordinary ID with different title is ambiguous
+PASS identical ordinary duplicates collapse
+PASS journal distinct events can share outing ID
+PASS journal conflicting event ID rejected despite different title
+PASS journal conflicting outing ID rejected
+PASS privacy off overrides stale module flags
+PASS privacy off also constrains insights
+PASS unread modules excluded from insights
+PASS unread modules excluded from generic dialogue fallback
+PASS private rows excluded in direct dialogue even with malformed caller
+PASS unread catalogue not used on refused module
+PASS permitted personal insights still available
+PASS MAP linked journal counts excluded when JOURNAL unread
+PASS MAP derived journal metadata removed from snapshot
+PASS MAP authorized journal metadata retained
+PASS privacy off suppresses private source warnings
+PASS permission revocation resets context without erasing history
+PASS global switch revocation resets every conversation
+PASS permission expansion preserves context
+PASS unrelated preference edit preserves context
+PASS legacy assistant history not sent under restricted permissions
+PASS full permission history respects explicit reset
+PASS provider permissions override stale producer flags
+PASS provider master switch blocks private rows and diagnostics
+PASS model evidence removes unauthorized journal-derived MAP fields
+221 scenarios passed, 0 failed
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+PASS case and yo
+PASS trim
+PASS combined category
+PASS combined favorites
+PASS empty query preserves results
+PASS no match
+PASS normalization NFKC
+PASS conflicting copies excluded
+PASS invalid coordinates excluded
+PASS limit and counts
+PASS invalid origin
+PASS cancellation
+12 checks passed
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+PASS equator square approximately 1.236 km²
+PASS reversed orientation
+PASS explicit closing point
+PASS perimeter
+PASS antimeridian
+PASS high latitude
+PASS concave polygon
+PASS open polygon
+PASS too few points
+PASS too many points
+PASS unknown coordinates
+PASS invalid coordinates
+PASS duplicate ids
+PASS duplicate vertex
+PASS bow tie rejected
+PASS adjacent backtracking
+PASS remote vertex
+PASS collinear rejected
+PASS near duplicate at antimeridian
+PASS zero area tiny polygon
+PASS 500 vertices supported
+PASS extent limit independent of order
+PASS explicit closure at antimeridian
+PASS near closing vertex recognized
+PASS unclosed and invalid vertices not recognized
+PASS area cancels during pairwise validation
+Route area: 26 scenarios passed
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+PASS single tile at z0
+PASS single stop rectangle
+PASS zoom levels inclusive
+PASS monotonic count by zoom
+PASS antimeridian short arc
+PASS western hemisphere
+PASS opposite Greenwich
+PASS Mercator latitude clamp
+PASS beyond Mercator rejected
+PASS empty
+PASS missing coordinate
+PASS duplicate ids
+PASS invalid zoom
+PASS invalid margin
+PASS exact world seam same point
+PASS wide arc count bounded
+Route tile estimate: 16 scenarios passed
+Traceback (most recent call last):
+  File "/home/user/DALVETER/scripts/local/check-integrated-vectors.py", line 12, in <module>
+    with zipfile.ZipFile(root/'integration/upstream/DALVETER_ASSETS_FINAL.zip') as archive:
+         ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/zipfile/__init__.py", line 1414, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/user/DALVETER/integration/upstream/DALVETER_ASSETS_FINAL.zip'

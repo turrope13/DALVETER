@@ -268,5 +268,29 @@ fun main() {
         }
         check(result.exceptionOrNull()===cancelled)
     }
+    test("coverage: wrapping Chukotka header covers the date line and not Moscow") {
+        val chukotka = OfflineMapCoverage(64.0, 170.0, 68.0, -170.0)
+        check(chukotka.valid && chukotka.wrapsDateline)
+        check(chukotka.contains(66.0, 175.0) && chukotka.contains(66.0, -175.0))
+        check(chukotka.contains(66.0, 180.0) && chukotka.contains(66.0, -180.0))
+        check(!chukotka.contains(66.0, 0.0))
+        check(abs(chukotka.centralLongitude()) == 180.0)
+        val route = listOf(s("a", 66.0, 179.5), s("b", 66.0, -179.5))
+        val r = assessRouteLegCoverage(route, false, chukotka)
+        check(r.sampledInside == 1 && r.unknown == 0)
+        check(!OfflineMapCoverage(50.0, 40.0, 60.0, 30.0).valid)
+        val camera = offlineInitialCamera(chukotka, null, null, null, null, 8)!!
+        check(abs(camera.center.longitude) == 180.0)
+        check(camera.center.latitude == 66.0)
+        val probe = mapVerificationProbe(chukotka, PlaceCoordinates(55.0, 37.0), null, 6, 12)!!
+        check(abs(probe.point.longitude) == 180.0)
+        check(chukotka.contains(probe.point.latitude, probe.point.longitude))
+        val fromHeader = coverageFromLinearHeaderBounds(64.0, -170.0, 68.0, 170.0)
+        check(!fromHeader.wrapsDateline && fromHeader.contains(66.0, 0.0))
+        val wide = coverageFromHeaderAndTiles(fromHeader) { _, lon -> kotlin.math.abs(lon) < 90.0 }
+        check(!wide.wrapsDateline && wide.contains(66.0, 0.0))
+        val wrap = coverageFromHeaderAndTiles(fromHeader) { _, lon -> kotlin.math.abs(lon) >= 170.0 }
+        check(wrap.wrapsDateline && !wrap.contains(66.0, 0.0) && wrap.contains(66.0, 175.0))
+    }
     println("Map/field JVM checks: $passed passed, $failed failed"); check(failed==0)
 }

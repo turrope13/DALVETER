@@ -39,10 +39,10 @@ import org.mapsforge.map.android.view.MapView
 import org.mapsforge.map.layer.Layer
 import org.mapsforge.map.layer.overlay.Marker
 import org.mapsforge.map.reader.MapFile
-import org.mapsforge.map.reader.header.MapFileInfo
 import org.mapsforge.map.rendertheme.internal.MapsforgeThemes
 import ru.dikora.app.data.map.OfflineMapCatalogEntry
 import ru.dikora.app.data.map.OfflineMapCoverage
+import ru.dikora.app.data.map.offlineCoverageFromHeaderAndTiles
 import ru.dikora.app.data.map.rendererCoordinates
 import ru.dikora.app.data.map.offlineInitialCamera
 import java.io.File
@@ -180,7 +180,7 @@ private fun MapsforgeMapSurface(
             // Retain the handle even if cancellation occurs while returning from IO.
             val opened = withContext(Dispatchers.IO) { MapFile(file).also { candidate = it } }
             val metadata = opened.getMapFileInfo()
-            val bounds = metadata.toCoverage()
+            val bounds = opened.offlineCoverageFromHeaderAndTiles()
             coverage = bounds
             withContext(Dispatchers.Main.immediate) {
                 val tileCache = AndroidUtil.createTileCache(
@@ -202,7 +202,10 @@ private fun MapsforgeMapSurface(
                 )
                 view.setZoomLevelMin(metadata.zoomLevelMin)
                 view.setZoomLevelMax(metadata.zoomLevelMax)
-                view.model.mapViewPosition.setMapLimit(opened.boundingBox())
+                // Mapsforge BoundingBox is linear; a wrapping Pacific header must not clamp the camera to 0°.
+                if (!bounds.wrapsDateline) {
+                    view.model.mapViewPosition.setMapLimit(opened.boundingBox())
+                }
                 view.layerManager.layers.add(0, layer)
                 candidate = null // TileRendererLayer.onDestroy owns this store after attachment.
                 offlineInitialCamera(
@@ -506,10 +509,5 @@ private fun createUserMarkerBitmap(context: Context): org.mapsforge.core.graphic
     return AndroidGraphicFactory.convertToBitmap(BitmapDrawable(context.resources, bitmap))
 }
 
-private fun MapFileInfo.toCoverage() = OfflineMapCoverage(
-    boundingBox.minLatitude,
-    boundingBox.minLongitude,
-    boundingBox.maxLatitude,
-    boundingBox.maxLongitude
-)
+
 

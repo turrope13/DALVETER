@@ -46,7 +46,18 @@ private fun weatherDiaryLocationMatcher(locations: List<WeatherLocation>, id: St
     // Preserve it in unfiltered history, but never assign it to one of several same-name places.
     val name = location.name.trim()
     if (name.isEmpty() || location.latitude != null || location.longitude != null ||
-        locations.count { it.name.trim().equals(name, ignoreCase = true) } != 1
+        locations.count {
+            !isGpsOnly(it) && it.name.trim().equals(name, ignoreCase = true)
+        } != 1
     ) return null
     return { row -> row.mapPlaceId == null && row.locationName.trim().equals(name, ignoreCase = true) }
+}
+
+/** A valid unlinked GPS place cannot own a row that has no MAP identity. */
+private fun isGpsOnly(location: WeatherLocation): Boolean {
+    val latitude = location.latitude
+    val longitude = location.longitude
+    return location.mapPlaceId == null && latitude != null && longitude != null &&
+        latitude.isFinite() && longitude.isFinite() &&
+        latitude in -90.0..90.0 && longitude in -180.0..180.0
 }

@@ -1,0 +1,15 @@
+PASS unique manual name
+PASS ambiguous manual names
+PASS linked names also make name-only attribution ambiguous
+PASS linked coordinates still make name-only attribution ambiguous
+PASS valid GPS-only same-name place does not create name ambiguity
+PASS invalid coordinates cannot be ignored for name attribution
+PASS coordinates alone cannot identify a diary observation
+PASS unnamed location does not capture unnamed observation
+PASS linked selection uses map ID despite renamed display label
+PASS unfiltered history still contains the ambiguous row
+PASS duplicate location IDs fail closed
+PASS conflicting rows cannot become unique via location selection
+PASS local inclusive dates, multi-term search and favorites still work
+PASS non-favorites remain excluded
+Weather diary: 14 scenarios passed

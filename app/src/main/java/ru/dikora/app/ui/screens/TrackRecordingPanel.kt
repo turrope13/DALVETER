@@ -44,6 +44,7 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlin.coroutines.coroutineContext
 import ru.dikora.app.data.GpsLocationProvider
 import ru.dikora.app.data.PlaceCoordinates
 import ru.dikora.app.data.map.PersonalTrackEntry
@@ -288,7 +289,8 @@ internal fun TrackRecordingPanel(
             scope.launch(Dispatchers.Main.immediate, start = CoroutineStart.UNDISPATCHED) {
                 try {
                     withContext(Dispatchers.IO) {
-                        exportReviewedPersonalTrackGpx(PersonalTrackStore(folder), id, revision) {
+                        val exportContext = coroutineContext
+                        exportReviewedPersonalTrackGpx(PersonalTrackStore(folder), id, revision, { exportContext.ensureActive() }) {
                             context.contentResolver.openOutputStream(uri, "wt")
                         }
                     }

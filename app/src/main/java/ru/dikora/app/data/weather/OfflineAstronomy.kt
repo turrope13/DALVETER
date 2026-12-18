@@ -66,11 +66,21 @@ enum class ApproxMoonPhase(val label: String) {
 }
 
 /** Average synodic period, anchored to the 2000-01-06 new moon. Not exact phase times. */
-fun estimateMoonPhase(now: Instant): ApproxMoonPhase? {
+private fun synodicMoonFraction(now: Instant): Double? {
     val year = now.atOffset(ZoneOffset.UTC).year
     if (year !in 1900..2100) return null
     val reference = Instant.parse("2000-01-06T18:14:00Z")
     val cycles = (now.epochSecond - reference.epochSecond) / (86400.0 * 29.530588)
-    val fraction = cycles - floor(cycles)
-    return ApproxMoonPhase.entries[(floor(fraction*8 + 0.5).toInt()) % 8]
+    return cycles - floor(cycles)
+}
+
+fun estimateMoonPhase(now: Instant): ApproxMoonPhase? {
+    val fraction = synodicMoonFraction(now) ?: return null
+    return ApproxMoonPhase.entries[(floor(fraction * 8 + 0.5).toInt()) % 8]
+}
+
+/** Geometric illuminated fraction of a spherical moon; not libration, altitude or weather. */
+fun estimateMoonIlluminatedFraction(now: Instant): Double? {
+    val fraction = synodicMoonFraction(now) ?: return null
+    return ((1.0 - cos(2 * PI * fraction)) / 2.0).let { round(it * 1000.0) / 1000.0 }
 }

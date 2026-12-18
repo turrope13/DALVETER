@@ -90,6 +90,17 @@ class OfflineSearchTest {
     }
 
     @Test
+    fun antimeridianSignsIndexTheSameMeridian() {
+        val index = OfflineIndex(
+            listOf(Place("east", "66.0, 180.0"), Place("west", "66.0, -180.0"), Place("other", "66.0, 179.0")),
+            Place::coordinates
+        ) { sequenceOf(it.name) }
+        assertEquals(listOf("east", "west"), index.search("66.0, 180.0").map(Place::name))
+        assertEquals(listOf("east", "west"), index.search("66.0, -180.0").map(Place::name))
+        assertEquals(listOf("other"), index.search("66.0, 179.0").map(Place::name))
+    }
+
+    @Test
     fun emptyIndexStillChecksCancellation() {
         var checks = 0
         try {

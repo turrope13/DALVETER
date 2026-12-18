@@ -30,6 +30,9 @@ fun main() {
     test("historical full moon approximation") { check(estimateMoonPhase(Instant.parse("2000-01-21T04:40:00Z"))==ApproxMoonPhase.FULL) }
     test("negative cycle wraps") { check(estimateMoonPhase(Instant.parse("1999-12-07T22:32:00Z"))==ApproxMoonPhase.NEW) }
     test("moon range limit") { check(estimateMoonPhase(Instant.parse("2101-01-01T00:00:00Z"))==null) }
+    test("new moon illumination near zero") { check(estimateMoonIlluminatedFraction(Instant.parse("2000-01-06T18:14:00Z"))==0.0) }
+    test("full moon illumination near one") { check(estimateMoonIlluminatedFraction(Instant.parse("2000-01-21T04:40:00Z"))!! >= 0.95) }
+    test("illumination rejected with phase") { check(estimateMoonIlluminatedFraction(Instant.parse("2101-01-01T00:00:00Z"))==null) }
     test("civil twilight brackets sunrise and sunset") {
         val twilight = checkNotNull(estimateCivilTwilight(equinox,0.0,0.0))
         check(twilight.sunrise!! < day().sunrise && twilight.sunset!! > day().sunset)

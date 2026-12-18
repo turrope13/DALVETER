@@ -1,0 +1,10 @@
+8a7056cbaa3c765b6858860b850024ad63eb1ab0 docs(lab): record scoped metadata codec checks
+5adeb5e0d085213430f20a7dcd0b3f41f5567cd5 test(backup): add isolated scoped metadata codec
+d793ad1056e0b7880f99b7fdbf057755fdf29a2f docs(lab): record GPX cancellation evidence
+718c08239c957ec9991305eca59abb1554be9b77 fix(track): honor cancellation during GPX export
+8b854d853111ee233bae5c43f4927d5d3da13a2d ci(lab): add partitioned Android source validation
+926f90f2bd2c3273bc73a5825d29ffbfc09ce5da test(assets): replace archive gate with Git provenance
+2a166410d32479514ca27b615368d13c1535eb7b docs(lab): record final host audit checkpoint
+d786d9190bc5ce513c26e910a49f9b48406baea9 test(weather): cover valid GPS-only name attribution
+468927ae308c3ef67fc4d2f929ec54b7469b4a57 test(lab): repair host source lists and add headless setup
+80d0af6ce5b35f836a396bd7986c143231194b13 fix(weather): keep name-only diary attribution fail-closed
