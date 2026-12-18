@@ -578,6 +578,7 @@ fun HomeScreen(
                         }
                     }
                     Spacer(Modifier.height(8.dp))
+                    HomeDrawerCatalogEntry(onClick = { drawerScope.launch { drawer.close(); onOpenCatalog() } })
                     val destinations = listOf(
                         Triple("Главная", Icons.Rounded.Explore, { onNavigate(AppTab.HOME) }),
                         Triple("Карта и места", Icons.Rounded.Map, { onNavigate(AppTab.PLACES) }),
@@ -589,8 +590,7 @@ fun HomeScreen(
                         Triple("Сезоны", Icons.Rounded.Terrain, { onOpenSearch("сезон") }),
                         Triple("Уведомления и обзор", Icons.Rounded.Notifications, { overviewOpen = true }),
                         Triple("Настройки", Icons.Rounded.Settings, { onNavigate(AppTab.PROFILE) }),
-                        Triple("Офлайн-центр", Icons.Rounded.Download, onOpenOfflineCenter),
-                        Triple("Все разделы", Icons.Rounded.Search, onOpenCatalog)
+                        Triple("Офлайн-центр", Icons.Rounded.Download, onOpenOfflineCenter)
                     )
                     destinations.forEachIndexed { index, (label, glyph, action) ->
                         NavigationDrawerItem(
@@ -1872,14 +1872,7 @@ fun FeatureCatalogScreen(
         }
     }
 
-    Column(
-        Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = DikoraTokens.pageGutter)
-    ) {
-        ScreenHeading("Все возможности DALVETER", "Единый каталог инструментов экосистемы")
-
+    FeatureCatalogChrome(onBack = onBack) {
         OutlinedTextField(
             value = searchQuery,
             onValueChange = { searchQuery = it },
@@ -1988,8 +1981,6 @@ fun FeatureCatalogScreen(
         }
 
         Spacer(Modifier.height(DikoraTokens.spaceLarge))
-        TextButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) { Text("Назад на Главную") }
-        Spacer(Modifier.height(88.dp))
     }
 }
 
