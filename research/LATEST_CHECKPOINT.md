@@ -1,3 +1,9 @@
+# DALVETER 3.0-042 · №057 проверен, №058 открыт
+
+[Доказательства и продолжение](reports/2026-12-18_DALVETER_AUTONOMY_3_042.md). №057: 1639 PASS / 1 SKIP, 0 ошибок Lint. [№058](https://github.com/turrope13/DALVETER/pull/382) ждёт общего CI. APK/AAB не создавались.
+
+---
+
 # DALVETER 3.0-041 · №056 прошёл общий CI; №057 открыт
 
 [Доказательства и продолжение](reports/2026-12-18_DALVETER_AUTONOMY_3_041.md). №056: 1634 PASS / 1 SKIP, 0 ошибок Lint. [№057 / #379](https://github.com/turrope13/DALVETER/pull/379) ждёт общего CI. APK/AAB не создавались.

@@ -1,3 +1,8 @@
+## Проверенная база №057
+
+- Exact `e7f3cd67038ec1ec747cef61b79a2c435560d54c` [#379](https://github.com/turrope13/DALVETER/pull/379): [50201029582](https://github.com/turrope13/DALVETER/actions/runs/50201029582) 1639 PASS / 1 SKIP.
+- №058 `a0ac4f365c0112dcfc4824c93d9535bb8fd579c5` [#382](https://github.com/turrope13/DALVETER/pull/382): [50202603862](https://github.com/turrope13/DALVETER/actions/runs/50202603862) pending, доноры #380 и #381. Непроверенные офлайн-доноры не включены.
+
 ## Проверенная база №056
 
 - Exact `27d1edfe105369f40bd344856f09c36faa675df3` [#376](https://github.com/turrope13/DALVETER/pull/376): [CI](https://github.com/turrope13/DALVETER/actions/runs/50196545387) 1634 PASS / 1 SKIP.
