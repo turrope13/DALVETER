@@ -1,0 +1,6 @@
+# DALVETER 3.0-052 · 18.12.2026
+
+- №061 `dba13fac52fb581eedcabd57db8b1309473875c7` остаётся последней проверенной базой: 1653 PASS / 1 SKIP. [№062 / #393](https://github.com/turrope13/DALVETER/pull/393), exact `00f07a2e7b25e7290758cf9be688099770e13bbf`, [общий CI](https://github.com/turrope13/DALVETER/actions/runs/50216383687) нужен до смены базы.
+- №063 подготовлен: exact Git object `7b159387068f7d0ee5fb3c29334e99cce3a83e5b`, родитель только №062, рабочая ветка `validation/parallel-product-candidate-063-20261218`. До полного exact PASS №062 не публиковать. Проверены три пути продукта/теста, два пути отчётности и новая ветка в существующем package-free workflow.
+- [#392](https://github.com/turrope13/DALVETER/pull/392) exact `87a2064dd7a337d46ca62544cb02a87d88d18cad`: отмена черновика подтверждается после сохранения, при сбое показывается ошибка, повтор не удваивает отзыв. [Три целевых теста](https://github.com/turrope13/DALVETER/actions/runs/50216335769) PASS, [исходные ошибки](https://github.com/turrope13/DALVETER/actions/runs/50215710617) сохранены. Синтетические локальные данные, без модели, исполнения действий, сети или изменений согласий. Полный интерфейс/телефон NOT_RUN.
+- Main не менялся, платных ресурсов нет, APK/AAB не создавались. Следующая трёхчасовая проверка восстановления из GitHub 06:45 МСК.
