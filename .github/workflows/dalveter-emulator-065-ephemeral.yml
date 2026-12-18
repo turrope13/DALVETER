@@ -18,12 +18,17 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-          fetch-depth: 3
+          fetch-depth: 4
       - name: Confirm pinned source parent
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD^)" = 'b25affb8584889e1c739b98710530e797f5bb29a'
-          test -z "$(git diff --name-only '851b7f36fc6ade24fa05c1adf2c09efc628f2b00' HEAD -- app gradle scripts/ci)"
+          test "$(git rev-parse HEAD^)" = '0a2c84d5a8a79af1dc4a32f14570b57c908b2cd3'
+          test "$(git rev-parse HEAD^^)" = 'b25affb8584889e1c739b98710530e797f5bb29a'
+          test "$(git rev-parse HEAD^^^)" = '851b7f36fc6ade24fa05c1adf2c09efc628f2b00'
+          test "$(git diff --name-only HEAD^ HEAD)" = '.github/workflows/dalveter-emulator-065-ephemeral.yml'
+          test -z "$(git diff --name-only '851b7f36fc6ade24fa05c1adf2c09efc628f2b00' HEAD -- app gradle)"
+          test -z "$(git diff --name-only 'b25affb8584889e1c739b98710530e797f5bb29a' HEAD -- scripts/ci)"
+          test "$(git rev-parse HEAD:scripts/ci/safety_due_emulator_smoke.py)" = '53943e1770280d3c56889545c93867038f6635a2'
       - name: Test UI selector logic
         run: python3 -m unittest discover -s scripts/ci -p test_emulator_smoke.py -v
       - name: Check KVM and SDK availability
