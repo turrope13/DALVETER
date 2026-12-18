@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.listSaver
 import ru.dikora.app.data.planner.ExpeditionTemplate
 import ru.dikora.app.data.planner.PlannerPlan
 import ru.dikora.app.data.planner.PlannerStatus
@@ -25,19 +26,35 @@ internal class PlannerPlanEditorFields(
 @Composable
 internal fun rememberPlannerPlanEditorFields(
     initial: PlannerPlan?,
-    initialStatus: PlannerStatus
+    initialStatus: PlannerStatus,
+    draftScope: String = plannerDraftScopeKey(initial?.id, "local")
 ): PlannerPlanEditorFields {
-    val id = initial?.id
     return PlannerPlanEditorFields(
-        title = rememberSaveable(id) { mutableStateOf(initial?.title.orEmpty()) },
-        type = rememberSaveable(id) { mutableStateOf(initial?.type ?: PlannerTripType.FISHING) },
-        startsAt = rememberSaveable(id) { mutableStateOf(initial?.startsAt ?: System.currentTimeMillis()) },
-        durationMinutes = rememberSaveable(id) { mutableStateOf((initial?.durationMinutes ?: 240).toString()) },
-        placeId = rememberSaveable(id) { mutableStateOf(initial?.placeId) },
-        notes = rememberSaveable(id) { mutableStateOf(initial?.notes.orEmpty()) },
-        goals = rememberSaveable(id) { mutableStateOf(initial?.goals.orEmpty()) },
-        status = rememberSaveable(id) { mutableStateOf(initialStatus) },
-        selectedKitIds = rememberSaveable(id) { mutableStateOf<List<String>>(ArrayList(initial?.gearKitIds.orEmpty())) },
-        selectedTemplate = rememberSaveable(id) { mutableStateOf<ExpeditionTemplate?>(null) }
+        title = rememberScopedPlannerDraftValue(draftScope) { (initial?.title.orEmpty() },
+        type = rememberScopedPlannerDraftValue(draftScope) { (initial?.type ?: PlannerTripType.FISHING },
+        startsAt = rememberScopedPlannerDraftValue(draftScope) { (initial?.startsAt ?: System.currentTimeMillis() },
+        durationMinutes = rememberScopedPlannerDraftValue(draftScope) { ((initial?.durationMinutes ?: 240).toString() },
+        placeId = rememberScopedPlannerDraftValue(draftScope) { (initial?.placeId },
+        notes = rememberScopedPlannerDraftValue(draftScope) { (initial?.notes.orEmpty() },
+        goals = rememberScopedPlannerDraftValue(draftScope) { (initial?.goals.orEmpty() },
+        status = rememberScopedPlannerDraftValue(draftScope) { (initialStatus },
+        selectedKitIds = rememberScopedPlannerDraftValue(draftScope) { <List<String>>(ArrayList(initial?.gearKitIds.orEmpty()) },
+        selectedTemplate = rememberScopedPlannerDraftValue(draftScope) { <ExpeditionTemplate?>(null }
     )
 }
+
+/** Save the scope alongside the existing value; rememberSaveable inputs alone do not
+ * validate a value delivered by the registry after recreation. */
+@Composable
+internal inline fun <reified T> rememberScopedPlannerDraftValue(
+    scope: String,
+    crossinline initial: () -> T
+): MutableState<T> = rememberSaveable(scope, saver = listSaver<MutableState<T>, Any?>(
+    save = { plannerDraftStateEnvelope(scope, it.value) },
+    restore = { envelope ->
+        if (plannerDraftStateMatches(scope, envelope)) {
+            val restored = envelope[1]
+            if (restored is T) mutableStateOf(restored) else null
+        } else null
+    }
+)) { mutableStateOf(initial()) }
