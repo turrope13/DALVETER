@@ -130,14 +130,23 @@ class OfflineMapCatalog(context: Context) {
                         val zoom = it.zoom.toByte()
                         val tileX = MercatorProjection.longitudeToTileX(it.point.longitude, zoom)
                         val tileY = MercatorProjection.latitudeToTileY(it.point.latitude, zoom)
-                        runCatching { mapFile.readMapData(Tile(tileX, tileY, zoom, 256)) }.getOrNull()
+                        try {
+                            mapFile.readMapData(Tile(tileX, tileY, zoom, 256))
+                        } catch (cancelled: CancellationException) {
+                            throw cancelled
+                        } catch (_: Exception) {
+                            null
+                        }
                     }
 
-                    val verifiedState = if (testRead != null) OfflineMapState.RENDER_VERIFIED else OfflineMapState.RENDERER_OPENED
-                    val stateMsg = if (testRead != null) {
-                        "Mapsforge v${info.fileVersion}: прочитан заголовок и доступен тестовый блок карты."
-                    } else {
-                        "Mapsforge v${info.fileVersion}: заголовок прочитан, но тестовые блоки данных не вернули геометрию."
+                    val verifiedState = mapTileDiagnosticState(testRead)
+                    val stateMsg = when {
+                        verifiedState == OfflineMapState.RENDER_VERIFIED ->
+                            "Mapsforge v${info.fileVersion}: в тестовом блоке найдены данные карты."
+                        testRead != null ->
+                            "Mapsforge v${info.fileVersion}: заголовок прочитан, тестовый блок пуст."
+                        else ->
+                            "Mapsforge v${info.fileVersion}: заголовок прочитан, тестовое чтение не вернуло данных."
                     }
 
                     entry.copy(
