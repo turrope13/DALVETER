@@ -527,7 +527,12 @@ fun AiAssistantScreen(
         } }, confirmButton = { TextButton(onClick = { showHistory = false }) { Text("Готово") } })
 
     deleteTarget?.let { target -> AlertDialog(onDismissRequest = { deleteTarget = null }, title = { Text("Удалить диалог?") }, text = { Text("Будут удалены сообщения и локальные источники этого диалога. Данные модулей не изменятся.") },
-        confirmButton = { TextButton(onClick = { runWrite({ repository.deleteConversation(target.id) }) { deleteTarget = null; if (selectedConversationId == target.id) selectedConversationId = null } }) { Text("Удалить") } },
+        confirmButton = { TextButton(enabled = !mutationLoading, onClick = {
+            deleteTarget = null
+            runWrite({ repository.deleteConversation(target) }, refreshOnFailure = true) {
+                if (selectedConversationId == target.id) selectedConversationId = null
+            }
+        }) { Text("Удалить") } },
         dismissButton = { TextButton(onClick = { deleteTarget = null }) { Text("Отмена") } }) }
 
     if (showClearHistory) AlertDialog(onDismissRequest = { showClearHistory = false }, title = { Text("Очистить всю историю AI?") }, text = { Text("Удалятся все диалоги и локальные ответы. Профиль, настройки доступа и данные модулей останутся.") },
