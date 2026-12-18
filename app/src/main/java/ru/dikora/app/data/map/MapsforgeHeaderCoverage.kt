@@ -30,8 +30,9 @@ internal fun readMapsforgeHeaderCoverage(header: ByteArray): OfflineMapCoverage?
     ).takeIf { it.valid }
 }
 
+/** Mapsforge 0.25: longitudeToTileX/latitudeToTileY return int; Tile(int, int, byte, int). */
 internal fun mapsforgeTilePresent(
-    readable: (zoom: Byte, tileX: Long, tileY: Long) -> Boolean,
+    readable: (zoom: Byte, tileX: Int, tileY: Int) -> Boolean,
     latitude: Double,
     longitude: Double,
     zoom: Int,

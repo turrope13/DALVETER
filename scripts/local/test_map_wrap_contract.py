@@ -44,6 +44,8 @@ def main() -> None:
     header = (ROOT / "app/src/main/java/ru/dikora/app/data/map/MapsforgeHeaderCoverage.kt").read_text(encoding="utf-8")
     if "readMapsforgeHeaderCoverage" not in header or "offlineCoverageFromHeaderAndTiles" not in header:
         raise SystemExit("FAIL Mapsforge header/tile coverage reader missing")
+    if "tileX: Int" not in header or "tileY: Int" not in header:
+        raise SystemExit("FAIL mapsforgeTilePresent must use Mapsforge 0.25 int tile indices")
     if "offlineCoverageFromHeaderAndTiles" not in catalog or "offlineCoverageFromHeaderAndTiles" not in renderer:
         raise SystemExit("FAIL catalog/renderer still convert Mapsforge bounds without tile reads")
     print("PASS wrapping Pacific map header contract")
