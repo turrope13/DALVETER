@@ -24,7 +24,7 @@ Google Drive файл `DALVETER_backup_2026-12-18.zip` скачан, SHA-256 п�
 - size `53330910`
 - SHA-256 `448b785142968142c6a910617c358875ce4c0b07594080d9a09343690790c798`
 
-В git на этой ветке: `research/drive-backup-2026-12-18/` (README, SHA256SUMS, список 10 коммитов, format-patch). Outer ZIP и git bundle — GitHub Release asset (draft), не git blob. Patch на эту ветку **не применялся**.
+В git на этой ветке: `research/drive-backup-2026-12-18/` — README, SHA256SUMS, список 10 коммитов, format-patch и outer ZIP `DALVETER_backup_2026-12-18.zip` (SHA-256 совпал). Draft tag `arena-drive-backup-2026-12-18` создан; asset upload на uploads.github.com из sandbox — EOF. Patch на эту ветку **не применялся**.
 
 Исторический `DALVETER_ASSETS_FINAL.zip` по-прежнему **не верифицирован**.
 

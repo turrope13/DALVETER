@@ -16,7 +16,7 @@
 
 SHA-256 повторно посчитан после download и совпал с Drive `sha256Checksum` и с заявленным в предыдущей сессии.
 
-Полный zip **не** коммитится в git (53 MiB > GitHub 50 MiB warning). Он выкладывается как GitHub Release asset на эту ветку (draft, не product release).
+Полный zip сохранён в git на этой ветке как `DALVETER_backup_2026-12-18.zip` (53 MiB; GitHub предупреждает выше 50 MiB, hard limit 100 MiB). Draft GitHub Release `arena-drive-backup-2026-12-18` создан, но загрузка asset на `uploads.github.com` из этой среды получила EOF — байты зеркала поэтому в git.
 
 ## Extracted into this directory (git)
 
