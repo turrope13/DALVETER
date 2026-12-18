@@ -8,9 +8,12 @@ internal enum class RestoreStartupDecision {
     NO_PENDING_OPERATION, PREPARATION_INTERRUPTED, RECOVERY_REQUIRED, JOURNAL_UNREADABLE
 }
 
+internal enum class RestoreJournalProblem { CONFLICTING_RECORDS, UNCOMMITTED_RECORD, INVALID_RECORD, READ_FAILED }
+
 internal data class RestoreStartupAssessment(
     val decision: RestoreStartupDecision,
-    val record: RestoreOperationJournal.Record? = null
+    val record: RestoreOperationJournal.Record? = null,
+    val problem: RestoreJournalProblem? = null
 )
 
 internal object RestoreStartupPolicy {
