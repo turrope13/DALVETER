@@ -1,0 +1,49 @@
+name: DALVETER encyclopedia browse recovery
+on:
+  push:
+    branches: [development/dot-knowledge-browse-recovery-20261218]
+    paths:
+      - '.github/workflows/dalveter-knowledge-browse-recovery.yml'
+      - 'app/src/main/java/ru/dikora/app/ui/screens/KnowledgeScreen.kt'
+      - 'app/src/main/java/ru/dikora/app/ui/screens/KnowledgeBrowseRecovery.kt'
+      - 'app/src/test/java/ru/dikora/app/ui/screens/KnowledgeBrowseRecoveryUiTest.kt'
+permissions:
+  contents: read
+jobs:
+  knowledge-browse-component:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Audit packaging-free graph then compile encyclopedia and test its state seam
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          args=(--no-daemon --console=plain -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 :app:compileDebugKotlin :app:testDebugUnitTest --tests ru.dikora.app.ui.screens.KnowledgeBrowseRecoveryUiTest)
+          bash gradlew "${args[@]}" --dry-run | tee "$RUNNER_TEMP/plus-code-tasks.txt"
+          grep -q '^:app:compileDebugKotlin SKIPPED$' "$RUNNER_TEMP/plus-code-tasks.txt"
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/plus-code-tasks.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/plus-code-tasks.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          bash gradlew "${args[@]}"
+      - name: Verify absence of packages and record component test results
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          python3 - <<'PY'
+          from pathlib import Path
+          from xml.etree import ElementTree as ET
+          name = 'ru.dikora.app.ui.screens.KnowledgeBrowseRecoveryUiTest'
+          path = Path('app/build/test-results/testDebugUnitTest') / f'TEST-{name}.xml'
+          suite = ET.parse(path).getroot()
+          print(name, {k: suite.get(k) for k in ('tests','failures','errors','skipped')})
+          for failure in suite.iter('failure'): print(failure.get('message'))
+          PY
