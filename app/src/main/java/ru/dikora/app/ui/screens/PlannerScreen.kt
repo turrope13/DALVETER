@@ -1741,9 +1741,10 @@ internal fun PlannerKitLinkEditor(
 private fun ChecklistEntryDialog(initial: PlannerChecklistEntry?, kind: PlannerChecklistKind, onDismiss: () -> Unit, onSave: (String) -> Unit) {
     val maxDraftLength = 1024
     // Only new titles go into the Activity Bundle. Existing titles remain readable.
-    var newTitle by rememberSaveable { mutableStateOf("") }
+    var savedDraft by rememberSaveable { mutableStateOf(arrayListOf("", "accepted")) }
     var editedTitle by remember(initial?.id) { mutableStateOf(initial?.title.orEmpty()) }
-    var inputRejected by rememberSaveable { mutableStateOf(false) }
+    val newTitle = savedDraft[0]
+    val inputRejected = initial == null && savedDraft[1] == "rejected"
     val title = if (initial == null) newTitle else editedTitle
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -1753,10 +1754,11 @@ private fun ChecklistEntryDialog(initial: PlannerChecklistEntry?, kind: PlannerC
                 value = title,
                 onValueChange = { input ->
                     if (initial != null) editedTitle = input
-                    else if (input.length <= maxDraftLength) {
-                        inputRejected = false
-                        newTitle = input
-                    } else inputRejected = true
+                    else if (input.length > maxDraftLength) {
+                        savedDraft = arrayListOf(newTitle, "rejected")
+                    } else if (input != newTitle) {
+                        savedDraft = arrayListOf(input, "accepted")
+                    }
                 },
                 label = { Text("Название") },
                 isError = inputRejected,
