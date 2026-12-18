@@ -31,7 +31,7 @@ def safe_focus(root):
                           for match in re.finditer(r"[a-zA-Z0-9._]{1,120}/[a-zA-Z0-9._$]{1,150}", line)))[:5]
     alive = ui.adb("shell", "pidof " + ui.PACKAGE + " || true").decode().split()
     return {"node_counts": dict(sorted(counts.items())[:12]), "app_process_alive": any(s.isdecimal() for s in alive),
-            "focused_components": components(window, ("mCurrentFocus", "mFocusedApp")),
+            "focused_components": components(window, ("mCurrentFocus",)),
             "resumed_components": components(activity, ("mResumedActivity", "topResumedActivity"))}
 
 def enter_profile():
@@ -55,7 +55,7 @@ def enter_profile():
         raise AssertionError("Profile bounds not unique")
     before = safe_focus(root)
     results["profile_before"] = {**before, "target_bounds": next(iter(targets)), "tap_midpoint": center}
-    if not any(c.startswith(ui.PACKAGE + "/") for c in before["focused_components"] + before["resumed_components"]):
+    if not before["focused_components"] or not all(c.startswith(ui.PACKAGE + "/") for c in before["focused_components"]):
         raise AssertionError("DALVETER is not the observed foreground activity")
     ui.adb("shell", "input", "tap", *map(str, center))
     samples = results["profile_after"] = []
