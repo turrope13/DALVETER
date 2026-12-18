@@ -9,7 +9,7 @@ fun resolveGearTripSelection(kitIds: Collection<String>, kits: List<GearKit>, ex
     val selected = linkedSetOf<String>()
     for (id in kitIds.distinct()) {
         val kit = groups[id]?.singleOrNull()?.takeIf { id.isNotBlank() }
-        if (kit == null) unresolved.add(id) else selected.addAll(kit.itemIds)
+        if (kit == null) unresolved.add(id) else selected.addAll(kit.itemIds.filter { it.isNotBlank() })
     }
     selected.addAll(extraIds.filter { it.isNotBlank() })
     return GearTripSelection(selected.toList(), unresolved)

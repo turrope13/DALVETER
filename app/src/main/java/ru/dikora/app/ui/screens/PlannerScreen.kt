@@ -996,8 +996,7 @@ private fun PlannerPlanDetailsDialog(
     var gearSearch by remember(plan.id) { mutableStateOf("") }
     var showTripPacking by remember(plan.id) { mutableStateOf(false) }
     var unlinkOutingId by remember(plan) { mutableStateOf<String?>(null) }
-    val tripPacking = ru.dikora.app.data.gear.resolveGearTripSelection(plan.gearKitIds, kits,
-        preparation.filter { (key, state) -> key.planId == plan.id && state.isSelected }.keys.map { it.gearItemId })
+    val tripPacking = ru.dikora.app.data.planner.plannerTripGearSelection(plan, kits, preparation)
     val place = plan.placeId?.let { id -> places.firstOrNull { it.id == id } }
     val linkedOutings = visiblePlannerOutings(plan, liveOutings)
     val checklistReview = remember(plan.checklist, checklistSearch, onlyUnfinishedChecklist) {

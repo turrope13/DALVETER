@@ -10,6 +10,10 @@ import ru.dikora.app.data.gear.GearCondition
 import ru.dikora.app.data.gear.GearDirection
 import ru.dikora.app.data.gear.GearItem
 import ru.dikora.app.data.gear.GearKit
+import ru.dikora.app.data.gear.GearPackInput
+import ru.dikora.app.data.gear.GearWeightLimitStatus
+import ru.dikora.app.data.gear.estimateGearPack
+import ru.dikora.app.data.gear.reviewGearPacking
 import ru.dikora.app.ui.screens.plannerPreparationProgress
 
 class PlannerTripPreparationScenarioTest {
@@ -61,5 +65,18 @@ class PlannerTripPreparationScenarioTest {
         ))
         assertEquals(100, workspace.percent ?: -1)
         assertEquals(0, workspace.unresolvedKitCount)
+
+        val packing = plannerTripGearSelection(linked, listOf(day), mapOf(
+            PlannerGearPreparationKey("trip", "stove") to packed,
+            PlannerGearPreparationKey("trip", "tent") to packed,
+        ))
+        assertEquals(listOf("stove", "tent"), packing.itemIds)
+        assertTrue(packing.unresolvedKitIds.isEmpty())
+        val ghost = plannerTripGearSelection(trip(listOf("day", "ghost")), listOf(day), empty)
+        assertEquals(setOf("ghost"), ghost.unresolvedKitIds)
+        val estimate = estimateGearPack(GearKit("trip:trip", "Рыбалка", ghost.itemIds, false),
+            listOf(stove, tent), mapOf("stove" to GearPackInput(1, 100L), "tent" to GearPackInput(1, 200L)))!!
+        assertEquals(GearWeightLimitStatus.UNKNOWN,
+            reviewGearPacking(estimate, 500L, ghost.unresolvedKitIds.size)!!.limitStatus)
     }
 }

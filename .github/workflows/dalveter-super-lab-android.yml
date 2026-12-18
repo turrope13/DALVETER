@@ -129,7 +129,7 @@ jobs:
             exit 1
           fi
           bash scripts/ci/cache-robolectric-sdks.sh
-          bash gradlew --no-daemon -I "$RUNNER_TEMP/super-lab-shards.gradle" -I gradle/verify-no-packaging.init.gradle --continue --console=plain -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 :app:testDebugUnitTest :app:lintDebug
+          bash gradlew --no-daemon -I "$RUNNER_TEMP/super-lab-shards.gradle" -I gradle/verify-no-packaging.init.gradle --continue --console=plain -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 :app:testDebugUnitTest :app:lintDebug | tee "$RUNNER_TEMP/super-lab-gradle.txt"
       - name: Verify class partition, results, Lint and package absence
         if: always() && !cancelled()
         shell: bash
@@ -192,6 +192,7 @@ jobs:
             app/build/reports/lint-results-debug.xml
             shard-evidence.txt
             ${{ runner.temp }}/super-lab-tasks.txt
+            ${{ runner.temp }}/super-lab-gradle.txt
           if-no-files-found: warn
           retention-days: 5
   android-source-only:

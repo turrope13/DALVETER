@@ -18,4 +18,13 @@ class OfflineAstronomyMoonTest {
         assertNull(estimateMoonIlluminatedFraction(Instant.parse("2101-01-01T00:00:00Z")))
         assertNull(estimateMoonPhase(Instant.parse("2101-01-01T00:00:00Z")))
     }
+
+    @Test fun oppositeDatelineLongitudesAreNotTheSameSolarDate() {
+        val noon = Instant.parse("2026-06-21T12:00:00Z")
+        val east = localMeanSolarDate(noon, 180.0)
+        val west = localMeanSolarDate(noon, -180.0)
+        assertEquals(java.time.LocalDate.parse("2026-06-22"), east)
+        assertEquals(java.time.LocalDate.parse("2026-06-21"), west)
+        assertNull(localMeanSolarDate(noon, 181.0))
+    }
 }

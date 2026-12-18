@@ -6,10 +6,10 @@
 
 ## CI
 
-Super Lab `50356443039` on `5d2d090`: **FAILURE** — compile: Mapsforge `Tile` wants `int` indices; `longitudeToTileX`/`latitudeToTileY` (0.25.0) return `int`. Lambda used `Long`. Same bug remains on `9c0847b` (`50357518988`).
+Super Lab `50358162191` on `6e1f632`: **FAILURE** both JVM shards at Gradle (step 7). Artifacts ~10.8KB (no TEST XML). Job logs blob EOF. Next run tees Gradle console.
 
-## This batch
+## This push
 
-- `mapsforgeTilePresent(zoom: Byte, tileX: Int, tileY: Int)` matches Mapsforge 0.25 `Tile(int, int, byte, int)`.
+Mapsforge `Tile` is constructed from Mercator indices without retyping X/Y. Super Lab persists `super-lab-gradle.txt`. Field Mode packing uses `plannerTripGearSelection`. GPS/weather/safety/journal/AI tests.
 
 No APK/`main`.

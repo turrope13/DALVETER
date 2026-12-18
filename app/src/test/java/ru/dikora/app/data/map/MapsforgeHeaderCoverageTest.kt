@@ -56,16 +56,16 @@ class MapsforgeHeaderCoverageTest {
     }
 
     @Test fun tileReadExceptionIsUnknownOccupancy() {
-        assertNull(mapsforgeTilePresent({ _, _, _ -> error("io") }, 66.0, 0.0, 8))
-        assertTrue(mapsforgeTilePresent({ _, _, _ -> true }, 66.0, 175.0, 8) == true)
+        assertNull(mapsforgeTilePresent({ error("io") }, 66.0, 0.0, 8))
+        assertTrue(mapsforgeTilePresent({ true }, 66.0, 175.0, 8) == true)
     }
 
-    @Test fun occupancyCallbackReceivesIntTileIndices() {
+    @Test fun occupancyCallbackReceivesMapsforgeTile() {
         var tileX = -1
         var tileY = -1
-        val present = mapsforgeTilePresent({ _, x, y ->
-            tileX = x
-            tileY = y
+        val present = mapsforgeTilePresent({ tile ->
+            tileX = tile.tileX
+            tileY = tile.tileY
             true
         }, 0.0, 0.0, 1)
         assertTrue(present == true)

@@ -30,19 +30,23 @@ internal fun readMapsforgeHeaderCoverage(header: ByteArray): OfflineMapCoverage?
     ).takeIf { it.valid }
 }
 
-/** Mapsforge 0.25: longitudeToTileX/latitudeToTileY return int; Tile(int, int, byte, int). */
+/** Construct Tile with Mapsforge Mercator indices; do not re-type X/Y. */
 internal fun mapsforgeTilePresent(
-    readable: (zoom: Byte, tileX: Int, tileY: Int) -> Boolean,
+    readable: (Tile) -> Boolean,
     latitude: Double,
     longitude: Double,
     zoom: Int,
 ): Boolean? {
     if (zoom !in 0..22 || !latitude.isFinite() || !longitude.isFinite()) return null
     val z = zoom.toByte()
-    val tileX = org.mapsforge.core.util.MercatorProjection.longitudeToTileX(longitude, z)
-    val tileY = org.mapsforge.core.util.MercatorProjection.latitudeToTileY(latitude, z)
+    val tile = Tile(
+        org.mapsforge.core.util.MercatorProjection.longitudeToTileX(longitude, z),
+        org.mapsforge.core.util.MercatorProjection.latitudeToTileY(latitude, z),
+        z,
+        256,
+    )
     return try {
-        readable(z, tileX, tileY)
+        readable(tile)
     } catch (cancelled: java.util.concurrent.CancellationException) {
         throw cancelled
     } catch (_: Exception) {
@@ -62,8 +66,6 @@ internal fun MapFile.offlineCoverageFromHeaderAndTiles(): OfflineMapCoverage {
     val high = min(22, info.zoomLevelMax.toInt())
     val zoom = (info.startZoomLevel?.toInt() ?: (low + high) / 2).let { if (low > high) it else it.coerceIn(low, high) }
     return coverageFromHeaderAndTiles(header, start) { lat, lon ->
-        mapsforgeTilePresent({ z, x, y ->
-            readMapData(Tile(x, y, z, 256)) != null
-        }, lat, lon, zoom)
+        mapsforgeTilePresent({ readMapData(it) != null }, lat, lon, zoom)
     }
 }

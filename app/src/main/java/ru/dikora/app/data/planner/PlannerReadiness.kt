@@ -2,6 +2,8 @@ package ru.dikora.app.data.planner
 
 import ru.dikora.app.data.gear.GearItem
 import ru.dikora.app.data.gear.GearKit
+import ru.dikora.app.data.gear.GearTripSelection
+import ru.dikora.app.data.gear.resolveGearTripSelection
 
 data class PlannerReadiness(
     val completedTasks: Int,
@@ -42,6 +44,17 @@ internal fun resolvePlannerGearReferences(plan: PlannerPlan, kits: List<GearKit>
     }.keys
     return PlannerGearReferences(expected, available, requested - uniqueKits.keys)
 }
+
+/** Same kit+extra selection as the planner packing dialog and Field Mode gear card. */
+fun plannerTripGearSelection(
+    plan: PlannerPlan,
+    kits: List<GearKit>,
+    states: Map<PlannerGearPreparationKey, PlannerGearPreparationState>,
+): GearTripSelection = resolveGearTripSelection(
+    plan.gearKitIds,
+    kits,
+    states.filter { it.key.planId == plan.id && it.value.isSelected }.keys.map { it.gearItemId },
+)
 
 /** Resolves kits and stocked inventory; missing or ambiguous kits cannot appear complete. */
 fun assessPlannerReadiness(

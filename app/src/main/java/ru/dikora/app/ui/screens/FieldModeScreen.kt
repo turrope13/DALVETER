@@ -86,6 +86,7 @@ import ru.dikora.app.data.PlaceLoadResult
 import ru.dikora.app.data.PlaceRepository
 import ru.dikora.app.data.PlaceVisitLoadResult
 import ru.dikora.app.data.PlaceVisitStore
+import ru.dikora.app.data.gear.GearKit
 import ru.dikora.app.data.gear.GearLoadResult
 import ru.dikora.app.data.gear.GearRepository
 import ru.dikora.app.data.gear.GearItem
@@ -103,6 +104,7 @@ import ru.dikora.app.data.planner.PlannerGearPreparationLoadResult
 import ru.dikora.app.data.planner.PlannerGearPreparationState
 import ru.dikora.app.data.planner.PlannerGearPreparationStore
 import ru.dikora.app.data.planner.assessPlannerReadiness
+import ru.dikora.app.data.planner.plannerTripGearSelection
 import ru.dikora.app.data.planner.PlannerLoadResult
 import ru.dikora.app.data.planner.PlannerPlan
 import ru.dikora.app.data.planner.PlannerRepository
@@ -320,12 +322,14 @@ fun FieldModeScreen(
     val actualGearRecords = (data?.journalGear as? JournalGearListResult.Success)?.records
     val actualGear = chosenOuting?.let { actualGearRecords?.get(it.id) }
 
+    var showTripPacking by rememberSaveable { mutableStateOf(false) }
     val selectedKitIds = plan?.gearKitIds.orEmpty().distinct()
     val selectedKits = selectedKitIds.mapNotNull { id -> gearSnapshot?.kits?.singleOrNull { it.id == id } }
+    val tripPacking = if (plan != null && gearSnapshot != null && prepStates != null)
+        plannerTripGearSelection(plan, gearSnapshot.kits, prepStates) else null
     val kitItemIds = selectedKits.flatMap { kit -> activePlannerGearItems(kit, gearSnapshot?.items.orEmpty()) }
         .mapTo(mutableSetOf()) { it.id }
-    val extraSelectedIds = if (plan != null && prepStates != null) prepStates.filter { (key, state) -> key.planId == plan.id && state.isSelected }
-        .keys.mapTo(mutableSetOf()) { it.gearItemId } else emptySet()
+    val extraSelectedIds = tripPacking?.itemIds.orEmpty().filterNot { it in kitItemIds }.toSet()
     val selectedGearIds = (kitItemIds + extraSelectedIds).intersect(gearSnapshot?.items.orEmpty().mapTo(mutableSetOf()) { it.id })
     val selectedGearItems = selectedGearIds.mapNotNull { id -> gearSnapshot?.items?.singleOrNull { it.id == id } }
     val expectedKitItemIds = selectedKits.flatMap { it.itemIds }.distinct()
@@ -656,6 +660,12 @@ fun FieldModeScreen(
                             else if (selectedGearItems.isEmpty()) Text("В плановом комплекте и отметках нет доступных предметов GEAR.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             selectedKits.forEach { kit -> FieldInfoLine("Комплект", "${kit.name} · текущее содержимое GEAR") }
                             if (missingKits > 0 || missingKitItems > 0 || danglingExtraCount > 0) FieldNotice("Недоступных ссылок в текущем GEAR: комплектов $missingKits · предметов ${missingKitItems + danglingExtraCount}. История и ID не изменены.", error = true)
+                            if (plan != null && tripPacking != null && (tripPacking.itemIds.isNotEmpty() || tripPacking.unresolvedKitIds.isNotEmpty())) {
+                                TextButton(onClick = { showTripPacking = true }, modifier = Modifier.fillMaxWidth()) {
+                                    Text("Вес и комплектность выезда · ${tripPacking.itemIds.size} поз.")
+                                }
+                                if (tripPacking.unresolvedKitIds.isNotEmpty()) FieldNotice("Недоступные комплекты: ${tripPacking.unresolvedKitIds.size}. Итог веса неполный.", error = true)
+                            }
                             if (!gearIdsUnique) FieldNotice("В каталоге GEAR повторяются ID предметов; прогресс подготовки для него не рассчитывается.", error = true)
                             if (plan != null && selectedGearItems.isNotEmpty() && prepStates != null) {
                                 Text("Отметки относятся только к этому плану и не меняют глобальный инвентарь GEAR.", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -831,6 +841,13 @@ fun FieldModeScreen(
             }
         }
         SnackbarHost(hostState = snackbar)
+        if (showTripPacking && plan != null && tripPacking != null && gearSnapshot != null) {
+            GearPackCalculatorDialog(
+                GearKit("trip:${plan.id}", plan.title, tripPacking.itemIds, false),
+                gearSnapshot.items,
+                unresolvedKitCount = tripPacking.unresolvedKitIds.size,
+            ) { showTripPacking = false }
+        }
     }
 }
 
