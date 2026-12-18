@@ -1,3 +1,8 @@
+## №066: повтор после исправления отмены экспорта
+
+- №065 остаётся проверенной базой. №066 exact `2f8e4a906f6923b7867f5abc5ce80ee7bcafa6c6`, [#401](https://github.com/turrope13/DALVETER/pull/401), [50226617728](https://github.com/turrope13/DALVETER/actions/runs/50226617728) pending. Старый [CI](https://github.com/turrope13/DALVETER/actions/runs/50224648800) 1664 PASS / 1 FAIL / 1 SKIP. #402 целевой 6/6, только два пути перенесены.
+- №067 exact `9ec6075e14e96816055baf13dd72db3c70588f2c`, родитель `2f8e4a906f6923b7867f5abc5ce80ee7bcafa6c6`, ветка validation/parallel-product-candidate-067-20261218. После общего PASS №066; единственный донор #403 (2/2).
+
 ## Кандидат №066 опубликован на базе №065
 
 - Exact `e0727b91c6a8b61ec70ddbcbfa3bd59413032305`, [#401](https://github.com/turrope13/DALVETER/pull/401), [CI](https://github.com/turrope13/DALVETER/actions/runs/50224648800) pending. Точные доноры #398 и #400, по 3/3 целевых проверки. Повышать только после общего PASS.

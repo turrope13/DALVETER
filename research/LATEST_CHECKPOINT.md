@@ -1,3 +1,9 @@
+# DALVETER 3.0-059 · отчёт 07:45: №065 проверен, №066 после правки в CI
+
+[Почасовой отчёт](reports/2026-12-18_DALVETER_HOURLY_0745.md). №065: 1661 PASS / 1 SKIP. №066 не повышать до полного [CI](https://github.com/turrope13/DALVETER/actions/runs/50226617728) на исправленном SHA. №067 подготовлен. APK/AAB не создавались.
+
+---
+
 # DALVETER 3.0-058 · №065 проверен, №066 открыт
 
 [Доказательства и продолжение](reports/2026-12-18_DALVETER_AUTONOMY_3_058.md). №065: 1661 PASS / 1 SKIP, Lint без ошибок. [№066](https://github.com/turrope13/DALVETER/actions/runs/50224648800) ждёт общего CI. APK/AAB не создавались.
