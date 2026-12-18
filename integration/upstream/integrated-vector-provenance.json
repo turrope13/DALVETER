@@ -1,0 +1,580 @@
+{
+  "provenance_commit": "8ebff2bdd9d4c63fc9f07615ef762fc7c4ce871c",
+  "provenance_note": "Generated from Git blobs; all current vector resources were verified byte-for-byte against this commit. This manifest does not replace an upstream archive.",
+  "resources": [
+    {
+      "resource": "dv_weather_metric_temperature.xml",
+      "source": "07_weather/android_vector/ic_weather_metric_temperature_light.xml",
+      "path": "app/src/main/res/drawable/dv_weather_metric_temperature.xml",
+      "git_blob": "624699307ffd458c2ff0c76b547f8212c89e6602",
+      "sha256": "fc1753531e52da7c70ea01f6b4faf685ccc1e834a7aa92bebff14a0c20ac9ce9"
+    },
+    {
+      "resource": "dv_weather_metric_feels_like.xml",
+      "source": "07_weather/android_vector/ic_weather_metric_feels_like_light.xml",
+      "path": "app/src/main/res/drawable/dv_weather_metric_feels_like.xml",
+      "git_blob": "c1e41b2b124049c7fdc1c8e823b5b505ece27f42",
+      "sha256": "3e3ff337fcfb53caac56584234a9bc12db79dce2cb82d4bf185341327fb35301"
+    },
+    {
+      "resource": "dv_weather_metric_precipitation.xml",
+      "source": "07_weather/android_vector/ic_weather_metric_precipitation_light.xml",
+      "path": "app/src/main/res/drawable/dv_weather_metric_precipitation.xml",
+      "git_blob": "23e32a4ca77e1f58c7878e27c1a9ef9a5248d0bb",
+      "sha256": "667c56c0399df3b7bf0b6a69a9ab6a23e12ccacfa9144c02652678f3b854aeba"
+    },
+    {
+      "resource": "dv_weather_condition_wind.xml",
+      "source": "07_weather/android_vector/ic_weather_condition_wind_light.xml",
+      "path": "app/src/main/res/drawable/dv_weather_condition_wind.xml",
+      "git_blob": "c7654a2fa645af6716e14420ee3e8429ef777504",
+      "sha256": "2958129437c74b04bf11c7d202f3180f5a37f3b2709330a632dc4eeb1e00261d"
+    },
+    {
+      "resource": "dv_weather_condition_gusts.xml",
+      "source": "07_weather/android_vector/ic_weather_condition_gusts_light.xml",
+      "path": "app/src/main/res/drawable/dv_weather_condition_gusts.xml",
+      "git_blob": "97ce13aac9d6b207f6e9a60ea1b323481a931eb5",
+      "sha256": "d9c1c691b540616e4db17a5b07a8bfe4a7e6f4a866959e2a975570156af3a574"
+    },
+    {
+      "resource": "dv_weather_metric_humidity.xml",
+      "source": "07_weather/android_vector/ic_weather_metric_humidity_light.xml",
+      "path": "app/src/main/res/drawable/dv_weather_metric_humidity.xml",
+      "git_blob": "60da812921f24be1bc0b1fb957466b5389bd7af3",
+      "sha256": "448fc192bf6eb4ef3974c452425654d2607be8f097f9d3c33ee4e714b8fb2e1c"
+    },
+    {
+      "resource": "dv_weather_metric_pressure.xml",
+      "source": "07_weather/android_vector/ic_weather_metric_pressure_light.xml",
+      "path": "app/src/main/res/drawable/dv_weather_metric_pressure.xml",
+      "git_blob": "b2eeca4b1a9269ec526dc64eff28a15f43d76f15",
+      "sha256": "db61c8ea4f9cb6d54bf08557a52e32fac4602311ae6ed7cd3be5cd29ff7cfada"
+    },
+    {
+      "resource": "dv_weather_metric_cloud_cover.xml",
+      "source": "07_weather/android_vector/ic_weather_metric_cloud_cover_light.xml",
+      "path": "app/src/main/res/drawable/dv_weather_metric_cloud_cover.xml",
+      "git_blob": "833e6c51e6ebadb92cbfb054612a07a6f904f790",
+      "sha256": "c82981dbc08b3549bccf1aa40f488c6e5a463f97b4be09024b17433a2008c085"
+    },
+    {
+      "resource": "dv_weather_metric_visibility.xml",
+      "source": "07_weather/android_vector/ic_weather_metric_visibility_light.xml",
+      "path": "app/src/main/res/drawable/dv_weather_metric_visibility.xml",
+      "git_blob": "b3b0ed0aac10ce18ca834caf33e2577c8d2a1c3f",
+      "sha256": "d7428aad5d0fe8cac79a37b309ca1009b77e403e2565ae9c8580c0ed051bfc82"
+    },
+    {
+      "resource": "dv_weather_condition_sunrise.xml",
+      "source": "07_weather/android_vector/ic_weather_condition_sunrise_light.xml",
+      "path": "app/src/main/res/drawable/dv_weather_condition_sunrise.xml",
+      "git_blob": "1165a2c7338104ac4c82522e72600b94f1ed3ca5",
+      "sha256": "14a69cc6ec87d574d3f127f8302d78c2758f806bea5356d41a13bb3f748ab714"
+    },
+    {
+      "resource": "dv_weather_condition_sunset.xml",
+      "source": "07_weather/android_vector/ic_weather_condition_sunset_light.xml",
+      "path": "app/src/main/res/drawable/dv_weather_condition_sunset.xml",
+      "git_blob": "6ddeaa71a698e73036a6d0fd03df3f1de3b4368d",
+      "sha256": "2dfebfa895ec3723745be031317fcfda2122c56795acbc878899ebbad4dcb51a"
+    },
+    {
+      "resource": "dv_action_add.xml",
+      "source": "02_icons/android_vector/ic_action_add_light.xml",
+      "path": "app/src/main/res/drawable/dv_action_add.xml",
+      "git_blob": "dab78ab347e85598e5ac5e904d82b2f789dbaa6f",
+      "sha256": "4d3d60b1521ade44cd7241eb1c6d03961535e85dda937a30306bbbd7355905e1"
+    },
+    {
+      "resource": "dv_action_location_target.xml",
+      "source": "02_icons/android_vector/ic_action_location_target_light.xml",
+      "path": "app/src/main/res/drawable/dv_action_location_target.xml",
+      "git_blob": "88ac558ad1f4e4520c266bbe760735bac1eb13e8",
+      "sha256": "4460829229bc30d09ed831558b636a77c3c8f4cab756d594c5a77d6abf44604e"
+    },
+    {
+      "resource": "dv_action_edit.xml",
+      "source": "02_icons/android_vector/ic_action_edit_light.xml",
+      "path": "app/src/main/res/drawable/dv_action_edit.xml",
+      "git_blob": "3b9fc5418d5a45264e701e4579a8ceb7512a1856",
+      "sha256": "c322a190699812d4f29daaa92c000eae47f2e6001add83c93c40e3adee6d7d4d"
+    },
+    {
+      "resource": "dv_action_trash.xml",
+      "source": "02_icons/android_vector/ic_action_trash_light.xml",
+      "path": "app/src/main/res/drawable/dv_action_trash.xml",
+      "git_blob": "b59f427ef24493894bd4f920aa8ceb22e1299360",
+      "sha256": "4171269bd2de837e1625ec0f14c61481ffe497bb6d2a5e8bfec46aba380da7f6"
+    },
+    {
+      "resource": "dv_action_calendar.xml",
+      "source": "02_icons/android_vector/ic_action_calendar_light.xml",
+      "path": "app/src/main/res/drawable/dv_action_calendar.xml",
+      "git_blob": "8c03207288b417d827effeb525a7ec2e1c1ded51",
+      "sha256": "a585541650eefbb569a64fc4d7d87314908d35d3bf87881b118e6bb92570780d"
+    },
+    {
+      "resource": "dv_action_gallery.xml",
+      "source": "02_icons/android_vector/ic_action_gallery_light.xml",
+      "path": "app/src/main/res/drawable/dv_action_gallery.xml",
+      "git_blob": "e40960128e219e611410484e048cb8360ccd21f4",
+      "sha256": "919abcd7e22b60f30efa5ca5289c92a97a9c66787f1bab13afef1e9918a56d14"
+    },
+    {
+      "resource": "dv_action_info.xml",
+      "source": "02_icons/android_vector/ic_action_info_light.xml",
+      "path": "app/src/main/res/drawable/dv_action_info.xml",
+      "git_blob": "b79a71a256647207019bc30a13258ead95089fe8",
+      "sha256": "d5aee77bb38e3e4ae3470200f56ef10b1fbeb8d8fc81903bef3bbd9a8ed46542"
+    },
+    {
+      "resource": "dv_action_warning.xml",
+      "source": "02_icons/android_vector/ic_action_warning_light.xml",
+      "path": "app/src/main/res/drawable/dv_action_warning.xml",
+      "git_blob": "76546ed12fc9106b122fb25a5687a034945ba75b",
+      "sha256": "fbccaf8a244577fa939ac3ede3cda1bb8429490f9740f7f6691fff68bd3da4a9"
+    },
+    {
+      "resource": "dv_action_download.xml",
+      "source": "02_icons/android_vector/ic_action_download_light.xml",
+      "path": "app/src/main/res/drawable/dv_action_download.xml",
+      "git_blob": "7b81486f7f3ce27fb2e7697d122184971154cbf0",
+      "sha256": "6f45b182e379d0e8590a1d8f9f1364b948d86d5e3e723e54cd7156cff57a734f"
+    },
+    {
+      "resource": "dv_action_upload.xml",
+      "source": "02_icons/android_vector/ic_action_upload_light.xml",
+      "path": "app/src/main/res/drawable/dv_action_upload.xml",
+      "git_blob": "c8bbf6de1758a872a8b89b1ac123be30f16c192e",
+      "sha256": "8fddfa68ed85f6f2324f0a506879f295578f6ef2c52830a402eafa3c6142dea2"
+    },
+    {
+      "resource": "dv_action_filter.xml",
+      "source": "02_icons/android_vector/ic_action_filter_light.xml",
+      "path": "app/src/main/res/drawable/dv_action_filter.xml",
+      "git_blob": "4fd766cf6c5cc662499d847a860e69a60fdde852",
+      "sha256": "0522ee35410f078458123e049d689eebb0d1a0ccf779d176fdaa939208225738"
+    },
+    {
+      "resource": "dv_action_star.xml",
+      "source": "02_icons/android_vector/ic_action_star_light.xml",
+      "path": "app/src/main/res/drawable/dv_action_star.xml",
+      "git_blob": "d43c76b474eb045af9055deb0a1221152b68dc25",
+      "sha256": "697a2535ad5583b43ed4fa1554c85ec44c52ccbf71db70e89161f3c497a354ad"
+    },
+    {
+      "resource": "dv_action_chevron_up.xml",
+      "source": "02_icons/android_vector/ic_action_chevron_up_light.xml",
+      "path": "app/src/main/res/drawable/dv_action_chevron_up.xml",
+      "git_blob": "64172919bfe35a602fc33b8f8f21b10b96a75e44",
+      "sha256": "f80e3714565fe8c41c9b21afb3b703b3db8f902648ff1b5924d7badd4d4712a3"
+    },
+    {
+      "resource": "dv_action_chevron_down.xml",
+      "source": "02_icons/android_vector/ic_action_chevron_down_light.xml",
+      "path": "app/src/main/res/drawable/dv_action_chevron_down.xml",
+      "git_blob": "e672323eb6f7e64bfdcbce198f5a5175df046648",
+      "sha256": "be80280139240d18e83cd5c9bdf012f9cfa52427edfb028ec0608fd4739c9e06"
+    },
+    {
+      "resource": "dv_action_refresh.xml",
+      "source": "02_icons/android_vector/ic_action_refresh_light.xml",
+      "path": "app/src/main/res/drawable/dv_action_refresh.xml",
+      "git_blob": "4caa7e3b910f3829e8f23dc94172db445949b2ad",
+      "sha256": "3afeb26eefdb4d15c294e409883756af4ea6879f616f971084c97fd1c3f16b1f"
+    },
+    {
+      "resource": "dv_outdoor_fishing_fish.xml",
+      "source": "08_outdoor/android_vector/ic_outdoor_fishing_fish_light.xml",
+      "path": "app/src/main/res/drawable/dv_outdoor_fishing_fish.xml",
+      "git_blob": "491fb153c6923641c3d6ce45adc6427e3068cede",
+      "sha256": "1993607fcb202369c8b8a97105d96654100e6e44a1bd2000ee62bb93ec9abdf6"
+    },
+    {
+      "resource": "dv_outdoor_knowledge_feather.xml",
+      "source": "08_outdoor/android_vector/ic_outdoor_knowledge_feather_light.xml",
+      "path": "app/src/main/res/drawable/dv_outdoor_knowledge_feather.xml",
+      "git_blob": "b4223a7ce55c813d5a92ef73c0fa6ecb7b5885bf",
+      "sha256": "93e3fa03f47166a30d2c012b77dbd974ad93984832f824a3a69b1557b4e74c7c"
+    },
+    {
+      "resource": "dv_outdoor_hunting_animal.xml",
+      "source": "08_outdoor/android_vector/ic_outdoor_hunting_animal_light.xml",
+      "path": "app/src/main/res/drawable/dv_outdoor_hunting_animal.xml",
+      "git_blob": "19c3ada3587de731da78be5a9b8b2c15b0d973e7",
+      "sha256": "b8f0e441bb02a84fe9e72930314f6443b77c13a722c4529828deb24ff860c23b"
+    },
+    {
+      "resource": "dv_outdoor_foraging_leaf.xml",
+      "source": "08_outdoor/android_vector/ic_outdoor_foraging_leaf_light.xml",
+      "path": "app/src/main/res/drawable/dv_outdoor_foraging_leaf.xml",
+      "git_blob": "bf039c0bf1109fb4a3da2ec8f767a3d49ac26bcd",
+      "sha256": "7bb185ed0513c0a8905bbcbb0431401edaecacb31531cfd4c6bc9e2f8cfc36ab"
+    },
+    {
+      "resource": "dv_outdoor_foraging_mushroom.xml",
+      "source": "08_outdoor/android_vector/ic_outdoor_foraging_mushroom_light.xml",
+      "path": "app/src/main/res/drawable/dv_outdoor_foraging_mushroom.xml",
+      "git_blob": "2bb9612ef181bb75df587501e99c51f990bc6430",
+      "sha256": "b71c76c5825356f73bb68c4dae4cb8865ca3578457fa02187b88732300ffaf33"
+    },
+    {
+      "resource": "dv_outdoor_knowledge_butterfly.xml",
+      "source": "08_outdoor/android_vector/ic_outdoor_knowledge_butterfly_light.xml",
+      "path": "app/src/main/res/drawable/dv_outdoor_knowledge_butterfly.xml",
+      "git_blob": "fcdb520d185d0891238c74c5528f86f15275919d",
+      "sha256": "4c25c2a89ac9033c495de39dacb7a61aa851dbff5e06481872e35ff4b4d62717"
+    },
+    {
+      "resource": "dv_outdoor_knowledge_microscope.xml",
+      "source": "08_outdoor/android_vector/ic_outdoor_knowledge_microscope_light.xml",
+      "path": "app/src/main/res/drawable/dv_outdoor_knowledge_microscope.xml",
+      "git_blob": "589924e35fd3f93a55752447e06895f98a975adb",
+      "sha256": "d352e634810e3f63832bc31d00cd7c6143e26eeaf03f899a63b332ad239fa637"
+    },
+    {
+      "resource": "dv_outdoor_knowledge_habitat.xml",
+      "source": "08_outdoor/android_vector/ic_outdoor_knowledge_habitat_light.xml",
+      "path": "app/src/main/res/drawable/dv_outdoor_knowledge_habitat.xml",
+      "git_blob": "29cbb379cc51834428abcd1583e2913bb8d358e9",
+      "sha256": "c425ed369a9afb821cf521d40fd762a8b91bbcda36eab6d9fda42f0736ac3ab5"
+    },
+    {
+      "resource": "dv_outdoor_knowledge_reptile.xml",
+      "source": "08_outdoor/android_vector/ic_outdoor_knowledge_reptile_light.xml",
+      "path": "app/src/main/res/drawable/dv_outdoor_knowledge_reptile.xml",
+      "git_blob": "f07bcaaa8e93b9b393318c6918ab2e65f87aaa97",
+      "sha256": "caaec46ff21c9682ca038d67c0ab6bf6a328e0310a85dc80e9aca8308393e861"
+    },
+    {
+      "resource": "dv_outdoor_knowledge_footprint.xml",
+      "source": "08_outdoor/android_vector/ic_outdoor_knowledge_footprint_light.xml",
+      "path": "app/src/main/res/drawable/dv_outdoor_knowledge_footprint.xml",
+      "git_blob": "4b36dbe72a0744dbdf88ee6e500042be7b4c6c9e",
+      "sha256": "26bd00869cc7ae52d163dadc98ae52cd2d3d94e94bdfaea121b55cc9f059e615"
+    },
+    {
+      "resource": "dv_outdoor_gear_backpack.xml",
+      "source": "08_outdoor/android_vector/ic_outdoor_gear_backpack_light.xml",
+      "path": "app/src/main/res/drawable/dv_outdoor_gear_backpack.xml",
+      "git_blob": "03a445f0f777655f0a80ba610df91ca898fbc678",
+      "sha256": "f730ea1bc3a80cb9fdeea3252eff52002c5d22e80060d2df2547914847c19383"
+    },
+    {
+      "resource": "dv_outdoor_knowledge_book.xml",
+      "source": "08_outdoor/android_vector/ic_outdoor_knowledge_book_light.xml",
+      "path": "app/src/main/res/drawable/dv_outdoor_knowledge_book.xml",
+      "git_blob": "b90f804a560b1164bfcb5094cef26348756dc33b",
+      "sha256": "4fe74fbe03d71cdd966142dd902c4ae6d851643415c60d8d2df167b49d68322f"
+    },
+    {
+      "resource": "dv_outdoor_hunting_season.xml",
+      "source": "08_outdoor/android_vector/ic_outdoor_hunting_season_light.xml",
+      "path": "app/src/main/res/drawable/dv_outdoor_hunting_season.xml",
+      "git_blob": "2c0a33ca863afb2a283fe80eaccc2c2a96aee4b4",
+      "sha256": "1023270a91f68ffb25930ca8f987c30c1e83e63d04bcf40fba52f424665e068f"
+    },
+    {
+      "resource": "dv_outdoor_first_aid_kit.xml",
+      "source": "08_outdoor/android_vector/ic_outdoor_first_aid_kit_light.xml",
+      "path": "app/src/main/res/drawable/dv_outdoor_first_aid_kit.xml",
+      "git_blob": "10eb01573bbd3703bed4401636a9ef0891b37881",
+      "sha256": "6cf90212ec1918d1d28093eacc78c7cce72acddfd386432e5e292b9103238d2a"
+    },
+    {
+      "resource": "dv_outdoor_hunting_permit.xml",
+      "source": "08_outdoor/android_vector/ic_outdoor_hunting_permit_light.xml",
+      "path": "app/src/main/res/drawable/dv_outdoor_hunting_permit.xml",
+      "git_blob": "489b20cebc1cf960b96c705578b0342903814c1c",
+      "sha256": "0b2fd0d0c1765b7f786af60ee6851dfcfcd5c2b65001fc0abf88f896de2bbced"
+    },
+    {
+      "resource": "dv_outdoor_fishing_rod.xml",
+      "source": "08_outdoor/android_vector/ic_outdoor_fishing_rod_light.xml",
+      "path": "app/src/main/res/drawable/dv_outdoor_fishing_rod.xml",
+      "git_blob": "00c7e5f6769fd5dd02c0981ec570f5f610f4219d",
+      "sha256": "9aa3fc0a5db41b663a91274b996e66578f69f7ae8772516b8a73868db006dc13"
+    },
+    {
+      "resource": "dv_outdoor_fishing_reel.xml",
+      "source": "08_outdoor/android_vector/ic_outdoor_fishing_reel_light.xml",
+      "path": "app/src/main/res/drawable/dv_outdoor_fishing_reel.xml",
+      "git_blob": "ceb3eecfa5d6212f6345afd12173bd13d51aeb8e",
+      "sha256": "a0194c85b56e849f546c050a43f478486e956148bd1b1b9dbf809eb74c5c1070"
+    },
+    {
+      "resource": "dv_outdoor_gear_rope.xml",
+      "source": "08_outdoor/android_vector/ic_outdoor_gear_rope_light.xml",
+      "path": "app/src/main/res/drawable/dv_outdoor_gear_rope.xml",
+      "git_blob": "555f4653a75bd9a5c276166e1a385c60044ce26f",
+      "sha256": "91d23aa9cbf5f4078238cc3c35195ca39622b7ded385729e8013e33eb4ca9574"
+    },
+    {
+      "resource": "dv_outdoor_fishing_lure.xml",
+      "source": "08_outdoor/android_vector/ic_outdoor_fishing_lure_light.xml",
+      "path": "app/src/main/res/drawable/dv_outdoor_fishing_lure.xml",
+      "git_blob": "73d64ba0843b056ed1c965adc3e0be34467fef19",
+      "sha256": "b62026f24a57c92828d908d785f8f07abb6e45ac16b22f6a86e3c50f5c415aba"
+    },
+    {
+      "resource": "dv_outdoor_fishing_hook.xml",
+      "source": "08_outdoor/android_vector/ic_outdoor_fishing_hook_light.xml",
+      "path": "app/src/main/res/drawable/dv_outdoor_fishing_hook.xml",
+      "git_blob": "e6afa5cabbd2dd988a58e5e3ecb54cc1e72e043d",
+      "sha256": "307da4e97f1255e0ef7e36918cea92527936524313804375a03110660509dd67"
+    },
+    {
+      "resource": "dv_outdoor_fishing_boat.xml",
+      "source": "08_outdoor/android_vector/ic_outdoor_fishing_boat_light.xml",
+      "path": "app/src/main/res/drawable/dv_outdoor_fishing_boat.xml",
+      "git_blob": "e8dfcfbf1ffdfbb70d2c78812455d2bdff0a2747",
+      "sha256": "11a084951cbbd4326ee171ad0b0667f8afd9805a38cf46c2edd0ff391d926109"
+    },
+    {
+      "resource": "dv_outdoor_gear_checklist.xml",
+      "source": "08_outdoor/android_vector/ic_outdoor_gear_checklist_light.xml",
+      "path": "app/src/main/res/drawable/dv_outdoor_gear_checklist.xml",
+      "git_blob": "2a69673b9bd028607b9fdbb477efd293712589ba",
+      "sha256": "b5dca48fba968f46b48e4f2697e94c60330eb8189dff72d9143c7c05320b5d94"
+    },
+    {
+      "resource": "dv_outdoor_hunting_binoculars.xml",
+      "source": "08_outdoor/android_vector/ic_outdoor_hunting_binoculars_light.xml",
+      "path": "app/src/main/res/drawable/dv_outdoor_hunting_binoculars.xml",
+      "git_blob": "05ba78d8c1cb361d19051bccccf627a804e52eb4",
+      "sha256": "92f779c884c44fc232a8a851dcbdb039661543b5a59040d01a3e8e915b07bb30"
+    },
+    {
+      "resource": "dv_outdoor_gear_raincoat.xml",
+      "source": "08_outdoor/android_vector/ic_outdoor_gear_raincoat_light.xml",
+      "path": "app/src/main/res/drawable/dv_outdoor_gear_raincoat.xml",
+      "git_blob": "7b507365cf3a388d483707e88ff9715566b31c33",
+      "sha256": "24007981aedbe51541a11496257b33515ed03dfe3ed56c52a8d04e6c5f2a7f3e"
+    },
+    {
+      "resource": "dv_outdoor_gear_headlamp.xml",
+      "source": "08_outdoor/android_vector/ic_outdoor_gear_headlamp_light.xml",
+      "path": "app/src/main/res/drawable/dv_outdoor_gear_headlamp.xml",
+      "git_blob": "7f9c9f889b3f1be99475e4661bfc4c508bf45263",
+      "sha256": "b3dd06c954a9ecec18e80e24beddfaf6e256b585c1f3289d782652eb680c4631"
+    },
+    {
+      "resource": "dv_outdoor_camping_tent.xml",
+      "source": "08_outdoor/android_vector/ic_outdoor_camping_tent_light.xml",
+      "path": "app/src/main/res/drawable/dv_outdoor_camping_tent.xml",
+      "git_blob": "46e9f235cbc3da1d9cfa70a8a1d51d801909fc76",
+      "sha256": "78fb84648da13eadaeeb0c4e318e928160e9f2f07a92eb5ab271a5c2135dc75f"
+    },
+    {
+      "resource": "dv_outdoor_gear_powerbank.xml",
+      "source": "08_outdoor/android_vector/ic_outdoor_gear_powerbank_light.xml",
+      "path": "app/src/main/res/drawable/dv_outdoor_gear_powerbank.xml",
+      "git_blob": "6f308ef7cfbb607436fc43c6f9999a3725f55978",
+      "sha256": "da93613b2370b671c3c5c264e321f2ad11fe2919602aec520cceb638fda3da48"
+    },
+    {
+      "resource": "dv_action_clock.xml",
+      "source": "02_icons/android_vector/ic_action_clock_light.xml",
+      "path": "app/src/main/res/drawable/dv_action_clock.xml",
+      "git_blob": "bb4aad5090afc24fb269d245c62c824cea86b0d6",
+      "sha256": "beefc030b2c9b2d95a947fd99e95fe2d58c878f7601a1167a550c0e80b172da8"
+    },
+    {
+      "resource": "dv_action_play.xml",
+      "source": "02_icons/android_vector/ic_action_play_light.xml",
+      "path": "app/src/main/res/drawable/dv_action_play.xml",
+      "git_blob": "199c394ae76605b44a62d13db83bc53f12bf104f",
+      "sha256": "25277e59cbcaf292536f840d88e7f02a9b9b21317685a124e97e7e6153ba10df"
+    },
+    {
+      "resource": "dv_action_pause.xml",
+      "source": "02_icons/android_vector/ic_action_pause_light.xml",
+      "path": "app/src/main/res/drawable/dv_action_pause.xml",
+      "git_blob": "8d9060638709dc5dc2bf1a78148a10717d4aad25",
+      "sha256": "db259f16c4e22be4170ee8b5342d08df2ac998b327739a40d9af36390c823fa6"
+    },
+    {
+      "resource": "dv_action_success.xml",
+      "source": "02_icons/android_vector/ic_action_success_light.xml",
+      "path": "app/src/main/res/drawable/dv_action_success.xml",
+      "git_blob": "cfd68611575c3bfbf9d36f95b501970ac01c214c",
+      "sha256": "a7d2728ca9ac9531c4d678be3ca33a10ef71fbf641847c95716c719ddcb5fc8b"
+    },
+    {
+      "resource": "dv_outdoor_fishing_catch_log.xml",
+      "source": "08_outdoor/android_vector/ic_outdoor_fishing_catch_log_light.xml",
+      "path": "app/src/main/res/drawable/dv_outdoor_fishing_catch_log.xml",
+      "git_blob": "1cbbd74563732fec692a890e73fa009948ab9395",
+      "sha256": "9317880dbddced4c3957b7bf2e5cac0681162074278fdade407d7f6d114ab864"
+    },
+    {
+      "resource": "dv_outdoor_hunting_observation.xml",
+      "source": "08_outdoor/android_vector/ic_outdoor_hunting_observation_light.xml",
+      "path": "app/src/main/res/drawable/dv_outdoor_hunting_observation.xml",
+      "git_blob": "efd566771671a556d3abea3c778b623ff7266d2e",
+      "sha256": "79db1f8adb2dced42d1be1610f37c27444716e2dad79d2de92b69e90a341fe57"
+    },
+    {
+      "resource": "dv_outdoor_hiking_boots.xml",
+      "source": "08_outdoor/android_vector/ic_outdoor_hiking_boots_light.xml",
+      "path": "app/src/main/res/drawable/dv_outdoor_hiking_boots.xml",
+      "git_blob": "5a46f6d113b280a1f700afbe6a12b16ef6f2cc28",
+      "sha256": "440ae9e8549b4d76ad63703d991b2071fab4f9a4d0b96d248be0f690cd3a5f64"
+    },
+    {
+      "resource": "dv_action_bell.xml",
+      "source": "02_icons/android_vector/ic_action_bell_light.xml",
+      "path": "app/src/main/res/drawable/dv_action_bell.xml",
+      "git_blob": "f1214c2b6cffd250d9cd197fc7ab0e2b2d7fb64d",
+      "sha256": "60302b0b6f946454015f6d68dd26bad606ac652fc03ddd7884b0444a3f254199"
+    },
+    {
+      "resource": "dv_outdoor_first_aid_emergency_phone.xml",
+      "source": "08_outdoor/android_vector/ic_outdoor_first_aid_emergency_phone_light.xml",
+      "path": "app/src/main/res/drawable/dv_outdoor_first_aid_emergency_phone.xml",
+      "git_blob": "5a646db782a90216b11fb1dd08b726d9102cf792",
+      "sha256": "d60f1b0bc8735f6d5a476bf76aa39abf6f80696b08a413d24962ec4803f51b2e"
+    },
+    {
+      "resource": "dv_weather_condition_clear_day.xml",
+      "source": "07_weather/android_vector/ic_weather_condition_clear_day_light.xml",
+      "path": "app/src/main/res/drawable/dv_weather_condition_clear_day.xml",
+      "git_blob": "98de2ef98194e98cb48f41d7a0306433368279ac",
+      "sha256": "b03ab88edbb228159ae709f27ebf3d9d438b12a45fc2c0238a0a9fa085b6ad6e"
+    },
+    {
+      "resource": "dv_outdoor_hiking_signpost.xml",
+      "source": "08_outdoor/android_vector/ic_outdoor_hiking_signpost_light.xml",
+      "path": "app/src/main/res/drawable/dv_outdoor_hiking_signpost.xml",
+      "git_blob": "895adf9a6c2f839facab66ff16be6c922280c5bf",
+      "sha256": "b713c2c74eb3c33c349e3261a48ccb09884b854468f0c9f5ca7957d2852db997"
+    },
+    {
+      "resource": "dv_action_heart.xml",
+      "source": "02_icons/android_vector/ic_action_heart_light.xml",
+      "path": "app/src/main/res/drawable/dv_action_heart.xml",
+      "git_blob": "4f40c522ff6cb961e2214f85f9c8ff2851bd7280",
+      "sha256": "dc895f2dbad2180335e673a3b9e9dfe1dfee8fdc9d3f9feee0b66057d2b089fd"
+    },
+    {
+      "resource": "dv_action_wifi_off.xml",
+      "source": "02_icons/android_vector/ic_action_wifi_off_light.xml",
+      "path": "app/src/main/res/drawable/dv_action_wifi_off.xml",
+      "git_blob": "6d1f973bc524a37d60797553bf2e729c7bd3b167",
+      "sha256": "10cccc15a4a97ef6546944a1f3f1becc7b490813705419ca635c43fb1211bf54"
+    },
+    {
+      "resource": "dv_action_error.xml",
+      "source": "02_icons/android_vector/ic_action_error_light.xml",
+      "path": "app/src/main/res/drawable/dv_action_error.xml",
+      "git_blob": "47a0a77884e2ff824f0786236f8aef7681325f14",
+      "sha256": "b227f25f50ba11dbdceb2d60ccf2178825d47d3a968a107b00faa7710a148740"
+    },
+    {
+      "resource": "dv_action_lock.xml",
+      "source": "02_icons/android_vector/ic_action_lock_light.xml",
+      "path": "app/src/main/res/drawable/dv_action_lock.xml",
+      "git_blob": "a39d5367e87660bd44dac509342d00ccf8607ad5",
+      "sha256": "965ab447717ee39734d98f3f40b54fa66eca4bddfd09f9fe4fa536f9a315479f"
+    },
+    {
+      "resource": "dv_weather_moon_new.xml",
+      "source": "07_weather/android_vector/ic_weather_moon_new_light.xml",
+      "path": "app/src/main/res/drawable/dv_weather_moon_new.xml",
+      "git_blob": "8e3c5cbecfd4d5854ee9d72365392aafdc382cf6",
+      "sha256": "c0838cf742ccb0c2c90cf72d1c031311ca696dfe1f28d4177359014dd72daf43"
+    },
+    {
+      "resource": "dv_weather_moon_waxing_crescent.xml",
+      "source": "07_weather/android_vector/ic_weather_moon_waxing_crescent_light.xml",
+      "path": "app/src/main/res/drawable/dv_weather_moon_waxing_crescent.xml",
+      "git_blob": "5f229ffee5e3b8a91b9e3dfed723fb76f02af024",
+      "sha256": "c58e3c730b4ca4f2cf7ddb6be65575e0b41cfe1bdaf8579206e4bd7087c3845d"
+    },
+    {
+      "resource": "dv_weather_moon_first_quarter.xml",
+      "source": "07_weather/android_vector/ic_weather_moon_first_quarter_light.xml",
+      "path": "app/src/main/res/drawable/dv_weather_moon_first_quarter.xml",
+      "git_blob": "e6768c97c98cd2ebc044605239de74564cb84e22",
+      "sha256": "a40ecfb133ae70857f66f23e0cb23b501389fc34756b89cbb3c1b4176d586579"
+    },
+    {
+      "resource": "dv_weather_moon_waxing_gibbous.xml",
+      "source": "07_weather/android_vector/ic_weather_moon_waxing_gibbous_light.xml",
+      "path": "app/src/main/res/drawable/dv_weather_moon_waxing_gibbous.xml",
+      "git_blob": "51752135deb25e6306c7df6a23e58941674d337c",
+      "sha256": "9b194f0169319e2c5aa1e677fd74fce417104b2a8bf2fff5d902c260199dcf13"
+    },
+    {
+      "resource": "dv_weather_moon_full.xml",
+      "source": "07_weather/android_vector/ic_weather_moon_full_light.xml",
+      "path": "app/src/main/res/drawable/dv_weather_moon_full.xml",
+      "git_blob": "9bac21721924dc96665ec194835c4a5a1d87baaa",
+      "sha256": "1042d38b28bdcbeb92c76464d234281ddb84cdf7597b8eddea4485e4afb961e7"
+    },
+    {
+      "resource": "dv_weather_moon_waning_gibbous.xml",
+      "source": "07_weather/android_vector/ic_weather_moon_waning_gibbous_light.xml",
+      "path": "app/src/main/res/drawable/dv_weather_moon_waning_gibbous.xml",
+      "git_blob": "14ea3aa32c6d7f2c8d82be32cb7b453ad7acd135",
+      "sha256": "ba2cf18b8de77e5adc0d4dbc0b0c0fb6d128c1ce5a87a6a69b17fc47556236c5"
+    },
+    {
+      "resource": "dv_weather_moon_last_quarter.xml",
+      "source": "07_weather/android_vector/ic_weather_moon_last_quarter_light.xml",
+      "path": "app/src/main/res/drawable/dv_weather_moon_last_quarter.xml",
+      "git_blob": "e13e0888046d580253c51e88275a122b0c977179",
+      "sha256": "0970aa2dc6f164fb8bd36de90c720794215cc4ff422761124ad323cd924721c9"
+    },
+    {
+      "resource": "dv_weather_moon_waning_crescent.xml",
+      "source": "07_weather/android_vector/ic_weather_moon_waning_crescent_light.xml",
+      "path": "app/src/main/res/drawable/dv_weather_moon_waning_crescent.xml",
+      "git_blob": "3c12bf23a3ecf27fb66c56654c08b6b2133211e7",
+      "sha256": "d2d68330b22755eab5c524429c75e0eacbb87fd4ab727d578bbe1144f0871cbf"
+    },
+    {
+      "resource": "dv_action_layers.xml",
+      "source": "02_icons/android_vector/ic_action_layers_light.xml",
+      "path": "app/src/main/res/drawable/dv_action_layers.xml",
+      "git_blob": "44e272f5a8b6631b31398fd24a4ba1be5c999120",
+      "sha256": "0a4d097b86d020e0ba46d891701c8cf6c04cbd35db3c4dcdc61039716393b884"
+    },
+    {
+      "resource": "dv_action_copy.xml",
+      "source": "02_icons/android_vector/ic_action_copy_light.xml",
+      "path": "app/src/main/res/drawable/dv_action_copy.xml",
+      "git_blob": "dec1d0303962d9dae17a4c940acca7021aa892ac",
+      "sha256": "f138a07fd7b86d180bd552e5b4ea669c0cfb6194169420ed31c832f82cda377b"
+    },
+    {
+      "resource": "dv_action_close.xml",
+      "source": "02_icons/android_vector/ic_action_close_light.xml",
+      "path": "app/src/main/res/drawable/dv_action_close.xml",
+      "git_blob": "7e3712f89ac8897d918574c4a647752282af3acb",
+      "sha256": "22f369459fa4e512ed8a3d2b8f7466307fca3fe692a0ac254d6a7bc82e4273cc"
+    },
+    {
+      "resource": "dv_action_check.xml",
+      "source": "02_icons/android_vector/ic_action_check_light.xml",
+      "path": "app/src/main/res/drawable/dv_action_check.xml",
+      "git_blob": "1ad5b7c21c5bcf19d9b728bd60c56d4256bdf767",
+      "sha256": "8031cccbe02e08d6134e35ffdd83a3b89dea235e40db3193dda0a4c33abb841e"
+    },
+    {
+      "resource": "dv_action_back.xml",
+      "source": "02_icons/android_vector/ic_action_back_light.xml",
+      "path": "app/src/main/res/drawable/dv_action_back.xml",
+      "git_blob": "bc8b5fb609ff18c683eb7adaf20653f6fb38af29",
+      "sha256": "b2d4aa64bbcb3cae6c8d0d801c3004ca03096c62da631b6cca4dd757cae1d1f9"
+    },
+    {
+      "resource": "dv_action_stop.xml",
+      "source": "02_icons/android_vector/ic_action_stop_light.xml",
+      "path": "app/src/main/res/drawable/dv_action_stop.xml",
+      "git_blob": "17be8a644dda58da750a428e59f869d58bdab2c7",
+      "sha256": "e32458c0424e1694bb73620c02f831e27675625ace3c57404857ea600923f74c"
+    }
+  ]
+}

@@ -1,3 +1,9 @@
+# DALVETER · asset provenance and full host gate · 2026-12-18
+
+[Отчёт и доказательства](reports/2026-12-18_ASSET_PROVENANCE_001.md). Все 82 vector-ресурса проверены по коммитному Git-blob/SHA-256 provenance; зависимость `check-all.sh` от отсутствующего `DALVETER_ASSETS_FINAL.zip` убрана без пропуска ресурсных проверок. Финальный `check-all.sh`: **exit 0**. Историческое сравнение с ZIP — **NOT_RUN**; Android Lint/UI и APK/AAB не проверялись.
+
+---
+
 # DALVETER · Super Lab host audit · 2026-12-18
 
 [Отчёт и точка остановки](reports/2026-12-18_SUPER_LAB_HOST_AUDIT_001.md). Targeted host PASS: Weather Diary 14; repaired Cycle 035 / Unified 010 / Unified 013 / Weather Repository / Cycle 046 / Cycle 047 / Cycle 064 — 56 / 39 / 18 / 26 / 38 / 65 / 9 сценариев. Общий gate **BLOCKED** из-за отсутствующего `integration/upstream/DALVETER_ASSETS_FINAL.zip`; integrated vectors и команды после него не подтверждены. APK/AAB, push, merge и изменения `main` не выполнялись.
