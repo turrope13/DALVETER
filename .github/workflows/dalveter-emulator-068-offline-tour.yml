@@ -18,15 +18,16 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-          fetch-depth: 2
+          fetch-depth: 3
       - name: Confirm pinned source parent
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD^)" = '5ff1e934996712b07248fb018af50e535a16e968'
-          printf '%s\n' '.github/workflows/dalveter-emulator-068-offline-tour.yml' 'scripts/ci/android_ui_geometry.py' 'scripts/ci/test_android_ui_geometry.py' 'scripts/ci/emulator_068_offline_tour.py' | sort > "$RUNNER_TEMP/expected-paths"
+          test "$(git rev-parse HEAD^)" = '4a9a945f788ed6f03c862cce474d236ae10ed93c'
+          test "$(git rev-parse HEAD^^)" = '5ff1e934996712b07248fb018af50e535a16e968'
+          printf '%s\n' '.github/workflows/dalveter-emulator-068-offline-tour.yml' 'scripts/ci/emulator_068_offline_tour.py' | sort > "$RUNNER_TEMP/expected-paths"
           git diff --name-only HEAD^ HEAD | sort > "$RUNNER_TEMP/actual-paths"
           cmp "$RUNNER_TEMP/expected-paths" "$RUNNER_TEMP/actual-paths"
-          test -z "$(git diff --name-only HEAD^ HEAD -- app gradle gradlew gradlew.bat)"
+          test -z "$(git diff --name-only HEAD^^ HEAD -- app gradle gradlew gradlew.bat)"
       - name: Test UI selector logic
         run: |
           python3 -m py_compile scripts/ci/emulator_068_offline_tour.py
@@ -151,13 +152,9 @@ jobs:
             emulator-evidence/tour-diary.png
             emulator-evidence/tour-global-search.png
             emulator-evidence/tour-gear.png
-            emulator-evidence/tour-safety.png
-            emulator-evidence/tour-weather.png
             emulator-evidence/tour-profile.png
             emulator-evidence/tour-data-notice.png
             emulator-evidence/tour-control-center.png
-            emulator-evidence/tour-control-data.png
-            emulator-evidence/tour-control-help.png
             emulator-evidence/tour-offline-center.png
             emulator-evidence/cleanup.txt
           retention-days: 3

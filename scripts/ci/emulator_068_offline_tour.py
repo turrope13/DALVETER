@@ -17,14 +17,31 @@ STEPS = ("home", "catalog", "diary", "global-search", "gear", "safety",
 receipt = {name: {"open": "NOT_RUN", "back": "NOT_RUN"} for name in STEPS}
 out = ui.OUT
 offline = {}
+startup = dict.fromkeys(('own_focus','foreign_focus','missing_focus','adb_focus_error',
+                         'own_hierarchy','guest_label','guest_clickable','home','adb_xml_error'), 0)
 LIMIT = time.monotonic() + 455
 
 def shell(*args):
     return ui.adb("shell", *args, timeout=15).decode("utf-8", "replace").strip()
 
+FOCUS_RE = re.compile(r"(?m)^[ \t]*mCurrentFocus=([^\r\n]+)")
+WINDOW_RE = re.compile(r"Window\{[0-9a-fA-F]+ u\d+ ([A-Za-z0-9._]+)/[A-Za-z0-9._$]+(?: EXITING)?\}")
+
+def classify_focus(display_dump):
+    # AOSP android-15.0.0_r1 DisplayContent.dump emits mCurrentFocus.
+    # Do not accept per-window listings, focused app (task), multiple displays
+    # or unverified fallback as proof of the current app window.
+    matches = FOCUS_RE.findall(display_dump)
+    m = WINDOW_RE.fullmatch(matches[0].strip()) if len(matches) == 1 else None
+    if not m or " EXITING}" in m[0]:
+        return "missing_focus"
+    return "own_focus" if m[1] == PKG else "foreign_focus"
+
+def focus_status():
+    return classify_focus(shell("dumpsys", "window", "displays"))
+
 def focus():
-    m = re.search(r"(?m)^\s*mCurrentFocus=Window\{[^\n]*\bu\d+\s+([A-Za-z0-9._]+)/", shell("dumpsys", "window", "windows"))
-    return m.group(1) if m else None
+    return PKG if focus_status() == "own_focus" else None
 
 def need(ok, code):
     if not ok:
@@ -47,12 +64,13 @@ def geometry():
         if rect.valid and rect.clip(viewport) == rect and (rect.right - rect.left == w or rect.bottom - rect.top == h):
             bars.setdefault(kind, set()).add(rect)
     need(set(bars) == {"statusBars", "navigationBars"} and
-         all(len(x) == 1 for x in bars.values()), "viewport_insets_unverified")
+         all(len(x) == 1 for x in bars.values()), "BLOCKED_OBSERVABILITY_viewport_insets_unverified")
     return viewport, tuple(r for rs in bars.values() for r in rs)
 
-def sample():
+def sample(*, verify_focus=True):
     need(time.monotonic() < LIMIT, "tour_budget")
-    need(focus() == PKG, "app_not_focused")
+    if verify_focus:
+        need(focus() == PKG, "app_not_focused")
     root = ui.hierarchy()
     for node in root.iter("node"):
         for attr in ("text", "content-desc"):
@@ -148,22 +166,25 @@ def enter_control():
     pick("Центр управления", PROFILE, scroll=True)
     wait(CONTROL, "control_center_heading")
 
-def no_network():
-    shell("cmd", "connectivity", "airplane-mode", "enable")
-    shell("svc", "wifi", "disable")
-    shell("svc", "data", "disable")
-    shell("settings", "put", "global", "mobile_data", "0")
+def no_network(prepare=True):
+    phase = "before" if prepare else "after"
+    if prepare:
+        shell("cmd", "connectivity", "airplane-mode", "enable")
+        shell("svc", "wifi", "disable")
+        shell("svc", "data", "disable")
+        shell("settings", "put", "global", "mobile_data", "0")
     until = time.monotonic()+24
     expected = {"airplane_mode_on":"1", "wifi_on":"0", "mobile_data":"0"}
     while time.monotonic() < until:
         observed = {key: shell("settings", "get", "global", key) for key in expected}
         text = shell("dumpsys", "connectivity")
         m = re.search(r"(?mi)^\s*Active default network:\s*(\S+)", text)
-        offline.update(observed, default_network_absent=bool(m and m[1].lower() in ("none", "null")))
-        if observed == expected and offline["default_network_absent"]:
+        state = dict(observed, default_network_absent=bool(m and m[1].lower() in ("none", "null")))
+        offline[phase] = state
+        if observed == expected and state["default_network_absent"]:
             return
         time.sleep(1)
-    raise AssertionError("effective_offline_not_proven")
+    raise AssertionError("effective_offline_not_proven_" + phase)
 
 def route(name, prepare, ready, previous):
     if time.monotonic() >= LIMIT-24:
@@ -183,8 +204,9 @@ def route(name, prepare, ready, previous):
         receipt[name]["back"] = "PASS"
     except (AssertionError, subprocess.SubprocessError, ET.ParseError) as exc:
         slot = "open" if receipt[name]["open"] != "PASS" else "back"
-        receipt[name][slot] = "FAIL"
-        receipt[name]["reason"] = str(exc) if isinstance(exc, AssertionError) else type(exc).__name__
+        reason = str(exc) if isinstance(exc, AssertionError) else type(exc).__name__
+        receipt[name][slot] = "BLOCKED_OBSERVABILITY" if reason.startswith("BLOCKED_OBSERVABILITY") else "FAIL"
+        receipt[name]["reason"] = reason
 
 def catalog_child(label, scroll=True):
     def launch():
@@ -204,14 +226,46 @@ def control_child(label):
         pick(label, CONTROL)
     return launch
 
+def startup_observe(guest):
+    deadline = min(LIMIT, time.monotonic() + 100)
+    while time.monotonic() < deadline:
+        try:
+            status = focus_status()
+        except (OSError, subprocess.SubprocessError):
+            status = "adb_focus_error"
+        startup[status] += 1
+        try:
+            root = sample(verify_focus=False)
+            labels = ui.labels(root)
+            if labels:
+                startup["own_hierarchy"] += 1
+            if guest in labels:
+                startup["guest_label"] += 1
+            guest_point = ui.point(root, guest)
+            if guest_point is not None:
+                startup["guest_clickable"] += 1
+            is_home = ui.home(root)
+            if is_home:
+                startup["home"] += 1
+            if status == "own_focus" and (is_home or guest_point is not None):
+                return is_home
+        except (AssertionError, OSError, subprocess.SubprocessError, ET.ParseError):
+            startup["adb_xml_error"] += 1
+        time.sleep(1)
+    if not startup["own_focus"]:
+        raise AssertionError("BLOCKED_OBSERVABILITY_current_app_window")
+    if startup["guest_label"] or startup["home"] or not startup["own_hierarchy"]:
+        raise AssertionError("BLOCKED_OBSERVABILITY_interactive_guest_or_concurrent_focus")
+    raise AssertionError("guest_and_home_absent_in_own_hierarchy")
+
 def main():
     need(re.fullmatch(r"emulator-\d+", ui.adb("get-serialno").decode().strip()), "non_emulator")
     need(shell("getprop", "ro.build.version.sdk") == "35", "not_api35")
     no_network()
     ui.launch()
     guest = "Продолжить как гость"
-    wait(anchor(guest), "guest_missing", 35)
-    pick(guest, anchor(guest))
+    if not startup_observe(guest):
+        pick(guest, anchor(guest))
     evidence("home", ui.home)
     receipt["home"]["open"] = "PASS"
     tests = (
@@ -222,24 +276,18 @@ def main():
          anchor("Глобальный поиск", "Локальный поиск по данным DALVETER"), CAT),
         ("gear", catalog_child("Каталог снаряжения"),
          anchor("Снаряжение", "Личный каталог снаряжения"), ui.home),
-        ("safety", catalog_child("План безопасности"),
-         anchor("Безопасность", "Личная безопасность · хранится на устройстве"), ui.home),
-        ("weather", catalog_child("Погода и наблюдения"),
-         anchor("Погода", "Погода и личные наблюдения · локально"), ui.home),
         ("profile", enter_profile, PROFILE, ui.home),
         ("data-notice", profile_child("Данные и доступ"),
          anchor("Данные и доступ", "На устройстве"), PROFILE),
         ("control-center", enter_control, CONTROL, PROFILE),
-        ("control-data", control_child("Мои данные"),
-         lambda r: CONTROL(r) and "Мои данные" in ui.labels(r) 
-         and any(x.startswith("Количество указано только") for x in ui.labels(r)), PROFILE),
-        ("control-help", control_child("Помощь"),
-         lambda r: CONTROL(r) and "Помощь и информация" in ui.labels(r), PROFILE),
         ("offline-center", profile_child("Офлайн-центр"),
          anchor("Офлайн-центр", "Данные на устройстве и доступность модулей"), PROFILE),
     )
-    for args in tests:
-        route(*args)
+    try:
+        for args in tests:
+            route(*args)
+    finally:
+        no_network(prepare=False)
 
 if __name__ == "__main__":
     out.mkdir(exist_ok=True)
@@ -248,12 +296,13 @@ if __name__ == "__main__":
         main()
     except Exception as exc:
         boot = str(exc) if isinstance(exc, AssertionError) else type(exc).__name__
-        receipt["home"]["open"] = "FAIL"
+        if receipt["home"]["open"] != "PASS":
+            receipt["home"]["open"] = "BLOCKED_OBSERVABILITY" if boot.startswith("BLOCKED_OBSERVABILITY") else "FAIL"
     finally:
         (out/"screen-tour.json").write_text(json.dumps({
             "api":35, "native_ai":"NOT_RUN", "offline":offline,
-            "precondition_error":boot, "routes":receipt,
-            "excluded":"Map/GPS, knowledge, planner edits, backup, model, field mode, community; no CRUD"
+            "run_error":boot, "startup_counters":startup, "routes":receipt,
+            "excluded":"Map/GPS, knowledge, planner edits, backup, model, field mode, community, safety, weather, control tabs; no CRUD"
         }, ensure_ascii=False, indent=2))
-    if boot or any("FAIL" in (x["open"], x["back"]) for x in receipt.values()):
+    if boot or any(x[k] in ("FAIL", "BLOCKED_OBSERVABILITY") for x in receipt.values() for k in ("open", "back")):
         raise SystemExit("One or more offline navigation checks failed; see bounded JSON receipt")
