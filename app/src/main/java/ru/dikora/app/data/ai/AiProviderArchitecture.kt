@@ -204,9 +204,7 @@ data class DeviceMemoryStatus(
 private fun DeviceMemoryStatus.modelRamProblem(metadata: AiModelMetadata): String? {
     if (isLowMemory) return "Android сообщает о нехватке памяти. Закройте другие приложения и повторите проверку."
     val minAvailable = (metadata.requiredRamBytes * 0.75).toLong().coerceAtLeast(650_000_000L)
-    // 0.5B Q4_K_M targets 2 GB phones; keep the heavier 1.5B overhead unchanged.
-    val systemOverheadBytes = if (metadata.requiredRamBytes <= 1_000_000_000L) 900_000_000L else 1_200_000_000L
-    val minTotal = metadata.requiredRamBytes + systemOverheadBytes
+    val minTotal = metadata.requiredRamBytes + 1_200_000_000L
     // UI uses decimal MB. Round the observed quantity down and the required one up.
     val mb = 1_000_000L
     fun minimumMb(bytes: Long) = bytes / mb + if (bytes % mb == 0L) 0L else 1L

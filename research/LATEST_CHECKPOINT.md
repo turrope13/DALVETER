@@ -4,16 +4,16 @@
 **Ветка:** `arena/f693796a-dalveter`  
 **PR:** https://github.com/turrope13/DALVETER/pull/436
 
-## Product this cycle
-
-- llama.cpp JNI: fail-closed EOG, batched decode (`n_batch` ≤ 256), default 2 threads
-- 0.5B GGUF RAM gate admits ~2 GB phones; 1.5B gate unchanged
-- Host `inference_policy_test` 15 assertions PASS (`g++`)
-
-## Lab
-
-`SUPER_LAB_SESSION_HOST=PASS`. Kotlin/device NOT_RUN. LLM registry still `not_working`.
-
 ## CI
 
-Previous Super Lab `50343021461` on `92fc0a4` was still running when this cycle committed. No APK/`main`.
+Super Lab Android `50344873032` on `56d5a80`: **SUCCESS**  
+(toolchain, compose-sensitive, remainder, android-source-only). No APK.
+
+## This cycle (unpushed until CI finished)
+
+- Reverted unmeasured 0.5B RAM loosening; overhead stays 1.2 GB (2 GB phones still blocked)
+- llama.cpp b4445: `n_ubatch = n_batch`; decode walk tests (partial fail poisons, capacity reject)
+- GPX import SAX lock aligned with KML (`startDTD`, no external entities)
+- Compact GGUF: no new weights without SHA
+
+Host: SUPER_LAB_SESSION_HOST=PASS, 19 native policy assertions.

@@ -252,6 +252,7 @@ Java_ru_dikora_app_data_ai_LlamaCppRuntime_nativeCreateContext(
         const int batch_tokens = dikora::bounded_batch(static_cast<int>(ctx_params.n_ctx));
         if (batch_tokens <= 0) return 0;
         ctx_params.n_batch = static_cast<uint32_t>(batch_tokens);
+        ctx_params.n_ubatch = ctx_params.n_batch;
         ctx_params.n_threads = nThreads > 0 ? nThreads : 2;
         ctx_params.n_threads_batch = ctx_params.n_threads;
         ctx_params.logits_all = false;

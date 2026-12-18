@@ -17,6 +17,33 @@ inline bool valid_batch(int count, int array_length, int consumed, int capacity)
     return count > 0 && count <= array_length && consumed >= 0 && capacity > 0 &&
         consumed <= capacity && count <= capacity - consumed;
 }
+
+struct DecodeWalk {
+    int consumed = 0;
+    int capacity = 0;
+    bool failed = false;
+};
+
+inline int next_decode_chunk(int remaining, int batch_cap) {
+    if (remaining <= 0 || batch_cap <= 0) return 0;
+    return remaining < batch_cap ? remaining : batch_cap;
+}
+
+enum class DecodeStep { OK, REJECTED, FAILED };
+
+/** One llama_decode slice. A failed slice poisons the walk; consumed is not advanced. */
+inline DecodeStep apply_decode_chunk(DecodeWalk& walk, int chunk, int array_length, bool decode_ok) {
+    if (walk.failed || chunk <= 0 ||
+        !valid_batch(chunk, array_length, walk.consumed, walk.capacity)) {
+        return DecodeStep::REJECTED;
+    }
+    if (!decode_ok) {
+        walk.failed = true;
+        return DecodeStep::FAILED;
+    }
+    walk.consumed += chunk;
+    return DecodeStep::OK;
+}
 inline bool valid_token(int token, int vocab) { return token >= 0 && token < vocab; }
 inline int best_token(const float* logits, int vocab, const std::vector<int32_t>& recent, float penalty) {
     if (!logits || vocab <= 0 || !std::isfinite(penalty) || penalty < 1.0f) return -1;

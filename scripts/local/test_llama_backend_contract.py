@@ -35,7 +35,13 @@ def main() -> None:
     must("Java_ru_dikora_app_data_ai_LlamaCppRuntime_nativeInit" in jni, "JNI nativeInit missing")
     must("llama_backend_init" in jni, "JNI backend init missing")
     must("dikora::bounded_batch" in jni, "JNI must cap decode batch for weak devices")
+    must("ctx_params.n_ubatch = ctx_params.n_batch;" in jni, "b4445 requires n_ubatch <= n_batch; keep them equal")
+    must("llama_new_context_with_model" in jni, "pinned b4445 still uses llama_new_context_with_model")
+    must("llama_init_from_model" not in jni, "do not call post-b4445 llama_init_from_model")
+    must("llama_n_vocab" in jni, "pinned b4445 uses llama_n_vocab")
     must("if (!modelEntry || modelEntry->is_closing.load()) return JNI_FALSE;" in jni, "nativeIsEog must not fake EOG when model is missing")
+    must("requiredRamBytes + 1_200_000_000L" in arch, "RAM overhead must stay measured 1.2 GB")
+    must("900_000_000L" not in arch, "do not loosen 0.5B RAM gate without measurements")
     must("assertFalse(LlamaCppRuntime.initializeBackend())" in test, "JVM test must assert fail-closed init")
     print("PASS llama backend fail-closed source contract")
 

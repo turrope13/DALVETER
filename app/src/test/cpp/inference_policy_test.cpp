@@ -19,5 +19,24 @@ int main() {
     const float invalid[] = {NAN, INFINITY, -INFINITY};
     assert(best_token(invalid,3,{},1.15f)==-1);
     assert(best_token(nullptr,3,{},1.15f)==-1);
-    std::cout << "15 native policy assertions passed\n";
+    DecodeWalk walk{0, 1024, false};
+    int remaining = 800;
+    const int batch = bounded_batch(1024);
+    int slices = 0;
+    while (remaining > 0) {
+        const int chunk = next_decode_chunk(remaining, batch);
+        assert(apply_decode_chunk(walk, chunk, 800, true) == DecodeStep::OK);
+        remaining -= chunk;
+        slices++;
+    }
+    assert(slices == 4 && walk.consumed == 800 && !walk.failed);
+    DecodeWalk poisoned{512, 1024, false};
+    assert(apply_decode_chunk(poisoned, 256, 800, false) == DecodeStep::FAILED);
+    assert(poisoned.failed && poisoned.consumed == 512);
+    assert(apply_decode_chunk(poisoned, 32, 800, true) == DecodeStep::REJECTED);
+    assert(poisoned.consumed == 512);
+    DecodeWalk tight{1000, 1024, false};
+    assert(apply_decode_chunk(tight, 256, 800, true) == DecodeStep::REJECTED);
+    assert(tight.consumed == 1000 && !tight.failed);
+    std::cout << "19 native policy assertions passed\n";
 }
