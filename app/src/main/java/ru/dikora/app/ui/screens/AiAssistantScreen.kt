@@ -460,9 +460,10 @@ fun AiAssistantScreen(
                                         }
                                     }
                                 },
-                                onDismissAction = { draft ->
+                                onDismissAction = {
                                     scope.launch {
-                                        withContext(Dispatchers.IO) { repository.dismissActionDraft(conversation.id, message.id) }
+                                        val result = withContext(Dispatchers.IO) { repository.dismissActionDraft(conversation.id, message.id) }
+                                        result.onFailure { error = it.message ?: "Не удалось подтвердить отклонение черновика." }
                                         reloadSnapshot()
                                     }
                                 }
