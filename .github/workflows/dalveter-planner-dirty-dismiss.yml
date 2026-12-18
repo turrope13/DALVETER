@@ -5,7 +5,7 @@ on:
     paths:
       - '.github/workflows/dalveter-planner-dirty-dismiss.yml'
       - 'app/src/main/java/ru/dikora/app/ui/screens/PlannerScreen.kt'
-      - 'app/src/test/java/ru/dikora/app/ui/PlannerDirtyDismissUiTest.kt'
+      - 'app/src/test/java/ru/dikora/app/ui/PlannerDismissActionsUiTest.kt'
 permissions:
   contents: read
 jobs:
@@ -29,7 +29,7 @@ jobs:
         run: |
           set -euo pipefail
           git rev-parse HEAD
-          tasks=(--no-daemon --console=plain -PdalveterNativeAi=false :app:testDebugUnitTest --tests ru.dikora.app.ui.PlannerDirtyDismissUiTest)
+          tasks=(--no-daemon --console=plain -PdalveterNativeAi=false :app:testDebugUnitTest --tests ru.dikora.app.ui.PlannerDismissActionsUiTest)
           bash gradlew "${tasks[@]}" --dry-run | tee "$RUNNER_TEMP/backup-preview-picker-tasks.txt"
           grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/backup-preview-picker-tasks.txt"
           if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/backup-preview-picker-tasks.txt"; then
@@ -49,7 +49,7 @@ jobs:
           import xml.etree.ElementTree as ET
           root = Path('app/build/test-results/testDebugUnitTest')
           failures = 0
-          for name, expected in [('PlannerDirtyDismissUiTest', 3)]:
+          for name, expected in [('PlannerDismissActionsUiTest', 3)]:
               suite = ET.parse(root / f'TEST-ru.dikora.app.ui.{name}.xml').getroot()
               cases = list(suite.iter('testcase'))
               assert len(cases) == expected
