@@ -21,7 +21,7 @@ jobs:
         run: |
           set -euo pipefail
           git merge-base --is-ancestor '5ff1e934996712b07248fb018af50e535a16e968' HEAD
-          [ -z "$(git diff --name-only '5ff1e934996712b07248fb018af50e535a16e968' HEAD | grep -Ev '^(research/synthetic-mapsforge/|research/validation/product-map-render-068/|\.github/workflows/dalveter-product-map-render-068\.yml$)' || true)" ]
+          [ -z "$(git diff --name-only '5ff1e934996712b07248fb018af50e535a16e968' HEAD | grep -Fxv 'research/reports/2026-12-18_PRODUCT_MAP_068_SYNTHETIC_OFFLINE_001.md' | grep -Ev '^(research/synthetic-mapsforge/|research/validation/product-map-render-068/|\.github/workflows/dalveter-product-map-render-068\.yml$)' || true)" ]
           mkdir -p product-map-evidence
           printf '%s\n' '5ff1e934996712b07248fb018af50e535a16e968' > product-map-evidence/source.txt
           python3 -c 'import ast,pathlib; ast.parse(pathlib.Path("research/validation/product-map-render-068/product_map_probe.py").read_text())'
