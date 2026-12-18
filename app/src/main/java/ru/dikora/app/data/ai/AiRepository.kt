@@ -466,41 +466,33 @@ internal fun requireAiRequestUnchanged(
 }
 
 internal fun dismissLocalAiActionDraft(storage: AiStorage, conversationId: String, messageId: String): Result<Unit> {
-    val before = (storage.load() as? AiLoadResult.Success)?.snapshot
-        ?: return Result.failure(IllegalStateException("Не удалось прочитать историю AI."))
-    val conversation = before.conversations.singleOrNull { it.id == conversationId }
-        ?: return Result.failure(IllegalStateException("Диалог не найден."))
-    val message = conversation.messages.singleOrNull { it.id == messageId }
-        ?: return Result.failure(IllegalStateException("Сообщение не найдено."))
-    val draft = message.actionDraft
-        ?: return Result.failure(IllegalStateException("В сообщении нет черновика действия."))
+    val receipt = storage.update { snapshot ->
+        val conversation = snapshot.conversations.singleOrNull { it.id == conversationId } ?: error("Диалог не найден.")
+        val message = conversation.messages.singleOrNull { it.id == messageId } ?: error("Сообщение не найдено.")
+        val draft = message.actionDraft ?: error("В сообщении нет черновика действия.")
+        check(draft.status != ActionDraftStatus.APPLIED) { "Уже применённое действие нельзя отклонить." }
+        // Retry can confirm an already visible dismissal, but must not count it again.
+        if (draft.status == ActionDraftStatus.DISMISSED) return@update snapshot
 
-    if (draft.status == ActionDraftStatus.APPLIED) {
-        return Result.failure(IllegalStateException("Уже применённое действие нельзя отклонить."))
-    }
-
-    storage.update { latest ->
-        val current = latest.conversations.singleOrNull { it.id == conversationId } ?: return@update latest
-        val updatedMessages = current.messages.map { msg ->
-            val d = msg.actionDraft
-            if (msg.id == messageId && d != null) {
-                val dismissedDraft = when (d) {
-                    is AiActionDraft.GearKit -> d.copy(status = ActionDraftStatus.DISMISSED)
-                    is AiActionDraft.Checklist -> d.copy(status = ActionDraftStatus.DISMISSED)
-                    is AiActionDraft.MapPlaceDraft -> d.copy(status = ActionDraftStatus.DISMISSED)
-                    is AiActionDraft.JournalDraft -> d.copy(status = ActionDraftStatus.DISMISSED)
-                    is AiActionDraft.TripPlanDraft -> d.copy(status = ActionDraftStatus.DISMISSED)
-                }
-                msg.copy(actionDraft = dismissedDraft)
-            } else msg
+        val dismissed = when (draft) {
+            is AiActionDraft.GearKit -> draft.copy(status = ActionDraftStatus.DISMISSED)
+            is AiActionDraft.Checklist -> draft.copy(status = ActionDraftStatus.DISMISSED)
+            is AiActionDraft.MapPlaceDraft -> draft.copy(status = ActionDraftStatus.DISMISSED)
+            is AiActionDraft.JournalDraft -> draft.copy(status = ActionDraftStatus.DISMISSED)
+            is AiActionDraft.TripPlanDraft -> draft.copy(status = ActionDraftStatus.DISMISSED)
         }
-        val updatedFp = latest.preferences.feedbackProfile.withAction(draft.type, applied = false)
-        latest.copy(
-            preferences = latest.preferences.copy(feedbackProfile = updatedFp),
-            conversations = latest.conversations.map {
-                if (it.id == conversationId) current.copy(messages = updatedMessages) else it
-            }
+        val changed = conversation.copy(messages = conversation.messages.map {
+            if (it.id == messageId) it.copy(actionDraft = dismissed) else it
+        })
+        snapshot.copy(
+            preferences = snapshot.preferences.copy(
+                feedbackProfile = snapshot.preferences.feedbackProfile.withAction(draft.type, applied = false)
+            ),
+            conversations = snapshot.conversations.map { if (it.id == conversationId) changed else it }
         )
     }
-    return Result.success(Unit)
+    return when (receipt) {
+        is AiWriteResult.Saved -> Result.success(Unit)
+        is AiWriteResult.Failure -> Result.failure(IllegalStateException(receipt.message))
+    }
 }
