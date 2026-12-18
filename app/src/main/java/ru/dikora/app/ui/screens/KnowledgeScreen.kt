@@ -196,7 +196,7 @@ fun KnowledgeScreen(
     var selectedArticleId by rememberSaveable { mutableStateOf<String?>(null) }
     var initialArticleNotice by remember { mutableStateOf<String?>(null) }
     var articleTrail by rememberSaveable { mutableStateOf<List<String>>(emptyList()) }
-    var articleOffsets by rememberSaveable { mutableStateOf(arrayListOf<String>()) }
+    var articleOffsets by rememberSaveable { mutableStateOf<List<String>>(emptyList()) }
     val readerScroll = rememberKnowledgeReaderTrailScroll(selectedArticleId, articleOffsets)
     var articleNavigationInProgress by remember { mutableStateOf(false) }
     var selectedSection by rememberSaveable { mutableStateOf<KnowledgeBrowseSection?>(null) }

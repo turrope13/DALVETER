@@ -33,7 +33,7 @@ class KnowledgeReaderTrailScrollUiTest {
             CompositionLocalProvider(LocalDensity provides Density(density.density, 2f)) {
                 DikoraTheme(darkTheme = false) {
                     var article by remember { mutableStateOf("article-a") }
-                    var offsets by remember { mutableStateOf(arrayListOf<String>()) }
+                    var offsets by remember { mutableStateOf<List<String>>(emptyList()) }
                     val scroll = rememberKnowledgeReaderTrailScroll(article, offsets)
                     Column {
                         TextButton(onClick = {
