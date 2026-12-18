@@ -7,7 +7,7 @@ import ru.dikora.app.data.PlaceCoordinates
 internal const val FIELD_PLUS_CODE_LIMIT = 32
 
 // Keep one overflow character so an overlong paste cannot become a valid code.
-internal fun boundedFieldPlusCode(text: String): String = text.take(FIELD_PLUS_CODE_LIMIT)
+internal fun boundedFieldPlusCode(text: String): String = text.take(FIELD_PLUS_CODE_LIMIT + 1)
 
 internal enum class PlusCoordinateIssue {
     LATITUDE_REQUIRED, LONGITUDE_REQUIRED, LATITUDE_INVALID, LONGITUDE_INVALID
