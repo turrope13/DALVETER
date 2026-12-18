@@ -1,0 +1,81 @@
+name: DALVETER exact integration Compose isolation
+on:
+  push:
+    branches: [validation/dot-compose-idle-isolation-20261218]
+    paths: ['.github/workflows/dalveter-compose-idle-isolation.yml']
+permissions:
+  contents: read
+jobs:
+  focused-launch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 24
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Pin unchanged integration sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p launch-evidence
+          git rev-parse HEAD^ | grep -Fx '766f9755d2925067d640e1bd95a28e885efad0c0' | tee launch-evidence/app-source.txt
+          test "$(git diff --name-only HEAD^ HEAD)" = '.github/workflows/dalveter-compose-idle-isolation.yml'
+          git rev-parse "HEAD:app/src/test/java/ru/dikora/app/DalveterLaunchTest.kt" | grep -Fx '67b0968e67c6a2382775cc6aa0745b01a19daa11' | tee launch-evidence/test-blob.txt
+          java -version
+      - name: Audit unchanged source-only Gradle mode; run launch plus the four affected test classes
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=(--no-daemon --continue --console=plain -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 :app:testDebugUnitTest --tests 'ru.dikora.app.DalveterLaunchTest' --tests '*.PersonalTrackExportReceiptUiTest' --tests '*.RouteGpsManualRetentionUiTest' --tests '*.RouteManualRestorationUiTest' --tests '*.SystemPermissionsPanelTest')
+          bash gradlew "${args[@]}" --dry-run | tee launch-evidence/task-graph.txt
+          grep -q '^:app:testDebugUnitTest SKIPPED$' launch-evidence/task-graph.txt
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' launch-evidence/task-graph.txt; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          bash gradlew "${args[@]}"
+      - name: Record exact coverage and verify package absence
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          printf 'No APK/AAB produced\n' > launch-evidence/no-packages.txt
+          python3 - <<'PY' | tee launch-evidence/results.txt
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          expected = set(["DalveterLaunchTest","PersonalTrackExportReceiptUiTest","RouteGpsManualRetentionUiTest","RouteManualRestorationUiTest","SystemPermissionsPanelTest"])
+          seen = set()
+          failures = 0
+          for p in sorted(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml')):
+              s = ET.parse(p).getroot()
+              cls = s.attrib['name'].split('.')[-1]
+              if cls not in expected:
+                  continue
+              seen.add(cls)
+              cases = s.findall('testcase')
+              assert cases, cls
+              failed = sum(c.find('failure') is not None or c.find('error') is not None for c in cases)
+              failures += failed
+              print(cls, len(cases), 'failures', failed, 'skipped', sum(c.find('skipped') is not None for c in cases))
+              for c in cases:
+                  for f in list(c.findall('failure')) + list(c.findall('error')):
+                      print(c.attrib['name'], (f.get('message') or '')[:500])
+          assert seen == expected, (seen, expected - seen)
+          assert not failures, failures
+          PY
+      - name: Upload allowlisted test summary
+        if: always() && !cancelled()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dalveter-compose-idle-isolation-evidence
+          path: |
+            launch-evidence/app-source.txt
+            launch-evidence/test-blob.txt
+            launch-evidence/task-graph.txt
+            launch-evidence/no-packages.txt
+            launch-evidence/results.txt
+          retention-days: 5
