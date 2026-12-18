@@ -1,0 +1,45 @@
+name: DALVETER Planner checklist restoration 422
+on:
+  push:
+    branches: [validation/planner-checklist-draft-422-20261218]
+    paths: ['.github/workflows/dalveter-planner-checklist-draft-422.yml']
+permissions:
+  contents: read
+jobs:
+  package-free:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 4
+      - name: Verify exact base and files
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 'c63a44572f425229f91d8d6519d20d1ddc8c9a4e'
+          test "$(git rev-parse HEAD^^)" = 'd851316a0233a2e35d89e68f22502a23ff04c3db'
+          test "$(git rev-parse HEAD^^^)" = '9562152fb8e04969a3d105093d4c57107529724e'
+          printf '%s\n' '.github/workflows/dalveter-planner-checklist-draft-422.yml' 'app/src/main/java/ru/dikora/app/ui/screens/PlannerScreen.kt' 'app/src/main/java/ru/dikora/app/data/planner/PlannerRepository.kt' 'app/src/test/java/ru/dikora/app/ui/PlannerChecklistCreationRestoreUiTest.kt' | sort > "$RUNNER_TEMP/expected"
+          git diff --name-only HEAD^^^ HEAD | sort > "$RUNNER_TEMP/actual"
+          cmp "$RUNNER_TEMP/expected" "$RUNNER_TEMP/actual"
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: dalveter-gradle-mirror-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/*.gradle.kts', 'gradle/**', 'gradle.properties') }}
+      - name: Guard task graph and run focused tests
+        run: |
+          set -euo pipefail
+          args=(--no-daemon --console=plain -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 :app:testDebugUnitTest --tests ru.dikora.app.ui.PlannerChecklistCreationRestoreUiTest --tests ru.dikora.app.data.planner.PlannerRepositoryTest)
+          bash gradlew "${args[@]}" --dry-run | tee "$RUNNER_TEMP/tasks"
+          grep -q ':app:testDebugUnitTest' "$RUNNER_TEMP/tasks"
+          if grep -Ei '^:[^[:space:]]*:(assemble|bundle|install|package|sign)(Debug|Release|AndroidTest)\b' "$RUNNER_TEMP/tasks"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          bash gradlew "${args[@]}"
+      - name: Verify no Android package was generated
+        if: always()
+        run: test -z "$(find . -type f \( -name '*.apk' -o -name '*.aab' \) -print -quit)"
