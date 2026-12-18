@@ -56,17 +56,24 @@ class PlannerChecklistCreationRestoreUiTest {
         val task = "Синтетическая задача"
         compose.onNodeWithText("Задача").performScrollTo().performClick()
         compose.onNode(hasSetTextAction() and hasText("Название")).performTextReplacement(task)
+        val field = compose.onNode(hasSetTextAction() and hasText("Название"))
+        field.performTextReplacement("x".repeat(1025))
+        compose.onNodeWithText("Слишком длинный текст", substring = true).assertIsDisplayed()
+        compose.onNodeWithText("Сохранить").assertIsNotEnabled()
         restoration.emulateSavedInstanceStateRestore()
         compose.waitUntil(10_000) { compose.onAllNodesWithText("Новая задача").fetchSemanticsNodes().isNotEmpty() }
         compose.onNode(hasSetTextAction() and hasText("Название")).assertTextContains(task)
+        compose.onNodeWithText("Слишком длинный текст", substring = true).assertExists()
+        compose.onNodeWithText("Сохранить").assertIsNotEnabled()
+        field.performTextReplacement(task + " после восстановления")
         assertTrue(storage.load().plans.single().checklist.isEmpty())
         compose.onNodeWithText("Сохранить").performClick()
         compose.waitUntil(10_000) { storage.load().plans.single().checklist.size == 1 }
         val item = storage.load().plans.single().checklist.single()
-        assertEquals(task, item.title)
+        assertEquals(task + " после восстановления", item.title)
         val plan = storage.load().plans.single()
         kotlinx.coroutines.runBlocking {
-            assertTrue(PlannerRepository(storage).addChecklistEntry(plan.id, task, item.kind, item.id).isSuccess)
+            assertTrue(PlannerRepository(storage).addChecklistEntry(plan.id, item.title, item.kind, item.id).isSuccess)
             assertTrue(PlannerRepository(storage).addChecklistEntry(plan.id, "Другой текст", item.kind, item.id).isFailure)
         }
         assertEquals(plan, storage.load().plans.single())

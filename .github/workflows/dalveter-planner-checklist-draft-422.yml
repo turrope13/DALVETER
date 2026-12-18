@@ -15,13 +15,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-          fetch-depth: 2
+          fetch-depth: 3
       - name: Verify exact base and files
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD^)" = '9562152fb8e04969a3d105093d4c57107529724e'
+          test "$(git rev-parse HEAD^)" = 'd851316a0233a2e35d89e68f22502a23ff04c3db'
+          test "$(git rev-parse HEAD^^)" = '9562152fb8e04969a3d105093d4c57107529724e'
           printf '%s\n' '.github/workflows/dalveter-planner-checklist-draft-422.yml' 'app/src/main/java/ru/dikora/app/ui/screens/PlannerScreen.kt' 'app/src/main/java/ru/dikora/app/data/planner/PlannerRepository.kt' 'app/src/test/java/ru/dikora/app/ui/PlannerChecklistCreationRestoreUiTest.kt' | sort > "$RUNNER_TEMP/expected"
-          git diff --name-only HEAD^ HEAD | sort > "$RUNNER_TEMP/actual"
+          git diff --name-only HEAD^^ HEAD | sort > "$RUNNER_TEMP/actual"
           cmp "$RUNNER_TEMP/expected" "$RUNNER_TEMP/actual"
       - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
         with:

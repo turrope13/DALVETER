@@ -781,9 +781,9 @@ fun PlannerScreen(
             }
         )
     }
-    creatingChecklistDraft?.let { (ownerId, kindName, creationId) ->
-        if (currentPlans.any { it.id == ownerId }) {
-            val kind = PlannerChecklistKind.valueOf(kindName)
+    creatingChecklistDraft?.takeIf { it.size == 3 }?.let { (ownerId, kindName, creationId) ->
+        val kind = PlannerChecklistKind.entries.singleOrNull { it.name == kindName }
+        if (kind != null && currentPlans.count { it.id == ownerId } == 1) {
             androidx.compose.runtime.key(creationId) {
                 ChecklistEntryDialog(null, kind, onDismiss = { creatingChecklistDraft = null }) { title ->
                     mutate({ repository.addChecklistEntry(ownerId, title, kind, creationId).getOrThrow() }) {
@@ -1739,12 +1739,35 @@ internal fun PlannerKitLinkEditor(
 
 @Composable
 private fun ChecklistEntryDialog(initial: PlannerChecklistEntry?, kind: PlannerChecklistKind, onDismiss: () -> Unit, onSave: (String) -> Unit) {
-    var title by rememberSaveable(initial?.id) { mutableStateOf(initial?.title.orEmpty()) }
+    val maxDraftLength = 1024
+    // Only new titles go into the Activity Bundle. Existing titles remain readable.
+    var newTitle by rememberSaveable { mutableStateOf("") }
+    var editedTitle by remember(initial?.id) { mutableStateOf(initial?.title.orEmpty()) }
+    var inputRejected by rememberSaveable { mutableStateOf(false) }
+    val title = if (initial == null) newTitle else editedTitle
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(if (initial == null) if (kind == PlannerChecklistKind.TASK) "Новая задача" else "Нужная вещь" else "Изменить пункт") },
-        text = { OutlinedTextField(value = title, onValueChange = { title = it }, label = { Text("Название") }, singleLine = true, modifier = Modifier.fillMaxWidth()) },
-        confirmButton = { TextButton(enabled = title.isNotBlank(), onClick = { onSave(title.trim()) }) { Text("Сохранить") } },
+        text = {
+            OutlinedTextField(
+                value = title,
+                onValueChange = { input ->
+                    if (initial != null) editedTitle = input
+                    else if (input.length <= maxDraftLength) {
+                        inputRejected = false
+                        newTitle = input
+                    } else inputRejected = true
+                },
+                label = { Text("Название") },
+                isError = inputRejected,
+                supportingText = if (inputRejected) {
+                    { Text("Слишком длинный текст (максимум 1024). Он не принят. Измени название.") }
+                } else null,
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth()
+            )
+        },
+        confirmButton = { TextButton(enabled = title.isNotBlank() && !inputRejected, onClick = { onSave(title.trim()) }) { Text("Сохранить") } },
         dismissButton = { TextButton(onClick = onDismiss) { Text("Отмена") } }
     )
 }
