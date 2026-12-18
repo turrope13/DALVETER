@@ -1,3 +1,7 @@
+## Android 35, №065: эмуляторный smoke и просроченное DUE пройдены
+
+- [Фактические доказательства](reports/2026-12-18_ANDROID35_EMULATOR_065_OFFLINE_DUE_RESULT_001.md), exact run 50233867245: 13/13 UI, отсутствие сети подтверждено и активный DUE найден для синтетического просроченного срока. Будущий срок, WARNING, физический телефон, реальные пиксели карты, GPS/GPX и SAF отдельно. APK удалён, не выгружен.
+
 ## Проверенная база №068 и матрица эмулятора
 
 - Exact `5ff1e934996712b07248fb018af50e535a16e968` [#410](https://github.com/turrope13/DALVETER/pull/410), [CI](https://github.com/turrope13/DALVETER/actions/runs/50233907168) 1668 PASS / 1 SKIP, 0 ошибок и 134 предупреждения. [Матрица экранов](reports/2026-12-18_EMULATOR_SCREEN_COVERAGE_MATRIX_001.md) и [точные прогоны](reports/2026-12-18_DALVETER_HOURLY_0845.md). Не переносить эмуляторные результаты между SHA без доказательств.
