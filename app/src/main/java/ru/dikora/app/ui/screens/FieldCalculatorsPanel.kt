@@ -1,6 +1,10 @@
 package ru.dikora.app.ui.screens
 
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import kotlinx.coroutines.launch
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -15,6 +19,7 @@ import ru.dikora.app.ui.theme.DalveterAssetIcon
 import ru.dikora.app.ui.theme.DikoraTokens
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.AnnotatedString
 import ru.dikora.app.data.CoordinateDisplayFormat
 import ru.dikora.app.data.PlaceCoordinateFormatter
@@ -26,10 +31,13 @@ import ru.dikora.app.data.map.OfflineGeodesy
 import java.util.Locale
 import kotlin.math.roundToInt
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 internal fun FieldCalculatorsPanel() {
     var tool by rememberSaveable { mutableStateOf("") }
     val savedForms = rememberSaveableStateHolder()
+    val scope = rememberCoroutineScope()
+    val focus = LocalFocusManager.current
     val tools = listOf(
         Triple("travel", "Время движения", R.drawable.dv_phosphor_path_bold),
         Triple("bearing", "Расстояние и азимут", R.drawable.dv_phosphor_compass_bold),
@@ -48,9 +56,11 @@ internal fun FieldCalculatorsPanel() {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         tools.forEach { (id, label, icon) ->
             val expanded = tool == id
+            val header = remember(id) { BringIntoViewRequester() }
             OutlinedButton(
                 onClick = { tool = if (expanded) "" else id },
                 modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)
+                    .bringIntoViewRequester(header)
                     .semantics { stateDescription = if (expanded) "Развёрнуто" else "Свёрнуто" },
                 shape = DikoraTokens.controlRadius,
                 colors = if (expanded) ButtonDefaults.outlinedButtonColors(
@@ -82,6 +92,18 @@ internal fun FieldCalculatorsPanel() {
                             "supplies" -> FieldSuppliesCalculator()
                             "budget" -> FieldBudgetCalculator()
                         }
+                        TextButton(
+                            onClick = {
+                                focus.clearFocus()
+                                tool = ""
+                                scope.launch {
+                                    // Let the expanded body leave layout before scrolling to its header.
+                                    withFrameNanos { }
+                                    header.bringIntoView()
+                                }
+                            },
+                            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                        ) { Text("Свернуть: $label") }
                     }
                 }
             }
