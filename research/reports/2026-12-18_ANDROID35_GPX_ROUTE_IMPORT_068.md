@@ -1,0 +1,10 @@
+# Android 35: GPX route import from system picker
+
+Verified candidate №068 source `5ff1e934996712b07248fb018af50e535a16e968`, draft #414, exact harness `13b3dbc95e157bf21982114f8f9c7d8002f176d0`. [Actual run 50239293903](https://github.com/turrope13/DALVETER/actions/runs/50239293903/job/154947743857) PASS; artifact 17201082560 inspected, eight allowlisted text/JSON entries.
+
+- Android 35 fresh emulator installed `ru.dikora.app` version 1.1.0, code 2; diagnostic APK SHA256 `3c7766c98b0bc2cceef3d8b4e048d34283e5ef8a4e7ea480f346867ee92c2192`, Android Debug signer cert `6b48b76db3eb84679fc2c0ae7e857fbd9bd536b0de29b209ca3e2ababc99a7f6`. Native AI disabled; not release signing.
+- 346-byte original two-stop synthetic GPX copied to AVD Downloads; SHA256 `af6848ef4e5f56dcf7763eae30d21c5ff5ad82227fc2d213d9005ebff241218d`. Actual Google DocumentsUI selected exact fixture on both passes. The Downloads folder label itself was not shown in those observed picker views.
+- App preview showed expected title and 2 stops twice. Opening preview and cancelling left route-store bytes unchanged and route count at zero. Reimport plus explicit Save produced exactly one route and stored marker. Force-stop verified process absence, and cold reopen found the same unique route and stored marker. This is route import, not personal track import or import of timestamps/elevations.
+- Strict offline before and after: two distinct samples in each phase, airplane on, Wi-Fi off, uniquely reported active default network none. Raw mobile_data preference was 1; it is reported as a setting, not a connected network.
+- First attempt [50237897904](https://github.com/turrope13/DALVETER/actions/runs/50237897904/job/154943164940) stopped before selecting a file because its test driver's app-only label filter hid picker controls. Harness-only correction uses the focused DocumentsUI package and known toolbar action; no product patch. No APK/GPX binaries published; workspace package and fixture cleanup and AVD teardown passed.
+- NOT_RUN: malformed GPX, physical device, signed release, real GPS/location, broader import/export formats.
