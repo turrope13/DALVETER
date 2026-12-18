@@ -10,6 +10,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
+import android.provider.Settings
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
@@ -28,6 +29,16 @@ class SafetyReminderScheduler(private val context: Context) {
         val channel = (appContext.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager).getNotificationChannel(CHANNEL_ID)
         if (channel != null && channel.importance == NotificationManager.IMPORTANCE_NONE) return false
         return true
+    }
+
+    internal fun reminderNotificationSettingsIntent(preferChannel: Boolean = true): Intent {
+        val manager = appContext.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
+        val onlyChannelBlocked = preferChannel && runtimeNotificationPermissionGranted() &&
+            NotificationManagerCompat.from(appContext).areNotificationsEnabled() &&
+            manager?.getNotificationChannel(CHANNEL_ID)?.importance == NotificationManager.IMPORTANCE_NONE
+        return Intent(if (onlyChannelBlocked) Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS else Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+            .putExtra(Settings.EXTRA_APP_PACKAGE, appContext.packageName)
+            .apply { if (onlyChannelBlocked) putExtra(Settings.EXTRA_CHANNEL_ID, CHANNEL_ID) }
     }
 
     fun schedule(plan: SafetyPlan): SafetyReminderState =

@@ -332,13 +332,21 @@ class OfflineMapCatalog(context: Context) {
                     val latest = readIndex()
                     require(latest.entries.size < 100_000) { "Каталог карт заполнен." }
                     importContext.ensureActive()
-                    promoteAtomically(temp, file)
-                    try {
-                        writeIndex(latest.copy(entries = latest.entries + entry))
-                    } catch (failure: Exception) {
-                        file.delete()
-                        throw failure
+                    check(java.nio.file.Files.notExists(file.toPath(), java.nio.file.LinkOption.NOFOLLOW_LINKS)) {
+                        "Локальный файл карты уже существует. Повторите импорт."
                     }
+                    commitPromotedMapImport(
+                        promote = { promoteAtomically(temp, file) },
+                        writeIndex = { writeIndex(latest.copy(entries = latest.entries + entry)) },
+                        observeIndex = {
+                            val found = readIndex().entries.singleOrNull { it.id == id }
+                            when {
+                                found == null -> MapImportIndexReceipt.MISSING
+                                found == entry && file.isFile && file.length() == entry.byteCount -> MapImportIndexReceipt.PRESENT
+                                else -> MapImportIndexReceipt.UNKNOWN
+                            }
+                        },
+                    )
                 }
                 OfflineMapImportResult.Imported(entry)
             } catch (cancelled: CancellationException) {
