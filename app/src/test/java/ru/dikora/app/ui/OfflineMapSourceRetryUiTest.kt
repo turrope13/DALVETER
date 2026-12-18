@@ -1,14 +1,13 @@
 package ru.dikora.app.ui
 
 import androidx.activity.ComponentActivity
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import java.io.File
+import java.lang.reflect.Proxy
+import java.util.concurrent.atomic.AtomicInteger
 import java.util.Properties
 import kotlinx.coroutines.flow.flowOf
 import org.junit.Assert.assertArrayEquals
@@ -24,8 +23,6 @@ import ru.dikora.app.data.LocalStore
 import ru.dikora.app.data.PlaceVisitStore
 import ru.dikora.app.ui.map.MapBasemapAvailability
 import ru.dikora.app.ui.map.MapBasemapProvider
-import ru.dikora.app.ui.map.MapViewRequest
-import ru.dikora.app.ui.map.MapViewport
 import ru.dikora.app.ui.screens.PlacesScreen
 import ru.dikora.app.ui.theme.DikoraTheme
 
@@ -53,6 +50,8 @@ class OfflineMapSourceRetryUiTest {
             setProperty("entry.0.state", "RENDERER_OPENED")
         }.also { settings -> index.outputStream().use { settings.store(it, null) } }
         val originalIndex = index.readBytes()
+        val offlineCalls = AtomicInteger()
+        val onlineCalls = AtomicInteger()
         try {
             compose.setContent {
                 DikoraTheme(darkTheme = false) {
@@ -61,8 +60,8 @@ class OfflineMapSourceRetryUiTest {
                         historySource = { flowOf(emptyList()) },
                         placeVisitStore = PlaceVisitStore(context),
                         onOpenOuting = {},
-                        basemapProvider = FakeSource(true, "SYNTHETIC_OFFLINE"),
-                        onlineBasemapProvider = FakeSource(false, "SYNTHETIC_ONLINE"),
+                        basemapProvider = fakeSource(true, "SYNTHETIC_OFFLINE", offlineCalls),
+                        onlineBasemapProvider = fakeSource(false, "SYNTHETIC_ONLINE", onlineCalls),
                         networkMapsEnabled = true,
                     )
                 }
@@ -74,14 +73,16 @@ class OfflineMapSourceRetryUiTest {
             compose.waitUntil(10_000) {
                 compose.onAllNodes(androidx.compose.ui.test.hasText(blocked)).fetchSemanticsNodes().isNotEmpty()
             }
-            compose.onNodeWithText("SYNTHETIC_ONLINE").assertDoesNotExist()
-            compose.onNodeWithText(retry).assertIsDisplayed()
+            compose.onNodeWithText("SYNTHETIC_ONLINE", substring = true).assertDoesNotExist()
+            compose.onNodeWithText(retry).assertExists("Retry button missing: $retry").assertIsDisplayed()
             restoredFile.writeBytes(data)
             compose.onNodeWithText(retry).performClick()
             compose.waitUntil(10_000) {
-                compose.onAllNodes(androidx.compose.ui.test.hasText("SYNTHETIC_OFFLINE")).fetchSemanticsNodes().isNotEmpty()
+                compose.onAllNodes(androidx.compose.ui.test.hasText("SYNTHETIC_OFFLINE", substring = true)).fetchSemanticsNodes().isNotEmpty()
             }
-            compose.onNodeWithText("SYNTHETIC_ONLINE").assertDoesNotExist()
+            compose.onNodeWithText("SYNTHETIC_ONLINE", substring = true).assertDoesNotExist()
+            assertTrue("Offline renderer boundary must be entered", offlineCalls.get() > 0)
+            assertTrue("Online renderer boundary must never be entered", onlineCalls.get() == 0)
             assertArrayEquals(data, restoredFile.readBytes())
             assertArrayEquals(originalIndex, index.readBytes())
         } finally {
@@ -90,12 +91,19 @@ class OfflineMapSourceRetryUiTest {
         }
     }
 
-    private class FakeSource(offline: Boolean, private val marker: String) : MapBasemapProvider {
-        override val availability = MapBasemapAvailability.Available(marker, offline)
-        @Composable
-        override fun Content(
-            request: MapViewRequest, modifier: Modifier, onPlaceSelected: (String) -> Unit,
-            onViewportChanged: (MapViewport) -> Unit, onRendererError: (String) -> Unit,
-        ) { Text(marker, modifier = modifier) }
-    }
+    // Do not define a test @Composable override: main and unit-test compilation
+    // transform that signature differently. The proxy handles the JVM ABI without
+    // creating tiles, rendering a map, or invoking a live provider.
+    private fun fakeSource(offline: Boolean, marker: String, calls: AtomicInteger): MapBasemapProvider =
+        Proxy.newProxyInstance(MapBasemapProvider::class.java.classLoader,
+            arrayOf(MapBasemapProvider::class.java)) { proxy, method, args ->
+            when (method.name) {
+                "getAvailability" -> MapBasemapAvailability.Available(marker, offline)
+                "Content" -> { calls.incrementAndGet(); null }
+                "equals" -> proxy === args?.firstOrNull()
+                "hashCode" -> System.identityHashCode(proxy)
+                "toString" -> marker
+                else -> error("Unexpected provider method: ${method.name}")
+            }
+        } as MapBasemapProvider
 }
