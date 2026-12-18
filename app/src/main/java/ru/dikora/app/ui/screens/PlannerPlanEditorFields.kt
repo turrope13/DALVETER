@@ -30,16 +30,16 @@ internal fun rememberPlannerPlanEditorFields(
     draftScope: String = plannerDraftScopeKey(initial?.id, "local")
 ): PlannerPlanEditorFields {
     return PlannerPlanEditorFields(
-        title = rememberScopedPlannerDraftValue(draftScope) { (initial?.title.orEmpty() },
-        type = rememberScopedPlannerDraftValue(draftScope) { (initial?.type ?: PlannerTripType.FISHING },
-        startsAt = rememberScopedPlannerDraftValue(draftScope) { (initial?.startsAt ?: System.currentTimeMillis() },
-        durationMinutes = rememberScopedPlannerDraftValue(draftScope) { ((initial?.durationMinutes ?: 240).toString() },
-        placeId = rememberScopedPlannerDraftValue(draftScope) { (initial?.placeId },
-        notes = rememberScopedPlannerDraftValue(draftScope) { (initial?.notes.orEmpty() },
-        goals = rememberScopedPlannerDraftValue(draftScope) { (initial?.goals.orEmpty() },
-        status = rememberScopedPlannerDraftValue(draftScope) { (initialStatus },
-        selectedKitIds = rememberScopedPlannerDraftValue(draftScope) { <List<String>>(ArrayList(initial?.gearKitIds.orEmpty()) },
-        selectedTemplate = rememberScopedPlannerDraftValue(draftScope) { <ExpeditionTemplate?>(null }
+        title = rememberScopedPlannerDraftValue(draftScope) { initial?.title.orEmpty() },
+        type = rememberScopedPlannerDraftValue(draftScope) { initial?.type ?: PlannerTripType.FISHING },
+        startsAt = rememberScopedPlannerDraftValue(draftScope) { initial?.startsAt ?: System.currentTimeMillis() },
+        durationMinutes = rememberScopedPlannerDraftValue(draftScope) { (initial?.durationMinutes ?: 240).toString() },
+        placeId = rememberScopedPlannerDraftValue(draftScope) { initial?.placeId },
+        notes = rememberScopedPlannerDraftValue(draftScope) { initial?.notes.orEmpty() },
+        goals = rememberScopedPlannerDraftValue(draftScope) { initial?.goals.orEmpty() },
+        status = rememberScopedPlannerDraftValue(draftScope) { initialStatus },
+        selectedKitIds = rememberScopedPlannerDraftValue<List<String>>(draftScope) { ArrayList(initial?.gearKitIds.orEmpty()) },
+        selectedTemplate = rememberScopedPlannerDraftValue<ExpeditionTemplate?>(draftScope) { null }
     )
 }
 
