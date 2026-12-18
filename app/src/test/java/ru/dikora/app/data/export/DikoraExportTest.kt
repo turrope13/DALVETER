@@ -1,5 +1,7 @@
 package ru.dikora.app.data.export
 
+import org.junit.Assert.assertArrayEquals
+import org.junit.Assert.fail
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -350,7 +352,7 @@ class DikoraExportTest {
             override fun isAvailable() = true
             override fun open(): InputStream {
                 opens++
-                if (opens < 3) return ByteArrayInputStream(valid)
+                if (opens < 2) return ByteArrayInputStream(valid)
                 return object : InputStream() {
                     var offset = 0
                     override fun read(): Int {
@@ -384,6 +386,55 @@ class DikoraExportTest {
     }
 
     private fun attachment(file: File, path: String) = DikoraExportAttachment(file, path, "image/jpeg")
+
+    @Test
+    fun structuralDecodeAndReceiptUseTheFirstOrdinaryPhotoOnly() {
+        val first = jpegBytes()
+        val later = pngBytes()
+        var opens = 0
+        val changing = object : DikoraExportSource {
+            override fun isAvailable() = true
+            override fun lengthBytes(): Long? = null
+            override fun open(): java.io.InputStream = ByteArrayInputStream(if (++opens == 1) first else later)
+        }
+        val receipt = ExportImageVerifier.validate(changing, "image/jpeg", "photos/0001.jpg")
+        assertEquals(1, opens)
+        assertEquals(ExportImageFormat.JPEG, receipt.format)
+        assertEquals(first.size.toLong(), receipt.byteCount)
+        assertArrayEquals(java.security.MessageDigest.getInstance("SHA-256").digest(first), receipt.sha256)
+        val copied = ByteArrayOutputStream()
+        ExportImageVerifier.copyIfUnchanged(source(first), receipt, copied)
+        assertArrayEquals(first, copied.toByteArray())
+        try {
+            ExportImageVerifier.copyIfUnchanged(changing, receipt, ByteArrayOutputStream())
+            fail("A different ordinary photo must not satisfy the receipt.")
+        } catch (_: java.io.IOException) { /* expected */ }
+        assertEquals(2, opens)
+    }
+
+    @Test
+    fun cancelledSnapshotClosesTheOnlySourceStream() {
+        val bytes = jpegBytes()
+        var closed = false
+        var opened = false
+        val cancellable = object : DikoraExportSource {
+            override fun isAvailable() = true
+            override fun lengthBytes(): Long? = null
+            override fun open(): java.io.InputStream {
+                opened = true
+                return object : ByteArrayInputStream(bytes) {
+                    override fun close() { closed = true; super.close() }
+                }
+            }
+        }
+        try {
+            ExportImageVerifier.validate(cancellable, "image/jpeg", "photos/0001.jpg") {
+                if (opened) throw java.util.concurrent.CancellationException("synthetic cancellation")
+            }
+            fail("Expected the original cancellation.")
+        } catch (_: java.util.concurrent.CancellationException) { /* expected */ }
+        assertTrue(closed)
+    }
 
     private fun source(bytes: ByteArray) = object : DikoraExportSource {
         override fun isAvailable() = true
