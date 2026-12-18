@@ -23,6 +23,7 @@ import ru.dikora.app.R
 import ru.dikora.app.data.weather.DaylightKind
 import ru.dikora.app.data.weather.ApproxMoonPhase
 import ru.dikora.app.data.weather.WeatherLocation
+import ru.dikora.app.data.weather.estimateMoonIlluminatedFraction
 import ru.dikora.app.data.weather.estimateMoonPhase
 import ru.dikora.app.data.weather.estimateSolarDay
 import ru.dikora.app.data.weather.localMeanSolarDate
@@ -68,11 +69,15 @@ internal fun OfflineAstronomyPanel(location: WeatherLocation?, nowProvider: () -
         if (date != null && lat != null) estimateCivilTwilight(date, lat, lon) else null
     }
     val estimate = remember(date, lat, lon) { if (date != null && lat != null) estimateSolarDay(date, lat, lon) else null }
-    val phase = remember(civilDate, zone, shift, now, solarDateMode) { estimateMoonPhase(when {
-        shift == 0 -> now
-        solarDateMode -> now.plusSeconds(shift * 86400L)
-        else -> civilDate.atTime(12, 0).atZone(zone).toInstant()
-    }) }
+    val moonInstant = remember(civilDate, zone, shift, now, solarDateMode) {
+        when {
+            shift == 0 -> now
+            solarDateMode -> now.plusSeconds(shift * 86400L)
+            else -> civilDate.atTime(12, 0).atZone(zone).toInstant()
+        }
+    }
+    val phase = remember(moonInstant) { estimateMoonPhase(moonInstant) }
+    val moonLit = remember(moonInstant) { estimateMoonIlluminatedFraction(moonInstant) }
     val fmt = remember(zone) { DateTimeFormatter.ofPattern("dd.MM HH:mm XXX", Locale.ROOT).withZone(zone) }
     OutlinedCard(Modifier.fillMaxWidth().padding(top = 8.dp)) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
@@ -138,6 +143,9 @@ internal fun OfflineAstronomyPanel(location: WeatherLocation?, nowProvider: () -
                 }
                 icon?.let { DalveterAssetIcon(it, modifier = Modifier.size(24.dp)) }
                 Text("Фаза Луны: ${phase?.label ?: "не рассчитана"}", style = MaterialTheme.typography.bodyMedium)
+            }
+            moonLit?.let { lit ->
+                Text("Освещённость диска · около ${(lit * 100.0).toInt()} %", style = MaterialTheme.typography.bodySmall)
             }
             Text("Приближённый астрономический расчёт, не прогноз погоды. Выберите пояс места вручную. Z означает UTC. Рельеф и облачность не учтены. Не используйте для решений о безопасности, времени возвращения или разрешённых сроках охоты.", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }

@@ -6,10 +6,15 @@
 
 ## CI
 
-Super Lab Android `50346902767` on `9092dbb`: **SUCCESS** (compose-sensitive, remainder, android-source-only).
+Super Lab Android `50349392859` on `1c1a031`: **SUCCESS**. Prior Super Lab `50346902767` on `9092dbb`: SUCCESS.
 
-## MAP & NAV this cycle
+## MAP & NAV / WEATHER this cycle
 
-Wrapping Pacific map headers (`minLongitude > maxLongitude`, arc ≤ 180°) are valid. Chukotka/Bering coverage includes the date line; inverted Europe stays invalid. Initial camera uses the covered arc, not the 0° average. Geodesy tests: Anadyr–Provideniya short Pacific arc.
+Wrapping Pacific headers now reach the Mapsforge engine path, not only coverage math:
 
-Host: SUPER_LAB_SESSION_HOST=PASS. No APK/`main`. llama.cpp RAM gates unchanged.
+- Catalog import and persisted index accept short wrapping arcs via `OfflineMapCoverage.valid` (no linear `minLon <= maxLon`).
+- Tile verification probe and initial camera use `centralLongitude()` so Chukotka is not probed at 0°.
+- Wrapping Mapsforge layers skip linear `setMapLimit` (Mapsforge `BoundingBox.contains` is a non-wrapping interval).
+- Approximate moon illuminated fraction from the same synodic gate as phase.
+
+Host wrap contract extended. No APK/`main`. llama.cpp RAM gates unchanged.

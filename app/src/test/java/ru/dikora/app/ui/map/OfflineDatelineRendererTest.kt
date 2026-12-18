@@ -1,6 +1,7 @@
 package ru.dikora.app.ui.map
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.mapsforge.core.model.BoundingBox
@@ -42,6 +43,16 @@ class OfflineDatelineRendererTest {
         val mapSize = 256L
         assertEquals(256.0, MercatorProjection.longitudeToPixelX(projected.longitude, mapSize), 0.0)
         assertEquals(points, cluster.points)
+    }
+
+    @Test fun wrappingPacificHeaderIsNotALinearMapsforgeLimit() {
+        val wrap = OfflineMapCoverage(64.0, 170.0, 68.0, -170.0)
+        assertTrue(wrap.wrapsDateline)
+        val linear = BoundingBox(wrap.minLatitude, wrap.minLongitude, wrap.maxLatitude, wrap.maxLongitude)
+        assertFalse(linear.contains(LatLong(66.0, 175.0)))
+        assertFalse(linear.contains(LatLong(66.0, -175.0)))
+        assertTrue(wrap.contains(66.0, 175.0))
+        assertTrue(wrap.contains(66.0, -175.0))
     }
 
     @Test fun ordinaryOutOfCoverageAndWorldCoordinatesAreNotRewritten() {

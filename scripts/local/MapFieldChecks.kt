@@ -282,6 +282,9 @@ fun main() {
         val camera = offlineInitialCamera(chukotka, null, null, null, null, 8)!!
         check(abs(camera.center.longitude) == 180.0)
         check(camera.center.latitude == 66.0)
+        val probe = mapVerificationProbe(chukotka, PlaceCoordinates(55.0, 37.0), null, 6, 12)!!
+        check(abs(probe.point.longitude) == 180.0)
+        check(chukotka.contains(probe.point.latitude, probe.point.longitude))
     }
     println("Map/field JVM checks: $passed passed, $failed failed"); check(failed==0)
 }

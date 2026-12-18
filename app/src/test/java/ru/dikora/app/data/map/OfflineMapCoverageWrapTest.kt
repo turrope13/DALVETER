@@ -42,4 +42,14 @@ class OfflineMapCoverageWrapTest {
         assertEquals(0, legs.sampledOutside)
         assertEquals(0, legs.unknown)
     }
+
+    @Test fun verificationProbeUsesCoveredArcNotThePacificGap() {
+        val probe = mapVerificationProbe(chukotka, PlaceCoordinates(0.0, 0.0), 22, 6, 12)
+        assertEquals(66.0, probe!!.point.latitude, 0.0)
+        assertEquals(180.0, kotlin.math.abs(probe.point.longitude), 0.0)
+        assertEquals(12, probe.zoom)
+        val fallback = mapVerificationProbe(chukotka, null, null, 6, 12)
+        assertEquals(180.0, kotlin.math.abs(fallback!!.point.longitude), 0.0)
+        assertTrue(chukotka.contains(fallback.point.latitude, fallback.point.longitude))
+    }
 }

@@ -18,7 +18,7 @@ internal fun mapVerificationProbe(
     if (low > high) return null
     val center = preferred?.takeIf { bounds.contains(it.latitude, it.longitude) } ?: PlaceCoordinates(
         (bounds.minLatitude + bounds.maxLatitude) / 2.0,
-        (bounds.minLongitude + bounds.maxLongitude) / 2.0,
+        bounds.centralLongitude(),
     )
     return MapProbe(bounds.rendererCoordinates(center), (preferredZoom ?: (low + high) / 2).coerceIn(low, high))
 }

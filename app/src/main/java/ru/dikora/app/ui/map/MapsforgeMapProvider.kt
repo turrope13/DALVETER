@@ -202,7 +202,10 @@ private fun MapsforgeMapSurface(
                 )
                 view.setZoomLevelMin(metadata.zoomLevelMin)
                 view.setZoomLevelMax(metadata.zoomLevelMax)
-                view.model.mapViewPosition.setMapLimit(opened.boundingBox())
+                // Mapsforge BoundingBox is linear; a wrapping Pacific header must not clamp the camera to 0°.
+                if (!bounds.wrapsDateline) {
+                    view.model.mapViewPosition.setMapLimit(opened.boundingBox())
+                }
                 view.layerManager.layers.add(0, layer)
                 candidate = null // TileRendererLayer.onDestroy owns this store after attachment.
                 offlineInitialCamera(

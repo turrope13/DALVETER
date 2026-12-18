@@ -111,19 +111,15 @@ class OfflineMapCatalog(context: Context) {
                         "Версия формата Mapsforge v${info.fileVersion} не поддерживается (поддерживаются v3..v5)."
                     }
                     val box = info.boundingBox
-                    require(
-                        box != null &&
-                        box.minLatitude in -90.0..90.0 &&
-                        box.maxLatitude in -90.0..90.0 &&
-                        box.minLongitude in -180.0..180.0 &&
-                        box.maxLongitude in -180.0..180.0 &&
-                        box.minLatitude <= box.maxLatitude &&
-                        box.minLongitude <= box.maxLongitude
-                    ) {
+                    require(box != null) {
                         "Заголовок Mapsforge содержит некорректные географические границы покрытия."
                     }
-
-                    val coverage = OfflineMapCoverage(box.minLatitude, box.minLongitude, box.maxLatitude, box.maxLongitude)
+                    val coverage = OfflineMapCoverage(
+                        box.minLatitude, box.minLongitude, box.maxLatitude, box.maxLongitude
+                    )
+                    require(coverage.valid) {
+                        "Заголовок Mapsforge содержит некорректные географические границы покрытия."
+                    }
                     val probe = mapVerificationProbe(
                         coverage,
                         info.startPosition?.let { ru.dikora.app.data.PlaceCoordinates(it.latitude, it.longitude) },
@@ -409,9 +405,9 @@ class OfflineMapCatalog(context: Context) {
             val coverage = if (coverageRaw.all { it == null }) null else {
                 val coordinates = coverageRaw.map { it?.toDoubleOrNull()?.takeIf(Double::isFinite) ?: invalid() }
                 val (minLat, minLon, maxLat, maxLon) = coordinates
-                if (minLat !in -90.0..90.0 || maxLat !in minLat..90.0 ||
-                    minLon !in -180.0..180.0 || maxLon !in minLon..180.0) invalid()
-                OfflineMapCoverage(minLat, minLon, maxLat, maxLon)
+                val parsed = OfflineMapCoverage(minLat, minLon, maxLat, maxLon)
+                if (!parsed.valid) invalid()
+                parsed
             }
             OfflineMapCatalogEntry(
                 id = id,
