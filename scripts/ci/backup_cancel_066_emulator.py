@@ -67,13 +67,46 @@ def enter_profile():
     results["profile_confirmed"] = safe_focus(final)
     record("profile")
 
-def reveal(label):
+def reveal_backup():
+    """Use only the currently visible DALVETER profile's own scrollable bounds (#71)."""
+    scrolls = results["profile_scroll"] = []
     for _ in range(10):
-        root = ui.wait_for(lambda tree: bool(ui.labels(tree)), seconds=15)
-        if ui.point(root, label) is not None:
+        root = ui.wait_for(lambda tree: bool(ui.labels(tree)), seconds=15,
+                           context="foreground DALVETER profile while locating backup")
+        focus = safe_focus(root)
+        if not focus["focused_components"] or not all(c.startswith(ui.PACKAGE + "/") for c in focus["focused_components"]):
+            raise AssertionError("Profile lost foreground; no further gestures")
+        targets = {p for label in ("Резервное копирование", "Создать или проверить архив")
+                   if (p := ui.point(root, label)) is not None}
+        if len(targets) > 1:
+            raise AssertionError("Backup row has ambiguous clickable coordinates")
+        if targets:
+            x, y = targets.pop()
+            results["backup_entry_midpoint"] = [x, y]
+            ui.adb("shell", "input", "tap", str(x), str(y))
             return
-        ui.adb("shell", "input", "swipe", "540", "1900", "540", "780", "350")
-    raise AssertionError("Profile backup entry not found")
+        rectangles = set()
+        for node in root.iter("node"):
+            if node.get("package") != ui.PACKAGE or node.get("scrollable") != "true":
+                continue
+            bounds = re.fullmatch(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", node.get("bounds", ""))
+            if bounds:
+                x1, y1, x2, y2 = map(int, bounds.groups())
+                if x2 > x1 and y2 - y1 >= 80:
+                    rectangles.add((x1, y1, x2, y2))
+        if not rectangles:
+            raise AssertionError("No visible DALVETER Profile scroll container; no swipe attempted")
+        area = lambda r: (r[2] - r[0]) * (r[3] - r[1])
+        ordered = sorted(rectangles, key=area, reverse=True)
+        if len(ordered) > 1 and area(ordered[0]) == area(ordered[1]):
+            raise AssertionError("Ambiguous Profile scroll container")
+        x1, y1, x2, y2 = ordered[0]
+        x = (x1 + x2) // 2
+        y_start, y_stop = y1 + 3 * (y2 - y1) // 4, y1 + (y2 - y1) // 2
+        scrolls.append({"bounds": ordered[0], "from": [x, y_start], "to": [x, y_stop]})
+        ui.adb("shell", "input", "swipe", str(x), str(y_start), str(x), str(y_stop), "420")
+        time.sleep(0.45)
+    raise AssertionError("Backup row not found inside live Profile scroll container")
 
 def picker():
     def observed(root):
@@ -136,8 +169,7 @@ def run():
         raise AssertionError("Offline restart did not reach Home")
     record("offline_restart_home")
     enter_profile()
-    reveal("Резервное копирование")
-    ui.tap("Резервное копирование")
+    reveal_backup()
     root = ui.wait_for(lambda r: "Создать копию" in ui.labels(r), seconds=50, context="backup screen")
     restore = "Восстановить из архива (временно отключено)"
     if restore not in ui.labels(root) or ui.point(root, restore) is not None:
