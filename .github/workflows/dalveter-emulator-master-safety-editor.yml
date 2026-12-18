@@ -1,0 +1,446 @@
+name: DALVETER Master Safety editor observability Android 35
+on:
+  push:
+    branches: [validation/emulator-master-safety-editor-20261218]
+    paths: ['.github/workflows/dalveter-emulator-master-safety-editor.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-master-safety-editor-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  emulator:
+    if: github.repository == 'turrope13/DALVETER' && github.ref == 'refs/heads/validation/emulator-master-safety-editor-20261218' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 38
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Confirm exact 068 app parent and isolated harness paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 'e5873452e5af1d4a1c92e8f1c8bbde4d8eac320d'
+          test "$(git diff --name-only HEAD^ HEAD)" = '.github/workflows/dalveter-emulator-master-safety-editor.yml'
+          test -z "$(git diff --name-only HEAD^ HEAD -- app gradle gradlew gradlew.bat)"
+          test -z "$(find . -type f \( -name '*.apk' -o -name '*.aab' \) -print -quit)"
+      - name: Obtain exact proven guarded Safety entry helpers
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: turrope13/DALVETER
+          ref: 815456562aff679d635c5ffff5faef8729720a7e
+          path: .diagnostic-reference
+          sparse-checkout: scripts/ci
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Verify geometry and Profile guards before any Android setup
+        run: |
+          test "$(git -C .diagnostic-reference rev-parse HEAD)" = '815456562aff679d635c5ffff5faef8729720a7e'
+          PYTHONPATH=.diagnostic-reference/scripts/ci python3 -B -m unittest discover -s .diagnostic-reference/scripts/ci -p 'test_android_ui_geometry.py' -v
+          PYTHONPATH=.diagnostic-reference/scripts/ci python3 -B -m unittest discover -s .diagnostic-reference/scripts/ci -p 'test_local_ai_068_profile_smoke.py' -v
+      - name: Check KVM and SDK availability
+        run: |
+          set -euo pipefail
+          mkdir -p emulator-evidence
+          test -c /dev/kvm || { echo "::error::KVM unavailable"; exit 1; }
+          if [[ ! -r /dev/kvm || ! -w /dev/kvm ]]; then
+            sudo setfacl -m "u:$(id -un):rw" /dev/kvm
+          fi
+          test -r /dev/kvm && test -w /dev/kvm
+          sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          test -d "$sdk"
+          manager=$(command -v sdkmanager || true)
+          if [[ -z "$manager" ]]; then
+            for path in "$sdk"/cmdline-tools/latest/bin/sdkmanager "$sdk"/cmdline-tools/*/bin/sdkmanager; do
+              if [[ -x "$path" ]]; then manager="$path"; break; fi
+            done
+          fi
+          test -x "$manager"
+          {
+            echo "SDK_MANAGER=$manager"
+            echo "ANDROID_HOME=$sdk"
+          } >> "$GITHUB_ENV"
+          {
+            dirname "$manager"
+            echo "$sdk/emulator"
+            echo "$sdk/platform-tools"
+          } >> "$GITHUB_PATH"
+      - name: Install emulator system image
+        timeout-minutes: 12
+        run: |
+          set -euo pipefail
+          "$SDK_MANAGER" --sdk_root="$ANDROID_HOME" --install 'emulator' 'platform-tools' 'build-tools;35.0.0' 'system-images;android-35;google_apis;x86_64'
+          emulator -accel-check
+      - name: Restore Gradle dependencies
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: dalveter-gradle-mirror-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/*.gradle.kts', 'gradle/**', 'gradle.properties') }}
+      - name: Compile emulator diagnostic APK without native AI
+        run: |
+          set -euo pipefail
+          test -z "$(find . -type f \( -name '*.apk' -o -name '*.aab' \) -print -quit)"
+          bash gradlew --no-daemon -PdalveterNativeAi=false :app:assembleDebug
+          apk=app/build/outputs/apk/debug/app-debug.apk
+          test -f "$apk"
+          bt="$ANDROID_HOME/build-tools/35.0.0"
+          "$bt/aapt" dump badging "$apk" | grep '^package:' > emulator-evidence/apk-package-version.txt
+          grep -F "name='ru.dikora.app'" emulator-evidence/apk-package-version.txt
+          git rev-parse HEAD 'e5873452e5af1d4a1c92e8f1c8bbde4d8eac320d' > emulator-evidence/commit.txt
+          test -z "$(find app/build -type f -name '*.aab' -print -quit)"
+      - name: Boot clean Android 35 emulator
+        timeout-minutes: 8
+        run: |
+          set -euo pipefail
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/dalveter-avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME" >> "$GITHUB_ENV"
+          printf 'no\n' | avdmanager create avd --force --name dalveter-smoke --package 'system-images;android-35;google_apis;x86_64'
+          nohup emulator -avd dalveter-smoke -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -accel on -memory 3072 -cores 2 > "$RUNNER_TEMP/emulator.log" 2>&1 < /dev/null &
+          echo "$!" > "$RUNNER_TEMP/dalveter-local-ai-emulator.pid"
+          adb start-server
+          deadline=$((SECONDS + 360))
+          while (( SECONDS < deadline )); do
+            if [[ "$(timeout 10 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)" == 1 ]]; then break; fi
+            sleep 5
+          done
+          test "$(timeout 10 adb shell getprop sys.boot_completed | tr -d '\r')" = 1
+          adb shell wm size 1080x2400
+          adb shell wm density 440
+          mkdir -p emulator-evidence
+          mapfile -t serials < <(adb devices | awk 'NR>1 && NF {print $1}')
+          test "${#serials[@]}" = 1
+          [[ "${serials[0]}" =~ ^emulator-[0-9]+$ ]]
+          export ANDROID_SERIAL="${serials[0]}"
+          printf 'ANDROID_SERIAL=%s\n' "$ANDROID_SERIAL" >> "$GITHUB_ENV"
+          adb install app/build/outputs/apk/debug/app-debug.apk | tee emulator-evidence/install.txt
+          grep -Fx 'Success' emulator-evidence/install.txt
+          adb shell getprop ro.build.version.sdk > emulator-evidence/api.txt
+      - name: Verify guarded Safety editor and type-only exact readback
+        timeout-minutes: 10
+        run: |
+          PYTHONPATH=.diagnostic-reference/scripts/ci python3 -B - <<'PY'
+          import json
+          import re
+          import subprocess
+          import time
+          import xml.etree.ElementTree as ET
+          import local_ai_068_profile_smoke as d
+
+          def record():
+              (d.ROOT / "safety-editor.json").write_text(json.dumps(d.RESULT, indent=2) + "\n", encoding="utf-8")
+
+          d.record = record
+
+          d.RESULT = {key: "NOT_RUN" for key in ("offline_before", "guest_welcome", "home_ready",
+              "profile", "control_center", "data_section", "safety_destination",
+              "editor_open", "editor_visible_safe", "editor_focus_ime", "editor_exact_readback", "offline_after")}
+          d.KNOWN |= {"SAFETY", "Безопасность", "Планов пока нет", "Новый план безопасности"}
+          d.CARDS = {"JOURNAL", "MAP", "GEAR", "PLANNER", "KNOWLEDGE", "WEATHER", "SAFETY", "COMMUNITY"}
+
+          APP = d.smoke.PACKAGE
+          NAME = "SAFETYEDITORFIXTURE"
+          B = r"\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]"
+          HEAD = r"(?m)^[ \t]*Window #(\d+) Window\{([0-9a-f]+)\b[^\r\n]*\n"
+          PROMPT = "Новый план безопасности"
+          TAG = "dv_safety_name"
+
+
+          def positive(box):
+              x1, y1, x2, y2 = box
+              return 0 <= x1 < x2 and 0 <= y1 < y2
+
+
+          def inside(inner, outer):
+              return (positive(inner) and positive(outer) and outer[0] <= inner[0] < inner[2] <= outer[2]
+                      and outer[1] <= inner[1] < inner[3] <= outer[3])
+
+
+          def overlaps(a, b):
+              return a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
+
+
+          def exactly(values, why):
+              if len(values) != 1:
+                  raise d.Blocked(why)
+              return values[0]
+
+
+          def window_frame(section):
+              frame = tuple(map(int, exactly(re.findall(
+                  r"\b(?:Frames|mWindowFrames):[^\n]*?\bframe=" + B, section), "frame_unavailable")))
+              if not positive(frame):
+                  d.RESULT["invalid_reported_frame"] = frame
+                  raise d.Blocked("frame_invalid")
+              return frame
+
+
+          def own_geometry():
+              focus_dump = d.shell("dumpsys", "window", "displays")
+              token, owner = exactly(re.findall(
+                  r"(?m)^[ \t]*mCurrentFocus=Window\{([0-9a-f]+)\s+u0\s+([A-Za-z0-9_.]+)/", focus_dump),
+                  "focus_ambiguous")
+              if owner != APP or not d.foreground():
+                  raise d.Blocked("foreign_or_unconfirmed_app_focus")
+              dump = d.shell("dumpsys", "window", "-a")
+              sizing = d.shell("wm", "size")
+              sizes = re.findall(r"(?m)^Override size: (\d+)x(\d+)$", sizing)
+              if not sizes:
+                  sizes = re.findall(r"(?m)^Physical size: (\d+)x(\d+)$", sizing)
+              width, height = map(int, exactly(sizes, "display_size_unavailable"))
+              viewport = (0, 0, width, height)
+              heads = list(re.finditer(HEAD, dump))
+              offsets = [m.start() for m in heads] + [len(dump)]
+              sections = [(m.group(2), dump[m.end():offsets[i+1]]) for i, m in enumerate(heads)]
+              index = exactly([i for i, (t, _) in enumerate(sections) if t == token], "focus_window_unavailable")
+              _, section = sections[index]
+              if not re.search(r"(?m)^\s*mDisplayId=0\b", section) or not re.search(r"(?m)^\s*isOnScreen=true$", section):
+                  raise d.Blocked("focused_window_not_visible_on_display_0")
+              frame = window_frame(section)
+              if not inside(frame, viewport):
+                  raise d.Blocked("focused_window_outside_display")
+              blockers = []
+              # AOSP dumps windows in top-to-bottom z order (RootWindowContainer.dumpWindowsNoHeader).
+              for _, layer in sections[:index]:
+                  if not re.search(r"(?m)^\s*mDisplayId=0\b", layer):
+                      raise d.Blocked("overlay_scope_unverified")
+                  shown = exactly(re.findall(r"(?m)^\s*isOnScreen=(true|false)$", layer), "overlay_visibility_unknown")
+                  if shown == "true":
+                      overlay = window_frame(layer)
+                      if not inside(overlay, viewport):
+                          raise d.Blocked("overlay_outside_display")
+                      blockers.append(overlay)
+              # Require measured screen bars, even if the dialog does not border them.
+              ime = []
+              for kind in ("statusBars", "navigationBars", "ime"):
+                  matched = set()
+                  for line in dump.splitlines():
+                      if not (re.search(r"\b(?:mType|type)=" + kind + r"\b", line)
+                              and re.search(r"\b(?:mVisible|visible)=true\b", line)):
+                          continue
+                      box = tuple(map(int, exactly(re.findall(r"\b(?:mFrame|frame)=" + B, line), "visible_inset_unmeasured")))
+                      if not inside(box, viewport):
+                          raise d.Blocked("inset_outside_display")
+                      matched.add(box)
+                  if kind != "ime" and len(matched) != 1 or kind == "ime" and len(matched) > 1:
+                      raise d.Blocked("inset_ambiguous")
+                  blockers.extend(sorted(matched))
+                  if kind == "ime":
+                      ime.extend(matched)
+              ime_targets = re.findall(r"(?m)^[ \t]*imeInputTarget in display# 0 Window\{([0-9a-f]+)\b", dump)
+              return token, frame, viewport, tuple(blockers), tuple(ime), tuple(ime_targets)
+
+
+          def editor_snapshot(require_focus=False, require_text=False):
+              geom = own_geometry()
+              tree = d.smoke.hierarchy()
+              if tree.get("rotation") != "0" or not d.has(tree, PROMPT):
+                  raise d.Blocked("dialog_or_display_rotation_unconfirmed")
+              token, frame, viewport, blockers, ime, ime_targets = geom
+              nodes = [n for n in tree.iter("node") if n.get("package") == APP and
+                       n.get("visible-to-user") != "false" and n.get("displayed") != "false"]
+              target = exactly([n for n in nodes if n.get("resource-id") in {TAG, APP+":id/"+TAG}
+                                and n.get("class") == "android.widget.EditText"
+                                and n.get("enabled") == "true" and n.get("focusable") == "true"
+                                and n.get("clickable") == "true"], "unique_owned_title_editor_unobserved")
+              box = tuple(map(int, exactly(re.findall("^"+B+"$", target.get("bounds", "")), "editor_bounds_missing")))
+              if not inside(box, frame) or not inside(box, viewport) or any(overlaps(box, n) for n in blockers):
+                  raise d.Blocked("editor_clipped_or_overlaid")
+              if require_focus and (target.get("focused") != "true" or len(ime) != 1 or ime_targets != (token,)):
+                  raise d.Blocked("exact_editor_focus_or_ime_ownership_unproven")
+              if require_text and target.get("text") != NAME:
+                  raise d.Blocked("exact_synthetic_title_unobserved")
+              if geom != own_geometry():
+                  raise d.Blocked("window_viewport_or_overlay_changed_during_read")
+              return geom, box
+
+
+          def stable_editor(require_focus=False, require_text=False):
+              first = editor_snapshot(require_focus, require_text)
+              second = editor_snapshot(require_focus, require_text)
+              if first != second or second[0] != own_geometry():
+                  raise d.Blocked("unstable_editor_geometry")
+              return second
+
+
+          def editor_wait(require_focus=False, require_text=False):
+              deadline = time.monotonic() + 22
+              reason = "editor_observability_wait_expired"
+              while time.monotonic() < deadline:
+                  try:
+                      return stable_editor(require_focus, require_text)
+                  except d.Blocked as exc:
+                      reason = str(exc)
+                  except (subprocess.SubprocessError, ET.ParseError):
+                      reason = "editor_snapshot_acquisition_unavailable"
+                  time.sleep(0.6)
+              raise d.Blocked(reason)
+
+
+          def plan_count():
+              p = "shared_prefs/dikora_safety.xml"
+              names = d.shell("run-as", APP, "find", ".", "-maxdepth", "2", "-type", "f").splitlines()
+              if "./" + p not in names:
+                  return 0
+              tree = ET.fromstring(d.shell("run-as", APP, "cat", p))
+              value = tree.find("string[@name='safety_v1']")
+              if value is None or not value.text:
+                  raise d.Blocked("safety_store_unverified")
+              snapshot = json.loads(value.text)
+              if snapshot.get("contacts") != [] or not isinstance(snapshot.get("plans"), list):
+                  raise d.Blocked("not_contact_free_synthetic_store")
+              return len(snapshot["plans"])
+
+
+          def run():
+              d.ROOT.mkdir(exist_ok=True)
+              d.record()
+              phase = "preflight"
+              try:
+                  assert re.fullmatch(r"emulator-\d+", d.smoke.adb("get-serialno").decode().strip())
+                  assert d.shell("getprop", "ro.build.version.sdk") == "35"
+                  phase = "offline_before"
+                  d.shell("cmd", "connectivity", "airplane-mode", "enable")
+                  d.shell("svc", "wifi", "disable")
+                  d.shell("svc", "data", "disable")
+                  d.observed_offline("before")
+                  d.passed(phase)
+                  phase = "guest_welcome"
+                  d.smoke.launch()
+                  d.dispatch("Продолжить как гость", lambda r: d.has(r, "Продолжить как гость"))
+                  d.passed(phase)
+                  phase = "home_ready"
+                  d.ui(d.smoke.home)
+                  d.passed(phase)
+                  phase = "profile"
+                  profile = lambda r: d.has(r, d.PROFILE, d.PROFILE_DETAIL, "Тёмная тема")
+                  d.dispatch(d.PROFILE, d.smoke.home)
+                  d.ui(profile)
+                  d.passed(phase)
+                  phase = "control_center"
+                  control = lambda r: d.has(r, d.CONTROL, d.CONTROL_DETAIL) and not d.smoke.home(r)
+                  d.dispatch(d.CONTROL, profile)
+                  d.ui(control)
+                  d.passed(phase)
+                  phase = "data_section"
+                  data = lambda r: d.contains(r, "Количество указано только там") and not d.smoke.home(r)
+                  d.dispatch(d.DATA, control)
+                  d.ui(data)
+                  d.passed(phase)
+                  phase = "safety_destination"
+                  def data_surface(r):
+                      labels = d.smoke.labels(r)
+                      return not d.smoke.home(r) and d.PROFILE_DETAIL not in labels and (
+                          data(r) or ("Открыть модуль →" in labels and bool(labels & d.CARDS)))
+                  d.dispatch("SAFETY", data_surface, scroll_limit=4)
+                  d.ui(lambda r: d.has(r, "Безопасность", "Планов пока нет") and not d.smoke.home(r))
+                  d.passed(phase)
+                  phase = "editor_open"
+                  if plan_count() != 0:
+                      raise d.Blocked("not_empty_test_store")
+                  d.dispatch("Создать план безопасности", lambda r: d.has(r, "Безопасность", "Планов пока нет"))
+                  d.ui(lambda r: d.has(r, PROMPT))
+                  d.passed(phase)
+                  phase = "editor_visible_safe"
+                  first, box = editor_wait()
+                  d.passed(phase)
+                  if first != own_geometry():
+                      raise d.Blocked("editor_dispatched_geometry_changed")
+                  phase = "editor_focus_ime"
+                  # No tap without all positive measurements; never touch the keyboard.
+                  d.shell("input", "tap", str((box[0]+box[2])//2), str((box[1]+box[3])//2))
+                  editor_wait(require_focus=True)
+                  d.passed(phase)
+                  phase = "editor_exact_readback"
+                  # Reprove focus and geometry after writing the checkpoint and immediately before input.
+                  stable_editor(require_focus=True)
+                  d.shell("input", "text", NAME)
+                  editor_wait(require_focus=True, require_text=True)
+                  if plan_count() != 0:
+                      raise AssertionError("Unexpected saved plan in edit-only diagnostic")
+                  d.RESULT["exact_fixture_title_readback"] = True
+                  d.RESULT["persisted_plan_count_after"] = 0
+                  d.passed(phase)
+              except Exception as exc:
+                  status = "BLOCKED" if isinstance(exc, d.Blocked) else "FAIL"
+                  d.RESULT[phase] = status
+                  d.RESULT["first_failed_phase"] = phase
+                  d.RESULT["error_type"] = type(exc).__name__
+                  if isinstance(exc, d.Blocked):
+                      d.RESULT["block_reason"] = str(exc)
+                  d.RESULT["last_known_ui"] = d.LAST
+                  raise
+              finally:
+                  d.RESULT["permission_prompt_requested"] = False
+                  d.RESULT["save_action_invoked"] = False
+                  if d.RESULT["offline_before"] == "PASS":
+                      try:
+                          d.observed_offline("after")
+                          d.passed("offline_after")
+                      except Exception:
+                          d.RESULT["offline_after"] = "FAIL"
+                  d.record()
+              if d.RESULT["offline_after"] != "PASS":
+                  raise AssertionError("Effective offline suffix not confirmed")
+
+          run()
+          PY
+      - name: Erase debug package and clean emulator
+        if: always()
+        run: |
+          set -euo pipefail
+          rm -rf -- app/build
+          test -z "$(find "$GITHUB_WORKSPACE" -type f \( -name '*.apk' -o -name '*.aab' \) -print -quit)"
+          mkdir -p emulator-evidence
+          printf 'PASS: no APK/AAB remains in workspace\n' > emulator-evidence/cleanup.txt
+      - name: Stop disposable emulator after package absence verified
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          timeout 20 adb uninstall ru.dikora.app >/dev/null 2>&1 || true
+          timeout 20 adb emu kill >/dev/null 2>&1 || true
+          pid=""
+          if [[ -r "$RUNNER_TEMP/dalveter-local-ai-emulator.pid" ]]; then
+            read -r pid < "$RUNNER_TEMP/dalveter-local-ai-emulator.pid"
+            [[ "$pid" =~ ^[0-9]+$ ]]
+          fi
+          for i in {1..25}; do
+            devices="$(timeout 10 adb devices)"
+            if ! grep -q '^emulator-' <<<"$devices" && { [[ -z "$pid" ]] || ! kill -0 "$pid" 2>/dev/null; }; then
+              break
+            fi
+            sleep 1
+          done
+          devices="$(timeout 10 adb devices)"
+          if grep -q '^emulator-' <<<"$devices" || { [[ -n "$pid" ]] && kill -0 "$pid" 2>/dev/null; }; then
+            echo "::error::Disposable emulator did not stop"
+            exit 1
+          fi
+          rm -rf -- "$RUNNER_TEMP/dalveter-avd"
+          test ! -e "$RUNNER_TEMP/dalveter-avd"
+          mkdir -p emulator-evidence
+          printf 'PASS: emulator removed and AVD files absent\n' > emulator-evidence/avd-cleanup.txt
+      - name: Upload allowlisted synthetic UI evidence only
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: DALVETER-Master-Safety-editor-evidence
+          path: |
+            emulator-evidence/commit.txt
+            emulator-evidence/apk-package-version.txt
+            emulator-evidence/install.txt
+            emulator-evidence/api.txt
+            emulator-evidence/offline-before.json
+            emulator-evidence/offline-after.json
+            emulator-evidence/safety-editor.json
+            emulator-evidence/cleanup.txt
+            emulator-evidence/avd-cleanup.txt
+          retention-days: 3
+          if-no-files-found: warn
