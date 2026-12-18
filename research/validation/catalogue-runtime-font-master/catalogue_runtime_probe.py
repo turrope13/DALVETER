@@ -199,11 +199,13 @@ def font_receipt():
     need(scales=={"2.0"},"BLOCKED_OBSERVABILITY_no_exact_app_font_config")
     return {"system_scale":2.0,"own_reported_activity_scale":2.0}
 
+CATALOG_PINNED = anchor("Все возможности DALVETER", "Назад")
+
 def scroll_catalogue_to_section():
     target="Справочник и определители"
     visited=set()
     for _ in range(8):
-        root=wait(CATALOG,"catalogue_lost_own_viewport")
+        root=wait(CATALOG_PINNED,"catalogue_lost_own_viewport")
         viewport,bars=geometry()
         decision=plan(ET.tostring(root, encoding="unicode"), app=PKG, focus=focus(), window=viewport,
                       forbidden=bars,label=target,vertical_classes=("android.widget.ScrollView","android.view.View"))
@@ -244,9 +246,9 @@ def main():
         rr["entry_without_scroll"]="PASS"
         phase="catalogue_body_scroll"
         rr["observed_scrolls"]=scroll_catalogue_to_section()
-        evidence("catalogue-after-scroll",lambda r: CATALOG(r) and "Справочник и определители" in ui.labels(r))
+        evidence("catalogue-after-scroll",lambda r: CATALOG_PINNED(r) and "Справочник и определители" in ui.labels(r))
         phase="fixed_back_to_home"
-        tap("Назад",CATALOG)
+        tap("Назад",CATALOG_PINNED)
         evidence("home-after-visible-back",lambda r:ui.home(r) and not DRAWER(r))
         rr["visible_back"]="PASS"
         phase="offline_after"
