@@ -57,7 +57,7 @@ class MainActivity : ComponentActivity() {
                                 Text(when (decision) {
                                     RestoreStartupDecision.PREPARATION_INTERRUPTED -> "Обнаружена незавершённая подготовка восстановления."
                                     RestoreStartupDecision.RECOVERY_REQUIRED -> "Обнаружена незавершённая операция восстановления."
-                                    else -> "Не удалось прочитать журнал восстановления."
+                                    else -> assessment?.problem?.userMessage ?: "Не удалось прочитать журнал восстановления."
                                 })
                                 Spacer(Modifier.height(12.dp))
                                 Text(if (decision == RestoreStartupDecision.PREPARATION_INTERRUPTED)
