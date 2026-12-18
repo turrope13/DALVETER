@@ -1,0 +1,68 @@
+name: Route manual coordinate restoration
+on:
+  push:
+    branches: [validation/route-manual-position-restore-20261218]
+    paths: ['app/src/main/java/ru/dikora/app/ui/screens/RouteNavigationPanel.kt', 'app/src/test/java/ru/dikora/app/ui/screens/RouteManualRestorationUiTest.kt', '.github/workflows/dalveter-route-manual-restore.yml']
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    strategy:
+      fail-fast: false
+      matrix:
+        phase: [red, green]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PHASE: ${{ matrix.phase }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: dalveter-gradle-mirror-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/*.gradle.kts', 'gradle/**', 'gradle.properties') }}
+      - shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          target=ru.dikora.app.ui.screens.RouteManualRestorationUiTest
+          if [[ "$PHASE" == red ]]; then
+            git show a533d0f48f2bba29c43b21c77786cac932d1add9:app/src/main/java/ru/dikora/app/ui/screens/RouteNavigationPanel.kt > "app/src/main/java/ru/dikora/app/ui/screens/RouteNavigationPanel.kt"
+            target="$target.bothManualAxesAndProjectionSurviveRestoration"
+          fi
+          args=(--no-daemon --console=plain -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest --tests "$target")
+          bash gradlew "${args[@]}" --dry-run | tee "$RUNNER_TEMP/tasks.txt"
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/tasks.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/tasks.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          result=0
+          bash gradlew "${args[@]}" || result=$?
+          if [[ "$PHASE" == red ]]; then test "$result" -ne 0; else test "$result" -eq 0; fi
+          test -z "$(find app/build -type f \( -name '*.apk' -o -name '*.aab' \) -print -quit)"
+          python3 - <<'PY'
+          import os
+          import xml.etree.ElementTree as ET
+          r = ET.parse("app/build/test-results/testDebugUnitTest/TEST-ru.dikora.app.ui.screens.RouteManualRestorationUiTest.xml").getroot()
+          cases = r.findall("testcase")
+          if os.environ["PHASE"] == "red":
+              assert len(cases) == 1
+              failure = cases[0].find("failure")
+              assert failure is not None and "Missing restored manual latitude" in failure.get("message", "")
+              print("RED: manual latitude lost after restoration")
+          else:
+              assert len(cases) == 3 and all(all(c.find(k) is None for k in ("failure","error","skipped")) for c in cases)
+              print("GREEN: three synthetic restored-route scenarios passed")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && !cancelled()
+        with:
+          name: route-manual-restore-${{ matrix.phase }}
+          path: app/build/test-results/testDebugUnitTest/TEST-*.xml
+          if-no-files-found: warn
+          retention-days: 5
