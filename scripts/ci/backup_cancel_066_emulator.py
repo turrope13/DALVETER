@@ -18,6 +18,55 @@ def record(stage):
 def contains(root, value):
     return any(value in s for s in ui.labels(root))
 
+def safe_focus(root):
+    counts = {}
+    for node in root.iter("node"):
+        package = node.get("package", "")
+        if re.fullmatch(r"[a-zA-Z0-9._]{1,120}", package):
+            counts[package] = counts.get(package, 0) + 1
+    window = ui.adb("shell", "dumpsys", "window").decode("utf-8", "replace")
+    activity = ui.adb("shell", "dumpsys", "activity", "activities").decode("utf-8", "replace")
+    def components(lines, markers):
+        return sorted(set(match.group(0) for line in lines.splitlines() if any(key in line for key in markers)
+                          for match in re.finditer(r"[a-zA-Z0-9._]{1,120}/[a-zA-Z0-9._$]{1,150}", line)))[:5]
+    alive = ui.adb("shell", "pidof " + ui.PACKAGE + " || true").decode().split()
+    return {"node_counts": dict(sorted(counts.items())[:12]), "app_process_alive": any(s.isdecimal() for s in alive),
+            "focused_components": components(window, ("mCurrentFocus", "mFocusedApp")),
+            "resumed_components": components(activity, ("mResumedActivity", "topResumedActivity"))}
+
+def enter_profile():
+    root = ui.wait_for(ui.home, seconds=60, context="confirmed offline Home after restart")
+    center = ui.point(root, "Профиль")
+    if center is None:
+        raise AssertionError("Profile not safely tappable")
+    parents = {child: parent for parent in root.iter() for child in parent}
+    targets = set()
+    for node in root.iter("node"):
+        if node.get("package") != ui.PACKAGE or "Профиль" not in (node.get("text"), node.get("content-desc")):
+            continue
+        while node is not None and node.get("package") == ui.PACKAGE:
+            if node.get("clickable") == "true" and node.get("enabled") == "true":
+                bounds = node.get("bounds", "")
+                if re.fullmatch(r"\[\d+,\d+\]\[\d+,\d+\]", bounds):
+                    targets.add(bounds)
+                break
+            node = parents.get(node)
+    if len(targets) != 1:
+        raise AssertionError("Profile bounds not unique")
+    before = safe_focus(root)
+    results["profile_before"] = {**before, "target_bounds": next(iter(targets)), "tap_midpoint": center}
+    if not any(c.startswith(ui.PACKAGE + "/") for c in before["focused_components"] + before["resumed_components"]):
+        raise AssertionError("DALVETER is not the observed foreground activity")
+    ui.adb("shell", "input", "tap", *map(str, center))
+    samples = results["profile_after"] = []
+    def profile_seen(tree):
+        if len(samples) < 6:
+            samples.append(safe_focus(tree))
+        return ui.theme(tree, False)
+    final = ui.wait_for(profile_seen, seconds=45, context="Profile theme marker after one tap")
+    results["profile_confirmed"] = safe_focus(final)
+    record("profile")
+
 def reveal(label):
     for _ in range(10):
         root = ui.wait_for(lambda tree: bool(ui.labels(tree)), seconds=15)
@@ -82,7 +131,11 @@ def run():
     ui.wait_for(lambda root: guest in ui.labels(root), seconds=120, context="fresh guest")
     ui.tap(guest)
     ui.wait_for(ui.home, seconds=80)
-    ui.tap("Профиль")
+    restarted = ui.navigate_home()
+    if not ui.home(restarted):
+        raise AssertionError("Offline restart did not reach Home")
+    record("offline_restart_home")
+    enter_profile()
     reveal("Резервное копирование")
     ui.tap("Резервное копирование")
     root = ui.wait_for(lambda r: "Создать копию" in ui.labels(r), seconds=50, context="backup screen")
