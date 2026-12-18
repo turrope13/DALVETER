@@ -1,3 +1,8 @@
+## Проверенная база №058
+
+- Exact `a533d0f48f2bba29c43b21c77786cac932d1add9` [#382](https://github.com/turrope13/DALVETER/pull/382): [CI](https://github.com/turrope13/DALVETER/actions/runs/50207214620) 1644 PASS / 1 SKIP.
+- №059 `3ef561962c5d09287c6b15ee590e395a5800d288` [#387](https://github.com/turrope13/DALVETER/pull/387), [CI](https://github.com/turrope13/DALVETER/actions/runs/50208708707) pending. Точные доноры #383 и #386. #385 отдельный до проверки.
+
 ## №058 после целевой проверки рендерера
 
 - Exact `a533d0f48f2bba29c43b21c77786cac932d1add9`, [общий CI](https://github.com/turrope13/DALVETER/actions/runs/50207214620) pending. После обеих PASS проверить #383 как отдельный продуктовый донор для №059. Legacy CI fail не скрывать.
