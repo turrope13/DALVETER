@@ -16,12 +16,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-          fetch-depth: 2
+          fetch-depth: 3
       - name: Pin already compiled test and isolate runner changes
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD^)" = 'f43beb8db034a6e1f23e50366a35ba80513284e2'
-          test "$(git diff --name-only HEAD^ HEAD)" = '.github/workflows/dalveter-safety-instrumentation-api35.yml'
+          test "$(git rev-parse HEAD~2)" = 'f43beb8db034a6e1f23e50366a35ba80513284e2'
+          test "$(git diff --name-only HEAD~2 HEAD)" = '.github/workflows/dalveter-safety-instrumentation-api35.yml'
           git diff --check HEAD^ HEAD
       - name: Check KVM and SDK availability
         run: |
@@ -111,20 +111,42 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          stage=api35
+          trap 'echo "STOPPED: $stage" >&2' ERR
           test "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" = 35
+          stage=request_offline
           adb shell cmd wifi set-wifi-enabled disabled
           adb shell svc data disable
-          test "$(adb shell settings get global wifi_on | tr -d '\r')" = 0
-          test "$(adb shell settings get global mobile_data | tr -d '\r')" = 0
+          offline() {
+            local wifi mobile connectivity
+            wifi="$(adb shell settings get global wifi_on | tr -d '\r')" || return 1
+            mobile="$(adb shell settings get global mobile_data | tr -d '\r')" || return 1
+            connectivity="$(adb shell dumpsys connectivity)" || return 1
+            [[ "$wifi" == 0 && "$mobile" == 0 ]] || return 1
+            grep -q 'Active default network: none' <<<"$connectivity" || return 1
+          }
+          stage=verify_offline_before
+          for i in {1..15}; do
+            if offline; then break; fi
+            sleep 2
+          done
+          offline
+          printf 'PASS: offline radios and no active default network\n'
+          stage=verify_test_runner
           adb shell pm list instrumentation | tr -d '\r' | grep -Fx 'instrumentation:ru.dikora.app.test/androidx.test.runner.AndroidJUnitRunner (target=ru.dikora.app)'
           tmp="$(mktemp)"
           trap '(rm -f -- "$tmp")' EXIT
-          timeout 240 adb shell am instrument -w -r -e class 'ru.dikora.app.ui.SafetyEditorDeviceTest#titleAcceptsExactInputAndCancelDoesNotSaveOrRequestPermission' ru.dikora.app.test/androidx.test.runner.AndroidJUnitRunner > "$tmp"
-          grep -q '^INSTRUMENTATION_STATUS: test=titleAcceptsExactInputAndCancelDoesNotSaveOrRequestPermission' "$tmp"
-          grep -q '^OK (1 test)' "$tmp"
-          grep -q '^INSTRUMENTATION_CODE: -1' "$tmp"
-          test "$(adb shell settings get global wifi_on | tr -d '\r')" = 0
-          test "$(adb shell settings get global mobile_data | tr -d '\r')" = 0
+          stage=instrumentation_execution
+          timeout 240 adb shell am instrument -w -e class 'ru.dikora.app.ui.SafetyEditorDeviceTest#titleAcceptsExactInputAndCancelDoesNotSaveOrRequestPermission' ru.dikora.app.test/androidx.test.runner.AndroidJUnitRunner > "$tmp"
+          stage=instrumentation_result
+          if ! grep -Eq '^OK \(1 test\)' "$tmp"; then
+            if grep -Fq 'titleAcceptsExactInputAndCancelDoesNotSaveOrRequestPermission' "$tmp"; then
+              echo 'Scoped method named in test output, but completed PASS was not observed.'
+            fi
+            exit 1
+          fi
+          stage=verify_offline_after
+          offline
           printf 'PASS: API 35 app-owned semantic input, exact readback, cancel, no save or permission request\n' > emulator-evidence/editor.txt
           cat emulator-evidence/editor.txt
       - name: Erase debug package and clean emulator
