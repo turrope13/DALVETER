@@ -23,24 +23,80 @@ def record(k, v):
     (OUT / "checks.json").write_text(json.dumps(results, indent=2, ensure_ascii=False))
     print(k, v, flush=True)
 
+def offline_sample():
+    settings = {key: ui.adb("shell", "settings", "get", "global", key).decode().strip()
+                for key in ("airplane_mode_on", "wifi_on", "mobile_data")}
+    state = ui.adb("shell", "dumpsys", "connectivity").decode("utf-8", "replace")
+    defaults = re.findall(r"^[ \t]*Active default network:[ \t]*([^\r\n]*?)[ \t]*\r?$", state, re.MULTILINE)
+    settings["unique_no_active_default_network"] = [s.strip() for s in defaults] == ["none"]
+    return settings
+
 def offline():
-    actual = {k: ui.adb("shell", "settings", "get", "global", k).decode().strip()
-              for k in ("airplane_mode_on", "wifi_on", "mobile_data")}
-    assert actual == {"airplane_mode_on":"1", "wifi_on":"0", "mobile_data":"0"}, "Radios not disabled"
-    connectivity = ui.adb("shell", "dumpsys", "connectivity").decode("utf-8", "replace")
-    assert re.search(r"Active default network:\s*(?:none|null)\s*(?:\r?\n|$)", connectivity, re.I), "Default network still present or cannot prove offline"
-    return actual
+    deadline = time.monotonic() + 40
+    consecutive = []
+    observed = None
+    while time.monotonic() < deadline:
+        observed = offline_sample()
+        okay = (observed["airplane_mode_on"] == "1" and observed["wifi_on"] == "0"
+                and observed["unique_no_active_default_network"])
+        consecutive = consecutive + [observed] if okay else []
+        if len(consecutive) == 2:
+            return consecutive
+        time.sleep(2)
+    record("last_offline_sample", observed)
+    raise AssertionError("Effective offline state could not be verified twice")
+
+def enforce_offline():
+    ui.adb("shell", "cmd", "connectivity", "airplane-mode", "enable")
+    ui.adb("shell", "svc", "wifi", "disable")
+    ui.adb("shell", "svc", "data", "disable")
+    record("offline_before_install", offline())
+
+DOCS_PACKAGES = {"com.android.documentsui", "com.google.android.documentsui"}
+
+def focused(expected):
+    window = ui.adb("shell", "dumpsys", "window").decode("utf-8", "replace")
+    packages = {m.group(1) for line in window.splitlines() if "mCurrentFocus" in line
+                for m in re.finditer(r"([a-zA-Z0-9._]{1,120})/[a-zA-Z0-9._$]{1,150}", line)}
+    if len(packages) != 1 or not packages <= expected:
+        raise AssertionError("Wrong or ambiguous foreground window")
+    return next(iter(packages))
+
+def app_tap(label):
+    root = ui.wait_for(lambda tree: ui.point(tree, label) is not None, 25, "product clickable node")
+    coords = ui.point(root, label)
+    assert coords is not None
+    focused({APK_PACKAGE})
+    ui.adb("shell", "input", "tap", *map(str, coords))
+
+def scroll_catalog():
+    root = ui.wait_for(lambda tree: "Локальный каталог карт" in ui.labels(tree),
+                       15, "own catalog window before scroll")
+    candidates = set()
+    for node in root.iter("node"):
+        if node.get("package") != APK_PACKAGE or node.get("scrollable") != "true":
+            continue
+        m = re.fullmatch(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", node.get("bounds", ""))
+        if m:
+            x,y,X,Y = map(int,m.groups())
+            if 0 <= x < X <= 720 and 0 <= y < Y <= 1280 and Y-y >= 100:
+                candidates.add((x,y,X,Y))
+    assert len(candidates) == 1, "Catalog scrollable viewport missing or ambiguous; no gesture"
+    x,y,X,Y = candidates.pop()
+    mid=(x+X)//2
+    focused({APK_PACKAGE})
+    ui.adb("shell", "input", "swipe", str(mid), str(y+3*(Y-y)//4), str(mid), str(y+(Y-y)//3), "420")
 
 def tap_picker(label):
     def locate(root):
         candidates = set()
         parents = {child:parent for parent in root.iter() for child in parent}
         for node in root.iter("node"):
-            if not node.get("package", "").endswith("documentsui"):
+            if not node.get("package", "") in DOCS_PACKAGES:
                 continue
             if label not in (node.get("text"),node.get("content-desc")):
                 continue
-            while node is not None and node.get("package","").endswith("documentsui"):
+            while node is not None and node.get("package","") in DOCS_PACKAGES:
                 if node.get("clickable") == node.get("enabled") == "true":
                     m = re.fullmatch(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", node.get("bounds",""))
                     if m:
@@ -51,15 +107,16 @@ def tap_picker(label):
         assert len(candidates) <= 1, "Ambiguous DocumentsUI target"
         return next(iter(candidates),None)
     t = ui.wait_for(lambda root: locate(root) is not None, 25, "DocumentsUI target")
+    focused(DOCS_PACKAGES)
     ui.adb("shell","input","tap",*map(str,locate(t)))
 
 def dismiss_intro():
     ui.launch()
     guest = "Продолжить как гость"
     ui.wait_for(lambda root: guest in ui.labels(root), 70, "clean guest welcome")
-    ui.tap(guest)
+    app_tap(guest)
     ui.wait_for(ui.home, 45, "guest home")
-    ui.tap("Карта")
+    app_tap("Карта")
     ui.wait_for(lambda root: "Карты и офлайн" in ui.labels(root), 45, "product map")
 
 def assert_catalog_active(expected):
@@ -151,6 +208,7 @@ def has_geometry(stats):
 def get_frame(name, expect):
     deadline=time.monotonic()+40
     while time.monotonic()<deadline:
+        focused({APK_PACKAGE})
         data=ui.adb("exec-out","screencap","-p")
         stats=png_pixels(data)
         if has_geometry(stats)==expect:
@@ -169,9 +227,9 @@ def main(expected):
     ui.wait_for(lambda root:any("Сначала импортируйте, проверьте и активируйте" in v for v in ui.labels(root)),35,"unselected basemap viewport")
     get_frame("00-without-map",False)
     stage="saf"
-    ui.tap("Карты и офлайн")
+    app_tap("Карты и офлайн")
     ui.wait_for(lambda root:"Локальный каталог карт" in ui.labels(root),30)
-    ui.tap("Импорт .map")
+    app_tap("Импорт .map")
     # Use the system DocumentsUI only. Fail closed if its expected roots are absent.
     tap_picker("Show roots")
     tap_picker("Downloads")
@@ -188,22 +246,22 @@ def main(expected):
             ui.wait_for(preview,18,"parsed Mapsforge header and selectable card")
             break
         except AssertionError:
-            ui.adb("shell","input","swipe","360","880","360","430","500")
+            scroll_catalog()
     else:
         raise AssertionError("Import/header confirmation not obtained; no activation")
     record("saf_header_v5",True)
-    ui.tap("Выбрать")
+    app_tap("Выбрать")
     ui.wait_for(lambda root: "Переключить офлайн-карту?" in ui.labels(root),25)
-    ui.tap("Переключить")
+    app_tap("Переключить")
     ui.wait_for(lambda root: "Используется" in ui.labels(root),25)
     mid=assert_catalog_active(expected)
     record("active_fixture",{"id":mid,"sha256":expected})
-    ui.tap("Готово")
+    app_tap("Готово")
     stage="render-z14"
     z14=await_camera(mid,14)
     frame14=get_frame("14-ready",True)
     stage="render-z15"
-    ui.tap("Приблизить")
+    app_tap("Приблизить")
     z15=await_camera(mid,15)
     assert z14 != z15 and abs(z14[0]-z15[0])<.001 and abs(z14[1]-z15[1])<.001
     frame15=get_frame("15-ready",True)
@@ -212,15 +270,16 @@ def main(expected):
     assert 1.55 <= ratio <= 2.45 and shift >= 12, "Same/stale, wrongly centered or clipped raster"
     record("zoom_geometry",{"zoom_before":14,"zoom_after":15,"water_width_ratio":round(ratio,3),"east_shift":round(shift,2)})
     stage="attribution"
-    ui.tap("Слои карты")
+    app_tap("Слои карты")
     ui.wait_for(lambda root:any("DALVETER synthetic fixture" in v and "Источник:" in v for v in ui.labels(root)),20)
-    ui.tap("Готово")
+    app_tap("Готово")
     record("attribution",True)
     stage="offline-restart"
+    record("offline_before_restart",offline())
     ui.adb("shell","am","force-stop",APK_PACKAGE)
     ui.launch()
     ui.wait_for(ui.home,45)
-    ui.tap("Карта")
+    app_tap("Карта")
     assert assert_catalog_active(expected)==mid
     await_camera(mid,15)
     get_frame("15-restart",True)
@@ -228,7 +287,11 @@ def main(expected):
 
 if __name__=="__main__":
     try:
-        main(sys.argv[1])
+        if sys.argv[1] == "--enforce-offline":
+            stage = "offline-gate"
+            enforce_offline()
+        else:
+            main(sys.argv[1])
     except (AssertionError, KeyError, ValueError, OSError, subprocess.SubprocessError, ET.ParseError) as error:
         # Only the stage and exception class leave the runner, not dumps/labels/URI.
         record("failure",{"stage":stage,"type":type(error).__name__})

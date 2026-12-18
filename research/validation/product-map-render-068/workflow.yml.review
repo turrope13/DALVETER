@@ -16,15 +16,15 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-          fetch-depth: 4
+          fetch-depth: 8
       - name: Guard exact app baseline and fixture-only diagnostic
         shell: bash
         run: |
           set -euo pipefail
-          git rev-parse HEAD~3 | grep -Fx '5ff1e934996712b07248fb018af50e535a16e968'
-          [ -z "$(git diff --name-only HEAD~3 HEAD | grep -Ev '^(research/synthetic-mapsforge/|research/validation/product-map-render-068/|\.github/workflows/dalveter-product-map-render-068\.yml$)' || true)" ]
+          git merge-base --is-ancestor '5ff1e934996712b07248fb018af50e535a16e968' HEAD
+          [ -z "$(git diff --name-only '5ff1e934996712b07248fb018af50e535a16e968' HEAD | grep -Ev '^(research/synthetic-mapsforge/|research/validation/product-map-render-068/|\.github/workflows/dalveter-product-map-render-068\.yml$)' || true)" ]
           mkdir -p product-map-evidence
-          git rev-parse HEAD~3 > product-map-evidence/source.txt
+          printf '%s\n' '5ff1e934996712b07248fb018af50e535a16e968' > product-map-evidence/source.txt
           python3 -c 'import ast,pathlib; ast.parse(pathlib.Path("research/validation/product-map-render-068/product_map_probe.py").read_text())'
       - name: Make own Mapsforge fixture from pinned Central libraries
         timeout-minutes: 6
@@ -90,6 +90,17 @@ jobs:
           test -s "$apk"
           [[ "$(find app/build/outputs/apk -type f -name '*.apk' | wc -l)" == 1 ]]
           sha256sum "$apk" | cut -d' ' -f1 > product-map-evidence/debug-apk-sha256.txt
+          analyzer="$(dirname "$SDK_MANAGER")/apkanalyzer"
+          signer="$ANDROID_HOME/build-tools/35.0.0/apksigner"
+          test -x "$analyzer" && test -x "$signer"
+          "$analyzer" manifest application-id "$apk" | grep -Fx 'ru.dikora.app'
+          {
+            "$analyzer" manifest application-id "$apk"
+            "$analyzer" manifest version-code "$apk"
+            "$analyzer" manifest version-name "$apk"
+            "$analyzer" manifest min-sdk "$apk"
+            "$signer" verify --print-certs "$apk" | grep -E '^Signer #[0-9]+ certificate SHA-256 digest: [0-9a-f]{64}$'
+          } > product-map-evidence/debug-package-meta.txt
       - name: Boot API35 once; take radios and default network offline before app UI
         timeout-minutes: 8
         shell: bash
@@ -115,10 +126,10 @@ jobs:
           adb shell settings put global window_animation_scale 0
           adb shell settings put global transition_animation_scale 0
           adb shell settings put global animator_duration_scale 0
-          PYTHONPATH=scripts/ci python3 -c 'import emulator_smoke as ui; ui.OUT.mkdir(exist_ok=True); ui.configure_offline()'
-          PYTHONPATH=scripts/ci:research/validation/product-map-render-068/ python3 -c 'import product_map_probe as probe; print(probe.offline())'
+          PYTHONPATH=scripts/ci python3 'research/validation/product-map-render-068/product_map_probe.py' --enforce-offline
           if adb shell pm path ru.dikora.app | grep -q '^package:'; then echo 'Emulator is not clean'; exit 1; fi
           adb install app/build/outputs/apk/debug/app-debug.apk
+          touch "$RUNNER_TEMP/product-map-installed"
           fixture="$RUNNER_TEMP/mapsforge-product"
           dest=/sdcard/Download/DALVETER_SYNTHETIC_068.map
           adb shell mkdir -p /sdcard/Download
@@ -132,29 +143,55 @@ jobs:
         run: |
           set -euo pipefail
           PYTHONPATH=scripts/ci python3 'research/validation/product-map-render-068/product_map_probe.py' "$(cat "$RUNNER_TEMP/mapsforge-product/sha.txt")"
-      - name: Erase temporary packages and binary fixture, always
+      - name: Erase and verify local package and map files before shutdown
         if: always()
         shell: bash
         run: |
           set -euo pipefail
-          timeout 10 adb shell rm -f /sdcard/Download/DALVETER_SYNTHETIC_068.map || true
-          timeout 15 adb emu kill || true
-          rm -rf "$RUNNER_TEMP/product-map-avd"
-          rm -f "$RUNNER_TEMP/mapsforge-product/DALVETER_SYNTHETIC_068.map"
-          if [[ -d app/build ]]; then
-            find app/build -type f \( -name '*.apk' -o -name '*.aab' \) -delete
-            test -z "$(find app/build -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
-          fi
-          test ! -f "$RUNNER_TEMP/mapsforge-product/DALVETER_SYNTHETIC_068.map"
           mkdir -p product-map-evidence
-          echo 'No local APK/AAB or synthetic binary map remain' > product-map-evidence/cleanup.txt
+          roots=("$GITHUB_WORKSPACE")
+          if [[ -d "$RUNNER_TEMP/mapsforge-product" ]]; then roots+=("$RUNNER_TEMP/mapsforge-product"); fi
+          find "${roots[@]}" -type f \( -name '*.apk' -o -name '*.aab' -o -name 'DALVETER_SYNTHETIC_068.map' \) -delete
+          test -z "$(find "${roots[@]}" -type f \( -name '*.apk' -o -name '*.aab' -o -name '*.map' \) -print)"
+          echo 'No APK/AAB or synthetic binary map in workspace or fixture directory' > product-map-evidence/cleanup.txt
+      - name: Clean disposable guest and transfer, then shut down the AVD
+        if: always()
+        timeout-minutes: 2
+        shell: bash
+        run: |
+          set -uo pipefail
+          mkdir -p product-map-evidence
+          cleanup=0
+          if [[ "$(timeout 10 adb get-state 2>/dev/null || true)" == device ]]; then
+            transfer=/sdcard/Download/DALVETER_SYNTHETIC_068.map
+            timeout 12 adb shell rm -f "$transfer" && timeout 12 adb shell test ! -f "$transfer" || cleanup=1
+            if [[ -f "$RUNNER_TEMP/product-map-installed" ]]; then
+              timeout 15 adb uninstall ru.dikora.app | grep -qx Success || cleanup=1
+            fi
+          elif [[ -f "$RUNNER_TEMP/product-map-installed" ]]; then
+            cleanup=1
+          fi
+          printf 'Guest package and transfer cleanup result: %s\n' "$cleanup" > product-map-evidence/guest-cleanup.txt
+          timeout 15 adb emu kill || true
+          timeout 35 rm -rf "$RUNNER_TEMP/product-map-avd" || cleanup=1
+          exit "$cleanup"
       - name: Upload only synthetic window screenshots and fixed summaries
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: dalveter-068-synthetic-product-map
           path: |
-            product-map-evidence/*.json
-            product-map-evidence/*.png
-            product-map-evidence/*.txt
+            product-map-evidence/checks.json
+            product-map-evidence/00-without-map.png
+            product-map-evidence/14-ready.png
+            product-map-evidence/15-ready.png
+            product-map-evidence/15-restart.png
+            product-map-evidence/source.txt
+            product-map-evidence/api.txt
+            product-map-evidence/fixture.txt
+            product-map-evidence/debug-task-graph.txt
+            product-map-evidence/debug-apk-sha256.txt
+            product-map-evidence/debug-package-meta.txt
+            product-map-evidence/cleanup.txt
+            product-map-evidence/guest-cleanup.txt
           retention-days: 3
