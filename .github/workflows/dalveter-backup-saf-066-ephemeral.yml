@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-          fetch-depth: 8
+          fetch-depth: 16
       - name: Confirm pinned source parent
         run: |
           set -euo pipefail
@@ -113,7 +113,7 @@ jobs:
           adb install app/build/outputs/apk/debug/app-debug.apk | tee emulator-evidence/install.txt
           grep -Fx 'Success' emulator-evidence/install.txt
           adb shell getprop ro.build.version.sdk > emulator-evidence/api.txt
-      - name: Verify offline backup preview and two real SAF cancellations
+      - name: Verify offline Profile focus, backup review and real SAF cancellation
         timeout-minutes: 10
         run: python3 scripts/ci/backup_cancel_066_emulator.py
       - name: Independently erase and verify no workspace packages
