@@ -79,6 +79,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -221,7 +222,9 @@ fun PlannerScreen(
     var deletingPlan by remember { mutableStateOf<PlannerPlan?>(null) }
     var startingPlan by remember { mutableStateOf<PlannerPlan?>(null) }
     var checklistEditor by remember { mutableStateOf<Pair<String, PlannerChecklistEntry>?>(null) }
-    var creatingChecklistDraft by rememberSaveable { mutableStateOf<ArrayList<String>?>(null) }
+    var creatingChecklistDraft by rememberSaveable(stateSaver = checklistStringListSaver) {
+        mutableStateOf<List<String>>(emptyList())
+    }
     var deletingChecklistEntry by remember { mutableStateOf<Pair<String, PlannerChecklistEntry>?>(null) }
     var typeFilter by rememberSaveable { mutableStateOf<PlannerTripType?>(null) }
     var statusFilter by rememberSaveable { mutableStateOf<PlannerStatus?>(null) }
@@ -757,7 +760,7 @@ fun PlannerScreen(
             onSaveResources = { profile, expected -> mutate({ repository.setResourceProfile(plan.id, profile, expected).getOrThrow() }) },
             onStart = { startingPlan = plan },
             onDelete = { deletingPlan = plan },
-            onAddEntry = { kind -> creatingChecklistDraft = arrayListOf(plan.id, kind.name, UUID.randomUUID().toString()) },
+            onAddEntry = { kind -> creatingChecklistDraft = listOf(plan.id, kind.name, UUID.randomUUID().toString()) },
             onToggleEntry = { entry, checked -> mutate({ repository.setChecklistCompleted(plan.id, entry.id, checked, entry).getOrThrow() }) },
             onEditEntry = { checklistEditor = plan.id to it },
             onDeleteEntry = { deletingChecklistEntry = plan.id to it },
@@ -781,13 +784,13 @@ fun PlannerScreen(
             }
         )
     }
-    creatingChecklistDraft?.takeIf { it.size == 3 }?.let { (ownerId, kindName, creationId) ->
+    creatingChecklistDraft.takeIf { it.size == 3 }?.let { (ownerId, kindName, creationId) ->
         val kind = PlannerChecklistKind.entries.singleOrNull { it.name == kindName }
         if (kind != null && currentPlans.count { it.id == ownerId } == 1) {
             androidx.compose.runtime.key(creationId) {
-                ChecklistEntryDialog(null, kind, onDismiss = { creatingChecklistDraft = null }) { title ->
+                ChecklistEntryDialog(null, kind, onDismiss = { creatingChecklistDraft = emptyList() }) { title ->
                     mutate({ repository.addChecklistEntry(ownerId, title, kind, creationId).getOrThrow() }) {
-                        creatingChecklistDraft = null
+                        creatingChecklistDraft = emptyList()
                     }
                 }
             }
@@ -1737,11 +1740,18 @@ internal fun PlannerKitLinkEditor(
     }
 }
 
+private val checklistStringListSaver = listSaver<List<String>, String>(
+    save = { it },
+    restore = { it.toList() }
+)
+
 @Composable
 private fun ChecklistEntryDialog(initial: PlannerChecklistEntry?, kind: PlannerChecklistKind, onDismiss: () -> Unit, onSave: (String) -> Unit) {
     val maxDraftLength = 1024
     // Only new titles go into the Activity Bundle. Existing titles remain readable.
-    var savedDraft by rememberSaveable { mutableStateOf(arrayListOf("", "accepted")) }
+    var savedDraft by rememberSaveable(stateSaver = checklistStringListSaver) {
+        mutableStateOf(listOf("", "accepted"))
+    }
     var editedTitle by remember(initial?.id) { mutableStateOf(initial?.title.orEmpty()) }
     val newTitle = savedDraft[0]
     val inputRejected = initial == null && savedDraft[1] == "rejected"
@@ -1755,9 +1765,9 @@ private fun ChecklistEntryDialog(initial: PlannerChecklistEntry?, kind: PlannerC
                 onValueChange = { input ->
                     if (initial != null) editedTitle = input
                     else if (input.length > maxDraftLength) {
-                        savedDraft = arrayListOf(newTitle, "rejected")
+                        savedDraft = listOf(newTitle, "rejected")
                     } else if (input != newTitle) {
-                        savedDraft = arrayListOf(input, "accepted")
+                        savedDraft = listOf(input, "accepted")
                     }
                 },
                 label = { Text("Название") },
