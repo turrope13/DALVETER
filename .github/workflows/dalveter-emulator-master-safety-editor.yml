@@ -1,7 +1,7 @@
 name: DALVETER Master Safety editor observability Android 35
 on:
   push:
-    branches: [validation/emulator-master-safety-editor-20261218]
+    branches: [validation/dot-safety-editor-geometry-20261218]
     paths: ['.github/workflows/dalveter-emulator-master-safety-editor.yml']
 permissions:
   contents: read
@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   emulator:
-    if: github.repository == 'turrope13/DALVETER' && github.ref == 'refs/heads/validation/emulator-master-safety-editor-20261218' && github.event_name == 'push'
+    if: github.repository == 'turrope13/DALVETER' && github.ref == 'refs/heads/validation/dot-safety-editor-geometry-20261218' && github.event_name == 'push'
     runs-on: ubuntu-24.04
     timeout-minutes: 38
     env:
@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-          fetch-depth: 3
+          fetch-depth: 4
       - name: Confirm exact integration source and isolated harness paths
         shell: bash
         run: |
