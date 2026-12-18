@@ -8,9 +8,20 @@ internal enum class RestoreStartupDecision {
     NO_PENDING_OPERATION, PREPARATION_INTERRUPTED, RECOVERY_REQUIRED, JOURNAL_UNREADABLE
 }
 
+internal enum class RestoreJournalProblem(val userMessage: String) {
+    CONFLICTING_RECORDS("Найдены конфликтующие записи журнала восстановления. Не удаляйте файлы; повторная проверка не меняет данные."),
+    UNCOMMITTED_RECORD("Запись журнала восстановления не была завершена. Не удаляйте файлы, пока состояние не проверено."),
+    INVALID_RECORD("Запись журнала восстановления повреждена или имеет неподдерживаемый формат."),
+    READ_FAILED("Не удалось прочитать журнал восстановления. Проверьте доступность локального хранилища и повторите проверку.")
+}
+
+internal class RestoreJournalReadException(val problem: RestoreJournalProblem, detail: String, cause: Throwable? = null) :
+    IOException(detail, cause)
+
 internal data class RestoreStartupAssessment(
     val decision: RestoreStartupDecision,
-    val record: RestoreOperationJournal.Record? = null
+    val record: RestoreOperationJournal.Record? = null,
+    val problem: RestoreJournalProblem? = null
 )
 
 internal object RestoreStartupPolicy {
@@ -19,10 +30,12 @@ internal object RestoreStartupPolicy {
     fun inspect(journal: RestoreOperationJournal): RestoreStartupAssessment = try {
         val record = journal.read()
         RestoreStartupAssessment(classify(record?.state), record)
-    } catch (e: IOException) {
-        RestoreStartupAssessment(RestoreStartupDecision.JOURNAL_UNREADABLE)
-    } catch (e: SecurityException) {
-        RestoreStartupAssessment(RestoreStartupDecision.JOURNAL_UNREADABLE)
+    } catch (e: RestoreJournalReadException) {
+        RestoreStartupAssessment(RestoreStartupDecision.JOURNAL_UNREADABLE, problem = e.problem)
+    } catch (_: IOException) {
+        RestoreStartupAssessment(RestoreStartupDecision.JOURNAL_UNREADABLE, problem = RestoreJournalProblem.READ_FAILED)
+    } catch (_: SecurityException) {
+        RestoreStartupAssessment(RestoreStartupDecision.JOURNAL_UNREADABLE, problem = RestoreJournalProblem.READ_FAILED)
     }
 
     // Only call from the startup gate, before live repositories are opened.

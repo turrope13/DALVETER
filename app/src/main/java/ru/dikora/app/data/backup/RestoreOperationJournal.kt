@@ -32,10 +32,10 @@ internal class RestoreOperationJournal(private val directory: File) {
         val root = directory.toPath()
         val paths = inspectRestoreJournalPaths(root)
         if (paths.base && paths.backup) {
-            throw IOException("Conflicting restore journal records")
+            throw RestoreJournalReadException(RestoreJournalProblem.CONFLICTING_RECORDS, "Conflicting restore journal records")
         }
         if (!paths.base && !paths.backup && paths.pending) {
-            throw IOException("Uncommitted restore journal")
+            throw RestoreJournalReadException(RestoreJournalProblem.UNCOMMITTED_RECORD, "Uncommitted restore journal")
         }
 
         // AtomicFile.openRead() can rename a legacy backup and delete a pending write.
@@ -54,17 +54,17 @@ internal class RestoreOperationJournal(private val directory: File) {
                 if (count == 0) throw IOException("Journal read stalled")
                 size += count
             }
-            if (size > 256) throw IOException("Journal too large")
+            if (size > 256) throw RestoreJournalReadException(RestoreJournalProblem.INVALID_RECORD, "Journal too large")
             buffer.copyOf(size)
         }
         val fields = bytes.toString(Charsets.UTF_8).split('|')
-        if (fields.size != 3 || fields[0] != "1") throw IOException("Invalid restore journal")
+        if (fields.size != 3 || fields[0] != "1") throw RestoreJournalReadException(RestoreJournalProblem.INVALID_RECORD, "Invalid restore journal")
         return try {
             val id = UUID.fromString(fields[1])
-            if (id.toString() != fields[1]) throw IOException("Noncanonical restore identifier")
+            if (id.toString() != fields[1]) throw RestoreJournalReadException(RestoreJournalProblem.INVALID_RECORD, "Noncanonical restore identifier")
             Record(id, RestoreJournalPhase.valueOf(fields[2]))
         } catch (e: IllegalArgumentException) {
-            throw IOException("Invalid restore journal", e)
+            throw RestoreJournalReadException(RestoreJournalProblem.INVALID_RECORD, "Invalid restore journal", e)
         }
     }
 
