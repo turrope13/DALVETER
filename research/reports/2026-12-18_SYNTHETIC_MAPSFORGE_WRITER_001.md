@@ -1,0 +1,12 @@
+# Оригинальная синтетическая карта Mapsforge: запись и чтение
+
+[Черновик #409](https://github.com/turrope13/DALVETER/pull/409), база №066 `2f8e4a906f6923b7867f5abc5ce80ee7bcafa6c6`, точный запуск `ec8fc7dc0c5292baba24a52ef3bf0152dbba0d34`. Изменений продуктового кода нет. XML с искусственными вершинами в океане: фон `landuse=grass`, ломаный западный `highway=motorway`, восточный полигон `natural=water`. Ничьи геоданные или готовые бинарники не копировались.
+
+[Официальный код Mapsforge](https://github.com/mapsforge/mapsforge/commit/4f81014aa238797c5c0999234da1b462bcf75b7c), [Mapsforge Writer на Maven Central](https://central.sonatype.com/artifact/org.mapsforge/mapsforge-map-writer/0.25.0), [Reader](https://central.sonatype.com/artifact/org.mapsforge/mapsforge-map-reader/0.25.0), [Osmosis XML 0.47](https://github.com/openstreetmap/osmosis/tree/0.47/osmosis-xml). Использованы Writer/Reader 0.25.0 и Osmosis 0.47 через Maven Central с проверкой опубликованных checksum, прямой вызов Java, pinned Maven dependency plugin 3.8.1. Лицензия Mapsforge по Maven POM — LGPL; библиотека/архивы отдельно не распространяются. Новый XML и обвязка написаны для лаборатории.
+
+[Лог 50233592968/job 154929161156](https://github.com/turrope13/DALVETER/actions/runs/50233592968/job/154929161156):
+- **PASS Maven download, Java compile, фактическая генерация и чтение**. Файл 490 байт, SHA-256 `6e86d2a4f6a302a587a6fc1c32635aaa2adfcd36fbe5ebf178b791c22d71eafe`, точный экземпляр этой прогонки; writer добавляет время, не заявляем побитовую повторяемость.
+- **PASS заголовок**: формат 5, центр (0, −145), стартовый zoom 14, диапазон 14–15, bbox `-0.012,-145.012,0.012,-144.988`.
+- **PASS геометрия на z14 и z15**: по 8 возвращённых способов (геометрия может повторяться по плиткам), подтверждены трава, западная дорога, восточная вода; плитка вне bbox не поддерживается. Покрытые плитки z14 [1592,8191]–[1593,8192], z15 [3184,16382]–[3186,16385]. Это материал для последующей проверки различимых пикселей, не доказательство рендеринга.
+- **FAIL завершение**: после PASS Java не завершился в пределах 90 секунд, timeout exit 124; причина не доказана. Полный CI не зелёный. Следующий разрешённый прогон может снять stack dump после readback или явно закрыть только лабораторный standalone JVM после всех успешных проверок.
+- **PASS очистка**: временный .map удалён, не выгружался. APK/AAB, Android/SAF, графический рендер, emulator — **NOT_RUN**. 0 ₽. Дополнительного запуска не было.
