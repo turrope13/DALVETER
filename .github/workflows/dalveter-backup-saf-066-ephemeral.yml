@@ -18,12 +18,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-          fetch-depth: 4
+          fetch-depth: 8
       - name: Confirm pinned source parent
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD^^^)" = '2f8e4a906f6923b7867f5abc5ce80ee7bcafa6c6'
-          diff -u <(printf '%s\n' '.github/workflows/dalveter-backup-saf-066-ephemeral.yml' 'scripts/ci/backup_cancel_066_emulator.py') <(git diff --name-only HEAD^^^ HEAD)
+          verified='2f8e4a906f6923b7867f5abc5ce80ee7bcafa6c6'
+          git merge-base --is-ancestor "$verified" HEAD
+          diff -u <(printf '%s\n' '.github/workflows/dalveter-backup-saf-066-ephemeral.yml' 'research/reports/2026-12-18_ANDROID35_BACKUP_SAF_CANCEL_066.md' 'scripts/ci/backup_cancel_066_emulator.py') <(git diff --name-only "$verified" HEAD)
       - name: Test UI selector logic
         run: python3 -m unittest discover -s scripts/ci -p test_emulator_smoke.py -v
       - name: Check KVM and SDK availability
@@ -82,7 +83,7 @@ jobs:
           "$bt/apksigner" verify --print-certs "$apk" | grep -E '^Signer #1 certificate (DN|SHA-256 digest):' > emulator-evidence/debug-signature.txt
           "$bt/aapt" dump badging "$apk" | grep '^package:' > emulator-evidence/apk-package-version.txt
           grep -F "name='ru.dikora.app'" emulator-evidence/apk-package-version.txt
-          git rev-parse HEAD HEAD^^^ > emulator-evidence/commit.txt
+          git rev-parse HEAD 2f8e4a906f6923b7867f5abc5ce80ee7bcafa6c6 > emulator-evidence/commit.txt
           sha256sum "$apk" > emulator-evidence/apk-sha256.txt
           test -z "$(find app/build -type f -name '*.aab' -print -quit)"
       - name: Boot clean Android 35 emulator
@@ -94,6 +95,7 @@ jobs:
           echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME" >> "$GITHUB_ENV"
           printf 'no\n' | avdmanager create avd --force --name dalveter-smoke --package 'system-images;android-35;google_apis;x86_64'
           nohup emulator -avd dalveter-smoke -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -accel on -memory 3072 -cores 2 > "$RUNNER_TEMP/emulator.log" 2>&1 < /dev/null &
+          echo "DALVETER_EMULATOR_PID=$!" >> "$GITHUB_ENV"
           adb start-server
           deadline=$((SECONDS + 360))
           while (( SECONDS < deadline )); do
@@ -114,16 +116,37 @@ jobs:
       - name: Verify offline backup preview and two real SAF cancellations
         timeout-minutes: 10
         run: python3 scripts/ci/backup_cancel_066_emulator.py
-      - name: Erase debug package and clean emulator
+      - name: Independently erase and verify no workspace packages
         if: always()
+        run: |
+          set -euo pipefail
+          rm -rf -- "$GITHUB_WORKSPACE/app/build"
+          test -z "$(find "$GITHUB_WORKSPACE" -type f \( -name '*.apk' -o -name '*.aab' \) -print -quit)"
+          mkdir -p emulator-evidence
+          printf 'PASS: no APK/AAB remains in workspace\n' > emulator-evidence/cleanup.txt
+      - name: Independently shut down and erase synthetic AVD
+        if: always()
+        timeout-minutes: 3
         run: |
           set -euo pipefail
           timeout 20 adb uninstall ru.dikora.app >/dev/null 2>&1 || true
           timeout 20 adb emu kill >/dev/null 2>&1 || true
-          rm -rf -- app/build "$RUNNER_TEMP/dalveter-avd"
-          test -z "$(find "$GITHUB_WORKSPACE" -type f \( -name '*.apk' -o -name '*.aab' \) -print -quit)"
+          pid="${DALVETER_EMULATOR_PID:-}"
+          if [[ "$pid" =~ ^[0-9]+$ ]]; then
+            for _ in {1..20}; do
+              if ! kill -0 "$pid" 2>/dev/null; then break; fi
+              if [[ "$(ps -o stat= -p "$pid" 2>/dev/null || true)" == Z* ]]; then break; fi
+              sleep 1
+            done
+          fi
+          avd="$RUNNER_TEMP/dalveter-avd"
+          for _ in {1..5}; do
+            if rm -rf -- "$avd" && test ! -e "$avd"; then break; fi
+            sleep 2
+          done
+          test ! -e "$avd"
           mkdir -p emulator-evidence
-          printf 'PASS: no APK/AAB remains in workspace\n' > emulator-evidence/cleanup.txt
+          printf 'PASS: synthetic AVD removed\n' > emulator-evidence/avd-cleanup.txt
       - name: Upload allowlisted text receipts only
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -139,5 +162,6 @@ jobs:
             emulator-evidence/offline-settings.json
             emulator-evidence/backup-saf-cancel.json
             emulator-evidence/cleanup.txt
+            emulator-evidence/avd-cleanup.txt
           retention-days: 3
           if-no-files-found: warn
