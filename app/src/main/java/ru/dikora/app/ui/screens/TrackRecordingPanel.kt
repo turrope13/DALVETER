@@ -59,6 +59,9 @@ import ru.dikora.app.data.map.selectPersonalTrackId
 private const val TRACK_POLL_INTERVAL_MS = 10_000L
 private const val TRACK_MAX_ACCURACY_METERS = 50f
 
+// Main-thread gate also covers a blocked provider call after composition disposal.
+private var writingPersonalTrackExport by mutableStateOf(false)
+
 private data class TrackDeletion(val id: String, val revision: String, val pointCount: Int)
 private data class TrackRequest(val sourceId: String?, val revision: String?, val started: Long)
 
@@ -87,8 +90,8 @@ internal fun TrackRecordingPanel(
     var loaded by remember { mutableStateOf<Pair<String, StoredPersonalTrack>?>(null) }
     var exporting by rememberSaveable { mutableStateOf<String?>(null) }
     var exportRevision by rememberSaveable { mutableStateOf<String?>(null) }
-    var writingExport by remember { mutableStateOf(false) }
-    val idle = active == null && exporting == null && !writingExport && !deleting && deletion == null
+    var exportReceipt by rememberSaveable { mutableStateOf("") }
+    val idle = active == null && exporting == null && !writingPersonalTrackExport && !deleting && deletion == null
     val index = files.indexOfFirst { it.id == selectedId }
     val selected = files.getOrNull(index)
     val reviewed = loaded?.takeIf { !listing && !reading && !inventoryFailed && it.first == selected?.id }?.second
@@ -275,30 +278,34 @@ internal fun TrackRecordingPanel(
         exporting = null
         exportRevision = null
         if (uri == null) {
-            message = "Экспорт отменён. Исходный трек сохранён."
-        } else if (id == null || revision == null || writingExport) {
+            if (!writingPersonalTrackExport) message = "Экспорт отменён. Исходный трек сохранён."
+        } else if (id == null || revision == null || writingPersonalTrackExport) {
             message = "Не удалось подтвердить выбранную версию трека. Повторите экспорт."
         } else {
-            writingExport = true
-            scope.launch {
+            writingPersonalTrackExport = true
+            message = ""
+            exportReceipt = "Состояние файла GPX неизвестно. Проверьте выбранный файл перед повторным экспортом. Исходный трек сохранён."
+            scope.launch(Dispatchers.Main.immediate, start = CoroutineStart.UNDISPATCHED) {
                 try {
                     withContext(Dispatchers.IO) {
                         exportReviewedPersonalTrackGpx(PersonalTrackStore(folder), id, revision) {
                             context.contentResolver.openOutputStream(uri, "wt")
                         }
                     }
-                    message = "Данные GPX переданы в выбранное хранилище. Содержимое файла не проверялось."
+                    exportReceipt = "Данные GPX переданы в выбранное хранилище. Содержимое файла не проверялось."
                 } catch (e: CancellationException) { throw e }
                 catch (_: Exception) {
-                    message = "Не удалось записать GPX. Исходный трек сохранён. Проверьте файл назначения и повторите экспорт."
+                    exportReceipt = "Не удалось записать GPX. Исходный трек сохранён. Проверьте файл назначения и повторите экспорт."
                     refresh()
-                } finally { writingExport = false }
+                } finally { writingPersonalTrackExport = false }
             }
         }
     }
 
     Text("Запись работает только на этом экране. При сворачивании или выходе она остановится. Треки хранятся на устройстве и не входят в резервную копию приложения.")
     if (message.isNotBlank()) Text(message)
+    if (writingPersonalTrackExport) Text("Завершение записи GPX…")
+    else if (exportReceipt.isNotBlank()) Text(exportReceipt)
     val button = Modifier.fillMaxWidth().heightIn(min = 48.dp)
     if (active != null) {
         Button(onClick = { active?.cancel() }, modifier = button) { Text("Остановить запись") }
