@@ -245,6 +245,8 @@ class NativeRuntimeMissingException(message: String) : IllegalStateException(mes
 class AiModelManager(private val context: Context) {
 
     private val importMutex = Mutex()
+    private data class VerifiedModel(val id: String, val sha256: String, val stamp: ModelFileStamp)
+    private var verifiedModel: VerifiedModel? = null
 
     private val modelsDir: File
         get() = File(context.filesDir, "ai_models").apply {
@@ -289,38 +291,27 @@ class AiModelManager(private val context: Context) {
         }
     }
 
-    /**
-     * Fast launch integrity verification using cached file metadata (mtime + size + GGUF header).
-     * Avoids re-hashing the full model on every query. Metadata caching is not a fresh cryptographic verification.
-     */
+    // A disk-backed observation from a previous manager cannot authenticate the file.
+    // Reuse is an in-process optimization; forceFresh still computes a new digest.
+    @Synchronized
     fun verifyIntegrityQuick(metadata: AiModelMetadata, forceFresh: Boolean = false): Boolean {
         val file = getModelFile(metadata)
-        if (!metadata.sha256Checksum.matches(Regex("[0-9a-fA-F]{64}")) || !isModelInstalled(metadata)) return false
-        val before = modelFileStamp(file) ?: return false
-        val prefs = context.getSharedPreferences("dikora_ai_model_meta", Context.MODE_PRIVATE)
-        val cachedHash = prefs.getString("verified_sha256_${metadata.id}", null)
-        val cachedTimestamp = prefs.getLong("verified_timestamp_${metadata.id}", 0L)
-        val cachedLength = prefs.getLong("verified_length_${metadata.id}", 0L)
-
-        if (!forceFresh && cachedHash != null && cachedTimestamp == before.modifiedMillis && cachedLength == before.size &&
-            cachedHash.equals(metadata.sha256Checksum, ignoreCase = true)) {
-            return modelFileStamp(file) == before
+        val stamp = modelFileStamp(file)
+        if (stamp == null || !isModelInstalled(metadata)) {
+            verifiedModel = null
+            return false
         }
-
-        val isVerified = verifyIntegrity(metadata) && modelFileStamp(file) == before
-        if (isVerified) {
-            LocalRestoreWriteBarrier.instance.tryWriter()?.use {
-                prefs.edit()
-                    .putString("verified_sha256_${metadata.id}", metadata.sha256Checksum)
-                    .putLong("verified_timestamp_${metadata.id}", before.modifiedMillis)
-                    .putLong("verified_length_${metadata.id}", before.size)
-                    .commit()
-            }
-        }
-        return isVerified
+        val key = VerifiedModel(metadata.id, metadata.sha256Checksum.lowercase(java.util.Locale.ROOT), stamp)
+        if (!forceFresh && stamp.fileKey != null && verifiedModel == key && modelFileStamp(file) == stamp) return true
+        verifiedModel = null
+        if (!verifyIntegrity(metadata) || modelFileStamp(file) != stamp) return false
+        if (stamp.fileKey != null) verifiedModel = key
+        return true
     }
 
+    @Synchronized
     fun deleteModel(metadata: AiModelMetadata): Boolean {
+        verifiedModel = null
         val restoreLease = LocalRestoreWriteBarrier.instance.tryWriter() ?: return false
         try {
             val file = getModelFile(metadata)
