@@ -215,7 +215,7 @@ class WeatherRepository(
             ?.takeIf { it.belongsTo(location) && forecastCacheUsable(it, forecastClock()) }
     }
 
-    suspend fun fetchForecast(location: WeatherLocation): WeatherForecastResult {
+    suspend fun fetchForecast(location: WeatherLocation, explicitRecheck: Boolean = false): WeatherForecastResult {
         val context = currentCoroutineContext()
         context.ensureActive()
         val before = storage.load() as? WeatherLoadResult.Success
@@ -228,7 +228,7 @@ class WeatherRepository(
         if (matches.size > 1) return WeatherForecastResult.Failure("Неоднозначный погодный кэш. Проверь сохранённое место.")
         val now = forecastClock()
         val cached = matches.singleOrNull()?.takeIf { it.belongsTo(current) }
-        if (cached != null && forecastMayServeWithoutRequest(cached, now)) {
+        if (!explicitRecheck && cached != null && forecastMayServeWithoutRequest(cached, now)) {
             context.ensureActive()
             return WeatherForecastResult.Available(cached, fromCache = true)
         }
