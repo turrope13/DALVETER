@@ -59,6 +59,11 @@ class BackupExportInterruptedUiTest {
         compose.runOnIdle { assertTrue(registry.dispatchResult<Uri?>(registry.requestCode, null)) }
         compose.onNodeWithText("Создание отменено.", substring = true).assertExists()
         compose.onNodeWithText("Создать копию").assertIsEnabled()
+    }
+
+    @Test fun previousReviewedPlanCanBeResumedAndPickerCancelledAgain() {
+        launchDestination()
+        compose.runOnIdle { assertTrue(registry.dispatchResult<Uri?>(registry.requestCode, null)) }
         compose.onNodeWithText("Вернуться к составу копии").performClick()
         compose.onNodeWithText("Состав локального архива").assertExists()
         compose.onNodeWithText("Выбрать место").performClick()
