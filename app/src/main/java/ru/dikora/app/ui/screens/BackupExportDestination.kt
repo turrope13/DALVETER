@@ -11,7 +11,7 @@ internal sealed interface BackupExportDestination {
     data object SnapshotUnavailable : BackupExportDestination
 }
 
-internal fun backupExportDestination(plan: BackupPlan?, uri: Uri?, armed: BackupPlan? = plan): BackupExportDestination = when {
+internal fun backupExportDestination(plan: BackupPlan?, uri: Uri?, armed: BackupPlan?): BackupExportDestination = when {
     uri == null -> if (plan != null && plan === armed) BackupExportDestination.Retry(plan) else BackupExportDestination.Cancelled
     plan == null || plan !== armed -> BackupExportDestination.SnapshotUnavailable
     else -> BackupExportDestination.Write(plan, uri)
