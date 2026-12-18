@@ -2,7 +2,7 @@
 name: DALVETER Super Lab Android source validation
 on:
   push:
-    branches: [arena/dalveter-super-lab-20261218]
+    branches: [arena/dalveter-super-lab-20261218, arena/f693796a-dalveter]
     paths:
       - '.github/workflows/dalveter-super-lab-android.yml'
       - 'app/**'
