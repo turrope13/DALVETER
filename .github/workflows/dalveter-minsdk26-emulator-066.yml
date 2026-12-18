@@ -1,0 +1,191 @@
+name: DALVETER API26 installation and navigation
+on:
+  push:
+    branches: [validation/dot-android26-compatibility-066-20261218]
+    paths: ['.github/workflows/dalveter-minsdk26-emulator-066.yml']
+permissions:
+  contents: read
+jobs:
+  api26-compatibility:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify the exact product tree is unchanged
+        run: |
+          git rev-parse HEAD^ | grep -Fx '2f8e4a906f6923b7867f5abc5ce80ee7bcafa6c6'
+          test "$(git diff --name-only HEAD^ HEAD)" = '.github/workflows/dalveter-minsdk26-emulator-066.yml'
+          mkdir -p api26-evidence
+          git rev-parse HEAD^ > api26-evidence/source.txt
+      - name: Check KVM and SDK availability
+        run: |
+          set -euo pipefail
+          test -c /dev/kvm || { echo "::error::KVM unavailable"; exit 1; }
+          if [[ ! -r /dev/kvm || ! -w /dev/kvm ]]; then
+            sudo setfacl -m "u:$(id -un):rw" /dev/kvm
+          fi
+          test -r /dev/kvm && test -w /dev/kvm
+          sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          test -d "$sdk"
+          manager=$(command -v sdkmanager || true)
+          if [[ -z "$manager" ]]; then
+            for path in "$sdk"/cmdline-tools/latest/bin/sdkmanager "$sdk"/cmdline-tools/*/bin/sdkmanager; do
+              if [[ -x "$path" ]]; then manager="$path"; break; fi
+            done
+          fi
+          test -x "$manager"
+          {
+            echo "SDK_MANAGER=$manager"
+            echo "ANDROID_HOME=$sdk"
+          } >> "$GITHUB_ENV"
+          {
+            dirname "$manager"
+            echo "$sdk/emulator"
+            echo "$sdk/platform-tools"
+          } >> "$GITHUB_PATH"
+      - name: Check then install an official Google API 26 image
+        timeout-minutes: 8
+        run: |
+          set -euo pipefail
+          "$SDK_MANAGER" --sdk_root="$ANDROID_HOME" --list > "$RUNNER_TEMP/api26-sdk-list.txt"
+          package=''
+          for abi in x86_64 x86; do
+            candidate="system-images;android-26;google_apis;$abi"
+            if grep -F "$candidate " "$RUNNER_TEMP/api26-sdk-list.txt" | grep -E "^[[:space:]]*$candidate[[:space:]]+\|" > /dev/null; then
+              package="$candidate"
+              break
+            fi
+          done
+          if [[ -z "$package" ]]; then
+            echo 'BLOCKED: official Google API26 x86(_64) image not advertised; APK was not built.' | tee api26-evidence/image.txt
+            exit 1
+          fi
+          printf '%s\n' "$package" | tee api26-evidence/image.txt
+          echo "API26_IMAGE=$package" >> "$GITHUB_ENV"
+          "$SDK_MANAGER" --sdk_root="$ANDROID_HOME" --install emulator platform-tools "$package"
+          emulator -accel-check
+      - name: Restore dependency caches, not package output
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: dalveter-gradle-mirror-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/*.gradle.kts', 'gradle/**', 'gradle.properties') }}
+      - name: Start clean KVM emulator, confirm API before assembly
+        timeout-minutes: 7
+        run: |
+          set -euo pipefail
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/dalveter-api26-avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME" >> "$GITHUB_ENV"
+          printf 'no\n' | avdmanager create avd --force --name dalveter-api26 --package "$API26_IMAGE"
+          nohup emulator -avd dalveter-api26 -no-window -no-audio -no-boot-anim -no-snapshot -wipe-data -gpu swiftshader_indirect -accel on -memory 2048 -cores 2 > "$RUNNER_TEMP/api26-emulator.txt" 2>&1 < /dev/null &
+          adb start-server
+          deadline=$((SECONDS+315))
+          while ((SECONDS < deadline)); do
+            if [[ "$(timeout 10 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)" == 1 ]]; then break; fi
+            sleep 4
+          done
+          test "$(timeout 10 adb shell getprop sys.boot_completed | tr -d '\r')" = 1
+          test "$(timeout 10 adb shell getprop ro.build.version.sdk | tr -d '\r')" = 26
+          adb shell getprop ro.build.version.release | tr -d '\r' > api26-evidence/android-release.txt
+          printf '26\n' > api26-evidence/api.txt
+          adb shell input keyevent 82
+          adb shell wm size 720x1280
+          adb shell wm density 280
+          adb shell settings put global window_animation_scale 0
+          adb shell settings put global transition_animation_scale 0
+          adb shell settings put global animator_duration_scale 0
+          adb shell svc wifi disable
+          adb shell svc data disable
+      - name: Build temporary debug APK and install exactly once
+        timeout-minutes: 8
+        run: |
+          set -euo pipefail
+          args=(--no-daemon --console=plain -PdalveterNativeAi=false :app:assembleDebug)
+          bash gradlew "${args[@]}" --dry-run > api26-evidence/debug-task-graph.txt
+          grep -q '^:app:assembleDebug SKIPPED$' api26-evidence/debug-task-graph.txt
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*Release[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign[^ ]*Release[^ ]*|package[^ ]*Release[^ ]*|assemble[^ ]*AndroidTest)[[:space:]]' api26-evidence/debug-task-graph.txt; then exit 1; fi
+          bash gradlew "${args[@]}"
+          apk=app/build/outputs/apk/debug/app-debug.apk
+          sha256sum "$apk" | cut -d' ' -f1 > api26-evidence/debug-apk-sha256.txt
+          if adb shell pm path ru.dikora.app | grep -q '^package:'; then
+            echo 'Emulator is not clean'; exit 1
+          fi
+          adb install "$apk" | tee api26-evidence/install.txt
+          grep -qx Success api26-evidence/install.txt
+      - name: Android 8 clean-start and navigation with enlarged text
+        timeout-minutes: 5
+        shell: bash
+        run: |
+          set -euo pipefail
+          PYTHONPATH=scripts/ci python3 - <<'PY'
+          import json, subprocess, xml.etree.ElementTree as ET
+          from pathlib import Path
+          import emulator_smoke as ui
+
+          out = Path("api26-evidence")
+          checks = {}
+          def check(name, passed):
+              checks[name] = "PASS" if passed else "FAIL"
+              (out / "checks.json").write_text(json.dumps(checks, indent=2))
+              print(name, checks[name], flush=True)
+              if not passed:
+                  raise AssertionError(name)
+          def capture(name):
+              data = ui.adb("exec-out", "screencap", "-p")
+              if data.startswith(ui.PNG):
+                  (out / f"{name}.png").write_bytes(data)
+          stage = "welcome"
+          try:
+              ui.launch()
+              guest = "Продолжить как гость"
+              ui.wait_for(lambda tree: guest in ui.labels(tree), 70, stage)
+              check(stage, True)
+              stage = "guest-home"
+              ui.tap(guest)
+              ui.wait_for(ui.home, 45, stage)
+              check(stage, True)
+              capture(stage)
+              stage = "saved-guest-large-font-restart"
+              ui.adb("shell", "settings", "put", "system", "font_scale", "2.0")
+              assert ui.adb("shell", "settings", "get", "system", "font_scale").strip() == b"2.0"
+              ui.adb("shell", "am", "force-stop", ui.PACKAGE)
+              ui.launch()
+              ui.wait_for(ui.home, 45, stage)
+              check(stage, True)
+              capture(stage)
+              stage = "knowledge-large-font"
+              ui.tap("Знания")
+              ui.wait_for(ui.knowledge_destination, 40, stage)
+              check(stage, True)
+              capture(stage)
+              stage = "home-return-large-font"
+              ui.tap("Главная")
+              ui.wait_for(ui.home, 30, stage)
+              check(stage, True)
+          except (AssertionError, subprocess.SubprocessError, ET.ParseError):
+              check(stage, False)
+          PY
+      - name: Remove all temporary packages and shut down emulator
+        if: always()
+        run: |
+          timeout 15 adb emu kill || true
+          find app/build -type f \( -name '*.apk' -o -name '*.aab' \) -delete 2>/dev/null || true
+          test -z "$(find app/build -type f \( -name '*.apk' -o -name '*.aab' \) -print 2>/dev/null || true)"
+          mkdir -p api26-evidence
+          echo 'No APK/AAB files remain on runner checkout' > api26-evidence/cleanup.txt
+      - name: Upload only fixed-name synthetic UI evidence and summaries
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dalveter-api26-066-compatibility
+          path: |
+            api26-evidence/*.png
+            api26-evidence/*.json
+            api26-evidence/*.txt
+          retention-days: 3
