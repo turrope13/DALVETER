@@ -298,7 +298,7 @@ class JournalRepository(
         }
     }
 
-    suspend fun deleteEvent(eventId: String) = MEDIA_MUTATION_MUTEX.withRestoreWriterLock {
+    suspend fun deleteEvent(eventId: String, expected: JournalEventWithPhotos? = null) = MEDIA_MUTATION_MUTEX.withRestoreWriterLock {
         val photos = database.withTransaction {
             val before = dao.getEventPhotos(eventId)
             dao.deleteEvent(eventId)
