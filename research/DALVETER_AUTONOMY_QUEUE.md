@@ -1,3 +1,8 @@
+## Проверенная база №060
+
+- Exact `a7e0be8d3c339cbbc21119918f62459345b67928` [#388](https://github.com/turrope13/DALVETER/pull/388), [CI](https://github.com/turrope13/DALVETER/actions/runs/50212114016) 1652 PASS / 1 SKIP.
+- №061 `dba13fac52fb581eedcabd57db8b1309473875c7` [#391](https://github.com/turrope13/DALVETER/pull/391): [CI](https://github.com/turrope13/DALVETER/actions/runs/50214714913) pending. #390 изолирован, ждать точной целевой проверки.
+
 ## Проверенная база №059
 
 - Exact `3ef561962c5d09287c6b15ee590e395a5800d288`, [#387](https://github.com/turrope13/DALVETER/pull/387), [CI](https://github.com/turrope13/DALVETER/actions/runs/50208708707) 1647 PASS / 1 SKIP.

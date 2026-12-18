@@ -1,3 +1,9 @@
+# DALVETER 3.0-049 · №060 проверен, №061 открыт
+
+[Доказательства и продолжение](reports/2026-12-18_DALVETER_AUTONOMY_3_049.md). №060: 1652 PASS / 1 SKIP, Lint без ошибок. [№061](https://github.com/turrope13/DALVETER/pull/391) ждёт общего CI. APK/AAB не создавались.
+
+---
+
 # DALVETER 3.0-048 · отчёт 05:45: №059 проверен, №060 открыт
 
 [Почасовой отчёт](reports/2026-12-18_DALVETER_HOURLY_0545.md). №059: 1647 PASS / 1 SKIP, Lint без ошибок. [№060](https://github.com/turrope13/DALVETER/pull/388) ждёт общего CI. Трёхчасовая проверка: 06:45 МСК. APK/AAB не создавались.
