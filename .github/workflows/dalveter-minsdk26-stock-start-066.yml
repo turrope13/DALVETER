@@ -1,0 +1,188 @@
+name: DALVETER API26 stock-settings clean installation and start
+on:
+  push:
+    branches: [validation/dot-android26-stock-start-066-20261218]
+    paths: ['.github/workflows/dalveter-minsdk26-stock-start-066.yml']
+permissions:
+  contents: read
+jobs:
+  api26-compatibility:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Verify the exact product tree is unchanged
+        run: |
+          test "$(git rev-parse HEAD^)" = '2f8e4a906f6923b7867f5abc5ce80ee7bcafa6c6'
+          test "$(git diff --name-only HEAD^ HEAD)" = '.github/workflows/dalveter-minsdk26-stock-start-066.yml'
+          mkdir -p api26-evidence
+          printf '%s\n' '2f8e4a906f6923b7867f5abc5ce80ee7bcafa6c6' > api26-evidence/source.txt
+      - name: Check KVM and SDK availability
+        run: |
+          set -euo pipefail
+          test -c /dev/kvm || { echo "::error::KVM unavailable"; exit 1; }
+          if [[ ! -r /dev/kvm || ! -w /dev/kvm ]]; then
+            sudo setfacl -m "u:$(id -un):rw" /dev/kvm
+          fi
+          test -r /dev/kvm && test -w /dev/kvm
+          sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          test -d "$sdk"
+          manager=$(command -v sdkmanager || true)
+          if [[ -z "$manager" ]]; then
+            for path in "$sdk"/cmdline-tools/latest/bin/sdkmanager "$sdk"/cmdline-tools/*/bin/sdkmanager; do
+              if [[ -x "$path" ]]; then manager="$path"; break; fi
+            done
+          fi
+          test -x "$manager"
+          {
+            echo "SDK_MANAGER=$manager"
+            echo "ANDROID_HOME=$sdk"
+          } >> "$GITHUB_ENV"
+          {
+            dirname "$manager"
+            echo "$sdk/emulator"
+            echo "$sdk/platform-tools"
+          } >> "$GITHUB_PATH"
+      - name: Check then install an official Google API 26 image
+        timeout-minutes: 8
+        run: |
+          set -euo pipefail
+          "$SDK_MANAGER" --sdk_root="$ANDROID_HOME" --list > "$RUNNER_TEMP/api26-sdk-list.txt"
+          package='system-images;android-26;google_apis;x86_64'
+          grep -E '^[[:space:]]*system-images;android-26;google_apis;x86_64[[:space:]]+\|' "$RUNNER_TEMP/api26-sdk-list.txt"
+          printf '%s\n' "$package" | tee api26-evidence/image.txt
+          echo "API26_IMAGE=$package" >> "$GITHUB_ENV"
+          "$SDK_MANAGER" --sdk_root="$ANDROID_HOME" --install emulator platform-tools 'build-tools;35.0.0' "$package"
+          emulator -accel-check
+      - name: Restore dependency caches, not package output
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: dalveter-gradle-mirror-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/*.gradle.kts', 'gradle/**', 'gradle.properties') }}
+      - name: Start clean KVM emulator, confirm API before assembly
+        timeout-minutes: 7
+        run: |
+          set -euo pipefail
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/dalveter-api26-avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME" >> "$GITHUB_ENV"
+          printf 'no\n' | avdmanager create avd --force --name dalveter-api26 --package "$API26_IMAGE"
+          nohup emulator -avd dalveter-api26 -no-window -no-audio -no-boot-anim -no-snapshot -wipe-data -gpu swiftshader_indirect -accel on -memory 2048 -cores 2 > "$RUNNER_TEMP/api26-emulator.txt" 2>&1 < /dev/null &
+          adb start-server
+          deadline=$((SECONDS+315))
+          while ((SECONDS < deadline)); do
+            if [[ "$(timeout 10 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)" == 1 ]]; then break; fi
+            sleep 4
+          done
+          test "$(timeout 10 adb shell getprop sys.boot_completed | tr -d '\r')" = 1
+          test "$(timeout 10 adb shell getprop ro.build.version.sdk | tr -d '\r')" = 26
+          adb shell getprop ro.build.version.release | tr -d '\r' > api26-evidence/android-release.txt
+          printf '26\n' > api26-evidence/api.txt
+          printf '1\n' > api26-evidence/boot-completed.txt
+          test "$(adb get-serialno | tr -d '\r' | grep -Ec '^emulator-[0-9]+$')" = 1
+          printf 'boot=1; sdk=26; emulator serial verified; stock settings untouched\n' | tee api26-evidence/boot.txt
+      - name: Build temporary debug APK and install exactly once
+        timeout-minutes: 8
+        run: |
+          set -euo pipefail
+          args=(--no-daemon --console=plain -PdalveterNativeAi=false :app:assembleDebug)
+          bash gradlew "${args[@]}" --dry-run > api26-evidence/debug-task-graph.txt
+          grep -q '^:app:assembleDebug SKIPPED$' api26-evidence/debug-task-graph.txt
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*Release[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign[^ ]*Release[^ ]*|package[^ ]*Release[^ ]*|assemble[^ ]*AndroidTest)[[:space:]]' api26-evidence/debug-task-graph.txt; then exit 1; fi
+          bash gradlew "${args[@]}"
+          apk=app/build/outputs/apk/debug/app-debug.apk
+          test -f "$apk"
+          test -z "$(find app/build -type f -name '*.aab' -print -quit)"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$apk" > "$RUNNER_TEMP/api26-badging.txt"
+          grep -E "^package: name='ru\.dikora\.app' versionCode='2' versionName='1\.1\.0'" "$RUNNER_TEMP/api26-badging.txt" > api26-evidence/package-version.txt
+          grep -Fx "sdkVersion:'26'" "$RUNNER_TEMP/api26-badging.txt" >> api26-evidence/package-version.txt
+          sha256sum "$apk" | cut -d' ' -f1 > api26-evidence/debug-apk-sha256.txt
+          if adb shell pm path ru.dikora.app | grep -q '^package:'; then
+            echo 'Emulator is not clean'; exit 1
+          fi
+          adb install "$apk" | tee api26-evidence/install.txt
+          grep -qx Success api26-evidence/install.txt
+      - name: Android 8 clean-start and guest Home on stock settings
+        timeout-minutes: 5
+        shell: bash
+        run: |
+          set -euo pipefail
+          PYTHONPATH=scripts/ci python3 - <<'PY'
+          import json, re
+          from pathlib import Path
+          import emulator_smoke as ui
+
+          out = Path("api26-evidence")
+          checks = {}
+          def record():
+              (out / "checks.json").write_text(json.dumps(checks, indent=2))
+              print(checks, flush=True)
+          stage = "android_start_activity"
+          try:
+              launch = ui.adb("shell", "am", "start", "-W", "-n", ui.PACKAGE + "/.MainActivity").decode("utf-8", "replace")
+              if not re.search(r"(?m)^Status:\s+ok\s*$", launch):
+                  raise AssertionError("Android did not acknowledge a successful Activity launch")
+              checks[stage] = "PASS"
+              stage = "welcome_in_app_foreground"
+              guest = "Продолжить как гость"
+              ui.wait_for(lambda tree: guest in ui.labels(tree), 70, stage)
+              activity = ui.adb("shell", "dumpsys", "activity", "activities").decode("utf-8", "replace")
+              if not any("mResumedActivity:" in line and "ru.dikora.app/" in line for line in activity.splitlines()):
+                  raise AssertionError("Foreground dalveter activity not confirmed")
+              checks[stage] = "PASS"
+              stage = "guest_home"
+              ui.tap(guest)
+              ui.wait_for(ui.home, 45, stage)
+              checks[stage] = "PASS"
+              checks["network_offline_font_scaling_device"] = "NOT_RUN"
+              record()
+          except Exception as error:
+              checks[stage] = "BLOCKED_OR_FAIL"
+              checks["error_class"] = type(error).__name__
+              record()
+              raise
+          PY
+      - name: Always verify workspace APK and AAB deletion
+        if: always()
+        run: |
+          set -euo pipefail
+          rm -rf -- app/build
+          test ! -e app/build
+          test -z "$(find "$GITHUB_WORKSPACE" -type f \( -name '*.apk' -o -name '*.aab' \) -print -quit)"
+          mkdir -p api26-evidence
+          printf 'PASS: no workspace APK/AAB remains\n' > api26-evidence/cleanup.txt
+      - name: Always tear down the disposable emulator independently
+        if: always()
+        run: |
+          set -euo pipefail
+          timeout 20 adb uninstall ru.dikora.app >/dev/null 2>&1 || true
+          timeout 20 adb emu kill >/dev/null 2>&1 || true
+          rm -rf -- "$RUNNER_TEMP/dalveter-api26-avd"
+          test ! -e "$RUNNER_TEMP/dalveter-api26-avd"
+          mkdir -p api26-evidence
+          printf 'PASS: no disposable AVD files remain\n' >> api26-evidence/cleanup.txt
+      - name: Upload only fixed-name synthetic UI evidence and summaries
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dalveter-api26-066-stock-start-text
+          path: |
+            api26-evidence/source.txt
+            api26-evidence/image.txt
+            api26-evidence/boot-completed.txt
+            api26-evidence/boot.txt
+            api26-evidence/android-release.txt
+            api26-evidence/api.txt
+            api26-evidence/package-version.txt
+            api26-evidence/debug-apk-sha256.txt
+            api26-evidence/install.txt
+            api26-evidence/checks.json
+            api26-evidence/cleanup.txt
+          retention-days: 3
