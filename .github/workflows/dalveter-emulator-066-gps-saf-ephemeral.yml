@@ -18,13 +18,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-          fetch-depth: 3
+          fetch-depth: 5
       - name: Confirm pinned source parent
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD^)" = 'e99d876adef08237a53fbb9b614ee95796e940c8'
+          test "$(git rev-parse HEAD^)" = '1ca2e03b83e3415cd1fd69ee362e2b289d3c22aa'
           test -z "$(git diff --name-only '2f8e4a906f6923b7867f5abc5ce80ee7bcafa6c6' HEAD -- app gradle gradlew gradle.properties settings.gradle.kts build.gradle.kts)"
-          test "$(git rev-parse HEAD^^)" = '2f8e4a906f6923b7867f5abc5ce80ee7bcafa6c6'
+          test "$(git rev-parse HEAD^^^^)" = '2f8e4a906f6923b7867f5abc5ce80ee7bcafa6c6'
       - name: Test UI selector logic
         run: |
           python3 -m py_compile scripts/ci/gps_saf_066_ephemeral_smoke.py
@@ -80,7 +80,7 @@ jobs:
           "$bt/apksigner" verify --print-certs "$apk" | grep -E '^Signer #1 certificate (DN|SHA-256 digest):' > emulator-evidence/debug-signature.txt
           "$bt/aapt" dump badging "$apk" | grep '^package:' > emulator-evidence/apk-package-version.txt
           grep -F "name='ru.dikora.app'" emulator-evidence/apk-package-version.txt
-          git rev-parse HEAD HEAD^ HEAD^^ > emulator-evidence/commit.txt
+          git rev-parse HEAD HEAD^ HEAD^^^^ > emulator-evidence/commit.txt
           sha256sum "$apk" > emulator-evidence/apk-sha256.txt
           test -z "$(find app/build -type f -name '*.aab' -print -quit)"
       - name: Boot clean Android 35 emulator
@@ -119,6 +119,8 @@ jobs:
           timeout 20 adb uninstall ru.dikora.app >/dev/null 2>&1 || true
           timeout 20 adb emu kill >/dev/null 2>&1 || true
           rm -rf -- app/build "$RUNNER_TEMP/dalveter-avd"
+          test ! -e "$RUNNER_TEMP/dalveter-avd"
+          test ! -e app/build
           test -z "$(find "$GITHUB_WORKSPACE" -type f \( -name '*.apk' -o -name '*.aab' \) -print -quit)"
           mkdir -p emulator-evidence
           printf 'PASS: no APK/AAB remains in workspace\n' > emulator-evidence/cleanup.txt
