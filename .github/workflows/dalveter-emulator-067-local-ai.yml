@@ -18,19 +18,19 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-          fetch-depth: 3
-      - name: Confirm pinned source parent
+          fetch-depth: 5
+      - name: Confirm exact product lineage and narrowly allowed harness diff
+        shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD^)" = '64e1da6cf48b68608c8d654e924bca05d361150b'
-          test "$(git rev-parse HEAD^^)" = '9ec6075e14e96816055baf13dd72db3c70588f2c'
-          test -z "$(git diff --name-only HEAD^^ HEAD -- app gradle)"
-          printf '%s\n' '.github/workflows/dalveter-emulator-067-local-ai.yml' 'scripts/ci/local_ai_device_smoke.py' | LC_ALL=C sort > "$RUNNER_TEMP/ai-expected"
-          git diff --name-only HEAD^ HEAD | LC_ALL=C sort > "$RUNNER_TEMP/ai-actual"
-          diff -u "$RUNNER_TEMP/ai-expected" "$RUNNER_TEMP/ai-actual"
-          python3 -m py_compile 'scripts/ci/local_ai_device_smoke.py'
-      - name: Test UI selector logic
-        run: python3 -m unittest discover -s scripts/ci -p test_emulator_smoke.py -v
+          test "$(git rev-parse HEAD^)" = '8221486b5ef8e94552810677987dc01c8472418d'
+          test "$(git rev-parse HEAD~4)" = '9ec6075e14e96816055baf13dd72db3c70588f2c'
+          test -z "$(git diff --name-only HEAD~4 HEAD -- . ':!.github/workflows/dalveter-emulator-067-local-ai.yml' ':!scripts/ci/local_ai_device_smoke.py' ':!scripts/ci/android_ui_geometry.py' ':!scripts/ci/test_android_ui_geometry.py' ':!research/reports/2026-12-18_ANDROID35_LOCAL_AI_067_001.md')"
+          cmp <(printf '%s\n' '.github/workflows/dalveter-emulator-067-local-ai.yml' 'scripts/ci/android_ui_geometry.py' 'scripts/ci/local_ai_device_smoke.py' 'scripts/ci/test_android_ui_geometry.py' | LC_ALL=C sort) <(git diff --name-only HEAD^ HEAD | LC_ALL=C sort)
+      - name: Test geometry and live guard parsers without device or packages
+        run: python3 -B -m unittest discover -s scripts/ci -p 'test_android_ui_geometry.py' -v
+      - name: Test existing UI selector logic
+        run: python3 -B -m unittest discover -s scripts/ci -p test_emulator_smoke.py -v
       - name: Check KVM and SDK availability
         run: |
           set -euo pipefail

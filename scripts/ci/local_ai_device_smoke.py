@@ -8,6 +8,7 @@ from pathlib import Path
 import xml.etree.ElementTree as ET
 
 import emulator_smoke as smoke
+from android_ui_geometry import Rect, plan
 
 ROOT = Path("emulator-evidence")
 TITLE = "ИИ-помощник"
@@ -21,7 +22,7 @@ HISTORY = "История (0)"
 LOCAL_HISTORY = "История диалогов · только устройство"
 RESULT = {name: "NOT_RUN" for name in (
     "offline_before", "guest_welcome", "home_ready", "catalog_open",
-    "ai_destination", "open_ai", "personal_data_default_off", "empty_local_history",
+    "home_ai_shortcut", "ai_destination", "open_ai", "personal_data_default_off", "empty_local_history",
     "model_absent", "enable_local_consent", "revoke_local_consent", "revocation_persists",
     "offline_after")}
 RESULT.update({"native_inference": "NOT_RUN", "cloud_or_external_network": "NOT_RUN",
@@ -31,6 +32,11 @@ KNOWN = {"Продолжить как гость", "Главная", "Профи
          "Все возможности DALVETER", "Локальный помощник", TITLE, "Доступ", HISTORY,
          PROVIDERS, MISSING, PRIVACY, ALLOW, ACCESS_OFF, LOCAL_HISTORY}
 LAST = {}
+
+
+class Blocked(RuntimeError):
+    """An input was not safely decidable; not an app/test assertion."""
+
 
 
 def shell(*args):
@@ -103,21 +109,101 @@ def contains(root, part):
     return any(part in value for value in smoke.labels(root))
 
 
-def tap(label, *, scroll=0):
-    for attempt in range(scroll+1):
-        try:
-            node = ui(lambda root: smoke.point(root, label) is not None, seconds=7 if scroll else 30)
-            x, y = smoke.point(node, label)
-            if not foreground():
-                raise AssertionError("App no longer foreground before touch")
-            shell("input", "tap", str(x), str(y))
-            return
-        except AssertionError:
-            if attempt == scroll:
-                raise
-            if not LAST.get("app_present") or not foreground():
-                raise AssertionError("App window no longer verified; refusing scroll")
-            shell("input", "swipe", "540", "1780", "540", "680", "540")
+def current_focus(dump):
+    matches = re.findall(r"(?m)^\s*mCurrentFocus=Window\{([0-9a-f]+)\s+u\d+\s+([A-Za-z0-9_.]+)/", dump)
+    if len(matches) != 1 or matches[0][1] != smoke.PACKAGE:
+        raise Blocked("foreign_or_unconfirmed_focus")
+    return matches[0][0]
+
+
+def measured_system(dump):
+    token = current_focus(dump)
+    pattern = r"(?m)^[ \t]*Window #\d+ Window\{" + re.escape(token) + r"\b[^\r\n]*\n"
+    section = re.split(pattern, dump)
+    if len(section) != 2:
+        raise Blocked("focused_window_frame_unavailable")
+    block = re.split(r"(?m)^[ \t]*Window #\d+ Window\{", section[1], maxsplit=1)[0]
+    bounds = r"\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]"
+    frames = re.findall(r"\b(?:Frames|mWindowFrames):[^\n]*?\bframe=" + bounds, block)
+    if len(frames) != 1:
+        raise Blocked("focused_window_frame_unavailable")
+    window = Rect(*map(int, frames[0]))
+    if not window.valid:
+        raise Blocked("focused_window_frame_invalid")
+    strips = []
+    for kind in ("statusBars", "navigationBars"):
+        found = set()
+        for line in dump.splitlines():
+            if (not re.search(r"\b(?:mType|type)=" + kind + r"\b", line)
+                    or not re.search(r"\b(?:mVisible|visible)=true\b", line)):
+                continue
+            match = re.search(r"\b(?:mFrame|frame)=" + bounds, line)
+            if match:
+                rect = Rect(*map(int, match.groups()))
+                if rect.valid:
+                    found.add(rect)
+        if len(found) != 1:
+            raise Blocked("system_bar_geometry_unavailable")
+        strips.extend(found)
+    if strips[0].bottom >= strips[1].top or strips[0].top > window.top or strips[1].bottom < window.bottom:
+        raise Blocked("system_bar_geometry_inconsistent")
+    return token, window, tuple(strips)
+
+
+def home_tab_strip(root, window, system):
+    parents = {child: parent for parent in root.iter() for child in parent}
+    tabs = []
+    for label in ("Главная", "Профиль"):
+        matches = [n for n in root.iter("node") if n.get("package") == smoke.PACKAGE
+                   and label in (n.get("text"), n.get("content-desc"))]
+        if len(matches) != 1:
+            raise Blocked("app_tab_geometry_unavailable")
+        n = matches[0]
+        while n is not None and n.get("package") == smoke.PACKAGE:
+            if n.get("clickable") == "true" and n.get("enabled") == "true":
+                break
+            n = parents.get(n)
+        if n is None or n.get("package") != smoke.PACKAGE:
+            raise Blocked("app_tab_geometry_unavailable")
+        coords = re.fullmatch(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", n.get("bounds", ""))
+        if not coords:
+            raise Blocked("app_tab_geometry_unavailable")
+        tabs.append(Rect(*map(int, coords.groups())))
+    top = min(tab.top for tab in tabs)
+    bottom = max(tab.bottom for tab in tabs)
+    if (not all(tab.valid and window.clip(tab) == tab for tab in tabs)
+            or tabs[0].clip(tabs[1]).valid or min(r.bottom for r in tabs) <= max(r.top for r in tabs)
+            or bottom > system[-1].top or system[-1].top - top > (window.bottom - window.top) // 4):
+        raise Blocked("app_tab_geometry_inconsistent")
+    return Rect(window.left, top, window.right, system[-1].top)
+
+
+def click_or_scroll(root, label, *, known_home=False, previous=None):
+    token, window, system = measured_system(shell("dumpsys", "window", "-a"))
+    # HomeScreen on this exact revision has one vertical Compose LazyColumn.
+    # Generic XML class is accepted for this verified surface only, with a
+    # unique scrollable node, proved app tab bounds and no overlapping windows.
+    exclusions = (*system, home_tab_strip(root, window, system)) if known_home else system
+    classes = ("android.widget.ScrollView", "android.view.View") if known_home else ()
+    action = plan(ET.tostring(root, encoding="unicode"), app=smoke.PACKAGE, focus=smoke.PACKAGE,
+                  window=window, forbidden=exclusions, label=label, previous=previous,
+                  vertical_classes=classes)
+    if action.kind == "stop":
+        raise Blocked(action.reason)
+    if token != current_focus(shell("dumpsys", "window", "-a")) or not foreground():
+        raise Blocked("focus_changed_before_input")
+    if action.kind == "tap":
+        shell("input", "tap", *map(str, action.points[0]))
+    elif action.kind == "swipe" and known_home:
+        shell("input", "swipe", *(str(x) for pt in action.points for x in pt), "450")
+    else:
+        raise Blocked("unapproved_input")
+    return action
+
+
+def tap(label):
+    root = ui(lambda tree: has(tree, label))
+    click_or_scroll(root, label)
 
 
 def capture(name, predicate):
@@ -133,19 +219,21 @@ def capture(name, predicate):
 def open_assistant(*, mark_changes=False):
     global PHASE
     if mark_changes:
-        PHASE = "catalog_open"
-    tap("Все разделы DALVETER", scroll=9)
-    ui(lambda root: has(root, "Все возможности DALVETER"))
+        PHASE = "home_ai_shortcut"
+    root = ui(smoke.home)
+    action = click_or_scroll(root, TITLE, known_home=True)
+    if action.kind == "swipe":
+        # Fresh hierarchy is mandatory. Home heading can leave the viewport.
+        root = ui(lambda tree: has(tree, "Главная", "Профиль")
+                  and not has(tree, "Доступ", HISTORY))
+        click_or_scroll(root, TITLE, known_home=True, previous=action)
     if mark_changes:
         passed(PHASE)
         PHASE = "ai_destination"
-    tap("Локальный помощник", scroll=9)
-    ui(lambda root: has(root, TITLE) and not has(root, "Все возможности DALVETER"))
+    ui(lambda root: has(root, TITLE, "Доступ", HISTORY) and not smoke.home(root))
     if mark_changes:
         passed(PHASE)
         PHASE = "open_ai"
-    ui(lambda root: has(root, TITLE, "Доступ", HISTORY))
-    if mark_changes:
         passed(PHASE)
 
 
@@ -220,8 +308,11 @@ def main():
         passed(PHASE)
     except Exception as exc:
         # Keep public CI logs free of hierarchy dumps, tokens, network addresses and user data.
+        status = "BLOCKED" if isinstance(exc, Blocked) else "FAIL"
         if PHASE in RESULT:
-            RESULT[PHASE] = "FAIL"
+            RESULT[PHASE] = status
+        if isinstance(exc, Blocked):
+            RESULT["block_reason"] = str(exc)
         RESULT["first_failed_phase"] = PHASE
         RESULT["error_type"] = type(exc).__name__
         RESULT["last_known_ui"] = LAST
@@ -231,7 +322,7 @@ def main():
         except (subprocess.SubprocessError, OSError):
             pass
         record()
-        print(f"{PHASE}: FAIL ({type(exc).__name__})", flush=True)
+        print(f"{PHASE}: {status} ({type(exc).__name__})", flush=True)
         return 1
     return 0
 
