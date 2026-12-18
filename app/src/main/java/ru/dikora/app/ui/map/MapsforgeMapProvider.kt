@@ -43,6 +43,7 @@ import org.mapsforge.map.reader.header.MapFileInfo
 import org.mapsforge.map.rendertheme.internal.MapsforgeThemes
 import ru.dikora.app.data.map.OfflineMapCatalogEntry
 import ru.dikora.app.data.map.OfflineMapCoverage
+import ru.dikora.app.data.map.coverageFromLinearHeaderBounds
 import ru.dikora.app.data.map.rendererCoordinates
 import ru.dikora.app.data.map.offlineInitialCamera
 import java.io.File
@@ -509,7 +510,7 @@ private fun createUserMarkerBitmap(context: Context): org.mapsforge.core.graphic
     return AndroidGraphicFactory.convertToBitmap(BitmapDrawable(context.resources, bitmap))
 }
 
-private fun MapFileInfo.toCoverage() = OfflineMapCoverage(
+private fun MapFileInfo.toCoverage() = coverageFromLinearHeaderBounds(
     boundingBox.minLatitude,
     boundingBox.minLongitude,
     boundingBox.maxLatitude,

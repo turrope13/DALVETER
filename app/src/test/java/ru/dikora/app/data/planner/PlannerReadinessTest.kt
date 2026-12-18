@@ -67,6 +67,14 @@ class PlannerReadinessTest {
     }
 
     @Test
+    fun unresolvedKitsCannotAppearComplete() {
+        val result = assessPlannerReadiness(plan(), emptySet(), emptySet(), emptyMap(), unresolvedKitCount = 1)
+        assertEquals(1, result.unresolvedKitCount)
+        assertNull(result.percent)
+        assertFalse(result.isPreparationComplete)
+    }
+
+    @Test
     fun selectedGearIsDeduplicatedAndOtherPlansAreIgnored() {
         val result = assessPlannerReadiness(plan(listOf(
             PlannerChecklistEntry(title = "Аптечка", kind = PlannerChecklistKind.REQUIRED_ITEM, isCompleted = true)

@@ -6,15 +6,14 @@
 
 ## CI
 
-Super Lab Android `50349392859` on `1c1a031`: **SUCCESS**. Prior Super Lab `50346902767` on `9092dbb`: SUCCESS.
+Super Lab Android `50351938261` on `b342a58`: **FAILURE** (remainder). Compose-sensitive passed. Mapsforge `BoundingBox` rejects wrapping longitudes; the b342a58 test constructed that box.
 
-## MAP & NAV / WEATHER this cycle
+## This working tree (unpushed until Super Lab on `b342a58` finishes)
 
-Wrapping Pacific headers now reach the Mapsforge engine path, not only coverage math:
+- Mapsforge linear min/max of Pacific points (`-170…170`) reinterpreted as short wrap (`170…-170`); world and Europe–Chukotka stay linear.
+- Binary Mapsforge header bbox reader (magic, version, microdegrees) without opening MapFile/tiles.
+- Nearby search, offline coordinate index ±180, personal-track Chukotka hop.
+- Planner readiness: unresolved kits cannot be 100%.
+- Astronomy copy: NOAA / mean synodic approximation, not an ephemeris.
 
-- Catalog import and persisted index accept short wrapping arcs via `OfflineMapCoverage.valid` (no linear `minLon <= maxLon`).
-- Tile verification probe and initial camera use `centralLongitude()` so Chukotka is not probed at 0°.
-- Wrapping Mapsforge layers skip linear `setMapLimit` (Mapsforge `BoundingBox.contains` is a non-wrapping interval).
-- Approximate moon illuminated fraction from the same synodic gate as phase.
-
-Host wrap contract extended. No APK/`main`. llama.cpp RAM gates unchanged.
+No APK/`main`. llama.cpp/RAM untouched.

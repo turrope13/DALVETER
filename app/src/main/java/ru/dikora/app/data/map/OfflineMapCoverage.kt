@@ -49,6 +49,27 @@ private fun longitudeSpan(minLongitude: Double, maxLongitude: Double): Double =
     if (minLongitude <= maxLongitude) maxLongitude - minLongitude
     else (180.0 - minLongitude) + (maxLongitude + 180.0)
 
+/**
+ * Mapsforge BoundingBox rejects minLon > maxLon, so a Pacific extract is stored as the
+ * linear min/max of its points (often the long way through 0°). Reinterpret a near-dateline
+ * linear span strictly between 180° and 360° as the complementary short wrap.
+ */
+internal fun coverageFromLinearHeaderBounds(
+    minLatitude: Double,
+    minLongitude: Double,
+    maxLatitude: Double,
+    maxLongitude: Double,
+): OfflineMapCoverage {
+    val linear = OfflineMapCoverage(minLatitude, minLongitude, maxLatitude, maxLongitude)
+    if (!linear.valid || linear.wrapsDateline) return linear
+    val span = maxLongitude - minLongitude
+    if (span <= 180.0 || span >= 360.0) return linear
+    if (minLongitude >= 0.0 || maxLongitude <= 0.0) return linear
+    if (abs(minLongitude) <= 90.0 || abs(maxLongitude) <= 90.0) return linear
+    val wrapping = OfflineMapCoverage(minLatitude, maxLongitude, maxLatitude, minLongitude)
+    return if (wrapping.valid && wrapping.wrapsDateline) wrapping else linear
+}
+
 /** Mapsforge projects/clamps a linear longitude; retain the header's representation of ±180°. */
 internal fun OfflineMapCoverage.rendererCoordinates(point: PlaceCoordinates): PlaceCoordinates {
     if (point.longitude != -180.0 && point.longitude != 180.0) return point

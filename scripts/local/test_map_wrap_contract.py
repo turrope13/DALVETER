@@ -37,6 +37,13 @@ def main() -> None:
         raise SystemExit("FAIL catalog does not validate wrapping coverage through OfflineMapCoverage")
     if "if (!bounds.wrapsDateline)" not in renderer or "setMapLimit" not in renderer:
         raise SystemExit("FAIL Mapsforge still applies a linear mapLimit to wrapping headers")
+    if "coverageFromLinearHeaderBounds" not in cov:
+        raise SystemExit("FAIL Mapsforge linear min/max of Pacific points is not reinterpreted as a short wrap")
+    header = (ROOT / "app/src/main/java/ru/dikora/app/data/map/MapsforgeHeaderCoverage.kt").read_text(encoding="utf-8")
+    if "readMapsforgeHeaderCoverage" not in header:
+        raise SystemExit("FAIL Mapsforge header coverage reader missing")
+    if "coverageFromLinearHeaderBounds" not in catalog or "coverageFromLinearHeaderBounds" not in renderer:
+        raise SystemExit("FAIL catalog/renderer still copy raw Mapsforge min/max without wrap reinterpretation")
     print("PASS wrapping Pacific map header contract")
 
 

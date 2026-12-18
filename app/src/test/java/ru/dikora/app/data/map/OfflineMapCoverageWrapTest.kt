@@ -43,6 +43,25 @@ class OfflineMapCoverageWrapTest {
         assertEquals(0, legs.unknown)
     }
 
+    @Test fun mapsforgeLinearMinMaxOfPacificPointsBecomesShortWrap() {
+        val coverage = coverageFromLinearHeaderBounds(64.0, -170.0, 68.0, 170.0)
+        assertTrue(coverage.valid)
+        assertTrue(coverage.wrapsDateline)
+        assertTrue(coverage.contains(66.0, 175.0))
+        assertTrue(coverage.contains(66.0, -175.0))
+        assertFalse(coverage.contains(66.0, 0.0))
+        val russia = coverageFromLinearHeaderBounds(50.0, 20.0, 70.0, 180.0)
+        assertTrue(russia.valid)
+        assertFalse(russia.wrapsDateline)
+        assertTrue(russia.contains(60.0, 40.0))
+        val world = coverageFromLinearHeaderBounds(-85.0, -180.0, 85.0, 180.0)
+        assertTrue(world.valid)
+        assertFalse(world.wrapsDateline)
+        assertTrue(world.contains(66.0, 0.0))
+        val europeToChukotka = coverageFromLinearHeaderBounds(40.0, -10.0, 70.0, 180.0)
+        assertFalse(europeToChukotka.wrapsDateline)
+    }
+
     @Test fun verificationProbeUsesCoveredArcNotThePacificGap() {
         val probe = mapVerificationProbe(chukotka, PlaceCoordinates(0.0, 0.0), 22, 6, 12)
         assertEquals(66.0, probe!!.point.latitude, 0.0)

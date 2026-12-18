@@ -285,6 +285,8 @@ fun main() {
         val probe = mapVerificationProbe(chukotka, PlaceCoordinates(55.0, 37.0), null, 6, 12)!!
         check(abs(probe.point.longitude) == 180.0)
         check(chukotka.contains(probe.point.latitude, probe.point.longitude))
+        val fromHeader = coverageFromLinearHeaderBounds(64.0, -170.0, 68.0, 170.0)
+        check(fromHeader.wrapsDateline && !fromHeader.contains(66.0, 0.0) && fromHeader.contains(66.0, 175.0))
     }
     println("Map/field JVM checks: $passed passed, $failed failed"); check(failed==0)
 }

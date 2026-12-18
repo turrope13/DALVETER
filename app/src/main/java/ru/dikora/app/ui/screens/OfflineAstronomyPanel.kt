@@ -147,7 +147,7 @@ internal fun OfflineAstronomyPanel(location: WeatherLocation?, nowProvider: () -
             moonLit?.let { lit ->
                 Text("Освещённость диска · около ${(lit * 100.0).toInt()} %", style = MaterialTheme.typography.bodySmall)
             }
-            Text("Приближённый астрономический расчёт, не прогноз погоды. Выберите пояс места вручную. Z означает UTC. Рельеф и облачность не учтены. Не используйте для решений о безопасности, времени возвращения или разрешённых сроках охоты.", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text("Приближённый расчёт (уравнение времени NOAA низкого порядка и среднее синодическое обращение Луны), не эфемерида и не прогноз погоды. Выберите пояс места вручную. Z означает UTC. Рельеф, преломление и облачность не учтены. Не используйте для решений о безопасности, времени возвращения или разрешённых сроках охоты.", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }

@@ -45,14 +45,20 @@ class OfflineDatelineRendererTest {
         assertEquals(points, cluster.points)
     }
 
-    @Test fun wrappingPacificHeaderIsNotALinearMapsforgeLimit() {
+    @Test fun wrappingPacificHeaderCannotBeAMapsforgeBoundingBox() {
         val wrap = OfflineMapCoverage(64.0, 170.0, 68.0, -170.0)
         assertTrue(wrap.wrapsDateline)
-        val linear = BoundingBox(wrap.minLatitude, wrap.minLongitude, wrap.maxLatitude, wrap.maxLongitude)
-        assertFalse(linear.contains(LatLong(66.0, 175.0)))
-        assertFalse(linear.contains(LatLong(66.0, -175.0)))
-        assertTrue(wrap.contains(66.0, 175.0))
-        assertTrue(wrap.contains(66.0, -175.0))
+        try {
+            BoundingBox(wrap.minLatitude, wrap.minLongitude, wrap.maxLatitude, wrap.maxLongitude)
+            throw AssertionError("Mapsforge BoundingBox must reject wrapping longitude")
+        } catch (_: IllegalArgumentException) {
+        }
+        val stored = BoundingBox(64.0, -170.0, 68.0, 170.0)
+        assertTrue(stored.contains(LatLong(66.0, 0.0)))
+        val coverage = ru.dikora.app.data.map.coverageFromLinearHeaderBounds(64.0, -170.0, 68.0, 170.0)
+        assertTrue(coverage.wrapsDateline)
+        assertFalse(coverage.contains(66.0, 0.0))
+        assertTrue(coverage.contains(66.0, 175.0))
     }
 
     @Test fun ordinaryOutOfCoverageAndWorldCoordinatesAreNotRewritten() {
