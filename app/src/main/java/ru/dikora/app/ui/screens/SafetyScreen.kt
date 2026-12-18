@@ -182,9 +182,13 @@ fun SafetyScreen(
     val notificationSettingsLauncher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {}
     fun openNotificationSettings() {
         try {
-            notificationSettingsLauncher.launch(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).apply {
-                putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
-            })
+            val destination = reminderScheduler.reminderNotificationSettingsIntent()
+            try {
+                notificationSettingsLauncher.launch(destination)
+            } catch (missing: android.content.ActivityNotFoundException) {
+                if (destination.action != Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS) throw missing
+                notificationSettingsLauncher.launch(reminderScheduler.reminderNotificationSettingsIntent(preferChannel = false))
+            }
         } catch (_: Exception) {
             scope.launch { snackbar.showSnackbar("Открой настройки Android → Приложения → DALVETER → Уведомления.") }
         }
