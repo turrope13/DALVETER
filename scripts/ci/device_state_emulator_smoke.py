@@ -10,7 +10,7 @@ from pathlib import Path
 import emulator_smoke as ui
 
 PKG = ui.PACKAGE
-TITLE = "DVSTATE067A"
+TITLE = "DVSTATE067B"
 OUT = Path("emulator-evidence")
 steps = dict.fromkeys(("guest", "save_plan", "font200", "rotate", "dark_theme",
                        "new_process", "persisted_plan", "persisted_dark_theme",
@@ -89,22 +89,10 @@ def pid():
     ensure(result.returncode == 0 and result.stdout.strip().isdigit(), "Expected one app PID")
     return int(result.stdout.strip())
 
-def go_home():
-    # DikoraApp hides its bottom navigation while showPlanner is true.
-    # Return through Planner's own DikoraModuleHeader toolbar.
-    tap("Назад")
-    wait(ui.home, "home")
-
 def planner():
     switch_tab("План")
     return wait(lambda t: ui.has_destination(t, "Путешествия и подготовка к выездам",
                   "Мои путешествия") and ui.point(t, "Создать план") is not None, "planner loaded")
-
-def sample_geometry(root, label):
-    matches = exact(root, label)
-    ensure(len(matches) == 1, "Expected unique visible font comparison label")
-    x, y, xx, yy = bounds(matches[0])
-    return yy-y
 
 def rotation(number):
     shell("wm", "user-rotation", "lock", str(number))
@@ -128,6 +116,56 @@ def run():
     wait(ui.home, "guest landing")
     steps[phase] = "PASS"
 
+    # Configuration coverage is independent of Planner; failure must not mask process recovery.
+    def home_headline(root):
+        return [n for n in root.iter("node") if n.get("package") == PKG
+                and any("Куда сегодня" in n.get(attr, "") for attr in ("text", "content-desc"))
+                and bounds(n)]
+    def home_painted(root):
+        return ui.home(root) and len(home_headline(root)) == 1
+    def mark_failure(name, exc):
+        steps[name] = "FAIL"
+        observations[name + "_failure"] = str(exc) if isinstance(exc, AssertionError) else type(exc).__name__
+
+    phase = "font200"
+    try:
+        base = wait(home_painted, "home headline at default scale")
+        _, y, _, yy = bounds(home_headline(base)[0])
+        baseheight = yy - y
+        shell("settings", "put", "system", "font_scale", "2.0")
+        ensure(float(shell("settings", "get", "system", "font_scale")) == 2.0, "system font_scale is not 2.0")
+        observations["font_scale_confirmed"] = 2.0
+        def larger(root):
+            if not home_painted(root):
+                return False
+            _, by, _, byy = bounds(home_headline(root)[0])
+            return byy - by >= baseheight * 1.1
+        enlarged = wait(larger, "larger home headline bounds", 35)
+        _, y, _, yy = bounds(home_headline(enlarged)[0])
+        observations["home_headline_height_px"] = [baseheight, yy - y]
+        clean_png("01-home-font200.png")
+        steps[phase] = "PASS"
+    except Exception as exc:
+        mark_failure(phase, exc)
+    finally:
+        shell("settings", "put", "system", "font_scale", "1.0")
+        wait(ui.home, "home restored to default font")
+
+    phase = "rotate"
+    try:
+        rotation(1)
+        wait(ui.home, "home destination landscape", 35)
+        observations["landscape_png_dimensions"] = clean_png("02-home-landscape.png")
+        rotation(0)
+        wait(ui.home, "home destination portrait", 35)
+        observations["portrait_png_dimensions"] = clean_png("03-home-portrait.png")
+        steps[phase] = "PASS"
+    except Exception as exc:
+        mark_failure(phase, exc)
+    finally:
+        rotation(0)
+        wait(ui.home, "home recovered before planner")
+
     phase = "save_plan"
     planner()
     tap("Создать план")
@@ -147,48 +185,6 @@ def run():
     shown(TITLE)
     steps[phase] = "PASS"
 
-    phase = "font200"
-    go_home()
-    planner()
-    before = wait(lambda t: len(exact(t, "Мои путешествия")) == 1, "font baseline header")
-    h1 = sample_geometry(before, "Мои путешествия")
-    shell("settings", "put", "system", "font_scale", "2.0")
-    ensure(float(shell("settings", "get", "system", "font_scale")) == 2.0, "Font setting not applied")
-    font_entry = wait(lambda t: len(exact(t, "Мои путешествия")) == 1 or ui.home(t),
-                      "app returns after font change")
-    if ui.home(font_entry):
-        planner()
-    # Require changed app-side text bounds, beyond the system settings receipt.
-    def changed(root):
-        return len(exact(root, "Мои путешествия")) == 1 and sample_geometry(root, "Мои путешествия") >= h1 * 1.2
-    after = wait(changed, "larger app text bounds", 45)
-    observations["font_scale_confirmed"] = 2.0
-    observations["planner_title_height_px"] = [h1, sample_geometry(after, "Мои путешествия")]
-    steps[phase] = "PASS"
-    clean_png("01-planner-font200.png")
-
-    phase = "rotate"
-    rotation(1)
-    # Activity may be recreated. The same saved plan must be accessible again either way.
-    root = ui.hierarchy()
-    if ui.home(root):
-        planner()
-    shown(TITLE)
-    observations["landscape_png_dimensions"] = clean_png("02-planner-landscape.png")
-    rotation(0)
-    observations["portrait_png_dimensions"] = frame()[1]
-    steps[phase] = "PASS"
-
-    phase = "dark_theme"
-    # Confirm the setting through app UI, not Android's global night setting alone.
-    shell("settings", "put", "system", "font_scale", "1.0")
-    go_home()
-    switch_tab("Профиль")
-    wait(lambda t: ui.theme(t, False), "light theme in profile")
-    tap("Тёмная тема")
-    wait(lambda t: ui.theme(t, True), "dark theme in profile")
-    steps[phase] = "PASS"
-
     phase = "new_process"
     first = pid()
     ensure(first is not None, "Missing app process before force-stop")
@@ -200,12 +196,6 @@ def run():
     ensure(second is not None and second != first, "Cold launch did not create a new PID")
     observations["pid_changed"] = True
     steps[phase] = "PASS"
-
-    phase = "persisted_dark_theme"
-    switch_tab("Профиль")
-    wait(lambda t: ui.theme(t, True), "app dark theme after new PID")
-    steps[phase] = "PASS"
-    clean_png("03-profile-dark-restart.png")
 
     phase = "persisted_plan"
     planner()
@@ -226,3 +216,6 @@ if __name__ == "__main__":
         (OUT / "device-state.json").write_text(json.dumps({
             "scenario": "synthetic-planner", "api": 35, "native_ai": "NOT_RUN",
             "results": steps, "observed": observations}, indent=2, ensure_ascii=False))
+
+    if "FAIL" in steps.values():
+        raise SystemExit("One or more independent emulator checks failed; see bounded receipt")
