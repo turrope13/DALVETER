@@ -1,3 +1,9 @@
+# GLOBAL MASTER · тайм-ауты Compose и Arena №435
+
+[Промежуточный разбор](reports/2026-12-18_MASTER_COMPOSE_TIMEOUTS_AND_ARENA_001.md). Проверенная база `e5873452`. Head `766f9755` FAIL: 1672 PASS / 9 AppNotIdle / 1 SKIP, Lint без ошибок. [Изоляция](https://github.com/turrope13/DALVETER/actions/runs/50267350214) идёт. Arena №435 зелёный на своей базе; его два файла сохранены отдельно в `00bb2850`, не включены в №422. Main не обновлялась.
+
+---
+
 # GLOBAL MASTER · отчёт 11:45 МСК
 
 [Доказательства и очередь](reports/2026-12-18_DALVETER_HOURLY_1145.md). Порция 2 `e5873452` — проверенная: 1675 PASS / 1 SKIP. Порция 3 `a9e43f38` FAIL одного теста Compose; в изоляции тот же класс PASS 2/2. Два предупреждения Planner исправлены и подтверждены отдельно; новый head `766f9755` в общем CI. В Android редактор «Безопасность» открылся, ввод не был зачтён. Main не обновлялась; restore закрыт.
