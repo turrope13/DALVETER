@@ -1,0 +1,186 @@
+name: DALVETER 068 ephemeral Backup SAF save
+on:
+  push:
+    branches: [validation/backup-save-068-ephemeral-20261218]
+    paths: ['.github/workflows/dalveter-backup-save-068-ephemeral.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-backup-save-068-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  emulator:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 3
+      - name: Confirm pinned source parent
+        run: |
+          set -euo pipefail
+          verified='5ff1e934996712b07248fb018af50e535a16e968'
+          test "$(git rev-parse HEAD^^)" = "$verified"
+          diff -u <(printf '%s\n' '.github/workflows/dalveter-backup-save-068-ephemeral.yml' 'scripts/ci/backup_save_068_emulator.py') <(git diff --name-only "$verified" HEAD)
+      - name: Test UI selector logic
+        run: python3 -m unittest discover -s scripts/ci -p test_emulator_smoke.py -v
+      - name: Check KVM and SDK availability
+        run: |
+          set -euo pipefail
+          mkdir -p emulator-evidence
+          test -c /dev/kvm || { echo "::error::KVM unavailable"; exit 1; }
+          if [[ ! -r /dev/kvm || ! -w /dev/kvm ]]; then
+            sudo setfacl -m "u:$(id -un):rw" /dev/kvm
+          fi
+          test -r /dev/kvm && test -w /dev/kvm
+          sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          test -d "$sdk"
+          manager=$(command -v sdkmanager || true)
+          if [[ -z "$manager" ]]; then
+            for path in "$sdk"/cmdline-tools/latest/bin/sdkmanager "$sdk"/cmdline-tools/*/bin/sdkmanager; do
+              if [[ -x "$path" ]]; then manager="$path"; break; fi
+            done
+          fi
+          test -x "$manager"
+          {
+            echo "SDK_MANAGER=$manager"
+            echo "ANDROID_HOME=$sdk"
+          } >> "$GITHUB_ENV"
+          {
+            dirname "$manager"
+            echo "$sdk/emulator"
+            echo "$sdk/platform-tools"
+          } >> "$GITHUB_PATH"
+      - name: Install emulator system image
+        timeout-minutes: 12
+        run: |
+          set -euo pipefail
+          "$SDK_MANAGER" --sdk_root="$ANDROID_HOME" --install 'emulator' 'platform-tools' 'build-tools;35.0.0' 'system-images;android-35;google_apis;x86_64'
+          emulator -accel-check
+      - name: Restore Gradle dependencies
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: dalveter-gradle-mirror-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/*.gradle.kts', 'gradle/**', 'gradle.properties') }}
+      - name: Compile emulator diagnostic APK without native AI
+        run: |
+          set -euo pipefail
+          test -z "$(find . -type f \( -name '*.apk' -o -name '*.aab' \) -print -quit)"
+          bash gradlew --no-daemon -PdalveterNativeAi=false :app:assembleDebug --dry-run | tee "$RUNNER_TEMP/backup-ephemeral-graph.txt"
+          grep -q '^:app:assembleDebug SKIPPED$' "$RUNNER_TEMP/backup-ephemeral-graph.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*(Release|AndroidTest)[^ ]*|bundle(Debug|Release)|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Release|AndroidTest)[^ ]*)[[:space:]]' "$RUNNER_TEMP/backup-ephemeral-graph.txt"; then
+            exit 1
+          fi
+          bash gradlew --no-daemon -PdalveterNativeAi=false :app:assembleDebug
+          apk=app/build/outputs/apk/debug/app-debug.apk
+          test -f "$apk"
+          bt="$ANDROID_HOME/build-tools/35.0.0"
+          "$bt/apksigner" verify --print-certs "$apk" | grep -E '^Signer #1 certificate (DN|SHA-256 digest):' > emulator-evidence/debug-signature.txt
+          "$bt/aapt" dump badging "$apk" | grep '^package:' > emulator-evidence/apk-package-version.txt
+          grep -F "name='ru.dikora.app'" emulator-evidence/apk-package-version.txt
+          git rev-parse HEAD 5ff1e934996712b07248fb018af50e535a16e968 > emulator-evidence/commit.txt
+          sha256sum "$apk" > emulator-evidence/apk-sha256.txt
+          test -z "$(find app/build -type f -name '*.aab' -print -quit)"
+      - name: Boot clean Android 35 emulator
+        timeout-minutes: 8
+        run: |
+          set -euo pipefail
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/dalveter-avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME" >> "$GITHUB_ENV"
+          printf 'no\n' | avdmanager create avd --force --name dalveter-smoke --package 'system-images;android-35;google_apis;x86_64'
+          nohup emulator -avd dalveter-smoke -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -accel on -memory 3072 -cores 2 > "$RUNNER_TEMP/emulator.log" 2>&1 < /dev/null &
+          echo "DALVETER_EMULATOR_PID=$!" >> "$GITHUB_ENV"
+          adb start-server
+          deadline=$((SECONDS + 360))
+          while (( SECONDS < deadline )); do
+            if [[ "$(timeout 10 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)" == 1 ]]; then break; fi
+            sleep 5
+          done
+          test "$(timeout 10 adb shell getprop sys.boot_completed | tr -d '\r')" = 1
+          adb shell input keyevent 82
+          adb shell wm size 1080x2400
+          adb shell wm density 440
+          adb shell settings put global window_animation_scale 0
+          adb shell settings put global transition_animation_scale 0
+          adb shell settings put global animator_duration_scale 0
+          mkdir -p emulator-evidence
+          adb install app/build/outputs/apk/debug/app-debug.apk | tee emulator-evidence/install.txt
+          grep -Fx 'Success' emulator-evidence/install.txt
+          adb shell getprop ro.build.version.sdk > emulator-evidence/api.txt
+      - name: Verify real offline SAF save and independent ZIP readback
+        timeout-minutes: 10
+        run: python3 scripts/ci/backup_save_068_emulator.py
+      - name: Independently erase and verify no workspace packages
+        if: always()
+        run: |
+          set -euo pipefail
+          rm -rf -- "$GITHUB_WORKSPACE/app/build"
+          test -z "$(find "$GITHUB_WORKSPACE" -type f \( -name '*.apk' -o -name '*.aab' \) -print -quit)"
+          mkdir -p emulator-evidence
+          printf 'PASS: no APK/AAB remains in workspace\n' > emulator-evidence/cleanup.txt
+      - name: Remove synthetic archive separately on host and in Downloads
+        if: always()
+        timeout-minutes: 2
+        run: |
+          set -euo pipefail
+          local_archive="$RUNNER_TEMP/dalveter-backup-save-synthetic.bin"
+          marker="$RUNNER_TEMP/dalveter-backup-save-basename.txt"
+          rm -f -- "$local_archive"
+          test ! -e "$local_archive"
+          if [[ -f "$marker" ]]; then
+            name="$(cat "$marker")"
+            [[ "$name" =~ ^DALVETER-[0-9]{8}-[0-9]{6}\.dikora-backup$ ]]
+            timeout 15 adb shell rm -f -- "/sdcard/Download/$name"
+            timeout 15 adb shell test '!' -e "/sdcard/Download/$name"
+            rm -f -- "$marker"
+          fi
+          mkdir -p emulator-evidence
+          printf 'PASS: no synthetic archive remains in tested locations\n' > emulator-evidence/archive-cleanup.txt
+      - name: Independently shut down and erase synthetic AVD
+        if: always()
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          timeout 20 adb uninstall ru.dikora.app >/dev/null 2>&1 || true
+          timeout 20 adb emu kill >/dev/null 2>&1 || true
+          pid="${DALVETER_EMULATOR_PID:-}"
+          if [[ "$pid" =~ ^[0-9]+$ ]]; then
+            for _ in {1..20}; do
+              if ! kill -0 "$pid" 2>/dev/null; then break; fi
+              if [[ "$(ps -o stat= -p "$pid" 2>/dev/null || true)" == Z* ]]; then break; fi
+              sleep 1
+            done
+          fi
+          avd="$RUNNER_TEMP/dalveter-avd"
+          for _ in {1..5}; do
+            if rm -rf -- "$avd" && test ! -e "$avd"; then break; fi
+            sleep 2
+          done
+          test ! -e "$avd"
+          mkdir -p emulator-evidence
+          printf 'PASS: synthetic AVD removed\n' > emulator-evidence/avd-cleanup.txt
+      - name: Upload allowlisted text receipts only
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: DALVETER-068-backup-SAF-save-text-receipts
+          path: |
+            emulator-evidence/commit.txt
+            emulator-evidence/apk-sha256.txt
+            emulator-evidence/apk-package-version.txt
+            emulator-evidence/debug-signature.txt
+            emulator-evidence/install.txt
+            emulator-evidence/api.txt
+            emulator-evidence/offline-settings.json
+            emulator-evidence/backup-saf-save.json
+            emulator-evidence/cleanup.txt
+            emulator-evidence/avd-cleanup.txt
+            emulator-evidence/archive-cleanup.txt
+          retention-days: 3
+          if-no-files-found: warn
