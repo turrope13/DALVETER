@@ -1,0 +1,295 @@
+
+===== Cycle 035 =====
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+PASS matching across fields and word order
+PASS Russian yo normalization
+PASS favorite filter
+PASS stable date ordering
+PASS missing place fails closed
+PASS ambiguous place fails closed
+PASS named place cannot absorb linked observation
+PASS linked place matches ID not name
+PASS GPS does not claim name-only observation
+PASS conflicting copies excluded before search
+PASS identical copies collapse
+PASS invalid identity and time excluded
+PASS invalid interval
+PASS UTC day boundary
+PASS local day boundary
+PASS punctuation-only query rejected
+PASS long query rejected
+PASS invalid weather query avoids grouping rows
+PASS blank weather location identity rejected
+PASS blank linked location rejected
+PASS invalid copy cannot disambiguate linked location
+PASS stable identity tie
+PASS large collection full search
+PASS exact observation snapshot accepted
+PASS stale observation rejected
+PASS same version changed data rejected
+PASS missing record rejected
+PASS duplicate even identical mutation rejected
+PASS blank key rejected
+PASS changed location rejected
+PASS valid cache confirmed
+PASS stale cache still attributable
+PASS orphan cache excluded
+PASS ambiguous location cache excluded
+PASS ambiguous forecast cache excluded
+PASS future cache excluded
+PASS empty cache excluded
+PASS MAP valid selection
+PASS MAP conflicting identity rejected
+PASS MAP identical copies collapse
+PASS MAP missing coordinate pair rejected
+PASS MAP bad coordinates rejected
+PASS MAP named place without coordinates allowed
+PASS MAP blank identity rejected
+PASS 062 current field weather
+PASS 062 moved map place
+PASS 062 detached coordinates
+PASS 062 same name new id
+PASS 062 two owners same map point
+PASS 062 conflicting payloads
+PASS 062 invalid location weather link
+PASS 062 selected forecast wins over first
+PASS 062 deleted destination never redirects
+PASS 062 ambiguous deep link
+PASS 062 missing map never redirects
+PASS 062 no target uses available default
+Cycle 035: 56 scenarios
+EXIT 0: Cycle 035
+
+===== Unified 010 =====
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+PASS valid nested object and scalars
+PASS escaped surrogate pair
+PASS escaped controls
+PASS reject duplicate including escaped key
+PASS reject nested duplicate
+PASS reject trailing data
+PASS reject nonobject root
+PASS reject trailing comma object
+PASS reject trailing comma array
+PASS reject leading zero
+PASS reject invalid exponent
+PASS reject incomplete fraction
+PASS reject overflow number
+PASS reject oversized number
+PASS reject invalid Unicode escape
+PASS reject lone surrogate
+PASS reject raw control
+PASS reject invalid escape
+PASS reject deep nesting
+PASS reject long string
+PASS reject long array
+PASS reject global node excess
+PASS reject oversized input
+PASS cancel parsing
+PASS same endpoint redirect then parse
+PASS reject cross origin
+PASS reject HTTP downgrade
+PASS reject modified coordinates
+PASS reject redirect userinfo and port
+PASS reject arbitrary path and fragment
+PASS redirect loop bounded
+PASS revoke before redirect connection
+PASS actual apparent temperature maps through JSON parser
+PASS invalid apparent temperature unit rejected
+PASS invalid apparent temperature range rejected
+PASS mapsforge rejects oversize stream count
+PASS clean generation accepted
+PASS unexpected generation sibling rejected
+PASS manifest mutation during data verification rejected
+Unified 010: 39 scenarios
+EXIT 0: Unified 010
+
+===== Unified 013 =====
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+PASS independent reference round trip
+PASS overlapping reference roots refused
+PASS reference replacement refused
+PASS reference oversized refused
+PASS reference symlink refused
+PASS reference cancellation propagates
+PASS source list mutation does not alter snapshot
+PASS manifest identical replacement refused
+PASS snapshot root mutation refused
+PASS snapshot cancellation propagates
+PASS normal map unlink
+PASS missing map removable
+PASS new map after capture preserved
+PASS replacement preserved and index rolled back
+PASS map length changed refused
+PASS map symlink replacement refused
+PASS map directory replacement refused
+PASS initial symlink refused
+UNIFIED 013: 18 scenarios passed
+EXIT 0: Unified 013
+
+===== Weather Repository =====
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+PASS stale observation deletion keeps data and photo
+PASS confirmed deletion removes unreferenced photo
+PASS shared photo remains
+PASS stale favorite fails
+PASS favorite confirmed
+PASS stale location cannot be forgotten
+PASS linked observation protects location
+PASS stale location favorite fails
+PASS ambiguous MAP relationship blocks write
+PASS ambiguous named place blocks write
+PASS ambiguous GPS place blocks write
+PASS read failure prevents dispatch
+PASS missing location prevents dispatch
+PASS changed coordinates prevent dispatch
+PASS valid location permits provider
+PASS orphan cache not returned
+PASS 056 matching MET location reuses forecast
+PASS 056 changed MET coordinates block stale fallback
+PASS 056 duplicate cache blocks dispatch
+PASS 056 missing MET binding blocked
+PASS 056 provider name without binding rejected on save
+PASS 056 empty location name blocks dispatch
+PASS restore admission denies weather photo operations before storage access
+PASS weather admission survives metadata update and photo cleanup
+PASS uncertain weather metadata never deletes old photo
+PASS weather cleanup cancellation releases outer and nested leases
+WeatherRepository: 26 scenarios
+EXIT 0: Weather Repository
+
+===== Cycle 046 =====
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+PASS both cost parts known
+PASS daily only partial
+PASS fixed only partial
+PASS neither unknown
+PASS zero fixed cost explicit
+PASS zero daily cost explicit
+PASS partial target deficit lower bound
+PASS fixed partial deficit
+PASS partial stock unknown
+PASS partial target equal stock not covered
+PASS complete target deficit
+PASS water unchanged by partial budget
+PASS complete marked stock
+PASS zero stock blocks completion
+PASS negative stock blocks completion
+PASS repair flag not hidden by complete marks
+PASS duplicates in inventory ambiguous
+PASS missing kit unknown
+PASS duplicate kit unknown
+PASS blank kit unresolved
+PASS shared item counted once
+PASS extra selected included
+PASS orphan flags not selection
+PASS other plan flags not counted
+PASS invalid checklist unknown
+PASS empty checklist unknown
+PASS search across fields and ё
+PASS search place and title
+PASS search oversize rejects
+PASS search punctuation only rejects
+PASS index 10000 plans
+PASS resource randomized oracle
+PASS plan ties use stable identity order
+PASS gear selection empty
+PASS gear selection excludes conflicts and blank identities
+PASS gear selection 10000 rows
+PASS nonoverlapping 10000 plans
+PASS schedule conflict preview bounded
+38 cycle 046 scenarios passed
+EXIT 0: Cycle 046
+
+===== Cycle 047 =====
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+PASS initial offline load
+PASS note write with empty baseline
+PASS stale note cannot overwrite
+PASS current note baseline accepted
+PASS unrelated favorite kept
+PASS stale favorite fails
+PASS offline flag independent
+PASS stale offline flag fails
+PASS legacy API remains compatible
+PASS record view does not change note
+PASS view advances timestamp
+PASS failed write does not report success
+PASS read-only reference survives history failure
+PASS missing article cannot create note
+PASS blank ID rejected
+PASS parallel writers share one expected baseline
+PASS duplicate personal rows not arbitrarily selected
+PASS duplicate document blocks unrelated write
+PASS negative view timestamp blocks personal document
+PASS invalid bundled IDs cannot initialize catalog
+PASS invalid bundled ID leaves existing catalog available
+PASS damaged stored catalog fallback retains original
+PASS direct catalog update rejects damaged existing IDs
+PASS ambiguous catalog no fallback rejects direct article
+PASS archive preserves personal history
+PASS search overlength explicitly rejected
+PASS region overlength explicitly rejected
+PASS season overlength explicitly rejected
+PASS cancellation before normalization
+PASS canonical search and all terms
+PASS 10000 records exact search
+PASS queue excludes conflicting saved item
+PASS queue exact duplicates count once
+PASS queue mismatched personal ID excluded
+PASS identifier bounds raw observations
+PASS identifier accepts at boundary and deduplicates normalized traits
+PASS identifier cancellation before oversized normalization
+PASS identifier top 30 equals independent ranking across orderings
+PASS collection preserves positions and conflicts
+PASS collection exact copies not double counted
+PASS collection search by id keeps unavailable references
+PASS 059 every saved title reachable once
+PASS 059 oversized index clamped
+PASS 059 negative index clamped
+PASS 059 empty page zero limit
+PASS 059 late search hit before page cap
+PASS 059 blank and punctuation differ
+PASS 059 long input cannot match a prefix
+PASS overlong whitespace query rejected
+PASS 128-character whitespace query remains empty filter
+PASS 059 scientific query and mixed terms
+PASS 059 filtering cannot disambiguate conflicting entries
+PASS 059 viewed has independent last page
+PASS 060 search by topic of evidence
+PASS 060 search by date of review
+PASS 060 URL search ranks below title
+PASS 060 invalid URL not added to search
+PASS 063 every linked item reachable in plan order
+PASS 063 header counts linked only
+PASS 063 no duplicates on last page
+PASS 063 outdated excluded and counted
+PASS 063 excluded ambiguous reference
+PASS 063 unrelated categories do not hide linked articles
+PASS 063 suggestions capped independently
+PASS 063 saved first
+65 knowledge repository and browse scenarios passed
+EXIT 0: Cycle 047
+
+===== Cycle 064 =====
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+PASS 064 production validation on bundled catalog
+PASS 064 every active article in exactly one link group
+PASS 064 accepted name finds intended ID
+PASS 064 evidence domain finds all twelve tree cards
+PASS 064 reject malformed URL before storage
+PASS 064 reject unbacked verified article
+PASS 064 reject future revision before storage
+PASS 064 reject repeated evidence type
+PASS 064 reject impossible calendar date
+9 scenarios passed
+EXIT 0: Cycle 064
+
+TARGETED_SET_EXIT=0
