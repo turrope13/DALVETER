@@ -86,5 +86,20 @@ public final class SyntheticMapFixture {
         } finally {
             readback.close();
         }
+        // The XML reader closes the writer sink in its finally block, and MapFile
+        // is closed above. Report non-daemon threads before exiting this CLI.
+        // An assertion/IO/close failure never reaches this success path.
+        for (var entry : Thread.getAllStackTraces().entrySet()) {
+            var thread = entry.getKey();
+            if (thread == Thread.currentThread() || thread.isDaemon() || !thread.isAlive()) continue;
+            System.out.printf("Remaining non-daemon JVM thread: %s (%s)%n", thread.getName(), thread.getState());
+            for (var frame : java.util.Arrays.stream(entry.getValue()).limit(8).toList()) {
+                System.out.println("  at " + frame);
+            }
+        }
+        System.out.println("Validated fixture: writer sink and reader closed; exiting CLI");
+        System.out.flush();
+        if (System.out.checkError()) throw new IllegalStateException("Could not write validation report");
+        System.exit(0);
     }
 }
