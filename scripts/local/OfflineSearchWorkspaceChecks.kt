@@ -28,6 +28,20 @@ fun main() {
     val fixtures = listOf(Place(0, "Речной", "Окунь"), Place(1, "Речной сад", "Другое"),
         Place(2, "Окунь", "Другое"), Place(3, "Речной окунь", "Река"),
         Place(4, "Летний речной окунь", "Река"), Place(5, "Речной окунь сегодня", "Река"))
+    test("coordinate search treats only exact antimeridian aliases as equivalent") {
+        val rows = listOf(Place(0, "East alias", "", "63.25, 180.00000"),
+            Place(1, "West alias", "", "63.25, -180.00000"),
+            Place(2, "East nearby", "", "63.25, 179.99999"),
+            Place(3, "West nearby", "", "63.25, -179.99999"),
+            Place(4, "Other latitude", "", "63.24, 180.00000"))
+        val lookup = index(rows)
+        check(lookup.search("63,25; -180") == rows.take(2)) { "West alias missed east record" }
+        check(lookup.search("63.25, +180") == rows.take(2)) { "East alias missed west record" }
+        check(lookup.search("63.25, 179.99999") == listOf(rows[2]))
+        check(lookup.search("63.25, -179.99999") == listOf(rows[3]))
+        check(lookup.search("63.24, -180") == listOf(rows[4]))
+        check(lookup.search("63.25, 180.00001").isEmpty())
+    }
     test("cross-field partial matches never leak to the next record") {
         check(index(fixtures).search("Речной окунь").map { it.number } == listOf(3, 5, 4, 0))
     }
