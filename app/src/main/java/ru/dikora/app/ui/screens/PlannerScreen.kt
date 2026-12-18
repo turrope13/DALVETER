@@ -1476,7 +1476,7 @@ private fun PlannerDetailLine(label: String, value: String) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun PlannerPlanEditorDialog(
+internal fun PlannerPlanEditorDialog(
     initial: PlannerPlan?,
     places: List<PlaceEntry>,
     kits: List<GearKit>,
