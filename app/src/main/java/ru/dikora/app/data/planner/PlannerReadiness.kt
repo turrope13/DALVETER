@@ -1,5 +1,6 @@
 package ru.dikora.app.data.planner
 
+import ru.dikora.app.data.gear.GearItem
 import ru.dikora.app.data.gear.GearKit
 
 data class PlannerReadiness(
@@ -42,8 +43,24 @@ internal fun resolvePlannerGearReferences(plan: PlannerPlan, kits: List<GearKit>
     return PlannerGearReferences(expected, available, requested - uniqueKits.keys)
 }
 
-/** Checklist progress only, not a safety assessment. No storage or network side effects. */
+/** Resolves kits and stocked inventory; missing or ambiguous kits cannot appear complete. */
 fun assessPlannerReadiness(
+    plan: PlannerPlan,
+    kits: List<GearKit>,
+    items: List<GearItem>,
+    states: Map<PlannerGearPreparationKey, PlannerGearPreparationState>,
+): PlannerReadiness {
+    val refs = resolvePlannerGearReferences(plan, kits, items.map { it.id })
+    val stocked = items.groupingBy { it.id }.eachCount()
+        .filter { (id, count) -> id.isNotBlank() && count == 1 }
+        .keys
+        .filter { id -> items.singleOrNull { it.id == id }?.quantity?.let { it > 0 } == true }
+        .toSet()
+    return assessPlannerReadiness(plan, refs.expectedIds, stocked, states, refs.unresolvedKitIds.size)
+}
+
+/** Checklist progress only, not a safety assessment. No storage or network side effects. */
+internal fun assessPlannerReadiness(
     plan: PlannerPlan,
     expectedGearIds: Set<String>,
     availableGearIds: Set<String>,

@@ -102,6 +102,7 @@ import ru.dikora.app.data.planner.PlannerGearPreparationKey
 import ru.dikora.app.data.planner.PlannerGearPreparationLoadResult
 import ru.dikora.app.data.planner.PlannerGearPreparationState
 import ru.dikora.app.data.planner.PlannerGearPreparationStore
+import ru.dikora.app.data.planner.assessPlannerReadiness
 import ru.dikora.app.data.planner.PlannerLoadResult
 import ru.dikora.app.data.planner.PlannerPlan
 import ru.dikora.app.data.planner.PlannerRepository
@@ -339,7 +340,10 @@ fun FieldModeScreen(
             expectedKitItemIds + extraSelectedIds, snapshot.items.map { it.id }, true
         )
     } == true
-    val progressParts = if (plan != null && gearReady && referencesReady && danglingExtraCount == 0) {
+    val readiness = if (plan != null && gearSnapshot != null && prepStates != null)
+        assessPlannerReadiness(plan, gearSnapshot.kits, gearSnapshot.items, prepStates) else null
+    val progressParts = if (plan != null && gearReady && referencesReady && danglingExtraCount == 0 &&
+        (readiness?.unresolvedKitCount ?: 0) == 0) {
         val progress = plannerPreparationProgress(plan, gearSnapshot!!.kits, gearSnapshot.items, prepStates!!)
         if (progress.percent != null && progress.repairGearCount == 0) progress.completedWork to progress.totalWork else null
     } else null
@@ -347,7 +351,8 @@ fun FieldModeScreen(
         plan == null -> "Нет связанного PLANNER-плана"
         data?.planner is PlannerLoadResult.Failure -> "PLANNER не загружен"
         gearSnapshot == null || prepStates == null || !gearIdsUnique -> "Сводка подготовки частично недоступна"
-        missingKits > 0 || missingKitItems > 0 || danglingExtraCount > 0 -> "Подготовка не подтверждена: есть отсутствующие связи"
+        missingKits > 0 || (readiness?.unresolvedKitCount ?: 0) > 0 || missingKitItems > 0 || danglingExtraCount > 0 ->
+            "Подготовка не подтверждена: есть отсутствующие связи"
         progressParts == null -> "Нет оценимых пунктов или подготовка не подтверждена"
         else -> "Подготовлено ${progressParts.first}/${progressParts.second} отметок · ${progressParts.first * 100 / progressParts.second}%"
     }

@@ -6,14 +6,12 @@
 
 ## CI
 
-Super Lab Android `50351938261` on `b342a58`: **FAILURE** (remainder). Compose-sensitive passed. Mapsforge `BoundingBox` rejects wrapping longitudes; the b342a58 test constructed that box.
+Super Lab `50353990871` on `436bca0`: **SUCCESS**. Prior remainder **FAILURE** was `50351938261` on `b342a58`.
 
-## This working tree (unpushed until Super Lab on `b342a58` finishes)
+## Working tree (push after Super Lab on `436bca0`)
 
-- Mapsforge linear min/max of Pacific points (`-170…170`) reinterpreted as short wrap (`170…-170`); world and Europe–Chukotka stay linear.
-- Binary Mapsforge header bbox reader (magic, version, microdegrees) without opening MapFile/tiles.
-- Nearby search, offline coordinate index ±180, personal-track Chukotka hop.
-- Planner readiness: unresolved kits cannot be 100%.
-- Astronomy copy: NOAA / mean synodic approximation, not an ephemeris.
+- Mapsforge wrap is **not** inferred from two longitudes. Tile gap/seam occupancy required. Wide maps stay linear.
+- `assessPlannerReadiness(plan, kits, items, states)` resolves kits; Field Mode uses `unresolvedKitCount`. Trip scenario: missing kit → pack → complete.
+- Astronomy copy remains approximate (not an ephemeris).
 
 No APK/`main`. llama.cpp/RAM untouched.

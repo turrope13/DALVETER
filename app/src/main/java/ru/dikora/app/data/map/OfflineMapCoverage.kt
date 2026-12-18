@@ -49,25 +49,38 @@ private fun longitudeSpan(minLongitude: Double, maxLongitude: Double): Double =
     if (minLongitude <= maxLongitude) maxLongitude - minLongitude
     else (180.0 - minLongitude) + (maxLongitude + 180.0)
 
-/**
- * Mapsforge BoundingBox rejects minLon > maxLon, so a Pacific extract is stored as the
- * linear min/max of its points (often the long way through 0°). Reinterpret a near-dateline
- * linear span strictly between 180° and 360° as the complementary short wrap.
- */
+/** Header longitudes only. Does not infer a dateline wrap. */
 internal fun coverageFromLinearHeaderBounds(
     minLatitude: Double,
     minLongitude: Double,
     maxLatitude: Double,
     maxLongitude: Double,
+): OfflineMapCoverage = OfflineMapCoverage(minLatitude, minLongitude, maxLatitude, maxLongitude)
+
+/**
+ * A complementary short wrap is used only when a diagnostic tile in the linear gap is absent
+ * and a tile on the short Pacific arc is present. Unknown tiles keep the linear header.
+ */
+internal fun coverageFromHeaderAndTiles(
+    header: OfflineMapCoverage,
+    start: PlaceCoordinates? = null,
+    tilePresent: (latitude: Double, longitude: Double) -> Boolean?,
 ): OfflineMapCoverage {
-    val linear = OfflineMapCoverage(minLatitude, minLongitude, maxLatitude, maxLongitude)
-    if (!linear.valid || linear.wrapsDateline) return linear
-    val span = maxLongitude - minLongitude
-    if (span <= 180.0 || span >= 360.0) return linear
-    if (minLongitude >= 0.0 || maxLongitude <= 0.0) return linear
-    if (abs(minLongitude) <= 90.0 || abs(maxLongitude) <= 90.0) return linear
-    val wrapping = OfflineMapCoverage(minLatitude, maxLongitude, maxLatitude, minLongitude)
-    return if (wrapping.valid && wrapping.wrapsDateline) wrapping else linear
+    if (!header.valid || header.wrapsDateline) return header
+    val span = header.maxLongitude - header.minLongitude
+    if (span <= 180.0 || span >= 360.0) return header
+    if (header.minLongitude >= 0.0 || header.maxLongitude <= 0.0) return header
+    val wrap = OfflineMapCoverage(header.minLatitude, header.maxLongitude, header.maxLatitude, header.minLongitude)
+    if (!wrap.valid || !wrap.wrapsDateline) return header
+    val midLat = (header.minLatitude + header.maxLatitude) / 2.0
+    val gap = tilePresent(midLat, header.centralLongitude())
+    val seam = tilePresent(midLat, wrap.centralLongitude())
+    val startInGap = start != null &&
+        header.contains(start.latitude, start.longitude) &&
+        !wrap.contains(start.latitude, start.longitude)
+    if (gap == true || startInGap) return header
+    if (gap == false && seam == true) return wrap
+    return header
 }
 
 /** Mapsforge projects/clamps a linear longitude; retain the header's representation of ±180°. */

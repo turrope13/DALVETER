@@ -55,10 +55,15 @@ class OfflineDatelineRendererTest {
         }
         val stored = BoundingBox(64.0, -170.0, 68.0, 170.0)
         assertTrue(stored.contains(LatLong(66.0, 0.0)))
-        val coverage = ru.dikora.app.data.map.coverageFromLinearHeaderBounds(64.0, -170.0, 68.0, 170.0)
-        assertTrue(coverage.wrapsDateline)
-        assertFalse(coverage.contains(66.0, 0.0))
-        assertTrue(coverage.contains(66.0, 175.0))
+        val header = ru.dikora.app.data.map.coverageFromLinearHeaderBounds(64.0, -170.0, 68.0, 170.0)
+        assertFalse(header.wrapsDateline)
+        assertTrue(header.contains(66.0, 0.0))
+        val wrap = ru.dikora.app.data.map.coverageFromHeaderAndTiles(header) { _, lon -> kotlin.math.abs(lon) >= 170.0 }
+        assertTrue(wrap.wrapsDateline)
+        assertFalse(wrap.contains(66.0, 0.0))
+        val wide = ru.dikora.app.data.map.coverageFromHeaderAndTiles(header) { _, lon -> kotlin.math.abs(lon) < 90.0 }
+        assertFalse(wide.wrapsDateline)
+        assertTrue(wide.contains(66.0, 0.0))
     }
 
     @Test fun ordinaryOutOfCoverageAndWorldCoordinatesAreNotRewritten() {

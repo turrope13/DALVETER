@@ -31,13 +31,13 @@ class MapsforgeHeaderCoverageTest {
         return bytes
     }
 
-    @Test fun linearPacificHeaderBytesBecomeShortWrap() {
+    @Test fun linearPacificHeaderBytesStayLinearWithoutTiles() {
         val coverage = readMapsforgeHeaderCoverage(
             header(64_000_000, -170_000_000, 68_000_000, 170_000_000)
         )!!
-        assertTrue(coverage.wrapsDateline)
+        assertFalse(coverage.wrapsDateline)
+        assertTrue(coverage.contains(66.0, 0.0))
         assertTrue(coverage.contains(66.0, 175.0))
-        assertFalse(coverage.contains(66.0, 0.0))
     }
 
     @Test fun russiaAndWorldHeadersStayLinear() {

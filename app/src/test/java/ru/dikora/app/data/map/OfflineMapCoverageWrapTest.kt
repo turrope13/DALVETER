@@ -43,23 +43,42 @@ class OfflineMapCoverageWrapTest {
         assertEquals(0, legs.unknown)
     }
 
-    @Test fun mapsforgeLinearMinMaxOfPacificPointsBecomesShortWrap() {
-        val coverage = coverageFromLinearHeaderBounds(64.0, -170.0, 68.0, 170.0)
-        assertTrue(coverage.valid)
-        assertTrue(coverage.wrapsDateline)
-        assertTrue(coverage.contains(66.0, 175.0))
-        assertTrue(coverage.contains(66.0, -175.0))
-        assertFalse(coverage.contains(66.0, 0.0))
+    @Test fun linearHeaderAloneDoesNotBecomeAPacificWrap() {
+        val header = coverageFromLinearHeaderBounds(64.0, -170.0, 68.0, 170.0)
+        assertTrue(header.valid)
+        assertFalse(header.wrapsDateline)
+        assertTrue(header.contains(66.0, 0.0))
+        val unknownTiles = coverageFromHeaderAndTiles(header) { _, _ -> null }
+        assertFalse(unknownTiles.wrapsDateline)
+        assertTrue(unknownTiles.contains(66.0, 0.0))
+    }
+
+    @Test fun wideMapsStayLinearWhenGapTilesExist() {
+        val widePacific = coverageFromLinearHeaderBounds(20.0, -170.0, 70.0, 170.0)
+        val kept = coverageFromHeaderAndTiles(widePacific) { _, lon -> kotlin.math.abs(lon) < 90.0 }
+        assertFalse(kept.wrapsDateline)
+        assertTrue(kept.contains(55.0, 0.0))
+        val northPacific = coverageFromLinearHeaderBounds(30.0, -125.0, 60.0, 150.0)
+        val north = coverageFromHeaderAndTiles(northPacific, PlaceCoordinates(37.8, -122.4)) { _, _ -> true }
+        assertFalse(north.wrapsDateline)
         val russia = coverageFromLinearHeaderBounds(50.0, 20.0, 70.0, 180.0)
-        assertTrue(russia.valid)
-        assertFalse(russia.wrapsDateline)
-        assertTrue(russia.contains(60.0, 40.0))
+        assertFalse(coverageFromHeaderAndTiles(russia) { _, _ -> false }.wrapsDateline)
         val world = coverageFromLinearHeaderBounds(-85.0, -180.0, 85.0, 180.0)
-        assertTrue(world.valid)
-        assertFalse(world.wrapsDateline)
-        assertTrue(world.contains(66.0, 0.0))
+        assertFalse(coverageFromHeaderAndTiles(world) { _, _ -> false }.wrapsDateline)
         val europeToChukotka = coverageFromLinearHeaderBounds(40.0, -10.0, 70.0, 180.0)
-        assertFalse(europeToChukotka.wrapsDateline)
+        assertFalse(coverageFromHeaderAndTiles(europeToChukotka) { _, _ -> false }.wrapsDateline)
+    }
+
+    @Test fun shortWrapRequiresMissingGapTileAndPresentSeamTile() {
+        val header = coverageFromLinearHeaderBounds(64.0, -170.0, 68.0, 170.0)
+        val wrap = coverageFromHeaderAndTiles(header) { _, lon -> kotlin.math.abs(lon) >= 170.0 }
+        assertTrue(wrap.wrapsDateline)
+        assertFalse(wrap.contains(66.0, 0.0))
+        assertTrue(wrap.contains(66.0, 175.0))
+        val startInGap = coverageFromHeaderAndTiles(header, PlaceCoordinates(66.0, 0.0)) { _, lon ->
+            kotlin.math.abs(lon) >= 170.0
+        }
+        assertFalse(startInGap.wrapsDateline)
     }
 
     @Test fun verificationProbeUsesCoveredArcNotThePacificGap() {

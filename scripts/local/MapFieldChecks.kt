@@ -286,7 +286,11 @@ fun main() {
         check(abs(probe.point.longitude) == 180.0)
         check(chukotka.contains(probe.point.latitude, probe.point.longitude))
         val fromHeader = coverageFromLinearHeaderBounds(64.0, -170.0, 68.0, 170.0)
-        check(fromHeader.wrapsDateline && !fromHeader.contains(66.0, 0.0) && fromHeader.contains(66.0, 175.0))
+        check(!fromHeader.wrapsDateline && fromHeader.contains(66.0, 0.0))
+        val wide = coverageFromHeaderAndTiles(fromHeader) { _, lon -> kotlin.math.abs(lon) < 90.0 }
+        check(!wide.wrapsDateline && wide.contains(66.0, 0.0))
+        val wrap = coverageFromHeaderAndTiles(fromHeader) { _, lon -> kotlin.math.abs(lon) >= 170.0 }
+        check(wrap.wrapsDateline && !wrap.contains(66.0, 0.0) && wrap.contains(66.0, 175.0))
     }
     println("Map/field JVM checks: $passed passed, $failed failed"); check(failed==0)
 }

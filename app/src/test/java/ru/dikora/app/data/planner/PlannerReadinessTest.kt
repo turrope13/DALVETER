@@ -68,7 +68,12 @@ class PlannerReadinessTest {
 
     @Test
     fun unresolvedKitsCannotAppearComplete() {
-        val result = assessPlannerReadiness(plan(), emptySet(), emptySet(), emptyMap(), unresolvedKitCount = 1)
+        val result = assessPlannerReadiness(
+            plan().copy(gearKitIds = listOf("missing")),
+            emptyList(),
+            emptyList(),
+            emptyMap(),
+        )
         assertEquals(1, result.unresolvedKitCount)
         assertNull(result.percent)
         assertFalse(result.isPreparationComplete)

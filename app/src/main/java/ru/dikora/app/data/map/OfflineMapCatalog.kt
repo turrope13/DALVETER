@@ -114,9 +114,7 @@ class OfflineMapCatalog(context: Context) {
                     require(box != null) {
                         "Заголовок Mapsforge содержит некорректные географические границы покрытия."
                     }
-                    val coverage = coverageFromLinearHeaderBounds(
-                        box.minLatitude, box.minLongitude, box.maxLatitude, box.maxLongitude
-                    )
+                    val coverage = mapFile.offlineCoverageFromHeaderAndTiles()
                     require(coverage.valid) {
                         "Заголовок Mapsforge содержит некорректные географические границы покрытия."
                     }
