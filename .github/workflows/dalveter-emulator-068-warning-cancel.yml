@@ -1,0 +1,447 @@
+name: DALVETER 068 API35 synthetic WARNING and cancel
+on:
+  push:
+    branches: [validation/emulator-068-warning-cancel-20261218]
+    paths: ['.github/workflows/dalveter-emulator-068-warning-cancel.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-068-warning-cancel-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  emulator:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Confirm pinned source parent
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = '5ff1e934996712b07248fb018af50e535a16e968'
+          test "$(git diff --name-only HEAD^ HEAD)" = '.github/workflows/dalveter-emulator-068-warning-cancel.yml'
+      - name: Test UI selector logic
+        run: python3 -m unittest discover -s scripts/ci -p test_emulator_smoke.py -v
+      - name: Check KVM and SDK availability
+        run: |
+          set -euo pipefail
+          mkdir -p emulator-evidence
+          test -c /dev/kvm || { echo "::error::KVM unavailable"; exit 1; }
+          if [[ ! -r /dev/kvm || ! -w /dev/kvm ]]; then
+            sudo setfacl -m "u:$(id -un):rw" /dev/kvm
+          fi
+          test -r /dev/kvm && test -w /dev/kvm
+          sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          test -d "$sdk"
+          manager=$(command -v sdkmanager || true)
+          if [[ -z "$manager" ]]; then
+            for path in "$sdk"/cmdline-tools/latest/bin/sdkmanager "$sdk"/cmdline-tools/*/bin/sdkmanager; do
+              if [[ -x "$path" ]]; then manager="$path"; break; fi
+            done
+          fi
+          test -x "$manager"
+          {
+            echo "SDK_MANAGER=$manager"
+            echo "ANDROID_HOME=$sdk"
+          } >> "$GITHUB_ENV"
+          {
+            dirname "$manager"
+            echo "$sdk/emulator"
+            echo "$sdk/platform-tools"
+          } >> "$GITHUB_PATH"
+      - name: Install emulator system image
+        timeout-minutes: 12
+        run: |
+          set -euo pipefail
+          "$SDK_MANAGER" --sdk_root="$ANDROID_HOME" --install 'emulator' 'platform-tools' 'build-tools;35.0.0' 'system-images;android-35;google_apis;x86_64'
+          emulator -accel-check
+      - name: Restore Gradle dependencies
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: dalveter-gradle-mirror-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/*.gradle.kts', 'gradle/**', 'gradle.properties') }}
+      - name: Compile emulator diagnostic APK without native AI
+        run: |
+          set -euo pipefail
+          test -z "$(find . -type f \( -name '*.apk' -o -name '*.aab' \) -print -quit)"
+          bash gradlew --no-daemon -PdalveterNativeAi=false :app:assembleDebug
+          apk=app/build/outputs/apk/debug/app-debug.apk
+          test -f "$apk"
+          bt="$ANDROID_HOME/build-tools/35.0.0"
+          "$bt/aapt" dump badging "$apk" | grep '^package:' > emulator-evidence/apk-package-version.txt
+          grep -F "name='ru.dikora.app'" emulator-evidence/apk-package-version.txt
+          git rev-parse HEAD HEAD^ > emulator-evidence/commit.txt
+          test -z "$(find app/build -type f -name '*.aab' -print -quit)"
+      - name: Boot clean Android 35 emulator
+        timeout-minutes: 8
+        run: |
+          set -euo pipefail
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/dalveter-warning068-avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME" >> "$GITHUB_ENV"
+          printf 'no\n' | avdmanager create avd --force --name dalveter-warning068 --package 'system-images;android-35;google_apis;x86_64'
+          nohup emulator -avd dalveter-warning068 -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -accel on -memory 3072 -cores 2 > "$RUNNER_TEMP/emulator.log" 2>&1 < /dev/null &
+          echo "$!" > "$RUNNER_TEMP/dalveter-warning068.pid"
+          adb start-server
+          deadline=$((SECONDS + 360))
+          while (( SECONDS < deadline )); do
+            if [[ "$(timeout 10 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)" == 1 ]]; then break; fi
+            sleep 5
+          done
+          test "$(timeout 10 adb shell getprop sys.boot_completed | tr -d '\r')" = 1
+          mkdir -p emulator-evidence
+          mapfile -t serials < <(adb devices | awk 'NR>1 && NF {print $1}')
+          test "${#serials[@]}" = 1
+          [[ "${serials[0]}" =~ ^emulator-[0-9]+$ ]]
+          export ANDROID_SERIAL="${serials[0]}"
+          printf 'ANDROID_SERIAL=%s\n' "$ANDROID_SERIAL" >> "$GITHUB_ENV"
+          adb install app/build/outputs/apk/debug/app-debug.apk | tee emulator-evidence/install.txt
+          grep -Fx 'Success' emulator-evidence/install.txt
+          adb shell getprop ro.build.version.sdk | tr -d '\r' > emulator-evidence/api.txt
+          grep -Fx 35 emulator-evidence/api.txt
+      - name: Exercise one future WARNING and cancel in the real app
+        timeout-minutes: 12
+        run: |
+          set -euo pipefail
+          PYTHONPATH=scripts/ci PYTHONDONTWRITEBYTECODE=1 python3 - <<'PY'
+          from datetime import datetime, timedelta
+          import json
+          import re
+          import time
+          import xml.etree.ElementTree as ET
+
+          import emulator_smoke as smoke  # Read from pinned candidate without changes.
+
+          APP = smoke.PACKAGE
+          FIXTURE = "SAFETYWARNING068"
+          VARS = {"airplane_mode_on": "1", "wifi_on": "0", "mobile_data": "0"}
+          INTERVAL = 180
+
+
+          def shell(*args):
+              return smoke.adb("shell", *args).decode(errors="replace").strip()
+
+
+          def rect(node):
+              match = re.fullmatch(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", node.get("bounds", ""))
+              if not match:
+                  return None
+              a, b, c, d = map(int, match.groups())
+              return (a, b, c, d) if c > a and d > b else None
+
+
+          def middle(bounds):
+              a, b, c, d = bounds
+              return ((a+c)//2, (b+d)//2)
+
+
+          def tap(point):
+              shell("input", "tap", *map(str, point))
+
+
+          def sys_point(tree, suffix, packages):
+              found = {middle(bounds) for n in tree.iter("node") if
+                       n.get("package") in packages and n.get("resource-id", "").endswith(":id/" + suffix)
+                       and n.get("enabled") == "true" and (bounds := rect(n))}
+              if len(found) > 1:
+                  raise AssertionError(f"Ambiguous system control: {suffix}")
+              return next(iter(found), None)
+
+
+          def system_tap(suffix, packages=("android", APP)):
+              callback = lambda tree: sys_point(tree, suffix, packages)
+              tree = smoke.wait_for(callback, 20, context=suffix)
+              tap(callback(tree))
+
+
+          def reveal(label):
+              for i in range(9):
+                  tree = smoke.wait_for(lambda t: bool(smoke.labels(t)), 12, context=label)
+                  point = smoke.point(tree, label)
+                  if point:
+                      tap(point)
+                      return
+                  boxes = [r for n in tree.iter("node") if n.get("package")==APP and
+                           n.get("scrollable")=="true" and (r := rect(n))]
+                  if not boxes or i == 8:
+                      break
+                  a, b, c, d = max(boxes, key=lambda x: (x[2]-x[0])*(x[3]-x[1]))
+                  x = (a+c)//2
+                  shell("input", "swipe", str(x), str(b+3*(d-b)//4), str(b+(d-b)//3), "420")
+              raise AssertionError(f"Could not reveal {label}")
+
+
+          def fill_exactly_one_fixture_editor(text):
+              tree = smoke.wait_for(lambda t: any(n.get("class")=="android.widget.EditText" for n in t.iter("node")), 20)
+              boxes = [r for n in tree.iter("node") if n.get("package")==APP and
+                       n.get("class")=="android.widget.EditText" and n.get("enabled")=="true" and (r := rect(n))]
+              if not boxes:
+                  raise AssertionError("Fixture editor missing")
+              tap(middle(min(boxes, key=lambda r: (r[1], r[0]))))
+              shell("input", "text", text)
+              if re.search(r"\b(?:mInputShown|mIsInputViewShown)=true\b", shell("dumpsys", "input_method")):
+                  shell("input", "keyevent", "4")
+              smoke.wait_for(lambda t: text in smoke.labels(t), 15, context="synthetic text entry")
+
+
+          def offline():
+              values = {k: shell("settings", "get", "global", k) for k in VARS}
+              default = re.findall(r"(?m)^\s*Active default network: *([^\r\n]*)", shell("dumpsys", "connectivity"))
+              if values != VARS or default != ["none"]:
+                  raise AssertionError(f"Offline state not confirmed: {values!r}, default={default!r}")
+              return {**values, "default_network":"none"}
+
+
+          def permission():
+              flags = re.findall(r"(?m)^\s*android\.permission\.POST_NOTIFICATIONS:\s+granted=(true|false)\b",
+                                 shell("dumpsys", "package", APP))
+              if len(flags) != 1:
+                  raise AssertionError("Expected one primary-user notification permission record")
+              return flags == ["true"]
+
+
+          def saved_plans():
+              xml_path = "shared_prefs/dikora_safety.xml"
+              sandbox = shell("run-as", APP, "pwd")
+              if sandbox not in {"/data/user/0/"+APP, "/data/data/"+APP}:
+                  raise AssertionError("Unexpected app sandbox")
+              if "./"+xml_path not in shell("run-as", APP, "find", ".", "-maxdepth", "2", "-type", "f").splitlines():
+                  return []
+              value = ET.fromstring(shell("run-as", APP, "cat", xml_path)).find("string[@name='safety_v1']")
+              if value is None or not value.text:
+                  raise AssertionError("Malformed Safety fixture store")
+              document = json.loads(value.text)
+              if document.get("contacts") != []:
+                  raise AssertionError("AVD is not a contact-free fixture")
+              return document["plans"]
+
+
+          def active_app_records():
+              lines = shell("dumpsys", "notification").splitlines()
+              heading = [(i, len(line) - len(line.lstrip())) for i, line in enumerate(lines)
+                         if line.strip() == "Notification List:"]
+              if not heading and any("Current Notification Manager state" in line for line in lines):
+                  return []  # AOSP omits the section when the active list is empty.
+              if len(heading) != 1:
+                  raise AssertionError("Android active Notification List section is unavailable")
+              start, indent = heading[0]
+              active = []
+              for line in lines[start+1:]:
+                  if line.strip() and len(line)-len(line.lstrip()) <= indent:
+                      break
+                  if "NotificationRecord(" in line and re.search(r"\bpkg=" + re.escape(APP) + r"(?=\s|[,)])", line):
+                      active.append(line)
+              return active
+
+
+
+          def time_fields(tree):
+              return sys_point(tree, "input_hour", ("android", APP)) and sys_point(tree, "input_minute", ("android", APP))
+
+
+          def set_numeric_time_field(suffix, value):
+              system_tap(suffix)
+              shell("input", "keyevent", "123", "67", "67")
+              shell("input", "text", str(value))
+              def selected(tree):
+                  matches = [n for n in tree.iter("node") if n.get("package") in {"android", APP}
+                             and n.get("resource-id", "").endswith(":id/" + suffix)]
+                  return len(matches) == 1 and matches[0].get("text") in {str(value), f"{value:02d}"}
+              smoke.wait_for(selected, 12, context=f"exact native time field {suffix}")
+
+
+          def create_future_plan():
+              reveal("Создать план безопасности")
+              smoke.wait_for(lambda t: "Новый план безопасности" in smoke.labels(t), 20)
+              fill_exactly_one_fixture_editor(FIXTURE)
+              now = datetime.strptime(shell("date", "+%Y-%m-%dT%H:%M:%S%z"), "%Y-%m-%dT%H:%M:%S%z")
+              target = (now + timedelta(minutes=20)).replace(second=0, microsecond=0)
+              # The editor's untouched day defaults to device local now+2h.
+              # Abort around a day boundary rather than accept or guess the wrong day.
+              if (now + timedelta(hours=2)).date() != target.date() or target.hour == 0:
+                  raise AssertionError("Future fixture BLOCKED by date boundary; no plan saved")
+              reveal("Выбрать дату и время")
+              smoke.wait_for(lambda t: sys_point(t, "date_picker_header_year", ("android", APP)), 20,
+                             context="native DatePicker")
+              system_tap("button1")
+              system_tap("toggle_mode")
+              smoke.wait_for(time_fields, 15, context="native TimePicker numeric fields")
+              set_numeric_time_field("input_hour", target.hour)
+              set_numeric_time_field("input_minute", target.minute)
+              if re.search(r"\b(?:mInputShown|mIsInputViewShown)=true\b", shell("dumpsys", "input_method")):
+                  shell("input", "keyevent", "4")
+              smoke.wait_for(time_fields, 10, context="TimePicker stays open after hiding keyboard")
+              system_tap("button1")
+              picked = target.strftime("%d.%m.%Y %H:%M")
+              smoke.wait_for(lambda t: picked in smoke.labels(t), 15, context="exact future deadline in app editor before save")
+              if device_ms() + 600_000 > int(target.timestamp() * 1000):
+                  raise AssertionError("Future fixture too near; no plan saved")
+              reveal("Сохранить")
+              return int(target.timestamp() * 1000)
+
+
+          def fixture_status(expected, before=None):
+              deadline = time.monotonic() + 15
+              while time.monotonic() < deadline:
+                  plans = saved_plans()
+                  if len(plans) == 1 and (plans[0].get("title"), plans[0].get("status")) == (FIXTURE, expected):
+                      plan = plans[0]
+                      if not re.fullmatch(r"[a-z0-9-]{1,60}", plan["id"]):
+                          raise AssertionError("Unexpected synthetic plan ID")
+                      if before and any(plan[key] != before[key] for key in ("id", "returnAt")):
+                          raise AssertionError("Cancel affected a different plan or deadline")
+                      return plan
+                  time.sleep(1)
+              raise AssertionError(f"Exact synthetic plan status {expected} not persisted")
+
+
+          def device_ms():
+              return 1000 * int(shell("date", "+%s"))
+
+
+          def exact_tag(plan, suffix):
+              return re.compile(r"\btag=" + re.escape("safety:" + plan["id"] + ":" + suffix) + r"(?=\s|[,)])")
+
+
+          def receipt(data):
+              (smoke.OUT / "warning-cancel.json").write_text(json.dumps(data, indent=2), encoding="utf-8")
+
+
+          def run():
+              if not re.fullmatch(r"emulator-\d+", smoke.adb("get-serialno").decode().strip()) or shell("getprop", "ro.build.version.sdk") != "35":
+                  raise AssertionError("This scenario is restricted to the disposable API 35 emulator")
+              smoke.OUT.mkdir(exist_ok=True)
+              smoke.configure_offline()
+              before = offline()
+              smoke.launch()
+              smoke.tap("Продолжить как гость")
+              if saved_plans() or active_app_records():
+                  raise AssertionError("Safety WARNING must start without saved plans or active notifications")
+              smoke.wait_for(smoke.home, 20, context="guest home on the disposable AVD")
+              reveal("Открыть меню")
+              smoke.wait_for(lambda t: "Close navigation menu" in smoke.labels(t), 20)
+              reveal("Все разделы")
+              smoke.wait_for(lambda t: "Все возможности DALVETER" in smoke.labels(t), 20)
+              fill_exactly_one_fixture_editor("SAFETY")
+              reveal("План безопасности")
+              smoke.wait_for(lambda t: "Планов пока нет" in smoke.labels(t), 25)
+              if not permission():
+                  reveal("Настроить напоминания")
+                  reveal("Разрешить уведомления")
+                  system_tap("permission_allow_button", ("com.android.permissioncontroller", "com.google.android.permissioncontroller"))
+              if not permission():
+                  raise AssertionError("App runtime notification grant was not confirmed")
+              target = create_future_plan()
+              plan = fixture_status("ACTIVE")
+              remaining_s = (plan["returnAt"] - device_ms()) / 1000
+              if type(plan["returnAt"]) is not int or plan["returnAt"] != target or not 600 <= remaining_s <= 1500:
+                  raise AssertionError("Expected exact synthetic future deadline 10–25 minutes away")
+              data = {"future_deadline_verified": True, "remaining_s_at_readback": remaining_s,
+                      "offline_before": before, "warning_observed": False}
+              receipt(data)
+              warn = exact_tag(plan, "approaching")
+              due = exact_tag(plan, "return_due")
+              start = time.monotonic()
+              stop = start + INTERVAL
+              while time.monotonic() < stop:
+                  active = active_app_records()
+                  if device_ms() >= target or any(due.search(line) for line in active):
+                      raise AssertionError("DUE appeared early or pre-deadline guard was exhausted")
+                  hits = sum(bool(warn.search(line)) for line in active)
+                  if hits > 1:
+                      raise AssertionError("Duplicate active WARNING records")
+                  if hits == 1:
+                      break
+                  time.sleep(2)
+              else:
+                  raise AssertionError("Future WARNING NOT OBSERVED within bounded inexact-alarm wait")
+              data.update(warning_observed=True, no_due_observed_during_poll=True,
+                          warning_observation_latency_s=round(time.monotonic()-start, 1))
+              receipt(data)
+              reveal("Отменить")
+              smoke.wait_for(lambda t: "Отменить план?" in smoke.labels(t), 20, context="cancel confirmation")
+              reveal("Отменить план")
+              fixture_status("CANCELLED", plan)
+              data["persisted_cancelled"] = True
+              receipt(data)
+
+              def tags_absent():
+                  if device_ms() >= target:
+                      raise AssertionError("Synthetic original deadline reached; no future assertion possible")
+                  return not any(warn.search(line) or due.search(line) for line in active_app_records())
+
+              removal_deadline = time.monotonic() + 15
+              while not tags_absent():
+                  if time.monotonic() >= removal_deadline:
+                      raise AssertionError("Matching active tags were not removed after cancellation")
+                  time.sleep(1)
+              started = time.monotonic()
+              while time.monotonic() < started + 30:
+                  if not tags_absent():
+                      raise AssertionError("Matching notification reappeared during bounded observation")
+                  time.sleep(2)
+              fixture_status("CANCELLED", plan)
+              if not permission():
+                  raise AssertionError("Permission removed during the scenario")
+              data.update(result="PASS", matching_active_tags_absent=True,
+                          no_reappearance_observed_s=round(time.monotonic()-started, 1),
+                          offline_after=offline(),
+                          not_run=["wait through original deadline", "future alarm queue", "reboot",
+                                   "physical or locked device", "OEM"])
+              receipt(data)
+
+
+          if __name__ == "__main__":
+              run()
+          PY
+      - name: Independently delete and verify workspace package absence
+        if: always()
+        run: |
+          set -euo pipefail
+          rm -rf -- "$GITHUB_WORKSPACE/app/build"
+          test -z "$(find "$GITHUB_WORKSPACE" -type f \( -iname '*.apk' -o -iname '*.aab' \) -print -quit)"
+          mkdir -p emulator-evidence
+          printf 'PASS: no APK/AAB remains in runner checkout\n' > emulator-evidence/package-cleanup.txt
+      - name: Independently stop disposable emulator and verify AVD removal
+        if: always()
+        timeout-minutes: 2
+        run: |
+          set -euo pipefail
+          mkdir -p emulator-evidence
+          pidfile="$RUNNER_TEMP/dalveter-warning068.pid"
+          avd="$RUNNER_TEMP/dalveter-warning068-avd"
+          if [[ -f "$pidfile" ]]; then
+            pid=$(cat "$pidfile")
+            [[ "$pid" =~ ^[0-9]+$ ]]
+            timeout 15 adb emu kill >/dev/null 2>&1 || true
+            for n in {1..20}; do
+              if ! kill -0 "$pid" 2>/dev/null; then break; fi
+              sleep 2
+            done
+            if kill -0 "$pid" 2>/dev/null; then echo '::error::AVD process remains'; exit 1; fi
+          fi
+          rm -rf -- "$avd" "$pidfile"
+          test ! -e "$avd"
+          printf 'PASS: AVD directory absent\n' > emulator-evidence/avd-cleanup.txt
+      - name: Upload allowlisted text receipts only
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: DALVETER-068-warning-cancel-receipts
+          path: |
+            emulator-evidence/commit.txt
+            emulator-evidence/apk-package-version.txt
+            emulator-evidence/install.txt
+            emulator-evidence/api.txt
+            emulator-evidence/offline-settings.json
+            emulator-evidence/warning-cancel.json
+            emulator-evidence/package-cleanup.txt
+            emulator-evidence/avd-cleanup.txt
+          retention-days: 3
+          if-no-files-found: warn
