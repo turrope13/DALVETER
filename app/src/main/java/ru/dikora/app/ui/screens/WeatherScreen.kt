@@ -959,11 +959,14 @@ private fun WeatherObservationDialog(
         resolved?.let { observedAt = it }
     }
     fun optionalDouble(value: String, label: String): Double? {
-        if (value.isBlank()) return null
-        return value.trim().replace(',', '.').toDoubleOrNull()?.takeIf(Double::isFinite)
+        val trimmed = value.trim()
+        if (value.length > WEATHER_NUMBER_INPUT_LIMIT) throw IllegalArgumentException("Поле «$label» слишком длинное.")
+        if (trimmed.isEmpty()) return null
+        return trimmed.takeIf(weatherDecimalInput::matches)?.replace(',', '.')?.toDoubleOrNull()?.takeIf(Double::isFinite)
             ?: throw IllegalArgumentException("Поле «$label» должно быть числом.")
     }
     fun optionalInt(value: String, label: String): Int? {
+        if (value.length > WEATHER_NUMBER_INPUT_LIMIT) throw IllegalArgumentException("Поле «$label» слишком длинное.")
         if (value.isBlank()) return null
         return value.trim().toIntOrNull() ?: throw IllegalArgumentException("Поле «$label» должно быть целым числом.")
     }
@@ -1067,11 +1070,15 @@ private fun WeatherObservationDialog(
     )
 }
 
+private const val WEATHER_NUMBER_INPUT_LIMIT = 64
+private val weatherDecimalInput = Regex("""[+-]?(?:[0-9]+(?:[.,][0-9]*)?|[.,][0-9]+)(?:[eE][+-]?[0-9]+)?""")
+
 @Composable
 private fun WeatherNumberField(value: String, onValueChange: (String) -> Unit, label: String, decimal: Boolean) {
     OutlinedTextField(
         value = value,
-        onValueChange = { input -> onValueChange(input.filter { it.isDigit() || it == '-' || it == ',' || it == '.' }.take(16)) },
+        // Keep an overflow marker character so a truncated paste cannot become a valid reading.
+        onValueChange = { input -> onValueChange(input.take(WEATHER_NUMBER_INPUT_LIMIT + 1)) },
         label = { Text(label) },
         singleLine = true,
         keyboardOptions = KeyboardOptions(keyboardType = if (decimal) KeyboardType.Decimal else KeyboardType.Number),
