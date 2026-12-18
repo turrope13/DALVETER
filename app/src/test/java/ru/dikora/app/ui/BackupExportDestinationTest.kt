@@ -17,9 +17,9 @@ class BackupExportDestinationTest {
     private val uri = Uri.parse("content://fixture/selected")
 
     @Test fun cancellingPickerRetainsExactReviewedPlanWithoutWriting() {
-        val retry = backupExportDestination(reviewed, null) as BackupExportDestination.Retry
+        val retry = backupExportDestination(reviewed, null, armed = reviewed) as BackupExportDestination.Retry
         assertSame(reviewed, retry.plan)
-        assertSame(reviewed, (backupExportDestination(retry.plan, uri) as BackupExportDestination.Write).plan)
+        assertSame(reviewed, (backupExportDestination(retry.plan, uri, armed = retry.plan) as BackupExportDestination.Write).plan)
     }
 
     @Test fun unavailableAndDeniedPickerProduceRetryGuidanceNotCrashes() {
@@ -32,8 +32,8 @@ class BackupExportDestinationTest {
     }
 
     @Test fun recreatedScreenWithoutSnapshotCannotWriteSelectedDestination() {
-        assertEquals(BackupExportDestination.SnapshotUnavailable, backupExportDestination(null, uri))
-        assertEquals(BackupExportDestination.Cancelled, backupExportDestination(null, null))
+        assertEquals(BackupExportDestination.SnapshotUnavailable, backupExportDestination(null, uri, armed = null))
+        assertEquals(BackupExportDestination.Cancelled, backupExportDestination(null, null, armed = null))
         assertEquals(BackupExportDestination.SnapshotUnavailable, backupExportDestination(reviewed, uri, armed = null))
         val older = BackupPlan("older", "2026-12-17T00:00:00Z", emptyList(), emptyList(), emptyList())
         assertEquals(BackupExportDestination.SnapshotUnavailable, backupExportDestination(reviewed, uri, armed = older))
