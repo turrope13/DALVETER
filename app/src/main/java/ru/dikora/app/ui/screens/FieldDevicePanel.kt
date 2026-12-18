@@ -9,6 +9,8 @@ import android.hardware.Sensor
 import android.hardware.SensorManager
 import android.os.BatteryManager
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.ui.semantics.Role
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -78,14 +80,18 @@ internal fun FieldDevicePanel() {
     FieldNumericInput(current, { current = it; confirmed = false }, "Заряд в конце, %")
     FieldNumericInput(minutes, { minutes = it; confirmed = false }, "Интервал измерения, мин")
     FieldNumericInput(reserve, { reserve = it }, "Резерв заряда, %")
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Checkbox(checked = confirmed, onCheckedChange = { confirmed = it })
-        Text("Весь интервал без зарядки, с сопоставимой нагрузкой", modifier = Modifier.weight(1f))
-    }
-    val a = earlier.toIntOrNull(); val b = current.toIntOrNull(); val t = minutes.toIntOrNull(); val r = reserve.toIntOrNull()
-    val forecast = fieldManualBatteryForecast(a, b, t ?: -1, r ?: -1, confirmed)
+    val a = earlier.toIntOrNull(); val b = current.toIntOrNull(); val t = minutes.toIntOrNull()
+    // Reserve is a what-if threshold, not part of the observed discharge interval.
+    val preflight = fieldManualBatteryForecast(a, b, t ?: -1, 0, true)
+    val canConfirm = preflight is FieldBatteryForecast.Available
+    FieldBatteryConfirmation(enabled = canConfirm, confirmed = confirmed, onConfirm = { confirmed = it })
+    val forecast = fieldManualBatteryForecast(a, b, t ?: -1, reserve.toIntOrNull() ?: -1, confirmed && canConfirm)
     when (forecast) {
-        is FieldBatteryForecast.Unavailable -> Text(forecast.reason.message)
+        is FieldBatteryForecast.Unavailable -> Text(
+            if (!canConfirm) {
+                (preflight as? FieldBatteryForecast.Unavailable)?.reason?.message ?: forecast.reason.message
+            } else forecast.reason.message
+        )
         is FieldBatteryForecast.Available -> {
             val estimate = forecast.estimate
             Text(String.format(Locale.getDefault(), "Расчётный расход с поправкой: %.1f %%/ч", estimate.drainPercentPerHour))
@@ -93,4 +99,18 @@ internal fun FieldDevicePanel() {
         }
     }
     Text("Это приблизительный расчёт, не гарантия времени работы. Холод, GPS, экран и связь меняют расход. Датчики не опрашиваются в фоне.", style = MaterialTheme.typography.bodySmall)
+}
+
+@Composable
+internal fun FieldBatteryConfirmation(enabled: Boolean, confirmed: Boolean, onConfirm: (Boolean) -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
+            .toggleable(value = enabled && confirmed, enabled = enabled, role = Role.Checkbox, onValueChange = onConfirm)
+            .padding(vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Checkbox(checked = enabled && confirmed, enabled = enabled, onCheckedChange = null)
+        Spacer(Modifier.width(8.dp))
+        Text("Весь интервал без зарядки, с сопоставимой нагрузкой", modifier = Modifier.weight(1f))
+    }
 }
