@@ -11,3 +11,5 @@
 Первая попытка: **FAIL в предохранителе dry-run**, целевые тесты NOT_RUN. Лог показал только `bundleDebugClassesToRuntimeJar` и `bundleDebugClassesToCompileJar`: это внутренние JAR с классами, не Android-пакеты. Проверка отсутствия APK/AAB прошла. Разрешены только два точных внутренних имени; остальные сборочные задачи по-прежнему блокируются. Продукт и тесты не менялись. Разрешён один повтор.
 
 Повторный [прогон 50246646454](https://github.com/turrope13/DALVETER/actions/runs/50246646454) на `a5b063b7d7c4a201accce3e416884c4ce9b147cb` запущен, результат пока ожидается. Дополнительных повторов не запускали.
+
+Итог: [job 154971776084](https://github.com/turrope13/DALVETER/actions/runs/50246646454/job/154971776084) на `a5b063b7d7c4a201accce3e416884c4ce9b147cb` — **PASS**. В XML `AiConfirmedDeleteTest`: 3/3 PASS, 0 FAIL, 0 SKIP, 0 ошибок; `BUILD SUCCESSFUL` (3 мин 4 с). Проверки происхождения и точных путей, допустимого JVM task graph и отсутствия APK/AAB прошли. Исторический первый FAIL до тестов сохранён; дополнительных попыток не запускалось. Android UI/физическое устройство: NOT_RUN.
