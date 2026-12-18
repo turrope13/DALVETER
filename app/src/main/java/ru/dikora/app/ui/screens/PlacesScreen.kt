@@ -257,6 +257,19 @@ fun PlacesScreen(
             throw failure
         }
     }
+    fun retryMapSource() {
+        if (catalogReadState == MapSourceReadState.LOADING || importingMap) return
+        catalogReadState = MapSourceReadState.LOADING
+        scope.launch {
+            try {
+                refreshMapCatalog()
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (failure: Exception) {
+                mapImportMessage = failure.message ?: "Не удалось прочитать каталог карт."
+            }
+        }
+    }
     val mapFilePicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) scope.launch {
             importingMap = true
@@ -312,6 +325,8 @@ fun PlacesScreen(
     var allowOnlineMap by rememberSaveable { mutableStateOf(mapNetworkPreferences.getBoolean("enabled", networkMapsEnabled)) }
     val defaultOnlineProvider = remember { OnlineRasterBasemapProvider() }
     val hasSelectedOffline = mapCatalog.requestedActiveMapId != null
+    val canRetryMapSource = !importingMap && (catalogReadState == MapSourceReadState.FAILED ||
+        (catalogReadState == MapSourceReadState.READY && hasSelectedOffline && activeFileReadState == MapSourceReadState.FAILED))
     val blockedSourceReason = mapSourceBlockReason(catalogReadState, hasSelectedOffline, activeFileReadState)
     val mapProvider = remember(basemapProvider, mapCatalog.activeMap, activeMapFile, onlineBasemapProvider, allowOnlineMap, blockedSourceReason, hasSelectedOffline) {
         val suppliedOnline = basemapProvider?.takeIf { (it.availability as? MapBasemapAvailability.Available)?.offlineCapable == false }
@@ -596,7 +611,10 @@ fun PlacesScreen(
                             loadResult is PlaceLoadResult.Failure -> ErrorCard((loadResult as PlaceLoadResult.Failure).message) { reload() }
                             !viewportReady -> DikoraLoadingState(label = "Восстанавливаем положение карты")
                             else -> when (val availability = mapProvider.availability) {
-                                is MapBasemapAvailability.Unavailable -> MapUnavailableCard(pointsForMap.size, selectedMapPlace?.name, availability.explanation)
+                                is MapBasemapAvailability.Unavailable -> MapUnavailableCard(
+                                    pointsForMap.size, selectedMapPlace?.name, availability.explanation,
+                                    onRetrySource = if (canRetryMapSource) ::retryMapSource else null,
+                                )
                                 is MapBasemapAvailability.Available -> {
                                     androidx.compose.runtime.key(viewportKey) {
                                     mapProvider.Content(
@@ -1403,7 +1421,12 @@ private fun ErrorCard(message: String, onRetry: () -> Unit) {
 }
 
 @Composable
-private fun MapUnavailableCard(pointCount: Int, selectedPlaceName: String?, explanation: String? = null) {
+private fun MapUnavailableCard(
+    pointCount: Int,
+    selectedPlaceName: String?,
+    explanation: String? = null,
+    onRetrySource: (() -> Unit)? = null,
+) {
     Card(shape = DikoraTokens.cardRadiusLarge, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
         Column(Modifier.fillMaxWidth().padding(20.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
             Icon(Icons.Rounded.Place, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(32.dp))
@@ -1419,6 +1442,7 @@ private fun MapUnavailableCard(pointCount: Int, selectedPlaceName: String?, expl
                 color = MaterialTheme.colorScheme.primary
             )
             selectedPlaceName?.let { Text("Выбрано место: $it", style = MaterialTheme.typography.bodySmall) }
+            onRetrySource?.let { retry -> TextButton(onClick = retry) { Text("Повторить чтение офлайн-карты") } }
             Text("Координаты не отправляются внешним сервисам. Открыть внешнюю карту можно только вручную из карточки места.", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }

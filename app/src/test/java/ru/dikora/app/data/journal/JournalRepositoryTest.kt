@@ -175,6 +175,43 @@ class JournalRepositoryTest {
     }
 
     @Test
+    fun staleEventDeletionPreservesNewPhotoAndAllowsFreshConfirmation() = runBlocking {
+        val outing = repository.startOuting(OutingKind.FISHING, "Выезд", 100, null, null)
+        val event = repository.addEvent(outing.id, JournalEventDraft(type = JournalEventType.NOTE, title = "Заметка"),
+            listOf(Uri.parse("content://fixture/first")))
+        val dao = database.journalDao()
+        val expected = JournalEventWithPhotos(event, dao.getEventPhotos(event.id))
+        repository.updateEvent(event, listOf(Uri.parse("content://fixture/second")), expectedEvent = event)
+        val latest = JournalEventWithPhotos(event, dao.getEventPhotos(event.id))
+        assertEquals(2, latest.photos.size)
+
+        val failure = runCatching { repository.deleteEvent(event.id, expected) }.exceptionOrNull()
+        assertTrue(failure?.message.orEmpty().contains("Откройте актуальную запись"))
+        assertEquals(event, dao.getEvent(event.id))
+        assertEquals(latest.photos.toSet(), dao.getEventPhotos(event.id).toSet())
+        assertTrue(photoStore.deleted.isEmpty())
+        assertEquals(outing, dao.getOuting(outing.id))
+
+        repository.deleteEvent(event.id, latest.copy(photos = latest.photos.reversed()))
+        assertNull(dao.getEvent(event.id))
+        assertTrue(dao.getEventPhotos(event.id).isEmpty())
+        assertEquals(latest.photos.map { it.localFileName }.toSet(), photoStore.deleted)
+        assertEquals(outing, dao.getOuting(outing.id))
+    }
+
+    @Test
+    fun staleDeleteDoesNotDiscardChangedEventFields() = runBlocking {
+        val outing = repository.startOuting(OutingKind.FISHING, "Выезд", 100, null, null)
+        val event = repository.addEvent(outing.id, JournalEventDraft(type = JournalEventType.NOTE, title = "Исходная"))
+        val expected = JournalEventWithPhotos(event, emptyList())
+        val changed = event.copy(title = "Изменённая")
+        repository.updateEvent(changed, expectedEvent = event)
+        assertTrue(runCatching { repository.deleteEvent(event.id, expected) }.isFailure)
+        assertEquals(changed, database.journalDao().getEvent(event.id))
+        assertTrue(photoStore.deleted.isEmpty())
+    }
+
+    @Test
     fun staleEventEditorCannotOverwriteNewerFields() = runBlocking {
         val outing = repository.startOuting(OutingKind.FISHING, "Выезд", 100, null, null)
         val original = JournalEventEntity(outingId = outing.id, type = JournalEventType.FISHING_RESULT, title = "Первичная запись")

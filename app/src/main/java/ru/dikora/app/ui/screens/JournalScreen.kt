@@ -1479,7 +1479,7 @@ private fun JournalDetailScreen(
     val eventEditor = rememberJournalEventEditorSelection(outingId)
     var editingEvent by eventEditor.editingEvent
     var creatingEvent by eventEditor.creatingEvent
-    var deletingEvent by remember { mutableStateOf<JournalEventEntity?>(null) }
+    var deletingEvent by remember { mutableStateOf<JournalEventWithPhotos?>(null) }
     var viewingPhoto by remember { mutableStateOf<JournalPhotoEntity?>(null) }
     var showGearPicker by remember(outingId) { mutableStateOf(false) }
     var gearExpected by remember(outingId) { mutableStateOf<JournalGearExpectation?>(null) }
@@ -1657,7 +1657,7 @@ private fun JournalDetailScreen(
                 JournalEventCard(
                     item = eventWithPhotos,
                     onEdit = { editingEvent = eventWithPhotos.event },
-                    onDelete = { deletingEvent = eventWithPhotos.event },
+                    onDelete = { deletingEvent = eventWithPhotos },
                     onPhotoClick = { viewingPhoto = it }
                 )
                 Spacer(Modifier.height(DikoraTokens.spaceSmall))
@@ -1728,12 +1728,15 @@ private fun JournalDetailScreen(
             }
         }
     }
-    deletingEvent?.let { event ->
+    deletingEvent?.let { observed ->
         ConfirmDeleteDialog(
             title = "Удалить событие?",
             body = "Событие и прикреплённые к нему фотографии будут удалены.",
             onDismiss = { deletingEvent = null }
-        ) { perform({ repository.deleteEvent(event.id) }) { deletingEvent = null } }
+        ) {
+            deletingEvent = null
+            perform({ repository.deleteEvent(observed.event.id, expected = observed) }, null)
+        }
     }
     viewingPhoto?.let { photo ->
         val context = LocalContext.current
