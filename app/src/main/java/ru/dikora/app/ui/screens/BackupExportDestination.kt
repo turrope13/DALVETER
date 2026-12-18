@@ -1,5 +1,6 @@
 package ru.dikora.app.ui.screens
 
+import android.content.ActivityNotFoundException
 import android.net.Uri
 import ru.dikora.app.data.backup.BackupPlan
 
@@ -11,12 +12,16 @@ internal sealed interface BackupExportDestination {
 }
 
 internal fun backupExportDestination(plan: BackupPlan?, uri: Uri?, armed: BackupPlan? = plan): BackupExportDestination = when {
-    uri == null -> BackupExportDestination.Cancelled
-    plan == null -> BackupExportDestination.SnapshotUnavailable
+    uri == null -> if (plan != null && plan === armed) BackupExportDestination.Retry(plan) else BackupExportDestination.Cancelled
+    plan == null || plan !== armed -> BackupExportDestination.SnapshotUnavailable
     else -> BackupExportDestination.Write(plan, uri)
 }
 
-internal fun launchBackupExportDestination(launch: () -> Unit): String? {
+internal fun launchBackupExportDestination(launch: () -> Unit): String? = try {
     launch()
-    return null
+    null
+} catch (_: ActivityNotFoundException) {
+    "Не удалось открыть выбор места. Повторите выбор после проверки системного приложения «Файлы»."
+} catch (_: SecurityException) {
+    "Система запретила выбор места. Проверьте ограничения доступа. Повторите выбор при доступном хранилище."
 }
