@@ -1,0 +1,81 @@
+name: DALVETER cold AI receipt validation
+on:
+  push:
+    branches: [development/dot-ai-process-receipt-master-20261218]
+    paths: ['.github/workflows/dalveter-ai-cold-receipt-master.yml']
+permissions:
+  contents: read
+jobs:
+  jvm:
+    if: github.repository == 'turrope13/DALVETER' && github.ref == 'refs/heads/development/dot-ai-process-receipt-master-20261218'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify exact master parent and focused diff
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 'e5873452e5af1d4a1c92e8f1c8bbde4d8eac320d'
+          cmp <(printf '%s\n' '.github/workflows/dalveter-ai-cold-receipt-master.yml' 'app/src/main/java/ru/dikora/app/data/ai/AiProviderArchitecture.kt' 'app/src/test/java/ru/dikora/app/data/ai/AiManagerColdReceiptTest.kt' | LC_ALL=C sort) <(git diff --name-only HEAD^ HEAD | LC_ALL=C sort)
+      - name: Restore Gradle dependencies
+        id: gradle-cache
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: dalveter-gradle-mirror-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/*.gradle.kts', 'gradle/**', 'gradle.properties') }}
+      - name: Restore verified Robolectric SDK cache
+        id: sdk-cache
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: ~/.m2/repository/org/robolectric/android-all-instrumented
+          key: dalveter-robolectric-v1-${{ hashFiles('scripts/ci/cache-robolectric-sdks.sh', 'scripts/diagnostic/robolectric-lock.json') }}
+      - name: Verify and prefetch locked Robolectric SDK dependencies
+        run: bash scripts/ci/cache-robolectric-sdks.sh
+      - name: Confirm JVM test task does not produce Android packages
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon -PdalveterNativeAi=false :app:testDebugUnitTest --tests '*.AiManagerColdReceiptTest' --dry-run > "$RUNNER_TEMP/tasks.txt"
+          awk '
+            /^:app:(assemble|bundle|package(Debug|Release)([[:space:]]|$)|sign)/ {
+              if ($1 != ":app:bundleDebugClassesToRuntimeJar" && $1 != ":app:bundleDebugClassesToCompileJar") {
+                print "Forbidden Android package task: " $1
+                bad = 1
+              }
+            }
+            END {exit bad}
+          ' "$RUNNER_TEMP/tasks.txt"
+      - name: Prove the cold-start regression against the exact original product file
+        shell: bash
+        run: |
+          set -euo pipefail
+          path='app/src/main/java/ru/dikora/app/data/ai/AiProviderArchitecture.kt'
+          cp "$path" "$RUNNER_TEMP/revised-receipt.kt"
+          trap 'cp "$RUNNER_TEMP/revised-receipt.kt" "$path"' EXIT
+          git show "HEAD^:$path" > "$path"
+          if bash gradlew --no-daemon -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 :app:testDebugUnitTest --tests '*.AiManagerColdReceiptTest.coldManagerDoesNotTrustLegacyReceipt'; then
+            echo 'Expected a real regression on the base'; exit 1
+          fi
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          p, = Path("app/build/test-results/testDebugUnitTest").glob("TEST-*AiManagerColdReceiptTest.xml")
+          case, = ET.parse(p).getroot().findall("testcase")
+          assert case.attrib["name"] == "coldManagerDoesNotTrustLegacyReceipt"
+          assert "cold manager must digest actual bytes" in case.find("failure").attrib["message"]
+          print("RED: exact base accepted legacy receipt over fresh digest")
+          PY
+      - name: Verify fresh process receipt and no-model controls
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 :app:testDebugUnitTest --tests '*.AiManagerColdReceiptTest'
+          grep -E '<testsuite ' app/build/test-results/testDebugUnitTest/TEST-*AiManagerColdReceiptTest.xml
+      - name: Verify no APK or AAB exists
+        if: always()
+        run: test -z "$(find . -type f \( -name '*.apk' -o -name '*.aab' \) -print -quit)"
