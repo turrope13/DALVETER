@@ -1,3 +1,7 @@
+## №058 после целевой проверки рендерера
+
+- Exact `a533d0f48f2bba29c43b21c77786cac932d1add9`, [общий CI](https://github.com/turrope13/DALVETER/actions/runs/50207214620) pending. После обеих PASS проверить #383 как отдельный продуктовый донор для №059. Legacy CI fail не скрывать.
+
 ## №058: отладка ожидания рендерера
 
 - №057 остаётся проверенной базой. [№058 exact CI](https://github.com/turrope13/DALVETER/actions/runs/50204505602): host PASS, один Android FAIL. [Донор теста](https://github.com/turrope13/DALVETER/actions/runs/50206373606) pending, переносить только файл теста после целевого PASS.
