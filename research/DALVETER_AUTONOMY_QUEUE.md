@@ -1,3 +1,8 @@
+## Проверенная база №061
+
+- Exact `dba13fac52fb581eedcabd57db8b1309473875c7`, [#391](https://github.com/turrope13/DALVETER/pull/391), [CI](https://github.com/turrope13/DALVETER/actions/runs/50214714913) 1653 PASS / 1 SKIP.
+- №062 `00f07a2e7b25e7290758cf9be688099770e13bbf`, [#393](https://github.com/turrope13/DALVETER/pull/393): [CI](https://github.com/turrope13/DALVETER/actions/runs/50216383687) pending. #392 отдельный донор, ждать целевой PASS.
+
 ## Кандидат №062 подготовлен
 
 - Exact объект `00f07a2e7b25e7290758cf9be688099770e13bbf`, родитель №061 `dba13fac52fb581eedcabd57db8b1309473875c7`, ветка `validation/parallel-product-candidate-062-20261218`. Публикация только после [общего PASS 50214714913](https://github.com/turrope13/DALVETER/actions/runs/50214714913). Только #390, без его workflow.
