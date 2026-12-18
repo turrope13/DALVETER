@@ -6,8 +6,8 @@ import java.util.concurrent.atomic.AtomicBoolean
 
 /**
  * Experimental adapter contract. No production implementation exists.
- * The caller owns exclusive access for the entire call and must keep live
- * stores closed if the result is blocked or recovery is required.
+ * The caller must establish isolation for stores outside the pilot barrier
+ * and keep all stores closed if blocked or recovery is required.
  */
 internal interface RestoreExecutionSession {
     val operationId: UUID
@@ -30,20 +30,32 @@ internal class RestoreTransactionCoordinator(private val journal: RestoreOperati
         if (!executing.compareAndSet(false, true))
             return RestoreExecutionOutcome.Blocked("Another restore execution is active")
         try {
-            return executeAdmitted(session, recoverInterrupted)
+            val operationId = session.operationId
+            // Own the genuine in-process pilot lease. A session's self-reported
+            // isolation cannot substitute for excluding participating writers.
+            val admission = LocalRestoreWriteBarrier.instance.tryExclusive()
+                ?: return RestoreExecutionOutcome.Blocked("Participating storage writer or exclusive operation is active")
+            return admission.use { executeAdmitted(session, recoverInterrupted, operationId, admission) }
         } finally {
             executing.set(false)
         }
     }
 
-    private fun executeAdmitted(session: RestoreExecutionSession, recoverInterrupted: Boolean): RestoreExecutionOutcome {
+    private fun executeAdmitted(
+        session: RestoreExecutionSession,
+        recoverInterrupted: Boolean,
+        operationId: UUID,
+        admission: RestoreExclusiveLease
+    ): RestoreExecutionOutcome {
+        fun admissionHeld(): Boolean =
+            session.isolationStillHeld() && session.operationId == operationId && admission.isHeld()
         var enteredApplying = false
         try {
             repeat(8) {
                 val record = journal.read() ?: return RestoreExecutionOutcome.Blocked("Missing journal")
-                if (record.id != session.operationId) return RestoreExecutionOutcome.Blocked("Operation mismatch")
+                if (record.id != operationId) return RestoreExecutionOutcome.Blocked("Operation mismatch")
                 if (record.state.isTerminal) return RestoreExecutionOutcome.Terminal(record)
-                if (!session.isolationStillHeld()) return RestoreExecutionOutcome.Blocked("Isolation not confirmed")
+                if (!admissionHeld()) return RestoreExecutionOutcome.Blocked("Isolation not confirmed")
                 // An existing APPLYING record is never replayed, even if a caller requests a fresh execution.
                 val recovery = recoverInterrupted || (record.state == RestoreJournalPhase.APPLYING && !enteredApplying)
                 val input = evidence(record, session, recovery)
@@ -54,31 +66,31 @@ internal class RestoreTransactionCoordinator(private val journal: RestoreOperati
                     RestoreProtocolAction.APPLY_CANDIDATE, RestoreProtocolAction.RESTORE_BASELINE -> {
                         val role = if (action == RestoreProtocolAction.APPLY_CANDIDATE)
                             RestoreCheckpointRole.CANDIDATE else RestoreCheckpointRole.BASELINE
-                        if (!session.isolationStillHeld() || journal.read() != record)
+                        if (!admissionHeld() || journal.read() != record)
                             return RestoreExecutionOutcome.Blocked("Operation changed before mutation")
                         val verified = try {
                             session.applyCheckpoint(role)
-                            session.isolationStillHeld() && session.verifyLiveAgainst(role)
+                            admissionHeld() && session.verifyLiveAgainst(role)
                         } catch (cancelled: CancellationException) {
                             throw cancelled
                         } catch (_: Exception) {
                             false
                         }
-                        if (!session.isolationStillHeld() || journal.read() != record)
+                        if (!admissionHeld() || journal.read() != record)
                             return RestoreExecutionOutcome.Blocked("Isolation or journal changed during mutation")
                         // Only accept live verification from this invocation and this role.
                         nextRestoreAction(evidence(record, session, false).copy(
                             liveResult = if (verified) RestoreLiveResult.VERIFIED else RestoreLiveResult.FAILED_OR_UNCERTAIN,
-                            liveEvidence = if (verified) RestoreLiveEvidence(session.operationId, role) else null
+                            liveEvidence = if (verified) RestoreLiveEvidence(operationId, role) else null
                         )).targetPhase()
                     }
                     else -> action.targetPhase()
                 } ?: return RestoreExecutionOutcome.Blocked("No safe journal transition")
 
-                if (!session.isolationStillHeld() || journal.read() != record)
+                if (!admissionHeld() || journal.read() != record)
                     return RestoreExecutionOutcome.Blocked("Operation changed before transition")
                 val persisted = journal.transition(record, next)
-                if (!session.isolationStillHeld() || journal.read() != persisted)
+                if (!admissionHeld() || journal.read() != persisted)
                     return RestoreExecutionOutcome.Blocked("Transition or isolation not confirmed")
                 if (next == RestoreJournalPhase.APPLYING) enteredApplying = true
                 if (next.isTerminal) return RestoreExecutionOutcome.Terminal(persisted)
