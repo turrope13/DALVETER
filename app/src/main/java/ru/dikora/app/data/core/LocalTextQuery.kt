@@ -15,7 +15,14 @@ internal class LocalTextQuery(raw: String) {
     fun matches(fields: Sequence<String>): Boolean = matchesNormalized(fields.map(::normalize))
 
     /** For a short-lived in-memory index; inputs must have been normalized with normalize. */
-    internal fun matchesNormalized(fields: Sequence<String>, checkActive: () -> Unit = {}): Boolean {
+    internal fun matchesNormalized(fields: Sequence<String>, checkActive: () -> Unit = {}): Boolean =
+        matchesNormalizedUsing(fields, checkActive, ::BooleanArray)
+
+    internal fun matchesNormalizedUsing(
+        fields: Sequence<String>,
+        checkActive: () -> Unit,
+        matchState: (Int) -> BooleanArray
+    ): Boolean {
         if (!valid) return false
         if (terms.isEmpty()) return true
         // Common one-term queries do not allocate a per-row set.
@@ -26,7 +33,7 @@ internal class LocalTextQuery(raw: String) {
             }
             return false
         }
-        val matched = BooleanArray(terms.size)
+        val matched = matchState(terms.size)
         var remaining = terms.size
         for (field in fields) {
             checkActive()

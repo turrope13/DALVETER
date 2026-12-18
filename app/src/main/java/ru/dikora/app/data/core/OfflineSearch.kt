@@ -56,7 +56,14 @@ internal class OfflineIndex<T>(
         checkBuildActive()
     }
 
-    fun search(query: String, checkActive: () -> Unit = {}): List<T> {
+    fun search(query: String, checkActive: () -> Unit = {}): List<T> =
+        searchWithMatchAllocation(query, ::BooleanArray, checkActive)
+
+    internal fun searchWithMatchAllocation(
+        query: String,
+        allocate: (Int) -> BooleanArray,
+        checkActive: () -> Unit = {}
+    ): List<T> {
         checkActive()
         if (query.length > LocalTextQuery.MAX_LENGTH) return emptyList()
         if (query.isBlank()) return records
@@ -77,7 +84,7 @@ internal class OfflineIndex<T>(
         records.forEachIndexed { index, record ->
             if (index % 64 == 0) checkActive()
             val fields = tokens[index]
-            if (matcher.matchesNormalized(fields.asSequence(), checkActive)) {
+            if (matcher.matchesNormalizedUsing(fields.asSequence(), checkActive, allocate)) {
                 buckets[offlineMatchRank(fields, needle, checkActive)].add(record)
             }
         }
