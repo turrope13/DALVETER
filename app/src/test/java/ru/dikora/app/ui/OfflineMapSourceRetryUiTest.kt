@@ -75,11 +75,18 @@ class OfflineMapSourceRetryUiTest {
             }
             compose.onNodeWithText("SYNTHETIC_ONLINE", substring = true).assertDoesNotExist()
             compose.onNodeWithText(retry).assertExists("Retry button missing: $retry").assertIsDisplayed()
+            assertTrue("Offline renderer must not enter with a missing selected file", offlineCalls.get() == 0)
+            assertTrue("Online renderer must not enter with a blocked offline source", onlineCalls.get() == 0)
             restoredFile.writeBytes(data)
             compose.onNodeWithText(retry).performClick()
+            // Availability text can be composed before the viewport's asynchronous
+            // camera restore finishes. Retry is inside the viewport item, so keep that
+            // item on-screen and separately wait for actual provider Content entry.
             compose.waitUntil(10_000) {
-                compose.onAllNodes(androidx.compose.ui.test.hasText("SYNTHETIC_OFFLINE", substring = true)).fetchSemanticsNodes().isNotEmpty()
+                assertTrue("Online renderer must never be entered", onlineCalls.get() == 0)
+                offlineCalls.get() > 0
             }
+            compose.onNodeWithText("SYNTHETIC_OFFLINE", substring = true).assertExists()
             compose.onNodeWithText("SYNTHETIC_ONLINE", substring = true).assertDoesNotExist()
             assertTrue("Offline renderer boundary must be entered", offlineCalls.get() > 0)
             assertTrue("Online renderer boundary must never be entered", onlineCalls.get() == 0)
