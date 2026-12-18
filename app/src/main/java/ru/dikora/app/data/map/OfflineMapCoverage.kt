@@ -13,20 +13,48 @@ data class OfflineMapCoverage(
     val minLatitude: Double, val minLongitude: Double,
     val maxLatitude: Double, val maxLongitude: Double
 ) {
-    val valid: Boolean get() = CoordinateValidator.isValid(minLatitude, minLongitude) &&
-        CoordinateValidator.isValid(maxLatitude, maxLongitude) && minLatitude <= maxLatitude && minLongitude <= maxLongitude
+    /** minLongitude > maxLongitude is a short dateline-crossing header (Chukotka / Bering), not an inverted box. */
+    val wrapsDateline: Boolean get() = valid && minLongitude > maxLongitude
+
+    val valid: Boolean get() {
+        if (!CoordinateValidator.isValid(minLatitude, minLongitude) ||
+            !CoordinateValidator.isValid(maxLatitude, maxLongitude) ||
+            minLatitude > maxLatitude) return false
+        val span = longitudeSpan(minLongitude, maxLongitude)
+        return span.isFinite() && span >= 0.0 && (minLongitude <= maxLongitude || span <= 180.0)
+    }
 
     fun contains(latitude: Double, longitude: Double): Boolean = valid &&
         CoordinateValidator.isValid(latitude, longitude) && latitude in minLatitude..maxLatitude &&
-        (longitude in minLongitude..maxLongitude ||
-            (longitude == -180.0 && maxLongitude == 180.0) ||
-            (longitude == 180.0 && minLongitude == -180.0))
+        longitudeCovered(longitude)
+
+    private fun longitudeCovered(longitude: Double): Boolean =
+        if (minLongitude <= maxLongitude) {
+            longitude in minLongitude..maxLongitude ||
+                (longitude == -180.0 && maxLongitude == 180.0) ||
+                (longitude == 180.0 && minLongitude == -180.0)
+        } else {
+            longitude >= minLongitude || longitude <= maxLongitude
+        }
 }
+
+/** Midpoint of the covered longitude arc, including wrapping Pacific headers. */
+internal fun OfflineMapCoverage.centralLongitude(): Double {
+    if (!wrapsDateline) return (minLongitude + maxLongitude) / 2.0
+    val mid = (minLongitude + maxLongitude + 360.0) / 2.0
+    return ((mid + 180.0) % 360.0 + 360.0) % 360.0 - 180.0
+}
+
+private fun longitudeSpan(minLongitude: Double, maxLongitude: Double): Double =
+    if (minLongitude <= maxLongitude) maxLongitude - minLongitude
+    else (180.0 - minLongitude) + (maxLongitude + 180.0)
 
 /** Mapsforge projects/clamps a linear longitude; retain the header's representation of ±180°. */
 internal fun OfflineMapCoverage.rendererCoordinates(point: PlaceCoordinates): PlaceCoordinates {
     if (point.longitude != -180.0 && point.longitude != 180.0) return point
-    if (point.longitude in minLongitude..maxLongitude || !contains(point.latitude, point.longitude)) return point
+    if (!contains(point.latitude, point.longitude)) return point
+    if (wrapsDateline) return point
+    if (point.longitude in minLongitude..maxLongitude) return point
     return point.copy(longitude = -point.longitude)
 }
 
@@ -161,7 +189,10 @@ private fun crossesExcludedDateLine(
         else -> lon
     }
     val crosses = abs(longitudeInBounds(from) - longitudeInBounds(to)) > 180.0
-    return crosses && (bounds.minLongitude > -180.0 || bounds.maxLongitude < 180.0)
+    if (!crosses) return false
+    // A wrapping Pacific header already includes the date line.
+    if (bounds.wrapsDateline) return false
+    return bounds.minLongitude > -180.0 || bounds.maxLongitude < 180.0
 }
 
 private fun evaluateProjectedLeg(

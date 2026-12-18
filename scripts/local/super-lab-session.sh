@@ -21,6 +21,7 @@ python3 scripts/local/test_restore_checkpoint.py
 python3 scripts/local/test_llama_backend_contract.py
 python3 scripts/local/test_superlab_ci_dedupe.py
 python3 scripts/local/test_route_gpx_sax.py
+python3 scripts/local/test_map_wrap_contract.py
 python3 research/test_workflow_policy.py -q
 bash -n scripts/local/arena-headless-env.sh
 bash -n scripts/local/check-restore-scoped-metadata.sh
