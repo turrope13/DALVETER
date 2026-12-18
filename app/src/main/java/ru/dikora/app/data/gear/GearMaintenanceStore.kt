@@ -29,7 +29,7 @@ class GearMaintenanceStore internal constructor(private val preferences: SharedP
 
     fun load(): GearMaintenanceLoadResult = synchronized(STORE_LOCK) { loadUnsafe() }
 
-    fun add(gearItemId: String, performedAt: Long, summary: String, notes: String): Result<GearMaintenanceEntry> = withRestoreDocumentWrite({ Result.failure(IllegalStateException("Запись временно заблокирована.")) }) {
+    fun add(gearItemId: String, performedAt: Long, summary: String, notes: String, operationId: UUID = UUID.randomUUID()): Result<GearMaintenanceEntry> = withRestoreDocumentWrite({ Result.failure(IllegalStateException("Запись временно заблокирована.")) }) {
         synchronized(STORE_LOCK) {
             if (gearItemId.isBlank()) return@synchronized Result.failure(IllegalArgumentException("ID предмета указан неверно."))
             val cleanSummary = summary.trim()
@@ -41,9 +41,18 @@ class GearMaintenanceStore internal constructor(private val preferences: SharedP
                 is GearMaintenanceLoadResult.Success -> loaded.entries
                 is GearMaintenanceLoadResult.Failure -> return@synchronized Result.failure(IllegalStateException(loaded.message))
             }
-            val entry = GearMaintenanceEntry(UUID.randomUUID().toString(), gearItemId, performedAt, cleanSummary, notes.trim())
-            val updated = listOf(entry) + existing
-            val encoded = JSONArray().apply { updated.forEach { put(it.toJson()) } }.toString()
+            val entry = GearMaintenanceEntry(operationId.toString(), gearItemId, performedAt, cleanSummary, notes.trim())
+            val previousAttempt = existing.firstOrNull { it.id == entry.id }
+            if (previousAttempt != null && previousAttempt != entry) {
+                return@synchronized Result.failure(IllegalStateException(
+                    "Предыдущая попытка уже видна в истории. Проверьте запись и откройте карточку заново перед добавлением другого события."
+                ))
+            }
+            // Recommit identical bytes after an uncertain receipt. A memory read alone does
+            // not establish durable success, and a retry must never append a duplicate.
+            val updated = if (previousAttempt == null) listOf(entry) + existing else existing
+            val encoded = if (previousAttempt == null) JSONArray().apply { updated.forEach { put(it.toJson()) } }.toString()
+                else requireNotNull(preferences.getString(KEY_EVENTS, null))
             val checked = runCatching { guardBackupJson(encoded, '[', maxDepth = 2) }
             if (checked.isFailure) return@synchronized Result.failure(requireNotNull(checked.exceptionOrNull()))
             val committed = runCatching { preferences.edit().putString(KEY_EVENTS, encoded).commit() }.getOrDefault(false)
