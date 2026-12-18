@@ -1,0 +1,206 @@
+# Source-only Android CI for the Super Lab branch; never packages APK/AAB.
+name: DALVETER Super Lab Android source validation
+on:
+  push:
+    branches: [arena/dalveter-super-lab-20261218]
+    paths:
+      - '.github/workflows/dalveter-super-lab-android.yml'
+      - 'app/**'
+      - 'scripts/**'
+      - 'gradle/**'
+      - '*.gradle.kts'
+      - 'gradle.properties'
+  pull_request:
+    branches: [integration/dalveter-unified-dot-20261218, validation/parallel-product-candidate-068-20261218]
+    paths:
+      - '.github/workflows/dalveter-super-lab-android.yml'
+      - 'app/**'
+      - 'scripts/**'
+      - 'gradle/**'
+      - '*.gradle.kts'
+      - 'gradle.properties'
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-super-lab-android-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  toolchain:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Restore pinned headless tools
+        id: tools-cache
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: ~/.cache/dalveter-tools
+          key: dalveter-headless-tools-v1-${{ hashFiles('scripts/local/arena-headless-env.sh') }}
+      - name: Provision checksum-verified JDK, Kotlin and Android SDK
+        run: bash scripts/local/arena-headless-env.sh
+      - name: Save pinned headless tools
+        if: success() && steps.tools-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: ~/.cache/dalveter-tools
+          key: ${{ steps.tools-cache.outputs.cache-primary-key }}
+  android-jvm:
+    name: Android JVM and Lint (${{ matrix.shard }})
+    needs: [toolchain]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [compose-sensitive, remainder]
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      DALVETER_DIAGNOSTIC_SHARD: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Restore pinned headless tools
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: ~/.cache/dalveter-tools
+          key: dalveter-headless-tools-v1-${{ hashFiles('scripts/local/arena-headless-env.sh') }}
+      - name: Materialize toolchain and export environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash scripts/local/arena-headless-env.sh
+          . "$HOME/.cache/dalveter-tools/env.sh"
+          {
+            printf 'JAVA_HOME=%s\n' "$JAVA_HOME"
+            printf 'ANDROID_HOME=%s\n' "$ANDROID_HOME"
+            printf 'ANDROID_SDK_ROOT=%s\n' "$ANDROID_SDK_ROOT"
+            printf 'DALVETER_TOOLS_DIR=%s\n' "$DALVETER_TOOLS_DIR"
+            printf 'GRADLE_USER_HOME=%s\n' "$HOME/.gradle"
+            printf 'JAVA_TOOL_OPTIONS=%s\n' "${JAVA_TOOL_OPTIONS:-}"
+            printf 'PATH=%s\n' "$JAVA_HOME/bin:$DALVETER_TOOLS_DIR/kotlinc-bin/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
+          } >> "$GITHUB_ENV"
+      - name: Restore Gradle dependencies
+        id: gradle-cache
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: dalveter-gradle-mirror-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/*.gradle.kts', 'gradle/**', 'gradle.properties') }}
+      - name: Restore verified Robolectric SDK cache
+        id: sdk-cache
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: ~/.m2/repository/org/robolectric/android-all-instrumented
+          key: dalveter-robolectric-v1-${{ hashFiles('scripts/ci/cache-robolectric-sdks.sh', 'scripts/diagnostic/robolectric-lock.json') }}
+      - name: Run partitioned Android JVM and Lint without packaging
+        shell: bash
+        id: test
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/super-lab-shards.gradle" <<'GROOVY'
+          import org.gradle.api.tasks.testing.Test
+          def shard = System.getenv('DALVETER_DIAGNOSTIC_SHARD')
+          assert shard in ['compose-sensitive', 'remainder']
+          def classes = ["*.DalveterLaunchTest", "*.PersonalTrackExportReceiptUiTest", "*.RouteGpsManualRetentionUiTest", "*.RouteManualRestorationUiTest", "*.SystemPermissionsPanelTest"]
+          gradle.beforeProject { p ->
+              if (p.path == ':app') {
+                  p.tasks.withType(Test).configureEach { t ->
+                      if (t.name == 'testDebugUnitTest') {
+                          classes.each { name ->
+                              if (shard == 'compose-sensitive') {
+                                  t.filter.includeTestsMatching(name)
+                              } else {
+                                  t.filter.excludeTestsMatching(name)
+                              }
+                          }
+                      }
+                  }
+              }
+          }
+          GROOVY
+          bash gradlew --no-daemon -I "$RUNNER_TEMP/super-lab-shards.gradle" -I gradle/verify-no-packaging.init.gradle --continue --console=plain -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 :app:testDebugUnitTest :app:lintDebug --dry-run | tee "$RUNNER_TEMP/super-lab-tasks.txt"
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/super-lab-tasks.txt"
+          grep -q '^:app:lintDebug SKIPPED$' "$RUNNER_TEMP/super-lab-tasks.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/super-lab-tasks.txt"; then
+            exit 1
+          fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          bash gradlew --no-daemon -I "$RUNNER_TEMP/super-lab-shards.gradle" -I gradle/verify-no-packaging.init.gradle --continue --console=plain -PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 :app:testDebugUnitTest :app:lintDebug
+      - name: Verify class partition, results, Lint and package absence
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          printf 'No APK/AAB produced\n' > shard-evidence.txt
+          python3 - <<'PY'
+          import os
+          import xml.etree.ElementTree as ET
+          from collections import Counter
+          from pathlib import Path
+          from json import dumps
+          shard = os.environ['DALVETER_DIAGNOSTIC_SHARD']
+          sensitive = {'DalveterLaunchTest', 'PersonalTrackExportReceiptUiTest', 'RouteGpsManualRetentionUiTest', 'RouteManualRestorationUiTest', 'SystemPermissionsPanelTest'}
+          count = Counter()
+          seen = set()
+          for path in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              for case in ET.parse(path).getroot().iter('testcase'):
+                  cls = case.attrib['classname'].split('.')[-1]
+                  if shard != 'all':
+                      assert (cls in sensitive) == (shard == 'compose-sensitive'), (shard, cls)
+                  seen.add(cls)
+                  status = next((k for k in ('failure', 'error', 'skipped') if case.find(k) is not None), 'pass')
+                  count[status] += 1
+          print('ANDROID_TEST_SHARD', shard, dumps(dict(count), sort_keys=True))
+          if shard == 'compose-sensitive':
+              assert seen == sensitive, seen
+              assert sum(count.values()) >= 12, count
+          else:
+              assert sum(count.values()) > 0, count
+          lint = Counter(i.get('severity', 'Unknown').lower() for i in ET.parse('app/build/reports/lint-results-debug.xml').getroot().iter('issue'))
+          print('ANDROID_LINT', dumps(dict(lint), sort_keys=True))
+          assert not any(lint[x] for x in ('error', 'fatal', 'unknown')), lint
+          assert count['pass'] and not (count['failure'] or count['error']), count
+          PY
+      - name: Save Gradle dependencies
+        if: success() && steps.gradle-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: ${{ steps.gradle-cache.outputs.cache-primary-key }}
+      - name: Save verified Robolectric SDK cache
+        if: success() && steps.sdk-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: ~/.m2/repository/org/robolectric/android-all-instrumented
+          key: ${{ steps.sdk-cache.outputs.cache-primary-key }}
+      - name: Upload bounded Android evidence
+        if: always() && !cancelled()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dalveter-super-lab-android-${{ matrix.shard }}
+          path: |
+            app/build/test-results/testDebugUnitTest/TEST-*.xml
+            app/build/reports/lint-results-debug.xml
+            shard-evidence.txt
+            ${{ runner.temp }}/super-lab-tasks.txt
+          if-no-files-found: warn
+          retention-days: 5
+  android-source-only:
+    needs: [android-jvm]
+    if: always() && !cancelled()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Require every Android partition to pass
+        env:
+          RESULT: ${{ needs.android-jvm.result }}
+        run: test "$RESULT" = success

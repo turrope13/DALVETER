@@ -78,6 +78,7 @@ class ConfiguredAndroidWorkflowPolicyTests(unittest.TestCase):
         "dalveter-candidate-manifest.yml",
         "dalveter-candidate-quality.yml",
         "dalveter-field-reliability-validation.yml",
+        "dalveter-super-lab-android.yml",
     )
 
     def load_checked_in(self, name):
@@ -96,7 +97,7 @@ class ConfiguredAndroidWorkflowPolicyTests(unittest.TestCase):
             "bash gradlew --no-daemon :app:bundleRelease",
         ):
             with self.subTest(replacement=replacement):
-                name = "dalveter-field-reliability-validation.yml"
+                name = "dalveter-candidate-quality.yml"
                 doc = self.load_checked_in(name)
                 steps = doc["jobs"]["android-source-only"]["steps"]
                 step = next(step for step in steps if step.get("name", "").startswith("Full Android JVM"))
@@ -135,6 +136,16 @@ class ConfiguredAndroidWorkflowPolicyTests(unittest.TestCase):
         doc = self.load_checked_in(self.native)
         doc["jobs"]["other"] = doc["jobs"].pop("android-native")
         self.assertIn("other: direct Gradle invocation not allowed in source lab", inspect(doc, self.native))
+
+    def test_super_lab_is_scoped_and_cannot_add_packaging(self):
+        name = "dalveter-super-lab-android.yml"
+        doc = self.load_checked_in(name)
+        self.assertNotIn("main", doc["on"]["push"]["branches"])
+        self.assertIn("pull_request", doc["on"])
+        steps = doc["jobs"]["android-jvm"]["steps"]
+        step = next(step for step in steps if step.get("id") == "test")
+        step["run"] += "\nbash gradlew --no-daemon :app:assembleDebug"
+        self.assertIn("android-jvm: unreviewed Gradle command in Android workflow", inspect(doc, name))
 
 if __name__=="__main__":
     unittest.main()

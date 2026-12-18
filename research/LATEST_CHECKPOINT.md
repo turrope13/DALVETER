@@ -1,3 +1,9 @@
+# DALVETER · Super Lab Android CI stage · 2026-12-18
+
+[Отчёт и доказательства](reports/2026-12-18_SUPER_LAB_CI_001.md). Добавлен branch-scoped source-only workflow с двумя Android shard, pinned toolchain и Gradle/Robolectric cache. Workflow policy: 33 файла, 0 findings; 19 policy-тестов OK; offline dry-run и packaging guard PASS. Remote Actions run и фактические Android tests/Lint ещё не выполнены из-за отсутствия GitHub-аутентификации; APK/AAB не создаются.
+
+---
+
 # DALVETER · asset provenance and full host gate · 2026-12-18
 
 [Отчёт и доказательства](reports/2026-12-18_ASSET_PROVENANCE_001.md). Все 82 vector-ресурса проверены по коммитному Git-blob/SHA-256 provenance; зависимость `check-all.sh` от отсутствующего `DALVETER_ASSETS_FINAL.zip` убрана без пропуска ресурсных проверок. Финальный `check-all.sh`: **exit 0**. Историческое сравнение с ZIP — **NOT_RUN**; Android Lint/UI и APK/AAB не проверялись.

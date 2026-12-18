@@ -1,0 +1,24 @@
+test_existing_reviewed_gradle_workflows_pass_policy (test_workflow_policy.ConfiguredAndroidWorkflowPolicyTests.test_existing_reviewed_gradle_workflows_pass_policy) ... ok
+test_full_source_only_command_disallows_packaging_or_arbitrary_args (test_workflow_policy.ConfiguredAndroidWorkflowPolicyTests.test_full_source_only_command_disallows_packaging_or_arbitrary_args) ... ok
+test_gradle_allowance_does_not_follow_job_rename (test_workflow_policy.ConfiguredAndroidWorkflowPolicyTests.test_gradle_allowance_does_not_follow_job_rename) ... ok
+test_native_cannot_extend_to_other_refs_events_or_upload (test_workflow_policy.ConfiguredAndroidWorkflowPolicyTests.test_native_cannot_extend_to_other_refs_events_or_upload) ... ok
+test_super_lab_is_scoped_and_cannot_add_packaging (test_workflow_policy.ConfiguredAndroidWorkflowPolicyTests.test_super_lab_is_scoped_and_cannot_add_packaging) ... ok
+test_credentials (test_workflow_policy.PolicyTests.test_credentials) ... ok
+test_dedicated_android_does_not_allow_arbitrary_gradle (test_workflow_policy.PolicyTests.test_dedicated_android_does_not_allow_arbitrary_gradle) ... ok
+test_dedicated_android_exact_commands (test_workflow_policy.PolicyTests.test_dedicated_android_exact_commands) ... ok
+test_dedicated_native_retains_security_checks (test_workflow_policy.PolicyTests.test_dedicated_native_retains_security_checks) ... ok
+test_emulator_only_debug_command (test_workflow_policy.PolicyTests.test_emulator_only_debug_command) ... ok
+test_good (test_workflow_policy.PolicyTests.test_good) ... ok
+test_packaging (test_workflow_policy.PolicyTests.test_packaging) ... ok
+test_runner (test_workflow_policy.PolicyTests.test_runner) ... ok
+test_target_event (test_workflow_policy.PolicyTests.test_target_event) ... ok
+test_unpinned (test_workflow_policy.PolicyTests.test_unpinned) ... ok
+test_write (test_workflow_policy.PolicyTests.test_write) ... ok
+test_custom_tags_and_aliases_rejected (test_workflow_policy.WorkflowParserTests.test_custom_tags_and_aliases_rejected) ... ok
+test_duplicate_keys_rejected (test_workflow_policy.WorkflowParserTests.test_duplicate_keys_rejected) ... ok
+test_on_and_false_remain_strings (test_workflow_policy.WorkflowParserTests.test_on_and_false_remain_strings) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.125s
+
+OK
