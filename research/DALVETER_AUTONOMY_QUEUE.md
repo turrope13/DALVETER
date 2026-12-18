@@ -1,3 +1,7 @@
+## Проверенная общим CI база №067
+
+- Exact `9ec6075e14e96816055baf13dd72db3c70588f2c`, [#405](https://github.com/turrope13/DALVETER/pull/405), [CI](https://github.com/turrope13/DALVETER/actions/runs/50231739007) 1668 PASS / 1 SKIP, 0 ошибок Lint, два добавленных предупреждения выяснить до следующего этапа.
+
 ## Первый Android 35: чистая установка PASS, офлайн не подтверждён
 
 - [Фактические доказательства](reports/2026-12-18_ANDROID35_EMULATOR_065_FIRST_EVIDENCE_001.md), 10 шагов пройдены, офлайн-гейт FAIL, DUE NOT_RUN. Перед повтором подтвердить фактическое состояние сети, APK не хранить и не выгружать.
