@@ -160,9 +160,18 @@ private fun projectSegment(candidates: MutableList<ProjectionCandidate>, vectors
                 offer(q, offset + fromAngle.coerceIn(0.0, angle) * R)
                 return offset + angle * R
             }
+            // If the opposite direction (the distance maximum) is outside the arc too,
+            // distance is monotone across the arc: only the nearer endpoint is a minimum.
+            // Keeping the farther endpoint here could falsely suppress progress on a short leg.
+            val farthest = q * -1.0
+            if (abs(a.angle(farthest) + farthest.angle(b) - angle) >= 1e-10) {
+                if (pos.angle(a) <= pos.angle(b)) offer(a, offset)
+                else offer(b, offset + angle * R)
+                return offset + angle * R
+            }
         }
     }
-    // Without an interior minimum, either endpoint can be nearest (including ties).
+    // Keep both minima when the arc contains the distance maximum, or the whole arc is equidistant.
     offer(a, offset)
     offer(b, offset + angle * R)
     return offset + angle * R

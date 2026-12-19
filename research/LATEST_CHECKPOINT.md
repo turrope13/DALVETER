@@ -1,15 +1,15 @@
 # DALVETER latest checkpoint
 
-19 декабря 2026, 02:50 МСК. Working draft: [#437](https://github.com/turrope13/DALVETER/pull/437). Integration base: #422 at `b4a1bfcac90081cbec77f8469b892661a655542f`. No merge or release authorization.
+19 декабря 2026, 03:50 МСК. Working draft: [#437](https://github.com/turrope13/DALVETER/pull/437). Integration base: #422 at `b4a1bfcac90081cbec77f8469b892661a655542f`. No merge or release authorization.
 
 ## Last fully verified revision
 
-- `68831ffb70ba7ce9577fc7efdf18197162634784`, [Android source-only run 50409747768](https://github.com/turrope13/DALVETER/actions/runs/50409747768). Both checksum-verified Android artifacts: **1,761 passed, 1 skipped, 0 failures**; Lint **0 errors, 133 warnings, 30 informational findings**; package absence verified.
-- The weather observation revision is unchanged on an unchanged save. The Robolectric SharedPreferences reopen case passed; see [report 005](reports/2026-12-19_DOT_ULTRA_WEATHER_NOOP_005.md).
+- `a14847840f1a37075ca0d22910b6ec1e535412b8`, [Android source-only run 50413676471](https://github.com/turrope13/DALVETER/actions/runs/50413676471). Both checksum-verified Android artifacts: **1,762 passed, 1 skipped, 0 failures**; Lint **0 errors, 133 warnings, 30 informational findings**; package absence verified.
+- The planner and weather editors now preserve revisions after unchanged confirmation. Both separate reopen regressions passed in source-only Android CI.
 
 ## Following candidate
 
-- The plan editor preserves the revision on an unchanged confirmation, without relaxing stale-draft rejection. [Report 006](reports/2026-12-19_DOT_ULTRA_PLANNER_NOOP_006.md). Android CI pending.
+- Fix a false ambiguity in geometric progress near a short route segment endpoint. [Report 007](reports/2026-12-19_DOT_ULTRA_NAV_ENDPOINT_007.md). Host regression added; Android CI pending.
 
 ## Not verified / next
 
