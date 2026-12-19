@@ -1,10 +1,10 @@
 # DALVETER latest checkpoint
 
-19 декабря 2026, 08:50 МСК. Working draft: [#437](https://github.com/turrope13/DALVETER/pull/437). Integration base: #422 at `b4a1bfcac90081cbec77f8469b892661a655542f`. No merge or release authorization.
+19 декабря 2026, 09:50 МСК. Working draft: [#437](https://github.com/turrope13/DALVETER/pull/437). Integration base: #422 at `b4a1bfcac90081cbec77f8469b892661a655542f`. No merge or release authorization.
 
 ## Last fully verified revision
 
-- `1c79f51d5dbd7c67ca0eee22eced805e7174ffb4`, [Android source-only run 50442917137, attempt 2](https://github.com/turrope13/DALVETER/actions/runs/50442917137/attempts/2). Both checksum-verified Android artifacts: **1,767 passed, 1 skipped, 0 failures**; Lint **0 errors, 133 warnings, 30 informational findings**; package absence verified.
+- `4984967ed573c82ef5d868c35bfabdf26003bc71`, [Android source-only run 50451044315](https://github.com/turrope13/DALVETER/actions/runs/50451044315). Both checksum-verified Android artifacts: **1,769 passed, 1 skipped, 0 failures**; Lint **0 errors, 133 warnings, 30 informational findings**; package absence verified.
 - The planner and weather editors now preserve revisions after unchanged confirmation. Both separate reopen regressions passed in source-only Android CI.
 
 - Both Android navigation endpoint regressions passed. [Report 007](reports/2026-12-19_DOT_ULTRA_NAV_ENDPOINT_007.md).
@@ -21,7 +21,9 @@
 
 - Export locators retain valid record identity for long record titles. [Report 012](reports/2026-12-19_DOT_ULTRA_EXPORT_LOCATOR_012.md). The new export Android JVM regression passed in both attempts. A separate GPS permission-revocation test failed with a Compose wrong-thread exception on attempt 1 and passed on the same SHA on attempt 2; root cause unconfirmed.
 
-- A persisted camera record no longer restores an out-of-range or underflowing decimal as a valid coordinate. [Report 013](reports/2026-12-19_DOT_ULTRA_MAP_CAMERA_013.md). Host 10/10; Android CI pending.
+- A persisted camera record no longer restores an out-of-range or underflowing decimal as a valid coordinate. [Report 013](reports/2026-12-19_DOT_ULTRA_MAP_CAMERA_013.md). Host 10/10; both Android JVM regressions passed.
+
+- One-plan Safety link review no longer builds both indexes for the full list. [Report 014](reports/2026-12-19_DOT_ULTRA_PLANNER_SAFETY_LINK_014.md). Host 43/43; Android CI pending.
 
 ## Not verified / next
 
