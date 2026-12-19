@@ -27,9 +27,16 @@ internal object MapViewportRecord {
     }
 
     private fun decodeCenter(prefix: String, values: Map<String, *>): PlaceCoordinates? {
-        val latitude = (values[prefix + "lat"] as? String)?.toDoubleOrNull()
-        val longitude = (values[prefix + "lon"] as? String)?.toDoubleOrNull()
-        return if (latitude != null && longitude != null) PlaceCoordinates(latitude, longitude) else null
+        val latitude = decodeCoordinate(values[prefix + "lat"], latitude = true) ?: return null
+        val longitude = decodeCoordinate(values[prefix + "lon"], latitude = false) ?: return null
+        return PlaceCoordinates(latitude, longitude)
+    }
+
+    private fun decodeCoordinate(value: Any?, latitude: Boolean): Double? {
+        val text = value as? String ?: return null
+        // Check the exact decimal before conversion can round across a geographic bound.
+        if (!CoordinateValidator.isDecimalInRange(text, latitude)) return null
+        return text.toDoubleOrNull()
     }
 
     private fun decodeRotation(prefix: String, values: Map<String, *>): Float? {

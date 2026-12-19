@@ -56,4 +56,29 @@ class GearPackCalculatorTest {
         assertNull(estimateGearPack(kit("a"), emptyList(), mapOf("a" to GearPackInput(1, -1L))))
         assertNull(estimateGearPack(kit("a"), emptyList(), mapOf("other" to GearPackInput(1, 100L))))
     }
+
+    @Test fun tripSelectionDropsBlankExtrasAndKeepsUnresolvedKits() {
+        val kit = GearKit("day", "День", listOf("a"), false)
+        val selection = resolveGearTripSelection(listOf("day", "ghost"), listOf(kit), listOf("a", "", " "))
+        assertEquals(listOf("a"), selection.itemIds)
+        assertEquals(setOf("ghost"), selection.unresolvedKitIds)
+        val twins = resolveGearTripSelection(listOf("day"), listOf(kit, kit), emptyList())
+        assertTrue(twins.itemIds.isEmpty())
+        assertEquals(setOf("day"), twins.unresolvedKitIds)
+        assertTrue(uniqueGearKitsById(listOf(kit, kit)).isEmpty())
+        assertEquals(kit, uniqueGearKitsById(listOf(kit))["day"])
+    }
+
+    @Test fun blankKitItemIdsAreNotPackedAndGhostKeepsWeightUnknown() {
+        val kit = GearKit("day", "День", listOf("a", "", " "), false)
+        val selection = resolveGearTripSelection(listOf("day"), listOf(kit), emptyList())
+        assertEquals(listOf("a"), selection.itemIds)
+        val estimate = estimateGearPack(GearKit("trip", "T", selection.itemIds, false),
+            listOf(item("a", 1)), mapOf("a" to GearPackInput(1, 100L)))!!
+        val complete = reviewGearPacking(estimate, 200L, unresolvedKitCount = 0)
+        val blocked = reviewGearPacking(estimate, 200L, unresolvedKitCount = 1)
+        assertEquals(GearWeightLimitStatus.WITHIN_LIMIT, complete!!.limitStatus)
+        assertEquals(GearWeightLimitStatus.UNKNOWN, blocked!!.limitStatus)
+        assertNull(blocked.remainingGrams)
+    }
 }

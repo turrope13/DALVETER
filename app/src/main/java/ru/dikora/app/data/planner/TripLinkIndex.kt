@@ -24,10 +24,21 @@ internal class TripLinkIndex(links: List<PlannerTripLink>) {
 /** null means not verified; false means confirmed absence, not unsafe travel. */
 internal fun confirmedSafetyLink(planId: String, links: List<PlannerTripLink>?, safetyIds: Collection<String>?): Boolean? {
     if (planId.isBlank() || links == null || safetyIds == null) return null
-    val rows = TripLinkIndex(links).rows(planId, PlannerTripLinkType.SAFETY_PLAN)
-    if (rows.isEmpty()) return false
-    val id = rows.singleOrNull()?.targetId?.takeIf(String::isNotBlank) ?: return null
-    return when (safetyIds.count { it == id }) { 0 -> false; 1 -> true; else -> null }
+    // Reviewing one plan doesn't need the bidirectional indexes for every plan.
+    var target: String? = null
+    for (row in links) {
+        if (row.planId != planId || row.type != PlannerTripLinkType.SAFETY_PLAN) continue
+        if (target != null || row.targetId.isBlank()) return null
+        target = row.targetId
+    }
+    val id = target ?: return false
+    var found = false
+    for (safetyId in safetyIds) {
+        if (safetyId != id) continue
+        if (found) return null
+        found = true
+    }
+    return found
 }
 
 /** Guard the owner/type scope without overwriting concurrent changes to other scopes. */

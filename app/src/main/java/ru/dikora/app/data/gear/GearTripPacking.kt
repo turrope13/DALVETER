@@ -3,15 +3,21 @@ package ru.dikora.app.data.gear
 /** Combines kit references and individually selected positions without double-counting shared gear. */
 data class GearTripSelection(val itemIds: List<String>, val unresolvedKitIds: Set<String>)
 
+/** Duplicate catalog IDs stay ambiguous even when the rows are identical. */
+fun uniqueGearKitsById(kits: List<GearKit>): Map<String, GearKit> =
+    kits.groupBy { it.id }.mapNotNull { (id, rows) ->
+        rows.singleOrNull()?.takeIf { id.isNotBlank() }?.let { id to it }
+    }.toMap()
+
 fun resolveGearTripSelection(kitIds: Collection<String>, kits: List<GearKit>, extraIds: Collection<String>): GearTripSelection {
-    val groups = kits.distinct().groupBy { it.id }
+    val unique = uniqueGearKitsById(kits)
     val unresolved = linkedSetOf<String>()
     val selected = linkedSetOf<String>()
     for (id in kitIds.distinct()) {
-        val kit = groups[id]?.singleOrNull()?.takeIf { id.isNotBlank() }
-        if (kit == null) unresolved.add(id) else selected.addAll(kit.itemIds)
+        val kit = unique[id]
+        if (kit == null) unresolved.add(id) else selected.addAll(kit.itemIds.filter { it.isNotBlank() })
     }
-    selected.addAll(extraIds)
+    selected.addAll(extraIds.filter { it.isNotBlank() })
     return GearTripSelection(selected.toList(), unresolved)
 }
 

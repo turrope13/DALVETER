@@ -72,7 +72,8 @@ object CoordinateValidator {
         if (text.length > MAX_INPUT_LENGTH) return false
         val exact = text.replace(',', '.').toBigDecimalOrNull() ?: return false
         val limit = java.math.BigDecimal.valueOf(if (latitude) 90L else 180L)
-        return exact.abs() <= limit
+        // A nonzero decimal must not silently move a manual or imported point onto an axis.
+        return exact.abs() <= limit && (exact.signum() == 0 || exact.toDouble() != 0.0)
     }
 
     fun parse(latitude: String, longitude: String): CoordinateInputResult {

@@ -206,6 +206,16 @@ class WeatherDataIntegrityTest {
         assertEquals(stored, subject.cachedForecast(location.id))
     }
 
+    @Test fun unchangedObservationKeepsRevisionAcrossRepositoryReopen() {
+        val original = WeatherObservation(id = "obs", comment = "Наблюдение")
+        val created = (repository.saveObservation(original) as WeatherWriteResult.Updated).snapshot.observations.single()
+        assertTrue(repository.saveObservation(created.copy(comment = "  Наблюдение  "), created.updatedAt) is WeatherWriteResult.Updated)
+        val reopened = WeatherRepository(SharedPreferencesWeatherStorage(context), WeatherPhotoStore(context))
+        assertEquals(created, (reopened.load() as WeatherLoadResult.Success).observations.single())
+        assertTrue(reopened.saveObservation(created.copy(comment = "Новая запись"), created.updatedAt) is WeatherWriteResult.Updated)
+        assertTrue(repository.saveObservation(created, created.updatedAt) is WeatherWriteResult.Failure)
+    }
+
     @Test fun staleObservationCannotOverwriteOrRecreateDeletedRecord() {
         val original = WeatherObservation(id = "obs", comment = "Первичная запись")
         val created = (repository.saveObservation(original) as WeatherWriteResult.Updated).snapshot.observations.single()

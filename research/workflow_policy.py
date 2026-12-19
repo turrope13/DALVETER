@@ -20,6 +20,23 @@ FULL_ANDROID_SOURCE = (
     "-ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 "
     ":app:testDebugUnitTest :app:lintDebug"
 )
+FIELD_ANDROID_SOURCE = (
+    "bash gradlew --no-daemon -I \"$RUNNER_TEMP/compose-shards.gradle\" "
+    "--continue --console=plain -PdalveterNativeAi=false "
+    "-ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 "
+    ":app:testDebugUnitTest :app:lintDebug"
+)
+SUPER_LAB_COMPILE_SOURCE = (
+    "bash gradlew --no-daemon -I gradle/verify-no-packaging.init.gradle --console=plain "
+    "-PdalveterNativeAi=false -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 "
+    ":app:compileDebugUnitTestKotlin"
+)
+SUPER_LAB_ANDROID_SOURCE = (
+    "bash gradlew --no-daemon -I \"$RUNNER_TEMP/super-lab-shards.gradle\" "
+    "-I gradle/verify-no-packaging.init.gradle --continue --console=plain -PdalveterNativeAi=false "
+    "-ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 "
+    ":app:testDebugUnitTest :app:lintDebug"
+)
 BACKUP_DOCUMENT_SOURCE = (
     "bash gradlew --no-daemon --console=plain -PdalveterNativeAi=false "
     "-ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 "
@@ -51,9 +68,14 @@ ANDROID_GRADLE_LINES = {
     ("dalveter-candidate-quality.yml", "android-source-only"): reviewed_source_pair(
         FULL_ANDROID_SOURCE, '"$RUNNER_TEMP/candidate-tasks.txt"'
     ),
-    ("dalveter-field-reliability-validation.yml", "android-source-only"): reviewed_source_pair(
-        FULL_ANDROID_SOURCE, '"$RUNNER_TEMP/candidate-tasks.txt"'
+    ("dalveter-field-reliability-validation.yml", "android-jvm-partition"): reviewed_source_pair(
+        FIELD_ANDROID_SOURCE, '"$RUNNER_TEMP/candidate-tasks.txt"'
     ),
+    ("dalveter-super-lab-android.yml", "compile-kotlin"): {SUPER_LAB_COMPILE_SOURCE},
+    ("dalveter-super-lab-android.yml", "android-jvm"): {
+        SUPER_LAB_ANDROID_SOURCE,
+        f'{SUPER_LAB_ANDROID_SOURCE} --dry-run 2>&1 | tee "$RUNNER_TEMP/super-lab-tasks.txt"',
+    },
     ("dalveter-emulator-smoke.yml", "emulator"): {
         "bash gradlew --no-daemon -PdalveterNativeAi=false :app:assembleDebug",
     },

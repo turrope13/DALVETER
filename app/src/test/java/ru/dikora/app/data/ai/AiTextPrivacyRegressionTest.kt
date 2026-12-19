@@ -32,4 +32,12 @@ class AiTextPrivacyRegressionTest {
         assertFalse(safe.contains("5555 1234"))
         assertFalse(safe.contains("59.12345"))
     }
+
+    @Test fun longPromptIsTruncatedAfterRedaction() {
+        val raw = "пароль: exampleSecret " + "слово ".repeat(400)
+        val safe = sanitizeAiText(raw)
+        assertEquals(1500, safe.length)
+        assertFalse(safe.contains("exampleSecret"))
+        assertEquals("[скрыто]", sanitizeAiText("пароль: exampleSecret").takeLast(8))
+    }
 }

@@ -9,7 +9,7 @@ import org.xml.sax.Attributes
 import org.xml.sax.InputSource
 import org.xml.sax.SAXException
 import org.xml.sax.SAXParseException
-import org.xml.sax.helpers.DefaultHandler
+import org.xml.sax.ext.DefaultHandler2
 
 data class GpxRoutePoint(val title: String, val coordinates: PlaceCoordinates)
 data class GpxRouteDraft(val title: String, val points: List<GpxRoutePoint>, val fromTrack: Boolean, val returnToStart: Boolean)
@@ -36,9 +36,12 @@ fun decodeRouteGpx(bytes: ByteArray, checkCancellation: () -> Unit = {}): GpxRou
     var pointTitle: String? = null
     var capture: StringBuilder? = null
     var elements = 0
-    val handler = object : DefaultHandler() {
+    val handler = object : DefaultHandler2() {
         override fun error(e: SAXParseException) { throw e }
         override fun fatalError(e: SAXParseException) { throw e }
+        override fun startDTD(name: String?, publicId: String?, systemId: String?) {
+            throw SAXException("DTD и объявления сущностей запрещены")
+        }
         override fun resolveEntity(publicId: String?, systemId: String?): InputSource = throw SAXException("Внешние сущности запрещены")
         override fun startElement(uri: String, localName: String, qName: String, attributes: Attributes) {
             checkCancellation()
@@ -115,9 +118,21 @@ fun decodeRouteGpx(bytes: ByteArray, checkCancellation: () -> Unit = {}): GpxRou
             }
         }
     }
-    val reader = SAXParserFactory.newInstance().apply { isNamespaceAware = true; isValidating = false }.newSAXParser().xmlReader
-    reader.contentHandler = handler; reader.entityResolver = handler; reader.errorHandler = handler
-    reader.parse(InputSource(StringReader(xml)))
+    try {
+        val reader = SAXParserFactory.newInstance().apply {
+            isNamespaceAware = true
+            isValidating = false
+        }.newSAXParser().xmlReader
+        reader.setFeature("http://xml.org/sax/features/external-general-entities", false)
+        reader.setFeature("http://xml.org/sax/features/external-parameter-entities", false)
+        reader.setProperty("http://xml.org/sax/properties/lexical-handler", handler)
+        reader.contentHandler = handler
+        reader.entityResolver = handler
+        reader.errorHandler = handler
+        reader.parse(InputSource(StringReader(xml)))
+    } catch (e: SAXException) {
+        throw IllegalArgumentException("Не удалось безопасно прочитать GPX 1.1.", e)
+    }
     require(kind != null && points.size >= 2 && (kind != "trk" || segments == 1)) { "В GPX нет маршрута с двумя точками" }
     // A maximum-sized closed DALVETER export has 501 points, including a repeat of the first.
     val repeatedStart = kind == "rte" && points.size >= 3 && points.first() == points.last()

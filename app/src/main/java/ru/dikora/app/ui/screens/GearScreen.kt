@@ -107,6 +107,7 @@ import ru.dikora.app.data.gear.GearDraft
 import ru.dikora.app.data.gear.parseGearCare
 import ru.dikora.app.data.gear.parseGearUnsignedInput
 import ru.dikora.app.data.gear.summarizeGearMass
+import ru.dikora.app.data.gear.uniqueGearKitsById
 import ru.dikora.app.data.gear.gearDueStatus
 import ru.dikora.app.data.gear.requiresReview
 import java.time.LocalDate
@@ -572,7 +573,7 @@ fun GearScreen(
             initial = item,
             repository = repository,
             kits = kits,
-            initialKitIds = kits.filter { item.id in it.itemIds }.mapTo(mutableSetOf()) { it.id },
+            initialKitIds = uniqueGearKitsById(kits).filterValues { item.id in it.itemIds }.keys.toMutableSet(),
             onDismiss = { editingItemId = null },
             onSave = { draft, selectedKitIds, newPhotoUri, onPhotoCopied ->
                 runMutation({
@@ -585,14 +586,15 @@ fun GearScreen(
     }
     if (editingItem == null && selectedItem != null && loadError == null) {
         val item = selectedItem
+        val uniqueKits = uniqueGearKitsById(kits)
         GearItemDetailsDialog(
             item = item,
-            kits = kits.filter { item.id in it.itemIds },
+            kits = uniqueKits.values.filter { item.id in it.itemIds },
             repository = repository,
             favorite = item.id in favoriteIds,
             favoriteAvailable = favoriteError == null && !loading && !favoriteBusy,
             relatedPlans = (plannerLoad as? PlannerLoadResult.Success)?.plans.orEmpty().filter { plan ->
-                kits.any { it.id in plan.gearKitIds && item.id in it.itemIds }
+                plan.gearKitIds.any { kitId -> uniqueKits[kitId]?.itemIds?.contains(item.id) == true }
             },
             journalGearResult = journalGearLoad,
             maintenanceEntries = maintenanceEntries.filter { it.gearItemId == item.id },

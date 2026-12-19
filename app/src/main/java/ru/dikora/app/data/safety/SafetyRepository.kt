@@ -27,22 +27,24 @@ class SafetyRepository(private val storage: SafetyStorage) {
             "План изменился. Закрой форму, обнови данные и открой план снова."
         }
         val now = System.currentTimeMillis()
-        require(existing?.updatedAt != Long.MAX_VALUE) { "Версия плана исчерпана." }
-        val plan = SafetyPlan(
+        val normalized = SafetyPlan(
             id = existing?.id ?: draft.id ?: UUID.randomUUID().toString(), title = title, type = draft.type,
             place = draft.place.trim(), returnAt = draft.returnAt,
             participants = draft.participants.trim(), trustedContact = draft.trustedContact.trim(), notes = draft.notes.trim(),
             status = existing?.status ?: SafetyPlanStatus.ACTIVE,
-            createdAt = existing?.createdAt ?: now, updatedAt = maxOf(now, (existing?.updatedAt ?: 0L) + 1L)
+            createdAt = existing?.createdAt ?: now, updatedAt = existing?.updatedAt ?: maxOf(now, 1L)
         )
+        // Still commit/read back the snapshot on a no-op, but do not invalidate another editor.
+        val plan = if (existing == null || normalized == existing) normalized
+            else normalized.copy(updatedAt = nextPlanRevision(existing.updatedAt, now))
         snapshot.copy(plans = if (existing == null) listOf(plan) + snapshot.plans else snapshot.plans.map { if (it.id == plan.id) plan else it }) to plan
     }
 
     fun setPlanStatus(planId: String, status: SafetyPlanStatus, expected: SafetyPlan? = null): Result<SafetyPlan> = mutate { snapshot ->
         val plan = snapshot.plans.singleOrNull { it.id == planId } ?: error("План не найден.")
         require(planId.isNotBlank() && (expected == null || expected == plan)) { "План изменился. Обнови данные." }
-        require(plan.updatedAt != Long.MAX_VALUE) { "Версия плана исчерпана." }
-        val changed = plan.copy(status = status, updatedAt = maxOf(System.currentTimeMillis(), plan.updatedAt + 1L))
+        val changed = if (status == plan.status) plan
+            else plan.copy(status = status, updatedAt = nextPlanRevision(plan.updatedAt, System.currentTimeMillis()))
         snapshot.copy(plans = snapshot.plans.map { if (it.id == planId) changed else it }) to changed
     }
 
@@ -113,6 +115,11 @@ class SafetyRepository(private val storage: SafetyStorage) {
     fun restoreDefaultChecklists(expected: List<SafetyChecklistGroup>? = null): Result<Unit> = mutate { snapshot ->
         require(expected == null || snapshot.checklists == expected) { "Чек-листы изменились. Подтверди сброс заново." }
         snapshot.copy(checklists = defaultSafetyChecklists()) to Unit
+    }
+
+    private fun nextPlanRevision(previous: Long, now: Long): Long {
+        require(previous != Long.MAX_VALUE) { "Версия плана исчерпана." }
+        return maxOf(now, previous + 1L)
     }
 
     private fun <T> mutate(change: (SafetySnapshot) -> Pair<SafetySnapshot, T>): Result<T> = try {

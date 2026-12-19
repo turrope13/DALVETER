@@ -94,5 +94,57 @@ fun main() {
             check(parsed.getElementsByTagNameNS(ns,"trkpt").length==1 && store.load(id)!!.snapshot.pointCount==2)
         }
     }
+    test("cancelled encoding never opens destination") {
+        withStore { _,store,id ->
+            val saved = store.save(id,snapshot(List(100){fix(it.toLong())}),null)
+            var polls=0
+            var opened=false
+            val cancelled=java.util.concurrent.CancellationException("GPX")
+            val result=runCatching {
+                exportReviewedPersonalTrackGpx(store,id,saved.revision,{if(++polls==20) throw cancelled}) {
+                    opened=true; ByteArrayOutputStream()
+                }
+            }
+            check(result.exceptionOrNull() === cancelled && !opened && store.load(id)==saved)
+        }
+    }
+    test("cancel after destination opens closes output without writing") {
+        withStore { dir, store, id ->
+            val saved = store.save(id, snapshot(listOf(fix(1))), null)
+            val source = File(dir, "$id.dvt")
+            val original = source.readBytes()
+            val cancelled = java.util.concurrent.CancellationException("destination opened")
+            var opens = 0
+            var closes = 0
+            val output = object : ByteArrayOutputStream() {
+                override fun close() { closes++; super.close() }
+            }
+            val result = runCatching {
+                exportReviewedPersonalTrackGpx(store, id, saved.revision, { if (opens > 0) throw cancelled }) {
+                    opens++
+                    output
+                }
+            }
+            check(result.exceptionOrNull() === cancelled && opens == 1 && closes == 1 && output.size() == 0)
+            check(source.readBytes().contentEquals(original) && store.load(id) == saved)
+        }
+    }
+    test("cancel during close never reports successful GPX handoff") {
+        withStore { dir, store, id ->
+            val saved = store.save(id, snapshot(listOf(fix(1))), null)
+            val source = File(dir, "$id.dvt")
+            val original = source.readBytes()
+            val cancelled = java.util.concurrent.CancellationException("destination closed")
+            var closes = 0
+            val output = object : ByteArrayOutputStream() {
+                override fun close() { closes++; super.close() }
+            }
+            val result = runCatching {
+                exportReviewedPersonalTrackGpx(store, id, saved.revision, { if (closes > 0) throw cancelled }) { output }
+            }
+            check(result.exceptionOrNull() === cancelled && closes == 1 && output.size() > 0)
+            check(source.readBytes().contentEquals(original) && store.load(id) == saved)
+        }
+    }
     println("Personal track GPX: $passed scenarios passed")
 }

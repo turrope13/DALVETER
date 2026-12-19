@@ -18,6 +18,18 @@ private fun entry(id: String, status: KnowledgeSourceStatus = KnowledgeSourceSta
 fun main() {
     var count = 0
     fun test(name: String, pass: Boolean) { check(pass) { name }; count++; println("PASS $name") }
+    val stableStore = MemoryStorage()
+    val safety = SafetyRepository(stableStore)
+    val cleanDraft = SafetyPlanDraft(title = "Выезд", type = SafetyTripType.HIKE, returnAt = 800_000L)
+    val baseline = safety.savePlan(cleanDraft).getOrThrow()
+    val unchanged = safety.savePlan(cleanDraft.copy(id = baseline.id, title = " Выезд "), baseline.updatedAt).getOrThrow()
+    test("unchanged safety plan keeps saved revision", unchanged == baseline && stableStore.writes == 2)
+    val sameStatus = safety.setPlanStatus(baseline.id, SafetyPlanStatus.ACTIVE, baseline).getOrThrow()
+    test("unchanged safety status keeps saved revision", sameStatus == baseline && stableStore.writes == 3)
+    val realChange = safety.savePlan(cleanDraft.copy(id = baseline.id, returnAt = 900_000L), baseline.updatedAt).getOrThrow()
+    test("a real deadline edit advances safety revision", realChange.updatedAt > baseline.updatedAt)
+    test("unchanged draft with stale safety revision still rejected",
+        safety.savePlan(cleanDraft.copy(id = baseline.id, returnAt = realChange.returnAt), baseline.updatedAt).isFailure)
     val store=MemoryStorage(); val repo=SafetyRepository(store)
     val draft=SafetyPlanDraft(title=" Поход ",type=SafetyTripType.HIKE,returnAt=1000000L)
     val original=repo.savePlan(draft).getOrThrow()

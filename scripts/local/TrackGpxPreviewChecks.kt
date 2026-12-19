@@ -32,6 +32,13 @@ fun main(args: Array<String>) {
     test("empty segments retained and counted") { val d=read(track(seg(),seg(pt()),seg()));check(d.tracks.single().emptySegments==2 && d.tracks.single().segments.size==3) }
     test("mixed routes and waypoints explicitly counted") { val d=read("<wpt lat=\"55\" lon=\"37\"/><rte><rtept lat=\"55\" lon=\"37\"/></rte>"+track(seg(pt())));check(d.ignoredRoutes==1 && d.ignoredWaypoints==1 && d.pointCount==1) }
     test("metadata and foreign extensions ignored") { val d=read(track("<name>Тест &amp; лес</name>",seg("<trkpt lat=\"55\" lon=\"37\"><time>2026-01-01T12:00:00Z</time><ele>100</ele><extensions><x:trkpt xmlns:x=\"urn:foreign\" lat=\"0\" lon=\"0\"/></extensions></trkpt>")));check(d.pointCount==1 && d.tracks.single().name=="Тест & лес") }
+    test("only direct GPX track ancestry contributes geometry") {
+        val foreignSegment = """<ext:trkseg xmlns:ext="urn:example">${pt("0", "0")}</ext:trkseg>"""
+        val nestedTrack = "<extensions>" + track(seg(pt("1", "1"))) + "</extensions>"
+        val document = read(nestedTrack + track(foreignSegment, seg(pt())))
+        check(document.tracks.single().segments == listOf(listOf(PlaceCoordinates(55.0, 37.0))))
+        bad(track("<wrong>" + seg(pt()) + "</wrong>"))
+    }
     test("bad coordinates and precision boundaries") { for(p in listOf(pt("90.00000000000000001"),pt("55","180.00000000000000001"),pt("NaN"),pt("5e1"),pt("55,0"),pt("0".repeat(351)),"<trkpt lat=\"55\"/>"))bad(track(seg(p)));check(read(track(seg(pt("90","180")))).pointCount==1) }
     test("coordinate errors identify track segment and point without raw coordinate") {
         val invalid = track(seg(pt())) + track(seg(), seg(pt(), "<trkpt lat=\"55\"/>"))

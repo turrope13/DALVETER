@@ -35,6 +35,14 @@ class LocalAiMemoryDiagnosticsTest {
         assertFalse(reason, reason.contains("свободно 1500 МБ, нужно"))
     }
 
+    @Test fun compactHalfBillionKeepsMeasuredTotalOverhead() {
+        memory(total = 2_000_000_000L, available = 1_500_000_000L)
+        val light = AiModelRegistry.QWEN_2_5_0_5B
+        assertFalse(AiModelManager(context).checkDeviceRamSufficient(light))
+        val reason = requireNotNull(LocalLlmProvider(AiModelManager(context), light).runDiagnostics().failureReason)
+        assertTrue(reason, reason.contains("всего 2000 МБ, нужно не менее 2050 МБ"))
+    }
+
     @Test fun androidMemoryPressureIsExplicitEvenWhenBothThresholdsAreMet() {
         memory(total = 4_000_000_000L, available = 2_000_000_000L, low = true)
         val report = LocalLlmProvider(AiModelManager(context), meta).runDiagnostics()

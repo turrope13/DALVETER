@@ -6,7 +6,7 @@ import java.util.regex.Pattern;
 
 /** Offline adapter for full, unpadded Plus Codes; no geocoding or location acquisition. */
 public final class FieldPlusCode {
-    private static final Pattern FULL = Pattern.compile("[23456789CFGHJMPQRVWX]{8}\\+[23456789CFGHJMPQRVWX]{2,7}");
+    private static final Pattern FULL = Pattern.compile("[23456789CFGHJMPQRVWXcfghjmpqrvwx]{8}\\+[23456789CFGHJMPQRVWXcfghjmpqrvwx]{2,7}");
     private FieldPlusCode() {}
 
     public static String encode(double latitude, double longitude) {
@@ -17,8 +17,11 @@ public final class FieldPlusCode {
 
     public static OpenLocationCode.CodeArea decode(String raw) {
         if (raw == null || raw.length() > 32) return null;
-        String code = raw.trim().toUpperCase(Locale.ROOT);
-        if (!FULL.matcher(code).matches() || !OpenLocationCode.isFullCode(code)) return null;
+        String trimmed = raw.trim();
+        // Validate the ASCII alphabet before folding case: a ligature can expand to two letters.
+        if (!FULL.matcher(trimmed).matches()) return null;
+        String code = trimmed.toUpperCase(Locale.ROOT);
+        if (!OpenLocationCode.isFullCode(code)) return null;
         return OpenLocationCode.decode(code);
     }
 }

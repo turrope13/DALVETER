@@ -1,0 +1,41 @@
+=== PersonalTrackSession ===
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+PASS start and first point durable
+PASS batch and explicit checkpoint
+PASS pause resume preserve break and flush
+PASS capacity finishes and flushes
+PASS existing session never implicitly resumed
+PASS storage conflict halts recording and retains unsaved memory
+PASS recover through new paused copy, never join across GPS gap
+PASS reject stale review, clock regression, ID collision and insufficient capacity
+PASS full or corrupt source cannot be continued
+PASS transient storage failure is terminal even after storage returns
+PASS durable observation reports confirmed points after each fix
+PASS durable observation throws on checkpoint failure and preserves last saved count
+PASS exclusive restore blocks session creation and reviewed continuation
+PASS blocked checkpoint retains durable track and stops recording
+PASS foreground recording lease spans GPS gaps and final checkpoint
+PASS resume checkpoint before GPS fix preserves durable pause across reopen
+PASS resume before fix detects stale disk and halts recording
+Personal track session: 17 scenarios passed
+=== Workflow policy ===
+Workflow policy: 33 files, 0 findings
+=== Workflow policy tests ===
+E
+======================================================================
+ERROR: test_workflow_policy (unittest.loader._FailedTest.test_workflow_policy)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_workflow_policy
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/loader.py", line 141, in loadTestsFromName
+    module = __import__(module_name)
+  File "/home/user/DALVETER-gpx-worktree/research/test_workflow_policy.py", line 4, in <module>
+    from workflow_policy import inspect, parse_workflow
+ModuleNotFoundError: No module named 'workflow_policy'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

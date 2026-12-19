@@ -28,7 +28,7 @@ internal fun offlineInitialCamera(
         ?.let { return camera(it.center, it.zoom, it.rotationDegrees) }
     val center = metadataStart?.takeIf(::covered) ?: PlaceCoordinates(
         (bounds.minLatitude + bounds.maxLatitude) / 2.0,
-        (bounds.minLongitude + bounds.maxLongitude) / 2.0,
+        bounds.centralLongitude(),
     )
     return camera(center, metadataZoom)
 }

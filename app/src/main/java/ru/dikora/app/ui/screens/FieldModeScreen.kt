@@ -86,6 +86,7 @@ import ru.dikora.app.data.PlaceLoadResult
 import ru.dikora.app.data.PlaceRepository
 import ru.dikora.app.data.PlaceVisitLoadResult
 import ru.dikora.app.data.PlaceVisitStore
+import ru.dikora.app.data.gear.GearKit
 import ru.dikora.app.data.gear.GearLoadResult
 import ru.dikora.app.data.gear.GearRepository
 import ru.dikora.app.data.gear.GearItem
@@ -102,6 +103,8 @@ import ru.dikora.app.data.planner.PlannerGearPreparationKey
 import ru.dikora.app.data.planner.PlannerGearPreparationLoadResult
 import ru.dikora.app.data.planner.PlannerGearPreparationState
 import ru.dikora.app.data.planner.PlannerGearPreparationStore
+import ru.dikora.app.data.planner.assessPlannerReadiness
+import ru.dikora.app.data.planner.plannerTripGearSelection
 import ru.dikora.app.data.planner.PlannerLoadResult
 import ru.dikora.app.data.planner.PlannerPlan
 import ru.dikora.app.data.planner.PlannerRepository
@@ -319,12 +322,15 @@ fun FieldModeScreen(
     val actualGearRecords = (data?.journalGear as? JournalGearListResult.Success)?.records
     val actualGear = chosenOuting?.let { actualGearRecords?.get(it.id) }
 
+    var showTripPacking by rememberSaveable { mutableStateOf(false) }
     val selectedKitIds = plan?.gearKitIds.orEmpty().distinct()
-    val selectedKits = selectedKitIds.mapNotNull { id -> gearSnapshot?.kits?.singleOrNull { it.id == id } }
+    val uniqueKits = ru.dikora.app.data.gear.uniqueGearKitsById(gearSnapshot?.kits.orEmpty())
+    val selectedKits = selectedKitIds.mapNotNull { id -> uniqueKits[id] }
+    val tripPacking = if (plan != null && gearSnapshot != null && prepStates != null)
+        plannerTripGearSelection(plan, gearSnapshot.kits, prepStates) else null
     val kitItemIds = selectedKits.flatMap { kit -> activePlannerGearItems(kit, gearSnapshot?.items.orEmpty()) }
         .mapTo(mutableSetOf()) { it.id }
-    val extraSelectedIds = if (plan != null && prepStates != null) prepStates.filter { (key, state) -> key.planId == plan.id && state.isSelected }
-        .keys.mapTo(mutableSetOf()) { it.gearItemId } else emptySet()
+    val extraSelectedIds = tripPacking?.itemIds.orEmpty().filterNot { it in kitItemIds }.toSet()
     val selectedGearIds = (kitItemIds + extraSelectedIds).intersect(gearSnapshot?.items.orEmpty().mapTo(mutableSetOf()) { it.id })
     val selectedGearItems = selectedGearIds.mapNotNull { id -> gearSnapshot?.items?.singleOrNull { it.id == id } }
     val expectedKitItemIds = selectedKits.flatMap { it.itemIds }.distinct()
@@ -339,7 +345,10 @@ fun FieldModeScreen(
             expectedKitItemIds + extraSelectedIds, snapshot.items.map { it.id }, true
         )
     } == true
-    val progressParts = if (plan != null && gearReady && referencesReady && danglingExtraCount == 0) {
+    val readiness = if (plan != null && gearSnapshot != null && prepStates != null)
+        assessPlannerReadiness(plan, gearSnapshot.kits, gearSnapshot.items, prepStates) else null
+    val progressParts = if (plan != null && gearReady && referencesReady && danglingExtraCount == 0 &&
+        (readiness?.unresolvedKitCount ?: 0) == 0) {
         val progress = plannerPreparationProgress(plan, gearSnapshot!!.kits, gearSnapshot.items, prepStates!!)
         if (progress.percent != null && progress.repairGearCount == 0) progress.completedWork to progress.totalWork else null
     } else null
@@ -347,7 +356,8 @@ fun FieldModeScreen(
         plan == null -> "Нет связанного PLANNER-плана"
         data?.planner is PlannerLoadResult.Failure -> "PLANNER не загружен"
         gearSnapshot == null || prepStates == null || !gearIdsUnique -> "Сводка подготовки частично недоступна"
-        missingKits > 0 || missingKitItems > 0 || danglingExtraCount > 0 -> "Подготовка не подтверждена: есть отсутствующие связи"
+        missingKits > 0 || (readiness?.unresolvedKitCount ?: 0) > 0 || missingKitItems > 0 || danglingExtraCount > 0 ->
+            "Подготовка не подтверждена: есть отсутствующие связи"
         progressParts == null -> "Нет оценимых пунктов или подготовка не подтверждена"
         else -> "Подготовлено ${progressParts.first}/${progressParts.second} отметок · ${progressParts.first * 100 / progressParts.second}%"
     }
@@ -431,13 +441,21 @@ fun FieldModeScreen(
                     }
                     when (deadlineStatus) {
                         ru.dikora.app.data.safety.SafetyDeadlineStatus.DUE_OR_OVERDUE -> {
-                            FieldNotice("Контрольное время наступило. Проверь состояние плана.", error = true)
+                            FieldNotice(
+                                linkedSafety?.let { ru.dikora.app.data.safety.safetyFieldDeadlineNotice(it, deadlineNow) }
+                                    ?: "Контрольное время наступило. Это локальная отметка, не сигнал бедствия.",
+                                error = true
+                            )
                             OutlinedButton(onClick = { onOpenSafety(linkedSafety?.id) }, modifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.controlHeight)) {
                                 Text("Открыть план безопасности")
                             }
                         }
                         ru.dikora.app.data.safety.SafetyDeadlineStatus.APPROACHING -> {
-                            FieldNotice("До контрольного времени не более 30 минут.", error = false)
+                            FieldNotice(
+                                linkedSafety?.let { ru.dikora.app.data.safety.safetyFieldDeadlineNotice(it, deadlineNow) }
+                                    ?: "Контрольное время близко.",
+                                error = false
+                            )
                             TextButton(onClick = { onOpenSafety(linkedSafety?.id) }, modifier = Modifier.fillMaxWidth()) { Text("Проверить план безопасности") }
                         }
                         else -> Unit
@@ -651,6 +669,12 @@ fun FieldModeScreen(
                             else if (selectedGearItems.isEmpty()) Text("В плановом комплекте и отметках нет доступных предметов GEAR.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             selectedKits.forEach { kit -> FieldInfoLine("Комплект", "${kit.name} · текущее содержимое GEAR") }
                             if (missingKits > 0 || missingKitItems > 0 || danglingExtraCount > 0) FieldNotice("Недоступных ссылок в текущем GEAR: комплектов $missingKits · предметов ${missingKitItems + danglingExtraCount}. История и ID не изменены.", error = true)
+                            if (plan != null && tripPacking != null && (tripPacking.itemIds.isNotEmpty() || tripPacking.unresolvedKitIds.isNotEmpty())) {
+                                TextButton(onClick = { showTripPacking = true }, modifier = Modifier.fillMaxWidth()) {
+                                    Text("Вес и комплектность выезда · ${tripPacking.itemIds.size} поз.")
+                                }
+                                if (tripPacking.unresolvedKitIds.isNotEmpty()) FieldNotice("Недоступные комплекты: ${tripPacking.unresolvedKitIds.size}. Итог веса неполный.", error = true)
+                            }
                             if (!gearIdsUnique) FieldNotice("В каталоге GEAR повторяются ID предметов; прогресс подготовки для него не рассчитывается.", error = true)
                             if (plan != null && selectedGearItems.isNotEmpty() && prepStates != null) {
                                 Text("Отметки относятся только к этому плану и не меняют глобальный инвентарь GEAR.", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -716,7 +740,7 @@ fun FieldModeScreen(
                                 else if (safetyLinksForPlan.isEmpty()) Text("Связанный SAFETY-план не выбран.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 else if (safetyLinksForPlan.size > 1) FieldNotice("Для плана найдено несколько SAFETY-связей. Ничего не выбрано автоматически.", error = true)
                                 else if (linkedSafety == null) FieldNotice("Связанный SAFETY ID отсутствует в доступных записях; связь сохранена.", error = true)
-                                else FieldSafetyPlan(linkedSafety)
+                                else FieldSafetyPlan(linkedSafety, deadlineNow)
                             }
                             if (result.snapshot.checklists.isEmpty()) Text("Чек-листы SAFETY недоступны.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             else {
@@ -826,6 +850,13 @@ fun FieldModeScreen(
             }
         }
         SnackbarHost(hostState = snackbar)
+        if (showTripPacking && plan != null && tripPacking != null && gearSnapshot != null) {
+            GearPackCalculatorDialog(
+                GearKit("trip:${plan.id}", plan.title, tripPacking.itemIds, false),
+                gearSnapshot.items,
+                unresolvedKitCount = tripPacking.unresolvedKitIds.size,
+            ) { showTripPacking = false }
+        }
     }
 }
 
@@ -975,11 +1006,15 @@ private fun FieldActualGear(selection: JournalGearSelection?, recordExists: Bool
 }
 
 @Composable
-private fun FieldSafetyPlan(plan: SafetyPlan) {
+private fun FieldSafetyPlan(plan: SafetyPlan, now: Long) {
     FieldInfoLine("План SAFETY", plan.title)
     FieldInfoLine("Состояние", plan.status.label)
     FieldInfoLine("Контроль возвращения", plan.returnAt?.let(::fieldDateTime) ?: "Не указано")
     FieldInfoLine("Место в SAFETY", plan.place.ifBlank { "Не указано" })
+    ru.dikora.app.data.safety.safetyFieldDeadlineNotice(plan, now)?.let { notice ->
+        FieldNotice(notice, error = ru.dikora.app.data.safety.classifySafetyDeadline(plan, now) ==
+            ru.dikora.app.data.safety.SafetyDeadlineStatus.DUE_OR_OVERDUE)
+    }
     if (plan.status == SafetyPlanStatus.ACTIVE) FieldNotice("Это локальная отметка. Автоматическая отправка или GPS-контроль не выполняются.", error = false)
 }
 
@@ -1007,6 +1042,9 @@ private fun FieldForecast(forecast: WeatherForecast, placeName: String?, now: Lo
         Text("Источник: ${forecast.sourceName} · ${forecast.attribution}", style = MaterialTheme.typography.bodySmall)
         Text("Получен ${fieldDateTime(forecast.fetchedAt)} · действует до ${forecast.validUntil?.let(::fieldDateTime) ?: "срок не указан"}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Text(if (forecast.status(now) == ru.dikora.app.data.weather.WeatherDataStatus.CURRENT) "Срок актуальности не истёк" else "Прогноз устарел", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        ru.dikora.app.data.weather.MetCacheWarning.describe(forecast.fetchedAt, forecast.validUntil, now)?.let { warning ->
+            FieldNotice(warning, error = true)
+        }
         val sample = forecast.nearbySample(now)
         val current = sample?.point
         val values = listOfNotNull(current?.temperatureC?.let { "${fieldNumber(it)} °C" }, current?.windSpeedMps?.let { "ветер ${fieldNumber(it)} м/с" }, current?.precipitationMm?.let { "осадки ${fieldNumber(it)} мм" })

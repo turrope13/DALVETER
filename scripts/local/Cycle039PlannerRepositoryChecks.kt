@@ -32,6 +32,12 @@ fun main() = runBlocking {
     val token=UUID.randomUUID(); val p=repo.save(draft(),token).getOrThrow()
     test("creation uses requested ID",p.id==token.toString() && storage.plans.single()==p)
     test("creation retry is idempotent",repo.save(draft(),token).getOrThrow()==p && storage.plans.size==1)
+    val unchanged = draft("  Выезд  ").copy(id=p.id, expectedUpdatedAt=p.updatedAt)
+    test("unchanged plan editor keeps the reviewed revision",repo.save(unchanged).getOrThrow()==p)
+    val revised = other.save(unchanged.copy(notes="Новые данные")).getOrThrow()
+    test("real edit using the reviewed revision succeeds",revised.notes=="Новые данные" && revised.updatedAt>p.updatedAt)
+    test("unchanged payload cannot bypass a stale revision check",repo.save(unchanged).isFailure && storage.plans.single()==revised)
+
     test("blank title fails",repo.save(draft(" ")).isFailure)
     test("invalid duration fails",repo.save(draft().copy(durationMinutes=0)).isFailure)
     test("overflow date fails",repo.save(draft().copy(startsAt=Long.MAX_VALUE)).isFailure)

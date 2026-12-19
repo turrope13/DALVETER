@@ -238,6 +238,22 @@ class DikoraExportTest {
         gate.complete(nextToken)
     }
 
+    @Test fun longNameKeepsExportRequestUsableAfterThePicker() {
+        var persisted: String? = null
+        val gate = ExportRequestGate(null) { persisted = it }
+        val request = LocalExportRequest("PLANNER", "PLAN", "plan-123", "PLANNER-" + "Ж".repeat(300))
+        val token = requireNotNull(gate.begin(request))
+        assertTrue(gate.acceptConfirmation(token))
+        assertTrue(launchSafAfterConfirmation(gate, token) {})
+        assertEquals(token, persisted)
+        assertTrue(gate.markResultReceived(token, "content://saf/long-title"))
+        assertEquals(request.copy(suggestedFileName = request.suggestedFileName.take(160)),
+            LocalExportRequest.decode(requireNotNull(gate.currentToken())))
+
+        val unicode = request.copy(suggestedFileName = "n".repeat(159) + "🧭" + "tail")
+        assertEquals("n".repeat(159), LocalExportRequest.decode(unicode.encode())?.suggestedFileName)
+    }
+
     @Test fun repeatedExportOfSameRecordUsesIndependentOperationTokens() {
         var persisted: String? = null
         val gate = ExportRequestGate(null) { persisted = it }

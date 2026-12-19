@@ -117,23 +117,28 @@ fun visiblePlannerOutings(plan: PlannerPlan, liveOutings: List<PlannerOutingSumm
     return plan.linkedOutingIds.distinct().filter { it.isNotBlank() }.mapNotNull { liveById[it]?.singleOrNull() }
 }
 
-internal fun PlannerPlanDraft.toPlan(existing: PlannerPlan?, now: Long = System.currentTimeMillis()): PlannerPlan = PlannerPlan(
-    id = existing?.id ?: UUID.randomUUID().toString(),
-    title = title.trim(),
-    type = type,
-    startsAt = startsAt,
-    durationMinutes = durationMinutes,
-    placeId = placeId,
-    notes = notes.trim(),
-    goals = goals.trim(),
-    status = status,
-    gearKitIds = gearKitIds.distinct().toList(),
-    checklist = checklist.toList(),
-    linkedOutingIds = existing?.linkedOutingIds.orEmpty(),
-    createdAt = existing?.createdAt ?: now,
-    updatedAt = nextPlannerVersion(existing?.updatedAt, now),
-    resourceProfile = existing?.resourceProfile
-)
+internal fun PlannerPlanDraft.toPlan(existing: PlannerPlan?, now: Long = System.currentTimeMillis()): PlannerPlan {
+    val candidate = PlannerPlan(
+        id = existing?.id ?: UUID.randomUUID().toString(),
+        title = title.trim(),
+        type = type,
+        startsAt = startsAt,
+        durationMinutes = durationMinutes,
+        placeId = placeId,
+        notes = notes.trim(),
+        goals = goals.trim(),
+        status = status,
+        gearKitIds = gearKitIds.distinct().toList(),
+        checklist = checklist.toList(),
+        linkedOutingIds = existing?.linkedOutingIds.orEmpty(),
+        createdAt = existing?.createdAt ?: now,
+        updatedAt = existing?.updatedAt ?: now,
+        resourceProfile = existing?.resourceProfile
+    )
+    // Confirming an unchanged draft must not make another editor stale.
+    return if (existing == null || candidate == existing) candidate
+    else candidate.copy(updatedAt = nextPlannerVersion(existing.updatedAt, now))
+}
 
 internal fun nextPlannerVersion(previous: Long?, now: Long = System.currentTimeMillis()): Long {
     require(previous != Long.MAX_VALUE) { "Версия плана исчерпана." }

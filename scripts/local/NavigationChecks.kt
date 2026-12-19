@@ -117,6 +117,18 @@ fun main(){
      val x=routeProjection(p(0.005,-179.99027),stops,false)!!
      near(checkNotNull(x.remainingMeters),30.0,0.1)
  }
+ test("off-route endpoint does not compete with a nonminimum on the same short arc") {
+    val stops=listOf(s("a",0.0,0.0),s("b",0.0,0.0004))
+    val before=routeProjection(p(0.001,-0.00001),stops,false,10.0)!!
+    near(before.alongMeters!!,0.0,0.01)
+    val after=routeProjection(p(0.001,0.00041),stops,false,10.0)!!
+    near(after.remainingMeters!!,0.0,0.01)
+ }
+ test("both endpoints remain local minima on an arc opposite the GPS fix") {
+    val stops=listOf(s("a",0.0,0.0),s("b",0.0,0.0004))
+    val result=routeProjection(p(0.0,-179.9998),stops,false,10.0)!!
+    check(result.alongMeters==null && result.remainingMeters==null)
+ }
  test("equatorial leg is genuinely ambiguous from the exact pole") {
      val stops=listOf(s("start",0.0,179.99),s("finish",0.0,-179.99))
      val x=routeProjection(p(90.0,0.0),stops,false)!!

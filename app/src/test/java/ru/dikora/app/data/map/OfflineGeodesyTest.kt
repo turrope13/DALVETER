@@ -54,6 +54,27 @@ class OfflineGeodesyTest {
         assertEquals(-179.5,target.longitude,0.00001)
         assertEquals(111195.08,OfflineGeodesy.leg(origin,target)!!.meters,0.01)
     }
+    @Test fun chukotkaBeringUsesShortPacificArc() {
+        val provideniya = PlaceCoordinates(64.42, -173.23)
+        val lavrentiya = PlaceCoordinates(65.58, -171.0)
+        val anadyr = PlaceCoordinates(64.73, 177.51)
+        val bering = OfflineGeodesy.leg(anadyr, provideniya)!!
+        assertTrue(bering.meters < 700_000.0)
+        assertTrue(bering.bearingDegrees!! in 40.0..120.0)
+        val local = OfflineGeodesy.leg(provideniya, lavrentiya)!!
+        assertTrue(local.meters in 80_000.0..200_000.0)
+        val wrapping = OfflineMapCoverage(62.0, 170.0, 68.0, -170.0)
+        assertTrue(wrapping.valid && wrapping.wrapsDateline)
+        assertTrue(wrapping.contains(anadyr.latitude, anadyr.longitude))
+        assertTrue(wrapping.contains(provideniya.latitude, provideniya.longitude))
+        assertFalse(wrapping.contains(55.75, 37.62))
+        assertEquals(180.0, kotlin.math.abs(wrapping.centralLongitude()), 0.0)
+    }
+
+    @Test fun invertedLongitudeBoxIsNotAPacificMap() {
+        assertFalse(OfflineMapCoverage(50.0, 40.0, 60.0, 30.0).valid)
+    }
+
     @Test fun destinationRejectsInvalidInputs() {
         val origin = PlaceCoordinates(55.0,37.0)
         assertEquals(origin,OfflineGeodesy.destination(origin,360.0,0.0))

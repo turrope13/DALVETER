@@ -59,11 +59,29 @@ class NearbySavedPlacesTest {
         assertEquals(2, report.matches.size)
         assertNull(nearbySavedPlaces(PlaceCoordinates(Double.NaN, 0.0), rows))
     }
+    @Test fun datelinePairIsAShortPacificLegNotAWorldCrossing() {
+        val origin = PlaceCoordinates(66.0, 179.4)
+        val west = place("provideniya", 64.4, -173.2)
+        val moscow = place("moscow", 55.75, 37.62)
+        val report = nearbySavedPlaces(origin, listOf(west, moscow), radiusKm = 800.0)!!
+        assertEquals(listOf("provideniya"), report.matches.map { it.place.id })
+        assertTrue(report.matches.single().leg.meters < 500_000.0)
+    }
+
     @Test fun nameQueryCombinesWithCategoryAndFavorites() {
         val a = place("a", 0.0, 0.1).copy(name = "Берёзовая стоянка", category = PlaceCategory.CAMP, isFavorite = true)
         val b = place("b", 0.0, 0.2).copy(name = "Березовый берег", category = PlaceCategory.FISHING)
         val report = nearbySavedPlaces(origin, listOf(a,b), PlaceCategory.CAMP, true, query = " БЕРЕЗ ")!!
         assertEquals(listOf("a"), report.matches.map { it.place.id })
         assertEquals(2, nearbySavedPlaces(origin, listOf(a,b), query = "берез")!!.totalMatches)
+    }
+
+    @Test fun multiTermSearchDoesNotCarryMatchesBetweenPlaces() {
+        val birch = place("birch", 0.0, 0.1).copy(name = "Берёза")
+        val river = place("river", 0.0, 0.1).copy(name = "Река")
+        val both = place("both", 0.0, 0.1).copy(name = "Берёза", note = "Река")
+        val result = nearbySavedPlaces(origin, listOf(birch, river, both), limit = 1, query = "БЕРЕЗ река")!!
+        assertEquals(1, result.totalMatches)
+        assertEquals(listOf(both), result.matches.map { it.place })
     }
 }

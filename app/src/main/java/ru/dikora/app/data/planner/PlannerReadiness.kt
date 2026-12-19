@@ -1,6 +1,10 @@
 package ru.dikora.app.data.planner
 
+import ru.dikora.app.data.gear.GearItem
 import ru.dikora.app.data.gear.GearKit
+import ru.dikora.app.data.gear.GearTripSelection
+import ru.dikora.app.data.gear.resolveGearTripSelection
+import ru.dikora.app.data.gear.uniqueGearKitsById
 
 data class PlannerReadiness(
     val completedTasks: Int,
@@ -11,12 +15,15 @@ data class PlannerReadiness(
     val totalGear: Int,
     val pendingRequiredItems: List<String>,
     val missingGearIds: Set<String>,
-    val invalidChecklistCount: Int = 0
+    val invalidChecklistCount: Int = 0,
+    val unresolvedKitCount: Int = 0
 ) {
     val total: Int get() = totalTasks + totalRequiredItems + totalGear
     val completed: Int get() = completedTasks + completedRequiredItems + packedGear
-    val percent: Int? get() = if (total == 0 || invalidChecklistCount > 0) null else (completed.toLong() * 100 / total).toInt()
-    val isPreparationComplete: Boolean get() = total > 0 && completed == total && missingGearIds.isEmpty() && invalidChecklistCount == 0
+    val percent: Int? get() = if (total == 0 || invalidChecklistCount > 0 || unresolvedKitCount > 0) null
+        else (completed.toLong() * 100 / total).toInt()
+    val isPreparationComplete: Boolean get() = total > 0 && completed == total && missingGearIds.isEmpty() &&
+        invalidChecklistCount == 0 && unresolvedKitCount == 0
 }
 
 /** Resolve references without silently accepting ambiguous or missing inventory rows. */
@@ -28,9 +35,7 @@ internal data class PlannerGearReferences(
 
 internal fun resolvePlannerGearReferences(plan: PlannerPlan, kits: List<GearKit>,
     itemIds: List<String>): PlannerGearReferences {
-    val uniqueKits = kits.groupBy { it.id }.mapNotNull { (id, rows) ->
-        rows.singleOrNull()?.takeIf { id.isNotBlank() }?.let { id to it }
-    }.toMap()
+    val uniqueKits = uniqueGearKitsById(kits)
     val requested = plan.gearKitIds.toSet()
     val expected = requested.flatMap { uniqueKits[it]?.itemIds.orEmpty() }.toSet()
     val available = itemIds.groupingBy { it }.eachCount().filter { (id, count) ->
@@ -39,12 +44,44 @@ internal fun resolvePlannerGearReferences(plan: PlannerPlan, kits: List<GearKit>
     return PlannerGearReferences(expected, available, requested - uniqueKits.keys)
 }
 
-/** Checklist progress only, not a safety assessment. No storage or network side effects. */
+/** Same kit+extra selection as the planner packing dialog and Field Mode gear card. */
+fun plannerTripGearSelection(
+    plan: PlannerPlan,
+    kits: List<GearKit>,
+    states: Map<PlannerGearPreparationKey, PlannerGearPreparationState>,
+): GearTripSelection = resolveGearTripSelection(
+    plan.gearKitIds,
+    kits,
+    states.filter { it.key.planId == plan.id && it.value.isSelected }.keys.map { it.gearItemId },
+)
+
+/** Resolves kits and stocked inventory; missing or ambiguous kits cannot appear complete. */
 fun assessPlannerReadiness(
+    plan: PlannerPlan,
+    kits: List<GearKit>,
+    items: List<GearItem>,
+    states: Map<PlannerGearPreparationKey, PlannerGearPreparationState>,
+): PlannerReadiness {
+    val refs = resolvePlannerGearReferences(plan, kits, items.map { it.id })
+    val seen = hashSetOf<String>()
+    val stocked = linkedSetOf<String>()
+    for (item in items) {
+        val id = item.id
+        if (id.isBlank()) continue
+        // Every duplicate is ambiguous, including an out-of-stock or identical row.
+        if (!seen.add(id)) stocked.remove(id)
+        else if (item.quantity > 0) stocked.add(id)
+    }
+    return assessPlannerReadiness(plan, refs.expectedIds, stocked, states, refs.unresolvedKitIds.size)
+}
+
+/** Checklist progress only, not a safety assessment. No storage or network side effects. */
+internal fun assessPlannerReadiness(
     plan: PlannerPlan,
     expectedGearIds: Set<String>,
     availableGearIds: Set<String>,
-    states: Map<PlannerGearPreparationKey, PlannerGearPreparationState>
+    states: Map<PlannerGearPreparationKey, PlannerGearPreparationState>,
+    unresolvedKitCount: Int = 0
 ): PlannerReadiness {
     val validChecklist = plan.checklist.groupBy { it.id }.values.mapNotNull { rows ->
         rows.singleOrNull()?.takeIf { it.id.isNotBlank() && it.title.isNotBlank() }
@@ -63,6 +100,7 @@ fun assessPlannerReadiness(
     return PlannerReadiness(
         tasks.count { it.isCompleted }, tasks.size,
         required.count { it.isCompleted }, required.size,
-        packed, gear.size, required.filterNot { it.isCompleted }.map { it.title }, missing, invalidChecklistCount
+        packed, gear.size, required.filterNot { it.isCompleted }.map { it.title }, missing,
+        invalidChecklistCount, unresolvedKitCount.coerceAtLeast(0)
     )
 }

@@ -616,7 +616,7 @@ fun main() {
     }
     run {
         val temp=Files.createTempDirectory("connect-protection").toFile()
-        val password="correct horse battery staple".toCharArray()
+        val password="test_dalveter_connect_fixture_only".toCharArray()
         fun bytes(store:ConnectStore):ByteArray=java.io.ByteArrayOutputStream().let { store.backupEncrypted(it,password); it.toByteArray() }
         fun restore(name:String, data:ByteArray, pass:CharArray=password):List<DogProfile> = ConnectStore(java.io.File(temp,name)).restoreEncrypted(ByteArrayInputStream(data),pass)
         fun fails(name:String,data:ByteArray,pass:CharArray=password){reject{restore(name,data,pass)};check(!java.io.File(temp,name).exists())}

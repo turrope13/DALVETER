@@ -271,5 +271,23 @@ class SafetyRepositoryTest {
         assertTrue(actual.update { it } is SafetyWriteResult.Success)
     }
 
+    @Test
+    fun confirmingUnchangedSafetyPlanPreservesRevisionAcrossReopen() {
+        val draft = SafetyPlanDraft(title = "Выезд", type = SafetyTripType.HIKE, returnAt = 800_000L)
+        val saved = repository.savePlan(draft).getOrThrow()
+        val secondEditor = newRepository()
+        assertEquals(saved, repository.savePlan(
+            draft.copy(id = saved.id, title = " Выезд "), saved.updatedAt
+        ).getOrThrow())
+        assertEquals(saved, repository.setPlanStatus(saved.id, saved.status, saved).getOrThrow())
+        val changed = secondEditor.savePlan(
+            draft.copy(id = saved.id, returnAt = 900_000L), saved.updatedAt
+        ).getOrThrow()
+        assertTrue(changed.updatedAt > saved.updatedAt)
+        assertTrue(repository.setPlanStatus(saved.id, saved.status, saved).isFailure)
+        val reopened = newRepository().load() as SafetyLoadResult.Success
+        assertEquals(listOf(changed), reopened.snapshot.plans)
+    }
+
     private fun newRepository() = SafetyRepository(SharedPreferencesSafetyStorage(context))
 }

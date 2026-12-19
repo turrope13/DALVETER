@@ -21,6 +21,39 @@ fun main() {
     test("duplicate identical safety link unknown") { check(confirmedSafetyLink("p",original+l("p","a"),listOf("a"))==null) }
     test("knowledge link does not count as safety") { check(confirmedSafetyLink("p",listOf(l("p","a",k)),listOf("a"))==false) }
     test("empty source known absence") { check(confirmedSafetyLink("p",emptyList(),emptyList())==false) }
+    test("single-plan review scans stored links only once") {
+        var reads = 0
+        val rows = object : AbstractList<PlannerTripLink>() {
+            override val size = 3000
+            override fun get(index: Int): PlannerTripLink {
+                reads++
+                return if (index == size - 1) l("p", "a") else l("other$index", "book$index", k)
+            }
+        }
+        check(confirmedSafetyLink("p", rows, listOf("a")) == true)
+        println("Stored link reads: $reads")
+        check(reads == rows.size)
+    }
+    test("single-plan result matches prior policy by independent filtering") {
+        val rng = Random(501)
+        repeat(600) {
+            val owners = listOf("p", "q", "r", " ")
+            val targets = listOf("a", "b", "c", " ")
+            val rows = List(rng.nextInt(8)) { l(owners.random(rng), targets.random(rng), if (rng.nextBoolean()) s else k) }
+            val ids = List(rng.nextInt(8)) { targets.random(rng) }
+            val owner = owners.random(rng)
+            val matching = rows.filter { it.planId == owner && it.type == s }
+            val target = matching.singleOrNull()?.targetId?.takeUnless { it.isBlank() }
+            val count = ids.count { it == target }
+            val expected = when {
+                owner.isBlank() -> null
+                matching.isEmpty() -> false
+                target == null || count > 1 -> null
+                else -> count == 1
+            }
+            check(confirmedSafetyLink(owner, rows, ids) == expected)
+        }
+    }
     test("unique reverse owner") { check(TripLinkIndex(original).uniqueOwner(s,"a")=="p") }
     test("shared target never picks owner") { check(TripLinkIndex(original+l("q","a")).uniqueOwner(s,"a")==null) }
     test("conflicting owner not suggested") { check(TripLinkIndex(original+l("p","c")).uniqueOwner(s,"a")==null) }
