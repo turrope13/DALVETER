@@ -33,6 +33,21 @@ class PlannerLocalStartTimeTest {
         assertEquals(prior, resolvePlannerLocalStart(transitionDate, repeatedTime, moscow, prior))
     }
 
+    @Test fun selectingALateMinuteOfAStoredBoundaryDayDoesNotOverflow() {
+        val stored = Long.MAX_VALUE - 60_000L
+        val local = Instant.ofEpochMilli(stored).atOffset(ZoneOffset.UTC)
+        assertNull(resolvePlannerLocalStart(local.toLocalDate(), LocalTime.of(23, 59), ZoneOffset.UTC, stored))
+        assertEquals(stored, resolvePlannerLocalStart(local.toLocalDate(), local.toLocalTime(), ZoneOffset.UTC, stored))
+    }
+
+    @Test fun calendarDoesNotSelectAStoredDateOutsideTheWidgetYearRange() {
+        val range = 1900..2100
+        assertNull(plannerInitialCalendarSelection(LocalDate.of(2101, 1, 1), range))
+        assertNull(plannerInitialCalendarSelection(LocalDate.of(1899, 12, 31), range))
+        assertEquals(Instant.parse("2100-12-31T00:00:00Z").toEpochMilli(),
+            plannerInitialCalendarSelection(LocalDate.of(2100, 12, 31), range))
+    }
+
     @Test fun utcPickerDateIsRetainedWithTheExplicitDisplayZone() {
         val selected = Instant.parse("2026-12-17T00:00:00Z").toEpochMilli()
         val zone = ZoneOffset.ofHours(-8)

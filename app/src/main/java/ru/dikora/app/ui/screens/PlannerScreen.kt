@@ -54,6 +54,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DatePicker
+import androidx.compose.material3.DatePickerDefaults
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -151,8 +152,8 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.YearMonth
 import java.time.ZoneId
-import java.time.ZoneOffset
 import ru.dikora.app.data.planner.plannerPickedCalendarDate
+import ru.dikora.app.data.planner.plannerInitialCalendarSelection
 import ru.dikora.app.data.planner.resolvePlannerLocalStart
 import java.util.Date
 import java.util.Locale
@@ -1627,7 +1628,9 @@ private fun PlannerPlanEditorDialog(
     if (showDatePicker) {
         val zone = remember { ZoneId.systemDefault() }
         val localStart = Instant.ofEpochMilli(startsAt).atZone(zone)
-        val state = rememberDatePickerState(initialSelectedDateMillis = localStart.toLocalDate().atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli())
+        val yearRange = DatePickerDefaults.YearRange
+        val initialDate = plannerInitialCalendarSelection(localStart.toLocalDate(), yearRange)
+        val state = rememberDatePickerState(initialSelectedDateMillis = initialDate, yearRange = yearRange)
         var rejectedDate by remember { mutableStateOf<Long?>(null) }
         DatePickerDialog(
             onDismissRequest = { showDatePicker = false },
@@ -1644,6 +1647,10 @@ private fun PlannerPlanEditorDialog(
             dismissButton = { TextButton(onClick = { showDatePicker = false }) { Text("Отмена") } }
         ) {
             DatePicker(state = state)
+            if (initialDate == null && state.selectedDateMillis == null) {
+                Text("Сохранённая дата вне диапазона календаря. Выберите другую дату.",
+                    modifier = Modifier.padding(horizontal = 16.dp), color = MaterialTheme.colorScheme.error)
+            }
             if (rejectedDate != null && rejectedDate == state.selectedDateMillis) {
                 Text("Такого времени в выбранную дату нет из-за перевода часов. Выберите другую дату или сначала измените время.",
                     modifier = Modifier.padding(horizontal = 16.dp), color = MaterialTheme.colorScheme.error)
@@ -1663,7 +1670,7 @@ private fun PlannerPlanEditorDialog(
                 Column {
                     TimePicker(state = state)
                     if (rejectedMinute == pickedMinute) {
-                        Text("Такого местного времени нет из-за перевода часов. Выберите другое время.",
+                        Text("Это время не существует в выбранном часовом поясе или выходит за допустимый диапазон. Выберите другое время.",
                             color = MaterialTheme.colorScheme.error)
                     }
                 }

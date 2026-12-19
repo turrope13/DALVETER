@@ -1,10 +1,10 @@
 # DALVETER latest checkpoint
 
-19 декабря 2026, 09:50 МСК. Working draft: [#437](https://github.com/turrope13/DALVETER/pull/437). Integration base: #422 at `b4a1bfcac90081cbec77f8469b892661a655542f`. No merge or release authorization.
+19 декабря 2026, 10:50 МСК. Working draft: [#437](https://github.com/turrope13/DALVETER/pull/437). Integration base: #422 at `b4a1bfcac90081cbec77f8469b892661a655542f`. No merge or release authorization.
 
 ## Last fully verified revision
 
-- `4984967ed573c82ef5d868c35bfabdf26003bc71`, [Android source-only run 50451044315](https://github.com/turrope13/DALVETER/actions/runs/50451044315). Both checksum-verified Android artifacts: **1,769 passed, 1 skipped, 0 failures**; Lint **0 errors, 133 warnings, 30 informational findings**; package absence verified.
+- `a97909a7d7a0e4b4e8d6020f48d7b588d1450764`, [Android source-only run 50456541105](https://github.com/turrope13/DALVETER/actions/runs/50456541105). Both checksum-verified Android artifacts: **1,770 passed, 1 skipped, 0 failures**; Lint **0 errors, 133 warnings, 30 informational findings**; package absence verified.
 - The planner and weather editors now preserve revisions after unchanged confirmation. Both separate reopen regressions passed in source-only Android CI.
 
 - Both Android navigation endpoint regressions passed. [Report 007](reports/2026-12-19_DOT_ULTRA_NAV_ENDPOINT_007.md).
@@ -23,7 +23,9 @@
 
 - A persisted camera record no longer restores an out-of-range or underflowing decimal as a valid coordinate. [Report 013](reports/2026-12-19_DOT_ULTRA_MAP_CAMERA_013.md). Host 10/10; both Android JVM regressions passed.
 
-- One-plan Safety link review no longer builds both indexes for the full list. [Report 014](reports/2026-12-19_DOT_ULTRA_PLANNER_SAFETY_LINK_014.md). Host 43/43; Android CI pending.
+- One-plan Safety link review no longer builds both indexes for the full list. [Report 014](reports/2026-12-19_DOT_ULTRA_PLANNER_SAFETY_LINK_014.md). Host 43/43; Android JVM regression passed.
+
+- Planner date editor keeps out-of-range stored dates unselected and declines overflow in the chosen time. [Report 015](reports/2026-12-19_DOT_ULTRA_PLANNER_DATE_015.md). Host verifies the helpers; Android CI pending.
 
 ## Not verified / next
 

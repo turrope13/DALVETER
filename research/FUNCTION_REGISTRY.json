@@ -136,7 +136,7 @@
       "screen": "PlannerScreen",
       "implementation": "PlannerScreen",
       "android_status": "NOT_CONFIRMED",
-      "matrix_status": "Проверка связи с SAFETY: 43 хостовых сценария, 600 сравнений; устройство не проверено",
+      "matrix_status": "Проверка связи с SAFETY и граничные даты: хостовые тесты; устройство не проверено",
       "registry_status": "requires_improvement",
       "offline": "локально"
     },
