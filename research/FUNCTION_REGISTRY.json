@@ -37,7 +37,7 @@
       "screen": "PlacesScreen",
       "implementation": "PlacesScreen",
       "android_status": "NOT_CONFIRMED",
-      "matrix_status": "Реализовано, но не проверено",
+      "matrix_status": "Чтение сохранённой камеры: 10 JVM-сценариев и 7691 точный round-trip; отрисовка Android не проверена",
       "registry_status": "requires_improvement",
       "offline": "локально с пакетом"
     },

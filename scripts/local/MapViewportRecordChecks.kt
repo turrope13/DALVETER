@@ -35,6 +35,36 @@ fun main() {
         check(MapViewportRecord.decode("a", raw + ("viewport.a.lat" to "NaN")) == null)
         check(MapViewportRecord.decode("a", raw + ("viewport.a.zoom" to 23)) == null)
     }
+    test("corrupt coordinates do not round into the valid range") {
+        check(MapViewportRecord.decode("a", raw + ("viewport.a.lat" to "90.00000000000000001")) == null)
+        check(MapViewportRecord.decode("a", raw + ("viewport.a.lon" to "-180.00000000000000001")) == null)
+        check(MapViewportRecord.decode("a", raw + ("viewport.a.lat" to "1e-400")) == null)
+        check(MapViewportRecord.decode("a", raw + ("viewport.a.lat" to "0x1.0p0")) == null)
+    }
+    test("scientific notation and signed zero round trip exactly") {
+        listOf(Double.MIN_VALUE, -0.0, 1e-200, -90.0, 90.0).forEach { latitude ->
+            val viewport = a.copy(center = PlaceCoordinates(latitude, -180.0))
+            val restored = requireNotNull(MapViewportRecord.decode("a", requireNotNull(MapViewportRecord.encode("a", viewport))))
+            check(restored.center.latitude.toRawBits() == latitude.toRawBits())
+        }
+    }
+    test("sampled finite coordinate pairs remain bit-identical") {
+        val random = kotlin.random.Random(1301)
+        var verified = 0
+        repeat(30_000) {
+            val latitude = Double.fromBits(random.nextLong())
+            val longitude = Double.fromBits(random.nextLong())
+            if (latitude in -90.0..90.0 && longitude in -180.0..180.0) {
+                val camera = a.copy(center = PlaceCoordinates(latitude, longitude))
+                val restored = requireNotNull(MapViewportRecord.decode("a", requireNotNull(MapViewportRecord.encode("a", camera))))
+                check(restored.center.latitude.toRawBits() == latitude.toRawBits())
+                check(restored.center.longitude.toRawBits() == longitude.toRawBits())
+                verified++
+            }
+        }
+        check(verified >= 7_000)
+        println("Round-trip pairs: $verified")
+    }
     test("blank keys rejected") {
         check(MapViewportRecord.encode(" ", a) == null)
         check(MapViewportRecord.decode("", raw) == null)
