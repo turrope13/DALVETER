@@ -41,6 +41,11 @@ fun previewTrackGpx(bytes: ByteArray, checkCancellation: () -> Unit = {}): GpxTr
     val ns = "http://www.topografix.com/GPX/1/1"
     val decimal = Regex("[+-]?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)")
     val path = ArrayList<String>()
+    // The accepted root is always GPX. Match its direct descendants by depth
+    // and name, without building path strings for every SAX start/end event.
+    fun atRoot() = path.size == 1
+    fun atTrack() = path.size == 2 && path[1] == "trk"
+    fun atSegment() = path.size == 3 && path[1] == "trk" && path[2] == "trkseg"
     val tracks = ArrayList<GpxTrackPreview>()
     var segments: MutableList<List<PlaceCoordinates>>? = null
     var segment: MutableList<PlaceCoordinates>? = null
@@ -61,18 +66,17 @@ fun previewTrackGpx(bytes: ByteArray, checkCancellation: () -> Unit = {}): GpxTr
             checkCancellation()
             require(path.size < 64 && ++elements <= 100_000 && capture == null) { "Слишком сложный GPX" }
             val tag = if (uri == ns) localName else "#foreign"
-            val parent = path.joinToString("/")
             when {
                 path.isEmpty() -> require(tag == "gpx" && attributes.getValue("version") == "1.1") { "Поддерживается GPX 1.1" }
-                tag == "trk" && parent == "gpx" -> {
+                tag == "trk" && atRoot() -> {
                     require(tracks.size < 100) { "Слишком много треков" }
                     segments = ArrayList(); name = null; meters = 0.0
                 }
-                tag == "trkseg" && parent == "gpx/trk" -> {
+                tag == "trkseg" && atTrack() -> {
                     require(++segmentCount <= 10_000) { "Слишком много сегментов" }
                     segment = ArrayList()
                 }
-                tag == "trkpt" && parent == "gpx/trk/trkseg" -> {
+                tag == "trkpt" && atSegment() -> {
                     require(++points <= 10_000) { "Слишком много точек: максимум 10000" }
                     val current = requireNotNull(segment)
                     fun location() = "GPX: трек ${tracks.size + 1}, сегмент ${requireNotNull(segments).size + 1}, точка ${current.size + 1}"
@@ -83,9 +87,9 @@ fun previewTrackGpx(bytes: ByteArray, checkCancellation: () -> Unit = {}): GpxTr
                     current.lastOrNull()?.let { meters += requireNotNull(OfflineGeodesy.leg(it, p)).meters }
                     current.add(p)
                 }
-                tag == "name" && parent == "gpx/trk" -> { require(name == null) { "Повтор названия трека" }; capture = StringBuilder() }
-                tag == "rte" && parent == "gpx" -> routes++
-                tag == "wpt" && parent == "gpx" -> waypoints++
+                tag == "name" && atTrack() -> { require(name == null) { "Повтор названия трека" }; capture = StringBuilder() }
+                tag == "rte" && atRoot() -> routes++
+                tag == "wpt" && atRoot() -> waypoints++
                 tag in setOf("gpx", "trk", "trkseg", "trkpt") && "extensions" !in path && "#foreign" !in path ->
                     throw IllegalArgumentException("Некорректная вложенность трека GPX")
             }
@@ -98,11 +102,10 @@ fun previewTrackGpx(bytes: ByteArray, checkCancellation: () -> Unit = {}): GpxTr
         override fun endElement(uri: String, localName: String, qName: String) {
             checkCancellation()
             val tag = path.removeAt(path.lastIndex)
-            val parent = path.joinToString("/")
             when {
-                tag == "name" && parent == "gpx/trk" -> { name = requireNotNull(capture).toString(); capture = null }
-                tag == "trkseg" && parent == "gpx/trk" -> { requireNotNull(segments).add(requireNotNull(segment).toList()); segment = null }
-                tag == "trk" && parent == "gpx" -> {
+                tag == "name" && atTrack() -> { name = requireNotNull(capture).toString(); capture = null }
+                tag == "trkseg" && atTrack() -> { requireNotNull(segments).add(requireNotNull(segment).toList()); segment = null }
+                tag == "trk" && atRoot() -> {
                     tracks.add(GpxTrackPreview(name?.takeIf { it.isNotBlank() } ?: "Трек ${tracks.size + 1}", requireNotNull(segments).toList(), meters))
                     segments = null; name = null
                 }

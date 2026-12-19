@@ -1731,7 +1731,7 @@
       "screen": "TrackGpxPreviewPanel",
       "implementation": "app/src/main/java/ru/dikora/app/ui/screens/TrackGpxPreviewPanel.kt",
       "android_status": "NOT_CONFIRMED",
-      "matrix_status": "Source present; device/UI NOT_RUN",
+      "matrix_status": "Preview parser host 15/15 and 600 differential cases; device/UI NOT_RUN",
       "registry_status": "requires_improvement",
       "offline": "неизвестно"
     },

@@ -1,17 +1,19 @@
 # DALVETER latest checkpoint
 
-19 декабря 2026, 04:50 МСК. Working draft: [#437](https://github.com/turrope13/DALVETER/pull/437). Integration base: #422 at `b4a1bfcac90081cbec77f8469b892661a655542f`. No merge or release authorization.
+19 декабря 2026, 05:20 МСК. Working draft: [#437](https://github.com/turrope13/DALVETER/pull/437). Integration base: #422 at `b4a1bfcac90081cbec77f8469b892661a655542f`. No merge or release authorization.
 
 ## Last fully verified revision
 
-- `f2d851948f683a46001db945364fc2337a677085`, [Android source-only run 50421265851](https://github.com/turrope13/DALVETER/actions/runs/50421265851). Both checksum-verified Android artifacts: **1,764 passed, 1 skipped, 0 failures**; Lint **0 errors, 133 warnings, 30 informational findings**; package absence verified.
+- `aa4984425498dd798eb712e95447d9db58c560fa`, [Android source-only run 50428179012](https://github.com/turrope13/DALVETER/actions/runs/50428179012). Both checksum-verified Android artifacts: **1,764 passed, 1 skipped, 0 failures**; Lint **0 errors, 133 warnings, 30 informational findings**; package absence verified.
 - The planner and weather editors now preserve revisions after unchanged confirmation. Both separate reopen regressions passed in source-only Android CI.
 
 - Both Android navigation endpoint regressions passed. [Report 007](reports/2026-12-19_DOT_ULTRA_NAV_ENDPOINT_007.md).
 
+- GPX export cancellation host checks passed, before writing and after closing. [Report 008](reports/2026-12-19_DOT_ULTRA_GPX_CANCEL_008.md).
+
 ## Following candidate
 
-- Two host regressions verify cancellation after GPX destination open and close. Production is unchanged. [Report 008](reports/2026-12-19_DOT_ULTRA_GPX_CANCEL_008.md).
+- GPX preview avoids constructing SAX ancestry strings. Semantics match the prior parser in 600 host comparisons; 15 host scenarios passed. [Report 009](reports/2026-12-19_DOT_ULTRA_GPX_PREVIEW_009.md). Android source CI pending.
 
 ## Not verified / next
 
