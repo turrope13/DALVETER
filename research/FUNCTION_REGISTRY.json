@@ -851,7 +851,7 @@
       "screen": "TrackRecordingPanel",
       "implementation": "encodePersonalTrackGpx/exportReviewedPersonalTrackGpx",
       "android_status": "NOT_CONFIRMED",
-      "matrix_status": "Host regressions present; device NOT_RUN",
+      "matrix_status": "Host 17/17 including cancellation after destination open and close; device NOT_RUN",
       "registry_status": "partially_works",
       "offline": "локально"
     },
