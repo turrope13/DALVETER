@@ -169,7 +169,7 @@
       "screen": "SafetyScreen",
       "implementation": "SafetyScreen",
       "android_status": "NOT_CONFIRMED",
-      "matrix_status": "Реализовано, но не проверено",
+      "matrix_status": "Проверка неизменённого плана на JVM пройдена; уведомления на телефоне не проверены",
       "registry_status": "requires_improvement",
       "offline": "локальные инструменты"
     },
