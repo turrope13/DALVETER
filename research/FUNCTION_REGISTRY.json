@@ -3,7 +3,7 @@
   "head_note": "Android device/UI not confirmed. Host-only where listed.",
   "counts": {
     "requires_improvement": 138,
-    "partially_works": 16,
+    "partially_works": 17,
     "not_working": 1,
     "works": 5
   },
@@ -1767,6 +1767,17 @@
       "matrix_status": "Source present; device/UI NOT_RUN",
       "registry_status": "requires_improvement",
       "offline": "неизвестно"
+    },
+    {
+      "id": "SL-LOCAL-EXPORT-LOCATOR",
+      "section": "Экспорт",
+      "function": "Выгрузка записи с длинным названием",
+      "screen": "LocalExportCoordinator",
+      "implementation": "LocalExportRequest",
+      "android_status": "NOT_CONFIRMED",
+      "matrix_status": "Android JSON host contract passed; picker/device NOT_RUN",
+      "registry_status": "partially_works",
+      "offline": "локально"
     }
   ]
 }

@@ -159,3 +159,4 @@ UI-TrackGpxPreviewPanel	Интерфейс	Экран/панель TrackGpxPrevi
 UI-TripLinkIntegrityPanel	Интерфейс	Экран/панель TripLinkIntegrityPanel (инвентарь, без Android-подтверждения)	requires_improvement	NOT_CONFIRMED	TripLinkIntegrityPanel	app/src/main/java/ru/dikora/app/ui/screens/TripLinkIntegrityPanel.kt
 UI-WeatherObservationAnalyticsPanel	Интерфейс	Экран/панель WeatherObservationAnalyticsPanel (инвентарь, без Android-подтверждения)	requires_improvement	NOT_CONFIRMED	WeatherObservationAnalyticsPanel	app/src/main/java/ru/dikora/app/ui/screens/WeatherObservationAnalyticsPanel.kt
 UI-WorkspaceShortcutPanel	Интерфейс	Экран/панель WorkspaceShortcutPanel (инвентарь, без Android-подтверждения)	requires_improvement	NOT_CONFIRMED	WorkspaceShortcutPanel	app/src/main/java/ru/dikora/app/ui/screens/WorkspaceShortcutPanel.kt
+SL-LOCAL-EXPORT-LOCATOR	Экспорт	Выгрузка записи с длинным названием	partially_works	NOT_CONFIRMED	LocalExportCoordinator	LocalExportRequest
