@@ -16,6 +16,7 @@ fun nearbySavedPlaces(origin: PlaceCoordinates, places: List<PlaceEntry>, catego
     if (!CoordinateValidator.isValid(origin.latitude, origin.longitude) ||
         !radiusKm.isFinite() || radiusKm !in 0.0..20_100.0 || limit !in 1..100 || query.length > 80) return null
     val textQuery = LocalTextQuery(normalizePlaceName(query))
+    val matchState = textQuery.reuseMatchState(::BooleanArray)
     // Identical copies collapse; once an ID conflicts, it remains excluded.
     val byId = linkedMapOf<String, PlaceEntry?>()
     for (place in places) {
@@ -31,18 +32,29 @@ fun nearbySavedPlaces(origin: PlaceCoordinates, places: List<PlaceEntry>, catego
         checkCancellation()
         if (id.isBlank() || place == null) { excluded++; continue }
         if ((category != null && place.category != category) || (favoritesOnly && !place.isFavorite)) continue
-        if (!textQuery.matches(sequenceOf(place.name, place.note, place.category.label).map(::normalizePlaceName))) continue
+        // Keep the existing normalization sequence without creating per-row
+        // field sequences for an empty query or per-row match arrays.
+        if (!textQuery.matchesAll && !textQuery.matchesNormalizedUsing(
+                sequenceOf(place.name, place.note, place.category.label)
+                    .map { LocalTextQuery.normalize(normalizePlaceName(it)) },
+                {}, matchState,
+            )) continue
         val lat = place.latitude
         val lon = place.longitude
         val leg = if (lat != null && lon != null) OfflineGeodesy.leg(origin, PlaceCoordinates(lat, lon)) else null
         if (leg == null) { excluded++; continue }
         if (leg.meters > radiusKm * 1000.0) continue
         total++
-        val row = NearbySavedPlace(place, leg)
-        if (nearest.size < limit) nearest.add(row)
-        else if (order.compare(row, nearest.peek()) < 0) {
-            nearest.poll()
-            nearest.add(row)
+        if (nearest.size < limit) {
+            nearest.add(NearbySavedPlace(place, leg))
+        } else {
+            val worst = nearest.peek()
+            val distanceOrder = leg.meters.compareTo(worst.leg.meters)
+            // Same ordering as the heap, including stable ID ties.
+            if (distanceOrder < 0 || (distanceOrder == 0 && id < worst.place.id)) {
+                nearest.poll()
+                nearest.add(NearbySavedPlace(place, leg))
+            }
         }
     }
     checkCancellation()

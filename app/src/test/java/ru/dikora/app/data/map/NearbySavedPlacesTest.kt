@@ -75,4 +75,13 @@ class NearbySavedPlacesTest {
         assertEquals(listOf("a"), report.matches.map { it.place.id })
         assertEquals(2, nearbySavedPlaces(origin, listOf(a,b), query = "берез")!!.totalMatches)
     }
+
+    @Test fun multiTermSearchDoesNotCarryMatchesBetweenPlaces() {
+        val birch = place("birch", 0.0, 0.1).copy(name = "Берёза")
+        val river = place("river", 0.0, 0.1).copy(name = "Река")
+        val both = place("both", 0.0, 0.1).copy(name = "Берёза", note = "Река")
+        val result = nearbySavedPlaces(origin, listOf(birch, river, both), limit = 1, query = "БЕРЕЗ река")!!
+        assertEquals(1, result.totalMatches)
+        assertEquals(listOf(both), result.matches.map { it.place })
+    }
 }

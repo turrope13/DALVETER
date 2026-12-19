@@ -26,7 +26,7 @@
       "screen": "NearbySavedPlacesDialog",
       "implementation": "NearbySavedPlacesDialog",
       "android_status": "NOT_CONFIRMED",
-      "matrix_status": "Реализовано, но не проверено",
+      "matrix_status": "Локальный поиск: 600 сравнений до/после; Android UI не проверен",
       "registry_status": "requires_improvement",
       "offline": "локально"
     },
