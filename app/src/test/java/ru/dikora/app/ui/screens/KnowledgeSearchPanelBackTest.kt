@@ -1,6 +1,11 @@
 package ru.dikora.app.ui.screens
 
 import androidx.activity.ComponentActivity
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import org.junit.Assert.assertEquals
@@ -38,18 +43,66 @@ class KnowledgeSearchPanelBackTest {
         compose.runOnIdle { assertEquals(0, exits) }
     }
 
-    private fun open(onBack: () -> Unit) {
+    @Test
+    @Config(qualifiers = "w320dp-h640dp-mdpi")
+    fun emptyCyrillicSearchAtTwoHundredPercentCanBeClearedWithoutRemovingOfflineFilter() {
+        open(fontScale = 2f) {}
+        val offline = hasText("Доступно офлайн") and hasClickAction()
+        compose.onNode(offline).performScrollTo().assertIsDisplayed().performClick().assertIsSelected()
+        compose.onNode(hasText("Поиск по энциклопедии") and hasSetTextAction())
+            .assertIsDisplayed().performTextReplacement("несуществующий материал")
+
+        val emptyTitle = hasText("Материалы не найдены", substring = false)
+        compose.waitUntil(5_000) { compose.onAllNodes(emptyTitle).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNode(hasText("0 материалов", substring = false) and
+            SemanticsMatcher.expectValue(SemanticsProperties.LiveRegion, LiveRegionMode.Polite))
+            .assertExists()
+        compose.onNode(emptyTitle and SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading))
+            .assertExists()
+        compose.onNodeWithContentDescription("База знаний", useUnmergedTree = true)
+            .assertDoesNotExist()
+
+        compose.onNodeWithText("Очистить только запрос").performScrollTo().assertIsDisplayed().performClick()
+        compose.onNode(offline).assertIsSelected()
+        compose.waitUntil(5_000) {
+            compose.onAllNodes(hasText("Тестовый материал", substring = false))
+                .fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNode(emptyTitle).assertDoesNotExist()
+    }
+
+    private fun open(fontScale: Float? = null, onBack: () -> Unit) {
         val context = compose.activity.applicationContext
         val catalogue = KnowledgeCatalog(1, listOf(
             KnowledgeArticle("fixture", "Тестовый материал", KnowledgeCategory.GUIDES,
                 "Кратко", "Описание", null, "", "", "Локальный тест", null,
                 KnowledgeSourceStatus.REFERENCE, null, true, 1)
         ))
-        val repo = KnowledgeRepository(SharedPreferencesKnowledgeCatalogStorage(context),
+        val catalogStorage: KnowledgeCatalogStorage = if (fontScale == null) {
+            SharedPreferencesKnowledgeCatalogStorage(context)
+        } else {
+            object : KnowledgeCatalogStorage {
+                private var cached: KnowledgeCatalog? = null
+                override fun load(): KnowledgeCatalogLoadResult = KnowledgeCatalogLoadResult.Success(cached)
+                override fun replace(catalog: KnowledgeCatalog): KnowledgeWriteResult {
+                    check(cached == null && catalog == catalogue) { "Unexpected catalogue replacement in fixture" }
+                    cached = catalog
+                    return KnowledgeWriteResult.Updated
+                }
+            }
+        }
+        val repo = KnowledgeRepository(catalogStorage,
             SharedPreferencesKnowledgePersonalStorage(context), KnowledgeCatalogProvider { Result.success(catalogue) })
         val collections = KnowledgeCollectionRepository(SharedPreferencesKnowledgeCollectionStorage(context))
         compose.setContent {
-            DikoraTheme(darkTheme = false) { KnowledgeScreen(repo, collections, onBack = onBack) }
+            if (fontScale == null) {
+                DikoraTheme(darkTheme = false) { KnowledgeScreen(repo, collections, onBack = onBack) }
+            } else {
+                val density = LocalDensity.current
+                CompositionLocalProvider(LocalDensity provides Density(density.density, fontScale)) {
+                    DikoraTheme(darkTheme = false) { KnowledgeScreen(repo, collections, onBack = onBack) }
+                }
+            }
         }
         compose.onNodeWithContentDescription("Поиск и фильтры").performClick()
         compose.onNodeWithText("Поиск по энциклопедии").assertExists()

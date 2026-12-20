@@ -2444,13 +2444,13 @@ private fun KnowledgeEmptyState(title: String) {
             DikoraAssetImage(
                 assetPath = "visual/dv_state_empty_search.webp",
                 contentScale = androidx.compose.ui.layout.ContentScale.Fit,
-                contentDescription = "База знаний",
+                contentDescription = null,
                 modifier = Modifier.fillMaxWidth().height(110.dp),
                 shape = DikoraTokens.subtleRadius,
                 fallbackIcon = Icons.AutoMirrored.Rounded.MenuBook
             )
             Spacer(Modifier.height(8.dp))
-            Text(title, modifier = Modifier.padding(top = 4.dp), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+            Text(title, modifier = Modifier.padding(top = 4.dp).semantics { heading() }, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
         }
     }
 }
