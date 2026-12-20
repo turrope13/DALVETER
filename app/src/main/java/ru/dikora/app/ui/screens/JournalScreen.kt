@@ -104,7 +104,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.graphics.asImageBitmap
@@ -1694,7 +1696,8 @@ private fun JournalDetailScreen(
             onCommentChange = { finishingComment = it },
             onDismiss = { finishingComment = null }
         ) {
-            perform({ repository.completeOuting(outing.id, comment) }) { finishingComment = null }
+            repository.completeOuting(outing.id, comment)
+            finishingComment = null
         }
     }
     if (showDeleteOuting) ConfirmDeleteDialog(
@@ -2267,17 +2270,34 @@ private fun FinishOutingDialog(
     comment: String,
     onCommentChange: (String) -> Unit,
     onDismiss: () -> Unit,
-    onFinish: () -> Unit
+    onFinish: JournalAction
 ) {
+    val scope = rememberCoroutineScope()
+    var submitting by remember { mutableStateOf(false) }
+    var submissionError by rememberSaveable { mutableStateOf<String?>(null) }
+    val bodyScroll = rememberScrollState()
+    val dismissIfIdle: () -> Unit = { if (!submitting) onDismiss() }
+    LaunchedEffect(submissionError) {
+        if (submissionError != null) bodyScroll.scrollTo(0)
+    }
     AlertDialog(
-        onDismissRequest = onDismiss,
+        onDismissRequest = dismissIfIdle,
         title = { Text("Завершить выезд?", fontWeight = FontWeight.Bold) },
         text = {
-            Column {
+            Column(Modifier.verticalScroll(bodyScroll)) {
+                submissionError?.let { message ->
+                    Text(
+                        text = message,
+                        modifier = Modifier.padding(bottom = DikoraTokens.spaceSmall)
+                            .semantics { liveRegion = LiveRegionMode.Polite },
+                        color = MaterialTheme.colorScheme.error,
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                }
                 Text("Запись и события останутся в дневнике. Добавь итог, если хочешь.", color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.height(DikoraTokens.spaceSmall))
                 OutlinedTextField(
-                    value = comment, onValueChange = onCommentChange,
+                    value = comment, onValueChange = { if (!submitting) onCommentChange(it) }, enabled = !submitting,
                     label = { Text("Итоговый комментарий") },
                     modifier = Modifier.fillMaxWidth(), minLines = 2, maxLines = 4,
                     supportingText = if (comment.length > MAX_RESTORED_FINISH_COMMENT_CHARS) {
@@ -2286,8 +2306,30 @@ private fun FinishOutingDialog(
                 )
             }
         },
-        confirmButton = { TextButton(onClick = onFinish) { Text("Завершить") } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Продолжить выезд") } }
+        confirmButton = {
+            TextButton(
+                enabled = !submitting,
+                onClick = {
+                    // The click can arrive again before the disabled state is recomposed.
+                    if (!submitting) {
+                        submitting = true
+                        submissionError = null
+                        scope.launch {
+                            try {
+                                onFinish()
+                            } catch (cancelled: CancellationException) {
+                                throw cancelled
+                            } catch (error: Exception) {
+                                submissionError = error.message ?: "Не удалось завершить выезд."
+                            } finally {
+                                submitting = false
+                            }
+                        }
+                    }
+                }
+            ) { Text(if (submitting) "Сохраняем…" else "Завершить") }
+        },
+        dismissButton = { TextButton(enabled = !submitting, onClick = dismissIfIdle) { Text("Продолжить выезд") } }
     )
 }
 
