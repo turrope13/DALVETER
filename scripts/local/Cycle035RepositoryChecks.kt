@@ -52,6 +52,38 @@ suspend fun main() {
     test("056 missing MET binding blocked"){cache(met.copy(metCache=null));check(repo.cachedForecast(l.id)==null)}
     test("056 provider name without binding rejected on save"){reset();check(repo.saveForecast(met.copy(metCache=null)) is WeatherWriteResult.Failure)}
     test("056 empty location name blocks dispatch"){reset();val blank=l.copy(name=" ");s.snapshot=s.snapshot.copy(locations=listOf(blank));check(repo.fetchForecast(blank) is WeatherForecastResult.Failure && calls==0)}
+    test("weather cache is readmitted at exact receipt time after a clock rollback") {
+        val location = WeatherLocation(id = "receipt-clock", name = "Synthetic place")
+        val forecast = WeatherForecast(
+            location.id, 2_000L, 3_000L, "fixture-source", "fixture-credit",
+            daily = listOf(WeatherForecastPoint(2_700L, temperatureC = 7.0))
+        )
+        val original = WeatherSnapshot(locations = listOf(location), forecasts = listOf(forecast))
+        val storage = MemoryStorage(original)
+        var clock = 2_500L
+        var providerCalls = 0
+        val offlineProvider = object : WeatherForecastProvider {
+            override suspend fun fetch(location: WeatherLocation): WeatherForecastResult {
+                providerCalls++
+                return WeatherForecastResult.NotConfigured
+            }
+        }
+        val subject = WeatherRepository(storage, WeatherPhotoStore(), offlineProvider, forecastClock = { clock })
+        val cached = WeatherForecastResult.Available(forecast, fromCache = true)
+        check(subject.fetchForecast(location) == cached && providerCalls == 0) {
+            "The initially fresh fixture must be served from cache"
+        }
+        clock = forecast.fetchedAt - 1L
+        check(subject.fetchForecast(location) == WeatherForecastResult.NotConfigured && providerCalls == 1) {
+            "The offline fallback must not serve a future-received cache"
+        }
+        check(storage.updates == 0 && storage.snapshot == original)
+        clock = forecast.fetchedAt
+        check(subject.fetchForecast(location) == cached && providerCalls == 1) {
+            "The identical fixture must be served from cache at exact receipt time"
+        }
+        check(storage.updates == 0 && storage.snapshot == original)
+    }
     test("saving an unchanged weather observation keeps the revision for a second editor") {
         reset()
         val before = s.snapshot
