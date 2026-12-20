@@ -18,6 +18,7 @@ LABEL = "Название населённого пункта"
 READY = "Введите не менее двух букв."
 HIDE = "Скрыть поиск"
 ALT = ("Локальный каталог карт", "Доступные слои")
+EDIT_CLASS = "android.widget.EditText"
 
 
 class ProbeError(Exception):
@@ -41,16 +42,36 @@ def marked(ns, s):
     return any(s in (n.get("text"), n.get("content-desc")) for n in ns)
 
 
+def has_query_label(field):
+    # Compose may expose the label on the same accessibility node or a child.
+    # A sibling caption, another editor's label, or a foreign subtree is never an association.
+    pending = [field]
+    while pending:
+        n = pending.pop()
+        if n.tag != "node" or n.get("package") != PKG or not rect(n):
+            continue
+        if n is not field and n.get("class") == EDIT_CLASS:
+            continue
+        if marked((n,), LABEL):
+            return True
+        pending.extend(n)
+    return False
+
+
 def state(root):
     ns = nodes(root)
+    editors = [n for n in root.iter("node") if n.get("package") == PKG and n.get("class") == EDIT_CLASS]
+    active_editors = [n for n in editors if n.get("enabled") == "true" and rect(n)]
+    editor_tree = {n for editor in editors for n in editor.iter("node")}
     return {
-        "field": any(n.get("class") == "android.widget.EditText" and n.get("enabled") == "true" for n in ns),
+        "field": bool(active_editors),
+        "editor_seen": bool(editors),
+        "query_fields": sum(has_query_label(n) for n in active_editors),
         "panel_marker": any(marked(ns, s) for s in (LABEL, READY, HIDE)),
-        "ready": marked(ns, READY),
+        "ready": marked((n for n in ns if n not in editor_tree), READY),
         "other_dialog": any(marked(ns, s) for s in ALT),
         "starter": marked(ns, BASE) and marked(ns, IMAGE),
     }
-
 
 def tap_point(root):
     st = state(root)
@@ -77,24 +98,34 @@ def tap_point(root):
 
 
 def probe(dump, tap, remaining=5):
+    if remaining < 1:
+        raise ProbeError("invalid-observation-count")
     x, y = tap_point(dump())
     print("MAP-DEVICE before=starter query=closed target=unique", flush=True)
     tap(x, y)  # Only injection in the probe. Never retry even after timeout.
     print("MAP-DEVICE physicalTaps=1", flush=True)
+    uncertain = False
     for i in range(remaining):
-        s = state(dump())
+        root = dump()
+        s = state(root)
+        identity_signal = s["editor_seen"] or s["panel_marker"]
+        if s["query_fields"] > 1 or (s["other_dialog"] and identity_signal):
+            raise ProbeError("query-identity-ambiguous")
         if s["other_dialog"]:
             print("MAP-DEVICE FAIL unexpected_dialog=true")
             return 1
-        if s["field"] and s["panel_marker"]:
+        if s["query_fields"] == 1:
             print("MAP-DEVICE PASS field=true panel_marker=true catalog_ready=" + str(s["ready"]).lower())
             return 0
+        uncertain = uncertain or identity_signal or not s["starter"]
         if i + 1 < remaining:
             time.sleep(0.3)
-    print("MAP-DEVICE FAIL query_not_observed field=" + str(s["field"]).lower() +
-          " panel_marker=" + str(s["panel_marker"]).lower() + " starter=" + str(s["starter"]).lower())
+    if uncertain:
+        raise ProbeError("query-identity-missing")
+    if tap_point(root) != (x, y):
+        raise ProbeError("target-moved-after-tap")
+    print("MAP-DEVICE FAIL query_not_observed field=false panel_marker=false starter=true")
     return 1
-
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
