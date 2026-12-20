@@ -161,18 +161,12 @@ class SharedPreferencesGearStorage(context: Context) : GearStorage {
     )
 
     private fun JSONObject.toGearKit(): GearKit {
-        val members = optJSONArray("itemIds") ?: throw JSONException("В комплекте отсутствует список предметов.")
+        val itemIds = readGearKitItemIds()
         if (!has("isBuiltIn") || opt("isBuiltIn") !is Boolean) throw JSONException("Признак встроенного комплекта повреждён.")
         return GearKit(
             id = requiredString("id"),
             name = requiredString("name"),
-            itemIds = buildList {
-                for (index in 0 until members.length()) {
-                    val member = members.opt(index) as? String
-                        ?: throw JSONException("ID предмета в комплекте имеет неверный формат.")
-                    add(member)
-                }
-            },
+            itemIds = itemIds,
             isBuiltIn = getBoolean("isBuiltIn")
         )
     }
@@ -288,5 +282,13 @@ class SharedPreferencesGearStorage(context: Context) : GearStorage {
         private val ITEM_SCHEMA = RowSchema("items", "Список снаряжения отсутствует.", "Предмет", ITEM_FIELDS)
         private val KIT_SCHEMA = RowSchema("kits", "Список комплектов отсутствует.", "Комплект", KIT_FIELDS)
         private val STORAGE_LOCK = Any()
+    }
+}
+
+/** Both local snapshots and backup restore must preserve the types and order of kit members. */
+internal fun JSONObject.readGearKitItemIds(): List<String> {
+    val members = optJSONArray("itemIds") ?: throw JSONException("В комплекте отсутствует список предметов.")
+    return List(members.length()) { index ->
+        members.opt(index) as? String ?: throw JSONException("ID предмета в комплекте имеет неверный формат.")
     }
 }
