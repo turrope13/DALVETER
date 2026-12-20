@@ -30,3 +30,6 @@ Early exit rules: zero financial spend, no separate Work/Codex tasks, no paid AP
 ## Активный выпуск: P0 Android cloud recovery
 
 [Протокол P0](reports/2026-12-20_PETRO_P0_COMPLETE_RECOVERY.md) имеет приоритет над прежним порядком. Сначала официальный кэш AGP/Robolectric и точный `d955c7f`; два селектора карты отдельно от остальных тестов. Затем, без параллельных тяжёлых Gradle-процессов, GPS после аудита, погода, UI, энциклопедия, ИИ и резервное копирование; полный JVM/Lint и все доступные независимые проверки. Native/Qwen, эмулятор и APK имеют отдельные критерии. Существующий workflow не изменять вслепую; разовая бесплатная проверка только после локальной валидации и независимого аудита, без main/публикации.
+
+## P0 mirror evidence · 20.12.2026
+[Mirror recovery receipt](reports/2026-12-20_PETRO_P0_MAVEN_MIRROR.md). Cloud verified official mirror bytes for SDK 27/34/35; 26 timeout. Exact hosted pinned 34/35 verification and first-failure sanitized AGP diagnostic: [50630555260](https://github.com/turrope13/DALVETER-test-builds/actions/runs/50630555260). Broad Gradle mirror bootstrap remains separate and is not authorized by binary checks. 238 host Kotlin and 19 synthetic tool tests do not unblock Android. If an exact real map XML is absent, do not claim application/regression readiness. Never publish SDK binaries, use paid resources or alter main.
