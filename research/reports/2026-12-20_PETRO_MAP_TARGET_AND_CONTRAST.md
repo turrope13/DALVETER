@@ -38,3 +38,15 @@ Dark outline/surface: 5.05 PASS
 Dark outlineVariant/surface: 2.40 REVIEW_IF_ESSENTIAL
 toolbar search icon 11.90
 ```
+
+## V9 observed (17:37 MSK follow-up)
+[Fresh exact CI receipt](https://github.com/turrope13/DALVETER-test-builds/actions/runs/50636936465), source `4285310500b5206a4ef6425d97d86a95969203bf`, tree `0a05d8ea55344167d175f7d6cd0aa8cf0ec31b27`. Exact tracked tree and no package before and after the run. Four tests executed; 2 PASS, 2 FAIL, 0 SKIP, 0 ERROR; Gradle 1.
+
+| Test | Default | Native |
+|---|---|---|
+| Unchanged StarterBasemapOverviewUiTest | FAIL (panel wait timeout) | PASS |
+| StarterMapTargetPointerProbeTest | FAIL | PASS |
+
+- Default touch: root saw 1 down / 1 up inside bounds (Initial/Final); neither consumed at the root in Main or Final. Target saw 0 down / 0 up in all three passes; 0 click, 0 opening transition, no field, no observed sibling action. Later semantic control produced 1 click and 1 opening transition; not a touch success.
+- Native touch: root and target saw 1 down / 1 up. Target saw both unconsumed in Initial and consumed in Main/Final; 1 click and 1 opening transition, field present, 0 sibling actions.
+- This isolates the observed Default failure before target delivery in the instrumented Robolectric case. It does not identify an interceptor or prove a production defect. The observer may alter hit testing. Run unchanged app on Android before proposing changes to production touch behavior. No APK, no device test, no regression assertions altered.

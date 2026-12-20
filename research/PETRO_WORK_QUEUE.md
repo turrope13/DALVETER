@@ -47,7 +47,7 @@ Early exit rules: zero financial spend, no separate Work/Codex tasks, no paid AP
 | D2 | P2 | Design | DONE | Audit existing home layout and theme contrast; preserve the primary action and urgent warnings, no accessibility regression. |
 | D3 | P2 | Design | READY | Identify icons to migrate from prototypes only after licensing and Android contrast/readability validation. |
 | M1 | P1 | Maps | DONE | Review and execute only the scoped four-case original+pointer test and print safe exact XML receipt; known original red stays red until proven otherwise. |
-| M2 | P1 | Maps | ACTIVE | Exact target pointer, callback and state-transition trace in public CI; device comparison tracked separately as M6. |
+| M2 | P1 | Maps | DONE | Target trace: Default root got the tap but button did not; Native target received and consumed it. Behavior on Android remains open. |
 | M3 | P1 | Maps | WAIT | After M2, audit offline search and fix GPS v3 provenance before acceptance; no patch without cancellation and manual-coordinate regressions. |
 | I1 | P1 | Intelligence | READY | Review local Qwen measured stage receipt separately from model install; kotlin fixture correctness first. |
 | I2 | P1 | Intelligence | WAIT | On compatible approved Android, validate downloaded model SHA and one real local answer; never count guide fallback. |
@@ -75,7 +75,7 @@ Do not run two workers on the same files or concurrently run heavy Gradle on a c
 | D7 | P2 | Design | RESERVE | Inspect reduced-motion behavior in prioritized flows against the Compose system setting; no animation additions until exercised. |
 | M4 | P1 | Maps | READY | Inventory focus/scroll/pointer consumers between toolbar and root; acceptance: evidence of ownership and callbacks, no workaround. |
 | M5 | P1 | Maps | READY | Audit cached map attribution rendering and exact offline import ownership separately from the input regression. |
-| M6 | P1 | Maps | RESERVE | Compare unmodified screen on authorized Android 35, tap via Android input, retain field evidence and exact viewport; needs approved usable runner. |
+| M6 | P1 | Maps | WAIT | Compare unmodified screen on authorized Android 35, tap via Android input, retain field evidence and exact viewport; needs approved usable runner. |
 | M7 | P2 | Maps | RESERVE | Cover high-latitude and antimeridian ring viewport edges with existing safe geodesy tests; no new dependencies. |
 | I4 | P2 | Intelligence | READY | Check offline catalog's empty vs stale UI paths and synthetic Cyrillic query behavior; isolate from model download. |
 | I5 | P1 | Intelligence | READY | Trace model cancel/restart state to stage receipts; acceptance: no stale progress after cancellation in a targeted fixture. |
@@ -90,4 +90,4 @@ Do not run two workers on the same files or concurrently run heavy Gradle on a c
 | Q6 | P2 | Quality | RESERVE | Audit stale HTML/XML artifact detection across candidate matrix; hash exact source plus files with bounded sizes. |
 | Q7 | P2 | Quality | RESERVE | Review official-only retry policy for AGP/SDK availability; keep retry bounded and record first error. |
 
-Completed: M1 (2 PASS / 2 FAIL in V8), Q1 (exact receipt), D2 (source palette only). Active machine run: [50636936465](https://github.com/turrope13/DALVETER-test-builds/actions/runs/50636936465) (4285310500b5206a4ef6425d97d86a95969203bf), scoped to unmodified original tests and the target companion. **20 ready, 5 waiting, 12 reserve, 1 active machine task, 4 completed cycle entries.** No Work/Codex or model agent. Do not treat all 30 primary records as independently runnable. Keep heavy jobs sequential.
+V9 finished: [50636936465](https://github.com/turrope13/DALVETER-test-builds/actions/runs/50636936465), 2 PASS / 2 FAIL. M2 diagnosis complete within Robolectric; M6 now waits for an approved device or Android emulator. **20 ready, 6 waiting, 11 reserve, 0 active machine jobs, 5 completed cycle entries.** No new Work/Codex or model agent. Keep heavy jobs sequential.
