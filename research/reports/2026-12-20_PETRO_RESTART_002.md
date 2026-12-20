@@ -109,3 +109,10 @@ Android 35 license blocker narrowed: the [official recipe for the exact runner i
 - `noteOnlyEditDoesNotBlockLegacyCompletedOutingWithInvertedInterval`: verifies note-only edit of an older inverted interval remains possible.
 
 Verification applies to the isolated repository behavior only. [Independent completed-edit dialog fixture](https://github.com/turrope13/DALVETER/commit/8b61cf33316e73a452e241dd720e5d3c5afe2940) is test-only and NOT_RUN. Next hourly cycle may stage the minimal integration and audit its 10-case gate. No new builds, agents, main updates, APK, device test or release on this one-shot check.
+
+## Scheduled midnight cycle · 21 December, 00:00 MSK
+Verified previously saved completed edit 2/2; not rerun. Six built-in GPT-6.2 Astra Ultra slots restarted (journal, CI QA, AI, maps, weather and design); independently checked repo state and open PRs; no paid or external tasks. Open Arena/other PRs untouched.
+
+[Exact combined app](https://github.com/turrope13/DALVETER/commit/f18c20075c382d5ebb406b801df3ec95f3498664), tree `50e542c34793b22f1dd320e99e7b436ca44c9c9f`. Based on exact 7/7 compact map + journal completion `78dbef8…`, adding the verified inline feedback pair via `fc217615…` and the verified completed-edit repository pair from `58dc3ff…`; readback confirms precisely two production and two test file changes relative to 78dbef8. Prior passes apply to their exact trees, not to this staged candidate.
+
+[Exact combined controller](https://github.com/turrope13/DALVETER-test-builds/commit/996e402b0cf5f23974a0b5f82dcd2c1df3b99102), tree `e44e0374472166a456a9976343c892f2fe69cf9e`. One isolated public standard runner, with reviewed parent security and zero packaging preserved. Local Actionlint, 9 Bash blocks, 5 Python blocks, three identical 10-method filter lists, and seven synthetic receipt state checks passed. Fail closed on predecessor failure or wrong counts; test cases require 4 map + 5 repo + 1 inline fresh reports. This controller remains inert until independent review and single-run verification.
