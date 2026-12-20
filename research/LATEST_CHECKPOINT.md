@@ -3,9 +3,9 @@
 База 9e49c54cab6221153333bf6e62e6b834afd32909 (Actions 50462183788), интеграция b4a1bfc (50288535359). Ветка 5f92ef1 добавляет только лабораторный mock. Из DALVETER-test-builds a06669804846262aab239098ba6d336f29fd92a5 по test-offline-field-guide-device.yml восстановлен 9fac67c. Проверка git rev-parse 9fac67c^{tree} = 6c1fe00f42e3e574ee2bbdb45d825e4460c05868. Прогон 50588156313 относится к этому дереву, не к новым правкам.
 
 0b43987 · Kotlin 2.0.21, bash scripts/local/check-privacy-search.sh — до исправления 4 новых ошибки, после 66/66. Проверены маскирование координат для AI и поиска, предупреждение при обмене.
-Нет /dev/kvm и телефона. Приёмка не пройдена. Далее проверить ответы помощника без подтверждённых источников.
+Нет /dev/kvm и телефона. Приёмка не пройдена.
 
-7422e08 · FieldAdvicePolicyTest, JUnitCore 4.13.2 — 2/3 красных до, 4/4 зелёных после добавления продолжения. Ограничение по русским словам эвристическое. Оба пути AiRepository проверены по коду, нужен тест с моделью. Далее вывести локальную справку на первый экран.
+7422e08 · FieldAdvicePolicyTest, JUnitCore 4.13.2 — 2/3 красных до, 4/4 зелёных после добавления продолжения. Ограничение по русским словам эвристическое. Оба пути AiRepository проверены по коду, нужен тест с моделью.
 
 6bb89825ed0fd2a576a4629323cc974097f16a03 · исходники, дерево 4731f008f9cddb5c04ed262279448c8c6221c614. Кнопка справки, карта/GPS и маркировка модели. JDK 17, Android 35, Gradle 8.9, bash scripts/ci/cache-robolectric-sdks.sh (4 SHA-512 OK). Компиляцию с 2 ГБ остановили из-за переполнения кучи, использовали одну JVM.
 
@@ -22,3 +22,9 @@ PASS 12/12, в том числе Robolectric API 34 — смена/сброс р
 - python3 -B -m unittest discover -s scripts/local -p test_journal_sqlite_audit.py — 12/12.
 - python3 scripts/local/check-starter-basemap.py — 7/7, включая обе стороны ±180°. python3 -B scripts/local/test_map_wrap_contract.py — PASS. Это хостовые проверки.
 - https://download.mapsforge.org/maps/v5/russia/ — curl -fsS --max-filesize 512 -r 0-511 и -r 512-1023 с If-Range для far-eastern-fed-district-2.map дали 206 и ETag "620cce9b-661b40c201d50", 1645006491 байт. У -1.map.old тот же диапазон долгот 105.321900…180 (struct.unpack_from(">iiqqiiii", header, 20)). Нет подтверждения западных долгот Чукотки, полного хеша и разрешения на массовую загрузку. В приложение загрузку не включали.
+
+## Срез для архива
+
+- 6bb8982, dv_check --continue :app:testDebugUnitTest :app:lintDebug — полный запуск без разделения классов не зелёный. На момент среза минимум 19 неуспешных тестов, Lint не подтверждён. Воспроизведены отдельно AiAssistantDraftUiTest.restoresSeparateDraftsAndClearsOnlyTheSentDraft (строка 148, после отправки остался черновик) и StarterBasemapOverviewUiTest (строка 61, поле поиска не появилось). Есть сбои WeatherExplicitRecheckUiTest, WeatherMapRefreshUiTest, WeatherHeadlessScreenMatrixTest и AppNotIdle в тестах маршрутов.
+- e9bfb90 · после двух сбоев KnowledgeSearchPanelBackTest поле поиска закрывается с фильтрами. Отдельная компиляция KnowledgeScreen.kt Kotlin/Compose 2.0.21 с собранными классами и JUnitCore Robolectric API 34 — 2/2. Для повтора dv_check :app:testDebugUnitTest --tests '*KnowledgeSearchPanelBackTest'.
+- Следующий шаг — проверить доступность кнопки отправки после восстановления двух черновиков, затем поиск на карте и состояние источника погоды в acceptancepilot. Повторять регресс с разбиением из .github/workflows/*super-lab*. Проверка на одном Android-кандидате, модель, реальный запрос, перезапуск, крупный шрифт и TalkBack остаются открыты. Архив исходников не является релизом.
