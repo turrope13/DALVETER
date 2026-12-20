@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -56,10 +57,24 @@ class HomePreparationUiTest {
         compose.onNodeWithText("Новый план").assertIsDisplayed()
     }
 
-    @Test fun neutralOfflineRowOpensOfflineCenterAtLargeFont() = withFreshHome {
+    @Test
+    @Config(qualifiers = "w320dp-h640dp-mdpi")
+    fun offlineRowFollowsMapBeforeOtherToolsAndOpensOfflineCenterAtLargeFont() = withFreshHome {
+        val map = hasTestTag("home-primary-map") and hasText("Карта") and hasClickAction()
         val offline = hasTestTag("home-preparation-offline") and hasText("Офлайн-карты") and
             hasText("Открыть офлайн-центр") and hasClickAction()
+        val weather = hasTestTag("home-primary-weather") and hasClickAction()
+        val field = hasTestTag("home-primary-field") and hasClickAction()
+        compose.onNode(map).assertIsDisplayed()
+
+        // Labels may run below the fold at 200%; inspect the rows in their shared lazy item.
         compose.onNodeWithTag("home-journal-CREATE").performScrollToNode(offline)
+        val rows = listOf(map, offline, weather, field).map {
+            compose.onNode(it).fetchSemanticsNode().positionInRoot.y
+        }
+        assertTrue("Expected vertical order: map, offline, weather, field; positions: $rows",
+            rows.zipWithNext().all { (above, below) -> above < below })
+
         compose.onNode(offline).assertIsDisplayed().assertHeightIsAtLeast(48.dp).performClick()
         compose.waitUntil(10_000) { compose.onAllNodesWithText("Офлайн-центр").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithText("Офлайн-центр").assertIsDisplayed()

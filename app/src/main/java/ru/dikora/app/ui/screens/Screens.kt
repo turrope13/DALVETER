@@ -733,13 +733,13 @@ fun HomeScreen(
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 HomeShortcut("Карта", "Маршруты и места", R.drawable.dv_trail3d_map,
                     { onNavigate(AppTab.PLACES) }, Modifier.testTag("home-primary-map"))
+                HomeShortcut("Офлайн-карты", "Открыть офлайн-центр", R.drawable.dv_tabler_download,
+                    onOpenOfflineCenter, Modifier.testTag("home-preparation-offline"))
                 HomeShortcut("Погода", weatherSummary, R.drawable.dv_trail3d_weather,
                     onOpenWeather, Modifier.testTag("home-primary-weather"))
                 HomeShortcut("Полевой режим", "Инструменты выезда", R.drawable.dv_trail3d_field,
                     { onOpenFieldMode(fieldPlanId.takeIf { outingMode == HomeOutingMode.RESUME || outingMode == HomeOutingMode.CREATE }, fieldOutingId) },
                     Modifier.testTag("home-primary-field"))
-                HomeShortcut("Офлайн-карты", "Открыть офлайн-центр", R.drawable.dv_tabler_download,
-                    onOpenOfflineCenter, Modifier.testTag("home-preparation-offline"))
             }
         }
         item(key = "home-search") {
