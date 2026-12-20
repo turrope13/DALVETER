@@ -40,6 +40,7 @@ internal class OnlineRasterBasemapProvider : MapBasemapProvider {
             zoom = viewport.zoom,
             modifier = modifier,
             points = request.points,
+            showZoomControls = !request.externalZoomControls,
             onPlaceSelected = onPlaceSelected,
             onRendererError = onRendererError,
             userPosition = request.userPosition,

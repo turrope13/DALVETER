@@ -587,6 +587,7 @@ fun PlacesScreen(
         } else null
     }
     val mapRequest = MapViewRequest(
+        externalZoomControls = true,
         points = pointsForMap.filter { showPlaceLayer },
         selectedPlaceId = selectedPlace?.id?.takeIf { showPlaceLayer && it in uniqueLivePlaceIds },
         initialCenter = pointsForMap.firstOrNull { it.placeId == selectedPlace?.id && it.placeId in uniqueLivePlaceIds }?.coordinates,
@@ -660,21 +661,32 @@ fun PlacesScreen(
                                 onOpenOfflineMaps = { showMapCatalog = true },
                             )
                         }
-                    } else Box(
-                        Modifier.fillMaxWidth().height(viewportHeight).clip(RoundedCornerShape(12.dp))
-                            .background(MaterialTheme.colorScheme.surfaceVariant)
-                    ) {
-                        when {
-                            isLoadingPlaces -> DikoraLoadingState(label = "Подготавливаем сохранённые точки")
-                            loadResult is PlaceLoadResult.Failure -> ErrorCard((loadResult as PlaceLoadResult.Failure).message) { reload() }
-                            !viewportReady -> DikoraLoadingState(label = "Восстанавливаем положение карты")
-                            else -> when (val availability = mapProvider.availability) {
-                                is MapBasemapAvailability.Unavailable -> MapUnavailableCard(
+                    } else {
+                        val availability = mapProvider.availability
+                        // Camera restore can finish without a saved position. Content entry is not a frame-drawn signal.
+                        val showSurface = !isLoadingPlaces && loadResult is PlaceLoadResult.Success &&
+                            viewportReady && availability is MapBasemapAvailability.Available
+                        MapViewportPanel(
+                            showSurface = showSurface, viewportHeight = viewportHeight, viewport = mapViewport,
+                            gpsBusy = mapGpsBusy, onGps = ::requestOrCenterMapGps,
+                            onLayers = { showLayerControls = true },
+                            onZoom = { delta -> mapViewport?.let { centerMapAt(it.center, it.zoom + delta) } },
+                            onResetNorth = {
+                                mapViewport?.let { current ->
+                                    mapCameraCommandId++
+                                    mapCameraCommand = MapCameraCommand(mapCameraCommandId, current.copy(rotationDegrees = 0f))
+                                }
+                            },
+                        ) {
+                            when {
+                                isLoadingPlaces || loadResult == null -> DikoraLoadingState(label = "Подготавливаем сохранённые точки")
+                                loadResult is PlaceLoadResult.Failure -> ErrorCard((loadResult as PlaceLoadResult.Failure).message) { reload() }
+                                !viewportReady -> DikoraLoadingState(label = "Восстанавливаем положение карты")
+                                availability is MapBasemapAvailability.Unavailable -> MapUnavailableCard(
                                     pointsForMap.size, selectedMapPlace?.name, availability.explanation,
                                     onRetrySource = if (canRetryMapSource) ::retryMapSource else null,
                                 )
-                                is MapBasemapAvailability.Available -> {
-                                    androidx.compose.runtime.key(viewportKey) {
+                                else -> androidx.compose.runtime.key(viewportKey) {
                                     mapProvider.Content(
                                         request = mapRequest,
                                         modifier = Modifier.fillMaxSize(),
@@ -689,37 +701,11 @@ fun PlacesScreen(
                                             }
                                         },
                                         onViewportChanged = { mapViewport = it },
-                                        onRendererError = { mapRendererMessage = it.takeIf(String::isNotBlank) }
+                                        onRendererError = { mapRendererMessage = it.takeIf(String::isNotBlank) },
                                     )
-                                    }
                                 }
                             }
                         }
-                        MapCompass(
-                            rotationDegrees = mapViewport?.rotationDegrees ?: 0f,
-                            onResetNorth = {
-                                val current = mapViewport
-                                if (current != null) {
-                                    mapCameraCommandId++
-                                    mapCameraCommand = MapCameraCommand(mapCameraCommandId, current.copy(rotationDegrees = 0f))
-                                }
-                            },
-                            modifier = Modifier.align(Alignment.TopEnd).padding(8.dp)
-                        )
-                        Column(Modifier.align(Alignment.CenterEnd).padding(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            MapReferenceControl(Icons.Rounded.MyLocation, if (mapGpsBusy) "GPS…" else "Моё местоположение", !mapGpsBusy) {
-                                requestOrCenterMapGps()
-                            }
-                            MapReferenceControl(Icons.Rounded.Add, "Приблизить", mapViewport != null && mapProvider.availability is MapBasemapAvailability.Available) { mapViewport?.let { centerMapAt(it.center, it.zoom + 1) } }
-                            MapReferenceControl(Icons.Rounded.Remove, "Отдалить", mapViewport != null && mapProvider.availability is MapBasemapAvailability.Available) { mapViewport?.let { centerMapAt(it.center, it.zoom - 1) } }
-                            MapReferenceControl(Icons.Rounded.Layers, "Слои карты", true) { showLayerControls = true }
-                        }
-                        if (mapProvider.availability is MapBasemapAvailability.Available && viewportReady) MapScaleBar(
-                            viewport = mapViewport,
-                            modifier = Modifier
-                                .align(Alignment.BottomStart)
-                                .padding(start = 8.dp, bottom = 8.dp)
-                        )
                     }
                     if (showDogHistoryLayer) {
                         Text("Собаки · Т — свежая GPS, П — последняя, И — история.",style=MaterialTheme.typography.titleSmall)
@@ -1472,7 +1458,7 @@ private fun ErrorCard(message: String, onRetry: () -> Unit) {
 }
 
 @Composable
-private fun MapUnavailableCard(
+internal fun MapUnavailableCard(
     pointCount: Int,
     selectedPlaceName: String?,
     explanation: String? = null,
@@ -1933,6 +1919,56 @@ private fun formatMapBytes(bytes: Long): String = when {
 }
 
 private fun formatPlaceDate(millis: Long): String = SimpleDateFormat("d MMM yyyy", Locale("ru")).format(Date(millis))
+
+/**
+ * Camera controls belong to the screen, not to the renderer. Keep them out of the map rectangle:
+ * the provider can display status, attribution and retry UI at any edge. Only the map itself
+ * has a fixed height; the outer list scrolls through a blocking card of any text height.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+internal fun MapViewportPanel(
+    showSurface: Boolean,
+    viewportHeight: Dp,
+    viewport: MapViewport?,
+    gpsBusy: Boolean,
+    onGps: () -> Unit,
+    onLayers: () -> Unit,
+    onZoom: (Int) -> Unit,
+    onResetNorth: () -> Unit,
+    content: @Composable () -> Unit,
+) {
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            if (showSurface) {
+                MapCompass(
+                    rotationDegrees = viewport?.rotationDegrees ?: 0f,
+                    onResetNorth = onResetNorth, enabled = viewport != null,
+                )
+                Spacer(Modifier.width(8.dp))
+            }
+            FlowRow(
+                modifier = Modifier.weight(1f),
+                horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.End),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                MapReferenceControl(Icons.Rounded.Layers, "Слои карты", true, onLayers)
+                if (showSurface) {
+                    MapReferenceControl(Icons.Rounded.Remove, "Отдалить", viewport != null) { onZoom(-1) }
+                    MapReferenceControl(Icons.Rounded.Add, "Приблизить", viewport != null) { onZoom(1) }
+                }
+                MapReferenceControl(Icons.Rounded.MyLocation, if (gpsBusy) "GPS…" else "Моё местоположение", !gpsBusy, onGps)
+            }
+        }
+        if (showSurface) {
+            Box(Modifier.fillMaxWidth().height(viewportHeight).clip(RoundedCornerShape(12.dp))
+                .background(MaterialTheme.colorScheme.surfaceVariant)) { content() }
+            MapScaleBar(viewport = viewport)
+        } else {
+            content()
+        }
+    }
+}
 
 @Composable
 private fun MapReferenceControl(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, enabled: Boolean, onClick: () -> Unit) {

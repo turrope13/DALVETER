@@ -73,7 +73,8 @@ data class MapViewRequest(
     val cameraCommand: MapCameraCommand? = null,
     val historicalDogs: List<MapHistoricalDogPoint> = emptyList(),
     val liveDogs: List<MapLiveDogPoint> = emptyList(),
-    val dogTrails: List<MapDogTrail> = emptyList()
+    val dogTrails: List<MapDogTrail> = emptyList(),
+    val externalZoomControls: Boolean = false,
 )
 
 /** Renderer boundary; renderer types must not become place or JOURNAL persistence models. */
@@ -187,12 +188,13 @@ fun MapScaleBar(
 fun MapCompass(
     rotationDegrees: Float,
     onResetNorth: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
 ) {
     Surface(
         modifier = modifier
-            .size(40.dp)
-            .clickable(onClick = onResetNorth),
+            .size(48.dp)
+            .clickable(enabled = enabled, role = androidx.compose.ui.semantics.Role.Button, onClick = onResetNorth),
         shape = CircleShape,
         color = MaterialTheme.colorScheme.surface.copy(alpha = 0.90f),
         shadowElevation = 2.dp

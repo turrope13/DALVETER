@@ -43,6 +43,7 @@ internal fun OnlineRasterSurface(
     onZoomChanged: (Int) -> Unit = {},
     onPlaceSelected: (String) -> Unit = {},
     onRendererError: (String) -> Unit = {},
+    showZoomControls: Boolean = true,
     onCenterChanged: (Double, Double) -> Unit = { _, _ -> }
 ) {
     val context = LocalContext.current.applicationContext
@@ -184,7 +185,7 @@ internal fun OnlineRasterSurface(
                     size.width / 2f + relative.x.toFloat(), size.height / 2f + relative.y.toFloat()))
             }
         }
-        Column(Modifier.align(Alignment.CenterEnd).padding(8.dp)) {
+        if (showZoomControls) Column(Modifier.align(Alignment.CenterEnd).padding(8.dp)) {
             androidx.compose.material3.FilledTonalButton(onClick = { onZoomChanged(closer) }, enabled = closer != z, modifier = Modifier.semantics { contentDescription = "Приблизить карту" }) { Text("+") }
             androidx.compose.material3.FilledTonalButton(onClick = { onZoomChanged(farther) }, enabled = farther != z, modifier = Modifier.semantics { contentDescription = "Отдалить карту" }) { Text("−") }
         }
