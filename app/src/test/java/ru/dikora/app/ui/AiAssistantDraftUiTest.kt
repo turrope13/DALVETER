@@ -30,6 +30,7 @@ import java.io.RandomAccessFile
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Assert.assertFalse
 import org.junit.Rule
@@ -43,6 +44,7 @@ import ru.dikora.app.data.LocalStore
 import ru.dikora.app.data.PlaceVisitStore
 import ru.dikora.app.data.ai.AiContextGateway
 import ru.dikora.app.data.ai.AiConversation
+import ru.dikora.app.data.ai.AiLoadResult
 import ru.dikora.app.data.ai.AiLaunchContext
 import ru.dikora.app.data.ai.AiMessage
 import ru.dikora.app.data.ai.AiMessageRole
@@ -128,6 +130,34 @@ class AiAssistantDraftUiTest {
         assertTrue(replies.size == 2 && replies.all { it.sources.isEmpty() && it.actionDraft == null })
         assertTrue(replies.first().text.contains("не могу определить"))
         assertTrue(replies.last().text.contains("Нет официального источника"))
+    }
+
+    @Test
+    fun staleEncyclopediaReplyCannotCommitAfterAnotherWriterResetsTheConversation() = runBlocking {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val storage = SharedPreferencesAiStorage(context)
+        val chat = AiConversation(title = "Тестовый диалог", createdAt = 1L)
+        assertTrue(storage.update { it.copy(conversations = listOf(chat)) } is AiWriteResult.Saved)
+        val secondWriter = buildRepository(context, SharedPreferencesAiStorage(context))
+        var reset: AiWriteResult.Saved? = null
+        val repository = buildRepository(context, storage) {
+            // The request has read its original snapshot, but has not reached its history write.
+            if (reset == null) reset = secondWriter.clearConversationContext(chat.id) as AiWriteResult.Saved
+        }
+        val query = "Подготовка выезда"
+        val stale = repository.searchEncyclopedia(chat.id, query)
+        val expected = requireNotNull(reset) { "Каталог должен быть прочитан во время запроса" }.snapshot
+        assertTrue("The in-flight reply must be rejected", stale is AiWriteResult.Failure)
+        fun reload() = (SharedPreferencesAiStorage(context).load() as AiLoadResult.Success).snapshot
+        assertEquals(expected, reload())
+
+        // Control: the identical request started *after* reset may persist exactly one pair.
+        assertTrue(repository.searchEncyclopedia(chat.id, query) is AiWriteResult.Saved)
+        val saved = reload().conversations.single()
+        assertEquals(expected.conversations.single().contextResetAt, saved.contextResetAt)
+        assertEquals(listOf(AiMessageRole.USER, AiMessageRole.ASSISTANT), saved.messages.map { it.role })
+        assertEquals(query, saved.messages.first().text)
+        assertTrue(saved.messages.last().text.isNotBlank())
     }
 
     @Test
@@ -232,6 +262,40 @@ class AiAssistantDraftUiTest {
 
         val refreshed = repository.loadInsights().first
         assertFalse(refreshed.any { insight -> insight.sources.any { it.module == AiModule.PLANNER } })
+    }
+
+    @Test
+    fun inFlightReplyCannotCommitAfterOnlyPermissionsChange() = runBlocking {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val storage = SharedPreferencesAiStorage(context)
+        val otherWriter = SharedPreferencesAiStorage(context)
+        val chat = AiConversation(title = "Синтетический диалог", createdAt = 1L)
+        check(storage.update {
+            it.copy(
+                conversations = listOf(chat),
+                preferences = it.preferences.copy(
+                    usePersonalData = true,
+                    enabledModules = setOf(AiModule.JOURNAL, AiModule.GEAR),
+                ),
+            )
+        } is AiWriteResult.Saved)
+        var revocation: AiWriteResult.Saved? = null
+        val repository = buildRepository(context, storage) {
+            if (revocation == null) {
+                // Change only preferences to exercise the persistence guard independently of a context reset.
+                revocation = otherWriter.update {
+                    it.copy(preferences = it.preferences.copy(enabledModules = setOf(AiModule.GEAR)))
+                } as AiWriteResult.Saved
+            }
+        }
+
+        val result = repository.ask(chat.id, "Подготовка выезда", ru.dikora.app.data.ai.AiMode.KNOWLEDGE)
+        val expected = requireNotNull(revocation) { "Ожидается чтение синтетического каталога" }.snapshot
+        val reloaded = SharedPreferencesAiStorage(context).load() as ru.dikora.app.data.ai.AiLoadResult.Success
+        assertTrue(
+            "A stale reply must fail without writing its messages or restoring the revoked module",
+            result is AiWriteResult.Failure && reloaded.snapshot == expected,
+        )
     }
 
     @Test
