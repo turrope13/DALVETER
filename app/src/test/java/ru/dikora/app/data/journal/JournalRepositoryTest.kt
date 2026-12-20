@@ -150,6 +150,56 @@ class JournalRepositoryTest {
     }
 
     @Test
+    fun completedOutingRejectsLaterStartWithoutChangingRowOrPlaceLinkButAcceptsEquality() = runBlocking {
+        val dao = database.journalDao()
+        val open = repository.startOuting(OutingKind.FISHING, "Выезд", 1_000L, null, null, "lake")
+        // Pin both boundaries; this gate tests editing, not the clock used to complete an outing.
+        val completed = open.copy(
+            status = OutingStatus.COMPLETED, completedAt = 2_000L, openSlot = null, updatedAt = 9_000L
+        )
+        dao.updateOuting(completed)
+        assertEquals(ru.dikora.app.data.PlaceVisitMutationResult.Updated,
+            placeVisitStore.prepareChange(completed.id, completed.updatedAt, completed.updatedAt + 1, "abandoned"))
+        val prefs = context.getSharedPreferences(PlaceVisitStore.PREFERENCES_NAME, Context.MODE_PRIVATE)
+        val beforePrefs = prefs.all.toMap()
+
+        suspend fun editStart(startedAt: Long) = repository.updateOuting(
+            completed.id, completed.kind, "Исправленный выезд", startedAt, null, null, null, PlaceLinkChange.Set("river")
+        )
+
+        val rejection = runCatching { editStart(2_001L) }.exceptionOrNull()
+        assertEquals("Reject the edit without persisting an inverted interval", completed, dao.getOuting(completed.id))
+        assertEquals("Validation must precede reconciliation of the pending place link", beforePrefs, prefs.all)
+        assertNotNull("The editor needs an explicit validation failure", rejection)
+        assertFalse("The validation failure must carry a user-facing reason", rejection?.message.isNullOrBlank())
+
+        editStart(2_000L)
+        val corrected = requireNotNull(dao.getOuting(completed.id))
+        assertTrue(corrected.updatedAt > completed.updatedAt)
+        assertEquals(completed.copy(title = "Исправленный выезд", startedAt = 2_000L,
+            updatedAt = corrected.updatedAt), corrected)
+        val links = (placeVisitStore.load() as PlaceVisitLoadResult.Success).links
+        assertEquals("river", placeVisitStore.effectivePlaceId(links, corrected.id, corrected.updatedAt))
+        assertTrue(links.none { it.outingId == corrected.id && it.pendingUpdatedAt != null })
+    }
+
+    @Test
+    fun noteOnlyEditDoesNotBlockLegacyCompletedOutingWithInvertedInterval() = runBlocking {
+        val dao = database.journalDao()
+        val open = repository.startOuting(OutingKind.FISHING, "Старый выезд", 2_001L, null, null)
+        val legacy = open.copy(
+            status = OutingStatus.COMPLETED, completedAt = 2_000L, openSlot = null, updatedAt = 9_000L
+        )
+        dao.updateOuting(legacy)
+
+        repository.updateOuting(legacy.id, legacy.kind, legacy.title, legacy.startedAt, null, "Уточнение", null)
+
+        val edited = requireNotNull(dao.getOuting(legacy.id))
+        assertTrue(edited.updatedAt > legacy.updatedAt)
+        assertEquals(legacy.copy(note = "Уточнение", updatedAt = edited.updatedAt), edited)
+    }
+
+    @Test
     fun actualPlaceOnlyChangeAdvancesVersionAndPreservesFields() = runBlocking {
         val original = repository.startOuting(OutingKind.FISHING, "Выезд", 100, null, null, "lake")
         repository.updateOuting(original.id, original.kind, original.title, original.startedAt, null, null, null,
