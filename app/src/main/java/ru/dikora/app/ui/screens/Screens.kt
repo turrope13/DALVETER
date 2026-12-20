@@ -641,9 +641,76 @@ fun HomeScreen(
                 }
             }
         }
+        if (journalUnavailable) {
+            item(key = "journal-retry") {
+                HomeReferenceMini("Не удалось прочитать дневник", "Повторить загрузку",
+                    Icons.Rounded.EditNote, { journalRetry++ }, Modifier.fillMaxWidth(),
+                    R.drawable.dv_tabler_notebook)
+            }
+        }
+        item(key = "home-preparation") {
+            val outing = openOuting.takeIf { outingMode == HomeOutingMode.RESUME }
+            val plannerReady = workspaceHealth.canUse(WorkspaceModule.PLANNER)
+            // A past checklist can still need work without being the next trip.
+            val plan = if (plannerReady && outing == null) {
+                todayPlans.firstOrNull {
+                    plannedExpeditionEnd(it.startsAt, it.durationMinutes)?.let { end -> end >= now } == true
+                } ?: upcomingPlan
+            } else null
+            val canCreatePlan = plannerReady && plans.isEmpty()
+            val actionLabel = when {
+                outing != null -> "Продолжить выезд"
+                plan != null -> "Открыть план"
+                canCreatePlan -> "Создать план"
+                else -> "Открыть планировщик"
+            }
+            val detail = when {
+                outing != null -> if (outing.status == OutingStatus.PAUSED) "Выезд на паузе" else "Активный выезд"
+                plan != null -> "${plan.status.label} · ${formatHomeDate(plan.startsAt)}"
+                canCreatePlan -> "Сохранённых планов пока нет"
+                plannerReady -> "Нет ближайших планов"
+                plannerResult == null -> "Загружаем планы с устройства"
+                else -> "Данные планов не подтверждены"
+            }
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = DikoraTokens.cardRadiusLarge,
+                color = MaterialTheme.colorScheme.surface,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+            ) {
+                Column(
+                    Modifier.fillMaxWidth().padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Text("Перед выездом", modifier = Modifier.semantics { heading() },
+                        style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+                    val title = outing?.title ?: plan?.title
+                    if (!title.isNullOrBlank()) {
+                        Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    }
+                    Text(detail, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    DikoraPrimaryButton(
+                        onClick = {
+                            when {
+                                outing != null -> {
+                                    if (fieldPlanId != null) onOpenFieldMode(fieldPlanId, outing.id)
+                                    else onOpenOuting(outing.id)
+                                }
+                                plan != null -> onOpenPlan(plan.id)
+                                canCreatePlan -> onCreatePlan()
+                                else -> onOpenPlannerSection(PlannerWorkspaceSection.ALL)
+                            }
+                        },
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("home-preparation-primary"),
+                    ) {
+                        Text(actionLabel, modifier = Modifier.weight(1f))
+                        Spacer(Modifier.width(8.dp))
+                        Icon(Icons.AutoMirrored.Rounded.ArrowForward, contentDescription = null, modifier = Modifier.size(20.dp))
+                    }
+                }
+            }
+        }
         item(key = "home-primary") {
-            SectionHeader(title = "Куда сегодня?")
-            Spacer(Modifier.height(6.dp))
             val weather = weatherResult as? WeatherLoadResult.Success
             val preview = remember(weather, now) {
                 weather?.let { ru.dikora.app.data.weather.selectHomeWeatherPreview(it, now) }
@@ -665,12 +732,14 @@ fun HomeScreen(
                 else "${formatHomeNumber(temperature)} °C · $weatherDetail"
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 HomeShortcut("Карта", "Маршруты и места", R.drawable.dv_trail3d_map,
-                    { onNavigate(AppTab.PLACES) }, Modifier.testTag("home-primary-map"), emphasized = true)
+                    { onNavigate(AppTab.PLACES) }, Modifier.testTag("home-primary-map"))
                 HomeShortcut("Погода", weatherSummary, R.drawable.dv_trail3d_weather,
                     onOpenWeather, Modifier.testTag("home-primary-weather"))
                 HomeShortcut("Полевой режим", "Инструменты выезда", R.drawable.dv_trail3d_field,
                     { onOpenFieldMode(fieldPlanId.takeIf { outingMode == HomeOutingMode.RESUME || outingMode == HomeOutingMode.CREATE }, fieldOutingId) },
                     Modifier.testTag("home-primary-field"))
+                HomeShortcut("Офлайн-карты", "Открыть офлайн-центр", R.drawable.dv_tabler_download,
+                    onOpenOfflineCenter, Modifier.testTag("home-preparation-offline"))
             }
         }
         item(key = "home-search") {
@@ -710,13 +779,6 @@ fun HomeScreen(
                 }
             }
         }
-        if (journalUnavailable) {
-            item(key = "journal-retry") {
-                HomeReferenceMini("Не удалось прочитать дневник", "Повторить загрузку",
-                    Icons.Rounded.EditNote, { journalRetry++ }, Modifier.fillMaxWidth(),
-                    R.drawable.dv_tabler_notebook)
-            }
-        }
         item(key = "home-personal-overview") {
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 SectionHeader(title = "Мой обзор", actionText = "Подробнее",
@@ -751,10 +813,8 @@ fun HomeScreen(
         }
         item(key = "home-modules") {
             val modules = listOf(
-                HomeModule("Карта", "Места и маршруты", Icons.Rounded.Map, { onNavigate(AppTab.PLACES) }, "images/map_landscape.jpg"),
                 HomeModule("Знания", "Природа России", Icons.AutoMirrored.Rounded.MenuBook, onOpenKnowledge, "images/knowledge_hero.jpg"),
                 HomeModule("Снаряжение", "Инвентарь и комплекты", Icons.Rounded.Backpack, onOpenGear, "images/gear_hero.jpg"),
-                HomeModule("Планировщик", "Планы выездов", Icons.Rounded.CalendarMonth, { onOpenPlannerSection(PlannerWorkspaceSection.ALL) }, "images/planner_hero.jpg")
             )
             androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
                 val fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
@@ -983,62 +1043,6 @@ fun HomeScreen(
             item {
                 Text("Часть локальных данных недоступна или неоднозначна. Проверьте соответствующие разделы; автоматический выбор ограничен.",
                     style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
-            }
-        }
-
-        // Show the actual state of the journal, not a generic readiness claim.
-        item {
-            val outing = openOuting.takeIf { outingMode == HomeOutingMode.RESUME }
-            val effectivePlace = outing?.let {
-                val linkedPlaceId = placeVisitStore.effectivePlaceId(links, it.id, it.updatedAt)?.takeIf { id -> id in placeById }
-                linkedPlaceId?.let { id -> placeById[id]?.name } ?: it.place
-            }
-            val heading = when (outingMode) {
-                HomeOutingMode.LOADING -> "Проверяем выезды"
-                HomeOutingMode.REVIEW -> "Проверь дневник"
-                HomeOutingMode.RESUME -> outing?.title ?: "Продолжить выезд"
-                HomeOutingMode.CREATE -> "Начать новый выезд"
-            }
-            val detail = when (outingMode) {
-                HomeOutingMode.LOADING -> "Дождись чтения журнала перед созданием выезда."
-                HomeOutingMode.REVIEW -> if (activeOutingIds.size > 1) "Найдено несколько незавершённых выездов." else "Состояние журнала не подтверждено."
-                HomeOutingMode.RESUME -> if (outing?.status == OutingStatus.PAUSED) "Выезд на паузе" else "Активный выезд"
-                HomeOutingMode.CREATE -> "В журнале нет незавершённых выездов."
-            }
-            Card(shape = DikoraTokens.cardRadiusLarge, modifier = Modifier.fillMaxWidth()) {
-                Box(Modifier.fillMaxWidth().height(104.dp)) {
-                    DikoraAssetImage("images/planner_hero.jpg", null, Modifier.fillMaxSize(), shape = DikoraTokens.cardRadiusLarge)
-                    Box(Modifier.matchParentSize().background(Brush.verticalGradient(listOf(Color.Transparent, Color(0x99102B1C)))))
-                }
-                Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(heading, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                    Text(detail, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    if (outing != null) {
-                        Text(formatHomeDateRange(outing.startedAt, outing.completedAt ?: outing.startedAt), style = MaterialTheme.typography.bodySmall)
-                        Text(effectivePlace?.takeIf { it.isNotBlank() } ?: "Место не указано", style = MaterialTheme.typography.bodySmall)
-                    }
-                    if (outingMode == HomeOutingMode.LOADING) {
-                        LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
-                    } else {
-                        DikoraPrimaryButton(modifier = Modifier.fillMaxWidth(), onClick = {
-                            when (outingMode) {
-                                HomeOutingMode.LOADING -> Unit
-                                HomeOutingMode.REVIEW -> onNavigate(AppTab.DIARY)
-                                HomeOutingMode.RESUME -> outing?.let {
-                                    if (fieldPlanId != null) onOpenFieldMode(fieldPlanId, it.id) else onOpenOuting(it.id)
-                                }
-                                HomeOutingMode.CREATE -> onCreateOuting()
-                            }
-                        }) {
-                            Text(when (outingMode) {
-                                HomeOutingMode.LOADING -> "Загрузка"
-                                HomeOutingMode.REVIEW -> "Открыть дневник"
-                                HomeOutingMode.RESUME -> "Продолжить выезд"
-                                HomeOutingMode.CREATE -> "Создать выезд"
-                            })
-                        }
-                    }
-                }
             }
         }
 
