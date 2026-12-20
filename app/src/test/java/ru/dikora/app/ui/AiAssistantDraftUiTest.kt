@@ -30,6 +30,7 @@ import java.io.RandomAccessFile
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Assert.assertFalse
 import org.junit.Rule
@@ -43,9 +44,11 @@ import ru.dikora.app.data.LocalStore
 import ru.dikora.app.data.PlaceVisitStore
 import ru.dikora.app.data.ai.AiContextGateway
 import ru.dikora.app.data.ai.AiConversation
+import ru.dikora.app.data.ai.AiLoadResult
 import ru.dikora.app.data.ai.AiLaunchContext
 import ru.dikora.app.data.ai.AiMessage
 import ru.dikora.app.data.ai.AiMessageRole
+import ru.dikora.app.data.ai.AiMode
 import ru.dikora.app.data.ai.AiModule
 import ru.dikora.app.data.ai.AiModelManager
 import ru.dikora.app.data.ai.AiModelRegistry
@@ -98,6 +101,35 @@ class AiAssistantDraftUiTest {
     val compose = createComposeRule()
 
     @Test
+    @Config(qualifiers = "w411dp-h1000dp-mdpi")
+    fun onlyAUserQuestionCanBeReusedAndReuseNeverSubmitsOrReplacesADraft() {
+        val userText = "Где посмотреть карту?"
+        val answerText = "Синтетический ответ."
+        val messages = listOf(
+            AiMessage(role = AiMessageRole.USER, text = userText, createdAt = 2L),
+            AiMessage(role = AiMessageRole.ASSISTANT, text = answerText, createdAt = 3L),
+        )
+        val chat = AiConversation(title = "Тест черновика", createdAt = 1L, updatedAt = 3L, messages = messages)
+        showAssistant(chat)
+        waitFor(hasText(userText))
+        compose.onNodeWithText(answerText).assertExists()
+        compose.onAllNodes(hasText("Повторить")).assertCountEquals(0)
+        val reuse = hasText("В черновик")
+        compose.onAllNodes(reuse).assertCountEquals(1)
+        val storage = SharedPreferencesAiStorage(ApplicationProvider.getApplicationContext<Context>())
+        fun snapshot() = (storage.load() as AiLoadResult.Success).snapshot
+        val before = snapshot()
+
+        compose.onNode(reuse).assertIsEnabled().performClick()
+        compose.onNode(hasSetTextAction() and editableText(userText)).assertExists()
+        compose.onNode(reuse).assertIsNotEnabled()
+        compose.onNode(hasSetTextAction()).performTextInput(" Ещё вопрос.")
+        compose.onNode(reuse).assertIsNotEnabled()
+        compose.onNode(hasSetTextAction()).assertTextContains("Ещё вопрос.", substring = true)
+        assertEquals(before, snapshot())
+    }
+
+    @Test
     fun offlineGuidePreservesDraftAndCreatesNoHistory() {
         showAssistant()
         waitFor(hasSetTextAction())
@@ -128,6 +160,34 @@ class AiAssistantDraftUiTest {
         assertTrue(replies.size == 2 && replies.all { it.sources.isEmpty() && it.actionDraft == null })
         assertTrue(replies.first().text.contains("не могу определить"))
         assertTrue(replies.last().text.contains("Нет официального источника"))
+    }
+
+    @Test
+    fun staleEncyclopediaReplyCannotCommitAfterAnotherWriterResetsTheConversation() = runBlocking {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val storage = SharedPreferencesAiStorage(context)
+        val chat = AiConversation(title = "Тестовый диалог", createdAt = 1L)
+        assertTrue(storage.update { it.copy(conversations = listOf(chat)) } is AiWriteResult.Saved)
+        val secondWriter = buildRepository(context, SharedPreferencesAiStorage(context))
+        var reset: AiWriteResult.Saved? = null
+        val repository = buildRepository(context, storage) {
+            // The request has read its original snapshot, but has not reached its history write.
+            if (reset == null) reset = secondWriter.clearConversationContext(chat.id) as AiWriteResult.Saved
+        }
+        val query = "Подготовка выезда"
+        val stale = repository.searchEncyclopedia(chat.id, query)
+        val expected = requireNotNull(reset) { "Каталог должен быть прочитан во время запроса" }.snapshot
+        assertTrue("The in-flight reply must be rejected", stale is AiWriteResult.Failure)
+        fun reload() = (SharedPreferencesAiStorage(context).load() as AiLoadResult.Success).snapshot
+        assertEquals(expected, reload())
+
+        // Control: the identical request started *after* reset may persist exactly one pair.
+        assertTrue(repository.searchEncyclopedia(chat.id, query) is AiWriteResult.Saved)
+        val saved = reload().conversations.single()
+        assertEquals(expected.conversations.single().contextResetAt, saved.contextResetAt)
+        assertEquals(listOf(AiMessageRole.USER, AiMessageRole.ASSISTANT), saved.messages.map { it.role })
+        assertEquals(query, saved.messages.first().text)
+        assertTrue(saved.messages.last().text.isNotBlank())
     }
 
     @Test
@@ -232,6 +292,62 @@ class AiAssistantDraftUiTest {
 
         val refreshed = repository.loadInsights().first
         assertFalse(refreshed.any { insight -> insight.sources.any { it.module == AiModule.PLANNER } })
+    }
+
+    @Test
+    fun inFlightReplyCannotCommitAfterOnlyPermissionsChange() = runBlocking {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val storage = SharedPreferencesAiStorage(context)
+        val otherWriter = SharedPreferencesAiStorage(context)
+        val chat = AiConversation(title = "Синтетический диалог", createdAt = 1L)
+        val initial = storage.update {
+            it.copy(
+                conversations = listOf(chat),
+                preferences = it.preferences.copy(
+                    usePersonalData = true,
+                    enabledModules = setOf(AiModule.JOURNAL, AiModule.GEAR),
+                ),
+            )
+        } as AiWriteResult.Saved
+        var revokeJournal = true
+        var competingWrite: AiWriteResult? = null
+        val repository = buildRepository(context, storage) {
+            if (competingWrite == null) {
+                // Both requests see a competing write at the same point in catalogue loading.
+                competingWrite = otherWriter.update {
+                    if (revokeJournal) {
+                        it.copy(preferences = it.preferences.copy(enabledModules = setOf(AiModule.GEAR)))
+                    } else it
+                }
+            }
+        }
+        fun reload() = (SharedPreferencesAiStorage(context).load() as AiLoadResult.Success).snapshot
+        val query = "Подготовка выезда"
+        val mode = AiMode.KNOWLEDGE
+        val expected = initial.snapshot.copy(
+            preferences = initial.snapshot.preferences.copy(enabledModules = setOf(AiModule.GEAR)),
+        )
+
+        val stale = repository.ask(chat.id, query, mode)
+        assertEquals(AiWriteResult.Saved(expected), competingWrite)
+        assertTrue("A reply started before the permission change must fail", stale is AiWriteResult.Failure)
+        assertEquals(expected, reload())
+
+        // An identical request under current permissions may save after a no-op competing write.
+        revokeJournal = false
+        competingWrite = null
+        val eligible = repository.ask(chat.id, query, mode)
+        assertEquals(AiWriteResult.Saved(expected), competingWrite)
+        assertTrue("Unchanged permissions must allow the new reply", eligible is AiWriteResult.Saved)
+        val saved = reload()
+        assertEquals((eligible as AiWriteResult.Saved).snapshot, saved)
+        assertEquals(expected.preferences.copy(mode = mode), saved.preferences)
+        val conversation = saved.conversations.single()
+        assertEquals(chat.id, conversation.id)
+        assertEquals(chat.contextResetAt, conversation.contextResetAt)
+        assertEquals(listOf(AiMessageRole.USER, AiMessageRole.ASSISTANT), conversation.messages.map { it.role })
+        assertEquals(query, conversation.messages.first().text)
+        assertTrue(conversation.messages.last().text.isNotBlank())
     }
 
     @Test

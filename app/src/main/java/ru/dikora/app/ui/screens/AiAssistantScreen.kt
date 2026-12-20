@@ -32,7 +32,6 @@ import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.Lock
-import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.automirrored.rounded.Send
 import ru.dikora.app.R
 import ru.dikora.app.ui.theme.DalveterAssetIcon
@@ -485,7 +484,10 @@ fun AiAssistantScreen(
                             AiMessageCard(
                                 message = message,
                                 onCopy = { clipboard.setText(AnnotatedString(message.text)) },
-                                onRetry = { retryText -> send(retryText) },
+                                canReuseQuestion = !processing && !mutationLoading && question.isEmpty(),
+                                onReuseQuestion = {
+                                    if (drafts[conversation.id].isNullOrEmpty()) updateDraft(conversation.id, message.text)
+                                },
                                 onSource = onOpenSource,
                                 onRate = { rating -> runWrite({ repository.rateAnswer(conversation.id, message.id, rating) }) },
                                 onOpenPrivacy = { showPrivacy = true },
@@ -1165,7 +1167,8 @@ private fun AiProviderSettingsDialog(
 private fun AiMessageCard(
     message: AiMessage,
     onCopy: () -> Unit,
-    onRetry: (String) -> Unit = {},
+    canReuseQuestion: Boolean,
+    onReuseQuestion: () -> Unit,
     onSource: (AiSource) -> Unit,
     onRate: (AiAnswerRating) -> Unit,
     onOpenPrivacy: () -> Unit = {},
@@ -1203,7 +1206,7 @@ private fun AiMessageCard(
                     horizontalArrangement = Arrangement.End
                 ) {
                     TextButton(onClick = onCopy) { Icon(Icons.Rounded.ContentCopy, null); Text("Копировать") }
-                    TextButton(onClick = { onRetry(message.text) }) { Icon(Icons.Rounded.Refresh, null); Text("Повторить") }
+                    TextButton(enabled = canReuseQuestion, onClick = onReuseQuestion) { Text("В черновик") }
                 }
             } else {
                 if (hasPrivacySuggestion) {
@@ -1217,7 +1220,6 @@ private fun AiMessageCard(
                 message.sources.forEach { source -> TextButton(onClick = { onSource(source) }) { Text("${source.module.label}: ${source.title}${source.detail.takeIf(String::isNotBlank)?.let { " · $it" }.orEmpty()}", maxLines = 2, overflow = TextOverflow.Ellipsis) } }
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     TextButton(onClick = onCopy) { Icon(Icons.Rounded.ContentCopy, null); Text("Копировать") }
-                    TextButton(onClick = { onRetry(message.text) }) { Icon(Icons.Rounded.Refresh, null); Text("Повторить") }
                     TextButton(onClick = { onRate(AiAnswerRating.USEFUL) }) { Text(if (message.rating == AiAnswerRating.USEFUL) "✓ Полезно" else "Полезно") }
                     TextButton(onClick = { onRate(AiAnswerRating.NOT_USEFUL) }) { Text(if (message.rating == AiAnswerRating.NOT_USEFUL) "✓ Не помогло" else "Не помогло") }
                 }
