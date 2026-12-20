@@ -78,6 +78,9 @@ internal class QwenPhaseAccumulator(private val nanoTime: () -> Long) {
         lastToken = at
     }
 
+    @Synchronized
+    internal fun firstSampleNanos(): Long? = firstToken
+
     /** Caller checks the rendered answer for this attempt; receiving a decoded chunk is not a render. */
     @Synchronized
     fun onRendered(hasNonblankAnswer: Boolean) {
@@ -105,5 +108,19 @@ internal class QwenPhaseAccumulator(private val nanoTime: () -> Long) {
             finishedAtNanos = elapsed(),
             stop = stop
         ).also { result = it }
+    }
+}
+
+/** One opt-in streaming attempt. Construction sets the monotonic origin.
+ * Only elapsed sampling time is exposed: not a finished receipt, token count, rate, or UI timing.
+ */
+internal class QwenFirstSampleProbe(nanoTime: () -> Long = System::nanoTime) {
+    private val accumulator = QwenPhaseAccumulator(nanoTime)
+
+    val firstSampleNanos: Long? get() = accumulator.firstSampleNanos()
+
+    @Synchronized
+    fun recordValidNonEogSample() {
+        if (accumulator.firstSampleNanos() == null) accumulator.onSampledToken(isEog = false)
     }
 }

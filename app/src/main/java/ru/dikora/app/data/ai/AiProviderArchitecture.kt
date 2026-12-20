@@ -74,6 +74,19 @@ data class AiProviderCapabilities(
  * Streaming handle with token delivery and cancellation support.
  */
 class AiResponseStream(private val onToken: (suspend (String) -> Unit)? = null) {
+    private var qwenFirstSampleProbe: QwenFirstSampleProbe? = null
+
+    internal constructor(
+        probe: QwenFirstSampleProbe,
+        onToken: (suspend (String) -> Unit)? = null,
+    ) : this(onToken) {
+        qwenFirstSampleProbe = probe
+    }
+
+    internal fun recordFirstQwenSample() {
+        qwenFirstSampleProbe?.recordValidNonEogSample()
+    }
+
     private val _tokens = MutableSharedFlow<String>(replay = 50)
     val tokens: Flow<String> = _tokens.asSharedFlow()
 
@@ -1175,6 +1188,7 @@ class LocalLlmProvider(
                 val nextToken = LlamaCppRuntime.nativeSampleNext(ctxPtr, modelPtr)
                 if (nextToken < 0) return@withLock Result.failure(IllegalStateException("Ошибка выборки токена."))
                 if (LlamaCppRuntime.nativeIsEog(modelPtr, nextToken)) break
+                if (currentTokens == 0) responseStream.recordFirstQwenSample()
                 val bytes = checkNotNull(LlamaCppRuntime.nativeTokenPiece(modelPtr, nextToken)) { "Не удалось прочитать байты токена." }
                 val piece = decoder.append(bytes)
                 if (piece.isNotEmpty()) responseStream.emitToken(piece)
