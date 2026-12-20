@@ -114,6 +114,37 @@ fun chatTests(): Int {
         val outside=Files.createTempFile("chat-outside",".bin")
         try {Files.createSymbolicLink(path,outside);expect("symlink not read",s.load(true)==null);expect("symlink deletion safe",s.clear() && Files.exists(outside))} finally {Files.deleteIfExists(outside)}
     } finally {root.toFile().deleteRecursively()}
+
+    val retryStoreRoot = Files.createTempDirectory("dalveter-chat-retry-storage")
+    try {
+        val historyId = "fixture-retry-history"
+        val prefix = ChatTurn("Первый вопрос", ChatAnswer(
+            "Готовая справка", AnswerOrigin.KNOWLEDGE, sources = listOf("fixture-article")))
+        val question = "Повторяемый вопрос"
+        val before = ChatAnswer("Прежний ответ", AnswerOrigin.MODEL, "fixture-before-retry")
+        val after = ChatAnswer("Новый ответ 🧭", AnswerOrigin.MODEL, "fixture-after-retry")
+        val replies = listOf(before, after).iterator()
+        val controller = ChatController(ChatEngine { _, _, emit ->
+            val reply = replies.next()
+            emit(EngineEvent.Delta(reply.text))
+            emit(EngineEvent.Finished(checkNotNull(reply.modelId)))
+        }, initial = ChatHistory(historyId, listOf(prefix)))
+        val storage = ChatStorage(retryStoreRoot)
+        check(controller.execute(checkNotNull(controller.begin(question))))
+        check(storage.save(controller.snapshot().history, consent = true))
+        check(ChatStorage(retryStoreRoot).load(consent = true) ==
+            ChatHistory(historyId, listOf(prefix, ChatTurn(question, before)))) {
+            "Initial reply must be persisted before retry"
+        }
+
+        check(controller.execute(checkNotNull(controller.retry())))
+        check(storage.save(controller.snapshot().history, consent = true))
+        expect("retry replaces the persisted reply and preserves the history prefix",
+            ChatStorage(retryStoreRoot).load(consent = true) ==
+                ChatHistory(historyId, listOf(prefix, ChatTurn(question, after))))
+    } finally {
+        retryStoreRoot.toFile().deleteRecursively()
+    }
     var calls=0
     val gate=ReadGate(ReadAdapter{calls++;ReadResult("данные","fixture",null)})
     expect("tool no consent",gate.approve(ReadAction.ReviewRoute,false)==null && calls==0)
