@@ -2,8 +2,8 @@
 
 | ID | Priority | Executor | Model requested | State | Evidence / next |
 |---|---|---|---|---|---|
-| SYS-01 | P0 | Dot directly and Python | None for delegated work | VERIFIED | Adopted the zero Work/Codex gate, prevented new launches and stopped the unfinished prior cloud follow-up; prior results remain private. |
-| Q1 | P0 | Dot and ordinary Python | None for delegated work | ACTIVE | New bounded JUnit receipt passed eight local synthetic tests; guarded GitHub integration and actual new JUnit not claimed. |
-| M1 | P1 | Standard public GitHub runner | None | ACTIVE | [Unverified test-only companion](https://github.com/turrope13/DALVETER/commit/ed784c6ff2164fb2b71a389e2204cfd53e230801) holds 2 added probes, unchanged baseline pair. Do not conflate an observed companion success with original success. |
+| SYS-01 | P0 | Dot directly | None for delegation | BLOCKED for agent launches | 0/6 agents; this route's metering remains unconfirmed. Plain CI and host operations allowed. |
+| M2 | P1 | Standard public GitHub runner | None | ACTIVE | [V9](https://github.com/turrope13/DALVETER-test-builds/actions/runs/50636936465), controller `143bee962533fa4ebb39bc9540c1df19571ee59c`, target `4285310500b5206a4ef6425d97d86a95969203bf` tree `0a05d8ea55344167d175f7d6cd0aa8cf0ec31b27`. Keep original Default/Native results separate from direct pointer probe. |
+| M6 | P1 | Unassigned Android runner | None | WAIT | Current Dot host has no /dev/kvm, adb or emulator on PATH; no real Android or verified emulator session used. Do not equate Native Robolectric with Android. |
 
-[One standard public GitHub Actions run](https://github.com/turrope13/DALVETER-test-builds/actions/runs/50635402936) executing the four offline map cases (M1 and Q1 share this single job); no model agent. No runtime results yet. No pending agent authorization. See [blockers](PETRO_BLOCKERS.md) and [18-item queue](PETRO_WORK_QUEUE.md).
+Prior V8 completed: 2 PASS / 2 FAIL, original and root observer each split Default/Native. No app assumption beyond actual evidence. Latest [queue](PETRO_WORK_QUEUE.md).

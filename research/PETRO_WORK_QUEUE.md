@@ -36,7 +36,7 @@ Early exit rules: zero financial spend, no separate Work/Codex tasks, no paid AP
 
 ## Active rotation policy · 17:04 MSK
 
-[Resource rule](PETRO_ZERO_WORK_CODEX.md) supersedes historical dispatch notes. Queue below is **18 distinct tasks** (three per role), tracked independently of model agent capacity. Root continues first available safe deterministic work. No usage-trial agents, no auto-spawn trigger. A new task moves READY → ACTIVE → REVIEW → VERIFIED, or WAIT with a concrete unblock condition; completed facts move to [completed](PETRO_COMPLETED_TASKS.md).
+[Resource rule](PETRO_ZERO_WORK_CODEX.md) supersedes historical dispatch notes. Queue below is **42 task records across six lanes** after the six-role expansion below, tracked independently of model agent capacity. Root continues first available safe deterministic work. No usage-trial agents, no auto-spawn trigger. A new task moves READY → ACTIVE → REVIEW → VERIFIED, or WAIT with a concrete unblock condition; completed facts move to [completed](PETRO_COMPLETED_TASKS.md).
 
 | ID | Priority | Owner slot | State | Next action and acceptance |
 |---|---|---|---|---|
@@ -44,10 +44,10 @@ Early exit rules: zero financial spend, no separate Work/Codex tasks, no paid AP
 | A2 | P1 | Architecture | READY | Inventory ownership of repository, GPS and screen-state lifecycles; preserve cancellation/stale state boundaries and add scoped tests before changing public APIs. |
 | A3 | P2 | Architecture | READY | Measure startup and local database event costs against existing instrumentation. Do not optimize from prevalence guesses. |
 | D1 | P2 | Design | WAIT | Validate map-source selection and onboarding down to 320 dp/200%; first require working input harness. |
-| D2 | P2 | Design | READY | Audit existing home layout and theme contrast; preserve the primary action and urgent warnings, no accessibility regression. |
+| D2 | P2 | Design | DONE | Audit existing home layout and theme contrast; preserve the primary action and urgent warnings, no accessibility regression. |
 | D3 | P2 | Design | READY | Identify icons to migrate from prototypes only after licensing and Android contrast/readability validation. |
-| M1 | P1 | Maps | ACTIVE | Review and execute only the scoped four-case original+pointer test and print safe exact XML receipt; known original red stays red until proven otherwise. |
-| M2 | P1 | Maps | WAIT | Based on M1, distinguish fixture hit testing from UI on Android physical/verified virtual device; root delivery and source callback evidence. |
+| M1 | P1 | Maps | DONE | Review and execute only the scoped four-case original+pointer test and print safe exact XML receipt; known original red stays red until proven otherwise. |
+| M2 | P1 | Maps | ACTIVE | Exact target pointer, callback and state-transition trace in public CI; device comparison tracked separately as M6. |
 | M3 | P1 | Maps | WAIT | After M2, audit offline search and fix GPS v3 provenance before acceptance; no patch without cancellation and manual-coordinate regressions. |
 | I1 | P1 | Intelligence | READY | Review local Qwen measured stage receipt separately from model install; kotlin fixture correctness first. |
 | I2 | P1 | Intelligence | WAIT | On compatible approved Android, validate downloaded model SHA and one real local answer; never count guide fallback. |
@@ -55,10 +55,39 @@ Early exit rules: zero financial spend, no separate Work/Codex tasks, no paid AP
 | F1 | P1 | Features | READY | Weather freshness, stale cache and seven scoped cases; no fabricated forecasts. |
 | F2 | P0 | Features | READY | Synthetic storage wrong-version/restore interruption tests; no personal records and full restore still gated. |
 | F3 | P2 | Features | READY | Check diary/gear date and unit conversions, recovering controlled drafts and accessibility. |
-| Q1 | P0 | Quality | ACTIVE | Independently validate the new safe JUnit receipt in a guarded controller, then run one scoped companion experiment. |
+| Q1 | P0 | Quality | DONE | Independently validate the new safe JUnit receipt in a guarded controller, then run one scoped companion experiment. |
 | Q2 | P1 | Quality | WAIT | After targeted map adjudication, execute JUnit/Lint on exact candidate, record full vs selected cases and machine logs separately. |
 | Q3 | P2 | Quality | READY | Validate archive bootstrap in clean supported host with pinned official input, ensure it never overwrites existing toolchains. |
 
 Do not run two workers on the same files or concurrently run heavy Gradle on a constrained single executor. A spare slot alone is not authorization or a reason to run a task.
 
-**Current deterministic run:** [50635402936](https://github.com/turrope13/DALVETER-test-builds/actions/runs/50635402936), controller `6c5382f17f63445a2b801917f8767986f59c4455`, independently gated by Actionlint 1.7.11, YAML policy assertions, 9/9 Bash syntax blocks, seven embedded Python sections and tested receipt logic. This is automatic verification, not a model-agent code review. No more workflows until actual result. 10 ready, 6 waiting on evidence, 2 work items share this one active run; six model slots gated, zero model agents dispatched.
+## Six permanent lanes · prepared additions and reserve
+
+| ID | Priority | Owner slot | State | Next action and acceptance |
+|---|---|---|---|---|
+| A4 | P1 | Architecture | READY | Inventory durable Kotlin test seams for route/SQLite clocks; acceptance: exact files and one reproducible host fixture without changing APIs. |
+| A5 | P1 | Architecture | READY | Compare tracked schema snapshots/migrations against current release base; acceptance: concrete migration gap or explicitly bounded clean result. |
+| A6 | P2 | Architecture | RESERVE | Count duplicate country/coordinate transforms; acceptance: evidence-backed ownership map, no refactor before pole/antimeridian controls. |
+| A7 | P2 | Architecture | RESERVE | Inventory one-time cache writes vs startup reads; require a trace before changes. |
+| D4 | P2 | Design | READY | Trace whether outlineVariant is the only cue on interactive fields/cards; confirm exact screen usages before proposing token change. |
+| D5 | P2 | Design | READY | Inventory 48 dp targets on source-backed navigation/filter controls; prioritize measurable 320 dp / 200% cases. |
+| D6 | P2 | Design | RESERVE | Compare design-branch glyphs against existing source/licences and inventory duplicated features. |
+| D7 | P2 | Design | RESERVE | Inspect reduced-motion behavior in prioritized flows against the Compose system setting; no animation additions until exercised. |
+| M4 | P1 | Maps | READY | Inventory focus/scroll/pointer consumers between toolbar and root; acceptance: evidence of ownership and callbacks, no workaround. |
+| M5 | P1 | Maps | READY | Audit cached map attribution rendering and exact offline import ownership separately from the input regression. |
+| M6 | P1 | Maps | RESERVE | Compare unmodified screen on authorized Android 35, tap via Android input, retain field evidence and exact viewport; needs approved usable runner. |
+| M7 | P2 | Maps | RESERVE | Cover high-latitude and antimeridian ring viewport edges with existing safe geodesy tests; no new dependencies. |
+| I4 | P2 | Intelligence | READY | Check offline catalog's empty vs stale UI paths and synthetic Cyrillic query behavior; isolate from model download. |
+| I5 | P1 | Intelligence | READY | Trace model cancel/restart state to stage receipts; acceptance: no stale progress after cancellation in a targeted fixture. |
+| I6 | P2 | Intelligence | RESERVE | Compare license and disk/RAM budgets for one offline candidate against verified Qwen receipt, no weights download. |
+| I7 | P2 | Intelligence | RESERVE | Check on-device prompt language and consent tests for coverage gaps using only synthetic text. |
+| F4 | P1 | Features | READY | Trace diary saved drafts across date rollover and process restart; acceptance: fixture preserves user entry and unit. |
+| F5 | P1 | Features | READY | Check cache expiry and timestamp diagnostics against local clock rollback in synthetic weather tests only. |
+| F6 | P2 | Features | RESERVE | Review trip reminder scheduling when permissions are denied using synthetic dates; no live notifications. |
+| F7 | P2 | Features | RESERVE | Check malformed gear checklist import rollback with disposable state, preserve release defaults. |
+| Q4 | P1 | Quality | READY | Compare test manifest against exact targeted job filters; acceptance: mechanically detect omitted/duplicate names. |
+| Q5 | P0 | Quality | READY | Confirm guard stages for free, disposable Android emulator without credentials or APK upload; do not activate unreviewed workflows. |
+| Q6 | P2 | Quality | RESERVE | Audit stale HTML/XML artifact detection across candidate matrix; hash exact source plus files with bounded sizes. |
+| Q7 | P2 | Quality | RESERVE | Review official-only retry policy for AGP/SDK availability; keep retry bounded and record first error. |
+
+Completed: M1 (2 PASS / 2 FAIL in V8), Q1 (exact receipt), D2 (source palette only). Active machine run: [50636936465](https://github.com/turrope13/DALVETER-test-builds/actions/runs/50636936465) (4285310500b5206a4ef6425d97d86a95969203bf), scoped to unmodified original tests and the target companion. **21 ready, 5 waiting, 12 reserve, 1 active machine task, 3 completed cycle entries.** No Work/Codex or model agent. Do not treat all 30 primary records as independently runnable. Keep heavy jobs sequential.
