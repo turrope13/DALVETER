@@ -28,11 +28,12 @@ class MapSettlementSearchNavigationTest {
         store.hasCompletedWelcome = true
         try {
             compose.setContent { DikoraApp() }
-            // A tab can be text or icon-only. Do not select the map screen's own Карта chip.
-            fun tab(name: String) = SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Tab) and
-                (hasText(name) or hasContentDescription(name))
-            await("home navigation", tab("Главная")).assertIsSelected()
-            val map = compose.onNode(tab("Карта"))
+            // The closed drawer still composes tabs; only the bottom bar has a Profile sibling.
+            fun bottomTab(name: String) = SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Tab) and
+                (hasText(name) or hasContentDescription(name)) and
+                hasAnySibling(hasText("Профиль") or hasContentDescription("Профиль"))
+            await("home navigation", bottomTab("Главная")).assertIsSelected()
+            val map = compose.onNode(bottomTab("Карта"))
             map.assertIsNotSelected().assertIsDisplayed().performTouchInput { click() }
             val search = hasContentDescription("Поиск населённого пункта")
             val button = await("map toolbar", search)

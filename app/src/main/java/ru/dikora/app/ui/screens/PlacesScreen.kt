@@ -657,6 +657,7 @@ fun PlacesScreen(
                                 gpsBusy = mapGpsBusy,
                                 onRequestCoordinates = ::requestOrCenterMapGps,
                                 onEnableOnline = { setOnlineMapEnabled(true) },
+                                onOpenOfflineMaps = { showMapCatalog = true },
                             )
                         }
                     } else Box(

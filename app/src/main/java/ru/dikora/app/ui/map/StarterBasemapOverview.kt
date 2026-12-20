@@ -13,6 +13,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -30,6 +31,7 @@ internal fun StarterBasemapOverview(
     gpsBusy: Boolean,
     onRequestCoordinates: () -> Unit,
     onEnableOnline: () -> Unit,
+    onOpenOfflineMaps: () -> Unit,
     foundPlace: BundledPlace? = null,
 ) {
     Card(modifier = Modifier.fillMaxWidth()) {
@@ -59,6 +61,10 @@ internal fun StarterBasemapOverview(
             }
             if (foundPlace != null) Text("Найдено: ${foundPlace.name}", style = MaterialTheme.typography.bodySmall)
             Text("Обзор · не для навигации · Natural Earth", style = MaterialTheme.typography.bodySmall)
+            OutlinedButton(
+                onClick = onOpenOfflineMaps,
+                modifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.touchTarget),
+            ) { Text("Открыть локальные карты") }
             MapOnlinePrivacyNotice()
             Button(onClick = onEnableOnline, modifier = Modifier.heightIn(min = DikoraTokens.touchTarget)) {
                 Text("Включить подробную онлайн-карту")
