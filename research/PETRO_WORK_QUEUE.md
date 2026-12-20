@@ -94,3 +94,5 @@ V9 finished: [50636936465](https://github.com/turrope13/DALVETER-test-builds/act
 
 Next scoped task: I5-R1 test-only draft of an old stream delta/terminal during a new worker's retry. See [native findings](reports/2026-12-20_PETRO_NATIVE_LANES_001.md). Historical run and quarantine states still apply.
 [Isolated candidate](https://github.com/turrope13/DALVETER/commit/bfb84df3167ecd9c4dd3714121621bf7dcd959f6); synthetic stale AI retry host check passed, exact weather boundary fixture still needs Android JVM test. Do not retry V9 unchanged; unmodified starter Android comparison and compact non-starter target checks are independent.
+
+Weather Robolectric 50644637059 final: [3/3 PASS](https://github.com/turrope13/DALVETER-test-builds/actions/runs/50644637059) on exact injected-clock suite. [Receipt](reports/2026-12-20_PETRO_NATIVE_LANES_001.md). This closes the isolated forecast receipt-time UI case, not real system-clock poll, general cache freshness or Android physical acceptance. Next independent gate: continuously mounted forecast on an authorized disposable Android guest with real wall-clock changes and poll evidence.
