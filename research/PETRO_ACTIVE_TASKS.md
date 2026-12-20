@@ -8,12 +8,14 @@
 
 Prior V8 completed: 2 PASS / 2 FAIL, original and root observer each split Default/Native. No app assumption beyond actual evidence. Latest [queue](PETRO_WORK_QUEUE.md).
 
-### Initial built-in dispatch snapshot
-| ID | Owner | Requested model and effort | First assignment status at launch |
+### Post-launch rolling assignments
+Latest [findings](reports/2026-12-20_PETRO_NATIVE_LANES_001.md). Initial A2/D4/M4/I5/F1/Q5 reports received, plus A4/D5/I4 reports. F1 and I5 still need tests to count as fully verified.
+
+| Task | Internal lane | Scope | Status at checkpoint |
 |---|---|---|---|
-| A2 | Architecture / architect62 | GPT-6.2 Astra Ultra | Running: Repository, GPS and screen-state ownership |
-| D4 | Design / designer62 | GPT-6.2 Astra Ultra | Running: Visual cues on interactive controls |
-| M4 | Maps / maps | GPT-6.2 Astra Ultra | Running: Input delivery and pointer consumers |
-| I5 | Intelligence / intelligence | GPT-6.2 Astra Ultra | Running: Cancellation/restart and stale inference receipts |
-| F1 | Features / product | GPT-6.2 Astra Ultra | Running: Weather cache freshness and clock rollback |
-| Q5 | Quality / quality | GPT-6.2 Astra Ultra | Running: Free Android 35 touch-test prerequisites |
+| A6 | architect62 | Antimeridian ownership and existing route/map tests | Handoff issued; see live session |
+| D6 | designer62 | Provenance and purpose of existing graphics | Handoff issued; see live session |
+| M5 | maps | Offline import versus rendered pixels and credits | Handoff issued; see live session |
+| I5-R1 | intelligence | Draft isolated late-event cancellation test | Handoff issued; see live session |
+| F5 | product | Draft clock rollback at exact forecast receipt time | Handoff issued; see live session |
+| Q4 | quality | Cross-check exact V9 JUnit selectors and fail-closed policy | Handoff issued; see live session |
