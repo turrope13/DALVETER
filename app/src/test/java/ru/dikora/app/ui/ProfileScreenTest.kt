@@ -1,17 +1,26 @@
 package ru.dikora.app.ui
 
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.unit.Density
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -55,6 +64,30 @@ class ProfileScreenTest {
         compose.runOnIdle {
             assertEquals(listOf("profile", "settings", "offline", "backup"), opened)
         }
+    }
+
+    @Test
+    @Config(qualifiers = "w320dp-h470dp-port-mdpi")
+    fun backupCenterDisclosesPersonalGpsExclusionBeforeCreateAtLargeFont() {
+        compose.setContent {
+            val current = LocalDensity.current
+            CompositionLocalProvider(LocalDensity provides Density(current.density, fontScale = 2f)) {
+                DikoraTheme(darkTheme = false) { BackupCenterScreen(onBack = {}) }
+            }
+        }
+
+        val warning = compose.onNodeWithText(
+            "Личные GPS‑треки в этот архив не входят. Экспортируйте точки нужных треков в GPX и проверьте файлы."
+        ).performScrollTo().assertIsDisplayed()
+        val action = compose.onNodeWithText("Создать копию")
+        assertTrue(warning.getUnclippedBoundsInRoot().bottom <= action.getUnclippedBoundsInRoot().top)
+
+        val layouts = mutableListOf<TextLayoutResult>()
+        warning.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { action ->
+            assertTrue(action(layouts))
+        }
+        assertTrue("GPX disclosure must wrap rather than clip at 200%", layouts.isNotEmpty() &&
+            layouts.none { it.hasVisualOverflow })
     }
 
     @Test

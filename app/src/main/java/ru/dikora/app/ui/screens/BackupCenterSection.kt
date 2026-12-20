@@ -196,6 +196,11 @@ internal fun BackupCenterSection() {
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Text(
+                "Личные GPS‑треки в этот архив не входят. Экспортируйте точки нужных треков в GPX и проверьте файлы.",
+                style = MaterialTheme.typography.bodyMedium,
+                fontWeight = FontWeight.Medium
+            )
+            Text(
                 "Храните архив в защищённом месте. В нём могут быть координаты, контакты, заметки и фотографии. Место сохранения выбираете вы.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
