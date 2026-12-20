@@ -1,0 +1,3 @@
+# Android smoke identity — hold for caller migration
+
+Base `d955c7f34f3ab13eed70a466cac9f8dd064603ad`. Exact inert patch `f4416ef9809078d068c42246472ad9f8a710c5a3` retained outside sources. Two synthetic REDs on baseline reproduce the wrong app selector and wrong launcher component for .acceptancepilot. Patched exact checkout: 14/14 Python tests passed, with no adb/emulator. Existing workflow caller at .github/workflows/dalveter-emulator-smoke.yml:98 still needs validated APK and apkanalyzer flags before integration. Actual installed APK identity, native run and emulator acceptance NOT RUN. No workflow activation or changes to main accompany this preservation.

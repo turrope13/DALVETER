@@ -1,0 +1,311 @@
+diff --git a/scripts/ci/emulator_smoke.py b/scripts/ci/emulator_smoke.py
+--- a/scripts/ci/emulator_smoke.py
++++ b/scripts/ci/emulator_smoke.py
+@@ -1,16 +1,81 @@
+ #!/usr/bin/env python3
+ """Android emulator smoke: real UI evidence, never a substitute for device acceptance."""
++import argparse
+ import json
+ import re
+ import subprocess
+ import time
+ import xml.etree.ElementTree as ET
+ from pathlib import Path
++from typing import NamedTuple
+ 
+-PACKAGE = "ru.dikora.app"
++NAMESPACE = "ru.dikora.app"
++MAIN_ACTION = "android.intent.action.MAIN"
++LAUNCHER_CATEGORY = "android.intent.category.LAUNCHER"
++ANDROID = "{http://schemas.android.com/apk/res/android}"
+ OUT = Path("emulator-evidence")
+ PNG = b"\x89PNG\r\n\x1a\n"
+ 
++
++class SmokeTarget(NamedTuple):
++    package: str
++    component: str
++
++
++TARGET: SmokeTarget | None = None
++
++
++def target():
++    if TARGET is None:
++        raise RuntimeError("Validate the installed DALVETER APK before running the smoke")
++    return TARGET
++
++
++def apk_target(apk, apkanalyzer):
++    if not apk.is_file() or not apkanalyzer.is_file():
++        raise ValueError("Both --apk and --apkanalyzer must identify files")
++    xml = subprocess.check_output(
++        [str(apkanalyzer.resolve()), "manifest", "print", str(apk.resolve())], timeout=30
++    )
++    manifest = ET.fromstring(xml)
++    package = manifest.get("package", "")
++    if manifest.tag != "manifest" or not re.fullmatch(
++        re.escape(NAMESPACE) + r"(?:\.[A-Za-z][A-Za-z0-9_]*)*", package
++    ):
++        raise ValueError("APK is not a DALVETER variant")
++    application = manifest.find("application")
++    if application is None or application.get(ANDROID + "enabled") == "false":
++        raise ValueError("APK has no enabled application")
++    launchers = [
++        node for node in application
++        if node.tag in ("activity", "activity-alias") and node.get(ANDROID + "enabled") != "false"
++        and any(
++            MAIN_ACTION in {item.get(ANDROID + "name") for item in intent.findall("action")}
++            and LAUNCHER_CATEGORY in {item.get(ANDROID + "name") for item in intent.findall("category")}
++            for intent in node.findall("intent-filter")
++        )
++    ]
++    if len(launchers) != 1 or launchers[0].tag != "activity" or launchers[0].get(ANDROID + "exported") != "true":
++        raise ValueError("APK must declare exactly one exported DALVETER launcher activity")
++    name = launchers[0].get(ANDROID + "name", "")
++    if name.startswith("."):
++        name = package + name
++    if name != NAMESPACE + ".MainActivity":
++        raise ValueError("APK launcher class does not match the DALVETER namespace")
++    return SmokeTarget(package, f"{package}/{name}")
++
++
++def verify_installed_target(expected):
++    output = adb(
++        "shell", "cmd", "package", "resolve-activity", "--brief",
++        "-a", MAIN_ACTION, "-c", LAUNCHER_CATEGORY, "-p", expected.package,
++    ).decode("utf-8").strip().splitlines()
++    package, _, name = (output[-1] if output else "").strip().partition("/")
++    if name.startswith("."):
++        name = package + name
++    if package != expected.package or f"{package}/{name}" != expected.component:
++        raise AssertionError("Installed launcher does not match the DALVETER APK manifest")
++
+ def adb(*args, timeout=30):
+     return subprocess.check_output(["adb", *args], timeout=timeout)
+ 
+@@ -24,16 +89,16 @@
+     return root
+ 
+ def labels(root):
+-    return {v for node in root.iter("node") if node.get("package") == PACKAGE
++    return {v for node in root.iter("node") if node.get("package") == target().package
+             for v in (node.get("text"), node.get("content-desc")) if v}
+ 
+ def point(root, label):
+     parents = {child: parent for parent in root.iter() for child in parent}
+     matches = set()
+     for node in root.iter("node"):
+-        if node.get("package") != PACKAGE or label not in (node.get("text"), node.get("content-desc")):
++        if node.get("package") != target().package or label not in (node.get("text"), node.get("content-desc")):
+             continue
+-        while node is not None and node.get("package") == PACKAGE:
++        while node is not None and node.get("package") == target().package:
+             if node.get("clickable") == "true" and node.get("enabled") == "true":
+                 bounds = re.fullmatch(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", node.get("bounds", ""))
+                 if bounds:
+@@ -83,7 +148,7 @@
+ def theme(root, enabled):
+     expected = "Включена" if enabled else "Выключена"
+     for node in root.iter("node"):
+-        if node.get("package") != PACKAGE:
++        if node.get("package") != target().package:
+             continue
+         if node.get("checkable") == "true" and node.get("checked") == str(enabled).lower():
+             values = labels(node)
+@@ -103,7 +168,7 @@
+ 
+ 
+ def navigate_home():
+-    adb("shell", "am", "force-stop", PACKAGE)
++    adb("shell", "am", "force-stop", target().package)
+     launch()
+     return wait_for(home)
+ 
+@@ -130,10 +195,9 @@
+         )
+ 
+ def launch():
+-    adb("shell", "am", "start", "-W", "-n", PACKAGE + "/.MainActivity")
++    adb("shell", "am", "start", "-W", "-n", target().component)
+ 
+-def main():
+-    OUT.mkdir(exist_ok=True)
++def run_ui_smoke():
+     results = {}
+     def check(name, root):
+         capture(name, root)
+@@ -147,14 +211,14 @@
+         check("01-welcome", root)
+         tap(guest)
+         check("02-home", wait_for(home))
+-        adb("shell", "am", "force-stop", PACKAGE)
++        adb("shell", "am", "force-stop", target().package)
+         launch()
+         check("03-home-restart", wait_for(home))
+         tap("Профиль")
+         check("04-profile-light", wait_for(lambda tree: theme(tree, False)))
+         tap("Тёмная тема")
+         check("05-profile-dark", wait_for(lambda tree: theme(tree, True)))
+-        adb("shell", "am", "force-stop", PACKAGE)
++        adb("shell", "am", "force-stop", target().package)
+         launch()
+         wait_for(home)
+         tap("Профиль")
+@@ -185,7 +249,7 @@
+         for name, args in (
+             ("failure.png", ("exec-out", "screencap", "-p")),
+             ("failure-activity.txt", ("shell", "dumpsys", "activity", "activities")),
+-            ("failure-process.txt", ("shell", "pidof", PACKAGE)),
++            ("failure-process.txt", ("shell", "pidof", target().package)),
+             ("failure-crash.txt", ("logcat", "-d", "-b", "crash", "-t", "200")),
+         ):
+             try:
+@@ -200,5 +264,19 @@
+             pass
+         raise
+ 
++def main(argv=None):
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--apk", required=True, type=Path, help="APK just installed on a clean emulator")
++    parser.add_argument("--apkanalyzer", required=True, type=Path, help="SDK command-line apkanalyzer")
++    args = parser.parse_args(argv)
++    expected = apk_target(args.apk, args.apkanalyzer)
++    verify_installed_target(expected)
++    global TARGET
++    TARGET = expected
++    OUT.mkdir(exist_ok=True)
++    (OUT / "smoke-target.json").write_text(json.dumps(expected._asdict(), indent=2), encoding="utf-8")
++    run_ui_smoke()
++
++
+ if __name__ == "__main__":
+     main()
+diff --git a/scripts/ci/test_emulator_smoke.py b/scripts/ci/test_emulator_smoke.py
+--- a/scripts/ci/test_emulator_smoke.py
++++ b/scripts/ci/test_emulator_smoke.py
+@@ -1,4 +1,10 @@
++import json
++from pathlib import Path
++import tempfile
+ import unittest
++from unittest.mock import patch
++
++import emulator_smoke as smoke
+ import xml.etree.ElementTree as ET
+ from emulator_smoke import point, labels, home, theme, has_destination, knowledge_destination
+ 
+@@ -6,6 +12,12 @@
+     return ET.fromstring("<hierarchy>" + body + "</hierarchy>")
+ 
+ class SmokeSelectorTests(unittest.TestCase):
++    def setUp(self):
++        target = smoke.SmokeTarget("ru.dikora.app", "ru.dikora.app/ru.dikora.app.MainActivity")
++        state = patch.object(smoke, "TARGET", target)
++        state.start()
++        self.addCleanup(state.stop)
++
+     def test_clickable_parent(self):
+         root = tree('<node package="ru.dikora.app" clickable="true" enabled="true" bounds="[10,20][30,60]"><node package="ru.dikora.app" text="Профиль"/></node>')
+         self.assertEqual(point(root, "Профиль"), (20, 40))
+@@ -46,12 +58,6 @@
+ 
+ class SmokeOfflineTests(unittest.TestCase):
+     def run_offline(self, settings, ticks):
+-        import json
+-        import tempfile
+-        from pathlib import Path
+-        from unittest.mock import patch
+-        import emulator_smoke as smoke
+-
+         def adb(*args, **kwargs):
+             return settings[args[-1]] if args[1:3] == ("settings", "get") else b""
+ 
+@@ -77,3 +83,87 @@
+         self.assertEqual(self.run_offline(settings, [0, 1]), {
+             "confirmed": True, "airplane_mode_on": "1", "wifi_on": "0", "mobile_data": "0"
+         })
++
++class SmokeIdentityTests(unittest.TestCase):
++    PACKAGE = "ru.dikora.app.acceptancepilot"
++    CLASS = "ru.dikora.app.MainActivity"
++    COMPONENT = PACKAGE + "/" + CLASS
++
++    def setUp(self):
++        folder = tempfile.TemporaryDirectory()
++        self.addCleanup(folder.cleanup)
++        self.directory = Path(folder.name)
++        self.apk = self.directory / "fixture.apk"
++        self.apk.touch()
++        self.analyzer = self.directory / "apkanalyzer"
++        self.analyzer.touch()
++
++    def manifest(self, package=None, name=None):
++        package = self.PACKAGE if package is None else package
++        name = self.CLASS if name is None else name
++        return f"""<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="{package}">
++          <application><activity android:name="{name}" android:exported="true">
++            <intent-filter><action android:name="android.intent.action.MAIN"/>
++            <category android:name="android.intent.category.LAUNCHER"/></intent-filter>
++          </activity></application>
++        </manifest>""".encode()
++
++    def test_selects_installed_app_and_launches_exact_class(self):
++        ui = tree(f'<node package="ru.dikora.app" text="Приманка"/>'
++                  f'<node package="{self.PACKAGE}" clickable="true" enabled="true" bounds="[10,20][30,60]">'
++                  f'<node package="{self.PACKAGE}" text="Профиль"/></node>')
++
++        def smoke_entry():
++            self.assertEqual({"Профиль"}, labels(ui))
++            self.assertEqual((20, 40), point(ui, "Профиль"))
++            smoke.launch()
++
++        evidence = self.directory / "evidence"
++        with patch.object(smoke, "TARGET", None), patch.object(smoke, "OUT", evidence), \
++             patch.object(smoke.subprocess, "check_output", return_value=self.manifest()) as analyzer, \
++             patch.object(smoke, "adb", return_value=f"priority=0\n{self.COMPONENT}\n".encode()) as adb, \
++             patch.object(smoke, "run_ui_smoke", side_effect=smoke_entry):
++            smoke.main(["--apk", str(self.apk), "--apkanalyzer", str(self.analyzer)])
++        analyzer.assert_called_once_with(
++            [str(self.analyzer), "manifest", "print", str(self.apk)], timeout=30
++        )
++        self.assertEqual(adb.call_count, 2)
++        self.assertEqual(adb.call_args_list[0].args, (
++            "shell", "cmd", "package", "resolve-activity", "--brief",
++            "-a", "android.intent.action.MAIN", "-c", "android.intent.category.LAUNCHER",
++            "-p", self.PACKAGE,
++        ))
++        self.assertEqual(adb.call_args_list[1].args, ("shell", "am", "start", "-W", "-n", self.COMPONENT))
++        self.assertEqual(
++            json.loads((evidence / "smoke-target.json").read_text()),
++            {"package": self.PACKAGE, "component": self.COMPONENT},
++        )
++
++    def test_wrong_installed_package_or_component_is_rejected_before_ui(self):
++        for resolved in ("ru.dikora.app/.MainActivity", self.PACKAGE + "/.MainActivity", "No activity found"):
++            with self.subTest(resolved=resolved):
++                with patch.object(smoke.subprocess, "check_output", return_value=self.manifest()), \
++                     patch.object(smoke, "adb", return_value=resolved.encode()) as adb, \
++                     patch.object(smoke, "run_ui_smoke") as ui:
++                    with self.assertRaisesRegex(AssertionError, "Installed launcher does not match"):
++                        smoke.main(["--apk", str(self.apk), "--apkanalyzer", str(self.analyzer)])
++                adb.assert_called_once()
++                ui.assert_not_called()
++
++    def test_legacy_relative_launcher_only_when_package_matches_namespace(self):
++        manifest = self.manifest(package="ru.dikora.app", name=".MainActivity")
++        with patch.object(smoke.subprocess, "check_output", return_value=manifest):
++            legacy = smoke.apk_target(self.apk, self.analyzer)
++        self.assertEqual(legacy.component, "ru.dikora.app/ru.dikora.app.MainActivity")
++        with patch.object(smoke, "adb", return_value=b"ru.dikora.app/.MainActivity\n"):
++            smoke.verify_installed_target(legacy)
++
++    def test_manifest_validation_rejects_foreign_or_noncanonical_launchers(self):
++        for manifest in (self.manifest(package="org.example.app"),
++                         self.manifest(name=".MainActivity"),
++                         self.manifest(name="ru.dikora.app.OtherActivity"),
++                         self.manifest().replace(b"android:exported=\"true\"", b"android:exported=\"false\"")):
++            with self.subTest(manifest=manifest):
++                with patch.object(smoke.subprocess, "check_output", return_value=manifest):
++                    with self.assertRaises(ValueError):
++                        smoke.apk_target(self.apk, self.analyzer)
