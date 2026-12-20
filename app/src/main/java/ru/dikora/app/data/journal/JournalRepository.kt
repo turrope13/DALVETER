@@ -33,7 +33,8 @@ data class JournalReadSnapshot(val outings: List<OutingEntity>, val events: List
 class JournalRepository(
     private val database: JournalDatabase,
     private val photoStore: JournalPhotoStore,
-    private val placeVisitStore: PlaceVisitStore? = null
+    private val placeVisitStore: PlaceVisitStore? = null,
+    private val completionClockMillis: () -> Long = System::currentTimeMillis
 ) {
     private val dao = database.journalDao()
 
@@ -146,14 +147,19 @@ class JournalRepository(
         database.withTransaction {
             val outing = requireNotNull(dao.getOuting(id)) { "Выезд не найден." }
             check(outing.status != OutingStatus.COMPLETED) { "Выезд уже завершён." }
+            val now = completionClockMillis()
+            check(now >= outing.startedAt) {
+                "Выезд нельзя завершить раньше его начала. Проверь дату начала и часы устройства."
+            }
+            val revision = nextUpdatedAt(outing.updatedAt, now)
+            // Reconciliation can write SharedPreferences outside the Room transaction.
             reconcilePlaceLinkIfReadable(id, outing.updatedAt)
-            val now = System.currentTimeMillis()
             dao.updateOuting(
                 outing.copy(
                     status = OutingStatus.COMPLETED,
                     completedAt = now,
                     finalComment = finalComment.cleanOrNull(),
-                    updatedAt = nextUpdatedAt(outing.updatedAt),
+                    updatedAt = revision,
                     openSlot = null
                 )
             )
@@ -339,9 +345,9 @@ class JournalRepository(
         }
     }
 
-    private fun nextUpdatedAt(previous: Long): Long {
+    private fun nextUpdatedAt(previous: Long, now: Long = System.currentTimeMillis()): Long {
         check(previous < Long.MAX_VALUE) { "Версия записи исчерпана; изменение не сохранено." }
-        return maxOf(System.currentTimeMillis(), previous + 1L)
+        return maxOf(now, previous + 1L)
     }
 
     private suspend fun copyPhotos(uris: List<Uri>, completed: MutableList<StoredJournalPhoto>) {

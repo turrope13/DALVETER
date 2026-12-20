@@ -162,6 +162,48 @@ class JournalRepositoryTest {
     }
 
     @Test
+    fun earlyCompletionPreservesRoomAndPendingPlaceLinkUntilExactStart() = runBlocking {
+        var now = 1_999L
+        repository = JournalRepository(database, photoStore, placeVisitStore) { now }
+        val created = repository.startOuting(OutingKind.FISHING, "Выезд", 2_000L, null, null, "lake")
+        val dao = database.journalDao()
+        val before = created.copy(updatedAt = 9_000L)
+        dao.updateOuting(before)
+        // Model a link staged for an uncommitted Room revision. Reconciliation would discard it.
+        assertEquals(ru.dikora.app.data.PlaceVisitMutationResult.Updated,
+            placeVisitStore.prepareChange(before.id, before.updatedAt, before.updatedAt + 1, "river"))
+        val prefs = context.getSharedPreferences(PlaceVisitStore.PREFERENCES_NAME, Context.MODE_PRIVATE)
+        val beforePrefs = prefs.all.toMap()
+
+        val failure = runCatching { repository.completeOuting(before.id, " Итог ") }.exceptionOrNull()
+        assertTrue(failure is IllegalStateException)
+        assertEquals("Выезд нельзя завершить раньше его начала. Проверь дату начала и часы устройства.", failure?.message)
+        assertEquals(before, dao.getOuting(before.id))
+        assertEquals(beforePrefs, prefs.all)
+
+        now = before.startedAt
+        repository.completeOuting(before.id, " Итог ")
+        assertEquals(before.copy(status = OutingStatus.COMPLETED, completedAt = now, finalComment = "Итог",
+            updatedAt = 9_001L, openSlot = null), dao.getOuting(before.id))
+        val links = (placeVisitStore.load() as PlaceVisitLoadResult.Success).links
+        assertTrue(links.none { it.outingId == before.id && it.pendingUpdatedAt != null })
+        assertEquals("lake", placeVisitStore.effectivePlaceId(links, before.id, 9_001L))
+    }
+
+    @Test
+    fun completionUsesWallTimeForManuallyBackdatedOutingNotFutureRevision() = runBlocking {
+        val now = 3_000L
+        repository = JournalRepository(database, photoStore, placeVisitStore) { now }
+        val created = repository.startOuting(OutingKind.FISHING, "Выезд", 1_000L, null, null)
+        val dao = database.journalDao()
+        val before = created.copy(updatedAt = 8_000L)
+        dao.updateOuting(before)
+        repository.completeOuting(before.id, null)
+        assertEquals(before.copy(status = OutingStatus.COMPLETED, completedAt = now,
+            updatedAt = 8_001L, openSlot = null), dao.getOuting(before.id))
+    }
+
+    @Test
     fun statusChangesKeepOutingVersionIncreasingAfterClockMovesBack() = runBlocking {
         val created = repository.startOuting(OutingKind.FISHING, "Выезд", 100, null, null)
         val futureVersion = System.currentTimeMillis() + 86_400_000L
