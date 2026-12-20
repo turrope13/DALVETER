@@ -27,3 +27,14 @@ Scope for source findings: app `ed784c6ff2164fb2b71a389e2204cfd53e230801` unless
 - Q4 / quality: Cross-check exact V9 JUnit selectors and fail-closed policy
 
 Independent follow-up priorities: emulator gate on unchanged Android app, compact map targets, validate draft regressions before production changes. No runtime proof inferred from read-only audits.
+
+### Additional reviewed handoffs and saved code
+- **Architecture:** Journal wall-clock rollback can persist a negative duration. Reviewed potential validation before the independent queued place-link repair. Startup timing plan separates first open/legacy import from first real Room read.
+- **Design:** Six original WebPs checked by size/blob. Compact map layout forecasts compass/GPS overlap; proposed TopStart + 48dp candidate, not applied. Offline Mapsforge animation assessment and explicit Android acceptance scenarios, not runtime proof.
+- **Maps:** Three bundled Chukotka map binaries independently match pins. Import success and attribution do not establish rendered pixels. Verified existing smoke mismatch and specified single physical API35 tap; proposed z8 polar/seam geometry test.
+- **Intelligence:** Drafted deterministic stale emitter test; passed in host run. Offline catalogue transitions, consent-history gap and historic Qwen evidence were reviewed. Neither a native model nor Android ran.
+- **Features:** Weather exact boundary test drafted. Observed potential fail-open parsing of malformed gear membership on an internal restore path; public restore remains off. Proposed disposable preservation regression.
+- **Quality:** Exact V9 manifest verified; proposed strict header/stale cases and retriable transport policy. Independently reviewed both regression drafts: previous assertions unchanged; Chat covers late closed-emitter events, not every deeper guard; weather checks semantic state at injected boundary.
+
+### Candidate proof
+[Two tests on isolated branch](https://github.com/turrope13/DALVETER/commit/bfb84df3167ecd9c4dd3714121621bf7dcd959f6); only test Kotlin sources changed from ed784c6. Weather assertion formatting amended after independent review. Host check ran at `7489aa06a8d7b825925ca9cf0f9dede6851e0427`: verified exact source Git blobs before execution, checked Kotlin 2.0.21 release ZIP against the publisher SHA-256, ran `bash scripts/local/check-integrated-engines.sh` (exit 0) in a temp workspace. AI host suite 445 PASS, including the new cancelled-stream test; intelligence host suite 925 PASS; total 1370 PASS. The final candidate `bfb84df3167ecd9c4dd3714121621bf7dcd959f6` changes only indentation in the separate weather test; host test inputs are unchanged. Weather Robolectric, device acceptance and real Qwen inference are **NOT RUN**. No release or main update.

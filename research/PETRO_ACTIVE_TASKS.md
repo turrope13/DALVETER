@@ -19,3 +19,5 @@ Latest [findings](reports/2026-12-20_PETRO_NATIVE_LANES_001.md). Initial A2/D4/M
 | I5-R1 | intelligence | Draft isolated late-event cancellation test | Handoff issued; see live session |
 | F5 | product | Draft clock rollback at exact forecast receipt time | Handoff issued; see live session |
 | Q4 | quality | Cross-check exact V9 JUnit selectors and fail-closed policy | Handoff issued; see live session |
+
+[Saved test-only candidate](https://github.com/turrope13/DALVETER/commit/bfb84df3167ecd9c4dd3714121621bf7dcd959f6); host suites 1370 PASS, weather Robolectric and Android emulator/device not run. Additional lane reports and proposals are [durable](reports/2026-12-20_PETRO_NATIVE_LANES_001.md). Initial snapshots above are historical; continue independent handoffs from the live session while available, and restore from this checkpoint if the session ends.
