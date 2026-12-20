@@ -26,3 +26,24 @@ Started 2026-12-20 12:41:57 UTC / 15:41:57 MSK. **Work in progress; not a new An
 
 ## Staging
 One cloud builder owns all heavyweight local tasks. Runtime order: fresh dependency warming with TLS on → verified SDK JARs and clean exact worktree → two map methods + fresh JUnit → candidate-by-candidate → full JVM and Lint → native/device and test APK if gates pass. No APK, no test result claimed for unresolved stages. Standard hosted public GitHub Actions fallback only after review of exact workflow, actionlint, and source/tree gate. Historical CI [50462183788](https://github.com/turrope13/DALVETER/actions/runs/50462183788) is a different SHA, and its Actions cache is not downloaded as a local build artifact. Codespaces paused until a verified free quota.
+
+## Verified target inventory (selection, not execution)
+
+| Group | Exact checkout / run expectation | Status at this checkpoint |
+|---|---|---|
+| A JVM | `:app:testDebugUnitTest`; 346 declared Kotlin/Java `*Test` classes, 1,801 textual `@Test` annotations, not a result count. | Not yet executed. |
+| B Lint | `:app:lintDebug`; save fresh Lint XML and separate return code. | Not yet executed. |
+| C Robolectric | 191 of the classified test classes, including one Java test file. Count cases in A, not twice. | SDK dependencies not certified yet. |
+| D Compose | 90 classes with Robolectric and Compose test rule. The 5 isolation classes in established CI contain 13 textual `@Test` annotations; not the full Compose set. | Not yet executed. |
+| E Local aggregate | Read `scripts/local/check-all.sh`; 105 local bash check scripts plus independent Python and shell checks. Execute remaining independent steps if `set -e` stopped the aggregate. | Aggregate not yet executed. |
+| F Python/static | Independent discovery in scripts/local, scripts/lab, scripts/ci, scripts/qa/tests, scripts/knowledge, research, plus direct CLI test files (not discovered by unittest). | Four fresh host checks above; rest not certified. |
+| G Kotlin/JVM host | Actual project check scripts and independent `research/run_expanded_host.py` groups, not Android parity. | Not yet executed. |
+| H Native | Exact host C++ inference policy and native policy probe under ASan/UBSan separately from Android JNI runtime. | Not yet executed. |
+| I Quality/provenance | Source registry and upstream fixture integrity checked as above. Actionlint/Zizmor/language linters report separately with version/exit; missing tools are not passes. | Partial source inventory only. |
+| J Practical Android | API35 AVD, exact disposable debug APK, and separately `:app:connectedDebugAndroidTest` (`ExportImageDeviceCodecTest`, two methods, not run by the older AVD smoke). | BLOCKED pending environment, map/source gates, and separate smoke harness bug below. |
+
+Separate CLI-only Python tests, because `unittest discover` does not select them: `test_kotlin_test_val_names.py`, `test_llama_backend_contract.py`, `test_map_wrap_contract.py`, `test_route_gpx_sax.py`, `test_super_lab_contract.py`, `test_superlab_ci_dedupe.py`. Coordinate oracles explicitly need Kotlin and the lock-specified GeographicLib. The alternative `scripts/diagnostic/test.sh` selects Kotlin source, omits the Java Robolectric `MapsforgeSyntheticRasterTest` and does not create full JUnit XML; never use its result as A–D.
+
+**Discovered practical-test mismatch:** `app/build.gradle.kts` on d955 gives debug applicationId `ru.dikora.app.acceptancepilot` while the activity class uses namespace `ru.dikora.app`. Existing `scripts/ci/emulator_smoke.py` hardcodes the old ID for UI matching, launcher and force-stop; it cannot establish that the exact APK was exercised. A standalone fixture pair covering both the wrong-package filter and the distinct launcher component was prepared; **RED not yet run** at this checkpoint, production untouched. Validate APK package and resolved launcher separately on a future fix; do not strip the diagnostic suffix and accidentally hit a previously installed app.
+
+**Result adjudication:** collect each new shard XML before the next, record exact Git tree, UTC interval, actual exit/filters and XML digests; skip/out-of-date/cache/blocked do not count as executed. Use canonical case IDs (test variant, FQCN, testcase name with parameter/API) to deduplicate. A contains C and D; native/Python/host/AVD receipts get separate totals. Earlier failure + later success is a discrepancy, not an unconditional pass.
