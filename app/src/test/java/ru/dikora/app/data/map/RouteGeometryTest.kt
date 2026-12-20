@@ -43,4 +43,26 @@ class RouteGeometryTest {
         assertEquals(stops.drop(1).map { it.id } + stops.first().id, route.segments.map { it.toId })
         assertNotNull(route.completeMeters)
     }
+    @Test fun gpxExportKeepsDistinctDatelineStopsWithoutMutatingSource() {
+        val latitude = 65.125
+        val stops = mutableListOf(
+            RouteStop("stop-z-positive", "Яр & берег", PlaceCoordinates(latitude, 180.0)),
+            RouteStop("stop-a-negative", "Бухта <мыс>", PlaceCoordinates(latitude, -180.0)),
+        )
+        val bytes = encodeRouteGpx("Две точки на антимеридиане", stops, returnToStart = false)
+        val serializedLongitudes = Regex("<rtept\\b[^>]*\\blon=\"([^\"]+)\"")
+            .findAll(bytes.decodeToString()).map { it.groupValues[1] }.toList()
+        assertEquals(listOf("-180", "-180"), serializedLongitudes)
+
+        val decoded = decodeRouteGpx(bytes)
+        assertFalse(decoded.fromTrack)
+        assertFalse(decoded.returnToStart)
+        assertEquals(listOf(
+            GpxRoutePoint("Яр & берег", PlaceCoordinates(latitude, -180.0)),
+            GpxRoutePoint("Бухта <мыс>", PlaceCoordinates(latitude, -180.0)),
+        ), decoded.points)
+
+        assertEquals(listOf("stop-z-positive", "stop-a-negative"), stops.map { it.id })
+        assertEquals(listOf(180.0, -180.0), stops.map { it.coordinates?.longitude })
+    }
 }
