@@ -66,7 +66,7 @@ Do not run two workers on the same files or concurrently run heavy Gradle on a c
 | ID | Priority | Owner slot | State | Next action and acceptance |
 |---|---|---|---|---|
 | A4 | P1 | Architecture | READY | Inventory durable Kotlin test seams for route/SQLite clocks; acceptance: exact files and one reproducible host fixture without changing APIs. |
-| A5 | P1 | Architecture | READY | Compare tracked schema snapshots/migrations against current release base; acceptance: concrete migration gap or explicitly bounded clean result. |
+| A5 | P1 | Architecture | DONE | Compare tracked schema snapshots/migrations against current release base; acceptance: concrete migration gap or explicitly bounded clean result. |
 | A6 | P2 | Architecture | RESERVE | Count duplicate country/coordinate transforms; acceptance: evidence-backed ownership map, no refactor before pole/antimeridian controls. |
 | A7 | P2 | Architecture | RESERVE | Inventory one-time cache writes vs startup reads; require a trace before changes. |
 | D4 | P2 | Design | READY | Trace whether outlineVariant is the only cue on interactive fields/cards; confirm exact screen usages before proposing token change. |
@@ -90,4 +90,4 @@ Do not run two workers on the same files or concurrently run heavy Gradle on a c
 | Q6 | P2 | Quality | RESERVE | Audit stale HTML/XML artifact detection across candidate matrix; hash exact source plus files with bounded sizes. |
 | Q7 | P2 | Quality | RESERVE | Review official-only retry policy for AGP/SDK availability; keep retry bounded and record first error. |
 
-Completed: M1 (2 PASS / 2 FAIL in V8), Q1 (exact receipt), D2 (source palette only). Active machine run: [50636936465](https://github.com/turrope13/DALVETER-test-builds/actions/runs/50636936465) (4285310500b5206a4ef6425d97d86a95969203bf), scoped to unmodified original tests and the target companion. **21 ready, 5 waiting, 12 reserve, 1 active machine task, 3 completed cycle entries.** No Work/Codex or model agent. Do not treat all 30 primary records as independently runnable. Keep heavy jobs sequential.
+Completed: M1 (2 PASS / 2 FAIL in V8), Q1 (exact receipt), D2 (source palette only). Active machine run: [50636936465](https://github.com/turrope13/DALVETER-test-builds/actions/runs/50636936465) (4285310500b5206a4ef6425d97d86a95969203bf), scoped to unmodified original tests and the target companion. **20 ready, 5 waiting, 12 reserve, 1 active machine task, 4 completed cycle entries.** No Work/Codex or model agent. Do not treat all 30 primary records as independently runnable. Keep heavy jobs sequential.

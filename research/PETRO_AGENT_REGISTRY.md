@@ -4,12 +4,12 @@ Updated 2026-12-20. Six internal slots historically available besides the root, 
 
 | Role | Current assignment | Primary queue | Reserve and explicit exit |
 |---|---|---|---|
-| Architecture | Unstaffed; no model requested | A1–A3 | Review cache replay and isolated source inputs; exit on exact source and reproducible results. |
-| Design | Unstaffed; no model requested | D1–D3 | Check accessibility with existing resources; exit on retained navigation and visual acceptance. |
-| Maps | Unstaffed; no model requested | M1–M3 | Offline catalog and GPS path; exit on reproducible input evidence, not a graphics switch. |
-| Intelligence | Unstaffed; no model requested | I1–I3 | Improve offline reading/support; exit on sourced, fast, privacy-preserving results. |
-| Features | Unstaffed; no model requested | F1–F3 | Track data integrity; exit on concrete, tested field use. |
-| Quality | Unstaffed; no model requested | Q1–Q3 | Mechanical checks and reproducible toolchain; exit on fresh receipts and independent review. |
+| Architecture | Unstaffed; no model requested | A1–A5; reserve A6–A7 | Review cache replay and isolated source inputs; exit on exact source and reproducible results. |
+| Design | Unstaffed; no model requested | D1–D5; reserve D6–D7 | Check accessibility with existing resources; exit on retained navigation and visual acceptance. |
+| Maps | Unstaffed; no model requested | M1–M5; reserve M6–M7 | Offline catalog and GPS path; exit on reproducible input evidence, not a graphics switch. |
+| Intelligence | Unstaffed; no model requested | I1–I5; reserve I6–I7 | Improve offline reading/support; exit on sourced, fast, privacy-preserving results. |
+| Features | Unstaffed; no model requested | F1–F5; reserve F6–F7 | Track data integrity; exit on concrete, tested field use. |
+| Quality | Unstaffed; no model requested | Q1–Q5; reserve Q6–Q7 | Mechanical checks and reproducible toolchain; exit on fresh receipts and independent review. |
 
 Ordinary shell and standard public CI do not invoke a coding model. Do not follow up, reassign, or launch any agent without positive eligibility evidence. If later confirmed by supported controls, rank actually usable models by [resource policy](PETRO_ZERO_WORK_CODEX.md), check no duplicate file ownership, keep one active, five prepared and two reserve per role when justified, and re-review each result independently of its implementer.
 
