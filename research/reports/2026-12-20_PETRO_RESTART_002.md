@@ -152,3 +152,8 @@ Weather narrow RED receipt review: for exact test-only 17987b7, canonical expect
 - `ru.dikora.app.data.ai.AiModelHistoryPrivacyTest`: 1/1 PASS. JUnit SHA-256 `a1240a398c2a40f91545bb217166895a1fcde3dbefd545d79f37c20ab6e23643`.
 
 Verified on this isolated source: user question can fill an empty draft without resubmitting or replacing an existing draft; stored-answer retry path is absent, stale writes after reset/revocation rejected, post-reset prompt history gate verified with synthetic input. Robolectric runtime API34 and one pure JUnit case, not Android 35, model performance, real user data, APK, or release. No CI or agents started by the one-shot observer.
+
+## Scheduled 02:00 MSK cycle · 21 December
+Six built-in GPT-6.2 Astra Ultra slots resumed for AI overlay, serial CI, weather evidence, compact layout, map Layers, and journal UI. No external Work/Codex or paid resources. Verified saved 10/10 map+journal and 4/4 AI results apply only to their two donor trees. PRs and main untouched.
+
+[Exact combined application](https://github.com/turrope13/DALVETER/commit/05c0330391ef45344b68a03723e17f6c64519d4b), tree `d68270d317d5017e9fe4df666e783313a97fa1cd`. From verified f18c200…, add only the exact independently audited AI screen and two test file blobs from dde6ff0…. Unrelated weather, geometry, scripts and report are excluded. [Exact controller](https://github.com/turrope13/DALVETER-test-builds/commit/8fce577f24d631ed1a3cdcf360643acfb97c33cf), tree `1f5a04da9d66d9fdc334c41ecd32c91b52728b4c`: five suites, 14 distinct methods (4+5+1+3+1), strict fresh XML and clean exact source, all 7 predecessors, no package, pure JUnit rejects SDK aliases. Static Actionlint, 9 Bash, 5 Python and 8 synthetic outcomes verified. Actual combined result is separate.
