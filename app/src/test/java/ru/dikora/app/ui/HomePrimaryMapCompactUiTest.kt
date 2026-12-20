@@ -1,0 +1,125 @@
+package ru.dikora.app.ui
+
+import android.content.Context
+import android.content.res.Configuration
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.ComposeTimeoutException
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.assertHeightIsAtLeast
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertWidthIsEqualTo
+import androidx.compose.ui.test.click
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.dp
+import androidx.test.core.app.ApplicationProvider
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import ru.dikora.app.DikoraApp
+import ru.dikora.app.data.LocalStore
+import ru.dikora.app.data.PreferenceWriteResult
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34], qualifiers = "w320dp-h480dp-port-mdpi")
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+class HomePrimaryMapCompactUiTest {
+    @get:Rule val compose = createComposeRule()
+
+    @Test fun firstFoldMapCardOpensPlacesWithOneTouchAt200Percent() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val store = LocalStore(context)
+        val originalWelcome = store.hasCompletedWelcome
+        val network = context.getSharedPreferences("map_network", Context.MODE_PRIVATE)
+        val originalNetwork = network.all.toMap()
+        assertFalse("The guest fixture must not have consented to online maps", network.getBoolean("enabled", false))
+        // Same saved guest onboarding seam as the existing full-app navigation tests.
+        assertEquals(PreferenceWriteResult.CONFIRMED, store.saveWelcome(true))
+        try {
+            lateinit var preset: Configuration
+            compose.setContent {
+                val actual = LocalConfiguration.current
+                preset = actual
+                val largeText = Configuration(actual).apply { fontScale = 2f }
+                CompositionLocalProvider(
+                    LocalConfiguration provides largeText,
+                    LocalDensity provides Density(LocalDensity.current.density, fontScale = 2f),
+                ) {
+                    Box(Modifier.fillMaxSize().testTag("compact-home-map-host")) { DikoraApp() }
+                }
+            }
+
+            val homeList = hasTestTag("home-journal-CREATE")
+            await("clean Home", homeList).assertIsDisplayed()
+            compose.runOnIdle {
+                assertEquals(320, preset.screenWidthDp)
+                assertEquals(480, preset.screenHeightDp)
+            }
+            compose.onNodeWithTag("compact-home-map-host").assertWidthIsEqualTo(320.dp)
+
+            val mapTag = hasTestTag("home-primary-map")
+            val primary = mapTag and hasText("Карта") and hasClickAction()
+            val toolbar = hasContentDescription("Поиск населённого пункта") and hasClickAction()
+            compose.onNode(toolbar).assertDoesNotExist()
+            // No scroll-to, accessibility click, bottom-tab fallback or second tap:
+            // this is the primary card on the first Home viewport.
+            val card = await("primary Home card", primary).assertIsDisplayed().assertIsEnabled().assertHeightIsAtLeast(48.dp)
+            val measured = card.fetchSemanticsNode()
+            val visible = measured.boundsInRoot
+            assertEquals(measured.positionInRoot.x, visible.left, 1f)
+            assertEquals(measured.positionInRoot.y, visible.top, 1f)
+            assertEquals("Primary card horizontally clipped", measured.size.width.toFloat(), visible.width, 1f)
+            assertEquals("Primary card vertically clipped", measured.size.height.toFloat(), visible.height, 1f)
+
+            val title = compose.onNode(hasText("Карта") and hasAnyAncestor(mapTag) and
+                SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult), useUnmergedTree = true)
+            val layouts = mutableListOf<TextLayoutResult>()
+            title.assertIsDisplayed().performSemanticsAction(SemanticsActions.GetTextLayoutResult) {
+                assertTrue("Primary title has no measured layout", it(layouts))
+            }
+            val layout = layouts.single()
+            assertEquals(2f, layout.layoutInput.density.fontScale, 0f)
+            assertFalse("Primary title text overflows", layout.hasVisualOverflow)
+
+            card.performTouchInput { click() }
+            await("Places toolbar after the Home tap", toolbar).assertIsDisplayed().assertIsEnabled()
+            compose.onNode(primary).assertDoesNotExist()
+            assertEquals(originalNetwork, network.all.toMap())
+        } finally {
+            store.hasCompletedWelcome = originalWelcome
+        }
+    }
+
+    private fun await(stage: String, matcher: SemanticsMatcher): SemanticsNodeInteraction {
+        try {
+            compose.waitUntil(10_000L) { compose.onAllNodes(matcher).fetchSemanticsNodes().isNotEmpty() }
+        } catch (timeout: ComposeTimeoutException) {
+            throw AssertionError("Compact Home → Map timed out at $stage", timeout)
+        }
+        return compose.onNode(matcher)
+    }
+}
