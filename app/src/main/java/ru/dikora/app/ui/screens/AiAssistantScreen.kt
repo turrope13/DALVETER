@@ -70,6 +70,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -135,6 +137,7 @@ fun AiAssistantScreen(
     var streamingOutput by remember { mutableStateOf<String?>(null) }
     val visibleStream = streamingOutput.takeIf { activeReplyOwner?.matches(launchContext, selectedConversationId) == true }
     var showAiSettings by remember { mutableStateOf(false) }
+    var showGuide by rememberSaveable { mutableStateOf(false) }
     var showQwenSetup by remember { mutableStateOf(false) }
     var showPrivacy by remember { mutableStateOf(false) }
     var deleteTarget by remember { mutableStateOf<AiConversation?>(null) }
@@ -336,6 +339,9 @@ fun AiAssistantScreen(
         Column(Modifier.fillMaxSize().padding(padding)) {
             DikoraModuleHeader("ИИ-помощник", "Ответы, источники и история диалогов", Icons.Rounded.AutoAwesome, onBack)
             Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = DikoraTokens.pageGutterCompact), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                TextButton(onClick = { showGuide = true }, modifier = Modifier.dvTestTag("dv_ai_guide")) {
+                    Text("Офлайн-справка")
+                }
                 TextButton(onClick = { newConversation() }, enabled = !mutationLoading && !processing, modifier = Modifier.dvTestTag("dv_ai_new")) { Text("Новый диалог") }
                 TextButton(onClick = { showHistory = true }, enabled = !processing && !mutationLoading, modifier = Modifier.dvTestTag("dv_ai_history")) { Text("История (${current?.conversations?.size ?: 0})") }
                 Box {
@@ -382,10 +388,10 @@ fun AiAssistantScreen(
                         overflow = TextOverflow.Ellipsis
                     )
                     val modeLabel = when (pref?.providerMode) {
-                        ru.dikora.app.data.ai.AiProviderMode.ONLY_LOCAL -> "⚡ On-Device"
-                        ru.dikora.app.data.ai.AiProviderMode.ONLY_CLOUD -> "☁️ Облако"
-                        ru.dikora.app.data.ai.AiProviderMode.DISABLED -> "⛔ Отключён"
-                        else -> "🧠 Авто (Core 3.0)"
+                        ru.dikora.app.data.ai.AiProviderMode.ONLY_LOCAL -> "На телефоне"
+                        ru.dikora.app.data.ai.AiProviderMode.ONLY_CLOUD -> "Облако"
+                        ru.dikora.app.data.ai.AiProviderMode.DISABLED -> "Выключен"
+                        else -> "Авто (Core 3.0)"
                     }
                     TextButton(onClick = { showAiSettings = true }) {
                         Text(modeLabel, style = MaterialTheme.typography.labelSmall)
@@ -396,7 +402,7 @@ fun AiAssistantScreen(
                 }
             }
             if (!processing && messageCount == 0) {
-                AiNotice("Доступ к личным источникам управляется в «Приватности». Облачные ответы и интернет-поиск зависят от настроек AI.")
+                AiNotice("Справка работает без сети и модели. Ответы модели могут содержать ошибки.")
             }
                 if (launchContext.module != null) AiNotice("Точка входа: ${launchContext.module.label}${launchContext.title?.let { " · $it" }.orEmpty()}. Контекст читается только при включённом доступе к этому модулю.")
                 Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -543,6 +549,7 @@ fun AiAssistantScreen(
         }
     }
 
+    if (showGuide) OfflineGuideDialog { showGuide = false }
     if (showHistory) AlertDialog(onDismissRequest = { showHistory = false }, title = { Text("История диалогов · только устройство") },
         text = { Column(Modifier.heightIn(max = 420.dp).verticalScroll(rememberScrollState())) {
             Text("Не более ${current?.preferences?.maxConversations ?: 30} диалогов; удаление — только по твоему действию.", style = MaterialTheme.typography.bodySmall)
@@ -1161,9 +1168,10 @@ private fun AiMessageCard(
                 user -> "Ты"
                 message.evidenceSummary.startsWith("Офлайн-справка DALVETER.") -> "Справка DALVETER · без нейросети"
                 message.evidenceSummary.startsWith("Офлайн-поиск по энциклопедии") -> "Энциклопедия · офлайн-поиск"
-                isQwenAnswerEvidence(message.evidenceSummary) -> "DALVETER AI · Qwen2.5 (On-Device)"
+                isQwenAnswerEvidence(message.evidenceSummary) -> "Модель Qwen2.5 · на телефоне"
+                message.evidenceSummary.startsWith("Ответ облачной модели") -> "Облачная модель · факты не проверены"
                 message.evidenceSummary.contains("Wikipedia", ignoreCase = true) || message.text.contains("wikipedia", ignoreCase = true) -> "DALVETER AI · Интернет-поиск (Wikipedia)"
-                else -> "DALVETER AI · Локальный эксперт Core 3.0"
+                else -> "Локальный ответ DALVETER"
             }
             Text(headerTitle, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
             Text(if (user) AnnotatedString(message.text) else remember(message.text) { formatAssistantText(message.text) }, Modifier.padding(top = 5.dp), style = MaterialTheme.typography.bodyMedium)
@@ -1386,4 +1394,26 @@ private fun activeValidatedModelWifi(context: Context): Network? {
     } catch (_: RuntimeException) {
         null
     }
+}
+
+@Composable
+private fun OfflineGuideDialog(onClose: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onClose,
+        title = { Text("Справка без сети") },
+        text = {
+            Column(
+                Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Text("Что видно на карте без сети?", Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
+                Text("Обзор показывает сушу и крупные водоёмы. По нему нельзя проверить дорогу. До выезда откройте нужный участок в авиарежиме и проверьте детализацию.")
+                Text("Источник обзора — Natural Earth, масштаб 1:110 000 000.", style = MaterialTheme.typography.bodySmall)
+                Text("Почему точка GPS не движется?", Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
+                Text("Карта показывает разовое измерение. Проверьте его время и точность. Чтобы уточнить положение, запросите координаты ещё раз.")
+                Text("Источник — руководство DALVETER «Работа без связи».", style = MaterialTheme.typography.bodySmall)
+            }
+        },
+        confirmButton = { TextButton(onClick = onClose) { Text("Закрыть справку") } },
+    )
 }

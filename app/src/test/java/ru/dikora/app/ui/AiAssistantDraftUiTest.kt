@@ -92,6 +92,39 @@ class AiAssistantDraftUiTest {
     val compose = createComposeRule()
 
     @Test
+    fun offlineGuidePreservesDraftAndCreatesNoHistory() {
+        showAssistant()
+        waitFor(hasSetTextAction())
+        compose.onNode(hasSetTextAction()).performTextInput("Мой черновик")
+        compose.onNodeWithText("Офлайн-справка").performClick()
+        compose.onNodeWithText("Что видно на карте без сети?").assertExists()
+        compose.onNodeWithText("Natural Earth", substring = true).assertExists()
+        compose.onNodeWithText("Закрыть справку").performClick()
+        compose.onNode(hasSetTextAction()).assertTextContains("Мой черновик")
+        compose.onNodeWithText("История (0)").assertExists()
+    }
+
+    @Test
+    fun offlineGuideRejectsUnsupportedAdviceAndPersistsBothReplies() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val storage = SharedPreferencesAiStorage(context)
+        val chat = AiConversation(title = "Проверка", createdAt = 1L)
+        assertTrue(storage.update { it.copy(conversations = listOf(chat)) } is AiWriteResult.Saved)
+        val repository = buildRepository(context, storage) { error("Не нужен доступ к каталогу") }
+        val mode = ru.dikora.app.data.ai.AiMode.LOCAL
+        runBlocking {
+            assertTrue(repository.ask(chat.id, "Съедобен ли гриб?", mode) is AiWriteResult.Saved)
+            val reply = repository.askStream(chat.id, "Можно ловить щуку?", mode) { error("Не нужна генерация") }
+            assertTrue(reply is AiWriteResult.Saved)
+        }
+        val reloaded = SharedPreferencesAiStorage(context).load() as ru.dikora.app.data.ai.AiLoadResult.Success
+        val replies = reloaded.snapshot.conversations.single().messages.filter { it.role == AiMessageRole.ASSISTANT }
+        assertTrue(replies.size == 2 && replies.all { it.sources.isEmpty() && it.actionDraft == null })
+        assertTrue(replies.first().text.contains("не могу определить"))
+        assertTrue(replies.last().text.contains("Нет официального источника"))
+    }
+
+    @Test
     fun restoresSeparateDraftsAndClearsOnlyTheSentDraft() {
         val restoration = showAssistant(
             AiConversation(title = "Первый диалог", createdAt = 2L),
