@@ -438,29 +438,7 @@ fun WeatherScreen(
                         is WeatherForecastResult.Available -> {
                             val status = current.forecast.status(forecastClock)
                             StatusCard(status, forecastStatusDetail(current, status, forecastClock))
-                            val sample = remember(current.forecast, forecastClock, status) {
-                                current.forecast.nearbySample(forecastClock).takeIf { status == WeatherDataStatus.CURRENT }
-                            }
-                            val lastKnown = remember(current.forecast, forecastClock, sample) {
-                                if (sample != null) null else sequenceOf(current.forecast.current)
-                                    .filterNotNull().plus(current.forecast.hourly.asSequence())
-                                    .filter { it.time in 1L..forecastClock && forecastPointHasData(it) }
-                                    .maxByOrNull { it.time }
-                            }
-                            when {
-                                sample != null -> {
-                                    Text(if (sample.upcoming) "Ближайший почасовой прогноз" else "Расчёт на указанное время",
-                                        style = MaterialTheme.typography.titleSmall)
-                                    WeatherForecastPointCard(sample.point)
-                                }
-                                lastKnown != null -> {
-                                    Text("Последние сохранённые значения · не текущая погода",
-                                        modifier = Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleSmall)
-                                    WeatherForecastPointCard(lastKnown)
-                                }
-                                else -> Text("Нет сохранённых значений, которые можно показать как текущие или предыдущие.",
-                                    modifier = Modifier.padding(top = 8.dp), style = MaterialTheme.typography.bodyMedium)
-                            }
+                            WeatherNowValues(current.forecast, forecastClock, status)
                         }
                         null -> if (forecastSourceConfigured) Text("Проверяем доступность прогноза…") else Unit
                         WeatherForecastResult.NotConfigured -> if (forecastSourceConfigured) {
@@ -759,6 +737,38 @@ private fun forecastStatusDetail(
 }
 
 @Composable
+private fun WeatherNowValues(
+    forecast: WeatherForecast,
+    now: Long,
+    status: WeatherDataStatus,
+    fullWidthTemperature: Boolean = false,
+) {
+    val sample = remember(forecast, now, status) {
+        forecast.nearbySample(now).takeIf { status == WeatherDataStatus.CURRENT }
+    }
+    val lastKnown = remember(forecast, now, sample) {
+        if (sample != null) null else sequenceOf(forecast.current)
+            .filterNotNull().plus(forecast.hourly.asSequence())
+            .filter { it.time in 1L..now && forecastPointHasData(it) }
+            .maxByOrNull { it.time }
+    }
+    when {
+        sample != null -> {
+            Text(if (sample.upcoming) "Ближайший почасовой прогноз" else "Расчёт на указанное время",
+                style = MaterialTheme.typography.titleSmall)
+            WeatherForecastPointCard(sample.point, fullWidthTemperature = fullWidthTemperature)
+        }
+        lastKnown != null -> {
+            Text("Последние сохранённые значения · не текущая погода",
+                modifier = Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleSmall)
+            WeatherForecastPointCard(lastKnown, fullWidthTemperature = fullWidthTemperature)
+        }
+        else -> Text("Нет сохранённых значений, которые можно показать как текущие или предыдущие.",
+            modifier = Modifier.padding(top = 8.dp), style = MaterialTheme.typography.bodyMedium)
+    }
+}
+
+@Composable
 internal fun PilotForecastReadings(available: WeatherForecastResult.Available, pilotNow: Long) {
     if (available.forecast.fetchedAt > pilotNow) {
         StatusCard(WeatherDataStatus.UNAVAILABLE,
@@ -770,9 +780,7 @@ internal fun PilotForecastReadings(available: WeatherForecastResult.Available, p
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold)
         }
-        val point = available.forecast.nearbySample(pilotNow)?.point
-            ?: available.forecast.hourly.lastOrNull { it.time <= pilotNow && forecastPointHasData(it) }
-        point?.let { WeatherForecastPointCard(it, fullWidthTemperature = true) }
+        WeatherNowValues(available.forecast, pilotNow, status, fullWidthTemperature = true)
         PilotForecastSource(available, status, pilotNow)
     }
 }
