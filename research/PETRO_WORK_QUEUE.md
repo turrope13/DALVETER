@@ -13,6 +13,16 @@ Updated 2026-12-20. Source baseline: a28df30e785680366023fd6aee92583c6b74b0ef fo
 | 8 | Release / integration | Rerun appropriate targeted and full gates on any changed source, then device/permission/upgrade checks, store metadata/privacy/attribution, owner-only signing and publishing. | No release package, no publication readiness claim. |
 
 ## Work in progress and slot reuse
-Use 2–3 native subagents for a sustained working set: one major trio or two independent small tasks plus room for review. Up to six children can work at once in this thread (seven active positions including the root); this is a ceiling, not a budget recommendation. Keep one heavy Android/Gradle runner at a time until independent capacity is proven. Never fill slots for a load test when the ceiling is known. When a role finishes or a blocker changes, review first, then assign only the next unblocked priority with exact inputs and a distinct code owner. Record status changes and fresh results in the checkpoint or a linked receipt; do not turn inactivity into a background-work claim.
+Use 4–6 native subagents when independent deliverables, resources and quota justify it. Reduce automatically when runner access/quota is constrained or work would collide; never enforce a permanent two-agent cap or start agents just to fill slots. The ceiling remains six active children with Petro in the seventh position. Keep one heavy Android/Gradle runner at a time even when other lanes are active. Petro coordinates architecture, branch integration, builds and quality decisions. Every candidate has one code owner; Architect and Auditor remain independent for major tasks.
+
+The six logical assignments are dynamic:
+1. Maps, GPS and navigation.
+2. Interface modernization, UX and Compose — continues in parallel with feature validation.
+3. Original graphics, image creation, icons, design system and visual assets — separate from the Compose owner and continues during runner work.
+4. Local AI, weather and external data sources.
+5. Encyclopedia, app functionality and open-source research.
+6. Independent verification, testing, defensive security and performance.
+
+When an agent finishes or a blocker changes, review first; assign the next unblocked priority with exact inputs and a distinct owner. Save confirmed changes and outputs; never label inactivity as background execution. Each report across these directions includes the active agent count with tasks/results, free slots and reasons any are idle, interface progress, new graphics count with explicit validation levels (source/render/Android/device), and exact links to changes and available mockups or real screenshots (clearly distinguished).
 
 Early exit rules: zero financial spend, no separate Work/Codex tasks, no paid API or tool, no Figma or DroidBridge, no nested agents, no untested merge. Use verified GPT‑6.2 Astra Ultra, Max only if allowed fallback needed; return to GPT‑6.3 Astra only after the existing monitor proves a real launch. Dot and separate Work/Codex limits must not be conflated.
