@@ -73,6 +73,20 @@ class DalveterLaunchTest {
         tab("План").performClick()
         tab("План").assertDoesNotExist()
         compose.onNodeWithText("Путешествия и подготовка к выездам").assertExists()
+        val section = compose.onNodeWithTag("planner-section-trigger")
+        section.assertIsDisplayed().assertHeightIsAtLeast(androidx.compose.ui.unit.Dp(48f)).performClick()
+        compose.waitUntil(5_000) {
+            compose.onAllNodesWithTag("planner-section-option-CALENDAR").fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithTag("planner-section-option-CALENDAR").assertIsDisplayed().performClick()
+        section.assert(hasText("Раздел: Календарь", substring = true))
+        compose.waitUntil(15_000) { compose.onAllNodesWithText("Мои путешествия").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithText("Всего планов").assertDoesNotExist()
+        capture("planner-compact")
+        compose.onNodeWithText("Подробнее").performScrollTo().performClick()
+        compose.onNodeWithText("Всего планов").assertExists()
+        compose.onNodeWithText("Свернуть").performScrollTo().performClick()
+        compose.onNodeWithText("Всего планов").assertDoesNotExist()
         backTo("Карта")
         tab("Профиль").performClick()
         tab("Профиль").assertIsSelected()
@@ -80,6 +94,19 @@ class DalveterLaunchTest {
         backTo("Главная")
         tab("Профиль").performClick()
         tab("Главная").performClick()
+        tab("Главная").assertIsSelected()
+    }
+
+    @Test fun homeMenuOpensOnTapAndBackReturnsToHome() {
+        enterHome()
+        val open = compose.onNodeWithContentDescription("Открыть меню")
+        val close = compose.onNodeWithContentDescription("Закрыть меню")
+        close.assertIsNotDisplayed()
+        open.assertIsDisplayed().performClick()
+        close.assertIsDisplayed().assertHeightIsAtLeast(androidx.compose.ui.unit.Dp(48f))
+        compose.onNodeWithText("Все разделы").assertIsDisplayed()
+        compose.runOnIdle { compose.activity.onBackPressedDispatcher.onBackPressed() }
+        close.assertIsNotDisplayed()
         tab("Главная").assertIsSelected()
     }
 

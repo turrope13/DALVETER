@@ -48,6 +48,7 @@ fun RouteStudioDialog(places: List<PlaceEntry>, startNew: Boolean = false,
     var pendingDelete by remember { mutableStateOf<SavedRoute?>(null) }
     var placeQuery by remember { mutableStateOf("") }
     var routeQuery by remember { mutableStateOf("") }
+    var routeFileActions by rememberSaveable { mutableStateOf(false) }
     var routePage by remember { mutableIntStateOf(0) }
     val pageSize = 30
     val filteredRoutes = remember(routes, routeQuery) { filterSavedRoutes(routes.orEmpty(), routeQuery) }
@@ -240,6 +241,7 @@ fun RouteStudioDialog(places: List<PlaceEntry>, startNew: Boolean = false,
                     Text("Сохранённые маршруты · ${saved.size}", style = MaterialTheme.typography.labelLarge)
                     if (saved.isEmpty()) Text("Создайте первый маршрут из сохранённых или ручных точек.", style = MaterialTheme.typography.bodyMedium)
                 }
+                Button(onClick = { editBaseline = null; draft = SavedRoute(UUID.randomUUID().toString(), "", emptyList()); error = null }, enabled = routes != null && !busy, modifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.touchTarget)) { DalveterAssetIcon(R.drawable.dv_action_add, Modifier.size(18.dp), tint = LocalContentColor.current); Spacer(Modifier.width(4.dp)); Text("Новый маршрут") }
                 if (routes != null && routes.orEmpty().isNotEmpty()) {
                     OutlinedTextField(value = routeQuery,
                         onValueChange = { routeQuery = it.take(GLOBAL_SEARCH_QUERY_LIMIT); routePage = 0 },
@@ -285,31 +287,38 @@ fun RouteStudioDialog(places: List<PlaceEntry>, startNew: Boolean = false,
                         }
                     }
                 }
-                OutlinedButton(onClick = { launchRouteJsonExport(false) }, enabled = !busy && routes != null,
+                TextButton(onClick = { routeFileActions = !routeFileActions },
                     modifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.touchTarget)) {
-                    DalveterAssetIcon(R.drawable.dv_action_download, Modifier.size(18.dp), tint = LocalContentColor.current)
-                    Spacer(Modifier.width(4.dp))
-                    Text("Экспорт JSON для переноса")
+                    Text(if (routeFileActions) "Скрыть действия с файлами" else "Действия с файлами")
                 }
-                Text("Маршруты и остановки без связей с экспедициями. Связи на этом устройстве сохраняются.", style = MaterialTheme.typography.bodySmall)
-                OutlinedButton(onClick = { launchRouteJsonExport(true) }, enabled = !busy && routes != null,
-                    modifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.touchTarget)) { Text("Диагностический JSON со связями") }
-                OutlinedButton(onClick = { importPicker.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) }, enabled = !busy && routes != null) { DalveterAssetIcon(R.drawable.dv_action_upload, Modifier.size(18.dp), tint = LocalContentColor.current); Spacer(Modifier.width(4.dp)); Text("Проверить JSON маршрутов") }
-                OutlinedButton(onClick = { routeDocumentNotice = null; gpxImportPicker.launch(arrayOf("application/gpx+xml", "application/xml", "text/xml", "application/octet-stream", "text/plain")) }, enabled = !busy && routes != null, modifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.touchTarget)) { DalveterAssetIcon(R.drawable.dv_action_upload, Modifier.size(18.dp), tint = LocalContentColor.current); Spacer(Modifier.width(4.dp)); Text("Импорт GPX") }
-                Text("Один маршрут или трек с одним сегментом, GPX 1.1. Сначала просмотр, затем сохранение.", style = MaterialTheme.typography.bodySmall)
-                OutlinedButton(onClick = {
-                    routeDocumentNotice = null
-                    kmlImportPicker.launch(arrayOf("application/vnd.google-earth.kml+xml", "application/xml", "text/xml", "application/octet-stream", "text/plain"))
-                }, enabled = !busy && routes != null, modifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.touchTarget)) {
-                    DalveterAssetIcon(R.drawable.dv_action_upload, Modifier.size(18.dp), tint = LocalContentColor.current)
-                    Spacer(Modifier.width(4.dp))
-                    Text("Импорт KML")
+                if (routeFileActions) {
+                    OutlinedButton(onClick = { launchRouteJsonExport(false) }, enabled = !busy && routes != null,
+                        modifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.touchTarget)) {
+                        DalveterAssetIcon(R.drawable.dv_action_download, Modifier.size(18.dp), tint = LocalContentColor.current)
+                        Spacer(Modifier.width(4.dp))
+                        Text("Экспорт JSON для переноса")
+                    }
+                    Text("Маршруты и остановки без связей с экспедициями. Связи на этом устройстве сохраняются.", style = MaterialTheme.typography.bodySmall)
+                    OutlinedButton(onClick = { launchRouteJsonExport(true) }, enabled = !busy && routes != null,
+                        modifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.touchTarget)) { Text("Диагностический JSON со связями") }
+                    OutlinedButton(onClick = { importPicker.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) }, enabled = !busy && routes != null) { DalveterAssetIcon(R.drawable.dv_action_upload, Modifier.size(18.dp), tint = LocalContentColor.current); Spacer(Modifier.width(4.dp)); Text("Проверить JSON маршрутов") }
+                    OutlinedButton(onClick = { routeDocumentNotice = null; gpxImportPicker.launch(arrayOf("application/gpx+xml", "application/xml", "text/xml", "application/octet-stream", "text/plain")) }, enabled = !busy && routes != null, modifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.touchTarget)) { DalveterAssetIcon(R.drawable.dv_action_upload, Modifier.size(18.dp), tint = LocalContentColor.current); Spacer(Modifier.width(4.dp)); Text("Импорт GPX") }
+                    Text("Один маршрут или трек с одним сегментом, GPX 1.1. Сначала просмотр, затем сохранение.", style = MaterialTheme.typography.bodySmall)
+                    OutlinedButton(onClick = {
+                        routeDocumentNotice = null
+                        kmlImportPicker.launch(arrayOf("application/vnd.google-earth.kml+xml", "application/xml", "text/xml", "application/octet-stream", "text/plain"))
+                    }, enabled = !busy && routes != null, modifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.touchTarget)) {
+                        DalveterAssetIcon(R.drawable.dv_action_upload, Modifier.size(18.dp), tint = LocalContentColor.current)
+                        Spacer(Modifier.width(4.dp))
+                        Text("Импорт KML")
+                    }
+                    Text("KML 2.2: одна линия без других объектов и внешних ресурсов. KMZ не поддерживается.", style = MaterialTheme.typography.bodySmall)
                 }
-                Text("KML 2.2: одна линия без других объектов и внешних ресурсов. KMZ не поддерживается.", style = MaterialTheme.typography.bodySmall)
-                Button(onClick = { editBaseline = null; draft = SavedRoute(UUID.randomUUID().toString(), "", emptyList()); error = null }, enabled = routes != null && !busy, modifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.touchTarget)) { DalveterAssetIcon(R.drawable.dv_action_add, Modifier.size(18.dp), tint = LocalContentColor.current); Spacer(Modifier.width(4.dp)); Text("Новый маршрут") }
             } else {
                 OutlinedTextField(current.title, { draft = current.copy(title = it) }, label = { Text("Название") }, enabled = !busy, modifier = Modifier.fillMaxWidth())
                 Row { Checkbox(current.returnToStart, { draft = current.copy(returnToStart = it) }, enabled = !busy); Text("Вернуться к старту", Modifier.padding(top = 12.dp)) }
+                routeDocumentNotice?.let { RouteDialogFeedback(it + " Данные не сохранены до нажатия «Сохранить».") }
+                RoutePreview(current)
                 val geometry = current.geometry()
                 Surface(shape = DikoraTokens.cardRadius, color = MaterialTheme.colorScheme.primaryContainer) {
                     Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -318,8 +327,6 @@ fun RouteStudioDialog(places: List<PlaceEntry>, startNew: Boolean = false,
                         Text("${current.stops.size} остановок · приближённая длина по сфере, без оценки времени или проходимости", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onPrimaryContainer)
                     }
                 }
-                routeDocumentNotice?.let { RouteDialogFeedback(it + " Данные не сохранены до нажатия «Сохранить».") }
-                RoutePreview(current)
                 RouteAreaPanel(current)
                 RouteLegDetails(current)
                 key(current.id) {

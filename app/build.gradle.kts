@@ -25,6 +25,7 @@ ksp {
 }
 
 android {
+    buildTypes { getByName("debug") { applicationIdSuffix = ".acceptancepilot" } }
     namespace = "ru.dikora.app"
     compileSdk = 35
     if (nativeAiEnabled) ndkVersion = "26.3.11579264"

@@ -1,6 +1,7 @@
 package ru.dikora.app.data.map
 
 import ru.dikora.app.data.PlaceCoordinates
+import ru.dikora.app.ui.map.OnlineMapProjection
 
 fun main() {
     var count = 0
@@ -72,6 +73,19 @@ fun main() {
     test("polar antimeridian and online camera limits") {
         check(MapViewportRecord.decode("b", requireNotNull(MapViewportRecord.encode("b", b))) == b)
         check(onlineMapViewport(b) == b.copy(zoom = 19, rotationDegrees = 0f))
+    }
+    test("online first view frames Russia across the date line without user context") {
+        val russiaOverview = MapViewport(PlaceCoordinates(70.0, 105.5), 1)
+        val contextCenter = PlaceCoordinates(59.9343, 30.3351)
+        check(initialOnlineMapViewport(null, null, null) == russiaOverview)
+        val center = OnlineMapProjection.project(russiaOverview.center.latitude, russiaOverview.center.longitude, 1)
+        for ((lat, lon) in listOf(41.0 to 19.5, 82.2 to -168.5)) {
+            val edge = OnlineMapProjection.relative(OnlineMapProjection.project(lat, lon, 1), center, 1)
+            check(kotlin.math.abs(edge.x) < 144 && kotlin.math.abs(edge.y) < 120)
+        }
+        check(initialOnlineMapViewport(null, null, contextCenter) == MapViewport(contextCenter, 14))
+        check(initialOnlineMapViewport(null, a, contextCenter) == onlineMapViewport(a))
+        check(initialOnlineMapViewport(b, a, contextCenter) == onlineMapViewport(b))
     }
     println("Map viewport record: $count scenarios passed")
 }

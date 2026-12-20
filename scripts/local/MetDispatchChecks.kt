@@ -82,6 +82,23 @@ fun main() {
         val stale = readOnly.refresh(location, { NOW + 3000 }, { true }, { true }, contact, access = offline)
         check(stale is WeatherForecastResult.Unavailable && snapshot.forecasts.single() == valid)
         println("PASS offline: fresh forecast may be reused; stale bytes stay untouched")
+
+        var cityOpens = 0
+        val publicCity = MetPilotCity.MOSCOW.location()
+        val citySession = MetRequestSession(MetRequestCoordinator(MetRetryStore(temporary.resolve("city"))),
+            MetHttpsTransport(open = { url ->
+                cityOpens++
+                check(url.toExternalForm() == "https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=55.75&lon=37.62")
+                NoNetworkConnection(url, 403)
+            }))
+        val cityAccess = { MetForegroundAccess(inUse = true, online = true, publicCityConsent = true) }
+        check(citySession.dispatch(publicCity, { NOW }, { false }, { true }, contact, access = cityAccess) is MetRequestSession.Result.Blocked)
+        check(citySession.dispatch(publicCity, { NOW }, { true }, { false }, contact, access = cityAccess) is MetRequestSession.Result.Blocked)
+        check(citySession.dispatch(publicCity.copy(latitude = 55.11), { NOW }, { true }, { true }, contact, access = cityAccess) is MetRequestSession.Result.Blocked)
+        check(cityOpens == 0)
+        check(citySession.dispatch(publicCity, { NOW }, { true }, { true }, contact, access = cityAccess) is MetRequestSession.Result.Received)
+        check(cityOpens == 1)
+        println("PASS explicit public city pilot: terms/consent gates, rejects arbitrary coordinates, one request")
     } finally {
         temporary.deleteRecursively()
     }

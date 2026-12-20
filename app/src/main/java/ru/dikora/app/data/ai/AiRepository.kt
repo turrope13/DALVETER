@@ -142,7 +142,18 @@ class AiRepository(
     suspend fun dismissActionDraft(conversationId: String, messageId: String): Result<Unit> =
         dismissLocalAiActionDraft(storage, conversationId, messageId)
 
-    suspend fun ask(conversationId: String, prompt: String, mode: AiMode): AiWriteResult {
+    suspend fun ask(conversationId: String, prompt: String, mode: AiMode): AiWriteResult =
+        askAndSave(conversationId, prompt, mode, encyclopediaOnly = false)
+
+    suspend fun searchEncyclopedia(conversationId: String, query: String): AiWriteResult =
+        askAndSave(conversationId, query, AiMode.KNOWLEDGE, encyclopediaOnly = true)
+
+    private suspend fun askAndSave(
+        conversationId: String,
+        prompt: String,
+        mode: AiMode,
+        encyclopediaOnly: Boolean,
+    ): AiWriteResult {
         val question = sanitizeAiText(prompt).trim()
         require(question.isNotBlank()) { "Напиши вопрос." }
         val before = (storage.load() as? AiLoadResult.Success)?.snapshot ?: return AiWriteResult.Failure((storage.load() as? AiLoadResult.Failure)?.message ?: "Не удалось прочитать историю AI.")
@@ -152,9 +163,18 @@ class AiRepository(
         val preferences = before.preferences.copy(mode = mode)
         if (preferences.providerMode == AiProviderMode.DISABLED) return AiWriteResult.Failure("Интеллектуальный ассистент отключён в настройках.")
         val previous = conversation.messages.filter { it.role == AiMessageRole.USER && it.createdAt >= (conversation.contextResetAt ?: 0L) }.takeLast(5).map { it.text }
+        val fieldGuide = findFishingMethodsGuide(question, mode, conversation.context)
         val fixedAppHelp = AiTopicRouting.isFixedAppHelp(question)
         val requested = engine.requestedModule(question, mode, conversation.context, previous)
-        val context = if (fixedAppHelp) AiContextRead(emptyList(), emptyList(), emptySet(), isPersonalDataEnabled = false) else try { gateway.read(preferences, conversation.context, requested, analyzeAll = mode == AiMode.DATA, relatedModules = relatedModulesFor(requested ?: conversation.context.module)) }
+        val context = if (fieldGuide != null) {
+            AiContextRead(emptyList(), emptyList(), emptySet(), isPersonalDataEnabled = false)
+        } else if (encyclopediaOnly) try {
+            gateway.read(preferences.copy(usePersonalData = false), AiLaunchContext(), AiModule.KNOWLEDGE)
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            AiContextRead(emptyList(), listOf("Не удалось прочитать энциклопедию."), emptySet())
+        } else if (fixedAppHelp) AiContextRead(emptyList(), emptyList(), emptySet(), isPersonalDataEnabled = false) else try { gateway.read(preferences, conversation.context, requested, analyzeAll = mode == AiMode.DATA, relatedModules = relatedModulesFor(requested ?: conversation.context.module)) }
         catch (cancelled: CancellationException) { throw cancelled }
         catch (error: Exception) { AiContextRead(emptyList(), listOf(error.message ?: "Не удалось прочитать разрешённые источники."), emptySet()) }
         val chatTurns = modelHistory(conversation, preferences)
@@ -164,7 +184,7 @@ class AiRepository(
         val isGearPriceSearch = listOf("найди", "купить", "цена", "цены", "дешевле", "эхолот", "катушк", "палатк", "комплект").any { question.contains(it, true) } &&
             (question.contains("руб", true) || question.contains("купить", true) || question.contains("дешев", true) || question.contains("эхолот", true) || question.contains("катушк", true))
         val structured = useLocalEvidence(requested, mode, conversation.context)
-        val productReport = if (!fixedAppHelp && !structured && isGearPriceSearch) {
+        val productReport = if (fieldGuide == null && !encyclopediaOnly && !fixedAppHelp && !structured && isGearPriceSearch) {
             internetSearchEngine.searchProducts(question, isOnline = true, context.records)
         } else null
 
@@ -188,7 +208,14 @@ class AiRepository(
         } else ""
 
         // 2. Provider resolution: Local Neural (Qwen) -> Cloud (BYOK) -> Local Core 3.0 Fallback
-        var answer = if (fixedAppHelp) {
+        var answer = if (fieldGuide != null) {
+            fieldGuide
+        } else if (encyclopediaOnly) {
+            engine.searchEncyclopedia(question, context.records).let { result ->
+                if (context.warnings.isEmpty()) result
+                else result.copy(text = result.text + "\n\nСправочник прочитан с предупреждениями.", insufficientData = true)
+            }
+        } else if (fixedAppHelp) {
             // Fixed application guidance must not be sent to a model or read personal stores.
             engine.answer(question, mode, conversation.context, context).copy(providerAttribution = AiProviderType.DETERMINISTIC_CORE)
         } else if (structured) {
@@ -278,7 +305,7 @@ class AiRepository(
             requireAiRequestUnchanged(before, conversation, latest, current)
             val title = if (current.messages.isEmpty()) question.take(72).ifBlank { "Диалог AI" } else current.title
             val updated = current.copy(title = title, updatedAt = maxOf(now + 1, current.updatedAt + 1L), context = current.context, messages = current.messages + user + response)
-            latest.copy(preferences = latest.preferences.copy(mode = mode), conversations = (latest.conversations.map { if (it.id == conversationId) updated else it }).sortedByDescending { it.updatedAt })
+            latest.copy(preferences = if (encyclopediaOnly) latest.preferences else latest.preferences.copy(mode = mode), conversations = (latest.conversations.map { if (it.id == conversationId) updated else it }).sortedByDescending { it.updatedAt })
         }
     }
 
@@ -301,6 +328,9 @@ class AiRepository(
         if (preferences.providerMode == AiProviderMode.DISABLED) return AiWriteResult.Failure("Интеллектуальный ассистент отключён в настройках.")
         val previous = conversation.messages.filter { it.role == AiMessageRole.USER && it.createdAt >= (conversation.contextResetAt ?: 0L) }.takeLast(5).map { it.text }
         val requested = engine.requestedModule(question, mode, conversation.context, previous)
+        if (findFishingMethodsGuide(question, mode, conversation.context) != null) {
+            return ask(conversationId, prompt, mode)
+        }
         val isLocalLlmReady = localLlmProvider != null &&
             (preferences.providerMode == AiProviderMode.AUTO || preferences.providerMode == AiProviderMode.ONLY_LOCAL) &&
             localLlmProvider.isReady()
@@ -341,7 +371,8 @@ class AiRepository(
             }
             val baseline = engine.answer(question, mode, conversation.context, context, previous,
                 preferences.userProfile, preferences.feedbackProfile)
-            val evidence = modelEvidence(context, baseline.sources, 5)
+            // Bound first-token latency on phones; keep the two highest-ranked verified citations.
+            val evidence = modelEvidence(context, baseline.sources, 2)
             val inference = localLlmProvider!!.answerStream(
                 prompt = question,
                 context = evidence.joinToString("\n", transform = ::modelExcerpt),

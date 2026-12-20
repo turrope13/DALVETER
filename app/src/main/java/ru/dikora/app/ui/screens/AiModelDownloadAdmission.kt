@@ -16,3 +16,7 @@ internal inline fun dispatchAiModelDownload(
     }
     onAllowed(safeWifiConfirmed == true, !wifiOnly)
 }
+
+
+internal fun isValidatedModelWifi(wifi: Boolean, internet: Boolean, validated: Boolean, vpn: Boolean): Boolean =
+    wifi && internet && validated && !vpn

@@ -14,8 +14,10 @@ interface WeatherStorage {
 }
 
 /** New, isolated local store. A corrupt snapshot is never replaced with an empty one. */
-class SharedPreferencesWeatherStorage(context: Context) : WeatherStorage {
-    private val preferences = context.applicationContext.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE)
+class SharedPreferencesWeatherStorage private constructor(context: Context, name: String) : WeatherStorage {
+    constructor(context: Context) : this(context, PREFERENCES_NAME)
+
+    private val preferences = context.applicationContext.getSharedPreferences(name, Context.MODE_PRIVATE)
 
     override fun load(): WeatherLoadResult = synchronized(STORE_LOCK) { loadUnsafe() }
 
@@ -263,6 +265,7 @@ class SharedPreferencesWeatherStorage(context: Context) : WeatherStorage {
 
     companion object {
         const val PREFERENCES_NAME = "dikora_weather"
+        internal fun cityPilot(context: Context) = SharedPreferencesWeatherStorage(context, "dalveter_met_city_pilot")
         private const val SNAPSHOT_KEY = "weather_v1"
         private const val SCHEMA_VERSION = 1
         private const val MAX_LOCATIONS = 100

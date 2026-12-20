@@ -1202,4 +1202,17 @@ class AiIntelligenceCoreTest {
         assertTrue(prompt.contains("Тестовый вопрос"))
         assertTrue(prompt.endsWith(QwenTokenizer.IM_START_TAG + "assistant\n"))
     }
+
+    @Test
+    fun explicitOfflineEncyclopediaSearchOnlyCitesCatalogEntries() {
+        val records = listOf(
+            AiLocalRecord(AiModule.KNOWLEDGE, "article", "Щука", "Щука — пресноводная рыба."),
+            AiLocalRecord(AiModule.JOURNAL, "private", "Щука", "Личная запись."),
+        )
+        val result = AiLocalEngine().searchEncyclopedia("щука", records)
+        assertEquals(listOf("article"), result.sources.map { it.id })
+        assertTrue(result.text.contains("пресноводная рыба"))
+        assertTrue(result.evidenceSummary.startsWith("Офлайн-поиск по энциклопедии"))
+        assertFalse(result.text.contains("Личная запись"))
+    }
 }

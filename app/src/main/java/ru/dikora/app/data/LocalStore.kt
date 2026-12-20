@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.SharedPreferences
 import ru.dikora.app.data.backup.withRestoreDocumentWrite
 import ru.dikora.app.data.backup.guardBackupJson
+import ru.dikora.app.data.profile.HomeRegionCatalog
 import org.json.JSONArray
 import org.json.JSONObject
 import java.util.UUID
@@ -21,6 +22,22 @@ class LocalStore internal constructor(private val preferences: SharedPreferences
     var hasCompletedWelcome: Boolean
         get() = readBoolean(KEY_WELCOME)
         set(value) { check(saveWelcome(value) == PreferenceWriteResult.CONFIRMED) }
+
+    val homeRegionId: String?
+        get() = try {
+            HomeRegionCatalog.find(preferences.getString(KEY_HOME_REGION, null))?.id
+        } catch (_: ClassCastException) {
+            null
+        }
+
+    internal fun saveHomeRegion(id: String?): PreferenceWriteResult {
+        if (id != null && HomeRegionCatalog.find(id) == null) return PreferenceWriteResult.UNCERTAIN
+        return ConfirmedPreferenceWrite.save(
+            id,
+            commit = { preferences.edit().putString(KEY_HOME_REGION, it).commit() },
+            read = { preferences.getString(KEY_HOME_REGION, null) },
+        )
+    }
 
     internal fun saveDarkTheme(value: Boolean): PreferenceWriteResult =
         saveBoolean(KEY_DARK_THEME, value)
@@ -156,6 +173,7 @@ class LocalStore internal constructor(private val preferences: SharedPreferences
     private companion object {
         val PLACE_LOCK = Any()
         const val KEY_DARK_THEME = "dark_theme"
+        const val KEY_HOME_REGION = "home_region_id_v1"
         const val KEY_WELCOME = "welcome_complete"
         const val KEY_TRIPS = "journal_entries"
         const val KEY_PLACES = "saved_places"

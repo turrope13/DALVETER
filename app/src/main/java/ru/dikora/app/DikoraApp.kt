@@ -262,6 +262,7 @@ fun DikoraApp() {
     var darkTheme by remember { mutableStateOf(store.isDarkTheme) }
     var showSplash by rememberSaveable { mutableStateOf(true) }
     var welcomeDone by remember { mutableStateOf(store.hasCompletedWelcome) }
+    var homeRegionId by remember { mutableStateOf(store.homeRegionId) }
     var welcomeSaveProblem by rememberSaveable { mutableStateOf<String?>(null) }
     val settingsScope = rememberCoroutineScope()
     var settingsWriting by remember { mutableStateOf(false) }
@@ -272,6 +273,20 @@ fun DikoraApp() {
             PreferenceWriteResult.UNCERTAIN -> "Сохранение не подтверждено. Повторите действие при необходимости."
         }
         Toast.makeText(context.applicationContext, message, Toast.LENGTH_LONG).show()
+    }
+    val chooseHomeRegion: (String?) -> Unit = { requested ->
+        if (!settingsWriting && requested != homeRegionId) {
+            settingsWriting = true
+            settingsScope.launch {
+                try {
+                    val result = withContext(Dispatchers.IO) { store.saveHomeRegion(requested) }
+                    if (result == PreferenceWriteResult.CONFIRMED) homeRegionId = requested
+                    else showSettingFailure(result)
+                } finally {
+                    settingsWriting = false
+                }
+            }
+        }
     }
     var selectedTab by rememberSaveable { mutableStateOf(AppTab.HOME) }
     var tabHistory by rememberSaveable(stateSaver = listSaver<List<String>, String>(save = { it }, restore = { it.toList() })) { mutableStateOf(emptyList<String>()) }
@@ -309,7 +324,10 @@ fun DikoraApp() {
         }
         when {
             showSplash -> SplashScreen()
-            !welcomeDone -> WelcomeScreen(saving = settingsWriting, saveProblem = welcomeSaveProblem) {
+            !welcomeDone -> WelcomeScreen(saving = settingsWriting, saveProblem = welcomeSaveProblem,
+                regionField = {
+                    ru.dikora.app.ui.screens.HomeRegionField(homeRegionId, !settingsWriting, chooseHomeRegion, onboarding = true)
+                }) {
                 if (!settingsWriting) {
                     settingsWriting = true
                     welcomeSaveProblem = null
@@ -388,6 +406,10 @@ fun DikoraApp() {
                 safetyRepository = safetyRepository,
                 safetyReminderScheduler = safetyReminderScheduler,
                 darkTheme = darkTheme,
+                homeRegionId = homeRegionId,
+                regionField = {
+                    ru.dikora.app.ui.screens.HomeRegionField(homeRegionId, !settingsWriting, chooseHomeRegion)
+                },
                 onDarkThemeChange = { requested ->
                     if (!settingsWriting) {
                         settingsWriting = true
@@ -428,7 +450,7 @@ private fun SplashScreen() {
 }
 
 @Composable
-private fun WelcomeScreen(saving: Boolean, saveProblem: String?, onContinue: () -> Unit) {
+private fun WelcomeScreen(saving: Boolean, saveProblem: String?, regionField: @Composable () -> Unit, onContinue: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     Box(Modifier.fillMaxSize().background(colors.background)) {
         Column(
@@ -442,7 +464,9 @@ private fun WelcomeScreen(saving: Boolean, saveProblem: String?, onContinue: () 
                 LogoMark(size = 42.dp)
                 Text("DALVETER", modifier = Modifier.padding(start = 12.dp), color = colors.onBackground, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, letterSpacing = 2.sp)
             }
-            Spacer(Modifier.height(30.dp))
+            Spacer(Modifier.height(12.dp))
+            regionField()
+            Spacer(Modifier.height(18.dp))
             Surface(
                 modifier = Modifier.fillMaxWidth().heightIn(min = 260.dp),
                 shape = DikoraTokens.heroRadius,
@@ -532,6 +556,8 @@ private fun MainShell(
     safetyRepository: SafetyRepository,
     safetyReminderScheduler: SafetyReminderScheduler,
     darkTheme: Boolean,
+    homeRegionId: String?,
+    regionField: @Composable () -> Unit,
     onDarkThemeChange: (Boolean) -> Unit
 ) {
     val context = LocalContext.current
@@ -1760,6 +1786,7 @@ private fun MainShell(
                 )
                 AppTab.PLACES -> PlacesScreen(
                     repository = placeRepository,
+                    homeRegionId = homeRegionId,
                     historySource = placeVisitHistorySource,
                     placeVisitStore = placeVisitStore,
                     onOpenOuting = ::openJournalOuting,
@@ -1790,7 +1817,8 @@ private fun MainShell(
                     },
                     onOpenControlCenter = ::openControlCenter,
                     onOpenOfflineCenter = ::openOfflineCenter,
-                    onOpenBackupCenter = { showBackupCenter = true }
+                    onOpenBackupCenter = { showBackupCenter = true },
+                    regionField = regionField,
                 )
             }
         }

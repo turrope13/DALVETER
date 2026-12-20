@@ -13,7 +13,7 @@ internal class MetRefreshPipeline(
     fun refresh(requested: WeatherLocation, clock: () -> Long, terms: () -> Boolean,
                 consent: () -> Boolean, contact: String?, checkCancellation: () -> Unit = {},
                 access: () -> MetForegroundAccess = { MetForegroundAccess() }): WeatherForecastResult {
-        fun authorized() = terms() && consent() && access().allowsDispatch
+        fun authorized() = terms() && consent() && access().allowsDispatch(requested)
         fun failure(message: String) = WeatherForecastResult.Failure(message)
         fun unavailable(message: String) = WeatherForecastResult.Unavailable(message)
         fun sameLocation(a: WeatherLocation, b: WeatherLocation) = a.id == b.id &&

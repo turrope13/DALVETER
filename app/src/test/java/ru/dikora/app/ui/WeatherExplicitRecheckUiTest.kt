@@ -69,6 +69,39 @@ class WeatherExplicitRecheckUiTest {
         }
     }
 
+    @Test fun unconfiguredFirstLaunchExplainsOfflineDiaryWithoutRefresh() {
+        showUnconfigured(WeatherSnapshot())
+        waitFor(hasText("Онлайн-прогноз не подключён.", substring = true))
+        compose.onNodeWithText(retry).assertDoesNotExist()
+        compose.onNodeWithText("Дневник").assertExists()
+    }
+
+    @Test fun unconfiguredProviderKeepsCacheButDoesNotOfferRefresh() {
+        val point = WeatherForecastPoint(1100L, temperatureC = 7.0)
+        val forecast = WeatherForecast(a.id, 1000L, 3500L, cacheMarker, "fixture attribution", current = point, daily = listOf(point))
+        showUnconfigured(WeatherSnapshot(locations = listOf(a), forecasts = listOf(forecast)))
+        waitFor(hasText(cacheMarker, substring = true))
+        compose.onNodeWithText("Онлайн-прогноз не подключён.", substring = true).assertExists()
+        compose.onNodeWithText(retry).assertDoesNotExist()
+    }
+
+    private fun showUnconfigured(snapshot: WeatherSnapshot) {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val storage = object : WeatherStorage {
+            override fun load(): WeatherLoadResult =
+                WeatherLoadResult.Success(snapshot.locations, snapshot.observations, snapshot.forecasts)
+            override fun update(transform: (WeatherSnapshot) -> WeatherSnapshot): WeatherWriteResult =
+                error("Forecast read must not write")
+        }
+        val repository = WeatherRepository(storage, WeatherPhotoStore(context), forecastClock = { 2500L })
+        compose.setContent {
+            DikoraTheme(darkTheme = false) {
+                WeatherScreen(repository = repository, mapPlaces = emptyList(), mapLoadError = null,
+                    outings = emptyList(), plans = emptyList(), onOpenMapPlace = {}, onBack = {})
+            }
+        }
+    }
+
     private fun cachedReceipt(): String =
         compose.onNodeWithText(cacheMarker, substring = true).fetchSemanticsNode()
             .config[SemanticsProperties.Text].single().text

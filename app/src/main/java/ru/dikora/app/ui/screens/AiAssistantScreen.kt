@@ -1,5 +1,10 @@
 package ru.dikora.app.ui.screens
 
+import android.content.Context
+import android.net.ConnectivityManager
+import android.net.Network
+import android.net.NetworkCapabilities
+
 import ru.dikora.app.ui.theme.dvTestTag
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -63,6 +68,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
@@ -111,6 +117,7 @@ fun AiAssistantScreen(
     val scope = rememberCoroutineScope()
     val visibleLaunchContext by rememberUpdatedState(launchContext)
     val clipboard = LocalClipboardManager.current
+    val focusManager = LocalFocusManager.current
     val conversationListState = rememberLazyListState()
     var snapshot by remember { mutableStateOf<ru.dikora.app.data.ai.AiSnapshot?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
@@ -128,6 +135,7 @@ fun AiAssistantScreen(
     var streamingOutput by remember { mutableStateOf<String?>(null) }
     val visibleStream = streamingOutput.takeIf { activeReplyOwner?.matches(launchContext, selectedConversationId) == true }
     var showAiSettings by remember { mutableStateOf(false) }
+    var showQwenSetup by remember { mutableStateOf(false) }
     var showPrivacy by remember { mutableStateOf(false) }
     var deleteTarget by remember { mutableStateOf<AiConversation?>(null) }
     var showClearHistory by remember { mutableStateOf(false) }
@@ -220,8 +228,8 @@ fun AiAssistantScreen(
     val messageCount = conversation?.messages?.size ?: 0
     LaunchedEffect(conversation?.id, messageCount, processing) {
         if (processing || messageCount > 0) {
-            // The footer follows all messages and, while generating, the progress card.
-            conversationListState.scrollToItem(messageCount + if (processing) 1 else 0)
+            // Keep the response itself in view instead of scrolling past it to the footer.
+            conversationListState.scrollToItem(if (processing) messageCount else messageCount - 1)
         }
     }
     fun runWrite(
@@ -253,10 +261,11 @@ fun AiAssistantScreen(
             showHistory = false
         }
     }
-    fun send(text: String = question, fromComposer: Boolean = false) {
+    fun send(text: String = question, fromComposer: Boolean = false, encyclopediaOnly: Boolean = false) {
         val value = text.trim()
         if (processing || mutationLoading || value.isBlank()) return
         val submittedDraft = question.takeIf { fromComposer }
+        if (fromComposer) focusManager.clearFocus()
         val mode = selectedMode
         var owner = AiReplyOwner(launchContext, selectedConversationId)
         activeReplyOwner = owner
@@ -284,7 +293,8 @@ fun AiAssistantScreen(
                 }
                 val id = owner.conversationId ?: return@launch
                 val result = deliverAiReply(perform = {
-                    repository.askStream(id, value, mode) { token ->
+                    if (encyclopediaOnly) withContext(Dispatchers.IO) { repository.searchEncyclopedia(id, value) }
+                    else repository.askStream(id, value, mode) { token ->
                         withContext(Dispatchers.Main) {
                             if (activeJob === responseJob && processing &&
                                 owner.matches(visibleLaunchContext, selectedConversationId)) {
@@ -385,7 +395,9 @@ fun AiAssistantScreen(
                     }
                 }
             }
-            AiNotice("Доступ к личным источникам управляется в «Приватности». Облачные ответы и интернет-поиск зависят от настроек AI.")
+            if (!processing && messageCount == 0) {
+                AiNotice("Доступ к личным источникам управляется в «Приватности». Облачные ответы и интернет-поиск зависят от настроек AI.")
+            }
                 if (launchContext.module != null) AiNotice("Точка входа: ${launchContext.module.label}${launchContext.title?.let { " · $it" }.orEmpty()}. Контекст читается только при включённом доступе к этому модулю.")
                 Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     AiMode.entries.forEach { mode -> FilterChip(selected = selectedMode == mode, enabled = !processing, onClick = { selectedMode = mode; scope.launch { withContext(Dispatchers.IO) { repository.updatePreferences { it.copy(mode = mode) } }.also { if (it is AiWriteResult.Saved) snapshot = it.snapshot } } }, label = { Text(mode.label) }) }
@@ -500,7 +512,22 @@ fun AiAssistantScreen(
                         item { Spacer(Modifier.height(16.dp)) }
                     }
                 }
-                if (processing) LinearProgressIndicator(Modifier.fillMaxWidth())
+                if (processing) {
+                    Text("Готовлю ответ…", modifier = Modifier.padding(horizontal = 12.dp), style = MaterialTheme.typography.labelSmall)
+                    LinearProgressIndicator(Modifier.fillMaxWidth())
+                }
+                TextButton(
+                    onClick = { send(fromComposer = true, encyclopediaOnly = true) },
+                    enabled = !processing && !mutationLoading && question.isNotBlank(),
+                    modifier = Modifier.padding(horizontal = 12.dp).dvTestTag("dv_ai_search_encyclopedia"),
+                ) { Text("Найти офлайн в энциклопедии") }
+                if (!processing && current?.preferences != null && conversation?.messages.isNullOrEmpty()) {
+                    TextButton(
+                        onClick = { showQwenSetup = true },
+                        enabled = !processing && !mutationLoading,
+                        modifier = Modifier.padding(horizontal = 12.dp).dvTestTag("dv_ai_qwen_setup"),
+                    ) { Text("Настроить локальную модель Qwen") }
+                }
                 Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp), verticalAlignment = Alignment.Bottom) {
                     OutlinedTextField(value = question, onValueChange = { updateDraft(selectedConversationId, it.take(AiRepository.MAX_USER_MESSAGE_LENGTH)) }, modifier = Modifier.weight(1f).dvTestTag("dv_ai_question"), label = { Text("Вопрос · до ${AiRepository.MAX_USER_MESSAGE_LENGTH} символов") }, maxLines = 4, enabled = !processing)
                     IconButton(
@@ -543,6 +570,13 @@ fun AiAssistantScreen(
         runWrite({ repository.updatePreferences { latest -> latest.mergePrivacyDialog(opened, changed) } }, refreshOnFailure = true)
     }
     if (showAiSettings) AiProviderSettingsDialog(current?.preferences, onDismiss = { showAiSettings = false }) { opened, changed ->
+        runWrite({ repository.updatePreferences { latest -> latest.mergeProviderDialog(opened, changed) } }, refreshOnFailure = true)
+    }
+    if (showQwenSetup) AiProviderSettingsDialog(
+        current?.preferences,
+        onDismiss = { showQwenSetup = false },
+        modelSetupOnly = true,
+    ) { opened, changed ->
         runWrite({ repository.updatePreferences { latest -> latest.mergeProviderDialog(opened, changed) } }, refreshOnFailure = true)
     }
     if (showInsights) AlertDialog(onDismissRequest = { showInsights = false }, title = { Text("Аналитика DALVETER") },
@@ -683,10 +717,14 @@ private fun AiPrivacyDialog(preferences: AiPreferences?, onDismiss: () -> Unit, 
     )
 }
 
+internal fun formatAiModelDownloadProgress(percent: Int, downloadedMib: Float, speed: String): String =
+    "Загрузка: %d%% (%.1f / 468.6 МБ) · %s".format(java.util.Locale.ROOT, percent, downloadedMib, speed)
+
 @Composable
 private fun AiProviderSettingsDialog(
     preferences: AiPreferences?,
     onDismiss: () -> Unit,
+    modelSetupOnly: Boolean = false,
     onChange: (AiPreferences, AiPreferences) -> Unit
 ) {
     if (preferences == null) return
@@ -695,24 +733,25 @@ private fun AiProviderSettingsDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("AI · Провайдеры и модели") },
+        title = { Text(if (modelSetupOnly) "Локальная модель Qwen" else "AI · Провайдеры и модели") },
         text = {
             Column(Modifier.heightIn(max = 580.dp).verticalScroll(rememberScrollState())) {
-                Text("Режим работы ассистента:", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-                ru.dikora.app.data.ai.AiProviderMode.entries.forEach { pMode ->
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp)
-                    ) {
-                        androidx.compose.material3.RadioButton(
-                            selected = local.providerMode == pMode,
-                            onClick = { local = local.copy(providerMode = pMode) }
-                        )
-                        Spacer(Modifier.width(6.dp))
-                        Text(pMode.label, style = MaterialTheme.typography.bodySmall)
+                if (!modelSetupOnly) {
+                    Text("Режим работы ассистента:", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                    ru.dikora.app.data.ai.AiProviderMode.entries.forEach { pMode ->
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp)
+                        ) {
+                            androidx.compose.material3.RadioButton(
+                                selected = local.providerMode == pMode,
+                                onClick = { local = local.copy(providerMode = pMode) }
+                            )
+                            Spacer(Modifier.width(6.dp))
+                            Text(pMode.label, style = MaterialTheme.typography.bodySmall)
+                        }
                     }
                 }
-
                 Spacer(Modifier.height(8.dp))
                 Text("⚡ Локальная нейросеть (On-Device)", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
                 Text(
@@ -720,6 +759,12 @@ private fun AiProviderSettingsDialog(
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
+                if (modelSetupOnly) {
+                    Text(
+                        "Модель скачивается один раз. После установки интернет для ответов не нужен. Если загрузка прервётся, повторное нажатие попробует её продолжить.",
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                }
                 val context = androidx.compose.ui.platform.LocalContext.current
                 val scope = rememberCoroutineScope()
                 var modelRefreshTrigger by remember { mutableIntStateOf(0) }
@@ -781,7 +826,7 @@ private fun AiProviderSettingsDialog(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                "Загрузка: $downloadPercent% (%.1f / 468.6 МБ) · %s".format(java.util.Locale.ROOT, currentMb, speedStr),
+                                formatAiModelDownloadProgress(downloadPercent, currentMb, speedStr),
                                 style = MaterialTheme.typography.labelSmall
                             )
                             TextButton(
@@ -878,11 +923,15 @@ private fun AiProviderSettingsDialog(
                     ) {
                         if (modelState !is ru.dikora.app.data.ai.AiModelState.FileHeaderMatched && !isDownloading) {
                             Button(
-                                onClick = {
+                                onClick = install@{
+                                    if (!ru.dikora.app.data.ai.LlamaCppRuntime.isRuntimeAvailable()) {
+                                        importMessage = "Эта сборка не поддерживает локальную нейросеть. Модель не скачивалась. Можно пользоваться офлайн-поиском по энциклопедии."
+                                        return@install
+                                    }
+                                    val wifiNetwork = if (local.downloadOverWifiOnly) activeValidatedModelWifi(context) else null
                                     dispatchAiModelDownload(
                                         wifiOnly = local.downloadOverWifiOnly,
-                                        // The application declares no network-state permission.
-                                        safeWifiConfirmed = null,
+                                        safeWifiConfirmed = wifiNetwork != null,
                                         onBlocked = { importMessage = it },
                                     ) { confirmedWifi, allowCellular ->
                                         isDownloading = true
@@ -894,7 +943,15 @@ private fun AiProviderSettingsDialog(
                                                 downloadMgr.downloadModel(
                                                     metadata = ru.dikora.app.data.ai.AiModelRegistry.QWEN_2_5_0_5B,
                                                     isWifiConnected = confirmedWifi,
-                                                    allowCellular = allowCellular
+                                                    allowCellular = allowCellular,
+                                                    openWifiConnection = wifiNetwork?.let { selected ->
+                                                        { url ->
+                                                            check(activeValidatedModelWifi(context) == selected) {
+                                                                "Подтверждённое Wi-Fi-подключение изменилось. Повторите загрузку."
+                                                            }
+                                                            selected.openConnection(url)
+                                                        }
+                                                    },
                                                 ) { pct ->
                                                     scope.launch(Dispatchers.Main) {
                                                         downloadPercent = pct
@@ -917,7 +974,7 @@ private fun AiProviderSettingsDialog(
                                     }
                                 }
                             ) {
-                                Text("Скачать модель (491 МБ)")
+                                Text(if (modelSetupOnly) "Установить Qwen (491 МБ)" else "Скачать модель (491 МБ)")
                             }
                         }
                         if (modelState is ru.dikora.app.data.ai.AiModelState.FileHeaderMatched) {
@@ -1026,43 +1083,45 @@ private fun AiProviderSettingsDialog(
                     )
                 }
 
-                Spacer(Modifier.height(12.dp))
-                Text("☁️ Облачные модели (BYOK · Опционально)", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-                Text(
-                    "Используется прямой защищённый протокол HTTPS к OpenRouter (Llama 3.2 3B Free). DALVETER не имеет собственных серверов; ключ сохраняется на устройстве через Android Keystore.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.fillMaxWidth().padding(top = 4.dp)
-                ) {
-                    androidx.compose.material3.Checkbox(
-                        checked = local.isCloudConsentGranted,
-                        onCheckedChange = { local = local.copy(isCloudConsentGranted = it) }
-                    )
-                    Spacer(Modifier.width(6.dp))
-                    Text("Я согласен на передачу текста вопросов в облако после фильтрации. Не вводи личные данные.", style = MaterialTheme.typography.bodySmall)
-                }
-
-                if (local.isCloudConsentGranted) {
-                    OutlinedTextField(
-                        value = apiKeyText,
-                        onValueChange = {
-                            apiKeyText = it
-                            local = local.copy(userCloudApiKey = it.trim())
-                        },
-                        label = { Text("Личный API-ключ OpenRouter (sk-or-...)") },
-                        modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
-                        singleLine = true,
-                        visualTransformation = androidx.compose.ui.text.input.PasswordVisualTransformation()
-                    )
+                if (!modelSetupOnly) {
+                    Spacer(Modifier.height(12.dp))
+                    Text("☁️ Облачные модели (BYOK · Опционально)", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
                     Text(
-                        "Ключ используется для авторизации OpenRouter, не включается в резервные копии. Устаревший ключ потребуется ввести повторно.",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(top = 2.dp)
+                        "Используется прямой защищённый протокол HTTPS к OpenRouter (Llama 3.2 3B Free). DALVETER не имеет собственных серверов; ключ сохраняется на устройстве через Android Keystore.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.fillMaxWidth().padding(top = 4.dp)
+                    ) {
+                        androidx.compose.material3.Checkbox(
+                            checked = local.isCloudConsentGranted,
+                            onCheckedChange = { local = local.copy(isCloudConsentGranted = it) }
+                        )
+                        Spacer(Modifier.width(6.dp))
+                        Text("Я согласен на передачу текста вопросов в облако после фильтрации. Не вводи личные данные.", style = MaterialTheme.typography.bodySmall)
+                    }
+
+                    if (local.isCloudConsentGranted) {
+                        OutlinedTextField(
+                            value = apiKeyText,
+                            onValueChange = {
+                                apiKeyText = it
+                                local = local.copy(userCloudApiKey = it.trim())
+                            },
+                            label = { Text("Личный API-ключ OpenRouter (sk-or-...)") },
+                            modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
+                            singleLine = true,
+                            visualTransformation = androidx.compose.ui.text.input.PasswordVisualTransformation()
+                        )
+                        Text(
+                            "Ключ используется для авторизации OpenRouter, не включается в резервные копии. Устаревший ключ потребуется ввести повторно.",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(top = 2.dp)
+                        )
+                    }
                 }
             }
         },
@@ -1100,7 +1159,9 @@ private fun AiMessageCard(
         Column(Modifier.padding(12.dp)) {
             val headerTitle = when {
                 user -> "Ты"
-                message.evidenceSummary.contains("Qwen", ignoreCase = true) -> "DALVETER AI · Qwen2.5 (On-Device)"
+                message.evidenceSummary.startsWith("Офлайн-справка DALVETER.") -> "Справка DALVETER · без нейросети"
+                message.evidenceSummary.startsWith("Офлайн-поиск по энциклопедии") -> "Энциклопедия · офлайн-поиск"
+                isQwenAnswerEvidence(message.evidenceSummary) -> "DALVETER AI · Qwen2.5 (On-Device)"
                 message.evidenceSummary.contains("Wikipedia", ignoreCase = true) || message.text.contains("wikipedia", ignoreCase = true) -> "DALVETER AI · Интернет-поиск (Wikipedia)"
                 else -> "DALVETER AI · Локальный эксперт Core 3.0"
             }
@@ -1279,6 +1340,11 @@ private fun AiNotice(text: String, isError: Boolean = false) {
 }
 
 
+// The text of the generated reply never determines its provider label.
+internal fun isQwenAnswerEvidence(summary: String): Boolean =
+    summary.startsWith("Локальная модель. Передано записей: ") ||
+        summary.startsWith("Ответ локальной нейросети Qwen2.5 с контекстом Core 3.0")
+
 /** Presentation-only formatting for headings, bullets and paired bold markers. */
 internal fun formatAssistantText(raw: String): AnnotatedString =
     androidx.compose.ui.text.buildAnnotatedString {
@@ -1301,3 +1367,23 @@ internal fun formatAssistantText(raw: String): AnnotatedString =
             if (heading != null) pop()
         }
     }
+
+/** Local network state only; no SSID, scan, location permission, or network request. */
+private fun activeValidatedModelWifi(context: Context): Network? {
+    return try {
+        val manager = context.getSystemService(ConnectivityManager::class.java) ?: return null
+        val network = manager.activeNetwork ?: return null
+        val caps = manager.getNetworkCapabilities(network) ?: return null
+        network.takeIf {
+            isValidatedModelWifi(
+                wifi = caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI),
+                internet = caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET),
+                validated = caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED),
+                vpn = caps.hasTransport(NetworkCapabilities.TRANSPORT_VPN) ||
+                    !caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_VPN),
+            ) && manager.activeNetwork == network
+        }
+    } catch (_: RuntimeException) {
+        null
+    }
+}

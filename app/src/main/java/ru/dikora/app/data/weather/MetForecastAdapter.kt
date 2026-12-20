@@ -33,7 +33,8 @@ internal object MetForecastAdapter {
         val key = coordinateKey(location) ?: return RequestPlan.Blocked("Нужны корректные координаты")
         val matched = cache?.takeIf { it.key == key }
         if (matched != null && matched.expiresAt > now) return RequestPlan.ReuseCache
-        val headers = linkedMapOf("User-Agent" to "DALVETER ($contact)", "Accept" to "application/json")
+        val agent = if (MetPilotCity.contains(location)) "${MetPilotCity.USER_AGENT_PREFIX}$contact)" else "DALVETER ($contact)"
+        val headers = linkedMapOf("User-Agent" to agent, "Accept" to "application/json")
         matched?.lastModified?.takeIf { parseHttpDate(it)?.let { time -> time in 1..now } == true }
             ?.let { headers["If-Modified-Since"] = it }
         return RequestPlan.Request("$ENDPOINT?lat=${key.latitude}&lon=${key.longitude}", headers, key)

@@ -16,6 +16,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import ru.dikora.app.ui.theme.DikoraModuleHeader
 import ru.dikora.app.ui.theme.DikoraTokens
+import ru.dikora.app.R
+import ru.dikora.app.ui.theme.DalveterAssetIcon
 
 @Composable
 internal fun HomeDrawerCatalogEntry(onClick: () -> Unit) {
@@ -23,6 +25,16 @@ internal fun HomeDrawerCatalogEntry(onClick: () -> Unit) {
         label = { Text("Все разделы") },
         selected = false,
         icon = { Icon(Icons.Rounded.Search, contentDescription = null) },
+        onClick = onClick,
+    )
+}
+
+@Composable
+internal fun HomeDrawerAssistantEntry(onClick: () -> Unit) {
+    NavigationDrawerItem(
+        label = { Text("ИИ-помощник") },
+        selected = false,
+        icon = { DalveterAssetIcon(R.drawable.dv_tabler_book) },
         onClick = onClick,
     )
 }

@@ -77,6 +77,8 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.core.content.ContextCompat
@@ -110,6 +112,7 @@ import ru.dikora.app.data.weather.WeatherLoadResult
 import ru.dikora.app.data.weather.WeatherLocation
 import ru.dikora.app.data.weather.WeatherObservation
 import ru.dikora.app.data.weather.WeatherObservationKind
+import ru.dikora.app.data.weather.NotConfiguredWeatherProvider
 import ru.dikora.app.data.weather.WeatherRepository
 import ru.dikora.app.data.weather.WeatherSnapshot
 import ru.dikora.app.data.weather.WeatherWriteResult
@@ -272,7 +275,10 @@ fun WeatherScreen(
         else -> held
     }
 
-    val canRefreshForecast = !mapMismatch && forecast != null && !forecastRead.refreshing
+    val forecastSourceConfigured = repository.forecastProvider !is NotConfiguredWeatherProvider
+    val showForecastRefresh = forecastSourceConfigured && selectedLocation != null &&
+        forecast != WeatherForecastResult.NotConfigured
+    val canRefreshForecast = showForecastRefresh && !mapMismatch && forecast != null && !forecastRead.refreshing
 
     fun recheckForecast() {
         // Compare with the live counter: a second tap before recomposition must not start another request.
@@ -349,7 +355,8 @@ fun WeatherScreen(
         DikoraExpeditionHeader(
             title = "Погода",
             assetPath = "visual/bg_overcast_mountain_river.webp",
-            subtitle = "Погода и личные наблюдения · локально",
+            subtitle = if (selectedSection == WeatherSection.NOW && metCityPilotEnabled()) ""
+                else "Погода и личные наблюдения · локально",
             icon = Icons.Rounded.Cloud,
             onBack = onBack
         )
@@ -369,9 +376,19 @@ fun WeatherScreen(
             DikoraLoadingState(label = "Читаем сохранённые погодные данные…")
         }
         if (snapshot != null && weatherReadError == null) Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = DikoraTokens.pageGutter)) {
+            if (showsForecast && !forecastSourceConfigured &&
+                !(selectedSection == WeatherSection.NOW && metCityPilotEnabled())) {
+                StatusCard(WeatherDataStatus.NOT_CONFIGURED, "Онлайн-прогноз не подключён. Погодный дневник работает без интернета.")
+                Spacer(Modifier.height(8.dp))
+            }
             when (selectedSection) {
                 WeatherSection.NOW -> {
-                    WeatherSectionHeading("Погода сейчас", "Здесь показываются только данные, реально полученные от подключённого источника.")
+                    if (!metCityPilotEnabled()) WeatherSectionHeading("Погода сейчас", "Здесь показываются только данные, реально полученные от подключённого источника.")
+                    MetCityPilotForecast { available ->
+                        // A pilot result can arrive before this parent recomposes or its next tick fires.
+                        val pilotNow = forecastClockTick.value.let { repository.forecastTimeNow() }
+                        PilotForecastReadings(available, pilotNow)
+                    }
                     CurrentLocationCard(
                         places = places,
                         selectedLocation = selectedLocation,
@@ -413,7 +430,10 @@ fun WeatherScreen(
                     }
                     Spacer(Modifier.height(12.dp))
                     if (selectedLocation == null) {
-                        StatusCard(WeatherDataStatus.UNAVAILABLE, "Выбери сохранённое место MAP или введи населённый пункт. Названия вручную не геокодируются.")
+                        if (forecastSourceConfigured) StatusCard(
+                            WeatherDataStatus.UNAVAILABLE,
+                            "Выбери сохранённое место на карте или используй GPS. Ручное название не даёт координаты для прогноза."
+                        )
                     } else when (val current = forecast) {
                         is WeatherForecastResult.Available -> {
                             val status = current.forecast.status(forecastClock)
@@ -442,12 +462,14 @@ fun WeatherScreen(
                                     modifier = Modifier.padding(top = 8.dp), style = MaterialTheme.typography.bodyMedium)
                             }
                         }
-                        null -> Text("Проверяем доступность прогноза…")
-                        WeatherForecastResult.NotConfigured -> StatusCard(WeatherDataStatus.NOT_CONFIGURED, "Источник прогноза не подключён. Погодные значения не запрашиваются и не подставляются автоматически.")
+                        null -> if (forecastSourceConfigured) Text("Проверяем доступность прогноза…") else Unit
+                        WeatherForecastResult.NotConfigured -> if (forecastSourceConfigured) {
+                            StatusCard(WeatherDataStatus.NOT_CONFIGURED, "Источник прогноза не подключён. Погодные значения не запрашиваются и не подставляются автоматически.")
+                        } else Unit
                         is WeatherForecastResult.Unavailable -> StatusCard(WeatherDataStatus.UNAVAILABLE, current.message)
                         is WeatherForecastResult.Failure -> StatusCard(WeatherDataStatus.ERROR, current.message)
                     }
-                    if (selectedLocation != null) {
+                    if (showForecastRefresh) {
                         OutlinedButton(onClick = ::recheckForecast, enabled = canRefreshForecast,
                             modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
                             Text(if (forecastRead.refreshing) "Проверяем обновление…" else "Проверить обновление прогноза")
@@ -486,8 +508,9 @@ fun WeatherScreen(
                 }
                 WeatherSection.FORECAST, WeatherSection.HOURLY -> {
                     WeatherSectionHeading(if (selectedSection == WeatherSection.FORECAST) "Прогноз" else "Почасовая погода", "Сохранённые наблюдения пользователя не являются прогнозом.")
-                    if (selectedLocation == null) StatusCard(WeatherDataStatus.UNAVAILABLE, "Выбери место, чтобы проверить доступность источника.")
-                    else when (val result = forecast) {
+                    if (selectedLocation == null) {
+                        if (forecastSourceConfigured) StatusCard(WeatherDataStatus.UNAVAILABLE, "Выбери место, чтобы проверить доступность источника.")
+                    } else when (val result = forecast) {
                         is WeatherForecastResult.Available -> {
                             val status = result.forecast.status(forecastClock)
                             StatusCard(status, forecastStatusDetail(result, status, forecastClock))
@@ -504,12 +527,14 @@ fun WeatherScreen(
                             }
                             page.points.forEach { WeatherForecastPointCard(it) }
                         }
-                        null -> Text("Проверяем доступность прогноза…")
-                        WeatherForecastResult.NotConfigured -> StatusCard(WeatherDataStatus.NOT_CONFIGURED, "Прогноз пока недоступен. Ни один источник не подключён; данные не запрашиваются и не имитируются.")
+                        null -> if (forecastSourceConfigured) Text("Проверяем доступность прогноза…") else Unit
+                        WeatherForecastResult.NotConfigured -> if (forecastSourceConfigured) {
+                            StatusCard(WeatherDataStatus.NOT_CONFIGURED, "Прогноз пока недоступен. Ни один источник не подключён; данные не запрашиваются и не имитируются.")
+                        } else Unit
                         is WeatherForecastResult.Unavailable -> StatusCard(WeatherDataStatus.UNAVAILABLE, result.message)
                         is WeatherForecastResult.Failure -> StatusCard(WeatherDataStatus.ERROR, result.message)
                     }
-                    if (selectedLocation != null) {
+                    if (showForecastRefresh) {
                         OutlinedButton(onClick = ::recheckForecast, enabled = canRefreshForecast,
                             modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
                             Text(if (forecastRead.refreshing) "Проверяем обновление…" else "Проверить обновление прогноза")
@@ -733,6 +758,37 @@ private fun forecastStatusDetail(
     append(" · ${forecastValidityLabel(result.forecast, status, now)} · ${result.forecast.attribution}")
 }
 
+@Composable
+internal fun PilotForecastReadings(available: WeatherForecastResult.Available, pilotNow: Long) {
+    if (available.forecast.fetchedAt > pilotNow) {
+        StatusCard(WeatherDataStatus.UNAVAILABLE,
+            "Время получения прогноза ещё не наступило по часам устройства. Проверь дату и время.")
+    } else {
+        val status = available.forecast.status(pilotNow)
+        if (status == WeatherDataStatus.STALE) {
+            Text(WeatherDataStatus.STALE.label, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Bold)
+        }
+        val point = available.forecast.nearbySample(pilotNow)?.point
+            ?: available.forecast.hourly.lastOrNull { it.time <= pilotNow && forecastPointHasData(it) }
+        point?.let { WeatherForecastPointCard(it, fullWidthTemperature = true) }
+        PilotForecastSource(available, status, pilotNow)
+    }
+}
+
+@Composable
+private fun PilotForecastSource(result: WeatherForecastResult.Available, status: WeatherDataStatus, now: Long) {
+    var expanded by remember(result.forecast.locationId) { mutableStateOf(false) }
+    TextButton(onClick = { expanded = !expanded }, modifier = Modifier.fillMaxWidth()) {
+        val action = if (expanded) "Скрыть детали" else "Сроки и лицензия"
+        Text("Источник: MET Norway / CC BY 4.0 · $action")
+    }
+    if (expanded) {
+        Text(forecastStatusDetail(result, status, now), style = MaterialTheme.typography.bodyMedium)
+    }
+}
+
 private data class ForecastRead(val result: WeatherForecastResult?, val refreshing: Boolean = false, val completedRefresh: Int? = null)
 
 @Composable
@@ -801,12 +857,24 @@ private fun WeatherEmptyState(title: String, body: String, action: (@Composable 
 )
 
 @Composable
-private fun WeatherForecastPointCard(point: ru.dikora.app.data.weather.WeatherForecastPoint) {
+private fun WeatherForecastPointCard(
+    point: ru.dikora.app.data.weather.WeatherForecastPoint,
+    fullWidthTemperature: Boolean = false,
+) {
     Card(Modifier.fillMaxWidth().padding(vertical = 3.dp), shape = DikoraTokens.cardRadius, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
         Column(Modifier.padding(12.dp)) {
             Text(formatWeatherForecastTime(point.time), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
             point.temperatureC?.let { temperature ->
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                if (fullWidthTemperature) {
+                    Text("Температура", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(
+                        "${formatNumber(temperature)} °C",
+                        modifier = Modifier.fillMaxWidth(),
+                        style = MaterialTheme.typography.headlineMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                } else Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     DalveterAssetIcon(R.drawable.dv_weather_metric_temperature, Modifier.size(32.dp), tint = MaterialTheme.colorScheme.primary)
                     Column(Modifier.weight(1f)) {
                         Text("${formatNumber(temperature)} °C", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)

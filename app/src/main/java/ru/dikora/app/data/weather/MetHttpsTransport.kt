@@ -37,7 +37,8 @@ internal class MetHttpsTransport(
         val endpoint = "https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${key.latitude}&lon=${key.longitude}"
         require(request.url == endpoint) { "Недопустимый адрес MET" }
         val ua = request.headers["User-Agent"] ?: error("Нет идентификатора MET")
-        require(ua.startsWith("DALVETER (") && ua.endsWith(")") && ua.length in 16..211 && ua.all { it.code in 32..126 })
+        val agentPrefix = if (MetPilotCity.contains(location)) MetPilotCity.USER_AGENT_PREFIX else "DALVETER ("
+        require(ua.startsWith(agentPrefix) && ua.endsWith(")") && ua.length in 16..211 && ua.all { it.code in 32..126 })
         require(request.headers["Accept"] == "application/json")
         require(request.headers.keys.all { it in setOf("User-Agent", "Accept", "If-Modified-Since") })
         request.headers["If-Modified-Since"]?.let { require(MetForecastAdapter.parseHttpDate(it) != null) }

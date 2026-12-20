@@ -6,6 +6,12 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
+import androidx.compose.material3.DrawerValue
+import androidx.compose.material3.ModalDrawerSheet
+import androidx.compose.material3.ModalNavigationDrawer
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberDrawerState
+import kotlinx.coroutines.launch
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
@@ -27,6 +33,36 @@ import ru.dikora.app.ui.theme.DikoraTheme
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class FeatureCatalogNavigationUiTest {
     @get:Rule val compose = createComposeRule()
+
+    @Test fun assistantDrawerEntryIsNamedAndRunsOnlyAfterTap() {
+        var opens = 0
+        compose.setContent {
+            val density = LocalDensity.current
+            CompositionLocalProvider(LocalDensity provides Density(density.density, 2f)) {
+                DikoraTheme(darkTheme = false) {
+                    val drawer = rememberDrawerState(DrawerValue.Closed)
+                    val scope = rememberCoroutineScope()
+                    ModalNavigationDrawer(
+                        drawerState = drawer,
+                        drawerContent = {
+                            ModalDrawerSheet {
+                                HomeDrawerAssistantEntry { scope.launch { drawer.close(); opens++ } }
+                            }
+                        },
+                    ) { TextButton(onClick = { scope.launch { drawer.open() } }) { Text("Открыть меню") } }
+                }
+            }
+        }
+        val assistant = compose.onNode(hasText("ИИ-помощник") and hasClickAction())
+        compose.onNodeWithText("Открыть меню").assertIsDisplayed()
+        compose.runOnIdle { check(opens == 0) }
+        compose.onNodeWithText("Открыть меню").performClick()
+        assistant.assertIsDisplayed()
+        compose.runOnIdle { check(opens == 0) }
+        assistant.performClick()
+        compose.runOnIdle { check(opens == 1) }
+        assistant.assertIsNotDisplayed()
+    }
 
     @Test fun drawerCatalogueAndFixedBackAreAvailableAtDoubleFontSize() {
         compose.setContent {

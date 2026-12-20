@@ -462,6 +462,7 @@ fun HomeScreen(
     val drawerScope = rememberCoroutineScope()
     var overviewOpen by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     var routeMode by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<Boolean?>(null) }
+    var toolsExpanded by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     val homeScrollState = rememberLazyListState()
     val overviewScrollState = rememberLazyListState()
     routeMode?.let { create -> RouteStudioDialog(places, startNew = create) { routeMode = null } }
@@ -553,49 +554,52 @@ fun HomeScreen(
         }
         return
     }
+    androidx.activity.compose.BackHandler(enabled = drawer.isOpen) {
+        drawerScope.launch { drawer.close() }
+    }
     ModalNavigationDrawer(
         drawerState = drawer,
+        gesturesEnabled = drawer.isOpen,
         drawerContent = {
             ModalDrawerSheet(drawerContainerColor = MaterialTheme.colorScheme.background, modifier = Modifier.widthIn(max = 320.dp)) {
                 Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(12.dp)) {
-                    Box(
-                        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(DikoraPalette.ForestGreen),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        DikoraAssetImage("images/home_hero.jpg", null, Modifier.matchParentSize(),
-                            shape = RoundedCornerShape(14.dp), maxEdge = 640)
-                        Box(Modifier.matchParentSize().background(
-                            Brush.verticalGradient(listOf(Color(0xB3102119), Color(0xE6102119)))
-                        ))
-                        Column(
-                            Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 22.dp),
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.spacedBy(4.dp)
-                        ) {
-                            DikoraNatureMark(Modifier.size(width = 128.dp, height = 42.dp), Color.White)
-                            Text("DALVETER", style = MaterialTheme.typography.titleLarge.copy(letterSpacing = 3.sp),
-                                fontWeight = FontWeight.Bold, color = Color.White, textAlign = TextAlign.Center)
+                    Row(Modifier.fillMaxWidth().padding(start = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Text("Меню", modifier = Modifier.weight(1f).semantics { heading() },
+                            style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                        IconButton(onClick = { drawerScope.launch { drawer.close() } },
+                            modifier = Modifier.size(DikoraTokens.touchTarget)) {
+                            Icon(Icons.Rounded.Close, contentDescription = "Закрыть меню")
                         }
                     }
-                    Spacer(Modifier.height(8.dp))
+                    Spacer(Modifier.height(4.dp))
                     HomeDrawerCatalogEntry(onClick = { drawerScope.launch { drawer.close(); onOpenCatalog() } })
+                    HomeDrawerAssistantEntry(onClick = { drawerScope.launch { drawer.close(); onOpenAi() } })
                     val destinations = listOf(
-                        Triple("Главная", Icons.Rounded.Explore, { onNavigate(AppTab.HOME) }),
-                        Triple("Карта и места", Icons.Rounded.Map, { onNavigate(AppTab.PLACES) }),
-                        Triple("Знания", Icons.AutoMirrored.Rounded.MenuBook, onOpenKnowledge),
-                        Triple("План", Icons.Rounded.CalendarMonth, { onOpenPlannerSection(PlannerWorkspaceSection.ALL) }),
                         Triple("Снаряжение", Icons.Rounded.Backpack, onOpenGear),
                         Triple("Дневник", Icons.Rounded.EditNote, { onNavigate(AppTab.DIARY) }),
                         Triple("Маршруты", Icons.Rounded.Map, { routeMode = false }),
                         Triple("Сезоны", Icons.Rounded.Terrain, { onOpenSearch("сезон") }),
+                        Triple("Офлайн-центр", Icons.Rounded.Download, onOpenOfflineCenter),
                         Triple("Уведомления и обзор", Icons.Rounded.Notifications, { overviewOpen = true }),
                         Triple("Настройки", Icons.Rounded.Settings, { onNavigate(AppTab.PROFILE) }),
-                        Triple("Офлайн-центр", Icons.Rounded.Download, onOpenOfflineCenter)
+                        Triple("Главная", Icons.Rounded.Explore, { onNavigate(AppTab.HOME) }),
+                        Triple("Карта и места", Icons.Rounded.Map, { onNavigate(AppTab.PLACES) }),
+                        Triple("Знания", Icons.AutoMirrored.Rounded.MenuBook, onOpenKnowledge),
+                        Triple("План", Icons.Rounded.CalendarMonth, { onOpenPlannerSection(PlannerWorkspaceSection.ALL) })
                     )
-                    destinations.forEachIndexed { index, (label, glyph, action) ->
+                    destinations.forEach { (label, glyph, action) ->
                         NavigationDrawerItem(
-                            label = { Text(label) }, selected = index == 0,
-                            icon = { Icon(glyph, contentDescription = null) },
+                            label = { Text(label) }, selected = false,
+                            icon = {
+                                val themed = when (glyph) {
+                                    Icons.Rounded.Explore -> R.drawable.dv_trail3d_home
+                                    Icons.AutoMirrored.Rounded.MenuBook -> R.drawable.dv_trail3d_knowledge
+                                    Icons.Rounded.Backpack -> R.drawable.dv_trail3d_gear
+                                    else -> null
+                                }
+                                if (themed == null) Icon(glyph, contentDescription = null)
+                                else TrailShortcutIcon(themed, Modifier.size(30.dp))
+                            },
                             onClick = { drawerScope.launch { drawer.close(); action() } }
                         )
                     }
@@ -611,34 +615,16 @@ fun HomeScreen(
         ),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        item(key = "reference-hero") {
-            androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
-                val compact = ru.dikora.app.ui.theme.compactDikoraHomeHero(maxWidth.value,
-                    androidx.compose.ui.platform.LocalDensity.current.fontScale)
-                val shape = RoundedCornerShape(bottomStart = 20.dp, bottomEnd = 20.dp)
-                Box(Modifier.fillMaxWidth().clip(shape).background(DikoraPalette.ForestGreen)) {
-                    if (!compact) {
-                        DikoraAssetImage("images/home_hero.jpg", null, Modifier.matchParentSize(), shape = shape, maxEdge = 960)
-                        Box(Modifier.matchParentSize().background(Brush.verticalGradient(listOf(Color(0xB8102119), Color(0xB8102119), Color(0xE5102119)))))
-                    }
-                    Column(Modifier.fillMaxWidth().heightIn(min = if (compact) 0.dp else 198.dp).padding(horizontal = 10.dp, vertical = 6.dp)) {
-                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                            IconButton(onClick = { drawerScope.launch { drawer.open() } }, modifier = Modifier.size(48.dp)) {
-                                Icon(Icons.Rounded.Menu, contentDescription = "Открыть меню", tint = Color.White)
-                            }
-                            if (compact) Spacer(Modifier.weight(1f)) else Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-                                DikoraNatureMark(Modifier.size(width = 94.dp, height = 30.dp), Color.White)
-                                Text("DALVETER", style = MaterialTheme.typography.titleMedium.copy(letterSpacing = 2.sp), fontWeight = FontWeight.Bold, color = Color.White)
-                            }
-                            IconButton(onClick = { overviewOpen = true }, modifier = Modifier.size(48.dp)) {
-                                Icon(Icons.Rounded.Notifications, contentDescription = "Уведомления и обзор", tint = Color.White)
-                            }
-                        }
-                        if (compact) Text("DALVETER", modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp),
-                            style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = Color.White)
-                        else Spacer(Modifier.height(32.dp))
-                        Text("Привет!\nКуда сегодня?", modifier = Modifier.padding(start = 8.dp, bottom = 12.dp), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, color = Color.White)
-                    }
+        item(key = "home-header") {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                IconButton(onClick = { drawerScope.launch { drawer.open() } }, modifier = Modifier.size(48.dp)) {
+                    Icon(Icons.Rounded.Menu, contentDescription = "Открыть меню")
+                }
+                Text("DALVETER", modifier = Modifier.weight(1f),
+                    style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold,
+                    textAlign = TextAlign.Center)
+                IconButton(onClick = { overviewOpen = true }, modifier = Modifier.size(48.dp)) {
+                    Icon(Icons.Rounded.Notifications, contentDescription = "Уведомления и обзор")
                 }
             }
         }
@@ -655,19 +641,49 @@ fun HomeScreen(
                 }
             }
         }
+        item(key = "home-primary") {
+            SectionHeader(title = "Куда сегодня?")
+            Spacer(Modifier.height(6.dp))
+            val weather = weatherResult as? WeatherLoadResult.Success
+            val preview = remember(weather, now) {
+                weather?.let { ru.dikora.app.data.weather.selectHomeWeatherPreview(it, now) }
+            }
+            val forecast = preview?.forecast
+            val observation = preview?.observation
+            val temperature = preview?.forecastPoint?.temperatureC ?: observation?.temperatureC
+            val weatherDetail = when {
+                forecast != null -> "${if (preview?.isUpcoming == true) "Прогноз на" else "Прогноз за"} ${formatHomeDate(preview?.forecastPoint?.time ?: forecast.fetchedAt)} · ${preview?.locationName.orEmpty()}"
+                observation != null -> "Запись · ${formatHomeObservationDate(observation.observedAt)} · ${observation.locationName.ifBlank { "Место не указано" }}"
+                weatherResult == null -> "Загрузка данных"
+                weatherResult is WeatherLoadResult.Failure -> "Данные недоступны"
+                weatherIssues || preview?.gap == WeatherPreviewGap.INVALID_CACHE -> "Проверьте сохранённые данные"
+                preview?.gap == WeatherPreviewGap.STALE -> "Прогноз устарел"
+                preview?.gap == WeatherPreviewGap.NO_TEMPERATURE -> "Нет подходящих данных о температуре"
+                else -> "Нет сохранённых данных"
+            }
+            val weatherSummary = if (temperature == null) weatherDetail
+                else "${formatHomeNumber(temperature)} °C · $weatherDetail"
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                HomeShortcut("Карта", "Маршруты и места", R.drawable.dv_trail3d_map,
+                    { onNavigate(AppTab.PLACES) }, Modifier.testTag("home-primary-map"), emphasized = true)
+                HomeShortcut("Погода", weatherSummary, R.drawable.dv_trail3d_weather,
+                    onOpenWeather, Modifier.testTag("home-primary-weather"))
+                HomeShortcut("Полевой режим", "Инструменты выезда", R.drawable.dv_trail3d_field,
+                    { onOpenFieldMode(fieldPlanId.takeIf { outingMode == HomeOutingMode.RESUME || outingMode == HomeOutingMode.CREATE }, fieldOutingId) },
+                    Modifier.testTag("home-primary-field"))
+            }
+        }
         item(key = "home-search") {
-            HomeReferenceMini("Поиск по приложению", "Места, знания, планы и записи", Icons.Rounded.Search,
-                { onOpenSearch("") }, Modifier.fillMaxWidth(), R.drawable.dv_tabler_search)
+            HomeShortcut("Поиск по приложению", "Места, знания, планы и записи", R.drawable.dv_tabler_search,
+                { onOpenSearch("") }, Modifier.testTag("home-search"))
         }
-        item(key = "home-field-shortcut") {
-            HomeReferenceMini("Полевой режим", "Инструменты выезда", Icons.Rounded.Explore,
-                { onOpenFieldMode(fieldPlanId.takeIf { outingMode == HomeOutingMode.RESUME || outingMode == HomeOutingMode.CREATE }, fieldOutingId) },
-                Modifier.fillMaxWidth(), R.drawable.dv_phosphor_compass_bold)
+        item(key = "home-tools-toggle") {
+            TextButton(onClick = { toolsExpanded = !toolsExpanded },
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("home-all-tools")) {
+                Text(if (toolsExpanded) "Свернуть инструменты" else "Все инструменты")
+            }
         }
-        // Quick actions use real local module callbacks; no simulated route or weather data.
-        item(key = "home-quick-actions") {
-            SectionHeader(title = "Быстрые действия")
-            Spacer(Modifier.height(8.dp))
+        if (toolsExpanded) item(key = "home-quick-actions") {
             val actions = listOf(
                 Triple("Создать маршрут", R.drawable.dv_tabler_route, { routeMode = true }),
                 Triple("Офлайн-карты", R.drawable.dv_tabler_download, onOpenOfflineCenter),
@@ -675,7 +691,6 @@ fun HomeScreen(
                 Triple(if (outingMode == HomeOutingMode.CREATE) "Создать выезд" else "Открыть дневник",
                     R.drawable.dv_tabler_notebook, { if (outingMode == HomeOutingMode.CREATE) onCreateOuting() else onNavigate(AppTab.DIARY) }),
                 Triple("Создать план", R.drawable.dv_tabler_calendar, onCreatePlan),
-                Triple("Погода", R.drawable.dv_tabler_cloud, onOpenWeather),
                 Triple("Безопасность", R.drawable.dv_tabler_shield_check, onOpenSafety),
                 Triple("ИИ-помощник", R.drawable.dv_tabler_book, onOpenAi)
             )
@@ -795,33 +810,6 @@ fun HomeScreen(
                         tone = if (attention > 0) DikoraStatusTone.ATTENTION else DikoraStatusTone.NEUTRAL)
                     if (attention > 0) FeatureRow("Проверить локальные данные", "Состояние источников", Icons.Rounded.Security) { onNavigate(AppTab.PROFILE) }
                 }
-            }
-        }
-        item(key = "reference-weather-and-place") {
-            val weather = weatherResult as? WeatherLoadResult.Success
-            val preview = remember(weather, now) {
-                weather?.let { ru.dikora.app.data.weather.selectHomeWeatherPreview(it, now) }
-            }
-            val forecast = preview?.forecast
-            val observation = preview?.observation
-            val temperature = preview?.forecastPoint?.temperatureC ?: observation?.temperatureC
-            val weatherTitle = temperature?.let { "${formatHomeNumber(it)} °C" } ?: "Погода"
-            val weatherDetail = when {
-                forecast != null -> "${if (preview?.isUpcoming == true) "Прогноз на" else "Прогноз за"} ${formatHomeDate(preview?.forecastPoint?.time ?: forecast.fetchedAt)} · ${preview?.locationName.orEmpty()}"
-                observation != null -> "Запись · ${formatHomeObservationDate(observation.observedAt)} · ${observation.locationName.ifBlank { "Место не указано" }}"
-                weatherResult == null -> "Загрузка данных"
-                weatherResult is WeatherLoadResult.Failure -> "Данные недоступны"
-                weatherIssues || preview?.gap == WeatherPreviewGap.INVALID_CACHE -> "Проверьте сохранённые данные"
-                preview?.gap == WeatherPreviewGap.STALE -> "Прогноз устарел"
-                preview?.gap == WeatherPreviewGap.NO_TEMPERATURE -> "Нет подходящих данных о температуре"
-                else -> "Нет сохранённых данных"
-            }
-            androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
-                val two = dikoraTileColumns(maxWidth.value, androidx.compose.ui.platform.LocalDensity.current.fontScale, 2, 145f, 6f) == 2
-                val left: @Composable (Modifier) -> Unit = { m -> HomeReferenceMini(weatherTitle, weatherDetail, Icons.Rounded.Cloud, onOpenWeather, m, if (temperature != null) R.drawable.dv_weather_metric_temperature else R.drawable.dv_tabler_cloud) }
-                val right: @Composable (Modifier) -> Unit = { m -> HomeReferenceMini("Места на карте", "Открыть сохранённые точки", Icons.Rounded.Place, { onNavigate(AppTab.PLACES) }, m, ru.dikora.app.R.drawable.dv_action_location_target) }
-                if (two) Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) { left(Modifier.weight(1f)); right(Modifier.weight(1f)) }
-                else Column(verticalArrangement = Arrangement.spacedBy(6.dp)) { left(Modifier.fillMaxWidth()); right(Modifier.fillMaxWidth()) }
             }
         }
         item(key = "reference-places") {
@@ -2216,7 +2204,8 @@ fun ProfileScreen(
     onOpenCommunity: () -> Unit,
     onOpenControlCenter: () -> Unit,
     onOpenOfflineCenter: () -> Unit,
-    onOpenBackupCenter: () -> Unit
+    onOpenBackupCenter: () -> Unit,
+    regionField: @Composable () -> Unit = {},
 ) {
     var showDataNotice by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     var showLicenses by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
@@ -2242,6 +2231,8 @@ fun ProfileScreen(
             )
             SectionHeading("Личный кабинет")
             FeatureRow("Мой профиль", "Имя, фото, интересы и видимость", Icons.Rounded.Person, onOpenCommunity)
+
+            regionField()
 
             SectionHeading("Внешний вид")
             DikoraCard {
@@ -2444,6 +2435,51 @@ private fun HomeFeatureTile(
                 Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = Color.White)
                 if (subtitle.isNotBlank()) Text(subtitle, style = MaterialTheme.typography.bodySmall, color = Color.White)
             }
+        }
+    }
+}
+
+@Composable
+private fun TrailShortcutIcon(iconRes: Int, modifier: Modifier) {
+    androidx.compose.foundation.Image(
+        painter = androidx.compose.ui.res.painterResource(iconRes),
+        contentDescription = null,
+        modifier = modifier,
+    )
+}
+
+@Composable
+private fun HomeShortcut(
+    title: String,
+    detail: String,
+    iconRes: Int,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    emphasized: Boolean = false,
+) {
+    val colors = MaterialTheme.colorScheme
+    val content = if (emphasized) colors.onPrimaryContainer else colors.onSurface
+    Card(
+        onClick = onClick,
+        modifier = modifier.fillMaxWidth().heightIn(min = 48.dp),
+        shape = DikoraTokens.controlRadius,
+        colors = CardDefaults.cardColors(containerColor = if (emphasized) colors.primaryContainer else colors.surface),
+        border = if (emphasized) null else BorderStroke(1.dp, colors.outlineVariant),
+    ) {
+        Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 6.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            when (iconRes) {
+                R.drawable.dv_trail3d_map, R.drawable.dv_trail3d_weather, R.drawable.dv_trail3d_field ->
+                    TrailShortcutIcon(iconRes, Modifier.size(36.dp))
+                else -> DalveterAssetIcon(iconRes, modifier = Modifier.size(22.dp),
+                    tint = if (emphasized) content else colors.primary)
+            }
+            Column(Modifier.weight(1f)) {
+                Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = content)
+                Text(detail, style = MaterialTheme.typography.bodySmall,
+                    color = if (emphasized) content else colors.onSurfaceVariant)
+            }
+            Icon(Icons.Rounded.ChevronRight, contentDescription = null, modifier = Modifier.size(16.dp), tint = content)
         }
     }
 }

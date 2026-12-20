@@ -4,6 +4,14 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class AiAssistantFormattingTest {
+    @Test fun onlyAuthoritativeLocalModelReceiptsAreLabelledQwen() {
+        assertEquals(true, isQwenAnswerEvidence("Локальная модель. Передано записей: 2. Они не подтверждают все выводы модели."))
+        assertEquals(true, isQwenAnswerEvidence("Ответ локальной нейросети Qwen2.5 с контекстом Core 3.0."))
+        assertEquals(false, isQwenAnswerEvidence("Qwen недоступна, ответ подготовлен другим способом."))
+        assertEquals(false, isQwenAnswerEvidence("Найден справочный материал про Qwen."))
+        assertEquals(false, isQwenAnswerEvidence("Ответ облачной модели (OpenRouter BYOK)."))
+    }
+
     @Test fun headingsAndBold() {
         assertEquals("Заголовок\nВажно: текст", formatAssistantText("## Заголовок\n**Важно:** текст").text)
     }

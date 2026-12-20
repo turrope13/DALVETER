@@ -1,5 +1,5 @@
 {
-  "revision": 36,
+  "revision": 40,
   "articles": [
     {
       "id": "fish-perch-eu",
@@ -14738,6 +14738,360 @@
           "kind": "SAFETY_GUIDANCE",
           "checkedOn": "2026-12-12",
           "sourceUrl": "https://www.31.rospotrebnadzor.ru/kontrol-i-nadzor/sanitarnyy-nadzor/20300/"
+        }
+      ]
+    },
+    {
+      "id": "bird-white-throated-dipper",
+      "title": "Обыкновенная оляпка",
+      "category": "BIRDS",
+      "summary": "Тёмная короткохвостая птица с белой грудью, связанная с быстрыми ручьями и реками.",
+      "body": "У оляпки плотное тело и короткий хвост. На тёмно-буром фоне хорошо заметны белые горло и грудь. У перекатов птица добывает водных беспозвоночных, в том числе погружаясь на мелководье. Для определения сопоставляйте силуэт, рисунок оперения и место наблюдения: одно белое пятно не подтверждает вид.",
+      "regionalNotes": "Красная книга Мурманской области указывает вид для лесной зоны региона. Это подтверждает присутствие в регионе, но не описывает полный ареал.",
+      "seasonalNotes": "При сильных морозах может перемещаться к незамерзающему мелководью.",
+      "sourceTitle": "Красная книга Мурманской области — Гилязов А. С., Коханов В. Д.",
+      "sourceUrl": "https://portal.kgilc.ru/redbook/?q=Cinclus_cinclus",
+      "sourceStatus": "PARTIALLY_VERIFIED",
+      "verifiedAt": 1797638400000,
+      "isOfflineAvailable": true,
+      "catalogRevision": 37,
+      "isArchived": false,
+      "regions": [
+        "EUROPEAN_NORTH"
+      ],
+      "scientificName": "Cinclus cinclus",
+      "evidence": [
+        {
+          "kind": "TAXONOMY",
+          "checkedOn": "2026-12-19",
+          "sourceUrl": "https://portal.kgilc.ru/redbook/?q=Cinclus_cinclus"
+        },
+        {
+          "kind": "RUSSIAN_OCCURRENCES",
+          "checkedOn": "2026-12-19",
+          "sourceUrl": "https://portal.kgilc.ru/redbook/?q=Cinclus_cinclus"
+        }
+      ]
+    },
+    {
+      "id": "bird-eurasian-three-toed-woodpecker",
+      "title": "Трёхпалый дятел",
+      "category": "BIRDS",
+      "summary": "Чёрно-белый лесной дятел: у самца жёлтый верх головы, у самки он светлый, без жёлтой шапочки.",
+      "body": "При определении проверьте тёмную полосу через глаз, светлую спину и отсутствие красного в оперении. Жёлтое темя характерно для самца, поэтому его отсутствие не исключает вид. В хвойных лесах дятел ищет под корой насекомых и их личинок. Не приближайтесь к дуплу ради наблюдения.",
+      "regionalNotes": "Приокско-Террасный заповедник описывает вид для Подмосковья, в том числе для старых еловых лесов. Эта карточка не задаёт полный ареал.",
+      "seasonalNotes": "Источник описывает вид как оседлый; это не гарантия встречи в конкретном месте.",
+      "sourceTitle": "Приокско-Террасный государственный природный биосферный заповедник",
+      "sourceUrl": "https://pt-zapovednik.ru/picoides-tridactylus/",
+      "sourceStatus": "PARTIALLY_VERIFIED",
+      "verifiedAt": 1797638400000,
+      "isOfflineAvailable": true,
+      "catalogRevision": 37,
+      "isArchived": false,
+      "regions": [
+        "CENTRAL"
+      ],
+      "scientificName": "Picoides tridactylus",
+      "evidence": [
+        {
+          "kind": "TAXONOMY",
+          "checkedOn": "2026-12-19",
+          "sourceUrl": "https://pt-zapovednik.ru/picoides-tridactylus/"
+        },
+        {
+          "kind": "RUSSIAN_OCCURRENCES",
+          "checkedOn": "2026-12-19",
+          "sourceUrl": "https://pt-zapovednik.ru/picoides-tridactylus/"
+        }
+      ]
+    },
+    {
+      "id": "bird-eurasian-wryneck",
+      "title": "Вертишейка",
+      "category": "BIRDS",
+      "summary": "Небольшая птица из семейства дятловых с подвижной шеей и волнообразным полётом.",
+      "body": "У вертишейки по два пальца направлены вперёд и назад. В отличие от многих дятлов, она занимает готовые дупла, а не выдалбливает их сама. Питается прежде всего муравьями и их куколками. Для наблюдения достаточно записать несколько видимых признаков; не пытайтесь тревожить птицу у дупла.",
+      "regionalNotes": "Буреинский государственный заповедник описывает вид для речных долин и предгорий Хабаровского края. Это один региональный пример, а не полный ареал.",
+      "seasonalNotes": "Вертишейка перелётная; сроки встреч на одном участке нельзя переносить на всю Россию.",
+      "sourceTitle": "Государственный природный заповедник «Буреинский»",
+      "sourceUrl": "https://zapbureya.ru/news/neobychnyj-dyatel-vertishejka/",
+      "sourceStatus": "PARTIALLY_VERIFIED",
+      "verifiedAt": 1797638400000,
+      "isOfflineAvailable": true,
+      "catalogRevision": 38,
+      "isArchived": false,
+      "regions": [
+        "FAR_EAST"
+      ],
+      "scientificName": "Jynx torquilla",
+      "evidence": [
+        {
+          "kind": "TAXONOMY",
+          "checkedOn": "2026-12-19",
+          "sourceUrl": "https://zapbureya.ru/news/neobychnyj-dyatel-vertishejka/"
+        },
+        {
+          "kind": "RUSSIAN_OCCURRENCES",
+          "checkedOn": "2026-12-19",
+          "sourceUrl": "https://zapbureya.ru/news/neobychnyj-dyatel-vertishejka/"
+        }
+      ]
+    },
+    {
+      "id": "bird-siberian-jay",
+      "title": "Кукша",
+      "category": "BIRDS",
+      "summary": "Таёжная птица с буровато-серыми спиной и грудью, рыжими боками и надхвостьем.",
+      "body": "У кукши сдержанная буровато-серая окраска верха, на которой выделяются рыжие бока и перья у основания хвоста. Полезно сопоставить окраску с силуэтом и обстановкой: один рыжий участок оперения вид не подтверждает. Голос иногда включает звуки, похожие на голоса других птиц, поэтому только на слух вывод делать не стоит.",
+      "regionalNotes": "Заповедник «Магаданский» включает кукшу в свой региональный справочник и связывает её с таёжными местообитаниями. Карточка не описывает полный ареал.",
+      "seasonalNotes": "В региональном справочнике вид описан как оседлый; зимой птицы могут подлетать к посёлкам.",
+      "sourceTitle": "Заповедник «Магаданский» — региональный справочник, с. 55 PDF",
+      "sourceUrl": "https://magterra.ru/new/wp-content/uploads/2025/03/KNIZhKA-NA-site.pdf#page=55",
+      "sourceStatus": "PARTIALLY_VERIFIED",
+      "verifiedAt": 1797638400000,
+      "isOfflineAvailable": true,
+      "catalogRevision": 38,
+      "isArchived": false,
+      "regions": [
+        "FAR_EAST"
+      ],
+      "scientificName": "Perisoreus infaustus",
+      "evidence": [
+        {
+          "kind": "TAXONOMY",
+          "checkedOn": "2026-12-19",
+          "sourceUrl": "https://magterra.ru/new/wp-content/uploads/2025/03/KNIZhKA-NA-site.pdf#page=55"
+        },
+        {
+          "kind": "RUSSIAN_OCCURRENCES",
+          "checkedOn": "2026-12-19",
+          "sourceUrl": "https://magterra.ru/new/wp-content/uploads/2025/03/KNIZhKA-NA-site.pdf#page=55"
+        }
+      ]
+    },
+    {
+      "id": "fish-common-minnow",
+      "title": "Гольян обыкновенный",
+      "category": "FISH",
+      "summary": "Небольшая стайная рыба с вытянутым телом; рисунок боков меняется.",
+      "body": "У гольяна мелкая чешуя и небольшой рот на конце головы. Бока обычно светлее спины; на них могут быть поперечные тёмные полосы. Сочетайте рисунок, форму тела и положение рта: окраска сама по себе ненадёжна.",
+      "regionalNotes": "Музей-заповедник «Кижи» приводит этот вид для Онежского озера в Карелии, включая шхеры и открытую воду. Это региональный пример, а не полный ареал.",
+      "seasonalNotes": "В период размножения самцы могут темнеть, а нижняя часть тела краснеет.",
+      "sourceTitle": "Музей-заповедник «Кижи» — каталог природы Кижских шхер",
+      "sourceUrl": "https://site.kizhi.karelia.ru/nature/ryibyi/24",
+      "sourceStatus": "PARTIALLY_VERIFIED",
+      "verifiedAt": 1797638400000,
+      "isOfflineAvailable": true,
+      "catalogRevision": 39,
+      "isArchived": false,
+      "regions": [
+        "NORTHWEST"
+      ],
+      "scientificName": "Phoxinus phoxinus",
+      "evidence": [
+        {
+          "kind": "TAXONOMY",
+          "checkedOn": "2026-12-19",
+          "sourceUrl": "https://site.kizhi.karelia.ru/nature/ryibyi/24"
+        },
+        {
+          "kind": "RUSSIAN_OCCURRENCES",
+          "checkedOn": "2026-12-19",
+          "sourceUrl": "https://site.kizhi.karelia.ru/nature/ryibyi/24"
+        }
+      ]
+    },
+    {
+      "id": "fish-sunbleak",
+      "title": "Верховка",
+      "category": "FISH",
+      "summary": "Мелкая стайная рыба водоёмов со слабым течением.",
+      "body": "В региональном справочнике обычная длина указана около 4–6 см. Верховка держится группами и питается планктоном и насекомыми. Малый размер не отличает её от молоди других рыб: по одному наблюдению за стайкой вид подтвердить нельзя.",
+      "regionalNotes": "Татарская энциклопедия описывает вид для бассейна Волги; характерные водоёмы — небольшие озёра, пруды и спокойные участки рек и водохранилищ.",
+      "seasonalNotes": "По региональному справочнику размножение приходится на конец весны и первую половину лета.",
+      "sourceTitle": "Татарская энциклопедия TATARICA — региональный справочник",
+      "sourceUrl": "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/verhovka",
+      "sourceStatus": "PARTIALLY_VERIFIED",
+      "verifiedAt": 1797638400000,
+      "isOfflineAvailable": true,
+      "catalogRevision": 39,
+      "isArchived": false,
+      "regions": [
+        "VOLGA"
+      ],
+      "scientificName": "Leucaspius delineatus",
+      "evidence": [
+        {
+          "kind": "TAXONOMY",
+          "checkedOn": "2026-12-19",
+          "sourceUrl": "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/verhovka"
+        },
+        {
+          "kind": "RUSSIAN_OCCURRENCES",
+          "checkedOn": "2026-12-19",
+          "sourceUrl": "https://tatarica.org/ru/razdely/priroda/zhivotnyj-mir/verhovka"
+        }
+      ]
+    },
+    {
+      "id": "fish-siberian-stone-loach",
+      "title": "Сибирский усатый голец",
+      "category": "FISH",
+      "summary": "Вытянутая пятнистая пресноводная рыба с шестью усиками вокруг рта.",
+      "body": "У гольца небольшой рот и почти незаметная чешуя. Тело удлинённое; на коричневато-зелёном фоне заметны тёмные пятна. При сравнении учитывайте форму тела и усики вместе: по одному признаку легко спутать близкие виды.",
+      "regionalNotes": "Институт биологических проблем Севера ДВО РАН отмечает вид в Магаданской области в бассейне Колымы, прежде всего в реках с течением и галечным дном.",
+      "seasonalNotes": "В справочнике Магаданской области указан летний нерест; сроки для других регионов здесь не оцениваются.",
+      "sourceTitle": "Институт биологических проблем Севера ДВО РАН — рыбы Магаданской области",
+      "sourceUrl": "https://www.ibpn.ru/barbatula-toni",
+      "sourceStatus": "PARTIALLY_VERIFIED",
+      "verifiedAt": 1797638400000,
+      "isOfflineAvailable": true,
+      "catalogRevision": 39,
+      "isArchived": false,
+      "regions": [
+        "FAR_EAST"
+      ],
+      "scientificName": "Barbatula toni",
+      "evidence": [
+        {
+          "kind": "TAXONOMY",
+          "checkedOn": "2026-12-19",
+          "sourceUrl": "https://www.ibpn.ru/barbatula-toni"
+        },
+        {
+          "kind": "RUSSIAN_OCCURRENCES",
+          "checkedOn": "2026-12-19",
+          "sourceUrl": "https://www.ibpn.ru/barbatula-toni"
+        }
+      ]
+    },
+    {
+      "id": "bird-horned-puffin",
+      "title": "Ипатка",
+      "category": "BIRDS",
+      "summary": "Морская птица с массивным клювом; в летнем наряде тёмный верх контрастирует с белой нижней стороной.",
+      "body": "У взрослой ипатки в летнем наряде щёки светлые, а над глазом бывает виден небольшой кожистый вырост. Клюв крупный, оранжево-жёлтый. В осеннем и зимнем оперении лицо сереет; яркость клюва зависит и от возраста. Для наблюдения учитывайте окраску лица вместе с формой клюва.",
+      "regionalNotes": "Заповедник «Магаданский» приводит вид для скалистых побережий Охотского моря. Это региональный пример, а не полный ареал.",
+      "seasonalNotes": "Вне летнего наряда окраска головы и основания клюва меняется.",
+      "sourceTitle": "Заповедник «Магаданский» — справочник птиц",
+      "sourceUrl": "https://magterra.ru/new/wp-content/uploads/2025/03/KNIZhKA-NA-site.pdf#page=45",
+      "sourceStatus": "PARTIALLY_VERIFIED",
+      "verifiedAt": 1797638400000,
+      "isOfflineAvailable": true,
+      "catalogRevision": 40,
+      "isArchived": false,
+      "regions": [
+        "FAR_EAST"
+      ],
+      "scientificName": "Fratercula corniculata",
+      "evidence": [
+        {
+          "kind": "TAXONOMY",
+          "checkedOn": "2026-12-19",
+          "sourceUrl": "https://magterra.ru/new/wp-content/uploads/2025/03/KNIZhKA-NA-site.pdf#page=45"
+        },
+        {
+          "kind": "RUSSIAN_OCCURRENCES",
+          "checkedOn": "2026-12-19",
+          "sourceUrl": "https://magterra.ru/new/wp-content/uploads/2025/03/KNIZhKA-NA-site.pdf#page=45"
+        }
+      ]
+    },
+    {
+      "id": "bird-spectacled-guillemot",
+      "title": "Очковый чистик",
+      "category": "BIRDS",
+      "summary": "Морская птица с тёмным клювом и заметным светлым пятном вокруг глаза.",
+      "body": "Летом оперение очкового чистика преимущественно тёмное, а вокруг глаза выделяется белое пятно. Лапы красные, клюв прямой. Сопоставляйте рисунок лица и силуэт: издали мелкие детали не всегда различимы.",
+      "regionalNotes": "Институт биологических проблем Севера ДВО РАН описывает присутствие вида на северо-востоке России, в регионе Охотского моря.",
+      "seasonalNotes": "На сезонных перемещениях держится в прибрежных морских водах; конкретные сроки для всей России не приводятся.",
+      "sourceTitle": "ИБПС ДВО РАН — птицы Магаданской области",
+      "sourceUrl": "https://birds.ibpn.ru/cepphus-carbo",
+      "sourceStatus": "PARTIALLY_VERIFIED",
+      "verifiedAt": 1797638400000,
+      "isOfflineAvailable": true,
+      "catalogRevision": 40,
+      "isArchived": false,
+      "regions": [
+        "FAR_EAST"
+      ],
+      "scientificName": "Cepphus carbo",
+      "evidence": [
+        {
+          "kind": "TAXONOMY",
+          "checkedOn": "2026-12-19",
+          "sourceUrl": "https://birds.ibpn.ru/cepphus-carbo"
+        },
+        {
+          "kind": "RUSSIAN_OCCURRENCES",
+          "checkedOn": "2026-12-19",
+          "sourceUrl": "https://birds.ibpn.ru/cepphus-carbo"
+        }
+      ]
+    },
+    {
+      "id": "bird-grey-tailed-tattler",
+      "title": "Сибирский пепельный улит",
+      "category": "BIRDS",
+      "summary": "Кулик с пепельно-серым верхом, светлой полосой над глазом и сравнительно короткими жёлтыми ногами.",
+      "body": "Клюв у этого кулика длинный и тёмный. На груди и боках бывает заметен поперечный рисунок; низ туловища светлее верха. При сравнении с другими куликами смотрите на ноги, клюв и рисунок оперения вместе.",
+      "regionalNotes": "ИБПС ДВО РАН отмечает вид в Чукотке, Корякии, на Камчатке и в горных районах северо-востока России. Это примеры, не границы ареала.",
+      "seasonalNotes": "В сезон перемещений встречается не только у горных рек, но и на каменистых морских берегах.",
+      "sourceTitle": "ИБПС ДВО РАН — птицы Магаданской области (название Heteroscelus brevipes)",
+      "sourceUrl": "https://birds.ibpn.ru/heteroscelus-brevipes",
+      "sourceStatus": "PARTIALLY_VERIFIED",
+      "verifiedAt": 1797638400000,
+      "isOfflineAvailable": true,
+      "catalogRevision": 40,
+      "isArchived": false,
+      "regions": [
+        "CHUKOTKA",
+        "KAMCHATKA",
+        "FAR_EAST"
+      ],
+      "scientificName": "Tringa brevipes",
+      "evidence": [
+        {
+          "kind": "TAXONOMY",
+          "checkedOn": "2026-12-19",
+          "sourceUrl": "https://birds.ibpn.ru/heteroscelus-brevipes"
+        },
+        {
+          "kind": "RUSSIAN_OCCURRENCES",
+          "checkedOn": "2026-12-19",
+          "sourceUrl": "https://birds.ibpn.ru/heteroscelus-brevipes"
+        }
+      ]
+    },
+    {
+      "id": "bird-brant-goose",
+      "title": "Чёрная казарка",
+      "category": "BIRDS",
+      "summary": "Небольшой тёмный гусь; у взрослых птиц на шее заметна белая отметина.",
+      "body": "У чёрной казарки тёмные голова и шея, чёрные ноги и клюв. Белая отметина на шее хорошо видна у взрослых, но у молодых её может не быть. Один цветовой признак или размер не дают уверенного определения.",
+      "regionalNotes": "По сводке ИБПС ДВО РАН, в Магаданской области вид встречается во время миграций, главным образом в приморской полосе. Это региональный пример.",
+      "seasonalNotes": "В этой части Дальнего Востока наблюдения связаны с перелётами; сроки и численность здесь не оцениваются.",
+      "sourceTitle": "ИБПС ДВО РАН — птицы Магаданской области",
+      "sourceUrl": "https://birds.ibpn.ru/branta-bernicla",
+      "sourceStatus": "PARTIALLY_VERIFIED",
+      "verifiedAt": 1797638400000,
+      "isOfflineAvailable": true,
+      "catalogRevision": 40,
+      "isArchived": false,
+      "regions": [
+        "FAR_EAST"
+      ],
+      "scientificName": "Branta bernicla",
+      "evidence": [
+        {
+          "kind": "TAXONOMY",
+          "checkedOn": "2026-12-19",
+          "sourceUrl": "https://birds.ibpn.ru/branta-bernicla"
+        },
+        {
+          "kind": "RUSSIAN_OCCURRENCES",
+          "checkedOn": "2026-12-19",
+          "sourceUrl": "https://birds.ibpn.ru/branta-bernicla"
         }
       ]
     }

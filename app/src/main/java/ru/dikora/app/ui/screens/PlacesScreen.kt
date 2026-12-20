@@ -160,6 +160,11 @@ import ru.dikora.app.ui.map.MapUserPosition
 import ru.dikora.app.ui.map.MapViewport
 import ru.dikora.app.ui.map.OnlineRasterBasemapProvider
 import ru.dikora.app.ui.map.MapsforgeBasemapProvider
+import ru.dikora.app.ui.map.StarterBasemapOverview
+import ru.dikora.app.ui.map.BundledPlace
+import ru.dikora.app.ui.map.BundledChukotkaDetail
+import ru.dikora.app.ui.map.BundledPlaceSearchPanel
+import ru.dikora.app.ui.map.MapOnlinePrivacyNotice
 import ru.dikora.app.ui.map.MapScaleBar
 import ru.dikora.app.ui.map.MapCompass
 import ru.dikora.app.ui.map.PlaceOverlayProvider
@@ -188,7 +193,8 @@ fun PlacesScreen(
     onOpenFieldMode: (String, String) -> Unit = { _, _ -> },
     onInitialPlaceBack: () -> Unit = {},
     onlineBasemapProvider: MapBasemapProvider? = null,
-    networkMapsEnabled: Boolean = false
+    networkMapsEnabled: Boolean = false,
+    homeRegionId: String? = null,
 ) {
     val outings by remember(historySource) { historySource.observeOutings() }.collectAsState(initial = emptyList())
     var visitLinks by remember(placeVisitStore) { mutableStateOf<PlaceVisitLoadResult?>(null) }
@@ -208,6 +214,8 @@ fun PlacesScreen(
     var showSortMenu by remember { mutableStateOf(false) }
     var showEditor by remember { mutableStateOf(false) }
     var showRoutes by remember { mutableStateOf(false) }
+    var showPlaceSearch by remember { mutableStateOf(false) }
+    var foundBundledPlace by remember { mutableStateOf<BundledPlace?>(null) }
     var showConnectDevices by rememberSaveable { mutableStateOf(false) }
     var editingPlace by remember { mutableStateOf<PlaceEntry?>(null) }
     var selectedPlaceId by rememberSaveable { mutableStateOf<String?>(null) }
@@ -333,6 +341,11 @@ fun PlacesScreen(
         val offline = basemapProvider?.takeUnless { it === suppliedOnline } ?: MapsforgeBasemapProvider(mapCatalog.activeMap, activeMapFile)
         selectMapBasemapProvider(offline, suppliedOnline ?: onlineBasemapProvider ?: defaultOnlineProvider, allowOnlineMap, blockedSourceReason, hasSelectedOffline)
     }
+    fun setOnlineMapEnabled(enabled: Boolean) {
+        mapRendererMessage = null
+        allowOnlineMap = enabled
+        mapNetworkPreferences.edit().putBoolean("enabled", enabled).apply()
+    }
     var showDogHistoryLayer by rememberSaveable { mutableStateOf(false) }
     var dogHistoryPositions by remember { mutableStateOf<List<HistoricalDogPosition>>(emptyList()) }
     var dogHistoryMessage by remember { mutableStateOf<String?>(null) }
@@ -451,6 +464,21 @@ fun PlacesScreen(
         ) requestMapGps() else {
             mapUserPosition = null
             mapGpsMessage = "Разрешение точной геолокации не выдано. Положение не запрашивалось."
+        }
+    }
+
+    fun requestOrCenterMapGps() {
+        val position = mapUserPosition
+        if (position != null) {
+            centerMapAt(position.coordinates)
+        } else {
+            val fineGranted = ContextCompat.checkSelfPermission(
+                context, Manifest.permission.ACCESS_FINE_LOCATION,
+            ) == PackageManager.PERMISSION_GRANTED
+            if (fineGranted) requestMapGps()
+            else mapGpsPermissionLauncher.launch(
+                arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION),
+            )
         }
     }
 
@@ -583,6 +611,9 @@ fun PlacesScreen(
                         DikoraNatureMark(Modifier.size(width = 94.dp, height = 30.dp), Color.White)
                         Text("DALVETER", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = Color.White)
                     }
+                    IconButton(onClick = { showPlaceSearch = true }) {
+                        Icon(Icons.Rounded.Search, contentDescription = "Поиск населённого пункта", tint = Color.White)
+                    }
                     IconButton(onClick = { showLayerControls = true }) { Icon(Icons.Rounded.Place, contentDescription = "Слои карты", tint = Color.White) }
                 }
             }
@@ -597,12 +628,38 @@ fun PlacesScreen(
             }
         }
 
+        if (showPlaceSearch) item(key = "bundled-place-search") {
+            BundledPlaceSearchPanel(
+                onDismiss = { showPlaceSearch = false },
+                onSelect = { hit ->
+                    showPlaceSearch = false
+                    showMapOverview = true
+                    foundBundledPlace = hit
+                    if (viewportReady && mapProvider.availability is MapBasemapAvailability.Available) {
+                        centerMapAt(hit.coordinates, 12)
+                    }
+                },
+            )
+        }
+
         if (showMapOverview) {
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(DikoraTokens.spaceSmall)) {
                     val selectedMapPlace = selectedPlace
+                    val showStarterOverview = !isLoadingPlaces && loadResult is PlaceLoadResult.Success && viewportReady &&
+                        blockedSourceReason == null && !hasSelectedOffline && !allowOnlineMap &&
+                        mapProvider.availability is MapBasemapAvailability.Unavailable
                     val viewportHeight = (LocalConfiguration.current.screenHeightDp.dp - 220.dp).coerceIn(240.dp, 640.dp)
-                    Box(
+                    if (showStarterOverview) {
+                        BundledChukotkaDetail(homeRegionId, foundBundledPlace, hasSelectedOffline) {
+                            StarterBasemapOverview(
+                                foundPlace = foundBundledPlace,
+                                gpsBusy = mapGpsBusy,
+                                onRequestCoordinates = ::requestOrCenterMapGps,
+                                onEnableOnline = { setOnlineMapEnabled(true) },
+                            )
+                        }
+                    } else Box(
                         Modifier.fillMaxWidth().height(viewportHeight).clip(RoundedCornerShape(12.dp))
                             .background(MaterialTheme.colorScheme.surfaceVariant)
                     ) {
@@ -650,12 +707,7 @@ fun PlacesScreen(
                         )
                         Column(Modifier.align(Alignment.CenterEnd).padding(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             MapReferenceControl(Icons.Rounded.MyLocation, if (mapGpsBusy) "GPS…" else "Моё местоположение", !mapGpsBusy) {
-                                val position = mapUserPosition
-                                if (position != null) centerMapAt(position.coordinates)
-                                else {
-                                    val fineGranted = ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
-                                    if (fineGranted) requestMapGps() else mapGpsPermissionLauncher.launch(arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION))
-                                }
+                                requestOrCenterMapGps()
                             }
                             MapReferenceControl(Icons.Rounded.Add, "Приблизить", mapViewport != null && mapProvider.availability is MapBasemapAvailability.Available) { mapViewport?.let { centerMapAt(it.center, it.zoom + 1) } }
                             MapReferenceControl(Icons.Rounded.Remove, "Отдалить", mapViewport != null && mapProvider.availability is MapBasemapAvailability.Available) { mapViewport?.let { centerMapAt(it.center, it.zoom - 1) } }
@@ -810,15 +862,13 @@ fun PlacesScreen(
                     (mapProvider.availability as? MapBasemapAvailability.Available)?.let { available ->
                         Text(mapSourceSummary(available), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
                     }
-                    TextButton(onClick = {
-                        mapRendererMessage = null
-                        allowOnlineMap = !allowOnlineMap
-                        mapNetworkPreferences.edit().putBoolean("enabled", allowOnlineMap).apply()
-                    }) { Text(if (allowOnlineMap) "Отключить онлайн-карту" else "Включить онлайн-карту") }
-                    if (!allowOnlineMap) {
-                        Text("Онлайн-карта передаёт серверу IP-адрес и область просмотра.", style = MaterialTheme.typography.bodySmall)
+                    if (!showStarterOverview) {
+                        TextButton(onClick = { setOnlineMapEnabled(!allowOnlineMap) }) {
+                            Text(if (allowOnlineMap) "Отключить онлайн-карту" else "Включить онлайн-карту")
+                        }
+                        if (!allowOnlineMap) MapOnlinePrivacyNotice()
                     }
-                    if (mapProvider.availability is MapBasemapAvailability.Unavailable) {
+                    if (!showStarterOverview && mapProvider.availability is MapBasemapAvailability.Unavailable) {
                         Text("Подложка пока недоступна. GPS и сохранённые места работают без неё.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     mapRendererMessage?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }

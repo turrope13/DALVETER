@@ -8,7 +8,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.graphics.Color
-import ru.dikora.app.ui.theme.DikoraExpeditionHeader
+import ru.dikora.app.ui.theme.DikoraModuleHeader
 import ru.dikora.app.ui.theme.DikoraSearchField
 import ru.dikora.app.ui.theme.DikoraIllustratedEmptyState
 
@@ -42,6 +42,7 @@ import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.Explore
+import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.FavoriteBorder
 import androidx.compose.material.icons.rounded.PlayArrow
@@ -86,6 +87,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -478,15 +480,16 @@ fun PlannerScreen(
     val selectedPlan = currentPlans.singleOrNull { it.id == selectedPlanId }
 
     Column(Modifier.fillMaxSize()) {
-        DikoraExpeditionHeader(
+        DikoraModuleHeader(
             title = "План",
-            assetPath = "visual/bg_autumn_forest_trail.webp",
             subtitle = "Путешествия и подготовка к выездам",
             icon = Icons.Rounded.CalendarMonth,
             onBack = onBack
         )
-        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = DikoraTokens.pageGutter), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-            PlannerWorkspaceSection.entries.forEach { section ->
+        PlannerSectionSelector(
+            current = workspaceSection,
+            favoriteEnabled = favoriteReady && !favoriteBusy,
+            countLabel = { section ->
                 val count = when (section) {
                     PlannerWorkspaceSection.UPCOMING -> currentAndUpcomingCount
                     PlannerWorkspaceSection.ALL -> currentPlans.size
@@ -496,9 +499,10 @@ fun PlannerScreen(
                     PlannerWorkspaceSection.CANCELLED -> plansByStatus[PlannerStatus.CANCELLED] ?: 0
                     PlannerWorkspaceSection.FAVORITES -> if (favoriteReady) currentPlans.count { it.id in favoritePlanIds }.toString() else "?"
                 }
-                FilterChip(selected = workspaceSection == section, enabled = section != PlannerWorkspaceSection.FAVORITES || (favoriteReady && !favoriteBusy), onClick = { workspaceSection = section }, label = { Text("${section.label} · $count") })
-            }
-        }
+                count.toString()
+            },
+            onSelect = { workspaceSection = it },
+        )
         DikoraSearchField(value = query, onValueChange = { query = it }, label = "Название, место, цели или заметки", modifier = Modifier.padding(horizontal = DikoraTokens.pageGutter, vertical = 4.dp))
         val activeFilterCount = listOf(typeFilter != null, statusFilter != null, period != PlannerPeriod.ANY,
             sort != PlannerPlanSort.DATE, !groupByMonth).count { it }
@@ -570,7 +574,11 @@ fun PlannerScreen(
                                 Text(if (summaryExpanded) "Свернуть" else "Подробнее")
                             }
                         }
-                        BoxWithConstraints(Modifier.fillMaxWidth()) {
+                        if (!summaryExpanded) {
+                            Text("Планов: ${currentPlans.size} · Текущие и ближайшие: $currentAndUpcomingCount",
+                                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        if (summaryExpanded) BoxWithConstraints(Modifier.fillMaxWidth()) {
                             val columns = ru.dikora.app.ui.theme.dikoraGridColumns(maxWidth.value, LocalDensity.current.fontScale, 2)
                             val metrics = listOf("Всего планов" to currentPlans.size.toString(), "Текущие и ближайшие" to currentAndUpcomingCount.toString(),
                                 "Завершённые" to (plansByStatus[PlannerStatus.COMPLETED] ?: 0).toString(), "Подготовка" to (averageProgress?.let { "$it%" } ?: "—"))
@@ -920,6 +928,33 @@ internal fun PlannerPlanCard(
             Box(Modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, bottom = 14.dp)) {
                 LocalExportButton(
                     request = ru.dikora.app.data.export.LocalExportRequest("PLANNER", "PLAN", plan.id, "PLANNER-${plan.title}")
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun PlannerSectionSelector(
+    current: PlannerWorkspaceSection,
+    favoriteEnabled: Boolean,
+    countLabel: (PlannerWorkspaceSection) -> String,
+    onSelect: (PlannerWorkspaceSection) -> Unit,
+) {
+    var expanded by remember { mutableStateOf(false) }
+    Box(Modifier.fillMaxWidth().padding(horizontal = DikoraTokens.pageGutter)) {
+        OutlinedButton(onClick = { expanded = true }, modifier = Modifier.fillMaxWidth()
+            .heightIn(min = DikoraTokens.touchTarget).testTag("planner-section-trigger"), shape = DikoraTokens.controlRadius) {
+            Text("Раздел: ${current.label} · ${countLabel(current)}", modifier = Modifier.weight(1f))
+            Icon(Icons.Rounded.ExpandMore, contentDescription = null)
+        }
+        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+            PlannerWorkspaceSection.entries.forEach { section ->
+                DropdownMenuItem(
+                    text = { Text("${section.label} · ${countLabel(section)}") },
+                    modifier = Modifier.testTag("planner-section-option-${section.name}"),
+                    enabled = section != PlannerWorkspaceSection.FAVORITES || favoriteEnabled,
+                    onClick = { expanded = false; onSelect(section) },
                 )
             }
         }

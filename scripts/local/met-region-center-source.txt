@@ -1,0 +1,83 @@
+RU-AD|Maykop
+RU-AL|Gorno Altaysk
+RU-ALT|Barnaul
+RU-AMU|Blagoveshchensk
+RU-ARK|Archangel
+RU-AST|Astrakhan
+RU-BA|Ufa
+RU-BEL|Belgorod
+RU-BRY|Bryansk
+RU-BU|Ulan-Ude
+RU-CE|Grozny
+RU-CHE|Chelyabinsk
+RU-CHU|Anadyr
+RU-CU|Cheboksary
+RU-DA|Makhachkala
+RU-IN|Nazran
+RU-IRK|Irkutsk
+RU-IVA|Ivanovo
+RU-KAM|Petropavlovsk-Kamchatsky
+RU-KB|Nalchik
+RU-KC|Cherkessk
+RU-KDA|Krasnodar
+RU-KEM|Kemerovo
+RU-KGD|Kaliningrad
+RU-KGN|Kurgan
+RU-KHA|Khabarovsk
+RU-KHM|Khanty Mansiysk
+RU-KIR|Kirov|Kirov
+RU-KK|Abakan
+RU-KL|Elista
+RU-KLU|Kaluga
+RU-KO|Syktyvkar
+RU-KOS|Kostroma
+RU-KR|Petrozavodsk
+RU-KRS|Kursk
+RU-KYA|Krasnoyarsk
+RU-LEN|Gatchina
+RU-LIP|Lipetsk
+RU-MAG|Magadan
+RU-ME|Yoshkar Ola
+RU-MO|Saransk
+RU-MOS|Kolomna
+RU-MOW|Moscow
+RU-MUR|Murmansk
+RU-NEN|Naryan Mar
+RU-NGR|Velikiy Novgorod
+RU-NIZ|Nizhny Novgorod
+RU-NVS|Novosibirsk
+RU-OMS|Omsk
+RU-ORE|Orenburg
+RU-ORL|Orel
+RU-PER|Perm
+RU-PNZ|Penza
+RU-PRI|Vladivostok
+RU-PSK|Pskov
+RU-ROS|Rostov|Rostov
+RU-RYA|Ryazan
+RU-SA|Yakutsk
+RU-SAK|Yuzhno Sakhalinsk
+RU-SAM|Samara
+RU-SAR|Saratov
+RU-SE|Vladikavkaz
+RU-SMO|Smolensk
+RU-SPE|St.  Petersburg
+RU-STA|Stavropol
+RU-SVE|Yekaterinburg
+RU-TA|Kazan
+RU-TAM|Tambov
+RU-TOM|Tomsk
+RU-TUL|Tula
+RU-TVE|Tver
+RU-TY|Kyzyl
+RU-TYU|Tyumen
+RU-UD|Izhevsk
+RU-ULY|Ulyanovsk
+RU-VGG|Volgograd
+RU-VLA|Vladimir
+RU-VLG|Vologda
+RU-VOR|Voronezh
+RU-YAN|Salekhard
+RU-YAR|Yaroslavl
+RU-YEV|Birobidzhan
+RU-ZAB|Chita

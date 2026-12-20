@@ -7,8 +7,10 @@ internal data class MetForegroundAccess(
     val inUse: Boolean = false,
     val online: Boolean = false,
     val locationPermissionGranted: Boolean = false,
+    val publicCityConsent: Boolean = false,
 ) {
-    val allowsDispatch: Boolean get() = inUse && online && locationPermissionGranted
+    fun allowsDispatch(location: WeatherLocation): Boolean = inUse && online &&
+        (locationPermissionGranted || publicCityConsent && MetPilotCity.contains(location))
 }
 
 /** Candidate single-process dispatch boundary; not wired to Android UI.
@@ -31,7 +33,7 @@ internal class MetRequestSession(
                  checkCancellation: () -> Unit = {},
                  access: () -> MetForegroundAccess = { MetForegroundAccess() }): Result {
         checkCancellation()
-        fun authorized() = terms() && consent() && access().allowsDispatch
+        fun authorized() = terms() && consent() && access().allowsDispatch(location)
         if (!authorized()) return Result.Blocked("Передача координат MET не разрешена или сеть недоступна")
         if (persistenceFailed.get()) return Result.Blocked("Сетевые запросы MET отключены после ошибки записи ограничения")
         if (!active.compareAndSet(false, true)) return Result.Blocked("Запрос MET уже выполняется")

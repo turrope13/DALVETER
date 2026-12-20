@@ -126,6 +126,7 @@ class HomeMeasuredGeometryTest {
                 val headerGap = minGap(menu, overview) ?: error("Header controls did not share a row")
                 assertFalse("Header controls overlap", overlap)
                 val first = firstViewportDiagnostics()
+                if (frame == frames.first()) assertHomeToolDisclosure(list)
                 val query = auditCard(list, "Поиск по приложению", "Места, знания, планы и записи")
                 val field = auditCard(list, "Полевой режим", "Инструменты выезда")
                 println("HOME_GEOMETRY\t${if (dark) "dark" else "light"}\t${frame.w}x${frame.h}\t${(frame.font * 100).toInt()}" +
@@ -138,6 +139,24 @@ class HomeMeasuredGeometryTest {
             store.isDarkTheme = previousTheme
             store.hasCompletedWelcome = previousWelcome
         }
+    }
+
+    private fun assertHomeToolDisclosure(list: SemanticsNodeInteraction) {
+        for ((tag, label) in listOf("map" to "Карта", "weather" to "Погода", "field" to "Полевой режим")) {
+            val primary = hasTestTag("home-primary-$tag")
+            list.performScrollToNode(primary)
+            compose.onNode(primary and hasText(label) and hasClickAction()).assertIsDisplayed()
+        }
+        val toggle = hasTestTag("home-all-tools")
+        list.performScrollToNode(toggle)
+        compose.onNodeWithText("Создать маршрут").assertDoesNotExist()
+        compose.onNode(toggle and hasText("Все инструменты")).performScrollTo().performClick()
+        val createRoute = hasText("Создать маршрут") and hasClickAction()
+        list.performScrollToNode(createRoute)
+        compose.onNode(createRoute).performScrollTo().assertIsDisplayed()
+        list.performScrollToNode(toggle)
+        compose.onNode(toggle and hasText("Свернуть инструменты")).performScrollTo().performClick()
+        compose.onNodeWithText("Создать маршрут").assertDoesNotExist()
     }
 
     private fun anchor(description: String): Rect {

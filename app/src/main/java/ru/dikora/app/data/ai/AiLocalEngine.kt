@@ -12,6 +12,14 @@ class AiLocalEngine(
     private val dialogueEngine: AiDialogueEngine = AiDialogueEngine(),
     private val analyticsEngine: CrossDomainAnalyticsEngine = CrossDomainAnalyticsEngine()
 ) {
+    internal fun searchEncyclopedia(query: String, records: List<AiLocalRecord>): AiAnswer =
+        answerKnowledge(query, records.filter { it.module == AiModule.KNOWLEDGE }, AiMode.KNOWLEDGE, null)
+            .let { result ->
+                result.copy(
+                    evidenceSummary = "Офлайн-поиск по энциклопедии · без нейросети. " + result.evidenceSummary
+                )
+            }
+
     fun answer(
         question: String,
         selectedMode: AiMode,

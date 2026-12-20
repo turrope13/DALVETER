@@ -533,6 +533,7 @@ class AiModelDownloadManager(
         metadata: AiModelMetadata,
         isWifiConnected: Boolean,
         allowCellular: Boolean,
+        openWifiConnection: ((URL) -> java.net.URLConnection)? = null,
         onProgress: (Int) -> Unit
     ): Result<File> = withContext(Dispatchers.IO) {
         val restoreLease = LocalRestoreWriteBarrier.instance.tryWriter() ?: return@withContext Result.failure(IllegalStateException("Операция временно заблокирована."))
@@ -545,7 +546,7 @@ class AiModelDownloadManager(
             var activeConnection: HttpURLConnection? = null
             try {
                 isCancelled = false
-                if (!allowCellular && !isWifiConnected) {
+                if (!allowCellular && (!isWifiConnected || openWifiConnection == null)) {
                     val err = "Загрузка модели остановлена: включена защита трафика (требуется подключение по Wi-Fi)."
                     state = DownloadState.Error(err)
                     return@withContext Result.failure(IllegalStateException(err))
@@ -591,7 +592,10 @@ class AiModelDownloadManager(
                     currentCoroutineContext().ensureActive()
                     if (isCancelled) throw CancellationException("Загрузка модели отменена.")
                     require(isApprovedModelDownloadUrl(url)) { "Неподдерживаемый адрес загрузки модели." }
-                    conn = (url.openConnection() as HttpURLConnection).apply {
+                    // Bind every request, including redirects, to the approved Wi-Fi Network.
+                    // A disappearing network may fail, but must never fall back to cellular.
+                    val connection = if (allowCellular) url.openConnection() else checkNotNull(openWifiConnection)(url)
+                    conn = (connection as HttpURLConnection).apply {
                         connectTimeout = 15_000
                         readTimeout = 30_000
                         requestMethod = "GET"
