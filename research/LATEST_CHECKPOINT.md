@@ -6,3 +6,19 @@
 Нет /dev/kvm и телефона. Приёмка не пройдена. Далее проверить ответы помощника без подтверждённых источников.
 
 7422e08 · FieldAdvicePolicyTest, JUnitCore 4.13.2 — 2/3 красных до, 4/4 зелёных после добавления продолжения. Ограничение по русским словам эвристическое. Оба пути AiRepository проверены по коду, нужен тест с моделью. Далее вывести локальную справку на первый экран.
+
+6bb89825ed0fd2a576a4629323cc974097f16a03 · исходники, дерево 4731f008f9cddb5c04ed262279448c8c6221c614. Кнопка справки, карта/GPS и маркировка модели. JDK 17, Android 35, Gradle 8.9, bash scripts/ci/cache-robolectric-sdks.sh (4 SHA-512 OK). Компиляцию с 2 ГБ остановили из-за переполнения кучи, использовали одну JVM.
+
+```bash
+dv_check() {
+  bash gradlew --max-workers=2 -I gradle/verify-no-packaging.init.gradle -Dorg.gradle.jvmargs="-Xmx5000m -XX:ActiveProcessorCount=2 -Dfile.encoding=UTF-8" -Pkotlin.compiler.execution.strategy=in-process -PdalveterNativeAi=false "$@"
+}
+dv_check :app:testDebugUnitTest --tests '*AiAssistantDraftUiTest.offlineGuide*' --tests '*HomeRegionSettingTest' --tests '*FieldAdvicePolicyTest' --tests '*SensitiveTextPolicyTest' --tests '*FishingMethodsGuideTest'
+```
+
+PASS 12/12, в том числе Robolectric API 34 — смена/сброс региона, черновик без создания истории, оба пути отказа с повторным чтением истории. Это не перезапуск процесса. Компилятор предупреждает о nullable peek в NearbySavedPlaces.kt:52,54 (limit проверен).
+
+Проверки на той же ветке
+- python3 -B -m unittest discover -s scripts/local -p test_journal_sqlite_audit.py — 12/12.
+- python3 scripts/local/check-starter-basemap.py — 7/7, включая обе стороны ±180°. python3 -B scripts/local/test_map_wrap_contract.py — PASS. Это хостовые проверки.
+- https://download.mapsforge.org/maps/v5/russia/ — curl -fsS --max-filesize 512 -r 0-511 и -r 512-1023 с If-Range для far-eastern-fed-district-2.map дали 206 и ETag "620cce9b-661b40c201d50", 1645006491 байт. У -1.map.old тот же диапазон долгот 105.321900…180 (struct.unpack_from(">iiqqiiii", header, 20)). Нет подтверждения западных долгот Чукотки, полного хеша и разрешения на массовую загрузку. В приложение загрузку не включали.
