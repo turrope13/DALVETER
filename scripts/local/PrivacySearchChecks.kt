@@ -6,6 +6,15 @@ fun main() {
  fun test(name: String, block: () -> Unit) { try { block(); passed++; println("PASS $name") } catch(e: Throwable) { failed++; println("FAIL $name: ${e.message}") } }
  fun hidden(raw: String, secret: String) { check(!sanitizeAiText(raw).contains(secret)) }
  fun searchHidden(raw: String, secret: String) { check(!sanitizeText(raw).contains(secret)); check(globalSearchRelevance(normalizeGlobalSearch(secret), "Заметка", listOf(raw)) == null) }
+ for (point in listOf("64.73°, 177.51°", "66,16° с. ш., 169,81° з. д.", "90.00° С.Ш. 180.00° В.Д.", "-89.99°; -179.99°")) {
+  test("coordinate redaction and share warning $point") {
+   val raw = "Стоянка $point!"
+   check(sanitizeAiText(raw) == "Стоянка [координаты скрыты]!")
+   check(sanitizeText(raw) == "Стоянка [координаты скрыты]!")
+   check(ShareTextWarning.COORDINATES in communityShareWarnings(raw))
+  }
+ }
+ test("single temperature stays readable") { check(sanitizeAiText("Вода 10.50°") == "Вода 10.50°") }
  test("AI whitespace coordinates") { hidden("Точка 55.1234 37.1234", "55.1234") }
  test("AI newline coordinates") { hidden("Точка 55.1234\n37.1234", "55.1234") }
  test("AI dotted phone") { hidden("Телефон +7.999.123.45.67", "999.123") }

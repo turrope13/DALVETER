@@ -5,10 +5,13 @@ private const val DECIMAL = "[+-]?\\d{1,3}[.,]\\d{2,}"
 private const val SEPARATOR = "(?:[\\s\\p{Z}]*[,;/][\\s\\p{Z}]*|[\\s\\p{Z}]+)"
 private const val DMM = "\\d{1,3}°\\s*\\d{1,2}[.,]\\d+\\s*[′']"
 private const val DMS = "\\d{1,3}°\\s*\\d{1,2}[′']\\s*\\d{1,2}(?:[.,]\\d+)?[″\"]?"
+private const val LATITUDE = """(?:[NS]|[СсЮю]\.?[\s\p{Z}]*[Шш]\.?)"""
+private const val LONGITUDE = """(?:[EW]|[ВвЗз]\.?[\s\p{Z}]*[Дд]\.?)"""
 internal val sensitiveCoordinatePattern = Regex(
-    "(?i)(?:$DMS\\s*[NS]$SEPARATOR$DMS\\s*[EW]|" +
-        "$DMM\\s*[NS]$SEPARATOR$DMM\\s*[EW]|" +
-        "$DECIMAL\\s*°?\\s*[NS]$SEPARATOR$DECIMAL\\s*°?\\s*[EW]|" +
+    "(?i)(?:$DMS\\s*$LATITUDE$SEPARATOR$DMS\\s*$LONGITUDE|" +
+        "$DMM\\s*$LATITUDE$SEPARATOR$DMM\\s*$LONGITUDE|" +
+        "$DECIMAL\\s*°?\\s*$LATITUDE$SEPARATOR$DECIMAL\\s*°?\\s*$LONGITUDE|" +
+        """(?<!\d)$DECIMAL[\s\p{Z}]*°$SEPARATOR$DECIMAL[\s\p{Z}]*°|""" +
         "(?<!\\d)(?<!\\d\\.)$DECIMAL$SEPARATOR$DECIMAL(?!\\d|\\.\\d))"
 )
 private val emailPattern = Regex("[^\\s\\p{Z}@]+@[^\\s\\p{Z}@]+\\.[^\\s\\p{Z}@]+")
