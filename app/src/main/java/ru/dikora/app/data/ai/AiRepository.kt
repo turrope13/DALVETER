@@ -163,7 +163,12 @@ class AiRepository(
         val preferences = before.preferences.copy(mode = mode)
         if (preferences.providerMode == AiProviderMode.DISABLED) return AiWriteResult.Failure("Интеллектуальный ассистент отключён в настройках.")
         val previous = conversation.messages.filter { it.role == AiMessageRole.USER && it.createdAt >= (conversation.contextResetAt ?: 0L) }.takeLast(5).map { it.text }
-        val fieldGuide = findFishingMethodsGuide(question, mode, conversation.context)
+        val fieldGuide = fieldAdviceLimit(question, previous)?.let { limit ->
+            AiAnswer(
+                text = limit, mode = mode, insufficientData = true,
+                evidenceSummary = "Офлайн-справка DALVETER. Проверенного ответа нет.",
+            )
+        } ?: findFishingMethodsGuide(question, mode, conversation.context)
         val fixedAppHelp = AiTopicRouting.isFixedAppHelp(question)
         val requested = engine.requestedModule(question, mode, conversation.context, previous)
         val context = if (fieldGuide != null) {
@@ -328,7 +333,7 @@ class AiRepository(
         if (preferences.providerMode == AiProviderMode.DISABLED) return AiWriteResult.Failure("Интеллектуальный ассистент отключён в настройках.")
         val previous = conversation.messages.filter { it.role == AiMessageRole.USER && it.createdAt >= (conversation.contextResetAt ?: 0L) }.takeLast(5).map { it.text }
         val requested = engine.requestedModule(question, mode, conversation.context, previous)
-        if (findFishingMethodsGuide(question, mode, conversation.context) != null) {
+        if (fieldAdviceLimit(question, previous) != null || findFishingMethodsGuide(question, mode, conversation.context) != null) {
             return ask(conversationId, prompt, mode)
         }
         val isLocalLlmReady = localLlmProvider != null &&

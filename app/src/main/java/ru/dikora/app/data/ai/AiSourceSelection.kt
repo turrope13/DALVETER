@@ -75,7 +75,8 @@ internal fun boundedContext(
 
 /** Structured answers keep their source semantics, even if a model is available. */
 internal fun useLocalEvidence(module: AiModule?, mode: AiMode, launch: AiLaunchContext): Boolean =
-    module == AiModule.WEATHER || mode == AiMode.KNOWLEDGE ||
+    module == AiModule.WEATHER || module == AiModule.SAFETY || mode == AiMode.SAFETY ||
+        mode == AiMode.KNOWLEDGE ||
         (module == AiModule.KNOWLEDGE && launch.module == module && !launch.recordId.isNullOrBlank())
 
 /** Model inputs are projected from the local answer, never arbitrary leading rows.
