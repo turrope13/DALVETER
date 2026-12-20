@@ -110,71 +110,13 @@ with zipfile.ZipFile(archive) as z:
         raise SystemExit("BLOCKED: unexpected files in Gradle distribution")
 PY
 java_version=$("$JAVA_HOME/bin/java" -XshowSettings:properties -version 2>&1) || fail 'cannot start JDK'
-grep -Eq '^[[:space:]]*java\.specification\.version = 17[[:space:]]*
-args=(--offline --no-daemon --no-build-cache --no-configuration-cache --max-workers=1
-      -Dorg.gradle.java.home="$JAVA_HOME" -PdalveterNativeAi=false
-      -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest
-      --tests ru.dikora.app.ui.StarterBasemapOverviewUiTest --rerun)
-"$DV_GRADLE_HOME/bin/gradle" "${args[@]}" --dry-run
-status=0
-"$DV_GRADLE_HOME/bin/gradle" "${args[@]}" || status=$?
-clean_checkout
-python3 - "$status" <<'PY'
-from pathlib import Path
-import sys
-import xml.etree.ElementTree as ET
-
-exited = int(sys.argv[1])
-cls = "ru.dikora.app.ui.StarterBasemapOverviewUiTest"
-methods = {"firstOpenShowsBundledGeographyWithoutPersistingNetworkOptIn", "firstOpenInNativeGraphicsAtSameViewport"}
-xml = Path("app/build/test-results/testDebugUnitTest") / f"TEST-{cls}.xml"
-if not xml.is_file():
-    raise SystemExit(f"NOT RUN: no selected JUnit XML, Gradle exit {exited}")
-tests = ET.parse(xml).getroot().findall("testcase")
-names = {case.get("name") for case in tests}
-if (exited or len(tests) != 2 or names != methods or
-    any(case.get("classname") != cls or any(case.find(tag) is not None for tag in ("failure", "error", "skipped")) for case in tests)):
-    raise SystemExit(f"NOT PASS: selected XML incomplete or failed; Gradle exit {exited}; inspect test log")
-if any(Path("app/build").rglob("*.apk")) or any(Path("app/build").rglob("*.aab")):
-    raise SystemExit("NOT PASS: unexpected package under app/build")
-print("PASS: both selected map tests passed; not full regression or Android device acceptance.")
-PY
- <<<"$java_version" || fail 'running Java is not JDK 17'
+grep -Eq '^[[:space:]]*java\.specification\.version = 17[[:space:]]*$' <<<"$java_version" || fail 'running Java is not JDK 17'
 javac_version=$("$JAVA_HOME/bin/javac" -version 2>&1) || fail 'cannot start javac'
 grep -Eq '^javac 17([.+-]|$)' <<<"$javac_version" || fail 'running javac is not version 17'
 "$JAVA_HOME/bin/java" -version
 printf '%s\n' "$javac_version"
 gradle_version=$("$DV_GRADLE_HOME/bin/gradle" --version) || fail 'cannot start Gradle'
-grep -Eq '^Gradle 8\.9[[:space:]]*
-args=(--offline --no-daemon --no-build-cache --no-configuration-cache --max-workers=1
-      -Dorg.gradle.java.home="$JAVA_HOME" -PdalveterNativeAi=false
-      -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest
-      --tests ru.dikora.app.ui.StarterBasemapOverviewUiTest --rerun)
-"$DV_GRADLE_HOME/bin/gradle" "${args[@]}" --dry-run
-status=0
-"$DV_GRADLE_HOME/bin/gradle" "${args[@]}" || status=$?
-clean_checkout
-python3 - "$status" <<'PY'
-from pathlib import Path
-import sys
-import xml.etree.ElementTree as ET
-
-exited = int(sys.argv[1])
-cls = "ru.dikora.app.ui.StarterBasemapOverviewUiTest"
-methods = {"firstOpenShowsBundledGeographyWithoutPersistingNetworkOptIn", "firstOpenInNativeGraphicsAtSameViewport"}
-xml = Path("app/build/test-results/testDebugUnitTest") / f"TEST-{cls}.xml"
-if not xml.is_file():
-    raise SystemExit(f"NOT RUN: no selected JUnit XML, Gradle exit {exited}")
-tests = ET.parse(xml).getroot().findall("testcase")
-names = {case.get("name") for case in tests}
-if (exited or len(tests) != 2 or names != methods or
-    any(case.get("classname") != cls or any(case.find(tag) is not None for tag in ("failure", "error", "skipped")) for case in tests)):
-    raise SystemExit(f"NOT PASS: selected XML incomplete or failed; Gradle exit {exited}; inspect test log")
-if any(Path("app/build").rglob("*.apk")) or any(Path("app/build").rglob("*.aab")):
-    raise SystemExit("NOT PASS: unexpected package under app/build")
-print("PASS: both selected map tests passed; not full regression or Android device acceptance.")
-PY
- <<<"$gradle_version" || fail 'running Gradle is not version 8.9'
+grep -Eq '^Gradle 8\.9[[:space:]]*$' <<<"$gradle_version" || fail 'running Gradle is not version 8.9'
 printf '%s\n' "$gradle_version"
 args=(--offline --no-daemon --no-build-cache --no-configuration-cache --max-workers=1
       -Dorg.gradle.java.home="$JAVA_HOME" -PdalveterNativeAi=false
