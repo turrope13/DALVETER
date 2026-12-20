@@ -727,7 +727,7 @@ fun KnowledgeScreen(
         }
         },
         filters = {
-        if (selectedEntry == null && selectedCollectionId == null) {
+        if (selectedEntry == null && selectedCollectionId == null && (!rootCatalogue || searchPanelOpen)) {
             OutlinedTextField(
                 value = query,
                 onValueChange = { query = it },
@@ -745,8 +745,6 @@ fun KnowledgeScreen(
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                 keyboardActions = KeyboardActions(onSearch = { rememberSearch(query) })
             )
-        }
-        if (selectedEntry == null && selectedCollectionId == null && (!rootCatalogue || searchPanelOpen)) {
             searchHistoryError?.let {
                 Text("История поиска недоступна: $it", modifier = Modifier.padding(horizontal = DikoraTokens.pageGutterCompact), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
             }
