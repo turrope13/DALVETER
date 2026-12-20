@@ -45,7 +45,7 @@ class WeatherForecastClockRollbackUiTest {
         compose.onNodeWithText(futureReceipt, substring = true).assertDoesNotExist()
     }
 
-@Test fun mountedForecastReturnsAtExactReceiptTime() {
+    @Test fun mountedForecastReturnsAtExactReceiptTime() {
         showWeather()
         openDaily()
         await(hasText("7 °C"))
