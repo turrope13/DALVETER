@@ -1,0 +1,940 @@
+diff --git a/app/src/main/java/ru/dikora/app/data/LocalStore.kt b/app/src/main/java/ru/dikora/app/data/LocalStore.kt
+index 481feaf..860a85a 100644
+--- a/app/src/main/java/ru/dikora/app/data/LocalStore.kt
++++ b/app/src/main/java/ru/dikora/app/data/LocalStore.kt
+@@ -111,7 +111,18 @@ class LocalStore internal constructor(private val preferences: SharedPreferences
+ 
+     override fun loadPlaces(): PlaceLoadResult = synchronized(PLACE_LOCK) { loadPlacesUnsafe() }
+ 
+-    override fun updatePlaces(transform: (List<PlaceEntry>) -> List<PlaceEntry>): PlaceUpdateResult = withRestoreDocumentWrite({ PlaceUpdateResult.Rejected("Запись временно заблокирована.") }) {
++    override fun updatePlaces(transform: (List<PlaceEntry>) -> List<PlaceEntry>): PlaceUpdateResult =
++        updatePlacesInternal(null, transform)
++
++    override fun updatePlacesGuarded(
++        beforeCommit: () -> String?,
++        transform: (List<PlaceEntry>) -> List<PlaceEntry>,
++    ): PlaceUpdateResult = updatePlacesInternal(beforeCommit, transform)
++
++    private fun updatePlacesInternal(
++        beforeCommit: (() -> String?)?,
++        transform: (List<PlaceEntry>) -> List<PlaceEntry>,
++    ): PlaceUpdateResult = withRestoreDocumentWrite({ PlaceUpdateResult.Rejected("Запись временно заблокирована.") }) {
+         synchronized(PLACE_LOCK) {
+             val current = when (val loaded = loadPlacesUnsafe(forMutation = true)) {
+                 is PlaceLoadResult.Success -> loaded.places
+@@ -127,6 +138,8 @@ class LocalStore internal constructor(private val preferences: SharedPreferences
+             } catch (error: Exception) {
+                 return@synchronized PlaceUpdateResult.Rejected(error.message ?: "Не удалось подготовить запись мест.")
+             }
++            val denial = beforeCommit?.invoke()
++            if (denial != null) return@synchronized PlaceUpdateResult.Rejected(denial)
+             commitPlaceUpdate(encoded, updated)
+         }
+     }
+diff --git a/app/src/main/java/ru/dikora/app/data/PlaceRepository.kt b/app/src/main/java/ru/dikora/app/data/PlaceRepository.kt
+index ed6fa96..4371b57 100644
+--- a/app/src/main/java/ru/dikora/app/data/PlaceRepository.kt
++++ b/app/src/main/java/ru/dikora/app/data/PlaceRepository.kt
+@@ -20,6 +20,13 @@ import java.util.UUID
+ interface PlaceRepository {
+     fun loadPlaces(): PlaceLoadResult
+     suspend fun savePlace(draft: PlaceDraft, newPhotoUris: List<Uri> = emptyList()): Result<PlaceSaveOutcome>
++
++    /** Optional local capability: never fall back to an unguarded write. */
++    suspend fun savePlaceGuarded(
++        draft: PlaceDraft,
++        newPhotoUris: List<Uri>,
++        beforeCommit: () -> String?,
++    ): Result<PlaceSaveOutcome> = Result.failure(IllegalStateException("Проверяемое сохранение координат не поддерживается."))
+     suspend fun deletePlace(id: String): Result<PlaceDeleteOutcome>
+     suspend fun setFavorite(id: String, favorite: Boolean): Result<Unit>
+     fun photoFile(fileName: String): File
+@@ -57,9 +64,27 @@ class LocalPlaceRepository(
+     override fun loadPlaces(): PlaceLoadResult = storage.loadPlaces()
+ 
+     override suspend fun savePlace(draft: PlaceDraft, newPhotoUris: List<Uri>): Result<PlaceSaveOutcome> =
++        savePlaceInternal(draft, newPhotoUris, null)
++
++    override suspend fun savePlaceGuarded(
++        draft: PlaceDraft,
++        newPhotoUris: List<Uri>,
++        beforeCommit: () -> String?,
++    ): Result<PlaceSaveOutcome> = savePlaceInternal(draft, newPhotoUris, beforeCommit)
++
++    private suspend fun savePlaceInternal(
++        draft: PlaceDraft,
++        newPhotoUris: List<Uri>,
++        beforeCommit: (() -> String?)?,
++    ): Result<PlaceSaveOutcome> =
+         withContext(Dispatchers.IO) {
+             mutationMutex.withRestoreWriterResult {
+                 captureResult {
++                    val saveContext = currentCoroutineContext()
++                    if (beforeCommit != null) {
++                        saveContext.ensureActive()
++                        beforeCommit()?.let { error(it) }
++                    }
+                     val cleanName = draft.name.trim()
+                     require(cleanName.isNotEmpty()) { "Укажи название места." }
+                     require((draft.latitude == null) == (draft.longitude == null)) {
+@@ -112,8 +137,7 @@ class LocalPlaceRepository(
+                         isPrivate = true
+                     )
+ 
+-                    val updateResult = try {
+-                        storage.updatePlaces { latest ->
++                    val updatePlace: (List<PlaceEntry>) -> List<PlaceEntry> = { latest ->
+                             if (oldEntry == null) {
+                                 require(latest.none { it.id == entry.id }) { "Не удалось назначить уникальный ID месту." }
+                                 listOf(entry) + latest
+@@ -128,7 +152,22 @@ class LocalPlaceRepository(
+                                 }
+                                 latest.map { current -> if (current.id == oldEntry.id) entry else current }
+                             }
+-                        }
++                    }
++                    var cancellationBeforeCommit: CancellationException? = null
++                    val updateResult = try {
++                        if (beforeCommit == null) storage.updatePlaces(updatePlace)
++                        else storage.updatePlacesGuarded(beforeCommit = {
++                            // This callback runs synchronously under the store lock, only before a write.
++                            try {
++                                saveContext.ensureActive()
++                                beforeCommit()
++                            } catch (cancelled: CancellationException) {
++                                cancellationBeforeCommit = cancelled
++                                "Сохранение места отменено."
++                            } catch (_: Exception) {
++                                "Не удалось подтвердить возможность сохранения GPS-координат."
++                            }
++                        }, transform = updatePlace)
+                     } catch (cancelled: CancellationException) {
+                         // Storage was invoked: persistence may already have occurred.
+                         throw cancelled
+@@ -147,6 +186,18 @@ class LocalPlaceRepository(
+                             PlaceSaveOutcome(entry, cleanupFailures)
+                         }
+                         is PlaceUpdateResult.Rejected -> {
++                            val cancelled = cancellationBeforeCommit
++                            if (cancelled != null) {
++                                // Only this operation's newly copied files, and only on a definite rejection.
++                                copiedPhotoNames.forEach { name ->
++                                    try {
++                                        if (!photoStorage.delete(name)) cancelled.addSuppressed(IOException("Не удалось убрать временное фото."))
++                                    } catch (cleanupError: Exception) {
++                                        if (cleanupError !== cancelled) cancelled.addSuppressed(cleanupError)
++                                    }
++                                }
++                                throw cancelled
++                            }
+                             copiedPhotoNames.forEach(photoStorage::delete)
+                             error(updateResult.message)
+                         }
+diff --git a/app/src/main/java/ru/dikora/app/data/PlaceStorage.kt b/app/src/main/java/ru/dikora/app/data/PlaceStorage.kt
+index 38835d6..68641c2 100644
+--- a/app/src/main/java/ru/dikora/app/data/PlaceStorage.kt
++++ b/app/src/main/java/ru/dikora/app/data/PlaceStorage.kt
+@@ -53,4 +53,10 @@ interface PlaceStorage {
+ 
+     /** Atomically reads, transforms, and persists the list for this storage implementation. */
+     fun updatePlaces(transform: (List<PlaceEntry>) -> List<PlaceEntry>): PlaceUpdateResult
++
++    /** Evaluate under the store lock, after preparation and before any data write. Null admits. */
++    fun updatePlacesGuarded(
++        beforeCommit: () -> String?,
++        transform: (List<PlaceEntry>) -> List<PlaceEntry>,
++    ): PlaceUpdateResult = PlaceUpdateResult.Rejected("Проверяемое сохранение координат не поддерживается.")
+ }
+diff --git a/app/src/main/java/ru/dikora/app/ui/screens/MapGpsFreshness.kt b/app/src/main/java/ru/dikora/app/ui/screens/MapGpsFreshness.kt
+new file mode 100644
+index 0000000..b38e93e
+--- /dev/null
++++ b/app/src/main/java/ru/dikora/app/ui/screens/MapGpsFreshness.kt
+@@ -0,0 +1,57 @@
++package ru.dikora.app.ui.screens
++
++import ru.dikora.app.data.GpsFixPolicy
++import ru.dikora.app.ui.map.MapUserPosition
++import java.util.concurrent.atomic.AtomicBoolean
++
++/** Session-only receipt: wall time is display metadata, not GPS age or authorization. */
++internal class MapGpsFix(val position: MapUserPosition, val capturedAtElapsedNanos: Long) {
++    private val revokedOrInvalid = AtomicBoolean(false)
++    private val expiredAsCurrent = AtomicBoolean(false)
++
++    fun revoke() { revokedOrInvalid.set(true) }
++
++    fun currentIfAllowed(nowElapsedNanos: Long, fineGranted: Boolean): MapUserPosition? {
++        val accepted = historicalIfAllowed(nowElapsedNanos, fineGranted) ?: return null
++        if (!GpsFixPolicy.isFreshRouteFix(capturedAtElapsedNanos, nowElapsedNanos)) expiredAsCurrent.set(true)
++        return accepted.takeUnless { expiredAsCurrent.get() || revokedOrInvalid.get() }
++    }
++
++    fun historicalIfAllowed(nowElapsedNanos: Long, fineGranted: Boolean): MapUserPosition? {
++        if (!fineGranted || capturedAtElapsedNanos !in 0L..nowElapsedNanos) revoke()
++        return position.takeUnless { revokedOrInvalid.get() }
++    }
++
++    fun expiresInMillis(nowElapsedNanos: Long): Long {
++        if (expiredAsCurrent.get() || revokedOrInvalid.get() ||
++            !GpsFixPolicy.isFreshRouteFix(capturedAtElapsedNanos, nowElapsedNanos)
++        ) return 0L
++        val remainingNanos = GpsFixPolicy.ROUTE_FIX_MAX_AGE_NANOS - (nowElapsedNanos - capturedAtElapsedNanos)
++        return (remainingNanos - 1L) / 1_000_000L + 1L
++    }
++}
++
++internal enum class MapGpsRecenterAction { CENTER_ON_CURRENT, READ_FRESH, ASK_FINE_PERMISSION }
++
++internal fun mapGpsRecenterAction(fix: MapGpsFix?, nowElapsedNanos: Long, fineGranted: Boolean): MapGpsRecenterAction =
++    when {
++        !fineGranted -> MapGpsRecenterAction.ASK_FINE_PERMISSION
++        fix?.currentIfAllowed(nowElapsedNanos, fineGranted) != null -> MapGpsRecenterAction.CENTER_ON_CURRENT
++        else -> MapGpsRecenterAction.READ_FRESH
++    }
++
++/** One screen's main-thread request tickets. A late reply cannot close or resurrect a new request. */
++internal class GpsOneShotRequests {
++    private var current: Any? = null
++
++    fun begin(): Any = Any().also { current = it }
++    fun isCurrent(ticket: Any): Boolean = current === ticket
++
++    fun invalidate(): Boolean {
++        val hadRequest = current != null
++        current = null
++        return hadRequest
++    }
++
++    fun finish(ticket: Any): Boolean = if (isCurrent(ticket)) invalidate() else false
++}
+diff --git a/app/src/main/java/ru/dikora/app/ui/screens/PlaceEditorCoordinates.kt b/app/src/main/java/ru/dikora/app/ui/screens/PlaceEditorCoordinates.kt
+new file mode 100644
+index 0000000..0d7981b
+--- /dev/null
++++ b/app/src/main/java/ru/dikora/app/ui/screens/PlaceEditorCoordinates.kt
+@@ -0,0 +1,61 @@
++package ru.dikora.app.ui.screens
++
++internal enum class PlaceEditorGpsOrigin { MAP, EDITOR }
++internal enum class PlaceEditorStableOrigin { MANUAL, SAVED }
++
++internal data class PlaceEditorGpsAxis(
++    val text: String,
++    val receipt: MapGpsFix,
++    val origin: PlaceEditorGpsOrigin,
++)
++
++internal data class PlaceEditorCoordinateAxis(
++    val stableText: String,
++    val stableOrigin: PlaceEditorStableOrigin,
++    val overlay: PlaceEditorGpsAxis? = null,
++) {
++    val visibleText: String get() = overlay?.text ?: stableText
++}
++
++/** Field origins belong to one editor session. Replacing/clearing a temporary overlay never rewrites fallback. */
++internal data class PlaceEditorCoordinateDraft(
++    val latitude: PlaceEditorCoordinateAxis,
++    val longitude: PlaceEditorCoordinateAxis,
++    val reviewRequired: Boolean = false,
++) {
++    val visibleLatitude: String get() = latitude.visibleText
++    val visibleLongitude: String get() = longitude.visibleText
++
++    fun editLatitude(text: String) = copy(latitude = PlaceEditorCoordinateAxis(text, PlaceEditorStableOrigin.MANUAL))
++    fun editLongitude(text: String) = copy(longitude = PlaceEditorCoordinateAxis(text, PlaceEditorStableOrigin.MANUAL))
++
++    fun withGps(receipt: MapGpsFix, origin: PlaceEditorGpsOrigin) = copy(
++        latitude = latitude.copy(overlay = PlaceEditorGpsAxis(receipt.position.coordinates.latitude.toString(), receipt, origin)),
++        longitude = longitude.copy(overlay = PlaceEditorGpsAxis(receipt.position.coordinates.longitude.toString(), receipt, origin)),
++        reviewRequired = false, // A newly requested and validated fix supplies both values together.
++    )
++
++    fun gpsReceipts(): List<MapGpsFix> = listOfNotNull(latitude.overlay?.receipt, longitude.overlay?.receipt).distinct()
++
++    fun invalidateGps(nowElapsedNanos: Long, fineGranted: Boolean): PlaceEditorCoordinateDraft {
++        val invalid = gpsReceipts().filter { it.currentIfAllowed(nowElapsedNanos, fineGranted) == null }
++        if (invalid.isEmpty()) return this
++        return copy(
++            latitude = if (latitude.overlay?.receipt?.let { it in invalid } == true) latitude.copy(overlay = null) else latitude,
++            longitude = if (longitude.overlay?.receipt?.let { it in invalid } == true) longitude.copy(overlay = null) else longitude,
++            reviewRequired = true,
++        )
++    }
++
++    fun acknowledgeReview() = copy(reviewRequired = false)
++
++    companion object {
++        fun initial(latitude: Double?, longitude: Double?): PlaceEditorCoordinateDraft {
++            fun field(value: Double?) = PlaceEditorCoordinateAxis(
++                value?.toString().orEmpty(),
++                if (value == null) PlaceEditorStableOrigin.MANUAL else PlaceEditorStableOrigin.SAVED,
++            )
++            return PlaceEditorCoordinateDraft(field(latitude), field(longitude))
++        }
++    }
++}
+diff --git a/app/src/main/java/ru/dikora/app/ui/screens/PlacesScreen.kt b/app/src/main/java/ru/dikora/app/ui/screens/PlacesScreen.kt
+index f9942c9..65f4641 100644
+--- a/app/src/main/java/ru/dikora/app/ui/screens/PlacesScreen.kt
++++ b/app/src/main/java/ru/dikora/app/ui/screens/PlacesScreen.kt
+@@ -14,9 +14,11 @@ import ru.dikora.app.ui.theme.DikoraLoadingState
+ import ru.dikora.app.ui.theme.DikoraAssetImage
+ 
+ import android.Manifest
++import android.content.Context
+ import android.content.Intent
+ import android.content.pm.PackageManager
+ import android.location.Location
++import android.os.SystemClock
+ import android.net.Uri
+ import androidx.activity.compose.BackHandler
+ import androidx.activity.compose.rememberLauncherForActivityResult
+@@ -77,6 +79,7 @@ import androidx.compose.material3.Text
+ import androidx.compose.material3.TextButton
+ import androidx.compose.material3.Surface
+ import androidx.compose.runtime.Composable
++import androidx.compose.runtime.DisposableEffect
+ import androidx.compose.runtime.collectAsState
+ import androidx.compose.runtime.LaunchedEffect
+ import androidx.compose.runtime.getValue
+@@ -104,8 +107,12 @@ import androidx.compose.ui.unit.Dp
+ import androidx.compose.ui.unit.dp
+ import androidx.compose.ui.unit.sp
+ import androidx.core.content.ContextCompat
++import androidx.lifecycle.Lifecycle
++import androidx.lifecycle.LifecycleEventObserver
+ import kotlinx.coroutines.CancellationException
++import kotlinx.coroutines.CoroutineStart
+ import kotlinx.coroutines.Dispatchers
++import kotlinx.coroutines.Job
+ import kotlinx.coroutines.ensureActive
+ import kotlinx.coroutines.launch
+ import kotlinx.coroutines.withContext
+@@ -176,6 +183,9 @@ private enum class PlaceHistoryFilter(val label: String) {
+     ALL("Вся история"), VISITED("Есть посещения"), NEVER_VISITED("Нет связанной истории")
+ }
+ 
++private fun hasMapFineLocation(context: Context): Boolean =
++    ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
++
+ @OptIn(ExperimentalLayoutApi::class)
+ @Composable
+ fun PlacesScreen(
+@@ -243,15 +253,18 @@ fun PlacesScreen(
+     var showMapCatalog by remember { mutableStateOf(false) }
+     var showLayerControls by remember { mutableStateOf(false) }
+     var nearbyOrigin by remember { mutableStateOf<PlaceCoordinates?>(null) }
++    var nearbyGpsOrigin by remember { mutableStateOf<MapGpsFix?>(null) }
+     var nearbyOriginLabel by remember { mutableStateOf("") }
+     var showPlaceLayer by rememberSaveable { mutableStateOf(true) }
+     var showUserLayer by rememberSaveable { mutableStateOf(true) }
+-    var mapUserPosition by remember { mutableStateOf<MapUserPosition?>(null) }
++    var mapGpsFix by remember { mutableStateOf<MapGpsFix?>(null) }
++    var mapGpsPermissionGranted by remember(context) { mutableStateOf(hasMapFineLocation(context)) }
++    var mapGpsExpiryRevision by remember { mutableIntStateOf(0) }
+     var mapGpsMessage by remember { mutableStateOf<String?>(null) }
+     var mapRendererMessage by remember { mutableStateOf<String?>(null) }
+     var mapGpsBusy by remember { mutableStateOf(false) }
+     var mapSelectedClusterIndex by remember { mutableIntStateOf(0) }
+-    var editingInitialCoordinates by remember { mutableStateOf<PlaceCoordinates?>(null) }
++    var editingMapGpsFix by remember { mutableStateOf<MapGpsFix?>(null) }
+     var showPlaceDetail by rememberSaveable { mutableStateOf(false) }
+     suspend fun refreshMapCatalog() {
+         catalogReadState = MapSourceReadState.LOADING
+@@ -419,37 +432,104 @@ fun PlacesScreen(
+         }
+     }
+     val mapGpsProvider = remember(context) { GpsLocationProvider(context) }
++    val mapGpsRequests = remember { GpsOneShotRequests() }
++    var mapGpsJob by remember { mutableStateOf<Job?>(null) }
++    val gpsLifecycle = remember(context) { context.connectLifecycleOwner()?.lifecycle }
++
++    fun hideMapGpsAfterDenial() {
++        mapGpsPermissionGranted = false
++        if (mapGpsRequests.invalidate()) mapGpsBusy = false
++        mapGpsJob?.cancel()
++        mapGpsJob = null
++        mapGpsFix?.revoke()
++        nearbyGpsOrigin?.revoke()
++        editingMapGpsFix?.revoke()
++        mapGpsFix = null
++        nearbyGpsOrigin = null
++        editingMapGpsFix = null
++        mapGpsMessage = "Нет разрешения на точную геолокацию. Координаты GPS недоступны."
++    }
++
++    // Only refresh permission state on resume; a new request always needs a tap.
++    DisposableEffect(gpsLifecycle) {
++        val observer = LifecycleEventObserver { _, event ->
++            if (event == Lifecycle.Event.ON_RESUME) {
++                val fineGranted = hasMapFineLocation(context)
++                mapGpsPermissionGranted = fineGranted
++                mapGpsExpiryRevision++
++                if (!fineGranted && (mapGpsBusy || mapGpsFix != null || nearbyGpsOrigin != null || editingMapGpsFix != null)) {
++                    hideMapGpsAfterDenial()
++                }
++            }
++        }
++        gpsLifecycle?.addObserver(observer)
++        onDispose { gpsLifecycle?.removeObserver(observer) }
++    }
++    LaunchedEffect(mapGpsFix) {
++        val captured = mapGpsFix ?: return@LaunchedEffect
++        val waitMillis = captured.expiresInMillis(SystemClock.elapsedRealtimeNanos())
++        if (waitMillis > 0) kotlinx.coroutines.delay(waitMillis)
++        mapGpsExpiryRevision++
++    }
++    val mapGpsFineNow = mapGpsPermissionGranted && hasMapFineLocation(context)
++    val mapGpsNow = mapGpsExpiryRevision.let { SystemClock.elapsedRealtimeNanos() }
++    val mapUserPosition = mapGpsFix?.currentIfAllowed(mapGpsNow, mapGpsFineNow)
++    val lastMapUserPosition = mapGpsFix?.historicalIfAllowed(mapGpsNow, mapGpsFineNow)
++
+     fun requestMapGps() {
+         if (mapGpsBusy) return
++        if (!hasMapFineLocation(context)) {
++            hideMapGpsAfterDenial()
++            return
++        }
++        mapGpsPermissionGranted = true
+         mapGpsBusy = true
+-        mapUserPosition = null
+-        scope.launch {
++        mapGpsFix = null
++        val ticket = mapGpsRequests.begin()
++        val job = scope.launch(start = CoroutineStart.LAZY) {
++            if (!mapGpsRequests.isCurrent(ticket)) return@launch
+             mapGpsMessage = "Ожидаем свежую позицию GPS с точностью до 100 м…"
+             try {
+                 val fix = withTimeout(30_000L) { mapGpsProvider.requestSingleFix() }
+-                if (!CoordinateValidator.isValid(fix.latitude, fix.longitude)) {
++                if (!mapGpsRequests.isCurrent(ticket)) return@launch
++                if (!hasMapFineLocation(context)) {
++                    hideMapGpsAfterDenial()
++                } else if (!CoordinateValidator.isValid(fix.latitude, fix.longitude)) {
+                     mapGpsMessage = "GPS вернул некорректные координаты."
+                 } else if (!GpsFixPolicy.isAcceptableAccuracy(fix.accuracy.takeIf { fix.hasAccuracy() })) {
+                     mapGpsMessage = "Точность хуже допустимых ±100 м; позиция не принята."
+                 } else {
+                     val position = MapUserPosition(PlaceCoordinates(fix.latitude, fix.longitude), fix.accuracy, fix.time)
+-                    mapUserPosition = position
++                    val receipt = MapGpsFix(position, fix.elapsedRealtimeNanos)
++                    val fineGranted = hasMapFineLocation(context)
++                    val now = SystemClock.elapsedRealtimeNanos()
++                    if (receipt.currentIfAllowed(now, fineGranted) == null) {
++                        if (!fineGranted) hideMapGpsAfterDenial()
++                        else mapGpsMessage = "GPS-фикс устарел или имеет некорректное время. Запросите новый."
++                        return@launch
++                    }
++                    mapGpsFix = receipt
+                     mapGpsMessage = "Разовый GPS-фикс от ${SimpleDateFormat("HH:mm:ss", Locale.getDefault()).format(Date(fix.time))} · ±${fix.accuracy.toInt()} м; не отслеживается"
+                     mapCameraCommandId++
+                     mapCameraCommand = MapCameraCommand(mapCameraCommandId, MapViewport(position.coordinates, mapViewport?.zoom ?: 14))
+                 }
+             } catch (_: kotlinx.coroutines.TimeoutCancellationException) {
+-                mapGpsMessage = "Нет свежего GPS-фикса за 30 секунд. Попробуйте снова на открытом месте."
++                if (mapGpsRequests.isCurrent(ticket)) mapGpsMessage = "Нет свежего GPS-фикса за 30 секунд. Попробуйте снова на открытом месте."
+             } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                 throw cancelled
+-            } catch (error: SecurityException) {
+-                mapGpsMessage = error.message ?: "Разрешение точной геолокации не выдано."
++            } catch (_: SecurityException) {
++                if (mapGpsRequests.isCurrent(ticket)) hideMapGpsAfterDenial()
+             } catch (error: Exception) {
+-                mapGpsMessage = error.message ?: "GPS сейчас недоступен. Проверьте, включена ли геолокация устройства."
++                if (mapGpsRequests.isCurrent(ticket)) mapGpsMessage = error.message ?: "GPS сейчас недоступен. Проверьте, включена ли геолокация устройства."
+             } finally {
+-                mapGpsBusy = false
++                if (mapGpsRequests.finish(ticket)) {
++                    mapGpsJob = null
++                    mapGpsBusy = false
++                }
+             }
+         }
++        mapGpsJob = job
++        job.start()
+     }
+     fun centerMapAt(coordinates: PlaceCoordinates, zoom: Int = mapViewport?.zoom ?: 14) {
+         mapCameraCommandId += 1
+@@ -459,27 +539,58 @@ fun PlacesScreen(
+         )
+     }
+     val mapGpsPermissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { grants ->
+-        if (grants[Manifest.permission.ACCESS_FINE_LOCATION] == true &&
+-            ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
+-        ) requestMapGps() else {
+-            mapUserPosition = null
+-            mapGpsMessage = "Разрешение точной геолокации не выдано. Положение не запрашивалось."
+-        }
++        if (grants[Manifest.permission.ACCESS_FINE_LOCATION] == true && hasMapFineLocation(context)) {
++            requestMapGps()
++        } else hideMapGpsAfterDenial()
++    }
++    fun askForMapFineLocation() {
++        hideMapGpsAfterDenial()
++        mapGpsPermissionLauncher.launch(
++            arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION),
++        )
+     }
+ 
+     fun requestOrCenterMapGps() {
+-        val position = mapUserPosition
+-        if (position != null) {
+-            centerMapAt(position.coordinates)
+-        } else {
+-            val fineGranted = ContextCompat.checkSelfPermission(
+-                context, Manifest.permission.ACCESS_FINE_LOCATION,
+-            ) == PackageManager.PERMISSION_GRANTED
+-            if (fineGranted) requestMapGps()
+-            else mapGpsPermissionLauncher.launch(
+-                arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION),
+-            )
++        val receipt = mapGpsFix
++        val fineGranted = hasMapFineLocation(context)
++        val now = SystemClock.elapsedRealtimeNanos()
++        when (mapGpsRecenterAction(receipt, now, fineGranted)) {
++            MapGpsRecenterAction.CENTER_ON_CURRENT ->
++                receipt?.currentIfAllowed(now, fineGranted)?.let { centerMapAt(it.coordinates) }
++            MapGpsRecenterAction.READ_FRESH -> requestMapGps()
++            MapGpsRecenterAction.ASK_FINE_PERMISSION -> askForMapFineLocation()
++        }
++    }
++
++    fun openCurrentGpsPlace() {
++        val fineGranted = hasMapFineLocation(context)
++        if (!fineGranted) {
++            hideMapGpsAfterDenial()
++            return
++        }
++        val receipt = mapGpsFix
++        val position = receipt?.currentIfAllowed(SystemClock.elapsedRealtimeNanos(), fineGranted)
++        if (receipt == null || position == null) {
++            mapGpsMessage = "GPS-фикс устарел или имеет некорректное время. Запросите новый."
++            return
++        }
++        editingPlace = null
++        editingMapGpsFix = receipt
++        showEditor = true
++    }
++
++    fun openLastGpsNearby() {
++        val fineGranted = hasMapFineLocation(context)
++        if (!fineGranted) {
++            hideMapGpsAfterDenial()
++            return
+         }
++        val receipt = mapGpsFix ?: return
++        val position = receipt.historicalIfAllowed(SystemClock.elapsedRealtimeNanos(), fineGranted) ?: return
++        nearbyOrigin = null
++        nearbyGpsOrigin = receipt
++        nearbyOriginLabel = "Последний GPS-фикс · " +
++            SimpleDateFormat("HH:mm:ss", Locale.getDefault()).format(Date(position.capturedAtEpochMillis))
+     }
+ 
+     LaunchedEffect(repository) {
+@@ -512,7 +623,7 @@ fun PlacesScreen(
+             showEditor -> {
+                 showEditor = false
+                 editingPlace = null
+-                editingInitialCoordinates = null
++                editingMapGpsFix = null
+             }
+             else -> closePlaceDetail()
+         }
+@@ -521,7 +632,7 @@ fun PlacesScreen(
+         if (initialCreateRequest > 0 && loadResult is PlaceLoadResult.Success) {
+             showMapOverview = false
+             editingPlace = null
+-            editingInitialCoordinates = null
++            editingMapGpsFix = null
+             selectedPlaceId = null
+             showEditor = true
+             onInitialCreateConsumed()
+@@ -740,11 +851,9 @@ fun PlacesScreen(
+                     Surface(shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.surface, border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)) {
+                         Column(Modifier.fillMaxWidth().padding(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                             Text("Рядом с вами", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+-                            Text(if (mapUserPosition == null) "Для расчёта расстояний нужна GPS-позиция." else "Расстояния по прямой от последней GPS-позиции.", style = MaterialTheme.typography.bodySmall)
+-                            TextButton(onClick = {
+-                                nearbyOrigin = mapUserPosition?.coordinates
+-                                nearbyOriginLabel = "Последний GPS-фикс"
+-                            }, enabled = mapUserPosition != null && loadResult is PlaceLoadResult.Success) { Text("Ближайшие сохранённые места") }
++                            Text(if (lastMapUserPosition == null) "Для расчёта расстояний нужна GPS-позиция." else "Расстояния по прямой от последней GPS-позиции.", style = MaterialTheme.typography.bodySmall)
++                            TextButton(onClick = ::openLastGpsNearby,
++                                enabled = lastMapUserPosition != null && loadResult is PlaceLoadResult.Success) { Text("Ближайшие сохранённые места") }
+                             OutlinedButton(onClick = { showMapOverview = false }, modifier = Modifier.fillMaxWidth()) { Icon(Icons.Rounded.Search, null); Spacer(Modifier.width(6.dp)); Text("Поиск по сохранённым местам") }
+                         }
+                     }
+@@ -773,13 +882,13 @@ fun PlacesScreen(
+                                     val longitude = place.longitude
+                                     if (latitude != null && longitude != null) {
+                                         Text("${"%.5f".format(Locale.ROOT, latitude)}, ${"%.5f".format(Locale.ROOT, longitude)} · посещения: ${if (place.id in lastVisitedAtByPlaceId) formatPlaceDate(lastVisitedAtByPlaceId[place.id]!!) else "нет связанных записей"}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+-                                        val user = mapUserPosition
++                                        val user = lastMapUserPosition
+                                         if (user != null) {
+                                             ru.dikora.app.data.map.OfflineGeodesy.leg(user.coordinates, PlaceCoordinates(latitude, longitude))?.let { leg ->
+                                                 val direction = leg.bearingDegrees?.let { degrees ->
+                                                     " · ${ru.dikora.app.data.map.OfflineGeodesy.cardinalDirection(degrees)} ${"%.0f".format(Locale.ROOT, degrees)}°"
+                                                 }.orEmpty()
+-                                                Text("${PlaceOverlayProvider.formatDistance(leg.meters)} по прямой$direction · не маршрут", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
++                                                Text("${PlaceOverlayProvider.formatDistance(leg.meters)} по прямой$direction · от последнего GPS-фикса, не маршрут", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
+                                             }
+                                         }
+                                     }
+@@ -802,7 +911,7 @@ fun PlacesScreen(
+                                             onClick = {
+                                                 selectedPlaceId = null
+                                                 editingPlace = place
+-                                                editingInitialCoordinates = null
++                                                editingMapGpsFix = null
+                                                 showEditor = true
+                                             },
+                                             modifier = Modifier.heightIn(min = DikoraTokens.touchTarget)
+@@ -842,17 +951,15 @@ fun PlacesScreen(
+                             }
+                         }, modifier = Modifier.heightIn(min = DikoraTokens.touchTarget), enabled = mapCatalog.activeMap != null) { Text("Поворот") }
+                         androidx.compose.material3.OutlinedButton(
+-                            onClick = {
+-                                editingPlace = null
+-                                editingInitialCoordinates = mapUserPosition?.coordinates
+-                                showEditor = true
+-                            },
++                            onClick = ::openCurrentGpsPlace,
+                             enabled = !mapGpsBusy && mapUserPosition != null && loadResult is PlaceLoadResult.Success,
+                             modifier = Modifier.heightIn(min = DikoraTokens.touchTarget)
+                         ) { Text("Сохранить GPS") }
+                     }
+                     Text(
+                         when {
++                            mapGpsMessage != null && lastMapUserPosition != null && mapUserPosition == null ->
++                                "${mapGpsMessage.orEmpty()} · не текущая позиция"
+                             mapGpsMessage != null -> mapGpsMessage.orEmpty()
+                             mapUserPosition != null -> "Текущая GPS-позиция · ±${mapUserPosition!!.accuracyMeters.toInt()} м · ${pointsForMap.size} сохранённых точек"
+                             else -> "${pointsForMap.size} мест с координатами · нет фонового отслеживания"
+@@ -876,22 +983,17 @@ fun PlacesScreen(
+                     viewportSaveWarning?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
+                     mapImportMessage?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+                     OutlinedButton(onClick = {
++                        nearbyGpsOrigin = null
+                         nearbyOrigin = mapViewport?.center
+                         nearbyOriginLabel = "Центр карты"
+                     }, enabled = mapViewport != null && loadResult is PlaceLoadResult.Success, modifier = Modifier.fillMaxWidth()) { Text("Ближайшие места к центру карты") }
+-                    mapUserPosition?.let { position ->
+-                        OutlinedButton(onClick = {
+-                            nearbyOrigin = position.coordinates
+-                            nearbyOriginLabel = "Последний GPS-фикс · " + SimpleDateFormat("HH:mm:ss", Locale.getDefault()).format(Date(position.capturedAtEpochMillis))
+-                        }, enabled = loadResult is PlaceLoadResult.Success, modifier = Modifier.fillMaxWidth()) { Text("Ближайшие места к GPS-позиции") }
++                    if (lastMapUserPosition != null) {
++                        OutlinedButton(onClick = ::openLastGpsNearby, enabled = loadResult is PlaceLoadResult.Success,
++                            modifier = Modifier.fillMaxWidth()) { Text("Ближайшие места к последнему GPS-фиксу") }
+                     }
+                     if (mapUserPosition != null) {
+-                        TextButton(onClick = {
+-                            val position = mapUserPosition ?: return@TextButton
+-                            editingPlace = null
+-                            editingInitialCoordinates = position.coordinates
+-                            showEditor = true
+-                        }, modifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.touchTarget)) { Text("Сохранить текущую позицию как место…") }
++                        TextButton(onClick = ::openCurrentGpsPlace,
++                            modifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.touchTarget)) { Text("Сохранить текущую позицию как место…") }
+                     }
+                 }
+             }
+@@ -1040,19 +1142,18 @@ fun PlacesScreen(
+     }
+ 
+     if (showConnectDevices) ConnectDevicesDialog(mapProvider, mapUserPosition, onRefreshGps = {
+-        if (ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED) requestMapGps()
+-        else mapGpsPermissionLauncher.launch(arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION))
++        if (hasMapFineLocation(context)) requestMapGps() else askForMapFineLocation()
+     }, gpsBusy = mapGpsBusy, gpsMessage = mapGpsMessage) { showConnectDevices = false }
+     if (showRoutes) RouteStudioDialog((loadResult as? PlaceLoadResult.Success)?.places.orEmpty()) { showRoutes = false }
+     if (showEditor) {
+         PlaceEditorDialog(
+             repository = repository,
+             initial = editingPlace,
+-            initialCoordinates = editingInitialCoordinates,
+-            onDismiss = { showEditor = false; editingInitialCoordinates = null },
++            initialMapGpsFix = editingMapGpsFix,
++            onDismiss = { showEditor = false; editingMapGpsFix = null },
+             onSaved = { outcome ->
+                 showEditor = false
+-                editingInitialCoordinates = null
++                editingMapGpsFix = null
+                 reload()
+                 selectedPlaceId = outcome.place.id
+                 showPlaceDetail = true
+@@ -1062,12 +1163,21 @@ fun PlacesScreen(
+             }
+         )
+     }
+-    nearbyOrigin?.let { origin ->
+-        NearbySavedPlacesDialog(origin, nearbyOriginLabel, places, onDismiss = { nearbyOrigin = null }) { place ->
+-            nearbyOrigin = null
+-            selectedPlaceId = place.id
+-            showPlaceDetail = true
+-            scope.launch { visitLinks = withContext(Dispatchers.IO) { placeVisitStore.load() } }
++    val visibleNearbyGpsOrigin = nearbyGpsOrigin?.historicalIfAllowed(mapGpsNow, mapGpsFineNow)?.coordinates
++    (visibleNearbyGpsOrigin ?: nearbyOrigin)?.let { origin ->
++        NearbySavedPlacesDialog(origin, nearbyOriginLabel, places, onDismiss = { nearbyOrigin = null; nearbyGpsOrigin = null }) { place ->
++            val receipt = nearbyGpsOrigin
++            val fineGranted = hasMapFineLocation(context)
++            val now = SystemClock.elapsedRealtimeNanos()
++            if (receipt != null && receipt.historicalIfAllowed(now, fineGranted) == null) {
++                if (!fineGranted) hideMapGpsAfterDenial() else nearbyGpsOrigin = null
++            } else {
++                nearbyOrigin = null
++                nearbyGpsOrigin = null
++                selectedPlaceId = place.id
++                showPlaceDetail = true
++                scope.launch { visitLinks = withContext(Dispatchers.IO) { placeVisitStore.load() } }
++            }
+         }
+     }
+     if (showLayerControls) {
+@@ -1312,7 +1422,7 @@ fun PlacesScreen(
+                 showPlaceDetail = false
+                 selectedPlaceId = null
+                 editingPlace = latest
+-                editingInitialCoordinates = null
++                editingMapGpsFix = null
+                 showEditor = true
+             },
+             onDeleted = { outcome ->
+@@ -1696,7 +1806,7 @@ private fun PlaceDetailDialog(
+ private fun PlaceEditorDialog(
+     repository: PlaceRepository,
+     initial: PlaceEntry?,
+-    initialCoordinates: PlaceCoordinates?,
++    initialMapGpsFix: MapGpsFix?,
+     onDismiss: () -> Unit,
+     onSaved: (PlaceSaveOutcome) -> Unit
+ ) {
+@@ -1707,52 +1817,114 @@ private fun PlaceEditorDialog(
+     var name by remember(initial?.id) { mutableStateOf(initial?.name.orEmpty()) }
+     var description by remember(initial?.id) { mutableStateOf(initial?.description.orEmpty()) }
+     var category by remember(initial?.id) { mutableStateOf(initial?.category ?: PlaceCategory.OTHER) }
+-    var latitude by remember(initial?.id, initialCoordinates) { mutableStateOf(initial?.latitude?.toString() ?: initialCoordinates?.latitude?.toString().orEmpty()) }
+-    var longitude by remember(initial?.id, initialCoordinates) { mutableStateOf(initial?.longitude?.toString() ?: initialCoordinates?.longitude?.toString().orEmpty()) }
+-    var gpsAccuracyMeters by remember(initial?.id) { mutableStateOf<Float?>(null) }
++    // The dialog owns the fields until it closes. Changing a seed/permission must not restart them.
++    val appContext = context.applicationContext
++    var coordinateDraft by remember(initial?.id) {
++        val fields = PlaceEditorCoordinateDraft.initial(initial?.latitude, initial?.longitude)
++        val seeded = initialMapGpsFix?.let { fields.withGps(it, PlaceEditorGpsOrigin.MAP) } ?: fields
++        val fineGranted = hasMapFineLocation(appContext)
++        mutableStateOf(seeded.invalidateGps(SystemClock.elapsedRealtimeNanos(), fineGranted))
++    }
++    val gpsAccuracyMeters = coordinateDraft.gpsReceipts().singleOrNull()?.position?.accuracyMeters
+     var favorite by remember(initial?.id) { mutableStateOf(initial?.isFavorite ?: false) }
+     val creationPreview = remember(initial?.id) { initial?.createdAt ?: System.currentTimeMillis() }
+     val retainedPhotos = remember(initial?.id) { mutableStateListOf<String>().apply { addAll(initial?.photoFileNames.orEmpty()) } }
+     val newPhotoUris = remember { mutableStateListOf<Uri>() }
+     var errorMessage by remember { mutableStateOf<String?>(null) }
+     var loading by remember { mutableStateOf(false) }
++    val editorGpsRequests = remember { GpsOneShotRequests() }
++    var editorGpsJob by remember { mutableStateOf<Job?>(null) }
++
++    fun refreshEditorGpsOrigins(fineGranted: Boolean = hasMapFineLocation(appContext)) {
++        if (!fineGranted && editorGpsRequests.invalidate()) {
++            editorGpsJob?.cancel()
++            editorGpsJob = null
++            loading = false
++        }
++        coordinateDraft = coordinateDraft.invalidateGps(SystemClock.elapsedRealtimeNanos(), fineGranted)
++    }
++
++    val editorLifecycle = remember(context) { context.connectLifecycleOwner()?.lifecycle }
++    DisposableEffect(editorLifecycle) {
++        val observer = LifecycleEventObserver { _, event ->
++            if (event == Lifecycle.Event.ON_RESUME) refreshEditorGpsOrigins()
++        }
++        editorLifecycle?.addObserver(observer)
++        onDispose { editorLifecycle?.removeObserver(observer) }
++    }
++    val editorReceipts = coordinateDraft.gpsReceipts()
++    LaunchedEffect(editorReceipts) {
++        val now = SystemClock.elapsedRealtimeNanos()
++        val waitMillis = editorReceipts.minOfOrNull { it.expiresInMillis(now) } ?: return@LaunchedEffect
++        if (waitMillis > 0) kotlinx.coroutines.delay(waitMillis)
++        refreshEditorGpsOrigins()
++    }
+ 
+     fun requestGps() {
+         if (loading) return
++        if (!hasMapFineLocation(appContext)) {
++            refreshEditorGpsOrigins(fineGranted = false)
++            return
++        }
+         loading = true
+-        scope.launch {
++        val ticket = editorGpsRequests.begin()
++        val job = scope.launch(start = CoroutineStart.LAZY) {
++            if (!editorGpsRequests.isCurrent(ticket)) return@launch
+             errorMessage = null
+             try {
+                 val fix: Location = withTimeout(30_000) { gps.requestSingleFix() }
++                if (!editorGpsRequests.isCurrent(ticket)) return@launch
+                 val parsed = CoordinateValidator.parse(fix.latitude.toString(), fix.longitude.toString())
+-                if (parsed !is CoordinateInputResult.Valid || parsed.coordinates == null) {
++                if (!hasMapFineLocation(appContext)) {
++                    refreshEditorGpsOrigins(fineGranted = false)
++                    errorMessage = "Нет разрешения на точную геолокацию. Координаты GPS не подставлены."
++                } else if (parsed !is CoordinateInputResult.Valid || parsed.coordinates == null) {
+                     errorMessage = "GPS вернул некорректные координаты."
+                 } else if (!GpsFixPolicy.isAcceptableAccuracy(fix.accuracy.takeIf { fix.hasAccuracy() })) {
+                     errorMessage = "GPS-сигнал недостаточно точный (предел ±${GpsFixPolicy.MAX_ACCEPTED_ACCURACY_METERS.toInt()} м). Координаты не подставлены."
+                 } else {
+-                    latitude = fix.latitude.toString()
+-                    longitude = fix.longitude.toString()
+-                    gpsAccuracyMeters = fix.accuracy
++                    val receipt = MapGpsFix(
++                        MapUserPosition(PlaceCoordinates(fix.latitude, fix.longitude), fix.accuracy, fix.time),
++                        fix.elapsedRealtimeNanos,
++                    )
++                    val fineGranted = hasMapFineLocation(appContext)
++                    val now = SystemClock.elapsedRealtimeNanos()
++                    if (receipt.currentIfAllowed(now, fineGranted) == null) {
++                        refreshEditorGpsOrigins(fineGranted)
++                        errorMessage = "GPS-фикс устарел или доступ к нему отозван. Запросите новый фикс."
++                    } else {
++                        coordinateDraft = coordinateDraft.withGps(receipt, PlaceEditorGpsOrigin.EDITOR)
++                    }
+                 }
+             } catch (_: kotlinx.coroutines.TimeoutCancellationException) {
+-                errorMessage = "Не удалось получить GPS-координаты за 30 секунд. Попробуй на открытом месте."
++                if (editorGpsRequests.isCurrent(ticket)) errorMessage = "Не удалось получить GPS-координаты за 30 секунд. Попробуй на открытом месте."
+             } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                 throw cancelled
+             } catch (_: SecurityException) {
+-                errorMessage = "Нет разрешения на точную геолокацию. Разреши доступ и повтори попытку."
++                if (editorGpsRequests.isCurrent(ticket)) {
++                    refreshEditorGpsOrigins(fineGranted = false)
++                    errorMessage = "Нет разрешения на точную геолокацию. Разреши доступ и повтори попытку."
++                }
+             } catch (error: Throwable) {
+-                errorMessage = error.message ?: "Не удалось определить местоположение."
++                if (editorGpsRequests.isCurrent(ticket)) errorMessage = error.message ?: "Не удалось определить местоположение."
+             } finally {
+-                loading = false
++                if (editorGpsRequests.finish(ticket)) {
++                    editorGpsJob = null
++                    loading = false
++                }
+             }
+         }
++        editorGpsJob = job
++        job.start()
+     }
+ 
+     val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { grants ->
+-        val fineGranted = grants[Manifest.permission.ACCESS_FINE_LOCATION] == true &&
+-            ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
++        val fineGranted = grants[Manifest.permission.ACCESS_FINE_LOCATION] == true && hasMapFineLocation(appContext)
+         if (fineGranted) requestGps()
+-        else errorMessage = "Для получения координат требуется разрешение на точную геолокацию. Приблизительное местоположение не используется."
++        else {
++            refreshEditorGpsOrigins(fineGranted = false)
++            errorMessage = "Для получения координат требуется разрешение на точную геолокацию. Приблизительное местоположение не используется."
++        }
+     }
+     val photoPicker = rememberLauncherForActivityResult(ActivityResultContracts.GetMultipleContents()) { uris ->
+         val room = 6 - retainedPhotos.size - newPhotoUris.size
+@@ -1789,8 +1961,8 @@ private fun PlaceEditorDialog(
+                     }
+                 }
+                 OutlinedTextField(
+-                    value = latitude,
+-                    onValueChange = { latitude = it; gpsAccuracyMeters = null },
++                    value = coordinateDraft.visibleLatitude,
++                    onValueChange = { coordinateDraft = coordinateDraft.editLatitude(it) },
+                     label = { Text("Широта") },
+                     placeholder = { Text("−90 … 90") },
+                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+@@ -1798,8 +1970,8 @@ private fun PlaceEditorDialog(
+                     modifier = Modifier.fillMaxWidth()
+                 )
+                 OutlinedTextField(
+-                    value = longitude,
+-                    onValueChange = { longitude = it; gpsAccuracyMeters = null },
++                    value = coordinateDraft.visibleLongitude,
++                    onValueChange = { coordinateDraft = coordinateDraft.editLongitude(it) },
+                     label = { Text("Долгота") },
+                     placeholder = { Text("−180 … 180") },
+                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+@@ -1821,6 +1993,13 @@ private fun PlaceEditorDialog(
+                 gpsAccuracyMeters?.let { accuracy ->
+                     Text("Точность последнего GPS-фикса: ±${accuracy.toInt()} м", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                 }
++                if (coordinateDraft.reviewRequired) {
++                    Text("Временные GPS-значения убраны. Проверьте прежние или ручные координаты. Можно также запросить новый фикс.",
++                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
++                    TextButton(onClick = { coordinateDraft = coordinateDraft.acknowledgeReview() }, enabled = !loading) {
++                        Text("Координаты проверены")
++                    }
++                }
+                 Spacer(Modifier.height(8.dp))
+                 TextButton(onClick = { photoPicker.launch("image/*") }, enabled = retainedPhotos.size + newPhotoUris.size < 6) {
+                     Icon(Icons.Rounded.Add, contentDescription = null)
+@@ -1856,32 +2035,43 @@ private fun PlaceEditorDialog(
+         },
+         confirmButton = {
+             TextButton(
+-                enabled = !loading && name.isNotBlank(),
++                enabled = !loading && name.isNotBlank() && !coordinateDraft.reviewRequired,
+                 onClick = {
+-                    val coordinateResult = CoordinateValidator.parse(latitude, longitude)
++                    refreshEditorGpsOrigins()
++                    val fields = coordinateDraft
++                    if (fields.reviewRequired) return@TextButton
++                    val coordinateResult = CoordinateValidator.parse(fields.visibleLatitude, fields.visibleLongitude)
+                     if (coordinateResult is CoordinateInputResult.Invalid) {
+                         errorMessage = coordinateResult.message
+                     } else {
+                         val coordinates = (coordinateResult as CoordinateInputResult.Valid).coordinates
++                        val proofs = fields.gpsReceipts()
++                        val writeDraft = PlaceDraft(
++                            id = initial?.id,
++                            name = name,
++                            description = description,
++                            category = category,
++                            latitude = coordinates?.latitude,
++                            longitude = coordinates?.longitude,
++                            createdAt = initial?.createdAt,
++                            photoFileNames = retainedPhotos.toList(),
++                            isFavorite = favorite,
++                            isPrivate = true
++                        )
++                        val photos = newPhotoUris.toList()
+                         loading = true
+                         scope.launch {
+-                            val result = repository.savePlace(
+-                                PlaceDraft(
+-                                    id = initial?.id,
+-                                    name = name,
+-                                    description = description,
+-                                    category = category,
+-                                    latitude = coordinates?.latitude,
+-                                    longitude = coordinates?.longitude,
+-                                    createdAt = initial?.createdAt,
+-                                    photoFileNames = retainedPhotos.toList(),
+-                                    isFavorite = favorite,
+-                                    isPrivate = true
+-                                ),
+-                                newPhotoUris.toList()
+-                            )
++                            val result = if (proofs.isEmpty()) repository.savePlace(writeDraft, photos)
++                            else repository.savePlaceGuarded(writeDraft, photos) {
++                                // This is also called on the repository IO path: no Compose reads here.
++                                val fineGranted = hasMapFineLocation(appContext)
++                                val now = SystemClock.elapsedRealtimeNanos()
++                                if (proofs.all { it.currentIfAllowed(now, fineGranted) != null }) null
++                                else "GPS-фикс устарел или доступ отозван. Проверьте координаты перед повторным сохранением."
++                            }
+                             loading = false
+                             result.onSuccess(onSaved).onFailure {
++                                refreshEditorGpsOrigins()
+                                 errorMessage = it.message ?: "Не удалось сохранить место."
+                             }
+                         }
