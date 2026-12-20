@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "baseline_design_sha": "6ea9afdb655837411a1845ff80f6e6a70e3eb58c",
+  "status": "review_only",
+  "authorship": "Original DALVETER prototype geometry drawn procedurally by Petro (Dot Graphics Creator). No tracing, vendor-derived outlines, source images, AI image generation, network-linked or embedded raster assets.",
+  "license": "No external icon-pack license applies to these authored elements; project release terms not asserted in this prototype manifest.",
+  "design": {
+    "family": "A / functional",
+    "viewport": [
+      0,
+      0,
+      24,
+      24
+    ],
+    "stroke": 2,
+    "color": "currentColor",
+    "background": "transparent",
+    "preferred_glyph_size_dp": 24,
+    "min_touch_target_dp": 48,
+    "screen_semantics": "Visible label and accessible control name stay authoritative. Set the icon description null if the same text already labels the control."
+  },
+  "verification": {
+    "xml": "PASS — ElementTree parsed each SVG and validated a narrow attribute/element allowlist",
+    "raster": "PASS — 18 in-memory librsvg/Cairo renders: 3 icons x 3 sizes x 2 themes; checked transparent corners, ≥1px mask padding, currentColor tint and equal alpha silhouettes between themes",
+    "visual": "PASS — inspected the assembled light/dark file preview; silhouettes distinct at 16, 24 and 48 px, internal trip detail reduces at 16 px",
+    "android": "NOT_RUN — no VectorDrawable/Compose import, screenshot, real touch/sunlight or TalkBack validation",
+    "light_contrast_pair": "10.91:1 (#1F3D2E on #F7F5EF)",
+    "dark_contrast_pair": "15.79:1 (#F7F5EF on #101E17)",
+    "max_pairwise_mask_iou": {
+      "16": 0.382,
+      "24": 0.39,
+      "48": 0.36
+    },
+    "independent_review": "Static review of the exact 3 SVGs finished before staging. No Android tests."
+  },
+  "assets": [
+    {
+      "path": "design/icons/prototypes/functional-a/gps-acquisition.svg",
+      "visible_label_ru": "Получить местоположение",
+      "visual_ru": "Разрывной круг с четырьмя насечками и центральной точкой",
+      "usage_ru": "Получение позиции/статус GPS с видимым текстом. Не удостоверяет свежесть, успех, отказ в разрешении или точность. Текст должен передавать актуальное состояние: «Определяем местоположение», «Позиция устарела», «Нет разрешения» и т. п.",
+      "sha256": "2a9904c0b6b5d91873157a6d302d24b8e25adaef8b15f342730500e1a8f87199",
+      "bytes": 429,
+      "alpha_bounds_at_96": {
+        "16": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "24": [
+          2,
+          2,
+          22,
+          22
+        ],
+        "48": [
+          3,
+          3,
+          45,
+          45
+        ]
+      }
+    },
+    {
+      "path": "design/icons/prototypes/functional-a/offline-pack-download.svg",
+      "visible_label_ru": "Скачать пакет карт",
+      "visual_ru": "Контейнер с крышкой и стрелкой вниз",
+      "usage_ru": "Действие «Скачать пакет карт» или явно помеченный скачиваемый пакет. Не переиспользовать для открытия локальных карт, подтверждения «загружено» или сообщения «нет сети».",
+      "sha256": "59f2a0e65340d58be8bf5e5dd784b4553e37f445b5c98f01af7a2864f089820b",
+      "bytes": 359,
+      "alpha_bounds_at_96": {
+        "16": [
+          2,
+          2,
+          14,
+          14
+        ],
+        "24": [
+          3,
+          3,
+          21,
+          22
+        ],
+        "48": [
+          6,
+          6,
+          42,
+          43
+        ]
+      }
+    },
+    {
+      "path": "design/icons/prototypes/functional-a/trip-create.svg",
+      "visible_label_ru": "Создать выезд",
+      "visual_ru": "Лист маршрута со сгибом, ступенькой пути и отдельным плюсом",
+      "usage_ru": "Действие «Создать выезд» (новый черновик/запись). Плюс не означает «сохранено», «сохранить существующий выезд» или «начать запись трека». Для этих состояний оставить явный текст и подходящий символ.",
+      "sha256": "3b7d0442ebd249172a945143934c7dc5dc6e2c9466cddba89b9574f050faa507",
+      "bytes": 363,
+      "alpha_bounds_at_96": {
+        "16": [
+          2,
+          2,
+          15,
+          14
+        ],
+        "24": [
+          3,
+          2,
+          22,
+          22
+        ],
+        "48": [
+          6,
+          5,
+          44,
+          43
+        ]
+      }
+    }
+  ],
+  "staged_parent_commit": "a7c513e4754b16cf44bea27f4632ec5a257fb46f"
+}
