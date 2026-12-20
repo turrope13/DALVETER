@@ -36,7 +36,7 @@ Early exit rules: zero financial spend, no separate Work/Codex tasks, no paid AP
 
 ## Active rotation policy · 17:04 MSK
 
-[Resource rule](PETRO_ZERO_WORK_CODEX.md) supersedes historical dispatch notes. Queue below is **18 distinct tasks** (three per role), all READY or WAIT, not running. Root continues first available safe deterministic work. No usage-trial agents, no auto-spawn trigger. A new task moves READY → ACTIVE → REVIEW → VERIFIED, or WAIT with a concrete unblock condition; completed facts move to [completed](PETRO_COMPLETED_TASKS.md).
+[Resource rule](PETRO_ZERO_WORK_CODEX.md) supersedes historical dispatch notes. Queue below is **18 distinct tasks** (three per role), tracked independently of model agent capacity. Root continues first available safe deterministic work. No usage-trial agents, no auto-spawn trigger. A new task moves READY → ACTIVE → REVIEW → VERIFIED, or WAIT with a concrete unblock condition; completed facts move to [completed](PETRO_COMPLETED_TASKS.md).
 
 | ID | Priority | Owner slot | State | Next action and acceptance |
 |---|---|---|---|---|
@@ -46,7 +46,7 @@ Early exit rules: zero financial spend, no separate Work/Codex tasks, no paid AP
 | D1 | P2 | Design | WAIT | Validate map-source selection and onboarding down to 320 dp/200%; first require working input harness. |
 | D2 | P2 | Design | READY | Audit existing home layout and theme contrast; preserve the primary action and urgent warnings, no accessibility regression. |
 | D3 | P2 | Design | READY | Identify icons to migrate from prototypes only after licensing and Android contrast/readability validation. |
-| M1 | P1 | Maps | READY | Review and execute only the scoped four-case original+pointer test and print safe exact XML receipt; known original red stays red until proven otherwise. |
+| M1 | P1 | Maps | ACTIVE | Review and execute only the scoped four-case original+pointer test and print safe exact XML receipt; known original red stays red until proven otherwise. |
 | M2 | P1 | Maps | WAIT | Based on M1, distinguish fixture hit testing from UI on Android physical/verified virtual device; root delivery and source callback evidence. |
 | M3 | P1 | Maps | WAIT | After M2, audit offline search and fix GPS v3 provenance before acceptance; no patch without cancellation and manual-coordinate regressions. |
 | I1 | P1 | Intelligence | READY | Review local Qwen measured stage receipt separately from model install; kotlin fixture correctness first. |
@@ -55,8 +55,10 @@ Early exit rules: zero financial spend, no separate Work/Codex tasks, no paid AP
 | F1 | P1 | Features | READY | Weather freshness, stale cache and seven scoped cases; no fabricated forecasts. |
 | F2 | P0 | Features | READY | Synthetic storage wrong-version/restore interruption tests; no personal records and full restore still gated. |
 | F3 | P2 | Features | READY | Check diary/gear date and unit conversions, recovering controlled drafts and accessibility. |
-| Q1 | P0 | Quality | READY | Independently validate the new safe JUnit receipt in a guarded controller, then run one scoped companion experiment. |
+| Q1 | P0 | Quality | ACTIVE | Independently validate the new safe JUnit receipt in a guarded controller, then run one scoped companion experiment. |
 | Q2 | P1 | Quality | WAIT | After targeted map adjudication, execute JUnit/Lint on exact candidate, record full vs selected cases and machine logs separately. |
 | Q3 | P2 | Quality | READY | Validate archive bootstrap in clean supported host with pinned official input, ensure it never overwrites existing toolchains. |
 
 Do not run two workers on the same files or concurrently run heavy Gradle on a constrained single executor. A spare slot alone is not authorization or a reason to run a task.
+
+**Current deterministic run:** [50635402936](https://github.com/turrope13/DALVETER-test-builds/actions/runs/50635402936), controller `6c5382f17f63445a2b801917f8767986f59c4455`, independently gated by Actionlint 1.7.11, YAML policy assertions, 9/9 Bash syntax blocks, seven embedded Python sections and tested receipt logic. This is automatic verification, not a model-agent code review. No more workflows until actual result. 10 ready, 6 waiting on evidence, 2 work items share this one active run; six model slots gated, zero model agents dispatched.
