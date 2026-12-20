@@ -1,0 +1,1471 @@
+{
+  "schema_version": 1,
+  "baseline_repository": "turrope13/DALVETER",
+  "baseline_commit": "8583b6e7d3134a3c130005bdf0e99238bdee8f30",
+  "audit_scope": "Android main source set and separate prototype export. Index does not grant third-party rights, imply a complete repository-wide rights clearance, or prove assets are used on screen. Literal references are reported only for Kotlin app/src/main/java; presence or absence is not a runtime test or deletion decision.",
+  "families": {
+    "tabler": {
+      "source_repository": "tabler/tabler-icons",
+      "source_revision": "e8fcec66034d15fa893d4d3c740e584f8518ed44",
+      "version": "3.34.1",
+      "source_dir": "icons/outline/",
+      "license": "MIT",
+      "license_file": "app/src/main/assets/licenses/tabler_icons_3_34_1.txt",
+      "upstream_license_file": "LICENSE",
+      "role": "A: functional controls, primary proposal",
+      "proof": "48 exact ordered SVG d / VectorDrawable pathData matches; binoculars: six paths with normalized whitespace plus rectangle converted to path.",
+      "license_url": "https://github.com/tabler/tabler-icons/blob/e8fcec66034d15fa893d4d3c740e584f8518ed44/LICENSE",
+      "local_license_git_blob": "974db1ac4bf441b79b9d7004206ce934f934d5e0"
+    },
+    "phosphor": {
+      "source_repository": "phosphor-icons/core",
+      "source_revision": "fe23e2534cdb7bec24bd8e6bd99b3676bcf0d54f",
+      "version": "2.1.1 in package.json at revision (not a v2.1.1 Git tag)",
+      "source_dir": "assets/bold/",
+      "license": "MIT",
+      "license_file": "app/src/main/assets/licenses/phosphor_icons_2_1_1.txt",
+      "upstream_license_file": "LICENSE",
+      "role": "B: bold section/category illustration; not mixed with Tabler on a control row",
+      "proof": "25 exact ordered path-data matches; local and upstream license text matches after line-ending normalization.",
+      "license_url": "https://github.com/phosphor-icons/core/blob/fe23e2534cdb7bec24bd8e6bd99b3676bcf0d54f/LICENSE",
+      "local_license_git_blob": "cd036c93efaa44a5073e2321217899892facbc15"
+    },
+    "material": {
+      "source_repository": "marella/material-design-icons",
+      "source_revision": "feb03a5898eedb2f140fdc483d5887a492a1a663",
+      "version": "0.14.15 @material-design-icons/svg; Google Material Design Icons, not Material Symbols",
+      "source_dir": "svg/outlined/",
+      "license": "Apache-2.0",
+      "license_file": "app/src/main/assets/licenses/material_icons_0_14_15.txt",
+      "additional_notice": "app/src/main/assets/licenses/material_icons_0_14_15_attribution.txt",
+      "upstream_license_file": "LICENSE",
+      "role": "Existing status-specific icons; no third default family",
+      "proof": "23 exact ordered path-data matches; brightness_high expands implicit repeated SVG commands and converts the SVG circle to two arcs.",
+      "license_url": "https://github.com/marella/material-design-icons/blob/feb03a5898eedb2f140fdc483d5887a492a1a663/LICENSE",
+      "local_license_git_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    "meteocons": {
+      "source_repository": "basmilius/meteocons",
+      "source_revision": "fdd19749b9389f0b4e00d55584b083a7ab2deded",
+      "version": "2.0.0 (@bybas/weather-icons; Git tag v2.0.0)",
+      "source_dir": "production/fill/all/",
+      "license": "MIT",
+      "license_file": "app/src/main/assets/licenses/meteocons_2_0_0.txt",
+      "upstream_license_file": "LICENSE",
+      "role": "Weather conditions only; use text/state separately and no icon for unknown weather",
+      "proof": "Nine named 64x64 SVGs and the exact local license blob exist at the pin; they are static native adaptations. cloudy geometry/gradient inspected, not a byte-equivalence, render or per-condition geometry certification.",
+      "license_url": "https://github.com/basmilius/meteocons/blob/fdd19749b9389f0b4e00d55584b083a7ab2deded/LICENSE",
+      "local_license_git_blob": "6a2cd079bd307caab9bea59182ac96cf938005e7"
+    }
+  },
+  "external_vector_resources": [
+    {
+      "family": "material",
+      "local": "app/src/main/res/drawable/dv_material_battery_saver.xml",
+      "local_git_blob": "a3359ffb82a166333c41b9646f95dea3791711a7",
+      "upstream_file": "svg/outlined/battery_saver.svg",
+      "upstream_git_blob": "afd99e2f87dec57bda5a118b030a623862f77d52",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "8690c848ad1bfa121d1a4fd95b11774cc60e1e232808f6ccf3504984c719b521",
+      "local_bytes": 431,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "material",
+      "local": "app/src/main/res/drawable/dv_material_brightness_high.xml",
+      "local_git_blob": "711951c7b9978a03c4c14a441e5a358f296e9037",
+      "upstream_file": "svg/outlined/brightness_high.svg",
+      "upstream_git_blob": "1862fef8bac1f9f9c3b9fc0fb055d0a7a2010829",
+      "comparison": "primitive_and_path_normalization_inspected",
+      "local_sha256": "d94087d8305713373bec5e002dfb53d4a77b3818a0d1e612bf7459be38cf1a32",
+      "local_bytes": 866,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "material",
+      "local": "app/src/main/res/drawable/dv_material_contrast.xml",
+      "local_git_blob": "bf95028215b5ae408a568f3336a864c92d7ecca4",
+      "upstream_file": "svg/outlined/contrast.svg",
+      "upstream_git_blob": "e0a6094f4be64b5a6d654cef57d0bd3d708ec610",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "f8433dc3f3000b3ef8d26dbfd1522da9ea2b1a1bb2a7d142e60831af24d59b65",
+      "local_bytes": 427,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "material",
+      "local": "app/src/main/res/drawable/dv_material_dark_mode.xml",
+      "local_git_blob": "c89f3c1eed705854463868fb283c7e0a865a9ff7",
+      "upstream_file": "svg/outlined/dark_mode.svg",
+      "upstream_git_blob": "c38c55e056bc43fd0235670e223adb060ceb06e3",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "9e146075fba4eb998ef22805df3b21659305a68104209dfdd1a7bd8fc015b2a8",
+      "local_bytes": 577,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "material",
+      "local": "app/src/main/res/drawable/dv_material_emergency.xml",
+      "local_git_blob": "fc44bb4814bf0d29f4edc48ae3ed34426ca49e51",
+      "upstream_file": "svg/outlined/emergency.svg",
+      "upstream_git_blob": "dd5ea4edf94793070e460efddf3dc308125d2c47",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "31ec1cf83976e47246cd25702510766a88ef28ac9e89ad79a1b0ec86867e62d3",
+      "local_bytes": 942,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "material",
+      "local": "app/src/main/res/drawable/dv_material_explore_off.xml",
+      "local_git_blob": "8246c52c026356a970145f4bfc18d03cb95b15ed",
+      "upstream_file": "svg/outlined/explore_off.svg",
+      "upstream_git_blob": "3bad87b3a95e54eb4e4da649dfede33200b78b6d",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "23027885a570a60a314b23e83e9485d90d0eb834c11591323f407a181b60c7a3",
+      "local_bytes": 757,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "material",
+      "local": "app/src/main/res/drawable/dv_material_file_download_off.xml",
+      "local_git_blob": "f4cb9c838bf7e47c68b75be291994a1cdb2bd1e5",
+      "upstream_file": "svg/outlined/file_download_off.svg",
+      "upstream_git_blob": "40a28f894e78a021b369b3b0145d0ca73ddaa591",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "58f2a463f4c1d1ba4c4026717db8c645a64cc8598c3b491d5c0015422adb9857",
+      "local_bytes": 530,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "material",
+      "local": "app/src/main/res/drawable/dv_material_forest.xml",
+      "local_git_blob": "af66892dcdacf1c0a7893e1d134f3e1f7ff88bfc",
+      "upstream_file": "svg/outlined/forest.svg",
+      "upstream_git_blob": "36045e312de3c8a96fbdfd2f1d8da278976399e7",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "8a7a014566e752fa88b2edd24f243eec38b373a1fcfe2c23ce6a08a788a259f4",
+      "local_bytes": 497,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "material",
+      "local": "app/src/main/res/drawable/dv_material_gps_not_fixed.xml",
+      "local_git_blob": "1abf57a4f9e5daf77ecaf50b89303b34c1f8b3ab",
+      "upstream_file": "svg/outlined/gps_not_fixed.svg",
+      "upstream_git_blob": "e936f36198f9e31e949f238e39112ef18e807689",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "8dae1abec146e756ebe97f7a07b3c6ad710e0749012ed0e88d90ef43d4fceb07",
+      "local_bytes": 523,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "material",
+      "local": "app/src/main/res/drawable/dv_material_gps_off.xml",
+      "local_git_blob": "292ff2f6fac0f85c2c8723431e77c09ff2116bbd",
+      "upstream_file": "svg/outlined/gps_off.svg",
+      "upstream_git_blob": "a848f9e2de02fa1d5467d35e060a27093914b0e9",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "7350a0de4050f6f84c6a5135f1214056394952545b956a66017abb7ea51f48b9",
+      "local_bytes": 664,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "material",
+      "local": "app/src/main/res/drawable/dv_material_health_and_safety.xml",
+      "local_git_blob": "fc2c03b62b1eb7b4c6523411633ad4db25e674df",
+      "upstream_file": "svg/outlined/health_and_safety.svg",
+      "upstream_git_blob": "1e6afca6e6d3f0e98b06188fb6030bb7713d25d6",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "ff25630b8e4291ce81c6597f14e439df6511ec92e30f1b02e16df3b98363db13",
+      "local_bytes": 500,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "material",
+      "local": "app/src/main/res/drawable/dv_material_hiking.xml",
+      "local_git_blob": "c5a137d89492e301ffd0156397a912568bad6846",
+      "upstream_file": "svg/outlined/hiking.svg",
+      "upstream_git_blob": "9bd23155e734f902211a2894af41967fe1560893",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "7bd2fb2ff5a7c10ddc11eacbeb03c80a9839e52df8ddcf8fe4b7b8ac86a9acaf",
+      "local_bytes": 631,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "material",
+      "local": "app/src/main/res/drawable/dv_material_light_mode.xml",
+      "local_git_blob": "722fb5fb09335d71fd6757cac1fad0719ec28675",
+      "upstream_file": "svg/outlined/light_mode.svg",
+      "upstream_git_blob": "d66b3ab507e1088a857dd305788e525f856ddfea",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "a25bfcb649de3b61ed3cab12e02fc3b3f12635b2dfc7824703f2dfcb065bb9f8",
+      "local_bytes": 1139,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "material",
+      "local": "app/src/main/res/drawable/dv_material_location_disabled.xml",
+      "local_git_blob": "bc185f5c55deacbafac43c318f91edd77ce1ff39",
+      "upstream_file": "svg/outlined/location_disabled.svg",
+      "upstream_git_blob": "daf89d47bb6b71225e242dc1768cfd604c3122b4",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "a924f226b524ceae895ad69bedc0ed2b71059f1f0cb30283ffa71c0e267dcd71",
+      "local_bytes": 682,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "material",
+      "local": "app/src/main/res/drawable/dv_material_offline_bolt.xml",
+      "local_git_blob": "f6a9df198b0779fd29940779d9c3097fad8bc891",
+      "upstream_file": "svg/outlined/offline_bolt.svg",
+      "upstream_git_blob": "a5425db8a6b37c68842666c857dc31fc43740a2d",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "db99006d005b4815951395d00a614dd6e15784944c56646acc2f87a0c37346d6",
+      "local_bytes": 532,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "material",
+      "local": "app/src/main/res/drawable/dv_material_offline_pin.xml",
+      "local_git_blob": "9cd0eb6f70a7ef9ea0f9d9a92a9af887d673390c",
+      "upstream_file": "svg/outlined/offline_pin.svg",
+      "upstream_git_blob": "687880ba9aa3b9d4c887ff6419b2b205bf04e829",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "5d41ac308bbeea700f69c7ef6b4ab176fd335331f5791ebb50ce4ad78acb6a6d",
+      "local_bytes": 486,
+      "literal_app_kt_ref_paths": [
+        "app/src/main/java/ru/dikora/app/ui/screens/OfflineCenterScreen.kt"
+      ]
+    },
+    {
+      "family": "material",
+      "local": "app/src/main/res/drawable/dv_material_satellite_alt.xml",
+      "local_git_blob": "3ce0278c94cf2078067104344d905176f99c7126",
+      "upstream_file": "svg/outlined/satellite_alt.svg",
+      "upstream_git_blob": "3c30516b0ccfda7168a90e131f914093a841daa1",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "e9a29638da117c46470cecc6a3fdf4fa0c487bf534695414efe31ce1d72acf74",
+      "local_bytes": 1127,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "material",
+      "local": "app/src/main/res/drawable/dv_material_screen_lock_portrait.xml",
+      "local_git_blob": "ccb14de8d4e52d006b8ca6c149652a9c6da075ad",
+      "upstream_file": "svg/outlined/screen_lock_portrait.svg",
+      "upstream_git_blob": "ebfa5b8567966429c2cd20d414f45493e247637b",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "2d3dd8494cb0bd98c424d848d21a40d2830b0ca64330a89b47c42a4cb9daa737",
+      "local_bytes": 547,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "material",
+      "local": "app/src/main/res/drawable/dv_material_sensors_off.xml",
+      "local_git_blob": "199e374678af1143aedad11402d53b5f6ad86793",
+      "upstream_file": "svg/outlined/sensors_off.svg",
+      "upstream_git_blob": "fb44de51a11179ca34029fe54f00cd714741170b",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "ca7cecf59e321d388800aa23fdd7489a9a8f46e57c5f465f5fffe884f4525f3a",
+      "local_bytes": 822,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "material",
+      "local": "app/src/main/res/drawable/dv_material_signal_wifi_off.xml",
+      "local_git_blob": "10e23db388ca299ca4e01fc8edfeac47a39c8849",
+      "upstream_file": "svg/outlined/signal_wifi_off.svg",
+      "upstream_git_blob": "a3cb00a0a29a93b2014778ca3d95db107cd74109",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "77c8a3015881e95eff37c936b5eae00d33164b20666ec8cdf77eec26e4507df0",
+      "local_bytes": 480,
+      "literal_app_kt_ref_paths": [
+        "app/src/main/java/ru/dikora/app/ui/screens/OfflineCenterScreen.kt"
+      ]
+    },
+    {
+      "family": "material",
+      "local": "app/src/main/res/drawable/dv_material_sync_problem.xml",
+      "local_git_blob": "d173a49fa0e52786c73245e56b03cef2f8003e9e",
+      "upstream_file": "svg/outlined/sync_problem.svg",
+      "upstream_git_blob": "36c484b86ab8532d857b66055cc95bca6e2830bc",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "5b8b3bb40d7e1d5aff3c2aa7b1eceeca212492aaeee44fe33acf9945d8a45dcb",
+      "local_bytes": 587,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "material",
+      "local": "app/src/main/res/drawable/dv_material_terrain.xml",
+      "local_git_blob": "45fb6a423c2057fab596e8a1933df928d79cb9c0",
+      "upstream_file": "svg/outlined/terrain.svg",
+      "upstream_git_blob": "4a15b01e1047ab89afb4b96427e8fd898feea98d",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "e7943e7167c446b4abb53fd420c0cde3e9376b3a196dec79b5045def060d796b",
+      "local_bytes": 402,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "material",
+      "local": "app/src/main/res/drawable/dv_material_visibility_off.xml",
+      "local_git_blob": "61196f5c2c5469292cf40b406a340234f9b7d257",
+      "upstream_file": "svg/outlined/visibility_off.svg",
+      "upstream_git_blob": "c82d65c2e40f2196d1fea0f7cd89e95304cd5e95",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "3c404e44f96cb250966d66fd8ab06e8bc298820adf02e37abe19fbf3d333dfcf",
+      "local_bytes": 977,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "material",
+      "local": "app/src/main/res/drawable/dv_material_water_drop.xml",
+      "local_git_blob": "94dfeb58d8137d64ae16bbf53875ee743b55a673",
+      "upstream_file": "svg/outlined/water_drop.svg",
+      "upstream_git_blob": "8066028b987cb9cb2aeab4c1d9a406182756fe3c",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "e28094bc6c9b5ab3bfb5abbf965526f28624ef11530089b00a7c3c1c3c1534ee",
+      "local_bytes": 634,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "meteocons",
+      "local": "app/src/main/res/drawable/dv_meteocons_clear_day.xml",
+      "local_git_blob": "32f47de9163fcb619449a1531d5f6fb1564276a6",
+      "upstream_file": "production/fill/all/clear-day.svg",
+      "upstream_git_blob": "7f4af1f798f612cf5172ff14d8870bff68ea255b",
+      "comparison": "named_source_and_license_present_static_adaptation_declared",
+      "local_sha256": "370837c029e4a874823bb1688e639161450aa172de939523bdf10a1517821404",
+      "local_bytes": 1263,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "meteocons",
+      "local": "app/src/main/res/drawable/dv_meteocons_clear_night.xml",
+      "local_git_blob": "9649c06e41db594b1a5900a69eebe95c856bd1c8",
+      "upstream_file": "production/fill/all/clear-night.svg",
+      "upstream_git_blob": "b53c32976b8d43f52f3728d4f79a4824946180b5",
+      "comparison": "named_source_and_license_present_static_adaptation_declared",
+      "local_sha256": "efb18b5b4df93f7b62d382cedf623329c926094503fba3f7dcd9f94d66f86b99",
+      "local_bytes": 958,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "meteocons",
+      "local": "app/src/main/res/drawable/dv_meteocons_cloudy.xml",
+      "local_git_blob": "a5c903a2c532a07370a6340bc1f363fdf686e839",
+      "upstream_file": "production/fill/all/cloudy.svg",
+      "upstream_git_blob": "42a00a2a5c66170907afcff1037e49e40cd88d14",
+      "comparison": "named_source_static_gradient_and_geometry_spot_check",
+      "local_sha256": "b4c5a8ec880c7f4ac122bff10fa27d2ef3aeda44480033588ff58dfbce00bdc5",
+      "local_bytes": 990,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "meteocons",
+      "local": "app/src/main/res/drawable/dv_meteocons_fog.xml",
+      "local_git_blob": "aa0489adf9defd7928e51fe9f6c5a09b41cde32e",
+      "upstream_file": "production/fill/all/fog.svg",
+      "upstream_git_blob": "38e090434ec1cf3f40538cc4b1b07ac3913b6975",
+      "comparison": "named_source_and_license_present_static_adaptation_declared",
+      "local_sha256": "6dcb50b33b09d5ff15a0c5ddf4fa877438139b1b9882b60678c14209ff302b51",
+      "local_bytes": 2090,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "meteocons",
+      "local": "app/src/main/res/drawable/dv_meteocons_partly_cloudy_day.xml",
+      "local_git_blob": "996b5d706f61c864d92ec0ec3b6f984bacb34651",
+      "upstream_file": "production/fill/all/partly-cloudy-day.svg",
+      "upstream_git_blob": "5c4540f6b3c373353ac5aa13ce7b9052e0086586",
+      "comparison": "named_source_and_license_present_static_adaptation_declared",
+      "local_sha256": "e50e9ea254359862e362a2d7360b73cd962fec62b964cc7b9fcd39f82f8e1b8c",
+      "local_bytes": 1955,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "meteocons",
+      "local": "app/src/main/res/drawable/dv_meteocons_rain.xml",
+      "local_git_blob": "e7350d37ad702b734b6135e2000c2889ebfc3d82",
+      "upstream_file": "production/fill/all/rain.svg",
+      "upstream_git_blob": "982d0c3ec88c27bc66ffb4185f58ddd45ea40b10",
+      "comparison": "named_source_and_license_present_static_adaptation_declared",
+      "local_sha256": "d89d70ec629c882155379ea0371539c6c5c0b1fef3d9d4ff95758377e4e64377",
+      "local_bytes": 2685,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "meteocons",
+      "local": "app/src/main/res/drawable/dv_meteocons_snow.xml",
+      "local_git_blob": "ad1e6292c667a6bae4ee2b934da6485610b3cde6",
+      "upstream_file": "production/fill/all/snow.svg",
+      "upstream_git_blob": "ce0b42766e1e387e033db5ce63646b45fcbc7c40",
+      "comparison": "named_source_and_license_present_static_adaptation_declared",
+      "local_sha256": "b97b9d21d4b67fd1dff1855d39c7d4eab0c8914667098b2eeb761cfe1219c397",
+      "local_bytes": 4833,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "meteocons",
+      "local": "app/src/main/res/drawable/dv_meteocons_thunderstorms.xml",
+      "local_git_blob": "f77240a34c9a808f89fd02281643347573eafe59",
+      "upstream_file": "production/fill/all/thunderstorms.svg",
+      "upstream_git_blob": "aeef9456734015b48240c7d4838d2a5b8e79a6aa",
+      "comparison": "named_source_and_license_present_static_adaptation_declared",
+      "local_sha256": "22db2dfb87e98f50f3cdcec732edbadc92d099c6dacab534c1362f8f09c35ace",
+      "local_bytes": 1583,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "meteocons",
+      "local": "app/src/main/res/drawable/dv_meteocons_wind.xml",
+      "local_git_blob": "4c2716fe0eb0ce28365b912ca580b053b3a9f66f",
+      "upstream_file": "production/fill/all/wind.svg",
+      "upstream_git_blob": "b4dada3783e5bc242a3fd82bfcafbd0936406110",
+      "comparison": "named_source_and_license_present_static_adaptation_declared",
+      "local_sha256": "4aca91b9a521f9417d367b1229dce2bd3e8cdcb686576b8d03f79904638f16f7",
+      "local_bytes": 1441,
+      "literal_app_kt_ref_paths": [
+        "app/src/main/java/ru/dikora/app/ui/screens/WeatherScreen.kt"
+      ]
+    },
+    {
+      "family": "phosphor",
+      "local": "app/src/main/res/drawable/dv_phosphor_backpack_bold.xml",
+      "local_git_blob": "ed23fc62eec33a604c9d64c375991f1672d0f36e",
+      "upstream_file": "assets/bold/backpack-bold.svg",
+      "upstream_git_blob": "565b1a6ef461c3e4c452c3531c59099d663ac938",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "bb66ebcdbad23e5694abcf4e0c12ac6ecb0767aba9e0b7aa05e3852bcdca7ff8",
+      "local_bytes": 772,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "phosphor",
+      "local": "app/src/main/res/drawable/dv_phosphor_battery_high_bold.xml",
+      "local_git_blob": "1210ad96485899286b64937da42271b0d10b33fd",
+      "upstream_file": "assets/bold/battery-high-bold.svg",
+      "upstream_git_blob": "8015a6ab8027067def18c23c4d5794454e0b8e8a",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "9d2cff269bec3113f9580dd228798e8e0725847a43d39b8d834fa72fe1e93a6e",
+      "local_bytes": 680,
+      "literal_app_kt_ref_paths": [
+        "app/src/main/java/ru/dikora/app/ui/screens/FieldCalculatorsPanel.kt",
+        "app/src/main/java/ru/dikora/app/ui/screens/FieldDevicePanel.kt"
+      ]
+    },
+    {
+      "family": "phosphor",
+      "local": "app/src/main/res/drawable/dv_phosphor_binoculars_bold.xml",
+      "local_git_blob": "e03b86c2832ac6868c8c35fa917bb9fa45640ff9",
+      "upstream_file": "assets/bold/binoculars-bold.svg",
+      "upstream_git_blob": "5a14e3ca6dba1906fb301ff51dfa08a6fb512eeb",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "d83431b12e99ddbd4e7df44202624e6799a6f41745e6a631e5f8e02b8b4d24a2",
+      "local_bytes": 846,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "phosphor",
+      "local": "app/src/main/res/drawable/dv_phosphor_book_open_bold.xml",
+      "local_git_blob": "373c3cf41a53d6364f862c7e9048b421cf5d21a6",
+      "upstream_file": "assets/bold/book-open-bold.svg",
+      "upstream_git_blob": "475b19ea95407404c682a08d445c95bb42096fee",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "fab144e634f23a44eacdfe2e7d8ff303ae87080db1b0798276ec7fa1e734561f",
+      "local_bytes": 654,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "phosphor",
+      "local": "app/src/main/res/drawable/dv_phosphor_boot_bold.xml",
+      "local_git_blob": "32a177249ab272797394db723cdc91bdc8b1464d",
+      "upstream_file": "assets/bold/boot-bold.svg",
+      "upstream_git_blob": "f6b052f1bcd2b66a98834c284289e3d154ada849",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "c036c9ef92350d2842035bb1e447f773c12303cefed64eb5c687b43fb90bf804",
+      "local_bytes": 977,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "phosphor",
+      "local": "app/src/main/res/drawable/dv_phosphor_calendar_bold.xml",
+      "local_git_blob": "0b4d97143ea8f170a9ed0907dffcb0dddaf7d682",
+      "upstream_file": "assets/bold/calendar-bold.svg",
+      "upstream_git_blob": "92c8146189a443c8460ad1f75776c37d9b027dc9",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "ec9b739efc789b09d44728aaefb6a410f5ec6d269b1e226bfa386bb9c108fa1f",
+      "local_bytes": 839,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "phosphor",
+      "local": "app/src/main/res/drawable/dv_phosphor_compass_bold.xml",
+      "local_git_blob": "42dd20ea5563afc6c0b7cf7b612f073685b33318",
+      "upstream_file": "assets/bold/compass-bold.svg",
+      "upstream_git_blob": "0241d235587a296172b5b558972d8c72160aee93",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "4ab5212e77af21ee7277035729145aa71b3da394069932fe027d6c2572fbc10d",
+      "local_bytes": 591,
+      "literal_app_kt_ref_paths": [
+        "app/src/main/java/ru/dikora/app/ui/screens/FieldCalculatorsPanel.kt"
+      ]
+    },
+    {
+      "family": "phosphor",
+      "local": "app/src/main/res/drawable/dv_phosphor_drop_bold.xml",
+      "local_git_blob": "c372846cd582e2bca4984d4e1840ea1ea8c566e8",
+      "upstream_file": "assets/bold/drop-bold.svg",
+      "upstream_git_blob": "a7d2c64601b997ec3ef9eae0ab3479a3f2e86a65",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "fc88efa58373992036a366631643388ff9b55f2beb4e6dc99968792d211d3352",
+      "local_bytes": 754,
+      "literal_app_kt_ref_paths": [
+        "app/src/main/java/ru/dikora/app/ui/screens/FieldCalculatorsPanel.kt"
+      ]
+    },
+    {
+      "family": "phosphor",
+      "local": "app/src/main/res/drawable/dv_phosphor_fire_bold.xml",
+      "local_git_blob": "a62c4d606f301ec85245a9880f757a6a1ad16f34",
+      "upstream_file": "assets/bold/fire-bold.svg",
+      "upstream_git_blob": "f5f4eeaf0d43d5c5a468fd8ddb3046d6aa26f7c9",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "7bdd8dfa939819801932d4d6770be4623f44d1d388575e6b106f85086cb54d0a",
+      "local_bytes": 729,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "phosphor",
+      "local": "app/src/main/res/drawable/dv_phosphor_first_aid_bold.xml",
+      "local_git_blob": "8499e4d63bfd8416a3677e4a18a87ab6b510d0ec",
+      "upstream_file": "assets/bold/first-aid-bold.svg",
+      "upstream_git_blob": "8601d9d77e2d77e1ca7cb13749bb1c450e68a9cd",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "e40f4758466b1319c1eed9feced3f69565fce5e6443567f3f9d9aadd11ba2f64",
+      "local_bytes": 630,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "phosphor",
+      "local": "app/src/main/res/drawable/dv_phosphor_fish_bold.xml",
+      "local_git_blob": "c3fa484855b56113ec2d957f8629b5849704fbf1",
+      "upstream_file": "assets/bold/fish-bold.svg",
+      "upstream_git_blob": "f6b2db9ee5d880522ad1e5aa3e5aa589c60024bb",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "9793eb59ee1e5be6ffd2e9696f5e58a877686ed1b5012e08cfac4d09ee7aa1c4",
+      "local_bytes": 1336,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "phosphor",
+      "local": "app/src/main/res/drawable/dv_phosphor_flashlight_bold.xml",
+      "local_git_blob": "ecc570109f2667897ddacc46ee7bfa5659612f98",
+      "upstream_file": "assets/bold/flashlight-bold.svg",
+      "upstream_git_blob": "75c7200fec80b99c45267010cab1bb8cbd4af28a",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "5c5db5b0aaf35715315287e86dd9b5934fca414308dc513f76e43b6b57a3211b",
+      "local_bytes": 635,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "phosphor",
+      "local": "app/src/main/res/drawable/dv_phosphor_footprints_bold.xml",
+      "local_git_blob": "d0cc58e076a0b84d3f7e62981d8e2fa661b49039",
+      "upstream_file": "assets/bold/footprints-bold.svg",
+      "upstream_git_blob": "a1b8889d3bc0b0771f6ede6201748b559b018c7d",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "1a39bdca36422501bc98769ffb074c0f5aad18dfaee37c46ed93d211f9f6aad5",
+      "local_bytes": 1200,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "phosphor",
+      "local": "app/src/main/res/drawable/dv_phosphor_gas_can_bold.xml",
+      "local_git_blob": "67ff15f0032b12c761f3c68159f7001ed8e9a2e0",
+      "upstream_file": "assets/bold/gas-can-bold.svg",
+      "upstream_git_blob": "6925169786cde9d6230fc2f93257d2cc3c8fa20d",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "cd842f224d00895777521aab7d8b3843a1dc3a4e12ec73c1622f1896d3092cb2",
+      "local_bytes": 883,
+      "literal_app_kt_ref_paths": [
+        "app/src/main/java/ru/dikora/app/ui/screens/FieldCalculatorsPanel.kt"
+      ]
+    },
+    {
+      "family": "phosphor",
+      "local": "app/src/main/res/drawable/dv_phosphor_leaf_bold.xml",
+      "local_git_blob": "a7c909be76625a857ee2bd8de39da631105a581c",
+      "upstream_file": "assets/bold/leaf-bold.svg",
+      "upstream_git_blob": "ea89538694ffdfcfb3e1d46e644e9fd9ef277909",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "03846ec7ec200a5dd1439a7e08958383db42dd352eea1d384c25ed53ee58a5a0",
+      "local_bytes": 836,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "phosphor",
+      "local": "app/src/main/res/drawable/dv_phosphor_magnifying_glass_bold.xml",
+      "local_git_blob": "ba0b08c30541e878c295083daeebae198855a4f2",
+      "upstream_file": "assets/bold/magnifying-glass-bold.svg",
+      "upstream_git_blob": "0a90a2fb046122463e4624d136e912467374a6ee",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "7582315c04134028e913201661ec407cbc54cc37369961f8689908016781da30",
+      "local_bytes": 449,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "phosphor",
+      "local": "app/src/main/res/drawable/dv_phosphor_map_pin_bold.xml",
+      "local_git_blob": "8ddfe24f5c92cc09c9fa678c987db625fd84ea68",
+      "upstream_file": "assets/bold/map-pin-bold.svg",
+      "upstream_git_blob": "8a0dc2c9f5c119083628bf74d1881f5876ee136c",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "15769df6a1d5a359781fe1d209dda83c0d4229839218558b75b41882b6f2ff85",
+      "local_bytes": 732,
+      "literal_app_kt_ref_paths": [
+        "app/src/main/java/ru/dikora/app/ui/screens/FieldCalculatorsPanel.kt"
+      ]
+    },
+    {
+      "family": "phosphor",
+      "local": "app/src/main/res/drawable/dv_phosphor_mountains_bold.xml",
+      "local_git_blob": "8c9b52a81c4bfefa34e35f3f14a820f8b9870652",
+      "upstream_file": "assets/bold/mountains-bold.svg",
+      "upstream_git_blob": "7335e54f66876b931a60f418390c3b2c3e5164b6",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "7594ebb38ebdc88e223f6b338ba51c6696c2cf09f50e7c17dc7c66b4185be3f6",
+      "local_bytes": 687,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "phosphor",
+      "local": "app/src/main/res/drawable/dv_phosphor_navigation_arrow_bold.xml",
+      "local_git_blob": "5d7953211625c2a49882799b0cb74205983c3003",
+      "upstream_file": "assets/bold/navigation-arrow-bold.svg",
+      "upstream_git_blob": "322f7a9988f32d609be6cdde79de2eed75cdb00f",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "99714d5bfc488432ebaac0ead2f3c02db95a875b95c4029304299e87b59c4527",
+      "local_bytes": 574,
+      "literal_app_kt_ref_paths": [
+        "app/src/main/java/ru/dikora/app/ui/screens/FieldCalculatorsPanel.kt"
+      ]
+    },
+    {
+      "family": "phosphor",
+      "local": "app/src/main/res/drawable/dv_phosphor_path_bold.xml",
+      "local_git_blob": "49ac2f866632754e9a66e6b965cffb950c2df3b6",
+      "upstream_file": "assets/bold/path-bold.svg",
+      "upstream_git_blob": "311f7db8f83209c8f92baaf02e7e4169c92f17c1",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "0ce37a3b86977c64a33f31df34aef987c4bc0c22a03fad492ffca3ff15785650",
+      "local_bytes": 528,
+      "literal_app_kt_ref_paths": [
+        "app/src/main/java/ru/dikora/app/ui/screens/FieldCalculatorsPanel.kt"
+      ]
+    },
+    {
+      "family": "phosphor",
+      "local": "app/src/main/res/drawable/dv_phosphor_tent_bold.xml",
+      "local_git_blob": "346121393e9b6db8db9d6b28c068d5f351afed14",
+      "upstream_file": "assets/bold/tent-bold.svg",
+      "upstream_git_blob": "2467a2701e29857c2b19bcd03f1fc3bc652ac34f",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "05d3c1bb5ccb30756f90d86ff73a06a91b58a7f75d6788ed91a4bda233f5ef92",
+      "local_bytes": 566,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "phosphor",
+      "local": "app/src/main/res/drawable/dv_phosphor_thermometer_bold.xml",
+      "local_git_blob": "2c9e71d7632810f12b851e6ee68eff49eac22b21",
+      "upstream_file": "assets/bold/thermometer-bold.svg",
+      "upstream_git_blob": "428b6178c9818e1cb63281fda743395f80b22c45",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "1b6fcde26b842e1dd18e20b69a5f3b796158d8f57947820bf665f9867c2b9b64",
+      "local_bytes": 650,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "phosphor",
+      "local": "app/src/main/res/drawable/dv_phosphor_tree_bold.xml",
+      "local_git_blob": "ef0a3436e349e5b37cfe754e7f308abefd3b1388",
+      "upstream_file": "assets/bold/tree-bold.svg",
+      "upstream_git_blob": "b0d645b8d65d215afe827fab84ed13f01cf1b3f1",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "ab7cabc71f4d6e6b9a53f7fcc7b8d1072e5149cba145c1a929a154d68934ecfc",
+      "local_bytes": 852,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "phosphor",
+      "local": "app/src/main/res/drawable/dv_phosphor_warning_bold.xml",
+      "local_git_blob": "1fe8b31ed433a4410066889725cef1f3c474af4a",
+      "upstream_file": "assets/bold/warning-bold.svg",
+      "upstream_git_blob": "e44480f5eae45e3dc84f42b86b573e684dd63e1e",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "65ba1f3ce2c37b891d58a89070c3bb0fc9141ec6f9c20a40b6a882d4aa9cb404",
+      "local_bytes": 760,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "phosphor",
+      "local": "app/src/main/res/drawable/dv_phosphor_wind_bold.xml",
+      "local_git_blob": "08ed8bf70e861e559e7560405014ab1054d05c7d",
+      "upstream_file": "assets/bold/wind-bold.svg",
+      "upstream_git_blob": "4177608f0227ce12be74bf10306b184b23ceed82",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "76ebe56f1f1bcdaa13bac3edd7a5fc2bcbd8cd418b7287f5588131ef0c9e2b48",
+      "local_bytes": 738,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "tabler",
+      "local": "app/src/main/res/drawable/dv_tabler_activity.xml",
+      "local_git_blob": "21128ee42d0cbcb766c912c68ab839313729a086",
+      "upstream_file": "icons/outline/activity.svg",
+      "upstream_git_blob": "d56efcf00c7c632f783f4c2994e896593759daee",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "75c3a6b288f45f498731e859175d0336b188d93e02e2794bcf2d44882072235e",
+      "local_bytes": 470,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "tabler",
+      "local": "app/src/main/res/drawable/dv_tabler_alert_triangle.xml",
+      "local_git_blob": "be48c22bbf226075e8002d931d8e0c508047b45a",
+      "upstream_file": "icons/outline/alert-triangle.svg",
+      "upstream_git_blob": "88c010c763c5f1d71b0e076a312526318034235d",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "473eda2f92911668ca164b87f20cbcdc793fc0aef96e6f7ac9bbec3f13834aba",
+      "local_bytes": 957,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "tabler",
+      "local": "app/src/main/res/drawable/dv_tabler_backpack.xml",
+      "local_git_blob": "90baa0658281faefb183d3a5266e8af4254324d1",
+      "upstream_file": "icons/outline/backpack.svg",
+      "upstream_git_blob": "5ce610063456377e57ec402092420e5edc9e9a26",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "71943c2ae92ce09b40f6c2a199c52aadcbd044facf77bb8995d9ca5458c4bffc",
+      "local_bytes": 1130,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "tabler",
+      "local": "app/src/main/res/drawable/dv_tabler_battery_charging.xml",
+      "local_git_blob": "b7d75ec2345d8a95d3926bc7b5222bc080695981",
+      "upstream_file": "icons/outline/battery-charging.svg",
+      "upstream_git_blob": "b1a95e79020c03b583c4c872229c8951c0034369",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "97b7448603b2394fb6ac8930721a591c36317d1555bca550fc0e50a5e898a248",
+      "local_bytes": 981,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "tabler",
+      "local": "app/src/main/res/drawable/dv_tabler_battery.xml",
+      "local_git_blob": "94dfc3bda774f84d1df70d4dc6e251e7848619b3",
+      "upstream_file": "icons/outline/battery.svg",
+      "upstream_git_blob": "aab6fc1d9b15f8065f2e278eb285eb587aa0b151",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "41305e5620a947421ad4da56f7308d4cb458e23e1f9a5ba008e2ab82409b7d9e",
+      "local_bytes": 603,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "tabler",
+      "local": "app/src/main/res/drawable/dv_tabler_binoculars.xml",
+      "local_git_blob": "7856ef7e126c2b5db5bf94b8ab92abc7852ebbdc",
+      "upstream_file": "icons/outline/binoculars.svg",
+      "upstream_git_blob": "fdb14ed925a2b59f434b9d5c6c22bdabebcc069c",
+      "comparison": "primitive_and_path_normalization_inspected",
+      "local_sha256": "ead664c667577b743d00a7d301665aa03fc6c1b497afa304ea32c9923c187aa3",
+      "local_bytes": 1937,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "tabler",
+      "local": "app/src/main/res/drawable/dv_tabler_book.xml",
+      "local_git_blob": "12af0d5402e26119c071c58b408fbc4364b36d21",
+      "upstream_file": "icons/outline/book.svg",
+      "upstream_git_blob": "8fc6fc37d0d6261b4865472cbd4db25cd765cdc9",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "1058221e1fbfd0faa8fd44d4b3656da7478af3525f53078a776e8dabf6657b09",
+      "local_bytes": 1253,
+      "literal_app_kt_ref_paths": [
+        "app/src/main/java/ru/dikora/app/ui/screens/FeatureCatalogNavigation.kt",
+        "app/src/main/java/ru/dikora/app/ui/screens/Screens.kt"
+      ]
+    },
+    {
+      "family": "tabler",
+      "local": "app/src/main/res/drawable/dv_tabler_bookmark.xml",
+      "local_git_blob": "990a44f9d9c7a1a60a12e18e33edd896bfb761c3",
+      "upstream_file": "icons/outline/bookmark.svg",
+      "upstream_git_blob": "bd5f98a328a760f71fe9c795701cf98b19b55e97",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "5e3d2a086f896bc4d31dd9287a2e32fac3fb333a7b480b3c6998c1d0b0a27820",
+      "local_bytes": 502,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "tabler",
+      "local": "app/src/main/res/drawable/dv_tabler_calculator.xml",
+      "local_git_blob": "bc2f8512b2a1a35be26c27c19e6ac0fe605ef9f9",
+      "upstream_file": "icons/outline/calculator.svg",
+      "upstream_git_blob": "348a53119f84fd60ff0b605cbfbc51a0fb81c519",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "f03410c9e644dd665a17f83aba2937f71ee449b89255cc3ebdbd40bab839381e",
+      "local_bytes": 1918,
+      "literal_app_kt_ref_paths": [
+        "app/src/main/java/ru/dikora/app/ui/screens/FieldCalculatorsPanel.kt"
+      ]
+    },
+    {
+      "family": "tabler",
+      "local": "app/src/main/res/drawable/dv_tabler_calendar.xml",
+      "local_git_blob": "414c7b5afb507f85867361b832a0ae141c4b765a",
+      "upstream_file": "icons/outline/calendar.svg",
+      "upstream_git_blob": "55746e519245dd5fd4d49230cda6207f3b981dc0",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "a1afbe12e033990ed780c3ec2ac86addc0a901587acaedde5e97870b7246f1d7",
+      "local_bytes": 1453,
+      "literal_app_kt_ref_paths": [
+        "app/src/main/java/ru/dikora/app/ui/screens/FieldModeScreen.kt",
+        "app/src/main/java/ru/dikora/app/ui/screens/Screens.kt"
+      ]
+    },
+    {
+      "family": "tabler",
+      "local": "app/src/main/res/drawable/dv_tabler_camera.xml",
+      "local_git_blob": "c8fef4bc9858307ac42e7b68a5c8f44f23493484",
+      "upstream_file": "icons/outline/camera.svg",
+      "upstream_git_blob": "847555bc683a662be7d91e0ab8de790fd3120347",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "32a75aa728e043e1566c7374cb55050ccf35b391087408379dac02c7f047d89f",
+      "local_bytes": 796,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "tabler",
+      "local": "app/src/main/res/drawable/dv_tabler_checklist.xml",
+      "local_git_blob": "c2b5812a46052a3f2181170bc31c5264c9b0e48c",
+      "upstream_file": "icons/outline/checklist.svg",
+      "upstream_git_blob": "c1b3c6df22777f072d22cb24dd4a549628d22164",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "fbf63ee33567329cd8e89178e9044df85bc97e4564d1f785e1b40f09d31e35a1",
+      "local_bytes": 1078,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "tabler",
+      "local": "app/src/main/res/drawable/dv_tabler_clock.xml",
+      "local_git_blob": "a65f8451bd2f62fa0ca716c29cc2fbf62f9d3857",
+      "upstream_file": "icons/outline/clock.svg",
+      "upstream_git_blob": "6551fb3c090fcab93fdefe74897bd89336f29814",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "e1fea139de9c99a84af951058991ad7164e13549480f447aecf3c9bdbd4ab76b",
+      "local_bytes": 672,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "tabler",
+      "local": "app/src/main/res/drawable/dv_tabler_cloud_rain.xml",
+      "local_git_blob": "9509e9f18985af242a93c317e52aba7d5c6f08ae",
+      "upstream_file": "icons/outline/cloud-rain.svg",
+      "upstream_git_blob": "3b8115b98c636bd74042b6e6e667b1acf1792445",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "cb8dad316f256ef8b4181f1f8a3e3c479a16b4baf051c8a876df57f124077441",
+      "local_bytes": 713,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "tabler",
+      "local": "app/src/main/res/drawable/dv_tabler_cloud.xml",
+      "local_git_blob": "949b98c00c043172643e5a90f54ede5a88581359",
+      "upstream_file": "icons/outline/cloud.svg",
+      "upstream_git_blob": "db1105d33eae41cdc9261d5f59c3bf38ac74a1f4",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "336449a1a1ce013d2d4ce627c1620045d12df84402a87c0f4daec7335b189379",
+      "local_bytes": 706,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "tabler",
+      "local": "app/src/main/res/drawable/dv_tabler_compass.xml",
+      "local_git_blob": "f393e9fe976acfe1c13cdc09b31d6dde52ab1e7a",
+      "upstream_file": "icons/outline/compass.svg",
+      "upstream_git_blob": "c3a7947b3ac19788ea4dd9ac64c40b93d62ff8a2",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "7fa7667bb2772b121d616fce62886656b8aab525dd5761de6b1d5ca674fb6be1",
+      "local_bytes": 1442,
+      "literal_app_kt_ref_paths": [
+        "app/src/main/java/ru/dikora/app/ui/screens/FieldModeScreen.kt"
+      ]
+    },
+    {
+      "family": "tabler",
+      "local": "app/src/main/res/drawable/dv_tabler_device_mobile.xml",
+      "local_git_blob": "624b98c6ee86326160235f95fcd4694854606ded",
+      "upstream_file": "icons/outline/device-mobile.svg",
+      "upstream_git_blob": "a99fd90bac98104e1910bf5e64711ee2b3d8cb4b",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "a835951de09daa665adb2f016a0f34c20af2f4aede09840ca0c5180a623049db",
+      "local_bytes": 897,
+      "literal_app_kt_ref_paths": [
+        "app/src/main/java/ru/dikora/app/ui/screens/FieldDevicePanel.kt"
+      ]
+    },
+    {
+      "family": "tabler",
+      "local": "app/src/main/res/drawable/dv_tabler_download.xml",
+      "local_git_blob": "ee7186b86f3f5c4afa22c7c729da65f82f0c5ee7",
+      "upstream_file": "icons/outline/download.svg",
+      "upstream_git_blob": "3e4cbd4184e28d632e7928e1e6175f046deb231a",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "3d94a02210835e3fdba537656e7bd4300a1a65d1a9ad207ef1eb90ed9922d982",
+      "local_bytes": 869,
+      "literal_app_kt_ref_paths": [
+        "app/src/main/java/ru/dikora/app/ui/screens/Screens.kt"
+      ]
+    },
+    {
+      "family": "tabler",
+      "local": "app/src/main/res/drawable/dv_tabler_droplet.xml",
+      "local_git_blob": "b02cb6add7a4253d48a9f175d044ae41c2760088",
+      "upstream_file": "icons/outline/droplet.svg",
+      "upstream_git_blob": "49e3bef1c4e31df9c8b17b39abfb249b2c7702dc",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "3a9e7294c01872ab8725079535e93bacbd3a0f714ef1ec92bc35a5c3dc384057",
+      "local_bytes": 659,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "tabler",
+      "local": "app/src/main/res/drawable/dv_tabler_first_aid_kit.xml",
+      "local_git_blob": "482ab8ac6a0d97050ccf7411b170188ad4d97ee6",
+      "upstream_file": "icons/outline/first-aid-kit.svg",
+      "upstream_git_blob": "e826845d3c41969d49babb6894f5a0206224d260",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "284392e60ed40bc532bad31e24f3e464fed83d53184137d6655be3d2e52cdfed",
+      "local_bytes": 1115,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "tabler",
+      "local": "app/src/main/res/drawable/dv_tabler_fish.xml",
+      "local_git_blob": "bb32aece84db6ecca06312edfdd88b7358289f33",
+      "upstream_file": "icons/outline/fish.svg",
+      "upstream_git_blob": "dc15099ba35aa333edd08d8eed6168d35ba4b1cf",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "7357d8fcbc07c9a3ec69fa7b2351963750d87b72920eac935d7991d6a0639445",
+      "local_bytes": 1171,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "tabler",
+      "local": "app/src/main/res/drawable/dv_tabler_flame.xml",
+      "local_git_blob": "9a116f93cb591fb551f1d3799e68ad45e947be56",
+      "upstream_file": "icons/outline/flame.svg",
+      "upstream_git_blob": "a9333cd6ea30009784f7862211034457fb4c4029",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "244200f35871d7fc1e0ac1d23a8959843551201ce42b9ba5ec59b7f4f3b8f2f0",
+      "local_bytes": 686,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "tabler",
+      "local": "app/src/main/res/drawable/dv_tabler_heart.xml",
+      "local_git_blob": "ee79742dd59139e0341c12c971d38f674e7c0f5e",
+      "upstream_file": "icons/outline/heart.svg",
+      "upstream_git_blob": "4a4939c4a2805ed7509ae63bcdfceb44c7a9a382",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "55145d2919daef1d308e144934c254999cae3206b17ae3814203f5d0ec415357",
+      "local_bytes": 523,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "tabler",
+      "local": "app/src/main/res/drawable/dv_tabler_home.xml",
+      "local_git_blob": "7c3f9e4eacb22f9205c365aff29ae5fb9f979e9d",
+      "upstream_file": "icons/outline/home.svg",
+      "upstream_git_blob": "f135702ff17971a7636ba8bf17e1b7e9d9d253b3",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "f6cc2f29cf12e9e95abfc667c452eeb41361cc95c6a0a87935d8ccd57ce1d05f",
+      "local_bytes": 910,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "tabler",
+      "local": "app/src/main/res/drawable/dv_tabler_leaf.xml",
+      "local_git_blob": "961e187c36e257b326c8ac4bbcffd30b0a2d92d4",
+      "upstream_file": "icons/outline/leaf.svg",
+      "upstream_git_blob": "c4dd48301e979db8dc59faf033c2868d5494f0b6",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "cd28da973521bfe423408f8135f680d603c176776e6af6375e5f078bc30d0e26",
+      "local_bytes": 729,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "tabler",
+      "local": "app/src/main/res/drawable/dv_tabler_location.xml",
+      "local_git_blob": "9264b56f70ac1732a13ddd0ce4b535040a636069",
+      "upstream_file": "icons/outline/location.svg",
+      "upstream_git_blob": "ddee57e9860db1eb23b09da8155ec663733bc6e3",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "1c51901ef88b7b6f5ebc4511e6694934d10661f16b38c98157965d6327e838e9",
+      "local_bytes": 522,
+      "literal_app_kt_ref_paths": [
+        "app/src/main/java/ru/dikora/app/ui/screens/FieldModeScreen.kt"
+      ]
+    },
+    {
+      "family": "tabler",
+      "local": "app/src/main/res/drawable/dv_tabler_map_pin.xml",
+      "local_git_blob": "6babb68e6bbd150404b800c48a31ca1ac3e5c72d",
+      "upstream_file": "icons/outline/map-pin.svg",
+      "upstream_git_blob": "d827bc3983e2ceb10df98d40886e4d7438f2ace4",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "531bef130c1e2a010a371824d6c8c7bae052fbd518f7d1ab2c79e0ec4c71c73c",
+      "local_bytes": 739,
+      "literal_app_kt_ref_paths": [
+        "app/src/main/java/ru/dikora/app/ui/screens/FieldModeScreen.kt",
+        "app/src/main/java/ru/dikora/app/ui/screens/Screens.kt"
+      ]
+    },
+    {
+      "family": "tabler",
+      "local": "app/src/main/res/drawable/dv_tabler_map.xml",
+      "local_git_blob": "a5a12b7460e905dd8f0e6993411c9b7be06fcf32",
+      "upstream_file": "icons/outline/map.svg",
+      "upstream_git_blob": "c768f1e7c7395dc4aa5075a02936df780cf6126f",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "a366b32c150f4b4a7acada82e9cf2600c130d66d60ef0ba0bb4871ed609d9d67",
+      "local_bytes": 859,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "tabler",
+      "local": "app/src/main/res/drawable/dv_tabler_moon.xml",
+      "local_git_blob": "4acc4d6c6a41b91330d5f0ed8d4ac5c36aae2bd3",
+      "upstream_file": "icons/outline/moon.svg",
+      "upstream_git_blob": "a2c149dd811819c718a38e7f9d8bbee254f11211",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "72b9475715d8ec5654eb24ea66b609dda17045ca75d89cb5fed24a987a963338",
+      "local_bytes": 525,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "tabler",
+      "local": "app/src/main/res/drawable/dv_tabler_mountain.xml",
+      "local_git_blob": "0ee685850b5ebf8be9b604856c17467101d42d75",
+      "upstream_file": "icons/outline/mountain.svg",
+      "upstream_git_blob": "afb6e31c728b11475df3de2966fe7c36cddd90d3",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "669560e9272be1f754da63925957737c957ce45f7638935a30cc5da4ad2dbaca",
+      "local_bytes": 719,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "tabler",
+      "local": "app/src/main/res/drawable/dv_tabler_mushroom.xml",
+      "local_git_blob": "31ccdc3892c9e831f96a28e80ebb61a9f2bae598",
+      "upstream_file": "icons/outline/mushroom.svg",
+      "upstream_git_blob": "f671079d359dde539178fb385e2bfdf81d065dd2",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "48039b14a85e992445bbd5605065f254cd06739d43aba2029d3ad09d6e8d69b7",
+      "local_bytes": 746,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "tabler",
+      "local": "app/src/main/res/drawable/dv_tabler_navigation.xml",
+      "local_git_blob": "49a25a35fece5569d5f87602e711784db7ce70a0",
+      "upstream_file": "icons/outline/navigation.svg",
+      "upstream_git_blob": "b7a4f4054ed598053e0489811bbb492b6b64cea1",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "dec308f2a8f78058adb4ce428eda74e8fcc1a54a8c43490fca5767be8d506813",
+      "local_bytes": 621,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "tabler",
+      "local": "app/src/main/res/drawable/dv_tabler_notebook.xml",
+      "local_git_blob": "4b25fd7453e68c057f0145ce8daa16aa35534576",
+      "upstream_file": "icons/outline/notebook.svg",
+      "upstream_git_blob": "8d9383560c5e6d017f3a1fb1ec19d1bcc9584252",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "dbda53ca3156fa2f8d2e86c9463f1484981eade0571a91bc36c56bb8e937f909",
+      "local_bytes": 907,
+      "literal_app_kt_ref_paths": [
+        "app/src/main/java/ru/dikora/app/ui/screens/Screens.kt"
+      ]
+    },
+    {
+      "family": "tabler",
+      "local": "app/src/main/res/drawable/dv_tabler_paw.xml",
+      "local_git_blob": "9a65c9983c178d3ee71daca734a269a92a739973",
+      "upstream_file": "icons/outline/paw.svg",
+      "upstream_git_blob": "de570ef1a53a4e624314b120272be6f4f4f1ae48",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "7bf4666b0ed143c2b1ea9f029b6e2df595f24eb23d2b73da08694ccff1507f07",
+      "local_bytes": 2304,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "tabler",
+      "local": "app/src/main/res/drawable/dv_tabler_route.xml",
+      "local_git_blob": "0b8ceac06aa479ac224f3f8669ffa38224d64898",
+      "upstream_file": "icons/outline/route.svg",
+      "upstream_git_blob": "2b2ffa7c6f7ca971efa55e9386d21d00072431cd",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "ec9e68e4030ab70afd8b085b987d299e9763956f671f2b3b1ffcb1b2238f9424",
+      "local_bytes": 927,
+      "literal_app_kt_ref_paths": [
+        "app/src/main/java/ru/dikora/app/ui/screens/FieldModeScreen.kt",
+        "app/src/main/java/ru/dikora/app/ui/screens/Screens.kt"
+      ]
+    },
+    {
+      "family": "tabler",
+      "local": "app/src/main/res/drawable/dv_tabler_ruler.xml",
+      "local_git_blob": "557fa37227026ed5d102b413d1eb13a0cf6342cf",
+      "upstream_file": "icons/outline/ruler.svg",
+      "upstream_git_blob": "6ae583c5d2de4bac60417241d761372487eec015",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "ee2ad35b07f22998b249569b60085dfd2b91391123855965326566e146b6f75d",
+      "local_bytes": 1678,
+      "literal_app_kt_ref_paths": [
+        "app/src/main/java/ru/dikora/app/ui/screens/FieldCalculatorsPanel.kt"
+      ]
+    },
+    {
+      "family": "tabler",
+      "local": "app/src/main/res/drawable/dv_tabler_search.xml",
+      "local_git_blob": "7d9b2bb862bc5268329de40a43e09e9d2f53fe07",
+      "upstream_file": "icons/outline/search.svg",
+      "upstream_git_blob": "56edf4a0390e626896f133db702abfd4154662eb",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "d66936b8d0dd16fa28ab2b8b219606181f505e32502c3d6067a9fa6004dc7d82",
+      "local_bytes": 679,
+      "literal_app_kt_ref_paths": [
+        "app/src/main/java/ru/dikora/app/ui/screens/KnowledgeScreen.kt",
+        "app/src/main/java/ru/dikora/app/ui/screens/Screens.kt"
+      ]
+    },
+    {
+      "family": "tabler",
+      "local": "app/src/main/res/drawable/dv_tabler_settings.xml",
+      "local_git_blob": "df7c3871c68c50b3cde1cf0817b8c4cf669bb175",
+      "upstream_file": "icons/outline/settings.svg",
+      "upstream_git_blob": "3f54d6fb977cbdd2877bcb7e74679b5ba8019a07",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "c72c69d237bfc064c3991cc297bc15be657a627567e35b737477bc28518c434d",
+      "local_bytes": 1182,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "tabler",
+      "local": "app/src/main/res/drawable/dv_tabler_shield_check.xml",
+      "local_git_blob": "94f95bcc793c03d1c64a83773b67a1b7c652b18a",
+      "upstream_file": "icons/outline/shield-check.svg",
+      "upstream_git_blob": "b49f2df0d03dfba54931da2677574a29149d2ae1",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "e7f39319e0f3e4e0dc14c4ade3fa59882a6552fa27e0223d61efa5d560688a3f",
+      "local_bytes": 738,
+      "literal_app_kt_ref_paths": [
+        "app/src/main/java/ru/dikora/app/ui/screens/Screens.kt"
+      ]
+    },
+    {
+      "family": "tabler",
+      "local": "app/src/main/res/drawable/dv_tabler_snowflake.xml",
+      "local_git_blob": "e5da7d2d9f5d8fd98bc94157fce04c45b4117d87",
+      "upstream_file": "icons/outline/snowflake.svg",
+      "upstream_git_blob": "b346f91e5a1668aa8439df7d2dd7d8d80b1e2b05",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "7b1bafa3c4da9197efd5ac9cfd245f2ce7b8917ae3d64b308f1d7c34d9623762",
+      "local_bytes": 2750,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "tabler",
+      "local": "app/src/main/res/drawable/dv_tabler_sun.xml",
+      "local_git_blob": "80d0c527b47423cf4a6c6927f88e77a6300e57af",
+      "upstream_file": "icons/outline/sun.svg",
+      "upstream_git_blob": "28bd1b3a86ca30d753ed75bf12460d71992ef7ee",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "e15f9ebe4ebac3d605dc25bb53a185c094b300991163873ec8ae59244eff21a9",
+      "local_bytes": 755,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "tabler",
+      "local": "app/src/main/res/drawable/dv_tabler_sunrise.xml",
+      "local_git_blob": "2042e147ccbedfc616c819ff2d86fa8aa3386ce4",
+      "upstream_file": "icons/outline/sunrise.svg",
+      "upstream_git_blob": "81cdb23d4e60959d42daccc666bc7c59c726cf64",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "2f508281cfe862f44d2d055c1d9923bd31adeaefa1a3471b5bd1cb8815e52ba7",
+      "local_bytes": 905,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "tabler",
+      "local": "app/src/main/res/drawable/dv_tabler_sunset.xml",
+      "local_git_blob": "c88ccc2888a2b241ee0479269d3e70b0223d1871",
+      "upstream_file": "icons/outline/sunset.svg",
+      "upstream_git_blob": "a269ddb0dbadde2bc61dc52e439a87e1fa42e28e",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "8bb7db51c10ad40b24692dbaff131aa9125c5c9e4a3ae0fc28e26a2454591848",
+      "local_bytes": 904,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "tabler",
+      "local": "app/src/main/res/drawable/dv_tabler_temperature.xml",
+      "local_git_blob": "5d211dbccb8cce8ab10e701a8df976ed0bb47cf8",
+      "upstream_file": "icons/outline/temperature.svg",
+      "upstream_git_blob": "8ae41c60baabb4d4b294d915118c2665780bf40b",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "b8e58e53f0e3904b3d3bdc3d53252088067f7ca5f6b975750dd8ead69961889f",
+      "local_bytes": 680,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "tabler",
+      "local": "app/src/main/res/drawable/dv_tabler_tent.xml",
+      "local_git_blob": "b57ca2b67ad3722e76685ada5f64d173919fb841",
+      "upstream_file": "icons/outline/tent.svg",
+      "upstream_git_blob": "e5e8eb8a4f715d1b4f475caa3f19a3bf037add39",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "07868df615454ffbc7e987e196e8d9231da2b379fe5fe73cb4dd724c9da84958",
+      "local_bytes": 479,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "tabler",
+      "local": "app/src/main/res/drawable/dv_tabler_trees.xml",
+      "local_git_blob": "388cfd699c6ab49541320d53b306081c7e305731",
+      "upstream_file": "icons/outline/trees.svg",
+      "upstream_git_blob": "0efda090f803ff87a8a30d25f3ec3464c5642e99",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "a6cb24e824fab5d2d91c21f200218eaf3de944752a95ce9c543fa9f96d4ebcf8",
+      "local_bytes": 1555,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "tabler",
+      "local": "app/src/main/res/drawable/dv_tabler_user.xml",
+      "local_git_blob": "099b377570c10b997f36709db95865cb12abb45f",
+      "upstream_file": "icons/outline/user.svg",
+      "upstream_git_blob": "278769b8d17f01d794e6ee030cb8f82162bc5b03",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "da27c733cbe6e599496341afd670d26e77c5c720cea8c92c069577f7d01157f4",
+      "local_bytes": 699,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "tabler",
+      "local": "app/src/main/res/drawable/dv_tabler_wifi_off.xml",
+      "local_git_blob": "e89addfc39c72b4774bd0b0aef168503c6852ac1",
+      "upstream_file": "icons/outline/wifi-off.svg",
+      "upstream_git_blob": "54a5eb29934957fbc7e72f29c610995179b94c40",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "18b1709dc367b3e90294912ad8ee829af30ef46f4838af7ced670b276e27f94d",
+      "local_bytes": 1365,
+      "literal_app_kt_ref_paths": []
+    },
+    {
+      "family": "tabler",
+      "local": "app/src/main/res/drawable/dv_tabler_wind.xml",
+      "local_git_blob": "9e6b5040e581497d50f06279cfbfa9d3dba0adad",
+      "upstream_file": "icons/outline/wind.svg",
+      "upstream_git_blob": "7a3d784182bd8e3fe99ac427903aafcb9408cdff",
+      "comparison": "exact_ordered_path_data",
+      "local_sha256": "495ae5ded68fff8ba4f7e3724132e9de97d2e2be22996efedac90fc682b38d92",
+      "local_bytes": 906,
+      "literal_app_kt_ref_paths": []
+    }
+  ],
+  "other_sources": [
+    {
+      "id": "local-legacy-vectors",
+      "counts": {
+        "action": 30,
+        "outdoor": 32,
+        "weather": 20
+      },
+      "manifest": "integration/upstream/integrated-vector-provenance.json",
+      "evidence": "82/82 destination Git blobs compared to manifest at baseline, no mismatches. Original archive was not available.",
+      "license_status": "original_rights_not_established_by_git_hash"
+    },
+    {
+      "id": "local-density-navigation",
+      "file_count": 17,
+      "manifest": "RESOURCE_MANIFEST.json",
+      "evidence": "17 png density variants, five semantic names. A historical hash inventory is not a license."
+    },
+    {
+      "id": "local-pins",
+      "file_count": 7,
+      "path_prefix": "app/src/main/res/drawable-nodpi/dv_pin_",
+      "license_status": "asset-specific rights evidence not established by this audit"
+    },
+    {
+      "id": "trail3d",
+      "file_count": 6,
+      "path_prefix": "app/src/main/res/drawable-nodpi/dv_trail3d_",
+      "manifest": "research/DALVETER_TRAIL_ICONS_PROVENANCE.md",
+      "license_status": "documented project-generated decorative assets; not identification or official map symbols"
+    },
+    {
+      "id": "visual-content",
+      "path_prefix": "app/src/main/assets/visual/",
+      "counts": {
+        "gear": 100,
+        "section": 10,
+        "backgrounds": 6,
+        "empty_states": 7,
+        "badges": 5
+      },
+      "license_status": "names and categories inventoried, individual originals/rights not verified"
+    },
+    {
+      "id": "hero-jpg",
+      "count": 10,
+      "path_prefix": "app/src/main/assets/images/",
+      "license_status": "individual originals/rights not verified"
+    },
+    {
+      "id": "seasonal-illustrations",
+      "count": 4,
+      "manifest": "app/src/main/assets/images/dalveter/README.md",
+      "license_status": "documented crops of approved generated board; provisional small images, not identification"
+    },
+    {
+      "id": "knowledge-photos",
+      "manifest": "app/src/main/assets/knowledge/photo-credits.json",
+      "entries": 133,
+      "distinct_asset_paths_including_variants": 141,
+      "distinct_local_photos": 141,
+      "license_status": "Per-file source, authorship, license, processing live in dedicated ledger. All corresponding paths exist; rights and species identity not independently revalidated here."
+    },
+    {
+      "id": "bundled-fonts",
+      "fonts": [
+        "app/src/main/res/font/inter.ttf",
+        "app/src/main/res/font/manrope.ttf"
+      ],
+      "license": "OFL-1.1",
+      "notices": [
+        "app/src/main/assets/licenses/inter-ofl.txt",
+        "app/src/main/assets/licenses/manrope-ofl.txt"
+      ],
+      "license_status": "notices present; exact font release/file-to-upstream match not established"
+    }
+  ],
+  "generated_prototype_set": {
+    "display_name": "Nature Premium · six decorative objects",
+    "origin": "Generated for the project from the included text prompt, no third-party input images. Not imported from an icon library.",
+    "rights_class": "project_generated_not_assigned_an_external_open_source_license",
+    "source_png": "not in this repository; delivered separately to the owner",
+    "source_png_sha256": "517e36cbe346ec8fa1219e8ab1d01a88ab9faf39fcb1158a56209d71ba6e77ee",
+    "source_px": [
+      1536,
+      1024
+    ],
+    "source_has_alpha": true,
+    "prompt": "design/prompts/six-icon-generation.txt",
+    "conversion": "ImageMagick: separated sheet into six cropped, resized transparent WebP assets",
+    "total_webp_bytes": 55670,
+    "usage": "Decorative categories only. No UI integration or 48dp/theme acceptance. Never use as species ID, edibility, real-world map, bearing or safety evidence.",
+    "files": [
+      {
+        "path": "design/icons/prototypes/backpack.webp",
+        "master_cell_zero_based": [
+          1,
+          2
+        ],
+        "bytes": 10150,
+        "sha256": "99f667299c76c705f714ea20da97f7d219a5023cfb666d940baf1aaa4a9c7b45",
+        "git_blob": "11ff26d791f821ba4751effa533270f85034ff78",
+        "width_px": 256,
+        "height_px": 256,
+        "alpha": true,
+        "status": "review_only_not_in_android"
+      },
+      {
+        "path": "design/icons/prototypes/compass.webp",
+        "master_cell_zero_based": [
+          0,
+          1
+        ],
+        "bytes": 10254,
+        "sha256": "12622bb0c2cbbba53dfd237fcadf4cde13e9d9569dcaaf949fe1a2aaa94552dc",
+        "git_blob": "6c4868176970f847aae8271769249069b7c68e71",
+        "width_px": 256,
+        "height_px": 256,
+        "alpha": true,
+        "status": "review_only_not_in_android"
+      },
+      {
+        "path": "design/icons/prototypes/fish.webp",
+        "master_cell_zero_based": [
+          1,
+          0
+        ],
+        "bytes": 7886,
+        "sha256": "3eb6e6341a49e351c17290cb463ece0013758b5bee6d524f36ff39e27a9360fe",
+        "git_blob": "3bff89d7ab4dcb77edf56dd157df0d852c9e28fe",
+        "width_px": 256,
+        "height_px": 256,
+        "alpha": true,
+        "status": "review_only_not_in_android"
+      },
+      {
+        "path": "design/icons/prototypes/map.webp",
+        "master_cell_zero_based": [
+          0,
+          2
+        ],
+        "bytes": 9588,
+        "sha256": "27f5ecd30ead9eed8c2eef6053636df6583af147607c0e20bf8848d8e226f8be",
+        "git_blob": "b738b7102166caeef09587f24860b979fe782b64",
+        "width_px": 256,
+        "height_px": 256,
+        "alpha": true,
+        "status": "review_only_not_in_android"
+      },
+      {
+        "path": "design/icons/prototypes/mushroom.webp",
+        "master_cell_zero_based": [
+          1,
+          1
+        ],
+        "bytes": 9554,
+        "sha256": "dcad2832b9db5a36dffdc98e0fe8893a6a346699a6a92ec2819c0f1b0170848a",
+        "git_blob": "573fa8c5d8f92088af4f8b383968aa0d6f0794ab",
+        "width_px": 256,
+        "height_px": 256,
+        "alpha": true,
+        "status": "review_only_not_in_android"
+      },
+      {
+        "path": "design/icons/prototypes/tent.webp",
+        "master_cell_zero_based": [
+          0,
+          0
+        ],
+        "bytes": 8238,
+        "sha256": "06fbaba245d464f0eea75e90f2721d82d618a03532d66aa063da097eeddc7825",
+        "git_blob": "8d1a3421a9c5e1442c7ee06e5ca710746efd8cc4",
+        "width_px": 256,
+        "height_px": 256,
+        "alpha": true,
+        "status": "review_only_not_in_android"
+      }
+    ]
+  }
+}
