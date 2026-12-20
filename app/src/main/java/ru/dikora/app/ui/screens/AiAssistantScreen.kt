@@ -15,6 +15,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
@@ -335,7 +337,29 @@ fun AiAssistantScreen(
         if (!insightLoading) insightRefresh++
     }
 
-    Scaffold { padding ->
+    val showComposer = current != null || error != null || processing
+    Scaffold(
+        bottomBar = {
+            // Measure the composer before optional content so Send stays tappable on short screens.
+            if (showComposer) {
+                Row(
+                    Modifier.fillMaxWidth().navigationBarsPadding().imePadding()
+                        .padding(horizontal = 12.dp, vertical = 6.dp),
+                    verticalAlignment = Alignment.Bottom,
+                ) {
+                    OutlinedTextField(value = question, onValueChange = { updateDraft(selectedConversationId, it.take(AiRepository.MAX_USER_MESSAGE_LENGTH)) }, modifier = Modifier.weight(1f).dvTestTag("dv_ai_question"), label = { Text("Вопрос · до ${AiRepository.MAX_USER_MESSAGE_LENGTH} символов") }, maxLines = 4, enabled = !processing)
+                    IconButton(
+                        onClick = { if (processing) activeJob?.cancel() else send(fromComposer = true) },
+                        modifier = Modifier.dvTestTag("dv_ai_send"),
+                        enabled = processing || (!mutationLoading && question.isNotBlank())
+                    ) {
+                        if (processing) DalveterAssetIcon(R.drawable.dv_action_stop, contentDescription = "Остановить ответ")
+                        else Icon(Icons.AutoMirrored.Rounded.Send, "Отправить")
+                    }
+                }
+            }
+        },
+    ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
             DikoraModuleHeader("ИИ-помощник", "Ответы, источники и история диалогов", Icons.Rounded.AutoAwesome, onBack)
             Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = DikoraTokens.pageGutterCompact), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -359,7 +383,7 @@ fun AiAssistantScreen(
                 }
             }
             error?.let { AiNotice(it, isError = true) }
-            if (current == null && error == null && !processing) {
+            if (!showComposer) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
             } else {
                 val pref = current?.preferences
@@ -533,17 +557,6 @@ fun AiAssistantScreen(
                         enabled = !processing && !mutationLoading,
                         modifier = Modifier.padding(horizontal = 12.dp).dvTestTag("dv_ai_qwen_setup"),
                     ) { Text("Настроить локальную модель Qwen") }
-                }
-                Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp), verticalAlignment = Alignment.Bottom) {
-                    OutlinedTextField(value = question, onValueChange = { updateDraft(selectedConversationId, it.take(AiRepository.MAX_USER_MESSAGE_LENGTH)) }, modifier = Modifier.weight(1f).dvTestTag("dv_ai_question"), label = { Text("Вопрос · до ${AiRepository.MAX_USER_MESSAGE_LENGTH} символов") }, maxLines = 4, enabled = !processing)
-                    IconButton(
-                        onClick = { if (processing) activeJob?.cancel() else send(fromComposer = true) },
-                        modifier = Modifier.dvTestTag("dv_ai_send"),
-                        enabled = processing || (!mutationLoading && question.isNotBlank())
-                    ) {
-                        if (processing) DalveterAssetIcon(R.drawable.dv_action_stop, contentDescription = "Остановить ответ")
-                        else Icon(Icons.AutoMirrored.Rounded.Send, "Отправить")
-                    }
                 }
             }
         }

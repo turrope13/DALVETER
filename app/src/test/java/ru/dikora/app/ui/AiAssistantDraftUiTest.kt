@@ -1,9 +1,14 @@
 package ru.dikora.app.ui
 
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
@@ -18,6 +23,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.unit.Density
 import androidx.test.core.app.ApplicationProvider
 import android.content.Context
 import java.io.RandomAccessFile
@@ -144,7 +150,8 @@ class AiAssistantDraftUiTest {
         compose.onNode(hasSetTextAction()).assertTextContains(secondDraft)
         openConversation("Первый диалог")
         compose.onNode(hasSetTextAction()).assertTextContains(firstDraft)
-        compose.onNodeWithContentDescription("Отправить").performClick()
+        compose.onNodeWithContentDescription("Отправить")
+            .assertIsEnabled().assertIsDisplayed().performClick()
         waitFor(hasSetTextAction() and editableText(""))
         val persisted = (SharedPreferencesAiStorage(ApplicationProvider.getApplicationContext<Context>()).load()
             as ru.dikora.app.data.ai.AiLoadResult.Success).snapshot
@@ -153,6 +160,25 @@ class AiAssistantDraftUiTest {
         assertTrue(persisted.conversations.single { it.title == "Второй диалог" }.messages.isEmpty())
         openConversation("Второй диалог")
         compose.onNode(hasSetTextAction()).assertTextContains(secondDraft)
+    }
+
+    @Test
+    @Config(qualifiers = "w320dp-h470dp-mdpi")
+    fun sendsDraftFromShortScreenAtDoubleFontScale() {
+        showAssistant(AiConversation(title = "Проверка отправки", createdAt = 1L), fontScale = 2f)
+        val composer = hasSetTextAction()
+        val question = "Как работает глобальный поиск?"
+        waitFor(composer)
+        compose.onNode(composer).assertIsDisplayed().performTextInput(question)
+        compose.onNodeWithContentDescription("Отправить")
+            .assertIsEnabled().assertIsDisplayed().performClick()
+        waitFor(composer and editableText(""))
+
+        val storage = SharedPreferencesAiStorage(ApplicationProvider.getApplicationContext<Context>())
+        val messages = (storage.load() as ru.dikora.app.data.ai.AiLoadResult.Success)
+            .snapshot.conversations.single().messages
+        assertTrue(messages.size == 2 && messages.first().role == AiMessageRole.USER &&
+            messages.first().text == question && messages.last().role == AiMessageRole.ASSISTANT)
     }
 
     @Test
@@ -364,15 +390,21 @@ class AiAssistantDraftUiTest {
     private fun editableText(text: String) =
         SemanticsMatcher.expectValue(SemanticsProperties.EditableText, AnnotatedString(text))
 
-    private fun showAssistant(vararg conversations: AiConversation): StateRestorationTester {
+    private fun showAssistant(vararg conversations: AiConversation, fontScale: Float? = null): StateRestorationTester {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val storage = SharedPreferencesAiStorage(context)
         assertTrue(storage.update { it.copy(conversations = conversations.toList()) } is AiWriteResult.Saved)
         val repository = buildRepository(context, storage)
+        val screen: @Composable () -> Unit = {
+            DikoraTheme(darkTheme = false) {
+                AiAssistantScreen(repository, AiLaunchContext(), onBack = {}, onOpenSource = {})
+            }
+        }
         return StateRestorationTester(compose).also { restoration ->
             restoration.setContent {
-                DikoraTheme(darkTheme = false) {
-                    AiAssistantScreen(repository, AiLaunchContext(), onBack = {}, onOpenSource = {})
+                if (fontScale == null) screen()
+                else CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density, fontScale)) {
+                    screen()
                 }
             }
         }
