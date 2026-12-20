@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "scope": "Linux x86_64 recovery bootstrap only; no Android runtime or dependency-cache claim",
+  "source_commit": "d955c7f34f3ab13eed70a466cac9f8dd064603ad",
+  "verified_archives": [
+    {
+      "tool": "JDK",
+      "version": "17.0.21.1",
+      "url": "https://cdn.azul.com/zulu/bin/zulu17.70.201-ca-jdk17.0.21.1-linux_x64.tar.gz",
+      "allowed_final_hosts": [
+        "cdn.azul.com"
+      ],
+      "bytes": 198623362,
+      "sha256": "2837aee74267e02106ee6006809bb0de23ccfa43bf5005621517194b79975695",
+      "authority": "https://api.azul.com/metadata/v1/zulu/packages/65370c9b-8e78-4712-98f9-3389a7473020",
+      "checked_entrypoints": [
+        "bin/java -version",
+        "bin/javac -version"
+      ]
+    },
+    {
+      "tool": "Gradle",
+      "version": "8.9",
+      "url": "https://services.gradle.org/distributions/gradle-8.9-bin.zip",
+      "allowed_final_hosts": [
+        "release-assets.githubusercontent.com"
+      ],
+      "allowed_intermediate_hosts": [
+        "services.gradle.org",
+        "github.com"
+      ],
+      "bytes": 136114148,
+      "sha256": "d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab",
+      "authority": "https://gradle.org/release-checksums/",
+      "checked_entrypoints": [
+        "bin/gradle --version"
+      ]
+    },
+    {
+      "tool": "Android platform",
+      "version": "35 rev.2",
+      "url": "https://dl.google.com/android/repository/platform-35_r02.zip",
+      "allowed_final_hosts": [
+        "dl.google.com"
+      ],
+      "bytes": 64273788,
+      "sha256": "0988cacad01b38a18a47bac14a0695f246bc76c1b06c0eeb8eb0dc825ab0c8e0",
+      "vendor_sha1": "0bb560a90a7a2cbd0dd8348224d518b638fe7949",
+      "authority": "https://dl.google.com/android/repository/repository2-1.xml",
+      "archive_dir": "android-35",
+      "destination": "platforms/android-35",
+      "checked_entrypoints": [
+        "android.jar"
+      ]
+    },
+    {
+      "tool": "Android Build Tools",
+      "version": "34.0.0",
+      "url": "https://dl.google.com/android/repository/build-tools_r34-linux.zip",
+      "allowed_final_hosts": [
+        "dl.google.com"
+      ],
+      "bytes": 61224257,
+      "sha256": "e858c4b60069d0431051b225d384413b1643e1289b00a4825aed347f25bd510f",
+      "vendor_sha1": "d6d58e0c6925a9e4d9a541e84cd1f405c2f9d2a9",
+      "authority": "https://dl.google.com/android/repository/repository2-1.xml",
+      "archive_dir": "android-14",
+      "destination": "build-tools/34.0.0",
+      "checked_entrypoints": [
+        "aapt2 version"
+      ]
+    }
+  ],
+  "not_in_receipt": [
+    "AGP resolved graph",
+    "Robolectric verified SDK runtime",
+    "Kotlin CLI archive (publisher checksum only)",
+    "adb/platform-tools/cmdline-tools",
+    "Android NDK/CMake/llama",
+    "Android JVM test",
+    "Android package"
+  ]
+}
