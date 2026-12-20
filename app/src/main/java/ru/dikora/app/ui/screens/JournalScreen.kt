@@ -2276,7 +2276,7 @@ private fun FinishOutingDialog(
     var submitting by remember { mutableStateOf(false) }
     var submissionError by rememberSaveable { mutableStateOf<String?>(null) }
     val bodyScroll = rememberScrollState()
-    val dismissIfIdle = { if (!submitting) onDismiss() }
+    val dismissIfIdle: () -> Unit = { if (!submitting) onDismiss() }
     LaunchedEffect(submissionError) {
         if (submissionError != null) bodyScroll.scrollTo(0)
     }
