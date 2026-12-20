@@ -180,6 +180,13 @@ class JournalRepository(
         try {
             database.withTransaction {
                 val old = requireNotNull(dao.getOuting(id)) { "Выезд не найден." }
+                val completedAt = old.completedAt
+                // Leave legacy intervals untouched unless the edit actually changes their start.
+                if (old.status == OutingStatus.COMPLETED && startedAt != old.startedAt && completedAt != null) {
+                    check(startedAt <= completedAt) {
+                        "Начало завершённого выезда не может быть позже его окончания."
+                    }
+                }
                 if (kind != old.kind) {
                     check(dao.getEvents(id).all { isJournalEventCompatible(kind, it.type) }) {
                         "Нельзя изменить тип выезда: сохранённые события не подходят для выбранного типа."
