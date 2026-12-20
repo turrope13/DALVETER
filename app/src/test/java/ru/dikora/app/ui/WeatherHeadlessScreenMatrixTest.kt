@@ -46,6 +46,7 @@ class WeatherHeadlessScreenMatrixTest {
 
     private fun show(dark: Boolean, fontScale: Float, fresh: Boolean) {
         val context = ApplicationProvider.getApplicationContext<Context>()
+        clearWeatherRegionFixture(context)
         val location = WeatherLocation(id = "visual-fixture", name = "Место для проверки")
         val now = 1_700_000_000_000L
         val cached = WeatherForecast(
@@ -74,17 +75,20 @@ class WeatherHeadlessScreenMatrixTest {
                 }
             }
         }
-        val status = if (fresh) WeatherDataStatus.CURRENT.label else WeatherDataStatus.NOT_CONFIGURED.label
+        val status = if (fresh) WeatherDataStatus.CURRENT.label else unconfiguredNowHint()
         compose.waitUntil(timeoutMillis = 10_000L) {
-            compose.onAllNodesWithText(status, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+            compose.onAllNodesWithText(status, substring = !fresh, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
         }
-        checkTextLayout(status)
+        checkTextLayout(status, substring = !fresh)
+        compose.onNodeWithText("Получить прогноз").assertDoesNotExist()
         if (fresh) {
             checkTextLayout("Визуальная фикстура", substring = true)
             checkTextLayout("7 °C")
-            compose.onNodeWithText(WeatherDataStatus.NOT_CONFIGURED.label).assertDoesNotExist()
+            // Cached values and an unconfigured online source can coexist in the ordinary build.
+            if (isRegionalWeatherTestApp()) compose.onNodeWithText(WeatherDataStatus.NOT_CONFIGURED.label).assertDoesNotExist()
+            else compose.onNodeWithText(WeatherDataStatus.NOT_CONFIGURED.label).assertExists()
         } else {
-            checkTextLayout("Погодные значения не запрашиваются", substring = true)
+            compose.onNodeWithText("Проверить обновление прогноза").assertDoesNotExist()
             compose.onNodeWithText("7 °C").assertDoesNotExist()
             compose.onNodeWithText("Температура").assertDoesNotExist()
             compose.onNodeWithText(WeatherDataStatus.CURRENT.label).assertDoesNotExist()

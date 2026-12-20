@@ -69,11 +69,19 @@ class WeatherExplicitRecheckUiTest {
         }
     }
 
-    @Test fun unconfiguredFirstLaunchExplainsOfflineDiaryWithoutRefresh() {
+    @Test fun unconfiguredFirstLaunchExplainsNextStepAndKeepsDiaryWithoutRefresh() {
         showUnconfigured(WeatherSnapshot())
-        waitFor(hasText("Онлайн-прогноз не подключён.", substring = true))
+        waitFor(hasText(unconfiguredNowHint(), substring = true))
         compose.onNodeWithText(retry).assertDoesNotExist()
+        compose.onNodeWithText("Получить прогноз").assertDoesNotExist()
         compose.onNodeWithText("Дневник").assertExists()
+        // The regional opt-in is exclusive to Now. The ordinary source is still unconfigured.
+        compose.onNode(hasText("Прогноз") and hasClickAction()).performScrollTo().performClick()
+        compose.onNode(hasText("Прогноз") and SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading)).assertExists()
+        waitFor(hasText("Онлайн-прогноз не подключён.", substring = true))
+        compose.onNodeWithText(WeatherDataStatus.NOT_CONFIGURED.label).assertExists()
+        compose.onNodeWithText(retry).assertDoesNotExist()
+        compose.onNodeWithText("Получить прогноз").assertDoesNotExist()
     }
 
     @Test fun unconfiguredProviderKeepsCacheButDoesNotOfferRefresh() {
@@ -81,12 +89,15 @@ class WeatherExplicitRecheckUiTest {
         val forecast = WeatherForecast(a.id, 1000L, 3500L, cacheMarker, "fixture attribution", current = point, daily = listOf(point))
         showUnconfigured(WeatherSnapshot(locations = listOf(a), forecasts = listOf(forecast)))
         waitFor(hasText(cacheMarker, substring = true))
-        compose.onNodeWithText("Онлайн-прогноз не подключён.", substring = true).assertExists()
+        waitFor(hasText(unconfiguredNowHint(), substring = true))
+        compose.onNodeWithText(oldTemperature).assertExists()
         compose.onNodeWithText(retry).assertDoesNotExist()
+        compose.onNodeWithText("Получить прогноз").assertDoesNotExist()
     }
 
     private fun showUnconfigured(snapshot: WeatherSnapshot) {
         val context = ApplicationProvider.getApplicationContext<Context>()
+        clearWeatherRegionFixture(context)
         val storage = object : WeatherStorage {
             override fun load(): WeatherLoadResult =
                 WeatherLoadResult.Success(snapshot.locations, snapshot.observations, snapshot.forecasts)
