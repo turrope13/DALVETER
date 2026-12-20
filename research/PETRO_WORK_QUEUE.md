@@ -103,7 +103,7 @@ Use [the recovery report](reports/2026-12-20_PETRO_RESTART_002.md) and live stat
 
 | Priority | Task | Latest exact evidence | Next gate |
 | --- | --- | --- | --- |
-| P0 | J1 completed edit chronology | [App `58dc3ff`](https://github.com/turrope13/DALVETER/commit/58dc3ff379a862cf082d1282a545ae83efd391a8); [two-case CI](https://github.com/turrope13/DALVETER-test-builds/actions/runs/50673331639) in progress at checkpoint | Read exact fresh XML receipt. Then review rebasing the narrow guard; don't merge the donor branch wholesale. |
+| P0 | J1 completed edit chronology | [App `58dc3ff`](https://github.com/turrope13/DALVETER/commit/58dc3ff379a862cf082d1282a545ae83efd391a8); [2/2 exact cases verified](https://github.com/turrope13/DALVETER-test-builds/actions/runs/50673331639/job/156362162996) | Test the exact integrated candidate; don't merge the donor branch wholesale. |
 | P0 | Q1 Android 35 runner | V3.1 blocked at license validation. Exact hosted image build script sets world-write permissions on stock SDK; actual file metadata unobserved | Consider fixed-status metadata observation without reading/copying acceptance markers or relaxing safeguards, or a separately verified legitimately accepted SDK/device route. |
 | P1 | M1 compact map + journal | [7/7 verified](https://github.com/turrope13/DALVETER-test-builds/actions/runs/50666864195) | Do not repeat unchanged. Integrate only reviewed disjoint follow-ons on a separate candidate. |
 | P1 | M2 native map search | [One real-tap probe](https://github.com/turrope13/DALVETER/commit/4283ff6d715731b383bb8a5ca25dbe428e043c85) 17/17 host controls; Android NOT_RUN | Wait for Q1; preserve original Default/Native tests. |
@@ -113,3 +113,8 @@ Use [the recovery report](reports/2026-12-20_PETRO_RESTART_002.md) and live stat
 | P2 | D1 Home compact first fold | [Test-only draft](https://github.com/turrope13/DALVETER/commit/884c9cf2da42fd09a2a0d63553b739208860235a), NOT_RUN | Tighten usable visible hit area and viewport evidence without demoting urgent warnings. |
 
 Main and release unchanged. No APK for these stages.
+
+## Prepared after 00:00 MSK
+- [Integrated map + journal candidate](https://github.com/turrope13/DALVETER/commit/f18c20075c382d5ebb406b801df3ec95f3498664), tree `50e542c34793b22f1dd320e99e7b436ca44c9c9f`. Prior exact green parents are evidence for their own trees only. One offline gate planned: 4 compact map + 5 journal repository + 1 journal dialog. [Detached CI controller](https://github.com/turrope13/DALVETER-test-builds/commit/996e402b0cf5f23974a0b5f82dcd2c1df3b99102) gated on its own one-shot branch; no full regression or device claim.
+- [Map asset ownership](https://github.com/turrope13/DALVETER/commit/8ac757b8b3e37a135677389995ddbfa59801f5e2): 3/3 tests in a host JVM, not real renders. Android continues blocked by license prerequisite, do not repeat existing V3.1 or weaken security.
+- [Weather manual favorite priority](https://github.com/turrope13/DALVETER/commit/17987b799bf1c6396579e925bcd78fbd829c5a3c): independently reviewed as synthetic RED candidate. Need exact runs; no fix committed. [Completed edit UI](https://github.com/turrope13/DALVETER/commit/8b61cf33316e73a452e241dd720e5d3c5afe2940) also NOT_RUN, separate from repository verification.
