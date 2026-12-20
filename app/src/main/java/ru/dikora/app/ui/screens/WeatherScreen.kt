@@ -59,6 +59,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -82,9 +83,15 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
@@ -177,6 +184,7 @@ fun WeatherScreen(
     var showNamedPlaceForm by remember { mutableStateOf(false) }
     var gpsError by remember { mutableStateOf<String?>(null) }
     var gpsRequesting by remember { mutableStateOf(false) }
+    var gpsJob by remember { mutableStateOf<Job?>(null) }
     var permissionDenied by remember { mutableStateOf(false) }
     var menuOpen by remember { mutableStateOf(false) }
 
@@ -302,26 +310,43 @@ fun WeatherScreen(
     }
     val selectedOuting = outings.singleOrNull { it.id == outingFilter }
     val selectedPlan = plans.singleOrNull { it.id == planFilter }
+    val gpsLifecycle = LocalLifecycleOwner.current.lifecycle
+    DisposableEffect(gpsLifecycle) {
+        val observer = LifecycleEventObserver { _, event ->
+            // The one-shot request never follows the Activity into the background or restarts on resume.
+            if (event == Lifecycle.Event.ON_STOP) gpsJob?.cancel()
+        }
+        gpsLifecycle.addObserver(observer)
+        onDispose {
+            gpsLifecycle.removeObserver(observer)
+            gpsJob?.cancel()
+        }
+    }
     fun requestGpsPlace() {
-        if (gpsRequesting) return
+        if (gpsRequesting || !gpsLifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) return
         gpsRequesting = true
         gpsError = null
-        scope.launch {
+        gpsJob = scope.launch(start = CoroutineStart.UNDISPATCHED) {
             try {
                 val fix = withTimeoutOrNull(30_000L) { GpsLocationProvider(context).requestSingleFix() }
                     ?: error("Не удалось получить новую GPS-позицию за 30 секунд.")
                 require(GpsFixPolicy.isAcceptableAccuracy(fix.accuracy)) { "Точность GPS недостаточна. Место не сохранено." }
-                when (val result = withContext(Dispatchers.IO) { repository.saveGpsPlace(fix.latitude, fix.longitude) }) {
+                if (!gpsLifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) return@launch
+                val write = withContext(Dispatchers.IO) {
+                    ensureActive()
+                    repository.saveGpsPlace(fix.latitude, fix.longitude)
+                }
+                when (write) {
                     is WeatherWriteResult.Updated -> {
-                        snapshot = result.snapshot
+                        snapshot = write.snapshot
                         val latitude = kotlin.math.round(fix.latitude * 10_000.0) / 10_000.0
                         val longitude = kotlin.math.round(fix.longitude * 10_000.0) / 10_000.0
-                        selectedLocationId = result.snapshot.locations.firstOrNull {
+                        selectedLocationId = write.snapshot.locations.firstOrNull {
                             it.mapPlaceId == null && it.latitude == latitude && it.longitude == longitude
                         }?.id
                     }
                     is WeatherWriteResult.Failure -> {
-                        gpsError = result.message
+                        gpsError = write.message
                         retry++
                     }
                 }
