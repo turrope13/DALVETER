@@ -1,0 +1,15 @@
+# DALVETER · впервые собран приватный Debug APK ARM64 общего кандидата
+
+**Реальная локальная сборка прошла:** точный `9de4f16bb925a9ef0a43f1774e86a9a7c54efe54`, tree `9e93e7e40ee20462507ee5eb587ed5dbbcf41f25`, 21 декабря 2026 года, около 15:45 МСК. В отдельном приватном каталоге с проверенными JDK 17/Gradle 8.9/SDK 35/NDK r26d/CMake 3.22.1, проверенной папкой llama b4445 (1098/1098 файлов и симлинков, Kompute OFF), чистой копией зависимостей без конфигурации прокси и новым отладочным ключом.
+
+- Один фактический `:app:assembleDebug` с `--offline --no-build-cache --no-configuration-cache --no-parallel --max-workers=1 -Pandroid.builder.sdkDownload=false -PdalveterNativeAi=true -PdalveterNativeAbi=arm64-v8a`, Gradle exit **0**, `BUILD SUCCESSFUL in 8m`. До него безопасный dry graph; до/после проверены HEAD/tree, vendor bytes, отсутствие релизного пакета и лишних APK/AAB. Пакет создан после старта команды. Вендорные файлы словарей `ggml-vocab-*.gguf` — штатные точные upstream fixtures и не попали в APK; GGUF внутри не обнаружены. Gradle offline не является независимым свидетельством сетевой изоляции ОС.
+- Фактический результат: **`ru.dikora.app.acceptancepilot`**, targetSDK 35, Debug, **50 406 205 байт**, SHA-256 `95379fa26708118b5f1c53ee7866d492cd5e1fa24704518af7ab7ea0084beb82`. Одноразовый debug сертификат `5636253fc5b40dccd7659e7e7455dca54edca6f19ff3d2776f6e4d16e54e40b0` закреплён до сборки и проверен штатным apksigner из Build Tools 34.0.0. Ключ, APK и логи не публиковались.
+- Применён точный отдельно закреплённый [host-валидатор `46e49ae`](https://github.com/turrope13/DALVETER/commit/46e49ae195f80782893fa13501e51e92f944dabb). Он подтвердил требуемые DEX-классы, ресурсы, tracked assets и содержимое ZIP, а не только метаданные имени файла. Статический валидатор сам не доказывает команду сборки; отдельная локальная квитанция выше связывает свежий экземпляр с конкретным реальным запуском и сертификатом.
+- Обе фактически **упакованные** библиотеки: ELF64 little-endian AArch64 ET_DYN, ZIP_STORED, 16 КиБ у записей ZIP и сегментов LOAD. У основного JNI — 11 определённых экспортов. Хеш упакованного JNI после strip отличается от [неупакованного ELF](2026-12-21_PETRO_COMBINED_NATIVE_9DE4F16.md), как и должно различаться свидетельство этих стадий.
+
+| ZIP member | Байты | ZIP / LOAD | RELRO | SHA-256 |
+|---|---:|---|---|---|
+| `lib/arm64-v8a/libandroidx.graphics.path.so` | 10096 | 16 384 / 16 384 | RELRO_PASS | `41e9a793c43a0f4fddb19e33f346bace464f30f888ba7b9eaf96294ea115bfb6` |
+| `lib/arm64-v8a/libdikora_llama_jni.so` | 3561672 | 16 384 / 16 384 | RELRO_PASS | `6a4b9d054480fd724e1d2d8f92939b22a7f80f7331fe2662f5e4aa2bfaf440b5` |
+
+SHA-256 приватных журналов: граф `f546ec1effff0f79a01ea1cd18f6b9d0570ade07990dd6d4f25bafbccf381ea2`, сборка `c797f0fb45ea1b2c020250a82a09fd5ddeb854e7b86141dcfa18d6295115888f`, статическая квитанция `1dc8ac1b4b47cde51a638dac1e78045ec518d9a3c7c8295d904bc15efbdffe90`. **NOT RUN:** установка, старт backend, проверка 16 КиБ на Android, загрузка весов, ответ Qwen, обновление, реальный телефон, RuStore. Это новый тестовый подписанный APK, а не релиз.
