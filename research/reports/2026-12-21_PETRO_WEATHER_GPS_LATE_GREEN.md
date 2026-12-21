@@ -1,0 +1,13 @@
+# DALVETER ТЗ‑14 · обе гонки после ручного выбора исправлены на отдельном кандидате
+
+Точный `07998ebaedfd0b78f889392452a26253c7e9b548`, tree `97b256790ade4cb8de5d1052f09587f76e394c9f`, parent `310559668ef98182e932505c2a0225e6f0ad39c6`. Изменены только `WeatherRepository.kt` и `WeatherScreen.kt`, прежние тесты и условие RED не менялись.
+
+- До: [два измеренных RED](2026-12-21_PETRO_WEATHER_GPS_LATE_RED.md) при получении GPS после нового выбора. После: **3 PASS, 0 FAIL, 0 ERROR, 0 SKIP**, 3 свежих XML, Gradle exit **0**, `BUILD SUCCESSFUL in 5m 44s`. Область `LOCAL_ONLY_NO_OS_EGRESS_ATTESTATION`. Реальные `:app:testDebugUnitTest` с тремя точными методами, не сухой граф, отдельный чистый каталог, четыре проверенных Robolectric JAR, Gradle offline, один worker, APK/AAB не создавались.
+- Проверены: выбор Б остаётся на экране при записи поздней C; при независимом повторном входе выбран Б, несмотря на сохранённую GPS-точку C; обычное сохранение именованного/GPS места не уступает несвязанной записи с будущей меткой. Ни один результат не подтверждает реальный Android-процесс или GPS-разрешение.
+- **HOLD для объединения с `9de4f16`.** Проверки не покрывают отдельную конкуренцию с действием, которое меняет данные, но не выбор: GPS уже сохранил C и пользователь ставит звёздочку другому месту до публикации ответа. Для неё отдельный test-only `3b477e39`; исходное дерево кандидата остаётся отдельным.
+
+| Набор | SHA-256 закрытого XML |
+|---|---|
+| `ru.dikora.app.ui.WeatherGpsFavoriteReentryUiTest` | `0adcd7d0eaf33eb6d02b86d84c52f2400eabf2b9f21b0e8709aee6e66161b2e2` |
+| `ru.dikora.app.ui.WeatherGpsFavoriteSelectionUiTest` | `a43f66647df5e881063d6d65a3459b82d0f90629f477bd8c0aa814049096de39` |
+| `ru.dikora.app.ui.WeatherPlaceReentryUiTest` | `2753c3da3fd484489da5ffce8fac184ddc5ad209dd9bca994974d20e244c2a60` |
