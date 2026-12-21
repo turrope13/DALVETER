@@ -27,3 +27,18 @@ Latest [findings](reports/2026-12-20_PETRO_NATIVE_LANES_001.md). Initial A2/D4/M
 
 ### Before the first hourly handoff (22:00 MSK)
 [Inline journal CI](https://github.com/turrope13/DALVETER-test-builds/actions/runs/50665870370) is already in progress, controller `95ca7b963a59a63473bc0eb6864cb29199499d37`, app `c3e1a9f401f9daff77d3ac754964b8840028454e`, tree `522bb577abb3e1d15943a09c62913bfb59438cb1`: exact four `JournalFinishDraftUiTest` cases, actual offline Android JVM when it runs, no APK/AAB. Verify the fresh report before creating another heavy job. Journal repository chronology **3/3 PASS** and compact map **4/4 PASS** on their respective exact independent trees; do not copy status to untested tree. [Home compact first-fold case](https://github.com/turrope13/DALVETER/commit/884c9cf2da42fd09a2a0d63553b739208860235a) is test-only / NOT_RUN. V2 Android35 is inert and not promoted, readiness still requires exact official package payload proof and display identity; QA v3 is a bounded preflight plan, not a result. The first recurring task should check live internal workers and any active run first, then resume independent work from [the saved checkpoint](reports/2026-12-20_PETRO_RESTART_002.md). Never start a second copy, external Work/Codex or any paid facility.
+
+### Current handoff · 06:00 cycle, 21 December (MSK)
+
+Verified at start: six useful internal roles started with requested GPT-6.2 Astra Ultra, independent context. No externally delegated Work/Codex: internal consumption not independently measured. Assignment history, not a claim that agents stay alive between wakes. Inspect live list before filling slots.
+
+| Lane | Handoff |
+|---|---|
+| QA / full suite | Offline discovery verifier [21f260e](https://github.com/turrope13/DALVETER-test-builds/commit/21f260e71bd8233f1520403f99d24e9d09154acb), no Gradle discovery or full regression; detached controller is the next prerequisite. |
+| Journal builder | [3c21999](https://github.com/turrope13/DALVETER/commit/3c2199921c6fed527d9259fead38e749ecca52e5) + [fff9e91](https://github.com/turrope13/DALVETER-test-builds/commit/fff9e918541e30b3550033cc353458bfb44d09af), independent static GO, NOT RUN; classify failures separately and do not claim a product cause from generic stages. |
+| Independent auditor | Journal accepted for standalone diagnostics only. Layers controller hardened [e0f5d52](https://github.com/turrope13/DALVETER-test-builds/commit/e0f5d52a804355b4f006c68f20caf18e1670bece) after prior one-shot review; still no test result. Gear review checks actual fixture and compatibility. |
+| Maps | Two real-touch modes [5df737b](https://github.com/turrope13/DALVETER/commit/5df737b1ce9dc68547932a0a15c1cd60874e88d6) test only; map pixels and device separate. |
+| Weather / features | [50717845163](https://github.com/turrope13/DALVETER-test-builds/actions/runs/50717845163) in progress at dispatch, one heavy runner, exact f6ca290 and b81fca9; 06:20 watcher. While waiting, [gear fraction candidate](https://github.com/turrope13/DALVETER/commit/27e76e0b2796c3dbb6d7d90195527f86098f8ff1) is test-only. |
+| AI | 9/9 actual host metric tests on telemetry-only 6dbceb2; app runtime still unwired, no Qwen/device. |
+
+Do not start a second Gradle run before the weather run is terminal. [Canonical dated evidence and exact limits](reports/2026-12-20_PETRO_RESTART_002.md).
