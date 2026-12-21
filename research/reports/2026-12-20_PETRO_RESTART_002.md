@@ -171,3 +171,6 @@ Independent weather gate review checked the exact Compose 1.7.6 published byteco
 - `ru.dikora.app.data.ai.AiModelHistoryPrivacyTest`: 1 PASS. JUnit SHA-256 `9a8247453553f31c6a2035b662c56183ee95cc40b7137d1d3bdd93a988c832f4`.
 
 Not a full regression, APK, Android 35 device test or Qwen inference. No changes to main, release or the Android-license guard.
+
+### Archived verified candidate · 03:00 MSK cycle
+[Archive branch](https://github.com/turrope13/DALVETER/tree/archive/petro-14of14-05c03303) created once and read back at exact 14/14-tested `05c0330391ef45344b68a03723e17f6c64519d4b`. Independent preflight checked 33 candidate workflow files (30 push with explicit non-matching branches, 3 manual-only; no create trigger). No PR, main, release, signing or APK action. Candidate still not ready for deployment or full-regression claims. Six built-in GPT-6.2 Astra Ultra lanes resumed; one weather controller is under construction but no heavy job launched in this cycle at this checkpoint.
