@@ -11,3 +11,9 @@
 | `ru.dikora.app.ui.WeatherGpsFavoriteReentryUiTest` | `0adcd7d0eaf33eb6d02b86d84c52f2400eabf2b9f21b0e8709aee6e66161b2e2` |
 | `ru.dikora.app.ui.WeatherGpsFavoriteSelectionUiTest` | `a43f66647df5e881063d6d65a3459b82d0f90629f477bd8c0aa814049096de39` |
 | `ru.dikora.app.ui.WeatherPlaceReentryUiTest` | `2753c3da3fd484489da5ffce8fac184ddc5ad209dd9bca994974d20e244c2a60` |
+
+## Следующая гонка подтверждена отдельно
+
+На `3b477e39de43944f866d0df698bac393b1eb63ed` / tree `fc48b7abe64c813c30548d677cdc654bf9abebba` один свежий Native Robolectric test `WeatherGpsConcurrentFavoriteUiTest.committedGpsBecomesVisibleWhenUnrelatedFavoriteChangesBeforePublication` завершился ожидаемым продуктовым RED: прямой `$PromotedGpsMissingFromLiveSelection` на L182, `DALVETER_WEATHER_GPS_PROMOTED_LIVE_STALE_V1`, без вложенной причины. Gradle exit **1**, **5m55s**, 0 PASS / 1 FAIL / 0 ERROR/SKIP. SHA-256 закрытого XML `c0a6fe51f73c6dd4071e1bad8f57da887eab5f09bb721c9fff8a7d6906f16667`.
+
+Сценарий дождался записи C, удержал только доставку подтверждённого результата экрану, отметил другое место избранным реальным действием и сравнил выбор до/после независимого повторного входа. На текущем экране остался А, при повторном входе выбралась C, звезда Б сохранилась. Это не опровергает три зелёных теста другой ветки; показывает самостоятельную гонку и обосновывает дополнительную узкую правку. Синтетические данные, локальный Robolectric, не реальный холодный Android-процесс. Сырые данные и APK не публиковались.
