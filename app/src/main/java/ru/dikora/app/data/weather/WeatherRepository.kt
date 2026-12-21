@@ -9,6 +9,20 @@ import java.io.File
 import java.util.Locale
 import java.util.UUID
 
+// Deliberately retain only four decimals: MET Norway forbids higher precision, if it is chosen later.
+internal fun weatherGpsCoordinate(value: Double): Double = kotlin.math.round(value * 10_000.0) / 10_000.0
+
+internal sealed interface WeatherGpsPlaceWrite {
+    val result: WeatherWriteResult
+
+    data class Saved(
+        override val result: WeatherWriteResult.Updated,
+        val promotedLocationId: String?,
+    ) : WeatherGpsPlaceWrite
+
+    data class Rejected(override val result: WeatherWriteResult.Failure) : WeatherGpsPlaceWrite
+}
+
 class WeatherRepository(
     private val storage: WeatherStorage,
     private val photoStore: WeatherPhotoStore,
@@ -55,25 +69,76 @@ class WeatherRepository(
         }
     }
 
-    fun saveGpsPlace(latitude: Double, longitude: Double): WeatherWriteResult {
+    fun saveGpsPlace(latitude: Double, longitude: Double): WeatherWriteResult =
+        writeGpsPlace(latitude, longitude, requestedAt = null) { true }.result
+
+    /** Retain a fresh one-shot fix without changing startup priority if a newer choice won. */
+    internal fun saveGpsFix(
+        latitude: Double,
+        longitude: Double,
+        requestedAt: Long,
+        expectedHead: Pair<String, Long>?,
+        isCurrentSelection: () -> Boolean,
+    ): WeatherGpsPlaceWrite = writeGpsPlace(latitude, longitude, requestedAt) { head ->
+        isCurrentSelection() && head?.let { it.id to it.lastUsedAt } == expectedHead
+    }
+
+    private fun writeGpsPlace(
+        latitude: Double,
+        longitude: Double,
+        requestedAt: Long?,
+        canPromote: (WeatherLocation?) -> Boolean,
+    ): WeatherGpsPlaceWrite {
         require(latitude.isFinite() && longitude.isFinite() && latitude in -90.0..90.0 && longitude in -180.0..180.0) { "Координаты устройства указаны неверно." }
-        // Deliberately retain only four decimals: MET Norway forbids higher precision, if it is chosen later.
-        val lat = kotlin.math.round(latitude * 10_000.0) / 10_000.0
-        val lon = kotlin.math.round(longitude * 10_000.0) / 10_000.0
-        return storage.update { snapshot ->
+        val lat = weatherGpsCoordinate(latitude)
+        val lon = weatherGpsCoordinate(longitude)
+        var promoted: WeatherLocation? = null
+        val write = storage.update { snapshot ->
+            promoted = null
             val candidates = snapshot.locations.filter { it.mapPlaceId == null && it.latitude == lat && it.longitude == lon }
             require(candidates.size <= 1) { "GPS-место WEATHER неоднозначно." }
             val existing = candidates.singleOrNull()
+            val head = snapshot.locations.firstOrNull()
+            if (!canPromote(head)) {
+                if (existing != null) return@update snapshot
+                // With no head, inserting a stale fix would make it the default on reopening.
+                val previous = requireNotNull(head) { "Выбор места изменился. Устаревший GPS-результат не сохранён." }
+                val unpromotedAt = checkNotNull(requestedAt).coerceIn(1L, previous.lastUsedAt.coerceAtLeast(2L) - 1L)
+                val row = WeatherLocation(name = "Текущая точка", latitude = lat, longitude = lon, lastUsedAt = unpromotedAt)
+                return@update snapshot.copy(locations = snapshot.locations + row)
+            }
             val row = (existing ?: WeatherLocation(name = "Текущая точка", latitude = lat, longitude = lon)).copy(
                 lastUsedAt = nextLocationRecency(snapshot)
             )
+            promoted = row
             snapshot.copy(locations = (listOf(row) + snapshot.locations.filterNot { it.id == row.id }).sortedByDescending(WeatherLocation::lastUsedAt))
+        }
+        return when (write) {
+            is WeatherWriteResult.Updated -> WeatherGpsPlaceWrite.Saved(write, promoted?.takeIf { target ->
+                write.snapshot.locations.firstOrNull() == target &&
+                    write.snapshot.locations.singleOrNull { it.id == target.id } == target
+            }?.id)
+            is WeatherWriteResult.Failure -> WeatherGpsPlaceWrite.Rejected(write)
         }
     }
 
     /** Selecting an existing WEATHER record changes only its local recency, never its MAP link or forecast. */
-    fun selectSavedLocation(expected: WeatherLocation): WeatherWriteResult = storage.update { snapshot ->
-        val target = requireWeatherRecord(snapshot.locations, expected.id, expected, WeatherLocation::id)
+    fun selectSavedLocation(expected: WeatherLocation): WeatherWriteResult =
+        selectSavedLocation(expected, allowGpsRecencyAdvance = false)
+
+    internal fun selectSavedLocation(
+        expected: WeatherLocation,
+        allowGpsRecencyAdvance: Boolean,
+    ): WeatherWriteResult = storage.update { snapshot ->
+        val target = requireWeatherRecord(
+            snapshot.locations, expected.id, expected.takeUnless { allowGpsRecencyAdvance }, WeatherLocation::id
+        )
+        if (target != expected) {
+            // The same GPS fix may have committed just before this deliberate tap.
+            require(allowGpsRecencyAdvance && target.lastUsedAt > expected.lastUsedAt &&
+                target.copy(lastUsedAt = expected.lastUsedAt) == expected
+            ) { "Запись WEATHER изменилась. Обнови данные перед повтором." }
+        }
         val timestamp = nextLocationRecency(snapshot)
         snapshot.copy(locations = snapshot.locations.map {
             if (it.id == target.id) target.copy(lastUsedAt = timestamp) else it

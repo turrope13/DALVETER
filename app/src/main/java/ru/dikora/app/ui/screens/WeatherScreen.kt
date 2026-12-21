@@ -59,6 +59,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -113,6 +114,8 @@ import ru.dikora.app.data.weather.WeatherLocation
 import ru.dikora.app.data.weather.WeatherObservation
 import ru.dikora.app.data.weather.WeatherObservationKind
 import ru.dikora.app.data.weather.NotConfiguredWeatherProvider
+import ru.dikora.app.data.weather.WeatherGpsPlaceWrite
+import ru.dikora.app.data.weather.weatherGpsCoordinate
 import ru.dikora.app.data.weather.WeatherRepository
 import ru.dikora.app.data.weather.WeatherSnapshot
 import ru.dikora.app.data.weather.WeatherWriteResult
@@ -128,6 +131,7 @@ import java.time.LocalDateTime
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+import java.util.concurrent.atomic.AtomicReference
 
 private enum class WeatherSection(val title: String) {
     NOW("Сейчас"), FORECAST("Прогноз"), HOURLY("Почасовая"), DIARY("Дневник"), OUTINGS("На выездах"), PLACES("Места"), HISTORY("История")
@@ -177,6 +181,10 @@ fun WeatherScreen(
     var showNamedPlaceForm by remember { mutableStateOf(false) }
     var gpsError by remember { mutableStateOf<String?>(null) }
     var gpsRequesting by remember { mutableStateOf(false) }
+    var gpsWritingPlaceId by remember(repository) { mutableStateOf<String?>(null) }
+    val gpsSelection = remember(repository) { AtomicReference(Any()) }
+    fun supersedeGpsSelection() { gpsSelection.set(Any()) }
+    DisposableEffect(gpsSelection) { onDispose { supersedeGpsSelection() } }
     var permissionDenied by remember { mutableStateOf(false) }
     var menuOpen by remember { mutableStateOf(false) }
 
@@ -189,6 +197,9 @@ fun WeatherScreen(
         diaryLimit = 30
     }
 
+    LaunchedEffect(initialMapPlaceId) {
+        if (initialMapPlaceId != null) supersedeGpsSelection()
+    }
     LaunchedEffect(repository, retry, confirmedMapPlaces, initialMapPlaceId) {
         val snapshotAtStart = snapshot
         val (result, loadedSnapshot) = withContext(Dispatchers.IO) {
@@ -238,6 +249,7 @@ fun WeatherScreen(
         val target = initialForecastLocationId ?: return@LaunchedEffect
         val loaded = snapshot ?: return@LaunchedEffect
         if (loadError != null) return@LaunchedEffect
+        supersedeGpsSelection()
         selectedLocationId = weatherStartId(loaded.locations, target, null, null)
         selectedSection = WeatherSection.NOW
         onInitialForecastConsumed()
@@ -304,6 +316,9 @@ fun WeatherScreen(
     val selectedPlan = plans.singleOrNull { it.id == planFilter }
     fun requestGpsPlace() {
         if (gpsRequesting) return
+        val selection = gpsSelection.get()
+        val requestedAt = System.currentTimeMillis()
+        val expectedHead = snapshot?.locations?.firstOrNull()?.let { it.id to it.lastUsedAt }
         gpsRequesting = true
         gpsError = null
         scope.launch {
@@ -311,17 +326,47 @@ fun WeatherScreen(
                 val fix = withTimeoutOrNull(30_000L) { GpsLocationProvider(context).requestSingleFix() }
                     ?: error("Не удалось получить новую GPS-позицию за 30 секунд.")
                 require(GpsFixPolicy.isAcceptableAccuracy(fix.accuracy)) { "Точность GPS недостаточна. Место не сохранено." }
-                when (val result = withContext(Dispatchers.IO) { repository.saveGpsPlace(fix.latitude, fix.longitude) }) {
-                    is WeatherWriteResult.Updated -> {
-                        snapshot = result.snapshot
-                        val latitude = kotlin.math.round(fix.latitude * 10_000.0) / 10_000.0
-                        val longitude = kotlin.math.round(fix.longitude * 10_000.0) / 10_000.0
-                        selectedLocationId = result.snapshot.locations.firstOrNull {
-                            it.mapPlaceId == null && it.latitude == latitude && it.longitude == longitude
-                        }?.id
+                val beforeWrite = snapshot
+                gpsWritingPlaceId = beforeWrite?.locations?.singleOrNull {
+                    it.mapPlaceId == null && it.latitude == weatherGpsCoordinate(fix.latitude) &&
+                        it.longitude == weatherGpsCoordinate(fix.longitude)
+                }?.id
+                val write = withContext(Dispatchers.IO) {
+                    repository.saveGpsFix(fix.latitude, fix.longitude, requestedAt, expectedHead) {
+                        gpsSelection.get() === selection
                     }
-                    is WeatherWriteResult.Failure -> {
-                        gpsError = result.message
+                }
+                when (write) {
+                    is WeatherGpsPlaceWrite.Saved -> {
+                        val current = snapshot
+                        if (current === beforeWrite) {
+                            snapshot = write.result.snapshot
+                            if (gpsSelection.get() === selection) {
+                                write.promotedLocationId?.let { selectedLocationId = it }
+                            }
+                        } else {
+                            // A later foreground write may have published after the GPS transaction.
+                            val fresh = withContext(Dispatchers.IO) { repository.load() }
+                            if (fresh is WeatherLoadResult.Success) {
+                                val latest = snapshot
+                                val authoritative = when {
+                                    latest === current -> WeatherSnapshot(fresh.locations, fresh.observations, fresh.forecasts)
+                                        .also { snapshot = it }
+                                    // A newer UI write already published its confirmed snapshot.
+                                    loadError == null -> latest
+                                    else -> null
+                                }
+                                val promotedId = write.promotedLocationId
+                                if (authoritative != null && promotedId != null && gpsSelection.get() === selection &&
+                                    weatherStartId(authoritative.locations, null, null, null) == promotedId
+                                ) {
+                                    selectedLocationId = promotedId
+                                }
+                            }
+                        }
+                    }
+                    is WeatherGpsPlaceWrite.Rejected -> {
+                        gpsError = write.result.message
                         retry++
                     }
                 }
@@ -330,6 +375,7 @@ fun WeatherScreen(
             } catch (error: Exception) {
                 gpsError = error.message ?: "Не удалось получить одноразовую GPS-позицию."
             } finally {
+                gpsWritingPlaceId = null
                 gpsRequesting = false
             }
         }
@@ -396,6 +442,7 @@ fun WeatherScreen(
                         onMenu = { menuOpen = true },
                         onMenuDismiss = { menuOpen = false },
                         onSelect = { location ->
+                            supersedeGpsSelection()
                             menuOpen = false
                             val linkedPlace = confirmedMapPlaces.singleOrNull { it.id == location.mapPlaceId }
                             if (location.mapPlaceId != null && linkedPlace == null) {
@@ -418,6 +465,7 @@ fun WeatherScreen(
                                 FilterChip(
                                     selected = selectedLocation?.mapPlaceId == place.id,
                                     onClick = {
+                                        supersedeGpsSelection()
                                         applyWrite(repository.saveMapPlace(place.name, place.id, place.latitude, place.longitude)) { updated ->
                                             snapshot = updated
                                             selectedLocationId = updated.locations.singleOrNull { it.mapPlaceId == place.id }?.id
@@ -636,6 +684,7 @@ fun WeatherScreen(
                         Text("СОХРАНЁННЫЕ МЕСТА MAP", modifier = Modifier.padding(top = 8.dp, bottom = 4.dp), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
                         confirmedMapPlaces.forEach { mapPlace ->
                             OutlinedButton(onClick = {
+                                supersedeGpsSelection()
                                 applyWrite(repository.saveMapPlace(mapPlace.name, mapPlace.id, mapPlace.latitude, mapPlace.longitude)) { updated ->
                                     snapshot = updated
                                     selectedLocationId = updated.locations.singleOrNull { it.mapPlaceId == mapPlace.id }?.id
@@ -654,7 +703,10 @@ fun WeatherScreen(
                                 Text("Наблюдений: ${observationCounts[location.id] ?: 0} · последнее использование: ${formatWeatherTime(location.lastUsedAt)}", style = MaterialTheme.typography.labelSmall)
                                 Row {
                                     TextButton(onClick = {
-                                        applyWrite(repository.selectSavedLocation(location)) { updated ->
+                                        supersedeGpsSelection()
+                                        applyWrite(repository.selectSavedLocation(
+                                            location, allowGpsRecencyAdvance = gpsWritingPlaceId == location.id
+                                        )) { updated ->
                                             snapshot = updated
                                             selectedLocationId = location.id
                                             selectedSection = WeatherSection.NOW
@@ -694,7 +746,16 @@ fun WeatherScreen(
 
     if (showNamedPlaceForm) NamedWeatherPlaceDialog(
         onDismiss = { showNamedPlaceForm = false },
-        onSave = { name -> applyWrite(repository.saveNamedPlace(name), { updated -> snapshot = updated; selectedLocationId = updated.locations.firstOrNull { it.mapPlaceId == null && it.latitude == null && it.name.equals(name.trim(), true) }?.id; showNamedPlaceForm = false }) }
+        onSave = { name ->
+            supersedeGpsSelection()
+            applyWrite(repository.saveNamedPlace(name)) { updated ->
+                snapshot = updated
+                selectedLocationId = updated.locations.firstOrNull {
+                    it.mapPlaceId == null && it.latitude == null && it.name.equals(name.trim(), true)
+                }?.id
+                showNamedPlaceForm = false
+            }
+        }
     )
     if (showObservationForm) WeatherObservationDialog(
         initial = observationToEdit,
@@ -732,7 +793,16 @@ fun WeatherScreen(
             onDismissRequest = { deleteLocationTarget = null },
             title = { Text("Забыть место WEATHER?") },
             text = { Text("Локальная карточка места и кэш прогноза будут удалены. Сохранённые наблюдения защищены и не будут удалены.") },
-            confirmButton = { TextButton(onClick = { applyWrite(repository.forgetLocation(target.id, target), { snapshot = it; if (selectedLocationId == target.id) selectedLocationId = null; deleteLocationTarget = null }) }) { Text("Забыть") } },
+            confirmButton = {
+                TextButton(onClick = {
+                    supersedeGpsSelection()
+                    applyWrite(repository.forgetLocation(target.id, target)) {
+                        snapshot = it
+                        if (selectedLocationId == target.id) selectedLocationId = null
+                        deleteLocationTarget = null
+                    }
+                }) { Text("Забыть") }
+            },
             dismissButton = { TextButton(onClick = { deleteLocationTarget = null }) { Text("Отмена") } }
         )
     }
