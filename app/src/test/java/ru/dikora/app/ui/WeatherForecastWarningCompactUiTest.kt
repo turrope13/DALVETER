@@ -27,6 +27,7 @@ import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.test.core.app.ApplicationProvider
 import kotlin.math.ceil
 import kotlin.math.floor
@@ -95,6 +96,8 @@ class WeatherForecastWarningCompactUiTest {
         }
 
         compose.onNodeWithTag("compact-weather-host").assertWidthIsEqualTo(320.dp)
+        // Insets may reduce the view height. Assert the real host resource configuration, not a 480dp view.
+        assertEquals("Android host height qualifier", 480, compose.runOnIdle { host.resources.configuration.screenHeightDp })
         compose.onNodeWithTag(sectionTag).performScrollTo().assertIsDisplayed().performClick().assertIsSelected()
         compose.waitUntil(10_000L) {
             compose.onAllNodesWithText(warning, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
@@ -114,6 +117,8 @@ class WeatherForecastWarningCompactUiTest {
         val layout = layouts.single()
         assertEquals(warning, layout.layoutInput.text.text)
         assertEquals(2f, layout.layoutInput.density.fontScale, 0f)
+        assertEquals("Warning must use the 12sp body text, not shrink to fit", 12.sp, layout.layoutInput.style.fontSize)
+        assertEquals("Warning must retain the 18sp body line height", 18.sp, layout.layoutInput.style.lineHeight)
         assertTrue("The long warning should wrap on this preset", layout.lineCount > 1)
         assertFalse("Warning dropped lines", layout.multiParagraph.didExceedMaxLines)
         assertEquals("The final line must include the final character", warning.length,
