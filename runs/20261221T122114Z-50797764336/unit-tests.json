@@ -1,0 +1,13 @@
+{
+  "counts": {
+    "tests": 1204,
+    "passed": 1202,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 1,
+    "files": 180
+  },
+  "failed": [
+    "ru.dikora.app.ui.screens.TrackRecordingPanelTest#refreshKeepsSelectedIdentityAndDeleteRequiresConfirmation: androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 15000 ms"
+  ]
+}
