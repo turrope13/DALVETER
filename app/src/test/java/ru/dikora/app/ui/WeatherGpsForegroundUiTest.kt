@@ -1,7 +1,9 @@
 package ru.dikora.app.ui
 
+import android.Manifest.permission.ACCESS_COARSE_LOCATION
 import android.Manifest.permission.ACCESS_FINE_LOCATION
 import android.content.Context
+import android.content.pm.PackageManager
 import android.location.Location
 import android.location.LocationManager
 import android.location.LocationManager.GPS_PROVIDER
@@ -10,6 +12,7 @@ import android.os.SystemClock
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performScrollTo
@@ -106,5 +109,59 @@ class WeatherGpsForegroundUiTest {
         assertEquals(0.0, requireNotNull(saved.latitude), 0.0)
         assertEquals(-31.0, requireNotNull(saved.longitude), 0.0)
         assertTrue(gps.getLocationUpdateListeners(GPS_PROVIDER).isEmpty())
+    }
+
+    @Test
+    @Suppress("DEPRECATION")
+    fun delayedPermissionGrantAfterStopDoesNotStartGps() {
+        val activity = compose.activity
+        val app = activity.application
+        val gps = shadowOf(app.getSystemService(Context.LOCATION_SERVICE) as LocationManager)
+        shadowOf(app).denyPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
+        gps.setLocationEnabled(true)
+        gps.setProviderEnabled(GPS_PROVIDER, true)
+        val writes = AtomicInteger()
+        val storage = object : WeatherStorage {
+            override fun load() = WeatherLoadResult.Success(emptyList(), emptyList(), emptyList())
+            override fun update(transform: (WeatherSnapshot) -> WeatherSnapshot): WeatherWriteResult {
+                writes.incrementAndGet()
+                return WeatherWriteResult.Updated(transform(WeatherSnapshot()))
+            }
+        }
+        val repository = WeatherRepository(storage, WeatherPhotoStore(app))
+        val label = "Определить место по GPS один раз"
+        compose.setContent {
+            DikoraTheme(darkTheme = false) {
+                WeatherScreen(repository, emptyList(), null, emptyList(), emptyList(),
+                    onOpenMapPlace = {}, onBack = {})
+            }
+        }
+        val button = compose.onNodeWithText(label)
+        compose.waitUntil(10_000L) { compose.onAllNodesWithText(label).fetchSemanticsNodes().size == 1 }
+        button.assertIsEnabled().performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
+        button.assertIsNotEnabled()
+        val request = compose.runOnIdle { checkNotNull(shadowOf(activity).lastRequestedPermission) }
+        assertEquals(setOf(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION), request.requestedPermissions.toSet())
+        assertTrue(gps.getLocationUpdateListeners(GPS_PROVIDER).isEmpty())
+
+        val scenario = compose.activityRule.scenario
+        scenario.moveToState(Lifecycle.State.CREATED)
+        assertEquals(Lifecycle.State.CREATED, scenario.state)
+        scenario.moveToState(Lifecycle.State.RESUMED)
+        button.assertIsNotEnabled() // The obsolete platform request still owns the callback slot.
+        shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)
+        compose.runOnIdle {
+            activity.onRequestPermissionsResult(request.requestCode, request.requestedPermissions,
+                IntArray(request.requestedPermissions.size) { PackageManager.PERMISSION_GRANTED })
+            assertTrue(gps.getLocationUpdateListeners(GPS_PROVIDER).isEmpty())
+        }
+        button.assertIsEnabled() // Proves the callback was delivered and the slot was drained.
+        assertEquals(0, writes.get())
+
+        button.performSemanticsAction(SemanticsActions.OnClick)
+        compose.waitUntil(10_000L) { gps.getLocationUpdateListeners(GPS_PROVIDER).size == 1 }
+        scenario.moveToState(Lifecycle.State.CREATED)
+        assertTrue(gps.getLocationUpdateListeners(GPS_PROVIDER).isEmpty())
+        assertEquals(0, writes.get())
     }
 }

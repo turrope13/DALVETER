@@ -142,6 +142,7 @@ private enum class WeatherSection(val title: String) {
 }
 
 private data class WeatherGpsRequest(
+    val ownerVersion: Long,
     val selectionVersion: Long,
     val requestedAt: Long,
     val mostRecent: Pair<String, Long>?,
@@ -193,7 +194,8 @@ fun WeatherScreen(
     var gpsRequesting by remember { mutableStateOf(false) }
     var gpsJob by remember(repository) { mutableStateOf<Job?>(null) }
     val placeSelectionVersion = remember(repository) { AtomicLong() }
-    var pendingGpsPermission by remember(repository) { mutableStateOf<WeatherGpsRequest?>(null) }
+    val gpsOwnerVersion = remember { AtomicLong() }
+    var pendingGpsPermission by remember { mutableStateOf<WeatherGpsRequest?>(null) }
     var permissionDenied by remember { mutableStateOf(false) }
     var menuOpen by remember { mutableStateOf(false) }
 
@@ -327,17 +329,22 @@ fun WeatherScreen(
     DisposableEffect(gpsLifecycle, repository) {
         val observer = LifecycleEventObserver { _, event ->
             // The one-shot request never follows the Activity into the background or restarts on resume.
-            if (event == Lifecycle.Event.ON_STOP) gpsJob?.cancel()
+            if (event == Lifecycle.Event.ON_STOP) {
+                // Invalidate ownership without recycling the pending Activity Result slot.
+                gpsOwnerVersion.incrementAndGet()
+                gpsJob?.cancel()
+            }
         }
         gpsLifecycle.addObserver(observer)
         onDispose {
             gpsLifecycle.removeObserver(observer)
+            gpsOwnerVersion.incrementAndGet()
             gpsJob?.cancel()
         }
     }
     fun requestGpsPlace(request: WeatherGpsRequest) {
-        if (request.selectionVersion != placeSelectionVersion.get() || gpsRequesting ||
-            !gpsLifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)
+        if (request.ownerVersion != gpsOwnerVersion.get() || request.selectionVersion != placeSelectionVersion.get() ||
+            gpsRequesting || !gpsLifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)
         ) return
         gpsRequesting = true
         gpsError = null
@@ -348,17 +355,19 @@ fun WeatherScreen(
                 require(GpsFixPolicy.isAcceptableAccuracy(fix.accuracy)) { "Точность GPS недостаточна. Место не сохранено." }
                 if (!gpsLifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) return@launch
                 val beforeWrite = snapshot
-                val write = withContext(Dispatchers.IO) {
+                val requestJob = checkNotNull(coroutineContext[Job])
+                val receipt = withContext(Dispatchers.IO) {
                     ensureActive()
-                    require(ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) ==
-                        PackageManager.PERMISSION_GRANTED) { "Нет разрешения на точную геолокацию." }
-                    repository.saveGpsPlace(fix.latitude, fix.longitude, request.requestedAt) { mostRecent ->
+                    repository.saveGpsPlace(fix.latitude, fix.longitude, request.requestedAt, canSave = {
+                        requestJob.isActive && request.ownerVersion == gpsOwnerVersion.get() &&
+                            ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) ==
+                                PackageManager.PERMISSION_GRANTED
+                    }) { mostRecent ->
                         request.selectionVersion == placeSelectionVersion.get() &&
-                            (request.mostRecent == null ||
-                                mostRecent?.let { it.id to it.lastUsedAt } == request.mostRecent)
+                            mostRecent?.let { it.id to it.lastUsedAt } == request.mostRecent
                     }
                 }
-                when (write) {
+                when (val write = receipt.result) {
                     is WeatherWriteResult.Updated -> {
                         val current = snapshot
                         if (current === beforeWrite) {
@@ -370,12 +379,12 @@ fun WeatherScreen(
                                 snapshot = WeatherSnapshot(fresh.locations, fresh.observations, fresh.forecasts)
                             }
                         }
-                        if (request.selectionVersion == placeSelectionVersion.get()) {
-                            val latitude = kotlin.math.round(fix.latitude * 10_000.0) / 10_000.0
-                            val longitude = kotlin.math.round(fix.longitude * 10_000.0) / 10_000.0
-                            snapshot?.locations?.firstOrNull()?.takeIf {
-                                it.mapPlaceId == null && it.latitude == latitude && it.longitude == longitude
-                            }?.let { selectedLocationId = it.id }
+                        val promotedId = receipt.promotedLocationId
+                        if (promotedId != null && request.ownerVersion == gpsOwnerVersion.get() &&
+                            request.selectionVersion == placeSelectionVersion.get() &&
+                            snapshot?.locations?.firstOrNull()?.id == promotedId
+                        ) {
+                            selectedLocationId = promotedId
                         }
                     }
                     is WeatherWriteResult.Failure -> {
@@ -396,7 +405,9 @@ fun WeatherScreen(
     val forecastPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { grants ->
         val request = pendingGpsPermission
         pendingGpsPermission = null
-        if (request != null && request.selectionVersion == placeSelectionVersion.get()) {
+        if (request != null && request.ownerVersion == gpsOwnerVersion.get() &&
+            request.selectionVersion == placeSelectionVersion.get()
+        ) {
             val preciseGranted = grants[Manifest.permission.ACCESS_FINE_LOCATION] == true &&
                 ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
             permissionDenied = !preciseGranted
@@ -547,9 +558,11 @@ fun WeatherScreen(
                     }
                     OutlinedButton(
                         onClick = {
-                            if (!gpsRequesting && pendingGpsPermission == null) {
+                            if (!gpsRequesting && pendingGpsPermission == null &&
+                                gpsLifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)
+                            ) {
                                 val request = WeatherGpsRequest(
-                                    placeSelectionVersion.get(), System.currentTimeMillis(),
+                                    gpsOwnerVersion.get(), placeSelectionVersion.get(), System.currentTimeMillis(),
                                     snapshot?.locations?.firstOrNull()?.let { it.id to it.lastUsedAt },
                                 )
                                 gpsError = null
@@ -815,7 +828,16 @@ fun WeatherScreen(
             onDismissRequest = { deleteLocationTarget = null },
             title = { Text("Забыть место WEATHER?") },
             text = { Text("Локальная карточка места и кэш прогноза будут удалены. Сохранённые наблюдения защищены и не будут удалены.") },
-            confirmButton = { TextButton(onClick = { applyWrite(repository.forgetLocation(target.id, target), { snapshot = it; if (selectedLocationId == target.id) selectedLocationId = null; deleteLocationTarget = null }) }) { Text("Забыть") } },
+            confirmButton = {
+                TextButton(onClick = {
+                    if (selectedLocationId == target.id) placeSelectionVersion.incrementAndGet()
+                    applyWrite(repository.forgetLocation(target.id, target)) {
+                        snapshot = it
+                        if (selectedLocationId == target.id) selectedLocationId = null
+                        deleteLocationTarget = null
+                    }
+                }) { Text("Забыть") }
+            },
             dismissButton = { TextButton(onClick = { deleteLocationTarget = null }) { Text("Отмена") } }
         )
     }

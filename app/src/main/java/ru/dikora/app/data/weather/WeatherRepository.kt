@@ -9,6 +9,8 @@ import java.io.File
 import java.util.Locale
 import java.util.UUID
 
+internal data class WeatherGpsPlaceWrite(val result: WeatherWriteResult, val promotedLocationId: String?)
+
 class WeatherRepository(
     private val storage: WeatherStorage,
     private val photoStore: WeatherPhotoStore,
@@ -56,18 +58,22 @@ class WeatherRepository(
     }
 
     fun saveGpsPlace(latitude: Double, longitude: Double): WeatherWriteResult =
-        saveGpsPlace(latitude, longitude, System.currentTimeMillis()) { true }
+        saveGpsPlace(latitude, longitude, System.currentTimeMillis(), canSave = { true }) { true }.result
 
     /** Save a valid one-shot fix without changing startup priority if a newer selection won. */
     internal fun saveGpsPlace(
-        latitude: Double, longitude: Double, requestedAt: Long,
+        latitude: Double, longitude: Double, requestedAt: Long, canSave: () -> Boolean,
         canPromote: (mostRecent: WeatherLocation?) -> Boolean,
-    ): WeatherWriteResult {
+    ): WeatherGpsPlaceWrite {
         require(latitude.isFinite() && longitude.isFinite() && latitude in -90.0..90.0 && longitude in -180.0..180.0) { "Координаты устройства указаны неверно." }
         // Deliberately retain only four decimals: MET Norway forbids higher precision, if it is chosen later.
         val lat = kotlin.math.round(latitude * 10_000.0) / 10_000.0
         val lon = kotlin.math.round(longitude * 10_000.0) / 10_000.0
-        return storage.update { snapshot ->
+        var promotedId: String? = null
+        val result = storage.update { snapshot ->
+            // Admission is independent of selection priority. Do not retain coordinates after losing GPS ownership.
+            promotedId = null
+            require(canSave()) { "Запрос GPS больше не действует. Место не сохранено." }
             val candidates = snapshot.locations.filter { it.mapPlaceId == null && it.latitude == lat && it.longitude == lon }
             require(candidates.size <= 1) { "GPS-место WEATHER неоднозначно." }
             val existing = candidates.singleOrNull()
@@ -83,8 +89,11 @@ class WeatherRepository(
             val row = (existing ?: WeatherLocation(name = "Текущая точка", latitude = lat, longitude = lon)).copy(
                 lastUsedAt = nextLocationRecency(snapshot)
             )
+            promotedId = row.id
             snapshot.copy(locations = (listOf(row) + snapshot.locations.filterNot { it.id == row.id }).sortedByDescending(WeatherLocation::lastUsedAt))
         }
+        val confirmedHead = (result as? WeatherWriteResult.Updated)?.snapshot?.locations?.firstOrNull()?.id
+        return WeatherGpsPlaceWrite(result, promotedId?.takeIf { it == confirmedHead })
     }
 
     /** Selecting an existing WEATHER record changes only its local recency, never its MAP link or forecast. */

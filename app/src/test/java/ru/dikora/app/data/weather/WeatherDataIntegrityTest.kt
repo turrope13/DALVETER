@@ -58,20 +58,43 @@ class WeatherDataIntegrityTest {
         assertTrue(selected.id == b.id && selected.lastUsedAt > a.lastUsedAt)
 
         // Simulate the outstanding request seeing a newer durable selection and a clock rollback.
-        val late = (repository.saveGpsPlace(15.23456, 20.34567, Long.MAX_VALUE) { head ->
+        val stale = repository.saveGpsPlace(15.23456, 20.34567, Long.MAX_VALUE, canSave = { true }) { head ->
             head?.let { it.id == a.id && it.lastUsedAt == a.lastUsedAt } == true
-        } as WeatherWriteResult.Updated).snapshot
+        }
+        assertNull(stale.promotedLocationId)
+        val late = (stale.result as WeatherWriteResult.Updated).snapshot
         val point = late.locations.single { it.latitude == 15.2346 && it.longitude == 20.3457 }
         assertEquals(listOf(selected, a, point), late.locations)
         assertTrue(point.lastUsedAt < selected.lastUsedAt)
         val reopened = SharedPreferencesWeatherStorage(context).load() as WeatherLoadResult.Success
         assertEquals(selected.id, ru.dikora.app.data.map.weatherStartId(reopened.locations, null, null, null))
-        assertEquals(late.locations, (repository.saveGpsPlace(15.23456, 20.34567, Long.MAX_VALUE) { false }
-            as WeatherWriteResult.Updated).snapshot.locations)
+        val repeated = repository.saveGpsPlace(15.23456, 20.34567, Long.MAX_VALUE, canSave = { true }) { false }
+        assertNull(repeated.promotedLocationId)
+        assertEquals(late.locations, (repeated.result as WeatherWriteResult.Updated).snapshot.locations)
 
         val normal = (repository.saveGpsPlace(15.23456, 20.34567) as WeatherWriteResult.Updated).snapshot
         assertEquals(point.id, normal.locations.first().id)
         assertTrue(normal.locations.first().lastUsedAt > selected.lastUsedAt)
+    }
+
+    @Test fun gpsAdmissionAndPromotionAreIndependentAtStorageCommit() {
+        var promotionChecked = false
+        val rejected = repository.saveGpsPlace(15.0, 20.0, 1L, canSave = { false }) {
+            promotionChecked = true
+            true
+        }
+        assertTrue(rejected.result is WeatherWriteResult.Failure)
+        assertNull(rejected.promotedLocationId)
+        assertFalse(promotionChecked)
+        assertTrue((storage.load() as WeatherLoadResult.Success).locations.isEmpty())
+
+        val storedOnly = repository.saveGpsPlace(15.0, 20.0, 1L, canSave = { true }) { false }
+        assertTrue(storedOnly.result is WeatherWriteResult.Updated)
+        assertNull(storedOnly.promotedLocationId) // The first row alone is not proof of promotion.
+        val selected = repository.saveGpsPlace(15.0, 20.0, 1L, canSave = { true }) { true }
+        val latest = (selected.result as WeatherWriteResult.Updated).snapshot.locations.single()
+        assertEquals(latest.id, selected.promotedLocationId)
+        assertEquals((storedOnly.result as WeatherWriteResult.Updated).snapshot.locations.single().id, latest.id)
     }
 
     @Test fun ambiguousMapLocationsCannotBeSaved() {
