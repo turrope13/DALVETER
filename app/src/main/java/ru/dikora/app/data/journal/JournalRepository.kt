@@ -138,8 +138,23 @@ class JournalRepository(
         database.withTransaction {
             val outing = requireNotNull(dao.getOuting(id)) { "Выезд не найден." }
             check(outing.status == expected) { "Статус выезда уже изменился." }
-            reconcilePlaceLinkIfReadable(id, outing.updatedAt)
-            dao.updateOuting(transform(outing))
+            if (outing.openSlot == null) {
+                val next = transform(outing)
+                // A rejected legacy transition must not reconcile or discard a pending place link.
+                val affected = dao.transitionLegacyOpenOuting(
+                    id = id,
+                    expectedStatus = expected,
+                    oldUpdatedAt = outing.updatedAt,
+                    targetStatus = next.status,
+                    pausedAt = next.pausedAt,
+                    nextUpdatedAt = next.updatedAt,
+                )
+                check(affected == 1) { "Не удалось изменить статус выезда: проверьте открытые записи." }
+                reconcilePlaceLinkIfReadable(id, outing.updatedAt)
+            } else {
+                reconcilePlaceLinkIfReadable(id, outing.updatedAt)
+                dao.updateOuting(transform(outing))
+            }
         }
     }
 

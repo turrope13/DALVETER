@@ -213,6 +213,24 @@ interface JournalDao {
     @Update
     suspend fun updateOuting(outing: OutingEntity)
 
+    @Query("""
+        UPDATE journal_outings
+        SET status = :targetStatus, pausedAt = :pausedAt, updatedAt = :nextUpdatedAt, openSlot = 'OPEN'
+        WHERE id = :id AND status = :expectedStatus AND updatedAt = :oldUpdatedAt AND openSlot IS NULL
+          AND NOT EXISTS (
+              SELECT 1 FROM journal_outings AS other
+              WHERE other.id <> :id AND (other.status IN ('ACTIVE', 'PAUSED') OR other.openSlot = 'OPEN')
+          )
+    """)
+    suspend fun transitionLegacyOpenOuting(
+        id: String,
+        expectedStatus: OutingStatus,
+        oldUpdatedAt: Long,
+        targetStatus: OutingStatus,
+        pausedAt: Long?,
+        nextUpdatedAt: Long,
+    ): Int
+
     @Query("DELETE FROM journal_outings WHERE id = :id")
     suspend fun deleteOuting(id: String)
 
