@@ -22,26 +22,34 @@
 |-----|--------|--------|--------------|
 | 50790034766 | a521395 | **FAIL** | KSP-плагин не зарезолвился (трансиентная сеть раннера; версия существует в Maven Central — проверено поиском) |
 | 50791049607 | 6cf1fe0 | **FAIL** | зеркало помогло: Gradle/Kotlin/AGP дошли до native CMake; падение — нет локальных исходников llama.cpp (известный блокер проекта) |
-| 50792973785 | 8cef980 | ⏳ | добавлен провижининг llama.cpp@b4445 + javac-проверка |
+| 50792973785 | 8cef980 | **PASS** ✅ | провижининг llama.cpp@b4445 сработал; полная сборка зелёная |
+| 50795565316 | 413e9f3 | ⏳ (диспатч) | сканы до провижининга, фикс apk-audit + **джоб эмулятора (connectedDebugAndroidTest)** |
 
-Промежуточные результаты ранов (опубликованы в `reports/android-ultra-lab`):
+## Результат рана 50792973785 (полный успех сборки)
+
+| Проверка | Результат |
+|----------|-----------|
+| Gradle (assembleDebug + bundleDebug + testDebugUnitTest + lintDebug, native AI ON) | **BUILD SUCCESSFUL in 10m 21s**, exit 0 |
+| Unit-тесты JUnit/Robolectric | **1204 теста: 1203 passed, 0 failures, 0 errors, 1 skipped** (180 файлов) |
+| Android Lint | 164 замечания: 134 Warning, 30 Information, **0 Fatal** |
+| Debug APK | 47 070 100 байт, sha256 `1bfde2aede8902d6606089dad0ac8e1401ef870bf2a7f3d5f5678eae82c5f538` |
+| Debug AAB | 44 122 440 байт |
+| Gitleaks | 5 findings → **триаж: все ложные** (2 × xxhash-интринсики vendored llama.cpp, 3 × строки preference-ключей `favorite_*_ids_v1`); реальных секретов 0 |
+| Semgrep (p/secrets, p/android) | 0 findings |
+| SBOM CycloneDX | 168 компонентов из фактического Gradle-резолва |
+| Host javac-проверка (check-plus-code) | выполняется в CI (в песочнице BLOCKED) |
+| Артефакты | dalveter-debug-apk, dalveter-debug-aab, android-ultra-lab-reports (7–14 дней) |
+
+Промежуточные результаты ранов 1–2 (опубликованы в `reports/android-ultra-lab`):
 
 | Артефакт | Ран 1 | Ран 2 |
 |----------|-------|-------|
 | Unit tests | 0 (не дошли) | 0 (не дошли) |
 | Lint | unavailable | unavailable |
 | APK/AAB | нет | нет |
-| gitleaks | **3 findings** | (в отчёте) |
+| gitleaks | 3 findings | (в отчёте) |
 | Semgrep | 0 findings | (в отчёте) |
 | SBOM | 0 components (резолв упал) | (в отчёте) |
-| gradle-build.log | 20 КБ | 25 КБ (ошибка cmake) |
-
-## Ожидаемые результаты рана 3 (после провижининга llama.cpp)
-
-- assembleDebug + bundleDebug + testDebugUnitTest + lintDebug — цель;
-- при успехе: APK/AAB в artifacts, apk-audit.json с реальным манифестом,
-  unit-тесты JUnit/Robolectric с подсчётом, lint-сводка;
-- при новой ошибке: диагностика по gradle-build.log и следующая итерация.
 
 ## Честные NOT_RUN цикла
 

@@ -49,9 +49,9 @@
 | 3 | Полный локальный gate `check-all.sh` | ✅/1 BLOCKED | `reports/CHECK_ALL_20261221.md` |
 | 4 | Восстановление среды с нуля (повторный запуск) | ✅ | `restore-environment.sh` exit 0, статус-файлы |
 | 5 | Health-check ресурсов | ✅ | `health-check.sh` RESULT: OK |
-| 6 | CI: сборка APK/AAB, тесты, лint, сканы | см. TEST_RESULTS | ветка `reports/android-ultra-lab` |
-| 7 | Robolectric/инструментальные тесты | в CI | CI-джобы (в песочнице нет SDK) |
-| 8 | Запуск приложения | только на устройстве/эмуляторе CI | APK доступен в artifacts |
+| 6 | CI: сборка APK/AAB, тесты, lint, сканы | ✅ **PASS** (ран 50792973785): BUILD SUCCESSFUL 10m21s, **1204 теста: 1203 passed / 0 failed / 1 skipped**, Lint 0 Fatal, APK 47,1 МБ (sha256 `1bfde2ae…f538`), AAB 44,1 МБ, SBOM 168, Semgrep 0, gitleaks 5→0 реальных | ветка `reports/android-ultra-lab` |
+| 7 | Robolectric/инструментальные тесты | Robolectric ✅ в CI; инструментальные — джоб эмулятора (KVM), диспатч 50795565316 | CI |
+| 8 | Запуск приложения | APK доступен в Actions artifacts (пользователь) | `dalveter-debug-apk` |
 
 Подробности и честные статусы (PASS / FAIL / PARTIAL / NOT_RUN / BLOCKED):
 `TEST_RESULTS.md`.

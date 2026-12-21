@@ -1,0 +1,152 @@
+# CI for the NEW-APP template (research/android-ultra-lab/template-app).
+# Proves the full cloud build loop for a fresh application:
+# Kotlin+Compose compile -> unit tests -> lint -> debug APK artifact ->
+# text report published to the reports/android-ultra-lab branch.
+name: Template App CI
+
+on:
+  push:
+    branches: [arena/3ea62175-dalveter]
+    paths:
+      - '.github/workflows/template-app-ci.yml'
+      - 'research/android-ultra-lab/template-app/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: template-app-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build template APK and run tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: research/android-ultra-lab/template-app
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4.0.4
+        with:
+          accept-android-sdk-licenses: true
+
+      - name: Install Android toolchain
+        run: |
+          set -euo pipefail
+          sdkmanager --install "platforms;android-35" "build-tools;35.0.0"
+          test -d "$ANDROID_SDK_ROOT/platforms/android-35"
+
+      - name: Local core check (kotlinc, no SDK)
+        run: bash local-check.sh
+
+      - name: Build APK, run unit tests and lint
+        id: gradle
+        run: |
+          set -o pipefail
+          mkdir -p reports
+          ./gradlew --no-daemon --stacktrace --console=plain \
+            :app:assembleDebug :app:testDebugUnitTest :app:lintDebug \
+            2>&1 | tee reports/gradle-build.log
+          echo "exit_code=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+
+      - name: Summarize results
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, xml.etree.ElementTree as ET, os, datetime
+          root = pathlib.Path('app/build/test-results/testDebugUnitTest')
+          paths = sorted(root.glob('TEST-*.xml')) if root.exists() else []
+          counts = dict(tests=0, passed=0, failures=0, errors=0, skipped=0, files=len(paths))
+          failed = []
+          for p in paths:
+              for case in ET.parse(p).getroot().iter('testcase'):
+                  counts['tests'] += 1
+                  e, f, s = case.find('error'), case.find('failure'), case.find('skipped')
+                  if e is not None: counts['errors'] += 1; failed.append(case.get('classname') + '#' + case.get('name'))
+                  elif f is not None: counts['failures'] += 1; failed.append(case.get('classname') + '#' + case.get('name'))
+                  elif s is not None: counts['skipped'] += 1
+                  else: counts['passed'] += 1
+          lint = dict(available=False)
+          lp = pathlib.Path('app/build/reports/lint-results-debug.xml')
+          if lp.exists():
+              issues = ET.parse(lp).getroot().findall('issue')
+              sev = {}
+              for i in issues: sev[i.get('severity')] = sev.get(i.get('severity'), 0) + 1
+              lint = dict(available=True, total=len(issues), by_severity=sev)
+          apk = next(pathlib.Path('app/build/outputs/apk/debug').glob('*.apk'), None)
+          import hashlib
+          report = {
+              'run': os.environ.get('GITHUB_RUN_ID'),
+              'sha': os.environ.get('GITHUB_SHA'),
+              'date_utc': datetime.datetime.utcnow().isoformat(),
+              'gradle_exit': os.environ.get('GRADLE_EXIT'),
+              'unit_tests': counts, 'failed': failed, 'lint': lint,
+              'apk': {'name': apk.name, 'size_bytes': apk.stat().st_size,
+                      'sha256': hashlib.sha256(apk.read_bytes()).hexdigest()} if apk else None,
+          }
+          pathlib.Path('reports').mkdir(exist_ok=True)
+          pathlib.Path('reports/summary.json').write_text(json.dumps(report, indent=2) + '\n')
+          pathlib.Path('reports/REPORT.md').write_text(
+              '# Template App CI report\n\n```json\n' + json.dumps(report, indent=2) + '\n```\n')
+          print('SUMMARY=' + json.dumps(report['unit_tests']))
+          PY
+        env:
+          GRADLE_EXIT: ${{ steps.gradle.outputs.exit_code }}
+
+      - name: Upload template APK
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: template-debug-apk
+          path: research/android-ultra-lab/template-app/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Publish report to reports/android-ultra-lab branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        working-directory: ${{ github.workspace }}
+        run: |
+          set -euo pipefail
+          WORK="$RUNNER_TEMP/report-branch"
+          rm -rf "$WORK"; mkdir -p "$WORK"
+          cd "$WORK"
+          git init -q
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git fetch -q origin reports/android-ultra-lab 2>/dev/null; then
+            git checkout -q FETCH_HEAD
+          else
+            git checkout -q --orphan fresh
+            git rm -rfq --cached . 2>/dev/null || true
+            find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          fi
+          STAMP="$(date -u +%Y%m%dT%H%M%SZ)-${GITHUB_RUN_ID}-template"
+          DEST="runs/${STAMP}"
+          mkdir -p "$DEST"
+          cp -r "$GITHUB_WORKSPACE/research/android-ultra-lab/template-app/reports/." "$DEST/" 2>/dev/null || true
+          printf '%s\n' "$STAMP" >> index.txt
+          git add -A
+          git -c user.name="android-ultra-lab-ci" -c user.email="android-ultra-lab-ci@users.noreply.github.com" \
+            commit -q -m "ci report ${STAMP} [skip ci]" || echo "nothing to commit"
+          git push -q origin HEAD:reports/android-ultra-lab
+          echo "published ${DEST}"
+
+      - name: Fail the job if Gradle failed
+        if: steps.gradle.outputs.exit_code != '0'
+        run: |
+          echo "Gradle exited with ${{ steps.gradle.outputs.exit_code }}"
+          exit 1
