@@ -387,15 +387,134 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
+          ls -la /dev/kvm
 
       - name: Install Android toolchain
-        run: sdkmanager --install "platforms;android-35" "build-tools;35.0.0" "system-images;android-30;google_apis;x86_64"
+        run: |
+          set -euo pipefail
+          sdkmanager --install "platforms;android-35" "build-tools;35.0.0" "system-images;android-30;google_apis;x86_64"
+          test -d "$ANDROID_SDK_ROOT/system-images/android-30/google_apis/x86_64"
 
-      - name: Run instrumented tests
-        uses: reactivecircus/android-emulator-runner@v2
+      # Manual emulator control (instead of a wrapper action) so that every
+      # stage — AVD creation, boot, adb, Gradle — is captured into logs that
+      # are published with the report; wrapper failures produced no readable
+      # logs in run 50795565316 (log host unreachable from the sandbox).
+      - name: Create AVD and boot emulator (logged)
+        run: |
+          set -euo pipefail
+          mkdir -p reports
+          echo no | avdmanager create avd -n lab30 \
+            -k "system-images;android-30;google_apis;x86_64" -d pixel_5 --force
+          nohup emulator -avd lab30 -no-window -gpu swiftshader_indirect \
+            -no-audio -no-boot-anim -camera-back none -no-snapshot \
+            > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          echo "emulator pid $!"
+          adb wait-for-device
+          BOOTED=0
+          for i in $(seq 1 120); do
+            boot=$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)
+            if [ "$boot" = "1" ]; then BOOTED=1; break; fi
+            if ! pgrep -f "qemu-system.*lab30" >/dev/null && ! pgrep -f emulator >/dev/null; then
+              echo "emulator process died during boot"
+              break
+            fi
+            sleep 5
+          done
+          {
+            echo "booted=$BOOTED after ~$((i*5))s"
+            adb devices -l || true
+            adb shell getprop ro.build.version.sdk || true
+          } | tee reports/emulator-boot.txt
+          tail -100 "$RUNNER_TEMP/emulator.log" | tee reports/emulator-boot-tail.txt
+          [ "$BOOTED" = "1" ]
+
+      - name: Run connected Android tests (logged)
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon -PdalveterNativeAi=false \
+            :app:connectedDebugAndroidTest 2>&1 | tee "$RUNNER_TEMP/connected.log"
+          echo "connected_exit=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+        id: connected
+
+      - name: Summarize instrumented test results
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, xml.etree.ElementTree as ET
+          roots = list(pathlib.Path('app/build/test-results').glob('**/TEST-*.xml'))
+          counts = dict(tests=0, passed=0, failures=0, errors=0, skipped=0, files=len(roots))
+          failed = []
+          for path in roots:
+              for case in ET.parse(path).getroot().iter('testcase'):
+                  counts['tests'] += 1
+                  err, fail, skip = case.find('error'), case.find('failure'), case.find('skipped')
+                  if err is not None:
+                      counts['errors'] += 1
+                      failed.append(f"{case.get('classname')}#{case.get('name')}")
+                  elif fail is not None:
+                      counts['failures'] += 1
+                      failed.append(f"{case.get('classname')}#{case.get('name')}")
+                  elif skip is not None:
+                      counts['skipped'] += 1
+                  else:
+                      counts['passed'] += 1
+          pathlib.Path('reports').mkdir(exist_ok=True)
+          pathlib.Path('reports/instrumented-tests.json').write_text(
+              json.dumps(dict(counts=counts, failed=failed), indent=2) + '\n')
+          print(f"INSTRUMENTED={json.dumps(counts)}")
+          PY
+
+      - name: Collect diagnostics
+        if: always()
+        run: |
+          mkdir -p reports
+          cp "$RUNNER_TEMP/emulator.log" reports/emulator.log 2>/dev/null || true
+          cp "$RUNNER_TEMP/connected.log" reports/connected-gradle.log 2>/dev/null || true
+          adb logcat -d -v time > reports/logcat.txt 2>/dev/null || true
+          for f in reports/emulator.log reports/connected-gradle.log reports/logcat.txt; do
+            if [ -f "$f" ]; then
+              sz=$(stat -c%s "$f")
+              if [ "$sz" -gt 4000000 ]; then
+                tail -c 4000000 "$f" > "$f.tail" && mv "$f.tail" "$f"
+              fi
+            fi
+          done
+          ls -la reports/ || true
+
+      - name: Upload emulator diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
         with:
-          api-level: 30
-          arch: x86_64
-          target: google_apis
-          disable-animations: true
-          script: ./gradlew --no-daemon -PdalveterNativeAi=false :app:connectedDebugAndroidTest
+          name: emulator-diagnostics
+          path: reports/
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Publish emulator report to reports/android-ultra-lab branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          WORK="$RUNNER_TEMP/report-branch"
+          rm -rf "$WORK"; mkdir -p "$WORK"
+          cd "$WORK"
+          git init -q
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git fetch -q origin reports/android-ultra-lab 2>/dev/null; then
+            git checkout -q FETCH_HEAD
+          else
+            git checkout -q --orphan fresh
+            git rm -rfq --cached . 2>/dev/null || true
+            find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          fi
+          STAMP="$(date -u +%Y%m%dT%H%M%SZ)-${GITHUB_RUN_ID}-emulator"
+          DEST="runs/${STAMP}"
+          mkdir -p "$DEST"
+          cp -r "$GITHUB_WORKSPACE/reports/." "$DEST/" 2>/dev/null || true
+          printf '%s\n' "$STAMP" >> index.txt
+          git add -A
+          git -c user.name="android-ultra-lab-ci" -c user.email="android-ultra-lab-ci@users.noreply.github.com" \
+            commit -q -m "ci report ${STAMP} [skip ci]" || echo "nothing to commit"
+          git push -q origin HEAD:reports/android-ultra-lab
+          echo "published ${DEST}"
