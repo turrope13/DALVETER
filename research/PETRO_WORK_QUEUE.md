@@ -323,3 +323,6 @@ Main and release unchanged. No APK for these stages.
 
 - Archive first-create disabled [61dd958f](https://github.com/turrope13/DALVETER-test-builds/commit/61dd958f3601ad787229fc496ec28136db9ac7b8), 43 synthetic provenance cases, shell fixture 15/15. HOLD: independent audit found nested source checkout permissions created under umask 077 before chown would block non-root verification. Fix in separate held commit; no CI.
 - Journal classifier [5f778f9d](https://github.com/turrope13/DALVETER-test-builds/commit/5f778f9dac945ec28c1cf7c062959c6cf53efca7) HOLD: independent audit confirms authentic FAIL preserved and exact Save throw at pinned line 161, but loop returns on the first range and misses later valid mount/edit frames. Detached repair assigned; do not activate.
+
+- Home true system-scale test-only [58899093](https://github.com/turrope13/DALVETER/commit/588990930dc3c28ab5e34660346f8d44cc7ed2e1), one file, 320dp / 200% under API34 config, exact title rather than brittle date/journal state, geometry and controls preserved. Syntax only, NOT RUN.
+- Journal classifier range successor [d10d1ede](https://github.com/turrope13/DALVETER-test-builds/commit/d10d1ede93c27fc7858cef12b6e1e6dc4fd0447a) over 5f778f9: four mapped endpoint errors reproduced on parent, 8/8 isolated tests passed including all 10 mapped ranges. Held false; no actual journal rerun.
