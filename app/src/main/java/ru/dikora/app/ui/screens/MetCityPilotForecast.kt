@@ -36,7 +36,7 @@ private const val MET_CONTACT = "https://github.com/turrope13/DALVETER"
 private class MetCityGrant
 
 @Composable
-internal fun MetCityPilotForecast(render: @Composable (WeatherForecastResult.Available) -> Unit) {
+internal fun MetCityPilotForecast(render: @Composable (WeatherForecastResult.Available, MetRegionCenters.Center) -> Unit) {
     if (!metCityPilotEnabled()) return
     val context = LocalContext.current
     var readComplete by remember(context) { mutableStateOf(false) }
@@ -52,7 +52,9 @@ internal fun MetCityPilotForecast(render: @Composable (WeatherForecastResult.Ava
         Text(if (selectedRegion == null) "Выбери регион в настройках." else "Для этого региона нет проверенного центра прогноза.")
         return
     }
-    key(center.regionId) { MetCityPilotForCenter(center, render) }
+    key(center.regionId) {
+        MetCityPilotForCenter(center) { available -> render(available, center) }
+    }
 }
 
 @Composable

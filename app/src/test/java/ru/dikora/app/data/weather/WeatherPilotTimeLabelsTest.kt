@@ -83,6 +83,17 @@ class WeatherPilotTimeLabelsTest {
             labels.format(Instant.parse("2025-10-26T01:30:00Z").toEpochMilli()))
     }
 
+    @Test fun compactLabelKeepsMidnightAndFoldOffsetsWithoutRepeatingTheBasis() {
+        val city = WeatherPilotTimeLabels.forPilotCity(vladivostok, forecast(vladivostok), deviceZone = moscow)
+        assertEquals("21.12.2026 · 00:05", city.formatCompact(instant("14:05")))
+        assertEquals("время места", city.basis.label)
+
+        val device = WeatherPilotTimeLabels.forPilotCity(null, null, deviceZone = ZoneId.of("Europe/Berlin"))
+        assertEquals("26.10.2025 · 02:30 UTC+01:00",
+            device.formatCompact(Instant.parse("2025-10-26T01:30:00Z").toEpochMilli()))
+        assertEquals("время устройства", device.basis.label)
+    }
+
     private fun forecast(
         center: MetRegionCenters.Center,
         receipt: String = "13:55",

@@ -16,13 +16,15 @@ internal class WeatherPilotTimeLabels private constructor(
     private val zone: ZoneId,
     val basis: WeatherDisplayTimeBasis,
 ) {
-    fun format(timestamp: Long): String {
+    fun format(timestamp: Long): String = "${formatCompact(timestamp)} · ${basis.label}"
+
+    /** When the card already names the time basis, don't repeat it after each timestamp. */
+    fun formatCompact(timestamp: Long): String {
         val time = Instant.ofEpochMilli(timestamp).atZone(zone)
         val stamp = timeLabel.format(time)
-        val unambiguous = if (zone.rules.getValidOffsets(time.toLocalDateTime()).size > 1) {
+        return if (zone.rules.getValidOffsets(time.toLocalDateTime()).size > 1) {
             "$stamp UTC${offsetLabel.format(time)}"
         } else stamp
-        return "$unambiguous · ${basis.label}"
     }
 
     companion object {

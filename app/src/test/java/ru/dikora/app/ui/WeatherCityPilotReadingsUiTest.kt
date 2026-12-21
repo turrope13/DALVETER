@@ -15,15 +15,21 @@ import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
+import java.time.Instant
+import java.time.ZoneId
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import ru.dikora.app.data.weather.MET_SOURCE_NAME
+import ru.dikora.app.data.weather.MetCacheMetadata
+import ru.dikora.app.data.weather.MetRegionCenters
 import ru.dikora.app.data.weather.WeatherForecast
 import ru.dikora.app.data.weather.WeatherForecastPoint
 import ru.dikora.app.data.weather.WeatherForecastResult
+import ru.dikora.app.data.weather.metCoordinates
 import ru.dikora.app.ui.screens.PilotForecastReadings
 import ru.dikora.app.ui.theme.DikoraTheme
 
@@ -73,7 +79,69 @@ class WeatherCityPilotReadingsUiTest {
         stale.performScrollTo().assertIsDisplayed()
     }
 
-    private fun assertTextFits(node: SemanticsNodeInteraction) {
+    @Test fun canonicalPilotShowsCompactCityTimesAcrossMidnightAt200Percent() {
+        showCachedPilot("RU-PRI", "13:55", "14:00", "14:05")
+        assertPilotTimes(
+            basis = "время места",
+            sample = "21.12.2026 · 00:00",
+            receipt = "20.12.2026 · 23:55",
+            expiry = "21.12.2026 · 00:05",
+        )
+        compose.onNodeWithText("время устройства").assertDoesNotExist()
+        compose.onNodeWithText("20.12.2026 · 17:00").assertDoesNotExist()
+    }
+
+    @Test fun unlistedPilotLabelsCompactDeviceTimeWithoutBorrowingNeighborOffset() {
+        // Kamchatka is a genuine pilot center, but is deliberately not in the two-city timezone list.
+        showCachedPilot("RU-KAM", "20:55", "21:00", "21:05")
+        assertPilotTimes(
+            basis = "время устройства",
+            sample = "21.12.2026 · 00:00",
+            receipt = "20.12.2026 · 23:55",
+            expiry = "21.12.2026 · 00:05",
+        )
+        compose.onNodeWithText("время места").assertDoesNotExist()
+        compose.onNodeWithText("21.12.2026 · 09:00").assertDoesNotExist()
+    }
+
+    private fun showCachedPilot(regionId: String, received: String, sample: String, validUntil: String) {
+        fun epoch(time: String) = Instant.parse("2026-12-20T$time:00Z").toEpochMilli()
+        val center = checkNotNull(MetRegionCenters.find(regionId))
+        val location = center.location()
+        val (latitude, longitude) = checkNotNull(location.metCoordinates())
+        val point = WeatherForecastPoint(epoch(sample), temperatureC = 12.0)
+        val result = WeatherForecastResult.Available(
+            WeatherForecast(location.id, epoch(received), epoch(validUntil), MET_SOURCE_NAME, "synthetic cache",
+                hourly = listOf(point), metCache = MetCacheMetadata(latitude, longitude, null)),
+            fromCache = true,
+        )
+        compose.setContent {
+            val density = LocalDensity.current
+            CompositionLocalProvider(LocalDensity provides Density(density.density, 2f)) {
+                DikoraTheme(darkTheme = false) {
+                    Column(Modifier.verticalScroll(rememberScrollState())) {
+                        PilotForecastReadings(result, point.time, center, deviceZone = ZoneId.of("Europe/Moscow"))
+                    }
+                }
+            }
+        }
+    }
+
+    private fun assertPilotTimes(basis: String, sample: String, receipt: String, expiry: String) {
+        assertTextFits(compose.onNodeWithText(basis))
+        assertTextFits(compose.onNodeWithText(sample), singleLine = true)
+        val details = compose.onNode(hasText("получено $receipt", substring = true) and
+            hasText("действует до $expiry", substring = true) and
+            hasText("Локальный кэш", substring = true))
+        details.assertDoesNotExist()
+        compose.onNodeWithText("Источник: MET Norway / CC BY 4.0 · Сроки и лицензия")
+            .performScrollTo().assertIsDisplayed().performClick()
+        assertTextFits(details)
+        // The timezone is stated once, not repeated in each long receipt and expiry line.
+        compose.onAllNodesWithText(basis, substring = true).assertCountEquals(1)
+    }
+
+    private fun assertTextFits(node: SemanticsNodeInteraction, singleLine: Boolean = false) {
         node.performScrollTo().assertIsDisplayed()
         val semantics = node.fetchSemanticsNode()
         val label = semantics.config.getOrNull(SemanticsProperties.Text)?.joinToString { it.text }
@@ -90,6 +158,7 @@ class WeatherCityPilotReadingsUiTest {
         val summary = "text=$label actionReturned=$actionReturned bounds=${semantics.boundsInRoot}"
         check(layouts.isNotEmpty()) { "No text layout result: $summary" }
         layouts.forEachIndexed { index, layout ->
+            check(!singleLine || layout.lineCount == 1) { "Compact sample time wrapped: $summary" }
             check(!layout.hasVisualOverflow) {
                 "Text overflow: $summary layout=$index size=${layout.size}" +
                     " constraints=${layout.layoutInput.constraints} lines=${layout.lineCount}" +
