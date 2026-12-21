@@ -1,0 +1,9 @@
+{
+  "available": true,
+  "total": 164,
+  "by_severity": {
+    "Warning": 134,
+    "Information": 30
+  },
+  "fatal": []
+}

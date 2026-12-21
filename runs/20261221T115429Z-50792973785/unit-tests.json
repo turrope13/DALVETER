@@ -1,0 +1,11 @@
+{
+  "counts": {
+    "tests": 1204,
+    "passed": 1203,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1,
+    "files": 180
+  },
+  "failed": []
+}
