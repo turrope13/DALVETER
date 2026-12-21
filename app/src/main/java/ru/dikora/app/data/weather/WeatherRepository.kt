@@ -55,7 +55,14 @@ class WeatherRepository(
         }
     }
 
-    fun saveGpsPlace(latitude: Double, longitude: Double): WeatherWriteResult {
+    fun saveGpsPlace(latitude: Double, longitude: Double): WeatherWriteResult =
+        saveGpsPlace(latitude, longitude, System.currentTimeMillis()) { true }
+
+    /** Save a valid one-shot fix without changing startup priority if a newer selection won. */
+    internal fun saveGpsPlace(
+        latitude: Double, longitude: Double, requestedAt: Long,
+        canPromote: (mostRecent: WeatherLocation?) -> Boolean,
+    ): WeatherWriteResult {
         require(latitude.isFinite() && longitude.isFinite() && latitude in -90.0..90.0 && longitude in -180.0..180.0) { "Координаты устройства указаны неверно." }
         // Deliberately retain only four decimals: MET Norway forbids higher precision, if it is chosen later.
         val lat = kotlin.math.round(latitude * 10_000.0) / 10_000.0
@@ -64,6 +71,15 @@ class WeatherRepository(
             val candidates = snapshot.locations.filter { it.mapPlaceId == null && it.latitude == lat && it.longitude == lon }
             require(candidates.size <= 1) { "GPS-место WEATHER неоднозначно." }
             val existing = candidates.singleOrNull()
+            val head = snapshot.locations.firstOrNull()
+            // Check inside the storage transaction; don't refresh recency for an already-known fix.
+            if (!canPromote(head)) {
+                if (existing != null) return@update snapshot
+                val latestUnpromoted = head?.lastUsedAt?.let { it.coerceAtLeast(2L) - 1L } ?: Long.MAX_VALUE
+                val row = WeatherLocation(name = "Текущая точка", latitude = lat, longitude = lon,
+                    lastUsedAt = requestedAt.coerceIn(1L, latestUnpromoted))
+                return@update snapshot.copy(locations = snapshot.locations + row)
+            }
             val row = (existing ?: WeatherLocation(name = "Текущая точка", latitude = lat, longitude = lon)).copy(
                 lastUsedAt = nextLocationRecency(snapshot)
             )

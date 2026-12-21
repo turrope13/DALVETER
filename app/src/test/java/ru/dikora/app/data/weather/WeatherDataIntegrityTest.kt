@@ -50,6 +50,30 @@ class WeatherDataIntegrityTest {
         }
     }
 
+    @Test fun lateGpsCanBeSavedWithoutPromotingItAcrossReload() {
+        val a = WeatherLocation(id = "a", name = "Место А", lastUsedAt = 1L)
+        val b = WeatherLocation(id = "b", name = "Место Б", isFavorite = true, lastUsedAt = 1L)
+        assertTrue(storage.update { it.copy(locations = listOf(a, b)) } is WeatherWriteResult.Updated)
+        val selected = (repository.selectSavedLocation(b) as WeatherWriteResult.Updated).snapshot.locations.first()
+        assertTrue(selected.id == b.id && selected.lastUsedAt > a.lastUsedAt)
+
+        // Simulate the outstanding request seeing a newer durable selection and a clock rollback.
+        val late = (repository.saveGpsPlace(15.23456, 20.34567, Long.MAX_VALUE) { head ->
+            head?.let { it.id == a.id && it.lastUsedAt == a.lastUsedAt } == true
+        } as WeatherWriteResult.Updated).snapshot
+        val point = late.locations.single { it.latitude == 15.2346 && it.longitude == 20.3457 }
+        assertEquals(listOf(selected, a, point), late.locations)
+        assertTrue(point.lastUsedAt < selected.lastUsedAt)
+        val reopened = SharedPreferencesWeatherStorage(context).load() as WeatherLoadResult.Success
+        assertEquals(selected.id, ru.dikora.app.data.map.weatherStartId(reopened.locations, null, null, null))
+        assertEquals(late.locations, (repository.saveGpsPlace(15.23456, 20.34567, Long.MAX_VALUE) { false }
+            as WeatherWriteResult.Updated).snapshot.locations)
+
+        val normal = (repository.saveGpsPlace(15.23456, 20.34567) as WeatherWriteResult.Updated).snapshot
+        assertEquals(point.id, normal.locations.first().id)
+        assertTrue(normal.locations.first().lastUsedAt > selected.lastUsedAt)
+    }
+
     @Test fun ambiguousMapLocationsCannotBeSaved() {
         val first = WeatherLocation(id = "a", name = "A", mapPlaceId = "map")
         val second = first.copy(id = "b")
