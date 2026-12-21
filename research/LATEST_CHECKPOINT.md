@@ -1,5 +1,13 @@
 # DALVETER · fix/phone-local-data
 
+## 21.12.2026 · 14:57 МСК · нативный ARM64, погода и CI
+
+- **Погода**: [свежий локальный RED/GREEN](reports/2026-12-21_PETRO_WEATHER_LOCAL_RED_GREEN.md). В `872bee8f` один ожидаемый FAIL (при первом открытии подставной провайдер был вызван), в `968e0a26` 12 PASS, 0 FAIL/SKIP. Сетевой режим ОС и Android не подтверждены; ветки пока не сведены.
+- **Нативный ИИ**: [результат ARM64 JNI](reports/2026-12-21_PETRO_NATIVE_ARM64_A83F1C7.md) на `a83f1c7d`, Gradle 0, 38 секунд. Две промежуточные копии одного ELF независимо сверены, одинаковые байты и 11 определённых JNI-символов. Пакет с native, Android и Qwen NOT RUN.
+- **Резервный Android**: [50794130532](https://github.com/turrope13/DALVETER-test-builds/actions/runs/50794130532/job/156751543386) подтвердил KVM, проверенные архивы и завершение загрузки гостя Android 35 x86_64. Допуск остановлен на `OFFLINE_POLL_WIFI_NOT_ZERO`; установку не выполняли.
+- **Чистое восстановление**: исправлен ложный отказ при проверке предков на Ubuntu с объединённым `/usr` ([`5663feaf`](https://github.com/turrope13/DALVETER/commit/5663feafab15b6242bfd1efef04b11f2318aa01a)). Реальный [изолированный повтор 50795177500](https://github.com/turrope13/DALVETER-test-builds/actions/runs/50795177500) запущен после независимого аудита, результат ещё не засчитан.
+- **Границы**: 0/28 полных приёмок. Полная JVM на `050aa607`: 1828 PASS, 3 FAIL, 1 SKIP; это не итог для новых веток. Существующий диагностический APK без native собран, но ещё не установлен. Main не изменялась.
+
 База 9e49c54cab6221153333bf6e62e6b834afd32909 (Actions 50462183788), интеграция b4a1bfc (50288535359). Ветка 5f92ef1 добавляет только лабораторный mock. Из DALVETER-test-builds a06669804846262aab239098ba6d336f29fd92a5 по test-offline-field-guide-device.yml восстановлен 9fac67c. Проверка git rev-parse 9fac67c^{tree} = 6c1fe00f42e3e574ee2bbdb45d825e4460c05868. Прогон 50588156313 относится к этому дереву, не к новым правкам.
 
 0b43987 · Kotlin 2.0.21, bash scripts/local/check-privacy-search.sh — до исправления 4 новых ошибки, после 66/66. Проверены маскирование координат для AI и поиска, предупреждение при обмене.
