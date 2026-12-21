@@ -672,6 +672,8 @@ fun HomeScreen(
                 HomeShortcut("Полевой режим", "Инструменты выезда", R.drawable.dv_trail3d_field,
                     { onOpenFieldMode(fieldPlanId.takeIf { outingMode == HomeOutingMode.RESUME || outingMode == HomeOutingMode.CREATE }, fieldOutingId) },
                     Modifier.testTag("home-primary-field"))
+                HomeShortcut("Офлайн-карты", "Проверить карты и данные", R.drawable.dv_tabler_download,
+                    onOpenOfflineCenter, Modifier.testTag("home-primary-offline"))
             }
         }
         item(key = "home-search") {
@@ -687,7 +689,6 @@ fun HomeScreen(
         if (toolsExpanded) item(key = "home-quick-actions") {
             val actions = listOf(
                 Triple("Создать маршрут", R.drawable.dv_tabler_route, { routeMode = true }),
-                Triple("Офлайн-карты", R.drawable.dv_tabler_download, onOpenOfflineCenter),
                 Triple("Отметить место", R.drawable.dv_tabler_map_pin, onCreatePlace),
                 Triple(if (outingMode == HomeOutingMode.CREATE) "Создать выезд" else "Открыть дневник",
                     R.drawable.dv_tabler_notebook, { if (outingMode == HomeOutingMode.CREATE) onCreateOuting() else onNavigate(AppTab.DIARY) }),
