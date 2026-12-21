@@ -9,6 +9,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -36,6 +37,7 @@ internal fun BundledChukotkaDetail(
     regionId: String?,
     foundPlace: BundledPlace?,
     userMapRequested: Boolean,
+    presentation: BundledPilotPresentation = remember { BundledPilotPresentation() },
     overview: @Composable () -> Unit,
 ) {
     val choices = BundledChukotkaPilot.choices(
@@ -48,17 +50,24 @@ internal fun BundledChukotkaDetail(
         return
     }
     val context = LocalContext.current.applicationContext
-    var selected by remember(regionId, foundPlace?.id) { mutableStateOf<BundledChukotkaPilot.Sample?>(null) }
-    var unavailable by remember(regionId, foundPlace?.id) { mutableStateOf(false) }
-    val active = selected?.takeIf { it in choices }
-    if (active == null) {
+    var selected by remember(presentation, regionId, foundPlace?.id) {
+        mutableStateOf<BundledPilotPresentation.Session?>(null)
+    }
+    var unavailable by remember(presentation, regionId, foundPlace?.id) { mutableStateOf(false) }
+    val session = selected?.takeIf { it.sample in choices }
+    if (session == null) {
         overview()
         Text("Тестовые участки Чукотки · не для навигации", style = MaterialTheme.typography.bodyMedium)
         if (unavailable) Text("Подробный слой недоступен", color = MaterialTheme.colorScheme.error)
         FlowRow {
             choices.forEach { sample ->
                 TextButton(
-                    onClick = { unavailable = false; selected = sample },
+                    onClick = {
+                        unavailable = false
+                        val next = BundledPilotPresentation.Session(sample)
+                        presentation.begin(next)
+                        selected = next
+                    },
                     modifier = Modifier.heightIn(min = DikoraTokens.touchTarget),
                 ) { Text("Дороги: ${sample.title}") }
             }
@@ -66,21 +75,29 @@ internal fun BundledChukotkaDetail(
         return
     }
 
-    var file by remember(active) { mutableStateOf<File?>(null) }
-    fun fallback() {
-        if (selected == active) { unavailable = true; selected = null }
+    val active = session.sample
+    DisposableEffect(presentation, session) {
+        onDispose { presentation.end(session) }
     }
-    LaunchedEffect(context, active) {
+    var file by remember(session) { mutableStateOf<File?>(null) }
+    fun endPreview(failed: Boolean = false) {
+        if (selected !== session) return
+        presentation.end(session)
+        unavailable = failed
+        selected = null
+    }
+    LaunchedEffect(context, session) {
         try {
-            file = withContext(Dispatchers.IO) {
+            val materialized = withContext(Dispatchers.IO) {
                 BundledChukotkaPilot.materialize(active, context.cacheDir.resolve("dv-chukotka-pilot")) {
                     context.assets.open("${BundledChukotkaPilot.ASSET_DIRECTORY}/${active.filename}")
                 }
             }
+            if (selected === session) file = materialized
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (_: Exception) {
-            fallback()
+            endPreview(failed = true)
         }
     }
 
@@ -91,7 +108,7 @@ internal fun BundledChukotkaDetail(
     if (mapFile == null) {
         Text("Открываем подробный слой…")
     } else {
-        val provider = remember(active, mapFile) {
+        val provider = remember(session, mapFile) {
             val bounds = active.bounds
             val entry = OfflineMapCatalogEntry(
                 id = "debug-chukotka-${active.id}-${active.sha256.take(12)}",
@@ -100,7 +117,9 @@ internal fun BundledChukotkaDetail(
                 coverage = OfflineMapCoverage(bounds.south, bounds.west, bounds.north, bounds.east),
                 attribution = BundledChukotkaPilot.ATTRIBUTION,
             )
-            MapsforgeBasemapProvider(entry, mapFile)
+            MapsforgeBasemapProvider.withAttachmentObserver(entry, mapFile) { owner, attached ->
+                presentation.onLayerAttachment(session, owner, attached)
+            }
         }
         val center = active.center
         provider.Content(
@@ -111,12 +130,12 @@ internal fun BundledChukotkaDetail(
             modifier = Modifier.fillMaxWidth().height(300.dp),
             onViewportChanged = { viewport ->
                 val centerPoint = BundledChukotkaPilot.Point(viewport.center.latitude, viewport.center.longitude)
-                if (viewport.zoom < 13 || !active.hasVerifiedTile(centerPoint)) fallback()
+                if (viewport.zoom < 13 || !active.hasVerifiedTile(centerPoint)) endPreview(failed = true)
             },
-            onRendererError = { if (it.isNotBlank()) fallback() },
+            onRendererError = { if (it.isNotBlank()) endPreview(failed = true) },
         )
     }
-    TextButton(onClick = { selected = null }, modifier = Modifier.heightIn(min = DikoraTokens.touchTarget)) {
+    TextButton(onClick = { endPreview() }, modifier = Modifier.heightIn(min = DikoraTokens.touchTarget)) {
         Text("Вернуться к обзорной карте")
     }
 }
