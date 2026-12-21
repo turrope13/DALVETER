@@ -1,0 +1,367 @@
+# ARENA ANDROID ULTRA SUPER LAB — build, test and security pipeline.
+# Runs only on the arena working branch; does not touch main or existing workflows.
+# Text reports are published to the reports/android-ultra-lab branch so that they
+# can be fetched with plain git (Actions binary artifacts stay in Actions).
+name: Android Ultra Lab (arena) — build, tests, security
+
+on:
+  push:
+    branches: [arena/3ea62175-dalveter]
+    paths:
+      - '.github/workflows/android-ultra-lab.yml'
+      - 'app/**'
+      - 'gradle/**'
+      - '*.gradle.kts'
+      - 'gradle.properties'
+      - 'scripts/ci/**'
+  workflow_dispatch:
+    inputs:
+      native_ai:
+        description: 'Build with native AI (NDK 26.3 + CMake)'
+        type: boolean
+        default: true
+      emulator:
+        description: 'Also run instrumented tests on an Android emulator (KVM)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-ultra-lab-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    name: APK/AAB, unit tests, lint, security
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      # Push events build the default configuration (native AI on).
+      NATIVE_AI: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.native_ai == 'false' && 'false' || 'true' }}
+      ROBOLECTRIC_REPO: 'https://maven-central.storage-download.googleapis.com/maven2'
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 1
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4.0.4
+        with:
+          accept-android-sdk-licenses: true
+
+      - name: Install Android toolchain
+        run: |
+          set -euo pipefail
+          sdkmanager --install "platforms;android-35" "build-tools;35.0.0"
+          if [ "$NATIVE_AI" = "true" ]; then
+            sdkmanager --install "cmake;3.22.1" "ndk;26.3.11579264"
+            test -d "$ANDROID_SDK_ROOT/ndk/26.3.11579264"
+          fi
+          test -d "$ANDROID_SDK_ROOT/platforms/android-35"
+
+      - name: Verify Gradle wrapper
+        run: |
+          test -x ./gradlew
+          test -f ./gradle/wrapper/gradle-wrapper.jar
+          ./gradlew --version
+
+      - name: Prepare report directory
+        run: mkdir -p reports
+
+      - name: Prefetch verified Robolectric runtimes
+        run: bash scripts/ci/cache-robolectric-sdks.sh
+
+      - name: Build APK, AAB, run unit tests and lint
+        id: gradle
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon --stacktrace --console=plain \
+            -PdalveterNativeAi="$NATIVE_AI" \
+            -ProbolectricRepoUrl="$ROBOLECTRIC_REPO" \
+            :app:assembleDebug \
+            :app:bundleDebug \
+            :app:testDebugUnitTest \
+            :app:lintDebug \
+            2>&1 | tee reports/gradle-build.log
+          echo "exit_code=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+
+      - name: Collect Gradle dependency tree (SBOM source)
+        if: always()
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon -q -PdalveterNativeAi="$NATIVE_AI" \
+            :app:dependencies --configuration debugRuntimeClasspath \
+            > reports/gradle-dependencies.txt 2> reports/gradle-dependencies.err || true
+          test -s reports/gradle-dependencies.txt || cp reports/gradle-dependencies.err reports/gradle-dependencies.txt
+
+      - name: Summarize unit test results
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, xml.etree.ElementTree as ET
+          paths = sorted(pathlib.Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml')) \
+              if pathlib.Path('app/build/test-results/testDebugUnitTest').exists() else []
+          counts = dict(tests=0, passed=0, failures=0, errors=0, skipped=0, files=len(paths))
+          failed = []
+          for path in paths:
+              for case in ET.parse(path).getroot().iter('testcase'):
+                  counts['tests'] += 1
+                  err, fail, skip = case.find('error'), case.find('failure'), case.find('skipped')
+                  if err is not None:
+                      counts['errors'] += 1
+                      failed.append(f"{case.get('classname')}#{case.get('name')}: {(err.get('message') or '')[:200]}")
+                  elif fail is not None:
+                      counts['failures'] += 1
+                      failed.append(f"{case.get('classname')}#{case.get('name')}: {(fail.get('message') or '')[:200]}")
+                  elif skip is not None:
+                      counts['skipped'] += 1
+                  else:
+                      counts['passed'] += 1
+          pathlib.Path('reports').mkdir(exist_ok=True)
+          pathlib.Path('reports/unit-tests.json').write_text(json.dumps(dict(counts=counts, failed=failed), indent=2) + '\n')
+          print(f"UNIT_TESTS={json.dumps(counts)}")
+          PY
+
+      - name: Summarize Android Lint results
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, xml.etree.ElementTree as ET
+          out = dict(available=False)
+          p = pathlib.Path('app/build/reports/lint-results-debug.xml')
+          if p.exists():
+              issues = ET.parse(p).getroot().findall('issue')
+              sev = {}
+              for i in issues:
+                  sev[i.get('severity')] = sev.get(i.get('severity'), 0) + 1
+              out = dict(available=True, total=len(issues), by_severity=sev,
+                         fatal=[i.get('id') for i in issues if i.get('severity') == 'Fatal'][:50])
+          pathlib.Path('reports/lint.json').write_text(json.dumps(out, indent=2) + '\n')
+          print(f"LINT={json.dumps(out)}")
+          PY
+
+      - name: Audit APK (manifest, permissions, components, secrets)
+        if: always()
+        run: |
+          pip install --quiet --disable-pip-version-check androguard==4.1.4
+          APK=$(ls app/build/outputs/apk/debug/*.apk 2>/dev/null | head -1 || true)
+          if [ -n "$APK" ]; then
+            sha256sum "$APK" > reports/apk.sha256
+            python3 research/android-ultra-lab/tools/apk_audit.py "$APK" --out reports/apk-audit.json || true
+          else
+            echo '{"available": false, "reason": "no debug APK produced"}' > reports/apk-audit.json
+          fi
+
+      - name: Generate CycloneDX SBOM from resolved dependencies
+        if: always()
+        run: python3 research/android-ultra-lab/tools/dep_sbom.py reports/gradle-dependencies.txt --out reports/sbom.cdx.json || true
+
+      - name: Secret scan (gitleaks)
+        if: always()
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          VER=8.24.3
+          curl -sSfL -o /tmp/gitleaks.tgz "https://github.com/gitleaks/gitleaks/releases/download/v${VER}/gitleaks_${VER}_linux_x64.tar.gz"
+          tar -xzf /tmp/gitleaks.tgz -C /tmp gitleaks
+          /tmp/gitleaks detect --source . --no-git --exit-code 0 \
+            --report-format json --report-path reports/gitleaks.json || \
+            echo '{"error":"gitleaks failed"}' > reports/gitleaks.json
+          python3 - <<'PY'
+          import json, pathlib
+          p = pathlib.Path('reports/gitleaks.json')
+          try:
+              data = json.loads(p.read_text() or '[]')
+              print(f"GITLEAKS_FINDINGS={len(data) if isinstance(data, list) else 'unknown'}")
+          except Exception as e:
+              print(f"GITLEAKS_PARSE_ERROR={e}")
+          PY
+
+      - name: Static security scan (Semgrep)
+        if: always()
+        continue-on-error: true
+        run: |
+          pip install --quiet --disable-pip-version-check semgrep
+          semgrep scan --quiet --json --output reports/semgrep.json \
+            --config p/secrets --config p/android app/src scripts research || \
+            echo '{"error":"semgrep failed"}' > reports/semgrep.json
+          python3 - <<'PY'
+          import json, pathlib
+          p = pathlib.Path('reports/semgrep.json')
+          try:
+              d = json.loads(p.read_text() or '{}')
+              res = d.get('results', [])
+              print(f"SEMGREP_FINDINGS={len(res)}")
+          except Exception as e:
+              print(f"SEMGREP_PARSE_ERROR={e}")
+          PY
+
+      - name: Assemble markdown report
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, datetime, os
+          def load(name, default=None):
+              p = pathlib.Path('reports') / name
+              try:
+                  return json.loads(p.read_text())
+              except Exception:
+                  return default
+          ut = load('unit-tests.json', {}) or {}
+          lint = load('lint.json', {}) or {}
+          apk = load('apk-audit.json', {}) or {}
+          gl = load('gitleaks.json', [])
+          sg = load('semgrep.json', {})
+          counts = ut.get('counts', {})
+          lines = [
+              '# Android Ultra Lab CI report',
+              '',
+              f'- run: {os.environ.get("GITHUB_RUN_ID")} / attempt {os.environ.get("GITHUB_RUN_ATTEMPT")}',
+              f'- ref: {os.environ.get("GITHUB_REF")}',
+              f'- commit: {os.environ.get("GITHUB_SHA")}',
+              f'- native AI: {os.environ.get("NATIVE_AI")}',
+              f'- date (UTC): {datetime.datetime.utcnow().isoformat()}',
+              f'- gradle step exit: {os.environ.get("GRADLE_EXIT", "n/a")}',
+              '',
+              '## Unit tests',
+              f'```json\n{json.dumps(counts, indent=2)}\n```',
+              '',
+              f'### Failed tests ({len(ut.get("failed", []))})',
+              '```',
+              *(ut.get('failed', [])[:80]),
+              '```',
+              '',
+              '## Lint',
+              f'```json\n{json.dumps(lint, indent=2)}\n```',
+              '',
+              '## APK audit',
+              f'```json\n{json.dumps(apk, indent=2)[:4000]}\n```',
+              '',
+              '## Secret scan (gitleaks)',
+              f'findings: {len(gl) if isinstance(gl, list) else gl}',
+              '',
+              '## Semgrep',
+              f'findings: {len(sg.get("results", [])) if isinstance(sg, dict) else sg}',
+              '',
+              '## Artifacts',
+              '```',
+              *(pathlib.Path('reports').glob and [str(p) for p in sorted(pathlib.Path('reports').glob('*')) if p.is_file()]),
+              '```',
+          ]
+          pathlib.Path('reports/REPORT.md').write_text('\n'.join(lines) + '\n')
+          print('report written')
+          PY
+        env:
+          GRADLE_EXIT: ${{ steps.gradle.outputs.exit_code }}
+
+      - name: Upload APK
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dalveter-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Upload AAB
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dalveter-debug-aab
+          path: app/build/outputs/bundle/debug/*.aab
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Upload lab reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-ultra-lab-reports
+          path: reports/
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Publish text report to reports/android-ultra-lab branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          WORK="$RUNNER_TEMP/report-branch"
+          rm -rf "$WORK"; mkdir -p "$WORK"
+          cd "$WORK"
+          git init -q
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git fetch -q origin reports/android-ultra-lab 2>/dev/null; then
+            git checkout -q FETCH_HEAD
+          else
+            git checkout -q --orphan fresh
+            git rm -rfq --cached . 2>/dev/null || true
+            find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          fi
+          STAMP="$(date -u +%Y%m%dT%H%M%SZ)-${GITHUB_RUN_ID}"
+          DEST="runs/${STAMP}"
+          mkdir -p "$DEST"
+          cp -r "$GITHUB_WORKSPACE/reports/." "$DEST/" 2>/dev/null || true
+          printf '%s\n' "$STAMP" >> index.txt
+          git add -A
+          git -c user.name="android-ultra-lab-ci" -c user.email="android-ultra-lab-ci@users.noreply.github.com" \
+            commit -q -m "ci report ${STAMP} [skip ci]" || echo "nothing to commit"
+          git push -q origin HEAD:reports/android-ultra-lab
+          echo "published ${DEST}"
+
+      - name: Fail the job if Gradle failed
+        if: steps.gradle.outputs.exit_code != '0'
+        run: |
+          echo "Gradle exited with ${{ steps.gradle.outputs.exit_code }}"
+          exit 1
+
+  emulator:
+    name: Instrumented tests on emulator (KVM)
+    if: github.event_name == 'workflow_dispatch' && github.event.inputs.emulator == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4.0.4
+        with:
+          accept-android-sdk-licenses: true
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Install Android toolchain
+        run: sdkmanager --install "platforms;android-35" "build-tools;35.0.0" "system-images;android-30;google_apis;x86_64"
+
+      - name: Run instrumented tests
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          script: ./gradlew --no-daemon -PdalveterNativeAi=false :app:connectedDebugAndroidTest
