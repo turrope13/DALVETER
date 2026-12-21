@@ -23,6 +23,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -30,6 +32,7 @@ import ru.dikora.app.data.PlaceCategory
 import ru.dikora.app.data.PlaceCoordinates
 import kotlin.math.abs
 import kotlin.math.cos
+import kotlin.math.roundToInt
 
 /** Stable-ID point sent to a renderer; the place repository remains authoritative. */
 data class MapPlacePoint(
@@ -194,7 +197,14 @@ fun MapCompass(
     Surface(
         modifier = modifier
             .size(48.dp)
-            .clickable(enabled = enabled, role = androidx.compose.ui.semantics.Role.Button, onClick = onResetNorth),
+            .clickable(enabled = enabled, role = androidx.compose.ui.semantics.Role.Button, onClick = onResetNorth)
+            .semantics {
+                // Describe the camera angle, not the counter-rotated arrow or a compass bearing.
+                if (enabled && rotationDegrees.isFinite()) {
+                    val normalized = (rotationDegrees.toDouble() % 360.0 + 360.0) % 360.0
+                    stateDescription = "Поворот карты: ${normalized.roundToInt() % 360}°"
+                }
+            },
         shape = CircleShape,
         color = MaterialTheme.colorScheme.surface.copy(alpha = 0.90f),
         shadowElevation = 2.dp
