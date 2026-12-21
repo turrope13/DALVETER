@@ -5,6 +5,7 @@ import android.content.Context
 import android.location.Location
 import android.location.LocationManager
 import android.location.LocationManager.GPS_PROVIDER
+import android.os.Looper
 import android.os.SystemClock
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.semantics.SemanticsActions
@@ -16,8 +17,10 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
+import androidx.lifecycle.Lifecycle
 import java.util.concurrent.atomic.AtomicReference
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -26,6 +29,8 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import org.robolectric.annotation.LooperMode
+import ru.dikora.app.data.GpsFixPolicy
 import ru.dikora.app.data.weather.WeatherForecast
 import ru.dikora.app.data.weather.WeatherForecastPoint
 import ru.dikora.app.data.weather.WeatherLoadResult
@@ -41,6 +46,7 @@ import ru.dikora.app.ui.theme.DikoraTheme
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], qualifiers = "w390dp-h844dp-mdpi")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
+@LooperMode(LooperMode.Mode.PAUSED)
 class WeatherGpsFavoriteSelectionUiTest {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
 
@@ -48,7 +54,7 @@ class WeatherGpsFavoriteSelectionUiTest {
     @Suppress("DEPRECATION") // Shadow listener count is a readiness/cleanup barrier.
     fun lateValidFixDoesNotReplaceNewerExplicitFavoriteAndItsCachedForecast() {
         val diagnostic = WeatherGpsMilestones()
-        val app = diagnostic.at(WeatherGpsStage.ACTIVITY) { compose.activity.application }
+        val (activity, app) = diagnostic.at(WeatherGpsStage.ACTIVITY) { compose.activity.let { it to it.application } }
         val gps = diagnostic.at(WeatherGpsStage.GPS_SETUP) {
             val manager = shadowOf(app.getSystemService(Context.LOCATION_SERVICE) as LocationManager)
             shadowOf(app).grantPermissions(ACCESS_FINE_LOCATION)
@@ -94,12 +100,17 @@ class WeatherGpsFavoriteSelectionUiTest {
         val favoriteCache = hasText("fixture-cache-favorite", substring = true)
 
         diagnostic.at(WeatherGpsStage.PREVIOUS_CACHE) { await(previousCache) }
-        diagnostic.at(WeatherGpsStage.REQUEST_CLICK) {
-            compose.onNode(request).assertIsEnabled().performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
+        val requestNotBefore = diagnostic.at(WeatherGpsStage.REQUEST_CLICK) {
+            val button = compose.onNode(request).assertIsEnabled().performScrollTo()
+            val before = SystemClock.elapsedRealtimeNanos()
+            button.performSemanticsAction(SemanticsActions.OnClick)
+            before
         }
-        diagnostic.at(WeatherGpsStage.LISTENER_READY) {
+        val originalListener = diagnostic.at(WeatherGpsStage.LISTENER_READY) {
             compose.waitUntil(10_000L) { gps.getLocationUpdateListeners(GPS_PROVIDER).size == 1 }
+            gps.getLocationUpdateListeners(GPS_PROVIDER).single()
         }
+        val listenerReadyAt = SystemClock.elapsedRealtimeNanos()
         diagnostic.at(WeatherGpsStage.MENU_OPEN) {
             compose.onNode(previousPlace).assertIsEnabled().performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
         }
@@ -114,18 +125,39 @@ class WeatherGpsFavoriteSelectionUiTest {
         diagnostic.at(WeatherGpsStage.PRE_B_FAVORITE) { assertTrue(selected.isFavorite) }
         diagnostic.at(WeatherGpsStage.PRE_B_RECENCY) { assertTrue(selected.lastUsedAt > previous.lastUsedAt) }
         diagnostic.at(WeatherGpsStage.PRE_LOCATION_COUNT) { assertEquals(2, state.get().locations.size) }
-        diagnostic.at(WeatherGpsStage.PRE_LISTENER_COUNT) {
-            assertEquals(1, gps.getLocationUpdateListeners(GPS_PROVIDER).size)
+        diagnostic.at(WeatherGpsStage.PRE_FIX_STARTED) {
+            assertTrue(activity.lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED))
         }
+        val listenerBeforeFix = diagnostic.at(WeatherGpsStage.PRE_LISTENER_COUNT) {
+            val listeners = gps.getLocationUpdateListeners(GPS_PROVIDER)
+            assertEquals(1, listeners.size)
+            listeners.single()
+        }
+        diagnostic.at(WeatherGpsStage.PRE_LISTENER_IDENTITY) { assertSame(originalListener, listenerBeforeFix) }
 
-        diagnostic.at(WeatherGpsStage.FIX_DELIVER) {
+        val fixElapsedNanos = diagnostic.at(WeatherGpsStage.FIX_DELIVER) {
+            val elapsed = SystemClock.elapsedRealtimeNanos()
             gps.simulateLocation(Location(GPS_PROVIDER).apply {
                 latitude = 0.0
                 longitude = -31.0
                 accuracy = 8f
-                elapsedRealtimeNanos = SystemClock.elapsedRealtimeNanos()
+                elapsedRealtimeNanos = elapsed
                 time = System.currentTimeMillis()
             })
+            elapsed
+        }
+        diagnostic.at(WeatherGpsStage.MAIN_DUE_DRAIN) {
+            // Run messages due now without advancing Android time to a future GPS timeout.
+            shadowOf(Looper.getMainLooper()).idle()
+        }
+        diagnostic.at(WeatherGpsStage.MAIN_DUE_WINDOW) {
+            // Bound the timing of the injection and drain, not whether a listener received the fix.
+            val drainedAt = SystemClock.elapsedRealtimeNanos()
+            assertTrue(
+                requestNotBefore >= 0L && requestNotBefore <= listenerReadyAt &&
+                    listenerReadyAt <= fixElapsedNanos && fixElapsedNanos <= drainedAt &&
+                    drainedAt - requestNotBefore < GpsFixPolicy.REQUEST_TIMEOUT_MILLIS * 1_000_000L
+            )
         }
         // Requiring the actual stored fix prevents a false green from permission loss, timeout or a rejected sample.
         diagnostic.at(WeatherGpsStage.C_STORED) {
@@ -161,7 +193,8 @@ class WeatherGpsFavoriteSelectionUiTest {
 private enum class WeatherGpsStage {
     START, ACTIVITY, GPS_SETUP, REPOSITORY, CONTENT, PREVIOUS_CACHE, REQUEST_CLICK, LISTENER_READY,
     MENU_OPEN, MENU_B_PRESENT, MENU_B_CLICK, PRE_B_CACHE, PRE_A_CACHE_ABSENT, PRE_B_ROW,
-    PRE_B_FAVORITE, PRE_B_RECENCY, PRE_LOCATION_COUNT, PRE_LISTENER_COUNT, FIX_DELIVER, C_STORED,
+    PRE_B_FAVORITE, PRE_B_RECENCY, PRE_LOCATION_COUNT, PRE_FIX_STARTED, PRE_LISTENER_COUNT,
+    PRE_LISTENER_IDENTITY, FIX_DELIVER, MAIN_DUE_DRAIN, MAIN_DUE_WINDOW, C_STORED,
     POST_REQUEST_PRESENT, POST_REQUEST_ENABLED, POST_LISTENER_CLEARED, POST_CACHES_UNCHANGED,
     POST_B_ROW_UNCHANGED, FINAL_B_QUERY, FINAL_B_MISSING, FINAL_B_MULTIPLE, FINAL_B_UNIQUE,
     FINAL_B_CACHE, FINAL_A_CACHE_ABSENT, FINAL_CURRENT_ABSENT
