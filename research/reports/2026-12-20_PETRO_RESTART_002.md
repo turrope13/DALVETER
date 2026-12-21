@@ -208,3 +208,14 @@ Six built-in lanes resumed for weather callback/acceptance, exact journal UI, CI
 Independent full discovery cross-check reproduced the two source ledger digests. Static SDK expansion predicts 1,819 descriptions: 731 plain, API 26=4, API 27=1, API 34=1080, API 35=3. This is a hypothesis, not a discovery/run result. Gradle 8.9 JUnit dry-run enumerates leaves as skipped/ignored; it can also emit initialization errors. Require exact class/method + SDK, no unknown/initializer leaf or omitted Java class, and never count this stage as executed. Runtime device JAR loading is separate from discovery; missing discovery prerequisites still block, do not relax. Real full JVM needs all 4 JARs; no full discovery, downloads or tests launched in this cycle.
 
 [Weather due-main-queue diagnostic](https://github.com/turrope13/DALVETER/commit/f6ca2907a1f42ec405a418889d90ab0a8939387d) is detached test-only. It preserves one synthetic GPS sample and real storage/favorite checks; rechecks the one original listener identity, STARTED lifecycle and bounds for the original monotonic acceptance window. PAUSED shadow runs only already-ready main tasks once, not advance-to-end. New finite phase pairs require separate reviewed controller. Kotlin/compile/Robolectric NOT_RUN, no product change. Pending journal CI is serial; no weather repeat started. Looper drain itself cannot prove callback, acceptance or persistence.
+
+### Exact completed-outing edit result, 2026-12-21 (MSK)
+
+[Run 50711660966 / job 156483307005](https://github.com/turrope13/DALVETER-test-builds/actions/runs/50711660966/job/156483307005), attempt 1, one job, controller `c42626968874e292ff0c6422eb753e4059a2251a`; test-only app `ed6ac46e43068ebc7a37b7758b52e9c49e7ffae8`, tree `b1e7f3f1087481cfc71dc1f7d9c8b3654a2f0249`. Job 05:04:20–05:13:39 MSK. All seven prerequisite steps succeeded, including real compilation. All three collection points confirmed the exact clean checked-out tree, without APK/AAB. Offline Gradle exit 1; fresh exact suite XML SHA-256 `7751ccba26ce606737ba00916ec8e38099059231956f58dc42abb83938b6cdc7`.
+
+| Robolectric API 34 (Native) | Exact result |
+| --- | --- |
+| `changedStartAfterEndShowsInlineErrorAndAllowsSavingAtEnd` | FAIL, unclassified |
+| `legacyInvertedIntervalAllowsSavingNoteWithoutChangingStart` | FAIL, unclassified |
+
+0 PASS, 2 FAIL, 0 ERROR, 0 SKIP. No recognized `failure_phase` was emitted; specifically no `SAVE_ENABLED_AFTER_INVALID_START_ACCEPTED`. This does not establish a date-guard defect or a failure to save a legacy note, nor prove correctness. Before a production change, isolate each test at a bounded phase with independently reviewed evidence for dialog/fixture, accepted values and save action. No new run, product change, Android device test or full regression from this observer.
