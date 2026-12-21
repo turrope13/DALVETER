@@ -1,0 +1,289 @@
+{
+  "schema": "dalveter.home-quick-functional-24.v1",
+  "state": "design_only_not_wired",
+  "parentApp": {
+    "sha": "050aa60761b6c4a0dd88ee9d63c34451b50f6c02",
+    "tree": "1dc79bbe8f3d5924cb42fc53190683f19c711e07"
+  },
+  "canvas": {
+    "viewBox": [
+      0,
+      0,
+      24,
+      24
+    ],
+    "intendedIconDp": 24,
+    "defaultStrokeUnits": 1.8,
+    "color": "currentColor",
+    "background": "transparent"
+  },
+  "scope": "Optional monochrome functional assets for compact Home controls. Keep the existing 36dp decorative WebP set, all labels, routes, touch targets and production UI unchanged.",
+  "authorship": "New hand-authored vector geometry for DALVETER. No imported icon paths, logos, trademarks, graphic libraries or generated raster assets.",
+  "existingInventory": {
+    "originalDecorativeSource": "https://github.com/turrope13/DALVETER/blob/050aa60761b6c4a0dd88ee9d63c34451b50f6c02/research/DALVETER_TRAIL_ICONS_PROVENANCE.md",
+    "decorativeAssets": [
+      "dv_trail3d_map.webp",
+      "dv_trail3d_weather.webp",
+      "dv_trail3d_field.webp"
+    ],
+    "currentShortcutUsage": "https://github.com/turrope13/DALVETER/blob/050aa60761b6c4a0dd88ee9d63c34451b50f6c02/app/src/main/java/ru/dikora/app/ui/screens/Screens.kt#L668-L674",
+    "renderer": "https://github.com/turrope13/DALVETER/blob/050aa60761b6c4a0dd88ee9d63c34451b50f6c02/app/src/main/java/ru/dikora/app/ui/screens/Screens.kt#L2474-L2493",
+    "comparableExistingVectors": "The Android drawable inventory has discrete 24dp local map/bag/weather metrics and Tabler/Phosphor imports; none forms this separate original functional Home trio in the inspected snapshot.",
+    "olderDesign": "91c34c0 has original inline glyphs for full-screen prototypes; 528c711's icon prototypes are decorative WebP and do not form the functional trio."
+  },
+  "assets": {
+    "home-map.svg": {
+      "homeLabel": "Карта",
+      "motif": "Asymmetrically folded sheet with a separate waypoint.",
+      "target": "home-primary-map",
+      "paletteRoles": [
+        "onPrimaryContainer",
+        "primaryContainer"
+      ],
+      "bytes": 545,
+      "sha256": "67b91dda7792176fa5ef163965c39bd95c5fdc8a86e990612fcd85e3ef430332",
+      "appearance": {
+        "light": {
+          "foreground": "#1F3D2E",
+          "background": "#DCEAD9",
+          "opaqueContrast": 9.525,
+          "rasters": {
+            "24": {
+              "alphaBounds": [
+                2,
+                3,
+                22,
+                21
+              ],
+              "minimumTransparentEdgePx": 2,
+              "fullyOpaquePixels": 67,
+              "minimumOpaqueRasterContrast": 9.525,
+              "inkCoverage": 0.2578
+            },
+            "48": {
+              "alphaBounds": [
+                5,
+                6,
+                43,
+                42
+              ],
+              "minimumTransparentEdgePx": 5,
+              "fullyOpaquePixels": 401,
+              "minimumOpaqueRasterContrast": 9.525,
+              "inkCoverage": 0.2582
+            }
+          }
+        },
+        "dark": {
+          "foreground": "#D4EED8",
+          "background": "#1C3A2A",
+          "opaqueContrast": 10.083,
+          "rasters": {
+            "24": {
+              "alphaBounds": [
+                2,
+                3,
+                22,
+                21
+              ],
+              "minimumTransparentEdgePx": 2,
+              "fullyOpaquePixels": 67,
+              "minimumOpaqueRasterContrast": 10.083,
+              "inkCoverage": 0.2578
+            },
+            "48": {
+              "alphaBounds": [
+                5,
+                6,
+                43,
+                42
+              ],
+              "minimumTransparentEdgePx": 5,
+              "fullyOpaquePixels": 401,
+              "minimumOpaqueRasterContrast": 10.083,
+              "inkCoverage": 0.2582
+            }
+          }
+        }
+      },
+      "sameAlphaInBothThemes": true
+    },
+    "home-weather.svg": {
+      "homeLabel": "Погода",
+      "motif": "Cloud plus partly visible sun for the weather destination, not a condition reading.",
+      "target": "home-primary-weather",
+      "paletteRoles": [
+        "primary",
+        "surface"
+      ],
+      "bytes": 800,
+      "sha256": "cfe6f363a7417985a518c75e86ec40c61c2940267b17f8e2975abe3a35abddef",
+      "appearance": {
+        "light": {
+          "foreground": "#1F3D2E",
+          "background": "#FFFCF6",
+          "opaqueContrast": 11.617,
+          "rasters": {
+            "24": {
+              "alphaBounds": [
+                1,
+                1,
+                23,
+                21
+              ],
+              "minimumTransparentEdgePx": 1,
+              "fullyOpaquePixels": 43,
+              "minimumOpaqueRasterContrast": 11.617,
+              "inkCoverage": 0.2003
+            },
+            "48": {
+              "alphaBounds": [
+                3,
+                2,
+                45,
+                41
+              ],
+              "minimumTransparentEdgePx": 2,
+              "fullyOpaquePixels": 319,
+              "minimumOpaqueRasterContrast": 11.617,
+              "inkCoverage": 0.2036
+            }
+          }
+        },
+        "dark": {
+          "foreground": "#D9C9B0",
+          "background": "#192D23",
+          "opaqueContrast": 8.975,
+          "rasters": {
+            "24": {
+              "alphaBounds": [
+                1,
+                1,
+                23,
+                21
+              ],
+              "minimumTransparentEdgePx": 1,
+              "fullyOpaquePixels": 43,
+              "minimumOpaqueRasterContrast": 8.975,
+              "inkCoverage": 0.2003
+            },
+            "48": {
+              "alphaBounds": [
+                3,
+                2,
+                45,
+                41
+              ],
+              "minimumTransparentEdgePx": 2,
+              "fullyOpaquePixels": 319,
+              "minimumOpaqueRasterContrast": 8.975,
+              "inkCoverage": 0.2036
+            }
+          }
+        }
+      },
+      "sameAlphaInBothThemes": true
+    },
+    "home-expedition.svg": {
+      "homeLabel": "Полевой режим",
+      "motif": "Filled expedition pennant on a low ridge; no track recording, GPS or safety state.",
+      "target": "home-primary-field",
+      "paletteRoles": [
+        "primary",
+        "surface"
+      ],
+      "bytes": 647,
+      "sha256": "ef533879cebf0ba169389106c6acaef91371eb9046e2a5055314a7668fffbd12",
+      "appearance": {
+        "light": {
+          "foreground": "#1F3D2E",
+          "background": "#FFFCF6",
+          "opaqueContrast": 11.617,
+          "rasters": {
+            "24": {
+              "alphaBounds": [
+                2,
+                3,
+                22,
+                21
+              ],
+              "minimumTransparentEdgePx": 2,
+              "fullyOpaquePixels": 53,
+              "minimumOpaqueRasterContrast": 11.617,
+              "inkCoverage": 0.1794
+            },
+            "48": {
+              "alphaBounds": [
+                4,
+                6,
+                44,
+                42
+              ],
+              "minimumTransparentEdgePx": 4,
+              "fullyOpaquePixels": 312,
+              "minimumOpaqueRasterContrast": 11.617,
+              "inkCoverage": 0.1784
+            }
+          }
+        },
+        "dark": {
+          "foreground": "#D9C9B0",
+          "background": "#192D23",
+          "opaqueContrast": 8.975,
+          "rasters": {
+            "24": {
+              "alphaBounds": [
+                2,
+                3,
+                22,
+                21
+              ],
+              "minimumTransparentEdgePx": 2,
+              "fullyOpaquePixels": 53,
+              "minimumOpaqueRasterContrast": 8.975,
+              "inkCoverage": 0.1794
+            },
+            "48": {
+              "alphaBounds": [
+                4,
+                6,
+                44,
+                42
+              ],
+              "minimumTransparentEdgePx": 4,
+              "fullyOpaquePixels": 312,
+              "minimumOpaqueRasterContrast": 8.953,
+              "inkCoverage": 0.1784
+            }
+          }
+        }
+      },
+      "sameAlphaInBothThemes": true
+    }
+  },
+  "verification": {
+    "result": "12/12 asset renders; 3/3 SVG structure checks; 6/6 opaque palette checks.",
+    "renderer": "Inkscape 1.4 (e7c3feb100) to transparent PNG; Pillow 13.0.0 alpha and pixel inspection",
+    "sizesPx": [
+      24,
+      48
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "procedure": "Apply the named surface/tint pair by changing the SVG root currentColor for the test only. Export the unchanged geometry at each square pixel size. Check for transparent margins, equivalent light/dark alpha planes and an opaque foreground; calculate WCAG relative luminance contrast for the opaque tint and inspect the rasterized silhouette.",
+    "alphaBounds": "[left, top, right-exclusive, bottom-exclusive] in the raster pixel grid.",
+    "inkCoverage": "Sum of normalized pixel alphas divided by canvas area; not a perceptual rating.",
+    "observed": "At 24px the sheet/waypoint, cloud/sun and flag/ridge remain visually distinct in both sampled palettes. At least one transparent edge pixel remains on all sides. No pixels or strokes clip.",
+    "minTestedOpaqueContrast": 8.953,
+    "contrastReference": {
+      "formula": "relative sRGB luminance ratio, (Llighter + .05)/(Ldarker + .05)",
+      "referenceRatio": 3,
+      "source": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html"
+    },
+    "themeSource": "https://github.com/turrope13/DALVETER/blob/050aa60761b6c4a0dd88ee9d63c34451b50f6c02/app/src/main/java/ru/dikora/app/ui/theme/DikoraTheme.kt#L18-L66",
+    "limitations": "Asset preview only, not an app screenshot or an accessibility conformance result. Antialias edge pixels are intentionally excluded from the opaque-color check. Android VectorDrawable conversion, Compose rendering, touch, focus, device 200% text and TalkBack have not been tested."
+  },
+  "integrationNotes": "Design SVG only. In any future UI with a visible Russian label, the icon should be decorative to accessibility (no duplicate content description). Preserve the labeled target and affordance; tint from the existing theme. Do not copy test colors into the drawable or repurpose marks as live state."
+}

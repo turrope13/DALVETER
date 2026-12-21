@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-labelledby="map-title map-desc">
+  <title id="map-title">Карта</title>
+  <desc id="map-desc">Сложенный лист карты с отдельной отмеченной точкой.</desc>
+  <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3.5 7 9.9 4.15l10.6 3.2v12.5l-10.6-3.2-6.4 2.85Z M9.9 4.15v12.5"/>
+    <circle cx="15.45" cy="12.2" r="1.85"/>
+  </g>
+</svg>
