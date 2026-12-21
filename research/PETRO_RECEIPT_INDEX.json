@@ -1,0 +1,96 @@
+{
+  "schema": "dalveter_receipt_index_v1",
+  "entries": [
+    {
+      "id": "050-clean-offline-compile",
+      "app_sha": "050aa60761b6c4a0dd88ee9d63c34451b50f6c02",
+      "tree_sha": "1dc79bbe8f3d5924cb42fc53190683f19c711e07",
+      "variant": "debug_compile",
+      "scope": "clean_cached_offline_compile_no_test_no_package",
+      "report": {
+        "commit": "e921f4e99bf9e0ef3f6696792d4085eca8ec290a",
+        "path": "research/reports/2026-12-21_PETRO_CI_CLEAN_OFFLINE_050AA607.md"
+      }
+    },
+    {
+      "id": "9de-targeted37",
+      "app_sha": "9de4f16bb925a9ef0a43f1774e86a9a7c54efe54",
+      "tree_sha": "9e93e7e40ee20462507ee5eb587ed5dbbcf41f25",
+      "variant": "debug_native_disabled",
+      "scope": "targeted_37_jvm_compose_no_full_regression",
+      "report": {
+        "commit": "0c64a7669f823ea5a54f13d56dae515c8195fcba",
+        "path": "research/reports/2026-12-21_PETRO_COMBINED_37_9DE4F16.md"
+      },
+      "source_ref_hint": "petro/candidate-20261221-targeted37"
+    },
+    {
+      "id": "9de-native-arm64",
+      "app_sha": "9de4f16bb925a9ef0a43f1774e86a9a7c54efe54",
+      "tree_sha": "9e93e7e40ee20462507ee5eb587ed5dbbcf41f25",
+      "variant": "debug_arm64",
+      "scope": "native_elf_only_no_package",
+      "report": {
+        "commit": "7928c897c576696a749fb7b6363b46944afca223",
+        "path": "research/reports/2026-12-21_PETRO_COMBINED_NATIVE_9DE4F16.md"
+      },
+      "source_ref_hint": "petro/candidate-20261221-targeted37"
+    },
+    {
+      "id": "9de-private-debug-apk",
+      "app_sha": "9de4f16bb925a9ef0a43f1774e86a9a7c54efe54",
+      "tree_sha": "9e93e7e40ee20462507ee5eb587ed5dbbcf41f25",
+      "variant": "debug_arm64",
+      "scope": "created_signed_static_no_device",
+      "report": {
+        "commit": "b8108dbbda195795c11e79061a3e4cec540761d1",
+        "path": "research/reports/2026-12-21_PETRO_PRIVATE_ARM64_DEBUG_APK_9DE4F16.md"
+      },
+      "source_ref_hint": "petro/candidate-20261221-targeted37",
+      "artifact": {
+        "access": "PRIVATE",
+        "availability_after_restart": "UNVERIFIED",
+        "bytes": 50406205,
+        "sha256": "95379fa26708118b5f1c53ee7866d492cd5e1fa24704518af7ab7ea0084beb82"
+      }
+    },
+    {
+      "id": "9de-release-inputs",
+      "app_sha": "9de4f16bb925a9ef0a43f1774e86a9a7c54efe54",
+      "tree_sha": "9e93e7e40ee20462507ee5eb587ed5dbbcf41f25",
+      "variant": "release_inputs",
+      "scope": "merged_manifest_and_302_assets_no_dex_package_or_sign",
+      "report": {
+        "commit": "fef45e2c672794ad60a3f6d1823c364f35afe54f",
+        "path": "research/reports/2026-12-21_PETRO_RELEASE_INPUTS_9DE4F16.md"
+      },
+      "source_ref_hint": "petro/candidate-20261221-targeted37",
+      "hashes": {
+        "merged_manifest_sha256": "dc5c69f4adb5de83b85582860be49d2b330f05df64586936103b0aa0659c78f5",
+        "merged_assets_canonical_sha256": "a01176fd2b830174c9ab20d6462d7893185e7fffc662bc45bafcc570cc3dbff8"
+      }
+    },
+    {
+      "id": "98-weather-four",
+      "app_sha": "98fac103c4dadebbeb06f63fc2366d756ccada15",
+      "tree_sha": "1b4e8c68e103b974d3913ca8d0682c6ffcc5bd48",
+      "variant": "debug_native_disabled",
+      "scope": "four_scoped_gps_weather_tests_nonintegrated",
+      "report": {
+        "commit": "197de20e4ea7a6c5c408ce895fa329f60397eb2e",
+        "path": "research/reports/2026-12-21_PETRO_WEATHER_GPS_LATE_GREEN.md"
+      }
+    },
+    {
+      "id": "f0c-attached-source-red",
+      "app_sha": "f0c388db12ae4c9511c31fa4914db1065c37af36",
+      "tree_sha": "787c4f6e0b9b59abec7d3dbf8b0864928d5c1ddd",
+      "variant": "debug_robolectric_native_graphics",
+      "scope": "observed_expected_red_attached_source_no_road_pixels",
+      "report": {
+        "commit": "97f616eff0cb9547ac02eaa351c31181e27cb696",
+        "path": "research/reports/2026-12-21_PETRO_MAP_LAYERS_ATTACHED_RED.md"
+      }
+    }
+  ]
+}

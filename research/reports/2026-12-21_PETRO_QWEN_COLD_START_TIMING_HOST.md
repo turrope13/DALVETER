@@ -1,0 +1,7 @@
+# Qwen opt-in cold-start timing — exact isolated JVM evidence
+
+Candidate 0e5a5c7233b93835bed28b53298dfe948174eb80, tree 8ee2bd6a2ec2d88b7fa8f105f1c631d4430f349d, sole parent c71a3b3. Three paths only: `AiProviderArchitecture.kt`, new `QwenColdStartTiming.kt`, new `QwenColdStartTimingTest.kt`. App wiring independent static review: only explicitly opted-in calls allocate timing; normal streaming passes null and executes the original readiness and native load blocks once. The existing cancellation/error flow, model integrity, prompts, sampling and cleanup remain unchanged. No metrics log, upload or text. The attempted JNI LOAD_CALL may include overhead besides model I/O. It is not time-to-first-token.
+
+Independently fetched and verified exact blobs `687f85478687df32ce257acbc787b00fe3c59687` and `3118eeedb076f7042b49f3470445eadcb3d7c596`; compiled these two files using cached official Kotlin 2.0.21 K2JVMCompiler on JDK 17. Real JUnit 4.13.2 run: **7 PASS, 0 FAIL, 0 SKIP**, exit 0 (0.028s), fake monotonic clock and closures only. No Gradle/whole app/JNI/model/Android ran for this receipt.
+
+Historical ~144.8s was the entire x86_64 emulator flow and the answer failed the factual gate. It is not model-load time. Do not claim improved speed or correctness. Next: exact whole app no-package compile, then authorized actual ARM64 run with verified weights and private numeric metrics only. No model or binary was stored here.

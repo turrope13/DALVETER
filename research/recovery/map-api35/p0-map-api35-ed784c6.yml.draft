@@ -1,0 +1,726 @@
+name: Manual promotion only - isolated API35 map tap
+on:
+  push:
+    branches: [p0-map-api35-ed784c6-reviewed]
+    paths: ['.github/workflows/p0-map-api35-ed784c6.yml']
+permissions: {}
+concurrency:
+  group: p0-map-api35-ed784c6
+  cancel-in-progress: false
+jobs:
+  map:
+    if: github.repository_id == '1503109573' && github.event.repository.private == false && github.run_attempt == 1 && github.ref == 'refs/heads/p0-map-api35-ed784c6-reviewed'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - name: Verify the fixed public tree, no preexisting APK/AAB, and preinstalled Android and Java
+        id: prepare
+        shell: bash
+        run: |
+          set -euo pipefail
+          w=$(mktemp -d /tmp/dv-api35.XXXXXXXX)
+          test "${RUNNER_DEBUG:-0}" != 1
+          chmod 755 "$w"
+          echo "P0=$w" >> "$GITHUB_ENV"
+          cat >"$w/integrity" <<'SH'
+          #!/bin/bash
+          set -uo pipefail
+          phase=$1
+          case "$phase" in before|pre-offline|after) ;; *) exit 2 ;; esac
+          w=$(dirname "$0")
+          sha=ed784c6ff2164fb2b71a389e2204cfd53e230801
+          tree=4a2e583671a9b3407c4368a3b648363f27bba661
+          head_ok=UNAVAILABLE
+          tree_ok=UNAVAILABLE
+          tracked_ok=UNAVAILABLE
+          if id mapjvm >/dev/null 2>&1 && [[ -d "$w/src" && -d "$w/meta.git" ]]; then
+            g=(sudo /usr/bin/setpriv --reuid=mapjvm --regid=mapjvm --init-groups --no-new-privs /usr/bin/env -i PATH=/usr/bin:/bin HOME=/home/mapjvm GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_OPTIONAL_LOCKS=0 /usr/bin/git --no-optional-locks --git-dir="$w/meta.git" --work-tree="$w/src" -c safe.directory="$w/src" -c core.fsmonitor=false -c core.hooksPath=/dev/null)
+            if actual=$("${g[@]}" rev-parse --verify HEAD 2>/dev/null); then
+              if [[ "$actual" == "$sha" ]]; then head_ok=YES; else head_ok=NO; fi
+            fi
+            if actual=$("${g[@]}" rev-parse --verify 'HEAD^{tree}' 2>/dev/null); then
+              if [[ "$actual" == "$tree" ]]; then tree_ok=YES; else tree_ok=NO; fi
+            fi
+            if [[ -e "$w/src/local.properties" || -L "$w/src/local.properties" ]]; then
+              tracked_ok=NO
+            elif actual=$("${g[@]}" status --porcelain=v1 --untracked-files=all 2>/dev/null); then
+              if [[ -z "$actual" ]]; then tracked_ok=YES; else tracked_ok=NO; fi
+            fi
+          fi
+          echo "integrity_phase=$phase head_exact=$head_ok tree_exact=$tree_ok tracked_clean=$tracked_ok"
+          if [[ "$head_ok" == YES && "$tree_ok" == YES ]]; then echo "source=$sha tree=$tree"; fi
+          packages=UNAVAILABLE
+          if result=$(sudo /usr/bin/python3 -I - "$w" /home/mapjvm 2>/dev/null <<'PY'
+          import os, sys
+          def fail(err):
+              raise err
+          count=0
+          for root in sys.argv[1:]:
+              if not os.path.exists(root):
+                  continue
+              if os.path.islink(root) or not os.path.isdir(root):
+                  raise SystemExit(2)
+              for _, dirs, files in os.walk(root, onerror=fail, followlinks=False):
+                  count+=sum(x.lower().endswith((".apk",".aab")) for x in files+dirs)
+          print(count)
+          PY
+          ); then
+            if [[ "$result" =~ ^[0-9]+$ ]]; then packages=$result; fi
+          fi
+          echo "integrity_phase=$phase apk_aab_count=$packages scope=isolated_work_and_gradle_home"
+          [[ "$head_ok" == YES && "$tree_ok" == YES && "$tracked_ok" == YES && "$packages" == 0 ]]
+          SH
+          chmod 755 "$w/integrity"
+          sudo useradd -m -s /usr/sbin/nologin mapjvm
+          touch "$w/created-mapjvm"
+          sudo chmod 700 /home/mapjvm
+          sha=ed784c6ff2164fb2b71a389e2204cfd53e230801
+          mkdir "$w/src"
+          git init -q --bare "$w/meta.git"
+          env -i PATH=/usr/bin:/bin GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_TERMINAL_PROMPT=0 git --git-dir="$w/meta.git" -c credential.helper= -c http.followRedirects=false fetch -q --no-tags --depth=1 https://github.com/turrope13/DALVETER.git "$sha"
+          git --git-dir="$w/meta.git" --work-tree="$w/src" -c core.hooksPath=/dev/null checkout -q --detach FETCH_HEAD
+          chmod -R a-w,go+rX "$w/meta.git"
+          sudo chown -hR mapjvm:mapjvm "$w/src"
+          "$w/integrity" before
+          touch "$w/integrity-before-ok"
+          test ! -e "$w/src/app/build/test-results"
+          test -x "$JAVA_HOME_17_X64/bin/javac"
+          "$JAVA_HOME_17_X64/bin/javac" -version | grep -E '^javac 17([.]|$)'
+          test -s "$ANDROID_HOME/platforms/android-35/android.jar"
+          test -x "$ANDROID_HOME/build-tools/34.0.0/aapt2"
+          "$ANDROID_HOME/build-tools/34.0.0/aapt2" version
+          echo "sdk_compile=35 build_tools=34.0.0"
+      - name: Verify the official Gradle 8.9 archive
+        id: inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$P0"
+          python3 - <<'PY'
+          import urllib.request as u, urllib.parse as p, shutil
+          class Guard(u.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):
+                  t=p.urlsplit(newurl)
+                  if t.scheme!="https" or t.hostname!="release-assets.githubusercontent.com" or t.port not in (443,None) or t.username or t.password:
+                      raise RuntimeError("unapproved_gradle_redirect")
+                  return super().redirect_request(req,fp,code,msg,headers,newurl)
+          url="https://github.com/gradle/gradle-distributions/releases/download/v8.9.0/gradle-8.9-bin.zip"
+          try:
+              with u.build_opener(u.ProxyHandler({}),Guard()).open(url,timeout=60) as r,open("gradle.zip","xb") as f: shutil.copyfileobj(r,f)
+          except Exception:
+              raise SystemExit("gradle_distribution_download_failed")
+          PY
+          echo 'd725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab  gradle.zip' | sha256sum -c
+          unzip -q gradle.zip
+      - name: Limit the dependency bootstrap to official HTTPS repositories
+        id: network
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$P0"
+          # Bootstrap runs as a dedicated uid with no inherited cloud/Actions credentials.
+          # Only loopback (Gradle workers + this allowlisted proxy) is reachable by that uid.
+          uid=$(id -u mapjvm)
+          sudo iptables -I OUTPUT 1 -m owner --uid-owner "$uid" ! -o lo -j REJECT
+          sudo ip6tables -I OUTPUT 1 -m owner --uid-owner "$uid" ! -o lo -j REJECT
+          cat > proxy.py <<'PY'
+          import select,socket,socketserver,threading
+          ok={"dl.google.com","maven.google.com","repo.maven.apache.org","plugins.gradle.org","plugins-artifacts.gradle.org","maven-central.storage-download.googleapis.com"}
+          reported=set()
+          report_lock=threading.Lock()
+          class H(socketserver.StreamRequestHandler):
+              rbufsize=0
+              def handle(self):
+                  req=self.rfile.readline(512).split()
+                  if len(req)!=3 or req[0]!=b"CONNECT": return
+                  host,sep,port=req[1].decode("ascii").partition(":")
+                  if host not in ok or port!="443" or not sep: return
+                  for i in range(32):
+                      if self.rfile.readline(8192)==b"\r\n": break
+                  else: return
+                  with socket.create_connection((host,443),20) as up:
+                      up.settimeout(None)
+                      with report_lock:
+                          if host not in reported:
+                              print("repository_route="+host,flush=True)
+                              reported.add(host)
+                      self.wfile.write(b"HTTP/1.1 200 Connection established\r\n\r\n")
+                      sockets=[self.connection,up]
+                      while True:
+                          ready,_,_=select.select(sockets,[],[],120)
+                          if not ready: return
+                          for s in ready:
+                              data=s.recv(65536)
+                              if not data: return
+                              (up if s is self.connection else self.connection).sendall(data)
+          class Server(socketserver.ThreadingTCPServer):
+              daemon_threads=True
+              def handle_error(self,*args): pass
+          with Server(("127.0.0.1",0),H) as server:
+              with open("port","x") as f: print(server.server_address[1],file=f)
+              server.serve_forever()
+          PY
+          python3 proxy.py >"$P0/repository-routes.log" 2>/dev/null &
+          for _ in {1..50}; do test -s port && break; sleep .1; done
+          test -s port
+          cat > sdks.gradle <<'GROOVY'
+          import org.gradle.api.tasks.testing.Test
+          import org.gradle.api.artifacts.repositories.MavenArtifactRepository
+          gradle.settingsEvaluated { settings ->
+              def expectedMirror = 'https://maven-central.storage-download.googleapis.com/maven2'
+              def officialGoogle = ['https://dl.google.com/dl/android/maven2', 'https://maven.google.com']
+              def repoUrls = { repos ->
+                  repos.findAll { it instanceof MavenArtifactRepository }.collect {
+                      it.url.toString().replaceAll('/+$', '')
+                  }
+              }
+              def pluginUrls = repoUrls(settings.pluginManagement.repositories)
+              def dependencyUrls = repoUrls(settings.dependencyResolutionManagement.repositories)
+              def mirror = System.getenv('DALVETER_CI_MAVEN_MIRROR') == '1' &&
+                  pluginUrls.contains(expectedMirror) && dependencyUrls.contains(expectedMirror)
+              def google = officialGoogle.any { pluginUrls.contains(it) } &&
+                  officialGoogle.any { dependencyUrls.contains(it) }
+              println("repository_config central_mirror=" + mirror + " android_google_maven=" + google)
+              if (!mirror || !google) throw new GradleException('Expected approved repository configuration not active')
+          }
+          gradle.projectsEvaluated {
+              gradle.rootProject.allprojects.each { p ->
+                  p.tasks.withType(Test).configureEach { t ->
+                      t.systemProperty('robolectric.offline', 'true')
+                      if (t.name == 'testDebugUnitTest') {
+                          t.forkEvery = 1L
+                          t.maxParallelForks = 1
+                          t.failFast = false
+                      }
+                      t.systemProperty('robolectric.dependency.dir', System.getenv('DV_ROBOLECTRIC_DIR'))
+                  }
+              }
+          }
+          GROOVY
+          cat > rungradle <<'SH'
+          #!/bin/bash
+          set -euo pipefail
+          mode=$1
+          shift
+          root=$(dirname "$0")
+          cd "$root/src"
+          g=("$root/gradle-8.9/bin/gradle" --no-daemon --no-build-cache --no-configuration-cache --no-parallel --max-workers=1 --console=plain -Pkotlin.compiler.execution.strategy=in-process -PdalveterNativeAi=false -Pandroid.builder.sdkDownload=false -I gradle/verify-no-packaging.init.gradle -I "$root/sdks.gradle")
+          envs=(env -i "PATH=$JAVA_HOME_17_X64/bin:/usr/bin:/bin" HOME=/home/mapjvm "JAVA_HOME=$JAVA_HOME_17_X64" "ANDROID_HOME=$ANDROID_HOME" "ANDROID_SDK_ROOT=$ANDROID_HOME" GRADLE_USER_HOME=/home/mapjvm/gradle DALVETER_CI_MAVEN_MIRROR=1 "DV_ROBOLECTRIC_DIR=$root/sdks" LC_ALL=C.UTF-8)
+          user=(setpriv --reuid=mapjvm --regid=mapjvm --init-groups --no-new-privs)
+          if [[ "$mode" == offline ]]; then
+            sudo unshare --net -- sh -ec 'ip link set lo up; exec "$@"' sh "${user[@]}" "${envs[@]}" "${g[@]}" --offline "$@"
+          else
+            p=$(cat "$root/port")
+            sudo "${user[@]}" "${envs[@]}" "${g[@]}" "-Dhttps.proxyHost=127.0.0.1" "-Dhttps.proxyPort=$p" "-Dhttp.proxyHost=127.0.0.1" "-Dhttp.proxyPort=$p" "$@"
+          fi
+          SH
+          chmod 755 rungradle
+      - name: Verify KVM and SDK image before the build
+        id: device_inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -c /dev/kvm
+          sudo useradd -m -s /usr/sbin/nologin mapdevice
+          touch "$P0/created-mapdevice"
+          sudo chmod 700 /home/mapdevice
+          sudo setfacl -m u:mapdevice:rw /dev/kvm
+          sudo -u mapdevice test -r /dev/kvm
+          sudo -u mapdevice test -w /dev/kvm
+          test -s "$ANDROID_HOME/platforms/android-35/android.jar"
+          test -x "$ANDROID_HOME/build-tools/34.0.0/apksigner"
+          test -x "$ANDROID_HOME/build-tools/34.0.0/aapt"
+          sdktools="$ANDROID_HOME/cmdline-tools/latest/bin"
+          test -x "$sdktools/sdkmanager"
+          test -x "$sdktools/avdmanager"
+          mkdir "$P0/sdk-manager-home"
+          # Stable channel, official SDK CLI and launcher, blank user repositories, no third-party downloads or license changes.
+          env -i HOME="$P0/sdk-manager-home" JAVA_HOME="$JAVA_HOME_17_X64" ANDROID_HOME="$ANDROID_HOME" PATH="$JAVA_HOME_17_X64/bin:/usr/bin:/bin" "$sdktools/sdkmanager" --sdk_root="$ANDROID_HOME" --channel=0 --install 'emulator' 'platform-tools' 'system-images;android-35;google_apis;x86_64' </dev/null >"$P0/sdk-install.log" 2>&1
+          test -s "$ANDROID_HOME/system-images/android-35/google_apis/x86_64/system.img"
+          p="$ANDROID_HOME/system-images/android-35/google_apis/x86_64/source.properties"
+          grep -Fqx 'AndroidVersion.ApiLevel=35' "$p"
+          grep -Fqx 'SystemImage.Abi=x86_64' "$p"
+          grep -Fqx 'SystemImage.TagId=google_apis' "$p"
+          test -x "$ANDROID_HOME/emulator/emulator"
+          test -x "$ANDROID_HOME/platform-tools/adb"
+          sudo -u mapdevice env -i HOME=/home/mapdevice PATH=/usr/bin:/bin ANDROID_HOME="$ANDROID_HOME" "$ANDROID_HOME/emulator/emulator" -accel-check >"$P0/accel.log" 2>&1
+          grep -Eiq 'KVM.*(installed and usable|is usable)' "$P0/accel.log"
+          echo 'sdk_target=35 abi=x86_64 kvm=verified'
+      - name: Populate dependencies only on the guarded package-free graph
+        id: warm
+        shell: bash
+        run: |
+          set -euo pipefail
+          # No packaging during all networked dependency work. Do not fetch a foreign cache or disable verification.
+          warm=(:app:processDebugResources :app:mergeExtDexDebug :app:mergeLibDexDebug :app:mergeProjectDexDebug :app:mergeDebugJavaResource :app:mergeDebugNativeLibs :app:compressDebugAssets)
+          "$P0/rungradle" online "${warm[@]}" --dry-run >"$P0/warm-graph.log" 2>&1
+          "$P0/rungradle" online "${warm[@]}" >"$P0/warm.log" 2>&1
+          "$P0/integrity" pre-offline
+          # Ensure the disposable build has no pre-supplied signing key.
+          sudo test ! -e /home/mapjvm/.android/debug.keystore
+          echo 'package_free_warm=verified'
+      - name: Build the only allowed debug APK inside a networkless namespace
+        id: build
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$P0/src"
+          cat > "$P0/debug-only.gradle" <<'GROOVY'
+          gradle.taskGraph.whenReady { graph ->
+              if (gradle.startParameter.taskNames != [':app:assembleDebug'] || !gradle.startParameter.offline)
+                  throw new GradleException('not_single_offline_debug_graph')
+              def approved = [':app:packageDebug', ':app:assembleDebug'] as Set
+              def pack = graph.allTasks.findAll { t ->
+                  t.name ==~ /(?i)assemble.*/ || t.class.name ==~ /.*(PackageAndroidArtifact|PackageApplication|PackageBundleTask|FinalizeBundleTask).*/ ||
+                  t.name ==~ /(?i)(package(debug|release)(androidtest)?|bundle(debug|release)|sign(debug|release)bundle)/
+              }.collect { it.path } as Set
+              if (pack != approved || graph.allTasks.any { t ->
+                  t.project.path != ':app' || t.name ==~ /(?i)(bundle(debug|release)|sign(debug|release)bundle)/ || t.name ==~ /(?i).*(release|publish|upload|androidtest|unittest|install|signingreport|connected|benchmark|externalnative|cmake).*/
+              }) throw new GradleException('out_of_scope_task')
+          }
+          GROOVY
+          g=("$P0/gradle-8.9/bin/gradle" --offline --no-daemon --no-build-cache --no-configuration-cache --no-parallel --max-workers=1 --console=plain -Pkotlin.compiler.execution.strategy=in-process -PdalveterNativeAi=false -Pandroid.builder.sdkDownload=false -I "$P0/debug-only.gradle" -I "$P0/sdks.gradle" :app:assembleDebug)
+          run_build() {
+            sudo unshare --net -- sh -ec 'ip link set lo up; exec "$@"' sh /usr/bin/setpriv --reuid=mapjvm --regid=mapjvm --init-groups --no-new-privs /usr/bin/env -i HOME=/home/mapjvm JAVA_HOME="$JAVA_HOME_17_X64" PATH="$JAVA_HOME_17_X64/bin:/usr/bin:/bin" ANDROID_HOME="$ANDROID_HOME" ANDROID_SDK_ROOT="$ANDROID_HOME" GRADLE_USER_HOME=/home/mapjvm/gradle DALVETER_CI_MAVEN_MIRROR=1 LC_ALL=C.UTF-8 "${g[@]}" "$@"
+          }
+          run_build --dry-run > "$P0/build-graph.log" 2>&1
+          run_build > "$P0/build.log" 2>&1
+          apk=app/build/outputs/apk/debug/app-debug.apk
+          sudo -u mapjvm test -s "$apk"
+          sudo -u mapjvm test ! -L "$apk"
+          sudo -u mapjvm test -f /home/mapjvm/.android/debug.keystore
+          # Only read as the unprivileged builder. Never follow a build-controlled path as root.
+          sudo -u mapjvm cat "$apk" > "$P0/pilot.apk"
+          chmod 0444 "$P0/pilot.apk"
+          bt="$ANDROID_HOME/build-tools/34.0.0"
+          "$bt/aapt" dump badging "$P0/pilot.apk" > "$P0/manifest.log" 2>&1
+          grep -q "^package: name='ru.dikora.app.acceptancepilot' " "$P0/manifest.log"
+          grep -q "^launchable-activity: name='ru.dikora.app.MainActivity' " "$P0/manifest.log"
+          grep -q "^application-debuggable" "$P0/manifest.log"
+          "$bt/apksigner" verify --print-certs "$P0/pilot.apk" > "$P0/cert.log" 2>&1
+          c=$(sudo -u mapjvm "$JAVA_HOME_17_X64/bin/keytool" -exportcert -alias androiddebugkey -keystore /home/mapjvm/.android/debug.keystore -storepass android 2>/dev/null | sha256sum | cut -d' ' -f1)
+          grep -Fxq "Signer #1 certificate SHA-256 digest: $c" "$P0/cert.log"
+          [[ "$(grep -cE '^Signer #[0-9]+ certificate SHA-256 digest:' "$P0/cert.log")" == 1 ]]
+          # Reject multiple artifacts, even under ignored build/caches. Delete the builder copy; verify integrity after deleting the runner-owned APK at cleanup.
+          sudo -u mapjvm python3 -I - "$P0/src" /home/mapjvm <<'PY'
+          import os, sys
+          roots=sys.argv[1:]
+          def fail(error): raise error
+          got=sorted(os.path.join(p,f) for root in roots for p,d,n in os.walk(root,onerror=fail,followlinks=False) for f in d+n if f.lower().endswith((".apk",".aab")))
+          assert got == [roots[0]+"/app/build/outputs/apk/debug/app-debug.apk"]
+          os.unlink(got[0])
+          PY
+          echo 'disposable_debug_manifest=verified signer=ephemeral'
+      - name: Observe the single search tap in a disposable networkless Android guest
+        id: observe
+        shell: bash
+        timeout-minutes: 14
+        run: |
+          set -euo pipefail
+          cd "$P0"
+          cat > prepare-guest.py <<'PYGUEST'
+          #!/usr/bin/env python3
+          """Prepare a fresh test guest and open Maps. No search taps, online consent, or UI artifacts."""
+          import re
+          import subprocess as sp
+          import sys
+          import time
+          import uuid
+          from xml.etree import ElementTree as ET
+          
+          PKG = "ru.dikora.app.acceptancepilot"
+          GUEST = "Продолжить как гость"
+          NAV = ("Главная", "Карта", "Знания", "План", "Профиль")
+          BASE = "Обзор · не для навигации · Natural Earth"
+          IMAGE = "Береговая линия и крупные озёра Северной Евразии"
+          
+          
+          class Block(Exception):
+              pass
+          
+          
+          def app_nodes(root):
+              return [n for n in root.iter("node") if n.get("package") == PKG and n.get("visible-to-user") != "false"]
+          
+          
+          def bounds(n):
+              m = re.fullmatch(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", n.get("bounds", ""))
+              if m:
+                  l, t, r, b = map(int, m.groups())
+                  if l < r and t < b:
+                      return l, t, r, b
+              return None
+          
+          
+          def centers(root, label):
+              parent = {child: p for p in root.iter() for child in p}
+              points = set()
+              for n in app_nodes(root):
+                  if not bounds(n) or label not in (n.get("text"), n.get("content-desc")):
+                      continue
+                  while n is not None and n.get("package") == PKG:
+                      if n.get("clickable") == "true":
+                          area = bounds(n)
+                          if n.get("enabled") == "true" and area:
+                              l, t, r, b = area
+                              points.add(((l + r) // 2, (t + b) // 2))
+                          break
+                      n = parent.get(n)
+              return points
+          
+          
+          def map_tab(root):
+              # The five bottom tabs are a Row; never choose the home shortcut with the same name.
+              points = [centers(root, name) for name in NAV]
+              if not all(points):
+                  return None
+              if any(len(part) > 8 for part in points):
+                  raise Block("nav_ambiguous")
+              hits = set()
+              for home_x, home_y in points[0]:
+                  rows = [[p for p in part if abs(p[1] - home_y) <= 2] for part in points]
+                  if all(len(row) == 1 for row in rows):
+                      xy = [row[0] for row in rows]
+                      if all(a[0] < b[0] for a, b in zip(xy, xy[1:])):
+                          hits.add(xy[1])
+              if len(hits) > 1:
+                  raise Block("nav_ambiguous")
+              return next(iter(hits), None)
+          
+          
+          def run(serial):
+              if serial != "emulator-5554":
+                  raise Block("unexpected_serial")
+          
+              def adb(*args, deadline=15):
+                  p = sp.run(["adb", "-s", serial, *args], stdout=sp.PIPE, stderr=sp.DEVNULL, timeout=deadline)
+                  if p.returncode:
+                      raise Block("adb_precondition")
+                  return p.stdout
+          
+              def dump():
+                  dest = "/data/local/tmp/dv-pre-" + uuid.uuid4().hex + ".xml"
+                  try:
+                      adb("shell", "uiautomator", "dump", dest)
+                      b = adb("exec-out", "cat", dest)
+                      if len(b) > 3_000_000:
+                          raise Block("ui_range")
+                      r = ET.fromstring(b)
+                      if r.tag != "hierarchy":
+                          raise Block("ui_format")
+                      return r
+                  finally:
+                      adb("shell", "rm", "-f", dest)
+          
+              def wait(fn, sec):
+                  until = time.monotonic() + sec
+                  while time.monotonic() < until:
+                      item = fn(dump())
+                      if item:
+                          return item
+                      time.sleep(.5)
+                  raise Block("precondition_timeout")
+          
+              def tap(xy):
+                  adb("shell", "input", "touchscreen", "tap", *map(str, xy))
+          
+              if adb("shell", "getprop", "ro.build.version.sdk").strip() != b"35":
+                  raise Block("wrong_api")
+              if not any(adb("shell", "getprop", k).strip() == b"1" for k in ("ro.boot.qemu", "ro.kernel.qemu")):
+                  raise Block("not_avd")
+              if adb("shell", "cmd", "activity", "get-current-user").strip() != b"0":
+                  raise Block("unexpected_user")
+              component = PKG + "/ru.dikora.app.MainActivity"
+              launch = adb("shell", "am", "start", "-W", "-n", component, deadline=40)
+              if not any(s.strip() == b"Status: ok" for s in launch.splitlines()):
+                  raise Block("launcher")
+              wait(lambda r: any(n.get("resource-id", "").split("/")[-1] in ("dv_welcome_scroll", "dv_welcome_guest")
+                                  or n.get("text") == GUEST for n in app_nodes(r)), 45)
+              for i in range(2):
+                  root = dump()
+                  points = centers(root, GUEST)
+                  if len(points) == 1:
+                      tap(next(iter(points)))
+                      break
+                  if points or i == 1:
+                      raise Block("guest_missing_or_ambiguous")
+                  scrolls = {bounds(n) for n in app_nodes(root) if n.get("scrollable") == "true" and bounds(n)
+                             and n.get("resource-id", "").split("/")[-1] == "dv_welcome_scroll"}
+                  if len(scrolls) != 1:
+                      raise Block("welcome_scroll_ambiguous")
+                  l, t, r, b = scrolls.pop()
+                  x = str((l+r)//2)
+                  adb("shell", "input", "touchscreen", "swipe", x, str((t+4*b)//5), x, str((4*t+b)//5), "400")
+              tap(wait(map_tab, 60))
+              def is_base(r):
+                  ns = app_nodes(r)
+                  return all(any(bounds(n) and s in (n.get("text"), n.get("content-desc")) for n in ns) for s in (BASE, IMAGE))
+              wait(is_base, 45)
+          
+          
+          if __name__ == "__main__":
+              try:
+                  if len(sys.argv) != 2:
+                      raise Block("serial_required")
+                  run(sys.argv[1])
+              except Block as e:
+                  print("preparation=BLOCKED code=" + str(e))
+                  sys.exit(2)
+              except (OSError, sp.TimeoutExpired, ET.ParseError):
+                  print("preparation=BLOCKED code=ui_transport")
+                  sys.exit(2)
+              print("preparation=GUEST_MAP_READY")
+          PYGUEST
+          # Selector independently staged at DALVETER 4a6c861eb5eab4c6d4ee8183f31f80f23d399717; not an app revision or a source overlay.
+          cat > single-tap.py <<'PYSELECT'
+          #!/usr/bin/env python3
+          """API-35 acceptancepilot only. Caller opens Maps on a clean, offline disposable AVD.
+          No navigation fallback, clicks on labels, retries of the tap, or retained UI dumps.
+          """
+          import argparse
+          import re
+          import subprocess
+          import sys
+          import time
+          import uuid
+          import xml.etree.ElementTree as ET
+          
+          PKG = "ru.dikora.app.acceptancepilot"
+          TARGET = "Поиск населённого пункта"
+          BASE = "Обзор · не для навигации · Natural Earth"
+          IMAGE = "Береговая линия и крупные озёра Северной Евразии"
+          LABEL = "Название населённого пункта"
+          READY = "Введите не менее двух букв."
+          HIDE = "Скрыть поиск"
+          ALT = ("Локальный каталог карт", "Доступные слои")
+          
+          
+          class ProbeError(Exception):
+              pass
+          
+          
+          def rect(n):
+              m = re.fullmatch(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", n.get("bounds", ""))
+              if m and n.get("visible-to-user") != "false":
+                  l, t, r, b = map(int, m.groups())
+                  if l < r and t < b:
+                      return l, t, r, b
+              return None
+          
+          
+          def nodes(root):
+              return [n for n in root.iter("node") if n.get("package") == PKG and rect(n)]
+          
+          
+          def marked(ns, s):
+              return any(s in (n.get("text"), n.get("content-desc")) for n in ns)
+          
+          
+          def state(root):
+              ns = nodes(root)
+              return {
+                  "field": any(n.get("class") == "android.widget.EditText" and n.get("enabled") == "true" for n in ns),
+                  "panel_marker": any(marked(ns, s) for s in (LABEL, READY, HIDE)),
+                  "ready": marked(ns, READY),
+                  "other_dialog": any(marked(ns, s) for s in ALT),
+                  "starter": marked(ns, BASE) and marked(ns, IMAGE),
+              }
+          
+          
+          def tap_point(root):
+              st = state(root)
+              if not st["starter"] or st["field"] or st["panel_marker"] or st["other_dialog"]:
+                  raise ProbeError("wrong-before-state")
+              ns = nodes(root)
+              hits = [n for n in ns if n.get("content-desc") == TARGET]
+              if len(hits) != 1:
+                  raise ProbeError("target-missing-or-ambiguous")
+              by_child = {child: parent for parent in root.iter() for child in parent}
+              hit = hits[0]
+              button = hit
+              while button is not None and button.get("package") == PKG and button.get("clickable") != "true":
+                  button = by_child.get(button)
+              if button is None or button.get("package") != PKG or button.get("enabled") != "true" or not rect(button):
+                  raise ProbeError("no-enabled-clickable-target")
+              if any(n is not button and n.get("clickable") == "true" for n in button.iter("node")):
+                  raise ProbeError("ambiguous-clickable-container")
+              l, t, r, b = rect(button)
+              hl, ht, hr, hb = rect(hit)
+              if not (l <= hl < hr <= r and t <= ht < hb <= b):
+                  raise ProbeError("inconsistent-target-bounds")
+              return (l + r) // 2, (t + b) // 2
+          
+          
+          def probe(dump, tap, remaining=5):
+              x, y = tap_point(dump())
+              print("MAP-DEVICE before=starter query=closed target=unique", flush=True)
+              tap(x, y)  # Only injection in the probe. Never retry even after timeout.
+              print("MAP-DEVICE physicalTaps=1", flush=True)
+              for i in range(remaining):
+                  s = state(dump())
+                  if s["other_dialog"]:
+                      print("MAP-DEVICE FAIL unexpected_dialog=true")
+                      return 1
+                  if s["field"] and s["panel_marker"]:
+                      print("MAP-DEVICE PASS field=true panel_marker=true catalog_ready=" + str(s["ready"]).lower())
+                      return 0
+                  if i + 1 < remaining:
+                      time.sleep(0.3)
+              print("MAP-DEVICE FAIL query_not_observed field=" + str(s["field"]).lower() +
+                    " panel_marker=" + str(s["panel_marker"]).lower() + " starter=" + str(s["starter"]).lower())
+              return 1
+          
+          
+          def main():
+              parser = argparse.ArgumentParser(description=__doc__)
+              parser.add_argument("serial", help="explicit disposable emulator-NNNN")
+              serial = parser.parse_args().serial
+              if not re.fullmatch(r"emulator-\d+", serial):
+                  raise ProbeError("not-an-emulator-serial")
+          
+              def adb(*args, deadline=25):
+                  result = subprocess.run(["adb", "-s", serial, *args], stdout=subprocess.PIPE,
+                                          stderr=subprocess.DEVNULL, timeout=deadline, check=False)
+                  if result.returncode:
+                      raise ProbeError("adb-operation-failed")
+                  return result.stdout.strip()
+          
+              if adb("shell", "getprop", "ro.build.version.sdk") != b"35":
+                  raise ProbeError("wrong-api")
+              if not any(adb("shell", "getprop", k) == b"1" for k in ("ro.boot.qemu", "ro.kernel.qemu")):
+                  raise ProbeError("not-a-disposable-avd")
+              if not adb("shell", "pm", "path", PKG).startswith(b"package:"):
+                  raise ProbeError("wrong-package")
+          
+              def dump():
+                  # A fresh unique file for *each* observation: a failed UI dump can never replay a stale tree.
+                  dest = "/data/local/tmp/dv-map-probe-" + uuid.uuid4().hex + ".xml"
+                  try:
+                      adb("shell", "uiautomator", "dump", dest)
+                      data = adb("exec-out", "cat", dest)
+                      if not (0 < len(data) <= 4_000_000):
+                          raise ProbeError("invalid-dump-size")
+                      tree = ET.fromstring(data)
+                      if tree.tag != "hierarchy" or not list(tree.iter("node")):
+                          raise ProbeError("invalid-ui-hierarchy")
+                      if not nodes(tree):
+                          raise ProbeError("acceptancepilot-not-visible")
+                      return tree
+                  finally:
+                      adb("shell", "rm", "-f", dest)
+          
+              return probe(dump, lambda x, y: adb("shell", "input", "touchscreen", "tap", str(x), str(y)))
+          
+          
+          if __name__ == "__main__":
+              try:
+                  sys.exit(main())
+              except ProbeError as e:
+                  print("MAP-DEVICE BLOCKED " + str(e), file=sys.stderr)
+                  sys.exit(2)
+              except (OSError, ET.ParseError, subprocess.TimeoutExpired) as e:
+                  print("MAP-DEVICE BLOCKED " + type(e).__name__, file=sys.stderr)
+                  sys.exit(2)
+          PYSELECT
+          test "$(git hash-object single-tap.py)" = ada07a9807818fbdbbd2032d76ebeff0708dc890
+          cat > run-device.sh <<'SHDEVICE'
+          #!/bin/bash
+          set -euo pipefail
+          w=$1
+          cd "$HOME"
+          export ANDROID_USER_HOME="$HOME/.android" ANDROID_AVD_HOME="$HOME/avd" ANDROID_SERIAL=emulator-5554
+          mkdir -m 700 "$ANDROID_AVD_HOME" "$ANDROID_USER_HOME" "$HOME/tmp"
+          export TMPDIR="$HOME/tmp" XDG_RUNTIME_DIR="$HOME/tmp" XDG_CONFIG_HOME="$HOME/.config"
+          serial="$ANDROID_SERIAL"
+          d() { timeout 18 adb -s "$serial" "$@"; }
+          property() { d shell getprop "$1" | tr -d '\r'; }
+          avdmanager create avd --name dv-api35 --path "$ANDROID_AVD_HOME/dv-api35.avd" --package 'system-images;android-35;google_apis;x86_64' <<<no >/dev/null 2>&1
+          test -s "$ANDROID_AVD_HOME/dv-api35.ini"
+          # Namespace has only loopback, not a bridged network. Android radio state is independently checked.
+          test "$(/usr/sbin/ip -o link show | cut -d: -f2 | tr -d ' ')" = lo
+          emulator -avd dv-api35 -port 5554 -no-window -no-audio -no-snapshot -wipe-data -no-boot-anim -gpu swiftshader_indirect -accel on -memory 3072 -cores 2 >/dev/null 2>&1 &
+          emu=$!
+          stop() { d emu kill >/dev/null 2>&1 || true; kill "$emu" >/dev/null 2>&1 || true; wait "$emu" 2>/dev/null || true; adb kill-server >/dev/null 2>&1 || true; }
+          trap stop EXIT
+          adb start-server >/dev/null 2>&1
+          end=$((SECONDS+380))
+          until [[ "$(property sys.boot_completed 2>/dev/null || true)" == 1 ]]; do
+            kill -0 "$emu" && (( SECONDS < end )) || exit 2
+            sleep 3
+          done
+          [[ "$(property ro.build.version.sdk)" == 35 && "$(property ro.product.cpu.abi)" == x86_64 ]]
+          [[ "$(property ro.boot.qemu)" == 1 || "$(property ro.kernel.qemu)" == 1 ]]
+          d shell input keyevent 82 >/dev/null
+          d shell wm size 480x1050 >/dev/null
+          d shell wm density 160 >/dev/null
+          d shell wm size | tr -d '\r' | grep -Fxq 'Override size: 480x1050'
+          d shell wm density | tr -d '\r' | grep -Eiq '^(Override|Physical) density: 160$'
+          [[ "$(d shell settings get system font_scale | tr -d '\r')" =~ ^(1(\.0+)?|null)$ ]]
+          d shell cmd connectivity airplane-mode enable >/dev/null
+          d shell svc wifi disable >/dev/null
+          d shell svc data disable >/dev/null
+          offline() {
+            local end=$((SECONDS+40))
+            until [[ "$(d shell settings get global airplane_mode_on | tr -d '\r')" == 1 && "$(d shell settings get global wifi_on | tr -d '\r')" == 0 ]] && d shell dumpsys connectivity | tr -d '\r' | grep -E '^ *Active default network: none *$' >/dev/null; do
+              (( SECONDS < end )) || return 1
+              sleep 1
+            done
+          }
+          offline
+          [[ -z "$(d shell pm list packages ru.dikora.app.acceptancepilot | tr -d '\r')" ]]
+          timeout 90 adb -s "$serial" install "$w/pilot.apk" >/dev/null
+          python3 -I "$w/prepare-guest.py" "$serial" >/dev/null
+          offline
+          rc=0
+          python3 -I "$w/single-tap.py" "$serial" >"$HOME/probe.out" 2>&1 || rc=$?
+          offline
+          grep -Fxq 'MAP-DEVICE before=starter query=closed target=unique' "$HOME/probe.out" || exit 2
+          grep -Fxq 'MAP-DEVICE physicalTaps=1' "$HOME/probe.out" || exit 2
+          if [[ $rc == 0 ]] && grep -Eq '^MAP-DEVICE PASS field=true panel_marker=true catalog_ready=(true|false)$' "$HOME/probe.out"; then
+            echo 'map_observation=PASS'
+          elif [[ $rc == 1 ]] && grep -Eq '^MAP-DEVICE FAIL (unexpected_dialog=true|query_not_observed field=(true|false) panel_marker=(true|false) starter=(true|false))$' "$HOME/probe.out"; then
+            echo 'map_observation=FAIL'
+          else
+            exit 2
+          fi
+          SHDEVICE
+          p="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$JAVA_HOME_17_X64/bin:/usr/bin:/bin"
+          sudo unshare --net -- sh -ec 'ip link set lo up; exec "$@"' sh /usr/bin/setpriv --reuid=mapdevice --regid=mapdevice --init-groups --no-new-privs /usr/bin/env -i HOME=/home/mapdevice PATH="$p" JAVA_HOME="$JAVA_HOME_17_X64" ANDROID_HOME="$ANDROID_HOME" ANDROID_SDK_ROOT="$ANDROID_HOME" LC_ALL=C.UTF-8 /bin/bash "$P0/run-device.sh" "$P0" >"$P0/device.log" 2>&1
+          if grep -Fxq map_observation=PASS "$P0/device.log"; then
+            echo 'MAP_RESULT=PASS' >> "$GITHUB_ENV"
+          elif grep -Fxq map_observation=FAIL "$P0/device.log"; then
+            echo 'MAP_RESULT=FAIL' >> "$GITHUB_ENV"
+          else exit 2; fi
+      - name: Erase generated files and publish only the verified enum
+        id: report
+        shell: bash
+        if: always()
+        env:
+          DEVICE_INPUT: ${{ steps.device_inputs.outcome }}
+          WARM_INPUT: ${{ steps.warm.outcome }}
+          BUILD_INPUT: ${{ steps.build.outcome }}
+          OBS_INPUT: ${{ steps.observe.outcome }}
+        run: |
+          set -euo pipefail
+          [[ "${P0:-}" =~ ^/tmp/dv-api35\.[a-zA-Z0-9]{8}$ && -d "$P0" && ! -L "$P0" ]]
+          good=0
+          # Always erase, even if an integrity assertion fails; fixed runtime records only.
+          for u in mapdevice mapjvm; do
+            if [[ -f "$P0/created-$u" ]]; then sudo pkill -KILL -u "$u" >/dev/null 2>&1 || true; fi
+          done
+          rm -f -- "$P0/pilot.apk"
+          if [[ -f "$P0/created-mapjvm" ]] && "$P0/integrity" after; then good=1; fi
+          for u in mapdevice mapjvm; do
+            if [[ -f "$P0/created-$u" ]]; then sudo userdel -r "$u" >/dev/null 2>&1 || true; test ! -e "/home/$u" || good=0; fi
+          done
+          sudo rm -rf --one-file-system -- "$P0"
+          test ! -e "$P0" && (( good == 1 )) || { echo 'map=BLOCKED cleanup_or_integrity=unverified'; exit 2; }
+          if [[ "$DEVICE_INPUT" == success && "$WARM_INPUT" == success && "$BUILD_INPUT" == success && "$OBS_INPUT" == success && "${MAP_RESULT:-}" == PASS ]]; then
+            echo 'map=PASS emulator_api=35 qemu=x86_64 screenshot=none single_physical_input=1 scope=map_search_field_only'
+          elif [[ "$OBS_INPUT" == success && "${MAP_RESULT:-}" == FAIL ]]; then
+            echo 'map=FAIL emulator_api=35 single_physical_input=1 scope=map_search_field_only'
+            exit 1
+          else
+            echo 'map=BLOCKED Android_acceptance=NOT_ESTABLISHED'
+            exit 2
+          fi
