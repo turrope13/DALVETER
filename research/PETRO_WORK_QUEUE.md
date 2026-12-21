@@ -266,3 +266,7 @@ Main and release unchanged. No APK for these stages.
 | ТЗ-28 | Петро | P1 | Подготовить комплект для владельца и закрытую передачу тестовой версии. Выпуск остаётся отдельным решением. |
 
 Готовность подтверждается критериями [полного ТЗ](PETRO_TECHNICAL_SPEC_2026-12-21.md) на конкретной версии приложения. По каждому пункту укажи проверку и результат либо конкретное препятствие. Сохраняй изменения после завершения работы и обновляй точку восстановления каждые три часа и перед остановкой.
+
+## Реальные результаты · 10:00 МСК
+- Weather companion [50743354193/job 156583452159](https://github.com/turrope13/DALVETER-test-builds/actions/runs/50743354193/job/156583452159), attempt 1 / controller 65f9059… / app d79a639f…: exact one fresh offline **1 PASS**, Gradle 0, all integrity gates green, JUnit SHA-256 `dc8955279d0d5074519a4d0bfec5d0db4bae514019dcf82e41f76bf0ce1508a5`. One due-main drain and fresh post-resume fix; original undrained 50726213980 FAIL remains, no device or root cause claim, no app code changed.
+- Sole serial Lint E [50748466572](https://github.com/turrope13/DALVETER-test-builds/actions/runs/50748466572) IN PROGRESS after weather terminal, controller `26067367c1a5874d08151a4cdb860264184f1249` / `91531db42026635ae16d1d086a9abf24edff4890`, exact `05c0330…`, fresh reserved trigger and global zero before dispatch. Not a real Lint verdict. Do not start another heavy runner until terminal. Six newly started internal GPT-6.2 Astra Ultra active at snapshot, status sent; next 10:30 MSK.
