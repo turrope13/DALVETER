@@ -1,0 +1,9 @@
+# DALVETER ТЗ‑10 · неверная подпись уже прикреплённого слоя воспроизведена
+
+На `f0c388db12ae4c9511c31fa4914db1065c37af36` (tree `787c4f6e0b9b59abec7d3dbf8b0864928d5c1ddd`) над `9de4f16b` добавлен только точный диагностический V2 test blob `487b585e471cd9fb968d648bd51b0514c5d8319f`. Код приложения не менялся.
+
+- Реальный локальный `:app:testDebugUnitTest` с одним точным методом `ru.dikora.app.ui.BundledLayersAttachedSourceUiTest.layersReportsAttachedAnadyrInsteadOfParentCatalogPrompt`, Native Robolectric API 34, JDK 17 / Gradle 8.9 / SDK 35 / четыре проверенных Robolectric JAR, `--offline -PdalveterNativeAi=false --max-workers=1`. Область `LOCAL_ONLY_NO_OS_EGRESS_ATTESTATION`. Сухой граф перед запуском отдельно.
+- **1 EXPECTED_RED, 0 PASS / 0 ERROR / 0 SKIP**, Gradle exit **1**, **5m15s**, один свежий XML. Точный верхний `java.lang.AssertionError` L147 без cause/suppressed. SHA-256 закрытого XML `4b8ab421cf52f64b14407bf3536fc4eaf413c6c4bf21850af7a780009c0e1d9f`.
+- Не тайм-аут: реальный тот же `MapView`, видимый `TileRendererLayer` и `MapFile` до/после открытия «Доступных слоёв»; одна видимая строка источника принадлежит **старому предложению импортировать карту** (`exact_parent_import=1)), несмотря на уже прикреплённый пилот Анадыря. Каталог и сетевое согласие остались без изменений. Так подтверждён именно дефект информации об активном источнике.
+- Следом изолировать представление фактически прикреплённого слоя от настроенной подложки, сохранить прежние непилотные подписи и безопасно игнорировать поздние события старого слоя. Повторить тот же V2 тест; не заменять эти проверки проверкой текста при пустом MapView.
+- Это **не дорожные пиксели**, не физическое касание и не Android на устройстве. Отдельно [побайтно проверенный тайл содержит дороги](2026-12-21_PETRO_ANADYR_TILE_DATA.md). Сырые XML/логи и APK не публиковались.
