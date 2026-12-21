@@ -1091,20 +1091,27 @@ class BackupArchiveManager(private val context: Context) {
                     }
 
                     val gearStorage = SharedPreferencesGearStorage(context)
-                    val finalSnapshot = if (mode == BackupRestoreMode.FULL_REPLACE) {
-                        GearSnapshot(incomingItems, incomingKits)
-                    } else {
-                        val existing = (gearStorage.load() as? GearLoadResult.Success)?.snapshot ?: GearSnapshot()
-                        val existingItemIds = existing.items.map { it.id }.toSet()
-                        val existingKitIds = existing.kits.map { it.id }.toSet()
-                        val mergedItems = existing.items + incomingItems.filter { it.id !in existingItemIds }
-                        val mergedKits = existing.kits + incomingKits.filter { it.id !in existingKitIds }
-                        GearSnapshot(mergedItems, mergedKits)
+                    var retainedItems = 0
+                    var retainedKits = 0
+                    val write = gearStorage.update { existing ->
+                        if (mode == BackupRestoreMode.FULL_REPLACE) {
+                            GearSnapshot(incomingItems, incomingKits)
+                        } else {
+                            // Build the merge from the authoritative snapshot held under the storage lock.
+                            retainedItems = existing.items.size
+                            retainedKits = existing.kits.size
+                            val existingItemIds = existing.items.mapTo(mutableSetOf()) { it.id }
+                            val existingKitIds = existing.kits.mapTo(mutableSetOf()) { it.id }
+                            GearSnapshot(
+                                existing.items + incomingItems.filterNot { it.id in existingItemIds },
+                                existing.kits + incomingKits.filterNot { it.id in existingKitIds },
+                            )
+                        }
                     }
-                    when (val write = gearStorage.update { finalSnapshot }) {
+                    when (write) {
                         is GearUpdateResult.Updated -> {
-                            gearItemsCount = incomingItems.size
-                            gearKitsCount = incomingKits.size
+                            gearItemsCount = write.snapshot.items.size - retainedItems
+                            gearKitsCount = write.snapshot.kits.size - retainedKits
                         }
                         is GearUpdateResult.Rejected -> throw IOException("Запись GEAR отклонена: ${write.message}")
                         is GearUpdateResult.WriteFailed -> throw IOException("Запись GEAR не подтверждена: ${write.message}")
