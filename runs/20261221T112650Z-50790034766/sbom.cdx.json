@@ -1,0 +1,22 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-21T11:26:34Z",
+    "tools": [
+      {
+        "vendor": "ARENA Android Ultra Super Lab",
+        "name": "dep_sbom.py",
+        "version": "1.0"
+      }
+    ],
+    "component": {
+      "type": "application",
+      "bom-ref": "pkg:maven/local/ru.dikora.app",
+      "name": "ru.dikora.app",
+      "version": "debug"
+    }
+  },
+  "components": []
+}
