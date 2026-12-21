@@ -44,14 +44,39 @@ def audit_apk(path: Path) -> dict:
         "target_sdk": apk.get_target_sdk_version(),
         "permissions": sorted(apk.get_permissions() or []),
         "main_activity": apk.get_main_activity(),
-        "valid_signature": bool(apk.validate_certificates()),
     }
 
     try:
         cert_sha256 = []
-        for cert in apk.get_certificates_der_v2() or []:
-            cert_sha256.append(hashlib.sha256(cert).hexdigest())
+        signature_present = None
+        # androguard 4.x removed validate_certificates(); get_certificates()
+        # parses the signer(s) of whichever signature scheme is present.
+        try:
+            from cryptography.hazmat.primitives.serialization import Encoding
+
+            certs = apk.get_certificates() or []
+            for cert in certs:
+                cert_sha256.append(hashlib.sha256(cert.public_bytes(Encoding.DER)).hexdigest())
+            signature_present = bool(certs)
+        except Exception:  # noqa: BLE001 - fall back to raw scheme blobs
+            for getter_name in ("get_certificates_der_v3", "get_certificates_der_v2"):
+                getter = getattr(apk, getter_name, None)
+                if getter is None:
+                    continue
+                try:
+                    blobs = getter() or []
+                    for blob in blobs:
+                        cert_sha256.append(hashlib.sha256(blob).hexdigest())
+                    if blobs:
+                        signature_present = True
+                except Exception:  # noqa: BLE001
+                    continue
+        result["signature_present"] = signature_present
         result["signing_cert_sha256"] = cert_sha256
+        result["signature_note"] = (
+            "signature_present only reports that signer certificate(s) exist; "
+            "chain validity and APK signature verification are not performed here"
+        )
     except Exception as exc:  # noqa: BLE001 - report, never crash the audit
         result["signing_cert_sha256_error"] = str(exc)
 
