@@ -68,6 +68,7 @@ import ru.dikora.app.data.core.HomeAction
 import ru.dikora.app.data.core.requiresAttention
 import ru.dikora.app.data.core.visibleHomePriorities
 import ru.dikora.app.ui.theme.dikoraTileColumns
+import ru.dikora.app.ui.theme.stackDikoraSection
 import ru.dikora.app.data.core.HomeContext
 import ru.dikora.app.data.core.HomeOutingMode
 import ru.dikora.app.data.core.homeOutingMode
@@ -1064,74 +1065,87 @@ fun HomeScreen(
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.35f)),
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(12.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Box(
-                            modifier = Modifier
-                                .size(64.dp)
-                                .clip(RoundedCornerShape(14.dp))
+                    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
+                        val compact = stackDikoraSection(maxWidth.value, androidx.compose.ui.platform.LocalDensity.current.fontScale)
+                        Row(
+                            modifier = Modifier.fillMaxWidth().padding(12.dp),
+                            verticalAlignment = Alignment.CenterVertically
                         ) {
-                            DikoraAssetImage(
-                                assetPath = "images/planner_hero.jpg",
-                                contentDescription = plan.title,
-                                modifier = Modifier.fillMaxSize(),
-                                shape = RoundedCornerShape(14.dp)
-                            )
-                        }
-
-                        Column(
-                            modifier = Modifier
-                                .weight(1f)
-                                .padding(horizontal = 12.dp)
-                        ) {
-                            Text(
-                                plan.title,
-                                style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onSurface,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                            Spacer(Modifier.height(4.dp))
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Icon(
-                                    Icons.Rounded.CalendarMonth,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.size(16.dp)
-                                )
-                                Spacer(Modifier.width(4.dp))
-                                Text(
-                                    formatHomeDateRange(plan.startsAt, planEndsAt),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                                Spacer(Modifier.width(8.dp))
-                                Surface(
-                                    shape = CircleShape,
-                                    color = DikoraPalette.SageBadge
-                                ) {
-                                    Text(
-                                        daysText,
-                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
-                                        style = MaterialTheme.typography.labelSmall,
-                                        fontWeight = FontWeight.Bold,
-                                        color = DikoraPalette.ForestGreen
+                            if (!compact) {
+                                Box(Modifier.size(64.dp).clip(RoundedCornerShape(14.dp))) {
+                                    DikoraAssetImage(
+                                        assetPath = "images/planner_hero.jpg",
+                                        contentDescription = null,
+                                        modifier = Modifier.fillMaxSize(),
+                                        shape = RoundedCornerShape(14.dp),
                                     )
                                 }
                             }
-                        }
 
-                        Icon(
-                            Icons.Rounded.ChevronRight,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
-                            modifier = Modifier.size(20.dp)
-                        )
+                            Column(
+                                modifier = Modifier.weight(1f).padding(
+                                    start = if (compact) 0.dp else 12.dp,
+                                    end = if (compact) 8.dp else 12.dp,
+                                )
+                            ) {
+                                Text(
+                                    plan.title,
+                                    style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    maxLines = if (compact) Int.MAX_VALUE else 1,
+                                    overflow = if (compact) TextOverflow.Clip else TextOverflow.Ellipsis,
+                                )
+                                Spacer(Modifier.height(4.dp))
+
+                                val date: @Composable () -> Unit = {
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Icon(
+                                            Icons.Rounded.CalendarMonth,
+                                            contentDescription = null,
+                                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            modifier = Modifier.size(16.dp),
+                                        )
+                                        Spacer(Modifier.width(4.dp))
+                                        Text(
+                                            formatHomeDateRange(plan.startsAt, planEndsAt),
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        )
+                                    }
+                                }
+                                val duration: @Composable () -> Unit = {
+                                    Surface(shape = CircleShape, color = DikoraPalette.SageBadge) {
+                                        Text(
+                                            daysText,
+                                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+                                            style = MaterialTheme.typography.labelSmall,
+                                            fontWeight = FontWeight.Bold,
+                                            color = DikoraPalette.ForestGreen,
+                                        )
+                                    }
+                                }
+                                if (compact) {
+                                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                        date()
+                                        duration()
+                                    }
+                                } else {
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        date()
+                                        Spacer(Modifier.width(8.dp))
+                                        duration()
+                                    }
+                                }
+                            }
+
+                            Icon(
+                                Icons.Rounded.ChevronRight,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+                                modifier = Modifier.size(20.dp),
+                            )
+                        }
                     }
                 }
             } else if (workspaceHealth.canUse(WorkspaceModule.PLANNER)) {
