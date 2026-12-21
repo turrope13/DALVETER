@@ -163,6 +163,7 @@ import ru.dikora.app.ui.map.MapsforgeBasemapProvider
 import ru.dikora.app.ui.map.StarterBasemapOverview
 import ru.dikora.app.ui.map.BundledPlace
 import ru.dikora.app.ui.map.BundledChukotkaDetail
+import ru.dikora.app.ui.map.BundledPilotPresentation
 import ru.dikora.app.ui.map.BundledPlaceSearchPanel
 import ru.dikora.app.ui.map.MapOnlinePrivacyNotice
 import ru.dikora.app.ui.map.MapScaleBar
@@ -599,6 +600,14 @@ fun PlacesScreen(
         dogTrails = visibleDogTrails
     )
 
+    val showStarterOverview = !isLoadingPlaces && loadResult is PlaceLoadResult.Success && viewportReady &&
+        blockedSourceReason == null && !hasSelectedOffline && !allowOnlineMap &&
+        mapProvider.availability is MapBasemapAvailability.Unavailable
+    val starterDisplayed = showMapOverview && showStarterOverview
+    val bundledPresentation = remember(homeRegionId, foundBundledPlace, starterDisplayed) {
+        BundledPilotPresentation()
+    }
+
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(horizontal = DikoraTokens.pageGutter, vertical = DikoraTokens.spaceSmall),
@@ -647,12 +656,9 @@ fun PlacesScreen(
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(DikoraTokens.spaceSmall)) {
                     val selectedMapPlace = selectedPlace
-                    val showStarterOverview = !isLoadingPlaces && loadResult is PlaceLoadResult.Success && viewportReady &&
-                        blockedSourceReason == null && !hasSelectedOffline && !allowOnlineMap &&
-                        mapProvider.availability is MapBasemapAvailability.Unavailable
                     val viewportHeight = (LocalConfiguration.current.screenHeightDp.dp - 220.dp).coerceIn(240.dp, 640.dp)
                     if (showStarterOverview) {
-                        BundledChukotkaDetail(homeRegionId, foundBundledPlace, hasSelectedOffline) {
+                        BundledChukotkaDetail(homeRegionId, foundBundledPlace, hasSelectedOffline, bundledPresentation) {
                             StarterBasemapOverview(
                                 foundPlace = foundBundledPlace,
                                 gpsBusy = mapGpsBusy,
@@ -1066,7 +1072,12 @@ fun PlacesScreen(
                     TextButton(onClick = { showPlaceLayer = !showPlaceLayer }, modifier = Modifier.fillMaxWidth()) { Text("${if (showPlaceLayer) "☑" else "☐"} Сохранённые места (${pointsForMap.size})") }
                     TextButton(onClick = { showUserLayer = !showUserLayer }, modifier = Modifier.fillMaxWidth(), enabled = mapUserPosition != null) { Text("${if (showUserLayer) "☑" else "☐"} Текущая GPS-позиция${if (mapUserPosition == null) " · запросите GPS" else ""}") }
                     TextButton(onClick = { showDogHistoryLayer = !showDogHistoryLayer }, modifier = Modifier.fillMaxWidth()) { Text("${if (showDogHistoryLayer) "☑" else "☐"} Собаки · GPS и история (только офлайн)") }
-                    Text("Источник: ${mapSourceSummary(mapProvider.availability)}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    val pilotSource = if (starterDisplayed) bundledPresentation.currentSource else null
+                    val configuredSource = mapSourceSummary(mapProvider.availability)
+                    Text("Источник: ${pilotSource ?: configuredSource}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    if (pilotSource != null) {
+                        Text("Настроенная подложка: $configuredSource", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
                     Text("Онлайн-запросы: ${if (allowOnlineMap) "разрешены при отсутствии выбранной офлайн-карты" else "отключены"}", style = MaterialTheme.typography.bodySmall)
                 }
             },

@@ -7,6 +7,7 @@ import android.graphics.Paint as AndroidPaint
 import android.graphics.drawable.BitmapDrawable
 import android.os.Handler
 import android.os.Looper
+import android.view.View
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -38,6 +39,7 @@ import org.mapsforge.map.android.util.AndroidUtil
 import org.mapsforge.map.android.view.MapView
 import org.mapsforge.map.layer.Layer
 import org.mapsforge.map.layer.overlay.Marker
+import org.mapsforge.map.layer.renderer.TileRendererLayer
 import org.mapsforge.map.reader.MapFile
 import org.mapsforge.map.rendertheme.internal.MapsforgeThemes
 import ru.dikora.app.data.map.OfflineMapCatalogEntry
@@ -50,10 +52,22 @@ import kotlin.math.cos
 import kotlin.math.pow
 import kotlin.math.sqrt
 
-class MapsforgeBasemapProvider(
+class MapsforgeBasemapProvider private constructor(
     private val entry: OfflineMapCatalogEntry?,
-    private val mapFile: File?
+    private val mapFile: File?,
+    private val attachmentObserver: ((Any, Boolean) -> Unit)?,
 ) : MapBasemapProvider {
+    constructor(entry: OfflineMapCatalogEntry?, mapFile: File?) : this(entry, mapFile, null)
+
+    companion object {
+        // Only the bundled preview opts in. The token is an opaque view/layer owner, not a render result.
+        internal fun withAttachmentObserver(
+            entry: OfflineMapCatalogEntry,
+            mapFile: File,
+            observer: (Any, Boolean) -> Unit,
+        ): MapsforgeBasemapProvider = MapsforgeBasemapProvider(entry, mapFile, observer)
+    }
+
     override val availability: MapBasemapAvailability = when {
         entry == null || mapFile == null -> MapBasemapAvailability.Unavailable("Сначала импортируйте, проверьте и активируйте локальный файл Mapsforge .map.")
         entry.stateMessage?.contains("не смог", ignoreCase = true) == true -> MapBasemapAvailability.Unavailable(entry.stateMessage)
@@ -85,11 +99,14 @@ class MapsforgeBasemapProvider(
                 modifier = modifier,
                 onPlaceSelected = onPlaceSelected,
                 onViewportChanged = onViewportChanged,
-                onRendererError = onRendererError
+                onRendererError = onRendererError,
+                attachmentObserver = attachmentObserver,
             )
         }
     }
 }
+
+private class PresentationLayer(val view: MapView, val layer: TileRendererLayer)
 
 @Composable
 private fun MapsforgeMapSurface(
@@ -99,7 +116,8 @@ private fun MapsforgeMapSurface(
     modifier: Modifier,
     onPlaceSelected: (String) -> Unit,
     onViewportChanged: (MapViewport) -> Unit,
-    onRendererError: (String) -> Unit
+    onRendererError: (String) -> Unit,
+    attachmentObserver: ((Any, Boolean) -> Unit)?,
 ) {
     val viewContext = LocalContext.current
     val context = viewContext.applicationContext
@@ -108,6 +126,9 @@ private fun MapsforgeMapSurface(
     val currentOnViewportChanged by rememberUpdatedState(onViewportChanged)
     val currentOnRendererError by rememberUpdatedState(onRendererError)
     var mapView by remember(entry.id) { mutableStateOf<MapView?>(null) }
+    var presentationLayer by remember(entry.id, file.absolutePath, attachmentObserver) {
+        mutableStateOf<PresentationLayer?>(null)
+    }
     var coverage by remember(entry.id) { mutableStateOf<OfflineMapCoverage?>(entry.coverage) }
     var renderMessage by remember(entry.id) { mutableStateOf<String?>("Открываем карту движком Mapsforge…") }
     val mainHandler = remember { Handler(Looper.getMainLooper()) }
@@ -126,6 +147,7 @@ private fun MapsforgeMapSurface(
           // An observer-key change does not release this AndroidView or its bitmap resources.
           onReset = null,
           onRelease = { released ->
+              if (presentationLayer?.view === released) presentationLayer = null
               if (mapView === released) mapView = null
               runCatching { released.destroyAll() }
           },
@@ -224,6 +246,9 @@ private fun MapsforgeMapSurface(
                     view.rotate(Rotation(camera.rotationDegrees, view.width / 2f, view.height / 2f))
                 }
                 renderMessage = null
+                if (attachmentObserver != null && mapView === view) {
+                    presentationLayer = PresentationLayer(view, layer)
+                }
             }
         } catch (cancelled: CancellationException) {
             candidate?.close()
@@ -236,6 +261,34 @@ private fun MapsforgeMapSurface(
             candidate?.close()
             renderMessage = error.message?.let { "Mapsforge не открыл карту: $it" } ?: "Mapsforge не смог открыть выбранную карту."
             currentOnRendererError(renderMessage.orEmpty())
+        }
+    }
+
+    val owned = presentationLayer
+    if (attachmentObserver != null && owned != null && owned.view === mapView) {
+        DisposableEffect(owned, attachmentObserver) {
+            var reported = false
+            fun publish(attached: Boolean) {
+                if (reported != attached) {
+                    reported = attached
+                    attachmentObserver(owned, attached)
+                }
+            }
+            fun publishIfAttached() {
+                publish(presentationLayer === owned && mapView === owned.view &&
+                    owned.view.isAttachedToWindow && owned.layer.isVisible &&
+                    owned.view.layerManager.layers.any { it === owned.layer })
+            }
+            val listener = object : View.OnAttachStateChangeListener {
+                override fun onViewAttachedToWindow(view: View) = publishIfAttached()
+                override fun onViewDetachedFromWindow(view: View) = publish(false)
+            }
+            owned.view.addOnAttachStateChangeListener(listener)
+            publishIfAttached()
+            onDispose {
+                owned.view.removeOnAttachStateChangeListener(listener)
+                publish(false)
+            }
         }
     }
 
