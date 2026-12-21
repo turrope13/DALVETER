@@ -1,5 +1,14 @@
 # DALVETER · fix/phone-local-data
 
+## 21.12.2026 · 16:47 МСК · карта, Lint и полный прогон
+
+- **MAP:** узкий кандидат [petro/candidate-20261221-maplayers-targeted](https://github.com/turrope13/DALVETER/tree/petro/candidate-20261221-maplayers-targeted) сохранён на `c71a3b3d`; [реальный RED → 6/6 PASS](reports/2026-12-21_PETRO_MAP_LAYERS_ATTACHED_RED.md) подтверждает подпись фактически подключённого слоя, а не физическую отрисовку дорог. Отдельный JVM detach test `9c26bc66` не запускался.
+- **Lint:** [на 9de4f16 реальный офлайн PASS](reports/2026-12-21_PETRO_LINT_9DE4F16_CHECKOUT.md), 0 ошибок, 115 предупреждений, 30 информационных, Gradle 0. Сравнение предупреждений с историей не проведено. [Отдельный c71 Lint с безопасными группами](https://github.com/turrope13/DALVETER-test-builds/actions/runs/50814040705) выполняется, не считать PASS до квитанции. Один тяжёлый hosted job.
+- **Полная JVM c71:** обнаружено 1836 описаний / 355 suites, это **не исполненные тесты**. Нефильтрованный реальный проход начался под serial guard, все исходные Default/Native сценарии сохранены. До свежих XML нет принятой статистики на c71.
+- **Погода:** [новый второй marker RED](reports/2026-12-21_PETRO_WEATHER_GPS_LATE_GREEN.md) на `ad7f57fb`, точечная правка `64ac01ad` независимо допущена для всех 5 точных локальных тестов, готова после полного JVM, ещё NOT RUN. Journal compact после исправления компиляции `88815b13` готов, но будет позже очереди.
+- **Дизайн:** [3 новых оригинальных SVG](https://github.com/turrope13/DALVETER/tree/7fc38d86bcb2fd32cb643d57cbaad1851ae846ad/design/icons/map-utility-functional-24), 12/12 проверок Inkscape, приватное превью передано. Не Android и не интеграция.
+- **ARM64 Android:** [варианты при нулевом бюджете](reports/2026-12-21_PETRO_ANDROID_ARM64_ZERO_COST_OPTIONS.md); Firebase Spark требует отдельных условий разрешения приватной передачи, подтверждения бесплатного проекта и модели. Ничего Google не передавалось. APK/ключ приватны; приёмка по‑прежнему **1/28**, следующий отчёт **17:00 МСК**.
+
 ## 21.12.2026 · 16:25 МСК · продолжение с точных квитанций
 
 [Индекс неизменяемых квитанций](PETRO_RECEIPT_INDEX.json) различает `050aa607` (чистая компиляция), общий `9de4f16` (37/37, отдельно native, приватный Debug APK и реальные входы Release) и отдельные Weather/MAP-кандидаты. Наличие приватного APK после перезапуска сверять отдельно; в GitHub его нет.
