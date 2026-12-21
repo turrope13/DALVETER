@@ -26,13 +26,18 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.Density
 import androidx.test.core.app.ApplicationProvider
 import android.content.Context
+import android.content.ContextWrapper
+import java.io.File
 import java.io.RandomAccessFile
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
+import java.nio.file.Files
+import java.util.concurrent.atomic.AtomicInteger
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -52,10 +57,12 @@ import ru.dikora.app.data.ai.AiMode
 import ru.dikora.app.data.ai.AiModule
 import ru.dikora.app.data.ai.AiModelManager
 import ru.dikora.app.data.ai.AiModelRegistry
+import ru.dikora.app.data.ai.AiProviderMode
 import ru.dikora.app.data.backup.LocalRestoreWriteBarrier
 import ru.dikora.app.data.ai.AiRepository
 import ru.dikora.app.data.ai.AiStorage
 import ru.dikora.app.data.ai.AiWriteResult
+import ru.dikora.app.data.ai.LocalLlmProvider
 import ru.dikora.app.data.ai.SharedPreferencesAiStorage
 import ru.dikora.app.data.community.CommunityPhotoStore
 import ru.dikora.app.data.community.CommunityRepository
@@ -160,6 +167,89 @@ class AiAssistantDraftUiTest {
         assertTrue(replies.size == 2 && replies.all { it.sources.isEmpty() && it.actionDraft == null })
         assertTrue(replies.first().text.contains("не могу определить"))
         assertTrue(replies.last().text.contains("Нет официального источника"))
+    }
+
+    @Test
+    @Config(qualifiers = "w411dp-h1000dp-mdpi")
+    fun reviewedRussianFishingQuestionUsesOfflineGuideWithSourcesWithoutModelPreflight() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val question = "Объясни по-русски разницу между спиннингом и поплавочной удочкой"
+        val nysdec = "https://dec.ny.gov/things-to-do/freshwater-fishing/learn-to-fish/tips-skills/basics"
+        val rbff = "https://www.takemefishing.org/how-to-fish/fishing-with-lures/cast-and-retrieve-fishing/"
+        val guideLabel = "Справка DALVETER · без нейросети"
+        val storage = SharedPreferencesAiStorage(context)
+        val chat = AiConversation(title = "Офлайн-справка", createdAt = 1L)
+        assertTrue(storage.update {
+            it.copy(
+                conversations = listOf(chat),
+                preferences = it.preferences.copy(
+                    providerMode = AiProviderMode.ONLY_LOCAL,
+                    mode = AiMode.LOCAL,
+                    usePersonalData = false,
+                    enabledModules = emptySet(),
+                    isCloudConsentGranted = false,
+                    userCloudApiKey = "",
+                ),
+            )
+        } is AiWriteResult.Saved)
+
+        val modelFileLookups = AtomicInteger()
+        val modelDirectory = Files.createTempDirectory(context.cacheDir.toPath(), "fishing-guide-no-model-").toFile()
+        val modelContext = object : ContextWrapper(context) {
+            override fun getFilesDir(): File {
+                modelFileLookups.incrementAndGet()
+                return modelDirectory
+            }
+        }
+        val modelManager = AiModelManager(modelContext)
+        val modelProvider = LocalLlmProvider(modelManager)
+        // The observer must see even readiness checks; no GGUF or JNI is needed for this control.
+        assertTrue("The fixture must exercise the model-file preflight", modelManager.isAbiSupported())
+        assertFalse("The temporary model directory must not contain model weights", modelProvider.isReady())
+        assertTrue("Readiness did not use the observable directory", modelFileLookups.get() > 0)
+        modelFileLookups.set(0)
+
+        val catalogueReads = AtomicInteger()
+        val repository = buildRepository(context, storage, localLlmProvider = modelProvider) {
+            catalogueReads.incrementAndGet()
+        }
+        val streamedTokens = mutableListOf<String>()
+        val result = runBlocking {
+            repository.askStream(chat.id, question, AiMode.LOCAL) { streamedTokens += it }
+        }
+        assertTrue("The app repository did not save the reply: $result", result is AiWriteResult.Saved)
+        assertTrue("Guide must not emit generated tokens", streamedTokens.isEmpty())
+        assertEquals("Guide must bypass model-file preflight", 0, modelFileLookups.get())
+        assertEquals("Guide must bypass the knowledge catalogue", 0, catalogueReads.get())
+
+        val reloaded = SharedPreferencesAiStorage(context).load() as AiLoadResult.Success
+        assertEquals((result as AiWriteResult.Saved).snapshot, reloaded.snapshot)
+        val messages = reloaded.snapshot.conversations.single { it.id == chat.id }.messages
+        assertEquals(listOf(AiMessageRole.USER, AiMessageRole.ASSISTANT), messages.map { it.role })
+        assertEquals(question, messages.first().text)
+        val reply = messages.last()
+        assertTrue(reply.evidenceSummary.startsWith("Офлайн-справка DALVETER."))
+        assertTrue(reply.text.contains("проводкой"))
+        assertTrue(reply.text.contains("показывает поклёвку"))
+        assertEquals(listOf(nysdec, rbff), reply.text.lineSequence()
+            .mapNotNull { line -> line.indexOf("https://").takeIf { it >= 0 }?.let(line::substring) }
+            .toList())
+        assertTrue(reply.sources.isEmpty()) // The guide currently renders source URLs inline.
+        assertNull(reply.actionDraft)
+
+        // Open the separately reloaded saved reply in the real screen. Background insight reads
+        // after mounting Compose are separate from the direct request checked above.
+        val reopenedRepository = buildRepository(context, SharedPreferencesAiStorage(context))
+        compose.setContent {
+            DikoraTheme(darkTheme = false) {
+                AiAssistantScreen(reopenedRepository, AiLaunchContext(), onBack = {}, onOpenSource = {})
+            }
+        }
+        waitFor(hasText(guideLabel))
+        compose.onNodeWithText(guideLabel).assertExists()
+        compose.onNodeWithText(nysdec, substring = true).assertExists()
+        compose.onNodeWithText(rbff, substring = true).assertExists()
+        compose.onAllNodes(hasText("Модель Qwen2.5 · на телефоне")).assertCountEquals(0)
     }
 
     @Test
@@ -530,11 +620,13 @@ class AiAssistantDraftUiTest {
         context: Context,
         storage: AiStorage,
         planner: PlannerRepository = PlannerRepository(SharedPreferencesPlannerStorage(context)),
+        localLlmProvider: LocalLlmProvider? = null,
         beforeCatalogueRead: () -> Unit = {},
     ): AiRepository {
         val placeVisits = PlaceVisitStore(context)
         return AiRepository(
             storage = storage,
+            localLlmProvider = localLlmProvider,
             gateway = AiContextGateway(
                 journal = JournalRepository(JournalDatabase.get(context), InternalJournalPhotoStore(context), placeVisits),
                 placeRepository = LocalPlaceRepository(LocalStore(context), InternalPlacePhotoStorage(context)),
