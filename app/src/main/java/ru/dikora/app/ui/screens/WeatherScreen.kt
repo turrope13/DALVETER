@@ -462,7 +462,7 @@ fun WeatherScreen(
                                     modifier = Modifier.padding(top = 8.dp), style = MaterialTheme.typography.bodyMedium)
                             }
                         }
-                        null -> if (forecastSourceConfigured) Text("Проверяем доступность прогноза…") else Unit
+                        null -> if (forecastSourceConfigured) Text("Читаем сохранённый прогноз…") else Unit
                         WeatherForecastResult.NotConfigured -> if (forecastSourceConfigured) {
                             StatusCard(WeatherDataStatus.NOT_CONFIGURED, "Источник прогноза не подключён. Погодные значения не запрашиваются и не подставляются автоматически.")
                         } else Unit
@@ -527,7 +527,7 @@ fun WeatherScreen(
                             }
                             page.points.forEach { WeatherForecastPointCard(it) }
                         }
-                        null -> if (forecastSourceConfigured) Text("Проверяем доступность прогноза…") else Unit
+                        null -> if (forecastSourceConfigured) Text("Читаем сохранённый прогноз…") else Unit
                         WeatherForecastResult.NotConfigured -> if (forecastSourceConfigured) {
                             StatusCard(WeatherDataStatus.NOT_CONFIGURED, "Прогноз пока недоступен. Ни один источник не подключён; данные не запрашиваются и не имитируются.")
                         } else Unit
@@ -797,7 +797,11 @@ private fun rememberForecast(repository: WeatherRepository, location: WeatherLoc
     // Keep the current place's last result while it refreshes, never across a location change.
     var completed by remember(repository, requestKey) { mutableStateOf<Pair<Int, WeatherForecastResult>?>(null) }
     LaunchedEffect(repository, requestKey, refresh) {
-        val result = withContext(Dispatchers.IO) { repository.fetchForecast(location, explicitRecheck = refresh != 0) }
+        val result = withContext(Dispatchers.IO) {
+            // A new place/entry always starts at zero; only the refresh button advances it.
+            if (refresh == 0) repository.readStoredForecast(location)
+            else repository.fetchForecast(location, explicitRecheck = true)
+        }
         completed = refresh to result
     }
     return ForecastRead(completed?.second, refreshing = completed?.first != refresh, completedRefresh = completed?.first)

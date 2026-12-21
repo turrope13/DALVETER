@@ -43,7 +43,12 @@ class WeatherForecastFallbackUiTest {
             else completion.await()
         }
 
+        waitFor(hasText(cacheMarker, substring = true))
+        assertEquals(0, calls.get())
+        compose.onNodeWithText(stale).assertIsDisplayed()
+        compose.onNodeWithText(retry).assertIsEnabled().performScrollTo().performClick()
         waitFor(hasText(WeatherForecastFallback.UNAVAILABLE.label, substring = true))
+        assertEquals(1, calls.get())
         compose.onNodeWithText(stale).assertIsDisplayed()
         compose.onNodeWithText(WeatherDataStatus.CURRENT.label).assertDoesNotExist()
         // Last-known cache is allowed on Now only when it is explicitly labeled not current.
@@ -83,7 +88,7 @@ class WeatherForecastFallbackUiTest {
         val newRequest = CompletableDeferred<WeatherForecastResult>()
         showWeather { location ->
             when (location.id) {
-                a.id -> if (aCalls.incrementAndGet() == 1) WeatherForecastResult.Unavailable("fixture offline") else oldRequest.await()
+                a.id -> { aCalls.incrementAndGet(); oldRequest.await() }
                 b.id -> { bCalls.incrementAndGet(); newRequest.await() }
                 else -> error("Unexpected fixture location")
             }
@@ -91,12 +96,19 @@ class WeatherForecastFallbackUiTest {
 
         waitFor(hasText(cacheMarker, substring = true))
         try {
-            compose.onNodeWithText(retry).performClick()
-            compose.waitUntil(timeoutMillis = 10_000L) { aCalls.get() == 2 }
+            assertEquals(0, aCalls.get())
+            assertEquals(0, bCalls.get())
+            compose.onNodeWithText(retry).assertIsEnabled().performScrollTo().performClick()
+            compose.waitUntil(timeoutMillis = 10_000L) { aCalls.get() == 1 }
             compose.onNodeWithText(a.name).performClick()
             compose.onNodeWithText(b.name).performClick()
+            waitFor(hasText("Сохранённого прогноза для этого места нет.", substring = true))
+            assertOldPlaceIsAbsent()
+            assertEquals(0, bCalls.get())
+
+            compose.onNodeWithText(retry).assertIsEnabled().performScrollTo().performClick()
             compose.waitUntil(timeoutMillis = 10_000L) { bCalls.get() == 1 }
-            compose.onNodeWithText("Проверяем доступность прогноза…").assertIsDisplayed()
+            compose.onNodeWithText(retrying).assertIsNotEnabled()
             assertOldPlaceIsAbsent()
 
             oldRequest.complete(WeatherForecastResult.Failure("late old place fixture"))
@@ -104,6 +116,8 @@ class WeatherForecastFallbackUiTest {
             waitFor(hasText("Для точки B нет сохранённых данных"))
             compose.onNodeWithText(WeatherDataStatus.UNAVAILABLE.label).assertIsDisplayed()
             assertOldPlaceIsAbsent()
+            assertEquals(1, aCalls.get())
+            assertEquals(1, bCalls.get())
         } finally {
             oldRequest.cancel()
             newRequest.cancel()

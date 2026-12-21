@@ -223,6 +223,23 @@ class WeatherRepository(
             ?.takeIf { it.belongsTo(location) && forecastCacheUsable(it, forecastClock()) }
     }
 
+    /** Screen entry and place selection may read the store, but must never call a provider. */
+    internal fun readStoredForecast(requested: WeatherLocation): WeatherForecastResult {
+        val snapshot = storage.load() as? WeatherLoadResult.Success
+            ?: return WeatherForecastResult.Failure("Не удалось прочитать сохранённый прогноз.")
+        val current = snapshot.locations.singleOrNull { it.id == requested.id }
+            ?: return WeatherForecastResult.Failure("Место прогноза отсутствует или неоднозначно.")
+        if (!sameForecastLocation(current, requested)) return WeatherForecastResult.Failure("Место прогноза изменилось.")
+        val matches = snapshot.forecasts.filter { it.locationId == current.id }
+        if (matches.size > 1) return WeatherForecastResult.Failure("Неоднозначный погодный кэш. Проверь сохранённое место.")
+        val cached = matches.singleOrNull()?.takeIf { it.belongsTo(current) && forecastCacheUsable(it, forecastClock()) }
+        return when {
+            cached != null -> WeatherForecastResult.Available(cached, fromCache = true)
+            forecastProvider is NotConfiguredWeatherProvider -> WeatherForecastResult.NotConfigured
+            else -> WeatherForecastResult.Unavailable("Сохранённого прогноза для этого места нет. Обнови прогноз вручную.")
+        }
+    }
+
     suspend fun fetchForecast(location: WeatherLocation, explicitRecheck: Boolean = false): WeatherForecastResult {
         val context = currentCoroutineContext()
         context.ensureActive()

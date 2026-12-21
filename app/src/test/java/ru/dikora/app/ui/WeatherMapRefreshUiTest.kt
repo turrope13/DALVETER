@@ -29,11 +29,11 @@ class WeatherMapRefreshUiTest {
 
     @Test fun standaloneLocationCanStillRefresh() {
         val calls = showWeather(linked = false)
+        awaitText("Сохранённого прогноза для этого места нет.", substring = true)
+        assertEquals(emptyList<String>(), calls.toList())
+        compose.onNodeWithText("Проверить обновление прогноза").assertIsEnabled().performScrollTo().performClick()
         awaitText("Тестовый источник временно недоступен")
         assertEquals(listOf("refresh-fixture"), calls.toList())
-        compose.onNodeWithText("Проверить обновление прогноза").assertIsEnabled().performScrollTo().performClick()
-        compose.waitUntil(10_000L) { calls.size == 2 }
-        assertEquals(listOf("refresh-fixture", "refresh-fixture"), calls.toList())
     }
 
     private fun assertUnavailableRefresh(section: String) {
