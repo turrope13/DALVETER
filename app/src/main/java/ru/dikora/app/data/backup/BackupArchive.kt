@@ -991,16 +991,19 @@ class BackupArchiveManager(private val context: Context) {
                 }
 
                 val store = LocalStore(context)
-                val finalPlaces = if (mode == BackupRestoreMode.FULL_REPLACE) {
-                    incomingPlaces
-                } else {
-                    val existing = (store.loadPlaces() as? PlaceLoadResult.Success)?.places.orEmpty()
-                    val existingIds = existing.map { it.id }.toSet()
-                    val newPlaces = incomingPlaces.filter { it.id !in existingIds }
-                    existing + newPlaces
+                var retainedPlacesCount = 0
+                val write = store.updatePlaces { existing ->
+                    if (mode == BackupRestoreMode.FULL_REPLACE) {
+                        incomingPlaces
+                    } else {
+                        // Read and retain current rows under the same lock as the confirmed write.
+                        retainedPlacesCount = existing.size
+                        val existingIds = existing.mapTo(mutableSetOf()) { it.id }
+                        existing + incomingPlaces.filterNot { it.id in existingIds }
+                    }
                 }
-                when (val write = store.updatePlaces { finalPlaces }) {
-                    is PlaceUpdateResult.Updated -> placesCount = incomingPlaces.size
+                when (write) {
+                    is PlaceUpdateResult.Updated -> placesCount = write.places.size - retainedPlacesCount
                     is PlaceUpdateResult.Rejected -> throw IOException("Запись MAP отклонена: ${write.message}")
                     is PlaceUpdateResult.WriteFailed -> throw IOException("Запись MAP не подтверждена: ${write.message}")
                 }
