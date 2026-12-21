@@ -109,10 +109,36 @@ class BackupGearWriteReceiptTest {
         assertEquals(listOf("fixture-item"), stored.kits.single().itemIds)
     }
 
-    private fun payload(withRelatedRecords: Boolean = false): Map<String, String> {
+    @Test fun fractionalIncomingQuantityCannotReplaceValidLocalGear() = runBlocking {
+        val manager = BackupArchiveManager(context)
+        val seeded = manager.applyPayload(payload(quantity = 7), emptyList(), BackupRestoreMode.FULL_REPLACE, null)
+        assertEquals(BackupRestoreExecutionStatus.SUCCESS, seeded.status)
+        val before = requireNotNull(gearPrefs.getString("snapshot_v1", null))
+        val malformed = JSONObject(before)
+        val item = malformed.getJSONArray("items").getJSONObject(0)
+        assertEquals(7, item.getInt("quantity"))
+        item.put("quantity", 1.5)
+        val wrapped = JSONObject().put("type", "string").put("value", malformed.toString())
+        val gearStore = JSONObject().put("snapshot_v1", wrapped)
+        val archive = JSONObject().put("schemaVersion", 1)
+            .put("stores", JSONObject().put("dikora_gear", gearStore))
+
+        val result = manager.applyPayload(
+            mapOf("data/gear.json" to archive.toString()), emptyList(), BackupRestoreMode.FULL_REPLACE, null
+        )
+
+        assertEquals("A fractional quantity must not replace the exact local snapshot", before,
+            gearPrefs.getString("snapshot_v1", null))
+        assertEquals(BackupRestoreExecutionStatus.PARTIAL, result.status)
+        assertEquals(0, result.gearItemsRestored)
+        assertEquals(0, result.gearKitsRestored)
+        assertTrue(result.warnings.isNotEmpty())
+    }
+
+    private fun payload(withRelatedRecords: Boolean = false, quantity: Int = 1): Map<String, String> {
         val item = JSONObject().put("id", "fixture-item").put("name", "Synthetic gear")
             .put("category", "CAMPING").put("direction", "UNIVERSAL").put("condition", "GOOD")
-            .put("quantity", 1).put("createdAt", 1000L).put("updatedAt", 1000L)
+            .put("quantity", quantity).put("createdAt", 1000L).put("updatedAt", 1000L)
         val kit = JSONObject().put("id", "fixture-kit").put("name", "Synthetic kit")
             .put("itemIds", JSONArray(listOf("fixture-item"))).put("isBuiltIn", false)
         val root = JSONObject().put("snapshot", JSONObject().put("items", JSONArray().put(item)).put("kits", JSONArray().put(kit)))
