@@ -32,3 +32,9 @@
 | `ru.dikora.app.ui.WeatherGpsFavoriteReentryUiTest` | `765f245cf5275186a84a8fd81a28a171fbd1f9a7786617c83c0bce9f7ca9dfb1` |
 | `ru.dikora.app.ui.WeatherGpsFavoriteSelectionUiTest` | `f87abf61ffcaf97324a89552288b0d8c0f6d5c533e1cf76fbef48a72e857c2ed` |
 | `ru.dikora.app.ui.WeatherPlaceReentryUiTest` | `e75ca7d47e880e879fa57b74cb6af69479f6a925e7afd5fc55d429021f0b3c3e` |
+
+## Вторая несвязанная отметка: измеренный отдельный RED
+
+`ad7f57fbfd238db3b467ef88e19055bb7d9f8849` / tree `632858ab650bff0455f9abca14370e4d8bbffde9`, sole parent `98fac103`, добавлен один тест, production и предыдущие четыре проверки неизменны. `WeatherGpsSecondFavoriteDuringReloadUiTest.committedGpsBecomesVisibleWhenSecondUnrelatedFavoriteChangesDuringReload` действительно выполнился: **1 EXPECTED_RED, 0 PASS / 0 ERROR / 0 SKIP**, Gradle exit **1**, **5m13s**. Верхний тип `$PromotedGpsMissingAfterSupersededRead`, прямой L223, точный `DALVETER_WEATHER_GPS_PROMOTED_LIVE_STALE_DURING_READ_V1`, нет cause/suppressed. SHA-256 закрытого XML `4b690e214e69bd1fc15155caf2fa39cdf0d42cbd20e308be6882c21a411e9894`.
+
+До L223 обе звезды подтверждены в настоящем синтетическом хранилище и на UI, C сохранена и видна после независимого повторного входа. На открытом экране остался A после позднего ответа перечитывания. Это подтверждает отдельное окно между двумя изменениями, не отменяет предыдущие 4/4. Локальный Robolectric, `LOCAL_ONLY_NO_OS_EGRESS_ATTESTATION`; Android-телефон/новый процесс не проверялись. Сырые XML/логи и данные пользователей не публикуются.
