@@ -1058,7 +1058,11 @@ class BackupArchiveManager(private val context: Context) {
                         val purchasedAt = if (itm.has("purchasedAt") && !itm.isNull("purchasedAt")) itm.optLong("purchasedAt") else null
                         val cond = runCatching { GearCondition.fromStored(itm.optString("condition")) }.getOrDefault(GearCondition.GOOD)
                         val cost = if (itm.has("cost") && !itm.isNull("cost")) itm.optDouble("cost") else null
-                        val qty = itm.optInt("quantity", 1)
+                        // Older payloads may omit quantity; a present value must not be coerced.
+                        val qty = if (!itm.has("quantity")) 1 else {
+                            ru.dikora.app.data.core.StoredNumbers.exactInt(itm.opt("quantity"))
+                                ?.takeIf { it > 0 } ?: throw IOException("Некорректное количество предмета GEAR.")
+                        }
                         val desc = itm.optString("description")
                         val notes = itm.optString("notes")
                         val createdAt = itm.optLong("createdAt", System.currentTimeMillis())
