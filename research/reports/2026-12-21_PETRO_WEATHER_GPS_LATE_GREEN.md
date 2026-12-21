@@ -17,3 +17,18 @@
 На `3b477e39de43944f866d0df698bac393b1eb63ed` / tree `fc48b7abe64c813c30548d677cdc654bf9abebba` один свежий Native Robolectric test `WeatherGpsConcurrentFavoriteUiTest.committedGpsBecomesVisibleWhenUnrelatedFavoriteChangesBeforePublication` завершился ожидаемым продуктовым RED: прямой `$PromotedGpsMissingFromLiveSelection` на L182, `DALVETER_WEATHER_GPS_PROMOTED_LIVE_STALE_V1`, без вложенной причины. Gradle exit **1**, **5m55s**, 0 PASS / 1 FAIL / 0 ERROR/SKIP. SHA-256 закрытого XML `c0a6fe51f73c6dd4071e1bad8f57da887eab5f09bb721c9fff8a7d6906f16667`.
 
 Сценарий дождался записи C, удержал только доставку подтверждённого результата экрану, отметил другое место избранным реальным действием и сравнил выбор до/после независимого повторного входа. На текущем экране остался А, при повторном входе выбралась C, звезда Б сохранилась. Это не опровергает три зелёных теста другой ветки; показывает самостоятельную гонку и обосновывает дополнительную узкую правку. Синтетические данные, локальный Robolectric, не реальный холодный Android-процесс. Сырые данные и APK не публиковались.
+
+## Четыре подтверждённых случая на точном потомке
+
+`98fac103c4dadebbeb06f63fc2366d756ccada15` / tree `1b4e8c68e103b974d3913ca8d0682c6ffcc5bd48`, direct parent `3b477e39`. Шесть строк в WeatherScreen: после существующего успешного перечитывания принять подтверждённое GPS-выбирание, только если живой token не менялся, снимок не заменён новым действием и подтверждённый ID однозначно первый по тому же правилу повторного входа. Ни новых чтений и записей, ни сетевого запроса. Все четыре теста побайтно прежние.
+
+Реальный чистый `:app:testDebugUnitTest` четырьмя точными фильтрами, Gradle exit **0**, `BUILD SUCCESSFUL in 5m 32s`, **4 PASS, 0 FAIL, 0 ERROR, 0 SKIP**, четыре свежих XML. `LOCAL_ONLY_NO_OS_EGRESS_ATTESTATION`; один Gradle worker, локальные проверенные SDK/JAR, APK/AAB не создавались. Подтверждены открытый экран, независимый повторный вход, прежнее обычное ранжирование и один сценарий с отмеченным избранным до завершения GPS.
+
+Две последовательные несвязанные мутации при перечитывании, отдельный случай выбора Б=C, устаревший permission callback и реальное завершение процесса Android всё ещё не покрыты. Не переносить результаты на `9de4f16` и не закрывать ТЗ‑14 целиком. Сырые XML/логи не опубликованы.
+
+| Набор | SHA-256 свежего XML |
+|---|---|
+| `ru.dikora.app.ui.WeatherGpsConcurrentFavoriteUiTest` | `a185830f4d2d3af60c558ae3408e2e9a445f24a60ebcdb91c47a014d3e72ffbf` |
+| `ru.dikora.app.ui.WeatherGpsFavoriteReentryUiTest` | `765f245cf5275186a84a8fd81a28a171fbd1f9a7786617c83c0bce9f7ca9dfb1` |
+| `ru.dikora.app.ui.WeatherGpsFavoriteSelectionUiTest` | `f87abf61ffcaf97324a89552288b0d8c0f6d5c533e1cf76fbef48a72e857c2ed` |
+| `ru.dikora.app.ui.WeatherPlaceReentryUiTest` | `e75ca7d47e880e879fa57b74cb6af69479f6a925e7afd5fc55d429021f0b3c3e` |
