@@ -2,6 +2,8 @@
 
 > **21.12.2026 · К исполнению Петро.** [ТЗ Петро · 10 этапов и 28 задач](PETRO_TECHNICAL_SPEC_2026-12-21.md). Актуальные поручения ТЗ-01…ТЗ-28 добавлены в [конец очереди](#petro-20261221). Подключить все шесть встроенных ролей, сохранить выполняемые задания и проверять результат каждые 30 минут. Запись в очереди сама по себе не подтверждает запуск.
 
+> **21.12 · 14:59 МСК.** ТЗ-01: [проверенный запуск на чистом CI](https://github.com/turrope13/DALVETER-test-builds/actions/runs/50795177500) идёт после исправления проверки Ubuntu; ТЗ-02: гость Android 35 загружается, [Wi-Fi гейт блокирует допуск](https://github.com/turrope13/DALVETER-test-builds/actions/runs/50794130532), установка NOT RUN. ТЗ-03: точный отпечаток входов Lint ещё исследуется. ТЗ-07: `338fccbd` новый узкий 320dp/200% тест без runtime. ТЗ-13…15: [локальные RED/GREEN](reports/2026-12-21_PETRO_WEATHER_LOCAL_RED_GREEN.md) 1 ожидаемый сбой и 12 PASS; отдельный GPS race не закрыт. ТЗ-16…17: [ARM64 JNI PASS](reports/2026-12-21_PETRO_NATIVE_ARM64_A83F1C7.md); APK с native и Qwen NOT RUN. ТЗ-19/24: [сведение Home и погоды](https://github.com/turrope13/DALVETER/commit/70e15fe3798420fa55b0e440d757f6a689b2a3b8) ровно пять файлов, 32 целевых метода запланированы, **новое дерево NOT RUN**. Полных приёмок 0/28.
+
 Updated 2026-12-20. Source baseline: a28df30e785680366023fd6aee92583c6b74b0ef for the recorded full JVM/Lint and targeted repeats; integration documentation may have a newer head. See [LATEST_CHECKPOINT.md](LATEST_CHECKPOINT.md) and [PETRO_MULTI_AGENT_PROTOCOL.md](PETRO_MULTI_AGENT_PROTOCOL.md).
 
 | Priority | Track | Work and acceptance | Current gate |
