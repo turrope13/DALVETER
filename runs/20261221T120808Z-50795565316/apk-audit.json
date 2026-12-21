@@ -1,0 +1,5 @@
+{
+  "available": false,
+  "file": "app/build/outputs/apk/debug/app-debug.apk",
+  "error": "AttributeError(\"'APK' object has no attribute 'validate_certificates'\")"
+}
