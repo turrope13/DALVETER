@@ -125,7 +125,10 @@ def main() -> int:
     if not args.apk.exists():
         print(f"APK not found: {args.apk}", file=sys.stderr)
         return 2
-    result = audit_apk(args.apk)
+    try:
+        result = audit_apk(args.apk)
+    except Exception as exc:  # noqa: BLE001 - a report must always be produced
+        result = {"available": False, "file": str(args.apk), "error": repr(exc)}
     text = json.dumps(result, indent=2, ensure_ascii=False) + "\n"
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)

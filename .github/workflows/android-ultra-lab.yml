@@ -76,6 +76,51 @@ jobs:
           test -f ./gradle/wrapper/gradle-wrapper.jar
           ./gradlew --version
 
+      - name: Prepare report directory
+        run: mkdir -p reports
+
+      # Scans run before llama.cpp is provisioned so that vendored upstream
+      # sources (xxhash headers etc.) do not create noise in the results.
+      - name: Secret scan (gitleaks)
+        if: always()
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          VER=8.24.3
+          curl -sSfL -o /tmp/gitleaks.tgz "https://github.com/gitleaks/gitleaks/releases/download/v${VER}/gitleaks_${VER}_linux_x64.tar.gz"
+          tar -xzf /tmp/gitleaks.tgz -C /tmp gitleaks
+          /tmp/gitleaks detect --source . --no-git --exit-code 0 \
+            --report-format json --report-path reports/gitleaks.json || \
+            echo '{"error":"gitleaks failed"}' > reports/gitleaks.json
+          python3 - <<'PY'
+          import json, pathlib
+          p = pathlib.Path('reports/gitleaks.json')
+          try:
+              data = json.loads(p.read_text() or '[]')
+              print(f"GITLEAKS_FINDINGS={len(data) if isinstance(data, list) else 'unknown'}")
+          except Exception as e:
+              print(f"GITLEAKS_PARSE_ERROR={e}")
+          PY
+
+      - name: Static security scan (Semgrep)
+        if: always()
+        continue-on-error: true
+        run: |
+          pip install --quiet --disable-pip-version-check semgrep
+          semgrep scan --quiet --json --output reports/semgrep.json \
+            --config p/secrets --config p/android app/src scripts research || \
+            echo '{"error":"semgrep failed"}' > reports/semgrep.json
+          python3 - <<'PY'
+          import json, pathlib
+          p = pathlib.Path('reports/semgrep.json')
+          try:
+              d = json.loads(p.read_text() or '{}')
+              res = d.get('results', [])
+              print(f"SEMGREP_FINDINGS={len(res)}")
+          except Exception as e:
+              print(f"SEMGREP_PARSE_ERROR={e}")
+          PY
+
       - name: Provision pinned llama.cpp sources (input for the offline native build)
         run: |
           set -euo pipefail
@@ -93,9 +138,6 @@ jobs:
 
       - name: Host JVM check that requires javac (cannot run in the sandbox)
         run: bash scripts/local/check-plus-code.sh
-
-      - name: Prepare report directory
-        run: mkdir -p reports
 
       - name: Prefetch verified Robolectric runtimes
         run: bash scripts/ci/cache-robolectric-sdks.sh
@@ -176,7 +218,21 @@ jobs:
           APK=$(ls app/build/outputs/apk/debug/*.apk 2>/dev/null | head -1 || true)
           if [ -n "$APK" ]; then
             sha256sum "$APK" > reports/apk.sha256
-            python3 research/android-ultra-lab/tools/apk_audit.py "$APK" --out reports/apk-audit.json || true
+            set +e
+            python3 research/android-ultra-lab/tools/apk_audit.py "$APK" --out reports/apk-audit.json 2> reports/apk-audit.err
+            AUDIT_EXIT=$?
+            set -e
+            if [ "$AUDIT_EXIT" != "0" ] || [ ! -s reports/apk-audit.json ]; then
+              python3 - "$AUDIT_EXIT" <<'PY'
+          import json, pathlib, sys
+          err = pathlib.Path('reports/apk-audit.err')
+          pathlib.Path('reports/apk-audit.json').write_text(json.dumps({
+              "available": False,
+              "audit_exit": int(sys.argv[1]),
+              "stderr": (err.read_text() if err.exists() else "")[-4000:],
+          }, indent=2) + "\n")
+          PY
+            fi
           else
             echo '{"available": false, "reason": "no debug APK produced"}' > reports/apk-audit.json
           fi
@@ -184,46 +240,6 @@ jobs:
       - name: Generate CycloneDX SBOM from resolved dependencies
         if: always()
         run: python3 research/android-ultra-lab/tools/dep_sbom.py reports/gradle-dependencies.txt --out reports/sbom.cdx.json || true
-
-      - name: Secret scan (gitleaks)
-        if: always()
-        continue-on-error: true
-        run: |
-          set -euo pipefail
-          VER=8.24.3
-          curl -sSfL -o /tmp/gitleaks.tgz "https://github.com/gitleaks/gitleaks/releases/download/v${VER}/gitleaks_${VER}_linux_x64.tar.gz"
-          tar -xzf /tmp/gitleaks.tgz -C /tmp gitleaks
-          /tmp/gitleaks detect --source . --no-git --exit-code 0 \
-            --report-format json --report-path reports/gitleaks.json || \
-            echo '{"error":"gitleaks failed"}' > reports/gitleaks.json
-          python3 - <<'PY'
-          import json, pathlib
-          p = pathlib.Path('reports/gitleaks.json')
-          try:
-              data = json.loads(p.read_text() or '[]')
-              print(f"GITLEAKS_FINDINGS={len(data) if isinstance(data, list) else 'unknown'}")
-          except Exception as e:
-              print(f"GITLEAKS_PARSE_ERROR={e}")
-          PY
-
-      - name: Static security scan (Semgrep)
-        if: always()
-        continue-on-error: true
-        run: |
-          pip install --quiet --disable-pip-version-check semgrep
-          semgrep scan --quiet --json --output reports/semgrep.json \
-            --config p/secrets --config p/android app/src scripts research || \
-            echo '{"error":"semgrep failed"}' > reports/semgrep.json
-          python3 - <<'PY'
-          import json, pathlib
-          p = pathlib.Path('reports/semgrep.json')
-          try:
-              d = json.loads(p.read_text() or '{}')
-              res = d.get('results', [])
-              print(f"SEMGREP_FINDINGS={len(res)}")
-          except Exception as e:
-              print(f"SEMGREP_PARSE_ERROR={e}")
-          PY
 
       - name: Assemble markdown report
         if: always()
