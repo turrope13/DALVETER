@@ -69,7 +69,7 @@ target_include_directories(dikora_llama_jni PRIVATE
 )
 
 if(ANDROID)
-    target_link_options(dikora_llama_jni PRIVATE "LINKER:-z,max-page-size=16384" "LINKER:--exclude-libs,ALL")
+    target_link_options(dikora_llama_jni PRIVATE "LINKER:-z,max-page-size=16384" "LINKER:-z,common-page-size=16384" "LINKER:--exclude-libs,ALL")
     find_library(log-lib log)
     find_library(android-lib android)
     target_link_libraries(dikora_llama_jni PRIVATE
