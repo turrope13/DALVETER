@@ -219,3 +219,7 @@ Independent full discovery cross-check reproduced the two source ledger digests.
 | `legacyInvertedIntervalAllowsSavingNoteWithoutChangingStart` | FAIL, unclassified |
 
 0 PASS, 2 FAIL, 0 ERROR, 0 SKIP. No recognized `failure_phase` was emitted; specifically no `SAVE_ENABLED_AFTER_INVALID_START_ACCEPTED`. This does not establish a date-guard defect or a failure to save a legacy note, nor prove correctness. Before a production change, isolate each test at a bounded phase with independently reviewed evidence for dialog/fixture, accepted values and save action. No new run, product change, Android device test or full regression from this observer.
+
+### Bounded weather due-queue diagnostic active, 06:00 cycle
+
+[Run 50717845163](https://github.com/turrope13/DALVETER-test-builds/actions/runs/50717845163), exact controller [b81fca9](https://github.com/turrope13/DALVETER-test-builds/commit/b81fca9c6d0866a98d45227ee8f7a3b6b0ddaa45) tree `ecbdf4fe5581cc7cd2db6829a11d4f29c6e1701f`, app `f6ca2907a1f42ec405a418889d90ab0a8939387d` tree `04b7ec6abd274f255cde609cfed2083b8db3b7b9`. Repository public and standard ubuntu-24.04, no other pending/active heavy run at dispatch; unique monitored branch, attempt 1. Independent exact diff, Actionlint, 34 source/receipt admissible pairs and six negative phase checks passed. Scope `weather_gps_favorite_due_f6ca2907_one` and single weather method only. CI **IN PROGRESS** on admission; watcher saved for 06:20 MSK. No restart, package, publishing, product change, device or full regression from this gate.
