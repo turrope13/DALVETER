@@ -76,6 +76,24 @@ jobs:
           test -f ./gradle/wrapper/gradle-wrapper.jar
           ./gradlew --version
 
+      - name: Provision pinned llama.cpp sources (input for the offline native build)
+        run: |
+          set -euo pipefail
+          DEST=app/src/main/cpp/llama.cpp
+          if [ -f "$DEST/CMakeLists.txt" ]; then
+            echo "llama.cpp already present"
+            exit 0
+          fi
+          mkdir -p "$DEST"
+          # Commit pinned by app/src/main/cpp/CMakeLists.txt (release b4445).
+          curl -sSfL "https://codeload.github.com/ggml-org/llama.cpp/tar.gz/c07d437bbd417f42b122e767ad42b3298767dca0" \
+            | tar -xz --strip-components=1 -C "$DEST"
+          test -f "$DEST/CMakeLists.txt"
+          echo "llama.cpp provisioned at c07d437b (b4445); not committed to git"
+
+      - name: Host JVM check that requires javac (cannot run in the sandbox)
+        run: bash scripts/local/check-plus-code.sh
+
       - name: Prepare report directory
         run: mkdir -p reports
 
