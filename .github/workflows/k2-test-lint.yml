@@ -109,12 +109,23 @@ jobs:
                   print(f"- lint XML parse failed: {ex}")
           gp = 'receipts/gradle.log'
           if os.path.isfile(gp):
+              import re as _re
               glines = open(gp, encoding='utf-8', errors='ignore').read().splitlines()
-              marks = [l for l in glines if any(k in l for k in ('MAP-FIXTURE', 'MAP-POINTER', 'AssertionError', ' FAILED', 'ComposeTimeoutException', 'KEY_NOT_INSERTED'))]
+              keys = ('MAP-FIXTURE', 'MAP-POINTER', 'AssertionError', ' FAILED', 'ComposeTimeoutException', 'KEY_NOT_INSERTED')
+              marks = []
+              cap = 0
+              for l in glines:
+                  if any(k in l for k in keys):
+                      lc = _re.sub(r'SemanticsConfiguration@[0-9a-f]+\{[^}]*\}', 'Cfg{...}', l)
+                      marks.append(lc[:700])
+                      cap = 40 if 'MAP-' in l else cap
+                  elif cap > 0:
+                      marks.append(l[:300])
+                      cap -= 1
               if marks:
-                  print(f"- gradle.log markers ({len(marks)}), last {min(len(marks),50)}:")
-                  for l in marks[-50:]:
-                      print(f"  {l[:280]}")
+                  print(f"- gradle.log markers ({len(marks)} lines):")
+                  for l in marks[-200:]:
+                      print(f"  {l}")
           gradle_log = 'receipts/gradle.log'
           if os.path.isfile(gradle_log):
               tail = open(gradle_log, encoding='utf-8', errors='ignore').read()[-1500:]
