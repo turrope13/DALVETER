@@ -62,3 +62,11 @@ PASS 12/12, в том числе Robolectric API 34 — смена/сброс р
 - Флак WeatherHeadless ComposeTimeout ×2 → waitUntil 10s→20s (`c166607de`), условие не ослаблено.
 - Kotlin-уроки: constructor params need val; LocalModelInfo.estimatedWorkingMiB Int?; JUnit4 message-first; singleton set не мутируется.
 - Следующее: остаток intelligence (Telemetry/GeoContext/Expedition), dep-цепочки PLANNED, §19.
+
+---
+## Обновление 2026-12-22 22:45Z (цикл 5 ST005)
+- Эталон: `5d3200d49` GREEN **2105/0/0/1**, lint 0/33 (с старта 1878 → +227).
+- `IntelligenceTelemetryGeoTest.kt` — 33 теста: TelemetryCollector (states/limit2000/interrupt), TrackingAdvisor (FRESH/MISSING/CONFLICT/LOW_ACCURACY/notices), MotionAdvisor (все 8 состояний), RelativeRange, GeoRoute project/length, GeoAdvisor (NEAR/DEVIATION/NOTICE priorities), WaypointAdvisor.
+- Рецидив флака #3 BundledLayers — прошёл в `5d3200d49` (re-run не понадобился отдельно).
+- Уроки: Observation запрещает отрицательные таймстемпы (нужен null); DeviceTelemetry требует ≥1 наблюдения; interrupt-флаг сбрасывать в finally.
+- intelligence остаток без тестов: Expedition, Execution, Integration, AdaptivePlanning, Scenario, EquipmentContext, Presentation, Briefing, Dialogue (углублённо).
