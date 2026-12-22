@@ -110,7 +110,7 @@ jobs:
           gp = 'receipts/gradle.log'
           if os.path.isfile(gp):
               glines = open(gp, encoding='utf-8', errors='ignore').read().splitlines()
-              marks = [l for l in glines if any(k in l for k in ('MAP-FIXTURE', 'MAP-POINTER', 'AssertionError', ' FAILED', 'ComposeTimeoutException'))]
+              marks = [l for l in glines if any(k in l for k in ('MAP-FIXTURE', 'MAP-POINTER', 'AssertionError', ' FAILED', 'ComposeTimeoutException', 'KEY_NOT_INSERTED'))]
               if marks:
                   print(f"- gradle.log markers ({len(marks)}), last {min(len(marks),50)}:")
                   for l in marks[-50:]:

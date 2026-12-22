@@ -140,3 +140,13 @@ dependencies {
     debugImplementation(libs.compose.ui.tooling)
     debugImplementation(libs.compose.ui.test.manifest)
 }
+
+
+// CI diagnosis: surface test stdout (MAP-FIXTURE probes) and failure causes in gradle.log.
+tasks.withType<Test> {
+    testLogging {
+        showStandardStreams = true
+        showExceptions = true
+        showCauses = true
+    }
+}
