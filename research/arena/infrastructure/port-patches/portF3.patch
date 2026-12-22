@@ -1,0 +1,457 @@
+diff --git a/app/src/main/java/ru/dikora/app/data/weather/WeatherPilotTimeLabels.kt b/app/src/main/java/ru/dikora/app/data/weather/WeatherPilotTimeLabels.kt
+new file mode 100644
+index 000000000..f96b0d8e7
+--- /dev/null
++++ b/app/src/main/java/ru/dikora/app/data/weather/WeatherPilotTimeLabels.kt
+@@ -0,0 +1,67 @@
++package ru.dikora.app.data.weather
++
++import java.time.DateTimeException
++import java.time.Instant
++import java.time.ZoneId
++import java.time.format.DateTimeFormatter
++import java.util.Locale
++
++internal enum class WeatherDisplayTimeBasis(val label: String) {
++    VERIFIED_PILOT_CITY("время места"),
++    DEVICE_TIME_STRICT_FALLBACK("время устройства"),
++}
++
++/** Display only: use one policy for receipt, validity, and forecast points; never change the stored instants. */
++internal class WeatherPilotTimeLabels private constructor(
++    private val zone: ZoneId,
++    val basis: WeatherDisplayTimeBasis,
++) {
++    fun format(timestamp: Long): String = "${formatCompact(timestamp)} · ${basis.label}"
++
++    /** When the card already names the time basis, don't repeat it after each timestamp. */
++    fun formatCompact(timestamp: Long): String {
++        val time = Instant.ofEpochMilli(timestamp).atZone(zone)
++        val stamp = timeLabel.format(time)
++        return if (zone.rules.getValidOffsets(time.toLocalDateTime()).size > 1) {
++            "$stamp UTC${offsetLabel.format(time)}"
++        } else stamp
++    }
++
++    companion object {
++        private val timeLabel = DateTimeFormatter.ofPattern("dd.MM.yyyy · HH:mm", Locale("ru"))
++        private val offsetLabel = DateTimeFormatter.ofPattern("xxx", Locale.ROOT)
++
++        // Verified city entries in IANA tzdb 2026f, not a zone map for all places in either region.
++        // https://data.iana.org/time-zones/tzdb-2026f/zone1970.tab
++        // https://data.iana.org/time-zones/tzdb-2026f/europe
++        private val verifiedCityZones = mapOf(
++            "met_region_RU-PRI" to "Asia/Vladivostok",
++            "met_region_RU-CHU" to "Asia/Anadyr",
++        )
++
++        fun forPilotCity(
++            center: MetRegionCenters.Center?,
++            forecast: WeatherForecast?,
++            deviceZone: ZoneId = ZoneId.systemDefault(),
++            resolveNamedZone: (String) -> ZoneId = { ZoneId.of(it) },
++        ): WeatherPilotTimeLabels {
++            val location = center?.takeIf { it == MetRegionCenters.find(it.regionId) }?.location()
++            val expectedZone = if (location != null && forecast != null &&
++                forecast.metCache != null && forecast.belongsTo(location)
++            ) verifiedCityZones[location.id] else null
++
++            val verifiedZone = expectedZone?.let { id ->
++                try {
++                    resolveNamedZone(id).takeIf { it.id == id }
++                } catch (_: DateTimeException) {
++                    null
++                }
++            }
++            return if (verifiedZone != null) {
++                WeatherPilotTimeLabels(verifiedZone, WeatherDisplayTimeBasis.VERIFIED_PILOT_CITY)
++            } else {
++                WeatherPilotTimeLabels(deviceZone, WeatherDisplayTimeBasis.DEVICE_TIME_STRICT_FALLBACK)
++            }
++        }
++    }
++}
+diff --git a/app/src/main/java/ru/dikora/app/ui/screens/MetCityPilotForecast.kt b/app/src/main/java/ru/dikora/app/ui/screens/MetCityPilotForecast.kt
+index ee6ee3a32..95b78ecd0 100644
+--- a/app/src/main/java/ru/dikora/app/ui/screens/MetCityPilotForecast.kt
++++ b/app/src/main/java/ru/dikora/app/ui/screens/MetCityPilotForecast.kt
+@@ -36,7 +36,7 @@ private const val MET_CONTACT = "https://github.com/turrope13/DALVETER"
+ private class MetCityGrant
+ 
+ @Composable
+-internal fun MetCityPilotForecast(render: @Composable (WeatherForecastResult.Available) -> Unit) {
++internal fun MetCityPilotForecast(render: @Composable (WeatherForecastResult.Available, MetRegionCenters.Center) -> Unit) {
+     if (!metCityPilotEnabled()) return
+     val context = LocalContext.current
+     var readComplete by remember(context) { mutableStateOf(false) }
+@@ -52,7 +52,9 @@ internal fun MetCityPilotForecast(render: @Composable (WeatherForecastResult.Ava
+         Text(if (selectedRegion == null) "Выбери регион в настройках." else "Для этого региона нет проверенного центра прогноза.")
+         return
+     }
+-    key(center.regionId) { MetCityPilotForCenter(center, render) }
++    key(center.regionId) {
++        MetCityPilotForCenter(center) { available -> render(available, center) }
++    }
+ }
+ 
+ @Composable
+diff --git a/app/src/main/java/ru/dikora/app/ui/screens/WeatherScreen.kt b/app/src/main/java/ru/dikora/app/ui/screens/WeatherScreen.kt
+index b1f03e38c..735b07b26 100644
+--- a/app/src/main/java/ru/dikora/app/ui/screens/WeatherScreen.kt
++++ b/app/src/main/java/ru/dikora/app/ui/screens/WeatherScreen.kt
+@@ -99,6 +99,7 @@ import ru.dikora.app.data.journal.OutingEntity
+ import ru.dikora.app.data.journal.OutingKind
+ import ru.dikora.app.data.journal.OutingStatus
+ import ru.dikora.app.data.planner.PlannerPlan
++import ru.dikora.app.data.weather.MetRegionCenters
+ import ru.dikora.app.data.weather.WeatherDataStatus
+ import ru.dikora.app.data.weather.WeatherForecast
+ import ru.dikora.app.data.weather.nearbySample
+@@ -116,6 +117,7 @@ import ru.dikora.app.data.weather.NotConfiguredWeatherProvider
+ import ru.dikora.app.data.weather.WeatherRepository
+ import ru.dikora.app.data.weather.WeatherSnapshot
+ import ru.dikora.app.data.weather.WeatherWriteResult
++import ru.dikora.app.data.weather.WeatherPilotTimeLabels
+ import ru.dikora.app.ui.theme.DikoraErrorState
+ import ru.dikora.app.ui.theme.DikoraLoadingState
+ import ru.dikora.app.ui.theme.DikoraExpeditionHeader
+@@ -384,10 +386,10 @@ fun WeatherScreen(
+             when (selectedSection) {
+                 WeatherSection.NOW -> {
+                     if (!metCityPilotEnabled()) WeatherSectionHeading("Погода сейчас", "Здесь показываются только данные, реально полученные от подключённого источника.")
+-                    MetCityPilotForecast { available ->
++                    MetCityPilotForecast { available, center ->
+                         // A pilot result can arrive before this parent recomposes or its next tick fires.
+                         val pilotNow = forecastClockTick.value.let { repository.forecastTimeNow() }
+-                        PilotForecastReadings(available, pilotNow)
++                        PilotForecastReadings(available, pilotNow, center)
+                     }
+                     CurrentLocationCard(
+                         places = places,
+@@ -750,16 +752,22 @@ fun WeatherScreen(
+ private fun forecastStatusDetail(
+     result: WeatherForecastResult.Available,
+     status: WeatherDataStatus,
+-    now: Long
++    now: Long,
++    pilotTime: WeatherPilotTimeLabels? = null,
+ ): String = buildString {
+     result.fallback?.let { appendLine(it.label) }
+     if (result.fromCache) append("Локальный кэш · ")
+-    append("Источник: ${result.forecast.sourceName} · получено ${formatWeatherForecastTime(result.forecast.fetchedAt)}")
+-    append(" · ${forecastValidityLabel(result.forecast, status, now)} · ${result.forecast.attribution}")
++    append("Источник: ${result.forecast.sourceName} · получено ${forecastTimestampLabel(result.forecast.fetchedAt, pilotTime)}")
++    append(" · ${forecastValidityLabel(result.forecast, status, now, pilotTime)} · ${result.forecast.attribution}")
+ }
+ 
+ @Composable
+-internal fun PilotForecastReadings(available: WeatherForecastResult.Available, pilotNow: Long) {
++internal fun PilotForecastReadings(
++    available: WeatherForecastResult.Available,
++    pilotNow: Long,
++    center: MetRegionCenters.Center? = null,
++    deviceZone: ZoneId = ZoneId.systemDefault(),
++) {
+     if (available.forecast.fetchedAt > pilotNow) {
+         StatusCard(WeatherDataStatus.UNAVAILABLE,
+             "Время получения прогноза ещё не наступило по часам устройства. Проверь дату и время.")
+@@ -770,22 +778,29 @@ internal fun PilotForecastReadings(available: WeatherForecastResult.Available, p
+                 style = MaterialTheme.typography.titleSmall,
+                 fontWeight = FontWeight.Bold)
+         }
++        val pilotTime = WeatherPilotTimeLabels.forPilotCity(center, available.forecast, deviceZone)
++        Text(pilotTime.basis.label, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+         val point = available.forecast.nearbySample(pilotNow)?.point
+             ?: available.forecast.hourly.lastOrNull { it.time <= pilotNow && forecastPointHasData(it) }
+-        point?.let { WeatherForecastPointCard(it, fullWidthTemperature = true) }
+-        PilotForecastSource(available, status, pilotNow)
++        point?.let { WeatherForecastPointCard(it, fullWidthTemperature = true, pilotTime = pilotTime) }
++        PilotForecastSource(available, status, pilotNow, pilotTime)
+     }
+ }
+ 
+ @Composable
+-private fun PilotForecastSource(result: WeatherForecastResult.Available, status: WeatherDataStatus, now: Long) {
++private fun PilotForecastSource(
++    result: WeatherForecastResult.Available,
++    status: WeatherDataStatus,
++    now: Long,
++    pilotTime: WeatherPilotTimeLabels,
++) {
+     var expanded by remember(result.forecast.locationId) { mutableStateOf(false) }
+     TextButton(onClick = { expanded = !expanded }, modifier = Modifier.fillMaxWidth()) {
+         val action = if (expanded) "Скрыть детали" else "Сроки и лицензия"
+         Text("Источник: MET Norway / CC BY 4.0 · $action")
+     }
+     if (expanded) {
+-        Text(forecastStatusDetail(result, status, now), style = MaterialTheme.typography.bodyMedium)
++        Text(forecastStatusDetail(result, status, now, pilotTime), style = MaterialTheme.typography.bodyMedium)
+     }
+ }
+ 
+@@ -860,10 +875,11 @@ private fun WeatherEmptyState(title: String, body: String, action: (@Composable
+ private fun WeatherForecastPointCard(
+     point: ru.dikora.app.data.weather.WeatherForecastPoint,
+     fullWidthTemperature: Boolean = false,
++    pilotTime: WeatherPilotTimeLabels? = null,
+ ) {
+     Card(Modifier.fillMaxWidth().padding(vertical = 3.dp), shape = DikoraTokens.cardRadius, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
+         Column(Modifier.padding(12.dp)) {
+-            Text(formatWeatherForecastTime(point.time), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
++            Text(forecastTimestampLabel(point.time, pilotTime), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+             point.temperatureC?.let { temperature ->
+                 if (fullWidthTemperature) {
+                     Text("Температура", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+@@ -893,8 +909,8 @@ private fun WeatherForecastPointCard(
+                 point.pressureHpa?.let { add(R.drawable.dv_weather_metric_pressure to "Давление: ${formatNumber(it)} гПа") }
+                 point.cloudCoverPercent?.let { add(R.drawable.dv_weather_metric_cloud_cover to "Облачность: $it%") }
+                 point.visibilityKm?.let { add(R.drawable.dv_weather_metric_visibility to "Видимость: ${formatNumber(it)} км") }
+-                point.sunriseAt?.let { add(R.drawable.dv_weather_condition_sunrise to "Восход: ${formatWeatherForecastTime(it)}") }
+-                point.sunsetAt?.let { add(R.drawable.dv_weather_condition_sunset to "Закат: ${formatWeatherForecastTime(it)}") }
++                point.sunriseAt?.let { add(R.drawable.dv_weather_condition_sunrise to "Восход: ${forecastTimestampLabel(it, pilotTime)}") }
++                point.sunsetAt?.let { add(R.drawable.dv_weather_condition_sunset to "Закат: ${forecastTimestampLabel(it, pilotTime)}") }
+             }
+             if (known.isEmpty() && point.temperatureC == null) Text("Источник не предоставил значений для этой точки времени.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+             else known.forEach { (icon, label) -> WeatherMetricRow(icon, label) }
+@@ -1186,9 +1202,17 @@ internal fun formatWeatherForecastTime(timestamp: Long, zone: ZoneId = ZoneId.sy
+     } else label
+ }
+ 
+-private fun forecastValidityLabel(forecast: WeatherForecast, status: WeatherDataStatus, now: Long): String {
++private fun forecastTimestampLabel(timestamp: Long, pilotTime: WeatherPilotTimeLabels?): String =
++    pilotTime?.formatCompact(timestamp) ?: formatWeatherForecastTime(timestamp)
++
++private fun forecastValidityLabel(
++    forecast: WeatherForecast,
++    status: WeatherDataStatus,
++    now: Long,
++    pilotTime: WeatherPilotTimeLabels?,
++): String {
+     val until = forecast.validUntil ?: return "срок действия не указан"
+-    val label = formatWeatherForecastTime(until)
++    val label = forecastTimestampLabel(until, pilotTime)
+     return when {
+         until <= now -> "срок действия истёк: $label"
+         status == WeatherDataStatus.CURRENT -> "действует до $label"
+diff --git a/app/src/test/java/ru/dikora/app/data/weather/WeatherPilotTimeLabelsTest.kt b/app/src/test/java/ru/dikora/app/data/weather/WeatherPilotTimeLabelsTest.kt
+new file mode 100644
+index 000000000..2f0dee059
+--- /dev/null
++++ b/app/src/test/java/ru/dikora/app/data/weather/WeatherPilotTimeLabelsTest.kt
+@@ -0,0 +1,111 @@
++package ru.dikora.app.data.weather
++
++import java.time.Instant
++import java.time.ZoneId
++import java.time.ZoneOffset
++import java.time.zone.ZoneRulesException
++import org.junit.Assert.assertEquals
++import org.junit.Test
++
++class WeatherPilotTimeLabelsTest {
++    private val moscow = ZoneId.of("Europe/Moscow")
++    private val vladivostok = checkNotNull(MetRegionCenters.find("RU-PRI"))
++    private val anadyr = checkNotNull(MetRegionCenters.find("RU-CHU"))
++
++    @Test fun vladivostokReceiptPointAndExpiryUseCityMidnightOnAMoscowDevice() {
++        val forecast = forecast(vladivostok, "13:55", "14:00", "14:05")
++        val labels = WeatherPilotTimeLabels.forPilotCity(vladivostok, forecast, deviceZone = moscow)
++        assertEquals(WeatherDisplayTimeBasis.VERIFIED_PILOT_CITY, labels.basis)
++        assertEquals("20.12.2026 · 23:55 · время места", labels.format(forecast.fetchedAt))
++        assertEquals("21.12.2026 · 00:00 · время места", labels.format(checkNotNull(forecast.current).time))
++        assertEquals("21.12.2026 · 00:05 · время места", labels.format(checkNotNull(forecast.validUntil)))
++    }
++
++    @Test fun anadyrReceiptPointAndExpiryUseItsOwnMidnightOnAMoscowDevice() {
++        val forecast = forecast(anadyr, "11:55", "12:00", "12:05")
++        val labels = WeatherPilotTimeLabels.forPilotCity(anadyr, forecast, deviceZone = moscow)
++        assertEquals(WeatherDisplayTimeBasis.VERIFIED_PILOT_CITY, labels.basis)
++        assertEquals("20.12.2026 · 23:55 · время места", labels.format(forecast.fetchedAt))
++        assertEquals("21.12.2026 · 00:00 · время места", labels.format(checkNotNull(forecast.current).time))
++        assertEquals("21.12.2026 · 00:05 · время места", labels.format(checkNotNull(forecast.validUntil)))
++    }
++
++    @Test fun unknownAndNonAllowlistedCentersUseLabeledDeviceMidnight() {
++        val sameOffsetNeighbor = checkNotNull(MetRegionCenters.find("RU-KAM"))
++        val unknown = WeatherPilotTimeLabels.forPilotCity(null, null, deviceZone = moscow)
++        val unlisted = WeatherPilotTimeLabels.forPilotCity(sameOffsetNeighbor, forecast(sameOffsetNeighbor), deviceZone = moscow)
++        for (labels in listOf(unknown, unlisted)) {
++            assertEquals(WeatherDisplayTimeBasis.DEVICE_TIME_STRICT_FALLBACK, labels.basis)
++            assertEquals("20.12.2026 · 23:55 · время устройства", labels.format(instant("20:55")))
++            assertEquals("21.12.2026 · 00:05 · время устройства", labels.format(instant("21:05")))
++        }
++    }
++
++    @Test fun cityIdAloneCannotLabelAnotherForecastOrNonCanonicalPoint() {
++        val candidate = forecast(vladivostok)
++        val mismatches = listOf(
++            vladivostok.copy(longitude = vladivostok.longitude + 0.0001) to candidate,
++            vladivostok to forecast(anadyr),
++            vladivostok to candidate.copy(metCache = checkNotNull(candidate.metCache).copy(longitudeKey = "131.9101")),
++            vladivostok to candidate.copy(metCache = null),
++            vladivostok to candidate.copy(sourceName = "other fixture source"),
++        )
++        for ((center, forecast) in mismatches) {
++            val labels = WeatherPilotTimeLabels.forPilotCity(center, forecast, deviceZone = moscow) {
++                error("An unmatched point must not reach the timezone resolver")
++            }
++            assertEquals(WeatherDisplayTimeBasis.DEVICE_TIME_STRICT_FALLBACK, labels.basis)
++            assertEquals("20.12.2026 · 17:05 · время устройства", labels.format(instant("14:05")))
++        }
++    }
++
++    @Test fun unavailableOrSubstitutedNamedRuleUsesStrictDeviceFallback() {
++        val lookups: List<(String) -> ZoneId> = listOf(
++            { id -> throw ZoneRulesException("fixture unavailable $id") },
++            { ZoneOffset.ofHours(10) }, // Even a matching current offset is not a named timezone.
++            { moscow },
++        )
++        for (lookup in lookups) {
++            val labels = WeatherPilotTimeLabels.forPilotCity(vladivostok, forecast(vladivostok), deviceZone = moscow) {
++                assertEquals("Asia/Vladivostok", it)
++                lookup(it)
++            }
++            assertEquals(WeatherDisplayTimeBasis.DEVICE_TIME_STRICT_FALLBACK, labels.basis)
++            assertEquals("20.12.2026 · 17:05 · время устройства", labels.format(instant("14:05")))
++        }
++    }
++
++    @Test fun strictDeviceFallbackRetainsOffsetWhenTheDeviceHourRepeats() {
++        val labels = WeatherPilotTimeLabels.forPilotCity(null, null, deviceZone = ZoneId.of("Europe/Berlin"))
++        assertEquals("26.10.2025 · 02:30 UTC+02:00 · время устройства",
++            labels.format(Instant.parse("2025-10-26T00:30:00Z").toEpochMilli()))
++        assertEquals("26.10.2025 · 02:30 UTC+01:00 · время устройства",
++            labels.format(Instant.parse("2025-10-26T01:30:00Z").toEpochMilli()))
++    }
++
++    @Test fun compactLabelKeepsMidnightAndFoldOffsetsWithoutRepeatingTheBasis() {
++        val city = WeatherPilotTimeLabels.forPilotCity(vladivostok, forecast(vladivostok), deviceZone = moscow)
++        assertEquals("21.12.2026 · 00:05", city.formatCompact(instant("14:05")))
++        assertEquals("время места", city.basis.label)
++
++        val device = WeatherPilotTimeLabels.forPilotCity(null, null, deviceZone = ZoneId.of("Europe/Berlin"))
++        assertEquals("26.10.2025 · 02:30 UTC+01:00",
++            device.formatCompact(Instant.parse("2025-10-26T01:30:00Z").toEpochMilli()))
++        assertEquals("время устройства", device.basis.label)
++    }
++
++    private fun forecast(
++        center: MetRegionCenters.Center,
++        receipt: String = "13:55",
++        point: String = "14:00",
++        expiry: String = "14:05",
++    ): WeatherForecast {
++        val place = center.location()
++        val (latitude, longitude) = checkNotNull(place.metCoordinates())
++        return WeatherForecast(place.id, instant(receipt), instant(expiry), MET_SOURCE_NAME, "synthetic",
++            current = WeatherForecastPoint(instant(point), temperatureC = 0.0),
++            metCache = MetCacheMetadata(latitude, longitude, lastModified = null))
++    }
++
++    private fun instant(time: String) = Instant.parse("2026-12-20T$time:00Z").toEpochMilli()
++}
+diff --git a/app/src/test/java/ru/dikora/app/ui/WeatherCityPilotReadingsUiTest.kt b/app/src/test/java/ru/dikora/app/ui/WeatherCityPilotReadingsUiTest.kt
+index 7767d82f9..2a6016186 100644
+--- a/app/src/test/java/ru/dikora/app/ui/WeatherCityPilotReadingsUiTest.kt
++++ b/app/src/test/java/ru/dikora/app/ui/WeatherCityPilotReadingsUiTest.kt
+@@ -15,15 +15,21 @@ import androidx.compose.ui.test.*
+ import androidx.compose.ui.test.junit4.createComposeRule
+ import androidx.compose.ui.text.TextLayoutResult
+ import androidx.compose.ui.unit.Density
++import java.time.Instant
++import java.time.ZoneId
+ import org.junit.Rule
+ import org.junit.Test
+ import org.junit.runner.RunWith
+ import org.robolectric.RobolectricTestRunner
+ import org.robolectric.annotation.Config
+ import org.robolectric.annotation.GraphicsMode
++import ru.dikora.app.data.weather.MET_SOURCE_NAME
++import ru.dikora.app.data.weather.MetCacheMetadata
++import ru.dikora.app.data.weather.MetRegionCenters
+ import ru.dikora.app.data.weather.WeatherForecast
+ import ru.dikora.app.data.weather.WeatherForecastPoint
+ import ru.dikora.app.data.weather.WeatherForecastResult
++import ru.dikora.app.data.weather.metCoordinates
+ import ru.dikora.app.ui.screens.PilotForecastReadings
+ import ru.dikora.app.ui.theme.DikoraTheme
+ 
+@@ -73,7 +79,69 @@ class WeatherCityPilotReadingsUiTest {
+         stale.performScrollTo().assertIsDisplayed()
+     }
+ 
+-    private fun assertTextFits(node: SemanticsNodeInteraction) {
++    @Test fun canonicalPilotShowsCompactCityTimesAcrossMidnightAt200Percent() {
++        showCachedPilot("RU-PRI", "13:55", "14:00", "14:05")
++        assertPilotTimes(
++            basis = "время места",
++            sample = "21.12.2026 · 00:00",
++            receipt = "20.12.2026 · 23:55",
++            expiry = "21.12.2026 · 00:05",
++        )
++        compose.onNodeWithText("время устройства").assertDoesNotExist()
++        compose.onNodeWithText("20.12.2026 · 17:00").assertDoesNotExist()
++    }
++
++    @Test fun unlistedPilotLabelsCompactDeviceTimeWithoutBorrowingNeighborOffset() {
++        // Kamchatka is a genuine pilot center, but is deliberately not in the two-city timezone list.
++        showCachedPilot("RU-KAM", "20:55", "21:00", "21:05")
++        assertPilotTimes(
++            basis = "время устройства",
++            sample = "21.12.2026 · 00:00",
++            receipt = "20.12.2026 · 23:55",
++            expiry = "21.12.2026 · 00:05",
++        )
++        compose.onNodeWithText("время места").assertDoesNotExist()
++        compose.onNodeWithText("21.12.2026 · 09:00").assertDoesNotExist()
++    }
++
++    private fun showCachedPilot(regionId: String, received: String, sample: String, validUntil: String) {
++        fun epoch(time: String) = Instant.parse("2026-12-20T$time:00Z").toEpochMilli()
++        val center = checkNotNull(MetRegionCenters.find(regionId))
++        val location = center.location()
++        val (latitude, longitude) = checkNotNull(location.metCoordinates())
++        val point = WeatherForecastPoint(epoch(sample), temperatureC = 12.0)
++        val result = WeatherForecastResult.Available(
++            WeatherForecast(location.id, epoch(received), epoch(validUntil), MET_SOURCE_NAME, "synthetic cache",
++                hourly = listOf(point), metCache = MetCacheMetadata(latitude, longitude, null)),
++            fromCache = true,
++        )
++        compose.setContent {
++            val density = LocalDensity.current
++            CompositionLocalProvider(LocalDensity provides Density(density.density, 2f)) {
++                DikoraTheme(darkTheme = false) {
++                    Column(Modifier.verticalScroll(rememberScrollState())) {
++                        PilotForecastReadings(result, point.time, center, deviceZone = ZoneId.of("Europe/Moscow"))
++                    }
++                }
++            }
++        }
++    }
++
++    private fun assertPilotTimes(basis: String, sample: String, receipt: String, expiry: String) {
++        assertTextFits(compose.onNodeWithText(basis))
++        assertTextFits(compose.onNodeWithText(sample), singleLine = true)
++        val details = compose.onNode(hasText("получено $receipt", substring = true) and
++            hasText("действует до $expiry", substring = true) and
++            hasText("Локальный кэш", substring = true))
++        details.assertDoesNotExist()
++        compose.onNodeWithText("Источник: MET Norway / CC BY 4.0 · Сроки и лицензия")
++            .performScrollTo().assertIsDisplayed().performClick()
++        assertTextFits(details)
++        // The timezone is stated once, not repeated in each long receipt and expiry line.
++        compose.onAllNodesWithText(basis, substring = true).assertCountEquals(1)
++    }
++
++    private fun assertTextFits(node: SemanticsNodeInteraction, singleLine: Boolean = false) {
+         node.performScrollTo().assertIsDisplayed()
+         val semantics = node.fetchSemanticsNode()
+         val label = semantics.config.getOrNull(SemanticsProperties.Text)?.joinToString { it.text }
+@@ -90,6 +158,7 @@ class WeatherCityPilotReadingsUiTest {
+         val summary = "text=$label actionReturned=$actionReturned bounds=${semantics.boundsInRoot}"
+         check(layouts.isNotEmpty()) { "No text layout result: $summary" }
+         layouts.forEachIndexed { index, layout ->
++            check(!singleLine || layout.lineCount == 1) { "Compact sample time wrapped: $summary" }
+             check(!layout.hasVisualOverflow) {
+                 "Text overflow: $summary layout=$index size=${layout.size}" +
+                     " constraints=${layout.layoutInput.constraints} lines=${layout.lineCount}" +

@@ -1,0 +1,267 @@
+diff --git a/app/src/main/java/ru/dikora/app/data/backup/RestoreOperationJournal.kt b/app/src/main/java/ru/dikora/app/data/backup/RestoreOperationJournal.kt
+index af6e090b7..4cf0a8375 100644
+--- a/app/src/main/java/ru/dikora/app/data/backup/RestoreOperationJournal.kt
++++ b/app/src/main/java/ru/dikora/app/data/backup/RestoreOperationJournal.kt
+@@ -16,6 +16,9 @@ internal class RestoreOperationJournal(private val directory: File) {
+ 
+     fun read(): Record? = synchronized(lock) { readLocked() }
+ 
++    /** Authorization must never normalize or overlook an interrupted journal write. */
++    fun readForRecovery(): Record? = synchronized(lock) { readLocked(rejectPending = true) }
++
+     fun begin(): Record = synchronized(lock) {
+         val previous = readLocked()
+         check(previous == null || previous.state.isTerminal) { "Unfinished restore operation" }
+@@ -28,13 +31,19 @@ internal class RestoreOperationJournal(private val directory: File) {
+         expected.copy(state = next).also { persist(it) }
+     }
+ 
+-    private fun readLocked(): Record? {
++    fun transitionForRecovery(expected: Record, next: RestoreJournalPhase): Record = synchronized(lock) {
++        check(readLocked(rejectPending = true) == expected) { "Stale restore operation" }
++        check(expected.state.canTransitionTo(next)) { "Invalid restore transition" }
++        expected.copy(state = next).also { persist(it) }
++    }
++
++    private fun readLocked(rejectPending: Boolean = false): Record? {
+         val root = directory.toPath()
+         val paths = inspectRestoreJournalPaths(root)
+         if (paths.base && paths.backup) {
+             throw RestoreJournalReadException(RestoreJournalProblem.CONFLICTING_RECORDS, "Conflicting restore journal records")
+         }
+-        if (!paths.base && !paths.backup && paths.pending) {
++        if (paths.pending && (rejectPending || (!paths.base && !paths.backup))) {
+             throw RestoreJournalReadException(RestoreJournalProblem.UNCOMMITTED_RECORD, "Uncommitted restore journal")
+         }
+ 
+diff --git a/app/src/main/java/ru/dikora/app/data/backup/RestoreStartupPolicy.kt b/app/src/main/java/ru/dikora/app/data/backup/RestoreStartupPolicy.kt
+index 1f6065545..dd8008b6d 100644
+--- a/app/src/main/java/ru/dikora/app/data/backup/RestoreStartupPolicy.kt
++++ b/app/src/main/java/ru/dikora/app/data/backup/RestoreStartupPolicy.kt
+@@ -28,7 +28,7 @@ internal object RestoreStartupPolicy {
+     fun assess(journal: RestoreOperationJournal): RestoreStartupDecision = inspect(journal).decision
+ 
+     fun inspect(journal: RestoreOperationJournal): RestoreStartupAssessment = try {
+-        val record = journal.read()
++        val record = journal.readForRecovery()
+         RestoreStartupAssessment(classify(record?.state), record)
+     } catch (e: RestoreJournalReadException) {
+         RestoreStartupAssessment(RestoreStartupDecision.JOURNAL_UNREADABLE, problem = e.problem)
+@@ -54,7 +54,7 @@ internal object RestoreStartupPolicy {
+         }
+         // transition compares the exact persisted UUID and phase under the journal lock.
+         // Do not delete the journal, temporary archives or user files.
+-        return journal.transition(expected, RestoreJournalPhase.ABORTED)
++        return journal.transitionForRecovery(expected, RestoreJournalPhase.ABORTED)
+     }
+ 
+     fun classify(state: RestoreJournalPhase?): RestoreStartupDecision = when (state) {
+diff --git a/app/src/main/java/ru/dikora/app/data/backup/RestoreTransactionCoordinator.kt b/app/src/main/java/ru/dikora/app/data/backup/RestoreTransactionCoordinator.kt
+index 3c5ce161b..7e9242c07 100644
+--- a/app/src/main/java/ru/dikora/app/data/backup/RestoreTransactionCoordinator.kt
++++ b/app/src/main/java/ru/dikora/app/data/backup/RestoreTransactionCoordinator.kt
+@@ -6,8 +6,8 @@ import java.util.concurrent.atomic.AtomicBoolean
+ 
+ /**
+  * Experimental adapter contract. No production implementation exists.
+- * The caller owns exclusive access for the entire call and must keep live
+- * stores closed if the result is blocked or recovery is required.
++ * The caller must establish isolation for stores outside the pilot barrier
++ * and keep all stores closed if blocked or recovery is required.
+  */
+ internal interface RestoreExecutionSession {
+     val operationId: UUID
+@@ -30,20 +30,32 @@ internal class RestoreTransactionCoordinator(private val journal: RestoreOperati
+         if (!executing.compareAndSet(false, true))
+             return RestoreExecutionOutcome.Blocked("Another restore execution is active")
+         try {
+-            return executeAdmitted(session, recoverInterrupted)
++            val operationId = session.operationId
++            // Own the genuine in-process pilot lease. A session's self-reported
++            // isolation cannot substitute for excluding participating writers.
++            val admission = LocalRestoreWriteBarrier.instance.tryExclusive()
++                ?: return RestoreExecutionOutcome.Blocked("Participating storage writer or exclusive operation is active")
++            return admission.use { executeAdmitted(session, recoverInterrupted, operationId, admission) }
+         } finally {
+             executing.set(false)
+         }
+     }
+ 
+-    private fun executeAdmitted(session: RestoreExecutionSession, recoverInterrupted: Boolean): RestoreExecutionOutcome {
++    private fun executeAdmitted(
++        session: RestoreExecutionSession,
++        recoverInterrupted: Boolean,
++        operationId: UUID,
++        admission: RestoreExclusiveLease
++    ): RestoreExecutionOutcome {
++        fun admissionHeld(): Boolean =
++            session.isolationStillHeld() && session.operationId == operationId && admission.isHeld()
+         var enteredApplying = false
+         try {
+             repeat(8) {
+-                val record = journal.read() ?: return RestoreExecutionOutcome.Blocked("Missing journal")
+-                if (record.id != session.operationId) return RestoreExecutionOutcome.Blocked("Operation mismatch")
++                val record = journal.readForRecovery() ?: return RestoreExecutionOutcome.Blocked("Missing journal")
++                if (record.id != operationId) return RestoreExecutionOutcome.Blocked("Operation mismatch")
+                 if (record.state.isTerminal) return RestoreExecutionOutcome.Terminal(record)
+-                if (!session.isolationStillHeld()) return RestoreExecutionOutcome.Blocked("Isolation not confirmed")
++                if (!admissionHeld()) return RestoreExecutionOutcome.Blocked("Isolation not confirmed")
+                 // An existing APPLYING record is never replayed, even if a caller requests a fresh execution.
+                 val recovery = recoverInterrupted || (record.state == RestoreJournalPhase.APPLYING && !enteredApplying)
+                 val input = evidence(record, session, recovery)
+@@ -54,31 +66,31 @@ internal class RestoreTransactionCoordinator(private val journal: RestoreOperati
+                     RestoreProtocolAction.APPLY_CANDIDATE, RestoreProtocolAction.RESTORE_BASELINE -> {
+                         val role = if (action == RestoreProtocolAction.APPLY_CANDIDATE)
+                             RestoreCheckpointRole.CANDIDATE else RestoreCheckpointRole.BASELINE
+-                        if (!session.isolationStillHeld() || journal.read() != record)
++                        if (!admissionHeld() || journal.readForRecovery() != record)
+                             return RestoreExecutionOutcome.Blocked("Operation changed before mutation")
+                         val verified = try {
+                             session.applyCheckpoint(role)
+-                            session.isolationStillHeld() && session.verifyLiveAgainst(role)
++                            admissionHeld() && session.verifyLiveAgainst(role)
+                         } catch (cancelled: CancellationException) {
+                             throw cancelled
+                         } catch (_: Exception) {
+                             false
+                         }
+-                        if (!session.isolationStillHeld() || journal.read() != record)
++                        if (!admissionHeld() || journal.readForRecovery() != record)
+                             return RestoreExecutionOutcome.Blocked("Isolation or journal changed during mutation")
+                         // Only accept live verification from this invocation and this role.
+                         nextRestoreAction(evidence(record, session, false).copy(
+                             liveResult = if (verified) RestoreLiveResult.VERIFIED else RestoreLiveResult.FAILED_OR_UNCERTAIN,
+-                            liveEvidence = if (verified) RestoreLiveEvidence(session.operationId, role) else null
++                            liveEvidence = if (verified) RestoreLiveEvidence(operationId, role) else null
+                         )).targetPhase()
+                     }
+                     else -> action.targetPhase()
+                 } ?: return RestoreExecutionOutcome.Blocked("No safe journal transition")
+ 
+-                if (!session.isolationStillHeld() || journal.read() != record)
++                if (!admissionHeld() || journal.readForRecovery() != record)
+                     return RestoreExecutionOutcome.Blocked("Operation changed before transition")
+-                val persisted = journal.transition(record, next)
+-                if (!session.isolationStillHeld() || journal.read() != persisted)
++                val persisted = journal.transitionForRecovery(record, next)
++                if (!admissionHeld() || journal.readForRecovery() != persisted)
+                     return RestoreExecutionOutcome.Blocked("Transition or isolation not confirmed")
+                 if (next == RestoreJournalPhase.APPLYING) enteredApplying = true
+                 if (next.isTerminal) return RestoreExecutionOutcome.Terminal(persisted)
+diff --git a/app/src/test/java/ru/dikora/app/data/backup/RestoreStartupDiagnosticsTest.kt b/app/src/test/java/ru/dikora/app/data/backup/RestoreStartupDiagnosticsTest.kt
+index 172fab381..ad0c079bf 100644
+--- a/app/src/test/java/ru/dikora/app/data/backup/RestoreStartupDiagnosticsTest.kt
++++ b/app/src/test/java/ru/dikora/app/data/backup/RestoreStartupDiagnosticsTest.kt
+@@ -25,6 +25,41 @@ class RestoreStartupDiagnosticsTest {
+         assertBlocked(RestoreJournalProblem.UNCOMMITTED_RECORD, "restore-operation.state.new" to "partial")
+     }
+ 
++    @Test fun terminalBaseDoesNotAuthorizeStartupWhenNextWriteIsPending() {
++        assertBlocked(RestoreJournalProblem.UNCOMMITTED_RECORD,
++            "restore-operation.state" to "1|$id|COMMITTED",
++            "restore-operation.state.new" to "1|aa884c41-21c8-431b-b350-bff803c5320d|PREPARING")
++    }
++
++    @Test fun pendingWriteAfterInspectionCannotBeOverwrittenByAbort() {
++        val base = File(folder.root, "restore-operation.state").apply { writeText("1|$id|PREPARED") }
++        val journal = RestoreOperationJournal(folder.root)
++        val scan = RestoreStartupPolicy.inspect(journal)
++        assertEquals(RestoreStartupDecision.PREPARATION_INTERRUPTED, scan.decision)
++        val pending = File(folder.root, "restore-operation.state.new").apply { writeText("1|$id|APPLYING") }
++        assertThrows(RestoreJournalReadException::class.java) {
++            RestoreStartupPolicy.abortInterruptedPreparation(journal, scan)
++        }
++        assertEquals("1|$id|PREPARED", base.readText())
++        assertEquals("1|$id|APPLYING", pending.readText())
++    }
++
++    @Test fun coordinatorCannotApplyWithPendingJournalWrite() {
++        val journal = RestoreOperationJournal(folder.root)
++        val prepared = journal.transition(journal.begin(), RestoreJournalPhase.PREPARED)
++        val pending = File(folder.root, "restore-operation.state.new").apply { writeText("1|${prepared.id}|APPLYING") }
++        val session = object : RestoreExecutionSession {
++            override val operationId = prepared.id
++            override fun isolationStillHeld() = true
++            override fun verifyCheckpoint(role: RestoreCheckpointRole) = RestoreCheckpointVerification(true)
++            override fun applyCheckpoint(role: RestoreCheckpointRole) = Unit
++            override fun verifyLiveAgainst(role: RestoreCheckpointRole) = true
++        }
++        assertTrue(RestoreTransactionCoordinator(journal).execute(session, recoverInterrupted = false) is RestoreExecutionOutcome.Blocked)
++        assertEquals(prepared, journal.read())
++        assertEquals("1|${prepared.id}|APPLYING", pending.readText())
++    }
++
+     @Test fun invalidRecordDoesNotExposePrivateBytesOrAllowStartup() {
+         assertBlocked(RestoreJournalProblem.INVALID_RECORD, "restore-operation.state" to "private synthetic detail")
+     }
+diff --git a/app/src/test/java/ru/dikora/app/data/backup/RestoreTransactionCoordinatorTest.kt b/app/src/test/java/ru/dikora/app/data/backup/RestoreTransactionCoordinatorTest.kt
+index 99ab957a2..989982116 100644
+--- a/app/src/test/java/ru/dikora/app/data/backup/RestoreTransactionCoordinatorTest.kt
++++ b/app/src/test/java/ru/dikora/app/data/backup/RestoreTransactionCoordinatorTest.kt
+@@ -54,6 +54,66 @@ class RestoreTransactionCoordinatorTest {
+             live == role && !(role == RestoreCheckpointRole.CANDIDATE && rejectCandidateLive)
+     }
+ 
++    @Test fun participatingWriterBlocksBeforeApplyingEvenWhenSessionClaimsIsolation() {
++        val journal = RestoreOperationJournal(folder.root)
++        val prepared = journal.transition(journal.begin(), RestoreJournalPhase.PREPARED)
++        val session = FakeSession(prepared.id, journal)
++        requireNotNull(LocalRestoreWriteBarrier.instance.tryWriter()).use {
++            assertTrue(RestoreTransactionCoordinator(journal).execute(session, recoverInterrupted = false) is RestoreExecutionOutcome.Blocked)
++            assertEquals(prepared, journal.read())
++            assertTrue(session.writes.isEmpty())
++        }
++        assertTrue(RestoreTransactionCoordinator(journal).execute(session, recoverInterrupted = false) is RestoreExecutionOutcome.Terminal)
++    }
++
++    @Test fun participatingWriterIsExcludedAcrossCandidateReadbackAndByteExactRollback() {
++        val journal = RestoreOperationJournal(folder.root)
++        val prepared = journal.transition(journal.begin(), RestoreJournalPhase.PREPARED)
++        val base = byteArrayOf(1, 2, 3)
++        val live = folder.newFile("live-fixture").apply { writeBytes(base) }
++        val writes = mutableListOf<RestoreCheckpointRole>()
++        val session = object : RestoreExecutionSession {
++            override val operationId = prepared.id
++            override fun isolationStillHeld() = true
++            override fun verifyCheckpoint(role: RestoreCheckpointRole) = RestoreCheckpointVerification(true)
++            override fun applyCheckpoint(role: RestoreCheckpointRole) {
++                assertPilotWriterRejected()
++                writes += role
++                live.writeBytes(if (role == RestoreCheckpointRole.BASELINE) base else byteArrayOf(4, 5))
++            }
++            override fun verifyLiveAgainst(role: RestoreCheckpointRole): Boolean {
++                assertPilotWriterRejected()
++                return role == RestoreCheckpointRole.BASELINE && live.readBytes().contentEquals(base)
++            }
++        }
++        assertTrue(RestoreTransactionCoordinator(journal).execute(session, recoverInterrupted = false) is RestoreExecutionOutcome.Terminal)
++        assertEquals(RestoreJournalPhase.ROLLED_BACK, journal.read()?.state)
++        assertEquals(listOf(RestoreCheckpointRole.CANDIDATE, RestoreCheckpointRole.BASELINE), writes)
++        assertArrayEquals(base, live.readBytes())
++        requireNotNull(LocalRestoreWriteBarrier.instance.tryWriter()).close()
++    }
++
++    @Test fun operationIdentityCannotChangeDuringCheckpointVerification() {
++        val journal = RestoreOperationJournal(folder.root)
++        val prepared = journal.transition(journal.begin(), RestoreJournalPhase.PREPARED)
++        val primary = FakeSession(prepared.id, journal)
++        val session = object : RestoreExecutionSession by primary {
++            override var operationId = prepared.id
++            override fun verifyCheckpoint(role: RestoreCheckpointRole): RestoreCheckpointVerification {
++                operationId = UUID.randomUUID()
++                return primary.verifyCheckpoint(role)
++            }
++        }
++        assertTrue(RestoreTransactionCoordinator(journal).execute(session, recoverInterrupted = false) is RestoreExecutionOutcome.Blocked)
++        assertEquals(prepared, journal.read())
++        assertTrue(primary.writes.isEmpty())
++        requireNotNull(LocalRestoreWriteBarrier.instance.tryWriter()).close()
++    }
++
++    private fun assertPilotWriterRejected() {
++        LocalRestoreWriteBarrier.instance.tryWriter().use { assertNull(it) }
++    }
++
+     @Test fun confirmedApplicationCommits() {
+         val journal = RestoreOperationJournal(folder.root)
+         val session = FakeSession(journal.begin().id, journal)

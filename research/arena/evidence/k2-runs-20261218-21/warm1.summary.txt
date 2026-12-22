@@ -1,0 +1,4 @@
+WARM START 2026-12-21T17:02:09Z HEAD=f8dc7d312d63ab0385e71ed73fb45a1ba7d06940 TREE=f37e50246a693f4cdad4e04033ddd9f065136767
+{"mode": "robolectric", "expected": 4, "verified": true, "errors": []}
+APK/AAB before: 0
+=== STEP 1 warm compile + --test-dry-run (online resolution, no test bodies) ===

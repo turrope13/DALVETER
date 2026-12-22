@@ -1,0 +1,38 @@
+Picked up JAVA_TOOL_OPTIONS: -Xmx1152m -XX:MaxMetaspaceSize=256m -XX:ReservedCodeCacheSize=80m -Xss512k -XX:MaxHeapFreeRatio=20 -XX:MinHeapFreeRatio=5 -XX:GCTimeRatio=10 -Dfile.encoding=UTF-8
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.9/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+WARNING: platform-tools package is not installed.
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:generateDebugBuildConfig UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:generateDebugResValues UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+> Task :app:kspDebugKotlin UP-TO-DATE
+
+> Task :app:compileDebugKotlin
+exception: picked up JAVA_TOOL_OPTIONS: -Xmx1152m -XX:MaxMetaspaceSize=256m -XX:ReservedCodeCacheSize=80m -Xss512k -XX:MaxHeapFreeRatio=20 -XX:MinHeapFreeRatio=5 -XX:GCTimeRatio=10 -Dfile.encoding=UTF-8
+[GUARD   0s]  cg_anon=6MB vm_avail=1450MB
+[GUARD   5s] gradle-client=106MB gradle-daemon=264MB cg_anon=335MB vm_avail=1122MB
+[GUARD  11s] gradle-client=106MB gradle-daemon=359MB cg_anon=433MB vm_avail=1027MB
+[GUARD  16s] gradle-client=106MB gradle-daemon=372MB k2-compiler=217MB cg_anon=644MB vm_avail=811MB
+[GUARD] GC.run on daemon 12253 at 18s
+[GUARD  22s] gradle-client=106MB gradle-daemon=370MB k2-compiler=621MB cg_anon=1017MB vm_avail=446MB
+[GUARD  27s] gradle-client=106MB gradle-daemon=370MB k2-compiler=664MB cg_anon=1057MB vm_avail=406MB
+[GUARD  33s] gradle-client=106MB gradle-daemon=370MB k2-compiler=686MB cg_anon=1075MB vm_avail=389MB
+[GUARD  39s] gradle-client=106MB gradle-daemon=370MB k2-compiler=694MB cg_anon=1083MB vm_avail=376MB
+[GUARD] 2nd GC.run on daemon 12253
+[GUARD  45s] gradle-client=106MB gradle-daemon=371MB k2-compiler=730MB cg_anon=1120MB vm_avail=325MB
+
+GUARD_KILLED at 48s (gradle-client=105MB gradle-daemon=370MB k2-compiler=817MB cg_anon=1231MB vm_avail=234MB)

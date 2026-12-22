@@ -1,0 +1,15 @@
+export LAB=/var/tmp/dalveter/lab
+export JAVA_HOME="$LAB/jdk-extract/zulu17.70.201-ca-jdk17.0.21.1-linux_x64"
+export HOME=/var/tmp/dalveter/home
+export PATH="$JAVA_HOME/bin:$LAB/android-sdk/build-tools/34.0.0:/usr/local/bin:/usr/bin:/bin"
+export ANDROID_HOME="$LAB/android-sdk"
+export ANDROID_SDK_ROOT="$LAB/android-sdk"
+export GRADLE_USER_HOME=/var/tmp/dalveter/gradle-home
+export TMPDIR=/var/tmp/dalveter/tmp
+export TMP="$TMPDIR"
+export TEMP="$TMPDIR"
+export DV_ROBOLECTRIC_DIR="$LAB/robolectric-sdks"
+export GRADLE_BIN="$LAB/gradle-dist/gradle-8.9/bin/gradle"
+export ARENA_INIT="$LAB/arena-tests.init.gradle"
+export PKG_INIT="gradle/verify-no-packaging.init.gradle"
+export DALVETER_CI_MAVEN_MIRROR=1

@@ -1,0 +1,22 @@
+{
+  "created_utc": "2026-12-22T04:56:28Z",
+  "base_sha": "f8dc7d312d63ab0385e71ed73fb45a1ba7d06940",
+  "worktree_sha": "954fea9314117bc6ed91889bbdb3c27523eabc19",
+  "ci_branch": "arena/ci-k2-tests",
+  "ci_commit": "954fea931",
+  "scripts_sha256": {
+    "arena-tests.init.gradle": "7e950549af35ec53b15ab37f27ac51e8bf641e08c0c736a0e6d2640c9e83cff9",
+    "env-lab.sh": "dd4585c49eac97c966d95cc2453daa08480cf5a2c93a0a24da4f85449a8a4493",
+    "gradle_guard2.py": "a3ec339ff080a2523b912c3df4f7115038ec7a34b1c916e1d129bffaa0910d77",
+    "oop3-env.json": "b09efdfa1701aadd1a689ae94b3efb626c5b493acc15b714fd2eceadcebeb65f",
+    "restore_lab.sh": "e3ec4ef3021272c0789edb7c3fdfdb3896215a5d999cc11d4b367e3b748dc072",
+    "run_k2_prod.py": "f1d6ca51f73b1e5666f93f4f1e971617c13fcaca3873b528820c12982b1320e6"
+  },
+  "receipts_count": 35,
+  "toolchain": {
+    "jdk": "temurin-17 (restorable via Adoptium API)",
+    "gradle": "8.9",
+    "android_cmdline_tools": "latest via dl.google.com",
+    "robolectric": "downloaded by Gradle via -ProbolectricRepoUrl (GCS Maven Central mirror)"
+  }
+}

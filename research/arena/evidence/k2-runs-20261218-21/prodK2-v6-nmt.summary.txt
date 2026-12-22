@@ -1,0 +1,5 @@
+exit=-9 duration=71s guard=GUARD_KILLED at 71s (k2-compiler=1189MB cg_anon=1104MB vm_avail=358MB) end=2026-12-21T19:13:37Z
+kotlin .class files (all debug + debugUnitTest dirs counted below per subdir)
+debug kotlin .class files = 0
+debugUnitTest kotlin .class files = 0
+APK/AAB in build dirs = 0

@@ -1,0 +1,41 @@
+{
+  "schema": "dalveter-unfinished-tasks/v1",
+  "frozen_utc": "2026-12-22T16:00:00Z",
+  "stage": "004 (разработка остановлена; активное ТЗ = следующий этап)",
+  "note": "Ничего из ниже перечисленного НЕ начато и НЕ должно начинаться без нового ТЗ (§15).",
+  "deferred_ports": [
+    {"id": "b33aad09", "status": "DEFER", "reason": "отложен решением оператора; не мержить целиком; только проверенные малые диффы при возобновлении"},
+    {"id": "872431fd", "status": "DEFER", "reason": "отложен решением оператора"}
+  ],
+  "never_merge": [
+    {"id": "336c1435", "reason": "известная инверсия/конфликт; НЕ мержить целиком (ветка petro/home-overlay-unverified-20261221 существует удалённо)"},
+    {"id": "050aa607", "reason": "НЕ мержить целиком; APK 46888236 Б = чужой/непроверенный (UNVERIFIED)"},
+    {"id": "TZ01 init.gradle", "reason": "закрытый донор; sudo-обход НЕ использовать"}
+  ],
+  "pr_verdicts_stage003": {
+    "registry": "research/arena/registries/PARALLEL_DEV_REGISTRY.md (§F)",
+    "range": "#423-#437",
+    "result": "ВСЕ но-оп/skip (две-точечный дифф пуст / уже в базе / инверсия / суперсет нашей версии)",
+    "consequence": "грань PR-head исчерпана; старые #401-#422 интегрированы линией #422"
+  },
+  "paused_stage003": [
+    {"item": "PRODUCT LAB распределение 10/20/30/25/15", "status": "PAUSED by 004"},
+    {"item": "6 направлений исследований §6 (MODULE LAB и др.)", "status": "PAUSED by 004; без имитации параллелизма при возобновлении"},
+    {"item": "переносы данных/погоды/карты/контента из доноров", "status": "PAUSED; порядок: данные/восстановление → погода/GPS → карта/поиск → контент/ИИ"}
+  ],
+  "environment": [
+    {"item": "/var/tmp/dalveter (lab, gradle-home, home, toolchain)", "status": "LOST by restart 2026-12-21; partially restored to ~/.cache/dalveter-lab via restore_lab.sh; original contents irrecoverable"},
+    {"item": "worktree arena/ci-prod-003", "status": "present at /var/tmp/dalveter/wt/base-f8dc (dirty=0); /var/tmp не переживает рестарт — пересоздавать через git worktree add"}
+  ],
+  "blocked_by_policy": [
+    {"item": "APK/AAB/release-сборка", "reason": "запрет оператора (§12); NOT_RUN/BLOCKED"},
+    {"item": "активация GitHub Services (Actions-кредиты, Pages, Codespaces, Projects)", "reason": "§11 требует план БЕЗ активации"},
+    {"item": "новая разработка/исследования/эксперименты", "reason": "§1 стоп до нового ТЗ"}
+  ],
+  "candidates_for_next_stage": [
+    {"item": "arena/ci-prod-003=e7be17628 как зелёная база (1878/0/0/1, lint 0/137)"},
+    {"item": "DALVETER_1419.bundle petro/recovery-unverified@9b59acd6 (sha отличается от удалённой ветки 332cce84 — разобрать при возобновлении)"},
+    {"item": "уникальный gemini-lab main=351d5e4 (не в DALVETER; решить: слить в историю или оставить бандлом)"},
+    {"item": "receipt-цепочка arena/ci-receipts продолжается с e7be17628"}
+  ]
+}

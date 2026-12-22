@@ -1,0 +1,61 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.9/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+WARNING: platform-tools package is not installed.
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:generateDebugBuildConfig UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:generateDebugResValues UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+> Task :app:kspDebugKotlin UP-TO-DATE
+> Task :app:compileDebugKotlin
+
+The message received from the daemon indicates that the daemon has disappeared.
+Build request sent: Build{id=08f387f0-9422-4b19-92dd-3f1a9b57cd0c, currentDir=/var/tmp/dalveter/wt/base-f8dc}
+Attempting to read last messages from the daemon log...
+Daemon pid: 9692
+  log file: /var/tmp/dalveter/gradle-home/daemon/8.9/daemon-9692.out.log
+----- Last  20 lines from daemon log file - daemon-9692.out.log -----
+2026-12-21T17:30:18.880+0000 [DEBUG] [org.gradle.launcher.daemon.server.DaemonStateCoordinator] Command execution: started DaemonCommandExecution[command = Build{id=08f387f0-9422-4b19-92dd-3f1a9b57cd0c, currentDir=/var/tmp/dalveter/wt/base-f8dc}, connection = DefaultDaemonConnection: socket connection from /127.0.0.1:42817 to /127.0.0.1:48502] after 0.0017666666666666666 minutes of idle
+2026-12-21T17:30:18.881+0000 [INFO] [org.gradle.launcher.daemon.server.DaemonRegistryUpdater] Marking the daemon as busy, address: [bc61edac-cb11-430c-b07f-4f37623215db port:42817, addresses:[localhost/127.0.0.1]]
+2026-12-21T17:30:18.881+0000 [DEBUG] [org.gradle.launcher.daemon.registry.PersistentDaemonRegistry] Marking busy by address: [bc61edac-cb11-430c-b07f-4f37623215db port:42817, addresses:[localhost/127.0.0.1]]
+2026-12-21T17:30:18.881+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Waiting to acquire exclusive lock on daemon addresses registry.
+2026-12-21T17:30:18.881+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Lock acquired on daemon addresses registry.
+2026-12-21T17:30:18.882+0000 [DEBUG] [org.gradle.cache.internal.DefaultFileLockManager] Releasing lock on daemon addresses registry.
+2026-12-21T17:30:18.882+0000 [DEBUG] [org.gradle.launcher.daemon.server.DaemonStateCoordinator] resetting idle timer
+2026-12-21T17:30:18.883+0000 [DEBUG] [org.gradle.launcher.daemon.server.DaemonStateCoordinator] daemon is running. Sleeping until state changes.
+2026-12-21T17:30:18.883+0000 [INFO] [org.gradle.launcher.daemon.server.exec.StartBuildOrRespondWithBusy] Daemon is about to start building Build{id=08f387f0-9422-4b19-92dd-3f1a9b57cd0c, currentDir=/var/tmp/dalveter/wt/base-f8dc}. Dispatching build started information...
+2026-12-21T17:30:18.884+0000 [DEBUG] [org.gradle.launcher.daemon.server.SynchronizedDispatchConnection] thread 21: dispatching org.gradle.launcher.daemon.protocol.BuildStarted@366b30b8
+2026-12-21T17:30:18.887+0000 [DEBUG] [org.gradle.launcher.daemon.server.exec.EstablishBuildEnvironment] Configuring env variables: [PATH, E2B_SANDBOX_ID, E2B_EVENTS_ADDRESS, JAVA_HOME, NODE_OPTIONS, DALVETER_CI_MAVEN_MIRROR, ANDROID_HOME, GRADLE_USER_HOME, PKG_INIT, E2B_SANDBOX, DV_ROBOLECTRIC_DIR, ARENA_INIT, LOGNAME, PWD, _, E2B_TEMPLATE_ID, SHELL, GRADLE_BIN, OLDPWD, ANDROID_SDK_ROOT, LAB, USER, TMPDIR, TEMP, TMP, HOME, SHLVL]
+2026-12-21T17:30:18.891+0000 [DEBUG] [org.gradle.launcher.daemon.server.exec.LogToClient] About to start relaying all logs to the client via the connection.
+2026-12-21T17:30:18.892+0000 [INFO] [org.gradle.launcher.daemon.server.exec.LogToClient] The client will now receive all logging from the daemon (pid: 9692). The daemon log file: /var/tmp/dalveter/gradle-home/daemon/8.9/daemon-9692.out.log
+2026-12-21T17:30:18.893+0000 [DEBUG] [org.gradle.launcher.daemon.server.exec.RequestStopIfSingleUsedDaemon] Requesting daemon stop after processing Build{id=08f387f0-9422-4b19-92dd-3f1a9b57cd0c, currentDir=/var/tmp/dalveter/wt/base-f8dc}
+2026-12-21T17:30:18.894+0000 [LIFECYCLE] [org.gradle.launcher.daemon.server.DaemonStateCoordinator] Daemon will be stopped at the end of the build 
+2026-12-21T17:30:18.894+0000 [DEBUG] [org.gradle.launcher.daemon.server.DaemonStateCoordinator] Stop as soon as idle requested. The daemon is busy
+2026-12-21T17:30:18.894+0000 [DEBUG] [org.gradle.launcher.daemon.server.DaemonStateCoordinator] daemon stop has been requested. Sleeping until state changes.
+2026-12-21T17:30:18.894+0000 [DEBUG] [org.gradle.launcher.daemon.server.exec.ExecuteBuild] The daemon has started executing the build.
+2026-12-21T17:30:18.895+0000 [DEBUG] [org.gradle.launcher.daemon.server.exec.ExecuteBuild] Executing build with daemon context: DefaultDaemonContext[uid=fc90e5cb-3dd8-4f2f-8030-1fd401a0f927,javaHome=/var/tmp/dalveter/lab/jdk-extract/zulu17.70.201-ca-jdk17.0.21.1-linux_x64,javaVersion=17,daemonRegistryDir=/var/tmp/dalveter/gradle-home/daemon,pid=9692,idleTimeout=120000,priority=NORMAL,applyInstrumentationAgent=true,nativeServicesMode=ENABLED,daemonOpts=-XX:+UseParallelGC,-XX:MaxMetaspaceSize=320m,-XX:ReservedCodeCacheSize=96m,-XX:MaxHeapFreeRatio=30,-XX:MinHeapFreeRatio=10,-Xss512k,--add-opens=java.base/java.util=ALL-UNNAMED,--add-opens=java.base/java.lang=ALL-UNNAMED,--add-opens=java.base/java.lang.invoke=ALL-UNNAMED,--add-opens=java.prefs/java.util.prefs=ALL-UNNAMED,--add-exports=jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED,--add-exports=jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED,--add-opens=java.base/java.nio.charset=ALL-UNNAMED,--add-opens=java.base/java.net=ALL-UNNAMED,--add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED,-Xms256m,-Xmx960m,-Dfile.encoding=UTF-8,-Duser.country=US,-Duser.language=en,-Duser.variant]
+WARNING: platform-tools package is not installed.----- End of the daemon log -----
+
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Gradle build daemon disappeared unexpectedly (it may have been killed or may have crashed)
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.

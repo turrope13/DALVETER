@@ -1,0 +1,15 @@
+{
+ "HOME": "/var/tmp/dalveter/home",
+ "GRADLE_USER_HOME": "/var/tmp/dalveter/gradle-home",
+ "TMPDIR": "/var/tmp/dalveter/tmp",
+ "TMP": "/var/tmp/dalveter/tmp",
+ "TEMP": "/var/tmp/dalveter/tmp",
+ "JAVA_HOME": "/var/tmp/dalveter/lab/jdk-extract/zulu17.70.201-ca-jdk17.0.21.1-linux_x64",
+ "ANDROID_HOME": "/var/tmp/dalveter/lab/android-sdk",
+ "ANDROID_SDK_ROOT": "/var/tmp/dalveter/lab/android-sdk",
+ "DV_ROBOLECTRIC_DIR": "/var/tmp/dalveter/lab/robolectric-sdks",
+ "DALVETER_CI_MAVEN_MIRROR": "1",
+ "PATH": "/var/tmp/dalveter/lab/jdk-extract/zulu17.70.201-ca-jdk17.0.21.1-linux_x64/bin:/usr/local/bin:/usr/bin:/bin",
+ "MALLOC_ARENA_MAX": "2",
+ "MALLOC_MMAP_THRESHOLD_": "65536"
+}

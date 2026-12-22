@@ -1,0 +1,118 @@
+{
+  "updated_utc": "2026-12-21T21:30:00Z",
+  "stage": "ЭТАП 002 — GITHUB CI ENGINE, PERSISTENT LAB & AUTONOMOUS DEVELOPMENT",
+  "base_sha": "f8dc7d312d63ab0385e71ed73fb45a1ba7d06940",
+  "queue": [
+    {
+      "id": "CI-1",
+      "status": "done",
+      "title": "Deploy Key добавлен пользователем; push arena/ci-k2-tests=954fea931; run1=50978429760 (in_progress, step6 Gradle)"
+    },
+    {
+      "id": "CI-2",
+      "status": "in_progress",
+      "title": "Мониторинг: run1=50978429760 (k2-tests), run=50981114252 (prod-003 f4e1485d4); канал — GitHub API steps (логи гейтятся логином); receipt-канал: план workflow-v2 → ветка arena/ci-receipts"
+    },
+    {
+      "id": "CI-2b",
+      "status": "done",
+      "title": "Продуктовый порт B: weather GPS foreground (donor bc2d5d07) → 10f9a28c5/f4e1485d4, ручное разрешение 3 конфликтов, маркеры вычищены; A и C = контент уже в f8dc (skip, не дублировать)"
+    },
+    {
+      "id": "CI-3",
+      "status": "in_progress",
+      "title": "Первый реальный прогон: testDebugUnitTest 1841 / 1838 PASS / 2 FAIL / 1 SKIP (ec1613a3d); lintDebug не выполнялся (без --continue) → v2.1 добавил --continue + имена FAIL в квитанцию; v2.2 (95630463d, run 50987570119) чинит force-push квитанций"
+    },
+    {
+      "id": "CI-4",
+      "status": "pending",
+      "title": "После диагностического прогона: отдельная проверка Native AI (dalveterNativeAi=true, без подмены результатов)"
+    },
+    {
+      "id": "CI-5",
+      "status": "pending",
+      "title": "CI-расширение: dependency-check, security-скан, data-integrity, offline-часть (по готовности прогона)"
+    },
+    {
+      "id": "LAB-1",
+      "status": "done",
+      "title": "restore_lab.sh (status/manifest/verify/restore) + lab_manifest.json + checkpoint.json, сценарий протестирован"
+    },
+    {
+      "id": "LAB-2",
+      "status": "pending",
+      "title": "Полный restore тулчейна (JDK/Gradle/SDK) при следующем рестарте + контрольные суммы"
+    },
+    {
+      "id": "LAB-3",
+      "status": "pending",
+      "title": "Автодетект рестарта: проверка uptime/manifest при каждом старте сессии"
+    },
+    {
+      "id": "P0-1",
+      "status": "pending",
+      "title": "P0: потеря пользовательских данных (журнал/восстановление — PR #433/#430 в фокусе)"
+    },
+    {
+      "id": "P0-2",
+      "status": "pending",
+      "title": "P0: ошибки сохранения GPS-треков"
+    },
+    {
+      "id": "P0-3",
+      "status": "pending",
+      "title": "P0: безопасность резервного копирования (PR #425/#415)"
+    },
+    {
+      "id": "P0-4",
+      "status": "pending",
+      "title": "P0: стабильность приложения"
+    },
+    {
+      "id": "P0-5",
+      "status": "pending",
+      "title": "P0: неработающие карты (донор 6d03ee7c отдельным файлом, границы Robolectric честно)"
+    },
+    {
+      "id": "P0-6",
+      "status": "pending",
+      "title": "P0: неработающая погода (7 обязательных методов + матрица отдельно)"
+    },
+    {
+      "id": "P0-7",
+      "status": "pending",
+      "title": "P0: неработающий локальный ИИ (сборка ≠ запуск; PR #432 digest)"
+    },
+    {
+      "id": "P0-8",
+      "status": "pending",
+      "title": "P0: ошибки разрешений Android"
+    },
+    {
+      "id": "P1-ALL",
+      "status": "pending",
+      "title": "P1: офлайн-картография, GPS/навигация, маршруты, погода, астрономия, энциклопедия, полевые инструменты, охота/рыбалка, туризм, планирование, снаряжение, дневник"
+    },
+    {
+      "id": "P2-ALL",
+      "status": "pending",
+      "title": "P2: UI/UX-модернизация, дизайн-система, навигация, графика, иконки/анимации, минимализм, 200% шрифт, полевые условия, энергопотребление"
+    },
+    {
+      "id": "MOD-1",
+      "status": "pending",
+      "title": "MODULE LAB: исследование 13 Engine-направлений (Terrain…Design), только лицензионно допустимое"
+    },
+    {
+      "id": "RPT-1",
+      "status": "pending",
+      "title": "Итоговый отчёт 16 пунктов (ЭТАП002 §11) — каркас создан, наполняется по мере результатов"
+    },
+    {
+      "id": "NAT-1",
+      "status": "pending",
+      "title": "Подготовка отдельного Native AI CI-прохода (когда диагностический прогон зелёный)"
+    }
+  ],
+  "updated": "2026-12-22T14:29:03.158714+00:00"
+}

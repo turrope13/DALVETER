@@ -1,0 +1,5 @@
+exit=137 duration=109s guard=NONE end=2026-12-21T20:18:56Z
+kotlin .class files (all debug + debugUnitTest dirs counted below per subdir)
+debug kotlin .class files = 0
+debugUnitTest kotlin .class files = 0
+APK/AAB in build dirs = 0

@@ -1,0 +1,791 @@
+{
+  "schema": "dalveter-arena-archive-manifest/v1",
+  "generated_utc": "2026-12-22T16:00:00Z",
+  "stage": "004-global-github-preservation",
+  "repository": "https://github.com/turrope13/DALVETER",
+  "archive_branch": "arena/archive-20261222-full",
+  "branch_base": {
+    "name": "main",
+    "sha": "8ebff2bdd9d4c63fc9f07615ef762fc7c4ce871c"
+  },
+  "key_branches": {
+    "main": "8ebff2bdd9d4c63fc9f07615ef762fc7c4ce871c",
+    "arena/ci-prod-003": "e7be17628f95 (GREEN: tests=1878 failures=0 errors=0 skipped=1, lint errors=0 warnings=137, run 51091657316 success)",
+    "arena/ci-k2-tests": "96d45665e",
+    "arena/candidate-20261221-super-lab": "ec4da408",
+    "arena/ci-receipts": "receipt chain (forced updates expected)"
+  },
+  "remote_counts": {
+    "dalveter_branches": 605,
+    "test_builds_branches": 68,
+    "test_builds_head": "bdb9ec7f6eb676573b7f32130cb97b41fa97cf71"
+  },
+  "google_drive_backup": {
+    "folder": "https://drive.google.com/drive/folders/14MVj2fcbgc5x2cQTC6-toB2HL7n04X4C",
+    "items": 17,
+    "includes": "SHA256SUMS.txt, CSV indexes, Git history folders, APK archives, Actions results"
+  },
+  "excluded_secrets": [
+    "/home/user/.ssh/id_ed25519 (deploy key, mode 600)",
+    "/var/tmp/dalveter/ssh/id_ed25519 (copy, NOT archived)",
+    ".git-credentials (deleted earlier; never publish)",
+    "any PAT/tokens/passwords/cookies/keystores"
+  ],
+  "excluded_caches": [
+    "/home/user/.cache/dalveter-lab (4.4G restored toolchain, reproducible via restore_lab.sh)",
+    "/home/user/.cache/dalveter-gradle-home (173M)",
+    "/home/user/.cache/dalveter-sources (SDK zips; pinned versions+sha in report)",
+    "/home/user/.cache/dalveter-mirrors/DIKORA.git (40M; 163/163 heads already in DALVETER)"
+  ],
+  "section7_documents": [
+    {
+      "path": "research/arena/ARENA_MASTER_INDEX.md",
+      "bytes": 5589,
+      "sha256": "b736dd4ab8b8f44b2a03bf5889333e067b67c5eb76c9d0943e206681ac8c001b",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "Master index of all preservation artifacts (§7 doc 1)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/ARENA_ARCHIVE_MANIFEST.json",
+      "bytes": 28646,
+      "sha256": "02010c454b676a870493bb3434d99ac686fd61c56f40cff62b00d9ee38b94fc7",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "Machine-readable manifest (§7 doc 2)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/ARENA_RESTORE_GUIDE.md",
+      "bytes": 4520,
+      "sha256": "9d558fb365f881dbbe519a4c099718bca8cb9c4d423852dcc51adc16f4bfbea9",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "Step-by-step restoration guide (§7 doc 3)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/ARENA_GITHUB_HANDOFF.md",
+      "bytes": 5068,
+      "sha256": "614e9555f0e47f57234ed3cbcca8e3d0d37e785eb3923352e1996849763bed81",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "Handoff package for the next stage (§7 doc 4)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/ARENA_UNFINISHED_TASKS.json",
+      "bytes": 3767,
+      "sha256": "6a011e38c4ec914baa0841750c89c7d9d2a479b07c4b17b65f16d9c85afcb8f8",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "Unfinished/blocked/paused tasks registry (§7 doc 6)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/ARENA_PRESERVATION_REPORT.md",
+      "bytes": 10694,
+      "sha256": "5d66ef35ddf003f474d73d62f63e0cb8819e71911adad6ef625e7b2a9b43f234",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "Preservation report: before/after, security, categories (§7 doc 7)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/ARENA_FILE_CHECKSUMS.sha256",
+      "bytes": 10484,
+      "sha256": "7286d6f465bf0396a653c46d13870b4fe9462adf28db7ac043ccd7ceca17322a",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "SHA-256 of every archived file (§7 doc 5)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/DALVETER_GITHUB_NATIVE_DEVELOPMENT_PLAN.md",
+      "bytes": 6735,
+      "sha256": "5454eaaea9bf7bd5a7cf25cc002ee964d83fc82ccbab2bdbd6a8bf4e0f37f160",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "GitHub capabilities inventory + rollout plan (§11, no activation)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "research/arena/DALVETER_GITHUB_NATIVE_DEVELOPMENT_PLAN.md",
+      "bytes": 6735,
+      "sha256": "5454eaaea9bf7bd5a7cf25cc002ee964d83fc82ccbab2bdbd6a8bf4e0f37f160",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/checkpoints/LATEST_CHECKPOINT_AT_FREEZE.md",
+      "bytes": 53836,
+      "sha256": "2f41d38ae37c04fc783939aacdc87097ffb387fbcc1c8ec4da4ba992e700c289",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/checkpoints/SUPER_LAB_2_0.md",
+      "bytes": 9027,
+      "sha256": "e50e6268c00977d6572d4b348e49dedb4b3e6744a5370b5e4cfb4b292c04098d",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/evidence/06_GitHub_Refs_and_CI.zip",
+      "bytes": 310672,
+      "sha256": "479a45f4ca6502394200a33db31d9d7323eff6a9331a805af623f104128c19e9",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/evidence/Arena_reports.zip",
+      "bytes": 61335,
+      "sha256": "53fbc2e368c4cffcf1c4a06f8797784b7dc55bbd358bced61dbbfcb7779456bf",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/evidence/arena-reports-zips/413e9f30_android-ultra-lab-reports_17434914126.zip",
+      "bytes": 15809,
+      "sha256": "4bcc25904121270e5d9ed564cd651887f923cc8b01351c535425e97ac569cf3f",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/evidence/arena-reports-zips/6cf1fe06_android-ultra-lab-reports_17433599092.zip",
+      "bytes": 14138,
+      "sha256": "c218ec7bed2c27322f14614d84916b872fae68f2464963757789cc0feb1122a1",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/evidence/arena-reports-zips/8cef9807_android-ultra-lab-reports_17435048168.zip",
+      "bytes": 10384,
+      "sha256": "9bc95c9665485eaebfeae9e2a5ab8451beb2b6763d1ac4700165a38e25a5d41b",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/evidence/arena-reports-zips/a521395b_android-ultra-lab-reports_17433640214.zip",
+      "bytes": 6417,
+      "sha256": "1095c89542be6c350e3f7c6eb3f8f74c918ff86871999f9d29f47a69bea858d5",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/evidence/arena-reports-zips/d20f8690_android-ultra-lab-reports_17436896793.zip",
+      "bytes": 18028,
+      "sha256": "2f5e64992b38c43bf1bb66a223df2a400b572ddcaa4e1e94032305eedde0fc60",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/evidence/k2-runs-20261218-21/guard-live.txt",
+      "bytes": 704,
+      "sha256": "bf2397abfebcb9404bc2964f64dbdfa2f1e71c4d61a44d8fd98387944e0bc1fb",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/evidence/k2-runs-20261218-21/jstack-4892-a.txt",
+      "bytes": 71126,
+      "sha256": "77a3dbd7c36adfcb968de0f206e4daeba380ec677911a189daeca5211c1932a4",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/evidence/k2-runs-20261218-21/probe-serial-gc.log",
+      "bytes": 103041,
+      "sha256": "eb42272a5efa418f2f7b267b18944abd4021a412729cb46ae28393344dfdfdad",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/evidence/k2-runs-20261218-21/probe-serial-k2.log",
+      "bytes": 18940,
+      "sha256": "dd2a6dce3d7d670d8e86b293a9a3b7d567def603c09e0a1fa665bd45220f1d51",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/evidence/k2-runs-20261218-21/probe-serial-k2.summary.txt",
+      "bytes": 85,
+      "sha256": "15fcc23c8f9eba2d1d9636d3cff9c391b289a4b2ad1e849ec3ba23fd8afa97f1",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/evidence/k2-runs-20261218-21/prodCompile2.log",
+      "bytes": 6802,
+      "sha256": "e959cad8bcbcc052d097e66cab26b40e9cc8075786826bc0d506bb188d5e865d",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/evidence/k2-runs-20261218-21/prodK2-gc.log",
+      "bytes": 11162,
+      "sha256": "cda1bbe3f10a25a61fe11cececcb3888c10e79b465fbd82f7c1e2b108fb04c92",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/evidence/k2-runs-20261218-21/prodK2-v10-xmx1000-gc.log",
+      "bytes": 8801,
+      "sha256": "90e2d08241c19ed9ea7b528eb83df807853788b389032f002957407cf84e571b",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/evidence/k2-runs-20261218-21/prodK2-v10-xmx1000.log",
+      "bytes": 12996,
+      "sha256": "8b6d1c1eeaa0e6c9b7293d2b7968a31182dd012be9b386c51f2423b5dc72ae6b",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/evidence/k2-runs-20261218-21/prodK2-v10-xmx1000.summary.txt",
+      "bytes": 295,
+      "sha256": "ebab2ddfebe8dd79f1500aba4000407f4107cd5f044bb5eb182d4d51cbd7a8ac",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/evidence/k2-runs-20261218-21/prodK2-v10b-wall966-gc.log",
+      "bytes": 10953,
+      "sha256": "a011ad15812784bbc5a5dc29034b49f7a2100060daf48ec2e7232185c5e4b477",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/evidence/k2-runs-20261218-21/prodK2-v10b-wall966.log",
+      "bytes": 13410,
+      "sha256": "eba81bcf14b472dbc4da51a664624d1dc3faf5909c92f52dde836dbb195738e8",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/evidence/k2-runs-20261218-21/prodK2-v10b-wall966.summary.txt",
+      "bytes": 231,
+      "sha256": "10fc3c6523d40ba774e3bbfa434531234bda66d6d3c4216cafcfdca88f19e379",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/evidence/k2-runs-20261218-21/prodK2-v11-floor300-gc.log",
+      "bytes": 9120,
+      "sha256": "d7b7a7dcd281d4094c4a221901196cb7cbbaa8a9d198b01fce9cc0fe14114603",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/evidence/k2-runs-20261218-21/prodK2-v11-floor300.log",
+      "bytes": 13058,
+      "sha256": "9ad47784686110ea0ea1334d6814a1cd017ecfd79957ef20b7db70b5db63c09b",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/evidence/k2-runs-20261218-21/prodK2-v11-floor300.summary.txt",
+      "bytes": 295,
+      "sha256": "7c22cc5acbadfaa4b90fe21d9e9d26ad8ba423fb84645cecf815cb897a489140",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/evidence/k2-runs-20261218-21/prodK2-v6-nmt-gc.log",
+      "bytes": 9120,
+      "sha256": "617f4b9c3aa9ca03f32b034458b6f59b3a4024e491d10af15b1c57152f6c9e5b",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/evidence/k2-runs-20261218-21/prodK2-v6-nmt.log",
+      "bytes": 6928,
+      "sha256": "a1852b786082629b024a9fafa6bdd45216a9d11897282eae67632a0b7de6232d",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/evidence/k2-runs-20261218-21/prodK2-v6-nmt.summary.txt",
+      "bytes": 295,
+      "sha256": "79c9e6ae4e6aa2513c3a4a121bd90c1e5077ed83cd7ead04214a5e2af4584426",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/evidence/k2-runs-20261218-21/prodK2-v7-directcap-attempt-pre.log",
+      "bytes": 6804,
+      "sha256": "562b2420f7f6290ce7c18243016bbb5573f0015d5d6d68566b0132f53af6256a",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/evidence/k2-runs-20261218-21/prodK2-v8-directcap-gc.log",
+      "bytes": 8690,
+      "sha256": "99494a754bc38a5171fc272ad614bc4b6958f3cae67b4c8ad77de02b642b65e4",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/evidence/k2-runs-20261218-21/prodK2-v8-directcap.log",
+      "bytes": 6804,
+      "sha256": "8b236a48bd4411d81ff277de5dd3c02fa3df85825505be2c31914c46d9af5ab2",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/evidence/k2-runs-20261218-21/prodK2-v8-directcap.summary.txt",
+      "bytes": 295,
+      "sha256": "2d8054ca0c16913d3192831cd7fcbc4ab51fc0c1e6555556e8c69d96d77bf027",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/evidence/k2-runs-20261218-21/prodK2-v9-floor300-gc.log",
+      "bytes": 11162,
+      "sha256": "cda1bbe3f10a25a61fe11cececcb3888c10e79b465fbd82f7c1e2b108fb04c92",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/evidence/k2-runs-20261218-21/prodK2-v9-floor300.log",
+      "bytes": 13361,
+      "sha256": "363c60735746e24621042df2b81e13c37c3c69896a95c9778a5de445c464e73a",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/evidence/k2-runs-20261218-21/prodK2-v9-floor300.summary.txt",
+      "bytes": 231,
+      "sha256": "293a4ca790ad6ebdd54fce60b7bd9d93a46bf94b2b67af3d04abd348c393f46c",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/evidence/k2-runs-20261218-21/prodK2.log",
+      "bytes": 13361,
+      "sha256": "363c60735746e24621042df2b81e13c37c3c69896a95c9778a5de445c464e73a",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/evidence/k2-runs-20261218-21/prodK2.summary.txt",
+      "bytes": 231,
+      "sha256": "293a4ca790ad6ebdd54fce60b7bd9d93a46bf94b2b67af3d04abd348c393f46c",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/evidence/k2-runs-20261218-21/prodOop1.log",
+      "bytes": 2939,
+      "sha256": "d096b713791fe465de58f14b8c3574c41f9d37600addc082d823de06272109e4",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/evidence/k2-runs-20261218-21/prodOop1.summary.txt",
+      "bytes": 175,
+      "sha256": "7372bcec42c56e908331e29a6e5f9eb5cf36ff6bfcd846516f97664e824b71d1",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/evidence/k2-runs-20261218-21/prodOop2.log",
+      "bytes": 2586,
+      "sha256": "867b500abefd7c418b785210647118a3dd947467c13b1699553615de6a1e4d2a",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/evidence/k2-runs-20261218-21/prodOop2.summary.txt",
+      "bytes": 334,
+      "sha256": "d4c9c5f02e6e96afd767477a64d114dd8d887b7f8a1859f0d5ccaf8282e8c0f0",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/evidence/k2-runs-20261218-21/step1-compile.log",
+      "bytes": 2292,
+      "sha256": "a3a30d5bcb87104b75ac963e06e04fb960ce498ef0a01886fd6788266bf4a719",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/evidence/k2-runs-20261218-21/warm1-dryrun.log",
+      "bytes": 512,
+      "sha256": "2def83d4f0a87bc96987f734cb56e872f8293862db09db21a6e69c3133cee674",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/evidence/k2-runs-20261218-21/warm1.summary.txt",
+      "bytes": 294,
+      "sha256": "a0421462e87790a29f1e126e1606401fbb37e4084b3e9f60faffe9149cf21f30",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/infrastructure/dalveter-infra/FAILURE_REGISTRY.md",
+      "bytes": 18597,
+      "sha256": "ad54e7f5f730092e2b1bbcc346167559988d3f19e339b38b359c4ba7388caa01",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/infrastructure/dalveter-infra/README.md",
+      "bytes": 7375,
+      "sha256": "0fec5e78e21220353c7cd5a46dad9b39e263e94a0b37a49f9de85468c7ff04aa",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/infrastructure/dalveter-infra/checkpoint.json",
+      "bytes": 5321,
+      "sha256": "3bbd40332fe426069cbdc2ee1a0cb58357b3210694f6b89e64bbfd182ed0bb5b",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/infrastructure/dalveter-infra/k2-test-lint-v2.yml",
+      "bytes": 4914,
+      "sha256": "1931437b50f5c572afabeba5fbb7f6bc9972a077f2d37e40635e142f259deb78",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/infrastructure/dalveter-infra/lab_manifest.json",
+      "bytes": 1072,
+      "sha256": "40c5cbd29f4cba37ef3f2f51d11ddadfc2bc86d52436e322b19a8be5fb09b54f",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/infrastructure/dalveter-infra/restore_lab.sh",
+      "bytes": 9615,
+      "sha256": "dd3f64684adca33838744ef2fd5e46d4328950a84c1b3ccce8185e103d7ab3bc",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/infrastructure/dalveter-infra/scripts/arena-tests.init.gradle",
+      "bytes": 1113,
+      "sha256": "7e950549af35ec53b15ab37f27ac51e8bf641e08c0c736a0e6d2640c9e83cff9",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/infrastructure/dalveter-infra/scripts/audit_parallel_dev.py",
+      "bytes": 8029,
+      "sha256": "f46e9ce0a14c3ad353add2eaf9009c47dc1a7a53ec3e9cb803b6de463433ca13",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/infrastructure/dalveter-infra/scripts/env-lab.sh",
+      "bytes": 702,
+      "sha256": "dd4585c49eac97c966d95cc2453daa08480cf5a2c93a0a24da4f85449a8a4493",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/infrastructure/dalveter-infra/scripts/gradle_guard2.py",
+      "bytes": 8126,
+      "sha256": "a3ec339ff080a2523b912c3df4f7115038ec7a34b1c916e1d129bffaa0910d77",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/infrastructure/dalveter-infra/scripts/oop3-env.json",
+      "bytes": 677,
+      "sha256": "b09efdfa1701aadd1a689ae94b3efb626c5b493acc15b714fd2eceadcebeb65f",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/infrastructure/dalveter-infra/scripts/restore_lab.sh",
+      "bytes": 9689,
+      "sha256": "e3ec4ef3021272c0789edb7c3fdfdb3896215a5d999cc11d4b367e3b748dc072",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/infrastructure/dalveter-infra/scripts/run_k2_prod.py",
+      "bytes": 3593,
+      "sha256": "f1d6ca51f73b1e5666f93f4f1e971617c13fcaca3873b528820c12982b1320e6",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/infrastructure/lab-script-variants/arena-tests.init.gradle",
+      "bytes": 1113,
+      "sha256": "7e950549af35ec53b15ab37f27ac51e8bf641e08c0c736a0e6d2640c9e83cff9",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/infrastructure/lab-script-variants/env-lab.sh",
+      "bytes": 702,
+      "sha256": "dd4585c49eac97c966d95cc2453daa08480cf5a2c93a0a24da4f85449a8a4493",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/infrastructure/lab-script-variants/gradle_guard2.py",
+      "bytes": 8126,
+      "sha256": "a3ec339ff080a2523b912c3df4f7115038ec7a34b1c916e1d129bffaa0910d77",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/infrastructure/lab-script-variants/oop3-env.json",
+      "bytes": 677,
+      "sha256": "b09efdfa1701aadd1a689ae94b3efb626c5b493acc15b714fd2eceadcebeb65f",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/infrastructure/lab-script-variants/restore_lab.sh",
+      "bytes": 9090,
+      "sha256": "857942d04cd9ddc406ba80a3532e9cfe51a21a1ff6df32dbddad8c6457216ae9",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/infrastructure/lab-script-variants/run_k2_prod.py",
+      "bytes": 3593,
+      "sha256": "f1d6ca51f73b1e5666f93f4f1e971617c13fcaca3873b528820c12982b1320e6",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/infrastructure/port-patches/portA.patch",
+      "bytes": 17013,
+      "sha256": "c651cba047548a1a2c58a98b06e930ca20b594850646024c6549c571301b5bcb",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/infrastructure/port-patches/portB3.patch",
+      "bytes": 10228,
+      "sha256": "b1f5013d77cb95b008688249b3418632f372ce32f9e72cbe7f6401c2e88bcfd0",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/infrastructure/port-patches/portC3.patch",
+      "bytes": 5082,
+      "sha256": "2db7e76f80fc4b674501e11a1d763c8a8d09c88dde221f942d65a022dc6fefbe",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/infrastructure/port-patches/portD3.patch",
+      "bytes": 11149,
+      "sha256": "1938401a36e8eaaa08e3243f40c94c5fd02d76d9af247f9ab40de5f03e9365dc",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/infrastructure/port-patches/portE3.patch",
+      "bytes": 9430,
+      "sha256": "5a9436f06fccc274a1765323d2f79f5eba7562a03a92ae1e82e580fb23f847f7",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/infrastructure/port-patches/portF3.patch",
+      "bytes": 25951,
+      "sha256": "cfef1292e42d511ba299c9327ba8201fdc9ea703443585a9e2c6909cfc4fd20f",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/recovery/DALVETER-gemini-lab.bundle",
+      "bytes": 1217,
+      "sha256": "bf07037564d6ec84ee3abd60faddca4319087c0ae6466e3e743e88afe1adedb1",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/recovery/DALVETER_1419.bundle",
+      "bytes": 9329,
+      "sha256": "2bcc2c2d9d191fbefdc9f0938a507244dcd785c3fbc33fa01025917893294712",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/registries/PARALLEL_DEV_REGISTRY.json",
+      "bytes": 63896,
+      "sha256": "f58cbe243deb75a11f3c01e24f082a1013549155e5e3eb167657ce2a60fbd53c",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/registries/PARALLEL_DEV_REGISTRY.md",
+      "bytes": 29592,
+      "sha256": "7c0d7ec195fdd2366c16825551c90479e5f094fc0da262980db08af06688b545",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    },
+    {
+      "path": "research/arena/reports/2026-12-21_AT002_REPORT.md",
+      "bytes": 9534,
+      "sha256": "be1b3aa6a85965b3b4054ad5807269776052de706fc7b327725b530fff96dffd",
+      "kind": "file",
+      "status": "PRESERVED",
+      "purpose": "preserved artifact (stage 004 inventory)",
+      "recoverability": "RESTORABLE_FROM_GIT"
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+# DALVETER k2-test-lint.yml — v2 draft (ЭТАП 003): добавляет канал квитанций.
+# ЗАПУСКАТЬ ТОЛЬКО ПОСЛЕ ЗАВЕРШЕНИЯ ТЕКУЩИХ ПРОГОНОВ (push отменяет in-progress через concurrency).
+# Отличие от v1: permissions contents:write + шаг "Push receipt" → ветка arena/ci-receipts,
+# читается анонимно: git fetch origin arena/ci-receipts && git show FETCH_HEAD:receipt.md
+name: K2 testDebugUnitTest + lintDebug
+on:
+  workflow_dispatch:
+  push:
+    branches: ['arena/ci-*']
+concurrency:
+  group: k2-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: write   # только для push receipt-файла в arena/ci-receipts
+jobs:
+  test-lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: JDK 17 + Gradle cache
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - name: Receipt environment
+        run: |
+          set -euo pipefail
+          mkdir -p receipts
+          {
+            echo "sha=$(git rev-parse HEAD)"
+            echo "date_utc=$(date -u +%FT%TZ)"
+            java -version 2>&1 | head -3
+            echo "ANDROID_HOME=${ANDROID_HOME:-unset}"
+            ls "${ANDROID_HOME:-/nonexistent}/platforms" 2>/dev/null || true
+          } | tee receipts/environment.txt
+
+      - name: Ensure Android platform 35
+        run: |
+          set -euo pipefail
+          if [ ! -d "${ANDROID_HOME}/platforms/android-35" ]; then
+            sdkmanager "platforms;android-35" </dev/null
+          fi
+          ls "${ANDROID_HOME}/platforms"
+
+      - name: testDebugUnitTest + lintDebug (sequential, no packaging)
+        run: |
+          set -euo pipefail
+          bash gradlew --no-daemon --max-workers=1 --no-parallel --stacktrace \
+            -Dorg.gradle.jvmargs=-Xmx3g \
+            -Dkotlin.daemon.jvmargs=-Xmx6g \
+            -PdalveterNativeAi=false \
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 \
+            -I gradle/verify-no-packaging.init.gradle \
+            -I gradle/arena-tests.init.gradle \
+            :app:testDebugUnitTest :app:lintDebug 2>&1 | tee receipts/gradle.log
+
+      - name: Receipt counts (summary + file)
+        if: always()
+        run: |
+          set -euo pipefail
+          python3 - <<'PY' | tee receipts/receipt.md | tee -a "$GITHUB_STEP_SUMMARY"
+          import glob, xml.etree.ElementTree as ET, os, re
+          t = f = e = s = 0
+          for p in glob.glob('app/build/test-results/**/*.xml', recursive=True):
+              try:
+                  r = ET.parse(p).getroot()
+              except Exception:
+                  continue
+              t += int(r.get('tests', 0)); f += int(r.get('failures', 0))
+              e += int(r.get('errors', 0)); s += int(r.get('skipped', 0))
+          print(f"# CI receipt {os.popen('git rev-parse HEAD').read().strip()[:12]}")
+          print(f"- date_utc: {os.popen('date -u +%FT%TZ').read().strip()}")
+          print(f"- testDebugUnitTest: tests={t} failures={f} errors={e} skipped={s} pass={t - f - e - s}")
+          lint = sorted(glob.glob('app/build/reports/lint-results*.html'))
+          if lint:
+              src = open(lint[0], encoding='utf-8', errors='ignore').read()
+              m = re.search(r'(\d+)\s*errors?', src); n = re.search(r'(\d+)\s*warnings?', src)
+              print(f"- lintDebug: {os.path.basename(lint[0])} errors≈{m.group(1) if m else '?'} warnings≈{n.group(1) if n else '?'}")
+          else:
+              print('- lintDebug: report NOT FOUND')
+          gradle_log = 'receipts/gradle.log'
+          if os.path.isfile(gradle_log):
+              tail = open(gradle_log, encoding='utf-8', errors='ignore').read()[-1500:]
+              print('\n<details><summary>gradle.log tail</summary>\n'); print('```'); print(tail); print('```'); print('</details>')
+          PY
+
+      - name: Push receipt to arena/ci-receipts
+        if: always()
+        run: |
+          set -euo pipefail
+          git config user.name "dalveter-ci"
+          git config user.email "ci@dalveter.local"
+          git add receipts/receipt.md receipts/environment.txt 2>/dev/null || true
+          if git diff --cached --quiet; then echo 'no receipt to push'; exit 0; fi
+          git commit -m "ci-receipt $(git rev-parse HEAD) [skip ci]" --allow-empty-message || true
+          git push origin HEAD:refs/heads/arena/ci-receipts
+
+      - name: Upload receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: receipts-${{ github.sha }}
+          retention-days: 30
+          if-no-files-found: warn
+          path: |
+            receipts/**
+            app/build/reports/**
+            app/build/test-results/**

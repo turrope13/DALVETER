@@ -1,0 +1,104 @@
+CMD head: /var/tmp/dalveter/lab/jdk-extract/zulu17.70.201-ca-jdk17.0.21.1-linux_x64/bin/java -XX:+UseSerialGC -Xms128m -Xmx768m -XX:MaxMetaspaceSize=220m -XX:ReservedCodeCacheSize=64m -XX:MaxHeapFreeRatio=30 -XX:MinHeapFreeRatio=10 -Xss512k -Xlog:gc,safepoint:file=/var/tmp/dalveter/runs/probe-serial-gc.log:time,uptime:filesize=16m -Dfile.encoding=UTF-8 -cp /var/tmp/dalveter/gradle-home/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-compiler-embeddable/2.0.21/79346ed53db48b18312a472602eb5c057070c54d/kotlin-compiler-embeddable-2.0.21.jar:/var/tmp/dalveter/gradle-home/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.0.21/618b539767b4899b4660a83006e052b63f1db551/kotlin-stdlib-2.0.21.jar:/var/tmp/dalveter/gradle-home/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-reflect/1.6.10/1cbe9c92c12a94eea200d23c2bbaedaf3daf5132/kotlin-reflect-1.6.10.jar:/var/tmp/dalveter/gradle-home/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-script-runtime/2.0.21/c9b044380ad41f89aa89aa896c2d32a8c0b2129d/kotlin-script-runtime-2.0.21.jar:/var/tmp/dalveter/gradle-home/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-daemon-embeddable/2.0.21/c9e933b23287de9b5a17e2116b4657bb91aea72c/kotlin-daemon-embeddable-2.0.21.jar:/var/tmp/dalveter/gradle-home/caches/modules-2/files-2.1/org.jetbrains.intellij.deps/trove4j/1.0.20200330/3afb14d5f9ceb459d724e907a21145e8ff394f02/trove4j-1.0.20200330.jar:/var/tmp/dalveter/gradle-home/caches/modules-2/files-2.1/org.jetbrains/annotations/13.0/919f0dfe192fb4e063e7dacadee7f8bb9a2672a9/annotations-13.0.jar:/var/tmp/dalveter/gradle-home/caches/modules-2/files-2.1/org.jetbrains.kotlinx/kotlinx-coroutines-core-jvm/1.6.4/2c997cd1c0ef33f3e751d3831929aeff1390cb30/kotlinx-coroutines-core-jvm-1.6.4.jar org.jetbrains.kotlin.cli.jvm.K2JVMCompiler -Xallow-no-source-files -classpath /var/tmp/dalveter/wt/base-f8dc/app/build/intermediates/compile_and_runtime_not_namespaced_r_class_jar/debug/processDebugResources/R.jar:/var/tmp/dalveter/gradle-home/caches/modules-2/files-2.1/androidx.room/room-common/2.6.1/ff1b9580850a9b7eef56554e356628d225785265/room-common-2.6.1.jar:/var/tmp/dalveter/gradle-home/caches/8.9/transforms/c2b0d7c77238038db1ea8e3de730f280/transformed/room-runtime-2.6.1-api.jar:/var/tmp/dalveter/gradle-home/caches/8.9/transforms/8405dcada5466efd7034f0d7540c153f/transformed/room-ktx-2.6.1-api.jar:/var/tmp/dalveter/gradle-home/caches/8.9/transforms/b3177abec4e13dca3ebf92b0fcb4f17a/transformed/activity-ktx-1.9.3-api.jar:/var/tmp/dalveter/gradle-home/caches/8.9/transforms/69782d1b6fa7555ef3349707ae56b5b7/transformed/activity-compose-1.9.3-api.jar:/var/tmp/dalveter/gradle-home/caches/8.9/transforms/dc403fd2274fa66063b9dee81f71d59b/transformed/material3-release-api.jar:/var/tmp/dalveter/gradle-home/caches/8.9/transforms/9fd5c3a534962c5265bd4df71f428d8c/transformed/animation-core-release-api.jar:/var/tmp/dalveter/gradle-home/caches/8.9/transforms/13c08d7c43e20d7851e64c968f994dbb/transformed/animation-release-api.jar:/var/tmp/dalveter/gradle-home/caches/8.9/transforms/e7cb4eb8474832169329ffc64a9753a9/transformed/foundation-layout-release-api.jar:/var/tmp/dalveter/gradle-home/caches/8.9/transforms/16d5f269b699ef8d011381535c15b39f/transformed/material-ripple-release-api.jar:/var/tmp/dalveter/gradle-home/caches/8.9/transforms/e8712c12be31b9aa8feb1fd18f1ed7bf/transformed/foundation-release-api.jar:/var/tmp/dalveter/gradle-home/caches/8.9/transforms/ba5d0b437207eb59f68c8fdaa7d90dde/transformed/ui-util-release-api.jar:/var/tmp/dalveter/gradle-home/caches/8.9/transforms/0051d5937f4ab7ba0955061e5b6ea183/transformed/ui-unit-release-api.jar:/var/tmp/dalveter/gradle-home/caches/8.9/transforms/6e186526148220829518021212cf799a/transformed/ui-text-release-api.jar:/var/tmp/dalveter/gradle-home/caches/8.9/transforms/8ad99fe5c0afc55d915317339a626de1/transformed/ui-graphics-release-api.jar:/var/tmp/dalveter/gradle-home/caches/8.9/transforms/0fcf942473d495db4db461117047aed3/transformed/ui-geometry-release-api.jar:/var/tmp/dalveter/gradle-home/caches/8.9/transforms/f5d6be014589b27909815190b50c3b75/transformed/ui-tooling-data-release-api.jar:/var/tmp/dalveter/gradle-home/caches/8.9/transforms/e2fba80e1f1cb85f663e887cd115c2ec/transformed/ui-tooling-preview-release-api.jar:/var/tmp/dalveter/gradle-home/caches/8.9/transforms/8562d5a0f00cbaeeaddef94a62f88b86/transformed/material-icons-extended-release-api.jar:/var/tmp/dalveter/gradle-home/caches/8.9/transforms/f666437c1e46d3dc572385a95200386f/transformed/material-icons-core-release-api.jar:/var/tmp/dalveter/gradle-home/caches/8.9/transforms/c043d030bdff039cb403a335ac30828d/transformed/ui-release-api.jar:/var/tmp/dalveter/gradle-home/caches/8.9/transforms/543d2a2fb93c2621dab10187463697d2/transformed/ui-tooling-release-api.jar:/var/tmp/dalveter/gradle-home/caches/8.9/transforms/5bda88dab2a167c645874fcec8c213a7/transformed/ui-test-manifest-1.7.6-api.jar:/var/tmp/dalveter/gradle-home/caches/8.9/transforms/7bafe367e35d796b81afd05976d0128c/transformed/activity-1.9.3-api.jar:/var/tmp/dalveter/gradle-home/caches/modules-2/files-2.1/androidx.lifecycle/lifecycle-common-jvm/2.8.3/7174a594afb73a9ad9ac9074ce78b94af3cc52a7/lifecycle-common-jvm-2.8.3.jar:/var/tmp/dalveter/gradle-home/caches/8.9/transforms/b122a8f35036c22831c8c4628c06891a/transformed/lifecycle-runtime-compose-release-api.jar:/var/tmp/dalveter/gradle-home/caches/8.9/transforms/f207468af75dc101903c0cef7f29a402/transformed/lifecycle-runtime-ktx-release-api.jar:/var/tmp/dalveter/gradle-home/caches/8.9/transforms/7109025c915f88cd4d65b58cfa87a536/transformed/lifecycle-livedata-core-2.8.3-api.jar:/var/tmp/dalveter/gradle-home/caches/8.9/transforms/f21c7a4d792380a875086a037a06692f/transformed/lifecycle-runtime-release-api.jar:/var/tmp/dalveter/gradle-home/caches/8.9/transforms/9cb048f15601812f5671a5d0b6cada2f/transformed/lifecycle-viewmodel-release-api.jar:/var/tmp/dalveter/gradle-home/caches/8.9/transforms/eda07707d7e5079a92aefcb606b6c7b1/transformed/lifecycle-viewmodel-ktx-2.8.3-api.jar:/var/tmp/dalveter/gradle-home/caches/8.9/transforms/efb88fecf8259e9360f505dec45d41d3/transformed/lifecycle-viewmodel-savedstate-2.8.3-api.jar:/var/tmp/dalveter/gradle-home/caches/8.9/transforms/02856b9a276faad070d38b1a0bd4d234/transformed/core-ktx-1.13.1-api.jar:/var/tmp/dalveter/gradle-home/caches/8.9/transforms/311c97f506fa5a452046697072f6653e/transformed/core-1.13.1-api.jar:/var/tmp/dalveter/gradle-home/caches/8.9/transforms/707fccb539c6ddc459a295e56a3068fd/transformed/savedstate-ktx-1.2.1-api.jar:/var/tmp/dalveter/gradle-home/caches/8.9/transforms/067e5864caf2da37d25d965e749759b1/transformed/savedstate-1.2.1-api.jar:/var/tmp/dalveter/gradle-home/caches/8.9/transforms/9585cae9cf1b0261bfbdc26ba1659224/transformed/runtime-saveable-release-api.jar:/var/tmp/dalveter/gradle-home/caches/8.9/transforms/73766de534907b14e1499178852288f2/transformed/runtime-release-api.jar:/var/tmp/dalveter/gradle-home/caches/8.9/transforms/5677d4aec2a363c7c59b82cc306ec8db/transformed/annotation-experimental-1.4.1-api.jar:/var/tmp/dalveter/gradle-home/caches/modules-2/files-2.1/org.jetbrains.kotlinx/kotlinx-coroutines-core-jvm/1.7.3/2b09627576f0989a436a00a4a54b55fa5026fb86/kotlinx-coroutines-core-jvm-1.7.3.jar:/var/tmp/dalveter/gradle-home/caches/modules-2/files-2.1/org.jetbrains.kotlinx/kotlinx-coroutines-android/1.7.3/38d9cad3a0b03a10453b56577984bdeb48edeed5/kotlinx-coroutines-android-1.7.3.jar:/var/tmp/dalveter/gradle-home/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib-jdk8/1.8.22/b25c86d47d6b962b9cf0f8c3f320c8a10eea3dd1/kotlin-stdlib-jdk8-1.8.22.jar:/var/tmp/dalveter/gradle-home/caches/8.9/transforms/cdba7fb90f9b8e33084389be8301e5da/transformed/sqlite-framework-2.4.0-api.jar:/var/tmp/dalveter/gradle-home/caches/8.9/transforms/8c669be03ef8693626cc4d021f83fab9/transformed/sqlite-2.4.0-api.jar:/var/tmp/dalveter/gradle-home/caches/8.9/transforms/db2116dfbf23d52f575d98790f8f6aca/transformed/versionedparcelable-1.1.1-api.jar:/var/tmp/dalveter/gradle-home/caches/modules-2/files-2.1/androidx.collection/collection-jvm/1.4.4/da13a7e557c430276b8cb490420effebc1398c0d/collection-jvm-1.4.4.jar:/var/tmp/dalveter/gradle-home/caches/modules-2/files-2.1/androidx.arch.core/core-common/2.2.0/5e1b8b81dfd5f52c56a8d53b18ca759c19a301f3/core-common-2.2.0.jar:/var/tmp/dalveter/gradle-home/caches/modules-2/files-2.1/androidx.annotation/annotation-jvm/1.8.1/b8a16fe526014b7941c1debaccaf9c5153692dbb/annotation-jvm-1.8.1.jar:/var/tmp/dalveter/gradle-home/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib-jdk7/1.8.22/4dabb8248310d833bb6a8b516024a91fd3d275c/kotlin-stdlib-jdk7-1.8.22.jar:/var/tmp/dalveter/gradle-home/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.0.21/618b539767b4899b4660a83006e052b63f1db551/kotlin-stdlib-2.0.21.jar:/var/tmp/dalveter/gradle-home/caches/modules-2/files-2.1/org.mapsforge/mapsforge-map-android/0.25.0/980c5c993dbaf12d02d2dcc534fde42ea3d1fa30/mapsforge-map-android-0.25.0.jar:/var/tmp/dalveter/gradle-home/caches/modules-2/files-2.1/org.mapsforge/mapsforge-map-reader/0.25.0/68309b9899d15cfaedf0bc64c9e3d328887c854c/mapsforge-map-reader-0.25.0.jar:/var/tmp/dalveter/gradle-home/caches/modules-2/files-2.1/org.mapsforge/mapsforge-themes/0.25.0/3e3337e85a6e57732ddc424228122216067af230/mapsforge-themes-0.25.0.jar:/var/tmp/dalveter/gradle-home/caches/modules-2/files-2.1/org.mapsforge/mapsforge-map/0.25.0/dc0903104b9edb1746289b539c75249a7647fb68/mapsforge-map-0.25.0.jar:/var/tmp/dalveter/gradle-home/caches/modules-2/files-2.1/org.mapsforge/mapsforge-core/0.25.0/c132b1c2ead24bc26bfa800963a03047dc31ca65/mapsforge-core-0.25.0.jar:/var/tmp/dalveter/gradle-home/caches/modules-2/files-2.1/com.caverock/androidsvg/1.4/4accacfa9d497b964c5ca6d7a073af60fb3ebd63/androidsvg-1.4.jar:/var/tmp/dalveter/gradle-home/caches/modules-2/files-2.1/org.jetbrains/annotations/23.0.0/8cc20c07506ec18e0834947b84a864bfc094484e/annotations-23.0.0.jar:/var/tmp/dalveter/lab/android-sdk/platforms/android-35/android.jar:/var/tmp/dalveter/lab/android-sdk/build-tools/34.0.0/core-lambda-stubs.jar -d ... (args count=515)
+compiler cp: /var/tmp/dalveter/gradle-home/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-compiler-embeddable/2.0.21/79346ed53db48b18312a472602eb5c057070c54d/kotlin-compiler-embeddable-2.0.21.jar
+/var/tmp/dalveter/gradle-home/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.0.21/618b539767b4899b4660a83006e052b63f1db551/kotlin-stdlib-2.0.21.jar
+/var/tmp/dalveter/gradle-home/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-reflect/1.6.10/1cbe9c92c12a94eea200d23c2bbaedaf3daf5132/kotlin-reflect-1.6.10.jar
+/var/tmp/dalveter/gradle-home/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-script-runtime/2.0.21/c9b044380ad41f89aa89aa896c2d32a8c0b2129d/kotlin-script-runtime-2.0.21.jar
+/var/tmp/dalveter/gradle-home/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-daemon-embeddable/2.0.21/c9e933b23287de9b5a17e2116b4657bb91aea72c/kotlin-daemon-embeddable-2.0.21.jar
+/var/tmp/dalveter/gradle-home/caches/modules-2/files-2.1/org.jetbrains.intellij.deps/trove4j/1.0.20200330/3afb14d5f9ceb459d724e907a21145e8ff394f02/trove4j-1.0.20200330.jar
+/var/tmp/dalveter/gradle-home/caches/modules-2/files-2.1/org.jetbrains/annotations/13.0/919f0dfe192fb4e063e7dacadee7f8bb9a2672a9/annotations-13.0.jar
+/var/tmp/dalveter/gradle-home/caches/modules-2/files-2.1/org.jetbrains.kotlinx/kotlinx-coroutines-core-jvm/1.6.4/2c997cd1c0ef33f3e751d3831929aeff1390cb30/kotlinx-coroutines-core-jvm-1.6.4.jar
+[PROBE    0s] alive=True rss=0MB peak_rss=0MB vm_avail=1462MB
+[PROBE    5s] alive=True rss=319MB peak_rss=319MB vm_avail=1161MB
+[PROBE   10s] alive=True rss=522MB peak_rss=522MB vm_avail=970MB
+[PROBE   15s] alive=True rss=648MB peak_rss=648MB vm_avail=862MB
+[PROBE   20s] alive=True rss=697MB peak_rss=697MB vm_avail=814MB
+[PROBE   25s] alive=True rss=754MB peak_rss=754MB vm_avail=761MB
+[PROBE   30s] alive=True rss=799MB peak_rss=799MB vm_avail=717MB
+[PROBE   35s] alive=True rss=877MB peak_rss=877MB vm_avail=639MB
+[PROBE   40s] alive=True rss=954MB peak_rss=954MB vm_avail=567MB
+[PROBE   45s] alive=True rss=1006MB peak_rss=1006MB vm_avail=516MB
+[PROBE   50s] alive=True rss=1058MB peak_rss=1058MB vm_avail=478MB
+[PROBE   55s] alive=True rss=1067MB peak_rss=1067MB vm_avail=470MB
+[PROBE   60s] alive=True rss=1068MB peak_rss=1068MB vm_avail=469MB
+[PROBE   65s] alive=True rss=1069MB peak_rss=1069MB vm_avail=467MB
+[PROBE   70s] alive=True rss=1086MB peak_rss=1086MB vm_avail=471MB
+[PROBE   75s] alive=True rss=1098MB peak_rss=1098MB vm_avail=457MB
+[PROBE   80s] alive=True rss=1102MB peak_rss=1102MB vm_avail=451MB
+[PROBE   85s] alive=True rss=1102MB peak_rss=1102MB vm_avail=447MB
+[PROBE   90s] alive=True rss=1103MB peak_rss=1103MB vm_avail=447MB
+[PROBE   95s] alive=True rss=1103MB peak_rss=1104MB vm_avail=446MB
+[PROBE  100s] alive=True rss=1105MB peak_rss=1105MB vm_avail=445MB
+[PROBE  105s] alive=True rss=1106MB peak_rss=1106MB vm_avail=445MB
+[PROBE  110s] alive=True rss=1107MB peak_rss=1107MB vm_avail=445MB
+[PROBE  115s] alive=True rss=1107MB peak_rss=1107MB vm_avail=445MB
+[PROBE  120s] alive=True rss=1107MB peak_rss=1107MB vm_avail=445MB
+[PROBE  125s] alive=True rss=1108MB peak_rss=1108MB vm_avail=443MB
+[PROBE  130s] alive=True rss=1109MB peak_rss=1109MB vm_avail=443MB
+[PROBE  135s] alive=True rss=1109MB peak_rss=1109MB vm_avail=443MB
+[PROBE  140s] alive=True rss=1109MB peak_rss=1109MB vm_avail=443MB
+[PROBE  145s] alive=True rss=1109MB peak_rss=1109MB vm_avail=443MB
+[PROBE  150s] alive=True rss=1109MB peak_rss=1109MB vm_avail=442MB
+[PROBE  155s] alive=True rss=1109MB peak_rss=1109MB vm_avail=442MB
+[PROBE  160s] alive=True rss=1109MB peak_rss=1109MB vm_avail=442MB
+[PROBE  165s] alive=True rss=1109MB peak_rss=1109MB vm_avail=441MB
+[PROBE  170s] alive=True rss=1109MB peak_rss=1109MB vm_avail=441MB
+[PROBE  175s] alive=True rss=1109MB peak_rss=1109MB vm_avail=441MB
+[PROBE  180s] alive=True rss=1109MB peak_rss=1109MB vm_avail=441MB
+[PROBE  185s] alive=True rss=1109MB peak_rss=1109MB vm_avail=441MB
+[PROBE  190s] alive=True rss=1109MB peak_rss=1109MB vm_avail=441MB
+[PROBE  195s] alive=True rss=1109MB peak_rss=1109MB vm_avail=441MB
+[PROBE  200s] alive=True rss=1109MB peak_rss=1109MB vm_avail=441MB
+[PROBE  205s] alive=True rss=1109MB peak_rss=1109MB vm_avail=441MB
+[PROBE  210s] alive=True rss=1109MB peak_rss=1109MB vm_avail=441MB
+[PROBE  215s] alive=True rss=1109MB peak_rss=1109MB vm_avail=441MB
+[PROBE  220s] alive=True rss=1109MB peak_rss=1109MB vm_avail=441MB
+[PROBE  225s] alive=True rss=1109MB peak_rss=1109MB vm_avail=441MB
+[PROBE  230s] alive=True rss=1109MB peak_rss=1109MB vm_avail=441MB
+[PROBE  235s] alive=True rss=1109MB peak_rss=1109MB vm_avail=441MB
+[PROBE  240s] alive=True rss=1109MB peak_rss=1109MB vm_avail=441MB
+[PROBE  245s] alive=True rss=1109MB peak_rss=1109MB vm_avail=441MB
+[PROBE  250s] alive=True rss=1109MB peak_rss=1109MB vm_avail=441MB
+[PROBE  255s] alive=True rss=1109MB peak_rss=1109MB vm_avail=441MB
+[PROBE  260s] alive=True rss=1109MB peak_rss=1109MB vm_avail=441MB
+[PROBE  265s] alive=True rss=1109MB peak_rss=1109MB vm_avail=441MB
+[PROBE  270s] alive=True rss=1109MB peak_rss=1109MB vm_avail=441MB
+[PROBE  275s] alive=True rss=1109MB peak_rss=1109MB vm_avail=441MB
+[PROBE  280s] alive=True rss=1109MB peak_rss=1109MB vm_avail=441MB
+[PROBE  285s] alive=True rss=1109MB peak_rss=1109MB vm_avail=441MB
+[PROBE  290s] alive=True rss=1109MB peak_rss=1109MB vm_avail=441MB
+[PROBE  295s] alive=True rss=1109MB peak_rss=1109MB vm_avail=441MB
+exception: java.lang.OutOfMemoryError: Java heap space
+	at kotlin.collections.CollectionsKt___CollectionsKt.joinToString(_Collections.kt:3510)
+	at kotlin.collections.CollectionsKt___CollectionsKt.joinToString$default(_Collections.kt:3509)
+	at androidx.compose.compiler.plugins.kotlin.lower.DurableKeyTransformer.signatureString(DurableKeyTransformer.kt:289)
+	at androidx.compose.compiler.plugins.kotlin.lower.DurableKeyTransformer.visitSimpleFunction(DurableKeyTransformer.kt:296)
+	at androidx.compose.compiler.plugins.kotlin.lower.DurableFunctionKeyTransformer.visitSimpleFunction(DurableFunctionKeyTransformer.kt:261)
+	at org.jetbrains.kotlin.ir.visitors.IrElementTransformerVoid.visitSimpleFunction(IrElementTransformerVoid.kt:131)
+	at org.jetbrains.kotlin.ir.visitors.IrElementTransformerVoid.visitSimpleFunction(IrElementTransformerVoid.kt:19)
+	at org.jetbrains.kotlin.ir.declarations.IrSimpleFunction.accept(IrSimpleFunction.kt:39)
+	at org.jetbrains.kotlin.ir.IrElementBase.transform(IrElementBase.kt:33)
+	at org.jetbrains.kotlin.ir.util.TransformKt.transformInPlace(transform.kt:35)
+	at org.jetbrains.kotlin.ir.declarations.IrClass.transformChildren(IrClass.kt:82)
+	at org.jetbrains.kotlin.ir.visitors.IrElementTransformerVoid.visitDeclaration(IrElementTransformerVoid.kt:40)
+	at org.jetbrains.kotlin.ir.visitors.IrElementTransformerVoid.visitClass(IrElementTransformerVoid.kt:54)
+	at androidx.compose.compiler.plugins.kotlin.lower.DurableKeyTransformer.visitClass$lambda$0(DurableKeyTransformer.kt:113)
+	at androidx.compose.compiler.plugins.kotlin.lower.DurableKeyTransformer$$Lambda$1325/0x00007f74417f9f30.invoke(Unknown Source)
+	at androidx.compose.compiler.plugins.kotlin.lower.DurableKeyVisitor.siblings(DurableKeyVisitor.kt:117)
+	at androidx.compose.compiler.plugins.kotlin.lower.DurableKeyVisitor.siblings$lambda$0(DurableKeyVisitor.kt:131)
+	at androidx.compose.compiler.plugins.kotlin.lower.DurableKeyVisitor$$Lambda$1326/0x00007f74417fa158.invoke(Unknown Source)
+	at androidx.compose.compiler.plugins.kotlin.lower.DurableKeyVisitor.enter(DurableKeyVisitor.kt:96)
+	at androidx.compose.compiler.plugins.kotlin.lower.DurableKeyVisitor.siblings(DurableKeyVisitor.kt:131)
+	at androidx.compose.compiler.plugins.kotlin.lower.DurableKeyTransformer.siblings(DurableKeyTransformer.kt:98)
+	at androidx.compose.compiler.plugins.kotlin.lower.DurableKeyTransformer.visitClass(DurableKeyTransformer.kt:112)
+	at org.jetbrains.kotlin.ir.visitors.IrElementTransformerVoid.visitClass(IrElementTransformerVoid.kt:57)
+	at org.jetbrains.kotlin.ir.visitors.IrElementTransformerVoid.visitClass(IrElementTransformerVoid.kt:19)
+	at org.jetbrains.kotlin.ir.declarations.IrClass.accept(IrClass.kt:72)
+	at org.jetbrains.kotlin.ir.IrElementBase.transform(IrElementBase.kt:33)
+	at org.jetbrains.kotlin.ir.util.TransformKt.transformInPlace(transform.kt:35)
+	at org.jetbrains.kotlin.ir.declarations.IrClass.transformChildren(IrClass.kt:82)
+	at org.jetbrains.kotlin.ir.visitors.IrElementTransformerVoid.visitDeclaration(IrElementTransformerVoid.kt:40)
+	at org.jetbrains.kotlin.ir.visitors.IrElementTransformerVoid.visitClass(IrElementTransformerVoid.kt:54)
+	at androidx.compose.compiler.plugins.kotlin.lower.DurableKeyTransformer.visitClass$lambda$0(DurableKeyTransformer.kt:113)
+	at androidx.compose.compiler.plugins.kotlin.lower.DurableKeyTransformer$$Lambda$1325/0x00007f74417f9f30.invoke(Unknown Source)
+
+[PROBE  300s] alive=False rss=0MB peak_rss=1109MB vm_avail=1433MB
