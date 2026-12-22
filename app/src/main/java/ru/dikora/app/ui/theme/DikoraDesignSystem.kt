@@ -242,7 +242,7 @@ fun DikoraPageHeading(title: String, subtitle: String, modifier: Modifier = Modi
 }
 
 @Composable
-fun DikoraSectionHeading(title: String, caption: String = "", modifier: Modifier = Modifier) {
+fun DikoraSectionHeading(title: String, modifier: Modifier = Modifier, caption: String = "") {
     val fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
     BoxWithConstraints(modifier.fillMaxWidth()) {
         if (stackDikoraSection(maxWidth.value, fontScale)) {
@@ -592,10 +592,10 @@ fun PageHeader(title: String, subtitle: String, modifier: Modifier = Modifier) =
 @Composable
 fun SectionHeader(
     title: String,
+    modifier: Modifier = Modifier,
     caption: String = "",
     actionText: String = "",
-    onActionClick: (() -> Unit)? = null,
-    modifier: Modifier = Modifier
+    onActionClick: (() -> Unit)? = null
 ) {
     val fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
     val headingContent: @Composable () -> Unit = {
@@ -640,7 +640,7 @@ fun SecondaryButton(onClick: () -> Unit, modifier: Modifier = Modifier, enabled:
     DikoraSecondaryButton(onClick, modifier, enabled, content = content)
 
 @Composable
-fun SearchField(value: String, onValueChange: (String) -> Unit, label: String = "Поиск", modifier: Modifier = Modifier) =
+fun SearchField(value: String, onValueChange: (String) -> Unit, modifier: Modifier = Modifier, label: String = "Поиск") =
     DikoraSearchField(value, onValueChange, label, modifier)
 
 @Composable
@@ -756,8 +756,8 @@ private fun DikoraAdaptiveCardBody(icon: ImageVector, accent: Boolean, arrow: Bo
 @Composable
 fun DetailCard(
     title: String,
-    subtitle: String = "",
     modifier: Modifier = Modifier,
+    subtitle: String = "",
     content: @Composable ColumnScope.() -> Unit
 ) {
     DikoraCard(modifier = modifier) {
@@ -990,10 +990,10 @@ fun FormField(
 @Composable
 fun ActionCard(
     title: String,
+    modifier: Modifier = Modifier,
     icon: ImageVector? = null,
     iconContent: (@Composable () -> Unit)? = null,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier
+    onClick: () -> Unit
 ) {
     Card(
         onClick = onClick,
@@ -1037,10 +1037,10 @@ fun ActionCard(
 @Composable
 fun InformationBanner(
     title: String = "ЛИЧНАЯ ЭКОСИСТЕМА",
+    modifier: Modifier = Modifier,
     subtitle: String = "ДИКОЙ ПРИРОДЫ",
     assetPath: String = "images/knowledge_hero.jpg",
-    onClick: (() -> Unit)? = null,
-    modifier: Modifier = Modifier
+    onClick: (() -> Unit)? = null
 ) {
     val fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
     val bannerModifier = modifier.fillMaxWidth().heightIn(min = 68.dp)
@@ -1118,11 +1118,11 @@ fun ActionCard(
 @Composable
 fun PhotoCard(
     photoFile: File? = null,
+    modifier: Modifier = Modifier,
     assetPath: String? = null,
     title: String? = null,
     subtitle: String? = null,
-    onClick: (() -> Unit)? = null,
-    modifier: Modifier = Modifier
+    onClick: (() -> Unit)? = null
 ) {
     val photoContent: @Composable ColumnScope.() -> Unit = {
         Column {
