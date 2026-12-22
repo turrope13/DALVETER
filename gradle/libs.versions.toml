@@ -9,7 +9,7 @@ androidsvg = "1.4"
 room = "2.6.1"
 junit = "4.13.2"
 androidxTest = "1.6.1"
-robolectric = "4.14.1"
+robolectric = "4.16.1"
 
 [libraries]
 compose-bom = { module = "androidx.compose:compose-bom", version.ref = "composeBom" }

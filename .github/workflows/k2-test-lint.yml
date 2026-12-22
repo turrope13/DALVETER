@@ -1,13 +1,7 @@
-# DALVETER · P0 §3/§5: полный testDebugUnitTest + lintDebug на ветке от f8dc7d31.
-# Квоты проверены 2026-12-21 (github.com/pricing + docs, ноя–дек 2026): standard runners
-# в PUBLIC репо — free & unlimited (4 vCPU / 16 GB RAM на ubuntu-latest); larger runners —
-# платные, не используем; артефакты Free = 500 MB (отчёты занимают единицы МБ).
-# Метод: сборка последовательная (--max-workers=1 --no-parallel, по директиве);
-# пакетирование/APK/AAB заблокировано gradle/verify-no-packaging.init.gradle +
-# gradle/arena-tests.init.gradle (P0: APK/AAB = NOT_RUN, без package/assemble/bundle/sign).
-# Ограничение честности: в CI сеть доступна (первый прогон тянет зависимости и Robolectric
-# android-all) — сетевая изоляция тестов здесь НЕ применяется; изоляция (unshare/--offline)
-# выполняется локально и фиксируется отдельно в отчёте.
+# DALVETER k2-test-lint.yml — v2 draft (ЭТАП 003): добавляет канал квитанций.
+# ЗАПУСКАТЬ ТОЛЬКО ПОСЛЕ ЗАВЕРШЕНИЯ ТЕКУЩИХ ПРОГОНОВ (push отменяет in-progress через concurrency).
+# Отличие от v1: permissions contents:write + шаг "Push receipt" → ветка arena/ci-receipts,
+# читается анонимно: git fetch origin arena/ci-receipts && git show FETCH_HEAD:receipt.md
 name: K2 testDebugUnitTest + lintDebug
 on:
   workflow_dispatch:
@@ -17,7 +11,7 @@ concurrency:
   group: k2-${{ github.ref }}
   cancel-in-progress: true
 permissions:
-  contents: read
+  contents: write   # только для push receipt-файла в arena/ci-receipts
 jobs:
   test-lint:
     runs-on: ubuntu-latest
@@ -56,7 +50,7 @@ jobs:
       - name: testDebugUnitTest + lintDebug (sequential, no packaging)
         run: |
           set -euo pipefail
-          bash gradlew --no-daemon --max-workers=1 --no-parallel --stacktrace \
+          bash gradlew --no-daemon --max-workers=1 --no-parallel --stacktrace --continue \
             -Dorg.gradle.jvmargs=-Xmx3g \
             -Dkotlin.daemon.jvmargs=-Xmx6g \
             -PdalveterNativeAi=false \
@@ -65,13 +59,14 @@ jobs:
             -I gradle/arena-tests.init.gradle \
             :app:testDebugUnitTest :app:lintDebug 2>&1 | tee receipts/gradle.log
 
-      - name: Receipt counts to job summary
+      - name: Receipt counts (summary + file)
         if: always()
         run: |
           set -euo pipefail
-          python3 - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 - <<'PY' | tee receipts/receipt.md | tee -a "$GITHUB_STEP_SUMMARY"
           import glob, xml.etree.ElementTree as ET, os, re
           t = f = e = s = 0
+          failed = []
           for p in glob.glob('app/build/test-results/**/*.xml', recursive=True):
               try:
                   r = ET.parse(p).getroot()
@@ -79,19 +74,74 @@ jobs:
                   continue
               t += int(r.get('tests', 0)); f += int(r.get('failures', 0))
               e += int(r.get('errors', 0)); s += int(r.get('skipped', 0))
-          print("**K2 CI receipt**")
-          print(f"- sha: `{os.popen('git rev-parse HEAD').read().strip()}`")
+              for tc in r.iter('testcase'):
+                  node = tc.find('failure')
+                  if node is None:
+                      node = tc.find('error')
+                  if node is not None:
+                      msg = (node.get('message') or '').split('\n')[0][:220]
+                      failed.append(f"{tc.get('classname','?')}#{tc.get('name','?')} — {msg}")
+          print(f"# CI receipt {os.popen('git rev-parse HEAD').read().strip()[:12]}")
           print(f"- date_utc: {os.popen('date -u +%FT%TZ').read().strip()}")
           print(f"- testDebugUnitTest: tests={t} failures={f} errors={e} skipped={s} pass={t - f - e - s}")
+          if failed:
+              print(f"- FAILED TESTS ({len(failed)}):")
+              for x in failed:
+                  print(f"  - {x}")
           lint = sorted(glob.glob('app/build/reports/lint-results*.html'))
           if lint:
               src = open(lint[0], encoding='utf-8', errors='ignore').read()
-              m = re.search(r'(\d+)\s*errors?', src)
-              n = re.search(r'(\d+)\s*warnings?', src)
+              m = re.search(r'(\d+)\s*errors?', src); n = re.search(r'(\d+)\s*warnings?', src)
               print(f"- lintDebug: {os.path.basename(lint[0])} errors≈{m.group(1) if m else '?'} warnings≈{n.group(1) if n else '?'}")
           else:
               print('- lintDebug: report NOT FOUND')
+          lx = sorted(glob.glob('app/build/reports/lint-results*.xml'))
+          if lx:
+              try:
+                  issues = ET.parse(lx[0]).getroot().findall('issue')
+                  err = sum(1 for i in issues if i.get('severity') == 'Error')
+                  wan = sum(1 for i in issues if i.get('severity') == 'Warning')
+                  print(f"- lintDebug XML: errors={err} warnings={wan} ({os.path.basename(lx[0])})")
+                  for i in issues:
+                      if i.get('severity') == 'Error':
+                          print(f"  - LINT-ERROR {i.get('id')} {i.get('location', {}).get('file', '') if isinstance(i.get('location'), dict) else ''} :: {(i.get('message') or '')[:160]}")
+              except Exception as ex:
+                  print(f"- lint XML parse failed: {ex}")
+          gp = 'receipts/gradle.log'
+          if os.path.isfile(gp):
+              import re as _re
+              glines = open(gp, encoding='utf-8', errors='ignore').read().splitlines()
+              keys = ('MAP-FIXTURE', 'MAP-POINTER', 'AssertionError', ' FAILED', 'ComposeTimeoutException', 'KEY_NOT_INSERTED')
+              marks = []
+              cap = 0
+              for l in glines:
+                  if any(k in l for k in keys):
+                      lc = _re.sub(r'SemanticsConfiguration@[0-9a-f]+\{[^}]*\}', 'Cfg{...}', l)
+                      marks.append(lc[:700])
+                      cap = 40 if 'MAP-' in l else cap
+                  elif cap > 0:
+                      marks.append(l[:300])
+                      cap -= 1
+              if marks:
+                  print(f"- gradle.log markers ({len(marks)} lines):")
+                  for l in marks[-200:]:
+                      print(f"  {l}")
+          gradle_log = 'receipts/gradle.log'
+          if os.path.isfile(gradle_log):
+              tail = open(gradle_log, encoding='utf-8', errors='ignore').read()[-1500:]
+              print('\n<details><summary>gradle.log tail</summary>\n'); print('```'); print(tail); print('```'); print('</details>')
           PY
+
+      - name: Push receipt to arena/ci-receipts
+        if: always()
+        run: |
+          set -euo pipefail
+          git config user.name "dalveter-ci"
+          git config user.email "ci@dalveter.local"
+          git add receipts/receipt.md receipts/environment.txt 2>/dev/null || true
+          if git diff --cached --quiet; then echo 'no receipt to push'; exit 0; fi
+          git commit -m "ci-receipt $(git rev-parse HEAD) [skip ci]" --allow-empty-message || true
+          git push --force origin HEAD:refs/heads/arena/ci-receipts
 
       - name: Upload receipts
         if: always()
