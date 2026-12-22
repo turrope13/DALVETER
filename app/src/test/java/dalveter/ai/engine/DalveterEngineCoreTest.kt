@@ -7,7 +7,7 @@ import java.nio.ByteOrder
 import java.util.concurrent.CancellationException
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertNotSame
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -247,7 +247,7 @@ class DalveterEngineCoreTest {
 
     @Test(expected = IllegalArgumentException::class)
     fun resourceSnapshotRejectsBatteryOutOfRange() {
-        ResourceSnapshot(100, 100, false, Thermal.NORMAL, battery = 101, charging = false)
+        ResourceSnapshot(100, 100, false, Thermal.NORMAL, batteryPercent = 101, charging = false)
     }
 
     // ---------- GenerationRequest / MediaRef / Cancellation ----------
@@ -379,10 +379,11 @@ class DalveterEngineCoreTest {
         val a = artifact(id = "m1")
         val catalog = VerifiedCatalog(listOf(a))
         val first = catalog.artifact("m1")!!
-        first.capabilities.clear() // mutate the returned copy
         val second = catalog.artifact("m1")!!
-        assertEquals(setOf(Capability.TEXT), second.capabilities)
-        assertNotEquals(first.capabilities, second.capabilities)
+        assertNotSame(first, second) // defensive copy per lookup
+        @Suppress("UNCHECKED_CAST")
+        (first.capabilities as? MutableSet<Capability>)?.clear() // mutate only the returned copy
+        assertEquals(setOf(Capability.TEXT), catalog.artifact("m1")!!.capabilities)
         assertNull(catalog.artifact("missing"))
     }
 
