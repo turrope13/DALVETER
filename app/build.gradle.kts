@@ -148,5 +148,6 @@ tasks.withType<Test> {
         showStandardStreams = true
         showExceptions = true
         showCauses = true
+        exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
     }
 }

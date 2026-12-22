@@ -80,7 +80,13 @@ jobs:
                       node = tc.find('error')
                   if node is not None:
                       msg = (node.get('message') or '').split('\n')[0][:1400]
-                      failed.append(f"{tc.get('classname','?')}#{tc.get('name','?')} — {msg}")
+                      entry = f"{tc.get('classname','?')}#{tc.get('name','?')} — {msg}"
+                      body = node.text or ''
+                      frames = [ln.strip() for ln in body.splitlines()
+                                if ln.strip().startswith('at ru.dikora')][:3]
+                      if frames:
+                          entry += ' || ' + ' | '.join(frames)
+                      failed.append(entry)
           print(f"# CI receipt {os.popen('git rev-parse HEAD').read().strip()[:12]}")
           print(f"- date_utc: {os.popen('date -u +%FT%TZ').read().strip()}")
           print(f"- testDebugUnitTest: tests={t} failures={f} errors={e} skipped={s} pass={t - f - e - s}")
