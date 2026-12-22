@@ -103,7 +103,18 @@ class HomePrimaryMapCompactUiTest {
             }
             val layout = layouts.single()
             assertEquals(2f, layout.layoutInput.density.fontScale, 0f)
-            assertFalse("Primary title text overflows", layout.hasVisualOverflow)
+            // hasVisualOverflow is a known Compose false positive for text that fits
+            // (muviss-kmp#1240; reproduced on this suite at fontScale=2 — same fix as
+            // WeatherCityPilotReadingsUiTest): assert real truncation instead of the flag.
+            val intrinsicTooWide =
+                layout.multiParagraph.width > layout.layoutInput.constraints.maxWidth
+            val lastLineCut = layout.lineCount > 0 &&
+                layout.getLineEnd(layout.lineCount - 1, visibleEnd = true) < layout.layoutInput.text.length
+            assertFalse(
+                "Primary title text overflows (intrinsicWidth=${layout.multiParagraph.width}" +
+                    " maxWidth=${layout.layoutInput.constraints.maxWidth} lastLineCut=$lastLineCut)",
+                intrinsicTooWide || lastLineCut || layout.didOverflowHeight,
+            )
 
             card.performTouchInput { click() }
             await("Places toolbar after the Home tap", toolbar).assertIsDisplayed().assertIsEnabled()
