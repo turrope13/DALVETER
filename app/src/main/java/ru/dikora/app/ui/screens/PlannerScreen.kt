@@ -1516,9 +1516,27 @@ private fun PlannerDetailLine(label: String, value: String) {
     }
 }
 
+internal enum class PlannerDismissAction { Wait, Close, ConfirmDiscard }
+
+internal fun plannerDismissAction(saving: Boolean, dirty: Boolean): PlannerDismissAction = when {
+    saving -> PlannerDismissAction.Wait
+    dirty -> PlannerDismissAction.ConfirmDiscard
+    else -> PlannerDismissAction.Close
+}
+
+@Composable
+internal fun PlannerKeepEditingAction(onClick: () -> Unit) {
+    TextButton(onClick = onClick) { Text("Продолжить редактирование") }
+}
+
+@Composable
+internal fun PlannerDiscardEditingAction(enabled: Boolean, onClick: () -> Unit) {
+    TextButton(onClick = onClick, enabled = enabled) { Text("Не сохранять") }
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun PlannerPlanEditorDialog(
+internal fun PlannerPlanEditorDialog(
     initial: PlannerPlan?,
     places: List<PlaceEntry>,
     kits: List<GearKit>,
@@ -1551,9 +1569,31 @@ private fun PlannerPlanEditorDialog(
         raw.length in 1..6 && raw.all { it in '0'..'9' }
     }?.toIntOrNull()?.takeIf { it in 1..525_600 }
     val valid = title.isNotBlank() && parsedMinutes != null
+    val draftFingerprint = remember(title, type, startsAt, durationMinutes, placeId, notes, goals,
+        status, selectedKitIds, selectedTemplate) {
+        val snapshot = org.json.JSONArray().apply {
+            put(title); put(type.name); put(startsAt); put(durationMinutes)
+            put(placeId ?: org.json.JSONObject.NULL); put(notes); put(goals); put(status.name)
+            put(org.json.JSONArray(selectedKitIds.sorted()))
+            put(selectedTemplate?.name ?: org.json.JSONObject.NULL)
+        }
+        java.util.Base64.getEncoder().encodeToString(
+            java.security.MessageDigest.getInstance("SHA-256").digest(snapshot.toString().toByteArray(Charsets.UTF_8))
+        )
+    }
+    val originalFingerprint = rememberSaveable(initial?.id) { draftFingerprint }
+    var confirmDiscard by rememberSaveable(initial?.id) { mutableStateOf(false) }
+    val requestDismiss: () -> Unit = {
+        when (plannerDismissAction(saving, draftFingerprint != originalFingerprint)) {
+            PlannerDismissAction.Wait -> Unit
+            PlannerDismissAction.Close -> onDismiss()
+            PlannerDismissAction.ConfirmDiscard -> confirmDiscard = true
+        }
+    }
+
 
     AlertDialog(
-        onDismissRequest = onDismiss,
+        onDismissRequest = requestDismiss,
         title = {
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(if (initial == null) "Новый план" else "Редактировать план", fontWeight = FontWeight.Bold)
@@ -1658,7 +1698,14 @@ private fun PlannerPlanEditorDialog(
                 ))
             }) { Text("Сохранить") }
         },
-        dismissButton = { TextButton(onClick = onDismiss, enabled = !saving) { Text("Отмена") } }
+        dismissButton = { TextButton(onClick = requestDismiss, enabled = !saving) { Text("Отмена") } }
+    )
+    if (confirmDiscard) AlertDialog(
+        onDismissRequest = { confirmDiscard = false },
+        title = { Text("Закрыть без сохранения?") },
+        text = { Text("Изменения плана ещё не сохранены.") },
+        confirmButton = { PlannerKeepEditingAction { confirmDiscard = false } },
+        dismissButton = { PlannerDiscardEditingAction(enabled = !saving) { confirmDiscard = false; onDismiss() } }
     )
     if (showDatePicker) {
         val zone = remember { ZoneId.systemDefault() }
