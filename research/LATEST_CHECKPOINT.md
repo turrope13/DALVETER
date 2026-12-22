@@ -1,21 +1,15 @@
-# DALVETER · СТАТУС НА ЗАМОРОЗКУ · ЭТАП 004 (2026-12-22)
+# DALVETER · ЭТАП 005 · ЦИКЛ 1 ЗАВЕРШЁН (2026-12-22 ~17:00Z)
 
-**Директива ЭТАП004 (§1–§15): глобальное сохранение в GitHub. Разработка/исследования/эксперименты ОСТАНОВЛЕНЫ. Ожидается новое ТЗ (следующий этап = DALVETER GITHUB NATIVE SUPER LAB). §15: после отчёта — СТОП.**
+**Директива 005 активна. Рабочая ветка: `arena/ci-prod-003`, HEAD=`1c4ac9142` (после отчёта `1c4ac9142`), последний зелёный прогон `1c1d5041f` (run 51109867080 success):**
 
-## Сохранено (проверено удалённо 2026-12-22)
+- **Тесты: 1878 / 0 / 0 / 1 skipped** (причина skipped установлена: `RealQwenInferenceTest` — 491MB GGUF не бандлится by design, маркер `BLOCKED:` теперь в receipt).
+- **Lint: errors=0, warnings 137 → 37 (−73%)**: удалено 85 unused drawables (каждая ссылка проверена), 7+2 ModifierParameter, 3 DefaultLocale, 1 ApplySharedPref (обоснован), 1 dv_tabler_map. Остаток37: GradleDependency/AGP/TargetApi=22 (PLANNED-обновления), UsableSpace=11 (ACCEPTED — проверки с throw уже есть), Vector 2, IconDensities 1, ChromeOsAbiSupport 1 (обоснован arm64).
+- **P0-аудит §12 VERIFIED**: ZIP-slip (тесты), SQL/Intent/логи чисты, allowBackup=false, cleartext=false, Room exportSchema+migrations.
+- **Receipt v2.8/v2.8.1**: SKIPPED-секция + все lint-warnings + lint-results-debug.xml в `arena/ci-receipts@f944ecc83f`.
+- **Отчёт**: `research/reports/2026-12-22_ST005_CYCLE1_REPORT.md` (в ci-prod-003, коммит `1c4ac9142`).
+- **Ограничения**: Issues/Projects API = 401 (нужен fine-grained PAT только `Issues: RW`); локальный Gradle упирается в память (floor300 vs available≈1G → guard kill ×3) — основная среда = GitHub Actions; guard env: `/var/tmp/dalveter/lab/env-cache.json`.
+- **Урок цикла**: НЕ пушить в `arena/ci-*` пока in_progress (run 51106207363 cancelled — concurrency k2-${ref}).
+- Расходы 0 ₽; Work/Codex/DroidBridge/Figma не использованы; main=`8ebff2bd` не изменена.
 
-- **Архив**: ветка `arena/archive-20261222-full` (от `main=8ebff2bdd`, main НЕ изменён) → `research/arena/` (81 файл: 7 документов §7 + evidence 35 квитанций K2 + infrastructure dalveter-infra/патчи/lab-скрипты + registries PARALLEL_DEV_REGISTRY §F + checkpoints SUPER_LAB_2_0/AT_FREEZE + reports AT002 + recovery-бандлы + DALVETER_GITHUB_NATIVE_DEVELOPMENT_PLAN).
-- **Зелёный кандидат этапа003**: `arena/ci-prod-003=e7be17628f95` — **1878/0/0/1, lint 0/137** (run 51091657316 success, receipt 2026-12-22T15:21:02Z). База `f8dc7d31` ⊆ e7be17628.
-- **Ветки**: DALVETER 605 heads (HEAD `8ebff2bdd`), test-builds 68 heads (HEAD `bdb9ec7f`), `arena/ci-k2-tests=96d45665e`, candidate=`ec4da408`.
-- **Drive-резерв**: 17 элементов, https://drive.google.com/drive/folders/14MVj2fcbgc5x2cQTC6-toB2HL7n04X4C (SHA256SUMS.txt).
-- **Квитанции**: `research/arena/evidence/k2-runs-20261218-21/` (35 файлов) + receipt-ветка `arena/ci-receipts`.
-- Секрет-скан чист; SSH-ключи не публиковались; `[skip ci]` в архивном коммите; триггеры workflows проверены (`arena/archive-*` не запускает CI).
-
-## Рабочие правила на время стопа
-
-- Deploy Key только `~/.ssh/id_ed25519`; push только SSH-URL; не пушить в `arena/ci-*` при in-progress ране.
-- 0 ₽; без Work/Codex/DroidBridge/Figma; APK/AAB запрещены; main не менять; PR не закрывать; сервисы GitHub не активировать.
-- JuiceFS `/home/user/dalveter`: НЕ checkout/Gradle/grep -r; worktree только на ext4 (`/var/tmp/dalveter/wt/...`, НЕ переживает рестарт).
-- Deferred: `b33aad09`, `872431fd`; НЕ мержить `336c1435`/`050aa607`; verdicts PR #423–437 = все но-оп/skip (PARALLEL_DEV_REGISTRY §F).
-
-Старая версия чекпоинта: git-история candidate + `research/arena/checkpoints/LATEST_CHECKPOINT_AT_FREEZE.md`.
+## Очередь (цикл 2)
+GradleDependency/AGP/OldTargetApi (с прогоном и откатом) → dv_starter_basemap Vector → IconDensities → P0-аудит ANR/перф/энергия (§6) → флаки #5/#6 → Issues после PAT → MODULE LAB направления 1–20.
