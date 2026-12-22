@@ -100,7 +100,7 @@ class IntelligenceBriefingTest {
             Checkpoint("overdue", "Опоздала", now - 100),
             Checkpoint("due", "Скоро", now + 600),
             Checkpoint("upcoming", "Далеко", now + 100_000),
-            Checkpoint("confirmed", "Готово", now - 50, confirmed = now - 10),
+            Checkpoint("confirmed", "Готово", now - 50, confirmedEpochSeconds = now - 10),
         )
         val result = brief(checkpoints = checkpoints)
         val byKey = result.notices.associateBy { it.key }
