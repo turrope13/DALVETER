@@ -1,6 +1,7 @@
 package ru.dikora.app.data.core
 
 import ru.dikora.app.data.backup.withRestoreDocumentWrite
+import android.annotation.SuppressLint
 import android.content.Context
 
 internal sealed interface WorkspaceSettingsSaveResult {
@@ -25,6 +26,9 @@ class WorkspaceShortcutStore(context: Context) {
     internal fun saveIfUnchanged(expected: WorkspaceSettingsSnapshot, values: List<WorkspaceShortcut>, density: WorkspaceDensity): Boolean =
         saveForEditor(expected, values, density) == WorkspaceSettingsSaveResult.Saved
 
+    // commit() is intentional: the synchronous boolean result is required to
+    // distinguish Saved vs NotConfirmed for the editor's save flow (apply() is fire-and-forget).
+    @SuppressLint("ApplySharedPref")
     internal fun saveForEditor(
         expected: WorkspaceSettingsSnapshot, values: List<WorkspaceShortcut>, density: WorkspaceDensity
     ): WorkspaceSettingsSaveResult = withRestoreDocumentWrite({ WorkspaceSettingsSaveResult.NotConfirmed }) {
