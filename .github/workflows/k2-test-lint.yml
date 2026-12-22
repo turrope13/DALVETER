@@ -79,7 +79,7 @@ jobs:
                   if node is None:
                       node = tc.find('error')
                   if node is not None:
-                      msg = (node.get('message') or '').split('\n')[0][:220]
+                      msg = (node.get('message') or '').split('\n')[0][:1400]
                       failed.append(f"{tc.get('classname','?')}#{tc.get('name','?')} — {msg}")
           print(f"# CI receipt {os.popen('git rev-parse HEAD').read().strip()[:12]}")
           print(f"- date_utc: {os.popen('date -u +%FT%TZ').read().strip()}")
