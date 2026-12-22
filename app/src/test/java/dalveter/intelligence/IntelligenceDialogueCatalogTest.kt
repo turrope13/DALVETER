@@ -307,7 +307,7 @@ class IntelligenceDialogueCatalogTest {
     private class FakeRanker(
         private val output: String,
         private val contextChars: Int = 8_192,
-        private val workingMiB: Long = 512,
+        private val workingMiB: Int = 512,
         private val failure: Exception? = null,
     ) : LocalRanker {
         override fun info() = LocalModelInfo("fake-model", contextChars, workingMiB)
