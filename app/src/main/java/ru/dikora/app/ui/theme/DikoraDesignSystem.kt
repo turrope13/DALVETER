@@ -1036,8 +1036,8 @@ fun ActionCard(
 
 @Composable
 fun InformationBanner(
-    title: String = "ЛИЧНАЯ ЭКОСИСТЕМА",
     modifier: Modifier = Modifier,
+    title: String = "ЛИЧНАЯ ЭКОСИСТЕМА",
     subtitle: String = "ДИКОЙ ПРИРОДЫ",
     assetPath: String = "images/knowledge_hero.jpg",
     onClick: (() -> Unit)? = null
@@ -1117,8 +1117,8 @@ fun ActionCard(
 
 @Composable
 fun PhotoCard(
-    photoFile: File? = null,
     modifier: Modifier = Modifier,
+    photoFile: File? = null,
     assetPath: String? = null,
     title: String? = null,
     subtitle: String? = null,
