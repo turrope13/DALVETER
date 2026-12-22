@@ -106,6 +106,7 @@ import ru.dikora.app.data.journal.OutingEntity
 import ru.dikora.app.data.journal.OutingKind
 import ru.dikora.app.data.journal.OutingStatus
 import ru.dikora.app.data.planner.PlannerPlan
+import ru.dikora.app.data.weather.MetRegionCenters
 import ru.dikora.app.data.weather.WeatherDataStatus
 import ru.dikora.app.data.weather.WeatherForecast
 import ru.dikora.app.data.weather.nearbySample
@@ -125,6 +126,7 @@ import ru.dikora.app.data.weather.weatherGpsCoordinate
 import ru.dikora.app.data.weather.WeatherRepository
 import ru.dikora.app.data.weather.WeatherSnapshot
 import ru.dikora.app.data.weather.WeatherWriteResult
+import ru.dikora.app.data.weather.WeatherPilotTimeLabels
 import ru.dikora.app.ui.theme.DikoraErrorState
 import ru.dikora.app.ui.theme.DikoraLoadingState
 import ru.dikora.app.ui.theme.DikoraExpeditionHeader
@@ -451,10 +453,10 @@ fun WeatherScreen(
             when (selectedSection) {
                 WeatherSection.NOW -> {
                     if (!metCityPilotEnabled()) WeatherSectionHeading("Погода сейчас", "Здесь показываются только данные, реально полученные от подключённого источника.")
-                    MetCityPilotForecast { available ->
+                    MetCityPilotForecast { available, center ->
                         // A pilot result can arrive before this parent recomposes or its next tick fires.
                         val pilotNow = forecastClockTick.value.let { repository.forecastTimeNow() }
-                        PilotForecastReadings(available, pilotNow)
+                        PilotForecastReadings(available, pilotNow, center)
                     }
                     CurrentLocationCard(
                         places = places,
@@ -841,16 +843,22 @@ fun WeatherScreen(
 private fun forecastStatusDetail(
     result: WeatherForecastResult.Available,
     status: WeatherDataStatus,
-    now: Long
+    now: Long,
+    pilotTime: WeatherPilotTimeLabels? = null,
 ): String = buildString {
     result.fallback?.let { appendLine(it.label) }
     if (result.fromCache) append("Локальный кэш · ")
-    append("Источник: ${result.forecast.sourceName} · получено ${formatWeatherForecastTime(result.forecast.fetchedAt)}")
-    append(" · ${forecastValidityLabel(result.forecast, status, now)} · ${result.forecast.attribution}")
+    append("Источник: ${result.forecast.sourceName} · получено ${forecastTimestampLabel(result.forecast.fetchedAt, pilotTime)}")
+    append(" · ${forecastValidityLabel(result.forecast, status, now, pilotTime)} · ${result.forecast.attribution}")
 }
 
 @Composable
-internal fun PilotForecastReadings(available: WeatherForecastResult.Available, pilotNow: Long) {
+internal fun PilotForecastReadings(
+    available: WeatherForecastResult.Available,
+    pilotNow: Long,
+    center: MetRegionCenters.Center? = null,
+    deviceZone: ZoneId = ZoneId.systemDefault(),
+) {
     if (available.forecast.fetchedAt > pilotNow) {
         StatusCard(WeatherDataStatus.UNAVAILABLE,
             "Время получения прогноза ещё не наступило по часам устройства. Проверь дату и время.")
@@ -861,22 +869,29 @@ internal fun PilotForecastReadings(available: WeatherForecastResult.Available, p
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold)
         }
+        val pilotTime = WeatherPilotTimeLabels.forPilotCity(center, available.forecast, deviceZone)
+        Text(pilotTime.basis.label, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         val point = available.forecast.nearbySample(pilotNow)?.point
             ?: available.forecast.hourly.lastOrNull { it.time <= pilotNow && forecastPointHasData(it) }
-        point?.let { WeatherForecastPointCard(it, fullWidthTemperature = true) }
-        PilotForecastSource(available, status, pilotNow)
+        point?.let { WeatherForecastPointCard(it, fullWidthTemperature = true, pilotTime = pilotTime) }
+        PilotForecastSource(available, status, pilotNow, pilotTime)
     }
 }
 
 @Composable
-private fun PilotForecastSource(result: WeatherForecastResult.Available, status: WeatherDataStatus, now: Long) {
+private fun PilotForecastSource(
+    result: WeatherForecastResult.Available,
+    status: WeatherDataStatus,
+    now: Long,
+    pilotTime: WeatherPilotTimeLabels,
+) {
     var expanded by remember(result.forecast.locationId) { mutableStateOf(false) }
     TextButton(onClick = { expanded = !expanded }, modifier = Modifier.fillMaxWidth()) {
         val action = if (expanded) "Скрыть детали" else "Сроки и лицензия"
         Text("Источник: MET Norway / CC BY 4.0 · $action")
     }
     if (expanded) {
-        Text(forecastStatusDetail(result, status, now), style = MaterialTheme.typography.bodyMedium)
+        Text(forecastStatusDetail(result, status, now, pilotTime), style = MaterialTheme.typography.bodyMedium)
     }
 }
 
@@ -955,10 +970,11 @@ private fun WeatherEmptyState(title: String, body: String, action: (@Composable 
 private fun WeatherForecastPointCard(
     point: ru.dikora.app.data.weather.WeatherForecastPoint,
     fullWidthTemperature: Boolean = false,
+    pilotTime: WeatherPilotTimeLabels? = null,
 ) {
     Card(Modifier.fillMaxWidth().padding(vertical = 3.dp), shape = DikoraTokens.cardRadius, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
         Column(Modifier.padding(12.dp)) {
-            Text(formatWeatherForecastTime(point.time), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(forecastTimestampLabel(point.time, pilotTime), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
             point.temperatureC?.let { temperature ->
                 if (fullWidthTemperature) {
                     Text("Температура", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -988,8 +1004,8 @@ private fun WeatherForecastPointCard(
                 point.pressureHpa?.let { add(R.drawable.dv_weather_metric_pressure to "Давление: ${formatNumber(it)} гПа") }
                 point.cloudCoverPercent?.let { add(R.drawable.dv_weather_metric_cloud_cover to "Облачность: $it%") }
                 point.visibilityKm?.let { add(R.drawable.dv_weather_metric_visibility to "Видимость: ${formatNumber(it)} км") }
-                point.sunriseAt?.let { add(R.drawable.dv_weather_condition_sunrise to "Восход: ${formatWeatherForecastTime(it)}") }
-                point.sunsetAt?.let { add(R.drawable.dv_weather_condition_sunset to "Закат: ${formatWeatherForecastTime(it)}") }
+                point.sunriseAt?.let { add(R.drawable.dv_weather_condition_sunrise to "Восход: ${forecastTimestampLabel(it, pilotTime)}") }
+                point.sunsetAt?.let { add(R.drawable.dv_weather_condition_sunset to "Закат: ${forecastTimestampLabel(it, pilotTime)}") }
             }
             if (known.isEmpty() && point.temperatureC == null) Text("Источник не предоставил значений для этой точки времени.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             else known.forEach { (icon, label) -> WeatherMetricRow(icon, label) }
@@ -1281,9 +1297,17 @@ internal fun formatWeatherForecastTime(timestamp: Long, zone: ZoneId = ZoneId.sy
     } else label
 }
 
-private fun forecastValidityLabel(forecast: WeatherForecast, status: WeatherDataStatus, now: Long): String {
+private fun forecastTimestampLabel(timestamp: Long, pilotTime: WeatherPilotTimeLabels?): String =
+    pilotTime?.formatCompact(timestamp) ?: formatWeatherForecastTime(timestamp)
+
+private fun forecastValidityLabel(
+    forecast: WeatherForecast,
+    status: WeatherDataStatus,
+    now: Long,
+    pilotTime: WeatherPilotTimeLabels?,
+): String {
     val until = forecast.validUntil ?: return "срок действия не указан"
-    val label = formatWeatherForecastTime(until)
+    val label = forecastTimestampLabel(until, pilotTime)
     return when {
         until <= now -> "срок действия истёк: $label"
         status == WeatherDataStatus.CURRENT -> "действует до $label"
