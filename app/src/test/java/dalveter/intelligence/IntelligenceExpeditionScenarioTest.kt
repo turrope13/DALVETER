@@ -27,29 +27,29 @@ class IntelligenceExpeditionScenarioTest {
 
     @Test
     fun resourceProjectMeetsShortfallAndUnknown() {
-        val meets = ResourcePlanner.project(listOf(budget()), people = 2, hours = 10).single()
+        val meets = ResourcePlanner.project(listOf(budget()), people = 2, hours = 10.0).single()
         // required = 0.5 * 2 * 10 + 1 = 11; balance = 12 - 11 = 1
         assertEquals(11.0, meets.required!!, 1e-9)
         assertEquals(1.0, meets.balance!!, 1e-9)
         assertEquals(BudgetState.MEETS_INPUT_PLAN, meets.state)
 
-        val shortfall = ResourcePlanner.project(listOf(budget(available = 10.0)), people = 2, hours = 10).single()
+        val shortfall = ResourcePlanner.project(listOf(budget(available = 10.0)), people = 2, hours = 10.0).single()
         assertEquals(BudgetState.SHORTFALL, shortfall.state)
         assertEquals(-1.0, shortfall.balance!!, 1e-9)
 
-        val unknown = ResourcePlanner.project(listOf(budget(pph = null)), people = 1, hours = 1).single()
+        val unknown = ResourcePlanner.project(listOf(budget(pph = null)), people = 1, hours = 1.0).single()
         assertNull(unknown.required)
         assertEquals(BudgetState.UNKNOWN, unknown.state)
     }
 
     @Test(expected = IllegalArgumentException::class)
     fun resourceProjectRejectsZeroPeople() {
-        ResourcePlanner.project(listOf(budget()), people = 0, hours = 1)
+        ResourcePlanner.project(listOf(budget()), people = 0, hours = 1.0)
     }
 
     @Test(expected = IllegalArgumentException::class)
     fun resourceProjectRejectsDuplicateIds() {
-        ResourcePlanner.project(listOf(budget(id = "x"), budget(id = "x")), people = 1, hours = 1)
+        ResourcePlanner.project(listOf(budget(id = "x"), budget(id = "x")), people = 1, hours = 1.0)
     }
 
     // ---------- EnergyPlanner ----------
@@ -165,7 +165,8 @@ class IntelligenceExpeditionScenarioTest {
     fun multiDayConsumesCumulativelyAndProtectsReserve() {
         val result = MultiDayPlanner.project(days, listOf(budget(available = 100.0, pph = 1.0, reserve = 5.0))).single()
         // day1: consumed 20 → balance 100-20-5 = 75; day2: consumed 40 → 55
-        assertEquals(listOf(75.0, 55.0), result.days.map { it.balance!! })
+        val balances: List<Double> = result.days.map { day -> day.balance!! }
+        assertEquals(listOf(75.0, 55.0), balances)
         assertTrue(result.days.all { it.state == BudgetState.MEETS_INPUT_PLAN })
         assertEquals(45.0, result.totalRequired!!, 1e-9) // consumed 40 + reserve 5
     }
