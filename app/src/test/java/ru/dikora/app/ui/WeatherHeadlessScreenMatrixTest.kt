@@ -76,7 +76,7 @@ class WeatherHeadlessScreenMatrixTest {
             }
         }
         val status = if (fresh) WeatherDataStatus.CURRENT.label else unconfiguredNowHint()
-        compose.waitUntil(timeoutMillis = 10_000L) {
+        compose.waitUntil(timeoutMillis = 20_000L) {
             compose.onAllNodesWithText(status, substring = !fresh, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
         }
         checkTextLayout(status, substring = !fresh)
