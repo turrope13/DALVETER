@@ -49,11 +49,11 @@
     },
     {
       "path": "research/arena/ARENA_ARCHIVE_MANIFEST.json",
-      "bytes": 28646,
-      "sha256": "02010c454b676a870493bb3434d99ac686fd61c56f40cff62b00d9ee38b94fc7",
+      "bytes": 31437,
+      "sha256": null,
       "kind": "file",
       "status": "PRESERVED",
-      "purpose": "Machine-readable manifest (§7 doc 2)",
+      "purpose": "Machine-readable manifest (§7 doc 2; self-sha=null, see FILE_CHECKSUMS)",
       "recoverability": "RESTORABLE_FROM_GIT"
     },
     {
@@ -95,10 +95,10 @@
     {
       "path": "research/arena/ARENA_FILE_CHECKSUMS.sha256",
       "bytes": 10484,
-      "sha256": "7286d6f465bf0396a653c46d13870b4fe9462adf28db7ac043ccd7ceca17322a",
+      "sha256": null,
       "kind": "file",
       "status": "PRESERVED",
-      "purpose": "SHA-256 of every archived file (§7 doc 5)",
+      "purpose": "SHA-256 of every archived file (§7 doc 5; generated last, not self-hashed)",
       "recoverability": "RESTORABLE_FROM_GIT"
     },
     {
