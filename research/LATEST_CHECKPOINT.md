@@ -36,3 +36,12 @@ PASS 12/12, в том числе Robolectric API 34 — смена/сброс р
 - Откат: room 2.8.5 (KSP-цепочка, PLANNED вместе с kotlin/ksp/compose/AGP).
 - Мониторинг: GitHub API rate-limited до ~20:42Z → SSH receipt-ветка.
 - Отчёт: research/reports/2026-12-22_ST005_CYCLE2_REPORT.md
+
+---
+## Обновление 2026-12-22 20:30Z (цикл 3 ST005)
+- Эталон: `bc9383512` GREEN 1994/0/0/1, lint 0/33.
+- P1 §7: дыры 0-тестов ЗАКРЫТЫ — connect 47, armory 31, ai.engine 38 (+116 тестов); тестовые файлы: `ConnectModuleCoverageTest.kt`, `ArmoryModuleCoverageTest.kt`, `DalveterEngineCoreTest.kt`.
+- CI: gradle.log пушится в receipt-ветку (диагностика без логов Actions); rate-limit API → SSH-мониторинг.
+- Lint: 0/33 (остаток ACCEPTED/PLANNED — см. cycle-2 report).
+- P0 §6: `research/ST005_P0_AUDIT.md` 13/14 VERIFIED, ИИ NOT_RUN.
+- Следующее: `dalveter.intelligence` (24 файла, 0 тестов); dep-цепочки PLANNED.
