@@ -12,6 +12,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import ru.dikora.app.data.planner.PlannerStatus
 import ru.dikora.app.ui.screens.PlannerPlanEditorDialog
+import ru.dikora.app.ui.screens.plannerDraftScopeKey
 import ru.dikora.app.ui.theme.DikoraTheme
 
 @RunWith(RobolectricTestRunner::class)
