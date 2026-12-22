@@ -62,6 +62,31 @@ class OnlineMapGeometryTest {
         }
     }
 
+    @Test fun oddDatelineViewportKeepsHalfPixelTilesAtBothPolarEdges() {
+        val zoom = 8
+        val size = 513
+        val columns = listOf(254 to -255.5, 255 to 0.5, 0 to 256.5, 1 to 512.5)
+        val polarRows = listOf(
+            90.0 to listOf(0 to 256.5, 1 to 512.5),
+            -90.0 to listOf(254 to -255.5, 255 to 0.5),
+        )
+        for ((latitude, rows) in polarRows) {
+            val expected = rows.flatMap { (row, top) ->
+                columns.map { (column, left) ->
+                    VisibleOnlineTile(OnlineTileCoordinates(zoom, column, row), left, top)
+                }
+            }
+            for (longitude in listOf(-180.0, 180.0)) {
+                val center = OnlineMapProjection.project(latitude, longitude, zoom)
+                assertEquals(
+                    "513×513 viewport at latitude=$latitude longitude=$longitude",
+                    expected,
+                    visibleOnlineTiles(center, zoom, size, size),
+                )
+            }
+        }
+    }
+
     @Test fun emptyViewportRequestsNothing() {
         assertTrue(visibleOnlineTiles(OnlineMapProjection.Pixel(0.0, 0.0), 1, 0, 256).isEmpty())
     }

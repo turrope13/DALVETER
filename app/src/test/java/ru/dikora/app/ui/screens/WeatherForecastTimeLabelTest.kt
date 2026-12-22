@@ -23,6 +23,18 @@ class WeatherForecastTimeLabelTest {
         assertEquals("26.10.2025 · 03:30", label("2025-10-26T00:30:00Z", zone))
     }
 
+    @Test fun forecastInstantCrossesMidnightInVladivostokButNotMoscow() {
+        val moscow = ZoneId.of("Europe/Moscow")
+        val vladivostok = ZoneId.of("Asia/Vladivostok")
+        val beforeMidnightInVladivostok = "2026-02-01T13:59:00Z"
+        val midnightInVladivostok = "2026-02-01T14:00:00Z"
+
+        assertEquals("01.02.2026 · 16:59", label(beforeMidnightInVladivostok, moscow))
+        assertEquals("01.02.2026 · 17:00", label(midnightInVladivostok, moscow))
+        assertEquals("01.02.2026 · 23:59", label(beforeMidnightInVladivostok, vladivostok))
+        assertEquals("02.02.2026 · 00:00", label(midnightInVladivostok, vladivostok))
+    }
+
     private fun label(iso: String, zone: ZoneId): String =
         formatWeatherForecastTime(Instant.parse(iso).toEpochMilli(), zone)
 }

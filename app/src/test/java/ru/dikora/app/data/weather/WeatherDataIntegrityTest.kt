@@ -277,10 +277,13 @@ class WeatherDataIntegrityTest {
     @Test fun metValidatorPersistsWithForecastAndIsRemovedWithPlace() {
         repository.saveMapPlace("Место", "met", 60.0, 30.0)
         val loc = requireNotNull(repository.locationForMapPlace("met"))
-        val now = System.currentTimeMillis()
-        val forecast = WeatherForecast(loc.id, now - 1000, now + 60_000,
+        val midnightUtc = java.time.Instant.parse("2025-10-26T00:00:00Z").toEpochMilli()
+        val forecast = WeatherForecast(loc.id, midnightUtc - 60_000L, midnightUtc + 60_000L,
             MetForecastAdapter.SOURCE, MetForecastAdapter.CREDIT,
-            hourly = listOf(WeatherForecastPoint(now + 1000, temperatureC = 1.0)),
+            hourly = listOf(
+                WeatherForecastPoint(midnightUtc - 1L, temperatureC = 1.0),
+                WeatherForecastPoint(midnightUtc, temperatureC = 2.0),
+            ),
             metCache = MetCacheMetadata("60", "30", null))
         assertTrue(storage.update { it.copy(forecasts = listOf(forecast)) } is WeatherWriteResult.Updated)
         val reopened = SharedPreferencesWeatherStorage(context).load() as WeatherLoadResult.Success
