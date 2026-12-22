@@ -58,8 +58,8 @@
     },
     {
       "path": "research/arena/ARENA_RESTORE_GUIDE.md",
-      "bytes": 4520,
-      "sha256": "9d558fb365f881dbbe519a4c099718bca8cb9c4d423852dcc51adc16f4bfbea9",
+      "bytes": 4910,
+      "sha256": "876cd2dfd78d891e0d8a1a3d9df9433958e67962460c753f296b1a72b6552f5f",
       "kind": "file",
       "status": "PRESERVED",
       "purpose": "Step-by-step restoration guide (§7 doc 3)",

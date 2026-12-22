@@ -65,9 +65,13 @@ Pinned-зависимости (§9: версии; SHA в `evidence/06_GitHub_Ref
 2. **petro-ветки из DALVETER_1419.bundle** (включая `recovery-unverified@9b59acd6`,
    отличающуюся от удалённой `332cce84`):
    ```bash
+   # prerequisites: 050aa607 (= refs/drive-bundle/archive/050aa607…, есть удалённо) и 807b0a66
+   # → bundle verify/fetch выполнять из ПОЛНОГО клона DALVETER (не depth-1)
    git bundle verify research/arena/recovery/DALVETER_1419.bundle
    git fetch research/arena/recovery/DALVETER_1419.bundle 'refs/heads/*:refs/heads/petro-bundle/*'
    ```
+   `DALVETER-gemini-lab.bundle` — самодостаточный («complete history», main `351d5e4` НЕ в DALVETER),
+   verify проходит в любом клоне.
 3. **K2-эксперименты/квитанции**: `research/arena/evidence/k2-runs-20261218-21/` (35 файлов).
 4. **Патчи портов этапа003**: `research/arena/infrastructure/port-patches/port{A,B3,C3,D3,E3,F3}.patch`
    (`git apply --3way portF3.patch` на базе f8dc7d31 — но-оп/инверсия: см. PARALLEL_DEV_REGISTRY §F).
