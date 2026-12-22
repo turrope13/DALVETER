@@ -157,7 +157,7 @@ class ArmoryModuleCoverageTest {
         val sealed = ArmoryBackup.seal(listOf(doc("a")), passphrase)
         val wrong = "incorrect-pass-1".toCharArray()
         val thrown = runCatching { ArmoryBackup.open(sealed, wrong) }.exceptionOrNull()
-        assertTrue(thrown is AEADBadTagException, "expected AEAD auth failure, got $thrown")
+        assertTrue("expected AEAD auth failure, got $thrown", thrown is AEADBadTagException)
     }
 
     @Test
@@ -165,7 +165,7 @@ class ArmoryModuleCoverageTest {
         val sealed = ArmoryBackup.seal(listOf(doc("a")), passphrase)
         sealed[0] = (sealed[0] + 1).toByte() // corrupt MAGIC
         val thrown = runCatching { ArmoryBackup.open(sealed, passphrase) }.exceptionOrNull()
-        assertTrue(thrown is IllegalArgumentException, "expected header rejection, got $thrown")
+        assertTrue("expected header rejection, got $thrown", thrown is IllegalArgumentException)
     }
 
     @Test
@@ -311,7 +311,7 @@ class ArmoryModuleCoverageTest {
     fun filterSortsDatedDocumentsFirstByDateThenId() {
         val result = filterArmoryDocuments(records, today, 7, ArmoryFilter.ALL)
         // Documents with an end date come first (ascending), null-dated last.
-        val dated = result.filter { it.endDate != null }.map { it.endDate }
+        val dated = result.mapNotNull { it.endDate }
         assertEquals(dated.sorted(), dated)
         assertNull(result.last().endDate)
     }
