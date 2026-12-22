@@ -165,7 +165,7 @@ class IntelligenceExpeditionScenarioTest {
     fun multiDayConsumesCumulativelyAndProtectsReserve() {
         val result = MultiDayPlanner.project(days, listOf(budget(available = 100.0, pph = 1.0, reserve = 5.0))).single()
         // day1: consumed 20 → balance 100-20-5 = 75; day2: consumed 40 → 55
-        val balances: List<Double> = result.days.map { day -> day.balance!! }
+        val balances: List<Double> = result.days.map { day -> day.remaining!! }
         assertEquals(listOf(75.0, 55.0), balances)
         assertTrue(result.days.all { it.state == BudgetState.MEETS_INPUT_PLAN })
         assertEquals(45.0, result.totalRequired!!, 1e-9) // consumed 40 + reserve 5
