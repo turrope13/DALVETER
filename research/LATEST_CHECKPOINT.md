@@ -77,3 +77,10 @@ PASS 12/12, в том числе Robolectric API 34 — смена/сброс р
 - `IntelligenceExecutionGateTest.kt` — 21 тест: presentation labels/cards, AssistantScreenGate (совместимость тикетов/scope/closed), IntelligenceRuntime lifecycle (DELIVERED/SUPERSEDED/FAILED), DialogueReview clock states (MISSING/UNKNOWN_TIME/FUTURE/STALE/CURRENT), QuickAction mapping, IntegrationSettings bounds.
 - Урок: cleanup() требует ScreenState.Closed — close() перед cleanup().
 - intelligence остаток: Expedition, AdaptivePlanning, Scenario, EquipmentContext, Briefing.
+
+---
+## Обновление 2026-12-23 00:00Z (цикл 5 ST005, закрыт)
+- Эталон: `364b0ef70` GREEN **2151/0/0/1**, lint 0/33.
+- Итог сессии: 1878 → 2151 (+273 тестов), 6 модулей-дыры закрыты: connect 47, armory 31, ai.engine 38, intelligence 131 (5 файлов: planning/memory 40, dialogue/catalog 38, telemetry/geo 33, execution/gate 21, expedition/scenario 25... точнее 40+38+33+21+25=157? Сумма: 47+31+38+157=273 ✓).
+- Уроки: ResourcePlanner.hours: Double; DailyBalance.remaining (не balance); demandWh=watts*hours; Observation не принимает отрицательное время.
+- Следующее: Briefing/Integration-остаток, dep-цепочки PLANNED, §19.
