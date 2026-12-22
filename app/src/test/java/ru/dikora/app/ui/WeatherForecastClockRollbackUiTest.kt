@@ -21,6 +21,7 @@ import ru.dikora.app.ui.theme.DikoraTheme
 class WeatherForecastClockRollbackUiTest {
     @get:Rule val compose = createComposeRule()
 
+    private val fixtureFetchedAt = 2_000L
     private val clock = mutableLongStateOf(2500L)
     private val location = WeatherLocation(id = "synthetic-clock", name = "Синтетическое место")
     private val futureReceipt = "Время получения прогноза ещё не наступило по часам устройства."
@@ -44,6 +45,22 @@ class WeatherForecastClockRollbackUiTest {
         compose.onNodeWithText(futureReceipt, substring = true).assertDoesNotExist()
     }
 
+    @Test fun mountedForecastReturnsAtExactReceiptTime() {
+        showWeather()
+        openDaily()
+        await(hasText("7 °C"))
+
+        // Keep the daily forecast mounted; only the injected clock changes.
+        compose.runOnIdle { clock.longValue = fixtureFetchedAt - 1L }
+        await(hasText(futureReceipt, substring = true))
+        compose.onNodeWithText("7 °C").assertDoesNotExist()
+
+        compose.runOnIdle { clock.longValue = fixtureFetchedAt }
+        await(hasText("7 °C"))
+        compose.onNodeWithText(WeatherDataStatus.CURRENT.label).assertExists()
+        compose.onNodeWithText(futureReceipt, substring = true).assertDoesNotExist()
+    }
+
     @Test fun elapsedValidityDoesNotHideConfirmedHistoricalValues() {
         clock.longValue = 3100L
         showWeather()
@@ -61,7 +78,7 @@ class WeatherForecastClockRollbackUiTest {
 
     private fun showWeather() {
         val context = ApplicationProvider.getApplicationContext<Context>()
-        val forecast = WeatherForecast(location.id, 2000L, 3000L, "fixture-receipt", "fixture attribution",
+        val forecast = WeatherForecast(location.id, fixtureFetchedAt, 3000L, "fixture-receipt", "fixture attribution",
             hourly = listOf(WeatherForecastPoint(2700L, temperatureC = 8.0)),
             daily = listOf(WeatherForecastPoint(4000L, temperatureC = 7.0)))
         val storage = object : WeatherStorage {

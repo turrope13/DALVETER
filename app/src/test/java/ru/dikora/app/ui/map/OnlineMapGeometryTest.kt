@@ -43,6 +43,25 @@ class OnlineMapGeometryTest {
         assertTrue(tiles.all { it.tile.y == 0 })
     }
 
+    @Test fun exactDatelineViewportClipsAtBothPolarEdges() {
+        val zoom = 8
+        val size = 512
+        for ((latitude, row, top) in listOf(Triple(90.0, 0, 256.0), Triple(-90.0, 255, 0.0))) {
+            val expected = listOf(
+                VisibleOnlineTile(OnlineTileCoordinates(zoom, 255, row), 0.0, top),
+                VisibleOnlineTile(OnlineTileCoordinates(zoom, 0, row), 256.0, top),
+            )
+            for (longitude in listOf(-180.0, 180.0)) {
+                val center = OnlineMapProjection.project(latitude, longitude, zoom)
+                assertEquals(
+                    "latitude=$latitude longitude=$longitude",
+                    expected,
+                    visibleOnlineTiles(center, zoom, size, size),
+                )
+            }
+        }
+    }
+
     @Test fun emptyViewportRequestsNothing() {
         assertTrue(visibleOnlineTiles(OnlineMapProjection.Pixel(0.0, 0.0), 1, 0, 256).isEmpty())
     }
