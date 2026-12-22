@@ -30,3 +30,7 @@
 
 ## Cross-chat handoff / pause
 Read `research/CROSS_CHAT_LAB_POLICY.md` first. User paused laboratory expansion on 2026-12-15. Latest confirmed phase 6 checks: registry PASS 49622023263, Semgrep PASS 49622023342, Detekt threshold PASS 49622023337; 70+15 host scenarios PASS and full ktlint FAIL in 49622023237. Do not start new work until requested.
+
+## Stage 004 freeze (2026-12-22)
+
+Super Lab expansion is frozen by the stage-004 preservation directive. Everything needed to resume is archived on branch `arena/archive-20261222-full` (`research/arena/`: §7 docs, K2 evidence ×35, infra, PARALLEL_DEV_REGISTRY §F verdicts for PR #423–437, AT002 report, recovery bundles). Green baseline for resumption: `arena/ci-prod-003=e7be17628f95` (1878/0/0/1, lint 0/137). No new lab runs, no trigger activation, no service enablement until a new brief arrives. Older versions of this handoff remain in git history.

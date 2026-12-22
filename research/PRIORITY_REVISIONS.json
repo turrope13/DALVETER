@@ -207,5 +207,16 @@
     "license_evidence": "research/license-evidence/android__architecture-templates.txt",
     "integration": "component_audit_required",
     "note": "Reference only: no project generator or template replacement in DALVETER."
+  },
+  {
+    "commit_url": "https://github.com/turrope13/DALVETER/commit/e7be17628f95",
+    "integration": "frozen by stage 004 directive",
+    "license": "n/a (собственные материалы)",
+    "license_evidence": "own work",
+    "note": "green candidate 1878/0/0/1 lint 0/137; archive branch arena/archive-20261222-full; deferred ports b33aad09,872431fd",
+    "repository": "turrope13/DALVETER",
+    "revision": "e7be17628f95",
+    "status": "FROZEN-STAGE004",
+    "upstream_license_path": "n/a"
   }
 ]

@@ -1224,5 +1224,15 @@
     "license": null,
     "status": "candidate_unverified",
     "integration": "review_only_until_approved"
+  },
+  {
+    "category": "Резервное копирование (ЭТАП004)",
+    "integration": "none — preservation only",
+    "license": "n/a (собственные материалы)",
+    "license_evidence": "own work, stage 004",
+    "repository": "turrope13/DALVETER",
+    "revision": "e7be17628f95",
+    "status": "VERIFIED (push 2026-12-22; secret-scan clean)",
+    "url": "https://github.com/turrope13/DALVETER/tree/arena/archive-20261222-full/research/arena"
   }
 ]

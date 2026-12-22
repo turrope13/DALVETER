@@ -322,5 +322,14 @@
     "git_blob_sha1": "6f0ee0bb525a2def0842cd146d13f66ac30f5bc0",
     "license_evidence": "research/license-evidence/android__architecture-samples.txt",
     "status": "reference_only"
+  },
+  {
+    "git_blob_sha1": "ad820d6618a953e4f7b94d3da5faf1b461473f1e",
+    "license_evidence": "own work (stage 004 preservation)",
+    "path": "AGENTS.md (updated with stage-004 freeze section; prior version in git history)",
+    "repository": "turrope13/DALVETER",
+    "revision": "ec4da408+stage004",
+    "status": "UPDATED-STAGE004",
+    "upstream_path": "n/a"
   }
 ]

@@ -1,0 +1,2470 @@
+{
+ "base": "f8dc7d312d63ab0385e71ed73fb45a1ba7d06940",
+ "generated_utc": "2026-12-22T05:12:53Z",
+ "date_cut": "2026-12-16",
+ "refs_total": 1110,
+ "counts": {
+  "BRANCH": {
+   "total": 320,
+   "integrated": 27,
+   "unique": 293
+  },
+  "PR": {
+   "total": 428,
+   "integrated": 0,
+   "unique": 428
+  },
+  "ARCHIVE": {
+   "total": 82,
+   "integrated": 1,
+   "unique": 81
+  },
+  "OTHER": {
+   "total": 273,
+   "integrated": 74,
+   "unique": 199
+  }
+ },
+ "analyzed": {
+  "BRANCH": [
+   {
+    "ref": "arena/ci-k2-tests",
+    "sha": "954fea931411",
+    "full_sha": "954fea9314117bc6ed91889bbdb3c27523eabc19",
+    "date": "2026-12-22",
+    "subject": "ci: add K2 testDebugUnitTest+lintDebug workflow (arena/ci-*)",
+    "integrated_into_base": false,
+    "commits_not_in_base": 1,
+    "diffstat": "2 files changed, 132 insertions(+)",
+    "paths_sample": [
+     "106",
+     "26"
+    ],
+    "themes": [
+     "BUILD/QA"
+    ]
+   },
+   {
+    "ref": "arena/candidate-20261221-super-lab",
+    "sha": "ec4da4084d36",
+    "full_sha": "ec4da4084d36e29aa601bdf91dead9f30358522a",
+    "date": "2026-12-21",
+    "subject": "Merge Petro recovery context and provenance on f8dc code candidate",
+    "integrated_into_base": false,
+    "commits_not_in_base": 322,
+    "diffstat": "77 files changed, 7022 insertions(+)",
+    "paths_sample": [
+     "4",
+     "141",
+     "77",
+     "63",
+     "14",
+     "5",
+     "15",
+     "23"
+    ],
+    "themes": [
+     "DATA PROTECTION",
+     "SECURITY"
+    ]
+   },
+   {
+    "ref": "petro/recovery-unverified-20261220",
+    "sha": "332cce84e630",
+    "full_sha": "332cce84e630f184e914afe1d40208c01e297ae5",
+    "date": "2026-12-21",
+    "subject": "docs: record five Journal green checks and experimental integration [skip ci]",
+    "integrated_into_base": false,
+    "commits_not_in_base": 321,
+    "diffstat": "77 files changed, 7022 insertions(+)",
+    "paths_sample": [
+     "4",
+     "141",
+     "77",
+     "63",
+     "14",
+     "5",
+     "15",
+     "23"
+    ],
+    "themes": [
+     "BUILD/QA",
+     "JOURNAL/DATA"
+    ]
+   },
+   {
+    "ref": "arena/3ea62175-dalveter",
+    "sha": "037c4574fe88",
+    "full_sha": "037c4574fe885ea8854d1b4bfb514e7c25b81992",
+    "date": "2026-12-21",
+    "subject": "Android Ultra Lab: new-app template with local (kotlinc) and cloud (Actions) loops",
+    "integrated_into_base": false,
+    "commits_not_in_base": 8,
+    "diffstat": "38 files changed, 2800 insertions(+)",
+    "paths_sample": [
+     "520",
+     "152",
+     "131",
+     "51",
+     "88",
+     "41",
+     "55",
+     "42"
+    ],
+    "themes": [
+     "OTHER"
+    ]
+   },
+   {
+    "ref": "petro/design-functional-icons-unverified-20261221",
+    "sha": "65d6aefc6706",
+    "full_sha": "65d6aefc67063fe39ca6ed4bbb7aec2ff9b91183",
+    "date": "2026-12-21",
+    "subject": "[skip ci] Draft 24dp Android vector equivalents for Home quick tools",
+    "integrated_into_base": false,
+    "commits_not_in_base": 2,
+    "diffstat": "9 files changed, 804 insertions(+)",
+    "paths_sample": [
+     "28",
+     "21",
+     "21",
+     "240",
+     "180",
+     "9",
+     "8",
+     "8"
+    ],
+    "themes": [
+     "BUILD/QA"
+    ]
+   },
+   {
+    "ref": "petro/map-attached-layer-unverified-20261221",
+    "sha": "fd1f29c812b1",
+    "full_sha": "fd1f29c812b18a8bb12e36aa9c427d0c850e4176",
+    "date": "2026-12-21",
+    "subject": "[skip ci] map: report attached bundled Layers source separately",
+    "integrated_into_base": false,
+    "commits_not_in_base": 2,
+    "diffstat": "8 files changed, 463 insertions(+), 25 deletions(-)",
+    "paths_sample": [
+     "51",
+     "41",
+     "61",
+     "19",
+     "208",
+     "75",
+     "21",
+     "12"
+    ],
+    "themes": [
+     "BUILD/QA",
+     "MAPS"
+    ]
+   },
+   {
+    "ref": "petro/weather-pilot-zone-unverified-20261221",
+    "sha": "03ad37ad0b82",
+    "full_sha": "03ad37ad0b829557263b0b87587558d5eb5c45e5",
+    "date": "2026-12-21",
+    "subject": "fix(weather): show timezone-aware labels only in the existing MET city pilot [skip ci]",
+    "integrated_into_base": false,
+    "commits_not_in_base": 2,
+    "diffstat": "5 files changed, 291 insertions(+), 18 deletions(-)",
+    "paths_sample": [
+     "67",
+     "6",
+     "54",
+     "111",
+     "71"
+    ],
+    "themes": [
+     "BUILD/QA",
+     "WEATHER"
+    ]
+   },
+   {
+    "ref": "petro/weather-warning-ui-unverified-20261221",
+    "sha": "c76bfe967e5a",
+    "full_sha": "c76bfe967e5a47faf26e8bf0fb58b0c942e79b9f",
+    "date": "2026-12-21",
+    "subject": "[skip ci] Preserve compact weather warning assertions from cloud draft",
+    "integrated_into_base": false,
+    "commits_not_in_base": 2,
+    "diffstat": "1 file changed, 159 insertions(+)",
+    "paths_sample": [
+     "159"
+    ],
+    "themes": [
+     "BUILD/QA",
+     "WEATHER"
+    ]
+   },
+   {
+    "ref": "petro/integration-20261220",
+    "sha": "d32a67b1e487",
+    "full_sha": "d32a67b1e487d233e4a07464ee99d8df2c5b7d45",
+    "date": "2026-12-20",
+    "subject": "Record GPS audit decision and map test restart point",
+    "integrated_into_base": false,
+    "commits_not_in_base": 12,
+    "diffstat": "8 files changed, 193 insertions(+)",
+    "paths_sample": [
+     "25",
+     "23",
+     "28",
+     "19",
+     "25",
+     "19",
+     "29",
+     "25"
+    ],
+    "themes": [
+     "BUILD/QA",
+     "MAPS"
+    ]
+   },
+   {
+    "ref": "petro/design-ultra-lab-20261220",
+    "sha": "b33aad092264",
+    "full_sha": "b33aad092264b42d0a31ceb941d778ed75defe38",
+    "date": "2026-12-20",
+    "subject": "Clip design boards to phone screens after rendered review [skip ci]",
+    "integrated_into_base": false,
+    "commits_not_in_base": 11,
+    "diffstat": "29 files changed, 2327 insertions(+), 68 deletions(-)",
+    "paths_sample": [
+     "109",
+     "140",
+     "160",
+     "93",
+     "53",
+     "Bin",
+     "Bin",
+     "Bin"
+    ],
+    "themes": [
+     "BUILD/QA",
+     "DESIGN/UI"
+    ]
+   },
+   {
+    "ref": "petro/native-regression-drafts-20261220",
+    "sha": "f87c230fa898",
+    "full_sha": "f87c230fa898fe416c93552b2c61c9d44cfbdd27",
+    "date": "2026-12-20",
+    "subject": "Preserve GPX marker identity and absolute weather cache date boundary tests [skip ci]",
+    "integrated_into_base": false,
+    "commits_not_in_base": 9,
+    "diffstat": "7 files changed, 234 insertions(+), 4 deletions(-)",
+    "paths_sample": [
+     "56",
+     "9",
+     "19",
+     "44",
+     "12",
+     "66",
+     "32"
+    ],
+    "themes": [
+     "BUILD/QA",
+     "MAPS/GPS",
+     "WEATHER"
+    ]
+   },
+   {
+    "ref": "petro/nav-caption-unverified-20261220",
+    "sha": "4ac10202b315",
+    "full_sha": "4ac10202b31505d0ea0acadd5fcdd9dc8ffbdfe1",
+    "date": "2026-12-20",
+    "subject": "Archive exact unverified navigation caption diffs [skip ci]",
+    "integrated_into_base": false,
+    "commits_not_in_base": 9,
+    "diffstat": "28 files changed, 2537 insertions(+), 68 deletions(-)",
+    "paths_sample": [
+     "109",
+     "140",
+     "160",
+     "93",
+     "53",
+     "Bin",
+     "Bin",
+     "Bin"
+    ],
+    "themes": [
+     "BUILD/QA",
+     "MAPS/GPS"
+    ]
+   },
+   {
+    "ref": "petro/ai-encyclopedia-stale-receipt-20261220",
+    "sha": "14ffef5a97d9",
+    "full_sha": "14ffef5a97d961f0c1ad71a4dfba497d4200b9f6",
+    "date": "2026-12-20",
+    "subject": "Test stale encyclopedia answer after history context reset [skip ci]",
+    "integrated_into_base": false,
+    "commits_not_in_base": 6,
+    "diffstat": "5 files changed, 165 insertions(+), 1 deletion(-)",
+    "paths_sample": [
+     "30",
+     "19",
+     "19",
+     "66",
+     "32"
+    ],
+    "themes": [
+     "BUILD/QA",
+     "KNOWLEDGE"
+    ]
+   },
+   {
+    "ref": "petro/ai-model-history-privacy-20261220",
+    "sha": "dddf2e327ac3",
+    "full_sha": "dddf2e327ac31c04e7bd0d1c5b49a3e417e6fd43",
+    "date": "2026-12-20",
+    "subject": "Test synthetic prompt history isolation after reset and scope revocation [skip ci]",
+    "integrated_into_base": false,
+    "commits_not_in_base": 6,
+    "diffstat": "5 files changed, 200 insertions(+), 1 deletion(-)",
+    "paths_sample": [
+     "65",
+     "19",
+     "19",
+     "66",
+     "32"
+    ],
+    "themes": [
+     "BUILD/QA"
+    ]
+   },
+   {
+    "ref": "petro/ai-synthetic-storage-batch-20261220",
+    "sha": "e4a04cf349e6",
+    "full_sha": "e4a04cf349e6904332f47f44831cd42a84bcd540",
+    "date": "2026-12-20",
+    "subject": "Assemble the three synthetic Android AI storage checks [skip ci]",
+    "integrated_into_base": false,
+    "commits_not_in_base": 6,
+    "diffstat": "6 files changed, 264 insertions(+), 1 deletion(-)",
+    "paths_sample": [
+     "65",
+     "64",
+     "19",
+     "19",
+     "66",
+     "32"
+    ],
+    "themes": [
+     "BUILD/QA"
+    ]
+   },
+   {
+    "ref": "petro/journal-completed-edit-clock-20261220",
+    "sha": "58dc3ff379a8",
+    "full_sha": "58dc3ff379a862cf082d1282a545ae83efd391a8",
+    "date": "2026-12-20",
+    "subject": "Protect completed outing start edits without blocking legacy note edits [skip ci]",
+    "integrated_into_base": false,
+    "commits_not_in_base": 2,
+    "diffstat": "2 files changed, 57 insertions(+)",
+    "paths_sample": [
+     "7",
+     "50"
+    ],
+    "themes": [
+     "BUILD/QA",
+     "JOURNAL/DATA"
+    ]
+   },
+   {
+    "ref": "petro/journal-finish-inline-20261220",
+    "sha": "c3e1a9f401f9",
+    "full_sha": "c3e1a9f401f9daff77d3ac754964b8840028454e",
+    "date": "2026-12-20",
+    "subject": "Type the shared guarded dialog-dismiss callback explicitly [skip ci]",
+    "integrated_into_base": false,
+    "commits_not_in_base": 2,
+    "diffstat": "2 files changed, 80 insertions(+), 10 deletions(-)",
+    "paths_sample": [
+     "56",
+     "34"
+    ],
+    "themes": [
+     "BUILD/QA"
+    ]
+   },
+   {
+    "ref": "petro/map-api35-one-tap-probe-20261220",
+    "sha": "4283ff6d7157",
+    "full_sha": "4283ff6d715731b383bb8a5ca25dbe428e043c85",
+    "date": "2026-12-20",
+    "subject": "Reject ambiguous Android map search field evidence [skip ci]",
+    "integrated_into_base": false,
+    "commits_not_in_base": 2,
+    "diffstat": "2 files changed, 361 insertions(+)",
+    "paths_sample": [
+     "179",
+     "182"
+    ],
+    "themes": [
+     "BUILD/QA",
+     "MAPS",
+     "OUTDOOR"
+    ]
+   },
+   {
+    "ref": "petro/qwen-optional-first-sample-20261220",
+    "sha": "bcabd0d8ba62",
+    "full_sha": "bcabd0d8ba620f43764cfd41ee8de2e61ff6057c",
+    "date": "2026-12-20",
+    "subject": "Prototype opt-in first sampled token measurement without private text [skip ci]",
+    "integrated_into_base": false,
+    "commits_not_in_base": 2,
+    "diffstat": "4 files changed, 322 insertions(+)",
+    "paths_sample": [
+     "14",
+     "126",
+     "39",
+     "143"
+    ],
+    "themes": [
+     "BUILD/QA",
+     "LOCAL AI"
+    ]
+   },
+   {
+    "ref": "petro/weather-warning-compact-20261220",
+    "sha": "b3cfedd18a0f",
+    "full_sha": "b3cfedd18a0fd3e7fab620ce4a510b7e1d38457f",
+    "date": "2026-12-20",
+    "subject": "Assert compact warning typography against real layout [skip ci]",
+    "integrated_into_base": false,
+    "commits_not_in_base": 2,
+    "diffstat": "1 file changed, 159 insertions(+)",
+    "paths_sample": [
+     "159"
+    ],
+    "themes": [
+     "BUILD/QA",
+     "DESIGN/UI"
+    ]
+   },
+   {
+    "ref": "petro/gear-strict-archive-membership-20261220",
+    "sha": "5baf91b64086",
+    "full_sha": "5baf91b6408630f8fbff8dae7cd30ee30ca026e4",
+    "date": "2026-12-20",
+    "subject": "Reject malformed archive kit membership before touching gear stores [skip ci]",
+    "integrated_into_base": false,
+    "commits_not_in_base": 1,
+    "diffstat": "3 files changed, 129 insertions(+), 15 deletions(-)",
+    "paths_sample": [
+     "9",
+     "18",
+     "117"
+    ],
+    "themes": [
+     "BUILD/QA",
+     "OUTDOOR/PLANNING"
+    ]
+   },
+   {
+    "ref": "petro/gps-unverified-20261220",
+    "sha": "0ad14745bc86",
+    "full_sha": "0ad14745bc864fd362a56998489911519e3b67ff",
+    "date": "2026-12-20",
+    "subject": "Preserve blocked GPS v3 as inert UNVERIFIED patches [skip ci]",
+    "integrated_into_base": false,
+    "commits_not_in_base": 1,
+    "diffstat": "3 files changed, 1223 insertions(+)",
+    "paths_sample": [
+     "273",
+     "940",
+     "10"
+    ],
+    "themes": [
+     "BUILD/QA"
+    ]
+   },
+   {
+    "ref": "petro/home-compact-map-tap-20261220",
+    "sha": "884c9cf2da42",
+    "full_sha": "884c9cf2da42fd09a2a0d63553b739208860235a",
+    "date": "2026-12-20",
+    "subject": "Test first-fold Home Map action on a compact screen [skip ci]",
+    "integrated_into_base": false,
+    "commits_not_in_base": 1,
+    "diffstat": "1 file changed, 125 insertions(+)",
+    "paths_sample": [
+     "125"
+    ],
+    "themes": [
+     "BUILD/QA",
+     "DESIGN/UI",
+     "MAPS"
+    ]
+   },
+   {
+    "ref": "petro/knowledge-unverified-20261220",
+    "sha": "0c5b55e14d1f",
+    "full_sha": "0c5b55e14d1f8791dd5573125c745f23705661c9",
+    "date": "2026-12-20",
+    "subject": "Preserve Knowledge empty-state candidate as UNVERIFIED [skip ci]",
+    "integrated_into_base": false,
+    "commits_not_in_base": 1,
+    "diffstat": "2 files changed, 58 insertions(+), 5 deletions(-)",
+    "paths_sample": [
+     "4",
+     "59"
+    ],
+    "themes": [
+     "BUILD/QA",
+     "KNOWLEDGE"
+    ]
+   },
+   {
+    "ref": "petro/map-pointer-probe-unverified-20261220",
+    "sha": "4d2c075f07fb",
+    "full_sha": "4d2c075f07fbed84b1cb580a2d3f6895ccaacca0",
+    "date": "2026-12-20",
+    "subject": "Archive audited map touch observer as unverified diagnostic diff [skip ci]",
+    "integrated_into_base": false,
+    "commits_not_in_base": 1,
+    "diffstat": "1 file changed, 165 insertions(+)",
+    "paths_sample": [
+     "165"
+    ],
+    "themes": [
+     "BUILD/QA",
+     "MAPS"
+    ]
+   },
+   {
+    "ref": "petro/map-target-probe-unverified-20261220",
+    "sha": "4285310500b5",
+    "full_sha": "4285310500b5206a4ef6425d97d86a95969203bf",
+    "date": "2026-12-20",
+    "subject": "Isolate map search button pointer and click diagnostics [skip ci]",
+    "integrated_into_base": false,
+    "commits_not_in_base": 1,
+    "diffstat": "2 files changed, 262 insertions(+), 3 deletions(-)",
+    "paths_sample": [
+     "30",
+     "235"
+    ],
+    "themes": [
+     "BUILD/QA",
+     "MAPS"
+    ]
+   },
+   {
+    "ref": "petro/p0-smoke-unverified-20261220",
+    "sha": "b182e76ce90e",
+    "full_sha": "b182e76ce90ea53329273c47fe0802cc5bf69ebe",
+    "date": "2026-12-20",
+    "subject": "Archive proven synthetic smoke candidate pending caller migration [skip ci]",
+    "integrated_into_base": false,
+    "commits_not_in_base": 1,
+    "diffstat": "2 files changed, 314 insertions(+)",
+    "paths_sample": [
+     "3",
+     "311"
+    ],
+    "themes": [
+     "BUILD/QA",
+     "DATA PROTECTION"
+    ]
+   },
+   {
+    "ref": "petro/p0-visual-assets-20261220",
+    "sha": "78657208a0da",
+    "full_sha": "78657208a0da890d8c560cc53af81080189fa45a",
+    "date": "2026-12-20",
+    "subject": "Preserve unused visual outside APK assets pending test [skip ci]",
+    "integrated_into_base": false,
+    "commits_not_in_base": 1,
+    "diffstat": "2 files changed, 9 insertions(+)",
+    "paths_sample": [
+     "9",
+     "Bin"
+    ],
+    "themes": [
+     "BUILD/QA"
+    ]
+   },
+   {
+    "ref": "petro/qwen-receipt-unverified-20261220",
+    "sha": "6dbceb278fe8",
+    "full_sha": "6dbceb278fe80a566175f3d499a14a89a3e22a8b",
+    "date": "2026-12-20",
+    "subject": "test(ai): stage unwired Qwen phase receipt (UNVERIFIED) [skip ci]",
+    "integrated_into_base": false,
+    "commits_not_in_base": 1,
+    "diffstat": "2 files changed, 252 insertions(+)",
+    "paths_sample": [
+     "109",
+     "143"
+    ],
+    "themes": [
+     "BUILD/QA",
+     "LOCAL AI"
+    ]
+   },
+   {
+    "ref": "petro/weather-gps-foreground-20261220",
+    "sha": "bc2d5d07644d",
+    "full_sha": "bc2d5d07644d777624c1d604e1ec353ccb12193a",
+    "date": "2026-12-20",
+    "subject": "Cancel pending Weather GPS when Activity stops [skip ci]",
+    "integrated_into_base": false,
+    "commits_not_in_base": 1,
+    "diffstat": "2 files changed, 141 insertions(+), 6 deletions(-)",
+    "paths_sample": [
+     "37",
+     "110"
+    ],
+    "themes": [
+     "BUILD/QA",
+     "WEATHER"
+    ]
+   },
+   {
+    "ref": "petro/weather-unverified-20261220",
+    "sha": "872431fdee31",
+    "full_sha": "872431fdee311675e054e989f8a9f8602a7c9fef",
+    "date": "2026-12-20",
+    "subject": "Preserve Weather freshness candidate as UNVERIFIED [skip ci]",
+    "integrated_into_base": false,
+    "commits_not_in_base": 1,
+    "diffstat": "2 files changed, 149 insertions(+), 42 deletions(-)",
+    "paths_sample": [
+     "60",
+     "131"
+    ],
+    "themes": [
+     "BUILD/QA",
+     "WEATHER"
+    ]
+   },
+   {
+    "ref": "dot/arena-gateway-mock-20261219",
+    "sha": "5f92ef18c093",
+    "full_sha": "5f92ef18c093485a3abbeafbfffe0d251268274b",
+    "date": "2026-12-19",
+    "subject": "Add disconnected Arena gateway mock contract and funding review",
+    "integrated_into_base": false,
+    "commits_not_in_base": 1,
+    "diffstat": "3 files changed, 105 insertions(+)",
+    "paths_sample": [
+     "13",
+     "44",
+     "48"
+    ],
+    "themes": [
+     "OTHER"
+    ]
+   },
+   {
+    "ref": "dot/restore-pending-journal-430",
+    "sha": "945d7c8f5eb1",
+    "full_sha": "945d7c8f5eb1c20e89a128f0a2236941a3c4a57b",
+    "date": "2026-12-18",
+    "subject": "Record exact pending restore journal RED and GREEN",
+    "integrated_into_base": false,
+    "commits_not_in_base": 11,
+    "diffstat": "8 files changed, 277 insertions(+), 18 deletions(-)",
+    "paths_sample": [
+     "63",
+     "62",
+     "13",
+     "4",
+     "40",
+     "35",
+     "60",
+     "18"
+    ],
+    "themes": [
+     "DATA PROTECTION",
+     "JOURNAL/DATA"
+    ]
+   },
+   {
+    "ref": "dot/backup-reviewed-export-picker-065-20261218",
+    "sha": "8ff2dd2b3478",
+    "full_sha": "8ff2dd2b3478eb4bf4d955cd0d84150a88528537",
+    "date": "2026-12-18",
+    "subject": "docs(backup): record reviewed export picker evidence and limits",
+    "integrated_into_base": false,
+    "commits_not_in_base": 10,
+    "diffstat": "5 files changed, 176 insertions(+), 17 deletions(-)",
+    "paths_sample": [
+     "64",
+     "56",
+     "27",
+     "41",
+     "5"
+    ],
+    "themes": [
+     "DATA PROTECTION"
+    ]
+   },
+   {
+    "ref": "validation/dot-planner-saver-restore-20261218",
+    "sha": "676008a0a14f",
+    "full_sha": "676008a0a14f6931e48d096b303322ae58010f79",
+    "date": "2026-12-18",
+    "subject": "Record independent Compose saver restoration checks",
+    "integrated_into_base": false,
+    "commits_not_in_base": 9,
+    "diffstat": "8 files changed, 269 insertions(+), 15 deletions(-)",
+    "paths_sample": [
+     "65",
+     "47",
+     "9",
+     "41",
+     "10",
+     "37",
+     "68",
+     "7"
+    ],
+    "themes": [
+     "BUILD/QA",
+     "DESIGN/UI"
+    ]
+   },
+   {
+    "ref": "dot/planner-dirty-dismiss-053-20261218",
+    "sha": "aec318722d67",
+    "full_sha": "aec318722d6745d81058c737a547001131ddd0c2",
+    "date": "2026-12-18",
+    "subject": "docs(planner): distinguish compact PASS from blocked editor UI",
+    "integrated_into_base": false,
+    "commits_not_in_base": 8,
+    "diffstat": "5 files changed, 243 insertions(+), 3 deletions(-)",
+    "paths_sample": [
+     "63",
+     "53",
+     "69",
+     "54",
+     "7"
+    ],
+    "themes": [
+     "DESIGN/UI",
+     "OUTDOOR/PLANNING"
+    ]
+   },
+   {
+    "ref": "dot/planner-editor-draft-scope-057-20261218",
+    "sha": "a97889f42189",
+    "full_sha": "a97889f421899ea5e949be42f13508344e87190c",
+    "date": "2026-12-18",
+    "subject": "docs(planner): record verified draft scope checks and rollback",
+    "integrated_into_base": false,
+    "commits_not_in_base": 8,
+    "diffstat": "6 files changed, 152 insertions(+), 15 deletions(-)",
+    "paths_sample": [
+     "65",
+     "9",
+     "41",
+     "10",
+     "37",
+     "5"
+    ],
+    "themes": [
+     "OUTDOOR/PLANNING"
+    ]
+   },
+   {
+    "ref": "validation/dot-product-synthetic-map-render-068-20261218",
+    "sha": "662443e28baf",
+    "full_sha": "662443e28bafa942a7c2a41b6eb46a51deb21001",
+    "date": "2026-12-18",
+    "subject": "Record actual offline raster passes and independently measured crop failure",
+    "integrated_into_base": false,
+    "commits_not_in_base": 8,
+    "diffstat": "9 files changed, 954 insertions(+)",
+    "paths_sample": [
+     "196",
+     "13",
+     "17",
+     "105",
+     "39",
+     "10",
+     "7",
+     "370"
+    ],
+    "themes": [
+     "BUILD/QA"
+    ]
+   },
+   {
+    "ref": "dot/gear-maintenance-idempotent-055-20261218",
+    "sha": "446c290ba03e",
+    "full_sha": "446c290ba03e19b32c7d28a4d6fbf59d027a3aab",
+    "date": "2026-12-18",
+    "subject": "docs(gear): record exact maintenance retry proof and limits",
+    "integrated_into_base": false,
+    "commits_not_in_base": 7,
+    "diffstat": "5 files changed, 155 insertions(+), 5 deletions(-)",
+    "paths_sample": [
+     "63",
+     "17",
+     "9",
+     "66",
+     "5"
+    ],
+    "themes": [
+     "OUTDOOR/PLANNING"
+    ]
+   },
+   {
+    "ref": "dot/restore-startup-diagnostics-056-20261218",
+    "sha": "e011398a670a",
+    "full_sha": "e011398a670a1436673951fce5436154a5202b39",
+    "date": "2026-12-18",
+    "subject": "docs(restore): record exact typed startup diagnosis and read-only evidence",
+    "integrated_into_base": false,
+    "commits_not_in_base": 7,
+    "diffstat": "6 files changed, 149 insertions(+), 12 deletions(-)",
+    "paths_sample": [
+     "65",
+     "2",
+     "12",
+     "23",
+     "54",
+     "5"
+    ],
+    "themes": [
+     "DATA PROTECTION"
+    ]
+   },
+   {
+    "ref": "dot/journal-delete-confirmation-snapshot-20261218",
+    "sha": "0ae7246ce21e",
+    "full_sha": "0ae7246ce21e61c97ddd563c425ec924be818c1b",
+    "date": "2026-12-18",
+    "subject": "docs(journal): record stale delete preservation and exact checks",
+    "integrated_into_base": false,
+    "commits_not_in_base": 6,
+    "diffstat": "5 files changed, 119 insertions(+), 5 deletions(-)",
+    "paths_sample": [
+     "64",
+     "7",
+     "11",
+     "37",
+     "5"
+    ],
+    "themes": [
+     "JOURNAL/DATA"
+    ]
+   },
+   {
+    "ref": "dot/local-ai-dismiss-receipt-060-20261218",
+    "sha": "f377b5f564ad",
+    "full_sha": "f377b5f564ad63d5b0780157cc384f4b6a17eef4",
+    "date": "2026-12-18",
+    "subject": "docs(ai): record local dismissal durability and retry checks",
+    "integrated_into_base": false,
+    "commits_not_in_base": 6,
+    "diffstat": "5 files changed, 185 insertions(+), 41 deletions(-)",
+    "paths_sample": [
+     "63",
+     "73",
+     "5",
+     "80",
+     "5"
+    ],
+    "themes": [
+     "OTHER"
+    ]
+   },
+   {
+    "ref": "validation/journal-restart-068-ephemeral-20261218",
+    "sha": "7391d6572a06",
+    "full_sha": "7391d6572a06740de7ac5c7ee3e332abd6f55f43",
+    "date": "2026-12-18",
+    "subject": "Record verified Android 35 offline journal persistence",
+    "integrated_into_base": false,
+    "commits_not_in_base": 6,
+    "diffstat": "3 files changed, 365 insertions(+)",
+    "paths_sample": [
+     "168",
+     "20",
+     "177"
+    ],
+    "themes": [
+     "JOURNAL/DATA"
+    ]
+   },
+   {
+    "ref": "development/dot-ai-confirmed-delete-master-20261218",
+    "sha": "220eb99839d5",
+    "full_sha": "220eb99839d5227419691f03e6accd5240762fb4",
+    "date": "2026-12-18",
+    "subject": "docs: record successful AI confirmed-delete regression retry",
+    "integrated_into_base": false,
+    "commits_not_in_base": 5,
+    "diffstat": "5 files changed, 140 insertions(+), 5 deletions(-)",
+    "paths_sample": [
+     "61",
+     "14",
+     "7",
+     "48",
+     "15"
+    ],
+    "themes": [
+     "OTHER"
+    ]
+   },
+   {
+    "ref": "development/dot-knowledge-queue-return-20261218",
+    "sha": "5254c5fff32e",
+    "full_sha": "5254c5fff32eb102c7de1383bb06ed9eaa91284e",
+    "date": "2026-12-18",
+    "subject": "Record exact reading queue recovery and accessible state evidence",
+    "integrated_into_base": false,
+    "commits_not_in_base": 5,
+    "diffstat": "8 files changed, 370 insertions(+), 31 deletions(-)",
+    "paths_sample": [
+     "67",
+     "43",
+     "62",
+     "50",
+     "32",
+     "88",
+     "12",
+     "47"
+    ],
+    "themes": [
+     "DATA PROTECTION"
+    ]
+   },
+   {
+    "ref": "development/dot-planner-preparation-recovery-20261218",
+    "sha": "7c6914682c8d",
+    "full_sha": "7c6914682c8d8a826ece9d3093d701ab9c5a43ce",
+    "date": "2026-12-18",
+    "subject": "Record exact source-only Planner preparation verification",
+    "integrated_into_base": false,
+    "commits_not_in_base": 5,
+    "diffstat": "7 files changed, 321 insertions(+), 10 deletions(-)",
+    "paths_sample": [
+     "73",
+     "14",
+     "64",
+     "62",
+     "84",
+     "18",
+     "16"
+    ],
+    "themes": [
+     "OUTDOOR/PLANNING"
+    ]
+   },
+   {
+    "ref": "dot/backup-export-cancel-ux-066-20261218",
+    "sha": "fc3bbb500c6f",
+    "full_sha": "fc3bbb500c6fafab64ed3710c952cc68be347a8e",
+    "date": "2026-12-18",
+    "subject": "docs(backup): record corrected cancel contract and full synthetic retry",
+    "integrated_into_base": false,
+    "commits_not_in_base": 5,
+    "diffstat": "4 files changed, 96 insertions(+), 3 deletions(-)",
+    "paths_sample": [
+     "65",
+     "11",
+     "18",
+     "5"
+    ],
+    "themes": [
+     "DATA PROTECTION"
+    ]
+   },
+   {
+    "ref": "dot/restore-operation-admission-master",
+    "sha": "6f08fcd1d2e0",
+    "full_sha": "6f08fcd1d2e0a71521a74cdd6a97f7e850b3e4d5",
+    "date": "2026-12-18",
+    "subject": "Record exact restore admission RED and GREEN outcomes",
+    "integrated_into_base": false,
+    "commits_not_in_base": 5,
+    "diffstat": "4 files changed, 168 insertions(+), 12 deletions(-)",
+    "paths_sample": [
+     "63",
+     "36",
+     "60",
+     "21"
+    ],
+    "themes": [
+     "DATA PROTECTION"
+    ]
+   },
+   {
+    "ref": "dot/restore-public-entrypoint-barrier-068",
+    "sha": "e83d883b7d0b",
+    "full_sha": "e83d883b7d0bcbd5c331e8d0ed905f6403f9e749",
+    "date": "2026-12-18",
+    "subject": "Record exact RED and GREEN backup entrypoint jobs",
+    "integrated_into_base": false,
+    "commits_not_in_base": 5,
+    "diffstat": "4 files changed, 122 insertions(+), 120 deletions(-)",
+    "paths_sample": [
+     "64",
+     "135",
+     "16",
+     "27"
+    ],
+    "themes": [
+     "DATA PROTECTION"
+    ]
+   },
+   {
+    "ref": "validation/dot-catalogue-runtime-font-master-20261218",
+    "sha": "f7d4d545dce7",
+    "full_sha": "f7d4d545dce7f9f7e560ac0377f43f2ed371c037",
+    "date": "2026-12-18",
+    "subject": "Separate source Welcome scrollability from runtime catalogue evidence",
+    "integrated_into_base": false,
+    "commits_not_in_base": 5,
+    "diffstat": "7 files changed, 890 insertions(+)",
+    "paths_sample": [
+     "161",
+     "16",
+     "7",
+     "176",
+     "265",
+     "102",
+     "163"
+    ],
+    "themes": [
+     "MAPS"
+    ]
+   },
+   {
+    "ref": "validation/dot-safety-instrumentation-api35-20261218",
+    "sha": "e61a13cbafd4",
+    "full_sha": "e61a13cbafd42160d4035664f87094e566cd4284",
+    "date": "2026-12-18",
+    "subject": "ci: wait for verified offline emulator and classify Safety instrumentation stages",
+    "integrated_into_base": false,
+    "commits_not_in_base": 5,
+    "diffstat": "6 files changed, 416 insertions(+), 8 deletions(-)",
+    "paths_sample": [
+     "202",
+     "54",
+     "7",
+     "23",
+     "136",
+     "2"
+    ],
+    "themes": [
+     "BUILD/QA"
+    ]
+   },
+   {
+    "ref": "development/dot-offline-search-workspace-20261218",
+    "sha": "a6746da14435",
+    "full_sha": "a6746da14435f550a220ee5b7acdc290f253e10f",
+    "date": "2026-12-18",
+    "subject": "Record exact offline search allocation evidence",
+    "integrated_into_base": false,
+    "commits_not_in_base": 4,
+    "diffstat": "6 files changed, 159 insertions(+), 4 deletions(-)",
+    "paths_sample": [
+     "33",
+     "18",
+     "12",
+     "7",
+     "84",
+     "9"
+    ],
+    "themes": [
+     "MAPS"
+    ]
+   },
+   {
+    "ref": "development/dot-photo-single-snapshot-master-20261218",
+    "sha": "0cd4277eeee4",
+    "full_sha": "0cd4277eeee413017887dfc14e4a15c2cc3eae32",
+    "date": "2026-12-18",
+    "subject": "docs: record 30 passing photo export JVM regressions",
+    "integrated_into_base": false,
+    "commits_not_in_base": 4,
+    "diffstat": "5 files changed, 177 insertions(+), 68 deletions(-)",
+    "paths_sample": [
+     "61",
+     "14",
+     "100",
+     "53",
+     "17"
+    ],
+    "themes": [
+     "OTHER"
+    ]
+   },
+   {
+    "ref": "dot/journal-noop-revision-051-20261218",
+    "sha": "bb5d82a1d3a2",
+    "full_sha": "bb5d82a1d3a2bc0a12db91f4fac7a3bb4582c09b",
+    "date": "2026-12-18",
+    "subject": "docs(journal): record no-op autosave preservation proof",
+    "integrated_into_base": false,
+    "commits_not_in_base": 4,
+    "diffstat": "4 files changed, 111 insertions(+), 12 deletions(-)",
+    "paths_sample": [
+     "63",
+     "26",
+     "29",
+     "5"
+    ],
+    "themes": [
+     "JOURNAL/DATA"
+    ]
+   },
+   {
+    "ref": "dot/route-json-bom-048-20261218",
+    "sha": "c66f88496c3f",
+    "full_sha": "c66f88496c3fac74616164cbede20bd1cf007ef4",
+    "date": "2026-12-18",
+    "subject": "docs(routes): record UTF-8 signature import evidence",
+    "integrated_into_base": false,
+    "commits_not_in_base": 4,
+    "diffstat": "4 files changed, 123 insertions(+), 1 deletion(-)",
+    "paths_sample": [
+     "64",
+     "7",
+     "48",
+     "5"
+    ],
+    "themes": [
+     "MAPS/GPS"
+    ]
+   },
+   {
+    "ref": "validation/dot-safety-editor-geometry-20261218",
+    "sha": "71c9caa7ab16",
+    "full_sha": "71c9caa7ab166d31200b706c167038a6335f135f",
+    "date": "2026-12-18",
+    "subject": "test(safety): classify blocked upper-layer geometry without relaxing guard",
+    "integrated_into_base": false,
+    "commits_not_in_base": 4,
+    "diffstat": "3 files changed, 735 insertions(+)",
+    "paths_sample": [
+     "459",
+     "142",
+     "134"
+    ],
+    "themes": [
+     "OTHER"
+    ]
+   },
+   {
+    "ref": "validation/emulator-068-future-warning-guarded-20261218",
+    "sha": "a5b36d20306c",
+    "full_sha": "a5b36d20306c54d32a9035ea48991f0d1b0dfafd",
+    "date": "2026-12-18",
+    "subject": "docs: record Android permission success and Safety editor observability blocker",
+    "integrated_into_base": false,
+    "commits_not_in_base": 4,
+    "diffstat": "8 files changed, 1608 insertions(+)",
+    "paths_sample": [
+     "524",
+     "172",
+     "264",
+     "11",
+     "176",
+     "309",
+     "102",
+     "50"
+    ],
+    "themes": [
+     "PLATFORM"
+    ]
+   },
+   {
+    "ref": "arena/99db60a7-dalveter",
+    "sha": "a7e3b1b75234",
+    "full_sha": "a7e3b1b752349e9bd659567d2e074d300f818458",
+    "date": "2026-12-18",
+    "subject": "docs(arena): normalize checkpoint line breaks",
+    "integrated_into_base": false,
+    "commits_not_in_base": 3,
+    "diffstat": "5 files changed, 197 insertions(+), 2 deletions(-)",
+    "paths_sample": [
+     "3",
+     "4",
+     "34",
+     "142",
+     "16"
+    ],
+    "themes": [
+     "OTHER"
+    ]
+   },
+   {
+    "ref": "development/dot-ai-process-receipt-master-20261218",
+    "sha": "21c4766b92e2",
+    "full_sha": "21c4766b92e26f7d401a9b82a13f2db6cfee9a9a",
+    "date": "2026-12-18",
+    "subject": "docs: preserve verified AI cold receipt RED and GREEN results",
+    "integrated_into_base": false,
+    "commits_not_in_base": 3,
+    "diffstat": "4 files changed, 162 insertions(+), 26 deletions(-)",
+    "paths_sample": [
+     "81",
+     "43",
+     "51",
+     "13"
+    ],
+    "themes": [
+     "OTHER"
+    ]
+   },
+   {
+    "ref": "development/dot-gear-compare-diagnose-20261218",
+    "sha": "e33de491f775",
+    "full_sha": "e33de491f775f2a32f57a0337cd20e67d9e65fd4",
+    "date": "2026-12-18",
+    "subject": "Record exact Gear comparison diagnosis and 200 percent proof",
+    "integrated_into_base": false,
+    "commits_not_in_base": 3,
+    "diffstat": "8 files changed, 279 insertions(+), 2 deletions(-)",
+    "paths_sample": [
+     "64",
+     "24",
+     "68",
+     "7",
+     "5",
+     "70",
+     "14",
+     "29"
+    ],
+    "themes": [
+     "OUTDOOR/PLANNING"
+    ]
+   },
+   {
+    "ref": "development/dot-gear-inventory-classifier-20261218",
+    "sha": "c49081555369",
+    "full_sha": "c4908155536902bf336b22fae3afa961bebfc107",
+    "date": "2026-12-18",
+    "subject": "Record exact offline gear classifier work-budget evidence",
+    "integrated_into_base": false,
+    "commits_not_in_base": 3,
+    "diffstat": "5 files changed, 163 insertions(+), 12 deletions(-)",
+    "paths_sample": [
+     "33",
+     "47",
+     "7",
+     "79",
+     "9"
+    ],
+    "themes": [
+     "OUTDOOR/PLANNING"
+    ]
+   },
+   {
+    "ref": "development/dot-journal-duration-streaming-20261218",
+    "sha": "3b896ac5ed8f",
+    "full_sha": "3b896ac5ed8fb3f76c2ce0fb8c3907d857b2f1c1",
+    "date": "2026-12-18",
+    "subject": "Record exact offline journal duration work-budget evidence",
+    "integrated_into_base": false,
+    "commits_not_in_base": 3,
+    "diffstat": "6 files changed, 162 insertions(+), 16 deletions(-)",
+    "paths_sample": [
+     "33",
+     "16",
+     "47",
+     "7",
+     "65",
+     "10"
+    ],
+    "themes": [
+     "JOURNAL/DATA"
+    ]
+   },
+   {
+    "ref": "development/dot-plus-code-recovery-20261218",
+    "sha": "ae36444e5b9a",
+    "full_sha": "ae36444e5b9ad2c0361a34d518b45cec99443b3f",
+    "date": "2026-12-18",
+    "subject": "Record exact offline Plus Code component and host verification",
+    "integrated_into_base": false,
+    "commits_not_in_base": 3,
+    "diffstat": "6 files changed, 270 insertions(+), 11 deletions(-)",
+    "paths_sample": [
+     "68",
+     "37",
+     "70",
+     "68",
+     "17",
+     "21"
+    ],
+    "themes": [
+     "OTHER"
+    ]
+   },
+   {
+    "ref": "development/dot-reader-trail-offsets-20261218",
+    "sha": "cb7458657188",
+    "full_sha": "cb745865718834b2302298e5cd761f02bf8b00b7",
+    "date": "2026-12-18",
+    "subject": "Record independent Encyclopedia reader scroll position evidence",
+    "integrated_into_base": false,
+    "commits_not_in_base": 3,
+    "diffstat": "5 files changed, 169 insertions(+), 1 deletion(-)",
+    "paths_sample": [
+     "49",
+     "29",
+     "11",
+     "74",
+     "7"
+    ],
+    "themes": [
+     "BUILD/QA",
+     "KNOWLEDGE"
+    ]
+   },
+   {
+    "ref": "development/dot-track-inventory-metadata-20261217",
+    "sha": "c9ad0780304b",
+    "full_sha": "c9ad0780304b9b89ab948cf5e56fb0dfa72d253b",
+    "date": "2026-12-18",
+    "subject": "Record exact saved-track inventory metadata evidence",
+    "integrated_into_base": false,
+    "commits_not_in_base": 3,
+    "diffstat": "4 files changed, 101 insertions(+), 3 deletions(-)",
+    "paths_sample": [
+     "31",
+     "22",
+     "7",
+     "44"
+    ],
+    "themes": [
+     "MAPS/GPS"
+    ]
+   },
+   {
+    "ref": "dot/route-json-download-icon-047-20261218",
+    "sha": "1f348302b9c4",
+    "full_sha": "1f348302b9c46fb49fe339358d72dd55ddb2772d",
+    "date": "2026-12-18",
+    "subject": "docs(routes): retain exact three-way Android Lint XML comparison",
+    "integrated_into_base": false,
+    "commits_not_in_base": 3,
+    "diffstat": "3 files changed, 67 insertions(+), 1 deletion(-)",
+    "paths_sample": [
+     "54",
+     "6",
+     "8"
+    ],
+    "themes": [
+     "BUILD/QA",
+     "MAPS/GPS"
+    ]
+   },
+   {
+    "ref": "validation/dot-android26-compatibility-066-20261218",
+    "sha": "b3078fc12734",
+    "full_sha": "b3078fc12734c3e780fb96f4526050cce714d0aa",
+    "date": "2026-12-18",
+    "subject": "Record Android 8 emulator provisioning blocker",
+    "integrated_into_base": false,
+    "commits_not_in_base": 3,
+    "diffstat": "2 files changed, 201 insertions(+)",
+    "paths_sample": [
+     "193",
+     "8"
+    ],
+    "themes": [
+     "OTHER"
+    ]
+   },
+   {
+    "ref": "validation/dot-safety-instrumentation-compile-20261218",
+    "sha": "f43beb8db034",
+    "full_sha": "f43beb8db034a6e1f23e50366a35ba80513284e2",
+    "date": "2026-12-18",
+    "subject": "ci: compile SDK 35 Safety instrumentation without packaging",
+    "integrated_into_base": false,
+    "commits_not_in_base": 3,
+    "diffstat": "5 files changed, 214 insertions(+), 8 deletions(-)",
+    "paths_sample": [
+     "54",
+     "7",
+     "23",
+     "136",
+     "2"
+    ],
+    "themes": [
+     "BUILD/QA"
+    ]
+   },
+   {
+    "ref": "validation/emulator-068-safety-entry-20261218",
+    "sha": "275d311a8291",
+    "full_sha": "275d311a8291a8cc028ecf84f603c864ed00359c",
+    "date": "2026-12-18",
+    "subject": "docs: record Android 35 Safety entry and measured permission state",
+    "integrated_into_base": false,
+    "commits_not_in_base": 3,
+    "diffstat": "7 files changed, 1086 insertions(+)",
+    "paths_sample": [
+     "172",
+     "264",
+     "13",
+     "176",
+     "309",
+     "102",
+     "50"
+    ],
+    "themes": [
+     "PLATFORM"
+    ]
+   },
+   {
+    "ref": "validation/emulator-068-warning-cancel-20261218",
+    "sha": "4eb642e60928",
+    "full_sha": "4eb642e609286d57f9e6d685da0a8a458fe8554a",
+    "date": "2026-12-18",
+    "subject": "docs: record Android 35 future-warning navigation blocker",
+    "integrated_into_base": false,
+    "commits_not_in_base": 3,
+    "diffstat": "2 files changed, 475 insertions(+)",
+    "paths_sample": [
+     "459",
+     "16"
+    ],
+    "themes": [
+     "MAPS/GPS"
+    ]
+   },
+   {
+    "ref": "development/dot-catalog-drawer-return-master-20261218",
+    "sha": "fe26cee39215",
+    "full_sha": "fe26cee39215e692391da4d39f258f76022aa7e7",
+    "date": "2026-12-18",
+    "subject": "Record exact drawer catalogue accessibility evidence",
+    "integrated_into_base": false,
+    "commits_not_in_base": 2,
+    "diffstat": "5 files changed, 169 insertions(+), 12 deletions(-)",
+    "paths_sample": [
+     "49",
+     "45",
+     "15",
+     "58",
+     "14"
+    ],
+    "themes": [
+     "MAPS"
+    ]
+   },
+   {
+    "ref": "development/dot-control-center-menu-wrap-20261218",
+    "sha": "ad11ac4deb8b",
+    "full_sha": "ad11ac4deb8b3fb57f0921ab90c8a660d7c50711",
+    "date": "2026-12-18",
+    "subject": "Record independent Control Center 200 percent menu evidence",
+    "integrated_into_base": false,
+    "commits_not_in_base": 2,
+    "diffstat": "5 files changed, 154 insertions(+), 7 deletions(-)",
+    "paths_sample": [
+     "49",
+     "37",
+     "9",
+     "59",
+     "7"
+    ],
+    "themes": [
+     "BUILD/QA"
+    ]
+   },
+   {
+    "ref": "development/dot-field-battery-confirmation-20261218",
+    "sha": "1bd15287a570",
+    "full_sha": "1bd15287a570918f75c5d6a41e373f37a77a20df",
+    "date": "2026-12-18",
+    "subject": "Record exact field battery accessibility and policy checks",
+    "integrated_into_base": false,
+    "commits_not_in_base": 2,
+    "diffstat": "4 files changed, 153 insertions(+), 7 deletions(-)",
+    "paths_sample": [
+     "61",
+     "34",
+     "53",
+     "12"
+    ],
+    "themes": [
+     "OUTDOOR",
+     "PLATFORM"
+    ]
+   },
+   {
+    "ref": "development/dot-field-calculator-return-20261218",
+    "sha": "4fe36e1f3cad",
+    "full_sha": "4fe36e1f3cad0124ded23567d75461b23852e2d3",
+    "date": "2026-12-18",
+    "subject": "Record exact field calculator return and draft verification",
+    "integrated_into_base": false,
+    "commits_not_in_base": 2,
+    "diffstat": "4 files changed, 130 insertions(+)",
+    "paths_sample": [
+     "48",
+     "22",
+     "53",
+     "7"
+    ],
+    "themes": [
+     "OUTDOOR"
+    ]
+   },
+   {
+    "ref": "development/dot-knowledge-browse-recovery-20261218",
+    "sha": "7b3d4cd66806",
+    "full_sha": "7b3d4cd668063676ed951bbf2a4041a4f18471a1",
+    "date": "2026-12-18",
+    "subject": "Record exact encyclopedia browse component checks",
+    "integrated_into_base": false,
+    "commits_not_in_base": 2,
+    "diffstat": "5 files changed, 178 insertions(+), 3 deletions(-)",
+    "paths_sample": [
+     "49",
+     "41",
+     "26",
+     "54",
+     "11"
+    ],
+    "themes": [
+     "KNOWLEDGE"
+    ]
+   },
+   {
+    "ref": "validation/dot-066-compose-worker-ab-20261218",
+    "sha": "5d8f5113eded",
+    "full_sha": "5d8f5113eded082f0ea29df33a59a46b8b707378",
+    "date": "2026-12-18",
+    "subject": "Record candidate 066 shared versus isolated worker evidence",
+    "integrated_into_base": false,
+    "commits_not_in_base": 2,
+    "diffstat": "2 files changed, 78 insertions(+)",
+    "paths_sample": [
+     "71",
+     "7"
+    ],
+    "themes": [
+     "OTHER"
+    ]
+   },
+   {
+    "ref": "validation/dot-map-retry-boundary-20261218",
+    "sha": "83ee4793c717",
+    "full_sha": "83ee4793c7178989043924b25d5b2d85e2d7d7a0",
+    "date": "2026-12-18",
+    "subject": "Record independent retry oracle diagnosis and exact source evidence",
+    "integrated_into_base": false,
+    "commits_not_in_base": 2,
+    "diffstat": "3 files changed, 64 insertions(+), 1 deletion(-)",
+    "paths_sample": [
+     "47",
+     "9",
+     "9"
+    ],
+    "themes": [
+     "BUILD/QA"
+    ]
+   },
+   {
+    "ref": "validation/dot-product-map-attribution-restart-068-20261218",
+    "sha": "b417929cd70d",
+    "full_sha": "b417929cd70dae31091a5cabca4f6ba9daef3924",
+    "date": "2026-12-18",
+    "subject": "Record separate synthetic attribution and cold restart run blocker",
+    "integrated_into_base": false,
+    "commits_not_in_base": 2,
+    "diffstat": "6 files changed, 769 insertions(+)",
+    "paths_sample": [
+     "197",
+     "11",
+     "105",
+     "39",
+     "10",
+     "407"
+    ],
+    "themes": [
+     "OTHER"
+    ]
+   },
+   {
+    "ref": "validation/dot-wave3-launch-test-cold-20261218",
+    "sha": "ccaba4357304",
+    "full_sha": "ccaba4357304499469097f92854df699cf72cddc",
+    "date": "2026-12-18",
+    "subject": "Record exact cold launch pass without replacing full suite failure",
+    "integrated_into_base": false,
+    "commits_not_in_base": 2,
+    "diffstat": "2 files changed, 78 insertions(+)",
+    "paths_sample": [
+     "71",
+     "7"
+    ],
+    "themes": [
+     "BUILD/QA"
+    ]
+   },
+   {
+    "ref": "validation/emulator-master-safety-editor-20261218",
+    "sha": "6b3861effdbf",
+    "full_sha": "6b3861effdbfee2a9c18a559c3c07400515828aa",
+    "date": "2026-12-18",
+    "subject": "docs: record guarded Safety editor focus result",
+    "integrated_into_base": false,
+    "commits_not_in_base": 2,
+    "diffstat": "2 files changed, 457 insertions(+)",
+    "paths_sample": [
+     "446",
+     "11"
+    ],
+    "themes": [
+     "OTHER"
+    ]
+   }
+  ],
+  "PR": [
+   {
+    "ref": "drive-bundle/pull/433/merge",
+    "sha": "816a46dccc0a",
+    "full_sha": "816a46dccc0a8d50b26fa8c594682dfdd300d239",
+    "date": "2026-12-19",
+    "subject": "Merge 945d7c8f5eb1c20e89a128f0a2236941a3c4a57b into b4a1bfcac90081cbec77f8469b892661a655542f",
+    "integrated_into_base": false,
+    "commits_not_in_base": 12,
+    "diffstat": "2 files changed, 125 insertions(+)",
+    "paths_sample": [
+     "63",
+     "62"
+    ],
+    "themes": [
+     "OTHER"
+    ]
+   },
+   {
+    "ref": "drive-bundle/pull/424/merge",
+    "sha": "6b921682b2b7",
+    "full_sha": "6b921682b2b78c7115dca5e366fda64e85b2156b",
+    "date": "2026-12-19",
+    "subject": "Merge 220eb99839d5227419691f03e6accd5240762fb4 into b4a1bfcac90081cbec77f8469b892661a655542f",
+    "integrated_into_base": false,
+    "commits_not_in_base": 6,
+    "diffstat": "1 file changed, 61 insertions(+)",
+    "paths_sample": [
+     "61"
+    ],
+    "themes": [
+     "OTHER"
+    ]
+   },
+   {
+    "ref": "drive-bundle/pull/425/merge",
+    "sha": "1ef25fcb08ff",
+    "full_sha": "1ef25fcb08ff5cddee48af5dd4878eb37176efc9",
+    "date": "2026-12-19",
+    "subject": "Merge e83d883b7d0bcbd5c331e8d0ed905f6403f9e749 into b4a1bfcac90081cbec77f8469b892661a655542f",
+    "integrated_into_base": false,
+    "commits_not_in_base": 6,
+    "diffstat": "1 file changed, 64 insertions(+)",
+    "paths_sample": [
+     "64"
+    ],
+    "themes": [
+     "OTHER"
+    ]
+   },
+   {
+    "ref": "drive-bundle/pull/428/merge",
+    "sha": "360583320893",
+    "full_sha": "3605833208931ce530a50db236434f68ac76cc6e",
+    "date": "2026-12-19",
+    "subject": "Merge f58059113d6dcc041e323ef9ee7013c0985fb4aa into b4a1bfcac90081cbec77f8469b892661a655542f",
+    "integrated_into_base": false,
+    "commits_not_in_base": 6,
+    "diffstat": "1 file changed, 63 insertions(+)",
+    "paths_sample": [
+     "63"
+    ],
+    "themes": [
+     "OTHER"
+    ]
+   },
+   {
+    "ref": "drive-bundle/pull/431/merge",
+    "sha": "1452e146fb8f",
+    "full_sha": "1452e146fb8fcd0fb11d79b9b2af591fc2a49605",
+    "date": "2026-12-19",
+    "subject": "Merge 49d7bffb57182bbf14c1a8cfd426e27e10c18b6b into b4a1bfcac90081cbec77f8469b892661a655542f",
+    "integrated_into_base": false,
+    "commits_not_in_base": 6,
+    "diffstat": "1 file changed, 65 insertions(+)",
+    "paths_sample": [
+     "65"
+    ],
+    "themes": [
+     "OTHER"
+    ]
+   },
+   {
+    "ref": "drive-bundle/pull/429/merge",
+    "sha": "dc503c90343c",
+    "full_sha": "dc503c90343c3632f5a71303879c00a5125df5e1",
+    "date": "2026-12-19",
+    "subject": "Merge 0cd4277eeee413017887dfc14e4a15c2cc3eae32 into b4a1bfcac90081cbec77f8469b892661a655542f",
+    "integrated_into_base": false,
+    "commits_not_in_base": 5,
+    "diffstat": "1 file changed, 61 insertions(+)",
+    "paths_sample": [
+     "61"
+    ],
+    "themes": [
+     "OTHER"
+    ]
+   },
+   {
+    "ref": "drive-bundle/pull/432/merge",
+    "sha": "d08d9fb0c4c5",
+    "full_sha": "d08d9fb0c4c5285d328dfa80197c81995ec86d48",
+    "date": "2026-12-19",
+    "subject": "Merge 21c4766b92e26f7d401a9b82a13f2db6cfee9a9a into b4a1bfcac90081cbec77f8469b892661a655542f",
+    "integrated_into_base": false,
+    "commits_not_in_base": 4,
+    "diffstat": "1 file changed, 81 insertions(+)",
+    "paths_sample": [
+     "81"
+    ],
+    "themes": [
+     "OTHER"
+    ]
+   },
+   {
+    "ref": "drive-bundle/pull/423/merge",
+    "sha": "656cc0b383e8",
+    "full_sha": "656cc0b383e8cc4e64a8f03182f7faf38ee7f9dd",
+    "date": "2026-12-19",
+    "subject": "Merge fe26cee39215e692391da4d39f258f76022aa7e7 into b4a1bfcac90081cbec77f8469b892661a655542f",
+    "integrated_into_base": false,
+    "commits_not_in_base": 3,
+    "diffstat": "1 file changed, 49 insertions(+)",
+    "paths_sample": [
+     "49"
+    ],
+    "themes": [
+     "OTHER"
+    ]
+   },
+   {
+    "ref": "drive-bundle/pull/437/merge",
+    "sha": "f4e9533b4db5",
+    "full_sha": "f4e9533b4db5bdcb7d0618e0f4597d99e6e533f9",
+    "date": "2026-12-19",
+    "subject": "Merge 9e49c54cab6221153333bf6e62e6b834afd32909 into b4a1bfcac90081cbec77f8469b892661a655542f",
+    "integrated_into_base": false,
+    "commits_not_in_base": 1,
+    "diffstat": "",
+    "paths_sample": [],
+    "themes": [
+     "OTHER"
+    ]
+   },
+   {
+    "ref": "drive-bundle/pull/407/merge",
+    "sha": "c6518cd92783",
+    "full_sha": "c6518cd9278377796008d15d0e3a58dcb47a12e8",
+    "date": "2026-12-18",
+    "subject": "Merge 4ccb2a42c17b4b8b74be85567b162aea5be40dc9 into 2f8e4a906f6923b7867f5abc5ce80ee7bcafa6c6",
+    "integrated_into_base": false,
+    "commits_not_in_base": 15,
+    "diffstat": "3 files changed, 396 insertions(+)",
+    "paths_sample": [
+     "167",
+     "25",
+     "204"
+    ],
+    "themes": [
+     "OTHER"
+    ]
+   },
+   {
+    "ref": "drive-bundle/pull/400/merge",
+    "sha": "9ebe347357be",
+    "full_sha": "9ebe347357bedc31217d955bf74c0fcbe9edb380",
+    "date": "2026-12-18",
+    "subject": "Merge 8ff2dd2b3478eb4bf4d955cd0d84150a88528537 into 851b7f36fc6ade24fa05c1adf2c09efc628f2b00",
+    "integrated_into_base": false,
+    "commits_not_in_base": 11,
+    "diffstat": "5 files changed, 176 insertions(+), 17 deletions(-)",
+    "paths_sample": [
+     "64",
+     "56",
+     "27",
+     "41",
+     "5"
+    ],
+    "themes": [
+     "OTHER"
+    ]
+   },
+   {
+    "ref": "drive-bundle/pull/371/merge",
+    "sha": "17b81df202a1",
+    "full_sha": "17b81df202a1108770b5a9bb3d7f9130e93363f1",
+    "date": "2026-12-18",
+    "subject": "Merge aec318722d6745d81058c737a547001131ddd0c2 into 1444a147a7a94b95230787127f039ccb38620eca",
+    "integrated_into_base": false,
+    "commits_not_in_base": 9,
+    "diffstat": "5 files changed, 243 insertions(+), 3 deletions(-)",
+    "paths_sample": [
+     "63",
+     "53",
+     "69",
+     "54",
+     "7"
+    ],
+    "themes": [
+     "OTHER"
+    ]
+   },
+   {
+    "ref": "drive-bundle/pull/385/merge",
+    "sha": "c31c7532c03e",
+    "full_sha": "c31c7532c03e8ac891253c820a5093d01ac62e23",
+    "date": "2026-12-18",
+    "subject": "Merge a97889f421899ea5e949be42f13508344e87190c into e7f3cd67038ec1ec747cef61b79a2c435560d54c",
+    "integrated_into_base": false,
+    "commits_not_in_base": 9,
+    "diffstat": "6 files changed, 152 insertions(+), 15 deletions(-)",
+    "paths_sample": [
+     "65",
+     "9",
+     "41",
+     "10",
+     "37",
+     "5"
+    ],
+    "themes": [
+     "OTHER"
+    ]
+   },
+   {
+    "ref": "drive-bundle/pull/408/merge",
+    "sha": "89d5a833e38c",
+    "full_sha": "89d5a833e38cecc24fddb208dd4b12832108b361",
+    "date": "2026-12-18",
+    "subject": "Merge a361db860047e712a334667571bd83d8bd6b225f into 2f8e4a906f6923b7867f5abc5ce80ee7bcafa6c6",
+    "integrated_into_base": false,
+    "commits_not_in_base": 9,
+    "diffstat": "3 files changed, 518 insertions(+)",
+    "paths_sample": [
+     "151",
+     "23",
+     "344"
+    ],
+    "themes": [
+     "OTHER"
+    ]
+   },
+   {
+    "ref": "drive-bundle/pull/421/merge",
+    "sha": "08adc41989cd",
+    "full_sha": "08adc41989cd6d29d6d9b4e37033e6d01aaaa3ce",
+    "date": "2026-12-18",
+    "subject": "Merge fe98e33914681f82d7e03cfbad0091f802b26ff6 into 8ebff2bdd9d4c63fc9f07615ef762fc7c4ce871c",
+    "integrated_into_base": false,
+    "commits_not_in_base": 9,
+    "diffstat": "8 files changed, 355 insertions(+)",
+    "paths_sample": [
+     "42",
+     "43",
+     "25",
+     "52",
+     "42",
+     "88",
+     "38",
+     "25"
+    ],
+    "themes": [
+     "OTHER"
+    ]
+   },
+   {
+    "ref": "drive-bundle/pull/377/merge",
+    "sha": "fa5e603f1f00",
+    "full_sha": "fa5e603f1f006aae425bc76efb12ca13d73494be",
+    "date": "2026-12-18",
+    "subject": "Merge 446c290ba03e19b32c7d28a4d6fbf59d027a3aab into 7ad35532c563e910ec349dbec7916d5ddd18f5b7",
+    "integrated_into_base": false,
+    "commits_not_in_base": 8,
+    "diffstat": "5 files changed, 155 insertions(+), 5 deletions(-)",
+    "paths_sample": [
+     "63",
+     "17",
+     "9",
+     "66",
+     "5"
+    ],
+    "themes": [
+     "OTHER"
+    ]
+   },
+   {
+    "ref": "drive-bundle/pull/380/merge",
+    "sha": "fbb2b5f1a7dc",
+    "full_sha": "fbb2b5f1a7dc61a3e79ac85a8b3dbaa81111e943",
+    "date": "2026-12-18",
+    "subject": "Merge e011398a670a1436673951fce5436154a5202b39 into 27d1edfe105369f40bd344856f09c36faa675df3",
+    "integrated_into_base": false,
+    "commits_not_in_base": 8,
+    "diffstat": "6 files changed, 149 insertions(+), 12 deletions(-)",
+    "paths_sample": [
+     "65",
+     "2",
+     "12",
+     "23",
+     "54",
+     "5"
+    ],
+    "themes": [
+     "OTHER"
+    ]
+   },
+   {
+    "ref": "drive-bundle/pull/369/merge",
+    "sha": "555f92efcc8f",
+    "full_sha": "555f92efcc8f709c50c78cd5df50073a6b7f2ece",
+    "date": "2026-12-18",
+    "subject": "Merge 0ae7246ce21e61c97ddd563c425ec924be818c1b into 1444a147a7a94b95230787127f039ccb38620eca",
+    "integrated_into_base": false,
+    "commits_not_in_base": 7,
+    "diffstat": "5 files changed, 119 insertions(+), 5 deletions(-)",
+    "paths_sample": [
+     "64",
+     "7",
+     "11",
+     "37",
+     "5"
+    ],
+    "themes": [
+     "OTHER"
+    ]
+   },
+   {
+    "ref": "drive-bundle/pull/386/merge",
+    "sha": "a693c48c8bce",
+    "full_sha": "a693c48c8bcee6ae7beaf873e4f9b28a75a3c478",
+    "date": "2026-12-18",
+    "subject": "Merge 6dffec70f4754fe814eae5f62b00c68e907a0bbf into e7f3cd67038ec1ec747cef61b79a2c435560d54c",
+    "integrated_into_base": false,
+    "commits_not_in_base": 7,
+    "diffstat": "5 files changed, 147 insertions(+), 3 deletions(-)",
+    "paths_sample": [
+     "65",
+     "11",
+     "10",
+     "55",
+     "9"
+    ],
+    "themes": [
+     "OTHER"
+    ]
+   },
+   {
+    "ref": "drive-bundle/pull/392/merge",
+    "sha": "4294fdf8225c",
+    "full_sha": "4294fdf8225c49d1e29806325325d0d0c5dcdbd4",
+    "date": "2026-12-18",
+    "subject": "Merge f377b5f564ad63d5b0780157cc384f4b6a17eef4 into a7e0be8d3c339cbbc21119918f62459345b67928",
+    "integrated_into_base": false,
+    "commits_not_in_base": 7,
+    "diffstat": "5 files changed, 185 insertions(+), 41 deletions(-)",
+    "paths_sample": [
+     "63",
+     "73",
+     "5",
+     "80",
+     "5"
+    ],
+    "themes": [
+     "OTHER"
+    ]
+   }
+  ],
+  "ARCHIVE": [
+   {
+    "ref": "drive-bundle/archive/5663feafab15b6242bfd1efef04b11f2318aa01a",
+    "sha": "5663feafab15",
+    "full_sha": "5663feafab15b6242bfd1efef04b11f2318aa01a",
+    "date": "2026-12-21",
+    "subject": "[skip ci] Ignore the OS root when detecting enclosing tool layouts",
+    "integrated_into_base": false,
+    "commits_not_in_base": 254,
+    "diffstat": "40 files changed, 6305 insertions(+)",
+    "paths_sample": [
+     "4",
+     "65",
+     "66",
+     "44",
+     "14",
+     "5",
+     "15",
+     "23"
+    ],
+    "themes": [
+     "BUILD/QA"
+    ]
+   },
+   {
+    "ref": "drive-bundle/archive/9c9fd573915969286eec1ffbdbcbdca31d186825",
+    "sha": "9c9fd5739159",
+    "full_sha": "9c9fd573915969286eec1ffbdbcbdca31d186825",
+    "date": "2026-12-21",
+    "subject": "test(map): require a Layers source transition after pilot mount [skip ci]",
+    "integrated_into_base": false,
+    "commits_not_in_base": 89,
+    "diffstat": "39 files changed, 4948 insertions(+)",
+    "paths_sample": [
+     "4",
+     "143",
+     "35",
+     "29",
+     "14",
+     "5",
+     "15",
+     "23"
+    ],
+    "themes": [
+     "BUILD/QA",
+     "MAPS"
+    ]
+   },
+   {
+    "ref": "drive-bundle/archive/b41d73edb987388390433d9aa58a1578f813e17e",
+    "sha": "b41d73edb987",
+    "full_sha": "b41d73edb987388390433d9aa58a1578f813e17e",
+    "date": "2026-12-20",
+    "subject": "test(map): distinguish bundled Chukotka source in Layers from child credit",
+    "integrated_into_base": false,
+    "commits_not_in_base": 88,
+    "diffstat": "39 files changed, 4921 insertions(+)",
+    "paths_sample": [
+     "4",
+     "116",
+     "35",
+     "29",
+     "14",
+     "5",
+     "15",
+     "23"
+    ],
+    "themes": [
+     "MAPS"
+    ]
+   },
+   {
+    "ref": "drive-bundle/archive/1336e0b3861dcc2f5f897d197ea88cc4f29aa302",
+    "sha": "1336e0b3861d",
+    "full_sha": "1336e0b3861dcc2f5f897d197ea88cc4f29aa302",
+    "date": "2026-12-21",
+    "subject": "test(weather): pair retry scheduler arms with the same foreground fixture [skip ci]",
+    "integrated_into_base": false,
+    "commits_not_in_base": 9,
+    "diffstat": "7 files changed, 1036 insertions(+), 27 deletions(-)",
+    "paths_sample": [
+     "29",
+     "155",
+     "47",
+     "233",
+     "180",
+     "213",
+     "206"
+    ],
+    "themes": [
+     "BUILD/QA",
+     "PLATFORM",
+     "WEATHER"
+    ]
+   },
+   {
+    "ref": "drive-bundle/archive/dde6ff00e80328e25f48572925b96ca49f4e8649",
+    "sha": "dde6ff00e803",
+    "full_sha": "dde6ff00e80328e25f48572925b96ca49f4e8649",
+    "date": "2026-12-20",
+    "subject": "Reuse user questions as drafts without replaying assistant output [skip ci]",
+    "integrated_into_base": false,
+    "commits_not_in_base": 9,
+    "diffstat": "8 files changed, 343 insertions(+), 6 deletions(-)",
+    "paths_sample": [
+     "12",
+     "65",
+     "116",
+     "19",
+     "19",
+     "20",
+     "66",
+     "32"
+    ],
+    "themes": [
+     "BUILD/QA"
+    ]
+   },
+   {
+    "ref": "drive-bundle/archive/4bc1b52cee7d68f2e77ca6cb48f7c1be3b2a5f6d",
+    "sha": "4bc1b52cee7d",
+    "full_sha": "4bc1b52cee7d68f2e77ca6cb48f7c1be3b2a5f6d",
+    "date": "2026-12-21",
+    "subject": "test(weather): observe retry-handler enqueue without draining the main queue [skip ci]",
+    "integrated_into_base": false,
+    "commits_not_in_base": 8,
+    "diffstat": "7 files changed, 874 insertions(+), 27 deletions(-)",
+    "paths_sample": [
+     "29",
+     "155",
+     "47",
+     "233",
+     "131",
+     "206",
+     "100"
+    ],
+    "themes": [
+     "BUILD/QA",
+     "WEATHER"
+    ]
+   },
+   {
+    "ref": "drive-bundle/archive/d79a639f8e7bb4bca06959862583121a94233635",
+    "sha": "d79a639f8e7b",
+    "full_sha": "d79a639f8e7bb4bca06959862583121a94233635",
+    "date": "2026-12-21",
+    "subject": "test(weather): distinguish retry registration and due-main work in a separate foreground case [skip ci]",
+    "integrated_into_base": false,
+    "commits_not_in_base": 8,
+    "diffstat": "6 files changed, 823 insertions(+), 27 deletions(-)",
+    "paths_sample": [
+     "29",
+     "155",
+     "47",
+     "233",
+     "180",
+     "206"
+    ],
+    "themes": [
+     "BUILD/QA",
+     "PLATFORM",
+     "WEATHER"
+    ]
+   },
+   {
+    "ref": "drive-bundle/archive/45840cf6eaa222f0a5fe6b6df4a0910e397c6751",
+    "sha": "45840cf6eaa2",
+    "full_sha": "45840cf6eaa222f0a5fe6b6df4a0910e397c6751",
+    "date": "2026-12-21",
+    "subject": "test(weather): locate first stopped-request regression stage without changing its schedule [skip ci]",
+    "integrated_into_base": false,
+    "commits_not_in_base": 7,
+    "diffstat": "5 files changed, 643 insertions(+), 27 deletions(-)",
+    "paths_sample": [
+     "29",
+     "155",
+     "47",
+     "233",
+     "206"
+    ],
+    "themes": [
+     "BUILD/QA",
+     "WEATHER"
+    ]
+   },
+   {
+    "ref": "drive-bundle/archive/64ac01ad7565277f402401c3970fe4b6f32f7667",
+    "sha": "64ac01ad7565",
+    "full_sha": "64ac01ad7565277f402401c3970fe4b6f32f7667",
+    "date": "2026-12-21",
+    "subject": "fix(weather): reconcile GPS selection from the latest published weather snapshot",
+    "integrated_into_base": false,
+    "commits_not_in_base": 7,
+    "diffstat": "7 files changed, 1021 insertions(+), 20 deletions(-)",
+    "paths_sample": [
+     "79",
+     "96",
+     "203",
+     "146",
+     "129",
+     "245",
+     "143"
+    ],
+    "themes": [
+     "BUILD/QA",
+     "WEATHER"
+    ]
+   },
+   {
+    "ref": "drive-bundle/archive/25464ec2ac7cec62eaa801438c057ddb9777c01d",
+    "sha": "25464ec2ac7c",
+    "full_sha": "25464ec2ac7cec62eaa801438c057ddb9777c01d",
+    "date": "2026-12-20",
+    "subject": "Control for unchanged permissions in synthetic AI history test [skip ci]",
+    "integrated_into_base": false,
+    "commits_not_in_base": 7,
+    "diffstat": "6 files changed, 287 insertions(+), 1 deletion(-)",
+    "paths_sample": [
+     "65",
+     "87",
+     "19",
+     "19",
+     "66",
+     "32"
+    ],
+    "themes": [
+     "BUILD/QA",
+     "PLATFORM"
+    ]
+   },
+   {
+    "ref": "drive-bundle/archive/3c2199921c6fed527d9259fead38e749ecca52e5",
+    "sha": "3c2199921c6f",
+    "full_sha": "3c2199921c6fed527d9259fead38e749ecca52e5",
+    "date": "2026-12-21",
+    "subject": "Trace first unconfirmed completed-outing edit test boundary without logging fixture data [skip ci]",
+    "integrated_into_base": false,
+    "commits_not_in_base": 6,
+    "diffstat": "3 files changed, 321 insertions(+)",
+    "paths_sample": [
+     "7",
+     "50",
+     "264"
+    ],
+    "themes": [
+     "BUILD/QA",
+     "JOURNAL/DATA"
+    ]
+   },
+   {
+    "ref": "drive-bundle/archive/ad7f57fbfd238db3b467ef88e19055bb7d9f8849",
+    "sha": "ad7f57fbfd23",
+    "full_sha": "ad7f57fbfd238db3b467ef88e19055bb7d9f8849",
+    "date": "2026-12-21",
+    "subject": "test(weather): witness a second unrelated favorite update during the GPS reload",
+    "integrated_into_base": false,
+    "commits_not_in_base": 6,
+    "diffstat": "7 files changed, 1014 insertions(+), 20 deletions(-)",
+    "paths_sample": [
+     "79",
+     "89",
+     "203",
+     "146",
+     "129",
+     "245",
+     "143"
+    ],
+    "themes": [
+     "WEATHER"
+    ]
+   }
+  ],
+  "OTHER": [
+   {
+    "ref": "archive/petro-weather-selection-partial-20261221",
+    "sha": "f2935ae41992",
+    "full_sha": "f2935ae4199281708fb838724a836806711fedbb",
+    "date": "2026-12-21",
+    "subject": "fix(weather): fence GPS ownership and storage admission across stop [skip ci]",
+    "integrated_into_base": false,
+    "commits_not_in_base": 6,
+    "diffstat": "5 files changed, 604 insertions(+), 27 deletions(-)",
+    "paths_sample": [
+     "29",
+     "155",
+     "47",
+     "233",
+     "167"
+    ],
+    "themes": [
+     "BUILD/QA",
+     "WEATHER"
+    ]
+   },
+   {
+    "ref": "reports/android-ultra-lab",
+    "sha": "4912c2eefe38",
+    "full_sha": "4912c2eefe383cc6ee8f1cb4cf3c65858238f42f",
+    "date": "2026-12-21",
+    "subject": "ci report 20261221T122932Z-50800448307-template [skip ci]",
+    "integrated_into_base": false,
+    "commits_not_in_base": 6,
+    "diffstat": "",
+    "paths_sample": [],
+    "themes": [
+     "BUILD/QA"
+    ]
+   },
+   {
+    "ref": "archive/petro-qwen-stream-host-20261221",
+    "sha": "4fe159ccaa44",
+    "full_sha": "4fe159ccaa4409c4cf6f6cfd677986d44e142967",
+    "date": "2026-12-21",
+    "subject": "test(ai): stage unwired Qwen decoded-chunk observation [skip ci]",
+    "integrated_into_base": false,
+    "commits_not_in_base": 1,
+    "diffstat": "4 files changed, 413 insertions(+)",
+    "paths_sample": [
+     "109",
+     "61",
+     "143",
+     "100"
+    ],
+    "themes": [
+     "BUILD/QA",
+     "LOCAL AI"
+    ]
+   },
+   {
+    "ref": "verification/dot-m5-bundled-map-cache-0bce43a9",
+    "sha": "8ac757b8b3e3",
+    "full_sha": "8ac757b8b3e37a135677389995ddbfa59801f5e2",
+    "date": "2026-12-20",
+    "subject": "test(map): verify bundled pilot credits and cache ownership [skip ci]",
+    "integrated_into_base": false,
+    "commits_not_in_base": 82,
+    "diffstat": "39 files changed, 4831 insertions(+)",
+    "paths_sample": [
+     "4",
+     "70",
+     "35",
+     "29",
+     "14",
+     "5",
+     "15",
+     "23"
+    ],
+    "themes": [
+     "BUILD/QA",
+     "MAPS"
+    ]
+   },
+   {
+    "ref": "test/weather-gps-held-receipt-h23-20261220",
+    "sha": "e885d0ab4c33",
+    "full_sha": "e885d0ab4c338970c1126538492e8351340d9c62",
+    "date": "2026-12-20",
+    "subject": "Add bounded synthetic Weather GPS commit-receipt regressions (test-only) [skip ci]",
+    "integrated_into_base": false,
+    "commits_not_in_base": 2,
+    "diffstat": "3 files changed, 280 insertions(+), 6 deletions(-)",
+    "paths_sample": [
+     "37",
+     "139",
+     "110"
+    ],
+    "themes": [
+     "BUILD/QA",
+     "WEATHER"
+    ]
+   },
+   {
+    "ref": "archives/f4381b82b8a2",
+    "sha": "dd608f1d5df9",
+    "full_sha": "dd608f1d5df9ff9ee84c910ecd9e3a9d43fe173c",
+    "date": "2026-12-20",
+    "subject": "Archive DALVETER sources at f4381b82b8a27752e88ea0ca16a4eecc31534218",
+    "integrated_into_base": false,
+    "commits_not_in_base": 1,
+    "diffstat": "",
+    "paths_sample": [],
+    "themes": [
+     "OTHER"
+    ]
+   },
+   {
+    "ref": "ops/dalveter-autonomy-3",
+    "sha": "69f8f7d17545",
+    "full_sha": "69f8f7d175452fc942d99943b75fcabda64c7235",
+    "date": "2026-12-18",
+    "subject": "docs: record 14:45 green Android gate and Arena CONNECT import",
+    "integrated_into_base": false,
+    "commits_not_in_base": 90,
+    "diffstat": "94 files changed, 2684 insertions(+)",
+    "paths_sample": [
+     "264",
+     "452",
+     "12",
+     "11",
+     "9",
+     "7",
+     "8",
+     "13"
+    ],
+    "themes": [
+     "OTHER"
+    ]
+   },
+   {
+    "ref": "pr/407",
+    "sha": "4ccb2a42c17b",
+    "full_sha": "4ccb2a42c17b4b8b74be85567b162aea5be40dc9",
+    "date": "2026-12-18",
+    "subject": "docs(backup): record real Android35 SAF cancellation and review PASS",
+    "integrated_into_base": false,
+    "commits_not_in_base": 14,
+    "diffstat": "3 files changed, 396 insertions(+)",
+    "paths_sample": [
+     "167",
+     "25",
+     "204"
+    ],
+    "themes": [
+     "DATA PROTECTION"
+    ]
+   },
+   {
+    "ref": "audit/android35-068-20261218",
+    "sha": "fe98e3391468",
+    "full_sha": "fe98e33914681f82d7e03cfbad0091f802b26ff6",
+    "date": "2026-12-18",
+    "subject": "docs: audit restore coordinator implementation boundary",
+    "integrated_into_base": false,
+    "commits_not_in_base": 8,
+    "diffstat": "8 files changed, 355 insertions(+)",
+    "paths_sample": [
+     "42",
+     "43",
+     "25",
+     "52",
+     "42",
+     "88",
+     "38",
+     "25"
+    ],
+    "themes": [
+     "DATA PROTECTION"
+    ]
+   },
+   {
+    "ref": "pr/408",
+    "sha": "a361db860047",
+    "full_sha": "a361db860047e712a334667571bd83d8bd6b225f",
+    "date": "2026-12-18",
+    "subject": "Record verified GPX device-host byte agreement and completed emulator gate",
+    "integrated_into_base": false,
+    "commits_not_in_base": 8,
+    "diffstat": "3 files changed, 518 insertions(+)",
+    "paths_sample": [
+     "151",
+     "23",
+     "344"
+    ],
+    "themes": [
+     "MAPS/GPS"
+    ]
+   }
+  ]
+ },
+ "unique_total": 1001,
+ "integrated_total": 102
+}
