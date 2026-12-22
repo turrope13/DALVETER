@@ -53,3 +53,12 @@ PASS 12/12, в том числе Robolectric API 34 — смена/сброс р
 - Новый флак задокументирован: `WeatherHeadlessScreenMatrixTest#missingDark100` ComposeTimeout (класс infra #6) — re-run `8674f6141` зелёный.
 - Тесты intelligence: RoutePlanner (арифметика/remaining/deadline), PackList (summary/update), InMemoryStore CAS, PersonalMemory (DISABLED/LIMIT/reset), MemoryCodec roundtrip, DialoguePolicy bounds.
 - CI-канал: receipt-ветка + gradle.log (SSH, без API rate limit).
+
+---
+## Обновление 2026-12-22 22:10Z (цикл 4 ST005, закрыт)
+- Эталон: `c166607de` GREEN **2072/0/0/1**, lint 0/33.
+- dalveter.intelligence: 0 → 78 тестов (IntelligencePlanningMemoryTest 40 + IntelligenceDialogueCatalogTest 38).
+- Всего за сессию: 1878 → 2072 (+194), 4 модуля-дыры закрыты (connect 47, armory 31, ai.engine 38, intelligence 78).
+- Флак WeatherHeadless ComposeTimeout ×2 → waitUntil 10s→20s (`c166607de`), условие не ослаблено.
+- Kotlin-уроки: constructor params need val; LocalModelInfo.estimatedWorkingMiB Int?; JUnit4 message-first; singleton set не мутируется.
+- Следующее: остаток intelligence (Telemetry/GeoContext/Expedition), dep-цепочки PLANNED, §19.
