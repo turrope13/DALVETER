@@ -83,9 +83,15 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
@@ -185,6 +191,7 @@ fun WeatherScreen(
     val gpsSelection = remember(repository) { AtomicReference(Any()) }
     fun supersedeGpsSelection() { gpsSelection.set(Any()) }
     DisposableEffect(gpsSelection) { onDispose { supersedeGpsSelection() } }
+    var gpsJob by remember { mutableStateOf<Job?>(null) }
     var permissionDenied by remember { mutableStateOf(false) }
     var menuOpen by remember { mutableStateOf(false) }
 
@@ -314,24 +321,38 @@ fun WeatherScreen(
     }
     val selectedOuting = outings.singleOrNull { it.id == outingFilter }
     val selectedPlan = plans.singleOrNull { it.id == planFilter }
+    val gpsLifecycle = LocalLifecycleOwner.current.lifecycle
+    DisposableEffect(gpsLifecycle) {
+        val observer = LifecycleEventObserver { _, event ->
+            // The one-shot request never follows the Activity into the background or restarts on resume.
+            if (event == Lifecycle.Event.ON_STOP) gpsJob?.cancel()
+        }
+        gpsLifecycle.addObserver(observer)
+        onDispose {
+            gpsLifecycle.removeObserver(observer)
+            gpsJob?.cancel()
+        }
+    }
     fun requestGpsPlace() {
-        if (gpsRequesting) return
+        if (gpsRequesting || !gpsLifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) return
         val selection = gpsSelection.get()
         val requestedAt = System.currentTimeMillis()
         val expectedHead = snapshot?.locations?.firstOrNull()?.let { it.id to it.lastUsedAt }
         gpsRequesting = true
         gpsError = null
-        scope.launch {
+        gpsJob = scope.launch(start = CoroutineStart.UNDISPATCHED) {
             try {
                 val fix = withTimeoutOrNull(30_000L) { GpsLocationProvider(context).requestSingleFix() }
                     ?: error("Не удалось получить новую GPS-позицию за 30 секунд.")
                 require(GpsFixPolicy.isAcceptableAccuracy(fix.accuracy)) { "Точность GPS недостаточна. Место не сохранено." }
+                if (!gpsLifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) return@launch
                 val beforeWrite = snapshot
                 gpsWritingPlaceId = beforeWrite?.locations?.singleOrNull {
                     it.mapPlaceId == null && it.latitude == weatherGpsCoordinate(fix.latitude) &&
                         it.longitude == weatherGpsCoordinate(fix.longitude)
                 }?.id
                 val write = withContext(Dispatchers.IO) {
+                    ensureActive()
                     repository.saveGpsFix(fix.latitude, fix.longitude, requestedAt, expectedHead) {
                         gpsSelection.get() === selection
                     }
