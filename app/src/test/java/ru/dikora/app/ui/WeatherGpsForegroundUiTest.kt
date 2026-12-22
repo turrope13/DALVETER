@@ -104,6 +104,9 @@ class WeatherGpsForegroundUiTest {
         val fixNanos = SystemClock.elapsedRealtimeNanos()
         gps.simulateLocation(syntheticFix(0.0, -31.0))
         val deliveredNanos = SystemClock.elapsedRealtimeNanos()
+        // Mirror cycle 1: shadow delivery posts through an executor; drain the main looper
+        // before waiting on the write, exactly as the stopped-activity cycle does.
+        shadowOf(Looper.getMainLooper()).idle()
         try {
             compose.waitUntil(10_000L) { writes.get() >= 1 }
         } catch (original: androidx.compose.ui.test.ComposeTimeoutException) {
