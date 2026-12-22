@@ -98,15 +98,35 @@ class WeatherGpsForegroundUiTest {
         assertTrue("Resume must not restart GPS", gps.getLocationUpdateListeners(GPS_PROVIDER).isEmpty())
         assertEquals(0, writes.get())
 
+        val requestNanos = SystemClock.elapsedRealtimeNanos()
         request()
         compose.waitUntil(10_000L) { gps.getLocationUpdateListeners(GPS_PROVIDER).size == 1 }
+        val fixNanos = SystemClock.elapsedRealtimeNanos()
         gps.simulateLocation(syntheticFix(0.0, -31.0))
+        val deliveredNanos = SystemClock.elapsedRealtimeNanos()
         try {
             compose.waitUntil(10_000L) { writes.get() >= 1 }
         } catch (original: androidx.compose.ui.test.ComposeTimeoutException) {
             runCatching {
                 println("GPS-PROBE writes=${writes.get()} locations=${state.get().locations.size} " +
-                    "listeners=${gps.getLocationUpdateListeners(GPS_PROVIDER).size} lifecycle=${scenario.state}")
+                    "listeners=${gps.getLocationUpdateListeners(GPS_PROVIDER).size} lifecycle=${scenario.state} " +
+                    "requestNanos=$requestNanos fixNanos=$fixNanos deliveredNanos=$deliveredNanos " +
+                    "fixMinusRequest=${fixNanos - requestNanos} deliveredMinusFix=${deliveredNanos - fixNanos}")
+                val controlReceived = AtomicInteger()
+                val locationManager = compose.activity.application.getSystemService(Context.LOCATION_SERVICE) as android.location.LocationManager
+                val controlListener = object : android.location.LocationListener {
+                    override fun onLocationChanged(location: android.location.Location) { controlReceived.incrementAndGet() }
+                    @Deprecated("Required for the API 26 LocationListener contract")
+                    override fun onStatusChanged(provider: String?, status: Int, extras: android.os.Bundle?) = Unit
+                    override fun onProviderEnabled(provider: String) = Unit
+                    override fun onProviderDisabled(provider: String) = Unit
+                }
+                locationManager.requestLocationUpdates(GPS_PROVIDER, 0L, 0f, controlListener, android.os.Looper.getMainLooper())
+                gps.simulateLocation(syntheticFix(0.0, -32.0))
+                shadowOf(android.os.Looper.getMainLooper()).idle()
+                println("GPS-PROBE controlReceived=${controlReceived.get()} " +
+                    "listenersAfterControl=${gps.getLocationUpdateListeners(GPS_PROVIDER).size} writesAfterControl=${writes.get()}")
+                locationManager.removeUpdates(controlListener)
                 println("GPS-PROBE tree: " + compose.onRoot().printToString(30))
             }.onFailure { original.addSuppressed(it) }
             throw original

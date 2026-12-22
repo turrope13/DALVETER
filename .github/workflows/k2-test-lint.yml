@@ -117,8 +117,9 @@ jobs:
               for l in glines:
                   if any(k in l for k in keys):
                       lc = _re.sub(r'SemanticsConfiguration@[0-9a-f]+\{[^}]*\}', 'Cfg{...}', l)
-                      marks.append(lc[:700])
-                      cap = 40 if 'MAP-' in l else cap
+                      limit = 1600 if 'Text overflow' in l or 'GPS-PROBE' in l else 700
+                      marks.append(lc[:limit])
+                      cap = 40 if ('MAP-' in l or 'GPS-PROBE' in l) else cap
                   elif cap > 0:
                       marks.append(l[:300])
                       cap -= 1
