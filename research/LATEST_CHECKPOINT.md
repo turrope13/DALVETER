@@ -28,3 +28,11 @@ PASS 12/12, в том числе Robolectric API 34 — смена/сброс р
 - 6bb8982, dv_check --continue :app:testDebugUnitTest :app:lintDebug — полный запуск без разделения классов не зелёный. На момент среза минимум 19 неуспешных тестов, Lint не подтверждён. Воспроизведены отдельно AiAssistantDraftUiTest.restoresSeparateDraftsAndClearsOnlyTheSentDraft (строка 148, после отправки остался черновик) и StarterBasemapOverviewUiTest (строка 61, поле поиска не появилось). Есть сбои WeatherExplicitRecheckUiTest, WeatherMapRefreshUiTest, WeatherHeadlessScreenMatrixTest и AppNotIdle в тестах маршрутов.
 - e9bfb90 · после двух сбоев KnowledgeSearchPanelBackTest поле поиска закрывается с фильтрами. Отдельная компиляция KnowledgeScreen.kt Kotlin/Compose 2.0.21 с собранными классами и JUnitCore Robolectric API 34 — 2/2. Для повтора dv_check :app:testDebugUnitTest --tests '*KnowledgeSearchPanelBackTest'.
 - Следующий шаг — проверить доступность кнопки отправки после восстановления двух черновиков, затем поиск на карте и состояние источника погоды в acceptancepilot. Повторять регресс с разбиением из .github/workflows/*super-lab*. Проверка на одном Android-кандидате, модель, реальный запрос, перезапуск, крупный шрифт и TalkBack остаются открыты. Архив исходников не является релизом.
+
+---
+## Обновление 2026-12-22 19:00Z (цикл 2 ST005)
+- Рабочая ветка `arena/ci-prod-003` = `d6d88b21b` (GREEN 1878/0/0/1, lint 0/33, receipt подтверждён).
+- Закрыто: IconDensities (4 PNG hdpi), test:core 1.7.0 (GREEN), ANR-аудит §6 VERIFIED, flake #3 re-run, CI gradle.log-диагностика.
+- Откат: room 2.8.5 (KSP-цепочка, PLANNED вместе с kotlin/ksp/compose/AGP).
+- Мониторинг: GitHub API rate-limited до ~20:42Z → SSH receipt-ветка.
+- Отчёт: research/reports/2026-12-22_ST005_CYCLE2_REPORT.md
