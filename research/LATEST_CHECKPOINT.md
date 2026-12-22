@@ -70,3 +70,10 @@ PASS 12/12, в том числе Robolectric API 34 — смена/сброс р
 - Рецидив флака #3 BundledLayers — прошёл в `5d3200d49` (re-run не понадобился отдельно).
 - Уроки: Observation запрещает отрицательные таймстемпы (нужен null); DeviceTelemetry требует ≥1 наблюдения; interrupt-флаг сбрасывать в finally.
 - intelligence остаток без тестов: Expedition, Execution, Integration, AdaptivePlanning, Scenario, EquipmentContext, Presentation, Briefing, Dialogue (углублённо).
+
+---
+## Обновление 2026-12-22 22:55Z (цикл 6 ST005)
+- Эталон: `c1b0dd47d` GREEN **2126/0/0/1**, lint 0/33 (+248 к старту 1878).
+- `IntelligenceExecutionGateTest.kt` — 21 тест: presentation labels/cards, AssistantScreenGate (совместимость тикетов/scope/closed), IntelligenceRuntime lifecycle (DELIVERED/SUPERSEDED/FAILED), DialogueReview clock states (MISSING/UNKNOWN_TIME/FUTURE/STALE/CURRENT), QuickAction mapping, IntegrationSettings bounds.
+- Урок: cleanup() требует ScreenState.Closed — close() перед cleanup().
+- intelligence остаток: Expedition, AdaptivePlanning, Scenario, EquipmentContext, Briefing.
