@@ -91,7 +91,8 @@ class IntelligenceTelemetryGeoTest {
 
     @Test
     fun geoAssessClassifiesClockAndAccuracyStates() {
-        assertEquals(GeoState.UNKNOWN_TIME, GeoAdvisor.assess(route, freshFix(0.0, 0.05, at = -1).copy(observedEpochSeconds = null), now).state)
+        val noTime = Observation(GeoFix(GeoPoint(0.0, 0.05), 5.0), "gps", null)
+        assertEquals(GeoState.UNKNOWN_TIME, GeoAdvisor.assess(route, noTime, now).state)
         val stale = freshFix(0.0, 0.05, at = now - 600)
         assertEquals(GeoState.STALE, GeoAdvisor.assess(route, stale, now).state)
         val future = freshFix(0.0, 0.05, at = now + 60)
@@ -265,7 +266,8 @@ class IntelligenceTelemetryGeoTest {
         val a = DeviceTelemetry("d1", position = pos(0.0, 0.0))
         val b = DeviceTelemetry("d2", position = pos(0.0, 0.001))
         assertEquals(MotionState.DIFFERENT_DEVICE, MotionAdvisor.compare(a, b, now).state)
-        assertEquals(MotionState.INSUFFICIENT, MotionAdvisor.compare(a, a.copy(position = null), now).state)
+        val noPosition = a.copy(position = null, battery = Observation(80, "src", now - 5))
+        assertEquals(MotionState.INSUFFICIENT, MotionAdvisor.compare(a, noPosition, now).state)
     }
 
     @Test
