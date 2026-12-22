@@ -1,0 +1,26 @@
+// Arena Super Lab external test runner policy (outside repository; never weakens assertions).
+def roboDir = System.getenv('DV_ROBOLECTRIC_DIR')
+allprojects { p ->
+    p.tasks.withType(Test).configureEach { t ->
+        t.maxParallelForks = 1
+        t.forkEvery = 32L
+        t.maxHeapSize = '512m'
+        t.minHeapSize = '64m'
+        t.ignoreFailures = false
+        t.failFast = false
+        if (roboDir) {
+            t.systemProperty('robolectric.dependency.dir', roboDir)
+        }
+    }
+}
+// Exact packaging guard copied from project gradle/verify-no-packaging.init.gradle.
+gradle.taskGraph.whenReady { graph ->
+    def packagingTasks = graph.allTasks.findAll { task ->
+        task.name ==~ /(?i)assemble.*/ ||
+            task.class.name ==~ /.*(PackageAndroidArtifact|PackageApplication|PackageBundleTask|FinalizeBundleTask).*/ ||
+            task.name ==~ /(?i)(package(debug|release)(androidtest)?|bundle(debug|release)|sign(debug|release)bundle)/
+    }
+    if (!packagingTasks.isEmpty()) {
+        throw new GradleException("ARENA_NO_PACKAGE_GUARD blocked tasks: ${packagingTasks*.path}")
+    }
+}
