@@ -87,6 +87,7 @@ import ru.dikora.app.data.PlaceCategory
 import ru.dikora.app.data.PlaceEntry
 import ru.dikora.app.data.gear.GearItem
 import ru.dikora.app.data.gear.readGearCare
+import ru.dikora.app.data.gear.readGearKitItemIds
 import ru.dikora.app.data.gear.GearKit
 import ru.dikora.app.data.gear.GearCategory
 import ru.dikora.app.data.gear.GearDirection
@@ -1077,16 +1078,10 @@ class BackupArchiveManager(private val context: Context) {
                     val incomingKits = mutableListOf<GearKit>()
                     for (k in 0 until kitsArr.length()) {
                         val ko = kitsArr.optJSONObject(k) ?: continue
+                        val itemIds = ko.readGearKitItemIds()
                         val id = ko.optString("id").takeIf(String::isNotBlank) ?: continue
                         val name = ko.optString("name")
                         val isBuiltIn = ko.optBoolean("isBuiltIn", false)
-                        val itemIds = mutableListOf<String>()
-                        val itemIdsArr = ko.optJSONArray("itemIds")
-                        if (itemIdsArr != null) {
-                            for (ii in 0 until itemIdsArr.length()) {
-                                itemIds.add(itemIdsArr.optString(ii))
-                            }
-                        }
                         incomingKits.add(GearKit(id, name, itemIds, isBuiltIn))
                     }
 
