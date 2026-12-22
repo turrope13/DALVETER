@@ -95,6 +95,26 @@ jobs:
               print(f"- lintDebug: {os.path.basename(lint[0])} errors≈{m.group(1) if m else '?'} warnings≈{n.group(1) if n else '?'}")
           else:
               print('- lintDebug: report NOT FOUND')
+          lx = sorted(glob.glob('app/build/reports/lint-results*.xml'))
+          if lx:
+              try:
+                  issues = ET.parse(lx[0]).getroot().findall('issue')
+                  err = sum(1 for i in issues if i.get('severity') == 'Error')
+                  wan = sum(1 for i in issues if i.get('severity') == 'Warning')
+                  print(f"- lintDebug XML: errors={err} warnings={wan} ({os.path.basename(lx[0])})")
+                  for i in issues:
+                      if i.get('severity') == 'Error':
+                          print(f"  - LINT-ERROR {i.get('id')} {i.get('location', {}).get('file', '') if isinstance(i.get('location'), dict) else ''} :: {(i.get('message') or '')[:160]}")
+              except Exception as ex:
+                  print(f"- lint XML parse failed: {ex}")
+          gp = 'receipts/gradle.log'
+          if os.path.isfile(gp):
+              glines = open(gp, encoding='utf-8', errors='ignore').read().splitlines()
+              marks = [l for l in glines if any(k in l for k in ('MAP-FIXTURE', 'MAP-POINTER', 'AssertionError', ' FAILED', 'ComposeTimeoutException'))]
+              if marks:
+                  print(f"- gradle.log markers ({len(marks)}), last {min(len(marks),50)}:")
+                  for l in marks[-50:]:
+                      print(f"  {l[:280]}")
           gradle_log = 'receipts/gradle.log'
           if os.path.isfile(gradle_log):
               tail = open(gradle_log, encoding='utf-8', errors='ignore').read()[-1500:]
