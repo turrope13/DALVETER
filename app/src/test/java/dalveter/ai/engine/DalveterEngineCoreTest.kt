@@ -7,6 +7,7 @@ import java.nio.ByteOrder
 import java.util.concurrent.CancellationException
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.fail
 import org.junit.Assert.assertNotSame
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -153,7 +154,12 @@ class DalveterEngineCoreTest {
         )
         for (candidate in incomplete) {
             val route = ModelRouter(listOf(candidate)).select(Request(Capability.TEXT), roomy)
-            assertEquals("must reject $candidate", "no_verified_compatible_model", (route as Route.Unavailable).reason)
+            val reason = when (route) {
+                is Route.KnowledgeOnly -> route.reason
+                is Route.Unavailable -> route.reason
+                is Route.Local -> fail("unverified model must not route locally: $candidate")
+            }
+            assertEquals("no_verified_compatible_model", reason)
         }
         assertEquals(Route.Local("m1"), ModelRouter(listOf(base)).select(Request(Capability.TEXT), roomy))
     }
@@ -376,14 +382,15 @@ class DalveterEngineCoreTest {
 
     @Test
     fun catalogReturnsDefensiveCopies() {
-        val a = artifact(id = "m1")
+        // Multi-element capability set so to() yields a mutable LinkedHashSet under the hood.
+        val a = artifact(id = "m1").copy(capabilities = setOf(Capability.TEXT, Capability.IMAGE))
         val catalog = VerifiedCatalog(listOf(a))
         val first = catalog.artifact("m1")!!
         val second = catalog.artifact("m1")!!
         assertNotSame(first, second) // defensive copy per lookup
         @Suppress("UNCHECKED_CAST")
         (first.capabilities as? MutableSet<Capability>)?.clear() // mutate only the returned copy
-        assertEquals(setOf(Capability.TEXT), catalog.artifact("m1")!!.capabilities)
+        assertEquals(setOf(Capability.TEXT, Capability.IMAGE), catalog.artifact("m1")!!.capabilities)
         assertNull(catalog.artifact("missing"))
     }
 
