@@ -45,3 +45,11 @@ PASS 12/12, в том числе Robolectric API 34 — смена/сброс р
 - Lint: 0/33 (остаток ACCEPTED/PLANNED — см. cycle-2 report).
 - P0 §6: `research/ST005_P0_AUDIT.md` 13/14 VERIFIED, ИИ NOT_RUN.
 - Следующее: `dalveter.intelligence` (24 файла, 0 тестов); dep-цепочки PLANNED.
+
+---
+## Обновление 2026-12-22 21:00Z (цикл 4 ST005)
+- Эталон: `8674f6141` GREEN **2034/0/0/1**, lint 0/33 (с 1878 → +156 тестов за циклы 3–4).
+- 4 модуля-дыры P1 §7 закрыты: data/connect 47, data/armory 31, dalveter.ai.engine 38, dalveter.intelligence 40 (`IntelligencePlanningMemoryTest.kt`).
+- Новый флак задокументирован: `WeatherHeadlessScreenMatrixTest#missingDark100` ComposeTimeout (класс infra #6) — re-run `8674f6141` зелёный.
+- Тесты intelligence: RoutePlanner (арифметика/remaining/deadline), PackList (summary/update), InMemoryStore CAS, PersonalMemory (DISABLED/LIMIT/reset), MemoryCodec roundtrip, DialoguePolicy bounds.
+- CI-канал: receipt-ветка + gradle.log (SSH, без API rate limit).
