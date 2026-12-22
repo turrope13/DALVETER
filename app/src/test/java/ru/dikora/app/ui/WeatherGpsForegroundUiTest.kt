@@ -106,8 +106,7 @@ class WeatherGpsForegroundUiTest {
         } catch (original: androidx.compose.ui.test.ComposeTimeoutException) {
             runCatching {
                 println("GPS-PROBE writes=${writes.get()} locations=${state.get().locations.size} " +
-                    "listeners=${gps.getLocationUpdateListeners(GPS_PROVIDER).size} " +
-                    "lifecycle=${scenario.state} lastKnown=${gps.getLastKnownLocation(GPS_PROVIDER)}")
+                    "listeners=${gps.getLocationUpdateListeners(GPS_PROVIDER).size} lifecycle=${scenario.state}")
                 println("GPS-PROBE tree: " + compose.onRoot().printToString(30))
             }.onFailure { original.addSuppressed(it) }
             throw original

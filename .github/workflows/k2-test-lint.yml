@@ -111,7 +111,7 @@ jobs:
           if os.path.isfile(gp):
               import re as _re
               glines = open(gp, encoding='utf-8', errors='ignore').read().splitlines()
-              keys = ('MAP-FIXTURE', 'MAP-POINTER', 'AssertionError', ' FAILED', 'ComposeTimeoutException', 'KEY_NOT_INSERTED', 'GPS-PROBE')
+              keys = ('MAP-FIXTURE', 'MAP-POINTER', 'AssertionError', ' FAILED', 'ComposeTimeoutException', 'KEY_NOT_INSERTED', 'GPS-PROBE', 'e: file:')
               marks = []
               cap = 0
               for l in glines:
