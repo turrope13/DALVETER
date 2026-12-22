@@ -1,0 +1,240 @@
+{
+  "schema": "dalveter.home-quick-functional-24.android-preview.v1",
+  "state": "design_only_not_wired",
+  "parentSvgCommit": "a3951cd36acb7da29e21818b98ab5ca69bcfde03",
+  "comparisonAppCommit": "336c1435ebecb49ac98e2deebbcd89581deea3c2",
+  "comparisonAppNotModified": true,
+  "dimensions": {
+    "intrinsicDp": [
+      24,
+      24
+    ],
+    "viewport": [
+      24,
+      24
+    ],
+    "stroke": "1.8 round cap, round join"
+  },
+  "neutralPaint": "#FF000000 foreground; #00000000 transparent fill; no XML tint, reference, theme or resource variants",
+  "sourceManifestSha256": "606c443638715f04ca1feb2dca6d052e6185699b0670040763eef377e18577e0",
+  "assets": {
+    "home-map.svg": {
+      "svgSha256": "67b91dda7792176fa5ef163965c39bd95c5fdc8a86e990612fcd85e3ef430332",
+      "xml": "dv_home_quick_map_24.xml",
+      "xmlSha256": "31ce8250aa7273308ec632cf14d06f3a78866cc579fca0d551ea93ef08c6112d",
+      "orderedPaths": 2
+    },
+    "home-weather.svg": {
+      "svgSha256": "cfe6f363a7417985a518c75e86ec40c61c2940267b17f8e2975abe3a35abddef",
+      "xml": "dv_home_quick_weather_24.xml",
+      "xmlSha256": "a851e3c88540eccad803e29b197178fb86600a0d85b1d7c88592c1773b51fd94",
+      "orderedPaths": 2
+    },
+    "home-expedition.svg": {
+      "svgSha256": "ef533879cebf0ba169389106c6acaef91371eb9046e2a5055314a7668fffbd12",
+      "xml": "dv_home_quick_expedition_24.xml",
+      "xmlSha256": "5c502394363c66760a732e6fbcf659a7d9bbcad6c9e53ec10f92c0677762004e",
+      "orderedPaths": 3
+    }
+  },
+  "rasterAcceptance": {
+    "renderer": "Inkscape renders the original SVG and an SVG projection of the strict VectorDrawable subset. The projection is not an Android renderer.",
+    "sizesPx": [
+      24,
+      48
+    ],
+    "variants": [
+      "light",
+      "dark"
+    ],
+    "maxAlphaDeltaPerPixel": 0,
+    "maxCompositeRgbDeltaPerChannel": 0,
+    "maxDifferingAlphaPixelFraction": 0,
+    "sameAlphaBounds": true,
+    "minimumTransparentEdgePx": 1,
+    "palette": "Use the exact colors in the pinned parent SVG manifest for the test only; no color resources added."
+  },
+  "noRuntime": "Android VectorDrawable inflation, Android renderer, Compose, Robolectric, device and TalkBack NOT RUN.",
+  "observedParity": {
+    "androidRuntime": "NOT_RUN",
+    "rasterPairs": 12,
+    "results": {
+      "dv_home_quick_expedition_24.xml": [
+        {
+          "alphaBounds": [
+            2,
+            3,
+            22,
+            21
+          ],
+          "alphaChangedPixels": 0,
+          "maxAlphaDelta": 0,
+          "maxCompositeRgbDelta": 0,
+          "sizePx": 24,
+          "theme": "light"
+        },
+        {
+          "alphaBounds": [
+            4,
+            6,
+            44,
+            42
+          ],
+          "alphaChangedPixels": 0,
+          "maxAlphaDelta": 0,
+          "maxCompositeRgbDelta": 0,
+          "sizePx": 48,
+          "theme": "light"
+        },
+        {
+          "alphaBounds": [
+            2,
+            3,
+            22,
+            21
+          ],
+          "alphaChangedPixels": 0,
+          "maxAlphaDelta": 0,
+          "maxCompositeRgbDelta": 0,
+          "sizePx": 24,
+          "theme": "dark"
+        },
+        {
+          "alphaBounds": [
+            4,
+            6,
+            44,
+            42
+          ],
+          "alphaChangedPixels": 0,
+          "maxAlphaDelta": 0,
+          "maxCompositeRgbDelta": 0,
+          "sizePx": 48,
+          "theme": "dark"
+        }
+      ],
+      "dv_home_quick_map_24.xml": [
+        {
+          "alphaBounds": [
+            2,
+            3,
+            22,
+            21
+          ],
+          "alphaChangedPixels": 0,
+          "maxAlphaDelta": 0,
+          "maxCompositeRgbDelta": 0,
+          "sizePx": 24,
+          "theme": "light"
+        },
+        {
+          "alphaBounds": [
+            5,
+            6,
+            43,
+            42
+          ],
+          "alphaChangedPixels": 0,
+          "maxAlphaDelta": 0,
+          "maxCompositeRgbDelta": 0,
+          "sizePx": 48,
+          "theme": "light"
+        },
+        {
+          "alphaBounds": [
+            2,
+            3,
+            22,
+            21
+          ],
+          "alphaChangedPixels": 0,
+          "maxAlphaDelta": 0,
+          "maxCompositeRgbDelta": 0,
+          "sizePx": 24,
+          "theme": "dark"
+        },
+        {
+          "alphaBounds": [
+            5,
+            6,
+            43,
+            42
+          ],
+          "alphaChangedPixels": 0,
+          "maxAlphaDelta": 0,
+          "maxCompositeRgbDelta": 0,
+          "sizePx": 48,
+          "theme": "dark"
+        }
+      ],
+      "dv_home_quick_weather_24.xml": [
+        {
+          "alphaBounds": [
+            1,
+            1,
+            23,
+            21
+          ],
+          "alphaChangedPixels": 0,
+          "maxAlphaDelta": 0,
+          "maxCompositeRgbDelta": 0,
+          "sizePx": 24,
+          "theme": "light"
+        },
+        {
+          "alphaBounds": [
+            3,
+            2,
+            45,
+            41
+          ],
+          "alphaChangedPixels": 0,
+          "maxAlphaDelta": 0,
+          "maxCompositeRgbDelta": 0,
+          "sizePx": 48,
+          "theme": "light"
+        },
+        {
+          "alphaBounds": [
+            1,
+            1,
+            23,
+            21
+          ],
+          "alphaChangedPixels": 0,
+          "maxAlphaDelta": 0,
+          "maxCompositeRgbDelta": 0,
+          "sizePx": 24,
+          "theme": "dark"
+        },
+        {
+          "alphaBounds": [
+            3,
+            2,
+            45,
+            41
+          ],
+          "alphaChangedPixels": 0,
+          "maxAlphaDelta": 0,
+          "maxCompositeRgbDelta": 0,
+          "sizePx": 48,
+          "theme": "dark"
+        }
+      ]
+    },
+    "structurePassed": 3,
+    "renderer": "Inkscape 1.4 (e7c3feb100), Pillow 13.0.0"
+  },
+  "nextCompactVariantGate": {
+    "prerequisite": "Wait for the independent exact 20-case overlay outcome and get a separate opt-in compact variant in a new app candidate. No default/global rollout and no change to 336c1435.",
+    "policy": "Only the three Home primary actions: explicit candidate flag AND existing stackDikoraSection(measuredContentWidthDp, fontScale), using the existing helper rather than new breakpoints. Restore no defaults or preferences. The normal branch keeps the original 36dp WebP; Offline and other controls stay untouched.",
+    "tint": "Pass the existing MaterialTheme card tint to DalveterAssetIcon: emphasized Map uses onPrimaryContainer; Weather/Field use primary. Derive dark mode from DALVETER's existing theme control; do not infer it from the OS or add persisted state.",
+    "evidence": "Require candidate-only Robolectric Native at API 34 with real system 320×760dp/200% in each app theme: 24dp drawable identified and within its labeled action, 48dp minimum targets, one accessibility label per action, order Map→Weather→Field→Offline, existing exact actions and Back selection unchanged. Capture Android-rendered matching mask/contrast with a flat backdrop. Normal-width control at w432dp/100% with measured content width ≥360dp retains the original WebP; the same w320dp/200% with the option off retains its previous implementation.",
+    "stopRule": "Do not enable by default until the exact paired runtime tests pass and actual device dark/light readability, touch, and TalkBack are checked. Inkscape parity is not Android acceptance.",
+    "policySource": "https://github.com/turrope13/DALVETER/blob/336c1435ebecb49ac98e2deebbcd89581deea3c2/app/src/main/java/ru/dikora/app/ui/theme/DikoraContainerPolicy.kt#L4-L5",
+    "tintSource": "https://github.com/turrope13/DALVETER/blob/336c1435ebecb49ac98e2deebbcd89581deea3c2/app/src/main/java/ru/dikora/app/ui/theme/DalveterAssetIcon.kt#L11-L15"
+  },
+  "references": {
+    "vectorDrawable": "https://developer.android.com/reference/android/graphics/drawable/VectorDrawable"
+  }
+}

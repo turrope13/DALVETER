@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-labelledby="expedition-title expedition-desc">
+  <title id="expedition-title">Полевой режим</title>
+  <desc id="expedition-desc">Флажок на гребне как знак полевых инструментов, не состояние трека.</desc>
+  <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7.7 16.2v-12"/>
+    <path d="M7.7 4.2l8.4 3.5-8.4 3.55Z" fill="currentColor"/>
+    <path d="M3.3 20.1l4.4-3.9 4.15 2.6 3.35-2.15 5.45 3.45"/>
+  </g>
+</svg>
