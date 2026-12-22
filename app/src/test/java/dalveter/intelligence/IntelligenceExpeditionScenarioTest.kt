@@ -64,7 +64,8 @@ class IntelligenceExpeditionScenarioTest {
         )
         // demand 50 Wh, device battery covers it → external 0; deliverable 100
         assertEquals(BudgetState.MEETS_INPUT_PLAN, covered.state)
-        assertEquals(0.0, covered.devices.single().demandWh!!, 1e-9)
+        assertEquals(50.0, covered.devices.single().demandWh!!, 1e-9) // watts * hours
+        assertEquals(0.0, covered.devices.single().externalWh!!, 1e-9) // battery covers demand
         assertEquals(0.0, covered.knownExternalWh, 1e-9)
         assertEquals(100.0, covered.deliverableWh!!, 1e-9)
 
