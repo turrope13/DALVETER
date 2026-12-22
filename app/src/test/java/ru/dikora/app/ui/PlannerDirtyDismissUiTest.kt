@@ -62,7 +62,9 @@ class PlannerDirtyDismissUiTest {
     private fun editor() {
         DikoraTheme(darkTheme = false) {
             PlannerPlanEditorDialog(initial = null, places = emptyList(), kits = emptyList(),
-                gearCatalogReady = true, initialStatus = PlannerStatus.DRAFT, saving = false, saveError = null,
+                gearCatalogReady = true, initialStatus = PlannerStatus.DRAFT,
+                draftScope = plannerDraftScopeKey(null, "dirty-dismiss-test"),
+                saving = false, saveError = null,
                 onDismiss = { dismisses++ }, onSave = { saves++ })
         }
     }
