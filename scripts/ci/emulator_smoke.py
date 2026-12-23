@@ -102,6 +102,44 @@ def knowledge_destination(root):
         for marker in ("База знаний", "Определитель по признакам"))
 
 
+def knowledge_search_panel(root):
+    texts = labels(root)
+    return not home(root) and all(any(marker in text for text in texts)
+        for marker in ("Поиск и фильтры", "Поиск по энциклопедии"))
+
+
+def knowledge_identifier(root):
+    texts = labels(root)
+    return not home(root) and all(any(marker in text for text in texts)
+        for marker in ("Определитель", "а не подтверждённое определение вида",
+                       "Фильтры поиска"))
+
+
+def app_failure_events(log):
+    """Match Android ActivityManager events by process field, not by message text."""
+    pattern = re.compile(
+        r"\bam_(?:crash|anr)\s*(?:\([^)]*\))?\s*:\s*"
+        r"\[\s*-?\d+\s*,\s*\d+\s*,\s*([^,\]]+)"
+    )
+    failures = []
+    for line in log.splitlines():
+        event = pattern.search(line)
+        if event:
+            process = event.group(1).strip()
+            if process == PACKAGE or process.startswith(PACKAGE + ":"):
+                failures.append(line)
+    return failures
+
+
+def verify_app_health():
+    raw = adb("logcat", "-b", "events", "-d", "-v", "brief",
+              "-s", "am_crash:I", "am_anr:I", timeout=30)
+    (OUT / "activity-manager-events.txt").write_bytes(raw)
+    failures = app_failure_events(raw.decode("utf-8", errors="replace"))
+    if failures:
+        raise AssertionError("Android crash/ANR events: " + repr(failures[:5]))
+
+
 def navigate_home():
     adb("shell", "am", "force-stop", PACKAGE)
     launch()
@@ -178,6 +216,23 @@ def main():
         tap("Знания")
         check("12-offline-knowledge", wait_for(knowledge_destination, context="12-offline-knowledge"))
         check("13-offline-return-home", navigate_home())
+        # Exercise the actual catalogue controls after network radios are disabled.
+        tap("Знания")
+        wait_for(knowledge_destination)
+        tap("Поиск и фильтры")
+        check("14-offline-search-panel", wait_for(knowledge_search_panel, context="14-offline-search-panel"))
+        tap("Поиск и фильтры")
+        check("15-offline-search-closed", wait_for(
+            lambda root: knowledge_destination(root) and not knowledge_search_panel(root),
+            context="15-offline-search-closed"))
+        tap("Определитель по признакам")
+        check("16-offline-identifier-warning", wait_for(knowledge_identifier, context="16-offline-identifier-warning"))
+        adb("shell", "input", "keyevent", "4")
+        check("17-offline-identifier-dismissed", wait_for(knowledge_destination, context="17-offline-identifier-dismissed"))
+        verify_app_health()
+        results["18-no-app-crash-or-anr-events"] = "PASS"
+        (OUT / "smoke.json").write_text(json.dumps(results, indent=2))
+        print("PASS 18-no-app-crash-or-anr-events", flush=True)
     except Exception as exc:
         results["failure"] = str(exc)
         (OUT / "smoke.json").write_text(json.dumps(results, indent=2))

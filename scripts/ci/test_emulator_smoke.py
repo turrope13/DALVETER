@@ -1,6 +1,6 @@
 import unittest
 import xml.etree.ElementTree as ET
-from emulator_smoke import point, labels, home, theme, has_destination, knowledge_destination
+from emulator_smoke import point, labels, home, theme, has_destination, knowledge_destination, knowledge_search_panel, knowledge_identifier, app_failure_events
 
 def tree(body):
     return ET.fromstring("<hierarchy>" + body + "</hierarchy>")
@@ -43,6 +43,29 @@ class SmokeSelectorTests(unittest.TestCase):
         self.assertFalse(knowledge_destination(screen("База знаний")))
         self.assertFalse(knowledge_destination(screen("База знаний", "Определитель по признакам", package="android")))
         self.assertFalse(knowledge_destination(screen("Куда сегодня?", "Главная", "Профиль", "База знаний", "Определитель по признакам")))
+
+
+class SmokeKnowledgePanelTests(unittest.TestCase):
+    def screen(self, *texts, package="ru.dikora.app"):
+        body = "".join(f'<node package="{package}" text="{text}"/>' for text in texts)
+        return ET.fromstring(f"<hierarchy>{body}</hierarchy>")
+
+    def test_search_panel_requires_both_labels(self):
+        self.assertTrue(knowledge_search_panel(self.screen("Поиск и фильтры", "Поиск по энциклопедии")))
+        self.assertFalse(knowledge_search_panel(self.screen("Поиск и фильтры")))
+        self.assertFalse(knowledge_search_panel(self.screen("Поиск по энциклопедии")))
+        self.assertFalse(knowledge_search_panel(self.screen("Куда сегодня?", "Главная", "Профиль", "Поиск и фильтры", "Поиск по энциклопедии")))
+
+    def test_identifier_requires_warning_labels(self):
+        self.assertTrue(knowledge_identifier(self.screen("Определитель", "а не подтверждённое определение вида", "Фильтры поиска")))
+        self.assertFalse(knowledge_identifier(self.screen("Определитель")))
+
+    def test_app_failure_events_filters_by_process(self):
+        line = "I/am_crash( 1234): [0, 1234, ru.dikora.app, com.other.app, null]"
+        other = "I/am_crash( 1234): [0, 1234, com.other.app, x, null]"
+        self.assertEqual(1, len(app_failure_events(line + "\n" + other)))
+        self.assertEqual([], app_failure_events("I/am_anr( 1): [0, 1, com.other.app]"))
+
 
 class SmokeOfflineTests(unittest.TestCase):
     def run_offline(self, settings, ticks):
