@@ -68,31 +68,52 @@ jobs:
           DIAG="$RUNNER_TEMP/publish-diag.log"
           exec > >(tee -a "$DIAG") 2>&1
           set -euxo pipefail
-          shopt -s globstar nullglob
-          files=("${{ runner.temp }}/previews"/**/*.png)
-          if [ ${#files[@]} -eq 0 ]; then echo "nothing to publish"; exit 0; fi
+          publish_screenshots() {
+            shopt -s globstar nullglob
+            files=("${{ runner.temp }}/previews"/**/*.png)
+            if [ ${#files[@]} -eq 0 ]; then echo "nothing to publish"; return 0; fi
+            git config user.name "dalveter-ci"
+            git config user.email "ci@dalveter.local"
+            work="$RUNNER_TEMP/shots-store"
+            rm -rf "$work"
+            git init -q "$work"
+            cd "$work"
+            git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+            git fetch --depth=1 origin arena/ui-screenshots && HAVE_REF=1 || HAVE_REF=0
+            if [ "$HAVE_REF" = 1 ] && git rev-parse --verify -q FETCH_HEAD >/dev/null; then
+              git checkout -q FETCH_HEAD
+            else
+              git checkout -q --orphan arena/ui-screenshots
+              git rm -rfq --ignore-unmatch . 2>/dev/null || true
+            fi
+            mkdir -p "runs/${{ github.sha }}"
+            find "${{ runner.temp }}/previews" -name '*.png' -exec cp {} "runs/${{ github.sha }}/" \;
+            ls -la "runs/${{ github.sha }}/"
+            git add -A
+            if git diff --cached --quiet; then echo "no changes"; return 0; fi
+            git commit -q -m "ui-screenshots ${{ github.sha }}"
+            git push origin HEAD:arena/ui-screenshots
+            echo "published runs/${{ github.sha }}/" >> "$GITHUB_STEP_SUMMARY"
+          }
+          if publish_screenshots; then
+            exit 0
+          fi
+          echo "PUBLISH FAILED — pushing diagnostics to receipt channel"
+          cd "$GITHUB_WORKSPACE"
           git config user.name "dalveter-ci"
           git config user.email "ci@dalveter.local"
-          work="$RUNNER_TEMP/shots-store"
-          rm -rf "$work"
-          git init -q "$work"
-          cd "$work"
-          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
-          git fetch --depth=1 origin arena/ui-screenshots && HAVE_REF=1 || HAVE_REF=0
-          if [ "$HAVE_REF" = 1 ] && git rev-parse --verify -q FETCH_HEAD >/dev/null; then
-            git checkout -q FETCH_HEAD
-          else
-            git checkout -q --orphan arena/ui-screenshots
-            git rm -rfq --ignore-unmatch . 2>/dev/null || true
-          fi
-          mkdir -p "runs/${{ github.sha }}"
-          find "${{ runner.temp }}/previews" -name '*.png' -exec cp {} "runs/${{ github.sha }}/" \;
-          ls -la "runs/${{ github.sha }}/"
-          git add -A
-          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
-          git commit -q -m "ui-screenshots ${{ github.sha }}"
-          git push origin HEAD:arena/ui-screenshots
-          echo "published runs/${{ github.sha }}/" >> "$GITHUB_STEP_SUMMARY"
+          for attempt in 1 2; do
+            git fetch origin arena/ci-receipts || true
+            if git rev-parse --verify -q origin/arena/ci-receipts >/dev/null; then
+              git checkout -q -b diag-tmp origin/arena/ci-receipts && \
+                mkdir -p receipts && cp "$DIAG" receipts/screenshots-publish.log && \
+                git add receipts/screenshots-publish.log && \
+                git commit -q -m "screenshots publish diag ${{ github.sha }} [skip ci]" && \
+                git push origin HEAD:arena/ci-receipts && break || true
+            fi
+            sleep 5
+          done
+          exit 1
       - name: Upload publish diagnostics
         if: always()
         uses: actions/upload-artifact@v4
