@@ -26,3 +26,8 @@
 - Re-run: пустой коммит в `arena/ci-prod-003` (без `[skip ci]`).
 - flaky-probe workflow (планируется): N повторов одного класса в одном ране + статистика в step summary.
 - Экстрактор стека `at ru.dikora` из XML failure (урок §F) — в receipt `gradle.log markers`.
+
+## Прогон probe #1 (54db82b51, 2026-12-23)
+- `AiAssistantDraftUiTest` 5/5 FAIL — но причина infra: compile-ошибка DikoraStateView (Float/Int),
+  НЕ детерминизм теста. Probe классифицирован корректно (all-N = deterministic failure of the BUILD).
+- Повторный probe-прогон требуется на зелёном build (следующий push реестра).
