@@ -186,6 +186,9 @@ import ru.dikora.app.data.weather.WeatherLoadResult
 import ru.dikora.app.data.weather.WeatherObservation
 import ru.dikora.app.data.weather.WeatherRepository
 import kotlinx.coroutines.Dispatchers
+import androidx.compose.material3.AssistChip
+import androidx.compose.ui.platform.LocalContext
+import androidx.core.content.ContextCompat
 import androidx.compose.ui.platform.testTag
 import kotlinx.coroutines.withContext
 import androidx.compose.runtime.LaunchedEffect
@@ -198,6 +201,52 @@ import java.util.Date
 import java.util.Locale
 
 @Composable
+/** §5 Premium Home: real geolocation status — permission + GPS provider, never invented. */
+internal fun homeGeoStatusText(granted: Boolean, gpsEnabled: Boolean): String = when {
+    !granted -> "Геолокация: разрешение не выдано"
+    gpsEnabled -> "Геолокация: готова"
+    else -> "GPS выключен"
+}
+
+internal fun homeDataStatusText(issueCount: Int): String =
+    if (issueCount <= 0) "Данные: без замечаний" else "Данные: замечаний — $issueCount"
+
+internal fun resolveHomeGeoStatus(context: android.content.Context): String {
+    val granted = ContextCompat.checkSelfPermission(
+        context, android.Manifest.permission.ACCESS_FINE_LOCATION
+    ) == android.content.pm.PackageManager.PERMISSION_GRANTED ||
+        ContextCompat.checkSelfPermission(
+            context, android.Manifest.permission.ACCESS_COARSE_LOCATION
+        ) == android.content.pm.PackageManager.PERMISSION_GRANTED
+    if (!granted) return homeGeoStatusText(granted = false, gpsEnabled = false)
+    val manager = context.getSystemService(android.content.Context.LOCATION_SERVICE)
+        as? android.location.LocationManager
+    val gpsEnabled = runCatching {
+        manager?.isProviderEnabled(android.location.LocationManager.GPS_PROVIDER) == true
+    }.getOrDefault(false)
+    return homeGeoStatusText(granted = true, gpsEnabled = gpsEnabled)
+}
+
+@Composable
+internal fun HomeStatusRow(geoStatus: String, dataStatus: String, modifier: Modifier = Modifier) {
+    Row(
+        modifier = modifier,
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        AssistChip(
+            onClick = {},
+            label = { Text(geoStatus, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+            modifier = Modifier.testTag("home-geo-status"),
+        )
+        AssistChip(
+            onClick = {},
+            label = { Text(dataStatus, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+            modifier = Modifier.testTag("home-data-status"),
+        )
+    }
+}
+
 fun HomeScreen(
     journalRepository: JournalRepository,
     placeRepository: PlaceRepository,
@@ -660,6 +709,18 @@ fun HomeScreen(
                     Icon(Icons.Rounded.Notifications, contentDescription = "Уведомления и обзор")
                 }
             }
+        }
+        item(key = "home-status") {
+            val context = LocalContext.current
+            val geoStatus = remember(context) { resolveHomeGeoStatus(context) }
+            val dataIssues = (outingReview.conflictCount + outingReview.blankCount) +
+                (planReview.conflictCount + planReview.blankCount) +
+                (if (gearIssues) 1 else 0)
+            HomeStatusRow(
+                geoStatus = geoStatus,
+                dataStatus = homeDataStatusText(dataIssues),
+                modifier = Modifier.fillMaxWidth().testTag("home-status"),
+            )
         }
 
         if (urgentHomePriorities.isNotEmpty()) {
