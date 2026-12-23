@@ -3,46 +3,52 @@
 + local png_count
 ++ find /home/runner/work/_temp/previews -name '*.png' -type f
 ++ wc -l
-+ png_count=6
-+ '[' 6 -eq 0 ']'
-+ echo 'found 6 png(s) to publish'
-found 6 png(s) to publish
++ png_count=12
++ '[' 12 -eq 0 ']'
++ echo 'found 12 png(s) to publish'
+found 12 png(s) to publish
 + local wc=/home/runner/work/_temp/ui-screenshots-wc
 + rm -rf /home/runner/work/_temp/ui-screenshots-wc
 + git clone --depth=1 --branch arena/ui-screenshots https://github.com/turrope13/DALVETER.git /home/runner/work/_temp/ui-screenshots-wc
 + :
 + git -C /home/runner/work/_temp/ui-screenshots-wc config user.name dalveter-ci
 + git -C /home/runner/work/_temp/ui-screenshots-wc config user.email ci@dalveter.local
-+ mkdir -p /home/runner/work/_temp/ui-screenshots-wc/runs/917b6cee8ad5f1db03ba32e5af689ee6e2c1d83b
-+ find /home/runner/work/_temp/previews -name '*.png' -exec cp '{}' /home/runner/work/_temp/ui-screenshots-wc/runs/917b6cee8ad5f1db03ba32e5af689ee6e2c1d83b/ ';'
-+ ls -la /home/runner/work/_temp/ui-screenshots-wc/runs/917b6cee8ad5f1db03ba32e5af689ee6e2c1d83b/
-total 4160
-drwxr-xr-x 2 runner runner    4096 Dec 23 18:43 .
-drwxr-xr-x 8 runner runner    4096 Dec 23 18:43 ..
--rw-r--r-- 1 runner runner  719646 Dec 23 18:43 home-night.png
--rw-r--r-- 1 runner runner  726568 Dec 23 18:43 home.png
--rw-r--r-- 1 runner runner  189620 Dec 23 18:43 planner-compact.png
--rw-r--r-- 1 runner runner  683537 Dec 23 18:43 profile-night.png
--rw-r--r-- 1 runner runner  692629 Dec 23 18:43 profile.png
--rw-r--r-- 1 runner runner 1226622 Dec 23 18:43 welcome.png
++ mkdir -p /home/runner/work/_temp/ui-screenshots-wc/runs/ec5c57b50f916d09badf3f3e06b5c1833bb2af16
++ find /home/runner/work/_temp/previews -name '*.png' -exec cp '{}' /home/runner/work/_temp/ui-screenshots-wc/runs/ec5c57b50f916d09badf3f3e06b5c1833bb2af16/ ';'
++ ls -la /home/runner/work/_temp/ui-screenshots-wc/runs/ec5c57b50f916d09badf3f3e06b5c1833bb2af16/
+total 7468
+drwxr-xr-x 2 runner runner    4096 Dec 23 19:47 .
+drwxr-xr-x 9 runner runner    4096 Dec 23 19:47 ..
+-rw-r--r-- 1 runner runner  821262 Dec 23 19:47 encyclopedia.png
+-rw-r--r-- 1 runner runner  611248 Dec 23 19:47 gear.png
+-rw-r--r-- 1 runner runner  557287 Dec 23 19:47 home-night.png
+-rw-r--r-- 1 runner runner  560850 Dec 23 19:47 home.png
+-rw-r--r-- 1 runner runner  647120 Dec 23 19:47 journal.png
+-rw-r--r-- 1 runner runner  261962 Dec 23 19:47 places.png
+-rw-r--r-- 1 runner runner  189620 Dec 23 19:47 planner-compact.png
+-rw-r--r-- 1 runner runner  683537 Dec 23 19:47 profile-night.png
+-rw-r--r-- 1 runner runner  692629 Dec 23 19:47 profile.png
+-rw-r--r-- 1 runner runner  692629 Dec 23 19:47 settings.png
+-rw-r--r-- 1 runner runner  670535 Dec 23 19:47 weather.png
+-rw-r--r-- 1 runner runner 1226622 Dec 23 19:47 welcome.png
 + git -C /home/runner/work/_temp/ui-screenshots-wc add -A
 + git -C /home/runner/work/_temp/ui-screenshots-wc diff --cached --quiet
-+ git -C /home/runner/work/_temp/ui-screenshots-wc commit -q -m 'ui-screenshots 917b6cee8ad5f1db03ba32e5af689ee6e2c1d83b'
++ git -C /home/runner/work/_temp/ui-screenshots-wc commit -q -m 'ui-screenshots ec5c57b50f916d09badf3f3e06b5c1833bb2af16'
 + git -C /home/runner/work/_temp/ui-screenshots-wc -c 'credential.helper=!f() { cat >/dev/null; echo "username=x-access-token"; echo "password=REDACTED"; }; f' push origin HEAD:arena/ui-screenshots
 To https://github.com/turrope13/DALVETER.git
-   c5a36c5..7d51cc4  HEAD -> arena/ui-screenshots
-+ echo 'published runs/917b6cee8ad5f1db03ba32e5af689ee6e2c1d83b/'
+   7d51cc4..2425351  HEAD -> arena/ui-screenshots
++ echo 'published runs/ec5c57b50f916d09badf3f3e06b5c1833bb2af16/'
 + PUBLISH_STATUS=0
 + echo PUBLISH_STATUS=0
 + echo 'publish status: 0'
 publish status: 0
 ++ find /home/runner/work/_temp/previews -name '*.png' -type f
 ++ wc -l
-+ png_count=6
++ png_count=12
 ++ date -u +%FT%TZ
-+ line='screenshots 917b6cee8ad5f1db03ba32e5af689ee6e2c1d83b publish_status=0 png_count=6 at=2026-12-23T18:43:15Z'
-+ echo 'screenshots 917b6cee8ad5f1db03ba32e5af689ee6e2c1d83b publish_status=0 png_count=6 at=2026-12-23T18:43:15Z'
-screenshots 917b6cee8ad5f1db03ba32e5af689ee6e2c1d83b publish_status=0 png_count=6 at=2026-12-23T18:43:15Z
++ line='screenshots ec5c57b50f916d09badf3f3e06b5c1833bb2af16 publish_status=0 png_count=12 at=2026-12-23T19:47:29Z'
++ echo 'screenshots ec5c57b50f916d09badf3f3e06b5c1833bb2af16 publish_status=0 png_count=12 at=2026-12-23T19:47:29Z'
+screenshots ec5c57b50f916d09badf3f3e06b5c1833bb2af16 publish_status=0 png_count=12 at=2026-12-23T19:47:29Z
 + DIAG_SAFE=1
 + '[' -f /home/runner/work/_temp/publish-diag.log ']'
 + grep -qE '\bgh[sou]_[A-Za-z0-9]{20,}' /home/runner/work/_temp/publish-diag.log
@@ -55,7 +61,7 @@ screenshots 917b6cee8ad5f1db03ba32e5af689ee6e2c1d83b publish_status=0 png_count=
 + '[' 1 = 1 ']'
 + git checkout -q -B shots-status origin/arena/shots-status
 + mkdir -p status
-+ echo 'screenshots 917b6cee8ad5f1db03ba32e5af689ee6e2c1d83b publish_status=0 png_count=6 at=2026-12-23T18:43:15Z'
++ echo 'screenshots ec5c57b50f916d09badf3f3e06b5c1833bb2af16 publish_status=0 png_count=12 at=2026-12-23T19:47:29Z'
 + '[' 1 = 1 ']'
 + '[' -f /home/runner/work/_temp/publish-diag.log ']'
 + cp /home/runner/work/_temp/publish-diag.log status/publish-diag.log
