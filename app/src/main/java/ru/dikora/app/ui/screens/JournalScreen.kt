@@ -2,6 +2,8 @@ package ru.dikora.app.ui.screens
 
 import ru.dikora.app.R
 import androidx.compose.ui.res.painterResource
+import ru.dikora.app.ui.theme.DikoraStateKind
+import ru.dikora.app.ui.theme.DikoraStateView
 import ru.dikora.app.ui.theme.DikoraTokens
 import ru.dikora.app.ui.theme.DikoraPageHeading
 import ru.dikora.app.ui.theme.DikoraScenicHeading
@@ -942,17 +944,18 @@ private fun JournalAnalyticsScreen(
             OutingKind.entries.forEach { option -> FilterChip(selected = kindFilter == option, onClick = { onKindFilterChange(option) }, label = { Text(option.label) }) }
         }
         when {
-            analyticsLoadError != null -> Column(
+            analyticsLoadError != null -> DikoraStateView(
+                kind = DikoraStateKind.ERROR,
+                title = "Аналитику не удалось загрузить: $analyticsLoadError",
                 modifier = Modifier.weight(1f).fillMaxWidth().padding(DikoraTokens.pageGutter),
-                verticalArrangement = Arrangement.Center,
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                Text("Аналитику не удалось загрузить: $analyticsLoadError", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
-                TextButton(onClick = onRetryAnalytics) { Text("Повторить") }
-            }
-            analyticsEvents == null -> Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator()
-            }
+                actionText = "Повторить",
+                onAction = onRetryAnalytics,
+            )
+            analyticsEvents == null -> DikoraStateView(
+                kind = DikoraStateKind.LOADING,
+                title = "Загружаем аналитику выездов…",
+                modifier = Modifier.weight(1f).fillMaxWidth().padding(DikoraTokens.pageGutter),
+            )
             else -> LazyColumn(
             modifier = Modifier.weight(1f).fillMaxWidth(),
             contentPadding = PaddingValues(horizontal = DikoraTokens.pageGutter, vertical = DikoraTokens.spaceMedium),
