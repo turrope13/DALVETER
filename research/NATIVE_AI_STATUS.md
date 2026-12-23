@@ -33,3 +33,29 @@ Workflow: `.github/workflows/dalveter-ai-studio-native-parity.yml` (успешн
 
 - APK/AAB-сборки без отдельного разрешения не выполняются (§21); practical Android-проверка — только по разрешённой test-only схеме.
 - Результаты НЕ выдаются за выполненные: пока6 пунктов NOT_RUN.
+
+---
+
+## UPDATE (ЭТАП009 §11, 2026-12-23 ~19:00Z) — REAL HOST INFERENCE ACHIEVED
+
+Evidence: `research/native-ai/HOST_INFERENCE_EVIDENCE.md`. Model SHA-256 matches `RealQwenInferenceTest.EXPECTED_SHA256` exactly.
+
+| # | Item (original) | Before | **Now** |
+|---|---|---|---|
+| 1 | Small compatible test GGUF found | NOT_RUN | **VERIFIED** — Qwen2.5-0.5B-Instruct Q4_K_M, official Qwen org |
+| 2 | License confirmed | NOT_RUN | **VERIFIED** — Apache-2.0 |
+| 3 | Source/version/SHA-256 fixed | NOT_RUN | **VERIFIED** — 491,400,032 bytes, SHA-256 `74a4da8c…a9db` |
+| 4 | Reproducible retrieval | NOT_RUN | **VERIFIED** — direct HF resolve URL in evidence doc |
+| 5 | GGUF loading | NOT_RUN | **VERIFIED (host)** — load 1158.60 ms |
+| 6 | Real inference | NOT_RUN | **VERIFIED (host)** / Android runtime **BLOCKED** (no arm64 device) |
+| 7 | Token generation | NOT_RUN | **VERIFIED** — 95 tokens @ 18.46 tok/s |
+| 8 | Cancellation | NOT_RUN | **VERIFIED** — SIGINT → exit 130, partial output |
+| 9 | Repeat run | NOT_RUN | **VERIFIED** — exit 0 again |
+| 10 | Memory release | NOT_RUN | PARTIAL — clean exit, no RSS instrumentation |
+| 11 | Corrupt model | NOT_RUN | PARTIAL — structural corruption detected (exit 1); single weight-byte corruption NOT detected by llama.cpp (observation) |
+| 12 | Offline | NOT_RUN | **VERIFIED by build** — LLAMA_CURL=OFF, no network code |
+| 13 | Memory limits | NOT_RUN | PARTIAL — tiny context handled; no device RAM test |
+| 14 | Data security | NOT_RUN | **VERIFIED by construction** — local-only binary |
+
+Totals now: **9 VERIFIED / 3 PARTIAL / 1 BLOCKED** (host vs Android split recorded separately).
+Constraints honored: no git commit of model files, no paid APIs, `RealQwenInferenceTest` untouched, compile ≠ inference distinction preserved (host runtime ≠ Android runtime).

@@ -156,4 +156,63 @@ class DalveterLaunchTest {
         compose.waitForIdle()
         capture("home-night")
     }
+
+    private fun settleAndCapture(name: String) {
+        compose.waitForIdle()
+        if (System.getProperty("dalveter.previewDir") != null) { Thread.sleep(800); compose.waitForIdle() }
+        capture(name)
+    }
+
+    private fun openDrawerAndTap(label: String) {
+        compose.onNodeWithContentDescription("Открыть меню").performClick()
+        compose.waitUntil(10_000) {
+            compose.onAllNodesWithText(label).fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithText(label).performScrollTo().performClick()
+    }
+
+    /** Visual Quality V3 (§13): Places screen. */
+    @Test fun screenshotPlaces() {
+        enterHome()
+        tab("Карта").performClick()
+        settleAndCapture("places")
+    }
+
+    /** §13: Knowledge / Encyclopedia screen via bottom tab. */
+    @Test fun screenshotEncyclopedia() {
+        enterHome()
+        tab("Знания").performClick()
+        settleAndCapture("encyclopedia")
+    }
+
+    /** §13: Journal via drawer. */
+    @Test fun screenshotJournal() {
+        enterHome()
+        openDrawerAndTap("Дневник")
+        settleAndCapture("journal")
+    }
+
+    /** §13: Weather via home primary shortcut. */
+    @Test fun screenshotWeather() {
+        enterHome()
+        compose.waitUntil(15_000) {
+            compose.onAllNodesWithTag("home-primary-weather").fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithTag("home-primary-weather").performClick()
+        settleAndCapture("weather")
+    }
+
+    /** §13: Equipment via drawer tools group. */
+    @Test fun screenshotGear() {
+        enterHome()
+        openDrawerAndTap("Снаряжение")
+        settleAndCapture("gear")
+    }
+
+    /** §13: Settings via drawer system group. */
+    @Test fun screenshotSettings() {
+        enterHome()
+        openDrawerAndTap("Настройки")
+        settleAndCapture("settings")
+    }
 }
