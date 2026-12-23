@@ -67,7 +67,7 @@ class DikoraStateViewUiTest {
     fun narrowScreenKeepsTextVisibleAtDoubleFontScale() {
         compose.setContent {
             val density = androidx.compose.ui.platform.LocalDensity.current
-            androidx.compose.ui.platform.CompositionLocalProvider(
+            androidx.compose.runtime.CompositionLocalProvider(
                 androidx.compose.ui.platform.LocalDensity provides
                     androidx.compose.ui.unit.Density(density.density, 2f)
             ) {

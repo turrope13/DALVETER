@@ -43,11 +43,11 @@ enum class DikoraStateKind { EMPTY, LOADING, ERROR, INFO }
 fun DikoraStateView(
     kind: DikoraStateKind,
     title: String,
+    modifier: Modifier = Modifier,
     detail: String = "",
     icon: ImageVector? = null,
     actionText: String? = null,
     onAction: (() -> Unit)? = null,
-    modifier: Modifier = Modifier,
 ) {
     val colors = MaterialTheme.colorScheme
     val (background, foreground) = when (kind) {
