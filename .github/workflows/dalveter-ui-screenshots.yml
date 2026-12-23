@@ -11,12 +11,18 @@ on:
 concurrency:
   group: shots-${{ github.ref }}
   cancel-in-progress: true
-permissions:
-  contents: write
+# SECURITY (SECURITY_INCIDENT_REVIEW.md): no job gets write access except the
+# dedicated publish job; the capture/test job is read-only. Tokens never enter
+# diagnostic URLs (credential helper instead), set -x never prints secrets
+# (REPO is built under `set +x`), the trace stream is redacted, and a canary
+# scan refuses to publish any file containing a GitHub token pattern.
+permissions: {}
 jobs:
-  screenshots:
+  capture:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v4
         with:
@@ -61,40 +67,58 @@ jobs:
           name: ui-screenshots-${{ github.sha }}
           retention-days: 30
           path: ${{ runner.temp }}/previews/**
-      - name: Publish screenshots to arena/ui-screenshots (permanent links)
+      - name: Upload capture log
         if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: capture-log-${{ github.sha }}
+          retention-days: 14
+          path: ${{ runner.temp }}/shots-gradle.log
+          if-no-files-found: warn
+
+  publish:
+    needs: capture
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: arena/ci-prod-003
+      - uses: actions/download-artifact@v4
+        with:
+          name: ui-screenshots-${{ github.sha }}
+          path: ${{ runner.temp }}/previews
+      - name: Publish screenshots to arena/ui-screenshots (permanent links)
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -uo pipefail
           DIAG="$RUNNER_TEMP/publish-diag.log"
           # Redact the auth token from the trace stream itself: set -x prints
-          # the expanded REPO url, and a raw token in the diag file makes
-          # GitHub push-protection reject every push that carries the file.
-          exec > >(sed -u -E 's#(x-access-token:)[^@]*#\1REDACTED#g' | tee -a "$DIAG") 2>&1
+          # expanded values, and a raw token in any published file makes
+          # GitHub push-protection reject the push (and leaks to artifacts).
+          exec > >(sed -u -E 's#(x-access-token:)[^@]*#\1REDACTED#g; s#(password=)[^"[:space:]]*#\1REDACTED#g' | tee -a "$DIAG") 2>&1
           set -euo pipefail
-          # Build the authenticated remote WITHOUT set -x: the trace would write
-          # the raw token into the diag file (set -x bypasses log masking), and
-          # GitHub push-protection then blocks every later push that carries it.
+          # Build the authenticated remote WITHOUT set -x, and keep the token
+          # OUT of the URL entirely: push uses a credential helper that reads
+          # GITHUB_TOKEN from the environment at auth time, so no diagnostic
+          # trace can ever contain it.
           set +x
-          # Correct form: userinfo BEFORE the host — "https://TOKEN@host/path".
-          # The previous expression produced https://github.com/TOKEN@host/...
-          # (userinfo after the host), so every authenticated push silently 404'd.
-          REPO="https://x-access-token:${GITHUB_TOKEN}@${GITHUB_SERVER_URL#https://}/${GITHUB_REPOSITORY}.git"
+          REPO="https://${GITHUB_SERVER_URL#https://}/${GITHUB_REPOSITORY}.git"
+          CRED_HELPER='!f() { cat >/dev/null; echo "username=x-access-token"; echo "password=${GITHUB_TOKEN}"; }; f'
           set -x
           publish_screenshots() {
             local png_count
             png_count=$(find "${{ runner.temp }}/previews" -name '*.png' -type f | wc -l)
             if [ "$png_count" -eq 0 ]; then echo "nothing to publish"; return 0; fi
             echo "found $png_count png(s) to publish"
-            # Isolated clone: the main working copy is never checked out to
-            # another branch, and identity is configured inside the clone.
+            # Isolated clone (repo is public -> clone needs no auth at all).
             local wc="$RUNNER_TEMP/ui-screenshots-wc"
             rm -rf "$wc"
             if git clone --depth=1 --branch arena/ui-screenshots "$REPO" "$wc" 2>/dev/null; then
-              # git clone strips credentials from the stored remote URL — restore
-              # the authenticated one, otherwise the later push is anonymous.
-              git -C "$wc" remote set-url origin "$REPO"
+              :
             else
               mkdir -p "$wc"
               git -C "$wc" init -q
@@ -108,7 +132,7 @@ jobs:
             git -C "$wc" add -A
             if git -C "$wc" diff --cached --quiet; then echo "no changes"; return 0; fi
             git -C "$wc" commit -q -m "ui-screenshots ${{ github.sha }}"
-            if ! git -C "$wc" push origin HEAD:arena/ui-screenshots; then
+            if ! git -C "$wc" -c credential.helper="$CRED_HELPER" push origin HEAD:arena/ui-screenshots; then
               echo "PUSH FAILED for arena/ui-screenshots"
               return 1
             fi
@@ -120,17 +144,23 @@ jobs:
           fi
           echo "PUBLISH_STATUS=$PUBLISH_STATUS" >> "$GITHUB_ENV"
           echo "publish status: $PUBLISH_STATUS"
+
           # Always record the outcome in a dedicated branch (the receipt branch
           # gets force-pushed by the K2 job and would erase this evidence).
           png_count=$(find "${{ runner.temp }}/previews" -name '*.png' -type f 2>/dev/null | wc -l)
           line="screenshots ${{ github.sha }} publish_status=$PUBLISH_STATUS png_count=$png_count at=$(date -u +%FT%TZ)"
           echo "$line"
-          # Status evidence uses the checkout-based push (the only variant that
-          # has actually pushed on CI); the diag file is token-free since the
-          # REPO url is built outside set -x, so push-protection won't block it.
+          # Canary: refuse to publish any diagnostic file that contains a
+          # GitHub token pattern — never rely on redaction alone.
+          DIAG_SAFE=1
+          if [ -f "$DIAG" ] && grep -qE '\bgh[sou]_[A-Za-z0-9]{20,}' "$DIAG"; then
+            echo "CANARY: token pattern detected in diag — withholding diagnostic file"
+            DIAG_SAFE=0
+          fi
           cd "$GITHUB_WORKSPACE"
           git config user.name "dalveter-ci"
           git config user.email "ci@dalveter.local"
+          # Append-only evidence push (no force-push: history must survive).
           for attempt in 1 2 3; do
             git fetch origin arena/shots-status 2>/dev/null && HAVE=1 || HAVE=0
             if [ "$HAVE" = 1 ]; then
@@ -141,16 +171,25 @@ jobs:
             fi
             mkdir -p status
             echo "$line" > status/last.log
-            if [ -f "${{ runner.temp }}/publish-diag.log" ]; then
-              cp "${{ runner.temp }}/publish-diag.log" status/publish-diag.log
+            if [ "$DIAG_SAFE" = 1 ] && [ -f "$DIAG" ]; then
+              cp "$DIAG" status/publish-diag.log
+            else
+              rm -f status/publish-diag.log
+              echo "diag_withheld=1" >> status/last.log
             fi
             git add -A
             if git diff --cached --quiet; then
-              echo "$line" >> status/last.log
-              git add -A
+              echo "status unchanged"; break
             fi
-            git commit -q -m "shots-status ${{ github.sha }}" && \
-              git push -f origin HEAD:arena/shots-status && break || echo "attempt $attempt failed"
+            if git commit -q -m "shots-status ${{ github.sha }}"; then
+              if git push origin HEAD:arena/shots-status; then
+                break
+              fi
+              # non-fast-forward: rebase onto remote and retry (append-only)
+              git fetch origin arena/shots-status 2>/dev/null || true
+              git rebase origin/arena/shots-status 2>/dev/null || true
+              git push origin HEAD:arena/shots-status && break || echo "attempt $attempt failed"
+            fi
             sleep 5
           done
           exit "$PUBLISH_STATUS"
