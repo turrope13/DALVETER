@@ -68,32 +68,32 @@ jobs:
           DIAG="$RUNNER_TEMP/publish-diag.log"
           exec > >(tee -a "$DIAG") 2>&1
           set -euxo pipefail
+          REPO="${GITHUB_SERVER_URL}/x-access-token:${GITHUB_TOKEN}@${GITHUB_SERVER_URL#https://}/${GITHUB_REPOSITORY}.git"
           publish_screenshots() {
             local png_count
             png_count=$(find "${{ runner.temp }}/previews" -name '*.png' -type f | wc -l)
             if [ "$png_count" -eq 0 ]; then echo "nothing to publish"; return 0; fi
             echo "found $png_count png(s) to publish"
-            git config user.name "dalveter-ci"
-            git config user.email "ci@dalveter.local"
-            work="$RUNNER_TEMP/shots-store"
-            rm -rf "$work"
-            git init -q "$work"
-            cd "$work"
-            git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
-            git fetch --depth=1 origin arena/ui-screenshots && HAVE_REF=1 || HAVE_REF=0
-            if [ "$HAVE_REF" = 1 ] && git rev-parse --verify -q FETCH_HEAD >/dev/null; then
-              git checkout -q FETCH_HEAD
+            # Isolated clone: the main working copy is never checked out to
+            # another branch, and identity is configured inside the clone.
+            local wc="$RUNNER_TEMP/ui-screenshots-wc"
+            rm -rf "$wc"
+            if git clone --depth=1 --branch arena/ui-screenshots "$REPO" "$wc" 2>/dev/null; then
+              :
             else
-              git checkout -q --orphan arena/ui-screenshots
-              git rm -rfq --ignore-unmatch . 2>/dev/null || true
+              mkdir -p "$wc"
+              git -C "$wc" init -q
+              git -C "$wc" remote add origin "$REPO"
             fi
-            mkdir -p "runs/${{ github.sha }}"
-            find "${{ runner.temp }}/previews" -name '*.png' -exec cp {} "runs/${{ github.sha }}/" \;
-            ls -la "runs/${{ github.sha }}/"
-            git add -A
-            if git diff --cached --quiet; then echo "no changes"; return 0; fi
-            git commit -q -m "ui-screenshots ${{ github.sha }}"
-            git push origin HEAD:arena/ui-screenshots
+            git -C "$wc" config user.name "dalveter-ci"
+            git -C "$wc" config user.email "ci@dalveter.local"
+            mkdir -p "$wc/runs/${{ github.sha }}"
+            find "${{ runner.temp }}/previews" -name '*.png' -exec cp {} "$wc/runs/${{ github.sha }}/" \;
+            ls -la "$wc/runs/${{ github.sha }}/"
+            git -C "$wc" add -A
+            if git -C "$wc" diff --cached --quiet; then echo "no changes"; return 0; fi
+            git -C "$wc" commit -q -m "ui-screenshots ${{ github.sha }}"
+            git -C "$wc" push origin HEAD:arena/ui-screenshots
             echo "published runs/${{ github.sha }}/" >> "$GITHUB_STEP_SUMMARY"
           }
           PUBLISH_STATUS=1
@@ -107,32 +107,32 @@ jobs:
           png_count=$(find "${{ runner.temp }}/previews" -name '*.png' -type f 2>/dev/null | wc -l)
           line="screenshots ${{ github.sha }} publish_status=$PUBLISH_STATUS png_count=$png_count at=$(date -u +%FT%TZ)"
           echo "$line"
-          cd "$GITHUB_WORKSPACE"
-          git config user.name "dalveter-ci"
-          git config user.email "ci@dalveter.local"
-          for attempt in 1 2 3; do
-            git fetch origin arena/shots-status 2>/dev/null && HAVE=1 || HAVE=0
-            if [ "$HAVE" = 1 ]; then
-              git checkout -q -B shots-status origin/arena/shots-status || break
-            else
-              git checkout -q --orphan shots-status || break
-              git rm -rfq --ignore-unmatch . 2>/dev/null || true
-            fi
-            mkdir -p status
-            echo "$line" > status/last.log
-            if [ -f "${{ runner.temp }}/publish-diag.log" ]; then
-              cp "${{ runner.temp }}/publish-diag.log" status/publish-diag.log
-            fi
-            git add -A
-            if git diff --cached --quiet; then
-              # Force-update the file's commit time so evidence always refreshes.
-              echo "$line" >> status/last.log
-              git add -A
-            fi
-            git commit -q -m "shots-status ${{ github.sha }}" && \
-              git push -f origin HEAD:arena/shots-status && break || true
-            sleep 5
-          done
+          # Push the evidence from an ISOLATED clone so the main working copy
+          # (and any checkout state) can never interfere with the status push.
+          wc="$RUNNER_TEMP/shots-status-wc"
+          rm -rf "$wc"
+          REPO="${GITHUB_SERVER_URL}/x-access-token:${GITHUB_TOKEN}@${GITHUB_SERVER_URL#https://}/${GITHUB_REPOSITORY}.git"
+          if git clone --depth=1 --branch arena/shots-status "$REPO" "$wc" 2>/dev/null; then
+            :
+          else
+            mkdir -p "$wc"
+            git -C "$wc" init -q
+            git -C "$wc" remote add origin "$REPO"
+          fi
+          git -C "$wc" config user.name "dalveter-ci"
+          git -C "$wc" config user.email "ci@dalveter.local"
+          mkdir -p "$wc/status"
+          echo "$line" > "$wc/status/last.log"
+          if [ -f "${{ runner.temp }}/publish-diag.log" ]; then
+            cp "${{ runner.temp }}/publish-diag.log" "$wc/status/publish-diag.log"
+          fi
+          git -C "$wc" add -A
+          if ! git -C "$wc" diff --cached --quiet; then
+            git -C "$wc" commit -q -m "shots-status ${{ github.sha }}"
+            git -C "$wc" push -f origin HEAD:arena/shots-status || true
+          else
+            echo "status unchanged"
+          fi
           exit "$PUBLISH_STATUS"
       - name: Upload publish diagnostics
         if: always()
