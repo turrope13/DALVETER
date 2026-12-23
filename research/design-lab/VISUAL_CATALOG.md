@@ -56,3 +56,30 @@
 ## 5. HTML-галерея
 
 Статическая галерея `research/design-lab/galerie.html` (группировка по модулям/SHA/состояниям) — генерируется из этого каталога; публикация GitHub Pages — при необходимости и наличии бесплатного тарифа (не активировалась, чтобы не менять настройки репозитория без разрешения).
+
+---
+
+## UPDATE (ЭТАП009 §13, 2026-12-23 ~20:10Z) — Visual Quality Engine V3
+
+### Capture set expanded: 6 → 12 suites
+New suites in `DalveterLaunchTest`: `places`, `journal`, `weather`, `gear`, `encyclopedia`, `settings` (besides welcome/home/home-night/profile/profile-night/planner-compact).
+
+### Published runs (branch `arena/ui-screenshots`, permanent links)
+| Run SHA | PNG | Notes |
+|---|---|---|
+| `668aa7c306bd8f26ffa3be05306d7b62999c7402` | **12** | **current baseline (K2 2188/0, lint 0/33)** |
+| `ec5c57b50f916d09badf3f3e06b5c1833bb2af16` | 12 | first full-set publish |
+| `917b6cee8ad5f1db03ba32e5af689ee6e2c1d83b` | 6 | pre-expansion |
+| `9b3b72e9b4f5a3051cf6531c4e23d71f38ac6945` | 6 | ЭТАП008 baseline |
+| `eb7422d9bbec505a4f135e3c57a87d37a0f565f1` | 6 | |
+| `01e67604fd9576c405224d537a87f22d27c31e72` | 6 | |
+| `353432c940502f03d4a4b6b6eb12a4742565c6b5` | 6 | |
+| `fd13af2ec613e3291b331add35824f01e6e69729` | 6 | |
+
+Raw pattern: `https://github.com/turrope13/DALVETER/raw/arena/ui-screenshots/runs/<full-sha>/<suite>.png`
+
+### HTML gallery
+`research/design-lab/GALLERY.html` — all runs × suites, lazy-loaded images, permanent raw links. Owner approval for GitHub Pages granted (2026-12-23); enabling requires owner's account (no API token in sandbox) — see §24 report.
+
+### Layout matrix hardening (§4 font scales)
+`DalveterLayoutMatrixTest` (320dp × 100/150/200%) drove §5 status-chip texts to fit: «Нет GPS-доступа» / «GPS готов» / «GPS выключен» / «Данные: ок» / «Замечаний: N». All scales green in `668aa7c30`.
