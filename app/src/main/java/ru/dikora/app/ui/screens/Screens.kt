@@ -575,35 +575,52 @@ fun HomeScreen(
                     Spacer(Modifier.height(4.dp))
                     HomeDrawerCatalogEntry(onClick = { drawerScope.launch { drawer.close(); onOpenCatalog() } })
                     HomeDrawerAssistantEntry(onClick = { drawerScope.launch { drawer.close(); onOpenAi() } })
-                    val destinations = listOf(
-                        Triple("Снаряжение", Icons.Rounded.Backpack, onOpenGear),
-                        Triple("Дневник", Icons.Rounded.EditNote, { onNavigate(AppTab.DIARY) }),
-                        Triple("Маршруты", Icons.Rounded.Map, { routeMode = false }),
-                        Triple("Сезоны", Icons.Rounded.Terrain, { onOpenSearch("сезон") }),
-                        Triple("Офлайн-центр", Icons.Rounded.Download, onOpenOfflineCenter),
-                        Triple("Уведомления и обзор", Icons.Rounded.Notifications, { overviewOpen = true }),
-                        Triple("Настройки", Icons.Rounded.Settings, { onNavigate(AppTab.PROFILE) }),
+                    // ЭТАП006 §4: grouped drawer — navigation / tools / system scannable sections.
+                    val navigationDestinations = listOf(
                         Triple("Главная", Icons.Rounded.Explore, { onNavigate(AppTab.HOME) }),
                         Triple("Карта и места", Icons.Rounded.Map, { onNavigate(AppTab.PLACES) }),
                         Triple("Знания", Icons.AutoMirrored.Rounded.MenuBook, onOpenKnowledge),
-                        Triple("План", Icons.Rounded.CalendarMonth, { onOpenPlannerSection(PlannerWorkspaceSection.ALL) })
+                        Triple("План", Icons.Rounded.CalendarMonth, { onOpenPlannerSection(PlannerWorkspaceSection.ALL) }),
+                        Triple("Дневник", Icons.Rounded.EditNote, { onNavigate(AppTab.DIARY) })
                     )
-                    destinations.forEach { (label, glyph, action) ->
-                        NavigationDrawerItem(
-                            label = { Text(label) }, selected = false,
-                            icon = {
-                                val themed = when (glyph) {
-                                    Icons.Rounded.Explore -> R.drawable.dv_trail3d_home
-                                    Icons.AutoMirrored.Rounded.MenuBook -> R.drawable.dv_trail3d_knowledge
-                                    Icons.Rounded.Backpack -> R.drawable.dv_trail3d_gear
-                                    else -> null
-                                }
-                                if (themed == null) Icon(glyph, contentDescription = null)
-                                else TrailShortcutIcon(themed, Modifier.size(30.dp))
-                            },
-                            onClick = { drawerScope.launch { drawer.close(); action() } }
+                    val toolDestinations = listOf(
+                        Triple("Снаряжение", Icons.Rounded.Backpack, onOpenGear),
+                        Triple("Маршруты", Icons.Rounded.Map, { routeMode = false }),
+                        Triple("Сезоны", Icons.Rounded.Terrain, { onOpenSearch("сезон") }),
+                        Triple("Офлайн-центр", Icons.Rounded.Download, onOpenOfflineCenter)
+                    )
+                    val systemDestinations = listOf(
+                        Triple("Уведомления и обзор", Icons.Rounded.Notifications, { overviewOpen = true }),
+                        Triple("Настройки", Icons.Rounded.Settings, { onNavigate(AppTab.PROFILE) })
+                    )
+                    fun drawDrawerGroup(title: String, destinations: List<Triple<String, androidx.compose.ui.graphics.vector.ImageVector, () -> Unit>>) {
+                        Text(
+                            title,
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(start = 14.dp, top = 12.dp, bottom = 2.dp)
                         )
+                        destinations.forEach { (label, glyph, action) ->
+                            NavigationDrawerItem(
+                                label = { Text(label) }, selected = false,
+                                icon = {
+                                    val themed = when (glyph) {
+                                        Icons.Rounded.Explore -> R.drawable.dv_trail3d_home
+                                        Icons.AutoMirrored.Rounded.MenuBook -> R.drawable.dv_trail3d_knowledge
+                                        Icons.Rounded.Backpack -> R.drawable.dv_trail3d_gear
+                                        else -> null
+                                    }
+                                    if (themed == null) Icon(glyph, contentDescription = null)
+                                    else TrailShortcutIcon(themed, Modifier.size(30.dp))
+                                },
+                                onClick = { drawerScope.launch { drawer.close(); action() } }
+                            )
+                        }
                     }
+                    drawDrawerGroup("Навигация", navigationDestinations)
+                    drawDrawerGroup("Инструменты", toolDestinations)
+                    drawDrawerGroup("Системное", systemDestinations)
                 }
             }
         }
