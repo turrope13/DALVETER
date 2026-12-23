@@ -30,9 +30,9 @@ class PremiumHomeStatusTest {
 
     @Test
     fun dataStatusTexts_countIssues() {
-        assertEquals("Данные: без замечаний", homeDataStatusText(0))
-        assertEquals("Данные: без замечаний", homeDataStatusText(-3))
-        assertEquals("Данные: замечаний — 4", homeDataStatusText(4))
+        assertEquals("Данные: ок", homeDataStatusText(0))
+        assertEquals("Данные: ок", homeDataStatusText(-3))
+        assertEquals("Замечаний: 4", homeDataStatusText(4))
     }
 
     @Test
@@ -49,7 +49,7 @@ class PremiumHomeStatusTest {
             Column(Modifier.testTag("home-status")) {
                 HomeStatusRow(
                     geoStatus = "Нет разрешения GPS",
-                    dataStatus = "Данные: без замечаний",
+                    dataStatus = "Данные: ок",
                     modifier = Modifier.testTag("home-status-row"),
                 )
             }
@@ -58,6 +58,6 @@ class PremiumHomeStatusTest {
         rule.onNodeWithTag("home-geo-status").assertExists()
         rule.onNodeWithTag("home-data-status").assertExists()
         rule.onNodeWithText("Нет разрешения GPS").assertExists()
-        rule.onNodeWithText("Данные: без замечаний").assertExists()
+        rule.onNodeWithText("Данные: ок").assertExists()
     }
 }

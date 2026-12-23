@@ -208,7 +208,7 @@ internal fun homeGeoStatusText(granted: Boolean, gpsEnabled: Boolean): String = 
 }
 
 internal fun homeDataStatusText(issueCount: Int): String =
-    if (issueCount <= 0) "Данные: без замечаний" else "Данные: замечаний — $issueCount"
+    if (issueCount <= 0) "Данные: ок" else "Замечаний: $issueCount"
 
 internal fun resolveHomeGeoStatus(context: android.content.Context): String {
     val granted = ContextCompat.checkSelfPermission(
