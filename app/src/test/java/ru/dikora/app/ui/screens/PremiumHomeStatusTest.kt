@@ -23,7 +23,7 @@ class PremiumHomeStatusTest {
 
     @Test
     fun geoStatusTexts_areHonest() {
-        assertEquals("Нет разрешения GPS", homeGeoStatusText(granted = false, gpsEnabled = true))
+        assertEquals("Нет GPS-доступа", homeGeoStatusText(granted = false, gpsEnabled = true))
         assertEquals("GPS готов", homeGeoStatusText(granted = true, gpsEnabled = true))
         assertEquals("GPS выключен", homeGeoStatusText(granted = true, gpsEnabled = false))
     }
@@ -40,7 +40,7 @@ class PremiumHomeStatusTest {
         val context = ApplicationProvider.getApplicationContext<android.content.Context>()
         val status = resolveHomeGeoStatus(context)
         // Robolectric grants no runtime permissions by default.
-        assertTrue(status == "Нет разрешения GPS" || status == "GPS выключен" || status == "GPS готов")
+        assertTrue(status == "Нет GPS-доступа" || status == "GPS выключен" || status == "GPS готов")
     }
 
     @Test
@@ -48,7 +48,7 @@ class PremiumHomeStatusTest {
         rule.setContent {
             Column(Modifier.testTag("home-status")) {
                 HomeStatusRow(
-                    geoStatus = "Нет разрешения GPS",
+                    geoStatus = "Нет GPS-доступа",
                     dataStatus = "Данные: ок",
                     modifier = Modifier.testTag("home-status-row"),
                 )
@@ -57,7 +57,7 @@ class PremiumHomeStatusTest {
         rule.waitForIdle()
         rule.onNodeWithTag("home-geo-status").assertExists()
         rule.onNodeWithTag("home-data-status").assertExists()
-        rule.onNodeWithText("Нет разрешения GPS").assertExists()
+        rule.onNodeWithText("Нет GPS-доступа").assertExists()
         rule.onNodeWithText("Данные: ок").assertExists()
     }
 }

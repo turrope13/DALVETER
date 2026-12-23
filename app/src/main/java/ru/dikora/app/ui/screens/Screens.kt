@@ -202,7 +202,7 @@ import java.util.Locale
 
 /** §5 Premium Home: real geolocation status — permission + GPS provider, never invented. */
 internal fun homeGeoStatusText(granted: Boolean, gpsEnabled: Boolean): String = when {
-    !granted -> "Нет разрешения GPS"
+    !granted -> "Нет GPS-доступа"
     gpsEnabled -> "GPS готов"
     else -> "GPS выключен"
 }
