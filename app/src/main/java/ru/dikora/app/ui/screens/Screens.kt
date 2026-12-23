@@ -13,6 +13,7 @@ import ru.dikora.app.data.core.WorkspaceShortcut
 import ru.dikora.app.ui.theme.DikoraSectionHeading
 import ru.dikora.app.ui.theme.DikoraEmptyState
 import ru.dikora.app.ui.theme.DikoraStateKind
+import ru.dikora.app.ui.theme.dikoraEntrance
 import ru.dikora.app.ui.theme.DikoraStateView
 import ru.dikora.app.ui.theme.DikoraPageHeading
 import ru.dikora.app.ui.theme.DikoraAssetImage
@@ -695,14 +696,14 @@ fun HomeScreen(
                 else "${formatHomeNumber(temperature)} °C · $weatherDetail"
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 HomeShortcut("Карта", "Маршруты и места", R.drawable.dv_trail3d_map,
-                    { onNavigate(AppTab.PLACES) }, Modifier.testTag("home-primary-map"), emphasized = true)
+                    { onNavigate(AppTab.PLACES) }, Modifier.testTag("home-primary-map").dikoraEntrance(0), emphasized = true)
                 HomeShortcut("Погода", weatherSummary, R.drawable.dv_trail3d_weather,
-                    onOpenWeather, Modifier.testTag("home-primary-weather"))
+                    onOpenWeather, Modifier.testTag("home-primary-weather").dikoraEntrance(1))
                 HomeShortcut("Полевой режим", "Инструменты выезда", R.drawable.dv_trail3d_field,
                     { onOpenFieldMode(fieldPlanId.takeIf { outingMode == HomeOutingMode.RESUME || outingMode == HomeOutingMode.CREATE }, fieldOutingId) },
-                    Modifier.testTag("home-primary-field"))
+                    Modifier.testTag("home-primary-field").dikoraEntrance(2))
                 HomeShortcut("Офлайн-карты", "Проверить карты и данные", R.drawable.dv_tabler_download,
-                    onOpenOfflineCenter, Modifier.testTag("home-primary-offline"))
+                    onOpenOfflineCenter, Modifier.testTag("home-primary-offline").dikoraEntrance(3))
             }
         }
         item(key = "home-search") {
