@@ -167,7 +167,11 @@ jobs:
           set -euo pipefail
           git config user.name "dalveter-ci"
           git config user.email "ci@dalveter.local"
-          git add receipts/receipt.md receipts/environment.txt receipts/lint-results-debug.xml receipts/gradle.log 2>/dev/null || true
+          # Stage files individually: a single missing pathspec (e.g. lint XML when the
+          # build died early) used to abort the whole `git add` and silently skip the push.
+          for f in receipts/receipt.md receipts/environment.txt receipts/lint-results-debug.xml receipts/gradle.log; do
+            if [ -f "$f" ]; then git add "$f" || true; fi
+          done
           echo "staged for receipt push:"; git diff --cached --name-only || true
           if git diff --cached --quiet; then echo 'no receipt to push'; exit 0; fi
           git commit -m "ci-receipt $(git rev-parse HEAD) [skip ci]" --allow-empty-message || true
