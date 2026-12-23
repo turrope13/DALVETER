@@ -86,7 +86,9 @@ jobs:
             local wc="$RUNNER_TEMP/ui-screenshots-wc"
             rm -rf "$wc"
             if git clone --depth=1 --branch arena/ui-screenshots "$REPO" "$wc" 2>/dev/null; then
-              :
+              # git clone strips credentials from the stored remote URL — restore
+              # the authenticated one, otherwise the later push is anonymous.
+              git -C "$wc" remote set-url origin "$REPO"
             else
               mkdir -p "$wc"
               git -C "$wc" init -q
@@ -121,7 +123,8 @@ jobs:
           set +x
           REPO="${GITHUB_SERVER_URL}/x-access-token:${GITHUB_TOKEN}@${GITHUB_SERVER_URL#https://}/${GITHUB_REPOSITORY}.git"
           if git clone --depth=1 --branch arena/shots-status "$REPO" "$wc" 2>/dev/null; then
-            :
+            # git clone strips credentials from the stored remote URL.
+            git -C "$wc" remote set-url origin "$REPO"
           else
             mkdir -p "$wc"
             git -C "$wc" init -q
@@ -132,6 +135,9 @@ jobs:
           git -C "$wc" config user.email "ci@dalveter.local"
           mkdir -p "$wc/status"
           echo "$line" > "$wc/status/last.log"
+          if [ -f "${{ runner.temp }}/publish-diag.log" ]; then
+            cp "${{ runner.temp }}/publish-diag.log" "$wc/status/publish-diag.log"
+          fi
           git -C "$wc" add -A
           if ! git -C "$wc" diff --cached --quiet; then
             git -C "$wc" commit -q -m "shots-status ${{ github.sha }}"
