@@ -166,9 +166,15 @@ class DalveterLaunchTest {
     private fun openDrawerAndTap(label: String) {
         compose.onNodeWithContentDescription("Открыть меню").performClick()
         compose.waitUntil(10_000) {
-            compose.onAllNodesWithText(label).fetchSemanticsNodes().isNotEmpty()
+            compose.onNodeWithTag("home-drawer")
+                .onAllNodesWithText(label, substring = true)
+                .fetchSemanticsNodes().isNotEmpty()
         }
-        compose.onNodeWithText(label).performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("home-drawer")
+            .onAllNodesWithText(label)
+            .onFirst()
+            .performClick()
     }
 
     /** Visual Quality V3 (§13): Places screen. */

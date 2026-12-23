@@ -202,8 +202,8 @@ import java.util.Locale
 
 /** §5 Premium Home: real geolocation status — permission + GPS provider, never invented. */
 internal fun homeGeoStatusText(granted: Boolean, gpsEnabled: Boolean): String = when {
-    !granted -> "Геолокация: нет разрешения"
-    gpsEnabled -> "Геолокация: готова"
+    !granted -> "Нет разрешения GPS"
+    gpsEnabled -> "GPS готов"
     else -> "GPS выключен"
 }
 
@@ -623,7 +623,7 @@ fun HomeScreen(
         drawerState = drawer,
         gesturesEnabled = drawer.isOpen,
         drawerContent = {
-            ModalDrawerSheet(drawerContainerColor = MaterialTheme.colorScheme.background, modifier = Modifier.widthIn(max = 320.dp)) {
+            ModalDrawerSheet(drawerContainerColor = MaterialTheme.colorScheme.background, modifier = Modifier.widthIn(max = 320.dp).testTag("home-drawer")) {
                 Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(12.dp)) {
                     Row(Modifier.fillMaxWidth().padding(start = 12.dp), verticalAlignment = Alignment.CenterVertically) {
                         Text("Меню", modifier = Modifier.weight(1f).semantics { heading() },
