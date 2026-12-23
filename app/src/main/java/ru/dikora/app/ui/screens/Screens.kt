@@ -200,7 +200,6 @@ import java.time.ZoneId
 import java.util.Date
 import java.util.Locale
 
-@Composable
 /** §5 Premium Home: real geolocation status — permission + GPS provider, never invented. */
 internal fun homeGeoStatusText(granted: Boolean, gpsEnabled: Boolean): String = when {
     !granted -> "Геолокация: разрешение не выдано"
@@ -247,6 +246,7 @@ internal fun HomeStatusRow(geoStatus: String, dataStatus: String, modifier: Modi
     }
 }
 
+@Composable
 fun HomeScreen(
     journalRepository: JournalRepository,
     placeRepository: PlaceRepository,
