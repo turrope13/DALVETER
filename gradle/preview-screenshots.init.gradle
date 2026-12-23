@@ -1,0 +1,12 @@
+// Screenshot capture support: exports DALVETER_PREVIEW_DIR into test JVMs as
+// System property dalveter.previewDir (read by DalveterLaunchTest.capture()).
+// Usage: gradle ... -I gradle/preview-screenshots.init.gradle (env must be set).
+def previewDir = System.getenv('DALVETER_PREVIEW_DIR')
+if (previewDir) {
+    allprojects { p ->
+        p.tasks.withType(Test).configureEach { t ->
+            t.systemProperty('dalveter.previewDir', previewDir)
+        }
+    }
+    println "PREVIEW_DIR enabled -> ${previewDir}"
+}
