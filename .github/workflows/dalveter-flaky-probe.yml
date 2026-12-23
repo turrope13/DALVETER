@@ -1,0 +1,72 @@
+name: DALVETER flaky probe (targeted repeat runs)
+# §10: series of repeat runs for suspected unstable tests. Runs N sequential
+# executions of one test class and reports pass/fail statistics in the summary.
+on:
+  workflow_dispatch:
+  push:
+    branches: [arena/ci-prod-003]
+    paths:
+      - 'research/FLAKY_TESTS_REGISTRY.md'
+      - '.github/workflows/dalveter-flaky-probe.yml'
+concurrency:
+  group: flaky-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - test_class: ru.dikora.app.ui.AiAssistantDraftUiTest
+            runs: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - name: Ensure Android platform 35
+        run: |
+          set -euo pipefail
+          if [ ! -d "${ANDROID_HOME}/platforms/android-35" ]; then
+            sdkmanager "platforms;android-35" </dev/null
+          fi
+      - name: Repeat target test class ${{ matrix.runs }}x
+        run: |
+          set -uo pipefail
+          pass=0; fail=0
+          for i in $(seq 1 ${{ matrix.runs }}); do
+            echo "=== probe run $i/${{ matrix.runs }} ==="
+            if bash gradlew --no-daemon --max-workers=1 --no-parallel \
+              -PdalveterNativeAi=false \
+              -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 \
+              -I gradle/verify-no-packaging.init.gradle \
+              -I gradle/arena-tests.init.gradle \
+              :app:testDebugUnitTest --tests '${{ matrix.test_class }}' \
+              > "$RUNNER_TEMP/probe-$i.log" 2>&1; then
+              pass=$((pass+1)); echo "run $i: PASS"
+            else
+              fail=$((fail+1)); echo "run $i: FAIL"
+              tail -40 "$RUNNER_TEMP/probe-$i.log"
+              find app/build/test-results -name '*.xml' -newer "$RUNNER_TEMP/probe-$i.log" 2>/dev/null | head -3
+            fi
+          done
+          echo "## Flaky probe ${{ matrix.test_class }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- runs=${{ matrix.runs }} pass=$pass fail=$fail" >> "$GITHUB_STEP_SUMMARY"
+          echo "- fail_rate=$(python3 -c "print(f'{$fail/${{ matrix.runs }}:.0%}')")" >> "$GITHUB_STEP_SUMMARY"
+          # Probe fails the job only when EVERY run fails (deterministic break)
+          # or when every run passes but we still want the signal in logs.
+          if [ "$fail" -eq ${{ matrix.runs }} ]; then exit 1; fi
+          exit 0
+      - name: Upload probe logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: flaky-probe-${{ strategy.job-index }}-${{ github.sha }}
+          retention-days: 30
+          path: ${{ runner.temp }}/probe-*.log

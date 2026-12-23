@@ -64,28 +64,40 @@ jobs:
       - name: Publish screenshots to arena/ui-screenshots (permanent links)
         if: always()
         run: |
-          set -euo pipefail
+          set -uo pipefail
+          DIAG="$RUNNER_TEMP/publish-diag.log"
+          exec > >(tee -a "$DIAG") 2>&1
+          set -euxo pipefail
           shopt -s globstar nullglob
           files=("${{ runner.temp }}/previews"/**/*.png)
           if [ ${#files[@]} -eq 0 ]; then echo "nothing to publish"; exit 0; fi
           git config user.name "dalveter-ci"
           git config user.email "ci@dalveter.local"
           work="$RUNNER_TEMP/shots-store"
+          rm -rf "$work"
           git init -q "$work"
           cd "$work"
           git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
-          git fetch -q --depth=1 origin arena/ui-screenshots || true
-          if git rev-parse --verify -q FETCH_HEAD >/dev/null; then
+          git fetch --depth=1 origin arena/ui-screenshots && HAVE_REF=1 || HAVE_REF=0
+          if [ "$HAVE_REF" = 1 ] && git rev-parse --verify -q FETCH_HEAD >/dev/null; then
             git checkout -q FETCH_HEAD
           else
             git checkout -q --orphan arena/ui-screenshots
             git rm -rfq --ignore-unmatch . 2>/dev/null || true
           fi
           mkdir -p "runs/${{ github.sha }}"
-          cp "${{ runner.temp }}/previews"/**/*.png "runs/${{ github.sha }}/" 2>/dev/null || \
-            find "${{ runner.temp }}/previews" -name '*.png' -exec cp {} "runs/${{ github.sha }}/" \;
+          find "${{ runner.temp }}/previews" -name '*.png' -exec cp {} "runs/${{ github.sha }}/" \;
+          ls -la "runs/${{ github.sha }}/"
           git add -A
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git commit -q -m "ui-screenshots ${{ github.sha }}"
-          git push -q origin HEAD:arena/ui-screenshots
+          git push origin HEAD:arena/ui-screenshots
           echo "published runs/${{ github.sha }}/" >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload publish diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: publish-diag-${{ github.sha }}
+          retention-days: 14
+          path: ${{ runner.temp }}/publish-diag.log
+          if-no-files-found: warn

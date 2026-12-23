@@ -12,6 +12,8 @@ import ru.dikora.app.data.core.SmartTaskKind
 import ru.dikora.app.data.core.WorkspaceShortcut
 import ru.dikora.app.ui.theme.DikoraSectionHeading
 import ru.dikora.app.ui.theme.DikoraEmptyState
+import ru.dikora.app.ui.theme.DikoraStateKind
+import ru.dikora.app.ui.theme.DikoraStateView
 import ru.dikora.app.ui.theme.DikoraPageHeading
 import ru.dikora.app.ui.theme.DikoraAssetImage
 import ru.dikora.app.ui.theme.StatusBadge
@@ -532,8 +534,16 @@ fun HomeScreen(
                     .filter { it.id.isNotBlank() && it.name.isNotBlank() }
                     .sortedWith(compareByDescending<PlaceEntry> { it.isFavorite }.thenByDescending { it.createdAt }).take(3)
                 when {
-                    placesResult !is PlaceLoadResult.Success -> Text("Данные мест ещё не подтверждены", style = MaterialTheme.typography.bodySmall)
-                    preview.isEmpty() -> Text("Нет сохранённых мест", style = MaterialTheme.typography.bodySmall)
+                    placesResult !is PlaceLoadResult.Success -> DikoraStateView(
+                        DikoraStateKind.LOADING, "Данные мест ещё не подтверждены",
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                    preview.isEmpty() -> DikoraStateView(
+                        DikoraStateKind.EMPTY, "Нет сохранённых мест",
+                        detail = "Сохранённые точки появятся здесь после первого посещения",
+                        icon = Icons.Rounded.Place,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
                     else -> androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
                         val columns = dikoraTileColumns(maxWidth.value, androidx.compose.ui.platform.LocalDensity.current.fontScale, 3, 102f, 8f)
                         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
