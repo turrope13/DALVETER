@@ -1,7 +1,20 @@
 name: DALVETER candidate native ARM64 verification
 on:
+  workflow_dispatch:
   push:
-    branches: [validation/overnight-data-integrity-20261216, validation/overnight-integrated-candidate-20261217, validation/overnight-field-weather-map-20261217, validation/overnight-preparation-restore-20261217, validation/overnight-privacy-journal-20261217, validation/overnight-knowledge-receipts-notices-20261217]
+    branches: [validation/overnight-data-integrity-20261216, validation/overnight-integrated-candidate-20261217, validation/overnight-field-weather-map-20261217, validation/overnight-preparation-restore-20261217, validation/overnight-privacy-journal-20261217, validation/overnight-knowledge-receipts-notices-20261217, arena/ci-prod-003]
+    paths:
+      - 'app/src/main/cpp/**'
+      - 'app/src/main/jni/**'
+      - 'app/build.gradle.kts'
+      - 'scripts/check-native-jni.sh'
+      - 'scripts/check-native-16k.sh'
+      - 'scripts/ci/test-native-verification.sh'
+      - 'scripts/ci/provision-llama-source.sh'
+      - '.github/workflows/dalveter-ai-studio-native-parity.yml'
+concurrency:
+  group: native-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
