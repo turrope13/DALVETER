@@ -1,0 +1,53 @@
+{
+  "catalog": "dalveter-compose-adaptations",
+  "updated": "2026-12-23",
+  "policy": "Every entry: idea source (open-ui tag/entry id) + own Compose implementation + design-system mapping. No copied assets.",
+  "components": [
+    {
+      "id": "dv-bottom-sheet",
+      "status": "PLANNED",
+      "open_ui_refs": ["tag-bottom-sheet-9110fe09 (371)"],
+      "idea": "three-state sheet: peek/half/full with anchored drag handle; snap on release; content scrolls only past half",
+      "dalveter_use": ["maps layer panel", "place details", "weather hourly"],
+      "tokens": "DikoraDesignSystem surfaces, 16dp corners, drag handle 32x4dp",
+      "a11y": "button alternative to drag; announce state changes; reduced-motion = instant snap"
+    },
+    {
+      "id": "dv-quick-actions-row",
+      "status": "PLANNED",
+      "open_ui_refs": ["tag-quick-actions-c40810f5 (97)"],
+      "idea": "horizontal quick-action strip under home header; press state + haptic; long-press reveals secondary",
+      "dalveter_use": ["home: field tools (compass, GPS, checklist)"],
+      "tokens": "DikoraDesignSystem icons 24dp, min touch 48dp",
+      "a11y": "contentDescription per action; keyboard/switch-navigation order"
+    },
+    {
+      "id": "dv-state-views",
+      "status": "PLANNED",
+      "open_ui_refs": ["tag-empty-state-0a800927 (70)", "tag-error-state-68949747 (24)", "tag-loading-8f26c652 (218)"],
+      "idea": "single state-views family: empty/error/loading with illustration slot, primary+secondary actions, honest offline copy",
+      "dalveter_use": ["all list screens", "weather no-data", "journal empty"],
+      "tokens": "DikoraDesignSystem typography scale; monochrome outdoor palette",
+      "a11y": "role=status for loading; live region for errors"
+    },
+    {
+      "id": "dv-staggered-entrance",
+      "status": "PLANNED",
+      "open_ui_refs": ["tag-stagger-dc29b6ac (482)", "tag-fade-5298d08b (1261)"],
+      "idea": "cards enter with 40ms stagger + fade, total budget <= 300ms; disabled under reduced motion",
+      "dalveter_use": ["home cards", "knowledge cards"],
+      "tokens": "AnimatedVisibility + motionDurationMedium",
+      "a11y": "AccessibilityManager.reduceMotion -> no travel, instant visibility"
+    },
+    {
+      "id": "dv-swipe-commit-selector",
+      "status": "PLANNED",
+      "open_ui_refs": ["tag-swipe-378dced1 (280)", "tag-carousel-f1f842e1 (203)"],
+      "idea": "commit selection separately from drag progress (per AI.md example): preview during drag, commit/restore on release, announce committed value only",
+      "dalveter_use": ["settings segmented choices", "gear presets"],
+      "tokens": "DikoraDesignSystem segmented control",
+      "a11y": "announce committed value; reduced motion = swap without travel"
+    }
+  ],
+  "screens_priority": ["home", "maps", "navigation-tracks", "weather", "settings"]
+}

@@ -1,0 +1,39 @@
+{
+  "registry": "dalveter-design-intelligence-lab",
+  "updated": "2026-12-23",
+  "sources": [
+    {
+      "id": "open-ui",
+      "name": "21ar/open-ui",
+      "url": "https://github.com/21ar/open-ui",
+      "gallery": "https://openui.lol/",
+      "mirror_in_directive": "https://openui.ar9999.chatgpt.site",
+      "checked_sha": "bf62007e5a36b1db9e1a0bd92f8c4e9fc92bf18d",
+      "checked_at": "2026-12-23T03:56:01Z",
+      "license_spdx": null,
+      "license_status": "REFERENCE_ONLY_NO_LICENSE",
+      "access": "github-api-raw-no-clone",
+      "size_note": "5.2 GB media library - never cloned into DALVETER",
+      "structure": {
+        "AI.md": 4197,
+        "APPS.md": 126148,
+        "README.md": 90467,
+        "guides_entries": 2475,
+        "guides_apps_indexed": 753,
+        "images_indexed": 3501,
+        "tags": 237,
+        "tree_entries": 26009
+      },
+      "usage": "interaction ideas + implementation checks only; all artifacts reimplemented in Kotlin/Compose",
+      "machine_index": "guides/index.json (apps/entries/images maps)"
+    }
+  ],
+  "outdoor_relevant_apps_in_open_ui": ["AllTrails", "Waze", "Google Maps", "Weather", "Strava"],
+  "priority_tags_dalveter": {
+    "navigation": {"Bottom Sheet": 371, "Navigation Bar": 28, "Tabs": 130, "Modal": 95, "Quick Actions": 97},
+    "content": {"Card": 854, "Badge": 280, "Empty State": 70, "Error State": 24, "Loading": 218, "Shimmer": 41},
+    "gestures": {"Tap": 910, "Swipe": 280, "Drag": 315, "Zoom": 222, "Long Press": 52, "Pull": 43},
+    "motion": {"Spring Physics": 937, "Stagger": 482, "Fade": 1261, "Progress": 349},
+    "domain": {"Map": 54, "Weather": 36, "Graph": 141, "Stats": 231, "Calendar": 73, "Search": 72}
+  }
+}
