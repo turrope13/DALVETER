@@ -14,6 +14,8 @@ import ru.dikora.app.ui.theme.DikoraSectionHeading
 import ru.dikora.app.ui.theme.DikoraEmptyState
 import ru.dikora.app.ui.theme.DikoraStateKind
 import ru.dikora.app.ui.theme.dikoraEntrance
+import ru.dikora.app.ui.theme.DikoraQuickAction
+import ru.dikora.app.ui.theme.DikoraQuickActionsRow
 import ru.dikora.app.ui.theme.DikoraStateView
 import ru.dikora.app.ui.theme.DikoraPageHeading
 import ru.dikora.app.ui.theme.DikoraAssetImage
@@ -717,30 +719,23 @@ fun HomeScreen(
             }
         }
         if (toolsExpanded) item(key = "home-quick-actions") {
-            val actions = listOf(
-                Triple("Создать маршрут", R.drawable.dv_tabler_route, { routeMode = true }),
-                Triple("Отметить место", R.drawable.dv_tabler_map_pin, onCreatePlace),
-                Triple(if (outingMode == HomeOutingMode.CREATE) "Создать выезд" else "Открыть дневник",
-                    R.drawable.dv_tabler_notebook, { if (outingMode == HomeOutingMode.CREATE) onCreateOuting() else onNavigate(AppTab.DIARY) }),
-                Triple("Создать план", R.drawable.dv_tabler_calendar, onCreatePlan),
-                Triple("Безопасность", R.drawable.dv_tabler_shield_check, onOpenSafety),
-                Triple("ИИ-помощник", R.drawable.dv_tabler_book, onOpenAi)
+            // Design Lab 4/5 §3.4 — system Quick Actions: every entry maps to a
+            // real working feature; GPS track / compass live in Field Mode and
+            // are not duplicated here (no dead buttons).
+            val quickActions = listOf(
+                DikoraQuickAction("route", "Создать маршрут", R.drawable.dv_tabler_route) { routeMode = true },
+                DikoraQuickAction("place", "Отметить место", R.drawable.dv_tabler_map_pin) { onCreatePlace() },
+                DikoraQuickAction(
+                    "journal",
+                    if (outingMode == HomeOutingMode.CREATE) "Создать выезд" else "Открыть дневник",
+                    R.drawable.dv_tabler_notebook,
+                ) { if (outingMode == HomeOutingMode.CREATE) onCreateOuting() else onNavigate(AppTab.DIARY) },
+                DikoraQuickAction("plan", "Создать план", R.drawable.dv_tabler_calendar) { onCreatePlan() },
+                DikoraQuickAction("gear", "Снаряжение", R.drawable.dv_outdoor_gear_backpack) { onOpenGear() },
+                DikoraQuickAction("safety", "Безопасность", R.drawable.dv_tabler_shield_check) { onOpenSafety() },
+                DikoraQuickAction("ai", "ИИ-помощник", R.drawable.dv_tabler_book) { onOpenAi() },
             )
-            androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
-                val fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
-                val columns = dikoraTileColumns(maxWidth.value, fontScale, 4, 104f, 8f)
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    actions.chunked(columns).forEach { group ->
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            group.forEach { (title, iconRes, open) ->
-                                HomeQuickTile(title = title, iconRes = iconRes, onClick = open,
-                                    modifier = Modifier.weight(1f))
-                            }
-                            repeat(columns - group.size) { Spacer(Modifier.weight(1f)) }
-                        }
-                    }
-                }
-            }
+            DikoraQuickActionsRow(quickActions, testTagPrefix = "home-quick")
         }
         if (journalUnavailable) {
             item(key = "journal-retry") {

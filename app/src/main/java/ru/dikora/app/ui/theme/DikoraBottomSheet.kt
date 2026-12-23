@@ -20,10 +20,10 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberCoroutineScope
@@ -63,13 +63,16 @@ fun DikoraBottomSheet(
 ) {
     if (!visible) return
     val scope = rememberCoroutineScope()
-    val sheetState = rememberModalBottomSheetState(
-        initialValue = if (initiallyExpanded) SheetValue.Expanded else SheetValue.HalfExpanded,
-        skipPartiallyExpanded = false,
-    )
+    // material3 1.3.1: rememberModalBottomSheetState has no initialValue —
+    // the sheet starts Hidden and settles at PartiallyExpanded on show().
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = false)
     // Persisted across config changes/restores performed by the caller;
     // keeps the toggle button in sync after process recreation.
     var expanded by rememberSaveable { mutableStateOf(initiallyExpanded) }
+    LaunchedEffect(sheetState) { sheetState.show() }
+    LaunchedEffect(sheetState, initiallyExpanded) {
+        if (initiallyExpanded) sheetState.expand()
+    }
     ModalBottomSheet(
         onDismissRequest = onDismissRequest,
         sheetState = sheetState,
