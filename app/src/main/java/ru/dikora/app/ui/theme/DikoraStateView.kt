@@ -69,7 +69,7 @@ fun DikoraStateView(
         contentColor = foreground,
     ) {
         BoxWithConstraints(Modifier.fillMaxWidth().padding(14.dp)) {
-            val stacked = preferStackedStateView(maxWidth.value, fontScale)
+            val stacked = preferStackedStateView(maxWidth.value.toInt(), fontScale)
             val iconSlot: @Composable () -> Unit = {
                 if (kind == DikoraStateKind.LOADING) {
                     CircularProgressIndicator(
