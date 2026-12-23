@@ -1,0 +1,243 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="ru.dikora.app.acceptancepilot"
+4    android:versionCode="2"
+5    android:versionName="1.1.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="26"
+9        android:targetSdkVersion="35" />
+10
+11    <uses-permission android:name="android.permission.INTERNET" />
+11-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:2:5-67
+11-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:2:22-64
+12    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+12-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:3:5-79
+12-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:3:22-76
+13    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+13-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:4:5-77
+13-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:4:22-74
+14    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+14-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:5:5-87
+14-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:5:22-84
+15    <uses-permission
+15-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:6:5-95
+16        android:name="android.permission.BLUETOOTH"
+16-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:6:22-65
+17        android:maxSdkVersion="30" />
+17-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:6:66-92
+18    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+18-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:7:5-76
+18-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:7:22-73
+19    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+19-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:8:5-81
+19-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:8:22-78
+20    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+20-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:9:5-79
+20-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:9:22-76
+21    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+21-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:10:5-77
+21-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:10:22-74
+22    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+22-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:11:5-81
+22-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:11:22-78
+23
+24    <queries>
+24-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:12:5-17:15
+25        <intent>
+25-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:13:9-16:18
+26            <action android:name="android.intent.action.VIEW" />
+26-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:14:13-65
+26-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:14:21-62
+27
+28            <data android:scheme="geo" />
+28-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:15:13-42
+28-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:15:19-39
+29        </intent>
+30    </queries>
+31
+32    <permission
+32-->[androidx.core:core:1.13.1] /home/runner/.gradle/caches/8.9/transforms/02fb0eff072021583a055fde83112b9f/transformed/core-1.13.1/AndroidManifest.xml:22:5-24:47
+33        android:name="ru.dikora.app.acceptancepilot.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+33-->[androidx.core:core:1.13.1] /home/runner/.gradle/caches/8.9/transforms/02fb0eff072021583a055fde83112b9f/transformed/core-1.13.1/AndroidManifest.xml:23:9-81
+34        android:protectionLevel="signature" />
+34-->[androidx.core:core:1.13.1] /home/runner/.gradle/caches/8.9/transforms/02fb0eff072021583a055fde83112b9f/transformed/core-1.13.1/AndroidManifest.xml:24:9-44
+35
+36    <uses-permission android:name="ru.dikora.app.acceptancepilot.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+36-->[androidx.core:core:1.13.1] /home/runner/.gradle/caches/8.9/transforms/02fb0eff072021583a055fde83112b9f/transformed/core-1.13.1/AndroidManifest.xml:26:5-97
+36-->[androidx.core:core:1.13.1] /home/runner/.gradle/caches/8.9/transforms/02fb0eff072021583a055fde83112b9f/transformed/core-1.13.1/AndroidManifest.xml:26:22-94
+37
+38    <application
+38-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:18:5-53:19
+39        android:allowBackup="false"
+39-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:19:9-36
+40        android:allowTaskReparenting="false"
+40-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:20:9-45
+41        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+41-->[androidx.core:core:1.13.1] /home/runner/.gradle/caches/8.9/transforms/02fb0eff072021583a055fde83112b9f/transformed/core-1.13.1/AndroidManifest.xml:28:18-86
+42        android:dataExtractionRules="@xml/data_extraction_rules"
+42-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:22:9-65
+43        android:debuggable="true"
+44        android:extractNativeLibs="false"
+45        android:fullBackupContent="@xml/backup_rules"
+45-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:23:9-54
+46        android:icon="@drawable/ic_dikora"
+46-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:24:9-43
+47        android:label="DALVETER"
+47-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:25:9-33
+48        android:supportsRtl="true"
+48-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:26:9-35
+49        android:taskAffinity=""
+49-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:21:9-32
+50        android:theme="@style/Theme.Dikora"
+50-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:28:9-44
+51        android:usesCleartextTraffic="false" >
+51-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:27:9-45
+52        <activity
+52-->/home/runner/work/DALVETER/DALVETER/app/src/debug/AndroidManifest.xml:4:9-5:73
+53            android:name="androidx.compose.ui.tooling.PreviewActivity"
+53-->/home/runner/work/DALVETER/DALVETER/app/src/debug/AndroidManifest.xml:4:19-77
+54            android:exported="false" />
+54-->/home/runner/work/DALVETER/DALVETER/app/src/debug/AndroidManifest.xml:5:13-37
+55        <activity
+55-->/home/runner/work/DALVETER/DALVETER/app/src/debug/AndroidManifest.xml:6:9-7:73
+56            android:name="androidx.activity.ComponentActivity"
+56-->/home/runner/work/DALVETER/DALVETER/app/src/debug/AndroidManifest.xml:6:19-69
+57            android:exported="false" />
+57-->/home/runner/work/DALVETER/DALVETER/app/src/debug/AndroidManifest.xml:7:13-37
+58
+59        <service
+59-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:29:9-138
+60            android:name="ru.dikora.app.ui.screens.ConnectBackgroundService"
+60-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:29:18-69
+61            android:exported="false"
+61-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:29:70-94
+62            android:foregroundServiceType="dataSync" />
+62-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:29:95-135
+63
+64        <receiver
+64-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:30:9-33:40
+65            android:name="ru.dikora.app.data.safety.SafetyReminderReceiver"
+65-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:31:13-63
+66            android:enabled="true"
+66-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:32:13-35
+67            android:exported="false" />
+67-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:33:13-37
+68        <receiver
+68-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:34:9-42:20
+69            android:name="ru.dikora.app.data.safety.SafetyBootReceiver"
+69-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:35:13-59
+70            android:enabled="true"
+70-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:36:13-35
+71            android:exported="false" >
+71-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:37:13-37
+72            <intent-filter>
+72-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:38:13-41:29
+73                <action android:name="android.intent.action.BOOT_COMPLETED" />
+73-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:39:17-79
+73-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:39:25-76
+74                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+74-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:40:17-84
+74-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:40:25-81
+75            </intent-filter>
+76        </receiver>
+77
+78        <activity
+78-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:43:9-52:20
+79            android:name="ru.dikora.app.MainActivity"
+79-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:44:13-41
+80            android:allowTaskReparenting="false"
+80-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:47:13-49
+81            android:exported="true"
+81-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:45:13-36
+82            android:taskAffinity="" >
+82-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:46:13-36
+83            <intent-filter>
+83-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:48:13-51:29
+84                <action android:name="android.intent.action.MAIN" />
+84-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:49:17-69
+84-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:49:25-66
+85
+86                <category android:name="android.intent.category.LAUNCHER" />
+86-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:50:17-77
+86-->/home/runner/work/DALVETER/DALVETER/app/src/main/AndroidManifest.xml:50:27-74
+87            </intent-filter>
+88        </activity>
+89
+90        <service
+90-->[androidx.room:room-runtime:2.6.1] /home/runner/.gradle/caches/8.9/transforms/19f1fd1aff2ecb398d4beb026ff2332b/transformed/room-runtime-2.6.1/AndroidManifest.xml:24:9-28:63
+91            android:name="androidx.room.MultiInstanceInvalidationService"
+91-->[androidx.room:room-runtime:2.6.1] /home/runner/.gradle/caches/8.9/transforms/19f1fd1aff2ecb398d4beb026ff2332b/transformed/room-runtime-2.6.1/AndroidManifest.xml:25:13-74
+92            android:directBootAware="true"
+92-->[androidx.room:room-runtime:2.6.1] /home/runner/.gradle/caches/8.9/transforms/19f1fd1aff2ecb398d4beb026ff2332b/transformed/room-runtime-2.6.1/AndroidManifest.xml:26:13-43
+93            android:exported="false" />
+93-->[androidx.room:room-runtime:2.6.1] /home/runner/.gradle/caches/8.9/transforms/19f1fd1aff2ecb398d4beb026ff2332b/transformed/room-runtime-2.6.1/AndroidManifest.xml:27:13-37
+94
+95        <provider
+95-->[androidx.emoji2:emoji2:1.3.0] /home/runner/.gradle/caches/8.9/transforms/ba812af41c75520749cc4f80e51ea784/transformed/emoji2-1.3.0/AndroidManifest.xml:24:9-32:20
+96            android:name="androidx.startup.InitializationProvider"
+96-->[androidx.emoji2:emoji2:1.3.0] /home/runner/.gradle/caches/8.9/transforms/ba812af41c75520749cc4f80e51ea784/transformed/emoji2-1.3.0/AndroidManifest.xml:25:13-67
+97            android:authorities="ru.dikora.app.acceptancepilot.androidx-startup"
+97-->[androidx.emoji2:emoji2:1.3.0] /home/runner/.gradle/caches/8.9/transforms/ba812af41c75520749cc4f80e51ea784/transformed/emoji2-1.3.0/AndroidManifest.xml:26:13-68
+98            android:exported="false" >
+98-->[androidx.emoji2:emoji2:1.3.0] /home/runner/.gradle/caches/8.9/transforms/ba812af41c75520749cc4f80e51ea784/transformed/emoji2-1.3.0/AndroidManifest.xml:27:13-37
+99            <meta-data
+99-->[androidx.emoji2:emoji2:1.3.0] /home/runner/.gradle/caches/8.9/transforms/ba812af41c75520749cc4f80e51ea784/transformed/emoji2-1.3.0/AndroidManifest.xml:29:13-31:52
+100                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+100-->[androidx.emoji2:emoji2:1.3.0] /home/runner/.gradle/caches/8.9/transforms/ba812af41c75520749cc4f80e51ea784/transformed/emoji2-1.3.0/AndroidManifest.xml:30:17-75
+101                android:value="androidx.startup" />
+101-->[androidx.emoji2:emoji2:1.3.0] /home/runner/.gradle/caches/8.9/transforms/ba812af41c75520749cc4f80e51ea784/transformed/emoji2-1.3.0/AndroidManifest.xml:31:17-49
+102            <meta-data
+102-->[androidx.lifecycle:lifecycle-process:2.8.3] /home/runner/.gradle/caches/8.9/transforms/ae47a3e6646c1f2cc6d8e7e4cc8b3433/transformed/lifecycle-process-2.8.3/AndroidManifest.xml:29:13-31:52
+103                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+103-->[androidx.lifecycle:lifecycle-process:2.8.3] /home/runner/.gradle/caches/8.9/transforms/ae47a3e6646c1f2cc6d8e7e4cc8b3433/transformed/lifecycle-process-2.8.3/AndroidManifest.xml:30:17-78
+104                android:value="androidx.startup" />
+104-->[androidx.lifecycle:lifecycle-process:2.8.3] /home/runner/.gradle/caches/8.9/transforms/ae47a3e6646c1f2cc6d8e7e4cc8b3433/transformed/lifecycle-process-2.8.3/AndroidManifest.xml:31:17-49
+105            <meta-data
+105-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/4e8eae626a15332f208fc8e2a4285817/transformed/profileinstaller-1.3.1/AndroidManifest.xml:29:13-31:52
+106                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+106-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/4e8eae626a15332f208fc8e2a4285817/transformed/profileinstaller-1.3.1/AndroidManifest.xml:30:17-85
+107                android:value="androidx.startup" />
+107-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/4e8eae626a15332f208fc8e2a4285817/transformed/profileinstaller-1.3.1/AndroidManifest.xml:31:17-49
+108        </provider>
+109
+110        <receiver
+110-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/4e8eae626a15332f208fc8e2a4285817/transformed/profileinstaller-1.3.1/AndroidManifest.xml:34:9-52:20
+111            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+111-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/4e8eae626a15332f208fc8e2a4285817/transformed/profileinstaller-1.3.1/AndroidManifest.xml:35:13-76
+112            android:directBootAware="false"
+112-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/4e8eae626a15332f208fc8e2a4285817/transformed/profileinstaller-1.3.1/AndroidManifest.xml:36:13-44
+113            android:enabled="true"
+113-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/4e8eae626a15332f208fc8e2a4285817/transformed/profileinstaller-1.3.1/AndroidManifest.xml:37:13-35
+114            android:exported="true"
+114-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/4e8eae626a15332f208fc8e2a4285817/transformed/profileinstaller-1.3.1/AndroidManifest.xml:38:13-36
+115            android:permission="android.permission.DUMP" >
+115-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/4e8eae626a15332f208fc8e2a4285817/transformed/profileinstaller-1.3.1/AndroidManifest.xml:39:13-57
+116            <intent-filter>
+116-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/4e8eae626a15332f208fc8e2a4285817/transformed/profileinstaller-1.3.1/AndroidManifest.xml:40:13-42:29
+117                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+117-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/4e8eae626a15332f208fc8e2a4285817/transformed/profileinstaller-1.3.1/AndroidManifest.xml:41:17-91
+117-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/4e8eae626a15332f208fc8e2a4285817/transformed/profileinstaller-1.3.1/AndroidManifest.xml:41:25-88
+118            </intent-filter>
+119            <intent-filter>
+119-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/4e8eae626a15332f208fc8e2a4285817/transformed/profileinstaller-1.3.1/AndroidManifest.xml:43:13-45:29
+120                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+120-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/4e8eae626a15332f208fc8e2a4285817/transformed/profileinstaller-1.3.1/AndroidManifest.xml:44:17-85
+120-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/4e8eae626a15332f208fc8e2a4285817/transformed/profileinstaller-1.3.1/AndroidManifest.xml:44:25-82
+121            </intent-filter>
+122            <intent-filter>
+122-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/4e8eae626a15332f208fc8e2a4285817/transformed/profileinstaller-1.3.1/AndroidManifest.xml:46:13-48:29
+123                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+123-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/4e8eae626a15332f208fc8e2a4285817/transformed/profileinstaller-1.3.1/AndroidManifest.xml:47:17-88
+123-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/4e8eae626a15332f208fc8e2a4285817/transformed/profileinstaller-1.3.1/AndroidManifest.xml:47:25-85
+124            </intent-filter>
+125            <intent-filter>
+125-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/4e8eae626a15332f208fc8e2a4285817/transformed/profileinstaller-1.3.1/AndroidManifest.xml:49:13-51:29
+126                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+126-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/4e8eae626a15332f208fc8e2a4285817/transformed/profileinstaller-1.3.1/AndroidManifest.xml:50:17-95
+126-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/4e8eae626a15332f208fc8e2a4285817/transformed/profileinstaller-1.3.1/AndroidManifest.xml:50:25-92
+127            </intent-filter>
+128        </receiver>
+129    </application>
+130
+131</manifest>

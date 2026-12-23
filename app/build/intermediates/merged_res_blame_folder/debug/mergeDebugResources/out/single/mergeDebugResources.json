@@ -1,0 +1,610 @@
+[
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_tabler_compass.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_tabler_compass.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable-nodpi_dv_pin_fishing.webp.flat",
+        "source": "ru.dikora.app-main-53:/drawable-nodpi/dv_pin_fishing.webp"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_action_download.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_action_download.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_outdoor_foraging_leaf.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_outdoor_foraging_leaf.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_ic_dalveter_bag.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/ic_dalveter_bag.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_weather_metric_humidity.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_weather_metric_humidity.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_outdoor_fishing_rod.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_outdoor_fishing_rod.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_ic_dalveter_calendar.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/ic_dalveter_calendar.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_weather_moon_full.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_weather_moon_full.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_outdoor_hunting_observation.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_outdoor_hunting_observation.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_tabler_download.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_tabler_download.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable-nodpi_dv_trail3d_map.webp.flat",
+        "source": "ru.dikora.app-main-53:/drawable-nodpi/dv_trail3d_map.webp"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable-hdpi_dv_nav_plan.png.flat",
+        "source": "ru.dikora.app-main-53:/drawable-hdpi/dv_nav_plan.png"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable-mdpi_dv_nav_knowledge.png.flat",
+        "source": "ru.dikora.app-main-53:/drawable-mdpi/dv_nav_knowledge.png"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/xml_data_extraction_rules.xml.flat",
+        "source": "ru.dikora.app-main-53:/xml/data_extraction_rules.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_action_back.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_action_back.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_phosphor_navigation_arrow_bold.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_phosphor_navigation_arrow_bold.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable-nodpi_dv_trail3d_weather.webp.flat",
+        "source": "ru.dikora.app-main-53:/drawable-nodpi/dv_trail3d_weather.webp"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_meteocons_wind.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_meteocons_wind.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_outdoor_knowledge_butterfly.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_outdoor_knowledge_butterfly.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_weather_metric_precipitation.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_weather_metric_precipitation.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_outdoor_gear_rope.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_outdoor_gear_rope.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_starter_basemap.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_starter_basemap.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_material_signal_wifi_off.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_material_signal_wifi_off.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable-xhdpi_dv_nav_map.png.flat",
+        "source": "ru.dikora.app-main-53:/drawable-xhdpi/dv_nav_map.png"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_tabler_ruler.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_tabler_ruler.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_ic_dikora_foreground.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/ic_dikora_foreground.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable-nodpi_dv_pin_favorite.webp.flat",
+        "source": "ru.dikora.app-main-53:/drawable-nodpi/dv_pin_favorite.webp"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable-nodpi_dv_pin_location.webp.flat",
+        "source": "ru.dikora.app-main-53:/drawable-nodpi/dv_pin_location.webp"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_weather_moon_last_quarter.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_weather_moon_last_quarter.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_action_info.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_action_info.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_outdoor_knowledge_feather.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_outdoor_knowledge_feather.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/xml_backup_rules.xml.flat",
+        "source": "ru.dikora.app-main-53:/xml/backup_rules.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_phosphor_compass_bold.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_phosphor_compass_bold.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable-mdpi_dv_nav_home.png.flat",
+        "source": "ru.dikora.app-main-53:/drawable-mdpi/dv_nav_home.png"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable-hdpi_dv_nav_map.png.flat",
+        "source": "ru.dikora.app-main-53:/drawable-hdpi/dv_nav_map.png"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_outdoor_hiking_boots.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_outdoor_hiking_boots.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_outdoor_fishing_catch_log.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_outdoor_fishing_catch_log.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_weather_metric_feels_like.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_weather_metric_feels_like.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_tabler_calculator.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_tabler_calculator.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_outdoor_gear_raincoat.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_outdoor_gear_raincoat.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_weather_condition_sunrise.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_weather_condition_sunrise.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable-nodpi_dv_trail3d_gear.webp.flat",
+        "source": "ru.dikora.app-main-53:/drawable-nodpi/dv_trail3d_gear.webp"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_weather_condition_clear_day.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_weather_condition_clear_day.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_weather_moon_waning_gibbous.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_weather_moon_waning_gibbous.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_outdoor_gear_checklist.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_outdoor_gear_checklist.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_outdoor_knowledge_reptile.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_outdoor_knowledge_reptile.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_outdoor_fishing_hook.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_outdoor_fishing_hook.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_tabler_shield_check.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_tabler_shield_check.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_action_wifi_off.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_action_wifi_off.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_phosphor_battery_high_bold.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_phosphor_battery_high_bold.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_outdoor_first_aid_kit.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_outdoor_first_aid_kit.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_tabler_notebook.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_tabler_notebook.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_action_clock.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_action_clock.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable-nodpi_dv_trail3d_knowledge.webp.flat",
+        "source": "ru.dikora.app-main-53:/drawable-nodpi/dv_trail3d_knowledge.webp"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_action_chevron_up.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_action_chevron_up.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_outdoor_knowledge_book.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_outdoor_knowledge_book.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_weather_moon_new.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_weather_moon_new.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_outdoor_foraging_mushroom.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_outdoor_foraging_mushroom.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/font_inter.ttf.flat",
+        "source": "ru.dikora.app-main-53:/font/inter.ttf"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_weather_moon_waning_crescent.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_weather_moon_waning_crescent.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_outdoor_hunting_season.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_outdoor_hunting_season.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_action_check.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_action_check.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_tabler_route.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_tabler_route.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_action_layers.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_action_layers.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_action_bell.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_action_bell.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_action_gallery.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_action_gallery.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/font_manrope.ttf.flat",
+        "source": "ru.dikora.app-main-53:/font/manrope.ttf"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable-xxhdpi_dv_nav_knowledge.png.flat",
+        "source": "ru.dikora.app-main-53:/drawable-xxhdpi/dv_nav_knowledge.png"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_action_trash.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_action_trash.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable-xhdpi_dv_nav_plan.png.flat",
+        "source": "ru.dikora.app-main-53:/drawable-xhdpi/dv_nav_plan.png"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_ic_dikora.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/ic_dikora.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_action_lock.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_action_lock.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable-mdpi_dv_nav_plan.png.flat",
+        "source": "ru.dikora.app-main-53:/drawable-mdpi/dv_nav_plan.png"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_action_heart.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_action_heart.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_outdoor_fishing_reel.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_outdoor_fishing_reel.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_material_offline_pin.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_material_offline_pin.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable-hdpi_dv_nav_home.png.flat",
+        "source": "ru.dikora.app-main-53:/drawable-hdpi/dv_nav_home.png"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_outdoor_first_aid_emergency_phone.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_outdoor_first_aid_emergency_phone.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_action_location_target.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_action_location_target.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_tabler_search.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_tabler_search.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_ic_dalveter_journal.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/ic_dalveter_journal.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_outdoor_hiking_signpost.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_outdoor_hiking_signpost.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable-xhdpi_dv_nav_knowledge.png.flat",
+        "source": "ru.dikora.app-main-53:/drawable-xhdpi/dv_nav_knowledge.png"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_outdoor_fishing_boat.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_outdoor_fishing_boat.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_phosphor_drop_bold.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_phosphor_drop_bold.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_outdoor_fishing_fish.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_outdoor_fishing_fish.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable-hdpi_dv_nav_knowledge.png.flat",
+        "source": "ru.dikora.app-main-53:/drawable-hdpi/dv_nav_knowledge.png"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_outdoor_hunting_animal.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_outdoor_hunting_animal.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_phosphor_gas_can_bold.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_phosphor_gas_can_bold.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_outdoor_hunting_binoculars.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_outdoor_hunting_binoculars.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable-xxhdpi_dv_nav_home.png.flat",
+        "source": "ru.dikora.app-main-53:/drawable-xxhdpi/dv_nav_home.png"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_tabler_map_pin.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_tabler_map_pin.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_weather_metric_pressure.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_weather_metric_pressure.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_outdoor_hunting_permit.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_outdoor_hunting_permit.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable-mdpi_dv_nav_profile.png.flat",
+        "source": "ru.dikora.app-main-53:/drawable-mdpi/dv_nav_profile.png"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable-nodpi_dv_trail3d_home.webp.flat",
+        "source": "ru.dikora.app-main-53:/drawable-nodpi/dv_trail3d_home.webp"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_outdoor_gear_powerbank.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_outdoor_gear_powerbank.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_action_copy.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_action_copy.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_ic_dalveter_map.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/ic_dalveter_map.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_weather_metric_temperature.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_weather_metric_temperature.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_outdoor_fishing_lure.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_outdoor_fishing_lure.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_tabler_calendar.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_tabler_calendar.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable-mdpi_dv_nav_map.png.flat",
+        "source": "ru.dikora.app-main-53:/drawable-mdpi/dv_nav_map.png"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_action_star.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_action_star.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable-nodpi_dv_pin_parking.webp.flat",
+        "source": "ru.dikora.app-main-53:/drawable-nodpi/dv_pin_parking.webp"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable-nodpi_dv_pin_hunting.webp.flat",
+        "source": "ru.dikora.app-main-53:/drawable-nodpi/dv_pin_hunting.webp"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_outdoor_knowledge_microscope.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_outdoor_knowledge_microscope.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_ic_dalveter_mark.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/ic_dalveter_mark.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_tabler_book.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_tabler_book.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_action_close.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_action_close.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable-hdpi_dv_nav_profile.png.flat",
+        "source": "ru.dikora.app-main-53:/drawable-hdpi/dv_nav_profile.png"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_weather_moon_waxing_gibbous.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_weather_moon_waxing_gibbous.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_tabler_device_mobile.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_tabler_device_mobile.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_action_play.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_action_play.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_tabler_location.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_tabler_location.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_weather_moon_first_quarter.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_weather_moon_first_quarter.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable-xxhdpi_dv_nav_plan.png.flat",
+        "source": "ru.dikora.app-main-53:/drawable-xxhdpi/dv_nav_plan.png"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_weather_condition_gusts.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_weather_condition_gusts.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_weather_condition_wind.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_weather_condition_wind.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_action_stop.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_action_stop.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_outdoor_knowledge_habitat.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_outdoor_knowledge_habitat.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable-nodpi_dv_pin_flag.webp.flat",
+        "source": "ru.dikora.app-main-53:/drawable-nodpi/dv_pin_flag.webp"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_action_pause.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_action_pause.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable-xxhdpi_dv_nav_map.png.flat",
+        "source": "ru.dikora.app-main-53:/drawable-xxhdpi/dv_nav_map.png"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable-nodpi_dv_pin_camp.webp.flat",
+        "source": "ru.dikora.app-main-53:/drawable-nodpi/dv_pin_camp.webp"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_action_error.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_action_error.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_action_success.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_action_success.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable-xhdpi_dv_nav_home.png.flat",
+        "source": "ru.dikora.app-main-53:/drawable-xhdpi/dv_nav_home.png"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable-xxhdpi_dv_nav_profile.png.flat",
+        "source": "ru.dikora.app-main-53:/drawable-xxhdpi/dv_nav_profile.png"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable-xxxhdpi_dv_nav_plan.png.flat",
+        "source": "ru.dikora.app-main-53:/drawable-xxxhdpi/dv_nav_plan.png"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_weather_metric_cloud_cover.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_weather_metric_cloud_cover.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_action_filter.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_action_filter.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable-xhdpi_dv_nav_profile.png.flat",
+        "source": "ru.dikora.app-main-53:/drawable-xhdpi/dv_nav_profile.png"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_weather_metric_visibility.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_weather_metric_visibility.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_action_upload.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_action_upload.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_outdoor_gear_headlamp.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_outdoor_gear_headlamp.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_weather_condition_sunset.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_weather_condition_sunset.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_phosphor_map_pin_bold.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_phosphor_map_pin_bold.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_ic_dalveter_book.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/ic_dalveter_book.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_action_refresh.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_action_refresh.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_outdoor_knowledge_footprint.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_outdoor_knowledge_footprint.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_outdoor_camping_tent.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_outdoor_camping_tent.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_action_chevron_down.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_action_chevron_down.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_weather_moon_waxing_crescent.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_weather_moon_waxing_crescent.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_action_add.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_action_add.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_action_edit.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_action_edit.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_action_calendar.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_action_calendar.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_action_warning.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_action_warning.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable-nodpi_dv_trail3d_field.webp.flat",
+        "source": "ru.dikora.app-main-53:/drawable-nodpi/dv_trail3d_field.webp"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_phosphor_path_bold.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_phosphor_path_bold.xml"
+    },
+    {
+        "merged": "ru.dikora.app-debug-51:/drawable_dv_outdoor_gear_backpack.xml.flat",
+        "source": "ru.dikora.app-main-53:/drawable/dv_outdoor_gear_backpack.xml"
+    }
+]

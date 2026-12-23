@@ -1,0 +1,6 @@
+DALVETER internal Chukotka road samples: Анадырь, Провидения, Уэлен.
+Map data © OpenStreetMap contributors · ODbL 1.0.
+https://www.openstreetmap.org/copyright
+Source: https://geo2day.com/russia/far_eastern_federal_district/chukotka_autonomous_okrug.pbf
+Original source SHA-256: b97bbe6d1ba3582487e4e3801236d5ac96d02b1fdc265963d71584a5e7181981.
+Verified as three bounded test maps, not a coverage or navigation guarantee.

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="ru.dikora.app.ui.JournalVisualMatrixTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-23T09:37:26" hostname="runnervmdxvd2" time="3.88">
+  <properties/>
+  <testcase name="emptyDark" classname="ru.dikora.app.ui.JournalVisualMatrixTest" time="0.961"/>
+  <testcase name="pausedLight" classname="ru.dikora.app.ui.JournalVisualMatrixTest" time="0.681"/>
+  <testcase name="emptyLight" classname="ru.dikora.app.ui.JournalVisualMatrixTest" time="0.647"/>
+  <testcase name="activeLight" classname="ru.dikora.app.ui.JournalVisualMatrixTest" time="0.557"/>
+  <testcase name="pausedDark" classname="ru.dikora.app.ui.JournalVisualMatrixTest" time="0.548"/>
+  <testcase name="activeDark" classname="ru.dikora.app.ui.JournalVisualMatrixTest" time="0.486"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+]]></system-err>
+</testsuite>
