@@ -92,6 +92,8 @@ class DikoraStateViewUiTest {
         assertEquals(true, preferStackedStateView(widthDp = 320, fontScale = 1f))
         assertEquals(false, preferStackedStateView(widthDp = 412, fontScale = 1f))
         assertEquals(true, preferStackedStateView(widthDp = 412, fontScale = 1.5f))
-        assertEquals(false, preferStackedStateView(widthDp = 359, fontScale = 1f))
+        // 359 is below the 360dp threshold => stacked; 360 is exactly at it => row.
+        assertEquals(true, preferStackedStateView(widthDp = 359, fontScale = 1f))
+        assertEquals(false, preferStackedStateView(widthDp = 360, fontScale = 1f))
     }
 }
