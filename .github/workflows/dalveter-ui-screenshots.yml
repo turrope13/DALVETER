@@ -102,42 +102,38 @@ jobs:
           fi
           echo "PUBLISH_STATUS=$PUBLISH_STATUS" >> "$GITHUB_ENV"
           echo "publish status: $PUBLISH_STATUS"
-          if [ "$PUBLISH_STATUS" -ne 0 ]; then
-            echo "PUBLISH FAILED — diagnostics follow"
-            cp "$DIAG" "$RUNNER_TEMP/publish-fail.log" 2>/dev/null || true
-          fi
-          exit "$PUBLISH_STATUS"
-      - name: Report publish status to receipt channel
-        if: always()
-        run: |
-          set -uo pipefail
+          # Always record the outcome in a dedicated branch (the receipt branch
+          # gets force-pushed by the K2 job and would erase this evidence).
+          png_count=$(find "${{ runner.temp }}/previews" -name '*.png' -type f 2>/dev/null | wc -l)
+          line="screenshots ${{ github.sha }} publish_status=$PUBLISH_STATUS png_count=$png_count at=$(date -u +%FT%TZ)"
+          echo "$line"
           cd "$GITHUB_WORKSPACE"
           git config user.name "dalveter-ci"
           git config user.email "ci@dalveter.local"
-          png_count=$(find "${{ runner.temp }}/previews" -name '*.png' -type f 2>/dev/null | wc -l)
-          status="${PUBLISH_STATUS:-unknown}"
-          line="screenshots ${{ github.sha }} publish_status=$status png_count=$png_count at=$(date -u +%FT%TZ)"
           for attempt in 1 2 3; do
-            git fetch origin arena/ci-receipts || true
-            if ! git rev-parse --verify -q origin/arena/ci-receipts >/dev/null; then
-              echo "receipt branch unavailable"; break
+            git fetch origin arena/shots-status 2>/dev/null && HAVE=1 || HAVE=0
+            if [ "$HAVE" = 1 ]; then
+              git checkout -q -B shots-status origin/arena/shots-status || break
+            else
+              git checkout -q --orphan shots-status || break
+              git rm -rfq --ignore-unmatch . 2>/dev/null || true
             fi
-            git checkout -q -B shots-status origin/arena/ci-receipts || break
-            mkdir -p receipts
-            if [ -f "$RUNNER_TEMP/publish-fail.log" ]; then
-              cp "$RUNNER_TEMP/publish-fail.log" receipts/screenshots-publish.log
+            mkdir -p status
+            echo "$line" > status/last.log
+            if [ "$PUBLISH_STATUS" -ne 0 ] && [ -f "$DIAG" ]; then
+              cp "$DIAG" status/publish-diag.log
             fi
-            echo "$line" > receipts/screenshots-status.log
-            git add receipts/screenshots-status.log receipts/screenshots-publish.log 2>/dev/null || \
-              git add receipts/screenshots-status.log
+            git add -A
             if git diff --cached --quiet; then
-              echo "status unchanged"; break
+              # Force-update the file's commit time so evidence always refreshes.
+              echo "$line" >> status/last.log
+              git add -A
             fi
-            git commit -q -m "shots-status ${{ github.sha }} [skip ci]" && \
-              git push origin HEAD:arena/ci-receipts && break || true
+            git commit -q -m "shots-status ${{ github.sha }}" && \
+              git push -f origin HEAD:arena/shots-status && break || true
             sleep 5
           done
-          exit 0
+          exit "$PUBLISH_STATUS"
       - name: Upload publish diagnostics
         if: always()
         uses: actions/upload-artifact@v4
