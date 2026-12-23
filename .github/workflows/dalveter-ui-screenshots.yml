@@ -68,7 +68,10 @@ jobs:
         run: |
           set -uo pipefail
           DIAG="$RUNNER_TEMP/publish-diag.log"
-          exec > >(tee -a "$DIAG") 2>&1
+          # Redact the auth token from the trace stream itself: set -x prints
+          # the expanded REPO url, and a raw token in the diag file makes
+          # GitHub push-protection reject every push that carries the file.
+          exec > >(sed -E 's#(x-access-token:)[^@]*#\1REDACTED#g' | tee -a "$DIAG") 2>&1
           set -euo pipefail
           # Build the authenticated remote WITHOUT set -x: the trace would write
           # the raw token into the diag file (set -x bypasses log masking), and
