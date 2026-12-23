@@ -84,3 +84,11 @@ PASS 12/12, в том числе Robolectric API 34 — смена/сброс р
 - Итог сессии: 1878 → 2151 (+273 тестов), 6 модулей-дыры закрыты: connect 47, armory 31, ai.engine 38, intelligence 131 (5 файлов: planning/memory 40, dialogue/catalog 38, telemetry/geo 33, execution/gate 21, expedition/scenario 25... точнее 40+38+33+21+25=157? Сумма: 47+31+38+157=273 ✓).
 - Уроки: ResourcePlanner.hours: Double; DailyBalance.remaining (не balance); demandWh=watts*hours; Observation не принимает отрицательное время.
 - Следующее: Briefing/Integration-остаток, dep-цепочки PLANNED, §19.
+
+---
+## Обновление 2026-12-23 00:15Z (цикл 6 ST005, закрыт — intelligence ПОЛНОСТЬЮ)
+- Эталон: `1f82cb069` GREEN **2160/0/0/1**, lint 0/33.
+- `IntelligenceBriefingTest.kt` — 9 тестов (ExpeditionAdvisor: context/pack/resource/energy/checkpoint priorities, trip flags, ordering) → dalveter.intelligence закрыт: 7 тест-файлов, 166 тестов.
+- ИТОГ СЕССИИ ЭТАП005: сьют 1878 → **2160 (+282)**; линт 137 → 33; 6 модулей-дыры закрыты (connect 47, armory 31, ai.engine 38, intelligence 166); P0 §6 audit 13/14 VERIFIED; 4 отчёта §16.
+- Урок: Checkpoint.confirmedEpochSeconds (не confirmed).
+- Следующее: dep-цепочки kotlin/ksp/compose/AGP (PLANNED), §19 итоговый отчёт, Briefing/ExpeditionAdvisor — DONE.
