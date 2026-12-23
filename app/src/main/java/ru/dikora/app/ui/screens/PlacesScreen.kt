@@ -1,5 +1,6 @@
 package ru.dikora.app.ui.screens
 
+import ru.dikora.app.ui.theme.DikoraBottomSheet
 import ru.dikora.app.ui.theme.DikoraTokens
 import ru.dikora.app.ui.theme.DikoraNatureMark
 import ru.dikora.app.ui.theme.DikoraPalette
@@ -1285,7 +1286,14 @@ fun PlacesScreen(
         )
     }
     if (showPlaceDetail) selectedPlace?.let { place ->
-        PlaceDetailDialog(
+        DikoraBottomSheet(
+            visible = true,
+            onDismissRequest = ::closePlaceDetail,
+            title = place.name,
+            initiallyExpanded = true,
+            toggleContentDescription = "Развернуть или свернуть карточку места",
+        ) {
+        PlaceDetailSheetContent(
             place = place,
             repository = repository,
             visitLinks = visitLinks,
@@ -1322,6 +1330,7 @@ fun PlacesScreen(
             },
             onFailure = { message = it }
         )
+        }
     }
     message?.let { text ->
         AlertDialog(
@@ -1497,7 +1506,7 @@ internal fun MapUnavailableCard(
 }
 
 @Composable
-private fun PlaceDetailDialog(
+private fun PlaceDetailSheetContent(
     place: PlaceEntry,
     repository: PlaceRepository,
     visitLinks: PlaceVisitLoadResult?,
@@ -1519,27 +1528,21 @@ private fun PlaceDetailDialog(
     val clipboard = LocalClipboardManager.current
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val contentMaxHeight = dialogContentMaxHeight(520.dp)
     val visitHistory = (visitLinks as? PlaceVisitLoadResult.Success)?.let { result ->
         val liveVersions = outings.associate { it.id to it.updatedAt }
         val linkedIds = placeVisitStore.linkedOutingIds(result.links, place.id, livePlaceIds, liveVersions).toSet()
         outings.filter { it.id in linkedIds }.sortedByDescending(PlaceVisitHistoryOuting::startedAt)
     }.orEmpty()
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(place.name, modifier = Modifier.weight(1f), fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                IconButton(onClick = onFavorite) {
-                    Icon(if (place.isFavorite) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
-                        contentDescription = if (place.isFavorite) "Убрать из избранного" else "Добавить в избранное",
-                        tint = if (place.isFavorite) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-                IconButton(onClick = { onEdit(place) }) { Icon(Icons.Rounded.Edit, contentDescription = "Редактировать место") }
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(place.name, modifier = Modifier.weight(1f), fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.titleMedium)
+            IconButton(onClick = onFavorite) {
+                Icon(if (place.isFavorite) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
+                    contentDescription = if (place.isFavorite) "Убрать из избранного" else "Добавить в избранное",
+                    tint = if (place.isFavorite) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
             }
-        },
-        text = {
-            Column(Modifier.heightIn(max = contentMaxHeight).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+            IconButton(onClick = { onEdit(place) }) { Icon(Icons.Rounded.Edit, contentDescription = "Редактировать место") }
+        }
                 Text("ОБЗОР", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
                 place.photoFileNames.firstOrNull()?.let { mainPhoto ->
                     PlacePhoto(repository.photoFile(mainPhoto), Modifier.fillMaxWidth().height(166.dp))
@@ -1659,15 +1662,13 @@ private fun PlaceDetailDialog(
                     }
                 }
             }
-        },
-        confirmButton = {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)) {
             TextButton(onClick = { confirmDelete = true }) {
                 Icon(Icons.Rounded.Delete, contentDescription = null)
                 Text("Удалить")
             }
-        },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Закрыть") } }
-    )
+            TextButton(onClick = onDismiss) { Text("Закрыть") }
+        }
     if (confirmDelete) {
         AlertDialog(
             onDismissRequest = { confirmDelete = false },
