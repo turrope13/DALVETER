@@ -495,7 +495,7 @@ fun HomeScreen(
                         shape = RoundedCornerShape(14.dp), colors = CardDefaults.cardColors(containerColor = DikoraPalette.ForestGreen)) {
                         Box(Modifier.fillMaxWidth().heightIn(min = 142.dp), contentAlignment = Alignment.BottomStart) {
                             DikoraAssetImage("images/planner_hero.jpg", null, Modifier.matchParentSize(), maxEdge = 640)
-                            Box(Modifier.matchParentSize().background(Brush.verticalGradient(DikoraTokens.heroScrimColors)))
+                            Box(Modifier.matchParentSize().background(Brush.verticalGradient(listOf(Color(0xB3102119), Color(0xEE102119)))))
                             Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                 Surface(color = DikoraPalette.ForestGreen, shape = RoundedCornerShape(7.dp)) {
                                     Text(formatHomeDateRange(upcomingPlan.startsAt, upcomingPlan.startsAt + upcomingPlan.durationMinutes * 60_000L),
@@ -2454,7 +2454,7 @@ private fun HomeFeatureTile(
         Box(Modifier.fillMaxWidth().heightIn(min = 76.dp), contentAlignment = Alignment.BottomStart) {
             if (title == "Карта") HomeDecorativeContours(Modifier.matchParentSize())
             else DikoraAssetImage(asset, null, Modifier.matchParentSize(), shape = RoundedCornerShape(14.dp), maxEdge = 640)
-            Box(Modifier.matchParentSize().background(Brush.verticalGradient(DikoraTokens.tileScrimColors)))
+            Box(Modifier.matchParentSize().background(Brush.verticalGradient(listOf(Color(0xB3102119), Color(0xE6102119)))))
             Column(Modifier.fillMaxWidth().padding(10.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 val resource = when (title) {
                     "Карта" -> ru.dikora.app.R.drawable.ic_dalveter_map
@@ -2593,7 +2593,7 @@ private fun HomeSeasonTile(name: String, description: String, asset: String, onC
         Box(Modifier.fillMaxWidth().heightIn(min = 88.dp), contentAlignment = Alignment.BottomStart) {
             DikoraAssetImage("images/dalveter/season_$asset.webp", null, Modifier.matchParentSize(),
                 shape = RoundedCornerShape(10.dp), maxEdge = 160)
-            Box(Modifier.matchParentSize().background(Brush.verticalGradient(DikoraTokens.tileScrimColors)))
+            Box(Modifier.matchParentSize().background(Brush.verticalGradient(listOf(Color(0xB3102119), Color(0xE6102119)))))
             Column(Modifier.fillMaxWidth().padding(5.dp)) {
                 Text(name, style = MaterialTheme.typography.labelMedium, color = Color.White, fontWeight = FontWeight.Bold)
                 Text(description, style = MaterialTheme.typography.bodySmall, color = Color.White)

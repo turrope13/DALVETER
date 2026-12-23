@@ -166,12 +166,6 @@ object DikoraTokens {
     val subtleRadius = RoundedCornerShape(12.dp)
     val heroRadius = RoundedCornerShape(24.dp)
     val pillRadius = CircleShape
-
-    /** Scrim over photographic hero cards: keeps white labels legible in light and dark themes. */
-    val heroScrimColors = listOf(Color(0xB3102119), Color(0xEE102119))
-
-    /** Scrim over compact asset tiles (76dp rows). */
-    val tileScrimColors = listOf(Color(0xB3102119), Color(0xE6102119))
 }
 
 @Composable
