@@ -8,6 +8,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -46,7 +47,7 @@ class DikoraBottomSheetUiTest {
     ) {
         rule.setContent {
             MaterialTheme {
-                var shown by mutableStateOf(visible)
+                var shown by remember { mutableStateOf(visible) }
                 DikoraBottomSheet(
                     visible = shown,
                     onDismissRequest = { shown = false },

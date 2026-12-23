@@ -1,6 +1,7 @@
 package ru.dikora.app.ui.screens
 
 import ru.dikora.app.ui.theme.DikoraBottomSheet
+import ru.dikora.app.ui.theme.DikoraSwipeCommit
 import ru.dikora.app.ui.theme.DikoraTokens
 import ru.dikora.app.ui.theme.DikoraNatureMark
 import ru.dikora.app.ui.theme.DikoraPalette
@@ -97,6 +98,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -1662,6 +1664,22 @@ private fun PlaceDetailSheetContent(
                     }
                 }
             }
+        // §3.5 Swipe Commit: gesture path commits directly (66% threshold +
+        // armed feedback), while the regular button keeps the confirmation
+        // dialog — the gesture is never the only way to delete.
+        DikoraSwipeCommit(
+            label = "Удалить место",
+            hint = "Свайпните вправо",
+            commitButtonLabel = "Удалить…",
+            onCommit = {
+                scope.launch {
+                    repository.deletePlace(place.id)
+                        .onSuccess(onDeleted)
+                        .onFailure { onFailure(it.message ?: "Не удалось удалить место.") }
+                }
+            },
+            modifier = Modifier.fillMaxWidth().testTag("place-detail-swipe-delete"),
+        )
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)) {
             TextButton(onClick = { confirmDelete = true }) {
                 Icon(Icons.Rounded.Delete, contentDescription = null)
