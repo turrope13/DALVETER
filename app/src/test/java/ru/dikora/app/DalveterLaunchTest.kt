@@ -165,16 +165,12 @@ class DalveterLaunchTest {
 
     private fun openDrawerAndTap(label: String) {
         compose.onNodeWithContentDescription("Открыть меню").performClick()
-        compose.waitUntil(10_000) {
-            compose.onNodeWithTag("home-drawer")
-                .onAllNodesWithText(label, substring = true)
-                .fetchSemanticsNodes().isNotEmpty()
-        }
+        val inDrawer = compose.onAllNodes(
+            hasText(label) and hasAnyAncestor(hasTestTag("home-drawer"))
+        )
+        compose.waitUntil(10_000) { inDrawer.fetchSemanticsNodes().isNotEmpty() }
         compose.waitForIdle()
-        compose.onNodeWithTag("home-drawer")
-            .onAllNodesWithText(label)
-            .onFirst()
-            .performClick()
+        inDrawer.onFirst().performClick()
     }
 
     /** Visual Quality V3 (§13): Places screen. */
