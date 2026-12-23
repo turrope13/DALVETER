@@ -63,12 +63,19 @@ jobs:
           path: ${{ runner.temp }}/previews/**
       - name: Publish screenshots to arena/ui-screenshots (permanent links)
         if: always()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -uo pipefail
           DIAG="$RUNNER_TEMP/publish-diag.log"
           exec > >(tee -a "$DIAG") 2>&1
-          set -euxo pipefail
+          set -euo pipefail
+          # Build the authenticated remote WITHOUT set -x: the trace would write
+          # the raw token into the diag file (set -x bypasses log masking), and
+          # GitHub push-protection then blocks every later push that carries it.
+          set +x
           REPO="${GITHUB_SERVER_URL}/x-access-token:${GITHUB_TOKEN}@${GITHUB_SERVER_URL#https://}/${GITHUB_REPOSITORY}.git"
+          set -x
           publish_screenshots() {
             local png_count
             png_count=$(find "${{ runner.temp }}/previews" -name '*.png' -type f | wc -l)
@@ -111,6 +118,7 @@ jobs:
           # (and any checkout state) can never interfere with the status push.
           wc="$RUNNER_TEMP/shots-status-wc"
           rm -rf "$wc"
+          set +x
           REPO="${GITHUB_SERVER_URL}/x-access-token:${GITHUB_TOKEN}@${GITHUB_SERVER_URL#https://}/${GITHUB_REPOSITORY}.git"
           if git clone --depth=1 --branch arena/shots-status "$REPO" "$wc" 2>/dev/null; then
             :
@@ -119,17 +127,15 @@ jobs:
             git -C "$wc" init -q
             git -C "$wc" remote add origin "$REPO"
           fi
+          set -x
           git -C "$wc" config user.name "dalveter-ci"
           git -C "$wc" config user.email "ci@dalveter.local"
           mkdir -p "$wc/status"
           echo "$line" > "$wc/status/last.log"
-          if [ -f "${{ runner.temp }}/publish-diag.log" ]; then
-            cp "${{ runner.temp }}/publish-diag.log" "$wc/status/publish-diag.log"
-          fi
           git -C "$wc" add -A
           if ! git -C "$wc" diff --cached --quiet; then
             git -C "$wc" commit -q -m "shots-status ${{ github.sha }}"
-            git -C "$wc" push -f origin HEAD:arena/shots-status || true
+            git -C "$wc" push -f origin HEAD:arena/shots-status || echo "shots-status push failed"
           else
             echo "status unchanged"
           fi
