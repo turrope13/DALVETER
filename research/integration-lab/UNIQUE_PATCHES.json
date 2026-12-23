@@ -1,0 +1,5756 @@
+{
+ "e8595d21d": [
+  {
+   "subject": "Stream JPEG structural verification and require actual EOF",
+   "branch": "development/weather-diary-identity-20261216"
+  },
+  {
+   "subject": "Stream JPEG structural verification and require actual EOF",
+   "branch": "development/safety-delivery-20261216"
+  },
+  {
+   "subject": "Stream JPEG structural verification and require actual EOF",
+   "branch": "development/webp-canvas-match-20261216"
+  },
+  {
+   "subject": "Stream JPEG structural verification and require actual EOF",
+   "branch": "development/webp-bitstream-20261216"
+  },
+  {
+   "subject": "Stream JPEG structural verification and require actual EOF",
+   "branch": "development/native-input-safety-20261216"
+  },
+  {
+   "subject": "Stream JPEG structural verification and require actual EOF",
+   "branch": "development/planner-input-security-20261216"
+  },
+  {
+   "subject": "Stream JPEG structural verification and require actual EOF",
+   "branch": "development/unified-grok-chatgpt-20261216"
+  },
+  {
+   "subject": "Stream JPEG structural verification and require actual EOF",
+   "branch": "development/jpeg-sof-20261216"
+  },
+  {
+   "subject": "Stream JPEG structural verification and require actual EOF",
+   "branch": "development/webp-canvas-20261216"
+  },
+  {
+   "subject": "Stream JPEG structural verification and require actual EOF",
+   "branch": "development/gpx-ui-cancel-20261216"
+  },
+  {
+   "subject": "Stream JPEG structural verification and require actual EOF",
+   "branch": "development/png-ihdr-20261216"
+  },
+  {
+   "subject": "Stream JPEG structural verification and require actual EOF",
+   "branch": "development/gpx-cancel-20261216"
+  },
+  {
+   "subject": "Stream JPEG structural verification and require actual EOF",
+   "branch": "development/gps-track-batch-20261216"
+  },
+  {
+   "subject": "Stream JPEG structural verification and require actual EOF",
+   "branch": "development/map-import-batch-20261216"
+  },
+  {
+   "subject": "Stream JPEG structural verification and require actual EOF",
+   "branch": "development/heif-still-20261216"
+  },
+  {
+   "subject": "Stream JPEG structural verification and require actual EOF",
+   "branch": "development/map-geometry-batch-20261216"
+  },
+  {
+   "subject": "Stream JPEG structural verification and require actual EOF",
+   "branch": "development/bmp-header-20261216"
+  },
+  {
+   "subject": "Stream JPEG structural verification and require actual EOF",
+   "branch": "development/restore-cancel-batch-20261216"
+  },
+  {
+   "subject": "Stream JPEG structural verification and require actual EOF",
+   "branch": "development/data-safety-batch-20261216"
+  },
+  {
+   "subject": "Stream JPEG structural verification and require actual EOF",
+   "branch": "development/export-snapshot-20261216"
+  },
+  {
+   "subject": "Stream JPEG structural verification and require actual EOF",
+   "branch": "development/jpeg-stream-20261216"
+  }
+ ],
+ "426c03888": [
+  {
+   "subject": "Require a finished JPEG scan before export",
+   "branch": "development/safety-delivery-20261216"
+  },
+  {
+   "subject": "Require a finished JPEG scan before export",
+   "branch": "development/webp-canvas-match-20261216"
+  },
+  {
+   "subject": "Require a finished JPEG scan before export",
+   "branch": "development/webp-bitstream-20261216"
+  },
+  {
+   "subject": "Require a finished JPEG scan before export",
+   "branch": "development/native-input-safety-20261216"
+  },
+  {
+   "subject": "Require a finished JPEG scan before export",
+   "branch": "development/planner-input-security-20261216"
+  },
+  {
+   "subject": "Require a finished JPEG scan before export",
+   "branch": "development/unified-grok-chatgpt-20261216"
+  },
+  {
+   "subject": "Require a finished JPEG scan before export",
+   "branch": "development/jpeg-sof-20261216"
+  },
+  {
+   "subject": "Require a finished JPEG scan before export",
+   "branch": "development/webp-canvas-20261216"
+  },
+  {
+   "subject": "Require a finished JPEG scan before export",
+   "branch": "development/gpx-ui-cancel-20261216"
+  },
+  {
+   "subject": "Require a finished JPEG scan before export",
+   "branch": "development/png-ihdr-20261216"
+  },
+  {
+   "subject": "Require a finished JPEG scan before export",
+   "branch": "development/gpx-cancel-20261216"
+  },
+  {
+   "subject": "Require a finished JPEG scan before export",
+   "branch": "development/gps-track-batch-20261216"
+  },
+  {
+   "subject": "Require a finished JPEG scan before export",
+   "branch": "development/map-import-batch-20261216"
+  },
+  {
+   "subject": "Require a finished JPEG scan before export",
+   "branch": "development/heif-still-20261216"
+  },
+  {
+   "subject": "Require a finished JPEG scan before export",
+   "branch": "development/map-geometry-batch-20261216"
+  },
+  {
+   "subject": "Require a finished JPEG scan before export",
+   "branch": "development/bmp-header-20261216"
+  },
+  {
+   "subject": "Require a finished JPEG scan before export",
+   "branch": "development/restore-cancel-batch-20261216"
+  },
+  {
+   "subject": "Require a finished JPEG scan before export",
+   "branch": "development/data-safety-batch-20261216"
+  },
+  {
+   "subject": "Require a finished JPEG scan before export",
+   "branch": "development/export-snapshot-20261216"
+  },
+  {
+   "subject": "Require a finished JPEG scan before export",
+   "branch": "development/jpeg-stream-20261216"
+  },
+  {
+   "subject": "Require a finished JPEG scan before export",
+   "branch": "development/export-webp-header-20261216"
+  }
+ ],
+ "ceb133aa1": [
+  {
+   "subject": "Validate photo structure and decode from the same bounded snapshot",
+   "branch": "development/weather-diary-identity-20261216"
+  },
+  {
+   "subject": "Validate photo structure and decode from the same bounded snapshot",
+   "branch": "development/safety-delivery-20261216"
+  },
+  {
+   "subject": "Validate photo structure and decode from the same bounded snapshot",
+   "branch": "development/webp-canvas-match-20261216"
+  },
+  {
+   "subject": "Validate photo structure and decode from the same bounded snapshot",
+   "branch": "development/webp-bitstream-20261216"
+  },
+  {
+   "subject": "Validate photo structure and decode from the same bounded snapshot",
+   "branch": "development/native-input-safety-20261216"
+  },
+  {
+   "subject": "Validate photo structure and decode from the same bounded snapshot",
+   "branch": "development/planner-input-security-20261216"
+  },
+  {
+   "subject": "Validate photo structure and decode from the same bounded snapshot",
+   "branch": "development/unified-grok-chatgpt-20261216"
+  },
+  {
+   "subject": "Validate photo structure and decode from the same bounded snapshot",
+   "branch": "development/jpeg-sof-20261216"
+  },
+  {
+   "subject": "Validate photo structure and decode from the same bounded snapshot",
+   "branch": "development/webp-canvas-20261216"
+  },
+  {
+   "subject": "Validate photo structure and decode from the same bounded snapshot",
+   "branch": "development/gpx-ui-cancel-20261216"
+  },
+  {
+   "subject": "Validate photo structure and decode from the same bounded snapshot",
+   "branch": "development/png-ihdr-20261216"
+  },
+  {
+   "subject": "Validate photo structure and decode from the same bounded snapshot",
+   "branch": "development/gpx-cancel-20261216"
+  },
+  {
+   "subject": "Validate photo structure and decode from the same bounded snapshot",
+   "branch": "development/gps-track-batch-20261216"
+  },
+  {
+   "subject": "Validate photo structure and decode from the same bounded snapshot",
+   "branch": "development/map-import-batch-20261216"
+  },
+  {
+   "subject": "Validate photo structure and decode from the same bounded snapshot",
+   "branch": "development/heif-still-20261216"
+  },
+  {
+   "subject": "Validate photo structure and decode from the same bounded snapshot",
+   "branch": "development/map-geometry-batch-20261216"
+  },
+  {
+   "subject": "Validate photo structure and decode from the same bounded snapshot",
+   "branch": "development/bmp-header-20261216"
+  },
+  {
+   "subject": "Validate photo structure and decode from the same bounded snapshot",
+   "branch": "development/restore-cancel-batch-20261216"
+  },
+  {
+   "subject": "Validate photo structure and decode from the same bounded snapshot",
+   "branch": "development/data-safety-batch-20261216"
+  },
+  {
+   "subject": "Validate photo structure and decode from the same bounded snapshot",
+   "branch": "development/export-snapshot-20261216"
+  }
+ ],
+ "255b31142": [
+  {
+   "subject": "Restore fail-closed backup JSON handling and snapshot cancellation checks",
+   "branch": "development/weather-diary-identity-20261216"
+  },
+  {
+   "subject": "Restore fail-closed backup JSON handling and snapshot cancellation checks",
+   "branch": "development/safety-delivery-20261216"
+  },
+  {
+   "subject": "Restore fail-closed backup JSON handling and snapshot cancellation checks",
+   "branch": "development/webp-canvas-match-20261216"
+  },
+  {
+   "subject": "Restore fail-closed backup JSON handling and snapshot cancellation checks",
+   "branch": "development/webp-bitstream-20261216"
+  },
+  {
+   "subject": "Restore fail-closed backup JSON handling and snapshot cancellation checks",
+   "branch": "development/native-input-safety-20261216"
+  },
+  {
+   "subject": "Restore fail-closed backup JSON handling and snapshot cancellation checks",
+   "branch": "development/planner-input-security-20261216"
+  },
+  {
+   "subject": "Restore fail-closed backup JSON handling and snapshot cancellation checks",
+   "branch": "development/unified-grok-chatgpt-20261216"
+  },
+  {
+   "subject": "Restore fail-closed backup JSON handling and snapshot cancellation checks",
+   "branch": "development/jpeg-sof-20261216"
+  },
+  {
+   "subject": "Restore fail-closed backup JSON handling and snapshot cancellation checks",
+   "branch": "development/webp-canvas-20261216"
+  },
+  {
+   "subject": "Restore fail-closed backup JSON handling and snapshot cancellation checks",
+   "branch": "development/gpx-ui-cancel-20261216"
+  },
+  {
+   "subject": "Restore fail-closed backup JSON handling and snapshot cancellation checks",
+   "branch": "development/png-ihdr-20261216"
+  },
+  {
+   "subject": "Restore fail-closed backup JSON handling and snapshot cancellation checks",
+   "branch": "development/gpx-cancel-20261216"
+  },
+  {
+   "subject": "Restore fail-closed backup JSON handling and snapshot cancellation checks",
+   "branch": "development/gps-track-batch-20261216"
+  },
+  {
+   "subject": "Restore fail-closed backup JSON handling and snapshot cancellation checks",
+   "branch": "development/map-import-batch-20261216"
+  },
+  {
+   "subject": "Restore fail-closed backup JSON handling and snapshot cancellation checks",
+   "branch": "development/heif-still-20261216"
+  },
+  {
+   "subject": "Restore fail-closed backup JSON handling and snapshot cancellation checks",
+   "branch": "development/map-geometry-batch-20261216"
+  },
+  {
+   "subject": "Restore fail-closed backup JSON handling and snapshot cancellation checks",
+   "branch": "development/bmp-header-20261216"
+  },
+  {
+   "subject": "Restore fail-closed backup JSON handling and snapshot cancellation checks",
+   "branch": "development/restore-cancel-batch-20261216"
+  },
+  {
+   "subject": "Restore fail-closed backup JSON handling and snapshot cancellation checks",
+   "branch": "development/data-safety-batch-20261216"
+  }
+ ],
+ "d18902659": [
+  {
+   "subject": "Keep the track deletion result visible",
+   "branch": "development/webp-bitstream-20261216"
+  },
+  {
+   "subject": "Keep the track deletion result visible",
+   "branch": "development/native-input-safety-20261216"
+  },
+  {
+   "subject": "Keep the track deletion result visible",
+   "branch": "development/planner-input-security-20261216"
+  },
+  {
+   "subject": "Keep the track deletion result visible",
+   "branch": "development/unified-grok-chatgpt-20261216"
+  },
+  {
+   "subject": "Keep the track deletion result visible",
+   "branch": "development/jpeg-sof-20261216"
+  },
+  {
+   "subject": "Keep the track deletion result visible",
+   "branch": "development/webp-canvas-20261216"
+  },
+  {
+   "subject": "Keep the track deletion result visible",
+   "branch": "development/gpx-ui-cancel-20261216"
+  },
+  {
+   "subject": "Keep the track deletion result visible",
+   "branch": "development/png-ihdr-20261216"
+  },
+  {
+   "subject": "Keep the track deletion result visible",
+   "branch": "development/gpx-cancel-20261216"
+  },
+  {
+   "subject": "Keep the track deletion result visible",
+   "branch": "development/gps-track-batch-20261216"
+  },
+  {
+   "subject": "Keep the track deletion result visible",
+   "branch": "development/map-import-batch-20261216"
+  },
+  {
+   "subject": "Keep the track deletion result visible",
+   "branch": "development/heif-still-20261216"
+  },
+  {
+   "subject": "Keep the track deletion result visible",
+   "branch": "development/map-geometry-batch-20261216"
+  },
+  {
+   "subject": "Keep the track deletion result visible",
+   "branch": "development/bmp-header-20261216"
+  },
+  {
+   "subject": "Keep the track deletion result visible",
+   "branch": "development/restore-cancel-batch-20261216"
+  },
+  {
+   "subject": "Keep the track deletion result visible",
+   "branch": "development/data-safety-batch-20261216"
+  },
+  {
+   "subject": "Keep the track deletion result visible",
+   "branch": "development/export-snapshot-20261216"
+  },
+  {
+   "subject": "Keep the track deletion result visible",
+   "branch": "development/jpeg-stream-20261216"
+  },
+  {
+   "subject": "Keep the track deletion result visible",
+   "branch": "development/export-webp-header-20261216"
+  }
+ ],
+ "956d1cb4b": [
+  {
+   "subject": "Extend offline knowledge UI smoke and detect app crash/ANR events",
+   "branch": "development/jpeg-sof-20261216"
+  },
+  {
+   "subject": "Extend offline knowledge UI smoke and detect app crash/ANR events",
+   "branch": "development/webp-canvas-20261216"
+  },
+  {
+   "subject": "Extend offline knowledge UI smoke and detect app crash/ANR events",
+   "branch": "development/gpx-ui-cancel-20261216"
+  },
+  {
+   "subject": "Extend offline knowledge UI smoke and detect app crash/ANR events",
+   "branch": "development/png-ihdr-20261216"
+  },
+  {
+   "subject": "Extend offline knowledge UI smoke and detect app crash/ANR events",
+   "branch": "development/gpx-cancel-20261216"
+  },
+  {
+   "subject": "Extend offline knowledge UI smoke and detect app crash/ANR events",
+   "branch": "development/gps-track-batch-20261216"
+  },
+  {
+   "subject": "Extend offline knowledge UI smoke and detect app crash/ANR events",
+   "branch": "development/map-import-batch-20261216"
+  },
+  {
+   "subject": "Extend offline knowledge UI smoke and detect app crash/ANR events",
+   "branch": "development/heif-still-20261216"
+  },
+  {
+   "subject": "Extend offline knowledge UI smoke and detect app crash/ANR events",
+   "branch": "development/map-geometry-batch-20261216"
+  },
+  {
+   "subject": "Extend offline knowledge UI smoke and detect app crash/ANR events",
+   "branch": "development/bmp-header-20261216"
+  },
+  {
+   "subject": "Extend offline knowledge UI smoke and detect app crash/ANR events",
+   "branch": "development/restore-cancel-batch-20261216"
+  },
+  {
+   "subject": "Extend offline knowledge UI smoke and detect app crash/ANR events",
+   "branch": "development/data-safety-batch-20261216"
+  },
+  {
+   "subject": "Extend offline knowledge UI smoke and detect app crash/ANR events",
+   "branch": "development/export-snapshot-20261216"
+  },
+  {
+   "subject": "Extend offline knowledge UI smoke and detect app crash/ANR events",
+   "branch": "development/jpeg-stream-20261216"
+  },
+  {
+   "subject": "Extend offline knowledge UI smoke and detect app crash/ANR events",
+   "branch": "development/export-webp-header-20261216"
+  },
+  {
+   "subject": "Extend offline knowledge UI smoke and detect app crash/ANR events",
+   "branch": "development/export-integrity-20261216"
+  },
+  {
+   "subject": "Extend offline knowledge UI smoke and detect app crash/ANR events",
+   "branch": "development/reliability-batch-20261216"
+  },
+  {
+   "subject": "Extend offline knowledge UI smoke and detect app crash/ANR events",
+   "branch": "development/ai-integrity-20261216"
+  },
+  {
+   "subject": "Extend offline knowledge UI smoke and detect app crash/ANR events",
+   "branch": "development/emulator-knowledge-flow-20261216"
+  }
+ ],
+ "df3e0b524": [
+  {
+   "subject": "Harden restore checkpoint and reference cancellation boundaries",
+   "branch": "development/weather-diary-identity-20261216"
+  },
+  {
+   "subject": "Harden restore checkpoint and reference cancellation boundaries",
+   "branch": "development/safety-delivery-20261216"
+  },
+  {
+   "subject": "Harden restore checkpoint and reference cancellation boundaries",
+   "branch": "development/webp-canvas-match-20261216"
+  },
+  {
+   "subject": "Harden restore checkpoint and reference cancellation boundaries",
+   "branch": "development/webp-bitstream-20261216"
+  },
+  {
+   "subject": "Harden restore checkpoint and reference cancellation boundaries",
+   "branch": "development/native-input-safety-20261216"
+  },
+  {
+   "subject": "Harden restore checkpoint and reference cancellation boundaries",
+   "branch": "development/planner-input-security-20261216"
+  },
+  {
+   "subject": "Harden restore checkpoint and reference cancellation boundaries",
+   "branch": "development/unified-grok-chatgpt-20261216"
+  },
+  {
+   "subject": "Harden restore checkpoint and reference cancellation boundaries",
+   "branch": "development/jpeg-sof-20261216"
+  },
+  {
+   "subject": "Harden restore checkpoint and reference cancellation boundaries",
+   "branch": "development/webp-canvas-20261216"
+  },
+  {
+   "subject": "Harden restore checkpoint and reference cancellation boundaries",
+   "branch": "development/gpx-ui-cancel-20261216"
+  },
+  {
+   "subject": "Harden restore checkpoint and reference cancellation boundaries",
+   "branch": "development/png-ihdr-20261216"
+  },
+  {
+   "subject": "Harden restore checkpoint and reference cancellation boundaries",
+   "branch": "development/gpx-cancel-20261216"
+  },
+  {
+   "subject": "Harden restore checkpoint and reference cancellation boundaries",
+   "branch": "development/gps-track-batch-20261216"
+  },
+  {
+   "subject": "Harden restore checkpoint and reference cancellation boundaries",
+   "branch": "development/map-import-batch-20261216"
+  },
+  {
+   "subject": "Harden restore checkpoint and reference cancellation boundaries",
+   "branch": "development/heif-still-20261216"
+  },
+  {
+   "subject": "Harden restore checkpoint and reference cancellation boundaries",
+   "branch": "development/map-geometry-batch-20261216"
+  },
+  {
+   "subject": "Harden restore checkpoint and reference cancellation boundaries",
+   "branch": "development/bmp-header-20261216"
+  },
+  {
+   "subject": "Harden restore checkpoint and reference cancellation boundaries",
+   "branch": "development/restore-cancel-batch-20261216"
+  }
+ ],
+ "32ada5fd4": [
+  {
+   "subject": "Record the Detekt budget pass",
+   "branch": "development/native-input-safety-20261216"
+  },
+  {
+   "subject": "Record the Detekt budget pass",
+   "branch": "development/planner-input-security-20261216"
+  },
+  {
+   "subject": "Record the Detekt budget pass",
+   "branch": "development/unified-grok-chatgpt-20261216"
+  },
+  {
+   "subject": "Record the Detekt budget pass",
+   "branch": "development/jpeg-sof-20261216"
+  },
+  {
+   "subject": "Record the Detekt budget pass",
+   "branch": "development/webp-canvas-20261216"
+  },
+  {
+   "subject": "Record the Detekt budget pass",
+   "branch": "development/gpx-ui-cancel-20261216"
+  },
+  {
+   "subject": "Record the Detekt budget pass",
+   "branch": "development/png-ihdr-20261216"
+  },
+  {
+   "subject": "Record the Detekt budget pass",
+   "branch": "development/gpx-cancel-20261216"
+  },
+  {
+   "subject": "Record the Detekt budget pass",
+   "branch": "development/gps-track-batch-20261216"
+  },
+  {
+   "subject": "Record the Detekt budget pass",
+   "branch": "development/map-import-batch-20261216"
+  },
+  {
+   "subject": "Record the Detekt budget pass",
+   "branch": "development/heif-still-20261216"
+  },
+  {
+   "subject": "Record the Detekt budget pass",
+   "branch": "development/map-geometry-batch-20261216"
+  },
+  {
+   "subject": "Record the Detekt budget pass",
+   "branch": "development/bmp-header-20261216"
+  },
+  {
+   "subject": "Record the Detekt budget pass",
+   "branch": "development/restore-cancel-batch-20261216"
+  },
+  {
+   "subject": "Record the Detekt budget pass",
+   "branch": "development/data-safety-batch-20261216"
+  },
+  {
+   "subject": "Record the Detekt budget pass",
+   "branch": "development/export-snapshot-20261216"
+  },
+  {
+   "subject": "Record the Detekt budget pass",
+   "branch": "development/jpeg-stream-20261216"
+  },
+  {
+   "subject": "Record the Detekt budget pass",
+   "branch": "development/export-webp-header-20261216"
+  }
+ ],
+ "a763a61a0": [
+  {
+   "subject": "Harden AI model I/O, storage diagnostics and offline regression coverage",
+   "branch": "development/unified-grok-chatgpt-20261216"
+  },
+  {
+   "subject": "Harden AI model I/O, storage diagnostics and offline regression coverage",
+   "branch": "development/jpeg-sof-20261216"
+  },
+  {
+   "subject": "Harden AI model I/O, storage diagnostics and offline regression coverage",
+   "branch": "development/webp-canvas-20261216"
+  },
+  {
+   "subject": "Harden AI model I/O, storage diagnostics and offline regression coverage",
+   "branch": "development/gpx-ui-cancel-20261216"
+  },
+  {
+   "subject": "Harden AI model I/O, storage diagnostics and offline regression coverage",
+   "branch": "development/png-ihdr-20261216"
+  },
+  {
+   "subject": "Harden AI model I/O, storage diagnostics and offline regression coverage",
+   "branch": "development/gpx-cancel-20261216"
+  },
+  {
+   "subject": "Harden AI model I/O, storage diagnostics and offline regression coverage",
+   "branch": "development/gps-track-batch-20261216"
+  },
+  {
+   "subject": "Harden AI model I/O, storage diagnostics and offline regression coverage",
+   "branch": "development/map-import-batch-20261216"
+  },
+  {
+   "subject": "Harden AI model I/O, storage diagnostics and offline regression coverage",
+   "branch": "development/heif-still-20261216"
+  },
+  {
+   "subject": "Harden AI model I/O, storage diagnostics and offline regression coverage",
+   "branch": "development/map-geometry-batch-20261216"
+  },
+  {
+   "subject": "Harden AI model I/O, storage diagnostics and offline regression coverage",
+   "branch": "development/bmp-header-20261216"
+  },
+  {
+   "subject": "Harden AI model I/O, storage diagnostics and offline regression coverage",
+   "branch": "development/restore-cancel-batch-20261216"
+  },
+  {
+   "subject": "Harden AI model I/O, storage diagnostics and offline regression coverage",
+   "branch": "development/data-safety-batch-20261216"
+  },
+  {
+   "subject": "Harden AI model I/O, storage diagnostics and offline regression coverage",
+   "branch": "development/export-snapshot-20261216"
+  },
+  {
+   "subject": "Harden AI model I/O, storage diagnostics and offline regression coverage",
+   "branch": "development/jpeg-stream-20261216"
+  },
+  {
+   "subject": "Harden AI model I/O, storage diagnostics and offline regression coverage",
+   "branch": "development/export-webp-header-20261216"
+  },
+  {
+   "subject": "Harden AI model I/O, storage diagnostics and offline regression coverage",
+   "branch": "development/export-integrity-20261216"
+  },
+  {
+   "subject": "Harden AI model I/O, storage diagnostics and offline regression coverage",
+   "branch": "development/reliability-batch-20261216"
+  }
+ ],
+ "bea5fcc0a": [
+  {
+   "subject": "Require process-local verified model file identity before digest cache reuse",
+   "branch": "development/jpeg-sof-20261216"
+  },
+  {
+   "subject": "Require process-local verified model file identity before digest cache reuse",
+   "branch": "development/webp-canvas-20261216"
+  },
+  {
+   "subject": "Require process-local verified model file identity before digest cache reuse",
+   "branch": "development/gpx-ui-cancel-20261216"
+  },
+  {
+   "subject": "Require process-local verified model file identity before digest cache reuse",
+   "branch": "development/png-ihdr-20261216"
+  },
+  {
+   "subject": "Require process-local verified model file identity before digest cache reuse",
+   "branch": "development/gpx-cancel-20261216"
+  },
+  {
+   "subject": "Require process-local verified model file identity before digest cache reuse",
+   "branch": "development/gps-track-batch-20261216"
+  },
+  {
+   "subject": "Require process-local verified model file identity before digest cache reuse",
+   "branch": "development/map-import-batch-20261216"
+  },
+  {
+   "subject": "Require process-local verified model file identity before digest cache reuse",
+   "branch": "development/heif-still-20261216"
+  },
+  {
+   "subject": "Require process-local verified model file identity before digest cache reuse",
+   "branch": "development/map-geometry-batch-20261216"
+  },
+  {
+   "subject": "Require process-local verified model file identity before digest cache reuse",
+   "branch": "development/bmp-header-20261216"
+  },
+  {
+   "subject": "Require process-local verified model file identity before digest cache reuse",
+   "branch": "development/restore-cancel-batch-20261216"
+  },
+  {
+   "subject": "Require process-local verified model file identity before digest cache reuse",
+   "branch": "development/data-safety-batch-20261216"
+  },
+  {
+   "subject": "Require process-local verified model file identity before digest cache reuse",
+   "branch": "development/export-snapshot-20261216"
+  },
+  {
+   "subject": "Require process-local verified model file identity before digest cache reuse",
+   "branch": "development/jpeg-stream-20261216"
+  },
+  {
+   "subject": "Require process-local verified model file identity before digest cache reuse",
+   "branch": "development/export-webp-header-20261216"
+  },
+  {
+   "subject": "Require process-local verified model file identity before digest cache reuse",
+   "branch": "development/export-integrity-20261216"
+  },
+  {
+   "subject": "Require process-local verified model file identity before digest cache reuse",
+   "branch": "development/reliability-batch-20261216"
+  },
+  {
+   "subject": "Require process-local verified model file identity before digest cache reuse",
+   "branch": "development/ai-integrity-20261216"
+  }
+ ],
+ "792ec84cc": [
+  {
+   "subject": "Reject a late or repeated WebP VP8X header",
+   "branch": "development/planner-input-security-20261216"
+  },
+  {
+   "subject": "Reject a late or repeated WebP VP8X header",
+   "branch": "development/unified-grok-chatgpt-20261216"
+  },
+  {
+   "subject": "Reject a late or repeated WebP VP8X header",
+   "branch": "development/jpeg-sof-20261216"
+  },
+  {
+   "subject": "Reject a late or repeated WebP VP8X header",
+   "branch": "development/webp-canvas-20261216"
+  },
+  {
+   "subject": "Reject a late or repeated WebP VP8X header",
+   "branch": "development/gpx-ui-cancel-20261216"
+  },
+  {
+   "subject": "Reject a late or repeated WebP VP8X header",
+   "branch": "development/png-ihdr-20261216"
+  },
+  {
+   "subject": "Reject a late or repeated WebP VP8X header",
+   "branch": "development/gpx-cancel-20261216"
+  },
+  {
+   "subject": "Reject a late or repeated WebP VP8X header",
+   "branch": "development/gps-track-batch-20261216"
+  },
+  {
+   "subject": "Reject a late or repeated WebP VP8X header",
+   "branch": "development/map-import-batch-20261216"
+  },
+  {
+   "subject": "Reject a late or repeated WebP VP8X header",
+   "branch": "development/heif-still-20261216"
+  },
+  {
+   "subject": "Reject a late or repeated WebP VP8X header",
+   "branch": "development/map-geometry-batch-20261216"
+  },
+  {
+   "subject": "Reject a late or repeated WebP VP8X header",
+   "branch": "development/bmp-header-20261216"
+  },
+  {
+   "subject": "Reject a late or repeated WebP VP8X header",
+   "branch": "development/restore-cancel-batch-20261216"
+  },
+  {
+   "subject": "Reject a late or repeated WebP VP8X header",
+   "branch": "development/data-safety-batch-20261216"
+  },
+  {
+   "subject": "Reject a late or repeated WebP VP8X header",
+   "branch": "development/export-snapshot-20261216"
+  },
+  {
+   "subject": "Reject a late or repeated WebP VP8X header",
+   "branch": "development/jpeg-stream-20261216"
+  },
+  {
+   "subject": "Reject a late or repeated WebP VP8X header",
+   "branch": "development/export-webp-header-20261216"
+  }
+ ],
+ "f2335f0a3": [
+  {
+   "subject": "Record CI evidence for the WebP header candidate",
+   "branch": "development/planner-input-security-20261216"
+  },
+  {
+   "subject": "Record CI evidence for the WebP header candidate",
+   "branch": "development/unified-grok-chatgpt-20261216"
+  },
+  {
+   "subject": "Record CI evidence for the WebP header candidate",
+   "branch": "development/jpeg-sof-20261216"
+  },
+  {
+   "subject": "Record CI evidence for the WebP header candidate",
+   "branch": "development/webp-canvas-20261216"
+  },
+  {
+   "subject": "Record CI evidence for the WebP header candidate",
+   "branch": "development/gpx-ui-cancel-20261216"
+  },
+  {
+   "subject": "Record CI evidence for the WebP header candidate",
+   "branch": "development/png-ihdr-20261216"
+  },
+  {
+   "subject": "Record CI evidence for the WebP header candidate",
+   "branch": "development/gpx-cancel-20261216"
+  },
+  {
+   "subject": "Record CI evidence for the WebP header candidate",
+   "branch": "development/gps-track-batch-20261216"
+  },
+  {
+   "subject": "Record CI evidence for the WebP header candidate",
+   "branch": "development/map-import-batch-20261216"
+  },
+  {
+   "subject": "Record CI evidence for the WebP header candidate",
+   "branch": "development/heif-still-20261216"
+  },
+  {
+   "subject": "Record CI evidence for the WebP header candidate",
+   "branch": "development/map-geometry-batch-20261216"
+  },
+  {
+   "subject": "Record CI evidence for the WebP header candidate",
+   "branch": "development/bmp-header-20261216"
+  },
+  {
+   "subject": "Record CI evidence for the WebP header candidate",
+   "branch": "development/restore-cancel-batch-20261216"
+  },
+  {
+   "subject": "Record CI evidence for the WebP header candidate",
+   "branch": "development/data-safety-batch-20261216"
+  },
+  {
+   "subject": "Record CI evidence for the WebP header candidate",
+   "branch": "development/export-snapshot-20261216"
+  },
+  {
+   "subject": "Record CI evidence for the WebP header candidate",
+   "branch": "development/jpeg-stream-20261216"
+  },
+  {
+   "subject": "Record CI evidence for the WebP header candidate",
+   "branch": "development/export-webp-header-20261216"
+  }
+ ],
+ "38ad5ef2c": [
+  {
+   "subject": "Bring every Detekt rule back inside its budget",
+   "branch": "development/planner-input-security-20261216"
+  },
+  {
+   "subject": "Bring every Detekt rule back inside its budget",
+   "branch": "development/unified-grok-chatgpt-20261216"
+  },
+  {
+   "subject": "Bring every Detekt rule back inside its budget",
+   "branch": "development/jpeg-sof-20261216"
+  },
+  {
+   "subject": "Bring every Detekt rule back inside its budget",
+   "branch": "development/webp-canvas-20261216"
+  },
+  {
+   "subject": "Bring every Detekt rule back inside its budget",
+   "branch": "development/gpx-ui-cancel-20261216"
+  },
+  {
+   "subject": "Bring every Detekt rule back inside its budget",
+   "branch": "development/png-ihdr-20261216"
+  },
+  {
+   "subject": "Bring every Detekt rule back inside its budget",
+   "branch": "development/gpx-cancel-20261216"
+  },
+  {
+   "subject": "Bring every Detekt rule back inside its budget",
+   "branch": "development/gps-track-batch-20261216"
+  },
+  {
+   "subject": "Bring every Detekt rule back inside its budget",
+   "branch": "development/map-import-batch-20261216"
+  },
+  {
+   "subject": "Bring every Detekt rule back inside its budget",
+   "branch": "development/heif-still-20261216"
+  },
+  {
+   "subject": "Bring every Detekt rule back inside its budget",
+   "branch": "development/map-geometry-batch-20261216"
+  },
+  {
+   "subject": "Bring every Detekt rule back inside its budget",
+   "branch": "development/bmp-header-20261216"
+  },
+  {
+   "subject": "Bring every Detekt rule back inside its budget",
+   "branch": "development/restore-cancel-batch-20261216"
+  },
+  {
+   "subject": "Bring every Detekt rule back inside its budget",
+   "branch": "development/data-safety-batch-20261216"
+  },
+  {
+   "subject": "Bring every Detekt rule back inside its budget",
+   "branch": "development/export-snapshot-20261216"
+  },
+  {
+   "subject": "Bring every Detekt rule back inside its budget",
+   "branch": "development/jpeg-stream-20261216"
+  },
+  {
+   "subject": "Bring every Detekt rule back inside its budget",
+   "branch": "development/export-webp-header-20261216"
+  }
+ ],
+ "e5a8e1c31": [
+  {
+   "subject": "Verify PNG chunk integrity and honor cancellation throughout photo export",
+   "branch": "development/unified-grok-chatgpt-20261216"
+  },
+  {
+   "subject": "Verify PNG chunk integrity and honor cancellation throughout photo export",
+   "branch": "development/jpeg-sof-20261216"
+  },
+  {
+   "subject": "Verify PNG chunk integrity and honor cancellation throughout photo export",
+   "branch": "development/webp-canvas-20261216"
+  },
+  {
+   "subject": "Verify PNG chunk integrity and honor cancellation throughout photo export",
+   "branch": "development/gpx-ui-cancel-20261216"
+  },
+  {
+   "subject": "Verify PNG chunk integrity and honor cancellation throughout photo export",
+   "branch": "development/png-ihdr-20261216"
+  },
+  {
+   "subject": "Verify PNG chunk integrity and honor cancellation throughout photo export",
+   "branch": "development/gpx-cancel-20261216"
+  },
+  {
+   "subject": "Verify PNG chunk integrity and honor cancellation throughout photo export",
+   "branch": "development/gps-track-batch-20261216"
+  },
+  {
+   "subject": "Verify PNG chunk integrity and honor cancellation throughout photo export",
+   "branch": "development/map-import-batch-20261216"
+  },
+  {
+   "subject": "Verify PNG chunk integrity and honor cancellation throughout photo export",
+   "branch": "development/heif-still-20261216"
+  },
+  {
+   "subject": "Verify PNG chunk integrity and honor cancellation throughout photo export",
+   "branch": "development/map-geometry-batch-20261216"
+  },
+  {
+   "subject": "Verify PNG chunk integrity and honor cancellation throughout photo export",
+   "branch": "development/bmp-header-20261216"
+  },
+  {
+   "subject": "Verify PNG chunk integrity and honor cancellation throughout photo export",
+   "branch": "development/restore-cancel-batch-20261216"
+  },
+  {
+   "subject": "Verify PNG chunk integrity and honor cancellation throughout photo export",
+   "branch": "development/data-safety-batch-20261216"
+  },
+  {
+   "subject": "Verify PNG chunk integrity and honor cancellation throughout photo export",
+   "branch": "development/export-snapshot-20261216"
+  },
+  {
+   "subject": "Verify PNG chunk integrity and honor cancellation throughout photo export",
+   "branch": "development/jpeg-stream-20261216"
+  },
+  {
+   "subject": "Verify PNG chunk integrity and honor cancellation throughout photo export",
+   "branch": "development/export-webp-header-20261216"
+  },
+  {
+   "subject": "Verify PNG chunk integrity and honor cancellation throughout photo export",
+   "branch": "development/export-integrity-20261216"
+  }
+ ],
+ "8a1d1c4d6": [
+  {
+   "subject": "Harden route geometry snapshots and area cancellation",
+   "branch": "development/field-readiness-integration-20261216"
+  },
+  {
+   "subject": "Harden route geometry snapshots and area cancellation",
+   "branch": "development/weather-diary-identity-20261216"
+  },
+  {
+   "subject": "Harden route geometry snapshots and area cancellation",
+   "branch": "development/safety-delivery-20261216"
+  },
+  {
+   "subject": "Harden route geometry snapshots and area cancellation",
+   "branch": "development/webp-canvas-match-20261216"
+  },
+  {
+   "subject": "Harden route geometry snapshots and area cancellation",
+   "branch": "development/webp-bitstream-20261216"
+  },
+  {
+   "subject": "Harden route geometry snapshots and area cancellation",
+   "branch": "development/native-input-safety-20261216"
+  },
+  {
+   "subject": "Harden route geometry snapshots and area cancellation",
+   "branch": "development/planner-input-security-20261216"
+  },
+  {
+   "subject": "Harden route geometry snapshots and area cancellation",
+   "branch": "development/unified-grok-chatgpt-20261216"
+  },
+  {
+   "subject": "Harden route geometry snapshots and area cancellation",
+   "branch": "development/gpx-ui-cancel-20261216"
+  },
+  {
+   "subject": "Harden route geometry snapshots and area cancellation",
+   "branch": "development/gpx-cancel-20261216"
+  },
+  {
+   "subject": "Harden route geometry snapshots and area cancellation",
+   "branch": "development/gps-track-batch-20261216"
+  },
+  {
+   "subject": "Harden route geometry snapshots and area cancellation",
+   "branch": "development/map-import-batch-20261216"
+  },
+  {
+   "subject": "Harden route geometry snapshots and area cancellation",
+   "branch": "development/map-geometry-batch-20261216"
+  }
+ ],
+ "c67141f92": [
+  {
+   "subject": "Isolate PNG validation and simplify BMP bounds without weakening checks",
+   "branch": "development/release-lint-20261216"
+  },
+  {
+   "subject": "Isolate PNG validation and simplify BMP bounds without weakening checks",
+   "branch": "development/release-roadmap-20261216"
+  },
+  {
+   "subject": "Isolate PNG validation and simplify BMP bounds without weakening checks",
+   "branch": "development/route-navigation-worker-20261216"
+  },
+  {
+   "subject": "Isolate PNG validation and simplify BMP bounds without weakening checks",
+   "branch": "development/release-data-gates-20261216"
+  },
+  {
+   "subject": "Isolate PNG validation and simplify BMP bounds without weakening checks",
+   "branch": "development/field-readiness-integration-20261216"
+  },
+  {
+   "subject": "Isolate PNG validation and simplify BMP bounds without weakening checks",
+   "branch": "development/weather-diary-identity-20261216"
+  },
+  {
+   "subject": "Isolate PNG validation and simplify BMP bounds without weakening checks",
+   "branch": "development/safety-delivery-20261216"
+  },
+  {
+   "subject": "Isolate PNG validation and simplify BMP bounds without weakening checks",
+   "branch": "development/webp-canvas-match-20261216"
+  },
+  {
+   "subject": "Isolate PNG validation and simplify BMP bounds without weakening checks",
+   "branch": "development/webp-bitstream-20261216"
+  },
+  {
+   "subject": "Isolate PNG validation and simplify BMP bounds without weakening checks",
+   "branch": "development/native-input-safety-20261216"
+  },
+  {
+   "subject": "Isolate PNG validation and simplify BMP bounds without weakening checks",
+   "branch": "development/planner-input-security-20261216"
+  },
+  {
+   "subject": "Isolate PNG validation and simplify BMP bounds without weakening checks",
+   "branch": "development/unified-grok-chatgpt-20261216"
+  }
+ ],
+ "d7788ba11": [
+  {
+   "subject": "Consolidate image parser primitives and activate unified validation gates",
+   "branch": "development/release-lint-20261216"
+  },
+  {
+   "subject": "Consolidate image parser primitives and activate unified validation gates",
+   "branch": "development/release-roadmap-20261216"
+  },
+  {
+   "subject": "Consolidate image parser primitives and activate unified validation gates",
+   "branch": "development/route-navigation-worker-20261216"
+  },
+  {
+   "subject": "Consolidate image parser primitives and activate unified validation gates",
+   "branch": "development/release-data-gates-20261216"
+  },
+  {
+   "subject": "Consolidate image parser primitives and activate unified validation gates",
+   "branch": "development/field-readiness-integration-20261216"
+  },
+  {
+   "subject": "Consolidate image parser primitives and activate unified validation gates",
+   "branch": "development/weather-diary-identity-20261216"
+  },
+  {
+   "subject": "Consolidate image parser primitives and activate unified validation gates",
+   "branch": "development/safety-delivery-20261216"
+  },
+  {
+   "subject": "Consolidate image parser primitives and activate unified validation gates",
+   "branch": "development/webp-canvas-match-20261216"
+  },
+  {
+   "subject": "Consolidate image parser primitives and activate unified validation gates",
+   "branch": "development/webp-bitstream-20261216"
+  },
+  {
+   "subject": "Consolidate image parser primitives and activate unified validation gates",
+   "branch": "development/native-input-safety-20261216"
+  },
+  {
+   "subject": "Consolidate image parser primitives and activate unified validation gates",
+   "branch": "development/planner-input-security-20261216"
+  },
+  {
+   "subject": "Consolidate image parser primitives and activate unified validation gates",
+   "branch": "development/unified-grok-chatgpt-20261216"
+  }
+ ],
+ "2c3b9737c": [
+  {
+   "subject": "Consolidate PNG primitives and reject inconsistent weather cache expiry",
+   "branch": "development/release-lint-20261216"
+  },
+  {
+   "subject": "Consolidate PNG primitives and reject inconsistent weather cache expiry",
+   "branch": "development/release-roadmap-20261216"
+  },
+  {
+   "subject": "Consolidate PNG primitives and reject inconsistent weather cache expiry",
+   "branch": "development/route-navigation-worker-20261216"
+  },
+  {
+   "subject": "Consolidate PNG primitives and reject inconsistent weather cache expiry",
+   "branch": "development/release-data-gates-20261216"
+  },
+  {
+   "subject": "Consolidate PNG primitives and reject inconsistent weather cache expiry",
+   "branch": "development/field-readiness-integration-20261216"
+  },
+  {
+   "subject": "Consolidate PNG primitives and reject inconsistent weather cache expiry",
+   "branch": "development/weather-diary-identity-20261216"
+  },
+  {
+   "subject": "Consolidate PNG primitives and reject inconsistent weather cache expiry",
+   "branch": "development/safety-delivery-20261216"
+  },
+  {
+   "subject": "Consolidate PNG primitives and reject inconsistent weather cache expiry",
+   "branch": "development/webp-canvas-match-20261216"
+  },
+  {
+   "subject": "Consolidate PNG primitives and reject inconsistent weather cache expiry",
+   "branch": "development/webp-bitstream-20261216"
+  },
+  {
+   "subject": "Consolidate PNG primitives and reject inconsistent weather cache expiry",
+   "branch": "development/native-input-safety-20261216"
+  },
+  {
+   "subject": "Consolidate PNG primitives and reject inconsistent weather cache expiry",
+   "branch": "development/planner-input-security-20261216"
+  },
+  {
+   "subject": "Consolidate PNG primitives and reject inconsistent weather cache expiry",
+   "branch": "development/unified-grok-chatgpt-20261216"
+  }
+ ],
+ "302166e2d": [
+  {
+   "subject": "Enable twelve existing Super Lab quality and reference workflows on unified branch",
+   "branch": "development/release-lint-20261216"
+  },
+  {
+   "subject": "Enable twelve existing Super Lab quality and reference workflows on unified branch",
+   "branch": "development/release-roadmap-20261216"
+  },
+  {
+   "subject": "Enable twelve existing Super Lab quality and reference workflows on unified branch",
+   "branch": "development/route-navigation-worker-20261216"
+  },
+  {
+   "subject": "Enable twelve existing Super Lab quality and reference workflows on unified branch",
+   "branch": "development/release-data-gates-20261216"
+  },
+  {
+   "subject": "Enable twelve existing Super Lab quality and reference workflows on unified branch",
+   "branch": "development/field-readiness-integration-20261216"
+  },
+  {
+   "subject": "Enable twelve existing Super Lab quality and reference workflows on unified branch",
+   "branch": "development/weather-diary-identity-20261216"
+  },
+  {
+   "subject": "Enable twelve existing Super Lab quality and reference workflows on unified branch",
+   "branch": "development/safety-delivery-20261216"
+  },
+  {
+   "subject": "Enable twelve existing Super Lab quality and reference workflows on unified branch",
+   "branch": "development/webp-canvas-match-20261216"
+  },
+  {
+   "subject": "Enable twelve existing Super Lab quality and reference workflows on unified branch",
+   "branch": "development/webp-bitstream-20261216"
+  },
+  {
+   "subject": "Enable twelve existing Super Lab quality and reference workflows on unified branch",
+   "branch": "development/native-input-safety-20261216"
+  },
+  {
+   "subject": "Enable twelve existing Super Lab quality and reference workflows on unified branch",
+   "branch": "development/planner-input-security-20261216"
+  },
+  {
+   "subject": "Enable twelve existing Super Lab quality and reference workflows on unified branch",
+   "branch": "development/unified-grok-chatgpt-20261216"
+  }
+ ],
+ "90d032fcd": [
+  {
+   "subject": "Expose only redacted secret finding metadata for security triage",
+   "branch": "development/release-lint-20261216"
+  },
+  {
+   "subject": "Expose only redacted secret finding metadata for security triage",
+   "branch": "development/release-roadmap-20261216"
+  },
+  {
+   "subject": "Expose only redacted secret finding metadata for security triage",
+   "branch": "development/route-navigation-worker-20261216"
+  },
+  {
+   "subject": "Expose only redacted secret finding metadata for security triage",
+   "branch": "development/release-data-gates-20261216"
+  },
+  {
+   "subject": "Expose only redacted secret finding metadata for security triage",
+   "branch": "development/field-readiness-integration-20261216"
+  },
+  {
+   "subject": "Expose only redacted secret finding metadata for security triage",
+   "branch": "development/weather-diary-identity-20261216"
+  },
+  {
+   "subject": "Expose only redacted secret finding metadata for security triage",
+   "branch": "development/safety-delivery-20261216"
+  },
+  {
+   "subject": "Expose only redacted secret finding metadata for security triage",
+   "branch": "development/webp-canvas-match-20261216"
+  },
+  {
+   "subject": "Expose only redacted secret finding metadata for security triage",
+   "branch": "development/webp-bitstream-20261216"
+  },
+  {
+   "subject": "Expose only redacted secret finding metadata for security triage",
+   "branch": "development/native-input-safety-20261216"
+  },
+  {
+   "subject": "Expose only redacted secret finding metadata for security triage",
+   "branch": "development/planner-input-security-20261216"
+  },
+  {
+   "subject": "Expose only redacted secret finding metadata for security triage",
+   "branch": "development/unified-grok-chatgpt-20261216"
+  }
+ ],
+ "a5890b598": [
+  {
+   "subject": "Reject insufficient map import budget before I/O and honor cancellation",
+   "branch": "development/field-readiness-integration-20261216"
+  },
+  {
+   "subject": "Reject insufficient map import budget before I/O and honor cancellation",
+   "branch": "development/weather-diary-identity-20261216"
+  },
+  {
+   "subject": "Reject insufficient map import budget before I/O and honor cancellation",
+   "branch": "development/safety-delivery-20261216"
+  },
+  {
+   "subject": "Reject insufficient map import budget before I/O and honor cancellation",
+   "branch": "development/webp-canvas-match-20261216"
+  },
+  {
+   "subject": "Reject insufficient map import budget before I/O and honor cancellation",
+   "branch": "development/webp-bitstream-20261216"
+  },
+  {
+   "subject": "Reject insufficient map import budget before I/O and honor cancellation",
+   "branch": "development/native-input-safety-20261216"
+  },
+  {
+   "subject": "Reject insufficient map import budget before I/O and honor cancellation",
+   "branch": "development/planner-input-security-20261216"
+  },
+  {
+   "subject": "Reject insufficient map import budget before I/O and honor cancellation",
+   "branch": "development/unified-grok-chatgpt-20261216"
+  },
+  {
+   "subject": "Reject insufficient map import budget before I/O and honor cancellation",
+   "branch": "development/gpx-ui-cancel-20261216"
+  },
+  {
+   "subject": "Reject insufficient map import budget before I/O and honor cancellation",
+   "branch": "development/gpx-cancel-20261216"
+  },
+  {
+   "subject": "Reject insufficient map import budget before I/O and honor cancellation",
+   "branch": "development/gps-track-batch-20261216"
+  },
+  {
+   "subject": "Reject insufficient map import budget before I/O and honor cancellation",
+   "branch": "development/map-import-batch-20261216"
+  }
+ ],
+ "88145b12d": [
+  {
+   "subject": "Integrate five Grok image hardening patches with map track and fix JPEG dimensions",
+   "branch": "development/release-lint-20261216"
+  },
+  {
+   "subject": "Integrate five Grok image hardening patches with map track and fix JPEG dimensions",
+   "branch": "development/route-navigation-worker-20261216"
+  },
+  {
+   "subject": "Integrate five Grok image hardening patches with map track and fix JPEG dimensions",
+   "branch": "development/release-data-gates-20261216"
+  },
+  {
+   "subject": "Integrate five Grok image hardening patches with map track and fix JPEG dimensions",
+   "branch": "development/field-readiness-integration-20261216"
+  },
+  {
+   "subject": "Integrate five Grok image hardening patches with map track and fix JPEG dimensions",
+   "branch": "development/weather-diary-identity-20261216"
+  },
+  {
+   "subject": "Integrate five Grok image hardening patches with map track and fix JPEG dimensions",
+   "branch": "development/safety-delivery-20261216"
+  },
+  {
+   "subject": "Integrate five Grok image hardening patches with map track and fix JPEG dimensions",
+   "branch": "development/webp-canvas-match-20261216"
+  },
+  {
+   "subject": "Integrate five Grok image hardening patches with map track and fix JPEG dimensions",
+   "branch": "development/webp-bitstream-20261216"
+  },
+  {
+   "subject": "Integrate five Grok image hardening patches with map track and fix JPEG dimensions",
+   "branch": "development/native-input-safety-20261216"
+  },
+  {
+   "subject": "Integrate five Grok image hardening patches with map track and fix JPEG dimensions",
+   "branch": "development/planner-input-security-20261216"
+  },
+  {
+   "subject": "Integrate five Grok image hardening patches with map track and fix JPEG dimensions",
+   "branch": "development/unified-grok-chatgpt-20261216"
+  }
+ ],
+ "980d23b54": [
+  {
+   "subject": "Fix JPEG regression fixture and isolate BMP header validation",
+   "branch": "development/release-lint-20261216"
+  },
+  {
+   "subject": "Fix JPEG regression fixture and isolate BMP header validation",
+   "branch": "development/route-navigation-worker-20261216"
+  },
+  {
+   "subject": "Fix JPEG regression fixture and isolate BMP header validation",
+   "branch": "development/release-data-gates-20261216"
+  },
+  {
+   "subject": "Fix JPEG regression fixture and isolate BMP header validation",
+   "branch": "development/field-readiness-integration-20261216"
+  },
+  {
+   "subject": "Fix JPEG regression fixture and isolate BMP header validation",
+   "branch": "development/weather-diary-identity-20261216"
+  },
+  {
+   "subject": "Fix JPEG regression fixture and isolate BMP header validation",
+   "branch": "development/safety-delivery-20261216"
+  },
+  {
+   "subject": "Fix JPEG regression fixture and isolate BMP header validation",
+   "branch": "development/webp-canvas-match-20261216"
+  },
+  {
+   "subject": "Fix JPEG regression fixture and isolate BMP header validation",
+   "branch": "development/webp-bitstream-20261216"
+  },
+  {
+   "subject": "Fix JPEG regression fixture and isolate BMP header validation",
+   "branch": "development/native-input-safety-20261216"
+  },
+  {
+   "subject": "Fix JPEG regression fixture and isolate BMP header validation",
+   "branch": "development/planner-input-security-20261216"
+  },
+  {
+   "subject": "Fix JPEG regression fixture and isolate BMP header validation",
+   "branch": "development/unified-grok-chatgpt-20261216"
+  }
+ ],
+ "9007e8d28": [
+  {
+   "subject": "Isolate JPEG structural parser and simplify redundant WebP state",
+   "branch": "development/release-lint-20261216"
+  },
+  {
+   "subject": "Isolate JPEG structural parser and simplify redundant WebP state",
+   "branch": "development/route-navigation-worker-20261216"
+  },
+  {
+   "subject": "Isolate JPEG structural parser and simplify redundant WebP state",
+   "branch": "development/release-data-gates-20261216"
+  },
+  {
+   "subject": "Isolate JPEG structural parser and simplify redundant WebP state",
+   "branch": "development/field-readiness-integration-20261216"
+  },
+  {
+   "subject": "Isolate JPEG structural parser and simplify redundant WebP state",
+   "branch": "development/weather-diary-identity-20261216"
+  },
+  {
+   "subject": "Isolate JPEG structural parser and simplify redundant WebP state",
+   "branch": "development/safety-delivery-20261216"
+  },
+  {
+   "subject": "Isolate JPEG structural parser and simplify redundant WebP state",
+   "branch": "development/webp-canvas-match-20261216"
+  },
+  {
+   "subject": "Isolate JPEG structural parser and simplify redundant WebP state",
+   "branch": "development/webp-bitstream-20261216"
+  },
+  {
+   "subject": "Isolate JPEG structural parser and simplify redundant WebP state",
+   "branch": "development/native-input-safety-20261216"
+  },
+  {
+   "subject": "Isolate JPEG structural parser and simplify redundant WebP state",
+   "branch": "development/planner-input-security-20261216"
+  },
+  {
+   "subject": "Isolate JPEG structural parser and simplify redundant WebP state",
+   "branch": "development/unified-grok-chatgpt-20261216"
+  }
+ ],
+ "a90ac7466": [
+  {
+   "subject": "Prevent planner input truncation and verify exact Gitleaks exceptions",
+   "branch": "development/release-lint-20261216"
+  },
+  {
+   "subject": "Prevent planner input truncation and verify exact Gitleaks exceptions",
+   "branch": "development/release-roadmap-20261216"
+  },
+  {
+   "subject": "Prevent planner input truncation and verify exact Gitleaks exceptions",
+   "branch": "development/route-navigation-worker-20261216"
+  },
+  {
+   "subject": "Prevent planner input truncation and verify exact Gitleaks exceptions",
+   "branch": "development/release-data-gates-20261216"
+  },
+  {
+   "subject": "Prevent planner input truncation and verify exact Gitleaks exceptions",
+   "branch": "development/field-readiness-integration-20261216"
+  },
+  {
+   "subject": "Prevent planner input truncation and verify exact Gitleaks exceptions",
+   "branch": "development/weather-diary-identity-20261216"
+  },
+  {
+   "subject": "Prevent planner input truncation and verify exact Gitleaks exceptions",
+   "branch": "development/safety-delivery-20261216"
+  },
+  {
+   "subject": "Prevent planner input truncation and verify exact Gitleaks exceptions",
+   "branch": "development/webp-canvas-match-20261216"
+  },
+  {
+   "subject": "Prevent planner input truncation and verify exact Gitleaks exceptions",
+   "branch": "development/webp-bitstream-20261216"
+  },
+  {
+   "subject": "Prevent planner input truncation and verify exact Gitleaks exceptions",
+   "branch": "development/native-input-safety-20261216"
+  },
+  {
+   "subject": "Prevent planner input truncation and verify exact Gitleaks exceptions",
+   "branch": "development/planner-input-security-20261216"
+  }
+ ],
+ "407db8da0": [
+  {
+   "subject": "Record verified planner and security CI evidence",
+   "branch": "development/release-lint-20261216"
+  },
+  {
+   "subject": "Record verified planner and security CI evidence",
+   "branch": "development/release-roadmap-20261216"
+  },
+  {
+   "subject": "Record verified planner and security CI evidence",
+   "branch": "development/route-navigation-worker-20261216"
+  },
+  {
+   "subject": "Record verified planner and security CI evidence",
+   "branch": "development/release-data-gates-20261216"
+  },
+  {
+   "subject": "Record verified planner and security CI evidence",
+   "branch": "development/field-readiness-integration-20261216"
+  },
+  {
+   "subject": "Record verified planner and security CI evidence",
+   "branch": "development/weather-diary-identity-20261216"
+  },
+  {
+   "subject": "Record verified planner and security CI evidence",
+   "branch": "development/safety-delivery-20261216"
+  },
+  {
+   "subject": "Record verified planner and security CI evidence",
+   "branch": "development/webp-canvas-match-20261216"
+  },
+  {
+   "subject": "Record verified planner and security CI evidence",
+   "branch": "development/webp-bitstream-20261216"
+  },
+  {
+   "subject": "Record verified planner and security CI evidence",
+   "branch": "development/native-input-safety-20261216"
+  },
+  {
+   "subject": "Record verified planner and security CI evidence",
+   "branch": "development/planner-input-security-20261216"
+  }
+ ],
+ "406691b5e": [
+  {
+   "subject": "Add cooperative cancellation to reviewed GPX export",
+   "branch": "development/release-data-gates-20261216"
+  },
+  {
+   "subject": "Add cooperative cancellation to reviewed GPX export",
+   "branch": "development/field-readiness-integration-20261216"
+  },
+  {
+   "subject": "Add cooperative cancellation to reviewed GPX export",
+   "branch": "development/weather-diary-identity-20261216"
+  },
+  {
+   "subject": "Add cooperative cancellation to reviewed GPX export",
+   "branch": "development/safety-delivery-20261216"
+  },
+  {
+   "subject": "Add cooperative cancellation to reviewed GPX export",
+   "branch": "development/webp-canvas-match-20261216"
+  },
+  {
+   "subject": "Add cooperative cancellation to reviewed GPX export",
+   "branch": "development/webp-bitstream-20261216"
+  },
+  {
+   "subject": "Add cooperative cancellation to reviewed GPX export",
+   "branch": "development/native-input-safety-20261216"
+  },
+  {
+   "subject": "Add cooperative cancellation to reviewed GPX export",
+   "branch": "development/planner-input-security-20261216"
+  },
+  {
+   "subject": "Add cooperative cancellation to reviewed GPX export",
+   "branch": "development/unified-grok-chatgpt-20261216"
+  },
+  {
+   "subject": "Add cooperative cancellation to reviewed GPX export",
+   "branch": "development/gpx-ui-cancel-20261216"
+  },
+  {
+   "subject": "Add cooperative cancellation to reviewed GPX export",
+   "branch": "development/gpx-cancel-20261216"
+  }
+ ],
+ "4300f517f": [
+  {
+   "subject": "Validate GPS continuation snapshot before recorder mutation",
+   "branch": "development/field-readiness-integration-20261216"
+  },
+  {
+   "subject": "Validate GPS continuation snapshot before recorder mutation",
+   "branch": "development/weather-diary-identity-20261216"
+  },
+  {
+   "subject": "Validate GPS continuation snapshot before recorder mutation",
+   "branch": "development/safety-delivery-20261216"
+  },
+  {
+   "subject": "Validate GPS continuation snapshot before recorder mutation",
+   "branch": "development/webp-canvas-match-20261216"
+  },
+  {
+   "subject": "Validate GPS continuation snapshot before recorder mutation",
+   "branch": "development/webp-bitstream-20261216"
+  },
+  {
+   "subject": "Validate GPS continuation snapshot before recorder mutation",
+   "branch": "development/native-input-safety-20261216"
+  },
+  {
+   "subject": "Validate GPS continuation snapshot before recorder mutation",
+   "branch": "development/planner-input-security-20261216"
+  },
+  {
+   "subject": "Validate GPS continuation snapshot before recorder mutation",
+   "branch": "development/unified-grok-chatgpt-20261216"
+  },
+  {
+   "subject": "Validate GPS continuation snapshot before recorder mutation",
+   "branch": "development/gpx-ui-cancel-20261216"
+  },
+  {
+   "subject": "Validate GPS continuation snapshot before recorder mutation",
+   "branch": "development/gpx-cancel-20261216"
+  },
+  {
+   "subject": "Validate GPS continuation snapshot before recorder mutation",
+   "branch": "development/gps-track-batch-20261216"
+  }
+ ],
+ "d5b1682f8": [
+  {
+   "subject": "Bound JNI inference input and repair native source analysis gates",
+   "branch": "development/release-lint-20261216"
+  },
+  {
+   "subject": "Bound JNI inference input and repair native source analysis gates",
+   "branch": "development/release-roadmap-20261216"
+  },
+  {
+   "subject": "Bound JNI inference input and repair native source analysis gates",
+   "branch": "development/route-navigation-worker-20261216"
+  },
+  {
+   "subject": "Bound JNI inference input and repair native source analysis gates",
+   "branch": "development/release-data-gates-20261216"
+  },
+  {
+   "subject": "Bound JNI inference input and repair native source analysis gates",
+   "branch": "development/field-readiness-integration-20261216"
+  },
+  {
+   "subject": "Bound JNI inference input and repair native source analysis gates",
+   "branch": "development/weather-diary-identity-20261216"
+  },
+  {
+   "subject": "Bound JNI inference input and repair native source analysis gates",
+   "branch": "development/safety-delivery-20261216"
+  },
+  {
+   "subject": "Bound JNI inference input and repair native source analysis gates",
+   "branch": "development/webp-canvas-match-20261216"
+  },
+  {
+   "subject": "Bound JNI inference input and repair native source analysis gates",
+   "branch": "development/webp-bitstream-20261216"
+  },
+  {
+   "subject": "Bound JNI inference input and repair native source analysis gates",
+   "branch": "development/native-input-safety-20261216"
+  }
+ ],
+ "c869865f2": [
+  {
+   "subject": "Express Java-owned JNI string return and handle pending exception",
+   "branch": "development/release-lint-20261216"
+  },
+  {
+   "subject": "Express Java-owned JNI string return and handle pending exception",
+   "branch": "development/release-roadmap-20261216"
+  },
+  {
+   "subject": "Express Java-owned JNI string return and handle pending exception",
+   "branch": "development/route-navigation-worker-20261216"
+  },
+  {
+   "subject": "Express Java-owned JNI string return and handle pending exception",
+   "branch": "development/release-data-gates-20261216"
+  },
+  {
+   "subject": "Express Java-owned JNI string return and handle pending exception",
+   "branch": "development/field-readiness-integration-20261216"
+  },
+  {
+   "subject": "Express Java-owned JNI string return and handle pending exception",
+   "branch": "development/weather-diary-identity-20261216"
+  },
+  {
+   "subject": "Express Java-owned JNI string return and handle pending exception",
+   "branch": "development/safety-delivery-20261216"
+  },
+  {
+   "subject": "Express Java-owned JNI string return and handle pending exception",
+   "branch": "development/webp-canvas-match-20261216"
+  },
+  {
+   "subject": "Express Java-owned JNI string return and handle pending exception",
+   "branch": "development/webp-bitstream-20261216"
+  },
+  {
+   "subject": "Express Java-owned JNI string return and handle pending exception",
+   "branch": "development/native-input-safety-20261216"
+  }
+ ],
+ "690cf6c84": [
+  {
+   "subject": "Record verified native safety and research CI evidence",
+   "branch": "development/release-lint-20261216"
+  },
+  {
+   "subject": "Record verified native safety and research CI evidence",
+   "branch": "development/release-roadmap-20261216"
+  },
+  {
+   "subject": "Record verified native safety and research CI evidence",
+   "branch": "development/route-navigation-worker-20261216"
+  },
+  {
+   "subject": "Record verified native safety and research CI evidence",
+   "branch": "development/release-data-gates-20261216"
+  },
+  {
+   "subject": "Record verified native safety and research CI evidence",
+   "branch": "development/field-readiness-integration-20261216"
+  },
+  {
+   "subject": "Record verified native safety and research CI evidence",
+   "branch": "development/weather-diary-identity-20261216"
+  },
+  {
+   "subject": "Record verified native safety and research CI evidence",
+   "branch": "development/safety-delivery-20261216"
+  },
+  {
+   "subject": "Record verified native safety and research CI evidence",
+   "branch": "development/webp-canvas-match-20261216"
+  },
+  {
+   "subject": "Record verified native safety and research CI evidence",
+   "branch": "development/webp-bitstream-20261216"
+  },
+  {
+   "subject": "Record verified native safety and research CI evidence",
+   "branch": "development/native-input-safety-20261216"
+  }
+ ],
+ "67eccfdb9": [
+  {
+   "subject": "Propagate screen coroutine cancellation to GPX export",
+   "branch": "development/release-data-gates-20261216"
+  },
+  {
+   "subject": "Propagate screen coroutine cancellation to GPX export",
+   "branch": "development/field-readiness-integration-20261216"
+  },
+  {
+   "subject": "Propagate screen coroutine cancellation to GPX export",
+   "branch": "development/weather-diary-identity-20261216"
+  },
+  {
+   "subject": "Propagate screen coroutine cancellation to GPX export",
+   "branch": "development/safety-delivery-20261216"
+  },
+  {
+   "subject": "Propagate screen coroutine cancellation to GPX export",
+   "branch": "development/webp-canvas-match-20261216"
+  },
+  {
+   "subject": "Propagate screen coroutine cancellation to GPX export",
+   "branch": "development/webp-bitstream-20261216"
+  },
+  {
+   "subject": "Propagate screen coroutine cancellation to GPX export",
+   "branch": "development/native-input-safety-20261216"
+  },
+  {
+   "subject": "Propagate screen coroutine cancellation to GPX export",
+   "branch": "development/planner-input-security-20261216"
+  },
+  {
+   "subject": "Propagate screen coroutine cancellation to GPX export",
+   "branch": "development/unified-grok-chatgpt-20261216"
+  },
+  {
+   "subject": "Propagate screen coroutine cancellation to GPX export",
+   "branch": "development/gpx-ui-cancel-20261216"
+  }
+ ],
+ "03cb11123": [
+  {
+   "subject": "Keep weather diary notes out of ambiguous place filters",
+   "branch": "development/release-lint-20261216"
+  },
+  {
+   "subject": "Keep weather diary notes out of ambiguous place filters",
+   "branch": "development/release-roadmap-20261216"
+  },
+  {
+   "subject": "Keep weather diary notes out of ambiguous place filters",
+   "branch": "development/route-navigation-worker-20261216"
+  },
+  {
+   "subject": "Keep weather diary notes out of ambiguous place filters",
+   "branch": "development/release-data-gates-20261216"
+  },
+  {
+   "subject": "Keep weather diary notes out of ambiguous place filters",
+   "branch": "development/field-readiness-integration-20261216"
+  },
+  {
+   "subject": "Keep weather diary notes out of ambiguous place filters",
+   "branch": "development/weather-diary-identity-20261216"
+  }
+ ],
+ "688a29f67": [
+  {
+   "subject": "Record source and JVM versions in weather diary test logs",
+   "branch": "development/release-lint-20261216"
+  },
+  {
+   "subject": "Record source and JVM versions in weather diary test logs",
+   "branch": "development/release-roadmap-20261216"
+  },
+  {
+   "subject": "Record source and JVM versions in weather diary test logs",
+   "branch": "development/route-navigation-worker-20261216"
+  },
+  {
+   "subject": "Record source and JVM versions in weather diary test logs",
+   "branch": "development/release-data-gates-20261216"
+  },
+  {
+   "subject": "Record source and JVM versions in weather diary test logs",
+   "branch": "development/field-readiness-integration-20261216"
+  },
+  {
+   "subject": "Record source and JVM versions in weather diary test logs",
+   "branch": "development/weather-diary-identity-20261216"
+  }
+ ],
+ "4c416de91": [
+  {
+   "subject": "Document verified weather diary regression results",
+   "branch": "development/release-lint-20261216"
+  },
+  {
+   "subject": "Document verified weather diary regression results",
+   "branch": "development/release-roadmap-20261216"
+  },
+  {
+   "subject": "Document verified weather diary regression results",
+   "branch": "development/route-navigation-worker-20261216"
+  },
+  {
+   "subject": "Document verified weather diary regression results",
+   "branch": "development/release-data-gates-20261216"
+  },
+  {
+   "subject": "Document verified weather diary regression results",
+   "branch": "development/field-readiness-integration-20261216"
+  },
+  {
+   "subject": "Document verified weather diary regression results",
+   "branch": "development/weather-diary-identity-20261216"
+  }
+ ],
+ "a55500913": [
+  {
+   "subject": "DALVETER AI Super Lab: Dot coordination ledger, quality gates and reports",
+   "branch": "development/ai-super-lab-dot-20261217"
+  },
+  {
+   "subject": "DALVETER AI Super Lab: Dot coordination ledger, quality gates and reports",
+   "branch": "development/lab-mcp-quota-integrity-20261217"
+  },
+  {
+   "subject": "DALVETER AI Super Lab: Dot coordination ledger, quality gates and reports",
+   "branch": "development/lab-held-recovery-report-20261217"
+  },
+  {
+   "subject": "DALVETER AI Super Lab: Dot coordination ledger, quality gates and reports",
+   "branch": "development/lab-hosted-provider-holds-20261217"
+  },
+  {
+   "subject": "DALVETER AI Super Lab: Dot coordination ledger, quality gates and reports",
+   "branch": "development/lab-antigravity-stop-20261217"
+  }
+ ],
+ "eb1e06ae4": [
+  {
+   "subject": "Fix AI lab seed transaction and binary result boundary after CI regression",
+   "branch": "development/ai-super-lab-dot-20261217"
+  },
+  {
+   "subject": "Fix AI lab seed transaction and binary result boundary after CI regression",
+   "branch": "development/lab-mcp-quota-integrity-20261217"
+  },
+  {
+   "subject": "Fix AI lab seed transaction and binary result boundary after CI regression",
+   "branch": "development/lab-held-recovery-report-20261217"
+  },
+  {
+   "subject": "Fix AI lab seed transaction and binary result boundary after CI regression",
+   "branch": "development/lab-hosted-provider-holds-20261217"
+  },
+  {
+   "subject": "Fix AI lab seed transaction and binary result boundary after CI regression",
+   "branch": "development/lab-antigravity-stop-20261217"
+  }
+ ],
+ "1f7124189": [
+  {
+   "subject": "Record verified AI Super Lab CI and checkpoint",
+   "branch": "development/ai-super-lab-dot-20261217"
+  },
+  {
+   "subject": "Record verified AI Super Lab CI and checkpoint",
+   "branch": "development/lab-mcp-quota-integrity-20261217"
+  },
+  {
+   "subject": "Record verified AI Super Lab CI and checkpoint",
+   "branch": "development/lab-held-recovery-report-20261217"
+  },
+  {
+   "subject": "Record verified AI Super Lab CI and checkpoint",
+   "branch": "development/lab-hosted-provider-holds-20261217"
+  },
+  {
+   "subject": "Record verified AI Super Lab CI and checkpoint",
+   "branch": "development/lab-antigravity-stop-20261217"
+  }
+ ],
+ "5d780d71a": [
+  {
+   "subject": "Add atomic batch reservations and harden AI Super Lab intake",
+   "branch": "development/ai-super-lab-dot-20261217"
+  },
+  {
+   "subject": "Add atomic batch reservations and harden AI Super Lab intake",
+   "branch": "development/lab-mcp-quota-integrity-20261217"
+  },
+  {
+   "subject": "Add atomic batch reservations and harden AI Super Lab intake",
+   "branch": "development/lab-held-recovery-report-20261217"
+  },
+  {
+   "subject": "Add atomic batch reservations and harden AI Super Lab intake",
+   "branch": "development/lab-hosted-provider-holds-20261217"
+  },
+  {
+   "subject": "Add atomic batch reservations and harden AI Super Lab intake",
+   "branch": "development/lab-antigravity-stop-20261217"
+  }
+ ],
+ "80c03cb54": [
+  {
+   "subject": "Record successful AI Super Lab batch validation",
+   "branch": "development/ai-super-lab-dot-20261217"
+  },
+  {
+   "subject": "Record successful AI Super Lab batch validation",
+   "branch": "development/lab-mcp-quota-integrity-20261217"
+  },
+  {
+   "subject": "Record successful AI Super Lab batch validation",
+   "branch": "development/lab-held-recovery-report-20261217"
+  },
+  {
+   "subject": "Record successful AI Super Lab batch validation",
+   "branch": "development/lab-hosted-provider-holds-20261217"
+  },
+  {
+   "subject": "Record successful AI Super Lab batch validation",
+   "branch": "development/lab-antigravity-stop-20261217"
+  }
+ ],
+ "3578834a6": [
+  {
+   "subject": "Document Antigravity CLI setup and regional authorization result [skip ci]",
+   "branch": "development/ai-super-lab-dot-20261217"
+  },
+  {
+   "subject": "Document Antigravity CLI setup and regional authorization result [skip ci]",
+   "branch": "development/lab-mcp-quota-integrity-20261217"
+  },
+  {
+   "subject": "Document Antigravity CLI setup and regional authorization result [skip ci]",
+   "branch": "development/lab-held-recovery-report-20261217"
+  },
+  {
+   "subject": "Document Antigravity CLI setup and regional authorization result [skip ci]",
+   "branch": "development/lab-hosted-provider-holds-20261217"
+  },
+  {
+   "subject": "Document Antigravity CLI setup and regional authorization result [skip ci]",
+   "branch": "development/lab-antigravity-stop-20261217"
+  }
+ ],
+ "707c537df": [
+  {
+   "subject": "Keep an unavailable Antigravity provider blocked in the lab ledger",
+   "branch": "development/ai-super-lab-dot-20261217"
+  },
+  {
+   "subject": "Keep an unavailable Antigravity provider blocked in the lab ledger",
+   "branch": "development/lab-mcp-quota-integrity-20261217"
+  },
+  {
+   "subject": "Keep an unavailable Antigravity provider blocked in the lab ledger",
+   "branch": "development/lab-held-recovery-report-20261217"
+  },
+  {
+   "subject": "Keep an unavailable Antigravity provider blocked in the lab ledger",
+   "branch": "development/lab-hosted-provider-holds-20261217"
+  },
+  {
+   "subject": "Keep an unavailable Antigravity provider blocked in the lab ledger",
+   "branch": "development/lab-antigravity-stop-20261217"
+  }
+ ],
+ "d38661181": [
+  {
+   "subject": "Document Antigravity stop and exact offline evidence",
+   "branch": "development/ai-super-lab-dot-20261217"
+  },
+  {
+   "subject": "Document Antigravity stop and exact offline evidence",
+   "branch": "development/lab-mcp-quota-integrity-20261217"
+  },
+  {
+   "subject": "Document Antigravity stop and exact offline evidence",
+   "branch": "development/lab-held-recovery-report-20261217"
+  },
+  {
+   "subject": "Document Antigravity stop and exact offline evidence",
+   "branch": "development/lab-hosted-provider-holds-20261217"
+  },
+  {
+   "subject": "Document Antigravity stop and exact offline evidence",
+   "branch": "development/lab-antigravity-stop-20261217"
+  }
+ ],
+ "84958c8a2": [
+  {
+   "subject": "test(backup): reproduce false GEAR restore counts on rejected writes",
+   "branch": "development/dot-restore-primary-readback-sources-20261217"
+  },
+  {
+   "subject": "test(backup): reproduce false GEAR restore counts on rejected writes",
+   "branch": "development/dot-restore-live-readback-evidence-20261217"
+  },
+  {
+   "subject": "test(backup): reproduce false GEAR restore counts on rejected writes",
+   "branch": "development/dot-backup-section-write-receipts-20261217"
+  },
+  {
+   "subject": "test(backup): reproduce false GEAR restore counts on rejected writes",
+   "branch": "development/dot-backup-planner-write-receipt-20261217"
+  },
+  {
+   "subject": "test(backup): reproduce false GEAR restore counts on rejected writes",
+   "branch": "development/dot-backup-gear-write-receipt-20261217"
+  }
+ ],
+ "8fa600511": [
+  {
+   "subject": "fix(backup): count GEAR restore only after confirmed persistence",
+   "branch": "development/dot-restore-primary-readback-sources-20261217"
+  },
+  {
+   "subject": "fix(backup): count GEAR restore only after confirmed persistence",
+   "branch": "development/dot-restore-live-readback-evidence-20261217"
+  },
+  {
+   "subject": "fix(backup): count GEAR restore only after confirmed persistence",
+   "branch": "development/dot-backup-section-write-receipts-20261217"
+  },
+  {
+   "subject": "fix(backup): count GEAR restore only after confirmed persistence",
+   "branch": "development/dot-backup-planner-write-receipt-20261217"
+  },
+  {
+   "subject": "fix(backup): count GEAR restore only after confirmed persistence",
+   "branch": "development/dot-backup-gear-write-receipt-20261217"
+  }
+ ],
+ "47b46a875": [
+  {
+   "subject": "docs(backup): record verified GEAR receipt and unchanged public restore guards",
+   "branch": "development/dot-restore-primary-readback-sources-20261217"
+  },
+  {
+   "subject": "docs(backup): record verified GEAR receipt and unchanged public restore guards",
+   "branch": "development/dot-restore-live-readback-evidence-20261217"
+  },
+  {
+   "subject": "docs(backup): record verified GEAR receipt and unchanged public restore guards",
+   "branch": "development/dot-backup-section-write-receipts-20261217"
+  },
+  {
+   "subject": "docs(backup): record verified GEAR receipt and unchanged public restore guards",
+   "branch": "development/dot-backup-planner-write-receipt-20261217"
+  },
+  {
+   "subject": "docs(backup): record verified GEAR receipt and unchanged public restore guards",
+   "branch": "development/dot-backup-gear-write-receipt-20261217"
+  }
+ ],
+ "6e6d01139": [
+  {
+   "subject": "Integrate offline search, safety reminders and export readiness gates",
+   "branch": "development/release-lint-20261216"
+  },
+  {
+   "subject": "Integrate offline search, safety reminders and export readiness gates",
+   "branch": "development/release-roadmap-20261216"
+  },
+  {
+   "subject": "Integrate offline search, safety reminders and export readiness gates",
+   "branch": "development/route-navigation-worker-20261216"
+  },
+  {
+   "subject": "Integrate offline search, safety reminders and export readiness gates",
+   "branch": "development/release-data-gates-20261216"
+  },
+  {
+   "subject": "Integrate offline search, safety reminders and export readiness gates",
+   "branch": "development/field-readiness-integration-20261216"
+  }
+ ],
+ "7ab71544f": [
+  {
+   "subject": "Distinguish unit-test class JARs from APK and AAB tasks",
+   "branch": "development/release-lint-20261216"
+  },
+  {
+   "subject": "Distinguish unit-test class JARs from APK and AAB tasks",
+   "branch": "development/release-roadmap-20261216"
+  },
+  {
+   "subject": "Distinguish unit-test class JARs from APK and AAB tasks",
+   "branch": "development/route-navigation-worker-20261216"
+  },
+  {
+   "subject": "Distinguish unit-test class JARs from APK and AAB tasks",
+   "branch": "development/release-data-gates-20261216"
+  },
+  {
+   "subject": "Distinguish unit-test class JARs from APK and AAB tasks",
+   "branch": "development/field-readiness-integration-20261216"
+  }
+ ],
+ "5706fbb5b": [
+  {
+   "subject": "Record integrated DALVETER host evidence and Android gate retry",
+   "branch": "development/release-lint-20261216"
+  },
+  {
+   "subject": "Record integrated DALVETER host evidence and Android gate retry",
+   "branch": "development/release-roadmap-20261216"
+  },
+  {
+   "subject": "Record integrated DALVETER host evidence and Android gate retry",
+   "branch": "development/route-navigation-worker-20261216"
+  },
+  {
+   "subject": "Record integrated DALVETER host evidence and Android gate retry",
+   "branch": "development/release-data-gates-20261216"
+  },
+  {
+   "subject": "Record integrated DALVETER host evidence and Android gate retry",
+   "branch": "development/field-readiness-integration-20261216"
+  }
+ ],
+ "bf28d59ee": [
+  {
+   "subject": "Record successful Android compile and targeted JVM tests",
+   "branch": "development/release-lint-20261216"
+  },
+  {
+   "subject": "Record successful Android compile and targeted JVM tests",
+   "branch": "development/release-roadmap-20261216"
+  },
+  {
+   "subject": "Record successful Android compile and targeted JVM tests",
+   "branch": "development/route-navigation-worker-20261216"
+  },
+  {
+   "subject": "Record successful Android compile and targeted JVM tests",
+   "branch": "development/release-data-gates-20261216"
+  },
+  {
+   "subject": "Record successful Android compile and targeted JVM tests",
+   "branch": "development/field-readiness-integration-20261216"
+  }
+ ],
+ "7489aa06a": [
+  {
+   "subject": "Draft weather clock and local AI retry regression tests [skip ci]",
+   "branch": "petro/native-regression-drafts-20261220"
+  },
+  {
+   "subject": "Draft weather clock and local AI retry regression tests [skip ci]",
+   "branch": "petro/ai-synthetic-storage-batch-20261220"
+  },
+  {
+   "subject": "Draft weather clock and local AI retry regression tests [skip ci]",
+   "branch": "petro/ai-model-history-privacy-20261220"
+  },
+  {
+   "subject": "Draft weather clock and local AI retry regression tests [skip ci]",
+   "branch": "petro/ai-encyclopedia-stale-receipt-20261220"
+  }
+ ],
+ "bfb84df31": [
+  {
+   "subject": "Align focused weather fixture with surrounding tests [skip ci]",
+   "branch": "petro/native-regression-drafts-20261220"
+  },
+  {
+   "subject": "Align focused weather fixture with surrounding tests [skip ci]",
+   "branch": "petro/ai-synthetic-storage-batch-20261220"
+  },
+  {
+   "subject": "Align focused weather fixture with surrounding tests [skip ci]",
+   "branch": "petro/ai-model-history-privacy-20261220"
+  },
+  {
+   "subject": "Align focused weather fixture with surrounding tests [skip ci]",
+   "branch": "petro/ai-encyclopedia-stale-receipt-20261220"
+  }
+ ],
+ "29149d778": [
+  {
+   "subject": "Test exact antimeridian viewport at both polar bounds [skip ci]",
+   "branch": "petro/native-regression-drafts-20261220"
+  },
+  {
+   "subject": "Test exact antimeridian viewport at both polar bounds [skip ci]",
+   "branch": "petro/ai-synthetic-storage-batch-20261220"
+  },
+  {
+   "subject": "Test exact antimeridian viewport at both polar bounds [skip ci]",
+   "branch": "petro/ai-model-history-privacy-20261220"
+  },
+  {
+   "subject": "Test exact antimeridian viewport at both polar bounds [skip ci]",
+   "branch": "petro/ai-encyclopedia-stale-receipt-20261220"
+  }
+ ],
+ "29df7050b": [
+  {
+   "subject": "Verify retry replaces persisted host conversation reply [skip ci]",
+   "branch": "petro/native-regression-drafts-20261220"
+  },
+  {
+   "subject": "Verify retry replaces persisted host conversation reply [skip ci]",
+   "branch": "petro/ai-synthetic-storage-batch-20261220"
+  },
+  {
+   "subject": "Verify retry replaces persisted host conversation reply [skip ci]",
+   "branch": "petro/ai-model-history-privacy-20261220"
+  },
+  {
+   "subject": "Verify retry replaces persisted host conversation reply [skip ci]",
+   "branch": "petro/ai-encyclopedia-stale-receipt-20261220"
+  }
+ ],
+ "f4310c7a7": [
+  {
+   "subject": "Verify weather cache exact receipt boundary in host suite [skip ci]",
+   "branch": "petro/native-regression-drafts-20261220"
+  },
+  {
+   "subject": "Verify weather cache exact receipt boundary in host suite [skip ci]",
+   "branch": "petro/ai-synthetic-storage-batch-20261220"
+  },
+  {
+   "subject": "Verify weather cache exact receipt boundary in host suite [skip ci]",
+   "branch": "petro/ai-model-history-privacy-20261220"
+  },
+  {
+   "subject": "Verify weather cache exact receipt boundary in host suite [skip ci]",
+   "branch": "petro/ai-encyclopedia-stale-receipt-20261220"
+  }
+ ],
+ "4541a0b4f": [
+  {
+   "subject": "Record five hosted provider holds without enabling requests",
+   "branch": "development/ai-super-lab-dot-20261217"
+  },
+  {
+   "subject": "Record five hosted provider holds without enabling requests",
+   "branch": "development/lab-mcp-quota-integrity-20261217"
+  },
+  {
+   "subject": "Record five hosted provider holds without enabling requests",
+   "branch": "development/lab-held-recovery-report-20261217"
+  },
+  {
+   "subject": "Record five hosted provider holds without enabling requests",
+   "branch": "development/lab-hosted-provider-holds-20261217"
+  }
+ ],
+ "2e66c7de2": [
+  {
+   "subject": "Record primary provider notices and exact offline hold evidence",
+   "branch": "development/ai-super-lab-dot-20261217"
+  },
+  {
+   "subject": "Record primary provider notices and exact offline hold evidence",
+   "branch": "development/lab-mcp-quota-integrity-20261217"
+  },
+  {
+   "subject": "Record primary provider notices and exact offline hold evidence",
+   "branch": "development/lab-held-recovery-report-20261217"
+  },
+  {
+   "subject": "Record primary provider notices and exact offline hold evidence",
+   "branch": "development/lab-hosted-provider-holds-20261217"
+  }
+ ],
+ "83c31c55c": [
+  {
+   "subject": "test(backup): expose a rejected planner receipt and sidecar overwrite risk",
+   "branch": "development/dot-restore-primary-readback-sources-20261217"
+  },
+  {
+   "subject": "test(backup): expose a rejected planner receipt and sidecar overwrite risk",
+   "branch": "development/dot-restore-live-readback-evidence-20261217"
+  },
+  {
+   "subject": "test(backup): expose a rejected planner receipt and sidecar overwrite risk",
+   "branch": "development/dot-backup-section-write-receipts-20261217"
+  },
+  {
+   "subject": "test(backup): expose a rejected planner receipt and sidecar overwrite risk",
+   "branch": "development/dot-backup-planner-write-receipt-20261217"
+  }
+ ],
+ "403ee67ec": [
+  {
+   "subject": "fix(backup): require a confirmed plan write before reporting restore and applying planner sidecars",
+   "branch": "development/dot-restore-primary-readback-sources-20261217"
+  },
+  {
+   "subject": "fix(backup): require a confirmed plan write before reporting restore and applying planner sidecars",
+   "branch": "development/dot-restore-live-readback-evidence-20261217"
+  },
+  {
+   "subject": "fix(backup): require a confirmed plan write before reporting restore and applying planner sidecars",
+   "branch": "development/dot-backup-section-write-receipts-20261217"
+  },
+  {
+   "subject": "fix(backup): require a confirmed plan write before reporting restore and applying planner sidecars",
+   "branch": "development/dot-backup-planner-write-receipt-20261217"
+  }
+ ],
+ "220382f24": [
+  {
+   "subject": "docs(backup): record verified planner write rejection and unchanged guards",
+   "branch": "development/dot-restore-primary-readback-sources-20261217"
+  },
+  {
+   "subject": "docs(backup): record verified planner write rejection and unchanged guards",
+   "branch": "development/dot-restore-live-readback-evidence-20261217"
+  },
+  {
+   "subject": "docs(backup): record verified planner write rejection and unchanged guards",
+   "branch": "development/dot-backup-section-write-receipts-20261217"
+  },
+  {
+   "subject": "docs(backup): record verified planner write rejection and unchanged guards",
+   "branch": "development/dot-backup-planner-write-receipt-20261217"
+  }
+ ],
+ "657fe39f4": [
+  {
+   "subject": "Preserve storage cancellation and validate merged Android manifest",
+   "branch": "development/release-lint-20261216"
+  },
+  {
+   "subject": "Preserve storage cancellation and validate merged Android manifest",
+   "branch": "development/release-roadmap-20261216"
+  },
+  {
+   "subject": "Preserve storage cancellation and validate merged Android manifest",
+   "branch": "development/route-navigation-worker-20261216"
+  },
+  {
+   "subject": "Preserve storage cancellation and validate merged Android manifest",
+   "branch": "development/release-data-gates-20261216"
+  }
+ ],
+ "dbfe096a2": [
+  {
+   "subject": "Record storage and source-manifest verification evidence",
+   "branch": "development/release-lint-20261216"
+  },
+  {
+   "subject": "Record storage and source-manifest verification evidence",
+   "branch": "development/release-roadmap-20261216"
+  },
+  {
+   "subject": "Record storage and source-manifest verification evidence",
+   "branch": "development/route-navigation-worker-20261216"
+  },
+  {
+   "subject": "Record storage and source-manifest verification evidence",
+   "branch": "development/release-data-gates-20261216"
+  }
+ ],
+ "fc286fc7c": [
+  {
+   "subject": "Record merged manifest and 125 passing Android data tests",
+   "branch": "development/release-lint-20261216"
+  },
+  {
+   "subject": "Record merged manifest and 125 passing Android data tests",
+   "branch": "development/release-roadmap-20261216"
+  },
+  {
+   "subject": "Record merged manifest and 125 passing Android data tests",
+   "branch": "development/route-navigation-worker-20261216"
+  },
+  {
+   "subject": "Record merged manifest and 125 passing Android data tests",
+   "branch": "development/release-data-gates-20261216"
+  }
+ ],
+ "a709ae630": [
+  {
+   "subject": "test(backup): reproduce false receipt counts across six synthetic local stores",
+   "branch": "development/dot-restore-primary-readback-sources-20261217"
+  },
+  {
+   "subject": "test(backup): reproduce false receipt counts across six synthetic local stores",
+   "branch": "development/dot-restore-live-readback-evidence-20261217"
+  },
+  {
+   "subject": "test(backup): reproduce false receipt counts across six synthetic local stores",
+   "branch": "development/dot-backup-section-write-receipts-20261217"
+  }
+ ],
+ "87dd3f508": [
+  {
+   "subject": "fix(backup): require confirmed persistence across six restore sections",
+   "branch": "development/dot-restore-primary-readback-sources-20261217"
+  },
+  {
+   "subject": "fix(backup): require confirmed persistence across six restore sections",
+   "branch": "development/dot-restore-live-readback-evidence-20261217"
+  },
+  {
+   "subject": "fix(backup): require confirmed persistence across six restore sections",
+   "branch": "development/dot-backup-section-write-receipts-20261217"
+  }
+ ],
+ "aed5f65f0": [
+  {
+   "subject": "ci(backup): verify inherited GEAR and PLANNER receipts with the grouped matrix",
+   "branch": "development/dot-restore-primary-readback-sources-20261217"
+  },
+  {
+   "subject": "ci(backup): verify inherited GEAR and PLANNER receipts with the grouped matrix",
+   "branch": "development/dot-restore-live-readback-evidence-20261217"
+  },
+  {
+   "subject": "ci(backup): verify inherited GEAR and PLANNER receipts with the grouped matrix",
+   "branch": "development/dot-backup-section-write-receipts-20261217"
+  }
+ ],
+ "0d14a4b8e": [
+  {
+   "subject": "docs(backup): record six-section red evidence and cumulative ten-test validation",
+   "branch": "development/dot-restore-primary-readback-sources-20261217"
+  },
+  {
+   "subject": "docs(backup): record six-section red evidence and cumulative ten-test validation",
+   "branch": "development/dot-restore-live-readback-evidence-20261217"
+  },
+  {
+   "subject": "docs(backup): record six-section red evidence and cumulative ten-test validation",
+   "branch": "development/dot-backup-section-write-receipts-20261217"
+  }
+ ],
+ "4b90cdecc": [
+  {
+   "subject": "Add a source-only Android Lint gate for the release candidate",
+   "branch": "development/release-lint-20261216"
+  },
+  {
+   "subject": "Add a source-only Android Lint gate for the release candidate",
+   "branch": "development/release-roadmap-20261216"
+  },
+  {
+   "subject": "Add a source-only Android Lint gate for the release candidate",
+   "branch": "development/route-navigation-worker-20261216"
+  }
+ ],
+ "7ad73a7ce": [
+  {
+   "subject": "Test unclipped weather warning at compact width and large font [skip ci]",
+   "branch": "petro/weather-warning-ui-unverified-20261221"
+  },
+  {
+   "subject": "Test unclipped weather warning at compact width and large font [skip ci]",
+   "branch": "petro/weather-warning-compact-20261220"
+  }
+ ],
+ "6dbceb278": [
+  {
+   "subject": "test(ai): stage unwired Qwen phase receipt (UNVERIFIED) [skip ci]",
+   "branch": "petro/qwen-optional-first-sample-20261220"
+  },
+  {
+   "subject": "test(ai): stage unwired Qwen phase receipt (UNVERIFIED) [skip ci]",
+   "branch": "petro/qwen-receipt-unverified-20261220"
+  }
+ ],
+ "91c34c000": [
+  {
+   "subject": "design(home): compare three original offline-first Home concepts",
+   "branch": "petro/nav-caption-unverified-20261220"
+  },
+  {
+   "subject": "design(home): compare three original offline-first Home concepts",
+   "branch": "petro/design-ultra-lab-20261220"
+  }
+ ],
+ "37b197942": [
+  {
+   "subject": "Audit bundled graphics and register six decorative WebP prototypes",
+   "branch": "petro/nav-caption-unverified-20261220"
+  },
+  {
+   "subject": "Audit bundled graphics and register six decorative WebP prototypes",
+   "branch": "petro/design-ultra-lab-20261220"
+  }
+ ],
+ "95c19df9a": [
+  {
+   "subject": "docs: add 25-app outdoor UX benchmark for DALVETER",
+   "branch": "petro/nav-caption-unverified-20261220"
+  },
+  {
+   "subject": "docs: add 25-app outdoor UX benchmark for DALVETER",
+   "branch": "petro/design-ultra-lab-20261220"
+  }
+ ],
+ "528c711d7": [
+  {
+   "subject": "prototype(design): document visual system and isolate offline-readiness card",
+   "branch": "petro/nav-caption-unverified-20261220"
+  },
+  {
+   "subject": "prototype(design): document visual system and isolate offline-readiness card",
+   "branch": "petro/design-ultra-lab-20261220"
+  }
+ ],
+ "fc85c50de": [
+  {
+   "subject": "feat(home): prioritize a verified trip action before tools",
+   "branch": "petro/nav-caption-unverified-20261220"
+  },
+  {
+   "subject": "feat(home): prioritize a verified trip action before tools",
+   "branch": "petro/design-ultra-lab-20261220"
+  }
+ ],
+ "6ea9afdb6": [
+  {
+   "subject": "docs: distinguish verified Home renders from design mockups",
+   "branch": "petro/nav-caption-unverified-20261220"
+  },
+  {
+   "subject": "docs: distinguish verified Home renders from design mockups",
+   "branch": "petro/design-ultra-lab-20261220"
+  }
+ ],
+ "a7c513e47": [
+  {
+   "subject": "fix(home): place offline maps next to the map shortcut",
+   "branch": "petro/nav-caption-unverified-20261220"
+  },
+  {
+   "subject": "fix(home): place offline maps next to the map shortcut",
+   "branch": "petro/design-ultra-lab-20261220"
+  }
+ ],
+ "e34984a91": [
+  {
+   "subject": "Stage three original functional SVG icons for design review",
+   "branch": "petro/nav-caption-unverified-20261220"
+  },
+  {
+   "subject": "Stage three original functional SVG icons for design review",
+   "branch": "petro/design-ultra-lab-20261220"
+  }
+ ],
+ "e87431208": [
+  {
+   "subject": "Checkpoint AI SUPER LAB verified local inference and hosted admission [skip ci]",
+   "branch": "development/ai-super-lab-dot-20261217"
+  },
+  {
+   "subject": "Checkpoint AI SUPER LAB verified local inference and hosted admission [skip ci]",
+   "branch": "development/lab-mcp-quota-integrity-20261217"
+  }
+ ],
+ "6396a7822": [
+  {
+   "subject": "Add DALVETER local AI MCP gateway and offline client adapters",
+   "branch": "development/ai-super-lab-dot-20261217"
+  },
+  {
+   "subject": "Add DALVETER local AI MCP gateway and offline client adapters",
+   "branch": "development/lab-mcp-quota-integrity-20261217"
+  }
+ ],
+ "74f9077e8": [
+  {
+   "subject": "Record verified MCP gateway CI evidence and checkpoint",
+   "branch": "development/ai-super-lab-dot-20261217"
+  },
+  {
+   "subject": "Record verified MCP gateway CI evidence and checkpoint",
+   "branch": "development/lab-mcp-quota-integrity-20261217"
+  }
+ ],
+ "71babe4ba": [
+  {
+   "subject": "Reproduce a stale open Community editor overwriting a confirmed local draft",
+   "branch": "development/dot-community-text-recovery-20261217"
+  },
+  {
+   "subject": "Reproduce a stale open Community editor overwriting a confirmed local draft",
+   "branch": "development/dot-community-draft-revision-20261217"
+  }
+ ],
+ "db9301e6c": [
+  {
+   "subject": "Require the latest confirmed draft before an open Community editor writes",
+   "branch": "development/dot-community-text-recovery-20261217"
+  },
+  {
+   "subject": "Require the latest confirmed draft before an open Community editor writes",
+   "branch": "development/dot-community-draft-revision-20261217"
+  }
+ ],
+ "2d19bd1bf": [
+  {
+   "subject": "Record exact Community editor revision RED and GREEN evidence",
+   "branch": "development/dot-community-text-recovery-20261217"
+  },
+  {
+   "subject": "Record exact Community editor revision RED and GREEN evidence",
+   "branch": "development/dot-community-draft-revision-20261217"
+  }
+ ],
+ "89b4e7935": [
+  {
+   "subject": "Document offline map import and source verification limits",
+   "branch": "release-prep/official-mapsforge-regional-proof-20261217"
+  },
+  {
+   "subject": "Document offline map import and source verification limits",
+   "branch": "release-prep/offline-map-source-guide-20261217"
+  }
+ ],
+ "2d8f6094a": [
+  {
+   "subject": "Preview a bounded single KML route without saving it",
+   "branch": "development/dot-route-signed-zero-20261217"
+  },
+  {
+   "subject": "Preview a bounded single KML route without saving it",
+   "branch": "development/dot-route-kml-preview-20261217"
+  }
+ ],
+ "0d9e96f41": [
+  {
+   "subject": "Record KML source, title and GPX isolation validation [skip ci]",
+   "branch": "development/dot-route-signed-zero-20261217"
+  },
+  {
+   "subject": "Record KML source, title and GPX isolation validation [skip ci]",
+   "branch": "development/dot-route-kml-preview-20261217"
+  }
+ ],
+ "5e0da461a": [
+  {
+   "subject": "feat(backup): verify logical readback against pinned staged fingerprints without writes",
+   "branch": "development/dot-restore-primary-readback-sources-20261217"
+  },
+  {
+   "subject": "feat(backup): verify logical readback against pinned staged fingerprints without writes",
+   "branch": "development/dot-restore-live-readback-evidence-20261217"
+  }
+ ],
+ "e6ff01487": [
+  {
+   "subject": "docs(backup): record exact read-only verification tests and public restore guard evidence",
+   "branch": "development/dot-restore-primary-readback-sources-20261217"
+  },
+  {
+   "subject": "docs(backup): record exact read-only verification tests and public restore guard evidence",
+   "branch": "development/dot-restore-live-readback-evidence-20261217"
+  }
+ ],
+ "60d7148f5": [
+  {
+   "subject": "Move route projection and marker lookup off the UI thread",
+   "branch": "development/release-roadmap-20261216"
+  },
+  {
+   "subject": "Move route projection and marker lookup off the UI thread",
+   "branch": "development/route-navigation-worker-20261216"
+  }
+ ],
+ "e8e3e912a": [
+  {
+   "subject": "Reject an unsafe WebP bitstream frame size",
+   "branch": "development/webp-canvas-match-20261216"
+  },
+  {
+   "subject": "Reject an unsafe WebP bitstream frame size",
+   "branch": "development/webp-bitstream-20261216"
+  }
+ ],
+ "ca623ac5e": [
+  {
+   "subject": "[skip ci] test(map): require actual attached Anadyr as current Layers source",
+   "branch": "petro/map-attached-layer-unverified-20261221"
+  }
+ ],
+ "fd1f29c81": [
+  {
+   "subject": "[skip ci] map: report attached bundled Layers source separately",
+   "branch": "petro/map-attached-layer-unverified-20261221"
+  }
+ ],
+ "a3951cd36": [
+  {
+   "subject": "[skip ci] Add original compact Home function icons as isolated SVGs",
+   "branch": "petro/design-functional-icons-unverified-20261221"
+  }
+ ],
+ "65d6aefc6": [
+  {
+   "subject": "[skip ci] Draft 24dp Android vector equivalents for Home quick tools",
+   "branch": "petro/design-functional-icons-unverified-20261221"
+  }
+ ],
+ "cec90c5a6": [
+  {
+   "subject": "feat(weather): stage strict local-time display for two verified pilot cities [skip ci]",
+   "branch": "petro/weather-pilot-zone-unverified-20261221"
+  }
+ ],
+ "03ad37ad0": [
+  {
+   "subject": "fix(weather): show timezone-aware labels only in the existing MET city pilot [skip ci]",
+   "branch": "petro/weather-pilot-zone-unverified-20261221"
+  }
+ ],
+ "c76bfe967": [
+  {
+   "subject": "[skip ci] Preserve compact weather warning assertions from cloud draft",
+   "branch": "petro/weather-warning-ui-unverified-20261221"
+  }
+ ],
+ "db5851905": [
+  {
+   "subject": "Cover half-pixel antimeridian viewport edges [skip ci]",
+   "branch": "petro/native-regression-drafts-20261220"
+  }
+ ],
+ "c694db495": [
+  {
+   "subject": "Cover ordered GPX dateline aliases without mutating source points [skip ci]",
+   "branch": "petro/native-regression-drafts-20261220"
+  }
+ ],
+ "03bfaa709": [
+  {
+   "subject": "Cover Russian forecast day boundary across explicit time zones [skip ci]",
+   "branch": "petro/native-regression-drafts-20261220"
+  }
+ ],
+ "f87c230fa": [
+  {
+   "subject": "Preserve GPX marker identity and absolute weather cache date boundary tests [skip ci]",
+   "branch": "petro/native-regression-drafts-20261220"
+  }
+ ],
+ "b3cfedd18": [
+  {
+   "subject": "Assert compact warning typography against real layout [skip ci]",
+   "branch": "petro/weather-warning-compact-20261220"
+  }
+ ],
+ "bcabd0d8b": [
+  {
+   "subject": "Prototype opt-in first sampled token measurement without private text [skip ci]",
+   "branch": "petro/qwen-optional-first-sample-20261220"
+  }
+ ],
+ "c1338f5d5": [
+  {
+   "subject": "Add tests for completed-outing start edits and legacy notes [skip ci]",
+   "branch": "petro/journal-completed-edit-clock-20261220"
+  }
+ ],
+ "58dc3ff37": [
+  {
+   "subject": "Protect completed outing start edits without blocking legacy note edits [skip ci]",
+   "branch": "petro/journal-completed-edit-clock-20261220"
+  }
+ ],
+ "e4a04cf34": [
+  {
+   "subject": "Assemble the three synthetic Android AI storage checks [skip ci]",
+   "branch": "petro/ai-synthetic-storage-batch-20261220"
+  }
+ ],
+ "0fc38af3e": [
+  {
+   "subject": "Keep journal save errors in the finish dialog [skip ci]",
+   "branch": "petro/journal-finish-inline-20261220"
+  }
+ ],
+ "c3e1a9f40": [
+  {
+   "subject": "Type the shared guarded dialog-dismiss callback explicitly [skip ci]",
+   "branch": "petro/journal-finish-inline-20261220"
+  }
+ ],
+ "4a6c861eb": [
+  {
+   "subject": "Save synthetic Android 35 one-tap map probe and host selector tests [skip ci]",
+   "branch": "petro/map-api35-one-tap-probe-20261220"
+  }
+ ],
+ "4283ff6d7": [
+  {
+   "subject": "Reject ambiguous Android map search field evidence [skip ci]",
+   "branch": "petro/map-api35-one-tap-probe-20261220"
+  }
+ ],
+ "dddf2e327": [
+  {
+   "subject": "Test synthetic prompt history isolation after reset and scope revocation [skip ci]",
+   "branch": "petro/ai-model-history-privacy-20261220"
+  }
+ ],
+ "bc2d5d076": [
+  {
+   "subject": "Cancel pending Weather GPS when Activity stops [skip ci]",
+   "branch": "petro/weather-gps-foreground-20261220"
+  }
+ ],
+ "14ffef5a9": [
+  {
+   "subject": "Test stale encyclopedia answer after history context reset [skip ci]",
+   "branch": "petro/ai-encyclopedia-stale-receipt-20261220"
+  }
+ ],
+ "428531050": [
+  {
+   "subject": "Isolate map search button pointer and click diagnostics [skip ci]",
+   "branch": "petro/map-target-probe-unverified-20261220"
+  }
+ ],
+ "4d2c075f0": [
+  {
+   "subject": "Archive audited map touch observer as unverified diagnostic diff [skip ci]",
+   "branch": "petro/map-pointer-probe-unverified-20261220"
+  }
+ ],
+ "b182e76ce": [
+  {
+   "subject": "Archive proven synthetic smoke candidate pending caller migration [skip ci]",
+   "branch": "petro/p0-smoke-unverified-20261220"
+  }
+ ],
+ "78657208a": [
+  {
+   "subject": "Preserve unused visual outside APK assets pending test [skip ci]",
+   "branch": "petro/p0-visual-assets-20261220"
+  }
+ ],
+ "4ac10202b": [
+  {
+   "subject": "Archive exact unverified navigation caption diffs [skip ci]",
+   "branch": "petro/nav-caption-unverified-20261220"
+  }
+ ],
+ "4a4cd35d9": [
+  {
+   "subject": "Add three original DALVETER interaction concept boards [skip ci]",
+   "branch": "petro/design-ultra-lab-20261220"
+  }
+ ],
+ "4050a37df": [
+  {
+   "subject": "Record design concept contracts and contrast checks [skip ci]",
+   "branch": "petro/design-ultra-lab-20261220"
+  }
+ ],
+ "b33aad092": [
+  {
+   "subject": "Clip design boards to phone screens after rendered review [skip ci]",
+   "branch": "petro/design-ultra-lab-20261220"
+  }
+ ],
+ "0ad14745b": [
+  {
+   "subject": "Preserve blocked GPS v3 as inert UNVERIFIED patches [skip ci]",
+   "branch": "petro/gps-unverified-20261220"
+  }
+ ],
+ "872431fde": [
+  {
+   "subject": "Preserve Weather freshness candidate as UNVERIFIED [skip ci]",
+   "branch": "petro/weather-unverified-20261220"
+  }
+ ],
+ "0c5b55e14": [
+  {
+   "subject": "Preserve Knowledge empty-state candidate as UNVERIFIED [skip ci]",
+   "branch": "petro/knowledge-unverified-20261220"
+  }
+ ],
+ "66a74b167": [
+  {
+   "subject": "docs: record DALVETER map and backup validation evidence",
+   "branch": "petro/integration-20261220"
+  }
+ ],
+ "3fef4335a": [
+  {
+   "subject": "docs: append exact DALVETER integrated smoke checkpoint",
+   "branch": "petro/integration-20261220"
+  }
+ ],
+ "5511250aa": [
+  {
+   "subject": "docs: append exact nine-class DALVETER retry result",
+   "branch": "petro/integration-20261220"
+  }
+ ],
+ "45b0f1ab7": [
+  {
+   "subject": "docs: append exact full JVM and Lint results",
+   "branch": "petro/integration-20261220"
+  }
+ ],
+ "db84f7818": [
+  {
+   "subject": "docs: add DALVETER RuStore release readiness gate",
+   "branch": "petro/integration-20261220"
+  }
+ ],
+ "45d9937b3": [
+  {
+   "subject": "docs: define DALVETER three-track engineering protocol",
+   "branch": "petro/integration-20261220"
+  }
+ ],
+ "f9138d16c": [
+  {
+   "subject": "docs: record DALVETER first three-track execution receipt",
+   "branch": "petro/integration-20261220"
+  }
+ ],
+ "69ac3f235": [
+  {
+   "subject": "docs: keep a capacity-aware DALVETER work queue",
+   "branch": "petro/integration-20261220"
+  }
+ ],
+ "737eeede5": [
+  {
+   "subject": "docs: keep six dynamic DALVETER work lanes",
+   "branch": "petro/integration-20261220"
+  }
+ ],
+ "8a110e696": [
+  {
+   "subject": "docs: define the single-install offline Qwen acceptance gate",
+   "branch": "petro/integration-20261220"
+  }
+ ],
+ "c700c29c1": [
+  {
+   "subject": "docs: record DALVETER parallel interface and graphics outcomes",
+   "branch": "petro/integration-20261220"
+  }
+ ],
+ "d32a67b1e": [
+  {
+   "subject": "Record GPS audit decision and map test restart point",
+   "branch": "petro/integration-20261220"
+  }
+ ],
+ "97171dabb": [
+  {
+   "subject": "fix: confine local AI model receipt reuse to current manager",
+   "branch": "development/dot-ai-process-receipt-master-20261218"
+  }
+ ],
+ "db236e4ea": [
+  {
+   "subject": "docs: record AI cold receipt integration scope",
+   "branch": "development/dot-ai-process-receipt-master-20261218"
+  }
+ ],
+ "21c4766b9": [
+  {
+   "subject": "docs: preserve verified AI cold receipt RED and GREEN results",
+   "branch": "development/dot-ai-process-receipt-master-20261218"
+  }
+ ],
+ "e1af4afbc": [
+  {
+   "subject": "fix: verify export image format, decode and receipt from one bounded snapshot",
+   "branch": "development/dot-photo-single-snapshot-master-20261218"
+  }
+ ],
+ "1876ab1dd": [
+  {
+   "subject": "docs: describe photo snapshot provenance, bounds and verification",
+   "branch": "development/dot-photo-single-snapshot-master-20261218"
+  }
+ ],
+ "7b7eb1dfe": [
+  {
+   "subject": "docs: qualify snapshot per-photo memory and caller cancellation",
+   "branch": "development/dot-photo-single-snapshot-master-20261218"
+  }
+ ],
+ "0cd4277ee": [
+  {
+   "subject": "docs: record 30 passing photo export JVM regressions",
+   "branch": "development/dot-photo-single-snapshot-master-20261218"
+  }
+ ],
+ "e98fef492": [
+  {
+   "subject": "fix: bind local AI delete confirmation to reviewed conversation",
+   "branch": "development/dot-ai-confirmed-delete-master-20261218"
+  }
+ ],
+ "d66a8db19": [
+  {
+   "subject": "docs: record local AI delete audit and validation scope",
+   "branch": "development/dot-ai-confirmed-delete-master-20261218"
+  }
+ ],
+ "a5b063b7d": [
+  {
+   "subject": "ci: allow only internal debug class JARs in AI JVM preflight",
+   "branch": "development/dot-ai-confirmed-delete-master-20261218"
+  }
+ ],
+ "777b5d381": [
+  {
+   "subject": "docs: link one corrected package-free validation retry",
+   "branch": "development/dot-ai-confirmed-delete-master-20261218"
+  }
+ ],
+ "220eb9983": [
+  {
+   "subject": "docs: record successful AI confirmed-delete regression retry",
+   "branch": "development/dot-ai-confirmed-delete-master-20261218"
+  }
+ ],
+ "3628bb6c5": [
+  {
+   "subject": "Make the feature catalogue available directly from the navigation drawer",
+   "branch": "development/dot-catalog-drawer-return-master-20261218"
+  }
+ ],
+ "fe26cee39": [
+  {
+   "subject": "Record exact drawer catalogue accessibility evidence",
+   "branch": "development/dot-catalog-drawer-return-master-20261218"
+  }
+ ],
+ "fc31892e4": [
+  {
+   "subject": "Restore the previous Encyclopedia article viewport on reader Back",
+   "branch": "development/dot-reader-trail-offsets-20261218"
+  }
+ ],
+ "ee903f400": [
+  {
+   "subject": "Verify related article has a distinct genuine scroll position",
+   "branch": "development/dot-reader-trail-offsets-20261218"
+  }
+ ],
+ "cb7458657": [
+  {
+   "subject": "Record independent Encyclopedia reader scroll position evidence",
+   "branch": "development/dot-reader-trail-offsets-20261218"
+  }
+ ],
+ "e47ab49f9": [
+  {
+   "subject": "Wrap Control Center destinations into visible rows",
+   "branch": "development/dot-control-center-menu-wrap-20261218"
+  }
+ ],
+ "ad11ac4de": [
+  {
+   "subject": "Record independent Control Center 200 percent menu evidence",
+   "branch": "development/dot-control-center-menu-wrap-20261218"
+  }
+ ],
+ "b8b73c81c": [
+  {
+   "subject": "Return from a long field calculator to its header without losing the draft",
+   "branch": "development/dot-field-calculator-return-20261218"
+  }
+ ],
+ "4fe36e1f3": [
+  {
+   "subject": "Record exact field calculator return and draft verification",
+   "branch": "development/dot-field-calculator-return-20261218"
+  }
+ ],
+ "958fc689c": [
+  {
+   "subject": "Recover encyclopedia browsing from an unavailable personal list",
+   "branch": "development/dot-knowledge-browse-recovery-20261218"
+  }
+ ],
+ "7b3d4cd66": [
+  {
+   "subject": "Record exact encyclopedia browse component checks",
+   "branch": "development/dot-knowledge-browse-recovery-20261218"
+  }
+ ],
+ "80d7162d0": [
+  {
+   "subject": "Make field battery measurement confirmation accessible and validate prerequisites",
+   "branch": "development/dot-field-battery-confirmation-20261218"
+  }
+ ],
+ "1bd15287a": [
+  {
+   "subject": "Record exact field battery accessibility and policy checks",
+   "branch": "development/dot-field-battery-confirmation-20261218"
+  }
+ ],
+ "c6bb11e97": [
+  {
+   "subject": "Reproduce match-state allocation per row in large offline search",
+   "branch": "development/dot-offline-search-workspace-20261218"
+  }
+ ],
+ "408ae0a73": [
+  {
+   "subject": "Reuse one transient multi-term state per offline search scan",
+   "branch": "development/dot-offline-search-workspace-20261218"
+  }
+ ],
+ "c4b6578f5": [
+  {
+   "subject": "Verify nested search isolation between partial field matches",
+   "branch": "development/dot-offline-search-workspace-20261218"
+  }
+ ],
+ "a6746da14": [
+  {
+   "subject": "Record exact offline search allocation evidence",
+   "branch": "development/dot-offline-search-workspace-20261218"
+  }
+ ],
+ "046124083": [
+  {
+   "subject": "Add host regression for Plus Code paste truncation",
+   "branch": "development/dot-plus-code-recovery-20261218"
+  }
+ ],
+ "368cbb37a": [
+  {
+   "subject": "Reject truncated Plus Code pastes and guide correction offline",
+   "branch": "development/dot-plus-code-recovery-20261218"
+  }
+ ],
+ "ae36444e5": [
+  {
+   "subject": "Record exact offline Plus Code component and host verification",
+   "branch": "development/dot-plus-code-recovery-20261218"
+  }
+ ],
+ "280341d79": [
+  {
+   "subject": "Reproduce repeated offline gear kit classification lookups",
+   "branch": "development/dot-gear-inventory-classifier-20261218"
+  }
+ ],
+ "9eed7116a": [
+  {
+   "subject": "Classify offline gear kit readiness in one inventory lookup per position",
+   "branch": "development/dot-gear-inventory-classifier-20261218"
+  }
+ ],
+ "c49081555": [
+  {
+   "subject": "Record exact offline gear classifier work-budget evidence",
+   "branch": "development/dot-gear-inventory-classifier-20261218"
+  }
+ ],
+ "deb6eb86e": [
+  {
+   "subject": "Test Planner preparation empty and unavailable states before UI changes",
+   "branch": "development/dot-planner-preparation-recovery-20261218"
+  }
+ ],
+ "c4b0215bd": [
+  {
+   "subject": "Distinguish Planner preparation recovery from verified zero results",
+   "branch": "development/dot-planner-preparation-recovery-20261218"
+  }
+ ],
+ "b499ecf8d": [
+  {
+   "subject": "Verify Planner host regression against the known empty-state scaffold",
+   "branch": "development/dot-planner-preparation-recovery-20261218"
+  }
+ ],
+ "f54403b1f": [
+  {
+   "subject": "Trigger standalone Planner validation on its workflow changes",
+   "branch": "development/dot-planner-preparation-recovery-20261218"
+  }
+ ],
+ "7c6914682": [
+  {
+   "subject": "Record exact source-only Planner preparation verification",
+   "branch": "development/dot-planner-preparation-recovery-20261218"
+  }
+ ],
+ "e6038765b": [
+  {
+   "subject": "Specify how the reading queue survives opening and closing an article",
+   "branch": "development/dot-knowledge-queue-return-20261218"
+  }
+ ],
+ "fac069897": [
+  {
+   "subject": "Retain reading queue filters while visiting articles and recover offline failures",
+   "branch": "development/dot-knowledge-queue-return-20261218"
+  }
+ ],
+ "e0a3db2ec": [
+  {
+   "subject": "Announce queue failures inline and coalesce repeated offline reload taps",
+   "branch": "development/dot-knowledge-queue-return-20261218"
+  }
+ ],
+ "ff648e6da": [
+  {
+   "subject": "Keep the queue recovery entry reachable when local reading fails",
+   "branch": "development/dot-knowledge-queue-return-20261218"
+  }
+ ],
+ "5254c5fff": [
+  {
+   "subject": "Record exact reading queue recovery and accessible state evidence",
+   "branch": "development/dot-knowledge-queue-return-20261218"
+  }
+ ],
+ "4d50ad44f": [
+  {
+   "subject": "Reproduce arbitrary-precision additions across ordinary offline journal history",
+   "branch": "development/dot-journal-duration-streaming-20261218"
+  }
+ ],
+ "bbca901b0": [
+  {
+   "subject": "Summarize offline journal durations without retaining duration rows",
+   "branch": "development/dot-journal-duration-streaming-20261218"
+  }
+ ],
+ "3b896ac5e": [
+  {
+   "subject": "Record exact offline journal duration work-budget evidence",
+   "branch": "development/dot-journal-duration-streaming-20261218"
+  }
+ ],
+ "2db26af92": [
+  {
+   "subject": "Specify how Gear comparison identifies actionable positions",
+   "branch": "development/dot-gear-compare-diagnose-20261218"
+  }
+ ],
+ "13ad617fc": [
+  {
+   "subject": "Show actionable per-position Gear comparison diagnoses and open the exact kit",
+   "branch": "development/dot-gear-compare-diagnose-20261218"
+  }
+ ],
+ "e33de491f": [
+  {
+   "subject": "Record exact Gear comparison diagnosis and 200 percent proof",
+   "branch": "development/dot-gear-compare-diagnose-20261218"
+  }
+ ],
+ "6afb8df07": [
+  {
+   "subject": "Reproduce duplicate saved-track metadata probes",
+   "branch": "development/dot-track-inventory-metadata-20261217"
+  }
+ ],
+ "170b6b1b7": [
+  {
+   "subject": "Inspect saved-track type and timestamp with one no-follow metadata read",
+   "branch": "development/dot-track-inventory-metadata-20261217"
+  }
+ ],
+ "c9ad07803": [
+  {
+   "subject": "Record exact saved-track inventory metadata evidence",
+   "branch": "development/dot-track-inventory-metadata-20261217"
+  }
+ ],
+ "e81c2f5a7": [
+  {
+   "subject": "Specify pure Gear packing draft restore contract and failing baseline",
+   "branch": "development/dot-gear-packing-draft-seam-20261218"
+  }
+ ],
+ "0cd58ff4d": [
+  {
+   "subject": "Include the existing bounded Gear integer parser in host proof",
+   "branch": "development/dot-gear-packing-draft-seam-20261218"
+  }
+ ],
+ "5dc6d058f": [
+  {
+   "subject": "Recover bounded temporary Gear packing edits without touching inventory",
+   "branch": "development/dot-gear-packing-draft-seam-20261218"
+  }
+ ],
+ "23a8bb0de": [
+  {
+   "subject": "Record bounded packing state evidence and remaining runtime limit",
+   "branch": "development/dot-gear-packing-draft-seam-20261218"
+  }
+ ],
+ "95715c0fb": [
+  {
+   "subject": "Reproduce loss of active Gear packing state at double font size",
+   "branch": "development/dot-gear-packing-session-recovery-20261218"
+  }
+ ],
+ "eb4fa8163": [
+  {
+   "subject": "Reuse pinned read-only Gradle cache for slow Gear regression baseline",
+   "branch": "development/dot-gear-packing-session-recovery-20261218"
+  }
+ ],
+ "688325371": [
+  {
+   "subject": "Use memory-light Robolectric semantics mode for Gear packing baseline",
+   "branch": "development/dot-gear-packing-session-recovery-20261218"
+  }
+ ],
+ "05946a715": [
+  {
+   "subject": "Give the isolated Gear semantics test worker bounded extra heap",
+   "branch": "development/dot-gear-packing-session-recovery-20261218"
+  }
+ ],
+ "98d96f8ca": [
+  {
+   "subject": "Document blocked Gear packing Compose proof without changing product",
+   "branch": "development/dot-gear-packing-session-recovery-20261218"
+  }
+ ],
+ "1d308a04e": [
+  {
+   "subject": "Reproduce inaccessible Planner resource validation at double font size",
+   "branch": "development/dot-planner-resource-field-recovery-20261217"
+  }
+ ],
+ "1f159c3fe": [
+  {
+   "subject": "Guide recovery of invalid pre-trip Planner resource input",
+   "branch": "development/dot-planner-resource-field-recovery-20261217"
+  }
+ ],
+ "cb5b9be26": [
+  {
+   "subject": "Record exact pre-trip resource recovery evidence",
+   "branch": "development/dot-planner-resource-field-recovery-20261217"
+  }
+ ],
+ "71459017b": [
+  {
+   "subject": "Test recovery from stale home shortcut edits at double font size",
+   "branch": "development/dot-home-shortcut-recovery-20261217"
+  }
+ ],
+ "3af7bf15f": [
+  {
+   "subject": "Assert stale Save flag explicitly after either old or corrected status",
+   "branch": "development/dot-home-shortcut-recovery-20261217"
+  }
+ ],
+ "3957e59ee": [
+  {
+   "subject": "Recover stale home shortcut edits after explicit review without dropping the draft",
+   "branch": "development/dot-home-shortcut-recovery-20261217"
+  }
+ ],
+ "d78c370fa": [
+  {
+   "subject": "Record home shortcuts conflict RED and GREEN evidence",
+   "branch": "development/dot-home-shortcut-recovery-20261217"
+  }
+ ],
+ "c6a16feca": [
+  {
+   "subject": "Reproduce repeated geometry construction in offline route reference",
+   "branch": "development/dot-route-reference-geometry-20261217"
+  }
+ ],
+ "3c88a47d1": [
+  {
+   "subject": "Reuse verified offline route geometry while the navigation panel is open",
+   "branch": "development/dot-route-reference-geometry-20261217"
+  }
+ ],
+ "07654ffe5": [
+  {
+   "subject": "Record exact offline route geometry reuse proofs",
+   "branch": "development/dot-route-reference-geometry-20261217"
+  }
+ ],
+ "93fe82648": [
+  {
+   "subject": "Reproduce unbounded Encyclopedia typo candidate retention",
+   "branch": "development/dot-knowledge-suggestion-budget-20261217"
+  }
+ ],
+ "52567b2d7": [
+  {
+   "subject": "Bound offline Encyclopedia typo suggestions to the visible result cap",
+   "branch": "development/dot-knowledge-suggestion-budget-20261217"
+  }
+ ],
+ "b83784c98": [
+  {
+   "subject": "Record exact offline Encyclopedia retention evidence",
+   "branch": "development/dot-knowledge-suggestion-budget-20261217"
+  }
+ ],
+ "e1c676783": [
+  {
+   "subject": "Test named Planner checklist controls at double font scale",
+   "branch": "development/dot-planner-checklist-accessibility-20261217"
+  }
+ ],
+ "4cf2949fb": [
+  {
+   "subject": "Name Planner checklist toggles by merging their checkbox and label",
+   "branch": "development/dot-planner-checklist-accessibility-20261217"
+  }
+ ],
+ "da25b39ab": [
+  {
+   "subject": "Record exact Planner checklist Compose RED and GREEN evidence",
+   "branch": "development/dot-planner-checklist-accessibility-20261217"
+  }
+ ],
+ "a0bfece43": [
+  {
+   "subject": "test(backup): reproduce invisible equal-length photo replacement after review",
+   "branch": "development/dot-backup-photo-source-sha-20261217"
+  }
+ ],
+ "410f60561": [
+  {
+   "subject": "ci: verify reviewed photo backup using package-free fixtures",
+   "branch": "development/dot-backup-photo-source-sha-20261217"
+  }
+ ],
+ "d8ce2e2c1": [
+  {
+   "subject": "fix(backup): pin reviewed photo bytes before writing the archive",
+   "branch": "development/dot-backup-photo-source-sha-20261217"
+  }
+ ],
+ "f1073afd9": [
+  {
+   "subject": "docs: record reviewed photo source integrity regression and rollback",
+   "branch": "development/dot-backup-photo-source-sha-20261217"
+  }
+ ],
+ "ec548a150": [
+  {
+   "subject": "docs: link reviewed photo integrity donor",
+   "branch": "development/dot-backup-photo-source-sha-20261217"
+  }
+ ],
+ "dd63fc8c5": [
+  {
+   "subject": "test(planner): reproduce loss of unknown trip-link fields on edits",
+   "branch": "development/dot-planner-trip-link-extension-preservation-20261217"
+  }
+ ],
+ "9fe35b13e": [
+  {
+   "subject": "fix(planner): preserve unrecognized trip-link data on edit",
+   "branch": "development/dot-planner-trip-link-extension-preservation-20261217"
+  }
+ ],
+ "8f1095194": [
+  {
+   "subject": "docs(planner): record exact trip-link preservation evidence",
+   "branch": "development/dot-planner-trip-link-extension-preservation-20261217"
+  }
+ ],
+ "3700a2931": [
+  {
+   "subject": "test(backup): prove explicit unknown coverage cannot claim completeness",
+   "branch": "development/dot-backup-unknown-coverage-20261217"
+  }
+ ],
+ "5f0c6b169": [
+  {
+   "subject": "ci: run unknown backup coverage tests without APK",
+   "branch": "development/dot-backup-unknown-coverage-20261217"
+  }
+ ],
+ "a22cc6c79": [
+  {
+   "subject": "fix(backup): treat explicit unknown coverage as partial evidence",
+   "branch": "development/dot-backup-unknown-coverage-20261217"
+  }
+ ],
+ "5d5320988": [
+  {
+   "subject": "docs: record unknown backup coverage evidence and rollback",
+   "branch": "development/dot-backup-unknown-coverage-20261217"
+  }
+ ],
+ "29575bcbc": [
+  {
+   "subject": "docs: link precise coverage donor evidence",
+   "branch": "development/dot-backup-unknown-coverage-20261217"
+  }
+ ],
+ "9c333a0c2": [
+  {
+   "subject": "test(gear): expose existing maintenance calendar policy for deterministic regression",
+   "branch": "development/dot-gear-maintenance-calendar-stage2-20261217"
+  }
+ ],
+ "9a4e6e3b9": [
+  {
+   "subject": "fix(gear): keep maintenance dates on the selected local calendar day",
+   "branch": "development/dot-gear-maintenance-calendar-stage2-20261217"
+  }
+ ],
+ "e0651ae90": [
+  {
+   "subject": "docs(gear): record maintenance date regression and verification",
+   "branch": "development/dot-gear-maintenance-calendar-stage2-20261217"
+  }
+ ],
+ "f882a1d2c": [
+  {
+   "subject": "docs(gear): record exact passing package-free maintenance job",
+   "branch": "development/dot-gear-maintenance-calendar-stage2-20261217"
+  }
+ ],
+ "bda99d1d2": [
+  {
+   "subject": "fix(backup): port #292 read-only public restore into candidate 038",
+   "branch": "development/dot-backup-restore-readonly-port-038-20261217"
+  }
+ ],
+ "2dc345528": [
+  {
+   "subject": "test(backup): retain media checks and port blocked restore regression",
+   "branch": "development/dot-backup-restore-readonly-port-038-20261217"
+  }
+ ],
+ "ca8a7ada2": [
+  {
+   "subject": "ci: validate blocked restore and existing media evidence together",
+   "branch": "development/dot-backup-restore-readonly-port-038-20261217"
+  }
+ ],
+ "b06b709a3": [
+  {
+   "subject": "test(backup): detect temporary archive during fail-closed restore",
+   "branch": "development/dot-backup-restore-readonly-staging-20261217"
+  }
+ ],
+ "2031bf252": [
+  {
+   "subject": "fix(backup): validate blocked public restore without staging personal data",
+   "branch": "development/dot-backup-restore-readonly-staging-20261217"
+  }
+ ],
+ "625f3de7e": [
+  {
+   "subject": "docs: record blocked restore no-staging evidence and constraints",
+   "branch": "development/dot-backup-restore-readonly-staging-20261217"
+  }
+ ],
+ "51b856ae5": [
+  {
+   "subject": "docs: link isolated restore read-only donor checkpoint",
+   "branch": "development/dot-backup-restore-readonly-staging-20261217"
+  }
+ ],
+ "1fbd316c3": [
+  {
+   "subject": "test(gear): reproduce maintenance date shifting before Moscow 03:00",
+   "branch": "development/dot-gear-maintenance-local-date-20261217"
+  }
+ ],
+ "50be11777": [
+  {
+   "subject": "ci(gear): check calendar maintenance flow without Android packaging",
+   "branch": "development/dot-gear-maintenance-local-date-20261217"
+  }
+ ],
+ "9f4fdfa71": [
+  {
+   "subject": "test(gear): drive the early Moscow clock without Robolectric shadow mismatch",
+   "branch": "development/dot-gear-maintenance-local-date-20261217"
+  }
+ ],
+ "6e8d6bb9c": [
+  {
+   "subject": "refactor(gear): make maintenance time source injectable",
+   "branch": "development/dot-gear-maintenance-local-date-20261217"
+  }
+ ],
+ "af76453b6": [
+  {
+   "subject": "ci(gear): preserve assertion details and cover maintenance source",
+   "branch": "development/dot-gear-maintenance-local-date-20261217"
+  }
+ ],
+ "92aea6402": [
+  {
+   "subject": "refactor(gear): use maintenance clock for default editor time",
+   "branch": "development/dot-gear-maintenance-local-date-20261217"
+  }
+ ],
+ "51c59aeee": [
+  {
+   "subject": "Record exact candidate 035 aggregate source-only CI evidence",
+   "branch": "development/cloud-android-studio-lab-20261217"
+  }
+ ],
+ "e66df88ca": [
+  {
+   "subject": "Add the zero-budget DALVETER cloud Android lab and visual regression tooling",
+   "branch": "development/cloud-android-studio-lab-20261217"
+  }
+ ],
+ "e3a917d00": [
+  {
+   "subject": "Record the verified full local source-only run in the cloud lab",
+   "branch": "development/cloud-android-studio-lab-20261217"
+  }
+ ],
+ "f61acf51c": [
+  {
+   "subject": "Reject non-opaque full-window captures in headless visual audit",
+   "branch": "development/cloud-android-studio-lab-20261217"
+  }
+ ],
+ "609c7ed26": [
+  {
+   "subject": "Record official screenshot engine compatibility gates without installing duplicates",
+   "branch": "development/cloud-android-studio-lab-20261217"
+  }
+ ],
+ "fb0b3a3b8": [
+  {
+   "subject": "test(ui): add read-only synthetic Journal viewport matrix",
+   "branch": "development/dot-journal-adaptive-outing-controls-20261217"
+  }
+ ],
+ "50ab0cb17": [
+  {
+   "subject": "ci(ui): render Journal fixtures without Android packages or image upload",
+   "branch": "development/dot-journal-adaptive-outing-controls-20261217"
+  }
+ ],
+ "767144a24": [
+  {
+   "subject": "ci(ui): read Journal-specific frame folder and preserve failure evidence",
+   "branch": "development/dot-journal-adaptive-outing-controls-20261217"
+  }
+ ],
+ "c4f59f921": [
+  {
+   "subject": "docs(ui): record reproduced Journal pause label clipping",
+   "branch": "development/dot-journal-adaptive-outing-controls-20261217"
+  }
+ ],
+ "7fab7c2b2": [
+  {
+   "subject": "test(journal): add paused fixtures to the clipping regression matrix",
+   "branch": "development/dot-journal-adaptive-outing-controls-20261217"
+  }
+ ],
+ "afb0a225e": [
+  {
+   "subject": "ci(ui): isolate active/paused/empty Journal regression proof",
+   "branch": "development/dot-journal-adaptive-outing-controls-20261217"
+  }
+ ],
+ "511357585": [
+  {
+   "subject": "fix(journal): adapt active outing actions to actual label widths",
+   "branch": "development/dot-journal-adaptive-outing-controls-20261217"
+  }
+ ],
+ "2b29e930a": [
+  {
+   "subject": "docs(journal): record exact adaptive outing controls green",
+   "branch": "development/dot-journal-adaptive-outing-controls-20261217"
+  }
+ ],
+ "e449936e2": [
+  {
+   "subject": "Fix first-run headings contrast and verify eight headless configurations",
+   "branch": "fix/welcome-headless-contrast-20261217"
+  }
+ ],
+ "d78e917f9": [
+  {
+   "subject": "test(backup): reproduce false VALID preview with unverified image metadata",
+   "branch": "development/dot-backup-media-preview-20261217"
+  }
+ ],
+ "ae9c9ed42": [
+  {
+   "subject": "test: align synthetic media owner and module record count",
+   "branch": "development/dot-backup-media-preview-20261217"
+  }
+ ],
+ "1c50b40df": [
+  {
+   "subject": "fix(backup): surface incomplete media verification in overall preview",
+   "branch": "development/dot-backup-media-preview-20261217"
+  }
+ ],
+ "3811f8270": [
+  {
+   "subject": "docs: record backup media preview status evidence and rollback",
+   "branch": "development/dot-backup-media-preview-20261217"
+  }
+ ],
+ "cf490bdbe": [
+  {
+   "subject": "docs: link backup media evidence donor",
+   "branch": "development/dot-backup-media-preview-20261217"
+  }
+ ],
+ "c7cca91dd": [
+  {
+   "subject": "test(journal): reproduce reclassification with incompatible saved events",
+   "branch": "development/dot-journal-outing-kind-compat-20261217"
+  }
+ ],
+ "66863edec": [
+  {
+   "subject": "test: name the synthetic legacy journal event",
+   "branch": "development/dot-journal-outing-kind-compat-20261217"
+  }
+ ],
+ "a053dcc73": [
+  {
+   "subject": "fix(journal): reject outing kind changes that hide saved events",
+   "branch": "development/dot-journal-outing-kind-compat-20261217"
+  }
+ ],
+ "2de91378a": [
+  {
+   "subject": "docs: record journal outing reclassification regression evidence",
+   "branch": "development/dot-journal-outing-kind-compat-20261217"
+  }
+ ],
+ "0ce59869e": [
+  {
+   "subject": "docs: point outing kind donor checkpoint at tested source",
+   "branch": "development/dot-journal-outing-kind-compat-20261217"
+  }
+ ],
+ "7363b14d0": [
+  {
+   "subject": "test(gear): reproduce unlabelled kit checkboxes and inert item labels",
+   "branch": "development/dot-kit-inventory-named-checkbox-20261217"
+  }
+ ],
+ "a371f1ef9": [
+  {
+   "subject": "ci(gear): verify kit checkbox accessibility without packaging",
+   "branch": "development/dot-kit-inventory-named-checkbox-20261217"
+  }
+ ],
+ "258053b75": [
+  {
+   "subject": "fix(gear): make each kit inventory row one named checkbox",
+   "branch": "development/dot-kit-inventory-named-checkbox-20261217"
+  }
+ ],
+ "44be027cc": [
+  {
+   "subject": "docs(gear): record named kit row checkbox red and green",
+   "branch": "development/dot-kit-inventory-named-checkbox-20261217"
+  }
+ ],
+ "0b244b614": [
+  {
+   "subject": "docs(gear): link named inventory checkbox evidence",
+   "branch": "development/dot-kit-inventory-named-checkbox-20261217"
+  }
+ ],
+ "60f828919": [
+  {
+   "subject": "Reproduce truncated and malformed optional field stock input",
+   "branch": "development/dot-field-supplies-stock-input-034-20261217"
+  }
+ ],
+ "18884daaf": [
+  {
+   "subject": "Reject malformed stock pastes without changing field supply arithmetic",
+   "branch": "development/dot-field-supplies-stock-input-034-20261217"
+  }
+ ],
+ "e4fa857a8": [
+  {
+   "subject": "Record source-only field supplies input red-green and rollback",
+   "branch": "development/dot-field-supplies-stock-input-034-20261217"
+  }
+ ],
+ "95ada06c5": [
+  {
+   "subject": "test(planner): reproduce loss of unsaved resource input on recreation",
+   "branch": "development/dot-planner-resource-draft-recreation-20261217"
+  }
+ ],
+ "1d445d1a0": [
+  {
+   "subject": "ci(planner): guard targeted resource recreation tests from packaging",
+   "branch": "development/dot-planner-resource-draft-recreation-20261217"
+  }
+ ],
+ "87d30de1c": [
+  {
+   "subject": "test(planner): guard restored resources against a newer saved profile",
+   "branch": "development/dot-planner-resource-draft-recreation-20261217"
+  }
+ ],
+ "a63cc643f": [
+  {
+   "subject": "fix(planner): preserve resource drafts across recreation without saving",
+   "branch": "development/dot-planner-resource-draft-recreation-20261217"
+  }
+ ],
+ "d8f815aa3": [
+  {
+   "subject": "fix(planner): fall back explicitly when resource draft baseline changed",
+   "branch": "development/dot-planner-resource-draft-recreation-20261217"
+  }
+ ],
+ "34f51187a": [
+  {
+   "subject": "docs(planner): record resource draft recreation evidence",
+   "branch": "development/dot-planner-resource-draft-recreation-20261217"
+  }
+ ],
+ "57cb37169": [
+  {
+   "subject": "docs(planner): link checked resource draft checkpoint",
+   "branch": "development/dot-planner-resource-draft-recreation-20261217"
+  }
+ ],
+ "706c0c269": [
+  {
+   "subject": "test(journal): reproduce no-op date and time picker timestamp drift",
+   "branch": "development/dot-journal-start-noop-20261217"
+  }
+ ],
+ "6065c8c1b": [
+  {
+   "subject": "fix(journal): preserve exact start on unchanged date or minute confirmation",
+   "branch": "development/dot-journal-start-noop-20261217"
+  }
+ ],
+ "f78969e9e": [
+  {
+   "subject": "docs: record Journal start picker RED/GREEN evidence and rollback",
+   "branch": "development/dot-journal-start-noop-20261217"
+  }
+ ],
+ "e4658fa8a": [
+  {
+   "subject": "docs: point Journal donor checkpoint at tested source",
+   "branch": "development/dot-journal-start-noop-20261217"
+  }
+ ],
+ "0621f444d": [
+  {
+   "subject": "Reproduce future-dated held forecast after wall clock rollback",
+   "branch": "development/dot-weather-clock-rollback-033-20261217"
+  }
+ ],
+ "fc133d93a": [
+  {
+   "subject": "Withhold an already visible future-dated Weather forecast after clock rollback",
+   "branch": "development/dot-weather-clock-rollback-033-20261217"
+  }
+ ],
+ "dd07b04e8": [
+  {
+   "subject": "Record exact Weather clock rollback red-green evidence",
+   "branch": "development/dot-weather-clock-rollback-033-20261217"
+  }
+ ],
+ "547d66db0": [
+  {
+   "subject": "test(backup): reproduce a misleading VALID preview with partial coverage",
+   "branch": "development/dot-backup-preview-coverage-20261217"
+  }
+ ],
+ "d9d272c0d": [
+  {
+   "subject": "ci: align backup preview dry-run evidence filename",
+   "branch": "development/dot-backup-preview-coverage-20261217"
+  }
+ ],
+ "683c2716a": [
+  {
+   "subject": "fix(backup): disclose explicitly incomplete archive coverage in preview",
+   "branch": "development/dot-backup-preview-coverage-20261217"
+  }
+ ],
+ "684e3e0fd": [
+  {
+   "subject": "docs: record backup preview coverage regression and scoped rollback",
+   "branch": "development/dot-backup-preview-coverage-20261217"
+  }
+ ],
+ "a7aaac91e": [
+  {
+   "subject": "test(planner): reproduce trip leaving Preparation despite worn gear",
+   "branch": "development/dot-planner-worn-gear-20261217"
+  }
+ ],
+ "e9b59c791": [
+  {
+   "subject": "ci(planner): validate worn gear with package-free source graph",
+   "branch": "development/dot-planner-worn-gear-20261217"
+  }
+ ],
+ "4cd214b85": [
+  {
+   "subject": "fix(planner): keep recorded worn gear in Preparation",
+   "branch": "development/dot-planner-worn-gear-20261217"
+  }
+ ],
+ "b85196717": [
+  {
+   "subject": "fix(planner): explain worn gear before starting a trip",
+   "branch": "development/dot-planner-worn-gear-20261217"
+  }
+ ],
+ "cb2c8f3af": [
+  {
+   "subject": "test(planner): show worn gear review alongside 100% marks",
+   "branch": "development/dot-planner-worn-gear-20261217"
+  }
+ ],
+ "cb4178cc6": [
+  {
+   "subject": "fix(planner): show the worn gear review on the shared progress panel",
+   "branch": "development/dot-planner-worn-gear-20261217"
+  }
+ ],
+ "371e9a130": [
+  {
+   "subject": "docs(planner): record expected red and exact green for worn gear preparation",
+   "branch": "development/dot-planner-worn-gear-20261217"
+  }
+ ],
+ "6dc0f9a28": [
+  {
+   "subject": "docs(planner): add worn gear verification to isolated checkpoint",
+   "branch": "development/dot-planner-worn-gear-20261217"
+  }
+ ],
+ "c8370d702": [
+  {
+   "subject": "Extract unchanged Safety deadline conversion for reproduction",
+   "branch": "development/dot-safety-deadline-clock-033-20261217"
+  }
+ ],
+ "4322e6838": [
+  {
+   "subject": "Add DST regression cases for Safety deadline",
+   "branch": "development/dot-safety-deadline-clock-033-20261217"
+  }
+ ],
+ "22c956a33": [
+  {
+   "subject": "Run isolated Safety deadline clock reproduction without packaging",
+   "branch": "development/dot-safety-deadline-clock-033-20261217"
+  }
+ ],
+ "feaa93bb1": [
+  {
+   "subject": "Keep exact Safety reminders and reject missing or ambiguous deadline minutes",
+   "branch": "development/dot-safety-deadline-clock-033-20261217"
+  }
+ ],
+ "3cf6c2c79": [
+  {
+   "subject": "Record exact Safety deadline red-green and package-free evidence",
+   "branch": "development/dot-safety-deadline-clock-033-20261217"
+  }
+ ],
+ "fd5e552ce": [
+  {
+   "subject": "Reproduce stale MAP coordinates in offline solar display",
+   "branch": "development/dot-weather-stale-map-astro-032-20261217"
+  }
+ ],
+ "eeb76c965": [
+  {
+   "subject": "Hide solar times for an unconfirmed Weather MAP location",
+   "branch": "development/dot-weather-stale-map-astro-032-20261217"
+  }
+ ],
+ "b44fca802": [
+  {
+   "subject": "Record exact Weather MAP and offline solar red-green evidence",
+   "branch": "development/dot-weather-stale-map-astro-032-20261217"
+  }
+ ],
+ "1ea4e14ee": [
+  {
+   "subject": "test(gear): reproduce silent cost changes after paste",
+   "branch": "development/dot-gear-cost-input-20261217"
+  }
+ ],
+ "58b3e7f81": [
+  {
+   "subject": "fix(gear): reject altered prices and preserve untouched costs",
+   "branch": "development/dot-gear-cost-input-20261217"
+  }
+ ],
+ "e2c5a6807": [
+  {
+   "subject": "docs(gear): record exact cost input red and green evidence",
+   "branch": "development/dot-gear-cost-input-20261217"
+  }
+ ],
+ "49e1d1b15": [
+  {
+   "subject": "test(journal): reproduce deletion after an annual report has closed",
+   "branch": "development/dot-year-review-export-receipt-20261217"
+  }
+ ],
+ "27fe47c3e": [
+  {
+   "subject": "fix(journal): preserve a closed annual export on cancellation",
+   "branch": "development/dot-year-review-export-receipt-20261217"
+  }
+ ],
+ "fbf31f181": [
+  {
+   "subject": "docs: record annual report cancellation regression evidence and rollback",
+   "branch": "development/dot-year-review-export-receipt-20261217"
+  }
+ ],
+ "2665e58d0": [
+  {
+   "subject": "Open the current outing directly from the Home overview card",
+   "branch": "development/dot-home-current-outing-20261217"
+  }
+ ],
+ "6d91be3c2": [
+  {
+   "subject": "Port verified explicit UTC astronomy mode onto candidate 032",
+   "branch": "development/dot-astronomy-date-mode-032-20261217"
+  }
+ ],
+ "19fb8099f": [
+  {
+   "subject": "Record exact candidate 032 astronomy Compose regression evidence",
+   "branch": "development/dot-astronomy-date-mode-032-20261217"
+  }
+ ],
+ "f1d390aa9": [
+  {
+   "subject": "test(planner): reproduce silently altered resource input paste",
+   "branch": "development/dot-planner-resource-input-port-20261217"
+  }
+ ],
+ "c234985cb": [
+  {
+   "subject": "fix(planner): port verified resource input guard without legacy CI",
+   "branch": "development/dot-planner-resource-input-port-20261217"
+  }
+ ],
+ "1acbff670": [
+  {
+   "subject": "test(gps): distinguish stream handoff from confirmed GPX destination",
+   "branch": "development/dot-personal-gpx-write-receipt-20261217"
+  }
+ ],
+ "6f673ee42": [
+  {
+   "subject": "fix(gps): report GPX handoff without claiming destination verification",
+   "branch": "development/dot-personal-gpx-write-receipt-20261217"
+  }
+ ],
+ "18063a9b6": [
+  {
+   "subject": "docs(gps): save exact personal GPX handoff evidence [skip ci]",
+   "branch": "development/dot-personal-gpx-write-receipt-20261217"
+  }
+ ],
+ "f4dedf5af": [
+  {
+   "subject": "Record actual local MCP Gateway activation without external models [skip ci]",
+   "branch": "development/ai-super-lab-dot-20261217"
+  }
+ ],
+ "20e7c39a9": [
+  {
+   "subject": "Checkpoint verified local MCP activation and product candidate #228 [skip ci]",
+   "branch": "development/ai-super-lab-dot-20261217"
+  }
+ ],
+ "a14f323a4": [
+  {
+   "subject": "Combine AI Lab monitoring, held recovery and fail-closed typed quota",
+   "branch": "development/ai-super-lab-dot-20261217"
+  }
+ ],
+ "122a60aca": [
+  {
+   "subject": "Record exact combined AI Lab dashboard recovery and typed quota [skip ci]",
+   "branch": "development/ai-super-lab-dot-20261217"
+  }
+ ],
+ "271ed7800": [
+  {
+   "subject": "Hold inconsistent MCP quota rows before projecting or reserving",
+   "branch": "development/lab-mcp-quota-integrity-20261217"
+  }
+ ],
+ "238f19ff6": [
+  {
+   "subject": "Document MCP trust boundaries and invalid quota evidence",
+   "branch": "development/lab-mcp-quota-integrity-20261217"
+  }
+ ],
+ "4ff0d1169": [
+  {
+   "subject": "test(planner): repeat visible minute without changing exact stored instant",
+   "branch": "development/dot-planner-minute-noop-20261217"
+  }
+ ],
+ "0d14c81fa": [
+  {
+   "subject": "fix(planner): keep exact start when the shown minute is unchanged",
+   "branch": "development/dot-planner-minute-noop-20261217"
+  }
+ ],
+ "0680ffe54": [
+  {
+   "subject": "docs(planner): save exact same-minute round-trip proof [skip ci]",
+   "branch": "development/dot-planner-minute-noop-20261217"
+  }
+ ],
+ "128b875f7": [
+  {
+   "subject": "Report held agent work from the existing ledger without releasing locks",
+   "branch": "development/lab-held-recovery-report-20261217"
+  }
+ ],
+ "9581d9b71": [
+  {
+   "subject": "Document conservative held recovery and exact offline proof",
+   "branch": "development/lab-held-recovery-report-20261217"
+  }
+ ],
+ "7b08eff77": [
+  {
+   "subject": "test(backup): model accepted export destination after screen recreation",
+   "branch": "development/dot-backup-export-interrupted-20261217"
+  }
+ ],
+ "e917b6cb7": [
+  {
+   "subject": "fix(backup): explain accepted destination when reviewed snapshot was lost",
+   "branch": "development/dot-backup-export-interrupted-20261217"
+  }
+ ],
+ "f75323d4d": [
+  {
+   "subject": "docs(backup): record export picker recreation proof [skip ci]",
+   "branch": "development/dot-backup-export-interrupted-20261217"
+  }
+ ],
+ "37f3ec459": [
+  {
+   "subject": "ci: verify exact DALVETER Actions evidence before accepting candidates",
+   "branch": "development/lab-agent-queue-admission-20261217"
+  }
+ ],
+ "6d66a9bdc": [
+  {
+   "subject": "docs: preserve verified Actions evidence gate outcome [skip ci]",
+   "branch": "development/lab-agent-queue-admission-20261217"
+  }
+ ],
+ "e229cdf09": [
+  {
+   "subject": "Validate DALVETER agent queue ownership offline",
+   "branch": "development/lab-agent-queue-admission-20261217"
+  }
+ ],
+ "8b6ad40fc": [
+  {
+   "subject": "Publish a new foreground GPS track only with its first durable point",
+   "branch": "development/gps-first-checkpoint-20261217"
+  }
+ ],
+ "ab6678052": [
+  {
+   "subject": "Record first durable GPS checkpoint RED/GREEN evidence",
+   "branch": "development/gps-first-checkpoint-20261217"
+  }
+ ],
+ "eb964ecf2": [
+  {
+   "subject": "Test navigating the Profile data disclosure by heading at 200% font",
+   "branch": "development/profile-data-notice-heading-20261217"
+  }
+ ],
+ "127a10a67": [
+  {
+   "subject": "Expose data disclosure titles as accessible headings",
+   "branch": "development/profile-data-notice-heading-20261217"
+  }
+ ],
+ "74c82a2b4": [
+  {
+   "subject": "Record exact Profile disclosure heading proof [skip ci]",
+   "branch": "development/profile-data-notice-heading-20261217"
+  }
+ ],
+ "bf4686436": [
+  {
+   "subject": "test(diary): reproduce lost finish comment after saved-state recreation",
+   "branch": "development/dot-journal-finish-draft-20261217"
+  }
+ ],
+ "f1d2ba82b": [
+  {
+   "subject": "fix(diary): restore bounded unsent finish comment for the same outing",
+   "branch": "development/dot-journal-finish-draft-20261217"
+  }
+ ],
+ "1e9eb7536": [
+  {
+   "subject": "docs(diary): record exact finish comment restoration proof [skip ci]",
+   "branch": "development/dot-journal-finish-draft-20261217"
+  }
+ ],
+ "0c419dc73": [
+  {
+   "subject": "Disambiguate repeated local hours in saved weather forecasts",
+   "branch": "development/weather-forecast-time-label-20261217"
+  }
+ ],
+ "c96b72215": [
+  {
+   "subject": "Record repeated-hour weather forecast regression verification",
+   "branch": "development/weather-forecast-time-label-20261217"
+  }
+ ],
+ "84b0a3c93": [
+  {
+   "subject": "Reproduce cancellation while handing off the first local AI token",
+   "branch": "development/local-ai-token-cancel-boundary-20261217"
+  }
+ ],
+ "84979385c": [
+  {
+   "subject": "Stop local token handoff before replay when cancellation arrives in the callback",
+   "branch": "development/local-ai-token-cancel-boundary-20261217"
+  }
+ ],
+ "a61f9dc02": [
+  {
+   "subject": "Record exact token callback cancellation RED and GREEN evidence",
+   "branch": "development/local-ai-token-cancel-boundary-20261217"
+  }
+ ],
+ "6a11c4eb0": [
+  {
+   "subject": "Count repeated field normalization in saved Knowledge collections",
+   "branch": "development/knowledge-collection-field-reuse-20261217"
+  }
+ ],
+ "2b49abe48": [
+  {
+   "subject": "Reuse bounded normalized fields within the selected Knowledge snapshot",
+   "branch": "development/knowledge-collection-field-reuse-20261217"
+  }
+ ],
+ "f920029a2": [
+  {
+   "subject": "Record verified normalization work counts [skip ci]",
+   "branch": "development/knowledge-collection-field-reuse-20261217"
+  }
+ ],
+ "95cd17625": [
+  {
+   "subject": "test: reject misleading zero counts for unvalidated backup preview",
+   "branch": "development/dot-backup-invalid-preview-feedback-20261217"
+  }
+ ],
+ "5bd1477cc": [
+  {
+   "subject": "fix: avoid claiming unobserved archive counts for rejected backup previews",
+   "branch": "development/dot-backup-invalid-preview-feedback-20261217"
+  }
+ ],
+ "d261f4f47": [
+  {
+   "subject": "docs: record exact rejected-backup preview RED and GREEN evidence",
+   "branch": "development/dot-backup-invalid-preview-feedback-20261217"
+  }
+ ],
+ "873d42899": [
+  {
+   "subject": "Prove changed restored Planner retry falsely reports success",
+   "branch": "development/dot-planner-creation-retry-receipt-20261217"
+  }
+ ],
+ "9cc1572b5": [
+  {
+   "subject": "Reject a changed Planner create retry without discarding its draft",
+   "branch": "development/dot-planner-creation-retry-receipt-20261217"
+  }
+ ],
+ "49bfcc909": [
+  {
+   "subject": "Show Planner save conflict within the open editor",
+   "branch": "development/dot-planner-creation-retry-receipt-20261217"
+  }
+ ],
+ "78d74b086": [
+  {
+   "subject": "Record exact Planner retry conflict repository and dialog proofs [skip ci]",
+   "branch": "development/dot-planner-creation-retry-receipt-20261217"
+  }
+ ],
+ "9948eebff": [
+  {
+   "subject": "Reproduce malformed fish measurements in actual Journal editor",
+   "branch": "development/journal-fish-measurement-input-20261217"
+  }
+ ],
+ "2b2588303": [
+  {
+   "subject": "Reproduce fish corruption at actual editor input-to-save boundary",
+   "branch": "development/journal-fish-measurement-input-20261217"
+  }
+ ],
+ "42997a269": [
+  {
+   "subject": "Keep fish inputs intact and prevent saving malformed measurements",
+   "branch": "development/journal-fish-measurement-input-20261217"
+  }
+ ],
+ "0dce15559": [
+  {
+   "subject": "Record exact RED and GREEN Journal fish measurement evidence [skip ci]",
+   "branch": "development/journal-fish-measurement-input-20261217"
+  }
+ ],
+ "8a246f07d": [
+  {
+   "subject": "Reproduce edited plan duration losing signs and trailing digits",
+   "branch": "development/dot-planner-duration-paste-20261217"
+  }
+ ],
+ "fd46f2004": [
+  {
+   "subject": "Reject altered duration text before saving a Planner plan",
+   "branch": "development/dot-planner-duration-paste-20261217"
+  }
+ ],
+ "5547ccf24": [
+  {
+   "subject": "Record exact Planner duration red-green checks [skip ci]",
+   "branch": "development/dot-planner-duration-paste-20261217"
+  }
+ ],
+ "5a87e526b": [
+  {
+   "subject": "Exercise exact old viewport-observer cleanup against the mounted Mapsforge view",
+   "branch": "development/mapsforge-renderer-ownership-20261217"
+  }
+ ],
+ "576114e1c": [
+  {
+   "subject": "Release Mapsforge resources only when AndroidView releases its renderer",
+   "branch": "development/mapsforge-renderer-ownership-20261217"
+  }
+ ],
+ "2e5851e01": [
+  {
+   "subject": "Record Mapsforge activation ownership RED/GREEN and device boundaries",
+   "branch": "development/mapsforge-renderer-ownership-20261217"
+  }
+ ],
+ "fd4e3f969": [
+  {
+   "subject": "Reproduce ambiguous Offline overview pagination at 200% text",
+   "branch": "development/offline-pager-accessibility-20261217"
+  }
+ ],
+ "bf91d8489": [
+  {
+   "subject": "Name Offline pagers by section and expose polite page status",
+   "branch": "development/offline-pager-accessibility-20261217"
+  }
+ ],
+ "ecaacc7b1": [
+  {
+   "subject": "Record Offline pager accessibility proof [skip ci]",
+   "branch": "development/offline-pager-accessibility-20261217"
+  }
+ ],
+ "cc874ab6a": [
+  {
+   "subject": "Reproduce swallowed signs and truncation in Gear item quantity",
+   "branch": "development/dot-gear-item-quantity-input-20261217"
+  }
+ ],
+ "c77eca62a": [
+  {
+   "subject": "Validate the actual unmodified quantity text in the inventory editor",
+   "branch": "development/dot-gear-item-quantity-input-20261217"
+  }
+ ],
+ "007edbe75": [
+  {
+   "subject": "Record exact Gear quantity red-green editor checks [skip ci]",
+   "branch": "development/dot-gear-item-quantity-input-20261217"
+  }
+ ],
+ "11e01828a": [
+  {
+   "subject": "Reproduce text-only Community editor loss after failed save and screen recreation",
+   "branch": "development/dot-community-text-recovery-20261217"
+  }
+ ],
+ "be6b4d8b1": [
+  {
+   "subject": "Restore text-only Community editor state without replaying a prior save attempt",
+   "branch": "development/dot-community-text-recovery-20261217"
+  }
+ ],
+ "e1b6af0b9": [
+  {
+   "subject": "Keep bounded text recovery entirely separate from pending media",
+   "branch": "development/dot-community-text-recovery-20261217"
+  }
+ ],
+ "8e36a4d74": [
+  {
+   "subject": "Scope each restored text field to exact draft identity",
+   "branch": "development/dot-community-text-recovery-20261217"
+  }
+ ],
+ "5370f50d7": [
+  {
+   "subject": "Record final bounded Community text recovery evidence",
+   "branch": "development/dot-community-text-recovery-20261217"
+  }
+ ],
+ "13a5ccbb5": [
+  {
+   "subject": "Remove private path and exception body from model load diagnostics",
+   "branch": "development/model-native-log-privacy-20261217"
+  }
+ ],
+ "4dbd3d8d9": [
+  {
+   "subject": "Record exact host JNI syntax check",
+   "branch": "development/model-native-log-privacy-20261217"
+  }
+ ],
+ "8d315414e": [
+  {
+   "subject": "Prove model download file error display preserves unsafe raw message",
+   "branch": "development/model-download-file-error-20261217"
+  }
+ ],
+ "32c63ce8e": [
+  {
+   "subject": "Keep private model pathname out of download status",
+   "branch": "development/model-download-file-error-20261217"
+  }
+ ],
+ "33c151b3b": [
+  {
+   "subject": "Record synthetic model download diagnostic redaction proof",
+   "branch": "development/model-download-file-error-20261217"
+  }
+ ],
+ "aec49634b": [
+  {
+   "subject": "Reproduce false local-model readiness with a tiny synthetic GGUF header",
+   "branch": "development/dot-ai-model-status-20261217"
+  }
+ ],
+ "113de556f": [
+  {
+   "subject": "Report header-only local model presence without claiming ready inference",
+   "branch": "development/dot-ai-model-status-20261217"
+  }
+ ],
+ "acbe347e8": [
+  {
+   "subject": "Record exact local model status red-green source proof [skip ci]",
+   "branch": "development/dot-ai-model-status-20261217"
+  }
+ ],
+ "4af80b17b": [
+  {
+   "subject": "Reproduce equipment picker hiding a repaired-condition update",
+   "branch": "development/dot-gear-kit-picker-stock-condition-20261217"
+  }
+ ],
+ "b3f6370a8": [
+  {
+   "subject": "Show physical stock and actual condition separately in kit selection",
+   "branch": "development/dot-gear-kit-picker-stock-condition-20261217"
+  }
+ ],
+ "d91b803a5": [
+  {
+   "subject": "Record exact kit picker condition RED and GREEN evidence",
+   "branch": "development/dot-gear-kit-picker-stock-condition-20261217"
+  }
+ ],
+ "8d3bf3c9a": [
+  {
+   "subject": "Test Route Studio preview accessibility at 200% font",
+   "branch": "development/route-import-preview-a11y-20261217"
+  }
+ ],
+ "d4d617d0c": [
+  {
+   "subject": "Announce Route Studio preview feedback and expose dialog headings",
+   "branch": "development/route-import-preview-a11y-20261217"
+  }
+ ],
+ "646b68533": [
+  {
+   "subject": "Record exact route accessibility RED and GREEN receipts [skip ci]",
+   "branch": "development/route-import-preview-a11y-20261217"
+  }
+ ],
+ "a61eab7c3": [
+  {
+   "subject": "Record bounded official Mapsforge regional file proof",
+   "branch": "release-prep/official-mapsforge-regional-proof-20261217"
+  }
+ ],
+ "6dce372bf": [
+  {
+   "subject": "Reproduce confirmed AI reply lost at the cancellation handoff",
+   "branch": "development/dot-ai-committed-reply-delivery-20261217"
+  }
+ ],
+ "bdd64716a": [
+  {
+   "subject": "Reconcile already saved AI replies after a cancelled UI handoff",
+   "branch": "development/dot-ai-committed-reply-delivery-20261217"
+  }
+ ],
+ "6fdf94f7e": [
+  {
+   "subject": "Record exact AI cancellation red-green source proof [skip ci]",
+   "branch": "development/dot-ai-committed-reply-delivery-20261217"
+  }
+ ],
+ "ef1911472": [
+  {
+   "subject": "test seam: share the unchanged Journal mode selector across its two screens",
+   "branch": "development/journal-secondary-tab-semantics-20261217"
+  }
+ ],
+ "b6656d271": [
+  {
+   "subject": "test: verify core bottom navigation needs no accessibility change at 200 percent",
+   "branch": "development/journal-secondary-tab-semantics-20261217"
+  }
+ ],
+ "b3e46b379": [
+  {
+   "subject": "test: reproduce absent Journal tab role and grouping at normal and large fonts",
+   "branch": "development/journal-secondary-tab-semantics-20261217"
+  }
+ ],
+ "3b06d162b": [
+  {
+   "subject": "ci: test Journal and core navigation semantics without packaging",
+   "branch": "development/journal-secondary-tab-semantics-20261217"
+  }
+ ],
+ "4a5261cc7": [
+  {
+   "subject": "fix: expose History and Analytics as one group of Journal tabs",
+   "branch": "development/journal-secondary-tab-semantics-20261217"
+  }
+ ],
+ "06104b209": [
+  {
+   "subject": "docs: report unchanged core navigation and real Journal tab semantics gap",
+   "branch": "development/journal-secondary-tab-semantics-20261217"
+  }
+ ],
+ "2a1fa2f7e": [
+  {
+   "subject": "docs: pin passing Journal and main navigation semantics checks [skip ci]",
+   "branch": "development/journal-secondary-tab-semantics-20261217"
+  }
+ ],
+ "0bef01209": [
+  {
+   "subject": "Reproduce signed-zero GPX and KML saves with actual RouteStore",
+   "branch": "development/dot-route-signed-zero-20261217"
+  }
+ ],
+ "950d26ccf": [
+  {
+   "subject": "Canonicalize signed zero only when persisting a new route",
+   "branch": "development/dot-route-signed-zero-20261217"
+  }
+ ],
+ "ed65e7b0c": [
+  {
+   "subject": "Record exact signed-zero route red and green runs [skip ci]",
+   "branch": "development/dot-route-signed-zero-20261217"
+  }
+ ],
+ "7bfcb8483": [
+  {
+   "subject": "Reproduce false verified checks for unsupported backup preview metadata",
+   "branch": "development/dot-backup-unsupported-preview-20261217"
+  }
+ ],
+ "78fd7576e": [
+  {
+   "subject": "Do not present unconfirmed details for unsupported backup archives",
+   "branch": "development/dot-backup-unsupported-preview-20261217"
+  }
+ ],
+ "a823b8e99": [
+  {
+   "subject": "Record exact backup unsupported preview RED and GREEN evidence",
+   "branch": "development/dot-backup-unsupported-preview-20261217"
+  }
+ ],
+ "8e4a49929": [
+  {
+   "subject": "Reproduce loss of an unconfirmed equipment kit draft when the catalog reload fails",
+   "branch": "development/dot-gear-kit-draft-retry-20261217"
+  }
+ ],
+ "738785395": [
+  {
+   "subject": "Retain kit draft and optimistic baseline through a failed catalog reload",
+   "branch": "development/dot-gear-kit-draft-retry-20261217"
+  }
+ ],
+ "6f4459986": [
+  {
+   "subject": "Record exact kit draft retention RED and GREEN results",
+   "branch": "development/dot-gear-kit-draft-retry-20261217"
+  }
+ ],
+ "da2aea92e": [
+  {
+   "subject": "Prove absent battery diagnostic regression",
+   "branch": "development/field-battery-presence-20261217"
+  }
+ ],
+ "ec0118ff8": [
+  {
+   "subject": "Keep explicit battery absence out of device readings",
+   "branch": "development/field-battery-presence-20261217"
+  }
+ ],
+ "90213473b": [
+  {
+   "subject": "Record Field battery presence RED/GREEN evidence",
+   "branch": "development/field-battery-presence-20261217"
+  }
+ ],
+ "ae093f235": [
+  {
+   "subject": "test seam: expose the existing plan card within the module",
+   "branch": "development/planner-card-deduplicated-open-20261217"
+  }
+ ],
+ "35ac9fd5f": [
+  {
+   "subject": "test: reproduce the second unlabeled Planner card action at 1x and 2x font",
+   "branch": "development/planner-card-deduplicated-open-20261217"
+  }
+ ],
+ "f2c35029e": [
+  {
+   "subject": "ci: test isolated Planner card accessibility without binaries",
+   "branch": "development/planner-card-deduplicated-open-20261217"
+  }
+ ],
+ "1a8a915e3": [
+  {
+   "subject": "fix: expose one named Planner card action for its cover and summary",
+   "branch": "development/planner-card-deduplicated-open-20261217"
+  }
+ ],
+ "594d9d0b3": [
+  {
+   "subject": "docs: record the duplicated Planner card accessibility target",
+   "branch": "development/planner-card-deduplicated-open-20261217"
+  }
+ ],
+ "90c800a30": [
+  {
+   "subject": "docs: record the exact Planner card accessibility acceptance [skip ci]",
+   "branch": "development/planner-card-deduplicated-open-20261217"
+  }
+ ],
+ "d219e20b2": [
+  {
+   "subject": "docs: separate current DALVETER candidate evidence from archived release claims",
+   "branch": "release-prep/readme-verified-candidate-status-20261217"
+  }
+ ],
+ "662eb78f1": [
+  {
+   "subject": "Reproduce losing Safety checklist edit after local write rejection",
+   "branch": "development/dot-safety-checklist-edit-recovery-20261217"
+  }
+ ],
+ "a539f8d6e": [
+  {
+   "subject": "Keep checklist edit target and original CAS baseline in saved screen state",
+   "branch": "development/dot-safety-checklist-edit-recovery-20261217"
+  }
+ ],
+ "ac7eaa898": [
+  {
+   "subject": "Record exact Safety checklist edit recovery evidence",
+   "branch": "development/dot-safety-checklist-edit-recovery-20261217"
+  }
+ ],
+ "7f102aee6": [
+  {
+   "subject": "docs: record exact local-only Home weather state rendering evidence",
+   "branch": "release-prep/home-weather-source-only-proof-20261217"
+  }
+ ],
+ "ff3718027": [
+  {
+   "subject": "Reproduce loss of unsaved Diary event text after failed-write recreation",
+   "branch": "development/dot-journal-event-draft-recovery-20261217"
+  }
+ ],
+ "06bef9d2b": [
+  {
+   "subject": "Restore event draft text and original revision only for the same outing",
+   "branch": "development/dot-journal-event-draft-recovery-20261217"
+  }
+ ],
+ "fa4120da1": [
+  {
+   "subject": "Record exact Diary event draft restoration verification",
+   "branch": "development/dot-journal-event-draft-recovery-20261217"
+  }
+ ],
+ "4ff8b26c6": [
+  {
+   "subject": "Reproduce mismatched Diary export rows across two local reads",
+   "branch": "development/dot-journal-export-atomic-rows-20261217"
+  }
+ ],
+ "28b018c1e": [
+  {
+   "subject": "Capture Diary text and attachment rows inside one Room read boundary",
+   "branch": "development/dot-journal-export-atomic-rows-20261217"
+  }
+ ],
+ "b10bcc026": [
+  {
+   "subject": "Record exact Diary export consistent-row RED and GREEN results",
+   "branch": "development/dot-journal-export-atomic-rows-20261217"
+  }
+ ],
+ "689f311e5": [
+  {
+   "subject": "docs: delimit reviewed source-only Android 26 and 35 compatibility evidence",
+   "branch": "release-prep/api26-target35-source-compatibility-20261217"
+  }
+ ],
+ "f5be0ee14": [
+  {
+   "subject": "Expire live compass readings using monotonic sensor time",
+   "branch": "development/dot-compass-reading-expiry-20261217"
+  }
+ ],
+ "d21206a48": [
+  {
+   "subject": "Record exact 225-case compass proof [skip ci]",
+   "branch": "development/dot-compass-reading-expiry-20261217"
+  }
+ ],
+ "e25c52ee3": [
+  {
+   "subject": "test: reproduce disappearing feedback after a blocked first-run guest save",
+   "branch": "development/welcome-durable-save-feedback-20261217"
+  }
+ ],
+ "8b2068cbb": [
+  {
+   "subject": "ci: isolate the Android welcome feedback regression without packaging",
+   "branch": "development/welcome-durable-save-feedback-20261217"
+  }
+ ],
+ "6f27c8a62": [
+  {
+   "subject": "test: pump literal first-run feedback on the test Android main loop",
+   "branch": "development/welcome-durable-save-feedback-20261217"
+  }
+ ],
+ "4790faae0": [
+  {
+   "subject": "test: record the legacy guest Toast without requiring a test-thread Looper",
+   "branch": "development/welcome-durable-save-feedback-20261217"
+  }
+ ],
+ "7412cb142": [
+  {
+   "subject": "fix: retain readable first-run feedback when guest setup cannot save",
+   "branch": "development/welcome-durable-save-feedback-20261217"
+  }
+ ],
+ "91570e7c3": [
+  {
+   "subject": "docs: record first-run durable save feedback reproduction",
+   "branch": "development/welcome-durable-save-feedback-20261217"
+  }
+ ],
+ "5cda9b696": [
+  {
+   "subject": "docs: pin the verified accessible first-run feedback result [skip ci]",
+   "branch": "development/welcome-durable-save-feedback-20261217"
+  }
+ ],
+ "2052e13e9": [
+  {
+   "subject": "Reproduce route selection without a confirmed durable Planner owner",
+   "branch": "development/dot-planner-route-owner-20261217"
+  }
+ ],
+ "d1fc19512": [
+  {
+   "subject": "Require a stable Planner owner before choosing a route",
+   "branch": "development/dot-planner-route-owner-20261217"
+  }
+ ],
+ "db90b7ce8": [
+  {
+   "subject": "Record exact Planner route owner persistence verification",
+   "branch": "development/dot-planner-route-owner-20261217"
+  }
+ ],
+ "dcfa14187": [
+  {
+   "subject": "Reproduce stale Safety reminder status after external Android settings change",
+   "branch": "development/dot-safety-reminder-foreground-20261217"
+  }
+ ],
+ "32399a8c7": [
+  {
+   "subject": "Refresh Safety reminder readiness when the screen resumes",
+   "branch": "development/dot-safety-reminder-foreground-20261217"
+  }
+ ],
+ "22f02d419": [
+  {
+   "subject": "Record exact Safety reminder foreground RED and GREEN evidence",
+   "branch": "development/dot-safety-reminder-foreground-20261217"
+  }
+ ],
+ "a0e952ccd": [
+  {
+   "subject": "Reproduce invisible equipment links in the Planner editor",
+   "branch": "development/dot-planner-kit-link-repair-20261217"
+  }
+ ],
+ "6933b7290": [
+  {
+   "subject": "Pass the explicit theme mode in the Planner editor fixture",
+   "branch": "development/dot-planner-kit-link-repair-20261217"
+  }
+ ],
+ "6655ea18b": [
+  {
+   "subject": "Isolate unchanged kit controls from the Robolectric dialog window",
+   "branch": "development/dot-planner-kit-link-repair-20261217"
+  }
+ ],
+ "d2a9bb816": [
+  {
+   "subject": "Let Planner users explicitly repair unavailable selected kit links",
+   "branch": "development/dot-planner-kit-link-repair-20261217"
+  }
+ ],
+ "133b9c7bc": [
+  {
+   "subject": "Record complete Planner kit link RED and GREEN evidence",
+   "branch": "development/dot-planner-kit-link-repair-20261217"
+  }
+ ],
+ "3e291829f": [
+  {
+   "subject": "test: require one explicit Android accessibility name on the theme toggle",
+   "branch": "development/control-center-theme-android-label-20261217"
+  }
+ ],
+ "cbd4039ae": [
+  {
+   "subject": "ci: verify explicit Android theme labeling without packaging",
+   "branch": "development/control-center-theme-android-label-20261217"
+  }
+ ],
+ "8ef682a78": [
+  {
+   "subject": "fix: export the localized theme name on its Android checked node",
+   "branch": "development/control-center-theme-android-label-20261217"
+  }
+ ],
+ "0c9cba14f": [
+  {
+   "subject": "test: capture the Android named checked state on the same node",
+   "branch": "development/control-center-theme-android-label-20261217"
+  }
+ ],
+ "6443bae48": [
+  {
+   "subject": "test: capture the Android named checked state on the same node",
+   "branch": "development/control-center-theme-android-label-20261217"
+  }
+ ],
+ "4f1f754ef": [
+  {
+   "subject": "ci: verify the named Android theme control on a disposable emulator",
+   "branch": "development/control-center-theme-android-label-20261217"
+  }
+ ],
+ "5140b9df3": [
+  {
+   "subject": "docs: record exact Android theme label regression and validation boundaries",
+   "branch": "development/control-center-theme-android-label-20261217"
+  }
+ ],
+ "d7c228ee6": [
+  {
+   "subject": "fix: replace descendant semantics with one native-bound theme toggle",
+   "branch": "development/control-center-theme-android-label-20261217"
+  }
+ ],
+ "ee852e080": [
+  {
+   "subject": "ci: retest exact single-node Compose semantics on Android 35",
+   "branch": "development/control-center-theme-android-label-20261217"
+  }
+ ],
+ "8be7bd0a7": [
+  {
+   "subject": "docs: record Android fake-descendant evidence and exact retry",
+   "branch": "development/control-center-theme-android-label-20261217"
+  }
+ ],
+ "af16830ac": [
+  {
+   "subject": "docs: pin passing Android checked theme name and reboot evidence [skip ci]",
+   "branch": "development/control-center-theme-android-label-20261217"
+  }
+ ],
+ "86738137c": [
+  {
+   "subject": "feat(backup): read confirmed canonical GEAR and PLANNER documents without writes",
+   "branch": "development/dot-restore-primary-readback-sources-20261217"
+  }
+ ],
+ "1f5df34f0": [
+  {
+   "subject": "docs(backup): record verified seven primary source cases and restore guard checks",
+   "branch": "development/dot-restore-primary-readback-sources-20261217"
+  }
+ ],
+ "1a372b267": [
+  {
+   "subject": "docs: verify existing optional-provider opt-in boundaries",
+   "branch": "release-prep/optional-provider-opt-in-proof-20261217"
+  }
+ ],
+ "67ac86c22": [
+  {
+   "subject": "docs: record exact OpenRouter transport-test blocker without bypass",
+   "branch": "release-prep/optional-provider-opt-in-proof-20261217"
+  }
+ ],
+ "5ec115688": [
+  {
+   "subject": "fix(privacy): disclose model download and optional CONNECT traffic",
+   "branch": "release-prep/in-app-data-notice-20261217"
+  }
+ ],
+ "6b0b4ab41": [
+  {
+   "subject": "docs: record exact package-free Android compile for data notice",
+   "branch": "release-prep/in-app-data-notice-20261217"
+  }
+ ],
+ "7a17a24b5": [
+  {
+   "subject": "docs: draft DALVETER privacy and data declarations from exact source",
+   "branch": "release-prep/rustore-privacy-data-draft-20261217"
+  }
+ ],
+ "8bfd5671f": [
+  {
+   "subject": "test: reproduce unlabeled Control Center theme switch at normal and large text sizes",
+   "branch": "development/control-center-theme-accessibility-20261217"
+  }
+ ],
+ "2a93131ff": [
+  {
+   "subject": "ci: run scoped Control Center and Profile semantics without packaging",
+   "branch": "development/control-center-theme-accessibility-20261217"
+  }
+ ],
+ "30dad2017": [
+  {
+   "subject": "fix: expose a single labeled theme switch in the Control Center",
+   "branch": "development/control-center-theme-accessibility-20261217"
+  }
+ ],
+ "cd4f8ce72": [
+  {
+   "subject": "docs: record Control Center theme accessibility reproduction",
+   "branch": "development/control-center-theme-accessibility-20261217"
+  }
+ ],
+ "8b9a0fe05": [
+  {
+   "subject": "docs: record passing Control Center theme accessibility checks [skip ci]",
+   "branch": "development/control-center-theme-accessibility-20261217"
+  }
+ ],
+ "575c0df3b": [
+  {
+   "subject": "Find saved encyclopedia entries by their structured subjects",
+   "branch": "fix/knowledge-collection-subject-search-20261217"
+  }
+ ],
+ "371b9352b": [
+  {
+   "subject": "Record 192 green encyclopedia JVM regressions",
+   "branch": "fix/knowledge-collection-subject-search-20261217"
+  }
+ ],
+ "9bf682bec": [
+  {
+   "subject": "Record exact candidate JVM, Lint, host and ARM64 evidence",
+   "branch": "fix/journal-catch-weight-analytics-20261217"
+  }
+ ],
+ "24fc4b138": [
+  {
+   "subject": "Correct journal catch analytics for weight-only entries",
+   "branch": "fix/journal-catch-weight-analytics-20261217"
+  }
+ ],
+ "e2144ab6e": [
+  {
+   "subject": "Record 107 green diary JVM regressions",
+   "branch": "fix/journal-catch-weight-analytics-20261217"
+  }
+ ],
+ "2554036da": [
+  {
+   "subject": "test: reproduce stale and unannounced permission snapshots",
+   "branch": "development/permissions-a11y-20261217"
+  }
+ ],
+ "e024b4e9a": [
+  {
+   "subject": "ci: validate android permissions accessibility without packaging",
+   "branch": "development/permissions-a11y-20261217"
+  }
+ ],
+ "8ec58d287": [
+  {
+   "subject": "fix: refresh Android permission summary on resume and announce changes",
+   "branch": "development/permissions-a11y-20261217"
+  }
+ ],
+ "1cac76854": [
+  {
+   "subject": "docs: record permission accessibility reproduction and Android test scope",
+   "branch": "development/permissions-a11y-20261217"
+  }
+ ],
+ "5b9711f50": [
+  {
+   "subject": "docs: pin permissions accessibility green evidence [skip ci]",
+   "branch": "development/permissions-a11y-20261217"
+  }
+ ],
+ "ab9da7c43": [
+  {
+   "subject": "test(planner): reproduce preparation hiding overdue kit maintenance",
+   "branch": "development/dot-planner-gear-care-readiness-20261217"
+  }
+ ],
+ "da4e7ba67": [
+  {
+   "subject": "fix(planner): keep trips visible when kit care dates require attention",
+   "branch": "development/dot-planner-gear-care-readiness-20261217"
+  }
+ ],
+ "e040fb289": [
+  {
+   "subject": "docs(planner): record verified gear readiness red-green evidence",
+   "branch": "development/dot-planner-gear-care-readiness-20261217"
+  }
+ ],
+ "e6c3d92a1": [
+  {
+   "subject": "Correct offline Mapsforge camera and saved-point date-line projection",
+   "branch": "fix/mapsforge-dateline-saved-points-20261217"
+  }
+ ],
+ "2cc6fb360": [
+  {
+   "subject": "Record four green date-line checks and 135 map regressions",
+   "branch": "fix/mapsforge-dateline-saved-points-20261217"
+  }
+ ],
+ "948e141ad": [
+  {
+   "subject": "test(weather): reproduce loss of last-good forecast on invalid refresh",
+   "branch": "development/dot-weather-cache-fallback-20261217"
+  }
+ ],
+ "dc88d1d5a": [
+  {
+   "subject": "fix(weather): keep the last good forecast visible with explicit refresh status",
+   "branch": "development/dot-weather-cache-fallback-20261217"
+  }
+ ],
+ "a34d9d622": [
+  {
+   "subject": "test(weather): disambiguate the fake provider callback from its fetch method",
+   "branch": "development/dot-weather-cache-fallback-20261217"
+  }
+ ],
+ "79537a328": [
+  {
+   "subject": "fix(weather): evaluate expiry using the render-time clock as well as the ticker",
+   "branch": "development/dot-weather-cache-fallback-20261217"
+  }
+ ],
+ "e8ac32e04": [
+  {
+   "subject": "fix(weather): account for wall-clock correction between forecast ticks",
+   "branch": "development/dot-weather-cache-fallback-20261217"
+  }
+ ],
+ "1e3e3802d": [
+  {
+   "subject": "docs(weather): record verified 36-test cache fallback evidence",
+   "branch": "development/dot-weather-cache-fallback-20261217"
+  }
+ ],
+ "22b6d5f6d": [
+  {
+   "subject": "Stabilize Robolectric visual Compose fixture after repository IO",
+   "branch": "fix/visual-inspection-ui-dispatcher-20261217"
+  }
+ ],
+ "b136c0ac6": [
+  {
+   "subject": "Record red-green Compose dispatcher evidence",
+   "branch": "fix/visual-inspection-ui-dispatcher-20261217"
+  }
+ ],
+ "b2603415a": [
+  {
+   "subject": "Link full no-package verification for visual dispatcher follow-up",
+   "branch": "fix/visual-inspection-ui-dispatcher-20261217"
+  }
+ ],
+ "a1a3136f0": [
+  {
+   "subject": "Record full JVM and lint pass for the visual fixture",
+   "branch": "fix/visual-inspection-ui-dispatcher-20261217"
+  }
+ ],
+ "494d27a13": [
+  {
+   "subject": "test(journal): reproduce photo handoff cancellation and verify transaction cleanup",
+   "branch": "development/dot-journal-photo-cancellation-20261216"
+  }
+ ],
+ "0a1f8f6c7": [
+  {
+   "subject": "fix(journal): reconcile photo copies after cancelled event writes",
+   "branch": "development/dot-journal-photo-cancellation-20261216"
+  }
+ ],
+ "33d3d147a": [
+  {
+   "subject": "test(journal): assert the SQLite failure type independently of driver wording",
+   "branch": "development/dot-journal-photo-cancellation-20261216"
+  }
+ ],
+ "0e58f0c47": [
+  {
+   "subject": "test(journal): verify suppressed cleanup failure across coroutine dispatchers",
+   "branch": "development/dot-journal-photo-cancellation-20261216"
+  }
+ ],
+ "e352a7bcd": [
+  {
+   "subject": "docs(journal): record verified red-green Android test evidence",
+   "branch": "development/dot-journal-photo-cancellation-20261216"
+  }
+ ],
+ "384b42bb5": [
+  {
+   "subject": "Reproduce disappearance of an active expedition from the planner",
+   "branch": "development/dot-planner-active-trip-recovery-20261216"
+  }
+ ],
+ "a88115542": [
+  {
+   "subject": "Keep active expeditions visible in the default planner workspace",
+   "branch": "development/dot-planner-active-trip-recovery-20261216"
+  }
+ ],
+ "79e88d138": [
+  {
+   "subject": "Record active itinerary regression evidence and remove temporary CI",
+   "branch": "development/dot-planner-active-trip-recovery-20261216"
+  }
+ ],
+ "f7d4ed3f8": [
+  {
+   "subject": "Cover route import preflight and maximum library recovery",
+   "branch": "development/dot-route-import-preflight-20261216"
+  }
+ ],
+ "0eca90e13": [
+  {
+   "subject": "Validate offline route imports before preview and JSON normalization",
+   "branch": "development/dot-route-import-preflight-20261216"
+  }
+ ],
+ "ffbbce8b0": [
+  {
+   "subject": "Record offline route validation and recovery evidence",
+   "branch": "development/dot-route-import-preflight-20261216"
+  }
+ ],
+ "d202503ad": [
+  {
+   "subject": "Verify Android Back from both system gesture edges in isolation",
+   "branch": "development/navigation-gesture-back-20261216"
+  }
+ ],
+ "4a1e4a928": [
+  {
+   "subject": "Record gesture smoke CI link and Android source evidence",
+   "branch": "development/navigation-gesture-back-20261216"
+  }
+ ],
+ "1c0d9d5ad": [
+  {
+   "subject": "Decouple opt-in system navigation smoke from offline radio gate",
+   "branch": "development/navigation-gesture-back-20261216"
+  }
+ ],
+ "b3b6c9b38": [
+  {
+   "subject": "Link isolated gesture retry in test report",
+   "branch": "development/navigation-gesture-back-20261216"
+  }
+ ],
+ "acd1a6b8c": [
+  {
+   "subject": "Compare DALVETER edge gestures with Android Settings controls",
+   "branch": "development/navigation-gesture-back-20261216"
+  }
+ ],
+ "121e635ac": [
+  {
+   "subject": "Remove display scaling from isolated Android gesture diagnostic",
+   "branch": "development/navigation-gesture-back-20261216"
+  }
+ ],
+ "1a79f5854": [
+  {
+   "subject": "Exercise restore gate with Room, preferences and media fixtures",
+   "branch": "development/dot-restore-acceptance-20261216"
+  }
+ ],
+ "56001bd3d": [
+  {
+   "subject": "Run two isolated source-only restore acceptance scenarios",
+   "branch": "development/dot-restore-acceptance-20261216"
+  }
+ ],
+ "d960b33ec": [
+  {
+   "subject": "Record backup compatibility evidence and cross-store acceptance gaps",
+   "branch": "development/dot-restore-acceptance-20261216"
+  }
+ ],
+ "903470b9a": [
+  {
+   "subject": "Record verified two-scenario Android JVM restore result",
+   "branch": "development/dot-restore-acceptance-20261216"
+  }
+ ],
+ "82340d795": [
+  {
+   "subject": "Test rejection of ambiguous Connect GPX fields",
+   "branch": "development/dot-connect-gpx-ambiguity-20261216"
+  }
+ ],
+ "2524ae92b": [
+  {
+   "subject": "Reject duplicate timestamps and names in Connect GPX imports",
+   "branch": "development/dot-connect-gpx-ambiguity-20261216"
+  }
+ ],
+ "abe292e64": [
+  {
+   "subject": "Keep already-saved Connect GPX sessions readable",
+   "branch": "development/dot-connect-gpx-ambiguity-20261216"
+  }
+ ],
+ "22e19c408": [
+  {
+   "subject": "Record verified GPX import regression results",
+   "branch": "development/dot-connect-gpx-ambiguity-20261216"
+  }
+ ],
+ "c163c859c": [
+  {
+   "subject": "Validate parallel DALVETER offline, restore and out-of-stock fixes",
+   "branch": "development/dot-field-reliability-validation-20261216"
+  }
+ ],
+ "09af5c4cb": [
+  {
+   "subject": "Fix missing gear draft name in Android regression test",
+   "branch": "development/dot-field-reliability-validation-20261216"
+  }
+ ],
+ "0d3ef9cf8": [
+  {
+   "subject": "Cover conflicting restore journal records with synthetic fixtures",
+   "branch": "development/dot-restore-journal-conflict-20261216"
+  }
+ ],
+ "6ebd1ed4c": [
+  {
+   "subject": "Preserve ambiguous restore journal records and fail closed",
+   "branch": "development/dot-restore-journal-conflict-20261216"
+  }
+ ],
+ "9f1ec459d": [
+  {
+   "subject": "Document restore journal ambiguity and verification scope",
+   "branch": "development/dot-restore-journal-conflict-20261216"
+  }
+ ],
+ "9d2e8dde4": [
+  {
+   "subject": "Accept pasted Unicode coordinate separators in offline search",
+   "branch": "development/offline-coordinate-spacing-20261216"
+  }
+ ],
+ "d6d92f7a3": [
+  {
+   "subject": "Check system Back from knowledge to map on the Android emulator",
+   "branch": "development/navigation-back-android-20261216"
+  }
+ ],
+ "f0ef5fb6f": [
+  {
+   "subject": "Validate in-place upgrade on the verified backup-boundary candidate",
+   "branch": "development/upgrade-backup-candidate-20261216"
+  }
+ ],
+ "36f5daef2": [
+  {
+   "subject": "Retry once after an identified Pixel Launcher ANR on the disposable emulator",
+   "branch": "development/upgrade-backup-candidate-20261216"
+  }
+ ],
+ "fd0509e73": [
+  {
+   "subject": "Test cancellation before and after local community writes",
+   "branch": "development/community-storage-cancel-20261216"
+  }
+ ],
+ "cf82e18be": [
+  {
+   "subject": "Record the local community cancellation regression plan",
+   "branch": "development/community-storage-cancel-20261216"
+  }
+ ],
+ "4185e7ab9": [
+  {
+   "subject": "Propagate cancellation while reading local community data",
+   "branch": "development/community-storage-cancel-20261216"
+  }
+ ],
+ "b02b0b2f8": [
+  {
+   "subject": "Reconstruct the original Detekt baseline without lowering rule budgets",
+   "branch": "development/detekt-baseline-evidence-20261216"
+  }
+ ],
+ "6e79ae925": [
+  {
+   "subject": "Verify in-place upgrade on the latest validated DALVETER source",
+   "branch": "development/upgrade-latest-candidate-20261216"
+  }
+ ],
+ "3cdc7f552": [
+  {
+   "subject": "test: cover provider read and close failures across backup preview and restore",
+   "branch": "development/backup-provider-lifecycle-20261216"
+  }
+ ],
+ "06293bd07": [
+  {
+   "subject": "fix: preserve SAF provider failures and cancellation through backup inspection",
+   "branch": "development/backup-provider-lifecycle-20261216"
+  }
+ ],
+ "1c7ea8058": [
+  {
+   "subject": "docs: record backup provider red and green evidence",
+   "branch": "development/backup-provider-lifecycle-20261216"
+  }
+ ],
+ "05551d1db": [
+  {
+   "subject": "test: exercise DALVETER data retention through a real Android upgrade",
+   "branch": "development/upgrade-data-acceptance-20261216"
+  }
+ ],
+ "37851d961": [
+  {
+   "subject": "ci: pin APK verifier and preserve upgrade signature diagnostics",
+   "branch": "development/upgrade-data-acceptance-20261216"
+  }
+ ],
+ "0e7bf7675": [
+  {
+   "subject": "test: find the persisted planner card in the real scrollable viewport",
+   "branch": "development/upgrade-data-acceptance-20261216"
+  }
+ ],
+ "c8f512894": [
+  {
+   "subject": "test: port WebP export probe regressions before adapting validation",
+   "branch": "development/webp-export-20261216"
+  }
+ ],
+ "371574dd6": [
+  {
+   "subject": "fix: validate WebP frame and canvas before export",
+   "branch": "development/webp-export-20261216"
+  }
+ ],
+ "8f47f4b52": [
+  {
+   "subject": "docs: link isolated WebP verification run",
+   "branch": "development/webp-export-20261216"
+  }
+ ],
+ "7c5110d24": [
+  {
+   "subject": "docs: record WebP export red and green regression evidence",
+   "branch": "development/webp-export-20261216"
+  }
+ ],
+ "a80913400": [
+  {
+   "subject": "Run authorized debug emulator checks for the unified candidate",
+   "branch": "development/candidate-emulator-20261216"
+  }
+ ],
+ "a93ef2682": [
+  {
+   "subject": "docs: record verified Android and emulator acceptance evidence",
+   "branch": "development/candidate-emulator-20261216"
+  }
+ ],
+ "73b1b38f5": [
+  {
+   "subject": "Record Android Lint results for verified release candidate revision",
+   "branch": "development/release-lint-20261216"
+  }
+ ],
+ "70390859a": [
+  {
+   "subject": "Update release roadmap with verified candidate gates",
+   "branch": "development/release-roadmap-20261216"
+  }
+ ],
+ "ddabd98e1": [
+  {
+   "subject": "Record reproducible Android cloud toolchain and ARM64 smoke evidence",
+   "branch": "development/release-roadmap-20261216"
+  }
+ ],
+ "87ffa7c3c": [
+  {
+   "subject": "Record successful cloud Android Kotlin compilation and research workflow",
+   "branch": "development/release-roadmap-20261216"
+  }
+ ],
+ "7ead0cbc2": [
+  {
+   "subject": "Serialize safety reminder delivery with reconciliation; add host regressions",
+   "branch": "development/safety-delivery-20261216"
+  }
+ ],
+ "84c76c5d5": [
+  {
+   "subject": "Record safety delivery host and static analysis evidence",
+   "branch": "development/safety-delivery-20261216"
+  }
+ ],
+ "107e9c17c": [
+  {
+   "subject": "Reject a WebP canvas that does not match its frame",
+   "branch": "development/webp-canvas-match-20261216"
+  }
+ ],
+ "a0f35459f": [
+  {
+   "subject": "Reject an oversized JPEG frame before decode",
+   "branch": "development/jpeg-sof-20261216"
+  }
+ ],
+ "979faf224": [
+  {
+   "subject": "Reject an oversized WebP canvas before decode",
+   "branch": "development/webp-canvas-20261216"
+  }
+ ],
+ "a15681803": [
+  {
+   "subject": "Reject unsafe PNG IHDR geometry before decode",
+   "branch": "development/png-ihdr-20261216"
+  }
+ ],
+ "c396219d2": [
+  {
+   "subject": "Require one HEIF meta box and reject video boxes",
+   "branch": "development/heif-still-20261216"
+  }
+ ],
+ "6712cd0f8": [
+  {
+   "subject": "Require a still HEIF or AVIF meta box before export",
+   "branch": "development/heif-still-20261216"
+  }
+ ],
+ "e45883e49": [
+  {
+   "subject": "Reject unsafe BMP geometry and compression on export",
+   "branch": "development/bmp-header-20261216"
+  }
+ ],
+ "82e025527": [
+  {
+   "subject": "refactor(field): exact conservative battery reserve arithmetic",
+   "branch": "development/field-arithmetic-20261216"
+  }
+ ]
+}
