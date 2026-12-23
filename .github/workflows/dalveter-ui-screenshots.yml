@@ -71,13 +71,16 @@ jobs:
           # Redact the auth token from the trace stream itself: set -x prints
           # the expanded REPO url, and a raw token in the diag file makes
           # GitHub push-protection reject every push that carries the file.
-          exec > >(sed -E 's#(x-access-token:)[^@]*#\1REDACTED#g' | tee -a "$DIAG") 2>&1
+          exec > >(sed -u -E 's#(x-access-token:)[^@]*#\1REDACTED#g' | tee -a "$DIAG") 2>&1
           set -euo pipefail
           # Build the authenticated remote WITHOUT set -x: the trace would write
           # the raw token into the diag file (set -x bypasses log masking), and
           # GitHub push-protection then blocks every later push that carries it.
           set +x
-          REPO="${GITHUB_SERVER_URL}/x-access-token:${GITHUB_TOKEN}@${GITHUB_SERVER_URL#https://}/${GITHUB_REPOSITORY}.git"
+          # Correct form: userinfo BEFORE the host — "https://TOKEN@host/path".
+          # The previous expression produced https://github.com/TOKEN@host/...
+          # (userinfo after the host), so every authenticated push silently 404'd.
+          REPO="https://x-access-token:${GITHUB_TOKEN}@${GITHUB_SERVER_URL#https://}/${GITHUB_REPOSITORY}.git"
           set -x
           publish_screenshots() {
             local png_count
@@ -105,7 +108,10 @@ jobs:
             git -C "$wc" add -A
             if git -C "$wc" diff --cached --quiet; then echo "no changes"; return 0; fi
             git -C "$wc" commit -q -m "ui-screenshots ${{ github.sha }}"
-            git -C "$wc" push origin HEAD:arena/ui-screenshots
+            if ! git -C "$wc" push origin HEAD:arena/ui-screenshots; then
+              echo "PUSH FAILED for arena/ui-screenshots"
+              return 1
+            fi
             echo "published runs/${{ github.sha }}/" >> "$GITHUB_STEP_SUMMARY"
           }
           PUBLISH_STATUS=1
