@@ -44,6 +44,30 @@ DRAWABLE_REF = re.compile(r"\bR\.drawable\.([A-Za-z0-9_]+)")
 RAW_REF = re.compile(r"\bR\.raw\.([A-Za-z0-9_]+)")
 NATIVE_AI_FLAG = re.compile(r"dalveterNativeAi[\"']?\s*[:=]\s*[\"']?([A-Za-z0-9]+)")
 
+# Pitfalls actually hit in this project — cheap pattern guards for classes of
+# errors that only a full compile would otherwise catch (level A remains a
+# supplement to compilation, never a replacement).
+KNOWN_MISTAKES = [
+    (
+        re.compile(r"androidx\.compose\.ui\.platform\.CompositionLocalProvider"),
+        "CompositionLocalProvider lives in androidx.compose.runtime, not .ui.platform",
+    ),
+]
+
+
+def check_known_mistakes(files: list[str]) -> None:
+    for f in files:
+        if not f.endswith((".kt", ".kts")):
+            continue
+        path = os.path.join(REPO_ROOT, f)
+        if not os.path.isfile(path):
+            continue
+        with open(path, encoding="utf-8", errors="replace") as fh:
+            for i, line in enumerate(fh, 1):
+                for pattern, hint in KNOWN_MISTAKES:
+                    if pattern.search(line):
+                        failures.append(f"{f}:{i}: known pitfall — {hint}")
+
 failures: list[str] = []
 warnings: list[str] = []
 
@@ -267,6 +291,7 @@ def main() -> int:
     check_kotlin_syntax(files)
     check_resource_refs(files)
     check_gradle_flags(files)
+    check_known_mistakes(files)
 
     for w in warnings:
         print(f"WARN  {w}")
