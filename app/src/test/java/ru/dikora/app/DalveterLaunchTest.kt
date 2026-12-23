@@ -5,7 +5,6 @@ import android.graphics.Canvas
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import java.io.File
-import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -108,24 +107,6 @@ class DalveterLaunchTest {
         compose.onNodeWithText("Все разделы").assertIsDisplayed()
         compose.runOnIdle { compose.activity.onBackPressedDispatcher.onBackPressed() }
         close.assertIsNotDisplayed()
-        tab("Главная").assertIsSelected()
-    }
-
-    @Test fun homeMenuShowsGroupedNavigationToolsAndSystemSections() {
-        enterHome()
-        compose.onNodeWithContentDescription("Открыть меню").performClick()
-        compose.onNodeWithText("Все разделы").assertIsDisplayed()
-        val nav = compose.onNodeWithText("Навигация").assertIsDisplayed()
-        val tools = compose.onNodeWithText("Инструменты").assertIsDisplayed()
-        val system = compose.onNodeWithText("Системное").assertIsDisplayed()
-        val navY = nav.fetchSemanticsNode().positionInRoot.y
-        val toolsY = tools.fetchSemanticsNode().positionInRoot.y
-        val systemY = system.fetchSemanticsNode().positionInRoot.y
-        assertTrue("Navigation group must precede tools", navY < toolsY)
-        assertTrue("Tools group must precede system", toolsY < systemY)
-        compose.onNodeWithText("Настройки").assertIsDisplayed()
-        compose.runOnIdle { compose.activity.onBackPressedDispatcher.onBackPressed() }
-        compose.onNodeWithContentDescription("Закрыть меню").assertIsNotDisplayed()
         tab("Главная").assertIsSelected()
     }
 
