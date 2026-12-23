@@ -593,9 +593,14 @@ fun HomeScreen(
                         Triple("Уведомления и обзор", Icons.Rounded.Notifications, { overviewOpen = true }),
                         Triple("Настройки", Icons.Rounded.Settings, { onNavigate(AppTab.PROFILE) })
                     )
-                    fun drawDrawerGroup(title: String, destinations: List<Triple<String, androidx.compose.ui.graphics.vector.ImageVector, () -> Unit>>) {
+                    val drawerGroups = listOf(
+                        Triple("Навигация", navigationDestinations),
+                        Triple("Инструменты", toolDestinations),
+                        Triple("Системное", systemDestinations)
+                    )
+                    drawerGroups.forEach { (groupTitle, destinations) ->
                         Text(
-                            title,
+                            groupTitle,
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -618,9 +623,6 @@ fun HomeScreen(
                             )
                         }
                     }
-                    drawDrawerGroup("Навигация", navigationDestinations)
-                    drawDrawerGroup("Инструменты", toolDestinations)
-                    drawDrawerGroup("Системное", systemDestinations)
                 }
             }
         }
