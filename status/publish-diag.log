@@ -9,35 +9,29 @@
 found 6 png(s) to publish
 + local wc=/home/runner/work/_temp/ui-screenshots-wc
 + rm -rf /home/runner/work/_temp/ui-screenshots-wc
-+ git clone --depth=1 --branch arena/ui-screenshots https://x-access-token:REDACTED@github.com/turrope13/DALVETER.git /home/runner/work/_temp/ui-screenshots-wc
-+ mkdir -p /home/runner/work/_temp/ui-screenshots-wc
-+ git -C /home/runner/work/_temp/ui-screenshots-wc init -q
-+ git -C /home/runner/work/_temp/ui-screenshots-wc remote add origin https://x-access-token:REDACTED@github.com/turrope13/DALVETER.git
++ git clone --depth=1 --branch arena/ui-screenshots https://github.com/turrope13/DALVETER.git /home/runner/work/_temp/ui-screenshots-wc
++ :
 + git -C /home/runner/work/_temp/ui-screenshots-wc config user.name dalveter-ci
 + git -C /home/runner/work/_temp/ui-screenshots-wc config user.email ci@dalveter.local
-+ mkdir -p /home/runner/work/_temp/ui-screenshots-wc/runs/353432c940502f03d4a4b6b6eb12a4742565c6b5
-+ find /home/runner/work/_temp/previews -name '*.png' -exec cp '{}' /home/runner/work/_temp/ui-screenshots-wc/runs/353432c940502f03d4a4b6b6eb12a4742565c6b5/ ';'
-+ ls -la /home/runner/work/_temp/ui-screenshots-wc/runs/353432c940502f03d4a4b6b6eb12a4742565c6b5/
++ mkdir -p /home/runner/work/_temp/ui-screenshots-wc/runs/fd13af2ec613e3291b331add35824f01e6e69729
++ find /home/runner/work/_temp/previews -name '*.png' -exec cp '{}' /home/runner/work/_temp/ui-screenshots-wc/runs/fd13af2ec613e3291b331add35824f01e6e69729/ ';'
++ ls -la /home/runner/work/_temp/ui-screenshots-wc/runs/fd13af2ec613e3291b331add35824f01e6e69729/
 total 4516
-drwxr-xr-x 2 runner runner    4096 Dec 23 12:03 .
-drwxr-xr-x 3 runner runner    4096 Dec 23 12:03 ..
--rw-r--r-- 1 runner runner  901529 Dec 23 12:03 home-night.png
--rw-r--r-- 1 runner runner  908905 Dec 23 12:03 home.png
--rw-r--r-- 1 runner runner  189620 Dec 23 12:03 planner-compact.png
--rw-r--r-- 1 runner runner  683537 Dec 23 12:03 profile-night.png
--rw-r--r-- 1 runner runner  692629 Dec 23 12:03 profile.png
--rw-r--r-- 1 runner runner 1226622 Dec 23 12:03 welcome.png
+drwxr-xr-x 2 runner runner    4096 Dec 23 14:13 .
+drwxr-xr-x 4 runner runner    4096 Dec 23 14:13 ..
+-rw-r--r-- 1 runner runner  901529 Dec 23 14:13 home-night.png
+-rw-r--r-- 1 runner runner  908905 Dec 23 14:13 home.png
+-rw-r--r-- 1 runner runner  189620 Dec 23 14:13 planner-compact.png
+-rw-r--r-- 1 runner runner  683537 Dec 23 14:13 profile-night.png
+-rw-r--r-- 1 runner runner  692629 Dec 23 14:13 profile.png
+-rw-r--r-- 1 runner runner 1226622 Dec 23 14:13 welcome.png
 + git -C /home/runner/work/_temp/ui-screenshots-wc add -A
 + git -C /home/runner/work/_temp/ui-screenshots-wc diff --cached --quiet
-+ git -C /home/runner/work/_temp/ui-screenshots-wc commit -q -m 'ui-screenshots 353432c940502f03d4a4b6b6eb12a4742565c6b5'
-+ git -C /home/runner/work/_temp/ui-screenshots-wc push origin HEAD:arena/ui-screenshots
-remote: 
-remote: Create a pull request for 'arena/ui-screenshots' on GitHub by visiting:        
-remote:      https://github.com/turrope13/DALVETER/pull/new/arena/ui-screenshots        
-remote: 
++ git -C /home/runner/work/_temp/ui-screenshots-wc commit -q -m 'ui-screenshots fd13af2ec613e3291b331add35824f01e6e69729'
++ git -C /home/runner/work/_temp/ui-screenshots-wc -c 'credential.helper=!f() { cat >/dev/null; echo "username=x-access-token"; echo "password=REDACTED"; }; f' push origin HEAD:arena/ui-screenshots
 To https://github.com/turrope13/DALVETER.git
- * [new branch]      HEAD -> arena/ui-screenshots
-+ echo 'published runs/353432c940502f03d4a4b6b6eb12a4742565c6b5/'
+   a65b1d9..62d5168  HEAD -> arena/ui-screenshots
++ echo 'published runs/fd13af2ec613e3291b331add35824f01e6e69729/'
 + PUBLISH_STATUS=0
 + echo PUBLISH_STATUS=0
 + echo 'publish status: 0'
@@ -46,9 +40,12 @@ publish status: 0
 ++ wc -l
 + png_count=6
 ++ date -u +%FT%TZ
-+ line='screenshots 353432c940502f03d4a4b6b6eb12a4742565c6b5 publish_status=0 png_count=6 at=2026-12-23T12:03:30Z'
-+ echo 'screenshots 353432c940502f03d4a4b6b6eb12a4742565c6b5 publish_status=0 png_count=6 at=2026-12-23T12:03:30Z'
-screenshots 353432c940502f03d4a4b6b6eb12a4742565c6b5 publish_status=0 png_count=6 at=2026-12-23T12:03:30Z
++ line='screenshots fd13af2ec613e3291b331add35824f01e6e69729 publish_status=0 png_count=6 at=2026-12-23T14:13:31Z'
++ echo 'screenshots fd13af2ec613e3291b331add35824f01e6e69729 publish_status=0 png_count=6 at=2026-12-23T14:13:31Z'
+screenshots fd13af2ec613e3291b331add35824f01e6e69729 publish_status=0 png_count=6 at=2026-12-23T14:13:31Z
++ DIAG_SAFE=1
++ '[' -f /home/runner/work/_temp/publish-diag.log ']'
++ grep -qE '\bgh[sou]_[A-Za-z0-9]{20,}' /home/runner/work/_temp/publish-diag.log
 + cd /home/runner/work/DALVETER/DALVETER
 + git config user.name dalveter-ci
 + git config user.email ci@dalveter.local
@@ -58,6 +55,7 @@ screenshots 353432c940502f03d4a4b6b6eb12a4742565c6b5 publish_status=0 png_count=
 + '[' 1 = 1 ']'
 + git checkout -q -B shots-status origin/arena/shots-status
 + mkdir -p status
-+ echo 'screenshots 353432c940502f03d4a4b6b6eb12a4742565c6b5 publish_status=0 png_count=6 at=2026-12-23T12:03:30Z'
++ echo 'screenshots fd13af2ec613e3291b331add35824f01e6e69729 publish_status=0 png_count=6 at=2026-12-23T14:13:31Z'
++ '[' 1 = 1 ']'
 + '[' -f /home/runner/work/_temp/publish-diag.log ']'
 + cp /home/runner/work/_temp/publish-diag.log status/publish-diag.log
