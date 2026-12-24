@@ -439,6 +439,40 @@ def check_compose_scope(files: list[str]) -> None:
                     f"{path}:{node.start_point[0] + 1}: @Composable '{name}' contains no "
                     "composable-style calls — possibly an orphaned annotation"
                 )
+        # @Composable calls inside a Canvas/DrawScope lambda (e.g. MaterialTheme) fail compilation.
+        for node, name in fns:
+            body = next((c for c in node.children if c.type == "function_body"), None)
+            if body is None:
+                continue
+            for call in _walk(body):
+                if call.type != "call_expression":
+                    continue
+                lambdas = [c for c in call.children if c.type in ("annotated_lambda", "lambda_literal", "function_literal")]
+                if not lambdas:
+                    continue
+                # callee: direct identifier, or inner call_expression (Canvas(mod) { … } nesting)
+                callee = next((c for c in call.children if c.type == "identifier"), None)
+                if callee is None:
+                    inner_call = next((c for c in call.children if c.type == "call_expression"), None)
+                    if inner_call is not None:
+                        callee = next((c for c in inner_call.children if c.type == "identifier"), None)
+                if callee is None or not callee.text:
+                    continue
+                if callee.text.decode("utf-8", "replace") not in ("Canvas", "drawWithCache"):
+                    continue
+                for lam in lambdas:
+                    inner = set()
+                    _collect_call_names(lam, inner)
+                    # Navigation bases count too: MaterialTheme.colorScheme is not a call.
+                    for ident in _walk(lam):
+                        if ident.type == "identifier" and ident.text:
+                            inner.add(ident.text.decode("utf-8", "replace"))
+                    bad_inner = sorted((inner & _HARD_COMPOSABLE) | (inner & {"MaterialTheme"}))
+                    if bad_inner:
+                        failures.append(
+                            f"{path}:{call.start_point[0] + 1}: '{name}' calls {bad_inner[:3]} inside "
+                            "a Canvas/DrawScope lambda — @Composable only from composable context (hoist the value)"
+                        )
         state_owner = {}
         for node, name in fns:
             for prop in _walk(node):

@@ -1,10 +1,12 @@
 package ru.dikora.app.ui.screens
+import java.time.Duration
+import java.time.DateTimeFormatter
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.foundation.Canvas
-import ru.dikora.app.data.map.CoordinateValidator
+import ru.dikora.app.data.CoordinateValidator
 import ru.dikora.app.data.weather.daylightMinutes
 import ru.dikora.app.data.weather.DaylightKind
 import ru.dikora.app.data.weather.estimateSolarDay
@@ -801,7 +803,7 @@ fun FieldModeScreen(
                         val zone = remember { java.time.ZoneId.systemDefault() }
                         val date = remember(now, placeLon) { localMeanSolarDate(now, placeLon) }
                         val est = remember(date, placeLat, placeLon) { date?.let { estimateSolarDay(it, placeLat, placeLon) } }
-                        val fmt = remember(zone) { java.time.DateTimeFormatter.ofPattern("HH:mm", java.util.Locale.ROOT).withZone(zone) }
+                        val fmt = remember(zone) { DateTimeFormatter.ofPattern("HH:mm", Locale.ROOT).withZone(zone) }
                         when (est?.kind) {
                             null -> Text("Дата для солнечного расчёта не определена.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             DaylightKind.CONTINUOUS_DAY -> FieldInfoLine("Полярный день", "Солнце не заходит")
@@ -815,7 +817,7 @@ fun FieldModeScreen(
                                 }
                                 val sunset = est.sunset
                                 if (sunset != null) {
-                                    val left = java.time.Duration.between(now, sunset).toMinutes()
+                                    val left = Duration.between(now, sunset).toMinutes()
                                     FieldInfoLine(
                                         if (left > 0) "До заката" else "Закат был",
                                         if (left > 0) "${left / 60} ч ${left % 60} мин" else "${-left / 60} ч ${-left % 60} мин назад",
@@ -971,6 +973,7 @@ private fun FieldCompassPanel() {
                 val deg = azimuth.toInt()
                 val color = MaterialTheme.colorScheme.primary
                 val rose = MaterialTheme.colorScheme.surfaceVariant
+                val northColor = MaterialTheme.colorScheme.error
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Canvas(Modifier.size(96.dp)) {
                         drawCircle(rose, radius = size.minDimension / 2f)
@@ -986,7 +989,7 @@ private fun FieldCompassPanel() {
                         drawCircle(color, radius = 5.dp.toPx(), center = Offset(cx + dx, cy + dy))
                         val northX = cx + (Math.sin(0.0) * r).toFloat()
                         val northY = cy - (Math.cos(0.0) * r).toFloat()
-                        drawCircle(MaterialTheme.colorScheme.error, radius = 4.dp.toPx(), center = Offset(northX, northY))
+                        drawCircle(northColor, radius = 4.dp.toPx(), center = Offset(northX, northY))
                     }
                     Column {
                         Text("Азимут ${((azimuth.toInt() % 360) + 360) % 360}° · ${compassLabel(deg)}", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
