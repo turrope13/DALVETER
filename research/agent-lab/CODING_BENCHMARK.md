@@ -32,6 +32,22 @@ bug finding · dependency analysis · registry structuring · test-data handling
 license check · DALVETER known-mistakes — each with assert/syntax criteria in
 `acceptance` field; stronger models substituted when they fit RAM (§5).
 
+## Mini-agent client (§10) — first results
+`scripts/agent-lab/mini_agent.py`: stdlib OpenAI tool-loop, system prompt ~90
+tokens (vs OpenCode ~7.4K), workdir-scoped write/read/done tools, no shell/
+network/credentials. Debugged against real server: fixed double-assistant
+message rejection (llama.cpp: "Cannot have 2 or more assistant messages at the
+end"), path-escape and directory guards.
+| Run | Outcome |
+|---|---|
+| hello.py task | file written, content invalid (`}` stray) — model quality |
+| calc.py run A | HTTP400 (message format) — fixed |
+| calc.py run B (8 steps,195s) | 0 tool calls issued — model never chose write_file |
+Honest rate so far: **1/3 runs produced a file; 0/3 valid content** for0.5B
+under varied prompts (vs2/2 in stage-012 direct mode with content spelled out).
+Conclusion: tool-choice reliability of0.5B is the bottleneck, not the harness;
+mini-agent is ready for stronger models (RAM-bound swap, MODEL_BENCHMARKS).
+
 ## Model comparison status
 - Qwen2.5-0.5B: 0/1 valid via orchestrator, 2/2 direct (n small, variance high).
 - Stronger local candidates (Qwen3-1.7B/2B, Qwen2.5-Coder-1.5B/3B, SmolLM2-1.7B,
