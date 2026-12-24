@@ -1524,7 +1524,9 @@
       "Remove display scaling from isolated Android gesture diagnostic"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "778055280"
+    "group_mb": "778055280",
+    "status": "ALREADY_INTEGRATED (d202503ad: scripts/ci/emulator_smoke.py + test_emulator_smoke.py present — gesture Back covered)",
+    "verified_sha": "bc75c511c651"
   },
   {
     "branch": "development/dot-knowledge-queue-return-20261218",
@@ -1577,7 +1579,9 @@
       "Record exact offline search allocation evidence"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "1444a147a"
+    "group_mb": "1444a147a",
+    "status": "ALREADY_INTEGRATED (c6bb11e97: matchesNormalized×4 in LocalTextQuery.kt; OfflineSearchWorkspaceChecks.kt present)",
+    "verified_sha": "bc75c511c651"
   },
   {
     "branch": "development/dot-connect-gpx-ambiguity-20261216",
@@ -1594,7 +1598,9 @@
       "Record verified GPX import regression results"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "778055280"
+    "group_mb": "778055280",
+    "status": "ALREADY_INTEGRATED (82340d795: scripts/local/ConnectChecks.kt present with ambiguity checks)",
+    "verified_sha": "bc75c511c651"
   },
   {
     "branch": "development/dot-plus-code-recovery-20261218",
@@ -1610,7 +1616,9 @@
       "Record exact offline Plus Code component and host verification"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "1444a147a"
+    "group_mb": "1444a147a",
+    "status": "ALREADY_INTEGRATED (046124083: FieldPlusCodeInput.kt with CoordinateInputResult/Validator×4; FieldPlusCodeInputChecks.kt present)",
+    "verified_sha": "bc75c511c651"
   },
   {
     "branch": "development/dot-gear-inventory-classifier-20261218",
@@ -1626,7 +1634,9 @@
       "Record exact offline gear classifier work-budget evidence"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "05608b642"
+    "group_mb": "05608b642",
+    "status": "ALREADY_INTEGRATED (280341d79: classifyGearKitHealth×2 in GearInventoryAnalytics.kt; GearInventoryAnalyticsChecks.kt present)",
+    "verified_sha": "bc75c511c651"
   },
   {
     "branch": "development/dot-journal-duration-streaming-20261218",
@@ -1690,7 +1700,9 @@
       "Record exact offline Encyclopedia retention evidence"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "9914a150d"
+    "group_mb": "9914a150d",
+    "status": "ALREADY_INTEGRATED (93fe82648: KnowledgeSuggestionCandidates/retainedCount×3 in KnowledgeDiscovery.kt; KnowledgeDiscoveryChecks.kt present)",
+    "verified_sha": "bc75c511c651"
   },
   {
     "branch": "development/dot-weather-clock-rollback-033-20261217",
@@ -1776,7 +1788,9 @@
       "Record Mapsforge activation ownership RED/GREEN and device boundaries"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "c87d0f5e5"
+    "group_mb": "c87d0f5e5",
+    "status": "ALREADY_INTEGRATED (5a87e526b: MapsforgeRendererLifetimeTest present; observer cleanup×9 in MapsforgeMapProvider)",
+    "verified_sha": "bc75c511c651"
   },
   {
     "branch": "development/offline-pager-accessibility-20261217",
@@ -1840,7 +1854,9 @@
       "Record offline route validation and recovery evidence"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "fcf663886"
+    "group_mb": "fcf663886",
+    "status": "ALREADY_INTEGRATED (f7d4ed3f8: RouteImportTest.kt present with preflight/recovery coverage)",
+    "verified_sha": "bc75c511c651"
   },
   {
     "branch": "petro/map-attached-layer-unverified-20261221",
