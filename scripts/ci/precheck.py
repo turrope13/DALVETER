@@ -439,6 +439,24 @@ def check_compose_scope(files: list[str]) -> None:
                     f"{path}:{node.start_point[0] + 1}: @Composable '{name}' contains no "
                     "composable-style calls — possibly an orphaned annotation"
                 )
+        # Duplicate or conflicting imports (CI #141 class).
+        seen_imports = {}
+        for node in tree.root_node.children:
+            if node.type != "import" or not node.text:
+                continue
+            text = node.text.decode("utf-8", "replace")
+            simple = text.rsplit(".", 1)[-1]
+            if text in seen_imports:
+                failures.append(
+                    f"{path}:{node.start_point[0] + 1}: duplicate import '{text}' (first at line {seen_imports[text]})"
+                )
+            elif simple in seen_imports:
+                failures.append(
+                    f"{path}:{node.start_point[0] + 1}: conflicting import name '{simple}' "
+                    f"(also imported at line {seen_imports[simple]})"
+                )
+            else:
+                seen_imports[text] = node.start_point[0] + 1
         # @Composable calls inside a Canvas/DrawScope lambda (e.g. MaterialTheme) fail compilation.
         for node, name in fns:
             body = next((c for c in node.children if c.type == "function_body"), None)
