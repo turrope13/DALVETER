@@ -95,6 +95,9 @@ class WeatherForecastWarningCompactUiTest {
         }
 
         compose.onNodeWithTag("compact-weather-host").assertWidthIsEqualTo(320.dp)
+        // The forecast branch renders only with a selected location (selectedLocationId starts null).
+        compose.onNodeWithText("Выбрать место").performClick()
+        compose.onNodeWithText("Синтетическое место").performClick()
         compose.onNodeWithTag(sectionTag).performScrollTo().assertIsDisplayed().performClick().assertIsSelected()
         compose.waitUntil(10_000L) {
             compose.onAllNodesWithText(warning, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
