@@ -740,6 +740,15 @@ fun PlacesScreen(
                             measureCanClose = measureActive && measurePoints.size >= 3,
                             measureClosed = measureClosed,
                             onMeasureClose = { measureClosed = true },
+                            onMeasurePinGps = {
+                                val gps = mapUserPosition
+                                if (gps != null) {
+                                    measureActive = true
+                                    measureClosed = false
+                                    measurePoints = listOf(gps.coordinates)
+                                }
+                            },
+                            measureGpsReady = mapUserPosition != null,
                         ) {
                             when {
                                 isLoadingPlaces || loadResult == null -> DikoraLoadingState(label = "Подготавливаем сохранённые точки")
@@ -2051,6 +2060,8 @@ internal fun MapViewportPanel(
     onMeasureClear: () -> Unit = {},
     onMeasureUndo: () -> Unit = {},
     onMeasureClose: () -> Unit = {},
+    onMeasurePinGps: () -> Unit = {},
+    measureGpsReady: Boolean = false,
     measureCanClose: Boolean = false,
     measureClosed: Boolean = false,
     content: @Composable () -> Unit,
@@ -2098,8 +2109,14 @@ internal fun MapViewportPanel(
                 if (measureCanClose) {
                     TextButton(onClick = onMeasureClose, enabled = !measureClosed) { Text(if (measureClosed) "Контур ✓" else "Замкнуть") }
                 }
+                TextButton(onClick = onMeasurePinGps, enabled = measureGpsReady && !measureClosed) { Text("1-я от GPS") }
                 TextButton(onClick = onMeasureUndo) { Text("− точка") }
                 TextButton(onClick = onMeasureClear) { Text("Сбросить") }
+                val measureClipboard = LocalClipboardManager.current
+                TextButton(
+                    onClick = { measureClipboard.setText(AnnotatedString(measureSummary)) },
+                    enabled = measureSummary.isNotEmpty() && !measureSummary.startsWith("Измерение:"),
+                ) { Text("Копировать") }
             }
         }
         if (showSurface) {

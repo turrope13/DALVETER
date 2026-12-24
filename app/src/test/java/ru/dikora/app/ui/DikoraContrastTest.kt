@@ -1,52 +1,41 @@
 package ru.dikora.app.ui
 
 import androidx.compose.material3.ColorScheme
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.test.junit4.createComposeRule
 import org.junit.Assert.assertTrue
-import org.junit.Rule
 import org.junit.Test
-import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
-import org.robolectric.annotation.Config
-import ru.dikora.app.ui.theme.DikoraTheme
+import ru.dikora.app.ui.theme.DarkColors
+import ru.dikora.app.ui.theme.LightColors
 
 /**
  * §12 (ЭТАП018) visual premium: WCAG 2.1 contrast of the *actual* colorScheme
  * pairs used for results, buttons and states — light and dark.
  * Thresholds: 4.5 for body text pairs, 3.0 for borders/outlines (large/non-text).
- * Reads MaterialTheme.colorScheme produced by DikoraTheme (no duplicated literals).
+ * Reads the same LightColors/DarkColors objects DikoraTheme applies (no literals copied).
+ * Pure JVM — no Compose rule: the theme drives entrance motion, which never idles
+ * under Robolectric's master-idling policy (observed in CI #148).
  */
-@RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34])
 class DikoraContrastTest {
-    @get:Rule val compose = createComposeRule()
 
-    @Test fun lightTextPairsMeetWcagAa() = checkPairs(dark = false)
-    @Test fun darkTextPairsMeetWcagAa() = checkPairs(dark = true)
+    @Test fun lightTextPairsMeetWcagAa() = checkPairs("light", LightColors)
+    @Test fun darkTextPairsMeetWcagAa() = checkPairs("dark", DarkColors)
 
-    private fun checkPairs(dark: Boolean) {
-        lateinit var scheme: ColorScheme
-        compose.setContent {
-            DikoraTheme(darkTheme = dark) { scheme = MaterialTheme.colorScheme }
-        }
-        compose.waitForIdle()
+    private fun checkPairs(mode: String, scheme: ColorScheme) {
         // Body text pairs (AA 4.5:1)
-        assertRatio("onSurface/surface", scheme.onSurface, scheme.surface, 4.5)
-        assertRatio("onBackground/background", scheme.onBackground, scheme.background, 4.5)
-        assertRatio("onSurfaceVariant/surfaceVariant", scheme.onSurfaceVariant, scheme.surfaceVariant, 4.5)
-        assertRatio("onPrimary/primary", scheme.onPrimary, scheme.primary, 4.5)
-        assertRatio("onPrimaryContainer/primaryContainer", scheme.onPrimaryContainer, scheme.primaryContainer, 4.5)
-        assertRatio("onSecondary/secondary", scheme.onSecondary, scheme.secondary, 4.5)
-        assertRatio("onSecondaryContainer/secondaryContainer", scheme.onSecondaryContainer, scheme.secondaryContainer, 4.5)
-        assertRatio("onTertiary/tertiary", scheme.onTertiary, scheme.tertiary, 4.5)
-        assertRatio("onTertiaryContainer/tertiaryContainer", scheme.onTertiaryContainer, scheme.tertiaryContainer, 4.5)
-        assertRatio("onError/error", scheme.onError, scheme.error, 4.5)
-        assertRatio("onErrorContainer/errorContainer", scheme.onErrorContainer, scheme.errorContainer, 4.5)
+        assertRatio("$mode onSurface/surface", scheme.onSurface, scheme.surface, 4.5)
+        assertRatio("$mode onBackground/background", scheme.onBackground, scheme.background, 4.5)
+        assertRatio("$mode onSurfaceVariant/surfaceVariant", scheme.onSurfaceVariant, scheme.surfaceVariant, 4.5)
+        assertRatio("$mode onPrimary/primary", scheme.onPrimary, scheme.primary, 4.5)
+        assertRatio("$mode onPrimaryContainer/primaryContainer", scheme.onPrimaryContainer, scheme.primaryContainer, 4.5)
+        assertRatio("$mode onSecondary/secondary", scheme.onSecondary, scheme.secondary, 4.5)
+        assertRatio("$mode onSecondaryContainer/secondaryContainer", scheme.onSecondaryContainer, scheme.secondaryContainer, 4.5)
+        assertRatio("$mode onTertiary/tertiary", scheme.onTertiary, scheme.tertiary, 4.5)
+        assertRatio("$mode onTertiaryContainer/tertiaryContainer", scheme.onTertiaryContainer, scheme.tertiaryContainer, 4.5)
+        assertRatio("$mode onError/error", scheme.onError, scheme.error, 4.5)
+        assertRatio("$mode onErrorContainer/errorContainer", scheme.onErrorContainer, scheme.errorContainer, 4.5)
         // Borders and outlines (non-text AA 3:1)
-        assertRatio("outline/surface", scheme.outline, scheme.surface, 3.0)
-        assertRatio("outlineVariant/surface", scheme.outlineVariant, scheme.surface, 3.0)
+        assertRatio("$mode outline/surface", scheme.outline, scheme.surface, 3.0)
+        assertRatio("$mode outlineVariant/surface", scheme.outlineVariant, scheme.surface, 3.0)
     }
 
     private fun assertRatio(name: String, foreground: Color, background: Color, min: Double) {

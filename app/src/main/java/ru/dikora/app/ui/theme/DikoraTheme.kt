@@ -15,7 +15,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import ru.dikora.app.R
 
-private val LightColors = lightColorScheme(
+internal val LightColors = lightColorScheme(
     primary = DikoraPalette.ForestGreen,
     onPrimary = Color.White,
     primaryContainer = Color(0xFFDCEAD9),
@@ -47,7 +47,7 @@ private val LightColors = lightColorScheme(
     onErrorContainer = Color(0xFF410002)
 )
 
-private val DarkColors = darkColorScheme(
+internal val DarkColors = darkColorScheme(
     primary = Color(0xFFD9C9B0),
     onPrimary = Color(0xFF1F3D2E),
     primaryContainer = Color(0xFF1C3A2A),
