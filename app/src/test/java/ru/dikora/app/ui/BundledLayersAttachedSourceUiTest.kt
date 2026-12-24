@@ -102,7 +102,25 @@ class BundledLayersAttachedSourceUiTest {
             val list = hasScrollToKeyAction()
             compose.waitUntil(10_000) { count(list) == 1 }
             compose.onNode(list).performScrollToIndex(0)
-            compose.waitUntil(10_000) { count(toolbar) == 1 && attached(sample) != null }
+            try {
+                compose.waitUntil(10_000) { count(toolbar) == 1 && attached(sample) != null }
+            } catch (timeout: androidx.compose.ui.test.ComposeTimeoutException) {
+                val toolbarCount = count(toolbar)
+                val attachedNow = attached(sample) != null
+                val viewCount = compose.runOnUiThread {
+                    var n = 0
+                    fun walk(v: View) {
+                        if (v is org.mapsforge.map.view.MapView && v.isAttachedToWindow && v.isShown && v.width > 0 && v.height > 0) n++
+                        if (v is android.view.ViewGroup) for (i in 0 until v.childCount) walk(v.getChildAt(i))
+                    }
+                    walk(compose.activity.window.decorView)
+                    n
+                }
+                throw AssertionError(
+                    "ATTACHED_BEFORE timeout: toolbarCount=$toolbarCount attached=$attachedNow visibleMapViews=$viewCount",
+                    timeout,
+                )
+            }
             compose.onNode(toolbar).assertIsDisplayed()
             check(count(heading) == 0 && pinnedCache(fixture))
             checkNotNull(attached(sample))
