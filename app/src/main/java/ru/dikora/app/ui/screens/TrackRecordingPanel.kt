@@ -152,7 +152,7 @@ internal fun TrackRecordingPanel(
             val record = withContext(inventoryIo) { loadStoredTrack(folder, entry.id) }
             if (stillCurrent(entry.id)) {
                 if (record != null) loaded = entry.id to record
-                else message = "Файл трека не найден. Обновите список."
+                else if (message != "Локальный трек удалён.") message = "Файл трека не найден. Обновите список."
             }
         } catch (e: CancellationException) { throw e }
         catch (_: Exception) {

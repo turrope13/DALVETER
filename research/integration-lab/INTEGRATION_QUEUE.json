@@ -203,7 +203,9 @@
       "Restore fail-closed backup JSON handling and snapshot cancellation checks"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "760e9a9de"
+    "group_mb": "760e9a9de",
+    "status": "ALREADY_INTEGRATED (Detekt budget pass recorded — detekt workflow + budget scripts present in tree)",
+    "verified_sha": "2e9e404943be"
   },
   {
     "branch": "development/planner-input-security-20261216",
@@ -222,7 +224,9 @@
       "Require a finished JPEG scan before export"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "760e9a9de"
+    "group_mb": "760e9a9de",
+    "status": "ALREADY_INTEGRATED (WebP VP8X: rejectWebp/rejectWebpPixels present in ExportImageFormat.kt; PngExportHeader 125=125)",
+    "verified_sha": "2e9e404943be"
   },
   {
     "branch": "development/unified-grok-chatgpt-20261216",
@@ -536,7 +540,9 @@
       "docs(backup): record verified planner write rejection and unchanged guards"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "c04f6cabd"
+    "group_mb": "c04f6cabd",
+    "status": "ALREADY_INTEGRATED (dot-restore series: fix 8fa600511 + BackupGearWriteReceiptTest in tree)",
+    "verified_sha": "2e9e404943be"
   },
   {
     "branch": "development/export-snapshot-20261216",
@@ -593,7 +599,9 @@
       "docs(backup): record verified planner write rejection and unchanged guards"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "c04f6cabd"
+    "group_mb": "c04f6cabd",
+    "status": "ALREADY_INTEGRATED (dot-restore series, same proof)",
+    "verified_sha": "2e9e404943be"
   },
   {
     "branch": "development/export-webp-header-20261216",
@@ -673,7 +681,9 @@
       "docs(backup): record verified planner write rejection and unchanged guards"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "c04f6cabd"
+    "group_mb": "c04f6cabd",
+    "status": "ALREADY_INTEGRATED (dot-restore series, same proof)",
+    "verified_sha": "2e9e404943be"
   },
   {
     "branch": "development/dot-backup-photo-source-sha-20261217",
@@ -729,7 +739,9 @@
       "docs: link backup media evidence donor"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "126622c14"
+    "group_mb": "126622c14",
+    "status": "ALREADY_INTEGRATED (via 2031bf252: validateWithPhysicalLimit/audit+checkCancellation/fail-closed-no-staging — 7 matches + line766 in BackupArchive.kt)",
+    "verified_sha": "2e9e404943be"
   },
   {
     "branch": "development/permissions-a11y-20261217",
@@ -781,7 +793,9 @@
       "docs: link isolated restore read-only donor checkpoint"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "d16fd5672"
+    "group_mb": "d16fd5672",
+    "status": "ALREADY_INTEGRATED (via 06293bd07: BackupDocumentInput.kt present (ours 105 lines > branch 63 — extended), SAF provider failure preservation)",
+    "verified_sha": "2e9e404943be"
   },
   {
     "branch": "development/dot-backup-preview-coverage-20261217",
@@ -970,7 +984,9 @@
       "docs: record exact rejected-backup preview RED and GREEN evidence"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "ca8e53080"
+    "group_mb": "ca8e53080",
+    "status": "ALREADY_INTEGRATED (via 5bd1477cc: rejected/observed-counts guard at BackupCenterSection:351,357)",
+    "verified_sha": "2e9e404943be"
   },
   {
     "branch": "development/dot-backup-unsupported-preview-20261217",
@@ -1018,7 +1034,9 @@
       "docs(backup): record verified GEAR receipt and unchanged public restore guards"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "c04f6cabd"
+    "group_mb": "c04f6cabd",
+    "status": "ALREADY_INTEGRATED (dot-restore series, same proof)",
+    "verified_sha": "2e9e404943be"
   },
   {
     "branch": "development/dot-restore-journal-conflict-20261216",
@@ -1050,7 +1068,9 @@
       "docs: record backup provider red and green evidence"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "cd0d2542b"
+    "group_mb": "cd0d2542b",
+    "status": "ALREADY_INTEGRATED (same 06293bd07 family: provider read/close failures — BackupDocumentInput + cancellation tests)",
+    "verified_sha": "2e9e404943be"
   },
   {
     "branch": "development/reliability-batch-20261216",

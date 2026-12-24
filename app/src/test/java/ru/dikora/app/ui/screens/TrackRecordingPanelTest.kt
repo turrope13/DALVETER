@@ -212,7 +212,10 @@ class TrackRecordingPanelTest {
         compose.onNodeWithText("Отмена").performClick()
         assertNotNull(store.load(first))
         tap("Удалить локальный трек")
-        compose.onNodeWithText("Удалить", substring=false).performClick()
+        compose.waitUntil(15000) {
+            compose.onAllNodesWithText("Удалить", substring = false).fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithText("Удалить", substring = false).performClick()
         compose.waitUntil(15000) { store.load(first) == null }
         assertNull(store.load(first))
         assertNotNull(store.load(second))
