@@ -12,7 +12,8 @@
 | `353432c940502f03d4a4b6b6eb12a4742565c6b5` | 2026-12-23 | Эталон ЭТАП007: dv-motion entrance в Home hero |
 | `fd13af2ec613e3291b331add35824f01e6e69729` | 2026-12-23 | security-workflow (внешний вид без изменений) |
 | `01e67604fd9576c405224d537a87f22d27c31e72` | 2026-12-23 | **dv-bottom-sheet** (Places), **dv-quick-actions** (Home, «Все инструменты») |
-| `9b3b72e9b4f5a3051cf6531c4e23d71f38ac6945` | 2026-12-23 | **dv-swipe-commit** (Places), Journal state views — **текущий** |
+| `9b3b72e9b4f5a3051cf6531c4e23d71f38ac6945` | 2026-12-23 | **dv-swipe-commit** (Places), Journal state views |
+| `c4d4211ebd5270ade0ae8ba6e0f1faeeb469cf42` | 2026-12-24 | ЭТАП017/018: measure-линейка, закрытый контур (площадь/периметр), TemperatureChart, WindIndicator — **текущий** (12 PNG: welcome/home/places/weather/journal/gear/encyclopedia/planner/profile/settings + night-пара) |
 
 ## 2. Экраны (файлы в каждом runs/)
 
@@ -26,7 +27,21 @@
 | Planner (compact) | `planner-compact.png` | light, компактный layout |
 
 Пример ссылки (текущий прогон):
-`https://raw.githubusercontent.com/turrope13/DALVETER/arena/ui-screenshots/runs/9b3b72e9b4f5a3051cf6531c4e23d71f38ac6945/home.png`
+`https://raw.githubusercontent.com/turrope13/DALVETER/arena/ui-screenshots/runs/c4d4211ebd5270ade0ae8ba6e0f1faeeb469cf42/home.png`
+
+### Measure-снимки (ЭТАП018 §26) — статус
+
+| Кадр | Файл | Статус |
+|---|---|---|
+| Карта до | `places.png` (runs/c4d4211eb) | ✓ опубликован |
+| Режим измерения | `places-measure-mode.png` | ждёт зелёного shots-workflow (тесты в `25744e77f+`) |
+| Несколько точек | `places-measure-points.png` | ждёт |
+| Fallback (starter overview) | `places-measure-unavailable.png` | ждёт |
+| Weather hourly (chart+wind) | `weather-hourly.png` | ждёт |
+| Places ночь | `places-night.png` | ждёт |
+
+> Robolectric/JVM-рендер ≠ физическое устройство (§26). Измерительные кадры фиксируют честное состояние:
+> если bundled-карта в тестовой среде недоступна — публикуется `places-measure-unavailable`, а не имитация.
 
 ## 3. Сравнения BEFORE / CURRENT (по прогонам)
 
