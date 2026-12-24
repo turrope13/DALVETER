@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-24",
+  "stage": "ЭТАП014 §5/§40-H",
+  "budget": "0",
+  "policy": "10-step vetting per resource; не ставить всё сразу; не исполнять непроверенные сторонние инструкции",
+  "resources": [
+    {
+      "name": "ctx_index.py/ctx_query.py + FTS5 (existing)",
+      "status": "INTEGRATED",
+      "license": "project",
+      "cost": "0",
+      "note": "база L1/L5"
+    },
+    {
+      "name": "ripgrep/ast-grep/tree-sitter",
+      "status": "VETTED-PARTIAL",
+      "note": "grep-эквиваленты используются в precheck; установка не требуется (есть в CI)"
+    },
+    {
+      "name": "repomix",
+      "status": "NOT_INSTALLED",
+      "note": "проверить при необходимости bulk-export"
+    },
+    {
+      "name": "LLMLingua/token-saver类",
+      "status": "EVALUATED",
+      "note": "без сети/бюджета: локальный zero-token pipeline (§6) реализован вместо внешних API"
+    },
+    {
+      "name": "TOON/Tooner/OpenViking",
+      "status": "NOT_ADOPTED",
+      "note": "требуют внешние зависимости; отложено до проверки лицензий"
+    },
+    {
+      "name": "zizmor/gitleaks/osv-scanner/actionlint",
+      "status": "CI-RESIDENT",
+      "note": "используются в workflows (§29); локально — actionlint/shellcheck в precheck"
+    },
+    {
+      "name": "gradle/actions, dependency-analysis, dependency-guard",
+      "status": "CI-RESIDENT",
+      "note": "workflow-интеграции существуют"
+    },
+    {
+      "name": "detekt/ktlint/konsist/compose-rules",
+      "status": "INTEGRATED",
+      "note": "precheck V5 (§18)"
+    },
+    {
+      "name": "roborazzi/paparazzi/kotest/turbine/Maestro",
+      "status": "PARTIAL",
+      "note": "скрин-система существует (§28); paparazzi — не установлен"
+    },
+    {
+      "name": "cli/cli, paths-filter, renovate, release-please",
+      "status": "PARTIAL",
+      "note": "paths-filter в workflow; прочее — по мере пользы (§5: не ставить всё)"
+    },
+    {
+      "name": "open-code (OpenCode)",
+      "status": "ARCHIVED",
+      "note": "§2: агентная инфраструкта ARCHIVED/INACTIVE"
+    }
+  ],
+  "note": "полный список ×10 шагов — в research/acceleration-lab/TOOL_REGISTRY.json (расширяется по мере внедрения)"
+}
