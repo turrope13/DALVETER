@@ -80,6 +80,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -178,6 +179,15 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
+// Diagnostic branch only. With no observer the original component keeps its original modifier.
+internal class MapToolbarTouchDiagnostics(
+    val searchModifier: Modifier,
+    val onSearchClick: (Boolean, Boolean) -> Unit,
+    val onOtherClick: (String) -> Unit,
+)
+
+internal val LocalMapToolbarTouchDiagnostics = staticCompositionLocalOf<MapToolbarTouchDiagnostics?> { null }
+
 private enum class PlaceHistoryFilter(val label: String) {
     ALL("Вся история"), VISITED("Есть посещения"), NEVER_VISITED("Нет связанной истории")
 }
@@ -221,6 +231,7 @@ fun PlacesScreen(
     var showEditor by remember { mutableStateOf(false) }
     var showRoutes by remember { mutableStateOf(false) }
     var showPlaceSearch by remember { mutableStateOf(false) }
+    val touchDiagnostics = LocalMapToolbarTouchDiagnostics.current
     var foundBundledPlace by remember { mutableStateOf<BundledPlace?>(null) }
     var showConnectDevices by rememberSaveable { mutableStateOf(false) }
     var editingPlace by remember { mutableStateOf<PlaceEntry?>(null) }
@@ -635,15 +646,28 @@ fun PlacesScreen(
         item {
             Surface(color = DikoraPalette.ForestGreen, shape = RoundedCornerShape(bottomStart = 12.dp, bottomEnd = 12.dp)) {
                 Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                    IconButton(onClick = { showMapCatalog = true }) { Icon(painterResource(R.drawable.dv_action_layers), contentDescription = "Карты и офлайн", tint = Color.White) }
+                    IconButton(onClick = {
+                        showMapCatalog = true
+                        touchDiagnostics?.onOtherClick?.invoke("catalog")
+                    }) { Icon(painterResource(R.drawable.dv_action_layers), contentDescription = "Карты и офлайн", tint = Color.White) }
                     Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
                         DikoraNatureMark(Modifier.size(width = 94.dp, height = 30.dp), Color.White)
                         Text("DALVETER", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = Color.White)
                     }
-                    IconButton(onClick = { showPlaceSearch = true }) {
+                    IconButton(
+                        onClick = {
+                            val before = showPlaceSearch
+                            showPlaceSearch = true
+                            touchDiagnostics?.onSearchClick?.invoke(before, showPlaceSearch)
+                        },
+                        modifier = touchDiagnostics?.searchModifier ?: Modifier,
+                    ) {
                         Icon(Icons.Rounded.Search, contentDescription = "Поиск населённого пункта", tint = Color.White)
                     }
-                    IconButton(onClick = { showLayerControls = true }) { Icon(Icons.Rounded.Place, contentDescription = "Слои карты", tint = Color.White) }
+                    IconButton(onClick = {
+                        showLayerControls = true
+                        touchDiagnostics?.onOtherClick?.invoke("layers")
+                    }) { Icon(Icons.Rounded.Place, contentDescription = "Слои карты", tint = Color.White) }
                 }
             }
             Surface(shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.surface,
