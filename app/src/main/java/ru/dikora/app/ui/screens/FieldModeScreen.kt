@@ -1,4 +1,9 @@
 package ru.dikora.app.ui.screens
+import ru.dikora.app.data.map.CoordinateValidator
+import ru.dikora.app.data.weather.daylightMinutes
+import ru.dikora.app.data.weather.DaylightKind
+import ru.dikora.app.data.weather.estimateSolarDay
+import ru.dikora.app.data.weather.localMeanSolarDate
 import ru.dikora.app.R
 import ru.dikora.app.ui.theme.DalveterAssetIcon
 
@@ -33,6 +38,7 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.CalendarMonth
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Cloud
+import androidx.compose.material.icons.rounded.WbSunny
 import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.Explore
 import androidx.compose.material.icons.rounded.GpsFixed
@@ -770,6 +776,48 @@ fun FieldModeScreen(
                             else FieldForecast(linkedForecast, selectedPlace?.name, deadlineNow)
                             TextButton(onClick = { onOpenWeather(chosenOuting?.id, selectedPlace?.id, plan?.id) }, modifier = Modifier.fillMaxWidth()) { Text("Открыть WEATHER") }
                         }
+                    }
+                }
+            }
+
+            item {
+                FieldCard(title = "Световой день", icon = Icons.Rounded.WbSunny) {
+                    val placeLat = selectedPlace?.latitude
+                    val placeLon = selectedPlace?.longitude
+                    if (placeLat == null || placeLon == null || !CoordinateValidator.isValid(placeLat, placeLon)) {
+                        Text("Для расчёта выберите место с координатами.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    } else {
+                        val now = remember(deadlineNow) { java.time.Instant.ofEpochMilli(deadlineNow) }
+                        val zone = remember { java.time.ZoneId.systemDefault() }
+                        val date = remember(now, placeLon) { localMeanSolarDate(now, placeLon) }
+                        val est = remember(date, placeLat, placeLon) { date?.let { estimateSolarDay(it, placeLat, placeLon) } }
+                        val fmt = remember(zone) { java.time.DateTimeFormatter.ofPattern("HH:mm", java.util.Locale.ROOT).withZone(zone) }
+                        when (est?.kind) {
+                            null -> Text("Дата для солнечного расчёта не определена.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            DaylightKind.CONTINUOUS_DAY -> FieldInfoLine("Полярный день", "Солнце не заходит")
+                            DaylightKind.CONTINUOUS_NIGHT -> FieldInfoLine("Полярная ночь", "Солнце не восходит")
+                            DaylightKind.NEAR_POLAR_TRANSITION -> FieldInfoLine("Полярный переход", "Время восхода и заката не определяем")
+                            DaylightKind.NORMAL -> {
+                                FieldInfoLine("Восход", est.sunrise?.let(fmt::format) ?: "—")
+                                FieldInfoLine("Закат", est.sunset?.let(fmt::format) ?: "—")
+                                est.daylightMinutes()?.let { minutes ->
+                                    FieldInfoLine("Световой день", "${minutes / 60} ч ${minutes % 60} мин")
+                                }
+                                val sunset = est.sunset
+                                if (sunset != null) {
+                                    val left = java.time.Duration.between(now, sunset).toMinutes()
+                                    FieldInfoLine(
+                                        if (left > 0) "До заката" else "Закат был",
+                                        if (left > 0) "${left / 60} ч ${left % 60} мин" else "${-left / 60} ч ${-left % 60} мин назад",
+                                    )
+                                }
+                            }
+                        }
+                        Text(
+                            "Офлайн-расчёт по координатам места · пояс устройства ${zone.id}. Не для решений о безопасности и сроках.",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
                     }
                 }
             }
