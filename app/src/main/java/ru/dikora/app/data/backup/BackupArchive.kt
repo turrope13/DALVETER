@@ -474,7 +474,7 @@ class BackupArchiveManager(private val context: Context) {
             readGearCare(item) // Reject malformed optional properties before export.
             val id = requiredString(item, "id")
             require(gearItemIds.add(id)) { "GEAR contains duplicate item ID $id." }
-            val name = item.optString("photoFileName").takeIf(String::isNotBlank) ?: continue
+            val name = optionalNonBlankString(item, "photoFileName") ?: continue
             gearPhotoNames += name
             capturePhoto("GEAR", id, id, name, safeChild(File(context.filesDir, "gear_photos"), name), null)
         }
@@ -525,7 +525,7 @@ class BackupArchiveManager(private val context: Context) {
         val weatherPhotoNames = linkedSetOf<String>()
         for (i in 0 until observations.length()) {
             val row = observations.optJSONObject(i) ?: throw JSONException("WEATHER observation #${i + 1} is invalid.")
-            val name = row.optString("photoFileName").takeIf(String::isNotBlank) ?: continue
+            val name = optionalNonBlankString(row, "photoFileName") ?: continue
             val id = requiredString(row, "id")
             weatherPhotoNames += name
             capturePhoto("WEATHER", id, id, name, safeChild(File(context.filesDir, "weather/photos"), name), null)
@@ -552,7 +552,7 @@ class BackupArchiveManager(private val context: Context) {
         val profile = communityRoot?.optJSONObject("profile")
         val communityPhotoNames = linkedSetOf<String>()
         profile?.let { profileRow ->
-            profileRow.optString("avatarFileName").takeIf(String::isNotBlank)?.let { name ->
+            optionalNonBlankString(profileRow, "avatarFileName")?.let { name ->
                 communityPhotoNames += name
                 val id = profileRow.optString("id").ifBlank { "local-community-profile" }
                 capturePhoto("COMMUNITY", "$id#avatar", id, name, safeChild(File(context.filesDir, "community_media"), name), null)
@@ -1056,9 +1056,9 @@ class BackupArchiveManager(private val context: Context) {
                         val name = itm.optString("name")
                         val cat = runCatching { GearCategory.fromStored(itm.optString("category")) }.getOrDefault(GearCategory.OTHER)
                         val dir = runCatching { GearDirection.valueOf(itm.optString("direction")) }.getOrDefault(GearDirection.UNIVERSAL)
-                        val pfn = itm.optString("photoFileName").takeIf(String::isNotBlank)
-                        val brand = itm.optString("brand").takeIf(String::isNotBlank)
-                        val modelName = itm.optString("model").takeIf(String::isNotBlank)
+                        val pfn = optionalNonBlankString(itm, "photoFileName")
+                        val brand = optionalNonBlankString(itm, "brand")
+                        val modelName = optionalNonBlankString(itm, "model")
                         val purchasedAt = if (itm.has("purchasedAt") && !itm.isNull("purchasedAt")) itm.optLong("purchasedAt") else null
                         val cond = runCatching { GearCondition.fromStored(itm.optString("condition")) }.getOrDefault(GearCondition.GOOD)
                         val cost = if (itm.has("cost") && !itm.isNull("cost")) itm.optDouble("cost") else null
@@ -2553,6 +2553,10 @@ class BackupArchiveManager(private val context: Context) {
     private fun rawString(value: Any?): String? = value as? String
     private fun rawObject(value: Any?): JSONObject? = (value as? String)?.let(::parseBackupObject)
     private fun rawArray(value: Any?): JSONArray? = (value as? String)?.let(::parseBackupArray)
+
+    private fun optionalNonBlankString(value: JSONObject, key: String): String? =
+        if (!value.has(key) || value.isNull(key)) null
+        else value.optString(key).takeIf(String::isNotBlank)
 
     private fun requiredString(value: JSONObject, key: String): String =
         value.optString(key).takeIf(String::isNotBlank) ?: throw JSONException("Required field '$key' is missing.")
