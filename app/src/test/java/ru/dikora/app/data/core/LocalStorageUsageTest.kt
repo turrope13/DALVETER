@@ -81,6 +81,39 @@ class LocalStorageUsageTest {
         assertEquals(0L, usage.observedBytes)
     }
 
+    @Test fun batchSharesBudgetAndDoesNotCountOverlappingRootsTwice() {
+        val root = folder.newFolder("batch")
+        val nested = File(root, "nested").apply { mkdir() }
+        File(nested, "file").writeBytes(ByteArray(7))
+        val other = folder.newFolder("other")
+        File(other, "file").writeBytes(ByteArray(3))
+        val usage = inspectOptionalStorageBatch(listOf("root" to root, "nested" to nested, "other" to other), 3)
+        assertEquals(7L, usage[0].second.observedBytes)
+        assertTrue(usage[1].second.overlappingRoot)
+        assertTrue(usage[2].second.entryLimitReached)
+        assertEquals(7L, summarizeStorageUsage(usage.map { it.second }).observedBytes)
+        assertFalse(summarizeStorageUsage(usage.map { it.second }).complete)
+    }
+
+    @Test fun optionalMissingRootAndSummaryFlagsRemainDistinct() {
+        val missing = inspectOptionalStorage(File(folder.root, "missing"))
+        assertTrue(missing.complete)
+        assertEquals(0, missing.inspectedEntries)
+        assertFalse(summarizeStorageUsage(listOf(missing.copy(entryLimitReached = true))).complete)
+        assertFalse(summarizeStorageUsage(listOf(missing.copy(overlappingRoot = true))).complete)
+    }
+
+    @Test fun cancellationPropagatesAfterLastEntryBeforeReturningSnapshot() {
+        val root = folder.newFolder("late-cancel")
+        var calls = 0
+        val error = runCatching {
+            inspectLocalStorage(root) {
+                if (++calls == 2) throw java.util.concurrent.CancellationException()
+            }
+        }.exceptionOrNull()
+        assertTrue(error is java.util.concurrent.CancellationException)
+    }
+
     @Test fun cancellationPropagates() {
         val root = folder.newFolder("cancel")
         try {
