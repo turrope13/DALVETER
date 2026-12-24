@@ -1,4 +1,4 @@
-name: Outdoor DALVETER exact full-only blocker diagnostic (no package)
+name: Outdoor DALVETER exact full-only cross-class diagnostic (no package)
 on:
   push:
     branches: ['petro/resume-20261225']
@@ -8,19 +8,19 @@ concurrency:
   group: dalveter-resume-20261225-readonly
   cancel-in-progress: false
 jobs:
-  diagnose:
+  diagnose_full:
     if: >-
       github.repository == 'turrope13/DALVETER' &&
       github.event.repository.private == false &&
       github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
-      startsWith(github.event.head_commit.message, '[qa-fulldiag]')
+      startsWith(github.event.head_commit.message, '[qa-fullonly]')
     runs-on: ubuntu-24.04
-    timeout-minutes: 18
+    timeout-minutes: 55
     env:
-      DIAG_BASE: 8f6e598010885e60eb99356f91b58df1f38a4b78
+      DIAG_BASE: f982ff5b85b0d3070353b06b3f26836719c5466e
       DALVETER_CI_MAVEN_MIRROR: '1'
     steps:
-      - name: Checkout exact pushed diagnostic, no retained credentials
+      - name: Checkout exact pushed full-only diagnostic without retained credentials
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ github.sha }}
@@ -28,54 +28,79 @@ jobs:
           persist-credentials: false
           submodules: false
           lfs: false
-      - name: Confirm exact parent and diagnostic-only test message changes, no production delta
+      - name: Confirm exact parent source and workflow-only change
         shell: bash
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test "$(git rev-parse HEAD^)" = "$DIAG_BASE"
-          test "$(git rev-parse "$DIAG_BASE^{tree}")" = aae5e34c19b80cba111d412899c4d653a18b197c
+          test "$(git rev-parse "$DIAG_BASE^{tree}")" = a5236cab92b6a167274e1e152d0536fa5f6f35ad
+          test "$(git diff --name-only "$DIAG_BASE" HEAD)" = '.github/workflows/outdoor-resume-validation.yml'
           test -z "$(git status --porcelain)"
-          python3 - <<'PY'
-          import os,re,subprocess
-          from pathlib import Path
-          mp='app/src/test/java/ru/dikora/app/ui/BundledLayersAttachedSourceUiTest.kt'
-          tp='app/src/test/java/ru/dikora/app/ui/screens/TrackRecordingPanelTest.kt'
-          wf='.github/workflows/outdoor-resume-validation.yml'
-          delta={p.decode() for p in subprocess.check_output(['git','diff','--name-only','-z',os.environ['DIAG_BASE'],'HEAD']).split(b'\0') if p}
-          if delta!={wf,mp,tp}:sys.exit('Unexpected path delta; only reviewed two test diagnostics and this workflow allowed')
-          for path,oid in ((mp,'7f14071c480e743ddc314e00c63b4723bdd2b044'),(tp,'f85d19d42bc78be30d0e0a795c2b3e462079f9ca')):
-              if subprocess.check_output(['git','rev-parse','HEAD:'+path]).decode().strip()!=oid:sys.exit('Reviewed diagnostic test blob mismatch')
-          expected={mp:{'layersReportsAttachedAnadyrInsteadOfParentCatalogPrompt'},tp:{'oneFixSurvivesStopAndOffersExport','inaccurateFixDoesNotCreateAFile','pauseCancelsPendingGpsAndResumeRequiresNewClick','cachedFirstFixDoesNotCreateFile','permissionRevokedWhileFixPendingDoesNotCreateFile','refreshKeepsSelectedIdentityAndDeleteRequiresConfirmation','refreshThatCompletesBeforeTheSiblingReadKeepsDeleteFeedback','fileDisappearanceInTheCurrentInventoryStillShowsMissingMessage','obsoleteReadCanFinishAfterNewSelectionWithoutAStaleMissingMessage'}}
-          for p,names in expected.items():
-              before=subprocess.check_output(['git','show',os.environ['DIAG_BASE']+':'+p]).decode()
-              after=Path(p).read_text()
-              for src in (before,after):
-                  actual=re.findall(r'@Test\s+fun\s+(\w+)\s*\(',src)
-                  if len(actual)!=len(names) or set(actual)!=names:sys.exit('Test methods changed')
-                  if re.findall(r'@Config\(sdk\s*=\s*\[([^]]+)\]',src)!=['34']:sys.exit('SDK fixture changed')
-          PY
+          test "$(git rev-parse HEAD:gradle/arena-tests.init.gradle)" = d1da0f65f03825f2cf127ee843ba42856f84aa50
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/BundledLayersAttachedSourceUiTest.kt)" = 7f14071c480e743ddc314e00c63b4723bdd2b044
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/TrackRecordingPanelTest.kt)" = f85d19d42bc78be30d0e0a795c2b3e462079f9ca
           printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
           grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
           test -x "$JAVA_HOME_17_X64/bin/java"
           test -f "$ANDROID_HOME/platforms/android-35/android.jar"
           echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
           echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
-          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-outdoor-full-only-diagnostic" >> "$GITHUB_ENV"
-      - name: Run exactly two classes / ten methods and read sanitized XML only
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-outdoor-full-only-observed" >> "$GITHUB_ENV"
+      - name: Run full once from clean checkout with existing process isolation plus class order observation
         shell: bash
         run: |
           set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          export DV_FULL_TRACE="$RUNNER_TEMP/full-suite-order.tsv"
+          test ! -e "$DV_FULL_TRACE"
+          cat >"$RUNNER_TEMP/suite-observer.init.gradle" <<'GROOVY'
+          import org.gradle.api.tasks.testing.Test
+          import java.util.concurrent.atomic.AtomicLong
+          def path = System.getenv('DV_FULL_TRACE')
+          def f = new File(path)
+          def seq = new AtomicLong()
+          def lock = new Object()
+          allprojects { project ->
+              project.tasks.withType(Test).configureEach { t ->
+                  if (t.path == ':app:testDebugUnitTest') {
+                      // No test policy override: prove the existing effective policy.
+                      t.doFirst {
+                          if (t.maxParallelForks != 1 || t.forkEvery != 32L || t.ignoreFailures || t.failFast) {
+                              throw new GradleException('Unexpected effective test isolation policy')
+                          }
+                          synchronized(lock) {
+                              f.append('POLICY\tmaxParallelForks=1\tforkEvery=32\tignoreFailures=false\tfailFast=false\n','US-ASCII')
+                          }
+                      }
+                      t.beforeSuite { descriptor ->
+                          def cls = descriptor.className
+                          if (cls != null && cls ==~ /(?:ru\.dikora|dalveter\.ai\.engine|dalveter\.intelligence)\.[A-Za-z0-9_$.]{1,180}/) {
+                              def ancestor = descriptor.parent
+                              def worker = 'unknown'
+                              while (ancestor != null) {
+                                  def found = (ancestor.name ?: '') =~ /^Gradle Test Executor ([0-9]{1,5})$/
+                                  if (found.matches()) { worker = found.group(1); break }
+                                  ancestor = ancestor.parent
+                              }
+                              synchronized(lock) {
+                                  f.append('B\t'+seq.incrementAndGet()+'\t'+cls+'\t'+worker+'\n','US-ASCII')
+                              }
+                          }
+                      }
+                  }
+              }
+          }
+          GROOVY
           rc=0
           bash gradlew --no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain \
             -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false \
             -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 \
             -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle \
-            :app:testDebugUnitTest --tests ru.dikora.app.ui.BundledLayersAttachedSourceUiTest \
-            --tests ru.dikora.app.ui.screens.TrackRecordingPanelTest \
-            >"$RUNNER_TEMP/full-only-focus.log" 2>&1 || rc=$?
+            -I "$RUNNER_TEMP/suite-observer.init.gradle" \
+            :app:testDebugUnitTest >"$RUNNER_TEMP/full-only-regression.log" 2>&1 || rc=$?
           FOCUS_RC="$rc" python3 - <<'PY'
-          import hashlib, os, re, sys, unicodedata, xml.etree.ElementTree as ET
+          import hashlib, os, re, sys, unicodedata, datetime as dt, collections, xml.etree.ElementTree as ET
           from pathlib import Path
           mapcls='ru.dikora.app.ui.BundledLayersAttachedSourceUiTest'
           trkcls='ru.dikora.app.ui.screens.TrackRecordingPanelTest'
@@ -106,10 +131,17 @@ jobs:
               m=re.search(r'\battachment_probe=(unavailable_[A-Za-z0-9_]{1,60})\b',raw)
               if m:out.append('attachment_probe='+m[1])
               return 'MAP_FIXTURE '+' '.join(out)
-          tests={};summaries=[]
+          tests={};summaries=[];xml_suites={}
           for p in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
               if p.stat().st_size>8_000_000:sys.exit('Diagnostic XML size cap')
               root=ET.parse(p).getroot()
+              suite=root.get('name') or ''
+              if not re.fullmatch(r'(?:ru\.dikora|dalveter\.ai\.engine|dalveter\.intelligence)\.[A-Za-z0-9_$.]{1,180}',suite):sys.exit('Unexpected full-suite class name')
+              if suite in xml_suites:sys.exit('Duplicate suite XML')
+              rawts=root.get('timestamp') or ''
+              try:ts=dt.datetime.fromisoformat(rawts.replace('Z','+00:00'));ts=ts if ts.tzinfo else ts.replace(tzinfo=dt.timezone.utc)
+              except ValueError:ts=None
+              xml_suites[suite]=ts
               for t in root.iter('testcase'):
                   key=(t.get('classname'),t.get('name'))
                   if key in tests:sys.exit('Duplicate exact case')
@@ -128,11 +160,14 @@ jobs:
                       for line in data.splitlines():
                           marker=re.fullmatch(r'TRACK-RECORDER-DIAG (request-entry|resumed-pending-fix) main=(true|false)',line)
                           if marker:summaries.append('TRACK-RECORDER-DIAG '+marker[1]+' main='+marker[2])
-          if tests.keys()!=expected:sys.exit('Diagnostic cases missing/extra '+str(tests.keys()^expected))
-          if any(t.find('skipped') is not None or t.find('error') is not None for t in tests.values()):
-              sys.exit('Diagnostic skip/error; not accepted as proof')
-          failures={k:t.find('failure') for k,t in tests.items() if t.find('failure') is not None}
           rc=int(os.environ['FOCUS_RC'])
+          skipped={k for k,t in tests.items() if t.find('skipped') is not None}
+          failures={k:(t.find('failure') if t.find('failure') is not None else t.find('error')) for k,t in tests.items() if t.find('failure') is not None or t.find('error') is not None}
+          if len(tests)!=2242 or not expected<=tests.keys():
+              print(f'FULL_ONLY XML incomplete: {len(tests)} cases, expected 2242; focused presence {len(expected&tests.keys())}/10; Gradle rc={rc}')
+              sys.exit('Missing expected full regression evidence')
+          known_skip={('ru.dikora.app.data.ai.RealQwenInferenceTest','testRealQwenInferenceExecutionOrBlocked')}
+          if skipped-known_skip:sys.exit('Unexpected skipped tests: '+str(sorted(skipped-known_skip)[:10]))
           def sanitize(raw):
               raw=' '.join(raw.split())[:6000]
               raw=''.join(c for c in unicodedata.normalize('NFKC',raw) if not unicodedata.category(c).startswith('C'))
@@ -141,9 +176,11 @@ jobs:
                           r'\b[A-Za-z0-9+/=_-]{33,}\b'):
                   raw=re.sub(pat,'<redacted>',raw)
               return raw.replace('::',': :').replace('\x60',"'").replace('<','[').replace('>',']')[:700]
-          lines=[f'FULL_ONLY_DIAGNOSTIC {len(tests)} exact cases / {len(tests)-len(failures)} PASS / {len(failures)} FAIL / rc={rc}; broad full acceptance NOT_RUN.']
+          lines=[f'FULL_ONLY_DIAGNOSTIC {len(tests)} exact cases / {len(tests)-len(failures)-len(skipped)} PASS / {len(failures)} FAIL / {len(skipped)} SKIP / rc={rc}; native/APK/Lint NOT_RUN.']
+          if skipped:lines.append('Known skips: '+str(sorted(skipped)))
+          lines.append('Hypothesis test: clean full-only invocation removes earlier 36-method focused pass. Same production at f982, same maxParallelForks=1/forkEvery=32, observer only.')
           prefixes=('ru.dikora.app.','android.view.','android.widget.','androidx.compose.ui.','androidx.compose.runtime.','kotlinx.coroutines.','org.robolectric.','java.lang.','org.junit.')
-          for (cls,name),node in sorted(failures.items()):
+          for (cls,name),node in sorted(failures.items())[:12]:
               reason=node.get('message') or '';typ=node.get('type') or ''
               if not re.fullmatch(r'[A-Za-z][A-Za-z0-9_$.]{1,140}',typ):typ='other'
               lines.append(f'{cls}#{name} failure_type={typ} reason={sanitize(reason)} reason_sha256={hashlib.sha256(reason.encode()).hexdigest()}')
@@ -163,14 +200,46 @@ jobs:
               if cls==mapcls:
                   value=map_fixture(reason)
                   if value:summaries.append(value)
+          # Actual suite-start events produced by Gradle listener in the parent
+          # test process. If worker identity unavailable, do not infer same fork.
+          order_path=Path(os.environ['RUNNER_TEMP'])/'full-suite-order.tsv'
+          if not order_path.exists() or order_path.stat().st_size>3_000_000:sys.exit('Class-order trace missing or oversize')
+          trace=order_path.read_text(encoding='ascii').splitlines()
+          if trace.count('POLICY\tmaxParallelForks=1\tforkEvery=32\tignoreFailures=false\tfailFast=false')!=1:
+              sys.exit('Expected test runner isolation policy not recorded')
+          starts=[]
+          for line in trace:
+              if line.startswith('POLICY\t'):continue
+              m=re.fullmatch(r'B\t(\d{1,8})\t((?:ru\.dikora|dalveter\.ai\.engine|dalveter\.intelligence)\.[A-Za-z0-9_$.]{1,180})\t([0-9]{1,5}|unknown)',line)
+              if not m:sys.exit('Malformed class order trace')
+              starts.append((int(m[1]),m[2],m[3]))
+          if not starts or len(starts)>10000 or len({i for i,_,_ in starts})!=len(starts):sys.exit('Invalid class start sequence')
+          starts.sort()
+          lines.append(f'Class starts recorded={len(starts)}; XML suite count={len(xml_suites)}; timestamps available={sum(t is not None for t in xml_suites.values())}.')
+          for target in (mapcls,trkcls):
+              events=[(idx,worker) for idx,name,worker in starts if name==target]
+              if len(events)==1:
+                  idx,worker=events[0]
+                  same=[n for i,n,w in starts if i<idx and w==worker] if worker!='unknown' else []
+                  prior=[n for i,n,w in starts if i<idx]
+                  lines.append(f'CLASS_ORDER {target} seq={idx} executor={worker} prior_in_same_executor={same[-10:]} preceding_global={prior[-6:]}; unknown executor means no fork inference.')
+              else:lines.append(f'CLASS_ORDER {target} ambiguous_or_missing_events={len(events)}; no inferred fork identity.')
+              stamp=xml_suites.get(target)
+              if stamp is None:
+                  lines.append(f'XML_ORDER {target} timestamp unavailable')
+              else:
+                  earlier=sorted(((v,k) for k,v in xml_suites.items() if v is not None and v<stamp),key=lambda q:(q[0],q[1]))
+                  tied=[k for k,v in xml_suites.items() if v==stamp and k!=target]
+                  lines.append(f'XML_ORDER {target} earlier_strict={list(k for _,k in earlier[-6:])} equal_timestamp_count={len(tied)} tie_samples={sorted(tied)[:6]}; timestamps alone do not prove same executor.')
+          if len(failures)>12:lines.append('Additional failure detail omitted: '+str(len(failures)-12))
           lines.extend(list(dict.fromkeys(summaries))[:16])
           for line in lines:print(line)
           with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:print('\n'.join(lines),file=f)
           if failures:
-              if not set(failures)<=known:sys.exit('Unexpected failing test(s); candidate remains blocked')
-              raw=(Path(os.environ['RUNNER_TEMP'])/'full-only-focus.log').read_text(errors='replace')
+              raw=(Path(os.environ['RUNNER_TEMP'])/'full-only-regression.log').read_text(errors='replace')
               if rc==0 or re.findall(r'^> Task (\S+) FAILED$',raw,re.M)!=[':app:testDebugUnitTest']:sys.exit('Failure not isolated to exact test task')
-              sys.exit('Diagnostic reproduced pre-existing full-only failure(s); broad GREEN not accepted')
-          if rc:sys.exit('Gradle nonzero despite passing focused XML')
-          print('All ten diagnostic cases passed this isolated run; does NOT establish broad full acceptance.')
+              if not set(failures)<=known:sys.exit('Full-only diagnostic discovered unexpected failure(s); candidate remains blocked')
+              sys.exit('Full-only diagnostic reproduced known blocker(s) without preceding focused run; broad GREEN not accepted')
+          if rc:sys.exit('Gradle nonzero despite passing full-only XML')
+          print('FULL_ONLY_DIAGNOSTIC_PASS: exact full suite passed in a clean full-only invocation. One pass supports timing/pre-run/artifact hypothesis, but does not prove a specific cause or establish permanence; inspect class-order receipt. Native/APK/Lint NOT_RUN.')
           PY
