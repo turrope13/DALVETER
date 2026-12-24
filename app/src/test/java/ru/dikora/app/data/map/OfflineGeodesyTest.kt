@@ -75,6 +75,24 @@ class OfflineGeodesyTest {
         assertFalse(OfflineMapCoverage(50.0, 40.0, 60.0, 30.0).valid)
     }
 
+    @Test fun polygonAreaMatchesSphericalQuadrangleOnEquator() {
+        // 1°×1° quadrangle on the equator: exact spherical area = R²·Δλ·(sin φ2 − sin φ1).
+        val points = listOf(
+            PlaceCoordinates(0.0, 0.0),
+            PlaceCoordinates(0.0, 1.0),
+            PlaceCoordinates(1.0, 1.0),
+            PlaceCoordinates(1.0, 0.0),
+        )
+        val expected = 6_371_008.8 * 6_371_008.8 * Math.toRadians(1.0) * Math.sin(Math.toRadians(1.0))
+        val area = OfflineGeodesy.polygonAreaMeters2(points)
+        assertNotNull(area)
+        assertEquals(expected, area!!, expected * 0.001)
+        assertNull(OfflineGeodesy.polygonAreaMeters2(points.take(2)))
+        val perimeter = OfflineGeodesy.closedPerimeterMeters(points)
+        assertNotNull(perimeter)
+        assertTrue(perimeter!! > 400_000.0)
+    }
+
     @Test fun measureChainMatchesSumOfLegsForThreePoints() {
         // Map measure ruler scenario (ЭТАП016 §11): tap-added waypoints chain
         val a = PlaceCoordinates(64.7333, 177.5000)

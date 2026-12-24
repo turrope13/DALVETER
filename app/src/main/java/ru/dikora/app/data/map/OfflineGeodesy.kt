@@ -75,6 +75,31 @@ object OfflineGeodesy {
         return PlaceCoordinates(Math.toDegrees(targetLat), targetLon).takeIf(::valid)
     }
 
+    /** Spherical polygon area in m² (Chamberlain–Duquette spherical excess); null for <3 points. */
+    fun polygonAreaMeters2(points: List<PlaceCoordinates>): Double? {
+        if (points.size < 3) return null
+        val earthRadius = 6_371_008.8
+        var sum = 0.0
+        for (i in points.indices) {
+            val a = points[i]
+            val b = points[(i + 1) % points.size]
+            val lambda1 = Math.toRadians(a.longitude)
+            val lambda2 = Math.toRadians(b.longitude)
+            val phi1 = Math.toRadians(a.latitude)
+            val phi2 = Math.toRadians(b.latitude)
+            sum += (lambda2 - lambda1) * (2.0 + kotlin.math.sin(phi1) + kotlin.math.sin(phi2))
+        }
+        return kotlin.math.abs(sum) * earthRadius * earthRadius / 2.0
+    }
+
+    /** Closed-contour perimeter: chain length plus the closing leg back to the first point. */
+    fun closedPerimeterMeters(points: List<PlaceCoordinates>): Double? {
+        if (points.size < 3) return null
+        val chain = waypointDistance(points) ?: return null
+        val closing = leg(points.last(), points.first())?.meters ?: return null
+        return chain + closing
+    }
+
     fun waypointDistance(points: List<PlaceCoordinates>): Double? {
         val iterator = points.iterator()
         if (!iterator.hasNext()) return null

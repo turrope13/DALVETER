@@ -594,6 +594,7 @@ fun PlacesScreen(
     }
     var measureActive by remember { mutableStateOf(false) }
     var measurePoints by remember { mutableStateOf(listOf<PlaceCoordinates>()) }
+    var measureClosed by remember { mutableStateOf(false) }
     val mapRequest = MapViewRequest(
         externalZoomControls = true,
         points = pointsForMap.filter { showPlaceLayer },
@@ -695,6 +696,13 @@ fun PlacesScreen(
                             measureActive = measureActive,
                             measureSummary = when {
                                 measurePoints.size < 2 -> "Измерение: коснитесь карты, чтобы добавить точки"
+                                measureClosed && measurePoints.size >= 3 -> {
+                                    val area = OfflineGeodesy.polygonAreaMeters2(measurePoints)
+                                    val perimeter = OfflineGeodesy.closedPerimeterMeters(measurePoints)
+                                    "Контур: ${measurePoints.size} точек · площадь " +
+                                        (area?.let { formatArea(it) } ?: "—") +
+                                        " · периметр " + (perimeter?.let { formatMapDistance(it) } ?: "—")
+                                }
                                 else -> {
                                     val total = OfflineGeodesy.waypointDistance(measurePoints)
                                     val lastSegment = if (measurePoints.size >= 2) {
@@ -712,8 +720,17 @@ fun PlacesScreen(
                                 measureActive = !measureActive
                                 if (!measureActive) measurePoints = emptyList()
                             },
-                            onMeasureClear = { measurePoints = emptyList() },
-                            onMeasureUndo = { measurePoints = measurePoints.dropLast(1) },
+                            onMeasureClear = {
+                                measurePoints = emptyList()
+                                measureClosed = false
+                            },
+                            onMeasureUndo = {
+                                measurePoints = measurePoints.dropLast(1)
+                                if (measurePoints.size < 3) measureClosed = false
+                            },
+                            measureCanClose = measureActive && measurePoints.size >= 3,
+                            measureClosed = measureClosed,
+                            onMeasureClose = { measureClosed = true },
                         ) {
                             when {
                                 isLoadingPlaces || loadResult == null -> DikoraLoadingState(label = "Подготавливаем сохранённые точки")
@@ -742,6 +759,7 @@ fun PlacesScreen(
                                         onMeasureTap = { coordinate ->
                                             if (measureActive && CoordinateValidator.isValid(coordinate.latitude, coordinate.longitude)) {
                                                 measurePoints = measurePoints + coordinate
+                                                measureClosed = false
                                             }
                                         },
                                     )
@@ -1387,6 +1405,11 @@ private suspend fun loadPlacesOnIo(repository: PlaceRepository): PlaceLoadResult
     }
 }
 
+private fun formatArea(squareMeters: Double): String = when {
+    squareMeters >= 1_000_000.0 -> String.format(java.util.Locale.US, "%.2f км²", squareMeters / 1_000_000.0)
+    else -> String.format(java.util.Locale.US, "%.0f м²", squareMeters)
+}
+
 private fun formatMapDistance(meters: Double): String =
     if (meters < 1000.0) "%.0f м".format(Locale.ROOT, meters)
     else "%.2f км".format(Locale.ROOT, meters / 1000.0)
@@ -2007,6 +2030,9 @@ internal fun MapViewportPanel(
     onMeasureToggle: () -> Unit = {},
     onMeasureClear: () -> Unit = {},
     onMeasureUndo: () -> Unit = {},
+    onMeasureClose: () -> Unit = {},
+    measureCanClose: Boolean = false,
+    measureClosed: Boolean = false,
     content: @Composable () -> Unit,
 ) {
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -2049,6 +2075,9 @@ internal fun MapViewportPanel(
                     color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.weight(1f),
                 )
+                if (measureCanClose) {
+                    TextButton(onClick = onMeasureClose, enabled = !measureClosed) { Text(if (measureClosed) "Контур ✓" else "Замкнуть") }
+                }
                 TextButton(onClick = onMeasureUndo) { Text("− точка") }
                 TextButton(onClick = onMeasureClear) { Text("Сбросить") }
             }
