@@ -241,7 +241,9 @@
       "Record the Detekt budget pass"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "760e9a9de"
+    "group_mb": "760e9a9de",
+    "status": "ALREADY_INTEGRATED (via a763a61a0: checkCancellation/NOFOLLOW_LINKS/SecurityException — 9 matches in AiModelFileIntegrity.kt; cancellation tests present)",
+    "verified_sha": "3c0577791366"
   },
   {
     "branch": "development/gpx-ui-cancel-20261216",
@@ -629,7 +631,9 @@
       "Keep bounded text recovery entirely separate from pending media"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "13dfd7d58"
+    "group_mb": "13dfd7d58",
+    "status": "ALREADY_INTEGRATED (fix be6b4d8b1: communityTextSessionSaver/CommunityEditorSession/canRecoverText — 7 matches; CommunityTextEditorRecoveryUiTest exists)",
+    "verified_sha": "3c0577791366"
   },
   {
     "branch": "development/dot-planner-resource-draft-recreation-20261217",
@@ -648,7 +652,9 @@
       "docs(planner): record resource draft recreation evidence"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "3de8997e1"
+    "group_mb": "3de8997e1",
+    "status": "ALREADY_INTEGRATED (fix a63cc643f: rememberPlannerResourceInput+baseline — 14 matches in PlannerResourcePanel.kt; PlannerResourceInputUiTest exists)",
+    "verified_sha": "3c0577791366"
   },
   {
     "branch": "development/dot-backup-planner-write-receipt-20261217",
@@ -826,7 +832,9 @@
       "Record exact RED and GREEN Journal fish measurement evidence [skip ci]"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "b2da938f1"
+    "group_mb": "b2da938f1",
+    "status": "ALREADY_INTEGRATED (fix 42997a269: journalFishCountInput/parseJournalFishMeasurements/invalidCount — 5 matches in JournalFishMeasurements.kt)",
+    "verified_sha": "3c0577791366"
   },
   {
     "branch": "development/dot-restore-acceptance-20261216",
@@ -926,7 +934,9 @@
       "docs(diary): record exact finish comment restoration proof [skip ci]"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "69da5c64f"
+    "group_mb": "69da5c64f",
+    "status": "ALREADY_INTEGRATED (fix f1d2ba82b: finishingComment+FinishOutingDraftSaver+MAX_RESTORED=16K present in JournalScreen (11 matches); JournalFinishDraftUiTest exists)",
+    "verified_sha": "3c0577791366"
   },
   {
     "branch": "development/local-ai-token-cancel-boundary-20261217",
