@@ -1118,7 +1118,7 @@ private fun GearItemEditorDialog(
     val parsedCost = if (costText == originalCostText) initial?.cost else parseGearEditorCost(costText)
     val costError = costText.isNotEmpty() && parsedCost == null
     val quantity = parseGearUnsignedInput(quantityText, 10, Int.MAX_VALUE.toLong())
-        ?.toInt()?.takeIf { it > 0 }
+        ?.toInt()?.takeIf { it >= 0 }
     val care = parseGearCare(massText, expiryText, serviceText)
     val valid = care != null && name.isNotBlank() && !costError && quantity != null
 
@@ -1166,9 +1166,11 @@ private fun GearItemEditorDialog(
                     // Retain invalid characters and one overflow digit so paste cannot become a different count.
                     onValueChange = { value -> quantityText = value.take(11) },
                     label = { Text("Количество *") },
-                    isError = quantity == null,
+                    isError = quantity == null || quantity == 0,
                     supportingText = if (quantity == null) {
-                        { Text("Введите целое число от 1 до 2 147 483 647 без знаков и дробной части.") }
+                        { Text("Введите целое число от 0 до 2 147 483 647 без знаков и дробной части.") }
+                    } else if (quantity == 0) {
+                        { Text("0 — нет в наличии") }
                     } else null,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     singleLine = true,

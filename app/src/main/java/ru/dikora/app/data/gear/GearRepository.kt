@@ -220,7 +220,7 @@ class GearRepository(
     private fun validateDraft(draft: GearDraft) {
         require(draft.name.isNotBlank()) { "Укажи название предмета." }
         require(draft.category.isAvailableFor(draft.direction)) { "Категория не подходит выбранному направлению." }
-        require(draft.quantity > 0) { "Количество должно быть не меньше одного." }
+        require(draft.quantity >= 0) { "Количество не может быть отрицательным." }
         require(draft.cost == null || (draft.cost.isFinite() && draft.cost >= 0.0)) { "Стоимость должна быть неотрицательным числом." }
         require(draft.purchasedAt == null || draft.purchasedAt > 0L) { "Дата покупки указана неверно." }
         require(draft.photoFileName == null || isSafePhotoName(draft.photoFileName)) { "Имя фото предмета недопустимо." }

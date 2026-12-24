@@ -388,4 +388,21 @@ class GearRepositoryTest {
         override fun file(fileName: String): File = File("/private/gear/$fileName")
         override fun totalBytes(): Long = files.values.sum()
     }
+    @Test
+    fun settingStockToZeroPreservesTheItemAndItsKitAfterReopening() = runBlocking {
+        val first = GearRepository(SharedPreferencesGearStorage(context), photos)
+        val item = first.saveItem(draft(name = "Компас"), emptySet()).getOrThrow().item
+        val kit = first.saveKit(GearKitDraft(null, "Запас", setOf(item.id))).getOrThrow()
+        first.saveItem(draft(id = item.id, name = item.name).copy(quantity = 0), setOf(kit.id)).getOrThrow()
+
+        val reopened = GearRepository(SharedPreferencesGearStorage(context), photos)
+        val snapshot = (reopened.load() as GearLoadResult.Success).snapshot
+        assertEquals(item.id, snapshot.items.single().id)
+        assertEquals(0, snapshot.items.single().quantity)
+        assertEquals(listOf(item.id), snapshot.kits.single { it.id == kit.id }.itemIds)
+        val status = analyzeGearInventory(snapshot).kits.single { it.kitId == kit.id }
+        assertEquals(setOf(item.id), status.outOfStockItemIds)
+        assertEquals(GearKitStatus.NEEDS_ATTENTION, status.status)
+    }
+
 }
