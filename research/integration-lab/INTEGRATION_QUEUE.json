@@ -450,7 +450,9 @@
       "docs(backup): record verified planner write rejection and unchanged guards"
     ],
     "integration": "ALREADY_INTEGRATED (verified 2026-12-23: readback verifiers+tests present; our versions newer: cancellation checks)",
-    "group_mb": "c04f6cabd"
+    "group_mb": "c04f6cabd",
+    "status": "ALREADY_INTEGRATED (fix 8fa600511 + test BackupGearWriteReceiptTest present in arena/ci-prod-003 @ 3dcfabe11; workflow yml not ported — CI cost decision §31)",
+    "verified_sha": "3dcfabe1139e"
   },
   {
     "branch": "development/restore-cancel-batch-20261216",

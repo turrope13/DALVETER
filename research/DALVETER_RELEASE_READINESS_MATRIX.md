@@ -28,7 +28,7 @@ Android-проверки без устройства помечены NOT_RUN; h
 | 20. Локальный ИИ | Host inference VERIFIED (Qwen2.5-0.5B, SHA, cancel/repeat/offline); app-цепочка (download/integrity/JNI) реализована; прогресс импорта GGUF (onProgress %/МБ) | Android runtime инференс NOT_RUN (нет устройства); потоковая выдача в приложении NOT_RUN | RealQwenInferenceTest (BLOCKED→skip), AiModelFileIntegrity, AiModelDownloadAdmission | — | PARTIAL | Android-устройство/эмулятор arm64 |
 | 21. Intelligence | Приоритеты §8 изолированными классами; context policy | Сценарии брифинга/помощника в UI NOT_DONE | AiProviderArchitecture suites | — | PARTIAL | §8 интеграция |
 | 22. Безопасность | P0 token incident закрыт; security workflow, canary, job split; input hardening в очереди | — | SecurityIncidentReview + CI gates | — | VERIFIED | — |
-| 23. Резервное копирование | BackupExportDestination/Interrupted/Preview/Validation тесты; dot-restore fix в очереди (P0) | Автобэкап по расписанию | 4+ Backup suites | — | VERIFIED | — |
+| 23. Резервное копирование | BackupExportDestination/Interrupted/Preview/Validation тесты; dot-restore INTEGRATED (fix 8fa600511 + test in tree @3dcfabe11; workflow yml not ported) | Автобэкап по расписанию | 4+ Backup suites | — | VERIFIED | — |
 | 24. Восстановление | Restore modes, validation, readback (ветка в очереди) | Android end-to-end NOT_RUN | BackupValidationPreview | — | PARTIAL | — |
 | 25. Импорт | GPX/map import (budget/cancel в очереди интеграции) | — | часть Map suites | — | PARTIAL | — |
 | 26. Экспорт | GPX export cancellation hardened (очередь §3) | — | GPX cancel tests | — | PARTIAL | — |
