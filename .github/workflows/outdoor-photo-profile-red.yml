@@ -1,0 +1,226 @@
+# HOLD: test-only diagnostic on exact b8e4401; normal full CI is not green. Root controls sequencing.
+# Diagnostic only. Expected RED deliberately returns nonzero; no APK/AAB or artifact upload.
+name: Outdoor DALVETER photo retention and AI profile canonical RED (no package)
+'on':
+  push:
+    branches: ['petro/resume-20261225-photo-profile-red']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-resume-20261225-photo-profile-red-readonly
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.repository == 'turrope13/DALVETER' &&
+      github.event.repository.private == false &&
+      github.actor == 'turrope13' &&
+      github.triggering_actor == 'turrope13' &&
+      startsWith(github.event.head_commit.message, '[qa-photo-profile-red]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      BASE: b8e4401619b1f2133cd8749855af5dfdf4e45e25
+      BASE_TREE: 23c187092c6002e002ee2d812ffc7d20b3d42feb
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact pushed SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # official v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify the exact test-only delta and pinned launcher
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_EVENT_NAME" = push
+          test "$GITHUB_REF" = refs/heads/petro/resume-20261225-photo-profile-red
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse "$BASE^{tree}")" = "$BASE_TREE"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $BASE"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then
+            echo 'Unexpected retained local Git credential configuration'
+            exit 1
+          fi
+          python3 - <<'PY'
+          import hashlib, os, subprocess, sys
+          from pathlib import Path
+          base = os.environ['BASE']
+          workflow = '.github/workflows/outdoor-photo-profile-red.yml'
+          expected = {
+              workflow: b'A',
+              'app/src/test/java/ru/dikora/app/data/weather/WeatherDataIntegrityTest.kt': b'M',
+              'app/src/test/java/ru/dikora/app/data/ai/AiProfileCanonicalRoundTripTest.kt': b'A',
+          }
+          fields = subprocess.check_output(['git', 'diff', '--name-status', '--no-renames',
+                                            '-z', base, 'HEAD']).split(b'\0')
+          if fields[-1:] != [b''] or len(fields) != 7:
+              sys.exit('Expected exactly three reviewed paths')
+          rows = list(zip(fields[0:-1:2], fields[1:-1:2]))
+          if {p.decode(): status for status, p in rows} != expected:
+              sys.exit('RED-only scope mismatch (unknown paths omitted)')
+          hashes = {
+              'app/src/test/java/ru/dikora/app/data/weather/WeatherDataIntegrityTest.kt':
+                  '6b5836ccfe0bb04acf570c75fde2c69861bdeccda07be80b5b58bdad00256add',
+              'app/src/test/java/ru/dikora/app/data/ai/AiProfileCanonicalRoundTripTest.kt':
+                  '94de56853f73e6a37b7b6d1e87a30d49028fa9c1fb746daa813f2ab934f2c611',
+              'app/src/main/java/ru/dikora/app/data/weather/WeatherRepository.kt':
+                  'aba8ea7221ae7d9ef1afebb32eebe1d829add6a54bf0857af416c38f772fcd82',
+              'app/src/main/java/ru/dikora/app/data/weather/WeatherStorage.kt':
+                  '2a2c5dfb70df0b6612e43f3b624efb05be7ba2ad35d80588aec5d5e73f533104',
+              'app/src/main/java/ru/dikora/app/data/weather/WeatherPhotoStore.kt':
+                  '5058049e98e2ad96ee3861b3f453417917a53d910c249f614501f5c77cc51238',
+              'app/src/main/java/ru/dikora/app/data/ai/AiStorage.kt':
+                  '48c0ec706cc491121fb0561618aa068c45a45889e67dcb70e3c3ce401e0b2092',
+              'app/src/main/java/ru/dikora/app/data/ai/AiTextPrivacy.kt':
+                  '8dd49f9539f68b1e5579b87a2967aa502500b6c58af6f1e59819f24762fefce9',
+              'app/src/main/java/ru/dikora/app/data/ai/AiModels.kt':
+                  'e4f0e2ab4455bbe8b5d16dc1a72b5412dad7b16e2de257397c470b07696d4f1a',
+              'app/src/main/java/ru/dikora/app/data/core/SensitiveTextPolicy.kt':
+                  '640dcfb07ebc21218afe6c0311e8db540b6a38a12d5cac65a17bdfea4b8855e5',
+              'gradle/verify-no-packaging.init.gradle':
+                  '658a02e1b10f5ef0e7fd2e8bd448eb071dd6a60e05e5bc457e16dedb8b5e71c5',
+              'gradle/arena-tests.init.gradle':
+                  '7e950549af35ec53b15ab37f27ac51e8bf641e08c0c736a0e6d2640c9e83cff9',
+              'gradle/wrapper/gradle-wrapper.jar':
+                  '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17',
+          }
+          for filename, digest in hashes.items():
+              if hashlib.sha256(Path(filename).read_bytes()).hexdigest() != digest:
+                  sys.exit('Reviewed blob digest mismatch: '+filename)
+          print('Exact parent, tree, two test blobs and unchanged production/launcher guards: PASS')
+          PY
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          "$JAVA_HOME_17_X64/bin/java" -version
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-outdoor-photo-profile-red" >> "$GITHUB_ENV"
+          echo "RED-only; base=$BASE; HEAD=$(git rev-parse HEAD); tree=$(git rev-parse 'HEAD^{tree}'); JDK17; SDK35; no APK/AAB/native" >> "$GITHUB_STEP_SUMMARY"
+      - name: Reproduce reviewed 7 failures and 5 controls from fresh XML
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          rc=0
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain \
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false \
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 \
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle \
+            :app:testDebugUnitTest \
+            --tests ru.dikora.app.data.weather.WeatherDataIntegrityTest.discardedDraftPhotoCannotReplaceAndDeleteTheSavedPhoto \
+            --tests ru.dikora.app.data.weather.WeatherDataIntegrityTest.newObservationCannotClaimAbsentPhoto \
+            --tests ru.dikora.app.data.weather.WeatherDataIntegrityTest.newObservationCannotClaimDirectoryAsPhoto \
+            --tests ru.dikora.app.data.weather.WeatherDataIntegrityTest.legacyMissingPhotoRemainsEditableAndCanBeExplicitlyRemoved \
+            --tests ru.dikora.app.data.ai.AiProfileCanonicalRoundTripTest \
+            > "$RUNNER_TEMP/focus.log" 2>&1 || rc=$?
+          FOCUS_RC="$rc" python3 - <<'PY'
+          import hashlib, os, re, sys, xml.etree.ElementTree as ET
+          from pathlib import Path
+          weather = 'ru.dikora.app.data.weather.WeatherDataIntegrityTest'
+          ai = 'ru.dikora.app.data.ai.AiProfileCanonicalRoundTripTest'
+          assertion = 'java.lang.AssertionError'
+          weather_red = {
+              'discardedDraftPhotoCannotReplaceAndDeleteTheSavedPhoto':
+                  ('A missing replacement must not delete the only saved photo', 116),
+              'newObservationCannotClaimAbsentPhoto':
+                  ('A new photo reference must identify a real file', 127),
+              'newObservationCannotClaimDirectoryAsPhoto':
+                  ('A directory is not a photo file', 137),
+          }
+          ai_red = {
+              'notesAboveStoredCapReportActualCanonicalizedProfile': [82],
+              'notesCapDoesNotReturnFalseFailureWhenDroppingWholeSupplementaryCharacter': [88],
+              'redactedNotesReportActualCanonicalizedProfile': [98],
+              'blankProfileListEntriesAreOmittedWithoutLosingNonblankValues': range(108,114),
+          }
+          expected_red = {(weather, name) for name in weather_red} | {(ai, name) for name in ai_red}
+          controls = {
+              (weather, 'legacyMissingPhotoRemainsEditableAndCanBeExplicitlyRemoved'),
+              (ai, 'shortProfileWithNonblankListsRoundTrips'),
+              (ai, 'supplementaryCharacterFittingExactlyInCapRoundTrips'),
+              (ai, 'excessiveRawNotesStillRejectWithoutEditingSavedHistory'),
+              (ai, 'excessiveRawFavoriteSpeciesStillRejectEvenWhenMostlyBlank'),
+          }
+          expected = expected_red | controls
+          ai_prefix = 'a supported canonicalized profile must not report a failure after committing expected:<Saved(snapshot=AiSnapshot('
+          ai_suffix = '> but was:<Failure(message=Не удалось подтвердить запись AI повторным чтением; перечитай данные перед повтором.)>'
+          def blocked(reason):
+              raise SystemExit('BLOCKED: '+reason)
+          def has_frame(trace, cls, name, filename, lines):
+              return any(re.search(r'(?m)^\s*at '+re.escape(cls)+r'\.'+re.escape(name)+
+                                   r'\('+re.escape(filename)+':'+str(line)+r'\)\s*$', trace) is not None
+                         for line in lines)
+          def verify(roots, rc, failed_tasks):
+              if len(roots) != 2 or any(root.tag != 'testsuite' for root in roots):
+                  blocked('missing, extra or malformed focused XML suites')
+              tests = {}
+              for root in roots:
+                  for case in root.iter('testcase'):
+                      key = (case.get('classname'), case.get('name'))
+                      if key in tests:
+                          blocked('duplicate testcase in focused XML')
+                      tests[key] = case
+              if tests.keys() != expected:
+                  blocked('missing/extra cases; missing='+str(len(expected-tests.keys()))+
+                          '; extra='+str(len(tests.keys()-expected)))
+              if any(t.find('skipped') is not None or t.find('error') is not None for t in tests.values()):
+                  blocked('expected every reviewed test to execute without skips/errors')
+              if any(len(t.findall('failure')) > 1 for t in tests.values()):
+                  blocked('repeated failure nodes')
+              failures = {k:t.find('failure') for k,t in tests.items() if t.find('failure') is not None}
+              if set(failures) != expected_red:
+                  blocked('exact failure/control set mismatch; failed='+str(len(failures)))
+              if rc != 1 or failed_tasks != [':app:testDebugUnitTest']:
+                  blocked('not the expected test-only failure (compile/dependency/infrastructure)')
+              # Never print arbitrary XML messages, stack traces, test values or Gradle logs.
+              lines = [f'PASS {cls}#{name}' for cls,name in sorted(controls)]
+              for cls,name in sorted(expected_red):
+                  node = failures[(cls,name)]
+                  raw = node.get('message') or ''
+                  digest = hashlib.sha256(raw.encode()).hexdigest()
+                  if node.get('type') != assertion or len(raw)>12000:
+                      blocked(f'{cls}#{name} wrong failure type or oversized message; message_sha256={digest}')
+                  prefix = assertion+': '
+                  message = raw.removeprefix(prefix)
+                  trace = node.text or ''
+                  if cls == weather:
+                      reason,line = weather_red[name]
+                      if message != reason or not has_frame(trace, cls, name, 'WeatherDataIntegrityTest.kt', [line]):
+                          blocked(f'{cls}#{name} wrong expected assertion/message/frame; message_sha256={digest}')
+                      label = reason
+                  else:
+                      if not (message.startswith(ai_prefix) and message.endswith(ai_suffix)):
+                          blocked(f'{cls}#{name} wrong confirmed-write mismatch; message_sha256={digest}')
+                      if not has_frame(trace, cls, 'checkedProfileWrite', 'AiProfileCanonicalRoundTripTest.kt', [52,53]):
+                          blocked(f'{cls}#{name} wrong reviewed Saved assertion frame; message_sha256={digest}')
+                      if not has_frame(trace, cls, name, 'AiProfileCanonicalRoundTripTest.kt', ai_red[name]):
+                          blocked(f'{cls}#{name} missing reviewed test callsite; message_sha256={digest}')
+                      label = 'canonical data reopened, but confirmed write returned Failure instead of Saved'
+                  lines.append(f'RED {cls}#{name}: {label}; message_sha256={digest}')
+              lines.append('PHOTO_PROFILE_RED_CONFIRMED: 12 exact cases, 7 intentional RED, 5 control PASS, 0 skip/error; candidate NOT accepted.')
+              return lines
+          if __name__ == '__main__':
+              files = sorted(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+              if len(files) != 2 or any(p.stat().st_size>4_000_000 for p in files):
+                  blocked('missing, extra or oversized focused XML suites')
+              try:
+                  roots = [ET.parse(p).getroot() for p in files]
+              except (ET.ParseError,OSError):
+                  blocked('unreadable test XML (raw content omitted)')
+              log = Path(os.environ['RUNNER_TEMP'])/'focus.log'
+              if not log.is_file() or log.stat().st_size>120_000_000:
+                  blocked('missing or oversized test task receipt')
+              failed_tasks = re.findall(r'^> Task (\S+) FAILED$', log.read_text(errors='replace'), re.M)
+              lines = verify(roots,int(os.environ['FOCUS_RC']),failed_tasks)
+              for line in lines: print(line)
+              with open(os.environ['GITHUB_STEP_SUMMARY'],'a',encoding='utf-8') as summary:
+                  summary.write('\n'.join(lines)+'\n')
+          PY
+          echo '::error title=Expected RED reproduced::Diagnostic confirmed. This intentionally failing candidate is not accepted.'
+          exit 1
