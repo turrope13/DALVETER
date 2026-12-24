@@ -1,4 +1,5 @@
 package ru.dikora.app.ui.screens
+import androidx.compose.material.icons.rounded.Assessment
 import java.time.Duration
 import java.time.format.DateTimeFormatter
 import androidx.compose.runtime.mutableFloatStateOf
@@ -549,6 +550,24 @@ fun FieldModeScreen(
             item(key = "field-compass") {
                 FieldCard(title = "Компас", icon = Icons.Rounded.Explore) {
                     FieldCompassPanel()
+                }
+            }
+            item(key = "field-briefing") {
+                FieldCard(title = "Сводка выезда", icon = Icons.Rounded.Assessment) {
+                    // §22: факты / расчёты / статусы — только из сохранённых данных приложения.
+                    plan?.let { FieldInfoLine("План", "${it.title} · ${it.type.label} · ${fieldDateTime(it.startsAt)}") }
+                    if (plan == null) FieldInfoLine("План", "не выбран")
+                    selectedPlace?.let { FieldInfoLine("Место", it.name) }
+                    if (linkedForecast != null) FieldInfoLine("Прогноз", "сохранён для выбранного места")
+                    else FieldInfoLine("Прогноз", "нет сохранённого — откройте WEATHER")
+                    FieldInfoLine("Подготовка", progressText)
+                    FieldInfoLine("Снаряжение", if (gearReady) "отметки подготовки подтверждены" else "не подтверждено")
+                    chosenOuting?.let { FieldInfoLine("Выезд", "${it.title} · ${it.status.label}") }
+                    Text(
+                        "Сводка собрана из данных приложения. Расчёты — офлайн; это не официальные предупреждения о погоде и не гарантия безопасности.",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                 }
             }
             if (plan != null) item(key = "field-route") { FieldCard { PlanRoutePanel(plan.id, planMinutes = plan.durationMinutes) } }
