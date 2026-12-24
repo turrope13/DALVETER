@@ -1,5 +1,9 @@
 package ru.dikora.app.ui.screens
 
+import java.time.Duration
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -42,6 +46,50 @@ import java.time.ZoneId
 import java.time.Instant
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+
+@Composable
+private fun SolarCycleScale(
+    dayStart: Instant?,
+    dayEnd: Instant?,
+    civilStart: Instant?,
+    civilEnd: Instant?,
+    now: Instant,
+) {
+    if (dayStart == null || dayEnd == null) return
+    val start = civilStart ?: dayStart
+    val end = civilEnd ?: dayEnd
+    val spanMs = (end.toEpochMilli() - start.toEpochMilli()).coerceAtLeast(1L)
+    val dayColor = MaterialTheme.colorScheme.primary
+    val twilightColor = MaterialTheme.colorScheme.tertiary
+    val nightColor = MaterialTheme.colorScheme.surfaceVariant
+    val markerColor = MaterialTheme.colorScheme.onSurface
+    val nowFraction = ((now.toEpochMilli() - start.toEpochMilli()).toDouble() / spanMs.toDouble()).toFloat()
+    val dayFrom = ((dayStart.toEpochMilli() - start.toEpochMilli()).toDouble() / spanMs.toDouble()).toFloat().coerceIn(0f, 1f)
+    val dayTo = ((dayEnd.toEpochMilli() - start.toEpochMilli()).toDouble() / spanMs.toDouble()).toFloat().coerceIn(0f, 1f)
+    Column {
+        Canvas(Modifier.fillMaxWidth().height(20.dp)) {
+            drawRect(nightColor)
+            if (dayFrom > 0f) drawRect(twilightColor, size = Size(size.width * dayFrom, size.height))
+            drawRect(dayColor, topLeft = Offset(size.width * dayFrom, 0f),
+                size = Size(size.width * (dayTo - dayFrom).coerceAtLeast(0f), size.height))
+            if (dayTo < 1f) drawRect(twilightColor, topLeft = Offset(size.width * dayTo, 0f),
+                size = Size(size.width * (1f - dayTo), size.height))
+            val markerX = (size.width * nowFraction.coerceIn(0f, 1f))
+            drawLine(markerColor, Offset(markerX, 0f), Offset(markerX, size.height), strokeWidth = 3.dp.toPx())
+        }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Text("сумерки", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text("день", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text("сумерки", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
+
+private fun formatRemainder(minutes: Long): String {
+    val h = minutes / 60
+    val m = minutes % 60
+    return if (h > 0) "$h ч $m мин" else "$m мин"
+}
 
 @Composable
 internal fun OfflineAstronomyPanel(location: WeatherLocation?, nowProvider: () -> Instant = Instant::now) {
@@ -114,6 +162,23 @@ internal fun OfflineAstronomyPanel(location: WeatherLocation?, nowProvider: () -
                         DalveterAssetIcon(R.drawable.dv_weather_condition_sunset, modifier = Modifier.size(20.dp))
                         Text("Закат: ${estimate?.sunset?.let { fmt.format(it) } ?: "—"}")
                     }
+                    val sunsetInstant = estimate?.sunset
+                    if (sunsetInstant != null) {
+                        val minutesLeft = Duration.between(now, sunsetInstant).toMinutes()
+                        Text(
+                            if (minutesLeft > 0) "До заката · ${formatRemainder(minutesLeft)}"
+                            else "Закат был · ${formatRemainder(-minutesLeft)} назад",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.primary,
+                        )
+                    }
+                    SolarCycleScale(
+                        dayStart = estimate?.sunrise,
+                        dayEnd = estimate?.sunset,
+                        civilStart = twilight?.sunrise,
+                        civilEnd = twilight?.sunset,
+                        now = now,
+                    )
                 }
             }
             estimate?.daylightMinutes()?.let { minutes ->
