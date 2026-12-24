@@ -1,5 +1,6 @@
 package ru.dikora.app
 
+import androidx.compose.ui.geometry.Offset
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import androidx.compose.ui.test.*
@@ -100,10 +101,10 @@ class DalveterLaunchTest {
 
     @Test fun homeMenuOpensOnTapAndBackReturnsToHome() {
         enterHome()
-        val open = compose.onNodeWithContentDescription("Открыть меню")
+        val openMenuButton = compose.onNodeWithContentDescription("Открыть меню")
         val close = compose.onNodeWithContentDescription("Закрыть меню")
         close.assertIsNotDisplayed()
-        open.assertIsDisplayed().performClick()
+        openMenuButton.assertIsDisplayed().performClick()
         close.assertIsDisplayed().assertHeightIsAtLeast(androidx.compose.ui.unit.Dp(48f))
         compose.onNodeWithText("Все разделы").assertIsDisplayed()
         compose.runOnIdle { compose.activity.onBackPressedDispatcher.onBackPressed() }
@@ -155,6 +156,8 @@ class DalveterLaunchTest {
         compose.onNode(hasText("Главная") and hasAnySibling(hasText("Профиль"))).performClick().assertIsSelected()
         compose.waitForIdle()
         capture("home-night")
+        tab("Карта").performClick()
+        settleAndCapture("places-night")
     }
 
     private fun settleAndCapture(name: String) {
@@ -178,6 +181,57 @@ class DalveterLaunchTest {
         enterHome()
         tab("Карта").performClick()
         settleAndCapture("places")
+    }
+
+    /** §26 BEFORE/AFTER: measure mode toggled on (control visible, no points yet). */
+    @Test fun screenshotPlacesMeasureMode() {
+        enterHome()
+        tab("Карта").performClick()
+        compose.waitUntil(15000) {
+            compose.onAllNodesWithContentDescription("Измерить расстояние").fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithContentDescription("Измерить расстояние").performClick()
+        settleAndCapture("places-measure-mode")
+    }
+
+    /** §26: several measure taps; readout shows chain length when taps land on the map. */
+    @Test fun screenshotPlacesMeasurePoints() {
+        enterHome()
+        tab("Карта").performClick()
+        compose.waitUntil(15000) {
+            compose.onAllNodesWithContentDescription("Измерить расстояние").fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithContentDescription("Измерить расстояние").performClick()
+        compose.waitForIdle()
+        val mapArea = compose.onAllNodesWithContentDescription("Измерить расстояние")
+        // Тапы по центральной области карточки карты (Jvm-rendered basemap).
+        compose.onRoot().performTouchInput {
+            click(center + Offset(-80f, -140f))
+        }
+        compose.waitForIdle()
+        compose.onRoot().performTouchInput {
+            click(center + Offset(60f, -40f))
+        }
+        compose.waitForIdle()
+        compose.onRoot().performTouchInput {
+            click(center + Offset(10f, 120f))
+        }
+        settleAndCapture("places-measure-points")
+    }
+
+    /** §26: hourly section with TemperatureChart + WindIndicatorCard. */
+    @Test fun screenshotWeatherHourly() {
+        enterHome()
+        compose.waitUntil(15000) {
+            compose.onAllNodesWithTag("home-primary-weather").fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithTag("home-primary-weather").performClick()
+        compose.waitForIdle()
+        compose.waitUntil(10000) {
+            compose.onAllNodes(hasText("Почасовая")).fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onAllNodes(hasText("Почасовая")).onFirst().performClick()
+        settleAndCapture("weather-hourly")
     }
 
     /** §13: Knowledge / Encyclopedia screen via bottom tab. */
