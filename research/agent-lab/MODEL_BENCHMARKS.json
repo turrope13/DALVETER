@@ -1,0 +1,90 @@
+{
+ "date": "2026-12-24",
+ "runtime": "llama.cpp 1.2.0-dev d5805a3, --jinja, OpenAI-compatible, loopback",
+ "host": {
+  "ram_total_mb": 1982,
+  "note": "server idle np1~563MB, np2 idle 563MB, busy peak 767MB; agent 200-350MB; safe budget for new model weights+KV: ~700-900MB"
+ },
+ "candidates": [
+  {
+   "id": "qwen2.5-0.5b-q4km",
+   "status": "TESTED",
+   "bytes": 491400032,
+   "license": "Apache-2.0",
+   "ru": "good",
+   "tools": "yes (fresh server)",
+   "kv_mb_est": "50-100 @16k",
+   "verdict": "baseline; weak tool-choice reliability (see CODING_BENCHMARK)"
+  },
+  {
+   "id": "qwen2.5-coder-1.5b-q4km",
+   "status": "CANDIDATE",
+   "approx_bytes": 950000000,
+   "license": "Apache-2.0",
+   "ru": "good",
+   "tools": "expected (Qwen chat template)",
+   "kv_mb_est": "80-150 @16k",
+   "verdict": "BEST FIT: coding-focused, fits ~900MB budget if server shrunk to -c 8192 -np1"
+  },
+  {
+   "id": "qwen3-1.7b-q4km",
+   "status": "CANDIDATE",
+   "approx_bytes": 1100000000,
+   "license": "Apache-2.0",
+   "ru": "excellent",
+   "tools": "yes (thinking mode optional)",
+   "kv_mb_est": "100-180 @16k",
+   "verdict": "strong generalist; near RAM ceiling with agent"
+  },
+  {
+   "id": "qwen2.5-coder-3b-q4km",
+   "status": "STRETCH",
+   "approx_bytes": 1900000000,
+   "license": "Apache-2.0",
+   "ru": "good",
+   "kv_mb_est": "150-250 @8k",
+   "verdict": "likely OOM with agent+server on 2GB host — not without freeing RAM"
+  },
+  {
+   "id": "smolLM2-1.7b-q4km",
+   "status": "CANDIDATE",
+   "approx_bytes": 1100000000,
+   "license": "Apache-2.0",
+   "ru": "weak",
+   "tools": "limited",
+   "verdict": "smaller than Qwen at same class, no RU — skip"
+  },
+  {
+   "id": "phi-3.5-mini-q4km",
+   "status": "CANDIDATE",
+   "approx_bytes": 2300000000,
+   "license": "MIT",
+   "ru": "weak",
+   "verdict": "too large for 2GB host with agent"
+  },
+  {
+   "id": "gemma-2-2b-q4km",
+   "status": "CANDIDATE",
+   "approx_bytes": 1600000000,
+   "license": "Gemma (custom, redistribution limits)",
+   "ru": "medium",
+   "verdict": "license review needed; size tight"
+  },
+  {
+   "id": "qwen2.5-coder-0.5b-q4km",
+   "status": "CANDIDATE",
+   "approx_bytes": 490000000,
+   "license": "Apache-2.0",
+   "ru": "good",
+   "verdict": "drop-in swap, coding-tuned at same RAM — cheap next test"
+  }
+ ],
+ "quantization": {
+  "q4_k_m": "default; tested OK",
+  "q4_k_s": "~10% smaller, minor quality delta — test if RAM tight",
+  "q3_k_m/q3_k_s": "tool-call reliability risk — do not adopt without benchmark pass",
+  "q2_k": "rejected: systematic quality loss risk (§6)",
+  "kv_cache": "default f16; KV-cache quant flags (--cache-type-k/q) available in runtime — test separately",
+  "context": "-c 16384 tested; -c 8192 halves KV for bigger models; agent prompt ~7.4K floor"
+ }
+}
