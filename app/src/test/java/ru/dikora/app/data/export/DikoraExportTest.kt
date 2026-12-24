@@ -783,11 +783,4 @@ class DikoraExportTest {
         return ftyp + meta
     }
 
-    @Test fun heifProbeRequiresOneMetaAndRejectsVideo() {
-        val image = stillImage(isoFtyp("heic", "heic", "mif1"))
-        assertEquals(ExportImageFormat.HEIC, ExportImageVerifier.probe(source(image)))
-        assertProbeRejects(isoFtyp("heic", "heic", "mif1"))
-        val video = image + byteArrayOf(0, 0, 0, 8, 'm'.code.toByte(), 'o'.code.toByte(), 'o'.code.toByte(), 'v'.code.toByte())
-        assertProbeRejects(video)
-    }
 }

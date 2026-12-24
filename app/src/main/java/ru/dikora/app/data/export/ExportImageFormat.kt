@@ -149,6 +149,7 @@ object ExportImageVerifier {
                 if (count.toLong() > validation.byteCount - countTotal) throw IOException("Фотография увеличилась после проверки.")
                 countTotal += count
                 hash.update(buffer, 0, count)
+                checkCancellation()
                 output.write(buffer, 0, count)
             }
             if (countTotal != validation.byteCount || !MessageDigest.isEqual(hash.digest(), validation.sha256)) {
