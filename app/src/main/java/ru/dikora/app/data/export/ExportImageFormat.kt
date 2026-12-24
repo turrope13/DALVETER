@@ -44,6 +44,8 @@ data class ValidatedExportImage(val format: ExportImageFormat, val sha256: ByteA
 object ExportImageVerifier {
     internal const val MAX_ENCODED_IMAGE_BYTES = 16L * 1024 * 1024
     private const val MAX_FTYP_BOX_BYTES = 4096
+    private const val BMFF_BOX_HEADER = 8
+    private const val BMFF_EXTENDED_SIZE = 8
     private const val MAX_BMP_HEADER_BYTES = 4096
     private const val MAX_DECODED_EDGE = 1024
 
@@ -239,10 +241,11 @@ object ExportImageVerifier {
         if (header.isEmpty()) throw EmptyExportPhotoException("Фотография пуста.")
         if (header.size >= 3 && u8(header[0]) == 0xff && u8(header[1]) == 0xd8 && u8(header[2]) == 0xff) {
             if (header.size < 4 || u8(header[3]) == 0x00 || u8(header[3]) == 0xff) throw UnsupportedExportImageException("Заголовок JPEG усечён или некорректен.")
+            JpegExportHeader.verify(input, fileLength)
             return ExportImageFormat.JPEG
         }
         if (header.size >= PNG_SIGNATURE.size && PNG_SIGNATURE.indices.all { header[it] == PNG_SIGNATURE[it] }) {
-            verifyPngChunks(input, fileLength)
+            PngExportHeader.verify(input, fileLength)
             return ExportImageFormat.PNG
         }
         if (header.size >= 6 && (ascii(header, 0, 6) == "GIF87a" || ascii(header, 0, 6) == "GIF89a")) return ExportImageFormat.GIF
@@ -251,7 +254,7 @@ object ExportImageVerifier {
             return ExportImageFormat.WEBP
         }
         if (header.size >= 2 && ascii(header, 0, 2) == "BM") {
-            verifyBmpHeader(input, fileLength)
+            BmpExportHeader.verify(input, fileLength)
             return ExportImageFormat.BMP
         }
         if (header.size >= 4 && isTiffSignature(header)) return ExportImageFormat.TIFF
@@ -259,52 +262,7 @@ object ExportImageVerifier {
         throw UnsupportedExportImageException("Формат фотографии не распознан или не поддерживается.")
     }
 
-    private fun verifyPngChunks(input: BufferedInputStream, fileLength: Long?) {
-        if (fileLength == null || fileLength < 8L + 25L) throw UnsupportedExportImageException("PNG файл слишком короткий.")
-        readExactly(input, PNG_SIGNATURE.size)
-        var offset = PNG_SIGNATURE.size.toLong()
-        var firstChunk = true
-        var sawIdat = false
-        var sawIend = false
-        while (offset < fileLength) {
-            if (fileLength - offset < 12L) throw UnsupportedExportImageException("PNG chunk заголовок или CRC усечён.")
-            val chunkHeader = readExactly(input, 8)
-            val chunkLength = u32be(chunkHeader, 0)
-            val type = ascii(chunkHeader, 4, 4)
-            if (chunkLength > fileLength - offset - 12L) throw UnsupportedExportImageException("PNG chunk выходит за границы файла.")
-            if (firstChunk && (type != "IHDR" || chunkLength != 13L)) throw UnsupportedExportImageException("PNG должен начинаться с полного IHDR chunk.")
-            if (type == "acTL") throw UnsupportedExportImageException("Анимированный PNG не поддерживается.")
-            if (type == "IHDR" && !firstChunk) throw UnsupportedExportImageException("PNG содержит повторный IHDR chunk.")
-            if (type == "IDAT") sawIdat = true
-            if (type == "IEND") {
-                if (chunkLength != 0L) throw UnsupportedExportImageException("PNG IEND chunk имеет неверную длину.")
-                if (!sawIdat) throw UnsupportedExportImageException("PNG IEND расположен до IDAT.")
-                readExactly(input, 4)
-                offset += 12L
-                sawIend = true
-                if (offset != fileLength) throw UnsupportedExportImageException("PNG содержит данные за пределами IEND.")
-                break
-            }
-            skipExactly(input, chunkLength + 4L)
-            offset += 12L + chunkLength
-            firstChunk = false
-        }
-        if (!sawIdat || !sawIend) throw UnsupportedExportImageException("PNG не содержит полный IDAT/IEND блок.")
-    }
 
-    private fun verifyBmpHeader(input: BufferedInputStream, fileLength: Long?) {
-        if (fileLength == null || fileLength < 26L) throw UnsupportedExportImageException("BMP файл слишком короткий для заголовка.")
-        input.mark(MAX_BMP_HEADER_BYTES)
-        val first = readExactly(input, 18)
-        val declaredSize = u32le(first, 2)
-        val pixelOffset = u32le(first, 10)
-        val dibSize = u32le(first, 14)
-        if (declaredSize != fileLength || dibSize < 12L || dibSize > MAX_BMP_HEADER_BYTES ||
-            14L + dibSize > fileLength || pixelOffset < 14L + dibSize || pixelOffset >= fileLength) {
-            throw UnsupportedExportImageException("BMP заголовок или заявленная длина файла некорректны.")
-        }
-        input.reset()
-    }
 
     private fun detectIsoBmff(input: BufferedInputStream, fileLength: Long?): ExportImageFormat {
         if (fileLength == null) throw UnsupportedExportImageException("Невозможно подтвердить длину ISO BMFF файла.")
@@ -346,12 +304,42 @@ object ExportImageVerifier {
         if (brands.any { it == "avis" || it == "msf1" }) {
             throw UnsupportedExportImageException("Последовательности AVIF/HEIF не поддерживаются.")
         }
+        verifyStillImageBoxes(input, fileLength)
         return when {
             hasAvif -> ExportImageFormat.AVIF
             hasHeic -> ExportImageFormat.HEIC
             brands.any { it in GENERIC_HEIF_BRANDS } -> ExportImageFormat.HEIF
             else -> throw UnsupportedExportImageException("ISO BMFF brand не определяет поддерживаемый HEIC/HEIF/AVIF формат.")
         }
+    }
+
+    private fun verifyStillImageBoxes(input: BufferedInputStream, fileLength: Long) {
+        input.reset()
+        var offset = 0L
+        var metaCount = 0
+        while (offset < fileLength) {
+            if (fileLength - offset < BMFF_BOX_HEADER) throw UnsupportedExportImageException("ISO BMFF box усечён.")
+            val header = readExactly(input, BMFF_BOX_HEADER)
+            val size32 = u32be(header, 0)
+            val type = ascii(header, 4, 4)
+            val boxSize: Long
+            val consumed: Int
+            if (size32 == 1L) {
+                val extended = readExactly(input, BMFF_EXTENDED_SIZE)
+                boxSize = u64be(extended, 0)
+                consumed = BMFF_BOX_HEADER + BMFF_EXTENDED_SIZE
+            } else {
+                if (size32 == 0L) throw UnsupportedExportImageException("ISO BMFF box с неопределённой длиной не поддерживается.")
+                boxSize = size32
+                consumed = BMFF_BOX_HEADER
+            }
+            if (boxSize < consumed || boxSize > fileLength - offset) throw UnsupportedExportImageException("ISO BMFF box выходит за границы файла.")
+            if (type == "moov") throw UnsupportedExportImageException("Видео ISO BMFF не поддерживается.")
+            if (type == "meta") metaCount++
+            skipExactly(input, boxSize - consumed)
+            offset += boxSize
+        }
+        if (offset != fileLength || metaCount != 1) throw UnsupportedExportImageException("HEIF/AVIF должен содержать ровно один meta box.")
     }
 
     private fun isTiffSignature(header: ByteArray): Boolean =

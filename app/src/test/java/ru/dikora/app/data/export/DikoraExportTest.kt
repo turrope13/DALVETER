@@ -635,4 +635,159 @@ class DikoraExportTest {
         override fun write(buffer: ByteArray, offset: Int, length: Int) { throw IOException("synthetic write failure") }
         override fun close() { closed = true }
     }
+
+    @Test fun bmpProbeRejectsUnsafeGeometryAndCompression() {
+        val valid = bmpFile(width = 2, height = 2, compression = 0)
+        assertEquals(ExportImageFormat.BMP, ExportImageVerifier.probe(source(valid)))
+        assertProbeRejects(bmpFile(width = 200_000, height = 2, compression = 0))
+        assertProbeRejects(bmpFile(width = 2, height = 2, compression = 1))
+    }
+
+    @Test fun jpegProbeRejectsOversizedFrame() {
+        assertEquals(ExportImageFormat.JPEG, ExportImageVerifier.probe(source(jpegFrame(2, 2))))
+        assertProbeRejects(jpegFrame(20_000, 20_000))
+        assertProbeRejects(jpegFrame(0, 2))
+        assertEquals(ExportImageFormat.JPEG, ExportImageVerifier.probe(source(jpegFrame(256, 128))))
+    }
+
+    @Test fun jpegProbeRequiresACompletedScan() {
+        val image = jpegBytes()
+        assertEquals(ExportImageFormat.JPEG, ExportImageVerifier.probe(source(image)))
+        assertProbeRejects(image.copyOf(image.size - 1))
+        assertProbeRejects(image + byteArrayOf(0))
+        assertProbeRejects(byteArrayOf(0xff.toByte(), 0xd8.toByte(), 0xff.toByte(), 0xd9.toByte()))
+    }
+
+    @Test fun jpegProbeRejectsTrailingBytesEvenWhenSourceUnderreportsLength() {
+        val jpeg = byteArrayOf(0xff.toByte(), 0xd8.toByte(), 0xff.toByte(), 0xda.toByte(),
+            0, 2, 1, 0xff.toByte(), 0xd9.toByte())
+        val misleading = object : DikoraExportSource {
+            override fun isAvailable() = true
+            override fun lengthBytes(): Long = jpeg.size.toLong()
+            override fun open(): java.io.InputStream = (jpeg + byteArrayOf(1)).inputStream()
+        }
+        org.junit.Assert.assertThrows(UnsupportedExportImageException::class.java) {
+            ExportImageVerifier.probe(misleading)
+        }
+    }
+
+    @Test fun pngProbeRejectsUnsafeIhdrGeometry() {
+        val original = pngBytes()
+        assertEquals(ExportImageFormat.PNG, ExportImageVerifier.probe(source(original)))
+        val huge = original.copyOf()
+        // IHDR width is the first 4 payload bytes after the 8-byte signature and 8-byte chunk header.
+        huge[16] = 0; huge[17] = 0x01; huge[18] = 0x86.toByte(); huge[19] = 0xa1.toByte()
+        val crc = java.util.zip.CRC32()
+        crc.update(huge, 12, 4 + 13)
+        val value = crc.value.toInt()
+        huge[29] = (value ushr 24).toByte(); huge[30] = (value ushr 16).toByte()
+        huge[31] = (value ushr 8).toByte(); huge[32] = value.toByte()
+        assertProbeRejects(huge)
+    }
+
+    @Test fun pngProbeVerifiesEveryChunkCrc() {
+        val original = pngBytes()
+        assertEquals(ExportImageFormat.PNG, ExportImageVerifier.probe(source(original)))
+        var offset = 8
+        var tested = 0
+        while (offset + 12 <= original.size) {
+            val length = java.nio.ByteBuffer.wrap(original, offset, 4).int
+            require(length >= 0 && length <= original.size - offset - 12)
+            val crcOffset = offset + 8 + length
+            val corrupt = original.copyOf()
+            corrupt[crcOffset] = (corrupt[crcOffset].toInt() xor 1).toByte()
+            assertProbeRejects(corrupt)
+            tested++
+            offset = crcOffset + 4
+        }
+        assertTrue(tested >= 3)
+        assertEquals(original.size, offset)
+    }
+
+    @Test fun pngProbeRejectsSeparatedImageDataAndAnimationChunks() {
+        fun chunk(type: String, data: ByteArray): ByteArray {
+            val name = type.toByteArray(Charsets.US_ASCII)
+            val crc = java.util.zip.CRC32().apply { update(name); update(data) }
+            return java.nio.ByteBuffer.allocate(data.size + 12).putInt(data.size)
+                .put(name).put(data).putInt(crc.value.toInt()).array()
+        }
+        val signature = pngBytes().copyOf(8)
+        val header = chunk("IHDR", ByteArray(13))
+        val data = chunk("IDAT", byteArrayOf(1))
+        val end = chunk("IEND", ByteArray(0))
+        assertProbeRejects(signature + header + data + chunk("tEXt", byteArrayOf(1)) + data + end)
+        for (type in listOf("acTL", "fcTL", "fdAT")) {
+            assertProbeRejects(signature + header + chunk(type, ByteArray(0)) + data + end)
+        }
+    }
+
+    @Test fun heifProbeRequiresOneMetaAndRejectsVideo() {
+        val image = stillImage(isoFtyp("heic", "heic", "mif1"))
+        assertEquals(ExportImageFormat.HEIC, ExportImageVerifier.probe(source(image)))
+        assertProbeRejects(isoFtyp("heic", "heic", "mif1"))
+        val video = image + byteArrayOf(0, 0, 0, 8, 'm'.code.toByte(), 'o'.code.toByte(), 'o'.code.toByte(), 'v'.code.toByte())
+        assertProbeRejects(video)
+    }
+
+    @Test fun validationUsesOneSnapshotForStructureDecodeAndDigest() {
+        val original = jpegBytes()
+        var opens = 0
+        val changing = object : DikoraExportSource {
+            override fun isAvailable() = true
+            override fun open(): InputStream {
+                opens++
+                return ByteArrayInputStream(if (opens == 1) original else byteArrayOf(1))
+            }
+        }
+        val result = ExportImageVerifier.validate(changing, "image/jpeg", "photos/0001.jpg")
+        assertEquals(1, opens)
+        assertEquals(original.size.toLong(), result.byteCount)
+        assertTrue(result.sha256.contentEquals(java.security.MessageDigest.getInstance("SHA-256").digest(original)))
+    }
+
+    private fun bmpFile(width: Int, height: Int, compression: Int): ByteArray {
+        val dib = 40
+        val pixelOffset = 14 + dib
+        val size = pixelOffset + 4
+        val out = ByteArray(size)
+        out[0] = 'B'.code.toByte(); out[1] = 'M'.code.toByte()
+        out[2] = size.toByte(); out[3] = (size ushr 8).toByte()
+        out[4] = (size ushr 16).toByte(); out[5] = (size ushr 24).toByte()
+        out[10] = pixelOffset.toByte(); out[11] = (pixelOffset ushr 8).toByte()
+        out[14] = dib.toByte()
+        out[18] = width.toByte(); out[19] = (width ushr 8).toByte()
+        out[20] = (width ushr 16).toByte(); out[21] = (width ushr 24).toByte()
+        out[22] = height.toByte(); out[23] = (height ushr 8).toByte()
+        out[24] = (height ushr 16).toByte(); out[25] = (height ushr 24).toByte()
+        out[26] = 1
+        out[28] = 24
+        out[30] = compression.toByte()
+        return out
+    }
+
+    private fun jpegFrame(width: Int, height: Int): ByteArray {
+        val sof = byteArrayOf(
+            0xff.toByte(), 0xc0.toByte(), 0x00, 0x0b, 0x08,
+            (height ushr 8).toByte(), height.toByte(),
+            (width ushr 8).toByte(), width.toByte(),
+            0x01, 0x01, 0x11, 0x00,
+        )
+        val sos = byteArrayOf(0xff.toByte(), 0xda.toByte(), 0x00, 0x08, 0x01, 0x01, 0x00, 0x00, 0x3f, 0x00)
+        return byteArrayOf(0xff.toByte(), 0xd8.toByte()) + sof + sos + byteArrayOf(0xff.toByte(), 0xd9.toByte())
+    }
+
+    private fun stillImage(ftyp: ByteArray): ByteArray {
+        val meta = ByteArray(8)
+        meta[3] = 8
+        "meta".toByteArray(Charsets.US_ASCII).copyInto(meta, 4)
+        return ftyp + meta
+    }
+
+    @Test fun heifProbeRequiresOneMetaAndRejectsVideo() {
+        val image = stillImage(isoFtyp("heic", "heic", "mif1"))
+        assertEquals(ExportImageFormat.HEIC, ExportImageVerifier.probe(source(image)))
+        assertProbeRejects(isoFtyp("heic", "heic", "mif1"))
+        val video = image + byteArrayOf(0, 0, 0, 8, 'm'.code.toByte(), 'o'.code.toByte(), 'o'.code.toByte(), 'v'.code.toByte())
+        assertProbeRejects(video)
+    }
 }
