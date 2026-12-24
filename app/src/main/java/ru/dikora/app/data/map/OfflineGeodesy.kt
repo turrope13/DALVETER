@@ -85,9 +85,13 @@ object OfflineGeodesy {
             val b = points[(i + 1) % points.size]
             val lambda1 = Math.toRadians(a.longitude)
             val lambda2 = Math.toRadians(b.longitude)
+            var deltaLambda = lambda2 - lambda1
+            // Short-arc normalisation: crossing the antimeridian must measure2°, not 358°.
+            while (deltaLambda > Math.PI) deltaLambda -= 2.0 * Math.PI
+            while (deltaLambda < -Math.PI) deltaLambda += 2.0 * Math.PI
             val phi1 = Math.toRadians(a.latitude)
             val phi2 = Math.toRadians(b.latitude)
-            sum += (lambda2 - lambda1) * (2.0 + kotlin.math.sin(phi1) + kotlin.math.sin(phi2))
+            sum += deltaLambda * (2.0 + kotlin.math.sin(phi1) + kotlin.math.sin(phi2))
         }
         return kotlin.math.abs(sum) * earthRadius * earthRadius / 2.0
     }

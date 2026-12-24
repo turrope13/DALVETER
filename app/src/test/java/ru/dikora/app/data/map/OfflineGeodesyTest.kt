@@ -93,6 +93,55 @@ class OfflineGeodesyTest {
         assertTrue(perimeter!! > 400_000.0)
     }
 
+    @Test fun polygonAreaHandlesTrickyShapes() {
+        // Equatorial rectangle 2°×1° (exact spherical): R²·Δλ·(sinφ2−sinφ1).
+        val rect = listOf(
+            PlaceCoordinates(0.0, 0.0), PlaceCoordinates(0.0, 2.0),
+            PlaceCoordinates(1.0, 2.0), PlaceCoordinates(1.0, 0.0),
+        )
+        val expectedRect = 6_371_008.8 * 6_371_008.8 * Math.toRadians(2.0) * Math.sin(Math.toRadians(1.0))
+        assertEquals(expectedRect, OfflineGeodesy.polygonAreaMeters2(rect)!!, expectedRect * 0.001)
+
+        // Reversed winding must yield the same magnitude.
+        val reversedRect = rect.reversed()
+        assertEquals(
+            OfflineGeodesy.polygonAreaMeters2(rect)!!,
+            OfflineGeodesy.polygonAreaMeters2(reversedRect)!!,
+            1.0,
+        )
+
+        // Triangle: half of the rectangle's spherical excess on the equator band.
+        val triangle = listOf(PlaceCoordinates(0.0, 0.0), PlaceCoordinates(0.0, 2.0), PlaceCoordinates(1.0, 1.0))
+        val triArea = OfflineGeodesy.polygonAreaMeters2(triangle)!!
+        assertTrue("triangle inside rect", triArea > 0 && triArea < expectedRect)
+
+        // Degenerate: repeated points / collinear → ~zero, still >= 0.
+        val degenerate = listOf(PlaceCoordinates(10.0, 10.0), PlaceCoordinates(10.0, 10.0), PlaceCoordinates(10.0, 10.0))
+        val zero = OfflineGeodesy.polygonAreaMeters2(degenerate)!!
+        assertTrue("degenerate near zero", zero < 1.0)
+
+        // High latitude: small polygon, area must remain positive and small.
+        val polar = listOf(
+            PlaceCoordinates(78.0, 15.0), PlaceCoordinates(78.0, 16.0),
+            PlaceCoordinates(79.0, 16.0), PlaceCoordinates(79.0, 15.0),
+        )
+        val polarArea = OfflineGeodesy.polygonAreaMeters2(polar)!!
+        assertTrue("polar area positive", polarArea > 1e6 && polarArea < expectedRect)
+
+        // Antimeridian crossing: longitudes wrap; magnitude must be sane (not ~half the globe).
+        val antimeridian = listOf(
+            PlaceCoordinates(0.0, 179.0), PlaceCoordinates(0.0, -179.0),
+            PlaceCoordinates(1.0, -179.0), PlaceCoordinates(1.0, 179.0),
+        )
+        val amArea = OfflineGeodesy.polygonAreaMeters2(antimeridian)!!
+        val expectedAm = 6_371_008.8 * 6_371_008.8 * Math.toRadians(2.0) * Math.sin(Math.toRadians(1.0))
+        assertEquals("antimeridian short arc", expectedAm, amArea, expectedAm * 0.01)
+
+        // Fewer than three points: no fabricated area.
+        assertNull(OfflineGeodesy.polygonAreaMeters2(rect.take(2)))
+        assertNull(OfflineGeodesy.polygonAreaMeters2(emptyList()))
+    }
+
     @Test fun measureChainMatchesSumOfLegsForThreePoints() {
         // Map measure ruler scenario (ЭТАП016 §11): tap-added waypoints chain
         val a = PlaceCoordinates(64.7333, 177.5000)
