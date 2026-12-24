@@ -321,7 +321,7 @@
    "Reject a late or repeated WebP VP8X header",
    "Record CI evidence for the WebP header candidate"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "PARTIAL_INTEGRATED (export cancellation E1 adopted 2026-12-23; parallel-evolved ExportImageFormat kept ours)"
  },
  {
   "branch": "development/webp-canvas-20261216",
@@ -411,7 +411,7 @@
    "fix(backup): require a confirmed plan write before reporting restore and applying planner sidecars",
    "docs(backup): record verified planner write rejection and unchanged guards"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "ALREADY_INTEGRATED (verified 2026-12-23: readback verifiers+tests present; our versions newer: cancellation checks)"
  },
  {
   "branch": "development/restore-cancel-batch-20261216",

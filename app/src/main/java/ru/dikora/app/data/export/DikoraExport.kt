@@ -9,6 +9,7 @@ import java.util.Locale
 import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
 import org.json.JSONArray
+import org.json.JSONException
 import org.json.JSONObject
 
 /** One explicitly selected local record and only its attachments. */
@@ -164,7 +165,7 @@ object DikoraExportFormat {
             require(!references.containsKey(path)) { "Путь фотографии повторяется в record.json." }
             references[path] = mime
         }
-        val root = try { JSONObject(record.json) } catch (error: Exception) {
+        val root = try { JSONObject(record.json) } catch (error: JSONException) {
             throw IllegalArgumentException("record.json имеет неверный формат.", error)
         }
         when (record.module) {
