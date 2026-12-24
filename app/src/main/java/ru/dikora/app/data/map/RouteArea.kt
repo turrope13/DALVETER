@@ -18,9 +18,10 @@ fun measureRouteArea(stops: List<RouteStop>, closed: Boolean, checkCancellation:
     fun unavailable(reason: RouteAreaResult.Reason) = RouteAreaResult.Unavailable(reason)
     if (!closed) return unavailable(RouteAreaResult.Reason.OPEN)
     if (stops.size !in 3..501) return unavailable(RouteAreaResult.Reason.POINT_COUNT)
-    if (stops.any { it.id.isBlank() } || stops.map { it.id }.distinct().size != stops.size)
+    val snapshot = stops.toList()
+    if (snapshot.any { it.id.isBlank() } || snapshot.map { it.id }.distinct().size != snapshot.size)
         return unavailable(RouteAreaResult.Reason.INVALID_POINT)
-    val all = stops.map { stop -> stop.coordinates?.takeIf { CoordinateValidator.isValid(it.latitude, it.longitude) }
+    val all = snapshot.map { stop -> stop.coordinates?.takeIf { CoordinateValidator.isValid(it.latitude, it.longitude) }
         ?: return unavailable(RouteAreaResult.Reason.INVALID_POINT) }
     fun same(a: PlaceCoordinates, b: PlaceCoordinates) = OfflineGeodesy.leg(a, b)!!.meters < 0.01
     val points = if (same(all.first(), all.last())) all.dropLast(1) else all
@@ -52,6 +53,7 @@ fun measureRouteArea(stops: List<RouteStop>, closed: Boolean, checkCancellation:
             (previous.x-a.x)*(b.x-a.x)+(previous.y-a.y)*(b.y-a.y) > 0.0)
             return unavailable(RouteAreaResult.Reason.SELF_INTERSECTION)
         for (j in i+1 until n) {
+            checkCancellation()
             val after = (j+1)%n
             if (next == j || after == i) continue
             if (intersects(a, b, projected[j], projected[after]))
