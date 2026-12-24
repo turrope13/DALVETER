@@ -1742,7 +1742,9 @@
       "docs(gps): save exact personal GPX handoff evidence [skip ci]"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "7ae682455"
+    "group_mb": "7ae682455",
+    "status": "ALREADY_INTEGRATED (1acbff670: PersonalTrackExportReceiptUiTest present)",
+    "verified_sha": "bc75c511c651"
   },
   {
     "branch": "development/lab-agent-queue-admission-20261217",
@@ -1853,7 +1855,9 @@
       "[skip ci] map: report attached bundled Layers source separately"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "050aa6076"
+    "group_mb": "050aa6076",
+    "status": "ALREADY_INTEGRATED (ca623ac5e: BundledLayersAttachedSourceUiTest present — same test used in §8 series)",
+    "verified_sha": "bc75c511c651"
   },
   {
     "branch": "petro/weather-pilot-zone-unverified-20261221",
@@ -1868,7 +1872,9 @@
       "fix(weather): show timezone-aware labels only in the existing MET city pilot [skip ci]"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "050aa6076"
+    "group_mb": "050aa6076",
+    "status": "ALREADY_INTEGRATED (cec90c5a6: WeatherPilotTimeLabels.kt + WeatherPilotTimeLabelsTest present)",
+    "verified_sha": "bc75c511c651"
   },
   {
     "branch": "petro/weather-warning-ui-unverified-20261221",
@@ -1945,7 +1951,9 @@
       "Record repeated-hour weather forecast regression verification"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "c19d4c42a"
+    "group_mb": "c19d4c42a",
+    "status": "ALREADY_INTEGRATED (0c419dc73: WeatherForecastTimeLabelTest present; label disambiguation in WeatherScreen)",
+    "verified_sha": "bc75c511c651"
   },
   {
     "branch": "release-prep/official-mapsforge-regional-proof-20261217",
@@ -2121,7 +2129,9 @@
       "Accept pasted Unicode coordinate separators in offline search"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "778055280"
+    "group_mb": "778055280",
+    "status": "ALREADY_INTEGRATED (SPACE=[\\s\\p{Zs}]×3 in OfflineSearch.kt; NBSP test cases at OfflineSearchTest:43-52)",
+    "verified_sha": "bc75c511c651"
   },
   {
     "branch": "development/navigation-back-android-20261216",
