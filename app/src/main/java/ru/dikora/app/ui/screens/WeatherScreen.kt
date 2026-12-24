@@ -9,6 +9,7 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -71,7 +72,10 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -586,6 +590,7 @@ fun WeatherScreen(
                             val status = result.forecast.status(forecastClock)
                             StatusCard(status, forecastStatusDetail(result, status, forecastClock))
                             val points = if (selectedSection == WeatherSection.HOURLY) result.forecast.hourly else result.forecast.daily
+                            WeatherTemperatureChart(points)
                             var pageIndex by remember(selectedSection, result.forecast) { mutableIntStateOf(0) }
                             val page = remember(points, pageIndex) { forecastPage(points, pageIndex) }
                             if (page.total == 0) Text("Для выбранного периода нет значений от источника.", modifier = Modifier.padding(top = 8.dp))
@@ -1023,6 +1028,52 @@ private fun WeatherMetricRow(icon: Int, label: String) {
             }
         } else DalveterAssetIcon(icon, Modifier.size(24.dp), tint = MaterialTheme.colorScheme.primary)
         Text(label, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+    }
+}
+
+@Composable
+private fun WeatherTemperatureChart(points: List<ru.dikora.app.data.weather.WeatherForecastPoint>) {
+    val series = remember(points) {
+        points.mapNotNull { point ->
+            val t = point.temperatureC ?: return@mapNotNull null
+            point.time?.toEpochMilli()?.let { it to t }
+        }
+    }
+    if (series.size < 2) return
+    val temps = series.map { it.second }
+    val minTemp = temps.min()
+    val maxTemp = temps.max()
+    val range = (maxTemp - minTemp).coerceAtLeast(1.0)
+    val color = MaterialTheme.colorScheme.primary
+    val background = MaterialTheme.colorScheme.surfaceVariant
+    Card(
+        Modifier.fillMaxWidth().padding(vertical = 4.dp),
+        shape = DikoraTokens.cardRadius,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+    ) {
+        Column(Modifier.padding(12.dp)) {
+            Text("Температура", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Canvas(Modifier.fillMaxWidth().height(96.dp).padding(top = 6.dp)) {
+                drawRect(background)
+                val left = 8.dp.toPx()
+                val usableWidth = size.width - left * 2
+                val usableHeight = size.height - 12.dp.toPx()
+                val path = Path()
+                series.forEachIndexed { index, (millis, temperature) ->
+                    val fraction = ((millis - series.first().first).toDouble() /
+                        (series.last().first - series.first().first).coerceAtLeast(1L).toDouble()).toFloat().coerceIn(0f, 1f)
+                    val x = left + usableWidth * fraction
+                    val y = 6.dp.toPx() + usableHeight * (1f - ((temperature - minTemp) / range).toFloat())
+                    if (index == 0) path.moveTo(x, y) else path.lineTo(x, y)
+                }
+                drawPath(path, color = color, style = Stroke(width = 3.dp.toPx(), cap = StrokeCap.Round))
+            }
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                Text("мин ${"%.1f".format(minTemp)}°C", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("макс ${"%.1f".format(maxTemp)}°C", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Text("График по данным источника; пропуски не восполняются.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
     }
 }
 

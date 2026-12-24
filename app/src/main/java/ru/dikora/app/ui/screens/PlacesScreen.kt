@@ -693,18 +693,27 @@ fun PlacesScreen(
                                 }
                             },
                             measureActive = measureActive,
-                            measureSummary = if (measurePoints.size < 2) {
-                                "Измерение: коснитесь карты, чтобы добавить точки"
-                            } else {
-                                val total = OfflineGeodesy.waypointDistance(measurePoints)
-                                "Измерение: ${measurePoints.size} точек · " +
-                                    (total?.let { formatMapDistance(it) } ?: "—")
+                            measureSummary = when {
+                                measurePoints.size < 2 -> "Измерение: коснитесь карты, чтобы добавить точки"
+                                else -> {
+                                    val total = OfflineGeodesy.waypointDistance(measurePoints)
+                                    val lastSegment = if (measurePoints.size >= 2) {
+                                        OfflineGeodesy.leg(
+                                            measurePoints[measurePoints.size - 2],
+                                            measurePoints[measurePoints.size - 1],
+                                        )?.meters
+                                    } else null
+                                    "Измерение: ${measurePoints.size} точек · " +
+                                        (total?.let { formatMapDistance(it) } ?: "—") +
+                                        (lastSegment?.let { " · последний ${formatMapDistance(it)}" } ?: "")
+                                }
                             },
                             onMeasureToggle = {
                                 measureActive = !measureActive
                                 if (!measureActive) measurePoints = emptyList()
                             },
                             onMeasureClear = { measurePoints = emptyList() },
+                            onMeasureUndo = { measurePoints = measurePoints.dropLast(1) },
                         ) {
                             when {
                                 isLoadingPlaces || loadResult == null -> DikoraLoadingState(label = "Подготавливаем сохранённые точки")
@@ -1997,6 +2006,7 @@ internal fun MapViewportPanel(
     measureSummary: String = "",
     onMeasureToggle: () -> Unit = {},
     onMeasureClear: () -> Unit = {},
+    onMeasureUndo: () -> Unit = {},
     content: @Composable () -> Unit,
 ) {
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -2039,6 +2049,7 @@ internal fun MapViewportPanel(
                     color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.weight(1f),
                 )
+                TextButton(onClick = onMeasureUndo) { Text("− точка") }
                 TextButton(onClick = onMeasureClear) { Text("Сбросить") }
             }
         }
