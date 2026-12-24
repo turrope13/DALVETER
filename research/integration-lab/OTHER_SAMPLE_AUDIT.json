@@ -1,0 +1,140 @@
+{
+  "date": "2026-12-24",
+  "method": "random sample seed=42; merge-base tree diff + blob compare vs HEAD",
+  "sample_size": 22,
+  "with_uniq_content": 18,
+  "results": [
+    {
+      "branch": "pr/105",
+      "integration": "ALREADY_INTEGRATED",
+      "files_changed": 4,
+      "uniq_vs_head": 4
+    },
+    {
+      "branch": "pr/381",
+      "integration": "ALREADY_INTEGRATED",
+      "files_changed": 5,
+      "uniq_vs_head": 5
+    },
+    {
+      "branch": "pr/428",
+      "integration": "ALREADY_INTEGRATED",
+      "files_changed": 4,
+      "uniq_vs_head": 4
+    },
+    {
+      "branch": "pr/57",
+      "integration": "ALREADY_INTEGRATED",
+      "files_changed": 15,
+      "uniq_vs_head": 15
+    },
+    {
+      "branch": "pr/297",
+      "integration": "ALREADY_INTEGRATED",
+      "files_changed": 3,
+      "uniq_vs_head": 3
+    },
+    {
+      "branch": "pr/310",
+      "integration": "ALREADY_INTEGRATED",
+      "files_changed": 4,
+      "uniq_vs_head": 4
+    },
+    {
+      "branch": "pr/324",
+      "integration": "ALREADY_INTEGRATED",
+      "files_changed": 4,
+      "uniq_vs_head": 4
+    },
+    {
+      "branch": "pr/365",
+      "integration": "ALREADY_INTEGRATED",
+      "files_changed": 5,
+      "uniq_vs_head": 5
+    },
+    {
+      "branch": "validation/parallel-product-candidate-058-20261218",
+      "integration": "ALREADY_INTEGRATED",
+      "files_changed": 0,
+      "uniq_vs_head": 0
+    },
+    {
+      "branch": "validation/dot-android-offline-map-smoke-20261217",
+      "integration": "ALREADY_INTEGRATED",
+      "files_changed": 6,
+      "uniq_vs_head": 6
+    },
+    {
+      "branch": "validation/parallel-product-candidate-063-20261218",
+      "integration": "ALREADY_INTEGRATED",
+      "files_changed": 0,
+      "uniq_vs_head": 0
+    },
+    {
+      "branch": "validation/dot-historical-writer-proof-20261216",
+      "integration": "ALREADY_INTEGRATED",
+      "files_changed": 3,
+      "uniq_vs_head": 3
+    },
+    {
+      "branch": "validation/overnight-safety-field-route-owner-20261217",
+      "integration": "ALREADY_INTEGRATED",
+      "files_changed": 0,
+      "uniq_vs_head": 0
+    },
+    {
+      "branch": "validation/emulator-068-safety-entry-20261218",
+      "integration": "ALREADY_INTEGRATED",
+      "files_changed": 7,
+      "uniq_vs_head": 7
+    },
+    {
+      "branch": "validation/journal-restart-068-ephemeral-20261218",
+      "integration": "ALREADY_INTEGRATED",
+      "files_changed": 3,
+      "uniq_vs_head": 3
+    },
+    {
+      "branch": "validation/parallel-product-candidate-061-20261218",
+      "integration": "ALREADY_INTEGRATED",
+      "files_changed": 0,
+      "uniq_vs_head": 0
+    },
+    {
+      "branch": "dot/backup-export-cancel-ux-066-20261218",
+      "integration": "ALREADY_INTEGRATED",
+      "files_changed": 4,
+      "uniq_vs_head": 4
+    },
+    {
+      "branch": "dot/backup-reviewed-export-picker-065-20261218",
+      "integration": "ALREADY_INTEGRATED",
+      "files_changed": 5,
+      "uniq_vs_head": 5
+    },
+    {
+      "branch": "lab/studio-memory-preflight-runtime-20261217",
+      "integration": "ALREADY_INTEGRATED",
+      "files_changed": 34,
+      "uniq_vs_head": 34
+    },
+    {
+      "branch": "lab/cloud-super-lab",
+      "integration": "ALREADY_INTEGRATED",
+      "files_changed": 28,
+      "uniq_vs_head": 28
+    },
+    {
+      "branch": "verification/dot-m5-bundled-map-cache-0bce43a9",
+      "integration": "ALREADY_INTEGRATED",
+      "files_changed": 39,
+      "uniq_vs_head": 39
+    },
+    {
+      "branch": "lab/studio-memory-admission-20261217",
+      "integration": "ALREADY_INTEGRATED",
+      "files_changed": 31,
+      "uniq_vs_head": 31
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "date": "2026-12-24",
+  "method": "fixed: cat-file existence + blob compare + commit-date direction (seed 42)",
+  "totals": {
+    "missing_in_head": 163,
+    "identical": 15,
+    "theirs_older": 24,
+    "theirs_newer": 2
+  },
+  "detail": [
+    {
+      "branch": "pr/105",
+      "missing_in_head": 4
+    },
+    {
+      "branch": "pr/381",
+      "missing_in_head": 2,
+      "identical": 2,
+      "theirs_older": 1
+    },
+    {
+      "branch": "pr/428",
+      "missing_in_head": 1,
+      "theirs_older": 1,
+      "identical": 2
+    },
+    {
+      "branch": "pr/57",
+      "theirs_older": 9,
+      "identical": 3,
+      "missing_in_head": 2,
+      "theirs_newer": 1
+    },
+    {
+      "branch": "pr/297",
+      "theirs_older": 2,
+      "missing_in_head": 1
+    },
+    {
+      "branch": "pr/310",
+      "missing_in_head": 2,
+      "theirs_older": 1,
+      "identical": 1
+    },
+    {
+      "branch": "pr/324",
+      "missing_in_head": 2,
+      "theirs_older": 1,
+      "identical": 1
+    },
+    {
+      "branch": "pr/365",
+      "missing_in_head": 2,
+      "identical": 2,
+      "theirs_older": 1
+    },
+    {
+      "branch": "validation/parallel-product-candidate-058-20261218"
+    },
+    {
+      "branch": "validation/dot-android-offline-map-smoke-20261217",
+      "missing_in_head": 4,
+      "theirs_older": 1,
+      "theirs_newer": 1
+    },
+    {
+      "branch": "validation/parallel-product-candidate-063-20261218"
+    },
+    {
+      "branch": "validation/dot-historical-writer-proof-20261216",
+      "missing_in_head": 3
+    },
+    {
+      "branch": "validation/overnight-safety-field-route-owner-20261217"
+    },
+    {
+      "branch": "validation/emulator-068-safety-entry-20261218",
+      "missing_in_head": 7
+    },
+    {
+      "branch": "validation/journal-restart-068-ephemeral-20261218",
+      "missing_in_head": 3
+    },
+    {
+      "branch": "validation/parallel-product-candidate-061-20261218"
+    },
+    {
+      "branch": "dot/backup-export-cancel-ux-066-20261218",
+      "missing_in_head": 2,
+      "theirs_older": 1,
+      "identical": 1
+    },
+    {
+      "branch": "dot/backup-reviewed-export-picker-065-20261218",
+      "missing_in_head": 2,
+      "theirs_older": 1,
+      "identical": 2
+    },
+    {
+      "branch": "lab/studio-memory-preflight-runtime-20261217",
+      "missing_in_head": 33,
+      "theirs_older": 1
+    },
+    {
+      "branch": "lab/cloud-super-lab",
+      "missing_in_head": 27,
+      "theirs_older": 1
+    },
+    {
+      "branch": "verification/dot-m5-bundled-map-cache-0bce43a9",
+      "theirs_older": 2,
+      "identical": 1,
+      "missing_in_head": 36
+    },
+    {
+      "branch": "lab/studio-memory-admission-20261217",
+      "missing_in_head": 30,
+      "theirs_older": 1
+    }
+  ]
+}
