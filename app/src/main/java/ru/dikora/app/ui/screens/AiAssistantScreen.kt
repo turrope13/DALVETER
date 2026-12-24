@@ -896,8 +896,13 @@ private fun AiProviderSettingsDialog(
                             val res = modelMgr.importModelFromUri(
                                 context.contentResolver,
                                 uri,
-                                ru.dikora.app.data.ai.AiModelRegistry.QWEN_2_5_0_5B
-                            )
+                                ru.dikora.app.data.ai.AiModelRegistry.QWEN_2_5_0_5B,
+                            ) { copiedBytes, totalBytes ->
+                                if (totalBytes > 0) {
+                                    val pct = (copiedBytes * 100 / totalBytes).toInt()
+                                    importMessage = "Копирование и проверка GGUF… $pct% (${copiedBytes / (1024 * 1024)} из ${totalBytes / (1024 * 1024)} МБ)"
+                                }
+                            }
                             importMessage = if (res.isSuccess) {
                                 "✓ Модель Qwen2.5 успешно импортирована и верифицирована!"
                             } else {

@@ -358,7 +358,11 @@ def check_compose_scope(files: list[str]) -> None:
         composable_fns = {name for node, name in fns if _is_composable_annotated(node)}
         plain_fns = [(node, name) for node, name in fns if name not in composable_fns]
         # Imported and file-declared types are constructors/classes, not composable calls.
-        classish = set()
+        classish = {
+            "Regex", "String", "Char", "Byte", "Short", "Int", "Long", "Float", "Double",
+            "Boolean", "List", "MutableList", "Map", "MutableMap", "Set", "MutableSet",
+            "Pair", "Triple", "ArrayList", "HashMap", "HashSet", "BigDecimal", "BigInteger",
+        }
         for node in tree.root_node.children:
             if node.type == "import" and node.text:
                 classish.add(node.text.decode("utf-8", "replace").rsplit(".", 1)[-1])

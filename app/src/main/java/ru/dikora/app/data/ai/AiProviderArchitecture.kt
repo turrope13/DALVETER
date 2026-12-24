@@ -391,7 +391,8 @@ class AiModelManager(private val context: Context) {
     suspend fun importModelFromUri(
         contentResolver: ContentResolver,
         uri: Uri,
-        metadata: AiModelMetadata
+        metadata: AiModelMetadata,
+        onProgress: (copiedBytes: Long, totalBytes: Long) -> Unit = { _, _ -> }
     ): Result<File> = withContext(Dispatchers.IO) {
         val restoreLease = LocalRestoreWriteBarrier.instance.tryWriter() ?: return@withContext Result.failure(IllegalStateException("Операция временно заблокирована."))
         try {
@@ -425,6 +426,9 @@ class AiModelManager(private val context: Context) {
                                 if (copied > metadata.downloadSizeBytes) throw ModelCorruptedException("Размер импортируемого файла превышает ожидаемый.")
                                 output.write(buffer, 0, read)
                                 digest.update(buffer, 0, read)
+                                if (copied % (4L * 1024 * 1024) < read) {
+                                    onProgress(copied, metadata.downloadSizeBytes)
+                                }
                             }
                             output.fd.sync()
                         }
