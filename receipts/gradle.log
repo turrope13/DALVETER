@@ -1,0 +1,1080 @@
+
+Welcome to Gradle 8.9!
+
+Here are the highlights of this release:
+ - Enhanced Error and Warning Messages
+ - IDE Integration Improvements
+ - Daemon JVM Information
+
+For more details see https://docs.gradle.org/8.9/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.9/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:generateDebugBuildConfig
+> Task :app:checkDebugAarMetadata
+> Task :app:generateDebugResValues
+> Task :app:mapDebugSourceSetPaths
+> Task :app:generateDebugResources
+> Task :app:mergeDebugResources
+> Task :app:packageDebugResources
+> Task :app:parseDebugLocalResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :app:processDebugManifestForPackage
+> Task :app:processDebugResources
+> Task :app:kspDebugKotlin
+> Task :app:compileDebugKotlin
+w: file:///home/runner/work/DALVETER/DALVETER/app/src/main/java/ru/dikora/app/data/map/NearbySavedPlaces.kt:52:54 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'ru.dikora.app.data.map.NearbySavedPlace?'.
+w: file:///home/runner/work/DALVETER/DALVETER/app/src/main/java/ru/dikora/app/data/map/NearbySavedPlaces.kt:54:66 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'ru.dikora.app.data.map.NearbySavedPlace?'.
+
+> Task :app:javaPreCompileDebug
+> Task :app:compileDebugJavaWithJavac
+> Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:bundleDebugClassesToCompileJar
+> Task :app:kspDebugUnitTestKotlin
+> Task :app:compileDebugUnitTestKotlin
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileDebugUnitTest
+> Task :app:compileDebugUnitTestJavaWithJavac
+> Task :app:mergeDebugShaders
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets
+> Task :app:packageDebugUnitTestForUnitTest
+> Task :app:generateDebugUnitTestConfig
+> Task :app:processDebugJavaRes
+> Task :app:processDebugUnitTestJavaRes
+
+> Task :app:testDebugUnitTest
+
+DalveterLaunchTest STANDARD_ERROR
+    [Robolectric] WARN: Android SDK 36 requires Java 21 (have Java 17). Tests won't be run on SDK 36 unless explicitly requested.
+
+DalveterLaunchTest > screenshotEncyclopedia STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+DalveterLaunchTest > screenshotJournal STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+DalveterLaunchTest > screenshotWeatherHourly STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+DalveterLaunchTest > allDestinationsAndBackStack STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+DalveterLaunchTest > homeMenuOpensOnTapAndBackReturnsToHome STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+DalveterLaunchTest > startupProfileAndReturn STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+DalveterLaunchTest > screenshotGear STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+DalveterLaunchTest > screenshotPlacesMeasurePoints STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+DalveterLaunchTest > screenshotPlacesMeasureMode STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+DalveterLaunchTest > screenshotWeather STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+DalveterLaunchTest > screenshotPlaces STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+DalveterLaunchTest > screenshotSettings STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+DalveterLaunchTest > homeMenuShowsGroupedNavigationToolsAndSystemSections STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+VisualInspectionTest > galleryThumbnailsExposeDistinctActionsAndOpenSelectedPhoto STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+VisualInspectionTest > ioCompletionResumesCompositionOnUiThread STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+VisualInspectionTest > gear STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+VisualInspectionTest > lynx STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+VisualInspectionTest > mushroom STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+AiManagerColdReceiptTest STANDARD_ERROR
+    [Robolectric] WARN: Android SDK 36 requires Java 21 (have Java 17). Tests won't be run on SDK 36 unless explicitly requested.
+
+RealQwenInferenceTest > testRealQwenInferenceExecutionOrBlocked STANDARD_ERROR
+    BLOCKED: Real GGUF model file 'qwen2.5-0.5b-instruct-q4_k_m.gguf' (491400032 bytes) is not present in this test environment. In accordance with user constraints, the 491MB model is not bundled in git repository or base APK. Model must be downloaded via AiModelDownloadManager or provided via DIKORA_GGUF_PATH.
+
+BackupPlannerWriteReceiptTest STANDARD_ERROR
+    [Robolectric] WARN: Android SDK 36 requires Java 21 (have Java 17). Tests won't be run on SDK 36 unless explicitly requested.
+
+CommunityStorageCancellationTest STANDARD_ERROR
+    [Robolectric] WARN: Android SDK 36 requires Java 21 (have Java 17). Tests won't be run on SDK 36 unless explicitly requested.
+
+GearMaintenanceRetryTest STANDARD_ERROR
+    [Robolectric] WARN: Android SDK 36 requires Java 21 (have Java 17). Tests won't be run on SDK 36 unless explicitly requested.
+
+KnowledgeCollectionNormalizationWorkTest > repeatedFullMissesDoNotRenormalizeAlreadyVisitedFieldsAtCollectionLimit STANDARD_OUT
+    FIELD_NORMALIZATIONS first=1503 repeats=0 rows=500
+
+KnowledgePhotoMetadataTest STANDARD_ERROR
+    [Robolectric] WARN: Android SDK 36 requires Java 21 (have Java 17). Tests won't be run on SDK 36 unless explicitly requested.
+
+KnowledgeRepositoryTest > syntheticCatalogSizesSupportCombinedSearch STANDARD_OUT
+    KNOWLEDGE: 1000 записей, 2 мс
+    KNOWLEDGE: 5000 записей, 6 мс
+    KNOWLEDGE: 10000 записей, 15 мс
+
+RouteImportTest STANDARD_ERROR
+    [Robolectric] WARN: Android SDK 36 requires Java 21 (have Java 17). Tests won't be run on SDK 36 unless explicitly requested.
+
+PlannerReadinessTest > inventoryIsScannedLinearlyRegardlessOfCatalogSize STANDARD_OUT
+    Planner inventory reads: [(128, 256), (1024, 2048)]
+
+WeatherDataIntegrityTest STANDARD_ERROR
+    [Robolectric] WARN: Android SDK 36 requires Java 21 (have Java 17). Tests won't be run on SDK 36 unless explicitly requested.
+
+AiAssistantDraftUiTest > offlineGuidePreservesDraftAndCreatesNoHistory STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+AiAssistantDraftUiTest > reviewedRussianFishingQuestionUsesOfflineGuideWithSourcesWithoutModelPreflight STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+AiAssistantDraftUiTest > anInFlightInsightDropsResultsWhenModuleAccessIsRevoked STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+AiAssistantDraftUiTest > keepsDraftWhenConversationHasReachedItsLimit STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+AiAssistantDraftUiTest > consentTogglesExposeTheirNamesAndStillRequireSave STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+AiAssistantDraftUiTest > offlineGuideRejectsUnsupportedAdviceAndPersistsBothReplies STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+AiAssistantDraftUiTest > staleEncyclopediaReplyCannotCommitAfterAnotherWriterResetsTheConversation STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+AiAssistantDraftUiTest > onlyAUserQuestionCanBeReusedAndReuseNeverSubmitsOrReplacesADraft STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+AiAssistantDraftUiTest > inFlightReplyCannotCommitAfterOnlyPermissionsChange STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+AiAssistantDraftUiTest > sendsDraftFromShortScreenAtDoubleFontScale STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+AiAssistantDraftUiTest > localModelDeletionReportsRefusalAndCanBeRetried STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+AiAssistantDraftUiTest > staleModuleEditDoesNotRestoreAnotherModuleJustRevoked STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+AiAssistantDraftUiTest > localConsentEditDoesNotRestoreCloudConsentRevokedWhilePrivacyDialogWasOpen STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+AiAssistantDraftUiTest > wifiEditDoesNotRestoreLocalConsentRevokedWhileProviderDialogWasOpen STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+AiAssistantDraftUiTest > restoresSeparateDraftsAndClearsOnlyTheSentDraft STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+AppProductFlowsUiTest > mainActivityLaunchesSuccessfullyAndHostsTabs STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+BackupExportInterruptedUiTest > actualPickerCancellationKeepsExistingCancellationMessageAndAllowsExplicitRetry STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+BackupExportInterruptedUiTest > previousReviewedPlanCanBeResumedAndPickerCancelledAgain STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+BackupExportInterruptedUiTest > acceptedDestinationAfterRestorationIsNotLabelledCancelledOrAutomaticallyWritten STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+BackupPreviewPickerUiTest > blockedPickerReportsPolicyRejectionWithoutFabricatingNewReport STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+BackupPreviewPickerUiTest > restoreUnavailablePublishesNoActionWhileReadOnlyVerificationWorks STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+BackupPreviewPickerUiTest > cancellingPickerDoesNotDiscardPreviousReadOnlyArchiveReport STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+BackupPreviewPickerUiTest > missingPickerPreservesAndLabelsPreviousResultAndCanRetry STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+BackupValidationPreviewUiTest > acceptedPartialArchiveStillShowsObservedCountsWarningsAndBlockedRestore STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+BackupValidationPreviewUiTest > unsupportedReaderShowsStoppingReasonWithoutClaimingChecksCompletedOrCountsZero STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+BackupValidationPreviewUiTest > rejectedArchiveShowsReasonAndBlockWithoutUnobservedZeroOrCompletedChecks STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+BundledLayersAttachedSourceUiTest > layersReportsAttachedAnadyrInsteadOfParentCatalogPrompt STANDARD_ERROR
+    Invalid ID 0x00000000.
+    Dec 24, 2026 9:45:59 PM org.mapsforge.map.android.util.AndroidUtil createExternalStorageTileCache
+    INFO: TILECACHE INMEMORY SIZE: 35
+
+BundledLayersAttachedSourceUiTest > layersReportsAttachedAnadyrInsteadOfParentCatalogPrompt STANDARD_OUT
+    DV_BUNDLED_LAYERS_ATTACHED_SOURCE_V2 outcome=PASS_CURRENT_SOURCE mounted_before=1 mounted_after_same=1 current_row=1 exact_current=1 anadyr=1 osm_credit=1 exact_parent_import=0 network_unchanged=1 catalog_unchanged=1
+
+BundledLayersAttachedSourceUiTest > layersReportsAttachedAnadyrInsteadOfParentCatalogPrompt STANDARD_ERROR
+    Dec 24, 2026 9:46:00 PM org.mapsforge.map.layer.renderer.DatabaseRenderer executeJob
+    WARNING: java.lang.InterruptedException
+    Dec 24, 2026 9:46:00 PM org.mapsforge.map.layer.renderer.DatabaseRenderer executeJob
+    WARNING: java.lang.InterruptedException
+    Dec 24, 2026 9:46:00 PM org.mapsforge.map.layer.renderer.DatabaseRenderer executeJob
+    WARNING: java.lang.InterruptedException
+    Dec 24, 2026 9:46:00 PM org.mapsforge.map.layer.renderer.DatabaseRenderer executeJob
+    WARNING: java.lang.InterruptedException
+    Dec 24, 2026 9:46:00 PM org.mapsforge.map.layer.renderer.DatabaseRenderer executeJob
+    WARNING: java.lang.InterruptedException
+
+CommunityBackgroundSaveClaimsUiTest > definitelyRejectedReadyMarkKeepsSavedDraftUnprepared STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+CommunityBackgroundSaveClaimsUiTest > uncertainAutosaveDoesNotClaimDraftWasNotSaved STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+CommunityBackgroundSaveClaimsUiTest > uncertainReadyMarkDoesNotClaimPreparationFailed STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+CommunityBackgroundSaveClaimsUiTest > definitelyRejectedAutosaveKeepsOldTitleAndDisplaysNotSaved STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+CommunityDraftSaveClaimUiTest > definiteRejectionKeepsExistingDraftAndShowsNotSaved STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+CommunityDraftSaveClaimUiTest > unconfirmedWriteThatReachedStorageDoesNotClaimOriginalWasUnchanged STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+CommunityReadyDraftsUiTest > preparedTabShowsLocalPreparedItemFromDefaultDraftsSelection STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+CommunityReadyDraftsUiTest > resetInPreparedTabDoesNotChangeDraftsAllStatusSelectionAtNarrowWidth STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+CommunityTextEditorRecoveryUiTest > editorWithInFlightOrCommittedMediaDoesNotRestoreAnIncompleteTextSession STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+CommunityTextEditorRecoveryUiTest > afterRejectedWriteRestorationKeepsTextButDoesNotResubmitAndCannotOverwriteNewer STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+DalveterLayoutMatrixTest > homeDark STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+DalveterLayoutMatrixTest > fieldLight STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+DalveterLayoutMatrixTest > fieldDark STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+DalveterLayoutMatrixTest > homeLight STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+DikoraBottomNavigationTest > showsFiveDestinationsAndSelectsKnowledgeOverUnderlyingMap STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+DikoraBottomNavigationTest > compactNavigationKeepsAccessibleTabNamesAndSelection STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+FishingSourcesSettingsUiTest > settingsFallbackOpensOnlyAfterTappingAnOfficialLink STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+FishingSourcesSettingsUiTest > noFishingReferenceOnWelcome STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+GearComparisonIssuesUiTest > comparisonShowsNamedCombinedCauseAndAccessibleRecoveryAtDoubleTextSize STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+GearItemCostInputUiTest > oversizedPasteCannotBeSavedAsATruncatedNumber STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+GearItemCostInputUiTest > russianDecimalIsSavedThroughTheRealEditor STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+GearItemCostInputUiTest > negativeAndScientificPasteStayVisibleAndDisableSaving STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+GearItemCostInputUiTest > editingNameDoesNotRoundAnUntouchedStoredPrice STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+GearItemQuantityUiTest > signedAndFractionalPasteRemainsInvalidInsteadOfIncreasingStock STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+GearItemQuantityUiTest > ordinaryPositiveQuantityRemainsEditableAndValid STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+GearItemQuantityUiTest > existingPositiveIntRangeIsNotTruncatedAndOverflowIsRejected STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+GearKitDraftRetentionUiTest > reloadFailureDoesNotDiscardTextSelectedIdsOrOriginalTokenAfterRecreation STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+GearKitInventoryCandidateUiTest > eachCandidateExposesOneNamedCheckboxWithStateAtDoubleTextSize STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+GearKitInventoryCandidateUiTest > filteredCandidateDoesNotHideRepairWhenPositiveStockQuantityChanges STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+GearKitInventoryCandidateUiTest > tappingTheItemLabelSelectsItsInventoryId STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+HomeCurrentOutingNavigationTest STANDARD_ERROR
+    [Robolectric] WARN: Android SDK 36 requires Java 21 (have Java 17). Tests won't be run on SDK 36 unless explicitly requested.
+
+HomeCurrentOutingNavigationTest > currentOutingCardOpensItsDetailNotTheJournalList STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+HomeMeasuredGeometryTest > homeDarkGeometry STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+HomeMeasuredGeometryTest > homeDarkGeometry STANDARD_OUT
+    HOME_GEOMETRY	dark	360x760	100	anchors=48.0x48.0,48.0x48.0	headerGap=244.0	visibleActions=16	clippedOrNested=16	below48Info=2	gapBelow8Info=7	searchGap=0.0	fieldGap=0.0	ownedTextOverlap=0
+    HOME_GEOMETRY	dark	360x760	200	anchors=48.0x48.0,48.0x48.0	headerGap=244.0	visibleActions=13	clippedOrNested=15	below48Info=2	gapBelow8Info=7	searchGap=0.0	fieldGap=0.0	ownedTextOverlap=0
+    HOME_GEOMETRY	dark	760x360	100	anchors=48.0x48.0,48.0x48.0	headerGap=644.0	visibleActions=10	clippedOrNested=17	below48Info=2	gapBelow8Info=4	searchGap=0.0	fieldGap=0.0	ownedTextOverlap=0
+    HOME_GEOMETRY	dark	760x360	200	anchors=48.0x48.0,48.0x48.0	headerGap=644.0	visibleActions=10	clippedOrNested=17	below48Info=2	gapBelow8Info=9	searchGap=0.0	fieldGap=0.0	ownedTextOverlap=0
+
+HomeMeasuredGeometryTest > syntheticComposeFixturesDistinguishOverlapGapAndSmallTarget STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+HomeMeasuredGeometryTest > homeLightGeometry STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+HomeMeasuredGeometryTest > homeLightGeometry STANDARD_OUT
+    HOME_GEOMETRY	light	360x760	100	anchors=48.0x48.0,48.0x48.0	headerGap=244.0	visibleActions=16	clippedOrNested=16	below48Info=2	gapBelow8Info=7	searchGap=0.0	fieldGap=0.0	ownedTextOverlap=0
+    HOME_GEOMETRY	light	360x760	200	anchors=48.0x48.0,48.0x48.0	headerGap=244.0	visibleActions=13	clippedOrNested=15	below48Info=2	gapBelow8Info=7	searchGap=0.0	fieldGap=0.0	ownedTextOverlap=0
+    HOME_GEOMETRY	light	760x360	100	anchors=48.0x48.0,48.0x48.0	headerGap=644.0	visibleActions=10	clippedOrNested=17	below48Info=2	gapBelow8Info=4	searchGap=0.0	fieldGap=0.0	ownedTextOverlap=0
+    HOME_GEOMETRY	light	760x360	200	anchors=48.0x48.0,48.0x48.0	headerGap=644.0	visibleActions=10	clippedOrNested=17	below48Info=2	gapBelow8Info=9	searchGap=0.0	fieldGap=0.0	ownedTextOverlap=0
+
+HomeMeasuredGeometryTest > geometryRejectsHiddenAncestorDifferentGroupAndDecorativeOverlay STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+HomeMyPlansAccessibilityTest > fullUpcomingPlanTitleIsReadableAtDoubleFont STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+HomeMyPlansAccessibilityTest > gateRejectsSingleLineClipEvenWhenSemanticsExposeAllText STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+HomeOfflineShortcutAccessibilityTest > offlineMapsShortcutIsAvailableBeforeToolsAndKeepsNetworkOff STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+HomePrimaryMapCompactUiTest > firstFoldMapCardOpensPlacesWithOneTouchAt200Percent STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+JournalEventDraftStateUiTest > failedWriteThenRecreationPreservesCreateDraftAndExplicitCancelDiscardsIt STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+JournalEventDraftStateUiTest > editingKeepsOriginalBaselineAcrossRecreationAndNeverCarriesDraftToAnotherOuting STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+JournalFinishDraftUiTest > oversizeCommentWarnsAndNeverRestoresATruncatedDraft STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+JournalFinishDraftUiTest > explicitlyCancellingDiscardsPendingCommentWithoutCompletingOuting STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+JournalFinishDraftUiTest > recreationRestoresPendingCommentWithoutCompletingOuting STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+JournalFinishDraftUiTest > earlyCompletionShowsErrorInsideDialogAndRetriesWithSameComment STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+JournalModeTabsAccessibilityTest > twoGroupedJournalTabsAtDoubleFontWithoutDuplicateActions STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+JournalModeTabsAccessibilityTest > twoGroupedJournalTabsAtDefaultFont STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+JournalVisualMatrixTest > emptyDark STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+JournalVisualMatrixTest > pausedLight STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+JournalVisualMatrixTest > emptyLight STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+JournalVisualMatrixTest > activeLight STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+JournalVisualMatrixTest > pausedDark STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+JournalVisualMatrixTest > activeDark STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+KnowledgeQueueRecoveryUiTest > smallQueueStateHolderKeepsFiltersAndAnnouncesFailureAtDoubleTextSize STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+MapSettlementSearchNavigationTest > bottomMapTabOpensAnEditableOfflineSettlementSearchWithoutScrolling STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+OfflineAstronomyDateModeTest > polarUnknownTimeStillHasNoNumericSunriseAndMoonRemainsAvailable STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+OfflineAstronomyDateModeTest > explicitUtcUsesCalendarDateWhileDefaultKeepsSolarDate STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+OfflineAstronomyPanelTest > selectTimezoneAndDate STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+OfflineMapSourceRetryUiTest > selectedOfflineSourceCanBeRetriedWithoutSwitchingOnlineOrMutatingCatalog STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+OfflineOverviewPagerAccessibilityTest > sectionNamesDistinguishControlsAndEachPageChangesIndependentlyAtDoubleFont STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+PlannerChecklistCreationRestoreUiTest > unsavedChecklistTaskReturnsAfterSavedStateRestoreWithoutDuplicates STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+PlannerChecklistRowAccessibilityTest > checklistNamesEachToggleAndPreservesSeparateActionsAtDoubleTextSize STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+PlannerCreationRetryUiTest > creationConflictVisibleAndEditedDraftRemainsOpen STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+PlannerDurationInputUiTest > sevenDigitPasteCannotBecomeAValidShorterDuration STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+PlannerDurationInputUiTest > ordinaryDurationStaysEditableAndValid STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+PlannerDurationInputUiTest > signedAndFractionalPasteCannotBeSavedAsOtherMinutes STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+PlannerGearVisualMatrixTest > plannerLight STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+PlannerGearVisualMatrixTest > plannerLight STANDARD_OUT
+    DALVETER_VISUAL_FRAME	planner-light-portrait-100.png	portrait	360	760	100	22	0	306	da94dedb885be88caaac3e076acb5205be403ce699f38abe7c8d1da1754360b2
+    DALVETER_VISUAL_FRAME	planner-light-landscape-100.png	landscape	760	360	100	12	0	237	bd7017c95eb52d375a4b43d89f0fcd63937e486093c9f06f5805f3f625fb42c5
+    DALVETER_VISUAL_FRAME	planner-light-portrait-200.png	portrait	360	760	200	9	0	331	2c465afa67f546760b45abf6484a86832d42ef86b4c787b5eefaab3c375bff0c
+    DALVETER_VISUAL_FRAME	planner-light-landscape-200.png	landscape	760	360	200	7	0	229	ec18189ef562658187f6837285e7194aa05905debed0fd4e2962f6f991fe4ca4
+
+PlannerGearVisualMatrixTest > gearDark STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+PlannerGearVisualMatrixTest > gearDark STANDARD_OUT
+    DALVETER_VISUAL_FRAME	gear-dark-portrait-100.png	portrait	360	760	100	6	0	151	527216aba5729108cc39287f99f7cc8ed6ebfe6f06bdf176c13ff49079094cde
+    DALVETER_VISUAL_FRAME	gear-dark-landscape-100.png	landscape	760	360	100	6	0	151	a724456305fcdb0ad437040aa25d04bd80319fdfcc4ed74f0505e1b322a336bb
+    DALVETER_VISUAL_FRAME	gear-dark-portrait-200.png	portrait	360	760	200	6	0	243	4d822b7a615491d04b7a9ada45c5c1c10f1dadc874bd4ab9feaf832cf7009194
+    DALVETER_VISUAL_FRAME	gear-dark-landscape-200.png	landscape	760	360	200	6	0	277	3fbc39a2e4bdc73c0d1a12b39dba58023e710bcef44d22b47c36c3a60df4a989
+
+PlannerGearVisualMatrixTest > plannerDark STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+PlannerGearVisualMatrixTest > plannerDark STANDARD_OUT
+    DALVETER_VISUAL_FRAME	planner-dark-portrait-100.png	portrait	360	760	100	22	0	314	023db693bed7bf42acc7245db8178a616dc2f705e16d20368f7a8c613bd2e14e
+    DALVETER_VISUAL_FRAME	planner-dark-landscape-100.png	landscape	760	360	100	12	0	241	1bca273b68214b1def1740d8181fd97ed9a1f1973e9e4ec4d31cc433c2fc82df
+    DALVETER_VISUAL_FRAME	planner-dark-portrait-200.png	portrait	360	760	200	9	0	333	4e15bc7a7c3ba3c89a9e28c36d44d3c16b007e1196412265dcc249cd6dd8f31e
+    DALVETER_VISUAL_FRAME	planner-dark-landscape-200.png	landscape	760	360	200	7	0	241	1644b15cc62b2f556f70ebadfd9acceaa4077f631634705e28395f7bbf445518
+
+PlannerGearVisualMatrixTest > gearLight STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+PlannerGearVisualMatrixTest > gearLight STANDARD_OUT
+    DALVETER_VISUAL_FRAME	gear-light-portrait-100.png	portrait	360	760	100	6	0	152	5f2c6c5ca1d15292b8ae1dc4e9891a026f3a7a77db73cb0fcc1f5a958c13d7ce
+    DALVETER_VISUAL_FRAME	gear-light-landscape-100.png	landscape	760	360	100	6	0	152	0acce6d93a59752bf8cb118f1d5acec5eaa1f634798c602082d59287030ef10b
+    DALVETER_VISUAL_FRAME	gear-light-portrait-200.png	portrait	360	760	200	6	0	241	f0f24ccc67d975cb6507844d5a2d712c1cf6151d471a0bf59de2e07b73641789
+    DALVETER_VISUAL_FRAME	gear-light-landscape-200.png	landscape	760	360	200	6	0	278	339c730f1e108b601bd7996a759cc693fdae47748b60d247eb0fe90670a3ce91
+
+PlannerKitLinkEditorUiTest > unknownCatalogDoesNotPresentLinksAsMissingOrDropThem STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+PlannerKitLinkEditorUiTest > editorCanExplicitlyUnlinkMissingOrAmbiguousKitsWithoutDroppingValidLinks STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+PlannerPlanCardAccessibilityTest > oneNamedOpenTargetKeepsHeroFavoriteAndExportWorkingAtDefaultFont STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+PlannerPlanCardAccessibilityTest > wornGearWarningAndOpenStatusRemainVisibleAtFullMarks STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+PlannerPlanCardAccessibilityTest > noExtraHeroFocusTargetAtDoubleTextSize STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+PlannerPreparationFeedbackUiTest > unknownAndHiddenPlansDoNotLookCompletedAtDoubleTextSize STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+PlannerResourceInputUiTest > invalidDraftExplainsExactFieldsAndCanBeCorrectedAtDoubleTextSize STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+PlannerResourceInputUiTest > editedResourcesSurviveRecreationWithoutSavingUntilExplicitTap STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+PlannerResourceInputUiTest > oversizedParticipantAndReservePasteCannotSilentlyBecomeValid STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+PlannerResourceInputUiTest > russianDecimalAndOrdinaryIntStillReachSaveCallbackUnchanged STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+PlannerResourceInputUiTest > oldDraftDoesNotOverwriteAChangedStoredProfileOnRecreation STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+PlannerResourceInputUiTest > invalidOpenDraftCannotRecreateAsAValidDefault STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+PlannerScopedSaverRestoreUiTest > switchingPlanDuringRegistryRestorationRejectsOldScopedState STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+PlannerScopedSaverRestoreUiTest > samePlanRestoresClearedPlaceTemplateAndOldExpectedRevision STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+PlannerTimeNoopUiTest > confirmingSameMinuteKeepsExactStoredSecondOccurrence STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+PlannerTimeNoopUiTest > editingOnlyTitleKeepsExactStoredFirstOccurrence STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+ProfileDataNoticeAccessibilityTest > disclosedSectionsAreDiscoverableAsHeadingsAtDoubleFont STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+ProfileScreenTest STANDARD_ERROR
+    [Robolectric] WARN: Android SDK 36 requires Java 21 (have Java 17). Tests won't be run on SDK 36 unless explicitly requested.
+
+ProfileScreenTest > backupCenterDisclosesPersonalGpsExclusionBeforeCreateAtLargeFont STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+ProfileScreenTest > backupCenterOpensWithArchiveActionsAndBack STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+ProfileScreenTest > themeRowIsAToggleAndProfileShortcutsHaveDistinctDestinations STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+RouteImportPreviewAccessibilityTest > editorTitlesAreHeadingsAtDoubleFont STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+RouteImportPreviewAccessibilityTest > rejectionAndUnsavedPreviewExposeOnePoliteStatusAtDoubleFont STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+SafetyChecklistEditStateUiTest > failedLocalSaveRestoresEditorAndOriginalBaselineWithoutSubmittingAndCancelDropsDraft STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+SafetyReminderDeniedFlowUiTest > deniedNotificationsDoNotImplyScheduledReminderOrInvalidateActivePlan STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+SafetyReminderForegroundRefreshTest > externalNotificationToggleIsRecheckedOnResumeWithoutReopeningSafetyScreen STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+SafetyTerminalConfirmationUiTest > cancellationIsRecordedOnlyAfterConfirmation STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+SafetyTerminalConfirmationUiTest > dismissingCancellationKeepsPlanActive STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+SafetyTerminalConfirmationUiTest > returnIsRecordedOnlyAfterConfirmation STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+StarterBasemapOverviewUiTest > firstOpenInNativeGraphicsAtSameViewport STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+StarterBasemapOverviewUiTest > firstOpenInNativeGraphicsAtSameViewport STANDARD_OUT
+    MAP-FIXTURE native viewport=480x1050dp
+    MAP-FIXTURE native before-touch toolbar=[748 Rect.fromLTRB(364.0, 17.0, 404.0, 57.0) / Rect.fromLTRB(364.0, 17.0, 404.0, 57.0) SemanticsConfiguration@3cfd3698{ mergeDescendants=true, Role : Button, OnClick : AccessibilityAction(label=null, action=Function0<java.lang.Boolean>), Focused : false, RequestFocus : AccessibilityAction(label=null, action=Function0<java.lang.Boolean>), ContentDescription : [Поиск населённого пункта] }] keyToIndex=[-1] tags=0/0 editable=0
+    MAP-FIXTURE native after-touch-success toolbar=[748 Rect.fromLTRB(364.0, 17.0, 404.0, 57.0) / Rect.fromLTRB(364.0, 17.0, 404.0, 57.0) SemanticsConfiguration@6902a0a3{ mergeDescendants=true, Role : Button, OnClick : AccessibilityAction(label=null, action=Function0<java.lang.Boolean>), Focused : false, RequestFocus : AccessibilityAction(label=null, action=Function0<java.lang.Boolean>), ContentDescription : [Поиск населённого пункта] }] keyToIndex=[1] tags=1/1 editable=1
+
+StarterBasemapOverviewUiTest > firstOpenShowsBundledGeographyWithoutPersistingNetworkOptIn STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+StarterBasemapOverviewUiTest > firstOpenShowsBundledGeographyWithoutPersistingNetworkOptIn STANDARD_OUT
+    MAP-FIXTURE default viewport=480x1050dp
+    MAP-FIXTURE default before-touch toolbar=[13 Rect.fromLTRB(364.0, 25.0, 404.0, 65.0) / Rect.fromLTRB(364.0, 25.0, 404.0, 65.0) SemanticsConfiguration@520a482{ mergeDescendants=true, Role : Button, OnClick : AccessibilityAction(label=null, action=Function0<java.lang.Boolean>), Focused : false, RequestFocus : AccessibilityAction(label=null, action=Function0<java.lang.Boolean>), ContentDescription : [Поиск населённого пункта] }] keyToIndex=[-1] tags=0/0 editable=0
+    MAP-FIXTURE default after-touch-success toolbar=[13 Rect.fromLTRB(364.0, 25.0, 404.0, 65.0) / Rect.fromLTRB(364.0, 25.0, 404.0, 65.0) SemanticsConfiguration@391b3c33{ mergeDescendants=true, Role : Button, OnClick : AccessibilityAction(label=null, action=Function0<java.lang.Boolean>), Focused : false, RequestFocus : AccessibilityAction(label=null, action=Function0<java.lang.Boolean>), ContentDescription : [Поиск населённого пункта] }] keyToIndex=[1] tags=1/1 editable=1
+
+StarterMapRootPointerProbeTest > nativeRootProbe STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+StarterMapRootPointerProbeTest > nativeRootProbe STANDARD_OUT
+    MAP-POINTER mode=native iDown=1 iUp=1 iInsideDown=1 iInsideUp=1 iUntranslated=0 fDown=1 fUp=1 fInsideDown=1 fInsideUp=1 fUntranslated=0 lists=1 searchKey=true query=true catalog=false layers=false
+
+StarterMapRootPointerProbeTest > defaultRootProbe STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+StarterMapRootPointerProbeTest > defaultRootProbe STANDARD_OUT
+    MAP-POINTER mode=default iDown=1 iUp=1 iInsideDown=1 iInsideUp=1 iUntranslated=0 fDown=1 fUp=1 fInsideDown=1 fInsideUp=1 fUntranslated=0 lists=1 searchKey=true query=true catalog=false layers=false
+
+StarterMapTargetPointerProbeTest > defaultTargetProbe STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+StarterMapTargetPointerProbeTest > defaultTargetProbe STANDARD_OUT
+    MAP-TARGET mode=default phase=touch-opened iDown=1 iUp=1 iInsideDown=1 iInsideUp=1 iUntranslated=0 fDown=1 fUp=1 fInsideDown=1 fInsideUp=1 fUntranslated=0 rmDown=1 rmUp=1 rmConsumedDown=1 rmConsumedUp=1 rmConsumedMove=0 rfDown=1 rfUp=1 rfConsumedDown=1 rfConsumedUp=1 rfConsumedMove=0 tiDown=1 tiUp=1 tiConsumedDown=0 tiConsumedUp=0 tiConsumedMove=0 tmDown=1 tmUp=1 tmConsumedDown=1 tmConsumedUp=1 tmConsumedMove=0 tfDown=1 tfUp=1 tfConsumedDown=1 tfConsumedUp=1 tfConsumedMove=0 clicks=1 opened=1 catalogClicks=0 layerClicks=0 searchKey=true query=true catalog=false layers=false
+
+StarterMapTargetPointerProbeTest > nativeTargetProbe STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+StarterMapTargetPointerProbeTest > nativeTargetProbe STANDARD_OUT
+    MAP-TARGET mode=native phase=touch-opened iDown=1 iUp=1 iInsideDown=1 iInsideUp=1 iUntranslated=0 fDown=1 fUp=1 fInsideDown=1 fInsideUp=1 fUntranslated=0 rmDown=1 rmUp=1 rmConsumedDown=1 rmConsumedUp=1 rmConsumedMove=0 rfDown=1 rfUp=1 rfConsumedDown=1 rfConsumedUp=1 rfConsumedMove=0 tiDown=1 tiUp=1 tiConsumedDown=0 tiConsumedUp=0 tiConsumedMove=0 tmDown=1 tmUp=1 tmConsumedDown=1 tmConsumedUp=1 tmConsumedMove=0 tfDown=1 tfUp=1 tfConsumedDown=1 tfConsumedUp=1 tfConsumedMove=0 clicks=1 opened=1 catalogClicks=0 layerClicks=0 searchKey=true query=true catalog=false layers=false
+
+StarterOfflineMapCatalogNavigationTest > starterMapOpensLocalCatalogWithoutEnablingOnlineMaps STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+WeatherAstronomyMapFreshnessTest > solarTimesAreAbsentWhenMapOwnerCannotBeRead STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+WeatherAstronomyMapFreshnessTest > solarTimesDisappearWhenMapCoordinatesMove STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+WeatherCityPilotReadingsUiTest > expiredPilotReadingsPrecedeSourceAndStayReadableWhenDetailsOpenAt200Percent STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+WeatherCityPilotReadingsUiTest > unlistedPilotLabelsCompactDeviceTimeWithoutBorrowingNeighborOffset STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+WeatherCityPilotReadingsUiTest > canonicalPilotShowsCompactCityTimesAcrossMidnightAt200Percent STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+WeatherDiaryLinkPreservationUiTest > editingDoesNotAttachUnlinkedObservationToSelectedMap STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+WeatherDiaryLinkPreservationUiTest > editingDoesNotAttachUnlinkedObservationToSelectedOuting STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+WeatherDiaryLinkPreservationUiTest > newObservationsStillInheritSelectedDefaults STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+WeatherDiaryNumericInputUiTest > malformedPasteNeverWritesAndCorrectedCommaValueSaves STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+WeatherDiaryRangeRecoveryUiTest > invertedDatesExplainNoResultAndSwapPreservesOtherFilters STANDARD_ERROR
+    Invalid ID 0x00000000.
+    Invalid ID 0x00000000.
+    Invalid ID 0x00000000.
+
+WeatherExplicitRecheckUiTest > unconfiguredProviderKeepsCacheButDoesNotOfferRefresh STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+WeatherExplicitRecheckUiTest > coldOpenAndUncachedSelectionWaitForExplicitProviderRequest STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+WeatherExplicitRecheckUiTest > explicitRecheckDoesNotDisappearIntoFreshCacheOrFollowAnotherPlace STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+WeatherExplicitRecheckUiTest > unconfiguredFirstLaunchExplainsNextStepAndKeepsDiaryWithoutRefresh STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+WeatherForecastClockRollbackUiTest > mountedForecastReturnsAtExactReceiptTime STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+WeatherForecastClockRollbackUiTest > elapsedValidityDoesNotHideConfirmedHistoricalValues STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+WeatherForecastClockRollbackUiTest > rollingClockBackHidesAlreadyReadForecastUntilTimeIsCorrected STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+WeatherForecastFallbackUiTest > switchingPlaceHidesOldForecastWhileNewPlaceLoadsAndAfterOldRequestFinishes STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+WeatherForecastFallbackUiTest > staleValuesStayVisibleWhileRetryRunsAndAfterItFailsWithoutChangingReceiptTime STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+WeatherForecastWarningCompactUiTest > warningFitsInHourlyAt320dpAnd200Percent STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+WeatherForecastWarningCompactUiTest > warningFitsInForecastAt320dpAnd200Percent STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+WeatherGpsConcurrentFavoriteUiTest > committedGpsBecomesVisibleWhenUnrelatedFavoriteChangesBeforePublication STANDARD_ERROR
+    Invalid ID 0x00000000.
+    Intent = Intent { act=android.location.MODE_CHANGED (has extras) }; Matching wrappers: []
+
+WeatherGpsFavoriteReentryUiTest > lateSavedGpsFixDoesNotReplaceNewerExplicitFavoriteOnIndependentEntry STANDARD_ERROR
+    Invalid ID 0x00000000.
+    Intent = Intent { act=android.location.MODE_CHANGED (has extras) }; Matching wrappers: []
+
+WeatherGpsFavoriteSelectionUiTest > lateValidFixDoesNotReplaceNewerExplicitFavoriteAndItsCachedForecast STANDARD_ERROR
+    Invalid ID 0x00000000.
+    Intent = Intent { act=android.location.MODE_CHANGED (has extras) }; Matching wrappers: []
+
+WeatherGpsForegroundUiTest > stoppedActivityDiscardsDelayedFixAndRequiresExplicitRetry STANDARD_ERROR
+    Invalid ID 0x00000000.
+    Intent = Intent { act=android.location.MODE_CHANGED (has extras) }; Matching wrappers: []
+
+WeatherGpsSecondFavoriteDuringReloadUiTest > committedGpsBecomesVisibleWhenSecondUnrelatedFavoriteChangesDuringReload STANDARD_ERROR
+    Invalid ID 0x00000000.
+    Intent = Intent { act=android.location.MODE_CHANGED (has extras) }; Matching wrappers: []
+
+WeatherHeadlessScreenMatrixTest > missingDark100 STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+WeatherHeadlessScreenMatrixTest > missingDark200 STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+WeatherHeadlessScreenMatrixTest > freshDark100 STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+WeatherHeadlessScreenMatrixTest > freshDark200 STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+WeatherHeadlessScreenMatrixTest > freshLight100 STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+WeatherHeadlessScreenMatrixTest > freshLight200 STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+WeatherHeadlessScreenMatrixTest > missingLight100 STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+WeatherHeadlessScreenMatrixTest > missingLight200 STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+WeatherLastKnownUiTest > expiredCurrentOnlyCacheKeepsLastKnownValueVisible STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+WeatherLastKnownUiTest > expiredFuturePointIsNotPresentedAsLastKnownWeather STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+WeatherLastKnownUiTest > freshNearbyValuesAreStillShownNormally STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+WeatherMapRefreshUiTest > standaloneLocationCanStillRefresh STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+WeatherMapRefreshUiTest > missingMapDisablesHourlyRefresh STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+WeatherMapRefreshUiTest > missingMapDisablesDailyRefresh STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+WeatherMapRefreshUiTest > missingMapDisablesRefreshNow STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+WeatherPlaceReentryUiTest > namedAndGpsSavesRankAheadOfAnUnrelatedFutureTimestamp STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+WeatherPlaceReentryUiTest > mapChipSelectionSurvivesColdReentryAfterClockRollback STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+WeatherPlaceReentryUiTest > choosesMostRecentlySelectedSavedTownOnIndependentScreenEntry STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+WeatherStaleStatusUiTest > staleWithFutureSourceExpiryDoesNotClaimFreshCoverage STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+WeatherStaleStatusUiTest > freshCacheStillShowsValidity STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+WeatherStaleStatusUiTest > cachedForecastAtExpiryIsNotDescribedAsStillValid STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+WeatherStorageSignedZeroTest STANDARD_ERROR
+    [Robolectric] WARN: Android SDK 36 requires Java 21 (have Java 17). Tests won't be run on SDK 36 unless explicitly requested.
+
+WelcomeHeadlessVisualTest > welcomeLight STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+WelcomeHeadlessVisualTest > welcomeLight STANDARD_OUT
+    WELCOME_CONTRAST theme=light size=Viewport(width=360, height=760, font=100) label=DALVETER ratio=14.445241
+    WELCOME_CONTRAST theme=light size=Viewport(width=360, height=760, font=100) label=Подготовьтесь к пути ratio=14.445241
+    WELCOME_CONTRAST theme=light size=Viewport(width=360, height=760, font=200) label=DALVETER ratio=14.445241
+    WELCOME_CONTRAST theme=light size=Viewport(width=360, height=760, font=200) label=Подготовьтесь к пути ratio=14.445241
+    WELCOME_CONTRAST theme=light size=Viewport(width=760, height=360, font=100) label=DALVETER ratio=14.445241
+    WELCOME_CONTRAST theme=light size=Viewport(width=760, height=360, font=100) label=Подготовьтесь к пути ratio=14.445241
+    WELCOME_CONTRAST theme=light size=Viewport(width=760, height=360, font=200) label=DALVETER ratio=14.445241
+    WELCOME_CONTRAST theme=light size=Viewport(width=760, height=360, font=200) label=Подготовьтесь к пути ratio=14.445241
+
+WelcomeHeadlessVisualTest > welcomeDark STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+WelcomeHeadlessVisualTest > welcomeDark STANDARD_OUT
+    WELCOME_CONTRAST theme=dark size=Viewport(width=360, height=760, font=100) label=DALVETER ratio=15.787214
+    WELCOME_CONTRAST theme=dark size=Viewport(width=360, height=760, font=100) label=Подготовьтесь к пути ratio=15.787214
+    WELCOME_CONTRAST theme=dark size=Viewport(width=360, height=760, font=200) label=DALVETER ratio=15.787214
+    WELCOME_CONTRAST theme=dark size=Viewport(width=360, height=760, font=200) label=Подготовьтесь к пути ratio=15.787214
+    WELCOME_CONTRAST theme=dark size=Viewport(width=760, height=360, font=100) label=DALVETER ratio=15.787214
+    WELCOME_CONTRAST theme=dark size=Viewport(width=760, height=360, font=100) label=Подготовьтесь к пути ratio=15.787214
+    WELCOME_CONTRAST theme=dark size=Viewport(width=760, height=360, font=200) label=DALVETER ratio=15.787214
+    WELCOME_CONTRAST theme=dark size=Viewport(width=760, height=360, font=200) label=Подготовьтесь к пути ratio=15.787214
+
+WelcomeSaveFeedbackTest > blockedGuestSaveStaysOnWelcomeWithReadableRetryThenConfirmedSaveOpensHome STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+WelcomeSaveFeedbackTest > blockedGuestSaveStaysOnWelcomeWithReadableRetryThenConfirmedSaveOpensHome STANDARD_OUT
+    WELCOME_RETRY_SEMANTICS_REPLACED=false
+
+WorkspaceShortcutRecoveryTest > changedSavedSettingsRequireReviewWithoutLosingDraftOrOverwritingAnotherChange STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+MapsforgeRendererLifetimeTest > observerReplacementDoesNotDestroyTheMountedScaleBar STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+CompactMapViewportPanelTest > unavailableLtr STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+CompactMapViewportPanelTest > unavailableRtl STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+CompactMapViewportPanelTest > availableLtr STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+CompactMapViewportPanelTest > availableRtl STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+ControlCenterSectionMenuUiTest > lastSectionIsVisibleAndRestoresWithoutHorizontalScrollAtDoubleFontSize STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+ControlCenterThemeAccessibilityTest > settingsThemeIsOneLabeledSwitchWithOneActionAtDefaultFont STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+ControlCenterThemeAccessibilityTest > settingsThemeLabelRemainsActionableAtDoubleFont STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+FeatureCatalogNavigationUiTest > drawerCatalogueAndFixedBackAreAvailableAtDoubleFontSize STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+FeatureCatalogNavigationUiTest > assistantDrawerEntryIsNamedAndRunsOnlyAfterTap STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+FieldBatteryConfirmationUiTest > labelIsTheOnlyCheckboxAndInvalidMeasurementsCannotBeConfirmed STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+FieldBudgetPasteUiTest > invalidSuffixAndOversizedPasteDoNotLeaveAValidBudgetTotal STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+FieldBudgetPasteUiTest > validCommaAmountsAndOptionalBlankCategoriesKeepTheirMeaning STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+FieldCalculatorReturnUiTest > footerReturnsToFuelHeaderAndDoesNotLoseDraftAtDoubleFontSize STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+FieldCalculatorsPanelUiTest > retainsInputWhenSwitchingTools STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+FieldCoordinateConverterUiTest > pasteBeyondTheParserBudgetIsStillInvalid STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+FieldCoordinateConverterUiTest > differentiatesIncompleteMalformedAndOutOfRangeInsteadOfShowingStaleResult STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+FieldCoordinateConverterUiTest > pastedPrecisionCannotTurnOutOfRangeCoordinatesIntoBoundaries STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+FieldCoordinateConverterUiTest > signedCommaDecimalsSurviveSwitchingToolsAndKeepExistingCopyFormat STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+FieldPlusCodePanelUiTest > correctsTheAffectedInputAndRejectsAnOverlongPasteAtTwoHundredPercent STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+FieldSuppliesStockInputUiTest > pastedStockCannotBecomeValidByDroppingItsSuffix STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+FieldSuppliesStockInputUiTest > malformedStockIdentifiesTheFieldRatherThanPresentingComparison STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+FieldSuppliesStockInputUiTest > blankAndExplicitZeroAreNotInterchangeable STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+KnowledgeBrowseRecoveryUiTest STANDARD_ERROR
+    [Robolectric] WARN: Android SDK 36 requires Java 21 (have Java 17). Tests won't be run on SDK 36 unless explicitly requested.
+
+KnowledgeBrowseRecoveryUiTest > failedPersonalListCanRetryOrReturnToSearchAtTwoHundredPercent STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+KnowledgeCollectionQueryWorkTest > changingCollectionQueryAndFilterDoesNotReadTheCatalogAgain STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+KnowledgeCollectionQueryWorkTest > overLimitPasteDoesNotReturnResultsForItsMatchingPrefix STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+KnowledgeIdentifierRequestTest > changingGroupNeverRendersThePriorGroupsCandidates STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+KnowledgeReaderTrailScrollUiTest > previousArticleRestoresItsOwnOffsetAtDoubleFontSize STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+KnowledgeReaderTrailScrollUiTest > ledgerIsBoundedAndOnlyRetainsLiveTrailOwners STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+KnowledgeSearchPanelBackTest > androidBackClosesBlankSearchAndKeepsCatalogueVisible STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+KnowledgeSearchPanelBackTest > toolbarBackClosesBlankSearchBeforeLeavingCatalogue STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+MapCompassOrientationAccessibilityTest > compassExposesCurrentMapRotationOnTheExistingResetButton STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+OfflineCenterMapSelectionUiTest > missingSelectedMapShowsItsNameAndReasonWithoutWritingTheIndex STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+OfflineCenterMapSelectionUiTest > noSelectionKeepsTheNoSelectionStatus STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+PersonalTrackExportReceiptUiTest > closeFailureIsNotReportedAsHandoffAndLeavesSourceUntouched STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+PersonalTrackExportReceiptUiTest > successfulStreamCloseDoesNotClaimVerifiedDestination STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+PersonalTrackExportReceiptUiTest > interruptedWriteReportsUncertaintyAfterRestoration STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+PremiumHomeStatusTest > statusRow_rendersBothChipsWithTags STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+PremiumHomeStatusTest > dataStatusTexts_countIssues STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+PremiumHomeStatusTest > resolveHomeGeoStatus_withoutPermission_reportsDenied STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+PremiumHomeStatusTest > geoStatusTexts_areHonest STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+RouteGpsManualRetentionUiTest > disabledGpsWithoutManualInputDoesNotInventAProjection STANDARD_ERROR
+    Invalid ID 0x00000000.
+    Intent = Intent { act=android.location.PROVIDERS_CHANGED (has extras) }; Matching wrappers: []
+
+RouteGpsManualRetentionUiTest > disabledGpsDoesNotEraseManualCoordinatesOrTheirProjection STANDARD_ERROR
+    Invalid ID 0x00000000.
+    Intent = Intent { act=android.location.PROVIDERS_CHANGED (has extras) }; Matching wrappers: []
+
+RouteManualRestorationUiTest > syntheticGpsFixIsNotRestoredAsManualInput STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+RouteManualRestorationUiTest > clearedAxisRemainsEmptyAndAnotherRouteDoesNotInheritInput STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+RouteManualRestorationUiTest > bothManualAxesAndProjectionSurviveRestoration STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+RouteMapSelectionUiTest > aTrulyUnselectedCatalogKeepsTheExistingPrompt STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+RouteMapSelectionUiTest > aChangedSelectedFileReportsTheActualReason STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+RouteMapSelectionUiTest > aMissingSelectedFileIsNotReportedAsNoSelection STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+SystemPermissionsPanelTest > headingAndSinglePoliteRegionExposeStatusWithoutDuplicatingActions STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+SystemPermissionsPanelTest > snapshotRefreshesOnReturnAndStillSupportsManualRefresh STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+TrackContinuationClockUiTest > aTrackWithinTheCurrentClockKeepsContinueAndExport STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+TrackContinuationClockUiTest > unavailableContinuationDoesNotInviteAnImpossibleGpsRequest STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+TrackRecordingPanelTest > obsoleteReadCanFinishAfterNewSelectionWithoutAStaleMissingMessage STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+TrackRecordingPanelTest > fileDisappearanceInTheCurrentInventoryStillShowsMissingMessage STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+TrackRecordingPanelTest > oneFixSurvivesStopAndOffersExport STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+TrackRecordingPanelTest > refreshThatCompletesBeforeTheSiblingReadKeepsDeleteFeedback STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+TrackRecordingPanelTest > pauseCancelsPendingGpsAndResumeRequiresNewClick STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+TrackRecordingPanelTest > inaccurateFixDoesNotCreateAFile STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+TrackRecordingPanelTest > permissionRevokedWhileFixPendingDoesNotCreateFile STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+TrackRecordingPanelTest > refreshKeepsSelectedIdentityAndDeleteRequiresConfirmation STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+TrackRecordingPanelTest > cachedFirstFixDoesNotCreateFile STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+DikoraAdaptiveComponentsTest > informationalBannerIsNotAFalseButtonAndHeaderRetainsAction STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+DikoraBottomSheetUiTest > largeFontScaleKeepsHeaderInteractive STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+DikoraBottomSheetUiTest > sheetShowsTitleContentAndToggle STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+DikoraBottomSheetUiTest > toggleButtonSwitchesExpandStateWithoutDrag STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+DikoraBottomSheetUiTest > hiddenSheetRendersNothing STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+DikoraMotionUiTest > entranceSettlesAndKeepsElementClickable STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+DikoraMotionUiTest > reducedMotionShowsContentWithoutTravel STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+DikoraQuickActionsUiTest > reducedMotionStillRendersAllChips STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+DikoraQuickActionsUiTest > everyActionIsRenderedAndClickable STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+DikoraQuickActionsUiTest > doubleFontScaleWrapsWithoutClipping STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+DikoraStateViewUiTest > emptyStateActionFiresCallback STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+DikoraStateViewUiTest > stackedLayoutThresholdMatchesDensityContract STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+DikoraStateViewUiTest > narrowScreenKeepsTextVisibleAtDoubleFontScale STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+DikoraStateViewUiTest > loadingStateShowsProgressAndAnnouncesPolitely STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+DikoraSwipeCommitUiTest > buttonAlternativeCommitsTheSameAction STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+DikoraSwipeCommitUiTest > labelAndAccessibleAlternativeAreVisible STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+DikoraSwipeCommitUiTest > fullSwipeCommits STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+DikoraSwipeCommitUiTest > shortDragIsRejectedAndResets STANDARD_ERROR
+    Invalid ID 0x00000000.
+
+MapsforgeSyntheticRasterTest STANDARD_ERROR
+    [Robolectric] WARN: Android SDK 36 requires Java 21 (have Java 17). Tests won't be run on SDK 36 unless explicitly requested.
+
+> Task :app:preDebugAndroidTestBuild SKIPPED
+> Task :app:generateDebugAndroidTestResValues
+> Task :app:generateDebugAndroidTestLintModel
+> Task :app:extractProguardFiles
+> Task :app:generateDebugLintReportModel
+> Task :app:generateDebugUnitTestLintModel
+> Task :app:lintAnalyzeDebug
+> Task :app:lintAnalyzeDebugAndroidTest
+> Task :app:lintAnalyzeDebugUnitTest
+
+> Task :app:lintReportDebug
+Wrote HTML report to file:///home/runner/work/DALVETER/DALVETER/app/build/reports/lint-results-debug.html
+
+> Task :app:lintDebug
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.9/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 11m 1s
+41 actionable tasks: 41 executed
