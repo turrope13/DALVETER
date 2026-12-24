@@ -34,8 +34,9 @@
 | #153 | `8ebdaef93` | 🟢 **2216/0** | track-deletion guard port |
 | #154 | `bc75c511c` | 🔴 1 test | flaky `performMeasureAndLayout` race (docs-only push; registry) |
 | #155 | `f3a0384e4` | 🟢 **2216/0** | P1 pass 2-4 |
-| #156 | `f5369276f` | 🔴 2 tests | warning-тест: selectedLocation=null (fix: d37e39837) |
-| #157 | `d37e39837` | в прогоне (на момент отчёта) | warning-test fix + probe/diagnostics port |
+| #156 | `f5369276f` | 🔴 2 tests | warning-тест: начальное чтение не доходит до provider (см. ниже) |
+| #157 | `d37e39837` | 🔴 2 tests | ошибка сменилась: tap меню вне окна 320×480dp/200% |
+| #158 | `20c1d2677` | в прогоне (на момент отчёта) | фикс: тест едет по реальному recheck-пути |
 
 **Shots-workflow:** #32, #37, #38, #39 = SUCCESS → ветка `arena/ui-screenshots`, `runs/828a52a9d` = **15 PNG** (home/places/weather/night/gear/… + `weather-hourly`, `places-night`, `places-measure-unavailable`). Measure-панель/точки = BLOCKED на Robolectric (нет `MapBasemapAvailability.Available` → честный fallback-кадр опубликован; устройство/новые APK — §42).
 
@@ -79,7 +80,7 @@
 ## 5. Портированные пробелы (единственные реальные gaps)
 
 1. **track-deletion guard** (`d18902659`): `else if (message != "Локальный трек удалён.")` в TrackRecordingPanel + `waitUntil` перед подтверждением удаления в тесте.
-2. **WeatherForecastWarningCompactUiTest** (`7ad73a7ce`): warning unclipped при 320dp/200% шрифт; секционные теги уже существуют (`dvTestTag` line440). Fix #156: тест сначала выбирает место («Выбрать место» → «Синтетическое место»), т.к. `selectedLocationId` стартует с null.
+2. **WeatherForecastWarningCompactUiTest** (`7ad73a7ce`): warning unclipped при 320dp/200% шрифт; секционные теги уже существуют (`dvTestTag` line440). **Корневая причина #156/#157 (доказана сравнением с веткой-источником):** source-branch `rememberForecast` всегда зовёт `fetchForecast` (provider → Unavailable(warning)), а наш main при refresh=0 зовёт `readStoredForecast` → «Сохранённого прогноза…», provider не вызывается — warning недостижим без recheck; авто-выбор места (WeatherScreen:240) работает, тапы меню были лишними и падали вне окна. Фикс `20c1d2677`: секция → waitUntil кнопки «Проверить обновление прогноза» → click → fetchForecast → provider → warning. Guard `storage.update(error)` сохранён.
 3. **StarterMapTargetPointerProbeTest + MapToolbarTouchDiagnostics** (null-safe ветка, default null → без наблюдателя прод-поведение не меняется) + `map_search_single_tap.py`.
 4. **emulator_smoke.py:** `returned_to_map` + checks 19/20 (Android Back: Знания → Карта); `test_emulator_smoke.py` exit 0.
 5. **5 evidence-отчётов** research/reports (map host proof, offline map readiness, optional-provider opt-in, home weather truthful, agent_queue_example.json).
@@ -108,11 +109,11 @@
 
 ## 8. Статус на конец сессии
 
-- **GitHub:** remote `arena/ci-prod-003` = `d37e3983760e` (все локальные коммиты запушены, рабочее дерево чистое). CI #157 в прогоне.
-- **Зелёные кандидаты:** `8ebdaef93`/`f3a0384e4` (2216/0, lint 0/33).
+- **GitHub:** remote `arena/ci-prod-003` = `20c1d2677` (все локальные коммиты запушены, рабочее дерево чистое). CI #158 (K2) запущен фиксом warning-теста; receipt ожидается.
+- **Зелёные кандидаты:** `f3a0384e4`/`8ebdaef93` (2216/0, lint 0/33) — #155/#153; #156/#157 красные = warning-тест (root cause найден, фикс в #158).
 - **Очередь:** P0 = 0 pending, P1 = 0 pending (P2/P3 — не триажились в этой сессии).
 - **§26:** measure-панель/точки ждут Android-среду (§42: без APK-разрешения — BLOCKED); остальные 15 кадров опубликованы.
-- **Дальше:** receipt #157 → §41-I Offline / §37-функция / P2-очередь.
+- **Дальше:** receipt #158 → §41-I Offline / §37-функция / P2-очередь.
 
 ---
 
