@@ -440,7 +440,16 @@ fun PlacesScreen(
                 } else {
                     val position = MapUserPosition(PlaceCoordinates(fix.latitude, fix.longitude), fix.accuracy, fix.time)
                     mapUserPosition = position
-                    mapGpsMessage = "Разовый GPS-фикс от ${SimpleDateFormat("HH:mm:ss", Locale.getDefault()).format(Date(fix.time))} · ±${fix.accuracy.toInt()} м; не отслеживается"
+                    val fixDetails = buildString {
+                        append("Разовый GPS-фикс от ")
+                        append(SimpleDateFormat("HH:mm:ss", Locale.getDefault()).format(Date(fix.time)))
+                        if (fix.hasAccuracy()) append(" · ±${fix.accuracy.toInt()} м")
+                        if (fix.hasAltitude()) append(" · высота ${"%.0f".format(fix.altitude)} м")
+                        if (fix.hasSpeed() && fix.speed > 0.5f) append(" · ${"%.1f".format(fix.speed * 3.6f)} км/ч")
+                        if (fix.hasBearing()) append(" · курс ${"%.0f".format(fix.bearing)}°")
+                        append("; не отслеживается")
+                    }
+                    mapGpsMessage = fixDetails
                     mapCameraCommandId++
                     mapCameraCommand = MapCameraCommand(mapCameraCommandId, MapViewport(position.coordinates, mapViewport?.zoom ?: 14))
                 }
