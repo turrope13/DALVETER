@@ -1,8 +1,8 @@
 + PUBLISH_STATUS=1
 + publish_screenshots
 + local png_count
-++ find /home/runner/work/_temp/previews -name '*.png' -type f
 ++ wc -l
+++ find /home/runner/work/_temp/previews -name '*.png' -type f
 + png_count=15
 + '[' 15 -eq 0 ']'
 + echo 'found 15 png(s) to publish'
@@ -10,50 +10,48 @@ found 15 png(s) to publish
 + local wc=/home/runner/work/_temp/ui-screenshots-wc
 + rm -rf /home/runner/work/_temp/ui-screenshots-wc
 + git clone --depth=1 --branch arena/ui-screenshots https://github.com/turrope13/DALVETER.git /home/runner/work/_temp/ui-screenshots-wc
-+ mkdir -p /home/runner/work/_temp/ui-screenshots-wc
-+ git -C /home/runner/work/_temp/ui-screenshots-wc init -q
-+ git -C /home/runner/work/_temp/ui-screenshots-wc remote add origin https://github.com/turrope13/DALVETER.git
++ :
 + git -C /home/runner/work/_temp/ui-screenshots-wc config user.name dalveter-ci
 + git -C /home/runner/work/_temp/ui-screenshots-wc config user.email ci@dalveter.local
-+ mkdir -p /home/runner/work/_temp/ui-screenshots-wc/runs/54987ef3c568a81e2d2140eff379cf3fd2857d17
-+ find /home/runner/work/_temp/previews -name '*.png' -exec cp '{}' /home/runner/work/_temp/ui-screenshots-wc/runs/54987ef3c568a81e2d2140eff379cf3fd2857d17/ ';'
-+ ls -la /home/runner/work/_temp/ui-screenshots-wc/runs/54987ef3c568a81e2d2140eff379cf3fd2857d17/
-total 9184
-drwxr-xr-x 2 runner runner    4096 Dec 24 13:57 .
-drwxr-xr-x 3 runner runner    4096 Dec 24 13:57 ..
--rw-r--r-- 1 runner runner 1524581 Dec 24 13:57 encyclopedia.png
--rw-r--r-- 1 runner runner  611248 Dec 24 13:57 gear.png
--rw-r--r-- 1 runner runner  557154 Dec 24 13:57 home-night.png
--rw-r--r-- 1 runner runner  560664 Dec 24 13:57 home.png
--rw-r--r-- 1 runner runner  647120 Dec 24 13:57 journal.png
--rw-r--r-- 1 runner runner  261962 Dec 24 13:57 places-measure-unavailable.png
--rw-r--r-- 1 runner runner  263541 Dec 24 13:57 places-night.png
--rw-r--r-- 1 runner runner  261962 Dec 24 13:57 places.png
--rw-r--r-- 1 runner runner  188916 Dec 24 13:57 planner-compact.png
--rw-r--r-- 1 runner runner  683537 Dec 24 13:57 profile-night.png
--rw-r--r-- 1 runner runner  692629 Dec 24 13:57 profile.png
--rw-r--r-- 1 runner runner  692629 Dec 24 13:57 settings.png
--rw-r--r-- 1 runner runner  521995 Dec 24 13:57 weather-hourly.png
--rw-r--r-- 1 runner runner  670213 Dec 24 13:57 weather.png
--rw-r--r-- 1 runner runner 1226622 Dec 24 13:57 welcome.png
++ mkdir -p /home/runner/work/_temp/ui-screenshots-wc/runs/828a52a9d2c91fc3529048cf944d672306451ea6
++ find /home/runner/work/_temp/previews -name '*.png' -exec cp '{}' /home/runner/work/_temp/ui-screenshots-wc/runs/828a52a9d2c91fc3529048cf944d672306451ea6/ ';'
++ ls -la /home/runner/work/_temp/ui-screenshots-wc/runs/828a52a9d2c91fc3529048cf944d672306451ea6/
+total 8496
+drwxr-xr-x  2 runner runner    4096 Dec 24 14:44 .
+drwxr-xr-x 13 runner runner    4096 Dec 24 14:44 ..
+-rw-r--r--  1 runner runner  821262 Dec 24 14:44 encyclopedia.png
+-rw-r--r--  1 runner runner  611248 Dec 24 14:44 gear.png
+-rw-r--r--  1 runner runner  557154 Dec 24 14:44 home-night.png
+-rw-r--r--  1 runner runner  560664 Dec 24 14:44 home.png
+-rw-r--r--  1 runner runner  647120 Dec 24 14:44 journal.png
+-rw-r--r--  1 runner runner  261962 Dec 24 14:44 places-measure-unavailable.png
+-rw-r--r--  1 runner runner  263541 Dec 24 14:44 places-night.png
+-rw-r--r--  1 runner runner  261962 Dec 24 14:44 places.png
+-rw-r--r--  1 runner runner  188916 Dec 24 14:44 planner-compact.png
+-rw-r--r--  1 runner runner  683537 Dec 24 14:44 profile-night.png
+-rw-r--r--  1 runner runner  692629 Dec 24 14:44 profile.png
+-rw-r--r--  1 runner runner  692629 Dec 24 14:44 settings.png
+-rw-r--r--  1 runner runner  521995 Dec 24 14:44 weather-hourly.png
+-rw-r--r--  1 runner runner  670213 Dec 24 14:44 weather.png
+-rw-r--r--  1 runner runner 1226622 Dec 24 14:44 welcome.png
 + git -C /home/runner/work/_temp/ui-screenshots-wc add -A
 + git -C /home/runner/work/_temp/ui-screenshots-wc diff --cached --quiet
-+ git -C /home/runner/work/_temp/ui-screenshots-wc commit -q -m 'ui-screenshots 54987ef3c568a81e2d2140eff379cf3fd2857d17'
++ git -C /home/runner/work/_temp/ui-screenshots-wc commit -q -m 'ui-screenshots 828a52a9d2c91fc3529048cf944d672306451ea6'
 + git -C /home/runner/work/_temp/ui-screenshots-wc -c 'credential.helper=!f() { cat >/dev/null; echo "username=x-access-token"; echo "password=REDACTED"; }; f' push origin HEAD:arena/ui-screenshots
-fatal: unable to access 'https://github.com/turrope13/DALVETER.git/': The requested URL returned error: 403
-+ echo 'PUSH FAILED for arena/ui-screenshots'
-PUSH FAILED for arena/ui-screenshots
-+ return 1
-+ echo PUBLISH_STATUS=1
-+ echo 'publish status: 1'
-publish status: 1
+To https://github.com/turrope13/DALVETER.git
+   e455a47..2b3ca2f  HEAD -> arena/ui-screenshots
++ echo 'published runs/828a52a9d2c91fc3529048cf944d672306451ea6/'
++ PUBLISH_STATUS=0
++ echo PUBLISH_STATUS=0
++ echo 'publish status: 0'
+publish status: 0
 ++ find /home/runner/work/_temp/previews -name '*.png' -type f
 ++ wc -l
 + png_count=15
 ++ date -u +%FT%TZ
-+ line='screenshots 54987ef3c568a81e2d2140eff379cf3fd2857d17 publish_status=1 png_count=15 at=2026-12-24T13:57:50Z'
-+ echo 'screenshots 54987ef3c568a81e2d2140eff379cf3fd2857d17 publish_status=1 png_count=15 at=2026-12-24T13:57:50Z'
-screenshots 54987ef3c568a81e2d2140eff379cf3fd2857d17 publish_status=1 png_count=15 at=2026-12-24T13:57:50Z
++ line='screenshots 828a52a9d2c91fc3529048cf944d672306451ea6 publish_status=0 png_count=15 at=2026-12-24T14:44:48Z'
++ echo 'screenshots 828a52a9d2c91fc3529048cf944d672306451ea6 publish_status=0 png_count=15 at=2026-12-24T14:44:48Z'
+screenshots 828a52a9d2c91fc3529048cf944d672306451ea6 publish_status=0 png_count=15 at=2026-12-24T14:44:48Z
 + DIAG_SAFE=1
 + '[' -f /home/runner/work/_temp/publish-diag.log ']'
 + grep -qE '\bgh[sou]_[A-Za-z0-9]{20,}' /home/runner/work/_temp/publish-diag.log
@@ -66,7 +64,7 @@ screenshots 54987ef3c568a81e2d2140eff379cf3fd2857d17 publish_status=1 png_count=
 + '[' 1 = 1 ']'
 + git checkout -q -B shots-status origin/arena/shots-status
 + mkdir -p status
-+ echo 'screenshots 54987ef3c568a81e2d2140eff379cf3fd2857d17 publish_status=1 png_count=15 at=2026-12-24T13:57:50Z'
++ echo 'screenshots 828a52a9d2c91fc3529048cf944d672306451ea6 publish_status=0 png_count=15 at=2026-12-24T14:44:48Z'
 + '[' 1 = 1 ']'
 + '[' -f /home/runner/work/_temp/publish-diag.log ']'
 + cp /home/runner/work/_temp/publish-diag.log status/publish-diag.log
