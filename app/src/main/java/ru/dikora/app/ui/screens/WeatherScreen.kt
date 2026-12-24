@@ -1036,7 +1036,7 @@ private fun WeatherTemperatureChart(points: List<ru.dikora.app.data.weather.Weat
     val series = remember(points) {
         points.mapNotNull { point ->
             val t = point.temperatureC ?: return@mapNotNull null
-            point.time?.toEpochMilli()?.let { it to t }
+            point.time to t
         }
     }
     if (series.size < 2) return
