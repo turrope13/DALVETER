@@ -86,6 +86,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
@@ -1035,14 +1036,35 @@ private fun WeatherMetricRow(icon: Int, label: String) {
 
 @Composable
 private fun WeatherTemperatureChart(points: List<ru.dikora.app.data.weather.WeatherForecastPoint>) {
+    // index-aware: null temperature/missing rows must break the line, not be bridged (§13).
     val series = remember(points) {
-        points.mapNotNull { point ->
-            val t = point.temperatureC ?: return@mapNotNull null
-            point.time to t
+        points.mapIndexedNotNull { index, point ->
+            val t = point.temperatureC ?: return@mapIndexedNotNull null
+            Triple(index, point.time, t)
         }
     }
     if (series.size < 2) return
-    val temps = series.map { it.second }
+    val segments = remember(series) {
+        val out = mutableListOf<List<Triple<Int, Long, Double>>>()
+        var current = mutableListOf(series.first())
+        for (i in 1 until series.size) {
+            val prev = series[i - 1]
+            val now = series[i]
+            val indexGap = now.first - prev.first
+            val timeGapMs = now.second - prev.second
+            val expectedGapMs = (series.getOrNull(1)!!.second - series[0].second).coerceAtLeast(60_000L)
+            if (indexGap > 1 || timeGapMs > expectedGapMs * 3) {
+                out.add(current)
+                current = mutableListOf(now)
+            } else {
+                current.add(now)
+            }
+        }
+        out.add(current)
+        out.filter { it.size >= 2 }
+    }
+    if (segments.none { it.size >= 2 }) return
+    val temps = series.map { it.third }
     val minTemp = temps.min()
     val maxTemp = temps.max()
     val range = (maxTemp - minTemp).coerceAtLeast(1.0)
@@ -1055,20 +1077,30 @@ private fun WeatherTemperatureChart(points: List<ru.dikora.app.data.weather.Weat
     ) {
         Column(Modifier.padding(12.dp)) {
             Text("Температура", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Canvas(Modifier.fillMaxWidth().height(96.dp).padding(top = 6.dp)) {
+            Canvas(
+                Modifier
+                    .fillMaxWidth()
+                    .height(96.dp)
+                    .padding(top = 6.dp)
+                    .semantics { contentDescription = "График температуры: от ${"%.1f".format(minTemp)} до ${"%.1f".format(maxTemp)} градусов, ${series.size} значений" }
+            ) {
                 drawRect(background)
                 val left = 8.dp.toPx()
                 val usableWidth = size.width - left * 2
                 val usableHeight = size.height - 12.dp.toPx()
-                val path = Path()
-                series.forEachIndexed { index, (millis, temperature) ->
-                    val fraction = ((millis - series.first().first).toDouble() /
-                        (series.last().first - series.first().first).coerceAtLeast(1L).toDouble()).toFloat().coerceIn(0f, 1f)
-                    val x = left + usableWidth * fraction
-                    val y = 6.dp.toPx() + usableHeight * (1f - ((temperature - minTemp) / range).toFloat())
-                    if (index == 0) path.moveTo(x, y) else path.lineTo(x, y)
+                val tMin = series.first().second
+                val tMax = series.last().second
+                val span = (tMax - tMin).coerceAtLeast(1L)
+                segments.forEach { segment ->
+                    val path = Path()
+                    segment.forEachIndexed { index, (_, millis, temperature) ->
+                        val fraction = ((millis - tMin).toDouble() / span.toDouble()).toFloat().coerceIn(0f, 1f)
+                        val x = left + usableWidth * fraction
+                        val y = 6.dp.toPx() + usableHeight * (1f - ((temperature - minTemp) / range).toFloat())
+                        if (index == 0) path.moveTo(x, y) else path.lineTo(x, y)
+                    }
+                    drawPath(path, color = color, style = Stroke(width = 3.dp.toPx(), cap = StrokeCap.Round))
                 }
-                drawPath(path, color = color, style = Stroke(width = 3.dp.toPx(), cap = StrokeCap.Round))
             }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 Text("мин ${"%.1f".format(minTemp)}°C", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
