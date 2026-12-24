@@ -95,10 +95,16 @@ class WeatherForecastWarningCompactUiTest {
         }
 
         compose.onNodeWithTag("compact-weather-host").assertWidthIsEqualTo(320.dp)
-        // The forecast branch renders only with a selected location (selectedLocationId starts null).
-        compose.onNodeWithText("Выбрать место").performClick()
-        compose.onNodeWithText("Синтетическое место").performClick()
+        // The screen auto-selects the first stored place on snapshot load (weatherStartId), so no
+        // location menu interaction is needed; the section chips live in the fixed top row.
         compose.onNodeWithTag(sectionTag).performScrollTo().assertIsDisplayed().performClick().assertIsSelected()
+        // The initial read is served from storage (readStoredForecast) and never reaches the
+        // provider, so first wait for that read to finish and enable the real recheck button.
+        compose.waitUntil(10_000L) {
+            compose.onAllNodesWithText("Проверить обновление прогноза").fetchSemanticsNodes().isNotEmpty()
+        }
+        // Drive the production recheck path: fetchForecast → provider.fetch → exact Unavailable copy.
+        compose.onNodeWithText("Проверить обновление прогноза").performScrollTo().performClick()
         compose.waitUntil(10_000L) {
             compose.onAllNodesWithText(warning, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
         }
