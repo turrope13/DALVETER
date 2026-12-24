@@ -1,0 +1,46 @@
+{
+ "date": "2026-12-23",
+ "note": "Model identity of this session is not disclosed by the platform and must not be guessed (§34).",
+ "models": [
+  {
+   "name": "Session orchestrator LLM (Arena Agent Mode)",
+   "availability": "ACTIVE — this session",
+   "reasoning_controls": "not exposed as tool",
+   "tools": "bash, files, web, images, speech, connectors",
+   "agents_support": "single agent only",
+   "cost": "0 RUB",
+   "practical_check": "verified by execution across stages 004-011 (Kotlin/Compose/git/CI work)",
+   "task_categories": "all directions A-M"
+  },
+  {
+   "name": "Image generation models",
+   "availability": "ACTIVE (tool present)",
+   "reasoning_controls": "n/a",
+   "tools": "image output",
+   "agents_support": "n/a",
+   "cost": "0 RUB in session",
+   "practical_check": "not used for product code",
+   "task_categories": "visual assets"
+  },
+  {
+   "name": "TTS voices",
+   "availability": "ACTIVE (tool present)",
+   "reasoning_controls": "n/a",
+   "tools": "speech synthesis",
+   "agents_support": "n/a",
+   "cost": "0 RUB",
+   "practical_check": "not needed for DALVETER code",
+   "task_categories": "n/a"
+  },
+  {
+   "name": "External LLM APIs (GPT/Claude/Gemini/Grok/etc.)",
+   "availability": "NOT AVAILABLE as tools",
+   "reasoning_controls": "n/a",
+   "tools": "n/a",
+   "agents_support": "n/a",
+   "cost": "paid APIs forbidden (§29)",
+   "practical_check": "n/a",
+   "task_categories": "n/a"
+  }
+ ]
+}

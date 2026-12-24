@@ -1,0 +1,116 @@
+{
+ "date": "2026-12-23",
+ "tools": [
+  {
+   "tool": "ctx_index.py + ctx_query.py",
+   "purpose": "Context Engine V2 base",
+   "status": "INTEGRATED",
+   "license": "project",
+   "cost": "0",
+   "benefit": "238KB→2.4KB log triage"
+  },
+  {
+   "tool": "branch_intel.py",
+   "purpose": "Branch Intelligence 1045 refs",
+   "status": "INTEGRATED",
+   "license": "project",
+   "cost": "0",
+   "benefit": "575 patches, 192→74 groups"
+  },
+  {
+   "tool": "precheck.py",
+   "purpose": "syntax/import/known-mistakes gate",
+   "status": "INTEGRATED",
+   "license": "project",
+   "cost": "0"
+  },
+  {
+   "tool": "gradle_guard2.py",
+   "purpose": "RAM-guarded gradle",
+   "status": "INTEGRATED",
+   "license": "project",
+   "cost": "0"
+  },
+  {
+   "tool": "mksglu/context-mode",
+   "purpose": "upstream context sandboxing",
+   "version": "v2.2.22",
+   "license": "ELv2",
+   "status": "REJECTED",
+   "reason": "Node>=24, no Arena hooks, ELv2",
+   "cost": "0/paid tier exists"
+  },
+  {
+   "tool": "ripgrep",
+   "purpose": "fast search",
+   "license": "MIT",
+   "status": "ALREADY_AVAILABLE",
+   "note": "absent in sandbox; git grep used",
+   "cost": "0"
+  },
+  {
+   "tool": "ast-grep",
+   "purpose": "Kotlin AST search",
+   "license": "MIT",
+   "status": "DISCOVERED",
+   "note": "needs binary download; ctx symbols cover current needs",
+   "cost": "0"
+  },
+  {
+   "tool": "repomix",
+   "purpose": "repo packing",
+   "license": "MIT",
+   "status": "REJECTED",
+   "reason": "contradicts context budget",
+   "cost": "0"
+  },
+  {
+   "tool": "zizmor",
+   "purpose": "Actions security lint",
+   "license": "AGPL",
+   "status": "EVALUATING",
+   "note": "workflows already pinned SHAs + minimal perms",
+   "cost": "0"
+  },
+  {
+   "tool": "gitleaks",
+   "purpose": "secret scanning",
+   "license": "MIT",
+   "status": "EVALUATING",
+   "note": "manual scan done stage 008; CLI next cycle",
+   "cost": "0"
+  },
+  {
+   "tool": "detekt",
+   "purpose": "Kotlin static analysis",
+   "license": "Apache-2.0",
+   "status": "ALREADY_AVAILABLE",
+   "note": "dalveter-detekt.yml in CI",
+   "cost": "0"
+  },
+  {
+   "tool": "Roborazzi",
+   "purpose": "visual regression",
+   "license": "Apache-2.0",
+   "status": "EVALUATING",
+   "note": "existing capture pipeline works; adopt only with measurable gain",
+   "cost": "0"
+  },
+  {
+   "tool": "gradle/actions + build cache",
+   "purpose": "CI speed",
+   "license": "Apache-2.0",
+   "status": "ALREADY_AVAILABLE",
+   "note": "cache steps present",
+   "cost": "0"
+  },
+  {
+   "tool": "OSV-Scanner",
+   "purpose": "dependency vulns",
+   "license": "Apache-2.0",
+   "status": "DISCOVERED",
+   "note": "next security cycle",
+   "cost": "0"
+  }
+ ]
+}

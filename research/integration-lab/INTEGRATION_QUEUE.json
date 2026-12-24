@@ -15,7 +15,8 @@
    "Expose only redacted secret finding metadata for security triage",
    "Prevent planner input truncation and verify exact Gitleaks exceptions"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "760e9a9de"
  },
  {
   "branch": "development/release-lint-20261216",
@@ -33,7 +34,8 @@
    "Consolidate image parser primitives and activate unified validation gates",
    "Consolidate PNG primitives and reject inconsistent weather cache expiry"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "760e9a9de"
  },
  {
   "branch": "development/route-navigation-worker-20261216",
@@ -51,7 +53,8 @@
    "Consolidate image parser primitives and activate unified validation gates",
    "Consolidate PNG primitives and reject inconsistent weather cache expiry"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "760e9a9de"
  },
  {
   "branch": "development/release-data-gates-20261216",
@@ -69,7 +72,8 @@
    "Isolate JPEG structural parser and simplify redundant WebP state",
    "Isolate PNG validation and simplify BMP bounds without weakening checks"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "760e9a9de"
  },
  {
   "branch": "development/field-readiness-integration-20261216",
@@ -87,7 +91,8 @@
    "Propagate screen coroutine cancellation to GPX export",
    "Integrate five Grok image hardening patches with map track and fix JPEG dimensions"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "760e9a9de"
  },
  {
   "branch": "development/weather-diary-identity-20261216",
@@ -105,7 +110,8 @@
    "Harden route geometry snapshots and area cancellation",
    "Reject insufficient map import budget before I/O and honor cancellation"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "760e9a9de"
  },
  {
   "branch": "development/safety-delivery-20261216",
@@ -123,7 +129,8 @@
    "Harden restore checkpoint and reference cancellation boundaries",
    "Harden route geometry snapshots and area cancellation"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "760e9a9de"
  },
  {
   "branch": "development/webp-canvas-match-20261216",
@@ -141,7 +148,8 @@
    "Harden restore checkpoint and reference cancellation boundaries",
    "Harden route geometry snapshots and area cancellation"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "760e9a9de"
  },
  {
   "branch": "development/webp-bitstream-20261216",
@@ -159,7 +167,8 @@
    "Restore fail-closed backup JSON handling and snapshot cancellation checks",
    "Harden restore checkpoint and reference cancellation boundaries"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "ALREADY_INTEGRATED (verified 2026-12-23: VP8X-single-header+canvas checks+tests present, our ExportImageFormat newer: 31963b485)",
+  "group_mb": "760e9a9de"
  },
  {
   "branch": "development/native-input-safety-20261216",
@@ -177,7 +186,8 @@
    "Validate photo structure and decode from the same bounded snapshot",
    "Restore fail-closed backup JSON handling and snapshot cancellation checks"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "760e9a9de"
  },
  {
   "branch": "development/planner-input-security-20261216",
@@ -195,7 +205,8 @@
    "Keep the track deletion result visible",
    "Require a finished JPEG scan before export"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "760e9a9de"
  },
  {
   "branch": "development/unified-grok-chatgpt-20261216",
@@ -213,7 +224,8 @@
    "Bring every Detekt rule back inside its budget",
    "Record the Detekt budget pass"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "760e9a9de"
  },
  {
   "branch": "development/gpx-ui-cancel-20261216",
@@ -231,7 +243,8 @@
    "Reject a late or repeated WebP VP8X header",
    "Record CI evidence for the WebP header candidate"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "760e9a9de"
  },
  {
   "branch": "development/gpx-cancel-20261216",
@@ -249,7 +262,8 @@
    "Reject a late or repeated WebP VP8X header",
    "Record CI evidence for the WebP header candidate"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "760e9a9de"
  },
  {
   "branch": "development/gps-track-batch-20261216",
@@ -267,7 +281,8 @@
    "Reject a late or repeated WebP VP8X header",
    "Record CI evidence for the WebP header candidate"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "760e9a9de"
  },
  {
   "branch": "development/map-import-batch-20261216",
@@ -285,7 +300,8 @@
    "Reject a late or repeated WebP VP8X header",
    "Record CI evidence for the WebP header candidate"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "760e9a9de"
  },
  {
   "branch": "development/heif-still-20261216",
@@ -303,7 +319,8 @@
    "Reject a late or repeated WebP VP8X header",
    "Record CI evidence for the WebP header candidate"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "760e9a9de"
  },
  {
   "branch": "development/jpeg-sof-20261216",
@@ -321,7 +338,8 @@
    "Reject a late or repeated WebP VP8X header",
    "Record CI evidence for the WebP header candidate"
   ],
-  "integration": "PARTIAL_INTEGRATED (export cancellation E1 adopted 2026-12-23; parallel-evolved ExportImageFormat kept ours)"
+  "integration": "PARTIAL_INTEGRATED (export cancellation E1 adopted 2026-12-23; parallel-evolved ExportImageFormat kept ours)",
+  "group_mb": "760e9a9de"
  },
  {
   "branch": "development/webp-canvas-20261216",
@@ -339,7 +357,8 @@
    "Reject a late or repeated WebP VP8X header",
    "Record CI evidence for the WebP header candidate"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "ALREADY_INTEGRATED (verified 2026-12-23: VP8X-single-header+canvas checks+tests present, our ExportImageFormat newer: 31963b485)",
+  "group_mb": "760e9a9de"
  },
  {
   "branch": "development/png-ihdr-20261216",
@@ -357,7 +376,8 @@
    "Reject a late or repeated WebP VP8X header",
    "Record CI evidence for the WebP header candidate"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "760e9a9de"
  },
  {
   "branch": "development/map-geometry-batch-20261216",
@@ -375,7 +395,8 @@
    "Reject a late or repeated WebP VP8X header",
    "Record CI evidence for the WebP header candidate"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "760e9a9de"
  },
  {
   "branch": "development/bmp-header-20261216",
@@ -393,7 +414,8 @@
    "Reject a late or repeated WebP VP8X header",
    "Record CI evidence for the WebP header candidate"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "760e9a9de"
  },
  {
   "branch": "development/dot-restore-primary-readback-sources-20261217",
@@ -411,7 +433,8 @@
    "fix(backup): require a confirmed plan write before reporting restore and applying planner sidecars",
    "docs(backup): record verified planner write rejection and unchanged guards"
   ],
-  "integration": "ALREADY_INTEGRATED (verified 2026-12-23: readback verifiers+tests present; our versions newer: cancellation checks)"
+  "integration": "ALREADY_INTEGRATED (verified 2026-12-23: readback verifiers+tests present; our versions newer: cancellation checks)",
+  "group_mb": "c04f6cabd"
  },
  {
   "branch": "development/restore-cancel-batch-20261216",
@@ -429,7 +452,8 @@
    "Reject a late or repeated WebP VP8X header",
    "Record CI evidence for the WebP header candidate"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "760e9a9de"
  },
  {
   "branch": "development/data-safety-batch-20261216",
@@ -447,7 +471,8 @@
    "Reject a late or repeated WebP VP8X header",
    "Record CI evidence for the WebP header candidate"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "760e9a9de"
  },
  {
   "branch": "petro/integration-20261220",
@@ -465,7 +490,8 @@
    "docs: add DALVETER RuStore release readiness gate",
    "docs: define DALVETER three-track engineering protocol"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "a28df30e7"
  },
  {
   "branch": "development/dot-restore-live-readback-evidence-20261217",
@@ -483,7 +509,8 @@
    "fix(backup): require a confirmed plan write before reporting restore and applying planner sidecars",
    "docs(backup): record verified planner write rejection and unchanged guards"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "c04f6cabd"
  },
  {
   "branch": "development/export-snapshot-20261216",
@@ -501,7 +528,8 @@
    "Reject a late or repeated WebP VP8X header",
    "Record CI evidence for the WebP header candidate"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "760e9a9de"
  },
  {
   "branch": "development/jpeg-stream-20261216",
@@ -519,7 +547,8 @@
    "Reject a late or repeated WebP VP8X header",
    "Record CI evidence for the WebP header candidate"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "760e9a9de"
  },
  {
   "branch": "development/dot-backup-section-write-receipts-20261217",
@@ -537,7 +566,8 @@
    "fix(backup): require a confirmed plan write before reporting restore and applying planner sidecars",
    "docs(backup): record verified planner write rejection and unchanged guards"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "c04f6cabd"
  },
  {
   "branch": "development/export-webp-header-20261216",
@@ -555,7 +585,8 @@
    "Reject a late or repeated WebP VP8X header",
    "Record CI evidence for the WebP header candidate"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "760e9a9de"
  },
  {
   "branch": "development/dot-community-text-recovery-20261217",
@@ -573,7 +604,8 @@
    "Restore text-only Community editor state without replaying a prior save attempt",
    "Keep bounded text recovery entirely separate from pending media"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "13dfd7d58"
  },
  {
   "branch": "development/dot-planner-resource-draft-recreation-20261217",
@@ -591,7 +623,8 @@
    "fix(planner): fall back explicitly when resource draft baseline changed",
    "docs(planner): record resource draft recreation evidence"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "3de8997e1"
  },
  {
   "branch": "development/dot-backup-planner-write-receipt-20261217",
@@ -609,7 +642,8 @@
    "fix(backup): require a confirmed plan write before reporting restore and applying planner sidecars",
    "docs(backup): record verified planner write rejection and unchanged guards"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "c04f6cabd"
  },
  {
   "branch": "development/dot-backup-photo-source-sha-20261217",
@@ -626,7 +660,8 @@
    "docs: record reviewed photo source integrity regression and rollback",
    "docs: link reviewed photo integrity donor"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "ad27a3a5c"
  },
  {
   "branch": "development/dot-backup-unknown-coverage-20261217",
@@ -643,7 +678,8 @@
    "docs: record unknown backup coverage evidence and rollback",
    "docs: link precise coverage donor evidence"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "74a21cd2f"
  },
  {
   "branch": "development/dot-backup-media-preview-20261217",
@@ -660,7 +696,8 @@
    "docs: record backup media preview status evidence and rollback",
    "docs: link backup media evidence donor"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "126622c14"
  },
  {
   "branch": "development/permissions-a11y-20261217",
@@ -677,7 +714,8 @@
    "docs: record permission accessibility reproduction and Android test scope",
    "docs: pin permissions accessibility green evidence [skip ci]"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "213e3e894"
  },
  {
   "branch": "development/dot-gear-packing-draft-seam-20261218",
@@ -693,7 +731,8 @@
    "Recover bounded temporary Gear packing edits without touching inventory",
    "Record bounded packing state evidence and remaining runtime limit"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "628d04c32"
  },
  {
   "branch": "development/dot-backup-restore-readonly-staging-20261217",
@@ -709,7 +748,8 @@
    "docs: record blocked restore no-staging evidence and constraints",
    "docs: link isolated restore read-only donor checkpoint"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "d16fd5672"
  },
  {
   "branch": "development/dot-backup-preview-coverage-20261217",
@@ -725,7 +765,8 @@
    "fix(backup): disclose explicitly incomplete archive coverage in preview",
    "docs: record backup preview coverage regression and scoped rollback"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "c3d371de3"
  },
  {
   "branch": "development/dot-planner-creation-retry-receipt-20261217",
@@ -741,7 +782,8 @@
    "Show Planner save conflict within the open editor",
    "Record exact Planner retry conflict repository and dialog proofs [skip ci]"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "ca8e53080"
  },
  {
   "branch": "development/journal-fish-measurement-input-20261217",
@@ -757,7 +799,8 @@
    "Keep fish inputs intact and prevent saving malformed measurements",
    "Record exact RED and GREEN Journal fish measurement evidence [skip ci]"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "b2da938f1"
  },
  {
   "branch": "development/dot-restore-acceptance-20261216",
@@ -773,7 +816,8 @@
    "Record backup compatibility evidence and cross-store acceptance gaps",
    "Record verified two-scenario Android JVM restore result"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "778055280"
  },
  {
   "branch": "development/export-integrity-20261216",
@@ -789,7 +833,8 @@
    "Harden AI model I/O, storage diagnostics and offline regression coverage",
    "Verify PNG chunk integrity and honor cancellation throughout photo export"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "760e9a9de"
  },
  {
   "branch": "development/dot-reader-trail-offsets-20261218",
@@ -804,7 +849,8 @@
    "Verify related article has a distinct genuine scroll position",
    "Record independent Encyclopedia reader scroll position evidence"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "851b7f36f"
  },
  {
   "branch": "development/dot-backup-restore-readonly-port-038-20261217",
@@ -819,7 +865,8 @@
    "test(backup): retain media checks and port blocked restore regression",
    "ci: validate blocked restore and existing media evidence together"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "287b4695e"
  },
  {
   "branch": "development/dot-backup-export-interrupted-20261217",
@@ -834,7 +881,8 @@
    "fix(backup): explain accepted destination when reviewed snapshot was lost",
    "docs(backup): record export picker recreation proof [skip ci]"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "1e9572f72"
  },
  {
   "branch": "development/dot-journal-finish-draft-20261217",
@@ -849,7 +897,8 @@
    "fix(diary): restore bounded unsent finish comment for the same outing",
    "docs(diary): record exact finish comment restoration proof [skip ci]"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "69da5c64f"
  },
  {
   "branch": "development/local-ai-token-cancel-boundary-20261217",
@@ -864,7 +913,8 @@
    "Stop local token handoff before replay when cancellation arrives in the callback",
    "Record exact token callback cancellation RED and GREEN evidence"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "be10eb9b4"
  },
  {
   "branch": "development/dot-backup-invalid-preview-feedback-20261217",
@@ -879,7 +929,8 @@
    "fix: avoid claiming unobserved archive counts for rejected backup previews",
    "docs: record exact rejected-backup preview RED and GREEN evidence"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "ca8e53080"
  },
  {
   "branch": "development/dot-backup-unsupported-preview-20261217",
@@ -894,7 +945,8 @@
    "Do not present unconfirmed details for unsupported backup archives",
    "Record exact backup unsupported preview RED and GREEN evidence"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "cd5924156"
  },
  {
   "branch": "development/dot-journal-event-draft-recovery-20261217",
@@ -909,7 +961,8 @@
    "Restore event draft text and original revision only for the same outing",
    "Record exact Diary event draft restoration verification"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "93da06759"
  },
  {
   "branch": "development/dot-backup-gear-write-receipt-20261217",
@@ -924,7 +977,8 @@
    "fix(backup): count GEAR restore only after confirmed persistence",
    "docs(backup): record verified GEAR receipt and unchanged public restore guards"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "c04f6cabd"
  },
  {
   "branch": "development/dot-restore-journal-conflict-20261216",
@@ -939,7 +993,8 @@
    "Preserve ambiguous restore journal records and fail closed",
    "Document restore journal ambiguity and verification scope"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "778055280"
  },
  {
   "branch": "development/backup-provider-lifecycle-20261216",
@@ -954,7 +1009,8 @@
    "fix: preserve SAF provider failures and cancellation through backup inspection",
    "docs: record backup provider red and green evidence"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "cd0d2542b"
  },
  {
   "branch": "development/reliability-batch-20261216",
@@ -969,7 +1025,8 @@
    "Require process-local verified model file identity before digest cache reuse",
    "Harden AI model I/O, storage diagnostics and offline regression coverage"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "760e9a9de"
  },
  {
   "branch": "petro/qwen-optional-first-sample-20261220",
@@ -983,7 +1040,8 @@
    "test(ai): stage unwired Qwen phase receipt (UNVERIFIED) [skip ci]",
    "Prototype opt-in first sampled token measurement without private text [skip ci]"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "a28df30e7"
  },
  {
   "branch": "release-prep/in-app-data-notice-20261217",
@@ -997,7 +1055,8 @@
    "fix(privacy): disclose model download and optional CONNECT traffic",
    "docs: record exact package-free Android compile for data notice"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "1a2b0f946"
  },
  {
   "branch": "development/dot-field-reliability-validation-20261216",
@@ -1011,7 +1070,8 @@
    "Validate parallel DALVETER offline, restore and out-of-stock fixes",
    "Fix missing gear draft name in Android regression test"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "778055280"
  },
  {
   "branch": "development/upgrade-backup-candidate-20261216",
@@ -1025,7 +1085,8 @@
    "Validate in-place upgrade on the verified backup-boundary candidate",
    "Retry once after an identified Pixel Launcher ANR on the disposable emulator"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "1fbb15590"
  },
  {
   "branch": "development/ai-integrity-20261216",
@@ -1039,7 +1100,8 @@
    "Extend offline knowledge UI smoke and detect app crash/ANR events",
    "Require process-local verified model file identity before digest cache reuse"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "760e9a9de"
  },
  {
   "branch": "release-prep/rustore-privacy-data-draft-20261217",
@@ -1052,7 +1114,8 @@
   "subjects": [
    "docs: draft DALVETER privacy and data declarations from exact source"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "1a2b0f946"
  },
  {
   "branch": "development/emulator-knowledge-flow-20261216",
@@ -1065,7 +1128,8 @@
   "subjects": [
    "Extend offline knowledge UI smoke and detect app crash/ANR events"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "760e9a9de"
  },
  {
   "branch": "development/ai-super-lab-dot-20261217",
@@ -1083,7 +1147,8 @@
    "Record successful AI Super Lab batch validation",
    "Document Antigravity CLI setup and regional authorization result [skip ci]"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "e66d6b6f6"
  },
  {
   "branch": "development/lab-mcp-quota-integrity-20261217",
@@ -1101,7 +1166,8 @@
    "Record successful AI Super Lab batch validation",
    "Document Antigravity CLI setup and regional authorization result [skip ci]"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "e66d6b6f6"
  },
  {
   "branch": "development/lab-held-recovery-report-20261217",
@@ -1119,7 +1185,8 @@
    "Record successful AI Super Lab batch validation",
    "Document Antigravity CLI setup and regional authorization result [skip ci]"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "e66d6b6f6"
  },
  {
   "branch": "petro/design-ultra-lab-20261220",
@@ -1137,7 +1204,8 @@
    "feat(home): prioritize a verified trip action before tools",
    "docs: distinguish verified Home renders from design mockups"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "8583b6e7d"
  },
  {
   "branch": "development/lab-hosted-provider-holds-20261217",
@@ -1155,7 +1223,8 @@
    "Record successful AI Super Lab batch validation",
    "Document Antigravity CLI setup and regional authorization result [skip ci]"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "e66d6b6f6"
  },
  {
   "branch": "petro/native-regression-drafts-20261220",
@@ -1173,7 +1242,8 @@
    "Verify weather cache exact receipt boundary in host suite [skip ci]",
    "Cover half-pixel antimeridian viewport edges [skip ci]"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "ed784c6ff"
  },
  {
   "branch": "petro/nav-caption-unverified-20261220",
@@ -1191,7 +1261,8 @@
    "feat(home): prioritize a verified trip action before tools",
    "docs: distinguish verified Home renders from design mockups"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "8583b6e7d"
  },
  {
   "branch": "development/lab-antigravity-stop-20261217",
@@ -1209,7 +1280,8 @@
    "Record successful AI Super Lab batch validation",
    "Document Antigravity CLI setup and regional authorization result [skip ci]"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "e66d6b6f6"
  },
  {
   "branch": "petro/ai-synthetic-storage-batch-20261220",
@@ -1227,7 +1299,8 @@
    "Verify weather cache exact receipt boundary in host suite [skip ci]",
    "Assemble the three synthetic Android AI storage checks [skip ci]"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "ed784c6ff"
  },
  {
   "branch": "petro/ai-model-history-privacy-20261220",
@@ -1245,7 +1318,8 @@
    "Verify weather cache exact receipt boundary in host suite [skip ci]",
    "Test synthetic prompt history isolation after reset and scope revocation [skip ci]"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "ed784c6ff"
  },
  {
   "branch": "petro/ai-encyclopedia-stale-receipt-20261220",
@@ -1263,7 +1337,8 @@
    "Verify weather cache exact receipt boundary in host suite [skip ci]",
    "Test stale encyclopedia answer after history context reset [skip ci]"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "ed784c6ff"
  },
  {
   "branch": "development/dot-weather-cache-fallback-20261217",
@@ -1281,7 +1356,8 @@
    "fix(weather): account for wall-clock correction between forecast ticks",
    "docs(weather): record verified 36-test cache fallback evidence"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "dfe536331"
  },
  {
   "branch": "development/navigation-gesture-back-20261216",
@@ -1299,7 +1375,8 @@
    "Compare DALVETER edge gestures with Android Settings controls",
    "Remove display scaling from isolated Android gesture diagnostic"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "778055280"
  },
  {
   "branch": "development/dot-knowledge-queue-return-20261218",
@@ -1316,7 +1393,8 @@
    "Keep the queue recovery entry reachable when local reading fails",
    "Record exact reading queue recovery and accessible state evidence"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "bdc543188"
  },
  {
   "branch": "development/dot-route-signed-zero-20261217",
@@ -1333,7 +1411,8 @@
    "Canonicalize signed zero only when persisting a new route",
    "Record exact signed-zero route red and green runs [skip ci]"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "93da06759"
  },
  {
   "branch": "development/dot-offline-search-workspace-20261218",
@@ -1349,7 +1428,8 @@
    "Verify nested search isolation between partial field matches",
    "Record exact offline search allocation evidence"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "1444a147a"
  },
  {
   "branch": "development/dot-connect-gpx-ambiguity-20261216",
@@ -1365,7 +1445,8 @@
    "Keep already-saved Connect GPX sessions readable",
    "Record verified GPX import regression results"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "778055280"
  },
  {
   "branch": "development/dot-plus-code-recovery-20261218",
@@ -1380,7 +1461,8 @@
    "Reject truncated Plus Code pastes and guide correction offline",
    "Record exact offline Plus Code component and host verification"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "1444a147a"
  },
  {
   "branch": "development/dot-gear-inventory-classifier-20261218",
@@ -1395,7 +1477,8 @@
    "Classify offline gear kit readiness in one inventory lookup per position",
    "Record exact offline gear classifier work-budget evidence"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "05608b642"
  },
  {
   "branch": "development/dot-journal-duration-streaming-20261218",
@@ -1410,7 +1493,8 @@
    "Summarize offline journal durations without retaining duration rows",
    "Record exact offline journal duration work-budget evidence"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "d9fb5d7c2"
  },
  {
   "branch": "development/dot-track-inventory-metadata-20261217",
@@ -1425,7 +1509,8 @@
    "Inspect saved-track type and timestamp with one no-follow metadata read",
    "Record exact saved-track inventory metadata evidence"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "f4181f16d"
  },
  {
   "branch": "development/dot-route-reference-geometry-20261217",
@@ -1440,7 +1525,8 @@
    "Reuse verified offline route geometry while the navigation panel is open",
    "Record exact offline route geometry reuse proofs"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "9914a150d"
  },
  {
   "branch": "development/dot-knowledge-suggestion-budget-20261217",
@@ -1455,7 +1541,8 @@
    "Bound offline Encyclopedia typo suggestions to the visible result cap",
    "Record exact offline Encyclopedia retention evidence"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "9914a150d"
  },
  {
   "branch": "development/dot-weather-clock-rollback-033-20261217",
@@ -1470,7 +1557,8 @@
    "Withhold an already visible future-dated Weather forecast after clock rollback",
    "Record exact Weather clock rollback red-green evidence"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "47080a375"
  },
  {
   "branch": "development/dot-weather-stale-map-astro-032-20261217",
@@ -1485,7 +1573,8 @@
    "Hide solar times for an unconfirmed Weather MAP location",
    "Record exact Weather MAP and offline solar red-green evidence"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "c3d371de3"
  },
  {
   "branch": "development/dot-personal-gpx-write-receipt-20261217",
@@ -1500,7 +1589,8 @@
    "fix(gps): report GPX handoff without claiming destination verification",
    "docs(gps): save exact personal GPX handoff evidence [skip ci]"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "7ae682455"
  },
  {
   "branch": "development/lab-agent-queue-admission-20261217",
@@ -1515,7 +1605,8 @@
    "docs: preserve verified Actions evidence gate outcome [skip ci]",
    "Validate DALVETER agent queue ownership offline"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "c19d4c42a"
  },
  {
   "branch": "development/mapsforge-renderer-ownership-20261217",
@@ -1530,7 +1621,8 @@
    "Release Mapsforge resources only when AndroidView releases its renderer",
    "Record Mapsforge activation ownership RED/GREEN and device boundaries"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "c87d0f5e5"
  },
  {
   "branch": "development/offline-pager-accessibility-20261217",
@@ -1545,7 +1637,8 @@
    "Name Offline pagers by section and expose polite page status",
    "Record Offline pager accessibility proof [skip ci]"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "c87d0f5e5"
  },
  {
   "branch": "development/route-import-preview-a11y-20261217",
@@ -1560,7 +1653,8 @@
    "Announce Route Studio preview feedback and expose dialog headings",
    "Record exact route accessibility RED and GREEN receipts [skip ci]"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "b533e4230"
  },
  {
   "branch": "development/dot-planner-route-owner-20261217",
@@ -1575,7 +1669,8 @@
    "Require a stable Planner owner before choosing a route",
    "Record exact Planner route owner persistence verification"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "40210dd94"
  },
  {
   "branch": "development/dot-route-import-preflight-20261216",
@@ -1590,7 +1685,8 @@
    "Validate offline route imports before preview and JSON normalization",
    "Record offline route validation and recovery evidence"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "fcf663886"
  },
  {
   "branch": "petro/map-attached-layer-unverified-20261221",
@@ -1604,7 +1700,8 @@
    "[skip ci] test(map): require actual attached Anadyr as current Layers source",
    "[skip ci] map: report attached bundled Layers source separately"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "050aa6076"
  },
  {
   "branch": "petro/weather-pilot-zone-unverified-20261221",
@@ -1618,7 +1715,8 @@
    "feat(weather): stage strict local-time display for two verified pilot cities [skip ci]",
    "fix(weather): show timezone-aware labels only in the existing MET city pilot [skip ci]"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "050aa6076"
  },
  {
   "branch": "petro/weather-warning-ui-unverified-20261221",
@@ -1632,7 +1730,8 @@
    "Test unclipped weather warning at compact width and large font [skip ci]",
    "[skip ci] Preserve compact weather warning assertions from cloud draft"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "ed784c6ff"
  },
  {
   "branch": "petro/weather-warning-compact-20261220",
@@ -1646,7 +1745,8 @@
    "Test unclipped weather warning at compact width and large font [skip ci]",
    "Assert compact warning typography against real layout [skip ci]"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "ed784c6ff"
  },
  {
   "branch": "petro/map-api35-one-tap-probe-20261220",
@@ -1660,7 +1760,8 @@
    "Save synthetic Android 35 one-tap map probe and host selector tests [skip ci]",
    "Reject ambiguous Android map search field evidence [skip ci]"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "ed784c6ff"
  },
  {
   "branch": "development/gps-first-checkpoint-20261217",
@@ -1674,7 +1775,8 @@
    "Publish a new foreground GPS track only with its first durable point",
    "Record first durable GPS checkpoint RED/GREEN evidence"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "69da5c64f"
  },
  {
   "branch": "development/weather-forecast-time-label-20261217",
@@ -1688,7 +1790,8 @@
    "Disambiguate repeated local hours in saved weather forecasts",
    "Record repeated-hour weather forecast regression verification"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "c19d4c42a"
  },
  {
   "branch": "release-prep/official-mapsforge-regional-proof-20261217",
@@ -1702,7 +1805,8 @@
    "Document offline map import and source verification limits",
    "Record bounded official Mapsforge regional file proof"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "b533e4230"
  },
  {
   "branch": "development/dot-route-kml-preview-20261217",
@@ -1716,7 +1820,8 @@
    "Preview a bounded single KML route without saving it",
    "Record KML source, title and GPX isolation validation [skip ci]"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "93da06759"
  },
  {
   "branch": "release-prep/optional-provider-opt-in-proof-20261217",
@@ -1730,7 +1835,8 @@
    "docs: verify existing optional-provider opt-in boundaries",
    "docs: record exact OpenRouter transport-test blocker without bypass"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "da8a4518d"
  },
  {
   "branch": "fix/mapsforge-dateline-saved-points-20261217",
@@ -1744,7 +1850,8 @@
    "Correct offline Mapsforge camera and saved-point date-line projection",
    "Record four green date-line checks and 135 map regressions"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "dfe536331"
  },
  {
   "branch": "petro/weather-gps-foreground-20261220",
@@ -1757,7 +1864,8 @@
   "subjects": [
    "Cancel pending Weather GPS when Activity stops [skip ci]"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "ed784c6ff"
  },
  {
   "branch": "petro/map-target-probe-unverified-20261220",
@@ -1770,7 +1878,8 @@
   "subjects": [
    "Isolate map search button pointer and click diagnostics [skip ci]"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "ed784c6ff"
  },
  {
   "branch": "petro/map-pointer-probe-unverified-20261220",
@@ -1783,7 +1892,8 @@
   "subjects": [
    "Archive audited map touch observer as unverified diagnostic diff [skip ci]"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "d955c7f34"
  },
  {
   "branch": "petro/gps-unverified-20261220",
@@ -1796,7 +1906,8 @@
   "subjects": [
    "Preserve blocked GPS v3 as inert UNVERIFIED patches [skip ci]"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "a28df30e7"
  },
  {
   "branch": "petro/weather-unverified-20261220",
@@ -1809,7 +1920,8 @@
   "subjects": [
    "Preserve Weather freshness candidate as UNVERIFIED [skip ci]"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "a28df30e7"
  },
  {
   "branch": "release-prep/offline-map-source-guide-20261217",
@@ -1822,7 +1934,8 @@
   "subjects": [
    "Document offline map import and source verification limits"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "b533e4230"
  },
  {
   "branch": "release-prep/home-weather-source-only-proof-20261217",
@@ -1835,7 +1948,8 @@
   "subjects": [
    "docs: record exact local-only Home weather state rendering evidence"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "789340242"
  },
  {
   "branch": "development/offline-coordinate-spacing-20261216",
@@ -1848,7 +1962,8 @@
   "subjects": [
    "Accept pasted Unicode coordinate separators in offline search"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "778055280"
  },
  {
   "branch": "development/navigation-back-android-20261216",
@@ -1861,7 +1976,8 @@
   "subjects": [
    "Check system Back from knowledge to map on the Android emulator"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "317ea43bd"
  },
  {
   "branch": "development/dot-journal-adaptive-outing-controls-20261217",
@@ -1879,7 +1995,8 @@
    "test(journal): add paused fixtures to the clipping regression matrix",
    "ci(ui): isolate active/paused/empty Journal regression proof"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "d16fd5672"
  },
  {
   "branch": "development/dot-planner-worn-gear-20261217",
@@ -1897,7 +2014,8 @@
    "test(planner): show worn gear review alongside 100% marks",
    "fix(planner): show the worn gear review on the shared progress panel"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "47080a375"
  },
  {
   "branch": "development/journal-secondary-tab-semantics-20261217",
@@ -1915,7 +2033,8 @@
    "fix: expose History and Analytics as one group of Journal tabs",
    "docs: report unchanged core navigation and real Journal tab semantics gap"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "cd5924156"
  },
  {
   "branch": "development/welcome-durable-save-feedback-20261217",
@@ -1933,7 +2052,8 @@
    "fix: retain readable first-run feedback when guest setup cannot save",
    "docs: record first-run durable save feedback reproduction"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "da8a4518d"
  },
  {
   "branch": "development/dot-gear-maintenance-local-date-20261217",
@@ -1951,7 +2071,8 @@
    "ci(gear): preserve assertion details and cover maintenance source",
    "refactor(gear): use maintenance clock for default editor time"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "d16fd5672"
  },
  {
   "branch": "development/planner-card-deduplicated-open-20261217",
@@ -1969,7 +2090,8 @@
    "docs: record the duplicated Planner card accessibility target",
    "docs: record the exact Planner card accessibility acceptance [skip ci]"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "93da06759"
  },
  {
   "branch": "development/dot-ai-confirmed-delete-master-20261218",
@@ -1986,7 +2108,8 @@
    "docs: link one corrected package-free validation retry",
    "docs: record successful AI confirmed-delete regression retry"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "9562152fb"
  },
  {
   "branch": "development/dot-planner-preparation-recovery-20261218",
@@ -2003,7 +2126,8 @@
    "Trigger standalone Planner validation on its workflow changes",
    "Record exact source-only Planner preparation verification"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "bdc543188"
  },
  {
   "branch": "development/dot-gear-packing-session-recovery-20261218",
@@ -2020,7 +2144,8 @@
    "Give the isolated Gear semantics test worker bounded extra heap",
    "Document blocked Gear packing Compose proof without changing product"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "b727567e4"
  },
  {
   "branch": "development/dot-journal-outing-kind-compat-20261217",
@@ -2037,7 +2162,8 @@
    "docs: record journal outing reclassification regression evidence",
    "docs: point outing kind donor checkpoint at tested source"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "97e3121c2"
  },
  {
   "branch": "development/dot-kit-inventory-named-checkbox-20261217",
@@ -2054,7 +2180,8 @@
    "docs(gear): record named kit row checkbox red and green",
    "docs(gear): link named inventory checkbox evidence"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "97e3121c2"
  },
  {
   "branch": "development/dot-planner-kit-link-repair-20261217",
@@ -2071,7 +2198,8 @@
    "Let Planner users explicitly repair unavailable selected kit links",
    "Record complete Planner kit link RED and GREEN evidence"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "da8a4518d"
  },
  {
   "branch": "development/dot-journal-photo-cancellation-20261216",
@@ -2088,7 +2216,8 @@
    "test(journal): verify suppressed cleanup failure across coroutine dispatchers",
    "docs(journal): record verified red-green Android test evidence"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "1080ea664"
  },
  {
   "branch": "development/dot-gear-maintenance-calendar-stage2-20261217",
@@ -2104,7 +2233,8 @@
    "docs(gear): record maintenance date regression and verification",
    "docs(gear): record exact passing package-free maintenance job"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "74a21cd2f"
  },
  {
   "branch": "development/dot-journal-start-noop-20261217",
@@ -2120,7 +2250,8 @@
    "docs: record Journal start picker RED/GREEN evidence and rollback",
    "docs: point Journal donor checkpoint at tested source"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "47080a375"
  },
  {
   "branch": "development/dot-ai-process-receipt-master-20261218",
@@ -2135,7 +2266,8 @@
    "docs: record AI cold receipt integration scope",
    "docs: preserve verified AI cold receipt RED and GREEN results"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "e5873452e"
  },
  {
   "branch": "development/dot-gear-compare-diagnose-20261218",
@@ -2150,7 +2282,8 @@
    "Show actionable per-position Gear comparison diagnoses and open the exact kit",
    "Record exact Gear comparison diagnosis and 200 percent proof"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "176bf9e96"
  },
  {
   "branch": "development/dot-planner-resource-field-recovery-20261217",
@@ -2165,7 +2298,8 @@
    "Guide recovery of invalid pre-trip Planner resource input",
    "Record exact pre-trip resource recovery evidence"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "be1ae0bcb"
  },
  {
   "branch": "development/dot-planner-checklist-accessibility-20261217",
@@ -2180,7 +2314,8 @@
    "Name Planner checklist toggles by merging their checkbox and label",
    "Record exact Planner checklist Compose RED and GREEN evidence"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "7a917ca0c"
  },
  {
   "branch": "development/dot-planner-trip-link-extension-preservation-20261217",
@@ -2195,7 +2330,8 @@
    "fix(planner): preserve unrecognized trip-link data on edit",
    "docs(planner): record exact trip-link preservation evidence"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "1912ba771"
  },
  {
   "branch": "development/dot-gear-cost-input-20261217",
@@ -2210,7 +2346,8 @@
    "fix(gear): reject altered prices and preserve untouched costs",
    "docs(gear): record exact cost input red and green evidence"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "c3d371de3"
  },
  {
   "branch": "development/dot-year-review-export-receipt-20261217",
@@ -2225,7 +2362,8 @@
    "fix(journal): preserve a closed annual export on cancellation",
    "docs: record annual report cancellation regression evidence and rollback"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "c3d371de3"
  },
  {
   "branch": "development/dot-planner-minute-noop-20261217",
@@ -2240,7 +2378,8 @@
    "fix(planner): keep exact start when the shown minute is unchanged",
    "docs(planner): save exact same-minute round-trip proof [skip ci]"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "a73c8f552"
  },
  {
   "branch": "development/knowledge-collection-field-reuse-20261217",
@@ -2255,7 +2394,8 @@
    "Reuse bounded normalized fields within the selected Knowledge snapshot",
    "Record verified normalization work counts [skip ci]"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "be10eb9b4"
  },
  {
   "branch": "development/dot-planner-duration-paste-20261217",
@@ -2270,7 +2410,8 @@
    "Reject altered duration text before saving a Planner plan",
    "Record exact Planner duration red-green checks [skip ci]"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "97ab8a8b8"
  },
  {
   "branch": "development/dot-gear-item-quantity-input-20261217",
@@ -2285,7 +2426,8 @@
    "Validate the actual unmodified quantity text in the inventory editor",
    "Record exact Gear quantity red-green editor checks [skip ci]"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "a072d437a"
  },
  {
   "branch": "development/dot-ai-model-status-20261217",
@@ -2300,7 +2442,8 @@
    "Report header-only local model presence without claiming ready inference",
    "Record exact local model status red-green source proof [skip ci]"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "b533e4230"
  },
  {
   "branch": "development/dot-gear-kit-picker-stock-condition-20261217",
@@ -2315,7 +2458,8 @@
    "Show physical stock and actual condition separately in kit selection",
    "Record exact kit picker condition RED and GREEN evidence"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "b533e4230"
  },
  {
   "branch": "development/dot-ai-committed-reply-delivery-20261217",
@@ -2330,7 +2474,8 @@
    "Reconcile already saved AI replies after a cancelled UI handoff",
    "Record exact AI cancellation red-green source proof [skip ci]"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "0dd73fee9"
  },
  {
   "branch": "development/dot-gear-kit-draft-retry-20261217",
@@ -2345,7 +2490,8 @@
    "Retain kit draft and optimistic baseline through a failed catalog reload",
    "Record exact kit draft retention RED and GREEN results"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "0dd73fee9"
  },
  {
   "branch": "fix/journal-catch-weight-analytics-20261217",
@@ -2360,7 +2506,8 @@
    "Correct journal catch analytics for weight-only entries",
    "Record 107 green diary JVM regressions"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "213e3e894"
  },
  {
   "branch": "development/dot-planner-gear-care-readiness-20261217",
@@ -2375,7 +2522,8 @@
    "fix(planner): keep trips visible when kit care dates require attention",
    "docs(planner): record verified gear readiness red-green evidence"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "dfe536331"
  },
  {
   "branch": "development/dot-planner-active-trip-recovery-20261216",
@@ -2390,7 +2538,8 @@
    "Keep active expeditions visible in the default planner workspace",
    "Record active itinerary regression evidence and remove temporary CI"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "fcf663886"
  },
  {
   "branch": "development/upgrade-data-acceptance-20261216",
@@ -2405,7 +2554,8 @@
    "ci: pin APK verifier and preserve upgrade signature diagnostics",
    "test: find the persisted planner card in the real scrollable viewport"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "8cb6ea395"
  },
  {
   "branch": "petro/journal-finish-inline-20261220",
@@ -2419,7 +2569,8 @@
    "Keep journal save errors in the finish dialog [skip ci]",
    "Type the shared guarded dialog-dismiss callback explicitly [skip ci]"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "1ac6d257a"
  },
  {
   "branch": "development/dot-catalog-drawer-return-master-20261218",
@@ -2433,7 +2584,8 @@
    "Make the feature catalogue available directly from the navigation drawer",
    "Record exact drawer catalogue accessibility evidence"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "9562152fb"
  },
  {
   "branch": "development/dot-knowledge-browse-recovery-20261218",
@@ -2447,7 +2599,8 @@
    "Recover encyclopedia browsing from an unavailable personal list",
    "Record exact encyclopedia browse component checks"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "27d1edfe1"
  },
  {
   "branch": "development/dot-planner-resource-input-port-20261217",
@@ -2461,7 +2614,8 @@
    "test(planner): reproduce silently altered resource input paste",
    "fix(planner): port verified resource input guard without legacy CI"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "7ae682455"
  },
  {
   "branch": "fix/knowledge-collection-subject-search-20261217",
@@ -2475,7 +2629,8 @@
    "Find saved encyclopedia entries by their structured subjects",
    "Record 192 green encyclopedia JVM regressions"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "c04f6cabd"
  },
  {
   "branch": "petro/qwen-receipt-unverified-20261220",
@@ -2488,7 +2643,8 @@
   "subjects": [
    "test(ai): stage unwired Qwen phase receipt (UNVERIFIED) [skip ci]"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "a28df30e7"
  },
  {
   "branch": "petro/knowledge-unverified-20261220",
@@ -2501,7 +2657,8 @@
   "subjects": [
    "Preserve Knowledge empty-state candidate as UNVERIFIED [skip ci]"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "a28df30e7"
  },
  {
   "branch": "release-prep/readme-verified-candidate-status-20261217",
@@ -2514,7 +2671,8 @@
   "subjects": [
    "docs: separate current DALVETER candidate evidence from archived release claims"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "0dd73fee9"
  },
  {
   "branch": "development/control-center-theme-android-label-20261217",
@@ -2532,7 +2690,8 @@
    "test: capture the Android named checked state on the same node",
    "ci: verify the named Android theme control on a disposable emulator"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "da8a4518d"
  },
  {
   "branch": "development/cloud-android-studio-lab-20261217",
@@ -2549,7 +2708,8 @@
    "Reject non-opaque full-window captures in headless visual audit",
    "Record official screenshot engine compatibility gates without installing duplicates"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "683687530"
  },
  {
   "branch": "development/dot-safety-deadline-clock-033-20261217",
@@ -2566,7 +2726,8 @@
    "Keep exact Safety reminders and reject missing or ambiguous deadline minutes",
    "Record exact Safety deadline red-green and package-free evidence"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "47080a375"
  },
  {
   "branch": "development/control-center-theme-accessibility-20261217",
@@ -2583,7 +2744,8 @@
    "docs: record Control Center theme accessibility reproduction",
    "docs: record passing Control Center theme accessibility checks [skip ci]"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "1a2b0f946"
  },
  {
   "branch": "development/dot-photo-single-snapshot-master-20261218",
@@ -2599,7 +2761,8 @@
    "docs: qualify snapshot per-photo memory and caller cancellation",
    "docs: record 30 passing photo export JVM regressions"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "201d8142f"
  },
  {
   "branch": "development/dot-home-shortcut-recovery-20261217",
@@ -2615,7 +2778,8 @@
    "Recover stale home shortcut edits after explicit review without dropping the draft",
    "Record home shortcuts conflict RED and GREEN evidence"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "9914a150d"
  },
  {
   "branch": "fix/visual-inspection-ui-dispatcher-20261217",
@@ -2631,7 +2795,8 @@
    "Link full no-package verification for visual dispatcher follow-up",
    "Record full JVM and lint pass for the visual fixture"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "1080ea664"
  },
  {
   "branch": "development/webp-export-20261216",
@@ -2647,7 +2812,8 @@
    "docs: link isolated WebP verification run",
    "docs: record WebP export red and green regression evidence"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "8cb6ea395"
  },
  {
   "branch": "development/dot-field-supplies-stock-input-034-20261217",
@@ -2662,7 +2828,8 @@
    "Reject malformed stock pastes without changing field supply arithmetic",
    "Record source-only field supplies input red-green and rollback"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "97e3121c2"
  },
  {
   "branch": "development/profile-data-notice-heading-20261217",
@@ -2677,7 +2844,8 @@
    "Expose data disclosure titles as accessible headings",
    "Record exact Profile disclosure heading proof [skip ci]"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "69da5c64f"
  },
  {
   "branch": "development/dot-community-draft-revision-20261217",
@@ -2692,7 +2860,8 @@
    "Require the latest confirmed draft before an open Community editor writes",
    "Record exact Community editor revision RED and GREEN evidence"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "13dfd7d58"
  },
  {
   "branch": "development/model-download-file-error-20261217",
@@ -2707,7 +2876,8 @@
    "Keep private model pathname out of download status",
    "Record synthetic model download diagnostic redaction proof"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "13dfd7d58"
  },
  {
   "branch": "development/field-battery-presence-20261217",
@@ -2722,7 +2892,8 @@
    "Keep explicit battery absence out of device readings",
    "Record Field battery presence RED/GREEN evidence"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "0dd73fee9"
  },
  {
   "branch": "development/dot-safety-checklist-edit-recovery-20261217",
@@ -2737,7 +2908,8 @@
    "Keep checklist edit target and original CAS baseline in saved screen state",
    "Record exact Safety checklist edit recovery evidence"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "789340242"
  },
  {
   "branch": "development/dot-journal-export-atomic-rows-20261217",
@@ -2752,7 +2924,8 @@
    "Capture Diary text and attachment rows inside one Room read boundary",
    "Record exact Diary export consistent-row RED and GREEN results"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "93da06759"
  },
  {
   "branch": "development/dot-safety-reminder-foreground-20261217",
@@ -2767,7 +2940,8 @@
    "Refresh Safety reminder readiness when the screen resumes",
    "Record exact Safety reminder foreground RED and GREEN evidence"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "40210dd94"
  },
  {
   "branch": "development/community-storage-cancel-20261216",
@@ -2782,7 +2956,8 @@
    "Record the local community cancellation regression plan",
    "Propagate cancellation while reading local community data"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "1fbb15590"
  },
  {
   "branch": "petro/design-functional-icons-unverified-20261221",
@@ -2796,7 +2971,8 @@
    "[skip ci] Add original compact Home function icons as isolated SVGs",
    "[skip ci] Draft 24dp Android vector equivalents for Home quick tools"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "050aa6076"
  },
  {
   "branch": "petro/journal-completed-edit-clock-20261220",
@@ -2810,7 +2986,8 @@
    "Add tests for completed-outing start edits and legacy notes [skip ci]",
    "Protect completed outing start edits without blocking legacy note edits [skip ci]"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "1ac6d257a"
  },
  {
   "branch": "development/dot-control-center-menu-wrap-20261218",
@@ -2824,7 +3001,8 @@
    "Wrap Control Center destinations into visible rows",
    "Record independent Control Center 200 percent menu evidence"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "7b1593870"
  },
  {
   "branch": "development/dot-field-calculator-return-20261218",
@@ -2838,7 +3016,8 @@
    "Return from a long field calculator to its header without losing the draft",
    "Record exact field calculator return and draft verification"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "3ef561962"
  },
  {
   "branch": "development/dot-field-battery-confirmation-20261218",
@@ -2852,7 +3031,8 @@
    "Make field battery measurement confirmation accessible and validate prerequisites",
    "Record exact field battery accessibility and policy checks"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "7ad35532c"
  },
  {
   "branch": "development/dot-astronomy-date-mode-032-20261217",
@@ -2866,7 +3046,8 @@
    "Port verified explicit UTC astronomy mode onto candidate 032",
    "Record exact candidate 032 astronomy Compose regression evidence"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "c3d371de3"
  },
  {
   "branch": "development/model-native-log-privacy-20261217",
@@ -2880,7 +3061,8 @@
    "Remove private path and exception body from model load diagnostics",
    "Record exact host JNI syntax check"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "13dfd7d58"
  },
  {
   "branch": "development/dot-compass-reading-expiry-20261217",
@@ -2894,7 +3076,8 @@
    "Expire live compass readings using monotonic sensor time",
    "Record exact 225-case compass proof [skip ci]"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "93da06759"
  },
  {
   "branch": "development/candidate-emulator-20261216",
@@ -2908,7 +3091,8 @@
    "Run authorized debug emulator checks for the unified candidate",
    "docs: record verified Android and emulator acceptance evidence"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "95667cb49"
  },
  {
   "branch": "petro/p0-smoke-unverified-20261220",
@@ -2921,7 +3105,8 @@
   "subjects": [
    "Archive proven synthetic smoke candidate pending caller migration [skip ci]"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "d955c7f34"
  },
  {
   "branch": "petro/p0-visual-assets-20261220",
@@ -2934,7 +3119,8 @@
   "subjects": [
    "Preserve unused visual outside APK assets pending test [skip ci]"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "d955c7f34"
  },
  {
   "branch": "fix/welcome-headless-contrast-20261217",
@@ -2947,7 +3133,8 @@
   "subjects": [
    "Fix first-run headings contrast and verify eight headless configurations"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "a3d4c7270"
  },
  {
   "branch": "development/dot-home-current-outing-20261217",
@@ -2960,7 +3147,8 @@
   "subjects": [
    "Open the current outing directly from the Home overview card"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "2c4c23506"
  },
  {
   "branch": "release-prep/api26-target35-source-compatibility-20261217",
@@ -2973,7 +3161,8 @@
   "subjects": [
    "docs: delimit reviewed source-only Android 26 and 35 compatibility evidence"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "93da06759"
  },
  {
   "branch": "development/detekt-baseline-evidence-20261216",
@@ -2986,7 +3175,8 @@
   "subjects": [
    "Reconstruct the original Detekt baseline without lowering rule budgets"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "d0a44d241"
  },
  {
   "branch": "development/upgrade-latest-candidate-20261216",
@@ -2999,7 +3189,8 @@
   "subjects": [
    "Verify in-place upgrade on the latest validated DALVETER source"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "72c3861d9"
  },
  {
   "branch": "development/field-arithmetic-20261216",
@@ -3012,6 +3203,7 @@
   "subjects": [
    "refactor(field): exact conservative battery reserve arithmetic"
   ],
-  "integration": "READY_TO_INTEGRATE"
+  "integration": "READY_TO_INTEGRATE",
+  "group_mb": "8386840a9"
  }
 ]
