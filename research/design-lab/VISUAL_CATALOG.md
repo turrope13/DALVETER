@@ -13,7 +13,8 @@
 | `fd13af2ec613e3291b331add35824f01e6e69729` | 2026-12-23 | security-workflow (внешний вид без изменений) |
 | `01e67604fd9576c405224d537a87f22d27c31e72` | 2026-12-23 | **dv-bottom-sheet** (Places), **dv-quick-actions** (Home, «Все инструменты») |
 | `9b3b72e9b4f5a3051cf6531c4e23d71f38ac6945` | 2026-12-23 | **dv-swipe-commit** (Places), Journal state views |
-| `c4d4211ebd5270ade0ae8ba6e0f1faeeb469cf42` | 2026-12-24 | ЭТАП017/018: measure-линейка, закрытый контур (площадь/периметр), TemperatureChart, WindIndicator — **текущий** (12 PNG: welcome/home/places/weather/journal/gear/encyclopedia/planner/profile/settings + night-пара) |
+| `c4d4211ebd5270ade0ae8ba6e0f1faeeb469cf42` | 2026-12-24 | ЭТАП017/018: measure-линейка, закрытый контур (площадь/периметр), TemperatureChart, WindIndicator (12 PNG) |
+| `828a52a9d2c91fc3529048cf944d672306451ea6` | 2026-12-24 | ЭТАП018: import-прогресс каталога карт + **measure-состояния, hourly-chart, places-night** — **текущий** (15 PNG) |
 
 ## 2. Экраны (файлы в каждом runs/)
 
@@ -31,14 +32,14 @@
 
 ### Measure-снимки (ЭТАП018 §26) — статус
 
-| Кадр | Файл | Статус |
+| Кадр | Файл (runs/828a52a9d…) | Статус |
 |---|---|---|
-| Карта до | `places.png` (runs/c4d4211eb) | ✓ опубликован |
-| Режим измерения | `places-measure-mode.png` | ждёт зелёного shots-workflow (тесты в `25744e77f+`) |
-| Несколько точек | `places-measure-points.png` | ждёт |
-| Fallback (starter overview) | `places-measure-unavailable.png` | ждёт |
-| Weather hourly (chart+wind) | `weather-hourly.png` | ждёт |
-| Places ночь | `places-night.png` | ждёт |
+| Карта до | `places.png` | ✓ опубликован |
+| Fallback (starter overview) | `places-measure-unavailable.png` | ✓ опубликован — **честное состояние**: в JVM/Robolectric bundled-бейзмап недоступен (`MapBasemapAvailability.Available` = false → панель измерения не показывается) |
+| Режим измерения | `places-measure-mode.png` | ⛔ требует среду с Available-картой (физическое устройство/emulator; Robolectric ≠ устройство, §26; новые APK без разрешения §42 — BLOCKED) |
+| Несколько точек | `places-measure-points.png` | ⛔ то же |
+| Weather hourly (chart+wind) | `weather-hourly.png` | ✓ опубликован |
+| Places ночь | `places-night.png` | ✓ опубликован |
 
 > Robolectric/JVM-рендер ≠ физическое устройство (§26). Измерительные кадры фиксируют честное состояние:
 > если bundled-карта в тестовой среде недоступна — публикуется `places-measure-unavailable`, а не имитация.
