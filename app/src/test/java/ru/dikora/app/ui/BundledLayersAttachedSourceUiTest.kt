@@ -98,32 +98,27 @@ class BundledLayersAttachedSourceUiTest {
         val inDialog = hasAnyAncestor(isDialog())
         val heading = inDialog and hasText("Доступные слои")
         val before = prerequisite("ATTACHED_BEFORE") {
-            // Return to index zero before measuring; no scroll between the before/after attachment proofs.
-            val list = hasScrollToKeyAction()
-            compose.waitUntil(10_000) { count(list) == 1 }
-            compose.onNode(list).performScrollToIndex(0)
+            // Keep every original prerequisite, timeout and ordering; collect only
+            // sanitized counts/booleans when one fails. No second click or retry.
+            var checkpoint = "LIST_WAIT"
             try {
+                val list = hasScrollToKeyAction()
+                compose.waitUntil(10_000) { count(list) == 1 }
+                checkpoint = "LIST_SCROLL"
+                compose.onNode(list).performScrollToIndex(0)
+                checkpoint = "WAIT_ATTACHMENT"
                 compose.waitUntil(10_000) { count(toolbar) == 1 && attached(sample) != null }
-            } catch (timeout: androidx.compose.ui.test.ComposeTimeoutException) {
-                val toolbarCount = count(toolbar)
-                val attachedNow = attached(sample) != null
-                val viewCount = compose.runOnUiThread {
-                    var n = 0
-                    fun walk(v: View) {
-                        if (v is org.mapsforge.map.view.MapView && v.isAttachedToWindow && v.isShown && v.width > 0 && v.height > 0) n++
-                        if (v is android.view.ViewGroup) for (i in 0 until v.childCount) walk(v.getChildAt(i))
-                    }
-                    walk(compose.activity.window.decorView)
-                    n
-                }
-                throw AssertionError(
-                    "ATTACHED_BEFORE timeout: toolbarCount=$toolbarCount attached=$attachedNow visibleMapViews=$viewCount",
-                    timeout,
-                )
+                checkpoint = "TOOLBAR_DISPLAY"
+                compose.onNode(toolbar).assertIsDisplayed()
+                checkpoint = "DIALOG_AND_CACHE"
+                check(count(heading) == 0 && pinnedCache(fixture))
+                checkpoint = "ATTACHMENT_FINAL"
+                checkNotNull(attached(sample))
+            } catch (failure: AssertionError) {
+                throw attachmentDiagnostic(checkpoint, failure, sample, toolbar, heading, fixture)
+            } catch (failure: Exception) {
+                throw attachmentDiagnostic(checkpoint, failure, sample, toolbar, heading, fixture)
             }
-            compose.onNode(toolbar).assertIsDisplayed()
-            check(count(heading) == 0 && pinnedCache(fixture))
-            checkNotNull(attached(sample))
         }
         prerequisite("LAYERS_DIALOG_ACTION") {
             clickSemanticsOnce(toolbar)
@@ -203,6 +198,92 @@ class BundledLayersAttachedSourceUiTest {
         Attachment(view, layer, store)
     }
 
+    // Repeat the exact attachment predicates only after failure, with safe facts.
+    private fun attachmentProbe(sample: BundledChukotkaPilot.Sample): String = compose.runOnUiThread {
+        val views = ArrayList<MapView>()
+        var allMapViews = 0
+        var attachedMapViews = 0
+        fun walk(v: View) {
+            if (v is MapView) {
+                allMapViews++
+                if (v.isAttachedToWindow) attachedMapViews++
+                if (v.isAttachedToWindow && v.isShown && v.width > 0 && v.height > 0) views.add(v)
+            }
+            if (v is ViewGroup) for (i in 0 until v.childCount) walk(v.getChildAt(i))
+        }
+        walk(compose.activity.window.decorView)
+        val counts = "all_map_views=$allMapViews attached_map_views=$attachedMapViews visible_map_views=${views.size}"
+        val view = views.singleOrNull() ?: return@runOnUiThread "$counts reason=VIEW_COUNT"
+        val layers = view.layerManager.layers.filterIsInstance<TileRendererLayer>()
+        val layerCount = "$counts renderer_layers=${layers.size}"
+        val layer = layers.singleOrNull() ?: return@runOnUiThread "$layerCount reason=LAYER_COUNT"
+        if (!layer.isVisible) return@runOnUiThread "$layerCount reason=LAYER_HIDDEN"
+        val store = layer.mapDataStore as? MapFile ?: return@runOnUiThread "$layerCount reason=STORE_TYPE"
+        val bounds = store.boundingBox()
+        val expected = sample.bounds
+        val position = view.model.mapViewPosition.mapPosition
+            ?: return@runOnUiThread "$layerCount reason=NO_POSITION"
+        val sizeMatches = store.mapFileInfo.fileSize == BYTES.toLong()
+        val boundsMatch = near(bounds.minLatitude, expected.south) && near(bounds.minLongitude, expected.west) &&
+            near(bounds.maxLatitude, expected.north) && near(bounds.maxLongitude, expected.east)
+        val zoomMatches = position.zoomLevel.toInt() == 16
+        val latitudeMatches = near(position.latLong.latitude, sample.center.latitude)
+        val longitudeMatches = near(position.latLong.longitude, sample.center.longitude)
+        val flags = "$layerCount file_size=${bit(sizeMatches)} bounds=${bit(boundsMatch)} " +
+            "zoom=${bit(zoomMatches)} latitude=${bit(latitudeMatches)} longitude=${bit(longitudeMatches)}"
+        if (!sizeMatches || !boundsMatch || !zoomMatches || !latitudeMatches || !longitudeMatches) {
+            return@runOnUiThread "$flags reason=METADATA_OR_CAMERA"
+        }
+        "$flags reason=ATTACHED"
+    }
+
+    // Never propagate arbitrary exception text (paths/semantics may hold private details).
+    // These fixed fields retain the failed checkpoint and exact original exception type.
+    private class DiagnosticFailure(val facts: String) : AssertionError(facts)
+
+    private fun <T> safeFact(action: () -> T): String = try {
+        action().toString()
+    } catch (failure: AssertionError) {
+        "unavailable_${failure.javaClass.simpleName}"
+    } catch (failure: Exception) {
+        "unavailable_${failure.javaClass.simpleName}"
+    }
+
+    private fun attachmentDiagnostic(
+        checkpoint: String,
+        cause: Throwable,
+        sample: BundledChukotkaPilot.Sample,
+        toolbar: SemanticsMatcher,
+        heading: SemanticsMatcher,
+        fixture: File,
+    ): DiagnosticFailure {
+        val semanticNodes = try {
+            compose.onAllNodes(SemanticsMatcher("diagnostic visible tree") { true }).fetchSemanticsNodes()
+        } catch (_: AssertionError) {
+            null
+        } catch (_: Exception) {
+            null
+        }
+        fun diagnosticCount(matcher: SemanticsMatcher): String =
+            semanticNodes?.count(matcher::matches)?.toString() ?: "unavailable_SemanticsSnapshot"
+        val fields = listOf(
+            "checkpoint=$checkpoint",
+            "cause_type=${cause.javaClass.simpleName}",
+            "list_count=${diagnosticCount(hasScrollToKeyAction())}",
+            "toolbar_count=${diagnosticCount(toolbar)}",
+            "dialog_heading_count=${diagnosticCount(heading)}",
+            "overview_count=${diagnosticCount(hasText("Обзор · не для навигации · Natural Earth"))}",
+            "offer_count=${diagnosticCount(hasText("Дороги: Анадырь") and hasClickAction())}",
+            "preview_title_count=${diagnosticCount(hasText("${sample.title} · дороги на тестовом участке"))}",
+            "opening_count=${diagnosticCount(hasText("Открываем подробный слой…"))}",
+            "unavailable_count=${diagnosticCount(hasText("Подробный слой недоступен"))}",
+            "return_count=${diagnosticCount(hasText("Вернуться к обзорной карте") and hasClickAction())}",
+            "cache_pinned=${safeFact { bit(pinnedCache(fixture)) }}",
+            safeFact { attachmentProbe(sample) }.let { if (it.startsWith("unavailable_")) "attachment_probe=$it" else it },
+        )
+        return DiagnosticFailure(fields.joinToString(" "))
+    }
+
     private fun pinnedCache(file: File): Boolean {
         if (!Files.isRegularFile(file.toPath(), LinkOption.NOFOLLOW_LINKS) || file.length() != BYTES.toLong())
             return false
@@ -216,10 +297,12 @@ class BundledLayersAttachedSourceUiTest {
 
     private inline fun <T> prerequisite(phase: String, action: () -> T): T = try {
         action()
-    } catch (_: AssertionError) {
-        throw AssertionError("$PREFIX outcome=BLOCKED phase=$phase")
-    } catch (_: Exception) {
-        throw AssertionError("$PREFIX outcome=BLOCKED phase=$phase")
+    } catch (failure: DiagnosticFailure) {
+        throw AssertionError("$PREFIX outcome=BLOCKED phase=$phase ${failure.facts}")
+    } catch (failure: AssertionError) {
+        throw AssertionError("$PREFIX outcome=BLOCKED phase=$phase cause_type=${failure.javaClass.simpleName}")
+    } catch (failure: Exception) {
+        throw AssertionError("$PREFIX outcome=BLOCKED phase=$phase cause_type=${failure.javaClass.simpleName}")
     }
 
     private companion object {

@@ -2,6 +2,8 @@ package ru.dikora.app.ui.screens
 
 import android.Manifest.permission.ACCESS_FINE_LOCATION
 import android.location.Location
+import android.content.pm.PackageManager
+import android.os.Looper
 import android.os.SystemClock
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Column
@@ -11,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.lifecycle.Lifecycle
+import androidx.core.content.ContextCompat
 import java.io.File
 import java.util.UUID
 import ru.dikora.app.data.PlaceCoordinates
@@ -122,17 +125,47 @@ class TrackRecordingPanelTest {
     }
 
     @Test fun permissionRevokedWhileFixPendingDoesNotCreateFile() {
-        val app = shadowOf(compose.activity.application)
-        app.grantPermissions(ACCESS_FINE_LOCATION)
+        val activity = compose.activity
+        val app = shadowOf(activity.application)
+        val context = activity.applicationContext
+        compose.runOnUiThread {
+            app.grantPermissions(ACCESS_FINE_LOCATION)
+            assertEquals(PackageManager.PERMISSION_GRANTED,
+                ContextCompat.checkSelfPermission(context, ACCESS_FINE_LOCATION))
+        }
         val pending = CompletableDeferred<Unit>()
         val entered = CompletableDeferred<Unit>()
-        render { entered.complete(Unit); pending.await(); fix(5f) }
-        tap("Начать запись GPS")
-        compose.waitUntil(15000) { entered.isCompleted }
-        app.denyPermissions(ACCESS_FINE_LOCATION)
-        pending.complete(Unit)
-        waitForText("Проверьте разрешение геолокации")
-        assertTrue(files().isEmpty())
+        fun assertRecorderMain(stage: String) {
+            val main = Looper.getMainLooper()
+            val correctThread = Thread.currentThread() === main.thread && Looper.myLooper() == main
+            println("TRACK-RECORDER-DIAG $stage main=$correctThread")
+            assertTrue("Recorder $stage must run on the Android main thread", correctThread)
+        }
+        try {
+            render {
+                assertRecorderMain("request-entry")
+                entered.complete(Unit)
+                pending.await()
+                assertRecorderMain("resumed-pending-fix")
+                fix(5f)
+            }
+            tap("Начать запись GPS")
+            compose.waitUntil(15000) { entered.isCompleted }
+            compose.runOnUiThread {
+                app.denyPermissions(ACCESS_FINE_LOCATION)
+                assertEquals(PackageManager.PERMISSION_DENIED,
+                    ContextCompat.checkSelfPermission(context, ACCESS_FINE_LOCATION))
+            }
+            assertTrue("Fixture releases exactly one pending fix", pending.complete(Unit))
+            waitForText("Проверьте разрешение геолокации")
+            compose.waitUntil(15000) {
+                compose.onAllNodes(hasText("Начать запись GPS") and isEnabled()).fetchSemanticsNodes().isNotEmpty()
+            }
+            compose.onNodeWithText("Начать запись GPS").assertIsEnabled()
+            assertTrue(files().isEmpty())
+        } finally {
+            if (!pending.isCompleted) pending.cancel()
+        }
     }
     @Test fun refreshKeepsSelectedIdentityAndDeleteRequiresConfirmation() =
         verifyDeleteFeedback(Dispatchers.IO)

@@ -1,4 +1,4 @@
-name: Outdoor DALVETER verified RED / GREEN (no package)
+name: Outdoor DALVETER exact full-only blocker diagnostic (no package)
 on:
   push:
     branches: ['petro/resume-20261225']
@@ -8,249 +8,169 @@ concurrency:
   group: dalveter-resume-20261225-readonly
   cancel-in-progress: false
 jobs:
-  verify:
+  diagnose:
     if: >-
       github.repository == 'turrope13/DALVETER' &&
       github.event.repository.private == false &&
       github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
-      (startsWith(github.event.head_commit.message, '[qa-red]') || startsWith(github.event.head_commit.message, '[qa-green]'))
+      startsWith(github.event.head_commit.message, '[qa-fulldiag]')
     runs-on: ubuntu-24.04
-    timeout-minutes: 75
+    timeout-minutes: 18
     env:
-      PHASE: ${{ startsWith(github.event.head_commit.message, '[qa-red]') && 'red' || 'green' }}
-      BASE: d37e3983760e33e11403d92f80c6801fe467416e
+      DIAG_BASE: 8f6e598010885e60eb99356f91b58df1f38a4b78
       DALVETER_CI_MAVEN_MIRROR: '1'
     steps:
-      - name: Checkout the exact pushed commit, without retained credentials
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # official v7.0.1
+      - name: Checkout exact pushed diagnostic, no retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ github.sha }}
-          fetch-depth: 12
+          fetch-depth: 8
           persist-credentials: false
           submodules: false
           lfs: false
-      - name: Verify source scope and launcher before executing Gradle
+      - name: Confirm exact parent and diagnostic-only test message changes, no production delta
         shell: bash
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          test "$(git rev-parse "$BASE^{tree}")" = 5cca2409453e9ba38ef60ab032cdc2223dea5062
-          git merge-base --is-ancestor "$BASE" HEAD
+          test "$(git rev-parse HEAD^)" = "$DIAG_BASE"
+          test "$(git rev-parse "$DIAG_BASE^{tree}")" = aae5e34c19b80cba111d412899c4d653a18b197c
           test -z "$(git status --porcelain)"
           python3 - <<'PY'
-          import os, subprocess
-          paths = {p.decode() for p in subprocess.check_output(['git','diff','--name-only','-z',os.environ['BASE'],'HEAD']).split(b'\0') if p}
-          gear = 'app/src/test/java/ru/dikora/app/data/backup/BackupGearWriteReceiptTest.kt'
-          workflow = '.github/workflows/outdoor-resume-validation.yml'
-          allowed = {gear,workflow}
-          if os.environ['PHASE'] == 'green':
-              allowed |= {'app/src/test/java/ru/dikora/app/ui/WeatherForecastWarningCompactUiTest.kt',
-                          'app/src/main/java/ru/dikora/app/data/backup/BackupArchive.kt'}
-          required=set(allowed)
-          focus=[]
-          groups=[
-            ({'app/src/main/java/ru/dikora/app/data/GpsLocationProvider.kt',
-              'app/src/test/java/ru/dikora/app/data/GpsLocationProviderPermissionTest.kt'},
-             ['ru.dikora.app.data.GpsLocationProviderPermissionTest']),
-            ({'app/src/main/java/ru/dikora/app/data/ai/FieldAdvicePolicy.kt',
-              'app/src/test/java/ru/dikora/app/data/ai/FieldAdvicePolicyTest.kt'},
-             ['ru.dikora.app.data.ai.FieldAdvicePolicyTest']),
-            ({'app/src/main/java/ru/dikora/app/ui/screens/MapMeasureDraft.kt',
-              'app/src/main/java/ru/dikora/app/ui/screens/PlacesScreen.kt',
-              'app/src/test/java/ru/dikora/app/ui/screens/MapMeasureDraftTest.kt',
-              'app/src/test/java/ru/dikora/app/ui/screens/CompactMapViewportPanelTest.kt'},
-             ['ru.dikora.app.ui.screens.MapMeasureDraftTest','ru.dikora.app.ui.screens.CompactMapViewportPanelTest'])]
-          if os.environ['PHASE']=='green':
-              for files,classes in groups:
-                  if paths & files:
-                      if not files<=paths: raise SystemExit('Incomplete source/test pair for '+str(classes))
-                      allowed |= files; focus.extend(classes)
-          if os.environ['PHASE']=='green':
-              if len(allowed)!=12 or paths!=allowed: raise SystemExit('Expected exact twelve reviewed GREEN paths')
-              parent='bb640486af9fb47fc407c8bad1c542e1f9af54e0'
-              if subprocess.check_output(['git','rev-parse','HEAD^']).decode().strip()!=parent: raise SystemExit('GREEN parent must be exact diagnostic commit')
-              if subprocess.check_output(['git','rev-parse',parent+'^{tree}']).decode().strip()!='c247529662a6988c5c9bb22b0d0bae06b21967cf': raise SystemExit('Wrong diagnostic tree')
-              delta={p.decode() for p in subprocess.check_output(['git','diff','--name-only','-z',parent,'HEAD']).split(b'\0') if p}
-              map_prod='app/src/main/java/ru/dikora/app/ui/screens/PlacesScreen.kt'
-              map_test='app/src/test/java/ru/dikora/app/ui/screens/CompactMapViewportPanelTest.kt'
-              if not {workflow,map_prod}<=delta<={workflow,map_prod,map_test}: raise SystemExit('Unexpected delta beyond map correction + workflow')
-          elif paths!=required: raise SystemExit('Unreviewed RED delta / required file missing')
-          with open(os.path.join(os.environ['RUNNER_TEMP'],'extra-classes'),'w') as f:
-              for name in focus: print(name,file=f)
+          import os,re,subprocess
+          from pathlib import Path
+          mp='app/src/test/java/ru/dikora/app/ui/BundledLayersAttachedSourceUiTest.kt'
+          tp='app/src/test/java/ru/dikora/app/ui/screens/TrackRecordingPanelTest.kt'
+          wf='.github/workflows/outdoor-resume-validation.yml'
+          delta={p.decode() for p in subprocess.check_output(['git','diff','--name-only','-z',os.environ['DIAG_BASE'],'HEAD']).split(b'\0') if p}
+          if delta!={wf,mp,tp}:sys.exit('Unexpected path delta; only reviewed two test diagnostics and this workflow allowed')
+          for path,oid in ((mp,'7f14071c480e743ddc314e00c63b4723bdd2b044'),(tp,'f85d19d42bc78be30d0e0a795c2b3e462079f9ca')):
+              if subprocess.check_output(['git','rev-parse','HEAD:'+path]).decode().strip()!=oid:sys.exit('Reviewed diagnostic test blob mismatch')
+          expected={mp:{'layersReportsAttachedAnadyrInsteadOfParentCatalogPrompt'},tp:{'oneFixSurvivesStopAndOffersExport','inaccurateFixDoesNotCreateAFile','pauseCancelsPendingGpsAndResumeRequiresNewClick','cachedFirstFixDoesNotCreateFile','permissionRevokedWhileFixPendingDoesNotCreateFile','refreshKeepsSelectedIdentityAndDeleteRequiresConfirmation','refreshThatCompletesBeforeTheSiblingReadKeepsDeleteFeedback','fileDisappearanceInTheCurrentInventoryStillShowsMissingMessage','obsoleteReadCanFinishAfterNewSelectionWithoutAStaleMissingMessage'}}
+          for p,names in expected.items():
+              before=subprocess.check_output(['git','show',os.environ['DIAG_BASE']+':'+p]).decode()
+              after=Path(p).read_text()
+              for src in (before,after):
+                  actual=re.findall(r'@Test\s+fun\s+(\w+)\s*\(',src)
+                  if len(actual)!=len(names) or set(actual)!=names:sys.exit('Test methods changed')
+                  if re.findall(r'@Config\(sdk\s*=\s*\[([^]]+)\]',src)!=['34']:sys.exit('SDK fixture changed')
           PY
           printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
           grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
           test -x "$JAVA_HOME_17_X64/bin/java"
           test -f "$ANDROID_HOME/platforms/android-35/android.jar"
-          "$JAVA_HOME_17_X64/bin/java" -version
           echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
           echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
-          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-outdoor" >> "$GITHUB_ENV"
-          echo "Phase $PHASE; HEAD=$(git rev-parse HEAD); tree=$(git rev-parse 'HEAD^{tree}'); JDK17; SDK35; no APK/AAB/native" >> "$GITHUB_STEP_SUMMARY"
-      - name: Focused classes and exact XML proof
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-outdoor-full-only-diagnostic" >> "$GITHUB_ENV"
+      - name: Run exactly two classes / ten methods and read sanitized XML only
         shell: bash
         run: |
           set -euo pipefail
-          cat >"$RUNNER_TEMP/gradle-readonly" <<'SH'
-          #!/usr/bin/env bash
-          set -euo pipefail
-          exec bash gradlew --no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain \
+          rc=0
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain \
             -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false \
             -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 \
-            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle "$@"
-          SH
-          extra=()
-          while IFS= read -r name; do extra+=(--tests "$name"); done < "$RUNNER_TEMP/extra-classes"
-          rc=0
-          bash "$RUNNER_TEMP/gradle-readonly" :app:testDebugUnitTest \
-            --tests ru.dikora.app.data.backup.BackupGearWriteReceiptTest \
-            --tests ru.dikora.app.ui.WeatherForecastWarningCompactUiTest "${extra[@]}" >"$RUNNER_TEMP/focus.log" 2>&1 || rc=$?
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle \
+            :app:testDebugUnitTest --tests ru.dikora.app.ui.BundledLayersAttachedSourceUiTest \
+            --tests ru.dikora.app.ui.screens.TrackRecordingPanelTest \
+            >"$RUNNER_TEMP/full-only-focus.log" 2>&1 || rc=$?
           FOCUS_RC="$rc" python3 - <<'PY'
-          import os,re,sys,xml.etree.ElementTree as ET
+          import hashlib, os, re, sys, unicodedata, xml.etree.ElementTree as ET
           from pathlib import Path
-          gear='ru.dikora.app.data.backup.BackupGearWriteReceiptTest'
-          weather='ru.dikora.app.ui.WeatherForecastWarningCompactUiTest'
-          zero=(gear,'exhaustedGearQuantityFromLocalStoreCanBeRestored')
-          wg={(weather,'warningFitsInForecastAt320dpAnd200Percent'),(weather,'warningFitsInHourlyAt320dpAnd200Percent')}
-          controls={(gear,n) for n in ('rejectedGearSnapshotIsNotAReportedRollbackSuccessOrCountedAsRestored','unconfirmedGearCommitIsNotCountedEvenWhenNoExceptionEscapesStorage','confirmedGearWriteKeepsTheExistingSuccessCounts','invalidIncomingQuantityCannotReplaceValidLocalGear')}
-          expected={zero}|wg|controls
-          extra={
-            'ru.dikora.app.data.GpsLocationProviderPermissionTest':'validCallbackWithFinePermissionDeliversLocationAndRemovesRegistration deniedFinePermissionDoesNotRegisterAListener alreadyQueuedLocationAfterPermissionRevocationIsNeverReturned cancellationBeforeQueuedLocationRemovesListenerWithoutDelivery providerDisabledErrorIsNotReportedAsPermissionDenial',
-            'ru.dikora.app.data.ai.FieldAdvicePolicyTest':'noIdentificationOrEmergencyAdviceFromModel explicitDistressUsesExistingOfflineRefusal distressFollowUpCannotReopenProvider technicalSosAndUnrelatedLostItemsStayAvailable trueDistressWithFeatureWordsOrRedactedCoordinatesStaysLocal directDistressWinsAfterAnUnrelatedSafeTurn rulesNeedDatedRegionalEvidenceEvenInComparison directFollowUpDoesNotReopenGeneration ordinaryChatAndRecordsStayAvailable',
-            'ru.dikora.app.ui.screens.MapMeasureDraftTest':'openPathBecomesCopyableAtTwoPointsAndUndoDisablesItAgain disablingClosedContourLeavesFreshOpenDraftOnReentry undoAndClearNeverLeaveAClosedTwoPointOrEmptyContour editsPreserveOrderAndOnlyCloseAContourWithEnoughPoints',
-            'ru.dikora.app.ui.screens.CompactMapViewportPanelTest':'availableLtr availableRtl unavailableLtr unavailableRtl activeMeasurementLtr activeMeasurementRtl'}
-          for name in (Path(os.environ['RUNNER_TEMP'])/'extra-classes').read_text().splitlines():
-              methods=extra[name].split()
-              expected.update((name,test) for test in methods)
-              if name=='ru.dikora.app.data.GpsLocationProviderPermissionTest':
-                  # Robolectric 4.16.1 orders SDKs ascending, labels every variant except the last.
-                  # For the verified [34,35] config, bare name = 35; [34] = 34. Never strip qualifiers.
-                  fixture=Path('app/src/test/java/ru/dikora/app/data/GpsLocationProviderPermissionTest.kt').read_text()
-                  if [re.sub(r'\s+','',c) for c in re.findall(r'@Config\s*\(([^()]*)\)',fixture)]!=['sdk=[34,35]']:
-                      sys.exit('GPS SDK fixture does not match the reviewed pair 34/35')
-                  expected.update((name,test+'[34]') for test in methods)
-          tests={}
+          mapcls='ru.dikora.app.ui.BundledLayersAttachedSourceUiTest'
+          trkcls='ru.dikora.app.ui.screens.TrackRecordingPanelTest'
+          mapnames={'layersReportsAttachedAnadyrInsteadOfParentCatalogPrompt'}
+          trknames={'oneFixSurvivesStopAndOffersExport','inaccurateFixDoesNotCreateAFile','pauseCancelsPendingGpsAndResumeRequiresNewClick','cachedFirstFixDoesNotCreateFile','permissionRevokedWhileFixPendingDoesNotCreateFile','refreshKeepsSelectedIdentityAndDeleteRequiresConfirmation','refreshThatCompletesBeforeTheSiblingReadKeepsDeleteFeedback','fileDisappearanceInTheCurrentInventoryStillShowsMissingMessage','obsoleteReadCanFinishAfterNewSelectionWithoutAStaleMissingMessage'}
+          expected={(mapcls,n) for n in mapnames}|{(trkcls,n) for n in trknames}
+          known={(mapcls,'layersReportsAttachedAnadyrInsteadOfParentCatalogPrompt'),(trkcls,'permissionRevokedWhileFixPendingDoesNotCreateFile')}
+          def map_fixture(raw):
+              marker='DV_BUNDLED_LAYERS_ATTACHED_SOURCE_V2 outcome=BLOCKED'
+              if marker not in raw and 'ATTACHED_BEFORE timeout:' not in raw:return None
+              numeric=('toolbarCount','visibleMapViews','list_count','toolbar_count','dialog_heading_count','overview_count','offer_count',
+                       'preview_title_count','opening_count','unavailable_count','return_count','all_map_views','attached_map_views','visible_map_views','renderer_layers')
+              switches=('attached','attachedNow','cache_pinned','file_size','bounds','zoom','latitude','longitude')
+              out=[];phase=re.search(r'\bphase=([A-Z_]{2,40})\b',raw)
+              out.append('phase='+(phase[1] if phase else 'ATTACHED_BEFORE'))
+              for key in numeric:
+                  m=re.search(r'(?<![A-Za-z0-9_])'+key+r'=(\d{1,5}|unavailable_[A-Za-z0-9_]{1,60})\b',raw)
+                  if m:out.append(key+'='+m[1])
+              for key in switches:
+                  m=re.search(r'(?<![A-Za-z0-9_])'+key+r'=(?:([01]|true|false|unavailable_[A-Za-z0-9_]{1,60}))\b',raw)
+                  if m:out.append(key+'='+m[1])
+              for key,allowed in (('checkpoint','LIST_WAIT|LIST_SCROLL|WAIT_ATTACHMENT|TOOLBAR_DISPLAY|DIALOG_AND_CACHE|ATTACHMENT_FINAL'),
+                                  ('reason','VIEW_COUNT|LAYER_COUNT|LAYER_HIDDEN|STORE_TYPE|NO_POSITION|METADATA_OR_CAMERA|ATTACHED')):
+                  m=re.search(r'\b'+key+r'=('+allowed+r')\b',raw)
+                  if m:out.append(key+'='+m[1])
+              m=re.search(r'\bcause_type=([A-Za-z][A-Za-z0-9_$]{0,80})\b',raw)
+              if m:out.append('cause_type='+m[1])
+              m=re.search(r'\battachment_probe=(unavailable_[A-Za-z0-9_]{1,60})\b',raw)
+              if m:out.append('attachment_probe='+m[1])
+              return 'MAP_FIXTURE '+' '.join(out)
+          tests={};summaries=[]
           for p in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
-              for t in ET.parse(p).getroot().iter('testcase'):
+              if p.stat().st_size>8_000_000:sys.exit('Diagnostic XML size cap')
+              root=ET.parse(p).getroot()
+              for t in root.iter('testcase'):
                   key=(t.get('classname'),t.get('name'))
-                  if key in tests: sys.exit('Duplicate testcase: '+str(key))
+                  if key in tests:sys.exit('Duplicate exact case')
                   tests[key]=t
-          if tests.keys()!=expected: sys.exit('Focused XML missing/extra cases: '+str(tests.keys()^expected))
-          if any(t.find('skipped') is not None or t.find('error') is not None for t in tests.values()): sys.exit('Focused cases must run without skips/errors')
+              if root.get('name')==mapcls:
+                  # Only explicit synthetic fixture phase/count/boolean diagnostics.
+                  # Never emit arbitrary stdout/stderr. Read bounded known XML fields only.
+                  for tag in ('system-out','system-err'):
+                      data=(root.findtext(tag) or '')[:1_000_000]
+                      for line in data.splitlines():
+                          value=map_fixture(line)
+                          if value:summaries.append(value)
+              elif root.get('name')==trkcls:
+                  for tag in ('system-out','system-err'):
+                      data=(root.findtext(tag) or '')[:1_000_000]
+                      for line in data.splitlines():
+                          marker=re.fullmatch(r'TRACK-RECORDER-DIAG (request-entry|resumed-pending-fix) main=(true|false)',line)
+                          if marker:summaries.append('TRACK-RECORDER-DIAG '+marker[1]+' main='+marker[2])
+          if tests.keys()!=expected:sys.exit('Diagnostic cases missing/extra '+str(tests.keys()^expected))
+          if any(t.find('skipped') is not None or t.find('error') is not None for t in tests.values()):
+              sys.exit('Diagnostic skip/error; not accepted as proof')
           failures={k:t.find('failure') for k,t in tests.items() if t.find('failure') is not None}
-          def print_failures(cases, phase):
-              import hashlib, re, unicodedata
-              def sanitize(raw):
-                  raw=' '.join(raw.split())[:4000]
-                  raw=''.join(c for c in unicodedata.normalize('NFKC',raw) if not unicodedata.category(c).startswith('C'))
-                  for pat in (r'(?i)https?://[^\s]+',r'(?i)(?:[A-Z]:[\\/]|/(?:home|tmp|Users|workspace|opt|runner|mnt)/)[^\s]+',
-                              r'(?i)\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b',r'(?i)\b(?:token|secret|password|api[_-]?key)\s*[:=]\s*[^\s,;]+',
-                              r'\b[A-Za-z0-9+/=_-]{33,}\b'):
-                      raw=re.sub(pat,'<redacted>',raw)
-                  return raw.replace('::',': :').replace('\x60',"'").replace('<','[').replace('>',']')[:500]
-              lines=[]
-              for (cls,name),node in sorted(cases.items())[:12]:
-                  if not re.fullmatch(r'ru\.dikora\.[A-Za-z0-9_$.]{1,140}',cls): cls='other'
-                  if not re.fullmatch(r'[A-Za-z0-9_$.\[\]-]{1,140}',name): name='other'
-                  typ=node.get('type') or ''
-                  if not re.fullmatch(r'[A-Za-z][A-Za-z0-9_$.]{1,120}',typ):typ='other'
-                  raw=node.get('message') or ''
-                  lines.append(f'{phase} {cls}#{name} failure_type={typ} reason={sanitize(raw)} sha256={hashlib.sha256(raw.encode()).hexdigest()}')
-                  filtered=[]
-                  for m in re.finditer(r'(?m)^\s*at\s+([A-Za-z0-9_$.]+)\(([A-Za-z0-9_$.]+:\d{1,6})\)\s*$',node.text or ''):
-                      method,target=m.groups()
-                      if method.startswith((cls+'.', cls+'$', 'androidx.compose.ui.test.', 'org.junit.', 'java.lang.')):
-                          filtered.append(method+'('+target+')')
-                  first=next((x for x in filtered if x.startswith((cls+'.', cls+'$'))),'fixture frame absent')
-                  lines.append('  fixture_frame='+first[:220])
-                  lines.extend('  at '+x[:220] for x in filtered[:5])
-              if len(cases)>12:lines.append('Additional failure details omitted: '+str(len(cases)-12))
-              for line in lines: print(line)
-              if lines:
-                  with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f: print('\n'.join(lines),file=f)
-          if failures:print_failures(failures,'FOCUSED')
           rc=int(os.environ['FOCUS_RC'])
-          if os.environ['PHASE']=='red':
-              log=(Path(os.environ['RUNNER_TEMP'])/'focus.log').read_text(errors='replace')
-              if rc==0 or set(failures)!={zero}|wg or re.findall(r'^> Task (\S+) FAILED$',log,re.M)!=[':app:testDebugUnitTest']: sys.exit('Not the expected RED; compile, dependency, infrastructure or assertion mismatch')
-              for k,f in failures.items():
-                  reason=(f.get('message') or '')+' '+(f.text or '')
-                  if f.get('type')!='java.lang.AssertionError': sys.exit('Wrong exception: '+str(k))
-                  if k==zero:
-                      if 'expected:<SUCCESS> but was:<PARTIAL>' not in reason: sys.exit('Wrong gear assertion')
-                  elif not all(s in reason for s in ("Expected exactly '1' node","could not find any node","Выбрать место")): sys.exit('Wrong weather assertion')
-              summary='RED_CONFIRMED: 7 executed; 4 passed; 1 exact gear failure and 2 pre-existing exact weather failures. This candidate is NOT green.'
-          else:
-              if rc or failures: sys.exit('GREEN focused acceptance failed: rc='+str(rc)+' failures='+str(list(failures)))
-              summary=f'FOCUSED_GREEN: all {len(expected)} exact cases passed; no errors or skips.'
-          print(summary)
-          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f: print(summary,file=f)
-          PY
-          if [[ "$PHASE" == red ]]; then
-            echo '::error title=Expected RED reproduced::Diagnostic confirmed. This intentionally failing candidate is not accepted.'
-            exit 1
-          fi
-          mv app/build/test-results/testDebugUnitTest "$RUNNER_TEMP/focused-verified-xml"
-      - name: Full unit tests, then Lint; read fresh XML (no packaging)
-        if: success() && env.PHASE == 'green'
-        shell: bash
-        run: |
-          set -euo pipefail
-          test ! -e app/build/test-results/testDebugUnitTest
-          trc=0; lrc=0
-          bash "$RUNNER_TEMP/gradle-readonly" :app:testDebugUnitTest >"$RUNNER_TEMP/full.log" 2>&1 || trc=$?
-          bash "$RUNNER_TEMP/gradle-readonly" :app:lintDebug >"$RUNNER_TEMP/lint.log" 2>&1 || lrc=$?
-          T_RC="$trc" L_RC="$lrc" python3 - <<'PY'
-          import os,sys,xml.etree.ElementTree as ET
-          from pathlib import Path
-          tests=[n for p in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml') for n in ET.parse(p).getroot().iter('testcase')]
-          key=lambda t:(t.get('classname'),t.get('name'))
-          focus={key(t) for p in (Path(os.environ['RUNNER_TEMP'])/'focused-verified-xml').glob('TEST-*.xml') for t in ET.parse(p).getroot().iter('testcase')}
-          failure_nodes={key(t):(t.find('failure') if t.find('failure') is not None else t.find('error')) for t in tests if t.find('failure') is not None or t.find('error') is not None}
-          failed=list(failure_nodes)
-          def print_failures(cases, phase):
-              import hashlib, re, unicodedata
-              def sanitize(raw):
-                  raw=' '.join(raw.split())[:4000]
-                  raw=''.join(c for c in unicodedata.normalize('NFKC',raw) if not unicodedata.category(c).startswith('C'))
-                  for pat in (r'(?i)https?://[^\s]+',r'(?i)(?:[A-Z]:[\\/]|/(?:home|tmp|Users|workspace|opt|runner|mnt)/)[^\s]+',
-                              r'(?i)\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b',r'(?i)\b(?:token|secret|password|api[_-]?key)\s*[:=]\s*[^\s,;]+',
-                              r'\b[A-Za-z0-9+/=_-]{33,}\b'):
-                      raw=re.sub(pat,'<redacted>',raw)
-                  return raw.replace('::',': :').replace('\x60',"'").replace('<','[').replace('>',']')[:500]
-              lines=[]
-              for (cls,name),node in sorted(cases.items())[:12]:
-                  if not re.fullmatch(r'ru\.dikora\.[A-Za-z0-9_$.]{1,140}',cls): cls='other'
-                  if not re.fullmatch(r'[A-Za-z0-9_$.\[\]-]{1,140}',name): name='other'
-                  typ=node.get('type') or ''
-                  if not re.fullmatch(r'[A-Za-z][A-Za-z0-9_$.]{1,120}',typ):typ='other'
-                  raw=node.get('message') or ''
-                  lines.append(f'{phase} {cls}#{name} failure_type={typ} reason={sanitize(raw)} sha256={hashlib.sha256(raw.encode()).hexdigest()}')
-                  filtered=[]
-                  for m in re.finditer(r'(?m)^\s*at\s+([A-Za-z0-9_$.]+)\(([A-Za-z0-9_$.]+:\d{1,6})\)\s*$',node.text or ''):
-                      method,target=m.groups()
-                      if method.startswith((cls+'.', cls+'$', 'androidx.compose.ui.test.', 'org.junit.', 'java.lang.')):
-                          filtered.append(method+'('+target+')')
-                  first=next((x for x in filtered if x.startswith((cls+'.', cls+'$'))),'fixture frame absent')
-                  lines.append('  fixture_frame='+first[:220])
-                  lines.extend('  at '+x[:220] for x in filtered[:5])
-              if len(cases)>12:lines.append('Additional failure details omitted: '+str(len(cases)-12))
-              for line in lines: print(line)
-              if lines:
-                  with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f: print('\n'.join(lines),file=f)
-          if failure_nodes:print_failures(failure_nodes,'FULL')
-          skipped=[key(t) for t in tests if t.find('skipped') is not None]
-          lint=ET.parse('app/build/reports/lint-results-debug.xml').getroot()
-          if lint.tag!='issues': sys.exit('Invalid lint report')
-          items=list(lint.iter('issue')); errors=sum(i.get('severity') in ('Fatal','Error') for i in items); warnings=sum(i.get('severity')=='Warning' for i in items)
-          ids=[key(t) for t in tests]
-          # Baseline #157: 2220 enumerated. New gear +1; GPS +10 (5 x 2 SDKs);
-          # AI +5 (9 vs 4); map +6 (4 draft + 2 new compact tests).
-          active=set((Path(os.environ['RUNNER_TEMP'])/'extra-classes').read_text().splitlines())
-          expect_n=2221+sum(delta for cname,delta in {'ru.dikora.app.data.GpsLocationProviderPermissionTest':10,'ru.dikora.app.data.ai.FieldAdvicePolicyTest':5,'ru.dikora.app.ui.screens.MapMeasureDraftTest':6}.items() if cname in active)
-          summary=f'FULL: {len(tests)} enumerated (expected {expect_n}); {len(tests)-len(failed)-len(skipped)} passed; failures/errors={len(failed)}; skipped={len(skipped)}. Lint errors={errors}, warnings={warnings}; test rc={os.environ["T_RC"]}, lint rc={os.environ["L_RC"]}.'
-          print(summary, 'failures', failed[:12], 'skips', skipped[:4])
-          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f: print(summary,file=f)
-          known_skip=('ru.dikora.app.data.ai.RealQwenInferenceTest','testRealQwenInferenceExecutionOrBlocked')
-          if os.environ['T_RC']!='0' or os.environ['L_RC']!='0' or len(tests)!=expect_n or len(ids)!=len(set(ids)) or not focus<=set(ids) or set(skipped)-{known_skip} or failed or errors or warnings>33: sys.exit('Full acceptance gate failed')
+          def sanitize(raw):
+              raw=' '.join(raw.split())[:6000]
+              raw=''.join(c for c in unicodedata.normalize('NFKC',raw) if not unicodedata.category(c).startswith('C'))
+              for pat in (r'(?i)https?://[^\s]+',r'(?i)(?:[A-Z]:[\\/]|/(?:home|tmp|Users|workspace|opt|runner|mnt)/)[^\s]+',
+                          r'(?i)\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b',r'(?i)\b(?:token|secret|password|api[_-]?key)\s*[:=]\s*[^\s,;]+',
+                          r'\b[A-Za-z0-9+/=_-]{33,}\b'):
+                  raw=re.sub(pat,'<redacted>',raw)
+              return raw.replace('::',': :').replace('\x60',"'").replace('<','[').replace('>',']')[:700]
+          lines=[f'FULL_ONLY_DIAGNOSTIC {len(tests)} exact cases / {len(tests)-len(failures)} PASS / {len(failures)} FAIL / rc={rc}; broad full acceptance NOT_RUN.']
+          prefixes=('ru.dikora.app.','android.view.','android.widget.','androidx.compose.ui.','androidx.compose.runtime.','kotlinx.coroutines.','org.robolectric.','java.lang.','org.junit.')
+          for (cls,name),node in sorted(failures.items()):
+              reason=node.get('message') or '';typ=node.get('type') or ''
+              if not re.fullmatch(r'[A-Za-z][A-Za-z0-9_$.]{1,140}',typ):typ='other'
+              lines.append(f'{cls}#{name} failure_type={typ} reason={sanitize(reason)} reason_sha256={hashlib.sha256(reason.encode()).hexdigest()}')
+              text=node.text or '';frames=[]
+              for m in re.finditer(r'(?m)^\s*at\s+([A-Za-z0-9_$.]+)\(([A-Za-z0-9_$.]+:\d{1,6})\)\s*$',text):
+                  fun,file=m.groups()
+                  if fun.startswith(prefixes):frames.append(fun+'('+file+')')
+              fixture=next((x for x in frames if x.startswith((cls+'.',cls+'$'))),'fixture frame absent')
+              app=next((x for x in frames if x.startswith('ru.dikora.app.') and not x.startswith((cls+'.',cls+'$'))),'app frame absent')
+              android=next((x for x in frames if x.startswith(('android.view.','android.widget.'))),'android frame absent')
+              coroutine=next((x for x in frames if x.startswith(('kotlinx.coroutines.','androidx.compose.runtime.'))),'coroutine frame absent')
+              lines.extend(['  fixture_frame='+fixture[:250],'  app_frame='+app[:250],'  android_frame='+android[:250],'  coroutine_frame='+coroutine[:250]])
+              lines.extend('  at '+x[:250] for x in frames[:12])
+              for cause in re.finditer(r'(?m)^\s*Caused by:\s+([A-Za-z][A-Za-z0-9_$.]{1,150}): ([^\r\n]{1,1000})',text):
+                  if len(lines)>60:break
+                  lines.append('  cause_type='+cause.group(1)+' cause='+sanitize(cause.group(2)))
+              if cls==mapcls:
+                  value=map_fixture(reason)
+                  if value:summaries.append(value)
+          lines.extend(list(dict.fromkeys(summaries))[:16])
+          for line in lines:print(line)
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:print('\n'.join(lines),file=f)
+          if failures:
+              if not set(failures)<=known:sys.exit('Unexpected failing test(s); candidate remains blocked')
+              raw=(Path(os.environ['RUNNER_TEMP'])/'full-only-focus.log').read_text(errors='replace')
+              if rc==0 or re.findall(r'^> Task (\S+) FAILED$',raw,re.M)!=[':app:testDebugUnitTest']:sys.exit('Failure not isolated to exact test task')
+              sys.exit('Diagnostic reproduced pre-existing full-only failure(s); broad GREEN not accepted')
+          if rc:sys.exit('Gradle nonzero despite passing focused XML')
+          print('All ten diagnostic cases passed this isolated run; does NOT establish broad full acceptance.')
           PY
