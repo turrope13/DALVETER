@@ -1,4 +1,9 @@
 package ru.dikora.app.ui.screens
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.foundation.Canvas
 import ru.dikora.app.data.map.CoordinateValidator
 import ru.dikora.app.data.weather.daylightMinutes
 import ru.dikora.app.data.weather.DaylightKind
@@ -540,6 +545,11 @@ fun FieldModeScreen(
                     FieldCalculatorsPanel()
                 }
             }
+            item(key = "field-compass") {
+                FieldCard(title = "Компас", icon = Icons.Rounded.Explore) {
+                    FieldCompassPanel()
+                }
+            }
             if (plan != null) item(key = "field-route") { FieldCard { PlanRoutePanel(plan.id, planMinutes = plan.durationMinutes) } }
             item {
                 FieldCard(title = "План и подготовка", icon = Icons.Rounded.CheckCircle) {
@@ -904,6 +914,86 @@ fun FieldModeScreen(
                 gearSnapshot.items,
                 unresolvedKitCount = tripPacking.unresolvedKitIds.size,
             ) { showTripPacking = false }
+        }
+    }
+}
+
+private fun compassLabel(degrees: Int): String {
+    val d = ((degrees % 360) + 360) % 360
+    return when (d) {
+        in 338..360, in 0..22 -> "С"
+        in 23..67 -> "СВ"
+        in 68..112 -> "В"
+        in 113..157 -> "ЮВ"
+        in 158..202 -> "Ю"
+        in 203..247 -> "ЮЗ"
+        in 248..292 -> "З"
+        else -> "СЗ"
+    }
+}
+
+@Composable
+private fun FieldCompassPanel() {
+    val context = LocalContext.current
+    var azimuth by remember { mutableFloatStateOf(Float.NaN) }
+    var hasSensor by remember { mutableStateOf<Boolean?>(null) }
+    DisposableEffect(context) {
+        val manager = context.getSystemService(android.content.Context.SENSOR_SERVICE) as? android.hardware.SensorManager
+        val sensor = manager?.getDefaultSensor(android.hardware.Sensor.TYPE_ROTATION_VECTOR)
+        hasSensor = sensor != null
+        val listener = object : android.hardware.SensorEventListener {
+            override fun onSensorChanged(event: android.hardware.SensorEvent) {
+                val rotation = FloatArray(9)
+                val orientation = FloatArray(3)
+                android.hardware.SensorManager.getRotationMatrixFromVector(rotation, event.values)
+                android.hardware.SensorManager.getOrientation(rotation, orientation)
+                val raw = Math.toDegrees(orientation[0].toDouble()).toFloat()
+                val normalized = ((raw % 360f) + 360f) % 360f
+                val current = azimuth
+                azimuth = if (current.isNaN()) normalized else {
+                    var delta = normalized - current
+                    if (delta > 180f) delta -= 360f else if (delta < -180f) delta += 360f
+                    ((current + delta * 0.15f) % 360f + 360f) % 360f
+                }
+            }
+            override fun onAccuracyChanged(sensor: android.hardware.Sensor?, accuracy: Int) = Unit
+        }
+        manager?.registerListener(listener, sensor, android.hardware.SensorManager.SENSOR_DELAY_UI)
+        onDispose { manager?.unregisterListener(listener) }
+    }
+    when (hasSensor) {
+        null -> Text("Проверяем датчик ориентации…", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        false -> Text("Датчик ориентации недоступен на этом устройстве — компас не показывается.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        true -> {
+            if (azimuth.isNaN()) {
+                Text("Держите устройство горизонтально — ждём первых показаний.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            } else {
+                val deg = azimuth.toInt()
+                val color = MaterialTheme.colorScheme.primary
+                val rose = MaterialTheme.colorScheme.surfaceVariant
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Canvas(Modifier.size(96.dp)) {
+                        drawCircle(rose, radius = size.minDimension / 2f)
+                        val cx = size.width / 2f
+                        val cy = size.height / 2f
+                        val r = size.minDimension / 2f - 4.dp.toPx()
+                        // Роза вращается против стрелки: север всегда сверху на рисунке,
+                        // стрелка показывает текущий азимут относительно севера.
+                        val angle = Math.toRadians(azimuth.toDouble())
+                        val dx = (Math.sin(angle) * r).toFloat()
+                        val dy = -(Math.cos(angle) * r).toFloat()
+                        drawLine(color, Offset(cx, cy), Offset(cx + dx, cy + dy), strokeWidth = 5.dp.toPx(), cap = StrokeCap.Round)
+                        drawCircle(color, radius = 5.dp.toPx(), center = Offset(cx + dx, cy + dy))
+                        val northX = cx + (Math.sin(0.0) * r).toFloat()
+                        val northY = cy - (Math.cos(0.0) * r).toFloat()
+                        drawCircle(MaterialTheme.colorScheme.error, radius = 4.dp.toPx(), center = Offset(northX, northY))
+                    }
+                    Column {
+                        Text("Азимут ${((azimuth.toInt() % 360) + 360) % 360}° · ${compassLabel(deg)}", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                        Text("Красная точка — север. Азимут по данным датчика, без магнитного склонения.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+            }
         }
     }
 }
