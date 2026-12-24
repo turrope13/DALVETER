@@ -35,7 +35,7 @@ internal val LightColors = lightColorScheme(
     surfaceVariant = Color(0xFFE4E9DC),
     onSurfaceVariant = DikoraPalette.MutedGreen,
     outline = Color(0xFF788579),
-    outlineVariant = DikoraPalette.LightBorder,
+    outlineVariant = Color(0xFF87968A), // WCAG non-text ≥3:1 vs surface (was #C9BAA1 = 1.86)
     surfaceContainerLowest = Color.White,
     surfaceContainerLow = Color(0xFFF9F7F1),
     surfaceContainer = Color(0xFFF0EEE6),
@@ -67,7 +67,7 @@ internal val DarkColors = darkColorScheme(
     surfaceVariant = DikoraPalette.DarkSurfaceVariant,
     onSurfaceVariant = Color(0xFFB6C7B9),
     outline = Color(0xFF899D8D),
-    outlineVariant = Color(0xFF506859),
+    outlineVariant = Color(0xFF647A6B), // WCAG non-text ≥3:1 vs surface (was #506859 = 2.40)
     surfaceContainerLowest = Color(0xFF0B120E),
     surfaceContainerLow = DikoraPalette.DarkSurface,
     surfaceContainer = Color(0xFF1B2920),
