@@ -109,7 +109,7 @@ class BackupGearWriteReceiptTest {
         assertEquals(listOf("fixture-item"), stored.kits.single().itemIds)
     }
 
-    @Test fun fractionalIncomingQuantityCannotReplaceValidLocalGear() = runBlocking {
+    @Test fun invalidIncomingQuantityCannotReplaceValidLocalGear() = runBlocking {
         val manager = BackupArchiveManager(context)
         val snapshot = JSONObject(payload(quantity = 7).getValue("data/gear.json")).getJSONObject("snapshot")
         val item = snapshot.getJSONArray("items").getJSONObject(0)
@@ -131,15 +131,46 @@ class BackupGearWriteReceiptTest {
         assertEquals(7, storedQuantity())
         val before = requireNotNull(gearPrefs.getString("snapshot_v1", null))
 
-        item.put("quantity", 1.5)
-        val result = restore()
+        for (invalid in listOf<Number>(1.5, -1)) {
+            item.put("quantity", invalid)
+            val result = restore()
 
-        assertEquals("A fractional quantity must not replace the valid local quantity", 7, storedQuantity())
-        assertEquals(before, gearPrefs.getString("snapshot_v1", null))
-        assertEquals(BackupRestoreExecutionStatus.PARTIAL, result.status)
-        assertEquals(0, result.gearItemsRestored)
-        assertEquals(0, result.gearKitsRestored)
-        assertEquals(listOf("Ошибка восстановления снаряжения: Некорректное количество предмета GEAR."), result.warnings)
+            assertEquals("An invalid quantity must not replace the valid local quantity", 7, storedQuantity())
+            assertEquals(before, gearPrefs.getString("snapshot_v1", null))
+            assertEquals(BackupRestoreExecutionStatus.PARTIAL, result.status)
+            assertEquals(0, result.gearItemsRestored)
+            assertEquals(0, result.gearKitsRestored)
+            assertEquals(listOf("Ошибка восстановления снаряжения: Некорректное количество предмета GEAR."), result.warnings)
+        }
+    }
+
+    @Test fun exhaustedGearQuantityFromLocalStoreCanBeRestored() = runBlocking {
+        val manager = BackupArchiveManager(context)
+        val storage = SharedPreferencesGearStorage(context)
+        assertEquals(BackupRestoreExecutionStatus.SUCCESS, manager.applyPayload(
+            payload(quantity = 7), emptyList(), BackupRestoreMode.FULL_REPLACE, null
+        ).status)
+        assertTrue(storage.update { current ->
+            current.copy(items = current.items.map { it.copy(quantity = 0) })
+        } is GearUpdateResult.Updated)
+        val zeroSnapshot = requireNotNull(gearPrefs.getString("snapshot_v1", null))
+        assertTrue(storage.update { current ->
+            current.copy(items = current.items.map { it.copy(quantity = 7) })
+        } is GearUpdateResult.Updated)
+
+        val wrapper = JSONObject().put("type", "string").put("value", zeroSnapshot)
+        val archive = JSONObject().put("schemaVersion", 1).put(
+            "stores", JSONObject().put("dikora_gear", JSONObject().put("snapshot_v1", wrapper))
+        )
+        val result = manager.applyPayload(
+            mapOf("data/gear.json" to archive.toString()), emptyList(), BackupRestoreMode.FULL_REPLACE, null
+        )
+        assertEquals(BackupRestoreExecutionStatus.SUCCESS, result.status)
+        assertEquals(1, result.gearItemsRestored)
+        assertEquals(1, result.gearKitsRestored)
+        val stored = (storage.load() as GearLoadResult.Success).snapshot
+        assertEquals(0, stored.items.single().quantity)
+        assertEquals(listOf("fixture-item"), stored.kits.single().itemIds)
     }
 
     private fun payload(withRelatedRecords: Boolean = false, quantity: Int = 1): Map<String, String> {

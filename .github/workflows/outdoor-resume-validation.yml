@@ -1,0 +1,174 @@
+name: Outdoor DALVETER verified RED / GREEN (no package)
+on:
+  push:
+    branches: ['petro/resume-20261225']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-resume-20261225-readonly
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.repository == 'turrope13/DALVETER' &&
+      github.event.repository.private == false &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      (startsWith(github.event.head_commit.message, '[qa-red]') || startsWith(github.event.head_commit.message, '[qa-green]'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      PHASE: ${{ startsWith(github.event.head_commit.message, '[qa-red]') && 'red' || 'green' }}
+      BASE: d37e3983760e33e11403d92f80c6801fe467416e
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout the exact pushed commit, without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # official v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 12
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify source scope and launcher before executing Gradle
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse "$BASE^{tree}")" = 5cca2409453e9ba38ef60ab032cdc2223dea5062
+          git merge-base --is-ancestor "$BASE" HEAD
+          test -z "$(git status --porcelain)"
+          python3 - <<'PY'
+          import os, subprocess
+          paths = {p.decode() for p in subprocess.check_output(['git','diff','--name-only','-z',os.environ['BASE'],'HEAD']).split(b'\0') if p}
+          gear = 'app/src/test/java/ru/dikora/app/data/backup/BackupGearWriteReceiptTest.kt'
+          workflow = '.github/workflows/outdoor-resume-validation.yml'
+          allowed = {gear,workflow}
+          if os.environ['PHASE'] == 'green':
+              allowed |= {'app/src/test/java/ru/dikora/app/ui/WeatherForecastWarningCompactUiTest.kt',
+                          'app/src/main/java/ru/dikora/app/data/backup/BackupArchive.kt'}
+          required=set(allowed)
+          focus=[]
+          groups=[
+            ({'app/src/main/java/ru/dikora/app/data/GpsLocationProvider.kt',
+              'app/src/test/java/ru/dikora/app/data/GpsLocationProviderPermissionTest.kt'},
+             ['ru.dikora.app.data.GpsLocationProviderPermissionTest']),
+            ({'app/src/main/java/ru/dikora/app/data/ai/FieldAdvicePolicy.kt',
+              'app/src/test/java/ru/dikora/app/data/ai/FieldAdvicePolicyTest.kt'},
+             ['ru.dikora.app.data.ai.FieldAdvicePolicyTest']),
+            ({'app/src/main/java/ru/dikora/app/ui/screens/MapMeasureDraft.kt',
+              'app/src/main/java/ru/dikora/app/ui/screens/PlacesScreen.kt',
+              'app/src/test/java/ru/dikora/app/ui/screens/MapMeasureDraftTest.kt',
+              'app/src/test/java/ru/dikora/app/ui/screens/CompactMapViewportPanelTest.kt'},
+             ['ru.dikora.app.ui.screens.MapMeasureDraftTest','ru.dikora.app.ui.screens.CompactMapViewportPanelTest'])]
+          if os.environ['PHASE']=='green':
+              for files,classes in groups:
+                  if paths & files:
+                      if not files<=paths: raise SystemExit('Incomplete source/test pair for '+str(classes))
+                      allowed |= files; focus.extend(classes)
+          if paths-allowed or required-paths: raise SystemExit('Unreviewed delta / required file missing: '+str(sorted((paths-allowed)|(required-paths))))
+          with open(os.path.join(os.environ['RUNNER_TEMP'],'extra-classes'),'w') as f:
+              for name in focus: print(name,file=f)
+          PY
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          "$JAVA_HOME_17_X64/bin/java" -version
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-outdoor" >> "$GITHUB_ENV"
+          echo "Phase $PHASE; HEAD=$(git rev-parse HEAD); tree=$(git rev-parse 'HEAD^{tree}'); JDK17; SDK35; no APK/AAB/native" >> "$GITHUB_STEP_SUMMARY"
+      - name: Focused classes and exact XML proof
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat >"$RUNNER_TEMP/gradle-readonly" <<'SH'
+          #!/usr/bin/env bash
+          set -euo pipefail
+          exec bash gradlew --no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain \
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false \
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 \
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle "$@"
+          SH
+          extra=()
+          while IFS= read -r name; do extra+=(--tests "$name"); done < "$RUNNER_TEMP/extra-classes"
+          rc=0
+          bash "$RUNNER_TEMP/gradle-readonly" :app:testDebugUnitTest \
+            --tests ru.dikora.app.data.backup.BackupGearWriteReceiptTest \
+            --tests ru.dikora.app.ui.WeatherForecastWarningCompactUiTest "${extra[@]}" >"$RUNNER_TEMP/focus.log" 2>&1 || rc=$?
+          tail -n 25 "$RUNNER_TEMP/focus.log"
+          FOCUS_RC="$rc" python3 - <<'PY'
+          import os,re,sys,xml.etree.ElementTree as ET
+          from pathlib import Path
+          gear='ru.dikora.app.data.backup.BackupGearWriteReceiptTest'
+          weather='ru.dikora.app.ui.WeatherForecastWarningCompactUiTest'
+          zero=(gear,'exhaustedGearQuantityFromLocalStoreCanBeRestored')
+          wg={(weather,'warningFitsInForecastAt320dpAnd200Percent'),(weather,'warningFitsInHourlyAt320dpAnd200Percent')}
+          controls={(gear,n) for n in ('rejectedGearSnapshotIsNotAReportedRollbackSuccessOrCountedAsRestored','unconfirmedGearCommitIsNotCountedEvenWhenNoExceptionEscapesStorage','confirmedGearWriteKeepsTheExistingSuccessCounts','invalidIncomingQuantityCannotReplaceValidLocalGear')}
+          expected={zero}|wg|controls
+          extra={
+            'ru.dikora.app.data.GpsLocationProviderPermissionTest':'validCallbackWithFinePermissionDeliversLocationAndRemovesRegistration deniedFinePermissionDoesNotRegisterAListener alreadyQueuedLocationAfterPermissionRevocationIsNeverReturned cancellationBeforeQueuedLocationRemovesListenerWithoutDelivery providerDisabledErrorIsNotReportedAsPermissionDenial',
+            'ru.dikora.app.data.ai.FieldAdvicePolicyTest':'noIdentificationOrEmergencyAdviceFromModel explicitDistressUsesExistingOfflineRefusal distressFollowUpCannotReopenProvider technicalSosAndUnrelatedLostItemsStayAvailable rulesNeedDatedRegionalEvidenceEvenInComparison directFollowUpDoesNotReopenGeneration ordinaryChatAndRecordsStayAvailable',
+            'ru.dikora.app.ui.screens.MapMeasureDraftTest':'openPathBecomesCopyableAtTwoPointsAndUndoDisablesItAgain disablingClosedContourLeavesFreshOpenDraftOnReentry undoAndClearNeverLeaveAClosedTwoPointOrEmptyContour editsPreserveOrderAndOnlyCloseAContourWithEnoughPoints',
+            'ru.dikora.app.ui.screens.CompactMapViewportPanelTest':'availableLtr availableRtl unavailableLtr unavailableRtl activeMeasurementLtr activeMeasurementRtl'}
+          for name in (Path(os.environ['RUNNER_TEMP'])/'extra-classes').read_text().splitlines():
+              expected.update((name,test) for test in extra[name].split())
+          tests={}
+          for p in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              for t in ET.parse(p).getroot().iter('testcase'):
+                  key=(t.get('classname'),t.get('name'))
+                  if key in tests: sys.exit('Duplicate testcase: '+str(key))
+                  tests[key]=t
+          if tests.keys()!=expected: sys.exit('Focused XML missing/extra cases: '+str(tests.keys()^expected))
+          if any(t.find('skipped') is not None or t.find('error') is not None for t in tests.values()): sys.exit('Focused cases must run without skips/errors')
+          failures={k:t.find('failure') for k,t in tests.items() if t.find('failure') is not None}
+          rc=int(os.environ['FOCUS_RC'])
+          if os.environ['PHASE']=='red':
+              log=(Path(os.environ['RUNNER_TEMP'])/'focus.log').read_text(errors='replace')
+              if rc==0 or set(failures)!={zero}|wg or re.findall(r'^> Task (\S+) FAILED$',log,re.M)!=[':app:testDebugUnitTest']: sys.exit('Not the expected RED; compile, dependency, infrastructure or assertion mismatch')
+              for k,f in failures.items():
+                  reason=(f.get('message') or '')+' '+(f.text or '')
+                  if f.get('type')!='java.lang.AssertionError': sys.exit('Wrong exception: '+str(k))
+                  if k==zero:
+                      if 'expected:<SUCCESS> but was:<PARTIAL>' not in reason: sys.exit('Wrong gear assertion')
+                  elif not all(s in reason for s in ("Expected exactly '1' node","could not find any node","Выбрать место")): sys.exit('Wrong weather assertion')
+              summary='RED_CONFIRMED: 7 executed; 4 passed; 1 exact gear failure and 2 pre-existing exact weather failures. This candidate is NOT green.'
+          else:
+              if rc or failures: sys.exit('GREEN focused acceptance failed: rc='+str(rc)+' failures='+str(list(failures)))
+              summary=f'FOCUSED_GREEN: all {len(expected)} exact cases passed; no errors or skips.'
+          print(summary)
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f: print(summary,file=f)
+          PY
+          if [[ "$PHASE" == red ]]; then
+            echo '::error title=Expected RED reproduced::Diagnostic confirmed. This intentionally failing candidate is not accepted.'
+            exit 1
+          fi
+          mv app/build/test-results/testDebugUnitTest "$RUNNER_TEMP/focused-verified-xml"
+      - name: Full unit tests, then Lint; read fresh XML (no packaging)
+        if: success() && env.PHASE == 'green'
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          trc=0; lrc=0
+          bash "$RUNNER_TEMP/gradle-readonly" :app:testDebugUnitTest >"$RUNNER_TEMP/full.log" 2>&1 || trc=$?
+          bash "$RUNNER_TEMP/gradle-readonly" :app:lintDebug >"$RUNNER_TEMP/lint.log" 2>&1 || lrc=$?
+          tail -n 15 "$RUNNER_TEMP/full.log"; tail -n 15 "$RUNNER_TEMP/lint.log"
+          T_RC="$trc" L_RC="$lrc" python3 - <<'PY'
+          import os,sys,xml.etree.ElementTree as ET
+          from pathlib import Path
+          tests=[n for p in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml') for n in ET.parse(p).getroot().iter('testcase')]
+          key=lambda t:(t.get('classname'),t.get('name'))
+          focus={key(t) for p in (Path(os.environ['RUNNER_TEMP'])/'focused-verified-xml').glob('TEST-*.xml') for t in ET.parse(p).getroot().iter('testcase')}
+          failed=[key(t) for t in tests if t.find('failure') is not None or t.find('error') is not None]
+          skipped=[key(t) for t in tests if t.find('skipped') is not None]
+          lint=ET.parse('app/build/reports/lint-results-debug.xml').getroot()
+          if lint.tag!='issues': sys.exit('Invalid lint report')
+          items=list(lint.iter('issue')); errors=sum(i.get('severity') in ('Fatal','Error') for i in items); warnings=sum(i.get('severity')=='Warning' for i in items)
+          ids=[key(t) for t in tests]
+          summary=f'FULL: {len(tests)} executed/listed; {len(tests)-len(failed)-len(skipped)} passed; failures/errors={len(failed)}; skipped={len(skipped)}. Lint errors={errors}, warnings={warnings}; test rc={os.environ["T_RC"]}, lint rc={os.environ["L_RC"]}.'
+          print(summary, 'failures', failed[:12], 'skips', skipped[:4])
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f: print(summary,file=f)
+          known_skip=('ru.dikora.app.data.ai.RealQwenInferenceTest','testRealQwenInferenceExecutionOrBlocked')
+          if os.environ['T_RC']!='0' or os.environ['L_RC']!='0' or len(tests)<2221 or len(ids)!=len(set(ids)) or not focus<=set(ids) or set(skipped)-{known_skip} or failed or errors or warnings>33: sys.exit('Full acceptance gate failed')
+          PY
