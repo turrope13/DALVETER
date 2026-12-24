@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "budget_rub": 0,
+  "provider_fallback": false,
+  "tasks": [
+    {
+      "id": "example-review",
+      "state": "queued",
+      "assignee": "gemini",
+      "mode": "review-only",
+      "quota": "unknown",
+      "base_sha": "1111111111111111111111111111111111111111",
+      "read_paths": [
+        "app/src/main"
+      ],
+      "write_paths": [],
+      "target_branch": null,
+      "evidence": null
+    },
+    {
+      "id": "example-app",
+      "state": "queued",
+      "assignee": "dot-example",
+      "mode": "app-write",
+      "quota": "not-applicable",
+      "base_sha": "1111111111111111111111111111111111111111",
+      "read_paths": [],
+      "write_paths": [
+        "app/src/test"
+      ],
+      "target_branch": "development/example-app",
+      "evidence": null
+    }
+  ]
+}

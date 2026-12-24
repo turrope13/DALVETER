@@ -1339,7 +1339,9 @@
       "docs: distinguish verified Home renders from design mockups"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "8583b6e7d"
+    "group_mb": "8583b6e7d",
+    "status": "ALREADY_INTEGRATED (design/prototypes/2026-12-20-three-field-concepts.svg present — 18.5KB valid SVG)",
+    "verified_sha": "f5369276ff16"
   },
   {
     "branch": "development/lab-hosted-provider-holds-20261217",
@@ -1400,7 +1402,9 @@
       "docs: distinguish verified Home renders from design mockups"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "8583b6e7d"
+    "group_mb": "8583b6e7d",
+    "status": "ALREADY_INTEGRATED (same design boards proof)",
+    "verified_sha": "f5369276ff16"
   },
   {
     "branch": "development/lab-antigravity-stop-20261217",
@@ -1782,7 +1786,9 @@
       "Validate DALVETER agent queue ownership offline"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "c19d4c42a"
+    "group_mb": "c19d4c42a",
+    "status": "PORTED (research/agent_queue_example.json copied)",
+    "verified_sha": "f5369276ff16"
   },
   {
     "branch": "development/mapsforge-renderer-ownership-20261217",
@@ -1955,7 +1961,9 @@
       "Reject ambiguous Android map search field evidence [skip ci]"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "ed784c6ff"
+    "group_mb": "ed784c6ff",
+    "status": "PORTED (scripts/diagnostic/map_search_single_tap.py + test copied)",
+    "verified_sha": "f5369276ff16"
   },
   {
     "branch": "development/gps-first-checkpoint-20261217",
@@ -2004,7 +2012,9 @@
       "Record bounded official Mapsforge regional file proof"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "b533e4230"
+    "group_mb": "b533e4230",
+    "status": "PORTED (OFFICIAL_MAPSFORGE_REGIONAL_FILE_HOST_PROOF report copied)",
+    "verified_sha": "f5369276ff16"
   },
   {
     "branch": "development/dot-route-kml-preview-20261217",
@@ -2036,7 +2046,9 @@
       "docs: record exact OpenRouter transport-test blocker without bypass"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "da8a4518d"
+    "group_mb": "da8a4518d",
+    "status": "PORTED (OPTIONAL_PROVIDER_OPT_IN_STATIC_PROOF report copied)",
+    "verified_sha": "f5369276ff16"
   },
   {
     "branch": "fix/mapsforge-dateline-saved-points-20261217",
@@ -2083,7 +2095,9 @@
       "Isolate map search button pointer and click diagnostics [skip ci]"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "ed784c6ff"
+    "group_mb": "ed784c6ff",
+    "status": "PORTED (StarterMapTargetPointerProbeTest + MapToolbarTouchDiagnostics null-safe branch in PlacesScreen)",
+    "verified_sha": "f5369276ff16"
   },
   {
     "branch": "petro/map-pointer-probe-unverified-20261220",
@@ -2097,7 +2111,9 @@
       "Archive audited map touch observer as unverified diagnostic diff [skip ci]"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "d955c7f34"
+    "group_mb": "d955c7f34",
+    "status": "UNVERIFIED_HELD (explicitly archived as unverified diagnostic diff in source branch — not ported by design, §35)",
+    "verified_sha": "f5369276ff16"
   },
   {
     "branch": "petro/gps-unverified-20261220",
@@ -2111,7 +2127,9 @@
       "Preserve blocked GPS v3 as inert UNVERIFIED patches [skip ci]"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "a28df30e7"
+    "group_mb": "a28df30e7",
+    "status": "UNVERIFIED_HELD (blocked GPS v3 kept inert/unverified in source branch — not ported by design, §35)",
+    "verified_sha": "f5369276ff16"
   },
   {
     "branch": "petro/weather-unverified-20261220",
@@ -2125,7 +2143,9 @@
       "Preserve Weather freshness candidate as UNVERIFIED [skip ci]"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "a28df30e7"
+    "group_mb": "a28df30e7",
+    "status": "UNVERIFIED_HELD (Weather freshness candidate staged unverified in source branch — not ported by design, §35)",
+    "verified_sha": "f5369276ff16"
   },
   {
     "branch": "release-prep/offline-map-source-guide-20261217",
@@ -2139,7 +2159,9 @@
       "Document offline map import and source verification limits"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "b533e4230"
+    "group_mb": "b533e4230",
+    "status": "PORTED (OFFLINE_MAP_INPUT_AND_SOURCE_READINESS report copied)",
+    "verified_sha": "f5369276ff16"
   },
   {
     "branch": "release-prep/home-weather-source-only-proof-20261217",
@@ -2153,7 +2175,9 @@
       "docs: record exact local-only Home weather state rendering evidence"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "789340242"
+    "group_mb": "789340242",
+    "status": "PORTED (HOME_WEATHER_TRUTHFUL_SOURCE_ONLY_PROOF report copied)",
+    "verified_sha": "f5369276ff16"
   },
   {
     "branch": "development/offline-coordinate-spacing-20261216",
@@ -2183,7 +2207,9 @@
       "Check system Back from knowledge to map on the Android emulator"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "317ea43bd"
+    "group_mb": "317ea43bd",
+    "status": "PORTED (returned_to_map + checks 19/20 in emulator_smoke.py; test_emulator_smoke exit 0)",
+    "verified_sha": "f5369276ff16"
   },
   {
     "branch": "development/dot-journal-adaptive-outing-controls-20261217",

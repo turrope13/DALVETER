@@ -170,6 +170,11 @@ def configure_offline():
 def launch():
     adb("shell", "am", "start", "-W", "-n", PACKAGE + "/.MainActivity")
 
+def returned_to_map(root):
+    return (has_destination(root, "Маршруты", "Сохранённое")
+            and not knowledge_destination(root))
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     results = {}
@@ -233,6 +238,14 @@ def main():
         results["18-no-app-crash-or-anr-events"] = "PASS"
         (OUT / "smoke.json").write_text(json.dumps(results, indent=2))
         print("PASS 18-no-app-crash-or-anr-events", flush=True)
+        # Android Back from the knowledge catalogue must land on the map destination (d6d92f7a3).
+        navigate_home()
+        tap("Карта")
+        wait_for(lambda tree: has_destination(tree, "Маршруты", "Сохранённое"), context="map before catalogue")
+        tap("Знания")
+        check("19-knowledge-from-map", wait_for(knowledge_destination, context="catalogue from map"))
+        adb("shell", "input", "keyevent", "KEYCODE_BACK")
+        check("20-android-back-to-map", wait_for(returned_to_map, context="map after Android Back"))
     except Exception as exc:
         results["failure"] = str(exc)
         (OUT / "smoke.json").write_text(json.dumps(results, indent=2))
