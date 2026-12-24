@@ -12,6 +12,8 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.text.TextLayoutResult
@@ -25,9 +27,12 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import ru.dikora.app.data.LocalStore
 import ru.dikora.app.data.weather.*
 import ru.dikora.app.ui.screens.WeatherScreen
+import ru.dikora.app.ui.screens.metCityPilotEnabled
 import ru.dikora.app.ui.theme.DikoraTheme
+import java.util.concurrent.atomic.AtomicInteger
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], qualifiers = "w320dp-h640dp-port-mdpi")
@@ -47,18 +52,27 @@ class WeatherHeadlessScreenMatrixTest {
     private fun show(dark: Boolean, fontScale: Float, fresh: Boolean) {
         val context = ApplicationProvider.getApplicationContext<Context>()
         clearWeatherRegionFixture(context)
+        val regionBeforeNull = LocalStore(context).homeRegionId == null
         val location = WeatherLocation(id = "visual-fixture", name = "Место для проверки")
         val now = 1_700_000_000_000L
         val cached = WeatherForecast(
             location.id, now - 60_000L, now + 60_000L, "Визуальная фикстура", "Синтетические данные",
             current = WeatherForecastPoint(now - 30_000L, temperatureC = 7.0)
         )
+        val loadEntered = AtomicInteger()
+        val loadReturned = AtomicInteger()
+        val writeAttempts = AtomicInteger()
         val storage = object : WeatherStorage {
-            override fun load() = WeatherLoadResult.Success(
-                listOf(location), emptyList(), if (fresh) listOf(cached) else emptyList()
-            )
-            override fun update(transform: (WeatherSnapshot) -> WeatherSnapshot): WeatherWriteResult =
+            override fun load(): WeatherLoadResult {
+                loadEntered.incrementAndGet()
+                return WeatherLoadResult.Success(
+                    listOf(location), emptyList(), if (fresh) listOf(cached) else emptyList()
+                ).also { loadReturned.incrementAndGet() }
+            }
+            override fun update(transform: (WeatherSnapshot) -> WeatherSnapshot): WeatherWriteResult {
+                writeAttempts.incrementAndGet()
                 error("A visual test must not write data")
+            }
         }
         // The default NotConfiguredWeatherProvider has no transport.
         val repository = WeatherRepository(storage, WeatherPhotoStore(context), forecastClock = { now })
@@ -76,8 +90,27 @@ class WeatherHeadlessScreenMatrixTest {
             }
         }
         val status = if (fresh) WeatherDataStatus.CURRENT.label else unconfiguredNowHint()
-        compose.waitUntil(timeoutMillis = 20_000L) {
-            compose.onAllNodesWithText(status, substring = !fresh, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+        try {
+            compose.waitUntil(timeoutMillis = 20_000L) {
+                compose.onAllNodesWithText(status, substring = !fresh, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+            }
+        } catch (timeout: ComposeTimeoutException) {
+            // Preserve the original deadline and failure; never retry or explicitly advance time.
+            // These are post-timeout observations: a suspended read may complete before the tree probe.
+            // Do not expose the actual region or dump text.
+            val enteredAfterTimeout = loadEntered.get()
+            val returnedAfterTimeout = loadReturned.get()
+            val writesAfterTimeout = writeAttempts.get()
+            val regionAfterTimeout = runCatching { LocalStore(context).homeRegionId == null }
+                .fold({ it.toString() }, { "unavailable" })
+            val ui = timeoutUiCounts(status, substring = !fresh, locationName = location.name)
+            throw AssertionError(
+                "WEATHER-MATRIX-DIAG timeoutMs=20000 fresh=$fresh dark=$dark fontScale=$fontScale " +
+                    "expectedRegional=${isRegionalWeatherTestApp()} pilotEnabled=${metCityPilotEnabled()} " +
+                    "regionNullBefore=$regionBeforeNull regionNullAfterTimeout=$regionAfterTimeout " +
+                    "loadEntered=$enteredAfterTimeout loadReturned=$returnedAfterTimeout writes=$writesAfterTimeout $ui",
+                timeout,
+            )
         }
         checkTextLayout(status, substring = !fresh)
         compose.onNodeWithText("Получить прогноз").assertDoesNotExist()
@@ -110,6 +143,33 @@ class WeatherHeadlessScreenMatrixTest {
             }
         }
     }
+
+    /** Failure-only counts of fixed synthetic/copy markers, never a raw semantics tree. */
+    private fun timeoutUiCounts(expected: String, substring: Boolean, locationName: String): String = runCatching {
+        val nodes = compose.onAllNodes(SemanticsMatcher("weather matrix diagnostic nodes") { true },
+            useUnmergedTree = true).fetchSemanticsNodes()
+        val texts = nodes.map { node ->
+            node.config.getOrNull(SemanticsProperties.Text).orEmpty().map { it.text }
+        }
+        fun count(text: String, contains: Boolean = false): Int = texts.count { labels ->
+            labels.any { if (contains) it.contains(text) else it == text }
+        }
+        val nowSelected = nodes.count {
+            it.config.getOrNull(SemanticsProperties.TestTag) == "dv_weather_now" &&
+                it.config.getOrNull(SemanticsProperties.Selected) == true
+        }
+        "treeAfterTimeout=available nodes=${nodes.size} nowSelected=$nowSelected " +
+            "hero=${count("Погода")} nowHeading=${count("Погода сейчас")} " +
+            "loading=${count("Читаем сохранённые погодные данные…")} " +
+            "error=${count("Не удалось выполнить действие")} location=${count(locationName)} " +
+            "choosePlace=${count("Выбрать место")} expected=${count(expected, substring)} " +
+            "current=${count(WeatherDataStatus.CURRENT.label)} " +
+            "ordinaryStatus=${count(WeatherDataStatus.NOT_CONFIGURED.label)} " +
+            "ordinaryHint=${count("Онлайн-прогноз не подключён.", true)} " +
+            "pilotHint=${count("Выбери регион в настройках.")} " +
+            "otherRegionHint=${count("Для этого региона нет проверенного центра прогноза.")} " +
+            "pilotFetch=${count("Получить прогноз")}"
+    }.getOrElse { "treeAfterTimeout=unavailable" }
 
     private fun checkTextLayout(text: String, substring: Boolean = false) {
         val node = compose.onNodeWithText(text, substring = substring, useUnmergedTree = true)
