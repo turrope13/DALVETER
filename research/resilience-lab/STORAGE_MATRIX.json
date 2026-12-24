@@ -1,0 +1,78 @@
+{
+ "date": "2026-12-24",
+ "evidence": "measured in live session + survival across multiple /var/tmp wipes (stages 009-012)",
+ "locations": [
+  {
+   "path": "/home/user",
+   "fs": "JuiceFS (fuse, 20G, 14G free, 10.5M inodes)",
+   "survives_restart": true,
+   "evidence": "dalveter-infra files dated Dec 21-23 intact; ~/.cache/dalveter-lab intact across wipes; ctx.db mtime 2026-12-23 20:41 persisted",
+   "verdict": "PRIMARY persistent storage",
+   "use_for": "worktree, checkpoints, context db, gradle caches"
+  },
+  {
+   "path": "/var/tmp",
+   "fs": "ext4 (/dev/root)",
+   "survives_restart": false,
+   "evidence": "worktree+lab deleted repeatedly between stages; /var/tmp/dalveter recreated 2026-12-24 04:22 after wipe",
+   "verdict": "VOLATILE by platform policy (not by fs type)",
+   "use_for": "scratch only, never sole copies"
+  },
+  {
+   "path": "/tmp",
+   "fs": "tmpfs (RAM, 992M)",
+   "survives_restart": false,
+   "evidence": "tmpfs = memory-backed; platform writes /tmp/arena-workspace transient files here",
+   "verdict": "VOLATILE",
+   "use_for": "short-lived scratch"
+  },
+  {
+   "path": "JuiceFS mount details",
+   "fs": "fuse.juicefs rw,nosuid,nodev,default_permissions,allow_other,max_read=131072",
+   "survives_restart": true,
+   "evidence": "same fs as /home/user",
+   "verdict": "persistent",
+   "use_for": "-"
+  },
+  {
+   "path": "~/.cache/dalveter-lab",
+   "fs": "JuiceFS",
+   "survives_restart": true,
+   "evidence": "android-sdk/context/downloads dirs dated Dec 21-23 intact",
+   "verdict": "persistent cache root",
+   "use_for": "checkpoints, ctx.db, gradle-dist, env-cache"
+  },
+  {
+   "path": "git object database (/home/user/dalveter)",
+   "fs": "JuiceFS",
+   "survives_restart": true,
+   "evidence": "main clone intact; all pushes recoverable from GitHub anyway",
+   "verdict": "persistent",
+   "use_for": "source of truth for worktree recreation"
+  },
+  {
+   "path": "GitHub remote (arena/ci-prod-003)",
+   "fs": "remote",
+   "survives_restart": true,
+   "evidence": "HEAD=81259a8f9 verified via ls-remote after wipes",
+   "verdict": "authoritative backup",
+   "use_for": "commit-push = disaster recovery for committed work"
+  },
+  {
+   "path": "Gradle caches ~/.gradle + ~/.cache/dalveter-lab/gradle-dist",
+   "fs": "JuiceFS",
+   "survives_restart": true,
+   "evidence": "reused across stages after restore_lab.sh",
+   "verdict": "persistent",
+   "use_for": "build acceleration"
+  },
+  {
+   "path": "Context Engine db (~/.cache/dalveter-lab/context/ctx.db)",
+   "fs": "JuiceFS",
+   "survives_restart": true,
+   "evidence": "26MB db intact; rebuildable via ctx_index.py if lost",
+   "verdict": "persistent + rebuildable",
+   "use_for": "context queries"
+  }
+ ]
+}
