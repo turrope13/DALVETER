@@ -73,8 +73,8 @@ class CompactMapViewportPanelTest {
         assertUnclipped(text, "measurement summary")
         text.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { get ->
             val results = mutableListOf<TextLayoutResult>()
-            assertTrue(get(results))
-            assertTrue(results.isNotEmpty() && results.all { it.size.width > 0 && !it.hasVisualOverflow })
+            assertTrue("measurement summary: GetTextLayoutResult failed", get(results))
+            assertTrue(layoutDiagnostic("measurement summary", results), results.isNotEmpty() && results.all { it.size.width > 0 && !it.hasVisualOverflow })
         }
         val actions = listOf("Замкнуть", "1-я от GPS", "− точка", "Сбросить", "Копировать")
         for (label in actions) {
@@ -88,8 +88,8 @@ class CompactMapViewportPanelTest {
             assertUnclipped(labelText, "$label text")
             labelText.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { get ->
                 val results = mutableListOf<TextLayoutResult>()
-                assertTrue(get(results))
-                assertTrue(results.isNotEmpty() && results.all { !it.hasVisualOverflow })
+                assertTrue("$label: GetTextLayoutResult failed", get(results))
+                assertTrue(layoutDiagnostic(label, results), results.isNotEmpty() && results.all { !it.hasVisualOverflow })
             }
         }
         compose.onNodeWithText("1-я от GPS").performScrollTo().performTouchInput { click() }
@@ -107,6 +107,12 @@ class CompactMapViewportPanelTest {
         compass.performScrollTo().assertIsDisplayed().assertIsEnabled()
         assertUnclipped(compass, "compass")
     }
+
+    private fun layoutDiagnostic(label: String, layouts: List<TextLayoutResult>): String =
+        "$label text layout count=${layouts.size}: " + layouts.joinToString { layout ->
+            "size=${layout.size.width}x${layout.size.height}, paragraph=${layout.multiParagraph.width}x${layout.multiParagraph.height}, " +
+                "overflow=${layout.hasVisualOverflow} width=${layout.didOverflowWidth} height=${layout.didOverflowHeight}, lines=${layout.lineCount}"
+        }
 
     private fun assertUnclipped(target: SemanticsNodeInteraction, label: String) {
         val node = target.fetchSemanticsNode()

@@ -3,6 +3,7 @@ package ru.dikora.app.ui.screens
 import ru.dikora.app.ui.theme.DikoraBottomSheet
 import ru.dikora.app.ui.theme.DikoraSwipeCommit
 import ru.dikora.app.ui.theme.DikoraTokens
+import ru.dikora.app.ui.theme.stackDikoraSection
 import ru.dikora.app.ui.theme.DikoraNatureMark
 import ru.dikora.app.ui.theme.DikoraPalette
 import androidx.compose.ui.graphics.Color
@@ -30,6 +31,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -98,12 +100,14 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -2110,25 +2114,38 @@ internal fun MapViewportPanel(
                 modifier = Modifier.fillMaxWidth(),
             )
             val measureClipboard = LocalClipboardManager.current
-            val actionSize = Modifier.heightIn(min = 48.dp)
-            FlowRow(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
-                verticalArrangement = Arrangement.spacedBy(4.dp),
-            ) {
+            val actions: @Composable (Boolean) -> Unit = { stacked ->
                 if (measureCanClose) {
-                    TextButton(onClick = onMeasureClose, enabled = !measureClosed, modifier = actionSize) {
-                        Text(if (measureClosed) "Контур ✓" else "Замкнуть")
+                    MapMeasureAction(
+                        if (measureClosed) "Контур ✓" else "Замкнуть", stacked,
+                        enabled = !measureClosed, onClick = onMeasureClose,
+                    )
+                }
+                MapMeasureAction("1-я от GPS", stacked, enabled = measureGpsReady && !measureClosed, onClick = onMeasurePinGps)
+                MapMeasureAction("− точка", stacked, onClick = onMeasureUndo)
+                MapMeasureAction("Сбросить", stacked, onClick = onMeasureClear)
+                MapMeasureAction(
+                    "Копировать", stacked, enabled = measureCanCopy,
+                    onClick = { measureClipboard.setText(AnnotatedString(measureSummary)) },
+                )
+            }
+            BoxWithConstraints(Modifier.fillMaxWidth()) {
+                val fontScale = LocalDensity.current.fontScale
+                if (fontScale >= 1.3f && stackDikoraSection(maxWidth.value, fontScale)) {
+                    // Let every label wrap against the full available width; the outer list
+                    // scrolls through the controls and the unchanged map rectangle.
+                    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        actions(true)
+                    }
+                } else {
+                    FlowRow(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp),
+                    ) {
+                        actions(false)
                     }
                 }
-                TextButton(onClick = onMeasurePinGps, enabled = measureGpsReady && !measureClosed, modifier = actionSize) { Text("1-я от GPS") }
-                TextButton(onClick = onMeasureUndo, modifier = actionSize) { Text("− точка") }
-                TextButton(onClick = onMeasureClear, modifier = actionSize) { Text("Сбросить") }
-                TextButton(
-                    onClick = { measureClipboard.setText(AnnotatedString(measureSummary)) },
-                    enabled = measureCanCopy,
-                    modifier = actionSize,
-                ) { Text("Копировать") }
             }
         }
         if (showSurface) {
@@ -2137,6 +2154,23 @@ internal fun MapViewportPanel(
             MapScaleBar(viewport = viewport)
         } else {
             content()
+        }
+    }
+}
+
+@Composable
+private fun MapMeasureAction(
+    label: String,
+    stacked: Boolean,
+    enabled: Boolean = true,
+    onClick: () -> Unit,
+) {
+    val actionSize = Modifier.heightIn(min = 48.dp)
+    TextButton(onClick = onClick, enabled = enabled, modifier = if (stacked) actionSize.fillMaxWidth() else actionSize) {
+        if (stacked) {
+            Text(label, modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
+        } else {
+            Text(label)
         }
     }
 }
