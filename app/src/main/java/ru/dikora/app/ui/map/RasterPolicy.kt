@@ -1,6 +1,8 @@
 package ru.dikora.app.ui.map
 
 import kotlin.math.abs
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 
 /** SQLite binds rawQuery arguments as strings. Convert bindings, never coerce stored coordinates. */
 internal object RasterSql {
@@ -22,6 +24,16 @@ internal suspend fun chooseRasterStart(
     levels: List<Int>, initial: OnlineTileCoordinates, target: OnlineMapProjection.Location?,
     preferredZoom: Int?, available: suspend (OnlineTileCoordinates) -> Boolean
 ): RasterStart? {
+    val operation = currentCoroutineContext()
+    operation.ensureActive()
+    // A tile probe can finish synchronous I/O after cancellation. Do not
+    // publish a camera start or query a fallback tile from that stale result.
+    suspend fun checkedAvailable(tile: OnlineTileCoordinates): Boolean {
+        operation.ensureActive()
+        val present = available(tile)
+        operation.ensureActive()
+        return present
+    }
     val tried = hashSetOf<OnlineTileCoordinates>()
     if (target != null && target.latitude in -85.05112878..85.05112878 && target.longitude in -180.0..180.0) {
         val wanted = (preferredZoom ?: 12).coerceIn(0,19)
@@ -31,12 +43,13 @@ internal suspend fun chooseRasterStart(
         for (z in near) {
             val tile = OnlineTileCoordinates.fromLocation(target.latitude,target.longitude,z)
             tried.add(tile)
-            if (available(tile)) return RasterStart(z,target,false)
+            if (checkedAvailable(tile)) return RasterStart(z,target,false)
         }
     }
-    if (initial in tried || !available(initial)) return null
+    if (initial in tried || !checkedAvailable(initial)) return null
     val center = OnlineMapProjection.unproject(
         OnlineMapProjection.Pixel((initial.x + 0.5)*256,(initial.y + 0.5)*256),initial.zoom)
+    operation.ensureActive()
     return RasterStart(initial.zoom,center,target != null)
 }
 
