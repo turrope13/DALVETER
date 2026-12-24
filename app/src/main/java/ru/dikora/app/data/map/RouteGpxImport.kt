@@ -141,5 +141,9 @@ fun decodeRouteGpx(bytes: ByteArray, checkCancellation: () -> Unit = {}): GpxRou
     // boundary. A foreign file with 501 explicit points must not be silently reduced.
     val close = repeatedStart && (markedReturn || (legacyDalveterCreator && points.size == 501))
     require(points.size <= 500 || close) { "Не более 500 точек; автоматическое сокращение не выполняется" }
-    return GpxRouteDraft(title?.takeIf { it.isNotBlank() } ?: "Маршрут GPX", if (close) points.dropLast(1) else points.toList(), kind == "trk", close)
+    val draft = GpxRouteDraft(title?.takeIf { it.isNotBlank() } ?: "Маршрут GPX", if (close) points.dropLast(1) else points.toList(), kind == "trk", close)
+    // SAX callbacks check while parsing. Recheck after validating/materializing
+    // the complete draft, before handing it to the caller for review.
+    checkCancellation()
+    return draft
 }

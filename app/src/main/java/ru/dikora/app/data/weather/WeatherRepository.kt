@@ -169,17 +169,17 @@ class WeatherRepository(
                 "Наблюдение изменилось или удалено. Открой актуальную запись."
             }
             require(previous?.updatedAt != Long.MAX_VALUE) { "Версия наблюдения исчерпана." }
-            val candidate = draft.copy(
+            val candidate = normalizeWeatherObservationZeros(draft.copy(
                 id = previous?.id ?: draft.id.takeIf(String::isNotBlank) ?: UUID.randomUUID().toString(),
                 locationName = draft.locationName.trim(),
                 comment = draft.comment.trim(),
                 createdAt = previous?.createdAt ?: now,
                 updatedAt = previous?.updatedAt ?: now,
                 isFavorite = previous?.isFavorite ?: draft.isFavorite
-            )
+            ))
             val missingLocation = candidate.mapPlaceId != null && snapshot.locations.none { it.mapPlaceId == candidate.mapPlaceId }
-            // An unchanged confirmation must not invalidate another editor's revision.
-            if (candidate == previous && !missingLocation) return@update snapshot
+            // Compare the persisted form before deciding whether another editor's revision is invalidated.
+            if (previous != null && candidate == normalizeWeatherObservationZeros(previous) && !missingLocation) return@update snapshot
             oldPhoto = previous?.photoFileName
             val saved = candidate.copy(updatedAt = maxOf(now, (previous?.updatedAt ?: now - 1L) + 1L))
             val updated = if (previous == null) listOf(saved) + snapshot.observations else snapshot.observations.map { if (it.id == saved.id) saved else it }

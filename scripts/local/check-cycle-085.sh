@@ -38,5 +38,7 @@ object BitmapFactory {
     }
 }
 KT
-kotlinc -jvm-target 17 "$src/"{OnlineTileCoordinates,OnlineMapProjection,OnlineTileLayout,RasterPolicy,RasterDecoder}.kt "$scratch/Bitmap.kt" "$root/scripts/local/Cycle085Checks.kt" -include-runtime -d "$scratch/checks.jar"
-java -jar "$scratch/checks.jar"
+kotlin_home=$(cd "$(dirname "$(readlink -f "$(command -v kotlinc)")")/.." && pwd)
+coroutines="$kotlin_home/lib/kotlinx-coroutines-core-jvm.jar"
+kotlinc -jvm-target 17 -cp "$coroutines" "$src/"{OnlineTileCoordinates,OnlineMapProjection,OnlineTileLayout,RasterPolicy,RasterDecoder}.kt "$scratch/Bitmap.kt" "$root/scripts/local/Cycle085Checks.kt" -include-runtime -d "$scratch/checks.jar"
+java -cp "$scratch/checks.jar:$coroutines" ru.dikora.app.ui.map.Cycle085ChecksKt

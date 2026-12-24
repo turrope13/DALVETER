@@ -97,7 +97,8 @@ class AiContextGateway(
 
         suspend fun loadKnowledgeCatalog() {
             try {
-                when (val result = knowledge.load()) {
+                // AI consumes public article content only; never open the encyclopedia's private reading records.
+                when (val result = knowledge.loadPublicCatalog()) {
                     is KnowledgeLoadResult.Failure -> warnings += "${AiModule.KNOWLEDGE.label}: ${result.message}"
                     is KnowledgeLoadResult.Success -> {
                         val uniqueEntries = ru.dikora.app.data.knowledge.unambiguousKnowledgeEntries(result.entries)

@@ -32,7 +32,7 @@ class SharedPreferencesWeatherStorage private constructor(context: Context, name
                 }
                 val updated = try {
                     transform(before).let { snapshot ->
-                        snapshot.copy(observations = snapshot.observations.map(::normalizeObservationZeros))
+                        snapshot.copy(observations = snapshot.observations.map(::normalizeWeatherObservationZeros))
                     }.also(::validate)
                 } catch (error: Exception) {
                     return@synchronized WeatherWriteResult.Failure(error.message ?: "Изменение WEATHER отклонено.")
@@ -228,21 +228,6 @@ class SharedPreferencesWeatherStorage private constructor(context: Context, name
         }
     }
 
-    // Android JSONObject emits -0 as an integer literal; read-back restores it as +0.0.
-    // Use the persisted form for measurements before validation and strict receipt comparison.
-    private fun normalizeObservationZeros(row: WeatherObservation): WeatherObservation {
-        fun Double?.zeroNormalized(): Double? = if (this == 0.0) 0.0 else this
-        val normalized = row.copy(
-            temperatureC = row.temperatureC.zeroNormalized(),
-            feelsLikeC = row.feelsLikeC.zeroNormalized(),
-            windSpeedMps = row.windSpeedMps.zeroNormalized(),
-            precipitationMm = row.precipitationMm.zeroNormalized(),
-            pressureHpa = row.pressureHpa.zeroNormalized(),
-            visibilityKm = row.visibilityKm.zeroNormalized()
-        )
-        return if (normalized == row) row else normalized
-    }
-
     private fun isSafePhotoName(value: String): Boolean = ru.dikora.app.data.isSafeLocalPhotoName(value) && value.endsWith(".jpg")
     private fun JSONObject.requiredString(key: String, allowBlank: Boolean = false): String {
         val value = opt(key) as? String ?: throw JSONException("Поле $key имеет неверный формат.")
@@ -276,4 +261,19 @@ class SharedPreferencesWeatherStorage private constructor(context: Context, name
         private const val MAX_TOTAL_FORECAST_POINTS = 5_000
         private val STORE_LOCK = Any()
     }
+}
+
+// Android JSONObject emits -0 as an integer literal; read-back restores it as +0.0.
+// Use the persisted form for measurements before validation and strict receipt comparison.
+internal fun normalizeWeatherObservationZeros(row: WeatherObservation): WeatherObservation {
+    fun Double?.zeroNormalized(): Double? = if (this == 0.0) 0.0 else this
+    val normalized = row.copy(
+        temperatureC = row.temperatureC.zeroNormalized(),
+        feelsLikeC = row.feelsLikeC.zeroNormalized(),
+        windSpeedMps = row.windSpeedMps.zeroNormalized(),
+        precipitationMm = row.precipitationMm.zeroNormalized(),
+        pressureHpa = row.pressureHpa.zeroNormalized(),
+        visibilityKm = row.visibilityKm.zeroNormalized()
+    )
+    return if (normalized == row) row else normalized
 }

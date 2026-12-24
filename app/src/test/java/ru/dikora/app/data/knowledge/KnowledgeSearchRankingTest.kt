@@ -85,4 +85,37 @@ class KnowledgeSearchRankingTest {
         val z = entry("z", "Окунь")
         assertEquals(listOf(a, z), searchKnowledge(listOf(z, a), "окунь"))
     }
+
+    @Test fun russianStressMarksDoNotHideExactTitleOrChangeRanking() {
+        val mention = entry("a", "Обзор", summary = "Лось")
+        val title = entry("z", "Лось")
+        val entries = listOf(mention, title)
+        val plain = searchKnowledge(entries, "лось")
+        assertEquals(listOf(title, mention), plain)
+        assertEquals(plain, searchKnowledge(entries, "ло\u0301сь"))
+        assertEquals(plain, searchKnowledge(entries, "ЛО\u0341СЬ"))
+    }
+
+    @Test fun stressWithYoAndHyphenRetainsExistingScopedFilters() {
+        val article = entry("bird", "Клёст-еловик").let {
+            it.copy(article = it.article.copy(category = KnowledgeCategory.BIRDS))
+        }
+        val missing = article.copy(
+            article = article.article.copy(id = "missing", isOfflineAvailable = false),
+            personal = KnowledgePersonalRecord("missing"),
+        )
+        val scope = knowledgeBrowseScope(listOf(article, missing), availableOfflineOnly = true)
+        val plain = searchKnowledge(scope, "клест еловик", category = KnowledgeCategory.BIRDS)
+        assertEquals(listOf(article), plain)
+        assertEquals(plain, searchKnowledge(scope, "КЛЁ\u0301СТ—ЕЛОВИ\u0301К", category = KnowledgeCategory.BIRDS))
+    }
+
+    @Test fun stressNormalizationPreservesOtherMarksAndRussianShortI() {
+        assertEquals("сойка", normalizeKnowledgeSearchText("сои\u0306ка"))
+        assertEquals("соика", normalizeKnowledgeSearchText("сои\u0301ка"))
+        assertNotEquals(normalizeKnowledgeSearchText("сои\u0301ка"), normalizeKnowledgeSearchText("сойка"))
+        assertEquals("café", normalizeKnowledgeSearchText("Cafe\u0301"))
+        assertEquals("б\u0301", normalizeKnowledgeSearchText("б\u0301"))
+        assertEquals("\u0301", normalizeKnowledgeSearchText("\u0301"))
+    }
 }

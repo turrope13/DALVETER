@@ -127,11 +127,14 @@ sealed interface KnowledgeWriteResult {
 }
 
 private val knowledgeSearchSeparators = Regex("[^\\p{L}\\p{N}\\p{M}]+")
+// Russian stress is an optional combining acute on a vowel; do not strip other diacritics (й, Latin accents).
+private val knowledgeRussianStress = Regex("(?<=[аеёиоуыэюя])\u0301+")
 
 /** Canonical Unicode and punctuation-insensitive text matching; not taxonomic identification. */
 internal fun normalizeKnowledgeSearchText(value: String): String =
     java.text.Normalizer.normalize(value, java.text.Normalizer.Form.NFC)
         .lowercase(Locale.ROOT).replace('ё', 'е')
+        .replace(knowledgeRussianStress, "")
         .replace(knowledgeSearchSeparators, " ").trim()
 
 fun searchKnowledge(

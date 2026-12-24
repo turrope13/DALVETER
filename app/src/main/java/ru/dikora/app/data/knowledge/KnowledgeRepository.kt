@@ -8,7 +8,12 @@ class KnowledgeRepository(
 ) {
     private val articleOrder = KnowledgeArticleOrder()
 
-    fun load(): KnowledgeLoadResult {
+    fun load(): KnowledgeLoadResult = load(includePersonalRecords = true)
+
+    /** Public offline reference data must not read saved notes, favourites or viewing history. */
+    internal fun loadPublicCatalog(): KnowledgeLoadResult = load(includePersonalRecords = false)
+
+    private fun load(includePersonalRecords: Boolean): KnowledgeLoadResult {
         return try {
         var syncWarning: String? = null
         val (storedCatalogState, syncedCatalog) = synchronized(catalogUpdateLock) {
@@ -19,7 +24,8 @@ class KnowledgeRepository(
             is KnowledgeCatalogLoadResult.Success -> synced.catalog
             is KnowledgeCatalogLoadResult.Failure -> return KnowledgeLoadResult.Failure(synced.message)
         } ?: return KnowledgeLoadResult.Failure("Встроенный каталог знаний пуст.")
-        val personalResult = personalStorage.load()
+        val personalResult = if (includePersonalRecords) personalStorage.load()
+            else KnowledgePersonalLoadResult.Success(emptyList())
         val personalRecords = (personalResult as? KnowledgePersonalLoadResult.Success)?.records.orEmpty()
         val personalInvalid = personalRecords.any { it.articleId.isBlank() || (it.lastViewedAt != null && it.lastViewedAt <= 0L) } ||
             personalRecords.map { it.articleId }.toSet().size != personalRecords.size
