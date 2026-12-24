@@ -3,8 +3,6 @@ package ru.dikora.app.data.ai
 import java.io.File
 import java.io.InputStream
 import java.nio.file.Files
-import java.nio.file.attribute.FileTime
-import java.time.Instant
 import java.security.MessageDigest
 import org.junit.Assert.*
 import org.junit.Rule
@@ -25,6 +23,27 @@ class AiModelFileIntegrityTest {
         assertFalse(verifyModelContent(bytes.inputStream(), bytes.size.toLong() + 1, hash))
     }
 
+    @Test fun cancellationBeforeReadingDoesNotConsumeModelBytes() {
+        val stream = bytes.inputStream()
+        val failure = runCatching {
+            verifyModelContent(stream, bytes.size.toLong(), hash) {
+                throw java.util.concurrent.CancellationException("before read")
+            }
+        }.exceptionOrNull()
+        assertTrue(failure is java.util.concurrent.CancellationException)
+        assertEquals(bytes.size, stream.available())
+    }
+
+    @Test fun cancellationAfterReadPropagatesBeforeDigestSucceeds() {
+        val stream = bytes.inputStream()
+        val failure = runCatching {
+            verifyModelContent(stream, bytes.size.toLong(), hash) {
+                if (stream.available() == 0) throw java.util.concurrent.CancellationException("after read")
+            }
+        }.exceptionOrNull()
+        assertTrue(failure is java.util.concurrent.CancellationException)
+    }
+
     @Test fun impossibleReadCountFailsWithoutHashingUninitializedBytes() {
         val invalid = object : InputStream() {
             override fun read(): Int = -1
@@ -41,22 +60,49 @@ class AiModelFileIntegrityTest {
         assertFalse(verifyModelContent(stalled, bytes.size.toLong(), hash))
     }
 
-    @Test fun inspectionStampRetainsFilesystemPrecision() {
-        val file = folder.newFile("synthetic-stamp-only.gguf").apply { writeBytes(bytes) }
-        val path = file.toPath()
-        val second = 1_700_000_000L
-        Files.setLastModifiedTime(path, FileTime.from(Instant.ofEpochSecond(second, 101_000L)))
-        val firstTime = Files.getLastModifiedTime(path)
-        val first = requireNotNull(modelFileStamp(file))
-        assertEquals(first, modelFileStamp(file))
+    @Test fun verificationCacheRequiresMatchingIdentityHashAndModel() {
+        val stamp = ModelFileStamp(64, java.nio.file.attribute.FileTime.fromMillis(100), "file-a")
+        val cache = ModelVerificationCache()
+        assertFalse(cache.matches("model-a", hash, stamp))
+        cache.remember("model-a", hash, stamp)
+        assertTrue(cache.matches("model-a", hash.uppercase(java.util.Locale.ROOT), stamp))
+        assertFalse(cache.matches("model-b", hash, stamp))
+        assertFalse(cache.matches("model-a", "0".repeat(64), stamp))
+        assertFalse(cache.matches("model-a", hash, stamp.copy(fileKey = "file-b")))
+        assertFalse(cache.matches("model-a", hash, stamp.copy(size = 65)))
+        assertFalse(cache.matches("model-a", hash, stamp.copy(modifiedTime = java.nio.file.attribute.FileTime.fromMillis(101))))
+    }
 
-        Files.setLastModifiedTime(path, FileTime.from(Instant.ofEpochSecond(second, 809_000L)))
-        val secondTime = Files.getLastModifiedTime(path)
-        val secondStamp = requireNotNull(modelFileStamp(file))
-        org.junit.Assume.assumeTrue("Temporary filesystem must expose sub-millisecond modification times",
-            firstTime != secondTime && firstTime.toMillis() == secondTime.toMillis())
-        assertEquals(first.modifiedMillis, secondStamp.modifiedMillis)
-        assertNotEquals("Inspections must compare full filesystem precision", first, secondStamp)
+    @Test fun missingFileIdentityNeverGrantsCachedTrust() {
+        val cache = ModelVerificationCache()
+        val stamp = ModelFileStamp(64, java.nio.file.attribute.FileTime.fromMillis(100), null)
+        cache.remember("model-a", hash, stamp)
+        assertFalse(cache.matches("model-a", hash, stamp))
+    }
+
+    @Test fun newManagerCacheAndExplicitClearRequireFreshVerification() {
+        val stamp = ModelFileStamp(64, java.nio.file.attribute.FileTime.fromMillis(100), "file-a")
+        val first = ModelVerificationCache()
+        first.remember("model-a", hash, stamp)
+        assertFalse(ModelVerificationCache().matches("model-a", hash, stamp))
+        first.clear()
+        assertFalse(first.matches("model-a", hash, stamp))
+    }
+
+    @Test fun replacementWithSameSizeAndTimeCannotReuseOldFileIdentity() {
+        val root = folder.newFolder("replace-model")
+        val original = File(root, "original.gguf").apply { writeBytes(bytes) }
+        val replacement = File(root, "replacement.gguf").apply { writeBytes(ByteArray(bytes.size) { 7 }) }
+        val old = requireNotNull(modelFileStamp(original))
+        Files.setLastModifiedTime(replacement.toPath(), old.modifiedTime)
+        val cache = ModelVerificationCache()
+        cache.remember("model-a", hash, old)
+        Files.move(replacement.toPath(), original.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+        val changed = requireNotNull(modelFileStamp(original))
+        assertEquals(old.size, changed.size)
+        assertEquals(old.modifiedTime, changed.modifiedTime)
+        assertFalse(cache.matches("model-a", hash, changed))
+        assertFalse(original.inputStream().use { verifyModelContent(it, old.size, hash) })
     }
 
     @Test fun symbolicLinksAndDirectoriesAreNotModelFiles() {
