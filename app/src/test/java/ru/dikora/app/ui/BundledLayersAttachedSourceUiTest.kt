@@ -6,6 +6,7 @@ import androidx.activity.ComponentActivity
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.ComposeTimeoutException
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasAnyAncestor
@@ -114,6 +115,8 @@ class BundledLayersAttachedSourceUiTest {
                 check(count(heading) == 0 && pinnedCache(fixture))
                 checkpoint = "ATTACHMENT_FINAL"
                 checkNotNull(attached(sample))
+            } catch (failure: ComposeTimeoutException) {
+                throw attachmentDiagnostic(checkpoint, failure, sample, toolbar, heading, fixture)
             } catch (failure: AssertionError) {
                 throw attachmentDiagnostic(checkpoint, failure, sample, toolbar, heading, fixture)
             } catch (failure: Exception) {
@@ -243,6 +246,8 @@ class BundledLayersAttachedSourceUiTest {
 
     private fun <T> safeFact(action: () -> T): String = try {
         action().toString()
+    } catch (failure: ComposeTimeoutException) {
+        "unavailable_${failure.javaClass.simpleName}"
     } catch (failure: AssertionError) {
         "unavailable_${failure.javaClass.simpleName}"
     } catch (failure: Exception) {
@@ -259,6 +264,8 @@ class BundledLayersAttachedSourceUiTest {
     ): DiagnosticFailure {
         val semanticNodes = try {
             compose.onAllNodes(SemanticsMatcher("diagnostic visible tree") { true }).fetchSemanticsNodes()
+        } catch (_: ComposeTimeoutException) {
+            null
         } catch (_: AssertionError) {
             null
         } catch (_: Exception) {
@@ -299,6 +306,8 @@ class BundledLayersAttachedSourceUiTest {
         action()
     } catch (failure: DiagnosticFailure) {
         throw AssertionError("$PREFIX outcome=BLOCKED phase=$phase ${failure.facts}")
+    } catch (failure: ComposeTimeoutException) {
+        throw AssertionError("$PREFIX outcome=BLOCKED phase=$phase cause_type=${failure.javaClass.simpleName}")
     } catch (failure: AssertionError) {
         throw AssertionError("$PREFIX outcome=BLOCKED phase=$phase cause_type=${failure.javaClass.simpleName}")
     } catch (failure: Exception) {

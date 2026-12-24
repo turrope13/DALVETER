@@ -1,0 +1,301 @@
+name: Outdoor DALVETER normal fork32 map diagnostic and Lint (no package)
+on:
+  push:
+    branches: ['petro/host-eight-integration-20261225']
+    paths: ['.github/workflows/outdoor-host-eight-map-typed-diag.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-host-eight-integration-readonly
+  cancel-in-progress: false
+jobs:
+  full_lint:
+    if: >-
+      github.repository == 'turrope13/DALVETER' &&
+      github.event.repository.private == false &&
+      github.ref == 'refs/heads/petro/host-eight-integration-20261225' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      startsWith(github.event.head_commit.message, '[qa-map-typed-full]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    env:
+      DIAG_BASE: b8e4401619b1f2133cd8749855af5dfdf4e45e25
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact pushed full-verification workflow without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 8
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Exact failed normal-full parent, frozen production, scope limited to typed diagnostic fixture and workflow
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "$DIAG_BASE"
+          test "$(git rev-parse "$DIAG_BASE^{tree}")" = 23c187092c6002e002ee2d812ffc7d20b3d42feb
+          test "$(git rev-parse "$DIAG_BASE^")" = ddf9b329a62a79986db39b07ff8ee1f6e42a89ac
+          fixture='app/src/test/java/ru/dikora/app/ui/BundledLayersAttachedSourceUiTest.kt'
+          test "$(git rev-parse "$DIAG_BASE:$fixture")" = 7f14071c480e743ddc314e00c63b4723bdd2b044
+          test "$(git rev-parse "HEAD:$fixture")" = 9816f11f62e2eabcf57ca1affd3700839bf30313
+          test "$(git ls-tree HEAD -- "$fixture" | cut -d' ' -f1)" = 100644
+          test "$(git diff --name-only "$DIAG_BASE" HEAD)" = "$(printf '%s\n' '.github/workflows/outdoor-host-eight-map-typed-diag.yml' "$fixture")"
+          test -z "$(git status --porcelain)"
+          index="$RUNNER_TEMP/host-eight-normal-tree.index"
+          test ! -e "$index"
+          GIT_INDEX_FILE="$index" git read-tree HEAD
+          GIT_INDEX_FILE="$index" git update-index --force-remove -- .github/workflows/outdoor-host-eight-map-typed-diag.yml
+          GIT_INDEX_FILE="$index" git update-index --cacheinfo "100644,7f14071c480e743ddc314e00c63b4723bdd2b044,$fixture"
+          test "$(GIT_INDEX_FILE="$index" git write-tree)" = 23c187092c6002e002ee2d812ffc7d20b3d42feb
+          test "$(git rev-parse HEAD:gradle/arena-tests.init.gradle)" = d1da0f65f03825f2cf127ee843ba42856f84aa50
+          test "$(git rev-parse HEAD:gradle/verify-no-packaging.init.gradle)" = 2f142da706b7b0564e3fdc180b80f0a82896203b
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          python3 - <<'PY'
+          import hashlib,json,os,re,subprocess,sys
+          from pathlib import Path
+          pins={'app/src/main/java/ru/dikora/app/data/ai/AiContext.kt': 'ba06c53e6a9d23fa50c7cb8f0697357ee960c632', 'app/src/main/java/ru/dikora/app/data/ai/AiTextPrivacy.kt': 'fc3d79b822aa698b8fab35399149dfda268a3aa6', 'app/src/main/java/ru/dikora/app/data/journal/FishingAnalytics.kt': 'a80263a0166cb8870206f268cf453ba6f3f091fc', 'app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeModels.kt': 'cc3f2f6353cfbd67c080776ab0420c325f9fb4a4', 'app/src/main/java/ru/dikora/app/data/knowledge/KnowledgeRepository.kt': 'ecc1ab497a5e366a4f493d11273c50f4b3cd6e96', 'app/src/main/java/ru/dikora/app/data/map/RouteGpxImport.kt': '5eef9fb080639a77097038b3b5b80bc2e11e1982', 'app/src/main/java/ru/dikora/app/data/safety/SafetyModels.kt': '56484ebefc92fb4358d59aae86ced36b04c24813', 'app/src/main/java/ru/dikora/app/data/weather/WeatherRepository.kt': 'c6ae71b09a340c944d55043281fac91fa748bf10', 'app/src/main/java/ru/dikora/app/data/weather/WeatherStorage.kt': 'dafcb952730066c09096dd96dc5c4c47d2525adc', 'app/src/main/java/ru/dikora/app/ui/map/RasterPolicy.kt': '67cd36daab7de97970535d2b529253a1db84a443', 'app/src/test/java/ru/dikora/app/data/ai/AiTextPrivacyRegressionTest.kt': 'b7d1e63703ec1afa8d1dbbe96aa92e4c9fcb49f7', 'app/src/test/java/ru/dikora/app/data/journal/FishingLengthEvidenceTest.kt': '35c1f72719bcb850587f4e0436f528461dd22352', 'app/src/test/java/ru/dikora/app/data/knowledge/KnowledgePublicCatalogPrivacyTest.kt': '517f80b557d42ff7fc435c31c86021b6cd0565c8', 'app/src/test/java/ru/dikora/app/data/knowledge/KnowledgeSearchRankingTest.kt': '703f17ae32f8298d3492cee7c548ab155919b6d3', 'app/src/test/java/ru/dikora/app/data/map/RouteGpxPersistenceBoundaryTest.kt': 'ad992be0d98428179181b51b9922e20133e04284', 'app/src/test/java/ru/dikora/app/data/safety/SafetyChecklistScopedIdentityTest.kt': '0fe915e66a64c7bde40795cbcb047551619b3fc4', 'app/src/test/java/ru/dikora/app/data/weather/WeatherObservationZeroRevisionTest.kt': '732585dea1935b13cd6b324f31c410030a961e2a', 'app/src/test/java/ru/dikora/app/ui/map/RasterStartCancellationTest.kt': '0c42ac9e08c81694509f68b44821505516201452', 'scripts/local/check-cycle-085.sh': 'ff1805eb00950653d3ccd84a4f811f881407a5cb'}
+          focus={'ru.dikora.app.data.ai.AiTextPrivacyRegressionTest': ['allPersistedTextCapsRetainCompleteSupplementaryCharacters', 'contactsAndCoordinatesRemainProtected', 'explicitSecretsRedacted', 'historyMessageCapCannotPersistHalfOfSupplementaryCharacter', 'longPromptIsTruncatedAfterRedaction', 'ordinaryRussianWordsPreserved', 'previouslyTruncatedQuestionTitleSurvivesStrictReopenEncoding', 'redactionIsIdempotent', 'unicodeCapStillAppliesAfterRedactionAndHandlesTinyLimits', 'unlabelledSeparatorStillProtected'], 'ru.dikora.app.data.journal.FishingLengthEvidenceTest': ['lengthEvidenceStillRespectsGlobalIdentityAndCompletedFishingScope', 'lengthOnlyAcceptedByRealEditorShowsRecordedCatchWithoutInventingCount', 'missingZeroNegativeAndNonfiniteLengthsAreNotCatchEvidence', 'positiveLengthRulesOutFalseExplicitZeroEvenWhenRecordedQuantityIsZero'], 'ru.dikora.app.data.knowledge.KnowledgePublicCatalogPrivacyTest': ['cancellationOfPublicCatalogReadNeverOpensPersonalStore', 'privateStoreFailureCannotPreventPublicCatalogRead', 'publicCatalogNeverReadsOrIncludesPersonalNotesAndFlags', 'publicOfflineFallbackRetainsCatalogWarningsWithoutPersonalAccess', 'publicUpgradePreservesRetiredArticlesWithoutReadingTheirPersonalHistory'], 'ru.dikora.app.data.knowledge.KnowledgeSearchRankingTest': ['bodyScanningHonorsCancellation', 'bodyTermsCanMatchDifferentFieldsAndMissingTermRejects', 'exactScientificNameBeatsIncidentalMention', 'identicalRelevanceUsesStableExistingOrdering', 'punctuationAndCanonicalUnicodeMatchScientificAndRussianNames', 'punctuationOnlyQueryDoesNotShowEveryArticle', 'reorderedTermsAndUnicodeStillMatchAcrossFields', 'russianStressMarksDoNotHideExactTitleOrChangeRanking', 'stableIdSearchAcceptsHyphenAndSpaceVariants', 'stressNormalizationPreservesOtherMarksAndRussianShortI', 'stressWithYoAndHyphenRetainsExistingScopedFilters', 'structuredSubjectBeatsBodyMention', 'wholeBodyWordOutranksSubstringAndUnmatchedArticle', 'wholeTitleWordBeatsSubstringWithoutLosingRecall'], 'ru.dikora.app.data.map.RouteGpxPersistenceBoundaryTest': ['cancelledOrStaleReviewedTrackExportNeverOpensDestinationOrChangesSource', 'duplicateOrReversedMonotonicTimesAcrossSegmentsAreRejected', 'dvtKeepsMonotonicTimesAndOrderGpxKeepsOnlyGeometryAndGaps', 'immediateCancellationKeepsExceptionIdentityAndNormalReadWorks', 'malformedEmptyOutOfRangeAndDiscontinuousRouteInputFailClosed', 'pendingCancellationAfterFinalSaxCallbackDoesNotPublishDraft', 'plannedRouteRetainsOrderAcrossDatelineAndPolesWithoutChangingSource'], 'ru.dikora.app.data.safety.SafetyChecklistScopedIdentityTest': ['anExistingCorrectlyScopedStandardIdRetainsPersonalTextAndCheck', 'duplicateInsideOneGroupRemainsRejectedWithoutReplacingData', 'emptyIdentityOrMissingOrDuplicateGroupsRemainRejected', 'repeatedLegacyIdAcrossDistinctValidGroupsDoesNotBlockAdditiveUpgrade', 'reservedIdInAnotherGroupDoesNotStandInForMissingStandardRow', 'staleUpgradeExpectationPreservesNewerChecklist'], 'ru.dikora.app.data.weather.WeatherObservationZeroRevisionTest': ['changingOnlyZeroNotationKeepsRevisionAndOtherEditorsValid', 'missingMeasurementAndNonzeroChangesStillAdvanceRevision', 'newNegativeZeroObservationIsCanonicalWithoutChangingStoredForecast'], 'ru.dikora.app.ui.map.RasterStartCancellationTest': ['cancelDuringFallbackReadNeverReturnsCameraStart', 'cancelDuringMissingTargetReadDoesNotProbeFallbackOrPublish', 'cancelDuringSuccessfulTargetReadNeverReturnsCameraStart', 'cancellationBeforeStartNeverQueriesTile', 'healthyTargetAndExplicitFallbackKeepOriginalSelectionLogic', 'selectedOfflineFailureNeverEnablesNetworkEvenWithConsent']}
+          focus_sha='cb496f44b3ba9c9445ad29d96d5a5e80256c2e76e41a6fdac648f125890198ac'
+          new_sha='85235100f0694c5a79d5e4eaef209bc63cc498412fb66017dcd4ede61ee7c349'
+
+          def git(*a):return subprocess.check_output(['git',*a])
+          def require(ok,msg):
+              if not ok:sys.exit(msg)
+          def digest(keys):return hashlib.sha256(json.dumps(sorted(keys),ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
+          base='e9821bf1e06c6c866912889da83ffff9036a4ad7'
+          for path,oid in pins.items():
+              require(git('rev-parse','HEAD:'+path).decode().strip()==oid,'Exact reviewed source blob differs')
+          keys=set();new=set()
+          for path in (p for p in pins if '/src/test/' in p):
+              s=Path(path).read_text()
+              pkg=re.search(r'^package ([\w.]+)',s,re.M);cls=re.search(r'^class (\w+Test)\b',s,re.M)
+              require(pkg is not None and cls is not None,'Focused class unavailable')
+              fq=pkg[1]+'.'+cls[1]
+              names=re.findall(r'@Test(?:\([^)]*\))?\s+(?:public\s+)?fun\s+(\w+)\s*\(',s)
+              require(sorted(names)==focus.get(fq),'Focused method allowlist changed')
+              old=set()
+              if git('ls-tree',base,'--',path):
+                  old=set(re.findall(r'@Test(?:\([^)]*\))?\s+(?:public\s+)?fun\s+(\w+)\s*\(',git('show',base+':'+path).decode()))
+              require(old<=set(names),'Old focused method absent')
+              keys|={(fq,n) for n in names}
+              new|={(fq,n) for n in names if n not in old}
+          require(len(keys)==55 and len(new)==38 and digest(keys)==focus_sha and digest(new)==new_sha,'Exact focused/new IDs changed')
+          out=Path(os.environ['RUNNER_TEMP'])/'host-eight-normal-expected.json'
+          with out.open('x') as f:json.dump({'focus':sorted(keys),'new':sorted(new),'focus_sha':focus_sha,'new_sha':new_sha},f,separators=(',',':'))
+          print('EIGHT_FULL_SOURCE_SCOPE PASS exact normal-full parent; typed map fixture only; 38 exact additions pinned')
+          PY
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-outdoor-host-eight-normal" >> "$GITHUB_ENV"
+      - name: Normal clean full test once, original forkEvery32 policy; no filters
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e "$GRADLE_USER_HOME"
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e app/build/intermediates
+          test ! -e app/build/tmp/testDebugUnitTest
+          export DV_NORMAL_POLICY="$RUNNER_TEMP/host-eight-normal-policy.txt"
+          test ! -e "$DV_NORMAL_POLICY"
+          cat >"$RUNNER_TEMP/host-eight-normal-policy.init.gradle" <<'GROOVY'
+          import org.gradle.api.tasks.testing.Test
+          // Observe the existing policy only. Never override test configuration.
+          allprojects { p ->
+              p.tasks.withType(Test).configureEach { t ->
+                  if (t.path == ':app:testDebugUnitTest') {
+                      t.doFirst {
+                          if (t.maxParallelForks != 1 || t.forkEvery != 32L || t.ignoreFailures || t.failFast ||
+                              t.minHeapSize != '64m' || t.maxHeapSize != '512m' || t.getDryRun().get() || t.getDebug() ||
+                              !t.filter.includePatterns.isEmpty() || !t.filter.excludePatterns.isEmpty()) {
+                              throw new GradleException('Unexpected normal test runner policy')
+                          }
+                          new File(System.getenv('DV_NORMAL_POLICY')).append('forkEvery=32;maxParallelForks=1;heap=64m/512m;ignoreFailures=false;failFast=false;filters=0;dryRun=false;debug=false\n','US-ASCII')
+                      }
+                  }
+              }
+          }
+          GROOVY
+          rc=0
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain \
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false \
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 \
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle \
+            -I "$RUNNER_TEMP/host-eight-normal-policy.init.gradle" \
+            :app:testDebugUnitTest >"$RUNNER_TEMP/host-eight-normal-full.log" 2>&1 || rc=$?
+          FULL_RC="$rc" python3 - <<'PY'
+          import collections,hashlib,json,os,re,sys,xml.etree.ElementTree as ET
+          from pathlib import Path
+          def require(ok,msg):
+              if not ok:sys.exit(msg)
+          def digest(keys):return hashlib.sha256(json.dumps(sorted(keys),ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
+          def scalar_fields(fragment,fields):
+              # Fixed scalar value allowlist; never print raw XML or arbitrary semantics text.
+              found={}
+              for key,pat in fields.items():
+                  m=re.search(r'(?<![A-Za-z0-9_])'+re.escape(key)+r'=('+pat+r')(?=\s|$)',fragment)
+                  if m:found[key]=m[1]
+              return found
+
+          def map_marker(raw):
+              marker='DV_BUNDLED_LAYERS_ATTACHED_SOURCE_V2 outcome=BLOCKED'
+              if marker not in raw:return None
+              numeric=('list_count','toolbar_count','dialog_heading_count','overview_count','offer_count','preview_title_count','opening_count','unavailable_count','return_count','all_map_views','attached_map_views','visible_map_views','renderer_layers')
+              switches=('cache_pinned','file_size','bounds','zoom','latitude','longitude')
+              fields={'phase':r'CLEAN_FIXTURE|STARTER_OVERVIEW|SELECT_SAMPLE_ACTION|ATTACHED_BEFORE|LAYERS_DIALOG_ACTION|CURRENT_SOURCE_ROW|ATTACHED_AFTER|NO_CONSENT_OR_IMPORT_CHANGE',
+                      'checkpoint':r'LIST_WAIT|LIST_SCROLL|WAIT_ATTACHMENT|TOOLBAR_DISPLAY|DIALOG_AND_CACHE|ATTACHMENT_FINAL',
+                      'cause_type':r'[A-Za-z][A-Za-z0-9_$]{0,80}',
+                      'reason':r'VIEW_COUNT|LAYER_COUNT|LAYER_HIDDEN|STORE_TYPE|NO_POSITION|METADATA_OR_CAMERA|ATTACHED',
+                      'attachment_probe':r'unavailable_[A-Za-z0-9_$]{1,60}'}
+              fields.update({key:r'[0-9]{1,6}|unavailable_[A-Za-z0-9_$]{1,60}' for key in numeric})
+              fields.update({key:r'[01]|unavailable_[A-Za-z0-9_$]{1,60}' for key in switches})
+              fragment=raw.split(marker,1)[1][:2500].splitlines()
+              out=scalar_fields(fragment[0] if fragment else '',fields)
+              return 'MAP_FIXTURE '+' '.join(key+'='+value for key,value in out.items()) if 'phase' in out else 'MAP_FIXTURE marker_incomplete'
+
+          def weather_marker(raw):
+              marker='WEATHER-MATRIX-DIAG'
+              if marker not in raw:return None
+              fields={'timeoutMs':r'20000','fresh':r'true|false','dark':r'true|false','fontScale':r'1\.0|2\.0','expectedRegional':r'true|false','pilotEnabled':r'true|false',
+                      'regionNullBefore':r'true|false','regionNullAfterTimeout':r'true|false|unavailable','loadEntered':r'[0-9]{1,6}',
+                      'loadReturned':r'[0-9]{1,6}','writes':r'[0-9]{1,6}','treeAfterTimeout':r'available|unavailable'}
+              counts=('nodes','nowSelected','hero','nowHeading','loading','error','location','choosePlace','expected','current','ordinaryStatus','ordinaryHint','pilotHint','otherRegionHint','pilotFetch')
+              mandatory=set(fields);fields.update({key:r'[0-9]{1,6}' for key in counts})
+              fragment=raw.split(marker,1)[1][:2500].splitlines()
+              out=scalar_fields(fragment[0] if fragment else '',fields)
+              complete=mandatory<=out.keys() and (out.get('treeAfterTimeout')=='unavailable' or set(counts)<=out.keys())
+              return 'WEATHER-MATRIX-DIAG '+' '.join(key+'='+value for key,value in out.items())+' complete='+str(complete).lower()
+
+          def track_marker(line):
+              m=re.fullmatch(r'TRACK-RECORDER-DIAG (request-entry|resumed-pending-fix) main=(true|false)',line)
+              return (m[1],m[2]) if m else None
+
+          base_sha='b81bb2602f60d00e9e21e13c2cf59820ea604666aa3b7a662bc1f0383ad3a87c'
+          focus_sha='cb496f44b3ba9c9445ad29d96d5a5e80256c2e76e41a6fdac648f125890198ac'
+          new_sha='85235100f0694c5a79d5e4eaef209bc63cc498412fb66017dcd4ede61ee7c349'
+          class_re=r'(?:ru\.dikora|dalveter\.ai\.engine|dalveter\.intelligence)\.[A-Za-z0-9_$.]{1,180}'
+          known_skip={('ru.dikora.app.data.ai.RealQwenInferenceTest','testRealQwenInferenceExecutionOrBlocked')}
+          mapcls='ru.dikora.app.ui.BundledLayersAttachedSourceUiTest'
+          trkcls='ru.dikora.app.ui.screens.TrackRecordingPanelTest'
+          wcls='ru.dikora.app.ui.WeatherHeadlessScreenMatrixTest'
+          tmp=Path(os.environ['RUNNER_TEMP'])
+          p=tmp/'host-eight-normal-expected.json'
+          require(p.is_file() and p.stat().st_size<=50_000,'Expected source guard receipt missing')
+          receipt=json.loads(p.read_text())
+          focus={tuple(k) for k in receipt['focus']};new={tuple(k) for k in receipt['new']}
+          require(len(focus)==55 and len(new)==38 and new<=focus and digest(focus)==receipt['focus_sha']==focus_sha and digest(new)==receipt['new_sha']==new_sha,'Exact test receipt identity')
+          policy=tmp/'host-eight-normal-policy.txt'
+          require(policy.is_file() and policy.stat().st_size<=1000 and policy.read_text(encoding='ascii').splitlines()==[
+              'forkEvery=32;maxParallelForks=1;heap=64m/512m;ignoreFailures=false;failFast=false;filters=0;dryRun=false;debug=false'],
+              'Original normal fork32 policy receipt missing')
+          rc=int(os.environ['FULL_RC'])
+          paths=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          print(f'EIGHT_NORMAL_XML_INVENTORY suite_files={len(paths)} gradle_rc={rc}')
+          require(len(paths)==393,'Expected exactly 393 full-suite XML files')
+          tests={};suites=set();markers=[];track_counts=collections.Counter();total=0
+          for p in paths:
+              size=p.stat().st_size;total+=size
+              require(size<=8_000_000 and total<=160_000_000,'Full XML size cap')
+              root=ET.parse(p).getroot()
+              suite=root.get('name') or ''
+              require(re.fullmatch(class_re,suite) and suite not in suites,'Unexpected or duplicate full suite')
+              suites.add(suite)
+              for t in root.iter('testcase'):
+                  cls,name=t.get('classname'),t.get('name')
+                  require(cls==suite and isinstance(name,str) and 1<=len(name)<=512 and not any(ord(c)<32 for c in name),'Invalid exact case ID')
+                  key=(cls,name);require(key not in tests,'Duplicate case')
+                  tests[key]=t
+              if suite in (mapcls,trkcls,wcls):
+                  for tag in ('system-out','system-err'):
+                      for line in (root.findtext(tag) or '')[:1_000_000].splitlines():
+                          if suite==mapcls:
+                              marker=map_marker(line)
+                              if marker:markers.append(marker)
+                          elif suite==wcls:
+                              marker=weather_marker(line)
+                              if marker:markers.append(marker)
+                          else:
+                              marker=track_marker(line)
+                              if marker:track_counts[marker]+=1
+          print(f'EIGHT_NORMAL_XML_CASES cases={len(tests)} classes={len(suites)} expected2280_classes393')
+          require(len(tests)==2280 and len(suites)==393 and focus<=tests.keys() and new<=tests.keys(),'Exact full/focused/new inventory missing')
+          require(digest(tests)=='f57cdc7fb2cb54967f5b62f4c2be89aec0da14b386e1c1ab68b01d7549e5f920','Complete 2280-case inventory differs from exact failed fork32')
+          residual=set(tests)-new
+          require(len(residual)==2242 and digest(residual)==base_sha,'Original 2242 test identity digest differs after exact 38 additions')
+          skips={k for k,t in tests.items() if t.find('skipped') is not None}
+          failures={k:(t.find('failure') if t.find('failure') is not None else t.find('error')) for k,t in tests.items() if t.find('failure') is not None or t.find('error') is not None}
+          require(skips==known_skip and not skips.intersection(failures),'Exact known Qwen skip required')
+          lines=[f'EIGHT_NORMAL_FULL {len(tests)} cases / {len(tests)-len(failures)-len(skips)} PASS / {len(failures)} FAIL / {len(skips)} SKIP / classes={len(suites)} rc={rc}; Lint pending if full PASS; native/APK NOT_RUN.',
+                 'Exact full sorted IDs sha256='+digest(tests),
+                 'Exact baseline residual 2242 IDs sha256='+digest(residual)+' matches actual fork16 baseline.',
+                 'Exact 38 additions sha256='+digest(new)+'; all55 focused IDs present.',
+                 'Original forkEvery32, one worker, heap64m/512m, no filter/dry-run/debug; no prior focused run in this checkout.']
+          prefixes=('ru.dikora.app.','android.view.','android.widget.','androidx.compose.ui.','androidx.compose.runtime.','kotlinx.coroutines.','org.robolectric.','java.lang.','org.junit.')
+          for key,node in sorted(failures.items())[:12]:
+              cls,name=key;reason=node.get('message') or '';typ=node.get('type') or ''
+              if not re.fullmatch(r'[A-Za-z][A-Za-z0-9_$.]{1,140}',typ):typ='other'
+              # Never print arbitrary raw assertion text or unknown case names.
+              label=name if key in focus else 'other'
+              lines.append(f'FAIL class={cls} focused_method={label} case_id_sha256={digest([key])} type={typ} reason_sha256={hashlib.sha256(reason.encode()).hexdigest()}')
+              text=node.text or '';frames=[]
+              for m in re.finditer(r'(?m)^\s*at\s+([A-Za-z0-9_$.]+)\(([A-Za-z0-9_$.]+:\d{1,6})\)\s*$',text):
+                  fun,file=m.groups()
+                  if fun.startswith(prefixes):frames.append(fun+'('+file+')')
+              fixture=next((x for x in frames if x.startswith((cls+'.',cls+'$'))),'fixture frame absent')
+              app=next((x for x in frames if x.startswith('ru.dikora.app.') and not x.startswith((cls+'.',cls+'$'))),'app frame absent')
+              lines.extend(['  fixture_frame='+fixture[:250],'  app_frame='+app[:250]])
+              causes=set(re.findall(r'(?m)^\s*Caused by:\s+([A-Za-z][A-Za-z0-9_$.]{1,140})',text))
+              if causes:lines.append('  cause_types='+','.join(sorted(causes)[:6]))
+              if cls==mapcls:markers.append(map_marker(reason) or 'MAP_FIXTURE marker_absent')
+              if cls==wcls:markers.append(weather_marker(reason) or 'WEATHER-MATRIX-DIAG marker_absent')
+          if len(failures)>12:lines.append('Additional failure detail omitted: '+str(len(failures)-12))
+          for stage in ('request-entry','resumed-pending-fix'):
+              lines.append(f'TRACK-RECORDER-DIAG {stage} main=true count={track_counts[(stage,"true")]} main=false count={track_counts[(stage,"false")]}')
+          lines.extend(list(dict.fromkeys(markers))[:16])
+          for line in lines:print(line)
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:print('\n'.join(lines),file=f)
+          if failures:
+              p=tmp/'host-eight-normal-full.log'
+              require(p.is_file() and p.stat().st_size<=120_000_000,'Missing or oversize test failure receipt')
+              require(rc!=0 and re.findall(r'^> Task (\S+) FAILED$',p.read_text(errors='replace'),re.M)==[':app:testDebugUnitTest'],'Failure not isolated to exact test task')
+              sys.exit('EIGHT_NORMAL_FULL held; actual failure; no Lint acceptance')
+          require(rc==0,'Gradle failed despite complete PASS XML')
+          print('EIGHT_NORMAL_FULL_PASS 2279 PASS / 1 known skip; exact original2242 + exact38 new IDs. Lint next.')
+          PY
+      - name: Lint once after exact normal full PASS; no packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/reports/lint-results-debug.xml
+          rc=0
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain \
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false \
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 \
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle \
+            :app:lintDebug >"$RUNNER_TEMP/host-eight-normal-lint.log" 2>&1 || rc=$?
+          LINT_RC="$rc" python3 - <<'PY'
+          import collections,os,re,sys,xml.etree.ElementTree as ET
+          from pathlib import Path
+          p=Path('app/build/reports/lint-results-debug.xml')
+          if not p.is_file() or p.stat().st_size>12_000_000:sys.exit('Fresh bounded Lint XML required')
+          root=ET.parse(p).getroot()
+          if root.tag!='issues':sys.exit('Unexpected Lint XML root')
+          issues=list(root.iter('issue'))
+          if len(issues)>10_000:sys.exit('Lint issue cap')
+          severities=collections.Counter(x.get('severity') for x in issues)
+          if set(severities)-{'Fatal','Error','Warning','Informational','Ignore'}:sys.exit('Unexpected Lint severity')
+          errors=severities['Fatal']+severities['Error'];warnings=severities['Warning'];rc=int(os.environ['LINT_RC'])
+          ids=collections.Counter(x.get('id') if re.fullmatch(r'[A-Za-z][A-Za-z0-9_]{0,100}',x.get('id') or '') else 'unknown' for x in issues if x.get('severity')=='Warning')
+          summary=f'EIGHT_LINT errors={errors} warnings={warnings} prior_warning_count=33 rc={rc}; warning_count_delta={warnings-33}.'
+          print(summary)
+          print('Warning IDs/counts only: '+str(sorted(ids.items())))
+          print('Warning-count comparison only; per-warning baseline identity not previously captured.')
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:print(summary,file=f)
+          if rc or errors or warnings>33:sys.exit('Lint held: error, task failure, or warning count exceeded baseline')
+          print('EIGHT_NORMAL_FULL_LINT_PASS exact2280/393, 2279 PASS +1 known skip, Lint0 errors/<=33 warnings; native/APK/device/release NOT_RUN.')
+          PY
