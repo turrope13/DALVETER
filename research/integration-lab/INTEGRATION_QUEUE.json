@@ -1544,7 +1544,9 @@
       "Record exact reading queue recovery and accessible state evidence"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "bdc543188"
+    "group_mb": "bdc543188",
+    "status": "ALREADY_INTEGRATED (e6038765b: KnowledgeQueueSession.kt + KnowledgeQueueSessionChecks.kt present)",
+    "verified_sha": "f5369276ff16"
   },
   {
     "branch": "development/dot-route-signed-zero-20261217",
@@ -1562,7 +1564,9 @@
       "Record exact signed-zero route red and green runs [skip ci]"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "93da06759"
+    "group_mb": "93da06759",
+    "status": "ALREADY_INTEGRATED (2d8f6094a: RouteKmlImport.kt + RouteKmlImportTest present)",
+    "verified_sha": "f5369276ff16"
   },
   {
     "branch": "development/dot-offline-search-workspace-20261218",
@@ -1830,7 +1834,9 @@
       "Record exact route accessibility RED and GREEN receipts [skip ci]"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "b533e4230"
+    "group_mb": "b533e4230",
+    "status": "ALREADY_INTEGRATED (8d3bf3c9a: RouteImportPreviewAccessibilityTest present; RouteStudioDialog updated)",
+    "verified_sha": "f5369276ff16"
   },
   {
     "branch": "development/dot-planner-route-owner-20261217",
@@ -1846,7 +1852,9 @@
       "Record exact Planner route owner persistence verification"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "40210dd94"
+    "group_mb": "40210dd94",
+    "status": "ALREADY_INTEGRATED (2052e13e9: PlannerRouteOwnerTest present; RouteStore/PlanRoutePanel owner guards)",
+    "verified_sha": "f5369276ff16"
   },
   {
     "branch": "development/dot-route-import-preflight-20261216",
@@ -1913,7 +1921,9 @@
       "[skip ci] Preserve compact weather warning assertions from cloud draft"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "ed784c6ff"
+    "group_mb": "ed784c6ff",
+    "status": "PORTED (7ad73a7ce WeatherForecastWarningCompactUiTest copied at f5369276f; section tags pre-exist via dvTestTag line440)",
+    "verified_sha": "f5369276ff16"
   },
   {
     "branch": "petro/weather-warning-compact-20261220",
@@ -1928,7 +1938,9 @@
       "Assert compact warning typography against real layout [skip ci]"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "ed784c6ff"
+    "group_mb": "ed784c6ff",
+    "status": "PORTED (same warning test port)",
+    "verified_sha": "f5369276ff16"
   },
   {
     "branch": "petro/map-api35-one-tap-probe-20261220",
@@ -2007,7 +2019,9 @@
       "Record KML source, title and GPX isolation validation [skip ci]"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "93da06759"
+    "group_mb": "93da06759",
+    "status": "ALREADY_INTEGRATED (same KML proof)",
+    "verified_sha": "f5369276ff16"
   },
   {
     "branch": "release-prep/optional-provider-opt-in-proof-20261217",
