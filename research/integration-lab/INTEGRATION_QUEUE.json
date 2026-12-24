@@ -121,7 +121,9 @@
       "Reject insufficient map import budget before I/O and honor cancellation"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "760e9a9de"
+    "group_mb": "760e9a9de",
+    "status": "ALREADY_INTEGRATED (verified by content: JpegExportHeader 147=147, BoundedExportImageInput 86=86, BmpExportHeader 84=84, PngExportHeader 125=125, ExportHeaderInput 33=33, DikoraExportTest branch 72 fun all present (ours 88); git cherry false-positives — code relocated across files)",
+    "verified_sha": "3c0577791366"
   },
   {
     "branch": "development/safety-delivery-20261216",
@@ -140,7 +142,9 @@
       "Harden route geometry snapshots and area cancellation"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "760e9a9de"
+    "group_mb": "760e9a9de",
+    "status": "ALREADY_INTEGRATED (verified by content: JpegExportHeader 147=147, BoundedExportImageInput 86=86, BmpExportHeader 84=84, PngExportHeader 125=125, ExportHeaderInput 33=33, DikoraExportTest branch 72 fun all present (ours 88); git cherry false-positives — code relocated across files)",
+    "verified_sha": "3c0577791366"
   },
   {
     "branch": "development/webp-canvas-match-20261216",
@@ -159,7 +163,9 @@
       "Harden route geometry snapshots and area cancellation"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "760e9a9de"
+    "group_mb": "760e9a9de",
+    "status": "ALREADY_INTEGRATED (verified by content: JpegExportHeader 147=147, BoundedExportImageInput 86=86, BmpExportHeader 84=84, PngExportHeader 125=125, ExportHeaderInput 33=33, DikoraExportTest branch 72 fun all present (ours 88); git cherry false-positives — code relocated across files)",
+    "verified_sha": "3c0577791366"
   },
   {
     "branch": "development/webp-bitstream-20261216",
