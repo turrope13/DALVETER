@@ -1652,7 +1652,9 @@
       "Record exact offline journal duration work-budget evidence"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "d9fb5d7c2"
+    "group_mb": "d9fb5d7c2",
+    "status": "ALREADY_INTEGRATED (4d50ad44f: JournalDurationSummary.kt + Checks present — precision moved out of JournalDashboard)",
+    "verified_sha": "bc75c511c651"
   },
   {
     "branch": "development/dot-track-inventory-metadata-20261217",
@@ -1668,7 +1670,9 @@
       "Record exact saved-track inventory metadata evidence"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "f4181f16d"
+    "group_mb": "f4181f16d",
+    "status": "ALREADY_INTEGRATED (6afb8df07: readInventoryAttributes/BasicFileAttributes×4 in PersonalTrackStore; PersonalTrackStoreChecks.kt present)",
+    "verified_sha": "bc75c511c651"
   },
   {
     "branch": "development/dot-route-reference-geometry-20261217",
@@ -1684,7 +1688,9 @@
       "Record exact offline route geometry reuse proofs"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "9914a150d"
+    "group_mb": "9914a150d",
+    "status": "ALREADY_INTEGRATED (c6a16feca: RouteReferenceSession + defensive snapshot comment at RouteNavigationGeometry:81,84; NavigationChecks.kt present)",
+    "verified_sha": "bc75c511c651"
   },
   {
     "branch": "development/dot-knowledge-suggestion-budget-20261217",
@@ -1806,7 +1812,9 @@
       "Record Offline pager accessibility proof [skip ci]"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "c87d0f5e5"
+    "group_mb": "c87d0f5e5",
+    "status": "ALREADY_INTEGRATED (fd4e3f969: OverviewPager internal at OfflineCenterScreen:190; OfflineOverviewPagerAccessibilityTest present)",
+    "verified_sha": "bc75c511c651"
   },
   {
     "branch": "development/route-import-preview-a11y-20261217",
