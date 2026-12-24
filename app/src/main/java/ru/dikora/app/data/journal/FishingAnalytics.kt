@@ -33,9 +33,10 @@ fun calculateFishingAnalytics(
     var positive = 0
     var zero = 0
     for ((id, entries) in byOuting) {
-        // A saved positive weight shows a catch, but cannot establish the fish count.
+        // A saved positive weight or length shows a catch, but cannot establish the fish count.
         if (entries.any { (it.fishCount ?: 0) > 0 ||
-                it.fishWeight?.let { weight -> weight.isFinite() && weight > 0.0 } == true }) {
+                it.fishWeight?.let { weight -> weight.isFinite() && weight > 0.0 } == true ||
+                it.fishLength?.let { length -> length.isFinite() && length > 0.0 } == true }) {
             positive++
         } else if (id !in selection.affectedOutingIds && entries.all { it.fishCount == 0 }) {
             zero++
