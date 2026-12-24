@@ -1414,6 +1414,7 @@ private fun formatMapDistance(meters: Double): String =
     if (meters < 1000.0) "%.0f м".format(Locale.ROOT, meters)
     else "%.2f км".format(Locale.ROOT, meters / 1000.0)
 
+@Composable
 private fun PlaceQuickChip(place: PlaceEntry, hint: String, onClick: () -> Unit) {
     Card(
         modifier = Modifier.width(176.dp).clickable(onClick = onClick),
