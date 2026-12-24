@@ -15,6 +15,7 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertWidthIsEqualTo
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -28,6 +29,7 @@ import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
+import java.util.concurrent.ConcurrentLinkedQueue
 import kotlin.math.ceil
 import kotlin.math.floor
 import org.junit.Assert.assertEquals
@@ -77,8 +79,12 @@ class WeatherForecastWarningCompactUiTest {
         }
         // Exercise the real unavailable status card with the exact production copy at a fixed time.
         // Clock rollback/cache admission and networking deliberately do not participate in this test.
+        val requestedLocations = ConcurrentLinkedQueue<String>()
         val provider = object : WeatherForecastProvider {
-            override suspend fun fetch(location: WeatherLocation) = WeatherForecastResult.Unavailable(warning)
+            override suspend fun fetch(location: WeatherLocation): WeatherForecastResult {
+                requestedLocations.add(location.id)
+                return WeatherForecastResult.Unavailable(warning)
+            }
         }
         val repository = WeatherRepository(storage, WeatherPhotoStore(context), provider) { now }
         lateinit var host: View
@@ -95,14 +101,23 @@ class WeatherForecastWarningCompactUiTest {
         }
 
         compose.onNodeWithTag("compact-weather-host").assertWidthIsEqualTo(320.dp)
-        // The forecast branch renders only with a selected location (selectedLocationId starts null).
-        compose.onNodeWithText("Выбрать место").performClick()
-        compose.onNodeWithText("Синтетическое место").performClick()
+        // The only stored place is selected when the snapshot loads. Entry is cache-only.
         compose.onNodeWithTag(sectionTag).performScrollTo().assertIsDisplayed().performClick().assertIsSelected()
+        val emptyCache = "Сохранённого прогноза для этого места нет. Обнови прогноз вручную."
+        compose.waitUntil(10_000L) {
+            compose.onAllNodesWithText(emptyCache, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+        }
+        assertTrue("Opening a forecast must not request the provider", requestedLocations.isEmpty())
+        compose.onNodeWithText("Проверить обновление прогноза").performScrollTo()
+            .assertIsDisplayed().assertIsEnabled().performClick()
         compose.waitUntil(10_000L) {
             compose.onAllNodesWithText(warning, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
         }
+        assertEquals("Refresh must request only the fixture location once", listOf(location.id), requestedLocations.toList())
         compose.onNodeWithText(WeatherDataStatus.UNAVAILABLE.label).assertExists()
+        // The refresh button is below the status card. Reset the reading position before testing the footer.
+        compose.onNodeWithText("Сохранённые наблюдения пользователя не являются прогнозом.", useUnmergedTree = true)
+            .performScrollTo().assertIsDisplayed()
         val scroll = compose.onNode(SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange))
             .fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange]
         val beforeFooter = compose.runOnIdle { scroll.value() }

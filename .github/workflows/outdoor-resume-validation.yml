@@ -108,11 +108,19 @@ jobs:
           expected={zero}|wg|controls
           extra={
             'ru.dikora.app.data.GpsLocationProviderPermissionTest':'validCallbackWithFinePermissionDeliversLocationAndRemovesRegistration deniedFinePermissionDoesNotRegisterAListener alreadyQueuedLocationAfterPermissionRevocationIsNeverReturned cancellationBeforeQueuedLocationRemovesListenerWithoutDelivery providerDisabledErrorIsNotReportedAsPermissionDenial',
-            'ru.dikora.app.data.ai.FieldAdvicePolicyTest':'noIdentificationOrEmergencyAdviceFromModel explicitDistressUsesExistingOfflineRefusal distressFollowUpCannotReopenProvider technicalSosAndUnrelatedLostItemsStayAvailable rulesNeedDatedRegionalEvidenceEvenInComparison directFollowUpDoesNotReopenGeneration ordinaryChatAndRecordsStayAvailable',
+            'ru.dikora.app.data.ai.FieldAdvicePolicyTest':'noIdentificationOrEmergencyAdviceFromModel explicitDistressUsesExistingOfflineRefusal distressFollowUpCannotReopenProvider technicalSosAndUnrelatedLostItemsStayAvailable trueDistressWithFeatureWordsOrRedactedCoordinatesStaysLocal directDistressWinsAfterAnUnrelatedSafeTurn rulesNeedDatedRegionalEvidenceEvenInComparison directFollowUpDoesNotReopenGeneration ordinaryChatAndRecordsStayAvailable',
             'ru.dikora.app.ui.screens.MapMeasureDraftTest':'openPathBecomesCopyableAtTwoPointsAndUndoDisablesItAgain disablingClosedContourLeavesFreshOpenDraftOnReentry undoAndClearNeverLeaveAClosedTwoPointOrEmptyContour editsPreserveOrderAndOnlyCloseAContourWithEnoughPoints',
             'ru.dikora.app.ui.screens.CompactMapViewportPanelTest':'availableLtr availableRtl unavailableLtr unavailableRtl activeMeasurementLtr activeMeasurementRtl'}
           for name in (Path(os.environ['RUNNER_TEMP'])/'extra-classes').read_text().splitlines():
-              expected.update((name,test) for test in extra[name].split())
+              methods=extra[name].split()
+              expected.update((name,test) for test in methods)
+              if name=='ru.dikora.app.data.GpsLocationProviderPermissionTest':
+                  # Robolectric 4.16.1 orders SDKs ascending, labels every variant except the last.
+                  # For the verified [34,35] config, bare name = 35; [34] = 34. Never strip qualifiers.
+                  fixture=Path('app/src/test/java/ru/dikora/app/data/GpsLocationProviderPermissionTest.kt').read_text()
+                  if [re.sub(r'\s+','',c) for c in re.findall(r'@Config\s*\(([^()]*)\)',fixture)]!=['sdk=[34,35]']:
+                      sys.exit('GPS SDK fixture does not match the reviewed pair 34/35')
+                  expected.update((name,test+'[34]') for test in methods)
           tests={}
           for p in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
               for t in ET.parse(p).getroot().iter('testcase'):
@@ -166,9 +174,13 @@ jobs:
           if lint.tag!='issues': sys.exit('Invalid lint report')
           items=list(lint.iter('issue')); errors=sum(i.get('severity') in ('Fatal','Error') for i in items); warnings=sum(i.get('severity')=='Warning' for i in items)
           ids=[key(t) for t in tests]
-          summary=f'FULL: {len(tests)} executed/listed; {len(tests)-len(failed)-len(skipped)} passed; failures/errors={len(failed)}; skipped={len(skipped)}. Lint errors={errors}, warnings={warnings}; test rc={os.environ["T_RC"]}, lint rc={os.environ["L_RC"]}.'
+          # Baseline #157: 2220 enumerated. New gear +1; GPS +10 (5 x 2 SDKs);
+          # AI +5 (9 vs 4); map +6 (4 draft + 2 new compact tests).
+          active=set((Path(os.environ['RUNNER_TEMP'])/'extra-classes').read_text().splitlines())
+          expect_n=2221+sum(delta for cname,delta in {'ru.dikora.app.data.GpsLocationProviderPermissionTest':10,'ru.dikora.app.data.ai.FieldAdvicePolicyTest':5,'ru.dikora.app.ui.screens.MapMeasureDraftTest':6}.items() if cname in active)
+          summary=f'FULL: {len(tests)} enumerated (expected {expect_n}); {len(tests)-len(failed)-len(skipped)} passed; failures/errors={len(failed)}; skipped={len(skipped)}. Lint errors={errors}, warnings={warnings}; test rc={os.environ["T_RC"]}, lint rc={os.environ["L_RC"]}.'
           print(summary, 'failures', failed[:12], 'skips', skipped[:4])
           with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f: print(summary,file=f)
           known_skip=('ru.dikora.app.data.ai.RealQwenInferenceTest','testRealQwenInferenceExecutionOrBlocked')
-          if os.environ['T_RC']!='0' or os.environ['L_RC']!='0' or len(tests)<2221 or len(ids)!=len(set(ids)) or not focus<=set(ids) or set(skipped)-{known_skip} or failed or errors or warnings>33: sys.exit('Full acceptance gate failed')
+          if os.environ['T_RC']!='0' or os.environ['L_RC']!='0' or len(tests)!=expect_n or len(ids)!=len(set(ids)) or not focus<=set(ids) or set(skipped)-{known_skip} or failed or errors or warnings>33: sys.exit('Full acceptance gate failed')
           PY

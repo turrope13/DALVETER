@@ -612,9 +612,8 @@ fun PlacesScreen(
             MapPlacePoint(place.id, place.name, PlaceCoordinates(lat, lon), place.category, place.isFavorite)
         } else null
     }
-    var measureActive by remember { mutableStateOf(false) }
-    var measurePoints by remember { mutableStateOf(listOf<PlaceCoordinates>()) }
-    var measureClosed by remember { mutableStateOf(false) }
+    var measurement by remember { mutableStateOf(MapMeasureDraft()) }
+    val measurePoints = measurement.points
     val mapRequest = MapViewRequest(
         externalZoomControls = true,
         points = pointsForMap.filter { showPlaceLayer },
@@ -626,7 +625,7 @@ fun PlacesScreen(
         historicalDogs = visibleDogPositions.mapIndexed { i, dog -> MapHistoricalDogPoint(dog.dog.id,i+1,PlaceCoordinates(dog.point.latitude,dog.point.longitude)) },
         liveDogs = visibleLiveDogs,
         dogTrails = visibleDogTrails,
-        measureActive = measureActive,
+        measureActive = measurement.active,
         measurePoints = measurePoints,
     )
 
@@ -726,10 +725,10 @@ fun PlacesScreen(
                                     mapCameraCommand = MapCameraCommand(mapCameraCommandId, current.copy(rotationDegrees = 0f))
                                 }
                             },
-                            measureActive = measureActive,
+                            measureActive = measurement.active,
                             measureSummary = when {
                                 measurePoints.size < 2 -> "Измерение: коснитесь карты, чтобы добавить точки"
-                                measureClosed && measurePoints.size >= 3 -> {
+                                measurement.closed && measurePoints.size >= 3 -> {
                                     val area = OfflineGeodesy.polygonAreaMeters2(measurePoints)
                                     val perimeter = OfflineGeodesy.closedPerimeterMeters(measurePoints)
                                     "Контур: ${measurePoints.size} точек · площадь " +
@@ -749,29 +748,14 @@ fun PlacesScreen(
                                         (lastSegment?.let { " · последний ${formatMapDistance(it)}" } ?: "")
                                 }
                             },
-                            onMeasureToggle = {
-                                measureActive = !measureActive
-                                if (!measureActive) measurePoints = emptyList()
-                            },
-                            onMeasureClear = {
-                                measurePoints = emptyList()
-                                measureClosed = false
-                            },
-                            onMeasureUndo = {
-                                measurePoints = measurePoints.dropLast(1)
-                                if (measurePoints.size < 3) measureClosed = false
-                            },
-                            measureCanClose = measureActive && measurePoints.size >= 3,
-                            measureClosed = measureClosed,
-                            onMeasureClose = { measureClosed = true },
-                            onMeasurePinGps = {
-                                val gps = mapUserPosition
-                                if (gps != null) {
-                                    measureActive = true
-                                    measureClosed = false
-                                    measurePoints = listOf(gps.coordinates)
-                                }
-                            },
+                            measureCanCopy = measurement.canCopy,
+                            onMeasureToggle = { measurement = measurement.toggle() },
+                            onMeasureClear = { measurement = measurement.clear() },
+                            onMeasureUndo = { measurement = measurement.undo() },
+                            measureCanClose = measurement.canClose,
+                            measureClosed = measurement.closed,
+                            onMeasureClose = { measurement = measurement.close() },
+                            onMeasurePinGps = { mapUserPosition?.let { measurement = measurement.pin(it.coordinates) } },
                             measureGpsReady = mapUserPosition != null,
                         ) {
                             when {
@@ -799,9 +783,8 @@ fun PlacesScreen(
                                         onViewportChanged = { mapViewport = it },
                                         onRendererError = { mapRendererMessage = it.takeIf(String::isNotBlank) },
                                         onMeasureTap = { coordinate ->
-                                            if (measureActive && CoordinateValidator.isValid(coordinate.latitude, coordinate.longitude)) {
-                                                measurePoints = measurePoints + coordinate
-                                                measureClosed = false
+                                            if (CoordinateValidator.isValid(coordinate.latitude, coordinate.longitude)) {
+                                                measurement = measurement.add(coordinate)
                                             }
                                         },
                                     )
@@ -2088,6 +2071,7 @@ internal fun MapViewportPanel(
     measureGpsReady: Boolean = false,
     measureCanClose: Boolean = false,
     measureClosed: Boolean = false,
+    measureCanCopy: Boolean = false,
     content: @Composable () -> Unit,
 ) {
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -2119,27 +2103,31 @@ internal fun MapViewportPanel(
             }
         }
         if (measureActive) {
-            Row(
+            Text(
+                text = measureSummary,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
+            )
+            val measureClipboard = LocalClipboardManager.current
+            val actionSize = Modifier.heightIn(min = 48.dp)
+            FlowRow(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
-                Text(
-                    text = measureSummary,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.weight(1f),
-                )
                 if (measureCanClose) {
-                    TextButton(onClick = onMeasureClose, enabled = !measureClosed) { Text(if (measureClosed) "Контур ✓" else "Замкнуть") }
+                    TextButton(onClick = onMeasureClose, enabled = !measureClosed, modifier = actionSize) {
+                        Text(if (measureClosed) "Контур ✓" else "Замкнуть")
+                    }
                 }
-                TextButton(onClick = onMeasurePinGps, enabled = measureGpsReady && !measureClosed) { Text("1-я от GPS") }
-                TextButton(onClick = onMeasureUndo) { Text("− точка") }
-                TextButton(onClick = onMeasureClear) { Text("Сбросить") }
-                val measureClipboard = LocalClipboardManager.current
+                TextButton(onClick = onMeasurePinGps, enabled = measureGpsReady && !measureClosed, modifier = actionSize) { Text("1-я от GPS") }
+                TextButton(onClick = onMeasureUndo, modifier = actionSize) { Text("− точка") }
+                TextButton(onClick = onMeasureClear, modifier = actionSize) { Text("Сбросить") }
                 TextButton(
                     onClick = { measureClipboard.setText(AnnotatedString(measureSummary)) },
-                    enabled = measureSummary.isNotEmpty() && !measureSummary.startsWith("Измерение:"),
+                    enabled = measureCanCopy,
+                    modifier = actionSize,
                 ) { Text("Копировать") }
             }
         }

@@ -13,6 +13,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertHeightIsEqualTo
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertWidthIsEqualTo
@@ -48,6 +53,68 @@ class CompactMapViewportPanelTest {
     @Test fun availableRtl() = available(LayoutDirection.Rtl)
     @Test fun unavailableLtr() = unavailable(LayoutDirection.Ltr)
     @Test fun unavailableRtl() = unavailable(LayoutDirection.Rtl)
+
+    @Test fun activeMeasurementLtr() = activeMeasurement(LayoutDirection.Ltr)
+    @Test fun activeMeasurementRtl() = activeMeasurement(LayoutDirection.Rtl)
+
+    private fun activeMeasurement(direction: LayoutDirection) {
+        val summary = "Измерение: 3 точек · 132 м · последний 18 м"
+        lateinit var clipboard: androidx.compose.ui.platform.ClipboardManager
+        var requested = 0
+        host(direction) {
+            clipboard = androidx.compose.ui.platform.LocalClipboardManager.current
+            MapViewportPanel(true, 240.dp, camera, false, {}, {}, {}, {},
+                measureActive = true, measureSummary = summary, measureCanCopy = true,
+                onMeasurePinGps = { requested++ }, measureGpsReady = true, measureCanClose = true,
+            ) { Box(Modifier.fillMaxSize().testTag("provider-slot")) }
+        }
+        val text = compose.onNodeWithText(summary)
+        text.performScrollTo().assertIsDisplayed()
+        assertUnclipped(text, "measurement summary")
+        text.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { get ->
+            val results = mutableListOf<TextLayoutResult>()
+            assertTrue(get(results))
+            assertTrue(results.isNotEmpty() && results.all { it.size.width > 0 && !it.hasVisualOverflow })
+        }
+        val actions = listOf("Замкнуть", "1-я от GPS", "− точка", "Сбросить", "Копировать")
+        for (label in actions) {
+            val node = compose.onNodeWithText(label)
+            node.performScrollTo().assertIsDisplayed().assertIsEnabled()
+            assertUnclipped(node, label)
+            val bounds = node.fetchSemanticsNode().touchBoundsInRoot
+            val minimum = with(compose.density) { 48.dp.toPx() }
+            assertTrue("$label has a small hit target", bounds.width >= minimum && bounds.height >= minimum)
+            val labelText = compose.onNodeWithText(label, useUnmergedTree = true)
+            assertUnclipped(labelText, "$label text")
+            labelText.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { get ->
+                val results = mutableListOf<TextLayoutResult>()
+                assertTrue(get(results))
+                assertTrue(results.isNotEmpty() && results.all { !it.hasVisualOverflow })
+            }
+        }
+        compose.onNodeWithText("1-я от GPS").performScrollTo().performTouchInput { click() }
+        compose.onNodeWithText("Копировать").performScrollTo().performTouchInput { click() }
+        compose.runOnIdle {
+            assertEquals(1, requested)
+            assertEquals(summary, clipboard.getText()?.text)
+        }
+        // The extra wrapped controls may scroll above the viewport, but must not shrink or
+        // obstruct the map rectangle. Scrolling back must bring its controls into reach.
+        val surface = compose.onNodeWithTag("provider-slot")
+        surface.performScrollTo().assertIsDisplayed().assertHeightIsEqualTo(240.dp)
+        assertUnclipped(surface, "provider slot")
+        val compass = compose.onNodeWithContentDescription("Сброс на север")
+        compass.performScrollTo().assertIsDisplayed().assertIsEnabled()
+        assertUnclipped(compass, "compass")
+    }
+
+    private fun assertUnclipped(target: SemanticsNodeInteraction, label: String) {
+        val node = target.fetchSemanticsNode()
+        val bounds = node.boundsInRoot
+        assertTrue("$label has empty bounds", !bounds.isEmpty)
+        assertEquals("$label clipped horizontally", node.size.width.toFloat(), bounds.width, 1f)
+        assertEquals("$label clipped vertically", node.size.height.toFloat(), bounds.height, 1f)
+    }
 
     private fun host(direction: LayoutDirection, content: @Composable () -> Unit) {
         compose.setContent {

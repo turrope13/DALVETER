@@ -1065,7 +1065,7 @@ class BackupArchiveManager(private val context: Context) {
                         // Older payloads may omit quantity; a present value must not be coerced.
                         val qty = if (!itm.has("quantity")) 1 else {
                             ru.dikora.app.data.core.StoredNumbers.exactInt(itm.opt("quantity"))
-                                ?.takeIf { it > 0 } ?: throw IOException("Некорректное количество предмета GEAR.")
+                                ?.takeIf { it >= 0 } ?: throw IOException("Некорректное количество предмета GEAR.")
                         }
                         val desc = itm.optString("description")
                         val notes = itm.optString("notes")

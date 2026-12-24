@@ -22,14 +22,24 @@ class GpsLocationProvider(context: Context) {
     private val appContext = context.applicationContext
     private val locationManager = appContext.getSystemService(Context.LOCATION_SERVICE) as? LocationManager
 
-    suspend fun requestSingleFix(): Location = withTimeoutOrNull(GpsFixPolicy.REQUEST_TIMEOUT_MILLIS) {
-        requestFixInternal()
-    } ?: error("Не удалось получить свежий GPS-фикс с точностью до 100 м за 30 секунд. Повтори попытку на открытом месте.")
+    private fun hasFineLocationPermission(): Boolean =
+        ContextCompat.checkSelfPermission(appContext, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
+
+    private fun requireFineLocationPermission() {
+        if (!hasFineLocationPermission()) throw SecurityException("Нет разрешения на точную геолокацию.")
+    }
+
+    suspend fun requestSingleFix(): Location {
+        val fix = withTimeoutOrNull(GpsFixPolicy.REQUEST_TIMEOUT_MILLIS) {
+            requestFixInternal()
+        } ?: error("Не удалось получить свежий GPS-фикс с точностью до 100 м за 30 секунд. Повтори попытку на открытом месте.")
+        // Permission may also change while a callback is being cleaned up or dispatched.
+        requireFineLocationPermission()
+        return fix
+    }
 
     private suspend fun requestFixInternal(): Location = withContext(Dispatchers.Main.immediate) {
-        if (ContextCompat.checkSelfPermission(appContext, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-            throw SecurityException("Нет разрешения на точную геолокацию.")
-        }
+        requireFineLocationPermission()
         val manager = locationManager ?: error("Сервис геолокации недоступен на устройстве.")
         val gpsEnabled = manager.isProviderEnabled(LocationManager.GPS_PROVIDER)
         check(gpsEnabled) { "Включи GPS в настройках устройства и повтори попытку." }
@@ -38,10 +48,15 @@ class GpsLocationProvider(context: Context) {
         suspendCancellableCoroutine { continuation ->
             val listener = object : LocationListener {
                 override fun onLocationChanged(location: Location) {
+                    if (location.provider != LocationManager.GPS_PROVIDER || !continuation.isActive) return
+                    // A location may already be queued when the permission is revoked.
+                    if (!hasFineLocationPermission()) {
+                        runCatching { manager.removeUpdates(this) }
+                        continuation.resumeWithException(SecurityException("Нет разрешения на точную геолокацию."))
+                        return
+                    }
                     // Ignore stale cached callbacks and never fall back to network/coarse providers.
-                    if (location.provider != LocationManager.GPS_PROVIDER ||
-                        !continuation.isActive ||
-                        !GpsFixPolicy.isUsableFix(location.latitude, location.longitude,
+                    if (!GpsFixPolicy.isUsableFix(location.latitude, location.longitude,
                             location.accuracy.takeIf { location.hasAccuracy() },
                             location.elapsedRealtimeNanos, requestStartedAt, SystemClock.elapsedRealtimeNanos())
                     ) return
