@@ -12,6 +12,7 @@ class MapBasemapSelectionTest {
             request: MapViewRequest,
             modifier: Modifier,
             onPlaceSelected: (String) -> Unit,
+            onMeasureTap: (ru.dikora.app.data.PlaceCoordinates) -> Unit,
             onViewportChanged: (MapViewport) -> Unit,
             onRendererError: (String) -> Unit
         ) {}
