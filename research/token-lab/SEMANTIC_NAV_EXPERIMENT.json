@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-24",
+  "index_head": "294be0d15",
+  "scenarios": [
+    {
+      "scenario": "sym: определение copyIfUnchanged",
+      "ms": 52.6,
+      "rc": 0,
+      "result": "fun\tcopyIfUnchanged\tapp/src/main/java/ru/dikora/app/data/export/ExportImageFormat.kt:125"
+    },
+    {
+      "scenario": "search: все упоминания copyIfUnchanged (вызовы)",
+      "ms": 59.2,
+      "rc": 0,
+      "bytes": 1352,
+      "refs": 4
+    },
+    {
+      "scenario": "search: тесты BoundedExportImageInput",
+      "ms": 69.6,
+      "rc": 0,
+      "bytes": 12,
+      "refs": 0
+    },
+    {
+      "scenario": "file: область регрессии export",
+      "ms": 44.1,
+      "rc": 0,
+      "bytes": 3873
+    },
+    {
+      "scenario": "log: история export-файла",
+      "ms": 36.5,
+      "rc": 0,
+      "bytes": 1730,
+      "lines": 38
+    }
+  ],
+  "accuracy": "sym: 1/1 определение найдено; search refs соответствуют grep (7 упоминаний copyIfUnchanged)",
+  "known_noise": "ctx_index: non-fatal \"receipts/receipt.md does not exist\" для старых коммитов без receipts/"
+}

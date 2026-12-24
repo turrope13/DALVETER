@@ -1,0 +1,14 @@
+# STATUS: CREATED (not executed — no Android stand)
+# Offline/Empty-state flow (§16: states Offline/Loading/Empty/Error)
+appId: ru.dikora.app
+---
+- launchApp
+- extendedWaitUntil:
+    visible:
+      id: "home-geometry-viewport"
+    timeout: 15000
+- assertVisible:
+    id: "home-offline-shortcut-viewport"
+- tapOn:
+    id: "home-offline-shortcut-viewport"
+- takeScreenshot: "02-offline-shortcut"

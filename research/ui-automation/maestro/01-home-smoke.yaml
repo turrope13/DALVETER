@@ -1,0 +1,16 @@
+# STATUS: CREATED (not executed — no Android stand, §16)
+# Selectors source: app/src/test Robolectric UI tests (real testTags)
+appId: ru.dikora.app
+---
+- launchApp
+- extendedWaitUntil:
+    visible:
+      id: "home-geometry-viewport"
+    timeout: 15000
+- assertVisible:
+    id: "home-geo-status"
+- assertVisible:
+    id: "home-primary-weather"
+- assertVisible:
+    id: "home-data-status"
+- takeScreenshot: "01-home-smoke"

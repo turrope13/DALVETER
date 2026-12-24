@@ -1,0 +1,15 @@
+# STATUS: CREATED (not executed — no Android stand)
+appId: ru.dikora.app
+---
+- launchApp
+- extendedWaitUntil:
+    visible:
+      id: "home-geometry-viewport"
+    timeout: 15000
+- tapOn:
+    id: "planner-section-trigger"
+- extendedWaitUntil:
+    visible:
+      id: "planner-gear-viewport"
+    timeout: 10000
+- takeScreenshot: "04-planner-gear"

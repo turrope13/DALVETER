@@ -1,0 +1,15 @@
+# STATUS: CREATED (not executed — no Android stand)
+appId: ru.dikora.app
+---
+- launchApp
+- extendedWaitUntil:
+    visible:
+      id: "home-geometry-viewport"
+    timeout: 15000
+- tapOn:
+    id: "home-journal-CREATE"
+- extendedWaitUntil:
+    visible:
+      id: "journal-visual-viewport"
+    timeout: 10000
+- takeScreenshot: "03-journal-visual"

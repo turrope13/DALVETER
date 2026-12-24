@@ -60,6 +60,11 @@
       "name": "open-code (OpenCode)",
       "status": "ARCHIVED",
       "note": "§2: агентная инфраструкта ARCHIVED/INACTIVE"
+    },
+    {
+      "name": "skills-lab (research/skills-lab)",
+      "status": "INTEGRATED",
+      "note": "ЭТАП015 §5-6: E01-E05 engineering skills + external survey"
     }
   ],
   "note": "полный список ×10 шагов — в research/acceleration-lab/TOOL_REGISTRY.json (расширяется по мере внедрения)"

@@ -1,43 +1,44 @@
 {
-  "date": "2026-12-24",
-  "stage": "ЭТАП014 §40-D",
-  "budget": "0",
-  "engine": "ctx.db FTS5 (files 1799 / symbols 9563 / docs 1739 / commits 500 / branches 1045)",
+  "date_utc": "2026-12-24T09:32:15Z",
+  "head": "294be0d15",
+  "token_estimate_policy": "ESTIMATE: tokens ≈ bytes/4 (english/code heuristic); real token counts unavailable — marked estimate per §12",
   "tasks": [
     {
-      "task": "git-log-dedup (§13)",
-      "A_bytes": 171279,
-      "C_bytes": 145956,
-      "ratio": 0.852,
-      "lines": "2000->1745",
-      "verdict": "net gain"
+      "task": "git-log-dedup-2000",
+      "raw_bytes": 171331,
+      "final_bytes": 146008,
+      "compression_ratio": 0.8522,
+      "reduction_pct": 14.78,
+      "raw_tokens_EST": 42833,
+      "final_tokens_EST": 36502,
+      "saved_tokens_EST": 6331,
+      "formula": "ratio = final_bytes / raw_bytes; reduction% = (1-ratio)*100; tokens EST = bytes/4",
+      "raw_lines": 2000,
+      "final_lines": 1745,
+      "dedup_formula": "key = message minus sha-hex, lowercased; first occurrence kept (deterministic order)",
+      "source": "git log --all --oneline -2000 @ 294be0d15"
     },
     {
-      "task": "symbol-search (§13 Kotlin-символы)",
-      "A_grep_ms": 294.6,
-      "D_ctx_ms": 1920.9,
-      "A_bytes": 97,
-      "D_bytes": 2724,
-      "A_hits": 1,
-      "D_output": "[ctx] 2360 bytes: файлы+фрагменты с контекстом",
-      "verdict": "ctx: +контекст для чтения (§8 symbol->signature->range) при меньшем времени"
-    },
-    {
-      "task": "real-log zero-token (§6, GPX log)",
+      "task": "real-log-gpx-before",
+      "raw_bytes": 892,
+      "final_bytes": 863,
+      "compression_ratio": 0.9675,
+      "reduction_pct": 3.25,
+      "raw_tokens_EST": 223,
+      "final_tokens_EST": 216,
+      "saved_tokens_EST": 7,
+      "formula": "ratio = final_bytes / raw_bytes; reduction% = (1-ratio)*100; tokens EST = bytes/4",
       "source": "research/reports/2026-12-18_GPX_CANCELLATION_001/gpx-before.log",
-      "A_bytes": 892,
-      "C_bytes": 863,
-      "ratio": 0.967,
       "errors_preserved": 0,
-      "ansi_stripped": false,
-      "verdict": "net gain"
+      "policy": "errors never suppressed; passthrough if no gain (§6)"
     }
   ],
-  "policies": [
-    "errors/warnings never suppressed",
-    "exit code passthrough",
-    "net gain or no-op",
-    "estimates marked",
-    "no cloud cache claims (§11)"
-  ]
+  "reproducibility": {
+    "run1_raw_sha256": "bf3aa691c69a0207",
+    "run2_raw_sha256": "bf3aa691c69a0207",
+    "identical": true,
+    "ratio_run1": 0.8522,
+    "ratio_run2": 0.8522,
+    "note": "deterministic same-input; git log grows over time → pin HEAD/date for cross-run comparison"
+  }
 }
