@@ -254,7 +254,9 @@
       "Record CI evidence for the WebP header candidate"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "760e9a9de"
+    "group_mb": "760e9a9de",
+    "status": "ALREADY_INTEGRATED (exportContext.ensureActive = HEAD TrackRecordingPanel:292)",
+    "verified_against": "23c00515e"
   },
   {
     "branch": "development/gpx-cancel-20261216",
@@ -273,7 +275,9 @@
       "Record CI evidence for the WebP header candidate"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "760e9a9de"
+    "group_mb": "760e9a9de",
+    "status": "ALREADY_INTEGRATED (encodePersonalTrackGpx+checkCancellation = HEAD)",
+    "verified_against": "23c00515e"
   },
   {
     "branch": "development/gps-track-batch-20261216",
@@ -292,7 +296,9 @@
       "Record CI evidence for the WebP header candidate"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "760e9a9de"
+    "group_mb": "760e9a9de",
+    "status": "ALREADY_INTEGRATED (segments+estimatedMetrics require = HEAD Recorder:46-48)",
+    "verified_against": "23c00515e"
   },
   {
     "branch": "development/map-import-batch-20261216",
@@ -671,7 +677,9 @@
       "docs: link reviewed photo integrity donor"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "ad27a3a5c"
+    "group_mb": "ad27a3a5c",
+    "status": "ALREADY_INTEGRATED (capturePhoto/budget = HEAD lines 337-340)",
+    "verified_against": "23c00515e"
   },
   {
     "branch": "development/dot-backup-unknown-coverage-20261217",
@@ -844,7 +852,9 @@
       "Verify PNG chunk integrity and honor cancellation throughout photo export"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "760e9a9de"
+    "group_mb": "760e9a9de",
+    "status": "ALREADY_NEWER (E5 PngExportHeader CRC32 + E1 validate cancellation supersede e5a8e1c31)",
+    "verified_against": "23c00515e"
   },
   {
     "branch": "development/dot-reader-trail-offsets-20261218",
@@ -924,7 +934,9 @@
       "Record exact token callback cancellation RED and GREEN evidence"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "be10eb9b4"
+    "group_mb": "be10eb9b4",
+    "status": "ALREADY_INTEGRATED (ensureActive in emitToken = HEAD AiProviderArchitecture:93 + both tests)",
+    "verified_against": "23c00515e"
   },
   {
     "branch": "development/dot-backup-invalid-preview-feedback-20261217",
