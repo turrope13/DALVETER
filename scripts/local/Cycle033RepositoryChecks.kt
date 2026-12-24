@@ -58,5 +58,18 @@ fun main() = runBlocking {
     test("deleted item cannot be restored by stale kit draft",repo.saveKit(GearKitDraft(nowEmpty.id,"Старый",setOf(changed.id),nowEmpty.editorToken())).isFailure)
     test("valid kit deletion succeeds",repo.deleteKit(nowEmpty.id,nowEmpty).isSuccess && s.snapshot.kits.none{it.id==nowEmpty.id})
     test("built-in kit remains protected",repo.deleteKit("builtin:hike",s.snapshot.kits.single{it.id=="builtin:hike"}).isFailure)
+    val stockStorage = MemoryStorage()
+    val stockRepository = GearRepository(stockStorage, NoPhotos)
+    val stocked = stockRepository.saveItem(draft(), emptySet()).getOrThrow().item
+    val stockKit = stockRepository.saveKit(GearKitDraft(null, "Запас", setOf(stocked.id))).getOrThrow()
+    val soldOut = stockRepository.saveItem(draft(stocked.id).copy(quantity = 0), setOf(stockKit.id))
+    test("zero stock preserves item and kit membership",
+        soldOut.isSuccess && stockStorage.snapshot.items.single().let { it.id == stocked.id && it.quantity == 0 } &&
+            stockStorage.snapshot.kits.single { it.id == stockKit.id }.itemIds == listOf(stocked.id))
+    val soldOutSnapshot = stockStorage.snapshot
+    val soldOutWrites = stockStorage.writes
+    test("negative stock rejects without rewriting inventory",
+        stockRepository.saveItem(draft(stocked.id).copy(quantity = -1), setOf(stockKit.id)).isFailure &&
+            stockStorage.snapshot == soldOutSnapshot && stockStorage.writes == soldOutWrites)
     println("DALVETER repository host: $checks scenarios passed")
 }

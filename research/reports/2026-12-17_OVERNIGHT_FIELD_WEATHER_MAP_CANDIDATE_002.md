@@ -24,6 +24,7 @@
 | #74 | `research/reports/2026-12-17_MAPSFORGE_DATELINE_SAVED_POINTS.md` | `absent` | `6f64a369bb81457a6ee4d90c790a1abe589cf5af` |
 
 ## Проверки
-- Общие Android JVM/Robolectric + Lint, host лаборатория и native ARM64: **PENDING** на точной голове кандидатного коммита интеграции. Отдельные тесты источников не заменяют проверок общего дерева.
+- Exact SHA `213e3e894cf81e69521a4df3122151d115893dc3` **PASS**: [Android JVM/Robolectric + Lint](https://github.com/turrope13/DALVETER/actions/runs/49916062614/job/153841943242) — 1 295 PASS, 1 пропуск (`RealQwenInferenceTest`, реальная модель не была в CI), 0 FAIL; Lint 134 warnings + 32 informational, 0 error/fatal. [XML и граф](https://github.com/turrope13/DALVETER/actions/runs/49916062614/artifacts/17054217321) проверены, бинарников в ZIP нет.
+- [Host/lab/provenance](https://github.com/turrope13/DALVETER/actions/runs/49916062614/job/153841942735) **PASS**; [нативная ARM64 проверка](https://github.com/turrope13/DALVETER/actions/runs/49916062440/job/153841941083) **PASS**: pinned llama.cpp, ELF/JNI и выравнивание 16 KB, ни одного загруженного артефакта. Это сборочная проверка, не исполнение JNI на ARM64 или реальных Qwen-весов.
 - Source-only workflow проверяет граф без package/assemble/install и сохраняет только XML и текстовый граф. Native использует прежний debug APK только внутри runner для ELF/JNI/16 KB, файл не выгружается. Устройство, реальная Qwen, release signing, APK для выпуска, публикация: **NOT_RUN**. Платных ресурсов, погодной сети, карт или реальных координат для тестов нет.
 - Откат: не переносить кандидатный коммит; если перенос состоялся, отменить его целиком. База и ветки авторов не меняются. Драфт не сливать автоматически.
