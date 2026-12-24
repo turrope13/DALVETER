@@ -36,7 +36,7 @@
 | #155 | `f3a0384e4` | 🟢 **2216/0** | P1 pass 2-4 |
 | #156 | `f5369276f` | 🔴 2 tests | warning-тест: начальное чтение не доходит до provider (см. ниже) |
 | #157 | `d37e39837` | 🔴 2 tests | ошибка сменилась: tap меню вне окна 320×480dp/200% |
-| #158 | `20c1d2677` | в прогоне (на момент отчёта) | фикс: тест едет по реальному recheck-пути |
+| #158 | `59f5195d4` | 🟢 **2219/0** | фикс warning-теста: реальный recheck-путь (fetchForecast → provider) |
 
 **Shots-workflow:** #32, #37, #38, #39 = SUCCESS → ветка `arena/ui-screenshots`, `runs/828a52a9d` = **15 PNG** (home/places/weather/night/gear/… + `weather-hourly`, `places-night`, `places-measure-unavailable`). Measure-панель/точки = BLOCKED на Robolectric (нет `MapBasemapAvailability.Available` → честный fallback-кадр опубликован; устройство/новые APK — §42).
 
@@ -109,11 +109,11 @@
 
 ## 8. Статус на конец сессии
 
-- **GitHub:** remote `arena/ci-prod-003` = `20c1d2677` (все локальные коммиты запушены, рабочее дерево чистое). CI #158 (K2) запущен фиксом warning-теста; receipt ожидается.
-- **Зелёные кандидаты:** `f3a0384e4`/`8ebdaef93` (2216/0, lint 0/33) — #155/#153; #156/#157 красные = warning-тест (root cause найден, фикс в #158).
+- **GitHub:** remote `arena/ci-prod-003` = `59f5195d4` — **#158 GREEN: 2219/0, lint 0/33** (warning-тест починен). Зелёный кандидат = `59f5195d4` (перед `f3a0384e4`/`8ebdaef93`).
+- **Зелёные кандидаты:** `59f5195d4` (#158, latest), ранее `f3a0384e4`/`8ebdaef93` (2216/0, lint 0/33) — #155/#153; #156/#157 красные = warning-тест (root cause найден, фикс зелёный в #158).
 - **Очередь:** P0 = 0 pending, P1 = 0 pending (P2/P3 — не триажились в этой сессии).
 - **§26:** measure-панель/точки ждут Android-среду (§42: без APK-разрешения — BLOCKED); остальные 15 кадров опубликованы.
-- **Дальше:** receipt #158 → §41-I Offline / §37-функция / P2-очередь.
+- **Дальше:** §41-I Offline / §37-функция / P2-очередь.
 
 ---
 
