@@ -83,16 +83,14 @@ fun withBackupRouteChecklistItems(groups: List<SafetyChecklistGroup>): List<Safe
     require(allItems.all { it.id.isNotBlank() && it.title.isNotBlank() }) {
         "Пункт чек-листа должен иметь ID и название."
     }
-    require(allItems.map { it.id }.distinct().size == allItems.size) {
+    // Item identity is scoped by checklist kind in storage and all editing operations.
+    require(groups.all { group -> group.items.map { it.id }.distinct().size == group.items.size }) {
         "ID пунктов чек-листа неоднозначны."
     }
-    val owners = groups.flatMap { group -> group.items.map { it.id to group.kind } }.toMap()
     return groups.map { group ->
+        val existingIds = group.items.mapTo(hashSetOf()) { it.id }
         val additions = backupRouteChecklistItems.getValue(group.kind)
-        require(additions.all { owners[it.id] == null || owners[it.id] == group.kind }) {
-            "ID резервного пункта уже используется в другом чек-листе."
-        }
-        group.copy(items = group.items + additions.filterNot { it.id in owners })
+        group.copy(items = group.items + additions.filterNot { it.id in existingIds })
     }
 }
 
