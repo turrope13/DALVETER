@@ -164,7 +164,7 @@ class DikoraExportTest {
     }
 
     @Test fun isoBmffBrandSelectionDoesNotConfuseAvifMif1OrAllowAmbiguousBrands() {
-        val avifWithGenericHeifCompatibleBrand = source(isoFtyp("avif", "avif", "mif1"))
+        val avifWithGenericHeifCompatibleBrand = source(stillImage(isoFtyp("avif", "avif", "mif1")))
         assertEquals(ExportImageFormat.AVIF, ExportImageVerifier.probe(avifWithGenericHeifCompatibleBrand))
         val ambiguous = source(isoFtyp("avif", "mif1", "heic"))
         assertRejectedProbe(ambiguous)
