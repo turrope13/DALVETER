@@ -692,6 +692,19 @@ fun PlacesScreen(
                                     mapCameraCommand = MapCameraCommand(mapCameraCommandId, current.copy(rotationDegrees = 0f))
                                 }
                             },
+                            measureActive = measureActive,
+                            measureSummary = if (measurePoints.size < 2) {
+                                "Измерение: коснитесь карты, чтобы добавить точки"
+                            } else {
+                                val total = OfflineGeodesy.waypointDistance(measurePoints)
+                                "Измерение: ${measurePoints.size} точек · " +
+                                    (total?.let { formatMapDistance(it) } ?: "—")
+                            },
+                            onMeasureToggle = {
+                                measureActive = !measureActive
+                                if (!measureActive) measurePoints = emptyList()
+                            },
+                            onMeasureClear = { measurePoints = emptyList() },
                         ) {
                             when {
                                 isLoadingPlaces || loadResult == null -> DikoraLoadingState(label = "Подготавливаем сохранённые точки")
@@ -1365,8 +1378,6 @@ private suspend fun loadPlacesOnIo(repository: PlaceRepository): PlaceLoadResult
     }
 }
 
-@Composable
-
 private fun formatMapDistance(meters: Double): String =
     if (meters < 1000.0) "%.0f м".format(Locale.ROOT, meters)
     else "%.2f км".format(Locale.ROOT, meters / 1000.0)
@@ -1982,6 +1993,10 @@ internal fun MapViewportPanel(
     onLayers: () -> Unit,
     onZoom: (Int) -> Unit,
     onResetNorth: () -> Unit,
+    measureActive: Boolean = false,
+    measureSummary: String = "",
+    onMeasureToggle: () -> Unit = {},
+    onMeasureClear: () -> Unit = {},
     content: @Composable () -> Unit,
 ) {
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -2008,10 +2023,8 @@ internal fun MapViewportPanel(
                     Icons.Rounded.Straighten,
                     if (measureActive) "Измерение включено" else "Измерить расстояние",
                     true,
-                ) {
-                    measureActive = !measureActive
-                    if (!measureActive) measurePoints = emptyList()
-                }
+                    onClick = onMeasureToggle,
+                )
             }
         }
         if (measureActive) {
@@ -2021,19 +2034,12 @@ internal fun MapViewportPanel(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = if (measurePoints.size < 2) {
-                        "Измерение: коснитесь карты, чтобы добавить точки"
-                    } else {
-                        val total = OfflineGeodesy.waypointDistance(measurePoints)
-                        "Измерение: ${measurePoints.size} точек · " +
-                            (total?.let { formatMapDistance(it) } ?: "—")
-                    },
+                    text = measureSummary,
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.weight(1f),
                 )
-                if (measurePoints.isNotEmpty()) {
-                    TextButton(onClick = { measurePoints = emptyList() }) { Text("Сбросить") }
-                }
+                TextButton(onClick = onMeasureClear) { Text("Сбросить") }
             }
         }
         if (showSurface) {
