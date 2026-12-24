@@ -1,0 +1,191 @@
+# HOLD: test-only diagnostic on exact b8e4401; normal full CI is not green. Root controls sequencing.
+# Diagnostic only. Expected RED deliberately returns nonzero; no APK/AAB or artifact upload.
+name: Outdoor DALVETER canonical optional media null RED (no package)
+'on':
+  push:
+    branches: ['petro/resume-20261225-null-red']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-resume-20261225-null-red-readonly
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.repository == 'turrope13/DALVETER' &&
+      github.event.repository.private == false &&
+      github.actor == 'turrope13' &&
+      github.triggering_actor == 'turrope13' &&
+      startsWith(github.event.head_commit.message, '[qa-null-red]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      BASE: b8e4401619b1f2133cd8749855af5dfdf4e45e25
+      BASE_TREE: 23c187092c6002e002ee2d812ffc7d20b3d42feb
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact pushed SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # official v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify the exact test-only delta and pinned launcher
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_EVENT_NAME" = push
+          test "$GITHUB_REF" = refs/heads/petro/resume-20261225-null-red
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse "$BASE^{tree}")" = "$BASE_TREE"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $BASE"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then
+            echo 'Unexpected retained local Git credential configuration'
+            exit 1
+          fi
+          python3 - <<'PY'
+          import hashlib, os, subprocess, sys
+          from pathlib import Path
+          base = os.environ['BASE']
+          workflow = '.github/workflows/outdoor-null-boundary-red.yml'
+          expected = {
+              workflow,
+              'app/src/test/java/ru/dikora/app/data/backup/BackupGearNullBoundaryTest.kt',
+              'app/src/test/java/ru/dikora/app/data/backup/BackupOptionalMediaNullBoundaryTest.kt',
+          }
+          fields = subprocess.check_output(['git', 'diff', '--name-status', '--no-renames',
+                                            '-z', base, 'HEAD']).split(b'\0')
+          if fields[-1:] != [b''] or len(fields) != 7:
+              sys.exit('Expected exactly three newly added reviewed paths')
+          rows = list(zip(fields[0:-1:2], fields[1:-1:2]))
+          if any(status != b'A' for status, _ in rows) or {p.decode() for _, p in rows} != expected:
+              sys.exit('RED-only scope mismatch (unknown paths omitted)')
+          hashes = {
+              'app/src/test/java/ru/dikora/app/data/backup/BackupGearNullBoundaryTest.kt':
+                  'a65565de549ca07de5a8ca788283e0d1647bc78c8d751626aa685dafc0619d8a',
+              'app/src/test/java/ru/dikora/app/data/backup/BackupOptionalMediaNullBoundaryTest.kt':
+                  '4e5608438cf6becc58a95c6d4d40d2df95898616ed803be2d9cb71b61e052faa',
+              'app/src/main/java/ru/dikora/app/data/backup/BackupArchive.kt':
+                  '34106b7c5d963f3efed375ba8090e8b8eccf316c18a93aa0eb83e6ae6557a57e',
+              'gradle/verify-no-packaging.init.gradle':
+                  '658a02e1b10f5ef0e7fd2e8bd448eb071dd6a60e05e5bc457e16dedb8b5e71c5',
+              'gradle/arena-tests.init.gradle':
+                  '7e950549af35ec53b15ab37f27ac51e8bf641e08c0c736a0e6d2640c9e83cff9',
+              'gradle/wrapper/gradle-wrapper.jar':
+                  '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17',
+          }
+          for filename, digest in hashes.items():
+              if hashlib.sha256(Path(filename).read_bytes()).hexdigest() != digest:
+                  sys.exit('Reviewed blob digest mismatch: '+filename)
+          print('Exact parent, tree, two test blobs and unchanged production/launcher guards: PASS')
+          PY
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          "$JAVA_HOME_17_X64/bin/java" -version
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-outdoor-null" >> "$GITHUB_ENV"
+          echo "RED-only; base=$BASE; HEAD=$(git rev-parse HEAD); tree=$(git rev-parse 'HEAD^{tree}'); JDK17; SDK35; no APK/AAB/native" >> "$GITHUB_STEP_SUMMARY"
+      - name: Reproduce reviewed 4 failures and 3 controls from fresh XML
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          rc=0
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain \
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false \
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 \
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle \
+            :app:testDebugUnitTest \
+            --tests ru.dikora.app.data.backup.BackupGearNullBoundaryTest \
+            --tests ru.dikora.app.data.backup.BackupOptionalMediaNullBoundaryTest \
+            > "$RUNNER_TEMP/focus.log" 2>&1 || rc=$?
+          FOCUS_RC="$rc" python3 - <<'PY'
+          import hashlib, os, re, sys, xml.etree.ElementTree as ET
+          from pathlib import Path
+          gear = 'ru.dikora.app.data.backup.BackupGearNullBoundaryTest'
+          other = 'ru.dikora.app.data.backup.BackupOptionalMediaNullBoundaryTest'
+          missing = 'java.lang.IllegalArgumentException'
+          assertion = 'java.lang.AssertionError'
+          expected_red = {
+              (gear, 'exportOmitsOnlyAbsentGearPhotos'):
+                  (missing, 'GEAR photo is missing or unreadable: null', 'photo'),
+              (gear, 'internalRestorePreservesAbsentFieldsAndLiteralNullText'):
+                  (assertion, 'expected null, but was:<null>', 'restore'),
+              (other, 'weatherExportKeepsObservationsWithoutPhotoAndIncludesTheActualPhoto'):
+                  (missing, 'WEATHER photo is missing or unreadable: null', 'photo'),
+              (other, 'communityExportKeepsProfileWithoutAvatarAndIncludesDraftPhoto'):
+                  (missing, 'COMMUNITY photo is missing or unreadable: null', 'photo'),
+          }
+          controls = {
+              (gear, 'missingLiteralNullFilenameStillBlocksExport'),
+              (other, 'weatherMissingRealPhotoStillBlocksExport'),
+              (other, 'communityMissingRealAvatarStillBlocksExport'),
+          }
+          expected = set(expected_red) | controls
+          directory = Path('app/build/test-results/testDebugUnitTest')
+          files = sorted(directory.glob('TEST-*.xml'))
+          if len(files) != 2 or any(p.stat().st_size > 4_000_000 for p in files):
+              sys.exit('BLOCKED: missing, extra or oversized focused XML suites')
+          tests = {}
+          for p in files:
+              try:
+                  root = ET.parse(p).getroot()
+              except (ET.ParseError, OSError):
+                  sys.exit('BLOCKED: unreadable test XML (raw content omitted)')
+              if root.tag != 'testsuite':
+                  sys.exit('BLOCKED: unexpected test XML root')
+              for case in root.iter('testcase'):
+                  key = (case.get('classname'), case.get('name'))
+                  if key in tests:
+                      sys.exit('BLOCKED: duplicate testcase in focused XML')
+                  tests[key] = case
+          if tests.keys() != expected:
+              sys.exit('BLOCKED: missing/extra cases; missing=' + str(len(expected-tests.keys())) +
+                       '; extra=' + str(len(tests.keys()-expected)))
+          if any(t.find('skipped') is not None or t.find('error') is not None for t in tests.values()):
+              sys.exit('BLOCKED: expected every reviewed test to execute without skips/errors')
+          failures = {k:t.find('failure') for k,t in tests.items() if t.find('failure') is not None}
+          if any(len(t.findall('failure')) > 1 for t in tests.values()):
+              sys.exit('BLOCKED: repeated failure nodes')
+          if set(failures) != set(expected_red):
+              sys.exit('BLOCKED: exact failure/control set mismatch; failed=' + str(len(failures)))
+          rc = int(os.environ['FOCUS_RC'])
+          log = (Path(os.environ['RUNNER_TEMP'])/'focus.log').read_text(errors='replace')
+          if rc != 1 or re.findall(r'^> Task (\S+) FAILED$', log, re.M) != [':app:testDebugUnitTest']:
+              sys.exit('BLOCKED: not the expected test-only failure (compile/dependency/infrastructure)')
+          # No arbitrary XML values, paths, exception bodies or Gradle logs are printed.
+          # Only known test names, allowlisted exact reasons, and raw-message digests.
+          lines = []
+          for cls, name in sorted(controls):
+              lines.append(f'PASS {cls}#{name}')
+          for (cls, name), (typ, reason, location) in sorted(expected_red.items()):
+              node = failures[(cls, name)]
+              actual_type = node.get('type') or ''
+              raw = node.get('message') or ''
+              digest = hashlib.sha256(raw.encode()).hexdigest()
+              # Gradle usually prefixes the type in message; accept only these exact forms.
+              if actual_type != typ or raw not in (reason, typ + ': ' + reason):
+                  sys.exit(f'BLOCKED: {cls}#{name} wrong failure type/message; message_sha256={digest}')
+              trace = node.text or ''
+              if location == 'photo':
+                  # Same exact addPhoto require() on unchanged source, not a harness failure.
+                  if not re.search(r'(?m)^\s*at ru\.dikora\.app\.data\.backup\.BackupArchiveManager\.addPhoto\(BackupArchive\.kt:2452\)\s*$', trace):
+                      sys.exit(f'BLOCKED: {cls}#{name} missing reviewed addPhoto assertion frame')
+              else:
+                  if not re.search(r'(?m)^\s*at ru\.dikora\.app\.data\.backup\.BackupGearNullBoundaryTest(?:\$[A-Za-z0-9_$]+)*\.[A-Za-z0-9_$]+\(BackupGearNullBoundaryTest\.kt:123\)\s*$', trace):
+                      sys.exit(f'BLOCKED: {cls}#{name} wrong assertNull fixture frame')
+              # The reasons below are fixed synthetic strings; angle brackets escaped for summary.
+              safe_reason = reason.replace('<','[').replace('>',']')
+              lines.append(f'RED {cls}#{name}: {typ}: {safe_reason}; message_sha256={digest}')
+          lines.append('RED_CONFIRMED: 7 exact cases executed, 3 controls PASS, 4 expected RED; no skips/errors. This candidate is NOT accepted.')
+          for line in lines: print(line)
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as summary:
+              summary.write('\n'.join(lines)+'\n')
+          PY
+          echo '::error title=Expected RED reproduced::Diagnostic confirmed. This intentionally failing candidate is not accepted.'
+          exit 1
