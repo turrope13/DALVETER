@@ -15,7 +15,7 @@
    "Expose only redacted secret finding metadata for security triage",
    "Prevent planner input truncation and verify exact Gitleaks exceptions"
   ],
-  "integration": "READY_TO_INTEGRATE",
+  "integration": "PARTIAL (E2a/E2b/E4 in; 60d7148f5 route-panel verified integrated, workflow=dup-skip; E5 PENDING: 88145b12d image hardening 165 unique lines: sawFrame/JPEG-scan/verifyJpegFrame/verifyPngIhdr — needs careful port into our newer ExportImageFormat)",
   "group_mb": "760e9a9de"
  },
  {
