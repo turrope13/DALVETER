@@ -184,3 +184,123 @@ jobs:
           known_skip=('ru.dikora.app.data.ai.RealQwenInferenceTest','testRealQwenInferenceExecutionOrBlocked')
           if os.environ['T_RC']!='0' or os.environ['L_RC']!='0' or len(tests)!=expect_n or len(ids)!=len(set(ids)) or not focus<=set(ids) or set(skipped)-{known_skip} or failed or errors or warnings>33: sys.exit('Full acceptance gate failed')
           PY
+
+  map_diag:
+    if: >-
+      github.repository == 'turrope13/DALVETER' &&
+      github.event.repository.private == false &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      startsWith(github.event.head_commit.message, '[qa-mapdiag]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      DIAG_BASE: c7ae8177f74bc4e615f9ce4f314bf5af291c3f7e
+      ORIGINAL_BASE: d37e3983760e33e11403d92f80c6801fe467416e
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact map diagnostic, no retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 12
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Refuse every change except this workflow and validate immutable inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "$DIAG_BASE"
+          test "$(git rev-parse "$DIAG_BASE^{tree}")" = 752e8e36a029837c520ef938fbc937ddc0ff313a
+          test "$(git rev-parse "$ORIGINAL_BASE^{tree}")" = 5cca2409453e9ba38ef60ab032cdc2223dea5062
+          git merge-base --is-ancestor "$ORIGINAL_BASE" HEAD
+          test -z "$(git status --porcelain)"
+          python3 - <<'PY'
+          import os, subprocess
+          def delta(base):
+              return {p.decode() for p in subprocess.check_output(['git','diff','--name-only','-z',base,'HEAD']).split(b'\0') if p}
+          workflow='.github/workflows/outdoor-resume-validation.yml'
+          expected={workflow,
+              'app/src/test/java/ru/dikora/app/data/backup/BackupGearWriteReceiptTest.kt',
+              'app/src/test/java/ru/dikora/app/ui/WeatherForecastWarningCompactUiTest.kt',
+              'app/src/main/java/ru/dikora/app/data/backup/BackupArchive.kt',
+              'app/src/main/java/ru/dikora/app/data/GpsLocationProvider.kt',
+              'app/src/test/java/ru/dikora/app/data/GpsLocationProviderPermissionTest.kt',
+              'app/src/main/java/ru/dikora/app/data/ai/FieldAdvicePolicy.kt',
+              'app/src/test/java/ru/dikora/app/data/ai/FieldAdvicePolicyTest.kt',
+              'app/src/main/java/ru/dikora/app/ui/screens/MapMeasureDraft.kt',
+              'app/src/main/java/ru/dikora/app/ui/screens/PlacesScreen.kt',
+              'app/src/test/java/ru/dikora/app/ui/screens/MapMeasureDraftTest.kt',
+              'app/src/test/java/ru/dikora/app/ui/screens/CompactMapViewportPanelTest.kt'}
+          if delta(os.environ['DIAG_BASE'])!={workflow} or delta(os.environ['ORIGINAL_BASE'])!=expected:
+              raise SystemExit('Not exact c7 source + workflow-only diagnostic')
+          PY
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-outdoor-map-diagnostic" >> "$GITHUB_ENV"
+      - name: Run only 6 compact-map tests; print bounded sanitized XML reasons
+        shell: bash
+        run: |
+          set -euo pipefail
+          rc=0
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain \
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false \
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 \
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle \
+            :app:testDebugUnitTest --tests ru.dikora.app.ui.screens.CompactMapViewportPanelTest \
+            >"$RUNNER_TEMP/map-diagnostic-raw.log" 2>&1 || rc=$?
+          FOCUS_RC="$rc" python3 - <<'PY'
+          import hashlib, os, re, sys, unicodedata, xml.etree.ElementTree as ET
+          from pathlib import Path
+          classname='ru.dikora.app.ui.screens.CompactMapViewportPanelTest'
+          names={'availableLtr','availableRtl','unavailableLtr','unavailableRtl','activeMeasurementLtr','activeMeasurementRtl'}
+          tests={}
+          for p in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              if p.stat().st_size>2_000_000: sys.exit('Diagnostic XML too large')
+              for t in ET.parse(p).getroot().iter('testcase'):
+                  key=(t.get('classname'),t.get('name'))
+                  if key in tests: sys.exit('Duplicate testcase')
+                  tests[key]=t
+          if tests.keys()!={(classname,n) for n in names}: sys.exit('Diagnostic XML missing/extra cases')
+          if any(t.find('skipped') is not None or t.find('error') is not None for t in tests.values()):
+              sys.exit('Diagnostic XML contains skip or error')
+          failed={k[1]:t.find('failure') for k,t in tests.items() if t.find('failure') is not None}
+          rc=int(os.environ['FOCUS_RC'])
+          # Test fixture is public and synthetic. No stdout/stderr, paths or stack text
+          # from unrelated cases are emitted. Bound output and strip common secrets/markup.
+          def sanitize(raw):
+              raw=' '.join(raw.split())[:4000]
+              raw=''.join(c for c in unicodedata.normalize('NFKC',raw) if not unicodedata.category(c).startswith('C'))
+              for pattern in (r'(?i)https?://[^\s]+',r'(?i)(?:[A-Z]:[\\/]|/(?:home|tmp|Users|workspace|opt|runner|mnt)/)[^\s]+',
+                              r'(?i)\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b',r'(?i)\b(?:token|secret|password|api[_-]?key)\s*[:=]\s*[^\s,;]+',
+                              r'\b[A-Za-z0-9+/=_-]{33,}\b'):
+                  raw=re.sub(pattern,'<redacted>',raw)
+              raw=raw.replace('::',': :').replace('`',"'").replace('<','[').replace('>',']')
+              return raw[:500]
+          allowed_prefix=('ru.dikora.app.ui.screens.CompactMapViewportPanelTest','androidx.compose.ui.test.','java.lang.','org.junit.')
+          lines=[f'MAP_DIAGNOSTIC exact 6 cases: {6-len(failed)} PASS, {len(failed)} FAIL, rc={rc}; full regression NOT_RUN.']
+          for name,node in sorted(failed.items()):
+              reason=node.get('message') or ''
+              typ=node.get('type') or ''
+              if not re.fullmatch(r'(?:java\.lang\.|androidx\.compose\.ui\.test\.|org\.junit\.)[A-Za-z0-9_$.]{1,100}',typ):
+                  typ='other'
+              lines.append(f'{name} failure_type={typ} reason={sanitize(reason)} reason_sha256={hashlib.sha256(reason.encode()).hexdigest()}')
+              stack=[]
+              for m in re.finditer(r'(?m)^\s*at\s+([A-Za-z0-9_$.]+)\(([A-Za-z0-9_$.]+:\d{1,6})\)\s*$',node.text or ''):
+                  method,target=m.groups()
+                  if method.startswith(allowed_prefix):
+                      stack.append(method+'('+target+')')
+              first_fixture=next((x for x in stack if x.startswith(classname+'.')),'fixture frame absent')
+              lines.append('  fixture_frame='+first_fixture[:220])
+              lines.extend('  at '+x[:220] for x in stack[:7])
+          for line in lines: print(line)
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
+              print('\n'.join(lines),file=f)
+          if rc and not failed: sys.exit('Gradle nonzero without exact failing test evidence')
+          if failed or rc: sys.exit('Map diagnostic reproduced failures; candidate remains NOT GREEN')
+          PY
