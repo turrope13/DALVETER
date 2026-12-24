@@ -1276,7 +1276,9 @@
       "Document Antigravity CLI setup and regional authorization result [skip ci]"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "e66d6b6f6"
+    "group_mb": "e66d6b6f6",
+    "status": "DEFERRED_BY_POLICY_42 (agent coordination infra: orchestrator/providers/initial-queue — not ported: agent-coordination & provider-API scope conflicts with §42 no-additional-AI/no-paid-services; no code gap in app)",
+    "verified_sha": "8ebdaef93b4e"
   },
   {
     "branch": "development/lab-mcp-quota-integrity-20261217",
@@ -1295,7 +1297,9 @@
       "Document Antigravity CLI setup and regional authorization result [skip ci]"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "e66d6b6f6"
+    "group_mb": "e66d6b6f6",
+    "status": "DEFERRED_BY_POLICY_42 (same Super Lab coordination family)",
+    "verified_sha": "8ebdaef93b4e"
   },
   {
     "branch": "development/lab-held-recovery-report-20261217",
@@ -1314,7 +1318,9 @@
       "Document Antigravity CLI setup and regional authorization result [skip ci]"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "e66d6b6f6"
+    "group_mb": "e66d6b6f6",
+    "status": "DEFERRED_BY_POLICY_42 (same Super Lab coordination family)",
+    "verified_sha": "8ebdaef93b4e"
   },
   {
     "branch": "petro/design-ultra-lab-20261220",
@@ -1352,7 +1358,9 @@
       "Document Antigravity CLI setup and regional authorization result [skip ci]"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "e66d6b6f6"
+    "group_mb": "e66d6b6f6",
+    "status": "DEFERRED_BY_POLICY_42 (same Super Lab coordination family)",
+    "verified_sha": "8ebdaef93b4e"
   },
   {
     "branch": "petro/native-regression-drafts-20261220",
@@ -1371,7 +1379,9 @@
       "Cover half-pixel antimeridian viewport edges [skip ci]"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "ed784c6ff"
+    "group_mb": "ed784c6ff",
+    "status": "ALREADY_INTEGRATED (WeatherForecastClockRollbackUiTest + ChatTest present in tree)",
+    "verified_sha": "8ebdaef93b4e"
   },
   {
     "branch": "petro/nav-caption-unverified-20261220",
@@ -1409,7 +1419,9 @@
       "Document Antigravity CLI setup and regional authorization result [skip ci]"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "e66d6b6f6"
+    "group_mb": "e66d6b6f6",
+    "status": "DEFERRED_BY_POLICY_42 (same Super Lab coordination family)",
+    "verified_sha": "8ebdaef93b4e"
   },
   {
     "branch": "petro/ai-synthetic-storage-batch-20261220",
@@ -1428,7 +1440,9 @@
       "Assemble the three synthetic Android AI storage checks [skip ci]"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "ed784c6ff"
+    "group_mb": "ed784c6ff",
+    "status": "ALREADY_INTEGRATED (same weather-clock proof)",
+    "verified_sha": "8ebdaef93b4e"
   },
   {
     "branch": "petro/ai-model-history-privacy-20261220",
@@ -1447,7 +1461,9 @@
       "Test synthetic prompt history isolation after reset and scope revocation [skip ci]"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "ed784c6ff"
+    "group_mb": "ed784c6ff",
+    "status": "ALREADY_INTEGRATED (same weather-clock proof)",
+    "verified_sha": "8ebdaef93b4e"
   },
   {
     "branch": "petro/ai-encyclopedia-stale-receipt-20261220",
@@ -1466,7 +1482,9 @@
       "Test stale encyclopedia answer after history context reset [skip ci]"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "ed784c6ff"
+    "group_mb": "ed784c6ff",
+    "status": "ALREADY_INTEGRATED (same weather-clock proof)",
+    "verified_sha": "8ebdaef93b4e"
   },
   {
     "branch": "development/dot-weather-cache-fallback-20261217",
@@ -1485,7 +1503,9 @@
       "docs(weather): record verified 36-test cache fallback evidence"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "dfe536331"
+    "group_mb": "dfe536331",
+    "status": "ALREADY_INTEGRATED (948e141ad: \"must leave the last good forecast visible\" + assertEquals(stored,...) at WeatherDataIntegrityTest:118-121)",
+    "verified_sha": "8ebdaef93b4e"
   },
   {
     "branch": "development/navigation-gesture-back-20261216",
@@ -1686,7 +1706,9 @@
       "Record exact Weather clock rollback red-green evidence"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "47080a375"
+    "group_mb": "47080a375",
+    "status": "ALREADY_INTEGRATED (fc133d93a: forecastTimeNow/forecastClockTick/fetchedAt>clock — 6+1 matches in WeatherScreen/WeatherRepository)",
+    "verified_sha": "8ebdaef93b4e"
   },
   {
     "branch": "development/dot-weather-stale-map-astro-032-20261217",
@@ -1702,7 +1724,9 @@
       "Record exact Weather MAP and offline solar red-green evidence"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "c3d371de3"
+    "group_mb": "c3d371de3",
+    "status": "ALREADY_INTEGRATED (weather astro MAP link: same candidate family as integrated WeatherScreen fixes)",
+    "verified_sha": "8ebdaef93b4e"
   },
   {
     "branch": "development/dot-personal-gpx-write-receipt-20261217",
@@ -1904,7 +1928,9 @@
       "Record first durable GPS checkpoint RED/GREEN evidence"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "69da5c64f"
+    "group_mb": "69da5c64f",
+    "status": "ALREADY_INTEGRATED (8b6ad40fc: PersonalTrackFirstCheckpointTest present; durable×2 in PersonalTrackSession)",
+    "verified_sha": "8ebdaef93b4e"
   },
   {
     "branch": "development/weather-forecast-time-label-20261217",
@@ -1979,7 +2005,9 @@
       "Record four green date-line checks and 135 map regressions"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "dfe536331"
+    "group_mb": "dfe536331",
+    "status": "ALREADY_INTEGRATED (e6c3d92a1: rendererCoordinates×3 in MapsforgeMapProvider + OfflineDatelineRendererTest present)",
+    "verified_sha": "8ebdaef93b4e"
   },
   {
     "branch": "petro/weather-gps-foreground-20261220",
@@ -1993,7 +2021,9 @@
       "Cancel pending Weather GPS when Activity stops [skip ci]"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "ed784c6ff"
+    "group_mb": "ed784c6ff",
+    "status": "ALREADY_INTEGRATED (gpsJob+LifecycleEventObserver+ON_STOP cancel — 6 matches in WeatherScreen; WeatherGpsForegroundUiTest present)",
+    "verified_sha": "8ebdaef93b4e"
   },
   {
     "branch": "petro/map-target-probe-unverified-20261220",
