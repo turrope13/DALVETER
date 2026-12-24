@@ -1,5 +1,6 @@
 package ru.dikora.app.ui.map
 
+import ru.dikora.app.data.PlaceCoordinates
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas as AndroidCanvas
@@ -82,8 +83,9 @@ class MapsforgeBasemapProvider private constructor(
         request: MapViewRequest,
         modifier: Modifier,
         onPlaceSelected: (String) -> Unit,
+        onMeasureTap: (PlaceCoordinates) -> Unit,
         onViewportChanged: (MapViewport) -> Unit,
-        onRendererError: (String) -> Unit
+        onRendererError: (String) -> Unit,
     ) {
         val file = mapFile
         val selectedEntry = entry
@@ -100,6 +102,7 @@ class MapsforgeBasemapProvider private constructor(
                 onPlaceSelected = onPlaceSelected,
                 onViewportChanged = onViewportChanged,
                 onRendererError = onRendererError,
+                onMeasureTap = onMeasureTap,
                 attachmentObserver = attachmentObserver,
             )
         }
@@ -117,12 +120,14 @@ private fun MapsforgeMapSurface(
     onPlaceSelected: (String) -> Unit,
     onViewportChanged: (MapViewport) -> Unit,
     onRendererError: (String) -> Unit,
+    onMeasureTap: (PlaceCoordinates) -> Unit,
     attachmentObserver: ((Any, Boolean) -> Unit)?,
 ) {
     val viewContext = LocalContext.current
     val context = viewContext.applicationContext
     val currentRequest by rememberUpdatedState(request)
     val currentOnPlaceSelected by rememberUpdatedState(onPlaceSelected)
+    val currentOnMeasureTap by rememberUpdatedState(onMeasureTap)
     val currentOnViewportChanged by rememberUpdatedState(onViewportChanged)
     val currentOnRendererError by rememberUpdatedState(onRendererError)
     var mapView by remember(entry.id) { mutableStateOf<MapView?>(null) }
@@ -179,7 +184,7 @@ private fun MapsforgeMapSurface(
                       lastRequestedViewport = requestedViewport
                   )
               }
-              syncPlaceMarkers(view, currentRequest, coverage, currentOnPlaceSelected, context)
+              syncPlaceMarkers(view, currentRequest, coverage, currentOnPlaceSelected, context, currentOnMeasureTap)
           }
         )
       }
@@ -337,7 +342,8 @@ private fun syncPlaceMarkers(
     request: MapViewRequest,
     coverage: OfflineMapCoverage?,
     onPlaceSelected: (String) -> Unit,
-    context: Context
+    context: Context,
+    onMeasureTap: (PlaceCoordinates) -> Unit = {},
 ) {
     val clusters = PlaceOverlayProvider.clusterPoints(request.points).map { cluster ->
         val projected = coverage?.rendererCoordinates(cluster.center) ?: cluster.center
@@ -348,6 +354,10 @@ private fun syncPlaceMarkers(
         request.userPosition?.let { append("|user:").append(it.coordinates.latitude).append(',').append(it.coordinates.longitude).append(':').append(it.accuracyMeters).append(':').append(it.capturedAtEpochMillis) }
         request.historicalDogs.forEach { dog -> append("|dog:").append(dog.dogId).append(':').append(dog.number).append(':').append(dog.coordinates.latitude).append(',').append(dog.coordinates.longitude) }
         request.liveDogs.forEach { dog -> append("|live:").append(dog.dogId).append(':').append(dog.fresh).append(':').append(dog.number).append(':').append(dog.coordinates.latitude).append(',').append(dog.coordinates.longitude) }
+        if (request.measureActive) {
+            append("|measure:")
+            request.measurePoints.forEach { p -> append(p.latitude).append(',').append(p.longitude).append(';') }
+        }
         clusters.forEach { cluster ->
             append('|').append(cluster.id).append(':').append(cluster.center.latitude).append(',').append(cluster.center.longitude)
             cluster.points.forEach { append(':').append(it.placeId).append(':').append(it.title).append(':').append(it.category.name).append(':').append(it.favorite) }
@@ -366,6 +376,18 @@ private fun syncPlaceMarkers(
             val paint=AndroidGraphicFactory.INSTANCE.createPaint().apply { setColor(dogTrailColor(trail.number)); setStyle(org.mapsforge.core.graphics.Style.STROKE); setStrokeWidth(3f * context.resources.displayMetrics.density) }
             val line=DogTrailLayer(paint);line.addPoints(segment.map { LatLong(it.latitude,it.longitude) });layers.add(insertAt++,line)
         } }
+    }
+    layers.filter { it is MeasureLayer }.forEach { layer -> layers.remove(layer); layer.onDestroy() }
+    if (request.measurePoints.size >= 2) {
+        val measureAt = layers.takeWhile { it !is RendererOwnedLayer }.size
+        val measurePaint = AndroidGraphicFactory.INSTANCE.createPaint().apply {
+            setColor(android.graphics.Color.argb(220, 0, 121, 107))
+            setStyle(org.mapsforge.core.graphics.Style.STROKE)
+            setStrokeWidth(4f * context.resources.displayMetrics.density)
+        }
+        val measureLine = MeasureLayer(measurePaint)
+        measureLine.addPoints(request.measurePoints.map { LatLong(it.latitude, it.longitude) })
+        layers.add(measureAt, measureLine)
     }
     if(!markersChanged) { mapView.tag=markerState.copy(dogTrails=request.dogTrails); return }
     layers.filter { it is RendererOwnedLayer && it !is DogTrailLayer }.forEach { layer -> layers.remove(layer);layer.onDestroy() }
@@ -389,7 +411,7 @@ private fun syncPlaceMarkers(
         val marker = Marker(LatLong(user.coordinates.latitude, user.coordinates.longitude), bitmap, 0, -bitmap.height / 2)
         layers.add(DikoraOverlayLayer(marker))
     }
-    layers.add(PlaceTapLayer(mapView, clusters, request.selectedPlaceId) { point ->
+    layers.add(PlaceTapLayer(mapView, clusters, request.selectedPlaceId, request.measureActive, onMeasureTap) { point ->
         onPlaceSelected(point.placeId)
     })
     mapView.tag = markerState.copy(markerKey = markerKey, dogTrails = request.dogTrails)
@@ -405,6 +427,8 @@ private data class RendererViewState(
 private interface RendererOwnedLayer
 
 private class DogTrailLayer(paint: org.mapsforge.core.graphics.Paint) : org.mapsforge.map.layer.overlay.Polyline(paint,AndroidGraphicFactory.INSTANCE), RendererOwnedLayer
+
+private class MeasureLayer(paint: org.mapsforge.core.graphics.Paint) : org.mapsforge.map.layer.overlay.Polyline(paint,AndroidGraphicFactory.INSTANCE), RendererOwnedLayer
 
 private class DikoraOverlayLayer(private val marker: Marker) : Layer(), RendererOwnedLayer {
     override fun draw(
@@ -423,6 +447,8 @@ private class PlaceTapLayer(
     private val mapView: MapView,
     private val clusters: List<MapPlaceCluster>,
     private val selectedPlaceId: String?,
+    private val measureActive: Boolean = false,
+    private val onMeasureTap: (PlaceCoordinates) -> Unit = {},
     private val onTapPlace: (MapPlacePoint) -> Unit
 ) : Layer(), RendererOwnedLayer {
 
@@ -435,6 +461,10 @@ private class PlaceTapLayer(
     ) = Unit
 
     override fun onTap(tapLatLong: LatLong, layerXY: Point, tapXY: Point): Boolean {
+        if (measureActive) {
+            onMeasureTap(PlaceCoordinates(tapLatLong.latitude, tapLatLong.longitude))
+            return true
+        }
         val hitCluster = clusters.mapNotNull { cluster ->
             val projected = mapView.mapViewProjection.toPixels(LatLong(cluster.center.latitude, cluster.center.longitude), true)
                 ?: return@mapNotNull null

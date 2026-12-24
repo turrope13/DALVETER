@@ -17,6 +17,7 @@ internal class OnlineRasterBasemapProvider : MapBasemapProvider {
         request: MapViewRequest,
         modifier: Modifier,
         onPlaceSelected: (String) -> Unit,
+        onMeasureTap: (PlaceCoordinates) -> Unit,
         onViewportChanged: (MapViewport) -> Unit,
         onRendererError: (String) -> Unit
     ) {

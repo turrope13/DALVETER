@@ -78,6 +78,8 @@ data class MapViewRequest(
     val liveDogs: List<MapLiveDogPoint> = emptyList(),
     val dogTrails: List<MapDogTrail> = emptyList(),
     val externalZoomControls: Boolean = false,
+    val measureActive: Boolean = false,
+    val measurePoints: List<PlaceCoordinates> = emptyList(),
 )
 
 /** Renderer boundary; renderer types must not become place or JOURNAL persistence models. */
@@ -89,6 +91,7 @@ interface MapBasemapProvider {
         request: MapViewRequest,
         modifier: Modifier = Modifier,
         onPlaceSelected: (String) -> Unit = {},
+        onMeasureTap: (PlaceCoordinates) -> Unit = {},
         onViewportChanged: (MapViewport) -> Unit = {},
         onRendererError: (String) -> Unit = {}
     )
@@ -102,6 +105,7 @@ private class UnavailableMapBasemapProvider(explanation: String) : MapBasemapPro
         request: MapViewRequest,
         modifier: Modifier,
         onPlaceSelected: (String) -> Unit,
+        onMeasureTap: (PlaceCoordinates) -> Unit,
         onViewportChanged: (MapViewport) -> Unit,
         onRendererError: (String) -> Unit
     ) { Text(availability.explanation, modifier = modifier) }

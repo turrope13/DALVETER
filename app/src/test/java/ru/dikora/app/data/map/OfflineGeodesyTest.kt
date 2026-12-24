@@ -75,6 +75,19 @@ class OfflineGeodesyTest {
         assertFalse(OfflineMapCoverage(50.0, 40.0, 60.0, 30.0).valid)
     }
 
+    @Test fun measureChainMatchesSumOfLegsForThreePoints() {
+        // Map measure ruler scenario (ЭТАП016 §11): tap-added waypoints chain
+        val a = PlaceCoordinates(64.7333, 177.5000)
+        val b = PlaceCoordinates(64.8000, 177.6000)
+        val c = PlaceCoordinates(64.8500, 177.5500)
+        val chain = OfflineGeodesy.waypointDistance(listOf(a, b, c))
+        val legAb = OfflineGeodesy.leg(a, b)?.meters
+        val legBc = OfflineGeodesy.leg(b, c)?.meters
+        requireNotNull(chain); requireNotNull(legAb); requireNotNull(legBc)
+        assertEquals(legAb + legBc, chain, 0.001)
+        assertTrue(chain > 0.0)
+    }
+
     @Test fun destinationRejectsInvalidInputs() {
         val origin = PlaceCoordinates(55.0,37.0)
         assertEquals(origin,OfflineGeodesy.destination(origin,360.0,0.0))

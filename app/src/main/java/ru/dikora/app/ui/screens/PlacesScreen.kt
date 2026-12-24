@@ -7,6 +7,7 @@ import ru.dikora.app.ui.theme.DikoraNatureMark
 import ru.dikora.app.ui.theme.DikoraPalette
 import androidx.compose.ui.graphics.Color
 import androidx.compose.material.icons.rounded.Layers
+import androidx.compose.material.icons.rounded.Straighten
 import androidx.compose.material.icons.rounded.Remove
 import androidx.compose.foundation.BorderStroke
 import ru.dikora.app.ui.theme.DikoraSearchField
@@ -121,6 +122,7 @@ import androidx.compose.ui.res.painterResource
 import ru.dikora.app.data.CoordinateDisplayFormat
 import ru.dikora.app.data.CoordinateInputResult
 import ru.dikora.app.data.CoordinateValidator
+import ru.dikora.app.data.map.OfflineGeodesy
 import ru.dikora.app.data.PlaceCoordinateFormatter
 import ru.dikora.app.data.PlaceCoordinates
 import ru.dikora.app.data.GpsFixPolicy
@@ -590,6 +592,8 @@ fun PlacesScreen(
             MapPlacePoint(place.id, place.name, PlaceCoordinates(lat, lon), place.category, place.isFavorite)
         } else null
     }
+    var measureActive by remember { mutableStateOf(false) }
+    var measurePoints by remember { mutableStateOf(listOf<PlaceCoordinates>()) }
     val mapRequest = MapViewRequest(
         externalZoomControls = true,
         points = pointsForMap.filter { showPlaceLayer },
@@ -600,7 +604,9 @@ fun PlacesScreen(
         cameraCommand = mapCameraCommand,
         historicalDogs = visibleDogPositions.mapIndexed { i, dog -> MapHistoricalDogPoint(dog.dog.id,i+1,PlaceCoordinates(dog.point.latitude,dog.point.longitude)) },
         liveDogs = visibleLiveDogs,
-        dogTrails = visibleDogTrails
+        dogTrails = visibleDogTrails,
+        measureActive = measureActive,
+        measurePoints = measurePoints,
     )
 
     val showStarterOverview = !isLoadingPlaces && loadResult is PlaceLoadResult.Success && viewportReady &&
@@ -711,6 +717,11 @@ fun PlacesScreen(
                                         },
                                         onViewportChanged = { mapViewport = it },
                                         onRendererError = { mapRendererMessage = it.takeIf(String::isNotBlank) },
+                                        onMeasureTap = { coordinate ->
+                                            if (measureActive && CoordinateValidator.isValid(coordinate.latitude, coordinate.longitude)) {
+                                                measurePoints = measurePoints + coordinate
+                                            }
+                                        },
                                     )
                                 }
                             }
@@ -1355,6 +1366,11 @@ private suspend fun loadPlacesOnIo(repository: PlaceRepository): PlaceLoadResult
 }
 
 @Composable
+
+private fun formatMapDistance(meters: Double): String =
+    if (meters < 1000.0) "%.0f м".format(Locale.ROOT, meters)
+    else "%.2f км".format(Locale.ROOT, meters / 1000.0)
+
 private fun PlaceQuickChip(place: PlaceEntry, hint: String, onClick: () -> Unit) {
     Card(
         modifier = Modifier.width(176.dp).clickable(onClick = onClick),
@@ -1988,6 +2004,36 @@ internal fun MapViewportPanel(
                     MapReferenceControl(Icons.Rounded.Add, "Приблизить", viewport != null) { onZoom(1) }
                 }
                 MapReferenceControl(Icons.Rounded.MyLocation, if (gpsBusy) "GPS…" else "Моё местоположение", !gpsBusy, onGps)
+                MapReferenceControl(
+                    Icons.Rounded.Straighten,
+                    if (measureActive) "Измерение включено" else "Измерить расстояние",
+                    true,
+                ) {
+                    measureActive = !measureActive
+                    if (!measureActive) measurePoints = emptyList()
+                }
+            }
+        }
+        if (measureActive) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = if (measurePoints.size < 2) {
+                        "Измерение: коснитесь карты, чтобы добавить точки"
+                    } else {
+                        val total = OfflineGeodesy.waypointDistance(measurePoints)
+                        "Измерение: ${measurePoints.size} точек · " +
+                            (total?.let { formatMapDistance(it) } ?: "—")
+                    },
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+                if (measurePoints.isNotEmpty()) {
+                    TextButton(onClick = { measurePoints = emptyList() }) { Text("Сбросить") }
+                }
             }
         }
         if (showSurface) {
