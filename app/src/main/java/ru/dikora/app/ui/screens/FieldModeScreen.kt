@@ -1,6 +1,6 @@
 package ru.dikora.app.ui.screens
 import java.time.Duration
-import java.time.DateTimeFormatter
+import java.time.format.DateTimeFormatter
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.graphics.StrokeCap
@@ -94,7 +94,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import ru.dikora.app.data.PlaceEntry
-import ru.dikora.app.data.CoordinateValidator
 import ru.dikora.app.data.PlaceLoadResult
 import ru.dikora.app.data.PlaceRepository
 import ru.dikora.app.data.PlaceVisitLoadResult
