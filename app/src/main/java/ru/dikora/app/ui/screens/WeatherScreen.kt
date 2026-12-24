@@ -72,6 +72,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.asImageBitmap
@@ -591,6 +592,7 @@ fun WeatherScreen(
                             StatusCard(status, forecastStatusDetail(result, status, forecastClock))
                             val points = if (selectedSection == WeatherSection.HOURLY) result.forecast.hourly else result.forecast.daily
                             WeatherTemperatureChart(points)
+                            WindIndicatorCard(points)
                             var pageIndex by remember(selectedSection, result.forecast) { mutableIntStateOf(0) }
                             val page = remember(points, pageIndex) { forecastPage(points, pageIndex) }
                             if (page.total == 0) Text("Для выбранного периода нет значений от источника.", modifier = Modifier.padding(top = 8.dp))
@@ -1073,6 +1075,92 @@ private fun WeatherTemperatureChart(points: List<ru.dikora.app.data.weather.Weat
                 Text("макс ${"%.1f".format(maxTemp)}°C", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Text("График по данным источника; пропуски не восполняются.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
+
+private fun windFromLabel(degrees: Int): String {
+    val d = ((degrees % 360) + 360) % 360
+    return when (d) {
+        in 338..360, in 0..22 -> "с С"
+        in 23..67 -> "с СВ"
+        in 68..112 -> "с В"
+        in 113..157 -> "с ЮВ"
+        in 158..202 -> "с Ю"
+        in 203..247 -> "с ЮЗ"
+        in 248..292 -> "с З"
+        else -> "с СЗ"
+    }
+}
+
+@Composable
+private fun WindIndicatorCard(points: List<ru.dikora.app.data.weather.WeatherForecastPoint>) {
+    val current = remember(points) {
+        points.firstOrNull { it.windSpeedMps != null }
+    }
+    if (current == null) {
+        Card(
+            Modifier.fillMaxWidth().padding(vertical = 4.dp),
+            shape = DikoraTokens.cardRadius,
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        ) {
+            Column(Modifier.padding(12.dp)) {
+                Text("Ветер", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(
+                    "Нет данных о ветре в этом прогнозе — значение не подставляется.",
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            }
+        }
+        return
+    }
+    val speed = current.windSpeedMps
+    val from = current.windDirectionDegrees
+    val gust = current.windGustMps
+    // Метеорологическое направление = откуда дует (wind_from_direction);
+    // стрелка показывает КУДА дует (from + 180°).
+    val towardDegrees = from?.let { ((it + 180) % 360 + 360) % 360 }
+    val color = MaterialTheme.colorScheme.primary
+    val compass = MaterialTheme.colorScheme.surfaceVariant
+    val textColor = MaterialTheme.colorScheme.onSurface
+    val description = buildString {
+        append("Ветер ")
+        if (from != null) append("с ${windFromLabel(from).removePrefix("с ")} (${from}°), ") else append("направление неизвестно, ")
+        if (speed != null) append("${"%.1f".format(speed)} м/с") else append("скорость неизвестна")
+        if (gust != null) append(", порывы до ${"%.1f".format(gust)} м/с")
+    }
+    Card(
+        Modifier.fillMaxWidth().padding(vertical = 4.dp),
+        shape = DikoraTokens.cardRadius,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+    ) {
+        Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Canvas(Modifier.size(64.dp)) {
+                drawCircle(compass, radius = size.minDimension / 2f)
+                if (towardDegrees != null) {
+                    val angle = Math.toRadians(towardDegrees.toDouble())
+                    val cx = size.width / 2f
+                    val cy = size.height / 2f
+                    val len = size.minDimension / 2f - 6.dp.toPx()
+                    // Стрелка «куда дует»: 0° = север сверху, поворот по часовой.
+                    val dx = (Math.sin(angle) * len).toFloat()
+                    val dy = -(Math.cos(angle) * len).toFloat()
+                    drawLine(color, Offset(cx, cy), Offset(cx + dx, cy + dy), strokeWidth = 4.dp.toPx(), cap = StrokeCap.Round)
+                    drawCircle(color, radius = 4.dp.toPx(), center = Offset(cx + dx, cy + dy))
+                } else {
+                    drawCircle(color.copy(alpha = 0.35f), radius = 6.dp.toPx(), center = Offset(size.width / 2f, size.height / 2f))
+                }
+            }
+            Column {
+                Text("Ветер", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(description, style = MaterialTheme.typography.bodyMedium, color = textColor)
+                Text(
+                    if (from != null) "Стрелка — направление движения; румб — откуда дует."
+                    else "Направление отсутствует — не отображается.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
         }
     }
 }
