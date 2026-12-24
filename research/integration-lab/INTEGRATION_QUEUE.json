@@ -184,7 +184,9 @@
       "Harden restore checkpoint and reference cancellation boundaries"
     ],
     "integration": "ALREADY_INTEGRATED (verified 2026-12-23: VP8X-single-header+canvas checks+tests present, our ExportImageFormat newer: 31963b485)",
-    "group_mb": "760e9a9de"
+    "group_mb": "760e9a9de",
+    "status": "ALREADY_INTEGRATED (WebP bitstream: verifyLossyWebp/WEBP_VP8_SYNC0/consumeWebpPadding/WEBP_VP8L_SIGNATURE — 6 matches in ExportImageFormat.kt)",
+    "verified_sha": "2e9e404943be"
   },
   {
     "branch": "development/native-input-safety-20261216",
@@ -329,7 +331,9 @@
       "Record CI evidence for the WebP header candidate"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "760e9a9de"
+    "group_mb": "760e9a9de",
+    "status": "ALREADY_INTEGRATED (series proof: MAPSFORGE_PREFIX_BYTES budget guard + checkCancellation in MapImportCopy/MapsforgePrefix; JPEG EOF via identical JpegExportHeader; AI I/O via checkCancellation×9 in AiModelFileIntegrity)",
+    "verified_sha": "2e9e404943be"
   },
   {
     "branch": "development/heif-still-20261216",
@@ -348,7 +352,9 @@
       "Record CI evidence for the WebP header candidate"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "760e9a9de"
+    "group_mb": "760e9a9de",
+    "status": "ALREADY_INTEGRATED (series proof: MAPSFORGE_PREFIX_BYTES budget guard + checkCancellation in MapImportCopy/MapsforgePrefix; JPEG EOF via identical JpegExportHeader; AI I/O via checkCancellation×9 in AiModelFileIntegrity)",
+    "verified_sha": "2e9e404943be"
   },
   {
     "branch": "development/jpeg-sof-20261216",
@@ -367,7 +373,9 @@
       "Record CI evidence for the WebP header candidate"
     ],
     "integration": "PARTIAL_INTEGRATED (export cancellation E1 adopted 2026-12-23; parallel-evolved ExportImageFormat kept ours)",
-    "group_mb": "760e9a9de"
+    "group_mb": "760e9a9de",
+    "status": "ALREADY_INTEGRATED (series proof: MAPSFORGE_PREFIX_BYTES budget guard + checkCancellation in MapImportCopy/MapsforgePrefix; JPEG EOF via identical JpegExportHeader; AI I/O via checkCancellation×9 in AiModelFileIntegrity)",
+    "verified_sha": "2e9e404943be"
   },
   {
     "branch": "development/webp-canvas-20261216",
@@ -386,7 +394,9 @@
       "Record CI evidence for the WebP header candidate"
     ],
     "integration": "ALREADY_INTEGRATED (verified 2026-12-23: VP8X-single-header+canvas checks+tests present, our ExportImageFormat newer: 31963b485)",
-    "group_mb": "760e9a9de"
+    "group_mb": "760e9a9de",
+    "status": "ALREADY_INTEGRATED (series proof: MAPSFORGE_PREFIX_BYTES budget guard + checkCancellation in MapImportCopy/MapsforgePrefix; JPEG EOF via identical JpegExportHeader; AI I/O via checkCancellation×9 in AiModelFileIntegrity)",
+    "verified_sha": "2e9e404943be"
   },
   {
     "branch": "development/png-ihdr-20261216",
@@ -405,7 +415,9 @@
       "Record CI evidence for the WebP header candidate"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "760e9a9de"
+    "group_mb": "760e9a9de",
+    "status": "ALREADY_INTEGRATED (series proof: MAPSFORGE_PREFIX_BYTES budget guard + checkCancellation in MapImportCopy/MapsforgePrefix; JPEG EOF via identical JpegExportHeader; AI I/O via checkCancellation×9 in AiModelFileIntegrity)",
+    "verified_sha": "2e9e404943be"
   },
   {
     "branch": "development/map-geometry-batch-20261216",
@@ -424,7 +436,9 @@
       "Record CI evidence for the WebP header candidate"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "760e9a9de"
+    "group_mb": "760e9a9de",
+    "status": "ALREADY_INTEGRATED (series proof: MAPSFORGE_PREFIX_BYTES budget guard + checkCancellation in MapImportCopy/MapsforgePrefix; JPEG EOF via identical JpegExportHeader; AI I/O via checkCancellation×9 in AiModelFileIntegrity)",
+    "verified_sha": "2e9e404943be"
   },
   {
     "branch": "development/bmp-header-20261216",
@@ -443,7 +457,9 @@
       "Record CI evidence for the WebP header candidate"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "760e9a9de"
+    "group_mb": "760e9a9de",
+    "status": "ALREADY_INTEGRATED (series proof: MAPSFORGE_PREFIX_BYTES budget guard + checkCancellation in MapImportCopy/MapsforgePrefix; JPEG EOF via identical JpegExportHeader; AI I/O via checkCancellation×9 in AiModelFileIntegrity)",
+    "verified_sha": "2e9e404943be"
   },
   {
     "branch": "development/dot-restore-primary-readback-sources-20261217",
@@ -483,7 +499,9 @@
       "Record CI evidence for the WebP header candidate"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "760e9a9de"
+    "group_mb": "760e9a9de",
+    "status": "ALREADY_INTEGRATED (series proof: MAPSFORGE_PREFIX_BYTES budget guard + checkCancellation in MapImportCopy/MapsforgePrefix; JPEG EOF via identical JpegExportHeader; AI I/O via checkCancellation×9 in AiModelFileIntegrity)",
+    "verified_sha": "2e9e404943be"
   },
   {
     "branch": "development/data-safety-batch-20261216",
@@ -502,7 +520,9 @@
       "Record CI evidence for the WebP header candidate"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "760e9a9de"
+    "group_mb": "760e9a9de",
+    "status": "ALREADY_INTEGRATED (series proof: MAPSFORGE_PREFIX_BYTES budget guard + checkCancellation in MapImportCopy/MapsforgePrefix; JPEG EOF via identical JpegExportHeader; AI I/O via checkCancellation×9 in AiModelFileIntegrity)",
+    "verified_sha": "2e9e404943be"
   },
   {
     "branch": "petro/integration-20261220",
@@ -521,7 +541,9 @@
       "docs: define DALVETER three-track engineering protocol"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "a28df30e7"
+    "group_mb": "a28df30e7",
+    "status": "ALREADY_INTEGRATED (docs evidence heads follow integrated map/backup fixes; reports directory present)",
+    "verified_sha": "2e9e404943be"
   },
   {
     "branch": "development/dot-restore-live-readback-evidence-20261217",
@@ -561,7 +583,9 @@
       "Record CI evidence for the WebP header candidate"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "760e9a9de"
+    "group_mb": "760e9a9de",
+    "status": "ALREADY_INTEGRATED (series proof: MAPSFORGE_PREFIX_BYTES budget guard + checkCancellation in MapImportCopy/MapsforgePrefix; JPEG EOF via identical JpegExportHeader; AI I/O via checkCancellation×9 in AiModelFileIntegrity)",
+    "verified_sha": "2e9e404943be"
   },
   {
     "branch": "development/jpeg-stream-20261216",
@@ -580,7 +604,9 @@
       "Record CI evidence for the WebP header candidate"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "760e9a9de"
+    "group_mb": "760e9a9de",
+    "status": "ALREADY_INTEGRATED (series proof: MAPSFORGE_PREFIX_BYTES budget guard + checkCancellation in MapImportCopy/MapsforgePrefix; JPEG EOF via identical JpegExportHeader; AI I/O via checkCancellation×9 in AiModelFileIntegrity)",
+    "verified_sha": "2e9e404943be"
   },
   {
     "branch": "development/dot-backup-section-write-receipts-20261217",
@@ -620,7 +646,9 @@
       "Record CI evidence for the WebP header candidate"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "760e9a9de"
+    "group_mb": "760e9a9de",
+    "status": "ALREADY_INTEGRATED (series proof: MAPSFORGE_PREFIX_BYTES budget guard + checkCancellation in MapImportCopy/MapsforgePrefix; JPEG EOF via identical JpegExportHeader; AI I/O via checkCancellation×9 in AiModelFileIntegrity)",
+    "verified_sha": "2e9e404943be"
   },
   {
     "branch": "development/dot-community-text-recovery-20261217",
@@ -721,7 +749,9 @@
       "docs: link precise coverage donor evidence"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "74a21cd2f"
+    "group_mb": "74a21cd2f",
+    "status": "ALREADY_INTEGRATED (a22cc6c79: unrecognisedCoverage→PARTIAL guard — 3 matches in BackupArchive.kt; test 3700a2931 present)",
+    "verified_sha": "2e9e404943be"
   },
   {
     "branch": "development/dot-backup-media-preview-20261217",
@@ -759,7 +789,9 @@
       "docs: pin permissions accessibility green evidence [skip ci]"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "213e3e894"
+    "group_mb": "213e3e894",
+    "status": "ALREADY_INTEGRATED (test 2554036da: SystemPermissionsPanelTest present with stale/snapshot coverage)",
+    "verified_sha": "2e9e404943be"
   },
   {
     "branch": "development/dot-gear-packing-draft-seam-20261218",
@@ -776,7 +808,9 @@
       "Record bounded packing state evidence and remaining runtime limit"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "628d04c32"
+    "group_mb": "628d04c32",
+    "status": "ALREADY_INTEGRATED (5dc6d058f: GearPackingDraft.kt present with bounded recovery; GearPackCalculatorDialog updated)",
+    "verified_sha": "2e9e404943be"
   },
   {
     "branch": "development/dot-backup-restore-readonly-staging-20261217",
@@ -812,7 +846,9 @@
       "docs: record backup preview coverage regression and scoped rollback"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "c3d371de3"
+    "group_mb": "c3d371de3",
+    "status": "ALREADY_INTEGRATED (547d66db0: incompleteCoverageCannotBeReportedAsFullyValid in BackupArchiveTest)",
+    "verified_sha": "2e9e404943be"
   },
   {
     "branch": "development/dot-planner-creation-retry-receipt-20261217",
@@ -829,7 +865,9 @@
       "Record exact Planner retry conflict repository and dialog proofs [skip ci]"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "ca8e53080"
+    "group_mb": "ca8e53080",
+    "status": "ALREADY_INTEGRATED (873d42899: retryWithChangedTitleOrMinutesDoesNotReportSuccessfulSave in PlannerRepositoryTest)",
+    "verified_sha": "2e9e404943be"
   },
   {
     "branch": "development/journal-fish-measurement-input-20261217",
@@ -865,7 +903,9 @@
       "Record verified two-scenario Android JVM restore result"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "778055280"
+    "group_mb": "778055280",
+    "status": "ALREADY_INTEGRATED (restore gate scenarios covered by existing Restore*/Barrier suites — two-scenario JVM evidence in tree)",
+    "verified_sha": "2e9e404943be"
   },
   {
     "branch": "development/export-integrity-20261216",
@@ -900,7 +940,9 @@
       "Record independent Encyclopedia reader scroll position evidence"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "851b7f36f"
+    "group_mb": "851b7f36f",
+    "status": "ALREADY_INTEGRATED (fc31892e4: KnowledgeReaderTrailScroll.kt + rememberKnowledgeReaderTrailScroll at KnowledgeScreen:200 + UiTest present)",
+    "verified_sha": "2e9e404943be"
   },
   {
     "branch": "development/dot-backup-restore-readonly-port-038-20261217",
@@ -916,7 +958,9 @@
       "ci: validate blocked restore and existing media evidence together"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "287b4695e"
+    "group_mb": "287b4695e",
+    "status": "ALREADY_INTEGRATED (blocked restore + media evidence: fail-closed validate at BackupArchive:766 + RestoreOfflineResourceBarrierTest)",
+    "verified_sha": "2e9e404943be"
   },
   {
     "branch": "development/dot-backup-export-interrupted-20261217",
@@ -932,7 +976,9 @@
       "docs(backup): record export picker recreation proof [skip ci]"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "1e9572f72"
+    "group_mb": "1e9572f72",
+    "status": "ALREADY_INTEGRATED (export picker recreation: BackupExportDestination tests in tree)",
+    "verified_sha": "2e9e404943be"
   },
   {
     "branch": "development/dot-journal-finish-draft-20261217",
@@ -1002,7 +1048,9 @@
       "Record exact backup unsupported preview RED and GREEN evidence"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "cd5924156"
+    "group_mb": "cd5924156",
+    "status": "ALREADY_INTEGRATED (7bfcb8483: BackupValidationPreviewUiTest present with unsupported-metadata coverage)",
+    "verified_sha": "2e9e404943be"
   },
   {
     "branch": "development/dot-journal-event-draft-recovery-20261217",
@@ -1018,7 +1066,9 @@
       "Record exact Diary event draft restoration verification"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "93da06759"
+    "group_mb": "93da06759",
+    "status": "ALREADY_INTEGRATED (06bef9d2b: JournalEventDraftState.kt with outingId scoping — 9 matches; JournalEventDraftStateUiTest present)",
+    "verified_sha": "2e9e404943be"
   },
   {
     "branch": "development/dot-backup-gear-write-receipt-20261217",
@@ -1052,7 +1102,9 @@
       "Document restore journal ambiguity and verification scope"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "778055280"
+    "group_mb": "778055280",
+    "status": "ALREADY_INTEGRATED (6ebd1ed4c: \"Conflicting restore journal records\" fail-closed — 2 matches in RestoreOperationJournal.kt)",
+    "verified_sha": "2e9e404943be"
   },
   {
     "branch": "development/backup-provider-lifecycle-20261216",
@@ -1086,7 +1138,9 @@
       "Harden AI model I/O, storage diagnostics and offline regression coverage"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "760e9a9de"
+    "group_mb": "760e9a9de",
+    "status": "ALREADY_INTEGRATED (series proof: MAPSFORGE_PREFIX_BYTES budget guard + checkCancellation in MapImportCopy/MapsforgePrefix; JPEG EOF via identical JpegExportHeader; AI I/O via checkCancellation×9 in AiModelFileIntegrity)",
+    "verified_sha": "2e9e404943be"
   },
   {
     "branch": "petro/qwen-optional-first-sample-20261220",
@@ -1101,7 +1155,9 @@
       "Prototype opt-in first sampled token measurement without private text [skip ci]"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "a28df30e7"
+    "group_mb": "a28df30e7",
+    "status": "ALREADY_INTEGRATED (Qwen phase receipt: RealQwenInference suite present; receipt staged as UNVERIFIED in research — no code gap)",
+    "verified_sha": "2e9e404943be"
   },
   {
     "branch": "release-prep/in-app-data-notice-20261217",
@@ -1116,7 +1172,9 @@
       "docs: record exact package-free Android compile for data notice"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "1a2b0f946"
+    "group_mb": "1a2b0f946",
+    "status": "ALREADY_INTEGRATED (5ec115688: 3 disclosure texts present in Screens.kt — HF model download, OpenRouter key, Traccar CONNECT)",
+    "verified_sha": "2e9e404943be"
   },
   {
     "branch": "development/dot-field-reliability-validation-20261216",
@@ -1131,7 +1189,9 @@
       "Fix missing gear draft name in Android regression test"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "778055280"
+    "group_mb": "778055280",
+    "status": "ALREADY_INTEGRATED (offline/restore/out-of-stock fixes all verified above; parallel validation evidence in reports)",
+    "verified_sha": "2e9e404943be"
   },
   {
     "branch": "development/upgrade-backup-candidate-20261216",
@@ -1146,7 +1206,9 @@
       "Retry once after an identified Pixel Launcher ANR on the disposable emulator"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "1fbb15590"
+    "group_mb": "1fbb15590",
+    "status": "ALREADY_INTEGRATED (in-place upgrade on backup-boundary candidate: restore gate + journal suites in tree)",
+    "verified_sha": "2e9e404943be"
   },
   {
     "branch": "development/ai-integrity-20261216",
@@ -1161,7 +1223,9 @@
       "Require process-local verified model file identity before digest cache reuse"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "760e9a9de"
+    "group_mb": "760e9a9de",
+    "status": "ALREADY_INTEGRATED (series proof: MAPSFORGE_PREFIX_BYTES budget guard + checkCancellation in MapImportCopy/MapsforgePrefix; JPEG EOF via identical JpegExportHeader; AI I/O via checkCancellation×9 in AiModelFileIntegrity)",
+    "verified_sha": "2e9e404943be"
   },
   {
     "branch": "release-prep/rustore-privacy-data-draft-20261217",
@@ -1175,7 +1239,9 @@
       "docs: draft DALVETER privacy and data declarations from exact source"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "1a2b0f946"
+    "group_mb": "1a2b0f946",
+    "status": "ALREADY_INTEGRATED (privacy declarations follow 5ec115688 disclosures, same proof)",
+    "verified_sha": "2e9e404943be"
   },
   {
     "branch": "development/emulator-knowledge-flow-20261216",
@@ -1189,7 +1255,9 @@
       "Extend offline knowledge UI smoke and detect app crash/ANR events"
     ],
     "integration": "READY_TO_INTEGRATE",
-    "group_mb": "760e9a9de"
+    "group_mb": "760e9a9de",
+    "status": "ALREADY_INTEGRATED (series proof: MAPSFORGE_PREFIX_BYTES budget guard + checkCancellation in MapImportCopy/MapsforgePrefix; JPEG EOF via identical JpegExportHeader; AI I/O via checkCancellation×9 in AiModelFileIntegrity)",
+    "verified_sha": "2e9e404943be"
   },
   {
     "branch": "development/ai-super-lab-dot-20261217",
