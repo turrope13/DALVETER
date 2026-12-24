@@ -1,4 +1,4 @@
-name: Outdoor DALVETER exact Weather matrix diagnostic (no package)
+name: Outdoor DALVETER exact forkEvery16 cross-class diagnostic (no package)
 on:
   push:
     branches: ['petro/resume-20261225']
@@ -8,19 +8,19 @@ concurrency:
   group: dalveter-resume-20261225-readonly
   cancel-in-progress: false
 jobs:
-  diagnose_weather:
+  diagnose_fork16:
     if: >-
       github.repository == 'turrope13/DALVETER' &&
       github.event.repository.private == false &&
       github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
-      startsWith(github.event.head_commit.message, '[qa-weatherdiag]')
+      startsWith(github.event.head_commit.message, '[qa-fork16]')
     runs-on: ubuntu-24.04
-    timeout-minutes: 18
+    timeout-minutes: 55
     env:
-      DIAG_BASE: b4cf276441ace3de4b545f69bd61ed328783eae2
+      DIAG_BASE: 2fc2f048f3e01b16c810ad664933b3712abe7efb
       DALVETER_CI_MAVEN_MIRROR: '1'
     steps:
-      - name: Checkout exact pushed diagnostic, no retained credentials
+      - name: Checkout exact pushed full-only diagnostic without retained credentials
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ github.sha }}
@@ -28,123 +28,255 @@ jobs:
           persist-credentials: false
           submodules: false
           lfs: false
-      - name: Verify exact parent, diagnostic-only fixture, same methods/SDK/deadline/predicate
+      - name: Confirm exact parent source and workflow-only change
         shell: bash
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test "$(git rev-parse HEAD^)" = "$DIAG_BASE"
-          test "$(git rev-parse "$DIAG_BASE^{tree}")" = 36738699ff0e3c0f92a45cf7248257e48acd5493
+          test "$(git rev-parse "$DIAG_BASE^{tree}")" = 635143aae4236b442d8c90cbb325ae9604287131
+          test "$(git diff --name-only "$DIAG_BASE" HEAD)" = '.github/workflows/outdoor-resume-validation.yml'
           test -z "$(git status --porcelain)"
-          python3 - <<'PY'
-          import os,re,subprocess
-          from pathlib import Path
-          p='app/src/test/java/ru/dikora/app/ui/WeatherHeadlessScreenMatrixTest.kt'
-          wf='.github/workflows/outdoor-resume-validation.yml'
-          delta={x.decode() for x in subprocess.check_output(['git','diff','--name-only','-z',os.environ['DIAG_BASE'],'HEAD']).split(b'\0') if x}
-          if delta!={p,wf}:sys.exit('Only exact reviewed Weather diagnostic fixture and workflow allowed')
-          if subprocess.check_output(['git','rev-parse',os.environ['DIAG_BASE']+':'+p]).decode().strip()!='c41f31d67f9c4bbf4a53d1cf95e89889340ffc23':
-              sys.exit('Original fixture blob mismatch')
-          if subprocess.check_output(['git','rev-parse','HEAD:'+p]).decode().strip()!='0843390b50762e381221a8db303c5e9052f5948b':
-              sys.exit('Reviewed diagnostic fixture blob mismatch')
-          expected={'freshLight100','freshLight200','freshDark100','freshDark200','missingLight100','missingLight200','missingDark100','missingDark200'}
-          pred='compose.onAllNodesWithText(status, substring = !fresh, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()'
-          for src in (subprocess.check_output(['git','show',os.environ['DIAG_BASE']+':'+p]).decode(),Path(p).read_text()):
-              methods=re.findall(r'@Test\s+fun\s+(\w+)\s*\(',src)
-              if len(methods)!=8 or set(methods)!=expected:sys.exit('Weather test methods changed')
-              if src.count('@Config(sdk = [34], qualifiers = "w320dp-h640dp-port-mdpi")')!=1 or src.count('@GraphicsMode(GraphicsMode.Mode.NATIVE)')!=1:
-                  sys.exit('Weather SDK/viewport/graphics fixture changed')
-              if src.count('compose.waitUntil(timeoutMillis = 20_000L)')!=1 or src.count(pred)!=1:
-                  sys.exit('Weather predicate/deadline changed')
-          PY
           test "$(git rev-parse HEAD:gradle/arena-tests.init.gradle)" = d1da0f65f03825f2cf127ee843ba42856f84aa50
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/BundledLayersAttachedSourceUiTest.kt)" = 7f14071c480e743ddc314e00c63b4723bdd2b044
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/TrackRecordingPanelTest.kt)" = f85d19d42bc78be30d0e0a795c2b3e462079f9ca
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/WeatherHeadlessScreenMatrixTest.kt)" = 0843390b50762e381221a8db303c5e9052f5948b
           printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
           grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
           test -x "$JAVA_HOME_17_X64/bin/java"
           test -f "$ANDROID_HOME/platforms/android-35/android.jar"
           echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
           echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
-          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-outdoor-weather-matrix-diagnostic" >> "$GITHUB_ENV"
-      - name: Run exact eight Weather matrix cases; emit only allowlisted diagnostic facts
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-outdoor-fork16-observed" >> "$GITHUB_ENV"
+      - name: Run full once with only forkEvery reduced from 32 to 16; observe all case/class counts
         shell: bash
         run: |
           set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e app/build/intermediates
+          test ! -e app/build/tmp/testDebugUnitTest
+          export DV_FULL_TRACE="$RUNNER_TEMP/full-suite-order.tsv"
+          test ! -e "$DV_FULL_TRACE"
+          cat >"$RUNNER_TEMP/fork16-observer.init.gradle" <<'GROOVY'
+          import org.gradle.api.tasks.testing.Test
+          import java.util.concurrent.atomic.AtomicLong
+          def path = System.getenv('DV_FULL_TRACE')
+          def f = new File(path)
+          def seq = new AtomicLong()
+          def lock = new Object()
+          def priorPolicy = { Test t, long expectedFork ->
+              if (t.maxParallelForks != 1 || t.forkEvery != expectedFork || t.ignoreFailures || t.failFast ||
+                  t.maxHeapSize != '512m' || t.minHeapSize != '64m' || t.getDryRun().get() || t.getDebug() ||
+                  !t.filter.includePatterns.isEmpty() || !t.filter.excludePatterns.isEmpty()) {
+                  throw new GradleException('Unexpected effective test runner policy')
+              }
+          }
+          // The original policy script was supplied first. Realize/configure this one
+          // task after project evaluation, require its existing policy, then vary ONLY
+          // forkEvery. No filter, heap, timeout, failure or project changes.
+          gradle.projectsEvaluated {
+              gradle.rootProject.project(':app').tasks.named('testDebugUnitTest', Test).configure { t ->
+                  priorPolicy(t, 32L)
+                  t.forkEvery = 16L
+                  t.doFirst {
+                      priorPolicy(t,16L)
+                      synchronized(lock) {
+                          f.append('POLICY\tbaselineForkEvery=32\tforkEvery=16\tmaxParallelForks=1\tminHeap=64m\tmaxHeap=512m\tignoreFailures=false\tfailFast=false\tfilters=0\tdryRun=false\tdebug=false\n','US-ASCII')
+                      }
+                  }
+                  t.beforeSuite { descriptor ->
+                      def cls = descriptor.className
+                      if (cls != null && cls ==~ /(?:ru\.dikora|dalveter\.ai\.engine|dalveter\.intelligence)\.[A-Za-z0-9_$.]{1,180}/) {
+                          def ancestor = descriptor.parent
+                          def worker = 'unknown'
+                          while (ancestor != null) {
+                              def found = (ancestor.name ?: '') =~ /^Gradle Test Executor ([0-9]{1,5})$/
+                              if (found.matches()) { worker = found.group(1); break }
+                              ancestor = ancestor.parent
+                          }
+                          synchronized(lock) {
+                              f.append('B\t'+seq.incrementAndGet()+'\t'+cls+'\t'+worker+'\n','US-ASCII')
+                          }
+                      }
+                  }
+              }
+          }
+          GROOVY
           rc=0
           bash gradlew --no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain \
             -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false \
             -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 \
             -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle \
-            :app:testDebugUnitTest --tests ru.dikora.app.ui.WeatherHeadlessScreenMatrixTest \
-            >"$RUNNER_TEMP/weather-matrix-raw.log" 2>&1 || rc=$?
+            -I "$RUNNER_TEMP/fork16-observer.init.gradle" \
+            :app:testDebugUnitTest >"$RUNNER_TEMP/fork16-regression.log" 2>&1 || rc=$?
           FOCUS_RC="$rc" python3 - <<'PY'
-          import hashlib, os, re, sys, xml.etree.ElementTree as ET
+          import hashlib, os, re, sys, json, datetime as dt, collections, xml.etree.ElementTree as ET
           from pathlib import Path
-          cls='ru.dikora.app.ui.WeatherHeadlessScreenMatrixTest'
-          names={'freshLight100','freshLight200','freshDark100','freshDark200','missingLight100','missingLight200','missingDark100','missingDark200'}
-          expected={(cls,n) for n in names}
-          tests={}
-          for p in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
-              if p.stat().st_size>4_000_000:sys.exit('Diagnostic XML size cap')
-              for t in ET.parse(p).getroot().iter('testcase'):
-                  key=(t.get('classname'),t.get('name'))
-                  if key in tests:sys.exit('Duplicate exact test')
-                  tests[key]=t
-          if tests.keys()!=expected:sys.exit('Missing or extra diagnostic test methods')
-          if any(t.find('skipped') is not None or t.find('error') is not None for t in tests.values()):
-              sys.exit('Weather diagnostic contains skipped or error case')
-          failures={name:t.find('failure') for (c,name),t in tests.items() if t.find('failure') is not None}
-          rc=int(os.environ['FOCUS_RC'])
-          def facts(raw):
-              marker='WEATHER-MATRIX-DIAG'
-              if marker not in raw:return None
-              # Strict scalar allowlist only; neither semantics text, actual region,
-              # arbitrary exception messages nor raw XML/system-out is published.
-              fields={'timeoutMs':r'20000','fresh':r'true|false','dark':r'true|false','fontScale':r'1\.0|2\.0',
-                      'expectedRegional':r'true|false','pilotEnabled':r'true|false',
-                      'regionNullBefore':r'true|false','regionNullAfterTimeout':r'true|false|unavailable',
-                      'loadEntered':r'[0-9]{1,6}','loadReturned':r'[0-9]{1,6}','writes':r'[0-9]{1,6}',
-                      'treeAfterTimeout':r'available|unavailable'}
-              counts=('nodes','nowSelected','hero','nowHeading','loading','error','location','choosePlace','expected','current','ordinaryStatus','ordinaryHint','pilotHint','otherRegionHint','pilotFetch')
-              fields.update({key:r'[0-9]{1,6}' for key in counts})
-              fragment=raw.split(marker,1)[1][:2500].splitlines()[0]
+          mapcls='ru.dikora.app.ui.BundledLayersAttachedSourceUiTest'
+          trkcls='ru.dikora.app.ui.screens.TrackRecordingPanelTest'
+          wcls='ru.dikora.app.ui.WeatherHeadlessScreenMatrixTest'
+          mapnames={'layersReportsAttachedAnadyrInsteadOfParentCatalogPrompt'}
+          trknames={'oneFixSurvivesStopAndOffersExport','inaccurateFixDoesNotCreateAFile','pauseCancelsPendingGpsAndResumeRequiresNewClick','cachedFirstFixDoesNotCreateFile','permissionRevokedWhileFixPendingDoesNotCreateFile','refreshKeepsSelectedIdentityAndDeleteRequiresConfirmation','refreshThatCompletesBeforeTheSiblingReadKeepsDeleteFeedback','fileDisappearanceInTheCurrentInventoryStillShowsMissingMessage','obsoleteReadCanFinishAfterNewSelectionWithoutAStaleMissingMessage'}
+          wnames={'freshLight100','freshLight200','freshDark100','freshDark200','missingLight100','missingLight200','missingDark100','missingDark200'}
+          known_cases={(mapcls,n) for n in mapnames}|{(trkcls,n) for n in trknames}|{(wcls,n) for n in wnames}
+          aliases={(mapcls,'layersReportsAttachedAnadyrInsteadOfParentCatalogPrompt'):'map-attached',
+                   (trkcls,'permissionRevokedWhileFixPendingDoesNotCreateFile'):'track-pending-permission',
+                   (wcls,'missingLight200'):'weather-missing-light-200'}
+          known_skip={('ru.dikora.app.data.ai.RealQwenInferenceTest','testRealQwenInferenceExecutionOrBlocked')}
+          class_re=r'(?:ru\.dikora|dalveter\.ai\.engine|dalveter\.intelligence)\.[A-Za-z0-9_$.]{1,180}'
+          policy='POLICY\tbaselineForkEvery=32\tforkEvery=16\tmaxParallelForks=1\tminHeap=64m\tmaxHeap=512m\tignoreFailures=false\tfailFast=false\tfilters=0\tdryRun=false\tdebug=false'
+          def require(ok,msg):
+              if not ok:sys.exit(msg)
+          def info_digest(value):
+              return hashlib.sha256(json.dumps(value,ensure_ascii=False,separators=(',',':')).encode('utf-8')).hexdigest()
+          def scalar_fields(fragment,fields):
+              # Fixed scalar value allowlist; never print raw XML or arbitrary semantics text.
               found={}
               for key,pat in fields.items():
-                  m=re.search(r'(?<![A-Za-z0-9_])'+key+r'=('+pat+r')(?=\s|$)',fragment)
+                  m=re.search(r'(?<![A-Za-z0-9_])'+re.escape(key)+r'=('+pat+r')(?=\s|$)',fragment)
                   if m:found[key]=m[1]
-              mandatory=set(fields)-set(counts)
-              completeness=mandatory<=found.keys() and (found.get('treeAfterTimeout')=='unavailable' or set(counts)<=found.keys())
-              return found,completeness
-          lines=[f'WEATHER_MATRIX_DIAGNOSTIC {len(tests)} exact cases / {len(tests)-len(failures)} PASS / {len(failures)} FAIL / rc={rc}; full acceptance NOT_RUN.']
-          marker_complete=set()
-          for name,node in sorted(failures.items()):
-              reason=node.get('message') or ''
-              typ=node.get('type') or ''
-              if not re.fullmatch(r'[A-Za-z][A-Za-z0-9_$.]{1,120}',typ):typ='other'
-              text=node.text or ''
-              frames=[]
+              return found
+          def map_marker(raw):
+              marker='DV_BUNDLED_LAYERS_ATTACHED_SOURCE_V2 outcome=BLOCKED'
+              if marker not in raw:return None
+              numeric=('list_count','toolbar_count','dialog_heading_count','overview_count','offer_count','preview_title_count','opening_count','unavailable_count','return_count','all_map_views','attached_map_views','visible_map_views','renderer_layers')
+              switches=('cache_pinned','file_size','bounds','zoom','latitude','longitude')
+              fields={'phase':r'CLEAN_FIXTURE|STARTER_OVERVIEW|SELECT_SAMPLE_ACTION|ATTACHED_BEFORE|LAYERS_DIALOG_ACTION|CURRENT_SOURCE_ROW|ATTACHED_AFTER|NO_CONSENT_OR_IMPORT_CHANGE',
+                      'checkpoint':r'LIST_WAIT|LIST_SCROLL|WAIT_ATTACHMENT|TOOLBAR_DISPLAY|DIALOG_AND_CACHE|ATTACHMENT_FINAL',
+                      'cause_type':r'[A-Za-z][A-Za-z0-9_$]{0,80}',
+                      'reason':r'VIEW_COUNT|LAYER_COUNT|LAYER_HIDDEN|STORE_TYPE|NO_POSITION|METADATA_OR_CAMERA|ATTACHED',
+                      'attachment_probe':r'unavailable_[A-Za-z0-9_$]{1,60}'}
+              fields.update({key:r'[0-9]{1,6}|unavailable_[A-Za-z0-9_$]{1,60}' for key in numeric})
+              fields.update({key:r'[01]|unavailable_[A-Za-z0-9_$]{1,60}' for key in switches})
+              fragment=raw.split(marker,1)[1][:2500].splitlines()
+              out=scalar_fields(fragment[0] if fragment else '',fields)
+              return 'MAP_FIXTURE '+' '.join(key+'='+value for key,value in out.items()) if 'phase' in out else 'MAP_FIXTURE marker_incomplete'
+          def weather_marker(raw):
+              marker='WEATHER-MATRIX-DIAG'
+              if marker not in raw:return None
+              fields={'timeoutMs':r'20000','fresh':r'true|false','dark':r'true|false','fontScale':r'1\.0|2\.0','expectedRegional':r'true|false','pilotEnabled':r'true|false',
+                      'regionNullBefore':r'true|false','regionNullAfterTimeout':r'true|false|unavailable','loadEntered':r'[0-9]{1,6}',
+                      'loadReturned':r'[0-9]{1,6}','writes':r'[0-9]{1,6}','treeAfterTimeout':r'available|unavailable'}
+              counts=('nodes','nowSelected','hero','nowHeading','loading','error','location','choosePlace','expected','current','ordinaryStatus','ordinaryHint','pilotHint','otherRegionHint','pilotFetch')
+              mandatory=set(fields);fields.update({key:r'[0-9]{1,6}' for key in counts})
+              fragment=raw.split(marker,1)[1][:2500].splitlines()
+              out=scalar_fields(fragment[0] if fragment else '',fields)
+              complete=mandatory<=out.keys() and (out.get('treeAfterTimeout')=='unavailable' or set(counts)<=out.keys())
+              return 'WEATHER-MATRIX-DIAG '+' '.join(key+'='+value for key,value in out.items())+' complete='+str(complete).lower()
+          def track_marker(line):
+              m=re.fullmatch(r'TRACK-RECORDER-DIAG (request-entry|resumed-pending-fix) main=(true|false)',line)
+              return (m[1],m[2]) if m else None
+          tests={};xml_suites={};markers=[];track_counts=collections.Counter()
+          xml_paths=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          print('FORK16_XML_INVENTORY suite_files='+str(len(xml_paths)))
+          require(len(xml_paths)==387,'Expected exactly 387 suite XML files')
+          total_xml=0
+          for p in xml_paths:
+              size=p.stat().st_size;total_xml+=size
+              require(size<=8_000_000 and total_xml<=160_000_000,'Diagnostic XML size cap')
+              root=ET.parse(p).getroot()
+              suite=root.get('name') or ''
+              require(re.fullmatch(class_re,suite) and suite not in xml_suites,'Unexpected or duplicate full-suite class')
+              rawts=root.get('timestamp') or ''
+              try:ts=dt.datetime.fromisoformat(rawts.replace('Z','+00:00'));ts=ts if ts.tzinfo else ts.replace(tzinfo=dt.timezone.utc)
+              except ValueError:ts=None
+              xml_suites[suite]=ts
+              for t in root.iter('testcase'):
+                  cls,name=t.get('classname'),t.get('name')
+                  require(cls==suite and isinstance(name,str) and 1<=len(name)<=512 and not any(ord(c)<32 for c in name),'Invalid case ID shape')
+                  key=(cls,name);require(key not in tests,'Duplicate exact case')
+                  tests[key]=t
+              if suite in (mapcls,trkcls,wcls):
+                  for tag in ('system-out','system-err'):
+                      data=(root.findtext(tag) or '')[:1_000_000]
+                      for line in data.splitlines():
+                          if suite==mapcls:
+                              marker=map_marker(line)
+                              if marker:markers.append(marker)
+                          elif suite==wcls:
+                              marker=weather_marker(line)
+                              if marker:markers.append(marker)
+                          else:
+                              marker=track_marker(line)
+                              if marker:track_counts[marker]+=1
+          rc=int(os.environ['FOCUS_RC'])
+          skipped={k for k,t in tests.items() if t.find('skipped') is not None}
+          failures={k:(t.find('failure') if t.find('failure') is not None else t.find('error')) for k,t in tests.items() if t.find('failure') is not None or t.find('error') is not None}
+          require(len(tests)==2242 and len(xml_suites)==387 and known_cases<=tests.keys(),'Missing full regression case/class evidence')
+          require(skipped==known_skip,'Known one Qwen skip required; unexpected or missing skip')
+          require(not skipped.intersection(failures),'Conflicting failure/skip status')
+          case_ids_sha=info_digest(sorted(tests))
+          lines=[f'FORK16_DIAGNOSTIC {len(tests)} exact cases / {len(tests)-len(failures)-len(skipped)} PASS / {len(failures)} FAIL / {len(skipped)} SKIP / classes={len(xml_suites)} rc={rc}; native/APK/Lint NOT_RUN.',
+                 'Sorted complete case-ID canonical JSON sha256='+case_ids_sha+' (full raw ID list not published; prior fork32 receipt did not record this digest).',
+                 'Hypothesis: shorten only reused test-process class lifetime from 32 to 16. All source and test bytes unchanged; one run cannot prove causal interference.',
+                 'Known Qwen skip exactly one; diagnostic marker cases present 18/18.']
+          prefixes=('ru.dikora.app.','android.view.','android.widget.','androidx.compose.ui.','androidx.compose.runtime.','kotlinx.coroutines.','org.robolectric.','java.lang.','org.junit.')
+          for key,node in sorted(failures.items())[:12]:
+              cls,name=key;reason=node.get('message') or '';typ=node.get('type') or ''
+              if not re.fullmatch(r'[A-Za-z][A-Za-z0-9_$.]{1,140}',typ):typ='other'
+              # No arbitrary case name/raw assertion message; hash exact pair and reason.
+              lines.append(f'FAIL case_id_sha256={info_digest(key)} diagnostic_alias={aliases.get(key,"other")} class={cls} failure_type={typ} reason_sha256={hashlib.sha256(reason.encode()).hexdigest()}')
+              text=node.text or '';frames=[]
               for m in re.finditer(r'(?m)^\s*at\s+([A-Za-z0-9_$.]+)\(([A-Za-z0-9_$.]+:\d{1,6})\)\s*$',text):
                   fun,file=m.groups()
-                  if fun.startswith((cls+'.',cls+'$','androidx.compose.ui.test.','java.lang.','org.junit.')):frames.append(fun+'('+file+')')
-              frame=next((x for x in frames if x.startswith((cls+'.',cls+'$'))),'fixture frame absent')
-              lines.append(f'{name} failure_type={typ} reason_digest_sha256={hashlib.sha256(reason.encode()).hexdigest()} fixture_frame={frame[:220]}')
-              marker=facts(reason)
-              if marker is not None:
-                  found,complete=marker
-                  lines.append('WEATHER-MATRIX-DIAG '+name+' '+' '.join(key+'='+value for key,value in found.items())+' complete='+str(complete).lower())
-                  if complete:marker_complete.add(name)
-              else:lines.append('WEATHER-MATRIX-DIAG '+name+' marker_absent')
-              causes=set(re.findall(r'(?m)^\s*Caused by:\s+([A-Za-z][A-Za-z0-9_$.]{1,120})',text))
-              if causes:lines.append('Cause types only: '+','.join(sorted(causes)[:6]))
-              lines.extend('  at '+x[:220] for x in frames[:6])
+                  if fun.startswith(prefixes):frames.append(fun+'('+file+')')
+              fixture=next((x for x in frames if x.startswith((cls+'.',cls+'$'))),'fixture frame absent')
+              app=next((x for x in frames if x.startswith('ru.dikora.app.') and not x.startswith((cls+'.',cls+'$'))),'app frame absent')
+              android=next((x for x in frames if x.startswith(('android.view.','android.widget.'))),'android frame absent')
+              coroutine=next((x for x in frames if x.startswith(('kotlinx.coroutines.','androidx.compose.runtime.'))),'coroutine frame absent')
+              lines.extend(['  fixture_frame='+fixture[:250],'  app_frame='+app[:250],'  android_frame='+android[:250],'  coroutine_frame='+coroutine[:250]])
+              causes=set(re.findall(r'(?m)^\s*Caused by:\s+([A-Za-z][A-Za-z0-9_$.]{1,140})',text))
+              if causes:lines.append('  cause_types='+','.join(sorted(causes)[:6]))
+              if cls==mapcls:
+                  value=map_marker(reason)
+                  markers.append(value or 'MAP_FIXTURE marker_absent')
+              if cls==wcls:
+                  value=weather_marker(reason)
+                  markers.append(value or 'WEATHER-MATRIX-DIAG marker_absent')
+          if len(failures)>12:lines.append('Additional failure detail omitted: '+str(len(failures)-12))
+          # Exact class starts; do not infer worker identity from XML timestamps.
+          order_path=Path(os.environ['RUNNER_TEMP'])/'full-suite-order.tsv'
+          require(order_path.is_file() and order_path.stat().st_size<=3_000_000,'Class-order trace missing or oversize')
+          trace=order_path.read_text(encoding='ascii').splitlines()
+          require(trace.count(policy)==1 and sum(x.startswith('POLICY\t') for x in trace)==1,'Expected effective forkEvery16 policy not recorded')
+          starts=[]
+          for line in trace:
+              if line==policy:continue
+              m=re.fullmatch(r'B\t(\d{1,8})\t('+class_re+r')\t([0-9]{1,5}|unknown)',line)
+              require(m is not None,'Malformed class order trace')
+              starts.append((int(m[1]),m[2],m[3]))
+          starts.sort()
+          require(len(starts)==387 and [i for i,_,_ in starts]==list(range(1,388)) and len({n for _,n,_ in starts})==387 and {n for _,n,_ in starts}==set(xml_suites),'Class order inventory mismatch')
+          worker_counts=collections.Counter(w for _,_,w in starts if w!='unknown')
+          unknown=sum(w=='unknown' for _,_,w in starts)
+          require(not worker_counts or max(worker_counts.values())<=16,'Observed executor exceeded forkEvery16')
+          lines.append(f'CLASS_ORDER count={len(starts)} trace_sha256={info_digest(starts)} known_executors={len(worker_counts)} unknown_worker_classes={unknown} max_known_classes_per_executor={max(worker_counts.values(),default=0)} timestamped={sum(t is not None for t in xml_suites.values())}')
+          for target,label in ((mapcls,'map'),(trkcls,'track'),(wcls,'weather')):
+              idx,worker=next((i,w) for i,n,w in starts if n==target)
+              same=[n for i,n,w in starts if i<idx and w==worker] if worker!='unknown' else []
+              prior=[n for i,n,w in starts if i<idx]
+              lines.append(f'CLASS_ORDER {label} seq={idx} executor={worker} preceding_same_executor={same[-10:]} preceding_global={prior[-6:]}; unknown worker means no fork inference.')
+              stamp=xml_suites[target]
+              if stamp is None:
+                  lines.append('XML_ORDER '+label+' timestamp unavailable')
+              else:
+                  earlier=sorted(((v,k) for k,v in xml_suites.items() if v is not None and v<stamp),key=lambda q:(q[0],q[1]))
+                  ties=sum(v==stamp and k!=target for k,v in xml_suites.items())
+                  lines.append(f'XML_ORDER {label} earlier_strict={[k for _,k in earlier[-6:]]} equal_timestamp_count={ties}; timestamps do not prove same executor.')
+          for stage in ('request-entry','resumed-pending-fix'):
+              lines.append(f'TRACK-RECORDER-DIAG {stage} main=true count={track_counts[(stage,"true")]} main=false count={track_counts[(stage,"false")]}')
+          unique_markers=list(dict.fromkeys(markers))
+          lines.append(f'Map/Weather marker count={len(unique_markers)} (zero expected when both pass).')
+          lines.extend(unique_markers[:16])
           for line in lines:print(line)
           with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:print('\n'.join(lines),file=f)
           if failures:
-              raw=(Path(os.environ['RUNNER_TEMP'])/'weather-matrix-raw.log').read_text(errors='replace')
-              if rc==0 or re.findall(r'^> Task (\S+) FAILED$',raw,re.M)!=[':app:testDebugUnitTest']:
-                  sys.exit('Failure not isolated to exact test task')
-              if set(failures)!={'missingLight200'} or 'missingLight200' not in marker_complete:
-                  sys.exit('Unexpected or insufficiently diagnosed Weather failure; candidate held')
-              sys.exit('Weather isolated failure reproduced with allowlisted post-timeout observations; full acceptance not established')
-          if rc:sys.exit('Gradle nonzero despite passing all eight XML cases')
-          print('All eight isolated Weather matrix cases passed with unchanged deadline/predicate; full-suite race remains unproven, not broad GREEN.')
+              p=Path(os.environ['RUNNER_TEMP'])/'fork16-regression.log'
+              require(p.is_file() and p.stat().st_size<=120_000_000,'Gradle failure log missing/oversize')
+              raw=p.read_text(errors='replace')
+              require(rc!=0 and re.findall(r'^> Task (\S+) FAILED$',raw,re.M)==[':app:testDebugUnitTest'],'Failure not isolated to exact test task')
+              sys.exit('FORK16_DIAGNOSTIC_FAILURE: full test failure observed; candidate held; no root-cause claim')
+          require(rc==0,'Gradle nonzero despite passing all 2242 XML cases')
+          require(all(track_counts[(stage,'true')]>=1 and track_counts[(stage,'false')]==0 for stage in ('request-entry','resumed-pending-fix')),'Passing tests but expected track diagnostic markers incomplete')
+          print('FORK16_DIAGNOSTIC_PASS: this exact run passed under shorter process lifetime; no root-cause or broad/release acceptance claim; native/APK/Lint NOT_RUN.')
           PY
