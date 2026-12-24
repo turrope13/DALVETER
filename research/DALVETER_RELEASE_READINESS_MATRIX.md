@@ -1,15 +1,15 @@
 # DALVETER RELEASE READINESS MATRIX (ЭТАП010 §5)
 
-Сформировано: 2026-12-23 · candidate `7c7496185` (эталон `668aa7c30` = 2188/0, lint 0/33, shots 12/12).
+Сформировано: 2026-12-23 · обновлено 2026-12-24 (ЭТАП018) · candidate `a841f4233` (зелёный `c4d4211eb` = 2210/0, lint 0/33; скриншоты для новых функций NOT_RUN).
 Статусы: VERIFIED / IMPLEMENTED / PARTIAL / BLOCKED / NOT_RUN / NOT_IMPLEMENTED. Проценты готовности не выдумываются.
 Android-проверки без устройства помечены NOT_RUN; host ≠ Android (§6 ЭТАП010).
 
 | # | Модуль | Реализовано | Недостающие/дефекты | Тесты (CI 2188/0) | Визуал | Статус | Блокеры |
 |---|---|---|---|---|---|---|---|
 | 1. Главный экран | Hero, статусы GPS/данных, quick actions (7), погодный preview, drawer, timeline, offline shortcuts | Персонализация виджетов ограничена (toolsExpanded) | HomeMeasuredGeometry, HomeMyPlans, HomeOffline, PremiumHomeStatus, LayoutMatrix 320dp×100/150/200% | home/home-night ✓ shots | VERIFIED | — |
-| 2. Карты | PlacesScreen: карта+список, поиск поселений, детали (sheet), swipe-delete | Рельеф/3D-профиль, выбор слоёв UI | MapSettlementSearch, OfflineMapSourceRetry, DikoraBottomSheet, SwipeCommit | places ✓ | PARTIAL | UI слоёв/слои-панель (§9) |
+| 2. Карты | PlacesScreen: карта+список, поиск, детали, swipe-delete; Map Measure (линейка: точки/сегменты/сумма/undo/сброс, замкнутый контур — площадь+периметр OfflineGeodesy, antimeridian-wrap) | Рельеф/3D-профиль, выбор слоёв UI; скриншоты measure NOT_RUN | MapSettlementSearch, OfflineMapSourceRetry, OfflineGeodesyTest (area/wrap), MeasureChain | places ✓ (новые shots NOT_RUN) | PARTIAL | §26 скриншоты measure; UI слоёв (§9) |
 | 3. Офлайн-карты | Offline-центр, bundled layers, загрузка областей, размеры данных | Управление загруженными областями (удаление пообластно) | BundledLayers, OfflineOverviewPager | — | PARTIAL | — |
-| 4. GPS | Permission flow, провайдер-статус (home status row), FieldDevice | Восстановление после потери фикса — сценарийный тест не выполнен | PlacesScreen permission tests | home-status ✓ | PARTIAL | Android-сценарий потери GPS NOT_RUN |
+| 4. GPS | Permission flow, статус home, FieldDevice; fix-readout (точность/высота/скорость/курс с presence-проверками, без нулей-заглушек) | Восстановление после потери фикса — сценарийный тест не выполнен | PlacesScreen permission tests | home-status ✓ | PARTIAL | Android-сценарий потери GPS NOT_RUN |
 | 5. Треки | Запись трека (TrackRecordingViewModel), пауза/стоп, GPX-экспорт | Восстановление записи после перезапуска — тест? | часть в GPX/Gear suites | — | PARTIAL | Recovery-сценарий NOT_RUN |
 | 6. Маршруты | Route engine, расчёт, GPX export cancellation (в очереди интеграции) | Интеграция route-navigation-worker ветки (P0/P1 очередь) | GPX cancel tests | — | PARTIAL | Интеграция из очереди §3 |
 | 7. Планировщик | Планы, календарь, чек-листы, восстановление черновиков | — | PlannerChecklistCreationRestore, PlannerDraftRestoration, PlannerCreationRetry | planner-compact ✓ | VERIFIED | — |
@@ -21,11 +21,11 @@ Android-проверки без устройства помечены NOT_RUN; h
 | 13. Туризм | Маршруты, походы, экспедиционные сценарии (частично) | Расчёт ресурсов полный | часть Planner/Gear | — | PARTIAL | — |
 | 14. Грибы | Энциклопедия определителя, предупреждения о двойниках | Геометки/избранное наблюдений | Knowledge suites | encyclopedia ✓ | PARTIAL | — |
 | 15. Энциклопедия | Категории, поиск, фильтры, offline knowledge (smoke расширен §3) | История просмотров, связанные материалы | KnowledgeQueueRecovery + §3 offline smoke | encyclopedia ✓ | VERIFIED | — |
-| 16. Погода | Прогноз, gap-логика (STALE/INVALID), home preview | Почасовой интерактив, графики | WeatherHeadless (flaky #1), OfflineAstronomyDateMode | weather ✓ | PARTIAL | FLAKY: WeatherHeadless missingLight100 |
-| 17. Астрономия | Восход/закат, фазы Луны (offline astronomy) | Полярные условия — проверка NOT_RUN | OfflineAstronomyPanel, OfflineAstronomyDateMode | — | IMPLEMENTED | — |
+| 16. Погода | Прогноз, gap-логика, home preview; TemperatureChart (разрывы при пропусках, TalkBack), WindIndicatorCard (from-direction, порывы, missing-data) | Почасовой интерактив; скриншоты графиков NOT_RUN | WeatherHeadless (flaky #1), OfflineAstronomyDateMode | weather ✓ (chart/wind shots NOT_RUN) | PARTIAL | FLAKY: WeatherHeadless missingLight100; §26 shots |
+| 17. Астрономия | Восход/закат, сумерки, фазы Луны (offline); SolarCycleScale (день/сумерки/ночь+маркер now), остаток до заката; FieldMode «Световой день» | Полярные условия — проверка NOT_RUN; скриншоты NOT_RUN | OfflineAstronomyPanel, OfflineAstronomyDateMode | — | IMPLEMENTED | Android/visual NOT_RUN |
 | 18. Компас | FieldMode compass | Точность/калибровка на устройстве NOT_RUN | нет отдельных | — | NOT_RUN | Android-устройство |
 | 19. Полевые инструменты | FieldBarometer/Calculators/Device/FuelRange панели | — | Field* policy tests | — | VERIFIED | — |
-| 20. Локальный ИИ | Host inference VERIFIED (Qwen2.5-0.5B, SHA, cancel/repeat/offline); app-цепочка (download/integrity/JNI) реализована | Android runtime инференс NOT_RUN (нет устройства); потоковая выдача в приложении NOT_RUN | RealQwenInferenceTest (BLOCKED→skip), AiModelFileIntegrity, AiModelDownloadAdmission | — | PARTIAL | Android-устройство/эмулятор arm64 |
+| 20. Локальный ИИ | Host inference VERIFIED (Qwen2.5-0.5B, SHA, cancel/repeat/offline); app-цепочка (download/integrity/JNI) реализована; прогресс импорта GGUF (onProgress %/МБ) | Android runtime инференс NOT_RUN (нет устройства); потоковая выдача в приложении NOT_RUN | RealQwenInferenceTest (BLOCKED→skip), AiModelFileIntegrity, AiModelDownloadAdmission | — | PARTIAL | Android-устройство/эмулятор arm64 |
 | 21. Intelligence | Приоритеты §8 изолированными классами; context policy | Сценарии брифинга/помощника в UI NOT_DONE | AiProviderArchitecture suites | — | PARTIAL | §8 интеграция |
 | 22. Безопасность | P0 token incident закрыт; security workflow, canary, job split; input hardening в очереди | — | SecurityIncidentReview + CI gates | — | VERIFIED | — |
 | 23. Резервное копирование | BackupExportDestination/Interrupted/Preview/Validation тесты; dot-restore fix в очереди (P0) | Автобэкап по расписанию | 4+ Backup suites | — | VERIFIED | — |
