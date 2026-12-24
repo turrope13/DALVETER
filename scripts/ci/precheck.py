@@ -55,6 +55,28 @@ KNOWN_MISTAKES = [
 ]
 
 
+try:
+    import tree_sitter  # type: ignore
+    import tree_sitter_kotlin  # type: ignore
+
+    _TS_LANG = tree_sitter.Language(tree_sitter_kotlin.language())
+    _TS_PARSER = tree_sitter.Parser(_TS_LANG)
+except Exception:  # optional dependency
+    _TS_PARSER = None
+
+# Compose-scope heuristics (tree-sitter AST): heuristics, NOT a type checker (§5).
+_COMPOSABLE_ANNS = {"Composable", "androidx.compose.runtime.Composable"}
+_STATE_DELEGATES = {"remember", "mutableStateOf", "mutableIntStateOf", "mutableStateListOf"}
+_COMPOSABLE_CALL_HINTS = {"remember", "mutableStateOf", "mutableIntStateOf", "derivedStateOf", "LaunchedEffect", "rememberCoroutineScope"}
+# Canonical Compose components: calling them from a plain function is always a compile error (§5).
+_HARD_COMPOSABLE = {
+    "Text", "Row", "Column", "Box", "Spacer", "Icon", "Surface", "Card", "Button",
+    "TextButton", "OutlinedButton", "IconButton", "Image", "Canvas", "LazyColumn",
+    "LazyRow", "AlertDialog", "Divider", "HorizontalDivider", "TextField",
+    "OutlinedTextField", "BasicTextField", "Scaffold", "TopAppBar", "FloatingActionButton",
+}
+
+
 def check_known_mistakes(files: list[str]) -> None:
     for f in files:
         if not f.endswith((".kt", ".kts")):
@@ -266,6 +288,211 @@ def check_gradle_flags(files: list[str]) -> None:
 args_staged_flag = False
 
 
+def _ts_parse(path: str):
+    if _TS_PARSER is None:
+        return None
+    full = os.path.join(REPO_ROOT, path)
+    try:
+        with open(full, "rb") as fh:
+            data = fh.read()
+        # tree-sitter-kotlin grammar requires `catch` on the same line as the
+        # closing brace of try/…; join continuation lines in the parse COPY only.
+        data = re.sub(rb"\n(\s*)catch \(", b" catch (", data)
+        return _TS_PARSER.parse(data)
+    except OSError:
+        return None
+
+
+def _is_composable_annotated(fn) -> bool:
+    mods = next((c for c in fn.children if c.type == "modifiers"), None)
+    if mods is None:
+        return False
+    for ann in mods.children:
+        if ann.type != "annotation":
+            continue
+        text = ann.text.decode("utf-8", "replace") if ann.text else ""
+        if any(a in text for a in _COMPOSABLE_ANNS):
+            return True
+    return False
+
+
+def _collect_call_names(node, out: set) -> None:
+    if node.type == "call_expression":
+        fn = next((c for c in node.children if c.type == "identifier"), None)
+        if fn is not None and fn.text:
+            out.add(fn.text.decode("utf-8", "replace"))
+    for child in node.children:
+        _collect_call_names(child, out)
+
+
+def _walk(node):
+    for child in node.children:
+        yield child
+        yield from _walk(child)
+
+
+def check_compose_scope(files: list[str]) -> None:
+    """Heuristic AST checks for the defect classes that burned CI runs #135/#136:
+    orphaned @Composable annotations, composable calls in plain functions,
+    duplicate signatures, and remember-state referenced from another function.
+    NOT a type checker; does not replace compilation (§5)."""
+    if _TS_PARSER is None:
+        warnings.append("tree-sitter-kotlin not installed — compose-scope checks skipped")
+        return
+    for path in files:
+        if not path.endswith(".kt"):
+            continue
+        tree = _ts_parse(path)
+        if tree is None:
+            continue
+        if tree.root_node.has_error:
+            failures.append(f"{path}: kotlin AST parse error (tree-sitter)")
+            continue
+        fns = []
+        for node in tree.root_node.children:
+            if node.type != "function_declaration":
+                continue
+            ident = node.child_by_field_name("name")
+            if ident is not None and ident.text:
+                fns.append((node, ident.text.decode("utf-8", "replace")))
+        composable_fns = {name for node, name in fns if _is_composable_annotated(node)}
+        plain_fns = [(node, name) for node, name in fns if name not in composable_fns]
+        # Imported and file-declared types are constructors/classes, not composable calls.
+        classish = set()
+        for node in tree.root_node.children:
+            if node.type == "import" and node.text:
+                classish.add(node.text.decode("utf-8", "replace").rsplit(".", 1)[-1])
+            if node.type in ("class_declaration", "object_declaration", "enum_class", "interface") and node.text:
+                head = node.text.decode("utf-8", "replace").split()
+                if len(head) > 1:
+                    classish.add(head[1])
+            if node.type == "property_declaration":
+                pass
+        for node, _name in fns:
+            for sub in _walk(node):
+                if sub.type in ("class_declaration", "object_declaration") and sub.text:
+                    head = sub.text.decode("utf-8", "replace").split()
+                    if len(head) > 1:
+                        classish.add(head[1])
+        seen = {}
+        for node, name in fns:
+            params = next((c for c in node.children if c.type == "function_value_parameters"), None)
+            count = sum(1 for c in params.children if c.type == "parameter") if params is not None else 0
+            key = (name, count)
+            if key in seen:
+                failures.append(
+                    f"{path}:{node.start_point[0] + 1}: duplicate fun signature '{name}' "
+                    f"({count} params) — also at line {seen[key]}"
+                )
+            else:
+                seen[key] = node.start_point[0] + 1
+        for node, name in plain_fns:
+            body = next((c for c in node.children if c.type == "function_body"), None)
+            if body is None:
+                continue
+            calls = set()
+            _collect_call_names(body, calls)
+            bad = sorted(calls & composable_fns)
+            if bad:
+                failures.append(
+                    f"{path}:{node.start_point[0] + 1}: '{name}' calls @Composable {bad[:3]} "
+                    "but is not marked @Composable"
+                )
+            hard = sorted(calls & _HARD_COMPOSABLE)
+            if hard:
+                failures.append(
+                    f"{path}:{node.start_point[0] + 1}: '{name}' calls Compose {hard[:3]} "
+                    "but is not marked @Composable (would fail compilation)"
+                )
+                continue
+            compose_style = {
+                c for c in calls
+                if c in _COMPOSABLE_CALL_HINTS or (c[:1].isupper() and c not in classish)
+            }
+            if compose_style and not bad:
+                warnings.append(
+                    f"{path}:{node.start_point[0] + 1}: '{name}' looks composable "
+                    f"({sorted(compose_style)[:3]}) but has no @Composable — verify binding"
+                )
+        for node, name in fns:
+            if name not in composable_fns:
+                continue
+            body = next((c for c in node.children if c.type == "function_body"), None)
+            if body is None:
+                continue
+            calls = set()
+            _collect_call_names(body, calls)
+            nav_bases = {
+                n.text.decode("utf-8", "replace")
+                for n in _walk(body)
+                if n.type == "identifier" and n.text and n.text[:1].isupper()
+            }
+            compose_style = (calls & _COMPOSABLE_CALL_HINTS) | {
+                c for c in calls if c[:1].isupper()
+            } | nav_bases
+            if not compose_style:
+                warnings.append(
+                    f"{path}:{node.start_point[0] + 1}: @Composable '{name}' contains no "
+                    "composable-style calls — possibly an orphaned annotation"
+                )
+        state_owner = {}
+        for node, name in fns:
+            for prop in _walk(node):
+                if prop.type != "property_declaration":
+                    continue
+                deleg = next((c for c in prop.children if c.type == "property_delegate"), None)
+                if deleg is None or deleg.text is None:
+                    continue
+                dtext = deleg.text.decode("utf-8", "replace")
+                if not any(d in dtext for d in _STATE_DELEGATES):
+                    continue
+                vdecl = next((c for c in prop.children if c.type == "variable_declaration"), None)
+                if vdecl is None or vdecl.text is None:
+                    continue
+                state_owner[vdecl.text.decode("utf-8", "replace").strip()] = name
+        if state_owner:
+            for node, name in plain_fns:
+                body = next((c for c in node.children if c.type == "function_body"), None)
+                if body is None:
+                    continue
+                # Local names (parameters, local var/val) shadow foreign state — not leaks.
+                params = next((c for c in node.children if c.type == "function_value_parameters"), None)
+                locals_ = set()
+                if params is not None:
+                    for ident in _walk(params):
+                        if ident.type == "identifier" and ident.text:
+                            locals_.add(ident.text.decode("utf-8", "replace"))
+                for sub in _walk(body):
+                    if sub.type == "property_declaration":
+                        for vd in _walk(sub):
+                            if vd.type == "variable_declaration" and vd.text:
+                                locals_.add(vd.text.decode("utf-8", "replace").strip())
+                    if sub.type == "catch_parameter" and sub.text:
+                        locals_.add(sub.text.decode("utf-8", "replace").split(":")[0].strip())
+                refs = set()
+                for n in _walk(body):
+                    if n.type != "identifier" or not n.text:
+                        continue
+                    # Member access (error.message, from.latitude) — base only, skip the member.
+                    parent = n.parent
+                    if parent is not None and parent.type == "navigation_expression":
+                        first_ident = next(
+                            (c for c in parent.children if c.type == "identifier"), None
+                        )
+                        if first_ident is not n:
+                            continue
+                    refs.add(n.text.decode("utf-8", "replace"))
+                leaked = sorted(
+                    r for r in refs & set(state_owner)
+                    if state_owner[r] != name and r not in locals_
+                )
+                if leaked:
+                    failures.append(
+                        f"{path}:{node.start_point[0] + 1}: '{name}' references remember-state "
+                        f"{leaked[:3]} declared in '{state_owner[leaked[0]]}' — scope leak (pass as parameter)"
+                    )
+
+
 def main() -> int:
     global args_staged_flag
     parser = argparse.ArgumentParser(description="DALVETER pre-push checker")
@@ -292,6 +519,7 @@ def main() -> int:
     check_resource_refs(files)
     check_gradle_flags(files)
     check_known_mistakes(files)
+    check_compose_scope(files)
 
     for w in warnings:
         print(f"WARN  {w}")
