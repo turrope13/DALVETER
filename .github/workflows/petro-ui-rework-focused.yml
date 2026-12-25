@@ -15,7 +15,7 @@ jobs:
       github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
       github.ref == 'refs/heads/petro/ui-glass-20261225' &&
       github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
-      github.event.before == '6030e86c8425deb9e37e7a414af01dc3c90fe25d' && github.event.after == github.sha &&
+      github.event.before == 'e727fc33ef9bc914037f119700adaea8877de11d' && github.event.after == github.sha &&
       github.event.head_commit.id == github.sha && github.event.forced == false &&
       github.event.deleted == false && github.event.created == false &&
       startsWith(github.event.head_commit.message, '[qa-ui-rework-focused]')
@@ -23,10 +23,10 @@ jobs:
     timeout-minutes: 45
     env:
       BASE: c70e7849f4b128fec20eae84b1bf3c39779ce222
-      SOURCE: 6030e86c8425deb9e37e7a414af01dc3c90fe25d
-      PREVIOUS_GOOD: 6708f9b305d29129ebbc0159111df758c4e75205
-      PREVIOUS_GOOD_TREE: e28c2db11a6f2bd88d0e5ea645e9e978c864c470
-      SOURCE_TREE: 272002773cd707328097ab4f903c33955e41701e
+      SOURCE: e727fc33ef9bc914037f119700adaea8877de11d
+      PREVIOUS_GOOD: 76f4cd194dcfcaba7072b103aba77bc02c60177a
+      PREVIOUS_GOOD_TREE: 05d7b5139d5f80328f34e9b2cbe2c8fb9004a32c
+      SOURCE_TREE: fbd25b02cf956cb7cf93de63d085eecab5ef7639
       DALVETER_CI_MAVEN_MIRROR: '1'
     steps:
       - name: Checkout exact SHA without retained credentials
@@ -48,7 +48,7 @@ jobs:
           test "$(git rev-parse "$PREVIOUS_GOOD^{tree}")" = "$PREVIOUS_GOOD_TREE"
           test -z "$(git status --porcelain)"
           test "$(git diff --name-only "$SOURCE" HEAD)" = '.github/workflows/petro-ui-rework-focused.yml'
-          expected="$(printf '%s\n' 'app/src/test/java/ru/dikora/app/ui/AppearanceRootMotionUiTest.kt' 'app/src/test/java/ru/dikora/app/ui/DalveterGlassHomeCaptureTest.kt' 'app/src/test/java/ru/dikora/app/ui/DikoraBottomNavigationGlassUiTest.kt' 'app/src/test/java/ru/dikora/app/ui/theme/DalveterMotionUiTest.kt')"
+          expected="$(printf '%s\n' 'app/src/test/java/ru/dikora/app/ui/AppearanceRootMotionUiTest.kt')"
           test "$(git diff --name-only "$PREVIOUS_GOOD" "$SOURCE")" = "$expected"
           git diff --quiet "$PREVIOUS_GOOD" HEAD -- app/src/main/java app/src/main/res app/build.gradle.kts
           if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then
@@ -157,6 +157,9 @@ jobs:
                           if short=='DalveterGlassHomeCaptureTest':
                               m=re.match(r'(NAV_DOCK_ROLE_COUNT count=\d{1,2}|NAV_DOCK_(?:TARGET|LABEL)_COUNT index=[0-4] count=\d{1,2})',f.get('message',''))
                               if m:print('DOCK_DIAG',m.group(1))
+                          if short=='AppearanceRootMotionUiTest':
+                              m=re.fullmatch(r'Back must restore Tools once; selected=\[((?:Главная|Карта|Выезд|Инструменты|Ещё|, )*)\] hubs=\{outing=(\d{1,2}), tools=(\d{1,2}), more=(\d{1,2})\}',f.get('message',''))
+                              if m:print('BACK_DIAG',m[1],m[2],m[3],m[4])
                           if short=='DalveterMotionUiTest':
                               m=re.match(r'(press|release) elapsed=(\d{1,4}) samples=\[([0-9eE+., -]{1,400})\] target=([0-9.]{1,12})',f.get('message',''))
                               if m:print('MOTION_DIAG',m[1],m[2],m[3],m[4])
