@@ -71,6 +71,13 @@ import androidx.compose.material.icons.automirrored.rounded.MenuBook
 import ru.dikora.app.data.appearance.AppearanceCardShape
 import ru.dikora.app.data.appearance.AppearanceDensity
 import ru.dikora.app.ui.theme.LocalDalveterAppearanceSettings
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.Constraints
+import kotlin.math.ceil
 
 internal enum class ControlCenterModule(val title: String, val description: String, val icon: ImageVector) {
     JOURNAL("JOURNAL", "Личный дневник выездов и событий", Icons.AutoMirrored.Rounded.EventNote),
@@ -669,18 +676,48 @@ internal fun CenterRow(title: String, value: String, detail: String?, modifier: 
     // Status text is never interactive; keep all text/warnings and only trim decorative padding.
     Column(modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = if (compact) 8.dp else 10.dp)) {
         BoxWithConstraints(Modifier.fillMaxWidth()) {
-            if (stackDikoraSection(maxWidth.value, LocalDensity.current.fontScale)) {
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(title, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
-                    Text(value, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+            val density = LocalDensity.current
+            val stacked = stackDikoraSection(maxWidth.value, density.fontScale)
+            Column(Modifier.fillMaxWidth()) {
+                if (stacked) {
+                    val widthPx = with(density) { maxWidth.roundToPx() }.coerceAtLeast(1)
+                    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        CenterCompleteText(title, MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium), widthPx)
+                        CenterCompleteText(value, MaterialTheme.typography.bodySmall, widthPx, MaterialTheme.colorScheme.primary)
+                    }
+                    if (detail != null) CenterCompleteText(detail, MaterialTheme.typography.bodySmall, widthPx,
+                        MaterialTheme.colorScheme.onSurfaceVariant, Modifier.padding(top = 4.dp))
+                } else {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(title, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
+                        Text(value, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary, modifier = Modifier.weight(1f))
+                    }
+                    if (detail != null) Text(detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
                 }
-            } else Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(title, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
-            Text(value, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary, modifier = Modifier.weight(1f))
+            }
         }
-        }
-        if (detail != null) Text(detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
     }
+}
+
+/** Respect actual paragraph extents for the existing stacked large-text layout.
+ * Measure at the exact text width after row padding, reserve a small raster margin,
+ * and set only a minimum height. Text/roles and the ordinary two-column row remain intact. */
+@Composable
+private fun CenterCompleteText(
+    text: String,
+    style: TextStyle,
+    widthPx: Int,
+    color: Color = Color.Unspecified,
+    modifier: Modifier = Modifier,
+) {
+    val density = LocalDensity.current
+    val measurer = rememberTextMeasurer()
+    val measured = measurer.measure(AnnotatedString(text), style = style,
+        constraints = Constraints(maxWidth = widthPx))
+    val lastLineBottom = if (measured.lineCount > 0) measured.getLineBottom(measured.lineCount - 1) else 0f
+    val contentHeightPx = ceil(maxOf(measured.size.height.toFloat(), measured.multiParagraph.height, lastLineBottom)).toInt()
+    val minimumHeight = with(density) { contentHeightPx.toDp() + 2.dp }
+    Text(text = text, style = style, color = color, modifier = modifier.fillMaxWidth().heightIn(min = minimumHeight))
 }
 
 @Composable

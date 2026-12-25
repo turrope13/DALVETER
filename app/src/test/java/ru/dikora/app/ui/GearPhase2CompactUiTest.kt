@@ -54,8 +54,10 @@ import kotlin.math.max
  * center-tap regressions, not physical-device or TalkBack certification.
  */
 @RunWith(RobolectricTestRunner::class)
+// Robolectric 4.16.1 overlays the method's 1f default onto a class default as "inherit".
+// Keep the class at 1f and request 2f explicitly on each accessibility case.
 @Config(sdk = [34], qualifiers = "ru-rRU-sw320dp-w320dp-h800dp-port-mdpi",
-    fontScale = 2f, application = Application::class)
+    application = Application::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class GearPhase2CompactUiTest {
     @get:Rule val compose = createComposeRule()
@@ -114,7 +116,9 @@ class GearPhase2CompactUiTest {
         }
     }
 
-    @Test fun inventoryAddAt320And200PercentFitsAndOpensEditor() {
+    @Test
+    @Config(fontScale = 2f)
+    fun inventoryAddAt320And200PercentFitsAndOpensEditor() {
         host()
         assertPrimary("dv_gear_add", "Добавить предмет", 2f, 80).performTouchInput { click(center) }
         compose.onNode(hasText("Новое снаряжение") and dialog).assertExists()
@@ -122,7 +126,9 @@ class GearPhase2CompactUiTest {
         cancelDialog("Новое снаряжение")
     }
 
-    @Test fun createKitAt320And200PercentRtlFitsAndOpensEditor() {
+    @Test
+    @Config(fontScale = 2f)
+    fun createKitAt320And200PercentRtlFitsAndOpensEditor() {
         host(direction = LayoutDirection.Rtl)
         openKits()
         assertPrimary("dv_kit_add", "Создать комплект", 2f, 80, LayoutDirection.Rtl, scroll = true)
@@ -148,7 +154,9 @@ class GearPhase2CompactUiTest {
         cancelDialog("Новый комплект")
     }
 
-    @Test fun kitActionsWrapAndOpenIndependentTargetsWithoutMutatingData() {
+    @Test
+    @Config(fontScale = 2f)
+    fun kitActionsWrapAndOpenIndependentTargetsWithoutMutatingData() {
         host(populated)
         openKits()
         // Measure the entire action group at one scroll position, not separately
@@ -185,7 +193,9 @@ class GearPhase2CompactUiTest {
         }
     }
 
-    @Test fun copyTapCreatesExactlyOneInMemoryKitWithoutChangingOriginalMembers() {
+    @Test
+    @Config(fontScale = 2f)
+    fun copyTapCreatesExactlyOneInMemoryKitWithoutChangingOriginalMembers() {
         host(populated, allowCopy = true)
         openKits()
         showKitActionArea()
@@ -207,7 +217,9 @@ class GearPhase2CompactUiTest {
         }
     }
 
-    @Test fun compactAppearanceKeepsStackedTabsAndInventoryStatusAtDoubleFont() {
+    @Test
+    @Config(fontScale = 2f)
+    fun compactAppearanceKeepsStackedTabsAndInventoryStatusAtDoubleFont() {
         host(populated, appearance = AppearanceSettings(basePalette = AppearanceBasePalette.NEUTRAL,
             cardShape = AppearanceCardShape.ROUNDED, density = AppearanceDensity.COMPACT,
             iconStyle = AppearanceIconStyle.ROUNDED))

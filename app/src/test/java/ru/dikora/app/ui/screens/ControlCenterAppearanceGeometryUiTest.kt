@@ -137,13 +137,33 @@ class ControlCenterAppearanceGeometryUiTest {
     }
 
     private fun assertTextFits(vararg labels: String) {
-        labels.forEach { label ->
+        labels.forEachIndexed { index, label ->
             val layouts = mutableListOf<TextLayoutResult>()
-            compose.onNodeWithText(label).assertIsDisplayed().performSemanticsAction(SemanticsActions.GetTextLayoutResult) {
-                action -> assertTrue(action(layouts))
-            }
-            assertEquals(2f, layouts.single().layoutInput.density.fontScale, 0f)
-            assertFalse("Read-only text must wrap rather than clip", layouts.single().hasVisualOverflow)
+            val node = compose.onNodeWithText(label).assertIsDisplayed()
+            node.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { action -> assertTrue(action(layouts)) }
+            val layout = layouts.single()
+            assertEquals(2f, layout.layoutInput.density.fontScale, 0f)
+            val lines = layout.lineCount
+            val end = if (lines > 0) layout.getLineEnd(lines - 1, visibleEnd = true) else -1
+            val ellipsized = (0 until lines).any(layout::isLineEllipsized)
+            val left = (0 until lines).minOfOrNull(layout::getLineLeft) ?: 0f
+            val right = (0 until lines).maxOfOrNull(layout::getLineRight) ?: 0f
+            val bottom = if (lines > 0) layout.getLineBottom(lines - 1) else 0f
+            // Fixed fixture index and bounded numeric geometry only; never raw text/prefs.
+            fun bounded(value: Int) = value.coerceIn(-1, 99999)
+            fun px(value: Float) = if (value.isFinite()) bounded(ceil(value).toInt()) else -1
+            val diagnostic = "DV_CENTER_LAYOUT label=$index widthPx=${bounded(layout.size.width)} heightPx=${bounded(layout.size.height)} " +
+                "paragraphWidthPx=${px(layout.multiParagraph.width)} paragraphHeightPx=${px(layout.multiParagraph.height)} " +
+                "overflowWidth=${layout.didOverflowWidth} overflowHeight=${layout.didOverflowHeight} " +
+                "lines=${bounded(lines)} lastEnd=${bounded(end)} expectedEnd=${bounded(label.length)} ellipsized=$ellipsized " +
+                "leftPx=${px(left)} rightPx=${px(right)} bottomPx=${px(bottom)}"
+            assertFalse(diagnostic, layout.hasVisualOverflow)
+            assertTrue(diagnostic, lines > 0 && !layout.multiParagraph.didExceedMaxLines && !ellipsized)
+            assertEquals(diagnostic, label.length, end)
+            val visual = node.getBoundsInRoot()
+            val full = node.getUnclippedBoundsInRoot()
+            assertEquals(diagnostic, (full.right - full.left).value, (visual.right - visual.left).value, 1f)
+            assertEquals(diagnostic, (full.bottom - full.top).value, (visual.bottom - visual.top).value, 1f)
         }
     }
 

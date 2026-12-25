@@ -84,7 +84,24 @@ class WeatherSectionRailUiTest {
         for (section in expected) {
             val tag = "dv_weather_${section.name.lowercase(java.util.Locale.ROOT)}"
             val chip = compose.onNodeWithTag(tag).performScrollTo().assertIsDisplayed().assertIsEnabled()
-                .assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp)
+            val chipNode = chip.fetchSemanticsNode()
+            val density = chipNode.layoutInfo.density
+            val chipFull = chip.getUnclippedBoundsInRoot()
+            val chipVisible = chip.getBoundsInRoot()
+            val fullWidth = (chipFull.right - chipFull.left).value
+            val fullHeight = (chipFull.bottom - chipFull.top).value
+            val visibleWidth = (chipVisible.right - chipVisible.left).value
+            val visibleHeight = (chipVisible.bottom - chipVisible.top).value
+            val touchWidth = with(density) { chipNode.touchBoundsInRoot.width.toDp().value }
+            val touchHeight = with(density) { chipNode.touchBoundsInRoot.height.toDp().value }
+            val targetDiagnostic = "DV_WEATHER_RAIL_TARGET index=${section.ordinal} fontScale=${density.fontScale} " +
+                "fullW=$fullWidth fullH=$fullHeight visibleW=$visibleWidth visibleH=$visibleHeight " +
+                "touchW=$touchWidth touchH=$touchHeight"
+            println(targetDiagnostic)
+            assertEquals(targetDiagnostic, 2f, density.fontScale, 0f)
+            assertTrue(targetDiagnostic, fullWidth >= 48f && fullHeight >= 48f &&
+                visibleWidth >= 48f && visibleHeight >= 48f && touchWidth >= 48f && touchHeight >= 48f)
+            chip.assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp)
             val label = compose.onNodeWithText(section.title, useUnmergedTree = true).assertIsDisplayed()
             val visible = label.getBoundsInRoot()
             val full = label.getUnclippedBoundsInRoot()

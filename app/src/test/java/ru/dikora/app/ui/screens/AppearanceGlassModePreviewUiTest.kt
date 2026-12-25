@@ -75,12 +75,29 @@ class AppearanceGlassModePreviewUiTest {
                 AppearanceGlassMode.CLEAR to "Прозрачное стекло")) {
             choice(mode).performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(48.dp)
             val layout = mutableListOf<TextLayoutResult>()
-            compose.onNodeWithText(label, useUnmergedTree = true)
-                .performSemanticsAction(SemanticsActions.GetTextLayoutResult) { assertTrue(it(layout)) }
+            // The same mode name may also appear twice in the light/dark palette
+            // previews. The actual choice text must be uniquely identified within its row.
+            val matcher = hasText(label) and hasAnyAncestor(hasTestTag("appearance-glass-" + mode.name)) and
+                SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult)
+            compose.onAllNodes(matcher, useUnmergedTree = true).assertCountEquals(1)
+            val actualLabel = compose.onNode(matcher, useUnmergedTree = true).assertIsDisplayed()
+            actualLabel.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { assertTrue(it(layout)) }
             val result = layout.single()
             assertEquals(2f, result.layoutInput.density.fontScale, 0f)
-            assertTrue("Complete glass mode label", !result.hasVisualOverflow)
-            assertEquals(label.length, result.getLineEnd(result.lineCount - 1, visibleEnd = true))
+            val lastEnd = result.getLineEnd(result.lineCount - 1, visibleEnd = true)
+            val ellipsized = (0 until result.lineCount).any(result::isLineEllipsized)
+            val b = actualLabel.fetchSemanticsNode().boundsInWindow
+            val diag = "DV_APPEARANCE_LAYOUT widthPx=${result.size.width} heightPx=${result.size.height} " +
+                "paragraphWidthPx=${result.multiParagraph.width} paragraphHeightPx=${result.multiParagraph.height} " +
+                "overflowWidth=${result.didOverflowWidth} overflowHeight=${result.didOverflowHeight} " +
+                "lines=${result.lineCount} lastEnd=$lastEnd expectedEnd=${label.length} ellipsized=$ellipsized " +
+                "leftPx=${b.left} rightPx=${b.right} bottomPx=${b.bottom}"
+            assertTrue(diag, !result.hasVisualOverflow && !ellipsized && lastEnd == label.length)
+            val full = actualLabel.getUnclippedBoundsInRoot()
+            val visible = actualLabel.getBoundsInRoot()
+            assertTrue("Choice label must be fully visible",
+                abs((full.right-full.left).value-(visible.right-visible.left).value) <= 1f &&
+                abs((full.bottom-full.top).value-(visible.bottom-visible.top).value) <= 1f)
         }
         choice(AppearanceGlassMode.FROST).performScrollTo().assertIsDisplayed()
             .assertHeightIsAtLeast(48.dp).performClick().assertIsSelected()

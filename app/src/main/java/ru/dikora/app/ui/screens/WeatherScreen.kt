@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -194,7 +195,10 @@ internal fun WeatherSectionRail(selectedSection: WeatherSection, onSelect: (Weat
             FilterChip(
                 selected = selectedSection == section,
                 onClick = { onSelect(section) },
-                modifier = Modifier.dvTestTag("dv_weather_${section.name.lowercase(java.util.Locale.ROOT)}"),
+                // The visual chip itself, not only Material's surrounding touch padding,
+                // must meet the 48dp target while retaining the original selectable Surface.
+                modifier = Modifier.sizeIn(minWidth = DikoraTokens.touchTarget, minHeight = DikoraTokens.touchTarget)
+                    .dvTestTag("dv_weather_${section.name.lowercase(java.util.Locale.ROOT)}"),
                 label = { Text(section.title) }
             )
         }

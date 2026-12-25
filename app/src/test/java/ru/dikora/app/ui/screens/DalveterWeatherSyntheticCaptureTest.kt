@@ -160,7 +160,31 @@ class DalveterWeatherSyntheticCaptureTest {
         node.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { action -> assertTrue(action(layouts)) }
         val layout = layouts.single()
         assertEquals(1f, layout.layoutInput.density.fontScale, 0f)
-        assertTrue("Text must remain readable: $label", !layout.hasVisualOverflow)
+        val lines = layout.lineCount
+        val lastEnd = if (lines > 0) layout.getLineEnd(lines - 1, visibleEnd = true) else -1
+        val ellipsized = (0 until lines).any(layout::isLineEllipsized)
+        val left = (0 until lines).minOfOrNull(layout::getLineLeft) ?: 0f
+        val right = (0 until lines).maxOfOrNull(layout::getLineRight) ?: 0f
+        val top = if (lines > 0) layout.getLineTop(0) else 0f
+        val bottom = if (lines > 0) layout.getLineBottom(lines - 1) else 0f
+        val paragraphWidth = layout.multiParagraph.width
+        val paragraphHeight = layout.multiParagraph.height
+        val diagnostic = "DV_WEATHER_SYNTHETIC_LAYOUT widthPx=${layout.size.width} heightPx=${layout.size.height} " +
+            "paragraphWidthPx=$paragraphWidth paragraphHeightPx=$paragraphHeight " +
+            "overflowWidth=${layout.didOverflowWidth} overflowHeight=${layout.didOverflowHeight} " +
+            "lines=$lines lastEnd=$lastEnd expectedEnd=${label.length} ellipsized=$ellipsized " +
+            "leftPx=$left rightPx=$right topPx=$top bottomPx=$bottom"
+        if (layout.hasVisualOverflow) println(diagnostic)
+        val allTextPresent = lines > 0 && !layout.multiParagraph.didExceedMaxLines &&
+            !ellipsized && lastEnd == label.length
+        val onlyFractionalRounding = listOf(paragraphWidth, paragraphHeight, left, right, top, bottom).all { it.isFinite() } &&
+            paragraphWidth <= layout.size.width + 1f && paragraphHeight <= layout.size.height + 1f &&
+            left >= -1f && right <= layout.size.width + 1f && top >= -1f && bottom <= layout.size.height + 1f
+        // TextLayoutResult may flag a fractional paragraph-vs-integer-pixel rounding,
+        // but only permit at most 1px and require every glyph/line and actual node to fit.
+        assertTrue(diagnostic, allTextPresent)
+        assertTrue(diagnostic, onlyFractionalRounding)
+        assertTrue(diagnostic, !layout.hasVisualOverflow || (allTextPresent && onlyFractionalRounding))
     }
 
     private fun assertUnclipped(node: SemanticsNodeInteraction, label: String) {

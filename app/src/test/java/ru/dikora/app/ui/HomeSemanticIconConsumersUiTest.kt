@@ -6,12 +6,13 @@ import android.graphics.Canvas
 import androidx.activity.ComponentActivity
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
@@ -57,27 +58,49 @@ class HomeSemanticIconConsumersUiTest {
 
     @Test fun outlinePlanGlyphMatchesExactPriorChecklistAndRoundedRepaints() {
         val style = mutableStateOf(AppearanceIconStyle.OUTLINE)
+        val production = mutableStateOf(false)
         compose.setContent {
             DikoraTheme(darkTheme = false) {
                 CompositionLocalProvider(LocalAppearanceIconStyle provides style.value) {
-                    Row(Modifier.background(MaterialTheme.colorScheme.surfaceContainerHigh)) {
-                        // Test the production glyph alongside the original, unchanged drawing call.
-                        HomeDashboardShortcutGlyph(R.drawable.dv_rework_checklist, DalveterIconKey.CALENDAR,
-                            Modifier.size(20.dp).testTag("actual-plan-glyph"))
-                        Icon(painterResource(R.drawable.dv_rework_checklist), contentDescription = null,
-                            tint = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.size(20.dp).testTag("prior-plan-glyph"))
+                    // Compare one invariant interior pixel slot, not two different x
+                    // coordinates/edges in separate native decor frames. This controls
+                    // spatial rasterization while retaining strict whole-crop equality.
+                    Box(Modifier.size(84.dp).background(MaterialTheme.colorScheme.surfaceContainerHigh),
+                        contentAlignment = Alignment.Center) {
+                        val glyph = Modifier.size(20.dp).testTag("plan-glyph-slot")
+                        if (production.value) {
+                            HomeDashboardShortcutGlyph(R.drawable.dv_rework_checklist, DalveterIconKey.CALENDAR, glyph)
+                        } else {
+                            // Exact prior drawing call, same size, tint and physical slot.
+                            Icon(painterResource(R.drawable.dv_rework_checklist), contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary, modifier = glyph)
+                        }
                     }
                 }
             }
         }
-        val prior = raster("prior-plan-glyph")
-        same(prior, raster("actual-plan-glyph"), "Exact prior outline checklist")
+        val prior = raster("plan-glyph-slot")
+        assertEquals(20, prior.width); assertEquals(20, prior.height)
+        compose.runOnIdle { production.value = true }
+        val outline = raster("plan-glyph-slot")
+        assertSameSlot(prior, outline)
+        same(prior, outline, "Exact prior outline checklist")
         compose.runOnIdle { style.value = AppearanceIconStyle.ROUNDED }
-        changed(prior, raster("actual-plan-glyph"), "Rounded Plan glyph")
-        same(prior, raster("prior-plan-glyph"), "Unchanged static reference")
+        val rounded = raster("plan-glyph-slot")
+        assertSameSlot(prior, rounded)
+        changed(prior, rounded, "Rounded Plan glyph")
+        compose.runOnIdle { production.value = false }
+        val referenceInRoundedMode = raster("plan-glyph-slot")
+        assertSameSlot(prior, referenceInRoundedMode)
+        same(prior, referenceInRoundedMode, "Unchanged static reference")
+        compose.runOnIdle { production.value = true }
+        val roundedAgain = raster("plan-glyph-slot")
+        assertSameSlot(prior, roundedAgain)
+        same(rounded, roundedAgain, "Recreated rounded glyph")
         compose.runOnIdle { style.value = AppearanceIconStyle.OUTLINE }
-        same(prior, raster("actual-plan-glyph"), "Restored outline checklist")
+        val restored = raster("plan-glyph-slot")
+        assertSameSlot(prior, restored)
+        same(prior, restored, "Restored outline checklist")
     }
 
     @Test fun realGuestPacksChangeOrdinaryHomeDrawerGlyphsButNotSpecializedArtworkAndRoutes() = guest(AppearanceIconStyle.OUTLINE) {
@@ -290,11 +313,28 @@ class HomeSemanticIconConsumersUiTest {
         return compose.onNode(matcher)
     }
 
-    private data class Raster(val width: Int, val height: Int, val pixels: IntArray)
+    private data class Raster(val width: Int, val height: Int, val pixels: IntArray, val left: Int, val top: Int)
+    private fun assertSameSlot(a: Raster, b: Raster) {
+        assertEquals("Exact same crop left", a.left, b.left)
+        assertEquals("Exact same crop top", a.top, b.top)
+        assertEquals("Exact same crop width", a.width, b.width)
+        assertEquals("Exact same crop height", a.height, b.height)
+    }
     private fun same(a: Raster, b: Raster, label: String) {
         assertEquals("$label width", a.width,b.width)
         assertEquals("$label height", a.height,b.height)
-        assertTrue("$label pixels changed", a.pixels.contentEquals(b.pixels))
+        if (!a.pixels.contentEquals(b.pixels)) {
+            val changed = a.pixels.indices.count { a.pixels[it] != b.pixels[it] }
+            val maxDelta = a.pixels.indices.maxOf { i ->
+                val before = a.pixels[i]; val after = b.pixels[i]
+                maxOf(abs((before ushr 16 and 255) - (after ushr 16 and 255)),
+                    abs((before ushr 8 and 255) - (after ushr 8 and 255)),
+                    abs((before and 255) - (after and 255)))
+            }
+            // Fixed numeric diagnostics only; never output image bytes or source text.
+            assertTrue("$label HOME_GLYPH_RASTER_DIFF width=${a.width} height=${a.height} changed=$changed maxDelta=$maxDelta dx=${b.left-a.left} dy=${b.top-a.top}",
+                a.pixels.contentEquals(b.pixels))
+        }
     }
     private fun changed(a: Raster, b: Raster, label: String) {
         assertEquals("$label width", a.width,b.width)
@@ -320,7 +360,7 @@ class HomeSemanticIconConsumersUiTest {
                 val pixels = IntArray(w*h)
                 frame.getPixels(pixels,0,w,left,top,w,h)
                 assertTrue("Actual opaque nonblank glyph crop", pixels.all { (it ushr 24)==255 } && pixels.toSet().size >= 3)
-                Raster(w,h,pixels)
+                Raster(w,h,pixels,left,top)
             } finally { frame.recycle() }
         }
     }

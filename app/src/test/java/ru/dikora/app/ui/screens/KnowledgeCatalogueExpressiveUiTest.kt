@@ -74,10 +74,36 @@ class KnowledgeCatalogueExpressiveUiTest {
         assertCompleteText("Определитель по признакам", 2f)
         identifier.performScrollTo().performTouchInput { click(center) }
         awaitText("Определитель").assertExists()
-        // Existing identifier dialog is unmodified. Only prove that the original route opens and closes.
-        compose.onNode(hasContentDescription("Назад") and hasAnyAncestor(isDialog()))
-            .performClick()
+        // Existing identifier dialog is unmodified. Check the actual dialog, not a similarly named catalogue label.
+        val dialogTitle = hasText("Определитель") and hasAnyAncestor(isDialog())
+        compose.onNode(dialogTitle).assertExists()
+        val dialogBack = hasContentDescription("Назад") and hasClickAction() and hasAnyAncestor(isDialog())
+        compose.onAllNodes(dialogBack).assertCountEquals(1)
+        compose.onNode(dialogBack).assertIsDisplayed().assertIsEnabled()
+            .assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp)
+            .performTouchInput { click(center) }
+        // One tap only. Native Dialog window removal may complete after the click's test-idle boundary.
+        // Do not retry or use system Back if the original route has actually failed to close.
+        var dialogCount = 0
+        var titleCount = 0
+        var dialogTitleCount = 0
+        var backCount = 0
+        var catalogueCount = 0
+        try {
+            compose.waitUntil(10_000) {
+                dialogCount = compose.onAllNodes(isDialog(), useUnmergedTree = true).fetchSemanticsNodes().size
+                titleCount = compose.onAllNodesWithText("Определитель").fetchSemanticsNodes().size
+                dialogTitleCount = compose.onAllNodes(dialogTitle).fetchSemanticsNodes().size
+                backCount = compose.onAllNodes(dialogBack).fetchSemanticsNodes().size
+                catalogueCount = compose.onAllNodesWithTag("knowledge-catalogue-identifier").fetchSemanticsNodes().size
+                dialogCount == 0 && titleCount == 0 && dialogTitleCount == 0 && backCount == 0 && catalogueCount == 1
+            }
+        } catch (timeout: ComposeTimeoutException) {
+            throw AssertionError("KNOWLEDGE_DISMISS_DIAG dialogs=$dialogCount titles=$titleCount dialogTitles=$dialogTitleCount backs=$backCount catalogueTargets=$catalogueCount", timeout)
+        }
+        compose.onAllNodes(isDialog(), useUnmergedTree = true).assertCountEquals(0)
         compose.onNodeWithText("Определитель").assertDoesNotExist()
+        identifier.assertIsDisplayed().assertIsEnabled().assertHasClickAction()
         compose.runOnIdle { assertEquals(0, exits) }
     }
 
