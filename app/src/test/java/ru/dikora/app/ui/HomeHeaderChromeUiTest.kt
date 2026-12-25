@@ -156,7 +156,7 @@ class HomeHeaderChromeUiTest {
             .assertIsDisplayed().assertIsEnabled().assertHasClickAction()
             .assertWidthIsEqualTo(48.dp).assertHeightIsEqualTo(48.dp)
         val circle = compose.onNodeWithTag("home-header-glass-$key", useUnmergedTree = true).assertIsDisplayed()
-            .assertWidthIsEqualTo(42.dp).assertHeightIsEqualTo(42.dp)
+            .assertWidthIsEqualTo(44.dp).assertHeightIsEqualTo(44.dp)
         circle.assert(hasClickAction().not())
         val touch = button.fetchSemanticsNode().boundsInRoot
         val visual = circle.fetchSemanticsNode().boundsInRoot

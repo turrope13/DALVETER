@@ -144,7 +144,17 @@ class DalveterGlassChromeTokensTest {
 
     private fun modes() = listOf(
         false to LightColors, true to DarkColors,
-        false to VioletLightColors, true to VioletDarkColors
+        false to VioletLightColors, true to VioletDarkColors,
+        false to PearlLightColors,
+        true to PearlDarkColors,
+        false to NatureLightColors,
+        true to NatureDarkColors,
+        false to TaigaLightColors,
+        true to TaigaDarkColors,
+        false to MarbleLightColors,
+        true to MarbleDarkColors,
+        false to WoodLightColors,
+        true to WoodDarkColors
     )
 
     private fun contentPairs(s: ColorScheme) = listOf(

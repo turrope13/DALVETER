@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -44,11 +45,14 @@ import androidx.compose.material.icons.rounded.Security
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.Terrain
 import androidx.compose.material.icons.rounded.Work
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -62,6 +66,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
@@ -73,6 +78,7 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.Constraints
 import kotlin.math.ceil
 import ru.dikora.app.R
@@ -90,6 +96,7 @@ import ru.dikora.app.ui.theme.DalveterGlassFinish
 import ru.dikora.app.ui.theme.LocalDalveterAppearanceSettings
 import ru.dikora.app.ui.theme.DikoraTokens
 import ru.dikora.app.ui.theme.dikoraTileColumns
+import ru.dikora.app.ui.theme.isDalveterPremiumAppearance
 import ru.dikora.app.ui.theme.dvTestTag
 
 /** An actual destination supplied by the navigation owner; no synthetic status or unavailable action. */
@@ -130,9 +137,11 @@ private fun DalveterHubScreenLayout(
     headerContent: (@Composable () -> Unit)? = null,
 ) {
     val fontScale = LocalDensity.current.fontScale
-    val compact = LocalDalveterAppearanceSettings.current.density == AppearanceDensity.COMPACT
+    val appearance = LocalDalveterAppearanceSettings.current
+    val premium = isDalveterPremiumAppearance(appearance)
+    val compact = appearance.density == AppearanceDensity.COMPACT
     val gridGap = if (compact) 6.dp else DikoraTokens.spaceSmall
-    val sectionGap = if (compact) 16.dp else 20.dp
+    val sectionGap = if (premium) { if (compact) 14.dp else 18.dp } else { if (compact) 16.dp else 20.dp }
     val visibleSections = sections.filter { it.actions.isNotEmpty() }
 
     Column(
@@ -192,7 +201,7 @@ private fun DalveterHubScreenLayout(
                     subtitle?.takeIf { it.isNotBlank() }?.let {
                         DalveterHubCompleteText(
                             text = it,
-                            style = MaterialTheme.typography.bodyMedium,
+                            style = if (premium) hubCompactBodyStyle() else MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             widthPx = fullWidthPx,
                         )
@@ -261,8 +270,9 @@ private fun DalveterHubTile(
     val colors = MaterialTheme.colorScheme
     val appearance = LocalDalveterAppearanceSettings.current
     val compact = appearance.density == AppearanceDensity.COMPACT
+    val premium = isDalveterPremiumAppearance(appearance)
     val shape = if (appearance.cardShape == AppearanceCardShape.ROUNDED) RoundedCornerShape(24.dp)
-        else DikoraTokens.tileRadius
+        else if (premium) RoundedCornerShape(20.dp) else DikoraTokens.tileRadius
     val badgeFinish = when (appearance.glassMode) {
         AppearanceGlassMode.OFF -> DalveterGlassFinish.OFF
         AppearanceGlassMode.FROST -> DalveterGlassFinish.FROST
@@ -273,7 +283,17 @@ private fun DalveterHubTile(
         Modifier.shadow(1.dp, CircleShape, clip = false) else Modifier
     val titleColor = if (primary) colors.onPrimary else colors.onSurface
     val subtitleColor = if (primary) colors.onPrimary else colors.onSurfaceVariant
-    val fill = if (primary) Modifier.background(colors.primary) else Modifier.background(Brush.verticalGradient(
+    // The approved soft surface treatment uses actual theme roles, not a hardcoded
+    // palette: a bright upper face in light mode, a lifted dark upper face in dark mode.
+    // Keep the primary action completely opaque and the contrast-tested text unchanged.
+    val dark = colors.background.luminance() < 0.5f
+    val top = if (dark) colors.surfaceContainerHigh else colors.surface
+    val bottom = if (dark) colors.surface else colors.surfaceContainerLow
+    val rim = if (premium) colors.outlineVariant.copy(alpha = if (dark) 0.30f else 0.14f) else colors.outlineVariant
+    val fill = if (primary) Modifier.background(colors.primary) else if (premium) Modifier.background(Brush.verticalGradient(
+        0f to top,
+        1f to bottom,
+    )) else Modifier.background(Brush.verticalGradient(
         0f to colors.surfaceContainerHigh,
         0.34f to colors.surface,
         1f to colors.surfaceContainerLow,
@@ -291,6 +311,7 @@ private fun DalveterHubTile(
             backdropColor = if (primary) colors.primary else colors.surfaceContainerHigh,
             glassMode = badgeFinish,
             intensity = badgeIntensity,
+            softDecorativeRim = premium,
         ) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 val asset = dalveterHubIconResource(action.icon)
@@ -324,7 +345,14 @@ private fun DalveterHubTile(
         // Equal 44dp visual anchors keep the icon and direction affordance aligned.
         // Use the glass treatment only on the exactly known opaque primary fill.
         Box(Modifier.size(44.dp).dvTestTag("$tag-arrow"), contentAlignment = Alignment.Center) {
-            ru.dikora.app.ui.theme.DikoraForwardChevron(
+            if (premium && !primary) {
+                // The exact opaque 30dp backing permits the shared soft chevron
+                // without claiming a known color behind the surrounding gradient.
+                Box(Modifier.size(ru.dikora.app.ui.theme.DikoraForwardChevronBadgeSize)
+                    .background(colors.surface, CircleShape), contentAlignment = Alignment.Center) {
+                    ru.dikora.app.ui.theme.DikoraForwardChevron(tint = subtitleColor, backdropColor = colors.surface)
+                }
+            } else ru.dikora.app.ui.theme.DikoraForwardChevron(
                 tint = subtitleColor, backdropColor = if (primary) colors.primary else null,
             )
         }
@@ -340,7 +368,7 @@ private fun DalveterHubTile(
             action.subtitle?.takeIf { it.isNotBlank() }?.let {
                 DalveterHubCompleteText(
                     text = it,
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = if (premium) hubCompactBodyStyle() else MaterialTheme.typography.bodyMedium,
                     color = subtitleColor,
                     widthPx = textWidthPx,
                 )
@@ -350,10 +378,10 @@ private fun DalveterHubTile(
     Column(
         modifier = modifier.dvTestTag(tag)
             .heightIn(min = DikoraTokens.touchTarget)
-            .shadow(2.dp, shape = shape, clip = false)
+            .shadow(if (premium) 3.dp else 2.dp, shape = shape, clip = false)
             .clip(shape)
             .then(fill)
-            .border(1.dp, if (primary) colors.primary else colors.outlineVariant, shape)
+            .border(1.dp, if (primary) colors.primary else rim, shape)
             .clickable(role = Role.Button, onClick = action.onClick)
             .padding(horizontal = if (compact) 12.dp else 14.dp, vertical = if (compact) 10.dp else 12.dp),
         verticalArrangement = Arrangement.spacedBy(if (compact) 6.dp else DikoraTokens.spaceSmall),
@@ -379,6 +407,10 @@ private fun DalveterHubTile(
     }
 }
 
+
+/** Local 14sp body scale, retaining the current theme's family and user font scaling. */
+@Composable
+private fun hubCompactBodyStyle(): TextStyle = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = 20.sp)
 
 /** Measure actual paragraph and line extents, not a rounded intrinsic size.
  * Supply an explicit full-width Text and a minimum (never fixed) height with a
@@ -448,12 +480,14 @@ private fun DalveterOutingSegmentSelector(
     val style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold)
     val measurer = rememberTextMeasurer()
     val colors = MaterialTheme.colorScheme
-    val shape = if (LocalDalveterAppearanceSettings.current.cardShape == AppearanceCardShape.ROUNDED)
+    val appearance = LocalDalveterAppearanceSettings.current
+    val premium = isDalveterPremiumAppearance(appearance)
+    val shape = if (appearance.cardShape == AppearanceCardShape.ROUNDED)
         RoundedCornerShape(24.dp) else DikoraTokens.cardRadius
     BoxWithConstraints(
         Modifier.fillMaxWidth()
             .background(colors.surfaceContainerHigh, shape)
-            .border(1.dp, colors.outlineVariant, shape)
+            .border(1.dp, if (premium) colors.outlineVariant.copy(alpha = 0.22f) else colors.outlineVariant, shape)
             .padding(DikoraTokens.spaceTight),
     ) {
         val horizontalEligible = fontScale.isFinite() && fontScale > 0f && fontScale < 1.3f
@@ -516,7 +550,9 @@ private fun DalveterOutingSegmentButton(
     modifier: Modifier = Modifier,
 ) {
     val colors = MaterialTheme.colorScheme
-    val shape = if (LocalDalveterAppearanceSettings.current.cardShape == AppearanceCardShape.ROUNDED)
+    val appearance = LocalDalveterAppearanceSettings.current
+    val premium = isDalveterPremiumAppearance(appearance)
+    val shape = if (appearance.cardShape == AppearanceCardShape.ROUNDED)
         RoundedCornerShape(16.dp) else DikoraTokens.controlRadius
     Box(
         modifier = modifier
@@ -524,7 +560,8 @@ private fun DalveterOutingSegmentButton(
             .dvTestTag(segment.tag)
             .clip(shape)
             .background(if (selected) colors.primary else colors.surface)
-            .then(if (selected) Modifier else Modifier.border(1.dp, colors.outlineVariant, shape))
+            .then(if (selected) Modifier else Modifier.border(1.dp,
+                if (premium) colors.outlineVariant.copy(alpha = 0.20f) else colors.outlineVariant, shape))
             .selectable(selected = selected, role = Role.Tab, onClick = onClick)
             .padding(horizontal = DikoraTokens.spaceSmall, vertical = DikoraTokens.spaceSmall),
         contentAlignment = Alignment.Center,
@@ -600,6 +637,8 @@ private fun SearchableDalveterHubScreen(
     fullWidthRows: Boolean = false,
 ) {
     val appearance = LocalDalveterAppearanceSettings.current
+    val colors = MaterialTheme.colorScheme
+    val premium = isDalveterPremiumAppearance(appearance)
     val compact = appearance.density == AppearanceDensity.COMPACT
     val searchShape = if (appearance.cardShape == AppearanceCardShape.ROUNDED) RoundedCornerShape(20.dp)
         else DikoraTokens.controlRadius
@@ -632,6 +671,12 @@ private fun SearchableDalveterHubScreen(
                     label = { Text(searchLabel) },
                     singleLine = true,
                     shape = searchShape,
+                    // A true input keeps its visible outline/focus affordance. Only the
+                    // surface is softened; no reduction of input discoverability or touch.
+                    colors = if (premium) OutlinedTextFieldDefaults.colors(
+                        focusedContainerColor = colors.surface,
+                        unfocusedContainerColor = colors.surfaceContainerLow,
+                    ) else OutlinedTextFieldDefaults.colors(),
                     modifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.touchTarget).dvTestTag("$rootTag-search"),
                     trailingIcon = if (query.isNotEmpty()) {
                         {
@@ -647,10 +692,20 @@ private fun SearchableDalveterHubScreen(
 
                 if (allowFavorites) {
                     BoxWithConstraints(Modifier.fillMaxWidth()) {
-                        val font = LocalDensity.current.fontScale
+                        val density = LocalDensity.current
+                        val font = density.fontScale
+                        val fullTextWidthPx = with(density) { maxWidth.roundToPx() }
                         val horizontalHeader = font.isFinite() && font > 0f && font < 1.2f && maxWidth.value >= 300f
                         val headingText: @Composable (Modifier) -> Unit = { headingModifier ->
-                            Text(
+                            if (premium) BoxWithConstraints(headingModifier) {
+                                DalveterHubCompleteText(
+                                    text = "Избранное",
+                                    modifier = Modifier.semantics { heading() },
+                                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                                    color = colors.onBackground,
+                                    widthPx = with(density) { maxWidth.roundToPx() },
+                                )
+                            } else Text(
                                 text = "Избранное",
                                 modifier = headingModifier.semantics { heading() },
                                 style = MaterialTheme.typography.titleMedium,
@@ -659,7 +714,29 @@ private fun SearchableDalveterHubScreen(
                             )
                         }
                         val editButton: @Composable (Modifier) -> Unit = { editModifier ->
-                            TextButton(
+                            // Explicit tonal secondary action, distinct from the filled plan
+                            // action. Narrow/large text keeps the original stacked order.
+                            if (premium) FilledTonalButton(
+                                onClick = { editingFavorites = !editingFavorites },
+                                modifier = editModifier.heightIn(min = DikoraTokens.touchTarget)
+                                    .dvTestTag("$rootTag-edit-favorites"),
+                                shape = RoundedCornerShape(16.dp),
+                                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp),
+                                colors = ButtonDefaults.filledTonalButtonColors(
+                                    containerColor = colors.primaryContainer,
+                                    contentColor = colors.onPrimaryContainer,
+                                ),
+                            ) {
+                                BoxWithConstraints(Modifier.fillMaxWidth()) {
+                                    DalveterHubCompleteText(
+                                        text = if (editingFavorites) "Готово" else "Настроить избранное",
+                                        style = MaterialTheme.typography.labelLarge.copy(fontSize = 14.sp, lineHeight = 20.sp,
+                                            fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center),
+                                        color = colors.onPrimaryContainer,
+                                        widthPx = with(density) { maxWidth.roundToPx() },
+                                    )
+                                }
+                            } else TextButton(
                                 onClick = { editingFavorites = !editingFavorites },
                                 modifier = editModifier.heightIn(min = DikoraTokens.touchTarget)
                                     .dvTestTag("$rootTag-edit-favorites"),
@@ -673,10 +750,15 @@ private fun SearchableDalveterHubScreen(
                                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.spacedBy(DikoraTokens.spaceSmall)) {
                                     headingText(Modifier.weight(1f))
-                                    editButton(Modifier.widthIn(max = 180.dp))
+                                    editButton(Modifier.widthIn(max = if (premium) 188.dp else 180.dp))
                                 }
                             } else headingText(Modifier.fillMaxWidth())
-                            Text(
+                            if (premium) DalveterHubCompleteText(
+                                text = "Закрепления временные, только для этого экрана",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = colors.onSurfaceVariant,
+                                widthPx = fullTextWidthPx,
+                            ) else Text(
                                 text = "Закрепления временные, только для этого экрана",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -732,21 +814,30 @@ private fun DalveterHubLocalToggle(
     val colors = MaterialTheme.colorScheme
     val appearance = LocalDalveterAppearanceSettings.current
     val compact = appearance.density == AppearanceDensity.COMPACT
+    val premium = isDalveterPremiumAppearance(appearance)
     val shape = if (appearance.cardShape == AppearanceCardShape.ROUNDED) RoundedCornerShape(20.dp)
         else DikoraTokens.controlRadius
     Row(
         modifier = modifier.fillMaxWidth()
             .heightIn(min = DikoraTokens.touchTarget)
             .clip(shape)
-            .background(colors.surfaceContainerLow)
-            .border(1.dp, colors.outlineVariant, shape)
+            .background(if (premium) { if (checked) colors.primaryContainer else colors.surfaceContainerHigh } else colors.surfaceContainerLow)
+            .border(1.dp, if (premium) colors.outlineVariant.copy(alpha = 0.22f) else colors.outlineVariant, shape)
             .toggleable(value = checked, role = Role.Checkbox, onValueChange = onToggle)
             .padding(if (compact) 6.dp else DikoraTokens.spaceSmall),
         horizontalArrangement = Arrangement.spacedBy(DikoraTokens.spaceSmall),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Checkbox(checked = checked, onCheckedChange = null)
-        Text(
+        if (premium) BoxWithConstraints(Modifier.weight(1f)) {
+            val density = LocalDensity.current
+            DalveterHubCompleteText(
+                text = label,
+                style = hubCompactBodyStyle(),
+                color = if (checked) colors.onPrimaryContainer else colors.onSurface,
+                widthPx = with(density) { maxWidth.roundToPx() },
+            )
+        } else Text(
             text = label,
             style = MaterialTheme.typography.bodyMedium,
             color = colors.onSurface,

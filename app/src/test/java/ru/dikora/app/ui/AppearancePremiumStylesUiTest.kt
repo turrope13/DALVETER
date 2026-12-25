@@ -1,0 +1,142 @@
+package ru.dikora.app.ui
+
+import android.app.Application
+import androidx.activity.ComponentActivity
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.*
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.unit.dp
+import org.junit.Assert.*
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import ru.dikora.app.data.appearance.*
+import ru.dikora.app.ui.screens.AppearanceScreen
+import ru.dikora.app.ui.theme.DikoraAppearanceTheme
+import ru.dikora.app.ui.theme.resolveDalveterAppearanceScheme
+
+/** Actual production Appearance form and resolver/palette/badge renderers. In-memory host,
+ * no root data, preferences, permissions, network or map. Only a fake submission callback. */
+@OptIn(ExperimentalTestApi::class)
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34], application = Application::class,
+    qualifiers = "ru-rRU-sw320dp-w320dp-h760dp-mdpi", fontScale = 2f)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+class AppearancePremiumStylesUiTest {
+    @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
+
+    private data class Recipe(val key: String, val label: String, val palette: AppearanceBasePalette,
+        val badge: AppearanceBadgeStyle, val primary: String? = null, val nav: String? = null)
+    private val recipes = listOf(
+        Recipe("pearl", "Жемчуг / Полночь", AppearanceBasePalette.PEARL, AppearanceBadgeStyle.RELIEF),
+        Recipe("forest", "Лес", AppearanceBasePalette.NATURE, AppearanceBadgeStyle.RELIEF),
+        Recipe("taiga", "Тайга", AppearanceBasePalette.TAIGA, AppearanceBadgeStyle.RELIEF),
+        Recipe("marble", "Мрамор", AppearanceBasePalette.MARBLE, AppearanceBadgeStyle.RELIEF),
+        Recipe("wood", "Дерево", AppearanceBasePalette.WOOD, AppearanceBadgeStyle.RELIEF),
+        Recipe("aurora", "Северное сияние", AppearanceBasePalette.PEARL, AppearanceBadgeStyle.RELIEF, "#7049CE", "#168C85"),
+        Recipe("lake", "Горное озеро", AppearanceBasePalette.TAIGA, AppearanceBadgeStyle.RELIEF, "#246BD6", "#28765D"),
+        Recipe("sunrise", "Горный рассвет", AppearanceBasePalette.WOOD, AppearanceBadgeStyle.RELIEF, "#B65C20", "#A34446"),
+        Recipe("graphite", "Спокойный графит", AppearanceBasePalette.NEUTRAL, AppearanceBadgeStyle.FLAT),
+        Recipe("violet", "Фиолетовый · классика", AppearanceBasePalette.VIOLET, AppearanceBadgeStyle.FLAT),
+    )
+
+    @Test fun allTenReadyRecipesAreDistinctDraftsAndRealBadgeChoicesAtDoubleFont() {
+        val configuration = compose.activity.resources.configuration
+        assertEquals(320, configuration.screenWidthDp)
+        assertEquals(2f, configuration.fontScale, 0f)
+        val submitted = mutableListOf<AppearanceSettings>()
+        compose.setContent {
+            DikoraAppearanceTheme(false, AppearanceSettings()) {
+                AppearanceScreen(current = AppearanceSettings(), previewScheme = ::resolveDalveterAppearanceScheme,
+                    onApply = { submitted.add(it) }, onBack = {})
+            }
+        }
+        val selectedPreset = SemanticsMatcher("Selected ready recipe") { node ->
+            node.config.getOrNull(SemanticsProperties.TestTag)?.startsWith("appearance-ready-") == true &&
+                node.config.getOrNull(SemanticsProperties.Selected) == true
+        }
+        compose.onNodeWithTag("appearance-ready-graphite").assertIsSelected()
+        recipes.forEachIndexed { index, recipe ->
+            val rowTag = "appearance-ready-${recipe.key}"
+            val row = node(rowTag).performScrollTo().assertIsDisplayed().assertIsEnabled().assertHasClickAction()
+            assertTarget(row)
+            val label = compose.onNode(hasText(recipe.label) and hasAnyAncestor(hasTestTag(rowTag)) and
+                SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult), useUnmergedTree = true)
+                .assertIsDisplayed()
+            assertCompleteText(label, recipe.label, index)
+            row.performTouchInput { click(center) }.assertIsSelected()
+            compose.onAllNodes(selectedPreset).assertCountEquals(1)
+            node("appearance-base-${recipe.palette.name}").performScrollTo().assertIsSelected()
+            node("appearance-badge-${recipe.badge.name}").performScrollTo().assertIsSelected()
+            if (recipe.primary != null) {
+                assertFalse(node("appearance-accent-default").performScrollTo().fetchSemanticsNode().config[SemanticsProperties.Selected])
+                assertEquals(recipe.primary, editable("appearance-hex"))
+                node("appearance-nav-accent-custom").performScrollTo().assertIsSelected()
+                assertEquals(recipe.nav, editable("appearance-nav-hex"))
+            } else {
+                node("appearance-accent-default").performScrollTo().assertIsSelected()
+                node("appearance-nav-accent-inherit").performScrollTo().assertIsSelected()
+            }
+            compose.runOnIdle { assertTrue("Preset may not submit", submitted.isEmpty()) }
+        }
+        // Real HomePremiumBadge sample of each style in both actual draft palette modes.
+        for (style in AppearanceBadgeStyle.entries) for (index in 0..1) {
+            val example = compose.onNodeWithTag("appearance-badge-example-${style.name}-$index", useUnmergedTree = true)
+                .performScrollTo().assertIsDisplayed().assertHasNoClickAction()
+            assertEquals(1, compose.onAllNodes(hasTestTag("appearance-badge-example-${style.name}-$index"), useUnmergedTree = true).fetchSemanticsNodes().size)
+            example.assertWidthIsEqualTo(56.dp).assertHeightIsEqualTo(56.dp)
+            assertUnclipped(example)
+        }
+        // A manual relief choice and functional vector pack are independent draft options.
+        node("appearance-badge-RELIEF").performScrollTo().assertIsEnabled().performTouchInput { click(center) }.assertIsSelected()
+        node("appearance-pack-ROUNDED").performScrollTo().assertIsEnabled().performTouchInput { click(center) }.assertIsSelected()
+        node("appearance-badge-RELIEF").performScrollTo().assertIsSelected()
+        compose.onAllNodes(selectedPreset).assertCountEquals(0)
+        compose.onNodeWithText("Светлая тема").performScrollTo().assertIsDisplayed().assertHasNoClickAction()
+        compose.onNodeWithText("Тёмная тема").performScrollTo().assertIsDisplayed().assertHasNoClickAction()
+        node("appearance-apply").performScrollTo().assertIsEnabled().performTouchInput { click(center) }
+        node("appearance-confirm").assertIsDisplayed().assertIsEnabled()
+        compose.onNode(hasText("Значки главной: Объёмные декоративные") and hasAnyAncestor(hasTestTag("appearance-confirm-body")))
+            .performScrollTo().assertIsDisplayed()
+        node("appearance-cancel-confirm").assertIsDisplayed().performTouchInput { click(center) }
+        node("appearance-confirm").assertDoesNotExist()
+        compose.runOnIdle { assertTrue("Cancel may not submit", submitted.isEmpty()) }
+    }
+
+    private fun node(tag: String) = compose.onNodeWithTag(tag)
+    private fun editable(tag: String): String = node(tag).performScrollTo().assertIsDisplayed().fetchSemanticsNode()
+        .config[SemanticsProperties.EditableText].text
+
+    private fun assertTarget(target: SemanticsNodeInteraction) {
+        target.assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp)
+        val actual = target.fetchSemanticsNode()
+        val touchWidth = with(actual.layoutInfo.density) { actual.touchBoundsInRoot.width.toDp() }
+        val touchHeight = with(actual.layoutInfo.density) { actual.touchBoundsInRoot.height.toDp() }
+        assertTrue("Actual target must retain at least48dp", touchWidth >= 48.dp && touchHeight >= 48.dp)
+        assertUnclipped(target)
+    }
+
+    private fun assertCompleteText(node: SemanticsNodeInteraction, label: String, index: Int) {
+        val layouts = mutableListOf<TextLayoutResult>()
+        node.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { assertTrue(it(layouts)) }
+        val result = layouts.single()
+        assertEquals(label, result.layoutInput.text.text)
+        assertEquals(2f, result.layoutInput.density.fontScale, 0f)
+        assertFalse("Preset $index must wrap without clipping", result.hasVisualOverflow)
+        assertTrue(result.lineCount > 0 && !result.multiParagraph.didExceedMaxLines &&
+            (0 until result.lineCount).none(result::isLineEllipsized))
+        assertEquals(label.length, result.getLineEnd(result.lineCount-1, visibleEnd = true))
+        assertUnclipped(node)
+    }
+
+    private fun assertUnclipped(node: SemanticsNodeInteraction) {
+        val visible = node.getBoundsInRoot(); val full = node.getUnclippedBoundsInRoot()
+        assertEquals((full.right-full.left).value, (visible.right-visible.left).value, 1f)
+        assertEquals((full.bottom-full.top).value, (visible.bottom-visible.top).value, 1f)
+    }
+}

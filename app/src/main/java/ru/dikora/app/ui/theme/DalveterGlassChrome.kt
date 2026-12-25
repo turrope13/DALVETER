@@ -137,18 +137,35 @@ internal fun DalveterGlassChrome(
     backdropColor: Color = MaterialTheme.colorScheme.surface,
     glassMode: DalveterGlassFinish = DalveterGlassFinish.OFF,
     intensity: Int = 50,
+    // Opt in only on a decorative enclosure/rim, never on a functional input border.
+    softDecorativeRim: Boolean = false,
     content: @Composable BoxScope.() -> Unit
 ) {
     val tokens = remember(containerColor, contentColor, outlineColor, effectsEnabled, depth, backdropColor, glassMode, intensity) {
         dalveterGlassChromeTokens(containerColor, contentColor, outlineColor, effectsEnabled, depth, backdropColor, glassMode, intensity)
     }
-    val chrome = if (tokens.effectsApplied) {
-        Modifier.shadow(tokens.elevation, shape, clip = false).clip(shape)
+    // The soft edge is purely decorative: it is not the selected, enabled, or focus cue.
+    // Text contrast remains protected by the same measured chrome tokens above.
+    val darkSurface = tokens.center.luminance() < 0.5f
+    val softTop = Color.White.copy(alpha = if (darkSurface) 0.20f else 0.78f)
+    val softBottom = Color.White.copy(alpha = if (darkSurface) 0.05f else 0.32f)
+    val softBrush = Brush.verticalGradient(listOf(softTop, softBottom))
+    val surface = if (tokens.effectsApplied) {
+        val depthElevation = if (softDecorativeRim && depth == DalveterGlassDepth.PANEL)
+            maxOf(3.dp, tokens.elevation) else tokens.elevation
+        Modifier.shadow(depthElevation, shape, clip = false).clip(shape)
             .background(Brush.verticalGradient(listOf(tokens.top, tokens.center, tokens.bottom)))
-            .border(1.dp, Brush.verticalGradient(listOf(tokens.rimTop, tokens.rimCenter, tokens.rimBottom)), shape)
     } else {
-        Modifier.clip(shape).background(tokens.center).border(1.dp, tokens.rimCenter, shape)
+        Modifier.clip(shape).background(tokens.center)
     }
+    val rim = if (softDecorativeRim && tokens.foreground.alpha >= 1f) {
+        Modifier.border(1.dp, softBrush, shape)
+    } else if (tokens.effectsApplied) {
+        Modifier.border(1.dp, Brush.verticalGradient(listOf(tokens.rimTop, tokens.rimCenter, tokens.rimBottom)), shape)
+    } else {
+        Modifier.border(1.dp, tokens.rimCenter, shape)
+    }
+    val chrome = surface.then(rim)
     CompositionLocalProvider(LocalContentColor provides tokens.foreground) {
         Box(modifier.then(chrome), content = content)
     }
@@ -162,7 +179,8 @@ internal fun DalveterGlassForwardChevron(
     backdropColor: Color = MaterialTheme.colorScheme.surface,
     effectsEnabled: Boolean = true,
     glassMode: DalveterGlassFinish = DalveterGlassFinish.OFF,
-    intensity: Int = 50
+    intensity: Int = 50,
+    softDecorativeRim: Boolean = false,
 ) {
     val glyph = if (tint.isSpecified) tint else MaterialTheme.colorScheme.onSurfaceVariant
     DalveterGlassChrome(
@@ -175,7 +193,8 @@ internal fun DalveterGlassForwardChevron(
         depth = DalveterGlassDepth.BADGE,
         backdropColor = backdropColor,
         glassMode = glassMode,
-        intensity = intensity
+        intensity = intensity,
+        softDecorativeRim = softDecorativeRim,
     ) {
         Icon(
             painterResource(R.drawable.dv_rework_chevron),

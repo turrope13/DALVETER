@@ -33,15 +33,25 @@ class DalveterAppearancePaletteTest {
                 neutralAndSemanticRoles(base),
                 neutralAndSemanticRoles(result)
             )
-            val readableSeed = if (dark) "#FFF4C7" else "#143F72"
-            val readableColor = if (dark) Color(0xFFFFF4C7) else Color(0xFF143F72)
+            // Keep the exact old readable-seed rule for the two original bases.
+            // New, denser palettes can require a lighter/darker accent. Their
+            // fully readable endpoints must still remain exact.
+            val original = base === LightColors || base === DarkColors ||
+                base === VioletLightColors || base === VioletDarkColors
+            val readableSeed = if (original) {
+                if (dark) "#FFF4C7" else "#143F72"
+            } else if (dark) "#FFFFFF" else "#000000"
+            val readableColor = if (original) {
+                if (dark) Color(0xFFFFF4C7) else Color(0xFF143F72)
+            } else if (dark) Color.White else Color.Black
             assertEquals(readableColor, appearanceColorScheme(base, readableSeed, dark).primary)
         }
     }
 
     @Test
     fun generatedColorsMeetAaAcrossArbitrarySeedsAndBothModes() {
-        val seeds = listOf("#246BD6", "#13845A", "#B65C20", "#B83C87", "#526684", "#6850E8")
+        val seeds = listOf("#246BD6", "#13845A", "#B65C20", "#B83C87", "#526684", "#6850E8",
+            "#6353DD", "#7C9AFE", "#28765D", "#9CE0B8", "#276A6A", "#91D6D1", "#694A75", "#D0B9DF", "#8C5536", "#E5BB94")
         for ((dark, base) in modes()) {
             for (seed in seeds) verifyContrast(appearanceColorScheme(base, seed, dark), seed, dark)
             for (red in 0..255 step 17) {
@@ -57,7 +67,17 @@ class DalveterAppearancePaletteTest {
 
     private fun modes() = listOf(
         false to LightColors, true to DarkColors,
-        false to VioletLightColors, true to VioletDarkColors
+        false to VioletLightColors, true to VioletDarkColors,
+        false to PearlLightColors,
+        true to PearlDarkColors,
+        false to NatureLightColors,
+        true to NatureDarkColors,
+        false to TaigaLightColors,
+        true to TaigaDarkColors,
+        false to MarbleLightColors,
+        true to MarbleDarkColors,
+        false to WoodLightColors,
+        true to WoodDarkColors
     )
 
     private fun neutralAndSemanticRoles(s: ColorScheme) = listOf(

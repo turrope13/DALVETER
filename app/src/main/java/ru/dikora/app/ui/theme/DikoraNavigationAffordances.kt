@@ -15,9 +15,17 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import ru.dikora.app.R
 import ru.dikora.app.data.appearance.AppearanceGlassMode
+import ru.dikora.app.data.appearance.AppearanceBasePalette
+import ru.dikora.app.data.appearance.AppearanceSettings
 
 /** Shared visual slot; the opposite spacer in a centered label uses this same size. */
 internal val DikoraForwardChevronBadgeSize = 30.dp
+
+/** Premium themes are opt-in. The two original explicit themes and legacy map-local
+ * appearance values retain their original rendering and preferences. */
+internal fun isDalveterPremiumAppearance(appearance: AppearanceSettings): Boolean =
+    appearance.basePalette != AppearanceBasePalette.NEUTRAL &&
+        appearance.basePalette != AppearanceBasePalette.VIOLET
 
 /** Decorative direction cue. The parent owns the touch target and accessibility semantics. */
 @Composable
@@ -27,6 +35,7 @@ internal fun DikoraForwardChevron(
     backdropColor: Color? = null,
 ) {
     val appearance = LocalDalveterAppearanceSettings.current
+    val premium = backdropColor != null && isDalveterPremiumAppearance(appearance)
     // Only opt into the new effect when a caller knows the surface behind this badge.
     // Existing callers (including legacy map UI) keep the byte-for-byte original drawing.
     if (backdropColor != null && appearance.glassMode != AppearanceGlassMode.OFF && appearance.glassIntensity > 0) {
@@ -37,6 +46,7 @@ internal fun DikoraForwardChevron(
                 AppearanceGlassMode.FROST -> DalveterGlassFinish.FROST
                 AppearanceGlassMode.CLEAR -> DalveterGlassFinish.CLEAR
             }, intensity = appearance.glassIntensity,
+            softDecorativeRim = premium,
         )
         return
     }
@@ -45,7 +55,7 @@ internal fun DikoraForwardChevron(
     Box(
         modifier = modifier.size(DikoraForwardChevronBadgeSize)
             .background(tint.copy(alpha = tint.alpha * 0.14f), CircleShape)
-            .border(1.dp, tint.copy(alpha = tint.alpha * 0.24f), CircleShape),
+            .then(if (premium) Modifier else Modifier.border(1.dp, tint.copy(alpha = tint.alpha * 0.24f), CircleShape)),
         contentAlignment = Alignment.Center
     ) {
         Icon(

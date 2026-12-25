@@ -2,7 +2,9 @@ package ru.dikora.app.data.appearance
 
 /** Null primary accent uses the selected base; null navigation accent inherits primary. */
 enum class AppearanceIconStyle { OUTLINE, ROUNDED }
-enum class AppearanceBasePalette { NEUTRAL, VIOLET }
+enum class AppearanceBasePalette { NEUTRAL, VIOLET, PEARL, NATURE, TAIGA, MARBLE, WOOD }
+/** FLAT retains existing vector artwork; RELIEF is optional decorative Home badge art only. */
+enum class AppearanceBadgeStyle { FLAT, RELIEF }
 enum class AppearanceGlassMode { OFF, FROST, CLEAR }
 enum class AppearanceCardShape { NORMAL, ROUNDED }
 /** Renderers may vary spacing, but must always retain at least 48dp touch targets. */
@@ -20,18 +22,20 @@ data class AppearanceSettings(
     val cardShape: AppearanceCardShape = AppearanceCardShape.NORMAL,
     val density: AppearanceDensity = AppearanceDensity.COMFORTABLE,
     val navigationAccentHex: String? = null,
-    val motion: AppearanceMotion = AppearanceMotion.SYSTEM
+    val motion: AppearanceMotion = AppearanceMotion.SYSTEM,
+    val badgeStyle: AppearanceBadgeStyle = AppearanceBadgeStyle.FLAT
 )
 
 /** A bounded, versioned cosmetic-only value. No repair or write occurs on read. */
 internal object AppearanceCodec {
-    private const val VERSION = "3"
+    private const val VERSION = "4"
+    private const val PREVIOUS_VERSION = "3"
     private const val LEGACY_VERSION = "2"
     private const val DEFAULT_COLOR = "default"
     private const val INHERIT_COLOR = "inherit"
-    // Longest valid v3 value: neutral + two canonical hex colors, rounded,
-    // frost/clear, 100, rounded, comfortable, reduced.
-    private const val MAX_DOCUMENT_LENGTH = 71
+    // Longest valid v4 value: longest historical palette + both canonical hex colors,
+    // rounded/frost/100/rounded/comfortable/reduced/relief. v3 still max 71.
+    private const val MAX_DOCUMENT_LENGTH = 78
 
     fun isCanonicalHex(hex: String): Boolean = hex.length == 7 && hex[0] == '#' &&
         (1..6).all { hex[it] in '0'..'9' || hex[it] in 'A'..'F' }
@@ -51,6 +55,11 @@ internal object AppearanceCodec {
         val palette = when (value.basePalette) {
             AppearanceBasePalette.NEUTRAL -> "neutral"
             AppearanceBasePalette.VIOLET -> "violet"
+            AppearanceBasePalette.PEARL -> "pearl"
+            AppearanceBasePalette.NATURE -> "nature"
+            AppearanceBasePalette.TAIGA -> "taiga"
+            AppearanceBasePalette.MARBLE -> "marble"
+            AppearanceBasePalette.WOOD -> "wood"
         }
         val glass = when (value.glassMode) {
             AppearanceGlassMode.OFF -> "off"
@@ -71,17 +80,34 @@ internal object AppearanceCodec {
             AppearanceMotion.REDUCED -> "reduced"
             AppearanceMotion.OFF -> "off"
         }
-        return "$VERSION|$palette|$accent|$style|$glass|${value.glassIntensity}|$shape|$density|$navigationAccent|$motion"
+        // Canonical historical choices remain byte-exact V3, including explicit reset.
+        // Only new palettes or explicit relief need the V4 extension; one persisted key.
+        val historicalPalette = value.basePalette == AppearanceBasePalette.NEUTRAL || value.basePalette == AppearanceBasePalette.VIOLET
+        val extended = !historicalPalette || value.badgeStyle == AppearanceBadgeStyle.RELIEF
+        val version = if (extended) VERSION else PREVIOUS_VERSION
+        val core = "$version|$palette|$accent|$style|$glass|${value.glassIntensity}|$shape|$density|$navigationAccent|$motion"
+        val badge = when (value.badgeStyle) {
+            AppearanceBadgeStyle.FLAT -> "flat"
+            AppearanceBadgeStyle.RELIEF -> "relief"
+        }
+        return if (extended) "$core|$badge" else core
     }
 
     fun decode(raw: String?): AppearanceSettings {
         if (raw == null || raw.length > MAX_DOCUMENT_LENGTH) return AppearanceSettings()
         val fields = raw.split('|')
         val legacy = fields.size == 4 && fields[0] == LEGACY_VERSION
-        if (!legacy && (fields.size != 10 || fields[0] != VERSION)) return AppearanceSettings()
+        val previous = fields.size == 10 && fields[0] == PREVIOUS_VERSION
+        val current = fields.size == 11 && fields[0] == VERSION
+        if (!legacy && !previous && !current) return AppearanceSettings()
         val palette = when (fields[1]) {
             "neutral" -> AppearanceBasePalette.NEUTRAL
             "violet" -> AppearanceBasePalette.VIOLET
+            "pearl" -> if (current) AppearanceBasePalette.PEARL else return AppearanceSettings()
+            "nature" -> if (current) AppearanceBasePalette.NATURE else return AppearanceSettings()
+            "taiga" -> if (current) AppearanceBasePalette.TAIGA else return AppearanceSettings()
+            "marble" -> if (current) AppearanceBasePalette.MARBLE else return AppearanceSettings()
+            "wood" -> if (current) AppearanceBasePalette.WOOD else return AppearanceSettings()
             else -> return AppearanceSettings()
         }
         val accent = when {
@@ -128,6 +154,14 @@ internal object AppearanceCodec {
             "off" -> AppearanceMotion.OFF
             else -> return AppearanceSettings()
         }
-        return AppearanceSettings(accent, style, palette, glass, intensity, shape, density, navigationAccent, motion)
+        val badge = if (current) when (fields[10]) {
+            "flat" -> AppearanceBadgeStyle.FLAT
+            "relief" -> AppearanceBadgeStyle.RELIEF
+            else -> return AppearanceSettings()
+        } else AppearanceBadgeStyle.FLAT
+        // Reject noncanonical dual encodings, including V4 versions of ordinary historical settings.
+        if (current && badge == AppearanceBadgeStyle.FLAT &&
+            (palette == AppearanceBasePalette.NEUTRAL || palette == AppearanceBasePalette.VIOLET)) return AppearanceSettings()
+        return AppearanceSettings(accent, style, palette, glass, intensity, shape, density, navigationAccent, motion, badge)
     }
 }

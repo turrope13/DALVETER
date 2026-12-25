@@ -16,6 +16,7 @@ class AppearanceCodecTest {
         assertEquals(AppearanceDensity.COMFORTABLE, defaults.density)
         assertNull(defaults.navigationAccentHex)
         assertEquals(AppearanceMotion.SYSTEM, defaults.motion)
+        assertEquals(AppearanceBadgeStyle.FLAT, defaults.badgeStyle)
         for (palette in AppearanceBasePalette.entries) {
             for (style in AppearanceIconStyle.entries) {
                 for (hex in listOf(null, "#000000", "#FFFFFF", "#A1B2C3")) {
@@ -60,7 +61,8 @@ class AppearanceCodecTest {
     }
 
     @Test fun allGreenV2DocumentsDecodeWithOnlyNewDefaults() {
-        for (palette in AppearanceBasePalette.entries) {
+        // These are the only historically shipped v2 palette tokens.
+        for (palette in listOf(AppearanceBasePalette.NEUTRAL, AppearanceBasePalette.VIOLET)) {
             for (style in AppearanceIconStyle.entries) {
                 for (hex in listOf(null, "#000000", "#FFFFFF", "#A1B2C3")) {
                     val rawPalette = if (palette == AppearanceBasePalette.NEUTRAL) "neutral" else "violet"
@@ -78,7 +80,8 @@ class AppearanceCodecTest {
 
     @Test fun allExpandedOptionsAndBoundaryColorsRoundTripCanonically() {
         var cases = 0
-        for (palette in AppearanceBasePalette.entries)
+        // Preserve the exact historical 11,520 combinations and canonical v3 output.
+        for (palette in listOf(AppearanceBasePalette.NEUTRAL, AppearanceBasePalette.VIOLET))
             for (style in AppearanceIconStyle.entries)
                 for (accent in listOf(null, "#000000", "#FFFFFF", "#A1B2C3"))
                     for (glass in AppearanceGlassMode.entries)
@@ -135,4 +138,74 @@ class AppearanceCodecTest {
             assertEquals(AppearanceSettings(), AppearanceCodec.decode(raw))
         }
     }
+
+    @Test fun premiumV4OptionsRoundTripAndDoNotChangeLegacyEncoding() {
+        var cases = 0
+        for (palette in AppearanceBasePalette.entries)
+            for (badge in AppearanceBadgeStyle.entries)
+                for (icon in AppearanceIconStyle.entries)
+                    for (accent in listOf(null, "#000000", "#A1B2C3", "#FFFFFF"))
+                        for (glass in AppearanceGlassMode.entries)
+                            for (intensity in listOf(0, 1, 50, 99, 100))
+                                for (shape in AppearanceCardShape.entries)
+                                    for (density in AppearanceDensity.entries)
+                                        for (nav in listOf(null, "#000000", "#526684", "#FFFFFF"))
+                                            for (motion in AppearanceMotion.entries) {
+                                                val historicalPalette = palette == AppearanceBasePalette.NEUTRAL || palette == AppearanceBasePalette.VIOLET
+                                                val extended = !historicalPalette || badge == AppearanceBadgeStyle.RELIEF
+                                                if (!extended) continue // historical 11,520 covered separately above
+                                                val value = AppearanceSettings(accent, icon, palette, glass, intensity,
+                                                    shape, density, nav, motion, badge)
+                                                val raw = requireNotNull(AppearanceCodec.encode(value))
+                                                assertEquals(11, raw.split('|').size)
+                                                assertEquals("4", raw.substringBefore('|'))
+                                                assertEquals(value, AppearanceCodec.decode(raw))
+                                                assertEquals(raw, AppearanceCodec.encode(AppearanceCodec.decode(raw)))
+                                                cases++
+                                            }
+        assertEquals(69_120, cases)
+        val longest = "4|neutral|#FFFFFF|rounded|frost|100|rounded|comfortable|#FFFFFF|reduced|relief"
+        val value = AppearanceSettings("#FFFFFF", AppearanceIconStyle.ROUNDED, AppearanceBasePalette.NEUTRAL,
+            AppearanceGlassMode.FROST, 100, AppearanceCardShape.ROUNDED, AppearanceDensity.COMFORTABLE,
+            "#FFFFFF", AppearanceMotion.REDUCED, AppearanceBadgeStyle.RELIEF)
+        assertEquals(78, longest.length)
+        assertEquals(longest, AppearanceCodec.encode(value))
+        assertEquals(value, AppearanceCodec.decode(longest))
+        assertEquals("3|neutral|#FFFFFF|rounded|frost|100|rounded|comfortable|#FFFFFF|reduced",
+            AppearanceCodec.encode(value.copy(badgeStyle = AppearanceBadgeStyle.FLAT)))
+    }
+
+    @Test fun premiumFieldsCannotLeakIntoOldOrNonCanonicalFutureDocuments() {
+        val defaults = AppearanceSettings()
+        for (palette in listOf("pearl", "nature", "taiga", "marble", "wood")) {
+            assertEquals(defaults, AppearanceCodec.decode("2|$palette|default|outline"))
+            assertEquals(defaults, AppearanceCodec.decode("3|$palette|default|outline|off|50|normal|comfortable|inherit|system"))
+        }
+        for ((palette, token) in listOf(AppearanceBasePalette.PEARL to "pearl", AppearanceBasePalette.NATURE to "nature",
+            AppearanceBasePalette.TAIGA to "taiga", AppearanceBasePalette.MARBLE to "marble", AppearanceBasePalette.WOOD to "wood")) {
+            for (badge in AppearanceBadgeStyle.entries) {
+                val value = AppearanceSettings(basePalette = palette, badgeStyle = badge)
+                val raw = "4|$token|default|outline|off|50|normal|comfortable|inherit|system|${if (badge == AppearanceBadgeStyle.FLAT) "flat" else "relief"}"
+                assertEquals(raw, AppearanceCodec.encode(value))
+                assertEquals(value, AppearanceCodec.decode(raw))
+            }
+        }
+        val valid = "4|pearl|default|rounded|frost|75|rounded|comfortable|inherit|system|relief"
+        val desired = AppearanceSettings(iconStyle = AppearanceIconStyle.ROUNDED, basePalette = AppearanceBasePalette.PEARL,
+            glassMode = AppearanceGlassMode.FROST, glassIntensity = 75, cardShape = AppearanceCardShape.ROUNDED,
+            badgeStyle = AppearanceBadgeStyle.RELIEF)
+        assertEquals(desired, AppearanceCodec.decode(valid))
+        assertEquals(valid, AppearanceCodec.encode(desired))
+        assertEquals(desired.copy(badgeStyle = AppearanceBadgeStyle.FLAT), AppearanceCodec.decode(valid.replace("|relief", "|flat")))
+        for (raw in listOf(
+            "1|#ABCDEF|rounded", valid.replaceFirst("4|", "5|"), valid.replaceFirst("4|", "04|"),
+            valid.replace("|pearl|", "|PEARL|"), valid.replace("|pearl|", "|forest|"),
+            valid.replace("|relief", "|RELIEF"), valid.replace("|relief", "|3d"), valid.replace("|relief", "|"),
+            valid.replace("|relief", ""), valid + "|extra", valid.replace("|75|", "|075|"),
+            valid.replace("|relief", "|flat").replace("|pearl|", "|neutral|"),
+            valid.replace("|relief", "|flat").replace("|pearl|", "|violet|"),
+            valid.replace("|default|", "|#aabbcc|"), "4|" + "|".repeat(4096)
+        )) assertEquals(defaults, AppearanceCodec.decode(raw))
+    }
+
 }

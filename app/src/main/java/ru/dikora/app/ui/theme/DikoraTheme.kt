@@ -193,6 +193,257 @@ internal val DarkColors = VioletDarkColors.copy(
     surfaceTint = Color(0xFFF3F3F3)
 )
 
+// New opt-in paired palettes derived from the approved original concepts.
+// Keep the semantic teal/amber/red roles and original NEUTRAL/VIOLET intact.
+// Main accent and muted ink are fitted for AA on dense and 20%-tinted action
+// surfaces. The selected style never modifies the separate legacy map theme.
+
+// Alpine Pearl / Midnight Titan — cool pearl, navy, lavender-blue.
+internal val PearlLightColors = VioletLightColors.copy(
+    primary = Color(0xFF5245B8),
+    primaryContainer = Color(0xFFEEEAFE),
+    onPrimaryContainer = Color(0xFF5843C6),
+    background = Color(0xFFEDF1F8),
+    onBackground = Color(0xFF192237),
+    onSurface = Color(0xFF192237),
+    surfaceVariant = Color(0xFFF1F4FA),
+    onSurfaceVariant = Color(0xFF5E6B83),
+    surfaceContainerLow = Color(0xFFF8FAFE),
+    surfaceContainer = Color(0xFFF5F6FF),
+    surfaceContainerHigh = Color(0xFFF1F4FA),
+    surfaceContainerHighest = Color(0xFFE8EDF7),
+    surfaceDim = Color(0xFFE8EDF7),
+    inversePrimary = Color(0xFFA998FB),
+    surfaceTint = Color(0xFF5245B8)
+)
+
+internal val PearlDarkColors = VioletDarkColors.copy(
+    primary = Color(0xFFCDD8FF),
+    onPrimary = Color(0xFF101725),
+    primaryContainer = Color(0xFF2E4064),
+    onPrimaryContainer = Color(0xFFD9E4FF),
+    background = Color(0xFF101727),
+    onBackground = Color(0xFFF3F6FB),
+    surface = Color(0xFF24324D),
+    onSurface = Color(0xFFF3F6FB),
+    surfaceVariant = Color(0xFF293953),
+    onSurfaceVariant = Color(0xFFA9BAD1),
+    surfaceContainerLowest = Color(0xFF101727),
+    surfaceContainerLow = Color(0xFF19243C),
+    surfaceContainer = Color(0xFF1B263C),
+    surfaceContainerHigh = Color(0xFF24324D),
+    surfaceContainerHighest = Color(0xFF293953),
+    surfaceDim = Color(0xFF101727),
+    surfaceBright = Color(0xFF293953),
+    inversePrimary = Color(0xFF6252DB),
+    surfaceTint = Color(0xFFCDD8FF)
+)
+
+// Northern Terrain / Forest — soft sage and deep forest.
+internal val NatureLightColors = VioletLightColors.copy(
+    primary = Color(0xFF21604C),
+    primaryContainer = Color(0xFFE4F0E7),
+    onPrimaryContainer = Color(0xFF24644E),
+    background = Color(0xFFF0F3ED),
+    onBackground = Color(0xFF193329),
+    surface = Color(0xFFFFFFFB),
+    onSurface = Color(0xFF193329),
+    surfaceVariant = Color(0xFFEEF3EA),
+    onSurfaceVariant = Color(0xFF5C6D61),
+    outline = Color(0xFF68796B),
+    outlineVariant = Color(0xFF748676),
+    surfaceContainerLowest = Color(0xFFFFFFFB),
+    surfaceContainerLow = Color(0xFFF5F8F1),
+    surfaceContainer = Color(0xFFF1F5EC),
+    surfaceContainerHigh = Color(0xFFEEF3EA),
+    surfaceContainerHighest = Color(0xFFE4EDE1),
+    surfaceDim = Color(0xFFE4EDE1),
+    surfaceBright = Color(0xFFFFFFFB),
+    inverseSurface = Color(0xFF253C33),
+    inverseOnSurface = Color(0xFFF5F9F3),
+    inversePrimary = Color(0xFF9CE0B8),
+    surfaceTint = Color(0xFF21604C)
+)
+
+internal val NatureDarkColors = VioletDarkColors.copy(
+    primary = Color(0xFFBBEACE),
+    onPrimary = Color(0xFF10291F),
+    primaryContainer = Color(0xFF2B493D),
+    onPrimaryContainer = Color(0xFFD7F3E2),
+    background = Color(0xFF13231D),
+    onBackground = Color(0xFFEDF6EF),
+    surface = Color(0xFF233C31),
+    onSurface = Color(0xFFEDF6EF),
+    surfaceVariant = Color(0xFF2B4438),
+    onSurfaceVariant = Color(0xFFB2C9B6),
+    outline = Color(0xFF9BAC9D),
+    outlineVariant = Color(0xFF849B8C),
+    surfaceContainerLowest = Color(0xFF13231D),
+    surfaceContainerLow = Color(0xFF192D24),
+    surfaceContainer = Color(0xFF203629),
+    surfaceContainerHigh = Color(0xFF233C31),
+    surfaceContainerHighest = Color(0xFF2B4438),
+    surfaceDim = Color(0xFF13231D),
+    surfaceBright = Color(0xFF2B4438),
+    inverseSurface = Color(0xFFE6F3E9),
+    inverseOnSurface = Color(0xFF253C33),
+    inversePrimary = Color(0xFF28765D),
+    surfaceTint = Color(0xFFBBEACE)
+)
+
+// Taiga — northern mist and cooler spruce/slate.
+internal val TaigaLightColors = VioletLightColors.copy(
+    primary = Color(0xFF225D5D),
+    primaryContainer = Color(0xFFD9EDEB),
+    onPrimaryContainer = Color(0xFF245955),
+    background = Color(0xFFE7F1F1),
+    onBackground = Color(0xFF193336),
+    surface = Color(0xFFF8FCFC),
+    onSurface = Color(0xFF193336),
+    surfaceVariant = Color(0xFFE9F2F1),
+    onSurfaceVariant = Color(0xFF526A6C),
+    outline = Color(0xFF647D7E),
+    outlineVariant = Color(0xFF708587),
+    surfaceContainerLow = Color(0xFFF3F9F9),
+    surfaceContainer = Color(0xFFEDF5F4),
+    surfaceContainerHigh = Color(0xFFE9F2F1),
+    surfaceContainerHighest = Color(0xFFDEEAE9),
+    surfaceDim = Color(0xFFDEEAE9),
+    surfaceBright = Color(0xFFF8FCFC),
+    inverseSurface = Color(0xFF263F43),
+    inverseOnSurface = Color(0xFFEEF7F7),
+    inversePrimary = Color(0xFFA7DEDC),
+    surfaceTint = Color(0xFF225D5D)
+)
+
+internal val TaigaDarkColors = VioletDarkColors.copy(
+    primary = Color(0xFFC7EAE8),
+    onPrimary = Color(0xFF0E292A),
+    primaryContainer = Color(0xFF294B4D),
+    onPrimaryContainer = Color(0xFFDAF5F1),
+    background = Color(0xFF102326),
+    onBackground = Color(0xFFEEF7F7),
+    surface = Color(0xFF1D3438),
+    onSurface = Color(0xFFEEF7F7),
+    surfaceVariant = Color(0xFF294449),
+    onSurfaceVariant = Color(0xFFAAC8C9),
+    outline = Color(0xFF8FADAF),
+    outlineVariant = Color(0xFF809B9D),
+    surfaceContainerLowest = Color(0xFF102326),
+    surfaceContainerLow = Color(0xFF172C30),
+    surfaceContainer = Color(0xFF20383C),
+    surfaceContainerHigh = Color(0xFF233D42),
+    surfaceContainerHighest = Color(0xFF294449),
+    surfaceDim = Color(0xFF102326),
+    surfaceBright = Color(0xFF294449),
+    inverseSurface = Color(0xFFE6F3F2),
+    inverseOnSurface = Color(0xFF263F43),
+    inversePrimary = Color(0xFF276A6A),
+    surfaceTint = Color(0xFFC7EAE8)
+)
+
+// Marble — cool white/steel/plum, no texture behind text.
+internal val MarbleLightColors = VioletLightColors.copy(
+    primary = Color(0xFF684974),
+    primaryContainer = Color(0xFFEEE4F1),
+    onPrimaryContainer = Color(0xFF533661),
+    background = Color(0xFFF1F2F5),
+    onBackground = Color(0xFF252733),
+    surface = Color(0xFFFEFEFF),
+    onSurface = Color(0xFF252733),
+    surfaceVariant = Color(0xFFEDEEF3),
+    onSurfaceVariant = Color(0xFF606373),
+    outline = Color(0xFF777A89),
+    outlineVariant = Color(0xFF7B7E8E),
+    surfaceContainerLow = Color(0xFFF8F9FB),
+    surfaceContainer = Color(0xFFF4F5F8),
+    surfaceContainerHigh = Color(0xFFEDEEF3),
+    surfaceContainerHighest = Color(0xFFE6E7ED),
+    surfaceDim = Color(0xFFE6E7ED),
+    inverseSurface = Color(0xFF2E303B),
+    inverseOnSurface = Color(0xFFF5F5F8),
+    inversePrimary = Color(0xFFD0B9DF),
+    surfaceTint = Color(0xFF684974)
+)
+
+internal val MarbleDarkColors = VioletDarkColors.copy(
+    primary = Color(0xFFE3D5EC),
+    onPrimary = Color(0xFF27192F),
+    primaryContainer = Color(0xFF443D51),
+    onPrimaryContainer = Color(0xFFF2E6FA),
+    background = Color(0xFF171920),
+    onBackground = Color(0xFFF4F4F8),
+    surface = Color(0xFF2C2F3A),
+    onSurface = Color(0xFFF4F4F8),
+    surfaceVariant = Color(0xFF3B3D49),
+    onSurfaceVariant = Color(0xFFC3C4D0),
+    outline = Color(0xFFA2A5B6),
+    outlineVariant = Color(0xFF9093A5),
+    surfaceContainerLowest = Color(0xFF171920),
+    surfaceContainerLow = Color(0xFF23252F),
+    surfaceContainer = Color(0xFF2A2D37),
+    surfaceContainerHigh = Color(0xFF333540),
+    surfaceContainerHighest = Color(0xFF3B3D49),
+    surfaceDim = Color(0xFF171920),
+    surfaceBright = Color(0xFF3B3D49),
+    inverseSurface = Color(0xFFECECF2),
+    inverseOnSurface = Color(0xFF2E303B),
+    inversePrimary = Color(0xFF694A75),
+    surfaceTint = Color(0xFFE3D5EC)
+)
+
+// Wood — warm cream/walnut/copper, no texture behind text.
+internal val WoodLightColors = VioletLightColors.copy(
+    primary = Color(0xFF74462D),
+    primaryContainer = Color(0xFFF4DFCF),
+    onPrimaryContainer = Color(0xFF704126),
+    background = Color(0xFFF5EEE4),
+    onBackground = Color(0xFF342A22),
+    surface = Color(0xFFFFF9EF),
+    onSurface = Color(0xFF342A22),
+    surfaceVariant = Color(0xFFF2EADF),
+    onSurfaceVariant = Color(0xFF6D5B48),
+    outline = Color(0xFF837464),
+    outlineVariant = Color(0xFF887B6B),
+    surfaceContainerLowest = Color(0xFFFFFCF5),
+    surfaceContainerLow = Color(0xFFFAF5EB),
+    surfaceContainer = Color(0xFFF6EFE4),
+    surfaceContainerHigh = Color(0xFFF2EADF),
+    surfaceContainerHighest = Color(0xFFEDE4D6),
+    surfaceDim = Color(0xFFEDE4D6),
+    surfaceBright = Color(0xFFFFF9EF),
+    inverseSurface = Color(0xFF49382C),
+    inverseOnSurface = Color(0xFFFCF4E9),
+    inversePrimary = Color(0xFFE5BB94),
+    surfaceTint = Color(0xFF74462D)
+)
+
+internal val WoodDarkColors = VioletDarkColors.copy(
+    primary = Color(0xFFEDD1B6),
+    onPrimary = Color(0xFF321F12),
+    primaryContainer = Color(0xFF50392D),
+    onPrimaryContainer = Color(0xFFFAE6D1),
+    background = Color(0xFF241B16),
+    onBackground = Color(0xFFFFF4E7),
+    surface = Color(0xFF382B22),
+    onSurface = Color(0xFFFFF4E7),
+    surfaceVariant = Color(0xFF47372C),
+    onSurfaceVariant = Color(0xFFD2BFAE),
+    outline = Color(0xFFB4A28D),
+    outlineVariant = Color(0xFF9E8C77),
+    surfaceContainerLowest = Color(0xFF241B16),
+    surfaceContainerLow = Color(0xFF30231C),
+    surfaceContainer = Color(0xFF3B2D23),
+    surfaceContainerHigh = Color(0xFF403127),
+    surfaceContainerHighest = Color(0xFF47372C),
+    surfaceDim = Color(0xFF241B16),
+    surfaceBright = Color(0xFF47372C),
+    inverseSurface = Color(0xFFF4E5D6),
+    inverseOnSurface = Color(0xFF49382C),
+    inversePrimary = Color(0xFF8C5536),
+    surfaceTint = Color(0xFFEDD1B6)
+)
+
 object DikoraFontFamily {
     val Heading: FontFamily = variableFontFamily(
         R.font.manrope, FontWeight.Normal, FontWeight.Medium, FontWeight.SemiBold, FontWeight.Bold
@@ -297,6 +548,11 @@ internal fun resolveDalveterAppearanceScheme(
     val base = when (appearance.basePalette) {
         ru.dikora.app.data.appearance.AppearanceBasePalette.NEUTRAL -> if (darkTheme) DarkColors else LightColors
         ru.dikora.app.data.appearance.AppearanceBasePalette.VIOLET -> if (darkTheme) VioletDarkColors else VioletLightColors
+        ru.dikora.app.data.appearance.AppearanceBasePalette.PEARL -> if (darkTheme) PearlDarkColors else PearlLightColors
+        ru.dikora.app.data.appearance.AppearanceBasePalette.NATURE -> if (darkTheme) NatureDarkColors else NatureLightColors
+        ru.dikora.app.data.appearance.AppearanceBasePalette.TAIGA -> if (darkTheme) TaigaDarkColors else TaigaLightColors
+        ru.dikora.app.data.appearance.AppearanceBasePalette.MARBLE -> if (darkTheme) MarbleDarkColors else MarbleLightColors
+        ru.dikora.app.data.appearance.AppearanceBasePalette.WOOD -> if (darkTheme) WoodDarkColors else WoodLightColors
     }
     return appearanceColorScheme(base, appearance.accentHex, darkTheme)
 }

@@ -16,6 +16,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.SemanticsActions
@@ -35,6 +36,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import ru.dikora.app.data.appearance.AppearanceBasePalette
 import ru.dikora.app.data.appearance.AppearanceGlassMode
 import ru.dikora.app.data.appearance.AppearanceMotion
 import ru.dikora.app.data.appearance.AppearanceSettings
@@ -62,13 +64,23 @@ class DalveterWeatherSyntheticCaptureTest {
     @Test fun syntheticForecastPanelsLight() = render(false, "redesign-weather-synthetic-light")
     @Test fun syntheticForecastPanelsDark() = render(true, "redesign-weather-synthetic-dark")
 
+    @Test fun premiumPearlLightSyntheticForecastPanels() = render(
+        false, "redesign-weather-premium-pearl-light",
+        appearance.copy(basePalette = AppearanceBasePalette.PEARL, glassMode = AppearanceGlassMode.OFF)
+    )
+
+    @Test fun premiumNatureDarkSyntheticForecastPanels() = render(
+        true, "redesign-weather-premium-nature-dark",
+        appearance.copy(basePalette = AppearanceBasePalette.NATURE, glassMode = AppearanceGlassMode.FROST)
+    )
+
     private val appearance = AppearanceSettings(
         glassMode = AppearanceGlassMode.FROST,
         glassIntensity = 75,
         motion = AppearanceMotion.OFF
     )
 
-    private fun render(dark: Boolean, name: String) {
+    private fun render(dark: Boolean, name: String, themeAppearance: AppearanceSettings = appearance) {
         // Deliberately fixed historic timestamps; no real town, source, ID, or measured values.
         val t = 1_700_000_000_000L
         val points = listOf(
@@ -87,6 +99,8 @@ class DalveterWeatherSyntheticCaptureTest {
         var height = 0
         var density = 0f
         var font = 0f
+        var renderedBackground = Color.Unspecified
+        var renderedSurface = Color.Unspecified
         compose.setContent {
             val configuration = LocalConfiguration.current
             val localDensity = LocalDensity.current
@@ -96,7 +110,12 @@ class DalveterWeatherSyntheticCaptureTest {
                 density = localDensity.density
                 font = localDensity.fontScale
             }
-            DikoraAppearanceTheme(darkTheme = dark, appearance = appearance) {
+            DikoraAppearanceTheme(darkTheme = dark, appearance = themeAppearance) {
+                val scheme = MaterialTheme.colorScheme
+                SideEffect {
+                    renderedBackground = scheme.background
+                    renderedSurface = scheme.surface
+                }
                 Column(
                     Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)
                         .safeDrawingPadding().padding(horizontal = 16.dp, vertical = 10.dp),
@@ -126,6 +145,13 @@ class DalveterWeatherSyntheticCaptureTest {
             assertEquals(844, height)
             assertEquals(1f, density, 0f)
             assertEquals(1f, font, 0f)
+            if (themeAppearance.basePalette == AppearanceBasePalette.PEARL) {
+                assertEquals(Color(0xFFEDF1F8), renderedBackground)
+                assertEquals(Color.White, renderedSurface)
+            } else if (themeAppearance.basePalette == AppearanceBasePalette.NATURE) {
+                assertEquals(Color(0xFF13231D), renderedBackground)
+                assertEquals(Color(0xFF233C31), renderedSurface)
+            }
         }
 
         // All displayed controls and values must fit together without scrolling/cropping.
@@ -221,6 +247,9 @@ class DalveterWeatherSyntheticCaptureTest {
     }
 
     private companion object {
-        val CAPTURE_NAMES = setOf("redesign-weather-synthetic-light", "redesign-weather-synthetic-dark")
+        val CAPTURE_NAMES = setOf(
+            "redesign-weather-synthetic-light", "redesign-weather-synthetic-dark",
+            "redesign-weather-premium-pearl-light", "redesign-weather-premium-nature-dark"
+        )
     }
 }

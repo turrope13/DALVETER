@@ -1,0 +1,66 @@
+{
+  "status": "Original Blender 4.3.2 CPU Cycles renders verified (3/3), Android native display not yet run",
+  "scope": "Home decorative badge and its exact Appearance preview only, RELIEF choice. Existing FLAT vector icon packs remain selected. No map asset changes.",
+  "source": "Original geometry primitives, original material/light setup authored for DALVETER, no external artwork/textures/fonts in renders.",
+  "renderer": "Blender4.3.2 Cycles CPU 64 samples, no external assets, no OIDN support; initial denoise failed, verified successful rerender exit0",
+  "source_script_sha256": "c3a9b54b9a36f9e7ff3511f6a97691745c0d9760be16400d91c6c833938ec8c5",
+  "assets": [
+    {
+      "path": "app/src/main/res/drawable-nodpi/dv_premium_home_weather.png",
+      "sha256": "cd10604dafa00a8cb9ebe9f95aded931e09f5aba35b06a041bf958b72d8769e1",
+      "git_blob": "9a1370c76fe804b96190bc2ddf3fa91527413fac",
+      "bytes": 89759,
+      "image_size": [
+        256,
+        256
+      ],
+      "alpha_bbox": [
+        18,
+        26,
+        237,
+        241
+      ],
+      "editable_original_blend_sha256": "455103c3b93faa0c1f920a94dd4e47a515134267f05cbaf1f0524b032c40ee4e",
+      "render_script": "render_badges.py",
+      "artist_provenance": "Original procedural Blender geometry created for DALVETER."
+    },
+    {
+      "path": "app/src/main/res/drawable-nodpi/dv_premium_home_outing.png",
+      "sha256": "71fa704c0949d5b09d1201eb97f66c069f7fae9578d6c4ea926e3509e77f5782",
+      "git_blob": "f002f2fb27543c45e7f06b88315ac9887d3e44f1",
+      "bytes": 92716,
+      "image_size": [
+        256,
+        256
+      ],
+      "alpha_bbox": [
+        18,
+        26,
+        237,
+        241
+      ],
+      "editable_original_blend_sha256": "be03a5f2abfd87cc5640f505260bf8ae9577cfc98aa363cc27efdaae1234b128",
+      "render_script": "render_badges.py",
+      "artist_provenance": "Original procedural Blender geometry created for DALVETER."
+    },
+    {
+      "path": "app/src/main/res/drawable-nodpi/dv_premium_home_community.png",
+      "sha256": "8e97fd161ebfddd1a5a323aafc45994078fdf896cfd4f1e3724097929c0fac46",
+      "git_blob": "488434c07e8a21eee4bed750f95ea19e357479f6",
+      "bytes": 93804,
+      "image_size": [
+        256,
+        256
+      ],
+      "alpha_bbox": [
+        18,
+        26,
+        237,
+        241
+      ],
+      "editable_original_blend_sha256": "0f3ec6585400d094fd31a94f3756c5623dccd7242edabaea84eaaf70058e4d0f",
+      "render_script": "render_badges.py",
+      "artist_provenance": "Original procedural Blender geometry created for DALVETER."
+    }
+  ]
+}

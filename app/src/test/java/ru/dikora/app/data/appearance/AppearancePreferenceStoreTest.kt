@@ -227,4 +227,60 @@ class AppearancePreferenceStoreTest {
         assertEquals(PreferenceWriteResult.CONFIRMED, AppearancePreferences.reset(context))
         assertEquals(AppearanceSettings(), AppearancePreferences.read(context))
     }
+
+    @Test fun oldV3StaysByteExactUntilExplicitPremiumSaveAndLegacyReset() {
+        val prefs = preferences()
+        val rawV3 = "3|violet|#A1B2C3|rounded|clear|80|rounded|compact|#246BD6|reduced"
+        val rawV1 = "1|#ABCDEF|rounded"
+        check(prefs.edit().putString(key, rawV3).putString("appearance_v1", rawV1)
+            .putString("unrelated", "keep").commit())
+        var edits = 0
+        var commits = 0
+        var puts = 0
+        val counted = object : SharedPreferences by prefs {
+            override fun edit(): SharedPreferences.Editor {
+                edits++
+                val delegate = prefs.edit()
+                return object : SharedPreferences.Editor by delegate {
+                    override fun putString(key: String?, value: String?): SharedPreferences.Editor {
+                        assertEquals(AppearancePreferences.DOCUMENT_KEY, key)
+                        puts++
+                        delegate.putString(key, value)
+                        return this
+                    }
+                    override fun commit(): Boolean { commits++; return delegate.commit() }
+                }
+            }
+        }
+        val store = AppearancePreferenceStore(counted)
+        assertEquals(custom, store.read())
+        assertEquals(custom, AppearancePreferenceStore(counted).read())
+        assertEquals(rawV3, prefs.getString(key, null))
+        assertEquals(0, edits); assertEquals(0, commits); assertEquals(0, puts)
+        val premium = custom.copy(basePalette = AppearanceBasePalette.NATURE, badgeStyle = AppearanceBadgeStyle.RELIEF)
+        val rawV4 = "4|nature|#A1B2C3|rounded|clear|80|rounded|compact|#246BD6|reduced|relief"
+        assertEquals(PreferenceWriteResult.CONFIRMED, store.save(premium))
+        assertEquals(1, edits); assertEquals(1, commits); assertEquals(1, puts)
+        assertEquals(rawV4, prefs.getString(key, null))
+        assertEquals(premium, AppearancePreferenceStore(counted).read())
+        assertEquals(rawV4, prefs.getString(key, null))
+        assertEquals(1, edits)
+        assertEquals(PreferenceWriteResult.CONFIRMED, store.reset())
+        assertEquals(2, edits); assertEquals(2, commits); assertEquals(2, puts)
+        assertEquals("3|neutral|default|outline|off|50|normal|comfortable|inherit|system", prefs.getString(key, null))
+        assertEquals(rawV1, prefs.getString("appearance_v1", null))
+        assertEquals("keep", prefs.getString("unrelated", null))
+    }
+
+    @Test fun malformedPremiumAndUnknownFuturePayloadStayRawWithoutRepair() {
+        val prefs = preferences()
+        for (raw in listOf("4|nature|default|outline|frost|50|normal|comfortable|inherit|system|unknown",
+            "5|pearl|default|outline|off|50|normal|comfortable|inherit|system|flat",
+            "3|nature|default|outline|off|50|normal|comfortable|inherit|system")) {
+            check(prefs.edit().putString(key, raw).commit())
+            assertEquals(AppearanceSettings(), AppearancePreferenceStore(prefs).read())
+            assertEquals(raw, prefs.getString(key, null))
+        }
+    }
+
 }

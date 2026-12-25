@@ -31,6 +31,7 @@ import ru.dikora.app.data.LocalStore
 class HomeSymmetricCardGeometryTest {
     @get:Rule val compose = createComposeRule()
 
+    // Historical method identity retained; the approved compact redesign changes the normal height to 198dp.
     @Test fun normalCardsShare354By212DpGeometry() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val store = LocalStore(context)
@@ -76,7 +77,7 @@ class HomeSymmetricCardGeometryTest {
                 }
                 val card = compose.onNode(cardTag)
                     .assertWidthIsEqualTo(354.dp)
-                    .assertHeightIsEqualTo(212.dp)
+                    .assertHeightIsEqualTo(198.dp)
                 val node = card.fetchSemanticsNode()
                 anchors += node.positionInRoot.x
                 assertEquals("Visible card width must be unclipped: $tag", node.size.width.toFloat(),

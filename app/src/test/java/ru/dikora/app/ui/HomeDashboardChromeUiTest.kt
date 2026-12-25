@@ -35,6 +35,7 @@ import ru.dikora.app.data.appearance.AppearanceGlassMode
 import ru.dikora.app.data.appearance.AppearanceMotion
 import ru.dikora.app.data.appearance.AppearanceSettings
 import ru.dikora.app.ui.screens.HomeDashboardBlock
+import ru.dikora.app.ui.screens.HomeDashboardInfoPanel
 import ru.dikora.app.ui.screens.homeDashboardChromeTokens
 import ru.dikora.app.ui.theme.DalveterIconKey
 import ru.dikora.app.ui.theme.DikoraAppearanceTheme
@@ -61,10 +62,12 @@ class HomeDashboardChromeUiTest {
         compose.setContent {
             DikoraAppearanceTheme(dark, appearance.value) {
                 Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).padding(horizontal = 18.dp)) {
-                    HomeDashboardBlock("weather", "Погода", DalveterIconKey.WEATHER, "Подробнее о погоде", { opens++ }) {
-                        Text("Нет сохранённых данных", style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Bold)
-                        Text("Прогноз и журнал наблюдений", style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    HomeDashboardBlock("weather", "Погода", DalveterIconKey.WEATHER, "Подробнее о погоде", { opens++ },
+                        subtitle = "Нет сохранённых данных") {
+                        HomeDashboardInfoPanel(DalveterIconKey.WEATHER) {
+                            Text("Прогноз и журнал наблюдений", style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
                     }
                 }
             }
@@ -92,11 +95,11 @@ class HomeDashboardChromeUiTest {
     private fun verifyGeometryAndTitle() {
         val card = hasTestTag("home-block-weather")
         compose.onNode(card, useUnmergedTree = true).assertIsDisplayed().assertHasNoClickAction()
-            .assertWidthIsEqualTo(354.dp).assertHeightIsEqualTo(212.dp)
+            .assertWidthIsEqualTo(354.dp).assertHeightIsEqualTo(198.dp)
         compose.onNodeWithTag("home-cta-weather").assertHasClickAction().assertIsEnabled()
             .assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp)
         compose.onNodeWithTag("home-expressive-icon-weather", useUnmergedTree = true).assertHasNoClickAction()
-            .assertWidthIsEqualTo(42.dp).assertHeightIsEqualTo(42.dp)
+            .assertWidthIsEqualTo(56.dp).assertHeightIsEqualTo(56.dp)
         compose.onNodeWithTag("home-forward-chevron-weather", useUnmergedTree = true).assertHasNoClickAction()
             .assertWidthIsEqualTo(30.dp).assertHeightIsEqualTo(30.dp)
         compose.onAllNodes(hasClickAction()).assertCountEquals(1)
@@ -104,7 +107,7 @@ class HomeDashboardChromeUiTest {
         val layouts = mutableListOf<TextLayoutResult>()
         title.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { assertTrue(it(layouts)) }
         val layout = layouts.single()
-        assertEquals(24.sp, layout.layoutInput.style.fontSize)
+        assertEquals(22.sp, layout.layoutInput.style.fontSize)
         assertEquals(1, layout.lineCount)
         assertFalse(layout.hasVisualOverflow)
     }
@@ -113,7 +116,7 @@ class HomeDashboardChromeUiTest {
     private fun actualTopStrip(): IntArray {
         compose.waitForIdle()
         val b = compose.onNodeWithTag("home-block-weather", useUnmergedTree = true).fetchSemanticsNode().boundsInWindow
-        assertEquals(354f, b.width, 1f); assertEquals(212f, b.height, 1f)
+        assertEquals(354f, b.width, 1f); assertEquals(198f, b.height, 1f)
         return compose.runOnIdle {
             val view = compose.activity.window.decorView
             val origin = IntArray(2); view.getLocationInWindow(origin)
@@ -156,6 +159,7 @@ class HomeDashboardChromeTokensTest {
                         assertTrue("Secondary CTA contrast", contrast(base.primary, stop) >= 4.5f)
                     }
                     assertTrue("Softer decorative noninteractive edge", contrast(chrome.rimCenter, chrome.center) < contrast(base.outlineVariant, chrome.center))
+                    assertTrue("Tonal secondary CTA actual pair", contrast(base.onPrimaryContainer, base.primaryContainer) >= 4.5f)
                     assertEquals(1f, chrome.rimTop.alpha, 0f)
                     assertEquals(1f, chrome.rimCenter.alpha, 0f)
                     assertEquals(1f, chrome.rimBottom.alpha, 0f)

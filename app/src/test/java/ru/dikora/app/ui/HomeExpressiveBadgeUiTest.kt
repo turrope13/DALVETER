@@ -119,10 +119,10 @@ class HomeExpressiveBadgeUiTest {
                         .fetchSemanticsNodes().isNotEmpty()
                 }
                 val card = compose.onNode(cardTag, useUnmergedTree = true).assertWidthIsEqualTo((width - 36).dp)
-                if (font == 1f) card.assertHeightIsEqualTo(212.dp)
+                if (font == 1f) card.assertHeightIsEqualTo(198.dp)
                 anchors += card.fetchSemanticsNode().boundsInRoot.left
                 val badge = compose.onNode(badgeTag, useUnmergedTree = true).assertIsDisplayed()
-                    .assertWidthIsEqualTo(42.dp).assertHeightIsEqualTo(42.dp)
+                    .assertWidthIsEqualTo(56.dp).assertHeightIsEqualTo(56.dp)
                 badge.assert(hasClickAction().not())
                 list.performScrollToNode(title)
                 assertCompleteText(compose.onNode(title, useUnmergedTree = true), item.title, font)

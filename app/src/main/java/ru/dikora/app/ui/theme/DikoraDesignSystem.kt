@@ -5,6 +5,8 @@ import android.graphics.BitmapFactory
 import android.util.LruCache
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
@@ -1258,6 +1260,7 @@ internal fun DikoraBottomNavigation(
     val active = colors.primary
     val inactive = colors.onSurfaceVariant
     val animateIndicator = appearance.motion == AppearanceMotion.SYSTEM && dikoraAnimationsEnabled()
+    val premium = isDalveterPremiumAppearance(appearance)
     val fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
     // Preserve restored legacy root destinations while presenting the approved five-item shell.
     val visibleSelected = when (selectedTab) {
@@ -1326,6 +1329,10 @@ internal fun DikoraBottomNavigation(
             val iconsOnly = policyIconsOnly || !labelsFit(labelSizes)
             val labelHeight = if (iconsOnly) 0.dp else with(density) { labelSizes.maxOf { it.second }.toDp() + 4.dp }
             val tabHeight = if (iconsOnly) 48.dp else maxOf(64.dp, 28.dp + 12.dp + labelHeight)
+            // The approved floating pill is wider only where the equal cells can safely fit it.
+            // Compact / large-font navigation retains the established 40dp decorative slot.
+            val visualPillWidth = if (premium && !iconsOnly && widthDp >= 340f) 52.dp else 40.dp
+            val visualIconSize = if (premium && visualPillWidth > 40.dp) 23.dp else 22.dp
             val contentWidth = dikoraNavigationContentWidth(widthDp, items.size).dp
             val navigationRow = if (contentWidth > maxWidth) Modifier.horizontalScroll(rememberScrollState()).width(contentWidth) else Modifier.fillMaxWidth()
             Row(navigationRow.selectableGroup(),
@@ -1335,7 +1342,9 @@ internal fun DikoraBottomNavigation(
                     // update immediately. Only the decorative fill of the incoming pill eases in.
                     val indicatorOpacity = if (animateIndicator) {
                         animateFloatAsState(targetValue = if (item.selected) 1f else 0.62f,
-                            animationSpec = tween(durationMillis = 160), label = "navigationIndicator").value
+                            animationSpec = if (premium) spring(dampingRatio = Spring.DampingRatioNoBouncy,
+                                stiffness = Spring.StiffnessMedium) else tween(durationMillis = 160),
+                            label = "navigationIndicator").value.coerceIn(0f, 1f)
                     } else 1f
                     Column(
                         Modifier.weight(1f).heightIn(min = tabHeight)
@@ -1345,12 +1354,12 @@ internal fun DikoraBottomNavigation(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center
                     ) {
-                        Box(Modifier.size(width = 40.dp, height = 28.dp)
+                        Box(Modifier.size(width = visualPillWidth, height = 28.dp)
                             .dvTestTag("dv_nav_icon_$index")
                             .background(if (item.selected) colors.primaryContainer.copy(alpha = indicatorOpacity) else Color.Transparent, DikoraTokens.pillRadius),
                             contentAlignment = Alignment.Center) {
                             DalveterStyledIcon(key = item.iconKey, contentDescription = null,
-                                tint = if (item.selected) colors.onPrimaryContainer else inactive, modifier = Modifier.size(22.dp))
+                                tint = if (item.selected) colors.onPrimaryContainer else inactive, modifier = Modifier.size(visualIconSize))
                         }
                         if (!iconsOnly) Box(Modifier.fillMaxWidth().heightIn(min = labelHeight), contentAlignment = Alignment.Center) {
                             // Required measured label width gives the text itself sufficient constraints, even
@@ -1371,6 +1380,19 @@ internal fun DikoraBottomNavigation(
     }
 }
 
+/** For the premium dock, preserve enough contrast for the weaker of its two
+ * real text roles. Legacy rendering continues to use the established primary. */
+internal fun dalveterNavigationChromeForeground(colors: ColorScheme, premium: Boolean): Color {
+    if (!premium) return colors.primary
+    fun contrast(color: Color): Float {
+        val x = color.luminance()
+        val y = colors.surface.luminance()
+        return (maxOf(x, y) + 0.05f) / (minOf(x, y) + 0.05f)
+    }
+    return if (contrast(colors.onSurfaceVariant) < contrast(colors.primary))
+        colors.onSurfaceVariant else colors.primary
+}
+
 /** Shared dock chrome: use this exact renderer for both the actual navigation and its preview. */
 @Composable
 internal fun DalveterNavigationChrome(
@@ -1380,7 +1402,8 @@ internal fun DalveterNavigationChrome(
     backdropColor: Color = colors.background,
     content: @Composable BoxScope.() -> Unit
 ) {
-    val shape = RoundedCornerShape(24.dp)
+    val premium = isDalveterPremiumAppearance(appearance)
+    val shape = RoundedCornerShape(if (premium) 25.dp else 24.dp)
     val finish = when (appearance.glassMode) {
         AppearanceGlassMode.OFF -> DalveterGlassFinish.OFF
         AppearanceGlassMode.FROST -> DalveterGlassFinish.FROST
@@ -1390,20 +1413,21 @@ internal fun DalveterNavigationChrome(
     // OFF and zero intensity retain the premium opaque dock shadow. Active glass
     // uses the shared panel's bounded shadow instead; never stack two shadows.
     val dockShadow = if (finish == DalveterGlassFinish.OFF || intensity == 0)
-        Modifier.shadow(2.dp, shape, clip = false) else Modifier
+        Modifier.shadow(if (premium) 3.dp else 2.dp, shape, clip = false) else Modifier
     DalveterGlassChrome(
         modifier = modifier.then(dockShadow),
         shape = shape,
         containerColor = colors.surface,
-        // The active label is the most contrast-sensitive dock foreground. The shared
-        // chrome must preserve it; individual labels and icons keep their explicit colors.
-        contentColor = colors.primary,
+        // The actual active/inactive labels keep explicit colors. Protect the weaker
+        // role in the premium gradient, not merely the nominal accent.
+        contentColor = dalveterNavigationChromeForeground(colors, premium),
         outlineColor = colors.outlineVariant,
         effectsEnabled = true,
         depth = DalveterGlassDepth.PANEL,
         backdropColor = backdropColor,
         glassMode = finish,
         intensity = intensity,
+        softDecorativeRim = premium,
         content = content,
     )
 }

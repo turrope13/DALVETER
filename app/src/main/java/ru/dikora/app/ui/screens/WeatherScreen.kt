@@ -114,6 +114,7 @@ import ru.dikora.app.ui.theme.DalveterAssetIcon
 import ru.dikora.app.ui.theme.DalveterGlassChrome
 import ru.dikora.app.ui.theme.DalveterGlassFinish
 import ru.dikora.app.ui.theme.LocalDalveterAppearanceSettings
+import ru.dikora.app.ui.theme.isDalveterPremiumAppearance
 import ru.dikora.app.data.appearance.AppearanceCardShape
 import ru.dikora.app.data.appearance.AppearanceDensity
 import ru.dikora.app.data.appearance.AppearanceGlassMode
@@ -1031,6 +1032,9 @@ private fun WeatherPresentationCard(
     val appearance = LocalDalveterAppearanceSettings.current
     val colors = MaterialTheme.colorScheme
     val shape = weatherCardShape()
+    // Only read-only presentation panels opt into the new finish. Editable
+    // diary cards keep their original, explicit control boundaries.
+    val premiumPanel = allowGlass && isDalveterPremiumAppearance(appearance)
     val finish = when (appearance.glassMode) {
         AppearanceGlassMode.OFF -> DalveterGlassFinish.OFF
         AppearanceGlassMode.FROST -> DalveterGlassFinish.FROST
@@ -1046,12 +1050,25 @@ private fun WeatherPresentationCard(
             outlineColor = colors.outlineVariant,
             backdropColor = colors.background,
             glassMode = finish,
-            intensity = appearance.glassIntensity
+            intensity = appearance.glassIntensity,
+            softDecorativeRim = premiumPanel
         ) {
             CompositionLocalProvider(LocalContentColor provides colors.onSurface) {
                 Column(Modifier.fillMaxWidth(), content = content)
             }
         }
+    } else if (premiumPanel) {
+        // A quiet tonal rim is decorative, not a clickable/control boundary.
+        // Keep all text on the same opaque surface and reserve no extra space
+        // for the shadow; the existing outer card spacing remains unchanged.
+        Card(
+            modifier = modifier,
+            shape = shape,
+            colors = CardDefaults.cardColors(containerColor = colors.surface, contentColor = colors.onSurface),
+            border = BorderStroke(1.dp, colors.surfaceContainerHighest),
+            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+            content = content
+        )
     } else {
         Card(
             modifier = modifier,

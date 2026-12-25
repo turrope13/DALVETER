@@ -21,6 +21,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import ru.dikora.app.data.appearance.AppearanceBasePalette
 import ru.dikora.app.data.appearance.AppearanceCardShape
 import ru.dikora.app.data.appearance.AppearanceDensity
 import ru.dikora.app.data.appearance.AppearanceGlassMode
@@ -43,7 +44,22 @@ class WeatherVisualPanelsUiTest {
     )
 
     @Test
-    fun realForecastLabelsAndChartRangeRemainReadableAndMissingGapsAreNotFilled() {
+    fun realForecastLabelsAndChartRangeRemainReadableAndMissingGapsAreNotFilled() =
+        assertForecastPanel(dark = true, themeAppearance = appearance)
+
+    @Test
+    fun premiumPearlOpaqueForecastRemainsReadableAtDoubleFont() =
+        assertForecastPanel(dark = false, themeAppearance = appearance.copy(
+            basePalette = AppearanceBasePalette.PEARL, glassMode = AppearanceGlassMode.OFF
+        ))
+
+    @Test
+    fun premiumNatureGlassForecastRemainsReadableAtDoubleFont() =
+        assertForecastPanel(dark = true, themeAppearance = appearance.copy(
+            basePalette = AppearanceBasePalette.NATURE, glassMode = AppearanceGlassMode.FROST
+        ))
+
+    private fun assertForecastPanel(dark: Boolean, themeAppearance: AppearanceSettings) {
         val t = 1_700_000_000_000L
         val points = listOf(
             WeatherForecastPoint(t, temperatureC = -7.5, windSpeedMps = 3.5, windDirectionDegrees = 90),
@@ -53,7 +69,7 @@ class WeatherVisualPanelsUiTest {
             WeatherForecastPoint(t + 14_400_000L, temperatureC = 5.0),
         )
         compose.setContent {
-            DikoraAppearanceTheme(darkTheme = true, appearance = appearance) {
+            DikoraAppearanceTheme(darkTheme = dark, appearance = themeAppearance) {
                 Column(
                     Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp),
                     verticalArrangement = Arrangement.spacedBy(4.dp),

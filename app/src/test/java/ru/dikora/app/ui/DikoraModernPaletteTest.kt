@@ -9,6 +9,20 @@ import ru.dikora.app.ui.theme.DarkColors
 import ru.dikora.app.ui.theme.LightColors
 import ru.dikora.app.ui.theme.VioletLightColors
 import ru.dikora.app.ui.theme.VioletDarkColors
+import ru.dikora.app.ui.theme.PearlLightColors
+import ru.dikora.app.ui.theme.PearlDarkColors
+import ru.dikora.app.ui.theme.NatureLightColors
+import ru.dikora.app.ui.theme.NatureDarkColors
+import ru.dikora.app.ui.theme.TaigaLightColors
+import ru.dikora.app.ui.theme.TaigaDarkColors
+import ru.dikora.app.ui.theme.MarbleLightColors
+import ru.dikora.app.ui.theme.MarbleDarkColors
+import ru.dikora.app.ui.theme.WoodLightColors
+import ru.dikora.app.ui.theme.WoodDarkColors
+import org.junit.Assert.assertSame
+import ru.dikora.app.data.appearance.AppearanceBasePalette
+import ru.dikora.app.data.appearance.AppearanceSettings
+import ru.dikora.app.ui.theme.resolveDalveterAppearanceScheme
 
 class DikoraModernPaletteTest {
     @Test
@@ -38,6 +52,94 @@ class DikoraModernPaletteTest {
         checkSurfaces("violet-light", VioletLightColors)
         checkSurfaces("violet-dark", VioletDarkColors)
     }
+
+
+    @Test
+    fun newPremiumPresetsUseExactPairedColorsAndAccessibleRoles() {
+        val rows = listOf(
+            PremiumRow(AppearanceBasePalette.PEARL, false, PearlLightColors,
+                Color(0xFFEDF1F8), Color(0xFFFFFFFF), Color(0xFF5245B8)),
+            PremiumRow(AppearanceBasePalette.PEARL, true, PearlDarkColors,
+                Color(0xFF101727), Color(0xFF24324D), Color(0xFFCDD8FF)),
+            PremiumRow(AppearanceBasePalette.NATURE, false, NatureLightColors,
+                Color(0xFFF0F3ED), Color(0xFFFFFFFB), Color(0xFF21604C)),
+            PremiumRow(AppearanceBasePalette.NATURE, true, NatureDarkColors,
+                Color(0xFF13231D), Color(0xFF233C31), Color(0xFFBBEACE)),
+            PremiumRow(AppearanceBasePalette.TAIGA, false, TaigaLightColors,
+                Color(0xFFE7F1F1), Color(0xFFF8FCFC), Color(0xFF225D5D)),
+            PremiumRow(AppearanceBasePalette.TAIGA, true, TaigaDarkColors,
+                Color(0xFF102326), Color(0xFF1D3438), Color(0xFFC7EAE8)),
+            PremiumRow(AppearanceBasePalette.MARBLE, false, MarbleLightColors,
+                Color(0xFFF1F2F5), Color(0xFFFEFEFF), Color(0xFF684974)),
+            PremiumRow(AppearanceBasePalette.MARBLE, true, MarbleDarkColors,
+                Color(0xFF171920), Color(0xFF2C2F3A), Color(0xFFE3D5EC)),
+            PremiumRow(AppearanceBasePalette.WOOD, false, WoodLightColors,
+                Color(0xFFF5EEE4), Color(0xFFFFF9EF), Color(0xFF74462D)),
+            PremiumRow(AppearanceBasePalette.WOOD, true, WoodDarkColors,
+                Color(0xFF241B16), Color(0xFF382B22), Color(0xFFEDD1B6))
+        )
+        for (row in rows) {
+            val label = "${row.base} dark=${row.dark}"
+            val scheme = row.scheme
+            assertEquals(row.background, scheme.background)
+            assertEquals(row.surface, scheme.surface)
+            assertEquals(row.primary, scheme.primary)
+            assertSame(scheme, resolveDalveterAppearanceScheme(
+                AppearanceSettings(basePalette = row.base), row.dark
+            ))
+            checkSurfaces(label, scheme)
+            val reference = if (row.dark) VioletDarkColors else VioletLightColors
+            assertEquals(semanticRoles(reference), semanticRoles(scheme))
+            assertContrast("$label primary button", scheme.onPrimary, scheme.primary, 4.5)
+            assertContrast("$label selected", scheme.onPrimaryContainer, scheme.primaryContainer, 4.5)
+            assertContrast("$label selected badge", scheme.onPrimaryContainer,
+                composite(scheme.onPrimaryContainer, scheme.primaryContainer, 0.14f), 4.5)
+            for (foreground in listOf(scheme.onSurface, scheme.onSurfaceVariant, scheme.primary,
+                    scheme.secondary, scheme.tertiary, scheme.error)) {
+                assertContrast("$label selected text", foreground, scheme.primaryContainer, 4.5)
+            }
+            val surfaces = listOf(scheme.background, scheme.surface, scheme.surfaceVariant,
+                scheme.surfaceDim, scheme.surfaceBright, scheme.surfaceContainerLowest,
+                scheme.surfaceContainerLow, scheme.surfaceContainer, scheme.surfaceContainerHigh,
+                scheme.surfaceContainerHighest, scheme.primaryContainer)
+            for (surface in surfaces) {
+                assertContrast("$label tinted action", scheme.primary,
+                    composite(scheme.primary, surface, 0.2f), 4.5)
+            }
+        }
+        // Every new base has its own actual light and dark scheme. A custom
+        // accent can change only accents, never the chosen surface or statuses.
+        assertEquals(10, rows.map { Triple(it.background, it.surface, it.primary) }.toSet().size)
+        for (row in rows) {
+            val custom = resolveDalveterAppearanceScheme(
+                AppearanceSettings(basePalette = row.base, accentHex = "#28765D"), row.dark
+            )
+            assertEquals(row.background, custom.background)
+            assertEquals(row.surface, custom.surface)
+            assertEquals(semanticRoles(row.scheme), semanticRoles(custom))
+        }
+    }
+
+    private data class PremiumRow(
+        val base: AppearanceBasePalette,
+        val dark: Boolean,
+        val scheme: ColorScheme,
+        val background: Color,
+        val surface: Color,
+        val primary: Color,
+    )
+
+    private fun semanticRoles(s: ColorScheme) = listOf(
+        s.secondary, s.onSecondary, s.secondaryContainer, s.onSecondaryContainer,
+        s.tertiary, s.onTertiary, s.tertiaryContainer, s.onTertiaryContainer,
+        s.error, s.onError, s.errorContainer, s.onErrorContainer
+    )
+
+    private fun composite(foreground: Color, background: Color, alpha: Float) = Color(
+        red = foreground.red * alpha + background.red * (1f - alpha),
+        green = foreground.green * alpha + background.green * (1f - alpha),
+        blue = foreground.blue * alpha + background.blue * (1f - alpha)
+    )
 
     private fun checkSurfaces(name: String, scheme: ColorScheme) {
         val surfaces = mapOf(
