@@ -114,7 +114,7 @@ class DikoraBottomNavigationTest {
                 return bounds
             }
             assertEquals("All five full labels required at 390dp (and when labels fit at 320dp)", 5, visibleLabels)
-            val textGeometry = labels.map { label ->
+            val textGeometry = labels.mapIndexed { index, label ->
                 // The merged name alone used to pass even when the visible word split into two lines.
                 val textNodeMatcher = hasText(label) and SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult)
                 compose.onAllNodes(textNodeMatcher, useUnmergedTree = true).assertCountEquals(1)
@@ -127,7 +127,8 @@ class DikoraBottomNavigationTest {
                 assertEquals("Exact label", label, layout.layoutInput.text.text)
                 assertEquals("Label wrapped: $label", 1, layout.lineCount)
                 assertFalse("Label ellipsized: $label", layout.isLineEllipsized(0))
-                assertFalse("Label overflow: $label", layout.hasVisualOverflow)
+                assertFalse("NAV_LABEL_OVERFLOW index=$index width=${layout.size.width} height=${layout.size.height} " +
+                    "didOverflowWidth=${layout.didOverflowWidth} didOverflowHeight=${layout.didOverflowHeight}", layout.hasVisualOverflow)
                 assertEquals("Label has hidden characters: $label", label.length, layout.getLineEnd(0, visibleEnd = true))
                 val position = textNode.fetchSemanticsNode().positionInRoot
                 Triple(position.x + layout.getLineLeft(0), position.x + layout.getLineRight(0), position.y + layout.firstBaseline)

@@ -37,7 +37,7 @@ import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.wrapContentWidth
+import androidx.compose.foundation.layout.requiredWidth
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -1275,17 +1275,25 @@ internal fun DikoraBottomNavigation(
             // Equal cells are the interaction geometry. Only labels may extend into spare inter-label
             // space, never move an icon or a touch target, and never overlap an adjacent label.
             // Measure both selection weights so a bold selection cannot reflow the bar.
-            fun measureLabels(style: TextStyle) = items.map { item ->
-                val medium = textMeasurer.measure(AnnotatedString(item.title),
-                    style = style.copy(fontWeight = FontWeight.Medium), softWrap = false, maxLines = 1).size
-                val bold = textMeasurer.measure(AnnotatedString(item.title),
-                    style = style.copy(fontWeight = FontWeight.Bold), softWrap = false, maxLines = 1).size
-                maxOf(medium.width, bold.width) to maxOf(medium.height, bold.height)
+            fun labelExtent(layout: androidx.compose.ui.text.TextLayoutResult): Pair<Int, Int> {
+                // The integer layout size can be rounded down relative to the paragraph or glyph line.
+                // Use the largest actual unconstrained extent instead of imposing an exact rounded height.
+                val lineWidth = if (layout.lineCount > 0) layout.getLineRight(0) - layout.getLineLeft(0) else 0f
+                val lineBottom = if (layout.lineCount > 0) layout.getLineBottom(0) else 0f
+                return kotlin.math.ceil(maxOf(layout.size.width.toFloat(), layout.multiParagraph.width, lineWidth)).toInt() to
+                    kotlin.math.ceil(maxOf(layout.size.height.toFloat(), layout.multiParagraph.height, lineBottom)).toInt()
             }
-            // Use the narrowest possible integer cell and two pixels of rounding headroom.
-            // Both edge labels must fit and every adjacent pair must leave at least 4dp of gap.
+            fun measureLabels(style: TextStyle) = items.map { item ->
+                val medium = labelExtent(textMeasurer.measure(AnnotatedString(item.title),
+                    style = style.copy(fontWeight = FontWeight.Medium, textAlign = TextAlign.Center), softWrap = false, maxLines = 1))
+                val bold = labelExtent(textMeasurer.measure(AnnotatedString(item.title),
+                    style = style.copy(fontWeight = FontWeight.Bold, textAlign = TextAlign.Center), softWrap = false, maxLines = 1))
+                maxOf(medium.first, bold.first) to maxOf(medium.second, bold.second)
+            }
+            // Use the narrowest possible integer cell, four dp of final visual gap, two dp of
+            // label-width headroom per pair and two pixels for centering/rounding.
             val cellWidthPx = if (policyIconsOnly) 0 else with(density) { maxWidth.roundToPx() } / items.size
-            val clearancePx = with(density) { 4.dp.toPx() } + 2f
+            val clearancePx = with(density) { 6.dp.toPx() } + 2f
             fun labelsFit(sizes: List<Pair<Int, Int>>): Boolean {
                 if (sizes.size != items.size || cellWidthPx <= 0) return false
                 if ((cellWidthPx - sizes.first().first) / 2f < clearancePx ||
@@ -1301,7 +1309,7 @@ internal fun DikoraBottomNavigation(
             val labelStyle = if (useSmallLabels) preferredStyle.copy(fontSize = 11.sp) else preferredStyle
             val labelSizes = if (useSmallLabels) measureLabels(labelStyle) else preferredSizes
             val iconsOnly = policyIconsOnly || !labelsFit(labelSizes)
-            val labelHeight = if (iconsOnly) 0.dp else with(density) { labelSizes.maxOf { it.second }.toDp() + 1.dp }
+            val labelHeight = if (iconsOnly) 0.dp else with(density) { labelSizes.maxOf { it.second }.toDp() + 4.dp }
             val tabHeight = if (iconsOnly) 48.dp else maxOf(64.dp, 28.dp + 12.dp + labelHeight)
             val contentWidth = dikoraNavigationContentWidth(widthDp, items.size).dp
             val navigationRow = if (contentWidth > maxWidth) Modifier.horizontalScroll(rememberScrollState()).width(contentWidth) else Modifier.fillMaxWidth()
@@ -1323,15 +1331,17 @@ internal fun DikoraBottomNavigation(
                             Icon(androidx.compose.ui.res.painterResource(item.iconRes), contentDescription = null,
                                 tint = if (item.selected) colors.onPrimaryContainer else inactive, modifier = Modifier.size(22.dp))
                         }
-                        if (!iconsOnly) Box(Modifier.fillMaxWidth().height(labelHeight), contentAlignment = Alignment.Center) {
-                            // Deliberately allow the measured label to use the gap between short neighbours.
-                            // This modifier does not change the equal, selectable parent cell dimensions.
+                        if (!iconsOnly) Box(Modifier.fillMaxWidth().heightIn(min = labelHeight), contentAlignment = Alignment.Center) {
+                            // Required measured label width gives the text itself sufficient constraints, even
+                            // when it is wider than its equal touch cell. Compose centers that child in the cell.
+                            // Let the label grow vertically if the real font needs more than its measured minimum.
+                            val requiredLabelWidth = with(density) { labelSizes[index].first.toDp() + 2.dp }
                             Text(item.title,
-                                modifier = Modifier.wrapContentWidth(align = Alignment.CenterHorizontally, unbounded = true),
-                                style = labelStyle,
+                                modifier = Modifier.requiredWidth(requiredLabelWidth),
+                                style = labelStyle.copy(fontWeight = if (item.selected) FontWeight.Bold else FontWeight.Medium,
+                                    textAlign = TextAlign.Center),
                                 color = if (item.selected) active else inactive,
-                                fontWeight = if (item.selected) FontWeight.Bold else FontWeight.Medium,
-                                textAlign = TextAlign.Center, softWrap = false, maxLines = 1)
+                                softWrap = false, maxLines = 1)
                         }
                     }
                 }
