@@ -13,6 +13,8 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertHeightIsAtLeast
+import androidx.compose.ui.test.assertWidthIsAtLeast
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasClickAction
@@ -23,6 +25,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -68,6 +71,20 @@ class JournalModeTabsAccessibilityTest {
         compose.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.SelectableGroup), useUnmergedTree = true).assertCountEquals(1)
         val history = compose.onNode(tab and hasText("История"))
         val analytics = compose.onNode(tab and hasText("Аналитика"))
+        // A selected chip must not shrink its target or squeeze the neighbouring tab.
+        val historyBounds = history.assertHeightIsAtLeast(56.dp).assertWidthIsAtLeast(48.dp)
+            .fetchSemanticsNode().boundsInRoot
+        val analyticsBounds = analytics.assertHeightIsAtLeast(56.dp).assertWidthIsAtLeast(48.dp)
+            .fetchSemanticsNode().boundsInRoot
+        if (fontScale >= 2f) {
+            assertEquals(historyBounds.left, analyticsBounds.left, 1f)
+            assertEquals(historyBounds.width, analyticsBounds.width, 1f)
+            assertTrue(analyticsBounds.top >= historyBounds.bottom)
+        } else {
+            assertEquals(historyBounds.top, analyticsBounds.top, 1f)
+            assertEquals(historyBounds.width, analyticsBounds.width, 1f)
+            assertTrue(analyticsBounds.left >= historyBounds.right)
+        }
         analytics.performClick().assertIsSelected()
         history.assertIsNotSelected().performClick().assertIsSelected()
         analytics.assertIsNotSelected()

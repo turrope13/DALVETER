@@ -1,12 +1,16 @@
 package ru.dikora.app.ui.screens
 
 import ru.dikora.app.R
+import ru.dikora.app.ui.theme.DalveterIconKey
+import ru.dikora.app.ui.theme.DalveterStyledIcon
+import ru.dikora.app.ui.theme.DalveterStyledActionCalendarIcon
 import androidx.compose.ui.res.painterResource
 import ru.dikora.app.ui.theme.DikoraStateKind
 import ru.dikora.app.ui.theme.DikoraStateView
 import ru.dikora.app.ui.theme.DikoraTokens
 import ru.dikora.app.ui.theme.DikoraPageHeading
-import ru.dikora.app.ui.theme.DikoraScenicHeading
+import ru.dikora.app.ui.theme.dikoraTileColumns
+import ru.dikora.app.ui.theme.showDikoraContainerIllustration
 import ru.dikora.app.ui.theme.DikoraSecondaryButton
 import ru.dikora.app.ui.theme.DikoraAssetImage
 
@@ -16,6 +20,7 @@ import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
@@ -37,6 +42,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -106,10 +112,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.liveRegion
-import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.text.font.FontWeight
@@ -117,6 +125,7 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
@@ -613,7 +622,8 @@ private fun JournalListScreen(
         verticalArrangement = Arrangement.spacedBy(DikoraTokens.spaceSmall)
     ) {
         item(key = "journal-heading") {
-            DikoraScenicHeading("Дневник", "Выезды, наблюдения и воспоминания", "images/planner_hero.jpg")
+            JournalCatalogueHeading()
+            Spacer(Modifier.height(DikoraTokens.spaceSmall))
             JournalModeTabs(analyticsSelected = false, onShowHistory = {}, onShowAnalytics = onShowAnalytics)
         }
         if (gearLoadError != null) {
@@ -710,7 +720,7 @@ private fun JournalListScreen(
                         modifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.touchTarget),
                         shape = DikoraTokens.controlRadius
                     ) {
-                        Icon(painterResource(R.drawable.dv_action_calendar), contentDescription = null)
+                        DalveterStyledActionCalendarIcon(contentDescription = null)
                         Spacer(Modifier.width(DikoraTokens.spaceSmall))
                         Text(selectedPeriodLabel, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
@@ -1278,6 +1288,69 @@ private fun JournalHistoryDatePickerDialog(
     }
 }
 
+/** Keep diary typography on a theme surface; a decorative photo appears only when there is room. */
+@Composable
+private fun JournalCatalogueHeading() {
+    val colors = MaterialTheme.colorScheme
+    val fontScale = LocalDensity.current.fontScale
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val showPhoto = showDikoraContainerIllustration(maxWidth.value, fontScale)
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = DikoraTokens.heroRadius,
+            colors = CardDefaults.cardColors(containerColor = colors.surface),
+            border = BorderStroke(1.dp, colors.outlineVariant),
+        ) {
+            Row(
+                Modifier.fillMaxWidth().padding(12.dp),
+                horizontalArrangement = Arrangement.spacedBy(DikoraTokens.spaceSmall),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Surface(shape = DikoraTokens.controlRadius, color = colors.primaryContainer) {
+                    DalveterStyledIcon(key = DalveterIconKey.BOOK, contentDescription = null,
+                        tint = colors.onPrimaryContainer, modifier = Modifier.padding(10.dp).size(DikoraTokens.iconMedium))
+                }
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text("Дневник", modifier = Modifier.semantics { heading() },
+                        style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold,
+                        color = colors.onSurface)
+                    Text("Выезды, наблюдения и воспоминания", style = MaterialTheme.typography.bodyMedium,
+                        color = colors.onSurfaceVariant)
+                }
+                if (showPhoto) {
+                    DikoraAssetImage("images/planner_hero.jpg", null, Modifier.size(width = 112.dp, height = 88.dp), maxEdge = 640)
+                }
+            }
+        }
+    }
+}
+
+/** Real actions retain their callbacks and become full-width when labels need extra room. */
+@Composable
+private fun JournalAdaptivePair(
+    first: @Composable (Modifier) -> Unit,
+    second: @Composable (Modifier) -> Unit,
+    showSecond: Boolean = true,
+) {
+    val gap = DikoraTokens.spaceSmall
+    val fontScale = LocalDensity.current.fontScale
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        if (!showSecond) {
+            first(Modifier.fillMaxWidth())
+        } else if (dikoraTileColumns(maxWidth.value, fontScale, 2, 164f, gap.value) == 1) {
+            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(gap)) {
+                first(Modifier.fillMaxWidth())
+                second(Modifier.fillMaxWidth())
+            }
+        } else {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(gap)) {
+                first(Modifier.weight(1f))
+                second(Modifier.weight(1f))
+            }
+        }
+    }
+}
+
 @Composable
 private fun ActiveOutingCard(
     outing: OutingEntity,
@@ -1389,22 +1462,28 @@ private fun OutingListCard(
     onToggleFavorite: () -> Unit,
     onOpen: () -> Unit
 ) {
-    Card(shape = RoundedCornerShape(22.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
+    Card(shape = DikoraTokens.cardRadiusLarge, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)) {
         Column {
             Row(Modifier.fillMaxWidth().clickable(onClick = onOpen).padding(15.dp), verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.size(52.dp).background(MaterialTheme.colorScheme.secondary.copy(alpha = 0.12f), DikoraTokens.controlRadius), contentAlignment = Alignment.Center) {
-                    Icon(painterResource(journalKindDrawable(outing.kind)), null, tint = MaterialTheme.colorScheme.primary)
+                Box(
+                    Modifier.size(52.dp)
+                        .shadow(1.dp, DikoraTokens.controlRadius, clip = false)
+                        .background(MaterialTheme.colorScheme.primaryContainer, DikoraTokens.controlRadius),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(painterResource(journalKindDrawable(outing.kind)), null, tint = MaterialTheme.colorScheme.onPrimaryContainer)
                 }
                 Column(Modifier.padding(start = 13.dp).weight(1f)) {
-                    Text(outing.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    Text(outing.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, maxLines = if (LocalDensity.current.fontScale >= 1.3f) Int.MAX_VALUE else 2, overflow = TextOverflow.Ellipsis)
                     Text("${outing.kind.label} · ${outing.status.label}", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
                     Text(formatDateTime(outing.startedAt), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     outing.place?.takeIf { it.isNotBlank() }?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                     gearSummary(gear)?.let { summary ->
-                        Text(summary, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                        Text(summary, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary, maxLines = if (LocalDensity.current.fontScale >= 1.3f) Int.MAX_VALUE else 2, overflow = TextOverflow.Ellipsis)
                     }
                 }
-                IconButton(onClick = onToggleFavorite, enabled = favoriteAvailable) {
+                IconButton(onClick = onToggleFavorite, enabled = favoriteAvailable, modifier = Modifier.size(DikoraTokens.touchTarget)) {
                     Icon(if (isFavorite) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder, contentDescription = if (isFavorite) "Убрать из избранного" else "Добавить в избранное", tint = if (isFavorite) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
@@ -1534,11 +1613,15 @@ private fun JournalDetailScreen(
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = DikoraTokens.pageGutter)) {
         Row(Modifier.fillMaxWidth().padding(top = 14.dp, bottom = 14.dp), verticalAlignment = Alignment.CenterVertically) {
-            TextButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, null); Text("  Дневник") }
-            Spacer(Modifier.weight(1f))
-            Text(outing.status.label.uppercase(Locale("ru")), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+            TextButton(onClick = onBack, modifier = Modifier.heightIn(min = DikoraTokens.touchTarget)) {
+                Icon(Icons.AutoMirrored.Rounded.ArrowBack, null); Text("  Дневник")
+            }
+            Text(outing.status.label.uppercase(Locale("ru")), modifier = Modifier.weight(1f),
+                style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary,
+                fontWeight = FontWeight.Bold, textAlign = TextAlign.End)
         }
-        Text(outing.title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+        Text(outing.title, modifier = Modifier.semantics { heading() },
+            style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
         Text("${outing.kind.label} · ${formatDateTime(outing.startedAt)}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Button(onClick = { onOpenFieldMode(outing.id) }, modifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.controlHeight).padding(top = 6.dp), shape = DikoraTokens.controlRadius) {
             Text("Открыть поездку в FIELD MODE")
@@ -1630,18 +1713,27 @@ private fun JournalDetailScreen(
             }
         }
         Spacer(Modifier.height(18.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-            OutlinedButton(onClick = { editingOuting = true }, modifier = Modifier.weight(1f), shape = DikoraTokens.controlRadius) {
-                Icon(painterResource(R.drawable.dv_action_edit), null); Spacer(Modifier.width(5.dp)); Text("Редактировать")
-            }
-            if (outing.status == OutingStatus.ACTIVE) {
-                OutlinedButton(onClick = { perform({ repository.pauseOuting(outing.id) }, null) }, shape = DikoraTokens.controlRadius) { Icon(painterResource(R.drawable.dv_action_pause), null); Text("Пауза") }
-            } else if (outing.status == OutingStatus.PAUSED) {
-                OutlinedButton(onClick = { perform({ repository.resumeOuting(outing.id) }, null) }, shape = DikoraTokens.controlRadius) { Icon(painterResource(R.drawable.dv_action_play), null); Text("Продолжить") }
-            }
-        }
+        JournalAdaptivePair(
+            showSecond = outing.status != OutingStatus.COMPLETED,
+            first = { actionModifier ->
+                DikoraSecondaryButton(onClick = { editingOuting = true }, modifier = actionModifier) {
+                    Icon(painterResource(R.drawable.dv_action_edit), null); Spacer(Modifier.width(5.dp)); Text("Редактировать")
+                }
+            },
+            second = { actionModifier ->
+                if (outing.status == OutingStatus.ACTIVE) {
+                    DikoraSecondaryButton(onClick = { perform({ repository.pauseOuting(outing.id) }, null) }, modifier = actionModifier) {
+                        Icon(painterResource(R.drawable.dv_action_pause), null); Spacer(Modifier.width(5.dp)); Text("Пауза")
+                    }
+                } else if (outing.status == OutingStatus.PAUSED) {
+                    DikoraSecondaryButton(onClick = { perform({ repository.resumeOuting(outing.id) }, null) }, modifier = actionModifier) {
+                        Icon(painterResource(R.drawable.dv_action_play), null); Spacer(Modifier.width(5.dp)); Text("Продолжить")
+                    }
+                }
+            },
+        )
         if (outing.status != OutingStatus.COMPLETED) {
-            Button(onClick = { creatingEvent = true }, modifier = Modifier.fillMaxWidth().padding(top = 10.dp).height(DikoraTokens.controlHeight), shape = DikoraTokens.controlRadius) {
+            Button(onClick = { creatingEvent = true }, modifier = Modifier.fillMaxWidth().padding(top = 10.dp).heightIn(min = DikoraTokens.controlHeight), shape = DikoraTokens.controlRadius) {
                 Icon(Icons.Rounded.Add, null); Spacer(Modifier.width(7.dp)); Text("Добавить событие")
             }
             DikoraSecondaryButton(onClick = {
@@ -2042,35 +2134,53 @@ private fun JournalEventCard(
     val event = item.event
     Card(shape = DikoraTokens.cardRadius, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
         Column(Modifier.fillMaxWidth().padding(15.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(event.type.label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-                Text(formatDateTime(event.occurredAt), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
+            Text(event.type.label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+            Text(formatDateTime(event.occurredAt), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(Modifier.height(5.dp))
             Text(event.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
             eventSummary(event).forEach { line -> Text(line, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
             event.comment?.let { Text(it, modifier = Modifier.padding(top = 6.dp), style = MaterialTheme.typography.bodyMedium) }
             if (item.photos.isNotEmpty()) {
                 Spacer(Modifier.height(9.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-                    item.photos.forEachIndexed { index, photo ->
-                        Surface(
-                            onClick = { onPhotoClick(photo) },
-                            shape = DikoraTokens.subtleRadius,
-                            color = MaterialTheme.colorScheme.secondary.copy(alpha = 0.12f)
-                        ) {
-                            Row(Modifier.padding(horizontal = 10.dp, vertical = 7.dp), verticalAlignment = Alignment.CenterVertically) {
-                                Icon(painterResource(R.drawable.dv_action_gallery), null, modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.primary)
-                                Text(" Фото ${index + 1}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
+                val fontScale = LocalDensity.current.fontScale
+                BoxWithConstraints(Modifier.fillMaxWidth()) {
+                    val columns = dikoraTileColumns(maxWidth.value, fontScale, 2, 132f, 7f)
+                    Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
+                        item.photos.withIndex().toList().chunked(columns).forEach { group ->
+                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+                                group.forEach { (index, photo) ->
+                                    Surface(
+                                        onClick = { onPhotoClick(photo) },
+                                        modifier = Modifier.weight(1f).heightIn(min = DikoraTokens.touchTarget),
+                                        shape = DikoraTokens.subtleRadius,
+                                        color = MaterialTheme.colorScheme.secondaryContainer,
+                                        contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                                    ) {
+                                        Row(Modifier.padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                                            Icon(painterResource(R.drawable.dv_action_gallery), null,
+                                                modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSecondaryContainer)
+                                            Text(" Фото ${index + 1}", style = MaterialTheme.typography.bodySmall,
+                                                modifier = Modifier.weight(1f), color = MaterialTheme.colorScheme.onSecondaryContainer)
+                                        }
+                                    }
+                                }
                             }
                         }
                     }
                 }
             }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                TextButton(onClick = onEdit) { Text("Изменить") }
-                TextButton(onClick = onDelete) { Text("Удалить", color = MaterialTheme.colorScheme.error) }
-            }
+            JournalAdaptivePair(
+                first = { actionModifier ->
+                    TextButton(onClick = onEdit, modifier = actionModifier.heightIn(min = DikoraTokens.touchTarget)) {
+                        Text("Изменить")
+                    }
+                },
+                second = { actionModifier ->
+                    TextButton(onClick = onDelete, modifier = actionModifier.heightIn(min = DikoraTokens.touchTarget)) {
+                        Text("Удалить", color = MaterialTheme.colorScheme.error)
+                    }
+                },
+            )
         }
     }
 }
@@ -2158,10 +2268,10 @@ private fun OutingFormDialog(
                 }
                 OutlinedTextField(value = title, onValueChange = { title = it }, label = { Text("Название выезда *") }, singleLine = true, modifier = Modifier.fillMaxWidth())
                 OutlinedButton(onClick = { showDatePicker = true }, modifier = Modifier.fillMaxWidth(), shape = DikoraTokens.controlRadius) {
-                    Icon(painterResource(R.drawable.dv_action_calendar), null); Spacer(Modifier.width(8.dp)); Text("Начало: ${formatDateTime(startedAt)}")
+                    DalveterStyledActionCalendarIcon(contentDescription = null); Spacer(Modifier.width(8.dp)); Text("Начало: ${formatDateTime(startedAt)}")
                 }
                 OutlinedButton(onClick = { showTimePicker = true }, modifier = Modifier.fillMaxWidth(), shape = DikoraTokens.controlRadius) {
-                    Icon(painterResource(R.drawable.dv_action_clock), null); Spacer(Modifier.width(8.dp)); Text("Изменить время")
+                    DalveterStyledIcon(key = DalveterIconKey.CLOCK, contentDescription = null); Spacer(Modifier.width(8.dp)); Text("Изменить время")
                 }
                 OutlinedTextField(value = place, onValueChange = { place = it }, label = { Text("Место (необязательно)") }, singleLine = true, modifier = Modifier.fillMaxWidth())
                 Box {
@@ -2498,7 +2608,7 @@ private fun PlaceCategory.toJournalOutingKind(): OutingKind = when (this) {
 }
 
 private fun journalKindDrawable(kind: OutingKind) = when (kind) {
-    OutingKind.FISHING -> R.drawable.dv_outdoor_fishing_catch_log
+    OutingKind.FISHING -> R.drawable.dv_rework_fish
     OutingKind.HUNTING -> R.drawable.dv_outdoor_hunting_observation
     OutingKind.REST -> R.drawable.dv_outdoor_hiking_boots
 }
@@ -2537,21 +2647,36 @@ internal fun JournalModeTabs(
     onShowAnalytics: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Row(
-        Modifier.fillMaxWidth().then(modifier).selectableGroup(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    val fontScale = LocalDensity.current.fontScale
+    BoxWithConstraints(Modifier.fillMaxWidth().then(modifier)) {
+        if (dikoraTileColumns(maxWidth.value, fontScale, 2, 130f, 8f) == 2) {
+            Row(Modifier.fillMaxWidth().selectableGroup(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                JournalModeTab("История", !analyticsSelected, onShowHistory, Modifier.weight(1f))
+                JournalModeTab("Аналитика", analyticsSelected, onShowAnalytics, Modifier.weight(1f))
+            }
+        } else {
+            Column(Modifier.fillMaxWidth().selectableGroup(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                JournalModeTab("История", !analyticsSelected, onShowHistory, Modifier.fillMaxWidth())
+                JournalModeTab("Аналитика", analyticsSelected, onShowAnalytics, Modifier.fillMaxWidth())
+            }
+        }
+    }
+}
+
+@Composable
+private fun JournalModeTab(label: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier) {
+    val colors = MaterialTheme.colorScheme
+    val shape = DikoraTokens.controlRadius
+    Box(
+        modifier = modifier.heightIn(min = DikoraTokens.controlHeight)
+            .clip(shape)
+            .background(if (selected) colors.primaryContainer else colors.surface)
+            .border(1.dp, if (selected) colors.primary else colors.outlineVariant, shape)
+            .selectable(selected = selected, role = Role.Tab, onClick = onClick)
+            .padding(vertical = DikoraTokens.spaceSmall, horizontal = DikoraTokens.spaceMedium),
+        contentAlignment = Alignment.Center,
     ) {
-        FilterChip(
-            selected = !analyticsSelected,
-            onClick = onShowHistory,
-            modifier = Modifier.semantics { role = Role.Tab },
-            label = { Text("История") }
-        )
-        FilterChip(
-            selected = analyticsSelected,
-            onClick = onShowAnalytics,
-            modifier = Modifier.semantics { role = Role.Tab },
-            label = { Text("Аналитика") }
-        )
+        Text(label, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold,
+            color = if (selected) colors.onPrimaryContainer else colors.onSurface, textAlign = TextAlign.Center)
     }
 }

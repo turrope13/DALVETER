@@ -1,11 +1,16 @@
 package ru.dikora.app.ui.screens
 
 import ru.dikora.app.R
+import ru.dikora.app.ui.theme.DalveterIconKey
+import ru.dikora.app.ui.theme.DalveterStyledIcon
+import ru.dikora.app.ui.theme.DalveterStyledActionCalendarIcon
 import androidx.compose.ui.res.painterResource
 import ru.dikora.app.ui.theme.DikoraTokens
 import ru.dikora.app.ui.theme.DikoraAssetImage
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.graphics.Color
 import ru.dikora.app.ui.theme.DikoraModuleHeader
@@ -81,6 +86,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.rememberCoroutineScope
@@ -91,6 +97,9 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -99,6 +108,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import ru.dikora.app.data.PlaceEntry
@@ -568,10 +578,26 @@ fun PlannerScreen(
                 Card(shape = DikoraTokens.cardRadiusLarge, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)) {
                     Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                            Text("Мои путешествия", modifier = Modifier.weight(1f), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                            TextButton(onClick = { summaryExpanded = !summaryExpanded }) {
-                                Text(if (summaryExpanded) "Свернуть" else "Подробнее")
+                        BoxWithConstraints(Modifier.fillMaxWidth()) {
+                            val fontScale = LocalDensity.current.fontScale
+                            val toggleSummary: @Composable () -> Unit = {
+                                TextButton(onClick = { summaryExpanded = !summaryExpanded },
+                                    modifier = Modifier.heightIn(min = DikoraTokens.touchTarget)) {
+                                    Text(if (summaryExpanded) "Свернуть" else "Подробнее")
+                                }
+                            }
+                            if (fontScale >= 1.3f || maxWidth.value < 280f) {
+                                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                    Text("Мои путешествия", modifier = Modifier.semantics { heading() },
+                                        style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                                    toggleSummary()
+                                }
+                            } else {
+                                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                                    Text("Мои путешествия", modifier = Modifier.weight(1f).semantics { heading() },
+                                        style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                                    toggleSummary()
+                                }
                             }
                         }
                         if (!summaryExpanded) {
@@ -584,9 +610,9 @@ fun PlannerScreen(
                                 "Завершённые" to (plansByStatus[PlannerStatus.COMPLETED] ?: 0).toString(), "Подготовка" to (averageProgress?.let { "$it%" } ?: "—"))
                             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 metrics.chunked(columns).forEach { group ->
-                                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                         group.forEach { (label, value) ->
-                                            Surface(modifier = Modifier.weight(1f), shape = DikoraTokens.controlRadius, color = MaterialTheme.colorScheme.primaryContainer) {
+                                            Surface(modifier = Modifier.weight(1f).fillMaxHeight(), shape = DikoraTokens.controlRadius, color = MaterialTheme.colorScheme.primaryContainer) {
                                                 Column(Modifier.padding(12.dp)) {
                                                     Text(value, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onPrimaryContainer)
                                                     Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onPrimaryContainer)
@@ -904,19 +930,28 @@ internal fun PlannerPlanCard(
                 DikoraAssetImage(assetPath = "images/planner_hero.jpg", contentDescription = null,
                     modifier = Modifier.fillMaxWidth().height(96.dp), shape = DikoraTokens.cardRadiusLarge, maxEdge = 640)
                 Column(Modifier.fillMaxWidth().padding(start = 14.dp, top = 14.dp, end = 14.dp)) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(plan.type.label.uppercase(Locale("ru")), modifier = Modifier.weight(1f), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold, letterSpacing = 0.8.sp)
-                        Text(plan.status.label, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text(plan.type.label.uppercase(Locale("ru")), style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold, letterSpacing = 0.8.sp)
+                            Surface(shape = DikoraTokens.subtleRadius,
+                                color = MaterialTheme.colorScheme.secondaryContainer,
+                                contentColor = MaterialTheme.colorScheme.onSecondaryContainer) {
+                                Text(plan.status.label, modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                                    style = MaterialTheme.typography.labelMedium)
+                            }
+                        }
                         IconButton(onClick = onFavorite, enabled = favoriteAvailable, modifier = Modifier.size(DikoraTokens.touchTarget)) {
                             Icon(if (favorite) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder, contentDescription = if (favorite) "Убрать из избранного" else "В избранное", tint = if (favorite) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
-                    Text(plan.title, modifier = Modifier.padding(top = 5.dp), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    Text(plan.title, modifier = Modifier.padding(top = 5.dp), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                     Text("${formatPlannerDate(plan.startsAt)} · ${formatDuration(plan.durationMinutes)}", modifier = Modifier.padding(top = 4.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     placeName?.let {
                         Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
                             Icon(Icons.Rounded.Place, contentDescription = null, modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.primary)
-                            Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(it, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                     PlannerPreparationPanel(progress)
@@ -945,6 +980,9 @@ private fun PlannerSectionSelector(
     Box(Modifier.fillMaxWidth().padding(horizontal = DikoraTokens.pageGutter)) {
         OutlinedButton(onClick = { expanded = true }, modifier = Modifier.fillMaxWidth()
             .heightIn(min = DikoraTokens.touchTarget).testTag("planner-section-trigger"), shape = DikoraTokens.controlRadius) {
+            Icon(painterResource(R.drawable.dv_rework_checklist), contentDescription = null,
+                modifier = Modifier.size(DikoraTokens.iconSmall))
+            Spacer(Modifier.width(DikoraTokens.spaceSmall))
             Text("Раздел: ${current.label} · ${countLabel(current)}", modifier = Modifier.weight(1f))
             Icon(Icons.Rounded.ExpandMore, contentDescription = null)
         }
@@ -1453,7 +1491,7 @@ private fun PlannerKnowledgeArticleRow(entry: KnowledgeEntry, onOpen: () -> Unit
 }
 
 @Composable
-private fun PlannerMonthCalendar(
+internal fun PlannerMonthCalendar(
     month: YearMonth,
     plans: List<PlannerPlan>,
     selectedDate: LocalDate,
@@ -1474,38 +1512,102 @@ private fun PlannerMonthCalendar(
                 )
                 IconButton(onClick = { onMonthChange(month.plusMonths(1)) }) { Icon(Icons.Rounded.ChevronRight, "Следующий месяц") }
             }
-            Row(Modifier.fillMaxWidth()) {
-                listOf("Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс").forEach { day ->
-                    Text(day, modifier = Modifier.weight(1f), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+            // The whole calendar shares one horizontal scroll position. Never shrink a day
+            // below its 48 dp target just to force seven columns onto a narrow screen.
+            BoxWithConstraints(Modifier.fillMaxWidth()) {
+                val gridWidth = maxOf(maxWidth.value, (DikoraTokens.touchTarget.value + 4f) * 7f).dp
+                val density = LocalDensity.current
+                val gridWidthPx = with(density) { gridWidth.roundToPx() }
+                val viewportWidthPx = with(density) { maxWidth.roundToPx() }
+                val calendarScroll = rememberScrollState()
+                // Reveal a newly selected/restored day, or one after changing the month or width.
+                // Observe layout changes, not manual offset changes, so swiping remains unrestricted.
+                LaunchedEffect(month, selectedDate, gridWidthPx, viewportWidthPx) {
+                    if (YearMonth.from(selectedDate) == month) {
+                        snapshotFlow { calendarScroll.maxValue }.collect { maxOffset ->
+                            if (maxOffset != Int.MAX_VALUE) {
+                                val target = plannerCalendarScrollTarget(
+                                    selectedDate.dayOfWeek.value - 1, gridWidthPx, viewportWidthPx,
+                                    calendarScroll.value, maxOffset
+                                )
+                                if (target != calendarScroll.value) calendarScroll.scrollTo(target)
+                            }
+                        }
+                    }
                 }
-            }
-            calendarCells.chunked(7).forEach { week ->
-                Row(Modifier.fillMaxWidth()) {
-                    week.forEach { date ->
-                        if (date == null) {
-                            Box(Modifier.weight(1f).height(42.dp))
-                        } else {
-                            val isSelected = date == selectedDate
-                            val dayPlanCount = plansByDate[date].orEmpty().size
-                            val hasPlans = dayPlanCount > 0
-                            Surface(
-                                onClick = { onDateSelected(date) },
-                                modifier = Modifier.weight(1f).padding(2.dp),
-                                shape = CircleShape,
-                                color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface
-                            ) {
-                                Column(Modifier.height(42.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-                                    Text(date.dayOfMonth.toString(), color = if (isSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface, style = MaterialTheme.typography.bodySmall)
-                                    if (hasPlans) Text(dayPlanCount.toString(), color = if (isSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelSmall, lineHeight = 8.sp)
+                Column(Modifier.fillMaxWidth()) {
+                    if (gridWidth > maxWidth) {
+                        Text("Проведите по календарю влево или вправо, чтобы увидеть все дни.",
+                            modifier = Modifier.padding(vertical = 4.dp),
+                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    Column(Modifier.testTag("planner-calendar-grid").horizontalScroll(calendarScroll).width(gridWidth)) {
+                        Row(Modifier.fillMaxWidth()) {
+                            listOf("Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс").forEach { day ->
+                                Text(day, modifier = Modifier.weight(1f), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+                            }
+                        }
+                        calendarCells.chunked(7).forEach { week ->
+                            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                                week.forEach { date ->
+                                    if (date == null) {
+                                        Box(Modifier.weight(1f).padding(2.dp).heightIn(min = DikoraTokens.touchTarget))
+                                    } else {
+                                        val isSelected = date == selectedDate
+                                        val dayPlanCount = plansByDate[date].orEmpty().size
+                                        val hasPlans = dayPlanCount > 0
+                                        Surface(
+                                            onClick = { onDateSelected(date) },
+                                            modifier = Modifier.weight(1f).padding(2.dp)
+                                                .heightIn(min = DikoraTokens.touchTarget)
+                                                .semantics {
+                                                    selected = isSelected
+                                                    contentDescription = "${formatPlannerDay(date)} · Планов: $dayPlanCount"
+                                                },
+                                            shape = DikoraTokens.controlRadius,
+                                            color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface
+                                        ) {
+                                            Column(Modifier.heightIn(min = DikoraTokens.touchTarget).padding(vertical = 4.dp, horizontal = 2.dp),
+                                                horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+                                                Text(date.dayOfMonth.toString(), color = if (isSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface, style = MaterialTheme.typography.bodySmall)
+                                                if (hasPlans) Text(dayPlanCount.toString(), color = if (isSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelSmall)
+                                            }
+                                        }
+                                    }
+                                }
+                                repeat((7 - week.size).coerceAtLeast(0)) {
+                                    Box(Modifier.weight(1f).padding(2.dp).heightIn(min = DikoraTokens.touchTarget))
                                 }
                             }
                         }
                     }
-                    repeat((7 - week.size).coerceAtLeast(0)) { Box(Modifier.weight(1f).height(42.dp)) }
                 }
             }
         }
     }
+}
+
+/** Logical left-to-right column offset. The calculation uses Long intermediates so the
+ * ceil/floor bounds remain safe even at very large measured content widths. */
+internal fun plannerCalendarScrollTarget(
+    dayColumn: Int,
+    contentWidthPx: Int,
+    viewportWidthPx: Int,
+    currentOffsetPx: Int,
+    maxOffsetPx: Int,
+): Int {
+    val lastOffset = maxOffsetPx.coerceAtLeast(0)
+    val current = currentOffsetPx.coerceIn(0, lastOffset)
+    if (dayColumn !in 0..6 || contentWidthPx <= 0 || viewportWidthPx <= 0 ||
+        contentWidthPx <= viewportWidthPx) return current
+    val start = (contentWidthPx.toLong() * dayColumn / 7L).toInt()
+    val end = ((contentWidthPx.toLong() * (dayColumn + 1) + 6L) / 7L).toInt()
+    val target = when {
+        start < current -> start
+        end.toLong() > current.toLong() + viewportWidthPx -> end - viewportWidthPx
+        else -> current
+    }
+    return target.coerceIn(0, lastOffset)
 }
 
 @Composable
@@ -1587,10 +1689,10 @@ private fun PlannerPlanEditorDialog(
                     PlannerTripType.entries.forEach { option -> FilterChip(selected = type == option, onClick = { type = option }, label = { Text(option.label) }) }
                 }
                 OutlinedButton(onClick = { showDatePicker = true }, modifier = Modifier.fillMaxWidth(), shape = DikoraTokens.controlRadius) {
-                    Icon(painterResource(R.drawable.dv_action_calendar), null); Spacer(Modifier.width(6.dp)); Text(formatPlannerDate(startsAt))
+                    DalveterStyledActionCalendarIcon(contentDescription = null); Spacer(Modifier.width(6.dp)); Text(formatPlannerDate(startsAt))
                 }
                 OutlinedButton(onClick = { showTimePicker = true }, modifier = Modifier.fillMaxWidth(), shape = DikoraTokens.controlRadius) {
-                    Icon(painterResource(R.drawable.dv_action_clock), null); Spacer(Modifier.width(6.dp)); Text("Изменить время")
+                    DalveterStyledIcon(key = DalveterIconKey.CLOCK, contentDescription = null); Spacer(Modifier.width(6.dp)); Text("Изменить время")
                 }
                 OutlinedTextField(
                     value = durationMinutes,

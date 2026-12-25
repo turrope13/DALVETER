@@ -15,6 +15,8 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -82,7 +84,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.heading
@@ -103,7 +104,6 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import ru.dikora.app.R
 import ru.dikora.app.ui.theme.DalveterAssetIcon
-import ru.dikora.app.ui.theme.DikoraPalette
 import ru.dikora.app.data.GpsFixPolicy
 import ru.dikora.app.data.GpsLocationProvider
 import ru.dikora.app.data.PlaceEntry
@@ -135,9 +135,10 @@ import ru.dikora.app.data.weather.WeatherWriteResult
 import ru.dikora.app.data.weather.WeatherPilotTimeLabels
 import ru.dikora.app.ui.theme.DikoraErrorState
 import ru.dikora.app.ui.theme.DikoraLoadingState
-import ru.dikora.app.ui.theme.DikoraExpeditionHeader
+import ru.dikora.app.ui.theme.DikoraModuleHeader
 import ru.dikora.app.ui.theme.DikoraTokens
 import ru.dikora.app.ui.theme.DikoraIllustratedEmptyState
+import ru.dikora.app.ui.theme.DikoraPrimaryButton
 import ru.dikora.app.ui.theme.DikoraSecondaryButton
 import java.time.Instant
 import java.time.LocalDate
@@ -151,6 +152,7 @@ private enum class WeatherSection(val title: String) {
     NOW("Сейчас"), FORECAST("Прогноз"), HOURLY("Почасовая"), DIARY("Дневник"), OUTINGS("На выездах"), PLACES("Места"), HISTORY("История")
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun WeatherScreen(
     repository: WeatherRepository,
@@ -427,17 +429,27 @@ fun WeatherScreen(
     }
 
     Column(Modifier.fillMaxSize()) {
-        DikoraExpeditionHeader(
+        // A compact themed header leaves more room for the forecast and diary.
+        DikoraModuleHeader(
             title = "Погода",
-            assetPath = "visual/bg_overcast_mountain_river.webp",
             subtitle = if (selectedSection == WeatherSection.NOW && metCityPilotEnabled()) ""
                 else "Погода и личные наблюдения · локально",
             icon = Icons.Rounded.Cloud,
             onBack = onBack
         )
-        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).dvTestTag("dv_weather_sections").padding(horizontal = DikoraTokens.pageGutterCompact), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Row(
+            Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).dvTestTag("dv_weather_sections")
+                .padding(horizontal = DikoraTokens.pageGutterCompact),
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
             WeatherSection.entries.forEach { section ->
-                FilterChip(selected = selectedSection == section, onClick = { selectedSection = section }, modifier = Modifier.dvTestTag("dv_weather_${section.name.lowercase(java.util.Locale.ROOT)}"), label = { Text(section.title) })
+                FilterChip(
+                    selected = selectedSection == section,
+                    onClick = { selectedSection = section },
+                    modifier = Modifier.heightIn(min = DikoraTokens.touchTarget)
+                        .dvTestTag("dv_weather_${section.name.lowercase(java.util.Locale.ROOT)}"),
+                    label = { Text(section.title) }
+                )
             }
         }
         val weatherReadError = loadError
@@ -547,17 +559,17 @@ fun WeatherScreen(
                         is WeatherForecastResult.Failure -> StatusCard(WeatherDataStatus.ERROR, current.message)
                     }
                     if (showForecastRefresh) {
-                        OutlinedButton(onClick = ::recheckForecast, enabled = canRefreshForecast,
+                        DikoraSecondaryButton(onClick = ::recheckForecast, enabled = canRefreshForecast,
                             modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
                             Text(if (forecastRead.refreshing) "Проверяем обновление…" else "Проверить обновление прогноза")
                         }
                     }
                     // Solar events, like forecasts, need the currently confirmed MAP coordinates.
                     OfflineAstronomyPanel(selectedLocation.takeUnless { mapMismatch })
-                    OutlinedButton(onClick = { showNamedPlaceForm = true }, modifier = Modifier.fillMaxWidth().padding(top = 10.dp)) {
+                    DikoraSecondaryButton(onClick = { showNamedPlaceForm = true }, modifier = Modifier.fillMaxWidth().padding(top = 10.dp)) {
                         DalveterAssetIcon(R.drawable.dv_action_add); Spacer(Modifier.width(6.dp)); Text("Добавить населённый пункт вручную")
                     }
-                    OutlinedButton(
+                    DikoraSecondaryButton(
                         onClick = {
                             gpsError = null
                             if (ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
@@ -614,7 +626,7 @@ fun WeatherScreen(
                         is WeatherForecastResult.Failure -> StatusCard(WeatherDataStatus.ERROR, result.message)
                     }
                     if (showForecastRefresh) {
-                        OutlinedButton(onClick = ::recheckForecast, enabled = canRefreshForecast,
+                        DikoraSecondaryButton(onClick = ::recheckForecast, enabled = canRefreshForecast,
                             modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
                             Text(if (forecastRead.refreshing) "Проверяем обновление…" else "Проверить обновление прогноза")
                         }
@@ -623,7 +635,7 @@ fun WeatherScreen(
                 }
                 WeatherSection.DIARY -> {
                     WeatherSectionHeading("Погодный дневник", "Ручные заметки работают офлайн и всегда помечаются как пользовательские записи.")
-                    Button(onClick = { openObservationEditor() }, modifier = Modifier.fillMaxWidth()) { DalveterAssetIcon(R.drawable.dv_action_add); Spacer(Modifier.width(6.dp)); Text("Записать наблюдение") }
+                    DikoraPrimaryButton(onClick = { openObservationEditor() }, modifier = Modifier.fillMaxWidth()) { DalveterAssetIcon(R.drawable.dv_action_add); Spacer(Modifier.width(6.dp)); Text("Записать наблюдение") }
                     OutlinedTextField(value = search, onValueChange = { search = it.take(256) }, modifier = Modifier.fillMaxWidth().padding(top = 8.dp), singleLine = true, label = { Text("Поиск по месту и заметке") }, leadingIcon = { Icon(Icons.Rounded.Search, null) })
                     Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
                         OutlinedButton(onClick = {
@@ -732,8 +744,12 @@ fun WeatherScreen(
                                 Text(location.name, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
                                 Text(location.mapPlaceId?.let { "Связь с MAP ID: $it" } ?: if (location.latitude != null) "Одноразовая GPS-точка · координаты только в WEATHER" else "Ручное название · без геокодирования", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 Text("Наблюдений: ${observationCounts[location.id] ?: 0} · последнее использование: ${formatWeatherTime(location.lastUsedAt)}", style = MaterialTheme.typography.labelSmall)
-                                Row {
-                                    TextButton(onClick = {
+                                FlowRow(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                                    verticalArrangement = Arrangement.spacedBy(2.dp)
+                                ) {
+                                    TextButton(modifier = Modifier.heightIn(min = DikoraTokens.touchTarget), onClick = {
                                         supersedeGpsSelection()
                                         applyWrite(repository.selectSavedLocation(
                                             location, allowGpsRecencyAdvance = gpsWritingPlaceId == location.id
@@ -743,9 +759,9 @@ fun WeatherScreen(
                                             selectedSection = WeatherSection.NOW
                                         }
                                     }) { Text("Выбрать") }
-                                    TextButton(onClick = { applyWrite(repository.setLocationFavorite(location.id, !location.isFavorite, location), { snapshot = it }) }) { Text(if (location.isFavorite) "Убрать из избранного" else "В избранное") }
-                                    TextButton(onClick = { deleteLocationTarget = location }) { Text("Забыть") }
-                                    location.mapPlaceId?.let { id -> TextButton(onClick = { onOpenMapPlace(id) }) { Text("Открыть MAP") } }
+                                    TextButton(modifier = Modifier.heightIn(min = DikoraTokens.touchTarget), onClick = { applyWrite(repository.setLocationFavorite(location.id, !location.isFavorite, location), { snapshot = it }) }) { Text(if (location.isFavorite) "Убрать из избранного" else "В избранное") }
+                                    TextButton(modifier = Modifier.heightIn(min = DikoraTokens.touchTarget), onClick = { deleteLocationTarget = location }) { Text("Забыть") }
+                                    location.mapPlaceId?.let { id -> TextButton(modifier = Modifier.heightIn(min = DikoraTokens.touchTarget), onClick = { onOpenMapPlace(id) }) { Text("Открыть MAP") } }
                                 }
                             }
                         }
@@ -944,21 +960,37 @@ private fun CurrentLocationCard(
 @Composable
 private fun StatusCard(status: WeatherDataStatus, detail: String) {
     val colors = MaterialTheme.colorScheme
-    val unavailable = status == WeatherDataStatus.ERROR || status == WeatherDataStatus.UNAVAILABLE || status == WeatherDataStatus.NOT_CONFIGURED
-    Card(Modifier.fillMaxWidth(), shape = DikoraTokens.cardRadius, colors = CardDefaults.cardColors(containerColor = if (unavailable) colors.errorContainer else colors.surfaceVariant)) {
+    val (background, foreground) = when (status) {
+        WeatherDataStatus.CURRENT -> colors.secondaryContainer to colors.onSecondaryContainer
+        WeatherDataStatus.STALE -> colors.tertiaryContainer to colors.onTertiaryContainer
+        WeatherDataStatus.ERROR, WeatherDataStatus.UNAVAILABLE, WeatherDataStatus.NOT_CONFIGURED ->
+            colors.errorContainer to colors.onErrorContainer
+    }
+    Card(
+        Modifier.fillMaxWidth(),
+        shape = DikoraTokens.cardRadius,
+        colors = CardDefaults.cardColors(containerColor = background, contentColor = foreground)
+    ) {
         Column(Modifier.padding(15.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                DalveterAssetIcon(if (unavailable || status == WeatherDataStatus.STALE) R.drawable.dv_action_warning else R.drawable.dv_action_info, tint = if (unavailable) colors.onErrorContainer else colors.onSurfaceVariant)
-                Text(status.label, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = if (unavailable) colors.onErrorContainer else colors.onSurfaceVariant, modifier = Modifier.weight(1f))
+                DalveterAssetIcon(
+                    if (status == WeatherDataStatus.CURRENT) R.drawable.dv_action_info else R.drawable.dv_action_warning,
+                    tint = foreground
+                )
+                Text(status.label, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold,
+                    modifier = Modifier.weight(1f))
             }
-            Text(detail, modifier = Modifier.padding(top = 6.dp), style = MaterialTheme.typography.bodySmall, color = if (unavailable) colors.onErrorContainer else colors.onSurfaceVariant)
+            Text(detail, modifier = Modifier.padding(top = 6.dp), style = MaterialTheme.typography.bodySmall)
         }
     }
 }
 
 @Composable
 private fun WeatherSectionHeading(title: String, subtitle: String) {
-    Column(Modifier.fillMaxWidth().padding(top = 14.dp, bottom = 10.dp)) {
+    Column(
+        Modifier.fillMaxWidth().padding(top = 14.dp, bottom = 10.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp)
+    ) {
         Text(title, modifier = Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
         if (subtitle.isNotBlank()) Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
@@ -981,7 +1013,7 @@ private fun WeatherForecastPointCard(
     pilotTime: WeatherPilotTimeLabels? = null,
 ) {
     Card(Modifier.fillMaxWidth().padding(vertical = 3.dp), shape = DikoraTokens.cardRadius, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
-        Column(Modifier.padding(12.dp)) {
+        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
             Text(forecastTimestampLabel(point.time, pilotTime), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
             point.temperatureC?.let { temperature ->
                 if (fullWidthTemperature) {
@@ -1023,13 +1055,17 @@ private fun WeatherForecastPointCard(
 
 @Composable
 private fun WeatherMetricRow(icon: Int, label: String) {
+    val colors = MaterialTheme.colorScheme
     Row(Modifier.fillMaxWidth().padding(vertical = 3.dp), verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        if (icon == R.drawable.dv_weather_condition_wind) {
-            Surface(color = DikoraPalette.ForestGreen, shape = DikoraTokens.controlRadius, modifier = Modifier.size(32.dp)) {
-                Image(painter = painterResource(R.drawable.dv_meteocons_wind), contentDescription = null, modifier = Modifier.padding(2.dp))
-            }
-        } else DalveterAssetIcon(icon, Modifier.size(24.dp), tint = MaterialTheme.colorScheme.primary)
+        Surface(color = colors.primaryContainer, contentColor = colors.onPrimaryContainer,
+            shape = DikoraTokens.controlRadius, modifier = Modifier.size(32.dp)) {
+            DalveterAssetIcon(
+                if (icon == R.drawable.dv_weather_condition_wind) R.drawable.dv_rework_wind else icon,
+                Modifier.padding(4.dp),
+                tint = colors.onPrimaryContainer
+            )
+        }
         Text(label, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
     }
 }
@@ -1183,7 +1219,7 @@ private fun WindIndicatorCard(points: List<ru.dikora.app.data.weather.WeatherFor
                     drawCircle(color.copy(alpha = 0.35f), radius = 6.dp.toPx(), center = Offset(size.width / 2f, size.height / 2f))
                 }
             }
-            Column {
+            Column(Modifier.weight(1f)) {
                 Text("Ветер", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Text(description, style = MaterialTheme.typography.bodyMedium, color = textColor)
                 Text(
@@ -1197,6 +1233,7 @@ private fun WindIndicatorCard(points: List<ru.dikora.app.data.weather.WeatherFor
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun WeatherObservationCard(
     row: WeatherObservation,
@@ -1229,10 +1266,19 @@ private fun WeatherObservationCard(
             if (row.comment.isNotBlank()) Text(row.comment, modifier = Modifier.padding(top = 5.dp), style = MaterialTheme.typography.bodyMedium)
             Text("${row.kind.label} · не официальное измерение и не прогноз", modifier = Modifier.padding(top = 6.dp), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             row.photoFileName?.let { Text("Прикреплено локальное фото", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
-            Row {
-                TextButton(onClick = onEdit) { DalveterAssetIcon(R.drawable.dv_action_edit); Spacer(Modifier.width(6.dp)); Text("Изменить") }
-                TextButton(onClick = onDelete) { DalveterAssetIcon(R.drawable.dv_action_trash); Spacer(Modifier.width(6.dp)); Text("Удалить") }
-                if (row.outingId != null) TextButton(onClick = onOpenOuting) { Text("Связанный выезд") }
+            FlowRow(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                verticalArrangement = Arrangement.spacedBy(2.dp)
+            ) {
+                TextButton(onClick = onEdit, modifier = Modifier.heightIn(min = DikoraTokens.touchTarget)) {
+                    DalveterAssetIcon(R.drawable.dv_action_edit); Spacer(Modifier.width(6.dp)); Text("Изменить")
+                }
+                TextButton(onClick = onDelete, modifier = Modifier.heightIn(min = DikoraTokens.touchTarget)) {
+                    DalveterAssetIcon(R.drawable.dv_action_trash); Spacer(Modifier.width(6.dp)); Text("Удалить")
+                }
+                if (row.outingId != null) TextButton(onClick = onOpenOuting,
+                    modifier = Modifier.heightIn(min = DikoraTokens.touchTarget)) { Text("Связанный выезд") }
             }
         }
     }
@@ -1241,7 +1287,9 @@ private fun WeatherObservationCard(
 @Composable
 private fun WeatherDiaryStats(rows: List<WeatherObservation>) {
     val temperatures = rows.mapNotNull(WeatherObservation::temperatureC)
-    Card(Modifier.fillMaxWidth().padding(vertical = 8.dp), shape = DikoraTokens.cardRadius, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.55f))) {
+    val colors = MaterialTheme.colorScheme
+    Card(Modifier.fillMaxWidth().padding(vertical = 8.dp), shape = DikoraTokens.cardRadius,
+        colors = CardDefaults.cardColors(containerColor = colors.secondaryContainer, contentColor = colors.onSecondaryContainer)) {
         Column(Modifier.padding(12.dp)) {
             Text("Только сохранённые пользовательские данные", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
             Text("Записей: ${rows.size} · температур: ${temperatures.size} · с указанными осадками: ${rows.count { it.precipitationMm != null }}", style = MaterialTheme.typography.bodySmall)

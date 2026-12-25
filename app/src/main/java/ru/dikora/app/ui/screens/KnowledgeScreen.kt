@@ -3,7 +3,6 @@ package ru.dikora.app.ui.screens
 import ru.dikora.app.ui.theme.DalveterAssetIcon
 import ru.dikora.app.R
 import ru.dikora.app.ui.theme.DikoraTokens
-import ru.dikora.app.ui.theme.DikoraPalette
 import ru.dikora.app.ui.theme.DikoraNatureMark
 import ru.dikora.app.ui.theme.DikoraModuleHeader
 import ru.dikora.app.ui.theme.DikoraInputField
@@ -96,8 +95,6 @@ import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
@@ -117,7 +114,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.isSpecified
-import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -690,14 +686,24 @@ fun KnowledgeScreen(
     KnowledgeScreenLayout(
         header = {
         if (rootCatalogue) {
-            Surface(color = DikoraPalette.ForestGreen, shape = RoundedCornerShape(bottomStart = 14.dp, bottomEnd = 14.dp)) {
+            Surface(
+                color = MaterialTheme.colorScheme.surface,
+                contentColor = MaterialTheme.colorScheme.onSurface,
+                shape = RoundedCornerShape(bottomStart = 14.dp, bottomEnd = 14.dp),
+            ) {
                 Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                    IconButton(onClick = ::navigateBack) { DalveterAssetIcon(R.drawable.dv_action_back, contentDescription = "Назад", tint = Color.White) }
-                    Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-                        DikoraNatureMark(Modifier.size(width = 94.dp, height = 30.dp), Color.White)
-                        Text("DALVETER", style = MaterialTheme.typography.titleSmall.copy(letterSpacing = 2.sp), color = Color.White, fontWeight = FontWeight.Bold)
+                    IconButton(onClick = ::navigateBack, modifier = Modifier.size(DikoraTokens.touchTarget)) {
+                        DalveterAssetIcon(R.drawable.dv_action_back, contentDescription = "Назад", tint = MaterialTheme.colorScheme.primary)
                     }
-                    IconButton(onClick = { searchPanelOpen = !searchPanelOpen }) { DalveterAssetIcon(R.drawable.dv_tabler_search, contentDescription = "Поиск и фильтры", tint = Color.White) }
+                    Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                        if (LocalDensity.current.fontScale < 1.3f) {
+                            DikoraNatureMark(Modifier.size(width = 94.dp, height = 30.dp), MaterialTheme.colorScheme.primary)
+                        }
+                        Text("DALVETER", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.Bold)
+                    }
+                    IconButton(onClick = { searchPanelOpen = !searchPanelOpen }, modifier = Modifier.size(DikoraTokens.touchTarget)) {
+                        DalveterAssetIcon(R.drawable.dv_tabler_search, contentDescription = "Поиск и фильтры", tint = MaterialTheme.colorScheme.primary)
+                    }
                 }
             }
         } else DikoraModuleHeader(
@@ -1046,21 +1052,38 @@ fun KnowledgeScreen(
                 } else {
                 item(key = "catalog-home") {
                   Column {
-                    Box(Modifier.fillMaxWidth().padding(vertical = 8.dp).clip(RoundedCornerShape(24.dp)).background(DikoraPalette.ForestGreen)) {
+                    Card(
+                        modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
+                        shape = DikoraTokens.heroRadius,
+                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                    ) {
+                        // Decorative local photography stays separate from all factual text.
                         DikoraAssetImage(
                             assetPath = "visual/bg_spring_birch_forest.webp",
                             contentDescription = null,
-                            modifier = Modifier.matchParentSize(),
+                            modifier = Modifier.fillMaxWidth().height(100.dp),
                             contentScale = ContentScale.Crop,
-                            shape = RoundedCornerShape(24.dp)
+                            shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp),
+                            maxEdge = 640,
                         )
-                        Box(Modifier.matchParentSize().background(Brush.verticalGradient(listOf(Color(0x33102218), Color(0xEE102218)))))
-                        Column(Modifier.fillMaxWidth().heightIn(min = 152.dp).padding(14.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                            Spacer(Modifier.height(32.dp))
-                            Text("База знаний", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, color = Color.White)
-                            Text("Природа России: виды, особенности, сезоны и практические советы", style = MaterialTheme.typography.bodyMedium, color = Color.White)
-                            Text("${allEntries.count { !it.article.isArchived && it.article.sourceStatus != KnowledgeSourceStatus.WITHDRAWN }} материалов · ${allEntries.count { !it.article.isArchived && it.article.sourceStatus != KnowledgeSourceStatus.WITHDRAWN && it.article.isOfflineAvailable }} офлайн", style = MaterialTheme.typography.bodyMedium, color = Color.White)
-                            Text("Статус проверки указан в каждой статье.", style = MaterialTheme.typography.bodySmall, color = Color.White)
+                        Column(Modifier.fillMaxWidth().padding(DikoraTokens.spaceMedium), verticalArrangement = Arrangement.spacedBy(DikoraTokens.spaceSmall)) {
+                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(DikoraTokens.spaceSmall)) {
+                                Surface(shape = DikoraTokens.controlRadius, color = MaterialTheme.colorScheme.primaryContainer) {
+                                    DalveterAssetIcon(
+                                        R.drawable.dv_rework_book,
+                                        contentDescription = null,
+                                        tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                                        modifier = Modifier.padding(10.dp).size(DikoraTokens.iconMedium),
+                                    )
+                                }
+                                Text("База знаний", modifier = Modifier.weight(1f).semantics { heading() },
+                                    style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onSurface)
+                            }
+                            Text("Природа России: виды, особенности, сезоны и практические советы", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text("${allEntries.count { !it.article.isArchived && it.article.sourceStatus != KnowledgeSourceStatus.WITHDRAWN }} материалов · ${allEntries.count { !it.article.isArchived && it.article.sourceStatus != KnowledgeSourceStatus.WITHDRAWN && it.article.isOfflineAvailable }} офлайн", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
+                            Text("Статус проверки указан в каждой статье.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                     Button(
@@ -1864,21 +1887,39 @@ private fun KnowledgeSectionTile(
         KnowledgeBrowseSection.SEASONAL -> "images/dalveter/season_autumn.webp"
         else -> null
     }
-    Card(onClick = onClick, modifier = modifier.heightIn(min = 104.dp), shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(containerColor = DikoraPalette.ForestGreen)) {
-        Box(Modifier.fillMaxWidth().heightIn(min = 104.dp), contentAlignment = Alignment.BottomStart) {
-            val photo = credit
-            if (photo != null) DikoraAssetImage(photo.path, null, Modifier.matchParentSize(), maxEdge = KNOWLEDGE_THUMBNAIL_EDGE)
-            else if (decorative != null) DikoraAssetImage(decorative, null, Modifier.matchParentSize(), maxEdge = 640)
-            else Box(Modifier.matchParentSize().background(Brush.horizontalGradient(listOf(DikoraPalette.NatureGreen, DikoraPalette.ForestGreen))))
-            Box(Modifier.matchParentSize().background(Brush.verticalGradient(listOf(Color.Transparent, Color(0xE6102119)))))
-            Column(Modifier.fillMaxWidth().padding(10.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                DalveterAssetIcon(categoryResource(section.categories.first()), contentDescription = null, tint = Color.White, modifier = Modifier.size(24.dp))
-                Text(section.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = Color.White)
-                Text("$count материалов", style = MaterialTheme.typography.labelSmall, color = Color.White)
-                if (photo != null) Text("Фото: ${photo.author} · ${photo.license}", style = MaterialTheme.typography.labelSmall, color = Color.White)
-                if (LocalDensity.current.fontScale >= 1.3f) Text(section.description, style = MaterialTheme.typography.bodySmall, color = Color.White)
+    Card(
+        onClick = onClick,
+        modifier = modifier.heightIn(min = 104.dp),
+        shape = DikoraTokens.tileRadius,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+    ) {
+        val photo = credit
+        Box(
+            Modifier.fillMaxWidth().height(84.dp).background(MaterialTheme.colorScheme.primaryContainer),
+            contentAlignment = Alignment.Center,
+        ) {
+            val coverShape = RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp)
+            if (photo != null) {
+                DikoraAssetImage(photo.path, null, Modifier.matchParentSize(),
+                    shape = coverShape, maxEdge = KNOWLEDGE_THUMBNAIL_EDGE)
+            } else if (decorative != null) {
+                DikoraAssetImage(decorative, null, Modifier.matchParentSize(), shape = coverShape, maxEdge = 640)
+            } else {
+                DalveterAssetIcon(
+                    categoryResource(section.categories.first()),
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                    modifier = Modifier.size(36.dp),
+                )
             }
+        }
+        // Every title, count and verified photo credit has an opaque, theme-contrast background.
+        Column(Modifier.fillMaxWidth().padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(section.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
+            Text("$count материалов", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+            if (photo != null) Text("Фото: ${photo.author} · ${photo.license}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (LocalDensity.current.fontScale >= 1.3f) Text(section.description, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
@@ -1975,8 +2016,12 @@ private fun KnowledgeArticleCard(
                 if (imagePath.isNullOrBlank() && art != null) {
                     DikoraAssetImage(art, null, Modifier.size(58.dp), ContentScale.Fit, maxEdge = 256)
                 } else if (imagePath.isNullOrBlank()) {
-                    Surface(shape = DikoraTokens.controlRadius, color = MaterialTheme.colorScheme.secondaryContainer) {
-                        DalveterAssetIcon(categoryResource(entry.article.category), contentDescription = null, tint = MaterialTheme.colorScheme.onSecondaryContainer, modifier = Modifier.padding(12.dp).size(24.dp))
+                    Surface(
+                        shape = DikoraTokens.controlRadius,
+                        color = MaterialTheme.colorScheme.primaryContainer,
+                        shadowElevation = 1.dp
+                    ) {
+                        DalveterAssetIcon(categoryResource(entry.article.category), contentDescription = null, tint = MaterialTheme.colorScheme.onPrimaryContainer, modifier = Modifier.padding(12.dp).size(24.dp))
                     }
                 }
                 Column(Modifier.weight(1f).clickable(onClick = onOpen)) {
@@ -2566,8 +2611,8 @@ private fun KnowledgeGalleryContent(articleId: String, title: String, primary: S
         fallbackIcon = Icons.AutoMirrored.Rounded.MenuBook,
         maxEdge = KNOWLEDGE_READER_IMAGE_EDGE
     )
-    Surface(Modifier.align(Alignment.BottomEnd).padding(8.dp), shape = RoundedCornerShape(8.dp), color = Color(0xB0102119)) {
-        Text("1 / ${photos.size}", Modifier.padding(horizontal = 9.dp, vertical = 5.dp), color = Color.White, style = MaterialTheme.typography.labelMedium)
+    Surface(Modifier.align(Alignment.BottomEnd).padding(8.dp), shape = RoundedCornerShape(8.dp), color = MaterialTheme.colorScheme.inverseSurface) {
+        Text("1 / ${photos.size}", Modifier.padding(horizontal = 9.dp, vertical = 5.dp), color = MaterialTheme.colorScheme.inverseOnSurface, style = MaterialTheme.typography.labelMedium)
     }
     }
     TextButton(onClick = { selected = 0; expanded = true }) { Text("Фотогалерея · ${photos.size}") }
@@ -2699,20 +2744,20 @@ private fun KnowledgeComparisonDialog(entries: List<KnowledgeEntry>, onDismiss: 
 }
 
 private fun categoryResource(category: KnowledgeCategory): Int = when (category) {
-    KnowledgeCategory.FISH -> R.drawable.dv_outdoor_fishing_fish
+    KnowledgeCategory.FISH -> R.drawable.dv_rework_fish
     KnowledgeCategory.BIRDS -> R.drawable.dv_outdoor_knowledge_feather
     KnowledgeCategory.MAMMALS -> R.drawable.dv_outdoor_hunting_animal
-    KnowledgeCategory.PLANTS -> R.drawable.dv_outdoor_foraging_leaf
-    KnowledgeCategory.FUNGI -> R.drawable.dv_outdoor_foraging_mushroom
+    KnowledgeCategory.PLANTS -> R.drawable.dv_rework_trees
+    KnowledgeCategory.FUNGI -> R.drawable.dv_rework_mushroom
     KnowledgeCategory.INSECTS -> R.drawable.dv_outdoor_knowledge_butterfly
     KnowledgeCategory.ARACHNIDS -> R.drawable.dv_outdoor_knowledge_microscope
     KnowledgeCategory.AMPHIBIANS -> R.drawable.dv_outdoor_knowledge_habitat
     KnowledgeCategory.REPTILES -> R.drawable.dv_outdoor_knowledge_reptile
     KnowledgeCategory.TRACKS -> R.drawable.dv_outdoor_knowledge_footprint
-    KnowledgeCategory.GEAR -> R.drawable.dv_outdoor_gear_backpack
-    KnowledgeCategory.GUIDES -> R.drawable.dv_outdoor_knowledge_book
+    KnowledgeCategory.GEAR -> R.drawable.dv_modern_nav_outing
+    KnowledgeCategory.GUIDES -> R.drawable.dv_rework_book
     KnowledgeCategory.SEASONAL -> R.drawable.dv_outdoor_hunting_season
-    KnowledgeCategory.SAFETY -> R.drawable.dv_outdoor_first_aid_kit
+    KnowledgeCategory.SAFETY -> R.drawable.dv_rework_shield
     KnowledgeCategory.REGULATIONS -> R.drawable.dv_outdoor_hunting_permit
 }
 
