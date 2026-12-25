@@ -15,7 +15,7 @@ jobs:
       github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
       github.ref == 'refs/heads/petro/ui-rework-20261225' &&
       github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
-      github.event.before == 'c8e444c989d5ada3ad7ed28ade7eeb94345a0f29' && github.event.after == github.sha &&
+      github.event.before == '128e3f613f49cab753a9eaf8e015e851a7042ce1' && github.event.after == github.sha &&
       github.event.head_commit.id == github.sha && github.event.forced == false &&
       github.event.deleted == false && github.event.created == false &&
       startsWith(github.event.head_commit.message, '[qa-ui-rework-focused]')
@@ -23,17 +23,17 @@ jobs:
     timeout-minutes: 45
     env:
       BASE: c70e7849f4b128fec20eae84b1bf3c39779ce222
-      SOURCE: 5896390d10b77b84eea28404705dcb0dc815a454
-      PREVIOUS_GATE: c8e444c989d5ada3ad7ed28ade7eeb94345a0f29
-      INITIAL_GATE: 7c56e3245d4c3eddf6adec2e9ee7e4dfff8c6c6c
-      SOURCE_TREE: 7dd143ce30b712f1888aabee2012c6e1d5f10007
+      SOURCE: 128e3f613f49cab753a9eaf8e015e851a7042ce1
+      PREVIOUS_GOOD: 82bbc4df54a116c0a05c7a7366376831b1376941
+      PREVIOUS_GOOD_TREE: f523aad66f9043dd9f11b60184983e8c8306ce81
+      SOURCE_TREE: 1c8b6512a4ba3699f4c3d5057a0d13dab493d860
       DALVETER_CI_MAVEN_MIRROR: '1'
     steps:
       - name: Checkout exact SHA without retained credentials
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ github.sha }}
-          fetch-depth: 5
+          fetch-depth: 3
           persist-credentials: false
           submodules: false
           lfs: false
@@ -42,18 +42,15 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $PREVIOUS_GATE"
-          test "$(git rev-list --parents -n1 "$PREVIOUS_GATE")" = "$PREVIOUS_GATE $INITIAL_GATE"
-          test "$(git rev-list --parents -n1 "$INITIAL_GATE")" = "$INITIAL_GATE $SOURCE"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-list --parents -n1 "$SOURCE")" = "$SOURCE $PREVIOUS_GOOD"
           test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
-          test "$(git rev-list --parents -n1 "$SOURCE")" = "$SOURCE $BASE"
+          test "$(git rev-parse "$PREVIOUS_GOOD^{tree}")" = "$PREVIOUS_GOOD_TREE"
           test -z "$(git status --porcelain)"
-          expected="$(printf '%s\n' '.github/workflows/petro-ui-rework-focused.yml' 'app/src/test/java/ru/dikora/app/ui/DalveterRedesignCaptureTest.kt' 'app/src/test/java/ru/dikora/app/ui/HomeThreeBlocksUiTest.kt')"
-          test "$(git diff --name-only "$SOURCE" HEAD)" = "$expected"
-          test "$(git diff --name-only "$PREVIOUS_GATE" HEAD)" = "$expected"
-          test "$(sha256sum 'app/src/test/java/ru/dikora/app/ui/DalveterRedesignCaptureTest.kt' | cut -d' ' -f1)" = 'db50fbc0d0a5f8343263968e12fc834aae954bd32555ca231c6ac06fc2bf3b4f'
-          test "$(sha256sum 'app/src/test/java/ru/dikora/app/ui/HomeThreeBlocksUiTest.kt' | cut -d' ' -f1)" = 'c420d67ef83811f6382cb90576d2b6063aab29ce9ee8408eeafe1418a02957e4'
-          git diff --exit-code "$BASE" HEAD -- app/src/main/java/ru/dikora/app/data app/src/main/java/ru/dikora/app/ui/map app/src/main/java/ru/dikora/app/ui/screens/PlacesScreen.kt
+          test "$(git diff --name-only "$SOURCE" HEAD)" = '.github/workflows/petro-ui-rework-focused.yml'
+          expected="$(printf '%s\n' 'app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt' 'app/src/main/java/ru/dikora/app/ui/screens/Screens.kt' 'app/src/main/java/ru/dikora/app/ui/theme/DikoraDesignSystem.kt' 'app/src/main/java/ru/dikora/app/ui/theme/DikoraNavigationAffordances.kt' 'app/src/main/java/ru/dikora/app/ui/theme/DikoraTheme.kt' 'app/src/main/res/drawable/dv_rework_chevron.xml' 'app/src/main/res/font/dalveter_body_400.ttf' 'app/src/main/res/font/dalveter_body_500.ttf' 'app/src/main/res/font/dalveter_body_600.ttf' 'app/src/main/res/font/dalveter_body_700.ttf' 'app/src/main/res/font/dalveter_heading_400.ttf' 'app/src/main/res/font/dalveter_heading_500.ttf' 'app/src/main/res/font/dalveter_heading_600.ttf' 'app/src/main/res/font/dalveter_heading_700.ttf' 'app/src/test/java/ru/dikora/app/ui/DalveterStaticTypographyTest.kt' 'app/src/test/java/ru/dikora/app/ui/DikoraBottomNavigationTest.kt' 'app/src/test/java/ru/dikora/app/ui/DikoraModernPaletteTest.kt' 'app/src/test/java/ru/dikora/app/ui/HomeSymmetricCardGeometryTest.kt' 'app/src/test/java/ru/dikora/app/ui/screens/OutingSegmentCompactUiTest.kt' 'research/design-lab/FONT_INSTANTIATION_MANIFEST.json' 'research/design-lab/instantiate_fonts.py')"
+          test "$(git diff --name-only "$PREVIOUS_GOOD" "$SOURCE")" = "$expected"
+          git diff --exit-code "$PREVIOUS_GOOD" HEAD -- app/src/main/java/ru/dikora/app/data app/src/main/java/ru/dikora/app/ui/map app/src/main/java/ru/dikora/app/ui/screens/PlacesScreen.kt
           if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then
             echo 'Unexpected retained local Git credential configuration'; exit 1
           fi
@@ -66,7 +63,7 @@ jobs:
             'gradle/wrapper/gradle-wrapper.jar':'498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17'}
           for file,digest in fixed.items():
               if hashlib.sha256(Path(file).read_bytes()).hexdigest()!=digest:sys.exit('Reviewed init/wrapper digest mismatch')
-          changed=subprocess.check_output(['git','diff','--name-only','-z',os.environ['BASE'],os.environ['SOURCE']]).split(b'\0')[:-1]
+          changed=subprocess.check_output(['git','diff','--name-only','-z',os.environ['PREVIOUS_GOOD'],os.environ['SOURCE']]).split(b'\0')[:-1]
           allowed=(b'app/src/main/java/ru/dikora/app/ui/',b'app/src/main/res/',b'app/src/main/assets/licenses/',b'app/src/test/java/',b'research/design-lab/')
           if not changed or len(changed)>100:sys.exit('Unexpected source scope count')
           for f in changed:
@@ -105,13 +102,15 @@ jobs:
             --tests ru.dikora.app.ui.TabHistoryPolicyTest \
             --tests ru.dikora.app.ui.DalveterLayoutMatrixTest \
             --tests ru.dikora.app.ui.DalveterRedesignCaptureTest \
+            --tests ru.dikora.app.ui.DalveterStaticTypographyTest \
+            --tests ru.dikora.app.ui.screens.OutingSegmentCompactUiTest \
             > "$RUNNER_TEMP/ui-focus.log" 2>&1 || rc=$?
           UI_RC="$rc" python3 - <<'PY'
           import os,re,sys,xml.etree.ElementTree as ET
           from pathlib import Path
           files=sorted(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
           tests=fail=skip=0;bad=[];suites=[];diagnostics=[]
-          cases={'ru.dikora.app.ui.HomeThreeBlocksUiTest': {'communityActionOpensLocalCommunityAndBack','weatherActionAndBackWorkWithDoubleFont','outingPrimaryActionOpensActualCreationWithoutSaving'}, 'ru.dikora.app.ui.DalveterRedesignCaptureTest': {'lightThemeHubs','darkThemeHubs'}}
+          cases={'ru.dikora.app.ui.HomeThreeBlocksUiTest': {'communityActionOpensLocalCommunityAndBack','weatherActionAndBackWorkWithDoubleFont','outingPrimaryActionOpensActualCreationWithoutSaving'}, 'ru.dikora.app.ui.DalveterRedesignCaptureTest': {'lightThemeHubs','darkThemeHubs'},'ru.dikora.app.ui.DalveterStaticTypographyTest':{'headingAndBodyWeightsLoadAndIncreaseInk'},'ru.dikora.app.ui.screens.OutingSegmentCompactUiTest':{'plannedSegmentUsesEnoughWidthToStayOnOneLineAt390dp','allExactLabelsRemainFullAndStackAt320dpDoubleFont'},'ru.dikora.app.ui.DikoraBottomNavigationTest':{'fiveFullLabelsFitOnOneBaselineAtScreenshotWidth','fiveFullLabelsFitOnOneBaselineAtScreenshotWidthInDarkTheme','narrowNormalWidthKeepsAllLabelsOnlyWhenTheyFitOrAllAccessibleIcons','showsFiveVisibleDestinationsInOrderAndRoutesEachClick','hiddenJournalAndProfileProjectToTheirVisibleParents','compactNavigationKeepsAccessibleTabNamesTargetsAndSelection'},'ru.dikora.app.ui.HomeSymmetricCardGeometryTest':{'normalCardsShare354By212DpGeometry'},'ru.dikora.app.ui.DikoraModernPaletteTest':{'previousVioletBrandColorsRemainAvailable','approvedNeutralDefaultUsesActualColorSchemes','lightAndDarkSurfaceRolesMeetAaContrast'}}
           for p in files:
               if p.stat().st_size>8_000_000:sys.exit('oversize test XML')
               z=ET.parse(p).getroot();suites.append(z.get('name',''))
@@ -141,7 +140,7 @@ jobs:
                       m=re.search(r'(?:^e: |^error: )[^\n]*?(app/src/(?:main|test)/[^:\s]+\.kt)[:(](\d+)[:), ]+([^\n]{1,140})',ln)
                       if m and re.fullmatch(r'app/src/(?:main|test)/[A-Za-z0-9_/.]+\.kt',m[1]):print('KOTLIN_DIAG',m[1],m[2])
               sys.exit('BLOCKED: Gradle failed; raw logs not uploaded')
-          required={'ru.dikora.app.ui.'+x for x in ('DikoraBottomNavigationTest','DikoraContrastTest','DikoraModernPaletteTest','HomeSymmetricCardGeometryTest','HomeThreeBlocksUiTest','TabHistoryPolicyTest','DalveterLayoutMatrixTest','DalveterRedesignCaptureTest')}|{'ru.dikora.app.ui.screens.DalveterUiHubsTest'}
+          required={'ru.dikora.app.ui.'+x for x in ('DikoraBottomNavigationTest','DikoraContrastTest','DikoraModernPaletteTest','HomeSymmetricCardGeometryTest','HomeThreeBlocksUiTest','TabHistoryPolicyTest','DalveterLayoutMatrixTest','DalveterRedesignCaptureTest','DalveterStaticTypographyTest')}|{'ru.dikora.app.ui.screens.DalveterUiHubsTest','ru.dikora.app.ui.screens.OutingSegmentCompactUiTest'}
           if not required.issubset(suites) or tests<1 or fail or skip:sys.exit('BLOCKED: missing, failing or skipped focused tests')
           PY
       - name: Verify exact synthetic PNGs and sanitized output
