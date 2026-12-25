@@ -15,7 +15,7 @@ jobs:
       github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
       github.ref == 'refs/heads/petro/ui-glass-20261225' &&
       github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
-      github.event.before == '937c925b4c4ada9380c380a323fdfe136a61640a' && github.event.after == github.sha &&
+      github.event.before == '98009d8cde2e800409cdf31a87e4990f773c189e' && github.event.after == github.sha &&
       github.event.head_commit.id == github.sha && github.event.forced == false &&
       github.event.deleted == false && github.event.created == false &&
       startsWith(github.event.head_commit.message, '[qa-ui-rework-focused]')
@@ -23,17 +23,17 @@ jobs:
     timeout-minutes: 45
     env:
       BASE: c70e7849f4b128fec20eae84b1bf3c39779ce222
-      SOURCE: 937c925b4c4ada9380c380a323fdfe136a61640a
-      PREVIOUS_GOOD: 2a945c8378546c7e3993877b9c07c63355780d8b
-      PREVIOUS_GOOD_TREE: 0584ddf4927d4794cc2dc36bfccaf065b7cf5f9a
-      SOURCE_TREE: 355f97eb2e8612ddd1e32734122b518edcd2796f
+      SOURCE: 98009d8cde2e800409cdf31a87e4990f773c189e
+      PREVIOUS_GOOD: b0f9702a334e58da3ce9daf83fe10938a77689f8
+      PREVIOUS_GOOD_TREE: 451601668484531acb537661af2fd15b49be4c08
+      SOURCE_TREE: aa99a24d76b5d65d16c8b607deb6ea2ba6eb3e6a
       DALVETER_CI_MAVEN_MIRROR: '1'
     steps:
       - name: Checkout exact SHA without retained credentials
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ github.sha }}
-          fetch-depth: 4
+          fetch-depth: 3
           persist-credentials: false
           submodules: false
           lfs: false
@@ -43,15 +43,12 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
-          test "$(git rev-list --parents -n1 "$SOURCE")" = "$SOURCE cc84b6bf130dd8cf0e04d60941e5160723bda1de"
-          test "$(git rev-list --parents -n1 cc84b6bf130dd8cf0e04d60941e5160723bda1de)" = "cc84b6bf130dd8cf0e04d60941e5160723bda1de $PREVIOUS_GOOD"
-          test "$(git rev-parse 'cc84b6bf130dd8cf0e04d60941e5160723bda1de^{tree}')" = "75091b11dd77332c32feca45e488cb5d8e2b7df8"
-          test "$(git diff --name-only cc84b6bf130dd8cf0e04d60941e5160723bda1de "$SOURCE")" = 'app/src/test/java/ru/dikora/app/ui/DalveterWeatherGlassCaptureTest.kt'
+          test "$(git rev-list --parents -n1 "$SOURCE")" = "$SOURCE $PREVIOUS_GOOD"
           test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
           test "$(git rev-parse "$PREVIOUS_GOOD^{tree}")" = "$PREVIOUS_GOOD_TREE"
           test -z "$(git status --porcelain)"
           test "$(git diff --name-only "$SOURCE" HEAD)" = '.github/workflows/petro-ui-rework-focused.yml'
-          expected="$(printf '%s\n' 'app/src/main/java/ru/dikora/app/ui/screens/AppearanceScreen.kt' 'app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt' 'app/src/main/java/ru/dikora/app/ui/screens/Screens.kt' 'app/src/main/java/ru/dikora/app/ui/screens/WeatherScreen.kt' 'app/src/main/java/ru/dikora/app/ui/theme/DikoraMotion.kt' 'app/src/test/java/ru/dikora/app/ui/AppearanceV3RestorationUiTest.kt' 'app/src/test/java/ru/dikora/app/ui/DalveterProfileGlassCaptureTest.kt' 'app/src/test/java/ru/dikora/app/ui/DalveterWeatherGlassCaptureTest.kt' 'app/src/test/java/ru/dikora/app/ui/HomeHeaderChromeUiTest.kt' 'app/src/test/java/ru/dikora/app/ui/ProfileExpressiveRowsUiTest.kt' 'app/src/test/java/ru/dikora/app/ui/screens/DalveterHubExpressiveUiTest.kt' 'app/src/test/java/ru/dikora/app/ui/screens/WeatherVisualPanelsUiTest.kt' 'app/src/test/java/ru/dikora/app/ui/theme/AppearanceIconConsumersUiTest.kt' 'app/src/test/java/ru/dikora/app/ui/theme/DikoraEntranceAppearanceMotionUiTest.kt' 'research/design-lab/DESIGN_REFERENCE_REGISTRY_20261225.md')"
+          expected="$(printf '%s\n' 'app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt' 'app/src/main/java/ru/dikora/app/ui/screens/WeatherScreen.kt' 'app/src/test/java/ru/dikora/app/ui/AppearanceV3RestorationUiTest.kt' 'app/src/test/java/ru/dikora/app/ui/screens/DalveterHubExpressiveUiTest.kt' 'app/src/test/java/ru/dikora/app/ui/screens/WeatherVisualPanelsUiTest.kt')"
           test "$(git diff --name-only "$PREVIOUS_GOOD" "$SOURCE")" = "$expected"
           git diff --quiet "$PREVIOUS_GOOD" HEAD -- app/src/main/java/ru/dikora/app/data app/src/main/java/ru/dikora/app/ui/map app/src/main/java/ru/dikora/app/ui/screens/PlacesScreen.kt app/src/main/res app/build.gradle.kts gradle
           if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then
@@ -178,6 +175,16 @@ jobs:
                           if short=='AppearanceRootMotionUiTest':
                               m=re.fullmatch(r'Back must restore Tools once; selected=\[((?:Главная|Карта|Выезд|Инструменты|Ещё|, )*)\] hubs=\{outing=(\d{1,2}), tools=(\d{1,2}), more=(\d{1,2})\}',f.get('message',''))
                               if m:print('BACK_DIAG',m[1],m[2],m[3],m[4])
+                          if short=='AppearanceV3RestorationUiTest':
+                              m=re.match(r'RESTORE_DIAG rawMatch=([01]) decodedMatch=([01]) keyEvents=(\d{1,2}) keyMatch=([01]) backReady=(\d{1,2}) applyDisabled=(\d{1,2}) confirmCount=(\d{1,2})',f.get('message',''))
+                              if m:print('RESTORE_DIAG',*m.groups())
+                          if short in ('WeatherVisualPanelsUiTest','DalveterHubExpressiveUiTest'):
+                              num=r'-?\d{1,6}(?:\.\d{1,8})?(?:E-?\d{1,2})?'
+                              integer=r'-?\d{1,6}'
+                              boolean=r'(?:true|false)'
+                              pattern=rf'DV_(?:WEATHER|HUB)_LAYOUT widthPx={integer} heightPx={integer} paragraphWidthPx={num} paragraphHeightPx={num} overflowWidth={boolean} overflowHeight={boolean} lines={integer} lastEnd={integer} expectedEnd={integer} ellipsized={boolean} leftPx={num} rightPx={num} bottomPx={num}'
+                              m=re.match(pattern,f.get('message',''))
+                              if m and len(m.group(0))<=350:print('UI_LAYOUT_DIAG',m.group(0))
                           if short=='DalveterMotionUiTest':
                               m=re.match(r'(press|release) elapsed=(\d{1,4}) samples=\[([0-9eE+., -]{1,400})\] target=([0-9.]{1,12})',f.get('message',''))
                               if m:print('MOTION_DIAG',m[1],m[2],m[3],m[4])
