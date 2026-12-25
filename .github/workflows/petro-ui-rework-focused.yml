@@ -15,7 +15,7 @@ jobs:
       github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
       github.ref == 'refs/heads/petro/ui-rework-20261225' &&
       github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
-      github.event.before == '51baf885711806efa9a2beebee3d00772b585df5' && github.event.after == github.sha &&
+      github.event.before == '621e4c0774ae1e410d91f3e757ae17a724b39a16' && github.event.after == github.sha &&
       github.event.head_commit.id == github.sha && github.event.forced == false &&
       github.event.deleted == false && github.event.created == false &&
       startsWith(github.event.head_commit.message, '[qa-ui-rework-focused]')
@@ -23,10 +23,10 @@ jobs:
     timeout-minutes: 45
     env:
       BASE: c70e7849f4b128fec20eae84b1bf3c39779ce222
-      SOURCE: 51baf885711806efa9a2beebee3d00772b585df5
-      PREVIOUS_GOOD: 716d69f1a624bee1fdde2d5361c3bf32340bbac3
-      PREVIOUS_GOOD_TREE: 1cb1810ce3ae0228811f58a7485a66ec5d7521f9
-      SOURCE_TREE: 6dc55e8b820d6a9181c8f212e8266854877f6522
+      SOURCE: 621e4c0774ae1e410d91f3e757ae17a724b39a16
+      PREVIOUS_GOOD: 5fcab91eee27db97f05f2282096595be97f8308e
+      PREVIOUS_GOOD_TREE: 16ba5bd53fb912d93b34b457771dfa766cb61be0
+      SOURCE_TREE: 883b55615bbf8340e7fb8b2d0ddb67ba73ef6961
       DALVETER_CI_MAVEN_MIRROR: '1'
     steps:
       - name: Checkout exact SHA without retained credentials
@@ -48,9 +48,10 @@ jobs:
           test "$(git rev-parse "$PREVIOUS_GOOD^{tree}")" = "$PREVIOUS_GOOD_TREE"
           test -z "$(git status --porcelain)"
           test "$(git diff --name-only "$SOURCE" HEAD)" = '.github/workflows/petro-ui-rework-focused.yml'
-          expected="$(printf '%s\n' 'app/src/main/java/ru/dikora/app/ui/theme/DikoraDesignSystem.kt' 'app/src/test/java/ru/dikora/app/ui/DikoraBottomNavigationTest.kt')"
+          expected="$(printf '%s\n' 'app/src/main/java/ru/dikora/app/DikoraApp.kt' 'app/src/main/java/ru/dikora/app/data/appearance/AppearancePreferences.kt' 'app/src/main/java/ru/dikora/app/data/appearance/AppearanceSettings.kt' 'app/src/main/java/ru/dikora/app/ui/screens/AppearanceScreen.kt' 'app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt' 'app/src/main/java/ru/dikora/app/ui/screens/Screens.kt' 'app/src/main/java/ru/dikora/app/ui/theme/DalveterAppearancePalette.kt' 'app/src/main/java/ru/dikora/app/ui/theme/DalveterStyledIcon.kt' 'app/src/main/java/ru/dikora/app/ui/theme/DikoraDesignSystem.kt' 'app/src/main/java/ru/dikora/app/ui/theme/DikoraTheme.kt' 'app/src/test/java/ru/dikora/app/data/appearance/AppearanceCodecTest.kt' 'app/src/test/java/ru/dikora/app/data/appearance/AppearancePreferenceStoreTest.kt' 'app/src/test/java/ru/dikora/app/ui/AppearanceRootIntegrationUiTest.kt' 'app/src/test/java/ru/dikora/app/ui/DalveterAppearanceCaptureTest.kt' 'app/src/test/java/ru/dikora/app/ui/ProfileScreenTest.kt' 'app/src/test/java/ru/dikora/app/ui/screens/AppearanceCompactAccessibilityUiTest.kt' 'app/src/test/java/ru/dikora/app/ui/screens/AppearanceScreenUiTest.kt' 'app/src/test/java/ru/dikora/app/ui/theme/AppearanceIconConsumersUiTest.kt' 'app/src/test/java/ru/dikora/app/ui/theme/DalveterAppearancePaletteTest.kt' 'app/src/test/java/ru/dikora/app/ui/theme/DalveterStyledIconMappingTest.kt')"
           test "$(git diff --name-only "$PREVIOUS_GOOD" "$SOURCE")" = "$expected"
-          git diff --exit-code "$PREVIOUS_GOOD" HEAD -- app/src/main/java/ru/dikora/app/data app/src/main/java/ru/dikora/app/ui/map app/src/main/java/ru/dikora/app/ui/screens/PlacesScreen.kt
+          git diff --exit-code "$PREVIOUS_GOOD" HEAD -- app/src/main/java/ru/dikora/app/data ':!app/src/main/java/ru/dikora/app/data/appearance/AppearancePreferences.kt' ':!app/src/main/java/ru/dikora/app/data/appearance/AppearanceSettings.kt' app/src/main/java/ru/dikora/app/ui/map app/src/main/java/ru/dikora/app/ui/screens/PlacesScreen.kt
+          test "$(git diff --name-status "$PREVIOUS_GOOD" "$SOURCE" -- 'app/src/main/java/ru/dikora/app/data/appearance/AppearancePreferences.kt' 'app/src/main/java/ru/dikora/app/data/appearance/AppearanceSettings.kt')" = "$(printf 'A\t%s\n' 'app/src/main/java/ru/dikora/app/data/appearance/AppearancePreferences.kt' 'app/src/main/java/ru/dikora/app/data/appearance/AppearanceSettings.kt')"
           if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then
             echo 'Unexpected retained local Git credential configuration'; exit 1
           fi
@@ -67,7 +68,7 @@ jobs:
           allowed=(b'app/src/main/java/ru/dikora/app/ui/',b'app/src/main/res/',b'app/src/main/assets/licenses/',b'app/src/test/java/',b'research/design-lab/')
           if not changed or len(changed)>100:sys.exit('Unexpected source scope count')
           for f in changed:
-              if f!=b'app/src/main/java/ru/dikora/app/DikoraApp.kt' and not f.startswith(allowed):sys.exit('Unexpected source scope')
+              if f not in {b'app/src/main/java/ru/dikora/app/DikoraApp.kt',b'app/src/main/java/ru/dikora/app/data/appearance/AppearancePreferences.kt',b'app/src/main/java/ru/dikora/app/data/appearance/AppearanceSettings.kt'} and not f.startswith(allowed):sys.exit('Unexpected source scope')
               path=Path(os.fsdecode(f))
               if not path.is_file() or path.is_symlink():sys.exit('Deleted or unsafe source')
               if path.suffix!='.ttf' and re.search(rb'\bgh[sou]_[A-Za-z0-9]{20,}|\bgithub_pat_[A-Za-z0-9_]{20,}',path.read_bytes()):sys.exit('Secret pattern held')
@@ -104,18 +105,32 @@ jobs:
             --tests ru.dikora.app.ui.DalveterRedesignCaptureTest \
             --tests ru.dikora.app.ui.DalveterStaticTypographyTest \
             --tests ru.dikora.app.ui.screens.OutingSegmentCompactUiTest \
+            --tests ru.dikora.app.data.appearance.AppearanceCodecTest \
+            --tests ru.dikora.app.data.appearance.AppearancePreferenceStoreTest \
+            --tests ru.dikora.app.ui.AppearanceRootIntegrationUiTest \
+            --tests ru.dikora.app.ui.ProfileScreenTest \
+            --tests ru.dikora.app.ui.screens.AppearanceCompactAccessibilityUiTest \
+            --tests ru.dikora.app.ui.screens.AppearanceScreenUiTest \
+            --tests ru.dikora.app.ui.theme.AppearanceIconConsumersUiTest \
+            --tests ru.dikora.app.ui.theme.DalveterAppearancePaletteTest \
+            --tests ru.dikora.app.ui.theme.DalveterStyledIconMappingTest \
+            --tests ru.dikora.app.ui.DalveterAppearanceCaptureTest \
             > "$RUNNER_TEMP/ui-focus.log" 2>&1 || rc=$?
           UI_RC="$rc" python3 - <<'PY'
           import os,re,sys,xml.etree.ElementTree as ET
           from pathlib import Path
           files=sorted(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          expected_appearance={'ru.dikora.app.data.appearance.AppearanceCodecTest': {'defaultsAndEveryPaletteStyleColorCombinationRoundTrips','invalidColorsDoNotProduceWritableDocuments','absentMalformedAndFutureDocumentsFallBackAsOneCompleteValue'},'ru.dikora.app.data.appearance.AppearancePreferenceStoreTest': {'explicitSaveAndResetPersistAcrossStoreInstancesAndKeepUnrelatedKeys','obsoleteUnshippedVersionKeyIsUntouchedByReadAndExplicitReset','malformedOrUnknownStoredDataIsNotSilentlyRewritten','invalidSaveDoesNotOverwriteExistingDocument','exclusiveRestoreAdmissionBlocksBothSaveAndExplicitReset','falseCommitIsUncertainAndNeverRetriedEvenWhenMemoryChanges','trueCommitRequiresExactRawReadbackEvenForReset','unreadableReadbackIsUncertainWithoutRetry','cancellationIsNotConvertedToUncertain','contextAdapterUsesOnlyDedicatedNamespaceAndExplicitWrites'},'ru.dikora.app.ui.AppearanceRootIntegrationUiTest': {'openPreviewCancelConfirmAndReadSavedAppearance','rootThemeCompositionSelectsExactNeutralAndVioletColorsAndIconPack'},'ru.dikora.app.ui.ProfileScreenTest': {'themeRowIsAToggleAndProfileShortcutsHaveDistinctDestinations','compactProfileKeepsLongWordsAndEveryPrimaryTargetReachableAtDoubleFont','backupCenterDisclosesPersonalGpsExclusionBeforeCreateAtLargeFont','backupCenterOpensWithArchiveActionsAndBack'},'ru.dikora.app.ui.screens.AppearanceCompactAccessibilityUiTest': {'hueIsNamedAdjustableInDegreesAndDoesNotSaveOnProgressAction','compactConfirmationBodyScrollsAtDoubleFontAndBothActionsRemainReachable'},'ru.dikora.app.ui.screens.AppearanceScreenUiTest': {'invalidColourCannotApplyAndValidColourAndPackNeedConfirmationAtDoubleFont','resettingDraftDoesNotApplyUntilExplicitConfirmation','hueChoosesCanonicalSeedAndDoesNotSaveItAutomatically','pendingSaveDisablesRepeatAndExternalFailureRemainsVisibleWithoutPretendingSuccess'},'ru.dikora.app.ui.theme.AppearanceIconConsumersUiTest': {'changingStyleRepaintsAllFiveNavIconsWithoutChangingDestinations','knownHubArtworkChangesButSpecializedArtworkAndCallbacksStayExact'},'ru.dikora.app.ui.theme.DalveterAppearancePaletteTest': {'defaultAndMalformedValuesReturnTheExactApprovedScheme','customColorOnlyUpdatesAccentRolesAndKeepsSemanticAndNeutralRoles','generatedColorsMeetAaAcrossArbitrarySeedsAndBothModes'},'ru.dikora.app.ui.theme.DalveterStyledIconMappingTest': {'bothStylesCoverAll25KeysWithoutPlaceholdersOrDuplicates','defaultOutlineNavigationKeepsExactCurrentDrawableIds'},'ru.dikora.app.ui.DalveterAppearanceCaptureTest': {'lightAppearanceAndConfirmedVioletHome','darkAppearancePreviewWithoutSaving'}}
+          actual_appearance={k: [] for k in expected_appearance}
           tests=fail=skip=0;bad=[];suites=[];diagnostics=[]
           cases={'ru.dikora.app.ui.HomeThreeBlocksUiTest': {'communityActionOpensLocalCommunityAndBack','weatherActionAndBackWorkWithDoubleFont','outingPrimaryActionOpensActualCreationWithoutSaving'}, 'ru.dikora.app.ui.DalveterRedesignCaptureTest': {'lightThemeHubs','darkThemeHubs'},'ru.dikora.app.ui.DalveterStaticTypographyTest':{'headingAndBodyWeightsLoadAndIncreaseInk'},'ru.dikora.app.ui.screens.OutingSegmentCompactUiTest':{'plannedSegmentUsesEnoughWidthToStayOnOneLineAt390dp','allExactLabelsRemainFullAndStackAt320dpDoubleFont'},'ru.dikora.app.ui.DikoraBottomNavigationTest':{'fiveFullLabelsFitOnOneBaselineAtScreenshotWidth','fiveFullLabelsFitOnOneBaselineAtScreenshotWidthInDarkTheme','narrowNormalWidthKeepsAllLabelsOnlyWhenTheyFitOrAllAccessibleIcons','showsFiveVisibleDestinationsInOrderAndRoutesEachClick','hiddenJournalAndProfileProjectToTheirVisibleParents','compactNavigationKeepsAccessibleTabNamesTargetsAndSelection'},'ru.dikora.app.ui.HomeSymmetricCardGeometryTest':{'normalCardsShare354By212DpGeometry'},'ru.dikora.app.ui.DikoraModernPaletteTest':{'previousVioletBrandColorsRemainAvailable','approvedNeutralDefaultUsesActualColorSchemes','lightAndDarkSurfaceRolesMeetAaContrast'}}
+          cases.update(expected_appearance)
           for p in files:
               if p.stat().st_size>8_000_000:sys.exit('oversize test XML')
               z=ET.parse(p).getroot();suites.append(z.get('name',''))
               for c in z.findall('testcase'):
                   tests+=1
+                  if c.get('classname','') in actual_appearance:actual_appearance[c.get('classname','')].append(c.get('name',''))
                   if c.find('failure') is not None or c.find('error') is not None:
                       fail+=1;bad.append((c.get('classname',''),c.get('name','')))
                       cls,method=bad[-1]
@@ -144,7 +159,9 @@ jobs:
                       if m and re.fullmatch(r'app/src/(?:main|test)/[A-Za-z0-9_/.]+\.kt',m[1]):print('KOTLIN_DIAG',m[1],m[2])
               sys.exit('BLOCKED: Gradle failed; raw logs not uploaded')
           required={'ru.dikora.app.ui.'+x for x in ('DikoraBottomNavigationTest','DikoraContrastTest','DikoraModernPaletteTest','HomeSymmetricCardGeometryTest','HomeThreeBlocksUiTest','TabHistoryPolicyTest','DalveterLayoutMatrixTest','DalveterRedesignCaptureTest','DalveterStaticTypographyTest')}|{'ru.dikora.app.ui.screens.DalveterUiHubsTest','ru.dikora.app.ui.screens.OutingSegmentCompactUiTest'}
-          if not required.issubset(suites) or tests<1 or fail or skip:sys.exit('BLOCKED: missing, failing or skipped focused tests')
+          required.update(expected_appearance)
+          if not required.issubset(suites) or tests!=75 or fail or skip:sys.exit('BLOCKED: missing, failing or skipped focused tests')
+          if any(sorted(actual_appearance[k])!=sorted(v) for k,v in expected_appearance.items()):sys.exit('BLOCKED: exact appearance case set mismatch')
           PY
       - name: Verify exact synthetic PNGs and sanitized output
         shell: bash
@@ -156,7 +173,7 @@ jobs:
           import os,struct,zlib,hashlib,sys
           from pathlib import Path
           d=Path(os.environ['DALVETER_PREVIEW_DIR'])
-          expected={f'redesign-{page}-{theme}.png' for page in ('home','home-community','outing','tools','more') for theme in ('light','dark')}
+          expected={f'redesign-{page}-{theme}.png' for page in ('home','home-community','outing','tools','more') for theme in ('light','dark')}|{f'redesign-appearance-{page}-{theme}.png' for page in ('top','icons','preview') for theme in ('light','dark')}|{'redesign-home-violet-rounded-light.png'}
           entries=list(d.iterdir())
           if {p.name for p in entries}!=expected or any(p.is_symlink() or not p.is_file() for p in entries):sys.exit('BLOCKED: screenshot manifest mismatch')
           for file in sorted(entries):
@@ -192,7 +209,7 @@ jobs:
                   prev=row
               if len(seen)<24:sys.exit('Blank or nearly blank screenshot')
               print('PNG_OK',file.name,w,h,hashlib.sha256(b).hexdigest())
-          print('VISUAL_CAPTURE_COUNT=10; synthetic Robolectric; no physical Android claim')
+          print('VISUAL_CAPTURE_COUNT=17; synthetic Robolectric; no physical Android claim')
           PY
       - name: Upload only verified synthetic screenshots
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
