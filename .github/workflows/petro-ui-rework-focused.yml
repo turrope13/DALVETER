@@ -15,7 +15,7 @@ jobs:
       github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
       github.ref == 'refs/heads/petro/ui-rework-20261225' &&
       github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
-      github.event.before == '5896390d10b77b84eea28404705dcb0dc815a454' && github.event.after == github.sha &&
+      github.event.before == '7c56e3245d4c3eddf6adec2e9ee7e4dfff8c6c6c' && github.event.after == github.sha &&
       github.event.head_commit.id == github.sha && github.event.forced == false &&
       github.event.deleted == false && github.event.created == false &&
       startsWith(github.event.head_commit.message, '[qa-ui-rework-focused]')
@@ -24,6 +24,7 @@ jobs:
     env:
       BASE: c70e7849f4b128fec20eae84b1bf3c39779ce222
       SOURCE: 5896390d10b77b84eea28404705dcb0dc815a454
+      PREVIOUS_GATE: 7c56e3245d4c3eddf6adec2e9ee7e4dfff8c6c6c
       SOURCE_TREE: 7dd143ce30b712f1888aabee2012c6e1d5f10007
       DALVETER_CI_MAVEN_MIRROR: '1'
     steps:
@@ -31,7 +32,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ github.sha }}
-          fetch-depth: 3
+          fetch-depth: 4
           persist-credentials: false
           submodules: false
           lfs: false
@@ -40,7 +41,8 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $PREVIOUS_GATE"
+          test "$(git rev-list --parents -n1 "$PREVIOUS_GATE")" = "$PREVIOUS_GATE $SOURCE"
           test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
           test "$(git rev-list --parents -n1 "$SOURCE")" = "$SOURCE $BASE"
           test -z "$(git status --porcelain)"
@@ -102,7 +104,8 @@ jobs:
           import os,re,sys,xml.etree.ElementTree as ET
           from pathlib import Path
           files=sorted(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
-          tests=fail=skip=0;bad=[];suites=[]
+          tests=fail=skip=0;bad=[];suites=[];diagnostics=[]
+          cases={'ru.dikora.app.ui.HomeThreeBlocksUiTest': {'communityActionOpensLocalCommunityAndBack','weatherActionAndBackWorkWithDoubleFont','outingPrimaryActionOpensActualCreationWithoutSaving'}, 'ru.dikora.app.ui.DalveterRedesignCaptureTest': {'lightThemeHubs','darkThemeHubs'}}
           for p in files:
               if p.stat().st_size>8_000_000:sys.exit('oversize test XML')
               z=ET.parse(p).getroot();suites.append(z.get('name',''))
@@ -110,16 +113,27 @@ jobs:
                   tests+=1
                   if c.find('failure') is not None or c.find('error') is not None:
                       fail+=1;bad.append((c.get('classname',''),c.get('name','')))
+                      cls,method=bad[-1]
+                      if cls in cases and method in cases[cls]:
+                          f=c.find('failure')
+                          if f is None:f=c.find('error')
+                          kind={'java.lang.AssertionError':'ASSERTION','org.junit.ComparisonFailure':'COMPARISON','androidx.compose.ui.test.ComposeTimeoutException':'COMPOSE_TIMEOUT','java.lang.IllegalStateException':'ILLEGAL_STATE','java.lang.IllegalArgumentException':'ILLEGAL_ARGUMENT','java.io.IOException':'IO'}.get(f.get('type',''),'OTHER')
+                          trace=f.text or ''; short=cls.rsplit('.',1)[-1]
+                          lines=re.findall(r'(?m)^\s*at '+re.escape(cls)+r'(?:\$[\w$]+)?\.[\w$<>]+\('+re.escape(short)+r'\.kt:(\d{1,5})\)',trace)[:4]
+                          numeric=re.fullmatch(r'expected:<(-?\d{1,8}(?:\.\d{1,4})?)> but was:<(-?\d{1,8}(?:\.\d{1,4})?)>',f.get('message',''))
+                          diagnostics.append((short,method,kind,','.join(lines) or 'NONE',numeric.groups() if numeric else ()))
                   if c.find('skipped') is not None:skip+=1
           print(f'UI_FOCUS gradle_exit={os.environ["UI_RC"]} tests={tests} failed={fail} skipped={skip} suites={len(suites)}')
           for cls,method in bad[:30]:
               if re.fullmatch(r'[\w.$]+',cls) and re.fullmatch(r'[\w.$\[\] -]+',method):print('FAIL',cls,method)
+          for short,method,kind,lines,numeric in diagnostics:
+              print('UI_DIAG',short,method,kind,'test_lines='+lines,('expected='+numeric[0]+' actual='+numeric[1]) if numeric else '')
           if os.environ['UI_RC']!='0':
               raw=Path(os.environ['RUNNER_TEMP'])/'ui-focus.log'
               if raw.is_file():
                   for ln in raw.read_text(errors='replace').splitlines():
                       m=re.search(r'(?:^e: |^error: )[^\n]*?(app/src/(?:main|test)/[^:\s]+\.kt)[:(](\d+)[:), ]+([^\n]{1,140})',ln)
-                      if m and not re.search(r'gh[sou]_|github_pat_',m[3]):print('KOTLIN_DIAG',m[1],m[2],m[3])
+                      if m and re.fullmatch(r'app/src/(?:main|test)/[A-Za-z0-9_/.]+\.kt',m[1]):print('KOTLIN_DIAG',m[1],m[2])
               sys.exit('BLOCKED: Gradle failed; raw logs not uploaded')
           required={'ru.dikora.app.ui.'+x for x in ('DikoraBottomNavigationTest','DikoraContrastTest','DikoraModernPaletteTest','HomeSymmetricCardGeometryTest','HomeThreeBlocksUiTest','TabHistoryPolicyTest','DalveterLayoutMatrixTest','DalveterRedesignCaptureTest')}|{'ru.dikora.app.ui.screens.DalveterUiHubsTest'}
           if not required.issubset(suites) or tests<1 or fail or skip:sys.exit('BLOCKED: missing, failing or skipped focused tests')
