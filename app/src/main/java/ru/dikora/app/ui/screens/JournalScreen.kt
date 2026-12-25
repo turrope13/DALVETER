@@ -34,6 +34,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -1105,9 +1106,9 @@ private fun JournalAnalyticsScreen(
                 JournalAnalyticsCard(title = "Сравнение годовой и сезонной активности") {
                     Text("По выбранному виду выездов за всю загруженную историю, независимо от фильтра дат. Только завершённые месяцы в часовом поясе устройства.", style = MaterialTheme.typography.bodySmall)
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-                        TextButton(enabled = comparisonYear > 2, onClick = { comparisonYear-- }) { Text("Раньше") }
+                        JournalAnalyticsComparisonButton("Раньше", enabled = comparisonYear > 2, onClick = { comparisonYear-- })
                         Text(comparisonPeriod.labelFor(comparisonYear), style = MaterialTheme.typography.titleSmall)
-                        TextButton(enabled = comparisonYear < today.year.coerceIn(2, 9998), onClick = { comparisonYear++ }) { Text("Позже") }
+                        JournalAnalyticsComparisonButton("Позже", enabled = comparisonYear < today.year.coerceIn(2, 9998), onClick = { comparisonYear++ })
                     }
                     Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         JournalActivityPeriod.entries.forEach { option ->
@@ -1216,6 +1217,17 @@ private fun JournalAnalyticsScreen(
             item { Spacer(Modifier.height(DikoraTokens.pageGutter)) }
             }
         }
+    }
+}
+
+/** Preserve the caller's year limits/operation and the existing text-button appearance.
+ * Explicit layout minimums keep the visible comparison controls at least as large as their
+ * touch targets even at default font size; the button may grow with Android's font scale. */
+@Composable
+internal fun JournalAnalyticsComparisonButton(label: String, enabled: Boolean, onClick: () -> Unit) {
+    TextButton(onClick = onClick, enabled = enabled,
+        modifier = Modifier.sizeIn(minWidth = DikoraTokens.touchTarget, minHeight = DikoraTokens.touchTarget)) {
+        Text(label)
     }
 }
 

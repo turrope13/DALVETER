@@ -10,7 +10,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
@@ -47,7 +46,7 @@ class JournalAnalyticsCardVisualUiTest {
     fun analyticsCardHeadingsAndFullWidthSlotsAtDefaultFont() {
         open(390, 1f, dark = false, appearance = AppearanceSettings())
         verifyCards(358, 1f)
-        verifyActions()
+        verifyActions(1f)
     }
 
     @Test
@@ -57,7 +56,7 @@ class JournalAnalyticsCardVisualUiTest {
             cardShape = AppearanceCardShape.ROUNDED, density = AppearanceDensity.COMPACT,
             iconStyle = AppearanceIconStyle.ROUNDED))
         verifyCards(288, 2f)
-        verifyActions()
+        verifyActions(2f)
     }
 
     private fun open(width: Int, font: Float, dark: Boolean, appearance: AppearanceSettings) {
@@ -84,8 +83,8 @@ class JournalAnalyticsCardVisualUiTest {
                         }
                         JournalAnalyticsCard(LONG_TITLE, Modifier.testTag("journal-analytics-card-fixture-second")) {
                             Text(CAVEAT, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            TextButton(onClick = { earlier++ }) { Text("Раньше") }
-                            TextButton(onClick = { later++ }) { Text("Позже") }
+                            JournalAnalyticsComparisonButton("Раньше", enabled = true, onClick = { earlier++ })
+                            JournalAnalyticsComparisonButton("Позже", enabled = true, onClick = { later++ })
                         }
                     }
                 }
@@ -120,12 +119,20 @@ class JournalAnalyticsCardVisualUiTest {
         assertCompleteText(CAVEAT, font)
     }
 
-    private fun verifyActions() {
+    private fun verifyActions(font: Float) {
         compose.onAllNodes(hasClickAction(), useUnmergedTree = true).assertCountEquals(2)
         listOf("Раньше", "Позже").forEach { text ->
-            compose.onNode(hasText(text) and hasClickAction()).performScrollTo().assertIsDisplayed()
-                .assertIsEnabled().assertHeightIsAtLeast(48.dp).assertWidthIsAtLeast(48.dp)
-                .performTouchInput { click(center) }
+            assertCompleteText(text, font)
+            val action = compose.onNode(hasText(text) and hasClickAction()).performScrollTo().assertIsDisplayed()
+            action.assertIsEnabled()
+            action.assertHeightIsAtLeast(48.dp)
+            action.assertWidthIsAtLeast(48.dp)
+            val node = action.fetchSemanticsNode()
+            assertTrue("Actual comparison touch height must be at least 48dp",
+                with(node.layoutInfo.density) { node.touchBoundsInRoot.height.toDp() } >= 48.dp)
+            assertTrue("Actual comparison touch width must be at least 48dp",
+                with(node.layoutInfo.density) { node.touchBoundsInRoot.width.toDp() } >= 48.dp)
+            action.performTouchInput { click(center) }
         }
         compose.runOnIdle { assertEquals(1, earlier); assertEquals(1, later) }
     }

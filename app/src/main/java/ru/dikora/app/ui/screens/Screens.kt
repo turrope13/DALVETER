@@ -552,7 +552,10 @@ fun HomeScreen(
     val overviewItems: androidx.compose.foundation.lazy.LazyListScope.() -> Unit = {
             item {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    IconButton(onClick = { overviewOpen = false }) {
+                    IconButton(
+                        onClick = { overviewOpen = false },
+                        modifier = Modifier.size(DikoraTokens.touchTarget)
+                    ) {
                         Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Назад", tint = MaterialTheme.colorScheme.primary)
                     }
                     Icon(Icons.Rounded.Notifications, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
@@ -2883,8 +2886,8 @@ fun ProfileScreen(
                                 ProfilePremiumCompleteText(title, MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold), colors.onSurface)
                                 ProfilePremiumCompleteText(subtitle, bodyStyle, colors.onSurfaceVariant)
                             } else {
-                                Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                                Text(subtitle, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+                                ProfilePremiumCompleteText(title, MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold), colors.onSurface)
+                                ProfilePremiumCompleteText(subtitle, MaterialTheme.typography.bodySmall, colors.onSurfaceVariant)
                             }
                         }
                     } else {
@@ -2910,9 +2913,8 @@ fun ProfileScreen(
                                     ProfilePremiumCompleteText(title, MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold), colors.onSurface)
                                     ProfilePremiumCompleteText(subtitle, bodyStyle, colors.onSurfaceVariant)
                                 } else {
-                                    Text(title, style = MaterialTheme.typography.titleMedium,
-                                        fontWeight = FontWeight.SemiBold, color = colors.onSurface)
-                                    Text(subtitle, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+                                    ProfilePremiumCompleteText(title, MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold), colors.onSurface)
+                                    ProfilePremiumCompleteText(subtitle, MaterialTheme.typography.bodySmall, colors.onSurfaceVariant)
                                 }
                             }
                             // Both alignment anchors match; the row still owns every click.
@@ -2953,11 +2955,10 @@ fun ProfileScreen(
                                 colors.onSurface, Modifier.semantics { heading() })
                             ProfilePremiumCompleteText("Личные данные, настройки и резервные копии", bodyStyle, colors.onSurfaceVariant)
                         } else {
-                            Text("Профиль", style = MaterialTheme.typography.headlineSmall,
-                                fontWeight = FontWeight.Bold, modifier = Modifier.semantics { heading() })
-                            Text("Личные данные, настройки и резервные копии",
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = colors.onSurfaceVariant)
+                            ProfilePremiumCompleteText("Профиль", MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
+                                colors.onSurface, Modifier.semantics { heading() })
+                            ProfilePremiumCompleteText("Личные данные, настройки и резервные копии",
+                                MaterialTheme.typography.bodyMedium, colors.onSurfaceVariant)
                         }
                     }
                 }
@@ -3041,7 +3042,8 @@ fun ProfileScreen(
     }
 }
 
-/** Premium Profile text measures its own actual available width and full paragraph height. */
+/** Profile text measures its actual available width and full paragraph height;
+ * legacy labels retain their exact prior typography, without squeezing or truncation. */
 @Composable
 private fun ProfilePremiumCompleteText(
     text: String,

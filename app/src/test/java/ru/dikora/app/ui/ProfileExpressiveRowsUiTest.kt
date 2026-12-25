@@ -158,8 +158,31 @@ class ProfileExpressiveRowsUiTest {
                 .assertIsDisplayed()
             val layouts = mutableListOf<TextLayoutResult>()
             label.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { assertTrue(it(layouts)) }
-            assertFalse("Initial Profile text must wrap rather than clip", layouts.single().hasVisualOverflow)
+            val layout = layouts.single()
+            val diagnostic = profileLayoutDiagnostic(layout, text.length)
+            println(diagnostic)
+            assertEquals(text, layout.layoutInput.text.text)
+            assertTrue(diagnostic, layout.lineCount > 0)
+            assertFalse(diagnostic, layout.hasVisualOverflow)
+            assertFalse(diagnostic, (0 until layout.lineCount).any(layout::isLineEllipsized))
+            assertEquals(diagnostic, text.length, layout.getLineEnd(layout.lineCount - 1, visibleEnd = true))
         }
+    }
+
+    /** Allowlisted, synthetic layout dimensions only. No raw text, paths or patient/user data. */
+    private fun profileLayoutDiagnostic(layout: TextLayoutResult, expectedEnd: Int): String {
+        val lines = layout.lineCount
+        val end = if (lines > 0) layout.getLineEnd(lines - 1, visibleEnd = true) else -1
+        val ellipsized = (0 until lines).any(layout::isLineEllipsized)
+        val left = (0 until lines).minOfOrNull(layout::getLineLeft) ?: 0f
+        val right = (0 until lines).maxOfOrNull(layout::getLineRight) ?: 0f
+        val bottom = if (lines > 0) layout.getLineBottom(lines - 1) else 0f
+        fun px(value: Float) = if (value.isFinite()) kotlin.math.ceil(value).toInt().coerceIn(-1, 99999) else -1
+        return "DV_PROFILE_LAYOUT widthPx=${layout.size.width} heightPx=${layout.size.height} " +
+            "paragraphWidthPx=${px(layout.multiParagraph.width)} paragraphHeightPx=${px(layout.multiParagraph.height)} " +
+            "overflowWidth=${layout.didOverflowWidth} overflowHeight=${layout.didOverflowHeight} " +
+            "lines=$lines lastEnd=$end expectedEnd=$expectedEnd ellipsized=$ellipsized " +
+            "leftPx=${px(left)} rightPx=${px(right)} bottomPx=${px(bottom)}"
     }
 
     private fun row(key: String) = compose.onNodeWithTag("profile-row-$key")
@@ -177,10 +200,12 @@ class ProfileExpressiveRowsUiTest {
         val layouts = mutableListOf<TextLayoutResult>()
         label.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { assertTrue(it(layouts)) }
         val layout = layouts.single()
+        val diagnostic = profileLayoutDiagnostic(layout, appearanceSubtitle.length)
+        println(diagnostic)
         assertEquals(appearanceSubtitle, layout.layoutInput.text.text)
         assertEquals(font, layout.layoutInput.density.fontScale, 0f)
         assertTrue(layout.lineCount > 0)
-        assertFalse(layout.didOverflowHeight || layout.multiParagraph.width > layout.layoutInput.constraints.maxWidth ||
+        assertFalse(diagnostic, layout.didOverflowHeight || layout.multiParagraph.width > layout.layoutInput.constraints.maxWidth ||
             (0 until layout.lineCount).any(layout::isLineEllipsized))
         assertEquals(appearanceSubtitle.length, layout.getLineEnd(layout.lineCount - 1, visibleEnd = true))
         val node = label.fetchSemanticsNode()
