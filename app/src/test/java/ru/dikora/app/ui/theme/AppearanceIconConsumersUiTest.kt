@@ -161,7 +161,8 @@ class AppearanceIconConsumersUiTest {
      * captureToImage timed out on this NATIVE Robolectric host; do not mock the artwork or compare
      * resource IDs instead. Window-space semantics are translated into decor-local pixels.
      * The isolated mdpi LTR fixture keeps the icon region inside its documented anchor: 22dp in
-     * the 40x28dp navigation pill, 24dp in the 44dp hub chip after the tile's 16dp padding.
+     * the 40x28dp navigation pill, 26dp in the actual 44dp tagged hub badge. Keep the
+     * whole original tile crop too: its specialized art must remain exactly unchanged.
      * No file output, private contents, physical Android claim, or screenshot resizing.
      */
     private fun capture(tag: String, hub: Boolean, foreground: Int, background: Int): PaintedRegion {
@@ -171,6 +172,16 @@ class AppearanceIconConsumersUiTest {
         assertTrue("$tag has invalid bounds", listOf(bounds.left, bounds.top, bounds.right, bounds.bottom).all { it.isFinite() })
         assertTrue("$tag clipped or empty bounds", bounds.width > 0f && bounds.height > 0f &&
             abs(bounds.width - node.size.width) <= 1f && abs(bounds.height - node.size.height) <= 1f)
+        val glyphAnchor = if (hub) {
+            val badge = compose.onNodeWithTag("$tag-icon", useUnmergedTree = true)
+                .assertIsDisplayed().assertHasNoClickAction().fetchSemanticsNode()
+            val badgeBounds = badge.boundsInWindow
+            assertTrue("$tag invalid badge bounds", listOf(badgeBounds.left, badgeBounds.top,
+                badgeBounds.right, badgeBounds.bottom).all { it.isFinite() })
+            assertTrue("$tag clipped or wrongly sized badge", badge.size.width == 44 && badge.size.height == 44 &&
+                abs(badgeBounds.width - badge.size.width) <= 1f && abs(badgeBounds.height - badge.size.height) <= 1f)
+            badgeBounds
+        } else bounds
         return compose.runOnIdle {
             val view = compose.activity.window.decorView
             check(view.width == 412 && view.height > 0 && view.resources.displayMetrics.densityDpi == 160)
@@ -180,13 +191,14 @@ class AppearanceIconConsumersUiTest {
                 ceil(bounds.right - origin[0]).toInt(), ceil(bounds.bottom - origin[1]).toInt())
             assertTrue("$tag outside decor", whole.left >= 0 && whole.top >= 0 &&
                 whole.right <= view.width && whole.bottom <= view.height)
-            val glyphSide = if (hub) DikoraTokens.iconMedium.value.roundToInt() else 22
-            val glyphLeft = if (hub) whole.left + DikoraTokens.spaceMedium.value.roundToInt() + (44 - glyphSide) / 2
-                else ((bounds.left + bounds.right) / 2f - origin[0] - glyphSide / 2f).roundToInt()
-            val glyphTop = if (hub) whole.top + DikoraTokens.spaceMedium.value.roundToInt() + (44 - glyphSide) / 2
-                else ((bounds.top + bounds.bottom) / 2f - origin[1] - glyphSide / 2f).roundToInt()
+            val anchor = Rect(floor(glyphAnchor.left - origin[0]).toInt(), floor(glyphAnchor.top - origin[1]).toInt(),
+                ceil(glyphAnchor.right - origin[0]).toInt(), ceil(glyphAnchor.bottom - origin[1]).toInt())
+            if (hub) assertTrue("$tag wrong badge geometry", whole.contains(anchor) && anchor.width() == 44 && anchor.height() == 44)
+            val glyphSide = if (hub) 26 else 22
+            val glyphLeft = ((glyphAnchor.left + glyphAnchor.right) / 2f - origin[0] - glyphSide / 2f).roundToInt()
+            val glyphTop = ((glyphAnchor.top + glyphAnchor.bottom) / 2f - origin[1] - glyphSide / 2f).roundToInt()
             val glyph = Rect(glyphLeft, glyphTop, glyphLeft + glyphSide, glyphTop + glyphSide)
-            assertTrue("$tag wrong glyph geometry", whole.contains(glyph))
+            assertTrue("$tag wrong glyph geometry", whole.contains(glyph) && anchor.contains(glyph))
             val frame = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
             try {
                 view.draw(Canvas(frame))

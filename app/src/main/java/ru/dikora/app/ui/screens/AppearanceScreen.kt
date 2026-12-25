@@ -183,7 +183,7 @@ internal fun AppearanceScreen(
                     style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold,
                     color = colors.onBackground)
             }
-            Text("Настройте цвета, значки, стеклянные панели и анимации. Предпросмотр не изменяет карту, личные данные или настройки доступа.",
+            Text("Настройте цвета, значки и декоративные эффекты поддерживаемых разделов. Предпросмотр не изменяет карту, личные данные или настройки доступа.",
                 style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
 
             AppearanceHeading("Основа оформления", "Выберите нейтральную или фирменную палитру DALVETER.")
@@ -290,7 +290,7 @@ internal fun AppearanceScreen(
                 }
             }
 
-            AppearanceHeading("Стеклянные панели", "Выберите выразительность оформления. Эффекты можно полностью отключить.")
+            AppearanceHeading("Эффект стекла", "Имитация стекла на нижней панели, отдельных элементах и обновлённых панелях погоды: непрозрачный фон без размытия. Для читаемости интенсивность может быть ниже выбранной.")
             AppearanceChoiceGroup(
                 choices = AppearanceGlassMode.entries.map { it.name to glassTitle(it) },
                 selected = glassKey, enabled = !saving, tag = "appearance-glass",
@@ -317,13 +317,13 @@ internal fun AppearanceScreen(
                         },
                 )
             }
-            AppearanceHeading("Форма карточек", "Выберите степень скругления.")
+            AppearanceHeading("Форма карточек", "Меняет скругление обновлённых карточек: на главной, в меню, профиле и погодных панелях. Остальные карточки пока сохраняют свою форму.")
             AppearanceChoiceGroup(AppearanceCardShape.entries.map { it.name to cardShapeTitle(it) },
                 shapeKey, !saving, "appearance-shape") { shapeKey = it }
-            AppearanceHeading("Плотность интерфейса", "Компактный вариант уменьшает отступы, но не размеры зон нажатия.")
+            AppearanceHeading("Плотность интерфейса", "Компактный вариант уменьшает отступы в поддерживаемых карточках и меню, но не размеры зон нажатия.")
             AppearanceChoiceGroup(AppearanceDensity.entries.map { it.name to densityTitle(it) },
                 densityKey, !saving, "appearance-density") { densityKey = it }
-            AppearanceHeading("Цвет навигации", "По умолчанию используется общий акцент. Можно выбрать отдельный цвет.")
+            AppearanceHeading("Цвет навигации", "Акцент выбранной вкладки нижней панели. По умолчанию используется общий акцент интерфейса.")
             AppearanceChoiceGroup(listOf("inherit" to "Как у интерфейса", "custom" to "Свой цвет навигации"),
                 if (inheritNavigationAccent) "inherit" else "custom", !saving, "appearance-nav-accent") {
                     inheritNavigationAccent = it == "inherit"
@@ -343,11 +343,11 @@ internal fun AppearanceScreen(
                 supportingText = { Text("Шесть шестнадцатеричных цифр: 0–9, A–F.") },
                 shape = DikoraTokens.controlRadius,
             )
-            AppearanceHeading("Анимации", "Системный режим учитывает настройки устройства.")
+            AppearanceHeading("Декоративные анимации", "Системный режим учитывает настройки устройства. Управляются переходы вкладок вне карты, входные эффекты и индикатор нижней панели; индикация загрузки и системный отклик сохраняются.")
             AppearanceChoiceGroup(AppearanceMotion.entries.map { it.name to motionTitle(it) },
                 motionKey, !saving, "appearance-motion") { motionKey = it }
 
-            AppearanceHeading("Предпросмотр", "Светлая и тёмная палитры показаны так, как их рассчитает приложение.")
+            AppearanceHeading("Предпросмотр", "Палитры рассчитаны приложением. Карточка и панель показаны как примеры; режим анимаций указан текстом.")
             if (!valid) Text("Цвет введён неверно. Пока показано сохранённое оформление.",
                 style = MaterialTheme.typography.bodyMedium, color = colors.error)
             BoxWithConstraints(Modifier.fillMaxWidth()) {
@@ -631,7 +631,7 @@ private fun AppearancePalettePreview(label: String, scheme: ColorScheme, navSche
             Surface(Modifier.fillMaxWidth(), shape = radius,
                 color = scheme.surface, contentColor = scheme.onSurface, border = BorderStroke(1.dp, scheme.outlineVariant)) {
                 Column(Modifier.padding(innerPadding), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text("Карточка раздела", style = MaterialTheme.typography.titleMedium, color = scheme.onSurface)
+                    Text("Пример карточки", style = MaterialTheme.typography.titleMedium, color = scheme.onSurface)
                     Text("Подпись и локальные данные", style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
                     AppearanceIconExamples(pack, scheme.primary)
                 }

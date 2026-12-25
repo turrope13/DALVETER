@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
+import ru.dikora.app.data.appearance.AppearanceMotion
 
 /**
  * DESIGN INTELLIGENCE LAB component: dv-motion (staggered entrance).
@@ -25,6 +26,14 @@ import androidx.compose.ui.platform.LocalContext
  */
 fun Modifier.dikoraEntrance(index: Int, enabled: Boolean = true): Modifier = composed {
     if (!enabled || !dikoraAnimationsEnabled()) return@composed this
+    // Confirmed non-map appearance now governs the existing decorative entrance.
+    // The legacy map sets LocalDalveterAppearanceSettings to its SYSTEM default.
+    // Never disable the platform-only helper, which also serves other motion profiles.
+    when (LocalDalveterAppearanceSettings.current.motion) {
+        AppearanceMotion.OFF -> return@composed this
+        AppearanceMotion.REDUCED -> return@composed dalveterEntryFade(AppearanceMotion.REDUCED)
+        AppearanceMotion.SYSTEM -> Unit
+    }
     var shown by remember { mutableStateOf(false) }
     val delayMillis = (index * 40).coerceAtMost(240)
     val alpha by animateFloatAsState(

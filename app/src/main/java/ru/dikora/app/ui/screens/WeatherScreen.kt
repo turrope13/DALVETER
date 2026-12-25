@@ -9,12 +9,16 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -52,6 +56,7 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SnackbarHost
@@ -60,6 +65,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -72,6 +78,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
@@ -81,8 +88,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.heading
@@ -103,7 +110,12 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import ru.dikora.app.R
 import ru.dikora.app.ui.theme.DalveterAssetIcon
-import ru.dikora.app.ui.theme.DikoraPalette
+import ru.dikora.app.ui.theme.DalveterGlassChrome
+import ru.dikora.app.ui.theme.DalveterGlassFinish
+import ru.dikora.app.ui.theme.LocalDalveterAppearanceSettings
+import ru.dikora.app.data.appearance.AppearanceCardShape
+import ru.dikora.app.data.appearance.AppearanceDensity
+import ru.dikora.app.data.appearance.AppearanceGlassMode
 import ru.dikora.app.data.GpsFixPolicy
 import ru.dikora.app.data.GpsLocationProvider
 import ru.dikora.app.data.PlaceEntry
@@ -942,16 +954,75 @@ private fun CurrentLocationCard(
 }
 
 @Composable
+private fun weatherCardShape() = if (LocalDalveterAppearanceSettings.current.cardShape == AppearanceCardShape.ROUNDED) {
+    DikoraTokens.cardRadiusLarge
+} else {
+    DikoraTokens.cardRadius
+}
+
+@Composable
+private fun weatherPanelPadding(normal: Dp): Dp =
+    if (LocalDalveterAppearanceSettings.current.density == AppearanceDensity.COMPACT) normal - 2.dp else normal
+
+/** Read-only visual chrome. Semantic status panels and diary actions stay on opaque solid cards. */
+@Composable
+private fun WeatherPresentationCard(
+    modifier: Modifier,
+    allowGlass: Boolean = true,
+    content: @Composable ColumnScope.() -> Unit
+) {
+    val appearance = LocalDalveterAppearanceSettings.current
+    val colors = MaterialTheme.colorScheme
+    val shape = weatherCardShape()
+    val finish = when (appearance.glassMode) {
+        AppearanceGlassMode.OFF -> DalveterGlassFinish.OFF
+        AppearanceGlassMode.FROST -> DalveterGlassFinish.FROST
+        AppearanceGlassMode.CLEAR -> DalveterGlassFinish.CLEAR
+    }
+    if (allowGlass && finish != DalveterGlassFinish.OFF && appearance.glassIntensity > 0) {
+        DalveterGlassChrome(
+            modifier = modifier,
+            shape = shape,
+            containerColor = colors.surface,
+            // Neutral secondary text is the limiting text role on these read-only cards.
+            contentColor = colors.onSurfaceVariant,
+            outlineColor = colors.outlineVariant,
+            backdropColor = colors.background,
+            glassMode = finish,
+            intensity = appearance.glassIntensity
+        ) {
+            CompositionLocalProvider(LocalContentColor provides colors.onSurface) {
+                Column(Modifier.fillMaxWidth(), content = content)
+            }
+        }
+    } else {
+        Card(
+            modifier = modifier,
+            shape = shape,
+            colors = CardDefaults.cardColors(containerColor = colors.surface, contentColor = colors.onSurface),
+            border = BorderStroke(1.dp, colors.outlineVariant),
+            content = content
+        )
+    }
+}
+
+@Composable
 private fun StatusCard(status: WeatherDataStatus, detail: String) {
     val colors = MaterialTheme.colorScheme
     val unavailable = status == WeatherDataStatus.ERROR || status == WeatherDataStatus.UNAVAILABLE || status == WeatherDataStatus.NOT_CONFIGURED
-    Card(Modifier.fillMaxWidth(), shape = DikoraTokens.cardRadius, colors = CardDefaults.cardColors(containerColor = if (unavailable) colors.errorContainer else colors.surfaceVariant)) {
+    val (container, textColor) = when (status) {
+        WeatherDataStatus.CURRENT -> colors.secondaryContainer to colors.onSecondaryContainer
+        WeatherDataStatus.STALE -> colors.tertiaryContainer to colors.onTertiaryContainer
+        WeatherDataStatus.ERROR, WeatherDataStatus.UNAVAILABLE, WeatherDataStatus.NOT_CONFIGURED ->
+            colors.errorContainer to colors.onErrorContainer
+    }
+    Card(Modifier.fillMaxWidth(), shape = weatherCardShape(), colors = CardDefaults.cardColors(containerColor = container, contentColor = textColor)) {
         Column(Modifier.padding(15.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                DalveterAssetIcon(if (unavailable || status == WeatherDataStatus.STALE) R.drawable.dv_action_warning else R.drawable.dv_action_info, tint = if (unavailable) colors.onErrorContainer else colors.onSurfaceVariant)
-                Text(status.label, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = if (unavailable) colors.onErrorContainer else colors.onSurfaceVariant, modifier = Modifier.weight(1f))
+                DalveterAssetIcon(if (unavailable || status == WeatherDataStatus.STALE) R.drawable.dv_action_warning else R.drawable.dv_action_info, tint = textColor)
+                Text(status.label, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = textColor, modifier = Modifier.weight(1f))
             }
-            Text(detail, modifier = Modifier.padding(top = 6.dp), style = MaterialTheme.typography.bodySmall, color = if (unavailable) colors.onErrorContainer else colors.onSurfaceVariant)
+            Text(detail, modifier = Modifier.padding(top = 6.dp), style = MaterialTheme.typography.bodySmall, color = textColor)
         }
     }
 }
@@ -960,7 +1031,7 @@ private fun StatusCard(status: WeatherDataStatus, detail: String) {
 private fun WeatherSectionHeading(title: String, subtitle: String) {
     Column(Modifier.fillMaxWidth().padding(top = 14.dp, bottom = 10.dp)) {
         Text(title, modifier = Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-        if (subtitle.isNotBlank()) Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        if (subtitle.isNotBlank()) Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 
@@ -975,13 +1046,13 @@ private fun WeatherEmptyState(title: String, body: String, action: (@Composable 
 )
 
 @Composable
-private fun WeatherForecastPointCard(
+internal fun WeatherForecastPointCard(
     point: ru.dikora.app.data.weather.WeatherForecastPoint,
     fullWidthTemperature: Boolean = false,
     pilotTime: WeatherPilotTimeLabels? = null,
 ) {
-    Card(Modifier.fillMaxWidth().padding(vertical = 3.dp), shape = DikoraTokens.cardRadius, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
-        Column(Modifier.padding(12.dp)) {
+    WeatherPresentationCard(Modifier.fillMaxWidth().padding(vertical = 3.dp)) {
+        Column(Modifier.padding(weatherPanelPadding(12.dp))) {
             Text(forecastTimestampLabel(point.time, pilotTime), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
             point.temperatureC?.let { temperature ->
                 if (fullWidthTemperature) {
@@ -991,12 +1062,12 @@ private fun WeatherForecastPointCard(
                         modifier = Modifier.fillMaxWidth(),
                         style = MaterialTheme.typography.headlineMedium,
                         fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.primary,
+                        color = MaterialTheme.colorScheme.onSurface,
                     )
                 } else Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    DalveterAssetIcon(R.drawable.dv_weather_metric_temperature, Modifier.size(32.dp), tint = MaterialTheme.colorScheme.primary)
+                    WeatherMetricBadge(R.drawable.dv_weather_metric_temperature)
                     Column(Modifier.weight(1f)) {
-                        Text("${formatNumber(temperature)} °C", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+                        Text("${formatNumber(temperature)} °C", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
                         Text("Температура", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
@@ -1022,20 +1093,27 @@ private fun WeatherForecastPointCard(
 }
 
 @Composable
-private fun WeatherMetricRow(icon: Int, label: String) {
-    Row(Modifier.fillMaxWidth().padding(vertical = 3.dp), verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        if (icon == R.drawable.dv_weather_condition_wind) {
-            Surface(color = DikoraPalette.ForestGreen, shape = DikoraTokens.controlRadius, modifier = Modifier.size(32.dp)) {
-                Image(painter = painterResource(R.drawable.dv_meteocons_wind), contentDescription = null, modifier = Modifier.padding(2.dp))
-            }
-        } else DalveterAssetIcon(icon, Modifier.size(24.dp), tint = MaterialTheme.colorScheme.primary)
-        Text(label, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+private fun WeatherMetricBadge(icon: Int) {
+    val colors = MaterialTheme.colorScheme
+    Surface(color = colors.primaryContainer, shape = DikoraTokens.controlRadius, modifier = Modifier.size(32.dp)) {
+        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            DalveterAssetIcon(icon, Modifier.size(20.dp), tint = colors.onPrimaryContainer)
+        }
     }
 }
 
 @Composable
-private fun WeatherTemperatureChart(points: List<ru.dikora.app.data.weather.WeatherForecastPoint>) {
+private fun WeatherMetricRow(icon: Int, label: String) {
+    Row(Modifier.fillMaxWidth().padding(vertical = 3.dp), verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        WeatherMetricBadge(icon)
+        Text(label, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+internal fun WeatherTemperatureChart(points: List<ru.dikora.app.data.weather.WeatherForecastPoint>) {
     // index-aware: null temperature/missing rows must break the line, not be bridged (§13).
     val series = remember(points) {
         points.mapIndexedNotNull { index, point ->
@@ -1070,24 +1148,31 @@ private fun WeatherTemperatureChart(points: List<ru.dikora.app.data.weather.Weat
     val range = (maxTemp - minTemp).coerceAtLeast(1.0)
     val color = MaterialTheme.colorScheme.primary
     val background = MaterialTheme.colorScheme.surfaceVariant
-    Card(
-        Modifier.fillMaxWidth().padding(vertical = 4.dp),
-        shape = DikoraTokens.cardRadius,
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-    ) {
-        Column(Modifier.padding(12.dp)) {
-            Text("Температура", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    val grid = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.30f)
+    WeatherPresentationCard(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+        Column(Modifier.padding(weatherPanelPadding(12.dp))) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                WeatherMetricBadge(R.drawable.dv_weather_metric_temperature)
+                Text("Температура", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.weight(1f))
+            }
             Canvas(
                 Modifier
                     .fillMaxWidth()
-                    .height(96.dp)
+                    .height(112.dp)
                     .padding(top = 6.dp)
+                    .clip(DikoraTokens.controlRadius)
                     .semantics { contentDescription = "График температуры: от ${"%.1f".format(minTemp)} до ${"%.1f".format(maxTemp)} градусов, ${series.size} значений" }
             ) {
                 drawRect(background)
                 val left = 8.dp.toPx()
                 val usableWidth = size.width - left * 2
                 val usableHeight = size.height - 12.dp.toPx()
+                // Unlabelled guides are a visual aid, not additional forecast samples.
+                listOf(0f, 0.5f, 1f).forEach { fraction ->
+                    val y = 6.dp.toPx() + usableHeight * fraction
+                    drawLine(grid, Offset(left, y), Offset(size.width - left, y), strokeWidth = 1.dp.toPx())
+                }
                 val tMin = series.first().second
                 val tMax = series.last().second
                 val span = (tMax - tMin).coerceAtLeast(1L)
@@ -1098,11 +1183,13 @@ private fun WeatherTemperatureChart(points: List<ru.dikora.app.data.weather.Weat
                         val x = left + usableWidth * fraction
                         val y = 6.dp.toPx() + usableHeight * (1f - ((temperature - minTemp) / range).toFloat())
                         if (index == 0) path.moveTo(x, y) else path.lineTo(x, y)
+                        if (series.size <= 16) drawCircle(color, radius = 2.5.dp.toPx(), center = Offset(x, y))
                     }
                     drawPath(path, color = color, style = Stroke(width = 3.dp.toPx(), cap = StrokeCap.Round))
                 }
             }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            FlowRow(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.SpaceBetween,
+                verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text("мин ${"%.1f".format(minTemp)}°C", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Text("макс ${"%.1f".format(maxTemp)}°C", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
@@ -1131,12 +1218,8 @@ private fun WindIndicatorCard(points: List<ru.dikora.app.data.weather.WeatherFor
         points.firstOrNull { it.windSpeedMps != null }
     }
     if (current == null) {
-        Card(
-            Modifier.fillMaxWidth().padding(vertical = 4.dp),
-            shape = DikoraTokens.cardRadius,
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        ) {
-            Column(Modifier.padding(12.dp)) {
+        WeatherPresentationCard(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+            Column(Modifier.padding(weatherPanelPadding(12.dp))) {
                 Text("Ветер", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Text(
                     "Нет данных о ветре в этом прогнозе — значение не подставляется.",
@@ -1154,6 +1237,7 @@ private fun WindIndicatorCard(points: List<ru.dikora.app.data.weather.WeatherFor
     val towardDegrees = from?.let { ((it + 180) % 360 + 360) % 360 }
     val color = MaterialTheme.colorScheme.primary
     val compass = MaterialTheme.colorScheme.surfaceVariant
+    val compassRim = MaterialTheme.colorScheme.outlineVariant
     val textColor = MaterialTheme.colorScheme.onSurface
     val description = buildString {
         append("Ветер ")
@@ -1161,14 +1245,11 @@ private fun WindIndicatorCard(points: List<ru.dikora.app.data.weather.WeatherFor
         if (speed != null) append("${"%.1f".format(speed)} м/с") else append("скорость неизвестна")
         if (gust != null) append(", порывы до ${"%.1f".format(gust)} м/с")
     }
-    Card(
-        Modifier.fillMaxWidth().padding(vertical = 4.dp),
-        shape = DikoraTokens.cardRadius,
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-    ) {
-        Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+    WeatherPresentationCard(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+        Row(Modifier.padding(weatherPanelPadding(12.dp)), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Canvas(Modifier.size(64.dp)) {
                 drawCircle(compass, radius = size.minDimension / 2f)
+                drawCircle(compassRim, radius = size.minDimension / 2f - 0.5.dp.toPx(), style = Stroke(width = 1.dp.toPx()))
                 if (towardDegrees != null) {
                     val angle = Math.toRadians(towardDegrees.toDouble())
                     val cx = size.width / 2f
@@ -1183,7 +1264,7 @@ private fun WindIndicatorCard(points: List<ru.dikora.app.data.weather.WeatherFor
                     drawCircle(color.copy(alpha = 0.35f), radius = 6.dp.toPx(), center = Offset(size.width / 2f, size.height / 2f))
                 }
             }
-            Column {
+            Column(Modifier.weight(1f)) {
                 Text("Ветер", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Text(description, style = MaterialTheme.typography.bodyMedium, color = textColor)
                 Text(
@@ -1197,22 +1278,23 @@ private fun WindIndicatorCard(points: List<ru.dikora.app.data.weather.WeatherFor
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun WeatherObservationCard(
+internal fun WeatherObservationCard(
     row: WeatherObservation,
     onEdit: () -> Unit,
     onDelete: () -> Unit,
     onFavorite: () -> Unit,
     onOpenOuting: () -> Unit
 ) {
-    Card(Modifier.fillMaxWidth().padding(vertical = 4.dp), shape = DikoraTokens.cardRadius, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
-        Column(Modifier.padding(13.dp)) {
+    WeatherPresentationCard(Modifier.fillMaxWidth().padding(vertical = 4.dp), allowGlass = false) {
+        Column(Modifier.padding(weatherPanelPadding(13.dp))) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text(row.locationName.ifBlank { "Место не указано" }, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
                     Text(formatWeatherTime(row.observedAt), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
-                IconButton(onClick = onFavorite) { Icon(if (row.isFavorite) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder, contentDescription = if (row.isFavorite) "Убрать из избранного" else "В избранное") }
+                IconButton(onClick = onFavorite, modifier = Modifier.size(DikoraTokens.touchTarget)) { Icon(if (row.isFavorite) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder, contentDescription = if (row.isFavorite) "Убрать из избранного" else "В избранное") }
             }
             val metrics = buildList {
                 row.temperatureC?.let { add(R.drawable.dv_weather_metric_temperature to "Температура: ${formatNumber(it)} °C") }
@@ -1229,10 +1311,11 @@ private fun WeatherObservationCard(
             if (row.comment.isNotBlank()) Text(row.comment, modifier = Modifier.padding(top = 5.dp), style = MaterialTheme.typography.bodyMedium)
             Text("${row.kind.label} · не официальное измерение и не прогноз", modifier = Modifier.padding(top = 6.dp), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             row.photoFileName?.let { Text("Прикреплено локальное фото", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
-            Row {
-                TextButton(onClick = onEdit) { DalveterAssetIcon(R.drawable.dv_action_edit); Spacer(Modifier.width(6.dp)); Text("Изменить") }
-                TextButton(onClick = onDelete) { DalveterAssetIcon(R.drawable.dv_action_trash); Spacer(Modifier.width(6.dp)); Text("Удалить") }
-                if (row.outingId != null) TextButton(onClick = onOpenOuting) { Text("Связанный выезд") }
+            FlowRow(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(4.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                TextButton(onClick = onEdit, modifier = Modifier.heightIn(min = DikoraTokens.touchTarget)) { DalveterAssetIcon(R.drawable.dv_action_edit); Spacer(Modifier.width(6.dp)); Text("Изменить") }
+                TextButton(onClick = onDelete, modifier = Modifier.heightIn(min = DikoraTokens.touchTarget)) { DalveterAssetIcon(R.drawable.dv_action_trash); Spacer(Modifier.width(6.dp)); Text("Удалить") }
+                if (row.outingId != null) TextButton(onClick = onOpenOuting, modifier = Modifier.heightIn(min = DikoraTokens.touchTarget)) { Text("Связанный выезд") }
             }
         }
     }
@@ -1241,11 +1324,15 @@ private fun WeatherObservationCard(
 @Composable
 private fun WeatherDiaryStats(rows: List<WeatherObservation>) {
     val temperatures = rows.mapNotNull(WeatherObservation::temperatureC)
-    Card(Modifier.fillMaxWidth().padding(vertical = 8.dp), shape = DikoraTokens.cardRadius, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.55f))) {
-        Column(Modifier.padding(12.dp)) {
-            Text("Только сохранённые пользовательские данные", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
-            Text("Записей: ${rows.size} · температур: ${temperatures.size} · с указанными осадками: ${rows.count { it.precipitationMm != null }}", style = MaterialTheme.typography.bodySmall)
-            if (temperatures.isNotEmpty()) Text("Диапазон введённых температур: ${formatNumber(temperatures.minOrNull())}…${formatNumber(temperatures.maxOrNull())} °C", style = MaterialTheme.typography.bodySmall)
+    WeatherPresentationCard(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
+        Column(Modifier.padding(weatherPanelPadding(12.dp))) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                WeatherMetricBadge(R.drawable.dv_action_calendar)
+                Text("Только сохранённые пользовательские данные", style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+            }
+            Text("Записей: ${rows.size} · температур: ${temperatures.size} · с указанными осадками: ${rows.count { it.precipitationMm != null }}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (temperatures.isNotEmpty()) Text("Диапазон введённых температур: ${formatNumber(temperatures.minOrNull())}…${formatNumber(temperatures.maxOrNull())} °C", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }

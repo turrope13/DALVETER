@@ -709,15 +709,48 @@ fun HomeScreen(
     ) {
         if (!overviewOpen) {
         item(key = "home-header") {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                IconButton(onClick = { drawerScope.launch { drawer.open() } }, modifier = Modifier.size(48.dp)) {
-                    Icon(Icons.Rounded.Menu, contentDescription = "Открыть меню")
+            val colors = MaterialTheme.colorScheme
+            val appearance = LocalDalveterAppearanceSettings.current
+            val finish = when (appearance.glassMode) {
+                ru.dikora.app.data.appearance.AppearanceGlassMode.OFF -> ru.dikora.app.ui.theme.DalveterGlassFinish.OFF
+                ru.dikora.app.data.appearance.AppearanceGlassMode.FROST -> ru.dikora.app.ui.theme.DalveterGlassFinish.FROST
+                ru.dikora.app.data.appearance.AppearanceGlassMode.CLEAR -> ru.dikora.app.ui.theme.DalveterGlassFinish.CLEAR
+            }
+            val headerAction: @Composable (androidx.compose.ui.graphics.vector.ImageVector, String, String, () -> Unit) -> Unit =
+                { icon, description, key, action ->
+                    // Keep the 48dp IconButton as the sole touch target and ripple owner.
+                    // The smaller decorative circle leaves room for the badge shadow.
+                    IconButton(onClick = action, modifier = Modifier.size(48.dp).testTag("home-header-$key")) {
+                        ru.dikora.app.ui.theme.DalveterGlassChrome(
+                            modifier = Modifier.size(42.dp).testTag("home-header-glass-$key"),
+                            shape = CircleShape,
+                            containerColor = colors.surfaceContainerHigh,
+                            contentColor = colors.onSurface,
+                            outlineColor = colors.outlineVariant,
+                            effectsEnabled = true,
+                            depth = ru.dikora.app.ui.theme.DalveterGlassDepth.BADGE,
+                            backdropColor = colors.background,
+                            glassMode = finish,
+                            intensity = appearance.glassIntensity,
+                        ) {
+                            Icon(icon, contentDescription = description,
+                                modifier = Modifier.align(Alignment.Center).size(24.dp),
+                                tint = androidx.compose.material3.LocalContentColor.current)
+                        }
+                    }
                 }
-                Text("DALVETER", modifier = Modifier.weight(1f),
+            // The actual header backdrop is explicit, opaque and theme-matched;
+            // the dock/other screens do not inherit this local chrome treatment.
+            Row(Modifier.fillMaxWidth().background(colors.background).testTag("home-header-chrome"),
+                verticalAlignment = Alignment.CenterVertically) {
+                headerAction(Icons.Rounded.Menu, "Открыть меню", "menu") {
+                    drawerScope.launch { drawer.open() }
+                }
+                Text("DALVETER", modifier = Modifier.weight(1f).testTag("home-header-title"),
                     style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold,
                     letterSpacing = 1.sp, textAlign = TextAlign.Center)
-                IconButton(onClick = { overviewOpen = true }, modifier = Modifier.size(48.dp)) {
-                    Icon(Icons.Rounded.Notifications, contentDescription = "Уведомления и обзор")
+                headerAction(Icons.Rounded.Notifications, "Уведомления и обзор", "overview") {
+                    overviewOpen = true
                 }
             }
         }
@@ -2633,64 +2666,91 @@ fun ProfileScreen(
     androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         val narrowLargeText = maxWidth.value <= 400f &&
             androidx.compose.ui.platform.LocalDensity.current.fontScale >= 1.3f
-        val profileShortcut: @Composable (String, String, androidx.compose.ui.graphics.vector.ImageVector, () -> Unit) -> Unit =
-            { title, subtitle, icon, onClick ->
-                if (narrowLargeText) {
-                    // The icon and arrow are decorative; retain the full clickable card and
-                    // give long Cyrillic words the available width instead of shrinking text.
-                    DikoraClickableCard(onClick = onClick) {
-                        Column(Modifier.fillMaxWidth().padding(DikoraTokens.spaceMedium),
+        val colors = MaterialTheme.colorScheme
+        val appearance = LocalDalveterAppearanceSettings.current
+        val compactDensity = appearance.density == AppearanceDensity.COMPACT
+        val rowPadding = if (compactDensity) 12.dp else DikoraTokens.spaceMedium
+        val rounded = appearance.cardShape == AppearanceCardShape.ROUNDED
+        val rowShape = if (rounded) RoundedCornerShape(24.dp) else DikoraTokens.cardRadius
+        val heroShape = if (rounded) RoundedCornerShape(32.dp) else DikoraTokens.cardRadius
+        val controlHeight = ru.dikora.app.ui.theme.dikoraControlHeightDp(
+            androidx.compose.ui.platform.LocalDensity.current.fontScale).dp
+        val finish = when (appearance.glassMode) {
+            ru.dikora.app.data.appearance.AppearanceGlassMode.OFF -> ru.dikora.app.ui.theme.DalveterGlassFinish.OFF
+            ru.dikora.app.data.appearance.AppearanceGlassMode.FROST -> ru.dikora.app.ui.theme.DalveterGlassFinish.FROST
+            ru.dikora.app.data.appearance.AppearanceGlassMode.CLEAR -> ru.dikora.app.ui.theme.DalveterGlassFinish.CLEAR
+        }
+        val profileBadge: @Composable (String, androidx.compose.ui.unit.Dp, androidx.compose.ui.graphics.vector.ImageVector, DalveterIconKey?) -> Unit =
+            { tag, badgeSize, icon, key ->
+                // Decorative glass only, never on a privacy disclosure or text surface.
+                ru.dikora.app.ui.theme.DalveterGlassChrome(
+                    modifier = Modifier.size(badgeSize).testTag(tag),
+                    shape = CircleShape,
+                    containerColor = colors.primaryContainer,
+                    contentColor = colors.onPrimaryContainer,
+                    outlineColor = colors.primary.copy(alpha = 0.20f),
+                    effectsEnabled = true,
+                    depth = ru.dikora.app.ui.theme.DalveterGlassDepth.BADGE,
+                    backdropColor = colors.surface,
+                    glassMode = finish,
+                    intensity = appearance.glassIntensity,
+                ) {
+                    val tint = androidx.compose.material3.LocalContentColor.current
+                    val glyphModifier = Modifier.align(Alignment.Center)
+                        .size(if (badgeSize == 48.dp) 26.dp else DikoraTokens.iconMedium)
+                    if (key != null) DalveterStyledIcon(key = key, contentDescription = null,
+                        modifier = glyphModifier, tint = tint)
+                    else Icon(icon, contentDescription = null, modifier = glyphModifier, tint = tint)
+                }
+            }
+        val profileShortcut: @Composable (String, String, String, androidx.compose.ui.graphics.vector.ImageVector, () -> Unit) -> Unit =
+            { tag, title, subtitle, icon, onClick ->
+                Card(
+                    onClick = onClick,
+                    modifier = Modifier.fillMaxWidth().heightIn(min = controlHeight).testTag("profile-row-$tag"),
+                    shape = rowShape,
+                    colors = CardDefaults.cardColors(containerColor = colors.surface, contentColor = colors.onSurface),
+                    border = BorderStroke(1.dp, colors.outline),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+                ) {
+                    if (narrowLargeText) {
+                        // The icon and arrow are decorative; retain the full clickable card and
+                        // give long Cyrillic words the available width instead of shrinking text.
+                        Column(Modifier.fillMaxWidth().padding(rowPadding),
                             verticalArrangement = Arrangement.spacedBy(DikoraTokens.spaceTight)) {
                             Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                            Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(subtitle, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
                         }
-                    }
-                } else {
-                    val colors = MaterialTheme.colorScheme
-                    Card(
-                        onClick = onClick,
-                        modifier = Modifier.heightIn(min = ru.dikora.app.ui.theme.dikoraControlHeightDp(
-                            androidx.compose.ui.platform.LocalDensity.current.fontScale).dp),
-                        shape = DikoraTokens.cardRadius,
-                        colors = CardDefaults.cardColors(containerColor = colors.surface),
-                        border = BorderStroke(1.dp, colors.outline),
-                        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
-                    ) {
+                    } else {
+                        // Explicit opaque row backing makes the decorative glass backdrop known.
                         Row(
-                            Modifier.fillMaxWidth().padding(DikoraTokens.spaceMedium),
+                            Modifier.fillMaxWidth().background(colors.surface).padding(rowPadding),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            Box(
-                                Modifier.size(44.dp).background(colors.primaryContainer, DikoraTokens.controlRadius),
-                                contentAlignment = Alignment.Center,
-                            ) {
-                                val key = when (icon) {
-                                    Icons.Rounded.Person -> DalveterIconKey.PROFILE
-                                    Icons.Rounded.Settings -> DalveterIconKey.SETTINGS
-                                    Icons.Rounded.Security -> DalveterIconKey.SAFETY
-                                    Icons.Rounded.CloudOff -> DalveterIconKey.OFFLINE
-                                    Icons.AutoMirrored.Rounded.MenuBook -> DalveterIconKey.BOOK
-                                    else -> null
-                                }
-                                if (key != null) {
-                                    DalveterStyledIcon(key = key, contentDescription = null,
-                                        modifier = Modifier.size(DikoraTokens.iconMedium), tint = colors.onPrimaryContainer)
-                                } else {
-                                    Icon(icon, contentDescription = null, modifier = Modifier.size(DikoraTokens.iconMedium),
-                                        tint = colors.onPrimaryContainer)
-                                }
+                            val key = when (icon) {
+                                Icons.Rounded.Person -> DalveterIconKey.PROFILE
+                                Icons.Rounded.Settings -> DalveterIconKey.SETTINGS
+                                Icons.Rounded.Security -> DalveterIconKey.SAFETY
+                                Icons.Rounded.CloudOff -> DalveterIconKey.OFFLINE
+                                Icons.AutoMirrored.Rounded.MenuBook -> DalveterIconKey.BOOK
+                                else -> null
                             }
+                            profileBadge("profile-row-badge-$tag", 44.dp, icon, key)
                             Column(
-                                Modifier.padding(start = 12.dp).weight(1f),
+                                Modifier.padding(start = if (compactDensity) 8.dp else 12.dp).weight(1f),
                                 verticalArrangement = Arrangement.spacedBy(DikoraTokens.spaceTight),
                             ) {
                                 Text(title, style = MaterialTheme.typography.titleMedium,
                                     fontWeight = FontWeight.SemiBold, color = colors.onSurface)
                                 Text(subtitle, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
                             }
-                            // The shared circular badge is decorative; both alignment anchors are 44dp.
+                            // Both decorative alignment anchors are 44dp; the row owns all clicks.
                             Box(Modifier.size(44.dp), contentAlignment = Alignment.Center) {
-                                ru.dikora.app.ui.theme.DikoraForwardChevron(tint = colors.onSurfaceVariant)
+                                ru.dikora.app.ui.theme.DikoraForwardChevron(
+                                    modifier = Modifier.testTag("profile-row-chevron-$tag"),
+                                    tint = colors.onSurfaceVariant,
+                                    backdropColor = colors.surface,
+                                )
                             }
                         }
                     }
@@ -2701,55 +2761,55 @@ fun ProfileScreen(
                 .padding(horizontal = DikoraTokens.pageGutter, vertical = DikoraTokens.spaceSmall),
             verticalArrangement = Arrangement.spacedBy(DikoraTokens.spaceSmall)
         ) {
-            DikoraCard {
+            Card(
+                modifier = Modifier.fillMaxWidth().testTag("profile-hero"),
+                shape = heroShape,
+                colors = CardDefaults.cardColors(containerColor = colors.surface, contentColor = colors.onSurface),
+                border = BorderStroke(1.dp, colors.outlineVariant),
+                elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+            ) {
                 Row(
-                    Modifier.fillMaxWidth().padding(DikoraTokens.spaceMedium),
-                    horizontalArrangement = Arrangement.spacedBy(DikoraTokens.spaceMedium),
+                    Modifier.fillMaxWidth().background(colors.surface).padding(rowPadding),
+                    horizontalArrangement = Arrangement.spacedBy(if (compactDensity) 12.dp else DikoraTokens.spaceMedium),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     if (!narrowLargeText) {
-                        Surface(
-                            shape = DikoraTokens.controlRadius,
-                            color = MaterialTheme.colorScheme.primaryContainer
-                        ) {
-                            Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
-                                Icon(
-                                    androidx.compose.ui.res.painterResource(R.drawable.dv_rework_profile),
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
-                                    modifier = Modifier.size(26.dp)
-                                )
-                            }
-                        }
+                        profileBadge("profile-hero-badge", 48.dp, Icons.Rounded.Person, DalveterIconKey.PROFILE)
                     }
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(DikoraTokens.spaceTight)) {
                         Text("Профиль", style = MaterialTheme.typography.headlineSmall,
                             fontWeight = FontWeight.Bold, modifier = Modifier.semantics { heading() })
                         Text("Личные данные, настройки и резервные копии",
                             style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            color = colors.onSurfaceVariant)
                     }
                 }
             }
             SectionHeading("Личный кабинет")
-            profileShortcut("Мой профиль", "Имя, фото, интересы и видимость", Icons.Rounded.Person, onOpenCommunity)
+            profileShortcut("account", "Мой профиль", "Имя, фото, интересы и видимость", Icons.Rounded.Person, onOpenCommunity)
 
             regionField()
 
             SectionHeading("Внешний вид")
-            DikoraCard {
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = rowShape,
+                colors = CardDefaults.cardColors(containerColor = colors.surface, contentColor = colors.onSurface),
+                border = BorderStroke(1.dp, colors.outlineVariant),
+                elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+            ) {
                 Row(
-                    Modifier.fillMaxWidth()
-                        .heightIn(min = ru.dikora.app.ui.theme.dikoraControlHeightDp(androidx.compose.ui.platform.LocalDensity.current.fontScale).dp)
+                    Modifier.fillMaxWidth().background(colors.surface)
+                        .heightIn(min = controlHeight)
                         .toggleable(value = darkTheme, role = Role.Switch, onValueChange = onDarkThemeChange)
-                        .padding(DikoraTokens.spaceMedium),
+                        .testTag("profile-theme-toggle")
+                        .padding(rowPadding),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Icon(
-                        if (darkTheme) Icons.Rounded.DarkMode else Icons.Rounded.LightMode,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary
-                    )
+                    if (!narrowLargeText) {
+                        profileBadge("profile-theme-badge", 44.dp,
+                            if (darkTheme) Icons.Rounded.DarkMode else Icons.Rounded.LightMode, null)
+                    }
                     Column(Modifier.padding(horizontal = DikoraTokens.spaceSmall).weight(1f)) {
                         Text("Тёмная тема", style = MaterialTheme.typography.titleMedium)
                         Text(
@@ -2762,19 +2822,19 @@ fun ProfileScreen(
                 }
             }
             onOpenAppearance?.let { open ->
-                profileShortcut("Оформление", "Палитра, цвет акцента и стиль иконок", Icons.Rounded.Settings, open)
+                profileShortcut("appearance", "Оформление", "Цвета, стекло, формы, значки, плотность и анимации", Icons.Rounded.Settings, open)
             }
             SectionHeading("Конфиденциальность")
-            profileShortcut("Данные и доступ", "Хранение, разрешения и сетевые запросы", Icons.Rounded.Security) { showDataNotice = true }
-            profileShortcut("Центр управления", "Приватность и диагностика хранилищ", Icons.Rounded.Settings, onOpenControlCenter)
+            profileShortcut("data-access", "Данные и доступ", "Хранение, разрешения и сетевые запросы", Icons.Rounded.Security) { showDataNotice = true }
+            profileShortcut("control", "Центр управления", "Приватность и диагностика хранилищ", Icons.Rounded.Settings, onOpenControlCenter)
 
             SectionHeading("Данные и офлайн")
-            profileShortcut("Офлайн-центр", "Доступность модулей, данные и фотографии", Icons.Rounded.CloudOff, onOpenOfflineCenter)
-            profileShortcut("Резервное копирование", "Создать или проверить архив", Icons.Rounded.CloudUpload, onOpenBackupCenter)
+            profileShortcut("offline", "Офлайн-центр", "Доступность модулей, данные и фотографии", Icons.Rounded.CloudOff, onOpenOfflineCenter)
+            profileShortcut("backup", "Резервное копирование", "Создать или проверить архив", Icons.Rounded.CloudUpload, onOpenBackupCenter)
             Text("Доступность функций без сети и состояние локальных данных можно проверить в офлайн-центре. Архив помогает сохранить копию данных.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
 
             SectionHeading("О приложении")
-            profileShortcut("Лицензии и авторство", "Шрифты, графика и открытые компоненты", Icons.AutoMirrored.Rounded.MenuBook) { showLicenses = true }
+            profileShortcut("licenses", "Лицензии и авторство", "Шрифты, графика и открытые компоненты", Icons.AutoMirrored.Rounded.MenuBook) { showLicenses = true }
             DikoraCard {
                 Row(Modifier.fillMaxWidth().padding(DikoraTokens.spaceMedium), verticalAlignment = Alignment.CenterVertically) {
                     DikoraNatureMark(Modifier.size(44.dp), MaterialTheme.colorScheme.primary)
