@@ -15,7 +15,7 @@ jobs:
       github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
       github.ref == 'refs/heads/petro/ui-glass-20261225' &&
       github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
-      github.event.before == '73b727b7f9bf03d9296e8e71930414809a91bc2c' && github.event.after == github.sha &&
+      github.event.before == 'ef6e114c937dd116548cd865dbee81d7a8e487c2' && github.event.after == github.sha &&
       github.event.head_commit.id == github.sha && github.event.forced == false &&
       github.event.deleted == false && github.event.created == false &&
       startsWith(github.event.head_commit.message, '[qa-ui-rework-focused]')
@@ -23,10 +23,10 @@ jobs:
     timeout-minutes: 45
     env:
       BASE: c70e7849f4b128fec20eae84b1bf3c39779ce222
-      SOURCE: 73b727b7f9bf03d9296e8e71930414809a91bc2c
-      PREVIOUS_GOOD: 9f5e38b027fe534b5b4751af51889af52c75c38e
-      PREVIOUS_GOOD_TREE: 7ecfe80eb3ef48ac6346102b8657c98f46f8cabe
-      SOURCE_TREE: eb6414695c38295904eff636f1e1aa46e87817a5
+      SOURCE: ef6e114c937dd116548cd865dbee81d7a8e487c2
+      PREVIOUS_GOOD: dde68eca442725ebce0752d97bf0fed028b5b692
+      PREVIOUS_GOOD_TREE: 2727fdcc54216b74d405b617ce6d2298111887cc
+      SOURCE_TREE: 06d7cbbc74e008a39e70b1df8620d526749992c8
       DALVETER_CI_MAVEN_MIRROR: '1'
     steps:
       - name: Checkout exact SHA without retained credentials
@@ -48,7 +48,7 @@ jobs:
           test "$(git rev-parse "$PREVIOUS_GOOD^{tree}")" = "$PREVIOUS_GOOD_TREE"
           test -z "$(git status --porcelain)"
           test "$(git diff --name-only "$SOURCE" HEAD)" = '.github/workflows/petro-ui-rework-focused.yml'
-          expected="$(printf '%s\n' 'app/src/test/java/ru/dikora/app/ui/AppearancePremiumStylesUiTest.kt' 'app/src/test/java/ru/dikora/app/ui/DalveterPremiumAppearanceCaptureTest.kt')"
+          expected="$(printf '%s\n' 'app/src/main/java/ru/dikora/app/ui/screens/AppearanceScreen.kt' 'app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt' 'app/src/main/java/ru/dikora/app/ui/screens/Screens.kt' 'app/src/test/java/ru/dikora/app/ui/AppearancePremiumStylesUiTest.kt' 'app/src/test/java/ru/dikora/app/ui/DalveterAppearanceCaptureTest.kt' 'app/src/test/java/ru/dikora/app/ui/HomeDashboardChromeUiTest.kt' 'app/src/test/java/ru/dikora/app/ui/HomePremiumReliefCaptureTest.kt' 'app/src/test/java/ru/dikora/app/ui/screens/AppearanceSaveJumpUiTest.kt')"
           test "$(git diff --name-only "$PREVIOUS_GOOD" "$SOURCE")" = "$expected"
           git diff --quiet "$PREVIOUS_GOOD" HEAD -- app/src/main/java/ru/dikora/app/DikoraApp.kt app/src/main/java/ru/dikora/app/data app/src/main/java/ru/dikora/app/ui/map app/src/main/java/ru/dikora/app/ui/screens/PlacesScreen.kt app/src/main/res app/build.gradle.kts gradle ':(exclude)app/src/main/java/ru/dikora/app/data/appearance/AppearanceSettings.kt' ':(exclude)app/src/main/res/drawable-nodpi/dv_premium_home_weather.png' ':(exclude)app/src/main/res/drawable-nodpi/dv_premium_home_outing.png' ':(exclude)app/src/main/res/drawable-nodpi/dv_premium_home_community.png'
           if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then
@@ -71,7 +71,7 @@ jobs:
               path=Path(os.fsdecode(f))
               if not path.is_file() or path.is_symlink():sys.exit('Deleted or unsafe source')
               if path.suffix!='.ttf' and re.search(rb'\bgh[sou]_[A-Za-z0-9]{20,}|\bgithub_pat_[A-Za-z0-9_]{20,}',path.read_bytes()):sys.exit('Secret pattern held')
-          expected_sha={'app/src/test/java/ru/dikora/app/ui/AppearancePremiumStylesUiTest.kt': 'e1ef744ce67bfcad461fd90a1a2270c5d7ffaa64ec0d74fb141c4dfdc76e6401', 'app/src/test/java/ru/dikora/app/ui/DalveterPremiumAppearanceCaptureTest.kt': '9a3de6e874395e7195f6c36965cf6c379e34360271df546d67e1d6a54ac86f96'}
+          expected_sha={'app/src/main/java/ru/dikora/app/ui/screens/AppearanceScreen.kt': 'b5f7a1570d3a74df8ce7d8416c998ce4351f51d671f4f3f2e8d975f0d7351974', 'app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt': '81d4b6e3c40991ecade9c412a36362aa8e8cb9ded186863c5bf4755b8899ebe7', 'app/src/main/java/ru/dikora/app/ui/screens/Screens.kt': 'e6947c6de6cc9f5baf59a5e27e5cb5cd90ff7616e6a3f53709e7625951d61ba4', 'app/src/test/java/ru/dikora/app/ui/AppearancePremiumStylesUiTest.kt': '8ec62244bbb1c6e7b8d0ad19515a8e0df1c92fa016aa86b2cac8777208142f57', 'app/src/test/java/ru/dikora/app/ui/DalveterAppearanceCaptureTest.kt': 'a2b9e0014661dc5a64750c600ae982a6c2e876ed6804d29766d770cc851d6c3a', 'app/src/test/java/ru/dikora/app/ui/HomeDashboardChromeUiTest.kt': '1ed20d7cbdf27a054bb7d2b932317c26dfb74e06efd947a92da3743b6052a1bf', 'app/src/test/java/ru/dikora/app/ui/HomePremiumReliefCaptureTest.kt': '2c3cdeca8d6f31df18d6c471df67be15e35162a1542c432c0d063fe32a5cfe60', 'app/src/test/java/ru/dikora/app/ui/screens/AppearanceSaveJumpUiTest.kt': '64f9a5103b87802550dfadf9a49bcabeb9ac28f3fb43b2d9b88da0ec665f0927'}
           if set(map(os.fsdecode,changed))!=set(expected_sha):sys.exit('Exact source scope identity mismatch')
           for file,digest in expected_sha.items():
               if hashlib.sha256(Path(file).read_bytes()).hexdigest()!=digest:sys.exit('Exact source digest mismatch')
@@ -231,11 +231,11 @@ jobs:
                           if short=='AppearanceV3RestorationUiTest':
                               m=re.match(r'RESTORE_DIAG rawMatch=([01]) decodedMatch=([01]) keyEvents=(\d{1,2}) keyMatch=([01]) backReady=(\d{1,2}) applyDisabled=(\d{1,2}) confirmCount=(\d{1,2})',f.get('message',''))
                               if m:print('RESTORE_DIAG',*m.groups())
-                          if short in ('WeatherVisualPanelsUiTest','DalveterHubExpressiveUiTest','AppearanceGlassModePreviewUiTest','ControlCenterAppearanceGeometryUiTest','DalveterWeatherSyntheticCaptureTest'):
+                          if short in ('WeatherVisualPanelsUiTest','DalveterHubExpressiveUiTest','AppearanceGlassModePreviewUiTest','ControlCenterAppearanceGeometryUiTest','DalveterWeatherSyntheticCaptureTest','AppearanceSaveJumpUiTest','HomePremiumReliefCaptureTest','HomeDashboardChromeUiTest','AppearancePremiumStylesUiTest'):
                               num=r'-?\d{1,6}(?:\.\d{1,8})?(?:E-?\d{1,2})?'
                               integer=r'-?\d{1,6}'
                               boolean=r'(?:true|false)'
-                              pattern=rf'DV_(?:WEATHER|HUB|APPEARANCE)_LAYOUT widthPx={integer} heightPx={integer} paragraphWidthPx={num} paragraphHeightPx={num} overflowWidth={boolean} overflowHeight={boolean} lines={integer} lastEnd={integer} expectedEnd={integer} ellipsized={boolean} leftPx={num} rightPx={num} bottomPx={num}'
+                              pattern=rf'DV_(?:WEATHER|HUB|APPEARANCE|HOME)_LAYOUT widthPx={integer} heightPx={integer} paragraphWidthPx={num} paragraphHeightPx={num} overflowWidth={boolean} overflowHeight={boolean} lines={integer} lastEnd={integer} expectedEnd={integer} ellipsized={boolean} leftPx={num} rightPx={num} bottomPx={num}'
                               m=re.match(pattern,f.get('message',''))
                               if m and len(m.group(0))<=350:print('UI_LAYOUT_DIAG',m.group(0))
                           if short=='HomeSemanticIconConsumersUiTest':
