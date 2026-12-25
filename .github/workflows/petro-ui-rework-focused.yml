@@ -1,0 +1,181 @@
+name: DALVETER UI redesign focused checks and synthetic screenshots
+'on':
+  push:
+    branches: ['petro/ui-rework-20261225']
+    paths: ['.github/workflows/petro-ui-rework-focused.yml']
+permissions:
+  contents: read
+concurrency:
+  group: petro-ui-rework-focused
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/petro/ui-rework-20261225' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '5896390d10b77b84eea28404705dcb0dc815a454' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[qa-ui-rework-focused]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      BASE: c70e7849f4b128fec20eae84b1bf3c39779ce222
+      SOURCE: 5896390d10b77b84eea28404705dcb0dc815a454
+      SOURCE_TREE: 7dd143ce30b712f1888aabee2012c6e1d5f10007
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify source and no-map no-packaging scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git rev-list --parents -n1 "$SOURCE")" = "$SOURCE $BASE"
+          test -z "$(git status --porcelain)"
+          test "$(git diff --name-only "$SOURCE" HEAD)" = '.github/workflows/petro-ui-rework-focused.yml'
+          git diff --exit-code "$BASE" HEAD -- app/src/main/java/ru/dikora/app/data app/src/main/java/ru/dikora/app/ui/map app/src/main/java/ru/dikora/app/ui/screens/PlacesScreen.kt
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then
+            echo 'Unexpected retained local Git credential configuration'; exit 1
+          fi
+          python3 - <<'PY'
+          import hashlib,os,re,subprocess,sys
+          from pathlib import Path
+          fixed={'gradle/verify-no-packaging.init.gradle':'658a02e1b10f5ef0e7fd2e8bd448eb071dd6a60e05e5bc457e16dedb8b5e71c5',
+            'gradle/arena-tests.init.gradle':'7e950549af35ec53b15ab37f27ac51e8bf641e08c0c736a0e6d2640c9e83cff9',
+            'gradle/preview-screenshots.init.gradle':'1faa5c3a8e099059758e543d2a46e125293009296fea32b5ab092577045677de',
+            'gradle/wrapper/gradle-wrapper.jar':'498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17'}
+          for file,digest in fixed.items():
+              if hashlib.sha256(Path(file).read_bytes()).hexdigest()!=digest:sys.exit('Reviewed init/wrapper digest mismatch')
+          changed=subprocess.check_output(['git','diff','--name-only','-z',os.environ['BASE'],os.environ['SOURCE']]).split(b'\0')[:-1]
+          allowed=(b'app/src/main/java/ru/dikora/app/ui/',b'app/src/main/res/',b'app/src/main/assets/licenses/',b'app/src/test/java/',b'research/design-lab/')
+          if not changed or len(changed)>100:sys.exit('Unexpected source scope count')
+          for f in changed:
+              if f!=b'app/src/main/java/ru/dikora/app/DikoraApp.kt' and not f.startswith(allowed):sys.exit('Unexpected source scope')
+              path=Path(os.fsdecode(f))
+              if not path.is_file() or path.is_symlink():sys.exit('Deleted or unsafe source')
+              if path.suffix!='.ttf' and re.search(rb'\bgh[sou]_[A-Za-z0-9]{20,}|\bgithub_pat_[A-Za-z0-9_]{20,}',path.read_bytes()):sys.exit('Secret pattern held')
+          print('Exact candidate scope and reviewed wrapper/init files PASS:',len(changed),'files')
+          PY
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-ui-rework" >> "$GITHUB_ENV"
+      - name: Focused UI tests and screenshots (no package)
+        shell: bash
+        env:
+          DALVETER_PREVIEW_DIR: ${{ runner.temp }}/ui-redesign-png
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          mkdir -p "$DALVETER_PREVIEW_DIR"
+          rc=0
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain \
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false \
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 \
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle -I gradle/preview-screenshots.init.gradle \
+            :app:testDebugUnitTest \
+            --tests ru.dikora.app.ui.DikoraBottomNavigationTest \
+            --tests ru.dikora.app.ui.DikoraContrastTest \
+            --tests ru.dikora.app.ui.DikoraModernPaletteTest \
+            --tests ru.dikora.app.ui.HomeSymmetricCardGeometryTest \
+            --tests ru.dikora.app.ui.HomeThreeBlocksUiTest \
+            --tests ru.dikora.app.ui.screens.DalveterUiHubsTest \
+            --tests ru.dikora.app.ui.TabHistoryPolicyTest \
+            --tests ru.dikora.app.ui.DalveterLayoutMatrixTest \
+            --tests ru.dikora.app.ui.DalveterRedesignCaptureTest \
+            > "$RUNNER_TEMP/ui-focus.log" 2>&1 || rc=$?
+          UI_RC="$rc" python3 - <<'PY'
+          import os,re,sys,xml.etree.ElementTree as ET
+          from pathlib import Path
+          files=sorted(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          tests=fail=skip=0;bad=[];suites=[]
+          for p in files:
+              if p.stat().st_size>8_000_000:sys.exit('oversize test XML')
+              z=ET.parse(p).getroot();suites.append(z.get('name',''))
+              for c in z.findall('testcase'):
+                  tests+=1
+                  if c.find('failure') is not None or c.find('error') is not None:
+                      fail+=1;bad.append((c.get('classname',''),c.get('name','')))
+                  if c.find('skipped') is not None:skip+=1
+          print(f'UI_FOCUS gradle_exit={os.environ["UI_RC"]} tests={tests} failed={fail} skipped={skip} suites={len(suites)}')
+          for cls,method in bad[:30]:
+              if re.fullmatch(r'[\w.$]+',cls) and re.fullmatch(r'[\w.$\[\] -]+',method):print('FAIL',cls,method)
+          if os.environ['UI_RC']!='0':
+              raw=Path(os.environ['RUNNER_TEMP'])/'ui-focus.log'
+              if raw.is_file():
+                  for ln in raw.read_text(errors='replace').splitlines():
+                      m=re.search(r'(?:^e: |^error: )[^\n]*?(app/src/(?:main|test)/[^:\s]+\.kt)[:(](\d+)[:), ]+([^\n]{1,140})',ln)
+                      if m and not re.search(r'gh[sou]_|github_pat_',m[3]):print('KOTLIN_DIAG',m[1],m[2],m[3])
+              sys.exit('BLOCKED: Gradle failed; raw logs not uploaded')
+          required={'ru.dikora.app.ui.'+x for x in ('DikoraBottomNavigationTest','DikoraContrastTest','DikoraModernPaletteTest','HomeSymmetricCardGeometryTest','HomeThreeBlocksUiTest','TabHistoryPolicyTest','DalveterLayoutMatrixTest','DalveterRedesignCaptureTest')}|{'ru.dikora.app.ui.screens.DalveterUiHubsTest'}
+          if not required.issubset(suites) or tests<1 or fail or skip:sys.exit('BLOCKED: missing, failing or skipped focused tests')
+          PY
+      - name: Verify exact synthetic PNGs and sanitized output
+        shell: bash
+        env:
+          DALVETER_PREVIEW_DIR: ${{ runner.temp }}/ui-redesign-png
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os,struct,zlib,hashlib,sys
+          from pathlib import Path
+          d=Path(os.environ['DALVETER_PREVIEW_DIR'])
+          expected={f'redesign-{page}-{theme}.png' for page in ('home','home-community','outing','tools','more') for theme in ('light','dark')}
+          entries=list(d.iterdir())
+          if {p.name for p in entries}!=expected or any(p.is_symlink() or not p.is_file() for p in entries):sys.exit('BLOCKED: screenshot manifest mismatch')
+          for file in sorted(entries):
+              b=file.read_bytes()
+              if not 1000<len(b)<8_000_000 or b[:8]!=b'\x89PNG\r\n\x1a\n':sys.exit('Invalid PNG')
+              w,h,depth,color,_,_,interlace=struct.unpack('>IIBBBBB',b[16:29])
+              if w!=390 or not 750<=h<=900 or depth!=8 or color not in (2,6) or interlace:sys.exit(f'Unexpected screenshot dimensions/format {file.name}: {w}x{h}')
+              i=8; chunks=[]
+              while i+12<=len(b):
+                  n=int.from_bytes(b[i:i+4],'big');k=b[i+4:i+8];c=b[i+8:i+8+n]
+                  if len(c)!=n or i+12+n>len(b):sys.exit('Invalid chunk')
+                  if zlib.crc32(k+c)&0xffffffff!=int.from_bytes(b[i+8+n:i+12+n],'big'):sys.exit('Invalid CRC')
+                  if k==b'IDAT':chunks.append(c)
+                  i+=12+n
+                  if k==b'IEND':break
+              channels=3 if color==2 else 4;stride=w*channels;raw=zlib.decompress(b''.join(chunks))
+              if len(raw)!=(stride+1)*h:sys.exit('Invalid scanline count')
+              prev=bytearray(stride);seen=set()
+              for y in range(h):
+                  row=bytearray(raw[y*(stride+1)+1:(y+1)*(stride+1)]);mode=raw[y*(stride+1)]
+                  if mode>4:sys.exit('Invalid filter')
+                  for x in range(stride):
+                      a=row[x-channels] if x>=channels else 0;bb=prev[x];cc=prev[x-channels] if x>=channels else 0
+                      if mode==1:v=a
+                      elif mode==2:v=bb
+                      elif mode==3:v=(a+bb)//2
+                      elif mode==4:
+                          p=a+bb-cc;pa,pb,pc=abs(p-a),abs(p-bb),abs(p-cc);v=a if pa<=pb and pa<=pc else bb if pb<=pc else cc
+                      else:v=0
+                      row[x]=(row[x]+v)&255
+                  if y%7==0:
+                      for x in range(0,stride,channels*7):seen.add(tuple(row[x:x+3]))
+                  prev=row
+              if len(seen)<24:sys.exit('Blank or nearly blank screenshot')
+              print('PNG_OK',file.name,w,h,hashlib.sha256(b).hexdigest())
+          print('VISUAL_CAPTURE_COUNT=10; synthetic Robolectric; no physical Android claim')
+          PY
+      - name: Upload only verified synthetic screenshots
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dalveter-ui-rework-screenshots
+          path: ${{ runner.temp }}/ui-redesign-png/*.png
+          if-no-files-found: error
+          retention-days: 7
