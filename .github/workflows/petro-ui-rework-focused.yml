@@ -15,7 +15,7 @@ jobs:
       github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
       github.ref == 'refs/heads/petro/ui-glass-20261225' &&
       github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
-      github.event.before == '0053cf88b28428572df6d1995614fa732c75bc41' && github.event.after == github.sha &&
+      github.event.before == '630264dab111537fc6101c6429883cf32de57faf' && github.event.after == github.sha &&
       github.event.head_commit.id == github.sha && github.event.forced == false &&
       github.event.deleted == false && github.event.created == false &&
       startsWith(github.event.head_commit.message, '[qa-ui-rework-focused]')
@@ -23,10 +23,10 @@ jobs:
     timeout-minutes: 45
     env:
       BASE: c70e7849f4b128fec20eae84b1bf3c39779ce222
-      SOURCE: 0053cf88b28428572df6d1995614fa732c75bc41
-      PREVIOUS_GOOD: aeb1df996a4d3b8e5bc7e7eac48600ab704fb6ee
-      PREVIOUS_GOOD_TREE: 0e52087b47b39614829e79a45bd931088d9578af
-      SOURCE_TREE: d99b853bc2bfa01e1f4d61ffef9c9ce27f9affdb
+      SOURCE: 630264dab111537fc6101c6429883cf32de57faf
+      PREVIOUS_GOOD: 4d0d7272418b50eec1527c7204f49391403671aa
+      PREVIOUS_GOOD_TREE: af02aacaede1c0115e73b61f8c63cedca7cfa399
+      SOURCE_TREE: 28a954c0d7e637f868c6df2747af5ca697877034
       DALVETER_CI_MAVEN_MIRROR: '1'
     steps:
       - name: Checkout exact SHA without retained credentials
@@ -48,7 +48,7 @@ jobs:
           test "$(git rev-parse "$PREVIOUS_GOOD^{tree}")" = "$PREVIOUS_GOOD_TREE"
           test -z "$(git status --porcelain)"
           test "$(git diff --name-only "$SOURCE" HEAD)" = '.github/workflows/petro-ui-rework-focused.yml'
-          expected="$(printf '%s\n' 'app/src/main/java/ru/dikora/app/ui/screens/PersonalControlCenterScreen.kt' 'app/src/main/java/ru/dikora/app/ui/screens/WeatherScreen.kt' 'app/src/test/java/ru/dikora/app/ui/GearPhase2CompactUiTest.kt' 'app/src/test/java/ru/dikora/app/ui/HomeSemanticIconConsumersUiTest.kt' 'app/src/test/java/ru/dikora/app/ui/screens/AppearanceGlassModePreviewUiTest.kt' 'app/src/test/java/ru/dikora/app/ui/screens/ControlCenterAppearanceGeometryUiTest.kt' 'app/src/test/java/ru/dikora/app/ui/screens/DalveterWeatherSyntheticCaptureTest.kt' 'app/src/test/java/ru/dikora/app/ui/screens/KnowledgeCatalogueExpressiveUiTest.kt' 'app/src/test/java/ru/dikora/app/ui/screens/WeatherSectionRailUiTest.kt')"
+          expected="$(printf '%s\n' 'app/src/main/java/ru/dikora/app/ui/screens/PersonalControlCenterScreen.kt')"
           test "$(git diff --name-only "$PREVIOUS_GOOD" "$SOURCE")" = "$expected"
           git diff --quiet "$PREVIOUS_GOOD" HEAD -- app/src/main/java/ru/dikora/app/DikoraApp.kt app/src/main/java/ru/dikora/app/data app/src/main/java/ru/dikora/app/ui/map app/src/main/java/ru/dikora/app/ui/screens/PlacesScreen.kt app/src/main/res app/build.gradle.kts gradle
           if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then
@@ -71,7 +71,7 @@ jobs:
               path=Path(os.fsdecode(f))
               if not path.is_file() or path.is_symlink():sys.exit('Deleted or unsafe source')
               if path.suffix!='.ttf' and re.search(rb'\bgh[sou]_[A-Za-z0-9]{20,}|\bgithub_pat_[A-Za-z0-9_]{20,}',path.read_bytes()):sys.exit('Secret pattern held')
-          expected_sha={'app/src/test/java/ru/dikora/app/ui/screens/AppearanceGlassModePreviewUiTest.kt': 'f9f7f225cc03c7c8eaf2be4dd54433b907092db4a9f68e60af6840281d916443', 'app/src/test/java/ru/dikora/app/ui/HomeSemanticIconConsumersUiTest.kt': 'eeba6de6e72cfcf6eef4847e4bbf5a9c92a893e175f2873007a24fded5e7ffd3', 'app/src/test/java/ru/dikora/app/ui/GearPhase2CompactUiTest.kt': '938a519469093508801af6ff4869403295295d60d9a55dbaaeb5822a03c78b3a', 'app/src/test/java/ru/dikora/app/ui/screens/KnowledgeCatalogueExpressiveUiTest.kt': '82e56aa62344c936795d68b83f9441fc1b9bc502fd6717f7bbb3b32e707666da', 'app/src/main/java/ru/dikora/app/ui/screens/WeatherScreen.kt': '79cfbd82e3cb2200dae80881c8db29d06d5e397a87b2b7ba6c011fa38ead32a2', 'app/src/test/java/ru/dikora/app/ui/screens/WeatherSectionRailUiTest.kt': '374bc6d5e843716e535fa6499737bfaa267910abfd82bb33baff3c6495d8a075', 'app/src/test/java/ru/dikora/app/ui/screens/DalveterWeatherSyntheticCaptureTest.kt': '7b268b9550c0f919fb19a4e4524557d5ae770c9da9f6f4fc80c013d515aa1d1f', 'app/src/main/java/ru/dikora/app/ui/screens/PersonalControlCenterScreen.kt': 'b9dcae553c8fcea6102568a9c94df9955a582f5d0ce1607611cbdaf552b78734', 'app/src/test/java/ru/dikora/app/ui/screens/ControlCenterAppearanceGeometryUiTest.kt': '9e9f15ef6700fb8ebfe51819fe390a9c009f61e3a18ff173acfc271e51274535'}
+          expected_sha={'app/src/main/java/ru/dikora/app/ui/screens/PersonalControlCenterScreen.kt': '23c023983b1cbc1574808be0b75d0f16cc613c82413602b6cd54cf3847f4059e'}
           if set(map(os.fsdecode,changed))!=set(expected_sha):sys.exit('Exact source scope identity mismatch')
           for file,digest in expected_sha.items():
               if hashlib.sha256(Path(file).read_bytes()).hexdigest()!=digest:sys.exit('Exact source digest mismatch')
