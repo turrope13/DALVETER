@@ -15,7 +15,7 @@ jobs:
       github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
       github.ref == 'refs/heads/petro/ui-glass-20261225' &&
       github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
-      github.event.before == '630264dab111537fc6101c6429883cf32de57faf' && github.event.after == github.sha &&
+      github.event.before == 'a6572a810a2d8a8ea2e8faf56b7cbc06ea510df1' && github.event.after == github.sha &&
       github.event.head_commit.id == github.sha && github.event.forced == false &&
       github.event.deleted == false && github.event.created == false &&
       startsWith(github.event.head_commit.message, '[qa-ui-rework-focused]')
@@ -23,10 +23,10 @@ jobs:
     timeout-minutes: 45
     env:
       BASE: c70e7849f4b128fec20eae84b1bf3c39779ce222
-      SOURCE: 630264dab111537fc6101c6429883cf32de57faf
-      PREVIOUS_GOOD: 4d0d7272418b50eec1527c7204f49391403671aa
-      PREVIOUS_GOOD_TREE: af02aacaede1c0115e73b61f8c63cedca7cfa399
-      SOURCE_TREE: 28a954c0d7e637f868c6df2747af5ca697877034
+      SOURCE: a6572a810a2d8a8ea2e8faf56b7cbc06ea510df1
+      PREVIOUS_GOOD: 6a2ad22628c2b69af12820af2d0e07ba276a50ce
+      PREVIOUS_GOOD_TREE: 9c1a14fcb7906cfb4f5f9637178e6486ebc98b2b
+      SOURCE_TREE: 6a46f2b78010c2356d649934d509ec75c25dc20d
       DALVETER_CI_MAVEN_MIRROR: '1'
     steps:
       - name: Checkout exact SHA without retained credentials
@@ -48,7 +48,7 @@ jobs:
           test "$(git rev-parse "$PREVIOUS_GOOD^{tree}")" = "$PREVIOUS_GOOD_TREE"
           test -z "$(git status --porcelain)"
           test "$(git diff --name-only "$SOURCE" HEAD)" = '.github/workflows/petro-ui-rework-focused.yml'
-          expected="$(printf '%s\n' 'app/src/main/java/ru/dikora/app/ui/screens/PersonalControlCenterScreen.kt')"
+          expected="$(printf '%s\n' 'app/src/main/java/ru/dikora/app/ui/screens/KnowledgeIdentifierDialog.kt' 'app/src/main/java/ru/dikora/app/ui/screens/WeatherScreen.kt' 'app/src/test/java/ru/dikora/app/ui/screens/KnowledgeCatalogueExpressiveUiTest.kt')"
           test "$(git diff --name-only "$PREVIOUS_GOOD" "$SOURCE")" = "$expected"
           git diff --quiet "$PREVIOUS_GOOD" HEAD -- app/src/main/java/ru/dikora/app/DikoraApp.kt app/src/main/java/ru/dikora/app/data app/src/main/java/ru/dikora/app/ui/map app/src/main/java/ru/dikora/app/ui/screens/PlacesScreen.kt app/src/main/res app/build.gradle.kts gradle
           if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then
@@ -71,7 +71,7 @@ jobs:
               path=Path(os.fsdecode(f))
               if not path.is_file() or path.is_symlink():sys.exit('Deleted or unsafe source')
               if path.suffix!='.ttf' and re.search(rb'\bgh[sou]_[A-Za-z0-9]{20,}|\bgithub_pat_[A-Za-z0-9_]{20,}',path.read_bytes()):sys.exit('Secret pattern held')
-          expected_sha={'app/src/main/java/ru/dikora/app/ui/screens/PersonalControlCenterScreen.kt': '23c023983b1cbc1574808be0b75d0f16cc613c82413602b6cd54cf3847f4059e'}
+          expected_sha={'app/src/main/java/ru/dikora/app/ui/screens/WeatherScreen.kt': 'e44b61ec3f78bb978e25cacaa8348d89a2497aa74844c8d18d32bbb61b296a82', 'app/src/main/java/ru/dikora/app/ui/screens/KnowledgeIdentifierDialog.kt': '7ecdcd16cedeaf4f3c69d9937379d1679185cf481567b58ba0c62dab42224d32', 'app/src/test/java/ru/dikora/app/ui/screens/KnowledgeCatalogueExpressiveUiTest.kt': '44bd883bd02b0e71eb22825be5ca1b52b82c29596bd989fbcf43fd91ab2ce49c'}
           if set(map(os.fsdecode,changed))!=set(expected_sha):sys.exit('Exact source scope identity mismatch')
           for file,digest in expected_sha.items():
               if hashlib.sha256(Path(file).read_bytes()).hexdigest()!=digest:sys.exit('Exact source digest mismatch')
@@ -231,6 +231,8 @@ jobs:
                           if short=='KnowledgeCatalogueExpressiveUiTest':
                               m=re.search(r'KNOWLEDGE_DISMISS_DIAG dialogs=(\d{1,2}) titles=(\d{1,2}) dialogTitles=(\d{1,2}) backs=(\d{1,2}) catalogueTargets=(\d{1,2})',f.get('message',''))
                               if m:print('KNOWLEDGE_DISMISS_DIAG',*m.groups())
+                              m=re.search(r'KNOWLEDGE_BACK_DIAG displayed=(?:true|false) enabled=(?:true|false) titleDisplayed=(?:true|false) layoutWidth=-?\d{1,5} layoutHeight=-?\d{1,5} visibleWidth=-?\d{1,5} visibleHeight=-?\d{1,5} fullLeft=-?\d{1,5} fullTop=-?\d{1,5} fullWidth=-?\d{1,5} fullHeight=-?\d{1,5} touchWidth=-?\d{1,5} touchHeight=-?\d{1,5} dialogWidth=-?\d{1,5} dialogHeight=-?\d{1,5}',f.get('message',''))
+                              if m:print('KNOWLEDGE_BACK_DIAG',m.group(0))
                           if short=='ControlCenterAppearanceGeometryUiTest':
                               m=re.fullmatch(r'DV_CENTER_LAYOUT label=[0-2] widthPx=-?\d{1,5} heightPx=-?\d{1,5} paragraphWidthPx=-?\d{1,5} paragraphHeightPx=-?\d{1,5} overflowWidth=(?:true|false) overflowHeight=(?:true|false) lines=-?\d{1,5} lastEnd=-?\d{1,5} expectedEnd=-?\d{1,5} ellipsized=(?:true|false) leftPx=-?\d{1,5} rightPx=-?\d{1,5} bottomPx=-?\d{1,5}',f.get('message',''))
                               if m:print('UI_LAYOUT_DIAG',m.group(0))
