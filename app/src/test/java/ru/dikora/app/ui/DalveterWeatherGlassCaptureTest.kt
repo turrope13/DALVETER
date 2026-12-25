@@ -66,13 +66,13 @@ class DalveterWeatherGlassCaptureTest {
     private fun captureWeather(dark: Boolean) {
         val context = compose.activity.applicationContext
         val store = LocalStore(context)
-        val oldWelcome = store.hasCompletedWelcome
-        val oldDark = store.isDarkTheme
         val prefs = context.getSharedPreferences(AppearancePreferences.PREFERENCES_NAME, Context.MODE_PRIVATE)
         val key = AppearancePreferences.DOCUMENT_KEY
         val oldRaw = prefs.getString(key, null)
         val mapNetwork = context.getSharedPreferences("map_network", Context.MODE_PRIVATE)
         val local = context.getSharedPreferences("dikora_local", Context.MODE_PRIVATE)
+        val oldWelcome = if (local.contains("welcome_complete")) local.getBoolean("welcome_complete", false) else null
+        val oldDark = if (local.contains("dark_theme")) local.getBoolean("dark_theme", false) else null
         val legacyJournal = local.getString("journal_entries", null)
         val savedPlaces = local.getString("saved_places", null)
         val weatherPrefs = context.getSharedPreferences(SharedPreferencesWeatherStorage.PREFERENCES_NAME, Context.MODE_PRIVATE)
@@ -151,7 +151,10 @@ class DalveterWeatherGlassCaptureTest {
             compose.onNodeWithText(WeatherDataStatus.CURRENT.label).assertDoesNotExist()
             compose.onNodeWithText("Последние сохранённые значения · не текущая погода").assertDoesNotExist()
             assertEmptyWeather(context)
+            assertEmptyJournal(context)
             compose.runOnIdle {
+                assertTrue("Legacy journal must remain untouched", legacyJournal == local.getString("journal_entries", null))
+                assertTrue("Saved places must remain untouched", savedPlaces == local.getString("saved_places", null))
                 assertTrue("Weather storage must remain untouched", weatherBefore == weatherPrefs.getString("weather_v1", null))
                 assertTrue("Pilot weather storage must remain untouched", pilotBefore == pilotPrefs.getString("weather_v1", null))
                 assertEquals(FROST_RAW, prefs.getString(key, null))
@@ -166,8 +169,14 @@ class DalveterWeatherGlassCaptureTest {
             if (oldRaw == null) editor.remove(key) else editor.putString(key, oldRaw)
             assertTrue(editor.commit())
             assertTrue(oldRaw == prefs.getString(key, null))
-            assertEquals(PreferenceWriteResult.CONFIRMED, store.saveDarkTheme(oldDark))
-            assertEquals(PreferenceWriteResult.CONFIRMED, store.saveWelcome(oldWelcome))
+            val localEditor = local.edit()
+            if (oldDark == null) localEditor.remove("dark_theme") else localEditor.putBoolean("dark_theme", oldDark)
+            if (oldWelcome == null) localEditor.remove("welcome_complete") else localEditor.putBoolean("welcome_complete", oldWelcome)
+            assertTrue(localEditor.commit())
+            assertEquals(oldDark != null, local.contains("dark_theme"))
+            assertEquals(oldWelcome != null, local.contains("welcome_complete"))
+            if (oldDark != null) assertEquals(oldDark, local.getBoolean("dark_theme", false))
+            if (oldWelcome != null) assertEquals(oldWelcome, local.getBoolean("welcome_complete", false))
         }
     }
 
