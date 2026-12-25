@@ -15,7 +15,7 @@ jobs:
       github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
       github.ref == 'refs/heads/petro/ui-glass-20261225' &&
       github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
-      github.event.before == '272f6263f16047db3f99b187e45f2e6bce30a191' && github.event.after == github.sha &&
+      github.event.before == '0053cf88b28428572df6d1995614fa732c75bc41' && github.event.after == github.sha &&
       github.event.head_commit.id == github.sha && github.event.forced == false &&
       github.event.deleted == false && github.event.created == false &&
       startsWith(github.event.head_commit.message, '[qa-ui-rework-focused]')
@@ -23,10 +23,10 @@ jobs:
     timeout-minutes: 45
     env:
       BASE: c70e7849f4b128fec20eae84b1bf3c39779ce222
-      SOURCE: 272f6263f16047db3f99b187e45f2e6bce30a191
-      PREVIOUS_GOOD: 5fe05fa5e24137c2f8d24f2e0cb7d8733382a0e8
-      PREVIOUS_GOOD_TREE: 263bc84971421e88910fb2b78b916a3d104f0cdd
-      SOURCE_TREE: 484c84c5d568d0b9cad999ce6864e3730093d6c0
+      SOURCE: 0053cf88b28428572df6d1995614fa732c75bc41
+      PREVIOUS_GOOD: aeb1df996a4d3b8e5bc7e7eac48600ab704fb6ee
+      PREVIOUS_GOOD_TREE: 0e52087b47b39614829e79a45bd931088d9578af
+      SOURCE_TREE: d99b853bc2bfa01e1f4d61ffef9c9ce27f9affdb
       DALVETER_CI_MAVEN_MIRROR: '1'
     steps:
       - name: Checkout exact SHA without retained credentials
@@ -48,7 +48,7 @@ jobs:
           test "$(git rev-parse "$PREVIOUS_GOOD^{tree}")" = "$PREVIOUS_GOOD_TREE"
           test -z "$(git status --porcelain)"
           test "$(git diff --name-only "$SOURCE" HEAD)" = '.github/workflows/petro-ui-rework-focused.yml'
-          expected="$(printf '%s\n' 'app/src/main/java/ru/dikora/app/ui/screens/AppearanceScreen.kt' 'app/src/main/java/ru/dikora/app/ui/screens/CommunityScreen.kt' 'app/src/main/java/ru/dikora/app/ui/screens/ControlCenterSectionMenu.kt' 'app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt' 'app/src/main/java/ru/dikora/app/ui/screens/GearScreen.kt' 'app/src/main/java/ru/dikora/app/ui/screens/KnowledgeScreen.kt' 'app/src/main/java/ru/dikora/app/ui/screens/PersonalControlCenterScreen.kt' 'app/src/main/java/ru/dikora/app/ui/screens/Screens.kt' 'app/src/main/java/ru/dikora/app/ui/screens/WeatherScreen.kt' 'app/src/test/java/ru/dikora/app/ui/CommunityExpressiveUiTest.kt' 'app/src/test/java/ru/dikora/app/ui/DalveterHubHierarchyCaptureTest.kt' 'app/src/test/java/ru/dikora/app/ui/GearPhase2CompactUiTest.kt' 'app/src/test/java/ru/dikora/app/ui/HomeDashboardChromeUiTest.kt' 'app/src/test/java/ru/dikora/app/ui/HomeSemanticIconConsumersUiTest.kt' 'app/src/test/java/ru/dikora/app/ui/screens/AppearanceGlassModePreviewUiTest.kt' 'app/src/test/java/ru/dikora/app/ui/screens/ControlCenterAppearanceCaptureTest.kt' 'app/src/test/java/ru/dikora/app/ui/screens/ControlCenterAppearanceGeometryUiTest.kt' 'app/src/test/java/ru/dikora/app/ui/screens/DalveterHubHierarchyUiTest.kt' 'app/src/test/java/ru/dikora/app/ui/screens/DalveterKnowledgeCatalogueCaptureTest.kt' 'app/src/test/java/ru/dikora/app/ui/screens/DalveterWeatherSyntheticCaptureTest.kt' 'app/src/test/java/ru/dikora/app/ui/screens/KnowledgeCatalogueExpressiveUiTest.kt' 'app/src/test/java/ru/dikora/app/ui/screens/WeatherSectionRailUiTest.kt' 'app/src/test/java/ru/dikora/app/ui/screens/WeatherSectionScrollThumbTest.kt')"
+          expected="$(printf '%s\n' 'app/src/main/java/ru/dikora/app/ui/screens/PersonalControlCenterScreen.kt' 'app/src/main/java/ru/dikora/app/ui/screens/WeatherScreen.kt' 'app/src/test/java/ru/dikora/app/ui/GearPhase2CompactUiTest.kt' 'app/src/test/java/ru/dikora/app/ui/HomeSemanticIconConsumersUiTest.kt' 'app/src/test/java/ru/dikora/app/ui/screens/AppearanceGlassModePreviewUiTest.kt' 'app/src/test/java/ru/dikora/app/ui/screens/ControlCenterAppearanceGeometryUiTest.kt' 'app/src/test/java/ru/dikora/app/ui/screens/DalveterWeatherSyntheticCaptureTest.kt' 'app/src/test/java/ru/dikora/app/ui/screens/KnowledgeCatalogueExpressiveUiTest.kt' 'app/src/test/java/ru/dikora/app/ui/screens/WeatherSectionRailUiTest.kt')"
           test "$(git diff --name-only "$PREVIOUS_GOOD" "$SOURCE")" = "$expected"
           git diff --quiet "$PREVIOUS_GOOD" HEAD -- app/src/main/java/ru/dikora/app/DikoraApp.kt app/src/main/java/ru/dikora/app/data app/src/main/java/ru/dikora/app/ui/map app/src/main/java/ru/dikora/app/ui/screens/PlacesScreen.kt app/src/main/res app/build.gradle.kts gradle
           if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then
@@ -71,7 +71,7 @@ jobs:
               path=Path(os.fsdecode(f))
               if not path.is_file() or path.is_symlink():sys.exit('Deleted or unsafe source')
               if path.suffix!='.ttf' and re.search(rb'\bgh[sou]_[A-Za-z0-9]{20,}|\bgithub_pat_[A-Za-z0-9_]{20,}',path.read_bytes()):sys.exit('Secret pattern held')
-          expected_sha={'app/src/main/java/ru/dikora/app/ui/screens/AppearanceScreen.kt': '692d74ffd8c32f77eadaf581108eeeb7d8f21dade222c85ee962cbbf8d925f34', 'app/src/main/java/ru/dikora/app/ui/screens/CommunityScreen.kt': '179b6c541db7bb444c54af689f7ab28ec65a963e6d8ead14ef336bdff26cd299', 'app/src/main/java/ru/dikora/app/ui/screens/ControlCenterSectionMenu.kt': 'ebfec6882b2cfff81b8659d6f4e9155f130a747a781000a6cafc5420aa0f86a8', 'app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt': '9f090bd50fc9de427c4123bf8e82efad6f843f3007deb0f4b60baf5871d38a7c', 'app/src/main/java/ru/dikora/app/ui/screens/GearScreen.kt': '18b0e28fb74901669c4ed3161139f71119e96b8b74c06b52bf7f1e2c716ef7a6', 'app/src/main/java/ru/dikora/app/ui/screens/KnowledgeScreen.kt': '3495f0131dd0499863c5bee2fb969d682540a575bcc389709653de64ecb266d4', 'app/src/main/java/ru/dikora/app/ui/screens/PersonalControlCenterScreen.kt': '68044939bb65eceb6afde235d4410a068586b68a2f64cf0f675a4a71294b992e', 'app/src/main/java/ru/dikora/app/ui/screens/Screens.kt': '09efabb4f9b297991c1a5625dd234126eeba4d5c8d0229219bc6c2affbd30b33', 'app/src/main/java/ru/dikora/app/ui/screens/WeatherScreen.kt': '5ff955707b8c2e24551535b4d8de1ffdb83d343d3faf8c785b50f7c425e4866d', 'app/src/test/java/ru/dikora/app/ui/CommunityExpressiveUiTest.kt': '69cfdd8fbeeb6f49f5c2870fa623a279d0880f7eb7b4b504ac05de6d5e5a02df', 'app/src/test/java/ru/dikora/app/ui/DalveterHubHierarchyCaptureTest.kt': '5a1cca3b0d39545471d87640d7cd05b09aa0b3e56c611b2b64f3c78bab19f57d', 'app/src/test/java/ru/dikora/app/ui/GearPhase2CompactUiTest.kt': '79f8f9eda8cb122c99376fc5b28a508879fcf7327aa04d76815fb9238a195d24', 'app/src/test/java/ru/dikora/app/ui/HomeDashboardChromeUiTest.kt': 'd55ae4566fbb86542ffdd45015df3d01e0752dc0d383c9a13453774a37b7e9cb', 'app/src/test/java/ru/dikora/app/ui/HomeSemanticIconConsumersUiTest.kt': '00888b26c53357d37fb2622db579ec28c6ac1cc3aadf99302c2432023f6128f4', 'app/src/test/java/ru/dikora/app/ui/screens/AppearanceGlassModePreviewUiTest.kt': 'dab1c3100d4884f609f62dd67f325f869063a82b7d5d99d25a15563bcbf584e4', 'app/src/test/java/ru/dikora/app/ui/screens/ControlCenterAppearanceCaptureTest.kt': '8b12834992f800df8ba324d22a1a2d096a073891cf49aa455f2df61ab4cd2845', 'app/src/test/java/ru/dikora/app/ui/screens/ControlCenterAppearanceGeometryUiTest.kt': 'c92f5c8f91b59f652af44da7afff7602e4e7a32877be8d4b138c8c24e494ba9b', 'app/src/test/java/ru/dikora/app/ui/screens/DalveterHubHierarchyUiTest.kt': '8218435e93d7f9047cb5a25eda8d904a627d0687c8333c4008c5c001f0b6e699', 'app/src/test/java/ru/dikora/app/ui/screens/DalveterKnowledgeCatalogueCaptureTest.kt': 'fd810e0191f325a9474250607ec2fade0055ff47cddcf0482b9eddbf98616311', 'app/src/test/java/ru/dikora/app/ui/screens/DalveterWeatherSyntheticCaptureTest.kt': 'd0611b1c11c28db6943f986abe41c1c1bceaa91ef787fee552e8bac4b7587c36', 'app/src/test/java/ru/dikora/app/ui/screens/KnowledgeCatalogueExpressiveUiTest.kt': '895cf338712b3d3ccc7b618ad2b72d092d762e3d87db12c38c2bcb78093a6a45', 'app/src/test/java/ru/dikora/app/ui/screens/WeatherSectionRailUiTest.kt': '37056883789e2fcc4533343c7c2e9f04ea80c7e4e9de447fe0ace5a38ae0e3ac', 'app/src/test/java/ru/dikora/app/ui/screens/WeatherSectionScrollThumbTest.kt': 'f0f70ae8c550a2a7da8175a5a1e083e844ce011bb00ef11ae4d66d373368220a'}
+          expected_sha={'app/src/test/java/ru/dikora/app/ui/screens/AppearanceGlassModePreviewUiTest.kt': 'f9f7f225cc03c7c8eaf2be4dd54433b907092db4a9f68e60af6840281d916443', 'app/src/test/java/ru/dikora/app/ui/HomeSemanticIconConsumersUiTest.kt': 'eeba6de6e72cfcf6eef4847e4bbf5a9c92a893e175f2873007a24fded5e7ffd3', 'app/src/test/java/ru/dikora/app/ui/GearPhase2CompactUiTest.kt': '938a519469093508801af6ff4869403295295d60d9a55dbaaeb5822a03c78b3a', 'app/src/test/java/ru/dikora/app/ui/screens/KnowledgeCatalogueExpressiveUiTest.kt': '82e56aa62344c936795d68b83f9441fc1b9bc502fd6717f7bbb3b32e707666da', 'app/src/main/java/ru/dikora/app/ui/screens/WeatherScreen.kt': '79cfbd82e3cb2200dae80881c8db29d06d5e397a87b2b7ba6c011fa38ead32a2', 'app/src/test/java/ru/dikora/app/ui/screens/WeatherSectionRailUiTest.kt': '374bc6d5e843716e535fa6499737bfaa267910abfd82bb33baff3c6495d8a075', 'app/src/test/java/ru/dikora/app/ui/screens/DalveterWeatherSyntheticCaptureTest.kt': '7b268b9550c0f919fb19a4e4524557d5ae770c9da9f6f4fc80c013d515aa1d1f', 'app/src/main/java/ru/dikora/app/ui/screens/PersonalControlCenterScreen.kt': 'b9dcae553c8fcea6102568a9c94df9955a582f5d0ce1607611cbdaf552b78734', 'app/src/test/java/ru/dikora/app/ui/screens/ControlCenterAppearanceGeometryUiTest.kt': '9e9f15ef6700fb8ebfe51819fe390a9c009f61e3a18ff173acfc271e51274535'}
           if set(map(os.fsdecode,changed))!=set(expected_sha):sys.exit('Exact source scope identity mismatch')
           for file,digest in expected_sha.items():
               if hashlib.sha256(Path(file).read_bytes()).hexdigest()!=digest:sys.exit('Exact source digest mismatch')
@@ -186,6 +186,15 @@ jobs:
               if z.get('name')=='ru.dikora.app.ui.screens.AppearanceCompactAccessibilityUiTest':
                   for ln in (z.findtext('system-out') or '').splitlines():
                       if re.fullmatch(r'APPEARANCE_COMPACT_CONFIG widthDp=\d{1,4} heightDp=\d{1,4} fontScale=\d{1,2}(?:\.\d{1,6})?',ln) or re.fullmatch(r'APPEARANCE_COMPACT_TARGET (?:hue|confirm|cancel) fontScale=\d{1,2}(?:\.\d{1,6})? fullDp=\d{1,4}(?:\.\d{1,6})?x\d{1,4}(?:\.\d{1,6})? visibleDp=\d{1,4}(?:\.\d{1,6})?x\d{1,4}(?:\.\d{1,6})? touchDp=\d{1,4}(?:\.\d{1,6})?x\d{1,4}(?:\.\d{1,6})?',ln) or re.fullmatch(r'APPEARANCE_COMPACT_DIALOG_TEXT fontScale=\d{1,2}(?:\.\d{1,6})? lines=\d{1,4} overflow=(?:true|false)',ln) or re.fullmatch(r'APPEARANCE_COMPACT_HUE_TAP value=\d{1,3}(?:\.\d{1,6})?',ln):print(ln)
+              if z.get('name') in ('ru.dikora.app.ui.screens.DalveterWeatherSyntheticCaptureTest','ru.dikora.app.ui.screens.WeatherSectionRailUiTest'):
+                  num=r'-?\d{1,6}(?:\.\d{1,8})?(?:E-?\d{1,2})?'
+                  integer=r'-?\d{1,6}'
+                  boolean=r'(?:true|false)'
+                  synthetic=rf'DV_WEATHER_SYNTHETIC_LAYOUT widthPx={integer} heightPx={integer} paragraphWidthPx={num} paragraphHeightPx={num} overflowWidth={boolean} overflowHeight={boolean} lines={integer} lastEnd={integer} expectedEnd={integer} ellipsized={boolean} leftPx={num} rightPx={num} topPx={num} bottomPx={num}'
+                  rail=rf'DV_WEATHER_RAIL_TARGET index=[0-6] fontScale={num} fullW={num} fullH={num} visibleW={num} visibleH={num} touchW={num} touchH={num}'
+                  pattern=synthetic if z.get('name').endswith('DalveterWeatherSyntheticCaptureTest') else rail
+                  matches=[ln for ln in (z.findtext('system-out') or '').splitlines() if len(ln)<=400 and re.fullmatch(pattern,ln)]
+                  for ln in matches[:24]:print('UI_LAYOUT_DIAG',ln)
               for c in z.findall('testcase'):
                   tests+=1
                   if c.get('classname','') in actual_appearance:actual_appearance[c.get('classname','')].append(c.get('name',''))
@@ -209,13 +218,22 @@ jobs:
                           if short=='AppearanceV3RestorationUiTest':
                               m=re.match(r'RESTORE_DIAG rawMatch=([01]) decodedMatch=([01]) keyEvents=(\d{1,2}) keyMatch=([01]) backReady=(\d{1,2}) applyDisabled=(\d{1,2}) confirmCount=(\d{1,2})',f.get('message',''))
                               if m:print('RESTORE_DIAG',*m.groups())
-                          if short in ('WeatherVisualPanelsUiTest','DalveterHubExpressiveUiTest'):
+                          if short in ('WeatherVisualPanelsUiTest','DalveterHubExpressiveUiTest','AppearanceGlassModePreviewUiTest','ControlCenterAppearanceGeometryUiTest','DalveterWeatherSyntheticCaptureTest'):
                               num=r'-?\d{1,6}(?:\.\d{1,8})?(?:E-?\d{1,2})?'
                               integer=r'-?\d{1,6}'
                               boolean=r'(?:true|false)'
-                              pattern=rf'DV_(?:WEATHER|HUB)_LAYOUT widthPx={integer} heightPx={integer} paragraphWidthPx={num} paragraphHeightPx={num} overflowWidth={boolean} overflowHeight={boolean} lines={integer} lastEnd={integer} expectedEnd={integer} ellipsized={boolean} leftPx={num} rightPx={num} bottomPx={num}'
+                              pattern=rf'DV_(?:WEATHER|HUB|APPEARANCE)_LAYOUT widthPx={integer} heightPx={integer} paragraphWidthPx={num} paragraphHeightPx={num} overflowWidth={boolean} overflowHeight={boolean} lines={integer} lastEnd={integer} expectedEnd={integer} ellipsized={boolean} leftPx={num} rightPx={num} bottomPx={num}'
                               m=re.match(pattern,f.get('message',''))
                               if m and len(m.group(0))<=350:print('UI_LAYOUT_DIAG',m.group(0))
+                          if short=='HomeSemanticIconConsumersUiTest':
+                              m=re.search(r'HOME_GLYPH_RASTER_DIFF width=(\d{1,4}) height=(\d{1,4}) changed=(\d{1,6}) maxDelta=(\d{1,3}) dx=(-?\d{1,5}) dy=(-?\d{1,5})$',f.get('message',''))
+                              if m:print('HOME_GLYPH_RASTER_DIFF',*m.groups())
+                          if short=='KnowledgeCatalogueExpressiveUiTest':
+                              m=re.search(r'KNOWLEDGE_DISMISS_DIAG dialogs=(\d{1,2}) titles=(\d{1,2}) dialogTitles=(\d{1,2}) backs=(\d{1,2}) catalogueTargets=(\d{1,2})',f.get('message',''))
+                              if m:print('KNOWLEDGE_DISMISS_DIAG',*m.groups())
+                          if short=='ControlCenterAppearanceGeometryUiTest':
+                              m=re.fullmatch(r'DV_CENTER_LAYOUT label=[0-2] widthPx=-?\d{1,5} heightPx=-?\d{1,5} paragraphWidthPx=-?\d{1,5} paragraphHeightPx=-?\d{1,5} overflowWidth=(?:true|false) overflowHeight=(?:true|false) lines=-?\d{1,5} lastEnd=-?\d{1,5} expectedEnd=-?\d{1,5} ellipsized=(?:true|false) leftPx=-?\d{1,5} rightPx=-?\d{1,5} bottomPx=-?\d{1,5}',f.get('message',''))
+                              if m:print('UI_LAYOUT_DIAG',m.group(0))
                           if short=='DalveterMotionUiTest':
                               m=re.match(r'(press|release) elapsed=(\d{1,4}) samples=\[([0-9eE+., -]{1,400})\] target=([0-9.]{1,12})',f.get('message',''))
                               if m:print('MOTION_DIAG',m[1],m[2],m[3],m[4])
