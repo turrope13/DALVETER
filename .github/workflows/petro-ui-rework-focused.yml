@@ -15,7 +15,7 @@ jobs:
       github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
       github.ref == 'refs/heads/petro/ui-rework-20261225' &&
       github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
-      github.event.before == '455355333c0192b6a971bd19fedcd61768201edd' && github.event.after == github.sha &&
+      github.event.before == 'f0930b464ad0d7e737d60c0fc90431ac3dc72f08' && github.event.after == github.sha &&
       github.event.head_commit.id == github.sha && github.event.forced == false &&
       github.event.deleted == false && github.event.created == false &&
       startsWith(github.event.head_commit.message, '[qa-ui-rework-focused]')
@@ -23,10 +23,10 @@ jobs:
     timeout-minutes: 45
     env:
       BASE: c70e7849f4b128fec20eae84b1bf3c39779ce222
-      SOURCE: 455355333c0192b6a971bd19fedcd61768201edd
-      PREVIOUS_GOOD: 9f6fdc49d6164d96dc18862e167624914e068391
-      PREVIOUS_GOOD_TREE: ee9735915f5dbe9fc83069ee04acf7de4a2319a6
-      SOURCE_TREE: 86d9e5a419349b7a93f330ddb22619795fcb7f96
+      SOURCE: f0930b464ad0d7e737d60c0fc90431ac3dc72f08
+      PREVIOUS_GOOD: fb2a099248b5f73cf8139aa9f88475cc8a2d126f
+      PREVIOUS_GOOD_TREE: 62c9fb37f281b2cd2f73ab1af4c51b85161ca16d
+      SOURCE_TREE: ea0f51efe022d38d63d2e79b97314e8a85f87102
       DALVETER_CI_MAVEN_MIRROR: '1'
     steps:
       - name: Checkout exact SHA without retained credentials
@@ -48,7 +48,7 @@ jobs:
           test "$(git rev-parse "$PREVIOUS_GOOD^{tree}")" = "$PREVIOUS_GOOD_TREE"
           test -z "$(git status --porcelain)"
           test "$(git diff --name-only "$SOURCE" HEAD)" = '.github/workflows/petro-ui-rework-focused.yml'
-          expected="$(printf '%s\n' 'app/src/main/java/ru/dikora/app/ui/screens/AppearanceScreen.kt' 'app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt' 'app/src/main/java/ru/dikora/app/ui/screens/Screens.kt' 'app/src/main/java/ru/dikora/app/ui/theme/DikoraNavigationAffordances.kt' 'app/src/main/res/drawable/dv_rework_chevron.xml' 'app/src/test/java/ru/dikora/app/ui/ProfileScreenTest.kt' 'app/src/test/java/ru/dikora/app/ui/screens/AppearanceCompactAccessibilityUiTest.kt' 'app/src/test/java/ru/dikora/app/ui/theme/AppearanceIconConsumersUiTest.kt')"
+          expected="$(printf '%s\n' 'app/src/test/java/ru/dikora/app/ui/screens/AppearanceCompactAccessibilityUiTest.kt')"
           test "$(git diff --name-only "$PREVIOUS_GOOD" "$SOURCE")" = "$expected"
           git diff --exit-code "$PREVIOUS_GOOD" HEAD -- app/src/main/java/ru/dikora/app/data app/src/main/java/ru/dikora/app/ui/map app/src/main/java/ru/dikora/app/ui/screens/PlacesScreen.kt
           if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then
@@ -158,7 +158,9 @@ jobs:
               if raw.is_file():
                   for ln in raw.read_text(errors='replace').splitlines():
                       m=re.search(r'(?:^e: |^error: )[^\n]*?(app/src/(?:main|test)/[^:\s]+\.kt)[:(](\d+)[:), ]+([^\n]{1,140})',ln)
-                      if m and re.fullmatch(r'app/src/(?:main|test)/[A-Za-z0-9_/.]+\.kt',m[1]):print('KOTLIN_DIAG',m[1],m[2])
+                      if m and re.fullmatch(r'app/src/(?:main|test)/[A-Za-z0-9_/.]+\.kt',m[1]):
+                          kind='UNRESOLVED_REFERENCE' if 'Unresolved reference' in m[3] else 'TYPE_MISMATCH' if 'type mismatch' in m[3].lower() else 'OVERLOAD' if 'overload resolution' in m[3].lower() else 'OTHER'
+                          print('KOTLIN_DIAG',m[1],m[2],kind)
               sys.exit('BLOCKED: Gradle failed; raw logs not uploaded')
           required={'ru.dikora.app.ui.'+x for x in ('DikoraBottomNavigationTest','DikoraContrastTest','DikoraModernPaletteTest','HomeSymmetricCardGeometryTest','HomeThreeBlocksUiTest','TabHistoryPolicyTest','DalveterLayoutMatrixTest','DalveterRedesignCaptureTest','DalveterStaticTypographyTest')}|{'ru.dikora.app.ui.screens.DalveterUiHubsTest','ru.dikora.app.ui.screens.OutingSegmentCompactUiTest'}
           required.update(expected_appearance)
