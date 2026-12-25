@@ -23,7 +23,6 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.automirrored.rounded.MenuBook
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.AutoAwesome
@@ -63,6 +62,8 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -227,12 +228,10 @@ private fun DalveterHubTile(
                     )
                 }
             }
-            Icon(
-                imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
-                contentDescription = null,
-                modifier = Modifier.size(DikoraTokens.iconSmall),
-                tint = colors.onSurfaceVariant,
-            )
+            // Equal 44dp visual anchors keep the icon and direction affordance aligned.
+            Box(Modifier.size(44.dp), contentAlignment = Alignment.Center) {
+                ru.dikora.app.ui.theme.DikoraForwardChevron(tint = colors.onSurfaceVariant)
+            }
         }
         Column(verticalArrangement = Arrangement.spacedBy(DikoraTokens.spaceTight)) {
             Text(
@@ -280,25 +279,42 @@ private fun DalveterOutingSegmentSelector(
     selected: DalveterOutingSegment,
     onSelect: (DalveterOutingSegment) -> Unit,
 ) {
-    val fontScale = LocalDensity.current.fontScale
+    val density = LocalDensity.current
+    val fontScale = density.fontScale
+    val style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold)
+    val measurer = rememberTextMeasurer()
     val colors = MaterialTheme.colorScheme
     BoxWithConstraints(
         Modifier.fillMaxWidth()
             .background(colors.surfaceVariant, DikoraTokens.cardRadius)
             .padding(DikoraTokens.spaceTight),
     ) {
-        val horizontal = fontScale.isFinite() && fontScale > 0f && fontScale < 1.3f && maxWidth.value >= 320f
+        val horizontalEligible = fontScale.isFinite() && fontScale > 0f && fontScale < 1.3f
+        // The labels have different lengths. Give each its measured text width, both paddings,
+        // and a small rounding reserve rather than forcing three equal-width cells.
+        val minimumWidths = DalveterOutingSegment.entries.map { segment ->
+            if (horizontalEligible) {
+                val textWidth = with(density) {
+                    measurer.measure(AnnotatedString(segment.label), style, maxLines = 1, softWrap = false).size.width.toDp()
+                }
+                maxOf(DikoraTokens.touchTarget,
+                    textWidth + DikoraTokens.spaceSmall + DikoraTokens.spaceSmall + 2.dp)
+            } else DikoraTokens.touchTarget
+        }
+        val requiredWidth = minimumWidths.fold(0.dp) { total, width -> total + width } +
+            (DikoraTokens.spaceTight.value * (minimumWidths.size - 1)).dp
+        val horizontal = horizontalEligible && requiredWidth <= maxWidth
         if (horizontal) {
             Row(
                 modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min).selectableGroup(),
                 horizontalArrangement = Arrangement.spacedBy(DikoraTokens.spaceTight),
             ) {
-                DalveterOutingSegment.entries.forEach { segment ->
+                DalveterOutingSegment.entries.forEachIndexed { index, segment ->
                     DalveterOutingSegmentButton(
                         segment = segment,
                         selected = selected == segment,
                         onClick = { onSelect(segment) },
-                        modifier = Modifier.weight(1f).fillMaxHeight(),
+                        modifier = Modifier.weight(minimumWidths[index].value).fillMaxHeight(),
                     )
                 }
             }

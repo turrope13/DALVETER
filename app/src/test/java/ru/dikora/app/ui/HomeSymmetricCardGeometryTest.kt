@@ -83,8 +83,17 @@ class HomeSymmetricCardGeometryTest {
                     node.boundsInRoot.width, 1f)
                 val actionTag = hasTestTag("home-cta-$tag")
                 list.performScrollToNode(actionTag)
-                compose.onNode(actionTag and hasClickAction())
+                val button = compose.onNode(actionTag and hasClickAction())
                     .assertIsDisplayed().assertIsEnabled().assertHeightIsAtLeast(48.dp)
+                val caption = when (tag) {
+                    "weather" -> "Подробнее о погоде"
+                    "outing" -> "Начать выезд"
+                    else -> "Открыть сообщество"
+                }
+                val labelBounds = compose.onNode(hasText(caption) and hasAnyAncestor(actionTag),
+                    useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
+                val buttonBounds = button.fetchSemanticsNode().boundsInRoot
+                assertEquals("CTA caption must be centered: $tag", buttonBounds.center.x, labelBounds.center.x, 1f)
                 if (tag == "outing") {
                     compose.onNodeWithTag("home-outing-safety").assertDoesNotExist()
                     compose.onNodeWithTag("home-outing-retry").assertDoesNotExist()

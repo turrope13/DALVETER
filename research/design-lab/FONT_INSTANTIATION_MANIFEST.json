@@ -1,0 +1,94 @@
+{
+  "fonttools": "4.61.1",
+  "source_note": "Existing repository OFL 1.1 fonts, exact local inputs; static weight instantiation, names changed; glyphs retained.",
+  "fonts": [
+    {
+      "file": "dalveter_heading_400.ttf",
+      "source": "manrope.ttf",
+      "source_sha256": "3ae11c49db0455a3cc33e37d380f20fdb8c7f8b41dc07625c177e3d87a9d6ae6",
+      "weight": 400,
+      "glyphs": 742,
+      "unicode_mappings": 678,
+      "bytes": 97448,
+      "sha256": "0acf6c6e2157c45e197e6efdd2d289dba0ed5a3c21c1e62949d98ae78ab18ac1",
+      "license_asset": "manrope-ofl.txt"
+    },
+    {
+      "file": "dalveter_heading_500.ttf",
+      "source": "manrope.ttf",
+      "source_sha256": "3ae11c49db0455a3cc33e37d380f20fdb8c7f8b41dc07625c177e3d87a9d6ae6",
+      "weight": 500,
+      "glyphs": 742,
+      "unicode_mappings": 678,
+      "bytes": 97524,
+      "sha256": "dceeb3869aa135527bb3abd1a61a6551f89bfe9a8f18af406b9f5241c1eaaf44",
+      "license_asset": "manrope-ofl.txt"
+    },
+    {
+      "file": "dalveter_heading_600.ttf",
+      "source": "manrope.ttf",
+      "source_sha256": "3ae11c49db0455a3cc33e37d380f20fdb8c7f8b41dc07625c177e3d87a9d6ae6",
+      "weight": 600,
+      "glyphs": 742,
+      "unicode_mappings": 678,
+      "bytes": 97568,
+      "sha256": "9f9e58339cfcdcad1abf0be9ecb7714781c09da6260cb2bf5932ede8fbc683dd",
+      "license_asset": "manrope-ofl.txt"
+    },
+    {
+      "file": "dalveter_heading_700.ttf",
+      "source": "manrope.ttf",
+      "source_sha256": "3ae11c49db0455a3cc33e37d380f20fdb8c7f8b41dc07625c177e3d87a9d6ae6",
+      "weight": 700,
+      "glyphs": 742,
+      "unicode_mappings": 678,
+      "bytes": 97444,
+      "sha256": "380cde12b95e1053312903c9d4636175b467900d55eea85ab7beb5f91f744259",
+      "license_asset": "manrope-ofl.txt"
+    },
+    {
+      "file": "dalveter_body_400.ttf",
+      "source": "golos_text.ttf",
+      "source_sha256": "7beaf350d662e9304e61f0781d90ff340ed013c04b2e56607a160db444be2a4c",
+      "weight": 400,
+      "glyphs": 642,
+      "unicode_mappings": 566,
+      "bytes": 68444,
+      "sha256": "562e2b2db5b782a1a0801e3c2c3277b0f748667e97d3125461ef0e64b7e26a91",
+      "license_asset": "golos_text_ofl.txt"
+    },
+    {
+      "file": "dalveter_body_500.ttf",
+      "source": "golos_text.ttf",
+      "source_sha256": "7beaf350d662e9304e61f0781d90ff340ed013c04b2e56607a160db444be2a4c",
+      "weight": 500,
+      "glyphs": 642,
+      "unicode_mappings": 566,
+      "bytes": 68396,
+      "sha256": "27c7c412522afa9054a5a703c20f178e6c144fd93f1fb9d7143fe1fec4544768",
+      "license_asset": "golos_text_ofl.txt"
+    },
+    {
+      "file": "dalveter_body_600.ttf",
+      "source": "golos_text.ttf",
+      "source_sha256": "7beaf350d662e9304e61f0781d90ff340ed013c04b2e56607a160db444be2a4c",
+      "weight": 600,
+      "glyphs": 642,
+      "unicode_mappings": 566,
+      "bytes": 68440,
+      "sha256": "18f540c8f96fe2753f09e9a41683a689110f8b92600609a8eb9d5729062eef42",
+      "license_asset": "golos_text_ofl.txt"
+    },
+    {
+      "file": "dalveter_body_700.ttf",
+      "source": "golos_text.ttf",
+      "source_sha256": "7beaf350d662e9304e61f0781d90ff340ed013c04b2e56607a160db444be2a4c",
+      "weight": 700,
+      "glyphs": 642,
+      "unicode_mappings": 566,
+      "bytes": 68308,
+      "sha256": "7b24a7fc7bd57383eab36571006772ba005cbcd6c1a403682be2100bfb894e92",
+      "license_asset": "golos_text_ofl.txt"
+    }
+  ]
+}

@@ -84,7 +84,7 @@ internal val LegacyMapDarkColors = darkColorScheme(
 
 // Brand colors for all non-map screens. Teal complements the lavender accent;
 // amber and red remain distinct, contrast-tested attention and error colors.
-internal val LightColors = lightColorScheme(
+internal val VioletLightColors = lightColorScheme(
     primary = Color(0xFF6850E8),
     onPrimary = Color(0xFFFFFFFF),
     primaryContainer = Color(0xFFE7E0FF),
@@ -123,7 +123,7 @@ internal val LightColors = lightColorScheme(
     onErrorContainer = Color(0xFF410002)
 )
 
-internal val DarkColors = darkColorScheme(
+internal val VioletDarkColors = darkColorScheme(
     primary = Color(0xFFC2B5FF),
     onPrimary = Color(0xFF25194F),
     primaryContainer = Color(0xFF41337D),
@@ -162,6 +162,37 @@ internal val DarkColors = darkColorScheme(
     onErrorContainer = Color(0xFFFFDAD6)
 )
 
+// Quiet, neutral default for the redesigned non-map interface. Retain the
+// original violet brand schemes as a selectable appearance in a later step.
+internal val LightColors = VioletLightColors.copy(
+    primary = Color(0xFF242424), onPrimary = Color(0xFFFFFFFF),
+    primaryContainer = Color(0xFFE7E7E8), onPrimaryContainer = Color(0xFF202020),
+    background = Color(0xFFF7F7F8), onBackground = Color(0xFF171717),
+    surface = Color(0xFFFFFFFF), onSurface = Color(0xFF171717),
+    surfaceVariant = Color(0xFFEEEEEF), onSurfaceVariant = Color(0xFF515151),
+    outline = Color(0xFF6F6F70), outlineVariant = Color(0xFF777778),
+    surfaceContainerLowest = Color(0xFFFFFFFF), surfaceContainerLow = Color(0xFFFCFCFC),
+    surfaceContainer = Color(0xFFF4F4F5), surfaceContainerHigh = Color(0xFFF0F0F1),
+    surfaceContainerHighest = Color(0xFFE8E8EA), surfaceDim = Color(0xFFE8E8EA),
+    surfaceBright = Color(0xFFFFFFFF), inverseSurface = Color(0xFF252526),
+    inverseOnSurface = Color(0xFFF5F5F5), inversePrimary = Color(0xFFF1F1F2),
+    surfaceTint = Color(0xFF242424)
+)
+internal val DarkColors = VioletDarkColors.copy(
+    primary = Color(0xFFF3F3F3), onPrimary = Color(0xFF242424),
+    primaryContainer = Color(0xFF3B3B3D), onPrimaryContainer = Color(0xFFF5F5F5),
+    background = Color(0xFF171717), onBackground = Color(0xFFF5F5F5),
+    surface = Color(0xFF202020), onSurface = Color(0xFFF5F5F5),
+    surfaceVariant = Color(0xFF2D2D2D), onSurfaceVariant = Color(0xFFC4C4C4),
+    outline = Color(0xFF9C9C9E), outlineVariant = Color(0xFF88888A),
+    surfaceContainerLowest = Color(0xFF171717), surfaceContainerLow = Color(0xFF1C1C1C),
+    surfaceContainer = Color(0xFF242424), surfaceContainerHigh = Color(0xFF2D2D2D),
+    surfaceContainerHighest = Color(0xFF373737), surfaceDim = Color(0xFF171717),
+    surfaceBright = Color(0xFF373737), inverseSurface = Color(0xFFF1F1F1),
+    inverseOnSurface = Color(0xFF242424), inversePrimary = Color(0xFF303030),
+    surfaceTint = Color(0xFFF3F3F3)
+)
+
 object DikoraFontFamily {
     val Heading: FontFamily = variableFontFamily(
         R.font.manrope, FontWeight.Normal, FontWeight.Medium, FontWeight.SemiBold, FontWeight.Bold
@@ -185,15 +216,32 @@ private val LegacyMapTypography = Typography().withDalveterFonts()
 
 // Keep the familiar Cyrillic-capable local font families. Increase the smaller
 // roles in sp (not dp) without overriding user font scaling.
-private val ModernBodyFont = variableFontFamily(
-    R.font.golos_text, FontWeight.Normal, FontWeight.Medium, FontWeight.SemiBold, FontWeight.Bold
+private val ModernHeadingFont = FontFamily(
+    Font(R.font.dalveter_heading_400, FontWeight.Normal),
+    Font(R.font.dalveter_heading_500, FontWeight.Medium),
+    Font(R.font.dalveter_heading_600, FontWeight.SemiBold),
+    Font(R.font.dalveter_heading_700, FontWeight.Bold)
+)
+private val ModernBodyFont = FontFamily(
+    Font(R.font.dalveter_body_400, FontWeight.Normal),
+    Font(R.font.dalveter_body_500, FontWeight.Medium),
+    Font(R.font.dalveter_body_600, FontWeight.SemiBold),
+    Font(R.font.dalveter_body_700, FontWeight.Bold)
 )
 
+// Use explicit static weights in the redesigned UI: the variable Manrope file
+// defaults to ExtraLight; hosts that ignore variation settings can make
+// Semibold titles look unexpectedly thin. The map keeps its exact old fonts.
 private val DalveterTypography = LegacyMapTypography.copy(
-    displayLarge = LegacyMapTypography.displayLarge.copy(fontSize = 38.sp, lineHeight = 46.sp),
-    headlineSmall = LegacyMapTypography.headlineSmall.copy(lineHeight = 30.sp),
-    titleLarge = LegacyMapTypography.titleLarge.copy(fontSize = 22.sp, lineHeight = 28.sp),
-    titleSmall = LegacyMapTypography.titleSmall.copy(fontSize = 15.sp, lineHeight = 21.sp),
+    displayLarge = LegacyMapTypography.displayLarge.copy(fontSize = 38.sp, lineHeight = 46.sp, fontFamily = ModernHeadingFont),
+    displayMedium = LegacyMapTypography.displayMedium.copy(fontFamily = ModernHeadingFont),
+    displaySmall = LegacyMapTypography.displaySmall.copy(fontFamily = ModernHeadingFont),
+    headlineLarge = LegacyMapTypography.headlineLarge.copy(fontFamily = ModernHeadingFont),
+    headlineMedium = LegacyMapTypography.headlineMedium.copy(fontFamily = ModernHeadingFont),
+    headlineSmall = LegacyMapTypography.headlineSmall.copy(lineHeight = 30.sp, fontFamily = ModernHeadingFont),
+    titleLarge = LegacyMapTypography.titleLarge.copy(fontSize = 22.sp, lineHeight = 28.sp, fontFamily = ModernHeadingFont),
+    titleMedium = LegacyMapTypography.titleMedium.copy(fontFamily = ModernHeadingFont),
+    titleSmall = LegacyMapTypography.titleSmall.copy(fontSize = 15.sp, lineHeight = 21.sp, fontFamily = ModernHeadingFont),
     bodyLarge = LegacyMapTypography.bodyLarge.copy(fontFamily = ModernBodyFont),
     bodyMedium = LegacyMapTypography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.sp, fontFamily = ModernBodyFont),
     bodySmall = LegacyMapTypography.bodySmall.copy(fontSize = 13.sp, lineHeight = 19.sp, fontFamily = ModernBodyFont),

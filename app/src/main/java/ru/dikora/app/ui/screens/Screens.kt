@@ -1537,8 +1537,11 @@ private fun HomeDashboardBlock(
             val label: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit = {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    // The matching empty leading slot centers the label on the button,
+                    // not in the leftover space next to its decorative chevron.
+                    Spacer(Modifier.size(20.dp))
                     Text(actionLabel, modifier = Modifier.weight(1f), textAlign = TextAlign.Center)
-                    Icon(Icons.AutoMirrored.Rounded.ArrowForward, contentDescription = null, modifier = Modifier.size(18.dp))
+                    ru.dikora.app.ui.theme.DikoraForwardChevron()
                 }
             }
             if (primary) DikoraPrimaryButton(onClick = onAction, modifier = actionModifier,

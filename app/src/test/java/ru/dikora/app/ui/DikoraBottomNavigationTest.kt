@@ -7,12 +7,15 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -63,6 +66,96 @@ class DikoraBottomNavigationTest {
         compose.runOnIdle { assertEquals(visible, clicks) }
     }
 
+    @Test @Config(qualifiers = "w390dp-h844dp-mdpi")
+    fun fiveFullLabelsFitOnOneBaselineAtScreenshotWidth() = verifySingleLineLabels(390, false)
+
+    @Test @Config(qualifiers = "w390dp-h844dp-mdpi")
+    fun fiveFullLabelsFitOnOneBaselineAtScreenshotWidthInDarkTheme() = verifySingleLineLabels(390, true)
+
+    @Test @Config(qualifiers = "w320dp-h640dp-mdpi")
+    fun narrowNormalWidthKeepsAllLabelsOnlyWhenTheyFitOrAllAccessibleIcons() = verifySingleLineLabels(320, true)
+
+    private fun verifySingleLineLabels(width: Int, dark: Boolean) {
+        val selected = mutableStateOf(AppTab.HOME)
+        val clicks = mutableListOf<AppTab>()
+        compose.setContent {
+            CompositionLocalProvider(LocalDensity provides Density(1f, 1f)) {
+                DikoraTheme(darkTheme = dark) {
+                    Box(Modifier.width(width.dp)) {
+                        DikoraBottomNavigation(selectedTab = selected.value,
+                            onSelectTab = { clicks += it; selected.value = it })
+                    }
+                }
+            }
+        }
+        fun readGeometry(): List<androidx.compose.ui.geometry.Rect> {
+            compose.onAllNodes(role and hasClickAction()).assertCountEquals(5)
+            val bounds = labels.map { label -> tab(label).assertIsDisplayed().assertHasClickAction()
+                .assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp).fetchSemanticsNode().boundsInRoot }
+            assertTrue("Five targets must not overlap", bounds.zipWithNext().all { (left, right) -> left.right <= right.left })
+            bounds.forEach {
+                assertEquals("Equal target height", bounds.first().height, it.height, 1f)
+                assertEquals("Equal target width", bounds.first().width, it.width, 1f)
+            }
+            val iconBounds = labels.indices.map { index ->
+                compose.onNodeWithTag("dv_nav_icon_$index", useUnmergedTree = true).assertIsDisplayed()
+                    .fetchSemanticsNode().boundsInRoot
+            }
+            iconBounds.forEachIndexed { index, icon ->
+                assertEquals("Icon is centered in its touch cell", bounds[index].center.x, icon.center.x, 1f)
+                assertEquals("All icon centers share one height", iconBounds.first().center.y, icon.center.y, 1f)
+            }
+            val steps = iconBounds.zipWithNext().map { (left, right) -> right.center.x - left.center.x }
+            steps.forEach { assertEquals("Equidistant icons", steps.first(), it, 1f) }
+            val visibleLabels = labels.count { compose.onAllNodes(role and hasText(it)).fetchSemanticsNodes().isNotEmpty() }
+            if (width == 320 && visibleLabels == 0) {
+                // The measured fallback must be consistent: no partial names or missing destinations.
+                labels.forEach { label -> compose.onNode(role and hasContentDescription(label)).assertIsDisplayed() }
+                return bounds
+            }
+            assertEquals("All five full labels required at 390dp (and when labels fit at 320dp)", 5, visibleLabels)
+            val textGeometry = labels.map { label ->
+                // The merged name alone used to pass even when the visible word split into two lines.
+                val textNodeMatcher = hasText(label) and SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult)
+                compose.onAllNodes(textNodeMatcher, useUnmergedTree = true).assertCountEquals(1)
+                val textNode = compose.onNode(textNodeMatcher, useUnmergedTree = true).assertIsDisplayed()
+                val layouts = mutableListOf<TextLayoutResult>()
+                textNode.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { get ->
+                    assertTrue("Actual label layout required: $label", get(layouts))
+                }
+                val layout = layouts.single()
+                assertEquals("Exact label", label, layout.layoutInput.text.text)
+                assertEquals("Label wrapped: $label", 1, layout.lineCount)
+                assertFalse("Label ellipsized: $label", layout.isLineEllipsized(0))
+                assertFalse("Label overflow: $label", layout.hasVisualOverflow)
+                assertEquals("Label has hidden characters: $label", label.length, layout.getLineEnd(0, visibleEnd = true))
+                val position = textNode.fetchSemanticsNode().positionInRoot
+                Triple(position.x + layout.getLineLeft(0), position.x + layout.getLineRight(0), position.y + layout.firstBaseline)
+            }
+            textGeometry.forEachIndexed { index, (left, right, baseline) ->
+                assertEquals("Common label baseline", textGeometry.first().third, baseline, 1f)
+                assertEquals("Label centered under its icon", iconBounds[index].center.x, (left + right) / 2f, 1.5f)
+            }
+            assertTrue("Every adjacent pair must have at least 4dp visible gap", textGeometry.zipWithNext().all { (left, right) -> right.first - left.second >= 4f })
+            assertTrue("First label fits left edge", textGeometry.first().first >= bounds.first().left)
+            assertTrue("Last label fits right edge", textGeometry.last().second <= bounds.last().right)
+            return bounds
+        }
+        val initial = readGeometry()
+        for (i in labels.indices) {
+            tab(labels[i]).performClick().assertIsSelected()
+            compose.onAllNodes(role and SemanticsMatcher.expectValue(SemanticsProperties.Selected, true)).assertCountEquals(1)
+        }
+        // Bold selection must not move any neighbouring target or reflow the widest label.
+        tab("Инструменты").performClick().assertIsSelected()
+        val selectedTools = readGeometry()
+        initial.zip(selectedTools).forEach { (before, after) ->
+            assertEquals("Target x stable across selection", before.left, after.left, 1f)
+            assertEquals("Target width stable across selection", before.width, after.width, 1f)
+        }
+        compose.runOnIdle { assertEquals(visible + AppTab.TOOLS, clicks) }
+    }
+
     @Test fun hiddenJournalAndProfileProjectToTheirVisibleParents() {
         val selected = mutableStateOf(AppTab.DIARY)
         compose.setContent {
@@ -98,7 +191,9 @@ class DikoraBottomNavigationTest {
         for (label in labels) {
             // The navigation container adds padding; 240dp can require horizontal scrolling.
             // Every destination must be explicitly reachable with its minimum layout target.
-            tab(label).performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(48.dp).assertWidthIsAtLeast(48.dp)
+            compose.onNode(role and hasContentDescription(label)).performScrollTo().assertIsDisplayed()
+                .assertHeightIsAtLeast(48.dp).assertWidthIsAtLeast(48.dp)
+            compose.onNode(role and hasText(label)).assertDoesNotExist()
         }
         tab("Главная").performScrollTo().assertIsSelected()
         tab("Карта").performScrollTo().performClick()

@@ -7,22 +7,36 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import ru.dikora.app.ui.theme.DarkColors
 import ru.dikora.app.ui.theme.LightColors
+import ru.dikora.app.ui.theme.VioletLightColors
+import ru.dikora.app.ui.theme.VioletDarkColors
 
 class DikoraModernPaletteTest {
     @Test
-    fun approvedBrandColorsAreUsedByTheActualColorSchemes() {
-        assertEquals(Color(0xFFF7F7FC), LightColors.background)
+    fun previousVioletBrandColorsRemainAvailable() {
+        assertEquals(Color(0xFFF7F7FC), VioletLightColors.background)
+        assertEquals(Color.White, VioletLightColors.surface)
+        assertEquals(Color(0xFF6850E8), VioletLightColors.primary)
+        assertEquals(Color(0xFF10192B), VioletDarkColors.background)
+        assertEquals(Color(0xFF1A2A43), VioletDarkColors.surface)
+        assertEquals(Color(0xFFC2B5FF), VioletDarkColors.primary)
+    }
+
+    @Test
+    fun approvedNeutralDefaultUsesActualColorSchemes() {
+        assertEquals(Color(0xFFF7F7F8), LightColors.background)
         assertEquals(Color.White, LightColors.surface)
-        assertEquals(Color(0xFF6850E8), LightColors.primary)
-        assertEquals(Color(0xFF10192B), DarkColors.background)
-        assertEquals(Color(0xFF1A2A43), DarkColors.surface)
-        assertEquals(Color(0xFFC2B5FF), DarkColors.primary)
+        assertEquals(Color(0xFF242424), LightColors.primary)
+        assertEquals(Color(0xFF171717), DarkColors.background)
+        assertEquals(Color(0xFF202020), DarkColors.surface)
+        assertEquals(Color(0xFFF3F3F3), DarkColors.primary)
     }
 
     @Test
     fun lightAndDarkSurfaceRolesMeetAaContrast() {
         checkSurfaces("light", LightColors)
         checkSurfaces("dark", DarkColors)
+        checkSurfaces("violet-light", VioletLightColors)
+        checkSurfaces("violet-dark", VioletDarkColors)
     }
 
     private fun checkSurfaces(name: String, scheme: ColorScheme) {
