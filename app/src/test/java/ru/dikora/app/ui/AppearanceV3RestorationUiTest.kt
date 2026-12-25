@@ -104,18 +104,57 @@ class AppearanceV3RestorationUiTest {
             restored.emulateSavedInstanceStateRestore()
             await(hasTestTag("appearance-confirm")).assertIsDisplayed()
             assertStored(old, V2, 0)
-            node("appearance-confirm").assertIsEnabled().performClick()
+            // Verify the exact restored confirmation, not a stale preview or stale callback.
+            val confirmBody = hasTestTag("appearance-confirm-body")
+            listOf("Основа: Фиолетовый DALVETER", "Акцент: #A1B2C3", "Значки: Скруглённые",
+                "Стекло: Матовое стекло, 37%", "Карточки: Более округлые", "Плотность: Компактная",
+                "Цвет навигации: #B65C20", "Анимации: Меньше движения").forEach { label ->
+                compose.onNode(hasText(label) and hasAnyAncestor(confirmBody)).performScrollTo().assertIsDisplayed()
+            }
+            assertStored(old, V2, 0)
+            // Match the previously passing real-root integration's physical confirmation touch.
+            node("appearance-confirm").assertIsDisplayed().assertIsEnabled().performTouchInput { click(center) }
             val backReady = hasTestTag("appearance-back") and isEnabled()
             val applyDisabled = hasTestTag("appearance-apply") and SemanticsMatcher.keyIsDefined(SemanticsProperties.Disabled)
-            compose.waitUntil(20_000) {
-                AppearancePreferences.read(context) == desired && prefs.getString(key, null) == V3 &&
-                    changes.toList() == listOf(key) && compose.onAllNodes(backReady).fetchSemanticsNodes().size == 1 &&
-                    compose.onAllNodes(applyDisabled).fetchSemanticsNodes().size == 1
+            var diagnostic = "RESTORE_DIAG rawMatch=0 decodedMatch=0 keyEvents=0 keyMatch=0 backReady=0 applyDisabled=0 confirmCount=0"
+            try {
+                compose.waitUntil(20_000) {
+                    // Read every field even when an earlier condition fails. The marker contains
+                    // only booleans and bounded counts, never preference values or other data.
+                    val rawMatch = prefs.getString(key, null) == V3
+                    val decodedMatch = AppearancePreferences.read(context) == desired
+                    val events = changes.toList()
+                    val keyMatch = events == listOf(key)
+                    val backCount = compose.onAllNodes(backReady).fetchSemanticsNodes().size
+                    val applyCount = compose.onAllNodes(applyDisabled).fetchSemanticsNodes().size
+                    val confirmCount = compose.onAllNodes(hasTestTag("appearance-confirm")).fetchSemanticsNodes().size
+                    fun bit(value: Boolean) = if (value) 1 else 0
+                    diagnostic = "RESTORE_DIAG rawMatch=${bit(rawMatch)} decodedMatch=${bit(decodedMatch)} " +
+                        "keyEvents=${events.size.coerceAtMost(99)} keyMatch=${bit(keyMatch)} " +
+                        "backReady=${backCount.coerceAtMost(99)} applyDisabled=${applyCount.coerceAtMost(99)} " +
+                        "confirmCount=${confirmCount.coerceAtMost(99)}"
+                    rawMatch && decodedMatch && keyMatch && backCount == 1 && applyCount == 1 && confirmCount == 0
+                }
+            } catch (timeout: ComposeTimeoutException) {
+                throw AssertionError(diagnostic).apply { initCause(timeout) }
             }
             assertStored(desired, V3, 1)
+            node("appearance-confirm").assertDoesNotExist()
             restored.emulateSavedInstanceStateRestore()
             await(hasTestTag("dalveter-appearance")).assertExists()
             node("appearance-confirm").assertDoesNotExist()
+            assertLegacySelections()
+            assertExpandedSelections(expectedNav = "#B65C20")
+            node("appearance-apply").performScrollTo().assertIsNotEnabled()
+            assertStored(desired, V3, 1)
+            // Independently leave and reopen through the real profile route; this must read the
+            // same confirmed current value with no additional preference change.
+            node("appearance-back").performScrollTo().assertIsDisplayed().assertIsEnabled()
+                .performTouchInput { click(center) }
+            node("dalveter-appearance").assertDoesNotExist()
+            await(hasText("Оформление") and hasClickAction()).performScrollTo().assertIsDisplayed().assertIsEnabled()
+                .performTouchInput { click(center) }
+            await(hasTestTag("dalveter-appearance")).assertExists()
             assertLegacySelections()
             assertExpandedSelections(expectedNav = "#B65C20")
             node("appearance-apply").performScrollTo().assertIsNotEnabled()

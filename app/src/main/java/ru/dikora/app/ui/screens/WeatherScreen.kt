@@ -1188,10 +1188,12 @@ internal fun WeatherTemperatureChart(points: List<ru.dikora.app.data.weather.Wea
                     drawPath(path, color = color, style = Stroke(width = 3.dp.toPx(), cap = StrokeCap.Round))
                 }
             }
-            FlowRow(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.SpaceBetween,
-                verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text("мин ${"%.1f".format(minTemp)}°C", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Text("макс ${"%.1f".format(maxTemp)}°C", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            // Give each range label the entire card width, including at 200% font scale.
+            Column(Modifier.fillMaxWidth().padding(top = 4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text("мин ${"%.1f".format(minTemp)}°C", modifier = Modifier.fillMaxWidth(),
+                    style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("макс ${"%.1f".format(maxTemp)}°C", modifier = Modifier.fillMaxWidth(),
+                    style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Text("График по данным источника; пропуски не восполняются.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }

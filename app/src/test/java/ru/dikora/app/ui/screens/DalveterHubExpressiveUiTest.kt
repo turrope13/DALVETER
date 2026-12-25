@@ -224,7 +224,16 @@ class DalveterHubExpressiveUiTest {
         }
         val layout = layouts.single()
         assertEquals(text, layout.layoutInput.text.text)
-        assertFalse("Text must not be clipped: $text", layout.hasVisualOverflow)
+        val lastLine = layout.lineCount - 1
+        val diagnostic = "DV_HUB_LAYOUT widthPx=${layout.size.width} heightPx=${layout.size.height} " +
+            "paragraphWidthPx=${layout.multiParagraph.width} paragraphHeightPx=${layout.multiParagraph.height} " +
+            "overflowWidth=${layout.didOverflowWidth} overflowHeight=${layout.didOverflowHeight} " +
+            "lines=${layout.lineCount} lastEnd=${if (lastLine >= 0) layout.getLineEnd(lastLine, visibleEnd = true) else -1} " +
+            "expectedEnd=${text.length} ellipsized=${lastLine >= 0 && layout.isLineEllipsized(lastLine)} " +
+            "leftPx=${if (lastLine >= 0) layout.getLineLeft(lastLine) else -1f} " +
+            "rightPx=${if (lastLine >= 0) layout.getLineRight(lastLine) else -1f} " +
+            "bottomPx=${if (lastLine >= 0) layout.getLineBottom(lastLine) else -1f}"
+        assertFalse(diagnostic, layout.hasVisualOverflow)
         if (requireSingleLine) assertEquals("Headline/segment must fit on one line: $text", 1, layout.lineCount)
         assertEquals("Full text must remain rendered", text.length, layout.getLineEnd(layout.lineCount - 1, visibleEnd = true))
     }

@@ -118,6 +118,19 @@ class WeatherVisualPanelsUiTest {
         node.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { action -> assertTrue(action(layouts)) }
         val layout = layouts.single()
         assertEquals(2f, layout.layoutInput.density.fontScale, 0f)
-        assertTrue("Text must remain readable: $text", !layout.hasVisualOverflow)
+        val lines = layout.lineCount
+        val end = if (lines > 0) layout.getLineEnd(lines - 1, visibleEnd = true) else -1
+        val ellipsized = (0 until lines).any(layout::isLineEllipsized)
+        val left = (0 until lines).minOfOrNull(layout::getLineLeft) ?: 0f
+        val right = (0 until lines).maxOfOrNull(layout::getLineRight) ?: 0f
+        val bottom = if (lines > 0) layout.getLineBottom(lines - 1) else 0f
+        val diagnostic = "DV_WEATHER_LAYOUT widthPx=${layout.size.width} heightPx=${layout.size.height} " +
+            "paragraphWidthPx=${layout.multiParagraph.width} paragraphHeightPx=${layout.multiParagraph.height} " +
+            "overflowWidth=${layout.didOverflowWidth} overflowHeight=${layout.didOverflowHeight} " +
+            "lines=$lines lastEnd=$end expectedEnd=${text.length} ellipsized=$ellipsized " +
+            "leftPx=$left rightPx=$right bottomPx=$bottom"
+        assertTrue(diagnostic, !layout.hasVisualOverflow)
+        assertTrue(diagnostic, lines > 0 && !layout.multiParagraph.didExceedMaxLines && !ellipsized)
+        assertEquals(diagnostic, text.length, end)
     }
 }

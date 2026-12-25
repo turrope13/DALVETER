@@ -61,16 +61,20 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.Constraints
+import kotlin.math.ceil
 import ru.dikora.app.R
 import ru.dikora.app.ui.theme.DalveterAssetIcon
 import ru.dikora.app.ui.theme.DalveterIconKey
@@ -137,6 +141,15 @@ fun DalveterHubScreen(
                 minimumCellDp = 148f,
                 gapDp = gridGap.value,
             )
+            val density = LocalDensity.current
+            val fullWidthPx = with(density) { maxWidth.roundToPx() }
+            val gapPx = with(density) { gridGap.roundToPx() }
+            val tilePaddingPx = with(density) { (if (compact) 12.dp else 14.dp).roundToPx() }
+            // Weight-based peer cells may differ by one raster pixel. Measure the
+            // conservative narrower cell; the actual text still wraps to its own width.
+            val peerWidthPx = ((fullWidthPx - gapPx * (columns - 1)) / columns).coerceAtLeast(1)
+            val singleTextWidthPx = (fullWidthPx - 2 * tilePaddingPx).coerceAtLeast(1)
+            val peerTextWidthPx = (peerWidthPx - 2 * tilePaddingPx).coerceAtLeast(1)
             // Preserve the full heading at 320 dp and doubled text without capping
             // system font scale. Longer arbitrary titles may still wrap naturally.
             val titleStyle = when {
@@ -149,18 +162,19 @@ fun DalveterHubScreen(
                 verticalArrangement = Arrangement.spacedBy(sectionGap),
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(DikoraTokens.spaceTight)) {
-                    Text(
+                    DalveterHubCompleteText(
                         text = title,
                         modifier = Modifier.semantics { heading() },
-                        style = titleStyle,
-                        fontWeight = FontWeight.Bold,
+                        style = titleStyle.copy(fontWeight = FontWeight.Bold),
                         color = MaterialTheme.colorScheme.onBackground,
+                        widthPx = fullWidthPx,
                     )
                     subtitle?.takeIf { it.isNotBlank() }?.let {
-                        Text(
+                        DalveterHubCompleteText(
                             text = it,
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            widthPx = fullWidthPx,
                         )
                     }
                 }
@@ -170,12 +184,12 @@ fun DalveterHubScreen(
                 visibleSections.forEachIndexed { sectionIndex, section ->
                     Column(verticalArrangement = Arrangement.spacedBy(gridGap)) {
                         if (section.title.isNotBlank()) {
-                            Text(
+                            DalveterHubCompleteText(
                                 text = section.title,
                                 modifier = Modifier.semantics { heading() },
-                                style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.Bold,
+                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                                 color = MaterialTheme.colorScheme.onBackground,
+                                widthPx = fullWidthPx,
                             )
                         }
                         section.actions.chunked(columns).forEachIndexed { rowIndex, row ->
@@ -185,6 +199,7 @@ fun DalveterHubScreen(
                                     action = row.single(),
                                     tag = "dalveter-hub-section-$sectionIndex-action-$firstIndex",
                                     modifier = Modifier.fillMaxWidth(),
+                                    textWidthPx = singleTextWidthPx,
                                 )
                             } else {
                                 // The tallest wrapped tile determines the row height; neither text
@@ -198,6 +213,7 @@ fun DalveterHubScreen(
                                             action = action,
                                             tag = "dalveter-hub-section-$sectionIndex-action-" + (firstIndex + columnIndex),
                                             modifier = Modifier.weight(1f).fillMaxHeight(),
+                                            textWidthPx = peerTextWidthPx,
                                         )
                                     }
                                 }
@@ -214,6 +230,7 @@ fun DalveterHubScreen(
 private fun DalveterHubTile(
     action: DalveterHubAction,
     tag: String,
+    textWidthPx: Int,
     modifier: Modifier = Modifier,
 ) {
     val colors = MaterialTheme.colorScheme
@@ -296,23 +313,46 @@ private fun DalveterHubTile(
             }
         }
         Column(verticalArrangement = Arrangement.spacedBy(DikoraTokens.spaceTight)) {
-            Text(
+            DalveterHubCompleteText(
                 text = action.label,
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold,
+                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
                 color = colors.onSurface,
+                widthPx = textWidthPx,
             )
             action.subtitle?.takeIf { it.isNotBlank() }?.let {
-                Text(
+                DalveterHubCompleteText(
                     text = it,
                     style = MaterialTheme.typography.bodyMedium,
                     color = colors.onSurfaceVariant,
+                    widthPx = textWidthPx,
                 )
             }
         }
     }
 }
 
+
+/** Measure actual paragraph and line extents, not a rounded intrinsic size.
+ * Supply an explicit full-width Text and a minimum (never fixed) height with a
+ * small raster reserve, matching the proven navigation label strategy. This
+ * keeps wrapped peer cards intrinsically aligned without clipping final lines. */
+@Composable
+private fun DalveterHubCompleteText(
+    text: String,
+    style: TextStyle,
+    color: Color,
+    widthPx: Int,
+    modifier: Modifier = Modifier,
+) {
+    val density = LocalDensity.current
+    val measurer = rememberTextMeasurer()
+    val measured = measurer.measure(AnnotatedString(text), style = style,
+        constraints = Constraints(maxWidth = widthPx.coerceAtLeast(1)))
+    val lastLineBottom = if (measured.lineCount > 0) measured.getLineBottom(measured.lineCount - 1) else 0f
+    val contentHeightPx = ceil(maxOf(measured.size.height.toFloat(), measured.multiParagraph.height, lastLineBottom)).toInt()
+    val minimumHeight = with(density) { contentHeightPx.toDp() + 2.dp }
+    Text(text = text, modifier = modifier.fillMaxWidth().heightIn(min = minimumHeight), style = style, color = color)
+}
 
 /** Never approximate a specialized nature or other unverified custom glyph. */
 private fun dalveterHubIconKey(icon: ImageVector): DalveterIconKey? = when (icon) {
@@ -383,6 +423,8 @@ private fun DalveterOutingSegmentSelector(
         val requiredWidth = minimumWidths.fold(0.dp) { total, width -> total + width } +
             (DikoraTokens.spaceTight.value * (minimumWidths.size - 1)).dp
         val horizontal = horizontalEligible && requiredWidth <= maxWidth
+        val horizontalPaddingPx = with(density) { DikoraTokens.spaceSmall.roundToPx() }
+        val stackedTextWidthPx = (with(density) { maxWidth.roundToPx() } - 2 * horizontalPaddingPx).coerceAtLeast(1)
         if (horizontal) {
             Row(
                 modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min).selectableGroup(),
@@ -394,6 +436,7 @@ private fun DalveterOutingSegmentSelector(
                         selected = selected == segment,
                         onClick = { onSelect(segment) },
                         modifier = Modifier.weight(minimumWidths[index].value).fillMaxHeight(),
+                        textWidthPx = (with(density) { minimumWidths[index].roundToPx() } - 2 * horizontalPaddingPx).coerceAtLeast(1),
                     )
                 }
             }
@@ -408,6 +451,7 @@ private fun DalveterOutingSegmentSelector(
                         selected = selected == segment,
                         onClick = { onSelect(segment) },
                         modifier = Modifier.fillMaxWidth(),
+                        textWidthPx = stackedTextWidthPx,
                     )
                 }
             }
@@ -420,6 +464,7 @@ private fun DalveterOutingSegmentButton(
     segment: DalveterOutingSegment,
     selected: Boolean,
     onClick: () -> Unit,
+    textWidthPx: Int,
     modifier: Modifier = Modifier,
 ) {
     val colors = MaterialTheme.colorScheme
@@ -436,12 +481,11 @@ private fun DalveterOutingSegmentButton(
             .padding(horizontal = DikoraTokens.spaceSmall, vertical = DikoraTokens.spaceSmall),
         contentAlignment = Alignment.Center,
     ) {
-        Text(
+        DalveterHubCompleteText(
             text = segment.label,
-            style = MaterialTheme.typography.labelLarge,
-            fontWeight = FontWeight.SemiBold,
+            style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center),
             color = if (selected) colors.onPrimary else colors.onSurface,
-            textAlign = TextAlign.Center,
+            widthPx = textWidthPx,
         )
     }
 }
