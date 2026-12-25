@@ -1515,6 +1515,7 @@ private fun HomeDashboardBlock(
         shape = DikoraTokens.cardRadiusLarge,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
     ) {
         Column(
             modifier = Modifier.fillMaxWidth().heightIn(min = 212.dp).padding(14.dp),
@@ -1541,7 +1542,7 @@ private fun HomeDashboardBlock(
                     horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     // The matching empty leading slot centers the label on the button,
                     // not in the leftover space next to its decorative chevron.
-                    Spacer(Modifier.size(20.dp))
+                    Spacer(Modifier.size(ru.dikora.app.ui.theme.DikoraForwardChevronBadgeSize))
                     Text(actionLabel, modifier = Modifier.weight(1f), textAlign = TextAlign.Center)
                     ru.dikora.app.ui.theme.DikoraForwardChevron()
                 }
@@ -2583,7 +2584,7 @@ fun ProfileScreen(
         )
     }
     androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
-        val narrowLargeText = maxWidth.value < 360f &&
+        val narrowLargeText = maxWidth.value <= 400f &&
             androidx.compose.ui.platform.LocalDensity.current.fontScale >= 1.3f
         val profileShortcut: @Composable (String, String, androidx.compose.ui.graphics.vector.ImageVector, () -> Unit) -> Unit =
             { title, subtitle, icon, onClick ->
@@ -2597,7 +2598,56 @@ fun ProfileScreen(
                             Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
-                } else FeatureRow(title, subtitle, icon, onClick)
+                } else {
+                    val colors = MaterialTheme.colorScheme
+                    Card(
+                        onClick = onClick,
+                        modifier = Modifier.heightIn(min = ru.dikora.app.ui.theme.dikoraControlHeightDp(
+                            androidx.compose.ui.platform.LocalDensity.current.fontScale).dp),
+                        shape = DikoraTokens.cardRadius,
+                        colors = CardDefaults.cardColors(containerColor = colors.surface),
+                        border = BorderStroke(1.dp, colors.outline),
+                        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+                    ) {
+                        Row(
+                            Modifier.fillMaxWidth().padding(DikoraTokens.spaceMedium),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Box(
+                                Modifier.size(44.dp).background(colors.primaryContainer, DikoraTokens.controlRadius),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                val key = when (icon) {
+                                    Icons.Rounded.Person -> DalveterIconKey.PROFILE
+                                    Icons.Rounded.Settings -> DalveterIconKey.SETTINGS
+                                    Icons.Rounded.Security -> DalveterIconKey.SAFETY
+                                    Icons.Rounded.CloudOff -> DalveterIconKey.OFFLINE
+                                    Icons.AutoMirrored.Rounded.MenuBook -> DalveterIconKey.BOOK
+                                    else -> null
+                                }
+                                if (key != null) {
+                                    DalveterStyledIcon(key = key, contentDescription = null,
+                                        modifier = Modifier.size(DikoraTokens.iconMedium), tint = colors.onPrimaryContainer)
+                                } else {
+                                    Icon(icon, contentDescription = null, modifier = Modifier.size(DikoraTokens.iconMedium),
+                                        tint = colors.onPrimaryContainer)
+                                }
+                            }
+                            Column(
+                                Modifier.padding(start = 12.dp).weight(1f),
+                                verticalArrangement = Arrangement.spacedBy(DikoraTokens.spaceTight),
+                            ) {
+                                Text(title, style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = FontWeight.SemiBold, color = colors.onSurface)
+                                Text(subtitle, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+                            }
+                            // The shared circular badge is decorative; both alignment anchors are 44dp.
+                            Box(Modifier.size(44.dp), contentAlignment = Alignment.Center) {
+                                ru.dikora.app.ui.theme.DikoraForwardChevron(tint = colors.onSurfaceVariant)
+                            }
+                        }
+                    }
+                }
             }
         Column(
             Modifier.widthIn(max = 640.dp).fillMaxSize().verticalScroll(rememberScrollState())

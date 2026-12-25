@@ -1,21 +1,27 @@
 package ru.dikora.app.ui
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertWidthIsAtLeast
+import androidx.compose.ui.test.assertWidthIsEqualTo
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
@@ -72,24 +78,34 @@ class ProfileScreenTest {
 
     @Test
     @Config(qualifiers = "w320dp-h760dp-port-mdpi")
-    fun compactProfileKeepsLongWordsAndEveryPrimaryTargetReachableAtDoubleFont() {
+    fun compactProfileKeepsLongWordsAndEveryPrimaryTargetReachableAtDoubleFont() = verifyCompactProfile(320)
+
+    @Test
+    @Config(qualifiers = "w360dp-h760dp-port-mdpi")
+    fun profileAt360KeepsLongWordsAndEveryPrimaryTargetReachableAtDoubleFont() = verifyCompactProfile(360)
+
+    private fun verifyCompactProfile(width: Int) {
         val opened = mutableListOf<String>()
         var themeChanges = 0
         compose.setContent {
             var dark by remember { mutableStateOf(false) }
             CompositionLocalProvider(LocalDensity provides Density(1f, 2f)) {
                 DikoraTheme(darkTheme = dark) {
-                    ProfileScreen(
-                        darkTheme = dark,
-                        onDarkThemeChange = { dark = it; themeChanges++ },
-                        onOpenCommunity = { opened.add("profile") },
-                        onOpenControlCenter = { opened.add("settings") },
-                        onOpenOfflineCenter = { opened.add("offline") },
-                        onOpenBackupCenter = { opened.add("backup") },
-                    )
+                    Box(Modifier.width(width.dp).testTag("profile-compact-viewport")) {
+                        ProfileScreen(
+                            darkTheme = dark,
+                            onDarkThemeChange = { dark = it; themeChanges++ },
+                            onOpenCommunity = { opened.add("profile") },
+                            onOpenControlCenter = { opened.add("settings") },
+                            onOpenOfflineCenter = { opened.add("offline") },
+                            onOpenBackupCenter = { opened.add("backup") },
+                            onOpenAppearance = { opened.add("appearance") },
+                        )
+                    }
                 }
             }
         }
+        compose.onNodeWithTag("profile-compact-viewport").assertWidthIsEqualTo(width.dp)
         fun layoutOf(label: String): TextLayoutResult {
             val result = mutableListOf<TextLayoutResult>()
             compose.onNodeWithText(label, useUnmergedTree = true).performScrollTo()
@@ -109,13 +125,13 @@ class ProfileScreenTest {
         val theme = compose.onNodeWithText("Тёмная тема").performScrollTo()
             .assertHeightIsAtLeast(80.dp).assertWidthIsAtLeast(48.dp)
         theme.assertIsOff().performClick().assertIsOn()
-        listOf("Мой профиль", "Центр управления", "Офлайн-центр", "Резервное копирование").forEach { label ->
+        listOf("Мой профиль", "Центр управления", "Офлайн-центр", "Резервное копирование", "Оформление").forEach { label ->
             compose.onNodeWithText(label).performScrollTo().assertIsDisplayed()
                 .assertHeightIsAtLeast(48.dp).assertWidthIsAtLeast(48.dp).performClick()
         }
         compose.runOnIdle {
             assertEquals(1, themeChanges)
-            assertEquals(listOf("profile", "settings", "offline", "backup"), opened)
+            assertEquals(listOf("profile", "settings", "offline", "backup", "appearance"), opened)
         }
     }
 

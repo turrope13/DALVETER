@@ -57,6 +57,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
@@ -199,6 +200,7 @@ private fun DalveterHubTile(
     Column(
         modifier = modifier
             .heightIn(min = DikoraTokens.touchTarget)
+            .shadow(1.dp, shape = shape, clip = false)
             .clip(shape)
             .background(colors.surface)
             .border(1.dp, colors.outlineVariant, shape)
