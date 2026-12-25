@@ -30,7 +30,13 @@ class DalveterRedesignCaptureTest {
     private fun render(dark: Boolean, suffix: String) {
         val store = LocalStore(compose.activity.applicationContext)
         val tabRole = SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Tab)
-        val homeTab = tabRole and (hasText("Главная") or hasContentDescription("Главная"))
+        // Identify the actual bottom bar, not the always-composed closed navigation drawer.
+        fun bottomTab(label: String): SemanticsMatcher {
+            val sibling = if (label == "Ещё") "Главная" else "Ещё"
+            return tabRole and (hasText(label) or hasContentDescription(label)) and
+                hasAnySibling(hasText(sibling) or hasContentDescription(sibling))
+        }
+        val homeTab = bottomTab("Главная")
         compose.waitUntil(20_000) {
             compose.onAllNodes(homeTab).fetchSemanticsNodes().isNotEmpty() ||
                 compose.onAllNodesWithText("Продолжить как гость").fetchSemanticsNodes().isNotEmpty()
@@ -39,8 +45,9 @@ class DalveterRedesignCaptureTest {
             compose.onNodeWithText("Продолжить как гость").performScrollTo().performClick()
         }
         compose.waitUntil(20_000) { compose.onAllNodes(homeTab).fetchSemanticsNodes().size == 1 }
+        compose.onNode(homeTab).assertIsDisplayed().assertHasClickAction().assertIsSelected()
         if (store.isDarkTheme != dark) {
-            val moreTab = tabRole and (hasText("Ещё") or hasContentDescription("Ещё"))
+            val moreTab = bottomTab("Ещё")
             compose.onNode(moreTab).performClick()
             val moreHub = hasTestTag("dalveter-hub-more")
             compose.waitUntil(15_000) { compose.onAllNodes(moreHub).fetchSemanticsNodes().size == 1 }
@@ -59,7 +66,7 @@ class DalveterRedesignCaptureTest {
                 Triple("Ещё", "more", "dalveter-hub-more")
             )
             for ((label, slug, tag) in destinations) {
-                val matcher = tabRole and (hasText(label) or hasContentDescription(label))
+                val matcher = bottomTab(label)
                 compose.waitUntil(20_000) { compose.onAllNodes(matcher).fetchSemanticsNodes().size == 1 }
                 compose.onNode(matcher).assertIsDisplayed().assertHasClickAction().performClick()
                 compose.onNode(matcher).assertIsSelected()

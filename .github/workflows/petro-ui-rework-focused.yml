@@ -15,7 +15,7 @@ jobs:
       github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
       github.ref == 'refs/heads/petro/ui-rework-20261225' &&
       github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
-      github.event.before == '7c56e3245d4c3eddf6adec2e9ee7e4dfff8c6c6c' && github.event.after == github.sha &&
+      github.event.before == 'c8e444c989d5ada3ad7ed28ade7eeb94345a0f29' && github.event.after == github.sha &&
       github.event.head_commit.id == github.sha && github.event.forced == false &&
       github.event.deleted == false && github.event.created == false &&
       startsWith(github.event.head_commit.message, '[qa-ui-rework-focused]')
@@ -24,7 +24,8 @@ jobs:
     env:
       BASE: c70e7849f4b128fec20eae84b1bf3c39779ce222
       SOURCE: 5896390d10b77b84eea28404705dcb0dc815a454
-      PREVIOUS_GATE: 7c56e3245d4c3eddf6adec2e9ee7e4dfff8c6c6c
+      PREVIOUS_GATE: c8e444c989d5ada3ad7ed28ade7eeb94345a0f29
+      INITIAL_GATE: 7c56e3245d4c3eddf6adec2e9ee7e4dfff8c6c6c
       SOURCE_TREE: 7dd143ce30b712f1888aabee2012c6e1d5f10007
       DALVETER_CI_MAVEN_MIRROR: '1'
     steps:
@@ -32,7 +33,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ github.sha }}
-          fetch-depth: 4
+          fetch-depth: 5
           persist-credentials: false
           submodules: false
           lfs: false
@@ -42,11 +43,16 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $PREVIOUS_GATE"
-          test "$(git rev-list --parents -n1 "$PREVIOUS_GATE")" = "$PREVIOUS_GATE $SOURCE"
+          test "$(git rev-list --parents -n1 "$PREVIOUS_GATE")" = "$PREVIOUS_GATE $INITIAL_GATE"
+          test "$(git rev-list --parents -n1 "$INITIAL_GATE")" = "$INITIAL_GATE $SOURCE"
           test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
           test "$(git rev-list --parents -n1 "$SOURCE")" = "$SOURCE $BASE"
           test -z "$(git status --porcelain)"
-          test "$(git diff --name-only "$SOURCE" HEAD)" = '.github/workflows/petro-ui-rework-focused.yml'
+          expected="$(printf '%s\n' '.github/workflows/petro-ui-rework-focused.yml' 'app/src/test/java/ru/dikora/app/ui/DalveterRedesignCaptureTest.kt' 'app/src/test/java/ru/dikora/app/ui/HomeThreeBlocksUiTest.kt')"
+          test "$(git diff --name-only "$SOURCE" HEAD)" = "$expected"
+          test "$(git diff --name-only "$PREVIOUS_GATE" HEAD)" = "$expected"
+          test "$(sha256sum 'app/src/test/java/ru/dikora/app/ui/DalveterRedesignCaptureTest.kt' | cut -d' ' -f1)" = 'db50fbc0d0a5f8343263968e12fc834aae954bd32555ca231c6ac06fc2bf3b4f'
+          test "$(sha256sum 'app/src/test/java/ru/dikora/app/ui/HomeThreeBlocksUiTest.kt' | cut -d' ' -f1)" = 'c420d67ef83811f6382cb90576d2b6063aab29ce9ee8408eeafe1418a02957e4'
           git diff --exit-code "$BASE" HEAD -- app/src/main/java/ru/dikora/app/data app/src/main/java/ru/dikora/app/ui/map app/src/main/java/ru/dikora/app/ui/screens/PlacesScreen.kt
           if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then
             echo 'Unexpected retained local Git credential configuration'; exit 1
@@ -193,3 +199,4 @@ jobs:
           path: ${{ runner.temp }}/ui-redesign-png/*.png
           if-no-files-found: error
           retention-days: 7
+

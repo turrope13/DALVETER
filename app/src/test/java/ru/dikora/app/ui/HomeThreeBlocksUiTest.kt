@@ -130,7 +130,12 @@ class HomeThreeBlocksUiTest {
         }
         waitFor(home).assertIsDisplayed()
         val role = SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Tab)
-        compose.onNode(role and (hasText("Главная") or hasContentDescription("Главная"))).assertIsSelected()
+        // The closed drawer still composes its own "Главная" tab. The approved bottom bar
+        // is the only tab group with an "Ещё" sibling; keep Role.Tab and selection assertions.
+        val bottomHome = role and (hasText("Главная") or hasContentDescription("Главная")) and
+            hasAnySibling(hasText("Ещё") or hasContentDescription("Ещё"))
+        compose.onAllNodes(bottomHome).assertCountEquals(1)
+        compose.onNode(bottomHome).assertIsDisplayed().assertHasClickAction().assertIsSelected()
     }
 
     private fun waitFor(matcher: SemanticsMatcher): SemanticsNodeInteraction {
