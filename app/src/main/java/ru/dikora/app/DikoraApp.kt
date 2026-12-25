@@ -149,6 +149,9 @@ import ru.dikora.app.ui.screens.ToolsHubScreen
 import ru.dikora.app.ui.screens.MoreHubScreen
 import ru.dikora.app.ui.screens.PlacesScreen
 import ru.dikora.app.ui.screens.ProfileScreen
+import ru.dikora.app.ui.screens.AppearanceScreen
+import ru.dikora.app.data.appearance.AppearancePreferences
+import ru.dikora.app.data.appearance.AppearanceSettings
 import ru.dikora.app.ui.screens.PlannerScreen
 import ru.dikora.app.ui.screens.PlannerWorkspaceSection
 import ru.dikora.app.ui.screens.FieldModeScreen
@@ -167,7 +170,8 @@ import ru.dikora.app.ui.screens.ControlCenterStoreState
 import ru.dikora.app.ui.screens.BackupCenterScreen
 import ru.dikora.app.ui.screens.OfflineCenterScreen
 import ru.dikora.app.ui.components.LocalExportCoordinatorHost
-import ru.dikora.app.ui.theme.DikoraTheme
+import ru.dikora.app.ui.theme.DikoraAppearanceTheme
+import ru.dikora.app.ui.theme.resolveDalveterAppearanceScheme
 import ru.dikora.app.ui.theme.DikoraLegacyMapTheme
 import ru.dikora.app.ui.theme.DikoraPalette
 import ru.dikora.app.ui.theme.DikoraTokens
@@ -272,6 +276,11 @@ fun DikoraApp() {
     val safetyRepository = remember { SafetyRepository(SharedPreferencesSafetyStorage(context.applicationContext)) }
     val safetyReminderScheduler = remember { SafetyReminderScheduler(context.applicationContext) }
     var darkTheme by remember { mutableStateOf(store.isDarkTheme) }
+    // Read confirmed local appearance once. Draft previews never touch this state or its store.
+    var appearance by remember(context.applicationContext) {
+        mutableStateOf(AppearancePreferences.read(context.applicationContext))
+    }
+    var appearanceApplyError by remember { mutableStateOf<String?>(null) }
     var showSplash by rememberSaveable { mutableStateOf(true) }
     var welcomeDone by remember { mutableStateOf(store.hasCompletedWelcome) }
     var homeRegionId by remember { mutableStateOf(store.homeRegionId) }
@@ -294,6 +303,32 @@ fun DikoraApp() {
                     val result = withContext(Dispatchers.IO) { store.saveHomeRegion(requested) }
                     if (result == PreferenceWriteResult.CONFIRMED) homeRegionId = requested
                     else showSettingFailure(result)
+                } finally {
+                    settingsWriting = false
+                }
+            }
+        }
+    }
+    val applyAppearance: (AppearanceSettings) -> Unit = { requested ->
+        // A failed confirmation can leave the preference changed in memory. Permit an
+        // explicit re-confirmation of the current UI value only while an error is known.
+        if (!settingsWriting && (requested != appearance || !appearanceApplyError.isNullOrBlank())) {
+            settingsWriting = true
+            appearanceApplyError = null
+            settingsScope.launch {
+                try {
+                    val result = withContext(Dispatchers.IO) {
+                        AppearancePreferences.save(context.applicationContext, requested)
+                    }
+                    when (result) {
+                        PreferenceWriteResult.CONFIRMED -> appearance = requested
+                        PreferenceWriteResult.BLOCKED -> appearanceApplyError =
+                            "Запись оформления временно недоступна. Настройки на экране не изменены."
+                        PreferenceWriteResult.UNCERTAIN -> appearanceApplyError =
+                            "Сохранение оформления не подтверждено. На экране осталось прежнее оформление, " +
+                                "но запись могла измениться. Подтвердите выбранное оформление ещё раз или " +
+                                "проверьте его после перезапуска приложения."
+                    }
                 } finally {
                     settingsWriting = false
                 }
@@ -324,7 +359,7 @@ fun DikoraApp() {
             }
         }
     ) {
-      DikoraTheme(darkTheme = darkTheme) {
+      DikoraAppearanceTheme(darkTheme, appearance) {
         val activity = context as? Activity
         SideEffect {
             activity?.window?.let { window ->
@@ -418,6 +453,10 @@ fun DikoraApp() {
                 safetyRepository = safetyRepository,
                 safetyReminderScheduler = safetyReminderScheduler,
                 darkTheme = darkTheme,
+                appearance = appearance,
+                onApplyAppearance = applyAppearance,
+                appearanceSaving = settingsWriting,
+                appearanceApplyError = appearanceApplyError,
                 homeRegionId = homeRegionId,
                 regionField = {
                     ru.dikora.app.ui.screens.HomeRegionField(homeRegionId, !settingsWriting, chooseHomeRegion)
@@ -568,6 +607,10 @@ private fun MainShell(
     safetyRepository: SafetyRepository,
     safetyReminderScheduler: SafetyReminderScheduler,
     darkTheme: Boolean,
+    appearance: AppearanceSettings,
+    onApplyAppearance: (AppearanceSettings) -> Unit,
+    appearanceSaving: Boolean,
+    appearanceApplyError: String?,
     homeRegionId: String?,
     regionField: @Composable () -> Unit,
     onDarkThemeChange: (Boolean) -> Unit
@@ -586,6 +629,7 @@ private fun MainShell(
     var controlCenterOriginTab by rememberSaveable { mutableStateOf(selectedTab) }
     var showOfflineCenter by rememberSaveable { mutableStateOf(false) }
     var showBackupCenter by rememberSaveable { mutableStateOf(false) }
+    var showAppearance by rememberSaveable { mutableStateOf(false) }
     var returnToOfflineCenter by rememberSaveable { mutableStateOf(false) }
     var offlineCenterOriginTab by rememberSaveable { mutableStateOf(selectedTab) }
     var controlCenterModuleInfo by remember { mutableStateOf(ControlCenterModule.entries.map { ControlCenterModuleInfo(it, state = "Не проверено", detail = "Чтение выполняется при открытии центра управления.") }) }
@@ -1074,9 +1118,11 @@ private fun MainShell(
         pendingCommunityProfile = false
         showCommunity = true
     }
-    val hasOverlayOpen = showBackupCenter || showControlCenter || returnToControlCenter || showOfflineCenter || returnToOfflineCenter || showFieldMode || returnToFieldAfterModule || showAi || showGear || showPlanner || showKnowledge || showSafety || showWeather || showCommunity || showFeatureCatalog || showGlobalSearch || returnToGlobalSearchFromJournal || returnToGlobalSearchFromPlace
+    val hasOverlayOpen = showAppearance || showBackupCenter || showControlCenter || returnToControlCenter || showOfflineCenter || returnToOfflineCenter || showFieldMode || returnToFieldAfterModule || showAi || showGear || showPlanner || showKnowledge || showSafety || showWeather || showCommunity || showFeatureCatalog || showGlobalSearch || returnToGlobalSearchFromJournal || returnToGlobalSearchFromPlace
     BackHandler(enabled = hasOverlayOpen || hasTabHistory || selectedTab != AppTab.HOME) {
-        if (showBackupCenter) {
+        if (showAppearance) {
+            if (!appearanceSaving) showAppearance = false
+        } else if (showBackupCenter) {
             showBackupCenter = false
         } else if (showOfflineCenter) {
             showOfflineCenter = false
@@ -1194,7 +1240,7 @@ private fun MainShell(
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         bottomBar = {
-            if (!showGear && !showPlanner && !showSafety && !showWeather && !showCommunity && !showFeatureCatalog && !showFieldMode && !showGlobalSearch && !showControlCenter && !showOfflineCenter && !showBackupCenter &&
+            if (!showAppearance && !showGear && !showPlanner && !showSafety && !showWeather && !showCommunity && !showFeatureCatalog && !showFieldMode && !showGlobalSearch && !showControlCenter && !showOfflineCenter && !showBackupCenter &&
                 !returnToControlCenter && !returnToOfflineCenter && !returnToFieldAfterModule &&
                 !returnToGlobalSearchFromJournal && !returnToGlobalSearchFromPlace &&
                 (!showKnowledge || !contextualKnowledge)) {
@@ -1217,7 +1263,18 @@ private fun MainShell(
             }
         }
     ) { padding ->
-        if (showBackupCenter) {
+        if (showAppearance) {
+            Box(Modifier.fillMaxSize().padding(padding)) {
+                AppearanceScreen(
+                    current = appearance,
+                    previewScheme = ::resolveDalveterAppearanceScheme,
+                    onApply = onApplyAppearance,
+                    onBack = { if (!appearanceSaving) showAppearance = false },
+                    saving = appearanceSaving,
+                    applyError = appearanceApplyError,
+                )
+            }
+        } else if (showBackupCenter) {
             Box(Modifier.fillMaxSize().padding(padding)) {
                 BackupCenterScreen(onBack = { showBackupCenter = false })
             }
@@ -1899,6 +1956,7 @@ private fun MainShell(
                     onOpenOfflineCenter = ::openOfflineCenter,
                     onOpenBackupCenter = { showBackupCenter = true },
                     regionField = regionField,
+                    onOpenAppearance = { showAppearance = true },
                 )
             }
         }

@@ -290,6 +290,32 @@ fun DikoraTheme(darkTheme: Boolean, content: @Composable () -> Unit) {
     )
 }
 
+internal fun resolveDalveterAppearanceScheme(
+    appearance: ru.dikora.app.data.appearance.AppearanceSettings,
+    darkTheme: Boolean
+): androidx.compose.material3.ColorScheme {
+    val base = when (appearance.basePalette) {
+        ru.dikora.app.data.appearance.AppearanceBasePalette.NEUTRAL -> if (darkTheme) DarkColors else LightColors
+        ru.dikora.app.data.appearance.AppearanceBasePalette.VIOLET -> if (darkTheme) VioletDarkColors else VioletLightColors
+    }
+    return appearanceColorScheme(base, appearance.accentHex, darkTheme)
+}
+
+/** Appearance is isolated to the non-map app shell; the legacy map theme below is exact. */
+@Composable
+internal fun DikoraAppearanceTheme(
+    darkTheme: Boolean,
+    appearance: ru.dikora.app.data.appearance.AppearanceSettings,
+    content: @Composable () -> Unit
+) {
+    val scheme = androidx.compose.runtime.remember(appearance, darkTheme) {
+        resolveDalveterAppearanceScheme(appearance, darkTheme)
+    }
+    androidx.compose.runtime.CompositionLocalProvider(LocalAppearanceIconStyle provides appearance.iconStyle) {
+        MaterialTheme(colorScheme = scheme, typography = DalveterTypography, shapes = DikoraShapes, content = content)
+    }
+}
+
 /**
  * Keep the approved map presentation exactly on its original color/typography/shape
  * scheme while the rest of the app uses the modern design system.

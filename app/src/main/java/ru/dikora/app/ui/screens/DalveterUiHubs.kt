@@ -69,6 +69,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import ru.dikora.app.R
 import ru.dikora.app.ui.theme.DalveterAssetIcon
+import ru.dikora.app.ui.theme.DalveterIconKey
+import ru.dikora.app.ui.theme.DalveterStyledIcon
+import ru.dikora.app.ui.theme.LocalAppearanceIconStyle
+import ru.dikora.app.data.appearance.AppearanceIconStyle
 import ru.dikora.app.ui.theme.DikoraTokens
 import ru.dikora.app.ui.theme.dikoraTileColumns
 import ru.dikora.app.ui.theme.dvTestTag
@@ -213,7 +217,16 @@ private fun DalveterHubTile(
                 contentAlignment = Alignment.Center,
             ) {
                 val asset = dalveterHubIconResource(action.icon)
-                if (asset != null) {
+                val key = dalveterHubIconKey(action.icon)
+                // The default keeps each pre-existing asset ID exactly, including Tabler's
+                // canonical filenames rather than the navigation aliases. Only known keys vary.
+                if (key != null && LocalAppearanceIconStyle.current == AppearanceIconStyle.ROUNDED) {
+                    DalveterStyledIcon(
+                        key = key,
+                        modifier = Modifier.size(DikoraTokens.iconMedium),
+                        tint = colors.onPrimaryContainer,
+                    )
+                } else if (asset != null) {
                     DalveterAssetIcon(
                         resource = asset,
                         modifier = Modifier.size(DikoraTokens.iconMedium),
@@ -251,6 +264,20 @@ private fun DalveterHubTile(
     }
 }
 
+
+/** Never approximate a specialized nature or other unverified custom glyph. */
+private fun dalveterHubIconKey(icon: ImageVector): DalveterIconKey? = when (icon) {
+    Icons.Rounded.Map -> DalveterIconKey.NAV_MAP
+    Icons.Rounded.Backpack -> DalveterIconKey.NAV_OUTING
+    Icons.Rounded.Build -> DalveterIconKey.NAV_TOOLS
+    Icons.Rounded.Cloud -> DalveterIconKey.WEATHER
+    Icons.AutoMirrored.Rounded.MenuBook -> DalveterIconKey.BOOK
+    Icons.Rounded.Security -> DalveterIconKey.SAFETY
+    Icons.Rounded.Person -> DalveterIconKey.PROFILE
+    Icons.Rounded.Settings -> DalveterIconKey.SETTINGS
+    Icons.Rounded.Explore -> DalveterIconKey.COMPASS
+    else -> null
+}
 
 /** Map only verified equivalent graphics; arbitrary caller icons keep their original vector. */
 private fun dalveterHubIconResource(icon: ImageVector): Int? = when (icon) {

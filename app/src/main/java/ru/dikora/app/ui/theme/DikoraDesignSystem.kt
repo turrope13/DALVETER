@@ -1250,15 +1250,15 @@ internal fun DikoraBottomNavigation(
         else -> selectedTab
     }
     val items = listOf(
-        NavigationDestination("Главная", ru.dikora.app.R.drawable.dv_rework_home,
+        NavigationDestination("Главная", DalveterIconKey.NAV_HOME,
             visibleSelected == ru.dikora.app.AppTab.HOME) { onSelectTab(ru.dikora.app.AppTab.HOME) },
-        NavigationDestination("Карта", ru.dikora.app.R.drawable.dv_rework_map,
+        NavigationDestination("Карта", DalveterIconKey.NAV_MAP,
             visibleSelected == ru.dikora.app.AppTab.PLACES) { onSelectTab(ru.dikora.app.AppTab.PLACES) },
-        NavigationDestination("Выезд", ru.dikora.app.R.drawable.dv_rework_backpack,
+        NavigationDestination("Выезд", DalveterIconKey.NAV_OUTING,
             visibleSelected == ru.dikora.app.AppTab.OUTING) { onSelectTab(ru.dikora.app.AppTab.OUTING) },
-        NavigationDestination("Инструменты", ru.dikora.app.R.drawable.dv_rework_tools,
+        NavigationDestination("Инструменты", DalveterIconKey.NAV_TOOLS,
             visibleSelected == ru.dikora.app.AppTab.TOOLS) { onSelectTab(ru.dikora.app.AppTab.TOOLS) },
-        NavigationDestination("Ещё", ru.dikora.app.R.drawable.dv_rework_more,
+        NavigationDestination("Ещё", DalveterIconKey.NAV_MORE,
             visibleSelected == ru.dikora.app.AppTab.MORE) { onSelectTab(ru.dikora.app.AppTab.MORE) }
     )
     Surface(color = bar, tonalElevation = 0.dp, shadowElevation = 0.dp,
@@ -1328,7 +1328,7 @@ internal fun DikoraBottomNavigation(
                             .dvTestTag("dv_nav_icon_$index")
                             .background(if (item.selected) colors.primaryContainer else Color.Transparent, DikoraTokens.pillRadius),
                             contentAlignment = Alignment.Center) {
-                            Icon(androidx.compose.ui.res.painterResource(item.iconRes), contentDescription = null,
+                            DalveterStyledIcon(key = item.iconKey, contentDescription = null,
                                 tint = if (item.selected) colors.onPrimaryContainer else inactive, modifier = Modifier.size(22.dp))
                         }
                         if (!iconsOnly) Box(Modifier.fillMaxWidth().heightIn(min = labelHeight), contentAlignment = Alignment.Center) {
@@ -1352,7 +1352,7 @@ internal fun DikoraBottomNavigation(
 
 private data class NavigationDestination(
     val title: String,
-    val iconRes: Int,
+    val iconKey: DalveterIconKey,
     val selected: Boolean,
     val open: () -> Unit
 )

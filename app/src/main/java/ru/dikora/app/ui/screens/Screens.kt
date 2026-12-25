@@ -1,6 +1,8 @@
 package ru.dikora.app.ui.screens
 
 import ru.dikora.app.ui.theme.DalveterAssetIcon
+import ru.dikora.app.ui.theme.DalveterIconKey
+import ru.dikora.app.ui.theme.DalveterStyledIcon
 import ru.dikora.app.R
 import ru.dikora.app.ui.theme.DikoraNatureMark
 import ru.dikora.app.ui.theme.DikoraTokens
@@ -739,7 +741,7 @@ fun HomeScreen(
             HomeDashboardBlock(
                 tag = "weather",
                 title = "Погода",
-                iconRes = R.drawable.dv_rework_cloud_rain,
+                iconKey = DalveterIconKey.WEATHER,
                 actionLabel = "Подробнее о погоде",
                 onAction = onOpenWeather,
             ) {
@@ -774,7 +776,7 @@ fun HomeScreen(
             HomeDashboardBlock(
                 tag = "outing",
                 title = "Выезд",
-                iconRes = R.drawable.dv_rework_backpack,
+                iconKey = DalveterIconKey.NAV_OUTING,
                 actionLabel = when (outingMode) {
                     HomeOutingMode.LOADING -> "Загрузка"
                     HomeOutingMode.REVIEW -> "Открыть дневник"
@@ -836,14 +838,14 @@ fun HomeScreen(
                     if (horizontal) {
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                             HomeDashboardShortcut("План", "plan", R.drawable.dv_rework_checklist, plan, Modifier.weight(1f), stacked = false)
-                            HomeDashboardShortcut("Снаряжение", "gear", R.drawable.dv_rework_backpack, onOpenGear, Modifier.weight(1f), stacked = false)
-                            HomeDashboardShortcut("Дневник", "diary", R.drawable.dv_rework_book, diary, Modifier.weight(1f), stacked = false)
+                            HomeDashboardShortcut("Снаряжение", "gear", R.drawable.dv_rework_backpack, onOpenGear, Modifier.weight(1f), stacked = false, iconKey = DalveterIconKey.NAV_OUTING)
+                            HomeDashboardShortcut("Дневник", "diary", R.drawable.dv_rework_book, diary, Modifier.weight(1f), stacked = false, iconKey = DalveterIconKey.BOOK)
                         }
                     } else {
                         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             HomeDashboardShortcut("План", "plan", R.drawable.dv_rework_checklist, plan, Modifier.fillMaxWidth(), stacked = true)
-                            HomeDashboardShortcut("Снаряжение", "gear", R.drawable.dv_rework_backpack, onOpenGear, Modifier.fillMaxWidth(), stacked = true)
-                            HomeDashboardShortcut("Дневник", "diary", R.drawable.dv_rework_book, diary, Modifier.fillMaxWidth(), stacked = true)
+                            HomeDashboardShortcut("Снаряжение", "gear", R.drawable.dv_rework_backpack, onOpenGear, Modifier.fillMaxWidth(), stacked = true, iconKey = DalveterIconKey.NAV_OUTING)
+                            HomeDashboardShortcut("Дневник", "diary", R.drawable.dv_rework_book, diary, Modifier.fillMaxWidth(), stacked = true, iconKey = DalveterIconKey.BOOK)
                         }
                     }
                 }
@@ -860,7 +862,7 @@ fun HomeScreen(
             HomeDashboardBlock(
                 tag = "community",
                 title = "Сообщество",
-                iconRes = R.drawable.dv_rework_profile,
+                iconKey = DalveterIconKey.PROFILE,
                 actionLabel = "Открыть сообщество",
                 onAction = onOpenCommunity,
             ) {
@@ -1501,7 +1503,7 @@ fun HomeScreen(
 private fun HomeDashboardBlock(
     tag: String,
     title: String,
-    iconRes: Int,
+    iconKey: DalveterIconKey,
     actionLabel: String,
     onAction: () -> Unit,
     primary: Boolean = false,
@@ -1523,7 +1525,7 @@ private fun HomeDashboardBlock(
                     horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Surface(shape = DikoraTokens.controlRadius, color = MaterialTheme.colorScheme.primaryContainer) {
                         Box(Modifier.size(36.dp), contentAlignment = Alignment.Center) {
-                            Icon(androidx.compose.ui.res.painterResource(iconRes), contentDescription = null, modifier = Modifier.size(22.dp),
+                            DalveterStyledIcon(key = iconKey, contentDescription = null, modifier = Modifier.size(22.dp),
                                 tint = MaterialTheme.colorScheme.onPrimaryContainer)
                         }
                     }
@@ -1560,7 +1562,14 @@ private fun HomeDashboardShortcut(
     onClick: () -> Unit,
     modifier: Modifier,
     stacked: Boolean,
+    iconKey: DalveterIconKey? = null,
 ) {
+    val drawIcon: @Composable (Modifier) -> Unit = { iconModifier ->
+        if (iconKey != null) DalveterStyledIcon(key = iconKey, contentDescription = null,
+            tint = MaterialTheme.colorScheme.primary, modifier = iconModifier)
+        else Icon(androidx.compose.ui.res.painterResource(iconRes), contentDescription = null,
+            tint = MaterialTheme.colorScheme.primary, modifier = iconModifier)
+    }
     Surface(
         onClick = onClick,
         modifier = modifier.heightIn(min = DikoraTokens.touchTarget).testTag("home-outing-shortcut-$tag"),
@@ -1571,13 +1580,13 @@ private fun HomeDashboardShortcut(
         if (stacked) {
             Row(Modifier.fillMaxWidth().padding(10.dp), verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Icon(androidx.compose.ui.res.painterResource(iconRes), contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(22.dp))
+                drawIcon(Modifier.size(22.dp))
                 Text(label, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
             }
         } else {
             Column(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 5.dp),
                 horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Icon(androidx.compose.ui.res.painterResource(iconRes), contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
+                drawIcon(Modifier.size(20.dp))
                 Text(label, style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center)
             }
         }
@@ -2560,6 +2569,7 @@ fun ProfileScreen(
     onOpenOfflineCenter: () -> Unit,
     onOpenBackupCenter: () -> Unit,
     regionField: @Composable () -> Unit = {},
+    onOpenAppearance: (() -> Unit)? = null,
 ) {
     var showDataNotice by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     var showLicenses by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
@@ -2572,19 +2582,60 @@ fun ProfileScreen(
             confirmButton = { androidx.compose.material3.TextButton(onClick = { showDataNotice = false }) { Text("Закрыть") } }
         )
     }
-    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+        val narrowLargeText = maxWidth.value < 360f &&
+            androidx.compose.ui.platform.LocalDensity.current.fontScale >= 1.3f
+        val profileShortcut: @Composable (String, String, androidx.compose.ui.graphics.vector.ImageVector, () -> Unit) -> Unit =
+            { title, subtitle, icon, onClick ->
+                if (narrowLargeText) {
+                    // The icon and arrow are decorative; retain the full clickable card and
+                    // give long Cyrillic words the available width instead of shrinking text.
+                    DikoraClickableCard(onClick = onClick) {
+                        Column(Modifier.fillMaxWidth().padding(DikoraTokens.spaceMedium),
+                            verticalArrangement = Arrangement.spacedBy(DikoraTokens.spaceTight)) {
+                            Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                            Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
+                } else FeatureRow(title, subtitle, icon, onClick)
+            }
         Column(
             Modifier.widthIn(max = 640.dp).fillMaxSize().verticalScroll(rememberScrollState())
                 .padding(horizontal = DikoraTokens.pageGutter, vertical = DikoraTokens.spaceSmall),
             verticalArrangement = Arrangement.spacedBy(DikoraTokens.spaceSmall)
         ) {
-            ru.dikora.app.ui.theme.DikoraScenicHeading(
-                "Профиль",
-                "Личные данные, настройки и резервные копии",
-                "images/community_hero.jpg"
-            )
+            DikoraCard {
+                Row(
+                    Modifier.fillMaxWidth().padding(DikoraTokens.spaceMedium),
+                    horizontalArrangement = Arrangement.spacedBy(DikoraTokens.spaceMedium),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    if (!narrowLargeText) {
+                        Surface(
+                            shape = DikoraTokens.controlRadius,
+                            color = MaterialTheme.colorScheme.primaryContainer
+                        ) {
+                            Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
+                                Icon(
+                                    androidx.compose.ui.res.painterResource(R.drawable.dv_rework_profile),
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                                    modifier = Modifier.size(26.dp)
+                                )
+                            }
+                        }
+                    }
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(DikoraTokens.spaceTight)) {
+                        Text("Профиль", style = MaterialTheme.typography.headlineSmall,
+                            fontWeight = FontWeight.Bold, modifier = Modifier.semantics { heading() })
+                        Text("Личные данные, настройки и резервные копии",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+            }
             SectionHeading("Личный кабинет")
-            FeatureRow("Мой профиль", "Имя, фото, интересы и видимость", Icons.Rounded.Person, onOpenCommunity)
+            profileShortcut("Мой профиль", "Имя, фото, интересы и видимость", Icons.Rounded.Person, onOpenCommunity)
 
             regionField()
 
@@ -2613,17 +2664,20 @@ fun ProfileScreen(
                     Switch(checked = darkTheme, onCheckedChange = null)
                 }
             }
+            onOpenAppearance?.let { open ->
+                profileShortcut("Оформление", "Палитра, цвет акцента и стиль иконок", Icons.Rounded.Settings, open)
+            }
             SectionHeading("Конфиденциальность")
-            FeatureRow("Данные и доступ", "Хранение, разрешения и сетевые запросы", Icons.Rounded.Security) { showDataNotice = true }
-            FeatureRow("Центр управления", "Приватность и диагностика хранилищ", Icons.Rounded.Settings, onOpenControlCenter)
+            profileShortcut("Данные и доступ", "Хранение, разрешения и сетевые запросы", Icons.Rounded.Security) { showDataNotice = true }
+            profileShortcut("Центр управления", "Приватность и диагностика хранилищ", Icons.Rounded.Settings, onOpenControlCenter)
 
             SectionHeading("Данные и офлайн")
-            FeatureRow("Офлайн-центр", "Доступность модулей, данные и фотографии", Icons.Rounded.CloudOff, onOpenOfflineCenter)
-            FeatureRow("Резервное копирование", "Создать или проверить архив", Icons.Rounded.CloudUpload, onOpenBackupCenter)
+            profileShortcut("Офлайн-центр", "Доступность модулей, данные и фотографии", Icons.Rounded.CloudOff, onOpenOfflineCenter)
+            profileShortcut("Резервное копирование", "Создать или проверить архив", Icons.Rounded.CloudUpload, onOpenBackupCenter)
             Text("Доступность функций без сети и состояние локальных данных можно проверить в офлайн-центре. Архив помогает сохранить копию данных.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
 
             SectionHeading("О приложении")
-            FeatureRow("Лицензии и авторство", "Шрифты, графика и открытые компоненты", Icons.AutoMirrored.Rounded.MenuBook) { showLicenses = true }
+            profileShortcut("Лицензии и авторство", "Шрифты, графика и открытые компоненты", Icons.AutoMirrored.Rounded.MenuBook) { showLicenses = true }
             DikoraCard {
                 Row(Modifier.fillMaxWidth().padding(DikoraTokens.spaceMedium), verticalAlignment = Alignment.CenterVertically) {
                     DikoraNatureMark(Modifier.size(44.dp), MaterialTheme.colorScheme.primary)
