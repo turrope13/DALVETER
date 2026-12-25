@@ -2,13 +2,13 @@ package ru.dikora.app.ui
 
 import android.app.Application
 import android.content.Context
-import android.database.sqlite.SQLiteDatabase
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import androidx.activity.ComponentActivity
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsActions
@@ -18,8 +18,12 @@ import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.dp
+import androidx.sqlite.db.SupportSQLiteDatabase
 import java.io.File
+import java.lang.reflect.Field
+import java.lang.reflect.Modifier
 import java.nio.file.Files
+import java.nio.file.LinkOption
 import java.nio.file.StandardOpenOption
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
@@ -30,7 +34,11 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.junit.rules.RuleChain
+import org.junit.rules.TestRule
+import org.junit.runners.model.Statement
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import ru.dikora.app.DikoraApp
@@ -52,7 +60,33 @@ import ru.dikora.app.data.journal.JournalDatabase
 @Config(sdk = [34], qualifiers = "ru-rRU-sw390dp-w390dp-h844dp-mdpi", fontScale = 1f, application = Application::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class HomePremiumReliefCaptureTest {
-    @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
+    private val compose = createAndroidComposeRule<ComponentActivity>()
+    private var ownedJournal: FreshJournalFixture? = null
+
+    // The outer rule runs its finally only AFTER the inner Compose/ActivityScenario
+    // rule has disposed the actual root. Closing a live root's Room database would
+    // be unsafe. Prior singleton is an opaque reference only, as in BackupArchiveTest.
+    @get:Rule val rules: RuleChain = RuleChain.outerRule(TestRule { statement, _ ->
+        object : Statement() {
+            override fun evaluate() {
+                var primary: Throwable? = null
+                try {
+                    statement.evaluate()
+                } catch (failure: Throwable) {
+                    primary = failure
+                    throw failure
+                } finally {
+                    try {
+                        releaseOwnedJournal()
+                    } catch (cleanupFailure: Throwable) {
+                        val first = primary
+                        if (first == null) throw cleanupFailure
+                        if (first !== cleanupFailure) first.addSuppressed(cleanupFailure)
+                    }
+                }
+            }
+        }
+    }).around(compose)
 
     @Test fun premiumReliefLightHome() = renderRecipe("pearl", false, "redesign-home-premium-relief-light")
     @Test fun premiumReliefDarkHome() = renderRecipe("pearl", true, "redesign-home-premium-relief-dark")
@@ -112,8 +146,10 @@ class HomePremiumReliefCaptureTest {
             store.homeRegionId == null && localPrefs.getString("home_region_id_v1", null) == null &&
                 !localPrefs.contains("home_region_id_v1"))
         assertFalse("No map network consent", mapNetwork.getBoolean("enabled", false))
-        val initialJournalFile = assertEmptyJournal(context, JournalGuardPhase.BEFORE_ROOT,
-            rootReadWitness = false, caseBits = caseBits, night = dark)
+        // All existing raw/presence guest guards above must pass before any
+        // current synthetic journal can be created. Never open a previous handle.
+        val journal = prepareFreshJournal(context, caseBits, dark)
+        assertEmptyJournal(context, journal, JournalGuardPhase.BEFORE_ROOT, rootReadWitness = false)
         var rootReadWitness = false
         fun assertPrivateFixtureUnchanged() {
             assertTrue("Home region must remain absent",
@@ -139,14 +175,17 @@ class HomePremiumReliefCaptureTest {
             var height = 0
             var density = 0f
             var font = 0f
+            var rootContextMatches = false
             compose.setContent {
                 val configuration = LocalConfiguration.current
                 val localDensity = LocalDensity.current
+                val rootContext = LocalContext.current.applicationContext
                 SideEffect {
                     width = configuration.screenWidthDp
                     height = configuration.screenHeightDp
                     density = localDensity.density
                     font = localDensity.fontScale
+                    rootContextMatches = rootContext === context
                 }
                 DikoraApp()
             }
@@ -156,6 +195,7 @@ class HomePremiumReliefCaptureTest {
                 assertEquals(844, height)
                 assertEquals(1f, density, 0f)
                 assertEquals(1f, font, 0f)
+                assertTrue("Actual root uses the isolated Application", rootContextMatches)
                 assertEquals(dark, store.isDarkTheme)
             }
             // Confirm the real stored selection and actual relief children below. The
@@ -175,7 +215,7 @@ class HomePremiumReliefCaptureTest {
             // witness the singleton opened by DikoraApp, but are not enough alone.
             // Require zero aggregate rows on that same already-open Room handle.
             rootReadWitness = true
-            assertEmptyJournal(context, JournalGuardPhase.ROOT_READY, rootReadWitness, caseBits, dark, initialJournalFile)
+            assertEmptyJournal(context, journal, JournalGuardPhase.ROOT_READY, rootReadWitness)
             compose.runOnIdle {
                 assertEquals(dark, store.isDarkTheme)
                 assertEquals(raw, prefs.getString(key, null))
@@ -205,7 +245,7 @@ class HomePremiumReliefCaptureTest {
                 assertPrivateFixtureUnchanged()
                 // On an aborted pre-render test the database may still be absent.
                 // Never delete/repair/seed it merely to make a capture eligible.
-                assertEmptyJournal(context, JournalGuardPhase.AFTER_CLEANUP, rootReadWitness, caseBits, dark, initialJournalFile)
+                assertEmptyJournal(context, journal, JournalGuardPhase.AFTER_CLEANUP, rootReadWitness)
             } catch (cleanupFailure: Throwable) {
                 val primary = primaryFailure
                 if (primary == null) {
@@ -221,8 +261,25 @@ class HomePremiumReliefCaptureTest {
 
     private enum class JournalGuardPhase { BEFORE_ROOT, ROOT_READY, AFTER_CLEANUP }
 
-    /** Test-only fixed aggregate proof. Never retrieve a journal row, filename,
-     * title or coordinate. Counts are not printed even on failure. */
+    /** The old singleton is held only as an opaque reference. Never cast it,
+     * inspect its database, query it, or close it. Only this verified fresh named
+     * synthetic fixture can be queried/closed. */
+    private class FreshJournalFixture(
+        val singleton: Field,
+        val previous: Any?,
+        val database: JournalDatabase,
+        val handle: SupportSQLiteDatabase,
+        val expectedPath: File,
+        val caseBits: String,
+        val night: Boolean,
+    ) {
+        var installed: Boolean = false
+    }
+
+    private fun bit(value: Boolean) = if (value) 1 else 0
+
+    /** Fixed scalar checks only. A successful result requires all three tables
+     * zero; never materialize an entity or expose a path/row/count value. */
     private fun allJournalCountsZero(query: (String) -> android.database.Cursor): Boolean =
         listOf("journal_outings", "journal_events", "journal_photos").all { table ->
             query("SELECT COUNT(*) FROM $table").use { cursor ->
@@ -230,110 +287,229 @@ class HomePremiumReliefCaptureTest {
             }
         }
 
-    /** Before genuine root readiness, only an absent ordinary expected database
-     * with no orphan sidecars, or a separately readable empty database, is allowed.
-     * Once DikoraApp has demonstrably loaded Home, verify the already-open exact
-     * singleton it used. Room is not asked to open a closed database; its onOpen
-     * callback writes guards. No fallback opens, creates, clears, migrates or
-     * modifies a database. Do not close the root's existing connection. */
-    private fun assertEmptyJournal(
-        context: Context,
-        phase: JournalGuardPhase,
-        rootReadWitness: Boolean,
-        caseBits: String,
-        night: Boolean,
-        initialJournalFile: Boolean? = null,
-    ): Boolean {
+    private fun journalPaths(file: File): List<java.nio.file.Path> =
+        listOf("", "-wal", "-shm", "-journal").map { suffix -> File(file.path + suffix).toPath() }
+
+    private fun absentJournal(file: File): Boolean = journalPaths(file).all { path ->
+        // Unlike !exists, notExists is false for an indeterminate/unreadable path.
+        Files.notExists(path, LinkOption.NOFOLLOW_LINKS)
+    }
+
+    private fun contained(root: File, child: File): Boolean =
+        child != root && child.toPath().startsWith(root.toPath())
+
+    private fun ordinaryCanonicalPath(file: File): Boolean =
+        file.isAbsolute && file.toPath().toAbsolutePath().normalize() == file.canonicalFile.toPath()
+
+    private fun regularJournal(file: File): Boolean =
+        ordinaryCanonicalPath(file) && Files.isRegularFile(file.toPath(), LinkOption.NOFOLLOW_LINKS) &&
+            journalPaths(file).drop(1).all { path -> Files.notExists(path, LinkOption.NOFOLLOW_LINKS) ||
+                Files.isRegularFile(path, LinkOption.NOFOLLOW_LINKS) }
+
+    /** Robolectric gives each method a new TempDirectory, but may reuse the
+     * classloader containing JournalDatabase.instance. Existing BackupArchiveTest
+     * documents exactly this behavior and installs a fresh named Room fixture.
+     * Reproduce that project pattern only after the current generic Application,
+     * current test sandbox, exact canonical name, and absence are proved. Do not
+     * query/open the previous singleton. Creating schema/guards is permitted only
+     * in this new, empty, current synthetic database. */
+    private fun prepareFreshJournal(context: Context, caseBits: String, night: Boolean): FreshJournalFixture {
         check(caseBits in listOf("0000", "0001", "0010", "0011", "0100", "0101", "0110", "0111", "1000", "1001"))
-        check((phase == JournalGuardPhase.BEFORE_ROOT) == (initialJournalFile == null))
+        check(ownedJournal == null)
+        val result = runBlocking {
+            withContext(Dispatchers.IO) {
+                var contextExact = false
+                var sandbox = false
+                var expected = false
+                var absent = false
+                var fieldShape = false
+                var freshUnopened = false
+                var helperName = false
+                var opened = false
+                var pathMatch = false
+                var regular = false
+                var aggregateQueried = false
+                var aggregateZero = false
+                var installed = false
+                val prepared = runCatching {
+                    contextExact = context.javaClass == Application::class.java && context === RuntimeEnvironment.getApplication()
+                    if (!contextExact) return@runCatching null
+                    val sandboxRoot = RuntimeEnvironment.getTempDirectory().basePath.toFile().canonicalFile
+                    val appData = context.dataDir.canonicalFile
+                    val info = context.applicationInfo
+                    // Robolectric 4.16.1 AndroidTestEnvironment creates these
+                    // exact credential/device directories under the current temp
+                    // root on API24+. Avoid hidden ApplicationInfo fields.
+                    val storage = (listOf(appData, File(sandboxRoot, "userDataDir").canonicalFile,
+                        File(sandboxRoot, "deviceDataDir").canonicalFile) + listOfNotNull(info.dataDir,
+                        info.deviceProtectedDataDir).map { File(it).canonicalFile }).distinct()
+                    sandbox = Files.isDirectory(sandboxRoot.toPath(), LinkOption.NOFOLLOW_LINKS) &&
+                        storage.all { contained(sandboxRoot, it) && Files.isDirectory(it.toPath(), LinkOption.NOFOLLOW_LINKS) }
+                    if (!sandbox) return@runCatching null
+                    val file = context.getDatabasePath("dikora_journal.db")
+                    val canonical = file.canonicalFile
+                    expected = ordinaryCanonicalPath(file) && canonical.name == "dikora_journal.db" &&
+                        contained(appData, canonical) && canonical.parentFile == File(appData, "databases").canonicalFile
+                    if (!expected) return@runCatching null
+                    // Also rule out the named DB/sidecars under the current app's
+                    // credential/device/default storage roots; no directory scan or
+                    // arbitrary file read. Unknown paths/symlinks fail closed.
+                    val candidates = (listOf(canonical) + storage.flatMap { root ->
+                        listOf(File(root, "databases/dikora_journal.db"), File(root, "no_backup/dikora_journal.db"))
+                    }).distinct()
+                    absent = candidates.all { ordinaryCanonicalPath(it) && contained(sandboxRoot, it.canonicalFile) && absentJournal(it) }
+                    if (!absent) return@runCatching null
+                    val singleton = JournalDatabase::class.java.getDeclaredField("instance")
+                    fieldShape = singleton.type == JournalDatabase::class.java && Modifier.isStatic(singleton.modifiers) &&
+                        Modifier.isPrivate(singleton.modifiers) && Modifier.isVolatile(singleton.modifiers) && !Modifier.isFinal(singleton.modifiers)
+                    if (!fieldShape) return@runCatching null
+                    singleton.isAccessible = true
+                    // Only save the previous pointer, matching the existing test
+                    // precedent. No method is called on this unknown object.
+                    synchronized(JournalDatabase.Companion) {
+                        val previous = singleton.get(null)
+                        val database = JournalDatabase.create(context, "dikora_journal.db")
+                        freshUnopened = !database.isOpen
+                        helperName = freshUnopened && database.openHelper.databaseName == "dikora_journal.db"
+                        if (!helperName || !candidates.all(::absentJournal)) return@synchronized null
+                        // First opening is intentionally limited to the proven
+                        // absent synthetic current path. It runs only the normal
+                        // empty schema/create/open guards, never imports legacy rows.
+                        val handle = database.openHelper.readableDatabase
+                        opened = database.isOpen && handle.isOpen
+                        val actual = handle.path
+                        pathMatch = opened && actual != null && File(actual).isAbsolute && File(actual).canonicalFile == canonical &&
+                            ordinaryCanonicalPath(File(actual))
+                        regular = pathMatch && regularJournal(canonical)
+                        if (!regular) return@synchronized null
+                        // Ownership becomes eligible for close only after the
+                        // open handle is verified as this exact new file.
+                        val fixture = FreshJournalFixture(singleton, previous, database, handle, canonical, caseBits, night)
+                        ownedJournal = fixture
+                        aggregateZero = allJournalCountsZero { sql -> handle.query(sql) }
+                        aggregateQueried = true
+                        if (!aggregateZero) return@synchronized null
+                        singleton.set(null, database)
+                        fixture.installed = true
+                        installed = singleton.get(null) === database
+                        if (installed) fixture else null
+                    }
+                }.getOrNull()
+                val diagnostic = "JOURNAL_FIXTURE caseBits=$caseBits night=${bit(night)} context=${bit(contextExact)} " +
+                    "sandbox=${bit(sandbox)} expected=${bit(expected)} absent=${bit(absent)} fieldShape=${bit(fieldShape)} " +
+                    "freshUnopened=${bit(freshUnopened)} helperName=${bit(helperName)} opened=${bit(opened)} " +
+                    "pathMatch=${bit(pathMatch)} regular=${bit(regular)} aggregateQueried=${bit(aggregateQueried)} " +
+                    "aggregateZero=${bit(aggregateZero)} installed=${bit(installed)} accepted=${bit(prepared != null)}"
+                prepared to diagnostic
+            }
+        }
+        println(result.second)
+        assertTrue(result.second, result.first != null)
+        return requireNotNull(result.first)
+    }
+
+    /** Before real root and after actual Ready/cleanup, demand the same installed
+     * singleton, its same still-open helper/handle and exact current canonical
+     * DB path, plus all three scalar zero counts. Never reopen/close here. */
+    private fun assertEmptyJournal(context: Context, fixture: FreshJournalFixture, phase: JournalGuardPhase, rootReadWitness: Boolean) {
         check(phase != JournalGuardPhase.BEFORE_ROOT || !rootReadWitness)
         check(phase != JournalGuardPhase.ROOT_READY || rootReadWitness)
         val result = runBlocking {
             withContext(Dispatchers.IO) {
                 val file = context.getDatabasePath("dikora_journal.db")
-                val exists = file.exists()
-                val regular = exists && file.isFile
-                val sidecar = listOf("-wal", "-shm", "-journal").any { suffix -> File(file.path + suffix).exists() }
+                val exists = Files.exists(file.toPath(), LinkOption.NOFOLLOW_LINKS)
+                val regular = exists && regularJournal(file)
+                val sidecar = journalPaths(file).drop(1).any { Files.exists(it, LinkOption.NOFOLLOW_LINKS) }
                 val orphan = !exists && sidecar
-                // A preexisting file disappearing is not an allowable empty fixture.
-                val preFile = initialJournalFile ?: exists
-                val filesSafe = (!exists || regular) && !orphan && (!preFile || exists)
-                var directAttempted = false
-                var directReadOnly = false
-                var directQueried = false
-                var directZero = false
-                // Strict independent preexisting-file check before Home opens (or
-                // cleanup after an abort before the root witness). After a genuine
-                // witness, do not attempt a second SQLite open at all: inspect only
-                // the same already-open Room connection below. This avoids flag
-                // mismatches, locks, or callbacks from any parallel handle.
-                if (filesSafe && regular && !rootReadWitness) {
-                    directAttempted = true
-                    runCatching {
-                        SQLiteDatabase.openDatabase(file.absolutePath, null,
-                            SQLiteDatabase.OPEN_READONLY or SQLiteDatabase.NO_LOCALIZED_COLLATORS).use { db ->
-                            directReadOnly = db.isReadOnly
-                            if (directReadOnly) {
-                                directZero = allJournalCountsZero { sql -> db.rawQuery(sql, null) }
-                                directQueried = true
-                            }
-                        }
-                    }
-                }
                 var roomOpen = false
                 var handleOpen = false
                 var pathPresent = false
                 var pathAbsolute = false
                 var pathMemory = false
                 var pathMatch = false
+                var singletonSame = false
+                var handleSame = false
+                var helperName = false
                 var aggregateQueried = false
                 var aggregateZero = false
-                if (filesSafe && rootReadWitness) {
+                if (regular && !orphan && file.canonicalFile == fixture.expectedPath) {
                     runCatching {
-                        // Exact DikoraApp production source initializes the same
-                        // JournalDatabase singleton before Home's successful load.
-                        // There is no auto-close configured. Never request the
-                        // helper unless the root's Room database is already open.
-                        val room = JournalDatabase.get(context)
-                        roomOpen = room.isOpen
-                        if (roomOpen) {
-                            val db = room.openHelper.readableDatabase
-                            handleOpen = db.isOpen
-                            val actualPath = db.path
-                            pathPresent = actualPath != null
-                            pathAbsolute = actualPath != null && File(actualPath).isAbsolute
-                            pathMemory = actualPath == ":memory:"
-                            pathMatch = handleOpen && actualPath != null && File(actualPath).isAbsolute &&
-                                File(actualPath).canonicalFile == file.canonicalFile
-                            // No acceptance of an undocumented in-memory/other path
-                            // even when a physical file is absent in Robolectric.
-                            if (pathMatch) {
-                                aggregateZero = allJournalCountsZero { sql -> db.query(sql) }
-                                aggregateQueried = true
+                        // Check the raw static reference first, so get() can never
+                        // create/retrieve an unexpected replacement object.
+                        singletonSame = fixture.installed && fixture.singleton.get(null) === fixture.database &&
+                            JournalDatabase.get(context) === fixture.database
+                        if (singletonSame) {
+                            val room = fixture.database
+                            roomOpen = room.isOpen
+                            helperName = roomOpen && room.openHelper.databaseName == "dikora_journal.db"
+                            // Read the held handle, not a new connection. Root uses
+                            // this same singleton and its same cached helper handle.
+                            handleOpen = helperName && fixture.handle.isOpen
+                            handleSame = handleOpen && room.openHelper.readableDatabase === fixture.handle
+                            if (handleSame) {
+                                val actualPath = fixture.handle.path
+                                pathPresent = actualPath != null
+                                pathAbsolute = actualPath != null && File(actualPath).isAbsolute
+                                pathMemory = actualPath == ":memory:"
+                                pathMatch = actualPath != null && ordinaryCanonicalPath(File(actualPath)) &&
+                                    File(actualPath).canonicalFile == fixture.expectedPath
+                                if (pathMatch) {
+                                    aggregateZero = allJournalCountsZero { sql -> fixture.handle.query(sql) }
+                                    aggregateQueried = true
+                                }
                             }
                         }
                     }
                 }
-                val accepted = filesSafe && if (rootReadWitness) {
-                    roomOpen && handleOpen && pathMatch && aggregateQueried && aggregateZero
-                } else {
-                    !exists || (directAttempted && directReadOnly && directQueried && directZero)
-                }
-                fun bit(value: Boolean) = if (value) 1 else 0
-                val diagnostic = "JOURNAL_GUARD caseBits=$caseBits night=${bit(night)} phase=${phase.name} rootWitness=${bit(rootReadWitness)} " +
-                    "preFile=${bit(preFile)} file=${bit(exists)} regular=${bit(regular)} sidecar=${bit(sidecar)} orphan=${bit(orphan)} " +
+                val accepted = regular && !orphan && singletonSame && roomOpen && helperName && handleOpen && handleSame &&
+                    pathMatch && aggregateQueried && aggregateZero
+                val diagnostic = "JOURNAL_GUARD caseBits=${fixture.caseBits} night=${bit(fixture.night)} phase=${phase.name} rootWitness=${bit(rootReadWitness)} " +
+                    "preFile=0 file=${bit(exists)} regular=${bit(regular)} sidecar=${bit(sidecar)} orphan=${bit(orphan)} " +
                     "roomOpen=${bit(roomOpen)} handleOpen=${bit(handleOpen)} pathPresent=${bit(pathPresent)} pathAbsolute=${bit(pathAbsolute)} " +
-                    "pathMemory=${bit(pathMemory)} pathMatch=${bit(pathMatch)} directAttempted=${bit(directAttempted)} " +
-                    "directReadOnly=${bit(directReadOnly)} directQueried=${bit(directQueried)} directZero=${bit(directZero)} " +
-                    "aggregateQueried=${bit(aggregateQueried)} aggregateZero=${bit(aggregateZero)} accepted=${bit(accepted)}"
-                Triple(accepted, diagnostic, exists)
+                    "pathMemory=${bit(pathMemory)} pathMatch=${bit(pathMatch)} directAttempted=0 directReadOnly=0 directQueried=0 directZero=0 " +
+                    "aggregateQueried=${bit(aggregateQueried)} aggregateZero=${bit(aggregateZero)} singletonSame=${bit(singletonSame)} " +
+                    "handleSame=${bit(handleSame)} helperName=${bit(helperName)} accepted=${bit(accepted)}"
+                accepted to diagnostic
             }
         }
-        // One exact, allowlisted bit-only line for every completed phase, including
-        // success and before the assertion. This survives a later cleanup failure.
         println(result.second)
         assertTrue(result.second, result.first)
-        return result.third
+    }
+
+    /** Called only by the outer JUnit rule after the inner Compose/activity
+     * teardown. Restore the exact previous opaque pointer ONLY if this fixture
+     * still owns the static slot, and close ONLY the verified new database. */
+    private fun releaseOwnedJournal() {
+        val fixture = ownedJournal ?: return
+        val result = runBlocking {
+            withContext(Dispatchers.IO) {
+                var staticSame = false
+                var restored = false
+                var closed = false
+                runCatching {
+                    synchronized(JournalDatabase.Companion) {
+                        staticSame = if (fixture.installed) fixture.singleton.get(null) === fixture.database
+                            else fixture.singleton.get(null) === fixture.previous
+                        if (staticSame) {
+                            if (fixture.installed) fixture.singleton.set(null, fixture.previous)
+                            restored = fixture.singleton.get(null) === fixture.previous
+                        }
+                    }
+                }
+                runCatching {
+                    fixture.database.close()
+                    closed = !fixture.database.isOpen
+                }
+                val accepted = staticSame && restored && closed
+                val diagnostic = "JOURNAL_FIXTURE_RELEASE caseBits=${fixture.caseBits} night=${bit(fixture.night)} " +
+                    "installed=${bit(fixture.installed)} staticSame=${bit(staticSame)} restored=${bit(restored)} " +
+                    "closed=${bit(closed)} accepted=${bit(accepted)}"
+                accepted to diagnostic
+            }
+        }
+        ownedJournal = null
+        println(result.second)
+        assertTrue(result.second, result.first)
     }
 
     private fun assertFirstViewport(badgeStyle: AppearanceBadgeStyle) {
