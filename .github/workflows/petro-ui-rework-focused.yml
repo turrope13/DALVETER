@@ -15,7 +15,7 @@ jobs:
       github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
       github.ref == 'refs/heads/petro/ui-glass-20261225' &&
       github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
-      github.event.before == 'ef6e114c937dd116548cd865dbee81d7a8e487c2' && github.event.after == github.sha &&
+      github.event.before == '1f4d396496238f6b2644dafc6e20df84b666e6fc' && github.event.after == github.sha &&
       github.event.head_commit.id == github.sha && github.event.forced == false &&
       github.event.deleted == false && github.event.created == false &&
       startsWith(github.event.head_commit.message, '[qa-ui-rework-focused]')
@@ -23,10 +23,10 @@ jobs:
     timeout-minutes: 45
     env:
       BASE: c70e7849f4b128fec20eae84b1bf3c39779ce222
-      SOURCE: ef6e114c937dd116548cd865dbee81d7a8e487c2
-      PREVIOUS_GOOD: dde68eca442725ebce0752d97bf0fed028b5b692
-      PREVIOUS_GOOD_TREE: 2727fdcc54216b74d405b617ce6d2298111887cc
-      SOURCE_TREE: 06d7cbbc74e008a39e70b1df8620d526749992c8
+      SOURCE: 1f4d396496238f6b2644dafc6e20df84b666e6fc
+      PREVIOUS_GOOD: b6b41dcdd0e616017dfd0b2d8f0b74807d6451e9
+      PREVIOUS_GOOD_TREE: 55b7e5a716c0b3da1f7375f055af62d3bfad31b6
+      SOURCE_TREE: a3a94562af6f450cb263d632a2159fcc04457b10
       DALVETER_CI_MAVEN_MIRROR: '1'
     steps:
       - name: Checkout exact SHA without retained credentials
@@ -48,7 +48,7 @@ jobs:
           test "$(git rev-parse "$PREVIOUS_GOOD^{tree}")" = "$PREVIOUS_GOOD_TREE"
           test -z "$(git status --porcelain)"
           test "$(git diff --name-only "$SOURCE" HEAD)" = '.github/workflows/petro-ui-rework-focused.yml'
-          expected="$(printf '%s\n' 'app/src/main/java/ru/dikora/app/ui/screens/AppearanceScreen.kt' 'app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt' 'app/src/main/java/ru/dikora/app/ui/screens/Screens.kt' 'app/src/test/java/ru/dikora/app/ui/AppearancePremiumStylesUiTest.kt' 'app/src/test/java/ru/dikora/app/ui/DalveterAppearanceCaptureTest.kt' 'app/src/test/java/ru/dikora/app/ui/HomeDashboardChromeUiTest.kt' 'app/src/test/java/ru/dikora/app/ui/HomePremiumReliefCaptureTest.kt' 'app/src/test/java/ru/dikora/app/ui/screens/AppearanceSaveJumpUiTest.kt')"
+          expected="$(printf '%s\n' 'app/src/test/java/ru/dikora/app/ui/DalveterAppearanceCaptureTest.kt' 'app/src/test/java/ru/dikora/app/ui/HomePremiumReliefCaptureTest.kt')"
           test "$(git diff --name-only "$PREVIOUS_GOOD" "$SOURCE")" = "$expected"
           git diff --quiet "$PREVIOUS_GOOD" HEAD -- app/src/main/java/ru/dikora/app/DikoraApp.kt app/src/main/java/ru/dikora/app/data app/src/main/java/ru/dikora/app/ui/map app/src/main/java/ru/dikora/app/ui/screens/PlacesScreen.kt app/src/main/res app/build.gradle.kts gradle ':(exclude)app/src/main/java/ru/dikora/app/data/appearance/AppearanceSettings.kt' ':(exclude)app/src/main/res/drawable-nodpi/dv_premium_home_weather.png' ':(exclude)app/src/main/res/drawable-nodpi/dv_premium_home_outing.png' ':(exclude)app/src/main/res/drawable-nodpi/dv_premium_home_community.png'
           if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then
@@ -71,7 +71,7 @@ jobs:
               path=Path(os.fsdecode(f))
               if not path.is_file() or path.is_symlink():sys.exit('Deleted or unsafe source')
               if path.suffix!='.ttf' and re.search(rb'\bgh[sou]_[A-Za-z0-9]{20,}|\bgithub_pat_[A-Za-z0-9_]{20,}',path.read_bytes()):sys.exit('Secret pattern held')
-          expected_sha={'app/src/main/java/ru/dikora/app/ui/screens/AppearanceScreen.kt': 'b5f7a1570d3a74df8ce7d8416c998ce4351f51d671f4f3f2e8d975f0d7351974', 'app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt': '81d4b6e3c40991ecade9c412a36362aa8e8cb9ded186863c5bf4755b8899ebe7', 'app/src/main/java/ru/dikora/app/ui/screens/Screens.kt': 'e6947c6de6cc9f5baf59a5e27e5cb5cd90ff7616e6a3f53709e7625951d61ba4', 'app/src/test/java/ru/dikora/app/ui/AppearancePremiumStylesUiTest.kt': '8ec62244bbb1c6e7b8d0ad19515a8e0df1c92fa016aa86b2cac8777208142f57', 'app/src/test/java/ru/dikora/app/ui/DalveterAppearanceCaptureTest.kt': 'a2b9e0014661dc5a64750c600ae982a6c2e876ed6804d29766d770cc851d6c3a', 'app/src/test/java/ru/dikora/app/ui/HomeDashboardChromeUiTest.kt': '1ed20d7cbdf27a054bb7d2b932317c26dfb74e06efd947a92da3743b6052a1bf', 'app/src/test/java/ru/dikora/app/ui/HomePremiumReliefCaptureTest.kt': '2c3cdeca8d6f31df18d6c471df67be15e35162a1542c432c0d063fe32a5cfe60', 'app/src/test/java/ru/dikora/app/ui/screens/AppearanceSaveJumpUiTest.kt': '64f9a5103b87802550dfadf9a49bcabeb9ac28f3fb43b2d9b88da0ec665f0927'}
+          expected_sha={'app/src/test/java/ru/dikora/app/ui/DalveterAppearanceCaptureTest.kt': '6fe4534b9b395f63e9ee2f50469e20f944c8fde4cc7080af0fa50833480a2e06', 'app/src/test/java/ru/dikora/app/ui/HomePremiumReliefCaptureTest.kt': '1db915c34af2dca5ff2a090e2fd2344cee1d23b63b28985006e9e01f4f5ae323'}
           if set(map(os.fsdecode,changed))!=set(expected_sha):sys.exit('Exact source scope identity mismatch')
           for file,digest in expected_sha.items():
               if hashlib.sha256(Path(file).read_bytes()).hexdigest()!=digest:sys.exit('Exact source digest mismatch')
@@ -238,6 +238,9 @@ jobs:
                               pattern=rf'DV_(?:WEATHER|HUB|APPEARANCE|HOME)_LAYOUT widthPx={integer} heightPx={integer} paragraphWidthPx={num} paragraphHeightPx={num} overflowWidth={boolean} overflowHeight={boolean} lines={integer} lastEnd={integer} expectedEnd={integer} ellipsized={boolean} leftPx={num} rightPx={num} bottomPx={num}'
                               m=re.match(pattern,f.get('message',''))
                               if m and len(m.group(0))<=350:print('UI_LAYOUT_DIAG',m.group(0))
+                          if short=='HomePremiumReliefCaptureTest':
+                              m=re.fullmatch(r'JOURNAL_GUARD phase=(BEFORE_ROOT|ROOT_READY|AFTER_CLEANUP) preFile=([01]) file=([01]) regular=([01]) sidecar=([01]) orphan=([01]) roomOpen=([01]) handleOpen=([01]) pathMatch=([01]) directAttempted=([01]) directReadOnly=([01]) directQueried=([01]) directZero=([01]) aggregateQueried=([01]) aggregateZero=([01])',f.get('message',''))
+                              if m:print('JOURNAL_GUARD',m.group(0))
                           if short=='HomeSemanticIconConsumersUiTest':
                               m=re.search(r'HOME_GLYPH_RASTER_DIFF width=(\d{1,4}) height=(\d{1,4}) changed=(\d{1,6}) maxDelta=(\d{1,3}) dx=(-?\d{1,5}) dy=(-?\d{1,5})$',f.get('message',''))
                               if m:print('HOME_GLYPH_RASTER_DIFF',*m.groups())
