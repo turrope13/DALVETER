@@ -15,7 +15,7 @@ jobs:
       github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
       github.ref == 'refs/heads/petro/ui-rework-20261225' &&
       github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
-      github.event.before == '78c7bccbdabc7aac8209692289bfb919478ff6a5' && github.event.after == github.sha &&
+      github.event.before == '50b243bb9786d223c92f532ec9e0e8acaa116e0c' && github.event.after == github.sha &&
       github.event.head_commit.id == github.sha && github.event.forced == false &&
       github.event.deleted == false && github.event.created == false &&
       startsWith(github.event.head_commit.message, '[qa-ui-rework-focused]')
@@ -23,10 +23,10 @@ jobs:
     timeout-minutes: 45
     env:
       BASE: c70e7849f4b128fec20eae84b1bf3c39779ce222
-      SOURCE: 78c7bccbdabc7aac8209692289bfb919478ff6a5
-      PREVIOUS_GOOD: 87cc996c809dab578d7329b69448aab9b486794b
-      PREVIOUS_GOOD_TREE: b9f0cbead0d533dd6dddc3b48878879a454d8ac9
-      SOURCE_TREE: b8accfc01166948cbd87a539d6f7615759549a57
+      SOURCE: 50b243bb9786d223c92f532ec9e0e8acaa116e0c
+      PREVIOUS_GOOD: 55807bc3b4b6af0ff04d0a71ef5bf1eb31c12d7a
+      PREVIOUS_GOOD_TREE: 65ea2daba9227aa8e8b7eef569746f9504d56b0f
+      SOURCE_TREE: e15175cfd83ba15cd4a5d1471ead8bdea97e35b8
       DALVETER_CI_MAVEN_MIRROR: '1'
     steps:
       - name: Checkout exact SHA without retained credentials
@@ -48,7 +48,7 @@ jobs:
           test "$(git rev-parse "$PREVIOUS_GOOD^{tree}")" = "$PREVIOUS_GOOD_TREE"
           test -z "$(git status --porcelain)"
           test "$(git diff --name-only "$SOURCE" HEAD)" = '.github/workflows/petro-ui-rework-focused.yml'
-          expected="$(printf '%s\n' 'app/src/main/java/ru/dikora/app/ui/screens/GearScreen.kt' 'app/src/main/java/ru/dikora/app/ui/screens/JournalScreen.kt' 'app/src/main/java/ru/dikora/app/ui/screens/KnowledgeScreen.kt' 'app/src/main/java/ru/dikora/app/ui/screens/PlannerScreen.kt' 'app/src/main/java/ru/dikora/app/ui/screens/WeatherScreen.kt' 'app/src/main/java/ru/dikora/app/ui/theme/DalveterStyledActionCalendarIcon.kt' 'app/src/test/java/ru/dikora/app/ui/DalveterModuleCaptureTest.kt' 'app/src/test/java/ru/dikora/app/ui/GearPhase2CompactUiTest.kt' 'app/src/test/java/ru/dikora/app/ui/JournalModeTabsAccessibilityTest.kt' 'app/src/test/java/ru/dikora/app/ui/WeatherDiaryCompactActionsUiTest.kt' 'app/src/test/java/ru/dikora/app/ui/screens/PlannerCalendarCompactUiTest.kt' 'app/src/test/java/ru/dikora/app/ui/screens/PlannerCalendarScrollTargetTest.kt' 'app/src/test/java/ru/dikora/app/ui/theme/DalveterStyledActionCalendarIconUiTest.kt')"
+          expected="$(printf '%s\n' 'app/src/main/java/ru/dikora/app/ui/screens/PlannerScreen.kt')"
           test "$(git diff --name-only "$PREVIOUS_GOOD" "$SOURCE")" = "$expected"
           git diff --exit-code "$PREVIOUS_GOOD" HEAD -- app/src/main/java/ru/dikora/app/data app/src/main/java/ru/dikora/app/ui/map app/src/main/java/ru/dikora/app/ui/screens/PlacesScreen.kt
           if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then
