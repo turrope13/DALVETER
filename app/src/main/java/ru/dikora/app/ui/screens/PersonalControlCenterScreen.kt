@@ -68,6 +68,9 @@ import androidx.compose.material.icons.rounded.Place
 import androidx.compose.material.icons.automirrored.rounded.EventNote
 import androidx.compose.material.icons.rounded.Inventory2
 import androidx.compose.material.icons.automirrored.rounded.MenuBook
+import ru.dikora.app.data.appearance.AppearanceCardShape
+import ru.dikora.app.data.appearance.AppearanceDensity
+import ru.dikora.app.ui.theme.LocalDalveterAppearanceSettings
 
 internal enum class ControlCenterModule(val title: String, val description: String, val icon: ImageVector) {
     JOURNAL("JOURNAL", "Личный дневник выездов и событий", Icons.AutoMirrored.Rounded.EventNote),
@@ -644,10 +647,12 @@ internal fun PersonalControlCenterScreen(
 }
 
 @Composable
-private fun CenterSection(title: String, content: @Composable () -> Unit) {
+internal fun CenterSection(title: String, cardModifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    val rounded = LocalDalveterAppearanceSettings.current.cardShape == AppearanceCardShape.ROUNDED
     Column {
         Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, modifier = Modifier.padding(bottom = 8.dp).semantics { heading() })
-        Card(shape = RoundedCornerShape(18.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
+        Card(modifier = cardModifier, shape = RoundedCornerShape(if (rounded) 24.dp else 18.dp),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
             Column(Modifier.fillMaxWidth().padding(4.dp)) { content() }
         }
     }
@@ -659,8 +664,10 @@ private fun CenterParagraph(text: String) {
 }
 
 @Composable
-private fun CenterRow(title: String, value: String, detail: String?) {
-    Column(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp)) {
+internal fun CenterRow(title: String, value: String, detail: String?, modifier: Modifier = Modifier) {
+    val compact = LocalDalveterAppearanceSettings.current.density == AppearanceDensity.COMPACT
+    // Status text is never interactive; keep all text/warnings and only trim decorative padding.
+    Column(modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = if (compact) 8.dp else 10.dp)) {
         BoxWithConstraints(Modifier.fillMaxWidth()) {
             if (stackDikoraSection(maxWidth.value, LocalDensity.current.fontScale)) {
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {

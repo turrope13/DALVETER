@@ -13,6 +13,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import ru.dikora.app.data.core.ControlSection
 import ru.dikora.app.ui.theme.DikoraFilterChip
+import ru.dikora.app.data.appearance.AppearanceDensity
+import ru.dikora.app.ui.theme.LocalDalveterAppearanceSettings
 
 @Composable
 internal fun rememberControlCenterSectionKey(): MutableState<String> =
@@ -21,10 +23,11 @@ internal fun rememberControlCenterSectionKey(): MutableState<String> =
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun ControlCenterSectionMenu(section: ControlSection, onSelect: (ControlSection) -> Unit) {
+    val compact = LocalDalveterAppearanceSettings.current.density == AppearanceDensity.COMPACT
     FlowRow(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(if (compact) 4.dp else 6.dp),
+        verticalArrangement = Arrangement.spacedBy(if (compact) 2.dp else 4.dp),
     ) {
         ControlSection.entries.forEach { option ->
             DikoraFilterChip(

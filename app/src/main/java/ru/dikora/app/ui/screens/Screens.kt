@@ -4,8 +4,10 @@ import ru.dikora.app.ui.theme.DalveterAssetIcon
 import ru.dikora.app.ui.theme.DalveterIconKey
 import ru.dikora.app.ui.theme.DalveterStyledIcon
 import ru.dikora.app.ui.theme.LocalDalveterAppearanceSettings
+import ru.dikora.app.ui.theme.LocalAppearanceIconStyle
 import ru.dikora.app.data.appearance.AppearanceCardShape
 import ru.dikora.app.data.appearance.AppearanceDensity
+import ru.dikora.app.data.appearance.AppearanceIconStyle
 import ru.dikora.app.R
 import ru.dikora.app.ui.theme.DikoraNatureMark
 import ru.dikora.app.ui.theme.DikoraTokens
@@ -147,6 +149,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
@@ -158,6 +162,7 @@ import ru.dikora.app.LogoMark
 import ru.dikora.app.data.LocalStore
 import ru.dikora.app.data.ai.AiAnswer
 import ru.dikora.app.data.ai.AiRepository
+import ru.dikora.app.data.appearance.AppearanceGlassMode
 import ru.dikora.app.data.community.CommunityDraftStatus
 import ru.dikora.app.data.community.CommunityLoadResult
 import ru.dikora.app.data.community.CommunityRepository
@@ -250,6 +255,16 @@ internal fun HomeStatusRow(geoStatus: String, dataStatus: String, modifier: Modi
         )
     }
 }
+
+/** Drawer artwork is selected by destination, never by ImageVector equality. */
+private data class HomeDrawerDestination(
+    val id: String,
+    val label: String,
+    val glyph: androidx.compose.ui.graphics.vector.ImageVector,
+    val open: () -> Unit,
+    val iconKey: DalveterIconKey? = null,
+    val originalAsset: Int? = null,
+)
 
 @Composable
 fun HomeScreen(
@@ -643,21 +658,27 @@ fun HomeScreen(
                     HomeDrawerAssistantEntry(onClick = { drawerScope.launch { drawer.close(); onOpenAi() } })
                     // ЭТАП006 §4: grouped drawer — navigation / tools / system scannable sections.
                     val navigationDestinations = listOf(
-                        Triple("Главная", Icons.Rounded.Explore, { onNavigate(AppTab.HOME) }),
-                        Triple("Карта и места", Icons.Rounded.Map, { onNavigate(AppTab.PLACES) }),
-                        Triple("Знания", Icons.AutoMirrored.Rounded.MenuBook, onOpenKnowledge),
-                        Triple("План", Icons.Rounded.CalendarMonth, { onOpenPlannerSection(PlannerWorkspaceSection.ALL) }),
-                        Triple("Дневник", Icons.Rounded.EditNote, { onNavigate(AppTab.DIARY) })
+                        HomeDrawerDestination("home", "Главная", Icons.Rounded.Explore, { onNavigate(AppTab.HOME) },
+                            originalAsset = R.drawable.dv_trail3d_home),
+                        HomeDrawerDestination("map", "Карта и места", Icons.Rounded.Map, { onNavigate(AppTab.PLACES) }),
+                        HomeDrawerDestination("knowledge", "Знания", Icons.AutoMirrored.Rounded.MenuBook, onOpenKnowledge,
+                            originalAsset = R.drawable.dv_trail3d_knowledge),
+                        HomeDrawerDestination("plan", "План", Icons.Rounded.CalendarMonth, { onOpenPlannerSection(PlannerWorkspaceSection.ALL) },
+                            iconKey = DalveterIconKey.CALENDAR),
+                        HomeDrawerDestination("diary", "Дневник", Icons.Rounded.EditNote, { onNavigate(AppTab.DIARY) },
+                            iconKey = DalveterIconKey.NOTES)
                     )
                     val toolDestinations = listOf(
-                        Triple("Снаряжение", Icons.Rounded.Backpack, onOpenGear),
-                        Triple("Маршруты", Icons.Rounded.Map, { routeMode = false }),
-                        Triple("Сезоны", Icons.Rounded.Terrain, { onOpenSearch("сезон") }),
-                        Triple("Офлайн-центр", Icons.Rounded.Download, onOpenOfflineCenter)
+                        HomeDrawerDestination("gear", "Снаряжение", Icons.Rounded.Backpack, onOpenGear,
+                            originalAsset = R.drawable.dv_trail3d_gear),
+                        HomeDrawerDestination("routes", "Маршруты", Icons.Rounded.Map, { routeMode = false }),
+                        HomeDrawerDestination("season", "Сезоны", Icons.Rounded.Terrain, { onOpenSearch("сезон") }),
+                        HomeDrawerDestination("offline", "Офлайн-центр", Icons.Rounded.Download, onOpenOfflineCenter)
                     )
                     val systemDestinations = listOf(
-                        Triple("Уведомления и обзор", Icons.Rounded.Notifications, { overviewOpen = true }),
-                        Triple("Настройки", Icons.Rounded.Settings, { onNavigate(AppTab.PROFILE) })
+                        HomeDrawerDestination("overview", "Уведомления и обзор", Icons.Rounded.Notifications, { overviewOpen = true }),
+                        HomeDrawerDestination("settings", "Настройки", Icons.Rounded.Settings, { onNavigate(AppTab.PROFILE) },
+                            iconKey = DalveterIconKey.SETTINGS)
                     )
                     val drawerGroups = listOf(
                         Pair("Навигация", navigationDestinations),
@@ -672,20 +693,23 @@ fun HomeScreen(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.padding(start = 14.dp, top = 12.dp, bottom = 2.dp)
                         )
-                        destinations.forEach { (label, glyph, action) ->
+                        destinations.forEach { destination ->
                             NavigationDrawerItem(
-                                label = { Text(label) }, selected = false,
+                                label = { Text(destination.label) }, selected = false,
+                                modifier = Modifier.testTag("home-drawer-destination-${destination.id}"),
                                 icon = {
-                                    val themed = when (glyph) {
-                                        Icons.Rounded.Explore -> R.drawable.dv_trail3d_home
-                                        Icons.AutoMirrored.Rounded.MenuBook -> R.drawable.dv_trail3d_knowledge
-                                        Icons.Rounded.Backpack -> R.drawable.dv_trail3d_gear
-                                        else -> null
+                                    val glyphModifier = Modifier.testTag("home-drawer-icon-${destination.id}")
+                                    when {
+                                        destination.originalAsset != null -> TrailShortcutIcon(
+                                            destination.originalAsset, glyphModifier.size(30.dp))
+                                        destination.iconKey != null -> DalveterStyledIcon(
+                                            key = destination.iconKey, contentDescription = null,
+                                            modifier = glyphModifier.size(24.dp))
+                                        else -> Icon(destination.glyph, contentDescription = null,
+                                            modifier = glyphModifier.size(24.dp))
                                     }
-                                    if (themed == null) Icon(glyph, contentDescription = null)
-                                    else TrailShortcutIcon(themed, Modifier.size(30.dp))
                                 },
-                                onClick = { drawerScope.launch { drawer.close(); action() } }
+                                onClick = { drawerScope.launch { drawer.close(); destination.open() } }
                             )
                         }
                     }
@@ -874,13 +898,13 @@ fun HomeScreen(
                     val diary: () -> Unit = { onNavigate(AppTab.DIARY) }
                     if (horizontal) {
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                            HomeDashboardShortcut("План", "plan", R.drawable.dv_rework_checklist, plan, Modifier.weight(1f), stacked = false)
+                            HomeDashboardShortcut("План", "plan", R.drawable.dv_rework_checklist, plan, Modifier.weight(1f), stacked = false, iconKey = DalveterIconKey.CALENDAR)
                             HomeDashboardShortcut("Снаряжение", "gear", R.drawable.dv_rework_backpack, onOpenGear, Modifier.weight(1f), stacked = false, iconKey = DalveterIconKey.NAV_OUTING)
                             HomeDashboardShortcut("Дневник", "diary", R.drawable.dv_rework_book, diary, Modifier.weight(1f), stacked = false, iconKey = DalveterIconKey.BOOK)
                         }
                     } else {
                         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            HomeDashboardShortcut("План", "plan", R.drawable.dv_rework_checklist, plan, Modifier.fillMaxWidth(), stacked = true)
+                            HomeDashboardShortcut("План", "plan", R.drawable.dv_rework_checklist, plan, Modifier.fillMaxWidth(), stacked = true, iconKey = DalveterIconKey.CALENDAR)
                             HomeDashboardShortcut("Снаряжение", "gear", R.drawable.dv_rework_backpack, onOpenGear, Modifier.fillMaxWidth(), stacked = true, iconKey = DalveterIconKey.NAV_OUTING)
                             HomeDashboardShortcut("Дневник", "diary", R.drawable.dv_rework_book, diary, Modifier.fillMaxWidth(), stacked = true, iconKey = DalveterIconKey.BOOK)
                         }
@@ -1534,10 +1558,54 @@ fun HomeScreen(
     }
 }
 
+/** Home-only decorative treatment. A card is not itself an action: the existing
+ * CTA/shortcuts retain their independent outlines, semantics and touch targets. */
+internal data class HomeDashboardChromeTokens(
+    val top: Color,
+    val center: Color,
+    val bottom: Color,
+    val rimTop: Color,
+    val rimCenter: Color,
+    val rimBottom: Color,
+)
+
+internal fun homeDashboardChromeTokens(
+    colors: androidx.compose.material3.ColorScheme,
+    mode: AppearanceGlassMode,
+    intensity: Int,
+): HomeDashboardChromeTokens {
+    val strength = if (mode == AppearanceGlassMode.OFF) 0f else intensity.coerceIn(0, 100) / 100f
+    val neutralTop = colors.surfaceContainerHigh
+    val center = colors.surface
+    val bottom = colors.surfaceContainerLow
+    fun blend(base: Color, tint: Color, opacity: Float): Color =
+        tint.copy(alpha = opacity).compositeOver(base)
+    fun contrast(a: Color, b: Color): Float {
+        val x = a.luminance(); val y = b.luminance()
+        return (maxOf(x, y) + 0.05f) / (minOf(x, y) + 0.05f)
+    }
+    val requestedTint = if (mode == AppearanceGlassMode.CLEAR) 0.70f else 0.35f
+    val tinted = blend(neutralTop, colors.primaryContainer, requestedTint * strength)
+    // The title, status and error ink retain their existing semantic roles. Reject
+    // extra tint if the actual top or internal gradient samples lose contrast.
+    val bodyInks = listOf(colors.onSurface, colors.onSurfaceVariant, colors.error)
+    val top = if (strength > 0f && (0..8).all { stop ->
+            val sample = blend(center, tinted, stop / 8f)
+            bodyInks.all { contrast(it, sample) >= 4.55f }
+        }) tinted else neutralTop
+    val rimInk = blend(colors.outlineVariant, colors.primary, strength * 0.50f)
+    return HomeDashboardChromeTokens(
+        top, center, bottom,
+        blend(top, rimInk, 0.56f + strength * 0.12f),
+        blend(center, colors.outlineVariant, 0.36f),
+        blend(bottom, colors.outlineVariant, 0.62f),
+    )
+}
+
 /** Equal-size card family at normal content lengths; never force a fixed height
  * that clips a long label, an urgent warning, or Android's large-text settings. */
 @Composable
-private fun HomeDashboardBlock(
+internal fun HomeDashboardBlock(
     tag: String,
     title: String,
     iconKey: DalveterIconKey,
@@ -1550,6 +1618,9 @@ private fun HomeDashboardBlock(
     val colors = MaterialTheme.colorScheme
     val appearance = LocalDalveterAppearanceSettings.current
     val compact = appearance.density == AppearanceDensity.COMPACT
+    val chrome = remember(colors, appearance.glassMode, appearance.glassIntensity) {
+        homeDashboardChromeTokens(colors, appearance.glassMode, appearance.glassIntensity)
+    }
     val cardShape = if (appearance.cardShape == AppearanceCardShape.ROUNDED) {
         RoundedCornerShape(32.dp)
     } else DikoraTokens.cardRadiusLarge
@@ -1557,18 +1628,20 @@ private fun HomeDashboardBlock(
         modifier = Modifier.widthIn(max = 600.dp).fillMaxWidth().testTag("home-block-$tag"),
         shape = cardShape,
         colors = CardDefaults.cardColors(containerColor = colors.surface, contentColor = colors.onSurface),
-        border = BorderStroke(1.dp, colors.outlineVariant),
+        border = BorderStroke(1.dp, Brush.verticalGradient(
+            listOf(chrome.rimTop, chrome.rimCenter, chrome.rimBottom)
+        )),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
     ) {
-        // Subtle, opaque tonal layers keep every status readable in both themes.
-        // The smaller vertical gutters/gap pay for the larger badge without
-        // increasing the normal 212dp card budget. Long content still expands.
+        // A soft directional rim and opaque accent-aware top are local decoration,
+        // not blur or refraction. The fixed ordinary geometry and lower CTA backdrop
+        // remain unchanged; long content can still grow.
         Column(
             modifier = Modifier.fillMaxWidth().heightIn(min = 212.dp)
                 .background(Brush.verticalGradient(
-                    0f to colors.surfaceContainerHigh,
-                    0.34f to colors.surface,
-                    1f to colors.surfaceContainerLow,
+                    0f to chrome.top,
+                    0.34f to chrome.center,
+                    1f to chrome.bottom,
                 ))
                 .padding(horizontal = 14.dp, vertical = if (compact) 10.dp else 12.dp),
             verticalArrangement = Arrangement.SpaceBetween,
@@ -1597,7 +1670,8 @@ private fun HomeDashboardBlock(
                         }
                     }
                     Text(title, modifier = Modifier.weight(1f).semantics { heading() },
-                        style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                        style = MaterialTheme.typography.titleLarge.copy(fontSize = 24.sp,
+                            lineHeight = 30.sp, letterSpacing = 0.sp), fontWeight = FontWeight.SemiBold)
                 }
                 Column(verticalArrangement = Arrangement.spacedBy(if (compact) 3.dp else 4.dp), content = body)
             }
@@ -1644,10 +1718,7 @@ private fun HomeDashboardShortcut(
         RoundedCornerShape(20.dp)
     } else DikoraTokens.controlRadius
     val drawIcon: @Composable (Modifier) -> Unit = { iconModifier ->
-        if (iconKey != null) DalveterStyledIcon(key = iconKey, contentDescription = null,
-            tint = MaterialTheme.colorScheme.primary, modifier = iconModifier)
-        else Icon(androidx.compose.ui.res.painterResource(iconRes), contentDescription = null,
-            tint = MaterialTheme.colorScheme.primary, modifier = iconModifier)
+        HomeDashboardShortcutGlyph(iconRes, iconKey, iconModifier.testTag("home-outing-shortcut-icon-$tag"))
     }
     Surface(
         onClick = onClick,
@@ -1671,6 +1742,23 @@ private fun HomeDashboardShortcut(
                 Text(label, style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center)
             }
         }
+    }
+}
+
+/** Keep the existing caller-supplied outline artwork exactly; the optional semantic key
+ * selects alternate rounded artwork only. This avoids replacing Plan's original checklist. */
+@Composable
+internal fun HomeDashboardShortcutGlyph(
+    iconRes: Int,
+    iconKey: DalveterIconKey?,
+    modifier: Modifier = Modifier,
+) {
+    if (iconKey != null && LocalAppearanceIconStyle.current == AppearanceIconStyle.ROUNDED) {
+        DalveterStyledIcon(key = iconKey, contentDescription = null,
+            tint = MaterialTheme.colorScheme.primary, modifier = modifier)
+    } else {
+        Icon(androidx.compose.ui.res.painterResource(iconRes), contentDescription = null,
+            tint = MaterialTheme.colorScheme.primary, modifier = modifier)
     }
 }
 

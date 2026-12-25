@@ -159,8 +159,65 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 import java.util.concurrent.atomic.AtomicReference
 
-private enum class WeatherSection(val title: String) {
+internal enum class WeatherSection(val title: String) {
     NOW("Сейчас"), FORECAST("Прогноз"), HOURLY("Почасовая"), DIARY("Дневник"), OUTINGS("На выездах"), PLACES("Места"), HISTORY("История")
+}
+
+/** Fractional position and width of the actual visible horizontal rail viewport. */
+internal data class WeatherSectionScrollThumb(val startFraction: Float, val widthFraction: Float)
+
+internal fun weatherSectionScrollThumb(
+    viewportWidthPx: Float,
+    maxScrollPx: Int,
+    scrollPx: Int,
+    rtl: Boolean
+): WeatherSectionScrollThumb? {
+    if (!viewportWidthPx.isFinite() || viewportWidthPx <= 0f || maxScrollPx <= 0 || maxScrollPx == Int.MAX_VALUE) return null
+    val width = viewportWidthPx / (viewportWidthPx + maxScrollPx.toFloat())
+    val progress = scrollPx.coerceIn(0, maxScrollPx).toFloat() / maxScrollPx.toFloat()
+    return WeatherSectionScrollThumb(
+        startFraction = (1f - width) * (if (rtl) (1f - progress) else progress),
+        widthFraction = width
+    )
+}
+
+/** Existing section selection and horizontal scroll; the thin position cue is decorative. */
+@Composable
+internal fun WeatherSectionRail(selectedSection: WeatherSection, onSelect: (WeatherSection) -> Unit) {
+    val railScroll = rememberScrollState()
+    Row(
+        Modifier.fillMaxWidth().horizontalScroll(railScroll).dvTestTag("dv_weather_sections")
+            .padding(horizontal = DikoraTokens.pageGutter),
+        horizontalArrangement = Arrangement.spacedBy(6.dp)
+    ) {
+        WeatherSection.entries.forEach { section ->
+            FilterChip(
+                selected = selectedSection == section,
+                onClick = { onSelect(section) },
+                modifier = Modifier.dvTestTag("dv_weather_${section.name.lowercase(java.util.Locale.ROOT)}"),
+                label = { Text(section.title) }
+            )
+        }
+    }
+
+    val trackColor = MaterialTheme.colorScheme.outlineVariant
+    val thumbColor = MaterialTheme.colorScheme.primary
+    Canvas(Modifier.fillMaxWidth().height(5.dp).dvTestTag("dv_weather_scroll_indicator")) {
+        val thumb = weatherSectionScrollThumb(
+            size.width, railScroll.maxValue, railScroll.value,
+            rtl = layoutDirection == androidx.compose.ui.unit.LayoutDirection.Rtl
+        ) ?: return@Canvas
+        val inset = DikoraTokens.pageGutter.toPx()
+        val trackWidth = size.width - 2f * inset
+        if (trackWidth <= 0f) return@Canvas
+        val y = size.height / 2f
+        val start = inset + trackWidth * thumb.startFraction
+        val end = start + trackWidth * thumb.widthFraction
+        drawLine(trackColor, Offset(inset, y), Offset(inset + trackWidth, y),
+            strokeWidth = 2.dp.toPx(), cap = StrokeCap.Round)
+        drawLine(thumbColor, Offset(start, y), Offset(end, y),
+            strokeWidth = 2.dp.toPx(), cap = StrokeCap.Round)
+    }
 }
 
 @Composable
@@ -447,11 +504,7 @@ fun WeatherScreen(
             icon = Icons.Rounded.Cloud,
             onBack = onBack
         )
-        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).dvTestTag("dv_weather_sections").padding(horizontal = DikoraTokens.pageGutterCompact), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            WeatherSection.entries.forEach { section ->
-                FilterChip(selected = selectedSection == section, onClick = { selectedSection = section }, modifier = Modifier.dvTestTag("dv_weather_${section.name.lowercase(java.util.Locale.ROOT)}"), label = { Text(section.title) })
-            }
-        }
+        WeatherSectionRail(selectedSection) { selectedSection = it }
         val weatherReadError = loadError
         if (weatherReadError != null) {
             DikoraErrorState(

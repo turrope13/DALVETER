@@ -4,7 +4,16 @@ import ru.dikora.app.ui.theme.dvTestTag
 import ru.dikora.app.ui.theme.DalveterAssetIcon
 import ru.dikora.app.R
 import ru.dikora.app.ui.theme.DikoraTokens
-import ru.dikora.app.ui.theme.DikoraExpeditionHeader
+import ru.dikora.app.ui.theme.DikoraModuleHeader
+import ru.dikora.app.ui.theme.DalveterIconKey
+import ru.dikora.app.ui.theme.DalveterStyledIcon
+import ru.dikora.app.ui.theme.LocalDalveterAppearanceSettings
+import ru.dikora.app.ui.theme.dikoraControlHeightDp
+import ru.dikora.app.data.appearance.AppearanceCardShape
+import ru.dikora.app.data.appearance.AppearanceDensity
+import ru.dikora.app.ui.theme.DikoraPrimaryButton
+import ru.dikora.app.ui.theme.dikoraTileColumns
+import ru.dikora.app.ui.theme.stackDikoraSection
 import ru.dikora.app.ui.theme.DikoraSearchField
 import ru.dikora.app.ui.theme.DikoraLoadingState
 import ru.dikora.app.ui.theme.DikoraErrorState
@@ -14,6 +23,7 @@ import ru.dikora.app.ui.theme.DikoraSecondaryButton
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
@@ -21,7 +31,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -39,6 +51,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Build
+import androidx.compose.material.icons.rounded.Backpack
 import androidx.compose.material.icons.rounded.CalendarMonth
 import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.Edit
@@ -84,9 +97,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.CancellationException
@@ -337,27 +354,54 @@ fun GearScreen(
     var inventoryPage by rememberSaveable(query, direction, category, sort, conditionFilter, favoritesOnly, recentlyAddedOnly, attentionOnly, groupByCategory) { mutableStateOf(0) }
     val inventorySlice = remember(orderedItems, inventoryPage) { gearPage(orderedItems, inventoryPage) }
 
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        // Keep the Back anchor and inventory CTA outside the scroll area.
+        // On small/large-text windows, the tabs and status scroll with content
+        // so they cannot consume all available space above the primary action.
+        val scrollControls = stackDikoraSection(maxWidth.value, LocalDensity.current.fontScale) || maxHeight < 480.dp
+        val catalogControls: @Composable (Modifier) -> Unit = { modifier ->
+            GearCatalogControls(
+                showKits = showKits,
+                itemsCount = items.size,
+                kitsCount = kits.size,
+                status = if (loading) "Обновление…" else if (loadError != null) "Каталог недоступен · изменения заблокированы" else "Локальный каталог",
+                hasError = loadError != null,
+                refreshEnabled = !loading && !mutationInProgress,
+                onInventory = { showKits = false },
+                onKits = { showKits = true },
+                onRefresh = ::reload,
+                modifier = modifier,
+            )
+        }
     Column(Modifier.fillMaxSize()) {
-        DikoraExpeditionHeader(
+        DikoraModuleHeader(
             title = "Снаряжение",
-            assetPath = "visual/bg_alpine_trail.webp",
             subtitle = "Личный каталог снаряжения",
-            icon = Icons.Rounded.Build,
-            onBack = onBack
+            icon = Icons.Rounded.Backpack,
+            onBack = onBack,
         )
-        FlowRow(Modifier.fillMaxWidth().padding(horizontal = DikoraTokens.pageGutter), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            FilterChip(selected = !showKits, onClick = { showKits = false }, modifier = Modifier.dvTestTag("dv_gear_inventory"), label = { Text("Инвентарь · ${items.size}") })
-            FilterChip(selected = showKits, onClick = { showKits = true }, modifier = Modifier.dvTestTag("dv_gear_kits"), label = { Text("Комплекты · ${kits.size}") })
-        }
-        Row(Modifier.fillMaxWidth().padding(horizontal = DikoraTokens.pageGutter), verticalAlignment = Alignment.CenterVertically) {
-            Text(if (loading) "Обновление…" else if (loadError != null) "Каталог недоступен · изменения заблокированы" else "Локальный каталог", modifier = Modifier.weight(1f), style = MaterialTheme.typography.labelSmall, color = if (loadError != null) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant)
-            TextButton(enabled = !loading && !mutationInProgress, onClick = ::reload) { Text("Обновить") }
-        }
+        if (!scrollControls) catalogControls(Modifier.padding(horizontal = DikoraTokens.pageGutter))
         if (loading && snapshot == null) {
-            Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) { DikoraLoadingState(label = "Открываем каталог") }
+            if (scrollControls) {
+                Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())
+                    .padding(horizontal = DikoraTokens.pageGutter)) {
+                    catalogControls(Modifier.fillMaxWidth())
+                    DikoraLoadingState(label = "Открываем каталог")
+                }
+            } else {
+                Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) { DikoraLoadingState(label = "Открываем каталог") }
+            }
         } else if (loadError != null) {
-            Box(Modifier.weight(1f).fillMaxWidth().padding(DikoraTokens.pageGutter)) {
-                DikoraErrorState(loadError.orEmpty(), retryLabel = "Повторить чтение", onRetry = ::reload)
+            if (scrollControls) {
+                Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())
+                    .padding(horizontal = DikoraTokens.pageGutter)) {
+                    catalogControls(Modifier.fillMaxWidth())
+                    DikoraErrorState(loadError.orEmpty(), retryLabel = "Повторить чтение", onRetry = ::reload)
+                }
+            } else {
+                Box(Modifier.weight(1f).fillMaxWidth().padding(DikoraTokens.pageGutter)) {
+                    DikoraErrorState(loadError.orEmpty(), retryLabel = "Повторить чтение", onRetry = ::reload)
+                }
             }
         } else if (showKits) {
             Box(Modifier.weight(1f).fillMaxWidth()) {
@@ -370,18 +414,23 @@ fun GearScreen(
                     onDelete = { deletingKit = it },
                     onCopy = { kit -> runMutation({ repository.saveKit(GearKitDraft(null, "${kit.name} — копия", kit.itemIds.toSet())).getOrThrow() }) },
                     onOpenRelatedPlans = onOpenRelatedPlans,
-                    initialQuery = initialKitQuery
+                    initialQuery = initialKitQuery,
+                    headerContent = { if (scrollControls) catalogControls(Modifier.fillMaxWidth()) },
                 )
             }
         } else {
             Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = DikoraTokens.pageGutter)) {
+                if (scrollControls) catalogControls(Modifier.fillMaxWidth())
                 val inventory = remember(snapshot, reviewThrough) { snapshot?.let { analyzeGearInventory(it, reviewThrough) } }
                 if (inventory != null && !loading && loadError == null) {
-                    Card(Modifier.fillMaxWidth().padding(top = 8.dp)) {
-                        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Text("Мой инвентарь", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                            Text("Позиций: ${inventory.distinctItems} · Единиц: ${inventory.totalUnits}")
-                            Text("Требуют ремонта: ${inventory.repairItems.size} · Изношены: ${inventory.wornItems.size}")
+                    GearPresentationCard(Modifier.fillMaxWidth().padding(top = DikoraTokens.spaceSmall)) {
+                        Column(Modifier.padding(gearPanelPadding(DikoraTokens.spaceMedium)), verticalArrangement = Arrangement.spacedBy(DikoraTokens.spaceSmall)) {
+                            GearSectionTitle("Мой инвентарь", R.drawable.dv_rework_backpack)
+                            GearSummaryPair(
+                                "Позиций: ${inventory.distinctItems} · Единиц: ${inventory.totalUnits}",
+                                "Требуют ремонта: ${inventory.repairItems.size} · Изношены: ${inventory.wornItems.size}",
+                                needsAttention = inventory.repairItems.isNotEmpty() || inventory.wornItems.isNotEmpty(),
+                            )
                             if (inventory.excludedItemIds.isNotEmpty() || inventory.excludedKitIds.isNotEmpty()) {
                                 Text("Исключено из итогов: предметов ${inventory.excludedItemIds.size}, комплектов ${inventory.excludedKitIds.size}. Проверьте неоднозначные или некорректные записи.",
                                     color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
@@ -389,13 +438,13 @@ fun GearScreen(
                             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 FilterChip(selected = conditionFilter == GearCondition.REPAIR,
                                     onClick = { conditionFilter = if (conditionFilter == GearCondition.REPAIR) null else GearCondition.REPAIR },
-                                    label = { Text("Ремонт") })
+                                    modifier = Modifier.heightIn(min = DikoraTokens.touchTarget), label = { Text("Ремонт") })
                                 FilterChip(selected = conditionFilter == GearCondition.WORN,
                                     onClick = { conditionFilter = if (conditionFilter == GearCondition.WORN) null else GearCondition.WORN },
-                                    label = { Text("Износ") })
+                                    modifier = Modifier.heightIn(min = DikoraTokens.touchTarget), label = { Text("Износ") })
                             }
                             FilterChip(selected = attentionOnly, onClick = { attentionOnly = !attentionOnly },
-                                label = { Text("Проверить · ${attention.size}") })
+                                modifier = Modifier.heightIn(min = DikoraTokens.touchTarget), label = { Text("Проверить · ${attention.size}") })
                             if (attention.isNotEmpty()) Text("Сроки до ${reviewThrough.format(java.time.format.DateTimeFormatter.ofPattern("dd.MM.yyyy"))}, наличие и состояние.", style = MaterialTheme.typography.bodySmall)
                             Text("По сохранённым данным, не проверка исправности.", style = MaterialTheme.typography.bodySmall)
                         }
@@ -408,9 +457,12 @@ fun GearScreen(
                     modifier = Modifier.padding(top = DikoraTokens.spaceSmall)
                 )
                 val filterCount = listOf(direction != null, category != null, conditionFilter != null, favoritesOnly, recentlyAddedOnly, attentionOnly).count { it }
-                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    Text("Найдено: ${visibleItems.size} из ${items.size}", modifier = Modifier.weight(1f), style = MaterialTheme.typography.labelLarge)
-                    TextButton(onClick = { inventoryFiltersOpen = !inventoryFiltersOpen }) {
+                FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(DikoraTokens.spaceSmall)) {
+                    Box(Modifier.heightIn(min = DikoraTokens.touchTarget), contentAlignment = Alignment.CenterStart) {
+                        Text("Найдено: ${visibleItems.size} из ${items.size}", style = MaterialTheme.typography.labelLarge)
+                    }
+                    TextButton(onClick = { inventoryFiltersOpen = !inventoryFiltersOpen },
+                        modifier = Modifier.heightIn(min = DikoraTokens.touchTarget)) {
                         Text((if (inventoryFiltersOpen) "Скрыть фильтры" else "Фильтры") + (if (filterCount > 0) " ($filterCount)" else ""))
                     }
                 }
@@ -448,11 +500,12 @@ fun GearScreen(
                 }
                 Card(
                     modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
-                    shape = DikoraTokens.cardRadius,
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f))
+                    shape = gearPresentationShape(),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                 ) {
-                    Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text("Сводка каталога", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                    Column(Modifier.padding(gearPanelPadding(12.dp)), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        GearSectionTitle("Сводка каталога", R.drawable.dv_rework_checklist)
                         Text(
                             "${items.size} предметов · ${GearCategory.entries.count { c -> items.any { it.category == c } }} категорий · ${GearDirection.entries.count { d -> items.any { it.direction == d } }} направлений",
                             style = MaterialTheme.typography.bodySmall
@@ -480,11 +533,15 @@ fun GearScreen(
                 }
                 favoriteError?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall); TextButton(onClick = ::reload, enabled = !loading && !favoriteBusy) { Text("Обновить избранное") } }
                 maintenanceError?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
-                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    Text("Найдено: ${visibleItems.size} из ${items.size}", modifier = Modifier.weight(1f), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    FilterChip(selected = groupByCategory, onClick = { groupByCategory = !groupByCategory }, label = { Text(if (groupByCategory) "По категориям" else "Без групп") })
+                FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(DikoraTokens.spaceSmall)) {
+                    Box(Modifier.heightIn(min = DikoraTokens.touchTarget), contentAlignment = Alignment.CenterStart) {
+                        Text("Найдено: ${visibleItems.size} из ${items.size}", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    FilterChip(selected = groupByCategory, onClick = { groupByCategory = !groupByCategory },
+                        modifier = Modifier.heightIn(min = DikoraTokens.touchTarget),
+                        label = { Text(if (groupByCategory) "По категориям" else "Без групп") })
                     Box {
-                        TextButton(onClick = { showSortMenu = true }) { Text(sort.label) }
+                        TextButton(onClick = { showSortMenu = true }, modifier = Modifier.heightIn(min = DikoraTokens.touchTarget)) { Text(sort.label) }
                         DropdownMenu(expanded = showSortMenu, onDismissRequest = { showSortMenu = false }) {
                             GearSort.entries.forEach { option ->
                                 DropdownMenuItem(text = { Text(option.label) }, onClick = { sort = option; showSortMenu = false })
@@ -538,18 +595,19 @@ fun GearScreen(
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
-            Button(
+            DikoraPrimaryButton(
                 onClick = { creatingItem = true },
                 enabled = snapshot != null && loadError == null && !loading && !mutationInProgress,
-                modifier = Modifier.fillMaxWidth().padding(horizontal = DikoraTokens.pageGutter, vertical = 10.dp).height(DikoraTokens.controlHeight).dvTestTag("dv_gear_add"),
-                shape = DikoraTokens.controlRadius
+                modifier = Modifier.fillMaxWidth().padding(horizontal = DikoraTokens.pageGutter, vertical = 10.dp)
+                    .heightIn(min = DikoraTokens.touchTarget).dvTestTag("dv_gear_add"),
             ) {
-                DalveterAssetIcon(R.drawable.dv_action_add, contentDescription = null)
+                DalveterStyledIcon(DalveterIconKey.ADD, contentDescription = null)
                 Spacer(Modifier.width(7.dp))
                 Text("Добавить предмет", fontWeight = FontWeight.SemiBold)
             }
         }
         SnackbarHost(hostState = snackbar, modifier = Modifier.align(Alignment.CenterHorizontally))
+    }
     }
 
     if (creatingItem && snapshot != null && loadError == null) {
@@ -667,6 +725,144 @@ fun GearScreen(
 
 }
 
+/** Catalogue controls use the same commands and labels; their layout alone
+ * changes to keep every control within the scrollable viewport. */
+@Composable
+@OptIn(ExperimentalLayoutApi::class)
+private fun GearCatalogControls(
+    showKits: Boolean,
+    itemsCount: Int,
+    kitsCount: Int,
+    status: String,
+    hasError: Boolean,
+    refreshEnabled: Boolean,
+    onInventory: () -> Unit,
+    onKits: () -> Unit,
+    onRefresh: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    BoxWithConstraints(modifier.fillMaxWidth()) {
+        val fontScale = LocalDensity.current.fontScale
+        val sideBySide = dikoraTileColumns(maxWidth.value, fontScale, 2, 145f, 8f) == 2 && fontScale < 1.3f
+        val inventoryTab: @Composable (Modifier) -> Unit = { tabModifier ->
+            FilterChip(selected = !showKits, onClick = onInventory,
+                modifier = tabModifier.heightIn(min = DikoraTokens.touchTarget).dvTestTag("dv_gear_inventory"),
+                label = { Text("Инвентарь · $itemsCount") })
+        }
+        val kitsTab: @Composable (Modifier) -> Unit = { tabModifier ->
+            FilterChip(selected = showKits, onClick = onKits,
+                modifier = tabModifier.heightIn(min = DikoraTokens.touchTarget).dvTestTag("dv_gear_kits"),
+                label = { Text("Комплекты · $kitsCount") })
+        }
+        Column(verticalArrangement = Arrangement.spacedBy(DikoraTokens.spaceTight)) {
+            if (sideBySide) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(DikoraTokens.spaceSmall)) {
+                    inventoryTab(Modifier.weight(1f))
+                    kitsTab(Modifier.weight(1f))
+                }
+            } else {
+                Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(DikoraTokens.spaceTight)) {
+                    inventoryTab(Modifier.fillMaxWidth())
+                    kitsTab(Modifier.fillMaxWidth())
+                }
+            }
+            FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(DikoraTokens.spaceSmall)) {
+                Box(Modifier.heightIn(min = DikoraTokens.touchTarget), contentAlignment = Alignment.CenterStart) {
+                    Text(status, style = MaterialTheme.typography.labelMedium,
+                        color = if (hasError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                TextButton(enabled = refreshEnabled, onClick = onRefresh,
+                    modifier = Modifier.heightIn(min = DikoraTokens.touchTarget)) { Text("Обновить") }
+            }
+        }
+    }
+}
+
+/** Gear catalogue styling only. Dense layout changes just interior padding, never hit minima.
+ * Status, error, and action surfaces stay opaque, independently of decorative glass settings. */
+@Composable
+private fun gearPresentationShape() = if (LocalDalveterAppearanceSettings.current.cardShape == AppearanceCardShape.ROUNDED) {
+    DikoraTokens.cardRadiusLarge
+} else {
+    DikoraTokens.cardRadius
+}
+
+@Composable
+private fun gearPanelPadding(normal: Dp): Dp =
+    if (LocalDalveterAppearanceSettings.current.density == AppearanceDensity.COMPACT) normal - 2.dp else normal
+
+@Composable
+private fun GearPresentationCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    Card(modifier = modifier, shape = gearPresentationShape(),
+        colors = CardDefaults.cardColors(containerColor = colors.surface, contentColor = colors.onSurface),
+        border = BorderStroke(1.dp, colors.outlineVariant),
+        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp), content = content)
+}
+
+@Composable
+private fun GearClickablePresentationCard(onClick: () -> Unit, modifier: Modifier = Modifier,
+    content: @Composable ColumnScope.() -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    Card(onClick = onClick, modifier = modifier.heightIn(min = dikoraControlHeightDp(LocalDensity.current.fontScale).dp),
+        shape = gearPresentationShape(), colors = CardDefaults.cardColors(containerColor = colors.surface, contentColor = colors.onSurface),
+        border = BorderStroke(1.dp, colors.outline),
+        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp), content = content)
+}
+
+@Composable
+private fun GearSectionTitle(title: String, iconRes: Int) {
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(DikoraTokens.spaceSmall)) {
+        Surface(shape = DikoraTokens.controlRadius, color = MaterialTheme.colorScheme.primaryContainer) {
+            Box(Modifier.size(36.dp), contentAlignment = Alignment.Center) {
+                if (iconRes == R.drawable.dv_rework_backpack) {
+                    // The existing backpack is the default outline for this known semantic key.
+                    DalveterStyledIcon(DalveterIconKey.NAV_OUTING, contentDescription = null,
+                        modifier = Modifier.size(22.dp), tint = MaterialTheme.colorScheme.onPrimaryContainer)
+                } else {
+                    // Specialized checklist artwork keeps its original resource.
+                    DalveterAssetIcon(iconRes, modifier = Modifier.size(22.dp), contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onPrimaryContainer)
+                }
+            }
+        }
+        Text(title, modifier = Modifier.weight(1f).semantics { heading() },
+            style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+    }
+}
+
+@Composable
+private fun GearSummaryPair(first: String, second: String, needsAttention: Boolean) {
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val fontScale = LocalDensity.current.fontScale
+        val sideBySide = dikoraTileColumns(maxWidth.value, fontScale, 2, 150f, 8f) == 2 && fontScale < 1.3f
+        if (sideBySide) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(DikoraTokens.spaceSmall)) {
+                GearSummaryTile(first, false, Modifier.weight(1f))
+                GearSummaryTile(second, needsAttention, Modifier.weight(1f))
+            }
+        } else {
+            Column(verticalArrangement = Arrangement.spacedBy(DikoraTokens.spaceSmall)) {
+                GearSummaryTile(first, false, Modifier.fillMaxWidth())
+                GearSummaryTile(second, needsAttention, Modifier.fillMaxWidth())
+            }
+        }
+    }
+}
+
+@Composable
+private fun GearSummaryTile(label: String, attention: Boolean, modifier: Modifier) {
+    val colors = MaterialTheme.colorScheme
+    Surface(modifier = modifier.heightIn(min = 72.dp), shape = DikoraTokens.controlRadius,
+        color = if (attention) colors.tertiaryContainer else colors.surfaceVariant,
+        contentColor = if (attention) colors.onTertiaryContainer else colors.onSurfaceVariant) {
+        Box(Modifier.padding(gearPanelPadding(12.dp)), contentAlignment = Alignment.CenterStart) {
+            Text(label, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+        }
+    }
+}
+
 @Composable
 @OptIn(ExperimentalLayoutApi::class)
 private fun GearKitsPanel(
@@ -678,7 +874,8 @@ private fun GearKitsPanel(
     onDelete: (GearKit) -> Unit,
     onCopy: (GearKit) -> Unit,
     onOpenRelatedPlans: (String) -> Unit,
-    initialQuery: String = ""
+    initialQuery: String = "",
+    headerContent: @Composable () -> Unit = {},
 ) {
     var query by rememberSaveable(initialQuery) { mutableStateOf(initialQuery) }
     var customOnly by rememberSaveable { mutableStateOf(false) }
@@ -705,13 +902,10 @@ private fun GearKitsPanel(
     var kitPage by rememberSaveable(query, customOnly, attentionOnly) { mutableStateOf(0) }
     val kitSlice = remember(filteredKits, kitPage) { gearPage(filteredKits, kitPage) }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = DikoraTokens.pageGutter)) {
-        Card(
-            modifier = Modifier.fillMaxWidth().padding(vertical = DikoraTokens.spaceSmall),
-            shape = DikoraTokens.cardRadius,
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
-        ) {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text("Готовность комплектов", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+        headerContent()
+        GearPresentationCard(Modifier.fillMaxWidth().padding(vertical = DikoraTokens.spaceSmall)) {
+            Column(Modifier.padding(gearPanelPadding(DikoraTokens.spaceMedium)), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                GearSectionTitle("Готовность комплектов", R.drawable.dv_rework_checklist)
                 Text(
                     "Без отмеченных проблем: ${healthById.values.count { it.hasNoKnownConditionIssues }} · Проверить: $attentionCount",
                     style = MaterialTheme.typography.bodyMedium
@@ -719,7 +913,7 @@ private fun GearKitsPanel(
                 Text("По записям инвентаря. Перед выездом проверь вещи вручную.", style = MaterialTheme.typography.bodySmall)
             }
         }
-        OutlinedButton(onClick = { compareKits = true }, enabled = kits.groupBy { it.id }.values.count { it.size == 1 && it[0].id.isNotBlank() } >= 2, modifier = Modifier.fillMaxWidth()) { Text("Сравнить два комплекта") }
+        DikoraSecondaryButton(onClick = { compareKits = true }, enabled = kits.groupBy { it.id }.values.count { it.size == 1 && it[0].id.isNotBlank() } >= 2, modifier = Modifier.fillMaxWidth()) { Text("Сравнить два комплекта") }
         DikoraSearchField(value = query, onValueChange = { query = it }, label = "Найти комплект", modifier = Modifier.padding(bottom = 7.dp))
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilterChip(selected = customOnly, onClick = { customOnly = !customOnly }, label = { Text("Мои комплекты") })
@@ -728,11 +922,14 @@ private fun GearKitsPanel(
         Text("Найдено комплектов: ${filteredKits.size} из ${kits.size}", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(vertical = 6.dp))
         GearPageControls(kitSlice.page, kitSlice.pageCount) { kitPage = it }
         kitSlice.rows.forEach { kit ->
-            Card(shape = DikoraTokens.cardRadius, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
-                Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)) {
-                    Surface(onClick = { onEdit(kit) }, color = MaterialTheme.colorScheme.surface) {
+            GearPresentationCard(Modifier.fillMaxWidth()) {
+                Column(Modifier.fillMaxWidth().padding(horizontal = gearPanelPadding(12.dp), vertical = gearPanelPadding(8.dp))) {
+                    Surface(onClick = { onEdit(kit) }, color = MaterialTheme.colorScheme.surface,
+                        modifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.touchTarget),
+                        shape = DikoraTokens.controlRadius) {
                         Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                            Icon(Icons.Rounded.Build, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                            DalveterAssetIcon(R.drawable.dv_rework_checklist, modifier = Modifier.size(24.dp),
+                                contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                             Column(Modifier.padding(start = 11.dp).weight(1f)) {
                                 Text(kit.name, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
                                 val health = healthById[kit.id]
@@ -768,13 +965,13 @@ private fun GearKitsPanel(
                             }
                         }
                     }
-                    TextButton(onClick = { loadKitId = kit.id }) { Text("Вес и комплектность") }
-                    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), verticalAlignment = Alignment.CenterVertically) {
+                    TextButton(onClick = { loadKitId = kit.id }, modifier = Modifier.heightIn(min = DikoraTokens.touchTarget)) { Text("Вес и комплектность") }
+                    FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(DikoraTokens.spaceSmall)) {
                         LocalExportButton(request = ru.dikora.app.data.export.LocalExportRequest("GEAR", "KIT", kit.id, "GEAR-${kit.name}"))
-                        TextButton(onClick = { onOpenRelatedPlans(kit.id) }) { Text("Планы") }
-                        TextButton(onClick = { onCopy(kit) }) { Text("Копировать") }
+                        TextButton(onClick = { onOpenRelatedPlans(kit.id) }, modifier = Modifier.heightIn(min = DikoraTokens.touchTarget)) { Text("Планы") }
+                        TextButton(onClick = { onCopy(kit) }, modifier = Modifier.heightIn(min = DikoraTokens.touchTarget)) { Text("Копировать") }
                         if (!kit.isBuiltIn) {
-                            TextButton(onClick = { onDelete(kit) }) {
+                            TextButton(onClick = { onDelete(kit) }, modifier = Modifier.heightIn(min = DikoraTokens.touchTarget)) {
                                 DalveterAssetIcon(R.drawable.dv_action_trash, contentDescription = null, tint = MaterialTheme.colorScheme.error)
                                 Text("Удалить", color = MaterialTheme.colorScheme.error)
                             }
@@ -795,8 +992,9 @@ private fun GearKitsPanel(
                 }) { Text("Сбросить поиск и фильтры") }
             }
         }
-        Button(onClick = onCreate, modifier = Modifier.fillMaxWidth().padding(top = 6.dp, bottom = 20.dp).height(DikoraTokens.controlHeight).dvTestTag("dv_kit_add"), shape = DikoraTokens.controlRadius) {
-            DalveterAssetIcon(R.drawable.dv_action_add, contentDescription = null); Spacer(Modifier.width(6.dp)); Text("Создать комплект")
+        DikoraPrimaryButton(onClick = onCreate, modifier = Modifier.fillMaxWidth().padding(top = 6.dp, bottom = 20.dp)
+            .heightIn(min = DikoraTokens.touchTarget).dvTestTag("dv_kit_add")) {
+            DalveterStyledIcon(DalveterIconKey.ADD, contentDescription = null); Spacer(Modifier.width(6.dp)); Text("Создать комплект")
         }
     }
     if (compareKits) GearKitComparisonDialog(kits, items, onOpenKit = { kit ->
@@ -809,26 +1007,44 @@ private fun GearKitsPanel(
 }
 
 @Composable
+@OptIn(ExperimentalLayoutApi::class)
 private fun GearPageControls(page: Int, pageCount: Int, onPage: (Int) -> Unit) {
     if (pageCount <= 1) return
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-        TextButton(enabled = page > 0, onClick = { onPage(page - 1) }) { Text("Назад") }
-        Text("${page + 1} / $pageCount", style = MaterialTheme.typography.labelMedium)
-        TextButton(enabled = page + 1 < pageCount, onClick = { onPage(page + 1) }) { Text("Далее") }
+    FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+        TextButton(enabled = page > 0, onClick = { onPage(page - 1) },
+            modifier = Modifier.heightIn(min = DikoraTokens.touchTarget)) { Text("Назад") }
+        Box(Modifier.heightIn(min = DikoraTokens.touchTarget), contentAlignment = Alignment.CenterStart) {
+            Text("${page + 1} / $pageCount", style = MaterialTheme.typography.labelMedium)
+        }
+        TextButton(enabled = page + 1 < pageCount, onClick = { onPage(page + 1) },
+            modifier = Modifier.heightIn(min = DikoraTokens.touchTarget)) { Text("Далее") }
     }
 }
 
 @Composable
 private fun GearItemCard(item: GearItem, repository: GearRepository, favorite: Boolean, favoriteAvailable: Boolean, attention: Set<GearAttentionReason>, onFavorite: () -> Unit, onClick: () -> Unit) {
-    Card(onClick = onClick, shape = DikoraTokens.cardRadius, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
-        Row(Modifier.fillMaxWidth().padding(11.dp), verticalAlignment = Alignment.CenterVertically) {
-            val illustration = if (item.photoFileName == null) gearIllustrations[item.name.trim().lowercase()] else null
-            if (illustration != null) {
-                ru.dikora.app.ui.theme.DikoraAssetImage(illustration, null, Modifier.size(76.dp), androidx.compose.ui.layout.ContentScale.Fit, maxEdge = 256)
-            } else GearPhotoThumb(item.photoFileName?.let { runCatching { repository.photoFile(it) }.getOrNull() }, Modifier.size(76.dp), item.category, previewEdge = 384)
-            Column(Modifier.padding(start = 12.dp).weight(1f)) {
-                Text(item.name, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                Text("${item.category.label} · ${item.direction.label}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    GearClickablePresentationCard(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
+        BoxWithConstraints(Modifier.fillMaxWidth().padding(gearPanelPadding(12.dp))) {
+            val fontScale = LocalDensity.current.fontScale
+            val wide = dikoraTileColumns(maxWidth.value, fontScale, 2, 146f, 8f) == 2 && fontScale < 1.3f
+            val picture: @Composable (Modifier) -> Unit = { photoModifier ->
+                val illustration = if (item.photoFileName == null) gearIllustrations[item.name.trim().lowercase()] else null
+                if (illustration != null) {
+                    ru.dikora.app.ui.theme.DikoraAssetImage(illustration, null, photoModifier, androidx.compose.ui.layout.ContentScale.Fit, maxEdge = 256)
+                } else GearPhotoThumb(item.photoFileName?.let { runCatching { repository.photoFile(it) }.getOrNull() }, photoModifier, item.category, previewEdge = 384)
+            }
+            val favoriteAction: @Composable () -> Unit = {
+                IconButton(onClick = onFavorite, enabled = favoriteAvailable, modifier = Modifier.size(DikoraTokens.touchTarget)) {
+                    Icon(
+                        if (favorite) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
+                        contentDescription = if (!favoriteAvailable) "Избранное недоступно" else if (favorite) "Убрать из избранного" else "В избранное",
+                        tint = if (favorite) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+            val details: @Composable () -> Unit = {
+                Text(item.name, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                Text("${item.category.label} · ${item.direction.label}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
                 Text(
                     if (item.quantity == 0) "Нет в наличии · ${item.condition.label}" else "В наличии: ${item.quantity} · ${item.condition.label}",
                     style = MaterialTheme.typography.bodySmall,
@@ -837,14 +1053,26 @@ private fun GearItemCard(item: GearItem, repository: GearRepository, favorite: B
                 item.care.unitGrams?.let { Text("$it г / шт.", style = MaterialTheme.typography.bodySmall) }
                 if (attention.isNotEmpty()) Text(attention.joinToString(" · ") { it.label }, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error)
                 val brandModel = listOfNotNull(item.brand, item.model).joinToString(" · ")
-                if (brandModel.isNotBlank()) Text(brandModel, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                if (brandModel.isNotBlank()) Text(brandModel, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            IconButton(onClick = onFavorite, enabled = favoriteAvailable) {
-                Icon(
-                    if (favorite) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
-                    contentDescription = if (!favoriteAvailable) "Избранное недоступно" else if (favorite) "Убрать из избранного" else "В избранное",
-                    tint = if (favorite) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
-                )
+            if (wide) {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    picture(Modifier.size(76.dp))
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) { details() }
+                    favoriteAction()
+                }
+            } else {
+                // In a narrow cell the metadata gets the full width instead of
+                // being squeezed between the image and favorite hit target.
+                Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(DikoraTokens.spaceSmall)) {
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween) {
+                        picture(Modifier.size(64.dp))
+                        favoriteAction()
+                    }
+                    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) { details() }
+                }
             }
         }
     }

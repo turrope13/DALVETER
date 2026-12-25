@@ -116,6 +116,18 @@ fun DalveterHubScreen(
     sections: List<DalveterHubSection>,
     modifier: Modifier = Modifier,
     headerContent: (@Composable () -> Unit)? = null,
+) = DalveterHubScreenLayout(title, subtitle, sections, modifier, headerContent = headerContent)
+
+/** Presentation-only layout choices; retain the public generic hub API and all actual actions. */
+@Composable
+private fun DalveterHubScreenLayout(
+    title: String,
+    subtitle: String?,
+    sections: List<DalveterHubSection>,
+    modifier: Modifier = Modifier,
+    primaryAction: DalveterHubAction? = null,
+    fullWidthRows: Boolean = false,
+    headerContent: (@Composable () -> Unit)? = null,
 ) {
     val fontScale = LocalDensity.current.fontScale
     val compact = LocalDalveterAppearanceSettings.current.density == AppearanceDensity.COMPACT
@@ -150,6 +162,14 @@ fun DalveterHubScreen(
             val peerWidthPx = ((fullWidthPx - gapPx * (columns - 1)) / columns).coerceAtLeast(1)
             val singleTextWidthPx = (fullWidthPx - 2 * tilePaddingPx).coerceAtLeast(1)
             val peerTextWidthPx = (peerWidthPx - 2 * tilePaddingPx).coerceAtLeast(1)
+            // Only a configured full-width row becomes a list-style card. Narrow and
+            // large-font layouts preserve the full-width text beneath the two anchors.
+            val horizontalSingles = fullWidthRows && fontScale.isFinite() && fontScale > 0f && fontScale < 1.3f && maxWidth.value >= 280f
+            // The horizontal row reserves both actual 44dp anchors and both actual gaps.
+            // Use this narrower width for the same measured multiline text guarantees.
+            val anchorPx = with(density) { 44.dp.roundToPx() }
+            val horizontalGapPx = with(density) { DikoraTokens.spaceSmall.roundToPx() }
+            val rowTextWidthPx = (singleTextWidthPx - 2 * anchorPx - 2 * horizontalGapPx).coerceAtLeast(1)
             // Preserve the full heading at 320 dp and doubled text without capping
             // system font scale. Longer arbitrary titles may still wrap naturally.
             val titleStyle = when {
@@ -199,7 +219,9 @@ fun DalveterHubScreen(
                                     action = row.single(),
                                     tag = "dalveter-hub-section-$sectionIndex-action-$firstIndex",
                                     modifier = Modifier.fillMaxWidth(),
-                                    textWidthPx = singleTextWidthPx,
+                                    textWidthPx = if (horizontalSingles) rowTextWidthPx else singleTextWidthPx,
+                                    primary = row.single() === primaryAction,
+                                    horizontal = horizontalSingles,
                                 )
                             } else {
                                 // The tallest wrapped tile determines the row height; neither text
@@ -214,6 +236,7 @@ fun DalveterHubScreen(
                                             tag = "dalveter-hub-section-$sectionIndex-action-" + (firstIndex + columnIndex),
                                             modifier = Modifier.weight(1f).fillMaxHeight(),
                                             textWidthPx = peerTextWidthPx,
+                                            primary = action === primaryAction,
                                         )
                                     }
                                 }
@@ -232,6 +255,8 @@ private fun DalveterHubTile(
     tag: String,
     textWidthPx: Int,
     modifier: Modifier = Modifier,
+    primary: Boolean = false,
+    horizontal: Boolean = false,
 ) {
     val colors = MaterialTheme.colorScheme
     val appearance = LocalDalveterAppearanceSettings.current
@@ -246,87 +271,110 @@ private fun DalveterHubTile(
     val badgeIntensity = appearance.glassIntensity.coerceIn(0, 100)
     val badgeShadow = if (badgeFinish == DalveterGlassFinish.OFF || badgeIntensity == 0)
         Modifier.shadow(1.dp, CircleShape, clip = false) else Modifier
-    Column(
-        modifier = modifier.dvTestTag(tag)
-            .heightIn(min = DikoraTokens.touchTarget)
-            .shadow(2.dp, shape = shape, clip = false)
-            .clip(shape)
-            .background(Brush.verticalGradient(
-                0f to colors.surfaceContainerHigh,
-                0.34f to colors.surface,
-                1f to colors.surfaceContainerLow,
-            ))
-            .border(1.dp, colors.outlineVariant, shape)
-            .clickable(role = Role.Button, onClick = action.onClick)
-            .padding(horizontal = if (compact) 12.dp else 14.dp, vertical = if (compact) 10.dp else 12.dp),
-        verticalArrangement = Arrangement.spacedBy(if (compact) 6.dp else DikoraTokens.spaceSmall),
-    ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
+    val titleColor = if (primary) colors.onPrimary else colors.onSurface
+    val subtitleColor = if (primary) colors.onPrimary else colors.onSurfaceVariant
+    val fill = if (primary) Modifier.background(colors.primary) else Modifier.background(Brush.verticalGradient(
+        0f to colors.surfaceContainerHigh,
+        0.34f to colors.surface,
+        1f to colors.surfaceContainerLow,
+    ))
+    val badge: @Composable () -> Unit = {
+        // The shared opaque glass fallback is confined to this decorative badge,
+        // never applied to text, the navigation target, or the map surface.
+        DalveterGlassChrome(
+            modifier = Modifier.size(44.dp).dvTestTag("$tag-icon").then(badgeShadow),
+            shape = CircleShape,
+            containerColor = colors.primaryContainer,
+            contentColor = colors.onPrimaryContainer,
+            outlineColor = colors.primary.copy(alpha = 0.20f),
+            depth = DalveterGlassDepth.BADGE,
+            backdropColor = if (primary) colors.primary else colors.surfaceContainerHigh,
+            glassMode = badgeFinish,
+            intensity = badgeIntensity,
         ) {
-            // The shared opaque glass fallback is confined to this decorative badge,
-            // never applied to text, the navigation target, or the map surface.
-            DalveterGlassChrome(
-                modifier = Modifier.size(44.dp).dvTestTag("$tag-icon").then(badgeShadow),
-                shape = CircleShape,
-                containerColor = colors.primaryContainer,
-                contentColor = colors.onPrimaryContainer,
-                outlineColor = colors.primary.copy(alpha = 0.20f),
-                depth = DalveterGlassDepth.BADGE,
-                backdropColor = colors.surfaceContainerHigh,
-                glassMode = badgeFinish,
-                intensity = badgeIntensity,
-            ) {
-                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    val asset = dalveterHubIconResource(action.icon)
-                    val key = dalveterHubIconKey(action.icon)
-                    // The default keeps each pre-existing asset ID exactly, including Tabler's
-                    // canonical filenames rather than the navigation aliases. Only known keys vary.
-                    if (key != null && LocalAppearanceIconStyle.current == AppearanceIconStyle.ROUNDED) {
-                        DalveterStyledIcon(
-                            key = key,
-                            modifier = Modifier.size(26.dp),
-                            tint = colors.onPrimaryContainer,
-                        )
-                    } else if (asset != null) {
-                        DalveterAssetIcon(
-                            resource = asset,
-                            modifier = Modifier.size(26.dp),
-                            tint = colors.onPrimaryContainer,
-                        )
-                    } else {
-                        Icon(
-                            imageVector = action.icon,
-                            contentDescription = null,
-                            modifier = Modifier.size(26.dp),
-                            tint = colors.onPrimaryContainer,
-                        )
-                    }
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                val asset = dalveterHubIconResource(action.icon)
+                val key = dalveterHubIconKey(action.icon)
+                // The default keeps each pre-existing asset ID exactly, including Tabler's
+                // canonical filenames rather than the navigation aliases. Only known keys vary.
+                if (key != null && LocalAppearanceIconStyle.current == AppearanceIconStyle.ROUNDED) {
+                    DalveterStyledIcon(
+                        key = key,
+                        modifier = Modifier.size(26.dp),
+                        tint = colors.onPrimaryContainer,
+                    )
+                } else if (asset != null) {
+                    DalveterAssetIcon(
+                        resource = asset,
+                        modifier = Modifier.size(26.dp),
+                        tint = colors.onPrimaryContainer,
+                    )
+                } else {
+                    Icon(
+                        imageVector = action.icon,
+                        contentDescription = null,
+                        modifier = Modifier.size(26.dp),
+                        tint = colors.onPrimaryContainer,
+                    )
                 }
             }
-            // Equal 44dp visual anchors keep the icon and direction affordance aligned.
-            // The arrow keeps its contrast-safe original drawing over this variable gradient.
-            Box(Modifier.size(44.dp).dvTestTag("$tag-arrow"), contentAlignment = Alignment.Center) {
-                ru.dikora.app.ui.theme.DikoraForwardChevron(tint = colors.onSurfaceVariant)
-            }
         }
-        Column(verticalArrangement = Arrangement.spacedBy(DikoraTokens.spaceTight)) {
+    }
+    val direction: @Composable () -> Unit = {
+        // Equal 44dp visual anchors keep the icon and direction affordance aligned.
+        // Use the glass treatment only on the exactly known opaque primary fill.
+        Box(Modifier.size(44.dp).dvTestTag("$tag-arrow"), contentAlignment = Alignment.Center) {
+            ru.dikora.app.ui.theme.DikoraForwardChevron(
+                tint = subtitleColor, backdropColor = if (primary) colors.primary else null,
+            )
+        }
+    }
+    val copy: @Composable (Modifier) -> Unit = { copyModifier ->
+        Column(modifier = copyModifier, verticalArrangement = Arrangement.spacedBy(DikoraTokens.spaceTight)) {
             DalveterHubCompleteText(
                 text = action.label,
                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
-                color = colors.onSurface,
+                color = titleColor,
                 widthPx = textWidthPx,
             )
             action.subtitle?.takeIf { it.isNotBlank() }?.let {
                 DalveterHubCompleteText(
                     text = it,
                     style = MaterialTheme.typography.bodyMedium,
-                    color = colors.onSurfaceVariant,
+                    color = subtitleColor,
                     widthPx = textWidthPx,
                 )
             }
+        }
+    }
+    Column(
+        modifier = modifier.dvTestTag(tag)
+            .heightIn(min = DikoraTokens.touchTarget)
+            .shadow(2.dp, shape = shape, clip = false)
+            .clip(shape)
+            .then(fill)
+            .border(1.dp, if (primary) colors.primary else colors.outlineVariant, shape)
+            .clickable(role = Role.Button, onClick = action.onClick)
+            .padding(horizontal = if (compact) 12.dp else 14.dp, vertical = if (compact) 10.dp else 12.dp),
+        verticalArrangement = Arrangement.spacedBy(if (compact) 6.dp else DikoraTokens.spaceSmall),
+    ) {
+        if (horizontal) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(DikoraTokens.spaceSmall)) {
+                badge()
+                copy(Modifier.weight(1f))
+                direction()
+            }
+        } else {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                badge()
+                direction()
+            }
+            copy(Modifier)
         }
     }
 }
@@ -522,11 +570,14 @@ fun OutingHubScreen(
             DalveterHubAction("История и статистика", "Завершённые выезды и сводки в дневнике", Icons.Rounded.History, onOpenDiary),
         )
     }
-    DalveterHubScreen(
+    DalveterHubScreenLayout(
         title = "Выезд",
         subtitle = "Подготовка, работа в поле и история поездок",
         sections = listOf(DalveterHubSection("", actions)),
         modifier = Modifier.dvTestTag("dalveter-hub-outing"),
+        // Presentation only; emphasize the already-wired creation action, never
+        // claim a plan exists or change the callback or the selected segment.
+        primaryAction = actions.firstOrNull { selected == DalveterOutingSegment.PLANNED && it.label == "Создать план" },
         headerContent = {
             DalveterOutingSegmentSelector(
                 selected = selected,
@@ -546,6 +597,7 @@ private fun SearchableDalveterHubScreen(
     rootTag: String,
     searchLabel: String,
     allowFavorites: Boolean = false,
+    fullWidthRows: Boolean = false,
 ) {
     val appearance = LocalDalveterAppearanceSettings.current
     val compact = appearance.density == AppearanceDensity.COMPACT
@@ -566,11 +618,12 @@ private fun SearchableDalveterHubScreen(
         })
     }.filter { it.actions.isNotEmpty() }
 
-    DalveterHubScreen(
+    DalveterHubScreenLayout(
         title = title,
         subtitle = subtitle,
         sections = filtered,
         modifier = Modifier.dvTestTag(rootTag),
+        fullWidthRows = fullWidthRows,
         headerContent = {
             Column(verticalArrangement = Arrangement.spacedBy(if (compact) 6.dp else DikoraTokens.spaceSmall)) {
                 OutlinedTextField(
@@ -593,44 +646,63 @@ private fun SearchableDalveterHubScreen(
                 )
 
                 if (allowFavorites) {
-                    Text(
-                        text = "Избранное",
-                        modifier = Modifier.semantics { heading() },
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onBackground,
-                    )
-                    Text(
-                        text = "Закрепления временные, только для этого экрана",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    DalveterHubLocalToggle(
-                        label = "Только избранное",
-                        checked = favoritesOnly,
-                        onToggle = { favoritesOnly = it },
-                        modifier = Modifier.dvTestTag("$rootTag-only-favorites"),
-                    )
-                    TextButton(
-                        onClick = { editingFavorites = !editingFavorites },
-                        modifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.touchTarget)
-                            .dvTestTag("$rootTag-edit-favorites"),
-                    ) {
-                        Text(if (editingFavorites) "Готово" else "Настроить избранное")
-                    }
-                    if (editingFavorites) {
-                        allActions.forEach { action ->
-                            val pinned = action.label in pinnedLabels
-                            DalveterHubLocalToggle(
-                                label = "Закрепить: " + action.label,
-                                checked = pinned,
-                                onToggle = { enabled ->
-                                    pinnedLabels = ArrayList(
-                                        if (enabled) (pinnedLabels + action.label).distinct()
-                                        else pinnedLabels.filterNot { it == action.label },
-                                    )
-                                },
+                    BoxWithConstraints(Modifier.fillMaxWidth()) {
+                        val font = LocalDensity.current.fontScale
+                        val horizontalHeader = font.isFinite() && font > 0f && font < 1.2f && maxWidth.value >= 300f
+                        val headingText: @Composable (Modifier) -> Unit = { headingModifier ->
+                            Text(
+                                text = "Избранное",
+                                modifier = headingModifier.semantics { heading() },
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onBackground,
                             )
+                        }
+                        val editButton: @Composable (Modifier) -> Unit = { editModifier ->
+                            TextButton(
+                                onClick = { editingFavorites = !editingFavorites },
+                                modifier = editModifier.heightIn(min = DikoraTokens.touchTarget)
+                                    .dvTestTag("$rootTag-edit-favorites"),
+                            ) {
+                                Text(if (editingFavorites) "Готово" else "Настроить избранное")
+                            }
+                        }
+                        Column(Modifier.fillMaxWidth(),
+                            verticalArrangement = Arrangement.spacedBy(if (compact) 6.dp else DikoraTokens.spaceSmall)) {
+                            if (horizontalHeader) {
+                                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(DikoraTokens.spaceSmall)) {
+                                    headingText(Modifier.weight(1f))
+                                    editButton(Modifier.widthIn(max = 180.dp))
+                                }
+                            } else headingText(Modifier.fillMaxWidth())
+                            Text(
+                                text = "Закрепления временные, только для этого экрана",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            DalveterHubLocalToggle(
+                                label = "Только избранное",
+                                checked = favoritesOnly,
+                                onToggle = { favoritesOnly = it },
+                                modifier = Modifier.dvTestTag("$rootTag-only-favorites"),
+                            )
+                            if (!horizontalHeader) editButton(Modifier.fillMaxWidth())
+                            if (editingFavorites) {
+                                allActions.forEach { action ->
+                                    val pinned = action.label in pinnedLabels
+                                    DalveterHubLocalToggle(
+                                        label = "Закрепить: " + action.label,
+                                        checked = pinned,
+                                        onToggle = { enabled ->
+                                            pinnedLabels = ArrayList(
+                                                if (enabled) (pinnedLabels + action.label).distinct()
+                                                else pinnedLabels.filterNot { it == action.label },
+                                            )
+                                        },
+                                    )
+                                }
+                            }
                         }
                     }
                 }
@@ -774,5 +846,6 @@ fun MoreHubScreen(
         ),
         rootTag = "dalveter-hub-more",
         searchLabel = "Поиск по разделам",
+        fullWidthRows = true,
     )
 }

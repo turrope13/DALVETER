@@ -294,6 +294,18 @@ internal fun AppearanceScreen(
             AppearanceChoiceGroup(
                 choices = AppearanceGlassMode.entries.map { it.name to glassTitle(it) },
                 selected = glassKey, enabled = !saving, tag = "appearance-glass",
+                sample = { key ->
+                    val mode = AppearanceGlassMode.entries.first { it.name == key }
+                    // Render the actual shared dock chrome, not an invented picture of a finish.
+                    DalveterNavigationChrome(
+                        colors = colors, appearance = previewSettings.copy(glassMode = mode),
+                        modifier = Modifier.size(48.dp, 36.dp).dvTestTag("appearance-glass-sample-" + key),
+                        backdropColor = colors.background,
+                    ) {
+                        Box(Modifier.align(Alignment.Center).size(12.dp)
+                            .background(colors.primary, RoundedCornerShape(6.dp)))
+                    }
+                },
                 onSelect = { glassKey = it },
             )
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -469,6 +481,7 @@ private fun AppearanceChoiceGroup(
     selected: String,
     enabled: Boolean,
     tag: String,
+    sample: (@Composable (String) -> Unit)? = null,
     onSelect: (String) -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
@@ -487,6 +500,7 @@ private fun AppearanceChoiceGroup(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
+                sample?.invoke(key)
                 Text(label, Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, color = foreground)
                 RadioButton(selected = active, onClick = null, enabled = enabled)
             }

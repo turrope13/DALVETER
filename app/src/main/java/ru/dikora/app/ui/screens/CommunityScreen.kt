@@ -2,9 +2,14 @@ package ru.dikora.app.ui.screens
 
 import android.app.DatePickerDialog
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -14,8 +19,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
@@ -26,7 +33,6 @@ import androidx.compose.material.icons.rounded.Image
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.Person
-import androidx.compose.material.icons.rounded.Public
 import androidx.compose.material.icons.rounded.Report
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -58,6 +64,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -94,9 +104,16 @@ import ru.dikora.app.data.community.CommunitySnapshot
 import ru.dikora.app.data.community.CommunityTheme
 import ru.dikora.app.data.community.CommunityVisibility
 import ru.dikora.app.data.community.CommunityWriteResult
+import ru.dikora.app.data.appearance.AppearanceCardShape
+import ru.dikora.app.data.appearance.AppearanceDensity
+import ru.dikora.app.data.appearance.AppearanceGlassMode
+import ru.dikora.app.ui.theme.DalveterIconKey
+import ru.dikora.app.ui.theme.DalveterStyledIcon
+import ru.dikora.app.ui.theme.LocalDalveterAppearanceSettings
 import ru.dikora.app.ui.theme.DikoraModuleHeader
+import ru.dikora.app.ui.theme.DikoraPrimaryButton
+import ru.dikora.app.ui.theme.DikoraSecondaryButton
 import ru.dikora.app.ui.theme.DikoraTokens
-import ru.dikora.app.ui.theme.DikoraAssetImage
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -396,15 +413,27 @@ fun CommunityScreen(
     Scaffold { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
             DikoraModuleHeader("Сообщество", "Локальная подготовка · сетевые функции не подключены", androidx.compose.material.icons.Icons.Rounded.Person, onBack)
-            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = DikoraTokens.pageGutterCompact), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                CommunitySection.entries.forEach { item ->
-                    FilterChip(selected = section == item, onClick = { section = item }, label = { Text(item.title) })
+            BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = DikoraTokens.pageGutterCompact)) {
+                val tabWidth = maxWidth
+                Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    CommunitySection.entries.forEach { item ->
+                        FilterChip(selected = section == item, onClick = { section = item },
+                            modifier = Modifier.widthIn(max = tabWidth).heightIn(min = DikoraTokens.touchTarget)
+                                .testTag("community-section-${item.name}"),
+                            label = { Text(item.title) })
+                    }
                 }
             }
             val current = snapshot
             if (loadError != null) {
-                Text(loadError.orEmpty(), Modifier.padding(horizontal = DikoraTokens.pageGutter, vertical = 8.dp), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
-                TextButton(onClick = { retry++ }) { Text("Повторить чтение") }
+                Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())
+                    .padding(horizontal = DikoraTokens.pageGutter), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(loadError.orEmpty(), Modifier.padding(vertical = 8.dp), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+                    TextButton(onClick = { retry++ }, modifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.touchTarget)) {
+                        Text("Повторить чтение")
+                    }
+                }
             } else if (current != null) {
                 val localDrafts = current.drafts.filter { it.status != CommunityDraftStatus.PUBLISHED }
                 val readyDrafts = localDrafts.filter { it.status == CommunityDraftStatus.READY_FOR_PUBLICATION }.sortedByDescending(CommunityDraft::updatedAt)
@@ -433,15 +462,18 @@ fun CommunityScreen(
                     when (section) {
                         CommunitySection.OVERVIEW -> {
                             CommunitySectionHeading("Мастерская материалов", "Локальные материалы и подготовка · публикация в интернете не подключена")
-                            Button(onClick = ::openNewDraft, modifier = Modifier.fillMaxWidth()) { Icon(Icons.Rounded.Add, null); Text("Создать черновик") }
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
-                                CommunityMetricCard("Черновики", localDrafts.count { it.status == CommunityDraftStatus.DRAFT }.toString(), Modifier.weight(1f))
-                                CommunityMetricCard("Подготовлено", readyDrafts.size.toString(), Modifier.weight(1f))
+                            DikoraPrimaryButton(onClick = ::openNewDraft,
+                                modifier = Modifier.fillMaxWidth().testTag("community-create-draft")) {
+                                DalveterStyledIcon(DalveterIconKey.ADD, contentDescription = null, modifier = Modifier.size(22.dp))
+                                Spacer(Modifier.size(6.dp))
+                                Text("Создать черновик")
                             }
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                                CommunityMetricCard("Незавершено", incompleteCount.toString(), Modifier.weight(1f))
-                                CommunityMetricCard("Профиль", "$profileFields из 5", Modifier.weight(1f))
-                            }
+                            CommunityMetricGrid(listOf(
+                                CommunityMetric("drafts", "Черновики", localDrafts.count { it.status == CommunityDraftStatus.DRAFT }.toString()),
+                                CommunityMetric("prepared", "Подготовлено", readyDrafts.size.toString()),
+                                CommunityMetric("unfinished", "Незавершено", incompleteCount.toString()),
+                                CommunityMetric("profile", "Профиль", "$profileFields из 5")
+                            ))
                             CommunityNotice("Локальный профиль: ${current.profile.visibleName.ifBlank { "без имени" }} · заполненность показывает только реальные поля. Подписчики, просмотры и лайки не рассчитываются.")
                             CommunitySectionHeading("Последние изменения", "Сортировка по сохранённой дате изменения")
                             val latestDrafts = localDrafts.sortedByDescending(CommunityDraft::updatedAt).take(3)
@@ -567,8 +599,12 @@ fun CommunityScreen(
                             CommunityNotice("Выбранная тематика — личный интерес на устройстве, не подписка и не членство.")
                             CommunityTheme.entries.forEach { theme ->
                                 val selected = theme in current.settings.selectedThemes
-                                Card(Modifier.fillMaxWidth().padding(vertical = 3.dp), shape = DikoraTokens.cardRadius, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
-                                    Row(Modifier.fillMaxWidth().padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                                Card(Modifier.fillMaxWidth().padding(vertical = 3.dp), shape = communityCardShape(),
+                                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                                    elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)) {
+                                    Row(Modifier.fillMaxWidth().padding(communityCardPadding(12.dp, 10.dp)),
+                                        verticalAlignment = Alignment.CenterVertically) {
                                         Checkbox(checked = selected, onCheckedChange = { checked ->
                                             scope.launch {
                                                 val result = withContext(Dispatchers.IO) { repository.updateSettings { settings -> settings.copy(selectedThemes = if (checked) (settings.selectedThemes + theme).distinct() else settings.selectedThemes - theme) } }
@@ -690,39 +726,65 @@ private fun applyCommunityWrite(result: CommunityWriteResult, onSuccess: (Commun
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun CommunityProfileCard(
     profile: CommunityProfile, name: String, bio: String, region: String, interests: Set<CommunityInterest>, visibility: CommunityProfileVisibility,
     onName: (String) -> Unit, onBio: (String) -> Unit, onRegion: (String) -> Unit, onInterest: (CommunityInterest) -> Unit,
     onVisibility: (CommunityProfileVisibility) -> Unit, onAvatar: () -> Unit, onRemoveAvatar: () -> Unit, onSave: () -> Unit
 ) {
-    Card(Modifier.fillMaxWidth(), shape = DikoraTokens.cardRadius, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
-        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+    val colors = MaterialTheme.colorScheme
+    Card(Modifier.fillMaxWidth().testTag("community-profile-card"), shape = communityCardShape(),
+        colors = CardDefaults.cardColors(containerColor = colors.surface, contentColor = colors.onSurface),
+        border = BorderStroke(1.dp, colors.outlineVariant), elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)) {
+        Column(Modifier.fillMaxWidth().background(colors.surface).padding(communityCardPadding(14.dp, 12.dp)),
+            verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            val avatar: @Composable () -> Unit = {
                 if (profile.avatarFileName != null) CommunityPhotoThumbnail(profile.avatarFileName, Modifier.size(64.dp), "Локальное фото профиля")
-                else Surface(Modifier.size(64.dp), shape = CircleShape, color = MaterialTheme.colorScheme.secondaryContainer) { Box(contentAlignment = Alignment.Center) { Icon(Icons.Rounded.Person, null, tint = MaterialTheme.colorScheme.primary) } }
-                Column(Modifier.weight(1f).padding(start = 12.dp)) {
-                    Text("Гостевой профиль DALVETER", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                    Text("Без регистрации · не сетевой аккаунт", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Text("Создан ${formatCommunityDate(profile.createdAt)}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                else CommunityDecorativeBadge(DalveterIconKey.PROFILE, 64.dp, "community-guest-avatar")
+            }
+            val identity: @Composable () -> Unit = {
+                Text("Гостевой профиль DALVETER", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold,
+                    modifier = Modifier.semantics { heading() })
+                Text("Без регистрации · не сетевой аккаунт", style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+                Text("Создан ${formatCommunityDate(profile.createdAt)}", style = MaterialTheme.typography.labelSmall, color = colors.onSurfaceVariant)
+            }
+            BoxWithConstraints(Modifier.fillMaxWidth()) {
+                val stacked = LocalDensity.current.fontScale >= 1.3f || maxWidth < 260.dp
+                if (stacked) {
+                    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        avatar()
+                        identity()
+                    }
+                } else {
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        avatar()
+                        Column(Modifier.weight(1f).padding(start = 12.dp)) { identity() }
+                    }
                 }
             }
-            Row {
-                OutlinedButton(onClick = onAvatar) { Icon(Icons.Rounded.Image, null); Text(if (profile.avatarFileName == null) "Добавить фото" else "Заменить фото") }
-                if (profile.avatarFileName != null) TextButton(onClick = onRemoveAvatar) { Text("Убрать") }
+            FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                OutlinedButton(onClick = onAvatar,
+                    modifier = Modifier.heightIn(min = DikoraTokens.touchTarget).testTag("community-profile-photo")) {
+                    Icon(Icons.Rounded.Image, null); Text(if (profile.avatarFileName == null) "Добавить фото" else "Заменить фото")
+                }
+                if (profile.avatarFileName != null) TextButton(onClick = onRemoveAvatar,
+                    modifier = Modifier.heightIn(min = DikoraTokens.touchTarget)) { Text("Убрать") }
             }
             OutlinedTextField(value = name, onValueChange = { onName(it.take(80)) }, label = { Text("Отображаемое имя · необязательно") }, singleLine = true, modifier = Modifier.fillMaxWidth())
             OutlinedTextField(value = bio, onValueChange = { onBio(it.take(500)) }, label = { Text("Краткое описание · необязательно") }, minLines = 2, maxLines = 4, modifier = Modifier.fillMaxWidth())
             OutlinedTextField(value = region, onValueChange = { onRegion(it.take(100)) }, label = { Text("Общий регион · необязательно") }, singleLine = true, modifier = Modifier.fillMaxWidth())
             Text("Интересы", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-            CommunityInterest.entries.chunked(2).forEach { row ->
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    row.forEach { interest -> FilterChip(selected = interest in interests, onClick = { onInterest(interest) }, label = { Text(interest.label) }) }
+            FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                CommunityInterest.entries.forEach { interest ->
+                    FilterChip(selected = interest in interests, onClick = { onInterest(interest) },
+                        modifier = Modifier.heightIn(min = DikoraTokens.touchTarget), label = { Text(interest.label) })
                 }
             }
             CommunityProfileVisibilityPicker(visibility, onVisibility)
             Text("Видимость влияет только на локальную подготовку профиля. Ни один вариант не создаёт сетевой аккаунт.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Button(onClick = onSave, modifier = Modifier.fillMaxWidth()) { Text("Сохранить локальный профиль") }
+            DikoraPrimaryButton(onClick = onSave,
+                modifier = Modifier.fillMaxWidth().testTag("community-profile-save")) { Text("Сохранить локальный профиль") }
         }
     }
 }
@@ -731,13 +793,17 @@ private fun CommunityProfileCard(
 private fun CommunityProfileVisibilityPicker(value: CommunityProfileVisibility, onChange: (CommunityProfileVisibility) -> Unit) {
     var expanded by remember { mutableStateOf(false) }
     Box {
-        OutlinedButton(onClick = { expanded = true }, modifier = Modifier.fillMaxWidth()) { Icon(Icons.Rounded.Lock, null); Text("  Видимость профиля: ${value.label}") }
+        DikoraSecondaryButton(onClick = { expanded = true }, modifier = Modifier.fillMaxWidth()) {
+            DalveterStyledIcon(DalveterIconKey.LOCK, contentDescription = null, modifier = Modifier.size(20.dp))
+            Text("  Видимость профиля: ${value.label}")
+        }
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             CommunityProfileVisibility.entries.forEach { option -> DropdownMenuItem(text = { Text(option.label) }, onClick = { onChange(option); expanded = false }) }
         }
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun CommunityDraftCard(draft: CommunityDraft, references: List<CommunityReference>, onPreview: () -> Unit, onEdit: () -> Unit, onDuplicate: () -> Unit, onDelete: () -> Unit, showDuplicate: Boolean = true, showDelete: Boolean = true, showEdit: Boolean = true) {
     val links = listOfNotNull(
@@ -750,18 +816,31 @@ private fun CommunityDraftCard(draft: CommunityDraft, references: List<Community
     )
     val linkCount = links.size
     val unavailableLinks = links.count { (kind, id) -> references.none { it.kind == kind && it.id == id } }
-    Card(Modifier.fillMaxWidth().padding(vertical = 4.dp), shape = DikoraTokens.cardRadius, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
-        Column(Modifier.padding(13.dp)) {
-            Text(draft.title.ifBlank { "Без заголовка" }, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+    val colors = MaterialTheme.colorScheme
+    Card(Modifier.fillMaxWidth().padding(vertical = 4.dp), shape = communityCardShape(),
+        colors = CardDefaults.cardColors(containerColor = colors.surface, contentColor = colors.onSurface),
+        border = BorderStroke(1.dp, colors.outlineVariant), elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)) {
+        Column(Modifier.padding(communityCardPadding(13.dp, 10.dp)), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+            Text(draft.title.ifBlank { "Без заголовка" }, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             Text("${draft.type.label} · ${communityDraftStateLabel(draft)}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
             Text("Изменён ${formatCommunityDate(draft.updatedAt)} · фото: ${draft.photoFileNames.size} · выбранных связей: $linkCount", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             if (unavailableLinks > 0) Text("Часть исходных записей удалена или временно недоступна; их ID не удалён из черновика.", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error)
             if (draft.visibility == CommunityVisibility.PREPARED) Text("Только локально подготовлен. Ничего не отправлено.", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
-                TextButton(onClick = onPreview) { Text("Просмотр") }
-                if (showEdit) TextButton(onClick = onEdit) { Icon(Icons.Rounded.Edit, null); Text("Изменить") }
-                if (showDuplicate) TextButton(onClick = onDuplicate) { Icon(Icons.Rounded.ContentCopy, null); Text("Копия") }
-                if (showDelete) IconButton(onClick = onDelete) { Icon(Icons.Rounded.DeleteOutline, "Удалить черновик", tint = MaterialTheme.colorScheme.error) }
+            FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                TextButton(onClick = onPreview,
+                    modifier = Modifier.heightIn(min = DikoraTokens.touchTarget).testTag("community-draft-preview")) { Text("Просмотр") }
+                if (showEdit) TextButton(onClick = onEdit,
+                    modifier = Modifier.heightIn(min = DikoraTokens.touchTarget).testTag("community-draft-edit")) {
+                    Icon(Icons.Rounded.Edit, null); Text("Изменить")
+                }
+                if (showDuplicate) TextButton(onClick = onDuplicate, modifier = Modifier.heightIn(min = DikoraTokens.touchTarget)) {
+                    Icon(Icons.Rounded.ContentCopy, null); Text("Копия")
+                }
+                if (showDelete) IconButton(onClick = onDelete,
+                    modifier = Modifier.size(DikoraTokens.touchTarget).testTag("community-draft-delete")) {
+                    Icon(Icons.Rounded.DeleteOutline, "Удалить черновик", tint = colors.error)
+                }
             }
         }
     }
@@ -1085,11 +1164,15 @@ private fun CommunityPhotoThumbnail(fileName: String, modifier: Modifier = Modif
 
 @Composable
 private fun CommunityNotice(text: String, error: Boolean = false, warning: Boolean = false) {
-    val color = when { error -> MaterialTheme.colorScheme.errorContainer; warning -> MaterialTheme.colorScheme.tertiaryContainer; else -> MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.6f) }
-    Card(Modifier.fillMaxWidth().padding(vertical = 3.dp), shape = DikoraTokens.cardRadius, colors = CardDefaults.cardColors(containerColor = color)) {
-        Row(Modifier.padding(11.dp), verticalAlignment = Alignment.Top) {
-            Icon(if (warning || error) Icons.Rounded.Info else Icons.Rounded.Lock, null, modifier = Modifier.size(18.dp), tint = if (error) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary)
-            Text(text, Modifier.padding(start = 8.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurface)
+    val colors = MaterialTheme.colorScheme
+    val background = when { error -> colors.errorContainer; warning -> colors.tertiaryContainer; else -> colors.surfaceContainerHigh }
+    val foreground = when { error -> colors.onErrorContainer; warning -> colors.onTertiaryContainer; else -> colors.onSurfaceVariant }
+    Card(Modifier.fillMaxWidth().padding(vertical = 3.dp), shape = DikoraTokens.cardRadius,
+        colors = CardDefaults.cardColors(containerColor = background, contentColor = foreground)) {
+        Row(Modifier.padding(11.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Top) {
+            if (warning || error) Icon(Icons.Rounded.Info, null, modifier = Modifier.size(18.dp), tint = foreground)
+            else DalveterStyledIcon(DalveterIconKey.LOCK, contentDescription = null, modifier = Modifier.size(18.dp), tint = foreground)
+            Text(text, Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, color = foreground)
         }
     }
 }
@@ -1143,58 +1226,119 @@ private fun CommunityDraftFilterControls(
     }
 }
 
+/** Only ordinary local-content cards use the chosen shape/density. Semantic notices stay opaque. */
 @Composable
-private fun CommunityMetricCard(label: String, value: String, modifier: Modifier = Modifier) {
-    Card(modifier.padding(vertical = 4.dp), shape = DikoraTokens.cardRadius, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
-        Column(Modifier.fillMaxWidth().padding(13.dp)) {
-            Text(value, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
-            Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+private fun communityCardShape() = if (LocalDalveterAppearanceSettings.current.cardShape == AppearanceCardShape.ROUNDED) {
+    RoundedCornerShape(24.dp)
+} else DikoraTokens.cardRadius
+
+@Composable
+private fun communityCardPadding(normal: androidx.compose.ui.unit.Dp, compact: androidx.compose.ui.unit.Dp) =
+    if (LocalDalveterAppearanceSettings.current.density == AppearanceDensity.COMPACT) compact else normal
+
+/** An original decorative icon only; actual saved photographs never go through glass chrome. */
+@Composable
+private fun CommunityDecorativeBadge(key: DalveterIconKey, size: androidx.compose.ui.unit.Dp, tag: String? = null) {
+    val colors = MaterialTheme.colorScheme
+    val appearance = LocalDalveterAppearanceSettings.current
+    val finish = when (appearance.glassMode) {
+        AppearanceGlassMode.OFF -> ru.dikora.app.ui.theme.DalveterGlassFinish.OFF
+        AppearanceGlassMode.FROST -> ru.dikora.app.ui.theme.DalveterGlassFinish.FROST
+        AppearanceGlassMode.CLEAR -> ru.dikora.app.ui.theme.DalveterGlassFinish.CLEAR
+    }
+    ru.dikora.app.ui.theme.DalveterGlassChrome(
+        modifier = Modifier.size(size).then(if (tag == null) Modifier else Modifier.testTag(tag)),
+        shape = CircleShape,
+        containerColor = colors.primaryContainer,
+        contentColor = colors.onPrimaryContainer,
+        outlineColor = colors.primary.copy(alpha = 0.20f),
+        effectsEnabled = true,
+        depth = ru.dikora.app.ui.theme.DalveterGlassDepth.BADGE,
+        backdropColor = colors.surface,
+        glassMode = finish,
+        intensity = appearance.glassIntensity,
+    ) {
+        DalveterStyledIcon(key, contentDescription = null,
+            modifier = Modifier.align(Alignment.Center).size(if (size >= 64.dp) 32.dp else 26.dp),
+            tint = androidx.compose.material3.LocalContentColor.current)
+    }
+}
+
+private data class CommunityMetric(val key: String, val label: String, val value: String)
+
+@Composable
+private fun CommunityMetricGrid(metrics: List<CommunityMetric>) {
+    BoxWithConstraints(Modifier.fillMaxWidth().padding(top = 8.dp)) {
+        val columns = if (LocalDensity.current.fontScale >= 1.3f || maxWidth < 300.dp) 1 else 2
+        Column(Modifier.fillMaxWidth()) {
+            metrics.chunked(columns).forEach { row ->
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    row.forEach { metric -> CommunityMetricCard(metric, Modifier.weight(1f)) }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun CommunityMetricCard(metric: CommunityMetric, modifier: Modifier = Modifier) {
+    val colors = MaterialTheme.colorScheme
+    Card(modifier.padding(vertical = 4.dp).testTag("community-metric-${metric.key}"), shape = communityCardShape(),
+        colors = CardDefaults.cardColors(containerColor = colors.surface, contentColor = colors.onSurface),
+        border = BorderStroke(1.dp, colors.outlineVariant), elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)) {
+        Column(Modifier.fillMaxWidth().padding(communityCardPadding(13.dp, 10.dp))) {
+            Text(metric.value, style = MaterialTheme.typography.headlineSmall, color = colors.primary, fontWeight = FontWeight.Bold)
+            Text(metric.label, style = MaterialTheme.typography.labelLarge, color = colors.onSurfaceVariant)
         }
     }
 }
 
 @Composable
 private fun NetworkUnavailableCard(text: String) {
-    Card(Modifier.fillMaxWidth().padding(vertical = 6.dp), shape = DikoraTokens.cardRadius, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)) {
-        Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Rounded.Public, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
-            Text(text, Modifier.padding(start = 10.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    val colors = MaterialTheme.colorScheme
+    Card(Modifier.fillMaxWidth().padding(vertical = 6.dp), shape = DikoraTokens.cardRadius,
+        colors = CardDefaults.cardColors(containerColor = colors.surfaceVariant, contentColor = colors.onSurfaceVariant)) {
+        Row(Modifier.padding(14.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.Top) {
+            DalveterStyledIcon(DalveterIconKey.OFFLINE, contentDescription = null, modifier = Modifier.size(24.dp), tint = colors.onSurfaceVariant)
+            Text(text, Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
         }
     }
 }
 
 @Composable
 private fun CommunityEmptyCard(title: String, message: String) {
-    Card(Modifier.fillMaxWidth().padding(vertical = 8.dp), shape = DikoraTokens.cardRadius, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
-        Column(Modifier.padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            DikoraAssetImage(
-                assetPath = "images/community_hero.jpg",
-                contentDescription = "Сообщество",
-                modifier = Modifier.fillMaxWidth().height(110.dp),
-                shape = DikoraTokens.subtleRadius,
-                fallbackIcon = Icons.Rounded.Person
-            )
-            Spacer(Modifier.height(8.dp))
-            Text(title, fontWeight = FontWeight.SemiBold)
-            Text(message, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    val colors = MaterialTheme.colorScheme
+    Card(Modifier.fillMaxWidth().padding(vertical = 8.dp), shape = communityCardShape(),
+        colors = CardDefaults.cardColors(containerColor = colors.surface, contentColor = colors.onSurface),
+        border = BorderStroke(1.dp, colors.outlineVariant), elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)) {
+        Column(Modifier.fillMaxWidth().background(colors.surface).padding(communityCardPadding(16.dp, 12.dp)),
+            horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            // No illustrative participant, photo or fake material in an empty local view.
+            CommunityDecorativeBadge(DalveterIconKey.NOTES, 48.dp)
+            Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Text(message, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
         }
     }
 }
 
 @Composable
 private fun CommunitySectionHeading(title: String, caption: String) {
-    Column(Modifier.fillMaxWidth().padding(top = DikoraTokens.spaceMedium, bottom = DikoraTokens.spaceSmall)) {
-        Text(title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-        Text(caption, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    Column(Modifier.fillMaxWidth().padding(top = communityCardPadding(DikoraTokens.spaceMedium, 12.dp),
+        bottom = communityCardPadding(DikoraTokens.spaceSmall, 6.dp))) {
+        Text(title, modifier = Modifier.semantics { heading() },
+            style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+        Text(caption, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 
 @Composable
 private fun NumberedRule(number: Int, text: String) {
-    Card(Modifier.fillMaxWidth().padding(vertical = 3.dp), shape = DikoraTokens.cardRadius, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
-        Row(Modifier.padding(12.dp), verticalAlignment = Alignment.Top) {
+    Card(Modifier.fillMaxWidth().padding(vertical = 3.dp), shape = communityCardShape(),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)) {
+        Row(Modifier.padding(communityCardPadding(12.dp, 10.dp)), verticalAlignment = Alignment.Top) {
             Text("$number.", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
-            Text(text, Modifier.padding(start = 8.dp), style = MaterialTheme.typography.bodyMedium)
+            Text(text, Modifier.weight(1f).padding(start = 8.dp), style = MaterialTheme.typography.bodyMedium)
         }
     }
 }
