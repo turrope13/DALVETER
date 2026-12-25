@@ -5,6 +5,10 @@ import androidx.compose.ui.res.painterResource
 import ru.dikora.app.ui.theme.DikoraStateKind
 import ru.dikora.app.ui.theme.DikoraStateView
 import ru.dikora.app.ui.theme.DikoraTokens
+import ru.dikora.app.data.appearance.AppearanceCardShape
+import ru.dikora.app.data.appearance.AppearanceDensity
+import ru.dikora.app.ui.theme.LocalDalveterAppearanceSettings
+import ru.dikora.app.ui.theme.isDalveterPremiumAppearance
 import ru.dikora.app.ui.theme.DikoraPageHeading
 import ru.dikora.app.ui.theme.DikoraScenicHeading
 import ru.dikora.app.ui.theme.DikoraSecondaryButton
@@ -109,6 +113,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.graphics.asImageBitmap
@@ -1214,11 +1219,24 @@ private fun JournalAnalyticsScreen(
     }
 }
 
+/** Read-only analytics presentation, not an interpretation of the supplied statistics.
+ * Content owns its existing status colors, actions, values and warnings. */
 @Composable
-private fun JournalAnalyticsCard(title: String, content: @Composable ColumnScope.() -> Unit) {
-    Card(shape = DikoraTokens.cardRadius, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
-        Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-            Text(title, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+internal fun JournalAnalyticsCard(title: String, modifier: Modifier = Modifier,
+    content: @Composable ColumnScope.() -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    val appearance = LocalDalveterAppearanceSettings.current
+    val compact = appearance.density == AppearanceDensity.COMPACT
+    val premium = isDalveterPremiumAppearance(appearance)
+    val shape = if (premium) RoundedCornerShape(if (appearance.cardShape == AppearanceCardShape.ROUNDED) 32.dp else 24.dp)
+        else if (appearance.cardShape == AppearanceCardShape.ROUNDED) DikoraTokens.cardRadiusLarge else DikoraTokens.cardRadius
+    Card(modifier = modifier.fillMaxWidth(), shape = shape,
+        colors = CardDefaults.cardColors(containerColor = colors.surface, contentColor = colors.onSurface),
+        elevation = if (premium) CardDefaults.cardElevation(defaultElevation = 2.dp) else CardDefaults.cardElevation()) {
+        Column(Modifier.fillMaxWidth().padding(if (compact) 12.dp else 16.dp),
+            verticalArrangement = Arrangement.spacedBy(if (premium && !compact) 8.dp else 5.dp)) {
+            Text(title, modifier = Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium,
+                color = if (premium) colors.onSurface else colors.primary, fontWeight = FontWeight.Bold)
             content()
         }
     }

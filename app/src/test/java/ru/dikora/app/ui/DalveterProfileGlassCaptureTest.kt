@@ -112,6 +112,37 @@ class DalveterProfileGlassCaptureTest {
             val hero = await(hasTestTag("profile-hero"))
             await(hasText("Профиль") and hasAnyAncestor(hasTestTag("profile-hero"))).assertExists()
 
+            // The first viewport is intentionally captured before any Profile scroll.
+            // performScrollTo() after a lower row would align the hero flush to the visible
+            // top and conceal its normal 8dp scroll-content inset.
+            hero.assertIsDisplayed().assertWidthIsEqualTo(358.dp)
+            assertUnclipped(hero, "Initial Profile hero")
+            val initialHeroBounds = hero.getBoundsInRoot()
+            assertTrue("Initial Profile header must have its normal top inset", initialHeroBounds.top >= 8.dp)
+            assertEquals(16f, initialHeroBounds.left.value, 1f)
+            assertEquals(374f, initialHeroBounds.right.value, 1f)
+            val initialAccount = await(hasTestTag("profile-row-account") and hasText("Мой профиль") and hasClickAction())
+                .assertIsDisplayed().assertIsEnabled().assertWidthIsEqualTo(358.dp)
+            assertUnclipped(initialAccount, "Initial Profile first row")
+            val initialAccountBounds = initialAccount.getBoundsInRoot()
+            assertEquals(initialHeroBounds.left.value, initialAccountBounds.left.value, 1f)
+            assertEquals(initialHeroBounds.right.value, initialAccountBounds.right.value, 1f)
+            val initialBadge = compose.onNodeWithTag("profile-row-badge-account", useUnmergedTree = true)
+                .assertIsDisplayed().assertWidthIsEqualTo(44.dp).assertHeightIsEqualTo(44.dp)
+            val initialChevron = compose.onNodeWithTag("profile-row-chevron-account", useUnmergedTree = true)
+                .assertIsDisplayed().assertWidthIsEqualTo(30.dp).assertHeightIsEqualTo(30.dp)
+            assertEquals(initialBadge.fetchSemanticsNode().boundsInRoot.center.y,
+                initialChevron.fetchSemanticsNode().boundsInRoot.center.y, 1f)
+            compose.runOnIdle {
+                assertEquals(dark, store.isDarkTheme)
+                assertEquals(PROFILE_RAW, prefs.getString(key, null))
+                assertEquals(desired, AppearancePreferences.read(context))
+                assertTrue("Home region must remain unset", store.homeRegionId == null)
+                assertFalse("No map consent may be enabled", mapNetwork.getBoolean("enabled", false))
+                assertTrue("Legacy journal must remain unchanged", localPrefs.getString("journal_entries", null) == legacy)
+            }
+            capture(name)
+
             // Confirm all real destinations are reachable without activating account,
             // settings, offline storage, archive or licensing actions.
             listOf("account" to "Мой профиль", "appearance" to "Оформление",
@@ -130,8 +161,8 @@ class DalveterProfileGlassCaptureTest {
             await(warning).performScrollTo().assertIsDisplayed()
             await(hasText("Закрыть") and hasClickAction()).assertIsDisplayed().performClick()
             compose.waitUntil(20_000) { compose.onAllNodes(warning).fetchSemanticsNodes().isEmpty() }
-            // Capture the first Profile viewport after visiting only read-only UI. Do not
-            // scroll to an arbitrary row or stitch multiple screens for the evidence frame.
+            // Returning from lower read-only content must still reach the whole hero and cards.
+            // This later scroll-aligned state is verified, not used as initial-view evidence.
             hero.performScrollTo().assertIsDisplayed().assertWidthIsEqualTo(358.dp)
             assertUnclipped(hero, "Profile hero")
             compose.onNodeWithTag("profile-hero-badge", useUnmergedTree = true)
@@ -151,7 +182,6 @@ class DalveterProfileGlassCaptureTest {
                 assertFalse("No map consent may be enabled", mapNetwork.getBoolean("enabled", false))
                 assertTrue("Legacy journal must remain unchanged", localPrefs.getString("journal_entries", null) == legacy)
             }
-            capture(name)
         } finally {
             // Restore the exact previous raw synthetic settings, including absent
             // keys and legacy appearance documents. No migration on test cleanup.

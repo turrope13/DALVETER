@@ -11,6 +11,11 @@ import ru.dikora.app.ui.theme.LocalDalveterAppearanceSettings
 import ru.dikora.app.ui.theme.dikoraControlHeightDp
 import ru.dikora.app.data.appearance.AppearanceCardShape
 import ru.dikora.app.data.appearance.AppearanceDensity
+import ru.dikora.app.data.appearance.AppearanceGlassMode
+import ru.dikora.app.ui.theme.DalveterGlassChrome
+import ru.dikora.app.ui.theme.DalveterGlassDepth
+import ru.dikora.app.ui.theme.DalveterGlassFinish
+import ru.dikora.app.ui.theme.isDalveterPremiumAppearance
 import ru.dikora.app.ui.theme.DikoraPrimaryButton
 import ru.dikora.app.ui.theme.dikoraTileColumns
 import ru.dikora.app.ui.theme.stackDikoraSection
@@ -34,6 +39,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -96,6 +103,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.heading
@@ -425,7 +433,7 @@ fun GearScreen(
                 if (inventory != null && !loading && loadError == null) {
                     GearPresentationCard(Modifier.fillMaxWidth().padding(top = DikoraTokens.spaceSmall)) {
                         Column(Modifier.padding(gearPanelPadding(DikoraTokens.spaceMedium)), verticalArrangement = Arrangement.spacedBy(DikoraTokens.spaceSmall)) {
-                            GearSectionTitle("Мой инвентарь", R.drawable.dv_rework_backpack)
+                            GearSectionTitle("Мой инвентарь", R.drawable.dv_rework_backpack, MaterialTheme.colorScheme.surface, "gear-inventory-badge")
                             GearSummaryPair(
                                 "Позиций: ${inventory.distinctItems} · Единиц: ${inventory.totalUnits}",
                                 "Требуют ремонта: ${inventory.repairItems.size} · Изношены: ${inventory.wornItems.size}",
@@ -498,14 +506,18 @@ fun GearScreen(
                     direction = null; category = null; conditionFilter = null; favoritesOnly = false; recentlyAddedOnly = false; attentionOnly = false
                 }) { Text("Сбросить фильтры") }
                 }
+                val premiumSummary = isDalveterPremiumAppearance(LocalDalveterAppearanceSettings.current)
+                val summaryColors = MaterialTheme.colorScheme
+                val summaryBackdrop = if (premiumSummary) summaryColors.surfaceContainerHigh else summaryColors.surfaceVariant
                 Card(
                     modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
                     shape = gearPresentationShape(),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                    colors = CardDefaults.cardColors(containerColor = summaryBackdrop),
+                    border = if (premiumSummary) null else BorderStroke(1.dp, summaryColors.outlineVariant),
+                    elevation = if (premiumSummary) CardDefaults.cardElevation(defaultElevation = 1.dp) else CardDefaults.cardElevation(),
                 ) {
                     Column(Modifier.padding(gearPanelPadding(12.dp)), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        GearSectionTitle("Сводка каталога", R.drawable.dv_rework_checklist)
+                        GearSectionTitle("Сводка каталога", R.drawable.dv_rework_checklist, summaryBackdrop, "gear-catalogue-badge")
                         Text(
                             "${items.size} предметов · ${GearCategory.entries.count { c -> items.any { it.category == c } }} категорий · ${GearDirection.entries.count { d -> items.any { it.direction == d } }} направлений",
                             style = MaterialTheme.typography.bodySmall
@@ -781,10 +793,12 @@ private fun GearCatalogControls(
 /** Gear catalogue styling only. Dense layout changes just interior padding, never hit minima.
  * Status, error, and action surfaces stay opaque, independently of decorative glass settings. */
 @Composable
-private fun gearPresentationShape() = if (LocalDalveterAppearanceSettings.current.cardShape == AppearanceCardShape.ROUNDED) {
-    DikoraTokens.cardRadiusLarge
-} else {
-    DikoraTokens.cardRadius
+private fun gearPresentationShape(): androidx.compose.ui.graphics.Shape {
+    val appearance = LocalDalveterAppearanceSettings.current
+    return if (isDalveterPremiumAppearance(appearance)) {
+        RoundedCornerShape(if (appearance.cardShape == AppearanceCardShape.ROUNDED) 32.dp else 24.dp)
+    } else if (appearance.cardShape == AppearanceCardShape.ROUNDED) DikoraTokens.cardRadiusLarge
+    else DikoraTokens.cardRadius
 }
 
 @Composable
@@ -794,10 +808,11 @@ private fun gearPanelPadding(normal: Dp): Dp =
 @Composable
 private fun GearPresentationCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     val colors = MaterialTheme.colorScheme
+    val premium = isDalveterPremiumAppearance(LocalDalveterAppearanceSettings.current)
     Card(modifier = modifier, shape = gearPresentationShape(),
         colors = CardDefaults.cardColors(containerColor = colors.surface, contentColor = colors.onSurface),
-        border = BorderStroke(1.dp, colors.outlineVariant),
-        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp), content = content)
+        border = if (premium) null else BorderStroke(1.dp, colors.outlineVariant),
+        elevation = CardDefaults.cardElevation(defaultElevation = if (premium) 2.dp else 1.dp), content = content)
 }
 
 @Composable
@@ -810,20 +825,40 @@ private fun GearClickablePresentationCard(onClick: () -> Unit, modifier: Modifie
         elevation = CardDefaults.cardElevation(defaultElevation = 1.dp), content = content)
 }
 
+/** Decorative premium icon only. Its explicit opaque backing follows the actual enclosing card. */
 @Composable
-private fun GearSectionTitle(title: String, iconRes: Int) {
+private fun GearSectionTitle(title: String, iconRes: Int, backdropColor: Color, badgeTag: String) {
+    val colors = MaterialTheme.colorScheme
+    val appearance = LocalDalveterAppearanceSettings.current
+    val premium = isDalveterPremiumAppearance(appearance)
+    val badge: @Composable (Modifier, Color) -> Unit = { modifier, tint ->
+        if (iconRes == R.drawable.dv_rework_backpack) {
+            DalveterStyledIcon(DalveterIconKey.NAV_OUTING, contentDescription = null, modifier = modifier, tint = tint)
+        } else {
+            // Specialized checklist artwork keeps its original resource.
+            DalveterAssetIcon(iconRes, modifier = modifier, contentDescription = null, tint = tint)
+        }
+    }
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(DikoraTokens.spaceSmall)) {
-        Surface(shape = DikoraTokens.controlRadius, color = MaterialTheme.colorScheme.primaryContainer) {
-            Box(Modifier.size(36.dp), contentAlignment = Alignment.Center) {
-                if (iconRes == R.drawable.dv_rework_backpack) {
-                    // The existing backpack is the default outline for this known semantic key.
-                    DalveterStyledIcon(DalveterIconKey.NAV_OUTING, contentDescription = null,
-                        modifier = Modifier.size(22.dp), tint = MaterialTheme.colorScheme.onPrimaryContainer)
-                } else {
-                    // Specialized checklist artwork keeps its original resource.
-                    DalveterAssetIcon(iconRes, modifier = Modifier.size(22.dp), contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onPrimaryContainer)
+        if (premium) {
+            val finish = when (appearance.glassMode) {
+                AppearanceGlassMode.OFF -> DalveterGlassFinish.OFF
+                AppearanceGlassMode.FROST -> DalveterGlassFinish.FROST
+                AppearanceGlassMode.CLEAR -> DalveterGlassFinish.CLEAR
+            }
+            DalveterGlassChrome(modifier = Modifier.size(44.dp).dvTestTag(badgeTag),
+                shape = RoundedCornerShape(if (appearance.cardShape == AppearanceCardShape.ROUNDED) 16.dp else 13.dp),
+                containerColor = colors.primaryContainer, contentColor = colors.onPrimaryContainer,
+                outlineColor = colors.primary.copy(alpha = 0.18f), effectsEnabled = true,
+                depth = DalveterGlassDepth.BADGE, backdropColor = backdropColor,
+                glassMode = finish, intensity = appearance.glassIntensity) {
+                badge(Modifier.align(Alignment.Center).size(24.dp), androidx.compose.material3.LocalContentColor.current)
+            }
+        } else {
+            Surface(shape = DikoraTokens.controlRadius, color = colors.primaryContainer) {
+                Box(Modifier.size(36.dp).dvTestTag(badgeTag), contentAlignment = Alignment.Center) {
+                    badge(Modifier.size(22.dp), colors.onPrimaryContainer)
                 }
             }
         }
@@ -838,24 +873,28 @@ private fun GearSummaryPair(first: String, second: String, needsAttention: Boole
         val fontScale = LocalDensity.current.fontScale
         val sideBySide = dikoraTileColumns(maxWidth.value, fontScale, 2, 150f, 8f) == 2 && fontScale < 1.3f
         if (sideBySide) {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(DikoraTokens.spaceSmall)) {
-                GearSummaryTile(first, false, Modifier.weight(1f))
-                GearSummaryTile(second, needsAttention, Modifier.weight(1f))
+            Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(DikoraTokens.spaceSmall)) {
+                GearSummaryTile(first, false, Modifier.weight(1f).fillMaxHeight(), "gear-inventory-metric-total")
+                GearSummaryTile(second, needsAttention, Modifier.weight(1f).fillMaxHeight(), "gear-inventory-metric-attention")
             }
         } else {
             Column(verticalArrangement = Arrangement.spacedBy(DikoraTokens.spaceSmall)) {
-                GearSummaryTile(first, false, Modifier.fillMaxWidth())
-                GearSummaryTile(second, needsAttention, Modifier.fillMaxWidth())
+                GearSummaryTile(first, false, Modifier.fillMaxWidth(), "gear-inventory-metric-total")
+                GearSummaryTile(second, needsAttention, Modifier.fillMaxWidth(), "gear-inventory-metric-attention")
             }
         }
     }
 }
 
 @Composable
-private fun GearSummaryTile(label: String, attention: Boolean, modifier: Modifier) {
+private fun GearSummaryTile(label: String, attention: Boolean, modifier: Modifier, tag: String) {
     val colors = MaterialTheme.colorScheme
-    Surface(modifier = modifier.heightIn(min = 72.dp), shape = DikoraTokens.controlRadius,
-        color = if (attention) colors.tertiaryContainer else colors.surfaceVariant,
+    val appearance = LocalDalveterAppearanceSettings.current
+    val premium = isDalveterPremiumAppearance(appearance)
+    val shape = if (premium) RoundedCornerShape(if (appearance.cardShape == AppearanceCardShape.ROUNDED) 20.dp else 14.dp)
+        else DikoraTokens.controlRadius
+    Surface(modifier = modifier.heightIn(min = 72.dp).dvTestTag(tag), shape = shape,
+        color = if (attention) colors.tertiaryContainer else if (premium) colors.surfaceContainerHigh else colors.surfaceVariant,
         contentColor = if (attention) colors.onTertiaryContainer else colors.onSurfaceVariant) {
         Box(Modifier.padding(gearPanelPadding(12.dp)), contentAlignment = Alignment.CenterStart) {
             Text(label, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
@@ -905,7 +944,7 @@ private fun GearKitsPanel(
         headerContent()
         GearPresentationCard(Modifier.fillMaxWidth().padding(vertical = DikoraTokens.spaceSmall)) {
             Column(Modifier.padding(gearPanelPadding(DikoraTokens.spaceMedium)), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                GearSectionTitle("Готовность комплектов", R.drawable.dv_rework_checklist)
+                GearSectionTitle("Готовность комплектов", R.drawable.dv_rework_checklist, MaterialTheme.colorScheme.surface, "gear-kits-badge")
                 Text(
                     "Без отмеченных проблем: ${healthById.values.count { it.hasNoKnownConditionIssues }} · Проверить: $attentionCount",
                     style = MaterialTheme.typography.bodyMedium

@@ -72,6 +72,7 @@ class CommunityExpressiveUiTest {
         bounds.chunked(2).forEach { pair ->
             assertEquals((pair[0].right - pair[0].left).value, (pair[1].right - pair[1].left).value, 1f)
             assertEquals(pair[0].top.value, pair[1].top.value, 1f)
+            assertEquals(pair[0].bottom.value, pair[1].bottom.value, 1f)
             assertTrue(pair[0].right <= pair[1].left)
         }
         awaitText("Подписчики, просмотры и лайки не рассчитываются.", substring = true)

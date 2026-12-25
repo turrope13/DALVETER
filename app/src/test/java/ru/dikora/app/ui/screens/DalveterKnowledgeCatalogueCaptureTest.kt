@@ -49,8 +49,10 @@ class DalveterKnowledgeCatalogueCaptureTest {
 
     @Test fun knowledgeCatalogueLight() = render(false, "redesign-knowledge-catalogue-light")
     @Test fun knowledgeCatalogueDark() = render(true, "redesign-knowledge-catalogue-dark")
+    @Test fun knowledgePremiumLight() = render(false, "redesign-knowledge-premium-light", AppearanceBasePalette.PEARL)
+    @Test fun knowledgePremiumDark() = render(true, "redesign-knowledge-premium-dark", AppearanceBasePalette.NATURE)
 
-    private fun render(dark: Boolean, name: String) {
+    private fun render(dark: Boolean, name: String, base: AppearanceBasePalette = AppearanceBasePalette.NEUTRAL) {
         fun article(id: String, title: String, category: KnowledgeCategory, offline: Boolean, archived: Boolean = false) = KnowledgeArticle(
             id, title, category, "Синтетическое описание", "Синтетический текст", null,
             "", "", "Локальная тестовая запись", null, KnowledgeSourceStatus.REFERENCE, null, offline, 1,
@@ -74,9 +76,12 @@ class DalveterKnowledgeCatalogueCaptureTest {
         val repository = KnowledgeRepository(catalogueStorage, personalStorage,
             KnowledgeCatalogProvider { Result.success(catalogue) })
         val collections = KnowledgeCollectionRepository(collectionStorage)
-        val appearance = AppearanceSettings(basePalette = AppearanceBasePalette.NEUTRAL,
+        val premium = base == AppearanceBasePalette.PEARL || base == AppearanceBasePalette.NATURE
+        val appearance = AppearanceSettings(basePalette = base,
             iconStyle = AppearanceIconStyle.ROUNDED, cardShape = AppearanceCardShape.ROUNDED,
-            density = AppearanceDensity.COMPACT, motion = AppearanceMotion.OFF)
+            density = AppearanceDensity.COMPACT, motion = AppearanceMotion.OFF,
+            glassMode = if (premium) AppearanceGlassMode.FROST else AppearanceGlassMode.OFF,
+            glassIntensity = if (premium) 75 else 50)
         compose.activityRule.scenario.onActivity { it.enableEdgeToEdge() }
         var width = 0
         var height = 0
@@ -170,6 +175,7 @@ class DalveterKnowledgeCatalogueCaptureTest {
     }
 
     private companion object {
-        val CAPTURE_NAMES = setOf("redesign-knowledge-catalogue-light", "redesign-knowledge-catalogue-dark")
+        val CAPTURE_NAMES = setOf("redesign-knowledge-catalogue-light", "redesign-knowledge-catalogue-dark",
+            "redesign-knowledge-premium-light", "redesign-knowledge-premium-dark")
     }
 }

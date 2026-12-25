@@ -1,6 +1,10 @@
 package ru.dikora.app.ui.screens
 
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
@@ -17,6 +21,9 @@ import androidx.compose.ui.semantics.stateDescription
 import ru.dikora.app.R
 import ru.dikora.app.ui.theme.DalveterAssetIcon
 import ru.dikora.app.ui.theme.DikoraTokens
+import ru.dikora.app.ui.theme.LocalDalveterAppearanceSettings
+import ru.dikora.app.ui.theme.isDalveterPremiumAppearance
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalFocusManager
@@ -38,6 +45,8 @@ internal fun FieldCalculatorsPanel() {
     val savedForms = rememberSaveableStateHolder()
     val scope = rememberCoroutineScope()
     val focus = LocalFocusManager.current
+    val premium = isDalveterPremiumAppearance(LocalDalveterAppearanceSettings.current)
+    val colors = MaterialTheme.colorScheme
     val tools = listOf(
         Triple("travel", "Время движения", R.drawable.dv_phosphor_path_bold),
         Triple("bearing", "Расстояние и азимут", R.drawable.dv_phosphor_compass_bold),
@@ -66,12 +75,47 @@ internal fun FieldCalculatorsPanel() {
                 colors = if (expanded) ButtonDefaults.outlinedButtonColors(
                     containerColor = MaterialTheme.colorScheme.primaryContainer,
                     contentColor = MaterialTheme.colorScheme.onPrimaryContainer
-                ) else ButtonDefaults.outlinedButtonColors()
+                ) else if (premium) ButtonDefaults.outlinedButtonColors(
+                    containerColor = colors.surfaceContainerHigh,
+                    contentColor = colors.onSurface
+                ) else ButtonDefaults.outlinedButtonColors(),
+                // This is a genuine control, not a decorative card: preserve a
+                // visible functional outline and a stronger selected boundary.
+                border = if (premium) BorderStroke(1.dp, if (expanded) colors.primary else colors.outlineVariant)
+                    else ButtonDefaults.outlinedButtonBorder(enabled = true)
             ) {
-                DalveterAssetIcon(icon, modifier = Modifier.size(24.dp))
-                Spacer(Modifier.width(10.dp))
+                if (premium) {
+                    Box(
+                        Modifier.size(32.dp).background(
+                            if (expanded) colors.surface else colors.primaryContainer,
+                            RoundedCornerShape(10.dp)
+                        ),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        DalveterAssetIcon(icon, modifier = Modifier.size(24.dp),
+                            tint = if (expanded) colors.primary else colors.onPrimaryContainer)
+                    }
+                    Spacer(Modifier.width(8.dp))
+                } else {
+                    DalveterAssetIcon(icon, modifier = Modifier.size(24.dp))
+                    Spacer(Modifier.width(10.dp))
+                }
                 Text(label, modifier = Modifier.weight(1f))
-                Icon(if (expanded) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore, contentDescription = null)
+                if (premium) {
+                    Box(
+                        Modifier.size(24.dp).background(
+                            if (expanded) colors.surface else colors.surfaceContainerHighest,
+                            CircleShape
+                        ),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(if (expanded) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
+                            contentDescription = null, modifier = Modifier.size(20.dp),
+                            tint = if (expanded) colors.primary else colors.onSurfaceVariant)
+                    }
+                } else {
+                    Icon(if (expanded) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore, contentDescription = null)
+                }
             }
             if (expanded) {
                 savedForms.SaveableStateProvider(id) {
@@ -109,6 +153,7 @@ internal fun FieldCalculatorsPanel() {
             }
         }
         Text("Расчёты автономные и ориентировочные. Не учитывают проходимость, рельеф, погоду и препятствия.",
+            modifier = if (premium) Modifier.fillMaxWidth() else Modifier,
             style = MaterialTheme.typography.bodySmall)
     }
 }

@@ -43,6 +43,7 @@ class ProfileExpressiveRowsUiTest {
 
     @Test fun normalProfileHasEqualRowsAndRoundDecorativeBadgesWithGlass() {
         val opened = render(390, 1f, AppearanceGlassMode.FROST, AppearanceIconStyle.ROUNDED)
+        assertInitialViewport(expectedWidth = 390)
         compose.onNodeWithTag("profile-hero").performScrollTo().assertWidthIsEqualTo(358.dp)
         compose.onNodeWithTag("profile-hero-badge", useUnmergedTree = true)
             .assertIsDisplayed().assertWidthIsEqualTo(48.dp).assertHeightIsEqualTo(48.dp)
@@ -75,6 +76,7 @@ class ProfileExpressiveRowsUiTest {
     @Config(qualifiers = "ru-rRU-sw320dp-w320dp-h760dp-mdpi", fontScale = 2f)
     fun compactProfileRetainsWholeSettingsSubtitleAndLargeTargetsWithoutDecorations() {
         val opened = render(320, 2f, AppearanceGlassMode.CLEAR, AppearanceIconStyle.OUTLINE)
+        assertInitialViewport(expectedWidth = 320)
         compose.onNodeWithTag("profile-hero").performScrollTo().assertWidthIsEqualTo(288.dp)
         compose.onNodeWithTag("profile-hero-badge", useUnmergedTree = true).assertDoesNotExist()
         for (key in rows) {
@@ -128,6 +130,36 @@ class ProfileExpressiveRowsUiTest {
             assertEquals(font, composeFont, 0f)
         }
         return opened
+    }
+
+    /** First layout, before any scroll-alignment action: same margins at 100% and 200%. */
+    private fun assertInitialViewport(expectedWidth: Int) {
+        val expectedCardWidth = (expectedWidth - 32).dp
+        val hero = compose.onNodeWithTag("profile-hero").assertIsDisplayed().assertWidthIsEqualTo(expectedCardWidth)
+        val heroBounds = hero.getBoundsInRoot()
+        assertTrue("Initial hero retains content breathing room", heroBounds.top >= 8.dp)
+        assertEquals(16f, heroBounds.left.value, 1f)
+        assertEquals((expectedWidth - 16).toFloat(), heroBounds.right.value, 1f)
+        val account = row("account").assertIsDisplayed().assertWidthIsEqualTo(expectedCardWidth)
+            .assertHeightIsAtLeast(48.dp).assertHasClickAction()
+        val accountBounds = account.getBoundsInRoot()
+        assertEquals(heroBounds.left.value, accountBounds.left.value, 1f)
+        assertEquals(heroBounds.right.value, accountBounds.right.value, 1f)
+        assertTrue("Heading and first card must follow the hero", accountBounds.top > heroBounds.bottom)
+        listOf(hero, account).forEach { panel ->
+            val visible = panel.getBoundsInRoot()
+            val full = panel.getUnclippedBoundsInRoot()
+            assertEquals((full.right - full.left).value, (visible.right - visible.left).value, 1f)
+            assertEquals((full.bottom - full.top).value, (visible.bottom - visible.top).value, 1f)
+        }
+        // Both actual title/subtitle layouts must remain readable, not just their boxes.
+        listOf("Профиль", "Личные данные, настройки и резервные копии", "Мой профиль", "Имя, фото, интересы и видимость").forEach { text ->
+            val label = compose.onNode(hasText(text) and SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult), useUnmergedTree = true)
+                .assertIsDisplayed()
+            val layouts = mutableListOf<TextLayoutResult>()
+            label.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { assertTrue(it(layouts)) }
+            assertFalse("Initial Profile text must wrap rather than clip", layouts.single().hasVisualOverflow)
+        }
     }
 
     private fun row(key: String) = compose.onNodeWithTag("profile-row-$key")

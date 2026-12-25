@@ -3,11 +3,20 @@ package ru.dikora.app.ui.screens
 import ru.dikora.app.R
 import androidx.compose.ui.res.painterResource
 import ru.dikora.app.ui.theme.DikoraTokens
+import ru.dikora.app.data.appearance.AppearanceCardShape
+import ru.dikora.app.data.appearance.AppearanceDensity
+import ru.dikora.app.ui.theme.DalveterIconKey
+import ru.dikora.app.ui.theme.DalveterStyledIcon
+import ru.dikora.app.ui.theme.LocalDalveterAppearanceSettings
+import ru.dikora.app.ui.theme.isDalveterPremiumAppearance
 import ru.dikora.app.ui.theme.DikoraAssetImage
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.luminance
 import ru.dikora.app.ui.theme.DikoraModuleHeader
 import ru.dikora.app.ui.theme.DikoraSearchField
 import ru.dikora.app.ui.theme.DikoraIllustratedEmptyState
@@ -17,6 +26,9 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -50,6 +62,8 @@ import androidx.compose.material.icons.rounded.Place
 import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
@@ -89,6 +103,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.Role
@@ -565,38 +580,15 @@ fun PlannerScreen(
                 val averageProgress = averagePlannerPreparationProgress(availableProgress)
                 val evaluatedPlans = availableProgress.count { it.percent != null }
                 val factualOutingIds = currentPlans.flatMap { plan -> visiblePlannerOutings(plan, liveOutings).map { it.id } }.distinct()
-                Card(shape = DikoraTokens.cardRadiusLarge, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)) {
-                    Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                            Text("Мои путешествия", modifier = Modifier.weight(1f), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                            TextButton(onClick = { summaryExpanded = !summaryExpanded }) {
-                                Text(if (summaryExpanded) "Свернуть" else "Подробнее")
-                            }
-                        }
+                PlannerWorkspaceSummaryFrame(expanded = summaryExpanded, onToggle = { summaryExpanded = !summaryExpanded }) {
                         if (!summaryExpanded) {
                             Text("Планов: ${currentPlans.size} · Текущие и ближайшие: $currentAndUpcomingCount",
                                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
-                        if (summaryExpanded) BoxWithConstraints(Modifier.fillMaxWidth()) {
-                            val columns = ru.dikora.app.ui.theme.dikoraGridColumns(maxWidth.value, LocalDensity.current.fontScale, 2)
+                        if (summaryExpanded) {
                             val metrics = listOf("Всего планов" to currentPlans.size.toString(), "Текущие и ближайшие" to currentAndUpcomingCount.toString(),
                                 "Завершённые" to (plansByStatus[PlannerStatus.COMPLETED] ?: 0).toString(), "Подготовка" to (averageProgress?.let { "$it%" } ?: "—"))
-                            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                metrics.chunked(columns).forEach { group ->
-                                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                        group.forEach { (label, value) ->
-                                            Surface(modifier = Modifier.weight(1f), shape = DikoraTokens.controlRadius, color = MaterialTheme.colorScheme.primaryContainer) {
-                                                Column(Modifier.padding(12.dp)) {
-                                                    Text(value, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onPrimaryContainer)
-                                                    Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onPrimaryContainer)
-                                                }
-                                            }
-                                        }
-                                        repeat(columns - group.size) { Spacer(Modifier.weight(1f)) }
-                                    }
-                                }
-                            }
+                            PlannerWorkspaceSummaryMetrics(metrics)
                         }
                         if (summaryExpanded) {
                         Text("${currentPlans.size} планов · текущие и ближайшие: $currentAndUpcomingCount · запланировано ${plansByStatus[PlannerStatus.PLANNED] ?: 0} · завершено ${plansByStatus[PlannerStatus.COMPLETED] ?: 0} · отменено ${plansByStatus[PlannerStatus.CANCELLED] ?: 0}", style = MaterialTheme.typography.bodySmall)
@@ -605,7 +597,6 @@ fun PlannerScreen(
                         Text("Без места: $plansWithoutPlace · ${plansWithIncompletePrep?.let { "с незавершённой подготовкой: $it" } ?: "прогресс подготовки неизвестен (GEAR или локальные отметки недоступны)"}${averageProgress?.let { " · средний прогресс: $it% (оценено $evaluatedPlans/${currentPlans.size})" }.orEmpty()}", style = MaterialTheme.typography.bodySmall)
                         Text("Рыбалка ${currentPlans.count { it.type == PlannerTripType.FISHING }} · охота ${currentPlans.count { it.type == PlannerTripType.HUNTING }} · отдых ${currentPlans.count { it.type == PlannerTripType.REST }}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
-                    }
                 }
                 favoriteStoreError?.let { Text("Избранное недоступно: $it.", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall); TextButton(onClick = { scope.launch { refreshFavorites() } }, enabled = !favoriteBusy) { Text("Обновить избранное") } }
                 if (workspaceSection == PlannerWorkspaceSection.PREPARATION) {
@@ -875,6 +866,96 @@ fun PlannerScreen(
             confirmButton = { TextButton(onClick = { mutate({ repository.deletePlan(plan.id, plan).getOrThrow() }) { deletingPlan = null; selectedPlanId = null } }) { Text("Удалить", color = MaterialTheme.colorScheme.error) } },
             dismissButton = { TextButton(onClick = { deletingPlan = null }) { Text("Отмена") } }
         )
+    }
+}
+
+/** Presentation only: preserve the caller-owned expansion flag and all saved-plan metrics. */
+@Composable
+internal fun PlannerWorkspaceSummaryFrame(
+    expanded: Boolean,
+    onToggle: () -> Unit,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    val colors = MaterialTheme.colorScheme
+    val appearance = LocalDalveterAppearanceSettings.current
+    val compact = appearance.density == AppearanceDensity.COMPACT
+    val radius = if (appearance.cardShape == AppearanceCardShape.ROUNDED) 32.dp else 24.dp
+    val premium = isDalveterPremiumAppearance(appearance)
+    val dark = colors.background.luminance() < 0.5f
+    val top = if (dark) colors.surfaceContainerHigh else colors.surface
+    val bottom = if (dark) colors.surface else colors.surfaceContainerLow
+    Card(modifier = Modifier.fillMaxWidth().testTag("planner-summary"),
+        shape = RoundedCornerShape(radius),
+        colors = CardDefaults.cardColors(containerColor = if (premium) colors.surface else colors.surfaceContainerHigh, contentColor = colors.onSurface),
+        border = BorderStroke(1.dp, if (premium) colors.outlineVariant.copy(alpha = if (dark) 0.30f else 0.14f) else colors.outlineVariant),
+        elevation = CardDefaults.cardElevation(defaultElevation = if (premium) 3.dp else 2.dp)) {
+        Column(Modifier.fillMaxWidth().then(if (premium) Modifier.background(Brush.verticalGradient(listOf(top, bottom))) else Modifier)
+            .padding(if (compact) 12.dp else 16.dp),
+            verticalArrangement = Arrangement.spacedBy(if (compact) 6.dp else 8.dp)) {
+            // Give the heading the whole row. The disclosure action has its own hit target,
+            // never stealing the title's text width on a phone or with accessibility fonts.
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Surface(modifier = Modifier.size(48.dp).testTag("planner-summary-badge"),
+                    shape = CircleShape, color = colors.primaryContainer) {
+                    Box(contentAlignment = Alignment.Center) {
+                        DalveterStyledIcon(DalveterIconKey.CALENDAR, modifier = Modifier.size(28.dp), tint = colors.onPrimaryContainer)
+                    }
+                }
+                Text("Мои путешествия", modifier = Modifier.weight(1f).semantics { heading() },
+                    style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = colors.onSurface)
+            }
+            if (premium) FilledTonalButton(onClick = onToggle,
+                modifier = (if (LocalDensity.current.fontScale >= 1.3f) Modifier.fillMaxWidth()
+                    else Modifier.align(Alignment.End)).heightIn(min = DikoraTokens.touchTarget).testTag("planner-summary-toggle"),
+                shape = RoundedCornerShape(16.dp),
+                colors = ButtonDefaults.filledTonalButtonColors(containerColor = colors.primaryContainer,
+                    contentColor = colors.onPrimaryContainer)) {
+                Text(if (expanded) "Свернуть" else "Подробнее")
+            } else TextButton(onClick = onToggle,
+                modifier = (if (LocalDensity.current.fontScale >= 1.3f) Modifier.fillMaxWidth()
+                    else Modifier.align(Alignment.End)).heightIn(min = DikoraTokens.touchTarget).testTag("planner-summary-toggle")) {
+                Text(if (expanded) "Свернуть" else "Подробнее")
+            }
+            content()
+        }
+    }
+}
+
+@Composable
+internal fun PlannerWorkspaceSummaryMetrics(metrics: List<Pair<String, String>>) {
+    val colors = MaterialTheme.colorScheme
+    val appearance = LocalDalveterAppearanceSettings.current
+    val compact = appearance.density == AppearanceDensity.COMPACT
+    val fontScale = LocalDensity.current.fontScale
+    val premium = isDalveterPremiumAppearance(appearance)
+    val dark = colors.background.luminance() < 0.5f
+    val metricSurface = if (premium) { if (dark) colors.surfaceContainerHighest else colors.surfaceContainerHigh } else colors.surface
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val columns = if (fontScale >= 1.3f) 1 else ru.dikora.app.ui.theme.dikoraGridColumns(maxWidth.value, fontScale, 2)
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            metrics.chunked(columns).forEachIndexed { rowIndex, group ->
+                // All cards in a row share the naturally required height; no fixed clipping cap.
+                Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    group.forEachIndexed { columnIndex, (label, value) ->
+                        Surface(modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min = 88.dp)
+                            .testTag("planner-summary-metric-${rowIndex * columns + columnIndex}"),
+                            shape = RoundedCornerShape(if (appearance.cardShape == AppearanceCardShape.ROUNDED) 20.dp else 14.dp),
+                            color = metricSurface,
+                            contentColor = colors.onSurface,
+                            border = BorderStroke(1.dp, if (premium) colors.outlineVariant.copy(alpha = if (dark) 0.24f else 0.12f) else colors.outlineVariant)) {
+                            Column(Modifier.fillMaxWidth().padding(if (compact) 10.dp else 12.dp),
+                                verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Text(value, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, color = colors.primary)
+                                Text(label, style = if (premium) MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = 20.sp) else MaterialTheme.typography.labelMedium,
+                                    color = colors.onSurfaceVariant)
+                            }
+                        }
+                    }
+                    repeat(columns - group.size) { Spacer(Modifier.weight(1f)) }
+                }
+            }
+        }
     }
 }
 

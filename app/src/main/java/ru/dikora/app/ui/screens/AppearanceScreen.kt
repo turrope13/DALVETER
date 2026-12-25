@@ -412,7 +412,7 @@ internal fun AppearanceScreen(
                     style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
             }
 
-            AppearanceHeading("Набор значков", "Меняет значки нижней панели и обновлённых элементов главной, меню, профиля, сообщества, снаряжения и базы знаний. Специальные значки и иллюстрации сохраняются.")
+            AppearanceHeading("Набор значков", "Меняет значки нижней панели и обновлённых элементов главной, меню, профиля, сообщества, снаряжения, базы знаний и сводки планировщика. Специальные значки и иллюстрации сохраняются.")
             Column(Modifier.fillMaxWidth().selectableGroup(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 appearancePackChoices.forEach { pack ->
                     AppearancePackOption(
@@ -472,10 +472,10 @@ internal fun AppearanceScreen(
                         },
                 )
             }
-            AppearanceHeading("Форма карточек", "Меняет скругление обновлённых карточек главной, меню, профиля, погоды, снаряжения, базы знаний, сообщества и центра управления. Остальные сохраняют свою форму.")
+            AppearanceHeading("Форма карточек", "Меняет скругление обновлённых карточек главной, меню, профиля, погоды, снаряжения, базы знаний, сообщества и центра управления, а также сводки планировщика и аналитики дневника. Остальные сохраняют свою форму.")
             AppearanceChoiceGroup(AppearanceCardShape.entries.map { it.name to cardShapeTitle(it) },
                 shapeKey, !saving, "appearance-shape") { shapeKey = it }
-            AppearanceHeading("Плотность интерфейса", "Уменьшает декоративные отступы обновлённых карточек и меню, сохраняя заданные минимальные размеры элементов нажатия и масштаб текста.")
+            AppearanceHeading("Плотность интерфейса", "Уменьшает декоративные отступы обновлённых карточек, меню, сводки планировщика и аналитики дневника, сохраняя заданные минимальные размеры элементов нажатия и масштаб текста.")
             AppearanceChoiceGroup(AppearanceDensity.entries.map { it.name to densityTitle(it) },
                 densityKey, !saving, "appearance-density") { densityKey = it }
             AppearanceHeading("Цвет навигации", "Акцент выбранной вкладки нижней панели. По умолчанию используется общий акцент интерфейса.")

@@ -10,6 +10,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -110,6 +112,7 @@ import ru.dikora.app.data.appearance.AppearanceGlassMode
 import ru.dikora.app.ui.theme.DalveterIconKey
 import ru.dikora.app.ui.theme.DalveterStyledIcon
 import ru.dikora.app.ui.theme.LocalDalveterAppearanceSettings
+import ru.dikora.app.ui.theme.isDalveterPremiumAppearance
 import ru.dikora.app.ui.theme.DikoraModuleHeader
 import ru.dikora.app.ui.theme.DikoraPrimaryButton
 import ru.dikora.app.ui.theme.DikoraSecondaryButton
@@ -490,7 +493,8 @@ fun CommunityScreen(
                                 CommunityDraftCard(draft, references, onPreview = { previewDraft = draft }, onEdit = { openEditDraft(draft) },
                                     onDuplicate = {}, onDelete = { deleteDraft = draft }, showDuplicate = false)
                             }
-                            TextButton(onClick = { section = CommunitySection.PROFILE }, modifier = Modifier.fillMaxWidth()) { Text("Перейти к локальному профилю") }
+                            TextButton(onClick = { section = CommunitySection.PROFILE },
+                                modifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.touchTarget)) { Text("Перейти к локальному профилю") }
                         }
                         CommunitySection.PROFILE -> {
                             CommunitySectionHeading("Мой профиль", "Локальная карточка гостя · не аккаунт и не подтверждённая личность")
@@ -518,7 +522,11 @@ fun CommunityScreen(
                         }
                         CommunitySection.DRAFTS -> {
                             CommunitySectionHeading("Черновики", "Локальные материалы · фильтруй по реальному статусу и полям")
-                            Button(onClick = ::openNewDraft, modifier = Modifier.fillMaxWidth()) { Icon(Icons.Rounded.Add, null); Text("Создать локальный черновик") }
+                            DikoraPrimaryButton(onClick = ::openNewDraft, modifier = Modifier.fillMaxWidth()) {
+                                DalveterStyledIcon(DalveterIconKey.ADD, contentDescription = null, modifier = Modifier.size(22.dp))
+                                Spacer(Modifier.size(6.dp))
+                                Text("Создать локальный черновик")
+                            }
                             CommunityDraftBrowseControls(draftQuery, { draftQuery = it.take(256) }, draftSort, { draftSort = it })
                             CommunityDraftFilterControls(
                                 status = draftStatusFilter, onStatus = { draftStatusFilter = it },
@@ -591,7 +599,11 @@ fun CommunityScreen(
                         }
                         CommunitySection.COMPOSE -> {
                             CommunitySectionHeading("Подготовить публикацию", "Ничего не отправляется в сеть · выбери ровно те связи, которые нужны")
-                            Button(onClick = ::openNewDraft, modifier = Modifier.fillMaxWidth()) { Icon(Icons.Rounded.Add, null); Text("Создать локальный черновик") }
+                            DikoraPrimaryButton(onClick = ::openNewDraft, modifier = Modifier.fillMaxWidth()) {
+                                DalveterStyledIcon(DalveterIconKey.ADD, contentDescription = null, modifier = Modifier.size(22.dp))
+                                Spacer(Modifier.size(6.dp))
+                                Text("Создать локальный черновик")
+                            }
                             editorDraft?.let { CommunityDraftCard(it.copy(photoFileNames = editorPhotos), references, onPreview = { previewDraft = it.copy(photoFileNames = editorPhotos) }, onEdit = { editorOpen = true }, onDuplicate = {}, onDelete = {}, showDuplicate = false, showDelete = false) }
                         }
                         CommunitySection.THEMES -> {
@@ -734,9 +746,11 @@ private fun CommunityProfileCard(
     onVisibility: (CommunityProfileVisibility) -> Unit, onAvatar: () -> Unit, onRemoveAvatar: () -> Unit, onSave: () -> Unit
 ) {
     val colors = MaterialTheme.colorScheme
+    val premium = isDalveterPremiumAppearance(LocalDalveterAppearanceSettings.current)
     Card(Modifier.fillMaxWidth().testTag("community-profile-card"), shape = communityCardShape(),
         colors = CardDefaults.cardColors(containerColor = colors.surface, contentColor = colors.onSurface),
-        border = BorderStroke(1.dp, colors.outlineVariant), elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)) {
+        border = if (premium) null else BorderStroke(1.dp, colors.outlineVariant),
+        elevation = CardDefaults.cardElevation(defaultElevation = if (premium) 2.dp else 1.dp)) {
         Column(Modifier.fillMaxWidth().background(colors.surface).padding(communityCardPadding(14.dp, 12.dp)),
             verticalArrangement = Arrangement.spacedBy(8.dp)) {
             val avatar: @Composable () -> Unit = {
@@ -817,9 +831,11 @@ private fun CommunityDraftCard(draft: CommunityDraft, references: List<Community
     val linkCount = links.size
     val unavailableLinks = links.count { (kind, id) -> references.none { it.kind == kind && it.id == id } }
     val colors = MaterialTheme.colorScheme
+    val premium = isDalveterPremiumAppearance(LocalDalveterAppearanceSettings.current)
     Card(Modifier.fillMaxWidth().padding(vertical = 4.dp), shape = communityCardShape(),
         colors = CardDefaults.cardColors(containerColor = colors.surface, contentColor = colors.onSurface),
-        border = BorderStroke(1.dp, colors.outlineVariant), elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)) {
+        border = if (premium) null else BorderStroke(1.dp, colors.outlineVariant),
+        elevation = CardDefaults.cardElevation(defaultElevation = if (premium) 2.dp else 1.dp)) {
         Column(Modifier.padding(communityCardPadding(13.dp, 10.dp)), verticalArrangement = Arrangement.spacedBy(3.dp)) {
             Text(draft.title.ifBlank { "Без заголовка" }, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             Text("${draft.type.label} · ${communityDraftStateLabel(draft)}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
@@ -1228,9 +1244,13 @@ private fun CommunityDraftFilterControls(
 
 /** Only ordinary local-content cards use the chosen shape/density. Semantic notices stay opaque. */
 @Composable
-private fun communityCardShape() = if (LocalDalveterAppearanceSettings.current.cardShape == AppearanceCardShape.ROUNDED) {
-    RoundedCornerShape(24.dp)
-} else DikoraTokens.cardRadius
+private fun communityCardShape(): androidx.compose.ui.graphics.Shape {
+    val appearance = LocalDalveterAppearanceSettings.current
+    return if (isDalveterPremiumAppearance(appearance)) {
+        RoundedCornerShape(if (appearance.cardShape == AppearanceCardShape.ROUNDED) 32.dp else 24.dp)
+    } else if (appearance.cardShape == AppearanceCardShape.ROUNDED) RoundedCornerShape(24.dp)
+    else DikoraTokens.cardRadius
+}
 
 @Composable
 private fun communityCardPadding(normal: androidx.compose.ui.unit.Dp, compact: androidx.compose.ui.unit.Dp) =
@@ -1241,6 +1261,7 @@ private fun communityCardPadding(normal: androidx.compose.ui.unit.Dp, compact: a
 private fun CommunityDecorativeBadge(key: DalveterIconKey, size: androidx.compose.ui.unit.Dp, tag: String? = null) {
     val colors = MaterialTheme.colorScheme
     val appearance = LocalDalveterAppearanceSettings.current
+    val premium = isDalveterPremiumAppearance(appearance)
     val finish = when (appearance.glassMode) {
         AppearanceGlassMode.OFF -> ru.dikora.app.ui.theme.DalveterGlassFinish.OFF
         AppearanceGlassMode.FROST -> ru.dikora.app.ui.theme.DalveterGlassFinish.FROST
@@ -1248,10 +1269,12 @@ private fun CommunityDecorativeBadge(key: DalveterIconKey, size: androidx.compos
     }
     ru.dikora.app.ui.theme.DalveterGlassChrome(
         modifier = Modifier.size(size).then(if (tag == null) Modifier else Modifier.testTag(tag)),
-        shape = CircleShape,
+        shape = if (premium) RoundedCornerShape(if (size >= 64.dp) {
+            if (appearance.cardShape == AppearanceCardShape.ROUNDED) 22.dp else 18.dp
+        } else if (appearance.cardShape == AppearanceCardShape.ROUNDED) 16.dp else 13.dp) else CircleShape,
         containerColor = colors.primaryContainer,
         contentColor = colors.onPrimaryContainer,
-        outlineColor = colors.primary.copy(alpha = 0.20f),
+        outlineColor = colors.primary.copy(alpha = if (premium) 0.18f else 0.20f),
         effectsEnabled = true,
         depth = ru.dikora.app.ui.theme.DalveterGlassDepth.BADGE,
         backdropColor = colors.surface,
@@ -1272,8 +1295,8 @@ private fun CommunityMetricGrid(metrics: List<CommunityMetric>) {
         val columns = if (LocalDensity.current.fontScale >= 1.3f || maxWidth < 300.dp) 1 else 2
         Column(Modifier.fillMaxWidth()) {
             metrics.chunked(columns).forEach { row ->
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    row.forEach { metric -> CommunityMetricCard(metric, Modifier.weight(1f)) }
+                Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    row.forEach { metric -> CommunityMetricCard(metric, Modifier.weight(1f).fillMaxHeight()) }
                 }
             }
         }
@@ -1283,9 +1306,14 @@ private fun CommunityMetricGrid(metrics: List<CommunityMetric>) {
 @Composable
 private fun CommunityMetricCard(metric: CommunityMetric, modifier: Modifier = Modifier) {
     val colors = MaterialTheme.colorScheme
-    Card(modifier.padding(vertical = 4.dp).testTag("community-metric-${metric.key}"), shape = communityCardShape(),
-        colors = CardDefaults.cardColors(containerColor = colors.surface, contentColor = colors.onSurface),
-        border = BorderStroke(1.dp, colors.outlineVariant), elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)) {
+    val appearance = LocalDalveterAppearanceSettings.current
+    val premium = isDalveterPremiumAppearance(appearance)
+    val shape = if (premium) RoundedCornerShape(if (appearance.cardShape == AppearanceCardShape.ROUNDED) 20.dp else 14.dp) else communityCardShape()
+    Card(modifier.padding(vertical = 4.dp).then(if (premium) Modifier.heightIn(min = 88.dp) else Modifier).testTag("community-metric-${metric.key}"),
+        shape = shape,
+        colors = CardDefaults.cardColors(containerColor = if (premium) colors.surfaceContainerHigh else colors.surface, contentColor = colors.onSurface),
+        border = if (premium) null else BorderStroke(1.dp, colors.outlineVariant),
+        elevation = if (premium) CardDefaults.cardElevation() else CardDefaults.cardElevation(defaultElevation = 1.dp)) {
         Column(Modifier.fillMaxWidth().padding(communityCardPadding(13.dp, 10.dp))) {
             Text(metric.value, style = MaterialTheme.typography.headlineSmall, color = colors.primary, fontWeight = FontWeight.Bold)
             Text(metric.label, style = MaterialTheme.typography.labelLarge, color = colors.onSurfaceVariant)
@@ -1308,9 +1336,11 @@ private fun NetworkUnavailableCard(text: String) {
 @Composable
 private fun CommunityEmptyCard(title: String, message: String) {
     val colors = MaterialTheme.colorScheme
+    val premium = isDalveterPremiumAppearance(LocalDalveterAppearanceSettings.current)
     Card(Modifier.fillMaxWidth().padding(vertical = 8.dp), shape = communityCardShape(),
         colors = CardDefaults.cardColors(containerColor = colors.surface, contentColor = colors.onSurface),
-        border = BorderStroke(1.dp, colors.outlineVariant), elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)) {
+        border = if (premium) null else BorderStroke(1.dp, colors.outlineVariant),
+        elevation = CardDefaults.cardElevation(defaultElevation = if (premium) 2.dp else 1.dp)) {
         Column(Modifier.fillMaxWidth().background(colors.surface).padding(communityCardPadding(16.dp, 12.dp)),
             horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
             // No illustrative participant, photo or fake material in an empty local view.
@@ -1333,9 +1363,11 @@ private fun CommunitySectionHeading(title: String, caption: String) {
 
 @Composable
 private fun NumberedRule(number: Int, text: String) {
+    val colors = MaterialTheme.colorScheme
+    val premium = isDalveterPremiumAppearance(LocalDalveterAppearanceSettings.current)
     Card(Modifier.fillMaxWidth().padding(vertical = 3.dp), shape = communityCardShape(),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)) {
+        colors = CardDefaults.cardColors(containerColor = if (premium) colors.surfaceContainerHigh else colors.surface, contentColor = colors.onSurface),
+        border = if (premium) null else BorderStroke(1.dp, colors.outlineVariant)) {
         Row(Modifier.padding(communityCardPadding(12.dp, 10.dp)), verticalAlignment = Alignment.Top) {
             Text("$number.", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
             Text(text, Modifier.weight(1f).padding(start = 8.dp), style = MaterialTheme.typography.bodyMedium)

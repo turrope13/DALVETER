@@ -5,7 +5,8 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import androidx.activity.ComponentActivity
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.Box
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.Modifier
@@ -36,6 +37,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import ru.dikora.app.data.appearance.AppearanceSettings
+import ru.dikora.app.ui.assertActualThemeCaptureRaster
 import ru.dikora.app.ui.theme.DikoraAppearanceTheme
 import ru.dikora.app.ui.theme.resolveDalveterAppearanceScheme
 
@@ -129,7 +131,9 @@ class AppearanceHueSpectrumUiTest {
                 androidFont = configuration.fontScale
             }
             DikoraAppearanceTheme(darkTheme = dark, appearance = current) {
-                Box(Modifier.fillMaxSize()) {
+                // Match the real Scaffold's background and LocalContentColor.
+                Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background,
+                    contentColor = MaterialTheme.colorScheme.onBackground) {
                     AppearanceScreen(current = current,
                         previewScheme = { settings, isDark -> resolveDalveterAppearanceScheme(settings, isDark) },
                         onApply = { submitted += it }, onBack = {})
@@ -263,6 +267,8 @@ class AppearanceHueSpectrumUiTest {
             val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
             try {
                 view.draw(Canvas(bitmap))
+                val scheme = resolveDalveterAppearanceScheme(AppearanceSettings(), name.endsWith("-dark"))
+                assertActualThemeCaptureRaster(bitmap, scheme.background.toArgb(), scheme.onBackground.toArgb())
                 val colors = mutableSetOf<Int>()
                 for (y in 20 until bitmap.height step 20) for (x in 20 until bitmap.width step 20) {
                     colors.add(bitmap.getPixel(x, y))

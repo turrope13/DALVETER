@@ -4,6 +4,7 @@ import ru.dikora.app.R
 import androidx.compose.ui.res.painterResource
 import androidx.compose.material.icons.rounded.Settings
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.size
@@ -73,6 +74,8 @@ import ru.dikora.app.data.appearance.AppearanceDensity
 import ru.dikora.app.ui.theme.LocalDalveterAppearanceSettings
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
+import ru.dikora.app.ui.theme.isDalveterPremiumAppearance
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.rememberTextMeasurer
@@ -655,11 +658,18 @@ internal fun PersonalControlCenterScreen(
 
 @Composable
 internal fun CenterSection(title: String, cardModifier: Modifier = Modifier, content: @Composable () -> Unit) {
-    val rounded = LocalDalveterAppearanceSettings.current.cardShape == AppearanceCardShape.ROUNDED
+    val appearance = LocalDalveterAppearanceSettings.current
+    val rounded = appearance.cardShape == AppearanceCardShape.ROUNDED
+    val premium = isDalveterPremiumAppearance(appearance)
+    val colors = MaterialTheme.colorScheme
+    val panelColor = if (premium && colors.background.luminance() < 0.5f) colors.surfaceContainerHigh else colors.surface
     Column {
-        Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, modifier = Modifier.padding(bottom = 8.dp).semantics { heading() })
+        Text(title, style = MaterialTheme.typography.titleMedium,
+            fontWeight = if (premium) FontWeight.SemiBold else FontWeight.Bold,
+            modifier = Modifier.padding(bottom = 8.dp).semantics { heading() })
         Card(modifier = cardModifier, shape = RoundedCornerShape(if (rounded) 24.dp else 18.dp),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
+            colors = CardDefaults.cardColors(containerColor = panelColor, contentColor = colors.onSurface),
+            elevation = CardDefaults.cardElevation(defaultElevation = if (premium) 2.dp else 0.dp)) {
             Column(Modifier.fillMaxWidth().padding(4.dp)) { content() }
         }
     }
@@ -672,9 +682,20 @@ private fun CenterParagraph(text: String) {
 
 @Composable
 internal fun CenterRow(title: String, value: String, detail: String?, modifier: Modifier = Modifier) {
-    val compact = LocalDalveterAppearanceSettings.current.density == AppearanceDensity.COMPACT
+    val appearance = LocalDalveterAppearanceSettings.current
+    val compact = appearance.density == AppearanceDensity.COMPACT
+    val premium = isDalveterPremiumAppearance(appearance)
+    val colors = MaterialTheme.colorScheme
+    val valueColor = if (premium) colors.onSurface else colors.primary
+    val valueStyle = if (premium) MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium)
+        else MaterialTheme.typography.bodySmall
+    // Opaque tonal grouping of read-only information, not a clickable or status-color badge.
+    // Use real measured inner width and preserve the legacy row exactly for old palettes.
+    val frame = if (premium) Modifier.padding(horizontal = 2.dp, vertical = 2.dp)
+        .background(colors.surfaceContainer, RoundedCornerShape(if (appearance.cardShape == AppearanceCardShape.ROUNDED) 14.dp else 10.dp))
+        else Modifier
     // Status text is never interactive; keep all text/warnings and only trim decorative padding.
-    Column(modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = if (compact) 8.dp else 10.dp)) {
+    Column(modifier.fillMaxWidth().then(frame).padding(horizontal = 14.dp, vertical = if (compact) 8.dp else 10.dp)) {
         BoxWithConstraints(Modifier.fillMaxWidth()) {
             val density = LocalDensity.current
             val availableWidth = maxWidth
@@ -684,14 +705,14 @@ internal fun CenterRow(title: String, value: String, detail: String?, modifier: 
                     val widthPx = with(density) { availableWidth.roundToPx() }.coerceAtLeast(1)
                     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         CenterCompleteText(title, MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium), widthPx)
-                        CenterCompleteText(value, MaterialTheme.typography.bodySmall, widthPx, MaterialTheme.colorScheme.primary)
+                        CenterCompleteText(value, valueStyle, widthPx, valueColor)
                     }
                     if (detail != null) CenterCompleteText(detail, MaterialTheme.typography.bodySmall, widthPx,
                         MaterialTheme.colorScheme.onSurfaceVariant, Modifier.padding(top = 4.dp))
                 } else {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(title, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
-                        Text(value, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary, modifier = Modifier.weight(1f))
+                        Text(value, style = valueStyle, color = valueColor, modifier = Modifier.weight(1f))
                     }
                     if (detail != null) Text(detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
                 }

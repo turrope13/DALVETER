@@ -3,6 +3,12 @@ package ru.dikora.app.ui.screens
 import ru.dikora.app.ui.theme.DalveterAssetIcon
 import ru.dikora.app.data.appearance.AppearanceCardShape
 import ru.dikora.app.data.appearance.AppearanceDensity
+import ru.dikora.app.data.appearance.AppearanceGlassMode
+import ru.dikora.app.ui.theme.DalveterGlassChrome
+import ru.dikora.app.ui.theme.DalveterGlassDepth
+import ru.dikora.app.ui.theme.DalveterGlassFinish
+import ru.dikora.app.ui.theme.isDalveterPremiumAppearance
+import ru.dikora.app.ui.theme.DikoraForwardChevron
 import ru.dikora.app.ui.theme.DalveterIconKey
 import ru.dikora.app.ui.theme.DalveterStyledIcon
 import ru.dikora.app.ui.theme.DikoraPrimaryButton
@@ -699,21 +705,20 @@ fun KnowledgeScreen(
         header = {
         if (rootCatalogue) {
             val colors = MaterialTheme.colorScheme
+            val premium = isDalveterPremiumAppearance(LocalDalveterAppearanceSettings.current)
             Surface(color = colors.background) {
                 Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                     IconButton(onClick = ::navigateBack, modifier = Modifier.size(48.dp).testTag("knowledge-catalogue-back")) {
-                        Box(Modifier.size(42.dp).background(colors.surfaceContainerHigh, CircleShape), contentAlignment = Alignment.Center) {
-                            DalveterStyledIcon(DalveterIconKey.BACK, contentDescription = "Назад", tint = colors.onSurface, modifier = Modifier.size(24.dp))
-                        }
+                        KnowledgeCatalogueBadge(DalveterIconKey.BACK, size = 42.dp, backdropColor = colors.background,
+                            containerColor = if (premium) colors.surface else colors.surfaceContainerHigh, contentColor = colors.onSurface, description = "Назад")
                     }
                     Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
                         DikoraNatureMark(Modifier.size(width = 94.dp, height = 30.dp), colors.primary)
                         Text("DALVETER", style = MaterialTheme.typography.titleSmall.copy(letterSpacing = if (LocalDensity.current.fontScale >= 1.3f) 0.5.sp else 2.sp), color = colors.onBackground, fontWeight = FontWeight.Bold)
                     }
                     IconButton(onClick = { searchPanelOpen = !searchPanelOpen }, modifier = Modifier.size(48.dp).testTag("knowledge-catalogue-search")) {
-                        Box(Modifier.size(42.dp).background(colors.primaryContainer, CircleShape), contentAlignment = Alignment.Center) {
-                            DalveterStyledIcon(DalveterIconKey.SEARCH, contentDescription = "Поиск и фильтры", tint = colors.onPrimaryContainer, modifier = Modifier.size(24.dp))
-                        }
+                        KnowledgeCatalogueBadge(DalveterIconKey.SEARCH, size = 42.dp, backdropColor = colors.background,
+                            containerColor = colors.primaryContainer, contentColor = colors.onPrimaryContainer, description = "Поиск и фильтры")
                     }
                 }
             }
@@ -1066,24 +1071,30 @@ fun KnowledgeScreen(
                     val appearance = LocalDalveterAppearanceSettings.current
                     val colors = MaterialTheme.colorScheme
                     val compact = appearance.density == AppearanceDensity.COMPACT
+                    val premium = isDalveterPremiumAppearance(appearance)
+                    val heroBackdrop = if (premium) colors.surface else colors.surfaceContainerHigh
                     val cardShape = RoundedCornerShape(if (appearance.cardShape == AppearanceCardShape.ROUNDED) 32.dp else 24.dp)
                     Card(
                         modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp).testTag("knowledge-catalogue-hero"),
                         shape = cardShape,
-                        colors = CardDefaults.cardColors(containerColor = colors.surfaceContainerHigh),
-                        border = BorderStroke(1.dp, colors.outlineVariant),
+                        colors = CardDefaults.cardColors(containerColor = heroBackdrop, contentColor = colors.onSurface),
+                        border = if (premium) null else BorderStroke(1.dp, colors.outlineVariant),
                         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
                     ) {
                         Column(Modifier.fillMaxWidth().heightIn(min = 152.dp).padding(if (compact) 12.dp else 16.dp),
                             verticalArrangement = Arrangement.spacedBy(if (compact) 5.dp else 8.dp)) {
-                            Box(Modifier.size(48.dp).background(colors.primaryContainer, CircleShape).testTag("knowledge-catalogue-book"), contentAlignment = Alignment.Center) {
-                                DalveterStyledIcon(DalveterIconKey.BOOK, modifier = Modifier.size(28.dp), tint = colors.onPrimaryContainer)
-                            }
+                            KnowledgeCatalogueBadge(DalveterIconKey.BOOK, size = 48.dp, backdropColor = heroBackdrop,
+                                containerColor = colors.primaryContainer, contentColor = colors.onPrimaryContainer,
+                                tag = "knowledge-catalogue-book")
                             Text("База знаний", modifier = Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, color = colors.onSurface)
                             Text("Природа России: виды, особенности, сезоны и практические советы", style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
-                            Surface(shape = RoundedCornerShape(12.dp), color = colors.primaryContainer) {
+                            val countColor = if (premium) colors.onSurface else colors.onPrimaryContainer
+                            Surface(shape = RoundedCornerShape(if (premium) {
+                                if (appearance.cardShape == AppearanceCardShape.ROUNDED) 18.dp else 14.dp
+                            } else 12.dp), color = if (premium) colors.surfaceContainerHigh else colors.primaryContainer,
+                                contentColor = countColor) {
                                 Text("${allEntries.count { !it.article.isArchived && it.article.sourceStatus != KnowledgeSourceStatus.WITHDRAWN }} материалов · ${allEntries.count { !it.article.isArchived && it.article.sourceStatus != KnowledgeSourceStatus.WITHDRAWN && it.article.isOfflineAvailable }} офлайн",
-                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp).testTag("knowledge-catalogue-count"), style = MaterialTheme.typography.bodyMedium, color = colors.onPrimaryContainer)
+                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp).testTag("knowledge-catalogue-count"), style = MaterialTheme.typography.bodyMedium, color = countColor)
                             }
                             Text("Статус проверки указан в каждой статье.", style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
                         }
@@ -1147,24 +1158,35 @@ fun KnowledgeScreen(
                             style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                         val fieldSections = listOf(KnowledgeBrowseSection.FISHING_PRACTICE, KnowledgeBrowseSection.HUNTING_PRACTICE,
                             KnowledgeBrowseSection.SAFETY, KnowledgeBrowseSection.GEAR, KnowledgeBrowseSection.SEASONAL)
+                        val appearance = LocalDalveterAppearanceSettings.current
+                        val colors = MaterialTheme.colorScheme
+                        val premium = isDalveterPremiumAppearance(appearance)
+                        val largeText = LocalDensity.current.fontScale >= 1.3f
                         fieldSections.forEach { section ->
                             Card(onClick = {
                                 resetBrowseState()
                                 selectedSection = section
                                 availableOfflineOnly = true
-                            }, modifier = Modifier.fillMaxWidth(), shape = DikoraTokens.cardRadius,
-                                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)) {
-                                Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                                    DalveterAssetIcon(categoryResource(section.categories.first()), contentDescription = null,
-                                        tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(26.dp))
+                            }, modifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.touchTarget),
+                                shape = if (premium) RoundedCornerShape(if (appearance.cardShape == AppearanceCardShape.ROUNDED) 28.dp else 22.dp) else DikoraTokens.cardRadius,
+                                colors = CardDefaults.cardColors(containerColor = colors.surface),
+                                border = BorderStroke(1.dp, colors.outlineVariant)) {
+                                Row(Modifier.padding(if (premium && appearance.density == AppearanceDensity.COMPACT) 12.dp else 14.dp),
+                                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(if (premium) 10.dp else 12.dp)) {
+                                    if (premium) Surface(shape = RoundedCornerShape(12.dp), color = colors.primaryContainer) {
+                                        Box(Modifier.size(36.dp), contentAlignment = Alignment.Center) {
+                                            DalveterAssetIcon(categoryResource(section.categories.first()), contentDescription = null,
+                                                tint = colors.onPrimaryContainer, modifier = Modifier.size(24.dp))
+                                        }
+                                    } else DalveterAssetIcon(categoryResource(section.categories.first()), contentDescription = null,
+                                        tint = colors.primary, modifier = Modifier.size(26.dp))
                                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                         Text(section.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
                                         Text("Офлайн: ${fieldOfflineCounts.getValue(section)}", style = MaterialTheme.typography.labelMedium)
                                         Text(section.description, style = MaterialTheme.typography.bodySmall)
                                     }
-                                    Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = null)
+                                    if (!premium) Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = null)
+                                    else if (!largeText) DikoraForwardChevron(backdropColor = colors.surface)
                                 }
                             }
                         }
@@ -1334,6 +1356,35 @@ fun KnowledgeScreen(
 // These deliberately non-inline composition boundaries keep the screen's generated
 // DEX method smaller. Keep state and callbacks in KnowledgeScreen; no extra layout
 // or state owner is introduced. Validate on ART, not only on JVM/Robolectric.
+/** Premium catalogue chrome only, on a known opaque backing. The surrounding IconButton owns its action. */
+@Composable
+private fun KnowledgeCatalogueBadge(key: DalveterIconKey, size: androidx.compose.ui.unit.Dp,
+    backdropColor: Color, containerColor: Color, contentColor: Color, description: String? = null, tag: String? = null) {
+    val appearance = LocalDalveterAppearanceSettings.current
+    val premium = isDalveterPremiumAppearance(appearance)
+    val badgeModifier = Modifier.size(size).then(if (tag == null) Modifier else Modifier.testTag(tag))
+    val glyph: @Composable (Modifier, Color) -> Unit = { modifier, tint ->
+        DalveterStyledIcon(key, contentDescription = description, modifier = modifier, tint = tint)
+    }
+    if (premium) {
+        val finish = when (appearance.glassMode) {
+            AppearanceGlassMode.OFF -> DalveterGlassFinish.OFF
+            AppearanceGlassMode.FROST -> DalveterGlassFinish.FROST
+            AppearanceGlassMode.CLEAR -> DalveterGlassFinish.CLEAR
+        }
+        DalveterGlassChrome(modifier = badgeModifier,
+            shape = RoundedCornerShape(if (appearance.cardShape == AppearanceCardShape.ROUNDED) 16.dp else 13.dp),
+            containerColor = containerColor, contentColor = contentColor,
+            outlineColor = contentColor.copy(alpha = 0.18f), effectsEnabled = true,
+            depth = DalveterGlassDepth.BADGE, backdropColor = backdropColor, glassMode = finish,
+            intensity = appearance.glassIntensity) {
+            glyph(Modifier.align(Alignment.Center).size(if (size >= 48.dp) 28.dp else 24.dp), androidx.compose.material3.LocalContentColor.current)
+        }
+    } else Box(badgeModifier.background(containerColor, CircleShape), contentAlignment = Alignment.Center) {
+        glyph(Modifier.size(if (size >= 48.dp) 28.dp else 24.dp), contentColor)
+    }
+}
+
 @Composable
 private fun KnowledgeScreenLayout(
     header: @Composable () -> Unit,
@@ -1888,20 +1939,32 @@ private fun KnowledgeSectionTile(
         KnowledgeBrowseSection.SEASONAL -> "images/dalveter/season_autumn.webp"
         else -> null
     }
-    Card(onClick = onClick, modifier = modifier.heightIn(min = 104.dp), shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(containerColor = DikoraPalette.ForestGreen)) {
+    val colors = MaterialTheme.colorScheme
+    val appearance = LocalDalveterAppearanceSettings.current
+    val premium = isDalveterPremiumAppearance(appearance)
+    val photo = credit
+    val hasArtwork = photo != null || decorative != null
+    val neutralTile = premium && !hasArtwork
+    val foreground = if (neutralTile) colors.onSurface else Color.White
+    val secondary = if (neutralTile) colors.onSurfaceVariant else Color.White
+    Card(onClick = onClick, modifier = modifier.heightIn(min = 104.dp),
+        shape = RoundedCornerShape(if (premium) {
+            if (appearance.cardShape == AppearanceCardShape.ROUNDED) 24.dp else 16.dp
+        } else 12.dp),
+        colors = CardDefaults.cardColors(containerColor = if (neutralTile) colors.surfaceContainerHigh else DikoraPalette.ForestGreen),
+        border = if (neutralTile) BorderStroke(1.dp, colors.outlineVariant) else null) {
         Box(Modifier.fillMaxWidth().heightIn(min = 104.dp), contentAlignment = Alignment.BottomStart) {
-            val photo = credit
             if (photo != null) DikoraAssetImage(photo.path, null, Modifier.matchParentSize(), maxEdge = KNOWLEDGE_THUMBNAIL_EDGE)
             else if (decorative != null) DikoraAssetImage(decorative, null, Modifier.matchParentSize(), maxEdge = 640)
-            else Box(Modifier.matchParentSize().background(Brush.horizontalGradient(listOf(DikoraPalette.NatureGreen, DikoraPalette.ForestGreen))))
-            Box(Modifier.matchParentSize().background(Brush.verticalGradient(listOf(Color.Transparent, Color(0xE6102119)))))
-            Column(Modifier.fillMaxWidth().padding(10.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                DalveterAssetIcon(categoryResource(section.categories.first()), contentDescription = null, tint = Color.White, modifier = Modifier.size(24.dp))
-                Text(section.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = Color.White)
-                Text("$count материалов", style = MaterialTheme.typography.labelSmall, color = Color.White)
+            else if (!premium) Box(Modifier.matchParentSize().background(Brush.horizontalGradient(listOf(DikoraPalette.NatureGreen, DikoraPalette.ForestGreen))))
+            if (!neutralTile) Box(Modifier.matchParentSize().background(Brush.verticalGradient(listOf(Color.Transparent, Color(0xE6102119)))))
+            Column(Modifier.fillMaxWidth().padding(if (premium && appearance.density != AppearanceDensity.COMPACT) 12.dp else 10.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                DalveterAssetIcon(categoryResource(section.categories.first()), contentDescription = null,
+                    tint = if (neutralTile) colors.primary else Color.White, modifier = Modifier.size(24.dp))
+                Text(section.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = foreground)
+                Text("$count материалов", style = MaterialTheme.typography.labelSmall, color = secondary)
                 if (photo != null) Text("Фото: ${photo.author} · ${photo.license}", style = MaterialTheme.typography.labelSmall, color = Color.White)
-                if (LocalDensity.current.fontScale >= 1.3f) Text(section.description, style = MaterialTheme.typography.bodySmall, color = Color.White)
+                if (LocalDensity.current.fontScale >= 1.3f) Text(section.description, style = MaterialTheme.typography.bodySmall, color = foreground)
             }
         }
     }
@@ -1999,8 +2062,12 @@ private fun KnowledgeArticleCard(
                 if (imagePath.isNullOrBlank() && art != null) {
                     DikoraAssetImage(art, null, Modifier.size(58.dp), ContentScale.Fit, maxEdge = 256)
                 } else if (imagePath.isNullOrBlank()) {
-                    Surface(shape = DikoraTokens.controlRadius, color = MaterialTheme.colorScheme.secondaryContainer) {
-                        DalveterAssetIcon(categoryResource(entry.article.category), contentDescription = null, tint = MaterialTheme.colorScheme.onSecondaryContainer, modifier = Modifier.padding(12.dp).size(24.dp))
+                    val colors = MaterialTheme.colorScheme
+                    val premium = isDalveterPremiumAppearance(LocalDalveterAppearanceSettings.current)
+                    Surface(shape = if (premium) RoundedCornerShape(14.dp) else DikoraTokens.controlRadius,
+                        color = if (premium) colors.primaryContainer else colors.secondaryContainer) {
+                        DalveterAssetIcon(categoryResource(entry.article.category), contentDescription = null,
+                            tint = if (premium) colors.onPrimaryContainer else colors.onSecondaryContainer, modifier = Modifier.padding(12.dp).size(24.dp))
                     }
                 }
                 Column(Modifier.weight(1f).clickable(onClick = onOpen)) {
@@ -2760,10 +2827,14 @@ private fun KnowledgeCatalogueOverviewPanel(entries: List<KnowledgeEntry>) {
     val appearance = LocalDalveterAppearanceSettings.current
     val colors = MaterialTheme.colorScheme
     val compact = appearance.density == AppearanceDensity.COMPACT
+    val premium = isDalveterPremiumAppearance(appearance)
     Card(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
-        shape = RoundedCornerShape(if (appearance.cardShape == AppearanceCardShape.ROUNDED) 28.dp else 20.dp),
-        colors = CardDefaults.cardColors(containerColor = colors.surfaceContainerHigh),
-        border = BorderStroke(1.dp, colors.outlineVariant)) {
+        shape = RoundedCornerShape(if (premium) {
+            if (appearance.cardShape == AppearanceCardShape.ROUNDED) 32.dp else 24.dp
+        } else if (appearance.cardShape == AppearanceCardShape.ROUNDED) 28.dp else 20.dp),
+        colors = CardDefaults.cardColors(containerColor = if (premium) colors.surface else colors.surfaceContainerHigh, contentColor = colors.onSurface),
+        border = if (premium) null else BorderStroke(1.dp, colors.outlineVariant),
+        elevation = if (premium) CardDefaults.cardElevation(defaultElevation = 2.dp) else CardDefaults.cardElevation()) {
         Column(Modifier.padding(if (compact) 12.dp else 16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text("Состояние каталога", modifier = Modifier.semantics { heading() }, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
             Text("Опубликовано: ${overview.published} · архив / снято: ${overview.retired}")

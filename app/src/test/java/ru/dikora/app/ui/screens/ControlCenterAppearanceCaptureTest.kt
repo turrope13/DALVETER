@@ -3,8 +3,8 @@ package ru.dikora.app.ui.screens
 import android.app.Application
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import android.graphics.Rect
 import androidx.activity.ComponentActivity
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -14,8 +14,10 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -33,6 +35,8 @@ import ru.dikora.app.data.appearance.AppearanceCardShape
 import ru.dikora.app.data.appearance.AppearanceDensity
 import ru.dikora.app.data.appearance.AppearanceSettings
 import ru.dikora.app.data.core.ControlSection
+import ru.dikora.app.ui.assertActualThemeCaptureRaster
+import ru.dikora.app.ui.theme.resolveDalveterAppearanceScheme
 import ru.dikora.app.ui.theme.DikoraAppearanceTheme
 import ru.dikora.app.ui.theme.DikoraModuleHeader
 
@@ -57,20 +61,24 @@ class ControlCenterAppearanceCaptureTest {
             density = AppearanceDensity.COMPACT)
         compose.setContent {
             DikoraAppearanceTheme(darkTheme, appearance) {
-                Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)
-                    .verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 8.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    DikoraModuleHeader("Центр управления", "Настройки, данные и состояние функций", Icons.Rounded.Settings, onBack = {})
-                    Text("ОБРАЗЕЦ ИНТЕРФЕЙСА · БЕЗ ЛИЧНЫХ ДАННЫХ", color = MaterialTheme.colorScheme.onBackground,
-                        style = MaterialTheme.typography.labelLarge)
-                    ControlCenterSectionMenu(ControlSection.SETTINGS, onSelect = {})
-                    CenterSection("Оформление превью") {
-                        CenterRow("Форма карточек", "Более округлые", null)
-                        CenterRow("Плотность", "Компактная", "Действуют только визуальные параметры")
-                    }
-                    CenterSection("Синтетическое состояние") {
-                        CenterRow("Локальные записи", "Не читались", "В этом образце нет пользовательских записей")
-                        CenterRow("Проверка данных", "Не выполнялась", "Это не результат диагностики приложения")
+                // A background alone leaves black default LocalContentColor in a dark host.
+                Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background,
+                    contentColor = MaterialTheme.colorScheme.onBackground) {
+                    Column(Modifier.fillMaxSize()
+                        .verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 8.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        DikoraModuleHeader("Центр управления", "Настройки, данные и состояние функций", Icons.Rounded.Settings, onBack = {})
+                        Text("ОБРАЗЕЦ ИНТЕРФЕЙСА · БЕЗ ЛИЧНЫХ ДАННЫХ", color = MaterialTheme.colorScheme.onBackground,
+                            style = MaterialTheme.typography.labelLarge)
+                        ControlCenterSectionMenu(ControlSection.SETTINGS, onSelect = {})
+                        CenterSection("Оформление превью") {
+                            CenterRow("Форма карточек", "Более округлые", null)
+                            CenterRow("Плотность", "Компактная", "Действуют только визуальные параметры")
+                        }
+                        CenterSection("Синтетическое состояние") {
+                            CenterRow("Локальные записи", "Не читались", "В этом образце нет пользовательских записей")
+                            CenterRow("Проверка данных", "Не выполнялась", "Это не результат диагностики приложения")
+                        }
                     }
                 }
             }
@@ -86,12 +94,22 @@ class ControlCenterAppearanceCaptureTest {
         val directory = File(output)
         check(directory.isDirectory)
         compose.waitForIdle()
+        // Crop the actual production heading, not the white synthetic banner below it.
+        val heading = compose.onNodeWithText("Центр управления", useUnmergedTree = true)
+            .assertIsDisplayed().fetchSemanticsNode().boundsInWindow
         compose.runOnIdle {
             val view = compose.activity.window.decorView
             check(view.isAttachedToWindow && view.width == 390 && view.height == 844)
             val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
             try {
                 view.draw(Canvas(bitmap))
+                val origin = IntArray(2)
+                view.getLocationInWindow(origin)
+                val bounds = Rect(kotlin.math.floor(heading.left - origin[0]).toInt(),
+                    kotlin.math.floor(heading.top - origin[1]).toInt(), kotlin.math.ceil(heading.right - origin[0]).toInt(),
+                    kotlin.math.ceil(heading.bottom - origin[1]).toInt())
+                val scheme = resolveDalveterAppearanceScheme(appearance, darkTheme)
+                assertActualThemeCaptureRaster(bitmap, scheme.background.toArgb(), scheme.onBackground.toArgb(), foregroundBounds = bounds)
                 val sampledColors = mutableSetOf<Int>()
                 for (y in 20 until bitmap.height step 20) for (x in 20 until bitmap.width step 20) {
                     sampledColors.add(bitmap.getPixel(x, y))
