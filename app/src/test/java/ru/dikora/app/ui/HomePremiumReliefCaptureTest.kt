@@ -84,10 +84,12 @@ class HomePremiumReliefCaptureTest {
         val raw = requireNotNull(AppearanceCodec.encode(desired))
         assertEquals(desired, AppearanceCodec.decode(raw))
         if (key == "pearl") assertEquals(PREMIUM_RAW, raw)
-        render(dark, desired, raw, name)
+        // Numeric identity of the exact approved recipe; never print any fixture values.
+        val caseBits = READY_KEYS.indexOf(key).toString(2).padStart(4, '0')
+        render(dark, desired, raw, name, caseBits)
     }
 
-    private fun render(dark: Boolean, desired: AppearanceSettings, raw: String, name: String) {
+    private fun render(dark: Boolean, desired: AppearanceSettings, raw: String, name: String, caseBits: String) {
         val context = compose.activity.applicationContext
         val store = LocalStore(context)
         val prefs = context.getSharedPreferences(AppearancePreferences.PREFERENCES_NAME, Context.MODE_PRIVATE)
@@ -110,7 +112,8 @@ class HomePremiumReliefCaptureTest {
             store.homeRegionId == null && localPrefs.getString("home_region_id_v1", null) == null &&
                 !localPrefs.contains("home_region_id_v1"))
         assertFalse("No map network consent", mapNetwork.getBoolean("enabled", false))
-        val initialJournalFile = assertEmptyJournal(context, JournalGuardPhase.BEFORE_ROOT, rootReadWitness = false)
+        val initialJournalFile = assertEmptyJournal(context, JournalGuardPhase.BEFORE_ROOT,
+            rootReadWitness = false, caseBits = caseBits, night = dark)
         var rootReadWitness = false
         fun assertPrivateFixtureUnchanged() {
             assertTrue("Home region must remain absent",
@@ -123,6 +126,7 @@ class HomePremiumReliefCaptureTest {
             assertTrue("Saved places raw and presence unchanged",
                 localPrefs.getString("saved_places", null) == savedPlaces && localPrefs.contains("saved_places") == placesPresent)
         }
+        var primaryFailure: Throwable? = null
         try {
             // No content fixture is loaded. Synthetic sandbox preferences are the only changes.
             assertEquals(PreferenceWriteResult.CONFIRMED, store.saveWelcome(true))
@@ -171,7 +175,7 @@ class HomePremiumReliefCaptureTest {
             // witness the singleton opened by DikoraApp, but are not enough alone.
             // Require zero aggregate rows on that same already-open Room handle.
             rootReadWitness = true
-            assertEmptyJournal(context, JournalGuardPhase.ROOT_READY, rootReadWitness, initialJournalFile)
+            assertEmptyJournal(context, JournalGuardPhase.ROOT_READY, rootReadWitness, caseBits, dark, initialJournalFile)
             compose.runOnIdle {
                 assertEquals(dark, store.isDarkTheme)
                 assertEquals(raw, prefs.getString(key, null))
@@ -179,25 +183,39 @@ class HomePremiumReliefCaptureTest {
                 assertPrivateFixtureUnchanged()
             }
             capture(name)
+        } catch (failure: Throwable) {
+            primaryFailure = failure
+            throw failure
         } finally {
-            // Restore exact prior raw state (including absent/v2) rather than re-encoding it.
-            val editor = prefs.edit()
-            if (oldRaw == null) editor.remove(key) else editor.putString(key, oldRaw)
-            assertTrue(editor.commit())
-            assertEquals(oldRaw, prefs.getString(key, null))
-            assertEquals(oldAppearancePresent, prefs.contains(key))
-            val localEditor = localPrefs.edit()
-            if (oldDark == null) localEditor.remove("dark_theme") else localEditor.putBoolean("dark_theme", oldDark)
-            if (oldWelcome == null) localEditor.remove("welcome_complete") else localEditor.putBoolean("welcome_complete", oldWelcome)
-            assertTrue(localEditor.commit())
-            assertEquals(oldDark != null, localPrefs.contains("dark_theme"))
-            assertEquals(oldWelcome != null, localPrefs.contains("welcome_complete"))
-            assertEquals(oldDark ?: false, store.isDarkTheme)
-            assertEquals(oldWelcome ?: false, store.hasCompletedWelcome)
-            assertPrivateFixtureUnchanged()
-            // On an aborted pre-render test the database may still be absent.
-            // Never delete/repair/seed it merely to make a capture eligible.
-            assertEmptyJournal(context, JournalGuardPhase.AFTER_CLEANUP, rootReadWitness, initialJournalFile)
+            try {
+                // Restore exact prior raw state (including absent/v2) rather than re-encoding it.
+                val editor = prefs.edit()
+                if (oldRaw == null) editor.remove(key) else editor.putString(key, oldRaw)
+                assertTrue(editor.commit())
+                assertEquals(oldRaw, prefs.getString(key, null))
+                assertEquals(oldAppearancePresent, prefs.contains(key))
+                val localEditor = localPrefs.edit()
+                if (oldDark == null) localEditor.remove("dark_theme") else localEditor.putBoolean("dark_theme", oldDark)
+                if (oldWelcome == null) localEditor.remove("welcome_complete") else localEditor.putBoolean("welcome_complete", oldWelcome)
+                assertTrue(localEditor.commit())
+                assertEquals(oldDark != null, localPrefs.contains("dark_theme"))
+                assertEquals(oldWelcome != null, localPrefs.contains("welcome_complete"))
+                assertEquals(oldDark ?: false, store.isDarkTheme)
+                assertEquals(oldWelcome ?: false, store.hasCompletedWelcome)
+                assertPrivateFixtureUnchanged()
+                // On an aborted pre-render test the database may still be absent.
+                // Never delete/repair/seed it merely to make a capture eligible.
+                assertEmptyJournal(context, JournalGuardPhase.AFTER_CLEANUP, rootReadWitness, caseBits, dark, initialJournalFile)
+            } catch (cleanupFailure: Throwable) {
+                val primary = primaryFailure
+                if (primary == null) {
+                    throw cleanupFailure
+                } else if (primary !== cleanupFailure) {
+                    // Keep the first cause. A cleanup failure is still retained
+                    // as suppressed evidence, never reported as a successful test.
+                    primary.addSuppressed(cleanupFailure)
+                }
+            }
         }
     }
 
@@ -222,8 +240,11 @@ class HomePremiumReliefCaptureTest {
         context: Context,
         phase: JournalGuardPhase,
         rootReadWitness: Boolean,
+        caseBits: String,
+        night: Boolean,
         initialJournalFile: Boolean? = null,
     ): Boolean {
+        check(caseBits in listOf("0000", "0001", "0010", "0011", "0100", "0101", "0110", "0111", "1000", "1001"))
         check((phase == JournalGuardPhase.BEFORE_ROOT) == (initialJournalFile == null))
         check(phase != JournalGuardPhase.BEFORE_ROOT || !rootReadWitness)
         check(phase != JournalGuardPhase.ROOT_READY || rootReadWitness)
@@ -261,6 +282,9 @@ class HomePremiumReliefCaptureTest {
                 }
                 var roomOpen = false
                 var handleOpen = false
+                var pathPresent = false
+                var pathAbsolute = false
+                var pathMemory = false
                 var pathMatch = false
                 var aggregateQueried = false
                 var aggregateZero = false
@@ -276,6 +300,9 @@ class HomePremiumReliefCaptureTest {
                             val db = room.openHelper.readableDatabase
                             handleOpen = db.isOpen
                             val actualPath = db.path
+                            pathPresent = actualPath != null
+                            pathAbsolute = actualPath != null && File(actualPath).isAbsolute
+                            pathMemory = actualPath == ":memory:"
                             pathMatch = handleOpen && actualPath != null && File(actualPath).isAbsolute &&
                                 File(actualPath).canonicalFile == file.canonicalFile
                             // No acceptance of an undocumented in-memory/other path
@@ -293,14 +320,18 @@ class HomePremiumReliefCaptureTest {
                     !exists || (directAttempted && directReadOnly && directQueried && directZero)
                 }
                 fun bit(value: Boolean) = if (value) 1 else 0
-                val diagnostic = "JOURNAL_GUARD phase=${phase.name} preFile=${bit(preFile)} file=${bit(exists)} regular=${bit(regular)} " +
-                    "sidecar=${bit(sidecar)} orphan=${bit(orphan)} roomOpen=${bit(roomOpen)} handleOpen=${bit(handleOpen)} " +
-                    "pathMatch=${bit(pathMatch)} directAttempted=${bit(directAttempted)} directReadOnly=${bit(directReadOnly)} " +
-                    "directQueried=${bit(directQueried)} directZero=${bit(directZero)} aggregateQueried=${bit(aggregateQueried)} " +
-                    "aggregateZero=${bit(aggregateZero)}"
+                val diagnostic = "JOURNAL_GUARD caseBits=$caseBits night=${bit(night)} phase=${phase.name} rootWitness=${bit(rootReadWitness)} " +
+                    "preFile=${bit(preFile)} file=${bit(exists)} regular=${bit(regular)} sidecar=${bit(sidecar)} orphan=${bit(orphan)} " +
+                    "roomOpen=${bit(roomOpen)} handleOpen=${bit(handleOpen)} pathPresent=${bit(pathPresent)} pathAbsolute=${bit(pathAbsolute)} " +
+                    "pathMemory=${bit(pathMemory)} pathMatch=${bit(pathMatch)} directAttempted=${bit(directAttempted)} " +
+                    "directReadOnly=${bit(directReadOnly)} directQueried=${bit(directQueried)} directZero=${bit(directZero)} " +
+                    "aggregateQueried=${bit(aggregateQueried)} aggregateZero=${bit(aggregateZero)} accepted=${bit(accepted)}"
                 Triple(accepted, diagnostic, exists)
             }
         }
+        // One exact, allowlisted bit-only line for every completed phase, including
+        // success and before the assertion. This survives a later cleanup failure.
+        println(result.second)
         assertTrue(result.second, result.first)
         return result.third
     }
