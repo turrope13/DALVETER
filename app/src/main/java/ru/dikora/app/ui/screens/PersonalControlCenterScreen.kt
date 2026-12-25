@@ -677,10 +677,11 @@ internal fun CenterRow(title: String, value: String, detail: String?, modifier: 
     Column(modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = if (compact) 8.dp else 10.dp)) {
         BoxWithConstraints(Modifier.fillMaxWidth()) {
             val density = LocalDensity.current
-            val stacked = stackDikoraSection(maxWidth.value, density.fontScale)
+            val availableWidth = maxWidth
+            val stacked = stackDikoraSection(availableWidth.value, density.fontScale)
             Column(Modifier.fillMaxWidth()) {
                 if (stacked) {
-                    val widthPx = with(density) { maxWidth.roundToPx() }.coerceAtLeast(1)
+                    val widthPx = with(density) { availableWidth.roundToPx() }.coerceAtLeast(1)
                     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         CenterCompleteText(title, MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium), widthPx)
                         CenterCompleteText(value, MaterialTheme.typography.bodySmall, widthPx, MaterialTheme.colorScheme.primary)
