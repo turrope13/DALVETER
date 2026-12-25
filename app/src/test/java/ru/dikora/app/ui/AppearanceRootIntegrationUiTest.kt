@@ -58,8 +58,8 @@ class AppearanceRootIntegrationUiTest {
         try {
             assertEquals(PreferenceWriteResult.CONFIRMED, store.saveWelcome(true))
             assertEquals(PreferenceWriteResult.CONFIRMED, AppearancePreferences.save(context, defaults))
-            val initialRaw = "2|neutral|default|outline"
-            val desiredRaw = "2|violet|default|rounded"
+            val initialRaw = "3|neutral|default|outline|off|50|normal|comfortable|inherit|system"
+            val desiredRaw = "3|violet|default|rounded|off|50|normal|comfortable|inherit|system"
             assertEquals(initialRaw, prefs.getString(key, null))
             // The listener sees changed-key events, not idempotent writes; register after the explicit fixture setup.
             prefs.registerOnSharedPreferenceChangeListener(listener)

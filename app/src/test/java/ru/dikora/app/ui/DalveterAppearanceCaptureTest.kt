@@ -53,8 +53,8 @@ class DalveterAppearanceCaptureTest {
         val desired = AppearanceSettings(basePalette = AppearanceBasePalette.VIOLET, iconStyle = AppearanceIconStyle.ROUNDED)
         val prefs = context.getSharedPreferences(AppearancePreferences.PREFERENCES_NAME, Context.MODE_PRIVATE)
         val key = AppearancePreferences.DOCUMENT_KEY
-        val defaultRaw = "2|neutral|default|outline"
-        val desiredRaw = "2|violet|default|rounded"
+        val defaultRaw = "3|neutral|default|outline|off|50|normal|comfortable|inherit|system"
+        val desiredRaw = "3|violet|default|rounded|off|50|normal|comfortable|inherit|system"
         val suffix = if (dark) "dark" else "light"
         try {
             // Deterministic isolated synthetic guest; no welcome/profile user content is copied.

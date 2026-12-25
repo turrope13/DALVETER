@@ -14,6 +14,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import ru.dikora.app.R
+import ru.dikora.app.data.appearance.AppearanceGlassMode
 
 /** Shared visual slot; the opposite spacer in a centered label uses this same size. */
 internal val DikoraForwardChevronBadgeSize = 30.dp
@@ -22,8 +23,23 @@ internal val DikoraForwardChevronBadgeSize = 30.dp
 @Composable
 internal fun DikoraForwardChevron(
     modifier: Modifier = Modifier,
-    tint: Color = LocalContentColor.current
+    tint: Color = LocalContentColor.current,
+    backdropColor: Color? = null,
 ) {
+    val appearance = LocalDalveterAppearanceSettings.current
+    // Only opt into the new effect when a caller knows the surface behind this badge.
+    // Existing callers (including legacy map UI) keep the byte-for-byte original drawing.
+    if (backdropColor != null && appearance.glassMode != AppearanceGlassMode.OFF && appearance.glassIntensity > 0) {
+        DalveterGlassForwardChevron(
+            modifier = modifier, tint = tint, backdropColor = backdropColor,
+            glassMode = when (appearance.glassMode) {
+                AppearanceGlassMode.OFF -> DalveterGlassFinish.OFF
+                AppearanceGlassMode.FROST -> DalveterGlassFinish.FROST
+                AppearanceGlassMode.CLEAR -> DalveterGlassFinish.CLEAR
+            }, intensity = appearance.glassIntensity,
+        )
+        return
+    }
     // Derive both layers from the caller's content color, not a hardcoded light/dark palette.
     // This also preserves disabled-content alpha rather than strengthening disabled arrows.
     Box(

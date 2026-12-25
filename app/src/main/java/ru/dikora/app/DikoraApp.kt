@@ -2,6 +2,9 @@ package ru.dikora.app
 
 import ru.dikora.app.ui.theme.dvTestTag
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
@@ -171,6 +174,7 @@ import ru.dikora.app.ui.screens.BackupCenterScreen
 import ru.dikora.app.ui.screens.OfflineCenterScreen
 import ru.dikora.app.ui.components.LocalExportCoordinatorHost
 import ru.dikora.app.ui.theme.DikoraAppearanceTheme
+import ru.dikora.app.ui.theme.currentDalveterMotionProfile
 import ru.dikora.app.ui.theme.resolveDalveterAppearanceScheme
 import ru.dikora.app.ui.theme.DikoraLegacyMapTheme
 import ru.dikora.app.ui.theme.DikoraPalette
@@ -1237,6 +1241,7 @@ private fun MainShell(
             knowledgeTabState.removeState("knowledge-context")
         }
     }
+    val tabMotion = currentDalveterMotionProfile(appearance.motion)
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         bottomBar = {
@@ -1795,10 +1800,25 @@ private fun MainShell(
         } else AnimatedContent(
             targetState = selectedTab,
             modifier = Modifier.fillMaxSize().padding(padding),
-            transitionSpec = { fadeIn() togetherWith fadeOut() },
+            transitionSpec = {
+                // Keep legacy map transitions exactly as before. Other tabs follow the
+                // confirmed cosmetic motion policy without changing route/navigation state.
+                if (initialState == AppTab.PLACES || targetState == AppTab.PLACES) {
+                    fadeIn() togetherWith fadeOut()
+                } else if (tabMotion.entryMillis == 0) {
+                    EnterTransition.None togetherWith ExitTransition.None
+                } else {
+                    fadeIn(animationSpec = tween(tabMotion.entryMillis), initialAlpha = tabMotion.entryStartAlpha) togetherWith
+                        ExitTransition.None
+                }
+            },
             label = "tab_transition"
         ) { tab ->
-            when (tab) {
+            // The outgoing non-map screen must not keep stale click/BackHandler nodes alive
+            // while the incoming screen fades in. Retain the exact previous map path.
+            if (tab != selectedTab && tab != AppTab.PLACES && selectedTab != AppTab.PLACES) {
+                androidx.compose.foundation.layout.Spacer(Modifier.fillMaxSize())
+            } else when (tab) {
                 AppTab.HOME -> HomeScreen(
                     journalRepository = journalRepository,
                     placeRepository = placeRepository,

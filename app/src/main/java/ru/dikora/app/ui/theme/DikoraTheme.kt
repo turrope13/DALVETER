@@ -301,6 +301,10 @@ internal fun resolveDalveterAppearanceScheme(
     return appearanceColorScheme(base, appearance.accentHex, darkTheme)
 }
 
+/** Confirmed cosmetic-only settings consumed by the new visual chrome. */
+internal val LocalDalveterAppearanceSettings =
+    androidx.compose.runtime.staticCompositionLocalOf { ru.dikora.app.data.appearance.AppearanceSettings() }
+
 /** Appearance is isolated to the non-map app shell; the legacy map theme below is exact. */
 @Composable
 internal fun DikoraAppearanceTheme(
@@ -311,7 +315,10 @@ internal fun DikoraAppearanceTheme(
     val scheme = androidx.compose.runtime.remember(appearance, darkTheme) {
         resolveDalveterAppearanceScheme(appearance, darkTheme)
     }
-    androidx.compose.runtime.CompositionLocalProvider(LocalAppearanceIconStyle provides appearance.iconStyle) {
+    androidx.compose.runtime.CompositionLocalProvider(
+        LocalAppearanceIconStyle provides appearance.iconStyle,
+        LocalDalveterAppearanceSettings provides appearance,
+    ) {
         MaterialTheme(colorScheme = scheme, typography = DalveterTypography, shapes = DikoraShapes, content = content)
     }
 }
@@ -322,10 +329,14 @@ internal fun DikoraAppearanceTheme(
  */
 @Composable
 fun DikoraLegacyMapTheme(darkTheme: Boolean, content: @Composable () -> Unit) {
-    MaterialTheme(
-        colorScheme = if (darkTheme) LegacyMapDarkColors else LegacyMapLightColors,
-        typography = LegacyMapTypography,
-        shapes = LegacyMapShapes,
-        content = content
-    )
+    androidx.compose.runtime.CompositionLocalProvider(
+        LocalDalveterAppearanceSettings provides ru.dikora.app.data.appearance.AppearanceSettings(),
+    ) {
+        MaterialTheme(
+            colorScheme = if (darkTheme) LegacyMapDarkColors else LegacyMapLightColors,
+            typography = LegacyMapTypography,
+            shapes = LegacyMapShapes,
+            content = content
+        )
+    }
 }

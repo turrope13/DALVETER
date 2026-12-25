@@ -66,6 +66,12 @@ import kotlin.math.roundToInt
 import ru.dikora.app.data.appearance.AppearanceIconStyle
 import ru.dikora.app.data.appearance.AppearanceBasePalette
 import ru.dikora.app.data.appearance.AppearanceSettings
+import ru.dikora.app.data.appearance.AppearanceGlassMode
+import ru.dikora.app.data.appearance.AppearanceCardShape
+import ru.dikora.app.data.appearance.AppearanceDensity
+import ru.dikora.app.data.appearance.AppearanceMotion
+import androidx.compose.foundation.shape.RoundedCornerShape
+import ru.dikora.app.ui.theme.DalveterNavigationChrome
 import ru.dikora.app.ui.theme.DalveterIconKey
 import ru.dikora.app.ui.theme.DalveterStyledIcon
 import ru.dikora.app.ui.theme.DikoraTokens
@@ -109,17 +115,38 @@ internal fun AppearanceScreen(
     val currentAccent = current.accentHex
     val currentPack = current.iconStyle.name
     val currentBase = current.basePalette.name
-    var useDefault by rememberSaveable(currentAccent, currentPack, currentBase) { mutableStateOf(currentAccent == null) }
-    var hexInput by rememberSaveable(currentAccent, currentPack, currentBase) { mutableStateOf(currentAccent.orEmpty()) }
-    var packKey by rememberSaveable(currentAccent, currentPack, currentBase) { mutableStateOf(currentPack) }
-    var baseKey by rememberSaveable(currentAccent, currentPack, currentBase) { mutableStateOf(currentBase) }
-    var hue by rememberSaveable(currentAccent, currentPack, currentBase) { mutableFloatStateOf(accentHue(currentAccent)) }
-    var confirmOpen by rememberSaveable(currentAccent, currentPack, currentBase) { mutableStateOf(false) }
+    var useDefault by rememberSaveable(current) { mutableStateOf(currentAccent == null) }
+    var hexInput by rememberSaveable(current) { mutableStateOf(currentAccent.orEmpty()) }
+    var packKey by rememberSaveable(current) { mutableStateOf(currentPack) }
+    var baseKey by rememberSaveable(current) { mutableStateOf(currentBase) }
+    var hue by rememberSaveable(current) { mutableFloatStateOf(accentHue(currentAccent)) }
+    var confirmOpen by rememberSaveable(current) { mutableStateOf(false) }
     val selectedPack = appearancePackChoices.firstOrNull { it.name == packKey } ?: current.iconStyle
     val selectedBase = appearanceBaseChoices.firstOrNull { it.name == baseKey } ?: current.basePalette
+    var glassKey by rememberSaveable(current) { mutableStateOf(current.glassMode.name) }
+    var intensity by rememberSaveable(current) { mutableFloatStateOf(current.glassIntensity.toFloat()) }
+    var shapeKey by rememberSaveable(current) { mutableStateOf(current.cardShape.name) }
+    var densityKey by rememberSaveable(current) { mutableStateOf(current.density.name) }
+    var motionKey by rememberSaveable(current) { mutableStateOf(current.motion.name) }
+    var inheritNavigationAccent by rememberSaveable(current) { mutableStateOf(current.navigationAccentHex == null) }
+    var navigationHexInput by rememberSaveable(current) { mutableStateOf(current.navigationAccentHex.orEmpty()) }
+    val glass = AppearanceGlassMode.entries.firstOrNull { it.name == glassKey } ?: current.glassMode
+    val cardShape = AppearanceCardShape.entries.firstOrNull { it.name == shapeKey } ?: current.cardShape
+    val density = AppearanceDensity.entries.firstOrNull { it.name == densityKey } ?: current.density
+    val motion = AppearanceMotion.entries.firstOrNull { it.name == motionKey } ?: current.motion
     val canonicalHex = canonicalAccentInput(hexInput)
-    val valid = useDefault || canonicalHex != null
-    val candidate = if (valid) AppearanceSettings(if (useDefault) null else canonicalHex, selectedPack, selectedBase) else null
+    val navigationHex = canonicalAccentInput(navigationHexInput)
+    val primaryValid = useDefault || canonicalHex != null
+    val navigationValid = inheritNavigationAccent || navigationHex != null
+    val valid = primaryValid && navigationValid
+    val candidate = if (valid) current.copy(
+        accentHex = if (useDefault) null else canonicalHex,
+        iconStyle = selectedPack, basePalette = selectedBase,
+        glassMode = glass, glassIntensity = intensity.roundToInt().coerceIn(0,100),
+        cardShape = cardShape, density = density,
+        navigationAccentHex = if (inheritNavigationAccent) null else navigationHex,
+        motion = motion,
+    ) else null
     // A previous failed confirmation may have changed the stored value. Re-confirming
     // the current UI value is meaningful only in that case, and still needs an explicit click.
     val requiresConfirmation = candidate != current || !applyError.isNullOrBlank()
@@ -129,6 +156,9 @@ internal fun AppearanceScreen(
     val previewSettings = candidate ?: current
     val light = remember(previewSettings, previewScheme) { previewScheme(previewSettings, false) }
     val dark = remember(previewSettings, previewScheme) { previewScheme(previewSettings, true) }
+    val navPreview = previewSettings.navigationAccentHex?.let { previewSettings.copy(accentHex = it) } ?: previewSettings
+    val lightNav = remember(navPreview, previewScheme) { previewScheme(navPreview, false) }
+    val darkNav = remember(navPreview, previewScheme) { previewScheme(navPreview, true) }
     val defaultLight = remember(selectedBase, previewScheme) {
         previewScheme(AppearanceSettings(basePalette = selectedBase), false).primary
     }
@@ -153,7 +183,7 @@ internal fun AppearanceScreen(
                     style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold,
                     color = colors.onBackground)
             }
-            Text("Настройте акцентные цвета и значки интерфейса. Предпросмотр не изменяет карту, личные данные или настройки доступа.",
+            Text("Настройте цвета, значки, стеклянные панели и анимации. Предпросмотр не изменяет карту, личные данные или настройки доступа.",
                 style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
 
             AppearanceHeading("Основа оформления", "Выберите нейтральную или фирменную палитру DALVETER.")
@@ -205,13 +235,13 @@ internal fun AppearanceScreen(
                 },
                 enabled = !saving,
                 singleLine = true,
-                isError = !valid,
+                isError = !primaryValid,
                 modifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.controlHeight)
                     .dvTestTag("appearance-hex"),
                 label = { Text("Свой цвет · HEX") },
                 placeholder = { Text("#RRGGBB") },
                 supportingText = {
-                    Text(if (valid) "Например, #6850E8. Цвета интерфейса адаптируются для читаемости."
+                    Text(if (primaryValid) "Например, #6850E8. Цвета интерфейса адаптируются для читаемости."
                         else "Введите ровно 6 шестнадцатеричных цифр: 0–9, A–F.")
                 },
                 shape = DikoraTokens.controlRadius,
@@ -260,20 +290,77 @@ internal fun AppearanceScreen(
                 }
             }
 
+            AppearanceHeading("Стеклянные панели", "Выберите выразительность оформления. Эффекты можно полностью отключить.")
+            AppearanceChoiceGroup(
+                choices = AppearanceGlassMode.entries.map { it.name to glassTitle(it) },
+                selected = glassKey, enabled = !saving, tag = "appearance-glass",
+                onSelect = { glassKey = it },
+            )
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text("Интенсивность: ${intensity.roundToInt()}%", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                val intensityInteraction = remember { MutableInteractionSource() }
+                Slider(
+                    value = intensity.coerceIn(0f,100f),
+                    onValueChange = { intensity = it.coerceIn(0f,100f) },
+                    valueRange = 0f..100f,
+                    enabled = !saving && glass != AppearanceGlassMode.OFF,
+                    interactionSource = intensityInteraction,
+                    thumb = {
+                        SliderDefaults.Thumb(interactionSource = intensityInteraction,
+                            enabled = !saving && glass != AppearanceGlassMode.OFF,
+                            thumbSize = DpSize(4.dp, DikoraTokens.touchTarget))
+                    },
+                    modifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.touchTarget)
+                        .dvTestTag("appearance-glass-intensity").semantics {
+                            contentDescription = "Интенсивность стекла"
+                            stateDescription = "${intensity.roundToInt()}%"
+                        },
+                )
+            }
+            AppearanceHeading("Форма карточек", "Выберите степень скругления.")
+            AppearanceChoiceGroup(AppearanceCardShape.entries.map { it.name to cardShapeTitle(it) },
+                shapeKey, !saving, "appearance-shape") { shapeKey = it }
+            AppearanceHeading("Плотность интерфейса", "Компактный вариант уменьшает отступы, но не размеры зон нажатия.")
+            AppearanceChoiceGroup(AppearanceDensity.entries.map { it.name to densityTitle(it) },
+                densityKey, !saving, "appearance-density") { densityKey = it }
+            AppearanceHeading("Цвет навигации", "По умолчанию используется общий акцент. Можно выбрать отдельный цвет.")
+            AppearanceChoiceGroup(listOf("inherit" to "Как у интерфейса", "custom" to "Свой цвет навигации"),
+                if (inheritNavigationAccent) "inherit" else "custom", !saving, "appearance-nav-accent") {
+                    inheritNavigationAccent = it == "inherit"
+                    if (!inheritNavigationAccent && navigationHexInput.isEmpty()) {
+                        navigationHexInput = canonicalHex ?: "#246BD6"
+                    }
+                }
+            if (!inheritNavigationAccent) OutlinedTextField(
+                value = navigationHexInput,
+                onValueChange = { navigationHexInput = it.take(32) },
+                enabled = !saving, singleLine = true,
+                isError = navigationHex == null,
+                modifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.controlHeight)
+                    .dvTestTag("appearance-nav-hex"),
+                label = { Text("Цвет навигации · HEX") },
+                placeholder = { Text("#RRGGBB") },
+                supportingText = { Text("Шесть шестнадцатеричных цифр: 0–9, A–F.") },
+                shape = DikoraTokens.controlRadius,
+            )
+            AppearanceHeading("Анимации", "Системный режим учитывает настройки устройства.")
+            AppearanceChoiceGroup(AppearanceMotion.entries.map { it.name to motionTitle(it) },
+                motionKey, !saving, "appearance-motion") { motionKey = it }
+
             AppearanceHeading("Предпросмотр", "Светлая и тёмная палитры показаны так, как их рассчитает приложение.")
-            if (!valid) Text("Цвет введён неверно. Пока показана сохранённая палитра.",
+            if (!valid) Text("Цвет введён неверно. Пока показано сохранённое оформление.",
                 style = MaterialTheme.typography.bodyMedium, color = colors.error)
             BoxWithConstraints(Modifier.fillMaxWidth()) {
                 val wide = maxWidth.value >= 640f && LocalDensity.current.fontScale < 1.3f
                 if (wide) {
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        AppearancePalettePreview("Светлая тема", light, selectedPack, Modifier.weight(1f))
-                        AppearancePalettePreview("Тёмная тема", dark, selectedPack, Modifier.weight(1f))
+                        AppearancePalettePreview("Светлая тема", light, lightNav, previewSettings, Modifier.weight(1f))
+                        AppearancePalettePreview("Тёмная тема", dark, darkNav, previewSettings, Modifier.weight(1f))
                     }
                 } else {
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        AppearancePalettePreview("Светлая тема", light, selectedPack)
-                        AppearancePalettePreview("Тёмная тема", dark, selectedPack)
+                        AppearancePalettePreview("Светлая тема", light, lightNav, previewSettings)
+                        AppearancePalettePreview("Тёмная тема", dark, darkNav, previewSettings)
                     }
                 }
             }
@@ -293,6 +380,14 @@ internal fun AppearanceScreen(
                     packKey = AppearanceIconStyle.OUTLINE.name
                     baseKey = AppearanceBasePalette.NEUTRAL.name
                     hue = accentHue(null)
+                    val defaults = AppearanceSettings()
+                    glassKey = defaults.glassMode.name
+                    intensity = defaults.glassIntensity.toFloat()
+                    shapeKey = defaults.cardShape.name
+                    densityKey = defaults.density.name
+                    motionKey = defaults.motion.name
+                    inheritNavigationAccent = defaults.navigationAccentHex == null
+                    navigationHexInput = defaults.navigationAccentHex.orEmpty()
                 },
                 enabled = !saving,
                 modifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.controlHeight).dvTestTag("appearance-reset"),
@@ -321,6 +416,11 @@ internal fun AppearanceScreen(
                     Text("Основа: ${appearanceBaseTitle(candidate.basePalette)}")
                     Text("Акцент: ${candidate.accentHex ?: "Стандартный"}")
                     Text("Значки: ${appearancePackTitle(candidate.iconStyle)}")
+                    Text("Стекло: ${glassTitle(candidate.glassMode)}, ${candidate.glassIntensity}%")
+                    Text("Карточки: ${cardShapeTitle(candidate.cardShape)}")
+                    Text("Плотность: ${densityTitle(candidate.density)}")
+                    Text("Цвет навигации: ${candidate.navigationAccentHex ?: "Как у интерфейса"}")
+                    Text("Анимации: ${motionTitle(candidate.motion)}")
                     Text("Изменятся только оформление и набор значков интерфейса. Данные и содержимое карты останутся без изменений.")
                 }
             },
@@ -341,6 +441,56 @@ internal fun AppearanceScreen(
                     modifier = Modifier.heightIn(min = DikoraTokens.touchTarget).dvTestTag("appearance-cancel-confirm")) { Text("Отмена") }
             },
         )
+    }
+}
+
+private fun glassTitle(value: AppearanceGlassMode) = when (value) {
+    AppearanceGlassMode.OFF -> "Без стекла"
+    AppearanceGlassMode.FROST -> "Матовое стекло"
+    AppearanceGlassMode.CLEAR -> "Прозрачное стекло"
+}
+private fun cardShapeTitle(value: AppearanceCardShape) = when (value) {
+    AppearanceCardShape.NORMAL -> "Стандартные"
+    AppearanceCardShape.ROUNDED -> "Более округлые"
+}
+private fun densityTitle(value: AppearanceDensity) = when (value) {
+    AppearanceDensity.COMFORTABLE -> "Комфортная"
+    AppearanceDensity.COMPACT -> "Компактная"
+}
+private fun motionTitle(value: AppearanceMotion) = when (value) {
+    AppearanceMotion.SYSTEM -> "Как в системе"
+    AppearanceMotion.REDUCED -> "Меньше движения"
+    AppearanceMotion.OFF -> "Без анимаций"
+}
+
+@Composable
+private fun AppearanceChoiceGroup(
+    choices: List<Pair<String, String>>,
+    selected: String,
+    enabled: Boolean,
+    tag: String,
+    onSelect: (String) -> Unit,
+) {
+    val colors = MaterialTheme.colorScheme
+    Column(Modifier.fillMaxWidth().selectableGroup(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        choices.forEach { (key, label) ->
+            val active = key == selected
+            val shape = DikoraTokens.controlRadius
+            val background = if (active) colors.primaryContainer else colors.surface
+            val foreground = if (active) colors.onPrimaryContainer else colors.onSurface
+            Row(
+                Modifier.fillMaxWidth().heightIn(min = DikoraTokens.touchTarget)
+                    .dvTestTag("$tag-$key").clip(shape).background(background)
+                    .border(1.dp, colors.outlineVariant, shape)
+                    .selectable(active, enabled = enabled, role = Role.RadioButton, onClick = { onSelect(key) })
+                    .padding(horizontal = 12.dp, vertical = 6.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(label, Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, color = foreground)
+                RadioButton(selected = active, onClick = null, enabled = enabled)
+            }
+        }
     }
 }
 
@@ -466,7 +616,10 @@ private fun AppearanceIconExamples(style: AppearanceIconStyle, tint: Color) {
 }
 
 @Composable
-private fun AppearancePalettePreview(label: String, scheme: ColorScheme, pack: AppearanceIconStyle, modifier: Modifier = Modifier) {
+private fun AppearancePalettePreview(label: String, scheme: ColorScheme, navScheme: ColorScheme, settings: AppearanceSettings, modifier: Modifier = Modifier) {
+    val pack = settings.iconStyle
+    val radius = if (settings.cardShape == AppearanceCardShape.ROUNDED) RoundedCornerShape(32.dp) else DikoraTokens.cardRadiusLarge
+    val innerPadding = if (settings.density == AppearanceDensity.COMPACT) 10.dp else 14.dp
     Card(
         modifier.fillMaxWidth(),
         shape = DikoraTokens.cardRadiusLarge,
@@ -475,9 +628,9 @@ private fun AppearancePalettePreview(label: String, scheme: ColorScheme, pack: A
     ) {
         Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(label, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = scheme.onBackground)
-            Surface(Modifier.fillMaxWidth(), shape = DikoraTokens.controlRadius,
+            Surface(Modifier.fillMaxWidth(), shape = radius,
                 color = scheme.surface, contentColor = scheme.onSurface, border = BorderStroke(1.dp, scheme.outlineVariant)) {
-                Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Column(Modifier.padding(innerPadding), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text("Карточка раздела", style = MaterialTheme.typography.titleMedium, color = scheme.onSurface)
                     Text("Подпись и локальные данные", style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
                     AppearanceIconExamples(pack, scheme.primary)
@@ -487,10 +640,24 @@ private fun AppearancePalettePreview(label: String, scheme: ColorScheme, pack: A
                 color = scheme.primary, contentColor = scheme.onPrimary) {
                 Text("Основное действие", Modifier.padding(12.dp), style = MaterialTheme.typography.labelLarge, color = scheme.onPrimary)
             }
-            Surface(Modifier.fillMaxWidth(), shape = DikoraTokens.controlRadius,
-                color = scheme.secondaryContainer, contentColor = scheme.onSecondaryContainer) {
-                Text("Дополнительный тон", Modifier.padding(12.dp), style = MaterialTheme.typography.labelLarge, color = scheme.onSecondaryContainer)
+            DalveterNavigationChrome(
+                colors = navScheme, appearance = settings,
+                modifier = Modifier.fillMaxWidth(), backdropColor = scheme.background,
+            ) {
+                Row(Modifier.fillMaxWidth().padding(innerPadding), verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Surface(shape = RoundedCornerShape(20.dp), color = navScheme.primaryContainer,
+                        contentColor = navScheme.onPrimaryContainer) {
+                        DalveterStyledIcon(key = DalveterIconKey.NAV_HOME, modifier = Modifier.padding(12.dp).size(24.dp),
+                            tint = navScheme.onPrimaryContainer, style = pack)
+                    }
+                    Column(Modifier.weight(1f)) {
+                        Text("Навигация", style = MaterialTheme.typography.titleSmall, color = navScheme.onSurface)
+                        Text(glassTitle(settings.glassMode), style = MaterialTheme.typography.bodySmall, color = navScheme.onSurface)
+                    }
+                }
             }
+            Text("Анимации: ${motionTitle(settings.motion)}", style = MaterialTheme.typography.bodySmall, color = scheme.onBackground)
         }
     }
 }

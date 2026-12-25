@@ -3,6 +3,8 @@ package ru.dikora.app.ui.theme
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.util.LruCache
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
@@ -12,6 +14,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -65,6 +68,7 @@ import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
@@ -86,11 +90,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
@@ -117,6 +123,9 @@ import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
+import ru.dikora.app.data.appearance.AppearanceGlassMode
+import ru.dikora.app.data.appearance.AppearanceMotion
+import ru.dikora.app.data.appearance.AppearanceSettings
 
 object DikoraPalette {
     val ForestGreen = Color(0xFF1F3D2E) // Reference primary deep pine green (#1E3A2B / #243927)
@@ -1238,10 +1247,17 @@ internal fun DikoraBottomNavigation(
     onSelectTab: (ru.dikora.app.AppTab) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val colors = MaterialTheme.colorScheme
-    val bar = colors.surface
+    val appearance = LocalDalveterAppearanceSettings.current
+    val baseColors = MaterialTheme.colorScheme
+    // Keep an independent navigation accent contrast-corrected by the same palette
+    // resolver as the rest of the app; null inherits the current theme exactly.
+    val colors = remember(baseColors, appearance.navigationAccentHex) {
+        appearanceColorScheme(baseColors, appearance.navigationAccentHex,
+            dark = baseColors.background.luminance() < 0.5f)
+    }
     val active = colors.primary
     val inactive = colors.onSurfaceVariant
+    val animateIndicator = appearance.motion == AppearanceMotion.SYSTEM && dikoraAnimationsEnabled()
     val fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
     // Preserve restored legacy root destinations while presenting the approved five-item shell.
     val visibleSelected = when (selectedTab) {
@@ -1261,10 +1277,9 @@ internal fun DikoraBottomNavigation(
         NavigationDestination("Ещё", DalveterIconKey.NAV_MORE,
             visibleSelected == ru.dikora.app.AppTab.MORE) { onSelectTab(ru.dikora.app.AppTab.MORE) }
     )
-    Surface(color = bar, tonalElevation = 0.dp, shadowElevation = 0.dp,
-        modifier = modifier.windowInsetsPadding(WindowInsets.navigationBars).padding(horizontal = 8.dp, vertical = 4.dp),
-        shape = RoundedCornerShape(24.dp),
-        border = BorderStroke(1.dp, colors.outlineVariant)) {
+    DalveterNavigationChrome(colors = colors, appearance = appearance, backdropColor = baseColors.background,
+        modifier = modifier.windowInsetsPadding(WindowInsets.navigationBars).padding(horizontal = 8.dp, vertical = 4.dp)
+            .dvTestTag("dv_nav_glass_surface")) {
         BoxWithConstraints(Modifier.fillMaxWidth()) {
             val widthDp = maxWidth.value
             val compactLabels = preferStackedDikoraContent(widthDp.toInt(), fontScale)
@@ -1316,6 +1331,12 @@ internal fun DikoraBottomNavigation(
             Row(navigationRow.selectableGroup(),
                 verticalAlignment = Alignment.CenterVertically) {
                 items.forEachIndexed { index, item ->
+                    // Selection, accessible names, contrast-safe glyph tint and click targets
+                    // update immediately. Only the decorative fill of the incoming pill eases in.
+                    val indicatorOpacity = if (animateIndicator) {
+                        animateFloatAsState(targetValue = if (item.selected) 1f else 0.62f,
+                            animationSpec = tween(durationMillis = 160), label = "navigationIndicator").value
+                    } else 1f
                     Column(
                         Modifier.weight(1f).heightIn(min = tabHeight)
                             .selectable(selected = item.selected, onClick = item.open, role = Role.Tab)
@@ -1326,7 +1347,7 @@ internal fun DikoraBottomNavigation(
                     ) {
                         Box(Modifier.size(width = 40.dp, height = 28.dp)
                             .dvTestTag("dv_nav_icon_$index")
-                            .background(if (item.selected) colors.primaryContainer else Color.Transparent, DikoraTokens.pillRadius),
+                            .background(if (item.selected) colors.primaryContainer.copy(alpha = indicatorOpacity) else Color.Transparent, DikoraTokens.pillRadius),
                             contentAlignment = Alignment.Center) {
                             DalveterStyledIcon(key = item.iconKey, contentDescription = null,
                                 tint = if (item.selected) colors.onPrimaryContainer else inactive, modifier = Modifier.size(22.dp))
@@ -1348,6 +1369,43 @@ internal fun DikoraBottomNavigation(
             }
         }
     }
+}
+
+/** Shared dock chrome: use this exact renderer for both the actual navigation and its preview. */
+@Composable
+internal fun DalveterNavigationChrome(
+    colors: ColorScheme,
+    appearance: AppearanceSettings,
+    modifier: Modifier = Modifier,
+    backdropColor: Color = colors.background,
+    content: @Composable BoxScope.() -> Unit
+) {
+    val shape = RoundedCornerShape(24.dp)
+    val finish = when (appearance.glassMode) {
+        AppearanceGlassMode.OFF -> DalveterGlassFinish.OFF
+        AppearanceGlassMode.FROST -> DalveterGlassFinish.FROST
+        AppearanceGlassMode.CLEAR -> DalveterGlassFinish.CLEAR
+    }
+    val intensity = appearance.glassIntensity.coerceIn(0, 100)
+    // OFF and zero intensity retain the premium opaque dock shadow. Active glass
+    // uses the shared panel's bounded shadow instead; never stack two shadows.
+    val dockShadow = if (finish == DalveterGlassFinish.OFF || intensity == 0)
+        Modifier.shadow(2.dp, shape, clip = false) else Modifier
+    DalveterGlassChrome(
+        modifier = modifier.then(dockShadow),
+        shape = shape,
+        containerColor = colors.surface,
+        // The active label is the most contrast-sensitive dock foreground. The shared
+        // chrome must preserve it; individual labels and icons keep their explicit colors.
+        contentColor = colors.primary,
+        outlineColor = colors.outlineVariant,
+        effectsEnabled = true,
+        depth = DalveterGlassDepth.PANEL,
+        backdropColor = backdropColor,
+        glassMode = finish,
+        intensity = intensity,
+        content = content,
+    )
 }
 
 private data class NavigationDestination(

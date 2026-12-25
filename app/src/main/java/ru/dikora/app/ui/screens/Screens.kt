@@ -3,6 +3,9 @@ package ru.dikora.app.ui.screens
 import ru.dikora.app.ui.theme.DalveterAssetIcon
 import ru.dikora.app.ui.theme.DalveterIconKey
 import ru.dikora.app.ui.theme.DalveterStyledIcon
+import ru.dikora.app.ui.theme.LocalDalveterAppearanceSettings
+import ru.dikora.app.data.appearance.AppearanceCardShape
+import ru.dikora.app.data.appearance.AppearanceDensity
 import ru.dikora.app.R
 import ru.dikora.app.ui.theme.DikoraNatureMark
 import ru.dikora.app.ui.theme.DikoraTokens
@@ -712,7 +715,7 @@ fun HomeScreen(
                 }
                 Text("DALVETER", modifier = Modifier.weight(1f),
                     style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold,
-                    textAlign = TextAlign.Center)
+                    letterSpacing = 1.sp, textAlign = TextAlign.Center)
                 IconButton(onClick = { overviewOpen = true }, modifier = Modifier.size(48.dp)) {
                     Icon(Icons.Rounded.Notifications, contentDescription = "Уведомления и обзор")
                 }
@@ -746,7 +749,7 @@ fun HomeScreen(
                 onAction = onOpenWeather,
             ) {
                 if (temperature != null) {
-                    Text("${formatHomeNumber(temperature)} °C", style = MaterialTheme.typography.headlineMedium,
+                    Text("${formatHomeNumber(temperature)} °C", style = MaterialTheme.typography.headlineLarge,
                         fontWeight = FontWeight.Bold)
                     Text(detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     wind?.let {
@@ -756,7 +759,7 @@ fun HomeScreen(
                     if (weatherIssues) Text("Часть сохранённых данных требует проверки",
                         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
                 } else {
-                    Text(detail, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
+                    Text(detail, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Bold)
                     Text("Прогноз и журнал наблюдений", style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
@@ -797,7 +800,8 @@ fun HomeScreen(
                     }
                 },
             ) {
-                Text(description, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(description, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Medium,
+                    color = MaterialTheme.colorScheme.onSurface)
                 // Never hide the verified urgent safety warning behind the detail feed.
                 val safetyReasons = urgentHomePriorities.mapNotNull { priority ->
                     when (priority.action) {
@@ -866,7 +870,7 @@ fun HomeScreen(
                 actionLabel = "Открыть сообщество",
                 onAction = onOpenCommunity,
             ) {
-                Text("Мои материалы", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                Text("Мои материалы", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                 Text(detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Text("Сетевые функции пока не подключены", style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -1510,30 +1514,59 @@ private fun HomeDashboardBlock(
     actionEnabled: Boolean = true,
     body: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit,
 ) {
+    val colors = MaterialTheme.colorScheme
+    val appearance = LocalDalveterAppearanceSettings.current
+    val compact = appearance.density == AppearanceDensity.COMPACT
+    val cardShape = if (appearance.cardShape == AppearanceCardShape.ROUNDED) {
+        RoundedCornerShape(32.dp)
+    } else DikoraTokens.cardRadiusLarge
     Card(
         modifier = Modifier.widthIn(max = 600.dp).fillMaxWidth().testTag("home-block-$tag"),
-        shape = DikoraTokens.cardRadiusLarge,
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+        shape = cardShape,
+        colors = CardDefaults.cardColors(containerColor = colors.surface, contentColor = colors.onSurface),
+        border = BorderStroke(1.dp, colors.outlineVariant),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
     ) {
+        // Subtle, opaque tonal layers keep every status readable in both themes.
+        // The smaller vertical gutters/gap pay for the larger badge without
+        // increasing the normal 212dp card budget. Long content still expands.
         Column(
-            modifier = Modifier.fillMaxWidth().heightIn(min = 212.dp).padding(14.dp),
+            modifier = Modifier.fillMaxWidth().heightIn(min = 212.dp)
+                .background(Brush.verticalGradient(
+                    0f to colors.surfaceContainerHigh,
+                    0.34f to colors.surface,
+                    1f to colors.surfaceContainerLow,
+                ))
+                .padding(horizontal = 14.dp, vertical = if (compact) 10.dp else 12.dp),
             verticalArrangement = Arrangement.SpaceBetween,
         ) {
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(if (compact) 3.dp else 4.dp)) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Surface(shape = DikoraTokens.controlRadius, color = MaterialTheme.colorScheme.primaryContainer) {
-                        Box(Modifier.size(36.dp), contentAlignment = Alignment.Center) {
-                            DalveterStyledIcon(key = iconKey, contentDescription = null, modifier = Modifier.size(22.dp),
-                                tint = MaterialTheme.colorScheme.onPrimaryContainer)
+                    Surface(
+                        shape = CircleShape,
+                        color = colors.primaryContainer,
+                        contentColor = colors.onPrimaryContainer,
+                        border = BorderStroke(1.dp, colors.primary.copy(alpha = 0.20f)),
+                        shadowElevation = 1.dp,
+                    ) {
+                        // Glass-like edge confined to the decorative badge; there is no
+                        // translucent text background, device blur, or additional action.
+                        Box(
+                            Modifier.size(42.dp).testTag("home-expressive-icon-$tag")
+                                .background(Brush.verticalGradient(listOf(
+                                    colors.surface.copy(alpha = 0.12f), Color.Transparent,
+                                ))),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            DalveterStyledIcon(key = iconKey, contentDescription = null, modifier = Modifier.size(26.dp),
+                                tint = colors.onPrimaryContainer)
                         }
                     }
                     Text(title, modifier = Modifier.weight(1f).semantics { heading() },
                         style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                 }
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp), content = body)
+                Column(verticalArrangement = Arrangement.spacedBy(if (compact) 3.dp else 4.dp), content = body)
             }
             val actionModifier = Modifier.fillMaxWidth().padding(top = 8.dp)
                 .heightIn(min = DikoraTokens.touchTarget).testTag("home-cta-$tag")
@@ -1543,8 +1576,15 @@ private fun HomeDashboardBlock(
                     // The matching empty leading slot centers the label on the button,
                     // not in the leftover space next to its decorative chevron.
                     Spacer(Modifier.size(ru.dikora.app.ui.theme.DikoraForwardChevronBadgeSize))
-                    Text(actionLabel, modifier = Modifier.weight(1f), textAlign = TextAlign.Center)
-                    ru.dikora.app.ui.theme.DikoraForwardChevron()
+                    Text(actionLabel, modifier = Modifier.weight(1f), textAlign = TextAlign.Center,
+                        style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
+                    ru.dikora.app.ui.theme.DikoraForwardChevron(
+                        modifier = Modifier.testTag("home-forward-chevron-$tag"),
+                        // Enabled filled CTA has an exact primary surface. The outlined
+                        // CTAs sit on a gradient; a disabled fill is composited. Fall back
+                        // to the original chevron for either unknown background.
+                        backdropColor = if (primary && actionEnabled) colors.primary else null,
+                    )
                 }
             }
             if (primary) DikoraPrimaryButton(onClick = onAction, modifier = actionModifier,
@@ -1565,6 +1605,11 @@ private fun HomeDashboardShortcut(
     stacked: Boolean,
     iconKey: DalveterIconKey? = null,
 ) {
+    val appearance = LocalDalveterAppearanceSettings.current
+    val compact = appearance.density == AppearanceDensity.COMPACT
+    val shortcutShape = if (appearance.cardShape == AppearanceCardShape.ROUNDED) {
+        RoundedCornerShape(20.dp)
+    } else DikoraTokens.controlRadius
     val drawIcon: @Composable (Modifier) -> Unit = { iconModifier ->
         if (iconKey != null) DalveterStyledIcon(key = iconKey, contentDescription = null,
             tint = MaterialTheme.colorScheme.primary, modifier = iconModifier)
@@ -1574,18 +1619,20 @@ private fun HomeDashboardShortcut(
     Surface(
         onClick = onClick,
         modifier = modifier.heightIn(min = DikoraTokens.touchTarget).testTag("home-outing-shortcut-$tag"),
-        shape = DikoraTokens.controlRadius,
-        color = MaterialTheme.colorScheme.surfaceVariant,
-        contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+        shape = shortcutShape,
+        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        contentColor = MaterialTheme.colorScheme.onSurface,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.55f)),
     ) {
         if (stacked) {
-            Row(Modifier.fillMaxWidth().padding(10.dp), verticalAlignment = Alignment.CenterVertically,
+            Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = if (compact) 8.dp else 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 drawIcon(Modifier.size(22.dp))
                 Text(label, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
             }
         } else {
-            Column(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 5.dp),
+            Column(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = if (compact) 4.dp else 5.dp),
                 horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 drawIcon(Modifier.size(20.dp))
                 Text(label, style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center)

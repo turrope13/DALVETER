@@ -20,7 +20,9 @@ import ru.dikora.app.data.backup.LocalRestoreWriteBarrier
 class AppearancePreferenceStoreTest {
     private val context: Context get() = ApplicationProvider.getApplicationContext()
     private val key = AppearancePreferences.DOCUMENT_KEY
-    private val custom = AppearanceSettings("#A1B2C3", AppearanceIconStyle.ROUNDED, AppearanceBasePalette.VIOLET)
+    private val custom = AppearanceSettings("#A1B2C3", AppearanceIconStyle.ROUNDED, AppearanceBasePalette.VIOLET,
+        AppearanceGlassMode.CLEAR, 80, AppearanceCardShape.ROUNDED, AppearanceDensity.COMPACT,
+        "#246BD6", AppearanceMotion.REDUCED)
 
     private fun preferences(): SharedPreferences = context.getSharedPreferences(
         "appearance-preferences-synthetic-test", Context.MODE_PRIVATE
@@ -33,11 +35,11 @@ class AppearancePreferenceStoreTest {
         assertEquals(AppearanceSettings(), store.read())
         assertFalse(prefs.contains(key))
         assertEquals(PreferenceWriteResult.CONFIRMED, store.save(custom))
-        assertEquals("2|violet|#A1B2C3|rounded", prefs.getString(key, null))
+        assertEquals("3|violet|#A1B2C3|rounded|clear|80|rounded|compact|#246BD6|reduced", prefs.getString(key, null))
         assertEquals(custom, AppearancePreferenceStore(prefs).read())
         assertEquals(PreferenceWriteResult.CONFIRMED, store.reset())
         assertEquals(AppearanceSettings(), AppearancePreferenceStore(prefs).read())
-        assertEquals("2|neutral|default|outline", prefs.getString(key, null))
+        assertEquals("3|neutral|default|outline|off|50|normal|comfortable|inherit|system", prefs.getString(key, null))
         assertEquals("keep", prefs.getString("unrelated", null))
     }
 
@@ -54,12 +56,57 @@ class AppearancePreferenceStoreTest {
         assertEquals(PreferenceWriteResult.CONFIRMED, store.save(custom))
         assertEquals(PreferenceWriteResult.CONFIRMED, store.reset())
         assertEquals(oldRaw, prefs.getString(oldKey, null))
-        assertEquals("2|neutral|default|outline", prefs.getString(key, null))
+        assertEquals("3|neutral|default|outline|off|50|normal|comfortable|inherit|system", prefs.getString(key, null))
+    }
+
+    @Test fun v2MigrationIsReadOnlyUntilOneConfirmedExplicitSave() {
+        val prefs = preferences()
+        val legacy = "2|violet|#A1B2C3|rounded"
+        val earlierDraft = "1|#ABCDEF|rounded"
+        check(prefs.edit().putString(key, legacy).putString("appearance_v1", earlierDraft)
+            .putString("unrelated", "keep").commit())
+        var edits = 0
+        var commits = 0
+        var puts = 0
+        val counted = object : SharedPreferences by prefs {
+            override fun edit(): SharedPreferences.Editor {
+                edits++
+                val delegate = prefs.edit()
+                return object : SharedPreferences.Editor by delegate {
+                    override fun putString(key: String?, value: String?): SharedPreferences.Editor {
+                        assertEquals(AppearancePreferences.DOCUMENT_KEY, key)
+                        puts++
+                        delegate.putString(key, value)
+                        return this
+                    }
+                    override fun commit(): Boolean {
+                        commits++
+                        return delegate.commit()
+                    }
+                }
+            }
+        }
+        val old = AppearanceSettings("#A1B2C3", AppearanceIconStyle.ROUNDED, AppearanceBasePalette.VIOLET)
+        val store = AppearancePreferenceStore(counted)
+        assertEquals(old, store.read())
+        assertEquals(old, AppearancePreferenceStore(counted).read())
+        assertEquals(legacy, prefs.getString(key, null))
+        assertEquals(0, edits)
+        assertEquals(0, commits)
+        assertEquals(0, puts)
+        assertEquals(PreferenceWriteResult.CONFIRMED, store.save(custom))
+        assertEquals(1, edits)
+        assertEquals(1, commits)
+        assertEquals(1, puts)
+        assertEquals("3|violet|#A1B2C3|rounded|clear|80|rounded|compact|#246BD6|reduced", prefs.getString(key, null))
+        assertEquals(custom, AppearancePreferenceStore(counted).read())
+        assertEquals(earlierDraft, prefs.getString("appearance_v1", null))
+        assertEquals("keep", prefs.getString("unrelated", null))
     }
 
     @Test fun malformedOrUnknownStoredDataIsNotSilentlyRewritten() {
         val prefs = preferences()
-        val raw = "3|violet|#AABBCC|future"
+        val raw = "4|violet|#AABBCC|rounded|clear|80|rounded|compact|#246BD6|reduced"
         check(prefs.edit().putString(key, raw).commit())
         assertEquals(AppearanceSettings(), AppearancePreferenceStore(prefs).read())
         assertEquals(raw, prefs.getString(key, null))
@@ -72,8 +119,14 @@ class AppearancePreferenceStoreTest {
         val prefs = preferences()
         val store = AppearancePreferenceStore(prefs)
         assertEquals(PreferenceWriteResult.CONFIRMED, store.save(custom))
-        assertEquals(PreferenceWriteResult.BLOCKED, store.save(AppearanceSettings("#aabbcc")))
-        assertEquals(custom, store.read())
+        val raw = prefs.getString(key, null)
+        for (invalid in listOf(custom.copy(accentHex = "#aabbcc"),
+            custom.copy(navigationAccentHex = "#aabbcc"), custom.copy(glassIntensity = -1),
+            custom.copy(glassMode = AppearanceGlassMode.OFF, glassIntensity = 101))) {
+            assertEquals(PreferenceWriteResult.BLOCKED, store.save(invalid))
+            assertEquals(raw, prefs.getString(key, null))
+            assertEquals(custom, store.read())
+        }
     }
 
     @Test fun exclusiveRestoreAdmissionBlocksBothSaveAndExplicitReset() {
@@ -164,6 +217,9 @@ class AppearancePreferenceStoreTest {
         val prefs = context.getSharedPreferences(AppearancePreferences.PREFERENCES_NAME, Context.MODE_PRIVATE)
         check(prefs.edit().clear().commit())
         assertEquals(AppearanceSettings(), AppearancePreferences.read(context))
+        assertFalse(prefs.contains(key))
+        assertEquals(PreferenceWriteResult.BLOCKED, AppearancePreferences.save(context, custom.copy(glassIntensity = 101)))
+        assertEquals(PreferenceWriteResult.BLOCKED, AppearancePreferences.save(context, custom.copy(navigationAccentHex = "#bad")))
         assertFalse(prefs.contains(key))
         assertEquals(PreferenceWriteResult.CONFIRMED, AppearancePreferences.save(context, custom))
         assertTrue(prefs.contains(key))

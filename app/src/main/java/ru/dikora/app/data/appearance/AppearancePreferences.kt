@@ -9,7 +9,8 @@ import ru.dikora.app.data.PreferenceWriteResult
 /** Separate local-only cosmetic settings; not part of personal or portable documents. */
 internal object AppearancePreferences {
     const val PREFERENCES_NAME = "dikora_appearance_preferences"
-    // Version 1 was only a draft; no released data is migrated or removed.
+    // Retain the same single key. The bounded document payload itself is versioned.
+    // Version 1 was an unshipped separate key; do not read, overwrite or remove it.
     const val DOCUMENT_KEY = "appearance_v2"
 
     private fun store(context: Context): AppearancePreferenceStore = AppearancePreferenceStore(
@@ -26,7 +27,7 @@ internal object AppearancePreferences {
 
     /** Worker-thread only. Call for an explicit user action, not previews or composition. */
     fun save(context: Context, settings: AppearanceSettings): PreferenceWriteResult {
-        if (settings.accentHex?.let { !AppearanceCodec.isCanonicalHex(it) } == true) {
+        if (!AppearanceCodec.isValid(settings)) {
             return PreferenceWriteResult.BLOCKED
         }
         return try {
