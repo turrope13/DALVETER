@@ -1,0 +1,113 @@
+{
+  "source": "https://github.com/mattpocock/skills",
+  "commit": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+  "license": "MIT",
+  "status": "REFERENCE_COPY_AND_ADAPTED_PROJECT_PLAYBOOK_NOT_GLOBAL_PLUGIN",
+  "files": [
+    {
+      "upstream": "LICENSE",
+      "path": "upstream/LICENSE",
+      "git_blob": "f1dd2c09108dde1a5f56097cee8461b3ea834499",
+      "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+      "bytes": 1068
+    },
+    {
+      "upstream": "skills/engineering/code-review/SKILL.md",
+      "path": "upstream/skills__engineering__code-review__SKILL.md",
+      "git_blob": "fff8fcd6ef95b61c3d7deaa2b6d65b5be1a71ef5",
+      "sha256": "a3f74e069e9f8fc81fd11471dd16f4002f81bd7abb84c4879a4461b5f17bba81",
+      "bytes": 6672
+    },
+    {
+      "upstream": "skills/engineering/codebase-design/SKILL.md",
+      "path": "upstream/skills__engineering__codebase-design__SKILL.md",
+      "git_blob": "3f63c8146dd2604b419c929e9876b90c30d410e9",
+      "sha256": "2c20617f87ec8af6a434859f381b2f061a69b530444e74eb39e78bb016a6d1e2",
+      "bytes": 6446
+    },
+    {
+      "upstream": "skills/engineering/diagnosing-bugs/SKILL.md",
+      "path": "upstream/skills__engineering__diagnosing-bugs__SKILL.md",
+      "git_blob": "d039541ddd1c46e6ddbd662fe99d49b686fc5e12",
+      "sha256": "849198df88cdb65fd0d97236604c1fca7ff2f22d2f705f9724a800d0266b118d",
+      "bytes": 8664
+    },
+    {
+      "upstream": "skills/engineering/domain-modeling/SKILL.md",
+      "path": "upstream/skills__engineering__domain-modeling__SKILL.md",
+      "git_blob": "bf06c98006c3f43b739b7ae0a16f7a427e789392",
+      "sha256": "52fa37ac49e192742ebb8b58fae5cc32d06f6a634b02ea6ea546afbd704778a3",
+      "bytes": 3694
+    },
+    {
+      "upstream": "skills/engineering/implement-spec/SKILL.md",
+      "path": "upstream/skills__engineering__implement-spec__SKILL.md",
+      "git_blob": "df8aaa393c2e704f10fddff348fb4699d3d31887",
+      "sha256": "345e208863ad4a5404e0a323b2db3b1d974993e1e9f1c49b3044e835a75d3db0",
+      "bytes": 2985
+    },
+    {
+      "upstream": "skills/engineering/improve-codebase-architecture/SKILL.md",
+      "path": "upstream/skills__engineering__improve-codebase-architecture__SKILL.md",
+      "git_blob": "a639f12dd5978f3323f81161df96e80c209dc0fd",
+      "sha256": "8617e4fe3fcbf5d5bcdd21999165cf72573c25b61e545779c84acdd76c8309f2",
+      "bytes": 5974
+    },
+    {
+      "upstream": "skills/engineering/research/SKILL.md",
+      "path": "upstream/skills__engineering__research__SKILL.md",
+      "git_blob": "ffc9eb89849cc4cf74962ce93d786ffd17c6a5dc",
+      "sha256": "1f629e18ab899412683bc6a1c4efb4339999e27c2fdac328f26ee10a8c031d33",
+      "bytes": 832
+    },
+    {
+      "upstream": "skills/engineering/retro/SKILL.md",
+      "path": "upstream/skills__engineering__retro__SKILL.md",
+      "git_blob": "9b22ff709f52cb435371bf75dfafca6fd4d1220d",
+      "sha256": "627dbb53d8d985bac9c0b13013e0f343ae975edd8ab0a213f6a18c649f2ff0e1",
+      "bytes": 4379
+    },
+    {
+      "upstream": "skills/engineering/tdd/SKILL.md",
+      "path": "upstream/skills__engineering__tdd__SKILL.md",
+      "git_blob": "2b63efb42ec0ed6884b33a2e4e0bf9eb3383a1dd",
+      "sha256": "b180fc844c93498d5b159496f6b6a8c70c91fcf758119b3a1d3137d67c3c55de",
+      "bytes": 3926
+    },
+    {
+      "upstream": "skills/engineering/to-spec/SKILL.md",
+      "path": "upstream/skills__engineering__to-spec__SKILL.md",
+      "git_blob": "3f52599ae2a4347aee5a07432c2707518e691a7f",
+      "sha256": "43ad9cf318e5e7d3d1fa360253a37021796dc87a0c2e595ad262661a10f85088",
+      "bytes": 3043
+    },
+    {
+      "upstream": "skills/engineering/to-tickets/SKILL.md",
+      "path": "upstream/skills__engineering__to-tickets__SKILL.md",
+      "git_blob": "a31c1a46a74faf3c423578f8d5edd529f6be36d6",
+      "sha256": "d952e2e773ace0bf72e06356d37e375f06e7e89c6071668699b3f6dffb3543c1",
+      "bytes": 5775
+    },
+    {
+      "upstream": "skills/engineering/triage/SKILL.md",
+      "path": "upstream/skills__engineering__triage__SKILL.md",
+      "git_blob": "3fd5617e906cf9b71a6b17424791adb905fc248b",
+      "sha256": "917b0baf74be583e74f110857ed45df2766617f75c00baf61fd136d7af515edf",
+      "bytes": 6558
+    },
+    {
+      "upstream": "skills/engineering/wayfinder/SKILL.md",
+      "path": "upstream/skills__engineering__wayfinder__SKILL.md",
+      "git_blob": "86c3ccac5f012d064e195a169c8d4995c8d8adaf",
+      "sha256": "b607096a028c2c22e51d332beca34f31ae03c51a52d2e4c6aed3a2e7561ac514",
+      "bytes": 12452
+    },
+    {
+      "upstream": "skills/productivity/writing-for-agents/SKILL.md",
+      "path": "upstream/skills__productivity__writing-for-agents__SKILL.md",
+      "git_blob": "a37608daf6e835e767deecfb498facecaaba82ba",
+      "sha256": "551adca942227b44192edba88acd4e8db911f0121ce58ad16944ccf6a896a74a",
+      "bytes": 10886
+    }
+  ]
+}
