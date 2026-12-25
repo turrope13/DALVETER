@@ -1,0 +1,331 @@
+# Source-only focused map diagnostic. No production/test edits or APK/AAB/artifact uploads.
+name: Outdoor DALVETER exact map toolbar touch diagnostics
+'on':
+  push:
+    branches: ['petro/resume-20261225-map-touch-diag']
+    paths: ['.github/workflows/outdoor-map-touch-diag.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-resume-20261225-map-touch-diag-readonly
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.repository == 'turrope13/DALVETER' &&
+      github.event.repository.private == false &&
+      github.ref == 'refs/heads/petro/resume-20261225-map-touch-diag' &&
+      github.actor == 'turrope13' &&
+      github.triggering_actor == 'turrope13' &&
+      github.event.forced == false &&
+      github.event.deleted == false &&
+      github.event.before == 'ca48aa7c1b5c33d051cc1b945742175f39c48007' &&
+      github.run_attempt == 1 &&
+      startsWith(github.event.head_commit.message, '[qa-map-touch-diag]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      BASE: ca48aa7c1b5c33d051cc1b945742175f39c48007
+      BASE_TREE: c84a2814fb7cfcc359e35aa324deba0cf204e417
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact pushed SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify unchanged source and exact four regression fixtures
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_EVENT_NAME" = push
+          test "$GITHUB_REF" = refs/heads/petro/resume-20261225-map-touch-diag
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse "$BASE^{tree}")" = "$BASE_TREE"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $BASE"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then
+            echo 'BLOCKED: unexpected retained credential configuration'; exit 1
+          fi
+          python3 - <<'PY'
+          import hashlib, os, subprocess, sys
+          from pathlib import Path
+          base = os.environ['BASE']
+          workflow = '.github/workflows/outdoor-map-touch-diag.yml'
+          fields = subprocess.check_output(['git','diff','--name-status','--no-renames','-z',base,'HEAD']).split(b'\0')
+          if fields != [b'A',workflow.encode(),b'']:
+              sys.exit('BLOCKED: workflow-only scope mismatch')
+          expected = {
+              'app/src/main/java/ru/dikora/app/ui/screens/PlacesScreen.kt':'e4a0eee725c32a4779e2a70eeb41c684554ce0a1',
+              'app/src/test/java/ru/dikora/app/ui/StarterBasemapOverviewUiTest.kt':'e064dfff165be0a03da4b743ad0ed96c7c81ac34',
+              'app/src/test/java/ru/dikora/app/ui/StarterMapRootPointerProbeTest.kt':'ea3df0c6b2e2ccbf912a04db48aa26c20c6db7f7',
+              'app/src/test/java/ru/dikora/app/ui/StarterMapTargetPointerProbeTest.kt':'4144c97ae4ebb9b17b7077d4eda5a6a95964fe4d',
+              'app/src/test/java/ru/dikora/app/ui/MapSettlementSearchNavigationTest.kt':'83ac2eb72d540f3fc50273e6f6359df24ef7e27e',
+              'gradle/verify-no-packaging.init.gradle':'2f142da706b7b0564e3fdc180b80f0a82896203b',
+              'gradle/arena-tests.init.gradle':'d1da0f65f03825f2cf127ee843ba42856f84aa50',
+          }
+          for path, digest in expected.items():
+              if subprocess.check_output(['git','rev-parse','HEAD:'+path],text=True).strip()!=digest:
+                  sys.exit('BLOCKED: reviewed source blob differs')
+              raw=Path(path).read_bytes()
+              if hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()!=digest:
+                  sys.exit('BLOCKED: reviewed working-tree bytes differ')
+          for path,digest in {
+              'gradle/verify-no-packaging.init.gradle':'658a02e1b10f5ef0e7fd2e8bd448eb071dd6a60e05e5bc457e16dedb8b5e71c5',
+              'gradle/arena-tests.init.gradle':'7e950549af35ec53b15ab37f27ac51e8bf641e08c0c736a0e6d2640c9e83cff9',
+              'gradle/wrapper/gradle-wrapper.jar':'498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17',
+          }.items():
+              if hashlib.sha256(Path(path).read_bytes()).hexdigest()!=digest:
+                  sys.exit('BLOCKED: pinned launcher digest differs')
+          PY
+          idx="$RUNNER_TEMP/map-touch-diag-index"
+          test ! -e "$idx"
+          GIT_INDEX_FILE="$idx" git read-tree HEAD
+          GIT_INDEX_FILE="$idx" git update-index --force-remove -- '.github/workflows/outdoor-map-touch-diag.yml'
+          test "$(GIT_INDEX_FILE="$idx" git write-tree)" = "$BASE_TREE"
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-outdoor-map-touch-diag" >> "$GITHUB_ENV"
+          echo 'MAP_TOUCH_SOURCE_GUARD=PASS; four untouched classes and exact base tree'
+      - name: Execute only seven original map cases, source-only
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e "$GRADLE_USER_HOME"
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e app/build/intermediates
+          test ! -e app/build/tmp/testDebugUnitTest
+          test ! -e "$RUNNER_TEMP/map-touch.log"
+          rc=0
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain \
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false \
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 \
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle \
+            :app:testDebugUnitTest \
+            --tests ru.dikora.app.ui.StarterBasemapOverviewUiTest \
+            --tests ru.dikora.app.ui.StarterMapRootPointerProbeTest \
+            --tests ru.dikora.app.ui.StarterMapTargetPointerProbeTest \
+            --tests ru.dikora.app.ui.MapSettlementSearchNavigationTest \
+            > "$RUNNER_TEMP/map-touch.log" 2>&1 || rc=$?
+          FOCUS_RC="$rc" python3 - <<'PY'
+          import hashlib,json,os,re,sys,xml.etree.ElementTree as ET
+          from pathlib import Path
+          P='ru.dikora.app.ui.'
+          B=P+'StarterBasemapOverviewUiTest'
+          R=P+'StarterMapRootPointerProbeTest'
+          T=P+'StarterMapTargetPointerProbeTest'
+          N=P+'MapSettlementSearchNavigationTest'
+          ALIASES={
+              (B,'firstOpenShowsBundledGeographyWithoutPersistingNetworkOptIn'):'base-default',
+              (B,'firstOpenInNativeGraphicsAtSameViewport'):'base-native',
+              (R,'defaultRootProbe'):'root-default',(R,'nativeRootProbe'):'root-native',
+              (T,'defaultTargetProbe'):'target-default',(T,'nativeTargetProbe'):'target-native',
+              (N,'bottomMapTabOpensAnEditableOfflineSettlementSearchWithoutScrolling'):'nav-native-360',
+          }
+          EXPECTED=set(ALIASES)
+          SUITES={B,R,T,N}
+          EXPECTED_IDS='3400d60d825f238ed836f1a334d47508247379e1056b91b2fe5a0824b5c999d0'
+          BASE_PHASES={'before-touch','after-touch-success','after-touch-timeout','after-diagnostic-semantics-action'}
+          TARGET_PHASES={'touch-opened','touch-timeout','semantic-control'}
+          MODES={'default','native'}
+          INT=re.compile(r'[0-9]{1,6}\Z')
+          COUNTS=('Down','Up','InsideDown','InsideUp','Untranslated')
+          PASSES=('Down','Up','ConsumedDown','ConsumedUp','ConsumedMove')
+          ROOT_NUM=[p+f for p in ('i','f') for f in COUNTS]
+          TARGET_NUM=ROOT_NUM+[p+f for p in ('rm','rf','ti','tm','tf') for f in PASSES]+['clicks','opened','catalogClicks','layerClicks']
+          FLAGS=['searchKey','query','catalog','layers']
+          class Blocked(Exception): pass
+          def require(value,reason):
+              if not value: raise Blocked(reason)
+          def number(s):
+              if not INT.fullmatch(s): raise ValueError('count syntax')
+              return int(s)
+          def fields(tokens,numeric,flags):
+              names=numeric+flags
+              if len(tokens)!=len(names): raise ValueError('field count')
+              values={}
+              for word,key in zip(tokens,names):
+                  prefix=key+'='
+                  if not word.startswith(prefix): raise ValueError('field identity')
+                  val=word[len(prefix):]
+                  if key in numeric: values[key]=number(val)
+                  elif val in ('true','false'): values[key]=val
+                  else: raise ValueError('boolean')
+              for p in ('i','f'):
+                  if (values[p+'InsideDown']>values[p+'Down'] or values[p+'InsideUp']>values[p+'Up'] or
+                      values[p+'InsideDown']+values[p+'InsideUp']+values[p+'Untranslated']>values[p+'Down']+values[p+'Up']):
+                      raise ValueError('root count relation')
+              if 'lists' in values and values['searchKey']=='true' and values['lists']==0:
+                  raise ValueError('search key without list')
+              for p in ('rm','rf','ti','tm','tf'):
+                  if p+'Down' in values and (values[p+'ConsumedDown']>values[p+'Down'] or values[p+'ConsumedUp']>values[p+'Up']):
+                      raise ValueError('consumption relation')
+              if 'opened' in values and values['opened']>values['clicks']: raise ValueError('transition relation')
+              return values
+          def marker(cls,line):
+              # Exact prefixes, field order, lengths and numeric/Boolean allowlists. No arbitrary text returned.
+              if len(line)>200000: raise ValueError('marker too long')
+              if cls==B:
+                  if re.match(r'^MAP-FIXTURE (?:default|native) (?:viewport=|unmerged=)',line): return None
+                  m=re.fullmatch(r'MAP-FIXTURE (default|native) ([a-z-]+) toolbar=.* tags=([0-9]{1,6})/([0-9]{1,6}) editable=([0-9]{1,6})',line)
+                  if not m or m[2] not in BASE_PHASES: raise ValueError('base marker')
+                  return ('base-'+m[1],m[2],{'tags':number(m[3]),'unmergedTags':number(m[4]),'editable':number(m[5])})
+              pieces=line.split(' ')
+              if cls==R:
+                  if len(pieces)<2 or pieces[0]!='MAP-POINTER' or pieces[1] not in {'mode='+m for m in MODES}: raise ValueError('root header')
+                  return ('root-'+pieces[1][5:],'touch',fields(pieces[2:],ROOT_NUM+['lists'],FLAGS))
+              if cls==T:
+                  if len(pieces)<3 or pieces[0]!='MAP-TARGET' or pieces[1] not in {'mode='+m for m in MODES} or not pieces[2].startswith('phase=') or pieces[2][6:] not in TARGET_PHASES: raise ValueError('target header')
+                  return ('target-'+pieces[1][5:],pieces[2][6:],fields(pieces[3:],TARGET_NUM,FLAGS))
+              raise ValueError('unexpected marker suite')
+          def collect_markers(root,cls):
+              # Distinguish aggregate suite stdout from output explicitly attached to a testcase.
+              # A suite marker's claimed mode can be reported but is not independent case ownership.
+              prefix_owners={'MAP-FIXTURE ':B,'MAP-POINTER ':R,'MAP-TARGET ':T}
+              records={}; invalid=False; output_owners={}
+              for node in root:
+                  if node.tag in ('system-out','system-err'):
+                      output_owners[node]=('suite',None)
+              for case in root.findall('testcase'):
+                  alias=ALIASES[(case.get('classname'),case.get('name'))]
+                  for node in case:
+                      if node.tag in ('system-out','system-err'):
+                          output_owners[node]=('testcase',alias)
+              for node in root.iter():
+                  if node.tag not in ('system-out','system-err'): continue
+                  for line in (node.text or '').splitlines():
+                      prefix=next((p for p in prefix_owners if line.startswith(p)),None)
+                      if prefix is None: continue
+                      try:
+                          if prefix_owners[prefix]!=cls or node not in output_owners:
+                              raise ValueError('marker suite or output ownership')
+                          origin,owner=output_owners[node]
+                          item=marker(cls,line)
+                          if item is None:
+                              # Even the allowed base auxiliary viewport/tree markers carry a mode.
+                              m=re.match(r'^MAP-FIXTURE (default|native) ',line)
+                              if owner is not None and (not m or owner!='base-'+m[1]):
+                                  raise ValueError('auxiliary marker case ownership')
+                              continue
+                          alias,phase,value=item
+                          if owner is not None and owner!=alias:
+                              raise ValueError('marker case ownership')
+                          if (alias,phase) in records: raise ValueError('duplicate')
+                          records[alias,phase]=(origin,value)
+                      except ValueError:
+                          invalid=True
+              return records,invalid
+          def verify(roots,rc,task_log):
+              require(len(roots)==4 and all(r.tag=='testsuite' for r in roots),'suite identity')
+              got={};suite_names=set();records={};invalid_suites=set()
+              for root in roots:
+                  cls=root.get('name')
+                  require(cls in SUITES and cls not in suite_names,'unexpected or duplicate suite')
+                  suite_names.add(cls)
+                  local_expected={k for k in EXPECTED if k[0]==cls}
+                  cases=root.findall('testcase')
+                  require(len(cases)==len(local_expected)==len(list(root.iter('testcase'))) and root.get('tests')==str(len(cases)),'suite count')
+                  require(root.get('skipped')=='0' and root.get('errors')=='0','suite skip/error')
+                  local_fails=0
+                  for case in cases:
+                      key=case.get('classname'),case.get('name')
+                      require(key in local_expected and key not in got,'unexpected or duplicate case')
+                      require(not any(child.tag in {'error','skipped'} for child in case),'case skip/error')
+                      fail=case.findall('failure')
+                      require(len(fail)<=1,'multiple case failures')
+                      got[key]=bool(fail)
+                      local_fails+=bool(fail)
+                  require(root.get('failures')==str(local_fails) and len(list(root.iter('failure')))==local_fails and not any(n.tag in {'error','skipped'} for n in root.iter()),'misplaced or inconsistent outcome')
+                  parsed,invalid=collect_markers(root,cls)
+                  if invalid: invalid_suites.add(cls)
+                  records.update(parsed)
+              require(set(got)==EXPECTED and suite_names==SUITES,'exact case inventory')
+              encoded=json.dumps(sorted(got),ensure_ascii=False,separators=(',',':')).encode()
+              require(hashlib.sha256(encoded).hexdigest()==EXPECTED_IDS,'case-ID digest')
+              failed=sum(got.values())
+              task=':app:testDebugUnitTest'
+              receipts=re.findall(r'^> Task :app:testDebugUnitTest(?: [^\r\n]+)?\r?$',task_log,re.M)
+              require(len(receipts)==1,'ambiguous or missing task receipt')
+              all_failed=re.findall(r'^> Task (\S+) FAILED\r?$',task_log,re.M)
+              success=len(re.findall(r'^BUILD SUCCESSFUL(?: in [^\r\n]+)?\r?$',task_log,re.M))
+              build_fail=len(re.findall(r'^BUILD FAILED(?: in [^\r\n]+)?\r?$',task_log,re.M))
+              if failed:
+                  require(rc!=0 and all_failed==[task] and success==0 and build_fail==1,'test failure task receipt inconsistent')
+              else:
+                  require(rc==0 and not all_failed and success==1 and build_fail==0 and receipts[0].rstrip('\r')=='> Task '+task,'fresh test PASS receipt inconsistent')
+              lines=[];incomplete=False
+              for key,alias in sorted(ALIASES.items(),key=lambda x:x[1]):
+                  cls=key[0];fail=got[key]
+                  lines.append('MAP_TOUCH_CASE alias='+alias+' outcome='+('FAIL' if fail else 'PASS'))
+                  if cls==N:
+                      if cls in invalid_suites:
+                          incomplete=True
+                          lines.append('MAP_TOUCH_DIAG alias='+alias+' status=UNAVAILABLE_OR_INCOMPLETE')
+                      continue
+                  attributed={phase:v for (a,phase),v in records.items() if a==alias}
+                  owned={phase:value for phase,(_origin,value) in attributed.items()}
+                  complete=cls not in invalid_suites
+                  if cls==B:
+                      complete=complete and 'before-touch' in owned and (('after-touch-success' in owned) != ('after-touch-timeout' in owned)) and ('after-diagnostic-semantics-action' not in owned or 'after-touch-timeout' in owned)
+                      if not fail:
+                          complete=complete and set(owned)=={'before-touch','after-touch-success'} and owned.get('after-touch-success',{}).get('tags',0)>0 and owned.get('after-touch-success',{}).get('editable',0)>0
+                  elif cls==R:
+                      complete=complete and set(owned)=={'touch'}
+                      if not fail:
+                          d=owned.get('touch',{})
+                          complete=complete and d.get('query')=='true' and d.get('searchKey')=='true' and d.get('catalog')=='false' and d.get('layers')=='false'
+                  elif cls==T:
+                      complete=complete and (('touch-opened' in owned) != ('touch-timeout' in owned)) and ('semantic-control' not in owned or 'touch-timeout' in owned)
+                      if 'semantic-control' in owned:
+                          earlier=owned.get('touch-timeout')
+                          later=owned['semantic-control']
+                          complete=complete and earlier is not None and later['query']=='true' and all(later[k]>=earlier[k] for k in TARGET_NUM)
+                      if not fail:
+                          d=owned.get('touch-opened',{})
+                          complete=complete and set(owned)=={'touch-opened'} and all(d.get(k)==v for k,v in {'clicks':1,'opened':1,'catalogClicks':0,'layerClicks':0,'query':'true','searchKey':'true','catalog':'false','layers':'false'}.items())
+                  if not complete:
+                      incomplete=True
+                      lines.append('MAP_TOUCH_DIAG alias='+alias+' status=UNAVAILABLE_OR_INCOMPLETE')
+                      continue
+                  for phase,(origin,values) in sorted(attributed.items()):
+                      lines.append('MAP_TOUCH_DIAG alias='+alias+' phase='+phase+' origin='+origin+' '+' '.join(key+'='+str(value) for key,value in values.items()))
+              # A complete, independently confirmed XML failure remains FAIL even if a diagnostic marker is absent.
+              status='FAIL' if failed else 'BLOCKED' if incomplete else 'PASS'
+              lines.append(f'MAP_TOUCH_RECEIPT outcome={status} total=7 pass={7-failed} fail={failed} skip=0 error=0 focused_only=YES diagnostics={"INCOMPLETE" if incomplete else "COMPLETE"}')
+              lines.append('MAP_TOUCH_CASE_IDS sha256='+EXPECTED_IDS+' native_device=NOT_RUN apk=NOT_RUN')
+              return lines,status
+          def main():
+              directory=Path('app/build/test-results/testDebugUnitTest')
+              require(directory.is_dir() and not directory.is_symlink(),'fresh XML absent')
+              files=sorted(directory.glob('TEST-*.xml'))
+              expected_names={'TEST-'+cls+'.xml' for cls in SUITES}
+              require({p.name for p in files}==expected_names and len(files)==4,'exact XML file inventory')
+              roots=[];total=0
+              for p in files:
+                  require(p.is_file() and not p.is_symlink(),'nonordinary XML')
+                  size=p.stat().st_size;total+=size
+                  require(0<size<=4_000_000 and total<=16_000_000,'XML size bound')
+                  data=p.read_bytes()
+                  require(len(data)==size and b'<!DOCTYPE' not in data.upper() and b'<!ENTITY' not in data.upper(),'XML unsafe or changed')
+                  try: roots.append(ET.fromstring(data))
+                  except ET.ParseError: raise Blocked('unreadable XML') from None
+              log=Path(os.environ['RUNNER_TEMP'])/'map-touch.log'
+              require(log.is_file() and not log.is_symlink() and 0<log.stat().st_size<=120_000_000,'missing/oversize task receipt')
+              require(not any(p.is_file() for ext in ('*.apk','*.aab') for p in Path('app/build').rglob(ext)),'unexpected package output')
+              return verify(roots,int(os.environ['FOCUS_RC']),log.read_text(errors='replace'))
+          if __name__=='__main__':
+              try: lines,status=main()
+              except Blocked as e:
+                  lines=['MAP_TOUCH_RECEIPT outcome=BLOCKED reason='+str(e)+' native_device=NOT_RUN apk=NOT_RUN'];status='BLOCKED'
+              except (OSError,ValueError,KeyError):
+                  lines=['MAP_TOUCH_RECEIPT outcome=BLOCKED reason=receipt_read_error native_device=NOT_RUN apk=NOT_RUN'];status='BLOCKED'
+              for line in lines: print(line)
+              with open(os.environ['GITHUB_STEP_SUMMARY'],'a',encoding='utf-8') as out: out.write('\n'.join(lines)+'\n')
+              sys.exit(0 if status=='PASS' else 1)
+          PY
