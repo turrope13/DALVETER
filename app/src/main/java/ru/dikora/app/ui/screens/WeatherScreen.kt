@@ -1124,7 +1124,7 @@ internal fun WeatherForecastPointCard(
                 } else Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     WeatherMetricBadge(R.drawable.dv_weather_metric_temperature)
                     Column(Modifier.weight(1f)) {
-                        Text("${formatNumber(temperature)} °C", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
+                        Text("${formatNumber(temperature)} °C", modifier = Modifier.fillMaxWidth(), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
                         Text("Температура", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
@@ -1143,7 +1143,7 @@ internal fun WeatherForecastPointCard(
                 point.sunriseAt?.let { add(R.drawable.dv_weather_condition_sunrise to "Восход: ${forecastTimestampLabel(it, pilotTime)}") }
                 point.sunsetAt?.let { add(R.drawable.dv_weather_condition_sunset to "Закат: ${forecastTimestampLabel(it, pilotTime)}") }
             }
-            if (known.isEmpty() && point.temperatureC == null) Text("Источник не предоставил значений для этой точки времени.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (known.isEmpty() && point.temperatureC == null) Text("Источник не предоставил значений для этой точки времени.", modifier = Modifier.fillMaxWidth(), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             else known.forEach { (icon, label) -> WeatherMetricRow(icon, label) }
         }
     }
@@ -1252,7 +1252,7 @@ internal fun WeatherTemperatureChart(points: List<ru.dikora.app.data.weather.Wea
                 Text("макс ${"%.1f".format(maxTemp)}°C", modifier = Modifier.fillMaxWidth(),
                     style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            Text("График по данным источника; пропуски не восполняются.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text("График по данным источника; пропуски не восполняются.", modifier = Modifier.fillMaxWidth(), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }

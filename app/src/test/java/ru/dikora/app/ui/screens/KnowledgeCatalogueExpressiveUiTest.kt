@@ -11,6 +11,7 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.dp
 import java.util.concurrent.atomic.AtomicInteger
+import kotlin.math.roundToInt
 import org.junit.After
 import org.junit.Assert.*
 import org.junit.Rule
@@ -77,11 +78,12 @@ class KnowledgeCatalogueExpressiveUiTest {
         // Existing identifier dialog is unmodified. Check the actual dialog, not a similarly named catalogue label.
         val dialogTitle = hasText("Определитель") and hasAnyAncestor(isDialog())
         compose.onNode(dialogTitle).assertExists()
-        val dialogBack = hasContentDescription("Назад") and hasClickAction() and hasAnyAncestor(isDialog())
+        val dialogBack = hasTestTag("knowledge-identifier-back") and hasContentDescription("Назад") and
+            hasClickAction() and hasAnyAncestor(isDialog())
         compose.onAllNodes(dialogBack).assertCountEquals(1)
-        compose.onNode(dialogBack).assertIsDisplayed().assertIsEnabled()
-            .assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp)
-            .performTouchInput { click(center) }
+        val back = compose.onNode(dialogBack)
+        assertPinnedDialogBack(back, dialogTitle)
+        back.performTouchInput { click(center) }
         // One tap only. Native Dialog window removal may complete after the click's test-idle boundary.
         // Do not retry or use system Back if the original route has actually failed to close.
         var dialogCount = 0
@@ -105,6 +107,41 @@ class KnowledgeCatalogueExpressiveUiTest {
         compose.onNodeWithText("Определитель").assertDoesNotExist()
         identifier.assertIsDisplayed().assertIsEnabled().assertHasClickAction()
         compose.runOnIdle { assertEquals(0, exits) }
+    }
+
+    private fun assertPinnedDialogBack(back: SemanticsNodeInteraction, dialogTitle: SemanticsMatcher) {
+        // These are actual MDPI bounds (confirmed in open), not artificial minimum touch expansion.
+        var displayed = false
+        var enabled = false
+        try {
+            back.assertIsDisplayed()
+            displayed = true
+            back.assertIsEnabled()
+            enabled = true
+            back.assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp)
+            val node = back.fetchSemanticsNode()
+            val full = back.getUnclippedBoundsInRoot()
+            val visible = back.getBoundsInRoot()
+            assertTrue(node.size.width >= 48 && node.size.height >= 48)
+            assertEquals((full.right - full.left).value, (visible.right - visible.left).value, 1f)
+            assertEquals((full.bottom - full.top).value, (visible.bottom - visible.top).value, 1f)
+            assertTrue((visible.right - visible.left) >= 48.dp && (visible.bottom - visible.top) >= 48.dp)
+            assertTrue(node.touchBoundsInRoot.width >= 48f && node.touchBoundsInRoot.height >= 48f)
+        } catch (failure: AssertionError) {
+            // Return only bounded geometry and booleans. Do not retry the click or dismiss by another route.
+            fun px(value: Float?): Int = if (value != null && value.isFinite()) value.roundToInt() else -1
+            val node = runCatching { back.fetchSemanticsNode() }.getOrNull()
+            val full = runCatching { back.getUnclippedBoundsInRoot() }.getOrNull()
+            val visible = runCatching { back.getBoundsInRoot() }.getOrNull()
+            val root = runCatching { compose.onNode(isDialog(), useUnmergedTree = true).fetchSemanticsNode() }.getOrNull()
+            val titleShown = runCatching { compose.onNode(dialogTitle).assertIsDisplayed(); true }.getOrDefault(false)
+            throw AssertionError("KNOWLEDGE_BACK_DIAG displayed=$displayed enabled=$enabled titleDisplayed=$titleShown " +
+                "layoutWidth=${node?.size?.width ?: -1} layoutHeight=${node?.size?.height ?: -1} " +
+                "visibleWidth=${px(visible?.let { (it.right - it.left).value })} visibleHeight=${px(visible?.let { (it.bottom - it.top).value })} " +
+                "fullLeft=${px(full?.left?.value)} fullTop=${px(full?.top?.value)} fullWidth=${px(full?.let { (it.right - it.left).value })} fullHeight=${px(full?.let { (it.bottom - it.top).value })} " +
+                "touchWidth=${px(node?.touchBoundsInRoot?.width)} touchHeight=${px(node?.touchBoundsInRoot?.height)} " +
+                "dialogWidth=${root?.size?.width ?: -1} dialogHeight=${root?.size?.height ?: -1}", failure)
+        }
     }
 
     private fun open(width: Int, font: Float, dark: Boolean, appearance: AppearanceSettings) {

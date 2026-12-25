@@ -19,6 +19,10 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
@@ -41,13 +45,35 @@ internal fun KnowledgeIdentifierDialog(
     val candidates = rememberKnowledgeIdentifierCandidates(entries, submitted, category, region)
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-            LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                item {
-                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    IconButton(onClick = onDismiss) { DalveterAssetIcon(R.drawable.dv_action_back, contentDescription = "Назад") }
-                    Text("Определитель", modifier = Modifier.weight(1f), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                    TextButton(onClick = { observations = ""; submitted = ""; category = null }) { Text("Сбросить") }
+            Column(Modifier.fillMaxSize()) {
+                // The only Back action stays at the top even when the query/results scroll.
+                // At accessibility text sizes the title and reset no longer compete with it.
+                BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp)) {
+                    val stacked = LocalDensity.current.fontScale >= 1.3f || maxWidth < 300.dp
+                    val reset: @Composable (Modifier) -> Unit = { actionModifier ->
+                        TextButton(onClick = { observations = ""; submitted = ""; category = null },
+                            modifier = actionModifier.heightIn(min = DikoraTokens.touchTarget)) { Text("Сбросить") }
+                    }
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = if (stacked) Alignment.Top else Alignment.CenterVertically) {
+                        IconButton(onClick = onDismiss,
+                            modifier = Modifier.size(DikoraTokens.touchTarget).testTag("knowledge-identifier-back")) {
+                            DalveterAssetIcon(R.drawable.dv_action_back, contentDescription = "Назад", modifier = Modifier.size(24.dp))
+                        }
+                        if (stacked) {
+                            Column(Modifier.weight(1f).padding(start = 4.dp)) {
+                                Text("Определитель", modifier = Modifier.fillMaxWidth().semantics { heading() },
+                                    style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                                reset(Modifier.align(Alignment.End))
+                            }
+                        } else {
+                            Text("Определитель", modifier = Modifier.weight(1f).semantics { heading() },
+                                style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                            reset(Modifier)
+                        }
+                    }
                 }
+                LazyColumn(Modifier.weight(1f).fillMaxWidth(), contentPadding = PaddingValues(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                item {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     OutlinedButton(onClick = {}, enabled = false, modifier = Modifier.weight(1f)) { Icon(Icons.Rounded.PhotoCamera, null); Spacer(Modifier.width(4.dp)); Text("По фото") }
                     Button(onClick = {}, modifier = Modifier.weight(1f), enabled = false,
@@ -116,6 +142,7 @@ internal fun KnowledgeIdentifierDialog(
                             }
                         }
                     }
+                }
                 }
             }
         }
