@@ -93,13 +93,18 @@ class AppearanceCompactAccessibilityUiTest {
         val full = target.getUnclippedBoundsInRoot()
         val touchHeight = with(density) { node.touchBoundsInRoot.height.toDp() }
         val touchWidth = with(density) { node.touchBoundsInRoot.width.toDp() }
-        val diagnostic = "$label fontScale=${density.fontScale} fullDp=${full.width.value}x${full.height.value} visibleDp=${visible.width.value}x${visible.height.value} touchDp=${touchWidth.value}x${touchHeight.value}"
+        // DpRect exposes edges; derive measured dimensions without depending on newer convenience properties.
+        val fullWidth = full.right - full.left
+        val fullHeight = full.bottom - full.top
+        val visibleWidth = visible.right - visible.left
+        val visibleHeight = visible.bottom - visible.top
+        val diagnostic = "$label fontScale=${density.fontScale} fullDp=${fullWidth.value}x${fullHeight.value} visibleDp=${visibleWidth.value}x${visibleHeight.value} touchDp=${touchWidth.value}x${touchHeight.value}"
         println("APPEARANCE_COMPACT_TARGET $diagnostic")
         assertEquals(diagnostic, 2f, density.fontScale, 0f)
         target.assertIsDisplayed()
         target.assertHeightIsAtLeast(48.dp)
         target.assertWidthIsAtLeast(48.dp)
-        assertTrue(diagnostic, visible.height >= 48.dp && visible.width >= 48.dp)
+        assertTrue(diagnostic, visibleHeight >= 48.dp && visibleWidth >= 48.dp)
         assertTrue(diagnostic, touchHeight >= 48.dp && touchWidth >= 48.dp)
     }
 
