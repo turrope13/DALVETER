@@ -27,6 +27,9 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Home
+import androidx.compose.material.icons.rounded.Build
+import androidx.compose.material.icons.rounded.Explore
+import androidx.compose.material.icons.rounded.MoreHoriz
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.automirrored.rounded.MenuBook
 import androidx.compose.material.icons.rounded.Person
@@ -141,6 +144,9 @@ import ru.dikora.app.ui.screens.GearScreen
 import ru.dikora.app.ui.screens.FeatureCatalogScreen
 import ru.dikora.app.ui.screens.JournalScreen
 import ru.dikora.app.ui.screens.HomeScreen
+import ru.dikora.app.ui.screens.OutingHubScreen
+import ru.dikora.app.ui.screens.ToolsHubScreen
+import ru.dikora.app.ui.screens.MoreHubScreen
 import ru.dikora.app.ui.screens.PlacesScreen
 import ru.dikora.app.ui.screens.ProfileScreen
 import ru.dikora.app.ui.screens.PlannerScreen
@@ -162,6 +168,7 @@ import ru.dikora.app.ui.screens.BackupCenterScreen
 import ru.dikora.app.ui.screens.OfflineCenterScreen
 import ru.dikora.app.ui.components.LocalExportCoordinatorHost
 import ru.dikora.app.ui.theme.DikoraTheme
+import ru.dikora.app.ui.theme.DikoraLegacyMapTheme
 import ru.dikora.app.ui.theme.DikoraPalette
 import ru.dikora.app.ui.theme.DikoraTokens
 
@@ -169,7 +176,11 @@ enum class AppTab(val title: String, val icon: ImageVector) {
     HOME("Главная", Icons.Rounded.Home),
     DIARY("Дневник", Icons.AutoMirrored.Rounded.MenuBook),
     PLACES("Карта", Icons.Rounded.Place),
-    PROFILE("Профиль", Icons.Rounded.Person)
+    PROFILE("Профиль", Icons.Rounded.Person),
+    // Append hub IDs: DIARY and PROFILE remain real, restorable contextual destinations.
+    OUTING("Выезд", Icons.Rounded.Explore),
+    TOOLS("Инструменты", Icons.Rounded.Build),
+    MORE("Ещё", Icons.Rounded.MoreHoriz)
 }
 
 private val rootTabHistoryPolicy = TabHistoryPolicy(AppTab.entries.map { it.name }.toSet(), AppTab.HOME.name)
@@ -1004,6 +1015,65 @@ private fun MainShell(
             ControlCenterModule.INTELLIGENCE -> { aiLaunchContext = AiLaunchContext(); pendingAiQuestion = null; showAi = true }
         }
     }
+    // Hub actions enter the existing screens; only transient launch selections are reset.
+    fun openHubDiary(create: Boolean) {
+        journalDestinationId = null
+        placeLaunchForJournal = null
+        plannerLaunch = null
+        journalStartRequest = if (create) journalStartRequest + 1 else 0
+        selectTabFromShell(AppTab.DIARY)
+    }
+    fun openHubPlanner(create: Boolean) {
+        pendingPlannerPlanId = null
+        pendingPlannerKitId = null
+        pendingPlannerSection = PlannerWorkspaceSection.ALL
+        plannerCreateRequest = if (create) plannerCreateRequest + 1 else 0
+        showPlanner = true
+    }
+    fun openHubGear() {
+        returnToPlannerAfterGear = false
+        pendingGearItemId = null
+        pendingAiGearKitId = null
+        gearCreateRequest = 0
+        showGear = true
+    }
+    fun openHubKnowledge() {
+        returnToPlannerAfterKnowledge = false
+        pendingSearchKnowledgeArticleId = null
+        pendingAiKnowledgeArticleId = null
+        showKnowledge = true
+    }
+    fun openHubSafety() {
+        returnToPlannerAfterSafety = false
+        pendingSafetyPlanId = null
+        pendingSafetyPlanDraft = null
+        pendingSafetyOpenChecklists = false
+        pendingPlannerSafetyLinkPlanId = null
+        showSafety = true
+    }
+    fun openHubWeather() {
+        returnToPlannerAfterWeather = false
+        pendingWeatherOutingId = null
+        pendingWeatherMapPlaceId = null
+        pendingWeatherPlanId = null
+        pendingAiWeatherObservationId = null
+        pendingWeatherForecastLocationId = null
+        showWeather = true
+    }
+    fun openHubFieldMode() {
+        launchFieldMode(null, null, null, FieldModeOrigin.SHELL)
+    }
+    fun openHubPlaces() {
+        pendingPlaceId = null
+        placeCreateRequest = 0
+        selectTabFromShell(AppTab.PLACES)
+    }
+    fun openHubCommunity() {
+        pendingCommunityOutingId = null
+        pendingCommunityDraftId = null
+        pendingCommunityProfile = false
+        showCommunity = true
+    }
     val hasOverlayOpen = showBackupCenter || showControlCenter || returnToControlCenter || showOfflineCenter || returnToOfflineCenter || showFieldMode || returnToFieldAfterModule || showAi || showGear || showPlanner || showKnowledge || showSafety || showWeather || showCommunity || showFeatureCatalog || showGlobalSearch || returnToGlobalSearchFromJournal || returnToGlobalSearchFromPlace
     BackHandler(enabled = hasOverlayOpen || hasTabHistory || selectedTab != AppTab.HOME) {
         if (showBackupCenter) {
@@ -1129,22 +1199,8 @@ private fun MainShell(
                 !returnToGlobalSearchFromJournal && !returnToGlobalSearchFromPlace &&
                 (!showKnowledge || !contextualKnowledge)) {
                 ru.dikora.app.ui.theme.DikoraBottomNavigation(
-                    selectedTab = selectedTab,
-                    knowledgeSelected = showKnowledge && !showAi,
-                    aiSelected = showAi,
-                    onOpenPlanner = {
-                        returnToKnowledgeAfterAiTab = false
-                        showAi = false
-                        aiLaunchContext = AiLaunchContext()
-                        pendingAiQuestion = null
-                        showKnowledge = false
-                        pendingSearchKnowledgeArticleId = null
-                        pendingAiKnowledgeArticleId = null
-                        returnToPlannerAfterKnowledge = false
-                        pendingPlannerPlanId = null
-                        pendingPlannerSection = PlannerWorkspaceSection.ALL
-                        showPlanner = true
-                    },
+                    // Project standalone tool overlays onto their hub without altering root history.
+                    selectedTab = if (showKnowledge || showAi) AppTab.TOOLS else selectedTab,
                     onSelectTab = { tab ->
                         returnToKnowledgeAfterAiTab = false
                         showAi = false
@@ -1156,18 +1212,6 @@ private fun MainShell(
                             pendingAiKnowledgeArticleId = null
                         }
                         selectTabFromShell(tab)
-                    },
-                    onOpenKnowledge = {
-                        returnToKnowledgeAfterAiTab = false
-                        showAi = false
-                        aiLaunchContext = AiLaunchContext()
-                        pendingAiQuestion = null
-                        if (!showKnowledge) {
-                            returnToPlannerAfterKnowledge = false
-                            pendingSearchKnowledgeArticleId = null
-                            pendingAiKnowledgeArticleId = null
-                            showKnowledge = true
-                        }
                     }
                 )
             }
@@ -1754,6 +1798,37 @@ private fun MainShell(
                     onOpenSearch = { query -> openGlobalSearch(query) },
                     onOpenOfflineCenter = ::openOfflineCenter
                 )
+                AppTab.OUTING -> OutingHubScreen(
+                    onOpenDiary = { openHubDiary(create = false) },
+                    onCreateOuting = { openHubDiary(create = true) },
+                    onOpenPlanner = { openHubPlanner(create = false) },
+                    onCreatePlan = { openHubPlanner(create = true) },
+                    onOpenFieldMode = ::openHubFieldMode,
+                    onOpenGear = ::openHubGear,
+                    onOpenSafety = ::openHubSafety,
+                    onOpenWeather = ::openHubWeather
+                )
+                AppTab.TOOLS -> ToolsHubScreen(
+                    onOpenCatalog = { showFeatureCatalog = true },
+                    onOpenKnowledge = ::openHubKnowledge,
+                    onOpenAi = ::launchAiFromCurrentScreen,
+                    onOpenGear = ::openHubGear,
+                    onOpenSafety = ::openHubSafety,
+                    onOpenWeather = ::openHubWeather,
+                    onOpenOfflineCenter = ::openOfflineCenter,
+                    onOpenFieldMode = ::openHubFieldMode,
+                    onOpenPlaces = ::openHubPlaces
+                )
+                AppTab.MORE -> MoreHubScreen(
+                    onOpenProfile = { selectTabFromShell(AppTab.PROFILE) },
+                    onOpenSearch = { openGlobalSearch() },
+                    onOpenCommunity = ::openHubCommunity,
+                    onOpenControlCenter = ::openControlCenter,
+                    onOpenOfflineCenter = ::openOfflineCenter,
+                    onOpenBackupCenter = { showBackupCenter = true },
+                    onOpenCatalog = { showFeatureCatalog = true },
+                    onOpenKnowledge = ::openHubKnowledge
+                )
                 AppTab.DIARY -> JournalScreen(
                     repository = journalRepository,
                     gearRepository = gearRepository,
@@ -1785,28 +1860,32 @@ private fun MainShell(
                         if (returnToGlobalSearchFromJournal) returnToGlobalSearch()
                     }
                 )
-                AppTab.PLACES -> PlacesScreen(
-                    repository = placeRepository,
-                    homeRegionId = homeRegionId,
-                    historySource = placeVisitHistorySource,
-                    placeVisitStore = placeVisitStore,
-                    onOpenOuting = ::openJournalOuting,
-                    onCreateOutingAtPlace = { placeId ->
-                        placeLaunchForJournal = placeId
-                        journalStartRequest++
-                        onSelectTab(AppTab.DIARY)
-                    },
-                    initialPlaceId = pendingPlaceId,
-                    onInitialPlaceConsumed = { pendingPlaceId = null },
-                    initialCreateRequest = placeCreateRequest,
-                    onInitialCreateConsumed = { placeCreateRequest = 0 },
-                    onOpenWeather = { placeId -> pendingWeatherMapPlaceId = placeId; pendingWeatherOutingId = null; pendingWeatherPlanId = null; showWeather = true },
-                    onOpenFieldMode = { placeId, outingId -> launchFieldMode(null, outingId, placeId, FieldModeOrigin.PLACES) },
-                    onInitialPlaceBack = {
-                        pendingPlaceId = null
-                        if (returnToGlobalSearchFromPlace) returnToGlobalSearch()
+                AppTab.PLACES -> DikoraLegacyMapTheme(darkTheme = darkTheme) {
+                    Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+                        PlacesScreen(
+                            repository = placeRepository,
+                            homeRegionId = homeRegionId,
+                            historySource = placeVisitHistorySource,
+                            placeVisitStore = placeVisitStore,
+                            onOpenOuting = ::openJournalOuting,
+                            onCreateOutingAtPlace = { placeId ->
+                                placeLaunchForJournal = placeId
+                                journalStartRequest++
+                                onSelectTab(AppTab.DIARY)
+                            },
+                            initialPlaceId = pendingPlaceId,
+                            onInitialPlaceConsumed = { pendingPlaceId = null },
+                            initialCreateRequest = placeCreateRequest,
+                            onInitialCreateConsumed = { placeCreateRequest = 0 },
+                            onOpenWeather = { placeId -> pendingWeatherMapPlaceId = placeId; pendingWeatherOutingId = null; pendingWeatherPlanId = null; showWeather = true },
+                            onOpenFieldMode = { placeId, outingId -> launchFieldMode(null, outingId, placeId, FieldModeOrigin.PLACES) },
+                            onInitialPlaceBack = {
+                                pendingPlaceId = null
+                                if (returnToGlobalSearchFromPlace) returnToGlobalSearch()
+                            }
+                        )
                     }
-                )
+                }
                 AppTab.PROFILE -> ProfileScreen(
                     darkTheme,
                     onDarkThemeChange,

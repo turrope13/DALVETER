@@ -137,8 +137,11 @@ class AppProductFlowsUiTest {
         assertNotNull(activity)
         assertFalse(activity.isFinishing)
 
-        // Verify tabs enumeration and titles
-        assertEquals(4, AppTab.entries.size)
+        // Preserve the saved/internal root IDs while adding the three visible hub destinations.
+        assertEquals(listOf("HOME", "DIARY", "PLACES", "PROFILE", "OUTING", "TOOLS", "MORE"),
+            AppTab.entries.map { it.name })
+        assertEquals(listOf("Главная", "Карта", "Выезд", "Инструменты", "Ещё"),
+            listOf(AppTab.HOME, AppTab.PLACES, AppTab.OUTING, AppTab.TOOLS, AppTab.MORE).map { it.title })
         assertEquals("Главная", AppTab.HOME.title)
         assertEquals("Дневник", AppTab.DIARY.title)
         assertEquals("Карта", AppTab.PLACES.title)

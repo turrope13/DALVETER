@@ -28,10 +28,10 @@ class MapSettlementSearchNavigationTest {
         store.hasCompletedWelcome = true
         try {
             compose.setContent { DikoraApp() }
-            // The closed drawer still composes tabs; only the bottom bar has a Profile sibling.
+            // The closed drawer still composes tabs; only the bottom bar has a More sibling.
             fun bottomTab(name: String) = SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Tab) and
                 (hasText(name) or hasContentDescription(name)) and
-                hasAnySibling(hasText("Профиль") or hasContentDescription("Профиль"))
+                hasAnySibling(hasText("Ещё") or hasContentDescription("Ещё"))
             await("home navigation", bottomTab("Главная")).assertIsSelected()
             val map = compose.onNode(bottomTab("Карта"))
             map.assertIsNotSelected().assertIsDisplayed().performTouchInput { click() }

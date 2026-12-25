@@ -68,7 +68,6 @@ class HomeOfflineShortcutAccessibilityTest {
                 node.config.getOrNull(SemanticsProperties.TestTag)?.startsWith("home-journal-") == true
             } and hasScrollAction()
             compose.waitUntil(15_000) { compose.onAllNodes(homeList).fetchSemanticsNodes().size == 1 }
-            val list = compose.onNode(homeList)
             val tab = SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Tab)
             val homeTab = tab and hasContentDescription("Главная")
             val mapTab = tab and hasContentDescription("Карта")
@@ -77,6 +76,11 @@ class HomeOfflineShortcutAccessibilityTest {
                 compose.onNode(mapTab).assertIsNotSelected()
             }
             assertHomeTabSelected()
+            compose.onNode(hasContentDescription("Уведомления и обзор") and hasClickAction())
+                .assertIsDisplayed().performClick()
+            val detailed = hasTestTag("home-detailed-overview") and hasScrollAction()
+            compose.waitUntil(15_000) { compose.onAllNodes(detailed).fetchSemanticsNodes().size == 1 }
+            val list = compose.onNode(detailed)
             val tools = hasTestTag("home-all-tools") and hasClickAction()
             list.performScrollToNode(tools and hasText("Все инструменты"))
             compose.onNode(tools and hasText("Все инструменты")).assertIsDisplayed()
@@ -136,6 +140,16 @@ class HomeOfflineShortcutAccessibilityTest {
             compose.onNode(mapTab).assertDoesNotExist()
             val back = hasContentDescription("Назад") and hasClickAction()
             compose.onNode(back).performSemanticsAction(SemanticsActions.OnClick)
+            compose.waitUntil(15_000) {
+                compose.onAllNodes(homeList).fetchSemanticsNodes().size == 1 ||
+                    compose.onAllNodes(detailed).fetchSemanticsNodes().size == 1
+            }
+            // Back may restore the detailed Home context from which Offline Center was opened.
+            // If so, its own Back returns to the new three-block Home.
+            if (compose.onAllNodes(detailed).fetchSemanticsNodes().size == 1) {
+                list.performScrollToIndex(0)
+                compose.onNode(hasContentDescription("Назад") and hasClickAction()).performClick()
+            }
             compose.waitUntil(15_000) { compose.onAllNodes(homeList).fetchSemanticsNodes().size == 1 }
             compose.onNode(offlineHeading).assertDoesNotExist()
             assertHomeTabSelected()

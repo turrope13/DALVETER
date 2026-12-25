@@ -6,6 +6,7 @@ import ru.dikora.app.ui.theme.DikoraNatureMark
 import ru.dikora.app.ui.theme.DikoraTokens
 import ru.dikora.app.ui.theme.DikoraPalette
 import ru.dikora.app.ui.theme.DikoraPrimaryButton
+import ru.dikora.app.ui.theme.DikoraSecondaryButton
 import ru.dikora.app.ui.theme.DikoraCard
 import ru.dikora.app.ui.theme.DikoraClickableCard
 import ru.dikora.app.data.core.SmartTaskKind
@@ -520,10 +521,11 @@ fun HomeScreen(
     val homeScrollState = rememberLazyListState()
     val overviewScrollState = rememberLazyListState()
     routeMode?.let { create -> RouteStudioDialog(places, startNew = create) { routeMode = null } }
-    if (overviewOpen) {
-        androidx.activity.compose.BackHandler { overviewOpen = false }
-        LazyColumn(Modifier.fillMaxSize(), state = overviewScrollState, contentPadding = androidx.compose.foundation.layout.PaddingValues(12.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    androidx.activity.compose.BackHandler(enabled = overviewOpen) { overviewOpen = false }
+    LaunchedEffect(overviewOpen) {
+        if (overviewOpen) overviewScrollState.scrollToItem(0)
+    }
+    val overviewItems: androidx.compose.foundation.lazy.LazyListScope.() -> Unit = {
             item {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     IconButton(onClick = { overviewOpen = false }) {
@@ -613,8 +615,6 @@ fun HomeScreen(
                 HomeReferenceMini("Офлайн-режим", "Доступно модулей: ${workspaceHealth.readyCount} из ${WorkspaceModule.entries.size}. Проверить карты и ресурсы",
                     Icons.Rounded.CloudOff, { overviewOpen = false; onOpenOfflineCenter() }, Modifier.fillMaxWidth())
             }
-        }
-        return
     }
     androidx.activity.compose.BackHandler(enabled = drawer.isOpen) {
         drawerScope.launch { drawer.close() }
@@ -689,13 +689,20 @@ fun HomeScreen(
         }
     ) {
     LazyColumn(
-        modifier = Modifier.fillMaxSize().testTag("home-journal-${outingMode.name}"),
-        state = homeScrollState,
-        contentPadding = androidx.compose.foundation.layout.PaddingValues(
-            start = 10.dp, end = 10.dp, top = 0.dp, bottom = 20.dp
+        modifier = Modifier.fillMaxSize().testTag(
+            if (overviewOpen) "home-detailed-overview" else "home-journal-${outingMode.name}"
         ),
-        verticalArrangement = Arrangement.spacedBy(10.dp)
+        state = if (overviewOpen) overviewScrollState else homeScrollState,
+        contentPadding = if (overviewOpen) {
+            androidx.compose.foundation.layout.PaddingValues(start = 12.dp, end = 12.dp, bottom = 20.dp)
+        } else {
+            // At 390dp the three cards have a 354dp width, with equal 18dp gutters.
+            androidx.compose.foundation.layout.PaddingValues(start = 18.dp, end = 18.dp, bottom = 14.dp)
+        },
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(if (overviewOpen) 10.dp else 14.dp)
     ) {
+        if (!overviewOpen) {
         item(key = "home-header") {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 IconButton(onClick = { drawerScope.launch { drawer.open() } }, modifier = Modifier.size(48.dp)) {
@@ -709,6 +716,164 @@ fun HomeScreen(
                 }
             }
         }
+        item(key = "home-dashboard-weather") {
+            val weather = weatherResult as? WeatherLoadResult.Success
+            val preview = remember(weather, now) {
+                weather?.let { ru.dikora.app.data.weather.selectHomeWeatherPreview(it, now) }
+            }
+            val forecast = preview?.forecast
+            val observation = preview?.observation
+            val temperature = preview?.forecastPoint?.temperatureC ?: observation?.temperatureC
+            val wind = (preview?.forecastPoint?.windSpeedMps ?: observation?.windSpeedMps)
+                ?.takeIf { it.isFinite() && it in 0.0..150.0 }
+            val detail = when {
+                forecast != null -> "Сохранённый прогноз ${if (preview?.isUpcoming == true) "на" else "за"} ${formatHomeDate(preview?.forecastPoint?.time ?: forecast.fetchedAt)} · ${preview?.locationName.orEmpty()}"
+                observation != null -> "Наблюдение · ${formatHomeObservationDate(observation.observedAt)} · ${observation.locationName.ifBlank { "Место не указано" }}"
+                weatherResult == null -> "Загружаем локальные данные"
+                weatherResult is WeatherLoadResult.Failure -> "Локальные данные недоступны"
+                weatherIssues || preview?.gap == WeatherPreviewGap.INVALID_CACHE -> "Проверьте сохранённые данные"
+                preview?.gap == WeatherPreviewGap.STALE -> "Сохранённый прогноз устарел"
+                preview?.gap == WeatherPreviewGap.NO_TEMPERATURE -> "Нет подходящих данных о температуре"
+                else -> "Нет сохранённых данных"
+            }
+            HomeDashboardBlock(
+                tag = "weather",
+                title = "Погода",
+                iconRes = R.drawable.dv_rework_cloud_rain,
+                actionLabel = "Подробнее о погоде",
+                onAction = onOpenWeather,
+            ) {
+                if (temperature != null) {
+                    Text("${formatHomeNumber(temperature)} °C", style = MaterialTheme.typography.headlineMedium,
+                        fontWeight = FontWeight.Bold)
+                    Text(detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    wind?.let {
+                        Text("Ветер: ${formatHomeNumber(it)} м/с", style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    if (weatherIssues) Text("Часть сохранённых данных требует проверки",
+                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+                } else {
+                    Text(detail, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
+                    Text("Прогноз и журнал наблюдений", style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+        }
+        item(key = "home-dashboard-outing") {
+            val active = openOuting.takeIf { outingMode == HomeOutingMode.RESUME }
+            val description = when (outingMode) {
+                HomeOutingMode.LOADING -> "Проверяем локальный дневник"
+                HomeOutingMode.REVIEW -> if (activeOutingIds.size > 1) "Несколько незавершённых выездов. Проверьте дневник."
+                    else "Состояние дневника не подтверждено"
+                HomeOutingMode.RESUME -> active?.let {
+                    "${if (it.status == OutingStatus.PAUSED) "На паузе" else "Активный выезд"} · ${it.title}"
+                } ?: "Проверьте текущий выезд в дневнике"
+                HomeOutingMode.CREATE -> "Подготовка, планирование и запись"
+            }
+            HomeDashboardBlock(
+                tag = "outing",
+                title = "Выезд",
+                iconRes = R.drawable.dv_rework_backpack,
+                actionLabel = when (outingMode) {
+                    HomeOutingMode.LOADING -> "Загрузка"
+                    HomeOutingMode.REVIEW -> "Открыть дневник"
+                    HomeOutingMode.RESUME -> "Продолжить выезд"
+                    HomeOutingMode.CREATE -> "Начать выезд"
+                },
+                primary = true,
+                actionEnabled = outingMode != HomeOutingMode.LOADING,
+                onAction = {
+                    when (outingMode) {
+                        HomeOutingMode.LOADING -> Unit
+                        HomeOutingMode.REVIEW -> onNavigate(AppTab.DIARY)
+                        HomeOutingMode.RESUME -> if (active != null) {
+                            if (fieldPlanId != null) onOpenFieldMode(fieldPlanId, active.id)
+                            else onOpenOuting(active.id)
+                        } else onNavigate(AppTab.DIARY)
+                        HomeOutingMode.CREATE -> onCreateOuting()
+                    }
+                },
+            ) {
+                Text(description, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                // Never hide the verified urgent safety warning behind the detail feed.
+                val safetyReasons = urgentHomePriorities.mapNotNull { priority ->
+                    when (priority.action) {
+                        HomeAction.CHECK_RETURN -> "Контрольное время наступило: ${priority.count}"
+                        HomeAction.CHECK_RETURN_APPROACHING -> "Приближается контрольное время: ${priority.count}"
+                        HomeAction.CHECK_RETURN_TIME_MISSING -> "Нет контрольного времени: ${priority.count}"
+                        HomeAction.CHECK_SAFETY_SOURCE -> "Данные безопасности требуют проверки"
+                        else -> null
+                    }
+                }
+                if (safetyReasons.isNotEmpty()) {
+                    Surface(
+                        onClick = onOpenSafety,
+                        modifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.touchTarget).testTag("home-outing-safety"),
+                        shape = DikoraTokens.controlRadius,
+                        color = MaterialTheme.colorScheme.errorContainer,
+                        contentColor = MaterialTheme.colorScheme.onErrorContainer,
+                    ) {
+                        Row(Modifier.padding(10.dp), verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Icon(Icons.Rounded.Security, contentDescription = null, modifier = Modifier.size(22.dp))
+                            Text(safetyReasons.joinToString(" · "), modifier = Modifier.weight(1f),
+                                style = MaterialTheme.typography.bodySmall)
+                        }
+                    }
+                }
+                if (journalUnavailable) {
+                    TextButton(onClick = { journalRetry++ }, modifier = Modifier.fillMaxWidth()
+                        .heightIn(min = DikoraTokens.touchTarget).testTag("home-outing-retry")) {
+                        Text("Повторить загрузку дневника")
+                    }
+                }
+                androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
+                    val fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
+                    val horizontal = dikoraTileColumns(maxWidth.value, fontScale, 3, 92f, 4f) == 3 && fontScale < 1.3f
+                    val plan: () -> Unit = { onOpenPlannerSection(PlannerWorkspaceSection.ALL) }
+                    val diary: () -> Unit = { onNavigate(AppTab.DIARY) }
+                    if (horizontal) {
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                            HomeDashboardShortcut("План", "plan", R.drawable.dv_rework_checklist, plan, Modifier.weight(1f), stacked = false)
+                            HomeDashboardShortcut("Снаряжение", "gear", R.drawable.dv_rework_backpack, onOpenGear, Modifier.weight(1f), stacked = false)
+                            HomeDashboardShortcut("Дневник", "diary", R.drawable.dv_rework_book, diary, Modifier.weight(1f), stacked = false)
+                        }
+                    } else {
+                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            HomeDashboardShortcut("План", "plan", R.drawable.dv_rework_checklist, plan, Modifier.fillMaxWidth(), stacked = true)
+                            HomeDashboardShortcut("Снаряжение", "gear", R.drawable.dv_rework_backpack, onOpenGear, Modifier.fillMaxWidth(), stacked = true)
+                            HomeDashboardShortcut("Дневник", "diary", R.drawable.dv_rework_book, diary, Modifier.fillMaxWidth(), stacked = true)
+                        }
+                    }
+                }
+            }
+        }
+        item(key = "home-dashboard-community") {
+            val detail = when {
+                communityResult == null -> "Загружаем локальные материалы"
+                communityResult is CommunityLoadResult.Failure -> "Локальные данные недоступны"
+                communityReview.hasIssues -> "Локальные материалы требуют проверки"
+                communityDrafts.isEmpty() -> "Нет локальных черновиков"
+                else -> "Черновики и подготовленные материалы: ${communityDrafts.size}"
+            }
+            HomeDashboardBlock(
+                tag = "community",
+                title = "Сообщество",
+                iconRes = R.drawable.dv_rework_profile,
+                actionLabel = "Открыть сообщество",
+                onAction = onOpenCommunity,
+            ) {
+                Text("Мои материалы", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                Text(detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("Сетевые функции пока не подключены", style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
+        } else {
+        // The three-card dashboard is deliberately brief. Keep the previous
+        // operational content accessible in the existing overview, not deleted.
+        overviewItems.invoke(this)
         item(key = "home-status") {
             val context = LocalContext.current
             val geoStatus = remember(context) { resolveHomeGeoStatus(context) }
@@ -807,7 +972,7 @@ fun HomeScreen(
         item(key = "home-personal-overview") {
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 SectionHeader(title = "Мой обзор", actionText = "Подробнее",
-                    onActionClick = { overviewOpen = true })
+                    onActionClick = { drawerScope.launch { overviewScrollState.scrollToItem(0) } })
                 val (outingTitle, outingDetail) = when (outingMode) {
                     HomeOutingMode.LOADING -> "Проверяем выезды" to "Ожидаем чтения локального дневника"
                     HomeOutingMode.REVIEW -> "Проверить дневник" to "Состояние выездов требует проверки"
@@ -1325,8 +1490,94 @@ fun HomeScreen(
             }
             Spacer(Modifier.height(DikoraTokens.pageGutter))
         }
-
+        }
     }
+    }
+}
+
+/** Equal-size card family at normal content lengths; never force a fixed height
+ * that clips a long label, an urgent warning, or Android's large-text settings. */
+@Composable
+private fun HomeDashboardBlock(
+    tag: String,
+    title: String,
+    iconRes: Int,
+    actionLabel: String,
+    onAction: () -> Unit,
+    primary: Boolean = false,
+    actionEnabled: Boolean = true,
+    body: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit,
+) {
+    Card(
+        modifier = Modifier.widthIn(max = 600.dp).fillMaxWidth().testTag("home-block-$tag"),
+        shape = DikoraTokens.cardRadiusLarge,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+    ) {
+        Column(
+            modifier = Modifier.fillMaxWidth().heightIn(min = 212.dp).padding(14.dp),
+            verticalArrangement = Arrangement.SpaceBetween,
+        ) {
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Surface(shape = DikoraTokens.controlRadius, color = MaterialTheme.colorScheme.primaryContainer) {
+                        Box(Modifier.size(36.dp), contentAlignment = Alignment.Center) {
+                            Icon(androidx.compose.ui.res.painterResource(iconRes), contentDescription = null, modifier = Modifier.size(22.dp),
+                                tint = MaterialTheme.colorScheme.onPrimaryContainer)
+                        }
+                    }
+                    Text(title, modifier = Modifier.weight(1f).semantics { heading() },
+                        style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                }
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp), content = body)
+            }
+            val actionModifier = Modifier.fillMaxWidth().padding(top = 8.dp)
+                .heightIn(min = DikoraTokens.touchTarget).testTag("home-cta-$tag")
+            val label: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit = {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(actionLabel, modifier = Modifier.weight(1f), textAlign = TextAlign.Center)
+                    Icon(Icons.AutoMirrored.Rounded.ArrowForward, contentDescription = null, modifier = Modifier.size(18.dp))
+                }
+            }
+            if (primary) DikoraPrimaryButton(onClick = onAction, modifier = actionModifier,
+                enabled = actionEnabled, content = label)
+            else DikoraSecondaryButton(onClick = onAction, modifier = actionModifier,
+                enabled = actionEnabled, content = label)
+        }
+    }
+}
+
+@Composable
+private fun HomeDashboardShortcut(
+    label: String,
+    tag: String,
+    iconRes: Int,
+    onClick: () -> Unit,
+    modifier: Modifier,
+    stacked: Boolean,
+) {
+    Surface(
+        onClick = onClick,
+        modifier = modifier.heightIn(min = DikoraTokens.touchTarget).testTag("home-outing-shortcut-$tag"),
+        shape = DikoraTokens.controlRadius,
+        color = MaterialTheme.colorScheme.surfaceVariant,
+        contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+    ) {
+        if (stacked) {
+            Row(Modifier.fillMaxWidth().padding(10.dp), verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Icon(androidx.compose.ui.res.painterResource(iconRes), contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(22.dp))
+                Text(label, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+            }
+        } else {
+            Column(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 5.dp),
+                horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Icon(androidx.compose.ui.res.painterResource(iconRes), contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
+                Text(label, style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center)
+            }
+        }
     }
 }
 

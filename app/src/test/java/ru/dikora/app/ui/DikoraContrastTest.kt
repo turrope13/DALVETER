@@ -6,6 +6,8 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import ru.dikora.app.ui.theme.DarkColors
 import ru.dikora.app.ui.theme.LightColors
+import ru.dikora.app.ui.theme.LegacyMapLightColors
+import ru.dikora.app.ui.theme.LegacyMapDarkColors
 
 /**
  * §12 (ЭТАП018) visual premium: WCAG 2.1 contrast of the *actual* colorScheme
@@ -19,6 +21,17 @@ class DikoraContrastTest {
 
     @Test fun lightTextPairsMeetWcagAa() = checkPairs("light", LightColors)
     @Test fun darkTextPairsMeetWcagAa() = checkPairs("dark", DarkColors)
+    @Test fun legacyMapLightTextPairsRemainAccessible() = checkPairs("legacy-map-light", LegacyMapLightColors)
+    @Test fun legacyMapDarkTextPairsRemainAccessible() = checkPairs("legacy-map-dark", LegacyMapDarkColors)
+
+    @Test fun navigationUsesAccessibleActualPairs() {
+        for ((mode, scheme) in listOf("light" to LightColors, "dark" to DarkColors)) {
+            // New bottom surface and labels/inactive icons use these exact roles.
+            assertRatio("$mode navigation selected label", scheme.primary, scheme.surface, 4.5)
+            assertRatio("$mode navigation inactive label/icon", scheme.onSurfaceVariant, scheme.surface, 4.5)
+            assertRatio("$mode navigation selected icon", scheme.onPrimaryContainer, scheme.primaryContainer, 3.0)
+        }
+    }
 
     private fun checkPairs(mode: String, scheme: ColorScheme) {
         // Body text pairs (AA 4.5:1)

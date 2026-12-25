@@ -126,14 +126,21 @@ class HomeMeasuredGeometryTest {
                 val headerGap = minGap(menu, overview) ?: error("Header controls did not share a row")
                 assertFalse("Header controls overlap", overlap)
                 val first = firstViewportDiagnostics()
-                if (frame == frames.first()) assertHomeToolDisclosure(list)
-                val query = auditCard(list, "Поиск по приложению", "Места, знания, планы и записи")
-                val field = auditCard(list, "Полевой режим", "Инструменты выезда")
+                // Keep measurement of previous actions after their deliberate move to details.
+                compose.onNode(hasContentDescription("Уведомления и обзор") and hasClickAction()).performClick()
+                val detailed = compose.onNodeWithTag("home-detailed-overview")
+                compose.waitUntil(15_000) { compose.onAllNodesWithTag("home-detailed-overview").fetchSemanticsNodes().size == 1 }
+                if (frame == frames.first()) assertHomeToolDisclosure(detailed)
+                val query = auditCard(detailed, "Поиск по приложению", "Места, знания, планы и записи")
+                val field = auditCard(detailed, "Полевой режим", "Инструменты выезда")
                 println("HOME_GEOMETRY\t${if (dark) "dark" else "light"}\t${frame.w}x${frame.h}\t${(frame.font * 100).toInt()}" +
                     "\tanchors=${menu.width}x${menu.height},${overview.width}x${overview.height}" +
                     "\theaderGap=$headerGap\tvisibleActions=${first.fullActions}\tclippedOrNested=${first.excludedActions}" +
                     "\tbelow48Info=${first.smallActions}\tgapBelow8Info=${first.closePairs}" +
                     "\tsearchGap=${query.gapDp}\tfieldGap=${field.gapDp}\townedTextOverlap=0")
+                detailed.performScrollToIndex(0)
+                compose.onNode(hasContentDescription("Назад") and hasClickAction()).assertIsDisplayed().performClick()
+                compose.waitUntil(15_000) { compose.onAllNodesWithTag("home-journal-CREATE").fetchSemanticsNodes().size == 1 }
             }
         } finally {
             store.isDarkTheme = previousTheme

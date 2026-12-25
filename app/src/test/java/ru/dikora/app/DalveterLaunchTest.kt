@@ -42,17 +42,28 @@ class DalveterLaunchTest {
         capture("welcome")
         compose.onNodeWithText("Продолжить как гость").performScrollTo().performClick()
         compose.waitUntil(15000) {
-            compose.onAllNodes(hasText("Главная") and hasAnySibling(hasText("Профиль")) and isSelected()).fetchSemanticsNodes().isNotEmpty()
+            compose.onAllNodes((hasText("Главная") or hasContentDescription("Главная")) and hasAnySibling(hasText("Ещё") or hasContentDescription("Ещё")) and isSelected()).fetchSemanticsNodes().isNotEmpty()
         }
         compose.waitForIdle()
     }
 
     private fun tab(title: String) = compose.onNode(
         (hasText(title) or hasContentDescription(title)) and
-            hasAnySibling(hasText(if (title == "Профиль") "Главная" else "Профиль")) and
+            hasAnySibling(
+                hasText(if (title == "Ещё") "Главная" else "Ещё") or
+                    hasContentDescription(if (title == "Ещё") "Главная" else "Ещё")
+            ) and
             SemanticsMatcher.expectValue(androidx.compose.ui.semantics.SemanticsProperties.Role,
                 androidx.compose.ui.semantics.Role.Tab)
     )
+
+    private fun hubAction(tag: String, label: String): SemanticsNodeInteraction {
+        val root = hasTestTag(tag)
+        compose.waitUntil(15_000) { compose.onAllNodes(root).fetchSemanticsNodes().size == 1 }
+        val action = hasText(label) and hasClickAction() and hasAnyAncestor(root)
+        compose.onNode(root).performScrollToNode(action)
+        return compose.onNode(action).performScrollTo().assertIsDisplayed()
+    }
 
     private fun backTo(title: String) {
         compose.runOnIdle { compose.activity.onBackPressedDispatcher.onBackPressed() }
@@ -61,19 +72,26 @@ class DalveterLaunchTest {
 
     @Test fun allDestinationsAndBackStack() {
         enterHome()
-        listOf("Главная", "Карта", "Знания", "План", "Профиль").forEach {
+        listOf("Главная", "Карта", "Выезд", "Инструменты", "Ещё").forEach {
             tab(it).assertIsDisplayed().assertHasClickAction()
                 .assertHeightIsAtLeast(androidx.compose.ui.unit.Dp(48f))
                 .assertWidthIsAtLeast(androidx.compose.ui.unit.Dp(48f))
         }
         tab("Карта").performClick()
         tab("Карта").assertIsSelected()
-        tab("Знания").performClick()
-        tab("Знания").assertIsSelected()
+        tab("Инструменты").performClick().assertIsSelected()
+        hubAction("dalveter-hub-tools", "Справочник").performClick()
+        compose.waitUntil(15_000) {
+            compose.onAllNodesWithText("Энциклопедия природы России · офлайн").fetchSemanticsNodes().isNotEmpty()
+        }
+        tab("Инструменты").assertIsSelected()
         tab("Карта").assertIsNotSelected()
+        backTo("Инструменты")
+        compose.onNodeWithTag("dalveter-hub-tools").assertIsDisplayed()
         backTo("Карта")
-        tab("План").performClick()
-        tab("План").assertDoesNotExist()
+        tab("Выезд").performClick().assertIsSelected()
+        hubAction("dalveter-hub-outing", "Мои планы").performClick()
+        tab("Выезд").assertDoesNotExist()
         compose.onNodeWithText("Путешествия и подготовка к выездам").assertExists()
         val section = compose.onNodeWithTag("planner-section-trigger")
         section.assertIsDisplayed().assertHeightIsAtLeast(androidx.compose.ui.unit.Dp(48f)).performClick()
@@ -89,14 +107,54 @@ class DalveterLaunchTest {
         compose.onNodeWithText("Всего планов").assertExists()
         compose.onNodeWithText("Свернуть").performScrollTo().performClick()
         compose.onNodeWithText("Всего планов").assertDoesNotExist()
+        backTo("Выезд")
+        compose.onNodeWithTag("dalveter-hub-outing").assertIsDisplayed()
         backTo("Карта")
-        tab("Профиль").performClick()
-        tab("Профиль").assertIsSelected()
+        tab("Ещё").performClick().assertIsSelected()
+        hubAction("dalveter-hub-more", "Личный профиль").performClick()
+        tab("Ещё").assertIsSelected()
+        compose.onNodeWithText("Тёмная тема").assertExists()
+        backTo("Ещё")
+        compose.onNodeWithTag("dalveter-hub-more").assertIsDisplayed()
         backTo("Карта")
         backTo("Главная")
-        tab("Профиль").performClick()
+        tab("Ещё").performClick()
         tab("Главная").performClick()
         tab("Главная").assertIsSelected()
+    }
+
+    @Test fun outingSegmentsNavigateToRealJournalAndBackToHub() {
+        enterHome()
+        tab("Выезд").performClick().assertIsSelected()
+        val root = hasTestTag("dalveter-hub-outing")
+        compose.waitUntil(15_000) { compose.onAllNodes(root).fetchSemanticsNodes().size == 1 }
+        val planned = compose.onNodeWithTag("dalveter-outing-segment-planned")
+        val active = compose.onNodeWithTag("dalveter-outing-segment-active")
+        val history = compose.onNodeWithTag("dalveter-outing-segment-history")
+        planned.assertIsSelected()
+        hubAction("dalveter-hub-outing", "Мои планы").assertExists()
+        compose.onNode(hasText("Дневник выезда") and hasAnyAncestor(root)).assertDoesNotExist()
+        active.performScrollTo().performClick().assertIsSelected()
+        planned.assertIsNotSelected()
+        compose.onNode(hasText("Мои планы") and hasAnyAncestor(root)).assertDoesNotExist()
+        hubAction("dalveter-hub-outing", "Дневник выезда").performClick()
+        compose.waitUntil(15_000) {
+            compose.onAllNodesWithText("Выезды, наблюдения и воспоминания").fetchSemanticsNodes().isNotEmpty()
+        }
+        tab("Выезд").assertIsSelected()
+        compose.onNode(root).assertDoesNotExist()
+        backTo("Выезд")
+        compose.onNode(root).assertIsDisplayed()
+        // The hub may intentionally restore its selected segment; choose History explicitly.
+        history.performScrollTo().performClick().assertIsSelected()
+        hubAction("dalveter-hub-outing", "История и статистика").performClick()
+        compose.waitUntil(15_000) {
+            compose.onAllNodesWithText("Выезды, наблюдения и воспоминания").fetchSemanticsNodes().isNotEmpty()
+        }
+        tab("Выезд").assertIsSelected()
+        backTo("Выезд")
+        compose.onNode(root).assertIsDisplayed()
+        backTo("Главная")
     }
 
     @Test fun homeMenuOpensOnTapAndBackReturnsToHome() {
@@ -116,9 +174,10 @@ class DalveterLaunchTest {
         enterHome()
         compose.onNodeWithContentDescription("Открыть меню").performClick()
         compose.onNodeWithText("Все разделы").assertIsDisplayed()
-        val nav = compose.onNodeWithText("Навигация").assertIsDisplayed()
-        val tools = compose.onNodeWithText("Инструменты").assertIsDisplayed()
-        val system = compose.onNodeWithText("Системное").assertIsDisplayed()
+        val inDrawer = hasAnyAncestor(hasTestTag("home-drawer"))
+        val nav = compose.onNode(hasText("Навигация") and inDrawer).assertIsDisplayed()
+        val tools = compose.onNode(hasText("Инструменты") and inDrawer).assertIsDisplayed()
+        val system = compose.onNode(hasText("Системное") and inDrawer).assertIsDisplayed()
         val navY = nav.fetchSemanticsNode().positionInRoot.y
         val toolsY = tools.fetchSemanticsNode().positionInRoot.y
         val systemY = system.fetchSemanticsNode().positionInRoot.y
@@ -133,7 +192,9 @@ class DalveterLaunchTest {
     @Test fun startupProfileAndReturn() {
         enterHome()
         capture("home")
-        compose.onNode(hasText("Профиль") and hasClickAction()).performClick().assertIsSelected()
+        tab("Ещё").performClick().assertIsSelected()
+        hubAction("dalveter-hub-more", "Личный профиль").performClick()
+        tab("Ещё").assertIsSelected()
         compose.onNodeWithText("Тёмная тема").assertExists()
         capture("profile")
         compose.onNodeWithText("Данные и доступ").performScrollTo().performClick()
@@ -153,7 +214,7 @@ class DalveterLaunchTest {
             )
         }
         capture("profile-night")
-        compose.onNode(hasText("Главная") and hasAnySibling(hasText("Профиль"))).performClick().assertIsSelected()
+        tab("Главная").performClick().assertIsSelected()
         compose.waitForIdle()
         capture("home-night")
         tab("Карта").performClick()
@@ -241,9 +302,9 @@ class DalveterLaunchTest {
     @Test fun screenshotWeatherHourly() {
         enterHome()
         compose.waitUntil(15000) {
-            compose.onAllNodesWithTag("home-primary-weather").fetchSemanticsNodes().isNotEmpty()
+            compose.onAllNodesWithTag("home-cta-weather").fetchSemanticsNodes().isNotEmpty()
         }
-        compose.onNodeWithTag("home-primary-weather").performClick()
+        compose.onNodeWithTag("home-cta-weather").performClick()
         compose.waitForIdle()
         compose.waitUntil(10000) {
             compose.onAllNodes(hasText("Почасовая")).fetchSemanticsNodes().isNotEmpty()
@@ -255,7 +316,11 @@ class DalveterLaunchTest {
     /** §13: Knowledge / Encyclopedia screen via bottom tab. */
     @Test fun screenshotEncyclopedia() {
         enterHome()
-        tab("Знания").performClick()
+        tab("Инструменты").performClick()
+        hubAction("dalveter-hub-tools", "Справочник").performClick()
+        compose.waitUntil(15_000) {
+            compose.onAllNodesWithText("Энциклопедия природы России · офлайн").fetchSemanticsNodes().isNotEmpty()
+        }
         settleAndCapture("encyclopedia")
     }
 
@@ -270,9 +335,9 @@ class DalveterLaunchTest {
     @Test fun screenshotWeather() {
         enterHome()
         compose.waitUntil(15_000) {
-            compose.onAllNodesWithTag("home-primary-weather").fetchSemanticsNodes().isNotEmpty()
+            compose.onAllNodesWithTag("home-cta-weather").fetchSemanticsNodes().isNotEmpty()
         }
-        compose.onNodeWithTag("home-primary-weather").performClick()
+        compose.onNodeWithTag("home-cta-weather").performClick()
         settleAndCapture("weather")
     }
 

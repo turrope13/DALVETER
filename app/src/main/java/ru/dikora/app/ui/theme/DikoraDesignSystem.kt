@@ -1232,32 +1232,36 @@ fun PhotoCard(
 internal fun DikoraBottomNavigation(
     selectedTab: ru.dikora.app.AppTab,
     onSelectTab: (ru.dikora.app.AppTab) -> Unit,
-    onOpenKnowledge: () -> Unit,
-    knowledgeSelected: Boolean,
-    onOpenPlanner: () -> Unit,
-    aiSelected: Boolean,
     modifier: Modifier = Modifier
 ) {
     val colors = MaterialTheme.colorScheme
-    val bar = colors.background
+    val bar = colors.surface
     val active = colors.primary
     val inactive = colors.onSurfaceVariant
     val fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
-    val rootSelected = !knowledgeSelected && !aiSelected
+    // Preserve restored legacy root destinations while presenting the approved five-item shell.
+    val visibleSelected = when (selectedTab) {
+        ru.dikora.app.AppTab.DIARY -> ru.dikora.app.AppTab.OUTING
+        ru.dikora.app.AppTab.PROFILE -> ru.dikora.app.AppTab.MORE
+        else -> selectedTab
+    }
     val items = listOf(
-        NavigationDestination("Главная", ru.dikora.app.R.drawable.dv_nav_home,
-            rootSelected && selectedTab == ru.dikora.app.AppTab.HOME) { onSelectTab(ru.dikora.app.AppTab.HOME) },
-        NavigationDestination("Карта", ru.dikora.app.R.drawable.dv_nav_map,
-            rootSelected && selectedTab == ru.dikora.app.AppTab.PLACES) { onSelectTab(ru.dikora.app.AppTab.PLACES) },
-        NavigationDestination("Знания", ru.dikora.app.R.drawable.dv_nav_knowledge, knowledgeSelected, onOpenKnowledge),
-        NavigationDestination("План", ru.dikora.app.R.drawable.dv_nav_plan, false, onOpenPlanner),
-        NavigationDestination("Профиль", ru.dikora.app.R.drawable.dv_nav_profile,
-            rootSelected && selectedTab == ru.dikora.app.AppTab.PROFILE) { onSelectTab(ru.dikora.app.AppTab.PROFILE) }
+        NavigationDestination("Главная", ru.dikora.app.R.drawable.dv_rework_home,
+            visibleSelected == ru.dikora.app.AppTab.HOME) { onSelectTab(ru.dikora.app.AppTab.HOME) },
+        NavigationDestination("Карта", ru.dikora.app.R.drawable.dv_rework_map,
+            visibleSelected == ru.dikora.app.AppTab.PLACES) { onSelectTab(ru.dikora.app.AppTab.PLACES) },
+        NavigationDestination("Выезд", ru.dikora.app.R.drawable.dv_rework_backpack,
+            visibleSelected == ru.dikora.app.AppTab.OUTING) { onSelectTab(ru.dikora.app.AppTab.OUTING) },
+        NavigationDestination("Инструменты", ru.dikora.app.R.drawable.dv_rework_tools,
+            visibleSelected == ru.dikora.app.AppTab.TOOLS) { onSelectTab(ru.dikora.app.AppTab.TOOLS) },
+        NavigationDestination("Ещё", ru.dikora.app.R.drawable.dv_rework_more,
+            visibleSelected == ru.dikora.app.AppTab.MORE) { onSelectTab(ru.dikora.app.AppTab.MORE) }
     )
-    Surface(color = bar, tonalElevation = 0.dp, shadowElevation = 2.dp, modifier = modifier,
-        shape = RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp),
+    Surface(color = bar, tonalElevation = 0.dp, shadowElevation = 0.dp,
+        modifier = modifier.windowInsetsPadding(WindowInsets.navigationBars).padding(horizontal = 8.dp, vertical = 4.dp),
+        shape = RoundedCornerShape(24.dp),
         border = BorderStroke(1.dp, colors.outlineVariant)) {
-        BoxWithConstraints(Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.navigationBars)) {
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
             val widthDp = maxWidth.value
             val compactLabels = preferStackedDikoraContent(widthDp.toInt(), fontScale)
             val iconsOnly = useIconOnlyDikoraNavigation(widthDp, fontScale, items.size)
@@ -1268,7 +1272,7 @@ internal fun DikoraBottomNavigation(
                 verticalAlignment = Alignment.CenterVertically) {
                 items.forEach { item ->
                     Column(
-                        Modifier.weight(1f).heightIn(min = if (iconsOnly) 48.dp else 56.dp)
+                        Modifier.weight(1f).heightIn(min = if (iconsOnly) 48.dp else 64.dp)
                             .selectable(selected = item.selected, onClick = item.open, role = Role.Tab)
                             .then(if (iconsOnly) Modifier.semantics { contentDescription = item.title } else Modifier)
                             .padding(horizontal = 2.dp, vertical = 6.dp),

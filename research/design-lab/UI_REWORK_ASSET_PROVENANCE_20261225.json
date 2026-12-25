@@ -1,0 +1,349 @@
+{
+  "base": "c70e7849 (parent-verified checkpoint prefix)",
+  "tabler_release": "v3.62.0",
+  "tabler_commit": "169bd1f5f60ebfd2db9c9f74b8eb0f10fd860621",
+  "scope": "core resources",
+  "files": [
+    {
+      "target": "app/src/main/assets/licenses/tabler_icons_3_62_0.txt",
+      "bytes": 1073,
+      "sha256": "b740a1d46122672da62833e97f7e7c8a13fa85cbc7445b584b297cc00dde93db",
+      "git_blob": "3e82379dab3fe93d9ee22251949604ed63ddea39",
+      "upstream": {
+        "file": "icons/LICENSE.txt",
+        "source": "https://raw.githubusercontent.com/tabler/tabler-icons/169bd1f5f60ebfd2db9c9f74b8eb0f10fd860621/LICENSE",
+        "license": "MIT",
+        "sha256": "b740a1d46122672da62833e97f7e7c8a13fa85cbc7445b584b297cc00dde93db",
+        "bytes": 1073,
+        "git_blob": "3e82379dab3fe93d9ee22251949604ed63ddea39"
+      },
+      "transform": "none; exact license bytes"
+    },
+    {
+      "target": "app/src/main/java/ru/dikora/app/ui/screens/DalveterLicensesDialog.kt",
+      "bytes": 4812,
+      "sha256": "4fa88160826ed8945696f75fb80b39e2b6d79cc9c31110feb3bb7b3f6a1534a9",
+      "git_blob": "dde697814c35ac2c69e4567afde144bd9104c712",
+      "origin": "existing DALVETER Kotlin/UI license dialog",
+      "base_sha256": "9d04e6ce1bde53fa792f3295080b5579e6d85b5a0016f0f1c27863b794698fcd",
+      "transform": "Two license titles after reviewed Golos activation; core intermediate retained in provenance.",
+      "intermediate_core_license_dialog": {
+        "bytes": 4770,
+        "sha256": "095e4d170d4169b0a537941bd8ff77f58e982e034221a5e92c47a8a6335fa30d",
+        "git_blob": "e2747999e93b9bf4e11c1bc1f66bcbbc152cecff"
+      }
+    },
+    {
+      "target": "app/src/main/res/drawable/dv_modern_nav_home.xml",
+      "bytes": 632,
+      "sha256": "eb2a01b85983a5824af3715b8fc488a73d2ee857df181ee67ad5432522439336",
+      "git_blob": "dc7c9d794ee53fb22e5a33c1fb925db096e00640",
+      "origin": "new original DALVETER paths, no copied upstream",
+      "transform": "direct VectorDrawable, 24dp and 2dp round-stroke"
+    },
+    {
+      "target": "app/src/main/res/drawable/dv_modern_nav_map.xml",
+      "bytes": 856,
+      "sha256": "a2842e0566c5e7972e6484a16947046c3da126ccca2fb356eb2c4c0ca0549b44",
+      "git_blob": "e16c67e3a8ea54a0dc875e2782d41e9dff710cd0",
+      "upstream": {
+        "file": "icons/map.svg",
+        "source": "https://raw.githubusercontent.com/tabler/tabler-icons/169bd1f5f60ebfd2db9c9f74b8eb0f10fd860621/icons/outline/map.svg",
+        "license": "MIT",
+        "sha256": "d37d1048d3608b037ced3617196a2f28f8dbf61db0d5ffc510fcb85b5fdd71ba",
+        "bytes": 438,
+        "git_blob": "d6166b583454dd0773f5ee9e7a109ee520197cf9"
+      },
+      "transform": "24dp VectorDrawable; preserve all path data, map SVG currentColor stroke to opaque black for Compose tint; no original SVG embedded",
+      "license_notice": "app/src/main/assets/licenses/tabler_icons_3_62_0.txt"
+    },
+    {
+      "target": "app/src/main/res/drawable/dv_modern_nav_more.xml",
+      "bytes": 803,
+      "sha256": "baba37f741947b8098a3e438fcdd4ed2eb8a5949a1473c71e1d34527ac81d0c1",
+      "git_blob": "1584f42c0dec3a8074ca1b10850856ba2f9b57aa",
+      "origin": "new original DALVETER paths, no copied upstream",
+      "transform": "direct VectorDrawable, 24dp and 2dp round-stroke"
+    },
+    {
+      "target": "app/src/main/res/drawable/dv_modern_nav_outing.xml",
+      "bytes": 1126,
+      "sha256": "45b9b03a91a041b1903cce17160db27aa8615e3a170a5da7095b545a29ff7c79",
+      "git_blob": "6dc11c1394b98ec80c5799a240bc6df6f41b53a1",
+      "upstream": {
+        "file": "icons/backpack.svg",
+        "source": "https://raw.githubusercontent.com/tabler/tabler-icons/169bd1f5f60ebfd2db9c9f74b8eb0f10fd860621/icons/outline/backpack.svg",
+        "license": "MIT",
+        "sha256": "b5e8fc7d4c2a97a7809379d4225d4467250cf8c54a6f650bd20972f1d291cccf",
+        "bytes": 577,
+        "git_blob": "d4d0dccd23e368c9da428fd0fd6b607614b432c6"
+      },
+      "transform": "24dp VectorDrawable; preserve all path data, map SVG currentColor stroke to opaque black for Compose tint; no original SVG embedded",
+      "license_notice": "app/src/main/assets/licenses/tabler_icons_3_62_0.txt"
+    },
+    {
+      "target": "app/src/main/res/drawable/dv_modern_nav_tools.xml",
+      "bytes": 532,
+      "sha256": "923eb0ffec78a92b7ea3e6a8878642fdc0328dd64722bde851e3d86ac18bdea1",
+      "git_blob": "1774d0010b7b350345dc0c07159f8e7eb42199c6",
+      "origin": "new original DALVETER paths, no copied upstream",
+      "transform": "direct VectorDrawable, 24dp and 2dp round-stroke"
+    },
+    {
+      "target": "app/src/main/res/drawable/dv_rework_camera.xml",
+      "bytes": 793,
+      "sha256": "e7c924c84bb4165f921d07b356aacd614c89a517c3d8e5a68d50543ad2a6444a",
+      "git_blob": "6f982111be685e72c459e8c93f91e5019c5fa818",
+      "upstream": {
+        "file": "icons/camera.svg",
+        "source": "https://raw.githubusercontent.com/tabler/tabler-icons/169bd1f5f60ebfd2db9c9f74b8eb0f10fd860621/icons/outline/camera.svg",
+        "license": "MIT",
+        "sha256": "a87eae819b9c5a98b07e635c5a52fd2aaed392000ce62bb8724cd5f5baba4bc7",
+        "bytes": 541,
+        "git_blob": "79bb9025804e07adb20a419018255c77ad7a9c57"
+      },
+      "transform": "24dp VectorDrawable; preserve all path data, map SVG currentColor stroke to opaque black for Compose tint; no original SVG embedded",
+      "license_notice": "app/src/main/assets/licenses/tabler_icons_3_62_0.txt"
+    },
+    {
+      "target": "app/src/main/res/drawable/dv_rework_checklist.xml",
+      "bytes": 1075,
+      "sha256": "0cd978a05b99bbaadce275efe436501ee63f850fb0a85e2bde89a56216f640ca",
+      "git_blob": "75002d604be16a1e8b3b443965c6c4baa4cb5e50",
+      "upstream": {
+        "file": "icons/checklist.svg",
+        "source": "https://raw.githubusercontent.com/tabler/tabler-icons/169bd1f5f60ebfd2db9c9f74b8eb0f10fd860621/icons/outline/checklist.svg",
+        "license": "MIT",
+        "sha256": "7e6753a32e2207411201877467fb7b3c52645338a09c6612478e300d99ada973",
+        "bytes": 500,
+        "git_blob": "3a67ea135198b2de9fb21d5b6228562949bf0ad3"
+      },
+      "transform": "24dp VectorDrawable; preserve all path data, map SVG currentColor stroke to opaque black for Compose tint; no original SVG embedded",
+      "license_notice": "app/src/main/assets/licenses/tabler_icons_3_62_0.txt"
+    },
+    {
+      "target": "app/src/main/res/drawable/dv_rework_cloud_rain.xml",
+      "bytes": 710,
+      "sha256": "b905a0a1bd564eeb5fe6c7675b31232de102ba25b3311eab5385213b187044b1",
+      "git_blob": "bea4ed79969c47a22cb5c176f9ff64bd462b156e",
+      "upstream": {
+        "file": "icons/cloud-rain.svg",
+        "source": "https://raw.githubusercontent.com/tabler/tabler-icons/169bd1f5f60ebfd2db9c9f74b8eb0f10fd860621/icons/outline/cloud-rain.svg",
+        "license": "MIT",
+        "sha256": "6714d8335d0694af000a94cfeafff75ad30492cf2e2103b395f97a2a772ba19f",
+        "bytes": 465,
+        "git_blob": "ddc479fc51e0f121dd952bbb3d8dbb52e776b454"
+      },
+      "transform": "24dp VectorDrawable; preserve all path data, map SVG currentColor stroke to opaque black for Compose tint; no original SVG embedded",
+      "license_notice": "app/src/main/assets/licenses/tabler_icons_3_62_0.txt"
+    },
+    {
+      "target": "app/src/main/res/drawable/dv_rework_compass.xml",
+      "bytes": 1433,
+      "sha256": "ec5fe1b2b8219c8a5bbfecfb637ab18db33d2e6db63613de25601065cc186a14",
+      "git_blob": "eddc8ed710025dfb8e4330868344878416ce55b4",
+      "upstream": {
+        "file": "icons/compass.svg",
+        "source": "https://raw.githubusercontent.com/tabler/tabler-icons/169bd1f5f60ebfd2db9c9f74b8eb0f10fd860621/icons/outline/compass.svg",
+        "license": "MIT",
+        "sha256": "7f1b14b0e5c4dddf2cbbc429a0c2b297bf040cbdb4d8841062919d00ba95fc1a",
+        "bytes": 551,
+        "git_blob": "887f1bcdda68344cd60744ecba2c214625585846"
+      },
+      "transform": "24dp VectorDrawable; preserve all path data, map SVG currentColor stroke to opaque black for Compose tint; no original SVG embedded",
+      "license_notice": "app/src/main/assets/licenses/tabler_icons_3_62_0.txt"
+    },
+    {
+      "target": "app/src/main/res/drawable/dv_rework_fish.xml",
+      "bytes": 1168,
+      "sha256": "c26123439b3b882e36e7a33806c4a023c0fc071ddada002e8e23617ce80ad9c1",
+      "git_blob": "42eb4bec0e875e1b67f19e76f028ea6e65416c46",
+      "upstream": {
+        "file": "icons/fish.svg",
+        "source": "https://raw.githubusercontent.com/tabler/tabler-icons/169bd1f5f60ebfd2db9c9f74b8eb0f10fd860621/icons/outline/fish.svg",
+        "license": "MIT",
+        "sha256": "e1e8e7131f6284571e61e7435fb2cbe640db24e6262372da8a5c40e319b8e591",
+        "bytes": 596,
+        "git_blob": "2e8f7b9f851e873a081d1c19ab39e872b909f352"
+      },
+      "transform": "24dp VectorDrawable; preserve all path data, map SVG currentColor stroke to opaque black for Compose tint; no original SVG embedded",
+      "license_notice": "app/src/main/assets/licenses/tabler_icons_3_62_0.txt"
+    },
+    {
+      "target": "app/src/main/res/drawable/dv_rework_moon.xml",
+      "bytes": 528,
+      "sha256": "ff38a15917c1e03e3d51f63352309bbc0519b0d5ec2b0db605b90381e19434ea",
+      "git_blob": "41d021b1f408f62cac6be6f2fba578c6c5f18a77",
+      "upstream": {
+        "file": "icons/moon.svg",
+        "source": "https://raw.githubusercontent.com/tabler/tabler-icons/169bd1f5f60ebfd2db9c9f74b8eb0f10fd860621/icons/outline/moon.svg",
+        "license": "MIT",
+        "sha256": "7cabaae40eea65310da478d3cad30b23cf1d7e99adad56378f82824338079668",
+        "bytes": 443,
+        "git_blob": "2a75d0b4b2409f7b3eec3fcc534bef2af7e5716d"
+      },
+      "transform": "24dp VectorDrawable; preserve all path data, map SVG currentColor stroke to opaque black for Compose tint; no original SVG embedded",
+      "license_notice": "app/src/main/assets/licenses/tabler_icons_3_62_0.txt"
+    },
+    {
+      "target": "app/src/main/res/drawable/dv_rework_mountain.xml",
+      "bytes": 715,
+      "sha256": "17832639376048df5964489f5145bb2d240fc9d6880220f9831679d0144a0cdb",
+      "git_blob": "e56487adc4ee525da572138cc421286f18384735",
+      "upstream": {
+        "file": "icons/mountain.svg",
+        "source": "https://raw.githubusercontent.com/tabler/tabler-icons/169bd1f5f60ebfd2db9c9f74b8eb0f10fd860621/icons/outline/mountain.svg",
+        "license": "MIT",
+        "sha256": "a015c6e2b1d9fa1a7750ecbc64347826b41f98af2bc86d62f81eab0a7a68192e",
+        "bytes": 486,
+        "git_blob": "dd308ce98c6d64d5b36b1e2d1da74ff2032b0d73"
+      },
+      "transform": "24dp VectorDrawable; preserve all path data, map SVG currentColor stroke to opaque black for Compose tint; no original SVG embedded",
+      "license_notice": "app/src/main/assets/licenses/tabler_icons_3_62_0.txt"
+    },
+    {
+      "target": "app/src/main/res/drawable/dv_rework_mushroom.xml",
+      "bytes": 742,
+      "sha256": "c47ae1cdc1e2cdd89d55aa8a23c9386453c9923f5715f729e14360ba45974341",
+      "git_blob": "0c042ba0507d29264b1e5fce52f6bffbbb858550",
+      "upstream": {
+        "file": "icons/mushroom.svg",
+        "source": "https://raw.githubusercontent.com/tabler/tabler-icons/169bd1f5f60ebfd2db9c9f74b8eb0f10fd860621/icons/outline/mushroom.svg",
+        "license": "MIT",
+        "sha256": "eb9fd68b2d48424af74ce9af3b54e9973c31c6f616cdae52e72f858c406960e0",
+        "bytes": 496,
+        "git_blob": "30ac65e45214f5e331de581e0e743400fdc4b9e9"
+      },
+      "transform": "24dp VectorDrawable; preserve all path data, map SVG currentColor stroke to opaque black for Compose tint; no original SVG embedded",
+      "license_notice": "app/src/main/assets/licenses/tabler_icons_3_62_0.txt"
+    },
+    {
+      "target": "app/src/main/res/drawable/dv_rework_profile.xml",
+      "bytes": 669,
+      "sha256": "ee7b9b4199866e3ee9a00190637b75d9e8e8bc9ec550ad419295fb32d9d2e43c",
+      "git_blob": "959d41f097da9408e7b5e3530fbc7072ec0a14f1",
+      "origin": "new original DALVETER paths, no copied upstream",
+      "transform": "direct VectorDrawable, 24dp and 2dp round-stroke"
+    },
+    {
+      "target": "app/src/main/res/drawable/dv_rework_settings.xml",
+      "bytes": 1178,
+      "sha256": "fd3a8c703f68b5443b24a14c7bbdac1495bebedf6b3e87987ddbb83fbb672fca",
+      "git_blob": "ac9e5261f30af341538ba9bbfc9e61497c4529b1",
+      "upstream": {
+        "file": "icons/settings.svg",
+        "source": "https://raw.githubusercontent.com/tabler/tabler-icons/169bd1f5f60ebfd2db9c9f74b8eb0f10fd860621/icons/outline/settings.svg",
+        "license": "MIT",
+        "sha256": "ef9cf42d822c00b4fad5bc5eeceddd4e1ec3774bb7ddd09891d0fba274bc3e95",
+        "bytes": 942,
+        "git_blob": "c94891403e451a07bf69053e98d1a57e424759fc"
+      },
+      "transform": "24dp VectorDrawable; preserve all path data, map SVG currentColor stroke to opaque black for Compose tint; no original SVG embedded",
+      "license_notice": "app/src/main/assets/licenses/tabler_icons_3_62_0.txt"
+    },
+    {
+      "target": "app/src/main/res/drawable/dv_rework_shield.xml",
+      "bytes": 527,
+      "sha256": "9382c4c0172ab6d4817aef6b4c6b27b541105ffda160fc26b6d7e24731e86986",
+      "git_blob": "6b54e11ce65a743ab6c40eb6df8114b203d57199",
+      "upstream": {
+        "file": "icons/shield.svg",
+        "source": "https://raw.githubusercontent.com/tabler/tabler-icons/169bd1f5f60ebfd2db9c9f74b8eb0f10fd860621/icons/outline/shield.svg",
+        "license": "MIT",
+        "sha256": "254faf50fe337be66083b5292d7a1d548bb24289a26a3496e367ea341c7869da",
+        "bytes": 453,
+        "git_blob": "fdfac0021e79e95d780c80857ebf52a8dd0fe6ed"
+      },
+      "transform": "24dp VectorDrawable; preserve all path data, map SVG currentColor stroke to opaque black for Compose tint; no original SVG embedded",
+      "license_notice": "app/src/main/assets/licenses/tabler_icons_3_62_0.txt"
+    },
+    {
+      "target": "app/src/main/res/drawable/dv_rework_tent.xml",
+      "bytes": 476,
+      "sha256": "e4668bc793b03c9ac36f7c864ac6a7d36d0f7f07b96fe319a2f2705541625668",
+      "git_blob": "7a97f7ddf60cdd6657d2dc96bc849b3e2c81be42",
+      "upstream": {
+        "file": "icons/tent.svg",
+        "source": "https://raw.githubusercontent.com/tabler/tabler-icons/169bd1f5f60ebfd2db9c9f74b8eb0f10fd860621/icons/outline/tent.svg",
+        "license": "MIT",
+        "sha256": "a8cdfe1dc62f5b290a1697c698eb37f0b3fa27bd4c5f035f2d73578e84567716",
+        "bytes": 395,
+        "git_blob": "15fbe351d29c0c969c85c21274d11258fb68f607"
+      },
+      "transform": "24dp VectorDrawable; preserve all path data, map SVG currentColor stroke to opaque black for Compose tint; no original SVG embedded",
+      "license_notice": "app/src/main/assets/licenses/tabler_icons_3_62_0.txt"
+    },
+    {
+      "target": "app/src/main/res/drawable/dv_rework_thermometer.xml",
+      "bytes": 1278,
+      "sha256": "fadf6afc9a7fb93db8fd76083762967ef83899f667ff7266d6488cb35786a3d2",
+      "git_blob": "49fb377bd72ec9e4a0a3a5341b4506c951559e39",
+      "upstream": {
+        "file": "icons/thermometer.svg",
+        "source": "https://raw.githubusercontent.com/tabler/tabler-icons/169bd1f5f60ebfd2db9c9f74b8eb0f10fd860621/icons/outline/thermometer.svg",
+        "license": "MIT",
+        "sha256": "65bc434eeace339c69d05e5bcd173a1368224610c66adb70b6671f08725a91a2",
+        "bytes": 567,
+        "git_blob": "d3c17680a2d258fb8eae50ce19eacddcfb360296"
+      },
+      "transform": "24dp VectorDrawable; preserve all path data, map SVG currentColor stroke to opaque black for Compose tint; no original SVG embedded",
+      "license_notice": "app/src/main/assets/licenses/tabler_icons_3_62_0.txt"
+    },
+    {
+      "target": "app/src/main/res/drawable/dv_rework_trees.xml",
+      "bytes": 1563,
+      "sha256": "a1a15cfd916e345889862f64ea65515fdf719a94c301b724e324eb6d2ba17e90",
+      "git_blob": "910e7221ab0dc39ec31e8abdf3cc6b7026623a84",
+      "upstream": {
+        "file": "icons/trees.svg",
+        "source": "https://raw.githubusercontent.com/tabler/tabler-icons/169bd1f5f60ebfd2db9c9f74b8eb0f10fd860621/icons/outline/trees.svg",
+        "license": "MIT",
+        "sha256": "d5c8131502b036d77150268403fc4f968428e5f8cb07f190d04240b5bc4f0213",
+        "bytes": 655,
+        "git_blob": "eefa74df17fa8a29257b837832fa410385fd3d26"
+      },
+      "transform": "24dp VectorDrawable; preserve all path data, map SVG currentColor stroke to opaque black for Compose tint; no original SVG embedded",
+      "license_notice": "app/src/main/assets/licenses/tabler_icons_3_62_0.txt"
+    },
+    {
+      "target": "app/src/main/res/drawable/dv_rework_wind.xml",
+      "bytes": 903,
+      "sha256": "594ed7ddf30dcbdd56c119d39bcc3386dd4ee0d9f0ab43a193cd7e66f2b8e0b6",
+      "git_blob": "b7d7a8dc8bf7bbc9bff96dbf7b8b0c7965a70904",
+      "upstream": {
+        "file": "icons/wind.svg",
+        "source": "https://raw.githubusercontent.com/tabler/tabler-icons/169bd1f5f60ebfd2db9c9f74b8eb0f10fd860621/icons/outline/wind.svg",
+        "license": "MIT",
+        "sha256": "4914d4e264b6da11bc8d3498e6dbba1485b4c8544f52a511a4935a5ba1943c9b",
+        "bytes": 490,
+        "git_blob": "1cb69c5e3ba9920f69a159474c7a9c50108d42a0"
+      },
+      "transform": "24dp VectorDrawable; preserve all path data, map SVG currentColor stroke to opaque black for Compose tint; no original SVG embedded",
+      "license_notice": "app/src/main/assets/licenses/tabler_icons_3_62_0.txt"
+    },
+    {
+      "target": "app/src/main/res/values/dv_rework_drawable_aliases.xml",
+      "bytes": 531,
+      "sha256": "ef08ca9e4b0abb4e4901d7fe0dfa3b1e394cda810b53a69a9126e1cd560b9fd3",
+      "git_blob": "ae00c3dd3b8227cc8a14dac6fdd91dea7e990f84",
+      "origin": "Android drawable aliases; no duplicate vector geometry",
+      "aliases": {
+        "dv_rework_home": "dv_modern_nav_home",
+        "dv_rework_map": "dv_modern_nav_map",
+        "dv_rework_backpack": "dv_modern_nav_outing",
+        "dv_rework_tools": "dv_modern_nav_tools",
+        "dv_rework_more": "dv_modern_nav_more",
+        "dv_rework_book": "dv_tabler_book"
+      },
+      "existing_book_upstream": {
+        "file": "icons/book.svg",
+        "source": "https://raw.githubusercontent.com/tabler/tabler-icons/169bd1f5f60ebfd2db9c9f74b8eb0f10fd860621/icons/outline/book.svg",
+        "license": "MIT",
+        "sha256": "1f55b129a72746a98e1aaffc55ae7b43d004db036968afb022b3f9fbd7da87c9",
+        "bytes": 522,
+        "git_blob": "688514d534f66bb145213ceab64d052552b4000d"
+      },
+      "existing_book_base_sha256": "1058221e1fbfd0faa8fd44d4b3656da7478af3525f53078a776e8dabf6657b09"
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 package ru.dikora.app.ui.theme
 
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.Typography
@@ -12,10 +13,12 @@ import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import ru.dikora.app.R
 
-internal val LightColors = lightColorScheme(
+// Preserve the previously released map colors separately from the new UI theme.
+internal val LegacyMapLightColors = lightColorScheme(
     primary = DikoraPalette.ForestGreen,
     onPrimary = Color.White,
     primaryContainer = Color(0xFFDCEAD9),
@@ -47,7 +50,7 @@ internal val LightColors = lightColorScheme(
     onErrorContainer = Color(0xFF410002)
 )
 
-internal val DarkColors = darkColorScheme(
+internal val LegacyMapDarkColors = darkColorScheme(
     primary = Color(0xFFD9C9B0),
     onPrimary = Color(0xFF1F3D2E),
     primaryContainer = Color(0xFF1C3A2A),
@@ -79,6 +82,86 @@ internal val DarkColors = darkColorScheme(
     onErrorContainer = Color(0xFFFFDAD6)
 )
 
+// Brand colors for all non-map screens. Teal complements the lavender accent;
+// amber and red remain distinct, contrast-tested attention and error colors.
+internal val LightColors = lightColorScheme(
+    primary = Color(0xFF6850E8),
+    onPrimary = Color(0xFFFFFFFF),
+    primaryContainer = Color(0xFFE7E0FF),
+    onPrimaryContainer = Color(0xFF2B1C75),
+    secondary = Color(0xFF006B66),
+    onSecondary = Color(0xFFFFFFFF),
+    secondaryContainer = Color(0xFFCFF5EF),
+    onSecondaryContainer = Color(0xFF004B46),
+    tertiary = Color(0xFF805616),
+    onTertiary = Color(0xFFFFFFFF),
+    tertiaryContainer = Color(0xFFFFE9C3),
+    onTertiaryContainer = Color(0xFF503300),
+    background = Color(0xFFF7F7FC),
+    onBackground = Color(0xFF151D30),
+    surface = Color(0xFFFFFFFF),
+    onSurface = Color(0xFF151D30),
+    surfaceVariant = Color(0xFFEEF0F8),
+    onSurfaceVariant = Color(0xFF49566E),
+    outline = Color(0xFF66758E),
+    outlineVariant = Color(0xFF6E7C96),
+    surfaceContainerLowest = Color(0xFFFFFFFF),
+    surfaceContainerLow = Color(0xFFF9F9FF),
+    surfaceContainer = Color(0xFFF2F3F9),
+    surfaceContainerHigh = Color(0xFFEEF0F8),
+    surfaceContainerHighest = Color(0xFFEAECF5),
+    surfaceDim = Color(0xFFEAEBF4),
+    surfaceBright = Color(0xFFFFFFFF),
+    inverseSurface = Color(0xFF253146),
+    inverseOnSurface = Color(0xFFF5F6FC),
+    inversePrimary = Color(0xFFC2B5FF),
+    surfaceTint = Color(0xFF6850E8),
+    scrim = Color(0xFF000000),
+    error = Color(0xFFB3261E),
+    onError = Color(0xFFFFFFFF),
+    errorContainer = Color(0xFFFFDAD6),
+    onErrorContainer = Color(0xFF410002)
+)
+
+internal val DarkColors = darkColorScheme(
+    primary = Color(0xFFC2B5FF),
+    onPrimary = Color(0xFF25194F),
+    primaryContainer = Color(0xFF41337D),
+    onPrimaryContainer = Color(0xFFEDE7FF),
+    secondary = Color(0xFF75E2D3),
+    onSecondary = Color(0xFF003732),
+    secondaryContainer = Color(0xFF194D4B),
+    onSecondaryContainer = Color(0xFFABF5E9),
+    tertiary = Color(0xFFF6C977),
+    onTertiary = Color(0xFF3A2400),
+    tertiaryContainer = Color(0xFF624213),
+    onTertiaryContainer = Color(0xFFFFEBC6),
+    background = Color(0xFF10192B),
+    onBackground = Color(0xFFF2F5FF),
+    surface = Color(0xFF1A2A43),
+    onSurface = Color(0xFFF2F5FF),
+    surfaceVariant = Color(0xFF263853),
+    onSurfaceVariant = Color(0xFFBDC9DC),
+    outline = Color(0xFFA0B0C9),
+    outlineVariant = Color(0xFF8294AF),
+    surfaceContainerLowest = Color(0xFF10192B),
+    surfaceContainerLow = Color(0xFF152137),
+    surfaceContainer = Color(0xFF1A2A43),
+    surfaceContainerHigh = Color(0xFF20334D),
+    surfaceContainerHighest = Color(0xFF293D59),
+    surfaceDim = Color(0xFF111C2F),
+    surfaceBright = Color(0xFF2A3C59),
+    inverseSurface = Color(0xFFE3E8F4),
+    inverseOnSurface = Color(0xFF253146),
+    inversePrimary = Color(0xFF5943C8),
+    surfaceTint = Color(0xFFC2B5FF),
+    scrim = Color(0xFF000000),
+    error = Color(0xFFFFB4AB),
+    onError = Color(0xFF690005),
+    errorContainer = Color(0xFF93000A),
+    onErrorContainer = Color(0xFFFFDAD6)
+)
+
 object DikoraFontFamily {
     val Heading: FontFamily = variableFontFamily(
         R.font.manrope, FontWeight.Normal, FontWeight.Medium, FontWeight.SemiBold, FontWeight.Bold
@@ -98,7 +181,33 @@ private fun variableFontFamily(resourceId: Int, vararg weights: FontWeight): Fon
         )
     })
 
-private val DalveterTypography = Typography().withDalveterFonts()
+private val LegacyMapTypography = Typography().withDalveterFonts()
+
+// Keep the familiar Cyrillic-capable local font families. Increase the smaller
+// roles in sp (not dp) without overriding user font scaling.
+private val ModernBodyFont = variableFontFamily(
+    R.font.golos_text, FontWeight.Normal, FontWeight.Medium, FontWeight.SemiBold, FontWeight.Bold
+)
+
+private val DalveterTypography = LegacyMapTypography.copy(
+    displayLarge = LegacyMapTypography.displayLarge.copy(fontSize = 38.sp, lineHeight = 46.sp),
+    headlineSmall = LegacyMapTypography.headlineSmall.copy(lineHeight = 30.sp),
+    titleLarge = LegacyMapTypography.titleLarge.copy(fontSize = 22.sp, lineHeight = 28.sp),
+    titleSmall = LegacyMapTypography.titleSmall.copy(fontSize = 15.sp, lineHeight = 21.sp),
+    bodyLarge = LegacyMapTypography.bodyLarge.copy(fontFamily = ModernBodyFont),
+    bodyMedium = LegacyMapTypography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 22.sp, fontFamily = ModernBodyFont),
+    bodySmall = LegacyMapTypography.bodySmall.copy(fontSize = 13.sp, lineHeight = 19.sp, fontFamily = ModernBodyFont),
+    labelLarge = LegacyMapTypography.labelLarge.copy(fontFamily = ModernBodyFont),
+    labelMedium = LegacyMapTypography.labelMedium.copy(fontFamily = ModernBodyFont),
+    labelSmall = LegacyMapTypography.labelSmall.copy(fontSize = 12.sp, lineHeight = 16.sp, fontFamily = ModernBodyFont)
+)
+
+// Explicit legacy values keep the map independent of later non-map shape changes.
+private val LegacyMapShapes = Shapes(
+    small = RoundedCornerShape(12.dp),
+    medium = RoundedCornerShape(16.dp),
+    large = RoundedCornerShape(24.dp)
+)
 private val DikoraShapes = Shapes(
     small = DikoraTokens.controlRadius,
     medium = DikoraTokens.cardRadius,
@@ -129,6 +238,20 @@ fun DikoraTheme(darkTheme: Boolean, content: @Composable () -> Unit) {
         colorScheme = if (darkTheme) DarkColors else LightColors,
         typography = DalveterTypography,
         shapes = DikoraShapes,
+        content = content
+    )
+}
+
+/**
+ * Keep the approved map presentation exactly on its original color/typography/shape
+ * scheme while the rest of the app uses the modern design system.
+ */
+@Composable
+fun DikoraLegacyMapTheme(darkTheme: Boolean, content: @Composable () -> Unit) {
+    MaterialTheme(
+        colorScheme = if (darkTheme) LegacyMapDarkColors else LegacyMapLightColors,
+        typography = LegacyMapTypography,
+        shapes = LegacyMapShapes,
         content = content
     )
 }

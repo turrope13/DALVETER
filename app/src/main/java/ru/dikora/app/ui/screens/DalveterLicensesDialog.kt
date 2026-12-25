@@ -17,11 +17,13 @@ import ru.dikora.app.ui.theme.DikoraSecondaryButton
 private val licenseTitles = linkedMapOf(
     "manrope-ofl.txt" to "Manrope",
     "inter-ofl.txt" to "Inter",
+    "golos_text_ofl.txt" to "Golos Text",
     "open-location-code-notice.txt" to "Open Location Code — авторство",
     "open-location-code-apache-2.0.txt" to "Open Location Code — лицензия",
     "sol-mit.txt" to "Sol",
     "llama-cpp-b4445-mit.txt" to "llama.cpp b4445",
     "tabler_icons_3_34_1.txt" to "Tabler Icons 3.34.1",
+    "tabler_icons_3_62_0.txt" to "Tabler Icons 3.62.0",
     "phosphor_icons_2_1_1.txt" to "Phosphor Icons 2.1.1",
     "meteocons_2_0_0.txt" to "Meteocons 2.0.0",
     "material_icons_0_14_15.txt" to "Material Design Icons — лицензия",

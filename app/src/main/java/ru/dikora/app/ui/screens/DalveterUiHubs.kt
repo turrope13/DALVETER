@@ -1,0 +1,629 @@
+package ru.dikora.app.ui.screens
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowForward
+import androidx.compose.material.icons.automirrored.rounded.MenuBook
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.Backpack
+import androidx.compose.material.icons.rounded.Build
+import androidx.compose.material.icons.rounded.CalendarMonth
+import androidx.compose.material.icons.rounded.Cloud
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.CloudOff
+import androidx.compose.material.icons.rounded.CloudUpload
+import androidx.compose.material.icons.rounded.Explore
+import androidx.compose.material.icons.rounded.History
+import androidx.compose.material.icons.rounded.Map
+import androidx.compose.material.icons.rounded.Person
+import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.Security
+import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material.icons.rounded.Terrain
+import androidx.compose.material.icons.rounded.Work
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import ru.dikora.app.R
+import ru.dikora.app.ui.theme.DalveterAssetIcon
+import ru.dikora.app.ui.theme.DikoraTokens
+import ru.dikora.app.ui.theme.dikoraTileColumns
+import ru.dikora.app.ui.theme.dvTestTag
+
+/** An actual destination supplied by the navigation owner; no synthetic status or unavailable action. */
+data class DalveterHubAction(
+    val label: String,
+    val subtitle: String? = null,
+    val icon: ImageVector,
+    val onClick: () -> Unit,
+)
+
+data class DalveterHubSection(
+    val title: String,
+    val actions: List<DalveterHubAction>,
+)
+
+/**
+ * Common field hub layout. All text may wrap, the final unpaired action occupies the whole row,
+ * and narrow/enlarged layouts use a single column. No data fetching or navigation state lives here.
+ */
+@Composable
+fun DalveterHubScreen(
+    title: String,
+    subtitle: String? = null,
+    sections: List<DalveterHubSection>,
+    modifier: Modifier = Modifier,
+    headerContent: (@Composable () -> Unit)? = null,
+) {
+    val fontScale = LocalDensity.current.fontScale
+    val visibleSections = sections.filter { it.actions.isNotEmpty() }
+
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(
+                horizontal = DikoraTokens.pageGutter,
+                vertical = DikoraTokens.spaceMedium,
+            ),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        BoxWithConstraints(Modifier.widthIn(max = 760.dp).fillMaxWidth()) {
+            val columns = dikoraTileColumns(
+                widthDp = maxWidth.value,
+                fontScale = fontScale,
+                maximum = if (fontScale >= 1.3f) 1 else 2,
+                minimumCellDp = 148f,
+                gapDp = DikoraTokens.spaceSmall.value,
+            )
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(DikoraTokens.spaceLarge),
+            ) {
+                Column(verticalArrangement = Arrangement.spacedBy(DikoraTokens.spaceTight)) {
+                    Text(
+                        text = title,
+                        modifier = Modifier.semantics { heading() },
+                        style = MaterialTheme.typography.headlineSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onBackground,
+                    )
+                    subtitle?.takeIf { it.isNotBlank() }?.let {
+                        Text(
+                            text = it,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+
+                headerContent?.invoke()
+
+                visibleSections.forEachIndexed { sectionIndex, section ->
+                    Column(verticalArrangement = Arrangement.spacedBy(DikoraTokens.spaceSmall)) {
+                        if (section.title.isNotBlank()) {
+                            Text(
+                                text = section.title,
+                                modifier = Modifier.semantics { heading() },
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onBackground,
+                            )
+                        }
+                        section.actions.chunked(columns).forEachIndexed { rowIndex, row ->
+                            val firstIndex = rowIndex * columns
+                            if (row.size == 1) {
+                                DalveterHubTile(
+                                    action = row.single(),
+                                    modifier = Modifier.fillMaxWidth()
+                                        .dvTestTag("dalveter-hub-section-$sectionIndex-action-$firstIndex"),
+                                )
+                            } else {
+                                // The tallest wrapped tile determines the row height; neither text
+                                // clipping nor a fixed number of lines is used to align the cards.
+                                Row(
+                                    modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
+                                    horizontalArrangement = Arrangement.spacedBy(DikoraTokens.spaceSmall),
+                                ) {
+                                    row.forEachIndexed { columnIndex, action ->
+                                        DalveterHubTile(
+                                            action = action,
+                                            modifier = Modifier.weight(1f).fillMaxHeight()
+                                                .dvTestTag("dalveter-hub-section-$sectionIndex-action-" + (firstIndex + columnIndex)),
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun DalveterHubTile(
+    action: DalveterHubAction,
+    modifier: Modifier = Modifier,
+) {
+    val colors = MaterialTheme.colorScheme
+    val shape = DikoraTokens.tileRadius
+    Column(
+        modifier = modifier
+            .heightIn(min = DikoraTokens.touchTarget)
+            .clip(shape)
+            .background(colors.surface)
+            .border(1.dp, colors.outlineVariant, shape)
+            .clickable(role = Role.Button, onClick = action.onClick)
+            .padding(DikoraTokens.spaceMedium),
+        verticalArrangement = Arrangement.spacedBy(DikoraTokens.spaceSmall),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(
+                modifier = Modifier.size(44.dp)
+                    .background(colors.primaryContainer, DikoraTokens.controlRadius),
+                contentAlignment = Alignment.Center,
+            ) {
+                val asset = dalveterHubIconResource(action.icon)
+                if (asset != null) {
+                    DalveterAssetIcon(
+                        resource = asset,
+                        modifier = Modifier.size(DikoraTokens.iconMedium),
+                        tint = colors.onPrimaryContainer,
+                    )
+                } else {
+                    Icon(
+                        imageVector = action.icon,
+                        contentDescription = null,
+                        modifier = Modifier.size(DikoraTokens.iconMedium),
+                        tint = colors.onPrimaryContainer,
+                    )
+                }
+            }
+            Icon(
+                imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
+                contentDescription = null,
+                modifier = Modifier.size(DikoraTokens.iconSmall),
+                tint = colors.onSurfaceVariant,
+            )
+        }
+        Column(verticalArrangement = Arrangement.spacedBy(DikoraTokens.spaceTight)) {
+            Text(
+                text = action.label,
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.SemiBold,
+                color = colors.onSurface,
+            )
+            action.subtitle?.takeIf { it.isNotBlank() }?.let {
+                Text(
+                    text = it,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = colors.onSurfaceVariant,
+                )
+            }
+        }
+    }
+}
+
+
+/** Map only verified equivalent graphics; arbitrary caller icons keep their original vector. */
+private fun dalveterHubIconResource(icon: ImageVector): Int? = when (icon) {
+    Icons.Rounded.Map -> R.drawable.dv_modern_nav_map
+    Icons.Rounded.Backpack -> R.drawable.dv_modern_nav_outing
+    Icons.Rounded.Build -> R.drawable.dv_modern_nav_tools
+    Icons.Rounded.Cloud -> R.drawable.dv_rework_cloud_rain
+    Icons.AutoMirrored.Rounded.MenuBook -> R.drawable.dv_rework_book
+    Icons.Rounded.Security -> R.drawable.dv_rework_shield
+    Icons.Rounded.Person -> R.drawable.dv_rework_profile
+    Icons.Rounded.Settings -> R.drawable.dv_rework_settings
+    Icons.Rounded.Terrain -> R.drawable.dv_rework_mountain
+    Icons.Rounded.Explore -> R.drawable.dv_rework_compass
+    else -> null
+}
+
+private enum class DalveterOutingSegment(val label: String, val tag: String) {
+    PLANNED("Запланированные", "dalveter-outing-segment-planned"),
+    ACTIVE("Активный", "dalveter-outing-segment-active"),
+    HISTORY("История", "dalveter-outing-segment-history"),
+}
+
+/** All choices stay available at large text; no clipped or horizontally hidden segment. */
+@Composable
+private fun DalveterOutingSegmentSelector(
+    selected: DalveterOutingSegment,
+    onSelect: (DalveterOutingSegment) -> Unit,
+) {
+    val fontScale = LocalDensity.current.fontScale
+    val colors = MaterialTheme.colorScheme
+    BoxWithConstraints(
+        Modifier.fillMaxWidth()
+            .background(colors.surfaceVariant, DikoraTokens.cardRadius)
+            .padding(DikoraTokens.spaceTight),
+    ) {
+        val horizontal = fontScale.isFinite() && fontScale > 0f && fontScale < 1.3f && maxWidth.value >= 320f
+        if (horizontal) {
+            Row(
+                modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min).selectableGroup(),
+                horizontalArrangement = Arrangement.spacedBy(DikoraTokens.spaceTight),
+            ) {
+                DalveterOutingSegment.entries.forEach { segment ->
+                    DalveterOutingSegmentButton(
+                        segment = segment,
+                        selected = selected == segment,
+                        onClick = { onSelect(segment) },
+                        modifier = Modifier.weight(1f).fillMaxHeight(),
+                    )
+                }
+            }
+        } else {
+            Column(
+                modifier = Modifier.fillMaxWidth().selectableGroup(),
+                verticalArrangement = Arrangement.spacedBy(DikoraTokens.spaceTight),
+            ) {
+                DalveterOutingSegment.entries.forEach { segment ->
+                    DalveterOutingSegmentButton(
+                        segment = segment,
+                        selected = selected == segment,
+                        onClick = { onSelect(segment) },
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun DalveterOutingSegmentButton(
+    segment: DalveterOutingSegment,
+    selected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val colors = MaterialTheme.colorScheme
+    val shape = DikoraTokens.controlRadius
+    Box(
+        modifier = modifier
+            .heightIn(min = DikoraTokens.touchTarget)
+            .dvTestTag(segment.tag)
+            .clip(shape)
+            .background(if (selected) colors.primary else colors.surface)
+            .selectable(selected = selected, role = Role.Tab, onClick = onClick)
+            .padding(horizontal = DikoraTokens.spaceSmall, vertical = DikoraTokens.spaceSmall),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = segment.label,
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.SemiBold,
+            color = if (selected) colors.onPrimary else colors.onSurface,
+            textAlign = TextAlign.Center,
+        )
+    }
+}
+
+/** Action groups, not a claim that a real outing is currently active or has been loaded. */
+@Composable
+fun OutingHubScreen(
+    onOpenDiary: () -> Unit,
+    onCreateOuting: () -> Unit,
+    onOpenPlanner: () -> Unit,
+    onCreatePlan: () -> Unit,
+    onOpenFieldMode: () -> Unit,
+    onOpenGear: () -> Unit,
+    onOpenSafety: () -> Unit,
+    onOpenWeather: () -> Unit,
+) {
+    var segmentKey by rememberSaveable { mutableStateOf(DalveterOutingSegment.PLANNED.name) }
+    val selected = DalveterOutingSegment.entries.firstOrNull { it.name == segmentKey }
+        ?: DalveterOutingSegment.PLANNED
+    val actions = when (selected) {
+        DalveterOutingSegment.PLANNED -> listOf(
+            DalveterHubAction("Мои планы", "Планировщик и чек-листы", Icons.Rounded.CalendarMonth, onOpenPlanner),
+            DalveterHubAction("Создать план", "Подготовка следующей поездки", Icons.Rounded.Add, onCreatePlan),
+        )
+        DalveterOutingSegment.ACTIVE -> listOf(
+            DalveterHubAction("Начать выезд", "Открыть оформление выезда", Icons.Rounded.Explore, onCreateOuting),
+            DalveterHubAction("Дневник выезда", "Текущий выезд, если он начат", Icons.AutoMirrored.Rounded.MenuBook, onOpenDiary),
+            DalveterHubAction("Полевой режим", "Инструменты и запись событий", Icons.Rounded.Terrain, onOpenFieldMode),
+            DalveterHubAction("Снаряжение", "Комплекты и список вещей", Icons.Rounded.Backpack, onOpenGear),
+            DalveterHubAction("Безопасность", "План и контрольное время", Icons.Rounded.Security, onOpenSafety),
+            DalveterHubAction("Погода", "Прогноз и наблюдения", Icons.Rounded.Cloud, onOpenWeather),
+        )
+        DalveterOutingSegment.HISTORY -> listOf(
+            DalveterHubAction("История и статистика", "Завершённые выезды и сводки в дневнике", Icons.Rounded.History, onOpenDiary),
+        )
+    }
+    DalveterHubScreen(
+        title = "Выезд",
+        subtitle = "Подготовка, работа в поле и история поездок",
+        sections = listOf(DalveterHubSection("", actions)),
+        modifier = Modifier.dvTestTag("dalveter-hub-outing"),
+        headerContent = {
+            DalveterOutingSegmentSelector(
+                selected = selected,
+                onSelect = { segmentKey = it.name },
+            )
+        },
+    )
+}
+
+
+/** Filter only already-wired destinations. Text and pins remain screen state, never domain data. */
+@Composable
+private fun SearchableDalveterHubScreen(
+    title: String,
+    subtitle: String,
+    sections: List<DalveterHubSection>,
+    rootTag: String,
+    searchLabel: String,
+    allowFavorites: Boolean = false,
+) {
+    var query by rememberSaveable { mutableStateOf("") }
+    // ArrayList<String> is Bundle-saveable; no repository write or durable favorites is implied.
+    var pinnedLabels by rememberSaveable { mutableStateOf(arrayListOf<String>()) }
+    var favoritesOnly by rememberSaveable { mutableStateOf(false) }
+    var editingFavorites by rememberSaveable { mutableStateOf(false) }
+    val allActions = sections.flatMap { it.actions }
+    val words = query.trim().split(Regex("\\s+")).filter { it.isNotBlank() }
+    val filtered = sections.map { section ->
+        section.copy(actions = section.actions.filter { action ->
+            val searchable = listOf(section.title, action.label, action.subtitle.orEmpty())
+            (!allowFavorites || !favoritesOnly || action.label in pinnedLabels) &&
+                words.all { word -> searchable.any { text -> text.contains(word, ignoreCase = true) } }
+        })
+    }.filter { it.actions.isNotEmpty() }
+
+    DalveterHubScreen(
+        title = title,
+        subtitle = subtitle,
+        sections = filtered,
+        modifier = Modifier.dvTestTag(rootTag),
+        headerContent = {
+            Column(verticalArrangement = Arrangement.spacedBy(DikoraTokens.spaceSmall)) {
+                OutlinedTextField(
+                    value = query,
+                    onValueChange = { query = it.take(160) },
+                    label = { Text(searchLabel) },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth().dvTestTag("$rootTag-search"),
+                    trailingIcon = if (query.isNotEmpty()) {
+                        {
+                            IconButton(
+                                onClick = { query = "" },
+                                modifier = Modifier.dvTestTag("$rootTag-clear-search"),
+                            ) {
+                                Icon(Icons.Rounded.Close, contentDescription = "Очистить поиск")
+                            }
+                        }
+                    } else null,
+                )
+
+                if (allowFavorites) {
+                    Text(
+                        text = "Избранное",
+                        modifier = Modifier.semantics { heading() },
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onBackground,
+                    )
+                    Text(
+                        text = "Закрепления временные, только для этого экрана",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    DalveterHubLocalToggle(
+                        label = "Только избранное",
+                        checked = favoritesOnly,
+                        onToggle = { favoritesOnly = it },
+                        modifier = Modifier.dvTestTag("$rootTag-only-favorites"),
+                    )
+                    TextButton(
+                        onClick = { editingFavorites = !editingFavorites },
+                        modifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.touchTarget)
+                            .dvTestTag("$rootTag-edit-favorites"),
+                    ) {
+                        Text(if (editingFavorites) "Готово" else "Настроить избранное")
+                    }
+                    if (editingFavorites) {
+                        allActions.forEach { action ->
+                            val pinned = action.label in pinnedLabels
+                            DalveterHubLocalToggle(
+                                label = "Закрепить: " + action.label,
+                                checked = pinned,
+                                onToggle = { enabled ->
+                                    pinnedLabels = ArrayList(
+                                        if (enabled) (pinnedLabels + action.label).distinct()
+                                        else pinnedLabels.filterNot { it == action.label },
+                                    )
+                                },
+                            )
+                        }
+                    }
+                }
+
+                if (filtered.isEmpty()) {
+                    val emptyFavorites = allowFavorites && favoritesOnly &&
+                        allActions.none { it.label in pinnedLabels }
+                    Text(
+                        text = if (emptyFavorites) "Нет закреплённых инструментов" else "Ничего не найдено",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+        },
+    )
+}
+
+/** Independent toggle targets avoid nested interactive controls in navigation cards. */
+@Composable
+private fun DalveterHubLocalToggle(
+    label: String,
+    checked: Boolean,
+    onToggle: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val colors = MaterialTheme.colorScheme
+    val shape = DikoraTokens.controlRadius
+    Row(
+        modifier = modifier.fillMaxWidth()
+            .heightIn(min = DikoraTokens.touchTarget)
+            .clip(shape)
+            .background(colors.surface)
+            .border(1.dp, colors.outlineVariant, shape)
+            .toggleable(value = checked, role = Role.Checkbox, onValueChange = onToggle)
+            .padding(DikoraTokens.spaceSmall),
+        horizontalArrangement = Arrangement.spacedBy(DikoraTokens.spaceSmall),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Checkbox(checked = checked, onCheckedChange = null)
+        Text(
+            text = label,
+            style = MaterialTheme.typography.bodyMedium,
+            color = colors.onSurface,
+            modifier = Modifier.weight(1f),
+        )
+    }
+}
+
+@Composable
+fun ToolsHubScreen(
+    onOpenCatalog: () -> Unit,
+    onOpenKnowledge: () -> Unit,
+    onOpenAi: () -> Unit,
+    onOpenGear: () -> Unit,
+    onOpenSafety: () -> Unit,
+    onOpenWeather: () -> Unit,
+    onOpenOfflineCenter: () -> Unit,
+    onOpenFieldMode: (() -> Unit)? = null,
+    onOpenPlaces: (() -> Unit)? = null,
+) {
+    val navigationActions = buildList {
+        onOpenPlaces?.let { open ->
+            add(DalveterHubAction("Карта и места", "Точки и маршруты", Icons.Rounded.Map, open))
+        }
+        add(DalveterHubAction("Офлайн-карты", "Пакеты территорий и состояние данных", Icons.Rounded.CloudOff, onOpenOfflineCenter))
+    }
+    val calculationActions = buildList {
+        onOpenFieldMode?.let { open ->
+            add(DalveterHubAction("Полевые расчёты", "Измерения в полевом режиме", Icons.Rounded.Build, open))
+        }
+        add(DalveterHubAction("Снаряжение", "Комплекты и расчёт веса", Icons.Rounded.Backpack, onOpenGear))
+    }
+    SearchableDalveterHubScreen(
+        title = "Инструменты",
+        subtitle = "Навигация, условия и полезные помощники",
+        sections = listOf(
+            DalveterHubSection("Навигация", navigationActions),
+            DalveterHubSection("Погода и астрономия", listOf(
+                DalveterHubAction("Прогноз и небесные явления", "Погода, наблюдения, восход и закат", Icons.Rounded.Cloud, onOpenWeather),
+            )),
+            DalveterHubSection("Расчёты", calculationActions),
+            DalveterHubSection("Природа", listOf(
+                DalveterHubAction("Справочник", "Виды, статьи и определители", Icons.AutoMirrored.Rounded.MenuBook, onOpenKnowledge),
+                DalveterHubAction("Локальный помощник", "Ответы и анализ доступных материалов", Icons.Rounded.AutoAwesome, onOpenAi),
+            )),
+            DalveterHubSection("Безопасность", listOf(
+                DalveterHubAction("План безопасности", "Контрольное время и памятки", Icons.Rounded.Security, onOpenSafety),
+            )),
+            DalveterHubSection("Все возможности", listOf(
+                DalveterHubAction("Каталог инструментов", "Поиск по функциям приложения", Icons.Rounded.Search, onOpenCatalog),
+            )),
+        ),
+        rootTag = "dalveter-hub-tools",
+        searchLabel = "Поиск по инструментам",
+        allowFavorites = true,
+    )
+}
+
+@Composable
+fun MoreHubScreen(
+    onOpenProfile: () -> Unit,
+    onOpenSearch: () -> Unit,
+    onOpenCommunity: () -> Unit,
+    onOpenControlCenter: () -> Unit,
+    onOpenOfflineCenter: () -> Unit,
+    onOpenBackupCenter: () -> Unit,
+    onOpenCatalog: () -> Unit,
+    onOpenKnowledge: (() -> Unit)? = null,
+) {
+    val knowledgeActions = buildList {
+        onOpenKnowledge?.let { open ->
+            add(DalveterHubAction("Справочник", "Природа и полезные знания", Icons.AutoMirrored.Rounded.MenuBook, open))
+        }
+        add(DalveterHubAction("Поиск по приложению", "Найти материалы и личные записи", Icons.Rounded.Search, onOpenSearch))
+    }
+    SearchableDalveterHubScreen(
+        title = "Ещё",
+        subtitle = "Личные разделы, знания и управление приложением",
+        sections = listOf(
+            DalveterHubSection("Виды активности", listOf(
+                DalveterHubAction("Все разделы", "Рыбалка, охота, туризм и другие возможности", Icons.Rounded.Explore, onOpenCatalog),
+            )),
+            DalveterHubSection("Знания и поиск", knowledgeActions),
+            DalveterHubSection("Сообщество", listOf(
+                DalveterHubAction("Черновики и публикации", "Локальные материалы и отчёты", Icons.Rounded.Work, onOpenCommunity),
+            )),
+            DalveterHubSection("Профиль", listOf(
+                DalveterHubAction("Личный профиль", "Открыть профиль и личные настройки", Icons.Rounded.Person, onOpenProfile),
+            )),
+            DalveterHubSection("Данные и офлайн", listOf(
+                DalveterHubAction("Офлайн-центр", "Пакеты и диагностика хранилища", Icons.Rounded.CloudOff, onOpenOfflineCenter),
+                DalveterHubAction("Резервное копирование", "Создание и проверка архивов", Icons.Rounded.CloudUpload, onOpenBackupCenter),
+            )),
+            DalveterHubSection("Настройки", listOf(
+                DalveterHubAction("Центр управления", "Настройки и состояние модулей", Icons.Rounded.Settings, onOpenControlCenter),
+            )),
+        ),
+        rootTag = "dalveter-hub-more",
+        searchLabel = "Поиск по разделам",
+    )
+}

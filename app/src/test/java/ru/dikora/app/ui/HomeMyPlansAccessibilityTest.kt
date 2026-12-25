@@ -105,14 +105,18 @@ class HomeMyPlansAccessibilityTest {
             } and hasScrollAction()
             compose.waitUntil(15_000) { compose.onAllNodes(homeList).fetchSemanticsNodes().isNotEmpty() }
             compose.onAllNodes(homeList).assertCountEquals(1)
+            compose.onNode(hasContentDescription("Уведомления и обзор") and hasClickAction())
+                .assertIsDisplayed().performClick()
+            val detailed = hasTestTag("home-detailed-overview") and hasScrollAction()
+            compose.waitUntil(15_000) { compose.onAllNodes(detailed).fetchSemanticsNodes().size == 1 }
             val heading = hasText("Мои планы") and SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading)
-            compose.onNode(homeList).performScrollToNode(heading)
+            compose.onNode(detailed).performScrollToNode(heading)
 
             // No production card tag exists. Enforce unique unmerged Text using the
             // exact fixture title after scrolling to the always-present section heading.
             // Other Home summaries contain the title only as part of a longer string.
             // Semantics keep the full title even when pixels are ellipsized (control below).
-            val titleLeaf = hasText(title, substring = false) and hasAnyAncestor(homeList)
+            val titleLeaf = hasText(title, substring = false) and hasAnyAncestor(detailed)
             compose.waitUntil(15_000) {
                 compose.onAllNodes(titleLeaf, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
             }
@@ -122,7 +126,7 @@ class HomeMyPlansAccessibilityTest {
                 .assert(SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult))
             // A real clickable Card must own this exact Text. Check after discovery
             // so losing the card action is not reported as a planner loading timeout.
-            val cardMatcher = hasClickAction() and hasAnyAncestor(homeList) and hasAnyDescendant(titleLeaf)
+            val cardMatcher = hasClickAction() and hasAnyAncestor(detailed) and hasAnyDescendant(titleLeaf)
             compose.onAllNodes(cardMatcher, useUnmergedTree = true).assertCountEquals(1)
             val card = compose.onNode(cardMatcher, useUnmergedTree = true).fetchSemanticsNode()
             val titleNode = titleInteraction.fetchSemanticsNode()

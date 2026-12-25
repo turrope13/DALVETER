@@ -4,7 +4,7 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class TabHistoryPolicyTest {
-    private val tabs = setOf("HOME", "DIARY", "PLACES", "PROFILE")
+    private val tabs = setOf("HOME", "DIARY", "PLACES", "PROFILE", "OUTING", "TOOLS", "MORE")
     private val policy = TabHistoryPolicy(tabs, "HOME")
 
     @Test fun searchReturnWaitsUntilChildOverlayCloses() {
@@ -30,6 +30,18 @@ class TabHistoryPolicyTest {
     @Test fun restoredHistoryRemovesUnknownAndRepeatedTabsAndCurrentTab() {
         assertEquals(listOf("DIARY", "HOME"), policy.normalize(listOf("HOME", "REMOVED", "DIARY", "HOME", "PLACES"), "PLACES"))
         assertEquals(TabBackStep("HOME", emptyList()), policy.back(listOf("REMOVED"), "PLACES"))
+    }
+
+    @Test fun hubChildrenAndRootBackKeepStableHistory() {
+        var history = policy.select(emptyList(), "HOME", "TOOLS")
+        history = policy.select(history, "TOOLS", "PLACES")
+        assertEquals(TabBackStep("TOOLS", listOf("HOME")), policy.back(history, "PLACES"))
+        history = policy.select(listOf("HOME"), "TOOLS", "OUTING")
+        history = policy.select(history, "OUTING", "DIARY")
+        assertEquals(TabBackStep("OUTING", listOf("HOME", "TOOLS")), policy.back(history, "DIARY"))
+        history = policy.select(listOf("HOME", "TOOLS"), "OUTING", "MORE")
+        history = policy.select(history, "MORE", "PROFILE")
+        assertEquals(TabBackStep("MORE", listOf("HOME", "TOOLS", "OUTING")), policy.back(history, "PROFILE"))
     }
 
     @Test fun repeatedSelectionDoesNotPolluteHistory() {

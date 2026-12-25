@@ -10,10 +10,17 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.ComposeTimeoutException
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertHeightIsAtLeast
+import androidx.compose.ui.test.assertWidthIsAtLeast
+import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertWidthIsEqualTo
@@ -50,7 +57,11 @@ import ru.dikora.app.data.PreferenceWriteResult
 class HomePrimaryMapCompactUiTest {
     @get:Rule val compose = createComposeRule()
 
-    @Test fun firstFoldMapCardOpensPlacesWithOneTouchAt200Percent() {
+    @Test fun firstFoldMapTabOpensPlacesWithOneTouchAt200Percent() = checkMapRoute(fromOverview = false)
+
+    @Test fun detailedMapCardStillHasReadableTitleAndOpensPlacesAt200Percent() = checkMapRoute(fromOverview = true)
+
+    private fun checkMapRoute(fromOverview: Boolean) {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val store = LocalStore(context)
         val originalWelcome = store.hasCompletedWelcome
@@ -85,9 +96,31 @@ class HomePrimaryMapCompactUiTest {
             val primary = mapTag and hasText("Карта") and hasClickAction()
             val toolbar = hasContentDescription("Поиск населённого пункта") and hasClickAction()
             compose.onNode(toolbar).assertDoesNotExist()
-            // No scroll-to, accessibility click, bottom-tab fallback or second tap:
-            // this is the primary card on the first Home viewport.
-            val card = await("primary Home card", primary).assertIsDisplayed().assertIsEnabled().assertHeightIsAtLeast(48.dp)
+            if (!fromOverview) {
+                val mapTab = SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Tab) and
+                    (hasText("Карта") or hasContentDescription("Карта")) and hasClickAction()
+                val tab = await("first-fold Map tab", mapTab).assertIsDisplayed().assertIsEnabled()
+                    .assertHeightIsAtLeast(48.dp).assertWidthIsAtLeast(48.dp)
+                val node = tab.fetchSemanticsNode()
+                val visible = node.boundsInRoot
+                assertEquals(node.positionInRoot.x, visible.left, 1f)
+                assertEquals(node.positionInRoot.y, visible.top, 1f)
+                assertEquals(node.size.width.toFloat(), visible.width, 1f)
+                assertEquals(node.size.height.toFloat(), visible.height, 1f)
+                // No scroll, semantics click, fallback route, or second tap.
+                tab.performTouchInput { click() }
+                await("Places toolbar after Map tab tap", toolbar).assertIsDisplayed().assertIsEnabled()
+                tab.assertIsSelected()
+                assertEquals(originalNetwork, network.all.toMap())
+                return
+            }
+            // The former Home map card is intentionally relocated, not removed.
+            compose.onNode(hasContentDescription("Уведомления и обзор") and hasClickAction())
+                .assertIsDisplayed().performClick()
+            val detailed = hasTestTag("home-detailed-overview")
+            await("detailed Home overview", detailed).performScrollToNode(primary)
+            val card = await("preserved overview map card", primary).performScrollTo()
+                .assertIsDisplayed().assertIsEnabled().assertHeightIsAtLeast(48.dp)
             val measured = card.fetchSemanticsNode()
             val visible = measured.boundsInRoot
             assertEquals(measured.positionInRoot.x, visible.left, 1f)

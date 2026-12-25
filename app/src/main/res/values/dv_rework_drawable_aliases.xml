@@ -1,0 +1,8 @@
+<resources>
+    <item type="drawable" name="dv_rework_home">@drawable/dv_modern_nav_home</item>
+    <item type="drawable" name="dv_rework_map">@drawable/dv_modern_nav_map</item>
+    <item type="drawable" name="dv_rework_backpack">@drawable/dv_modern_nav_outing</item>
+    <item type="drawable" name="dv_rework_tools">@drawable/dv_modern_nav_tools</item>
+    <item type="drawable" name="dv_rework_more">@drawable/dv_modern_nav_more</item>
+    <item type="drawable" name="dv_rework_book">@drawable/dv_tabler_book</item>
+</resources>

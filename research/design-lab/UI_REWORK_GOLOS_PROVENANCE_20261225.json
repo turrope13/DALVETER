@@ -1,0 +1,49 @@
+{
+  "base": "c70e7849 (parent-verified checkpoint prefix)",
+  "tabler_release": "v3.62.0",
+  "tabler_commit": "169bd1f5f60ebfd2db9c9f74b8eb0f10fd860621",
+  "scope": "activated modern non-map body and label typography, legacy map fonts unchanged",
+  "files": [
+    {
+      "target": "app/src/main/assets/licenses/golos_text_ofl.txt",
+      "bytes": 4394,
+      "sha256": "ff532f9e8789f09a9fdffc3c0954eedfb0a48be77b2e2eb90f5f82e4f347f50c",
+      "git_blob": "4db2dc99dd31ec2dd9655d3b71565a9959394ab1",
+      "upstream": {
+        "file": "fonts/OFL.txt",
+        "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/golostext/OFL.txt",
+        "license": "OFL-1.1",
+        "sha256": "ff532f9e8789f09a9fdffc3c0954eedfb0a48be77b2e2eb90f5f82e4f347f50c",
+        "bytes": 4394,
+        "git_blob": "4db2dc99dd31ec2dd9655d3b71565a9959394ab1"
+      },
+      "transform": "none; exact license bytes"
+    },
+    {
+      "target": "app/src/main/java/ru/dikora/app/ui/screens/DalveterLicensesDialog.kt",
+      "bytes": 4812,
+      "sha256": "4fa88160826ed8945696f75fb80b39e2b6d79cc9c31110feb3bb7b3f6a1534a9",
+      "git_blob": "dde697814c35ac2c69e4567afde144bd9104c712",
+      "origin": "core overlay license dialog",
+      "base_sha256": "095e4d170d4169b0a537941bd8ff77f58e982e034221a5e92c47a8a6335fa30d",
+      "transform": "one new license title; no other changes"
+    },
+    {
+      "target": "app/src/main/res/font/golos_text.ttf",
+      "bytes": 180364,
+      "sha256": "7beaf350d662e9304e61f0781d90ff340ed013c04b2e56607a160db444be2a4c",
+      "git_blob": "7b0910806bc5fb676537ef04cf14bfeef301c593",
+      "upstream": {
+        "file": "fonts/GolosText-wght.ttf",
+        "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/golostext/GolosText%5Bwght%5D.ttf",
+        "git_blob": "7b0910806bc5fb676537ef04cf14bfeef301c593",
+        "license": "OFL-1.1",
+        "sha256": "7beaf350d662e9304e61f0781d90ff340ed013c04b2e56607a160db444be2a4c",
+        "bytes": 180364
+      },
+      "transform": "none; unchanged variable font bytes, Android local resource filename golos_text.ttf",
+      "license_notice": "app/src/main/assets/licenses/golos_text_ofl.txt",
+      "usage": "optional overlay only; bind to existing Compose variableFontFamily helper for modern typography if chosen; retain legacy map fonts"
+    }
+  ]
+}

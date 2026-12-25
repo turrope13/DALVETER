@@ -2,6 +2,9 @@ package ru.dikora.app.ui
 
 import android.content.Context
 import androidx.compose.ui.test.hasScrollToIndexAction
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
@@ -43,7 +46,12 @@ class HomeCurrentOutingNavigationTest {
             compose.waitUntil(15_000) {
                 compose.onAllNodes(androidx.compose.ui.test.hasTestTag("home-journal-RESUME")).fetchSemanticsNodes().isNotEmpty()
             }
-            compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("Текущий выезд"))
+            // The redesigned default Home has the primary Resume action. The prior
+            // "Текущий выезд" shortcut is preserved in the detailed overview.
+            compose.onNode(hasContentDescription("Уведомления и обзор") and hasClickAction()).performClick()
+            val detailed = hasTestTag("home-detailed-overview") and hasScrollToIndexAction()
+            compose.waitUntil(15_000) { compose.onAllNodes(detailed).fetchSemanticsNodes().size == 1 }
+            compose.onNode(detailed).performScrollToNode(hasText("Текущий выезд"))
             compose.onNodeWithText("Текущий выезд").performClick()
             compose.waitUntil(10_000) {
                 compose.onAllNodesWithText("Добавить событие").fetchSemanticsNodes().isNotEmpty() ||
