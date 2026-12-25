@@ -126,7 +126,25 @@ class DalveterAppearanceCaptureTest {
             compose.onNodeWithText("Это образец внешнего вида; элементы предпросмотра не открывают разделы.")
                 .performScrollTo().assertIsDisplayed()
             listOf("Светлая тема", "Тёмная тема").forEach { label ->
-                compose.onNodeWithText(label).assertIsDisplayed().assertHasNoClickAction()
+                compose.onNodeWithText(label).performScrollTo().assertIsDisplayed().assertHasNoClickAction()
+            }
+            // These are now two vertically stacked full preview cards with real Home
+            // badge and navigation examples. A 390x844 first viewport cannot show
+            // both complete cards after scrolling to the disclaimer. Verify both at
+            // their own positions, then align this capture's actual light/dark card.
+            val previewIndex = if (dark) 1 else 0
+            val previewTitle = if (dark) "Тёмная тема" else "Светлая тема"
+            compose.onNodeWithText(previewTitle).performScrollTo().assertIsDisplayed().assertHasNoClickAction()
+            // Scroll only to this card's lower navigation anchor, then prove its top and
+            // all named examples share the resulting real viewport without further scrolling.
+            val navigationExamples = compose.onAllNodesWithText("Навигация")
+            navigationExamples.assertCountEquals(2)
+            navigationExamples[previewIndex].performScrollTo().assertIsDisplayed().assertHasNoClickAction()
+            compose.onNodeWithText(previewTitle).assertIsDisplayed().assertHasNoClickAction()
+            for (label in listOf("Пример карточки", "Подпись и локальные данные", "Значки главной", "Навигация")) {
+                val examples = compose.onAllNodesWithText(label)
+                examples.assertCountEquals(2)
+                examples[previewIndex].assertIsDisplayed().assertHasNoClickAction()
             }
             compose.runOnIdle {
                 assertEquals(defaults, AppearancePreferences.read(context))

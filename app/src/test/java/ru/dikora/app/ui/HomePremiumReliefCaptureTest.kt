@@ -1,5 +1,6 @@
 package ru.dikora.app.ui
 
+import android.app.Application
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.graphics.Bitmap
@@ -40,6 +41,7 @@ import ru.dikora.app.data.appearance.AppearanceCodec
 import ru.dikora.app.ui.screens.dalveterReadyAppearanceSettings
 import ru.dikora.app.data.appearance.AppearancePreferences
 import ru.dikora.app.data.appearance.AppearanceSettings
+import ru.dikora.app.data.journal.JournalDatabase
 
 /** Actual app-root Home screenshots for every ready appearance recipe in both themes.
  * Uses the same pure production collection as the real Appearance picker (never a
@@ -47,7 +49,7 @@ import ru.dikora.app.data.appearance.AppearanceSettings
  * refresh, route or physical-device claim. */
 @OptIn(ExperimentalTestApi::class)
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34], qualifiers = "ru-rRU-sw390dp-w390dp-h844dp-mdpi", fontScale = 1f)
+@Config(sdk = [34], qualifiers = "ru-rRU-sw390dp-w390dp-h844dp-mdpi", fontScale = 1f, application = Application::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class HomePremiumReliefCaptureTest {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
@@ -108,7 +110,8 @@ class HomePremiumReliefCaptureTest {
             store.homeRegionId == null && localPrefs.getString("home_region_id_v1", null) == null &&
                 !localPrefs.contains("home_region_id_v1"))
         assertFalse("No map network consent", mapNetwork.getBoolean("enabled", false))
-        assertEmptyJournal(context, allowAbsent = true)
+        val initialJournalFile = assertEmptyJournal(context, JournalGuardPhase.BEFORE_ROOT, rootReadWitness = false)
+        var rootReadWitness = false
         fun assertPrivateFixtureUnchanged() {
             assertTrue("Home region must remain absent",
                 store.homeRegionId == null && localPrefs.getString("home_region_id_v1", null) == null &&
@@ -164,9 +167,11 @@ class HomePremiumReliefCaptureTest {
             }
             compose.waitForIdle()
             assertFirstViewport(desired.badgeStyle)
-            // Genuine empty Home has now loaded the Room repository; require its three
-            // tables to be empty before exporting any pixels, not just an empty-looking UI.
-            assertEmptyJournal(context, allowAbsent = false)
+            // The complete actual Home first viewport and genuine loaded state now
+            // witness the singleton opened by DikoraApp, but are not enough alone.
+            // Require zero aggregate rows on that same already-open Room handle.
+            rootReadWitness = true
+            assertEmptyJournal(context, JournalGuardPhase.ROOT_READY, rootReadWitness, initialJournalFile)
             compose.runOnIdle {
                 assertEquals(dark, store.isDarkTheme)
                 assertEquals(raw, prefs.getString(key, null))
@@ -192,38 +197,112 @@ class HomePremiumReliefCaptureTest {
             assertPrivateFixtureUnchanged()
             // On an aborted pre-render test the database may still be absent.
             // Never delete/repair/seed it merely to make a capture eligible.
-            assertEmptyJournal(context, allowAbsent = true)
+            assertEmptyJournal(context, JournalGuardPhase.AFTER_CLEANUP, rootReadWitness, initialJournalFile)
         }
     }
 
-    /** Exact Room journal database/table identity from JournalDatabase. Read only
-     * aggregate counts through SQLite OPEN_READONLY. Unlike opening Room before
-     * composition, this cannot trigger its onOpen guard SQL or legacy import,
-     * and cannot materialize any private rows into the test. An absent database
-     * is permitted only before root or after an aborted test; orphan sidecars fail. */
-    private fun assertEmptyJournal(context: Context, allowAbsent: Boolean) {
-        val empty = runBlocking {
+    private enum class JournalGuardPhase { BEFORE_ROOT, ROOT_READY, AFTER_CLEANUP }
+
+    /** Test-only fixed aggregate proof. Never retrieve a journal row, filename,
+     * title or coordinate. Counts are not printed even on failure. */
+    private fun allJournalCountsZero(query: (String) -> android.database.Cursor): Boolean =
+        listOf("journal_outings", "journal_events", "journal_photos").all { table ->
+            query("SELECT COUNT(*) FROM $table").use { cursor ->
+                cursor.moveToFirst() && cursor.getLong(0) == 0L && !cursor.moveToNext()
+            }
+        }
+
+    /** Before genuine root readiness, only an absent ordinary expected database
+     * with no orphan sidecars, or a separately readable empty database, is allowed.
+     * Once DikoraApp has demonstrably loaded Home, verify the already-open exact
+     * singleton it used. Room is not asked to open a closed database; its onOpen
+     * callback writes guards. No fallback opens, creates, clears, migrates or
+     * modifies a database. Do not close the root's existing connection. */
+    private fun assertEmptyJournal(
+        context: Context,
+        phase: JournalGuardPhase,
+        rootReadWitness: Boolean,
+        initialJournalFile: Boolean? = null,
+    ): Boolean {
+        check((phase == JournalGuardPhase.BEFORE_ROOT) == (initialJournalFile == null))
+        check(phase != JournalGuardPhase.BEFORE_ROOT || !rootReadWitness)
+        check(phase != JournalGuardPhase.ROOT_READY || rootReadWitness)
+        val result = runBlocking {
             withContext(Dispatchers.IO) {
                 val file = context.getDatabasePath("dikora_journal.db")
-                if (!file.exists()) {
-                    return@withContext allowAbsent && listOf("-wal", "-shm", "-journal").none { suffix ->
-                        File(file.path + suffix).exists()
-                    }
-                }
-                if (!file.isFile) return@withContext false
-                runCatching {
-                    SQLiteDatabase.openDatabase(file.absolutePath, null,
-                        SQLiteDatabase.OPEN_READONLY or SQLiteDatabase.NO_LOCALIZED_COLLATORS).use { db ->
-                        db.isReadOnly && listOf("journal_outings", "journal_events", "journal_photos").all { table ->
-                            db.rawQuery("SELECT COUNT(*) FROM $table", null).use { cursor ->
-                                cursor.moveToFirst() && cursor.getLong(0) == 0L && !cursor.moveToNext()
+                val exists = file.exists()
+                val regular = exists && file.isFile
+                val sidecar = listOf("-wal", "-shm", "-journal").any { suffix -> File(file.path + suffix).exists() }
+                val orphan = !exists && sidecar
+                // A preexisting file disappearing is not an allowable empty fixture.
+                val preFile = initialJournalFile ?: exists
+                val filesSafe = (!exists || regular) && !orphan && (!preFile || exists)
+                var directAttempted = false
+                var directReadOnly = false
+                var directQueried = false
+                var directZero = false
+                // Strict independent preexisting-file check before Home opens (or
+                // cleanup after an abort before the root witness). After a genuine
+                // witness, do not attempt a second SQLite open at all: inspect only
+                // the same already-open Room connection below. This avoids flag
+                // mismatches, locks, or callbacks from any parallel handle.
+                if (filesSafe && regular && !rootReadWitness) {
+                    directAttempted = true
+                    runCatching {
+                        SQLiteDatabase.openDatabase(file.absolutePath, null,
+                            SQLiteDatabase.OPEN_READONLY or SQLiteDatabase.NO_LOCALIZED_COLLATORS).use { db ->
+                            directReadOnly = db.isReadOnly
+                            if (directReadOnly) {
+                                directZero = allJournalCountsZero { sql -> db.rawQuery(sql, null) }
+                                directQueried = true
                             }
                         }
                     }
-                }.getOrDefault(false)
+                }
+                var roomOpen = false
+                var handleOpen = false
+                var pathMatch = false
+                var aggregateQueried = false
+                var aggregateZero = false
+                if (filesSafe && rootReadWitness) {
+                    runCatching {
+                        // Exact DikoraApp production source initializes the same
+                        // JournalDatabase singleton before Home's successful load.
+                        // There is no auto-close configured. Never request the
+                        // helper unless the root's Room database is already open.
+                        val room = JournalDatabase.get(context)
+                        roomOpen = room.isOpen
+                        if (roomOpen) {
+                            val db = room.openHelper.readableDatabase
+                            handleOpen = db.isOpen
+                            val actualPath = db.path
+                            pathMatch = handleOpen && actualPath != null && File(actualPath).isAbsolute &&
+                                File(actualPath).canonicalFile == file.canonicalFile
+                            // No acceptance of an undocumented in-memory/other path
+                            // even when a physical file is absent in Robolectric.
+                            if (pathMatch) {
+                                aggregateZero = allJournalCountsZero { sql -> db.query(sql) }
+                                aggregateQueried = true
+                            }
+                        }
+                    }
+                }
+                val accepted = filesSafe && if (rootReadWitness) {
+                    roomOpen && handleOpen && pathMatch && aggregateQueried && aggregateZero
+                } else {
+                    !exists || (directAttempted && directReadOnly && directQueried && directZero)
+                }
+                fun bit(value: Boolean) = if (value) 1 else 0
+                val diagnostic = "JOURNAL_GUARD phase=${phase.name} preFile=${bit(preFile)} file=${bit(exists)} regular=${bit(regular)} " +
+                    "sidecar=${bit(sidecar)} orphan=${bit(orphan)} roomOpen=${bit(roomOpen)} handleOpen=${bit(handleOpen)} " +
+                    "pathMatch=${bit(pathMatch)} directAttempted=${bit(directAttempted)} directReadOnly=${bit(directReadOnly)} " +
+                    "directQueried=${bit(directQueried)} directZero=${bit(directZero)} aggregateQueried=${bit(aggregateQueried)} " +
+                    "aggregateZero=${bit(aggregateZero)}"
+                Triple(accepted, diagnostic, exists)
             }
         }
-        assertTrue("Only an empty readable synthetic Room journal may be captured", empty)
+        assertTrue(result.second, result.first)
+        return result.third
     }
 
     private fun assertFirstViewport(badgeStyle: AppearanceBadgeStyle) {
