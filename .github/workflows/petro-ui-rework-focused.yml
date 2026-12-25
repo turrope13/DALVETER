@@ -15,7 +15,7 @@ jobs:
       github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
       github.ref == 'refs/heads/petro/ui-rework-20261225' &&
       github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
-      github.event.before == '128e3f613f49cab753a9eaf8e015e851a7042ce1' && github.event.after == github.sha &&
+      github.event.before == '51baf885711806efa9a2beebee3d00772b585df5' && github.event.after == github.sha &&
       github.event.head_commit.id == github.sha && github.event.forced == false &&
       github.event.deleted == false && github.event.created == false &&
       startsWith(github.event.head_commit.message, '[qa-ui-rework-focused]')
@@ -23,10 +23,10 @@ jobs:
     timeout-minutes: 45
     env:
       BASE: c70e7849f4b128fec20eae84b1bf3c39779ce222
-      SOURCE: 128e3f613f49cab753a9eaf8e015e851a7042ce1
-      PREVIOUS_GOOD: 82bbc4df54a116c0a05c7a7366376831b1376941
-      PREVIOUS_GOOD_TREE: f523aad66f9043dd9f11b60184983e8c8306ce81
-      SOURCE_TREE: 1c8b6512a4ba3699f4c3d5057a0d13dab493d860
+      SOURCE: 51baf885711806efa9a2beebee3d00772b585df5
+      PREVIOUS_GOOD: 716d69f1a624bee1fdde2d5361c3bf32340bbac3
+      PREVIOUS_GOOD_TREE: 1cb1810ce3ae0228811f58a7485a66ec5d7521f9
+      SOURCE_TREE: 6dc55e8b820d6a9181c8f212e8266854877f6522
       DALVETER_CI_MAVEN_MIRROR: '1'
     steps:
       - name: Checkout exact SHA without retained credentials
@@ -48,7 +48,7 @@ jobs:
           test "$(git rev-parse "$PREVIOUS_GOOD^{tree}")" = "$PREVIOUS_GOOD_TREE"
           test -z "$(git status --porcelain)"
           test "$(git diff --name-only "$SOURCE" HEAD)" = '.github/workflows/petro-ui-rework-focused.yml'
-          expected="$(printf '%s\n' 'app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt' 'app/src/main/java/ru/dikora/app/ui/screens/Screens.kt' 'app/src/main/java/ru/dikora/app/ui/theme/DikoraDesignSystem.kt' 'app/src/main/java/ru/dikora/app/ui/theme/DikoraNavigationAffordances.kt' 'app/src/main/java/ru/dikora/app/ui/theme/DikoraTheme.kt' 'app/src/main/res/drawable/dv_rework_chevron.xml' 'app/src/main/res/font/dalveter_body_400.ttf' 'app/src/main/res/font/dalveter_body_500.ttf' 'app/src/main/res/font/dalveter_body_600.ttf' 'app/src/main/res/font/dalveter_body_700.ttf' 'app/src/main/res/font/dalveter_heading_400.ttf' 'app/src/main/res/font/dalveter_heading_500.ttf' 'app/src/main/res/font/dalveter_heading_600.ttf' 'app/src/main/res/font/dalveter_heading_700.ttf' 'app/src/test/java/ru/dikora/app/ui/DalveterStaticTypographyTest.kt' 'app/src/test/java/ru/dikora/app/ui/DikoraBottomNavigationTest.kt' 'app/src/test/java/ru/dikora/app/ui/DikoraModernPaletteTest.kt' 'app/src/test/java/ru/dikora/app/ui/HomeSymmetricCardGeometryTest.kt' 'app/src/test/java/ru/dikora/app/ui/screens/OutingSegmentCompactUiTest.kt' 'research/design-lab/FONT_INSTANTIATION_MANIFEST.json' 'research/design-lab/instantiate_fonts.py')"
+          expected="$(printf '%s\n' 'app/src/main/java/ru/dikora/app/ui/theme/DikoraDesignSystem.kt' 'app/src/test/java/ru/dikora/app/ui/DikoraBottomNavigationTest.kt')"
           test "$(git diff --name-only "$PREVIOUS_GOOD" "$SOURCE")" = "$expected"
           git diff --exit-code "$PREVIOUS_GOOD" HEAD -- app/src/main/java/ru/dikora/app/data app/src/main/java/ru/dikora/app/ui/map app/src/main/java/ru/dikora/app/ui/screens/PlacesScreen.kt
           if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then
@@ -127,6 +127,9 @@ jobs:
                           lines=re.findall(r'(?m)^\s*at '+re.escape(cls)+r'(?:\$[\w$]+)?\.[\w$<>]+\('+re.escape(short)+r'\.kt:(\d{1,5})\)',trace)[:4]
                           numeric=re.fullmatch(r'expected:<(-?\d{1,8}(?:\.\d{1,4})?)> but was:<(-?\d{1,8}(?:\.\d{1,4})?)>',f.get('message',''))
                           diagnostics.append((short,method,kind,','.join(lines) or 'NONE',numeric.groups() if numeric else ()))
+                          if short=='DikoraBottomNavigationTest':
+                              m=re.fullmatch(r'NAV_LABEL_OVERFLOW index=([0-4]) width=(\d{1,5}) height=(\d{1,5}) didOverflowWidth=(true|false) didOverflowHeight=(true|false)',f.get('message',''))
+                              if m:print('UI_NAV_GEOMETRY','index='+m[1],'width='+m[2],'height='+m[3],'widthOverflow='+m[4],'heightOverflow='+m[5])
                   if c.find('skipped') is not None:skip+=1
           print(f'UI_FOCUS gradle_exit={os.environ["UI_RC"]} tests={tests} failed={fail} skipped={skip} suites={len(suites)}')
           for cls,method in bad[:30]:
