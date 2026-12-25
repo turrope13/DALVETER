@@ -75,7 +75,8 @@ class DalveterMotionUiTest {
     }
 
     @Test fun pressAndReleaseProgressUnderClockThenSettleWithoutReplay() {
-        Settings.Global.putFloat(resolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f)
+        assertTrue(Settings.Global.putFloat(resolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f))
+        assertEquals(1f, Settings.Global.getFloat(resolver, Settings.Global.ANIMATOR_DURATION_SCALE, 0f), 0f)
         compose.mainClock.autoAdvance = false
         val pressed = mutableStateOf(false)
         val enabled = mutableStateOf(true)
@@ -86,20 +87,39 @@ class DalveterMotionUiTest {
             SideEffect { overlay = rendered }
             Box(Modifier.size(64.dp))
         }
+        // Advance separate frames and synchronize observations with Compose's UI
+        // thread. A bulk clock jump can occur before a new animateFloatAsState
+        // target's channel/LaunchedEffect has received its first frame.
+        fun samples(frames: Int): List<Float> = List(frames) {
+            compose.mainClock.advanceTimeByFrame()
+            compose.runOnIdle { overlay }
+        }
+        fun verifyRamp(label: String, rising: Boolean) {
+            val start = compose.mainClock.currentTime
+            val values = samples(20)
+            val elapsed = compose.mainClock.currentTime - start
+            val end = if (rising) profile.pressedOverlayAlpha else 0f
+            val diagnostic = "$label elapsed=$elapsed samples=$values target=${profile.pressedOverlayAlpha}"
+            assertTrue(diagnostic, elapsed in 300L..380L)
+            // Do not accept a snap, a stalled animation, an overshoot or a replay.
+            assertTrue(diagnostic, values.any { it > 0f && it < profile.pressedOverlayAlpha })
+            assertTrue(diagnostic, values.all { it in 0f..profile.pressedOverlayAlpha })
+            assertTrue(diagnostic, values.zipWithNext().all { (before, after) ->
+                if (rising) after + 0.0001f >= before else after <= before + 0.0001f
+            })
+            assertEquals(diagnostic, end, values.last(), 0.0001f)
+        }
         compose.mainClock.advanceTimeByFrame()
         compose.runOnIdle { assertEquals(0f, overlay, 0f); pressed.value = true }
-        compose.mainClock.advanceTimeBy(96)
-        compose.runOnIdle { assertTrue(overlay > 0f && overlay < profile.pressedOverlayAlpha) }
-        compose.mainClock.advanceTimeBy(320)
-        compose.runOnIdle { assertEquals(profile.pressedOverlayAlpha, overlay, 0.0001f); pressed.value = false }
-        compose.mainClock.advanceTimeBy(96)
-        compose.runOnIdle { assertTrue(overlay > 0f && overlay < profile.pressedOverlayAlpha) }
-        compose.mainClock.advanceTimeBy(320)
-        compose.runOnIdle { assertEquals(0f, overlay, 0.0001f); pressed.value = true }
-        compose.mainClock.advanceTimeBy(64)
+        verifyRamp("press", rising = true)
+        compose.runOnIdle { pressed.value = false }
+        verifyRamp("release", rising = false)
+        compose.runOnIdle { pressed.value = true }
+        val active = samples(8)
+        assertTrue("second press must have started before disabling: $active", active.any { it > 0f })
         compose.runOnIdle { enabled.value = false }
-        compose.mainClock.advanceTimeByFrame()
-        compose.runOnIdle { assertEquals(0f, overlay, 0f) }
+        val disabled = samples(2)
+        assertEquals("disabled feedback must snap: $disabled", 0f, disabled.last(), 0f)
     }
 
     @Test fun entryFadesOnceAndModeOrEnabledChangesNeverReplayIt() {

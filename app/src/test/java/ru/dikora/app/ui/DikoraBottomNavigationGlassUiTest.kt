@@ -2,7 +2,10 @@ package ru.dikora.app.ui
 
 import android.content.Context
 import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Rect
 import android.provider.Settings
+import androidx.activity.ComponentActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -13,13 +16,12 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.*
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
@@ -42,13 +44,15 @@ import ru.dikora.app.data.appearance.AppearanceGlassMode
 import ru.dikora.app.data.appearance.AppearanceMotion
 import ru.dikora.app.data.appearance.AppearanceSettings
 import kotlin.math.abs
+import kotlin.math.ceil
+import kotlin.math.floor
 
 @OptIn(ExperimentalTestApi::class)
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], qualifiers = "w390dp-h844dp-mdpi")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class DikoraBottomNavigationGlassUiTest {
-    @get:Rule val compose = createComposeRule()
+    @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
 
     private val labels = listOf("Главная", "Карта", "Выезд", "Инструменты", "Ещё")
     private val role = SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Tab)
@@ -249,10 +253,39 @@ class DikoraBottomNavigationGlassUiTest {
         return image.getPixel(image.width / 8, image.height / 2)
     }
 
-    private fun bitmap(tag: String): Bitmap = requireNotNull(
-        compose.onNodeWithTag(tag, useUnmergedTree = true).assertIsDisplayed().captureToImage()
-            .asAndroidBitmap().copy(Bitmap.Config.ARGB_8888, false)
-    )
+    /** Attached-window NATIVE View rendering, as used by the accepted icon visual gate.
+     * captureToImage timed out on this host. Crop the actual fully visible semantics bounds,
+     * not a token proxy or reconstructed image. A paused test clock must not move during capture. */
+    private fun bitmap(tag: String): Bitmap {
+        val frozen = !compose.mainClock.autoAdvance
+        val before = compose.mainClock.currentTime
+        val node = compose.onNodeWithTag(tag, useUnmergedTree = true).assertIsDisplayed().fetchSemanticsNode()
+        val bounds = node.boundsInWindow
+        assertTrue("$tag invalid window bounds", listOf(bounds.left, bounds.top, bounds.right, bounds.bottom).all { it.isFinite() })
+        assertTrue("$tag clipped or empty bounds", bounds.width > 0f && bounds.height > 0f &&
+            abs(bounds.width - node.size.width) <= 1f && abs(bounds.height - node.size.height) <= 1f)
+        // Unlike runOnIdle or captureToImage, runOnUiThread does not wait for a later
+        // rendered frame. The animation test alone advances MainTestClock deliberately.
+        val cropped = compose.runOnUiThread {
+            val view = compose.activity.window.decorView
+            check(view.isAttachedToWindow && view.width == 390 && view.height > 0 && view.resources.displayMetrics.densityDpi == 160)
+            val origin = IntArray(2)
+            view.getLocationInWindow(origin)
+            val box = Rect(floor(bounds.left - origin[0]).toInt(), floor(bounds.top - origin[1]).toInt(),
+                ceil(bounds.right - origin[0]).toInt(), ceil(bounds.bottom - origin[1]).toInt())
+            assertTrue("$tag outside decor or empty crop", box.left >= 0 && box.top >= 0 &&
+                box.right <= view.width && box.bottom <= view.height && box.width() > 0 && box.height() > 0)
+            val frame = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
+            try {
+                view.draw(Canvas(frame))
+                val pixels = IntArray(box.width() * box.height())
+                frame.getPixels(pixels, 0, box.width(), box.left, box.top, box.width(), box.height())
+                Bitmap.createBitmap(pixels, box.width(), box.height(), Bitmap.Config.ARGB_8888)
+            } finally { frame.recycle() }
+        }
+        if (frozen) assertEquals("$tag capture advanced the paused animation clock", before, compose.mainClock.currentTime)
+        return cropped
+    }
 
     private fun colorDistance(a: Int, b: Int): Int =
         abs(android.graphics.Color.red(a) - android.graphics.Color.red(b)) +

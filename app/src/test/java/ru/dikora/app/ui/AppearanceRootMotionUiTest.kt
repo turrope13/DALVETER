@@ -26,7 +26,6 @@ import ru.dikora.app.data.PreferenceWriteResult
 import ru.dikora.app.data.appearance.AppearanceMotion
 import ru.dikora.app.data.appearance.AppearancePreferences
 import ru.dikora.app.data.appearance.AppearanceSettings
-import ru.dikora.app.ui.screens.metCityPilotEnabled
 
 /** Actual root non-map tab semantics during, not just after, the transition. */
 @RunWith(RobolectricTestRunner::class)
@@ -47,9 +46,13 @@ class AppearanceRootMotionUiTest {
         val resolver = context.contentResolver
         val oldScale = Settings.Global.getFloat(resolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f)
         val appearance = AppearanceSettings(motion = motion)
-        assertFalse("Require the ordinary local weather configuration", metCityPilotEnabled())
+        // The focused debug suite has the acceptance-pilot application ID. This
+        // test never enters Weather or grants a city refresh; a missing region
+        // also prevents a named city from being resolved by the pilot. Keep the
+        // actual local/no-map-network conditions instead of rejecting the build.
+        val mapNetwork = context.getSharedPreferences("map_network", Context.MODE_PRIVATE)
         assertNull("Require a clean synthetic guest without a home region", store.homeRegionId)
-        assertFalse(context.getSharedPreferences("map_network", Context.MODE_PRIVATE).getBoolean("enabled", false))
+        assertFalse(mapNetwork.getBoolean("enabled", false))
         try {
             // Deliberately enable platform animation to exercise the stored OFF/REDUCED mode,
             // rather than accidentally proving the system-wide duration scale of zero.
@@ -105,7 +108,11 @@ class AppearanceRootMotionUiTest {
             assertOnlyHub("Инструменты", "tools")
             compose.mainClock.advanceTimeBy(320)
             assertOnlyHub("Инструменты", "tools")
-            compose.runOnIdle { assertEquals(appearance, AppearancePreferences.read(context)) }
+            compose.runOnIdle {
+                assertEquals(appearance, AppearancePreferences.read(context))
+                assertNull(store.homeRegionId)
+                assertFalse(mapNetwork.getBoolean("enabled", false))
+            }
         } finally {
             compose.mainClock.autoAdvance = true
             Settings.Global.putFloat(resolver, Settings.Global.ANIMATOR_DURATION_SCALE, oldScale)
@@ -117,6 +124,8 @@ class AppearanceRootMotionUiTest {
 
     private fun assertOnlyHub(label: String, active: String) {
         compose.onNode(bottomTab(label)).assertIsSelected()
+        // This is the exact explicit city-pilot refresh action; no hub may expose it.
+        compose.onNodeWithText("Получить прогноз").assertDoesNotExist()
         for (hub in listOf("outing", "tools", "more")) {
             // Unmerged tree is intentional: don't accept an outgoing screen merely
             // because its alpha is zero or an ancestor merges its semantics.

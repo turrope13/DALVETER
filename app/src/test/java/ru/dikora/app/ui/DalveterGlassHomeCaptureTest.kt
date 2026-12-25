@@ -192,10 +192,22 @@ class DalveterGlassHomeCaptureTest {
         compose.onNodeWithTag("home-detailed-overview").assertDoesNotExist()
         val role = SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Tab)
         val labels = listOf("Главная", "Карта", "Выезд", "Инструменты", "Ещё")
+        // Home's mounted NavigationDrawerItem also exposes Role.Tab and "Главная".
+        // Scope interaction geometry to the actual glass dock, not off-screen drawer roles.
+        // Accessible names locate targets; the independent text layout gate below still
+        // requires all five visible, full labels and rejects icon-only fallback at 390dp.
+        val dockRole = role and hasAnyAncestor(nav)
+        val dockCount = compose.onAllNodes(dockRole).fetchSemanticsNodes().size
+        assertEquals("NAV_DOCK_ROLE_COUNT count=${dockCount.coerceIn(0, 20)}", 5, dockCount)
         val targets = labels.mapIndexed { index, label ->
-            // Real visible text, not the icon-only contentDescription fallback.
-            val target = compose.onNode(role and hasText(label))
-                .assertIsDisplayed().assertHasClickAction().assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp)
+            val matcher = dockRole and (hasText(label) or hasContentDescription(label))
+            val count = compose.onAllNodes(matcher).fetchSemanticsNodes().size
+            assertEquals("NAV_DOCK_TARGET_COUNT index=$index count=${count.coerceIn(0, 20)}", 1, count)
+            val target = compose.onNode(matcher)
+            target.assertIsDisplayed()
+            target.assertHasClickAction()
+            target.assertWidthIsAtLeast(48.dp)
+            target.assertHeightIsAtLeast(48.dp)
             if (index == 0) target.assertIsSelected() else target.assertIsNotSelected()
             assertUnclipped(target, "nav $index")
             target.fetchSemanticsNode().boundsInRoot
@@ -205,7 +217,8 @@ class DalveterGlassHomeCaptureTest {
         val textGeometry = labels.mapIndexed { index, label ->
             val text = hasText(label) and hasAnyAncestor(nav) and
                 SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult)
-            compose.onAllNodes(text, useUnmergedTree = true).assertCountEquals(1)
+            val count = compose.onAllNodes(text, useUnmergedTree = true).fetchSemanticsNodes().size
+            assertEquals("NAV_DOCK_LABEL_COUNT index=$index count=${count.coerceIn(0, 20)}", 1, count)
             val node = compose.onNode(text, useUnmergedTree = true).assertIsDisplayed()
             val layouts = mutableListOf<TextLayoutResult>()
             node.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { get -> assertTrue(get(layouts)) }
