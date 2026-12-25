@@ -1671,6 +1671,28 @@ internal fun HomeDashboardInfoPanel(
     }
 }
 
+/** Supply the real allocated header width to Text, instead of its rounded
+ * intrinsic width. Reserve actual measured paragraph/line height without a fixed
+ * cap; badges and all larger-font/multiline headers retain natural growth. */
+@Composable
+private fun HomeDashboardMeasuredTitle(title: String) {
+    val style = MaterialTheme.typography.titleLarge.copy(fontSize = 22.sp,
+        lineHeight = 28.sp, letterSpacing = 0.sp, fontWeight = FontWeight.Bold)
+    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val density = androidx.compose.ui.platform.LocalDensity.current
+        val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+        val widthPx = with(density) { maxWidth.roundToPx() }.coerceAtLeast(1)
+        val measured = measurer.measure(androidx.compose.ui.text.AnnotatedString(title), style = style,
+            constraints = androidx.compose.ui.unit.Constraints(minWidth = widthPx, maxWidth = widthPx))
+        val lineBottom = if (measured.lineCount > 0) measured.getLineBottom(measured.lineCount - 1) else 0f
+        val heightPx = kotlin.math.ceil(maxOf(measured.size.height.toFloat(), measured.multiParagraph.height,
+            lineBottom)).toInt()
+        val minimumHeight = with(density) { heightPx.toDp() + 2.dp }
+        Text(title, modifier = Modifier.fillMaxWidth().heightIn(min = minimumHeight).semantics { heading() },
+            style = style)
+    }
+}
+
 /** Equal 198dp minimum cards for ordinary content, with natural growth for larger
  * fonts, real user text, or warnings. The CTA and shortcuts alone own actions. */
 @Composable
@@ -1715,9 +1737,7 @@ internal fun HomeDashboardBlock(
                     HomePremiumBadge(iconKey, appearance.badgeStyle, LocalAppearanceIconStyle.current, colors,
                         Modifier.testTag("home-expressive-icon-$tag"))
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text(title, modifier = Modifier.semantics { heading() },
-                            style = MaterialTheme.typography.titleLarge.copy(fontSize = 22.sp,
-                                lineHeight = 28.sp, letterSpacing = 0.sp), fontWeight = FontWeight.Bold)
+                        HomeDashboardMeasuredTitle(title)
                         subtitle?.let {
                             Text(it, style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 17.sp, letterSpacing = 0.sp),
                                 fontWeight = FontWeight.Medium, color = colors.onSurfaceVariant)

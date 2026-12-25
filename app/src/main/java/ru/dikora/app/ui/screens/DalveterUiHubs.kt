@@ -287,7 +287,12 @@ private fun DalveterHubTile(
     // palette: a bright upper face in light mode, a lifted dark upper face in dark mode.
     // Keep the primary action completely opaque and the contrast-tested text unchanged.
     val dark = colors.background.luminance() < 0.5f
-    val top = if (dark) colors.surfaceContainerHigh else colors.surface
+    val top = if (dark) {
+        // Some premium dark palettes intentionally alias High to Surface. Choose
+        // their next existing opaque tonal role to avoid a flat, indistinct card.
+        if (premium && colors.surfaceContainerHigh == colors.surface) colors.surfaceContainerHighest
+        else colors.surfaceContainerHigh
+    } else colors.surface
     val bottom = if (dark) colors.surface else colors.surfaceContainerLow
     val rim = if (premium) colors.outlineVariant.copy(alpha = if (dark) 0.30f else 0.14f) else colors.outlineVariant
     val fill = if (primary) Modifier.background(colors.primary) else if (premium) Modifier.background(Brush.verticalGradient(

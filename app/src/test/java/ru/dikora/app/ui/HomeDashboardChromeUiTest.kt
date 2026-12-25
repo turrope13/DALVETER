@@ -108,8 +108,30 @@ class HomeDashboardChromeUiTest {
         title.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { assertTrue(it(layouts)) }
         val layout = layouts.single()
         assertEquals(22.sp, layout.layoutInput.style.fontSize)
-        assertEquals(1, layout.lineCount)
-        assertFalse(layout.hasVisualOverflow)
+        val diagnostic = homeLayoutDiagnostic(layout, "Погода".length)
+        assertEquals(diagnostic, 1, layout.lineCount)
+        assertEquals(diagnostic, "Погода".length, layout.getLineEnd(0, visibleEnd = true))
+        assertFalse(diagnostic, layout.hasVisualOverflow || layout.isLineEllipsized(0))
+        val visible = title.getBoundsInRoot()
+        val full = title.getUnclippedBoundsInRoot()
+        assertEquals("Title must not be clipped horizontally", (full.right-full.left).value, (visible.right-visible.left).value, 1f)
+        assertEquals("Title must not be clipped vertically", (full.bottom-full.top).value, (visible.bottom-visible.top).value, 1f)
+    }
+
+    /** Numeric-only layout receipt. The CI allowlist never exports user or label text. */
+    private fun homeLayoutDiagnostic(layout: TextLayoutResult, expectedEnd: Int): String {
+        val lines = layout.lineCount
+        val end = if (lines > 0) layout.getLineEnd(lines-1, visibleEnd = true) else -1
+        val ellipsized = (0 until lines).any(layout::isLineEllipsized)
+        val left = (0 until lines).minOfOrNull(layout::getLineLeft) ?: 0f
+        val right = (0 until lines).maxOfOrNull(layout::getLineRight) ?: 0f
+        val bottom = if (lines > 0) layout.getLineBottom(lines-1) else 0f
+        fun px(value: Float) = if (value.isFinite()) kotlin.math.ceil(value).toInt().coerceIn(-1, 99999) else -1
+        return "DV_HOME_LAYOUT widthPx=${layout.size.width} heightPx=${layout.size.height} " +
+            "paragraphWidthPx=${px(layout.multiParagraph.width)} paragraphHeightPx=${px(layout.multiParagraph.height)} " +
+            "overflowWidth=${layout.didOverflowWidth} overflowHeight=${layout.didOverflowHeight} " +
+            "lines=$lines lastEnd=$end expectedEnd=$expectedEnd ellipsized=$ellipsized " +
+            "leftPx=${px(left)} rightPx=${px(right)} bottomPx=${px(bottom)}"
     }
 
     /** Sample the real card's upper rim and interior, away from title, icon and rounded corners. */

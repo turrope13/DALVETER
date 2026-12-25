@@ -336,10 +336,27 @@ class HomePremiumReliefCaptureTest {
         node.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { assertTrue(it(layouts)) }
         val layout = layouts.single()
         assertEquals(label, layout.layoutInput.text.text)
-        assertEquals("Complete Home label remains on one line", 1, layout.lineCount)
-        assertEquals(label.length, layout.getLineEnd(0, visibleEnd = true))
-        assertFalse(layout.hasVisualOverflow || layout.isLineEllipsized(0))
+        val diagnostic = homeLayoutDiagnostic(layout, label.length)
+        assertEquals(diagnostic, 1, layout.lineCount)
+        assertEquals(diagnostic, label.length, layout.getLineEnd(0, visibleEnd = true))
+        assertFalse(diagnostic, layout.hasVisualOverflow || layout.isLineEllipsized(0))
         assertUnclipped(node, "Home label")
+    }
+
+    /** Numeric-only layout receipt. The CI allowlist never exports user or label text. */
+    private fun homeLayoutDiagnostic(layout: TextLayoutResult, expectedEnd: Int): String {
+        val lines = layout.lineCount
+        val end = if (lines > 0) layout.getLineEnd(lines-1, visibleEnd = true) else -1
+        val ellipsized = (0 until lines).any(layout::isLineEllipsized)
+        val left = (0 until lines).minOfOrNull(layout::getLineLeft) ?: 0f
+        val right = (0 until lines).maxOfOrNull(layout::getLineRight) ?: 0f
+        val bottom = if (lines > 0) layout.getLineBottom(lines-1) else 0f
+        fun px(value: Float) = if (value.isFinite()) kotlin.math.ceil(value).toInt().coerceIn(-1, 99999) else -1
+        return "DV_HOME_LAYOUT widthPx=${layout.size.width} heightPx=${layout.size.height} " +
+            "paragraphWidthPx=${px(layout.multiParagraph.width)} paragraphHeightPx=${px(layout.multiParagraph.height)} " +
+            "overflowWidth=${layout.didOverflowWidth} overflowHeight=${layout.didOverflowHeight} " +
+            "lines=$lines lastEnd=$end expectedEnd=$expectedEnd ellipsized=$ellipsized " +
+            "leftPx=${px(left)} rightPx=${px(right)} bottomPx=${px(bottom)}"
     }
 
     private fun assertUnclipped(node: SemanticsNodeInteraction, label: String) {

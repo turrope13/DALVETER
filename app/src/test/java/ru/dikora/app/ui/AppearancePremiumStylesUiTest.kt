@@ -128,7 +128,20 @@ class AppearancePremiumStylesUiTest {
         val result = layouts.single()
         assertEquals(label, result.layoutInput.text.text)
         assertEquals(2f, result.layoutInput.density.fontScale, 0f)
-        assertFalse("Preset $index must wrap without clipping", result.hasVisualOverflow)
+        val lineCount = result.lineCount
+        val lastEnd = if (lineCount > 0) result.getLineEnd(lineCount - 1, visibleEnd = true) else -1
+        val lastBottom = if (lineCount > 0) result.getLineBottom(lineCount - 1) else -1f
+        val ellipsized = (0 until lineCount).any(result::isLineEllipsized)
+        val left = (0 until lineCount).minOfOrNull(result::getLineLeft) ?: 0f
+        val right = (0 until lineCount).maxOfOrNull(result::getLineRight) ?: 0f
+        fun bound(value: Int) = value.coerceIn(-1, 99999)
+        fun px(value: Float) = if (value.isFinite()) bound(kotlin.math.ceil(value).toInt()) else -1
+        val diagnostic = "DV_APPEARANCE_LAYOUT widthPx=${bound(result.size.width)} heightPx=${bound(result.size.height)} " +
+            "paragraphWidthPx=${px(result.multiParagraph.width)} paragraphHeightPx=${px(result.multiParagraph.height)} " +
+            "overflowWidth=${result.didOverflowWidth} overflowHeight=${result.didOverflowHeight} " +
+            "lines=${bound(lineCount)} lastEnd=${bound(lastEnd)} expectedEnd=${bound(label.length)} ellipsized=$ellipsized leftPx=${px(left)} rightPx=${px(right)} bottomPx=${px(lastBottom)}"
+        assertTrue("Preset index outside fixed fixture", index in 0..9)
+        assertFalse(diagnostic, result.hasVisualOverflow)
         assertTrue(result.lineCount > 0 && !result.multiParagraph.didExceedMaxLines &&
             (0 until result.lineCount).none(result::isLineEllipsized))
         assertEquals(label.length, result.getLineEnd(result.lineCount-1, visibleEnd = true))

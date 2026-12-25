@@ -107,7 +107,11 @@ class DalveterAppearanceCaptureTest {
             await(appearance).assertExists()
             compose.onNode(more).assertDoesNotExist()
             compose.onNode(back).performScrollTo().assertIsEnabled().assertIsDisplayed()
-            compose.onNode(baseNeutral).assertIsSelected().assertIsDisplayed()
+            compose.onNode(baseNeutral).performScrollTo().assertIsSelected().assertIsDisplayed()
+            // Ten genuine ready styles now precede the base palette selector.
+            // Verify that selector at its real position, then capture the actual top.
+            compose.onNode(back).performScrollTo().assertIsEnabled().assertIsDisplayed()
+            compose.onNodeWithText("Готовые стили").assertIsDisplayed()
             compose.onNodeWithText("Оформление").assertIsDisplayed()
             compose.onNode(apply).assertIsNotEnabled()
             capture("redesign-appearance-top-$suffix")

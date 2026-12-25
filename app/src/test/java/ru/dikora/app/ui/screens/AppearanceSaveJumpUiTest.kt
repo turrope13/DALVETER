@@ -141,8 +141,22 @@ class AppearanceSaveJumpUiTest {
         val layout = layouts.single()
         assertEquals(2f, layout.layoutInput.density.fontScale, 0f)
         assertEquals("К сохранению", layout.layoutInput.text.text)
-        assertFalse(layout.didOverflowHeight || layout.didOverflowWidth || (0 until layout.lineCount).any(layout::isLineEllipsized))
-        assertEquals("К сохранению".length, layout.getLineEnd(layout.lineCount - 1, visibleEnd = true))
+        assertTrue("Jump label must lay out at least one line", layout.lineCount > 0)
+        val ellipsized = (0 until layout.lineCount).any(layout::isLineEllipsized)
+        val measuredEnd = layout.getLineEnd(layout.lineCount - 1, visibleEnd = true)
+        val diagnostic = "DV_APPEARANCE_LAYOUT widthPx=${layout.size.width} heightPx=${layout.size.height} " +
+            "paragraphWidthPx=${layout.multiParagraph.width} paragraphHeightPx=${layout.multiParagraph.height} " +
+            "overflowWidth=${layout.didOverflowWidth} overflowHeight=${layout.didOverflowHeight} " +
+            "lines=${layout.lineCount} lastEnd=$measuredEnd expectedEnd=${"К сохранению".length} " +
+            "ellipsized=$ellipsized leftPx=${(0 until layout.lineCount).minOf(layout::getLineLeft)} " +
+            "rightPx=${(0 until layout.lineCount).maxOf(layout::getLineRight)} " +
+            "bottomPx=${layout.getLineBottom(layout.lineCount - 1)}"
+        assertFalse(diagnostic, layout.didOverflowHeight || layout.didOverflowWidth || ellipsized)
+        assertEquals(diagnostic, "К сохранению".length, measuredEnd)
+        val visible = text.getBoundsInRoot()
+        val full = text.getUnclippedBoundsInRoot()
+        assertEquals("Complete label width", (full.right-full.left).value, (visible.right-visible.left).value, 1f)
+        assertEquals("Complete label height", (full.bottom-full.top).value, (visible.bottom-visible.top).value, 1f)
     }
 
     private fun assertViewport(expectedHeight: Int): DpRect {

@@ -280,7 +280,27 @@ internal fun AppearanceScreen(
                 modifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.touchTarget)
                     .dvTestTag("appearance-jump-to-save"),
                 shape = DikoraTokens.controlRadius,
-            ) { Text("К сохранению") }
+            ) {
+                // The outlined button's real padded width is the label's viewport. Avoid the
+                // shrink-wrapped intrinsic paragraph rounding that can flag a clipped glyph at
+                // enlarged font scales. Wrap normally; reserve the measured full paragraph height.
+                BoxWithConstraints(Modifier.fillMaxWidth()) {
+                    val label = "К сохранению"
+                    val labelStyle = MaterialTheme.typography.labelLarge.copy(
+                        textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+                    val labelDensity = LocalDensity.current
+                    val availableWidthPx = with(labelDensity) { maxWidth.roundToPx() }.coerceAtLeast(1)
+                    val labelMeasurer = androidx.compose.ui.text.rememberTextMeasurer()
+                    val measured = labelMeasurer.measure(
+                        androidx.compose.ui.text.AnnotatedString(label), style = labelStyle,
+                        constraints = androidx.compose.ui.unit.Constraints(maxWidth = availableWidthPx))
+                    val lineBottom = if (measured.lineCount > 0) measured.getLineBottom(measured.lineCount - 1) else 0f
+                    val paragraphHeightPx = kotlin.math.ceil(maxOf(
+                        measured.size.height.toFloat(), measured.multiParagraph.height, lineBottom)).toInt()
+                    val minimumHeight = with(labelDensity) { paragraphHeightPx.toDp() + 2.dp }
+                    Text(label, modifier = Modifier.fillMaxWidth().heightIn(min = minimumHeight), style = labelStyle)
+                }
+            }
 
             AppearanceHeading("Готовые стили", "Выберите стиль как черновик. Затем измените любой параметр и подтвердите сохранение. Светлая или тёмная тема не переключается автоматически.")
             Column(Modifier.fillMaxWidth().selectableGroup(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -641,30 +661,76 @@ private fun ReadyAppearanceStyleOption(
     val colors = MaterialTheme.colorScheme
     val shape = DikoraTokens.controlRadius
     val foreground = if (selected) colors.onPrimaryContainer else colors.onSurface
-    Row(
-        Modifier.fillMaxWidth().heightIn(min = DikoraTokens.controlHeight)
-            .dvTestTag("appearance-ready-${preset.key}").clip(shape)
-            .background(if (selected) colors.primaryContainer else colors.surface)
-            .border(1.dp, colors.outlineVariant, shape)
-            .selectable(selected = selected, enabled = enabled, role = Role.RadioButton, onClick = onClick)
-            .padding(DikoraTokens.spaceSmall),
-        horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            // Actual resolved day/night samples, not a static concept image.
-            listOf(light, dark).forEach { scheme ->
-                Box(Modifier.size(28.dp).clip(shape).background(scheme.background).border(1.dp, colors.outline, shape),
-                    contentAlignment = Alignment.Center) {
-                    Box(Modifier.size(17.dp).clip(shape).background(scheme.primary))
+    val optionModifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.controlHeight)
+        .dvTestTag("appearance-ready-${preset.key}").clip(shape)
+        .background(if (selected) colors.primaryContainer else colors.surface)
+        .border(1.dp, colors.outlineVariant, shape)
+        .selectable(selected = selected, enabled = enabled, role = Role.RadioButton, onClick = onClick)
+        .padding(DikoraTokens.spaceSmall)
+    if (LocalDensity.current.fontScale >= 1.3f) {
+        // At high text scale the ordinary weighted column may be narrower than a single
+        // Cyrillic word. Put the decorative color samples and passive radio on their own
+        // row; give both native text paragraphs all remaining width in one selectable card.
+        Column(optionModifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically) {
+                Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+                    listOf(light, dark).forEach { scheme ->
+                        Box(Modifier.size(28.dp).clip(shape).background(scheme.background).border(1.dp, colors.outline, shape),
+                            contentAlignment = Alignment.Center) {
+                            Box(Modifier.size(17.dp).clip(shape).background(scheme.primary))
+                        }
+                    }
+                }
+                RadioButton(selected = selected, onClick = null, enabled = enabled)
+            }
+            BoxWithConstraints(Modifier.fillMaxWidth()) {
+                val density = LocalDensity.current
+                val availableWidth = maxWidth
+                val widthPx = with(density) { availableWidth.roundToPx() }.coerceAtLeast(1)
+                Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    AppearanceReadyCompleteText(preset.label,
+                        MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold), foreground, widthPx)
+                    AppearanceReadyCompleteText(preset.description, MaterialTheme.typography.bodySmall, foreground, widthPx)
                 }
             }
         }
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(preset.label, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = foreground)
-            Text(preset.description, style = MaterialTheme.typography.bodySmall, color = foreground)
+    } else {
+        Row(optionModifier, horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                // Actual resolved day/night samples, not a static concept image.
+                listOf(light, dark).forEach { scheme ->
+                    Box(Modifier.size(28.dp).clip(shape).background(scheme.background).border(1.dp, colors.outline, shape),
+                        contentAlignment = Alignment.Center) {
+                        Box(Modifier.size(17.dp).clip(shape).background(scheme.primary))
+                    }
+                }
+            }
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(preset.label, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = foreground)
+                Text(preset.description, style = MaterialTheme.typography.bodySmall, color = foreground)
+            }
+            RadioButton(selected = selected, onClick = null, enabled = enabled)
         }
-        RadioButton(selected = selected, onClick = null, enabled = enabled)
     }
+}
+
+/** Preserve all native text at accessibility font scales, using the exact assigned width. */
+@Composable
+private fun AppearanceReadyCompleteText(
+    text: String,
+    style: androidx.compose.ui.text.TextStyle,
+    color: Color,
+    widthPx: Int,
+) {
+    val density = LocalDensity.current
+    val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+    val measured = measurer.measure(androidx.compose.ui.text.AnnotatedString(text), style = style,
+        constraints = androidx.compose.ui.unit.Constraints(maxWidth = widthPx))
+    val lastLineBottom = if (measured.lineCount > 0) measured.getLineBottom(measured.lineCount - 1) else 0f
+    val contentHeightPx = kotlin.math.ceil(maxOf(measured.size.height.toFloat(), measured.multiParagraph.height, lastLineBottom)).toInt()
+    val minimumHeight = with(density) { contentHeightPx.toDp() + 2.dp }
+    Text(text = text, style = style, color = color, modifier = Modifier.fillMaxWidth().heightIn(min = minimumHeight))
 }
 
 @Composable
