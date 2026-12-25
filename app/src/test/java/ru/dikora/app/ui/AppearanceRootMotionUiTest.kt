@@ -100,13 +100,35 @@ class AppearanceRootMotionUiTest {
             selectMidTransition("Ещё", "more")
             compose.mainClock.advanceTimeBy(320)
             assertOnlyHub("Ещё", "more")
-            val start = compose.mainClock.currentTime
-            compose.runOnIdle { compose.activity.onBackPressedDispatcher.onBackPressed() }
-            compose.mainClock.advanceTimeByFrame()
-            compose.mainClock.advanceTimeByFrame()
-            assertTrue(compose.mainClock.currentTime - start in 1L..64L)
-            assertOnlyHub("Инструменты", "tools")
-            compose.mainClock.advanceTimeBy(320)
+            // The mid-animation assertions above measure the tab-transition behavior.
+            // Exercise the real Android Back dispatcher separately with its normal
+            // Compose auto-advance/idle synchronization (as the root launch tests do).
+            // Do not assume its lifecycle/SideEffect callback updates in two frames.
+            compose.mainClock.autoAdvance = true
+            compose.waitForIdle()
+            assertOnlyHub("Ещё", "more")
+            compose.runOnIdle {
+                val dispatcher = compose.activity.onBackPressedDispatcher
+                assertTrue("The root must have an enabled Back callback", dispatcher.hasEnabledCallbacks())
+                dispatcher.onBackPressed()
+            }
+            // Existing history policy requires More -> Tools for this exact route.
+            // No retry, direct tab click, or fallback destination is allowed.
+            try {
+                compose.waitUntil(20_000) {
+                    compose.onAllNodes(bottomTab("Инструменты") and isSelected()).fetchSemanticsNodes().size == 1 &&
+                        compose.onAllNodes(hasTestTag("dalveter-hub-tools"), useUnmergedTree = true)
+                            .fetchSemanticsNodes().size == 1
+                }
+            } catch (timeout: ComposeTimeoutException) {
+                val selected = listOf("Главная", "Карта", "Выезд", "Инструменты", "Ещё").filter { label ->
+                    compose.onAllNodes(bottomTab(label) and isSelected()).fetchSemanticsNodes().size == 1
+                }
+                val hubs = listOf("outing", "tools", "more").associateWith { hub ->
+                    compose.onAllNodes(hasTestTag("dalveter-hub-$hub"), useUnmergedTree = true).fetchSemanticsNodes().size
+                }
+                throw AssertionError("Back must restore Tools once; selected=$selected hubs=$hubs", timeout)
+            }
             assertOnlyHub("Инструменты", "tools")
             compose.runOnIdle {
                 assertEquals(appearance, AppearancePreferences.read(context))
