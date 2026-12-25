@@ -111,7 +111,12 @@ class SharedPreferencesAiStorage internal constructor(private val prefs: SharedP
                     is AiLoadResult.Success -> result.snapshot
                     is AiLoadResult.Failure -> return@synchronized AiWriteResult.Failure(result.message)
                 }
-                val next = try { transform(before).sanitized().withoutInactiveCloudKey().also(::validate) } catch (error: Exception) {
+                val next = try {
+                    val candidate = transform(before).sanitized().withoutInactiveCloudKey()
+                    // Enforce the raw profile limits before normalizing blanks or shortening notes.
+                    validate(candidate)
+                    candidate.withCanonicalUserProfile()
+                } catch (error: Exception) {
                     return@synchronized AiWriteResult.Failure(error.message ?: "Изменение AI отклонено.")
                 }
                 val encoded = try {
@@ -167,6 +172,18 @@ class SharedPreferencesAiStorage internal constructor(private val prefs: SharedP
         })
     })
 
+    // Match the profile that will be read back, before committing and comparing snapshots.
+    private fun AiSnapshot.withCanonicalUserProfile(): AiSnapshot {
+        val profile = preferences.userProfile
+        return copy(preferences = preferences.copy(userProfile = profile.copy(
+            favoriteSpecies = profile.favoriteSpecies.filter(String::isNotBlank),
+            preferredGearCategories = profile.preferredGearCategories.filter(String::isNotBlank),
+            preferredWaterTypes = profile.preferredWaterTypes.filter(String::isNotBlank),
+            generalizedLocations = profile.generalizedLocations.filter(String::isNotBlank),
+            customNotes = sanitizeAiText(profile.customNotes, 500)
+        )))
+    }
+
     private fun AiSnapshot.toJson() = JSONObject()
         .put("schemaVersion", SCHEMA_VERSION)
         .put("preferences", JSONObject()
@@ -189,7 +206,7 @@ class SharedPreferencesAiStorage internal constructor(private val prefs: SharedP
                 .put("preferredWaterTypes", JSONArray().apply { preferences.userProfile.preferredWaterTypes.forEach { put(it) } })
                 .put("experienceLevel", preferences.userProfile.experienceLevel.name)
                 .put("generalizedLocations", JSONArray().apply { preferences.userProfile.generalizedLocations.forEach { put(it) } })
-                .put("customNotes", sanitizeAiText(preferences.userProfile.customNotes, 500)))
+                .put("customNotes", preferences.userProfile.customNotes))
             .put("feedbackProfile", JSONObject()
                 .put("helpfulTopics", JSONObject().apply { preferences.feedbackProfile.helpfulTopics.forEach { (k, v) -> put(k, v) } })
                 .put("unhelpfulTopics", JSONObject().apply { preferences.feedbackProfile.unhelpfulTopics.forEach { (k, v) -> put(k, v) } })
