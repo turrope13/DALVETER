@@ -15,7 +15,7 @@ jobs:
       github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
       github.ref == 'refs/heads/petro/ui-glass-20261225' &&
       github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
-      github.event.before == 'e727fc33ef9bc914037f119700adaea8877de11d' && github.event.after == github.sha &&
+      github.event.before == '937c925b4c4ada9380c380a323fdfe136a61640a' && github.event.after == github.sha &&
       github.event.head_commit.id == github.sha && github.event.forced == false &&
       github.event.deleted == false && github.event.created == false &&
       startsWith(github.event.head_commit.message, '[qa-ui-rework-focused]')
@@ -23,17 +23,17 @@ jobs:
     timeout-minutes: 45
     env:
       BASE: c70e7849f4b128fec20eae84b1bf3c39779ce222
-      SOURCE: e727fc33ef9bc914037f119700adaea8877de11d
-      PREVIOUS_GOOD: 76f4cd194dcfcaba7072b103aba77bc02c60177a
-      PREVIOUS_GOOD_TREE: 05d7b5139d5f80328f34e9b2cbe2c8fb9004a32c
-      SOURCE_TREE: fbd25b02cf956cb7cf93de63d085eecab5ef7639
+      SOURCE: 937c925b4c4ada9380c380a323fdfe136a61640a
+      PREVIOUS_GOOD: 2a945c8378546c7e3993877b9c07c63355780d8b
+      PREVIOUS_GOOD_TREE: 0584ddf4927d4794cc2dc36bfccaf065b7cf5f9a
+      SOURCE_TREE: 355f97eb2e8612ddd1e32734122b518edcd2796f
       DALVETER_CI_MAVEN_MIRROR: '1'
     steps:
       - name: Checkout exact SHA without retained credentials
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ github.sha }}
-          fetch-depth: 3
+          fetch-depth: 4
           persist-credentials: false
           submodules: false
           lfs: false
@@ -43,14 +43,17 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
-          test "$(git rev-list --parents -n1 "$SOURCE")" = "$SOURCE $PREVIOUS_GOOD"
+          test "$(git rev-list --parents -n1 "$SOURCE")" = "$SOURCE cc84b6bf130dd8cf0e04d60941e5160723bda1de"
+          test "$(git rev-list --parents -n1 cc84b6bf130dd8cf0e04d60941e5160723bda1de)" = "cc84b6bf130dd8cf0e04d60941e5160723bda1de $PREVIOUS_GOOD"
+          test "$(git rev-parse 'cc84b6bf130dd8cf0e04d60941e5160723bda1de^{tree}')" = "75091b11dd77332c32feca45e488cb5d8e2b7df8"
+          test "$(git diff --name-only cc84b6bf130dd8cf0e04d60941e5160723bda1de "$SOURCE")" = 'app/src/test/java/ru/dikora/app/ui/DalveterWeatherGlassCaptureTest.kt'
           test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
           test "$(git rev-parse "$PREVIOUS_GOOD^{tree}")" = "$PREVIOUS_GOOD_TREE"
           test -z "$(git status --porcelain)"
           test "$(git diff --name-only "$SOURCE" HEAD)" = '.github/workflows/petro-ui-rework-focused.yml'
-          expected="$(printf '%s\n' 'app/src/test/java/ru/dikora/app/ui/AppearanceRootMotionUiTest.kt')"
+          expected="$(printf '%s\n' 'app/src/main/java/ru/dikora/app/ui/screens/AppearanceScreen.kt' 'app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt' 'app/src/main/java/ru/dikora/app/ui/screens/Screens.kt' 'app/src/main/java/ru/dikora/app/ui/screens/WeatherScreen.kt' 'app/src/main/java/ru/dikora/app/ui/theme/DikoraMotion.kt' 'app/src/test/java/ru/dikora/app/ui/AppearanceV3RestorationUiTest.kt' 'app/src/test/java/ru/dikora/app/ui/DalveterProfileGlassCaptureTest.kt' 'app/src/test/java/ru/dikora/app/ui/DalveterWeatherGlassCaptureTest.kt' 'app/src/test/java/ru/dikora/app/ui/HomeHeaderChromeUiTest.kt' 'app/src/test/java/ru/dikora/app/ui/ProfileExpressiveRowsUiTest.kt' 'app/src/test/java/ru/dikora/app/ui/screens/DalveterHubExpressiveUiTest.kt' 'app/src/test/java/ru/dikora/app/ui/screens/WeatherVisualPanelsUiTest.kt' 'app/src/test/java/ru/dikora/app/ui/theme/AppearanceIconConsumersUiTest.kt' 'app/src/test/java/ru/dikora/app/ui/theme/DikoraEntranceAppearanceMotionUiTest.kt' 'research/design-lab/DESIGN_REFERENCE_REGISTRY_20261225.md')"
           test "$(git diff --name-only "$PREVIOUS_GOOD" "$SOURCE")" = "$expected"
-          git diff --quiet "$PREVIOUS_GOOD" HEAD -- app/src/main/java app/src/main/res app/build.gradle.kts
+          git diff --quiet "$PREVIOUS_GOOD" HEAD -- app/src/main/java/ru/dikora/app/data app/src/main/java/ru/dikora/app/ui/map app/src/main/java/ru/dikora/app/ui/screens/PlacesScreen.kt app/src/main/res app/build.gradle.kts gradle
           if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then
             echo 'Unexpected retained local Git credential configuration'; exit 1
           fi
@@ -123,6 +126,20 @@ jobs:
             --tests ru.dikora.app.ui.theme.DalveterGlassChromeUiTest \
             --tests ru.dikora.app.ui.AppearanceRootMotionUiTest \
             --tests ru.dikora.app.ui.DalveterGlassHomeCaptureTest \
+            --tests ru.dikora.app.ui.HomeHeaderChromeUiTest \
+            --tests ru.dikora.app.ui.ProfileExpressiveRowsUiTest \
+            --tests ru.dikora.app.ui.screens.DalveterHubExpressiveUiTest \
+            --tests ru.dikora.app.ui.theme.DikoraEntranceAppearanceMotionUiTest \
+            --tests ru.dikora.app.ui.AppearanceV3RestorationUiTest \
+            --tests ru.dikora.app.ui.screens.WeatherVisualPanelsUiTest \
+            --tests ru.dikora.app.ui.DalveterProfileGlassCaptureTest \
+            --tests ru.dikora.app.ui.DalveterWeatherGlassCaptureTest \
+            --tests ru.dikora.app.ui.WeatherCityPilotReadingsUiTest \
+            --tests ru.dikora.app.ui.WeatherForecastWarningCompactUiTest \
+            --tests ru.dikora.app.ui.WeatherHeadlessScreenMatrixTest \
+            --tests ru.dikora.app.ui.WeatherDiaryLinkPreservationUiTest \
+            --tests ru.dikora.app.ui.WeatherGpsFavoriteReentryUiTest \
+            --tests ru.dikora.app.ui.WeatherPlaceReentryUiTest \
             > "$RUNNER_TEMP/ui-focus.log" 2>&1 || rc=$?
           UI_RC="$rc" python3 - <<'PY'
           import os,re,sys,xml.etree.ElementTree as ET
@@ -130,6 +147,7 @@ jobs:
           files=sorted(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
           expected_appearance={'ru.dikora.app.data.appearance.AppearanceCodecTest': {'defaultsAndEveryPaletteStyleColorCombinationRoundTrips','invalidColorsDoNotProduceWritableDocuments','absentMalformedAndFutureDocumentsFallBackAsOneCompleteValue'},'ru.dikora.app.data.appearance.AppearancePreferenceStoreTest': {'explicitSaveAndResetPersistAcrossStoreInstancesAndKeepUnrelatedKeys','obsoleteUnshippedVersionKeyIsUntouchedByReadAndExplicitReset','malformedOrUnknownStoredDataIsNotSilentlyRewritten','invalidSaveDoesNotOverwriteExistingDocument','exclusiveRestoreAdmissionBlocksBothSaveAndExplicitReset','falseCommitIsUncertainAndNeverRetriedEvenWhenMemoryChanges','trueCommitRequiresExactRawReadbackEvenForReset','unreadableReadbackIsUncertainWithoutRetry','cancellationIsNotConvertedToUncertain','contextAdapterUsesOnlyDedicatedNamespaceAndExplicitWrites'},'ru.dikora.app.ui.AppearanceRootIntegrationUiTest': {'openPreviewCancelConfirmAndReadSavedAppearance','rootThemeCompositionSelectsExactNeutralAndVioletColorsAndIconPack'},'ru.dikora.app.ui.ProfileScreenTest': {'themeRowIsAToggleAndProfileShortcutsHaveDistinctDestinations','compactProfileKeepsLongWordsAndEveryPrimaryTargetReachableAtDoubleFont','profileAt360KeepsLongWordsAndEveryPrimaryTargetReachableAtDoubleFont','backupCenterDisclosesPersonalGpsExclusionBeforeCreateAtLargeFont','backupCenterOpensWithArchiveActionsAndBack'},'ru.dikora.app.ui.screens.AppearanceCompactAccessibilityUiTest': {'hueIsNamedAdjustableInDegreesAndDoesNotSaveOnProgressAction','compactConfirmationBodyScrollsAtDoubleFontAndBothActionsRemainReachable'},'ru.dikora.app.ui.screens.AppearanceScreenUiTest': {'invalidColourCannotApplyAndValidColourAndPackNeedConfirmationAtDoubleFont','resettingDraftDoesNotApplyUntilExplicitConfirmation','hueChoosesCanonicalSeedAndDoesNotSaveItAutomatically','pendingSaveDisablesRepeatAndExternalFailureRemainsVisibleWithoutPretendingSuccess'},'ru.dikora.app.ui.theme.AppearanceIconConsumersUiTest': {'changingStyleRepaintsAllFiveNavIconsWithoutChangingDestinations','knownHubArtworkChangesButSpecializedArtworkAndCallbacksStayExact'},'ru.dikora.app.ui.theme.DalveterAppearancePaletteTest': {'defaultAndMalformedValuesReturnTheExactApprovedScheme','customColorOnlyUpdatesAccentRolesAndKeepsSemanticAndNeutralRoles','generatedColorsMeetAaAcrossArbitrarySeedsAndBothModes'},'ru.dikora.app.ui.theme.DalveterStyledIconMappingTest': {'bothStylesCoverAll25KeysWithoutPlaceholdersOrDuplicates','defaultOutlineNavigationKeepsExactCurrentDrawableIds'},'ru.dikora.app.ui.DalveterAppearanceCaptureTest': {'lightAppearanceAndConfirmedVioletHome','darkAppearancePreviewWithoutSaving'}}
           expected_appearance.update({"ru.dikora.app.data.appearance.AppearanceCodecTest":["defaultsAndEveryPaletteStyleColorCombinationRoundTrips","invalidColorsDoNotProduceWritableDocuments","absentMalformedAndFutureDocumentsFallBackAsOneCompleteValue","allGreenV2DocumentsDecodeWithOnlyNewDefaults","allExpandedOptionsAndBoundaryColorsRoundTripCanonically","outOfRangeIntensityCannotProduceWritableDocumentEvenWithGlassOff","invalidExpandedFieldRejectsEntireDocumentWithoutPartialMigration"],"ru.dikora.app.data.appearance.AppearancePreferenceStoreTest":["explicitSaveAndResetPersistAcrossStoreInstancesAndKeepUnrelatedKeys","obsoleteUnshippedVersionKeyIsUntouchedByReadAndExplicitReset","v2MigrationIsReadOnlyUntilOneConfirmedExplicitSave","malformedOrUnknownStoredDataIsNotSilentlyRewritten","invalidSaveDoesNotOverwriteExistingDocument","exclusiveRestoreAdmissionBlocksBothSaveAndExplicitReset","falseCommitIsUncertainAndNeverRetriedEvenWhenMemoryChanges","trueCommitRequiresExactRawReadbackEvenForReset","unreadableReadbackIsUncertainWithoutRetry","cancellationIsNotConvertedToUncertain","contextAdapterUsesOnlyDedicatedNamespaceAndExplicitWrites"],"ru.dikora.app.ui.theme.DalveterMotionUiTest":["systemOffSnapsEntryAndPressedFeedback","pressAndReleaseProgressUnderClockThenSettleWithoutReplay","entryFadesOnceAndModeOrEnabledChangesNeverReplayIt","realModifiersRetainGeometryAndPhysicalEdgeClickAfterEntryAndPress"],"ru.dikora.app.ui.theme.DalveterMotionProfileTest":["allModesRespectSystemDisabledAndOffSnaps","systemAndReducedUseOnlyBoundedFiniteOpacityDurations"],"ru.dikora.app.ui.HomeExpressiveBadgeUiTest":["enlargedDecorativeBadgesKeepNormalCardSymmetryAndLabels","compactDoubleFontKeepsFullTitlesAndAllActionTargets","normalRoundedCompactAppearanceKeepsEqualCards","roundedCompactAppearanceStillKeepsDoubleFontActionTargets","frostChevronKeepsNormalGeometryAndTargets","clearChevronKeepsDoubleFontGeometryAndTargets"],"ru.dikora.app.ui.DikoraBottomNavigationGlassUiTest":["frostedLookingSurfaceIsOpaqueAndShadedInLightTheme","frostedLookingSurfaceIsOpaqueAndShadedInDarkTheme","selectedPillChangesVisuallyWithoutMovingTargetsOrDelayingSelection","zeroAnimatorScaleKeepsTheSelectedPillImmediate","reducedMotionDoesNotAnimateTheSelectedPill","offMotionDoesNotAnimateTheSelectedPill","glassModesAndIntensityHaveDistinctVisualEffectsAndOffIsFlat","previewChromeAndActualNavigationHaveTheSameRenderedSurface","customNavigationAccentOnlyChangesSelectedArtworkAndKeepsClickTargets","clearGlassRetainsFiveReachableAccessibleNamesAtDoubleFontScale"],"ru.dikora.app.ui.AppearanceV3RootIntegrationUiTest":["v3DraftInvalidNavCancelConfirmedSaveReopenAndResetThroughRealRoot","v3CompactGlassSliderHasReal48dpBoundsAndConfirmationScrollsWithoutSaving"],"ru.dikora.app.ui.theme.DalveterGlassChromeTokensTest":["opaqueContentRemainsReadableForBothBasesAndCustomAccents","explicitReducedEffectsAndDisabledContentUseSolidFallback","invalidOpaquePairIsRepairedWithoutAVisualEffect","translucentSeedUsesKnownOpaqueBackdropAndBadgeHasBoundedDepth","modesDifferAndIntensityClampsOrReducesForReadableContrast"],"ru.dikora.app.ui.theme.DalveterGlassChromeUiTest":["chromeKeepsOneRealActionAndOriginalDecorativeChevronSizeAtDoubleFont","solidFallbackProvidesReadableLocalInkAndDoesNotStrengthenDisabledInk"],"ru.dikora.app.ui.AppearanceRootMotionUiTest":["offNeverRetainsPreviousNonMapRouteAtFirstRenderedFrame","reducedNeverRetainsPreviousNonMapRouteDuringFade"],"ru.dikora.app.ui.DalveterGlassHomeCaptureTest":["frostComfortableLightHome","frostComfortableDarkHome","clearRoundedCompactLightHome","clearRoundedCompactDarkHome"]})
+          expected_appearance.update({"ru.dikora.app.ui.HomeHeaderChromeUiTest":["opaqueHeaderKeepsFullTargetsAndExistingRoutes","frostHeaderKeepsFullTargetsAndExistingRoutesAtDoubleFont","clearHeaderKeepsFullTargetsAndExistingRoutesAtDoubleFont"],"ru.dikora.app.ui.ProfileExpressiveRowsUiTest":["normalProfileHasEqualRowsAndRoundDecorativeBadgesWithGlass","compactProfileRetainsWholeSettingsSubtitleAndLargeTargetsWithoutDecorations"],"ru.dikora.app.ui.screens.DalveterHubExpressiveUiTest":["roundedCompactTilesKeepSymmetryAndGlassChangesOnlyDecorativeBadge","outingFrostKeepsFullSegmentNamesAndActualPlannedRoute","compactToolsAtDoubleFontKeepSearchAndOneRealAction","compactMoreAtDoubleFontKeepsActualBackupDestination"],"ru.dikora.app.ui.theme.DikoraEntranceAppearanceMotionUiTest":["offHasNoStaggerOrTravelEvenWhenSystemAnimationsEnabled","reducedHasNoStaggerOrTravelAndOnlyShallowFade","systemPreservesLegacyStaggerAndThenSettles","systemWideZeroScaleStillSnapsReducedMode"],"ru.dikora.app.ui.AppearanceV3RestorationUiTest":["nonDefaultV2ReadOnlyDraftAndConfirmedV3SurviveSavedStateRestoration"],"ru.dikora.app.ui.screens.WeatherVisualPanelsUiTest":["realForecastLabelsAndChartRangeRemainReadableAndMissingGapsAreNotFilled","diaryActionsKeepTheirOwnFullTargetsAndOriginalCallbacksAtDoubleFont"],"ru.dikora.app.ui.DalveterProfileGlassCaptureTest":["profileGlassLight","profileGlassDark"],"ru.dikora.app.ui.DalveterWeatherGlassCaptureTest":["frostLightEmptyWeatherFromRealHome","frostDarkEmptyWeatherFromRealHome"],"ru.dikora.app.ui.WeatherCityPilotReadingsUiTest":["expiredPilotReadingsPrecedeSourceAndStayReadableWhenDetailsOpenAt200Percent","canonicalPilotShowsCompactCityTimesAcrossMidnightAt200Percent","unlistedPilotLabelsCompactDeviceTimeWithoutBorrowingNeighborOffset"],"ru.dikora.app.ui.WeatherForecastWarningCompactUiTest":["warningFitsInForecastAt320dpAnd200Percent","warningFitsInHourlyAt320dpAnd200Percent"],"ru.dikora.app.ui.WeatherHeadlessScreenMatrixTest":["freshLight100","freshLight200","freshDark100","freshDark200","missingLight100","missingLight200","missingDark100","missingDark200"],"ru.dikora.app.ui.WeatherDiaryLinkPreservationUiTest":["editingDoesNotAttachUnlinkedObservationToSelectedMap","editingDoesNotAttachUnlinkedObservationToSelectedOuting","newObservationsStillInheritSelectedDefaults"],"ru.dikora.app.ui.WeatherGpsFavoriteReentryUiTest":["lateSavedGpsFixDoesNotReplaceNewerExplicitFavoriteOnIndependentEntry"],"ru.dikora.app.ui.WeatherPlaceReentryUiTest":["choosesMostRecentlySelectedSavedTownOnIndependentScreenEntry","mapChipSelectionSurvivesColdReentryAfterClockRollback","namedAndGpsSavesRankAheadOfAnUnrelatedFutureTimestamp"]})
           actual_appearance={k: [] for k in expected_appearance}
           tests=fail=skip=0;bad=[];suites=[];diagnostics=[]
           cases={'ru.dikora.app.ui.HomeThreeBlocksUiTest': {'communityActionOpensLocalCommunityAndBack','weatherActionAndBackWorkWithDoubleFont','outingPrimaryActionOpensActualCreationWithoutSaving'}, 'ru.dikora.app.ui.DalveterRedesignCaptureTest': {'lightThemeHubs','darkThemeHubs'},'ru.dikora.app.ui.DalveterStaticTypographyTest':{'headingAndBodyWeightsLoadAndIncreaseInk'},'ru.dikora.app.ui.screens.OutingSegmentCompactUiTest':{'plannedSegmentUsesEnoughWidthToStayOnOneLineAt390dp','allExactLabelsRemainFullAndStackAt320dpDoubleFont'},'ru.dikora.app.ui.DikoraBottomNavigationTest':{'fiveFullLabelsFitOnOneBaselineAtScreenshotWidth','fiveFullLabelsFitOnOneBaselineAtScreenshotWidthInDarkTheme','narrowNormalWidthKeepsAllLabelsOnlyWhenTheyFitOrAllAccessibleIcons','showsFiveVisibleDestinationsInOrderAndRoutesEachClick','hiddenJournalAndProfileProjectToTheirVisibleParents','compactNavigationKeepsAccessibleTabNamesTargetsAndSelection'},'ru.dikora.app.ui.HomeSymmetricCardGeometryTest':{'normalCardsShare354By212DpGeometry'},'ru.dikora.app.ui.DikoraModernPaletteTest':{'previousVioletBrandColorsRemainAvailable','approvedNeutralDefaultUsesActualColorSchemes','lightAndDarkSurfaceRolesMeetAaContrast'}}
@@ -199,7 +217,7 @@ jobs:
               sys.exit('BLOCKED: Gradle failed; raw logs not uploaded')
           required={'ru.dikora.app.ui.'+x for x in ('DikoraBottomNavigationTest','DikoraContrastTest','DikoraModernPaletteTest','HomeSymmetricCardGeometryTest','HomeThreeBlocksUiTest','TabHistoryPolicyTest','DalveterLayoutMatrixTest','DalveterRedesignCaptureTest','DalveterStaticTypographyTest')}|{'ru.dikora.app.ui.screens.DalveterUiHubsTest','ru.dikora.app.ui.screens.OutingSegmentCompactUiTest'}
           required.update(expected_appearance)
-          if not required.issubset(suites) or tests!=118 or fail or skip:sys.exit('BLOCKED: missing, failing or skipped focused tests')
+          if len(suites)!=44 or set(suites)!=required or tests!=158 or fail or skip:sys.exit('BLOCKED: missing, failing or skipped focused tests')
           if any(sorted(actual_appearance[k])!=sorted(v) for k,v in expected_appearance.items()):sys.exit('BLOCKED: exact appearance case set mismatch')
           PY
       - name: Verify exact synthetic PNGs and sanitized output
@@ -212,7 +230,7 @@ jobs:
           import os,struct,zlib,hashlib,sys
           from pathlib import Path
           d=Path(os.environ['DALVETER_PREVIEW_DIR'])
-          expected={f'redesign-{page}-{theme}.png' for page in ('home','home-community','outing','tools','more') for theme in ('light','dark')}|{f'redesign-appearance-{page}-{theme}.png' for page in ('top','icons','preview') for theme in ('light','dark')}|{'redesign-home-violet-rounded-light.png'}|{'redesign-appearance-v3-glass-draft-light.png','redesign-appearance-v3-motion-draft-light.png','redesign-appearance-v3-palette-preview-light.png','redesign-appearance-v3-reopened-light.png','redesign-appearance-v3-compact-slider-light.png','redesign-home-glass-frost-light.png','redesign-home-glass-frost-dark.png','redesign-home-glass-clear-light.png','redesign-home-glass-clear-dark.png'}
+          expected={f'redesign-{page}-{theme}.png' for page in ('home','home-community','outing','tools','more') for theme in ('light','dark')}|{f'redesign-appearance-{page}-{theme}.png' for page in ('top','icons','preview') for theme in ('light','dark')}|{'redesign-home-violet-rounded-light.png'}|{'redesign-appearance-v3-glass-draft-light.png','redesign-appearance-v3-motion-draft-light.png','redesign-appearance-v3-palette-preview-light.png','redesign-appearance-v3-reopened-light.png','redesign-appearance-v3-compact-slider-light.png','redesign-home-glass-frost-light.png','redesign-home-glass-frost-dark.png','redesign-home-glass-clear-light.png','redesign-home-glass-clear-dark.png'}|{'redesign-profile-glass-light.png','redesign-profile-glass-dark.png','redesign-weather-glass-light.png','redesign-weather-glass-dark.png'}
           entries=list(d.iterdir())
           if {p.name for p in entries}!=expected or any(p.is_symlink() or not p.is_file() for p in entries):sys.exit('BLOCKED: screenshot manifest mismatch')
           for file in sorted(entries):
@@ -248,7 +266,7 @@ jobs:
                   prev=row
               if len(seen)<24:sys.exit('Blank or nearly blank screenshot')
               print('PNG_OK',file.name,w,h,hashlib.sha256(b).hexdigest())
-          print('VISUAL_CAPTURE_COUNT=26; synthetic Robolectric; no physical Android claim')
+          print('VISUAL_CAPTURE_COUNT=30; synthetic Robolectric; no physical Android claim')
           PY
       - name: Upload only verified synthetic screenshots
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
