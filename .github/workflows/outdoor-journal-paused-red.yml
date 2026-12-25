@@ -1,0 +1,245 @@
+# Test-only focused Journal duration RED witness; no production edits, APK/AAB or artifact uploads.
+name: Outdoor DALVETER exact paused-outing interval RED
+'on':
+  push:
+    branches: ['petro/resume-20261225-journal-paused-red']
+    paths: ['.github/workflows/outdoor-journal-paused-red.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-resume-20261225-journal-paused-red-readonly
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.repository == 'turrope13/DALVETER' &&
+      github.event.repository.private == false &&
+      github.ref == 'refs/heads/petro/resume-20261225-journal-paused-red' &&
+      github.actor == 'turrope13' &&
+      github.triggering_actor == 'turrope13' &&
+      github.event.forced == false &&
+      github.event.deleted == false &&
+      github.event.before == 'ca48aa7c1b5c33d051cc1b945742175f39c48007' &&
+      github.run_attempt == 1 &&
+      startsWith(github.event.head_commit.message, '[qa-journal-paused-red]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      BASE: ca48aa7c1b5c33d051cc1b945742175f39c48007
+      BASE_TREE: c84a2814fb7cfcc359e35aa324deba0cf204e417
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact pushed SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify the exact test-only delta and pinned launcher
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_EVENT_NAME" = push
+          test "$GITHUB_REF" = refs/heads/petro/resume-20261225-journal-paused-red
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse "$BASE^{tree}")" = "$BASE_TREE"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $BASE"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then
+            echo 'BLOCKED: unexpected retained credential configuration'; exit 1
+          fi
+          python3 - <<'PY'
+          import hashlib, os, subprocess, sys
+          from pathlib import Path
+          base = os.environ['BASE']
+          workflow = '.github/workflows/outdoor-journal-paused-red.yml'
+          journal = 'app/src/test/java/ru/dikora/app/data/journal/JournalRepositoryTest.kt'
+          expected = {workflow:b'A',journal:b'M'}
+          fields=subprocess.check_output(['git','diff','--name-status','--no-renames','-z',base,'HEAD']).split(b'\0')
+          if fields[-1:] != [b''] or len(fields)!=5 or {p.decode():s for s,p in zip(fields[0:-1:2],fields[1:-1:2])}!=expected:
+              sys.exit('BLOCKED: test-only scope mismatch')
+          if subprocess.check_output(['git','rev-parse',base+':'+journal],text=True).strip()!='952d7fe01a7cf18f1038a03342556b1cb1d3de3a':
+              sys.exit('BLOCKED: original Journal fixture differs')
+          blobs = {
+              journal:'e396bb3bf8fa4239f5efad73360afa91585defb8',
+              'gradle/verify-no-packaging.init.gradle':'2f142da706b7b0564e3fdc180b80f0a82896203b',
+              'gradle/arena-tests.init.gradle':'d1da0f65f03825f2cf127ee843ba42856f84aa50',
+          }
+          for path,digest in blobs.items():
+              raw=Path(path).read_bytes()
+              if (subprocess.check_output(['git','rev-parse','HEAD:'+path],text=True).strip()!=digest or
+                  hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()!=digest):
+                  sys.exit('BLOCKED: reviewed source blob differs')
+          for path,digest in {
+              journal:'ee2c58662787e3ae6ff72592d0eeff14d2639da0f3d81d503b6084238a393adb',
+              'gradle/verify-no-packaging.init.gradle':'658a02e1b10f5ef0e7fd2e8bd448eb071dd6a60e05e5bc457e16dedb8b5e71c5',
+              'gradle/arena-tests.init.gradle':'7e950549af35ec53b15ab37f27ac51e8bf641e08c0c736a0e6d2640c9e83cff9',
+              'gradle/wrapper/gradle-wrapper.jar':'498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17',
+          }.items():
+              if hashlib.sha256(Path(path).read_bytes()).hexdigest()!=digest:
+                  sys.exit('BLOCKED: pinned fixture/launcher digest differs')
+          PY
+          idx="$RUNNER_TEMP/journal-paused-red-index"
+          test ! -e "$idx"
+          GIT_INDEX_FILE="$idx" git read-tree HEAD
+          GIT_INDEX_FILE="$idx" git update-index --force-remove -- '.github/workflows/outdoor-journal-paused-red.yml'
+          test "$(GIT_INDEX_FILE="$idx" git write-tree)" = 5b1f3e66df455b0a1c309a6ed962dddd7cee8dae
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-outdoor-journal-paused-red" >> "$GITHUB_ENV"
+          echo 'JOURNAL_PAUSED_SOURCE_GUARD=PASS; one exact test modification; whole production tree unchanged'
+      - name: Execute only the paused witness and five existing controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e "$GRADLE_USER_HOME"
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e app/build/intermediates
+          test ! -e app/build/tmp/testDebugUnitTest
+          test ! -e "$RUNNER_TEMP/journal-paused-red.log"
+          rc=0
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain \
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false \
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 \
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle \
+            :app:testDebugUnitTest \
+            --tests ru.dikora.app.data.journal.JournalRepositoryTest.pausedOutingRejectsLaterStartWithoutChangingRowOrPlaceLinkButAcceptsEquality \
+            --tests ru.dikora.app.data.journal.JournalRepositoryTest.completedOutingRejectsLaterStartWithoutChangingRowOrPlaceLinkButAcceptsEquality \
+            --tests ru.dikora.app.data.journal.JournalRepositoryTest.noteOnlyEditDoesNotBlockLegacyCompletedOutingWithInvertedInterval \
+            --tests ru.dikora.app.data.journal.JournalRepositoryTest.earlyCompletionPreservesRoomAndPendingPlaceLinkUntilExactStart \
+            --tests ru.dikora.app.data.journal.JournalRepositoryTest.completionUsesWallTimeForManuallyBackdatedOutingNotFutureRevision \
+            --tests ru.dikora.app.data.journal.JournalRepositoryTest.statusChangesKeepOutingVersionIncreasingAfterClockMovesBack \
+            > "$RUNNER_TEMP/journal-paused-red.log" 2>&1 || rc=$?
+          FOCUS_RC="$rc" python3 - <<'PY'
+          import hashlib,json,os,re,sys,xml.etree.ElementTree as ET
+          from pathlib import Path
+          P='ru.dikora.app.data.journal.JournalRepositoryTest'
+          W='pausedOutingRejectsLaterStartWithoutChangingRowOrPlaceLinkButAcceptsEquality'
+          ALIASES={
+              (P,W):'paused-later-start',
+              (P,'completedOutingRejectsLaterStartWithoutChangingRowOrPlaceLinkButAcceptsEquality'):'completed-later-start',
+              (P,'noteOnlyEditDoesNotBlockLegacyCompletedOutingWithInvertedInterval'):'legacy-note-only',
+              (P,'earlyCompletionPreservesRoomAndPendingPlaceLinkUntilExactStart'):'early-completion',
+              (P,'completionUsesWallTimeForManuallyBackdatedOutingNotFutureRevision'):'backdated-completion',
+              (P,'statusChangesKeepOutingVersionIncreasingAfterClockMovesBack'):'revision-clock-rollback',
+          }
+          EXPECTED=set(ALIASES)
+          EXPECTED_IDS='17a7523f7d70d230f00c1dfb635436e07f5674b6420555ddc4d68035cba75f32'
+          EXPECTED_WITNESS='de5ce79352d28729c7b2973e2b992394fbef197ec1d23b5659a5973c36a3e6fb'
+          UUID=r'[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}'
+          TEXT='Reject the edit without persisting an inverted paused interval'
+          ROW_LEFT='OutingEntity(id='
+          ROW_REST=', place=null, note=null, status=PAUSED, pausedAt=2000, completedAt=null, finalComment=null, updatedAt='
+          ROW_RIGHT=', openSlot=OPEN)'
+          ROWS=re.compile(re.escape(TEXT+' expected:<'+ROW_LEFT)+r'(?P<id>'+UUID+')'+
+              re.escape(', kind=FISHING, title=Выезд, startedAt=1000'+ROW_REST+'9000'+ROW_RIGHT+
+                        '> but was:<'+ROW_LEFT)+r'(?P=id)'+
+              re.escape(', kind=FISHING, title=Исправленный выезд, startedAt=2001'+ROW_REST)+
+              r'(?P<revision>[1-9][0-9]{3,18})'+re.escape(ROW_RIGHT+'>'))
+          FRAME='at '+P+'$'+W+'$1.invokeSuspend(JournalRepositoryTest.kt:205)'
+          class Blocked(Exception): pass
+          def require(value,reason):
+              if not value: raise Blocked(reason)
+          def digest(ids):
+              return hashlib.sha256(json.dumps(sorted(ids),ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
+          def verify_witness(failure):
+              require(failure.get('type')=='java.lang.AssertionError','witness exception type')
+              require(not list(failure),'nested witness outcome')
+              # Gradle 8.9 TestReportDataCollector.failureMessage() uses Throwable.toString().
+              raw_message=failure.get('message','')
+              prefix='java.lang.AssertionError: '
+              require(0<len(raw_message)<=4096 and raw_message.startswith(prefix),'witness message format/bound')
+              message=raw_message[len(prefix):]
+              match=ROWS.fullmatch(message)
+              require(match is not None,'witness persisted row differs from exact expected mismatch')
+              require(9000<int(match['revision'])<=9223372036854775807,'witness revision range')
+              body=failure.text or ''
+              require(0<len(body)<=200000,'witness stack bound')
+              frames=body.splitlines()
+              require(frames and frames[0]==raw_message,'witness stack/message disagreement')
+              stack=[line.strip() for line in frames[1:]]
+              require(not any(line.startswith(('Caused by:','Suppressed:')) for line in stack),'nested witness exception')
+              project_frames=[line for line in stack if line.startswith('at ru.dikora.app.')]
+              require(project_frames and project_frames[0]==FRAME,'witness first project frame')
+              require(stack.count(FRAME)==1,'witness assertion frame count')
+              require([line for line in stack if line.startswith('at '+P+'$'+W+'$1.invokeSuspend(')]==[FRAME],'ambiguous witness frame')
+              require(any(re.fullmatch(r'at org\.junit\.Assert\.assertEquals\(Assert\.java:[1-9][0-9]{0,4}\)',line) for line in stack[:stack.index(FRAME)]),'witness JUnit assertion frame')
+          def verify(roots,rc,task_log):
+              require(len(roots)==1 and roots[0].tag=='testsuite','suite identity')
+              root=roots[0]
+              require(root.get('name')==P,'unexpected suite')
+              allowed={'testsuite','properties','property','testcase','failure','system-out','system-err'}
+              require(all(n.tag in allowed for n in root.iter()) and len(list(root.iter('testsuite')))==1,'unexpected XML element')
+              cases=root.findall('testcase')
+              require(len(cases)==6==len(list(root.iter('testcase'))) and root.get('tests')=='6','suite case count')
+              require(root.get('skipped')=='0' and root.get('errors')=='0','suite skip/error')
+              got={}
+              for case in cases:
+                  key=case.get('classname'),case.get('name')
+                  require(key in EXPECTED and key not in got,'unexpected or duplicate case')
+                  require(not any(n.tag in {'error','skipped'} for n in case.iter()),'case error/skip')
+                  failures=case.findall('failure')
+                  require(len(failures)<=1 and len(failures)==len(list(case.iter('failure'))),'ambiguous case outcome')
+                  if failures:
+                      require(key==(P,W),'control failed')
+                      verify_witness(failures[0])
+                  got[key]=bool(failures)
+              failed=sum(got.values())
+              require(set(got)==EXPECTED and digest(got)==EXPECTED_IDS and digest([(P,W)])==EXPECTED_WITNESS,'exact case inventory')
+              require(root.get('failures')==str(failed) and len(list(root.iter('failure')))==failed and not any(n.tag in {'error','skipped'} for n in root.iter()),'misplaced or inconsistent XML outcome')
+              task=':app:testDebugUnitTest'
+              receipts=re.findall(r'^> Task :app:testDebugUnitTest(?: [^\r\n]+)?\r?$',task_log,re.M)
+              require(len(receipts)==1,'ambiguous or missing task receipt')
+              all_failed=re.findall(r'^> Task (\S+) FAILED\r?$',task_log,re.M)
+              success=len(re.findall(r'^BUILD SUCCESSFUL(?: in [^\r\n]+)?\r?$',task_log,re.M))
+              build_fail=len(re.findall(r'^BUILD FAILED(?: in [^\r\n]+)?\r?$',task_log,re.M))
+              if failed:
+                  require(failed==1 and got[(P,W)] and rc==1 and all_failed==[task] and success==0 and build_fail==1,'fresh expected RED receipt inconsistent')
+                  require(receipts[0].rstrip('\r')=='> Task '+task+' FAILED','unexpected failed task state')
+                  status='EXPECTED_RED'
+              else:
+                  require(rc==0 and not all_failed and success==1 and build_fail==0 and receipts[0].rstrip('\r')=='> Task '+task,'fresh all-PASS receipt inconsistent')
+                  status='NOT_REPRODUCED'
+              lines=['JOURNAL_PAUSED_CASE alias='+alias+' outcome='+('FAIL' if got[key] else 'PASS') for key,alias in sorted(ALIASES.items(),key=lambda x:x[1])]
+              if failed:
+                  lines.append('JOURNAL_PAUSED_WITNESS phase=FIRST_PERSISTED_ROW assertion_line=205 start_expected=1000 start_actual=2001 paused_at=2000 revision_increased=YES same_row=YES')
+                  lines.append('JOURNAL_PAUSED_WITNESS subsequent_place_link_and_equality_checks=NOT_REACHED')
+              else:
+                  lines.append('JOURNAL_PAUSED_WITNESS all_assertions=PASS defect_not_reproduced=YES')
+              lines.append(f'JOURNAL_PAUSED_RECEIPT outcome={status} total=6 pass={6-failed} fail={failed} skip=0 error=0 focused_only=YES')
+              lines.append('JOURNAL_PAUSED_CASE_IDS sha256='+EXPECTED_IDS+' native_device=NOT_RUN apk=NOT_RUN')
+              return lines,status
+          def main():
+              directory=Path('app/build/test-results/testDebugUnitTest')
+              require(directory.is_dir() and not directory.is_symlink(),'fresh XML absent')
+              files=sorted(directory.glob('TEST-*.xml'))
+              require(len(files)==1 and files[0].name=='TEST-'+P+'.xml','exact XML file inventory')
+              xml=files[0]
+              require(xml.is_file() and not xml.is_symlink(),'nonordinary XML')
+              size=xml.stat().st_size
+              require(0<size<=4_000_000,'XML size bound')
+              raw=xml.read_bytes()
+              require(len(raw)==size,'XML changed while reading')
+              data=raw.decode('utf-8-sig')
+              require('<!DOCTYPE' not in data.upper() and '<!ENTITY' not in data.upper() and '\0' not in data,'XML unsafe')
+              try: root=ET.fromstring(data)
+              except ET.ParseError: raise Blocked('unreadable XML') from None
+              log=Path(os.environ['RUNNER_TEMP'])/'journal-paused-red.log'
+              require(log.is_file() and not log.is_symlink() and 0<log.stat().st_size<=120_000_000,'missing/oversize task receipt')
+              require(not any(p.is_file() for ext in ('*.apk','*.aab') for p in Path('app/build').rglob(ext)),'unexpected package output')
+              return verify([root],int(os.environ['FOCUS_RC']),log.read_text(encoding='utf-8'))
+          if __name__=='__main__':
+              try: lines,status=main()
+              except Blocked as e:
+                  lines=['JOURNAL_PAUSED_RECEIPT outcome=BLOCKED reason='+str(e)+' native_device=NOT_RUN apk=NOT_RUN'];status='BLOCKED'
+              except (OSError,ValueError,KeyError):
+                  lines=['JOURNAL_PAUSED_RECEIPT outcome=BLOCKED reason=receipt_read_error native_device=NOT_RUN apk=NOT_RUN'];status='BLOCKED'
+              for line in lines: print(line)
+              with open(os.environ['GITHUB_STEP_SUMMARY'],'a',encoding='utf-8') as out: out.write('\n'.join(lines)+'\n')
+              sys.exit(0 if status=='NOT_REPRODUCED' else 1)
+          PY
