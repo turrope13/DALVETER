@@ -1535,8 +1535,9 @@ internal fun PlannerMonthCalendar(
                         }
                     }
                 }
+                val needsHorizontalScroll = gridWidth > maxWidth
                 Column(Modifier.fillMaxWidth()) {
-                    if (gridWidth > maxWidth) {
+                    if (needsHorizontalScroll) {
                         Text("Проведите по календарю влево или вправо, чтобы увидеть все дни.",
                             modifier = Modifier.padding(vertical = 4.dp),
                             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
