@@ -52,9 +52,38 @@ class PlannerChecklistCreationRestoreUiTest {
         val restoration = StateRestorationTester(compose)
         openNewPlan(storage, restoration)
         compose.onNodeWithText("Сохранить").performClick()
-        compose.waitUntil(10_000) { storage.load().plans.size == 1 }
+        // Persistence precedes the asynchronous refresh that opens the details dialog.
+        // Wait for both using the original single ten-second budget.
+        val taskNodes = compose.onAllNodesWithText("Задача")
+        var planCount = -1
+        var taskCount = -1
+        var enabledCount = -1
+        var clickableCount = -1
+        try {
+            compose.waitUntil(10_000) {
+                planCount = storage.load().plans.size
+                val nodes = taskNodes.fetchSemanticsNodes()
+                taskCount = nodes.size
+                enabledCount = nodes.count { isEnabled().matches(it) }
+                clickableCount = nodes.count { hasClickAction().matches(it) }
+                planCount == 1 && taskCount == 1 && enabledCount == 1 && clickableCount == 1
+            }
+        } catch (failure: ComposeTimeoutException) {
+            throw AssertionError(
+                "planner_phase=after_save_wait plans=$planCount task_nodes=$taskCount enabled=$enabledCount clickable=$clickableCount",
+                failure,
+            )
+        }
+        assertEquals("planner_phase=stored_plan_count", 1, storage.load().plans.size)
+        taskNodes.assertCountEquals(1)
         val task = "Синтетическая задача"
-        compose.onNodeWithText("Задача").performScrollTo().performClick()
+        val taskButton = compose.onNodeWithText("Задача")
+        taskButton.assertIsEnabled()
+        taskButton.assertHasClickAction()
+        taskButton.performScrollTo()
+        taskButton.assertIsDisplayed()
+        taskButton.performClick()
+        compose.onNodeWithText("Новая задача").assertExists()
         compose.onNode(hasSetTextAction() and hasText("Название")).performTextReplacement(task)
         val field = compose.onNode(hasSetTextAction() and hasText("Название"))
         field.performTextReplacement("x".repeat(1025))

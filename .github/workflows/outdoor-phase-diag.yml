@@ -1,0 +1,163 @@
+# Focused diagnostic only. No product modifications, packages or artifact uploads.
+name: Outdoor DALVETER planner and weather exact phase diagnostics
+'on':
+  push:
+    branches: ['petro/resume-20261225-phase-diag']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-resume-20261225-phase-diag-readonly
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.repository == 'turrope13/DALVETER' &&
+      github.event.repository.private == false &&
+      github.actor == 'turrope13' &&
+      github.triggering_actor == 'turrope13' &&
+      github.event.forced == false &&
+      github.event.deleted == false &&
+      startsWith(github.event.head_commit.message, '[qa-phase-diag]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      BASE: e733dc8e57007b40314ae6952eb772e3c485d37f
+      BASE_TREE: 79fb35d63b9b7d78f261ef02b6cc0341a616c403
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact pushed SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify the exact diagnostic-only delta and pinned launcher
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_EVENT_NAME" = push
+          test "$GITHUB_REF" = refs/heads/petro/resume-20261225-phase-diag
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse "$BASE^{tree}")" = "$BASE_TREE"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $BASE"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then
+            echo 'Unexpected retained credential configuration'; exit 1
+          fi
+          python3 - <<'PY'
+          import hashlib, os, subprocess, sys
+          from pathlib import Path
+          base = os.environ['BASE']
+          workflow = '.github/workflows/outdoor-phase-diag.yml'
+          planner = 'app/src/test/java/ru/dikora/app/ui/PlannerChecklistCreationRestoreUiTest.kt'
+          weather = 'app/src/test/java/ru/dikora/app/ui/WeatherPlaceReentryUiTest.kt'
+          expected = {workflow:b'A',planner:b'M',weather:b'M'}
+          fields=subprocess.check_output(['git','diff','--name-status','--no-renames','-z',base,'HEAD']).split(b'\0')
+          if fields[-1:] != [b''] or len(fields)!=7 or {p.decode():s for s,p in zip(fields[0:-1:2],fields[1:-1:2])}!=expected:
+              sys.exit('Diagnostic-only scope mismatch')
+          for path, digest in {planner:'24f683eb4293c03efbcc7349b2e9f6e776f1e8c82afa958fc67eaed14112c1ed',weather:'c88ba2a6c14d489f4b7b57d4e41c8c5f80d4b06b2e182768c5786e54f03c538b','gradle/verify-no-packaging.init.gradle':'658a02e1b10f5ef0e7fd2e8bd448eb071dd6a60e05e5bc457e16dedb8b5e71c5','gradle/arena-tests.init.gradle':'7e950549af35ec53b15ab37f27ac51e8bf641e08c0c736a0e6d2640c9e83cff9','gradle/wrapper/gradle-wrapper.jar':'498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17'}.items():
+              if hashlib.sha256(Path(path).read_bytes()).hexdigest()!=digest: sys.exit('Reviewed blob digest held')
+          PY
+          idx="$RUNNER_TEMP/phase-diag-index"
+          test ! -e "$idx"
+          GIT_INDEX_FILE="$idx" git read-tree HEAD
+          GIT_INDEX_FILE="$idx" git update-index --force-remove -- '.github/workflows/outdoor-phase-diag.yml'
+          test "$(GIT_INDEX_FILE="$idx" git write-tree)" = 2944477547638bd204a89d1fa2df10a2ac58edb7
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-outdoor-phase-diag" >> "$GITHUB_ENV"
+          echo 'Exact two diagnostic test blobs; entire other source tree unchanged: PASS'
+      - name: Diagnose the original four cases without packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          rc=0
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain \
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false \
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 \
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle \
+            :app:testDebugUnitTest --tests ru.dikora.app.ui.PlannerChecklistCreationRestoreUiTest --tests ru.dikora.app.ui.WeatherPlaceReentryUiTest \
+            > "$RUNNER_TEMP/phase.log" 2>&1 || rc=$?
+          FOCUS_RC="$rc" python3 - <<'PY'
+          import os,re,sys,xml.etree.ElementTree as ET
+          from pathlib import Path
+          P='ru.dikora.app.ui.PlannerChecklistCreationRestoreUiTest'
+          W='ru.dikora.app.ui.WeatherPlaceReentryUiTest'
+          target_p=(P,'unsavedChecklistTaskReturnsAfterSavedStateRestoreWithoutDuplicates')
+          target_w=(W,'choosesMostRecentlySelectedSavedTownOnIndependentScreenEntry')
+          controls={(W,'mapChipSelectionSurvivesColdReentryAfterClockRollback'),(W,'namedAndGpsSavesRankAheadOfAnUnrelatedFutureTimestamp')}
+          expected={target_p,target_w}|controls
+          def blocked(reason): raise SystemExit('BLOCKED: '+reason)
+          def alias(key,fail):
+              typ=fail.get('type','')
+              body=(fail.get('message','')+'\n'+(fail.text or ''))[:200000]
+              if key==target_p:
+                  matches=re.findall(r'planner_phase=after_save_wait plans=(-?[0-9]{1,7}) task_nodes=(-?[0-9]{1,7}) enabled=(-?[0-9]{1,7}) clickable=(-?[0-9]{1,7})(?=\r?\n|$)',body)
+                  frames=re.findall(r'PlannerChecklistCreationRestoreUiTest\.unsavedChecklistTaskReturnsAfterSavedStateRestoreWithoutDuplicates\(PlannerChecklistCreationRestoreUiTest.kt:([0-9]+)\)',body)
+                  if typ=='java.lang.AssertionError' and len(set(matches))==1 and body.count('planner_phase=after_save_wait')==len(matches) and 'androidx.compose.ui.test.ComposeTimeoutException' in body and any(71<=int(f)<=75 for f in frames) and all(-1<=int(x)<=1000000 for x in matches[0]):
+                      return 'planner-after-save-wait '+','.join(matches[0])
+                  stored=re.findall(r'planner_phase=stored_plan_count expected:<1> but was:<([0-9]{1,7})>(?=\r?\n|$)',body)
+                  if typ=='java.lang.AssertionError' and len(set(stored))==1 and body.count('planner_phase=stored_plan_count')==len(stored) and int(stored[0])<=1000000 and '77' in frames:
+                      return 'planner-stored-plan-count'
+                  frames=re.findall(r'PlannerChecklistCreationRestoreUiTest\.unsavedChecklistTaskReturnsAfterSavedStateRestoreWithoutDuplicates\(PlannerChecklistCreationRestoreUiTest.kt:(\d+)\)',body)
+                  if typ=='java.lang.AssertionError' and len(set(frames))==1 and 78<=int(frames[0])<=86: return 'planner-action'
+                  if typ=='java.lang.AssertionError' and len(set(frames))==1 and 87<=int(frames[0])<=108: return 'planner-after-action'
+              if key==target_w and typ=='androidx.compose.ui.test.ComposeTimeoutException':
+                  names={'awaitInitialTownA:130':'weather-initial-town-a','awaitSelectedTownB:133':'weather-selected-town-b','awaitColdReentryCurrent:136':'weather-cold-reentry-current'}
+                  found=[result for k,result in names.items() if re.search(r'WeatherPlaceReentryUiTest\.'+re.escape(k.split(':')[0])+r'\(WeatherPlaceReentryUiTest.kt:'+k.split(':')[1]+r'\)',body)]
+                  if len(found)==1:return found[0]
+              return None
+          def verify(roots,rc,task_log):
+              if len(roots)!=2 or any(root.tag!='testsuite' for root in roots): blocked('suite identity')
+              got={};suites=set()
+              for root in roots:
+                  cls=root.get('name')
+                  if cls not in {P,W} or cls in suites:blocked('duplicate/unexpected suite')
+                  suites.add(cls)
+                  cases=list(root.iter('testcase'))
+                  count=sum(k[0]==cls for k in expected)
+                  if len(cases)!=count or root.get('tests')!=str(count):blocked('suite count')
+                  if root.get('skipped')!='0' or root.get('errors')!='0':blocked('skip/error')
+                  local_fails=0
+                  for case in cases:
+                      key=case.get('classname'),case.get('name')
+                      if key[0]!=cls or key in got or key not in expected:blocked('case identity')
+                      if any(x.tag in {'error','skipped'} for x in case):blocked('case error/skip')
+                      fails=case.findall('failure')
+                      if len(fails)>1:blocked('multiple failures in case')
+                      if fails:
+                          if key in controls:blocked('control failed')
+                          result=alias(key,fails[0])
+                          if not result:blocked('unclassified target failure')
+                          got[key]=result;local_fails+=1
+                      else:got[key]=None
+                  if root.get('failures')!=str(local_fails) or len(list(root.iter('failure')))!=local_fails or any(node.tag in {'error','skipped'} for node in root.iter()):blocked('failure count or misplaced outcome')
+              if set(got)!=expected:blocked('missing cases')
+              failures=sum(v is not None for v in got.values())
+              task=':app:testDebugUnitTest'
+              receipts=re.findall(r'^> Task :app:testDebugUnitTest(?: [^\r\n]+)?\r?$',task_log,re.M)
+              if len(receipts)!=1:blocked('ambiguous task receipt')
+              if not failures:
+                  if rc!=0 or re.search(r'^BUILD FAILED(?: in .+)?\r?$',task_log,re.M) or re.search(r'^> Task \S+ FAILED\s*$',task_log,re.M) or len(re.findall(r'^> Task :app:testDebugUnitTest\r?$',task_log,re.M))!=1 or len(re.findall(r'^BUILD SUCCESSFUL(?: in .+)?\r?$',task_log,re.M))!=1:blocked('fresh PASS receipt')
+              else:
+                  if rc==0 or re.search(r'^BUILD SUCCESSFUL(?: in .+)?\r?$',task_log,re.M) or re.findall(r'^> Task (\S+) FAILED\s*$',task_log,re.M)!=[task] or len(re.findall(r'^BUILD FAILED(?: in .+)?\r?$',task_log,re.M))!=1:blocked('fresh FAIL receipt')
+              lines=[('PASS ' if result is None else 'DIAGNOSTIC_FAIL ')+key[0]+'#'+key[1]+(' '+result if result else '') for key,result in sorted(got.items())]
+              lines.append(f'PHASE_DIAG_RECEIPT total=4 pass={4-failures} fail={failures} skip=0 error=0 focused_only=YES')
+              return lines,failures
+          files=sorted(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          if len(files)!=2 or any(p.stat().st_size>4_000_000 for p in files):blocked('fresh XML absent/oversize')
+          try:roots=[ET.parse(p).getroot() for p in files]
+          except (ET.ParseError,OSError):blocked('unreadable XML')
+          log=Path(os.environ['RUNNER_TEMP'])/'phase.log'
+          if not log.is_file() or log.stat().st_size>120_000_000:blocked('missing receipt')
+          lines,failures=verify(roots,int(os.environ['FOCUS_RC']),log.read_text(errors='replace'))
+          for line in lines:print(line)
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a',encoding='utf-8') as out:out.write('\n'.join(lines)+'\n')
+          raise SystemExit(1 if failures else 0)
+          PY

@@ -52,13 +52,13 @@ class WeatherPlaceReentryUiTest {
                     onOpenMapPlace = {}, onBack = {})
             }
         } }
-        awaitText("7 °C")
+        awaitText("7 °C", ::awaitInitialTownA)
         compose.onNodeWithText("Места").performSemanticsAction(SemanticsActions.OnClick)
         compose.onAllNodesWithText("Выбрать")[1].performSemanticsAction(SemanticsActions.OnClick)
-        awaitText("12 °C")
+        awaitText("12 °C", ::awaitSelectedTownB)
         assertEquals(caches, storage.saved.forecasts)
         compose.runOnIdle { entry.intValue++ }
-        awaitText(WeatherDataStatus.CURRENT.label)
+        awaitText(WeatherDataStatus.CURRENT.label, ::awaitColdReentryCurrent)
         compose.onNodeWithText("12 °C").assertExists()
         compose.onNodeWithText("7 °C").assertDoesNotExist()
         assertEquals(b.id, storage.saved.locations.first().id)
@@ -125,9 +125,19 @@ class WeatherPlaceReentryUiTest {
 
     private fun fixtureStorage(locations: List<WeatherLocation>) = FixtureStorage(locations)
 
-    private fun awaitText(text: String) {
-        compose.waitUntil(timeoutMillis = 10_000L) {
-            compose.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()
-        }
+    // Separate named timeout boundaries keep phase identity in the sanitized fixture stack frame.
+    private fun awaitInitialTownA(condition: () -> Boolean) =
+        compose.waitUntil(timeoutMillis = 10_000L, condition = condition)
+
+    private fun awaitSelectedTownB(condition: () -> Boolean) =
+        compose.waitUntil(timeoutMillis = 10_000L, condition = condition)
+
+    private fun awaitColdReentryCurrent(condition: () -> Boolean) =
+        compose.waitUntil(timeoutMillis = 10_000L, condition = condition)
+
+    private fun awaitText(text: String, phase: ((() -> Boolean) -> Unit)? = null) {
+        val condition = { compose.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty() }
+        if (phase == null) compose.waitUntil(timeoutMillis = 10_000L, condition = condition)
+        else phase(condition)
     }
 }
