@@ -1,0 +1,168 @@
+# Actual isolated GREEN run 51689128296; focus only on exact integrated source.
+# Focused GREEN requires exact seven PASS. No APK/AAB or artifact upload.
+name: Outdoor DALVETER integrated optional media null focused (no package)
+'on':
+  push:
+    branches: ['petro/host-null-integration-20261225']
+    paths: ['.github/workflows/outdoor-host-null-focused.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-resume-20261225-null-red-readonly
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.repository == 'turrope13/DALVETER' &&
+      github.event.repository.private == false &&
+      github.actor == 'turrope13' &&
+      github.triggering_actor == 'turrope13' &&
+      startsWith(github.event.head_commit.message, '[qa-host-null-focused]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      BASE: 595af6364a7a2e9b306996797637eef925dd958e
+      BASE_TREE: 81324e2f405b99b6a49c7b639c8befaaabc12d6f
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact pushed SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # official v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact workflow-only scope and integrated regression/restore gates
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_EVENT_NAME" = push
+          test "$GITHUB_REF" = refs/heads/petro/host-null-integration-20261225
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse "$BASE^{tree}")" = "$BASE_TREE"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $BASE"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then
+            echo 'Unexpected retained local Git credential configuration'
+            exit 1
+          fi
+          python3 - <<'PY'
+          import hashlib, os, subprocess, sys
+          from pathlib import Path
+          base = os.environ['BASE']
+          workflow = '.github/workflows/outdoor-host-null-focused.yml'
+          prod = 'app/src/main/java/ru/dikora/app/data/backup/BackupArchive.kt'
+          expected = {(b'A', workflow.encode())}
+          fields = subprocess.check_output(['git', 'diff', '--name-status', '--no-renames',
+                                            '-z', base, 'HEAD']).split(b'\0')
+          if fields[-1:] != [b''] or len(fields) != 3 or set(zip(fields[0:-1:2],fields[1:-1:2])) != expected:
+              sys.exit('Integrated focus scope mismatch; only workflow may be added')
+          hashes = {
+              'app/src/test/java/ru/dikora/app/data/backup/BackupGearNullBoundaryTest.kt':
+                  'a65565de549ca07de5a8ca788283e0d1647bc78c8d751626aa685dafc0619d8a',
+              'app/src/test/java/ru/dikora/app/data/backup/BackupOptionalMediaNullBoundaryTest.kt':
+                  '4e5608438cf6becc58a95c6d4d40d2df95898616ed803be2d9cb71b61e052faa',
+              prod: 'cb2defd38e4cad7583205de7f14181ba4450855a2657432eae39a07038689d11',
+              'gradle/verify-no-packaging.init.gradle':
+                  '658a02e1b10f5ef0e7fd2e8bd448eb071dd6a60e05e5bc457e16dedb8b5e71c5',
+              'gradle/arena-tests.init.gradle':
+                  '7e950549af35ec53b15ab37f27ac51e8bf641e08c0c736a0e6d2640c9e83cff9',
+              'gradle/wrapper/gradle-wrapper.jar':
+                  '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17',
+          }
+          for filename, digest in hashes.items():
+              if hashlib.sha256(Path(filename).read_bytes()).hexdigest() != digest:
+                  sys.exit('Reviewed blob digest mismatch: '+filename)
+          prior = subprocess.check_output(['git', 'show', base+':'+prod])
+          if hashlib.sha256(prior).hexdigest()!='cb2defd38e4cad7583205de7f14181ba4450855a2657432eae39a07038689d11':
+              sys.exit('Integrated production preimage mismatch')
+          after=Path(prod).read_bytes()
+          def restore_gate(src):
+              start=b'    fun assessRestoreSafety(report:'
+              end=b'    internal fun extractArchiveEntries('
+              if src.count(start)!=1 or src.count(end)!=2:
+                  sys.exit('Restore gate marker mismatch')
+              return src[src.index(start):src.index(end)]
+          if restore_gate(prior)!=restore_gate(after) or hashlib.sha256(restore_gate(after)).hexdigest()!='9a497785ce99be464c4c6eb0185fb665834f09939d1fd0de155d5a893d7b8e90':
+              sys.exit('Public restore dispatch or safety gate changed')
+          print('Exact integrated parent, unchanged seven witnesses, reviewed production blob and unchanged public restore gate: PASS')
+          PY
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          "$JAVA_HOME_17_X64/bin/java" -version
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-outdoor-host-null-focused" >> "$GITHUB_ENV"
+          echo "INTEGRATED-focused; base=$BASE; HEAD=$(git rev-parse HEAD); tree=$(git rev-parse 'HEAD^{tree}'); JDK17; SDK35; no APK/AAB/native" >> "$GITHUB_STEP_SUMMARY"
+      - name: Prove all seven original RED witness methods pass from fresh XML
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          rc=0
+          bash gradlew --no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain \
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false \
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2 \
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle \
+            :app:testDebugUnitTest \
+            --tests ru.dikora.app.data.backup.BackupGearNullBoundaryTest \
+            --tests ru.dikora.app.data.backup.BackupOptionalMediaNullBoundaryTest \
+            > "$RUNNER_TEMP/focus.log" 2>&1 || rc=$?
+          FOCUS_RC="$rc" python3 - <<'PY'
+          import hashlib, json, os, re, sys, xml.etree.ElementTree as ET
+          from pathlib import Path
+          gear = 'ru.dikora.app.data.backup.BackupGearNullBoundaryTest'
+          other = 'ru.dikora.app.data.backup.BackupOptionalMediaNullBoundaryTest'
+          expected_by_class = {
+              gear: {'exportOmitsOnlyAbsentGearPhotos', 'internalRestorePreservesAbsentFieldsAndLiteralNullText',
+                     'missingLiteralNullFilenameStillBlocksExport'},
+              other: {'weatherExportKeepsObservationsWithoutPhotoAndIncludesTheActualPhoto',
+                      'communityExportKeepsProfileWithoutAvatarAndIncludesDraftPhoto',
+                      'weatherMissingRealPhotoStillBlocksExport', 'communityMissingRealAvatarStillBlocksExport'},
+          }
+          expected = {(cls, name) for cls, methods in expected_by_class.items() for name in methods}
+          def require(ok, message):
+              if not ok: sys.exit('BLOCKED: '+message)
+          directory = Path('app/build/test-results/testDebugUnitTest')
+          files = sorted(directory.glob('TEST-*.xml'))
+          require(len(files)==2 and all(p.stat().st_size <= 4_000_000 for p in files), 'missing/extra/oversize suites')
+          tests={}; suites=set()
+          for p in files:
+              try: root=ET.parse(p).getroot()
+              except (ET.ParseError, OSError): sys.exit('BLOCKED: unreadable test XML (raw content omitted)')
+              suite=root.get('name')
+              require(root.tag=='testsuite' and suite in expected_by_class and suite not in suites, 'unexpected suite root/name')
+              suites.add(suite)
+              nodes=list(root.findall('testcase'))
+              require(len(nodes)==len(expected_by_class[suite]), 'suite case count mismatch')
+              require(root.get('tests')==str(len(nodes)), 'suite declared test count mismatch')
+              for case in nodes:
+                  key=(case.get('classname'),case.get('name'))
+                  require(key[0]==suite and key not in tests, 'unexpected/duplicate testcase')
+                  tests[key]=case
+              for node in ('failure','error','skipped'):
+                  expected_count=sum(len(case.findall(node)) for case in nodes)
+                  require(root.get({'failure':'failures','error':'errors','skipped':'skipped'}[node])==str(expected_count), 'suite declared outcome mismatch')
+          require(suites==set(expected_by_class) and set(tests)==expected,
+                  'missing/extra exact cases; missing='+str(len(expected-set(tests)))+'; extra='+str(len(set(tests)-expected)))
+          results={k:[(n,t) for n in ('failure','error','skipped') for t in case.findall(n)] for k,case in tests.items()}
+          require(all(len(v)<=1 for v in results.values()),'duplicate outcome nodes')
+          failures={k:v[0] for k,v in results.items() if v}
+          counts={n:sum(v[0]==n for v in failures.values()) for n in ('failure','error','skipped')}
+          rc=int(os.environ['FOCUS_RC'])
+          digest=hashlib.sha256(json.dumps(sorted(tests),ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
+          require(digest=='a58686b152d148b03108f8f5043300e948c6f193ace3f2ab3f40de99871abb9f','exact case identity digest mismatch')
+          print(f'NULL_INTEGRATED_XML 7 cases / {7-len(failures)} PASS / {counts["failure"]} FAIL / {counts["error"]} ERROR / {counts["skipped"]} SKIP; rc={rc}; case_ids_sha256={digest}')
+          for (cls,name),(outcome,node) in sorted(failures.items()):
+              reason=hashlib.sha256((node.get('message') or '').encode()).hexdigest()
+              typ=node.get('type') or ''
+              typ=typ if re.fullmatch(r'[A-Za-z0-9_.$]{1,140}',typ) else 'omitted'
+              print(f'{outcome.upper()} {cls}#{name}: type={typ}; reason_sha256={reason}')
+          require(not failures and rc==0,'focused suite is not exact PASS; Lint/APK NOT_RUN')
+          for cls,name in sorted(tests): print(f'PASS {cls}#{name}')
+          print('NULL_INTEGRATED_FOCUS_PASS: all7 exact cases executed, 7 PASS/0 FAIL/0 ERROR/0 SKIP; public restore gate unchanged; full/Lint/Android NOT_RUN')
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a',encoding='utf-8') as summary:
+              summary.write('NULL_INTEGRATED_FOCUS_PASS: 7/7 exact tests PASS; case_ids_sha256='+digest+'; full/Lint/Android NOT_RUN.\n')
+          PY
