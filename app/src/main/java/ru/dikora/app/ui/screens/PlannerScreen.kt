@@ -906,16 +906,14 @@ internal fun PlannerWorkspaceSummaryFrame(
                     style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = colors.onSurface)
             }
             if (premium) FilledTonalButton(onClick = onToggle,
-                modifier = (if (LocalDensity.current.fontScale >= 1.3f) Modifier.fillMaxWidth()
-                    else Modifier.align(Alignment.End)).heightIn(min = DikoraTokens.touchTarget).testTag("planner-summary-toggle"),
+                modifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.touchTarget).testTag("planner-summary-toggle"),
                 shape = RoundedCornerShape(16.dp),
                 colors = ButtonDefaults.filledTonalButtonColors(containerColor = colors.primaryContainer,
                     contentColor = colors.onPrimaryContainer)) {
-                Text(if (expanded) "Свернуть" else "Подробнее")
+                Text(if (expanded) "Свернуть" else "Подробнее", modifier = Modifier.fillMaxWidth(), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
             } else TextButton(onClick = onToggle,
-                modifier = (if (LocalDensity.current.fontScale >= 1.3f) Modifier.fillMaxWidth()
-                    else Modifier.align(Alignment.End)).heightIn(min = DikoraTokens.touchTarget).testTag("planner-summary-toggle")) {
-                Text(if (expanded) "Свернуть" else "Подробнее")
+                modifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.touchTarget).testTag("planner-summary-toggle")) {
+                Text(if (expanded) "Свернуть" else "Подробнее", modifier = Modifier.fillMaxWidth(), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
             }
             content()
         }
@@ -946,8 +944,10 @@ internal fun PlannerWorkspaceSummaryMetrics(metrics: List<Pair<String, String>>)
                             border = BorderStroke(1.dp, if (premium) colors.outlineVariant.copy(alpha = if (dark) 0.24f else 0.12f) else colors.outlineVariant)) {
                             Column(Modifier.fillMaxWidth().padding(if (compact) 10.dp else 12.dp),
                                 verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                Text(value, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, color = colors.primary)
-                                Text(label, style = if (premium) MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = 20.sp) else MaterialTheme.typography.labelMedium,
+                                Text(value, modifier = Modifier.fillMaxWidth(), textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                                    style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, color = colors.primary)
+                                Text(label, modifier = Modifier.fillMaxWidth(), textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                                    style = if (premium) MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = 20.sp) else MaterialTheme.typography.labelMedium,
                                     color = colors.onSurfaceVariant)
                             }
                         }

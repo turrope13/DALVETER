@@ -692,8 +692,8 @@ class HomePremiumReliefCaptureTest {
 
     private companion object {
         const val PREMIUM_RAW = "4|pearl|default|rounded|frost|75|rounded|comfortable|inherit|system|relief"
-        val READY_KEYS = listOf("pearl", "forest", "taiga", "marble", "wood", "aurora", "lake", "sunrise", "graphite", "violet")
+        val READY_KEYS = listOf("pearl", "forest", "taiga", "marble", "wood", "aurora", "lake", "sunrise", "graphite", "violet", "taiga-v2", "marble-v2", "aurora-v2", "graphite-v2", "wood-v2", "lake-v2", "stone-v2")
         val CAPTURE_NAMES = setOf("redesign-home-premium-relief-light", "redesign-home-premium-relief-dark") +
-            READY_KEYS.drop(1).flatMap { key -> listOf("redesign-home-style-$key-light", "redesign-home-style-$key-dark") }
+            READY_KEYS.take(10).drop(1).flatMap { key -> listOf("redesign-home-style-$key-light", "redesign-home-style-$key-dark") }
     }
 }

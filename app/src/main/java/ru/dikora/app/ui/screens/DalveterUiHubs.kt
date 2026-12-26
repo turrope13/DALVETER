@@ -74,6 +74,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -134,6 +135,7 @@ private fun DalveterHubScreenLayout(
     modifier: Modifier = Modifier,
     primaryAction: DalveterHubAction? = null,
     fullWidthRows: Boolean = false,
+    centerCardCopy: Boolean = false,
     headerContent: (@Composable () -> Unit)? = null,
 ) {
     val fontScale = LocalDensity.current.fontScale
@@ -171,6 +173,9 @@ private fun DalveterHubScreenLayout(
             val peerWidthPx = ((fullWidthPx - gapPx * (columns - 1)) / columns).coerceAtLeast(1)
             val singleTextWidthPx = (fullWidthPx - 2 * tilePaddingPx).coerceAtLeast(1)
             val peerTextWidthPx = (peerWidthPx - 2 * tilePaddingPx).coerceAtLeast(1)
+            val titleMeasurer = if (centerCardCopy) rememberTextMeasurer() else null
+            val centeredTitleStyle = MaterialTheme.typography.titleMedium.copy(
+                fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
             // Only a configured full-width row becomes a list-style card. Narrow and
             // large-font layouts preserve the full-width text beneath the two anchors.
             val horizontalSingles = fullWidthRows && fontScale.isFinite() && fontScale > 0f && fontScale < 1.3f && maxWidth.value >= 280f
@@ -231,8 +236,15 @@ private fun DalveterHubScreenLayout(
                                     textWidthPx = if (horizontalSingles) rowTextWidthPx else singleTextWidthPx,
                                     primary = row.single() === primaryAction,
                                     horizontal = horizontalSingles,
+                                    centerCopy = centerCardCopy,
                                 )
                             } else {
+                                // Reserve the taller actual title before laying out either subtitle.
+                                // Only Tools/More opt in; generic/Outing retain their existing typography.
+                                val peerTitleHeightPx = titleMeasurer?.let { measurer ->
+                                    row.maxOf { action -> hubMeasuredTextHeightPx(measurer, action.label,
+                                        centeredTitleStyle, peerTextWidthPx) }
+                                } ?: 0
                                 // The tallest wrapped tile determines the row height; neither text
                                 // clipping nor a fixed number of lines is used to align the cards.
                                 Row(
@@ -246,6 +258,8 @@ private fun DalveterHubScreenLayout(
                                             modifier = Modifier.weight(1f).fillMaxHeight(),
                                             textWidthPx = peerTextWidthPx,
                                             primary = action === primaryAction,
+                                            centerCopy = centerCardCopy,
+                                            peerTitleHeightPx = peerTitleHeightPx,
                                         )
                                     }
                                 }
@@ -266,6 +280,8 @@ private fun DalveterHubTile(
     modifier: Modifier = Modifier,
     primary: Boolean = false,
     horizontal: Boolean = false,
+    centerCopy: Boolean = false,
+    peerTitleHeightPx: Int = 0,
 ) {
     val colors = MaterialTheme.colorScheme
     val appearance = LocalDalveterAppearanceSettings.current
@@ -362,18 +378,23 @@ private fun DalveterHubTile(
             )
         }
     }
+    val baseTitleStyle = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold)
+    val baseSubtitleStyle = if (premium) hubCompactBodyStyle() else MaterialTheme.typography.bodyMedium
+    val titleStyle = if (centerCopy) baseTitleStyle.copy(textAlign = TextAlign.Center) else baseTitleStyle
+    val subtitleStyle = if (centerCopy) baseSubtitleStyle.copy(textAlign = TextAlign.Center) else baseSubtitleStyle
     val copy: @Composable (Modifier) -> Unit = { copyModifier ->
         Column(modifier = copyModifier, verticalArrangement = Arrangement.spacedBy(DikoraTokens.spaceTight)) {
             DalveterHubCompleteText(
                 text = action.label,
-                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
+                style = titleStyle,
                 color = titleColor,
                 widthPx = textWidthPx,
+                minimumContentHeightPx = peerTitleHeightPx,
             )
             action.subtitle?.takeIf { it.isNotBlank() }?.let {
                 DalveterHubCompleteText(
                     text = it,
-                    style = if (premium) hubCompactBodyStyle() else MaterialTheme.typography.bodyMedium,
+                    style = subtitleStyle,
                     color = subtitleColor,
                     widthPx = textWidthPx,
                 )
@@ -428,15 +449,20 @@ private fun DalveterHubCompleteText(
     color: Color,
     widthPx: Int,
     modifier: Modifier = Modifier,
+    minimumContentHeightPx: Int = 0,
 ) {
     val density = LocalDensity.current
     val measurer = rememberTextMeasurer()
+    val contentHeightPx = hubMeasuredTextHeightPx(measurer, text, style, widthPx)
+    val minimumHeight = with(density) { maxOf(contentHeightPx, minimumContentHeightPx).toDp() + 2.dp }
+    Text(text = text, modifier = modifier.fillMaxWidth().heightIn(min = minimumHeight), style = style, color = color)
+}
+
+private fun hubMeasuredTextHeightPx(measurer: TextMeasurer, text: String, style: TextStyle, widthPx: Int): Int {
     val measured = measurer.measure(AnnotatedString(text), style = style,
         constraints = Constraints(maxWidth = widthPx.coerceAtLeast(1)))
     val lastLineBottom = if (measured.lineCount > 0) measured.getLineBottom(measured.lineCount - 1) else 0f
-    val contentHeightPx = ceil(maxOf(measured.size.height.toFloat(), measured.multiParagraph.height, lastLineBottom)).toInt()
-    val minimumHeight = with(density) { contentHeightPx.toDp() + 2.dp }
-    Text(text = text, modifier = modifier.fillMaxWidth().heightIn(min = minimumHeight), style = style, color = color)
+    return ceil(maxOf(measured.size.height.toFloat(), measured.multiParagraph.height, lastLineBottom)).toInt()
 }
 
 /** Never approximate a specialized nature or other unverified custom glyph. */
@@ -668,6 +694,7 @@ private fun SearchableDalveterHubScreen(
         sections = filtered,
         modifier = Modifier.dvTestTag(rootTag),
         fullWidthRows = fullWidthRows,
+        centerCardCopy = true,
         headerContent = {
             Column(verticalArrangement = Arrangement.spacedBy(if (compact) 6.dp else DikoraTokens.spaceSmall)) {
                 OutlinedTextField(

@@ -134,7 +134,7 @@ class DalveterPremiumAppearanceCaptureTest {
         assertEquals(390, config.screenWidthDp)
         assertEquals(844, config.screenHeightDp)
         assertEquals(1f, config.fontScale, 0f)
-        assertEquals(listOf("pearl", "forest", "taiga", "marble", "wood", "aurora", "lake", "sunrise", "graphite", "violet"),
+        assertEquals(listOf("pearl", "forest", "taiga", "marble", "wood", "aurora", "lake", "sunrise", "graphite", "violet", "taiga-v2", "marble-v2", "aurora-v2", "graphite-v2", "wood-v2", "lake-v2", "stone-v2"),
             dalveterReadyAppearanceSettings().map { it.first })
         assertEquals(AppearanceBasePalette.PEARL, current.basePalette)
         assertEquals(AppearanceBadgeStyle.RELIEF, current.badgeStyle)

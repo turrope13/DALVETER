@@ -20,6 +20,7 @@ import ru.dikora.app.ui.theme.MarbleDarkColors
 import ru.dikora.app.ui.theme.WoodLightColors
 import ru.dikora.app.ui.theme.WoodDarkColors
 import org.junit.Assert.assertSame
+import ru.dikora.app.data.appearance.AppearanceCodec
 import ru.dikora.app.data.appearance.AppearanceBasePalette
 import ru.dikora.app.data.appearance.AppearanceSettings
 import ru.dikora.app.ui.theme.resolveDalveterAppearanceScheme
@@ -118,6 +119,43 @@ class DikoraModernPaletteTest {
             assertEquals(row.surface, custom.surface)
             assertEquals(semanticRoles(row.scheme), semanticRoles(custom))
         }
+    }
+
+    @Test
+    fun sevenV2PalettesAreDistinctReadableAndKeepCustomAccentAndSemanticRoles() {
+        val tokens = listOf("taiga-v2", "marble-v2", "aurora-v2", "graphite-v2", "wood-v2", "lake-v2", "stone-v2")
+        val exactDarkBackground = listOf(0xFF07110F, 0xFF151C1A, 0xFF0A0D1D, 0xFF0D1014, 0xFF22160F, 0xFF061A23, 0xFF15191C)
+        val seen = mutableSetOf<Triple<Color,Color,Color>>()
+        for ((index, token) in tokens.withIndex()) for (dark in listOf(false, true)) {
+            val value = AppearanceCodec.decode("5|$token|default|outline|off|50|normal|comfortable|inherit|system|flat")
+            val base = resolveDalveterAppearanceScheme(value, dark)
+            assertTrue("V2_STYLE_PALETTE_REQUIRED $token", value.basePalette.name.endsWith("_V2"))
+            if (dark) assertEquals(Color(exactDarkBackground[index]), base.background)
+            assertTrue("Distinct scheme $token/$dark", seen.add(Triple(base.background, base.surface, base.primary)))
+            val reference = if (dark) VioletDarkColors else VioletLightColors
+            assertEquals(semanticRoles(reference), semanticRoles(base))
+            for (seed in listOf(null, "#FFFFFF", "#000000", "#FF0000", "#246BD6", "#13845A")) {
+                val custom = resolveDalveterAppearanceScheme(value.copy(accentHex = seed), dark)
+                assertEquals(base.background, custom.background)
+                assertEquals(base.surface, custom.surface)
+                assertEquals(semanticRoles(base), semanticRoles(custom))
+                checkSurfaces("$token/$dark/$seed", custom)
+                assertContrast("button", custom.onPrimary, custom.primary, 4.5)
+                assertContrast("selected", custom.onPrimaryContainer, custom.primaryContainer, 4.5)
+                assertContrast("selected badge", custom.onPrimaryContainer,
+                    composite(custom.onPrimaryContainer, custom.primaryContainer, 0.14f), 4.5)
+                for (surface in listOf(custom.background, custom.surface, custom.surfaceVariant, custom.surfaceDim,
+                    custom.surfaceBright, custom.surfaceContainerLowest, custom.surfaceContainerLow,
+                    custom.surfaceContainer, custom.surfaceContainerHigh, custom.surfaceContainerHighest, custom.primaryContainer)) {
+                    assertContrast("action/$token/$dark/$seed", custom.primary, composite(custom.primary, surface, 0.2f), 4.5)
+                }
+                for (foreground in listOf(custom.onSurface, custom.onSurfaceVariant, custom.primary,
+                    custom.secondary, custom.tertiary, custom.error)) {
+                    assertContrast("selected text/$token/$dark/$seed", foreground, custom.primaryContainer, 4.5)
+                }
+            }
+        }
+        assertEquals(14, seen.size)
     }
 
     private data class PremiumRow(

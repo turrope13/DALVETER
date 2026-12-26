@@ -553,6 +553,13 @@ internal fun resolveDalveterAppearanceScheme(
         ru.dikora.app.data.appearance.AppearanceBasePalette.TAIGA -> if (darkTheme) TaigaDarkColors else TaigaLightColors
         ru.dikora.app.data.appearance.AppearanceBasePalette.MARBLE -> if (darkTheme) MarbleDarkColors else MarbleLightColors
         ru.dikora.app.data.appearance.AppearanceBasePalette.WOOD -> if (darkTheme) WoodDarkColors else WoodLightColors
+        ru.dikora.app.data.appearance.AppearanceBasePalette.TAIGA_V2 -> if (darkTheme) TaigaV2DarkColors else TaigaV2LightColors
+        ru.dikora.app.data.appearance.AppearanceBasePalette.MARBLE_V2 -> if (darkTheme) MarbleV2DarkColors else MarbleV2LightColors
+        ru.dikora.app.data.appearance.AppearanceBasePalette.AURORA_V2 -> if (darkTheme) AuroraV2DarkColors else AuroraV2LightColors
+        ru.dikora.app.data.appearance.AppearanceBasePalette.GRAPHITE_V2 -> if (darkTheme) GraphiteV2DarkColors else GraphiteV2LightColors
+        ru.dikora.app.data.appearance.AppearanceBasePalette.WOOD_V2 -> if (darkTheme) WoodV2DarkColors else WoodV2LightColors
+        ru.dikora.app.data.appearance.AppearanceBasePalette.LAKE_V2 -> if (darkTheme) LakeV2DarkColors else LakeV2LightColors
+        ru.dikora.app.data.appearance.AppearanceBasePalette.STONE_V2 -> if (darkTheme) StoneV2DarkColors else StoneV2LightColors
     }
     return appearanceColorScheme(base, appearance.accentHex, darkTheme)
 }

@@ -141,7 +141,7 @@ class AppearanceCodecTest {
 
     @Test fun premiumV4OptionsRoundTripAndDoNotChangeLegacyEncoding() {
         var cases = 0
-        for (palette in AppearanceBasePalette.entries)
+        for (palette in AppearanceBasePalette.entries.filterNot { it.name.endsWith("_V2") })
             for (badge in AppearanceBadgeStyle.entries)
                 for (icon in AppearanceIconStyle.entries)
                     for (accent in listOf(null, "#000000", "#A1B2C3", "#FFFFFF"))
@@ -173,6 +173,36 @@ class AppearanceCodecTest {
         assertEquals(value, AppearanceCodec.decode(longest))
         assertEquals("3|neutral|#FFFFFF|rounded|frost|100|rounded|comfortable|#FFFFFF|reduced",
             AppearanceCodec.encode(value.copy(badgeStyle = AppearanceBadgeStyle.FLAT)))
+    }
+
+    @Test fun sevenV2StylesHaveDistinctCanonicalDurableIdsWithoutChangingOldDocuments() {
+        val variants = listOf(
+            "taiga-v2" to "TAIGA_V2",
+            "marble-v2" to "MARBLE_V2",
+            "aurora-v2" to "AURORA_V2",
+            "graphite-v2" to "GRAPHITE_V2",
+            "wood-v2" to "WOOD_V2",
+            "lake-v2" to "LAKE_V2",
+            "stone-v2" to "STONE_V2",
+        )
+        val defaults = AppearanceSettings()
+        for ((token, enumName) in variants) {
+            for (badge in listOf("flat", "relief")) {
+                val raw = "5|$token|#FFFFFF|rounded|frost|100|rounded|comfortable|#526684|reduced|$badge"
+                val actual = AppearanceCodec.decode(raw)
+                assertEquals("V2_STYLE_ID_REQUIRED $token", enumName, actual.basePalette.name)
+                assertEquals("#FFFFFF", actual.accentHex)
+                assertEquals("#526684", actual.navigationAccentHex)
+                assertEquals(raw, AppearanceCodec.encode(actual))
+                assertEquals(defaults, AppearanceCodec.decode(raw.replaceFirst("5|", "4|")))
+                assertEquals(defaults, AppearanceCodec.decode(raw.replaceFirst("5|", "6|")))
+                assertEquals(defaults, AppearanceCodec.decode(raw.replace("|$token|", "|taiga|")))
+            }
+        }
+        assertEquals(7, variants.map { AppearanceCodec.decode("5|${it.first}|default|outline|off|50|normal|comfortable|inherit|system|flat").basePalette }.distinct().size)
+        val old = "4|taiga|#FFFFFF|rounded|frost|100|rounded|comfortable|#526684|reduced|relief"
+        assertEquals(old, AppearanceCodec.encode(AppearanceCodec.decode(old)))
+        assertEquals("3|neutral|default|outline|off|50|normal|comfortable|inherit|system", AppearanceCodec.encode(defaults))
     }
 
     @Test fun premiumFieldsCannotLeakIntoOldOrNonCanonicalFutureDocuments() {

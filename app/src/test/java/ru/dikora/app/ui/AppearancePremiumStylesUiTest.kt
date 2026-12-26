@@ -46,6 +46,47 @@ class AppearancePremiumStylesUiTest {
         Recipe("violet", "Фиолетовый · классика", AppearanceBasePalette.VIOLET, AppearanceBadgeStyle.FLAT),
     )
 
+    @Test fun allSevenV2RecipesAreSelectableDistinctDraftsAtDoubleFont() {
+        val configuration = compose.activity.resources.configuration
+        assertEquals(320, configuration.screenWidthDp)
+        assertEquals(2f, configuration.fontScale, 0f)
+        val submitted = mutableListOf<AppearanceSettings>()
+        compose.setContent {
+            DikoraAppearanceTheme(false, AppearanceSettings()) {
+                AppearanceScreen(current = AppearanceSettings(), previewScheme = ::resolveDalveterAppearanceScheme,
+                    onApply = { submitted.add(it) }, onBack = {})
+            }
+        }
+        val choices = listOf(
+            Triple("taiga-v2", "Тайга V2", "TAIGA_V2"),
+            Triple("marble-v2", "Мрамор V2", "MARBLE_V2"),
+            Triple("aurora-v2", "Северное сияние V2", "AURORA_V2"),
+            Triple("graphite-v2", "Графит V2", "GRAPHITE_V2"),
+            Triple("wood-v2", "Дерево V2", "WOOD_V2"),
+            Triple("lake-v2", "Озеро V2", "LAKE_V2"),
+            Triple("stone-v2", "Горный камень V2", "STONE_V2"),
+        )
+        choices.forEachIndexed { index, (key, title, palette) ->
+            val tag = "appearance-ready-$key"
+            // The form is an eager verticalScroll Column. Prove the exact recipe exists
+            // once before scrolling, with a bounded marker instead of a semantics dump.
+            assertEquals("V2_STYLE_RECIPE_REQUIRED $tag", 1,
+                compose.onAllNodes(hasTestTag(tag)).fetchSemanticsNodes().size)
+            val row = node(tag).performScrollTo().assertIsDisplayed().assertIsEnabled().assertHasClickAction()
+            assertTarget(row)
+            val label = compose.onNode(hasText(title) and hasAnyAncestor(hasTestTag(tag)) and
+                SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult), useUnmergedTree = true)
+                .assertIsDisplayed()
+            assertCompleteText(label, title, index)
+            row.performTouchInput { click(center) }.assertIsSelected()
+            node("appearance-base-$palette").performScrollTo().assertIsSelected()
+            node("appearance-badge-FLAT").performScrollTo().assertIsSelected()
+            node("appearance-accent-default").performScrollTo().assertIsSelected()
+            node("appearance-nav-accent-inherit").performScrollTo().assertIsSelected()
+            compose.runOnIdle { assertTrue("Draft cannot submit", submitted.isEmpty()) }
+        }
+    }
+
     @Test fun allTenReadyRecipesAreDistinctDraftsAndRealBadgeChoicesAtDoubleFont() {
         val configuration = compose.activity.resources.configuration
         assertEquals(320, configuration.screenWidthDp)
