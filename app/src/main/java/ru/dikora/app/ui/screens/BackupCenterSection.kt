@@ -8,6 +8,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -23,12 +24,14 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.CloudUpload
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -43,17 +46,20 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.disabled
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import ru.dikora.app.data.backup.BackupArchiveManager
 import ru.dikora.app.data.backup.BackupPlan
 import ru.dikora.app.data.backup.BackupValidationReport
 import ru.dikora.app.data.backup.BackupValidationStatus
-import ru.dikora.app.ui.theme.DikoraModuleHeader
+import ru.dikora.app.ui.theme.showDikoraModuleHeaderIcon
 import ru.dikora.app.ui.theme.DikoraTokens
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -67,13 +73,27 @@ internal fun BackupCenterScreen(onBack: () -> Unit) {
                 .padding(horizontal = DikoraTokens.pageGutter, vertical = DikoraTokens.spaceSmall),
             verticalArrangement = Arrangement.spacedBy(DikoraTokens.spaceSmall)
         ) {
-            DikoraModuleHeader(
-                title = "Резервное копирование",
-                subtitle = "Создание и проверка архива данных",
-                icon = Icons.Rounded.CloudUpload,
-                onBack = onBack
-            )
+            BackupModuleHeader(onBack)
             BackupCenterSection()
+        }
+    }
+}
+
+/** Scoped intrinsic-width repair. Same original module heading/controls; full-width subtitle. */
+@Composable
+private fun BackupModuleHeader(onBack: () -> Unit) {
+    val fontScale = LocalDensity.current.fontScale
+    BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = DikoraTokens.headerGutter, vertical = DikoraTokens.spaceSmall)) {
+        val showIcon = showDikoraModuleHeaderIcon(maxWidth.value, fontScale)
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            IconButton(onClick = onBack, modifier = Modifier.size(DikoraTokens.touchTarget)) {
+                Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Назад")
+            }
+            Column(Modifier.weight(1f).padding(start = DikoraTokens.spaceTight)) {
+                Text("Резервное копирование", modifier = Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, letterSpacing = 0.sp)
+                Text("Создание и проверка архива данных", modifier = Modifier.fillMaxWidth(), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            if (showIcon) Icon(Icons.Rounded.CloudUpload, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(DikoraTokens.iconMedium))
         }
     }
 }
