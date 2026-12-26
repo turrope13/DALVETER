@@ -59,6 +59,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -155,6 +156,9 @@ private fun DalveterHubScreenLayout(
     val visibleSections = sections.filter { it.actions.isNotEmpty() }
     // Scope the shared V2 visual treatment to the three explicit hubs only.
     val v2Tokens = v2Header?.let { resolveDalveterV2Presentation(appearance, MaterialTheme.colorScheme) }
+    // V2 active only. Old palettes/OFF retain their original presentation.
+    val homeStyle = v2Tokens != null && v2Tokens.strength > 0f
+    val centerCopyForHub = centerCardCopy || homeStyle
 
     Column(
         modifier = modifier
@@ -183,9 +187,8 @@ private fun DalveterHubScreenLayout(
             val peerWidthPx = ((fullWidthPx - gapPx * (columns - 1)) / columns).coerceAtLeast(1)
             val singleTextWidthPx = (fullWidthPx - 2 * tilePaddingPx).coerceAtLeast(1)
             val peerTextWidthPx = (peerWidthPx - 2 * tilePaddingPx).coerceAtLeast(1)
-            val titleMeasurer = if (centerCardCopy) rememberTextMeasurer() else null
-            val centeredTitleStyle = MaterialTheme.typography.titleMedium.copy(
-                fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
+            val titleMeasurer = if (centerCopyForHub) rememberTextMeasurer() else null
+            val centeredTitleStyle = hubTileTitleStyle(homeStyle).copy(textAlign = TextAlign.Center)
             // Only a configured full-width row becomes a list-style card. Narrow and
             // large-font layouts preserve the full-width text beneath the two anchors.
             val horizontalSingles = fullWidthRows && fontScale.isFinite() && fontScale > 0f && fontScale < 1.3f && maxWidth.value >= 280f
@@ -199,6 +202,8 @@ private fun DalveterHubScreenLayout(
             val titleStyle = when {
                 fontScale >= 1.3f && maxWidth.value < 320f -> MaterialTheme.typography.titleMedium
                 fontScale >= 1.3f || maxWidth.value < 300f -> MaterialTheme.typography.titleLarge
+                homeStyle -> MaterialTheme.typography.titleLarge.copy(fontSize = 22.sp, lineHeight = 28.sp,
+                    letterSpacing = 0.sp)
                 else -> MaterialTheme.typography.headlineSmall
             }
             // Capture the BoxWithConstraints receiver before entering ColumnScope.
@@ -239,7 +244,8 @@ private fun DalveterHubScreenLayout(
                     subtitle?.takeIf { it.isNotBlank() }?.let {
                         DalveterHubCompleteText(
                             text = it,
-                            style = if (premium) hubCompactBodyStyle() else MaterialTheme.typography.bodyMedium,
+                            style = if (homeStyle) hubHomeBodyStyle()
+                                else if (premium) hubCompactBodyStyle() else MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             widthPx = fullWidthPx,
                         )
@@ -254,7 +260,9 @@ private fun DalveterHubScreenLayout(
                             DalveterHubCompleteText(
                                 text = section.title,
                                 modifier = Modifier.semantics { heading() },
-                                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
+                                style = if (homeStyle) MaterialTheme.typography.titleMedium.copy(
+                                    fontWeight = FontWeight.Bold, letterSpacing = 0.sp)
+                                    else MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                                 color = MaterialTheme.colorScheme.onBackground,
                                 widthPx = fullWidthPx,
                             )
@@ -269,7 +277,7 @@ private fun DalveterHubScreenLayout(
                                     textWidthPx = if (horizontalSingles) rowTextWidthPx else singleTextWidthPx,
                                     primary = row.single() === primaryAction,
                                     horizontal = horizontalSingles,
-                                    centerCopy = centerCardCopy,
+                                    centerCopy = centerCopyForHub,
                                     v2Tokens = v2Tokens,
                                 )
                             } else {
@@ -292,7 +300,7 @@ private fun DalveterHubScreenLayout(
                                             modifier = Modifier.weight(1f).fillMaxHeight(),
                                             textWidthPx = peerTextWidthPx,
                                             primary = action === primaryAction,
-                                            centerCopy = centerCardCopy,
+                                            centerCopy = centerCopyForHub,
                                             peerTitleHeightPx = peerTitleHeightPx,
                                             v2Tokens = v2Tokens,
                                         )
@@ -354,7 +362,15 @@ private fun DalveterHubTile(
     val appearance = LocalDalveterAppearanceSettings.current
     val compact = appearance.density == AppearanceDensity.COMPACT
     val premium = isDalveterPremiumAppearance(appearance)
-    val shape = if (appearance.cardShape == AppearanceCardShape.ROUNDED) RoundedCornerShape(24.dp)
+    val homeStyle = v2Tokens != null && v2Tokens.strength > 0f
+    // Reuse the exact already approved Home resolver. Do not fork palette or
+    // text colors; the active theme supplies authoritative semantic roles.
+    val homeChrome = remember(colors, appearance.glassMode, appearance.glassIntensity, homeStyle) {
+        if (homeStyle) homeDashboardChromeTokens(colors, appearance.glassMode, appearance.glassIntensity) else null
+    }
+    val shape = if (homeStyle) RoundedCornerShape(
+        if (appearance.cardShape == AppearanceCardShape.ROUNDED) 32.dp else 26.dp)
+        else if (appearance.cardShape == AppearanceCardShape.ROUNDED) RoundedCornerShape(24.dp)
         else if (premium) RoundedCornerShape(20.dp) else DikoraTokens.tileRadius
     val badgeFinish = when (appearance.glassMode) {
         AppearanceGlassMode.OFF -> DalveterGlassFinish.OFF
@@ -362,8 +378,10 @@ private fun DalveterHubTile(
         AppearanceGlassMode.CLEAR -> DalveterGlassFinish.CLEAR
     }
     val badgeIntensity = appearance.glassIntensity.coerceIn(0, 100)
-    val badgeShadow = if (badgeFinish == DalveterGlassFinish.OFF || badgeIntensity == 0)
-        Modifier.shadow(1.dp, CircleShape, clip = false) else Modifier
+    val badgeShape = if (homeStyle) RoundedCornerShape(
+        if (appearance.cardShape == AppearanceCardShape.ROUNDED) 15.dp else 13.dp) else CircleShape
+    val badgeShadow = if (homeStyle || badgeFinish == DalveterGlassFinish.OFF || badgeIntensity == 0)
+        Modifier.shadow(1.dp, badgeShape, clip = false) else Modifier
     val titleColor = if (primary) colors.onPrimary else colors.onSurface
     val subtitleColor = if (primary) colors.onPrimary else colors.onSurfaceVariant
     // The approved soft surface treatment uses actual theme roles, not a hardcoded
@@ -391,7 +409,7 @@ private fun DalveterHubTile(
         // never applied to text, the navigation target, or the map surface.
         DalveterGlassChrome(
             modifier = Modifier.size(44.dp).dvTestTag("$tag-icon").then(badgeShadow),
-            shape = CircleShape,
+            shape = badgeShape,
             containerColor = colors.primaryContainer,
             contentColor = colors.onPrimaryContainer,
             outlineColor = colors.primary.copy(alpha = 0.20f),
@@ -434,19 +452,22 @@ private fun DalveterHubTile(
         // Use the glass treatment only on the exactly known opaque primary fill.
         Box(Modifier.size(44.dp).dvTestTag("$tag-arrow"), contentAlignment = Alignment.Center) {
             if (premium && !primary) {
-                // The exact opaque 30dp backing permits the shared soft chevron
-                // without claiming a known color behind the surrounding gradient.
+                // Match the Home's tonal action container without turning the
+                // decorative arrow into a second click target.
+                val arrowSurface = if (homeStyle) colors.primaryContainer else colors.surface
+                val arrowInk = if (homeStyle) colors.onPrimaryContainer else subtitleColor
                 Box(Modifier.size(ru.dikora.app.ui.theme.DikoraForwardChevronBadgeSize)
-                    .background(colors.surface, CircleShape), contentAlignment = Alignment.Center) {
-                    ru.dikora.app.ui.theme.DikoraForwardChevron(tint = subtitleColor, backdropColor = colors.surface)
+                    .background(arrowSurface, CircleShape), contentAlignment = Alignment.Center) {
+                    ru.dikora.app.ui.theme.DikoraForwardChevron(tint = arrowInk, backdropColor = arrowSurface)
                 }
             } else ru.dikora.app.ui.theme.DikoraForwardChevron(
                 tint = subtitleColor, backdropColor = if (primary) colors.primary else null,
             )
         }
     }
-    val baseTitleStyle = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold)
-    val baseSubtitleStyle = if (premium) hubCompactBodyStyle() else MaterialTheme.typography.bodyMedium
+    val baseTitleStyle = hubTileTitleStyle(homeStyle)
+    val baseSubtitleStyle = if (homeStyle) hubHomeBodyStyle()
+        else if (premium) hubCompactBodyStyle() else MaterialTheme.typography.bodyMedium
     val titleStyle = if (centerCopy) baseTitleStyle.copy(textAlign = TextAlign.Center) else baseTitleStyle
     val subtitleStyle = if (centerCopy) baseSubtitleStyle.copy(textAlign = TextAlign.Center) else baseSubtitleStyle
     val copy: @Composable (Modifier) -> Unit = { copyModifier ->
@@ -471,10 +492,17 @@ private fun DalveterHubTile(
     Column(
         modifier = modifier.dvTestTag(tag)
             .heightIn(min = DikoraTokens.touchTarget)
-            .shadow(if (premium) 3.dp else 2.dp, shape = shape, clip = false)
+            .shadow(if (homeStyle) 4.dp else if (premium) 3.dp else 2.dp, shape = shape, clip = false)
             .clip(shape)
-            .then(if (!primary && v2Tokens != null) Modifier.dalveterV2PanelChrome(v2Tokens, shape)
-                else fill.border(1.dp, if (primary) colors.primary else rim, shape))
+            .then(when {
+                // Exact Home three-stop fill and soft dual rim, not speculative
+                // transparency or copied screenshot. Primary action stays opaque.
+                !primary && homeChrome != null -> Modifier.background(Brush.verticalGradient(
+                    0f to homeChrome.top, 0.34f to homeChrome.center, 1f to homeChrome.bottom))
+                    .border(1.dp, Brush.verticalGradient(listOf(homeChrome.rimTop, homeChrome.rimCenter, homeChrome.rimBottom)), shape)
+                !primary && v2Tokens != null -> Modifier.dalveterV2PanelChrome(v2Tokens, shape)
+                else -> fill.border(1.dp, if (primary) colors.primary else rim, shape)
+            })
             .clickable(role = Role.Button, onClick = action.onClick)
             .padding(horizontal = if (compact) 12.dp else 14.dp, vertical = if (compact) 10.dp else 12.dp),
         verticalArrangement = Arrangement.spacedBy(if (compact) 6.dp else DikoraTokens.spaceSmall),
@@ -500,6 +528,19 @@ private fun DalveterHubTile(
     }
 }
 
+
+/** Active V2 hubs inherit Home's zero-tracking family and medium subtitle.
+ * Pair cards use a proportionate 18sp title rather than a full-width 22sp Home heading.
+ * The same style is used in the existing measured peer title reserve. */
+@Composable
+private fun hubTileTitleStyle(homeStyle: Boolean): TextStyle =
+    if (homeStyle) MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp, lineHeight = 24.sp,
+        letterSpacing = 0.sp, fontWeight = FontWeight.SemiBold)
+    else MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold)
+
+@Composable
+private fun hubHomeBodyStyle(): TextStyle = MaterialTheme.typography.bodySmall.copy(
+    fontSize = 13.sp, lineHeight = 17.sp, letterSpacing = 0.sp, fontWeight = FontWeight.Medium)
 
 /** Local 14sp body scale, retaining the current theme's family and user font scaling. */
 @Composable

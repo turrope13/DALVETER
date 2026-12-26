@@ -88,6 +88,14 @@ import ru.dikora.app.ui.theme.DalveterStyledIcon
 import ru.dikora.app.ui.theme.DikoraTokens
 import ru.dikora.app.ui.theme.dikoraTileColumns
 import ru.dikora.app.ui.theme.dvTestTag
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.sp
+import ru.dikora.app.ui.theme.resolveDalveterV2Presentation
+import ru.dikora.app.ui.theme.LocalDalveterAppearanceSettings
+import ru.dikora.app.ui.theme.DikoraForwardChevron
+import ru.dikora.app.ui.theme.DikoraForwardChevronBadgeSize
 
 private data class AppearancePreset(val key: String, val label: String, val hex: String?)
 
@@ -945,6 +953,11 @@ private fun AppearanceIconExamples(style: AppearanceIconStyle, tint: Color) {
 
 @Composable
 private fun AppearancePalettePreview(label: String, scheme: ColorScheme, navScheme: ColorScheme, settings: AppearanceSettings, modifier: Modifier = Modifier) {
+    val presentation = resolveDalveterV2Presentation(settings, scheme)
+    if (presentation != null && presentation.strength > 0f) {
+        AppearanceRaisedPalettePreview(label, scheme, navScheme, settings, modifier)
+        return
+    }
     val pack = settings.iconStyle
     val radius = if (settings.cardShape == AppearanceCardShape.ROUNDED) RoundedCornerShape(32.dp) else DikoraTokens.cardRadiusLarge
     val innerPadding = if (settings.density == AppearanceDensity.COMPACT) 10.dp else 14.dp
@@ -992,6 +1005,115 @@ private fun AppearancePalettePreview(label: String, scheme: ColorScheme, navSche
                 }
             }
             Text("Анимации: ${motionTitle(settings.motion)}", style = MaterialTheme.typography.bodySmall, color = scheme.onBackground)
+        }
+    }
+}
+
+/** V2-only sample of the same quiet raised hierarchy as the approved Home board.
+ * The preview is never an action, a data source, or a persisted theme change. */
+@Composable
+private fun AppearanceRaisedPalettePreview(
+    label: String, scheme: ColorScheme, navScheme: ColorScheme,
+    settings: AppearanceSettings, modifier: Modifier = Modifier,
+) {
+    val pack = settings.iconStyle
+    val radius = RoundedCornerShape(if (settings.cardShape == AppearanceCardShape.ROUNDED) 32.dp else 26.dp)
+    val chrome = homeDashboardChromeTokens(scheme, settings.glassMode, settings.glassIntensity)
+    val font = LocalDensity.current.fontScale
+    val normal = font.isFinite() && font < 1.3f
+    val innerPadding = if (settings.density == AppearanceDensity.COMPACT) 10.dp else 12.dp
+    val suffix = if (label == "Тёмная тема") "dark" else "light"
+    Card(
+        modifier.fillMaxWidth(),
+        shape = DikoraTokens.cardRadiusLarge,
+        colors = CardDefaults.cardColors(containerColor = scheme.background, contentColor = scheme.onBackground),
+        border = BorderStroke(1.dp, scheme.outlineVariant.copy(alpha = 0.24f)),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
+    ) {
+        Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(label, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold,
+                color = scheme.onBackground)
+            Card(
+                Modifier.fillMaxWidth().dvTestTag("appearance-v2-preview-sample-$suffix"),
+                shape = radius,
+                colors = CardDefaults.cardColors(containerColor = scheme.surface, contentColor = scheme.onSurface),
+                border = BorderStroke(1.dp, Brush.verticalGradient(listOf(chrome.rimTop, chrome.rimCenter, chrome.rimBottom))),
+                elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
+            ) {
+                Column(Modifier.fillMaxWidth()
+                    .background(Brush.verticalGradient(0f to chrome.top, 0.34f to chrome.center, 1f to chrome.bottom))
+                    .padding(horizontal = 12.dp, vertical = innerPadding),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (normal) {
+                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            HomePremiumBadge(DalveterIconKey.NAV_OUTING, AppearanceBadgeStyle.FLAT, pack, scheme)
+                            AppearanceRaisedPreviewHeading(scheme, Modifier.weight(1f))
+                        }
+                    } else {
+                        AppearanceRaisedPreviewHeading(scheme, Modifier.fillMaxWidth())
+                    }
+                    AppearanceIconExamples(pack, scheme.primary)
+                    Text("Значки главной", style = MaterialTheme.typography.bodySmall.copy(
+                        fontSize = 13.sp, lineHeight = 19.sp, letterSpacing = 0.sp, fontWeight = FontWeight.Medium),
+                        color = scheme.onSurfaceVariant)
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+                        listOf(DalveterIconKey.WEATHER, DalveterIconKey.NAV_OUTING, DalveterIconKey.PROFILE).forEach { key ->
+                            HomePremiumBadge(iconKey = key, badgeStyle = settings.badgeStyle, iconStyle = pack, colors = scheme)
+                        }
+                    }
+                }
+            }
+            Surface(Modifier.fillMaxWidth().heightIn(min = DikoraTokens.touchTarget),
+                shape = RoundedCornerShape(if (settings.cardShape == AppearanceCardShape.ROUNDED) 20.dp else 16.dp),
+                color = scheme.primary, contentColor = scheme.onPrimary) {
+                Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (normal) Spacer(Modifier.size(DikoraForwardChevronBadgeSize))
+                    Text("Основное действие", Modifier.weight(1f), textAlign = TextAlign.Center,
+                        style = MaterialTheme.typography.labelLarge.copy(fontSize = 14.sp, lineHeight = 20.sp,
+                            letterSpacing = 0.sp, fontWeight = FontWeight.SemiBold), color = scheme.onPrimary)
+                    if (normal) CompositionLocalProvider(LocalDalveterAppearanceSettings provides settings) {
+                        DikoraForwardChevron(tint = scheme.onPrimary, backdropColor = scheme.primary)
+                    }
+                }
+            }
+            DalveterNavigationChrome(
+                colors = navScheme, appearance = settings,
+                modifier = Modifier.fillMaxWidth(), backdropColor = scheme.background,
+            ) {
+                Row(Modifier.fillMaxWidth().padding(innerPadding), verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Surface(shape = RoundedCornerShape(20.dp), color = navScheme.primaryContainer,
+                        contentColor = navScheme.onPrimaryContainer) {
+                        DalveterStyledIcon(key = DalveterIconKey.NAV_HOME, modifier = Modifier.padding(12.dp).size(24.dp),
+                            tint = navScheme.onPrimaryContainer, style = pack)
+                    }
+                    Column(Modifier.weight(1f)) {
+                        Text("Навигация", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold,
+                            color = navScheme.onSurface)
+                        Text(glassTitle(settings.glassMode), style = MaterialTheme.typography.bodySmall,
+                            color = navScheme.onSurface)
+                    }
+                }
+            }
+            Text("Анимации: ${motionTitle(settings.motion)}", style = MaterialTheme.typography.bodySmall,
+                fontWeight = FontWeight.Medium, color = scheme.onBackground)
+        }
+    }
+}
+
+@Composable
+private fun AppearanceRaisedPreviewHeading(scheme: ColorScheme, modifier: Modifier = Modifier) {
+    BoxWithConstraints(modifier.fillMaxWidth()) {
+        val widthPx = with(LocalDensity.current) { maxWidth.roundToPx() }.coerceAtLeast(1)
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            AppearanceReadyCompleteText("Пример карточки", MaterialTheme.typography.titleLarge.copy(
+                fontSize = 22.sp, lineHeight = 28.sp, letterSpacing = 0.sp, fontWeight = FontWeight.Bold),
+                scheme.onSurface, widthPx)
+            AppearanceReadyCompleteText("Подпись и локальные данные", MaterialTheme.typography.bodySmall.copy(
+                fontSize = 13.sp, lineHeight = 19.sp, letterSpacing = 0.sp, fontWeight = FontWeight.Medium),
+                scheme.onSurfaceVariant, widthPx)
         }
     }
 }
