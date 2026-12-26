@@ -742,7 +742,8 @@ fun HomeScreen(
     val exactShortcuts: @Composable () -> Unit = {
                 androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
                     val fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
-                    val horizontal = dikoraTileColumns(maxWidth.value, fontScale, 3, 92f, 4f) == 3 && fontScale < 1.3f
+                    val minimumShortcutCell = if (swissHome && fontScale >= 1.2f) 100f else 92f
+                    val horizontal = dikoraTileColumns(maxWidth.value, fontScale, 3, minimumShortcutCell, 4f) == 3 && fontScale < 1.3f
                     val plan: () -> Unit = { onOpenPlannerSection(PlannerWorkspaceSection.ALL) }
                     val diary: () -> Unit = { onNavigate(AppTab.DIARY) }
                     if (horizontal) {

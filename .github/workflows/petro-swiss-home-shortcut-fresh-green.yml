@@ -1,0 +1,168 @@
+name: DALVETER Swiss fresh shortcut native GREEN (no packages)
+on:
+  push:
+    branches: ['integration/petro-swiss-home-shortcut-fresh-diagnostic-20261226']
+    paths: ['.github/workflows/petro-swiss-home-shortcut-fresh-green.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-swiss-home-shortcut-fresh-green
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-swiss-home-shortcut-fresh-diagnostic-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'e3e073190bc814a7ddf0bef8707b8e536c0b30fb' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[swiss-home-shortcut-fresh-green]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: e3e073190bc814a7ddf0bef8707b8e536c0b30fb
+      SOURCE_TREE: d631b918a3fa487e78aa2cf70e9a5268e3edba46
+      EXPANDED_TREE: d631b918a3fa487e78aa2cf70e9a5268e3edba46
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify source unchanged source, tests and existing wrapper
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\nM\t%s\n' .github/workflows/petro-swiss-home-shortcut-fresh-green.yml app/src/main/java/ru/dikora/app/ui/screens/Screens.kt)"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/Screens.kt)" = 2e5d804f4f44a704af487d53b0653875a4c19535
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/HomeV2AlignmentUiTest.kt)" = 257d652d8cd3022043bc7b1373a3d32e84a87209
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/DikoraApp.kt)" = ed923d8a40be782bf6d6247f63b3b0563e18313f
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/appearance/AppearancePreferences.kt)" = 5c63aef509c85d61df36f7975d51932c6f24a5fb
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-expanded.index"
+          git read-tree HEAD
+          git update-index --force-remove ".github/workflows/petro-swiss-home-shortcut-fresh-green.yml"
+          git update-index --cacheinfo 100644,73274155eb8abf97e0cae719f2e42476aae83b0b,app/src/main/java/ru/dikora/app/ui/screens/Screens.kt
+          test "$(git write-tree)" = "$EXPANDED_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-expanded.index"
+          test -z "$(git status --porcelain)"
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-swiss-home-shortcut-fresh-green" >> "$GITHUB_ENV"
+          echo 'HOME_SHORTCUT_GREEN_SCOPE_OK exact minimal source plus workflow; actual tests unchanged'
+      - name: Require actual accepted fresh Swiss shortcut RED metadata
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY2'
+          import os,json,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):return None
+          opener=urllib.request.build_opener(NoRedirect())
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/51984951341'
+          def get(suffix):
+              assert suffix in ('','/jobs?filter=latest&per_page=100')
+              url=base+suffix
+              req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with opener.open(req,timeout=30) as reply:
+                  assert reply.geturl()==url and reply.status==200
+                  data=reply.read(2000001);assert len(data)<=2000000
+                  return json.loads(data)
+          r=get('');j=get('/jobs?filter=latest&per_page=100')
+          assert r['id']==51984951341 and r['head_sha']==os.environ['SOURCE'] and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='success'
+          assert r['head_branch']=='integration/petro-swiss-home-shortcut-fresh-diagnostic-20261226' and r['path'].split('@',1)[0]=='.github/workflows/petro-swiss-home-shortcut-fresh-diagnostic.yml' and r['name']=='DALVETER Swiss fresh shortcut native diagnostic (no packages)'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0];assert job['id']==160729776525 and job['head_sha']==os.environ['SOURCE'] and job['status']=='completed' and job['conclusion']=='success'
+          steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+          for step in ('Verify source unchanged source, tests and existing wrapper','Run exact two actual shortcut responsive regressions','Require actual narrow layout failure and intact wide control'):
+              assert steps.get(step)==('completed','success')
+          print('HOME_SHORTCUT_FRESH_PRIOR_RED_METADATA_OK')
+          PY2
+      - name: Run exact two actual shortcut responsive regressions
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain --continue
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest
+            --tests ru.dikora.app.ui.HomeV2ShortcutAlignmentUiTest.enlargedNarrowShortcutsRemainIntentionallyStacked --tests ru.dikora.app.ui.HomeV2ShortcutAlignmentUiTest.enlargedHorizontalShortcutsHaveEqualGeometryAndIndependentTargets)
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/swiss-home-shortcut-fresh-green-dry.txt" 2>&1 || exit 1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/swiss-home-shortcut-fresh-green-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/swiss-home-shortcut-fresh-green-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/swiss-home-shortcut-fresh-green.log" 2>&1 || rc=$?
+          echo "HOME_SHORTCUT_RED_GRADLE_RC=$rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/swiss-home-shortcut-fresh-green.log" | tail -20 || true
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/swiss-home-shortcut-fresh-green.rc"
+          test "$rc" = 0
+      - name: Require both actual fresh Swiss controls PASS
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PY2'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          import re,os
+          cls='ru.dikora.app.ui.HomeV2ShortcutAlignmentUiTest'
+          narrow='enlargedNarrowShortcutsRemainIntentionallyStacked'
+          wide='enlargedHorizontalShortcutsHaveEqualGeometryAndIndependentTargets'
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert len(files)==1 and files[0].name=='TEST-'+cls+'.xml' and files[0].is_file() and not files[0].is_symlink() and 0<files[0].stat().st_size<=16_000_000
+          root=ET.parse(files[0]).getroot();assert root.tag=='testsuite' and root.get('name')==cls and root.get('tests')=='2'
+          suite=[l for n in root.findall('system-out') for l in (n.text or '').splitlines() if l.startswith(('HOME_SHORTCUT_DIAG','HOME_SHORTCUT_FRESH_SWISS'))]
+          case=[l for t in root.iter('testcase') for n in t.findall('system-out') for l in (n.text or '').splitlines() if l.startswith(('HOME_SHORTCUT_DIAG','HOME_SHORTCUT_FRESH_SWISS'))]
+          out=suite if suite else case
+          rx=re.compile(r'HOME_SHORTCUT_DIAG width=(390|440) font=1\.25 targets=([0-9]{1,4}:[0-9]{1,4}:[0-9]{1,4},[0-9]{1,4}:[0-9]{1,4}:[0-9]{1,4},[0-9]{1,4}:[0-9]{1,4}:[0-9]{1,4}) glyphs=([0-9]{1,4}:[0-9]{1,4},[0-9]{1,4}:[0-9]{1,4},[0-9]{1,4}:[0-9]{1,4})')
+          metrics={}
+          fresh={}
+          for l in out:
+              m=re.fullmatch(r"HOME_SHORTCUT_FRESH_SWISS width=(390|440) absent=1 dock=1 title=1",l)
+              if m:
+                  w=int(m.group(1));assert w not in fresh;fresh[w]=1
+          assert set(fresh)=={390,440}
+          print("HOME_SHORTCUT_FRESH_GUARDS",sorted(fresh))
+          for l in out:
+              m=rx.fullmatch(l)
+              if not m:continue
+              w=int(m.group(1)); assert w not in metrics
+              t=[tuple(map(int,v.split(':'))) for v in m.group(2).split(',')]
+              g=[tuple(map(int,v.split(':'))) for v in m.group(3).split(',')]
+              assert all(48<=a<=w and 48<=b<=844 and 0<=c<w for a,b,c in t)
+              assert all(0<a<=w and 0<=b<w for a,b in g)
+              metrics[w]=(t,g); print('HOME_SHORTCUT_SAFE_METRICS',w,t,g)
+          seen=set()
+          for t in root.iter('testcase'):
+              m=t.get('name');assert t.get('classname')==cls and m in {narrow,wide} and m not in seen;seen.add(m)
+              assert t.find('failure') is None and t.find('error') is None and t.find('skipped') is None
+          assert seen=={narrow,wide} and set(metrics)==set(fresh)=={390,440}
+          assert all(root.get(k)=='0' for k in ('failures','errors','skipped'))
+          a,g=metrics[390]; assert min(x[0] for x in a)>250 and len({x[0] for x in a})==1 and len({x[2] for x in a})==1 and len({x[1] for x in g})==1
+          a,g=metrics[440]; assert max(x[0] for x in a)-min(x[0] for x in a)<=1 and len({x[1] for x in a})==1 and all(x[2]<y[2] for x,y in zip(a,a[1:]))
+          assert [(x[0],x[2]) for x in metrics[440][0]]==[(136,12),(136,152),(136,292)]
+          assert (Path(os.environ['RUNNER_TEMP'])/'swiss-home-shortcut-fresh-green.rc').read_text().strip()=='0'
+          print('HOME_SHORTCUT_FRESH_GREEN_CONFIRMED pass=2 narrow_stacked=1 wide_horizontal=1 fresh_guards=2')
+          PY2
