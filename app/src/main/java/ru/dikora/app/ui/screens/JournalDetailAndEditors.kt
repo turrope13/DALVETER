@@ -210,7 +210,7 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 import java.util.UUID
 
-private typealias JournalAction = suspend () -> Unit
+internal typealias JournalAction = suspend () -> Unit
 
 
 @Composable
@@ -1013,7 +1013,7 @@ internal fun OutingFormDialog(
     }
 }
 
-private data class OutingFormValues(
+internal data class OutingFormValues(
     val kind: OutingKind,
     val title: String,
     val startedAt: Long,
@@ -1254,7 +1254,7 @@ private fun PhotoViewerDialog(file: File, onDismiss: () -> Unit) {
     }
 }
 
-private fun PlaceCategory.toJournalOutingKind(): OutingKind = when (this) {
+internal fun PlaceCategory.toJournalOutingKind(): OutingKind = when (this) {
     PlaceCategory.FISHING -> OutingKind.FISHING
     PlaceCategory.HUNTING -> OutingKind.HUNTING
     else -> OutingKind.REST

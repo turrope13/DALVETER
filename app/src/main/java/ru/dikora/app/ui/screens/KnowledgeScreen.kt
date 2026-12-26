@@ -150,6 +150,9 @@ import ru.dikora.app.data.knowledge.KnowledgePhoto
 import ru.dikora.app.data.knowledge.KnowledgePhotoGallery
 import ru.dikora.app.data.knowledge.readKnowledgePhotoGallery
 import ru.dikora.app.data.knowledge.KnowledgeCategory
+import ru.dikora.app.data.knowledge.DomainQuickFilter
+import ru.dikora.app.data.knowledge.domainQuickFiltersFor
+import ru.dikora.app.data.knowledge.matchesDomainQuickFilter
 import ru.dikora.app.data.knowledge.KnowledgeCollection
 import ru.dikora.app.data.knowledge.KnowledgeCollectionRepository
 import ru.dikora.app.data.knowledge.KnowledgeEntry
@@ -586,7 +589,7 @@ fun KnowledgeScreen(
         KnowledgeFieldQuizDialog(
             entries = allEntries,
             onDismiss = { fieldQuizOpen = false },
-            onOpenArticle = { entry -> openArticle(entry) }
+            onOpenArticle = { entry -> openArticle(entry, followArticleTrail = false) }
         )
     }
     val selectedEntry = allEntries.firstOrNull { it.article.id == selectedArticleId }
@@ -1201,7 +1204,7 @@ fun KnowledgeScreen(
                 item(key = "catalog-seasonal-spotlight") {
                     KnowledgeSeasonalSpotlightSection(
                         entries = allEntries,
-                        onOpenArticle = { entry -> openArticle(entry) }
+                        onOpenArticle = { entry -> openArticle(entry, followArticleTrail = false) }
                     )
                 }
                 item(key = "catalog-field-quiz-entry") {

@@ -113,6 +113,21 @@ class AiProfileCanonicalRoundTripTest {
         ))
     }
 
+    @Test fun profileAtBothRawCapsStillSavesCanonicalUnicodeAndNonblankValues() {
+        val notesPrefix = "а".repeat(498) + "\uD83C\uDF32"
+        val retainedSpecies = List(48) { "Вид " + (it + 1) } + " Окунь "
+        val requested = AiUserProfile(
+            favoriteSpecies = listOf("\u2003") + retainedSpecies,
+            customNotes = notesPrefix + "б".repeat(500),
+        )
+        assertEquals(50, requested.favoriteSpecies.size)
+        assertEquals(1_000, requested.customNotes.length)
+        checkedProfileWrite(requested, requested.copy(
+            favoriteSpecies = retainedSpecies,
+            customNotes = notesPrefix,
+        ))
+    }
+
     @Test fun excessiveRawNotesStillRejectWithoutEditingSavedHistory() {
         val prefs = freshPrefs()
         val before = seed()

@@ -202,6 +202,12 @@ class JournalRepository(
                         "Начало завершённого выезда не может быть позже его окончания."
                     }
                 }
+                val pausedAt = old.pausedAt
+                if (old.status == OutingStatus.PAUSED && startedAt != old.startedAt && pausedAt != null) {
+                    check(startedAt <= pausedAt) {
+                        "Начало выезда не может быть позже времени постановки на паузу."
+                    }
+                }
                 if (kind != old.kind) {
                     check(dao.getEvents(id).all { isJournalEventCompatible(kind, it.type) }) {
                         "Нельзя изменить тип выезда: сохранённые события не подходят для выбранного типа."
