@@ -1,0 +1,247 @@
+name: DALVETER UI Profile and ControlCenter V2 decoration GREEN
+on:
+  push:
+    branches: ['integration/petro-ui-profile-center-v2-enrichment-20261226']
+    paths: ['.github/workflows/petro-ui-profile-center-v2-enrichment-green.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-ui-profile-center-v2-enrichment-green
+  cancel-in-progress: false
+jobs:
+  verify:
+    # DISABLED: requires actual exact RED and independent final review.
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-ui-profile-center-v2-enrichment-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'e68e6cabf3cb5c0506125ac54b20c3ea48e837d7' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[ui-profile-center-v2-enrichment-green]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: e68e6cabf3cb5c0506125ac54b20c3ea48e837d7
+      SOURCE_TREE: 8b5f663aae8efdb465a09283e4d2ee261e6649df
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact RED parent, Profile and ControlCenter source and shared helper scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD | LC_ALL=C sort)" = "$(printf 'A\t%s\nA\t%s\nA\t%s\nA\t%s\nA\t%s\nM\t%s\nM\t%s\n' '.github/workflows/petro-ui-profile-center-v2-enrichment-green.yml' 'app/src/main/java/ru/dikora/app/ui/screens/ProfileCenterV2Decoration.kt' 'app/src/main/java/ru/dikora/app/ui/theme/DalveterV2Presentation.kt' 'app/src/test/java/ru/dikora/app/ui/theme/DalveterV2PresentationTest.kt' 'app/src/test/java/ru/dikora/app/ui/theme/DalveterV2PresentationUiTest.kt' 'app/src/main/java/ru/dikora/app/ui/screens/PersonalControlCenterScreen.kt' 'app/src/main/java/ru/dikora/app/ui/screens/ProfileAndDiaryScreens.kt')"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/ProfileCenterV2DecorationUiTest.kt)" = '50bcd01f3af3812d4c5e6f55863027899f735dfd'
+          test "$(git rev-parse HEAD:.github/workflows/petro-ui-profile-center-v2-enrichment-red.yml)" = '180a2ee9d53e9d5c8af6be4ec8b0ed2f630516d2'
+          test "$(git rev-parse HEAD:.github/workflows/petro-ui-profile-center-v2-enrichment-red-recheck.yml)" = '8df0ef1d288cf37829e2bfee8b0a80021dc5d26f'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/PersonalControlCenterScreen.kt)" = '27fcdc68d8e7f2dd752fbca2aa3b2b9dd01b603e'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ProfileAndDiaryScreens.kt)" = '278fc16a9f3ab9100629faf5bde3591474dcbd4e'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/ProfileCenterV2Decoration.kt)" = 'cd8241e7ea27909b1ccec0aa509df07149a055ed'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DalveterV2Presentation.kt)" = '3165257ba81548840a91f63362500e9aebfa1f7e'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/theme/DalveterV2PresentationTest.kt)" = '18d430c32d223d5ca4d2e45e70a2fc6d40a52ebf'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/theme/DalveterV2PresentationUiTest.kt)" = 'a855259d387805d68fd1697ad78c585c7db7e3af'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/ProfileExpressiveRowsUiTest.kt)" = '1adb61aaecb6e4386e0885ccfa12a8c5eab9977e'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/ProfilePremiumVisualUiTest.kt)" = '521c75341eff8bcbf8a4fb49130ecafd98a55716'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/ControlCenterAppearanceGeometryUiTest.kt)" = '71d43eb52bfe39dd541586fd85c572bf1149d47c'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/ControlCenterPremiumGeometryUiTest.kt)" = '59d39b2c2ac9ceef8c2ede720a03ca88579c5a42'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/ControlCenterSectionMenuUiTest.kt)" = '3665ce01f38a40aeb18e19f0be3ade8933260098'
+          printf '%s\n' '496cde309b4883e2687ed330e6f7443f184ec6d248ea116b2cd12a5e7d71ec07  app/src/main/java/ru/dikora/app/ui/screens/PersonalControlCenterScreen.kt' '8944fc4e39ac9d0cdf92ff49bd292be182409ad4c85ce6b7862c40c468513a76  app/src/main/java/ru/dikora/app/ui/screens/ProfileAndDiaryScreens.kt' '227ff4e498429d86aa6e958e7f8fe5d65725ecc83182cb29351daacfe3410639  app/src/main/java/ru/dikora/app/ui/screens/ProfileCenterV2Decoration.kt' '93f33d7bcea77dcec72d5907d35c8f24387bc8d701e04dba97da380b6c7a7e84  app/src/main/java/ru/dikora/app/ui/theme/DalveterV2Presentation.kt' 'e9ef3a96a32f31fe729e91d6c67f0ca074cc3227d234ecf8b6e0a3968c678aa8  app/src/test/java/ru/dikora/app/ui/theme/DalveterV2PresentationTest.kt' 'caa48361ba58cc507c8bd2856b3b5a21aa426744124bc1d0bf6e76a266131519  app/src/test/java/ru/dikora/app/ui/theme/DalveterV2PresentationUiTest.kt' 'ecc05aab37b21eb4e89944759f4c3406c07e6ed624d3b02ef211fdc1e4677513  app/src/test/java/ru/dikora/app/ui/screens/ProfileCenterV2DecorationUiTest.kt' 'b7e687e560651715f2e3488dda43da86588c612701a407914d5478cb7755758f  app/src/main/assets/images/dalveter/season_winter.webp' | sha256sum --check
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '%s\n' '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar' '658a02e1b10f5ef0e7fd2e8bd448eb071dd6a60e05e5bc457e16dedb8b5e71c5  gradle/verify-no-packaging.init.gradle' '7e950549af35ec53b15ab37f27ac51e8bf641e08c0c736a0e6d2640c9e83cff9  gradle/arena-tests.init.gradle' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-ui-profile-center-v2-enrichment-green" >> "$GITHUB_ENV"
+          echo 'PROFILE_CENTER_V2_GREEN_SCOPE_OK exact corrected RED, unchanged assertions, accepted shared source and tests'
+      - name: Require exact approved RED and shared helper CI metadata
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYCODE'
+          import json,os,urllib.request
+          receipts=[
+              (51953236211,160629607973,'e68e6cabf3cb5c0506125ac54b20c3ea48e837d7',
+               'integration/petro-ui-profile-center-v2-enrichment-20261226','.github/workflows/petro-ui-profile-center-v2-enrichment-red-recheck.yml',
+               ('Verify exact failed parent, unchanged production and fixture-only repair','Run exact ten Profile and ControlCenter V2 decoration checks without native AI or packages',
+                'Diagnose all ten exact tests and reject any unproven control')),
+              (51950324388,160620555125,'77cc82c4457dbf3b581f3a1b0d1801d8085e6502',
+               'integration/petro-v2-presentation-20261226','.github/workflows/petro-v2-presentation-verify.yml',
+               ('Verify exact new helper and test scope and existing wrapper','Run exact three shared primitive tests without native AI or packaging',
+                'Require only exact three new primitive tests pass')),
+          ]
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+          opener=urllib.request.build_opener(NoRedirect())
+          def get(path):
+              # Exact fixed public-repo metadata endpoints only. No redirect may
+              # forward the short-lived read-only Authorization header.
+              import re
+              assert re.fullmatch(r'[0-9]+(?:/jobs\?filter=latest&per_page=100)?',path)
+              url='https://api.github.com/repos/turrope13/DALVETER/actions/runs/'+path
+              req=urllib.request.Request(url,
+                  headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with opener.open(req,timeout=30) as resp:
+                  assert resp.geturl()==url and resp.status==200
+                  data=resp.read(2_000_001)
+                  assert len(data)<=2_000_000
+                  return json.loads(data)
+          for run,job,head,branch,path,steps in receipts:
+              r=get(str(run));j=get(str(run)+'/jobs?filter=latest&per_page=100')
+              assert r['id']==run and r['head_sha']==head and r['head_branch']==branch and r['path'].split('@',1)[0]==path
+              assert r['status']=='completed' and r['conclusion']=='success' and r['run_attempt']==1
+              assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['event']=='push'
+              assert r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+              assert j['total_count']==1 and len(j['jobs'])==1
+              actual=j['jobs'][0]
+              assert actual['id']==job and actual['run_id']==run and actual['head_sha']==head and actual['name']=='verify'
+              assert actual['status']=='completed' and actual['conclusion']=='success'
+              seen={s['name']:(s['status'],s['conclusion']) for s in actual['steps']}
+              for step in ('Checkout exact SHA without retained credentials',)+steps:
+                  assert seen.get(step)==('completed','success')
+              print('PROFILE_CENTER_V2_PRIOR_RECEIPT_OK',run,job)
+          PYCODE
+      - name: Run exact 23 Profile and ControlCenter decoration and retained regressions without native AI or packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          test -z "${DALVETER_PREVIEW_DIR:-}"
+          cat > "$RUNNER_TEMP/profile-center-test-output.gradle" <<'GROOVY'
+          import org.gradle.api.tasks.testing.Test
+          gradle.beforeProject { p ->
+              if (p.path == ':app') {
+                  p.tasks.withType(Test).configureEach { t ->
+                      if (t.name == 'testDebugUnitTest') {
+                          t.reports.junitXml.outputPerTestCase = true
+                      }
+                  }
+              }
+          }
+          GROOVY
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Pkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+            -I "$RUNNER_TEMP/profile-center-test-output.gradle"
+            :app:testDebugUnitTest
+            --tests 'ru.dikora.app.ui.screens.ProfileCenterV2DecorationUiTest.profileV2HeroUsesApprovedDecorativeArtAndSeparateMotif'
+            --tests 'ru.dikora.app.ui.screens.ProfileCenterV2DecorationUiTest.centerV2HelpUsesApprovedDecorativeArtAndSeparateMotif'
+            --tests 'ru.dikora.app.ui.screens.ProfileCenterV2DecorationUiTest.profileLegacyRetainsOriginalHeroWithoutV2Art'
+            --tests 'ru.dikora.app.ui.screens.ProfileCenterV2DecorationUiTest.centerOffRetainsOriginalHeadingWithoutArt'
+            --tests 'ru.dikora.app.ui.screens.ProfileCenterV2DecorationUiTest.profileOffRetainsOriginalHeroWithoutArt'
+            --tests 'ru.dikora.app.ui.screens.ProfileCenterV2DecorationUiTest.centerLegacyRetainsOriginalHeadingWithoutV2Art'
+            --tests 'ru.dikora.app.ui.screens.ProfileCenterV2DecorationUiTest.centerZeroRetainsOriginalHeadingWithoutArt'
+            --tests 'ru.dikora.app.ui.screens.ProfileCenterV2DecorationUiTest.profileZeroRetainsOriginalHeroWithoutArt'
+            --tests 'ru.dikora.app.ui.screens.ProfileCenterV2DecorationUiTest.profileDoubleFontRetainsFullHeadingWithoutArt'
+            --tests 'ru.dikora.app.ui.screens.ProfileCenterV2DecorationUiTest.centerDoubleFontRetainsFullHeadingWithoutArt'
+            --tests 'ru.dikora.app.ui.ProfileExpressiveRowsUiTest.normalProfileHasEqualRowsAndRoundDecorativeBadgesWithGlass'
+            --tests 'ru.dikora.app.ui.ProfileExpressiveRowsUiTest.compactProfileRetainsWholeSettingsSubtitleAndLargeTargetsWithoutDecorations'
+            --tests 'ru.dikora.app.ui.ProfilePremiumVisualUiTest.pearlProfileUsesSoftRowsAndLargerDecorativeAnchorsWithoutChangingRoutes'
+            --tests 'ru.dikora.app.ui.ProfilePremiumVisualUiTest.naturalPremiumProfileKeepsFullTextAndReachableControlsAtDoubleFont'
+            --tests 'ru.dikora.app.ui.screens.ControlCenterAppearanceGeometryUiTest.panelShapeAndReadOnlyDensityAreRealAtDoubleFontLight'
+            --tests 'ru.dikora.app.ui.screens.ControlCenterAppearanceGeometryUiTest.panelShapeAndReadOnlyDensityAreRealAtDoubleFontDark'
+            --tests 'ru.dikora.app.ui.screens.ControlCenterAppearanceGeometryUiTest.compactSectionMenuRetainsEveryNamedTargetAndCallbackAtDoubleFont'
+            --tests 'ru.dikora.app.ui.screens.ControlCenterPremiumGeometryUiTest.pearlRowsKeepFullTextAndTonalFramesAtDoubleFontLight'
+            --tests 'ru.dikora.app.ui.screens.ControlCenterPremiumGeometryUiTest.forestRowsKeepFullTextAndTonalFramesAtDoubleFontDark'
+            --tests 'ru.dikora.app.ui.screens.ControlCenterSectionMenuUiTest.lastSectionIsVisibleAndRestoresWithoutHorizontalScrollAtDoubleFontSize'
+            --tests 'ru.dikora.app.ui.theme.DalveterV2PresentationTest.exactSevenMotifsAreDistinctAndLegacyMapDefaultIsNeverOptedIn'
+            --tests 'ru.dikora.app.ui.theme.DalveterV2PresentationTest.allV2DecorationsRespectOpaqueTextContrastIntensityAndMotionChoices'
+            --tests 'ru.dikora.app.ui.theme.DalveterV2PresentationUiTest.nativeOrnamentChangesOnlyDecorativePixelsAndPreservesTouchAndOffFallback')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/profile-center-dry.txt" 2>&1 || { echo PROFILE_CENTER_DRY_RUN_FAILED; exit 1; }
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/profile-center-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/profile-center-dry.txt"; then exit 1; fi
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/profile-center-test.log" 2>&1 || rc=$?
+          echo "PROFILE_CENTER_V2_GREEN_GRADLE_RC=$rc"
+          test "$rc" -eq 0
+
+
+      - name: Require exact 23 passing tests and real art pixel/control proofs, no screenshot export
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PYCODE'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          cls='ru.dikora.app.ui.screens.ProfileCenterV2DecorationUiTest'
+          expected_art={
+              (cls,'profileV2HeroUsesApprovedDecorativeArtAndSeparateMotif'):('profile',1),
+              (cls,'centerV2HelpUsesApprovedDecorativeArtAndSeparateMotif'):('center',1),
+              (cls,'profileLegacyRetainsOriginalHeroWithoutV2Art'):('profile',0),
+              (cls,'centerOffRetainsOriginalHeadingWithoutArt'):('center',0),
+              (cls,'profileOffRetainsOriginalHeroWithoutArt'):('profile',0),
+              (cls,'centerLegacyRetainsOriginalHeadingWithoutV2Art'):('center',0),
+              (cls,'centerZeroRetainsOriginalHeadingWithoutArt'):('center',0),
+              (cls,'profileZeroRetainsOriginalHeroWithoutArt'):('profile',0),
+              (cls,'profileDoubleFontRetainsFullHeadingWithoutArt'):('profile',0),
+              (cls,'centerDoubleFontRetainsFullHeadingWithoutArt'):('center',0),
+          }
+          expected_regression={
+              ('ru.dikora.app.ui.ProfileExpressiveRowsUiTest','normalProfileHasEqualRowsAndRoundDecorativeBadgesWithGlass'),
+              ('ru.dikora.app.ui.ProfileExpressiveRowsUiTest','compactProfileRetainsWholeSettingsSubtitleAndLargeTargetsWithoutDecorations'),
+              ('ru.dikora.app.ui.ProfilePremiumVisualUiTest','pearlProfileUsesSoftRowsAndLargerDecorativeAnchorsWithoutChangingRoutes'),
+              ('ru.dikora.app.ui.ProfilePremiumVisualUiTest','naturalPremiumProfileKeepsFullTextAndReachableControlsAtDoubleFont'),
+              ('ru.dikora.app.ui.screens.ControlCenterAppearanceGeometryUiTest','panelShapeAndReadOnlyDensityAreRealAtDoubleFontLight'),
+              ('ru.dikora.app.ui.screens.ControlCenterAppearanceGeometryUiTest','panelShapeAndReadOnlyDensityAreRealAtDoubleFontDark'),
+              ('ru.dikora.app.ui.screens.ControlCenterAppearanceGeometryUiTest','compactSectionMenuRetainsEveryNamedTargetAndCallbackAtDoubleFont'),
+              ('ru.dikora.app.ui.screens.ControlCenterPremiumGeometryUiTest','pearlRowsKeepFullTextAndTonalFramesAtDoubleFontLight'),
+              ('ru.dikora.app.ui.screens.ControlCenterPremiumGeometryUiTest','forestRowsKeepFullTextAndTonalFramesAtDoubleFontDark'),
+              ('ru.dikora.app.ui.screens.ControlCenterSectionMenuUiTest','lastSectionIsVisibleAndRestoresWithoutHorizontalScrollAtDoubleFontSize'),
+              ('ru.dikora.app.ui.theme.DalveterV2PresentationTest','exactSevenMotifsAreDistinctAndLegacyMapDefaultIsNeverOptedIn'),
+              ('ru.dikora.app.ui.theme.DalveterV2PresentationTest','allV2DecorationsRespectOpaqueTextContrastIntensityAndMotionChoices'),
+              ('ru.dikora.app.ui.theme.DalveterV2PresentationUiTest','nativeOrnamentChangesOnlyDecorativePixelsAndPreservesTouchAndOffFallback'),
+          }
+          expected=set(expected_art)|expected_regression
+          def reject(reason):
+              print('PROFILE_CENTER_V2_GREEN_REJECT',reason)
+              raise SystemExit(1)
+          seen=set()
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          if len(files)!=8: reject('unexpected_suite_count')
+          for f in files:
+              if not f.is_file() or f.is_symlink() or f.stat().st_size>4_000_000: reject('invalid_xml_file')
+              try: root=ET.parse(f).getroot()
+              except (ET.ParseError,OSError): reject('invalid_xml')
+              cases=list(root.iter('testcase'))
+              if len(cases)>23: reject('unexpected_case_count')
+              for tc in cases:
+                  key=(tc.get('classname'),tc.get('name'))
+                  if key not in expected or key in seen: reject('unexpected_or_duplicate_test')
+                  seen.add(key)
+                  if any(tc.find(tag) is not None for tag in ('error','failure','skipped')): reject('non_passing_case_'+key[1])
+                  rows=[line for out in tc.findall('system-out') for line in (out.text or '').splitlines()]
+                  if key in expected_art:
+                      case,art=expected_art[key]
+                      if rows.count(f'PROFILE_CENTER_V2_CONTROLS_OK scope={case} expectedArt={art}')!=1 or rows.count(f'PROFILE_CENTER_V2_PASS scope={case} expectedArt={art}')!=1:
+                          reject('missing_actual_witness_'+key[1])
+                      if rows.count('PROFILE_CENTER_V2_ART_PIXELS_OK')!=art: reject('missing_or_spurious_native_image_pixels_'+key[1])
+                      print('PROFILE_CENTER_V2_ART_GREEN_PASS method='+key[1]+' pixels='+str(art))
+                  else:
+                      print('PROFILE_CENTER_V2_RETAINED_PASS method='+key[1])
+          if seen!=expected or len(seen)!=23: reject('missing_exact_cases')
+          print('PROFILE_CENTER_V2_GREEN_TESTS executed=23 passed=23 failed=0 skipped=0; 10 decor/control, 10 original geometry, 3 shared motif; no packaging or exports')
+          PYCODE

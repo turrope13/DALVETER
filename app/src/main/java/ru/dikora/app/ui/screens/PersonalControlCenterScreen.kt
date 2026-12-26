@@ -72,6 +72,8 @@ import androidx.compose.material.icons.automirrored.rounded.MenuBook
 import ru.dikora.app.data.appearance.AppearanceCardShape
 import ru.dikora.app.data.appearance.AppearanceDensity
 import ru.dikora.app.ui.theme.LocalDalveterAppearanceSettings
+import ru.dikora.app.ui.theme.resolveDalveterV2Presentation
+import ru.dikora.app.ui.theme.dalveterV2PanelChrome
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
@@ -663,14 +665,31 @@ internal fun CenterSection(title: String, cardModifier: Modifier = Modifier, con
     val premium = isDalveterPremiumAppearance(appearance)
     val colors = MaterialTheme.colorScheme
     val panelColor = if (premium && colors.background.luminance() < 0.5f) colors.surfaceContainerHigh else colors.surface
-    Column {
+    val v2 = resolveDalveterV2Presentation(appearance, colors)?.takeIf { it.strength > 0f }
+    val shape = RoundedCornerShape(if (rounded) 24.dp else 18.dp)
+    val headingText: @Composable (Modifier) -> Unit = { modifier ->
         Text(title, style = MaterialTheme.typography.titleMedium,
             fontWeight = if (premium) FontWeight.SemiBold else FontWeight.Bold,
-            modifier = Modifier.padding(bottom = 8.dp).semantics { heading() })
-        Card(modifier = cardModifier, shape = RoundedCornerShape(if (rounded) 24.dp else 18.dp),
+            modifier = modifier.semantics { heading() })
+    }
+    Column {
+        // Only the passive Help section gets decorative art; never imply that
+        // a photograph represents someone's records, backup or security status.
+        if (v2 != null && title == "Помощь и информация" && LocalDensity.current.fontScale < 1.3f) {
+            BoxWithConstraints(Modifier.fillMaxWidth()) {
+                if (maxWidth.value >= 320f) {
+                    Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        headingText(Modifier.weight(1f))
+                        ProfileCenterV2Decoration("center", appearance, colors)
+                    }
+                } else headingText(Modifier.padding(bottom = 8.dp))
+            }
+        } else headingText(Modifier.padding(bottom = 8.dp))
+        Card(modifier = cardModifier, shape = shape,
             colors = CardDefaults.cardColors(containerColor = panelColor, contentColor = colors.onSurface),
             elevation = CardDefaults.cardElevation(defaultElevation = if (premium) 2.dp else 0.dp)) {
-            Column(Modifier.fillMaxWidth().padding(4.dp)) { content() }
+            Column(Modifier.fillMaxWidth().then(Modifier.dalveterV2PanelChrome(v2, shape)).padding(4.dp)) { content() }
         }
     }
 }

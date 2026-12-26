@@ -4,6 +4,8 @@ import ru.dikora.app.ui.theme.DalveterAssetIcon
 import ru.dikora.app.ui.theme.DalveterIconKey
 import ru.dikora.app.ui.theme.DalveterStyledIcon
 import ru.dikora.app.ui.theme.LocalDalveterAppearanceSettings
+import ru.dikora.app.ui.theme.resolveDalveterV2Presentation
+import ru.dikora.app.ui.theme.dalveterV2PanelChrome
 import ru.dikora.app.ui.theme.LocalAppearanceIconStyle
 import ru.dikora.app.data.appearance.AppearanceCardShape
 import ru.dikora.app.data.appearance.AppearanceBadgeStyle
@@ -340,6 +342,9 @@ fun ProfileScreen(
             androidx.compose.ui.platform.LocalDensity.current.fontScale >= 1.3f
         val colors = MaterialTheme.colorScheme
         val appearance = LocalDalveterAppearanceSettings.current
+        val v2 = resolveDalveterV2Presentation(appearance, colors)
+            ?.takeIf { it.strength > 0f && maxWidth.value >= 360f &&
+                androidx.compose.ui.platform.LocalDensity.current.fontScale < 1.3f }
         val compactDensity = appearance.density == AppearanceDensity.COMPACT
         val premium = ru.dikora.app.ui.theme.isDalveterPremiumAppearance(appearance)
         val rowPadding = if (compactDensity) 12.dp else if (premium) 14.dp else DikoraTokens.spaceMedium
@@ -456,11 +461,12 @@ fun ProfileScreen(
                 modifier = Modifier.fillMaxWidth().testTag("profile-hero"),
                 shape = heroShape,
                 colors = CardDefaults.cardColors(containerColor = rowBacking, contentColor = colors.onSurface),
-                border = BorderStroke(1.dp, if (premium) softRim else colors.outlineVariant),
+                border = if (v2 == null) BorderStroke(1.dp, if (premium) softRim else colors.outlineVariant) else null,
                 elevation = CardDefaults.cardElevation(defaultElevation = panelDepth),
             ) {
                 Row(
-                    Modifier.fillMaxWidth().background(rowBacking).padding(rowPadding),
+                    Modifier.fillMaxWidth().then(if (v2 == null) Modifier.background(rowBacking)
+                        else Modifier.dalveterV2PanelChrome(v2, heroShape)).padding(rowPadding),
                     horizontalArrangement = Arrangement.spacedBy(if (compactDensity) 12.dp else DikoraTokens.spaceMedium),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -479,6 +485,7 @@ fun ProfileScreen(
                                 MaterialTheme.typography.bodyMedium, colors.onSurfaceVariant)
                         }
                     }
+                    if (v2 != null) ProfileCenterV2Decoration("profile", appearance, colors)
                 }
             }
             SectionHeading("Личный кабинет")
