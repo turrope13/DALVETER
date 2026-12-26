@@ -69,7 +69,7 @@ class GearV2PresentationUiTest {
 
     @Test fun v2ChromeAndHeaderArtworkPreserveImportedPhotoAndIndependentActions() {
         host()
-        val add = await(hasTestTag("dv_gear_add") and hasClickAction()).assertIsDisplayed()
+        val add = await(hasTestTag("dv_gear_add") and hasClickAction() and isEnabled()).assertIsDisplayed()
             .assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp)
         await(hasText("Позиций: 1 · Единиц: 2")).assertIsDisplayed()
         val header = await(hasText("Мой инвентарь")).assertIsDisplayed()
@@ -130,7 +130,7 @@ class GearV2PresentationUiTest {
         compose.runOnIdle { appearance.value = appearance.value.copy(basePalette = AppearanceBasePalette.TAIGA, glassIntensity = 65) }
         compose.onNode(motif, useUnmergedTree = true).assertDoesNotExist()
         compose.onNode(illustration, useUnmergedTree = true).assertDoesNotExist()
-        add.performScrollTo().assertHasClickAction()
+        add.assertIsDisplayed().assertIsEnabled().assertHasClickAction()
     }
 
     @Test
@@ -138,8 +138,16 @@ class GearV2PresentationUiTest {
     fun enlargedTextKeepsRealPhotoAndActionsWithoutDecorativeOverlay() {
         appearance.value = appearance.value.copy(glassMode = AppearanceGlassMode.FROST)
         host()
-        await(hasTestTag("dv_gear_add") and hasClickAction()).performScrollTo().assertIsDisplayed()
+        val add = await(hasTestTag("dv_gear_add") and hasClickAction() and isEnabled()).assertIsDisplayed()
             .assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp)
+        // The real Add CTA is pinned outside the scroll container. Scrolling
+        // it cannot succeed; prove its fixed visible geometry and actual action.
+        add.performTouchInput { click(center) }
+        compose.onNode(hasText("Новое снаряжение") and hasAnyAncestor(isDialog())).assertExists()
+        compose.onNodeWithTag("dv_gear_name").assertExists()
+        compose.onNode(hasText("Отмена") and hasAnyAncestor(isDialog())).assertIsDisplayed().performTouchInput { click(center) }
+        compose.onNode(hasText("Новое снаряжение") and hasAnyAncestor(isDialog())).assertDoesNotExist()
+        compose.runOnIdle { assertEquals(0, forbidden.get()) }
         await(hasText("Мой инвентарь")).performScrollTo().assertIsDisplayed()
         compose.onNode(hasTestTag("gear-v2-section-motif-gear-inventory-badge"), useUnmergedTree = true).assertDoesNotExist()
         compose.onNode(hasTestTag("gear-v2-section-photo-gear-inventory-badge"), useUnmergedTree = true).assertDoesNotExist()

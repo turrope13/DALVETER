@@ -1,0 +1,138 @@
+name: DALVETER UI Gear V2 presentation fixture RED recheck
+on:
+  push:
+    branches: ['integration/petro-ui-gear-v2-presentation-red-20261226']
+    paths: ['.github/workflows/petro-ui-gear-v2-presentation-fixture-red.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-ui-gear-v2-presentation-fixture-red
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-ui-gear-v2-presentation-red-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'ae2965ba5b5c1d56a57481e4ab74d4be3723000d' &&
+      'approved' == 'approved' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[ui-gear-v2-presentation-fixture-red]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: ae2965ba5b5c1d56a57481e4ab74d4be3723000d
+      SOURCE_TREE: cf9885dd4b88d2eb05854f831efd482ba61e7638
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify reviewed parent, test-only scope and toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-only "$SOURCE" HEAD | sort)" = "$(printf '%s\n' '.github/workflows/petro-ui-gear-v2-presentation-fixture-red.yml' 'app/src/test/java/ru/dikora/app/ui/screens/GearV2PresentationUiTest.kt')"
+          test "$(git diff --diff-filter=A --name-only "$SOURCE" HEAD)" = '.github/workflows/petro-ui-gear-v2-presentation-fixture-red.yml'
+          test "$(git diff --diff-filter=M --name-only "$SOURCE" HEAD)" = 'app/src/test/java/ru/dikora/app/ui/screens/GearV2PresentationUiTest.kt'
+          test "$(git rev-parse "$SOURCE:app/src/test/java/ru/dikora/app/ui/screens/GearV2PresentationUiTest.kt")" = 'c77589c8c8a08f802860cb53bc226da648213b68'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/GearV2PresentationUiTest.kt)" = '69294f8e408e610e364a180cfb63c70d58e4bb22'
+          for ref in "$SOURCE" HEAD; do
+            test "$(git rev-parse "$ref:app/src/main/java/ru/dikora/app/ui/screens/GearScreen.kt")" = '3fc0fa733233a6923dd33840ccd65ba84e685e32'
+          done
+          test -z "$(git status --porcelain)"
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-ui-gear-v2-presentation-red" >> "$GITHUB_ENV"
+          echo 'UI_GEAR_V2_PRESENTATION_RED_SCOPE_OK exact reviewed parent, production unchanged, test fixture correction and workflow only'
+      - name: Run exact Gear V2 presentation regressions, no native or packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+            :app:testDebugUnitTest
+            --tests 'ru.dikora.app.ui.screens.GearV2PresentationUiTest.v2ChromeAndHeaderArtworkPreserveImportedPhotoAndIndependentActions'
+            --tests 'ru.dikora.app.ui.screens.GearV2PresentationUiTest.enlargedTextKeepsRealPhotoAndActionsWithoutDecorativeOverlay')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/reconcile-dry.txt" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/reconcile-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*)[[:space:]]' "$RUNNER_TEMP/reconcile-dry.txt"; then exit 1; fi
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/reconcile-test.log" 2>&1 || rc=$?
+          echo "UI_GEAR_V2_PRESENTATION_RED_GRADLE_RC=$rc"
+          test "$rc" -ne 0
+      - name: Require exact missing chrome assertion after normal original controls and large-font PASS
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PYCODE'
+          import re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          cls='ru.dikora.app.ui.screens.GearV2PresentationUiTest'
+          normal='v2ChromeAndHeaderArtworkPreserveImportedPhotoAndIndependentActions'
+          large='enlargedTextKeepsRealPhotoAndActionsWithoutDecorativeOverlay'
+          expected={normal,large}
+          seen=set(); failures={}; skips=0; output=[]
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          for p in files:
+              assert p.stat().st_size<=4_000_000
+              tree=ET.parse(p).getroot()
+              for c in tree.iter('testcase'):
+                  key=c.get('name')
+                  assert c.get('classname')==cls and key in expected and key not in seen,'unexpected or duplicate test'
+                  seen.add(key)
+                  f=c.find('failure')
+                  if f is None: f=c.find('error')
+                  if f is not None: failures[key]=(f.get('type',''),f.get('message',''))
+                  if c.find('skipped') is not None: skips+=1
+              for node in tree.iter('system-out'): output.extend(line.strip() for line in (node.text or '').splitlines())
+          cases={case:output.count('GEAR_V2_BASELINE_CONTROLS_OK case='+case) for case in ('normal','large')}
+          print(f'UI_GEAR_V2_PRESENTATION_RED_TESTS executed={len(seen)} failed={len(failures)} skipped={skips} controls={sum(n==1 for n in cases.values())}',flush=True)
+          for key,(typ,msg) in failures.items():
+              kind=typ.rsplit('.',1)[-1]
+              if not re.fullmatch(r'[A-Za-z0-9_]{1,60}',kind): kind='UNKNOWN'
+              category=next((k for k,q in (
+                  ('missing_chrome','GEAR_V2_CHROME_REQUIRED'),
+                  ('scroll_parent','scrollable parent'),
+                  ('scroll_action','scroll'),
+                  ('node_display','displayed'),
+                  ('geometry','width'),
+                  ('geometry','height'),
+                  ('photo_pixels','pixel'),
+                  ('dialog','dialog'),
+                  ('timeout','timeout')
+              ) if q.lower() in msg.lower()), 'unclassified')
+              case='normal' if key==normal else 'large'
+              print(f'UI_GEAR_V2_FIXTURE_RED_RESULT case={case} status=FAIL kind={kind} category={category}',flush=True)
+          assert len(files)==1 and seen==expected and skips==0 and set(failures)=={normal} and cases=={'normal':1,'large':1},'not exact original controls plus one missing decoration'
+          typ,msg=failures[normal]
+          assert typ=='java.lang.AssertionError' and len(msg)<=400
+          assert re.fullmatch(r'GEAR_V2_CHROME_REQUIRED expected:<1> but was:<0>',msg),'not actual missing V2 chrome after controls'
+          print('UI_GEAR_V2_PRESENTATION_CONTROL_PASS case=normal')
+          print('UI_GEAR_V2_PRESENTATION_ABSENT case=normal marker=GEAR_V2_CHROME_REQUIRED count=0')
+          print('UI_GEAR_V2_PRESENTATION_CONTROL_PASS case=large')
+          print('UI_GEAR_V2_PRESENTATION_RED_CONFIRMED real normal original controls plus missing V2 chrome; large-font control PASS')
+          PYCODE
