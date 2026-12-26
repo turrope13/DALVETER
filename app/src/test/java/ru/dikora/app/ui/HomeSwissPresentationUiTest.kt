@@ -5,6 +5,11 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import java.util.Locale
 import kotlin.math.abs
+import kotlin.math.floor
+import kotlin.math.roundToInt
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.LayoutDirection
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
@@ -290,16 +295,52 @@ class HomeSwissPresentationUiTest {
                 val colors=mutableSetOf<Int>();var matching=0;var compared=0;var exterior=0
                 val scale=if(masked)minOf(bounds.width/reference.width,bounds.height/reference.height)
                     else maxOf(bounds.width/reference.width,bounds.height/reference.height)
-                val cropWidth=bounds.width/scale;val cropHeight=bounds.height/scale
-                val left=(reference.width-cropWidth)/2f;val top=(reference.height-cropHeight)/2f
+                // Compose 1.7.6 Image defaults to Alignment.Center/FilterQuality.Low
+                // (bilinear). BitmapPainter rounds its destination width and height
+                // to integer pixels before Android Canvas.drawBitmap. Reconstruct
+                // that geometry independently, not the pre-rounding nominal UV.
+                val paintSize=IntSize((reference.width*scale).roundToInt().coerceAtLeast(1),
+                    (reference.height*scale).roundToInt().coerceAtLeast(1))
+                val boxSize=IntSize(bounds.width.roundToInt(),bounds.height.roundToInt())
+                val paintOffset=Alignment.Center.align(paintSize,boxSize,LayoutDirection.Ltr)
+                // Interpolate reference texels at the center of the actual
+                // observed pixel, in premultiplied colour space as Android uses.
+                // Return straight ARGB for the existing alpha/colour predicates.
+                fun expectedPixel(sx:Float,sy:Float):Int {
+                    val tx=sx.coerceIn(0f,(reference.width-1).toFloat())
+                    val ty=sy.coerceIn(0f,(reference.height-1).toFloat())
+                    val x0=floor(tx).toInt(); val y0=floor(ty).toInt()
+                    val x1=(x0+1).coerceAtMost(reference.width-1)
+                    val y1=(y0+1).coerceAtMost(reference.height-1)
+                    val fx=tx-x0; val fy=ty-y0
+                    val pixels=intArrayOf(reference.getPixel(x0,y0),reference.getPixel(x1,y0),
+                        reference.getPixel(x0,y1),reference.getPixel(x1,y1))
+                    val weights=floatArrayOf((1-fx)*(1-fy),fx*(1-fy),(1-fx)*fy,fx*fy)
+                    var a=0f
+                    val rgb=FloatArray(3)
+                    val shifts=intArrayOf(16,8,0)
+                    for(i in pixels.indices) {
+                        val alpha=(pixels[i] ushr 24)*weights[i]
+                        a+=alpha
+                        for(c in shifts.indices) rgb[c]+=((pixels[i] ushr shifts[c]) and 255)*alpha
+                    }
+                    val opacity=a.roundToInt().coerceIn(0,255)
+                    if(opacity==0) return 0
+                    var result=opacity shl 24
+                    for(c in shifts.indices) result=result or ((rgb[c]/a).roundToInt().coerceIn(0,255) shl shifts[c])
+                    return result
+                }
                 for(u in listOf(.08f,.18f,.3f,.43f,.56f,.68f,.8f,.9f)) for(v in listOf(.12f,.25f,.4f,.55f,.7f,.85f)) {
                     val x=(bounds.left+bounds.width*u-origin[0]).toInt()
                     val y=(bounds.top+bounds.height*v-origin[1]).toInt()
                     assertTrue(x in 0 until frame.width && y in 0 until frame.height)
                     val value=frame.getPixel(x,y)
                     assertEquals(255,android.graphics.Color.alpha(value))
-                    val expected=reference.getPixel((left+cropWidth*u).toInt().coerceIn(0,reference.width-1),
-                        (top+cropHeight*v).toInt().coerceIn(0,reference.height-1))
+                    val dx=x+.5f+origin[0]-bounds.left-paintOffset.x
+                    val dy=y+.5f+origin[1]-bounds.top-paintOffset.y
+                    assertTrue(dx>=0f && dx<paintSize.width && dy>=0f && dy<paintSize.height)
+                    val expected=expectedPixel(dx*reference.width/paintSize.width-.5f,
+                        dy*reference.height/paintSize.height-.5f)
                     val alpha=android.graphics.Color.alpha(expected)
                     if(masked && alpha<=5) {
                         exterior++
