@@ -1,17 +1,19 @@
 package ru.dikora.app.ui.screens
 
 import android.app.Application
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import androidx.activity.ComponentActivity
 import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.graphics.toArgb
-import androidx.compose.ui.graphics.toPixelMap
 import kotlin.math.abs
 import kotlin.math.ceil
 import kotlin.math.floor
+import kotlin.math.roundToInt
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.*
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.dp
 import org.junit.Assert.*
@@ -32,7 +34,7 @@ import ru.dikora.app.ui.theme.DikoraAppearanceTheme
     qualifiers = "ru-rRU-sw390dp-w390dp-h760dp-port-mdpi", fontScale = 1f)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class FeatureCatalogBadgeLayoutUiTest {
-    @get:Rule val compose = createComposeRule()
+    @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
 
     @Test fun historyBadgeDoesNotSplitOnNormalPhone() = verify(390, 1f, dark = false)
 
@@ -173,20 +175,64 @@ class FeatureCatalogBadgeLayoutUiTest {
         }
     }
 
+    private class NativeGlyphCrop(val width: Int, val height: Int, private val pixels: IntArray) {
+        operator fun get(x: Int, y: Int): Int = pixels[y * width + x]
+    }
+
+    /** Draw the actual laid-out Activity decor hierarchy under native Robolectric graphics,
+     * as the existing HomeDashboardChromeUiTest does. Crop from real window coordinates,
+     * not a reconstructed text canvas or synthetic screenshot. No PixelCopy callback wait.
+     * Any missing/clipped/out-of-frame geometry fails closed before pixel verification. */
+    private fun actualNativeGlyphCrop(node: SemanticsNodeInteraction, result: TextLayoutResult): NativeGlyphCrop {
+        compose.waitForIdle()
+        val bounds = node.fetchSemanticsNode().boundsInWindow
+        val width = result.size.width
+        val height = result.size.height
+        assertTrue("Native crop requires finite positive bounds",
+            listOf(bounds.left, bounds.top, bounds.right, bounds.bottom).all { it.isFinite() } &&
+                width > 0 && height > 0 && bounds.width > 0f && bounds.height > 0f)
+        assertEquals("Native bounds width must match measured text", width.toFloat(), bounds.width, 1f)
+        assertEquals("Native bounds height must match measured text", height.toFloat(), bounds.height, 1f)
+        return compose.runOnIdle {
+            val view = compose.activity.window.decorView
+            assertTrue("Actual Activity decor must be attached and laid out", view.isAttachedToWindow && view.isLaidOut)
+            assertTrue("Actual Activity decor must have bounded dimensions", view.width in 1..1600 && view.height in 1..1600)
+            assertEquals("Measured text and actual decor must share density",
+                result.layoutInput.density.density, view.resources.displayMetrics.density, 0.001f)
+            assertEquals("Native fixture must have mdpi", 160, view.resources.displayMetrics.densityDpi)
+            val origin = IntArray(2)
+            view.getLocationInWindow(origin)
+            val left = (bounds.left - origin[0]).roundToInt()
+            val top = (bounds.top - origin[1]).roundToInt()
+            assertTrue("Actual text crop must lie wholly inside real decor",
+                left >= 0 && top >= 0 && left + width <= view.width && top + height <= view.height)
+            val frame = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
+            try {
+                view.draw(Canvas(frame))
+                val pixels = IntArray(width * height)
+                frame.getPixels(pixels, 0, width, left, top, width, height)
+                assertTrue("Actual native crop must be opaque and nonblank",
+                    pixels.all { android.graphics.Color.alpha(it) == 255 } && pixels.toSet().size >= 2)
+                NativeGlyphCrop(width, height, pixels)
+            } finally {
+                frame.recycle()
+            }
+        }
+    }
+
     private fun assertNativeGlyphInk(node: SemanticsNodeInteraction, result: TextLayoutResult,
         glyphs: List<androidx.compose.ui.geometry.Rect>, text: String, diagnosticTag: String, font: Float,
         progress: (String, Int, Int) -> Unit) {
         progress("NATIVE_CAPTURE", -1, -1)
-        val rendered = node.captureToImage()
+        val rendered = actualNativeGlyphCrop(node, result)
         progress("NATIVE_DIMENSIONS", -1, -1)
         println("FEATURE_CATALOG_DIAG_CROP tag=$diagnosticTag font=$font actualPx=${rendered.width}x${rendered.height} expectedPx=${result.size.width}x${result.size.height}")
         assertEquals("$text native crop width", result.size.width.toFloat(), rendered.width.toFloat(), 1f)
         assertEquals("$text native crop height", result.size.height.toFloat(), rendered.height.toFloat(), 1f)
         progress("NATIVE_PIXELS", -1, -1)
-        val pixels = rendered.toPixelMap()
         val histogram = mutableMapOf<Int, Int>()
         for (y in 0 until rendered.height) for (x in 0 until rendered.width) {
-            val color = pixels[x, y].toArgb()
+            val color = rendered[x, y]
             histogram[color] = (histogram[color] ?: 0) + 1
         }
         progress("NATIVE_BACKGROUND", -1, -1)
@@ -208,7 +254,7 @@ class FeatureCatalogBadgeLayoutUiTest {
             assertTrue("$text glyph cell $index must have positive native area", right > left && bottom > top)
             var ink = 0
             for (y in top until bottom) for (x in left until right) {
-                if (distance(pixels[x, y].toArgb()) >= 48) ink++
+                if (distance(rendered[x, y]) >= 48) ink++
             }
             progress("NATIVE_CELL_INK", index, ink)
             assertTrue("$text glyph cell $index has no substantial visible native ink", ink >= 2)
