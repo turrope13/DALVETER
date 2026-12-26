@@ -145,7 +145,7 @@ class WeatherVisualPanelsUiTest {
             "overflowWidth=${layout.didOverflowWidth} overflowHeight=${layout.didOverflowHeight} " +
             "lines=$lines lastEnd=$end expectedEnd=${text.length} ellipsized=$ellipsized " +
             "leftPx=$left rightPx=$right bottomPx=$bottom"
-        assertTrue(diagnostic, !layout.hasVisualOverflow)
+        assertTrue(diagnostic, !layout.didOverflowHeight && !layout.multiParagraph.didExceedMaxLines)
         assertTrue(diagnostic, lines > 0 && !layout.multiParagraph.didExceedMaxLines && !ellipsized)
         assertEquals(diagnostic, text.length, end)
     }

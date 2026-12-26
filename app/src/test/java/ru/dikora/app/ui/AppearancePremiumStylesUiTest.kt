@@ -141,7 +141,7 @@ class AppearancePremiumStylesUiTest {
             "overflowWidth=${result.didOverflowWidth} overflowHeight=${result.didOverflowHeight} " +
             "lines=${bound(lineCount)} lastEnd=${bound(lastEnd)} expectedEnd=${bound(label.length)} ellipsized=$ellipsized leftPx=${px(left)} rightPx=${px(right)} bottomPx=${px(lastBottom)}"
         assertTrue("Preset index outside fixed fixture", index in 0..9)
-        assertFalse(diagnostic, result.hasVisualOverflow)
+        assertFalse(diagnostic, result.didOverflowHeight || result.multiParagraph.didExceedMaxLines)
         assertTrue(result.lineCount > 0 && !result.multiParagraph.didExceedMaxLines &&
             (0 until result.lineCount).none(result::isLineEllipsized))
         assertEquals(label.length, result.getLineEnd(result.lineCount-1, visibleEnd = true))

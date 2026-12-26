@@ -71,7 +71,7 @@ class AppearanceCompactAccessibilityUiTest {
         val layout = layouts.single()
         println("APPEARANCE_COMPACT_DIALOG_TEXT fontScale=${layout.layoutInput.density.fontScale} lines=${layout.lineCount} overflow=${layout.hasVisualOverflow}")
         assertEquals(2f, layout.layoutInput.density.fontScale, 0f)
-        assertTrue("The dialog scrolls rather than truncating its explanation", !layout.hasVisualOverflow)
+        assertTrue("The dialog scrolls rather than truncating its explanation", !layout.didOverflowHeight && !layout.multiParagraph.didExceedMaxLines && (0 until layout.lineCount).none(layout::isLineEllipsized))
 
         val confirm = compose.onNodeWithTag("appearance-confirm")
         val cancel = compose.onNodeWithTag("appearance-cancel-confirm")

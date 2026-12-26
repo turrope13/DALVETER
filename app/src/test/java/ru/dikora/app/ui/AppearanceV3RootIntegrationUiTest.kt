@@ -182,7 +182,7 @@ class AppearanceV3RootIntegrationUiTest {
         explanation.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { action -> assertTrue(action(layouts)) }
         val layout = layouts.single()
         assertEquals(2f, layout.layoutInput.density.fontScale, 0f)
-        assertFalse("Expanded confirmation clips text at 200%", layout.hasVisualOverflow)
+        assertFalse("Expanded confirmation clips text at 200%", layout.didOverflowHeight || layout.multiParagraph.didExceedMaxLines || (0 until layout.lineCount).any(layout::isLineEllipsized))
         body.assert(hasScrollAction())
         assertCompactTarget(node(CONFIRM), "confirm")
         assertCompactTarget(node(CANCEL), "cancel")

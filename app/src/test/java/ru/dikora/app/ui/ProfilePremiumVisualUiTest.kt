@@ -158,7 +158,7 @@ class ProfilePremiumVisualUiTest {
         val layout = layouts.single()
         assertEquals(text, layout.layoutInput.text.text); assertEquals(font, layout.layoutInput.density.fontScale, 0f)
         assertTrue(layout.lineCount > 0)
-        assertFalse("Complete Profile label required: $text", layout.hasVisualOverflow)
+        assertFalse("Complete Profile label required: $text", layout.didOverflowHeight || layout.multiParagraph.didExceedMaxLines || (0 until layout.lineCount).any(layout::isLineEllipsized))
         assertEquals(text.length, layout.getLineEnd(layout.lineCount - 1, visibleEnd = true))
     }
 

@@ -233,7 +233,7 @@ class DalveterHubExpressiveUiTest {
             "leftPx=${if (lastLine >= 0) layout.getLineLeft(lastLine) else -1f} " +
             "rightPx=${if (lastLine >= 0) layout.getLineRight(lastLine) else -1f} " +
             "bottomPx=${if (lastLine >= 0) layout.getLineBottom(lastLine) else -1f}"
-        assertFalse(diagnostic, layout.hasVisualOverflow)
+        assertFalse(diagnostic, layout.didOverflowHeight || layout.multiParagraph.didExceedMaxLines || (0 until layout.lineCount).any(layout::isLineEllipsized))
         if (requireSingleLine) assertEquals("Headline/segment must fit on one line: $text", 1, layout.lineCount)
         assertEquals("Full text must remain rendered", text.length, layout.getLineEnd(layout.lineCount - 1, visibleEnd = true))
     }

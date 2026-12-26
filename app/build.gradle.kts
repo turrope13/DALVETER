@@ -25,7 +25,19 @@ ksp {
 }
 
 android {
-    buildTypes { getByName("debug") { applicationIdSuffix = ".acceptancepilot" } }
+    buildTypes {
+        getByName("debug") {
+            applicationIdSuffix = ".acceptancepilot"
+        }
+        getByName("release") {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+        }
+    }
     namespace = "ru.dikora.app"
     compileSdk = 35
     if (nativeAiEnabled) ndkVersion = "26.3.11579264"

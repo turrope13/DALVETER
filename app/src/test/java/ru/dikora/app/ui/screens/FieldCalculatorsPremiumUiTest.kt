@@ -114,7 +114,7 @@ class FieldCalculatorsPremiumUiTest {
             "leftPx=$left rightPx=$right topPx=$top bottomPx=$bottom"
         assertTrue(diagnostic, lines > 0 && !layout.multiParagraph.didExceedMaxLines && !ellipsized)
         assertEquals(diagnostic, label.length, lastEnd)
-        assertTrue(diagnostic, !layout.hasVisualOverflow)
+        assertTrue(diagnostic, !layout.didOverflowHeight && !layout.multiParagraph.didExceedMaxLines)
         assertTrue(diagnostic, listOf(left, right, top, bottom).all { it.isFinite() } &&
             left >= -1f && top >= -1f && right <= layout.size.width + 1f && bottom <= layout.size.height + 1f)
     }

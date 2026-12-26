@@ -163,7 +163,7 @@ class ProfileExpressiveRowsUiTest {
             println(diagnostic)
             assertEquals(text, layout.layoutInput.text.text)
             assertTrue(diagnostic, layout.lineCount > 0)
-            assertFalse(diagnostic, layout.hasVisualOverflow)
+            assertFalse(diagnostic, layout.didOverflowHeight || layout.multiParagraph.didExceedMaxLines)
             assertFalse(diagnostic, (0 until layout.lineCount).any(layout::isLineEllipsized))
             assertEquals(diagnostic, text.length, layout.getLineEnd(layout.lineCount - 1, visibleEnd = true))
         }

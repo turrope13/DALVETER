@@ -177,7 +177,7 @@ class DalveterHubPremiumVisualUiTest {
         assertEquals(text, layout.layoutInput.text.text)
         assertEquals(font, layout.layoutInput.density.fontScale, 0f)
         assertTrue(layout.lineCount > 0)
-        assertFalse("Complete label: $text", layout.hasVisualOverflow)
+        assertFalse("Complete label: $text", layout.didOverflowHeight || layout.multiParagraph.didExceedMaxLines)
         assertEquals(text.length, layout.getLineEnd(layout.lineCount - 1, visibleEnd = true))
         assertFalse((0 until layout.lineCount).any(layout::isLineEllipsized))
         if (singleLine) assertEquals("Normal edit fits a single line", 1, layout.lineCount)

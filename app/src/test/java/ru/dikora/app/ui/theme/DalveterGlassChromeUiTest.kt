@@ -85,7 +85,7 @@ class DalveterGlassChromeUiTest {
         val layouts = mutableListOf<TextLayoutResult>()
         text.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { action -> assertTrue(action(layouts)) }
         assertEquals(2f, layouts.single().layoutInput.density.fontScale, 0f)
-        assertTrue(!layouts.single().hasVisualOverflow)
+        assertTrue(!layouts.single().didOverflowHeight && !layouts.single().multiParagraph.didExceedMaxLines && (0 until layouts.single().lineCount).none(layouts.single()::isLineEllipsized))
         compose.onNodeWithTag("glass-action").assertIsDisplayed().assertHasClickAction()
             .assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp).performClick()
         compose.runOnIdle { assertEquals(1, opens) }

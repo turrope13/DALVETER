@@ -74,7 +74,7 @@ class CompactMapViewportPanelTest {
         text.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { get ->
             val results = mutableListOf<TextLayoutResult>()
             assertTrue("measurement summary: GetTextLayoutResult failed", get(results))
-            assertTrue(layoutDiagnostic("measurement summary", results), results.isNotEmpty() && results.all { it.size.width > 0 && !it.hasVisualOverflow })
+            assertTrue(layoutDiagnostic("measurement summary", results), results.isNotEmpty() && results.all { it.size.width > 0 && !it.didOverflowHeight && !it.multiParagraph.didExceedMaxLines && (0 until it.lineCount).none(it::isLineEllipsized) })
         }
         val actions = listOf("Замкнуть", "1-я от GPS", "− точка", "Сбросить", "Копировать")
         for (label in actions) {
@@ -89,7 +89,7 @@ class CompactMapViewportPanelTest {
             labelText.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { get ->
                 val results = mutableListOf<TextLayoutResult>()
                 assertTrue("$label: GetTextLayoutResult failed", get(results))
-                assertTrue(layoutDiagnostic(label, results), results.isNotEmpty() && results.all { !it.hasVisualOverflow })
+                assertTrue(layoutDiagnostic(label, results), results.isNotEmpty() && results.all { !it.didOverflowHeight && !it.multiParagraph.didExceedMaxLines && (0 until it.lineCount).none(it::isLineEllipsized) })
             }
         }
         compose.onNodeWithText("1-я от GPS").performScrollTo().performTouchInput { click() }

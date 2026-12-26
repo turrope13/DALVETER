@@ -1,5 +1,7 @@
 package ru.dikora.app.data.ai
 
+import kotlinx.coroutines.CancellationException
+
 import org.json.JSONArray
 import org.json.JSONObject
 import ru.dikora.app.data.PlaceCategory
@@ -211,6 +213,7 @@ class AiActionEngine(
                 is AiActionDraft.TripPlanDraft -> applyTripPlan(draft)
             }
         } catch (e: Exception) {
+            if (e is CancellationException) throw e
             Result.failure(e)
         }
     }
@@ -413,6 +416,7 @@ class AiActionEngine(
             )
             Result.success("Создан новый выезд в дневнике: '${outing.title}'")
         } catch (e: Exception) {
+            if (e is CancellationException) throw e
             Result.failure(e)
         }
     }

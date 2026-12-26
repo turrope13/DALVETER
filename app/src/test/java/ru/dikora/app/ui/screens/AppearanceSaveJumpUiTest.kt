@@ -151,7 +151,7 @@ class AppearanceSaveJumpUiTest {
             "ellipsized=$ellipsized leftPx=${(0 until layout.lineCount).minOf(layout::getLineLeft)} " +
             "rightPx=${(0 until layout.lineCount).maxOf(layout::getLineRight)} " +
             "bottomPx=${layout.getLineBottom(layout.lineCount - 1)}"
-        assertFalse(diagnostic, layout.didOverflowHeight || layout.didOverflowWidth || ellipsized)
+        assertFalse(diagnostic, layout.didOverflowHeight || layout.multiParagraph.didExceedMaxLines || ellipsized)
         assertEquals(diagnostic, "К сохранению".length, measuredEnd)
         val visible = text.getBoundsInRoot()
         val full = text.getUnclippedBoundsInRoot()

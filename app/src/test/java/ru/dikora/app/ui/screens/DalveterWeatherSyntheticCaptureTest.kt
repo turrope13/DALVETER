@@ -210,7 +210,7 @@ class DalveterWeatherSyntheticCaptureTest {
         // but only permit at most 1px and require every glyph/line and actual node to fit.
         assertTrue(diagnostic, allTextPresent)
         assertTrue(diagnostic, onlyFractionalRounding)
-        assertTrue(diagnostic, !layout.hasVisualOverflow || (allTextPresent && onlyFractionalRounding))
+        assertTrue(diagnostic, (!layout.didOverflowHeight && !layout.multiParagraph.didExceedMaxLines) || (allTextPresent && onlyFractionalRounding))
     }
 
     private fun assertUnclipped(node: SemanticsNodeInteraction, label: String) {

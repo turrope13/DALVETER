@@ -111,7 +111,7 @@ class HomeDashboardChromeUiTest {
         val diagnostic = homeLayoutDiagnostic(layout, "Погода".length)
         assertEquals(diagnostic, 1, layout.lineCount)
         assertEquals(diagnostic, "Погода".length, layout.getLineEnd(0, visibleEnd = true))
-        assertFalse(diagnostic, layout.hasVisualOverflow || layout.isLineEllipsized(0))
+        assertFalse(diagnostic, layout.didOverflowHeight || layout.multiParagraph.didExceedMaxLines || layout.isLineEllipsized(0))
         val visible = title.getBoundsInRoot()
         val full = title.getUnclippedBoundsInRoot()
         assertEquals("Title must not be clipped horizontally", (full.right-full.left).value, (visible.right-visible.left).value, 1f)

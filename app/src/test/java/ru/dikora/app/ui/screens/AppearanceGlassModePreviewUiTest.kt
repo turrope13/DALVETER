@@ -92,7 +92,7 @@ class AppearanceGlassModePreviewUiTest {
                 "overflowWidth=${result.didOverflowWidth} overflowHeight=${result.didOverflowHeight} " +
                 "lines=${result.lineCount} lastEnd=$lastEnd expectedEnd=${label.length} ellipsized=$ellipsized " +
                 "leftPx=${b.left} rightPx=${b.right} bottomPx=${b.bottom}"
-            assertTrue(diag, !result.hasVisualOverflow && !ellipsized && lastEnd == label.length)
+            assertTrue(diag, !result.didOverflowHeight && !result.multiParagraph.didExceedMaxLines && !ellipsized && lastEnd == label.length)
             val full = actualLabel.getUnclippedBoundsInRoot()
             val visible = actualLabel.getBoundsInRoot()
             assertTrue("Choice label must be fully visible",

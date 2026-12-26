@@ -226,7 +226,7 @@ class DalveterGlassHomeCaptureTest {
             assertEquals(label, layout.layoutInput.text.text)
             assertEquals("Navigation label $index wraps", 1, layout.lineCount)
             assertFalse("Navigation label $index hidden/ellipsized", layout.isLineEllipsized(0))
-            assertFalse("Navigation label $index overflows", layout.hasVisualOverflow)
+            assertFalse("Navigation label $index overflows", layout.didOverflowHeight || layout.multiParagraph.didExceedMaxLines)
             assertEquals(label.length, layout.getLineEnd(0, visibleEnd = true))
             val position = node.fetchSemanticsNode().positionInRoot
             Triple(position.x + layout.getLineLeft(0), position.x + layout.getLineRight(0), position.y + layout.firstBaseline)

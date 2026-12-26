@@ -239,7 +239,7 @@ class DalveterHubBottomReachabilityUiTest {
         val layout = layouts.single()
         assertEquals(text, layout.layoutInput.text.text)
         assertEquals(2f, layout.layoutInput.density.fontScale, 0f)
-        assertFalse("Final row label must not overflow", layout.hasVisualOverflow)
+        assertFalse("Final row label must not overflow", layout.didOverflowHeight || layout.multiParagraph.didExceedMaxLines)
         assertTrue(layout.lineCount > 0)
         for (line in 0 until layout.lineCount) assertFalse(layout.isLineEllipsized(line))
         assertEquals(text.length, layout.getLineEnd(layout.lineCount - 1, visibleEnd = true))

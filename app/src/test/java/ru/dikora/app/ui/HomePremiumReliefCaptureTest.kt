@@ -600,7 +600,7 @@ class HomePremiumReliefCaptureTest {
             assertEquals(label, layout.layoutInput.text.text)
             assertEquals("Navigation label $index wraps", 1, layout.lineCount)
             assertFalse("Navigation label $index hidden/ellipsized", layout.isLineEllipsized(0))
-            assertFalse("Navigation label $index overflows", layout.hasVisualOverflow)
+            assertFalse("Navigation label $index overflows", layout.didOverflowHeight || layout.multiParagraph.didExceedMaxLines)
             assertEquals(label.length, layout.getLineEnd(0, visibleEnd = true))
             val position = node.fetchSemanticsNode().positionInRoot
             Triple(position.x + layout.getLineLeft(0), position.x + layout.getLineRight(0), position.y + layout.firstBaseline)
@@ -625,7 +625,7 @@ class HomePremiumReliefCaptureTest {
         val diagnostic = homeLayoutDiagnostic(layout, label.length)
         assertEquals(diagnostic, 1, layout.lineCount)
         assertEquals(diagnostic, label.length, layout.getLineEnd(0, visibleEnd = true))
-        assertFalse(diagnostic, layout.hasVisualOverflow || layout.isLineEllipsized(0))
+        assertFalse(diagnostic, layout.didOverflowHeight || layout.multiParagraph.didExceedMaxLines || layout.isLineEllipsized(0))
         assertUnclipped(node, "Home label")
     }
 

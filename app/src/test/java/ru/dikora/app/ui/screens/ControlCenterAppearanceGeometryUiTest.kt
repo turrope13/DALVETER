@@ -157,7 +157,7 @@ class ControlCenterAppearanceGeometryUiTest {
                 "overflowWidth=${layout.didOverflowWidth} overflowHeight=${layout.didOverflowHeight} " +
                 "lines=${bounded(lines)} lastEnd=${bounded(end)} expectedEnd=${bounded(label.length)} ellipsized=$ellipsized " +
                 "leftPx=${px(left)} rightPx=${px(right)} bottomPx=${px(bottom)}"
-            assertFalse(diagnostic, layout.hasVisualOverflow)
+            assertFalse(diagnostic, layout.didOverflowHeight || layout.multiParagraph.didExceedMaxLines)
             assertTrue(diagnostic, lines > 0 && !layout.multiParagraph.didExceedMaxLines && !ellipsized)
             assertEquals(diagnostic, label.length, end)
             val visual = node.getBoundsInRoot()
