@@ -136,6 +136,27 @@ private val readyAppearanceStyles = listOf(
         navigationAccentHex = "#A34446", badgeStyle = AppearanceBadgeStyle.RELIEF)),
     ReadyAppearanceStyle("graphite", "Спокойный графит", "Прежнее нейтральное оформление без дополнительного эффекта", AppearanceSettings()),
     ReadyAppearanceStyle("violet", "Фиолетовый · классика", "Прежняя фирменная фиолетовая основа DALVETER", AppearanceSettings(basePalette = AppearanceBasePalette.VIOLET)),
+    ReadyAppearanceStyle("taiga-v2", "Тайга V2", "Хвойная глубина, мята и контур", AppearanceSettings(
+        basePalette = AppearanceBasePalette.TAIGA_V2, glassMode = AppearanceGlassMode.FROST, glassIntensity = 65,
+        cardShape = AppearanceCardShape.ROUNDED, density = AppearanceDensity.COMPACT)),
+    ReadyAppearanceStyle("marble-v2", "Мрамор V2", "Светлый природный камень и нефрит", AppearanceSettings(
+        basePalette = AppearanceBasePalette.MARBLE_V2, glassMode = AppearanceGlassMode.FROST, glassIntensity = 65,
+        cardShape = AppearanceCardShape.ROUNDED, density = AppearanceDensity.COMPACT)),
+    ReadyAppearanceStyle("aurora-v2", "Северное сияние V2", "Ночное небо и сияние", AppearanceSettings(
+        basePalette = AppearanceBasePalette.AURORA_V2, glassMode = AppearanceGlassMode.FROST, glassIntensity = 65,
+        cardShape = AppearanceCardShape.ROUNDED, density = AppearanceDensity.COMPACT)),
+    ReadyAppearanceStyle("graphite-v2", "Графит V2", "Графитовые слои и ледяной акцент", AppearanceSettings(
+        basePalette = AppearanceBasePalette.GRAPHITE_V2, glassMode = AppearanceGlassMode.FROST, glassIntensity = 65,
+        cardShape = AppearanceCardShape.ROUNDED, density = AppearanceDensity.COMPACT)),
+    ReadyAppearanceStyle("wood-v2", "Дерево V2", "Орех, древесные слои и шалфей", AppearanceSettings(
+        basePalette = AppearanceBasePalette.WOOD_V2, glassMode = AppearanceGlassMode.FROST, glassIntensity = 65,
+        cardShape = AppearanceCardShape.ROUNDED, density = AppearanceDensity.COMPACT)),
+    ReadyAppearanceStyle("lake-v2", "Озеро V2", "Глубокая вода и бирюза", AppearanceSettings(
+        basePalette = AppearanceBasePalette.LAKE_V2, glassMode = AppearanceGlassMode.FROST, glassIntensity = 65,
+        cardShape = AppearanceCardShape.ROUNDED, density = AppearanceDensity.COMPACT)),
+    ReadyAppearanceStyle("stone-v2", "Горный камень V2", "Слоистый камень и тёплый приглушённый акцент", AppearanceSettings(
+        basePalette = AppearanceBasePalette.STONE_V2, glassMode = AppearanceGlassMode.FROST, glassIntensity = 65,
+        cardShape = AppearanceCardShape.ROUNDED, density = AppearanceDensity.COMPACT)),
 )
 /** Exact immutable recipe values for real renderer previews and tests; no persistence or selection. */
 internal fun dalveterReadyAppearanceSettings(): List<Pair<String, AppearanceSettings>> =
@@ -770,6 +791,13 @@ private fun AppearanceBaseOption(
                 AppearanceBasePalette.TAIGA -> "Холодный туман и тёмная ель"
                 AppearanceBasePalette.MARBLE -> "Светлый камень и тёмная сталь"
                 AppearanceBasePalette.WOOD -> "Кремовые, древесные и медные тона"
+                AppearanceBasePalette.TAIGA_V2 -> "Хвойная глубина, мята и контур"
+                AppearanceBasePalette.MARBLE_V2 -> "Светлый природный камень и нефрит"
+                AppearanceBasePalette.AURORA_V2 -> "Ночное небо и сияние"
+                AppearanceBasePalette.GRAPHITE_V2 -> "Графитовые слои и ледяной акцент"
+                AppearanceBasePalette.WOOD_V2 -> "Орех, древесные слои и шалфей"
+                AppearanceBasePalette.LAKE_V2 -> "Глубокая вода и бирюза"
+                AppearanceBasePalette.STONE_V2 -> "Слоистый камень и тёплый приглушённый акцент"
             }, style = MaterialTheme.typography.bodySmall, color = foreground)
         }
         RadioButton(selected = selected, onClick = null, enabled = enabled)
@@ -784,6 +812,13 @@ private fun appearanceBaseTitle(base: AppearanceBasePalette): String = when (bas
     AppearanceBasePalette.TAIGA -> "Таёжная основа"
     AppearanceBasePalette.MARBLE -> "Мраморная основа"
     AppearanceBasePalette.WOOD -> "Древесная основа"
+    AppearanceBasePalette.TAIGA_V2 -> "Тайга V2"
+    AppearanceBasePalette.MARBLE_V2 -> "Мрамор V2"
+    AppearanceBasePalette.AURORA_V2 -> "Северное сияние V2"
+    AppearanceBasePalette.GRAPHITE_V2 -> "Графит V2"
+    AppearanceBasePalette.WOOD_V2 -> "Дерево V2"
+    AppearanceBasePalette.LAKE_V2 -> "Озеро V2"
+    AppearanceBasePalette.STONE_V2 -> "Горный камень V2"
 }
 
 @Composable
