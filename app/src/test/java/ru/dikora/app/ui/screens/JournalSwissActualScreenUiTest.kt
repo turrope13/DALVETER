@@ -4,7 +4,6 @@ import android.app.Application
 import android.content.Context
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsProperties
 import ru.dikora.app.data.InternalPlacePhotoStorage
@@ -46,6 +45,9 @@ import org.junit.Assert.*
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.junit.rules.RuleChain
+import org.junit.rules.TestRule
+import org.junit.runners.model.Statement
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
@@ -58,7 +60,31 @@ import ru.dikora.app.ui.theme.*
 @Config(sdk=[34], application=Application::class, qualifiers="ru-rRU-sw390dp-w390dp-h844dp-mdpi", fontScale=1f)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class JournalSwissActualScreenUiTest {
-    @get:Rule val compose=createAndroidComposeRule<ComponentActivity>()
+    private val compose=createAndroidComposeRule<ComponentActivity>()
+    private var ownedDb: JournalDatabase? = null
+    private var ownedCacheKey: String? = null
+    @get:Rule val rules: RuleChain = RuleChain.outerRule(TestRule { statement, _ ->
+        object : Statement() {
+            override fun evaluate() {
+                var primary: Throwable? = null
+                try {
+                    statement.evaluate()
+                } catch (failure: Throwable) {
+                    primary = failure
+                    throw failure
+                } finally {
+                    try {
+                        // Inner Compose/ActivityScenario disposal precedes closing our database.
+                        try { ownedDb?.close() } finally { ownedCacheKey?.let { DikoraAssetBitmapCache.drop(it) } }
+                    } catch (cleanupFailure: Throwable) {
+                        val first = primary
+                        if (first == null) throw cleanupFailure
+                        if (first !== cleanupFailure) first.addSuppressed(cleanupFailure)
+                    }
+                }
+            }
+        }
+    }).around(compose)
 
     @Test fun canonicalSwissOffUsesExactWoodReferenceAndRealActionCallback() =
         verify("canonical-off",AppearanceBasePalette.SWISS,"wood",true,AppearanceGlassMode.OFF,0)
@@ -102,7 +128,7 @@ class JournalSwissActualScreenUiTest {
             for(n in listOf("dikora_journal_preferences","dikora_place_visits")) assertTrue(ctx.getSharedPreferences(n,Context.MODE_PRIVATE).all.isEmpty())
         }
         rawGuard()
-        val db=Room.inMemoryDatabaseBuilder(ctx,JournalDatabase::class.java).build()
+        val db=Room.inMemoryDatabaseBuilder(ctx,JournalDatabase::class.java).build().also{ownedDb=it}
         val places=LocalPlaceRepository(LocalStore(ctx),InternalPlacePhotoStorage(ctx))
         val visits=PlaceVisitStore(ctx)
         val journal=JournalRepository(db,InternalJournalPhotoStore(ctx),visits)
@@ -119,8 +145,8 @@ class JournalSwissActualScreenUiTest {
             override fun update(transform:(List<PlannerPlan>)->List<PlannerPlan>):PlannerUpdateResult=error("Unexpected Planner write")
         })
         val favorites=JournalFavoriteStore(ctx)
-        val attached=mutableStateOf(true)
         val path="images/dalveter/themes-v2/$name.webp";val cacheKey=DikoraAssetBitmapCache.key(path,384)
+        ownedCacheKey=cacheKey
         DikoraAssetBitmapCache.drop(cacheKey)
         val settings=AppearanceSettings(basePalette=palette,glassMode=glass,glassIntensity=intensity,motion=AppearanceMotion.OFF)
         fun assertDataEmpty()=runBlocking { withContext(Dispatchers.IO) {
@@ -129,8 +155,7 @@ class JournalSwissActualScreenUiTest {
                     assertTrue(c.moveToFirst() && c.getLong(0)==0L && !c.moveToNext())
                 }
         } }
-        var mounted=false
-        try {
+        run {
             val ref=if(positive)requireNotNull(runBlocking{withContext(Dispatchers.IO){
                 DikoraAssetBitmapCache.prefetch(ctx,path,384)
             }}).also { assertEquals(384,it.width);assertEquals(384,it.height) } else null
@@ -144,12 +169,11 @@ class JournalSwissActualScreenUiTest {
                         val tokens=resolveDalveterSwissPresentation(MaterialTheme.colorScheme,settings)
                         SideEffect { fill=tokens.actionFill.toArgb();canvas=tokens.canvas.toArgb()
                             actualWidth=config.screenWidthDp;actualHeight=config.screenHeightDp;actualFont=density.fontScale }
-                        if(attached.value) JournalScreen(journal,gear,journalGear,places,visits,favorites,planner,
+                        JournalScreen(journal,gear,journalGear,places,visits,favorites,planner,
                             onOpenPlan={error("No plan action")},onOpenGearCatalog={error("No gear action")})
                     }
                 }
             }
-            mounted=true
             compose.runOnIdle { assertEquals(width,actualWidth);assertEquals(height,actualHeight);assertEquals(font,actualFont,0f) }
             val list=compose.onNode(hasScrollToIndexAction())
             compose.waitUntil(20_000){runCatching{list.performScrollToNode(hasText("Записей выездов пока нет"))}.isSuccess}
@@ -171,8 +195,7 @@ class JournalSwissActualScreenUiTest {
             button.performTouchInput{click(center)}
             val dialog=hasText("Начать выезд") and hasAnyAncestor(isDialog())
             compose.onNode(dialog).assertIsDisplayed()
-            compose.onNode(hasText("Отмена") and hasAnyAncestor(isDialog())).performScrollTo().performClick()
-            compose.onNode(isDialog()).assertDoesNotExist()
+            dismissActualDialog()
             assertDataEmpty();rawGuard()
             list.performScrollToIndex(0)
             println("JOURNAL_SWISS_ACTUAL_CONTROLS_OK scope=$scope")
@@ -207,14 +230,18 @@ class JournalSwissActualScreenUiTest {
             assertTrue(distance(cut[5,cut.h-6],fill)<=4)
             action.performTouchInput{click(center)}
             compose.onNode(dialog).assertIsDisplayed()
-            compose.onNode(hasText("Отмена") and hasAnyAncestor(isDialog())).performScrollTo().performClick()
-            compose.onNode(isDialog()).assertDoesNotExist()
+            dismissActualDialog()
             assertDataEmpty();rawGuard()
             println("JOURNAL_SWISS_ACTUAL_NATIVE_OK scope=$scope photoHeight=187 diagonalNative=true actualDialog=1")
-        } finally {
-            if(mounted) { compose.runOnIdle{attached.value=false};compose.waitForIdle() }
-            db.close();DikoraAssetBitmapCache.drop(cacheKey)
         }
+    }
+
+    private fun dismissActualDialog() {
+        val cancel=hasText("Отмена") and hasAnyAncestor(isDialog()) and hasClickAction()
+        compose.onAllNodes(cancel).assertCountEquals(1)
+        compose.onNode(cancel).assertIsDisplayed().assertIsEnabled().assertHasClickAction()
+            .assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp).performTouchInput{click(center)}
+        compose.onNode(isDialog()).assertDoesNotExist()
     }
 
     private data class Crop(val w:Int,val h:Int,val pixels:IntArray) { operator fun get(x:Int,y:Int)=pixels[y*w+x] }
