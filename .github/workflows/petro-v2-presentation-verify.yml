@@ -1,0 +1,105 @@
+name: DALVETER shared V2 decorative presentation primitive (no packaging)
+on:
+  push:
+    branches: ['integration/petro-v2-presentation-20261226']
+    paths: ['.github/workflows/petro-v2-presentation-verify.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-v2-presentation
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-v2-presentation-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '1dc7abb828bc2afa98d68c1f11e946a3047cf8b7' &&
+      github.event.after == github.sha && github.event.head_commit.id == github.sha &&
+      github.event.forced == false && github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[ui-v2-presentation]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      BASE: 1dc7abb828bc2afa98d68c1f11e946a3047cf8b7
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact new helper and test scope and existing wrapper
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $BASE"
+          test "$(git rev-parse "$BASE^{tree}")" = '92c34cc8d586be945c8e69b9621ddcf927edaff6'
+          test "$(git diff --name-status "$BASE" HEAD | LC_ALL=C sort)" = "$(printf 'A\t%s\nA\t%s\nA\t%s\nA\t%s\n' '.github/workflows/petro-v2-presentation-verify.yml' 'app/src/main/java/ru/dikora/app/ui/theme/DalveterV2Presentation.kt' 'app/src/test/java/ru/dikora/app/ui/theme/DalveterV2PresentationTest.kt' 'app/src/test/java/ru/dikora/app/ui/theme/DalveterV2PresentationUiTest.kt')"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DalveterV2Presentation.kt)" = '3165257ba81548840a91f63362500e9aebfa1f7e'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/theme/DalveterV2PresentationTest.kt)" = '18d430c32d223d5ca4d2e45e70a2fc6d40a52ebf'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/theme/DalveterV2PresentationUiTest.kt)" = 'a855259d387805d68fd1697ad78c585c7db7e3af'
+          test -z "$(git status --porcelain)"
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-v2-presentation" >> "$GITHUB_ENV"
+          echo 'V2_PRESENTATION_SCOPE_OK'
+      - name: Run exact three shared primitive tests without native AI or packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle
+            :app:testDebugUnitTest
+            --tests 'ru.dikora.app.ui.theme.DalveterV2PresentationTest'
+            --tests 'ru.dikora.app.ui.theme.DalveterV2PresentationUiTest')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/v2-presentation-dry.txt" 2>&1 || { echo "V2_PRESENTATION_DRY_RUN_FAILED"; exit 1; }
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/v2-presentation-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/v2-presentation-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/v2-presentation.log" 2>&1 || rc=$?
+          echo "V2_PRESENTATION_GRADLE_RC=$rc"
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/v2-presentation-rc.txt"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/v2-presentation.log" | tail -20 || true
+      - name: Require only exact three new primitive tests pass
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PYCODE'
+          import os,xml.etree.ElementTree as ET
+          from pathlib import Path
+          p='ru.dikora.app.ui.theme.'
+          expected={(p+'DalveterV2PresentationTest','exactSevenMotifsAreDistinctAndLegacyMapDefaultIsNeverOptedIn'),(p+'DalveterV2PresentationTest','allV2DecorationsRespectOpaqueTextContrastIntensityAndMotionChoices'),(p+'DalveterV2PresentationUiTest','nativeOrnamentChangesOnlyDecorativePixelsAndPreservesTouchAndOffFallback')}
+          seen=set();fail=skip=0
+          for f in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+           assert f.stat().st_size<=4_000_000
+           for c in ET.parse(f).getroot().iter('testcase'):
+            k=(c.get('classname'),c.get('name'))
+            assert k in expected and k not in seen;seen.add(k)
+            status='PASS'
+            if c.find('failure') is not None or c.find('error') is not None:fail+=1;status='FAIL'
+            if c.find('skipped') is not None:skip+=1;status='SKIP'
+            print('V2_PRESENTATION_TEST',k[1],status)
+          rc=int((Path(os.environ['RUNNER_TEMP'])/'v2-presentation-rc.txt').read_text())
+          print('V2_PRESENTATION_TESTS',len(seen),'failed',fail,'skipped',skip,'rc',rc)
+          assert seen==expected and fail==skip==0 and rc==0
+          print('V2_PRESENTATION_VERIFIED shared primitive only; not screen integration or screenshots')
+          PYCODE
