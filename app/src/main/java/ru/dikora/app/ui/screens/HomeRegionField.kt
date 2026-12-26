@@ -19,6 +19,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
@@ -33,7 +34,8 @@ internal fun HomeRegionField(
     var open by rememberSaveable { mutableStateOf(false) }
     val current = HomeRegionCatalog.find(selectedId)
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text("Мой регион", style = MaterialTheme.typography.titleSmall)
+        Text("Мой регион", style = MaterialTheme.typography.titleSmall,
+            color = if (onboarding) MaterialTheme.colorScheme.onBackground else Color.Unspecified)
         OutlinedButton(onClick = { open = true }, enabled = enabled,
             modifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.touchTarget).testTag("home-region-picker")) {
             Text(current?.name ?: "Выбрать регион")

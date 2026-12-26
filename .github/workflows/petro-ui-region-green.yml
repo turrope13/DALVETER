@@ -1,0 +1,180 @@
+# LOCAL TEMPLATE ONLY. Never publish until the actual RED run is complete,
+# successful, verifies the intended 4.5:1 dark failure and light pass,
+# and its head commit/tree/run ID match all three explicit placeholders.
+name: DALVETER UI Welcome region contrast GREEN
+on:
+  push:
+    branches: ['integration/petro-reconcile-20261226']
+    paths: ['.github/workflows/petro-ui-region-green.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-ui-region-green
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-reconcile-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '543e0017bbd8d10382a884b23a5ee363bb9336a3' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[ui-region-green]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: '543e0017bbd8d10382a884b23a5ee363bb9336a3'
+      SOURCE_TREE: 'fbea9b65e8e6ba33d02adae6d8b36f9b22054896'
+      RED_RUN_ID: '51938241606'
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify reviewed parent, source-only delta and toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE" =~ ^[0-9a-f]{40}$ && "$SOURCE_TREE" =~ ^[0-9a-f]{40}$ && "$RED_RUN_ID" =~ ^[0-9]+$ ]]
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-only "$SOURCE" HEAD | sort)" = "$(printf '%s\n' '.github/workflows/petro-ui-region-green.yml' 'app/src/main/java/ru/dikora/app/ui/screens/HomeRegionField.kt')"
+          test "$(git rev-parse "$SOURCE:app/src/main/java/ru/dikora/app/ui/screens/HomeRegionField.kt")" = 'ef94d9c09313b2f75507424916870e8c65738bea'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/HomeRegionField.kt)" = 'e945bc88e06894dd63720e3714bd6af5e356f9ae'
+          test "$(git rev-parse "$SOURCE:app/src/test/java/ru/dikora/app/ui/DalveterWelcomePremiumRootCaptureTest.kt")" = 'a3677895a4ff46fa411882d6a4337aae2167da89'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/DalveterWelcomePremiumRootCaptureTest.kt)" = 'a3677895a4ff46fa411882d6a4337aae2167da89'
+          test "$(git rev-parse "$SOURCE:.github/workflows/petro-ui-region-red.yml")" = '99b4cafdeed4ae940f3a8ee7e674531e4fb2d372'
+          test -z "$(git status --porcelain)"
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-ui-region-green" >> "$GITHUB_ENV"
+          echo 'UI_REGION_GREEN_SCOPE_OK exact RED test retained; source-only fix and workflow'
+      - name: Verify prior RED CI actually completed the intended checks
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # No write API, no repository secrets, no raw log content, no token output.
+          api="https://api.github.com/repos/$GITHUB_REPOSITORY/actions/runs/$RED_RUN_ID"
+          curl --fail --silent --show-error --max-time 30 --max-filesize 1000000 \
+            -H "Authorization: Bearer $GH_READ_TOKEN" -H 'Accept: application/vnd.github+json' \
+            -H 'X-GitHub-Api-Version: 2022-11-28' "$api" > "$RUNNER_TEMP/region-red-run.json"
+          curl --fail --silent --show-error --max-time 30 --max-filesize 1000000 \
+            -H "Authorization: Bearer $GH_READ_TOKEN" -H 'Accept: application/vnd.github+json' \
+            -H 'X-GitHub-Api-Version: 2022-11-28' "$api/jobs?filter=latest&per_page=100" > "$RUNNER_TEMP/region-red-jobs.json"
+          python3 - <<'PYCODE'
+          import os,json
+          from pathlib import Path
+          root=Path(os.environ['RUNNER_TEMP'])
+          r=json.loads((root/'region-red-run.json').read_text())
+          j=json.loads((root/'region-red-jobs.json').read_text())
+          assert r['id']==int(os.environ['RED_RUN_ID']) and r['head_sha']==os.environ['SOURCE']
+          assert r['status']=='completed' and r['conclusion']=='success' and r['run_attempt']==1
+          assert r['event']=='push' and r['head_branch']=='integration/petro-reconcile-20261226'
+          assert r['name']=='DALVETER UI Welcome region contrast RED' and r['path'].split('@',1)[0]=='.github/workflows/petro-ui-region-red.yml'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0]
+          assert job['name']=='verify' and job['conclusion']=='success'
+          steps={s['name']:s['conclusion'] for s in job['steps']}
+          for name in ('Verify reviewed parent and toolchain',
+                       'Run exact Welcome contrast regression, no native or packaging',
+                       'Require actual dark contrast RED and passing light control'):
+              assert steps.get(name)=='success', 'RED verification did not execute successfully'
+          print('UI_REGION_RED_RECEIPT_OK exact parent, successful RED workflow and all three required steps')
+          PYCODE
+      - name: Run exact Welcome contrast regression GREEN, no native or packaging
+        shell: bash
+        env:
+          DALVETER_PREVIEW_DIR: ${{ runner.temp }}/welcome-region-green-png
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          test ! -e "$DALVETER_PREVIEW_DIR"
+          mkdir -p "$DALVETER_PREVIEW_DIR"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle -I gradle/preview-screenshots.init.gradle
+            :app:testDebugUnitTest
+            --tests 'ru.dikora.app.ui.DalveterWelcomePremiumRootCaptureTest.welcomeRootPearlLight'
+            --tests 'ru.dikora.app.ui.DalveterWelcomePremiumRootCaptureTest.welcomeRootNatureDark')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/reconcile-dry.txt" 2>&1 || { echo "UI_REGION_GREEN_DRY_RUN_FAILED"; exit 1; }
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/reconcile-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*)[[:space:]]' "$RUNNER_TEMP/reconcile-dry.txt"; then exit 1; fi
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/reconcile-test.log" 2>&1 || rc=$?
+          echo "UI_REGION_GREEN_GRADLE_RC=$rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/reconcile-test.log" | tail -20 || true
+          test "$rc" -eq 0
+      - name: Require 2 of 2 original tests pass without skips or packaging
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PYCODE'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          cls='ru.dikora.app.ui.DalveterWelcomePremiumRootCaptureTest'
+          expected={(cls,'welcomeRootPearlLight'),(cls,'welcomeRootNatureDark')}
+          seen=set(); failures=[]; skips=0
+          for p in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              assert p.stat().st_size <= 4_000_000
+              for c in ET.parse(p).getroot().iter('testcase'):
+                  key=(c.get('classname'),c.get('name'))
+                  assert key in expected and key not in seen, 'unexpected or duplicate test: '+str(key)
+                  seen.add(key)
+                  f=c.find('failure')
+                  if f is None: f=c.find('error')
+                  if f is not None:
+                      failures.append((key,f.get('type','')))
+                  if c.find('skipped') is not None: skips+=1
+          print(f'UI_REGION_GREEN_TESTS executed={len(seen)} failed={len(failures)} skipped={skips}')
+          assert seen==expected and skips==0 and not failures, 'not the expected GREEN'
+          print('UI_REGION_GREEN_CONFIRMED dark contrast and light control 2/2 pass')
+          PYCODE
+      - name: Verify the two actual native Welcome screenshots
+        shell: bash
+        env:
+          DALVETER_PREVIEW_DIR: ${{ runner.temp }}/welcome-region-green-png
+        run: |
+          set -euo pipefail
+          python3 - <<'PYCODE'
+          import hashlib,os,struct
+          from pathlib import Path
+          root=Path(os.environ['DALVETER_PREVIEW_DIR'])
+          expected={'redesign-premium-welcome-root-light.png','redesign-premium-welcome-root-dark.png'}
+          entries=list(root.iterdir())
+          assert {p.name for p in entries}==expected and len(entries)==2
+          for p in sorted(entries):
+              assert p.is_file() and not p.is_symlink() and 1000 < p.stat().st_size <= 2000000
+              b=p.read_bytes()
+              assert b[:8]==b'\x89PNG\r\n\x1a\n' and b[12:16]==b'IHDR'
+              assert struct.unpack('>II',b[16:24])==(390,844)
+              print('UI_REGION_GREEN_PNG',p.name,len(b),hashlib.sha256(b).hexdigest())
+          PYCODE
+      - name: Keep only verified native Welcome PNGs
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dalveter-welcome-region-green-png
+          path: ${{ runner.temp }}/welcome-region-green-png/*.png
+          if-no-files-found: error
+          retention-days: 7
