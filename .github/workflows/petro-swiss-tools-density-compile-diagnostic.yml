@@ -1,0 +1,124 @@
+name: DALVETER Swiss Tools density compile diagnostic (no packages)
+on:
+  push:
+    branches: ['integration/petro-swiss-tools-density-red-20261226']
+    paths: ['.github/workflows/petro-swiss-tools-density-compile-diagnostic.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-swiss-tools-density-compile-diagnostic
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-swiss-tools-density-red-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '04dbd12072ea3391ebf093ff529557fff699ba6a' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[swiss-tools-density-compile-diagnostic]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: 04dbd12072ea3391ebf093ff529557fff699ba6a
+      SOURCE_TREE: 2c2b4dc0a38162d62adc19a258d23bbdd29ac30a
+      EXPANDED_TREE: 2c2b4dc0a38162d62adc19a258d23bbdd29ac30a
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify source scope and existing wrapper
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' .github/workflows/petro-swiss-tools-density-compile-diagnostic.yml)"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt)" = 873b4e8174a091a849ec6c403dc7fee93bd37f83
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/DikoraApp.kt)" = ed923d8a40be782bf6d6247f63b3b0563e18313f
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/Screens.kt)" = 88ea3dd394aa660f5dfd92e1aa0613c5d9481198
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DikoraDesignSystem.kt)" = c1bd993b6fc5f1740575291296791216c4b8e3d1
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/SwissToolsSingletonDensityUiTest.kt)" = 1f618a72756f820b2cf88df1271a1a601d03b51c
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-expanded.index"
+          git read-tree HEAD
+          git update-index --force-remove ".github/workflows/petro-swiss-tools-density-compile-diagnostic.yml"
+          test "$(git write-tree)" = "$EXPANDED_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-expanded.index"
+          test -z "$(git status --porcelain)"
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-swiss-tools-density-red" >> "$GITHUB_ENV"
+          echo 'SWISS_TOOLS_DENSITY_RED_SCOPE_OK exact unchanged application source and new actual screen test only'
+      - name: Repeat exact unchanged Tools tests to diagnose Kotlin compile
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain --continue
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest
+            --tests ru.dikora.app.ui.screens.SwissToolsSingletonDensityUiTest)
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/swiss-tools-density-red-dry.txt" 2>&1 || exit 1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/swiss-tools-density-red-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/swiss-tools-density-red-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/swiss-tools-density-red.log" 2>&1 || rc=$?
+          echo "SWISS_TOOLS_DENSITY_RED_GRADLE_RC=$rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/swiss-tools-density-red.log" | tail -20 || true
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/swiss-tools-density-red.rc"
+          test "$rc" = 1
+      - name: Require bounded actual compiler diagnostic, not native RED
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          test "$(cat "$RUNNER_TEMP/swiss-tools-density-red.rc")" = 1
+          python3 - <<'PY2'
+          import os,re
+          from pathlib import Path
+          log=Path(os.environ['RUNNER_TEMP'])/'swiss-tools-density-red.log'
+          assert log.is_file() and log.stat().st_size<=16_000_000
+          rows=log.read_text(errors='replace').splitlines()
+          assert any(line.strip()=='> Task :app:compileDebugUnitTestKotlin FAILED' for line in rows)
+          assert not list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml')), 'Unexpected actual test results, not compile-only diagnostic'
+          needle='/app/src/test/java/ru/dikora/app/ui/screens/SwissToolsSingletonDensityUiTest.kt:'
+          matched=[]
+          for line in rows:
+              if not line.startswith('e: ') or needle not in line: continue
+              rest=line.split(needle,1)[1]
+              m=re.fullmatch(r'([1-9][0-9]{0,3}):([1-9][0-9]{0,3})[ :]+(.{1,240})',rest)
+              if not m: continue
+              row,col,message=m.groups()
+              categories=['Unresolved reference','Argument type mismatch','Type mismatch','Cannot infer','None of the following','Overload resolution ambiguity','No value passed','Too many arguments','Cannot access','Conflicting overloads','Expecting','Not enough information','Named arguments']
+              category=next((x for x in categories if message.startswith(x)),'other')
+              # Only fixed safe synthetic test file and bounded compiler category. Symbols are
+              # Kotlin identifiers from this generated test, no path, URL, token or raw log.
+              symbol=''
+              if category=='Unresolved reference':
+                  q=re.fullmatch(r"Unresolved reference[: ]*['`]?([A-Za-z_][A-Za-z0-9_]{0,60})['`.]?",message)
+                  if q:symbol=q.group(1)
+              matched.append((int(row),int(col),category,symbol))
+          assert 1<=len(matched)<=20, 'No bounded new test diagnostic'
+          for row,col,category,symbol in matched:
+              print('SWISS_TOOLS_DENSITY_COMPILER_DIAG line='+str(row),'col='+str(col),'kind='+category,'symbol='+symbol)
+          print('SWISS_TOOLS_DENSITY_COMPILE_DIAGNOSTIC_ONLY count='+str(len(matched))+' native_red=0')
+          PY2
