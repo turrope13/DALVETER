@@ -41,7 +41,11 @@ import ru.dikora.app.DikoraApp
 import ru.dikora.app.data.LocalStore
 import ru.dikora.app.data.PreferenceWriteResult
 import ru.dikora.app.data.appearance.*
+import ru.dikora.app.ui.theme.DikoraAssetBitmapCache
 import ru.dikora.app.data.journal.JournalDatabase
+import ru.dikora.app.data.knowledge.AssetKnowledgeCatalogProvider
+import ru.dikora.app.data.knowledge.KnowledgeCatalogLoadResult
+import ru.dikora.app.data.knowledge.SharedPreferencesKnowledgeCatalogStorage
 import ru.dikora.app.data.planner.PlannerLoadResult
 import ru.dikora.app.data.planner.SharedPreferencesPlannerStorage
 
@@ -88,13 +92,22 @@ class DalveterPlannerJournalPremiumRootCaptureTest {
     @Test fun plannerJournalPremiumPearlLight() = render(false, "light")
     @Test fun plannerJournalPremiumNatureDark() = render(true, "dark")
 
-    private fun render(dark: Boolean, suffix: String) {
+    @Test fun taigaV2ActualPlannerJournal() = render(true, "01-taiga-dark", "taiga-v2")
+    @Test fun marbleV2ActualPlannerJournal() = render(false, "02-marble-light", "marble-v2")
+    @Test fun auroraV2ActualPlannerJournal() = render(true, "03-aurora-dark", "aurora-v2")
+    @Test fun graphiteV2ActualPlannerJournal() = render(true, "04-graphite-dark", "graphite-v2")
+    @Test fun woodV2ActualPlannerJournal() = render(true, "05-wood-dark", "wood-v2")
+    @Test fun lakeV2ActualPlannerJournal() = render(true, "06-lake-dark", "lake-v2")
+    @Test fun stoneV2ActualPlannerJournal() = render(true, "07-stone-dark", "stone-v2")
+
+    private fun render(dark: Boolean, suffix: String, styleV2: String? = null) {
         val context = compose.activity.applicationContext
         val store = LocalStore(context)
-        val appearance = AppearanceSettings(basePalette = if (dark) AppearanceBasePalette.NATURE else AppearanceBasePalette.PEARL,
+        val appearance = if (styleV2 != null) AppearanceCodec.decode("5|$styleV2|default|outline|frost|65|rounded|compact|inherit|system|flat") else AppearanceSettings(basePalette = if (dark) AppearanceBasePalette.NATURE else AppearanceBasePalette.PEARL,
             iconStyle = AppearanceIconStyle.ROUNDED, glassMode = AppearanceGlassMode.FROST, glassIntensity = 75,
             cardShape = AppearanceCardShape.ROUNDED, density = AppearanceDensity.COMPACT, motion = AppearanceMotion.OFF)
-        val expectedRaw = "4|${if (dark) "nature" else "pearl"}|default|rounded|frost|75|rounded|compact|inherit|off|flat"
+        val expectedRaw = if (styleV2 != null) "5|$styleV2|default|outline|frost|65|rounded|compact|inherit|system|flat" else "4|${if (dark) "nature" else "pearl"}|default|rounded|frost|75|rounded|compact|inherit|off|flat"
+        assertEquals(expectedRaw, AppearanceCodec.encode(appearance))
         val prefs = context.getSharedPreferences(AppearancePreferences.PREFERENCES_NAME, Context.MODE_PRIVATE)
         val key = AppearancePreferences.DOCUMENT_KEY
         val oldRaw = prefs.getString(key, null)
@@ -116,6 +129,12 @@ class DalveterPlannerJournalPremiumRootCaptureTest {
         val emptyNamespaces = listOf("dikora_planner", "dikora_planner_favorites", "dikora_planner_gear_prep",
             "dikora_planner_trip_links", "dikora_journal_preferences", "dikora_journal_gear", "dikora_gear", "dikora_place_visits")
         fun assertRawUnchanged() {
+            if (styleV2 != null) {
+                assertPrivateDocumentsAbsent(context, allowDefaultCommunity = false)
+                assertEmptyMedia(context)
+                if (context.getSharedPreferences("dikora_knowledge_catalog", Context.MODE_PRIVATE).contains("catalog_v1"))
+                    assertOnlyBundledCatalogueCache(context)
+            }
             assertTrue("Only synthetic guest with no region", store.homeRegionId == null &&
                 !local.contains("home_region_id_v1") && local.getString("home_region_id_v1", null) == null)
             assertFalse("No map consent", mapNetwork.getBoolean("enabled", false))
@@ -127,6 +146,8 @@ class DalveterPlannerJournalPremiumRootCaptureTest {
             for (name in emptyNamespaces) assertTrue("Only empty synthetic domain namespaces",
                 context.getSharedPreferences(name, Context.MODE_PRIVATE).all.isEmpty())
         }
+        if (styleV2 != null) assertFalse("No existing public catalogue cache",
+            context.getSharedPreferences("dikora_knowledge_catalog", Context.MODE_PRIVATE).contains("catalog_v1"))
         assertRawUnchanged()
         assertEmptyPlanner(context)
         // All stronger raw/privacy guards must pass before any fresh synthetic schema is created.
@@ -195,7 +216,7 @@ class DalveterPlannerJournalPremiumRootCaptureTest {
             await(hasText("Найдено: 0"), deadline).assertIsDisplayed()
             val summary = await(hasTestTag("planner-summary"), deadline).assertIsDisplayed()
             await(hasText("Мои путешествия"), deadline).assertIsDisplayed()
-            await(hasText("Планов: 0 · Текущие и ближайшие: 0"), deadline).assertIsDisplayed()
+            await(hasText("Планов: 0 · Текущие и ближайшие: 0"), deadline).let { if (styleV2 != null) it.performScrollTo() else it }.assertIsDisplayed()
             await(hasText("Планов пока нет"), deadline).assertExists()
             await(hasText("Создать план") and hasClickAction(), deadline).assertIsEnabled()
             compose.onNode(dock).assertDoesNotExist()
@@ -203,12 +224,17 @@ class DalveterPlannerJournalPremiumRootCaptureTest {
             assertReadyGuest()
             // No scroll before this capture; the actual Planner screen and its collapsed
             // summary must be visible in the ordinary initial viewport.
-            capture("redesign-premium-planner-root-first-$suffix")
+            if (styleV2 == null) capture("redesign-premium-planner-root-first-$suffix") else {
+                verifyV2Art("planner-v2-photo", "planner-v2-motif", "images/planner_hero.jpg", 640, deadline)
+                await(hasText("Мои путешествия"), deadline).assertIsDisplayed()
+                assertReadyGuest()
+                capture("v2-planner-$suffix")
+            }
             val disclosure = await(hasTestTag("planner-summary-toggle") and hasText("Подробнее"), deadline)
-                .assertIsDisplayed().assertIsEnabled().assertHeightIsAtLeast(48.dp)
+                .let { if (styleV2 != null) it.performScrollTo() else it }.assertIsDisplayed().assertIsEnabled().assertHeightIsAtLeast(48.dp)
             disclosure.performTouchInput { click(center) }
             await(hasTestTag("planner-summary-toggle") and hasText("Свернуть"), deadline).assertExists()
-            val m0 = await(hasTestTag("planner-summary-metric-0"), deadline).assertIsDisplayed().fetchSemanticsNode().boundsInRoot
+            val m0 = await(hasTestTag("planner-summary-metric-0"), deadline).let { if (styleV2 != null) it.performScrollTo() else it }.assertIsDisplayed().fetchSemanticsNode().boundsInRoot
             val m1 = await(hasTestTag("planner-summary-metric-1"), deadline).assertIsDisplayed().fetchSemanticsNode().boundsInRoot
             assertEquals(m0.width, m1.width, 1f); assertEquals(m0.height, m1.height, 1f); assertEquals(m0.top, m1.top, 1f)
             assertTrue(m0.right < m1.left)
@@ -217,7 +243,7 @@ class DalveterPlannerJournalPremiumRootCaptureTest {
             summary.assertIsDisplayed()
             assertReadyGuest()
             // This changes only the existing disclosure flag; no actual plan is saved or edited.
-            capture("redesign-premium-planner-root-summary-expanded-$suffix")
+            if (styleV2 == null) capture("redesign-premium-planner-root-summary-expanded-$suffix")
             backToOuting(hub, deadline)
 
             // Safe Diary route from the local Active hub (create=false, request=0).
@@ -240,26 +266,32 @@ class DalveterPlannerJournalPremiumRootCaptureTest {
             await(loadedFavorites, deadline).assertIsEnabled().assertIsNotSelected()
             await(outing, deadline).assertIsDisplayed().assertIsSelected()
             assertReadyGuest()
-            capture("redesign-premium-journal-root-history-first-$suffix")
+            if (styleV2 == null) capture("redesign-premium-journal-root-history-first-$suffix")
 
             // Analytics opens a real read-only Room snapshot, not an invented chart or
             // component crop. Wait for loaded zero count, not the initial empty placeholder.
             await(analyticsTab, deadline).assertIsDisplayed().assertIsEnabled().performTouchInput { click(center) }
             await(analyticsTab, deadline).assertIsSelected()
-            await(hasText("Статистика выездов"), deadline).assertIsDisplayed()
+            await(hasText("Статистика выездов"), deadline).let { if (styleV2 != null) it.performScrollTo() else it }.assertIsDisplayed()
             await(hasText("Локальная статистика по сохранённым записям"), deadline).assertIsDisplayed()
             await(SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading) and hasText("Выезды"), deadline).assertIsDisplayed()
-            await(hasText("Всего записей: 0"), deadline).assertIsDisplayed()
-            await(hasText("Завершено: 0"), deadline).assertIsDisplayed()
+            await(hasText("Всего записей: 0"), deadline).let { if (styleV2 != null) it.performScrollTo() else it }.assertIsDisplayed()
+            await(hasText("Завершено: 0"), deadline).let { if (styleV2 != null) it.performScrollTo() else it }.assertIsDisplayed()
             compose.onNodeWithText("Загружаем аналитику выездов…").assertDoesNotExist()
             await(outing, deadline).assertIsSelected()
             assertReadyGuest()
-            capture("redesign-premium-journal-root-analytics-first-$suffix")
+            if (styleV2 == null) capture("redesign-premium-journal-root-analytics-first-$suffix") else {
+                verifyV2Art("journal-v2-photo", "journal-v2-motif", "images/planner_hero.jpg", 640, deadline)
+                await(SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading) and hasText("Выезды"), deadline).assertIsDisplayed()
+                assertReadyGuest()
+                capture("v2-journal-$suffix")
+            }
             await(historyTab, deadline).assertIsEnabled().performTouchInput { click(center) }
             await(historyTab, deadline).assertIsSelected()
             await(hasText("Выезды, наблюдения и воспоминания"), deadline).assertIsDisplayed()
             backToOuting(hub, deadline)
             assertReadyGuest()
+            if (styleV2 != null) println("V2_MODULE_ROUTE_VERIFIED route=planner-journal suffix=$suffix")
         } catch (failure: Throwable) {
             primaryFailure = failure
             throw failure
@@ -579,6 +611,69 @@ class DalveterPlannerJournalPremiumRootCaptureTest {
         return compose.onNode(matcher)
     }
 
+    private fun assertPrivateDocumentsAbsent(context: Context, allowDefaultCommunity: Boolean) {
+        PRIVATE_DOCUMENTS.forEach { (namespace, key) ->
+            if (!(allowDefaultCommunity && namespace == "dikora_community")) {
+                assertFalse("Synthetic private document unexpectedly present",
+                    context.getSharedPreferences(namespace, Context.MODE_PRIVATE).contains(key))
+            }
+        }
+        // Dynamic place-visit keys are not enumerated or materialized; fail closed on a pre-existing store file.
+        assertFalse("No local place-visit document", File(context.applicationInfo.dataDir, "shared_prefs/dikora_place_visits.xml").exists())
+    }
+
+    private fun assertEmptyMedia(context: Context) {
+        listOf("gear_photos", "community_media", "journal_photos", "places/photos", "weather/photos").forEach { directory ->
+            val media = File(context.filesDir, directory)
+            assertTrue("No local photo files", !media.exists() || (media.isDirectory && media.list()?.isEmpty() == true))
+        }
+    }
+
+    private fun assertOnlyBundledCatalogueCache(context: Context) {
+        val bundled = AssetKnowledgeCatalogProvider(context).load().getOrThrow()
+        val cachePrefs = context.getSharedPreferences("dikora_knowledge_catalog", Context.MODE_PRIVATE)
+        assertEquals(setOf("catalog_v1"), cachePrefs.all.keys)
+        val cached = SharedPreferencesKnowledgeCatalogStorage(context).load()
+        assertTrue("Only app-bundled catalogue cache allowed", cached is KnowledgeCatalogLoadResult.Success)
+        assertTrue("No non-bundled catalogue content", bundled == (cached as KnowledgeCatalogLoadResult.Success).catalog)
+    }
+
+    private fun verifyV2Art(photoTag: String, motifTag: String, asset: String, edge: Int, deadline: Long) {
+        val photo = await(hasTestTag(photoTag), deadline).performScrollTo().assertIsDisplayed().assertHasNoClickAction()
+        // Several journal sections can have a motif; only the one next to this actual image is relevant.
+        val motif = if (motifTag == "journal-v2-motif")
+            compose.onAllNodesWithTag(motifTag, useUnmergedTree = true).onFirst()
+        else await(hasTestTag(motifTag), deadline)
+        motif.assertIsDisplayed().assertHasNoClickAction()
+        val p = photo.getUnclippedBoundsInRoot(); val m = motif.getUnclippedBoundsInRoot()
+        val pv=photo.getBoundsInRoot();val mv=motif.getBoundsInRoot()
+        assertEquals((p.right-p.left).value,(pv.right-pv.left).value,1f);assertEquals((p.bottom-p.top).value,(pv.bottom-pv.top).value,1f)
+        assertEquals((m.right-m.left).value,(mv.right-mv.left).value,1f);assertEquals((m.bottom-m.top).value,(mv.bottom-mv.top).value,1f)
+        assertTrue(p.right <= m.left || p.bottom <= m.top)
+        val cacheKey = DikoraAssetBitmapCache.key(asset, edge)
+        val remaining = TimeUnit.NANOSECONDS.toMillis(deadline - System.nanoTime()).coerceAtLeast(1L)
+        compose.waitUntil(remaining) { DikoraAssetBitmapCache.get(cacheKey) != null }
+        // Native root bitmap must contain a varied real image region, not a placeholder.
+        val bounds = photo.fetchSemanticsNode().boundsInWindow
+        compose.runOnIdle {
+            val view=compose.activity.window.decorView
+            val offset=IntArray(2);view.getLocationInWindow(offset)
+            val bitmap=Bitmap.createBitmap(view.width,view.height,Bitmap.Config.ARGB_8888)
+            try {
+                view.draw(Canvas(bitmap))
+                val colors=mutableSetOf<Int>()
+                for (u in listOf(.2f,.35f,.5f,.65f,.8f)) for (v in listOf(.2f,.35f,.5f,.65f,.8f)) {
+                    val x=(bounds.left+bounds.width*u-offset[0]).toInt()
+                    val y=(bounds.top+bounds.height*v-offset[1]).toInt()
+                    check(x in 0 until bitmap.width && y in 0 until bitmap.height)
+                    colors.add(bitmap.getPixel(x,y))
+                }
+                check(colors.size>=8) { "Actual root decorative image did not render varied pixels" }
+            } finally { bitmap.recycle() }
+        }
+        println("V2_MODULE_ART_READY tag=$photoTag")
+    }
+
     private fun capture(name: String) {
         check(name in CAPTURE_NAMES)
         val output = System.getProperty("dalveter.previewDir") ?: return
@@ -600,14 +695,35 @@ class DalveterPlannerJournalPremiumRootCaptureTest {
                 }
             } finally { bitmap.recycle() }
         }
+        if (name.startsWith("v2-")) println("V2_MODULE_CAPTURE_VERIFIED name=$name")
     }
 
     private companion object {
+        val PRIVATE_DOCUMENTS = listOf(
+            "dikora_planner" to "plans_v1",
+            "dikora_gear" to "snapshot_v1",
+            "dikora_gear" to "favorite_item_ids_v1",
+            "dikora_gear_maintenance" to "events_v1",
+            "dikora_weather" to "weather_v1",
+            "dalveter_met_city_pilot" to "weather_v1",
+            "dikora_safety" to "safety_v1",
+            "dikora_community" to "community_v1",
+            "dikora_ai" to "ai_snapshot_v1",
+            "dikora_planner_gear_prep" to "item_states_v1",
+            "dikora_planner_favorites" to "favorite_plan_ids_v1",
+            "dikora_planner_trip_links" to "trip_links_v1",
+            "dikora_journal_gear" to "outing_gear_v1",
+            "dikora_journal_preferences" to "favorite_outing_ids_v1",
+            "dikora_knowledge_personal" to "personal_v1",
+            "dikora_knowledge_collections" to "collections_v1",
+            "dikora_knowledge_search" to "queries_v1",
+            "dikora_knowledge_preferences" to "reader_text_scale_percent",
+        )
         val CAPTURE_NAMES = setOf(
             "redesign-premium-planner-root-first-light", "redesign-premium-planner-root-first-dark",
             "redesign-premium-planner-root-summary-expanded-light", "redesign-premium-planner-root-summary-expanded-dark",
             "redesign-premium-journal-root-history-first-light", "redesign-premium-journal-root-history-first-dark",
             "redesign-premium-journal-root-analytics-first-light", "redesign-premium-journal-root-analytics-first-dark",
-        )
+        ) + setOf("v2-planner-01-taiga-dark","v2-journal-01-taiga-dark","v2-planner-02-marble-light","v2-journal-02-marble-light","v2-planner-03-aurora-dark","v2-journal-03-aurora-dark","v2-planner-04-graphite-dark","v2-journal-04-graphite-dark","v2-planner-05-wood-dark","v2-journal-05-wood-dark","v2-planner-06-lake-dark","v2-journal-06-lake-dark","v2-planner-07-stone-dark","v2-journal-07-stone-dark")
     }
 }

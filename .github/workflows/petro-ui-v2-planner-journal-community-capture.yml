@@ -1,0 +1,323 @@
+name: DALVETER UI V2 actual Planner Journal Community visual captures
+on:
+  push:
+    branches: ['integration/petro-ui-v2-planner-journal-community-capture-20261226']
+    paths: ['.github/workflows/petro-ui-v2-planner-journal-community-capture.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-ui-v2-planner-journal-community-capture
+  cancel-in-progress: false
+jobs:
+  verify:
+    # DISABLED TEMPLATE: root must independently verify newest exact full CI receipt and approve the capture scope.
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-ui-v2-planner-journal-community-capture-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '29294f778a746641900856ae9f3682cfa2994a6a' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[ui-v2-planner-journal-community-capture]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    env:
+      SOURCE: 29294f778a746641900856ae9f3682cfa2994a6a
+      SOURCE_TREE: 623d5caedb2c0c819fd0553957bd5b0137cdf432
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact accepted source and capture-test-only scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD | LC_ALL=C sort)" = "$(printf 'A\t%s\nM\t%s\nM\t%s\n' '.github/workflows/petro-ui-v2-planner-journal-community-capture.yml' 'app/src/test/java/ru/dikora/app/ui/DalveterPlannerJournalPremiumRootCaptureTest.kt' 'app/src/test/java/ru/dikora/app/ui/DalveterPremiumModuleRootCaptureTest.kt')"
+          test "$(git rev-parse "$SOURCE:app/src/test/java/ru/dikora/app/ui/DalveterPlannerJournalPremiumRootCaptureTest.kt")" = '200ecb136fbf4d43690e209cf9c339b031a7a3bf'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/DalveterPlannerJournalPremiumRootCaptureTest.kt)" = 'ca51e5c7e588579de7f77eb7c9d2fe0facd671d7'
+          test "$(git rev-parse "$SOURCE:app/src/test/java/ru/dikora/app/ui/DalveterPremiumModuleRootCaptureTest.kt")" = '8fb99f3c17cfa4a66438b8fa2439549d8d7aea66'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/DalveterPremiumModuleRootCaptureTest.kt)" = 'd5e4d56b655299dfce28a4fe8e1babcbd6dc8c56'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/PlannerScreen.kt)" = '4e9b195da41ee9ce41c4aeefef8941bc00d53386'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/JournalScreen.kt)" = '654bff23e9dd7e368a89b54feacfd7febe4fa8db'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/CommunityScreen.kt)" = '7d2e27ac5bd650b2d652efec0ca6d927197c980d'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DalveterV2Presentation.kt)" = '3165257ba81548840a91f63362500e9aebfa1f7e'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/appearance/AppearanceSettings.kt)" = '52e7d4f6e043c60beff4af3eb95f7d97b91b49df'
+          test "$(git rev-parse HEAD:app/src/main/assets/images/planner_hero.jpg)" = 'f4ec57ed10ef588e275006e3e2bec59e1a2d0de6'
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/season_winter.webp)" = '980a091fd7af9ac67ee0b7ddda3b3e61e6a85a24'
+          printf '%s\n' 'a51431b9b4528db86f9d0b947eb034bec3927b481efea515dd4c8987c6042383  app/src/test/java/ru/dikora/app/ui/DalveterPlannerJournalPremiumRootCaptureTest.kt' '6749331be30c3892bd91e2e24ed95857c1964231c3c7e6cadc84ea074143cf76  app/src/test/java/ru/dikora/app/ui/DalveterPremiumModuleRootCaptureTest.kt' 'e707d663e94478e2e19b45978c5f6e4a3ad4b0d51f1ed91e5f881a2dd5c35b12  app/src/main/assets/images/planner_hero.jpg' 'b7e687e560651715f2e3488dda43da86588c612701a407914d5478cb7755758f  app/src/main/assets/images/dalveter/season_winter.webp' | sha256sum --check
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '%s\n' '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar' '658a02e1b10f5ef0e7fd2e8bd448eb071dd6a60e05e5bc457e16dedb8b5e71c5  gradle/verify-no-packaging.init.gradle' '7e950549af35ec53b15ab37f27ac51e8bf641e08c0c736a0e6d2640c9e83cff9  gradle/arena-tests.init.gradle' '1faa5c3a8e099059758e543d2a46e125293009296fea32b5ab092577045677de  gradle/preview-screenshots.init.gradle' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-v2-module-capture" >> "$GITHUB_ENV"
+          echo "DALVETER_PREVIEW_DIR=$RUNNER_TEMP/v2-module-native-png" >> "$GITHUB_ENV"
+          echo 'V2_MODULE_CAPTURE_SCOPE_OK exact accepted source and two capture test changes only'
+      - name: Require exact newest full CI and accepted Planner Journal Community lane receipts
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYCODE'
+          import json,os,urllib.request
+          receipts=[
+              (51954914066,160634942978,'9001562c6c46628387e710e46e3819c00a704294',
+               'integration/petro-v2-decoration-unified-20261226','.github/workflows/petro-v2-decoration-community-planner-journal-full.yml',
+               ('Verify source scope and existing wrapper','Run all JVM tests and Lint, native disabled, no APK/AAB',
+                'Verify full JVM evidence, exact known skip and Lint without packaging')),
+              (51953450328,160630273488,'1f3a0a571bcdd207a3d994eb937e38028c44bf63',
+               'integration/petro-v2-planner-journal-decoration-20261226','.github/workflows/petro-ui-planner-journal-v2-decoration-green.yml',
+               ('Verify exact RED parent, Planner Journal source and accepted shared helper scope',
+                'Run exact 21 Planner Journal decoration and original regression tests without packages',
+                'Require exact 21 passes, original controls and actual decorative pixels')),
+              (51953203593,160629504373,'8f2e440c9199eedd838f630525bacae5ed794f52',
+               'integration/petro-ui-v2-community-enrichment-20261226','.github/workflows/petro-ui-v2-community-enrichment-green.yml',
+               ('Verify exact RED parent, Community source and accepted shared helper scope',
+                'Run exact 21 Community decoration, existing privacy and shared motif checks without native AI or packages',
+                'Require exact 21 PASS, actual image pixels and independent motif bounds without export')),
+          ]
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+          opener=urllib.request.build_opener(NoRedirect())
+          def get(path):
+              # Exact fixed public-repo metadata endpoints only. No redirect may
+              # forward the short-lived read-only Authorization header.
+              import re
+              assert re.fullmatch(r'[0-9]+(?:/jobs\?filter=latest&per_page=100)?',path)
+              url='https://api.github.com/repos/turrope13/DALVETER/actions/runs/'+path
+              req=urllib.request.Request(url,
+                  headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with opener.open(req,timeout=30) as resp:
+                  assert resp.geturl()==url and resp.status==200
+                  data=resp.read(2_000_001)
+                  assert len(data)<=2_000_000
+                  return json.loads(data)
+          for run,job,head,branch,path,steps in receipts:
+              r=get(str(run));j=get(str(run)+'/jobs?filter=latest&per_page=100')
+              assert r['id']==run and r['head_sha']==head and r['head_branch']==branch and r['path'].split('@',1)[0]==path
+              assert r['status']=='completed' and r['conclusion']=='success' and r['run_attempt']==1
+              assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['event']=='push'
+              assert r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+              assert j['total_count']==1 and len(j['jobs'])==1
+              actual=j['jobs'][0]
+              assert actual['id']==job and actual['run_id']==run and actual['head_sha']==head and actual['name']=='verify'
+              assert actual['status']=='completed' and actual['conclusion']=='success'
+              seen={s['name']:(s['status'],s['conclusion']) for s in actual['steps']}
+              for step in ('Checkout exact SHA without retained credentials',)+steps:
+                  assert seen.get(step)==('completed','success')
+              print('V2_MODULE_PRIOR_RECEIPT_OK',run,job)
+          PYCODE
+      - name: Capture twenty-one actual native module screenshots in clean synthetic guest sandbox
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          test ! -e "$DALVETER_PREVIEW_DIR"
+          mkdir "$DALVETER_PREVIEW_DIR"
+          cat > "$RUNNER_TEMP/module-capture-output.gradle" <<'GROOVY'
+          import org.gradle.api.tasks.testing.Test
+          gradle.beforeProject { p ->
+              if (p.path == ':app') {
+                  p.tasks.withType(Test).configureEach { t ->
+                      if (t.name == 'testDebugUnitTest') t.reports.junitXml.outputPerTestCase = true
+                  }
+              }
+          }
+          GROOVY
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle -I gradle/preview-screenshots.init.gradle -I "$RUNNER_TEMP/module-capture-output.gradle"
+            :app:testDebugUnitTest
+            --tests 'ru.dikora.app.ui.DalveterPlannerJournalPremiumRootCaptureTest.taigaV2ActualPlannerJournal'
+            --tests 'ru.dikora.app.ui.DalveterPlannerJournalPremiumRootCaptureTest.marbleV2ActualPlannerJournal'
+            --tests 'ru.dikora.app.ui.DalveterPlannerJournalPremiumRootCaptureTest.auroraV2ActualPlannerJournal'
+            --tests 'ru.dikora.app.ui.DalveterPlannerJournalPremiumRootCaptureTest.graphiteV2ActualPlannerJournal'
+            --tests 'ru.dikora.app.ui.DalveterPlannerJournalPremiumRootCaptureTest.woodV2ActualPlannerJournal'
+            --tests 'ru.dikora.app.ui.DalveterPlannerJournalPremiumRootCaptureTest.lakeV2ActualPlannerJournal'
+            --tests 'ru.dikora.app.ui.DalveterPlannerJournalPremiumRootCaptureTest.stoneV2ActualPlannerJournal'
+            --tests 'ru.dikora.app.ui.DalveterPremiumModuleRootCaptureTest.taigaV2ActualCommunity'
+            --tests 'ru.dikora.app.ui.DalveterPremiumModuleRootCaptureTest.marbleV2ActualCommunity'
+            --tests 'ru.dikora.app.ui.DalveterPremiumModuleRootCaptureTest.auroraV2ActualCommunity'
+            --tests 'ru.dikora.app.ui.DalveterPremiumModuleRootCaptureTest.graphiteV2ActualCommunity'
+            --tests 'ru.dikora.app.ui.DalveterPremiumModuleRootCaptureTest.woodV2ActualCommunity'
+            --tests 'ru.dikora.app.ui.DalveterPremiumModuleRootCaptureTest.lakeV2ActualCommunity'
+            --tests 'ru.dikora.app.ui.DalveterPremiumModuleRootCaptureTest.stoneV2ActualCommunity')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/capture-dry.txt" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/capture-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*)[[:space:]]' "$RUNNER_TEMP/capture-dry.txt"; then exit 1; fi
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/capture-test.log" 2>&1 || rc=$?
+          echo "V2_MODULE_CAPTURE_GRADLE_RC=$rc"
+          test "$rc" -eq 0
+      - name: Require 14 exact successful geometry/privacy guarded native tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PYCODE'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          expected={
+              ('ru.dikora.app.ui.DalveterPlannerJournalPremiumRootCaptureTest','taigaV2ActualPlannerJournal'):('01-taiga-dark','planner-journal'),
+              ('ru.dikora.app.ui.DalveterPlannerJournalPremiumRootCaptureTest','marbleV2ActualPlannerJournal'):('02-marble-light','planner-journal'),
+              ('ru.dikora.app.ui.DalveterPlannerJournalPremiumRootCaptureTest','auroraV2ActualPlannerJournal'):('03-aurora-dark','planner-journal'),
+              ('ru.dikora.app.ui.DalveterPlannerJournalPremiumRootCaptureTest','graphiteV2ActualPlannerJournal'):('04-graphite-dark','planner-journal'),
+              ('ru.dikora.app.ui.DalveterPlannerJournalPremiumRootCaptureTest','woodV2ActualPlannerJournal'):('05-wood-dark','planner-journal'),
+              ('ru.dikora.app.ui.DalveterPlannerJournalPremiumRootCaptureTest','lakeV2ActualPlannerJournal'):('06-lake-dark','planner-journal'),
+              ('ru.dikora.app.ui.DalveterPlannerJournalPremiumRootCaptureTest','stoneV2ActualPlannerJournal'):('07-stone-dark','planner-journal'),
+              ('ru.dikora.app.ui.DalveterPremiumModuleRootCaptureTest','taigaV2ActualCommunity'):('01-taiga-dark','community'),
+              ('ru.dikora.app.ui.DalveterPremiumModuleRootCaptureTest','marbleV2ActualCommunity'):('02-marble-light','community'),
+              ('ru.dikora.app.ui.DalveterPremiumModuleRootCaptureTest','auroraV2ActualCommunity'):('03-aurora-dark','community'),
+              ('ru.dikora.app.ui.DalveterPremiumModuleRootCaptureTest','graphiteV2ActualCommunity'):('04-graphite-dark','community'),
+              ('ru.dikora.app.ui.DalveterPremiumModuleRootCaptureTest','woodV2ActualCommunity'):('05-wood-dark','community'),
+              ('ru.dikora.app.ui.DalveterPremiumModuleRootCaptureTest','lakeV2ActualCommunity'):('06-lake-dark','community'),
+              ('ru.dikora.app.ui.DalveterPremiumModuleRootCaptureTest','stoneV2ActualCommunity'):('07-stone-dark','community'),
+          }
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert len(files)==2
+          seen=set()
+          for f in files:
+              assert f.is_file() and not f.is_symlink() and f.stat().st_size<=4_000_000
+              root=ET.parse(f).getroot()
+              cases=list(root.iter('testcase'))
+              assert len(cases)==7
+              for c in cases:
+                  key=(c.get('classname'),c.get('name'))
+                  assert key in expected and key not in seen
+                  seen.add(key)
+                  assert all(c.find(x) is None for x in ('failure','error','skipped'))
+                  suffix,route=expected[key]
+                  rows=[line for out in c.findall('system-out') for line in (out.text or '').splitlines()]
+                  assert rows.count(f'V2_MODULE_ROUTE_VERIFIED route={route} suffix={suffix}')==1
+                  shots=['planner','journal'] if route=='planner-journal' else ['community']
+                  for shot in shots:
+                      assert rows.count(f'V2_MODULE_CAPTURE_VERIFIED name=v2-{shot}-{suffix}')==1
+                  assert sum(x.startswith('V2_MODULE_CAPTURE_VERIFIED ') for x in rows)==len(shots)
+                  tags=['planner-v2-photo','journal-v2-photo'] if route=='planner-journal' else ['community-v2-overview-art']
+                  for tag in tags: assert rows.count('V2_MODULE_ART_READY tag='+tag)==1
+                  assert sum(x.startswith('V2_MODULE_ART_READY ') for x in rows)==len(tags)
+                  print('V2_MODULE_CAPTURE_CASE_OK',key[1])
+          assert seen==set(expected) and len(seen)==14
+          print('V2_MODULE_CAPTURE_TESTS executed=14 passed=14 failed=0 skipped=0; exactly 21 actual native frames')
+          PYCODE
+      - name: Verify only twenty-one original screenshot PNGs, CRC, metadata, pixels and dimensions; create digest manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PYCODE'
+          import os, hashlib, struct, zlib
+          from pathlib import Path
+          d=Path(os.environ['DALVETER_PREVIEW_DIR'])
+          assert d.is_dir() and not d.is_symlink()
+          import json,re
+          suffixes=('01-taiga-dark','02-marble-light','03-aurora-dark','04-graphite-dark','05-wood-dark','06-lake-dark','07-stone-dark')
+          expected={f'v2-{route}-{suffix}.png' for route in ('planner','journal','community') for suffix in suffixes}
+          entries=list(d.iterdir())
+          assert {p.name for p in entries}==expected and all(p.is_file() and not p.is_symlink() for p in entries)
+          file_hashes=set(); pixel_hashes=set(); sampled_fingerprints=[]; manifest=[]
+          def paeth(a,b,c):
+              p=a+b-c; pa,pb,pc=abs(p-a),abs(p-b),abs(p-c)
+              return a if pa<=pb and pa<=pc else b if pb<=pc else c
+          for file in sorted(entries):
+              b=file.read_bytes()
+              assert 1000<len(b)<8_000_000 and b[:8]==b'\x89PNG\r\n\x1a\n'
+              pos=8; chunks=[]; seen_chunks=set(); header=None; ended=False; data_closed=False
+              while pos+12<=len(b):
+                  n,k=struct.unpack('>I4s',b[pos:pos+8])
+                  assert pos+12+n<=len(b)
+                  c=b[pos+8:pos+8+n]
+                  assert zlib.crc32(k+c)&0xffffffff==int.from_bytes(b[pos+8+n:pos+12+n],'big')
+                  # Native Android screenshots previously verified use exactly these
+                  # harmless colour metadata chunks. Reject arbitrary text/EXIF/ICC and trailing bytes.
+                  assert k in {b'IHDR',b'IDAT',b'IEND',b'sRGB',b'sBIT'}
+                  if k!=b'IDAT': assert k not in seen_chunks
+                  if k==b'IHDR':
+                      assert pos==8 and n==13
+                      header=struct.unpack('>IIBBBBB',c)
+                      assert header[:3]==(390,844,8) and header[3] in (2,6) and header[4:]==(0,0,0)
+                  elif k==b'IDAT':
+                      assert header and not data_closed
+                      chunks.append(c)
+                  elif k==b'IEND':
+                      assert n==0 and chunks
+                      ended=True
+                  else:
+                      assert header and not chunks
+                      if k==b'sRGB': assert n==1 and c[0] in range(4)
+                      if k==b'sBIT': assert n==(3 if header[3]==2 else 4) and all(1<=x<=8 for x in c)
+                  if chunks and k!=b'IDAT': data_closed=True
+                  seen_chunks.add(k)
+                  pos+=n+12
+                  if ended: break
+              assert ended and pos==len(b) and header and chunks
+              w,h,_,color,*_=header
+              channels=3 if color==2 else 4;stride=w*channels
+              size=(stride+1)*h
+              z=zlib.decompressobj()
+              raw=z.decompress(b''.join(chunks),size+1)
+              assert len(raw)==size and z.eof and not z.unconsumed_tail and not z.unused_data
+              prev=bytearray(stride);seen_colors=set();pixel_bytes=hashlib.sha256();sample=[]
+              for y in range(h):
+                  row=bytearray(raw[y*(stride+1)+1:(y+1)*(stride+1)]);mode=raw[y*(stride+1)]
+                  assert mode<=4
+                  for x in range(stride):
+                      a=row[x-channels] if x>=channels else 0;bb=prev[x];cc=prev[x-channels] if x>=channels else 0
+                      v=a if mode==1 else bb if mode==2 else (a+bb)//2 if mode==3 else paeth(a,bb,cc) if mode==4 else 0
+                      row[x]=(row[x]+v)&255
+                  # Normalize RGBA/RGB to actual RGB content for duplicate checks.
+                  rgb=bytes(row) if channels==3 else bytes(v for j,v in enumerate(row) if j%4!=3)
+                  pixel_bytes.update(rgb)
+                  if y%7==0:
+                      for x in range(0,len(rgb),3*7):
+                          v=tuple(rgb[x:x+3]);seen_colors.add(v);sample.append(v)
+                  prev=row
+              assert len(seen_colors)>=24,'blank or near-blank native screenshot'
+              digest=hashlib.sha256(b).hexdigest();pixels=pixel_bytes.hexdigest()
+              assert digest not in file_hashes and pixels not in pixel_hashes,'duplicate screenshot'
+              file_hashes.add(digest);pixel_hashes.add(pixels);sampled_fingerprints.append(sample)
+              manifest.append({'file':file.name,'width':w,'height':h,'bytes':len(b),'sha256':digest,'rgb_sha256':pixels})
+              print('V2_MODULE_PNG_OK',file.name,w,h,digest,pixels)
+          # More than encoded byte differences: every pair must render distinct colour content.
+          for i,a in enumerate(sampled_fingerprints):
+              for b in sampled_fingerprints[i+1:]:
+                  assert len(a)==len(b) and sum(x!=y for x,y in zip(a,b))>=24,'near-duplicate visual rendering'
+          assert len(file_hashes)==len(pixel_hashes)==21
+          document={'source':'29294f778a746641900856ae9f3682cfa2994a6a','source_tree':'623d5caedb2c0c819fd0553957bd5b0137cdf432',
+              'full_ci':{'head':'9001562c6c46628387e710e46e3819c00a704294','run':51954914066,'job':160634942978},
+              'capture_commit':os.environ['GITHUB_SHA'],'capture_run':os.environ['GITHUB_RUN_ID'],
+              'kind':'actual native Robolectric test rendering, synthetic empty guest, not physical Android device',
+              'frames':manifest}
+          target=d/'capture-manifest.json'
+          with target.open('x',encoding='utf-8') as handle: json.dump(document,handle,ensure_ascii=True,sort_keys=True,indent=2)
+          print('V2_MODULE_NATIVE_CAPTURE_COUNT=21 synthetic Robolectric; no physical-device claim')
+          PYCODE
+      - name: Upload only twenty-one verified synthetic native screenshots and digest manifest
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dalveter-v2-module-native-screenshots
+          path: |
+            ${{ runner.temp }}/v2-module-native-png/*.png
+            ${{ runner.temp }}/v2-module-native-png/capture-manifest.json
+          if-no-files-found: error
+          retention-days: 7

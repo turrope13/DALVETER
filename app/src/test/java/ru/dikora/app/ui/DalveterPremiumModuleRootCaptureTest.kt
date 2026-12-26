@@ -41,6 +41,7 @@ import ru.dikora.app.DikoraApp
 import ru.dikora.app.data.LocalStore
 import ru.dikora.app.data.PreferenceWriteResult
 import ru.dikora.app.data.appearance.*
+import ru.dikora.app.ui.theme.DikoraAssetBitmapCache
 import ru.dikora.app.data.community.CommunityLoadResult
 import ru.dikora.app.data.community.CommunityProfileVisibility
 import ru.dikora.app.data.community.CommunitySettings
@@ -99,14 +100,24 @@ class DalveterPremiumModuleRootCaptureTest {
     @Test fun communityRootPearlLight() = render(Module.COMMUNITY, false, "redesign-root-community-premium-light")
     @Test fun communityRootNatureDark() = render(Module.COMMUNITY, true, "redesign-root-community-premium-dark")
 
+    @Test fun taigaV2ActualCommunity() = render(Module.COMMUNITY, true, "v2-community-01-taiga-dark", "taiga-v2")
+    @Test fun marbleV2ActualCommunity() = render(Module.COMMUNITY, false, "v2-community-02-marble-light", "marble-v2")
+    @Test fun auroraV2ActualCommunity() = render(Module.COMMUNITY, true, "v2-community-03-aurora-dark", "aurora-v2")
+    @Test fun graphiteV2ActualCommunity() = render(Module.COMMUNITY, true, "v2-community-04-graphite-dark", "graphite-v2")
+    @Test fun woodV2ActualCommunity() = render(Module.COMMUNITY, true, "v2-community-05-wood-dark", "wood-v2")
+    @Test fun lakeV2ActualCommunity() = render(Module.COMMUNITY, true, "v2-community-06-lake-dark", "lake-v2")
+    @Test fun stoneV2ActualCommunity() = render(Module.COMMUNITY, true, "v2-community-07-stone-dark", "stone-v2")
+
     private enum class Module { GEAR, KNOWLEDGE, COMMUNITY }
 
-    private fun render(module: Module, dark: Boolean, name: String) {
-        val desired = AppearanceSettings(basePalette = if (dark) AppearanceBasePalette.NATURE else AppearanceBasePalette.PEARL,
+    private fun render(module: Module, dark: Boolean, name: String, styleV2: String? = null) {
+        val desired = if (styleV2 != null) AppearanceCodec.decode("5|$styleV2|default|outline|frost|65|rounded|compact|inherit|system|flat") else AppearanceSettings(basePalette = if (dark) AppearanceBasePalette.NATURE else AppearanceBasePalette.PEARL,
             iconStyle = AppearanceIconStyle.ROUNDED, glassMode = AppearanceGlassMode.FROST,
             glassIntensity = 75, cardShape = AppearanceCardShape.ROUNDED,
             density = AppearanceDensity.COMPACT, motion = AppearanceMotion.OFF)
-        val expectedRaw = "4|${if (dark) "nature" else "pearl"}|default|rounded|frost|75|rounded|compact|inherit|off|flat"
+        val expectedRaw = if (styleV2 != null) "5|$styleV2|default|outline|frost|65|rounded|compact|inherit|system|flat" else "4|${if (dark) "nature" else "pearl"}|default|rounded|frost|75|rounded|compact|inherit|off|flat"
+        assertEquals(expectedRaw, AppearanceCodec.encode(desired))
+        check(styleV2 == null || module == Module.COMMUNITY)
         val context = compose.activity.applicationContext
         val store = LocalStore(context)
         val appearancePrefs = context.getSharedPreferences(AppearancePreferences.PREFERENCES_NAME, Context.MODE_PRIVATE)
@@ -249,6 +260,10 @@ class DalveterPremiumModuleRootCaptureTest {
                 Module.COMMUNITY -> {
                     openHomeAction("home-cta-community", deadline)
                     verifyCommunity(context, deadline)
+                    if (styleV2 != null) {
+                        verifyV2Art("community-v2-overview-art", "community-v2-overview-motif", "images/dalveter/season_winter.webp", 128, deadline)
+                        await(hasText("Мастерская материалов"), deadline).assertIsDisplayed()
+                    }
                 }
             }
             // No in-module scroll or action after navigation: actual first viewport only.
@@ -266,6 +281,7 @@ class DalveterPremiumModuleRootCaptureTest {
             assertSafeCaptureState(allowAbsent = false)
             if (module == Module.COMMUNITY) {
                 assertTrue("Only unchanged initialized guest document", emptyGuestDocument != null && communityPrefs.getString("community_v1", null) == emptyGuestDocument)
+                if (styleV2 != null) println("V2_MODULE_ROUTE_VERIFIED route=community suffix="+name.removePrefix("v2-community-"))
             }
         } catch (failure: Throwable) {
             primaryFailure = failure
@@ -675,6 +691,42 @@ class DalveterPremiumModuleRootCaptureTest {
         assertEquals("$label clipped height", (full.bottom - full.top).value, (visible.bottom - visible.top).value, 1f)
     }
 
+    private fun verifyV2Art(photoTag: String, motifTag: String, asset: String, edge: Int, deadline: Long) {
+        val photo = await(hasTestTag(photoTag), deadline).performScrollTo().assertIsDisplayed().assertHasNoClickAction()
+        // Several journal sections can have a motif; only the one next to this actual image is relevant.
+        val motif = if (motifTag == "journal-v2-motif")
+            compose.onAllNodesWithTag(motifTag, useUnmergedTree = true).onFirst()
+        else await(hasTestTag(motifTag), deadline)
+        motif.assertIsDisplayed().assertHasNoClickAction()
+        val p = photo.getUnclippedBoundsInRoot(); val m = motif.getUnclippedBoundsInRoot()
+        val pv=photo.getBoundsInRoot();val mv=motif.getBoundsInRoot()
+        assertEquals((p.right-p.left).value,(pv.right-pv.left).value,1f);assertEquals((p.bottom-p.top).value,(pv.bottom-pv.top).value,1f)
+        assertEquals((m.right-m.left).value,(mv.right-mv.left).value,1f);assertEquals((m.bottom-m.top).value,(mv.bottom-mv.top).value,1f)
+        assertTrue(p.right <= m.left || p.bottom <= m.top)
+        val cacheKey = DikoraAssetBitmapCache.key(asset, edge)
+        val remaining = TimeUnit.NANOSECONDS.toMillis(deadline - System.nanoTime()).coerceAtLeast(1L)
+        compose.waitUntil(remaining) { DikoraAssetBitmapCache.get(cacheKey) != null }
+        // Native root bitmap must contain a varied real image region, not a placeholder.
+        val bounds = photo.fetchSemanticsNode().boundsInWindow
+        compose.runOnIdle {
+            val view=compose.activity.window.decorView
+            val offset=IntArray(2);view.getLocationInWindow(offset)
+            val bitmap=Bitmap.createBitmap(view.width,view.height,Bitmap.Config.ARGB_8888)
+            try {
+                view.draw(Canvas(bitmap))
+                val colors=mutableSetOf<Int>()
+                for (u in listOf(.2f,.35f,.5f,.65f,.8f)) for (v in listOf(.2f,.35f,.5f,.65f,.8f)) {
+                    val x=(bounds.left+bounds.width*u-offset[0]).toInt()
+                    val y=(bounds.top+bounds.height*v-offset[1]).toInt()
+                    check(x in 0 until bitmap.width && y in 0 until bitmap.height)
+                    colors.add(bitmap.getPixel(x,y))
+                }
+                check(colors.size>=8) { "Actual root decorative image did not render varied pixels" }
+            } finally { bitmap.recycle() }
+        }
+        println("V2_MODULE_ART_READY tag=$photoTag")
+    }
+
     private fun capture(name: String) {
         check(name in CAPTURE_NAMES)
         val output = System.getProperty("dalveter.previewDir") ?: return
@@ -696,6 +748,7 @@ class DalveterPremiumModuleRootCaptureTest {
                 }
             } finally { bitmap.recycle() }
         }
+        if (name.startsWith("v2-")) println("V2_MODULE_CAPTURE_VERIFIED name=$name")
     }
 
     private companion object {
@@ -721,6 +774,6 @@ class DalveterPremiumModuleRootCaptureTest {
         )
         val CAPTURE_NAMES = setOf("redesign-root-gear-premium-light", "redesign-root-gear-premium-dark",
             "redesign-root-knowledge-premium-light", "redesign-root-knowledge-premium-dark",
-            "redesign-root-community-premium-light", "redesign-root-community-premium-dark")
+            "redesign-root-community-premium-light", "redesign-root-community-premium-dark") + setOf("v2-community-01-taiga-dark","v2-community-02-marble-light","v2-community-03-aurora-dark","v2-community-04-graphite-dark","v2-community-05-wood-dark","v2-community-06-lake-dark","v2-community-07-stone-dark")
     }
 }
