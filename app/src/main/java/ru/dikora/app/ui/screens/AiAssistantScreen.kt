@@ -392,38 +392,18 @@ fun AiAssistantScreen(
             } else {
                 "Личные данные выключены · доступен справочник"
             }
-            Surface(
-                Modifier.fillMaxWidth().padding(horizontal = DikoraTokens.pageGutterCompact, vertical = 2.dp),
-                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
-                shape = DikoraTokens.cardRadius
-            ) {
-                Row(
-                    Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    Text(
-                        privacySummary,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.weight(1f),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                    val modeLabel = when (pref?.providerMode) {
-                        ru.dikora.app.data.ai.AiProviderMode.ONLY_LOCAL -> "На телефоне"
-                        ru.dikora.app.data.ai.AiProviderMode.ONLY_CLOUD -> "Облако"
-                        ru.dikora.app.data.ai.AiProviderMode.DISABLED -> "Выключен"
-                        else -> "Авто (Core 3.0)"
-                    }
-                    TextButton(onClick = { showAiSettings = true }) {
-                        Text(modeLabel, style = MaterialTheme.typography.labelSmall)
-                    }
-                    TextButton(onClick = { showPrivacy = true }) {
-                        Text("Доступ", style = MaterialTheme.typography.labelSmall)
-                    }
-                }
+            val modeLabel = when (pref?.providerMode) {
+                ru.dikora.app.data.ai.AiProviderMode.ONLY_LOCAL -> "На телефоне"
+                ru.dikora.app.data.ai.AiProviderMode.ONLY_CLOUD -> "Облако"
+                ru.dikora.app.data.ai.AiProviderMode.DISABLED -> "Выключен"
+                else -> "Авто (Core 3.0)"
             }
+            AiPrivacyStatusCard(
+                privacySummary = privacySummary,
+                modeLabel = modeLabel,
+                onProvider = { showAiSettings = true },
+                onAccess = { showPrivacy = true }
+            )
             if (!processing && messageCount == 0) {
                 AiNotice("Справка работает без сети и модели. Ответы модели могут содержать ошибки.")
             }
@@ -1351,6 +1331,51 @@ private fun ActionDraftCard(
                     Button(onClick = onApply) {
                         Text("Применить в приложение", style = MaterialTheme.typography.labelMedium)
                     }
+                }
+            }
+        }
+    }
+}
+
+/** Presentation-only status: longer access labels wrap without shrinking either action. */
+@Composable
+internal fun AiPrivacyStatusCard(
+    privacySummary: String,
+    modeLabel: String,
+    onProvider: () -> Unit,
+    onAccess: () -> Unit
+) {
+    Surface(
+        Modifier.fillMaxWidth().padding(horizontal = DikoraTokens.pageGutterCompact, vertical = 2.dp),
+        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
+        shape = DikoraTokens.cardRadius
+    ) {
+        Column(
+            Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+            verticalArrangement = Arrangement.spacedBy(2.dp)
+        ) {
+            Text(
+                privacySummary,
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.fillMaxWidth().dvTestTag("dv_ai_privacy_summary")
+            )
+            Row(
+                Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                TextButton(
+                    onClick = onProvider,
+                    modifier = Modifier.weight(1f).heightIn(min = 48.dp).dvTestTag("dv_ai_provider")
+                ) {
+                    Text(modeLabel, style = MaterialTheme.typography.labelSmall)
+                }
+                TextButton(
+                    onClick = onAccess,
+                    modifier = Modifier.weight(1f).heightIn(min = 48.dp).dvTestTag("dv_ai_access")
+                ) {
+                    Text("Доступ", style = MaterialTheme.typography.labelSmall)
                 }
             }
         }
