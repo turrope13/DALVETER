@@ -812,6 +812,7 @@ private fun AppearanceBaseOption(
                 AppearanceBasePalette.WOOD_V2 -> "Орех, древесные слои и шалфей"
                 AppearanceBasePalette.LAKE_V2 -> "Глубокая вода и бирюза"
                 AppearanceBasePalette.STONE_V2 -> "Слоистый камень и тёплый приглушённый акцент"
+                AppearanceBasePalette.SWISS -> "Швейцарская бело-красная основа"
             }, style = MaterialTheme.typography.bodySmall, color = foreground)
         }
         RadioButton(selected = selected, onClick = null, enabled = enabled)
@@ -833,6 +834,7 @@ private fun appearanceBaseTitle(base: AppearanceBasePalette): String = when (bas
     AppearanceBasePalette.WOOD_V2 -> "Дерево V2"
     AppearanceBasePalette.LAKE_V2 -> "Озеро V2"
     AppearanceBasePalette.STONE_V2 -> "Горный камень V2"
+    AppearanceBasePalette.SWISS -> "Swiss"
 }
 
 @Composable

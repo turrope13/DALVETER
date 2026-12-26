@@ -163,7 +163,8 @@ class AppearanceCodecTest {
                                                 assertEquals(raw, AppearanceCodec.encode(AppearanceCodec.decode(raw)))
                                                 cases++
                                             }
-        assertEquals(69_120, cases)
+        // The original 69,120 combinations are retained; Swiss adds 11,520.
+        assertEquals(80_640, cases)
         val longest = "4|neutral|#FFFFFF|rounded|frost|100|rounded|comfortable|#FFFFFF|reduced|relief"
         val value = AppearanceSettings("#FFFFFF", AppearanceIconStyle.ROUNDED, AppearanceBasePalette.NEUTRAL,
             AppearanceGlassMode.FROST, 100, AppearanceCardShape.ROUNDED, AppearanceDensity.COMFORTABLE,

@@ -444,6 +444,38 @@ internal val WoodDarkColors = VioletDarkColors.copy(
     surfaceTint = Color(0xFFEDD1B6)
 )
 
+// Owner-approved Swiss reference: white, ink black and red. The base Material
+// primary is darkened slightly for controls on tinted surfaces; the dedicated
+// Swiss presentation uses the reference red for large marks and AA action red.
+internal val SwissLightColors = LightColors.copy(
+    primary = Color(0xFFA00A14), onPrimary = Color.White,
+    primaryContainer = Color(0xFFFFECEC), onPrimaryContainer = Color(0xFF201113),
+    background = Color.White, onBackground = Color(0xFF101112),
+    surface = Color.White, onSurface = Color(0xFF101112),
+    surfaceVariant = Color(0xFFF3F4F4), onSurfaceVariant = Color(0xFF62666A),
+    outline = Color(0xFF75787B), outlineVariant = Color(0xFF76787A),
+    surfaceContainerLowest = Color.White, surfaceContainerLow = Color(0xFFFCFCFC),
+    surfaceContainer = Color(0xFFF6F6F6), surfaceContainerHigh = Color(0xFFF0F1F1),
+    surfaceContainerHighest = Color(0xFFE9EAEA), surfaceDim = Color(0xFFE9EAEA),
+    surfaceBright = Color.White, inverseSurface = Color(0xFF202123),
+    inverseOnSurface = Color(0xFFF6F6F6), inversePrimary = Color(0xFFFF9A9F),
+    surfaceTint = Color(0xFFA00A14)
+)
+internal val SwissDarkColors = DarkColors.copy(
+    primary = Color(0xFFFFB8BD), onPrimary = Color(0xFF241012),
+    primaryContainer = Color(0xFF45282C), onPrimaryContainer = Color(0xFFFFE6E7),
+    background = Color(0xFF101112), onBackground = Color(0xFFF8F8F8),
+    surface = Color(0xFF171819), onSurface = Color(0xFFF8F8F8),
+    surfaceVariant = Color(0xFF252628), onSurfaceVariant = Color(0xFFC6C8CA),
+    outline = Color(0xFF9B9EA1), outlineVariant = Color(0xFF96999C),
+    surfaceContainerLowest = Color(0xFF101112), surfaceContainerLow = Color(0xFF151617),
+    surfaceContainer = Color(0xFF1F2022), surfaceContainerHigh = Color(0xFF262729),
+    surfaceContainerHighest = Color(0xFF2E3032), surfaceDim = Color(0xFF101112),
+    surfaceBright = Color(0xFF2E3032), inverseSurface = Color(0xFFF2F2F2),
+    inverseOnSurface = Color(0xFF1E2022), inversePrimary = Color(0xFFA00A14),
+    surfaceTint = Color(0xFFFFB8BD)
+)
+
 object DikoraFontFamily {
     val Heading: FontFamily = variableFontFamily(
         R.font.manrope, FontWeight.Normal, FontWeight.Medium, FontWeight.SemiBold, FontWeight.Bold
@@ -560,6 +592,7 @@ internal fun resolveDalveterAppearanceScheme(
         ru.dikora.app.data.appearance.AppearanceBasePalette.WOOD_V2 -> if (darkTheme) WoodV2DarkColors else WoodV2LightColors
         ru.dikora.app.data.appearance.AppearanceBasePalette.LAKE_V2 -> if (darkTheme) LakeV2DarkColors else LakeV2LightColors
         ru.dikora.app.data.appearance.AppearanceBasePalette.STONE_V2 -> if (darkTheme) StoneV2DarkColors else StoneV2LightColors
+        ru.dikora.app.data.appearance.AppearanceBasePalette.SWISS -> if (darkTheme) SwissDarkColors else SwissLightColors
     }
     return appearanceColorScheme(base, appearance.accentHex, darkTheme)
 }
@@ -581,6 +614,9 @@ internal fun DikoraAppearanceTheme(
     androidx.compose.runtime.CompositionLocalProvider(
         LocalAppearanceIconStyle provides appearance.iconStyle,
         LocalDalveterAppearanceSettings provides appearance,
+        LocalDalveterVisualGrammar provides
+            if (appearance.basePalette == ru.dikora.app.data.appearance.AppearanceBasePalette.SWISS)
+                DalveterVisualGrammar.SWISS else LocalDalveterVisualGrammar.current,
     ) {
         MaterialTheme(colorScheme = scheme, typography = DalveterTypography, shapes = DikoraShapes, content = content)
     }
@@ -594,6 +630,7 @@ internal fun DikoraAppearanceTheme(
 fun DikoraLegacyMapTheme(darkTheme: Boolean, content: @Composable () -> Unit) {
     androidx.compose.runtime.CompositionLocalProvider(
         LocalDalveterAppearanceSettings provides ru.dikora.app.data.appearance.AppearanceSettings(),
+        LocalDalveterVisualGrammar provides DalveterVisualGrammar.LEGACY,
     ) {
         MaterialTheme(
             colorScheme = if (darkTheme) LegacyMapDarkColors else LegacyMapLightColors,

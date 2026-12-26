@@ -4,7 +4,8 @@ package ru.dikora.app.data.appearance
 enum class AppearanceIconStyle { OUTLINE, ROUNDED }
 enum class AppearanceBasePalette {
     NEUTRAL, VIOLET, PEARL, NATURE, TAIGA, MARBLE, WOOD,
-    TAIGA_V2, MARBLE_V2, AURORA_V2, GRAPHITE_V2, WOOD_V2, LAKE_V2, STONE_V2
+    TAIGA_V2, MARBLE_V2, AURORA_V2, GRAPHITE_V2, WOOD_V2, LAKE_V2, STONE_V2,
+    SWISS
 }
 /** FLAT retains existing vector artwork; RELIEF is optional decorative Home badge art only. */
 enum class AppearanceBadgeStyle { FLAT, RELIEF }
@@ -72,6 +73,7 @@ internal object AppearanceCodec {
             AppearanceBasePalette.WOOD_V2 -> "wood-v2"
             AppearanceBasePalette.LAKE_V2 -> "lake-v2"
             AppearanceBasePalette.STONE_V2 -> "stone-v2"
+            AppearanceBasePalette.SWISS -> "swiss"
         }
         val glass = when (value.glassMode) {
             AppearanceGlassMode.OFF -> "off"
@@ -128,6 +130,7 @@ internal object AppearanceCodec {
             "wood-v2" -> if (styleV2) AppearanceBasePalette.WOOD_V2 else return AppearanceSettings()
             "lake-v2" -> if (styleV2) AppearanceBasePalette.LAKE_V2 else return AppearanceSettings()
             "stone-v2" -> if (styleV2) AppearanceBasePalette.STONE_V2 else return AppearanceSettings()
+            "swiss" -> if (current) AppearanceBasePalette.SWISS else return AppearanceSettings()
             else -> return AppearanceSettings()
         }
         if (styleV2 && !fields[1].endsWith("-v2")) return AppearanceSettings()
