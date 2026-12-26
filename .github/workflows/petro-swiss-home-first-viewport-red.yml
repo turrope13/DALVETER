@@ -1,0 +1,171 @@
+name: DALVETER Swiss Home actual first viewport strict RED
+on:
+  push:
+    branches: ['integration/petro-swiss-home-first-viewport-20261226']
+    paths: ['.github/workflows/petro-swiss-home-first-viewport-red.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-swiss-home-first-viewport-red
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-swiss-home-first-viewport-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'bab09af87864c3fa5b6addfdf9c9a97bdb9f4ebd' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[swiss-home-first-viewport-red]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    env:
+      SOURCE: bab09af87864c3fa5b6addfdf9c9a97bdb9f4ebd
+      SOURCE_TREE: cac02414d1987c0b1f9e90997b882e778061f882
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify reviewed parent, test-only scope and exact original public assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD | LC_ALL=C sort)" = "$(printf 'A\t%s\nA\t%s\n' '.github/workflows/petro-swiss-home-first-viewport-red.yml' 'app/src/test/java/ru/dikora/app/ui/SwissHomeFirstViewportUiTest.kt')"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissHomeFirstViewportUiTest.kt)" = 'a74f2ec1f4dc28a122ccfd83475683c56becf634'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/HomeSwissPresentation.kt)" = '109f2c69addd996fe179e13498af4c6f7bc2779f'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/HomeDashboardComponents.kt)" = '9ccd42f2a996670b92fe8df880a29e354d709ff0'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/HomeSwissPresentationUiTest.kt)" = '16cf91fa55475dee0db70be6e2a9be5c033126d8'
+          printf '%s\n' 'd9fb3d4440c9d91d01c229aa59ae186b8591e9694b59bf794037df8e503896a2  app/src/test/java/ru/dikora/app/ui/SwissHomeFirstViewportUiTest.kt' '7d720968ce06991e093f1944f62883a1b3dc304319f2a1ffe8cd6b62f92af442  app/src/main/assets/images/dalveter/swiss/weather_panorama.webp' 'b8d8fb5139374632ac6955568fe7e5011ac010e25a6766822902779ce7874e73  app/src/main/assets/images/dalveter/swiss/community_hikers.webp' | sha256sum --check
+          test -z "$(git status --porcelain)"
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-swiss-home-first-viewport" >> "$GITHUB_ENV"
+          echo 'SWISS_HOME_FIRST_VIEWPORT_SCOPE_OK exact original production, two assets and prior photo oracle retained'
+      - name: Require actual accepted Home pixel GREEN metadata
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYCODE'
+          import os,json,urllib.request,re
+          run=51974818429;job=160697667773;head='bab09af87864c3fa5b6addfdf9c9a97bdb9f4ebd'
+          assert run>0 and job>0 and re.fullmatch(r'[0-9a-f]{40}',head)
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):return None
+          opener=urllib.request.build_opener(NoRedirect())
+          def get(path):
+              assert re.fullmatch(r'[0-9]+(?:/jobs\?filter=latest&per_page=100)?',path)
+              request=urllib.request.Request('https://api.github.com/repos/turrope13/DALVETER/actions/runs/'+path,
+                  headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with opener.open(request,timeout=30) as resp:
+                  data=resp.read(2_000_001);assert len(data)<=2_000_000;return json.loads(data)
+          r=get(str(run));assert r['id']==run and r['head_sha']==head and r['head_branch']=='integration/petro-swiss-home-pixel-green-20261226'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-swiss-home-pixel-green.yml' and r['status']=='completed' and r['conclusion']=='success' and r['run_attempt']==1
+          jobs=get(str(run)+'/jobs?filter=latest&per_page=100')['jobs'];match=[j for j in jobs if j['id']==job];assert len(match)==1
+          j=match[0];assert j['head_sha']==head and j['status']=='completed' and j['conclusion']=='success'
+          for name in ('Verify source scope and existing wrapper','Run exact twenty-three Home, shell and unchanged controls','Require exact twenty-three actual passed tests and original controls'):
+              steps=[x for x in j['steps'] if x['name']==name];assert len(steps)==1 and steps[0]['conclusion']=='success'
+          print('SWISS_HOME_PRIOR_PIXEL_GREEN_OK exact reviewed receipt')
+          PYCODE
+      - name: Run exact five actual guest root viewport regressions without native or packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test -z "${DALVETER_PREVIEW_DIR:-}"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest
+            --tests 'ru.dikora.app.ui.SwissHomeFirstViewportUiTest.canonicalGlassOffFirstViewport'
+            --tests 'ru.dikora.app.ui.SwissHomeFirstViewportUiTest.canonicalFrostFirstViewport'
+            --tests 'ru.dikora.app.ui.SwissHomeFirstViewportUiTest.canonicalZeroStrengthFirstViewport'
+            --tests 'ru.dikora.app.ui.SwissHomeFirstViewportUiTest.canonicalDoubleFontControlsRemainReachable'
+            --tests 'ru.dikora.app.ui.SwissHomeFirstViewportUiTest.legacyPaletteOriginalControlsRemainReachable')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/home-viewport-dry.txt" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/home-viewport-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/home-viewport-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/home-viewport.log" 2>&1 || rc=$?
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/home-viewport-rc"
+          echo "SWISS_HOME_FIRST_VIEWPORT_GRADLE_RC=$rc"
+          test "$rc" = 1
+      - name: Require 3 actual first viewport failures after original controls and 2 fallback passes
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          test -z "${DALVETER_PREVIEW_DIR:-}"
+          python3 - <<'PYCODE'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          cls='ru.dikora.app.ui.SwissHomeFirstViewportUiTest'
+          expected={('canonicalGlassOffFirstViewport'):('off',True),('canonicalFrostFirstViewport'):('normal',True),('canonicalZeroStrengthFirstViewport'):('zero',True),('canonicalDoubleFontControlsRemainReachable'):('large',False),('legacyPaletteOriginalControlsRemainReachable'):('legacy',False)}
+          temp=Path(os.environ['RUNNER_TEMP']);log=temp/'home-viewport.log'
+          if log.is_file() and not log.is_symlink() and log.stat().st_size<=32_000_000:
+              cats={'unresolved reference':'unresolved','cannot access':'access','type mismatch':'type','argument type mismatch':'type','no value passed':'missing_argument','cannot find a parameter':'named_arg','too many arguments':'extra_arg','expecting':'syntax','unexpected tokens':'syntax','cannot infer':'inference','composable invocations':'compose_context','outofmemoryerror':'oom','could not resolve':'dependency'}
+              diagnostics=set()
+              for line in log.read_text(errors='replace').splitlines():
+                  if not line.startswith(('e: ','error: ')):continue
+                  m=re.search(r'([A-Za-z0-9_]+\.kt):(\d{1,5})(?::(\d{1,5}))?',line)
+                  if m and m[1] in {'SwissHomeFirstViewportUiTest.kt','HomeSwissPresentation.kt','HomeDashboardComponents.kt'}:
+                      labels=','.join(sorted({v for k,v in cats.items() if k in line.lower()})) or 'unclassified'
+                      diagnostics.add((m[1],int(m[2]),int(m[3] or 0),labels))
+              for item in sorted(diagnostics)[:30]:print('SWISS_HOME_VIEWPORT_SAFE_COMPILE',*item)
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'));seen=set();failures=set();controls=[];output=[];problems=[]
+          for p in files:
+              assert p.stat().st_size<=4_000_000
+              root=ET.parse(p).getroot()
+              for node in root.iter('system-out'):output.extend(line.strip() for line in (node.text or '').splitlines())
+              for c in root.iter('testcase'):
+                  method=c.get('name');assert c.get('classname')==cls and method in expected and method not in seen;seen.add(method)
+                  scope,red=expected[method];fs=c.findall('failure');errs=c.findall('error');skips=c.findall('skipped')
+                  print('SWISS_HOME_VIEWPORT_CASE',scope,'FAIL' if fs or errs else 'SKIP' if skips else 'PASS',flush=True)
+                  if errs or skips or len(fs)>1:
+                      problems.append((scope,'error_skip_or_secondary_failure'));continue
+                  if fs:
+                      f=fs[0];typ=f.get('type','');msg=f.get('message','');stack=f.text or ''
+                      safe_types={'java.lang.AssertionError','java.lang.IllegalStateException','java.lang.IllegalArgumentException','java.lang.NullPointerException','org.junit.ComparisonFailure','androidx.compose.ui.test.ComposeTimeoutException'}
+                      print('SWISS_HOME_VIEWPORT_SAFE_TYPE',scope,typ if typ in safe_types else 'unclassified')
+                      fixed={'SWISS_HOME_FIRST_VIEWPORT_REQUIRED':'viewport','Actual initial viewport native photo colour witness':'pixels','performScrollToNode':'scroll','assertIsDisplayed':'display','assertPrivateFixtureUnchanged':'private_guard','assertEmptyJournal':'journal_guard','viewportGeometry':'geometry'}
+                      print('SWISS_HOME_VIEWPORT_SAFE_CATEGORY',scope,','.join(sorted({v for k,v in fixed.items() if k in msg+' '+stack})) or 'unclassified')
+                      for line in list(dict.fromkeys(re.findall(r'\(SwissHomeFirstViewportUiTest\.kt:(\d{1,5})\)',stack)))[:8]:print('SWISS_HOME_VIEWPORT_SAFE_FRAME',scope,'SwissHomeFirstViewportUiTest.kt',int(line))
+                      msg=msg.removeprefix('java.lang.AssertionError: ')
+                      exact=red and typ=='java.lang.AssertionError' and len(msg)<=340 and 'Suppressed:' not in stack and 'Suppressed:' not in msg and msg==f'SWISS_HOME_FIRST_VIEWPORT_REQUIRED scope={scope} initialPhoto=false initialAction=false initialWeather=true restoredPhoto=false restoredAction=false restoredWeather=true'
+                      if exact:failures.add(scope)
+                      else:problems.append((scope,'not_exact_measured_viewport_failure'))
+                  else:
+                      if red:problems.append((scope,'unexpected_pass'))
+                      else:controls.append(scope)
+          print('SWISS_HOME_VIEWPORT_XML_SUMMARY',len(seen),len(failures),len(controls),flush=True)
+          for scope,reason in problems:print('SWISS_HOME_VIEWPORT_NOT_EXPECTED',scope,reason)
+          assert (temp/'home-viewport-rc').read_text().strip()=='1' and len(files)==1 and len(seen)==5
+          assert not problems
+          assert failures=={'off','normal','zero'} and set(controls)=={'large','legacy'}
+          for scope in ('off','normal','zero','large','legacy'):assert output.count('SWISS_HOME_VIEWPORT_CONTROLS_OK scope='+scope)==1
+          for scope in ('large','legacy'):assert output.count('SWISS_HOME_VIEWPORT_FALLBACK_PASS scope='+scope)==1
+          assert not any(line.startswith('SWISS_HOME_FIRST_VIEWPORT_PASS ') for line in output)
+          print('SWISS_HOME_FIRST_VIEWPORT_RED_CONFIRMED expected=3 controls=2');
+          PYCODE
