@@ -164,6 +164,9 @@ class HomeV2ShortcutAlignmentUiTest {
                 compose.onNodeWithTag("home-outing-shortcut-icon-$tag", useUnmergedTree = true)
                     .assertIsDisplayed().assertHasNoClickAction().fetchSemanticsNode()
             }
+            println("HOME_SHORTCUT_DIAG width=$width font=1.25 targets="+
+                targets.joinToString(","){ "${it.size.width}:${it.size.height}:${kotlin.math.round(it.positionInRoot.x).toInt()}" }+
+                " glyphs="+glyphs.joinToString(","){ "${it.size.width}:${kotlin.math.round(it.positionInRoot.x).toInt()}" })
             if (horizontal) {
                 // Scroll all three into the same row for genuine shared coordinates.
                 compose.onNode(home).performScrollToNode(hasTestTag("home-outing-shortcut-gear"))
