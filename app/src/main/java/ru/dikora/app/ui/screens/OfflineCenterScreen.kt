@@ -345,12 +345,8 @@ internal fun OfflineCenterScreen(
             item { OfflineNotice("${loadError ?: "Не удалось подготовить обзор локальных данных."} Повтори открытие раздела.", error = true) }
         }
         report?.let { data ->
-            item { OfflineSectionTitle("Доступность модулей", "Статус локального чтения, не интернет-мониторинг") }
-            item {
-                DikoraSecondaryButton(onClick = { onlyLimited = !onlyLimited }, modifier = Modifier.fillMaxWidth()) {
-                    Text(if (onlyLimited) "Показать все модули" else "Только ограничения и ошибки")
-                }
-            }
+            item { OfflineModuleAvailabilityHeading() }
+            item { OfflineModuleAvailabilityFilter(onlyLimited, onToggle = { onlyLimited = !onlyLimited }) }
             val visibleModules = data.modules.filter { !onlyLimited || it.availability != OfflineAvailability.AVAILABLE }
             if (visibleModules.isEmpty()) item { OfflineNotice("В этой проверке ограничений не отмечено.") }
             items(visibleModules, key = { "offline-module-${it.module.name}" }) { state ->
@@ -526,6 +522,19 @@ private fun OfflineInsightCard(text: String, evidence: String?, sources: List<St
             if (sources.isNotEmpty()) Text("Источники: ${sources.distinct().joinToString(" · ")}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 7.dp))
             Text("Сохранённый вывод может быть неполным; открой INTELLIGENCE для ограничений и полного контекста →", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 7.dp))
         }
+    }
+}
+
+/** Passive presentation only; no repository, scan, query or navigation. */
+@Composable
+internal fun OfflineModuleAvailabilityHeading() {
+    OfflineSectionTitle("Доступность модулей", "Статус локального чтения, не интернет-мониторинг")
+}
+
+@Composable
+internal fun OfflineModuleAvailabilityFilter(onlyLimited: Boolean, onToggle: () -> Unit) {
+    DikoraSecondaryButton(onClick = onToggle, modifier = Modifier.fillMaxWidth()) {
+        Text(if (onlyLimited) "Показать все модули" else "Только ограничения и ошибки")
     }
 }
 

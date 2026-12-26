@@ -1,0 +1,115 @@
+name: DALVETER UI Offline V2 passive heading seam controls
+on:
+  push:
+    branches: ['integration/petro-ui-offline-v2-heading-seam-20261226']
+    paths: ['.github/workflows/petro-ui-offline-v2-heading-seam.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-ui-offline-v2-heading-seam
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-ui-offline-v2-heading-seam-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '0ad0c748e48ed2e1900084135d0a26e062fe68cb' &&
+      'approved' == 'approved' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[ui-offline-v2-heading-seam]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: 0ad0c748e48ed2e1900084135d0a26e062fe68cb
+      SOURCE_TREE: aae9e0ab065b61491ba203d5083c42cf5390e5cb
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify reviewed parent, exact behavior-preserving seam, tests and toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-only "$SOURCE" HEAD | sort)" = "$(printf '%s\n' '.github/workflows/petro-ui-offline-v2-heading-seam.yml' 'app/src/main/java/ru/dikora/app/ui/screens/OfflineCenterScreen.kt' 'app/src/test/java/ru/dikora/app/ui/screens/OfflineModuleAvailabilityHeadingUiTest.kt')"
+          test "$(git diff --diff-filter=A --name-only "$SOURCE" HEAD | sort)" = "$(printf '%s\n' '.github/workflows/petro-ui-offline-v2-heading-seam.yml' 'app/src/test/java/ru/dikora/app/ui/screens/OfflineModuleAvailabilityHeadingUiTest.kt')"
+          test "$(git diff --diff-filter=M --name-only "$SOURCE" HEAD)" = 'app/src/main/java/ru/dikora/app/ui/screens/OfflineCenterScreen.kt'
+          test "$(git rev-parse "$SOURCE:app/src/main/java/ru/dikora/app/ui/screens/OfflineCenterScreen.kt")" = '8e6be4d1d6ce6439eccac0c92642a549f2262bb6'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/OfflineCenterScreen.kt)" = '1b735415af358da616662196da6713b8f0b9afe1'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/OfflineModuleAvailabilityHeadingUiTest.kt)" = '7a510c3c7647ca9ab091ce4a42701a2f4b9eb4e8'
+          test -z "$(git status --porcelain)"
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-ui-offline-v2-heading-seam" >> "$GITHUB_ENV"
+          echo 'UI_OFFLINE_HEADING_SEAM_SCOPE_OK exact reviewed parent, two passive wrapper extraction and isolated controls only'
+      - name: Run exact Offline passive heading native control tests, no packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          test -z "${DALVETER_PREVIEW_DIR:-}"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+            :app:testDebugUnitTest
+            --tests 'ru.dikora.app.ui.screens.OfflineModuleAvailabilityHeadingUiTest.normalPassiveHeadingAndOriginalFilterAreFullyVisible'
+            --tests 'ru.dikora.app.ui.screens.OfflineModuleAvailabilityHeadingUiTest.enlargedPassiveHeadingAndOriginalFilterAreFullyVisible')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/reconcile-dry.txt" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/reconcile-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*)[[:space:]]' "$RUNNER_TEMP/reconcile-dry.txt"; then exit 1; fi
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/reconcile-test.log" 2>&1 || rc=$?
+          echo "UI_OFFLINE_HEADING_SEAM_GRADLE_RC=$rc"
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/offline-v2-heading-seam-rc"
+          test "$rc" -eq 0
+      - name: Require two real passive seam controls pass without invoking actions or scans
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          test -z "${DALVETER_PREVIEW_DIR:-}"
+          python3 - <<'PYCODE'
+          import os,xml.etree.ElementTree as ET
+          from pathlib import Path
+          cls='ru.dikora.app.ui.screens.OfflineModuleAvailabilityHeadingUiTest'
+          expected={'normalPassiveHeadingAndOriginalFilterAreFullyVisible','enlargedPassiveHeadingAndOriginalFilterAreFullyVisible'}
+          assert (Path(os.environ['RUNNER_TEMP'])/'offline-v2-heading-seam-rc').read_text().strip()=='0','unexpected Gradle exit'
+          seen=set();fails=skips=0;output=[]
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          for p in files:
+              assert p.stat().st_size<=4_000_000
+              tree=ET.parse(p).getroot()
+              for c in tree.iter('testcase'):
+                  key=c.get('name')
+                  assert c.get('classname')==cls and key in expected and key not in seen,'unexpected or duplicate test'
+                  seen.add(key)
+                  fails+=len(c.findall('failure'))+len(c.findall('error'))
+                  skips+=len(c.findall('skipped'))
+              for node in tree.iter('system-out'):
+                  output.extend(line.strip() for line in (node.text or '').splitlines())
+          cases={case:output.count('OFFLINE_HEADING_SEAM_CONTROL_OK case='+case) for case in ('normal','large')}
+          print(f'OFFLINE_HEADING_SEAM_TESTS executed={len(seen)} failed={fails} skipped={skips} controls={sum(n==1 for n in cases.values())}',flush=True)
+          assert len(files)==1 and seen==expected and fails==0 and skips==0 and cases=={'normal':1,'large':1}
+          print('OFFLINE_HEADING_SEAM_CONFIRMED two real native isolated controls, no production repository/scan or action invoked')
+          PYCODE
