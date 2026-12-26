@@ -10,7 +10,8 @@ python3 - "$src/WeatherStorage.kt" "$scratch/Storage.kt" <<'PY'
 import re,sys
 from pathlib import Path
 m=re.search(r'(?m)^interface WeatherStorage \{\n[\s\S]*?^\}',Path(sys.argv[1]).read_text()); assert m
-Path(sys.argv[2]).write_text('package ru.dikora.app.data.weather\n'+m.group())
+normalizer=re.search(r'(?m)^internal fun normalizeWeatherObservationZeros\([\s\S]*?^\}',Path(sys.argv[1]).read_text()); assert normalizer
+Path(sys.argv[2]).write_text('package ru.dikora.app.data.weather\n'+m.group()+'\n'+normalizer.group())
 PY
 cat > "$scratch/Uri.kt" <<'KT'
 package android.net
@@ -25,9 +26,10 @@ class WeatherPhotoStore {
     val deleted=mutableListOf<String>()
     var beforeDelete: () -> Unit = {}
     fun copyFrom(uri:Uri):String=error("unused")
-    fun file(name:String)=File(name)
+    fun file(name:String)=File(requireNotNull(System.getProperty("weather.fixture.dir")),name)
     fun delete(name:String):Boolean {beforeDelete();deleted.add(name);return true}
 }
 KT
 kotlinc -jvm-target 17 -cp "$coroutines" "$src/../backup/RestoreAdmission.kt" "$src/"{WeatherModels,WeatherCachePolicy,WeatherMutationGuard,WeatherRepository,MetForecastAdapter,MetCacheTransaction,MetCacheWarning,MetResponsePolicy,MetRefreshPipeline,MetRequestSession,MetRetryStore,MetHttpsTransport,MetJsonDocument}.kt "$scratch/"*.kt "$root/scripts/local/Cycle035RepositoryChecks.kt" -include-runtime -d "$scratch/checks.jar"
-java -cp "$scratch/checks.jar:$coroutines" cycle035repository.Cycle035RepositoryChecksKt
+printf '%s\n' 'synthetic weather photo fixture' > "$scratch/new.jpg"
+java -Dweather.fixture.dir="$scratch" -cp "$scratch/checks.jar:$coroutines" cycle035repository.Cycle035RepositoryChecksKt

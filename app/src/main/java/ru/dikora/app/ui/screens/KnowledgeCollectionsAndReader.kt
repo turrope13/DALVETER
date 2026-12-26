@@ -1,5 +1,6 @@
 package ru.dikora.app.ui.screens
 
+import androidx.compose.material3.FilledTonalButton
 import ru.dikora.app.ui.theme.DalveterAssetIcon
 import ru.dikora.app.data.appearance.AppearanceCardShape
 import ru.dikora.app.data.appearance.AppearanceDensity
@@ -878,7 +879,9 @@ internal fun KnowledgeReader(
     onOpenGear: () -> Unit,
     onOpenPlanner: () -> Unit,
     onOpenJournal: () -> Unit,
-    onOpenSafety: () -> Unit
+    onOpenSafety: () -> Unit,
+    allEntries: List<KnowledgeEntry> = emptyList(),
+    onCompareWith: ((KnowledgeEntry) -> Unit)? = null
 ) {
     var note by rememberSaveable(entry.article.id) { mutableStateOf(entry.personal.note) }
     var noteBaseline by rememberSaveable(entry.article.id) { mutableStateOf(entry.personal.note) }
@@ -899,8 +902,13 @@ internal fun KnowledgeReader(
         article.imageAssetPath?.let { path ->
             KnowledgeGallery(article.id, article.title, path)
         }
-        if (article.imageAssetPath == null) articleIllustrations[article.id]?.let { art ->
-            DikoraAssetImage(art, null, Modifier.fillMaxWidth().height(144.dp), ContentScale.Fit, maxEdge = 320)
+        if (article.imageAssetPath == null) {
+            val art = articleIllustrations[article.id]
+            if (art != null) {
+                DikoraAssetImage(art, null, Modifier.fillMaxWidth().height(144.dp), ContentScale.Fit, maxEdge = 320)
+            } else {
+                KnowledgeCategoryVisualCover(article)
+            }
         }
         Column(Modifier.fillMaxWidth().padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
             Text(article.title, style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
@@ -914,6 +922,7 @@ internal fun KnowledgeReader(
                     color = MaterialTheme.colorScheme.onSecondaryContainer,
                     fontWeight = FontWeight.SemiBold)
             }
+            KnowledgeFieldSummaryRow(article)
             Text(article.summary, style = MaterialTheme.typography.bodyMedium.scaledKnowledgeText(textScalePercent))
             if (article.category in setOf(KnowledgeCategory.FUNGI, KnowledgeCategory.PLANTS, KnowledgeCategory.REPTILES)) {
                 Text(
@@ -969,7 +978,13 @@ internal fun KnowledgeReader(
             }
         }
         if (onAskArticle != null) {
-            TextButton(onClick = onAskArticle) { Text("Задать вопрос по статье") }
+            FilledTonalButton(
+                onClick = onAskArticle,
+                modifier = Modifier.fillMaxWidth().padding(top = 8.dp).heightIn(min = 48.dp),
+                shape = DikoraTokens.controlRadius
+            ) {
+                Text("Задать вопрос по статье")
+            }
         }
         Text(
             article.verifiedAt?.let { "Дата последней проверки: ${formatKnowledgeDate(it)}" } ?: "Дата проверки не указана",
@@ -986,6 +1001,20 @@ internal fun KnowledgeReader(
             request = ru.dikora.app.data.export.LocalExportRequest("KNOWLEDGE", "PERSONAL_RECORD", article.id, "KNOWLEDGE-${article.id}")
         )
         KnowledgeTextSizeControls(textScalePercent, onTextScalePercentChange)
+        KnowledgeDomainPassportCard(
+            article = article,
+            allEntries = allEntries,
+            onOpenEntry = onOpenRelated,
+            onCompareWith = onCompareWith,
+            onOpenSafety = onOpenSafety
+        )
+        KnowledgeFieldActionsSection(
+            article = article,
+            userNote = note,
+            region = article.regions.firstOrNull(),
+            onOpenJournal = onOpenJournal,
+            onAskArticle = onAskArticle
+        )
         KnowledgeArticleBody(article.body, textScalePercent)
 
         if (article.regionalNotes.isNotBlank()) {
@@ -1170,18 +1199,39 @@ private fun KnowledgeVerificationNotice(article: KnowledgeArticle) {
         KnowledgeSourceStatus.OUTDATED -> "Материал помечен как устаревший. Не используй его для текущих решений без новой проверки."
         KnowledgeSourceStatus.WITHDRAWN -> "Материал снят с публикации. Он оставлен для объяснения статуса, но не должен служить практической рекомендацией."
     }
+    var expanded by remember(article.id) { mutableStateOf(false) }
     Card(
-        modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
+        modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
         shape = DikoraTokens.cardRadius,
         colors = CardDefaults.cardColors(containerColor = background)
     ) {
-        Column(Modifier.padding(14.dp)) {
-            Text(article.sourceStatus.userFacingLabel(), style = MaterialTheme.typography.titleSmall, color = foreground, fontWeight = FontWeight.Bold)
-            Text(statusExplanation, modifier = Modifier.padding(top = 4.dp), style = MaterialTheme.typography.bodySmall, color = foreground)
+        Column(Modifier.padding(horizontal = 14.dp, vertical = 10.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Text(
+                    article.sourceStatus.userFacingLabel(),
+                    modifier = Modifier.weight(1f),
+                    style = MaterialTheme.typography.titleSmall,
+                    color = foreground,
+                    fontWeight = FontWeight.Bold
+                )
+                TextButton(
+                    onClick = { expanded = !expanded },
+                    modifier = Modifier.heightIn(min = 48.dp)
+                ) {
+                    Text(if (expanded) "Свернуть" else "Подробнее", color = foreground)
+                }
+            }
+            if (expanded) {
+                Text(statusExplanation, modifier = Modifier.padding(top = 2.dp), style = MaterialTheme.typography.bodySmall, color = foreground)
+            }
             article.category.riskNotice()?.let { notice ->
                 Text(
                     notice,
-                    modifier = Modifier.padding(top = 8.dp),
+                    modifier = Modifier.padding(top = 6.dp),
                     style = MaterialTheme.typography.bodyMedium,
                     color = foreground
                 )
@@ -1353,6 +1403,11 @@ private fun KnowledgeGalleryContent(articleId: String, title: String, primary: S
         Text("Проверяем сведения об иллюстрации…", style = MaterialTheme.typography.bodySmall)
         return
     }
+    KnowledgeGalleryBody(articleId, title, primary, loaded)
+}
+
+@Composable
+internal fun KnowledgeGalleryBody(articleId: String, title: String, primary: String, loaded: KnowledgePhotoGallery) {
     val photos = loaded.photos
     if (photos.isEmpty()) {
         Text("Иллюстрация недоступна: не подтверждены сведения или целостность файла.",
@@ -1557,6 +1612,57 @@ internal fun KnowledgeCatalogueOverviewPanel(entries: List<KnowledgeEntry>) {
             Text("Нужна дополнительная проверка: ${overview.needsReview} (из них устарели: ${overview.outdated})")
             Text("Подсчёт по однозначным записям. Статус и ссылка не подтверждают правильность всех сведений или безопасность применения.",
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
+
+@Composable
+private fun KnowledgeFieldSummaryRow(article: KnowledgeArticle) {
+    Row(
+        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(vertical = 2.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp)
+    ) {
+        Surface(shape = RoundedCornerShape(10.dp), color = MaterialTheme.colorScheme.surfaceVariant) {
+            Text(
+                if (article.isOfflineAvailable) "Офлайн" else "Нужна сеть",
+                modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.primary,
+                fontWeight = FontWeight.SemiBold
+            )
+        }
+        if (article.category.riskNotice() != null) {
+            Surface(shape = RoundedCornerShape(10.dp), color = MaterialTheme.colorScheme.errorContainer) {
+                Text(
+                    "Требует осторожности",
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onErrorContainer,
+                    fontWeight = FontWeight.SemiBold
+                )
+            }
+        }
+        if (article.seasonalNotes.isNotBlank()) {
+            Surface(shape = RoundedCornerShape(10.dp), color = MaterialTheme.colorScheme.secondaryContainer) {
+                Text(
+                    "Сезонность",
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSecondaryContainer
+                )
+            }
+        }
+        val effectiveRegions = remember(article) { ru.dikora.app.data.knowledge.inferRegionsFromText(article) }
+        if (effectiveRegions.isNotEmpty()) {
+            val regionSummary = if (effectiveRegions.size == 1) effectiveRegions.first().label else "Регионы: ${effectiveRegions.size}"
+            Surface(shape = RoundedCornerShape(10.dp), color = MaterialTheme.colorScheme.surfaceVariant) {
+                Text(
+                    regionSummary,
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
         }
     }
 }

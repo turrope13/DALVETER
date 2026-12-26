@@ -82,7 +82,7 @@ class DalveterLaunchTest {
         tab("Инструменты").performClick().assertIsSelected()
         hubAction("dalveter-hub-tools", "Справочник").performClick()
         compose.waitUntil(15_000) {
-            compose.onAllNodesWithText("Энциклопедия природы России · офлайн").fetchSemanticsNodes().isNotEmpty()
+            compose.onAllNodes(hasTestTag("knowledge-catalogue-search") and hasClickAction()).fetchSemanticsNodes().size == 1
         }
         tab("Инструменты").assertIsSelected()
         tab("Карта").assertIsNotSelected()
@@ -183,7 +183,7 @@ class DalveterLaunchTest {
         val systemY = system.fetchSemanticsNode().positionInRoot.y
         assertTrue("Navigation group must precede tools", navY < toolsY)
         assertTrue("Tools group must precede system", toolsY < systemY)
-        compose.onNodeWithText("Настройки").assertIsDisplayed()
+        compose.onNode(hasText("Настройки") and inDrawer).performScrollTo().assertIsDisplayed()
         compose.runOnIdle { compose.activity.onBackPressedDispatcher.onBackPressed() }
         compose.onNodeWithContentDescription("Закрыть меню").assertIsNotDisplayed()
         tab("Главная").assertIsSelected()
@@ -319,7 +319,7 @@ class DalveterLaunchTest {
         tab("Инструменты").performClick()
         hubAction("dalveter-hub-tools", "Справочник").performClick()
         compose.waitUntil(15_000) {
-            compose.onAllNodesWithText("Энциклопедия природы России · офлайн").fetchSemanticsNodes().isNotEmpty()
+            compose.onAllNodes(hasTestTag("knowledge-catalogue-search") and hasClickAction()).fetchSemanticsNodes().size == 1
         }
         settleAndCapture("encyclopedia")
     }

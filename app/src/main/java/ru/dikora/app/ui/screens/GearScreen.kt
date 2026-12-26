@@ -450,9 +450,9 @@ fun GearScreen(
                                 FilterChip(selected = conditionFilter == GearCondition.WORN,
                                     onClick = { conditionFilter = if (conditionFilter == GearCondition.WORN) null else GearCondition.WORN },
                                     modifier = Modifier.heightIn(min = DikoraTokens.touchTarget), label = { Text("Износ") })
+                                FilterChip(selected = attentionOnly, onClick = { attentionOnly = !attentionOnly },
+                                    modifier = Modifier.heightIn(min = DikoraTokens.touchTarget), label = { Text("Проверить · ${attention.size}") })
                             }
-                            FilterChip(selected = attentionOnly, onClick = { attentionOnly = !attentionOnly },
-                                modifier = Modifier.heightIn(min = DikoraTokens.touchTarget), label = { Text("Проверить · ${attention.size}") })
                             if (attention.isNotEmpty()) Text("Сроки до ${reviewThrough.format(java.time.format.DateTimeFormatter.ofPattern("dd.MM.yyyy"))}, наличие и состояние.", style = MaterialTheme.typography.bodySmall)
                             Text("По сохранённым данным, не проверка исправности.", style = MaterialTheme.typography.bodySmall)
                         }

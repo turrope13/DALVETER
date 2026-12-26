@@ -210,7 +210,6 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 import java.util.UUID
 
-private typealias JournalAction = suspend () -> Unit
 
 
 @Composable

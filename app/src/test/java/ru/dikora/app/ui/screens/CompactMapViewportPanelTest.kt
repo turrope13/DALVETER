@@ -9,7 +9,9 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
@@ -19,9 +21,13 @@ import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertHeightIsEqualTo
+import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertWidthIsEqualTo
+import androidx.compose.ui.test.assertWidthIsAtLeast
 import androidx.compose.ui.test.click
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
@@ -57,6 +63,105 @@ class CompactMapViewportPanelTest {
     @Test fun activeMeasurementLtr() = activeMeasurement(LayoutDirection.Ltr)
     @Test fun activeMeasurementRtl() = activeMeasurement(LayoutDirection.Rtl)
 
+    /** Checks measured Compose geometry and center taps, not full physical hit areas or rendered tiles. */
+    @Config(sdk = [34], qualifiers = "ru-rRU-sw320dp-w320dp-h480dp-mdpi", fontScale = 2f)
+    @Test fun allSixToolbarActionsRemainSeparateAtActualDoubleFont() {
+        val calls = mutableListOf<String>()
+        var actualWidthDp = 0
+        var androidFontScale = 0f
+        var composeFontScale = 0f
+        var pixelsPerDp = 0f
+        var actualDirection: LayoutDirection? = null
+        compose.setContent {
+            val configuration = LocalContext.current.resources.configuration
+            val density = LocalDensity.current
+            val direction = LocalLayoutDirection.current
+            SideEffect {
+                actualWidthDp = configuration.screenWidthDp
+                androidFontScale = configuration.fontScale
+                composeFontScale = density.fontScale
+                pixelsPerDp = density.density
+                actualDirection = direction
+            }
+            // Use the effective Android/Compose density, rather than the synthetic host override.
+            DikoraTheme(darkTheme = false) {
+                Box(Modifier.fillMaxSize().testTag("compact-toolbar-viewport")) {
+                    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp)) {
+                        MapViewportPanel(
+                            showSurface = true,
+                            viewportHeight = 240.dp,
+                            viewport = camera,
+                            gpsBusy = false,
+                            onGps = { calls.add("gps") },
+                            onLayers = { calls.add("layers") },
+                            onZoom = { calls.add("zoom:$it") },
+                            onResetNorth = { calls.add("north") },
+                            onMeasureToggle = { calls.add("measure") },
+                        ) {
+                            // This fixture proves control layout, not map-renderer readiness.
+                            Box(Modifier.fillMaxSize().testTag("provider-slot"))
+                        }
+                    }
+                }
+            }
+        }
+        compose.runOnIdle {
+            assertEquals(320, actualWidthDp)
+            assertEquals(2f, androidFontScale, 0f)
+            assertEquals(2f, composeFontScale, 0f)
+            assertEquals(1f, pixelsPerDp, 0f)
+            assertEquals(LayoutDirection.Ltr, actualDirection)
+            assertTrue(calls.isEmpty())
+        }
+        val viewport = compose.onNodeWithTag("compact-toolbar-viewport").assertWidthIsEqualTo(320.dp)
+        val provider = compose.onNodeWithTag("provider-slot")
+            .assertWidthIsEqualTo(288.dp).assertHeightIsEqualTo(240.dp).assertIsDisplayed()
+        assertUnclipped(provider, "provider slot")
+        val area = provider.fetchSemanticsNode().boundsInRoot
+        val visibleViewport = viewport.fetchSemanticsNode().boundsInRoot
+        val controls = listOf(
+            "Сброс на север" to "north",
+            "Моё местоположение" to "gps",
+            "Слои карты" to "layers",
+            "Приблизить" to "zoom:1",
+            "Отдалить" to "zoom:-1",
+            "Измерить расстояние" to "measure",
+        )
+        val minTouch = with(compose.density) { 48.dp.toPx() }
+        val nodes = controls.map { (label, _) ->
+            compose.onNode(hasContentDescription(label) and hasClickAction())
+        }
+        // Fetch all six rectangles without scrolling between them, including the wrapped action.
+        val touches = nodes.mapIndexed { index, target ->
+            val label = controls[index].first
+            target.assertIsDisplayed().assertIsEnabled().assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp)
+            assertUnclipped(target, label)
+            val bounds = target.fetchSemanticsNode().touchBoundsInRoot
+            assertTrue("$label has a small reported touch rectangle", bounds.width >= minTouch && bounds.height >= minTouch)
+            assertTrue(
+                "$label touch rectangle outside viewport or overlapping map",
+                bounds.left >= visibleViewport.left && bounds.right <= visibleViewport.right &&
+                    bounds.top >= visibleViewport.top && bounds.bottom <= area.top,
+            )
+            bounds
+        }
+        for (i in touches.indices) {
+            for (j in 0 until i) {
+                assertTrue(
+                    "${controls[i].first} overlaps ${controls[j].first}",
+                    !touches[i].overlaps(touches[j]),
+                )
+            }
+        }
+        // Exactly one distinct callback per center tap; measuring must not trigger GPS or compass.
+        nodes.forEachIndexed { index, target ->
+            target.performTouchInput { click() }
+            compose.runOnIdle {
+                assertEquals(controls.take(index + 1).map { it.second }, calls.toList())
+            }
+        }
+    }
+
     private fun activeMeasurement(direction: LayoutDirection) {
         val summary = "Измерение: 3 точек · 132 м · последний 18 м"
         lateinit var clipboard: androidx.compose.ui.platform.ClipboardManager
@@ -74,7 +179,7 @@ class CompactMapViewportPanelTest {
         text.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { get ->
             val results = mutableListOf<TextLayoutResult>()
             assertTrue("measurement summary: GetTextLayoutResult failed", get(results))
-            assertTrue(layoutDiagnostic("measurement summary", results), results.isNotEmpty() && results.all { it.size.width > 0 && !it.didOverflowHeight && !it.multiParagraph.didExceedMaxLines && (0 until it.lineCount).none(it::isLineEllipsized) })
+            assertTrue(layoutDiagnostic("measurement summary", results), results.isNotEmpty() && results.all { it.size.width > 0 && !it.hasVisualOverflow })
         }
         val actions = listOf("Замкнуть", "1-я от GPS", "− точка", "Сбросить", "Копировать")
         for (label in actions) {
@@ -89,7 +194,7 @@ class CompactMapViewportPanelTest {
             labelText.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { get ->
                 val results = mutableListOf<TextLayoutResult>()
                 assertTrue("$label: GetTextLayoutResult failed", get(results))
-                assertTrue(layoutDiagnostic(label, results), results.isNotEmpty() && results.all { !it.didOverflowHeight && !it.multiParagraph.didExceedMaxLines && (0 until it.lineCount).none(it::isLineEllipsized) })
+                assertTrue(layoutDiagnostic(label, results), results.isNotEmpty() && results.all { !it.hasVisualOverflow })
             }
         }
         compose.onNodeWithText("1-я от GPS").performScrollTo().performTouchInput { click() }

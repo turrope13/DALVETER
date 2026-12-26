@@ -1,11 +1,50 @@
 package ru.dikora.app.data.knowledge
 
+import kotlin.math.abs
+
 data class KnowledgeCandidate(
     val entry: KnowledgeEntry,
     val matchedTraits: List<String>,
     val unconfirmedTraits: List<String>,
     val regionRecorded: Boolean
-)
+) {
+    val matchConfidencePercent: Int
+        get() {
+            val total = matchedTraits.size + unconfirmedTraits.size
+            return if (total <= 0) 0 else (matchedTraits.size * 100) / total
+        }
+}
+
+private fun stemTokenMatch(fieldToken: String, queryToken: String): Boolean {
+    if (fieldToken == queryToken) return true
+    if (queryToken.length < 5 || fieldToken.length < 5) return false
+    if (abs(fieldToken.length - queryToken.length) > 3) return false
+    val minLen = minOf(fieldToken.length, queryToken.length)
+    // Short adjective stems need an explicit ending pair, not a broad prefix match.
+    if (minLen == 5 && queryToken.take(3) == fieldToken.take(3) &&
+        queryToken.drop(3) in setOf("ый", "ий", "ой") &&
+        fieldToken.drop(3) in setOf("ым", "им", "ого", "его", "ому", "ему")
+    ) return true
+    val prefixLen = maxOf(5, minLen - 2)
+    return fieldToken.regionMatches(0, queryToken, 0, prefixLen)
+}
+
+private fun matchesFieldByStem(fieldTokens: List<String>, queryTokens: List<String>): Boolean {
+    if (queryTokens.isEmpty() || fieldTokens.size < queryTokens.size) return false
+    if (queryTokens.all { it.length < 5 }) return false
+    val limit = fieldTokens.size - queryTokens.size
+    for (start in 0..limit) {
+        var allMatch = true
+        for (offset in queryTokens.indices) {
+            if (!stemTokenMatch(fieldTokens[start + offset], queryTokens[offset])) {
+                allMatch = false
+                break
+            }
+        }
+        if (allMatch) return true
+    }
+    return false
+}
 
 fun identifyKnowledgeCandidates(
     entries: List<KnowledgeEntry>,
@@ -21,7 +60,8 @@ fun identifyKnowledgeCandidates(
     val traits = observations.split(',', ';', '\n').asSequence().map(String::trim)
         .map { it to normalize(it) }.filter { it.second.isNotEmpty() }
         .distinctBy { it.second }.take(12)
-        .map { (raw, normalized) -> raw to " $normalized " }.toList()
+        .map { (raw, normalized) -> Triple(raw, " $normalized ", normalized.split(' ').filter(String::isNotBlank)) }
+        .toList()
     if (traits.isEmpty()) return emptyList()
     val candidateOrdering = compareByDescending<KnowledgeCandidate> { it.matchedTraits.size }
         .thenByDescending { it.regionRecorded }.thenBy { it.entry.article.id }
@@ -39,10 +79,19 @@ fun identifyKnowledgeCandidates(
         .filter { category == null || it.article.category == category }
         .mapNotNull { entry ->
             val article = entry.article
-            val fields = listOf(article.summary, article.body, article.seasonalNotes).map { " ${normalize(it)} " }
-            val (matches, unknown) = traits.partition { (_, phrase) -> fields.any { phrase in it } }
-            if (matches.isEmpty()) null else KnowledgeCandidate(entry, matches.map { it.first }, unknown.map { it.first },
-                region != null && region in article.regions)
+            val normalizedFields = listOf(article.summary, article.body, article.seasonalNotes).map { normalize(it) }
+            val paddedFields = normalizedFields.map { " $it " }
+            val tokenizedFields = normalizedFields.map { it.split(' ').filter(String::isNotBlank) }
+            val (matches, unknown) = traits.partition { (_, phrase, queryTokens) ->
+                paddedFields.any { phrase in it } ||
+                    tokenizedFields.any { tokens -> matchesFieldByStem(tokens, queryTokens) }
+            }
+            if (matches.isEmpty()) null else KnowledgeCandidate(
+                entry,
+                matches.map { it.first },
+                unknown.map { it.first },
+                region != null && region in article.regions
+            )
         }
         .forEach { candidate ->
             checkCancellation()

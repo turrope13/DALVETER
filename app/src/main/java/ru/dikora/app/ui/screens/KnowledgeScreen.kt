@@ -1,5 +1,6 @@
 package ru.dikora.app.ui.screens
 
+import androidx.compose.material3.OutlinedButton
 import ru.dikora.app.ui.theme.DalveterAssetIcon
 import ru.dikora.app.data.appearance.AppearanceCardShape
 import ru.dikora.app.data.appearance.AppearanceDensity
@@ -149,6 +150,9 @@ import ru.dikora.app.data.knowledge.KnowledgePhoto
 import ru.dikora.app.data.knowledge.KnowledgePhotoGallery
 import ru.dikora.app.data.knowledge.readKnowledgePhotoGallery
 import ru.dikora.app.data.knowledge.KnowledgeCategory
+import ru.dikora.app.data.knowledge.DomainQuickFilter
+import ru.dikora.app.data.knowledge.domainQuickFiltersFor
+import ru.dikora.app.data.knowledge.matchesDomainQuickFilter
 import ru.dikora.app.data.knowledge.KnowledgeCollection
 import ru.dikora.app.data.knowledge.KnowledgeCollectionRepository
 import ru.dikora.app.data.knowledge.KnowledgeEntry
@@ -232,6 +236,8 @@ fun KnowledgeScreen(
     var readingQueue by rememberKnowledgeQueueSession()
     var readingQueueReloading by remember { mutableStateOf(false) }
     var comparisonOpen by rememberSaveable { mutableStateOf(false) }
+    var fieldQuizOpen by rememberSaveable { mutableStateOf(false) }
+    var domainQuickFilter by rememberSaveable { mutableStateOf(DomainQuickFilter.ALL) }
     var compactCards by rememberSaveable { mutableStateOf(false) }
     val catalogueScroll = rememberLazyListState()
     fun toggleComparison(id: String) {
@@ -579,6 +585,13 @@ fun KnowledgeScreen(
     if (comparisonOpen && comparisonEntries.size >= 2) {
         KnowledgeComparisonDialog(comparisonEntries, onDismiss = { comparisonOpen = false })
     }
+    if (fieldQuizOpen) {
+        KnowledgeFieldQuizDialog(
+            entries = allEntries,
+            onDismiss = { fieldQuizOpen = false },
+            onOpenArticle = { entry -> openArticle(entry, followArticleTrail = false) }
+        )
+    }
     val selectedEntry = allEntries.firstOrNull { it.article.id == selectedArticleId }
     val selectedCollection = collections?.firstOrNull { it.id == selectedCollectionId }
     val recommendations = remember(selectedEntry, allEntries) { selectedEntry?.let { recommendKnowledgeEntries(it, allEntries) }.orEmpty() }
@@ -673,6 +686,7 @@ fun KnowledgeScreen(
         withPhoto = false
         regionQuery = ""
         seasonQuery = ""
+        domainQuickFilter = DomainQuickFilter.ALL
     }
     fun navigateBack() {
         when {
@@ -922,7 +936,12 @@ fun KnowledgeScreen(
                 onOpenGear = onOpenGear,
                 onOpenPlanner = onOpenPlanner,
                 onOpenJournal = onOpenJournal,
-                onOpenSafety = onOpenSafety
+                onOpenSafety = onOpenSafety,
+                allEntries = allEntries,
+                onCompareWith = { other ->
+                    comparisonIds = listOf(selectedEntry.article.id, other.article.id).distinct()
+                    comparisonOpen = true
+                }
             )
         } else if (selectedCollectionId != null) {
             when {
@@ -1017,7 +1036,29 @@ fun KnowledgeScreen(
                     } else if (searchFailed) {
                         DikoraErrorState(if (listOf(query, regionQuery, seasonQuery).any { it.length > 512 }) "Сократи запрос или фильтр до 512 символов." else "Не удалось выполнить поиск по каталогу.", onRetry = { searchRetry++ })
                     } else {
-                        Text("${visibleEntries.size} материалов", modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        val activeDomainCategory = selectedSection?.categories?.singleOrNull()
+                        val domainFilters = remember(activeDomainCategory) { domainQuickFiltersFor(activeDomainCategory) }
+                        val activeFilter = if (domainQuickFilter in domainFilters) domainQuickFilter else DomainQuickFilter.ALL
+                        val domainCount = remember(visibleEntries, activeFilter) {
+                            if (activeFilter == DomainQuickFilter.ALL) visibleEntries.size
+                            else visibleEntries.count { matchesDomainQuickFilter(it, activeFilter) }
+                        }
+                        Text("$domainCount материалов", modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        if (domainFilters.isNotEmpty()) {
+                            Row(
+                                Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(top = 4.dp),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                domainFilters.forEach { filter ->
+                                    FilterChip(
+                                        selected = activeFilter == filter,
+                                        onClick = { domainQuickFilter = filter },
+                                        label = { Text(filter.label) },
+                                        modifier = Modifier.heightIn(min = DikoraTokens.touchTarget)
+                                    )
+                                }
+                            }
+                        }
                     }
                     if (!unavailablePersonalBrowse && !searchPending && !searchFailed && visibleEntries.isEmpty()) {
                         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -1047,7 +1088,12 @@ fun KnowledgeScreen(
                     }
                 }
                 if (showArticleResults) {
-                    items(if (unavailablePersonalBrowse) emptyList() else visibleEntries, key = { "article:${it.article.id}" }) { entry ->
+                    val activeDomainCategory = selectedSection?.categories?.singleOrNull()
+                    val effectiveDomainFilter = if (domainQuickFilter in domainQuickFiltersFor(activeDomainCategory)) domainQuickFilter else DomainQuickFilter.ALL
+                    val displayedEntries = if (unavailablePersonalBrowse) emptyList()
+                        else if (effectiveDomainFilter == DomainQuickFilter.ALL) visibleEntries
+                        else visibleEntries.filter { matchesDomainQuickFilter(it, effectiveDomainFilter) }
+                    items(displayedEntries, key = { "article:${it.article.id}" }) { entry ->
                         Column {
                         if (compactCards) {
                             TextButton(onClick = { openArticle(entry, followArticleTrail = false) }) {
@@ -1153,6 +1199,21 @@ fun KnowledgeScreen(
                                 Text(if (expanded) "Свернуть дополнительные разделы" else "Все разделы · ${KnowledgeBrowseSection.entries.size}")
                             }
                         }
+                    }
+                }
+                item(key = "catalog-seasonal-spotlight") {
+                    KnowledgeSeasonalSpotlightSection(
+                        entries = allEntries,
+                        onOpenArticle = { entry -> openArticle(entry, followArticleTrail = false) }
+                    )
+                }
+                item(key = "catalog-field-quiz-entry") {
+                    OutlinedButton(
+                        onClick = { fieldQuizOpen = true },
+                        modifier = Modifier.fillMaxWidth().padding(top = 8.dp).heightIn(min = 48.dp),
+                        shape = DikoraTokens.controlRadius
+                    ) {
+                        Text("Полевая проверка знаний (офлайн)")
                     }
                 }
                 item(key = "catalog-field-preparation") {

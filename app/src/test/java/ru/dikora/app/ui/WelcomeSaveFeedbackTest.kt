@@ -80,7 +80,7 @@ class WelcomeSaveFeedbackTest {
         currentGuest().performScrollTo().assertIsEnabled().performClick()
         compose.waitUntil(15_000) {
             store.hasCompletedWelcome &&
-                compose.onAllNodesWithText("Куда сегодня", substring = true).fetchSemanticsNodes().isNotEmpty()
+                compose.onAllNodes(hasTestTag("home-journal-CREATE")).fetchSemanticsNodes().size == 1
         }
         assertTrue(store.hasCompletedWelcome)
         compose.onNodeWithText(inline).assertDoesNotExist()

@@ -19,7 +19,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
-import androidx.test.ext.junit.runners.AndroidJUnit4
+import org.robolectric.RobolectricTestRunner
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -29,7 +29,9 @@ import org.junit.runner.RunWith
  * Design Lab 3/5 — DikoraBottomSheet: visible states, accessible toggle
  * (drag is never the only path), large-font layout, dismissal contract.
  */
-@RunWith(AndroidJUnit4::class)
+@org.robolectric.annotation.GraphicsMode(org.robolectric.annotation.GraphicsMode.Mode.NATIVE)
+@RunWith(RobolectricTestRunner::class)
+@org.robolectric.annotation.Config(sdk = [34], application = android.app.Application::class)
 class DikoraBottomSheetUiTest {
 
     @get:Rule

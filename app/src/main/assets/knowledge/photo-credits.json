@@ -2243,18 +2243,6 @@
     "sha256": "7b3a2befe31bcbab22d06e6e980c5381d419edf9f251f47705f1762cb0e52c7f",
     "assetPath": "knowledge/photos/7b3a2befe31bcbab22d06e6e980c5381d419edf9f251f47705f1762cb0e52c7f.webp"
   },
-  "fungi-birch-polypore": {
-    "author": "Tocekas",
-    "sourceUrl": "https://commons.wikimedia.org/?curid=7579174",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/80/Inonotus_obliquus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "license": "CC-BY-SA-3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "description": "Берёзовый трутовик. Фото из Wikimedia Commons.",
-    "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
-    "identityReviewed": true,
-    "assetPath": "knowledge/photos/72a725bc6a7314b6ee40fb30bb3d4b2fa857c92245b93b7bf040d60870df7e8b.webp",
-    "sha256": "72a725bc6a7314b6ee40fb30bb3d4b2fa857c92245b93b7bf040d60870df7e8b"
-  },
   "fungi-artist-conk": {
     "author": "James Lindsey",
     "sourceUrl": "https://commons.wikimedia.org/?curid=3564939",
