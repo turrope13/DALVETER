@@ -1,0 +1,253 @@
+name: DALVETER Swiss fresh default exact receipt retry (no packages)
+on:
+  push:
+    branches: ['integration/petro-swiss-fresh-default-red-20261226']
+    paths: ['.github/workflows/petro-swiss-fresh-default-receipt-retry.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-swiss-fresh-default-green
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-swiss-fresh-default-red-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '101448ad47eb2eaa489e629d1bbf96bc7f4c3000' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[swiss-fresh-default-receipt-retry]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    env:
+      SOURCE: 101448ad47eb2eaa489e629d1bbf96bc7f4c3000
+      SOURCE_TREE: ef30f23589185e9363a667e3acbdf9453d920465
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify workflow-only retry and immutable reviewed source, tests and public assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' '.github/workflows/petro-swiss-fresh-default-receipt-retry.yml')"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/appearance/SwissFreshAppearanceStoreTest.kt)" = 28459d30903c8c6b37a40b90e78c118dc3100b66
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/appearance/AppearancePreferenceStoreTest.kt)" = 251da2618b4136700b3d77fa4dff7ed7d7fc9365
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissFreshDefaultRootUiTest.kt)" = 'c0b43777fb5a006a50785493d8aaea699af45ae6'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/HomeSwissPresentation.kt)" = '109f2c69addd996fe179e13498af4c6f7bc2779f'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/HomeDashboardComponents.kt)" = '9ccd42f2a996670b92fe8df880a29e354d709ff0'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/HomeSwissPresentationUiTest.kt)" = '16cf91fa55475dee0db70be6e2a9be5c033126d8'
+          printf '%s\n' 'bf3261976e4f37016f06e207809868a90183e31f3f76ed9a70ba6622b2ee035e  app/src/test/java/ru/dikora/app/ui/SwissFreshDefaultRootUiTest.kt' '7d720968ce06991e093f1944f62883a1b3dc304319f2a1ffe8cd6b62f92af442  app/src/main/assets/images/dalveter/swiss/weather_panorama.webp' 'b8d8fb5139374632ac6955568fe7e5011ac010e25a6766822902779ce7874e73  app/src/main/assets/images/dalveter/swiss/community_hikers.webp' | sha256sum --check
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/DikoraApp.kt)" = 'ed923d8a40be782bf6d6247f63b3b0563e18313f'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/appearance/AppearancePreferences.kt)" = '5c63aef509c85d61df36f7975d51932c6f24a5fb'
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-expanded.index"
+          git read-tree HEAD
+          git update-index --force-remove .github/workflows/petro-swiss-fresh-default-receipt-retry.yml
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-expanded.index"
+          test -z "$(git status --porcelain)"
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-swiss-fresh-default-green" >> "$GITHUB_ENV"
+          echo 'SWISS_FRESH_DEFAULT_RETRY_SCOPE_OK workflow only, exact unchanged source and all tests'
+      - name: Require actual accepted scoped fresh default RED metadata
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYMETA'
+          import json,os,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl): return None
+          opener=urllib.request.build_opener(NoRedirect())
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/51976411968'
+          headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json',
+              'X-GitHub-Api-Version':'2022-11-28','User-Agent':'DALVETER-fresh-default-swiss-metadata-gate'}
+          def metadata(url):
+              try:
+                  req=urllib.request.Request(url,headers=headers,method='GET')
+                  with opener.open(req,timeout=30) as reply:
+                      if reply.status!=200 or reply.geturl()!=url:raise ValueError()
+                      raw=reply.read(1000001)
+                  if len(raw)>1000000:raise ValueError()
+                  obj=json.loads(raw)
+                  if not isinstance(obj,dict):raise ValueError()
+                  return obj
+              except Exception:raise SystemExit('SWISS_FRESH_DEFAULT_RED_METADATA_REQUEST_REJECT') from None
+          r=metadata(base);j=metadata(base+'/jobs?filter=latest&per_page=100')
+          assert r['id']==51976411968 and r['head_sha']=='f50187dffa2d84cf4441388bbe7f62a10c936b11' and r['run_attempt']==1
+          assert r['status']=='completed' and r['conclusion']=='success' and r['event']=='push'
+          assert r['head_branch']=='integration/petro-swiss-fresh-default-red-20261226'
+          assert r['name']=='DALVETER Swiss fresh default strict RED'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-swiss-fresh-default-red.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER'
+          assert r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0]
+          assert job['id']==160702681537 and job['run_id']==51976411968 and job['head_sha']=='f50187dffa2d84cf4441388bbe7f62a10c936b11'
+          assert job['name']=='verify' and job['status']=='completed' and job['conclusion']=='success'
+          steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+          for n in ('Checkout exact SHA without retained credentials','Verify reviewed parent, test-only scope and exact original public assets',
+              'Require actual accepted Home pixel GREEN metadata','Run exact actual fresh default guest root regression','Require actual missing default after genuine controls and privacy guard'):
+              assert steps.get(n)==('completed','success')
+          print('SWISS_FRESH_DEFAULT_RED_METADATA_OK exact accepted prior RED')
+          PYMETA
+      - name: Bind actual failed GREEN receipt metadata (no acceptance)
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYMETA'
+          import json,os,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl): return None
+          opener=urllib.request.build_opener(NoRedirect())
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/51977420091'
+          headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json',
+              'X-GitHub-Api-Version':'2022-11-28','User-Agent':'DALVETER-fresh-default-swiss-metadata-gate'}
+          def metadata(url):
+              try:
+                  req=urllib.request.Request(url,headers=headers,method='GET')
+                  with opener.open(req,timeout=30) as reply:
+                      if reply.status!=200 or reply.geturl()!=url:raise ValueError()
+                      raw=reply.read(1000001)
+                  if len(raw)>1000000:raise ValueError()
+                  obj=json.loads(raw)
+                  if not isinstance(obj,dict):raise ValueError()
+                  return obj
+              except Exception:raise SystemExit('SWISS_FRESH_DEFAULT_FAILED_RECEIPT_REQUEST_REJECT') from None
+          r=metadata(base);j=metadata(base+'/jobs?filter=latest&per_page=100')
+          assert r['id']==51977420091 and r['head_sha']==os.environ['SOURCE'] and r['run_attempt']==1
+          assert r['status']=='completed' and r['conclusion']=='failure' and r['event']=='push'
+          assert r['head_branch']=='integration/petro-swiss-fresh-default-red-20261226'
+          assert r['name']=='DALVETER Swiss fresh default strict GREEN (no packages)'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-swiss-fresh-default-green.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER'
+          assert r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0]
+          assert job['id']==160705877394 and job['run_id']==51977420091 and job['head_sha']==os.environ['SOURCE']
+          assert job['name']=='verify' and job['status']=='completed' and job['conclusion']=='failure'
+          steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+          for n,c in [('Checkout exact SHA without retained credentials','success'),
+              ('Verify reviewed parent, two source blobs, new store tests and exact public assets','success'),
+              ('Require actual accepted scoped fresh default RED metadata','success'),
+              ('Run exact twenty-one fresh default and retained store tests','success'),
+              ('Require exact twenty-one passing tests and real fresh root privacy receipts','failure')]:
+              assert steps.get(n)==('completed',c)
+          print('SWISS_FRESH_DEFAULT_FAILED_RECEIPT_METADATA_OK successful test task but failed receipt; no prior acceptance')
+          PYMETA
+      - name: Run exact twenty-two fresh default and retained store tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test -z "${DALVETER_PREVIEW_DIR:-}"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain --continue
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest
+            --tests 'ru.dikora.app.ui.SwissFreshDefaultRootUiTest.freshAbsentAppearanceUsesSwissWithoutWritingDocument'
+            --tests 'ru.dikora.app.data.appearance.SwissFreshAppearanceStoreTest'
+            --tests 'ru.dikora.app.data.appearance.AppearancePreferenceStoreTest')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/swiss-fresh-default-dry.txt" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/swiss-fresh-default-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/swiss-fresh-default-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/swiss-fresh-default.log" 2>&1 || rc=$?
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/swiss-fresh-default-rc"
+          echo "SWISS_FRESH_DEFAULT_GREEN_GRADLE_RC=$rc"
+          test "$rc" = 0
+      - name: Require exact twenty-two passing tests and real fresh root privacy receipts
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          test "$(cat "$RUNNER_TEMP/swiss-fresh-default-rc")" = 0
+          python3 - <<'PYCODE'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          root_class='ru.dikora.app.ui.SwissFreshDefaultRootUiTest'
+          fresh='ru.dikora.app.data.appearance.SwissFreshAppearanceStoreTest'
+          old='ru.dikora.app.data.appearance.AppearancePreferenceStoreTest'
+          expected={
+            root_class:{'freshAbsentAppearanceUsesSwissWithoutWritingDocument'},
+            fresh:{'positivelyAbsentDocumentAloneSelectsSwissAndNeverWrites',
+                'everyPresentSupportedVersionRetainsExactOriginalRawAndCustomFields',
+                'presentMalformedUnknownAndWrongTypeRetainNeutralFallbackAndRawType',
+                'failedContainsDoesNotInferAbsenceOrReadDocument','presentUnreadableDocumentDoesNotBecomeSwissOrWrite',
+                'cancellationPropagatesAtBothPresenceAndReadStages','explicitResetRemainsLegacyNeutralAndNeverReappliesFreshDefault'},
+            old:{'explicitSaveAndResetPersistAcrossStoreInstancesAndKeepUnrelatedKeys',
+                'v2StylePersistsInSameKeyOnlyOnExplicitSaveAndKeepsCustomColors','obsoleteUnshippedVersionKeyIsUntouchedByReadAndExplicitReset',
+                'v2MigrationIsReadOnlyUntilOneConfirmedExplicitSave','malformedOrUnknownStoredDataIsNotSilentlyRewritten',
+                'invalidSaveDoesNotOverwriteExistingDocument','exclusiveRestoreAdmissionBlocksBothSaveAndExplicitReset',
+                'falseCommitIsUncertainAndNeverRetriedEvenWhenMemoryChanges','trueCommitRequiresExactRawReadbackEvenForReset',
+                'unreadableReadbackIsUncertainWithoutRetry','cancellationIsNotConvertedToUncertain','contextAdapterUsesOnlyDedicatedNamespaceAndExplicitWrites',
+                'oldV3StaysByteExactUntilExplicitPremiumSaveAndLegacyReset','malformedPremiumAndUnknownFuturePayloadStayRawWithoutRepair'}
+          }
+          assert sum(map(len,expected.values()))==22
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert len(files)==3
+          # Only fixed aliases/known method names are emitted, never raw XML or
+          # unconstrained external strings. Any unknown, duplicate or omitted identity fails closed.
+          aliases={root_class:'root',fresh:'fresh_store',old:'retained_store'}
+          universe=set().union(*expected.values())
+          seen={};rows=[];bad=0;total=0
+          for p in files:
+              assert p.is_file() and not p.is_symlink() and p.stat().st_size<=4_000_000
+              suite=ET.parse(p).getroot()
+              assert suite.tag=='testsuite' and all(suite.get(k)=='0' for k in ('failures','errors','skipped'))
+              cases=list(suite.iter('testcase'))
+              assert int(suite.get('tests','-1'))==len(cases)
+              for t in cases:
+                  c=t.get('classname');m=t.get('name');total+=1
+                  valid=c in expected and m in expected[c]
+                  duplicate=valid and m in seen.setdefault(c,set())
+                  clean=not any(t.findall(tag) for tag in ('failure','error','skipped'))
+                  if not valid or duplicate or not clean:
+                      bad+=1
+                      print('SWISS_FRESH_DEFAULT_IDENTITY_REJECT',aliases.get(c,'unknown_class'),
+                          m if m in universe else 'unknown_method','duplicate',int(duplicate),'clean',int(clean))
+                  if valid and not duplicate: seen[c].add(m)
+              if cases and cases[0].get('classname')==root_class:
+                  rows='\n'.join(x.text or '' for x in suite.iter('system-out')).splitlines()
+          for c in expected:
+              actual=seen.get(c,set())
+              print('SWISS_FRESH_DEFAULT_INVENTORY',aliases[c],'expected',len(expected[c]),'actual',len(actual))
+              for m in sorted(expected[c]-actual): print('SWISS_FRESH_DEFAULT_MISSING_METHOD',aliases[c],m)
+          assert bad==0 and total==22 and seen==expected
+          assert rows.count('SWISS_FRESH_DEFAULT_CONTROLS_OK absent=1 writes=0 tabs=5 cards=3')==1
+          assert rows.count('SWISS_FRESH_DEFAULT_PASS absent=1 writes=0 masthead=1 dock=1 photo=1')==1
+          fixtures=[l for l in rows if l.startswith('JOURNAL_FIXTURE caseBits=')]
+          guards=[l for l in rows if l.startswith('JOURNAL_GUARD caseBits=')]
+          releases=[l for l in rows if l.startswith('JOURNAL_FIXTURE_RELEASE caseBits=')]
+          assert len(fixtures)==len(releases)==1 and len(guards)==3
+          assert all('caseBits=11000 night=0' in l and l.endswith('accepted=1') for l in fixtures+guards+releases)
+          for phase,witness in [('BEFORE_ROOT','0'),('ROOT_READY','1'),('AFTER_CLEANUP','1')]:
+              assert sum(f'phase={phase} rootWitness={witness}' in l for l in guards)==1
+          print('SWISS_FRESH_DEFAULT_GREEN_CONFIRMED pass=22 actual_root=1 new_store=7 unchanged_store=14 skip=0')
+          PYCODE
