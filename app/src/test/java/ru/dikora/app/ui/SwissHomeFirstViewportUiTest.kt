@@ -133,14 +133,14 @@ class SwissHomeFirstViewportUiTest {
         val localPrefs = context.getSharedPreferences("dikora_local", Context.MODE_PRIVATE)
         val oldWelcome = if (localPrefs.contains("welcome_complete")) localPrefs.getBoolean("welcome_complete", false) else null
         val oldDark = if (localPrefs.contains("dark_theme")) localPrefs.getBoolean("dark_theme", false) else null
-        val legacy = localPrefs.getString("journal_entries", null)
+        val legacyJournalRaw = localPrefs.getString("journal_entries", null)
         val legacyPresent = localPrefs.contains("journal_entries")
         val savedPlaces = localPrefs.getString("saved_places", null)
         val placesPresent = localPrefs.contains("saved_places")
         val mapNetwork = context.getSharedPreferences("map_network", Context.MODE_PRIVATE)
         val mapConsentPresent = mapNetwork.contains("enabled")
         // Fail closed before entering root. No raw trip, place or region value in errors.
-        assertTrue("Only absent or empty synthetic legacy input", legacy == null || legacy == "[]")
+        assertTrue("Only absent or empty synthetic legacy input", legacyJournalRaw == null || legacyJournalRaw == "[]")
         assertTrue("Only absent or empty synthetic saved places", savedPlaces == null || savedPlaces == "[]")
         assertTrue("Only a synthetic guest without a home region",
             store.homeRegionId == null && localPrefs.getString("home_region_id_v1", null) == null &&
@@ -158,7 +158,7 @@ class SwissHomeFirstViewportUiTest {
             assertFalse("Map consent remains false", mapNetwork.getBoolean("enabled", false))
             assertTrue("Map consent presence unchanged", mapNetwork.contains("enabled") == mapConsentPresent)
             assertTrue("Legacy journal raw and presence unchanged",
-                localPrefs.getString("journal_entries", null) == legacy && localPrefs.contains("journal_entries") == legacyPresent)
+                localPrefs.getString("journal_entries", null) == legacyJournalRaw && localPrefs.contains("journal_entries") == legacyPresent)
             assertTrue("Saved places raw and presence unchanged",
                 localPrefs.getString("saved_places", null) == savedPlaces && localPrefs.contains("saved_places") == placesPresent)
         }
