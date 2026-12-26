@@ -1,0 +1,184 @@
+# LOCAL TEMPLATE ONLY. Never publish until the actual RED run is complete,
+# successful, verifies the intended JOURNAL badge failure, and its exact
+# head commit/tree/run ID match all three explicit placeholders.
+name: DALVETER UI Feature catalogue badge GREEN
+on:
+  push:
+    branches: ['integration/petro-ui-catalogue-20261226']
+    paths: ['.github/workflows/petro-ui-catalogue-badge-green.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-ui-catalogue-badge-green
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-ui-catalogue-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'df8f3986d7cf028b8d0cab65f118b143e68afc99' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[ui-catalogue-badge-green]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: 'df8f3986d7cf028b8d0cab65f118b143e68afc99'
+      SOURCE_TREE: 'e6ace891eb1bea6f23dfd7624978e9d13077884e'
+      RED_RUN_ID: '51939383426'
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify reviewed parent, source-only delta and toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE" =~ ^[0-9a-f]{40}$ && "$SOURCE_TREE" =~ ^[0-9a-f]{40}$ && "$RED_RUN_ID" =~ ^[0-9]+$ ]]
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-only "$SOURCE" HEAD | sort)" = "$(printf '%s\n' '.github/workflows/petro-ui-catalogue-badge-green.yml' 'app/src/main/java/ru/dikora/app/ui/screens/FeatureCatalogScreen.kt')"
+          test "$(git diff --diff-filter=A --name-only "$SOURCE" HEAD)" = '.github/workflows/petro-ui-catalogue-badge-green.yml'
+          test "$(git diff --diff-filter=M --name-only "$SOURCE" HEAD)" = 'app/src/main/java/ru/dikora/app/ui/screens/FeatureCatalogScreen.kt'
+          test "$(git rev-parse "$SOURCE:app/src/main/java/ru/dikora/app/ui/screens/FeatureCatalogScreen.kt")" = '2cb6193140685fa96951456e2b320480c64a4a09'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/FeatureCatalogScreen.kt)" = '3ebe53ad9b1797075d1ed7d12d63eaf3de90c7e2'
+          test "$(git rev-parse "$SOURCE:app/src/test/java/ru/dikora/app/ui/screens/FeatureCatalogBadgeLayoutUiTest.kt")" = '7a5b6bd96c0294c67688266747676bbadc519817'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/FeatureCatalogBadgeLayoutUiTest.kt)" = '7a5b6bd96c0294c67688266747676bbadc519817'
+          test "$(git rev-parse "$SOURCE:.github/workflows/petro-ui-catalogue-badge-red.yml")" = '80537db59f02940414581871a31989bbcdb0ef2c'
+          test -z "$(git status --porcelain)"
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-ui-catalogue-badge-green" >> "$GITHUB_ENV"
+          echo 'UI_CATALOGUE_GREEN_SCOPE_OK exact RED test retained; source-only fix and workflow'
+      - name: Verify prior RED CI job and actual intended failure markers
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # Read-only GitHub Actions API; no raw log or authorization output.
+          api="https://api.github.com/repos/$GITHUB_REPOSITORY/actions/runs/$RED_RUN_ID"
+          curl --fail --silent --show-error --max-time 30 --max-filesize 1000000 \
+            -H "Authorization: Bearer $GH_READ_TOKEN" -H 'Accept: application/vnd.github+json' \
+            -H 'X-GitHub-Api-Version: 2022-11-28' "$api" > "$RUNNER_TEMP/catalogue-red-run.json"
+          curl --fail --silent --show-error --max-time 30 --max-filesize 1000000 \
+            -H "Authorization: Bearer $GH_READ_TOKEN" -H 'Accept: application/vnd.github+json' \
+            -H 'X-GitHub-Api-Version: 2022-11-28' "$api/jobs?filter=latest&per_page=100" > "$RUNNER_TEMP/catalogue-red-jobs.json"
+          python3 - <<'PYCODE'
+          import os,json
+          from pathlib import Path
+          root=Path(os.environ['RUNNER_TEMP'])
+          r=json.loads((root/'catalogue-red-run.json').read_text())
+          j=json.loads((root/'catalogue-red-jobs.json').read_text())
+          assert r['id']==int(os.environ['RED_RUN_ID']) and r['head_sha']==os.environ['SOURCE']
+          assert r['status']=='completed' and r['conclusion']=='success' and r['run_attempt']==1
+          assert r['event']=='push' and r['head_branch']=='integration/petro-ui-catalogue-20261226'
+          assert r['name']=='DALVETER UI Feature catalogue badge RED' and r['path'].split('@',1)[0]=='.github/workflows/petro-ui-catalogue-badge-red.yml'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0]
+          assert job['name']=='verify' and job['conclusion']=='success'
+          steps={s['name']:s['conclusion'] for s in job['steps']}
+          for name in ('Verify reviewed parent, test-only scope and toolchain',
+                       'Run exact catalogue badge regressions, no native or packaging',
+                       'Require actual normal-phone JOURNAL RED and no unrelated failures'):
+              assert steps.get(name)=='success', 'RED verification did not execute successfully'
+          assert isinstance(job['id'],int) and job['id']>0
+          (root/'catalogue-red-job-id').write_text(str(job['id']))
+          PYCODE
+          red_job_id=$(cat "$RUNNER_TEMP/catalogue-red-job-id")
+          [[ "$red_job_id" =~ ^[0-9]+$ ]]
+          # The API redirects to a temporary signed object. Do not use
+          # --location-trusted or forward the token to another host.
+          curl --fail --silent --show-error --location --max-time 30 --max-filesize 8000000 \
+            -H "Authorization: Bearer $GH_READ_TOKEN" -H 'Accept: application/vnd.github+json' \
+            -H 'X-GitHub-Api-Version: 2022-11-28' \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/jobs/$red_job_id/logs" > "$RUNNER_TEMP/catalogue-red-job.log"
+          python3 - <<'PYCODE'
+          import os,re,gzip
+          from pathlib import Path
+          path=Path(os.environ['RUNNER_TEMP'])/'catalogue-red-job.log'
+          assert 0<path.stat().st_size<=8_000_000
+          raw=path.read_bytes()
+          if raw.startswith(b'\x1f\x8b'):
+              with gzip.open(path,'rb') as handle: raw=handle.read(16_000_001)
+              assert len(raw)<=16_000_000
+          # Accept actual marker output lines, not echoed shell/Python script source.
+          lines=[]
+          for line in raw.decode('utf-8',errors='strict').splitlines():
+              line=re.sub(r'\x1b\[[0-9;]*m','',line)
+              line=re.sub(r'^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z\s+','',line).strip()
+              lines.append(line)
+          def exact(pattern): return [re.fullmatch(pattern,s) for s in lines if re.fullmatch(pattern,s)]
+          counts=exact(r'UI_CATALOGUE_RED_TESTS executed=2 failed=([12]) skipped=0')
+          normal=exact(r'UI_CATALOGUE_BADGE_LAYOUT_REJECTED historyBadgeDoesNotSplitOnNormalPhone lines=(\d+) font=1\.0')
+          compact=exact(r'UI_CATALOGUE_BADGE_LAYOUT_REJECTED allLongBadgesRemainCompleteAtDoubleFont lines=(\d+) font=2\.0')
+          receipt=exact(r'UI_CATALOGUE_RED_CONFIRMED normal JOURNAL failed; compact=(intended RED|PASS)')
+          assert len(counts)==len(normal)==len(receipt)==1, 'RED receipt not exact'
+          assert len(compact)==(1 if receipt[0].group(1)=='intended RED' else 0)
+          assert int(counts[0].group(1))==1+len(compact)
+          print('UI_CATALOGUE_RED_RECEIPT_OK actual normal JOURNAL failure and matching compact outcome')
+          PYCODE
+      - name: Run exact catalogue badge regressions GREEN, no native or packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+            :app:testDebugUnitTest
+            --tests 'ru.dikora.app.ui.screens.FeatureCatalogBadgeLayoutUiTest.historyBadgeDoesNotSplitOnNormalPhone'
+            --tests 'ru.dikora.app.ui.screens.FeatureCatalogBadgeLayoutUiTest.allLongBadgesRemainCompleteAtDoubleFont')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/reconcile-dry.txt" 2>&1 || { echo "UI_CATALOGUE_GREEN_DRY_RUN_FAILED"; exit 1; }
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/reconcile-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*)[[:space:]]' "$RUNNER_TEMP/reconcile-dry.txt"; then exit 1; fi
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/reconcile-test.log" 2>&1 || rc=$?
+          echo "UI_CATALOGUE_GREEN_GRADLE_RC=$rc"
+          grep -E '(^e: |^> Task .* FAILED|FEATURE_CATALOG_BADGE_LAYOUT_REJECTED|^BUILD (FAILED|SUCCESSFUL))' "$RUNNER_TEMP/reconcile-test.log" | cut -c1-400 | tail -30 || true
+          test "$rc" -eq 0
+      - name: Require 2 of 2 original tests pass without skips or packaging
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PYCODE'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          cls='ru.dikora.app.ui.screens.FeatureCatalogBadgeLayoutUiTest'
+          expected={(cls,'historyBadgeDoesNotSplitOnNormalPhone'),(cls,'allLongBadgesRemainCompleteAtDoubleFont')}
+          seen=set(); failures=[]; skips=0
+          for p in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              assert p.stat().st_size <= 4_000_000
+              for c in ET.parse(p).getroot().iter('testcase'):
+                  key=(c.get('classname'),c.get('name'))
+                  assert key in expected and key not in seen, 'unexpected or duplicate test: '+str(key)
+                  seen.add(key)
+                  f=c.find('failure')
+                  if f is None: f=c.find('error')
+                  if f is not None: failures.append((key,f.get('type','')))
+                  if c.find('skipped') is not None: skips+=1
+          print(f'UI_CATALOGUE_GREEN_TESTS executed={len(seen)} failed={len(failures)} skipped={skips}')
+          assert seen==expected and skips==0 and not failures, 'not the expected GREEN'
+          print('UI_CATALOGUE_GREEN_CONFIRMED normal and compact badge layout tests 2/2 pass; no screenshot claimed')
+          PYCODE
