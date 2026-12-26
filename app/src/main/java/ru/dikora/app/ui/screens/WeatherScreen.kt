@@ -695,6 +695,8 @@ fun WeatherScreen(
                         }
                     }
                     Text("Погодные данные не предназначены для решений, связанных с безопасностью. Сверяйся с официальными службами.", modifier = Modifier.padding(top = 12.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    // Visual ornament only for the existing no-source state, never a forecast.
+                    if (selectedLocation == null && !forecastSourceConfigured && !showForecastRefresh) WeatherV2ForecastDecoration()
                 }
                 WeatherSection.DIARY -> {
                     WeatherSectionHeading("Погодный дневник", "Ручные заметки работают офлайн и всегда помечаются как пользовательские записи.")
