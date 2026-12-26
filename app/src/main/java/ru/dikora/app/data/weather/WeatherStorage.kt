@@ -14,7 +14,7 @@ interface WeatherStorage {
 }
 
 /** New, isolated local store. A corrupt snapshot is never replaced with an empty one. */
-class SharedPreferencesWeatherStorage private constructor(context: Context, name: String) : WeatherStorage {
+class SharedPreferencesWeatherStorage private constructor(context: Context, private val name: String) : WeatherStorage {
     constructor(context: Context) : this(context, PREFERENCES_NAME)
 
     private val preferences = context.applicationContext.getSharedPreferences(name, Context.MODE_PRIVATE)
@@ -40,11 +40,19 @@ class SharedPreferencesWeatherStorage private constructor(context: Context, name
                 val encoded = runCatching { updated.toJson().toString() }.getOrElse {
                     return@synchronized WeatherWriteResult.Failure(it.message ?: "Не удалось подготовить запись WEATHER.")
                 }
+                // Round-trip before replacing the sole durable copy.
+                val decoded = runCatching { JSONObject(encoded).toSnapshot() }.getOrNull()
+                if (decoded != updated) return@synchronized WeatherWriteResult.Failure(
+                    "Не удалось проверить данные WEATHER до записи. Исходные данные сохранены."
+                )
                 val committed = runCatching { preferences.edit().putString(SNAPSHOT_KEY, encoded).commit() }.getOrDefault(false)
                 val after = loadUnsafe()
                 if (committed && after is WeatherLoadResult.Success && after.locations == updated.locations && after.observations == updated.observations && after.forecasts == updated.forecasts) {
                     WeatherWriteResult.Updated(updated)
                 } else {
+                    // commit(false) can still change process memory. Do not write that
+                    // unverified snapshot back or unlink media until disk is reloaded.
+                    uncertainStores.add(name)
                     WeatherWriteResult.Failure(
                         if (committed) "Сохранение WEATHER не подтверждено повторным чтением. Исходная запись могла сохраниться; проверь данные перед повтором."
                         else "Не удалось подтвердить сохранение WEATHER. Исходная запись могла сохраниться; проверь данные перед повтором.",
@@ -55,7 +63,9 @@ class SharedPreferencesWeatherStorage private constructor(context: Context, name
         }
     }
 
-    private fun loadUnsafe(): WeatherLoadResult = try {
+    private fun loadUnsafe(): WeatherLoadResult = if (name in uncertainStores) {
+        WeatherLoadResult.Failure("Запись WEATHER не подтверждена. Перезапусти приложение для повторного чтения с диска.")
+    } else try {
         val raw = preferences.getString(SNAPSHOT_KEY, null)
         val snapshot = if (raw == null) WeatherSnapshot() else JSONObject(raw).toSnapshot()
         validate(snapshot)
@@ -153,6 +163,7 @@ class SharedPreferencesWeatherStorage private constructor(context: Context, name
     }
 
     private fun JSONObject.toForecastPoint(): WeatherForecastPoint = WeatherForecastPoint(
+        precipitationNext6hMm = optionalDouble("precipitationNext6hMm"),
         time = requiredLong("time"), temperatureC = optionalDouble("temperatureC"), feelsLikeC = optionalDouble("feelsLikeC"),
         precipitationProbabilityPercent = optionalInt("precipitationProbabilityPercent"), precipitationMm = optionalDouble("precipitationMm"),
         windSpeedMps = optionalDouble("windSpeedMps"), windDirectionDegrees = optionalInt("windDirectionDegrees"),
@@ -171,6 +182,7 @@ class SharedPreferencesWeatherStorage private constructor(context: Context, name
             .put("longitudeKey", it.longitudeKey).put("lastModified", it.lastModified ?: JSONObject.NULL)) } }
 
     private fun WeatherForecastPoint.toJson() = JSONObject()
+        .apply { precipitationNext6hMm?.let { put("precipitationNext6hMm", it) } }
         .put("time", time).put("temperatureC", temperatureC ?: JSONObject.NULL).put("feelsLikeC", feelsLikeC ?: JSONObject.NULL)
         .put("precipitationProbabilityPercent", precipitationProbabilityPercent ?: JSONObject.NULL).put("precipitationMm", precipitationMm ?: JSONObject.NULL)
         .put("windSpeedMps", windSpeedMps ?: JSONObject.NULL).put("windDirectionDegrees", windDirectionDegrees ?: JSONObject.NULL)
@@ -218,6 +230,9 @@ class SharedPreferencesWeatherStorage private constructor(context: Context, name
             require(forecast.sourceName.isNotBlank() && forecast.sourceName.length <= 200 && forecast.attribution.length <= 1000) { "Источник прогноза указан неверно." }
             require((listOfNotNull(forecast.current) + forecast.hourly + forecast.daily).size <= MAX_FORECAST_POINTS) { "В локальном прогнозе слишком много временных точек." }
             (listOfNotNull(forecast.current) + forecast.hourly + forecast.daily).forEach { point ->
+                require(point.precipitationNext6hMm == null || point.precipitationNext6hMm in 0.0..1000.0) {
+                    "Некорректное количество осадков за шесть часов."
+                }
                 require(point.time > 0L) { "Время погодной точки указано неверно." }
                 require(listOfNotNull(point.temperatureC, point.feelsLikeC).all { it.isFinite() && it in -100.0..70.0 }) { "Температура прогноза вне допустимого диапазона." }
                 require(listOfNotNull(point.windSpeedMps, point.windGustMps).all { it.isFinite() && it >= 0.0 }) { "Скорость ветра прогноза указана неверно." }
@@ -249,6 +264,7 @@ class SharedPreferencesWeatherStorage private constructor(context: Context, name
     }
 
     companion object {
+        private val uncertainStores = mutableSetOf<String>()
         const val PREFERENCES_NAME = "dikora_weather"
         internal fun cityPilot(context: Context) = SharedPreferencesWeatherStorage(context, "dalveter_met_city_pilot")
         private const val SNAPSHOT_KEY = "weather_v1"

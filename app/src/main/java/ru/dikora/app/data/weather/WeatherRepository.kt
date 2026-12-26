@@ -223,7 +223,8 @@ class WeatherRepository(
     fun photoFile(name: String): File = photoStore.file(name)
     fun discardPhoto(name: String): Boolean = photoMutation({ false }) {
         val snapshot = storage.load() as? WeatherLoadResult.Success ?: return@photoMutation false
-        if (snapshot.observations.any { it.photoFileName == name }) false else photoStore.delete(name)
+        if (snapshot.observations.any { it.photoFileName == name }) return@photoMutation false
+        photoStore.delete(name)
     }
 
     // Keep actual selection order even after a wall-clock rollback or same-millisecond saves.
@@ -250,7 +251,8 @@ class WeatherRepository(
 
     fun saveForecast(forecast: WeatherForecast): WeatherWriteResult = saveForecastForLocation(forecast, null)
 
-    private fun saveForecastForLocation(forecast: WeatherForecast, requested: WeatherLocation?): WeatherWriteResult = storage.update { snapshot ->
+    private fun saveForecastForLocation(forecast: WeatherForecast, requested: WeatherLocation?,
+        before: WeatherLoadResult.Success? = null): WeatherWriteResult = storage.update { snapshot ->
         require(forecast.metCache == null) { "HTTP-метаданные сохраняются только через проверенную транзакцию MET." }
         val location = snapshot.locations.singleOrNull { it.id == forecast.locationId }
             ?: error("Нельзя сохранить прогноз для невыбранного места.")
@@ -259,6 +261,12 @@ class WeatherRepository(
         val candidates = snapshot.forecasts.filter { it.locationId == forecast.locationId }
         require(candidates.size <= 1) { "Погодный кэш неоднозначен." }
         val previous = candidates.singleOrNull()
+        if (before != null) {
+            require(before.sameSelection(snapshot.locations, location.id)) { "Выбор места изменился во время запроса." }
+            require(previous == before.forecasts.singleOrNull { it.locationId == location.id }) {
+                "Прогноз уже изменился во время запроса."
+            }
+        }
         forecastReplacementProblem(previous, forecast, forecastClock())?.let { error(it) }
         val updated = snapshot.forecasts.filterNot { it.locationId == forecast.locationId } + forecast
         snapshot.copy(forecasts = updated.sortedByDescending(WeatherForecast::fetchedAt))
@@ -286,10 +294,10 @@ class WeatherRepository(
             left.latitude == right.latitude && left.longitude == right.longitude &&
             (left.latitude != null || left.name == right.name)
 
-    private fun cachedForRequest(requested: WeatherLocation): WeatherForecast? {
+    private fun cachedForRequest(requested: WeatherLocation, before: WeatherLoadResult.Success): WeatherForecast? {
         val snapshot = storage.load() as? WeatherLoadResult.Success ?: return null
         val location = snapshot.locations.singleOrNull { it.id == requested.id } ?: return null
-        if (!sameForecastLocation(location, requested)) return null
+        if (!before.sameSelection(snapshot.locations, requested.id) || !sameForecastLocation(location, requested)) return null
         return snapshot.forecasts.singleOrNull { it.locationId == requested.id }
             ?.takeIf { it.belongsTo(location) && forecastCacheUsable(it, forecastClock()) }
     }
@@ -311,7 +319,14 @@ class WeatherRepository(
         }
     }
 
-    suspend fun fetchForecast(location: WeatherLocation, explicitRecheck: Boolean = false): WeatherForecastResult {
+    suspend fun fetchForecast(location: WeatherLocation, explicitRecheck: Boolean = false): WeatherForecastResult =
+        fetchAuthorizedForecast(location, explicitRecheck) { true }
+
+    internal suspend fun fetchAuthorizedForecast(
+        location: WeatherLocation,
+        explicitRecheck: Boolean,
+        authorized: () -> Boolean,
+    ): WeatherForecastResult {
         val context = currentCoroutineContext()
         context.ensureActive()
         val before = storage.load() as? WeatherLoadResult.Success
@@ -332,20 +347,23 @@ class WeatherRepository(
         fun fallback(result: WeatherForecastResult, reason: WeatherForecastFallback): WeatherForecastResult {
             context.ensureActive()
             // Re-read persisted data: the original place may have moved or been deleted during the request.
-            val lastGood = cachedForRequest(location)
+            val lastGood = cachedForRequest(location, before)
             context.ensureActive()
             return lastGood?.let { WeatherForecastResult.Available(it, fromCache = true, fallback = reason) } ?: result
         }
 
         return try {
+            val denied = WeatherForecastResult.Unavailable("Запрос больше не разрешён.")
+            if (!authorized()) return denied
             val result = forecastProvider.fetch(location)
+            if (!authorized()) return denied
             context.ensureActive()
             when (result) {
                 is WeatherForecastResult.Available -> {
                     if (result.forecast.locationId != location.id) {
                         fallback(WeatherForecastResult.Failure("Источник вернул прогноз для другого места."),
                             WeatherForecastFallback.ERROR)
-                    } else when (val saved = saveForecastForLocation(result.forecast, location)) {
+                    } else when (val saved = saveForecastForLocation(result.forecast, location, before)) {
                         is WeatherWriteResult.Updated -> result
                         is WeatherWriteResult.Failure -> fallback(
                             WeatherForecastResult.Failure("Прогноз получен, но его локальное сохранение не подтверждено: ${saved.message}"),
@@ -360,7 +378,7 @@ class WeatherRepository(
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (error: Exception) {
-            fallback(WeatherForecastResult.Failure(error.message ?: "Не удалось получить прогноз."),
+            fallback(WeatherForecastResult.Failure("Не удалось получить прогноз. Проверь подключение к сети."),
                 WeatherForecastFallback.ERROR)
         }
     }

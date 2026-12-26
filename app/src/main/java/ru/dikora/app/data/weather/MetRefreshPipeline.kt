@@ -53,6 +53,7 @@ internal class MetRefreshPipeline(
                     val saved = update { snapshot ->
                         checkCancellation()
                         require(authorized()) { "Нет разрешения на обновление MET" }
+                        require(initial.sameSelection(snapshot.locations, location.id)) { "Выбор места изменился" }
                         val commitAt = clock()
                         require(dispatched.receivedAt in now..commitAt) { "Время изменилось во время запроса" }
                         val updated = MetCacheTransaction.apply(snapshot, location, previous, dispatched.request,
