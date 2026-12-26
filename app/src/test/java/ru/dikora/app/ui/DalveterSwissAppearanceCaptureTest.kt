@@ -11,6 +11,8 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.unit.dp
@@ -71,10 +73,28 @@ class DalveterSwissAppearanceCaptureTest {
         compose.waitForIdle()
         capture("swiss-appearance-gallery")
         node("appearance-accent-ocean").performScrollTo().assertIsEnabled().performTouchInput{click(center)}.assertIsSelected()
-        node("appearance-hue").performScrollTo().assertIsEnabled().performSemanticsAction(SemanticsActions.SetProgress){assertTrue(it(210f))}
-        compose.onNodeWithText("Оттенок для выбора: 210°").assertIsDisplayed()
-        node("appearance-hue-spectrum").assertIsDisplayed()
-        node("appearance-hex").assertIsDisplayed()
+        val hue=node("appearance-hue").performScrollTo().assertIsEnabled()
+        hue.performSemanticsAction(SemanticsActions.SetProgress){assertTrue(it(210f))}
+        // The native Slider merges its passive track semantics. The accepted
+        // earlier hue proof uses the unmerged tree for the actual track/swatch.
+        val spectrum=compose.onNodeWithTag("appearance-hue-spectrum",useUnmergedTree=true)
+        val hex=node("appearance-hex")
+        val swatch=compose.onNodeWithTag("appearance-hue-draft-swatch",useUnmergedTree=true)
+        // Actual scroll, not a crop/reposition: HEX precedes the slider and
+        // swatch immediately follows it in the production screen.
+        hex.performScrollTo()
+        spectrum.performScrollTo()
+        swatch.performScrollTo()
+        compose.waitForIdle()
+        hue.assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription,"210°"))
+        hex.assert(SemanticsMatcher.expectValue(SemanticsProperties.EditableText,AnnotatedString("#4F90D1")))
+        assertFullyVisible(compose.onNodeWithText("Оттенок для выбора: 210°"))
+        assertFullyVisible(hex)
+        assertFullyVisible(hue.assertHeightIsAtLeast(48.dp))
+        assertFullyVisible(spectrum.assertHasNoClickAction().assertHeightIsEqualTo(16.dp))
+        assertFullyVisible(swatch.assertHasNoClickAction())
+        assertFullyVisible(compose.onNodeWithText("Черновик акцента: #4F90D1"))
+        println("SWISS_APPEARANCE_CUSTOMIZATION_VIEW_READY hue=210 hex=4F90D1 spectrum=1 swatch=1 full=1")
         capture("swiss-appearance-customization")
         node("appearance-apply").performScrollTo().assertIsEnabled().performTouchInput{click(center)}
         node("appearance-confirm").assertIsDisplayed()
@@ -82,6 +102,12 @@ class DalveterSwissAppearanceCaptureTest {
         node("appearance-confirm").assertDoesNotExist()
         compose.runOnIdle{assertTrue(submissions.isEmpty())}
         println("SWISS_APPEARANCE_CAPTURE_VERIFIED featured=8 controls=1 cancelled=1 writes=0")
+    }
+    private fun assertFullyVisible(n:SemanticsNodeInteraction) {
+        n.assertIsDisplayed()
+        val full=n.getUnclippedBoundsInRoot();val actual=n.getBoundsInRoot()
+        assertEquals(full.top.value,actual.top.value,1f);assertEquals(full.bottom.value,actual.bottom.value,1f)
+        assertEquals(full.left.value,actual.left.value,1f);assertEquals(full.right.value,actual.right.value,1f)
     }
     private fun capture(name:String) {
         compose.waitForIdle()
