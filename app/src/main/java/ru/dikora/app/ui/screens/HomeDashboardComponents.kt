@@ -308,11 +308,15 @@ internal fun HomeDashboardInfoPanel(
     content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
-    Surface(modifier = Modifier.fillMaxWidth().heightIn(min = 38.dp), shape = RoundedCornerShape(14.dp),
-        color = colors.surfaceContainerHigh, contentColor = colors.onSurface) {
+    val swiss = ru.dikora.app.ui.theme.LocalDalveterVisualGrammar.current == ru.dikora.app.ui.theme.DalveterVisualGrammar.SWISS
+    val editorial = if (swiss) ru.dikora.app.ui.theme.resolveDalveterSwissPresentation(
+        colors, LocalDalveterAppearanceSettings.current) else null
+    Surface(modifier = Modifier.fillMaxWidth().heightIn(min = 38.dp),
+        shape = if (swiss) androidx.compose.ui.graphics.RectangleShape else RoundedCornerShape(14.dp),
+        color = editorial?.panel ?: colors.surfaceContainerHigh, contentColor = editorial?.ink ?: colors.onSurface) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 5.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (iconKey != null) DalveterStyledIcon(iconKey, modifier = Modifier.size(20.dp), tint = colors.primary)
+            if (iconKey != null) DalveterStyledIcon(iconKey, modifier = Modifier.size(20.dp), tint = editorial?.iconInk ?: colors.primary)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp), content = content)
         }
     }
@@ -356,6 +360,10 @@ internal fun HomeDashboardBlock(
 ) {
     val colors = MaterialTheme.colorScheme
     val appearance = LocalDalveterAppearanceSettings.current
+    if (ru.dikora.app.ui.theme.LocalDalveterVisualGrammar.current == ru.dikora.app.ui.theme.DalveterVisualGrammar.SWISS) {
+        HomeSwissDashboardBlock(tag, title, iconKey, actionLabel, onAction, primary, actionEnabled, subtitle, body)
+        return
+    }
     val compact = appearance.density == AppearanceDensity.COMPACT
     val chrome = remember(colors, appearance.glassMode, appearance.glassIntensity) {
         homeDashboardChromeTokens(colors, appearance.glassMode, appearance.glassIntensity)
@@ -430,7 +438,10 @@ internal fun HomeDashboardShortcut(
 ) {
     val appearance = LocalDalveterAppearanceSettings.current
     val compact = appearance.density == AppearanceDensity.COMPACT
-    val shortcutShape = RoundedCornerShape(if (appearance.cardShape == AppearanceCardShape.ROUNDED) 20.dp else 16.dp)
+    val swiss = ru.dikora.app.ui.theme.LocalDalveterVisualGrammar.current == ru.dikora.app.ui.theme.DalveterVisualGrammar.SWISS
+    val editorial = if (swiss) ru.dikora.app.ui.theme.resolveDalveterSwissPresentation(MaterialTheme.colorScheme, appearance) else null
+    val shortcutShape = if (swiss) androidx.compose.ui.graphics.RectangleShape
+        else RoundedCornerShape(if (appearance.cardShape == AppearanceCardShape.ROUNDED) 20.dp else 16.dp)
     val drawIcon: @Composable (Modifier) -> Unit = { iconModifier ->
         HomeDashboardShortcutGlyph(iconRes, iconKey, iconModifier.testTag("home-outing-shortcut-icon-$tag"))
     }
@@ -438,8 +449,9 @@ internal fun HomeDashboardShortcut(
         onClick = onClick,
         modifier = modifier.heightIn(min = DikoraTokens.touchTarget).testTag("home-outing-shortcut-$tag"),
         shape = shortcutShape,
-        color = MaterialTheme.colorScheme.surfaceContainerHigh,
-        contentColor = MaterialTheme.colorScheme.onSurface,
+        color = editorial?.panel ?: MaterialTheme.colorScheme.surfaceContainerHigh,
+        contentColor = editorial?.ink ?: MaterialTheme.colorScheme.onSurface,
+        border = editorial?.let { BorderStroke(1.dp, it.hairline) },
     ) {
         if (stacked) {
             Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = if (compact) 8.dp else 10.dp),

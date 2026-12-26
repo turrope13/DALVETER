@@ -726,8 +726,9 @@ fun HomeScreen(
             }
         }
     ) {
+    val swissHome = ru.dikora.app.ui.theme.LocalDalveterVisualGrammar.current == ru.dikora.app.ui.theme.DalveterVisualGrammar.SWISS
     Box(Modifier.fillMaxSize()) {
-        if (!overviewOpen) HomeV2Wallpaper(Modifier.matchParentSize())
+        if (!overviewOpen && !swissHome) HomeV2Wallpaper(Modifier.matchParentSize())
     LazyColumn(
         modifier = Modifier.fillMaxSize().testTag(
             if (overviewOpen) "home-detailed-overview" else "home-journal-${outingMode.name}"
@@ -735,15 +736,23 @@ fun HomeScreen(
         state = if (overviewOpen) overviewScrollState else homeScrollState,
         contentPadding = if (overviewOpen) {
             androidx.compose.foundation.layout.PaddingValues(start = 12.dp, end = 12.dp, bottom = 20.dp)
+        } else if (swissHome) {
+            androidx.compose.foundation.layout.PaddingValues(bottom = 14.dp)
         } else {
             // At 390dp the three cards have a 354dp width, with equal 18dp gutters.
             androidx.compose.foundation.layout.PaddingValues(start = 18.dp, end = 18.dp, bottom = 14.dp)
         },
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(if (overviewOpen) 10.dp else 12.dp)
+        verticalArrangement = Arrangement.spacedBy(if (overviewOpen) 10.dp else if (swissHome) 0.dp else 12.dp)
     ) {
         if (!overviewOpen) {
         item(key = "home-header") {
+            if (swissHome) {
+                SwissHomeMasthead(
+                    onOpenMenu = { drawerScope.launch { drawer.open() } },
+                    onOpenOverview = { overviewOpen = true },
+                )
+            } else {
             val colors = MaterialTheme.colorScheme
             val appearance = LocalDalveterAppearanceSettings.current
             val finish = when (appearance.glassMode) {
@@ -794,6 +803,7 @@ fun HomeScreen(
                 headerAction(Icons.Rounded.Notifications, "Уведомления и обзор", "overview") {
                     overviewOpen = true
                 }
+            }
             }
         }
         item(key = "home-dashboard-weather") {
