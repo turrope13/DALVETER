@@ -1249,7 +1249,8 @@ internal fun JournalAnalyticsCard(title: String, modifier: Modifier = Modifier,
         elevation = if (premium) CardDefaults.cardElevation(defaultElevation = 2.dp) else CardDefaults.cardElevation()) {
         Column(Modifier.fillMaxWidth().padding(if (compact) 12.dp else 16.dp),
             verticalArrangement = Arrangement.spacedBy(if (premium && !compact) 8.dp else 5.dp)) {
-            Text(title, modifier = Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium,
+            Text(title, modifier = Modifier.fillMaxWidth().semantics { heading() },
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center, style = MaterialTheme.typography.titleMedium,
                 color = if (premium) colors.onSurface else colors.primary, fontWeight = FontWeight.Bold)
             content()
         }
