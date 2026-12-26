@@ -1,0 +1,136 @@
+name: DALVETER Swiss Home legacy and native reference targeted GREEN (no packages)
+on:
+  push:
+    branches: ['integration/petro-swiss-root-regression-20261226']
+    paths: ['.github/workflows/petro-swiss-root-regression-green.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-swiss-root-regression-green
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-swiss-root-regression-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '4ae7f969c70f05422e44a6679457f2b75f6ba9ad' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[swiss-root-regression-green]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: 4ae7f969c70f05422e44a6679457f2b75f6ba9ad
+      SOURCE_TREE: ccb258223a358d27ad37bea617e0d9ccce75008b
+      EXPANDED_TREE: ccb258223a358d27ad37bea617e0d9ccce75008b
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify source unchanged source, tests and existing wrapper
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' .github/workflows/petro-swiss-root-regression-green.yml)"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/Screens.kt)" = 73274155eb8abf97e0cae719f2e42476aae83b0b
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/HomeSymmetricCardGeometryTest.kt)" = f382b01a582771834e38f5a4440a2aaf4e81f495
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/HomeExpressiveBadgeUiTest.kt)" = 342e3780c2144e6cf81e5ee1b5d504b7d6b552a7
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/HomeThreeBlocksUiTest.kt)" = 9ee365f465c11b6aa8beda7c194cda44efba5443
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissFreshDefaultRootUiTest.kt)" = 4d2e1bb41cf9e874c63f55b6222ce4f469600fee
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissHomeReferenceGeometryUiTest.kt)" = cf1f5bee7e998d09da7edc189cee8955b26b23c1
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-expanded.index"
+          git read-tree HEAD
+          git update-index --force-remove ".github/workflows/petro-swiss-root-regression-green.yml"
+          test "$(git write-tree)" = "$EXPANDED_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-expanded.index"
+          test -z "$(git status --porcelain)"
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-swiss-root-regression-green" >> "$GITHUB_ENV"
+          echo 'SWISS_ROOT_REGRESSION_SCOPE_OK workflow-only on exact combined source'
+      - name: Run exact fifteen Home old and fresh reference tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain --continue
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest
+            --tests ru.dikora.app.ui.HomeSymmetricCardGeometryTest --tests ru.dikora.app.ui.HomeExpressiveBadgeUiTest --tests ru.dikora.app.ui.HomeThreeBlocksUiTest --tests ru.dikora.app.ui.SwissFreshDefaultRootUiTest --tests ru.dikora.app.ui.SwissHomeReferenceGeometryUiTest)
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/swiss-root-regression-green-dry.txt" 2>&1 || exit 1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/swiss-root-regression-green-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/swiss-root-regression-green-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/swiss-root-regression-green.log" 2>&1 || rc=$?
+          echo "SWISS_ROOT_REGRESSION_GRADLE_RC=$rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/swiss-root-regression-green.log" | tail -20 || true
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/swiss-root-regression-green.rc"
+          test "$rc" = 0
+      - name: Require all original legacy controls and fresh native structure
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PY2'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          import os,re
+          prefix='ru.dikora.app.ui.'
+          expected={
+            'HomeSymmetricCardGeometryTest':{'normalCardsShare354By212DpGeometry'},
+            'HomeExpressiveBadgeUiTest':{'enlargedDecorativeBadgesKeepNormalCardSymmetryAndLabels','compactDoubleFontKeepsFullTitlesAndAllActionTargets','normalRoundedCompactAppearanceKeepsEqualCards','roundedCompactAppearanceStillKeepsDoubleFontActionTargets','frostChevronKeepsNormalGeometryAndTargets','clearChevronKeepsDoubleFontGeometryAndTargets'},
+            'HomeThreeBlocksUiTest':{'defaultHomeHasExactlyThreeNamedBlocksInOrder','weatherActionAndBackWorkWithDoubleFont','outingPrimaryActionOpensActualCreationWithoutSaving','communityActionOpensLocalCommunityAndBack'},
+            'SwissFreshDefaultRootUiTest':{'freshAbsentAppearanceUsesSwissWithoutWritingDocument','freshSwissKeepsThreeOrderedNamedBlocksAndRealActions'},
+            'SwissHomeReferenceGeometryUiTest':{'exactReferenceGuestGeometry','referenceDoubleFontRetainsControls'}
+          }
+          paths=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert len(paths)==len(expected)==5
+          count=bad=0;seen=set()
+          for p in paths:
+              assert p.is_file() and not p.is_symlink() and 0<p.stat().st_size<=16_000_000
+              root=ET.parse(p).getroot();cls=root.get('name');assert root.tag=='testsuite' and cls.startswith(prefix)
+              name=cls.removeprefix(prefix);assert name in expected and p.name=='TEST-'+cls+'.xml' and name not in seen;seen.add(name)
+              methods=set()
+              for t in root.iter('testcase'):
+                  m=t.get('name');assert t.get('classname')==cls and m in expected[name] and m not in methods;methods.add(m);count+=1
+                  fs=t.findall('failure')+t.findall('error')+t.findall('skipped');bad+=int(bool(fs))
+                  print('SWISS_ROOT_CASE',name,m,'PASS' if not fs else 'FAIL')
+                  for x in fs[:1]:
+                      typ=x.get('type','unknown')
+                      if not re.fullmatch(r'[A-Za-z0-9_.$]{1,160}',typ):typ='unknown'
+                      print('SWISS_ROOT_SAFE_TYPE',name,m,typ)
+                      for line in re.findall(r'(?m)^\s*at ((?:ru\.dikora\.app|androidx\.compose\.ui\.test|androidx\.test\.espresso)\.[A-Za-z0-9_$.]+\([A-Za-z0-9_]+\.(?:kt|java):\d{1,5}\))',x.text or '')[:5]:print('SWISS_ROOT_SAFE_FRAME',name,m,line)
+              assert methods==expected[name] and root.get('tests')==str(len(methods))
+              if name=='SwissFreshDefaultRootUiTest':
+                  suite=[l for n in root.findall('system-out') for l in (n.text or '').splitlines()]
+                  case=[l for t in root.iter('testcase') for n in t.findall('system-out') for l in (n.text or '').splitlines()]
+                  out=suite if suite else case
+                  marks=out.count('SWISS_FRESH_DEFAULT_PASS absent=1 writes=0 masthead=1 dock=1 photo=1')
+                  print('SWISS_ROOT_FRESH_NO_WRITE_MARKERS',marks)
+                  if marks!=2:bad+=1
+          print('SWISS_ROOT_REGRESSION_COUNTS',count,'bad',bad,'suites',len(seen))
+          assert count==15 and bad==0 and seen==set(expected)
+          assert Path(os.environ['RUNNER_TEMP'],'swiss-root-regression-green.rc').read_text().strip()=='0'
+          print('SWISS_ROOT_REGRESSION_GREEN_CONFIRMED pass=15')
+          PY2
