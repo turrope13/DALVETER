@@ -1,6 +1,8 @@
 package ru.dikora.app.ui.screens
 
 import android.app.Application
+import android.content.Context
+import androidx.test.core.app.ApplicationProvider
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
@@ -114,13 +116,27 @@ class OfflineAstronomySwissUiTest {
     private fun originalControls() {
         val fmt=DateTimeFormatter.ofPattern("dd.MM HH:mm XXX",Locale.ROOT).withZone(ZoneId.of("UTC"))
         visible("Солнце и Луна · офлайн")
-        visible("Часовой пояс · Солнечная дата (время UTC)").assertHasClickAction().assertHeightIsAtLeast(48.dp)
+        assertEnabledTouchTarget(visible("Часовой пояс · Солнечная дата (время UTC)"))
         visible("Солнечная дата · $date")
-        for(text in listOf("−1 день","Сегодня","+1 день"))visible(text).assertHasClickAction().assertHeightIsAtLeast(48.dp)
+        for(text in listOf("−1 день","Сегодня","+1 день"))assertEnabledTouchTarget(visible(text))
+        // Check the actual date actions under their enabled touch bounds, not only visual min height.
+        visible("+1 день").performTouchInput{click(center)}
+        visible("Солнечная дата · ${date.plusDays(1)}")
+        visible("Сегодня").performTouchInput{click(center)}
+        visible("Солнечная дата · $date")
         visible("Восход: ${fmt.format(sunrise)}")
         visible("Закат: ${fmt.format(sunset)}")
         visible("Фаза Луны: ${estimateMoonPhase(now)?.label ?: "не рассчитана"}")
         estimateMoonIlluminatedFraction(now)?.let{visible("Освещённость диска · около ${(it*100.0).toInt()} %")}
+    }
+
+    private fun assertEnabledTouchTarget(target: SemanticsNodeInteraction) {
+        target.assertIsDisplayed().assertIsEnabled().assertHasClickAction()
+        val node=target.fetchSemanticsNode()
+        val bounds=node.touchBoundsInRoot
+        val minimum=with(node.layoutInfo.density){48.dp.toPx()}
+        assertTrue("ASTRONOMY_TOUCH_WIDTH_REQUIRED",bounds.width>=minimum)
+        assertTrue("ASTRONOMY_TOUCH_HEIGHT_REQUIRED",bounds.height>=minimum)
     }
 
     private fun positive(palette:AppearanceBasePalette,name:String,glass:AppearanceGlassMode=AppearanceGlassMode.FROST,
@@ -128,10 +144,15 @@ class OfflineAstronomySwissUiTest {
         val path="images/dalveter/themes-v2/$name.webp";val key=DikoraAssetBitmapCache.key(path,384)
         DikoraAssetBitmapCache.drop(key)
         try {
+            // Use the already verified Stage A application-context pattern. Do not query
+            // ActivityScenario from the background prefetch coroutine.
+            val appContext=ApplicationProvider.getApplicationContext<Context>()
+            println("ASTRONOMY_SWISS_FIXTURE_BEGIN palette=${palette.name} glass=${glass.name} intensity=$intensity theme=$name")
             val ref=runBlocking { withContext(Dispatchers.IO) {
-                requireNotNull(DikoraAssetBitmapCache.prefetch(compose.activity.applicationContext,path,384))
+                requireNotNull(DikoraAssetBitmapCache.prefetch(appContext,path,384))
             } }
             assertEquals(384,ref.width);assertEquals(384,ref.height)
+            println("ASTRONOMY_SWISS_FIXTURE_READY palette=${palette.name} glass=${glass.name} intensity=$intensity theme=$name")
             render(palette,glass,intensity)
             originalControls()
             if(interact) {
