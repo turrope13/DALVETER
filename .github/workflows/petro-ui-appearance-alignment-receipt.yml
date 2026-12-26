@@ -1,0 +1,157 @@
+name: DALVETER UI Appearance geometry receipt diagnostic
+on:
+  push:
+    branches: ['integration/petro-ui-appearance-alignment-20261226']
+    paths: ['.github/workflows/petro-ui-appearance-alignment-receipt.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-ui-appearance-alignment-receipt
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-ui-appearance-alignment-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'cf1ae11bb1c331694c4e8496c7150647a3f8ad21' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[ui-appearance-alignment-receipt]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: cf1ae11bb1c331694c4e8496c7150647a3f8ad21
+      SOURCE_TREE: 3606e69db8025b1f3777ef291e060028e565f973
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify reviewed parent, test-only scope and toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD | LC_ALL=C sort)" = "$(printf 'A\t%s\n' '.github/workflows/petro-ui-appearance-alignment-receipt.yml')"
+          test "$(git rev-parse "$SOURCE:.github/workflows/petro-ui-appearance-alignment-diagnostic.yml")" = '3dc109ef8159c265ccac41bb8a1af4dbdec5df36'
+          test "$(git rev-parse "$SOURCE:app/src/test/java/ru/dikora/app/ui/screens/AppearanceAlignmentUiTest.kt")" = '39028bd78685f588edb3dbfcf6398e5f6b3b029e'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/AppearanceAlignmentUiTest.kt)" = '39028bd78685f588edb3dbfcf6398e5f6b3b029e'
+          test "$(git rev-parse "$SOURCE:app/src/main/java/ru/dikora/app/ui/screens/AppearanceScreen.kt")" = '42fb79a247294e12f3ae6c99f628f83893901cd4'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/AppearanceScreen.kt)" = '42fb79a247294e12f3ae6c99f628f83893901cd4'
+          printf '%s\n' '860982b4a70a94311f407273846e709fc3bcecd816bb660e706df5fb52dd94bf  app/src/test/java/ru/dikora/app/ui/screens/AppearanceAlignmentUiTest.kt' | sha256sum --check
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '%s\n' '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar' '658a02e1b10f5ef0e7fd2e8bd448eb071dd6a60e05e5bc457e16dedb8b5e71c5  gradle/verify-no-packaging.init.gradle' '7e950549af35ec53b15ab37f27ac51e8bf641e08c0c736a0e6d2640c9e83cff9  gradle/arena-tests.init.gradle' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-ui-appearance-alignment-diagnostic" >> "$GITHUB_ENV"
+          echo 'APPEARANCE_ALIGNMENT_SCOPE_OK exact unchanged four diagnostic test methods, workflow-only'
+      - name: Run exact four appearance alignment diagnostics without native or packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          cat > "$RUNNER_TEMP/appearance-test-output.gradle" <<'GROOVY'
+          import org.gradle.api.tasks.testing.Test
+          gradle.beforeProject { p ->
+              if (p.path == ':app') {
+                  p.tasks.withType(Test).configureEach { t ->
+                      if (t.name == 'testDebugUnitTest') {
+                          t.reports.junitXml.outputPerTestCase = true
+                      }
+                  }
+              }
+          }
+          GROOVY
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Pkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+            -I "$RUNNER_TEMP/appearance-test-output.gradle"
+            :app:testDebugUnitTest
+            --tests 'ru.dikora.app.ui.screens.AppearanceAlignmentUiTest.portrait390KeepsSwatchesAndCenteredActionsAligned'
+            --tests 'ru.dikora.app.ui.screens.AppearanceAlignmentUiTest.portrait320DoubleFontKeepsSwatchesAndCenteredActionsAligned'
+            --tests 'ru.dikora.app.ui.screens.AppearanceAlignmentUiTest.landscapePairsHaveEqualSwatchGeometry'
+            --tests 'ru.dikora.app.ui.screens.AppearanceAlignmentUiTest.landscapeDoubleFontKeepsOneColumnAndCenteredActions')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/appearance-dry.txt" 2>&1 || { echo APPEARANCE_DRY_RUN_FAILED; exit 1; }
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/appearance-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/appearance-dry.txt"; then exit 1; fi
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/appearance-test.log" 2>&1 || rc=$?
+          echo "APPEARANCE_ALIGNMENT_GRADLE_RC=$rc"
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/appearance-rc"
+          test "$rc" = 0 || test "$rc" = 1
+      - name: Record actual numeric layout results and reject unrelated failures
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PYCODE'
+          import math,re,os,xml.etree.ElementTree as ET
+          from pathlib import Path
+          cls='ru.dikora.app.ui.screens.AppearanceAlignmentUiTest'
+          frames={'portrait390KeepsSwatchesAndCenteredActionsAligned':(390,844,1.0,1),'portrait320DoubleFontKeepsSwatchesAndCenteredActionsAligned':(320,760,2.0,1),'landscapePairsHaveEqualSwatchGeometry':(844,390,1.0,2),'landscapeDoubleFontKeepsOneColumnAndCenteredActions':(844,390,2.0,1)}
+          pair={f'APPEARANCE_SWATCH_PAIR_{k}':1.0 for k in ('TOP','BOTTOM','WIDTH','GAP')}
+          action={'APPEARANCE_ACTION_LINE_CENTER':2.0,'APPEARANCE_ACTION_LABEL_CENTER':1.0}
+          num=r'(-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)'
+          seen={}; invalid=False
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          if len(files)!=1: invalid=True
+          for p in files:
+           if p.stat().st_size>4_000_000: invalid=True; continue
+           try: root=ET.parse(p).getroot()
+           except (ET.ParseError,OSError): invalid=True;continue
+           for c in root.iter('testcase'):
+            n=c.get('name')
+            if c.get('classname')!=cls or n not in frames or n in seen: invalid=True;continue
+            w,h,f,k=frames[n]; suffix=f'width={w} height={h} font={f} columns={k}'
+            stdout='\n'.join(x.text or '' for x in c.findall('system-out')).splitlines()
+            control='APPEARANCE_ALIGNMENT_CONTROLS_OK '+suffix; done='APPEARANCE_ALIGNMENT_OK '+suffix
+            failures=c.findall('failure')
+            if c.find('error') is not None or c.find('skipped') is not None:
+             seen[n]=('ERROR_OR_SKIP',);invalid=True;continue
+            if stdout.count(control)!=1:
+             seen[n]=('CONTROLS_NOT_PROVED',);invalid=True;continue
+            if not failures:
+             seen[n]=('PASS',) if stdout.count(done)==1 else ('PASS_MARKER_HELD',)
+             if seen[n][0]!='PASS': invalid=True
+             continue
+            failure=failures[0]; typ=failure.get('type',''); text=failure.text or ''
+            if len(failures)!=1 or typ!='java.lang.AssertionError' or done in stdout or 'Suppressed:' in text or 'Caused by:' in text:
+             seen[n]=('UNRELATED_FAILURE_TYPE_OR_SECONDARY',);invalid=True;continue
+            raw=failure.get('message','');prefix=raw.startswith(typ+': ');msg=raw[len(typ)+2:] if prefix else raw
+            pattern=r'APPEARANCE_ALIGNMENT_MEASURED '+re.escape(suffix)+r' marker=([A-Z_]+) expected='+num+r' actual='+num+r' tolerance='+num
+            m=re.fullmatch(pattern,msg) if len(raw)<=600 else None
+            if m is None:
+             seen[n]=('UNRELATED_OR_FORMAT_HELD',f'matching_type_prefix={int(prefix)}',f'own_marker={int(msg.startswith("APPEARANCE_ALIGNMENT_MEASURED "))}');invalid=True;continue
+            allowed=action|pair if k==2 else action;marker=m[1]
+            if marker not in allowed:
+             seen[n]=('CASE_MARKER_HELD',f'matching_type_prefix={int(prefix)}');invalid=True;continue
+            a,b,t=map(float,m.groups()[1:])
+            if not all(math.isfinite(x) and abs(x)<=10000 for x in (a,b,t)) or t!=allowed[marker] or abs(a-b)<=t:
+             seen[n]=('NUMERIC_GEOMETRY_HELD',marker);invalid=True;continue
+            seen[n]=('MEASURED_RED',marker,f'expected={a:g}',f'actual={b:g}',f'delta={abs(a-b):g}',f'matching_type_prefix={int(prefix)}')
+          for n in frames: print('APPEARANCE_ALIGNMENT_METHOD',n,*seen.get(n,('MISSING',)))
+          red=sum(v[0]=='MEASURED_RED' for v in seen.values());passes=sum(v[0]=='PASS' for v in seen.values())
+          rcfile=Path(os.environ['RUNNER_TEMP'])/'appearance-rc';rc=rcfile.read_text().strip() if rcfile.exists() else 'missing'
+          print('APPEARANCE_ALIGNMENT_RECEIPT',f'total={len(seen)} red={red} pass={passes} held={len(seen)-red-passes}')
+          assert not invalid and set(seen)==set(frames) and red+passes==4 and rc==('1' if red else '0'),'unclassified or inconsistent evidence held'
+          print('APPEARANCE_ALIGNMENT_RED_CONFIRMED' if red else 'APPEARANCE_ALIGNMENT_NO_DEFECT_REPRODUCED')
+          PYCODE
