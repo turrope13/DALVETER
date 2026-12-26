@@ -7,6 +7,8 @@ import android.graphics.Canvas
 import androidx.activity.ComponentActivity
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.SideEffect
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -47,6 +49,7 @@ import ru.dikora.app.data.PreferenceWriteResult
 import ru.dikora.app.data.appearance.AppearanceBadgeStyle
 import ru.dikora.app.data.appearance.AppearanceCodec
 import ru.dikora.app.ui.screens.dalveterReadyAppearanceSettings
+import ru.dikora.app.ui.theme.resolveDalveterAppearanceScheme
 import ru.dikora.app.data.appearance.AppearancePreferences
 import ru.dikora.app.data.appearance.AppearanceSettings
 import ru.dikora.app.data.journal.JournalDatabase
@@ -108,6 +111,54 @@ class HomePremiumReliefCaptureTest {
     @Test fun graphiteDarkHome() = renderRecipe("graphite", true, "redesign-home-style-graphite-dark")
     @Test fun violetLightHome() = renderRecipe("violet", false, "redesign-home-style-violet-light")
     @Test fun violetDarkHome() = renderRecipe("violet", true, "redesign-home-style-violet-dark")
+
+    @Test fun taigaV2ApprovedDarkHome() = renderV2Recipe("taiga-v2", true, "v2-home-01-taiga-dark")
+    @Test fun marbleV2ApprovedLightHome() = renderV2Recipe("marble-v2", false, "v2-home-02-marble-light")
+    @Test fun auroraV2ApprovedDarkHome() = renderV2Recipe("aurora-v2", true, "v2-home-03-aurora-dark")
+    @Test fun graphiteV2ApprovedDarkHome() = renderV2Recipe("graphite-v2", true, "v2-home-04-graphite-dark")
+    @Test fun woodV2ApprovedDarkHome() = renderV2Recipe("wood-v2", true, "v2-home-05-wood-dark")
+    @Test fun lakeV2ApprovedDarkHome() = renderV2Recipe("lake-v2", true, "v2-home-06-lake-dark")
+    @Test fun stoneV2ApprovedDarkHome() = renderV2Recipe("stone-v2", true, "v2-home-07-stone-dark")
+
+    /** Use actual canonical persisted recipe; don't reproduce or inject a mock colour scheme. */
+    private fun renderV2Recipe(key: String, dark: Boolean, name: String) {
+        val index = V2_KEYS.indexOf(key)
+        check(index >= 0)
+        val expectedRaw = "5|$key|default|outline|frost|65|rounded|compact|inherit|system|flat"
+        val desired = AppearanceCodec.decode(expectedRaw)
+        assertTrue("V2_CAPTURE_CANONICAL_REQUIRED index=$index", desired.basePalette.name.endsWith("_V2"))
+        assertEquals(expectedRaw, AppearanceCodec.encode(desired))
+        val recipes = dalveterReadyAppearanceSettings()
+        assertEquals(READY_KEYS, recipes.map { it.first })
+        assertEquals(READY_KEYS.size, recipes.map { it.second }.distinct().size)
+        assertEquals(desired, recipes.toMap().getValue(key))
+        val colors = resolveDalveterAppearanceScheme(desired, dark)
+        assertEquals(Color(V2_REFERENCE_BACKGROUND[index]), colors.background)
+        assertEquals(dark, colors.background.luminance() < 0.5f)
+        fun contrast(a: Color, b: Color): Float {
+            val x = a.luminance(); val y = b.luminance()
+            return (maxOf(x, y) + 0.05f) / (minOf(x, y) + 0.05f)
+        }
+        for (surface in listOf(colors.background, colors.surface, colors.surfaceVariant,
+            colors.surfaceContainerLow, colors.surfaceContainerHigh, colors.surfaceContainerHighest)) {
+            for (ink in listOf(colors.onSurface, colors.onSurfaceVariant, colors.primary,
+                colors.secondary, colors.tertiary, colors.error)) {
+                assertTrue("V2_CAPTURE_SURFACE_CONTRAST index=$index", contrast(ink, surface) >= 4.5f)
+            }
+        }
+        assertTrue(contrast(colors.onPrimary, colors.primary) >= 4.5f)
+        assertTrue(contrast(colors.onPrimaryContainer, colors.primaryContainer) >= 4.5f)
+        // Issue a distinct 5-bit fixture identity; preserve every historical 4-bit identity.
+        val caseBits = (16 + index).toString(2)
+        render(dark, desired, expectedRaw, name, caseBits)
+        // Default full regression remains useful without screenshot export.
+        // The dedicated visual gate must instead require the exact seven PNGs.
+        if (System.getProperty("dalveter.previewDir") != null) {
+            println("V2_HOME_CAPTURE_VERIFIED index=$index night=${if (dark) 1 else 0}")
+        } else {
+            println("V2_HOME_GEOMETRY_VERIFIED index=$index night=${if (dark) 1 else 0}")
+        }
+    }
 
     private fun renderRecipe(key: String, dark: Boolean, name: String) {
         val recipes = dalveterReadyAppearanceSettings()
@@ -211,6 +262,7 @@ class HomePremiumReliefCaptureTest {
             }
             compose.waitForIdle()
             assertFirstViewport(desired.badgeStyle)
+            if (desired.basePalette.name.endsWith("_V2")) assertV2TitleAndActionAlignment()
             // The complete actual Home first viewport and genuine loaded state now
             // witness the singleton opened by DikoraApp, but are not enough alone.
             // Require zero aggregate rows on that same already-open Room handle.
@@ -314,7 +366,7 @@ class HomePremiumReliefCaptureTest {
      * query/open the previous singleton. Creating schema/guards is permitted only
      * in this new, empty, current synthetic database. */
     private fun prepareFreshJournal(context: Context, caseBits: String, night: Boolean): FreshJournalFixture {
-        check(caseBits in listOf("0000", "0001", "0010", "0011", "0100", "0101", "0110", "0111", "1000", "1001"))
+        check(caseBits in listOf("0000", "0001", "0010", "0011", "0100", "0101", "0110", "0111", "1000", "1001") + V2_CASE_BITS)
         check(ownedJournal == null)
         val result = runBlocking {
             withContext(Dispatchers.IO) {
@@ -614,6 +666,40 @@ class HomePremiumReliefCaptureTest {
             textGeometry.last().second <= targets.last().right)
     }
 
+    /** Actual native glyph geometry, not Text composable box alignment. */
+    private fun assertV2TitleAndActionAlignment() {
+        val blocks = listOf(Triple("weather", "Погода", "Подробнее о погоде"),
+            Triple("outing", "Выезд", "Начать выезд"), Triple("community", "Сообщество", "Открыть сообщество"))
+        fun line(label: String, ancestor: SemanticsMatcher): Pair<androidx.compose.ui.semantics.SemanticsNode, TextLayoutResult> {
+            val node = compose.onNode(hasText(label) and hasAnyAncestor(ancestor) and
+                SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult), useUnmergedTree = true)
+                .assertIsDisplayed()
+            val out = mutableListOf<TextLayoutResult>()
+            node.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { assertTrue(it(out)) }
+            return node.fetchSemanticsNode() to out.single()
+        }
+        val origins = blocks.map { (key, title, action) ->
+            val cardTag = hasTestTag("home-block-$key")
+            val card = compose.onNode(cardTag, useUnmergedTree = true).fetchSemanticsNode()
+            val (titleNode, titleLayout) = line(title, cardTag)
+            val actionTag = hasTestTag("home-cta-$key")
+            val button = compose.onNode(actionTag and hasClickAction()).fetchSemanticsNode()
+            val (captionNode, captionLayout) = line(action, actionTag)
+            for (i in 0 until captionLayout.lineCount) {
+                val glyphCenter = captionNode.positionInRoot.x +
+                    (captionLayout.getLineLeft(i) + captionLayout.getLineRight(i)) / 2f
+                val buttonCenter = button.positionInRoot.x + button.size.width / 2f
+                assertEquals("V2_CAPTURE_ACTION_ALIGNMENT", buttonCenter, glyphCenter, 2f)
+            }
+            (titleNode.positionInRoot.x - card.positionInRoot.x) to
+                (titleNode.positionInRoot.y - card.positionInRoot.y + titleLayout.getLineBaseline(0))
+        }
+        origins.forEach { (x, baseline) ->
+            assertEquals("V2_CAPTURE_TITLE_COLUMN", origins.first().first, x, 1f)
+            assertEquals("V2_CAPTURE_TITLE_BASELINE", origins.first().second, baseline, 1f)
+        }
+    }
+
     private fun assertCompleteSingleLine(label: String, ancestor: SemanticsMatcher) {
         val text = hasText(label) and hasAnyAncestor(ancestor) and
             SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult)
@@ -693,7 +779,13 @@ class HomePremiumReliefCaptureTest {
     private companion object {
         const val PREMIUM_RAW = "4|pearl|default|rounded|frost|75|rounded|comfortable|inherit|system|relief"
         val READY_KEYS = listOf("pearl", "forest", "taiga", "marble", "wood", "aurora", "lake", "sunrise", "graphite", "violet", "taiga-v2", "marble-v2", "aurora-v2", "graphite-v2", "wood-v2", "lake-v2", "stone-v2")
+        val V2_KEYS = listOf("taiga-v2", "marble-v2", "aurora-v2", "graphite-v2", "wood-v2", "lake-v2", "stone-v2")
+        val V2_CASE_BITS = listOf("10000", "10001", "10010", "10011", "10100", "10101", "10110")
+        val V2_REFERENCE_BACKGROUND = listOf(0xFF07110F, 0xFFF8F5EC, 0xFF0A0D1D, 0xFF0D1014, 0xFF22160F, 0xFF061A23, 0xFF15191C)
+        val V2_CAPTURE_NAMES = setOf("v2-home-01-taiga-dark", "v2-home-02-marble-light",
+            "v2-home-03-aurora-dark", "v2-home-04-graphite-dark", "v2-home-05-wood-dark",
+            "v2-home-06-lake-dark", "v2-home-07-stone-dark")
         val CAPTURE_NAMES = setOf("redesign-home-premium-relief-light", "redesign-home-premium-relief-dark") +
-            READY_KEYS.take(10).drop(1).flatMap { key -> listOf("redesign-home-style-$key-light", "redesign-home-style-$key-dark") }
+            READY_KEYS.take(10).drop(1).flatMap { key -> listOf("redesign-home-style-$key-light", "redesign-home-style-$key-dark") } + V2_CAPTURE_NAMES
     }
 }
