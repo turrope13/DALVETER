@@ -1419,13 +1419,12 @@ private fun AiSwissHeader(swiss:DalveterSwissTokens,onBack:()->Unit) {
     val font=LocalDensity.current.fontScale
     Column(Modifier.fillMaxWidth().background(swiss.canvas).padding(horizontal=18.dp),verticalArrangement=Arrangement.spacedBy(4.dp)) {
         Box(Modifier.fillMaxWidth().height(1.dp).background(swiss.hairline))
+        // The approved editorial title gets the full width; the original Back action stays on the subtitle row.
+        Text("ИИ-помощник",modifier=Modifier.fillMaxWidth().semantics{heading()},style=MaterialTheme.typography.titleLarge.copy(
+            fontSize=if(font>=1.3f)22.sp else 31.sp,lineHeight=if(font>=1.3f)28.sp else 36.sp,
+            letterSpacing=if(font>=1.3f)0.sp else (-1.2).sp,fontWeight=FontWeight(780)),color=swiss.ink)
         Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) {
-                Text("ИИ-помощник",modifier=Modifier.semantics{heading()},style=MaterialTheme.typography.titleLarge.copy(
-                    fontSize=if(font>=1.3f)22.sp else 31.sp,lineHeight=if(font>=1.3f)28.sp else 36.sp,
-                    letterSpacing=if(font>=1.3f)0.sp else (-1.2).sp,fontWeight=FontWeight(780)),color=swiss.ink)
-                Text("Локальный интеллект DALVETER",style=MaterialTheme.typography.bodyMedium.copy(fontSize=12.sp,lineHeight=16.sp),color=swiss.mutedInk)
-            }
+            Text("Локальный интеллект DALVETER",modifier=Modifier.weight(1f),style=MaterialTheme.typography.bodyMedium.copy(fontSize=12.sp,lineHeight=16.sp),color=swiss.mutedInk)
             IconButton(onClick=onBack,modifier=Modifier.size(48.dp)) {Icon(Icons.AutoMirrored.Rounded.ArrowBack,"Назад",tint=swiss.iconInk)}
         }
     }

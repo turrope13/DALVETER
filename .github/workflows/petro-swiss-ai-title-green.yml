@@ -1,0 +1,322 @@
+name: DALVETER Swiss AI native title GREEN (no packages)
+on:
+  push:
+    branches: ['integration/petro-swiss-ai-title-green-20261226']
+    paths: ['.github/workflows/petro-swiss-ai-title-green.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-swiss-ai-title-green
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-swiss-ai-title-green-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '84fcebdefdacd929d0a81cf6b26535d7c838cf73' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[swiss-ai-title-green]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: 84fcebdefdacd929d0a81cf6b26535d7c838cf73
+      RED_SOURCE: b99c1fcf10fbdef67f7c1040d93f76bf1d55e271
+      SOURCE_TREE: 4cea5f3db338abb4cf678e97105bfd80984855d1
+      EXPANDED_TREE: 4cea5f3db338abb4cf678e97105bfd80984855d1
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify source scope and existing wrapper
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\nM\t%s\n' .github/workflows/petro-swiss-ai-title-green.yml app/src/main/java/ru/dikora/app/ui/screens/AiAssistantScreen.kt)"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/AiAssistantScreen.kt)" = 1a1dac80ca14250b05d337aa4ecee292b4eae6e5
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/AiSwissWorkspaceUiTest.kt)" = 3d054b9c24356de2136af7216d2202b7776f29be
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/AiAssistantDraftUiTest.kt)" = 4eefe26b38db65749efbc5c39bdb0c7c3e40f47f
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/AiPrivacyStatusCardUiTest.kt)" = 8273c32dbbb14f3b91cf0480ec6f58b1041fd98f
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/ai/AiModelHistoryPrivacyTest.kt)" = f12e0b878f7f4f1388af64e7efd4555e6028f672
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/ai/AiTextPrivacyRegressionTest.kt)" = b7d1e63703ec1afa8d1dbbe96aa92e4c9fcb49f7
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-expanded.index"
+          git read-tree HEAD
+          git update-index --force-remove .github/workflows/petro-swiss-ai-title-green.yml
+          git update-index --cacheinfo 100644,ffc02ae3745fc374ce7f363ab576a8964c1679e3,app/src/main/java/ru/dikora/app/ui/screens/AiAssistantScreen.kt
+          test "$(git write-tree)" = "$EXPANDED_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-expanded.index"
+          test -z "$(git status --porcelain)"
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-swiss-ai-green" >> "$GITHUB_ENV"
+          echo 'SWISS_AI_TITLE_GREEN_SCOPE_OK exact retained diagnostics and 38 cases; only scoped header source and new workflow'
+      - name: Require actual accepted scoped AI RED metadata
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYMETA'
+          import json,os,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl): return None
+          opener=urllib.request.build_opener(NoRedirect())
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/51975916398'
+          headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json',
+              'X-GitHub-Api-Version':'2022-11-28','User-Agent':'DALVETER-weather-swiss-metadata-gate'}
+          def metadata(url):
+              try:
+                  req=urllib.request.Request(url,headers=headers,method='GET')
+                  with opener.open(req,timeout=30) as reply:
+                      if reply.status!=200 or reply.geturl()!=url:raise ValueError()
+                      raw=reply.read(1000001)
+                  if len(raw)>1000000:raise ValueError()
+                  obj=json.loads(raw)
+                  if not isinstance(obj,dict):raise ValueError()
+                  return obj
+              except Exception:raise SystemExit('SWISS_AI_RED_METADATA_REQUEST_REJECT') from None
+          r=metadata(base);j=metadata(base+'/jobs?filter=latest&per_page=100')
+          assert r['id']==51975916398 and r['head_sha']==os.environ['RED_SOURCE'] and r['run_attempt']==1
+          assert r['status']=='completed' and r['conclusion']=='success' and r['event']=='push'
+          assert r['head_branch']=='integration/petro-swiss-ai-guide-touch-red-20261226'
+          assert r['name']=='DALVETER Swiss ai native RED (no packages)'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-swiss-ai-guide-touch-red.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER'
+          assert r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0]
+          assert job['id']==160701115760 and job['run_id']==51975916398 and job['head_sha']==os.environ['RED_SOURCE']
+          assert job['name']=='verify' and job['status']=='completed' and job['conclusion']=='success'
+          steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+          for n in ('Checkout exact SHA without retained credentials','Verify source scope and existing wrapper',
+              'Run exact nine Swiss ai tests before UI donor','Require three missing design assertions and six real controls'):
+              assert steps.get(n)==('completed','success')
+          print('SWISS_AI_RED_METADATA_OK exact accepted prior RED')
+          PYMETA
+      - name: Require actual exact prior AI native diagnostic failure metadata
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYDIAG'
+          import os,json,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl): return None
+          opener=urllib.request.build_opener(NoRedirect())
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/51978717536'
+          headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json',
+              'X-GitHub-Api-Version':'2022-11-28','User-Agent':'DALVETER-ai-title-metadata-gate'}
+          def metadata(url):
+              try:
+                  req=urllib.request.Request(url,headers=headers,method='GET')
+                  with opener.open(req,timeout=30) as reply:
+                      if reply.status!=200 or reply.geturl()!=url:raise ValueError()
+                      raw=reply.read(1000001)
+                  if len(raw)>1000000:raise ValueError()
+                  obj=json.loads(raw)
+                  if not isinstance(obj,dict):raise ValueError()
+                  return obj
+              except Exception:raise SystemExit('SWISS_AI_TITLE_PRIOR_DIAG_METADATA_REJECT') from None
+          r=metadata(base);j=metadata(base+'/jobs?filter=latest&per_page=100')
+          assert r['id']==51978717536 and r['head_sha']==os.environ['SOURCE'] and r['run_attempt']==1
+          assert r['status']=='completed' and r['conclusion']=='failure' and r['event']=='push'
+          assert r['head_branch']=='integration/petro-swiss-ai-native-diagnostic-20261226'
+          assert r['name']=='DALVETER Swiss AI native diagnostics (no packages)'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-swiss-ai-native-diagnostic.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER'
+          assert r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0]
+          assert job['id']==160709987886 and job['run_id']==51978717536 and job['head_sha']==os.environ['SOURCE']
+          assert job['name']=='verify' and job['status']=='completed' and job['conclusion']=='failure'
+          steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+          for n in ('Checkout exact SHA without retained credentials','Verify source scope and existing wrapper',
+              'Require actual accepted scoped AI RED metadata'):
+              assert steps.get(n)==('completed','success')
+          for n in ('Run exact thirty eight AI Swiss and prior controls','Emit bounded numeric observations; retain original strict test verdict'):
+              assert steps.get(n)==('completed','failure')
+          print('SWISS_AI_TITLE_PRIOR_DIAG_METADATA_OK exact preceding native failure; no diagnostics exported')
+          PYDIAG
+      - name: Run exact thirty eight AI Swiss and prior controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain --continue
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest
+            --tests ru.dikora.app.ui.AiSwissWorkspaceUiTest
+            --tests ru.dikora.app.ui.AiAssistantDraftUiTest
+            --tests ru.dikora.app.ui.AiPrivacyStatusCardUiTest
+            --tests ru.dikora.app.data.ai.AiModelHistoryPrivacyTest
+            --tests ru.dikora.app.data.ai.AiTextPrivacyRegressionTest)
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/swiss-ai-green-dry.txt" 2>&1 || exit 1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/swiss-ai-green-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/swiss-ai-green-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/swiss-ai-green.log" 2>&1 || rc=$?
+          echo "SWISS_AI_GREEN_GRADLE_RC=$rc"
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/swiss-ai-green.rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/swiss-ai-green.log" | tail -20 || true
+          test "$rc" = 0
+      - name: Emit bounded numeric observations; retain original strict test verdict
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain --untracked-files=no)"
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PY2'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          from collections import Counter
+          cases={'ru.dikora.app.ui.AiSwissWorkspaceUiTest': ['swissCanonicalInitialNativeWorkspace', 'swissCanonicalEffectsOffNativePhoto', 'swissCanonicalZeroStrengthNativePhoto', 'swissLargeInitialControlsNoPhoto', 'swissMediumInitialControlsNoPhoto', 'swissLandscapeInitialControlsNoPhoto', 'v2SwissEffectsOffInitialNoPhoto', 'v2SwissZeroStrengthInitialNoPhoto', 'legacyInitialControlsStillWork'], 'ru.dikora.app.ui.AiAssistantDraftUiTest': ['onlyAUserQuestionCanBeReusedAndReuseNeverSubmitsOrReplacesADraft', 'offlineGuidePreservesDraftAndCreatesNoHistory', 'offlineGuideRejectsUnsupportedAdviceAndPersistsBothReplies', 'reviewedRussianFishingQuestionUsesOfflineGuideWithSourcesWithoutModelPreflight', 'staleEncyclopediaReplyCannotCommitAfterAnotherWriterResetsTheConversation', 'restoresSeparateDraftsAndClearsOnlyTheSentDraft', 'sendsDraftFromShortScreenAtDoubleFontScale', 'keepsDraftWhenConversationHasReachedItsLimit', 'anInFlightInsightDropsResultsWhenModuleAccessIsRevoked', 'inFlightReplyCannotCommitAfterOnlyPermissionsChange', 'consentTogglesExposeTheirNamesAndStillRequireSave', 'localModelDeletionReportsRefusalAndCanBeRetried', 'wifiEditDoesNotRestoreLocalConsentRevokedWhileProviderDialogWasOpen', 'localConsentEditDoesNotRestoreCloudConsentRevokedWhilePrivacyDialogWasOpen', 'staleModuleEditDoesNotRestoreAnotherModuleJustRevoked'], 'ru.dikora.app.ui.AiPrivacyStatusCardUiTest': ['normalWidthShowsFullDisabledStatusAndIndependentActions', 'compactLargeTextShowsFullDisabledStatusAndIndependentActions', 'compactLargeTextShowsAllEnabledModulesAndIndependentActions'], 'ru.dikora.app.data.ai.AiModelHistoryPrivacyTest': ['promptKeepsOnlyPostResetUserTurnsWhenOnePrivateModuleIsRevoked'], 'ru.dikora.app.data.ai.AiTextPrivacyRegressionTest': ['ordinaryRussianWordsPreserved', 'explicitSecretsRedacted', 'unlabelledSeparatorStillProtected', 'redactionIsIdempotent', 'contactsAndCoordinatesRemainProtected', 'longPromptIsTruncatedAfterRedaction', 'historyMessageCapCannotPersistHalfOfSupplementaryCharacter', 'allPersistedTextCapsRetainCompleteSupplementaryCharacters', 'previouslyTruncatedQuestionTitleSurvivesStrictReopenEncoding', 'unicodeCapStillAppliesAfterRedactionAndHandlesTinyLimits']}
+          expected={(cls,m) for cls,methods in cases.items() for m in methods}
+          assert len(expected)==38
+          new='ru.dikora.app.ui.AiSwissWorkspaceUiTest'
+          scopes={'swissCanonicalInitialNativeWorkspace':'normal','swissCanonicalEffectsOffNativePhoto':'off','swissCanonicalZeroStrengthNativePhoto':'zero','swissLargeInitialControlsNoPhoto':'large','swissMediumInitialControlsNoPhoto':'medium','swissLandscapeInitialControlsNoPhoto':'landscape','v2SwissEffectsOffInitialNoPhoto':'v2-off','v2SwissZeroStrengthInitialNoPhoto':'v2-zero','legacyInitialControlsStillWork':'legacy'}
+          assert set(scopes)==set(cases[new])
+          marks=Counter()
+          for scope in scopes.values():
+           marks[f'AI_SWISS_CONTROLS_OK scope={scope}']=1
+           if scope in ('normal','off','zero'):
+            marks[f'AI_SWISS_VISION_STATUS_OK scope={scope}']=1
+            marks[f'AI_SWISS_NATIVE_PASS scope={scope}']=1
+           else:marks[f'AI_SWISS_CONTROL_PASS scope={scope}']=1
+          marks['AI_SWISS_CANONICAL_PHOTO_OK']=3
+          prefix=('AI_SWISS_CONTROLS_OK ','AI_SWISS_VISION_STATUS_OK ','AI_SWISS_NATIVE_PASS ','AI_SWISS_CONTROL_PASS ','AI_SWISS_CANONICAL_PHOTO_OK')
+          def marker_rows(nodes):return [l for n in nodes for l in (n.text or '').splitlines() if l.startswith(prefix)]
+          # Accept only fixed-format measurements from the synthetic Swiss AI UI class.
+          # Leading scope identity, numeric/boolean/color fields: never emit raw XML or text.
+          num=r'-?[0-9]{1,9}'; boolean=r'(?:true|false)'; color=r'[0-9a-f]{8}'
+          formats={
+           'STAGE':r'stage=(start|design_ok|workspace_ok|vision_tap|vision_dialog|vision_content|photo_start)',
+           'ROW':rf'width_mdp={num} height_mdp={num} geometry={boolean}',
+           'FRAME':rf'frame_w={num} frame_h={num} origin_x={num} origin_y={num} left_mpx={num} top_mpx={num} right_mpx={num} bottom_mpx={num}',
+           'COORD':rf'sample=([01]) x={num} y={num} valid={boolean}',
+           'PAINT':rf'panel={color} ink={color} p0={color} p1={color} d0={num} d1={num} c0_milli={num} c1_milli={num} paint={boolean}',
+           'TITLE_COUNT':rf'count={num}',
+           'TEXT':rf'size_msp={num} weight={num} overflow_h={boolean} overflow_w={boolean} lines={num} visible_end={num} expected_end={num}',
+           'RESULT':rf'geometry={boolean} paint={boolean} typography={boolean}',
+           'PHOTO':rf'matches={num} total={num} source_w={num} source_h={num}',
+          }
+          pattern=re.compile(r'AI_SWISS_DIAG_([A-Z_]{1,20}) scope=(normal|off|zero) (.{1,350})')
+          canon=('normal','off','zero')
+
+          def diag_rows(nodes):
+           return [l for n in nodes for l in (n.text or '').splitlines() if l.startswith('AI_SWISS_DIAG_')]
+
+          def identity(line):
+           if len(line)>400:return None
+           m=pattern.fullmatch(line)
+           if not m:return None
+           kind,scope,rest=m.groups()
+           if kind not in formats:return None
+           match=re.fullmatch(formats[kind],rest)
+           if not match:return None
+           return (scope,kind,match.group(1) if kind in ('STAGE','COORD') else '')
+
+          def checked_measurements(rows):
+           # At most 16 observations in each of 3 synthetic scopes. A partial failure
+           # can legitimately leave the later records absent, but duplicates cannot be evidence.
+           if len(rows)>48:return None
+           result={}
+           for line in rows:
+            key=identity(line)
+            if not key or key in result:return None
+            result[key]=line
+           return result
+
+          def emit_diag(root,control_rows,issues):
+           suite_rows=diag_rows(root.findall('system-out'))
+           cases_rows=diag_rows(n for t in root.iter('testcase') for n in t.findall('system-out'))
+           suite=checked_measurements(suite_rows);per=checked_measurements(cases_rows)
+           if suite is None or per is None:
+            issues.append('invalid_diagnostic_records');print('SWISS_AI_DIAG_REJECT invalid_records');return
+           for t in root.iter('testcase'):
+            method=t.get('name');scope=scopes.get(method)
+            records=checked_measurements(diag_rows(t.findall('system-out')))
+            if records is None or any(k[0]!=scope for k in records):
+             issues.append('misattributed_diagnostic_records');print('SWISS_AI_DIAG_REJECT wrong_case');return
+           if suite and per and any(suite.get(k)!=line for k,line in per.items()):
+            issues.append('conflicting_diagnostic_records');print('SWISS_AI_DIAG_REJECT conflicting_copies');return
+           records=suite if suite else per
+           for key,line in records.items():print(line)
+           print('SWISS_AI_DIAG_RECORDS',len(records))
+           for scope in canon:
+            # Controls are only an original baseline success marker, not a feature pass.
+            if f'AI_SWISS_CONTROLS_OK scope={scope}' in control_rows and (scope,'STAGE','start') not in records:
+             issues.append('missing_diagnostic_start');print('SWISS_AI_DIAG_SCOPE_INCOMPLETE',scope)
+            if f'AI_SWISS_NATIVE_PASS scope={scope}' in control_rows:
+             required={(scope,k,'') for k in ('ROW','FRAME','PAINT','TITLE_COUNT','TEXT','RESULT','PHOTO')}
+             required|={(scope,'COORD',str(i)) for i in range(2)}
+             required|={(scope,'STAGE',s) for s in ('start','design_ok','workspace_ok','vision_tap','vision_dialog','vision_content','photo_start')}
+             if not required<=records.keys():issues.append('missing_complete_diagnostic');print('SWISS_AI_DIAG_SCOPE_INCOMPLETE',scope)
+
+          def emit_failure(pair,case):
+           # Only a fixed identity and whitelisted type/app stack frames from the receipt.
+           for f in (case.findall('failure')+case.findall('error'))[:1]:
+            typ=f.get('type',''); safe_types={'java.lang.AssertionError','java.lang.IllegalArgumentException','java.lang.IllegalStateException','java.lang.IndexOutOfBoundsException','java.util.NoSuchElementException','androidx.compose.ui.test.ComposeTimeoutException'}
+            print('SWISS_AI_DIAG_FAILURE',pair[0],pair[1],typ if typ in safe_types else 'OTHER')
+            stack=f.text or ''
+            for frame in re.findall(r'(?m)^\s*at (ru\.dikora\.app\.[A-Za-z0-9_$.]{1,120}\([A-Za-z0-9_]{1,80}\.kt:[0-9]{1,6}\))',stack)[:5]:
+             print('SWISS_AI_DIAG_FRAME_OF_FAILURE',pair[1],frame)
+            msg=f.get('message','').removeprefix('java.lang.AssertionError: ')
+            m=re.fullmatch(r'AI_SWISS_REQUIRED scope=(normal|off|zero) geometry=(true|false) paint=(true|false) typography=(true|false)',msg)
+            if m and m.group(1)==scopes.get(pair[1]):print('SWISS_AI_DIAG_DESIGN_ASSERTION',*m.groups())
+
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          issues=[];seen=set();pass_count=0;new_seen=0
+          if len(files)!=len(cases):issues.append('wrong_suite_count')
+          for p in files:
+           if p.stat().st_size>16_000_000:issues.append('xml_size');continue
+           try:r=ET.parse(p).getroot()
+           except (ET.ParseError,OSError):issues.append('xml_parse');continue
+           suite=marker_rows(r.findall('system-out'));per=marker_rows(n for t in r.iter('testcase') for n in t.findall('system-out'))
+           is_new=r.get('name')==new
+           if is_new:
+            new_seen+=1;rows=suite if suite else per
+            if Counter(rows)!=marks:issues.append('marker_mismatch')
+            if suite and per and any(n>marks[l] for l,n in Counter(per).items()):issues.append('ambiguous_duplicate_case_marker')
+            print('SWISS_AI_GREEN_MARKERS',len(rows),'expected',sum(marks.values()))
+            emit_diag(r,rows,issues)
+           elif suite or per:issues.append('unexpected_marker_suite')
+           if not is_new and (diag_rows(r.findall('system-out')) or diag_rows(n for t in r.iter('testcase') for n in t.findall('system-out'))):issues.append('unexpected_diagnostic_suite')
+           for t in r.iter('testcase'):
+            pair=(t.get('classname'),t.get('name'))
+            if pair not in expected or pair in seen:issues.append('wrong_identity');continue
+            seen.add(pair)
+            if t.findall('failure') or t.findall('error') or t.findall('skipped'):
+             issues.append('failed_or_skipped');print('SWISS_AI_GREEN_CASE',pair[0],pair[1],'REJECT')
+             emit_failure(pair,t)
+            else:
+             pass_count+=1;print('SWISS_AI_GREEN_CASE',pair[0],pair[1],'PASS')
+          rc=Path(os.environ['RUNNER_TEMP'])/'swiss-ai-green.rc'
+          if not rc.is_file() or rc.stat().st_size>8 or rc.read_text()!='0\n':issues.append('wrong_gradle_rc')
+          print('SWISS_AI_GREEN_COUNTS',f'identified={len(seen)}',f'passed={pass_count}',f'issues={len(issues)}')
+          if issues or seen!=expected or pass_count!=38 or new_seen!=1:raise SystemExit('SWISS_AI_GREEN_GATE_REJECT strict_evidence')
+          print('SWISS_AI_TITLE_GREEN_ACCEPTED passed=38 skipped=0 failed=0 native_photo=3')
+          PY2
