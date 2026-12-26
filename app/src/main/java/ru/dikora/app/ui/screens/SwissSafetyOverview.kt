@@ -84,7 +84,8 @@ private fun SafetyOverviewRow(
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Icon(icon, contentDescription = null, modifier = Modifier.size(26.dp), tint = tokens.iconInk)
             Column(Modifier.weight(1f)) {
-                Text(title, style = MaterialTheme.typography.titleMedium.copy(fontSize = 16.sp,
+                Text(title, modifier = Modifier.fillMaxWidth(),
+                    style = MaterialTheme.typography.titleMedium.copy(fontSize = 16.sp,
                     lineHeight = 22.sp, fontWeight = FontWeight(700)), color = tokens.ink)
                 Text(subtitle, style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp,
                     lineHeight = 16.sp), color = tokens.mutedInk)
