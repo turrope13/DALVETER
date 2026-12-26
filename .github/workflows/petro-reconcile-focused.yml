@@ -1,4 +1,4 @@
-name: DALVETER reconcile revision 53 focused Android tests
+name: DALVETER reconcile revision 53 default-dispatcher gallery focused Android tests
 on:
   push:
     branches: ['integration/petro-reconcile-20261226']
@@ -15,15 +15,15 @@ jobs:
       github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
       github.ref == 'refs/heads/integration/petro-reconcile-20261226' &&
       github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
-      github.event.before == '967edaedf3350684c5b64b7d0bd20401df0e6840' && github.event.after == github.sha &&
+      github.event.before == '1918ef28fc7b3ca138b97633dfac688444500127' && github.event.after == github.sha &&
       github.event.head_commit.id == github.sha && github.event.forced == false &&
       github.event.deleted == false && github.event.created == false &&
-      startsWith(github.event.head_commit.message, '[reconcile-focused-rev53]')
+      startsWith(github.event.head_commit.message, '[reconcile-focused-gallery-default]')
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     env:
-      SOURCE: 967edaedf3350684c5b64b7d0bd20401df0e6840
-      SOURCE_TREE: 162f0e28c22689c08cf63b1a22b2bd89416f1c3a
+      SOURCE: 1918ef28fc7b3ca138b97633dfac688444500127
+      SOURCE_TREE: a0386d514e45f86d4f45f37bb15fce445f2d43b7
       DALVETER_CI_MAVEN_MIRROR: '1'
       PYTHONDONTWRITEBYTECODE: '1'
     steps:
@@ -78,7 +78,7 @@ jobs:
             -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
             -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
             :app:testDebugUnitTest
-            --tests 'ru.dikora.app.VisualInspectionTest.galleryThumbnailsExposeDistinctActionsAndOpenSelectedPhoto'
+            --tests 'ru.dikora.app.VisualInspectionGalleryTest.galleryThumbnailsExposeDistinctActionsAndOpenSelectedPhoto'
             --tests 'ru.dikora.app.data.knowledge.KnowledgePhotoMetadataTest'
             --tests 'ru.dikora.app.data.backup.BackupArchiveTest.malformedModuleJsonWithMatchingDigestIsRejected')
           bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/reconcile-dry.txt" 2>&1 || { tail -30 "$RUNNER_TEMP/reconcile-dry.txt"; exit 1; }
@@ -101,7 +101,7 @@ jobs:
           from pathlib import Path
           photo='ru.dikora.app.data.knowledge.KnowledgePhotoMetadataTest'
           expected={(photo,n) for n in ('coverMustBelongToRequestedArticleAndMatchItsDigest','licenseMustMatchExactSupportedDeedVersion','licenseUrlLengthFollowsSourceLimit','invalidGalleryRowsCannotHideValidAttributedCover','byteVerificationFailureHidesCoverOrAdditionalPhoto','galleryCapPreservesOrderAndCountsEveryOmittedRow','sharedBundledCreditsDoNotReuseCoverAcrossDifferentArticleIdentities','allBundledPhotosHaveMatchingReviewedAttribution','bundledVisualsAndPinsDecodeOffline','everyBundledGalleryPassesByteVerification')}
-          expected.add(('ru.dikora.app.VisualInspectionTest','galleryThumbnailsExposeDistinctActionsAndOpenSelectedPhoto'))
+          expected.add(('ru.dikora.app.VisualInspectionGalleryTest','galleryThumbnailsExposeDistinctActionsAndOpenSelectedPhoto'))
           expected.add(('ru.dikora.app.data.backup.BackupArchiveTest','malformedModuleJsonWithMatchingDigestIsRejected'))
           seen=set(); failures=skips=0
           for p in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
@@ -115,7 +115,7 @@ jobs:
                   if f is not None:
                       failures+=1
                       print('RECONCILE_FAIL',key,f.get('type','unknown'))
-                      diag=re.search(r'GALLERY_SELECTED_TIMEOUT page=-?\d+ description=-?\d+ dialogs=-?\d+ dialogDescription=-?\d+ bitmap=(?:true|false)',(f.get('message') or '')+' '+(f.text or ''))
+                      diag=re.search(r'GALLERY_SELECTED_TIMEOUT page=-?\d+ description=-?\d+ dialogs=-?\d+ dialogDescription=-?\d+ bitmap=(?:true|false)(?: nativeShowing=(?:true|false|null))?',(f.get('message') or '')+' '+(f.text or ''))
                       if diag: print(diag.group(0))
                       for marker in ('GALLERY_FIXTURE_OVERLAP','GALLERY_SELECTED_BITMAP_NOT_READY'):
                           if marker in ((f.get('message') or '') + (f.text or '')): print(marker)
