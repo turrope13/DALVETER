@@ -1,0 +1,189 @@
+name: DALVETER Swiss community native reference fidelity RED (no packages)
+on:
+  push:
+    branches: ['integration/petro-swiss-community-reference-red-20261226']
+    paths: ['.github/workflows/petro-swiss-community-reference-red.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-swiss-community-red
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-swiss-community-reference-red-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'd123828ba266556f1c5a865c331755ab8e024279' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[swiss-community-reference-red]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: d123828ba266556f1c5a865c331755ab8e024279
+      SOURCE_TREE: 46da64de395301e2065dd29e00aec2e8a4767f56
+      EXPANDED_TREE: 831202126041c3f626b74071ca0ed4907f8172a6
+      COMMUNITY_GREEN_HEAD: d123828ba266556f1c5a865c331755ab8e024279
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify source scope and existing wrapper
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' .github/workflows/petro-swiss-community-reference-red.yml app/src/test/java/ru/dikora/app/ui/screens/CommunitySwissReferenceUiTest.kt)"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/CommunitySwissReferenceUiTest.kt)" = "4d2317bedf12f42c7aa55250f3ebea9049348429"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/CommunityScreen.kt)" = "38fccdb4ee33605d4abb21fb47ce9f592f52bb44"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/CommunitySwissEditorialUiTest.kt)" = "fb2332c4d6529cf157bd6ffdebe9956496269ce8"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/CommunitySwissEditorialRedUiTest.kt)" = "658396b10fe00d52182d73e00e91c76d57e1ab26"
+          test "$(git rev-parse HEAD:.github/workflows/petro-swiss-community-green.yml)" = "c207e06f4871f85ac234001fa415326a2871775f"
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/swiss/community/forest.webp)" = "44c8067a2be0a566a55ebd12e217331d0a7447d4"
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-expanded.index"
+          git read-tree HEAD
+          git update-index --force-remove ".github/workflows/petro-swiss-community-reference-red.yml" "app/src/test/java/ru/dikora/app/ui/screens/CommunitySwissReferenceUiTest.kt"
+          test "$(git write-tree)" = "$SOURCE_TREE"
+           unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-expanded.index"
+          test -z "$(git status --porcelain)"
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-swiss-community-red" >> "$GITHUB_ENV"
+          echo 'SWISS_COMMUNITY_RED_SCOPE_OK exact production and reference asset closure, test-only one test and workflow'
+      - name: Bind exact thirty actual Community and retained controls GREEN metadata
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYCODE'
+          import json,os,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):return None
+          opener=urllib.request.build_opener(NoRedirect())
+          def get(url):
+              assert url in ('https://api.github.com/repos/turrope13/DALVETER/actions/runs/51979481356',
+                             'https://api.github.com/repos/turrope13/DALVETER/actions/runs/51979481356/jobs?filter=latest&per_page=100')
+              req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],
+                  'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with opener.open(req,timeout=30) as resp:
+                  assert resp.geturl()==url and resp.status==200
+                  data=resp.read(2_000_001)
+                  assert len(data)<=2_000_000
+                  return json.loads(data)
+          url='https://api.github.com/repos/turrope13/DALVETER/actions/runs/51979481356'
+          r=get(url);j=get(url+'/jobs?filter=latest&per_page=100')
+          assert r['id']==51979481356 and r['head_sha']==os.environ['COMMUNITY_GREEN_HEAD'] and r['status']=='completed' and r['conclusion']=='success' and r['run_attempt']==1
+          assert r['event']=='push' and r['head_branch']=='integration/petro-swiss-community-red-20261226' and r['name']=='DALVETER Swiss community native GREEN (no packages)'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-swiss-community-green.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER'
+          assert r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0]
+          assert job['id']==160712380335 and job['run_id']==51979481356 and job['head_sha']==os.environ['COMMUNITY_GREEN_HEAD']
+          assert job['status']=='completed' and job['conclusion']=='success' and job['name']=='verify'
+          observed={q['name']:(q['status'],q['conclusion']) for q in job['steps']}
+          for n in ('Verify source scope and existing wrapper',
+                    'Run exact thirty Swiss community tests after UI donor',
+                    'Require thirty exact passing community tests and nine verified native illustrations'):
+              assert observed.get(n)==('completed','success')
+          print('SWISS_COMMUNITY_CAPTURE_PRIOR_GREEN_OK')
+          PYCODE
+      - name: Run exact eight Swiss community reference tests before UI donor
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain --continue
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest
+            --tests ru.dikora.app.ui.screens.CommunitySwissReferenceUiTest)
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/swiss-community-red-dry.txt" 2>&1 || exit 1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/swiss-community-red-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/swiss-community-red-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/swiss-community-red.log" 2>&1 || rc=$?
+          echo "SWISS_COMMUNITY_RED_GRADLE_RC=$rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/swiss-community-red.log" | tail -20 || true
+          test "$rc" = 1
+      - name: Require two missing reference assertions and six real fallback controls
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PY2'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          import re,sys
+          expected={'canonicalSwissOffExactForestAndActualLocalRoutes':'off','canonicalSwissZeroStillShowsExactForest':'normal','legacyGrammarNoSwissArt':'legacy-grammar','legacyPaletteNoSwissArt':'legacy-palette','olderV2OffNoSwissArt':'v2-off','olderV2ZeroNoSwissArt':'v2-zero','enlargedCanonicalNoArtButControlsRemain':'large','landscapeCanonicalNoArtButControlsRemain':'landscape'}
+          seen=set();red=controls=bad=0
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'));assert len(files)==1
+          p=files[0];assert p.is_file() and not p.is_symlink() and p.stat().st_size<=16_000_000
+          root=ET.parse(p).getroot()
+          out='\n'.join(x.text or '' for x in root.iter('system-out')).splitlines()
+          geometry=re.compile(r'COMMUNITY_REFERENCE_GEOMETRY scope=(normal|off) left100=(-?[0-9]{1,6}) right100=(-?[0-9]{1,6}) top100=(-?[0-9]{1,6}) tabTop100=(-?[0-9]{1,6}) personalBottom100=(-?[0-9]{1,6})')
+          measured=set()
+          for line in out:
+              if not line.startswith('COMMUNITY_REFERENCE_GEOMETRY '):continue
+              match=geometry.fullmatch(line);assert match and match[1] not in measured
+              measured.add(match[1]);print(match.group(0))
+          for t in root.iter('testcase'):
+              m=t.get('name')
+              if t.get('classname')!='ru.dikora.app.ui.screens.CommunitySwissReferenceUiTest' or m not in expected or m in seen:
+                  bad+=1;print('COMMUNITY_REFERENCE_RED_REJECT unknown_identity');continue
+              seen.add(m);scope=expected[m];failures=t.findall('failure');errs=t.findall('error');skip=t.findall('skipped')
+              if scope in ('normal','off') and len(failures)==1:
+                  original=out.count(f'COMMUNITY_REFERENCE_CONTROLS_OK scope={scope}')==1 and scope in measured
+                  f=failures[0];msg=f.get('message','').removeprefix('java.lang.AssertionError: ')
+                  stack=f.text or '';typ=f.get('type','unknown')
+                  pattern=rf'COMMUNITY_REFERENCE_REQUIRED scope={scope} masthead=(true|false) typography=(true|false) fullBleed=(true|false) photoFirst=(true|false) tabBelow=(true|false) accentPaint=(true|false)'
+                  match=re.fullmatch(pattern,msg)
+                  ok=original and not errs and not skip and typ=='java.lang.AssertionError' and match and 'false' in match.groups() and 'CommunitySwissReferenceUiTest.kt:171' in stack and 'Suppressed:' not in stack and 'Caused by:' not in stack
+                  if ok:red+=1;print(match.group(0))
+              elif scope not in ('normal','off'):
+                  original=out.count(f'COMMUNITY_REFERENCE_FALLBACK_OK scope={scope}')==1
+                  ok=original and not errs and not skip and not failures
+                  if ok:controls+=1;print('COMMUNITY_REFERENCE_FALLBACK_OK scope='+scope)
+              else:ok=original=False
+              if not ok:
+                  bad+=1;print('COMMUNITY_REFERENCE_RED_REJECT',m,'original',int(original),'failure_count',len(failures),'errors',len(errs),'skips',len(skip))
+                  for f in (failures+errs)[:2]:
+                      typ=f.get('type','');allowed={'java.lang.AssertionError','java.lang.IllegalArgumentException','java.lang.IllegalStateException','androidx.compose.ui.test.ComposeTimeoutException','androidx.test.espresso.AppNotIdleException'}
+                      print('COMMUNITY_REFERENCE_SAFE_TYPE',m,typ if typ in allowed else 'unclassified')
+                      for n in re.findall(r'CommunitySwissReferenceUiTest\.kt:(\d{1,4})',f.text or '')[:5]:print('COMMUNITY_REFERENCE_SAFE_LINE',m,int(n))
+          native=[l for l in out if l.startswith('COMMUNITY_SWISS_NATIVE_PHOTO_OK ')]
+          assert len(native)==2
+          for line in native:
+              match=re.fullmatch(r'COMMUNITY_SWISS_NATIVE_PHOTO_OK theme=forest samples=([0-9]{1,5}) bins=([0-9]{1,3}) matched=([0-9]{1,5}) actualBins=([0-9]{1,3})',line)
+              assert match;samples,bins,matched,actual=map(int,match.groups())
+              assert samples>=100 and bins>=10 and matched<=samples and matched*100>=samples*75 and actual>=8
+              print(line)
+          assert out.count('COMMUNITY_SWISS_NATIVE_OK theme=forest photoHeight=187 diagonalNative=true')==2
+          assert out.count('COMMUNITY_SWISS_ACTUAL_LOCAL_ROUTES_OK')==1
+          assert out.count('COMMUNITY_SWISS_FALLBACK_OK')==6
+          print('COMMUNITY_REFERENCE_RED_COUNTS',len(seen),red,controls,bad)
+          assert all(root.get(k)==v for k,v in {'tests':'8','failures':'2','errors':'0','skipped':'0'}.items())
+          assert seen==set(expected) and measured=={'normal','off'} and red==2 and controls==6 and bad==0
+          print('SWISS_COMMUNITY_REFERENCE_RED_CONFIRMED expected_missing=2 controls_pass=6 nativePhotos=2 localRoutes=1')
+          PY2
