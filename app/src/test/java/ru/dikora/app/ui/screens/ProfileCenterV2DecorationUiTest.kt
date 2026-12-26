@@ -84,8 +84,13 @@ class ProfileCenterV2DecorationUiTest {
         var clicked=0
         val asset="images/dalveter/season_winter.webp"
         val cacheKey=DikoraAssetBitmapCache.key(asset,128)
-        val decoded=if(expectArt) runBlocking {
-            withContext(Dispatchers.IO) { DikoraAssetBitmapCache.prefetch(compose.activity.applicationContext,asset,128) }
+        val decoded=if(expectArt) {
+            // Access ActivityScenario on the test thread, before switching to IO.
+            // Only the application context and actual asset decode cross dispatchers.
+            val appContext=compose.activity.applicationContext
+            runBlocking {
+                withContext(Dispatchers.IO) { DikoraAssetBitmapCache.prefetch(appContext,asset,128) }
+            }
         } else null
         if(expectArt) {
             assertNotNull(decoded)
