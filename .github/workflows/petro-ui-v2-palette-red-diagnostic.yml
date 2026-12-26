@@ -1,0 +1,175 @@
+name: DALVETER UI V2 palette RED bounded receipt diagnostic
+on:
+  push:
+    branches: ['integration/petro-ui-v2-palette-red-20261226']
+    paths: ['.github/workflows/petro-ui-v2-palette-red-diagnostic.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-ui-v2-palette-red-diagnostic
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-ui-v2-palette-red-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '13258ab4a5e01bd71a533178469c2bb1e6e0a185' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[ui-v2-palette-red-diagnostic]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: 13258ab4a5e01bd71a533178469c2bb1e6e0a185
+      SOURCE_TREE: d3eda29abef4e10dc269b72e294d5d9e07163e8e
+      BASE: 3acc1f0c0be68bf13b80042ddfeb4c5d145ff005
+      BASE_TREE: 3182a0fd357bafffa25fc48f658f6beb73e629c3
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact RED parent, workflow-only scope and toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git rev-list --parents -n1 "$SOURCE")" = "$SOURCE $BASE"
+          test "$(git rev-parse "$BASE^{tree}")" = "$BASE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' '.github/workflows/petro-ui-v2-palette-red-diagnostic.yml')"
+          test "$(git rev-parse HEAD:.github/workflows/petro-ui-v2-palette-red.yml)" = '44fa0642239073b5bfaafde778d60c908a35abe7'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/appearance/AppearanceCodecTest.kt)" = '33ebd8feba3a24adb6403588aaf69fbd5b1cab99'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/appearance/AppearancePreferenceStoreTest.kt)" = '251da2618b4136700b3d77fa4dff7ed7d7fc9365'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/AppearancePremiumStylesUiTest.kt)" = '1bbe3bdab2020cfff45c756d2faa1565bc448379'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/DalveterPremiumAppearanceCaptureTest.kt)" = '54b9f579cf6575e94958350cbc6e93167547f3fb'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/DikoraModernPaletteTest.kt)" = 'b16d4e71cdcd6ef9e7189e19f9cbaea4e8d5b9b1'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/HomePremiumReliefCaptureTest.kt)" = '1b190f13ace3f7e6eebf32652138cfd0194ca6ef'
+          test -z "$(git diff --name-only "$SOURCE" HEAD -- app/src/main)"
+          test -z "$(git status --porcelain)"
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-ui-v2-palette-red-diagnostic" >> "$GITHUB_ENV"
+          echo 'UI_V2_PALETTE_RED_DIAGNOSTIC_SCOPE_OK exact RED source and tests unchanged, receipt workflow only'
+      - name: Run exact V2 palette regressions and old controls, no native or packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+            :app:testDebugUnitTest
+            --tests 'ru.dikora.app.data.appearance.AppearanceCodecTest.sevenV2StylesHaveDistinctCanonicalDurableIdsWithoutChangingOldDocuments'
+            --tests 'ru.dikora.app.data.appearance.AppearancePreferenceStoreTest.v2StylePersistsInSameKeyOnlyOnExplicitSaveAndKeepsCustomColors'
+            --tests 'ru.dikora.app.ui.DikoraModernPaletteTest.sevenV2PalettesAreDistinctReadableAndKeepCustomAccentAndSemanticRoles'
+            --tests 'ru.dikora.app.ui.AppearancePremiumStylesUiTest.allSevenV2RecipesAreSelectableDistinctDraftsAtDoubleFont'
+            --tests 'ru.dikora.app.data.appearance.AppearanceCodecTest.premiumV4OptionsRoundTripAndDoNotChangeLegacyEncoding'
+            --tests 'ru.dikora.app.data.appearance.AppearancePreferenceStoreTest.oldV3StaysByteExactUntilExplicitPremiumSaveAndLegacyReset'
+            --tests 'ru.dikora.app.ui.DikoraModernPaletteTest.lightAndDarkSurfaceRolesMeetAaContrast'
+            --tests 'ru.dikora.app.ui.AppearancePremiumStylesUiTest.allTenReadyRecipesAreDistinctDraftsAndRealBadgeChoicesAtDoubleFont')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/reconcile-dry.txt" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/reconcile-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*)[[:space:]]' "$RUNNER_TEMP/reconcile-dry.txt"; then exit 1; fi
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/reconcile-test.log" 2>&1 || rc=$?
+          echo "UI_V2_PALETTE_RED_GRADLE_RC=$rc"
+          test "$rc" -ne 0
+      - name: Classify four exact missing-feature assertions without exporting raw failure text
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PYCODE'
+          import re, xml.etree.ElementTree as ET
+          from pathlib import Path
+          k0=('ru.dikora.app.data.appearance.AppearanceCodecTest', 'sevenV2StylesHaveDistinctCanonicalDurableIdsWithoutChangingOldDocuments')
+          k1=('ru.dikora.app.data.appearance.AppearancePreferenceStoreTest', 'v2StylePersistsInSameKeyOnlyOnExplicitSaveAndKeepsCustomColors')
+          k2=('ru.dikora.app.ui.DikoraModernPaletteTest', 'sevenV2PalettesAreDistinctReadableAndKeepCustomAccentAndSemanticRoles')
+          k3=('ru.dikora.app.ui.AppearancePremiumStylesUiTest', 'allSevenV2RecipesAreSelectableDistinctDraftsAtDoubleFont')
+          k4=('ru.dikora.app.data.appearance.AppearanceCodecTest', 'premiumV4OptionsRoundTripAndDoNotChangeLegacyEncoding')
+          k5=('ru.dikora.app.data.appearance.AppearancePreferenceStoreTest', 'oldV3StaysByteExactUntilExplicitPremiumSaveAndLegacyReset')
+          k6=('ru.dikora.app.ui.DikoraModernPaletteTest', 'lightAndDarkSurfaceRolesMeetAaContrast')
+          k7=('ru.dikora.app.ui.AppearancePremiumStylesUiTest', 'allTenReadyRecipesAreDistinctDraftsAndRealBadgeChoicesAtDoubleFont')
+          red={k0,k1,k2,k3}; controls={k4,k5,k6,k7}; expected=red|controls
+          seen=set(); failures={}; skips=0; skipped_keys=set()
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert len(files)==4, 'expected exact four classes'
+          for p in files:
+              assert p.stat().st_size <= 4_000_000
+              for c in ET.parse(p).getroot().iter('testcase'):
+                  key=(c.get('classname'),c.get('name'))
+                  assert key in expected and key not in seen,'unexpected or duplicate test'
+                  seen.add(key)
+                  f=c.find('failure')
+                  if f is None: f=c.find('error')
+                  if f is not None: failures[key]=(f.get('type',''),f.get('message',''))
+                  if c.find('skipped') is not None:
+                      skips+=1
+                      skipped_keys.add(key)
+          print(f'UI_V2_PALETTE_RED_DIAGNOSTIC_TESTS executed={len(seen)} failed={len(failures)} skipped={skips}')
+          markers={
+            k0: ('V2_STYLE_ID_REQUIRED',r'V2_STYLE_ID_REQUIRED taiga-v2 expected:<\[?TAIGA_V2\]?> but was:<\[?NEUTRAL\]?>'),
+            k1: ('V2_STYLE_PERSISTENCE_REQUIRED',r'V2_STYLE_PERSISTENCE_REQUIRED expected:<\[?STONE_V2\]?> but was:<\[?NEUTRAL\]?>'),
+            k2: ('V2_STYLE_PALETTE_REQUIRED',r'V2_STYLE_PALETTE_REQUIRED taiga-v2'),
+            k3: ('V2_STYLE_RECIPE_REQUIRED',r'V2_STYLE_RECIPE_REQUIRED appearance-ready-taiga-v2 expected:<1> but was:<0>'),
+          }
+          approved_types={'java.lang.AssertionError','org.junit.ComparisonFailure'}
+          confirmed=set()
+          for key in (k0,k1,k2,k3):
+              marker,pattern=markers[key]
+              if key not in failures:
+                  print('UI_V2_PALETTE_RED_DIAGNOSTIC method='+key[1]+' status=ASSERTION_NOT_OBSERVED')
+                  continue
+              typ,msg=failures[key]
+              # Gradle XML may serialize the throwable's toString() (a class prefix)
+              # rather than getMessage(). Strip ONLY the exact matching approved type,
+              # once, and require the complete unchanged assertion/value pattern.
+              known_type=typ in approved_types
+              prefix=known_type and msg.startswith(typ+': ')
+              normalized=msg[len(typ)+2:] if prefix else msg
+              raw_match=known_type and len(msg)<=400 and re.fullmatch(pattern,msg) is not None
+              exact_match=known_type and len(msg)<=400 and re.fullmatch(pattern,normalized) is not None
+              own_marker=marker in normalized
+              marker_start=normalized.startswith(marker)
+              typ_label=typ if known_type else 'UNAPPROVED_TYPE'
+              if exact_match:
+                  confirmed.add(key)
+                  classification='EXACT_WITH_TYPE_PREFIX' if prefix and not raw_match else 'EXACT_ORIGINAL'
+              elif own_marker:
+                  classification='MARKER_PRESENT_BUT_EXACT_VALUES_OR_FORMAT_HELD'
+              else:
+                  classification='UNRELATED_OR_MISSING_MARKER'
+              print('UI_V2_PALETTE_RED_DIAGNOSTIC method='+key[1]+' type='+typ_label+
+                  ' marker='+marker+' own_marker='+str(int(own_marker))+' marker_start='+str(int(marker_start))+
+                  ' matching_type_prefix='+str(int(prefix))+' original_exact='+str(int(raw_match))+
+                  ' normalized_exact='+str(int(exact_match))+' class='+classification)
+              if exact_match:
+                  print('UI_V2_PALETTE_REJECTED method='+key[1]+' marker='+marker)
+          for key in sorted(controls):
+              control_pass=key in seen and key not in failures and key not in skipped_keys
+              print('UI_V2_PALETTE_CONTROL_DIAGNOSTIC method='+key[1]+' status='+('PASS' if control_pass else 'HELD'))
+              if control_pass: print('UI_V2_PALETTE_CONTROL_PASS method='+key[1])
+          # No broad substring-only matching, no raw message, stack trace or arbitrary
+          # value emission. All four exact failures & controls must still be observed.
+          assert seen==expected and skips==0 and set(failures)==red and confirmed==red, 'exact intended RED receipt held; see safe classifications'
+          print('UI_V2_PALETTE_RED_CONFIRMED four missing V2 features and four legacy controls')
+          PYCODE
