@@ -23,6 +23,8 @@ import org.robolectric.annotation.GraphicsMode
 import ru.dikora.app.data.appearance.*
 import ru.dikora.app.data.knowledge.*
 import ru.dikora.app.ui.theme.DikoraAppearanceTheme
+import ru.dikora.app.ui.theme.DikoraAssetBitmapCache
+import ru.dikora.app.ui.theme.KNOWLEDGE_THUMBNAIL_EDGE
 
 /** Actual catalogue layout and route actions, using an immutable synthetic catalogue and lists. */
 @RunWith(RobolectricTestRunner::class)
@@ -109,6 +111,95 @@ class KnowledgeCatalogueExpressiveUiTest {
         compose.runOnIdle { assertEquals(0, exits) }
     }
 
+    @Test
+    @Config(qualifiers = "ru-rRU-sw390dp-w390dp-h844dp-mdpi", fontScale = 1f)
+    fun pairedCatalogueTilesMatchHeightWithVerifiedAndMissingCover() {
+        val (catalogue, fish) = coverFixture()
+        open(390, 1f, dark = true, appearance = AppearanceSettings(basePalette = AppearanceBasePalette.NATURE), catalogueOverride = catalogue)
+        val fishMatcher = hasText(KnowledgeBrowseSection.FISHES.title) and hasClickAction()
+        val mammalMatcher = hasText(KnowledgeBrowseSection.MAMMALS.title) and hasClickAction()
+        reveal(fishMatcher)
+        val credit = awaitRealCover(fish)
+        val first = compose.onNode(fishMatcher).assertIsDisplayed().assertHasClickAction()
+        val second = compose.onNode(mammalMatcher).assertIsDisplayed().assertHasClickAction()
+        val left = first.getUnclippedBoundsInRoot()
+        val right = second.getUnclippedBoundsInRoot()
+        assertEquals("KNOWLEDGE_PAIR_TOP", left.top.value, right.top.value, 1f)
+        assertEquals("KNOWLEDGE_PAIR_BOTTOM", left.bottom.value, right.bottom.value, 1f)
+        assertEquals("KNOWLEDGE_PAIR_GAP", 6f, (right.left - left.right).value, 1f)
+        assertEquals((left.right - left.left).value, (right.right - right.left).value, 1f)
+        first.assertHeightIsAtLeast(48.dp)
+        second.assertHeightIsAtLeast(48.dp)
+        // Fish credit is present exactly once and only on the verified cover, not a second fabricated cover.
+        compose.onAllNodesWithText(credit, useUnmergedTree = true).assertCountEquals(1)
+        assertCompleteText(credit, 1f)
+        reveal(mammalMatcher)
+        second.performTouchInput { click(center) }
+        awaitText("← Все разделы · Сбросить фильтры").assertExists()
+        // Actual route uses the selected mammal section; it must not show the fish fixture.
+        val selectedTitle = catalogue.articles.single { it.id == "mammal-radde-hamster" }.title
+        reveal(hasText(selectedTitle))
+        awaitText(selectedTitle).assertExists()
+        compose.onNodeWithText(fish.title).assertDoesNotExist()
+        println("KNOWLEDGE_PAIR_EQUAL_AFTER_REAL_COVER_OK")
+    }
+
+    @Test
+    @Config(qualifiers = "ru-rRU-sw320dp-w320dp-h760dp-mdpi", fontScale = 2f)
+    fun enlargedCatalogueTilesStaySingleColumnWithCompleteAttribution() {
+        val (catalogue, fish) = coverFixture()
+        open(320, 2f, dark = true, appearance = AppearanceSettings(basePalette = AppearanceBasePalette.NATURE), catalogueOverride = catalogue)
+        val fishMatcher = hasText(KnowledgeBrowseSection.FISHES.title) and hasClickAction()
+        val mammalMatcher = hasText(KnowledgeBrowseSection.MAMMALS.title) and hasClickAction()
+        reveal(fishMatcher)
+        val credit = awaitRealCover(fish)
+        val left = compose.onNode(fishMatcher).assertHeightIsAtLeast(48.dp).getUnclippedBoundsInRoot()
+        assertCompleteText(credit, 2f)
+        reveal(mammalMatcher)
+        val right = compose.onNode(mammalMatcher).assertHeightIsAtLeast(48.dp).getUnclippedBoundsInRoot()
+        assertEquals("KNOWLEDGE_SINGLE_COLUMN_LEFT", left.left.value, right.left.value, 1f)
+        assertEquals("KNOWLEDGE_SINGLE_COLUMN_RIGHT", left.right.value, right.right.value, 1f)
+        assertTrue((right.right - right.left).value >= 260f)
+        assertCompleteText(KnowledgeBrowseSection.MAMMALS.title, 2f)
+        assertCompleteText(KnowledgeBrowseSection.MAMMALS.description, 2f)
+        println("KNOWLEDGE_SINGLE_COLUMN_REAL_COVER_OK")
+    }
+
+    private fun coverFixture(): Pair<KnowledgeCatalog, KnowledgeArticle> {
+        val context = compose.activity.applicationContext
+        val source = AssetKnowledgeCatalogProvider(context).load().getOrThrow()
+        val fish = source.articles.single { it.id == "fish-roach" }
+        val mammal = source.articles.single { it.id == "mammal-radde-hamster" }
+        // Real shipped long attribution vs real article with intentionally unavailable artwork.
+        val fishPath = requireNotNull(fish.imageAssetPath)
+        val cacheKey = DikoraAssetBitmapCache.key(fishPath, KNOWLEDGE_THUMBNAIL_EDGE)
+        DikoraAssetBitmapCache.drop(cacheKey)
+        assertNull(DikoraAssetBitmapCache.get(cacheKey))
+        assertNull(mammal.imageAssetPath)
+        val credits = context.assets.open("knowledge/photo-credits.json").bufferedReader()
+            .use { org.json.JSONObject(it.readText()) }
+        assertTrue(credits.has(fish.id))
+        assertFalse(credits.has(mammal.id))
+        return KnowledgeCatalog(source.revision, listOf(fish, mammal)) to fish
+    }
+
+    private fun awaitRealCover(fish: KnowledgeArticle): String {
+        val path = requireNotNull(fish.imageAssetPath)
+        val text = coverCreditText(fish.id)
+        compose.waitUntil(20_000) {
+            compose.onAllNodesWithText(text, useUnmergedTree = true).fetchSemanticsNodes().size == 1 &&
+                DikoraAssetBitmapCache.get(DikoraAssetBitmapCache.key(path, KNOWLEDGE_THUMBNAIL_EDGE)) != null
+        }
+        println("KNOWLEDGE_REAL_COVER_DECODED_OK id=${fish.id}")
+        return text
+    }
+
+    private fun coverCreditText(articleId: String): String {
+        val credits = compose.activity.applicationContext.assets.open("knowledge/photo-credits.json")
+            .bufferedReader().use { org.json.JSONObject(it.readText()) }.getJSONObject(articleId)
+        return "Фото: ${credits.getString("author")} · ${credits.getString("license")}"
+    }
+
     private fun assertPinnedDialogBack(back: SemanticsNodeInteraction, dialogTitle: SemanticsMatcher) {
         // These are actual MDPI bounds (confirmed in open), not artificial minimum touch expansion.
         var displayed = false
@@ -144,16 +235,17 @@ class KnowledgeCatalogueExpressiveUiTest {
         }
     }
 
-    private fun open(width: Int, font: Float, dark: Boolean, appearance: AppearanceSettings) {
+    private fun open(width: Int, font: Float, dark: Boolean, appearance: AppearanceSettings,
+        catalogueOverride: KnowledgeCatalog? = null) {
         fun article(id: String, title: String, offline: Boolean, archived: Boolean = false) = KnowledgeArticle(
             id, title, KnowledgeCategory.GUIDES, "Синтетическое описание", "Синтетический текст", null,
             "", "", "Локальная тестовая запись", null, KnowledgeSourceStatus.REFERENCE, null, offline, 1,
             isArchived = archived)
-        val catalogue = KnowledgeCatalog(1, listOf(
+        val catalogue = catalogueOverride ?: KnowledgeCatalog(1, listOf(
             article("fixture-a", "Первый тестовый материал", true),
             article("fixture-b", "Второй тестовый материал", false),
             article("fixture-retired", "Архив теста", true, archived = true)))
-        val personal = listOf(KnowledgePersonalRecord("fixture-a", isFavorite = true))
+        val personal = if (catalogueOverride == null) listOf(KnowledgePersonalRecord("fixture-a", isFavorite = true)) else emptyList()
         val catalogueStorage = object : KnowledgeCatalogStorage {
             override fun load() = KnowledgeCatalogLoadResult.Success(catalogue)
             override fun replace(catalog: KnowledgeCatalog): KnowledgeWriteResult = unexpectedWrite()
