@@ -28,6 +28,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.MenuBook
+import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Backpack
@@ -68,10 +69,12 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -87,6 +90,12 @@ import androidx.compose.ui.unit.Constraints
 import kotlin.math.ceil
 import ru.dikora.app.R
 import ru.dikora.app.ui.theme.DalveterAssetIcon
+import ru.dikora.app.ui.theme.DalveterSwissTokens
+import ru.dikora.app.ui.theme.DalveterVisualGrammar
+import ru.dikora.app.ui.theme.LocalDalveterVisualGrammar
+import ru.dikora.app.ui.theme.resolveDalveterSwissPresentation
+import ru.dikora.app.ui.theme.dalveterSwissActionShape
+import ru.dikora.app.ui.theme.resolveDalveterV2ThemeArtwork
 import ru.dikora.app.ui.theme.DalveterV2PresentationTokens
 import ru.dikora.app.ui.theme.DalveterV2DecorativeMotif
 import ru.dikora.app.ui.theme.dalveterV2PanelChrome
@@ -99,6 +108,7 @@ import ru.dikora.app.data.appearance.AppearanceIconStyle
 import ru.dikora.app.data.appearance.AppearanceCardShape
 import ru.dikora.app.data.appearance.AppearanceDensity
 import ru.dikora.app.data.appearance.AppearanceGlassMode
+import ru.dikora.app.data.appearance.AppearanceBasePalette
 import ru.dikora.app.ui.theme.DalveterGlassChrome
 import ru.dikora.app.ui.theme.DalveterGlassDepth
 import ru.dikora.app.ui.theme.DalveterGlassFinish
@@ -145,8 +155,13 @@ private fun DalveterHubScreenLayout(
     fullWidthRows: Boolean = false,
     centerCardCopy: Boolean = false,
     v2Header: HubV2Header? = null,
+    swissTokens: DalveterSwissTokens? = null,
     headerContent: (@Composable () -> Unit)? = null,
 ) {
+    if (swissTokens != null && v2Header != null) {
+        SwissHubLayout(title, subtitle, sections, modifier, primaryAction, v2Header, swissTokens, headerContent)
+        return
+    }
     val fontScale = LocalDensity.current.fontScale
     val appearance = LocalDalveterAppearanceSettings.current
     val premium = isDalveterPremiumAppearance(appearance)
@@ -311,6 +326,146 @@ private fun DalveterHubScreenLayout(
                     }
                 }
             }
+        }
+    }
+}
+
+/** Explicit Swiss presentation only. The caller owns the persisted selection and actual callbacks. */
+@Composable
+private fun SwissHubLayout(
+    title: String, subtitle: String?, sections: List<DalveterHubSection>, modifier: Modifier,
+    primaryAction: DalveterHubAction?, header: HubV2Header, swiss: DalveterSwissTokens,
+    headerContent: (@Composable () -> Unit)?,
+) {
+    val density = LocalDensity.current
+    val font = density.fontScale
+    val config = LocalConfiguration.current
+    val appearance = LocalDalveterAppearanceSettings.current
+        val measurer = rememberTextMeasurer()
+    Column(modifier.fillMaxSize().background(swiss.canvas).verticalScroll(rememberScrollState())
+        .padding(vertical = 12.dp),
+        horizontalAlignment = Alignment.CenterHorizontally) {
+        BoxWithConstraints(Modifier.widthIn(max = 760.dp).fillMaxWidth()) {
+            val pageWidth = (maxWidth - 36.dp).coerceAtLeast(1.dp)
+            val widthPx = with(density) { pageWidth.roundToPx() }
+            val gap = 8.dp
+            val columns = if (header != HubV2Header.TOOLS) 1 else dikoraTileColumns(
+                widthDp = pageWidth.value, fontScale = font, maximum = if (font >= 1.3f) 1 else 2,
+                minimumCellDp = 148f, gapDp = gap.value)
+            val titleStyle = MaterialTheme.typography.titleLarge.copy(fontSize = if (font >= 1.3f) 22.sp else 31.sp,
+                lineHeight = if (font >= 1.3f) 28.sp else 36.sp, fontWeight = FontWeight(780), letterSpacing = if (font >= 1.3f) 0.sp else (-1.2).sp)
+            val bodyStyle = MaterialTheme.typography.bodyMedium.copy(fontSize = 12.sp, lineHeight = 16.sp,
+                letterSpacing = 0.sp)
+            Column(Modifier.fillMaxWidth().dvTestTag("${header.rootTag}-swiss"),
+                verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Column(Modifier.padding(horizontal = 18.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Box(Modifier.fillMaxWidth().height(1.dp).background(swiss.hairline))
+                    DalveterHubCompleteText(title, titleStyle, swiss.ink, widthPx, Modifier.semantics { heading() })
+                    subtitle?.takeIf { it.isNotBlank() }?.let {
+                        DalveterHubCompleteText(it, bodyStyle, swiss.mutedInk, widthPx)
+                    }
+                }
+                // Selected theme artwork is an independent opaque decorative band; Tools has no photo.
+                // Canonical uses exact approved trip and lake images; other V2 themes use their atlas. Never a real route/weather claim.
+                val canonical = appearance.basePalette == AppearanceBasePalette.SWISS
+                // Canonical Swiss photography is part of the layout, not glass or motion.
+                // Older seven V2 palette decorations still honor the existing OFF/zero policy.
+                val artAllowed = (canonical || (appearance.glassMode != AppearanceGlassMode.OFF && appearance.glassIntensity > 0)) &&
+                    config.screenWidthDp >= 360 && config.screenHeightDp >= 640 && font.isFinite() && font > 0f && font <= 1.15f
+                val artPath = if (!artAllowed || header == HubV2Header.TOOLS) null else if (canonical) {
+                    if (header == HubV2Header.OUTING) "images/planner_hero.jpg" else "images/dalveter/themes-v2/lake.webp"
+                } else resolveDalveterV2ThemeArtwork(appearance,config.screenWidthDp,config.screenHeightDp,font)
+                if (artPath != null) {
+                    DikoraAssetImage(assetPath = artPath, contentDescription = null,
+                        modifier = Modifier.fillMaxWidth().height(if (header == HubV2Header.OUTING) 160.dp else 130.dp).background(swiss.panel)
+                            .dvTestTag("${header.rootTag}-swiss-photo"),
+                        contentScale = ContentScale.Crop, shape = RectangleShape,
+                        maxEdge = if (canonical && header == HubV2Header.OUTING) 780 else 384)
+                }
+                headerContent?.let { Box(Modifier.fillMaxWidth().padding(horizontal = 18.dp)) { it() } }
+                sections.filter { it.actions.isNotEmpty() }.forEachIndexed { sectionIndex, section ->
+                    Column(Modifier.padding(horizontal = 18.dp), verticalArrangement = Arrangement.spacedBy(if (header == HubV2Header.TOOLS) gap else 0.dp)) {
+                        if (section.title.isNotBlank()) {
+                            DalveterHubCompleteText(section.title, MaterialTheme.typography.titleMedium.copy(
+                                fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight(780), letterSpacing = 0.8.sp), swiss.accentText,
+                                widthPx, Modifier.semantics { heading() })
+                        }
+                        section.actions.chunked(columns).forEachIndexed { rowIndex, row ->
+                            val base = rowIndex * columns
+                            val peerWidthPx = if (row.size == 1) widthPx else
+                                (widthPx - with(density) { gap.roundToPx() }) / 2
+                            val horizontal = row.size == 1 && font < 1.3f && pageWidth.value >= 280f
+                            val textWidthPx = (peerWidthPx - with(density) {
+                                (if (horizontal) 100.dp else 12.dp).roundToPx() }).coerceAtLeast(1)
+                            val itemStyle = MaterialTheme.typography.titleMedium.copy(fontSize = if (header == HubV2Header.TOOLS) 15.sp else 16.sp,
+                                lineHeight = 22.sp, fontWeight = if(header == HubV2Header.TOOLS) FontWeight.Bold else FontWeight(690), letterSpacing = 0.sp)
+                            val peerTitleHeightPx = if (row.size == 1) 0 else row.maxOf {
+                                hubMeasuredTextHeightPx(measurer, it.label, itemStyle, textWidthPx)
+                            }
+                            if (row.size == 1) SwissHubActionRow(row.single(), "dalveter-hub-section-$sectionIndex-action-$base",
+                                Modifier.fillMaxWidth(), row.single() === primaryAction, horizontal, textWidthPx,
+                                peerTitleHeightPx, itemStyle, bodyStyle.copy(fontSize=11.sp,lineHeight=15.sp), swiss, pageWidth.value, font,
+                                if (header == HubV2Header.OUTING) 66.dp else if (header == HubV2Header.MORE) 61.dp else 119.dp)
+                            else Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min),
+                                horizontalArrangement = Arrangement.spacedBy(gap)) {
+                                row.forEachIndexed { index, action ->
+                                    SwissHubActionRow(action, "dalveter-hub-section-$sectionIndex-action-${base + index}",
+                                        Modifier.weight(1f).fillMaxHeight(), action === primaryAction, false,
+                                        textWidthPx, peerTitleHeightPx, itemStyle, bodyStyle.copy(fontSize=11.sp,lineHeight=15.sp), swiss, pageWidth.value, font,
+                                if (header == HubV2Header.OUTING) 66.dp else if (header == HubV2Header.MORE) 61.dp else 119.dp)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SwissHubActionRow(action: DalveterHubAction, tag: String, modifier: Modifier,
+    primary: Boolean, horizontal: Boolean, textWidthPx: Int, peerTitleHeightPx: Int,
+    itemStyle: TextStyle, bodyStyle: TextStyle, swiss: DalveterSwissTokens,
+    widthDp: Float, font: Float, minFace: androidx.compose.ui.unit.Dp) {
+    val fill = if (primary) swiss.actionFill else swiss.panel
+    val ink = if (primary) swiss.actionInk else swiss.ink
+    val detail = if (primary) swiss.actionInk else swiss.mutedInk
+    val glyph = if (primary) swiss.actionInk else swiss.iconInk
+    val arrowInk = if (primary) swiss.actionInk else swiss.accentText
+    val shape = if (primary) dalveterSwissActionShape(widthDp, font) else RectangleShape
+    val icon: @Composable () -> Unit = {
+        Box(Modifier.size(32.dp).dvTestTag("$tag-icon"), contentAlignment = Alignment.Center) {
+            val asset = dalveterHubIconResource(action.icon)
+            val key = dalveterHubIconKey(action.icon)
+            if (key != null && LocalAppearanceIconStyle.current == AppearanceIconStyle.ROUNDED)
+                DalveterStyledIcon(key = key, modifier = Modifier.size(if (horizontal) 26.dp else 31.dp), tint = glyph)
+            else if(asset != null) DalveterAssetIcon(resource = asset, modifier = Modifier.size(if (horizontal) 26.dp else 31.dp), tint = glyph)
+            else Icon(action.icon, contentDescription = null, modifier = Modifier.size(if (horizontal) 26.dp else 31.dp), tint = glyph)
+        }
+    }
+    val direction: @Composable () -> Unit = {
+        Box(Modifier.size(32.dp).dvTestTag("$tag-arrow"), contentAlignment = Alignment.Center) {
+            Icon(Icons.AutoMirrored.Rounded.ArrowForward, contentDescription = null, modifier = Modifier.size(if (primary) 24.dp else 21.dp), tint = arrowInk)
+        }
+    }
+    val copy: @Composable (Modifier) -> Unit = { m ->
+        Column(m, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            DalveterHubCompleteText(action.label, if (primary) itemStyle.copy(fontSize=20.sp,lineHeight=26.sp,fontWeight=FontWeight(750)) else itemStyle, ink, textWidthPx,
+                minimumContentHeightPx = peerTitleHeightPx)
+            action.subtitle?.takeIf { it.isNotBlank() }?.let { DalveterHubCompleteText(it, bodyStyle, detail, textWidthPx) }
+        }
+    }
+    Column(modifier.dvTestTag(tag).heightIn(min = maxOf(48.dp, if(primary) 53.dp else minFace)).clip(shape).background(fill)
+        .clickable(role = Role.Button, onClick = action.onClick)) {
+        if (!primary) Box(Modifier.fillMaxWidth().height(1.dp).background(swiss.hairline))
+        if (horizontal) Row(Modifier.fillMaxWidth().padding(start=6.dp, end=14.dp, top=6.dp, bottom=6.dp), verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            icon(); copy(Modifier.weight(1f)); direction()
+        } else Column(Modifier.fillMaxWidth().padding(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically) { icon(); direction() }
+            copy(Modifier.fillMaxWidth())
         }
     }
 }
@@ -613,6 +768,7 @@ private enum class DalveterOutingSegment(val label: String, val tag: String) {
 private fun DalveterOutingSegmentSelector(
     selected: DalveterOutingSegment,
     onSelect: (DalveterOutingSegment) -> Unit,
+    swissTokens: DalveterSwissTokens? = null,
 ) {
     val density = LocalDensity.current
     val fontScale = density.fontScale
@@ -625,8 +781,9 @@ private fun DalveterOutingSegmentSelector(
         RoundedCornerShape(24.dp) else DikoraTokens.cardRadius
     BoxWithConstraints(
         Modifier.fillMaxWidth()
-            .background(colors.surfaceContainerHigh, shape)
-            .border(1.dp, if (premium) colors.outlineVariant.copy(alpha = 0.22f) else colors.outlineVariant, shape)
+            .then(if (swissTokens != null) Modifier.background(swissTokens.panel)
+                else Modifier.background(colors.surfaceContainerHigh, shape)
+                    .border(1.dp, if (premium) colors.outlineVariant.copy(alpha = 0.22f) else colors.outlineVariant, shape))
             .padding(DikoraTokens.spaceTight),
     ) {
         val horizontalEligible = fontScale.isFinite() && fontScale > 0f && fontScale < 1.3f
@@ -656,6 +813,7 @@ private fun DalveterOutingSegmentSelector(
                         segment = segment,
                         selected = selected == segment,
                         onClick = { onSelect(segment) },
+                        swissTokens = swissTokens,
                         modifier = Modifier.weight(minimumWidths[index].value).fillMaxHeight(),
                         textWidthPx = (with(density) { minimumWidths[index].roundToPx() } - 2 * horizontalPaddingPx).coerceAtLeast(1),
                     )
@@ -671,6 +829,7 @@ private fun DalveterOutingSegmentSelector(
                         segment = segment,
                         selected = selected == segment,
                         onClick = { onSelect(segment) },
+                        swissTokens = swissTokens,
                         modifier = Modifier.fillMaxWidth(),
                         textWidthPx = stackedTextWidthPx,
                     )
@@ -687,12 +846,28 @@ private fun DalveterOutingSegmentButton(
     onClick: () -> Unit,
     textWidthPx: Int,
     modifier: Modifier = Modifier,
+    swissTokens: DalveterSwissTokens? = null,
 ) {
     val colors = MaterialTheme.colorScheme
     val appearance = LocalDalveterAppearanceSettings.current
     val premium = isDalveterPremiumAppearance(appearance)
     val shape = if (appearance.cardShape == AppearanceCardShape.ROUNDED)
         RoundedCornerShape(16.dp) else DikoraTokens.controlRadius
+    if (swissTokens != null) {
+        Column(modifier.heightIn(min = DikoraTokens.touchTarget).dvTestTag(segment.tag)
+            .background(swissTokens.panel)
+            .selectable(selected = selected, role = Role.Tab, onClick = onClick),
+            verticalArrangement = Arrangement.SpaceBetween) {
+            DalveterHubCompleteText(segment.label,
+                MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center),
+                if (selected) swissTokens.accentText else swissTokens.ink, textWidthPx,
+                Modifier.padding(horizontal = DikoraTokens.spaceSmall, vertical = DikoraTokens.spaceSmall))
+            Box(Modifier.fillMaxWidth().height(if (selected) 2.dp else 1.dp)
+                .background(if (selected) swissTokens.accent else swissTokens.hairline)
+                .dvTestTag("${segment.tag}-swiss-rule"))
+        }
+        return
+    }
     Box(
         modifier = modifier
             .heightIn(min = DikoraTokens.touchTarget)
@@ -726,6 +901,8 @@ fun OutingHubScreen(
     onOpenSafety: () -> Unit,
     onOpenWeather: () -> Unit,
 ) {
+    val swissTokens = if (LocalDalveterVisualGrammar.current == DalveterVisualGrammar.SWISS)
+        resolveDalveterSwissPresentation(MaterialTheme.colorScheme, LocalDalveterAppearanceSettings.current) else null
     var segmentKey by rememberSaveable { mutableStateOf(DalveterOutingSegment.PLANNED.name) }
     val selected = DalveterOutingSegment.entries.firstOrNull { it.name == segmentKey }
         ?: DalveterOutingSegment.PLANNED
@@ -749,16 +926,18 @@ fun OutingHubScreen(
     DalveterHubScreenLayout(
         title = "Выезд",
         subtitle = "Подготовка, работа в поле и история поездок",
-        sections = listOf(DalveterHubSection("", actions)),
+        sections = listOf(DalveterHubSection(if (swissTokens != null) selected.label else "", actions)),
         modifier = Modifier.dvTestTag("dalveter-hub-outing"),
         // Presentation only; emphasize the already-wired creation action, never
         // claim a plan exists or change the callback or the selected segment.
         primaryAction = actions.firstOrNull { selected == DalveterOutingSegment.PLANNED && it.label == "Создать план" },
         v2Header = HubV2Header.OUTING,
+        swissTokens = swissTokens,
         headerContent = {
             DalveterOutingSegmentSelector(
                 selected = selected,
                 onSelect = { segmentKey = it.name },
+                swissTokens = swissTokens,
             )
         },
     )
@@ -776,12 +955,13 @@ private fun SearchableDalveterHubScreen(
     allowFavorites: Boolean = false,
     fullWidthRows: Boolean = false,
     v2Header: HubV2Header,
+    swissTokens: DalveterSwissTokens?,
 ) {
     val appearance = LocalDalveterAppearanceSettings.current
     val colors = MaterialTheme.colorScheme
     val premium = isDalveterPremiumAppearance(appearance)
     val compact = appearance.density == AppearanceDensity.COMPACT
-    val searchShape = if (appearance.cardShape == AppearanceCardShape.ROUNDED) RoundedCornerShape(20.dp)
+    val searchShape = if (swissTokens != null) RectangleShape else if (appearance.cardShape == AppearanceCardShape.ROUNDED) RoundedCornerShape(20.dp)
         else DikoraTokens.controlRadius
     var query by rememberSaveable { mutableStateOf("") }
     // ArrayList<String> is Bundle-saveable; no repository write or durable favorites is implied.
@@ -806,6 +986,7 @@ private fun SearchableDalveterHubScreen(
         fullWidthRows = fullWidthRows,
         centerCardCopy = true,
         v2Header = v2Header,
+        swissTokens = swissTokens,
         headerContent = {
             Column(verticalArrangement = Arrangement.spacedBy(if (compact) 6.dp else DikoraTokens.spaceSmall)) {
                 OutlinedTextField(
@@ -816,11 +997,19 @@ private fun SearchableDalveterHubScreen(
                     shape = searchShape,
                     // A true input keeps its visible outline/focus affordance. Only the
                     // surface is softened; no reduction of input discoverability or touch.
-                    colors = if (premium) OutlinedTextFieldDefaults.colors(
+                    colors = if (swissTokens != null) OutlinedTextFieldDefaults.colors(
+                        focusedContainerColor = swissTokens.panel, unfocusedContainerColor = swissTokens.panel,
+                        focusedBorderColor = swissTokens.accent, unfocusedBorderColor = swissTokens.hairline,
+                        focusedTextColor = swissTokens.ink, unfocusedTextColor = swissTokens.ink,
+                        focusedLabelColor = swissTokens.accentText, unfocusedLabelColor = swissTokens.mutedInk,
+                    ) else if (premium) OutlinedTextFieldDefaults.colors(
                         focusedContainerColor = colors.surface,
                         unfocusedContainerColor = colors.surfaceContainerLow,
                     ) else OutlinedTextFieldDefaults.colors(),
                     modifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.touchTarget).dvTestTag("$rootTag-search"),
+                    leadingIcon = if (swissTokens != null) {
+                        { Icon(Icons.Rounded.Search, contentDescription = null, tint = swissTokens.iconInk) }
+                    } else null,
                     trailingIcon = if (query.isNotEmpty()) {
                         {
                             IconButton(
@@ -859,15 +1048,15 @@ private fun SearchableDalveterHubScreen(
                         val editButton: @Composable (Modifier) -> Unit = { editModifier ->
                             // Explicit tonal secondary action, distinct from the filled plan
                             // action. Narrow/large text keeps the original stacked order.
-                            if (premium) FilledTonalButton(
+                            if (premium || swissTokens != null) FilledTonalButton(
                                 onClick = { editingFavorites = !editingFavorites },
                                 modifier = editModifier.heightIn(min = DikoraTokens.touchTarget)
                                     .dvTestTag("$rootTag-edit-favorites"),
-                                shape = RoundedCornerShape(16.dp),
+                                shape = if (swissTokens != null) RectangleShape else RoundedCornerShape(16.dp),
                                 contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp),
                                 colors = ButtonDefaults.filledTonalButtonColors(
-                                    containerColor = colors.primaryContainer,
-                                    contentColor = colors.onPrimaryContainer,
+                                    containerColor = swissTokens?.selectionFill ?: colors.primaryContainer,
+                                    contentColor = swissTokens?.selectionInk ?: colors.onPrimaryContainer,
                                 ),
                             ) {
                                 BoxWithConstraints(Modifier.fillMaxWidth()) {
@@ -875,7 +1064,7 @@ private fun SearchableDalveterHubScreen(
                                         text = if (editingFavorites) "Готово" else "Настроить избранное",
                                         style = MaterialTheme.typography.labelLarge.copy(fontSize = 14.sp, lineHeight = 20.sp,
                                             fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center),
-                                        color = colors.onPrimaryContainer,
+                                        color = swissTokens?.selectionInk ?: colors.onPrimaryContainer,
                                         widthPx = with(density) { maxWidth.roundToPx() },
                                     )
                                 }
@@ -910,6 +1099,7 @@ private fun SearchableDalveterHubScreen(
                                 label = "Только избранное",
                                 checked = favoritesOnly,
                                 onToggle = { favoritesOnly = it },
+                                swissTokens = swissTokens,
                                 modifier = Modifier.dvTestTag("$rootTag-only-favorites"),
                             )
                             if (!horizontalHeader) editButton(Modifier.fillMaxWidth())
@@ -919,6 +1109,7 @@ private fun SearchableDalveterHubScreen(
                                     DalveterHubLocalToggle(
                                         label = "Закрепить: " + action.label,
                                         checked = pinned,
+                                        swissTokens = swissTokens,
                                         onToggle = { enabled ->
                                             pinnedLabels = ArrayList(
                                                 if (enabled) (pinnedLabels + action.label).distinct()
@@ -953,31 +1144,32 @@ private fun DalveterHubLocalToggle(
     checked: Boolean,
     onToggle: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
+    swissTokens: DalveterSwissTokens? = null,
 ) {
     val colors = MaterialTheme.colorScheme
     val appearance = LocalDalveterAppearanceSettings.current
     val compact = appearance.density == AppearanceDensity.COMPACT
     val premium = isDalveterPremiumAppearance(appearance)
-    val shape = if (appearance.cardShape == AppearanceCardShape.ROUNDED) RoundedCornerShape(20.dp)
+    val shape = if (swissTokens != null) RectangleShape else if (appearance.cardShape == AppearanceCardShape.ROUNDED) RoundedCornerShape(20.dp)
         else DikoraTokens.controlRadius
     Row(
         modifier = modifier.fillMaxWidth()
             .heightIn(min = DikoraTokens.touchTarget)
             .clip(shape)
-            .background(if (premium) { if (checked) colors.primaryContainer else colors.surfaceContainerHigh } else colors.surfaceContainerLow)
-            .border(1.dp, if (premium) colors.outlineVariant.copy(alpha = 0.22f) else colors.outlineVariant, shape)
+            .background(if (swissTokens != null) { if (checked) swissTokens.selectionFill else swissTokens.panel } else if (premium) { if (checked) colors.primaryContainer else colors.surfaceContainerHigh } else colors.surfaceContainerLow)
+            .border(1.dp, swissTokens?.hairline ?: if (premium) colors.outlineVariant.copy(alpha = 0.22f) else colors.outlineVariant, shape)
             .toggleable(value = checked, role = Role.Checkbox, onValueChange = onToggle)
             .padding(if (compact) 6.dp else DikoraTokens.spaceSmall),
         horizontalArrangement = Arrangement.spacedBy(DikoraTokens.spaceSmall),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Checkbox(checked = checked, onCheckedChange = null)
-        if (premium) BoxWithConstraints(Modifier.weight(1f)) {
+        if (premium || swissTokens != null) BoxWithConstraints(Modifier.weight(1f)) {
             val density = LocalDensity.current
             DalveterHubCompleteText(
                 text = label,
                 style = hubCompactBodyStyle(),
-                color = if (checked) colors.onPrimaryContainer else colors.onSurface,
+                color = if (swissTokens != null) { if (checked) swissTokens.selectionInk else swissTokens.ink } else if (checked) colors.onPrimaryContainer else colors.onSurface,
                 widthPx = with(density) { maxWidth.roundToPx() },
             )
         } else Text(
@@ -1001,6 +1193,8 @@ fun ToolsHubScreen(
     onOpenFieldMode: (() -> Unit)? = null,
     onOpenPlaces: (() -> Unit)? = null,
 ) {
+    val swissTokens = if (LocalDalveterVisualGrammar.current == DalveterVisualGrammar.SWISS)
+        resolveDalveterSwissPresentation(MaterialTheme.colorScheme, LocalDalveterAppearanceSettings.current) else null
     val navigationActions = buildList {
         onOpenPlaces?.let { open ->
             add(DalveterHubAction("Карта и места", "Точки и маршруты", Icons.Rounded.Map, open))
@@ -1037,6 +1231,7 @@ fun ToolsHubScreen(
         searchLabel = "Поиск по инструментам",
         allowFavorites = true,
         v2Header = HubV2Header.TOOLS,
+        swissTokens = swissTokens,
     )
 }
 
@@ -1051,6 +1246,8 @@ fun MoreHubScreen(
     onOpenCatalog: () -> Unit,
     onOpenKnowledge: (() -> Unit)? = null,
 ) {
+    val swissTokens = if (LocalDalveterVisualGrammar.current == DalveterVisualGrammar.SWISS)
+        resolveDalveterSwissPresentation(MaterialTheme.colorScheme, LocalDalveterAppearanceSettings.current) else null
     val knowledgeActions = buildList {
         onOpenKnowledge?.let { open ->
             add(DalveterHubAction("Справочник", "Природа и полезные знания", Icons.AutoMirrored.Rounded.MenuBook, open))
@@ -1083,5 +1280,6 @@ fun MoreHubScreen(
         searchLabel = "Поиск по разделам",
         fullWidthRows = true,
         v2Header = HubV2Header.MORE,
+        swissTokens = swissTokens,
     )
 }
