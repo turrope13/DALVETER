@@ -1,0 +1,123 @@
+name: DALVETER Swiss community native RED (no packages)
+on:
+  push:
+    branches: ['integration/petro-swiss-community-red-20261226']
+    paths: ['.github/workflows/petro-swiss-community-red.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-swiss-community-red
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-swiss-community-red-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '0f63b21adb07accfe33b96507d8803c569a7bd95' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[swiss-community-red]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: 0f63b21adb07accfe33b96507d8803c569a7bd95
+      SOURCE_TREE: 831202126041c3f626b74071ca0ed4907f8172a6
+      EXPANDED_TREE: 831202126041c3f626b74071ca0ed4907f8172a6
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify source scope and existing wrapper
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' .github/workflows/petro-swiss-community-red.yml app/src/test/java/ru/dikora/app/ui/screens/CommunitySwissEditorialRedUiTest.kt)"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/CommunitySwissEditorialRedUiTest.kt)" = "658396b10fe00d52182d73e00e91c76d57e1ab26"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/CommunityScreen.kt)" = "7d2e27ac5bd650b2d652efec0ca6d927197c980d"
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-expanded.index"
+          git read-tree HEAD
+          git update-index --force-remove ".github/workflows/petro-swiss-community-red.yml" "app/src/test/java/ru/dikora/app/ui/screens/CommunitySwissEditorialRedUiTest.kt"
+          test "$(git write-tree)" = "$EXPANDED_TREE"
+           unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-expanded.index"
+          test -z "$(git status --porcelain)"
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-swiss-community-red" >> "$GITHUB_ENV"
+          echo 'SWISS_COMMUNITY_RED_SCOPE_OK exact production and reference asset closure, test-only one test and workflow'
+      - name: Run exact fifteen Swiss community tests before UI donor
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain --continue
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest
+            --tests ru.dikora.app.ui.screens.CommunitySwissEditorialRedUiTest)
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/swiss-community-red-dry.txt" 2>&1 || exit 1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/swiss-community-red-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/swiss-community-red-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/swiss-community-red.log" 2>&1 || rc=$?
+          echo "SWISS_COMMUNITY_RED_GRADLE_RC=$rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/swiss-community-red.log" | tail -20 || true
+          test "$rc" = 1
+      - name: Require nine missing design assertions and six real controls
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PY2'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          import re,sys
+          expected = {'canonicalSwissOffExactForestAndActualLocalRoutes': 'SWISS-OFF-0', 'canonicalSwissZeroStillShowsExactForest': 'SWISS-FROST-0', 'taigaUsesOwnPhoto': 'TAIGA_V2-FROST-65', 'marbleUsesOwnPhoto': 'MARBLE_V2-FROST-65', 'auroraUsesOwnPhoto': 'AURORA_V2-FROST-65', 'graphiteUsesOwnPhoto': 'GRAPHITE_V2-FROST-65', 'woodUsesOwnPhoto': 'WOOD_V2-FROST-65', 'lakeUsesOwnPhoto': 'LAKE_V2-FROST-65', 'stoneUsesOwnPhoto': 'STONE_V2-FROST-65', 'legacyGrammarNoSwissArt': 'legacy-grammar', 'legacyPaletteNoSwissArt': 'legacy-palette', 'olderV2OffNoSwissArt': 'v2-off', 'olderV2ZeroNoSwissArt': 'v2-zero', 'enlargedCanonicalNoArtButControlsRemain': 'large', 'landscapeCanonicalNoArtButControlsRemain': 'landscape'}
+          seen=set();red=controls=bad=0
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'));assert len(files)==1
+          p=files[0];assert p.stat().st_size<=16_000_000
+          root=ET.parse(p).getroot()
+          assert all(root.get(k)==v for k,v in {'tests':'15','failures':'9','errors':'0','skipped':'0'}.items())
+          out='\n'.join(x.text or '' for x in root.iter('system-out')).splitlines()
+          for t in root.iter('testcase'):
+              m=t.get('name')
+              if t.get('classname')!='ru.dikora.app.ui.screens.CommunitySwissEditorialRedUiTest' or m not in expected or m in seen:
+                  bad+=1;print('COMMUNITY_RED_REJECT unknown_identity');continue
+              seen.add(m);scope=expected[m]
+              positive='_V2-' in scope or scope.startswith('SWISS-')
+              original=out.count(f'COMMUNITY_SWISS_RED_CONTROLS scope={scope}')==1
+              failures=t.findall('failure');errs=t.findall('error');skip=t.findall('skipped')
+              if positive and len(failures)==1:
+                  f=failures[0];msg=f.get('message','').removeprefix('java.lang.AssertionError: ')
+                  stack=f.text or '';typ=f.get('type','unknown')
+                  pattern=rf'COMMUNITY_SWISS_REQUIRED scope={scope} photo=(true|false) rows=(true|false)'
+                  ok=original and not errs and not skip and typ=='java.lang.AssertionError' and re.fullmatch(pattern,msg) and 'false' in msg and 'CommunitySwissEditorialRedUiTest.kt:100' in stack and 'Suppressed:' not in stack and 'Caused by:' not in stack
+                  if ok:red+=1
+              elif not positive:
+                  ok=original and not errs and not skip and not failures and out.count(f'COMMUNITY_SWISS_FALLBACK_OK scope={scope}')==1
+                  if ok:controls+=1
+              else:ok=False
+              if not ok:bad+=1;print('COMMUNITY_RED_REJECT',m,'original',int(original),'failure_count',len(failures),'errors',len(errs),'skips',len(skip))
+          print('COMMUNITY_RED_COUNTS',len(seen),red,controls,bad)
+          assert seen==set(expected) and red==9 and controls==6 and bad==0
+          print('SWISS_COMMUNITY_RED_CONFIRMED expected_missing=9 controls_pass=6')
+          PY2
