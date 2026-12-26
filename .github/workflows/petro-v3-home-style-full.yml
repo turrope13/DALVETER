@@ -1,0 +1,139 @@
+name: DALVETER unified Home-style V3 full regression (no packaging)
+on:
+  push:
+    branches: ['integration/petro-v2-decoration-unified-20261226']
+    paths: ['.github/workflows/petro-v3-home-style-full.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-v3-home-style-full
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-v2-decoration-unified-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'b504e3ee4bb5f87bb9b4653153ed05751e5f1629' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[ui-v3-home-style-full]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: b504e3ee4bb5f87bb9b4653153ed05751e5f1629
+      SOURCE_TREE: 7c699aabee3149fce71e6bc83ef591cef781d1a3
+      EXPANDED_TREE: 7c699aabee3149fce71e6bc83ef591cef781d1a3
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify source scope and existing wrapper
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' .github/workflows/petro-v3-home-style-full.yml)"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/AppearanceScreen.kt)" = '2beb716e587401ae8ad5940335f1579d929d3b23'
+          # Exclude only the new gate; all remaining app/source/assets/tests must equal the exact reviewed tree.
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-expanded.index"
+          git read-tree HEAD
+          git update-index --force-remove .github/workflows/petro-v3-home-style-full.yml
+          test "$(git write-tree)" = "$EXPANDED_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-expanded.index"
+          test -z "$(git status --porcelain)"
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-v3-home-style-full" >> "$GITHUB_ENV"
+          echo 'V2_UNIFIED_SCOPE_OK exact unified source tree and own workflow only; no map/data changes'
+      - name: Run all JVM tests and Lint, native disabled, no APK/AAB
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain --continue
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle
+            :app:testDebugUnitTest :app:lintDebug)
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/reconcile-full-dry.txt" 2>&1 || { echo "FULL_DIAG_DRY_RUN_FAILED"; exit 1; }
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/reconcile-full-dry.txt"
+          grep -q '^:app:lintDebug SKIPPED$' "$RUNNER_TEMP/reconcile-full-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/reconcile-full-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/reconcile-full.log" 2>&1 || rc=$?
+          echo "RECONCILE_FULL_GRADLE_RC=$rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/reconcile-full.log" | tail -20 || true
+          exit "$rc"
+      - name: Verify full JVM evidence, exact known skip and Lint without packaging
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PY'
+          import sys,json,hashlib,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          from collections import Counter
+          expected=2691 # exact accepted V2 +9 Field +2 Appearance +4 Hubs +6 Knowledge; no removals
+          skip_allowed={('ru.dikora.app.data.ai.RealQwenInferenceTest','testRealQwenInferenceExecutionOrBlocked')}
+          counts=Counter();seen=set();skips=set();suites=set();duplicates=0
+          for p in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              assert p.stat().st_size <= 16_000_000
+              root=ET.parse(p).getroot();suites.add(root.get('name'))
+              for c in root.iter('testcase'):
+                  key=(c.get('classname'),c.get('name'))
+                  if key in seen: duplicates+=1
+                  seen.add(key)
+                  state=next((x for x in ('failure','error','skipped') if c.find(x) is not None),'pass')
+                  counts[state]+=1
+                  if state=='skipped':skips.add(key)
+                  elif state in ('failure','error'):
+                      f=c.find(state)
+                      typ=f.get('type','unknown')
+                      if not re.fullmatch(r'[A-Za-z0-9_.$]+',typ): typ='unknown'
+                      print('FULL_TEST_FAIL',key,typ)
+                      msg=(f.get('message') or '')+' '+(f.text or '')
+                      categories=[label for magic,label in (
+                          ('assertIsDisplayed','display'),('assertIsSelected','selected'),
+                          ('assertIsNotEnabled','disabled'),('assertIsEnabled','enabled'),
+                          ('assertTextContains','text'),('assertHasClickAction','click-action'),
+                          ('assertExists','exists'),('assertEquals','equals'),
+                          ('AssertionError','assertion'),('ComposeTimeoutException','timeout'),
+                          ('waitUntil','wait'),('performClick','click'),
+                          ('Expecting','expectation'),('multiple nodes','multiple-nodes'),
+                          ('No nodes','no-nodes')) if magic.lower() in msg.lower()]
+                      print('FULL_DIAG_CATEGORY',key,','.join(categories))
+                      frames=re.findall(r'(?m)^\s*at (ru\.dikora\.app\.[A-Za-z0-9_$.]+\([A-Za-z0-9_]+\.kt:[0-9]+\))',f.text or '')
+                      for frame in frames[:6]: print('FULL_DIAG_FRAME',key,frame)
+          print('RECONCILE_FULL_TESTS',dict(counts),'expected',expected,'suites',len(suites),'duplicates',duplicates)
+          print('RECONCILE_FULL_SKIPS',sorted(skips))
+          identity_sha=hashlib.sha256(json.dumps(sorted(seen),separators=(',',':'),ensure_ascii=False).encode('utf-8')).hexdigest()
+          print('RECONCILE_FULL_IDENTITY_SHA256',identity_sha)
+          lintfile=Path('app/build/reports/lint-results-debug.xml')
+          if not lintfile.is_file():
+              print('RECONCILE_LINT_MISSING');sys.exit(1)
+          assert lintfile.stat().st_size <= 16_000_000
+          lint=Counter(i.get('severity','Unknown').lower() for i in ET.parse(lintfile).getroot().iter('issue'))
+          print('RECONCILE_LINT',dict(lint))
+          ok=sum(counts.values())==expected and len(suites)==502 and duplicates==0 and identity_sha=='eb483f6b958a741b56e4acf0ae15086681f4f5e7522a3552329bfa5ce559bbf0' and counts['failure']==0 and counts['error']==0 and counts['skipped']==1 and skips==skip_allowed and not any(lint[x] for x in ('error','fatal','unknown'))
+          sys.exit(0 if ok else 1)
+          PY
