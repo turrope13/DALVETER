@@ -1,0 +1,234 @@
+name: DALVETER UI V2 seven actual V2 Home visual captures retry
+on:
+  push:
+    branches: ['integration/petro-ui-v2-home-capture-20261226']
+    paths: ['.github/workflows/petro-ui-v2-home-capture-retry.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-ui-v2-home-capture-retry
+  cancel-in-progress: false
+jobs:
+  verify:
+    # DISABLED TEMPLATE: root must independently verify palette GREEN and Home baseline receipts and replace false with true.
+    if: >-
+      true && github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-ui-v2-home-capture-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '4dc5bd310171d9525df4888611b2fc77aec17f19' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[ui-v2-home-capture-retry]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: 4dc5bd310171d9525df4888611b2fc77aec17f19
+      SOURCE_TREE: 6e95e0fd3ba64d14ea27ac41e2e5faaa1060af1e
+      PALETTE_BASE: 3d1947ab3924ce2b3e188164f5cd606a3e0503c9
+      PALETTE_BASE_TREE: d6b0a04b4f2dd3956d86c0927c23c9a483afc989
+      PALETTE_RECEIPT: 51947656365:160612152636:22PASS
+      HOME_BASELINE_RECEIPT: 51945429135:160605198256:5PASS:unchangedProduction
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact accepted source and capture-test-only scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Root supplies independently checked prior receipts; placeholder blocks execution.
+          test "$PALETTE_RECEIPT" = "51947656365:160612152636:22PASS"
+          test "$HOME_BASELINE_RECEIPT" = "51945429135:160605198256:5PASS:unchangedProduction"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git rev-list --parents -n1 "$SOURCE")" = "$SOURCE $PALETTE_BASE"
+          test "$(git rev-parse "$PALETTE_BASE^{tree}")" = "$PALETTE_BASE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' '.github/workflows/petro-ui-v2-home-capture-retry.yml')"
+          test "$(git diff --name-status "$PALETTE_BASE" "$SOURCE")" = "$(printf 'A\t%s\nM\t%s\n' '.github/workflows/petro-ui-v2-home-capture.yml' 'app/src/test/java/ru/dikora/app/ui/HomePremiumReliefCaptureTest.kt')"
+          test "$(git rev-parse "$PALETTE_BASE:app/src/test/java/ru/dikora/app/ui/HomePremiumReliefCaptureTest.kt")" = '1b190f13ace3f7e6eebf32652138cfd0194ca6ef'
+          test "$(git rev-parse "$SOURCE:app/src/test/java/ru/dikora/app/ui/HomePremiumReliefCaptureTest.kt")" = 'b9d2c9338478ea7f0f78d2b534be9e7b177cd52b'
+          test "$(git rev-parse HEAD:.github/workflows/petro-ui-v2-home-capture.yml)" = '28e072faca5c51f69f72932625e8a9f1f07cb8d0'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/HomePremiumReliefCaptureTest.kt)" = 'b9d2c9338478ea7f0f78d2b534be9e7b177cd52b'
+          test "$(git rev-parse HEAD:.github/workflows/petro-ui-v2-palette-green.yml)" = 'c699696a74ffc73aa513b16c9e90fc433e777497'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/HomeDashboardComponents.kt)" = 'fbb8460e3b6075f738d52487992a7cd6437d0f27'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/appearance/AppearanceSettings.kt)" = '52e7d4f6e043c60beff4af3eb95f7d97b91b49df'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/AppearanceScreen.kt)" = '804efd1d38a3dd077b0c40c22bf28cd057fdce0f'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DalveterPremiumV2Palettes.kt)" = '5e1d616daae430e3f3c1d519d95b59b681a9d803'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DikoraTheme.kt)" = 'e828ab1f339f67406d78f4b9265226673bfbfb90'
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '%s\n' '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar' '658a02e1b10f5ef0e7fd2e8bd448eb071dd6a60e05e5bc457e16dedb8b5e71c5  gradle/verify-no-packaging.init.gradle' '7e950549af35ec53b15ab37f27ac51e8bf641e08c0c736a0e6d2640c9e83cff9  gradle/arena-tests.init.gradle' '1faa5c3a8e099059758e543d2a46e125293009296fea32b5ab092577045677de  gradle/preview-screenshots.init.gradle' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-v2-home-capture" >> "$GITHUB_ENV"
+          echo "DALVETER_PREVIEW_DIR=$RUNNER_TEMP/v2-home-native-png" >> "$GITHUB_ENV"
+          echo 'V2_HOME_CAPTURE_RETRY_SCOPE_OK workflow-only, exact prior test and palette production unchanged'
+      - name: Capture seven actual native Home screenshots in clean synthetic guest sandbox
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          test ! -e "$DALVETER_PREVIEW_DIR"
+          mkdir "$DALVETER_PREVIEW_DIR"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle -I gradle/preview-screenshots.init.gradle
+            :app:testDebugUnitTest
+            --tests 'ru.dikora.app.ui.HomePremiumReliefCaptureTest.taigaV2ApprovedDarkHome'
+            --tests 'ru.dikora.app.ui.HomePremiumReliefCaptureTest.marbleV2ApprovedLightHome'
+            --tests 'ru.dikora.app.ui.HomePremiumReliefCaptureTest.auroraV2ApprovedDarkHome'
+            --tests 'ru.dikora.app.ui.HomePremiumReliefCaptureTest.graphiteV2ApprovedDarkHome'
+            --tests 'ru.dikora.app.ui.HomePremiumReliefCaptureTest.woodV2ApprovedDarkHome'
+            --tests 'ru.dikora.app.ui.HomePremiumReliefCaptureTest.lakeV2ApprovedDarkHome'
+            --tests 'ru.dikora.app.ui.HomePremiumReliefCaptureTest.stoneV2ApprovedDarkHome')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/capture-dry.txt" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/capture-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*)[[:space:]]' "$RUNNER_TEMP/capture-dry.txt"; then exit 1; fi
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/capture-test.log" 2>&1 || rc=$?
+          echo "V2_HOME_CAPTURE_GRADLE_RC=$rc"
+          test "$rc" -eq 0
+      - name: Require 7 exact successful geometry/privacy guarded native tests
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PYCODE'
+          import re, xml.etree.ElementTree as ET
+          from pathlib import Path
+          cls='ru.dikora.app.ui.HomePremiumReliefCaptureTest'
+          expected={
+              (cls,'taigaV2ApprovedDarkHome'),
+              (cls,'marbleV2ApprovedLightHome'),
+              (cls,'auroraV2ApprovedDarkHome'),
+              (cls,'graphiteV2ApprovedDarkHome'),
+              (cls,'woodV2ApprovedDarkHome'),
+              (cls,'lakeV2ApprovedDarkHome'),
+              (cls,'stoneV2ApprovedDarkHome'),
+          }
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert len(files)==1, 'expected single native capture class'
+          assert files[0].stat().st_size <= 4_000_000
+          root=ET.parse(files[0]).getroot()
+          seen=set(); failures=skips=0
+          for c in root.iter('testcase'):
+              key=(c.get('classname'),c.get('name'))
+              assert key in expected and key not in seen,'unexpected or duplicate capture test'
+              seen.add(key)
+              if c.find('failure') is not None or c.find('error') is not None: failures+=1
+              if c.find('skipped') is not None: skips+=1
+          print(f'V2_HOME_CAPTURE_TESTS executed={len(seen)} failed={failures} skipped={skips}')
+          assert seen==expected and failures==skips==0
+          stdout='\n'.join(t.text or '' for t in root.iter('system-out'))
+          markers=re.findall(r'(?m)^V2_HOME_CAPTURE_VERIFIED index=([0-6]) night=([01])\s*$',stdout)
+          expected_markers={(str(i),'0' if i==1 else '1') for i in range(7)}
+          assert len(markers)==7 and set(markers)==expected_markers, 'exact seven native capture markers required'
+          print('V2_HOME_CAPTURE_NATIVE_TESTS_PASS synthetic guest geometry and exact canonical style')
+          PYCODE
+      - name: Verify only seven original screenshot PNGs, CRC, metadata, pixels and dimensions
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PYCODE'
+          import os, hashlib, struct, zlib
+          from pathlib import Path
+          d=Path(os.environ['DALVETER_PREVIEW_DIR'])
+          assert d.is_dir() and not d.is_symlink()
+          expected={'v2-home-01-taiga-dark.png','v2-home-02-marble-light.png','v2-home-03-aurora-dark.png',
+              'v2-home-04-graphite-dark.png','v2-home-05-wood-dark.png','v2-home-06-lake-dark.png',
+              'v2-home-07-stone-dark.png'}
+          entries=list(d.iterdir())
+          assert {p.name for p in entries}==expected and all(p.is_file() and not p.is_symlink() for p in entries)
+          file_hashes=set(); pixel_hashes=set(); sampled_fingerprints=[]
+          def paeth(a,b,c):
+              p=a+b-c; pa,pb,pc=abs(p-a),abs(p-b),abs(p-c)
+              return a if pa<=pb and pa<=pc else b if pb<=pc else c
+          for file in sorted(entries):
+              b=file.read_bytes()
+              assert 1000<len(b)<8_000_000 and b[:8]==b'\x89PNG\r\n\x1a\n'
+              pos=8; chunks=[]; seen_chunks=set(); header=None; ended=False; data_closed=False
+              while pos+12<=len(b):
+                  n,k=struct.unpack('>I4s',b[pos:pos+8])
+                  assert pos+12+n<=len(b)
+                  c=b[pos+8:pos+8+n]
+                  assert zlib.crc32(k+c)&0xffffffff==int.from_bytes(b[pos+8+n:pos+12+n],'big')
+                  # Native Android screenshots previously verified use exactly these
+                  # harmless colour metadata chunks. Reject arbitrary text/EXIF/ICC and trailing bytes.
+                  assert k in {b'IHDR',b'IDAT',b'IEND',b'sRGB',b'sBIT'}
+                  if k!=b'IDAT': assert k not in seen_chunks
+                  if k==b'IHDR':
+                      assert pos==8 and n==13
+                      header=struct.unpack('>IIBBBBB',c)
+                      assert header[:3]==(390,844,8) and header[3] in (2,6) and header[4:]==(0,0,0)
+                  elif k==b'IDAT':
+                      assert header and not data_closed
+                      chunks.append(c)
+                  elif k==b'IEND':
+                      assert n==0 and chunks
+                      ended=True
+                  else:
+                      assert header and not chunks
+                      if k==b'sRGB': assert n==1 and c[0] in range(4)
+                      if k==b'sBIT': assert n==(3 if header[3]==2 else 4) and all(1<=x<=8 for x in c)
+                  if chunks and k!=b'IDAT': data_closed=True
+                  seen_chunks.add(k)
+                  pos+=n+12
+                  if ended: break
+              assert ended and pos==len(b) and header and chunks
+              w,h,_,color,*_=header
+              channels=3 if color==2 else 4;stride=w*channels
+              size=(stride+1)*h
+              z=zlib.decompressobj()
+              raw=z.decompress(b''.join(chunks),size+1)
+              assert len(raw)==size and z.eof and not z.unconsumed_tail and not z.unused_data
+              prev=bytearray(stride);seen_colors=set();pixel_bytes=hashlib.sha256();sample=[]
+              for y in range(h):
+                  row=bytearray(raw[y*(stride+1)+1:(y+1)*(stride+1)]);mode=raw[y*(stride+1)]
+                  assert mode<=4
+                  for x in range(stride):
+                      a=row[x-channels] if x>=channels else 0;bb=prev[x];cc=prev[x-channels] if x>=channels else 0
+                      v=a if mode==1 else bb if mode==2 else (a+bb)//2 if mode==3 else paeth(a,bb,cc) if mode==4 else 0
+                      row[x]=(row[x]+v)&255
+                  # Normalize RGBA/RGB to actual RGB content for duplicate checks.
+                  rgb=bytes(row) if channels==3 else bytes(v for j,v in enumerate(row) if j%4!=3)
+                  pixel_bytes.update(rgb)
+                  if y%7==0:
+                      for x in range(0,len(rgb),3*7):
+                          v=tuple(rgb[x:x+3]);seen_colors.add(v);sample.append(v)
+                  prev=row
+              assert len(seen_colors)>=24,'blank or near-blank native screenshot'
+              digest=hashlib.sha256(b).hexdigest();pixels=pixel_bytes.hexdigest()
+              assert digest not in file_hashes and pixels not in pixel_hashes,'duplicate screenshot'
+              file_hashes.add(digest);pixel_hashes.add(pixels);sampled_fingerprints.append(sample)
+              print('V2_HOME_PNG_OK',file.name,w,h,digest,pixels)
+          # More than encoded byte differences: every pair must render distinct colour content.
+          for i,a in enumerate(sampled_fingerprints):
+              for b in sampled_fingerprints[i+1:]:
+                  assert len(a)==len(b) and sum(x!=y for x,y in zip(a,b))>=24,'near-duplicate visual rendering'
+          assert len(file_hashes)==len(pixel_hashes)==7
+          print('V2_HOME_NATIVE_CAPTURE_COUNT=7 synthetic Robolectric; no physical-device claim')
+          PYCODE
+      - name: Upload only seven verified synthetic native screenshots
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dalveter-v2-home-native-screenshots
+          path: ${{ runner.temp }}/v2-home-native-png/*.png
+          if-no-files-found: error
+          retention-days: 7
