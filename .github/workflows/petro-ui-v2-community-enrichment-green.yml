@@ -1,0 +1,234 @@
+name: DALVETER UI Community V2 decoration GREEN
+on:
+  push:
+    branches: ['integration/petro-ui-v2-community-enrichment-20261226']
+    paths: ['.github/workflows/petro-ui-v2-community-enrichment-green.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-ui-v2-community-enrichment-green
+  cancel-in-progress: false
+jobs:
+  verify:
+    # DISABLED LOCAL TEMPLATE: root must independently review and recompute workflow/tree after enabling.
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-ui-v2-community-enrichment-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'cc1991ed7c6e1ed8d7ee3da63bcb4dcb4543f49f' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[ui-v2-community-enrichment-green]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: cc1991ed7c6e1ed8d7ee3da63bcb4dcb4543f49f
+      SOURCE_TREE: 5c1c069ea71035491bfe5e5cad417b9bfd11c7b8
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact RED parent, Community source and accepted shared helper scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD | LC_ALL=C sort)" = "$(printf 'A\t%s\nA\t%s\nA\t%s\nA\t%s\nM\t%s\n' '.github/workflows/petro-ui-v2-community-enrichment-green.yml' 'app/src/main/java/ru/dikora/app/ui/theme/DalveterV2Presentation.kt' 'app/src/test/java/ru/dikora/app/ui/theme/DalveterV2PresentationTest.kt' 'app/src/test/java/ru/dikora/app/ui/theme/DalveterV2PresentationUiTest.kt' 'app/src/main/java/ru/dikora/app/ui/screens/CommunityScreen.kt')"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/CommunityV2PresentationUiTest.kt)" = 'dd123599b8abe3b54fa81c4b7c19f50a010da63e'
+          test "$(git rev-parse "$SOURCE:app/src/main/java/ru/dikora/app/ui/screens/CommunityScreen.kt")" = '25b358257a1d8d1173a43d9094bcb1d266093d18'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/CommunityScreen.kt)" = '7d2e27ac5bd650b2d652efec0ca6d927197c980d'
+          test "$(git rev-parse HEAD:.github/workflows/petro-ui-v2-community-enrichment-red.yml)" = '2748260c4c11619a5c16fe168b6e216b2dcec8b8'
+          test "$(git rev-parse "$SOURCE:app/src/test/java/ru/dikora/app/ui/screens/CommunityV2PresentationUiTest.kt")" = 'dd123599b8abe3b54fa81c4b7c19f50a010da63e'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DalveterV2Presentation.kt)" = '3165257ba81548840a91f63362500e9aebfa1f7e'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/theme/DalveterV2PresentationTest.kt)" = '18d430c32d223d5ca4d2e45e70a2fc6d40a52ebf'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/theme/DalveterV2PresentationUiTest.kt)" = 'a855259d387805d68fd1697ad78c585c7db7e3af'
+          printf '%s\n' 'bfa7bd8c174d5aae91138bb3acc4510650c8cb76b2ea80137fc7b7a2dd65a833  app/src/main/java/ru/dikora/app/ui/screens/CommunityScreen.kt' | sha256sum --check
+          printf '%s\n' '38f28e55eb441c92f2bfdaf08f1df7a3695d49c45394b0a2eb6fca7dba52a16f  app/src/test/java/ru/dikora/app/ui/screens/CommunityV2PresentationUiTest.kt' | sha256sum --check
+          printf '%s\n' 'b7e687e560651715f2e3488dda43da86588c612701a407914d5478cb7755758f  app/src/main/assets/images/dalveter/season_winter.webp' | sha256sum --check
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '%s\n' '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar' '658a02e1b10f5ef0e7fd2e8bd448eb071dd6a60e05e5bc457e16dedb8b5e71c5  gradle/verify-no-packaging.init.gradle' '7e950549af35ec53b15ab37f27ac51e8bf641e08c0c736a0e6d2640c9e83cff9  gradle/arena-tests.init.gradle' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-ui-v2-community-enrichment-green" >> "$GITHUB_ENV"
+          echo 'COMMUNITY_V2_GREEN_SCOPE_OK exact RED parent, unchanged Community tests, accepted shared source+tests'
+      - name: Require exact approved RED and shared helper CI metadata
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYCODE'
+          import json,os,urllib.request
+          receipts=[
+              (51952185105,160626332871,'cc1991ed7c6e1ed8d7ee3da63bcb4dcb4543f49f',
+               'integration/petro-ui-v2-community-enrichment-20261226','.github/workflows/petro-ui-v2-community-enrichment-red.yml',
+               ('Verify reviewed parent, test-only scope and toolchain','Run exact five Community V2 decoration checks without native AI or packages',
+                'Require exact two missing decoration RED cases and three unaffected controls')),
+              (51950324388,160620555125,'77cc82c4457dbf3b581f3a1b0d1801d8085e6502',
+               'integration/petro-v2-presentation-20261226','.github/workflows/petro-v2-presentation-verify.yml',
+               ('Verify exact new helper and test scope and existing wrapper','Run exact three shared primitive tests without native AI or packaging',
+                'Require only exact three new primitive tests pass')),
+          ]
+          def get(path):
+              req=urllib.request.Request('https://api.github.com/repos/turrope13/DALVETER/actions/runs/'+path,
+                  headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with urllib.request.urlopen(req,timeout=30) as resp:
+                  data=resp.read(2_000_001)
+                  assert len(data)<=2_000_000
+                  return json.loads(data)
+          for run,job,head,branch,path,steps in receipts:
+              r=get(str(run));j=get(str(run)+'/jobs?filter=latest&per_page=100')
+              assert r['id']==run and r['head_sha']==head and r['head_branch']==branch and r['path'].split('@',1)[0]==path
+              assert r['status']=='completed' and r['conclusion']=='success' and r['run_attempt']==1
+              assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['event']=='push'
+              assert r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+              assert j['total_count']==1 and len(j['jobs'])==1
+              actual=j['jobs'][0]
+              assert actual['id']==job and actual['run_id']==run and actual['head_sha']==head and actual['name']=='verify'
+              assert actual['status']=='completed' and actual['conclusion']=='success'
+              seen={s['name']:(s['status'],s['conclusion']) for s in actual['steps']}
+              for step in ('Checkout exact SHA without retained credentials',)+steps:
+                  assert seen.get(step)==('completed','success')
+              print('COMMUNITY_V2_PRIOR_RECEIPT_OK',run,job)
+          PYCODE
+      - name: Run exact 21 Community decoration, existing privacy and shared motif checks without native AI or packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          test -z "${DALVETER_PREVIEW_DIR:-}"
+          cat > "$RUNNER_TEMP/community-test-output.gradle" <<'GROOVY'
+          import org.gradle.api.tasks.testing.Test
+          gradle.beforeProject { p ->
+              if (p.path == ':app') {
+                  p.tasks.withType(Test).configureEach { t ->
+                      if (t.name == 'testDebugUnitTest') {
+                          t.reports.junitXml.outputPerTestCase = true
+                      }
+                  }
+              }
+          }
+          GROOVY
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Pkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+            -I "$RUNNER_TEMP/community-test-output.gradle"
+            :app:testDebugUnitTest
+            --tests 'ru.dikora.app.ui.screens.CommunityV2PresentationUiTest.v2OverviewRetainsHonestMetricsAndShowsApprovedDecorativeImage'
+            --tests 'ru.dikora.app.ui.screens.CommunityV2PresentationUiTest.v2EmptyPublicationsKeepsOfflineTruthAndDecoratesOnlyBlankEdges'
+            --tests 'ru.dikora.app.ui.screens.CommunityV2PresentationUiTest.legacyPaletteDoesNotGainV2Decoration'
+            --tests 'ru.dikora.app.ui.screens.CommunityV2PresentationUiTest.noGlassV2PreservesExistingOfflineEmptyCard'
+            --tests 'ru.dikora.app.ui.screens.CommunityV2PresentationUiTest.enlargedTextRemainsCompleteAndHasNoDecorativeHeader'
+            --tests 'ru.dikora.app.ui.CommunityExpressiveUiTest.overviewKeepsRealLocalMetricsAndBalancedCards'
+            --tests 'ru.dikora.app.ui.CommunityExpressiveUiTest.preparedDraftKeepsFullLocalWarningAndWrappedReadOnlyActionsAtDoubleFont'
+            --tests 'ru.dikora.app.ui.CommunityExpressiveUiTest.guestProfileKeepsLocalNoticeAndPhotoAndSaveTargetsAtDoubleFont'
+            --tests 'ru.dikora.app.ui.CommunityReadyDraftsUiTest.preparedTabShowsLocalPreparedItemFromDefaultDraftsSelection'
+            --tests 'ru.dikora.app.ui.CommunityReadyDraftsUiTest.resetInPreparedTabDoesNotChangeDraftsAllStatusSelectionAtNarrowWidth'
+            --tests 'ru.dikora.app.ui.CommunityBackgroundSaveClaimsUiTest.uncertainAutosaveDoesNotClaimDraftWasNotSaved'
+            --tests 'ru.dikora.app.ui.CommunityBackgroundSaveClaimsUiTest.definitelyRejectedAutosaveKeepsOldTitleAndDisplaysNotSaved'
+            --tests 'ru.dikora.app.ui.CommunityBackgroundSaveClaimsUiTest.uncertainReadyMarkDoesNotClaimPreparationFailed'
+            --tests 'ru.dikora.app.ui.CommunityBackgroundSaveClaimsUiTest.definitelyRejectedReadyMarkKeepsSavedDraftUnprepared'
+            --tests 'ru.dikora.app.ui.CommunityDraftSaveClaimUiTest.unconfirmedWriteThatReachedStorageDoesNotClaimOriginalWasUnchanged'
+            --tests 'ru.dikora.app.ui.CommunityDraftSaveClaimUiTest.definiteRejectionKeepsExistingDraftAndShowsNotSaved'
+            --tests 'ru.dikora.app.ui.CommunityTextEditorRecoveryUiTest.afterRejectedWriteRestorationKeepsTextButDoesNotResubmitAndCannotOverwriteNewer'
+            --tests 'ru.dikora.app.ui.CommunityTextEditorRecoveryUiTest.editorWithInFlightOrCommittedMediaDoesNotRestoreAnIncompleteTextSession'
+            --tests 'ru.dikora.app.ui.theme.DalveterV2PresentationTest.exactSevenMotifsAreDistinctAndLegacyMapDefaultIsNeverOptedIn'
+            --tests 'ru.dikora.app.ui.theme.DalveterV2PresentationTest.allV2DecorationsRespectOpaqueTextContrastIntensityAndMotionChoices'
+            --tests 'ru.dikora.app.ui.theme.DalveterV2PresentationUiTest.nativeOrnamentChangesOnlyDecorativePixelsAndPreservesTouchAndOffFallback')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/community-dry.txt" 2>&1 || { echo COMMUNITY_DRY_RUN_FAILED; exit 1; }
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/community-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/community-dry.txt"; then exit 1; fi
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/community-test.log" 2>&1 || rc=$?
+          echo "COMMUNITY_V2_GREEN_GRADLE_RC=$rc"
+          printf "%s\n" "$rc" > "$RUNNER_TEMP/community-green-rc.txt"
+          test "$rc" -eq 0
+
+
+
+      - name: Require exact 21 PASS, actual image pixels and independent motif bounds without export
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PYCODE'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          cls='ru.dikora.app.ui.screens.CommunityV2PresentationUiTest'
+          expected_art={
+              (cls,'v2OverviewRetainsHonestMetricsAndShowsApprovedDecorativeImage'):('overview',1),
+              (cls,'v2EmptyPublicationsKeepsOfflineTruthAndDecoratesOnlyBlankEdges'):('publications',1),
+              (cls,'legacyPaletteDoesNotGainV2Decoration'):('legacy',0),
+              (cls,'noGlassV2PreservesExistingOfflineEmptyCard'):('off',0),
+              (cls,'enlargedTextRemainsCompleteAndHasNoDecorativeHeader'):('large',0),
+          }
+          expected_legacy={
+              ('ru.dikora.app.ui.CommunityExpressiveUiTest', 'overviewKeepsRealLocalMetricsAndBalancedCards'),
+              ('ru.dikora.app.ui.CommunityExpressiveUiTest', 'preparedDraftKeepsFullLocalWarningAndWrappedReadOnlyActionsAtDoubleFont'),
+              ('ru.dikora.app.ui.CommunityExpressiveUiTest', 'guestProfileKeepsLocalNoticeAndPhotoAndSaveTargetsAtDoubleFont'),
+              ('ru.dikora.app.ui.CommunityReadyDraftsUiTest', 'preparedTabShowsLocalPreparedItemFromDefaultDraftsSelection'),
+              ('ru.dikora.app.ui.CommunityReadyDraftsUiTest', 'resetInPreparedTabDoesNotChangeDraftsAllStatusSelectionAtNarrowWidth'),
+              ('ru.dikora.app.ui.CommunityBackgroundSaveClaimsUiTest', 'uncertainAutosaveDoesNotClaimDraftWasNotSaved'),
+              ('ru.dikora.app.ui.CommunityBackgroundSaveClaimsUiTest', 'definitelyRejectedAutosaveKeepsOldTitleAndDisplaysNotSaved'),
+              ('ru.dikora.app.ui.CommunityBackgroundSaveClaimsUiTest', 'uncertainReadyMarkDoesNotClaimPreparationFailed'),
+              ('ru.dikora.app.ui.CommunityBackgroundSaveClaimsUiTest', 'definitelyRejectedReadyMarkKeepsSavedDraftUnprepared'),
+              ('ru.dikora.app.ui.CommunityDraftSaveClaimUiTest', 'unconfirmedWriteThatReachedStorageDoesNotClaimOriginalWasUnchanged'),
+              ('ru.dikora.app.ui.CommunityDraftSaveClaimUiTest', 'definiteRejectionKeepsExistingDraftAndShowsNotSaved'),
+              ('ru.dikora.app.ui.CommunityTextEditorRecoveryUiTest', 'afterRejectedWriteRestorationKeepsTextButDoesNotResubmitAndCannotOverwriteNewer'),
+              ('ru.dikora.app.ui.CommunityTextEditorRecoveryUiTest', 'editorWithInFlightOrCommittedMediaDoesNotRestoreAnIncompleteTextSession'),
+
+          }
+          expected_shared={
+              ('ru.dikora.app.ui.theme.DalveterV2PresentationTest', 'exactSevenMotifsAreDistinctAndLegacyMapDefaultIsNeverOptedIn'),
+              ('ru.dikora.app.ui.theme.DalveterV2PresentationTest', 'allV2DecorationsRespectOpaqueTextContrastIntensityAndMotionChoices'),
+              ('ru.dikora.app.ui.theme.DalveterV2PresentationUiTest', 'nativeOrnamentChangesOnlyDecorativePixelsAndPreservesTouchAndOffFallback'),
+
+          }
+          expected=set(expected_art)|expected_legacy|expected_shared
+          def reject(reason):
+              print('COMMUNITY_V2_GREEN_REJECT',reason)
+              raise SystemExit(1)
+          seen=set()
+          for f in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              if not f.is_file() or f.is_symlink() or f.stat().st_size>4_000_000: reject('invalid_xml_file')
+              try: root=ET.parse(f).getroot()
+              except (ET.ParseError,OSError): reject('invalid_xml')
+              for tc in root.iter('testcase'):
+                  key=(tc.get('classname'),tc.get('name'))
+                  if key not in expected or key in seen: reject('unexpected_or_duplicate_test')
+                  seen.add(key)
+                  if any(tc.find(tag) is not None for tag in ('error','failure','skipped')): reject('non_passing_case_'+key[1])
+                  rows=[line for out in tc.findall('system-out') for line in (out.text or '').splitlines()]
+                  if key in expected_art:
+                      case,art=expected_art[key]
+                      if rows.count(f'COMMUNITY_V2_PASS case={case}')!=1:reject('missing_actual_witness_'+key[1])
+                      if rows.count(f'COMMUNITY_V2_CONTROLS_OK case={case}')!=art:reject('missing_or_spurious_prior_controls_'+key[1])
+                      if rows.count('COMMUNITY_V2_ART_PIXELS_OK')!=int(case=='overview'): reject('missing_or_spurious_native_image_pixels_'+key[1])
+                      print('COMMUNITY_V2_ART_GREEN_PASS method='+key[1])
+                  elif key in expected_legacy:
+                      print('COMMUNITY_V2_LEGACY_PASS method='+key[1])
+                  else:
+                      # Includes actual native shared motif pixels and OFF fallback.
+                      print('COMMUNITY_V2_SHARED_PASS method='+key[1])
+          if seen!=expected or len(seen)!=21: reject('missing_exact_cases')
+          print('COMMUNITY_V2_GREEN_TESTS executed=21 passed=21 failed=0 skipped=0; five new, thirteen prior Community, three shared including native motif; no packaging or exports')
+          PYCODE
