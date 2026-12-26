@@ -1273,6 +1273,11 @@ internal fun DikoraBottomNavigation(
         ru.dikora.app.AppTab.PROFILE -> ru.dikora.app.AppTab.MORE
         else -> selectedTab
     }
+    // The map's own selected shell and every legacy presentation retain byte-identical rendering.
+    val swiss = LocalDalveterVisualGrammar.current == DalveterVisualGrammar.SWISS &&
+        visibleSelected != ru.dikora.app.AppTab.PLACES
+    val swissTokens = if (swiss) resolveDalveterSwissPresentation(colors,
+        appearance.copy(accentHex = appearance.navigationAccentHex ?: appearance.accentHex)) else null
     val items = listOf(
         NavigationDestination("Главная", DalveterIconKey.NAV_HOME,
             visibleSelected == ru.dikora.app.AppTab.HOME) { onSelectTab(ru.dikora.app.AppTab.HOME) },
@@ -1285,9 +1290,7 @@ internal fun DikoraBottomNavigation(
         NavigationDestination("Ещё", DalveterIconKey.NAV_MORE,
             visibleSelected == ru.dikora.app.AppTab.MORE) { onSelectTab(ru.dikora.app.AppTab.MORE) }
     )
-    DalveterNavigationChrome(colors = colors, appearance = appearance, backdropColor = baseColors.background,
-        modifier = modifier.windowInsetsPadding(WindowInsets.navigationBars).padding(horizontal = 8.dp, vertical = 4.dp)
-            .dvTestTag("dv_nav_glass_surface")) {
+    DalveterShellNavigationChrome(swissTokens, colors, appearance, baseColors.background, modifier) {
         BoxWithConstraints(Modifier.fillMaxWidth()) {
             val widthDp = maxWidth.value
             val compactLabels = preferStackedDikoraContent(widthDp.toInt(), fontScale)
@@ -1345,7 +1348,7 @@ internal fun DikoraBottomNavigation(
                 items.forEachIndexed { index, item ->
                     // Selection, accessible names, contrast-safe glyph tint and click targets
                     // update immediately. Only the decorative fill of the incoming pill eases in.
-                    val indicatorOpacity = if (animateIndicator) {
+                    val indicatorOpacity = if (animateIndicator && !swiss) {
                         animateFloatAsState(targetValue = if (item.selected) 1f else 0.62f,
                             animationSpec = if (premium) spring(dampingRatio = Spring.DampingRatioNoBouncy,
                                 stiffness = Spring.StiffnessMedium) else tween(durationMillis = 160),
@@ -1355,16 +1358,38 @@ internal fun DikoraBottomNavigation(
                         Modifier.weight(1f).heightIn(min = tabHeight)
                             .selectable(selected = item.selected, onClick = item.open, role = Role.Tab)
                             .then(if (iconsOnly) Modifier.semantics { contentDescription = item.title } else Modifier)
-                            .padding(horizontal = 2.dp, vertical = 6.dp),
+                            .then(if (swiss) Modifier else Modifier.padding(horizontal = 2.dp, vertical = 6.dp)),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center
                     ) {
-                        Box(Modifier.size(width = visualPillWidth, height = 28.dp)
+                        if (swissTokens != null) {
+                            Box(Modifier.fillMaxWidth().padding(horizontal = 8.dp).height(2.dp)
+                                .then(if (item.selected) Modifier.background(swissTokens.accent)
+                                    .dvTestTag("dv_nav_swiss_selected_$index") else Modifier))
+                            Spacer(Modifier.height(5.dp))
+                        }
+                        Box(Modifier.size(width = if (swiss) 36.dp else visualPillWidth, height = 28.dp)
                             .dvTestTag("dv_nav_icon_$index")
-                            .background(if (item.selected) colors.primaryContainer.copy(alpha = indicatorOpacity) else Color.Transparent, DikoraTokens.pillRadius),
+                            .background(if (item.selected && !swiss) colors.primaryContainer.copy(alpha = indicatorOpacity) else Color.Transparent, DikoraTokens.pillRadius),
                             contentAlignment = Alignment.Center) {
-                            DalveterStyledIcon(key = item.iconKey, contentDescription = null,
-                                tint = if (item.selected) colors.onPrimaryContainer else inactive, modifier = Modifier.size(visualIconSize))
+                            val ink = if (swissTokens != null) (if (item.selected) swissTokens.accentText else swissTokens.iconInk) else null
+                            if (swiss && item.iconKey == DalveterIconKey.NAV_OUTING &&
+                                appearance.iconStyle == ru.dikora.app.data.appearance.AppearanceIconStyle.OUTLINE) {
+                                Canvas(Modifier.size(24.dp)) {
+                                    val p = Path().apply {
+                                        moveTo(size.width*.5f, size.height*.1f); lineTo(size.width*.92f, size.height*.9f)
+                                        lineTo(size.width*.08f, size.height*.9f); close()
+                                        moveTo(size.width*.37f, size.height*.9f); lineTo(size.width*.5f, size.height*.62f)
+                                        lineTo(size.width*.63f, size.height*.9f)
+                                    }
+                                    drawPath(p, ink ?: inactive, style = Stroke(width = 1.8.dp.toPx()))
+                                }
+                            } else DalveterStyledIcon(
+                                key = if (swiss && item.iconKey == DalveterIconKey.NAV_MAP &&
+                                    appearance.iconStyle == ru.dikora.app.data.appearance.AppearanceIconStyle.OUTLINE) DalveterIconKey.LOCATION else item.iconKey,
+                                contentDescription = null,
+                                tint = ink ?: (if (item.selected) colors.onPrimaryContainer else inactive),
+                                modifier = Modifier.size(if (swiss) 24.dp else visualIconSize))
                         }
                         if (!iconsOnly) Box(Modifier.fillMaxWidth().heightIn(min = labelHeight), contentAlignment = Alignment.Center) {
                             // Required measured label width gives the text itself sufficient constraints, even
@@ -1375,12 +1400,31 @@ internal fun DikoraBottomNavigation(
                                 modifier = Modifier.requiredWidth(requiredLabelWidth),
                                 style = labelStyle.copy(fontWeight = if (item.selected) FontWeight.Bold else FontWeight.Medium,
                                     textAlign = TextAlign.Center),
-                                color = if (item.selected) active else inactive,
+                                color = if (swissTokens != null) (if (item.selected) swissTokens.accentText else swissTokens.ink)
+                                    else if (item.selected) active else inactive,
                                 softWrap = false, maxLines = 1)
                         }
                     }
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun DalveterShellNavigationChrome(
+    swiss: DalveterSwissTokens?, colors: ColorScheme, appearance: AppearanceSettings,
+    backdrop: Color, modifier: Modifier, content: @Composable BoxScope.() -> Unit,
+) {
+    if (swiss == null) {
+        DalveterNavigationChrome(colors = colors, appearance = appearance, backdropColor = backdrop,
+            modifier = modifier.windowInsetsPadding(WindowInsets.navigationBars).padding(horizontal = 8.dp, vertical = 4.dp)
+                .dvTestTag("dv_nav_glass_surface"), content = content)
+    } else {
+        Column(modifier.fillMaxWidth().background(swiss.canvas).windowInsetsPadding(WindowInsets.navigationBars)
+            .dvTestTag("dv_nav_swiss_surface")) {
+            Spacer(Modifier.fillMaxWidth().height(1.dp).background(swiss.divider))
+            Box(Modifier.fillMaxWidth(), content = content)
         }
     }
 }
