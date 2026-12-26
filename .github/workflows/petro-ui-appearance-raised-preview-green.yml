@@ -1,0 +1,273 @@
+name: DALVETER UI Appearance V3 Home style GREEN centered native preview
+on:
+  push:
+    branches: ['integration/petro-ui-appearance-raised-preview-20261226']
+    paths: ['.github/workflows/petro-ui-appearance-raised-preview-green.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-ui-appearance-raised-preview-green
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-ui-appearance-raised-preview-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'a3429f63b65cb030580811b2afc1295ac3074a1f' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[ui-appearance-raised-preview-green]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: a3429f63b65cb030580811b2afc1295ac3074a1f
+      SOURCE_TREE: 856e82f7c5b15769cb6d3486d97858295910950a
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact measured RED parent, visual source-only scope and toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD | LC_ALL=C sort)" = "$(printf 'A\t%s\nM\t%s\n' '.github/workflows/petro-ui-appearance-raised-preview-green.yml' 'app/src/main/java/ru/dikora/app/ui/screens/AppearanceScreen.kt')"
+          test "$(git rev-parse "$SOURCE:app/src/main/java/ru/dikora/app/ui/screens/AppearanceScreen.kt")" = 'f331d87a442f13ef5c36bf79f231b0fbb74bc55d'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/AppearanceScreen.kt)" = '2beb716e587401ae8ad5940335f1579d929d3b23'
+          printf '%s\n' '3e3620fea02b07106e08dd20b0626c2f6d030a1fcc2868a503e4827cbefb3c7b  app/src/main/java/ru/dikora/app/ui/screens/AppearanceScreen.kt' | sha256sum --check
+          test "$(git rev-parse "$SOURCE":app/src/test/java/ru/dikora/app/ui/AppearanceRaisedPreviewUiTest.kt)" = 'e82172998b835799a1bb7f94978e9b0d9fa5ca44'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/AppearanceRaisedPreviewUiTest.kt)" = 'e82172998b835799a1bb7f94978e9b0d9fa5ca44'
+          test "$(git rev-parse "$SOURCE":.github/workflows/petro-ui-appearance-raised-preview-red.yml)" = '74980e224aa80ccb72b878f48b052da68ab10c83'
+          test "$(git rev-parse HEAD:.github/workflows/petro-ui-appearance-raised-preview-red.yml)" = '74980e224aa80ccb72b878f48b052da68ab10c83'
+          test "$(git rev-parse "$SOURCE":app/src/main/java/ru/dikora/app/ui/screens/HomeDashboardComponents.kt)" = 'fbb8460e3b6075f738d52487992a7cd6437d0f27'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/HomeDashboardComponents.kt)" = 'fbb8460e3b6075f738d52487992a7cd6437d0f27'
+          test "$(git rev-parse "$SOURCE":app/src/test/java/ru/dikora/app/ui/DalveterPremiumAppearanceCaptureTest.kt)" = '54b9f579cf6575e94958350cbc6e93167547f3fb'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/DalveterPremiumAppearanceCaptureTest.kt)" = '54b9f579cf6575e94958350cbc6e93167547f3fb'
+          test "$(git rev-parse "$SOURCE":app/src/test/java/ru/dikora/app/ui/AppearancePremiumStylesUiTest.kt)" = '1bbe3bdab2020cfff45c756d2faa1565bc448379'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/AppearancePremiumStylesUiTest.kt)" = '1bbe3bdab2020cfff45c756d2faa1565bc448379'
+          test "$(git rev-parse "$SOURCE":app/src/test/java/ru/dikora/app/ui/screens/AppearanceAlignmentUiTest.kt)" = '39028bd78685f588edb3dbfcf6398e5f6b3b029e'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/AppearanceAlignmentUiTest.kt)" = '39028bd78685f588edb3dbfcf6398e5f6b3b029e'
+          test "$(git rev-parse "$SOURCE":app/src/main/java/ru/dikora/app/ui/theme/DalveterV2Presentation.kt)" = '3165257ba81548840a91f63362500e9aebfa1f7e'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DalveterV2Presentation.kt)" = '3165257ba81548840a91f63362500e9aebfa1f7e'
+          test "$(git rev-parse "$SOURCE":app/src/test/java/ru/dikora/app/ui/theme/DalveterV2PresentationTest.kt)" = '18d430c32d223d5ca4d2e45e70a2fc6d40a52ebf'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/theme/DalveterV2PresentationTest.kt)" = '18d430c32d223d5ca4d2e45e70a2fc6d40a52ebf'
+          test "$(git rev-parse "$SOURCE":app/src/test/java/ru/dikora/app/ui/theme/DalveterV2PresentationUiTest.kt)" = 'a855259d387805d68fd1697ad78c585c7db7e3af'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/theme/DalveterV2PresentationUiTest.kt)" = 'a855259d387805d68fd1697ad78c585c7db7e3af'
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '%s\n' '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar' '658a02e1b10f5ef0e7fd2e8bd448eb071dd6a60e05e5bc457e16dedb8b5e71c5  gradle/verify-no-packaging.init.gradle' '7e950549af35ec53b15ab37f27ac51e8bf641e08c0c736a0e6d2640c9e83cff9  gradle/arena-tests.init.gradle' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-ui-appearance-raised-preview-green" >> "$GITHUB_ENV"
+          echo 'APPEARANCE_RAISED_SCOPE_OK exact accepted RED test and visual-only source change, all previous tests unchanged'
+      - name: Require exact measured native RED receipt metadata
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYCODE'
+          import json,os,urllib.request
+          receipts=[
+              (51958640472,160646592308,'a3429f63b65cb030580811b2afc1295ac3074a1f',
+               'integration/petro-ui-appearance-raised-preview-20261226','.github/workflows/petro-ui-appearance-raised-preview-red.yml',
+               ('Verify reviewed parent, test-only scope and toolchain','Run two exact Appearance numeric preview measurements without packages',
+                'Require numeric native measurements after actual controls, fail closed on unrelated failures')),
+          ]
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+          opener=urllib.request.build_opener(NoRedirect())
+          def get(path):
+              # Exact fixed public-repo metadata endpoints only. No redirect may
+              # forward the short-lived read-only Authorization header.
+              import re
+              assert re.fullmatch(r'[0-9]+(?:/jobs\?filter=latest&per_page=100)?',path)
+              url='https://api.github.com/repos/turrope13/DALVETER/actions/runs/'+path
+              req=urllib.request.Request(url,
+                  headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with opener.open(req,timeout=30) as resp:
+                  assert resp.geturl()==url and resp.status==200
+                  data=resp.read(2_000_001)
+                  assert len(data)<=2_000_000
+                  return json.loads(data)
+          for run,job,head,branch,path,steps in receipts:
+              r=get(str(run));j=get(str(run)+'/jobs?filter=latest&per_page=100')
+              assert r['id']==run and r['head_sha']==head and r['head_branch']==branch and r['path'].split('@',1)[0]==path
+              assert r['status']=='completed' and r['conclusion']=='success' and r['run_attempt']==1
+              assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['event']=='push'
+              assert r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+              assert j['total_count']==1 and len(j['jobs'])==1
+              actual=j['jobs'][0]
+              assert actual['id']==job and actual['run_id']==run and actual['head_sha']==head and actual['name']=='verify'
+              assert actual['status']=='completed' and actual['conclusion']=='success'
+              seen={s['name']:(s['status'],s['conclusion']) for s in actual['steps']}
+              for step in ('Checkout exact SHA without retained credentials',)+steps:
+                  assert seen.get(step)==('completed','success')
+              print('APPEARANCE_RAISED_PRIOR_RED_RECEIPT_OK',run,job)
+          PYCODE
+      - name: Run exact 13 Appearance and shared primitive tests without packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          test -z "${DALVETER_PREVIEW_DIR:-}"
+          cat > "$RUNNER_TEMP/appearance-test-output.gradle" <<'GROOVY'
+          import org.gradle.api.tasks.testing.Test
+          gradle.beforeProject { p ->
+              if (p.path == ':app') {
+                  p.tasks.withType(Test).configureEach { t ->
+                      if (t.name == 'testDebugUnitTest') {
+                          t.reports.junitXml.outputPerTestCase = true
+                      }
+                  }
+              }
+          }
+          GROOVY
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Pkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+            -I "$RUNNER_TEMP/appearance-test-output.gradle"
+            :app:testDebugUnitTest
+            --tests 'ru.dikora.app.ui.AppearanceRaisedPreviewUiTest.normalV2PreviewActionCenteredAndTextComplete'
+            --tests 'ru.dikora.app.ui.AppearanceRaisedPreviewUiTest.enlargedV2PreviewActionCenteredAndTextComplete'
+            --tests 'ru.dikora.app.ui.DalveterPremiumAppearanceCaptureTest.premiumGalleryHueAndPreviewLight'
+            --tests 'ru.dikora.app.ui.DalveterPremiumAppearanceCaptureTest.premiumRecipesBadgeAndConfirmationDark'
+            --tests 'ru.dikora.app.ui.AppearancePremiumStylesUiTest.allSevenV2RecipesAreSelectableDistinctDraftsAtDoubleFont'
+            --tests 'ru.dikora.app.ui.AppearancePremiumStylesUiTest.allTenReadyRecipesAreDistinctDraftsAndRealBadgeChoicesAtDoubleFont'
+            --tests 'ru.dikora.app.ui.screens.AppearanceAlignmentUiTest.portrait390KeepsSwatchesAndCenteredActionsAligned'
+            --tests 'ru.dikora.app.ui.screens.AppearanceAlignmentUiTest.portrait320DoubleFontKeepsSwatchesAndCenteredActionsAligned'
+            --tests 'ru.dikora.app.ui.screens.AppearanceAlignmentUiTest.landscapePairsHaveEqualSwatchGeometry'
+            --tests 'ru.dikora.app.ui.screens.AppearanceAlignmentUiTest.landscapeDoubleFontKeepsOneColumnAndCenteredActions'
+            --tests 'ru.dikora.app.ui.theme.DalveterV2PresentationTest.exactSevenMotifsAreDistinctAndLegacyMapDefaultIsNeverOptedIn'
+            --tests 'ru.dikora.app.ui.theme.DalveterV2PresentationTest.allV2DecorationsRespectOpaqueTextContrastIntensityAndMotionChoices'
+            --tests 'ru.dikora.app.ui.theme.DalveterV2PresentationUiTest.nativeOrnamentChangesOnlyDecorativePixelsAndPreservesTouchAndOffFallback')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/appearance-dry.txt" 2>&1 || { echo APPEARANCE_DRY_RUN_FAILED; exit 1; }
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/appearance-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/appearance-dry.txt"; then exit 1; fi
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/appearance-test.log" 2>&1 || rc=$?
+          echo "APPEARANCE_RAISED_GRADLE_RC=$rc"
+          printf "%s\n" "$rc" > "$RUNNER_TEMP/appearance-raised-green-rc.txt"
+          test "$rc" -eq 0
+
+
+      - name: Require exact 13 successful tests and retained native measurements
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          test -z "${DALVETER_PREVIEW_DIR:-}"
+          python3 - <<'PYCODE'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          expected={
+              ('ru.dikora.app.ui.AppearancePremiumStylesUiTest', 'allSevenV2RecipesAreSelectableDistinctDraftsAtDoubleFont'),
+              ('ru.dikora.app.ui.AppearancePremiumStylesUiTest', 'allTenReadyRecipesAreDistinctDraftsAndRealBadgeChoicesAtDoubleFont'),
+              ('ru.dikora.app.ui.AppearanceRaisedPreviewUiTest', 'enlargedV2PreviewActionCenteredAndTextComplete'),
+              ('ru.dikora.app.ui.AppearanceRaisedPreviewUiTest', 'normalV2PreviewActionCenteredAndTextComplete'),
+              ('ru.dikora.app.ui.DalveterPremiumAppearanceCaptureTest', 'premiumGalleryHueAndPreviewLight'),
+              ('ru.dikora.app.ui.DalveterPremiumAppearanceCaptureTest', 'premiumRecipesBadgeAndConfirmationDark'),
+              ('ru.dikora.app.ui.screens.AppearanceAlignmentUiTest', 'landscapeDoubleFontKeepsOneColumnAndCenteredActions'),
+              ('ru.dikora.app.ui.screens.AppearanceAlignmentUiTest', 'landscapePairsHaveEqualSwatchGeometry'),
+              ('ru.dikora.app.ui.screens.AppearanceAlignmentUiTest', 'portrait320DoubleFontKeepsSwatchesAndCenteredActionsAligned'),
+              ('ru.dikora.app.ui.screens.AppearanceAlignmentUiTest', 'portrait390KeepsSwatchesAndCenteredActionsAligned'),
+              ('ru.dikora.app.ui.theme.DalveterV2PresentationTest', 'allV2DecorationsRespectOpaqueTextContrastIntensityAndMotionChoices'),
+              ('ru.dikora.app.ui.theme.DalveterV2PresentationTest', 'exactSevenMotifsAreDistinctAndLegacyMapDefaultIsNeverOptedIn'),
+              ('ru.dikora.app.ui.theme.DalveterV2PresentationUiTest', 'nativeOrnamentChangesOnlyDecorativePixelsAndPreservesTouchAndOffFallback'),
+          }
+          log=Path(os.environ['RUNNER_TEMP'])/'appearance-test.log'
+          allowed_files={'AppearanceRaisedPreviewUiTest.kt','AppearanceScreen.kt','HomeDashboardComponents.kt','DalveterPremiumAppearanceCaptureTest.kt','AppearancePremiumStylesUiTest.kt','AppearanceAlignmentUiTest.kt','DalveterV2Presentation.kt','DalveterV2PresentationTest.kt','DalveterV2PresentationUiTest.kt'}
+          compile_labels={
+              'unresolved reference':'unresolved_reference','cannot access':'access',
+              'type mismatch':'type_mismatch','argument type mismatch':'type_mismatch','no value passed':'missing_argument',
+              'cannot find a parameter':'named_argument','too many arguments':'extra_argument',
+              'overload resolution ambiguity':'overload_ambiguity','conflicting overloads':'overload_conflict',
+              'cannot infer':'type_inference','not enough information':'type_inference','expecting':'syntax',
+              'unexpected tokens':'syntax','composable invocations':'compose_context','suspend function':'coroutine_context',
+              'smart cast':'smart_cast','must be initialized':'initialization','invisible reference':'access',
+              'redeclaration':'redeclaration','no such method':'linkage',
+          }
+          if log.is_file() and not log.is_symlink() and log.stat().st_size<=16_000_000:
+              text=log.read_text(errors='replace')
+              failed_tasks=set(re.findall(r'(?m)^> Task (:app:(?:compileDebugKotlin|compileDebugUnitTestKotlin|testDebugUnitTest|compileDebugJavaWithJavac|compileDebugUnitTestJavaWithJavac)) FAILED\s*$',text))
+              for t in sorted(failed_tasks):print('APPEARANCE_RAISED_SAFE_GRADLE_TASK',t)
+              # Only fixed basenames and bounded line/column numbers, never file paths/error strings.
+              diagnostics=[]
+              for line in text.splitlines():
+                  if not line.startswith(('e: ','error: ')):continue
+                  m=re.search(r'([A-Za-z0-9_]+\.kt):(\d{1,5})(?::(\d{1,5}))?',line)
+                  if not m:m=re.search(r'([A-Za-z0-9_]+\.kt):\s*\((\d{1,5}),\s*(\d{1,5})\)',line)
+                  if not m:continue
+                  labels=sorted({v for k,v in compile_labels.items() if k in line.lower()})
+                  f,l,c=m.groups()
+                  diagnostics.append((f if f in allowed_files else 'other',int(l),int(c or 0),','.join(labels) if labels else 'unclassified'))
+              for f,l,c,labels in sorted(set(diagnostics))[:30]:
+                  print('APPEARANCE_RAISED_SAFE_COMPILE',f,l,c,labels)
+              generic={'outofmemoryerror':'oom','java heap space':'oom','daemon disappeared':'daemon',
+                       'could not resolve':'dependency_resolution','could not download':'dependency_download',
+                       'connection timed out':'network_timeout','read timed out':'network_timeout',
+                       'no space left on device':'disk','sdk location not found':'sdk','no tests found':'selector'}
+              for marker,label in generic.items():
+                  if marker in text.lower():print('APPEARANCE_RAISED_SAFE_GRADLE_CATEGORY',label)
+          else:print('APPEARANCE_RAISED_SAFE_GRADLE_LOG unavailable_or_oversized')
+          new={'normalV2PreviewActionCenteredAndTextComplete':(390,844,'1.0'),'enlargedV2PreviewActionCenteredAndTextComplete':(320,760,'2.0')}
+          old={'portrait390KeepsSwatchesAndCenteredActionsAligned':(390,844,'1.0',1),'portrait320DoubleFontKeepsSwatchesAndCenteredActionsAligned':(320,760,'2.0',1),'landscapePairsHaveEqualSwatchGeometry':(844,390,'1.0',2),'landscapeDoubleFontKeepsOneColumnAndCenteredActions':(844,390,'2.0',1)}
+          seen=set();passed=set();rejected=False
+          types={'java.lang.AssertionError','java.lang.IllegalStateException','java.lang.IllegalArgumentException','java.lang.NullPointerException','java.lang.IndexOutOfBoundsException','java.lang.SecurityException','java.lang.NoSuchMethodError','androidx.compose.ui.test.ComposeTimeoutException','kotlinx.coroutines.TimeoutCancellationException','java.util.concurrent.TimeoutException','org.junit.ComparisonFailure'}
+          def fail(code):
+              global rejected
+              rejected=True;print('APPEARANCE_RAISED_GREEN_REJECT',code,flush=True)
+          rc=Path(os.environ['RUNNER_TEMP'])/'appearance-raised-green-rc.txt'
+          if not rc.is_file() or rc.read_text().strip()!='0':fail('gradle_rc_nonzero_or_missing')
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          if len(files)!=6:fail('wrong_xml_count')
+          for f in files:
+              if not f.is_file() or f.is_symlink() or f.stat().st_size>4_000_000:fail('invalid_xml');continue
+              try: root=ET.parse(f).getroot()
+              except (ET.ParseError,OSError):fail('invalid_xml');continue
+              for c in root.iter('testcase'):
+                  key=(c.get('classname'),c.get('name'))
+                  if key not in expected or key in seen:fail('unexpected_or_duplicate_test');continue
+                  seen.add(key);m=key[1]
+                  fs=c.findall('failure')+c.findall('error')
+                  if fs or c.find('skipped') is not None:
+                      fail('nonpassing_'+m)
+                      for e in fs[:3]:
+                          typ=e.get('type','');print('APPEARANCE_RAISED_SAFE_TYPE',m,typ if typ in types else 'unclassified')
+                          for file,line in re.findall(r'\(([A-Za-z0-9_]+\.kt):(\d{1,5})\)',e.text or '')[:30]:
+                              if file in allowed_files: print('APPEARANCE_RAISED_SAFE_FRAME',m,file,int(line))
+                      continue
+                  rows=[l.strip() for out in c.findall('system-out') for l in (out.text or '').splitlines()]
+                  if m in new:
+                      w,h,font=new[m];suffix=f'width={w} height={h} font={font}'
+                      if rows.count('APPEARANCE_RAISED_ORIGINAL_CONTROLS_OK '+suffix)!=1 or rows.count('APPEARANCE_RAISED_ALIGNMENT_OK '+suffix)!=1 or any(l.startswith('APPEARANCE_PREVIEW_ACTION_CENTER_REJECTED') for l in rows):fail('missing_native_witness_'+m);continue
+                  if m in old:
+                      w,h,font,col=old[m];suffix=f'width={w} height={h} font={font} columns={col}'
+                      if rows.count('APPEARANCE_ALIGNMENT_CONTROLS_OK '+suffix)!=1 or rows.count('APPEARANCE_ALIGNMENT_OK '+suffix)!=1:fail('missing_prior_witness_'+m);continue
+                  passed.add(key);print('APPEARANCE_RAISED_GREEN_PASS',m)
+          for _,m in sorted(expected-seen):print('APPEARANCE_RAISED_GREEN_MISSING',m)
+          if seen!=expected or passed!=expected:fail('missing_exact_cases_or_witnesses')
+          if rejected:raise SystemExit(1)
+          print('APPEARANCE_RAISED_GREEN_TESTS executed=13 passed=13 failed=0 skipped=0; two centered native actions/actual pixel contrast, prior 11 controls')
+          PYCODE
