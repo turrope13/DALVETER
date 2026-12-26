@@ -156,6 +156,9 @@ dependencies {
 
 // CI diagnosis: surface test stdout (MAP-FIXTURE probes) and failure causes in gradle.log.
 tasks.withType<Test> {
+    // Limit the lifetime of Robolectric / native Compose state in the full suite.
+    // Keep an explicit fork policy supplied by a lab init script.
+    if (forkEvery == 0L) forkEvery = 16L
     testLogging {
         showStandardStreams = true
         showExceptions = true

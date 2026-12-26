@@ -84,6 +84,11 @@ class VisualInspectionTest {
         first.assertHasClickAction()
         second.assertHasClickAction()
         second.performClick()
+        // The dialog has its own composition and the selected bitmap is loaded on IO.
+        compose.waitUntil(10_000) {
+            compose.onAllNodesWithText("2 из 2", substring = false).fetchSemanticsNodes().size == 1 &&
+                compose.onAllNodesWithContentDescription(photos[1].description).fetchSemanticsNodes().size == 1
+        }
         compose.onNodeWithText("2 из 2", substring = false).assertExists()
         compose.onNodeWithContentDescription(photos[1].description).assertExists()
     }
