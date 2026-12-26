@@ -16,13 +16,15 @@ jobs:
       github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
       github.ref == 'refs/heads/integration/petro-swiss-community-reference-capture-20261226' &&
       github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
-      github.event.before == 'd5275d331fd3657bc023db483c2fc3efc1fb3fa0' && github.event.after == github.sha &&
+      github.event.before == 'd07e397942a306c809a60a9a387fa7f265ba54a6' && github.event.after == github.sha &&
       github.event.head_commit.id == github.sha && github.event.forced == false &&
       github.event.deleted == false && github.event.created == false &&
       startsWith(github.event.head_commit.message, '[swiss-community-reference-capture]')
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     env:
+      RETRY_PARENT: d07e397942a306c809a60a9a387fa7f265ba54a6
+      RETRY_PARENT_TREE: 862f64e71b97eb036b724ac0127a9e9e5e1504fb
       SOURCE: d5275d331fd3657bc023db483c2fc3efc1fb3fa0
       SOURCE_TREE: 7bada51189096977348e0f9ab786ddddf5df3bae
       COMMUNITY_GREEN_HEAD: d5275d331fd3657bc023db483c2fc3efc1fb3fa0
@@ -44,10 +46,13 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $RETRY_PARENT"
+          test "$(git rev-parse "$RETRY_PARENT^{tree}")" = "$RETRY_PARENT_TREE"
+          test "$(git rev-list --parents -n1 "$RETRY_PARENT")" = "$RETRY_PARENT $SOURCE"
+          test "$(git diff --name-status "$RETRY_PARENT" HEAD)" = "$(printf 'M\t%s\n' .github/workflows/petro-swiss-community-reference-capture.yml)"
           test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
           test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' .github/workflows/petro-swiss-community-reference-capture.yml app/src/test/java/ru/dikora/app/ui/screens/CommunitySwissReferenceCaptureTest.kt)"
-          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/CommunitySwissReferenceCaptureTest.kt)" = "794bcf9791fe5ceba083cc39532ebb74a1015b8"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/CommunitySwissReferenceCaptureTest.kt)" = "794bcf9791fe5ceba083cc39532bb2e74a1015b8"
           test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/CommunityScreen.kt)" = "3ec6d2e3bd9b50ab9167b0f0da73f9aaf8c52281"
           test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DalveterSwissPresentation.kt)" = "010eb92c1f50832ec2ecf1e745c61700009f8835"
           test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/CommunitySwissEditorialUiTest.kt)" = "fb2332c4d6529cf157bd6ffdebe9956496269ce8"
