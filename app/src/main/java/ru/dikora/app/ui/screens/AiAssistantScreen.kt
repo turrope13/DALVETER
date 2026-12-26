@@ -6,6 +6,31 @@ import android.net.Network
 import android.net.NetworkCapabilities
 
 import ru.dikora.app.ui.theme.dvTestTag
+import ru.dikora.app.ui.theme.DalveterSwissTokens
+import ru.dikora.app.ui.theme.DalveterVisualGrammar
+import ru.dikora.app.ui.theme.LocalDalveterVisualGrammar
+import ru.dikora.app.ui.theme.LocalDalveterAppearanceSettings
+import ru.dikora.app.ui.theme.resolveDalveterSwissPresentation
+import ru.dikora.app.ui.theme.DikoraAssetImage
+import ru.dikora.app.data.appearance.AppearanceBasePalette
+import ru.dikora.app.data.appearance.AppearanceGlassMode
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.graphics.compositeOver
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.unit.sp
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.ArrowForward
+import androidx.compose.material.icons.automirrored.rounded.MenuBook
+import androidx.compose.material.icons.rounded.ChatBubbleOutline
+import androidx.compose.material.icons.rounded.PhotoCamera
+import androidx.compose.material.icons.rounded.History
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -139,6 +164,7 @@ fun AiAssistantScreen(
     val visibleStream = streamingOutput.takeIf { activeReplyOwner?.matches(launchContext, selectedConversationId) == true }
     var showAiSettings by remember { mutableStateOf(false) }
     var showGuide by rememberSaveable { mutableStateOf(false) }
+    var showSwissVisionReport by remember { mutableStateOf(false) }
     var showQwenSetup by remember { mutableStateOf(false) }
     var showPrivacy by remember { mutableStateOf(false) }
     var deleteTarget by remember { mutableStateOf<AiConversation?>(null) }
@@ -337,36 +363,10 @@ fun AiAssistantScreen(
     }
 
     val showComposer = current != null || error != null || processing
-    Scaffold(
-        bottomBar = {
-            // Measure the composer before optional content so Send stays tappable on short screens.
-            if (showComposer) {
-                Row(
-                    Modifier.fillMaxWidth().navigationBarsPadding().imePadding()
-                        .padding(horizontal = 12.dp, vertical = 6.dp),
-                    verticalAlignment = Alignment.Bottom,
-                ) {
-                    OutlinedTextField(value = question, onValueChange = { updateDraft(selectedConversationId, it.take(AiRepository.MAX_USER_MESSAGE_LENGTH)) }, modifier = Modifier.weight(1f).dvTestTag("dv_ai_question"), label = { Text("Вопрос · до ${AiRepository.MAX_USER_MESSAGE_LENGTH} символов") }, maxLines = 4, enabled = !processing)
-                    IconButton(
-                        onClick = { if (processing) activeJob?.cancel() else send(fromComposer = true) },
-                        modifier = Modifier.dvTestTag("dv_ai_send"),
-                        enabled = processing || (!mutationLoading && question.isNotBlank())
-                    ) {
-                        if (processing) DalveterAssetIcon(R.drawable.dv_action_stop, contentDescription = "Остановить ответ")
-                        else Icon(Icons.AutoMirrored.Rounded.Send, "Отправить")
-                    }
-                }
-            }
-        },
-    ) { padding ->
-        Column(Modifier.fillMaxSize().padding(padding)) {
-            DikoraModuleHeader("ИИ-помощник", "Ответы, источники и история диалогов", Icons.Rounded.AutoAwesome, onBack)
-            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = DikoraTokens.pageGutterCompact), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                TextButton(onClick = { showGuide = true }, modifier = Modifier.dvTestTag("dv_ai_guide")) {
-                    Text("Офлайн-справка")
-                }
-                TextButton(onClick = { newConversation() }, enabled = !mutationLoading && !processing, modifier = Modifier.dvTestTag("dv_ai_new")) { Text("Новый диалог") }
-                TextButton(onClick = { showHistory = true }, enabled = !processing && !mutationLoading, modifier = Modifier.dvTestTag("dv_ai_history")) { Text("История (${current?.conversations?.size ?: 0})") }
+    val swiss = if(LocalDalveterVisualGrammar.current==DalveterVisualGrammar.SWISS)
+        resolveDalveterSwissPresentation(MaterialTheme.colorScheme,LocalDalveterAppearanceSettings.current) else null
+    val swissEmpty = swiss != null && showComposer && !processing && messageCount == 0
+    val moreMenu: @Composable () -> Unit = {
                 Box {
                     var menuExpanded by remember { mutableStateOf(false) }
                     TextButton(onClick = { menuExpanded = true }) { Text("Ещё") }
@@ -380,6 +380,52 @@ fun AiAssistantScreen(
                         )
                     }
                 }
+    }
+    Scaffold(
+        bottomBar = {
+            // Measure the composer before optional content so Send stays tappable on short screens.
+            if (showComposer) {
+                Row(
+                    Modifier.fillMaxWidth().navigationBarsPadding().imePadding()
+                        .padding(horizontal = if(swiss != null)18.dp else 12.dp, vertical = 6.dp),
+                    verticalAlignment = Alignment.Bottom,
+                ) {
+                    if(swiss==null) OutlinedTextField(value = question, onValueChange = { updateDraft(selectedConversationId, it.take(AiRepository.MAX_USER_MESSAGE_LENGTH)) }, modifier = Modifier.weight(1f).dvTestTag("dv_ai_question"), label = { Text("Вопрос · до ${AiRepository.MAX_USER_MESSAGE_LENGTH} символов") }, maxLines = 4, enabled = !processing)
+                    else OutlinedTextField(value = question, onValueChange = { updateDraft(selectedConversationId, it.take(AiRepository.MAX_USER_MESSAGE_LENGTH)) },
+                        modifier = Modifier.weight(1f).dvTestTag("dv_ai_question"), label = { Text("Вопрос · до ${AiRepository.MAX_USER_MESSAGE_LENGTH} символов") },
+                        maxLines = 4, enabled = !processing,shape=RectangleShape,
+                        colors=OutlinedTextFieldDefaults.colors(focusedContainerColor=swiss.panel,
+                            unfocusedContainerColor=swiss.ink.copy(alpha=0.055f).compositeOver(swiss.panel),
+                            focusedTextColor=swiss.ink,unfocusedTextColor=swiss.ink,focusedBorderColor=swiss.accentText,
+                            unfocusedBorderColor=swiss.hairline,focusedLabelColor=swiss.accentText,unfocusedLabelColor=swiss.mutedInk))
+                    IconButton(
+                        onClick = { if (processing) activeJob?.cancel() else send(fromComposer = true) },
+                        modifier = Modifier.dvTestTag("dv_ai_send"),
+                        enabled = processing || (!mutationLoading && question.isNotBlank())
+                    ) {
+                        if(swiss!=null) {
+                            val canSend=processing||(!mutationLoading&&question.isNotBlank())
+                            Box(Modifier.size(40.dp).background(if(canSend)swiss.actionFill else swiss.selectionFill,CircleShape),contentAlignment=Alignment.Center) {
+                                if(processing)DalveterAssetIcon(R.drawable.dv_action_stop,contentDescription="Остановить ответ",tint=swiss.actionInk)
+                                else Icon(Icons.AutoMirrored.Rounded.ArrowForward,"Отправить",tint=if(canSend)swiss.actionInk else swiss.selectionInk)
+                            }
+                        } else if (processing) DalveterAssetIcon(R.drawable.dv_action_stop, contentDescription = "Остановить ответ")
+                        else Icon(Icons.AutoMirrored.Rounded.Send, "Отправить")
+                    }
+                }
+            }
+        },
+    ) { padding ->
+        Column(Modifier.fillMaxSize().padding(padding)) {
+            if(swiss!=null) AiSwissHeader(swiss,onBack)
+            else DikoraModuleHeader("ИИ-помощник", "Ответы, источники и история диалогов", Icons.Rounded.AutoAwesome, onBack)
+            if(!swissEmpty) Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = DikoraTokens.pageGutterCompact), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                TextButton(onClick = { showGuide = true }, modifier = Modifier.dvTestTag("dv_ai_guide")) {
+                    Text("Офлайн-справка")
+                }
+                TextButton(onClick = { newConversation() }, enabled = !mutationLoading && !processing, modifier = Modifier.dvTestTag("dv_ai_new")) { Text("Новый диалог") }
+                TextButton(onClick = { showHistory = true }, enabled = !processing && !mutationLoading, modifier = Modifier.dvTestTag("dv_ai_history")) { Text("История (${current?.conversations?.size ?: 0})") }
+                moreMenu()
             }
             error?.let { AiNotice(it, isError = true) }
             if (!showComposer) {
@@ -398,13 +444,29 @@ fun AiAssistantScreen(
                 ru.dikora.app.data.ai.AiProviderMode.DISABLED -> "Выключен"
                 else -> "Авто (Core 3.0)"
             }
-            AiPrivacyStatusCard(
+            val auxiliaryActions: @Composable () -> Unit = {
+                TextButton(
+                    onClick = { send(fromComposer = true, encyclopediaOnly = true) },
+                    enabled = !processing && !mutationLoading && question.isNotBlank(),
+                    modifier = Modifier.padding(horizontal = 12.dp).dvTestTag("dv_ai_search_encyclopedia"),
+                ) { Text("Найти офлайн в энциклопедии") }
+                if (!processing && current?.preferences != null && conversation?.messages.isNullOrEmpty()) {
+                    TextButton(
+                        onClick = { showQwenSetup = true },
+                        enabled = !processing && !mutationLoading,
+                        modifier = Modifier.padding(horizontal = 12.dp).dvTestTag("dv_ai_qwen_setup"),
+                    ) { Text("Настроить локальную модель Qwen") }
+                }
+            }
+            val actualControls: @Composable () -> Unit = {
+            if (swissEmpty && swiss != null) AiSwissPrivacyStatus(swiss,privacySummary,modeLabel,onProvider={showAiSettings=true})
+            else AiPrivacyStatusCard(
                 privacySummary = privacySummary,
                 modeLabel = modeLabel,
                 onProvider = { showAiSettings = true },
                 onAccess = { showPrivacy = true }
             )
-            if (!processing && messageCount == 0) {
+            if (!swissEmpty && !processing && messageCount == 0) {
                 AiNotice("Справка работает без сети и модели. Ответы модели могут содержать ошибки.")
             }
                 if (launchContext.module != null) AiNotice("Точка входа: ${launchContext.module.label}${launchContext.title?.let { " · $it" }.orEmpty()}. Контекст читается только при включённом доступе к этому модулю.")
@@ -434,9 +496,10 @@ fun AiAssistantScreen(
                         }
                     }
                 }
-                if (!processing && messageCount == 0) {
-                    Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(DikoraTokens.pageGutter)) {
-                        Text("Привет!", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+            }
+            if(!swissEmpty) actualControls()
+                val greetingContent: @Composable () -> Unit = {
+                        if(!swissEmpty) Text("Привет!", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
                         Text("Задай конкретный вопрос. Я распознаю несколько тематик, ищу локальные записи и показываю источники. При недостатке данных скажу об этом.", style = MaterialTheme.typography.bodyMedium)
                         Spacer(Modifier.height(14.dp))
                         Text("Полезные локальные действия", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
@@ -453,7 +516,27 @@ fun AiAssistantScreen(
                         } else if (current?.preferences?.usePersonalData != true) {
                             AiNotice("Личные данные по умолчанию выключены. Включи общий доступ и выбери модули в «Приватность», чтобы построить локальные выводы.")
                         }
-                    }
+                }
+                if (!processing && messageCount == 0) {
+                    if (swissEmpty && swiss != null) {
+                        Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).background(swiss.canvas)
+                            .testTag("ai-swiss-workspace"),verticalArrangement=Arrangement.spacedBy(12.dp)) {
+                            AiSwissIntro(swiss)
+                            Column(Modifier.fillMaxWidth().padding(horizontal=18.dp)) {
+                                AiSwissActionRow("Новый диалог","Задать вопрос",Icons.Rounded.ChatBubbleOutline,swiss,"dv_ai_new",
+                                    enabled=!mutationLoading&&!processing,onClick={newConversation()})
+                                AiSwissActionRow("Распознавание","Статус функции · фото пока недоступно",Icons.Rounded.PhotoCamera,swiss,"dv_ai_vision_status",onClick={showSwissVisionReport=true})
+                                AiSwissActionRow("История (${current?.conversations?.size ?: 0})","Сохранённые диалоги",Icons.Rounded.History,swiss,"dv_ai_history",
+                                    enabled=!processing&&!mutationLoading,onClick={showHistory=true})
+                                AiSwissActionRow("Конфиденциальность","Настройки доступа к данным",Icons.Rounded.Lock,swiss,"dv_ai_access",onClick={showPrivacy=true})
+                                AiSwissActionRow("Офлайн-справка","Материалы без сети и модели",Icons.AutoMirrored.Rounded.MenuBook,swiss,"dv_ai_guide",onClick={showGuide=true})
+                                moreMenu()
+                            }
+                            actualControls()
+                            Column(Modifier.fillMaxWidth().padding(horizontal=18.dp)){greetingContent()}
+                            auxiliaryActions()
+                        }
+                    } else Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(DikoraTokens.pageGutter)) { greetingContent() }
                 } else {
                     LazyColumn(
                         modifier = Modifier.weight(1f).fillMaxWidth().padding(horizontal = DikoraTokens.pageGutterCompact),
@@ -528,23 +611,13 @@ fun AiAssistantScreen(
                     Text("Готовлю ответ…", modifier = Modifier.padding(horizontal = 12.dp), style = MaterialTheme.typography.labelSmall)
                     LinearProgressIndicator(Modifier.fillMaxWidth())
                 }
-                TextButton(
-                    onClick = { send(fromComposer = true, encyclopediaOnly = true) },
-                    enabled = !processing && !mutationLoading && question.isNotBlank(),
-                    modifier = Modifier.padding(horizontal = 12.dp).dvTestTag("dv_ai_search_encyclopedia"),
-                ) { Text("Найти офлайн в энциклопедии") }
-                if (!processing && current?.preferences != null && conversation?.messages.isNullOrEmpty()) {
-                    TextButton(
-                        onClick = { showQwenSetup = true },
-                        enabled = !processing && !mutationLoading,
-                        modifier = Modifier.padding(horizontal = 12.dp).dvTestTag("dv_ai_qwen_setup"),
-                    ) { Text("Настроить локальную модель Qwen") }
-                }
+                if(!swissEmpty) auxiliaryActions()
             }
         }
     }
 
     if (showGuide) OfflineGuideDialog { showGuide = false }
+    if (showSwissVisionReport) AiVisionStatusDialog { showSwissVisionReport = false }
     if (showHistory) AlertDialog(onDismissRequest = { showHistory = false }, title = { Text("История диалогов · только устройство") },
         text = { Column(Modifier.heightIn(max = 420.dp).verticalScroll(rememberScrollState())) {
             Text("Не более ${current?.preferences?.maxConversations ?: 30} диалогов; удаление — только по твоему действию.", style = MaterialTheme.typography.bodySmall)
@@ -994,44 +1067,7 @@ private fun AiProviderSettingsDialog(
                     }
                 }
 
-                if (showVisionReport) {
-                    val visionEvaluations = ru.dikora.app.data.ai.MobileVisionEvaluator.ALL_EVALUATIONS
-                    AlertDialog(
-                        onDismissRequest = { showVisionReport = false },
-                        title = { Text("AI Vision · Техническая оценка") },
-                        text = {
-                            Column(Modifier.verticalScroll(rememberScrollState())) {
-                                Text("Исследованные мобильные vision-модели:", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleSmall)
-                                Spacer(Modifier.height(6.dp))
-                                visionEvaluations.forEach { eval ->
-                                    Card(
-                                        Modifier.fillMaxWidth().padding(vertical = 4.dp),
-                                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
-                                    ) {
-                                        Column(Modifier.padding(8.dp)) {
-                                            Text(eval.modelName, fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.bodySmall)
-                                            Text("Архитектура: ${eval.architecture}", style = MaterialTheme.typography.labelSmall)
-                                            Text("Размер: ${eval.modelSizeBytes / (1024 * 1024)} МБ · RAM: ${eval.requiredRamBytes / (1024 * 1024)} МБ", style = MaterialTheme.typography.labelSmall)
-                                            Text("Лицензия: ${eval.license}", style = MaterialTheme.typography.labelSmall)
-                                            eval.blockerReason?.let { blocker ->
-                                                Text("⚠️ Блокер: $blocker", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error)
-                                            }
-                                        }
-                                    }
-                                }
-                                Spacer(Modifier.height(8.dp))
-                                Text(
-                                    "Текущий статус: Текстовая модель Qwen2.5-0.5B не содержит весов сверточного энкодера изображений. Подготовка отдельного NDK/CLIP runtime запланирована для будущих этапов.",
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-                        },
-                        confirmButton = {
-                            TextButton(onClick = { showVisionReport = false }) { Text("Понятно") }
-                        }
-                    )
-                }
+                if (showVisionReport) AiVisionStatusDialog { showVisionReport = false }
 
                 if (showDeleteConfirmDialog) {
                     AlertDialog(
@@ -1334,6 +1370,117 @@ private fun ActionDraftCard(
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun AiVisionStatusDialog(onDismiss: () -> Unit) {
+    val visionEvaluations = ru.dikora.app.data.ai.MobileVisionEvaluator.ALL_EVALUATIONS
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("AI Vision · Техническая оценка") },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState())) {
+                Text("Исследованные мобильные vision-модели:", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleSmall)
+                Spacer(Modifier.height(6.dp))
+                visionEvaluations.forEach { eval ->
+                    Card(
+                        Modifier.fillMaxWidth().padding(vertical = 4.dp),
+                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
+                    ) {
+                        Column(Modifier.padding(8.dp)) {
+                            Text(eval.modelName, fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.bodySmall)
+                            Text("Архитектура: ${eval.architecture}", style = MaterialTheme.typography.labelSmall)
+                            Text("Размер: ${eval.modelSizeBytes / (1024 * 1024)} МБ · RAM: ${eval.requiredRamBytes / (1024 * 1024)} МБ", style = MaterialTheme.typography.labelSmall)
+                            Text("Лицензия: ${eval.license}", style = MaterialTheme.typography.labelSmall)
+                            eval.blockerReason?.let { blocker ->
+                                Text("⚠️ Блокер: $blocker", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error)
+                            }
+                        }
+                    }
+                }
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    "Текущий статус: Текстовая модель Qwen2.5-0.5B не содержит весов сверточного энкодера изображений. Подготовка отдельного NDK/CLIP runtime запланирована для будущих этапов.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss) { Text("Понятно") }
+        }
+    )
+}
+
+/** Explicit Swiss visual grammar; real local/cloud provider status remains separate below. */
+@Composable
+private fun AiSwissHeader(swiss:DalveterSwissTokens,onBack:()->Unit) {
+    val font=LocalDensity.current.fontScale
+    Column(Modifier.fillMaxWidth().background(swiss.canvas).padding(horizontal=18.dp),verticalArrangement=Arrangement.spacedBy(4.dp)) {
+        Box(Modifier.fillMaxWidth().height(1.dp).background(swiss.hairline))
+        Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text("ИИ-помощник",modifier=Modifier.semantics{heading()},style=MaterialTheme.typography.titleLarge.copy(
+                    fontSize=if(font>=1.3f)22.sp else 31.sp,lineHeight=if(font>=1.3f)28.sp else 36.sp,
+                    letterSpacing=if(font>=1.3f)0.sp else (-1.2).sp,fontWeight=FontWeight(780)),color=swiss.ink)
+                Text("Локальный интеллект DALVETER",style=MaterialTheme.typography.bodyMedium.copy(fontSize=12.sp,lineHeight=16.sp),color=swiss.mutedInk)
+            }
+            IconButton(onClick=onBack,modifier=Modifier.size(48.dp)) {Icon(Icons.AutoMirrored.Rounded.ArrowBack,"Назад",tint=swiss.iconInk)}
+        }
+    }
+}
+
+@Composable
+private fun AiSwissIntro(swiss:DalveterSwissTokens) {
+    val appearance=LocalDalveterAppearanceSettings.current;val config=LocalConfiguration.current;val font=LocalDensity.current.fontScale
+    val canonical=appearance.basePalette==AppearanceBasePalette.SWISS
+    val art=(canonical||(appearance.glassMode!=AppearanceGlassMode.OFF&&appearance.glassIntensity>0)) &&
+        config.screenWidthDp>=360&&config.screenHeightDp>=640&&font.isFinite()&&font>0f&&font<=1.15f
+    Column(Modifier.fillMaxWidth().testTag("ai-swiss-intro"),verticalArrangement=Arrangement.spacedBy(12.dp)) {
+        // Existing original scenic asset is decorative, not a result of a model or image recognition.
+        if(art)DikoraAssetImage("images/dalveter/themes-v2/taiga.webp",null,Modifier.fillMaxWidth().height(146.dp)
+            .background(swiss.panel).testTag("ai-swiss-photo"),shape=RectangleShape,maxEdge=384)
+        Column(Modifier.fillMaxWidth().padding(horizontal=18.dp),verticalArrangement=Arrangement.spacedBy(6.dp)) {
+            Text("ПОМОЩНИК",style=MaterialTheme.typography.labelLarge.copy(fontSize=13.sp,lineHeight=18.sp,
+                fontWeight=FontWeight(780),letterSpacing=0.8.sp),color=swiss.accentText)
+            Text("Спроси о природе.",modifier=Modifier.semantics{heading()},style=MaterialTheme.typography.titleLarge.copy(
+                fontSize=26.sp,lineHeight=32.sp,fontWeight=FontWeight(760)),color=swiss.ink)
+            Text("Ответы, справка, подготовка выезда.",style=MaterialTheme.typography.bodyMedium.copy(fontSize=12.sp,lineHeight=16.sp),color=swiss.mutedInk)
+            Text("Справка работает без сети и модели. Ответы модели могут содержать ошибки.",
+                style=MaterialTheme.typography.bodySmall,color=swiss.mutedInk)
+            Box(Modifier.fillMaxWidth().height(1.dp).background(swiss.hairline))
+        }
+    }
+}
+
+@Composable
+private fun AiSwissActionRow(title:String,subtitle:String,icon:ImageVector,swiss:DalveterSwissTokens,tag:String,
+                             enabled:Boolean=true,onClick:()->Unit) {
+    Column(Modifier.fillMaxWidth().heightIn(min=64.dp).background(swiss.panel).dvTestTag(tag)
+        .clickable(enabled=enabled,role=Role.Button,onClick=onClick)) {
+        Box(Modifier.fillMaxWidth().height(1.dp).background(swiss.hairline))
+        Row(Modifier.fillMaxWidth().heightIn(min=63.dp).padding(horizontal=4.dp,vertical=8.dp),
+            verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)) {
+            Icon(icon,contentDescription=null,modifier=Modifier.size(26.dp),tint=if(enabled)swiss.iconInk else swiss.mutedInk)
+            Column(Modifier.weight(1f)) {
+                Text(title,style=MaterialTheme.typography.titleMedium.copy(fontSize=16.sp,lineHeight=22.sp,fontWeight=FontWeight(690)),
+                    color=if(enabled)swiss.ink else swiss.mutedInk)
+                Text(subtitle,style=MaterialTheme.typography.bodySmall.copy(fontSize=12.sp,lineHeight=16.sp),color=swiss.mutedInk)
+            }
+            Icon(Icons.AutoMirrored.Rounded.ArrowForward,contentDescription=null,modifier=Modifier.size(23.dp),
+                tint=if(enabled)swiss.accentText else swiss.mutedInk)
+        }
+    }
+}
+
+/** Access already has its original independent real row in Swiss. Provider remains a distinct action. */
+@Composable
+private fun AiSwissPrivacyStatus(swiss:DalveterSwissTokens,privacySummary:String,modeLabel:String,onProvider:()->Unit) {
+    Column(Modifier.fillMaxWidth().padding(horizontal=18.dp).background(swiss.panel),verticalArrangement=Arrangement.spacedBy(4.dp)) {
+        Box(Modifier.fillMaxWidth().height(1.dp).background(swiss.hairline))
+        Text(privacySummary,modifier=Modifier.fillMaxWidth().dvTestTag("dv_ai_privacy_summary"),style=MaterialTheme.typography.bodySmall,color=swiss.mutedInk)
+        AiSwissActionRow(modeLabel,"Режим обработки и модель",Icons.Rounded.Tune,swiss,"dv_ai_provider",onClick=onProvider)
     }
 }
 
