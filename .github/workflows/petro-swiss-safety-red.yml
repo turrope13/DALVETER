@@ -1,0 +1,163 @@
+name: DALVETER Swiss Safety native RED (no packages)
+on:
+  push:
+    branches: ['integration/petro-swiss-safety-red-20261226']
+    paths: ['.github/workflows/petro-swiss-safety-red.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-swiss-safety-red
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-swiss-safety-red-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '0f63b21adb07accfe33b96507d8803c569a7bd95' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[swiss-safety-red]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: 0f63b21adb07accfe33b96507d8803c569a7bd95
+      SOURCE_TREE: 831202126041c3f626b74071ca0ed4907f8172a6
+      EXPANDED_TREE: 831202126041c3f626b74071ca0ed4907f8172a6
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify source scope and existing wrapper
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' .github/workflows/petro-swiss-safety-red.yml app/src/test/java/ru/dikora/app/ui/SwissSafetyPresentationUiTest.kt)"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissSafetyPresentationUiTest.kt)" = "d30f61ceaa01b208285465b416222646791e30f0"
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-expanded.index"
+          git read-tree HEAD
+          git update-index --force-remove ".github/workflows/petro-swiss-safety-red.yml" "app/src/test/java/ru/dikora/app/ui/SwissSafetyPresentationUiTest.kt"
+          test "$(git write-tree)" = "$EXPANDED_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-expanded.index"
+          test -z "$(git status --porcelain)"
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-swiss-safety-red" >> "$GITHUB_ENV"
+          echo 'SWISS_SAFETY_RED_SCOPE_OK exact production and reference asset closure, test-only one test and workflow'
+      - name: Run exact two Swiss Safety cases before UI donor
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain --continue
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest
+            --tests ru.dikora.app.ui.SwissSafetyPresentationUiTest.swissSafetyKeepsRealControlsAndNativePhoto
+            --tests ru.dikora.app.ui.SwissSafetyPresentationUiTest.swissSafetyDoubleTextKeepsWarningAndControlsWithoutPhoto)
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/swiss-safety-red-dry.txt" 2>&1 || exit 1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/swiss-safety-red-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/swiss-safety-red-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/swiss-safety-red.log" 2>&1 || rc=$?
+          echo "SWISS_SAFETY_RED_GRADLE_RC=$rc"
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/swiss-safety-red.rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/swiss-safety-red.log" | tail -20 || true
+          test "$rc" = 1
+      - name: Require both exact missing Safety headers after four real section controls and denied permission
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(cat "$RUNNER_TEMP/swiss-safety-red.rc")" = 1
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain --untracked-files=no)"
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - app/build/test-results/testDebugUnitTest <<'PY2'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          import re,sys
+          from collections import Counter
+          FQCN='ru.dikora.app.ui.SwissSafetyPresentationUiTest'
+          CASE_SPECS={
+              'swissSafetyKeepsRealControlsAndNativePhoto':(390,'1.0'),
+              'swissSafetyDoubleTextKeepsWarningAndControlsWithoutPhoto':(320,'2.0'),
+          }
+          FRAME='ru.dikora.app.ui.SwissSafetyPresentationUiTest.verify(SwissSafetyPresentationUiTest.kt:122)'
+
+          def receipt(spec):
+              w,f=spec
+              return f'SWISS_SAFETY_CONTROLS_OK width={w} font={f} sections=4 denied=true writes=0 backs=0 alarms=0 externalLaunch=0'
+
+          def collect(nodes):
+              return [l for n in nodes for l in (n.text or '').splitlines() if l.startswith('SWISS_SAFETY_CONTROLS_OK')]
+
+          def reject(code):
+              print('SWISS_SAFETY_RED_REJECT',code)
+              raise SystemExit(1)
+
+          def main(rootdir):
+              files=list(rootdir.glob('TEST-*.xml'))
+              if len(files)!=1:reject('xml_file_count')
+              p=files[0]
+              if p.name!='TEST-'+FQCN+'.xml' or not 0<p.stat().st_size<=16_000_000:reject('xml_identity_or_size')
+              try:root=ET.parse(p).getroot()
+              except (OSError, ET.ParseError):reject('xml_parse')
+              if root.tag!='testsuite' or root.get('name')!=FQCN:reject('suite_identity')
+              if any(root.get(k)!=v for k,v in {'tests':'2','failures':'2','errors':'0','skipped':'0'}.items()):reject('suite_counts')
+              expected_receipts=Counter(receipt(v) for v in CASE_SPECS.values())
+              tests=list(root.findall('testcase'))
+              if len(tests)!=2 or len(list(root.iter('testcase')))!=2:reject('testcase_count')
+              suite=collect(root.findall('system-out'))
+              per=[row for t in tests for row in collect(t.findall('system-out'))]
+              if not suite and not per:reject('no_controls_receipts')
+              if suite and Counter(suite)!=expected_receipts:reject('invalid_suite_controls_receipts')
+              if per and Counter(per)!=expected_receipts:reject('invalid_case_controls_receipts')
+              seen=set();red=0
+              for t in tests:
+                  m=t.get('name')
+                  if m not in CASE_SPECS or m in seen or t.get('classname')!=FQCN:reject('testcase_identity')
+                  seen.add(m)
+                  spec=CASE_SPECS[m]
+                  if per and collect(t.findall('system-out'))!=[receipt(spec)]:reject('case_controls_identity')
+                  failures=t.findall('failure')
+                  if len(failures)!=1 or t.findall('error') or t.findall('skipped'):reject('not_exact_assertion_red')
+                  f=failures[0];typ=f.get('type','');stack=f.text or ''
+                  frames=re.findall(r'(?m)^\s*at (ru\.dikora\.app\.[A-Za-z0-9_$.]+\([A-Za-z0-9_]+\.kt:[0-9]+\))',stack)
+                  w,font=spec
+                  expected=f'SWISS_SAFETY_LAYOUT_REQUIRED width={w} font={font} actual=0 expected:<1> but was:<0>'
+                  msg=f.get('message','').removeprefix('java.lang.AssertionError: ')
+                  if not (typ=='java.lang.AssertionError' and msg==expected and frames and frames[0]==FRAME
+                          and 'Suppressed:' not in stack and 'Caused by:' not in stack):
+                      # Bound diagnostics to the fixed identity, type, app frames; never raw XML/message.
+                      print('SWISS_SAFETY_RED_CASE',m,typ if re.fullmatch(r'[A-Za-z0-9_.$]+',typ) else 'unknown',
+                            'expected_marker',int(msg==expected))
+                      for frame in frames[:3]:print('SWISS_SAFETY_RED_FRAME',m,frame)
+                      reject('wrong_assertion')
+                  print('SWISS_SAFETY_RED_CASE_OK',m,'four_controls=4','permission_denied=1','header_absent=1')
+                  red+=1
+              if seen!=set(CASE_SPECS) or red!=2:reject('coverage')
+              print('SWISS_SAFETY_RED_CONFIRMED expected_missing=2 retained_controls=2 exact_xml=1')
+
+          if __name__=='__main__':
+              if len(sys.argv)!=2:reject('usage')
+              main(Path(sys.argv[1]))
+          PY2
