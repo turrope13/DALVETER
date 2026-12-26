@@ -163,6 +163,7 @@ class SharedPreferencesWeatherStorage private constructor(context: Context, priv
     }
 
     private fun JSONObject.toForecastPoint(): WeatherForecastPoint = WeatherForecastPoint(
+        precipitationNext6hMm = optionalDouble("precipitationNext6hMm"),
         time = requiredLong("time"), temperatureC = optionalDouble("temperatureC"), feelsLikeC = optionalDouble("feelsLikeC"),
         precipitationProbabilityPercent = optionalInt("precipitationProbabilityPercent"), precipitationMm = optionalDouble("precipitationMm"),
         windSpeedMps = optionalDouble("windSpeedMps"), windDirectionDegrees = optionalInt("windDirectionDegrees"),
@@ -181,6 +182,7 @@ class SharedPreferencesWeatherStorage private constructor(context: Context, priv
             .put("longitudeKey", it.longitudeKey).put("lastModified", it.lastModified ?: JSONObject.NULL)) } }
 
     private fun WeatherForecastPoint.toJson() = JSONObject()
+        .apply { precipitationNext6hMm?.let { put("precipitationNext6hMm", it) } }
         .put("time", time).put("temperatureC", temperatureC ?: JSONObject.NULL).put("feelsLikeC", feelsLikeC ?: JSONObject.NULL)
         .put("precipitationProbabilityPercent", precipitationProbabilityPercent ?: JSONObject.NULL).put("precipitationMm", precipitationMm ?: JSONObject.NULL)
         .put("windSpeedMps", windSpeedMps ?: JSONObject.NULL).put("windDirectionDegrees", windDirectionDegrees ?: JSONObject.NULL)
@@ -228,6 +230,9 @@ class SharedPreferencesWeatherStorage private constructor(context: Context, priv
             require(forecast.sourceName.isNotBlank() && forecast.sourceName.length <= 200 && forecast.attribution.length <= 1000) { "Источник прогноза указан неверно." }
             require((listOfNotNull(forecast.current) + forecast.hourly + forecast.daily).size <= MAX_FORECAST_POINTS) { "В локальном прогнозе слишком много временных точек." }
             (listOfNotNull(forecast.current) + forecast.hourly + forecast.daily).forEach { point ->
+                require(point.precipitationNext6hMm == null || point.precipitationNext6hMm in 0.0..1000.0) {
+                    "Некорректное количество осадков за шесть часов."
+                }
                 require(point.time > 0L) { "Время погодной точки указано неверно." }
                 require(listOfNotNull(point.temperatureC, point.feelsLikeC).all { it.isFinite() && it in -100.0..70.0 }) { "Температура прогноза вне допустимого диапазона." }
                 require(listOfNotNull(point.windSpeedMps, point.windGustMps).all { it.isFinite() && it >= 0.0 }) { "Скорость ветра прогноза указана неверно." }

@@ -64,7 +64,9 @@ data class WeatherForecastPoint(
     val cloudCoverPercent: Int? = null,
     val visibilityKm: Double? = null,
     val sunriseAt: Long? = null,
-    val sunsetAt: Long? = null
+    val sunsetAt: Long? = null,
+    /** Accumulation over [time, time + 6h). May overlap hourly amounts. */
+    val precipitationNext6hMm: Double? = null
 )
 
 /** Optional transport metadata, stored in the same record as the forecast. */
@@ -140,7 +142,7 @@ internal fun forecastPointHasData(p: WeatherForecastPoint): Boolean =
     p.temperatureC != null || p.feelsLikeC != null || p.precipitationProbabilityPercent != null ||
     p.precipitationMm != null || p.windSpeedMps != null || p.windDirectionDegrees != null ||
     p.windGustMps != null || p.humidityPercent != null || p.pressureHpa != null ||
-    p.cloudCoverPercent != null || p.visibilityKm != null || p.sunriseAt != null || p.sunsetAt != null
+    p.cloudCoverPercent != null || p.visibilityKm != null || p.sunriseAt != null || p.sunsetAt != null || p.precipitationNext6hMm != null
 
 
 /** Request and local read paths must use the same provider coordinate precision. */

@@ -426,4 +426,43 @@ class WeatherDataIntegrityTest {
         assertEquals(storedWeather(place), result.forecast)
         assertEquals(WeatherDataStatus.STALE, result.forecast.status(5000L))
     }
+
+    @Test fun validatedNetworkRefreshesOnceThenReusesCache() = runBlocking {
+        var calls = 0
+        val (subject, place) = forecastFixture({ 1500L }) {
+            calls++
+            WeatherForecastResult.Available(storedWeather(it))
+        }
+        val events = kotlinx.coroutines.flow.flowOf(false, true, true)
+        val online = subject.refreshWhenOnline(place, events) { true } as WeatherForecastResult.Available
+        assertFalse(online.fromCache)
+        val cached = subject.refreshWhenOnline(place, events) { true } as WeatherForecastResult.Available
+        assertTrue(cached.fromCache)
+        assertEquals(1, calls)
+    }
+
+    @Test fun changedRegionWhileOfflineCancelsPendingRefresh() = runBlocking {
+        var calls = 0
+        val (subject, place) = forecastFixture({ 1500L }) {
+            calls++
+            WeatherForecastResult.Available(storedWeather(it))
+        }
+        val events = kotlinx.coroutines.flow.flow {
+            emit(false)
+            repository.saveNamedPlace("Синтетический регион Б")
+            emit(true)
+        }
+        assertTrue(subject.refreshWhenOnline(place, events) { true } is WeatherForecastResult.Unavailable)
+        assertEquals(0, calls)
+    }
+
+    @Test fun sixHourRainSurvivesReopeningWithoutCreatingHourlyRain() {
+        repository.saveMapPlace("А", "a", 12.125, 179.9999)
+        val place = requireNotNull(repository.locationForMapPlace("a"))
+        val point = WeatherForecastPoint(2000L, precipitationNext6hMm = 1.25)
+        val data = storedWeather(place).copy(current = null, hourly = listOf(point))
+        assertTrue(repository.saveForecast(data) is WeatherWriteResult.Updated)
+        val reopened = WeatherRepository(SharedPreferencesWeatherStorage(context), photos)
+        assertEquals(data, reopened.cachedForecast(place.id))
+    }
 }

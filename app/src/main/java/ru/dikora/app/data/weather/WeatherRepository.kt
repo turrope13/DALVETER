@@ -319,7 +319,14 @@ class WeatherRepository(
         }
     }
 
-    suspend fun fetchForecast(location: WeatherLocation, explicitRecheck: Boolean = false): WeatherForecastResult {
+    suspend fun fetchForecast(location: WeatherLocation, explicitRecheck: Boolean = false): WeatherForecastResult =
+        fetchAuthorizedForecast(location, explicitRecheck) { true }
+
+    internal suspend fun fetchAuthorizedForecast(
+        location: WeatherLocation,
+        explicitRecheck: Boolean,
+        authorized: () -> Boolean,
+    ): WeatherForecastResult {
         val context = currentCoroutineContext()
         context.ensureActive()
         val before = storage.load() as? WeatherLoadResult.Success
@@ -346,7 +353,10 @@ class WeatherRepository(
         }
 
         return try {
+            val denied = WeatherForecastResult.Unavailable("Запрос больше не разрешён.")
+            if (!authorized()) return denied
             val result = forecastProvider.fetch(location)
+            if (!authorized()) return denied
             context.ensureActive()
             when (result) {
                 is WeatherForecastResult.Available -> {

@@ -44,7 +44,7 @@ internal object MetForecastAdapter {
         runCatching { ZonedDateTime.parse(value, DateTimeFormatter.RFC_1123_DATE_TIME).toInstant().toEpochMilli() }.getOrNull()
 
     /** Decode already parsed GeoJSON document. Missing metrics stay null. Only instantaneous samples
-     * and actual next-1-hour amounts are mapped; no invented daily totals/current observations. */
+     * and separate one/six-hour amounts are mapped; no invented daily totals/current observations. */
     fun decode(location: WeatherLocation, receivedAt: Long, expiresAt: Long?, document: Map<String, Any?>): WeatherForecast {
         require(receivedAt > 0 && location.id.isNotBlank() && coordinateKey(location) != null)
         require(expiresAt == null || expiresAt > 0)
@@ -77,7 +77,9 @@ internal object MetForecastAdapter {
             val data = obj(row["data"])
             val instant = obj(obj(data["instant"])["details"])
             val hour = data["next_1_hours"]?.let { obj(obj(it)["details"]) }.orEmpty()
+            val sixHours = data["next_6_hours"]?.let { obj(obj(it)["details"]) }.orEmpty()
             WeatherForecastPoint(time = time,
+                precipitationNext6hMm = metric(sixHours, "precipitation_amount", "mm", 0.0..1000.0),
                 temperatureC = metric(instant,"air_temperature","celsius",-100.0..70.0),
                 feelsLikeC = metric(instant,"apparent_air_temperature","celsius",-100.0..70.0),
                 precipitationProbabilityPercent = metric(hour,"probability_of_precipitation","%",0.0..100.0)?.roundToInt(),
