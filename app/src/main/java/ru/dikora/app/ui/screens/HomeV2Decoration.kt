@@ -104,15 +104,19 @@ private fun HomeV2DecorPhoto(
                 DikoraAssetBitmapCache.prefetch(context, assetPath, maxEdge)
             }
         }
-        val image = bitmap ?: return@key
-        // The entire photo and its scrim are one alpha-bounded layer.
-        Box(modifier.alpha(opacity)) {
-            Image(bitmap = remember(image) { image.asImageBitmap() }, contentDescription = null,
-                modifier = Modifier.fillMaxSize().testTag(tag), contentScale = ContentScale.Crop)
-            if (fadeStart != null) {
-                Box(Modifier.matchParentSize().background(Brush.horizontalGradient(
-                    0f to fadeStart, 0.42f to fadeStart.copy(alpha = 0.75f), 1f to Color.Transparent
-                )))
+        val image = bitmap
+        // Keep the keyed composition's normal exit path, matching DikoraAssetImage.
+        // No image/scrim/readiness node is emitted until a real bitmap exists.
+        if (image != null) {
+            // The entire photo and its scrim are one alpha-bounded layer.
+            Box(modifier.alpha(opacity)) {
+                Image(bitmap = remember(image) { image.asImageBitmap() }, contentDescription = null,
+                    modifier = Modifier.fillMaxSize().testTag(tag), contentScale = ContentScale.Crop)
+                if (fadeStart != null) {
+                    Box(Modifier.matchParentSize().background(Brush.horizontalGradient(
+                        0f to fadeStart, 0.42f to fadeStart.copy(alpha = 0.75f), 1f to Color.Transparent
+                    )))
+                }
             }
         }
     }

@@ -1,0 +1,297 @@
+name: DALVETER UI Home V2 anonymous method correction GREEN
+on:
+  push:
+    branches: ['integration/petro-ui-home-v2-decoration-red-20261226']
+    paths: ['.github/workflows/petro-ui-home-v2-decoration-anonymous-green.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-ui-home-v2-decoration-anonymous-green
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-ui-home-v2-decoration-red-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'e7b8e94422fdf745d365f0fabd487856c0371507' &&
+      'approved' == 'approved' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[ui-home-v2-decoration-anonymous-green]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: e7b8e94422fdf745d365f0fabd487856c0371507
+      SOURCE_TREE: 98824011dfc201b62477ce4b48220392ec5f6e71
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact failed classpool parent, single control-flow correction and unchanged tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD | LC_ALL=C sort)" = "$(printf '%s\t%s\n' 'A' '.github/workflows/petro-ui-home-v2-decoration-anonymous-green.yml' 'M' 'app/src/main/java/ru/dikora/app/ui/screens/HomeV2Decoration.kt')"
+          for ref in "$SOURCE" HEAD; do
+            test "$(git rev-parse "$ref:app/src/test/java/ru/dikora/app/ui/HomeV2DecorEffectsUiTest.kt")" = '277fe294e8c81d38204673a28ec06197c55180f8'
+            test "$(git rev-parse "$ref:app/src/main/java/ru/dikora/app/ui/screens/Screens.kt")" = '0b2ddd5c6455d5a972e2430253213f21186b88a6'
+            test "$(git rev-parse "$ref:app/src/main/java/ru/dikora/app/ui/theme/DalveterV2Presentation.kt")" = '3165257ba81548840a91f63362500e9aebfa1f7e'
+            test "$(git rev-parse "$ref:app/src/test/java/ru/dikora/app/ui/theme/DalveterV2PresentationTest.kt")" = '18d430c32d223d5ca4d2e45e70a2fc6d40a52ebf'
+            test "$(git rev-parse "$ref:app/src/test/java/ru/dikora/app/ui/theme/DalveterV2PresentationUiTest.kt")" = 'a855259d387805d68fd1697ad78c585c7db7e3af'
+            test "$(git rev-parse "$ref:app/src/main/java/ru/dikora/app/ui/screens/HomeDashboardComponents.kt")" = '41aecc4f0dd0aab4fbf609af5ac0e3276ae8dfdb'
+          done
+          test "$(git rev-parse "$SOURCE:app/src/main/java/ru/dikora/app/ui/screens/HomeV2Decoration.kt")" = '99370cc4f40ac49ebb13e98837de13a03400a867'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/HomeV2Decoration.kt)" = '5b4c251e1b76ddfb0c10f24e8a25811895736853'
+          test -z "$(git status --porcelain)"
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-ui-home-v2-decoration-anonymous-green" >> "$GITHUB_ENV"
+          echo 'UI_HOME_V2_DECOR_GREEN_SCOPE_OK exact one source edit, unchanged shared helper and strict original tests'
+      - name: Bind exact failed classpool run and independently reviewed original anonymous methodref receipt
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYCODE'
+          import json,os,urllib.request
+          # Actual run was FAILURE (not a passing diagnostic); independently reviewed
+          # receipt: old facade raw rc0; new raw rc3; illegal NameAndType index372,
+          # Methodref373, <anonymous>, HomeV2DecorPhoto invocation offset810.
+          # Bind the reviewed result without downloading raw logs or following redirects.
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):return None
+          opener=urllib.request.build_opener(NoRedirect())
+          def get(url):
+              assert url in ('https://api.github.com/repos/turrope13/DALVETER/actions/runs/51960681654',
+                             'https://api.github.com/repos/turrope13/DALVETER/actions/runs/51960681654/jobs?filter=latest&per_page=100')
+              req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],
+                  'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with opener.open(req,timeout=30) as resp:
+                  assert resp.geturl()==url and resp.status==200
+                  data=resp.read(2_000_001)
+                  assert len(data)<=2_000_000
+                  return json.loads(data)
+          url='https://api.github.com/repos/turrope13/DALVETER/actions/runs/51960681654'
+          r=get(url);j=get(url+'/jobs?filter=latest&per_page=100')
+          assert r['id']==51960681654 and r['head_sha']==os.environ['SOURCE'] and r['status']=='completed' and r['conclusion']=='failure' and r['run_attempt']==1
+          assert r['event']=='push' and r['head_branch']=='integration/petro-ui-home-v2-decoration-red-20261226' and r['name']=='DALVETER UI Home V2 original class constant pool diagnostic'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-ui-home-v2-decoration-classpool.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER'
+          assert r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0]
+          assert job['id']==160652996160 and job['run_id']==51960681654 and job['head_sha']==os.environ['SOURCE']
+          assert job['status']=='completed' and job['conclusion']=='failure' and job['name']=='verify'
+          observed={q['name']:(q['status'],q['conclusion']) for q in job['steps']}
+          for n in ('Checkout exact SHA without retained credentials','Verify exact failed isolated source and strict tests unchanged, workflow only',
+                    'Bind exact failed isolation run metadata and independently reviewed original class receipts','Compile exact original classes without packaging or invoking tests'):
+              assert observed.get(n)==('completed','success')
+          assert observed.get('Report only method-name family, constant-pool reference kinds, and bounded source caller')==('completed','failure')
+          print('UI_HOME_ANONYMOUS_PRIOR_FAILURE_METADATA_OK independently reviewed prior original anonymous Methodref; not native acceptance')
+          PYCODE
+      - name: Compile exact corrected original classes without packaging or invoking tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e "$GRADLE_USER_HOME"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+            :app:compileDebugKotlin)
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/reconcile-dry.txt" 2>&1
+          grep -q '^:app:compileDebugKotlin SKIPPED$' "$RUNNER_TEMP/reconcile-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*)[[:space:]]' "$RUNNER_TEMP/reconcile-dry.txt"; then exit 1; fi
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/reconcile-compile.log" 2>&1
+      - name: Require both original facade classes load and contain no illegal JVM method refs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          cat > "$RUNNER_TEMP/HomeFacadeClassProbe.java" <<'JAVA'
+          import java.nio.file.Files;
+          import java.nio.file.Path;
+          class HomeFacadeClassProbe extends ClassLoader {
+              private HomeFacadeClassProbe() { super(null); }
+              public static void main(String[] args) {
+                  if (args.length != 1) System.exit(2);
+                  try {
+                      byte[] bytes = Files.readAllBytes(Path.of(args[0]));
+                      if (bytes.length == 0 || bytes.length > 4000000) System.exit(2);
+                      Class<?> c = new HomeFacadeClassProbe().defineClass(null, bytes, 0, bytes.length);
+                      if (c == null) System.exit(2);
+                      System.out.println("DEFINE_OK");
+                  } catch (ClassFormatError invalid) {
+                      // Redirected privately to runner temp; no raw output or artifact.
+                      System.out.println(invalid.getMessage() == null ? "" : invalid.getMessage()); System.exit(3);
+                  } catch (LinkageError unavailable) { System.exit(4); }
+                    catch (Exception unavailable) { System.exit(5); }
+              }
+          }
+          JAVA
+          python3 - <<'PYCODE'
+          import os,subprocess
+          from pathlib import Path
+          root=Path(os.environ['RUNNER_TEMP'])
+          base=Path('app/build/tmp/kotlin-classes/debug/ru/dikora/app/ui/screens')
+          java=str(Path(os.environ['JAVA_HOME'])/'bin/java')
+          def legal(name):
+              return name in ('<init>','<clinit>') or not any(c in name for c in '.;[/<>')
+          def safe_token(name):
+              # Generated static compiler names only; known source families or exact fixed special names.
+              return (name in generic or (any(name.startswith(f) for f in families)
+                  and bool(re.fullmatch(r'[A-Za-z0-9_$<>./;\[\]-]{1,180}',name))))
+          def classpool(data):
+              pos=0
+              def u(n):
+                  nonlocal pos
+                  value=int.from_bytes(data[pos:pos+n],'big');pos+=n;assert pos<=len(data)
+                  return value
+              def skip(n):
+                  nonlocal pos
+                  pos+=n;assert pos<=len(data)
+              assert u(4)==0xcafebabe
+              minor=u(2);major=u(2);n=u(2);pool={};i=1
+              while i<n:
+                  tag=u(1)
+                  if tag==1:
+                      length=u(2);pool[i]=(tag,data[pos:pos+length].decode('utf-8','replace'));skip(length)
+                  elif tag in (3,4):skip(4)
+                  elif tag in (5,6):skip(8);i+=1
+                  elif tag in (7,8,16,19,20):pool[i]=(tag,u(2))
+                  elif tag in (9,10,11,12,17,18):pool[i]=(tag,u(2),u(2))
+                  elif tag==15:pool[i]=(tag,u(1),u(2))
+                  else: raise AssertionError('unknown CP tag')
+                  i+=1
+              def txt(index):
+                  entry=pool[index];assert entry[0]==1
+                  return entry[1]
+              def nat(index):
+                  e=pool[index];assert e[0]==12
+                  return txt(e[1]),txt(e[2])
+              skip(6);skip(2*u(2))
+              def members():
+                  out=[]
+                  for _ in range(u(2)):
+                      skip(2);name=txt(u(2));desc=txt(u(2));out.append(name)
+                      for _ in range(u(2)):
+                          skip(2);skip(u(4))
+                  return out
+              members();methods=members()
+              illegal=[]
+              for idx,item in pool.items():
+                  tag=item[0]
+                  if tag not in (10,11,12,18):continue
+                  name,desc=nat(idx if tag==12 else item[2])
+                  if not desc.startswith('('):continue
+                  if not legal(name) or (tag in (11,18) and name in ('<init>','<clinit>')) or (tag==10 and name=='<clinit>'):
+                      illegal.append((idx,tag,name))
+              return major,methods,illegal
+          good=[]
+          for name in ('HomeDashboardComponentsKt','HomeV2DecorationKt'):
+              file=base/(name+'.class')
+              assert file.is_file() and 0<file.stat().st_size<=4_000_000
+              raw=file.read_bytes()
+              major,methods,illegal=classpool(raw)
+              invalid=[m for m in methods if not legal(m)]
+              probe=subprocess.run([java,str(root/'HomeFacadeClassProbe.java'),str(file)],capture_output=True,timeout=30)
+              ok=probe.returncode==0 and probe.stdout.strip()==b'DEFINE_OK'
+              print(f'UI_HOME_ANONYMOUS_CLASS facade={name} raw_define_rc={probe.returncode} major={major} methods={len(methods)} invalid_methods={len(invalid)} illegal_cp_count={len(illegal)} define_ok={int(ok)}',flush=True)
+              assert ok and major==61 and not invalid and not illegal,'original JVM class still invalid'
+              good.append(name)
+          assert len(good)==2
+          (root/'home-v2-facade-class-probe').write_text('both DEFINE_OK; CP legal\n')
+          print('UI_HOME_ANONYMOUS_ORIGINAL_CLASSES_OK two actual compiled classes validated without transformations')
+          PYCODE
+      - name: Run exact five Home decoration and shared helper tests, no packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+            :app:testDebugUnitTest
+            --tests 'ru.dikora.app.ui.HomeV2DecorEffectsUiTest.v2PhotoReadyRendersActualPixelsAndOffZeroLargeFontRemoveIt'
+            --tests 'ru.dikora.app.ui.HomeV2WallpaperUiTest.actualRootHasReadyWallpaperMotifAndThreeCardsFiveTabs'
+            --tests 'ru.dikora.app.ui.theme.DalveterV2PresentationTest.exactSevenMotifsAreDistinctAndLegacyMapDefaultIsNeverOptedIn'
+            --tests 'ru.dikora.app.ui.theme.DalveterV2PresentationTest.allV2DecorationsRespectOpaqueTextContrastIntensityAndMotionChoices'
+            --tests 'ru.dikora.app.ui.theme.DalveterV2PresentationUiTest.nativeOrnamentChangesOnlyDecorativePixelsAndPreservesTouchAndOffFallback')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/reconcile-dry.txt" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/reconcile-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*)[[:space:]]' "$RUNNER_TEMP/reconcile-dry.txt"; then exit 1; fi
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/reconcile-test.log" 2>&1 || rc=$?
+          echo "UI_HOME_V2_DECOR_GREEN_GRADLE_RC=$rc"
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/home-v2-decor-green-rc"
+      - name: Require five exact native and pure checks pass, no packaging
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PYCODE'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          home='ru.dikora.app.ui.'
+          theme=home+'theme.'
+          expected={
+            (home+'HomeV2DecorEffectsUiTest','v2PhotoReadyRendersActualPixelsAndOffZeroLargeFontRemoveIt'),
+            (home+'HomeV2WallpaperUiTest','actualRootHasReadyWallpaperMotifAndThreeCardsFiveTabs'),
+            (theme+'DalveterV2PresentationTest','exactSevenMotifsAreDistinctAndLegacyMapDefaultIsNeverOptedIn'),
+            (theme+'DalveterV2PresentationTest','allV2DecorationsRespectOpaqueTextContrastIntensityAndMotionChoices'),
+            (theme+'DalveterV2PresentationUiTest','nativeOrnamentChangesOnlyDecorativePixelsAndPreservesTouchAndOffFallback'),
+          }
+          controls={(home+'HomeV2DecorEffectsUiTest','v2PhotoReadyRendersActualPixelsAndOffZeroLargeFontRemoveIt'):'photo',
+                    (home+'HomeV2WallpaperUiTest','actualRootHasReadyWallpaperMotifAndThreeCardsFiveTabs'):'root'}
+          seen=set(); failures=skips=0; observed_controls=set()
+          for f in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              assert f.stat().st_size<=4_000_000
+              tree=ET.parse(f).getroot()
+              lines=[line.strip() for node in tree.iter('system-out') for line in (node.text or '').splitlines()]
+              for c in tree.iter('testcase'):
+                  key=(c.get('classname'),c.get('name'))
+                  assert key in expected and key not in seen; seen.add(key)
+                  status='PASS'
+                  fnode=c.find('failure')
+                  if fnode is None: fnode=c.find('error')
+                  if fnode is not None:
+                      failures+=1; status='FAIL'
+                      kind=fnode.get('type','').rsplit('.',1)[-1]
+                      if not re.fullmatch(r'[A-Za-z0-9_]{1,60}',kind):kind='UNKNOWN'
+                      msg=fnode.get('message','')
+                      matched=re.search(r'Illegal method name "([^"\r\n]{1,180})" in class (?:ru[/.]dikora[/.]app[/.]ui[/.]screens[/.])(HomeDashboardComponentsKt|HomeV2DecorationKt)(?![A-Za-z0-9_$])',msg,re.I)
+                      facade=matched.group(2) if matched else 'unknown'
+                      print(f'UI_HOME_V2_FACADE_FAILURE method={key[1]} kind={kind} facade={facade}',flush=True)
+                  if c.find('skipped') is not None: skips+=1; status='SKIP'
+                  if key in controls and lines.count('HOME_V2_DECOR_CONTROL_OK case='+controls[key])==1:
+                      observed_controls.add(key)
+                  print('UI_HOME_V2_DECOR_GREEN_TEST method='+key[1]+' '+status,flush=True)
+          rc=int((Path(os.environ['RUNNER_TEMP'])/'home-v2-decor-green-rc').read_text())
+          print(f'UI_HOME_V2_DECOR_GREEN_TESTS executed={len(seen)} failed={failures} skipped={skips} controls={len(observed_controls)} rc={rc}',flush=True)
+          assert (Path(os.environ['RUNNER_TEMP'])/'home-v2-facade-class-probe').read_text().strip()=='both DEFINE_OK; CP legal'
+          assert seen==expected and failures==skips==rc==0 and observed_controls==set(controls)
+          print('UI_HOME_V2_DECOR_GREEN_CONFIRMED 5/5 actual tests including native Home photo and wallpaper pixels; no screenshot file claimed')
+          PYCODE
