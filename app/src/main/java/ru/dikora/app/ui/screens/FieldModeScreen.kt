@@ -981,6 +981,12 @@ private fun FieldCompassPanel() {
         manager?.registerListener(listener, sensor, android.hardware.SensorManager.SENSOR_DELAY_UI)
         onDispose { manager?.unregisterListener(listener) }
     }
+    FieldCompassReadout(hasSensor, azimuth)
+}
+
+/** The sensor owner passes its actual state; the readout owns presentation only. */
+@Composable
+internal fun FieldCompassReadout(hasSensor: Boolean?, azimuth: Float) {
     when (hasSensor) {
         null -> Text("Проверяем датчик ориентации…", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         false -> Text("Датчик ориентации недоступен на этом устройстве — компас не показывается.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
