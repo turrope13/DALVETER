@@ -1,0 +1,137 @@
+name: DALVETER Weather PR439 consent transaction boundary RED (no packages)
+on:
+  push:
+    branches: ['integration/petro-weather-pr439-consent-red-20261226']
+    paths: ['.github/workflows/petro-weather-consent-commit-boundary-red.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-weather-pr439-consent-boundary-red
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-weather-pr439-consent-red-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '50ae8c6ab19d30194e181643a1771582ed4f55c5' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[weather-pr439-consent-red]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: 50ae8c6ab19d30194e181643a1771582ed4f55c5
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact PR439 donor and test-only scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' .github/workflows/petro-weather-consent-commit-boundary-red.yml app/src/test/java/ru/dikora/app/data/weather/WeatherConsentCommitBoundaryTest.kt)"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/weather/WeatherConsentCommitBoundaryTest.kt)" = c9d64419e7f033bba9ec0585873b5b38ad4ef315
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/WeatherRepository.kt)" = 5f16bf341fe74d7cf443f1a5e2c5807a4cba9fe6
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/WeatherStorage.kt)" = 71bc4a9457a4f96f3d8c04c1ecbebe05c1d82a66
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/WeatherReconnect.kt)" = d9bff4f7c4173b908da8ce4ef7b7b3e803a73e9a
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/WeatherModels.kt)" = 4d5cc91a343355ba1fa99924d93ec92f5f1c96c0
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/WeatherCachePolicy.kt)" = 0da364f83d8f56c714641f0c4469e31e1d04452f
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/weather/WeatherDataIntegrityTest.kt)" = fa5b5b57097ebd32fcf33313db8b6dde029e5f10
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/weather/WeatherOutlookTest.kt)" = cad88a9e79efd57ef9c4d1bd3f6738c3193a1bb7
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/weather/WeatherUncertainWriteTest.kt)" = 4f429cf98ef4a601bcaae2369de8566c54f0d99b
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-pr439-parent.index"
+          git read-tree HEAD
+          git update-index --force-remove .github/workflows/petro-weather-consent-commit-boundary-red.yml
+          git update-index --force-remove app/src/test/java/ru/dikora/app/data/weather/WeatherConsentCommitBoundaryTest.kt
+          test "$(git write-tree)" = "$(git rev-parse "$SOURCE^{tree}")"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-pr439-parent.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '%s\n' '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar' '658a02e1b10f5ef0e7fd2e8bd448eb071dd6a60e05e5bc457e16dedb8b5e71c5  gradle/verify-no-packaging.init.gradle' '7e950549af35ec53b15ab37f27ac51e8bf641e08c0c736a0e6d2640c9e83cff9  gradle/arena-tests.init.gradle' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-pr439-consent-red" >> "$GITHUB_ENV"
+      - name: Run exact two real local storage transaction tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+             -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+             -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+             -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+             :app:testDebugUnitTest --tests 'ru.dikora.app.data.weather.WeatherConsentCommitBoundaryTest')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/pr439-dry.txt" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/pr439-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*)[[:space:]]' "$RUNNER_TEMP/pr439-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/pr439-test.log" 2>&1 || rc=$?
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/pr439-test.rc"
+          echo "WEATHER_PR439_GRADLE_RC=$rc"
+          test "$rc" = 1
+      - name: Require only exact denied-but-written assertion and control
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PYCODE'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          cls='ru.dikora.app.data.weather.WeatherConsentCommitBoundaryTest'
+          red='revocationInsideStorageTransactionCannotPersistNewForecast'
+          green='unchangedConsentAllowsOtherwiseIdenticalNewForecast'
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert len(files)==1 and files[0].stat().st_size<=4_000_000
+          root=ET.parse(files[0]).getroot()
+          seen=set()
+          outcomes={}
+          for c in root.iter('testcase'):
+              name=c.get('name')
+              assert c.get('classname')==cls and name in (red,green) and name not in seen
+              seen.add(name)
+              assert not c.findall('skipped')
+              failures=c.findall('failure')+c.findall('error')
+              if name==green:
+                  assert not failures
+                  outcomes[name]='PASS'
+              else:
+                  assert len(failures)==1
+                  f=failures[0]
+                  assert f.tag=='failure' and f.get('type')=='java.lang.AssertionError'
+                  msg=f.get('message','')
+                  assert len(msg)<=400 and msg.removeprefix('java.lang.AssertionError: ')=='WEATHER_CONSENT_COMMIT_BOUNDARY_DENIED_BUT_PERSISTED'
+                  trace=f.text or ''
+                  assert 'Caused by:' not in trace and 'Suppressed:' not in trace
+                  assert re.search(r'(?m)^\s*at '+re.escape(cls)+r'\.exercise\(WeatherConsentCommitBoundaryTest\.kt:111\)',trace)
+                  outcomes[name]='EXPECTED_RED'
+          assert seen=={red,green}
+          lines=[l for t in root.iter('system-out') for l in (t.text or '').splitlines() if l.startswith('WEATHER_CONSENT_')]
+          expected=['WEATHER_CONSENT_BOUNDARY_CONTROL_OK provider=1 transaction=1 authorized=true persistedNew=true',
+                    'WEATHER_CONSENT_BOUNDARY_REVOKED provider=1 transaction=1 denied=true snapshotUnchanged=false bytesUnchanged=false reopenedOld=false']
+          assert sorted(lines)==sorted(expected)
+          rc=Path(os.environ['RUNNER_TEMP'])/'pr439-test.rc'
+          assert rc.is_file() and rc.stat().st_size<=8 and rc.read_text()=='1\n'
+          for name in sorted(outcomes):print('WEATHER_PR439_BOUNDARY',name,outcomes[name])
+          for m in expected:print(m)
+          print('WEATHER_PR439_CONSENT_RED_ACCEPTED exact2 control1 expected1; no production provider or integration claim')
+          PYCODE
