@@ -7130,5 +7130,17 @@
     "identityReviewed": true,
     "sha256": "260a4f4f429ebe6a788ee3c2c7cb07be5ac04ce375c3404fed87ae9586a54efb",
     "assetPath": "knowledge/photos/260a4f4f429ebe6a788ee3c2c7cb07be5ac04ce375c3404fed87ae9586a54efb.webp"
+  },
+  "plants-rushes": {
+    "author": "The original uploader was Meggar at English Wikipedia .",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Juncus_effuses.jpg",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Juncus_effuses.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "description": "Ситники. Juncus effusus. Файл Wikimedia «Juncus effuses.jpg».",
+    "transformations": "Длинная сторона до 1024 px, WebP, без EXIF и GPS.",
+    "identityReviewed": true,
+    "sha256": "69ef7d30f2761cda4af9012d367d75f302cc37fc8e9a85ac8b92402f9b688823",
+    "assetPath": "knowledge/photos/69ef7d30f2761cda4af9012d367d75f302cc37fc8e9a85ac8b92402f9b688823.webp"
   }
 }
