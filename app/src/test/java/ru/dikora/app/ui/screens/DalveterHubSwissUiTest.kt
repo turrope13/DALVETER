@@ -139,10 +139,10 @@ class DalveterHubSwissUiTest {
             println("HUB_SWISS_CONTROL_PASS route=$route scope=$scope")
             return
         }
-        val direction=if(route=="tools") abs(aBounds.width.value-bBounds.width.value)<=1f && abs(aBounds.height.value-bBounds.height.value)<=1f &&
+        val direction=if(route=="tools") abs((aBounds.right-aBounds.left).value-(bBounds.right-bBounds.left).value)<=1f && abs((aBounds.bottom-aBounds.top).value-(bBounds.bottom-bBounds.top).value)<=1f &&
             abs(aBounds.top.value-bBounds.top.value)<=1f && abs((bBounds.left-aBounds.right).value-8f)<=1f
-            else abs(aBounds.left.value-bBounds.left.value)<=1f && abs(aBounds.width.value-bBounds.width.value)<=1f &&
-                bBounds.width.value>=350f && aBounds.width.value>=350f
+            else abs(aBounds.left.value-bBounds.left.value)<=1f && abs((aBounds.right-aBounds.left).value-(bBounds.right-bBounds.left).value)<=1f &&
+                (bBounds.right-bBounds.left).value>=350f && (aBounds.right-aBounds.left).value>=350f
         val paint=samples.all{distance(it,swiss.panel.toArgb())<=6 && contrast(swiss.ink,Color(it))>=4.5f && contrast(swiss.mutedInk,Color(it))>=4.5f}
         val typography=headingProof.layoutInput.style.fontSize==31.sp && headingProof.layoutInput.style.fontWeight==FontWeight(780) &&
             firstTitle.layoutInput.style.fontSize==(if(route=="tools")15.sp else 16.sp)
