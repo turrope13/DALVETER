@@ -1543,7 +1543,7 @@ private fun KnowledgeSwissCategoryRow(section:KnowledgeBrowseSection,count:Int,s
                 shape=RectangleShape,maxEdge=384)
             Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(3.dp)) {
                 DalveterAssetIcon(categoryResource(section.categories.first()),contentDescription=null,modifier=Modifier.size(24.dp),tint=swiss.iconInk)
-                Text(section.title,style=MaterialTheme.typography.titleMedium.copy(fontSize=21.sp,lineHeight=26.sp,fontWeight=FontWeight(750)),color=swiss.ink)
+                Text(section.title,modifier=Modifier.fillMaxWidth(),style=MaterialTheme.typography.titleMedium.copy(fontSize=21.sp,lineHeight=26.sp,fontWeight=FontWeight(750)),color=swiss.ink)
                 Text(section.description,style=MaterialTheme.typography.bodySmall.copy(fontSize=12.sp,lineHeight=16.sp),color=swiss.mutedInk)
                 Text("$count материалов",style=MaterialTheme.typography.labelSmall,color=swiss.mutedInk)
                 if(path!=null)Text(caption,style=MaterialTheme.typography.labelSmall,color=swiss.mutedInk)

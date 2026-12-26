@@ -1,0 +1,231 @@
+name: DALVETER Swiss knowledge native category GREEN (no packages)
+on:
+  push:
+    branches: ['integration/petro-swiss-knowledge-red-20261226']
+    paths: ['.github/workflows/petro-swiss-knowledge-category-green.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-swiss-knowledge-red
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-swiss-knowledge-red-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '9f2e7660f9d9a1ada31e8a01bb3c7f2438d24acb' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[swiss-knowledge-category-green]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: 9f2e7660f9d9a1ada31e8a01bb3c7f2438d24acb
+      SOURCE_TREE: ec35cac54e4f528a7134a43aa2e8007daa387e67
+      EXPANDED_TREE: 831202126041c3f626b74071ca0ed4907f8172a6
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify source scope and existing wrapper
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD | LC_ALL=C sort)" = "$(printf 'A\t%s\nM\t%s\n' .github/workflows/petro-swiss-knowledge-category-green.yml app/src/main/java/ru/dikora/app/ui/screens/KnowledgeScreen.kt | LC_ALL=C sort)"
+          test "$(git rev-parse "$SOURCE":app/src/main/java/ru/dikora/app/ui/screens/KnowledgeScreen.kt)" = "c91f98ce872e671c947f70992559a603437d25c6"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/KnowledgeScreen.kt)" = "a4d4bef7ee20c71d2fb5e0c323cf4b2b00dbf82a"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/KnowledgeSwissCatalogueUiTest.kt)" = "87288e62e5dcd5a233d8c5ac3c8820721f399bb4"
+          test "$(git rev-parse HEAD:.github/workflows/petro-swiss-knowledge-category-diag.yml)" = "1c0f8030440a54bc999ecda8c51ccec0450b53e2"
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-expanded.index"
+          git read-tree HEAD
+          git update-index --force-remove ".github/workflows/petro-swiss-knowledge-category-green.yml"
+          git update-index --cacheinfo 100644,c91f98ce872e671c947f70992559a603437d25c6,app/src/main/java/ru/dikora/app/ui/screens/KnowledgeScreen.kt
+          test "$(git write-tree)" = "$SOURCE_TREE"
+           unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-expanded.index"
+          test -z "$(git status --porcelain)"
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-swiss-knowledge-red" >> "$GITHUB_ENV"
+          echo 'SWISS_KNOWLEDGE_GREEN_SCOPE_OK exact source, licensed asset and prior test closure'
+      - name: Bind exact accepted Swiss Knowledge RED metadata
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY2'
+          import os,json,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):return None
+          opener=urllib.request.build_opener(NoRedirect())
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/51974575828'
+          def get(suffix):
+              assert suffix in ('','/jobs?filter=latest&per_page=100')
+              url=base+suffix
+              req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with opener.open(req,timeout=30) as reply:
+                  assert reply.geturl()==url and reply.status==200
+                  data=reply.read(2000001);assert len(data)<=2000000
+                  return json.loads(data)
+          r=get('');j=get('/jobs?filter=latest&per_page=100')
+          assert r['id']==51974575828 and r['head_sha']=='9105540c96d81ed5c3efb8c6116cc0f0d34dcee2' and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='success'
+          assert r['head_branch']=='integration/petro-swiss-knowledge-red-20261226' and r['path'].split('@',1)[0]=='.github/workflows/petro-swiss-knowledge-red-retry.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0];assert job['id']==160696902088 and job['run_id']==51974575828 and job['head_sha']=='9105540c96d81ed5c3efb8c6116cc0f0d34dcee2' and job['name']=='verify' and job['status']=='completed' and job['conclusion']=='success'
+          steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+          for step in ('Checkout exact SHA without retained credentials','Verify source scope and existing wrapper','Run exact nine Swiss knowledge tests before UI donor','Require three missing design assertions and six real controls'):
+              assert steps.get(step)==('completed','success')
+          print('SWISS_KNOWLEDGE_PRIOR_RED_METADATA_OK independently verified strict3 intended and6 controls')
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/51976127680'
+          r=get('');j=get('/jobs?filter=latest&per_page=100')
+          assert r['id']==51976127680 and r['head_sha']=='18ae0d8d800dd943ad42b0726ba93c5ec6c07959' and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='failure'
+          assert r['head_branch']=='integration/petro-swiss-knowledge-red-20261226' and r['path'].split('@',1)[0]=='.github/workflows/petro-swiss-knowledge-green.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0];assert job['id']==160701784402 and job['run_id']==51976127680 and job['head_sha']=='18ae0d8d800dd943ad42b0726ba93c5ec6c07959' and job['name']=='verify' and job['status']=='completed' and job['conclusion']=='failure'
+          steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+          for step in ('Checkout exact SHA without retained credentials','Verify source scope and existing wrapper','Bind exact accepted Swiss Knowledge RED metadata'):
+              assert steps.get(step)==('completed','success')
+          assert steps.get('Run exact nine Swiss knowledge tests after UI donor')==('completed','failure')
+          assert steps.get('Require nine exact passing catalogue tests and twelve verified native illustrations')==('completed','failure')
+          print('SWISS_KNOWLEDGE_PRIOR_GREEN_FAILURE_METADATA_OK')
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/51977561168'
+          r=get('');j=get('/jobs?filter=latest&per_page=100')
+          assert r['id']==51977561168 and r['head_sha']=='34a65dfedd193ef0915aabb490026c1546613997' and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='failure'
+          assert r['head_branch']=='integration/petro-swiss-knowledge-red-20261226' and r['path'].split('@',1)[0]=='.github/workflows/petro-swiss-knowledge-diagnostic.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0];assert job['id']==160706313437 and job['run_id']==51977561168 and job['head_sha']=='34a65dfedd193ef0915aabb490026c1546613997' and job['name']=='verify' and job['status']=='completed' and job['conclusion']=='failure'
+          steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+          for step in ('Checkout exact SHA without retained credentials','Verify source scope and existing wrapper','Bind exact accepted Swiss Knowledge RED metadata'):
+              assert steps.get(step)==('completed','success')
+          assert steps.get('Run exact nine Swiss knowledge tests after UI donor')==('completed','failure')
+          assert steps.get('Require nine exact passing catalogue tests and twelve verified native illustrations')==('completed','failure')
+          print('SWISS_KNOWLEDGE_PRIOR_TITLE_OVERFLOW_DIAGNOSTIC_METADATA_OK')
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/51978803633'
+          r=get('');j=get('/jobs?filter=latest&per_page=100')
+          assert r['id']==51978803633 and r['head_sha']=='9b685f77059c009f8927e7f811276638ec92154f' and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='failure'
+          assert r['head_branch']=='integration/petro-swiss-knowledge-red-20261226' and r['path'].split('@',1)[0]=='.github/workflows/petro-swiss-knowledge-title-green.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0];assert job['id']==160710267572 and job['run_id']==51978803633 and job['head_sha']=='9b685f77059c009f8927e7f811276638ec92154f' and job['name']=='verify' and job['status']=='completed' and job['conclusion']=='failure'
+          steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+          for step in ('Checkout exact SHA without retained credentials','Verify source scope and existing wrapper','Bind exact accepted Swiss Knowledge RED metadata'):
+              assert steps.get(step)==('completed','success')
+          assert steps.get('Run exact nine Swiss knowledge tests after UI donor')==('completed','failure')
+          assert steps.get('Require nine exact passing catalogue tests and twelve verified native illustrations')==('completed','failure')
+          print('SWISS_KNOWLEDGE_PRIOR_TITLE_FIXED_CATEGORY_FAILURE_METADATA_OK')
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/51980135699'
+          r=get('');j=get('/jobs?filter=latest&per_page=100')
+          assert r['id']==51980135699 and r['head_sha']==os.environ['SOURCE'] and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='failure'
+          assert r['head_branch']=='integration/petro-swiss-knowledge-red-20261226' and r['path'].split('@',1)[0]=='.github/workflows/petro-swiss-knowledge-category-diag.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0];assert job['id']==160714457210 and job['run_id']==51980135699 and job['head_sha']==os.environ['SOURCE'] and job['name']=='verify' and job['status']=='completed' and job['conclusion']=='failure'
+          steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+          for step in ('Checkout exact SHA without retained credentials','Verify source scope and existing wrapper','Bind exact accepted Swiss Knowledge RED metadata'):
+              assert steps.get(step)==('completed','success')
+          assert steps.get('Run exact nine Swiss knowledge tests after UI donor')==('completed','failure')
+          assert steps.get('Require nine exact passing catalogue tests and twelve verified native illustrations')==('completed','failure')
+          print('SWISS_KNOWLEDGE_PRIOR_CATEGORY_OVERFLOW_DIAGNOSTIC_METADATA_OK')
+          PY2
+      - name: Run exact nine Swiss knowledge tests after UI donor
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain --continue
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest
+            --tests ru.dikora.app.ui.screens.KnowledgeSwissCatalogueUiTest)
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/swiss-knowledge-red-dry.txt" 2>&1 || exit 1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/swiss-knowledge-red-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/swiss-knowledge-red-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/swiss-knowledge-red.log" 2>&1 || rc=$?
+          echo "SWISS_KNOWLEDGE_GREEN_GRADLE_RC=$rc"
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/swiss-knowledge-green.rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/swiss-knowledge-red.log" | tail -20 || true
+          test "$rc" = 0
+      - name: Require nine exact passing catalogue tests and twelve verified native illustrations
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          test -z "${DALVETER_PREVIEW_DIR:-}"
+          python3 - <<'PY2'
+          from pathlib import Path
+          import os,re,xml.etree.ElementTree as ET
+          expected={'swissCanonicalCatalogueNativeIllustrations':'normal','swissCanonicalEffectsOffNativeIllustrations':'off','swissCanonicalZeroStrengthNativeIllustrations':'zero','swissLargeCatalogueControlsNoIllustration':'large','swissMediumCatalogueControlsNoIllustration':'medium','swissLandscapeCatalogueControlsNoIllustration':'landscape','v2SwissEffectsOffCatalogueControls':'v2-off','v2SwissZeroStrengthCatalogueControls':'v2-zero','legacyCatalogueRetainsRealControls':'legacy'}
+          cls='ru.dikora.app.ui.screens.KnowledgeSwissCatalogueUiTest'
+          rc=Path(os.environ['RUNNER_TEMP'])/'swiss-knowledge-green.rc';assert rc.is_file() and not rc.is_symlink() and rc.stat().st_size<=8
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'));assert len(files)==1
+          p=files[0];assert p.is_file() and not p.is_symlink() and p.stat().st_size<=16_000_000
+          root=ET.parse(p).getroot();seen=set();bad=0;ok=0
+          for t in root.iter('testcase'):
+              m=t.get('name');assert t.get('classname')==cls and m in expected and m not in seen;seen.add(m)
+              fs=t.findall('failure')+t.findall('error')
+              if fs or t.find('skipped') is not None:
+                  bad+=1;print('SWISS_KNOWLEDGE_GREEN_FAIL',m)
+                  for f in fs[:2]:
+                      typ=f.get('type','');print('SWISS_KNOWLEDGE_SAFE_TYPE',typ if typ in {'java.lang.AssertionError','java.lang.IllegalArgumentException','java.lang.IllegalStateException','androidx.compose.ui.test.ComposeTimeoutException'} else 'unclassified')
+                      for line in re.findall(r'KnowledgeSwissCatalogueUiTest\.kt:(\d{1,4})',f.text or '')[:4]:print('SWISS_KNOWLEDGE_SAFE_LINE',int(line))
+              else:ok+=1;print('SWISS_KNOWLEDGE_GREEN_PASS',m)
+          out='\n'.join(x.text or '' for x in root.iter('system-out')).splitlines()
+          diag=re.compile(r'KNOWLEDGE_SWISS_DIAG scope=(normal|off|zero) width100=(-?[0-9]{1,6}) height100=(-?[0-9]{1,6}) font100=(-?[0-9]{1,6}) weight=(-?[0-9]{1,4}) lines=(-?[0-9]{1,4}) end=(-?[0-9]{1,4}) overflowW=(true|false) overflowH=(true|false) distance1=([0-9]{1,3}) distance2=([0-9]{1,3}) contrast1000a=([0-9]{1,6}) contrast1000b=([0-9]{1,6}) geometry=(true|false) typography=(true|false) paint=(true|false) search=(true|false)')
+          measurements={}
+          for line in out:
+              if not line.startswith('KNOWLEDGE_SWISS_DIAG '):continue
+              match=diag.fullmatch(line);assert match and match[1] not in measurements
+              measurements[match[1]]=match.group(0);print(match.group(0))
+          assert set(measurements)=={'normal','off','zero'}
+          category=re.compile(r'KNOWLEDGE_SWISS_CATEGORY_DIAG scope=(normal|off|zero) section=(PLANTS_FUNGI|FUNGI|FISHES|MAMMALS) width=([0-9]{1,6}) height=([0-9]{1,6}) maxWidth=([0-9]{1,10}) maxHeight=([0-9]{1,10}) maxLine100=(-?[0-9]{1,8}) lines=([0-9]{1,4}) end=([0-9]{1,4}) expected=([0-9]{1,4}) overflowW=(true|false) overflowH=(true|false)')
+          native=re.compile(r'KNOWLEDGE_SWISS_NATIVE_ILLUSTRATION_OK scope=(normal|off|zero) section=(PLANTS_FUNGI|FUNGI|FISHES|MAMMALS)')
+          categories=set();photos=set()
+          for line in out:
+              if line.startswith('KNOWLEDGE_SWISS_CATEGORY_DIAG '):
+                  m=category.fullmatch(line);assert m and m.group(1,2) not in categories
+                  categories.add(m.group(1,2));print(m.group(0))
+              elif line.startswith('KNOWLEDGE_SWISS_NATIVE_ILLUSTRATION_OK '):
+                  m=native.fullmatch(line);assert m and m.group(1,2) not in photos
+                  photos.add(m.group(1,2));print(m.group(0))
+          assert {scope for scope,_ in categories}=={'normal','off','zero'} and photos<=categories
+          assert seen==set(expected) and ok==9 and bad==0 and rc.read_text().strip()=='0'
+          assert len(categories)==len(photos)==12
+          out='\n'.join(x.text or '' for x in root.iter('system-out')).splitlines()
+          rows=[l for l in out if l.startswith('KNOWLEDGE_SWISS_') and not l.startswith(('KNOWLEDGE_SWISS_DIAG ','KNOWLEDGE_SWISS_CATEGORY_DIAG '))]
+          want=[]
+          for scope in expected.values():
+              want.append('KNOWLEDGE_SWISS_CONTROLS_OK scope='+scope)
+              if scope in ('normal','off','zero'):
+                  want.extend('KNOWLEDGE_SWISS_NATIVE_ILLUSTRATION_OK scope='+scope+' section='+k for k in ('PLANTS_FUNGI','FUNGI','FISHES','MAMMALS'))
+                  want.append('KNOWLEDGE_SWISS_NATIVE_PASS scope='+scope)
+              else:want.append('KNOWLEDGE_SWISS_CONTROL_PASS scope='+scope)
+          assert len(rows)==len(want)==30 and set(rows)==set(want)
+          for line in rows:
+              if not line.startswith('KNOWLEDGE_SWISS_NATIVE_ILLUSTRATION_OK '):print(line)
+          print('SWISS_KNOWLEDGE_GREEN_TESTS executed=9 passed=9 failed=0 skipped=0 actualIllustrations=12 controls=6')
+          PY2
