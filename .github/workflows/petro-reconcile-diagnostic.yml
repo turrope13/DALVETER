@@ -1,0 +1,122 @@
+name: DALVETER rev54 targeted regression diagnostics
+on:
+  push:
+    branches: ['integration/petro-reconcile-20261226']
+    paths: ['.github/workflows/petro-reconcile-diagnostic.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-reconcile-diagnostic
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-reconcile-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'e77ee01302b244c1c781de5d90a0492bbfba0b92' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[reconcile-diagnostic-rev54]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: e77ee01302b244c1c781de5d90a0492bbfba0b92
+      SOURCE_TREE: 743f8b5299ca9c6ddfbe4af416498fbbc542ee3f
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify reviewed parent and toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-only "$SOURCE" HEAD)" = '.github/workflows/petro-reconcile-diagnostic.yml'
+          test -z "$(git status --porcelain)"
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-reconcile-diagnostic" >> "$GITHUB_ENV"
+          echo 'RECONCILE_SCOPE_OK exact source + one workflow'
+      - name: Run exact failed tests and light control, no native or packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle
+            :app:testDebugUnitTest
+            --tests 'ru.dikora.app.ui.DalveterRedesignCaptureTest.darkThemeHubs'
+            --tests 'ru.dikora.app.ui.DalveterRedesignCaptureTest.lightThemeHubs'
+            --tests 'ru.dikora.app.ui.PlannerChecklistCreationRestoreUiTest.unsavedChecklistTaskReturnsAfterSavedStateRestoreWithoutDuplicates')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/reconcile-dry.txt" 2>&1 || { echo "DIAG_DRY_RUN_FAILED"; exit 1; }
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/reconcile-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/reconcile-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/reconcile-test.log" 2>&1 || rc=$?
+          echo "RECONCILE_GRADLE_RC=$rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/reconcile-test.log" | tail -20 || true
+          exit "$rc"
+      - name: Verify exact test evidence with bounded synthetic failure locations
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PYCODE'
+          import re,sys,xml.etree.ElementTree as ET
+          from pathlib import Path
+          cls='ru.dikora.app.ui.DalveterRedesignCaptureTest'
+          expected={(cls,'darkThemeHubs'),(cls,'lightThemeHubs'),('ru.dikora.app.ui.PlannerChecklistCreationRestoreUiTest','unsavedChecklistTaskReturnsAfterSavedStateRestoreWithoutDuplicates')}
+          seen=set(); failures=skips=0
+          for p in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              assert p.stat().st_size <= 4_000_000
+              for c in ET.parse(p).getroot().iter('testcase'):
+                  key=(c.get('classname'),c.get('name'))
+                  assert key in expected and key not in seen, 'unexpected or duplicate test: '+str(key)
+                  seen.add(key)
+                  f=c.find('failure')
+                  if f is None: f=c.find('error')
+                  if f is not None:
+                      failures+=1
+                      msg=(f.get('message') or '')+' '+(f.text or '')
+                      # Allowlisted classification and application-owned Kotlin frame only.
+                      categories=[label for magic,label in (
+                          ('assertIsDisplayed','display'),('assertIsSelected','selected'),
+                          ('assertIsNotEnabled','disabled'),('assertIsEnabled','enabled'),
+                          ('assertTextContains','text'),('assertHasClickAction','click-action'),
+                          ('assertExists','exists'),('assertEquals','equals'),
+                          ('AssertionError','assertion'),('ComposeTimeoutException','timeout'),
+                          ('waitUntil','wait'),('performClick','click'),
+                          ('Expecting','expectation'),('multiple nodes','multiple-nodes'),
+                          ('No nodes','no-nodes')) if magic.lower() in msg.lower()]
+                      typ=f.get('type','unknown')
+                      if not re.fullmatch(r'[A-Za-z0-9_.$]+',typ): typ='unknown'
+                      print('DIAG_FAIL',key,typ,','.join(categories))
+                      frames=re.findall(r'(?m)^\s*at (ru\.dikora\.app\.ui\.[A-Za-z0-9_$.]+\([A-Za-z0-9_]+\.kt:[0-9]+\))',f.text or '')
+                      for frame in frames[:6]: print('DIAG_FRAME',frame)
+                  if c.find('skipped') is not None: skips+=1
+          print(f'DIAG_TESTS executed={len(seen)} expected={len(expected)} failed={failures} skipped={skips}')
+          for key in sorted(expected-seen): print('DIAG_MISSING',key)
+          sys.exit(0 if seen==expected and failures==0 and skips==0 else 1)
+          PYCODE
