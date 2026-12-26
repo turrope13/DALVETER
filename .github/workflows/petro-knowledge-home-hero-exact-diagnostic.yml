@@ -1,0 +1,178 @@
+name: DALVETER Knowledge unchanged hero class diagnostic (no packages)
+on:
+  push:
+    branches: ['integration/petro-knowledge-home-hero-exact-diagnostic-20261226']
+    paths: ['.github/workflows/petro-knowledge-home-hero-exact-diagnostic.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-knowledge-home-hero-exact-diagnostic
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-knowledge-home-hero-exact-diagnostic-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'cfdcfcbefe503855f5432801b906a76dc0a58986' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[knowledge-home-hero-exact-diagnostic]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: cfdcfcbefe503855f5432801b906a76dc0a58986
+      SOURCE_TREE: df2b466d20e35ebd36fb85d0e54884f526ee9461
+      EXPANDED_TREE: df2b466d20e35ebd36fb85d0e54884f526ee9461
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 10
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify source scope and existing wrapper
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' .github/workflows/petro-knowledge-home-hero-exact-diagnostic.yml)"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/AppearanceScreen.kt)" = 'ae5c5079d6085f122448c8444d88ab28d3466266'
+          test "$(git diff --name-only 0f63b21adb07accfe33b96507d8803c569a7bd95 32490fee48f3896394596699cd169775e2ce8165 | LC_ALL=C sort)" = "$(printf '%s\n' app/src/main/java/ru/dikora/app/ui/screens/AppearanceScreen.kt app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt app/src/main/java/ru/dikora/app/ui/screens/HomeDashboardComponents.kt app/src/main/java/ru/dikora/app/ui/screens/HomeSwissPresentation.kt app/src/main/java/ru/dikora/app/ui/screens/Screens.kt app/src/main/java/ru/dikora/app/ui/screens/SwissHomeMasthead.kt app/src/main/java/ru/dikora/app/ui/theme/DikoraDesignSystem.kt app/src/test/java/ru/dikora/app/ui/DalveterSwissAppearanceUiTest.kt app/src/test/java/ru/dikora/app/ui/HomeSwissPresentationUiTest.kt app/src/test/java/ru/dikora/app/ui/SwissBottomDockUiTest.kt app/src/test/java/ru/dikora/app/ui/SwissHomeMastheadUiTest.kt app/src/test/java/ru/dikora/app/ui/screens/DalveterHubSwissUiTest.kt | LC_ALL=C sort)"
+          test "$(git diff --name-only 65fe211733368d178229bb32d95099edad4d4b2c 0f63b21adb07accfe33b96507d8803c569a7bd95 | LC_ALL=C sort)" = "$(printf '%s\n' .github/workflows/petro-swiss-theme-green.yml app/src/main/assets/images/dalveter/swiss/community_hikers.webp app/src/main/assets/images/dalveter/swiss/manifest.json app/src/main/assets/images/dalveter/swiss/weather_panorama.webp app/src/main/java/ru/dikora/app/data/appearance/AppearanceSettings.kt app/src/main/java/ru/dikora/app/ui/screens/AppearanceScreen.kt app/src/main/java/ru/dikora/app/ui/theme/DalveterSwissPresentation.kt app/src/main/java/ru/dikora/app/ui/theme/DikoraTheme.kt app/src/test/java/ru/dikora/app/data/appearance/AppearanceCodecTest.kt app/src/test/java/ru/dikora/app/data/appearance/SwissAppearanceCodecTest.kt app/src/test/java/ru/dikora/app/ui/theme/DalveterSwissPhotoAssetTest.kt app/src/test/java/ru/dikora/app/ui/theme/DalveterSwissPresentationTest.kt | LC_ALL=C sort)"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/HomeDashboardComponents.kt)" = '01a64730ad53b996cf7f4d4804e3a0f9111394b7'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/HomeSwissPresentation.kt)" = '2a234129b3ed0d8c9dd048c9772ac7fad047bdd4'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/Screens.kt)" = '2e5d804f4f44a704af487d53b0653875a4c19535'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/SwissHomeMasthead.kt)" = '5e926b1e45976089f9ce075b286f9ab0fedd9926'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DikoraDesignSystem.kt)" = '2ffef5a3f40ddf41d1b2b525a693f85f1ee3dc72'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/HomeSwissPresentationUiTest.kt)" = '16cf91fa55475dee0db70be6e2a9be5c033126d8'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissBottomDockUiTest.kt)" = '33aca58b0c5ace7af358a9192722dd6bd9b6c57e'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissHomeMastheadUiTest.kt)" = '10822da0b183e26468f330e139dde11c428553bb'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/AppearanceScreen.kt)" = 'ae5c5079d6085f122448c8444d88ab28d3466266'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/DalveterSwissAppearanceUiTest.kt)" = 'c75ac022fb688f53c69b14d0cd15d0618d26b04f'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt)" = '7611ba6c5d0796ffe8659a532f9dde6d2fe5faf6'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/DalveterHubSwissUiTest.kt)" = '4c5f9f7f9211549d4fbd317ef7e585eceba6ab16'
+          test "$(git diff --name-only 32490fee48f3896394596699cd169775e2ce8165 c3d39ef8846e5d4256906600c1e30e6fffaaff53 | LC_ALL=C sort)" = "$(printf '%s\n' app/src/main/java/ru/dikora/app/DikoraApp.kt app/src/main/java/ru/dikora/app/data/appearance/AppearancePreferences.kt app/src/main/java/ru/dikora/app/ui/screens/HomeDashboardComponents.kt app/src/main/java/ru/dikora/app/ui/screens/HomeSwissPresentation.kt app/src/main/java/ru/dikora/app/ui/screens/SafetyScreen.kt app/src/main/java/ru/dikora/app/ui/screens/SwissSafetyHeader.kt app/src/main/java/ru/dikora/app/ui/screens/WeatherScreen.kt app/src/main/java/ru/dikora/app/ui/screens/WeatherSwissEditorial.kt app/src/main/java/ru/dikora/app/ui/screens/WeatherV2ForecastDecoration.kt app/src/test/java/ru/dikora/app/data/appearance/SwissFreshAppearanceStoreTest.kt app/src/test/java/ru/dikora/app/ui/SwissFreshDefaultRootUiTest.kt app/src/test/java/ru/dikora/app/ui/SwissHomeFirstViewportUiTest.kt app/src/test/java/ru/dikora/app/ui/SwissSafetyPresentationUiTest.kt app/src/test/java/ru/dikora/app/ui/screens/WeatherSwissEditorialUiTest.kt | LC_ALL=C sort)"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/HomeDashboardComponents.kt)" = '01a64730ad53b996cf7f4d4804e3a0f9111394b7'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/HomeSwissPresentation.kt)" = '2a234129b3ed0d8c9dd048c9772ac7fad047bdd4'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissHomeFirstViewportUiTest.kt)" = '86d5625cd2df5601b355c1cb5f58d6731bccee7e'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/WeatherScreen.kt)" = '94c7242643a7567f5c20a11aefde270845452379'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/WeatherSwissEditorial.kt)" = 'ceec8e2a0864b0b64f46f75e5d085c893aadb1db'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/WeatherV2ForecastDecoration.kt)" = 'a6e185ac3aa1e68340d40c1bd2c322e22553a89e'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/WeatherSwissEditorialUiTest.kt)" = '1cd50cbfa2d7ea0e2dbc122b6f71a893c89b7953'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/SafetyScreen.kt)" = 'd2e7964d8ce33e1dd1ea4473034872ce6e463adb'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/SwissSafetyHeader.kt)" = '8178304d3bfd6a802ad2e1d2448b4af3b137a7b0'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissSafetyPresentationUiTest.kt)" = 'd30f61ceaa01b208285465b416222646791e30f0'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/DikoraApp.kt)" = 'ed923d8a40be782bf6d6247f63b3b0563e18313f'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/appearance/AppearancePreferences.kt)" = '5c63aef509c85d61df36f7975d51932c6f24a5fb'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/appearance/SwissFreshAppearanceStoreTest.kt)" = '28459d30903c8c6b37a40b90e78c118dc3100b66'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissFreshDefaultRootUiTest.kt)" = '4d2e1bb41cf9e874c63f55b6222ce4f469600fee'
+          test "$(git diff --name-only c3d39ef8846e5d4256906600c1e30e6fffaaff53 "$SOURCE" | LC_ALL=C sort)" = "$(printf '%s\n' app/src/main/java/ru/dikora/app/ui/screens/HomeSwissPresentation.kt app/src/main/java/ru/dikora/app/ui/screens/Screens.kt app/src/main/java/ru/dikora/app/ui/screens/SwissHomeMasthead.kt app/src/main/java/ru/dikora/app/ui/theme/DikoraDesignSystem.kt app/src/test/java/ru/dikora/app/ui/HomeExpressiveBadgeUiTest.kt app/src/test/java/ru/dikora/app/ui/HomeSymmetricCardGeometryTest.kt app/src/test/java/ru/dikora/app/ui/HomeThreeBlocksUiTest.kt app/src/test/java/ru/dikora/app/ui/SwissFreshDefaultRootUiTest.kt app/src/test/java/ru/dikora/app/ui/SwissHomeReferenceGeometryUiTest.kt | LC_ALL=C sort)"
+          test "$(git diff --name-only 4ae7f969c70f05422e44a6679457f2b75f6ba9ad "$SOURCE")" = app/src/main/java/ru/dikora/app/ui/screens/Screens.kt
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/HomeExpressiveBadgeUiTest.kt)" = '342e3780c2144e6cf81e5ee1b5d504b7d6b552a7'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/HomeSymmetricCardGeometryTest.kt)" = 'f382b01a582771834e38f5a4440a2aaf4e81f495'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/HomeThreeBlocksUiTest.kt)" = '9ee365f465c11b6aa8beda7c194cda44efba5443'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissHomeReferenceGeometryUiTest.kt)" = 'cf1f5bee7e998d09da7edc189cee8955b26b23c1'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/KnowledgeHomeStyleHeroUiTest.kt)" = 'c5fa57ce024207cf55146f035916ced2ddf1c584'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/KnowledgeScreen.kt)" = 'c96f8c9063659c6fe473b1d50031e1f154f1c986'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DalveterSwissPresentation.kt)" = '010eb92c1f50832ec2ecf1e745c61700009f8835'
+          # Exclude only the new gate; all remaining app/source/assets/tests must equal the exact reviewed tree.
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-expanded.index"
+          git read-tree HEAD
+          git update-index --force-remove .github/workflows/petro-knowledge-home-hero-exact-diagnostic.yml
+          test "$(git write-tree)" = "$EXPANDED_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-expanded.index"
+          test -z "$(git status --porcelain)"
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-knowledge-home-hero-exact-diagnostic" >> "$GITHUB_ENV"
+          echo 'V2_UNIFIED_SCOPE_OK exact unified source tree and own workflow only; no map/data changes'
+      - name: Run all six unchanged Knowledge home hero tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain --continue
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest
+            --tests ru.dikora.app.ui.screens.KnowledgeHomeStyleHeroUiTest)
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/knowledge-home-hero-dry.txt" 2>&1 || exit 1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/knowledge-home-hero-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/knowledge-home-hero-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/knowledge-home-hero.log" 2>&1 || rc=$?
+          echo "KNOWLEDGE_HERO_DIAG_GRADLE_RC=$rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/knowledge-home-hero.log" | tail -20 || true
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/knowledge-home-hero.rc"
+          test "$rc" = 0 || test "$rc" = 1
+      - name: Report only exact unchanged Knowledge hero outcomes and safe failure evidence
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PY2'
+          import os,re,json,hashlib
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          cls='ru.dikora.app.ui.screens.KnowledgeHomeStyleHeroUiTest'
+          expected={'taigaHeroUsesHomePhysicalCardGrammar':('taiga',1),'marbleHeroUsesHomePhysicalCardGrammar':('marble',1),
+                    'legacyCatalogueRetainsExistingHeroAndAction':('legacy',0),'v2GlassOffRetainsExistingHeroAndAction':('off',0),
+                    'v2ZeroIntensityRetainsExistingHeroAndAction':('zero',0),'enlargedV2RetainsCompleteCatalogueAndIdentifier':('large',0)}
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert len(files)==1 and files[0].name=='TEST-'+cls+'.xml' and files[0].is_file() and not files[0].is_symlink() and 0<files[0].stat().st_size<=16_000_000
+          root=ET.parse(files[0]).getroot()
+          assert root.tag=='testsuite' and root.get('name')==cls and root.get('tests')=='6'
+          suite=[l for n in root.findall('system-out') for l in (n.text or '').splitlines() if l.startswith('KNOWLEDGE_HOME_HERO_')]
+          case=[l for t in root.iter('testcase') for n in t.findall('system-out') for l in (n.text or '').splitlines() if l.startswith('KNOWLEDGE_HOME_HERO_')]
+          assert not(suite and case) or sorted(suite)==sorted(case)
+          out=suite if suite else case
+          seen=set();passed=failed=skipped=0
+          for t in root.iter('testcase'):
+              m=t.get('name')
+              assert t.get('classname')==cls and m in expected and m not in seen;seen.add(m)
+              scope,positive=expected[m]
+              controls=out.count(f'KNOWLEDGE_HOME_HERO_CONTROLS_OK scope={scope} expected={positive}')
+              end=out.count(f'KNOWLEDGE_HOME_HERO_PASS scope={scope} expected={positive}')
+              geo=out.count(f'KNOWLEDGE_HOME_HERO_NATIVE_GEOMETRY_OK scope={scope}')
+              assert all(x<=1 for x in (controls,end,geo))
+              fs=t.findall('failure')+t.findall('error');ss=t.findall('skipped')
+              assert len(fs)+len(ss)<=1
+              print('KNOWLEDGE_HERO_DIAG_CASE',m,'failure',len(fs),'skip',len(ss),'controls',controls,'geometry',geo,'end',end)
+              if fs:
+                  failed+=1
+                  f=fs[0];vt=f.get('type','')
+                  typ=vt if re.fullmatch(r'[A-Za-z0-9_$.]{1,160}',vt) else 'OTHER'
+                  trace=f.text or '';msg=f.get('message','')
+                  categories={'AppNotIdle':'app_not_idle','ComposeNotIdle':'compose_not_idle','NoMatchingRoot':'no_matching_root','NoMatchingView':'no_matching_view','NoComposeViews':'no_compose_views','setContent':'set_content','waitUntil':'wait_until','fetchSemanticsNodes':'semantics','Robolectric':'robolectric','NullPointerException':'null_pointer','IllegalStateException':'illegal_state','IllegalArgumentException':'illegal_argument','TimeoutException':'timeout','AssertionError':'assertion','Suppressed:':'suppressed','Caused by:':'caused_by'}
+                  print('KNOWLEDGE_HERO_DIAG_TYPE',m,typ,'categories',','.join(sorted({v for k,v in categories.items() if k in trace+msg})) or 'unclassified')
+                  for n in list(dict.fromkeys(re.findall(r'\(KnowledgeHomeStyleHeroUiTest\.kt:(\d{1,5})\)',trace)))[:8]:print('KNOWLEDGE_HERO_DIAG_FRAME',m,int(n))
+                  for n in re.findall(r'(?m)^\s*(?:Caused by|Suppressed):\s*([A-Za-z_][\w.$]{0,159})(?=[:\s]|$)',trace)[:4]:print('KNOWLEDGE_HERO_DIAG_NESTED_TYPE',m,n)
+              elif ss:
+                  skipped+=1
+              else:
+                  assert controls==end==1 and geo==positive
+                  passed+=1
+          assert seen==set(expected)
+          digest=hashlib.sha256(json.dumps(sorted((cls,m) for m in seen),separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
+          assert digest=='4a306dda22e46341ad59fb805197deaa48229cfdee71d23bd4373087fdfc46d1'
+          print('KNOWLEDGE_HERO_DIAG_COUNTS',passed,failed,skipped,'identity',digest)
+          rc=(Path(os.environ['RUNNER_TEMP'])/'knowledge-home-hero.rc').read_text().strip()
+          assert passed==6 and failed==skipped==0 and rc=='0' and all(root.get(k)=='0' for k in ('failures','errors','skipped'))
+          print('KNOWLEDGE_HERO_DIAGNOSTIC_PASS exact6 unchanged tests; full acceptance still pending')
+          PY2
