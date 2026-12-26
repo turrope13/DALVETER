@@ -410,7 +410,8 @@ private fun SwissHubLayout(
                             if (row.size == 1) SwissHubActionRow(row.single(), "dalveter-hub-section-$sectionIndex-action-$base",
                                 Modifier.fillMaxWidth(), row.single() === primaryAction, horizontal, textWidthPx,
                                 peerTitleHeightPx, itemStyle, bodyStyle.copy(fontSize=11.sp,lineHeight=15.sp), swiss, pageWidth.value, font,
-                                if (header == HubV2Header.OUTING) 66.dp else if (header == HubV2Header.MORE) 61.dp else 119.dp)
+                                if (header == HubV2Header.OUTING || (header == HubV2Header.TOOLS && horizontal)) 66.dp
+                                else if (header == HubV2Header.MORE) 61.dp else 119.dp)
                             else Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min),
                                 horizontalArrangement = Arrangement.spacedBy(gap)) {
                                 row.forEachIndexed { index, action ->
