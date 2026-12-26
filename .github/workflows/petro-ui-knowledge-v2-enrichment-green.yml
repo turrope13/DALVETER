@@ -1,0 +1,306 @@
+name: DALVETER UI Knowledge V2 decoration GREEN
+on:
+  push:
+    branches: ['integration/petro-ui-knowledge-v2-enrichment-20261226']
+    paths: ['.github/workflows/petro-ui-knowledge-v2-enrichment-green.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-ui-knowledge-v2-enrichment-green
+  cancel-in-progress: false
+jobs:
+  verify:
+    # DISABLED: requires actual exact RED and independent final review.
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-ui-knowledge-v2-enrichment-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '2ff8d607c5b67b33aa16f61c5681d3d992b16290' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[ui-knowledge-v2-enrichment-green]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: 2ff8d607c5b67b33aa16f61c5681d3d992b16290
+      SOURCE_TREE: 1f6e4a9a5bf9135fcc474da4de4a2a2acaf13052
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact RED parent and only Knowledge rendering change
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD | LC_ALL=C sort)" = "$(printf 'A\t%s\nM\t%s\n' '.github/workflows/petro-ui-knowledge-v2-enrichment-green.yml' 'app/src/main/java/ru/dikora/app/ui/screens/KnowledgeCollectionsAndReader.kt')"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/KnowledgeV2PresentationUiTest.kt)" = 'e32bf7112b3368eac2c81495b24f328b37a3e16d'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/KnowledgeCollectionsAndReader.kt)" = 'cfa57ca11c428e79157e5b917b49537152d15785'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DalveterV2Presentation.kt)" = '3165257ba81548840a91f63362500e9aebfa1f7e'
+          test "$(git rev-parse HEAD:app/src/main/assets/knowledge/catalog-v1.json)" = '907b429a92f0935c759f4781c43ccba235065b7d'
+          test "$(git rev-parse HEAD:app/src/main/assets/knowledge/photo-credits.json)" = 'e02bcb741b42de0bfcd0a951dae9a8a9c895778a'
+          test "$(git rev-parse HEAD:app/src/main/assets/knowledge/photos/efd8f6f221523b6c6a20aecbffcf941fe1b9405d4f745cd1f4370f203e7a0f03.webp)" = 'e5bc3cc173b15205a6e26461a170f8bd99ad847e'
+          printf '%s\n' 'f90ecc371fbc63c6f656f3591a9d79e6bf02ecd789600ef53ab4319054a246f8  app/src/test/java/ru/dikora/app/ui/screens/KnowledgeV2PresentationUiTest.kt' '557017e11928e5e439ded0dae954d7911493a5649c5b584b820e60269985183a  app/src/main/assets/knowledge/catalog-v1.json' 'e26c990207ce307c255223293bac3c11ded419a96df32f63df5d0e2176c146b7  app/src/main/assets/knowledge/photo-credits.json' 'efd8f6f221523b6c6a20aecbffcf941fe1b9405d4f745cd1f4370f203e7a0f03  app/src/main/assets/knowledge/photos/efd8f6f221523b6c6a20aecbffcf941fe1b9405d4f745cd1f4370f203e7a0f03.webp' | sha256sum --check
+          python3 - <<'PYASSET'
+          import json,struct
+          from pathlib import Path
+          base=Path('app/src/main/assets')
+          articles=json.loads((base/'knowledge/catalog-v1.json').read_text())['articles']
+          rows={a['id']:a for a in articles}
+          credits=json.loads((base/'knowledge/photo-credits.json').read_text())
+          p='knowledge/photos/efd8f6f221523b6c6a20aecbffcf941fe1b9405d4f745cd1f4370f203e7a0f03.webp'
+          assert rows['fish-roach']['imageAssetPath']==p and rows['fish-roach']['isArchived'] is False
+          assert rows['mammal-radde-hamster'].get('imageAssetPath') is None and rows['mammal-radde-hamster']['isArchived'] is False
+          assert 'mammal-radde-hamster' not in credits
+          c=credits['fish-roach']
+          assert c['assetPath']==p and c['sourceUrl']=='https://commons.wikimedia.org/?curid=181528'
+          assert c['identityReviewed'] is True and c['license']=='CC-BY-SA-3.0' and c['author']
+          raw=(base/p).read_bytes()
+          assert len(raw)==142340 and raw[:4]==b'RIFF' and raw[8:12]==b'WEBP'
+          assert int.from_bytes(raw[4:8],'little')+8==len(raw)
+          # Known single VP8 raster chunk, not EXIF/GPS, XMP, text, or private metadata.
+          n=int.from_bytes(raw[16:20],'little')
+          assert raw[12:16]==b'VP8 ' and 20+n+n%2==len(raw)
+          print('KNOWLEDGE_V2_SHIPPED_CREDIT_ASSET_OK')
+          PYASSET
+          test "$(git rev-parse "$SOURCE:app/src/main/java/ru/dikora/app/ui/screens/KnowledgeCollectionsAndReader.kt")" = '74ec6b167a778535298d4baec53002015ffdb6b2'
+          test "$(git rev-parse HEAD:.github/workflows/petro-ui-knowledge-v2-enrichment-red.yml)" = '246038939220cff8aa021c38656dc3326be6aebf'
+          printf '%s\n' '4ada9e08c1abd283022eb77725f5450beedec1c1d64c18f6b8305e248bec6ff4  app/src/main/java/ru/dikora/app/ui/screens/KnowledgeCollectionsAndReader.kt' | sha256sum --check
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/KnowledgeCatalogueExpressiveUiTest.kt)" = '0a436b32ed93c1adb1084fd966e91c66c00bc4ec'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/KnowledgeReaderTrailScrollUiTest.kt)" = '51365c198a5f00c938500fd58d817939b49f2544'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/KnowledgePhotoViewportTest.kt)" = '48ec8b354fe2974933677458d121b1cea62a5410'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/KnowledgeCollectionPresentationTest.kt)" = '5edc8ec5be7d131815a72ba6d36e9c6be9c022b9'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/knowledge/KnowledgePhotoMetadataTest.kt)" = 'c33c71fb5850a84bb6813b0b5dbd983e4f545cb9'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/theme/DalveterV2PresentationTest.kt)" = '18d430c32d223d5ca4d2e45e70a2fc6d40a52ebf'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/theme/DalveterV2PresentationUiTest.kt)" = 'a855259d387805d68fd1697ad78c585c7db7e3af'
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '%s\n' '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar' '658a02e1b10f5ef0e7fd2e8bd448eb071dd6a60e05e5bc457e16dedb8b5e71c5  gradle/verify-no-packaging.init.gradle' '7e950549af35ec53b15ab37f27ac51e8bf641e08c0c736a0e6d2640c9e83cff9  gradle/arena-tests.init.gradle' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-ui-knowledge-v2-enrichment-green" >> "$GITHUB_ENV"
+          echo 'KNOWLEDGE_V2_GREEN_SCOPE_OK exact RED, unchanged assertions, retained shared source and tests'
+      - name: Require exact approved RED and shared helper CI metadata
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYCODE'
+          import json,os,urllib.request
+          receipts=[
+              (51953142904,160629315761,'2ff8d607c5b67b33aa16f61c5681d3d992b16290',
+               'integration/petro-ui-knowledge-v2-enrichment-20261226','.github/workflows/petro-ui-knowledge-v2-enrichment-red.yml',
+               ('Verify exact expanded parent, unchanged production and test-only scope','Run exact eleven Knowledge V2 decoration checks without native AI or packages',
+                'Diagnose all eleven exact tests and reject any unproven control')),
+              (51950324388,160620555125,'77cc82c4457dbf3b581f3a1b0d1801d8085e6502',
+               'integration/petro-v2-presentation-20261226','.github/workflows/petro-v2-presentation-verify.yml',
+               ('Verify exact new helper and test scope and existing wrapper','Run exact three shared primitive tests without native AI or packaging',
+                'Require only exact three new primitive tests pass')),
+          ]
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+          opener=urllib.request.build_opener(NoRedirect())
+          def get(path):
+              # Exact fixed public-repo metadata endpoints only. No redirect may
+              # forward the short-lived read-only Authorization header.
+              import re
+              assert re.fullmatch(r'[0-9]+(?:/jobs\?filter=latest&per_page=100)?',path)
+              url='https://api.github.com/repos/turrope13/DALVETER/actions/runs/'+path
+              req=urllib.request.Request(url,
+                  headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with opener.open(req,timeout=30) as resp:
+                  assert resp.geturl()==url and resp.status==200
+                  data=resp.read(2_000_001)
+                  assert len(data)<=2_000_000
+                  return json.loads(data)
+          for run,job,head,branch,path,steps in receipts:
+              r=get(str(run));j=get(str(run)+'/jobs?filter=latest&per_page=100')
+              assert r['id']==run and r['head_sha']==head and r['head_branch']==branch and r['path'].split('@',1)[0]==path
+              assert r['status']=='completed' and r['conclusion']=='success' and r['run_attempt']==1
+              assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['event']=='push'
+              assert r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+              assert j['total_count']==1 and len(j['jobs'])==1
+              actual=j['jobs'][0]
+              assert actual['id']==job and actual['run_id']==run and actual['head_sha']==head and actual['name']=='verify'
+              assert actual['status']=='completed' and actual['conclusion']=='success'
+              seen={s['name']:(s['status'],s['conclusion']) for s in actual['steps']}
+              for step in ('Checkout exact SHA without retained credentials',)+steps:
+                  assert seen.get(step)==('completed','success')
+              print('KNOWLEDGE_V2_PRIOR_RECEIPT_OK',run,job)
+          PYCODE
+      - name: Run exact 37 Knowledge decoration and retained catalogue/attribution regressions without native AI or packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          test -z "${DALVETER_PREVIEW_DIR:-}"
+          cat > "$RUNNER_TEMP/knowledge-test-output.gradle" <<'GROOVY'
+          import org.gradle.api.tasks.testing.Test
+          gradle.beforeProject { p ->
+              if (p.path == ':app') {
+                  p.tasks.withType(Test).configureEach { t ->
+                      if (t.name == 'testDebugUnitTest') {
+                          t.reports.junitXml.outputPerTestCase = true
+                      }
+                  }
+              }
+          }
+          GROOVY
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Pkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+            -I "$RUNNER_TEMP/knowledge-test-output.gradle"
+            :app:testDebugUnitTest
+            --tests 'ru.dikora.app.ui.screens.KnowledgeV2PresentationUiTest.v2NeutralTileUsesMotifWithoutDuplicatingRealPhoto'
+            --tests 'ru.dikora.app.ui.screens.KnowledgeV2PresentationUiTest.legacyNeutralTileKeepsItsOriginalAppearance'
+            --tests 'ru.dikora.app.ui.screens.KnowledgeV2PresentationUiTest.v2OffNeutralTileRetainsRealCreditWithoutMotif'
+            --tests 'ru.dikora.app.ui.screens.KnowledgeV2PresentationUiTest.v2ZeroNeutralTileRetainsRealCreditWithoutMotif'
+            --tests 'ru.dikora.app.ui.screens.KnowledgeV2PresentationUiTest.enlargedV2TileRetainsCompleteCreditWithoutMotif'
+            --tests 'ru.dikora.app.ui.screens.KnowledgeV2PresentationUiTest.catalogueOverviewKeepsCountsInPassiveV2Panel'
+            --tests 'ru.dikora.app.ui.screens.KnowledgeV2PresentationUiTest.catalogueOverviewOffKeepsOriginalCounts'
+            --tests 'ru.dikora.app.ui.screens.KnowledgeV2PresentationUiTest.collectionRowV2KeepsRealArticleAndLocalOpenAction'
+            --tests 'ru.dikora.app.ui.screens.KnowledgeV2PresentationUiTest.collectionRowOffKeepsRealArticleAndLocalOpenAction'
+            --tests 'ru.dikora.app.ui.screens.KnowledgeV2PresentationUiTest.readerV2KeepsPhotoCreditAndActualNavigation'
+            --tests 'ru.dikora.app.ui.screens.KnowledgeV2PresentationUiTest.readerOffKeepsPhotoCreditAndActualNavigation'
+            --tests 'ru.dikora.app.ui.screens.KnowledgeCatalogueExpressiveUiTest.catalogueCountsAndSearchPanelBackRemainHonest'
+            --tests 'ru.dikora.app.ui.screens.KnowledgeCatalogueExpressiveUiTest.compactCatalogueKeepsCompleteTextAndIdentifierTarget'
+            --tests 'ru.dikora.app.ui.screens.KnowledgeCatalogueExpressiveUiTest.pairedCatalogueTilesMatchHeightWithVerifiedAndMissingCover'
+            --tests 'ru.dikora.app.ui.screens.KnowledgeCatalogueExpressiveUiTest.enlargedCatalogueTilesStaySingleColumnWithCompleteAttribution'
+            --tests 'ru.dikora.app.ui.screens.KnowledgeReaderTrailScrollUiTest.previousArticleRestoresItsOwnOffsetAtDoubleFontSize'
+            --tests 'ru.dikora.app.ui.screens.KnowledgeReaderTrailScrollUiTest.ledgerIsBoundedAndOnlyRetainsLiveTrailOwners'
+            --tests 'ru.dikora.app.ui.screens.KnowledgePhotoViewportTest.zoomIsBoundedAndInvalidGesturesAreIgnored'
+            --tests 'ru.dikora.app.ui.screens.KnowledgePhotoViewportTest.panIsLimitedByViewportAndZoom'
+            --tests 'ru.dikora.app.ui.screens.KnowledgePhotoViewportTest.resizeAndInvalidValuesCannotLeaveUnboundedOffsets'
+            --tests 'ru.dikora.app.ui.screens.KnowledgeCollectionPresentationTest.overviewDistinguishesLoadingErrorEmptyAndCollections'
+            --tests 'ru.dikora.app.ui.screens.KnowledgeCollectionPresentationTest.collectionLinksResolveArchivedAndMissingArticlesWithoutDroppingThem'
+            --tests 'ru.dikora.app.ui.screens.KnowledgeCollectionPresentationTest.operationNoticeSeparatesFailureFromUncertainAndSuccess'
+            --tests 'ru.dikora.app.ui.screens.KnowledgeCollectionPresentationTest.movingCollectionItemsPreservesIdentityAndRejectsBoundaryMoves'
+            --tests 'ru.dikora.app.data.knowledge.KnowledgePhotoMetadataTest.coverMustBelongToRequestedArticleAndMatchItsDigest'
+            --tests 'ru.dikora.app.data.knowledge.KnowledgePhotoMetadataTest.licenseMustMatchExactSupportedDeedVersion'
+            --tests 'ru.dikora.app.data.knowledge.KnowledgePhotoMetadataTest.licenseUrlLengthFollowsSourceLimit'
+            --tests 'ru.dikora.app.data.knowledge.KnowledgePhotoMetadataTest.invalidGalleryRowsCannotHideValidAttributedCover'
+            --tests 'ru.dikora.app.data.knowledge.KnowledgePhotoMetadataTest.byteVerificationFailureHidesCoverOrAdditionalPhoto'
+            --tests 'ru.dikora.app.data.knowledge.KnowledgePhotoMetadataTest.galleryCapPreservesOrderAndCountsEveryOmittedRow'
+            --tests 'ru.dikora.app.data.knowledge.KnowledgePhotoMetadataTest.sharedBundledCreditsDoNotReuseCoverAcrossDifferentArticleIdentities'
+            --tests 'ru.dikora.app.data.knowledge.KnowledgePhotoMetadataTest.allBundledPhotosHaveMatchingReviewedAttribution'
+            --tests 'ru.dikora.app.data.knowledge.KnowledgePhotoMetadataTest.bundledVisualsAndPinsDecodeOffline'
+            --tests 'ru.dikora.app.data.knowledge.KnowledgePhotoMetadataTest.everyBundledGalleryPassesByteVerification'
+            --tests 'ru.dikora.app.ui.theme.DalveterV2PresentationTest.exactSevenMotifsAreDistinctAndLegacyMapDefaultIsNeverOptedIn'
+            --tests 'ru.dikora.app.ui.theme.DalveterV2PresentationTest.allV2DecorationsRespectOpaqueTextContrastIntensityAndMotionChoices'
+            --tests 'ru.dikora.app.ui.theme.DalveterV2PresentationUiTest.nativeOrnamentChangesOnlyDecorativePixelsAndPreservesTouchAndOffFallback')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/knowledge-dry.txt" 2>&1 || { echo KNOWLEDGE_DRY_RUN_FAILED; exit 1; }
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/knowledge-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/knowledge-dry.txt"; then exit 1; fi
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/knowledge-test.log" 2>&1 || rc=$?
+          echo "KNOWLEDGE_V2_GREEN_GRADLE_RC=$rc"
+          test "$rc" -eq 0
+
+
+      - name: Require exact 37 passing tests and real motif/credit controls, no screenshot export
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PYCODE'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          cls='ru.dikora.app.ui.screens.KnowledgeV2PresentationUiTest'
+          expected_art={
+              (cls,'v2NeutralTileUsesMotifWithoutDuplicatingRealPhoto'):('tile',1),
+              (cls,'legacyNeutralTileKeepsItsOriginalAppearance'):('tile',0),
+              (cls,'v2OffNeutralTileRetainsRealCreditWithoutMotif'):('tile',0),
+              (cls,'v2ZeroNeutralTileRetainsRealCreditWithoutMotif'):('tile',0),
+              (cls,'enlargedV2TileRetainsCompleteCreditWithoutMotif'):('tile',0),
+              (cls,'catalogueOverviewKeepsCountsInPassiveV2Panel'):('overview',1),
+              (cls,'catalogueOverviewOffKeepsOriginalCounts'):('overview',0),
+              (cls,'collectionRowV2KeepsRealArticleAndLocalOpenAction'):('collection',1),
+              (cls,'collectionRowOffKeepsRealArticleAndLocalOpenAction'):('collection',0),
+              (cls,'readerV2KeepsPhotoCreditAndActualNavigation'):('reader',1),
+              (cls,'readerOffKeepsPhotoCreditAndActualNavigation'):('reader',0),
+          }
+          expected_regression={
+              ('ru.dikora.app.ui.screens.KnowledgeCatalogueExpressiveUiTest','catalogueCountsAndSearchPanelBackRemainHonest'),
+              ('ru.dikora.app.ui.screens.KnowledgeCatalogueExpressiveUiTest','compactCatalogueKeepsCompleteTextAndIdentifierTarget'),
+              ('ru.dikora.app.ui.screens.KnowledgeCatalogueExpressiveUiTest','pairedCatalogueTilesMatchHeightWithVerifiedAndMissingCover'),
+              ('ru.dikora.app.ui.screens.KnowledgeCatalogueExpressiveUiTest','enlargedCatalogueTilesStaySingleColumnWithCompleteAttribution'),
+              ('ru.dikora.app.ui.screens.KnowledgeReaderTrailScrollUiTest','previousArticleRestoresItsOwnOffsetAtDoubleFontSize'),
+              ('ru.dikora.app.ui.screens.KnowledgeReaderTrailScrollUiTest','ledgerIsBoundedAndOnlyRetainsLiveTrailOwners'),
+              ('ru.dikora.app.ui.screens.KnowledgePhotoViewportTest','zoomIsBoundedAndInvalidGesturesAreIgnored'),
+              ('ru.dikora.app.ui.screens.KnowledgePhotoViewportTest','panIsLimitedByViewportAndZoom'),
+              ('ru.dikora.app.ui.screens.KnowledgePhotoViewportTest','resizeAndInvalidValuesCannotLeaveUnboundedOffsets'),
+              ('ru.dikora.app.ui.screens.KnowledgeCollectionPresentationTest','overviewDistinguishesLoadingErrorEmptyAndCollections'),
+              ('ru.dikora.app.ui.screens.KnowledgeCollectionPresentationTest','collectionLinksResolveArchivedAndMissingArticlesWithoutDroppingThem'),
+              ('ru.dikora.app.ui.screens.KnowledgeCollectionPresentationTest','operationNoticeSeparatesFailureFromUncertainAndSuccess'),
+              ('ru.dikora.app.ui.screens.KnowledgeCollectionPresentationTest','movingCollectionItemsPreservesIdentityAndRejectsBoundaryMoves'),
+              ('ru.dikora.app.data.knowledge.KnowledgePhotoMetadataTest','coverMustBelongToRequestedArticleAndMatchItsDigest'),
+              ('ru.dikora.app.data.knowledge.KnowledgePhotoMetadataTest','licenseMustMatchExactSupportedDeedVersion'),
+              ('ru.dikora.app.data.knowledge.KnowledgePhotoMetadataTest','licenseUrlLengthFollowsSourceLimit'),
+              ('ru.dikora.app.data.knowledge.KnowledgePhotoMetadataTest','invalidGalleryRowsCannotHideValidAttributedCover'),
+              ('ru.dikora.app.data.knowledge.KnowledgePhotoMetadataTest','byteVerificationFailureHidesCoverOrAdditionalPhoto'),
+              ('ru.dikora.app.data.knowledge.KnowledgePhotoMetadataTest','galleryCapPreservesOrderAndCountsEveryOmittedRow'),
+              ('ru.dikora.app.data.knowledge.KnowledgePhotoMetadataTest','sharedBundledCreditsDoNotReuseCoverAcrossDifferentArticleIdentities'),
+              ('ru.dikora.app.data.knowledge.KnowledgePhotoMetadataTest','allBundledPhotosHaveMatchingReviewedAttribution'),
+              ('ru.dikora.app.data.knowledge.KnowledgePhotoMetadataTest','bundledVisualsAndPinsDecodeOffline'),
+              ('ru.dikora.app.data.knowledge.KnowledgePhotoMetadataTest','everyBundledGalleryPassesByteVerification'),
+              ('ru.dikora.app.ui.theme.DalveterV2PresentationTest','exactSevenMotifsAreDistinctAndLegacyMapDefaultIsNeverOptedIn'),
+              ('ru.dikora.app.ui.theme.DalveterV2PresentationTest','allV2DecorationsRespectOpaqueTextContrastIntensityAndMotionChoices'),
+              ('ru.dikora.app.ui.theme.DalveterV2PresentationUiTest','nativeOrnamentChangesOnlyDecorativePixelsAndPreservesTouchAndOffFallback'),
+          }
+          expected=set(expected_art)|expected_regression
+          def reject(reason):
+              print('KNOWLEDGE_V2_GREEN_REJECT',reason)
+              raise SystemExit(1)
+          seen=set()
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          if len(files)!=8: reject('unexpected_suite_count')
+          for f in files:
+              if not f.is_file() or f.is_symlink() or f.stat().st_size>4_000_000: reject('invalid_xml_file')
+              try: root=ET.parse(f).getroot()
+              except (ET.ParseError,OSError): reject('invalid_xml')
+              cases=list(root.iter('testcase'))
+              if len(cases)>37: reject('unexpected_case_count')
+              for tc in cases:
+                  key=(tc.get('classname'),tc.get('name'))
+                  if key not in expected or key in seen: reject('unexpected_or_duplicate_test')
+                  seen.add(key)
+                  if any(tc.find(tag) is not None for tag in ('error','failure','skipped')): reject('non_passing_case_'+key[1])
+                  rows=[line for out in tc.findall('system-out') for line in (out.text or '').splitlines()]
+                  if key in expected_art:
+                      case,art=expected_art[key]
+                      if rows.count(f'KNOWLEDGE_V2_BASELINE_OK scope={case} expected={art}')!=1 or rows.count(f'KNOWLEDGE_V2_PASS scope={case} expected={art}')!=1:
+                          reject('missing_actual_witness_'+key[1])
+                      motif=int(case=='tile' and art==1)
+                      if rows.count('KNOWLEDGE_V2_MOTIF_PIXELS_OK')!=motif: reject('missing_or_spurious_native_motif_pixels_'+key[1])
+                      print('KNOWLEDGE_V2_GREEN_PASS method='+key[1]+' pixels='+str(motif))
+                  else:
+                      if key[1]=='pairedCatalogueTilesMatchHeightWithVerifiedAndMissingCover':
+                          if rows.count('KNOWLEDGE_REAL_COVER_DECODED_OK id=fish-roach')!=1 or rows.count('KNOWLEDGE_PAIR_EQUAL_AFTER_REAL_COVER_OK')!=1:
+                              reject('missing_retained_pair_credit_witness')
+                      if key[1]=='enlargedCatalogueTilesStaySingleColumnWithCompleteAttribution':
+                          if rows.count('KNOWLEDGE_REAL_COVER_DECODED_OK id=fish-roach')!=1 or rows.count('KNOWLEDGE_SINGLE_COLUMN_REAL_COVER_OK')!=1:
+                              reject('missing_retained_enlarged_credit_witness')
+                      print('KNOWLEDGE_V2_RETAINED_PASS method='+key[1])
+          if seen!=expected or len(seen)!=37: reject('missing_exact_cases')
+          print('KNOWLEDGE_V2_GREEN_TESTS executed=37 passed=37 failed=0 skipped=0; eleven decoration/control, 23 original catalogue/attribution, 3 shared motif; no packaging or exports')
+          PYCODE

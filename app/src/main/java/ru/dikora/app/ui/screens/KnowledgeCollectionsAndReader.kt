@@ -2,6 +2,9 @@ package ru.dikora.app.ui.screens
 
 import androidx.compose.material3.FilledTonalButton
 import ru.dikora.app.ui.theme.DalveterAssetIcon
+import ru.dikora.app.ui.theme.DalveterV2DecorativeMotif
+import ru.dikora.app.ui.theme.dalveterV2PanelChrome
+import ru.dikora.app.ui.theme.resolveDalveterV2Presentation
 import ru.dikora.app.data.appearance.AppearanceCardShape
 import ru.dikora.app.data.appearance.AppearanceDensity
 import ru.dikora.app.data.appearance.AppearanceGlassMode
@@ -304,6 +307,8 @@ private fun CollectionArticleRow(
     onRemove: () -> Unit,
     onMove: (Int) -> Unit
 ) {
+    val v2 = resolveDalveterV2Presentation(LocalDalveterAppearanceSettings.current, MaterialTheme.colorScheme)
+        ?.takeIf { it.strength > 0f && entry != null && !entry.article.isArchived }
     val background = if (entry == null) MaterialTheme.colorScheme.surfaceVariant else MaterialTheme.colorScheme.surface
     Card(
         onClick = { entry?.let(onOpen) },
@@ -312,7 +317,10 @@ private fun CollectionArticleRow(
         shape = DikoraTokens.cardRadius,
         colors = CardDefaults.cardColors(containerColor = background)
     ) {
-        Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 9.dp)) {
+        Column(Modifier.fillMaxWidth()
+            .then(if (v2 != null) Modifier.dalveterV2PanelChrome(v2, DikoraTokens.cardRadius)
+                .testTag("knowledge-v2-collection-chrome") else Modifier)
+            .padding(horizontal = 12.dp, vertical = 9.dp)) {
             if (entry == null) {
                 Text("Материал отсутствует в текущем каталоге", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Text("Ссылка сохранена: $articleId", modifier = Modifier.padding(top = 3.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -610,23 +618,36 @@ internal fun KnowledgeSectionTile(
     val photo = credit
     val hasArtwork = photo != null || decorative != null
     val neutralTile = premium && !hasArtwork
+    val shape = RoundedCornerShape(if (premium) {
+        if (appearance.cardShape == AppearanceCardShape.ROUNDED) 24.dp else 16.dp
+    } else 12.dp)
+    val v2 = resolveDalveterV2Presentation(appearance, colors)
+        ?.takeIf { it.strength > 0f && neutralTile && path.isNullOrBlank() }
     val foreground = if (neutralTile) colors.onSurface else Color.White
     val secondary = if (neutralTile) colors.onSurfaceVariant else Color.White
     Card(onClick = onClick, modifier = modifier.heightIn(min = 104.dp),
-        shape = RoundedCornerShape(if (premium) {
-            if (appearance.cardShape == AppearanceCardShape.ROUNDED) 24.dp else 16.dp
-        } else 12.dp),
+        shape = shape,
         colors = CardDefaults.cardColors(containerColor = if (neutralTile) colors.surfaceContainerHigh else DikoraPalette.ForestGreen),
-        border = if (neutralTile) BorderStroke(1.dp, colors.outlineVariant) else null) {
-        Box(Modifier.fillMaxWidth().heightIn(min = 104.dp).then(if (stretchToRow) Modifier.fillMaxHeight() else Modifier),
+        border = if (neutralTile && v2 == null) BorderStroke(1.dp, colors.outlineVariant) else null) {
+        Box(Modifier.fillMaxWidth().heightIn(min = 104.dp).then(if (stretchToRow) Modifier.fillMaxHeight() else Modifier).dalveterV2PanelChrome(v2, shape),
             contentAlignment = Alignment.BottomStart) {
             if (photo != null) DikoraAssetImage(photo.path, null, Modifier.matchParentSize(), maxEdge = KNOWLEDGE_THUMBNAIL_EDGE)
             else if (decorative != null) DikoraAssetImage(decorative, null, Modifier.matchParentSize(), maxEdge = 640)
             else if (!premium) Box(Modifier.matchParentSize().background(Brush.horizontalGradient(listOf(DikoraPalette.NatureGreen, DikoraPalette.ForestGreen))))
             if (!neutralTile) Box(Modifier.matchParentSize().background(Brush.verticalGradient(listOf(Color.Transparent, DikoraScrimTokens.scrimForestStrong))))
             Column(Modifier.fillMaxWidth().padding(if (premium && appearance.density != AppearanceDensity.COMPACT) 12.dp else 10.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                DalveterAssetIcon(categoryResource(section.categories.first()), contentDescription = null,
-                    tint = if (neutralTile) colors.primary else Color.White, modifier = Modifier.size(24.dp))
+                if (v2 != null && LocalDensity.current.fontScale < 1.3f) {
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        DalveterAssetIcon(categoryResource(section.categories.first()), contentDescription = null,
+                            tint = colors.primary, modifier = Modifier.size(24.dp))
+                        Spacer(Modifier.weight(1f))
+                        DalveterV2DecorativeMotif(Modifier.size(48.dp, 24.dp)
+                            .testTag("knowledge-v2-neutral-motif-${section.name}"), appearance, colors)
+                    }
+                } else {
+                    DalveterAssetIcon(categoryResource(section.categories.first()), contentDescription = null,
+                        tint = if (neutralTile) colors.primary else Color.White, modifier = Modifier.size(24.dp))
+                }
                 Text(section.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = foreground)
                 Text("$count материалов", style = MaterialTheme.typography.labelSmall, color = secondary)
                 if (photo != null) Text("Фото: ${photo.author} · ${photo.license}", style = MaterialTheme.typography.labelSmall, color = Color.White)
@@ -1041,8 +1062,13 @@ internal fun KnowledgeReader(
             }
         }
 
+        val readerV2 = resolveDalveterV2Presentation(LocalDalveterAppearanceSettings.current, MaterialTheme.colorScheme)
+            ?.takeIf { it.strength > 0f }
         Card(modifier = Modifier.fillMaxWidth().padding(top = 16.dp), shape = DikoraTokens.cardRadius, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
-            Column(Modifier.fillMaxWidth().padding(13.dp)) {
+            Column(Modifier.fillMaxWidth()
+                .then(if (readerV2 != null) Modifier.dalveterV2PanelChrome(readerV2, DikoraTokens.cardRadius)
+                    .testTag("knowledge-v2-reader-chrome") else Modifier)
+                .padding(13.dp)) {
                 Text("ПЕРЕХОДЫ DALVETER", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
                 Text("Это тематические переходы к модулям, а не сохранённые связи пользовательских данных.", modifier = Modifier.padding(top = 4.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 if (article.category == KnowledgeCategory.GEAR) {
@@ -1599,14 +1625,19 @@ internal fun KnowledgeCatalogueOverviewPanel(entries: List<KnowledgeEntry>) {
     val colors = MaterialTheme.colorScheme
     val compact = appearance.density == AppearanceDensity.COMPACT
     val premium = isDalveterPremiumAppearance(appearance)
+    val shape = RoundedCornerShape(if (premium) {
+        if (appearance.cardShape == AppearanceCardShape.ROUNDED) 32.dp else 24.dp
+    } else if (appearance.cardShape == AppearanceCardShape.ROUNDED) 28.dp else 20.dp)
+    val v2 = resolveDalveterV2Presentation(appearance, colors)?.takeIf { it.strength > 0f }
     Card(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
-        shape = RoundedCornerShape(if (premium) {
-            if (appearance.cardShape == AppearanceCardShape.ROUNDED) 32.dp else 24.dp
-        } else if (appearance.cardShape == AppearanceCardShape.ROUNDED) 28.dp else 20.dp),
+        shape = shape,
         colors = CardDefaults.cardColors(containerColor = if (premium) colors.surface else colors.surfaceContainerHigh, contentColor = colors.onSurface),
         border = if (premium) null else BorderStroke(1.dp, colors.outlineVariant),
         elevation = if (premium) CardDefaults.cardElevation(defaultElevation = 2.dp) else CardDefaults.cardElevation()) {
-        Column(Modifier.padding(if (compact) 12.dp else 16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Column(Modifier
+            .then(if (v2 != null) Modifier.fillMaxWidth().dalveterV2PanelChrome(v2, shape)
+                .testTag("knowledge-v2-overview-chrome") else Modifier)
+            .padding(if (compact) 12.dp else 16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text("Состояние каталога", modifier = Modifier.semantics { heading() }, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
             Text("Опубликовано: ${overview.published} · архив / снято: ${overview.retired}")
             Text("Доступно офлайн среди опубликованных: ${overview.offlinePublished}")
