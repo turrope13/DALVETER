@@ -29,6 +29,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.produceState
@@ -41,6 +43,7 @@ import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.heading
@@ -64,6 +67,9 @@ import ru.dikora.app.ui.theme.dalveterSwissActionShape
 import ru.dikora.app.ui.theme.dalveterSwissPanelChrome
 import ru.dikora.app.ui.theme.dalveterV2ThemeArtworkPath
 import ru.dikora.app.ui.theme.resolveDalveterSwissPresentation
+
+/** Scoped only to the actual compact editorial body: no global appearance change. */
+internal val LocalHomeSwissCompactInfo = staticCompositionLocalOf { false }
 
 private val SwissCommunityPhotoShape: Shape = GenericShape { size, _ ->
     moveTo(size.width * .16f, 0f)
@@ -98,7 +104,13 @@ internal fun HomeSwissDashboardBlock(
             (canonical || (appearance.glassMode != AppearanceGlassMode.OFF && appearance.glassIntensity > 0))
         val panelWidthDp = maxWidth.value
         val communityPhotoWidth = (panelWidthDp*0.52f).dp
-        Column(Modifier.fillMaxWidth().testTag("home-swiss-$tag").dalveterSwissPanelChrome(tokens),
+        // Native wide canonical first viewport; narrow, medium/large text and other
+        // palette layouts retain the previously verified natural scroll presentation.
+        val firstViewport = canonical && artworkAllowed && panelWidthDp >= 380f &&
+            LocalConfiguration.current.screenHeightDp >= 800 && font > 0f && font <= 1.05f
+        if (firstViewport) HomeSwissCompactDashboardBlock(tag,title,iconKey,actionLabel,onAction,primary,actionEnabled,
+            subtitle,body,tokens,panelWidthDp,font)
+        else Column(Modifier.fillMaxWidth().testTag("home-swiss-$tag").dalveterSwissPanelChrome(tokens),
             verticalArrangement = Arrangement.spacedBy(8.dp)) {
             if (tag == "weather" && artworkAllowed) {
                 // Wide opaque editorial photo, emphatically separate from real forecast.
@@ -161,6 +173,92 @@ internal fun HomeSwissDashboardBlock(
     }
 }
 
+/** Canonical editorial layout for a genuine wide first viewport. All body slots and
+ * actual controls still render; only passive padding/placement changes. */
+@Composable
+private fun HomeSwissCompactDashboardBlock(tag:String,title:String,iconKey:DalveterIconKey,actionLabel:String,
+    onAction:()->Unit,primary:Boolean,actionEnabled:Boolean,subtitle:String?,body:@Composable ColumnScope.()->Unit,
+    tokens:DalveterSwissTokens,panelWidthDp:Float,font:Float) {
+    val contentWidth=(panelWidthDp-36f).coerceAtLeast(1f)
+    val artWidth=(panelWidthDp*.56f).dp
+    Column(Modifier.fillMaxWidth().background(tokens.panel).testTag("home-swiss-$tag"),
+        verticalArrangement=Arrangement.spacedBy(3.dp)) {
+        when(tag) {
+            "weather" -> {
+                HomeSwissIllustration("images/dalveter/swiss/weather_panorama.webp","weather",
+                    "Иллюстрация · не текущая погода",Modifier.fillMaxWidth(),(panelWidthDp*407f/852f).dp,
+                    tokens,diagonal=false,originalSwissMask=false)
+                Column(Modifier.fillMaxWidth().padding(horizontal=18.dp,vertical=3.dp),verticalArrangement=Arrangement.spacedBy(3.dp)) {
+                    Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,
+                        horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+                        Column(Modifier.weight(1f)) {
+                            HomeSwissCompactTitle(title,tag,tokens,18.sp,22.sp)
+                            subtitle?.let {
+                                val numeric=Regex("^[+−-]?[0-9]+(?:[.,][0-9]+)? °C$").matches(it)
+                                Text(it,style=MaterialTheme.typography.titleMedium.copy(fontSize=if(numeric)60.sp else 22.sp,
+                                    lineHeight=if(numeric)66.sp else 26.sp,fontWeight=FontWeight.Bold),color=tokens.ink)
+                            }
+                        }
+                        Box(Modifier.width(1.dp).height(48.dp).background(tokens.hairline))
+                        DalveterStyledIcon(iconKey,contentDescription=null,modifier=Modifier.size(48.dp)
+                            .testTag("home-expressive-icon-$tag"),tint=tokens.iconInk)
+                    }
+                    CompositionLocalProvider(LocalHomeSwissCompactInfo provides true) { Column(Modifier.fillMaxWidth(),content=body) }
+                    HomeSwissAction(tag,actionLabel,actionEnabled,onAction,tokens,contentWidth,font,primary,compactEditorial=true)
+                }
+            }
+            "outing" -> {
+                Column(Modifier.fillMaxWidth().padding(horizontal=18.dp,vertical=3.dp),verticalArrangement=Arrangement.spacedBy(3.dp)) {
+                    Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,
+                        horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+                        HomeSwissCompactTitle(title,tag,tokens,15.sp,20.sp)
+                        subtitle?.let { Text(it,modifier=Modifier.weight(1f),style=MaterialTheme.typography.bodySmall.copy(
+                            fontSize=12.sp,lineHeight=16.sp),color=tokens.mutedInk) }
+                    }
+                    // Real safety warning/retry/shortcuts all remain before the primary action.
+                    CompositionLocalProvider(LocalHomeSwissCompactInfo provides true) { Column(Modifier.fillMaxWidth(),content=body) }
+                    HomeSwissAction(tag,actionLabel,actionEnabled,onAction,tokens,contentWidth,font,primary,compactEditorial=true)
+                }
+            }
+            "community" -> {
+                Column(Modifier.fillMaxWidth().padding(horizontal=18.dp,vertical=3.dp),verticalArrangement=Arrangement.spacedBy(3.dp)) {
+                    Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp),verticalAlignment=Alignment.Top) {
+                        Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(2.dp)) {
+                            HomeSwissCompactTitle(title,tag,tokens,15.sp,20.sp)
+                            Text("Люди, маршруты и опыт",style=MaterialTheme.typography.headlineSmall.copy(fontSize=22.sp,
+                                lineHeight=26.sp,fontWeight=FontWeight.Bold),color=tokens.ink)
+                            subtitle?.let {Text(it,style=MaterialTheme.typography.bodySmall.copy(fontSize=12.sp,lineHeight=16.sp),color=tokens.mutedInk)}
+                            HomeSwissAction(tag,actionLabel,actionEnabled,onAction,tokens,contentWidth-artWidth.value-8f,font,primary,compactEditorial=true)
+                        }
+                        HomeSwissIllustration("images/dalveter/swiss/community_hikers.webp","community","Иллюстрация",Modifier.width(artWidth),
+                            (artWidth.value*433f/602f).dp,tokens,diagonal=true,originalSwissMask=true)
+                    }
+                    // The actual local draft count, errors and network availability are never lost;
+                    // they follow the photo+action in the same passive Home block and can scroll.
+                    CompositionLocalProvider(LocalHomeSwissCompactInfo provides true){Column(Modifier.fillMaxWidth(),content=body)}
+                }
+            }
+            else -> {
+                Column(Modifier.fillMaxWidth().padding(horizontal=18.dp),verticalArrangement=Arrangement.spacedBy(4.dp)) {
+                    HomeSwissCompactTitle(title,tag,tokens,18.sp,22.sp)
+                    subtitle?.let{Text(it,color=tokens.ink)}
+                    body()
+                    HomeSwissAction(tag,actionLabel,actionEnabled,onAction,tokens,contentWidth,font,primary,compactEditorial=true)
+                }
+            }
+        }
+        Box(Modifier.fillMaxWidth().height(1.dp).background(tokens.hairline))
+    }
+}
+
+@Composable
+private fun HomeSwissCompactTitle(title:String,tag:String,tokens:DalveterSwissTokens,
+    size:androidx.compose.ui.unit.TextUnit,line:androidx.compose.ui.unit.TextUnit) {
+    Text(title.uppercase(Locale.ROOT),modifier=Modifier.semantics{heading()}.testTag("home-swiss-title-$tag"),
+        style=MaterialTheme.typography.titleMedium.copy(fontSize=size,lineHeight=line,fontWeight=FontWeight(780),letterSpacing=0.sp),
+        color=tokens.accentText)
+}
+
 @Composable
 private fun HomeSwissTitle(title: String, iconKey: DalveterIconKey, tag: String,
     tokens: DalveterSwissTokens, showIcon: Boolean) {
@@ -178,23 +276,28 @@ private fun HomeSwissTitle(title: String, iconKey: DalveterIconKey, tag: String,
 
 @Composable
 private fun HomeSwissAction(tag: String, label: String, enabled: Boolean, click: () -> Unit,
-    tokens: DalveterSwissTokens, widthDp: Float, font: Float, primary: Boolean) {
+    tokens: DalveterSwissTokens, widthDp: Float, font: Float, primary: Boolean, compactEditorial: Boolean = false) {
     Button(onClick=click, enabled=enabled,
-        modifier=Modifier.fillMaxWidth().heightIn(min=56.dp).testTag("home-cta-$tag"),
+        modifier=Modifier.fillMaxWidth().heightIn(min=if(compactEditorial) { if(primary)72.dp else 48.dp } else 56.dp).testTag("home-cta-$tag"),
         shape=if(primary) dalveterSwissActionShape(widthDp,font) else RectangleShape,
         colors=ButtonDefaults.buttonColors(containerColor=if(primary) tokens.actionFill else tokens.panel,
             contentColor=if(primary) tokens.actionInk else tokens.ink),
-        border=if(primary) null else BorderStroke(1.dp,tokens.divider),
-        contentPadding=PaddingValues(horizontal=18.dp,vertical=10.dp)) {
+        border=if(primary || compactEditorial) null else BorderStroke(1.dp,tokens.divider),
+        contentPadding=if(compactEditorial)PaddingValues(horizontal=if(primary)18.dp else 0.dp,vertical=if(primary)8.dp else 4.dp)
+            else PaddingValues(horizontal=18.dp,vertical=10.dp)) {
         // Equal left/right anchors preserve centered real label and click target.
         Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,
             horizontalArrangement=Arrangement.spacedBy(8.dp)) {
-            Spacer(Modifier.size(24.dp))
-            Text(label,modifier=Modifier.weight(1f),textAlign=TextAlign.Center,
-                style=MaterialTheme.typography.labelLarge.copy(fontSize=if(primary)20.sp else 16.sp,
-                    lineHeight=if(primary)26.sp else 22.sp,fontWeight=FontWeight.Bold))
+            if(!compactEditorial) Spacer(Modifier.size(24.dp))
+            Text(label,modifier=Modifier.weight(1f),textAlign=if(compactEditorial)TextAlign.Start else TextAlign.Center,
+                style=MaterialTheme.typography.labelLarge.copy(
+                    fontSize=if(compactEditorial) { if(primary) { if(label=="Начать выезд")30.sp else 24.sp } else if(tag=="community")12.sp else 14.sp }
+                        else if(primary)20.sp else 16.sp,
+                    lineHeight=if(compactEditorial) { if(primary) { if(label=="Начать выезд")36.sp else 30.sp } else if(tag=="community")16.sp else 18.sp }
+                        else if(primary)26.sp else 22.sp,fontWeight=FontWeight.Bold))
             Icon(Icons.AutoMirrored.Rounded.ArrowForward,contentDescription=null,
-                modifier=Modifier.size(24.dp).testTag("home-forward-chevron-$tag"))
+                modifier=Modifier.size(if(compactEditorial && !primary)21.dp else 24.dp).testTag("home-forward-chevron-$tag"),
+                tint=if(compactEditorial && !primary && enabled)tokens.accentText else androidx.compose.material3.LocalContentColor.current)
         }
     }
 }

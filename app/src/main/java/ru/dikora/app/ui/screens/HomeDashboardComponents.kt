@@ -311,12 +311,13 @@ internal fun HomeDashboardInfoPanel(
     val swiss = ru.dikora.app.ui.theme.LocalDalveterVisualGrammar.current == ru.dikora.app.ui.theme.DalveterVisualGrammar.SWISS
     val editorial = if (swiss) ru.dikora.app.ui.theme.resolveDalveterSwissPresentation(
         colors, LocalDalveterAppearanceSettings.current) else null
-    Surface(modifier = Modifier.fillMaxWidth().heightIn(min = 38.dp),
+    val compactEditorial = swiss && LocalHomeSwissCompactInfo.current
+    Surface(modifier = Modifier.fillMaxWidth().heightIn(min = if(compactEditorial)0.dp else 38.dp),
         shape = if (swiss) androidx.compose.ui.graphics.RectangleShape else RoundedCornerShape(14.dp),
         color = editorial?.panel ?: colors.surfaceContainerHigh, contentColor = editorial?.ink ?: colors.onSurface) {
-        Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 5.dp),
+        Row(Modifier.fillMaxWidth().padding(horizontal = if(compactEditorial)0.dp else 12.dp, vertical = if(compactEditorial)0.dp else 5.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (iconKey != null) DalveterStyledIcon(iconKey, modifier = Modifier.size(20.dp), tint = editorial?.iconInk ?: colors.primary)
+            if (iconKey != null && !compactEditorial) DalveterStyledIcon(iconKey, modifier = Modifier.size(20.dp), tint = editorial?.iconInk ?: colors.primary)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp), content = content)
         }
     }
