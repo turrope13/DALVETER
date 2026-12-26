@@ -34,3 +34,54 @@ def valid_license_url(code, value):
     return (url.hostname == "creativecommons.org"
             and "?" not in value and "#" not in value
             and re.fullmatch(re.escape(LICENSE_PATHS[code]) + r"(?:/deed\.[a-zA-Z-]+)?/?", url.path) is not None)
+
+def app_accepts_license(code, value):
+    """Same deed rules as KnowledgePhotoMetadata.knowledgeLicenseMatches."""
+    if not isinstance(code, str) or not safe_https(value):
+        return False
+    url = urlsplit(value)
+    if url.hostname != "creativecommons.org" or url.query or url.fragment:
+        return False
+    key = code.strip().upper().replace(" ", "-")
+    if key in ("CC0", "CC0-1.0"):
+        pattern = r"/publicdomain/zero/1\.0"
+    elif key == "PUBLIC-DOMAIN":
+        pattern = r"/publicdomain/mark/1\.0"
+    elif key.startswith("CC-BY-SA-"):
+        pattern = r"/licenses/by-sa/[0-9.]+"
+    elif key.startswith("CC-BY-"):
+        pattern = r"/licenses/by/[0-9.]+"
+    else:
+        return False
+    return re.fullmatch(pattern + r"(?:/deed\.[a-zA-Z-]+)?/?", url.path) is not None
+
+def license_findings(catalog, credits):
+    """Problems that would hide a photo or break the offline license audit."""
+    articles = {article["id"]: article for article in catalog.get("articles", [])}
+    findings = []
+    for article in catalog.get("articles", []):
+        cover = article.get("imageAssetPath")
+        if not cover or not str(cover).startswith("knowledge/photos/"):
+            continue
+        row = credits.get(article["id"])
+        if not isinstance(row, dict) or row.get("assetPath") != cover:
+            findings.append(f"{article['id']}: cover has no matching credit")
+    for ident, credit in credits.items():
+        if ident not in articles:
+            findings.append(f"{ident}: credit without an article")
+            continue
+        gallery = credit.get("gallery", [])
+        if not isinstance(gallery, list):
+            findings.append(f"{ident}: gallery is not a list")
+            gallery = []
+        for index, photo in enumerate([credit, *gallery]):
+            if not isinstance(photo, dict):
+                findings.append(f"{ident}: photo {index} is not an object")
+                continue
+            code, url = photo.get("license"), photo.get("licenseUrl")
+            label = "cover" if index == 0 else f"gallery {index}"
+            if not valid_license_url(code, url):
+                findings.append(f"{ident}: {label} license {code!r} does not match {url!r}")
+            elif not app_accepts_license(code, url):
+                findings.append(f"{ident}: {label} license would be rejected by the app")
+    return findings

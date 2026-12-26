@@ -1,5 +1,5 @@
 import unittest
-from photo_policy import LICENSE_PATHS, safe_https, valid_license_url
+from photo_policy import LICENSE_PATHS, app_accepts_license, license_findings, safe_https, valid_license_url
 
 class PhotoPolicyTest(unittest.TestCase):
     def test_allowed_license_versions(self):
@@ -21,6 +21,21 @@ class PhotoPolicyTest(unittest.TestCase):
             with self.subTest(url=url):
                 self.assertFalse(valid_license_url("CC-BY-4.0", url))
         self.assertFalse(valid_license_url("CC-BY-NC-4.0", "https://creativecommons.org/licenses/by-nc/4.0"))
+
+    def test_app_accepts_the_same_deeds_and_rejects_a_file_page(self):
+        for code, path in LICENSE_PATHS.items():
+            url = "https://creativecommons.org" + path
+            self.assertTrue(app_accepts_license(code, url))
+        self.assertFalse(app_accepts_license("Public domain", "https://commons.wikimedia.org/wiki/File:Example.jpg"))
+
+    def test_findings_name_the_article_when_the_deed_does_not_match(self):
+        catalog = {"articles": [{"id": "bird", "imageAssetPath": "knowledge/photos/bird.webp"}]}
+        credits = {"bird": {"assetPath": "knowledge/photos/bird.webp", "license": "CC-BY-4.0",
+                            "licenseUrl": "https://commons.wikimedia.org/wiki/File:Bird.jpg"}}
+        self.assertEqual(["bird: cover license 'CC-BY-4.0' does not match 'https://commons.wikimedia.org/wiki/File:Bird.jpg'"],
+                         license_findings(catalog, credits))
+        credits["bird"]["licenseUrl"] = "https://creativecommons.org/licenses/by/4.0"
+        self.assertEqual([], license_findings(catalog, credits))
 
     def test_rejects_whitespace_and_credentials(self):
         for url in (" https://example.org/a", "https://example.org/a\n",

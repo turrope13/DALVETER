@@ -4,6 +4,7 @@ set -euo pipefail
 root=$(cd "$(dirname "$0")/../.." && pwd)
 cd "$root"
 export PYTHONDONTWRITEBYTECODE=1
+python3 scripts/knowledge/check_licenses.py
 python3 -m unittest discover -s scripts/knowledge -p 'test_*.py'
 python3 scripts/knowledge/audit_catalog.py
 bash scripts/ci/test-native-verification.sh

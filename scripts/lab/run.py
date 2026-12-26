@@ -24,6 +24,7 @@ def main():
         results.append(result); print(f'{status:7} {name}',flush=True)
     run('regression_comparator_tests',[sys.executable,'-m','unittest','discover','-s','scripts/lab','-p','test_*.py'])
     run('project_sqlite',[sys.executable,'scripts/lab/audit_project.py'],kind='static checks and real host SQLite')
+    run('photo_licenses',[sys.executable,'scripts/knowledge/check_licenses.py'],kind='bundled photo license deeds')
     run('knowledge_tests',[sys.executable,'-m','unittest','discover','-s','scripts/knowledge','-p','test_*.py'])
     run('knowledge_catalog',[sys.executable,'scripts/knowledge/audit_catalog.py','--report',str(out/'catalog.json')],kind='catalog integrity, not factual verification')
     run('native_script_tests',['bash','scripts/ci/test-native-verification.sh'],('bash',),kind='mock native tools')
