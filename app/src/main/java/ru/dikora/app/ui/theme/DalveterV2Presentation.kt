@@ -117,12 +117,26 @@ internal fun Modifier.dalveterV2PanelChrome(
 internal fun DalveterV2DecorativeMotif(
     modifier: Modifier = Modifier,
     appearance: AppearanceSettings = LocalDalveterAppearanceSettings.current,
-    colors: ColorScheme = MaterialTheme.colorScheme
+    colors: ColorScheme = MaterialTheme.colorScheme,
+    compact: Boolean = false
 ) {
     val tokens = remember(appearance, colors) { resolveDalveterV2Presentation(appearance, colors) }
     val decor = if (tokens == null || tokens.strength <= 0f) Modifier else Modifier.drawWithCache {
-        val paths = if (size.width > 0f && size.height > 0f && size.width.isFinite() && size.height.isFinite())
+        val fullPaths = if (size.width > 0f && size.height > 0f && size.width.isFinite() && size.height.isFinite())
             motifPaths(tokens.motif, size.width, size.height) else emptyList()
+        // The narrow atlas swatch needs actual negative space. Keep the original
+        // geometry and colour, but space apart two representative paths.
+        // Wood grain is vertical and already retains its original breathing room.
+        val paths = if (!compact || tokens.motif == DalveterV2Motif.WOOD) fullPaths
+        else {
+            val indices = when (tokens.motif) {
+                DalveterV2Motif.CONTOUR, DalveterV2Motif.LAKE, DalveterV2Motif.STONE -> setOf(1, 4)
+                DalveterV2Motif.MARBLE, DalveterV2Motif.AURORA -> setOf(1, 3)
+                DalveterV2Motif.GRAPHITE -> setOf(1, 6)
+                DalveterV2Motif.WOOD -> emptySet()
+            }
+            fullPaths.filterIndexed { index, _ -> index in indices }
+        }
         val lineWidth = 0.8.dp.toPx()
         onDrawBehind {
             clipRect {

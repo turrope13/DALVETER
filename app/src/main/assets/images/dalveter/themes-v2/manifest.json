@@ -1,0 +1,110 @@
+{
+  "source": "Original AI-generated photographic illustration atlas for DALVETER, 2026-12-26",
+  "source_sha256": "52e3572a0bca80aad7c3b9298a0716162e170a9a3edd8721dcfc2d068ce98221",
+  "source_dimensions": [
+    1774,
+    887
+  ],
+  "purpose": "Decorative non-documentary nature illustrations; never evidence of current weather, location, user media, species identity, route or safety conditions. No logos or people.",
+  "processing": "Each actual source tile was cropped with 2px internal trim, center-square crop and resized to 384x384; WebP quality86; no added overlays or metadata.",
+  "assets": [
+    {
+      "theme": "taiga",
+      "file": "taiga.webp",
+      "source_crop": [
+        2,
+        2,
+        442,
+        442
+      ],
+      "width": 384,
+      "height": 384,
+      "bytes": 36208,
+      "sha256": "6fd18749cdd1153ca7a4ed63e51b6602bcacd222db904a4e9f22c90b39beac17"
+    },
+    {
+      "theme": "marble",
+      "file": "marble.webp",
+      "source_crop": [
+        446,
+        2,
+        885,
+        442
+      ],
+      "width": 384,
+      "height": 384,
+      "bytes": 55182,
+      "sha256": "de1abb785a1d197b89935d7e86d913cd3d66e2c5cd4ecf1eb6f7d1f9fc20c9e3"
+    },
+    {
+      "theme": "aurora",
+      "file": "aurora.webp",
+      "source_crop": [
+        889,
+        2,
+        1328,
+        442
+      ],
+      "width": 384,
+      "height": 384,
+      "bytes": 26120,
+      "sha256": "f2b6d488f39185143018a19c4fe7fe83f630f4ecbb24cdab572cb42660202925"
+    },
+    {
+      "theme": "graphite",
+      "file": "graphite.webp",
+      "source_crop": [
+        1332,
+        2,
+        1772,
+        442
+      ],
+      "width": 384,
+      "height": 384,
+      "bytes": 26804,
+      "sha256": "a0ca4be099d627db259bab5e42acfc29337747c13897c11aac0a1283298736bb"
+    },
+    {
+      "theme": "wood",
+      "file": "wood.webp",
+      "source_crop": [
+        2,
+        446,
+        442,
+        885
+      ],
+      "width": 384,
+      "height": 384,
+      "bytes": 54524,
+      "sha256": "55ee63d5daa167473af3a4ef430747b515569323321aff358409006e6822189a"
+    },
+    {
+      "theme": "lake",
+      "file": "lake.webp",
+      "source_crop": [
+        446,
+        446,
+        885,
+        885
+      ],
+      "width": 384,
+      "height": 384,
+      "bytes": 33190,
+      "sha256": "0b235bbae5ae121d1d3f9fe46384a7b4524a961fc14d6b77c4ab68242c02c965"
+    },
+    {
+      "theme": "stone",
+      "file": "stone.webp",
+      "source_crop": [
+        889,
+        446,
+        1328,
+        885
+      ],
+      "width": 384,
+      "height": 384,
+      "bytes": 49540,
+      "sha256": "a0c3298529584aa557602aad968bd24826fb745604a7b88420ea7a8a2804afe4"
+    }
+  ]
+}
