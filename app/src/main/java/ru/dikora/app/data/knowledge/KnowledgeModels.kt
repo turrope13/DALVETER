@@ -84,7 +84,9 @@ data class KnowledgeArticle(
     val regions: Set<KnowledgeRegion> = emptySet(),
     val scientificName: String? = null,
     val evidence: List<KnowledgeEvidence> = emptyList(),
-    val subjects: Set<String> = emptySet()
+    val subjects: Set<String> = emptySet(),
+    val synonyms: Set<String> = emptySet(),
+    val relatedIds: Set<String> = emptySet()
 )
 
 data class KnowledgeCatalog(val revision: Int, val articles: List<KnowledgeArticle>)
@@ -161,6 +163,7 @@ fun searchKnowledge(
     if (normalized.isEmpty() && query.isNotBlank()) return emptyList()
     val terms = normalized.split(' ').filter { it.isNotBlank() }.distinct()
     val normalizedRegion = normalize(regionQuery)
+    val regionTerms = normalizedRegion.split(' ').filter(String::isNotBlank).distinct()
     val normalizedSeason = normalize(seasonQuery)
     if ((regionQuery.isNotBlank() && normalizedRegion.isEmpty()) ||
         (seasonQuery.isNotBlank() && normalizedSeason.isEmpty())) return emptyList()
@@ -179,7 +182,10 @@ fun searchKnowledge(
         .filter { !favoritesOnly || it.personal.isFavorite }
         .filter { !offlineOnly || it.personal.isSavedOffline }
         .filter { normalizedRegion.isBlank() || normalize(it.article.regionalNotes).contains(normalizedRegion) ||
-            it.article.subjects.any { subject -> normalize(subject).contains(normalizedRegion) } ||
+            it.article.subjects.any { subject ->
+                val field = normalize(subject)
+                regionTerms.all { term -> term in field }
+            } ||
             (!it.article.isArchived && it.article.regions.any { region -> normalize(region.label).contains(normalizedRegion) }) }
         .filter {
             when {
@@ -196,6 +202,7 @@ fun searchKnowledge(
         .toList()
     checkCancellation()
     val ordering = compareByDescending<Ranked> { it.score }
+        .thenByDescending { normalized.isNotEmpty() && it.entry.personal.isFavorite }
         .thenBy { it.entry.article.category.ordinal }
         .thenBy { it.normalizedTitle }.thenBy { it.entry.article.id }
     return ranked.sortedWith { left, right ->

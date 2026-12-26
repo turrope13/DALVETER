@@ -87,6 +87,9 @@ private fun knowledgeLicenseMatches(license: String, uri: URI): Boolean {
     if (uri.rawAuthority !in setOf("creativecommons.org", "creativecommons.org:443")) return false
     val key = license.trim().uppercase(Locale.ROOT).replace(' ', '-')
     val path = when (key) {
+        "CC-BY-SA-2.0-DE" -> "/licenses/by-sa/2.0/de"
+        "CC-BY-SA-3.0-DE" -> "/licenses/by-sa/3.0/de"
+        "CC-BY-SA-3.0-NL" -> "/licenses/by-sa/3.0/nl"
         "CC0", "CC0-1.0" -> "/publicdomain/zero/1.0"
         "PUBLIC-DOMAIN" -> "/publicdomain/mark/1.0"
         "CC-BY-2.0", "CC-BY-2.5", "CC-BY-3.0", "CC-BY-4.0" -> "/licenses/by/${key.substringAfterLast('-')}"

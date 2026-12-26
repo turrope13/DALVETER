@@ -133,7 +133,7 @@ class KnowledgeRepository(
         val incomingIds = incoming.articles.mapTo(mutableSetOf()) { it.id }
         val merged = incoming.copy(
             articles = incoming.articles +
-                current?.articles.orEmpty().filterNot { it.id in incomingIds }.map { it.copy(isArchived = true) }
+                current?.articles.orEmpty().filterNot { it.id in incomingIds }.map { it.copy(isArchived = true, relatedIds = emptySet()) }
         )
         return when (val write = catalogStorage.replace(merged)) {
             KnowledgeWriteResult.Updated -> Result.success(merged)
@@ -224,7 +224,11 @@ class KnowledgeRepository(
             val existing = matches.singleOrNull() ?: KnowledgePersonalRecord(articleId)
             val changed = transform(existing).copy(articleId = articleId)
             updatedRecord = changed
-            records.filterNot { it.articleId == articleId } + changed
+            when {
+                matches.isEmpty() -> records + changed
+                changed == existing -> records
+                else -> records.map { if (it.articleId == articleId) changed else it }
+            }
         }) {
             KnowledgeWriteResult.Updated -> Result.success(requireNotNull(updatedRecord))
             is KnowledgeWriteResult.Failure -> Result.failure(IllegalStateException(write.message))

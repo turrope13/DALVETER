@@ -75,7 +75,7 @@ internal fun suggestKnowledgeQueries(entries: List<KnowledgeEntry>, query: Strin
     val candidates = KnowledgeSuggestionCandidates(limit.coerceAtMost(10))
     for (entry in activeDiscoveryEntries(entries)) {
         checkCancellation()
-        for (name in listOfNotNull(entry.article.title, entry.article.scientificName)) {
+        for (name in listOfNotNull(entry.article.title, entry.article.scientificName) + entry.article.synonyms) {
             if (name.length > 160) continue
             val normalized = normalizeKnowledgeSearchText(name)
             if (normalized == key) return emptyList()
@@ -100,9 +100,10 @@ internal fun relatedKnowledgeEntries(current: KnowledgeEntry, entries: List<Know
         val candidate = entry.article
         val sharedSubjects = (currentSubjects intersect subjects(candidate)).size
         val sameCategory = candidate.category == article.category
-        if (!sameCategory && candidate.category !in relatedCategories && sharedSubjects == 0) return@mapNotNull null
+        val linked = candidate.id in article.relatedIds
+        if (!linked && !sameCategory && candidate.category !in relatedCategories && sharedSubjects == 0) return@mapNotNull null
         val normalizedTitle = normalizeKnowledgeSearchText(candidate.title)
-        val score = sharedSubjects.coerceAtMost(5) * 100 + (if (sameCategory) 30 else 0) +
+        val score = (if (linked) 1000 else 0) + sharedSubjects.coerceAtMost(5) * 100 + (if (sameCategory) 30 else 0) +
             (currentWords intersect titleWords(normalizedTitle)).size.coerceAtMost(5) * 8 +
             (article.regions intersect candidate.regions).size.coerceAtMost(5)
         Ranked(entry, score, normalizedTitle)
