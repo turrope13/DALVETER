@@ -15,13 +15,14 @@ jobs:
       github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
       github.ref == 'refs/heads/integration/petro-reconcile-20261226' &&
       github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
-      github.event.before == 'bcb416e897b80600e5307b5fc1cccccede164121' && github.event.after == github.sha &&
+      github.event.before == '0a9e1ce97e9366ca8b5cb4a8b99cc19e3f2c143f' && github.event.after == github.sha &&
       github.event.head_commit.id == github.sha && github.event.forced == false &&
       github.event.deleted == false && github.event.created == false &&
       startsWith(github.event.head_commit.message, '[reconcile-focused-rev52]')
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     env:
+      PREVIOUS_GATE: 0a9e1ce97e9366ca8b5cb4a8b99cc19e3f2c143f
       SOURCE: bcb416e897b80600e5307b5fc1cccccede164121
       SOURCE_TREE: 72fd4afde9208ff6e4dee0e8f4635b7501a56f71
       DALVETER_CI_MAVEN_MIRROR: '1'
@@ -31,7 +32,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ github.sha }}
-          fetch-depth: 2
+          fetch-depth: 3
           persist-credentials: false
           submodules: false
           lfs: false
@@ -40,7 +41,8 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $PREVIOUS_GATE"
+          test "$(git rev-list --parents -n1 "$PREVIOUS_GATE")" = "$PREVIOUS_GATE $SOURCE"
           test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
           test "$(git diff --name-only "$SOURCE" HEAD)" = '.github/workflows/petro-reconcile-focused.yml'
           test -z "$(git status --porcelain)"
@@ -56,7 +58,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 -m unittest discover -s scripts/knowledge -p 'test_*.py'
+          python3 -m venv "$RUNNER_TEMP/knowledge-venv"
+          "$RUNNER_TEMP/knowledge-venv/bin/pip" --disable-pip-version-check install --only-binary=:all: -r scripts/knowledge/requirements-test.txt
+          "$RUNNER_TEMP/knowledge-venv/bin/python" -m unittest discover -s scripts/knowledge -p 'test_*.py'
           python3 scripts/knowledge/audit_catalog.py --report "$RUNNER_TEMP/reconcile-catalog.json" > /dev/null
           python3 - <<'PY'
           import os,json
