@@ -11,7 +11,11 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
 class KnowledgeMammalsRussiaTest {
-    private val illustrated = setOf("mammal-gray-marmot", "mammal-roborovski-hamster", "mammal-rat-like-hamster")
+    private val illustrated = setOf(
+        "mammal-sable", "mammal-siberian-chipmunk", "mammal-russian-desman", "mammal-bobak",
+        "mammal-siberian-weasel", "mammal-gray-marmot", "mammal-tarbagan", "mammal-common-hamster",
+        "mammal-roborovski-hamster", "mammal-long-tailed-hamster", "mammal-rat-like-hamster"
+    )
     private val expected = mapOf(
             "mammal-sable" to "Martes zibellina",
             "mammal-siberian-chipmunk" to "Eutamias sibiricus",

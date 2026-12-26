@@ -96,16 +96,16 @@
     "sha256": "ced7376d17182f0db4b48b69b4130d537f303e483cb01a678ff17d7bec6d207d"
   },
   "fish-pink-salmon": {
-    "author": "Joe Mabel",
-    "sourceUrl": "https://commons.wikimedia.org/?curid=28809081",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/98/Dying_salmon_in_Greenwater_River_01.jpg",
-    "license": "CC-BY-SA-3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "description": "Горбуша в реке. Снимок вне России.",
-    "transformations": "Ориентация EXIF, длинная сторона до 1024 px, WebP, метаданные удалены.",
+    "author": "The U.S. Food and Drug Administration",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Oncorhynchus_gorbuscha_(FDA_245).jpg",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/66/Oncorhynchus_gorbuscha_%28FDA_245%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "Public-domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "description": "Горбуша, Oncorhynchus gorbuscha. Рыба целиком.",
+    "transformations": "Длинная сторона до 1024 px, WebP, без EXIF.",
     "identityReviewed": true,
-    "assetPath": "knowledge/photos/6f608ae5808f577335f216b5f49df1699fb9e162b472fde1be613155fec5d94b.webp",
-    "sha256": "6f608ae5808f577335f216b5f49df1699fb9e162b472fde1be613155fec5d94b"
+    "assetPath": "knowledge/photos/04d42c66f9c438ca28dfc42c35c394b7cf750a28342dbc5b3546a48a4fa73e47.webp",
+    "sha256": "04d42c66f9c438ca28dfc42c35c394b7cf750a28342dbc5b3546a48a4fa73e47"
   },
   "fish-atlantic-cod": {
     "author": "Wilhelm Thomas Fiege",
@@ -7142,5 +7142,17 @@
     "identityReviewed": true,
     "sha256": "69ef7d30f2761cda4af9012d367d75f302cc37fc8e9a85ac8b92402f9b688823",
     "assetPath": "knowledge/photos/69ef7d30f2761cda4af9012d367d75f302cc37fc8e9a85ac8b92402f9b688823.webp"
+  },
+  "fish-coho": {
+    "author": "The U.S. Food and Drug Administration",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AOncorhynchus_kisutch_%28FDA_244%29.jpg",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/59/Oncorhynchus_kisutch_%28FDA_244%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "Public-domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "description": "Кижуч. Oncorhynchus kisutch.",
+    "transformations": "Длинная сторона до 1024 px, WebP, без EXIF.",
+    "identityReviewed": true,
+    "assetPath": "knowledge/photos/9bc562408105db6a5b169b6d863af6ffaf493b5f74917de9f42f46dfc3031d91.webp",
+    "sha256": "9bc562408105db6a5b169b6d863af6ffaf493b5f74917de9f42f46dfc3031d91"
   }
 }

@@ -714,7 +714,7 @@ internal fun KnowledgeArticleCard(
     ) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             entry.article.imageAssetPath?.takeIf { it.isNotBlank() }?.let { path ->
-                KnowledgeAssetImage(entry.article.id, path, Modifier.fillMaxWidth().height(176.dp).clickable(onClickLabel = "Открыть материал", role = Role.Button, onClick = onOpen))
+                KnowledgeAssetImage(entry.article.id, path, Modifier.fillMaxWidth().height(210.dp).clickable(onClickLabel = "Открыть материал", role = Role.Button, onClick = onOpen))
             }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 val imagePath = entry.article.imageAssetPath
@@ -889,9 +889,6 @@ internal fun KnowledgeReader(
     val article = entry.article
     Column(Modifier.fillMaxSize().verticalScroll(readerScroll).padding(horizontal = DikoraTokens.pageGutter)) {
         article.imageAssetPath?.let { path ->
-            if (article.category in setOf(KnowledgeCategory.FUNGI, KnowledgeCategory.PLANTS, KnowledgeCategory.REPTILES)) {
-                Text("По фотографии нельзя надёжно определить вид, съедобность или безопасность.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface)
-            }
             KnowledgeGallery(article.id, article.title, path)
         }
         if (article.imageAssetPath == null) articleIllustrations[article.id]?.let { art ->
@@ -910,6 +907,13 @@ internal fun KnowledgeReader(
                     fontWeight = FontWeight.SemiBold)
             }
             Text(article.summary, style = MaterialTheme.typography.bodyMedium.scaledKnowledgeText(textScalePercent))
+            if (article.category in setOf(KnowledgeCategory.FUNGI, KnowledgeCategory.PLANTS, KnowledgeCategory.REPTILES)) {
+                Text(
+                    "По фотографии нельзя надёжно определить вид, съедобность или безопасность.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 androidx.compose.material3.OutlinedButton(
                     onClick = { onFavorite(!entry.personal.isFavorite) },
@@ -924,18 +928,6 @@ internal fun KnowledgeReader(
             }
         }
         KnowledgeVerificationNotice(article)
-        Surface(
-            modifier = Modifier.fillMaxWidth().padding(top = 14.dp),
-            shape = DikoraTokens.cardRadiusLarge,
-            color = MaterialTheme.colorScheme.surface
-        ) {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Краткое описание", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                Text("Полный материал и источники ниже.", style = MaterialTheme.typography.bodySmall)
-                Text(if (article.isOfflineAvailable) "Доступно офлайн" else "Может потребоваться сеть",
-                    style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
-            }
-        }
         if (article.subjects.isNotEmpty()) {
             Text("Субъекты в записях наблюдений: ${article.subjects.joinToString()}", style = MaterialTheme.typography.bodySmall)
         }
@@ -1097,24 +1089,26 @@ private fun KnowledgeArticleBody(body: String, textScalePercent: Int) {
     val blocks = remember(body) {
         body.replace("\r\n", "\n").split(Regex("""\n\s*\n"""))
             .map(String::trim).filter(String::isNotBlank)
-            .flatMap { block ->
-                val lines = block.lines()
-                if (lines.first().startsWith("## ") && lines.size > 1)
-                    listOf(lines.first(), lines.drop(1).joinToString("\n"))
-                else listOf(block)
-            }
     }
     val bodyStyle = MaterialTheme.typography.bodyLarge.scaledKnowledgeText(textScalePercent)
-    Text("Основной материал", modifier = Modifier.padding(top = 18.dp),
-        style = MaterialTheme.typography.titleLarge.scaledKnowledgeText(textScalePercent),
-        fontWeight = FontWeight.Bold)
     blocks.forEach { block ->
         val lines = block.lines().map(String::trim).filter(String::isNotBlank)
         when {
-            block.startsWith("## ") -> Text(block.removePrefix("## ").trim(),
-                modifier = Modifier.padding(top = 16.dp),
-                style = MaterialTheme.typography.titleMedium.scaledKnowledgeText(textScalePercent),
-                fontWeight = FontWeight.Bold)
+            block.startsWith("## ") -> {
+                val heading = block.lineSequence().first().removePrefix("## ").trim()
+                val rest = block.lineSequence().drop(1).joinToString("\n").trim()
+                Card(
+                    modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
+                    shape = DikoraTokens.cardRadius,
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
+                ) {
+                    Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text(heading, style = MaterialTheme.typography.titleSmall.scaledKnowledgeText(textScalePercent),
+                            fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+                        if (rest.isNotEmpty()) Text(rest, style = bodyStyle)
+                    }
+                }
+            }
             lines.isNotEmpty() && lines.all { it.startsWith("- ") || it.startsWith("• ") } ->
                 Column(Modifier.fillMaxWidth().padding(top = 10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     lines.forEach { line ->
@@ -1307,11 +1301,11 @@ private fun KnowledgeGalleryContent(articleId: String, title: String, primary: S
     }
     var expanded by rememberSaveable(articleId, primary) { mutableStateOf(false) }
     var selected by rememberSaveable(articleId, primary) { mutableIntStateOf(0) }
-    Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp))) {
+    Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceVariant)) {
     DikoraAssetImage(
         assetPath = primary,
         contentDescription = title,
-        modifier = Modifier.fillMaxWidth().height(208.dp).clickable(onClickLabel = "Открыть фотогалерею", role = Role.Button) { selected = 0; expanded = true },
+        modifier = Modifier.fillMaxWidth().height(280.dp).clickable(onClickLabel = "Открыть фотогалерею", role = Role.Button) { selected = 0; expanded = true },
         contentScale = ContentScale.Fit,
         shape = RoundedCornerShape(24.dp),
         fallbackIcon = Icons.AutoMirrored.Rounded.MenuBook,
