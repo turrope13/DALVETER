@@ -1,0 +1,222 @@
+name: DALVETER UI Feature catalogue glyph oracle GREEN
+on:
+  push:
+    branches: ['integration/petro-ui-catalogue-20261226']
+    paths: ['.github/workflows/petro-ui-catalogue-oracle-green.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-ui-catalogue-oracle-green
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-ui-catalogue-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '3b74b6cf09bbfad88d6f9648fb3c8d9d8a51e818' && github.event.after == github.sha &&
+      !startsWith('07d27537b3dd40460b6d676cd9702aa0e9cea2d1', '__CONFIRMED_') &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[ui-catalogue-oracle-green]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: 3b74b6cf09bbfad88d6f9648fb3c8d9d8a51e818
+      SOURCE_TREE: c88f9d1642c267887e55440ad49427969b30da38
+      BASELINE_RED_SOURCE: '07d27537b3dd40460b6d676cd9702aa0e9cea2d1'
+      BASELINE_RED_TREE: '3e8383cbfff52ee58cdc7101edac0f1ba1b4c5c3'
+      RED_RUN_ID: '51942853871'
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify reviewed diagnostic parent, test-only oracle delta and toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$BASELINE_RED_SOURCE" =~ ^[0-9a-f]{40}$ && "$BASELINE_RED_TREE" =~ ^[0-9a-f]{40}$ && "$RED_RUN_ID" =~ ^[0-9]+$ ]]
+          test "$BASELINE_RED_TREE" = '3e8383cbfff52ee58cdc7101edac0f1ba1b4c5c3'
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-only "$SOURCE" HEAD | sort)" = "$(printf '%s\n' '.github/workflows/petro-ui-catalogue-oracle-green.yml' 'app/src/test/java/ru/dikora/app/ui/screens/FeatureCatalogBadgeLayoutUiTest.kt')"
+          test "$(git diff --diff-filter=A --name-only "$SOURCE" HEAD)" = '.github/workflows/petro-ui-catalogue-oracle-green.yml'
+          test "$(git diff --diff-filter=M --name-only "$SOURCE" HEAD)" = 'app/src/test/java/ru/dikora/app/ui/screens/FeatureCatalogBadgeLayoutUiTest.kt'
+          test "$(git rev-parse "$SOURCE:app/src/main/java/ru/dikora/app/ui/screens/FeatureCatalogScreen.kt")" = '3ebe53ad9b1797075d1ed7d12d63eaf3de90c7e2'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/FeatureCatalogScreen.kt)" = '3ebe53ad9b1797075d1ed7d12d63eaf3de90c7e2'
+          test "$(git rev-parse "$SOURCE:app/src/test/java/ru/dikora/app/ui/screens/FeatureCatalogBadgeLayoutUiTest.kt")" = '70d974fd96788ca5bb1e91d56ec0be2dccd96129'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/FeatureCatalogBadgeLayoutUiTest.kt)" = '31a2368cadd7d451b33cbbdd2270b8228e380e42'
+          test -z "$(git status --porcelain)"
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-ui-catalogue-oracle-green" >> "$GITHUB_ENV"
+          echo 'UI_CATALOGUE_ORACLE_GREEN_SCOPE_OK exact FlowRow production retained; oracle test and workflow only'
+      - name: Verify independent baseline RED commit, job and actual split markers
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # Read-only GitHub Actions API; no raw log or authorization output.
+          api="https://api.github.com/repos/$GITHUB_REPOSITORY/actions/runs/$RED_RUN_ID"
+          curl --fail --silent --show-error --max-time 30 \
+            -H "Authorization: Bearer $GH_READ_TOKEN" -H 'Accept: application/vnd.github+json' \
+            -H 'X-GitHub-Api-Version: 2022-11-28' "$api" > "$RUNNER_TEMP/catalogue-red-run.json"
+          curl --fail --silent --show-error --max-time 30 \
+            -H "Authorization: Bearer $GH_READ_TOKEN" -H 'Accept: application/vnd.github+json' \
+            -H 'X-GitHub-Api-Version: 2022-11-28' "$api/jobs?filter=latest&per_page=100" > "$RUNNER_TEMP/catalogue-red-jobs.json"
+          curl --fail --silent --show-error --max-time 30 \
+            -H "Authorization: Bearer $GH_READ_TOKEN" -H 'Accept: application/vnd.github+json' \
+            -H 'X-GitHub-Api-Version: 2022-11-28' "https://api.github.com/repos/$GITHUB_REPOSITORY/commits/$BASELINE_RED_SOURCE" > "$RUNNER_TEMP/catalogue-baseline-red-commit.json"
+          python3 - <<'PYCODE'
+          import os,json
+          from pathlib import Path
+          root=Path(os.environ['RUNNER_TEMP'])
+          r=json.loads((root/'catalogue-red-run.json').read_text())
+          j=json.loads((root/'catalogue-red-jobs.json').read_text())
+          c=json.loads((root/'catalogue-baseline-red-commit.json').read_text())
+          assert c['sha']==os.environ['BASELINE_RED_SOURCE'] and c['commit']['tree']['sha']==os.environ['BASELINE_RED_TREE']
+          assert len(c['parents'])==1 and c['parents'][0]['sha']=='b1e98fe39ad82b462f9cb2117bc17015a761c5b5'
+          assert r['id']==int(os.environ['RED_RUN_ID']) and r['head_sha']==os.environ['BASELINE_RED_SOURCE']
+          assert r['status']=='completed' and r['conclusion']=='success' and r['run_attempt']==1
+          assert r['event']=='push' and r['head_branch']=='integration/petro-ui-catalogue-oracle-red-20261226'
+          assert r['name']=='DALVETER UI Feature catalogue glyph oracle baseline RED'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0]
+          assert job['name']=='verify' and job['conclusion']=='success'
+          steps={s['name']:s['conclusion'] for s in job['steps']}
+          for name in ('Verify reviewed parent, test-only scope and toolchain',
+                       'Run exact catalogue badge regressions, no native or packaging',
+                       'Require actual normal-phone JOURNAL split under strengthened oracle'):
+              assert steps.get(name)=='success', 'RED verification did not execute successfully'
+          assert isinstance(job['id'],int) and job['id']>0
+          (root/'catalogue-red-job-id').write_text(str(job['id']))
+          PYCODE
+          red_job_id=$(cat "$RUNNER_TEMP/catalogue-red-job-id")
+          [[ "$red_job_id" =~ ^[0-9]+$ ]]
+          # The API redirects to a temporary signed object. Do not use
+          # --location-trusted or forward the token to another host.
+          curl --fail --silent --show-error --location --max-time 30 --max-filesize 8000000 \
+            -H "Authorization: Bearer $GH_READ_TOKEN" -H 'Accept: application/vnd.github+json' \
+            -H 'X-GitHub-Api-Version: 2022-11-28' \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/jobs/$red_job_id/logs" > "$RUNNER_TEMP/catalogue-red-job.log"
+          python3 - <<'PYCODE'
+          import os,re,gzip
+          from pathlib import Path
+          path=Path(os.environ['RUNNER_TEMP'])/'catalogue-red-job.log'
+          assert 0<path.stat().st_size<=8_000_000
+          raw=path.read_bytes()
+          if raw.startswith(b'\x1f\x8b'):
+              with gzip.open(path,'rb') as handle: raw=handle.read(16_000_001)
+              assert len(raw)<=16_000_000
+          # Accept actual marker output lines, not echoed shell/Python script source.
+          lines=[]
+          for line in raw.decode('utf-8',errors='strict').splitlines():
+              line=re.sub(r'\x1b\[[0-9;]*m','',line)
+              line=re.sub(r'^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z\s+','',line).strip()
+              lines.append(line)
+          def exact(pattern): return [re.fullmatch(pattern,s) for s in lines if re.fullmatch(pattern,s)]
+          counts=exact(r'UI_CATALOGUE_ORACLE_RED_TESTS executed=2 failed=([12]) skipped=0')
+          normal=exact(r'UI_CATALOGUE_ORACLE_SPLIT_REJECTED historyBadgeDoesNotSplitOnNormalPhone lines=(\d+) font=1\.0')
+          compact=exact(r'UI_CATALOGUE_ORACLE_SPLIT_REJECTED allLongBadgesRemainCompleteAtDoubleFont lines=(\d+) font=2\.0')
+          receipt=exact(r'UI_CATALOGUE_ORACLE_RED_CONFIRMED normal JOURNAL split; compact=(intended RED|PASS)')
+          assert len(counts)==len(normal)==len(receipt)==1, 'baseline RED receipt not exact'
+          assert int(normal[0].group(1))>1 and all(int(m.group(1))>1 for m in compact)
+          assert len(compact)==(1 if receipt[0].group(1)=='intended RED' else 0)
+          assert int(counts[0].group(1))==1+len(compact)
+          print('UI_CATALOGUE_ORACLE_BASELINE_RED_RECEIPT_OK actual normal JOURNAL split and matching compact outcome')
+          PYCODE
+      - name: Run exact same strengthened oracle against unchanged FlowRow, no native or packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+            :app:testDebugUnitTest
+            --tests 'ru.dikora.app.ui.screens.FeatureCatalogBadgeLayoutUiTest.historyBadgeDoesNotSplitOnNormalPhone'
+            --tests 'ru.dikora.app.ui.screens.FeatureCatalogBadgeLayoutUiTest.allLongBadgesRemainCompleteAtDoubleFont')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/reconcile-dry.txt" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/reconcile-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*)[[:space:]]' "$RUNNER_TEMP/reconcile-dry.txt"; then exit 1; fi
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/reconcile-test.log" 2>&1 || rc=$?
+          echo "UI_CATALOGUE_ORACLE_GREEN_GRADLE_RC=$rc"
+          test "$rc" -eq 0
+      - name: Require 2 of 2 unchanged oracle tests pass with native glyph evidence
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PYCODE'
+          import re,json,xml.etree.ElementTree as ET
+          from pathlib import Path
+          cls='ru.dikora.app.ui.screens.FeatureCatalogBadgeLayoutUiTest'
+          expected={(cls,'historyBadgeDoesNotSplitOnNormalPhone'),(cls,'allLongBadgesRemainCompleteAtDoubleFont')}
+          tags={'JOURNAL':7,'FIELD MODE':9,'INTELLIGENCE':12}
+          num=r'(?:-?[0-9]{1,10}(?:\.[0-9]{1,8})?(?:[eE][+-]?[0-9]{1,3})?|NaN|-?Infinity)'
+          p=re.compile(r'FEATURE_CATALOG_BADGE_GLYPH_MEASURE tag=(?P<tag>JOURNAL|FIELD MODE|INTELLIGENCE) '
+              r'lines=(?P<lines>[0-9]{1,3}) font=(?P<font>1\.0|2\.0) ow=(?P<ow>true|false) oh=(?P<oh>true|false) '
+              r'ellipsis=(?P<ellipsis>true|false) lineFit=(?P<lineFit>true|false) end=(?P<end>-?[0-9]{1,3})/(?P<length>[0-9]{1,3}) '
+              r'boxPx=(?P<w>[0-9]{1,10})x(?P<h>[0-9]{1,10}) maxPx=(?P<max>[0-9]{1,10}x[0-9]{1,10}) '
+              r'linePx=\[(?P<linePx>'+num+r')\] paragraphPx=(?P<paragraph>'+num+r'x'+num+r') '
+              r'lineEdgesFit=(?P<edges>true|false) glyphsFit=(?P<glyphs>true|false) glyphCount=(?P<count>[0-9]{1,3}) '
+              r'reconstructedWidthOnly=(?P<reconstructed>true|false)')
+          q=re.compile(r'FEATURE_CATALOG_NATIVE_GLYPH_INK_OK tag=(?P<tag>JOURNAL|FIELD MODE|INTELLIGENCE) chars=(?P<count>[0-9]{1,3}) boxPx=(?P<w>[0-9]{1,10})x(?P<h>[0-9]{1,10})')
+          seen=set(); failures=[]; skips=0; measures={}; inks=set(); pending=None
+          for file in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              assert file.stat().st_size <= 4_000_000
+              root=ET.parse(file).getroot()
+              for c in root.iter('testcase'):
+                  key=(c.get('classname'),c.get('name'))
+                  assert key in expected and key not in seen, 'unexpected or duplicate test'
+                  seen.add(key)
+                  if c.find('failure') is not None or c.find('error') is not None: failures.append(key)
+                  if c.find('skipped') is not None: skips+=1
+              for out in root.iter('system-out'):
+                  for line in (out.text or '').splitlines():
+                      if line.startswith('FEATURE_CATALOG_BADGE_GLYPH_MEASURE '):
+                          assert pending is None, 'missing native proof for previous badge'
+                          m=p.fullmatch(line); assert m is not None, 'malformed measurement'
+                          d=m.groupdict(); key=(d['font'],d['tag']); assert key not in measures
+                          assert d['lines']=='1' and d['oh']==d['ellipsis']=='false' and d['lineFit']==d['edges']==d['glyphs']=='true'
+                          assert int(d['end'])==int(d['length'])==len(d['tag']) and int(d['count'])==tags[d['tag']]
+                          assert (d['ow']=='true')==(d['reconstructed']=='true')
+                          assert int(d['w'])>0 and int(d['h'])>0
+                          pending=key; measures[key]=d
+                      elif line.startswith('FEATURE_CATALOG_NATIVE_GLYPH_INK_OK '):
+                          m=q.fullmatch(line)
+                          # Native title markers are not badge measurements and are not printed.
+                          if m is None: continue
+                          d=m.groupdict(); assert pending is not None and pending[1]==d['tag'], 'unmatched native proof'
+                          original=measures[pending]
+                          assert int(d['count'])==tags[d['tag']]
+                          assert abs(int(d['w'])-int(original['w']))<=1 and abs(int(d['h'])-int(original['h']))<=1
+                          inks.add(pending); pending=None
+          print(f'UI_CATALOGUE_ORACLE_GREEN_TESTS executed={len(seen)} failed={len(failures)} skipped={skips}')
+          assert seen==expected and skips==0 and not failures, 'not the expected GREEN'
+          keys={(font,tag) for font in ('1.0','2.0') for tag in tags}
+          assert pending is None and set(measures)==inks==keys, 'missing real native glyph proof'
+          for key,d in sorted(measures.items()): print('UI_CATALOGUE_ORACLE_GREEN_MEASURE',json.dumps(d,sort_keys=True,separators=(',',':')))
+          print('UI_CATALOGUE_ORACLE_GREEN_CONFIRMED 2/2 tests, six real badge glyph proofs, no screenshot file claimed')
+          PYCODE
