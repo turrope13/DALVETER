@@ -29,7 +29,8 @@ internal fun SwissHomeMasthead(onOpenMenu: () -> Unit, onOpenOverview: () -> Uni
     val tokens = resolveDalveterSwissPresentation(MaterialTheme.colorScheme, LocalDalveterAppearanceSettings.current)
     BoxWithConstraints(Modifier.fillMaxWidth().background(tokens.canvas).testTag("home-header-chrome")) {
         val compact = maxWidth < 390.dp || LocalDensity.current.fontScale > 1.05f
-        Column(Modifier.fillMaxWidth().testTag("home-swiss-masthead").padding(horizontal = 16.dp, vertical = 10.dp),
+        val reference=LocalHomeSwissExactReference.current && !compact
+        Column(Modifier.fillMaxWidth().testTag("home-swiss-masthead").padding(horizontal = 16.dp, vertical = if(reference)17.dp else 10.dp),
             verticalArrangement = Arrangement.spacedBy(3.dp)) {
             if (compact) {
                 Text("DALVETER", Modifier.fillMaxWidth().testTag("home-header-title"),
@@ -41,7 +42,7 @@ internal fun SwissHomeMasthead(onOpenMenu: () -> Unit, onOpenOverview: () -> Uni
             } else {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Text("DALVETER", Modifier.testTag("home-header-title"),
-                        fontSize = 32.sp, lineHeight = 36.sp, fontWeight = FontWeight.Black, color = tokens.ink)
+                        fontSize = if(reference)37.sp else 32.sp, lineHeight = if(reference)42.sp else 36.sp, fontWeight = FontWeight.Black, color = tokens.ink)
                     Canvas(Modifier.size(43.dp, 32.dp).testTag("home-swiss-brand-mark")) {
                         val p = Path().apply {
                             moveTo(0f, size.height); lineTo(size.width*.25f, size.height*.33f)
