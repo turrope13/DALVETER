@@ -803,7 +803,11 @@ object DikoraAssetBitmapCache {
             if (bitmap.allocationByteCount <= cache.maxSize()) cache.put(path, bitmap)
         }
     }
+    fun drop(cacheKey: String) { synchronized(cache) { cache.remove(cacheKey) } }
     fun clear() { synchronized(cache) { cache.evictAll() } }
+    fun key(assetPath: String, maxEdge: Int) = "${boundedDikoraImageEdge(maxEdge)}:$assetPath"
+    suspend fun prefetch(context: android.content.Context, assetPath: String, maxEdge: Int): Bitmap? =
+        getOrDecode(key(assetPath, maxEdge)) { decodeDikoraAsset(context, assetPath, boundedDikoraImageEdge(maxEdge)) }
     private val decodeLocks = Array(16) { kotlinx.coroutines.sync.Mutex() }
     suspend fun getOrDecode(path: String, decode: () -> Bitmap?): Bitmap? {
         get(path)?.let { return it }
@@ -822,6 +826,46 @@ object DikoraAssetBitmapCache {
     }
 }
 
+/** Bundled species photos are already capped at 1024 px, so the list can skip a bounds pass. */
+internal fun decodeDikoraAsset(context: android.content.Context, assetPath: String, decodeEdge: Int): Bitmap? = try {
+    val sample = if (assetPath.startsWith("knowledge/photos/")) {
+        dikoraImageSampleSize(1024, 1024, decodeEdge)
+    } else {
+        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        context.assets.open(assetPath).use { BitmapFactory.decodeStream(it, null, bounds) }
+        if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null
+        dikoraImageSampleSize(bounds.outWidth, bounds.outHeight, decodeEdge)
+    }
+    val options = BitmapFactory.Options().apply {
+        inSampleSize = sample
+        inPreferredConfig = if (assetPath.startsWith("knowledge/photos/") && decodeEdge <= KNOWLEDGE_THUMBNAIL_EDGE) {
+            Bitmap.Config.RGB_565
+        } else Bitmap.Config.ARGB_8888
+    }
+    context.assets.open(assetPath).use { BitmapFactory.decodeStream(it, null, options) }?.let { decoded ->
+        if (!dikoraDecodedImageFits(decoded.width, decoded.height, decoded.allocationByteCount, decodeEdge)) {
+            decoded.recycle()
+            return null
+        }
+        // Five tiles share a visible sheet divider at row 222 of 243.
+        when (assetPath) {
+            "visual/gear_binoculars.webp", "visual/gear_compass.webp",
+            "visual/gear_flashlight.webp", "visual/gear_gps_receiver.webp",
+            "visual/gear_headlamp.webp" -> Bitmap.createBitmap(
+                decoded, 0, 0, decoded.width, (decoded.height * 221 / 243).coerceAtLeast(1)
+            ).also { if (it !== decoded) decoded.recycle() }
+            else -> decoded
+        }
+    }
+} catch (_: OutOfMemoryError) {
+    DikoraAssetBitmapCache.clear()
+    null
+} catch (cancelled: kotlinx.coroutines.CancellationException) {
+    throw cancelled
+} catch (_: Exception) {
+    null
+}
+
 @Composable
 fun DikoraAssetImage(
     assetPath: String,
@@ -832,8 +876,7 @@ fun DikoraAssetImage(
     fallbackIcon: ImageVector? = null,
     maxEdge: Int = 1600
 ) {
-    val decodeEdge = boundedDikoraImageEdge(maxEdge)
-    val cacheKey = "$decodeEdge:$assetPath"
+    val cacheKey = DikoraAssetBitmapCache.key(assetPath, maxEdge)
     androidx.compose.runtime.key(cacheKey) {
     val context = LocalContext.current
     val cachedBitmap = remember(cacheKey) { DikoraAssetBitmapCache.get(cacheKey) }
@@ -843,45 +886,7 @@ fun DikoraAssetImage(
             return@produceState
         }
         val loaded = withContext(Dispatchers.IO) {
-            DikoraAssetBitmapCache.getOrDecode(cacheKey) { try {
-                val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-                context.assets.open(assetPath).use { BitmapFactory.decodeStream(it, null, bounds) }
-                if (bounds.outWidth <= 0 || bounds.outHeight <= 0) null
-                else {
-                    val options = BitmapFactory.Options().apply {
-                        inSampleSize = dikoraImageSampleSize(bounds.outWidth, bounds.outHeight, decodeEdge)
-                        inPreferredConfig = Bitmap.Config.ARGB_8888
-                    }
-                    context.assets.open(assetPath).use { BitmapFactory.decodeStream(it, null, options) }?.let { decoded ->
-                        if (dikoraDecodedImageFits(decoded.width, decoded.height, decoded.allocationByteCount, decodeEdge)) {
-                            // Five tiles share a visible sheet divider at row 222 of 243.
-                            // Keep source bytes intact and trim before inserting into the bitmap cache.
-                            when (assetPath) {
-                                "visual/gear_binoculars.webp", "visual/gear_compass.webp",
-                                "visual/gear_flashlight.webp", "visual/gear_gps_receiver.webp",
-                                "visual/gear_headlamp.webp" -> Bitmap.createBitmap(
-                                    decoded, 0, 0, decoded.width, (decoded.height * 221 / 243).coerceAtLeast(1)
-                                ).also { if (it !== decoded) decoded.recycle() }
-                                else -> decoded
-                            }
-                        }
-                        else {
-                            // This bitmap has not been published or cached.
-                            decoded.recycle()
-                            null
-                        }
-                    }
-                }
-            } catch (_: OutOfMemoryError) {
-                // Optional illustration: release cached references and retain the text UI.
-                // Do not recycle bitmaps that may still be displayed by another composable.
-                DikoraAssetBitmapCache.clear()
-                null
-            } catch (cancelled: kotlinx.coroutines.CancellationException) {
-                throw cancelled
-            } catch (_: Exception) {
-                null
-            } }
+            DikoraAssetBitmapCache.prefetch(context, assetPath, maxEdge)
         }
         value = loaded
     }

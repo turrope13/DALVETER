@@ -135,8 +135,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.isSpecified
 import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.async
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.sync.Mutex
@@ -1232,16 +1234,31 @@ internal fun KnowledgeAssetImage(
 ) {
     androidx.compose.runtime.key(articleId, path) {
         val context = LocalContext.current.applicationContext
-        val gallery by produceState<KnowledgePhotoGallery?>(null, context, articleId, path) {
-            value = loadBundledKnowledgeGallery(context, articleId, path)
+        val ready by produceState<Boolean?>(null, context, articleId, path) {
+            value = try {
+                coroutineScope {
+                    val checked = async(Dispatchers.IO) { loadBundledKnowledgeGallery(context, articleId, path) }
+                    val warmed = async(Dispatchers.IO) {
+                        ru.dikora.app.ui.theme.DikoraAssetBitmapCache.prefetch(context, path, KNOWLEDGE_THUMBNAIL_EDGE)
+                    }
+                    val accepted = checked.await().photos.firstOrNull()?.path == path && warmed.await() != null
+                    if (!accepted) ru.dikora.app.ui.theme.DikoraAssetBitmapCache.drop(
+                        ru.dikora.app.ui.theme.DikoraAssetBitmapCache.key(path, KNOWLEDGE_THUMBNAIL_EDGE)
+                    )
+                    accepted
+                }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                false
+            }
         }
-        val cover = gallery?.photos?.firstOrNull()
-        if (cover != null && cover.path == path) {
-            KnowledgeReviewedThumbnail(cover.path, modifier, shape = shape)
+        if (ready == true) {
+            KnowledgeReviewedThumbnail(path, modifier, shape = shape)
         } else {
             // Never display an unreviewed or mismatched species photo.
             Box(modifier.background(MaterialTheme.colorScheme.surfaceVariant, shape), contentAlignment = Alignment.Center) {
-                Icon(Icons.AutoMirrored.Rounded.MenuBook, contentDescription = if (gallery == null) "Проверяем иллюстрацию" else "Иллюстрация недоступна",
+                Icon(Icons.AutoMirrored.Rounded.MenuBook, contentDescription = if (ready == null) "Проверяем иллюстрацию" else "Иллюстрация недоступна",
                     tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(24.dp))
             }
         }
@@ -1309,8 +1326,26 @@ private fun KnowledgeGallery(articleId: String, title: String, primary: String) 
 private fun KnowledgeGalleryContent(articleId: String, title: String, primary: String) {
     val context = LocalContext.current.applicationContext
     val gallery by produceState<KnowledgePhotoGallery?>(null, context, articleId, primary) {
-        value = withContext(Dispatchers.IO) {
-            loadBundledKnowledgeGallery(context, articleId, primary)
+        value = try {
+            coroutineScope {
+                val checked = async(Dispatchers.IO) { loadBundledKnowledgeGallery(context, articleId, primary) }
+                val warmed = async(Dispatchers.IO) {
+                    ru.dikora.app.ui.theme.DikoraAssetBitmapCache.prefetch(context, primary, KNOWLEDGE_READER_IMAGE_EDGE)
+                }
+                val result = checked.await()
+                if (result.photos.none { it.path == primary }) {
+                    ru.dikora.app.ui.theme.DikoraAssetBitmapCache.drop(
+                        ru.dikora.app.ui.theme.DikoraAssetBitmapCache.key(primary, KNOWLEDGE_READER_IMAGE_EDGE)
+                    )
+                } else {
+                    warmed.await()
+                }
+                result
+            }
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            KnowledgePhotoGallery(emptyList())
         }
     }
     val loaded = gallery

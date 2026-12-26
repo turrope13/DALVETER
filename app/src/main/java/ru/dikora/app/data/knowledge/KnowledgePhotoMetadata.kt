@@ -16,22 +16,29 @@ internal data class KnowledgePhotoGallery(val photos: List<KnowledgePhoto>, val 
  * Access to the private JSONObject is serialized; callers receive only immutable photo records.
  */
 internal object BundledKnowledgePhotoCredits {
+    private val gate = Any()
     private var cached: JSONObject? = null
-    private val verifiedAssets = mutableMapOf<String, Boolean>()
+    private val verifiedAssets = java.util.concurrent.ConcurrentHashMap<String, Boolean>()
 
-    @Synchronized
     fun gallery(context: android.content.Context, articleId: String, primary: String): KnowledgePhotoGallery {
-        val root = cached ?: context.applicationContext.assets.open("knowledge/photo-credits.json")
+        val root = credits(context)
+        return readKnowledgePhotoGallery(root, articleId, primary) { photo -> assetBytesMatch(context, photo) }
+    }
+
+    private fun credits(context: android.content.Context): JSONObject = synchronized(gate) {
+        cached ?: context.applicationContext.assets.open("knowledge/photo-credits.json")
             .bufferedReader(Charsets.UTF_8).use { JSONObject(it.readText()) }.also { cached = it }
-        return readKnowledgePhotoGallery(root, articleId, primary) { photo ->
-            verifiedAssets.getOrPut(photo.path) {
-                try {
-                    context.applicationContext.assets.open(photo.path).use { stream ->
-                        matchesKnowledgePhoto(stream, photo.path.substringAfterLast('/').removeSuffix(".webp"))
-                    }
-                } catch (_: java.io.IOException) { false }
+    }
+
+    /** Hash outside the catalog lock so a scrolling list can check several files at once. */
+    private fun assetBytesMatch(context: android.content.Context, photo: KnowledgePhoto): Boolean {
+        verifiedAssets[photo.path]?.let { return it }
+        val matches = try {
+            context.applicationContext.assets.open(photo.path).use { stream ->
+                matchesKnowledgePhoto(stream, photo.path.substringAfterLast('/').removeSuffix(".webp"))
             }
-        }
+        } catch (_: java.io.IOException) { false }
+        return verifiedAssets.putIfAbsent(photo.path, matches) ?: matches
     }
 }
 
@@ -71,16 +78,23 @@ private fun parseKnowledgePhoto(row: JSONObject): KnowledgePhoto? {
     val transformations = required("transformations") ?: return null
     if (safePhotoUri(source) == null || safePhotoUri(required("originalUrl") ?: return null) == null) return null
     val uri = safePhotoUri(licenseUrl) ?: return null
-    val expected = when (license) {
-        "CC0-1.0" -> "/publicdomain/zero/1.0"
-        "CC-BY-2.0", "CC-BY-SA-2.0", "CC-BY-3.0", "CC-BY-4.0", "CC-BY-SA-3.0", "CC-BY-SA-4.0" ->
-            "/licenses/" + license.removePrefix("CC-").substringBeforeLast('-').lowercase(Locale.ROOT) + "/" + license.substringAfterLast('-')
-        else -> return null
-    }
-    if (uri.host != "creativecommons.org" ||
-        !uri.path.matches(Regex(Regex.escape(expected) + "(?:/deed\\.[a-zA-Z-]+)?/?")) ||
-        uri.query != null || uri.fragment != null) return null
+    if (!knowledgeLicenseMatches(license, uri) || uri.query != null || uri.fragment != null) return null
     return KnowledgePhoto(path, author, license, source, licenseUrl, description, transformations)
+}
+
+/** Accept the spaced Wikimedia labels ("CC BY-SA 4.0") when the link is still a Creative Commons deed. */
+private fun knowledgeLicenseMatches(license: String, uri: URI): Boolean {
+    if (uri.host != "creativecommons.org") return false
+    val key = license.trim().uppercase(Locale.ROOT).replace(' ', '-')
+    val path = uri.path
+    val pattern = when {
+        key == "CC0" || key == "CC0-1.0" -> "/publicdomain/zero/1\\.0"
+        key == "PUBLIC-DOMAIN" -> "/publicdomain/mark/1\\.0"
+        key.startsWith("CC-BY-SA-") -> "/licenses/by-sa/[0-9.]+"
+        key.startsWith("CC-BY-") -> "/licenses/by/[0-9.]+"
+        else -> return false
+    }
+    return path.matches(Regex(pattern + "(?:/deed\\.[a-zA-Z-]+)?/?"))
 }
 
 private fun safePhotoUri(value: String): URI? = if (isSafeKnowledgeSource(value)) URI(value) else null

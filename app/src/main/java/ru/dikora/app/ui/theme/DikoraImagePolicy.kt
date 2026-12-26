@@ -30,4 +30,4 @@ internal class DikoraImageDecodeLimiter(parallelism: Int = 2) {
     suspend fun <T> run(block: () -> T): T = permits.withPermit(block)
 }
 
-internal val dikoraImageDecodeLimiter = DikoraImageDecodeLimiter()
+internal val dikoraImageDecodeLimiter = DikoraImageDecodeLimiter(4)
