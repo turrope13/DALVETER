@@ -132,6 +132,7 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.testTag
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collect
@@ -970,7 +971,7 @@ private fun JournalAnalyticsScreen(
             verticalArrangement = Arrangement.spacedBy(DikoraTokens.spaceSmall)
         ) {
             item {
-                JournalAnalyticsCard(title = "Выезды") {
+                JournalAnalyticsCard(title = "Выезды", decorativeAssetPath = "images/planner_hero.jpg") {
                     Text("Всего записей: ${journalStats.totalOutings}", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                     Text("Завершено: ${journalStats.completedOutings}", style = MaterialTheme.typography.bodyMedium)
                     if (eventSelection.ambiguousIds.isNotEmpty() || dashboard.excludedIdentities > 0) {
@@ -1236,10 +1237,12 @@ internal fun JournalAnalyticsComparisonButton(label: String, enabled: Boolean, o
 /** Read-only analytics presentation, not an interpretation of the supplied statistics.
  * Content owns its existing status colors, actions, values and warnings. */
 @Composable
-internal fun JournalAnalyticsCard(title: String, modifier: Modifier = Modifier,
+internal fun JournalAnalyticsCard(title: String, modifier: Modifier = Modifier, decorativeAssetPath: String? = null,
     content: @Composable ColumnScope.() -> Unit) {
     val colors = MaterialTheme.colorScheme
     val appearance = LocalDalveterAppearanceSettings.current
+    val presentation = ru.dikora.app.ui.theme.resolveDalveterV2Presentation(appearance, colors)
+    val decorate = presentation != null && presentation.strength > 0f && LocalDensity.current.fontScale < 1.3f
     val compact = appearance.density == AppearanceDensity.COMPACT
     val premium = isDalveterPremiumAppearance(appearance)
     val shape = if (premium) RoundedCornerShape(if (appearance.cardShape == AppearanceCardShape.ROUNDED) 32.dp else 24.dp)
@@ -1252,6 +1255,17 @@ internal fun JournalAnalyticsCard(title: String, modifier: Modifier = Modifier,
             Text(title, modifier = Modifier.fillMaxWidth().semantics { heading() },
                 textAlign = androidx.compose.ui.text.style.TextAlign.Center, style = MaterialTheme.typography.titleMedium,
                 color = if (premium) colors.onSurface else colors.primary, fontWeight = FontWeight.Bold)
+            if (decorate) {
+                if (decorativeAssetPath != null) {
+                    Box(Modifier.fillMaxWidth().height(64.dp).testTag("journal-v2-photo")) {
+                        DikoraAssetImage(decorativeAssetPath, null, Modifier.matchParentSize(),
+                            shape = RoundedCornerShape(14.dp), maxEdge = 640)
+                    }
+                }
+                Box(Modifier.align(Alignment.CenterHorizontally).width(88.dp).height(18.dp).testTag("journal-v2-motif")) {
+                    ru.dikora.app.ui.theme.DalveterV2DecorativeMotif(Modifier.matchParentSize(), appearance, colors)
+                }
+            }
             content()
         }
     }

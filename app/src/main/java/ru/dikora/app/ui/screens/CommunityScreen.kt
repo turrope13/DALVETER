@@ -65,6 +65,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
@@ -110,6 +112,10 @@ import ru.dikora.app.data.appearance.AppearanceCardShape
 import ru.dikora.app.data.appearance.AppearanceDensity
 import ru.dikora.app.data.appearance.AppearanceGlassMode
 import ru.dikora.app.ui.theme.DalveterIconKey
+import ru.dikora.app.ui.theme.DalveterV2DecorativeMotif
+import ru.dikora.app.ui.theme.dalveterV2PanelChrome
+import ru.dikora.app.ui.theme.resolveDalveterV2Presentation
+import ru.dikora.app.ui.theme.DikoraAssetImage
 import ru.dikora.app.ui.theme.DalveterStyledIcon
 import ru.dikora.app.ui.theme.LocalDalveterAppearanceSettings
 import ru.dikora.app.ui.theme.isDalveterPremiumAppearance
@@ -464,7 +470,7 @@ fun CommunityScreen(
                     screenError?.let { CommunityNotice(it, error = true) }
                     when (section) {
                         CommunitySection.OVERVIEW -> {
-                            CommunitySectionHeading("Мастерская материалов", "Локальные материалы и подготовка · публикация в интернете не подключена")
+                            CommunitySectionHeading("Мастерская материалов", "Локальные материалы и подготовка · публикация в интернете не подключена", v2Illustration = true)
                             DikoraPrimaryButton(onClick = ::openNewDraft,
                                 modifier = Modifier.fillMaxWidth().testTag("community-create-draft")) {
                                 DalveterStyledIcon(DalveterIconKey.ADD, contentDescription = null, modifier = Modifier.size(22.dp))
@@ -1309,10 +1315,13 @@ private fun CommunityMetricCard(metric: CommunityMetric, modifier: Modifier = Mo
     val appearance = LocalDalveterAppearanceSettings.current
     val premium = isDalveterPremiumAppearance(appearance)
     val shape = if (premium) RoundedCornerShape(if (appearance.cardShape == AppearanceCardShape.ROUNDED) 20.dp else 14.dp) else communityCardShape()
-    Card(modifier.padding(vertical = 4.dp).then(if (premium) Modifier.heightIn(min = 88.dp) else Modifier).testTag("community-metric-${metric.key}"),
+    val v2 = resolveDalveterV2Presentation(appearance, colors)?.takeIf { it.strength > 0f }
+    Card(modifier.padding(vertical = 4.dp).then(if (premium) Modifier.heightIn(min = 88.dp) else Modifier)
+        .testTag("community-metric-${metric.key}").dalveterV2PanelChrome(v2, shape),
         shape = shape,
-        colors = CardDefaults.cardColors(containerColor = if (premium) colors.surfaceContainerHigh else colors.surface, contentColor = colors.onSurface),
-        border = if (premium) null else BorderStroke(1.dp, colors.outlineVariant),
+        colors = CardDefaults.cardColors(containerColor = if (v2 != null) Color.Transparent
+            else if (premium) colors.surfaceContainerHigh else colors.surface, contentColor = colors.onSurface),
+        border = if (v2 != null || premium) null else BorderStroke(1.dp, colors.outlineVariant),
         elevation = if (premium) CardDefaults.cardElevation() else CardDefaults.cardElevation(defaultElevation = 1.dp)) {
         Column(Modifier.fillMaxWidth().padding(communityCardPadding(13.dp, 10.dp))) {
             Text(metric.value, style = MaterialTheme.typography.headlineSmall, color = colors.primary, fontWeight = FontWeight.Bold)
@@ -1336,15 +1345,30 @@ private fun NetworkUnavailableCard(text: String) {
 @Composable
 private fun CommunityEmptyCard(title: String, message: String) {
     val colors = MaterialTheme.colorScheme
-    val premium = isDalveterPremiumAppearance(LocalDalveterAppearanceSettings.current)
-    Card(Modifier.fillMaxWidth().padding(vertical = 8.dp), shape = communityCardShape(),
-        colors = CardDefaults.cardColors(containerColor = colors.surface, contentColor = colors.onSurface),
-        border = if (premium) null else BorderStroke(1.dp, colors.outlineVariant),
+    val appearance = LocalDalveterAppearanceSettings.current
+    val premium = isDalveterPremiumAppearance(appearance)
+    val shape = communityCardShape()
+    val v2 = resolveDalveterV2Presentation(appearance, colors)?.takeIf { it.strength > 0f }
+    val font = LocalDensity.current.fontScale
+    val decorativeEdges = v2 != null && font.isFinite() && font > 0f && font < 1.3f
+    Card(Modifier.fillMaxWidth().padding(vertical = 8.dp)
+        .then(if (v2 != null) Modifier.testTag("community-v2-empty-panel") else Modifier)
+        .dalveterV2PanelChrome(v2, shape), shape = shape,
+        colors = CardDefaults.cardColors(containerColor = if (v2 != null) Color.Transparent else colors.surface, contentColor = colors.onSurface),
+        border = if (v2 != null || premium) null else BorderStroke(1.dp, colors.outlineVariant),
         elevation = CardDefaults.cardElevation(defaultElevation = if (premium) 2.dp else 1.dp)) {
-        Column(Modifier.fillMaxWidth().background(colors.surface).padding(communityCardPadding(16.dp, 12.dp)),
+        Column(Modifier.fillMaxWidth().then(if (v2 == null) Modifier.background(colors.surface) else Modifier)
+            .padding(communityCardPadding(16.dp, 12.dp)),
             horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            // No illustrative participant, photo or fake material in an empty local view.
-            CommunityDecorativeBadge(DalveterIconKey.NOTES, 48.dp)
+            // Existing local NOTES badge remains central. Abstract decorative
+            // edges never imply a participant, photograph, post or network result.
+            if (decorativeEdges) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    DalveterV2DecorativeMotif(Modifier.size(12.dp, 36.dp).testTag("community-v2-empty-left"))
+                    CommunityDecorativeBadge(DalveterIconKey.NOTES, 48.dp, tag = "community-v2-empty-badge")
+                    DalveterV2DecorativeMotif(Modifier.size(12.dp, 36.dp).testTag("community-v2-empty-right"))
+                }
+            } else CommunityDecorativeBadge(DalveterIconKey.NOTES, 48.dp)
             Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             Text(message, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
         }
@@ -1352,10 +1376,33 @@ private fun CommunityEmptyCard(title: String, message: String) {
 }
 
 @Composable
-private fun CommunitySectionHeading(title: String, caption: String) {
+private fun CommunitySectionHeading(title: String, caption: String, v2Illustration: Boolean = false) {
+    val appearance = LocalDalveterAppearanceSettings.current
+    val colors = MaterialTheme.colorScheme
+    val v2 = if (v2Illustration) resolveDalveterV2Presentation(appearance, colors)?.takeIf { it.strength > 0f } else null
+    val font = LocalDensity.current.fontScale
     Column(Modifier.fillMaxWidth().padding(top = communityCardPadding(DikoraTokens.spaceMedium, 12.dp),
         bottom = communityCardPadding(DikoraTokens.spaceSmall, 6.dp))) {
-        Text(title, modifier = Modifier.semantics { heading() },
+        if (v2 != null && font.isFinite() && font > 0f && font < 1.3f) {
+            BoxWithConstraints(Modifier.fillMaxWidth()) {
+                if (maxWidth >= 340.dp) {
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(title, modifier = Modifier.weight(1f).semantics { heading() },
+                            style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+                        // Original tiny decorative generated crop from approved board:
+                        // assets/images/dalveter/README.md. Never a real post or location.
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            DikoraAssetImage("images/dalveter/season_winter.webp", contentDescription = null,
+                                modifier = Modifier.size(64.dp, 36.dp).testTag("community-v2-overview-art"),
+                                shape = RoundedCornerShape(8.dp), contentScale = ContentScale.FillBounds, maxEdge = 128)
+                            DalveterV2DecorativeMotif(Modifier.size(12.dp, 36.dp).testTag("community-v2-overview-motif"))
+                        }
+                    }
+                } else Text(title, modifier = Modifier.semantics { heading() },
+                    style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            }
+        } else Text(title, modifier = Modifier.semantics { heading() },
             style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
         Text(caption, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
