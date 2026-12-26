@@ -95,7 +95,7 @@ class SwissBackupGuestUiTest {
         // The only actual tap is the existing in-app Back control; the test callback is inert.
         compose.onNodeWithContentDescription("Назад").performScrollTo().assertIsDisplayed().assertHasClickAction()
             .assertIsEnabled().performTouchInput { click(center) }
-        readable("Создание и проверка архива данных")
+        readable("Создание и проверка архива данных",diagnosticScope=scope)
         val title=readable("Резервное копирование",requireComplete=!requireEditorial)
         compose.runOnIdle {
             assertEquals(1,backs.get());assertEquals(0,picker.launches.get())
@@ -117,13 +117,16 @@ class SwissBackupGuestUiTest {
         }
     }
 
-    private fun readable(value:String,requireComplete:Boolean=true):TextLayoutResult {
+    private fun readable(value:String,requireComplete:Boolean=true,diagnosticScope:String?=null):TextLayoutResult {
         val node=compose.onNode(hasText(value) and SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult),useUnmergedTree=true)
             .performScrollTo().assertIsDisplayed()
         val layouts=mutableListOf<TextLayoutResult>()
         node.performSemanticsAction(SemanticsActions.GetTextLayoutResult){assertTrue(it(layouts))}
         val layout=layouts.single()
         assertEquals(value,layout.layoutInput.text.text)
+        if(diagnosticScope!=null) {
+            println("SWISS_BACKUP_SUBTITLE_DIAG scope=$diagnosticScope width=${layout.size.width} height=${layout.size.height} maxWidth=${layout.layoutInput.constraints.maxWidth} maxHeight=${layout.layoutInput.constraints.maxHeight} lines=${layout.lineCount} end=${layout.getLineEnd(layout.lineCount-1,visibleEnd=true)} expected=${value.length} overflowW=${layout.didOverflowWidth} overflowH=${layout.didOverflowHeight} complete=${completeText(value,layout)}")
+        }
         if(requireComplete) assertTrue("Full visible guest text",completeText(value,layout))
         return layout
     }
