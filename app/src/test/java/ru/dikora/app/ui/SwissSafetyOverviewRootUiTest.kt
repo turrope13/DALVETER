@@ -260,7 +260,7 @@ class SwissSafetyOverviewRootUiTest {
                 val b=node.getUnclippedBoundsInRoot();assertTrue((b.bottom-b.top).value>=48f)
                 if(expectedFont==1f){assertTrue(kotlin.math.abs((b.right-b.left).value-354f)<=1f)
                     assertTrue(b.top.value>=previousBottom-1f);previousBottom=b.bottom.value}
-                completeLabel("swiss-safety-overview-$id",title)
+                completeLabel("swiss-safety-overview-$id",title,scope)
             }
             for((id,_) in rows){
                 compose.onNodeWithTag("swiss-safety-overview-$id").performScrollTo().assertIsDisplayed().performTouchInput { click(center) }
@@ -629,11 +629,22 @@ class SwissSafetyOverviewRootUiTest {
         compose.onNodeWithText("Позже").assertIsDisplayed().performClick()
         compose.onNodeWithText("Локальные напоминания").assertDoesNotExist()
     }
-    private fun completeLabel(tag:String,label:String) {
+    private fun completeLabel(tag:String,label:String,scope:String) {
+        require(scope in setOf("normal","large"))
+        val route=tag.removePrefix("swiss-safety-overview-")
+        require(route in setOf("contacts","reminders","guides"))
         val node=compose.onNode(hasText(label) and hasAnyAncestor(hasTestTag(tag)) and
             SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult),useUnmergedTree=true)
         val result=mutableListOf<TextLayoutResult>();node.performSemanticsAction(SemanticsActions.GetTextLayoutResult){assertTrue(it(result))}
         val t=result.single();assertEquals(label,t.layoutInput.text.text)
+        // Bounded synthetic label identity and measured native layout only: never emit displayed text.
+        fun milli(value:Float):Int=if(value.isFinite()&&value in -100000f..100000f)kotlin.math.round(value*1000f).toInt() else -100000001
+        val c=t.layoutInput.constraints;val b=node.fetchSemanticsNode().boundsInRoot
+        val lineEnd=if(t.lineCount>0)t.getLineEnd(t.lineCount-1,visibleEnd=true) else -1
+        val lineRight=if(t.lineCount>0)(0 until t.lineCount).maxOf(t::getLineRight) else 0f
+        val lineBottom=if(t.lineCount>0)t.getLineBottom(t.lineCount-1) else 0f
+        println("SWISS_SAFETY_LABEL_DIAG scope=$scope route=$route overflow_h=${t.didOverflowHeight} overflow_w=${t.didOverflowWidth} exceed=${t.multiParagraph.didExceedMaxLines} lines=${t.lineCount} visible_end=$lineEnd expected_end=${label.length}")
+        println("SWISS_SAFETY_LABEL_GEOMETRY scope=$scope route=$route width_px=${t.size.width} height_px=${t.size.height} min_w=${c.minWidth} max_w=${c.maxWidth} min_h=${c.minHeight} max_h=${c.maxHeight} paragraph_w_mpx=${milli(t.multiParagraph.width)} paragraph_h_mpx=${milli(t.multiParagraph.height)} node_w_mpx=${milli(b.width)} node_h_mpx=${milli(b.height)} line_right_mpx=${milli(lineRight)} line_bottom_mpx=${milli(lineBottom)} size_msp=${milli(t.layoutInput.style.fontSize.value)} weight=${t.layoutInput.style.fontWeight?.weight?:-1}")
         assertFalse(t.didOverflowHeight||t.didOverflowWidth||t.multiParagraph.didExceedMaxLines)
         assertEquals(label.length,t.getLineEnd(t.lineCount-1,visibleEnd=true))
     }
