@@ -1,0 +1,147 @@
+name: DALVETER Swiss fresh shortcut native diagnostic (no packages)
+on:
+  push:
+    branches: ['integration/petro-swiss-home-shortcut-fresh-diagnostic-20261226']
+    paths: ['.github/workflows/petro-swiss-home-shortcut-fresh-diagnostic.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-swiss-home-shortcut-fresh-diagnostic
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-swiss-home-shortcut-fresh-diagnostic-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '4ae7f969c70f05422e44a6679457f2b75f6ba9ad' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[swiss-home-shortcut-fresh-diagnostic]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: 4ae7f969c70f05422e44a6679457f2b75f6ba9ad
+      SOURCE_TREE: ccb258223a358d27ad37bea617e0d9ccce75008b
+      EXPANDED_TREE: ccb258223a358d27ad37bea617e0d9ccce75008b
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify source unchanged source, tests and existing wrapper
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\nM\t%s\n' .github/workflows/petro-swiss-home-shortcut-fresh-diagnostic.yml app/src/test/java/ru/dikora/app/ui/HomeV2AlignmentUiTest.kt)"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/Screens.kt)" = 73274155eb8abf97e0cae719f2e42476aae83b0b
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/HomeV2AlignmentUiTest.kt)" = 257d652d8cd3022043bc7b1373a3d32e84a87209
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/DikoraApp.kt)" = ed923d8a40be782bf6d6247f63b3b0563e18313f
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/appearance/AppearancePreferences.kt)" = 5c63aef509c85d61df36f7975d51932c6f24a5fb
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-expanded.index"
+          git read-tree HEAD
+          git update-index --force-remove ".github/workflows/petro-swiss-home-shortcut-fresh-diagnostic.yml"
+          git update-index --cacheinfo 100644,063ae0eda13d7cb20544a5ea1d298fccb4f9aaef,app/src/test/java/ru/dikora/app/ui/HomeV2AlignmentUiTest.kt
+          test "$(git write-tree)" = "$EXPANDED_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-expanded.index"
+          test -z "$(git status --porcelain)"
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-swiss-home-shortcut-fresh-diagnostic" >> "$GITHUB_ENV"
+          echo 'HOME_SHORTCUT_RED_SCOPE_OK application unchanged; bounded diagnostic and workflow only'
+      - name: Run exact two actual shortcut responsive regressions
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain --continue
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest
+            --tests ru.dikora.app.ui.HomeV2ShortcutAlignmentUiTest.enlargedNarrowShortcutsRemainIntentionallyStacked --tests ru.dikora.app.ui.HomeV2ShortcutAlignmentUiTest.enlargedHorizontalShortcutsHaveEqualGeometryAndIndependentTargets)
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/swiss-home-shortcut-fresh-diagnostic-dry.txt" 2>&1 || exit 1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/swiss-home-shortcut-fresh-diagnostic-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/swiss-home-shortcut-fresh-diagnostic-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/swiss-home-shortcut-fresh-diagnostic.log" 2>&1 || rc=$?
+          echo "HOME_SHORTCUT_RED_GRADLE_RC=$rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/swiss-home-shortcut-fresh-diagnostic.log" | tail -20 || true
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/swiss-home-shortcut-fresh-diagnostic.rc"
+          test "$rc" = 0 || test "$rc" = 1
+      - name: Require actual narrow layout failure and intact wide control
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PY2'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          import re,os
+          cls='ru.dikora.app.ui.HomeV2ShortcutAlignmentUiTest'
+          narrow='enlargedNarrowShortcutsRemainIntentionallyStacked'
+          wide='enlargedHorizontalShortcutsHaveEqualGeometryAndIndependentTargets'
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert len(files)==1 and files[0].name=='TEST-'+cls+'.xml' and files[0].is_file() and not files[0].is_symlink() and 0<files[0].stat().st_size<=16_000_000
+          root=ET.parse(files[0]).getroot();assert root.tag=='testsuite' and root.get('name')==cls and root.get('tests')=='2'
+          suite=[l for n in root.findall('system-out') for l in (n.text or '').splitlines() if l.startswith(('HOME_SHORTCUT_DIAG','HOME_SHORTCUT_FRESH_SWISS'))]
+          case=[l for t in root.iter('testcase') for n in t.findall('system-out') for l in (n.text or '').splitlines() if l.startswith(('HOME_SHORTCUT_DIAG','HOME_SHORTCUT_FRESH_SWISS'))]
+          out=suite if suite else case
+          rx=re.compile(r'HOME_SHORTCUT_DIAG width=(390|440) font=1\.25 targets=([0-9]{1,4}:[0-9]{1,4}:[0-9]{1,4},[0-9]{1,4}:[0-9]{1,4}:[0-9]{1,4},[0-9]{1,4}:[0-9]{1,4}:[0-9]{1,4}) glyphs=([0-9]{1,4}:[0-9]{1,4},[0-9]{1,4}:[0-9]{1,4},[0-9]{1,4}:[0-9]{1,4})')
+          metrics={}
+          fresh={}
+          for l in out:
+              m=re.fullmatch(r"HOME_SHORTCUT_FRESH_SWISS width=(390|440) absent=1 dock=1 title=1",l)
+              if m:
+                  w=int(m.group(1));assert w not in fresh;fresh[w]=1
+          assert set(fresh)=={390,440}
+          print("HOME_SHORTCUT_FRESH_GUARDS",sorted(fresh))
+          for l in out:
+              m=rx.fullmatch(l)
+              if not m:continue
+              w=int(m.group(1)); assert w not in metrics
+              t=[tuple(map(int,v.split(':'))) for v in m.group(2).split(',')]
+              g=[tuple(map(int,v.split(':'))) for v in m.group(3).split(',')]
+              assert all(48<=a<=w and 48<=b<=844 and 0<=c<w for a,b,c in t)
+              assert all(0<a<=w and 0<=b<w for a,b in g)
+              metrics[w]=(t,g); print('HOME_SHORTCUT_SAFE_METRICS',w,t,g)
+          seen=set();red=controls=narrow_pass=0
+          for t in root.iter('testcase'):
+              m=t.get('name');assert t.get('classname')==cls and m in {narrow,wide} and m not in seen;seen.add(m)
+              f=t.findall('failure');e=t.findall('error');k=t.findall('skipped');assert len(f)+len(e)+len(k)<=1
+              print('HOME_SHORTCUT_SAFE_CASE',m,'failure',len(f),'error',len(e),'skip',len(k))
+              if m==narrow and len(f)==1 and not e and not k and 390 in metrics:
+                  v=f[0];msg=v.get('message','').removeprefix('java.lang.AssertionError: ');stack=v.text or ''
+                  a=metrics[390][0]
+                  red+=int(v.get('type')=='java.lang.AssertionError' and re.fullmatch(r'Stacked control width expected:<[0-9]+> but was:<[0-9]+>',msg) is not None and 'HomeV2AlignmentUiTest.kt:201' in stack and 'Suppressed:' not in stack and 'Caused by:' not in stack and max(x[0] for x in a)<250 and len(set(x[0] for x in a))>1 and all(x[2]<y[2] for x,y in zip(a,a[1:])))
+              elif m==narrow and not f and not e and not k and 390 in metrics:
+                  a,g=metrics[390];narrow_pass+=int(min(x[0] for x in a)>250 and len(set(x[0] for x in a))==1 and len(set(x[2] for x in a))==1 and len(set(x[1] for x in g))==1)
+              elif m==wide and not f and not e and not k and 440 in metrics:
+                  a=metrics[440][0];controls+=int(max(x[0] for x in a)-min(x[0] for x in a)<=1 and len(set(x[1] for x in a))==1 and all(x[2]<y[2] for x,y in zip(a,a[1:])))
+          print('HOME_SHORTCUT_FRESH_DIAGNOSTIC_COUNTS',len(seen),red,controls,narrow_pass)
+          assert seen=={narrow,wide} and set(metrics)==set(fresh)=={390,440} and controls==1
+          assert root.get('errors')=='0' and root.get('skipped')=='0'
+          rc=(Path(os.environ['RUNNER_TEMP'])/'swiss-home-shortcut-fresh-diagnostic.rc').read_text().strip()
+          if red==1 and narrow_pass==0 and rc=='1' and root.get('failures')=='1':
+              print('HOME_SHORTCUT_FRESH_DIAGNOSTIC_EXPECTED_RED')
+          elif red==0 and narrow_pass==1 and rc=='0' and root.get('failures')=='0':
+              print('HOME_SHORTCUT_FRESH_DIAGNOSTIC_NO_REGRESSION')
+          else:raise AssertionError('unresolved actual fresh shortcut diagnostic')
+          PY2

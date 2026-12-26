@@ -130,6 +130,10 @@ class HomeV2ShortcutAlignmentUiTest {
     private fun verify(width: Int, horizontal: Boolean) {
         val context = compose.activity.applicationContext
         val prefs = context.getSharedPreferences("dikora_local", android.content.Context.MODE_PRIVATE)
+        val appearancePrefs=context.getSharedPreferences(ru.dikora.app.data.appearance.AppearancePreferences.PREFERENCES_NAME, android.content.Context.MODE_PRIVATE)
+        val appearanceKey=ru.dikora.app.data.appearance.AppearancePreferences.DOCUMENT_KEY
+        val appearanceBefore=appearancePrefs.all.toMap()
+        assertFalse("Fresh appearance document must be absent",appearancePrefs.contains(appearanceKey))
         val key = "welcome_complete"
         val before = prefs.all.toMap()
         val old = before[key]
@@ -153,6 +157,11 @@ class HomeV2ShortcutAlignmentUiTest {
                 assertEquals(width, measuredWidth)
                 assertEquals(1.25f, measuredFont, 0f)
             }
+            compose.onNodeWithTag("dv_nav_swiss_surface",useUnmergedTree=true).assertIsDisplayed()
+            compose.onNode(home).performScrollToNode(hasTestTag("home-swiss-title-outing"))
+            compose.onNodeWithTag("home-swiss-title-outing",useUnmergedTree=true).assertIsDisplayed()
+            assertFalse(appearancePrefs.contains(appearanceKey))
+            println("HOME_SHORTCUT_FRESH_SWISS width=$width absent=1 dock=1 title=1")
             val tags = listOf("plan", "gear", "diary")
             val targets = tags.map { tag ->
                 compose.onNode(home).performScrollToNode(hasTestTag("home-outing-shortcut-$tag"))
@@ -164,6 +173,9 @@ class HomeV2ShortcutAlignmentUiTest {
                 compose.onNodeWithTag("home-outing-shortcut-icon-$tag", useUnmergedTree = true)
                     .assertIsDisplayed().assertHasNoClickAction().fetchSemanticsNode()
             }
+            println("HOME_SHORTCUT_DIAG width=$width font=1.25 targets="+
+                targets.joinToString(","){ "${it.size.width}:${it.size.height}:${kotlin.math.round(it.positionInRoot.x).toInt()}" }+
+                " glyphs="+glyphs.joinToString(","){ "${it.size.width}:${kotlin.math.round(it.positionInRoot.x).toInt()}" })
             if (horizontal) {
                 // Scroll all three into the same row for genuine shared coordinates.
                 compose.onNode(home).performScrollToNode(hasTestTag("home-outing-shortcut-gear"))
@@ -199,6 +211,8 @@ class HomeV2ShortcutAlignmentUiTest {
             if (before.containsKey(key)) edit.putBoolean(key, old as Boolean) else edit.remove(key)
             assertTrue(edit.commit())
             assertEquals("Synthetic shared preferences must remain byte-equivalent", before, prefs.all.toMap())
+            assertFalse(appearancePrefs.contains(appearanceKey))
+            assertEquals("Appearance document unchanged",appearanceBefore,appearancePrefs.all.toMap())
         }
     }
 }
