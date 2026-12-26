@@ -1,0 +1,244 @@
+name: DALVETER UI Knowledge V2 decoration RED
+on:
+  push:
+    branches: ['integration/petro-ui-knowledge-v2-enrichment-20261226']
+    paths: ['.github/workflows/petro-ui-knowledge-v2-enrichment-red.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-ui-knowledge-v2-enrichment-red
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-ui-knowledge-v2-enrichment-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '0ad0c748e48ed2e1900084135d0a26e062fe68cb' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[ui-knowledge-v2-enrichment-red]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: 0ad0c748e48ed2e1900084135d0a26e062fe68cb
+      SOURCE_TREE: aae9e0ab065b61491ba203d5083c42cf5390e5cb
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact expanded parent, unchanged production and test-only scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD | LC_ALL=C sort)" = "$(printf 'A\t%s\nA\t%s\n' '.github/workflows/petro-ui-knowledge-v2-enrichment-red.yml' 'app/src/test/java/ru/dikora/app/ui/screens/KnowledgeV2PresentationUiTest.kt')"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/KnowledgeV2PresentationUiTest.kt)" = 'e32bf7112b3368eac2c81495b24f328b37a3e16d'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/KnowledgeCollectionsAndReader.kt)" = '74ec6b167a778535298d4baec53002015ffdb6b2'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DalveterV2Presentation.kt)" = '3165257ba81548840a91f63362500e9aebfa1f7e'
+          test "$(git rev-parse HEAD:app/src/main/assets/knowledge/catalog-v1.json)" = '907b429a92f0935c759f4781c43ccba235065b7d'
+          test "$(git rev-parse HEAD:app/src/main/assets/knowledge/photo-credits.json)" = 'e02bcb741b42de0bfcd0a951dae9a8a9c895778a'
+          test "$(git rev-parse HEAD:app/src/main/assets/knowledge/photos/efd8f6f221523b6c6a20aecbffcf941fe1b9405d4f745cd1f4370f203e7a0f03.webp)" = 'e5bc3cc173b15205a6e26461a170f8bd99ad847e'
+          printf '%s\n' 'f90ecc371fbc63c6f656f3591a9d79e6bf02ecd789600ef53ab4319054a246f8  app/src/test/java/ru/dikora/app/ui/screens/KnowledgeV2PresentationUiTest.kt' '557017e11928e5e439ded0dae954d7911493a5649c5b584b820e60269985183a  app/src/main/assets/knowledge/catalog-v1.json' 'e26c990207ce307c255223293bac3c11ded419a96df32f63df5d0e2176c146b7  app/src/main/assets/knowledge/photo-credits.json' 'efd8f6f221523b6c6a20aecbffcf941fe1b9405d4f745cd1f4370f203e7a0f03  app/src/main/assets/knowledge/photos/efd8f6f221523b6c6a20aecbffcf941fe1b9405d4f745cd1f4370f203e7a0f03.webp' | sha256sum --check
+          python3 - <<'PYASSET'
+          import json,struct
+          from pathlib import Path
+          base=Path('app/src/main/assets')
+          articles=json.loads((base/'knowledge/catalog-v1.json').read_text())['articles']
+          rows={a['id']:a for a in articles}
+          credits=json.loads((base/'knowledge/photo-credits.json').read_text())
+          p='knowledge/photos/efd8f6f221523b6c6a20aecbffcf941fe1b9405d4f745cd1f4370f203e7a0f03.webp'
+          assert rows['fish-roach']['imageAssetPath']==p and rows['fish-roach']['isArchived'] is False
+          assert rows['mammal-radde-hamster'].get('imageAssetPath') is None and rows['mammal-radde-hamster']['isArchived'] is False
+          assert 'mammal-radde-hamster' not in credits
+          c=credits['fish-roach']
+          assert c['assetPath']==p and c['sourceUrl']=='https://commons.wikimedia.org/?curid=181528'
+          assert c['identityReviewed'] is True and c['license']=='CC-BY-SA-3.0' and c['author']
+          raw=(base/p).read_bytes()
+          assert len(raw)==142340 and raw[:4]==b'RIFF' and raw[8:12]==b'WEBP'
+          assert int.from_bytes(raw[4:8],'little')+8==len(raw)
+          # Known single VP8 raster chunk, not EXIF/GPS, XMP, text, or private metadata.
+          n=int.from_bytes(raw[16:20],'little')
+          assert raw[12:16]==b'VP8 ' and 20+n+n%2==len(raw)
+          print('KNOWLEDGE_V2_SHIPPED_CREDIT_ASSET_OK')
+          PYASSET
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '%s\n' '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar' '658a02e1b10f5ef0e7fd2e8bd448eb071dd6a60e05e5bc457e16dedb8b5e71c5  gradle/verify-no-packaging.init.gradle' '7e950549af35ec53b15ab37f27ac51e8bf641e08c0c736a0e6d2640c9e83cff9  gradle/arena-tests.init.gradle' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-ui-knowledge-v2-enrichment-red" >> "$GITHUB_ENV"
+          echo 'KNOWLEDGE_V2_RED_SCOPE_OK exact expanded production, one test and workflow'
+      - name: Run exact eleven Knowledge V2 decoration checks without native AI or packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          test -z "${DALVETER_PREVIEW_DIR:-}"
+          cat > "$RUNNER_TEMP/knowledge-test-output.gradle" <<'GROOVY'
+          import org.gradle.api.tasks.testing.Test
+          gradle.beforeProject { p ->
+              if (p.path == ':app') {
+                  p.tasks.withType(Test).configureEach { t ->
+                      if (t.name == 'testDebugUnitTest') {
+                          t.reports.junitXml.outputPerTestCase = true
+                      }
+                  }
+              }
+          }
+          GROOVY
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Pkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+            -I "$RUNNER_TEMP/knowledge-test-output.gradle"
+            :app:testDebugUnitTest
+            --tests 'ru.dikora.app.ui.screens.KnowledgeV2PresentationUiTest.v2NeutralTileUsesMotifWithoutDuplicatingRealPhoto'
+            --tests 'ru.dikora.app.ui.screens.KnowledgeV2PresentationUiTest.legacyNeutralTileKeepsItsOriginalAppearance'
+            --tests 'ru.dikora.app.ui.screens.KnowledgeV2PresentationUiTest.v2OffNeutralTileRetainsRealCreditWithoutMotif'
+            --tests 'ru.dikora.app.ui.screens.KnowledgeV2PresentationUiTest.v2ZeroNeutralTileRetainsRealCreditWithoutMotif'
+            --tests 'ru.dikora.app.ui.screens.KnowledgeV2PresentationUiTest.enlargedV2TileRetainsCompleteCreditWithoutMotif'
+            --tests 'ru.dikora.app.ui.screens.KnowledgeV2PresentationUiTest.catalogueOverviewKeepsCountsInPassiveV2Panel'
+            --tests 'ru.dikora.app.ui.screens.KnowledgeV2PresentationUiTest.catalogueOverviewOffKeepsOriginalCounts'
+            --tests 'ru.dikora.app.ui.screens.KnowledgeV2PresentationUiTest.collectionRowV2KeepsRealArticleAndLocalOpenAction'
+            --tests 'ru.dikora.app.ui.screens.KnowledgeV2PresentationUiTest.collectionRowOffKeepsRealArticleAndLocalOpenAction'
+            --tests 'ru.dikora.app.ui.screens.KnowledgeV2PresentationUiTest.readerV2KeepsPhotoCreditAndActualNavigation'
+            --tests 'ru.dikora.app.ui.screens.KnowledgeV2PresentationUiTest.readerOffKeepsPhotoCreditAndActualNavigation')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/knowledge-dry.txt" 2>&1 || { echo KNOWLEDGE_DRY_RUN_FAILED; exit 1; }
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/knowledge-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/knowledge-dry.txt"; then exit 1; fi
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/knowledge-test.log" 2>&1 || rc=$?
+          echo "KNOWLEDGE_V2_RED_GRADLE_RC=$rc"
+          printf "%s\n" "$rc" > "$RUNNER_TEMP/knowledge-red-rc.txt"
+          test "$rc" -eq 1
+
+
+      - name: Diagnose all eleven exact tests and reject any unproven control
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PYCODE'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          cls='ru.dikora.app.ui.screens.KnowledgeV2PresentationUiTest'
+          expected={
+              (cls,'v2NeutralTileUsesMotifWithoutDuplicatingRealPhoto'):('tile',1),
+              (cls,'legacyNeutralTileKeepsItsOriginalAppearance'):('tile',0),
+              (cls,'v2OffNeutralTileRetainsRealCreditWithoutMotif'):('tile',0),
+              (cls,'v2ZeroNeutralTileRetainsRealCreditWithoutMotif'):('tile',0),
+              (cls,'enlargedV2TileRetainsCompleteCreditWithoutMotif'):('tile',0),
+              (cls,'catalogueOverviewKeepsCountsInPassiveV2Panel'):('overview',1),
+              (cls,'catalogueOverviewOffKeepsOriginalCounts'):('overview',0),
+              (cls,'collectionRowV2KeepsRealArticleAndLocalOpenAction'):('collection',1),
+              (cls,'collectionRowOffKeepsRealArticleAndLocalOpenAction'):('collection',0),
+              (cls,'readerV2KeepsPhotoCreditAndActualNavigation'):('reader',1),
+              (cls,'readerOffKeepsPhotoCreditAndActualNavigation'):('reader',0),
+          }
+          types={'java.lang.AssertionError','java.lang.IllegalStateException','java.lang.IllegalArgumentException',
+                 'java.lang.RuntimeException','java.lang.NullPointerException','java.lang.IndexOutOfBoundsException',
+                 'java.lang.NoSuchMethodError','java.lang.NoClassDefFoundError','java.lang.ExceptionInInitializerError',
+                 'java.lang.SecurityException','java.lang.OutOfMemoryError','java.io.IOException',
+                 'kotlin.UninitializedPropertyAccessException','kotlin.KotlinNullPointerException',
+                 'kotlinx.coroutines.TimeoutCancellationException','java.util.concurrent.TimeoutException',
+                 'androidx.compose.ui.test.ComposeTimeoutException','androidx.test.espresso.NoMatchingViewException'}
+          categories={
+              'Actual motif contains rendered strokes':'motif_pixels',
+              'performScrollTo':'scroll',
+              'touchBoundsInRoot':'touch_geometry',
+              'TextLayoutResult':'text_geometry',
+              'No instrumentation registered':'instrumentation',
+              'Cannot invoke this method on a background thread':'activity_thread',
+              'not running on test thread':'robolectric_thread',
+              'main thread':'main_thread',
+              'ActivityScenario':'activity_scenario',
+              'BitmapFactory':'bitmap_decode',
+              'getApplicationContext':'context',
+              'getActivity':'activity',
+              'assertIsDisplayed':'display',
+              'assertIsSelected':'selected',
+              'assertHeightIsAtLeast':'height',
+              'assertWidthIsAtLeast':'width',
+              'assertExists':'exists',
+              'assertIsEnabled':'enabled',
+              'Could not find':'missing_node',
+              'multiple nodes':'multiple_nodes',
+              'KNOWLEDGE_V2_DECOR_REQUIRED':'art_absence',
+          }
+          seen=set();red=set();green=set();rejected=False
+          def issue(code):
+              global rejected
+              print('KNOWLEDGE_V2_DIAGNOSTIC_REJECT',code)
+              rejected=True
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          if len(files)!=1: issue('not_one_exact_suite')
+          for f in files[:2]:
+              if not f.is_file() or f.is_symlink() or f.stat().st_size>4_000_000: issue('invalid_xml_file');continue
+              try: root=ET.parse(f).getroot()
+              except (ET.ParseError,OSError): issue('invalid_xml');continue
+              cases=list(root.iter('testcase'))
+              if len(cases)!=11: issue('not_eleven_exact_cases')
+              for tc in cases[:12]:
+                  key=(tc.get('classname'),tc.get('name'))
+                  if key not in expected or key in seen: issue('unexpected_or_duplicate_test');continue
+                  seen.add(key);case,art=expected[key]
+                  rows=[line for out in tc.findall('system-out') for line in (out.text or '').splitlines()]
+                  controls=rows.count(f'KNOWLEDGE_V2_BASELINE_OK scope={case} expected={art}')==1
+                  pass_count=rows.count(f'KNOWLEDGE_V2_PASS scope={case} expected={art}')
+                  passed=pass_count==1
+                  fs=tc.findall('failure')+tc.findall('error')
+                  skipped=tc.find('skipped') is not None
+                  if not fs: actual='skipped' if skipped else 'pass'
+                  else: actual='failure' if tc.find('failure') is not None else 'error'
+                  print(f'KNOWLEDGE_V2_CASE method={key[1]} actual={actual} controls={int(controls)} pass={int(passed)}')
+                  for fail in fs:
+                      typ=fail.get('type','')
+                      msg=fail.get('message','');stack=fail.text or ''
+                      names=set()
+                      if typ in types: names.add(typ)
+                      for name in re.findall(r'(?m)^\s*Caused by: ([A-Za-z0-9_.$]+):?',stack):
+                          if name in types:names.add(name)
+                      for name in sorted(names):print('KNOWLEDGE_V2_SAFE_TYPE',name)
+                      if not names:print('KNOWLEDGE_V2_SAFE_TYPE unclassified')
+                      labels=sorted({label for marker,label in categories.items() if marker.lower() in (msg+' '+stack).lower()})
+                      print('KNOWLEDGE_V2_SAFE_CATEGORIES',','.join(labels) if labels else 'unclassified')
+                      # Report only line numbers and fixed method labels from the known synthetic test.
+                      for method,line in re.findall(r'\bat '+re.escape(cls)+r'\.([A-Za-z0-9_$]+)\(DalveterHubV2PresentationUiTest\.kt:(\d{1,4})\)',stack)[:8]:
+                          if method in {key[1],'tiles','overview','collection','reader','complete','assertMotifPixels','requireDecoration'} or any(method.startswith(p+'$') for p in ('tiles','overview','collection','reader','complete','assertMotifPixels')):
+                              print('KNOWLEDGE_V2_SAFE_FRAME', method.split('$',1)[0],int(line))
+                  if skipped or tc.find('error') is not None or not controls:
+                      issue('old_controls_unproven');continue
+                  if art:
+                      marker=r'^(?:java\.lang\.AssertionError: )?KNOWLEDGE_V2_DECOR_REQUIRED scope='+case+r' actual=0 expected:<1> but was:<0>$'
+                      if len(fs)!=1 or fs[0].get('type')!='java.lang.AssertionError' or pass_count!=0 or not re.fullmatch(marker,fs[0].get('message','').strip()):
+                          issue('not_exact_art_absence');continue
+                      red.add(key)
+                  else:
+                      if fs or not passed: issue('control_failed');continue
+                      green.add(key)
+          if seen!=set(expected): issue('missing_exact_cases')
+          if len(red)!=4 or len(green)!=7: issue('not_four_exact_red_seven_control_pass')
+          rcfile=Path(os.environ['RUNNER_TEMP'])/'knowledge-red-rc.txt'
+          if not rcfile.is_file() or rcfile.read_text().strip()!='1':issue('wrong_gradle_rc')
+          print(f'KNOWLEDGE_V2_DIAGNOSTIC_COUNTS seen={len(seen)} exact_red={len(red)} control_pass={len(green)}')
+          if rejected:raise SystemExit(1)
+          print('KNOWLEDGE_V2_DIAGNOSTIC_CONFIRMED strict RED; eleven exact tests; no production changes')
+          PYCODE
