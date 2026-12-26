@@ -1,0 +1,286 @@
+name: DALVETER UI Theme atlas V2 native artwork GREEN fixture correction
+on:
+  push:
+    branches: ['integration/petro-v2-theme-art-20261226']
+    paths: ['.github/workflows/petro-ui-theme-art-stage-b-fixture.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-ui-theme-art-stage-b
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-v2-theme-art-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '02e58e3b07e28542a19556352e54e03207f54098' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[ui-theme-art-stage-b-fixture]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      RETRY_PARENT: 02e58e3b07e28542a19556352e54e03207f54098
+      RETRY_PARENT_TREE: 0fdf9f7ec398e3f1e7891fd1ee319af523545628
+      SOURCE: c9ce5fd9448ddb351b9a1b0e12de2d1b443b0200
+      SOURCE_TREE: 489b29dc20bc80cf52e666ed30dc9df42bdc624d
+      STAGE_A_RUN_ID: "51958225977"
+      STAGE_A_JOB_ID: "160645302162"
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 4
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify reviewed parent and toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          require() {
+            local label="$1"; shift
+            if "$@"; then echo "THEME_ART_STAGE_B_SCOPE_PASS=$label"
+            else echo "THEME_ART_STAGE_B_SCOPE_REJECT=$label"; exit 1; fi
+          }
+          require head test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          require parent test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $RETRY_PARENT"
+          require retry_parent_tree test "$(git rev-parse "$RETRY_PARENT^{tree}")" = "$RETRY_PARENT_TREE"
+          require exact_retry_delta test "$(git diff --name-status "$RETRY_PARENT" HEAD | LC_ALL=C sort)" = "$(printf 'A\t%s\nM\t%s\n' '.github/workflows/petro-ui-theme-art-stage-b-fixture.yml' 'app/src/test/java/ru/dikora/app/ui/theme/DalveterV2ThemeArtworkNativeUiTest.kt')"
+          require previous_native_test test "$(git rev-parse "$RETRY_PARENT:app/src/test/java/ru/dikora/app/ui/theme/DalveterV2ThemeArtworkNativeUiTest.kt")" = 'd47ab41dcf0024b4cb6e469eae09e1b0b372a62e'
+          require direct_skipped_parent test "$(git rev-list --parents -n1 "$RETRY_PARENT")" = "$RETRY_PARENT 657c9b1bea6f12861afb0d9e2dc2da08e6342175"
+          require direct_stage_a test "$(git rev-list --parents -n1 657c9b1bea6f12861afb0d9e2dc2da08e6342175)" = "657c9b1bea6f12861afb0d9e2dc2da08e6342175 $SOURCE"
+          require previous_workflow test "$(git rev-parse HEAD:.github/workflows/petro-ui-theme-art-stage-b.yml)" = 'b5e022bcd0064359031b6fdacc03626f9a3d8594'
+          require previous_retry_workflow test "$(git rev-parse HEAD:.github/workflows/petro-ui-theme-art-stage-b-retry.yml)" = '8488c78ab7082ef742b3658d2937f9a93970d938'
+          require parent_tree test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          require exact_paths test "$(git diff --name-status "$SOURCE" HEAD | LC_ALL=C sort)" = "$(printf 'A\t%s\nA\t%s\nA\t%s\nA\t%s\nA\t%s\n' '.github/workflows/petro-ui-theme-art-stage-b-fixture.yml' '.github/workflows/petro-ui-theme-art-stage-b-retry.yml' '.github/workflows/petro-ui-theme-art-stage-b.yml' 'app/src/main/java/ru/dikora/app/ui/theme/DalveterV2ThemeArtwork.kt' 'app/src/test/java/ru/dikora/app/ui/theme/DalveterV2ThemeArtworkNativeUiTest.kt')"
+          require stage_a_workflow test "$(git rev-parse "$SOURCE:.github/workflows/petro-ui-theme-art-stage-a.yml")" = '52314aac505fc41f7c12047b860f28ee38fd7872'
+          require helper_source test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DalveterV2ThemeArtwork.kt)" = '4a4d9f5a2980491d19c05e63d493845ddacd20d9'
+          require new_native_test test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/theme/DalveterV2ThemeArtworkNativeUiTest.kt)" = '261f479b57e00d2461f499a4c93c0297ad57bc94'
+          require old_primitive_native test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/theme/DalveterV2PresentationUiTest.kt)" = 'a855259d387805d68fd1697ad78c585c7db7e3af'
+          require old_primitive_pure test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/theme/DalveterV2PresentationTest.kt)" = '18d430c32d223d5ca4d2e45e70a2fc6d40a52ebf'
+          require exact_test test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/theme/DalveterV2ThemeArtworkAssetTest.kt)" = 'cefa19bd033a8dcc315fcd9196b3faab0d7cac2b'
+          require decoder_source test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DikoraDesignSystem.kt)" = 'e8ee10f26644603d8cf9acc617b7714a0107f09f'
+          require decoder_policy test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DikoraImagePolicy.kt)" = '45e1610a893d6e032ac07a7c43684cde7ce0794e'
+          require presentation_source test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DalveterV2Presentation.kt)" = '3165257ba81548840a91f63362500e9aebfa1f7e'
+          require manifest test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/manifest.json)" = '04b343913a88ea80e8e37132950a082d4923518d'
+          require provenance test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/README.md)" = '980a9e8c7821c976bd4dcdf7e6c34fefc4d9ffbb'
+          require art_taiga test "$(sha256sum app/src/main/assets/images/dalveter/themes-v2/taiga.webp | cut -d' ' -f1)" = '6fd18749cdd1153ca7a4ed63e51b6602bcacd222db904a4e9f22c90b39beac17'
+          require art_marble test "$(sha256sum app/src/main/assets/images/dalveter/themes-v2/marble.webp | cut -d' ' -f1)" = 'de1abb785a1d197b89935d7e86d913cd3d66e2c5cd4ecf1eb6f7d1f9fc20c9e3'
+          require art_aurora test "$(sha256sum app/src/main/assets/images/dalveter/themes-v2/aurora.webp | cut -d' ' -f1)" = 'f2b6d488f39185143018a19c4fe7fe83f630f4ecbb24cdab572cb42660202925'
+          require art_graphite test "$(sha256sum app/src/main/assets/images/dalveter/themes-v2/graphite.webp | cut -d' ' -f1)" = 'a0ca4be099d627db259bab5e42acfc29337747c13897c11aac0a1283298736bb'
+          require art_wood test "$(sha256sum app/src/main/assets/images/dalveter/themes-v2/wood.webp | cut -d' ' -f1)" = '55ee63d5daa167473af3a4ef430747b515569323321aff358409006e6822189a'
+          require art_lake test "$(sha256sum app/src/main/assets/images/dalveter/themes-v2/lake.webp | cut -d' ' -f1)" = '0b235bbae5ae121d1d3f9fe46384a7b4524a961fc14d6b77c4ab68242c02c965'
+          require art_stone test "$(sha256sum app/src/main/assets/images/dalveter/themes-v2/stone.webp | cut -d' ' -f1)" = 'a0c3298529584aa557602aad968bd24826fb745604a7b88420ea7a8a2804afe4'
+          require clean test -z "$(git status --porcelain)"
+          require wrapper test "$(sha256sum gradle/wrapper/gradle-wrapper.jar | cut -d' ' -f1)" = '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17'
+          require distribution grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          require jdk test -x "$JAVA_HOME_17_X64/bin/java"
+          require sdk test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-ui-theme-art-stage-b" >> "$GITHUB_ENV"
+      - name: Verify actual accepted Stage A identity and all required steps
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          api="https://api.github.com/repos/$GITHUB_REPOSITORY/actions/runs/$STAGE_A_RUN_ID"
+          curl --fail --silent --show-error --max-time 30 \
+            -H "Authorization: Bearer $GH_READ_TOKEN" -H 'Accept: application/vnd.github+json' \
+            -H 'X-GitHub-Api-Version: 2022-11-28' "$api" > "$RUNNER_TEMP/theme-art-stage-a-run.json"
+          curl --fail --silent --show-error --max-time 30 \
+            -H "Authorization: Bearer $GH_READ_TOKEN" -H 'Accept: application/vnd.github+json' \
+            -H 'X-GitHub-Api-Version: 2022-11-28' "$api/jobs?filter=latest&per_page=100" > "$RUNNER_TEMP/theme-art-stage-a-jobs.json"
+          python3 - <<'PYCODE'
+          import json,os
+          from pathlib import Path
+          p=Path(os.environ['RUNNER_TEMP'])
+          r=json.loads((p/'theme-art-stage-a-run.json').read_text())
+          j=json.loads((p/'theme-art-stage-a-jobs.json').read_text())
+          run=int(os.environ['STAGE_A_RUN_ID']);job_id=int(os.environ['STAGE_A_JOB_ID'])
+          assert r['id']==run and r['head_sha']==os.environ['SOURCE'], 'wrong Stage A identity'
+          assert r['status']=='completed' and r['conclusion']=='success' and r['run_attempt']==1, 'Stage A not accepted'
+          assert r['event']=='push' and r['head_branch']=='integration/petro-v2-theme-art-20261226'
+          assert r['name']=='DALVETER UI Theme atlas V2 asset characterization'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-ui-theme-art-stage-a.yml'
+          assert r['repository']['full_name']=='turrope13/DALVETER' and r['head_repository']['full_name']=='turrope13/DALVETER'
+          assert r['actor']['login']=='turrope13' and r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0]
+          assert job['name']=='verify' and job['conclusion']=='success' and job['status']=='completed'
+          assert job['id']==job_id and job['head_sha']==os.environ['SOURCE'] and job['run_id']==run
+          steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+          for name in ('Checkout exact SHA without retained credentials','Verify reviewed parent and toolchain',
+              'Run exact existing-asset test without packages','Require exact seven existing asset decoder receipts and one test pass'):
+              assert steps.get(name)==('completed','success'), 'Stage A required step not completed successfully'
+          print('THEME_ART_STAGE_A_RECEIPT_OK exact accepted asset characterization')
+          PYCODE
+          cat > "$RUNNER_TEMP/verify-theme-art-stage-a-receipt.py" <<'PYCODE'
+          import re,sys
+          required={f'V2_THEME_ATLAS_ASSET_OK theme={theme} dimensions=384x384' for theme in ('taiga','marble','aurora','graphite','wood','lake','stone')}|{
+              'THEME_ART_STAGE_A_TESTS executed=1 passed=1 failed=0 skipped=0 assets=7',
+              'THEME_ART_STAGE_A_CHARACTERIZATION_OK existing local asset decoder/cache only; no rendering claim'
+          }
+          found=[];total=0
+          timestamp=r'^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z '
+          for raw in sys.stdin.buffer:
+              total+=len(raw)
+              if total>10_000_000:raise SystemExit('THEME_ART_STAGE_A_RECEIPT_LOG_LIMIT')
+              line=re.sub(timestamp,'',raw.decode('utf-8',errors='replace').rstrip('\r\n'))
+              if line.startswith(('V2_THEME_ATLAS_ASSET_OK ','THEME_ART_STAGE_A_TESTS ','THEME_ART_STAGE_A_CHARACTERIZATION_OK ')):found.append(line)
+          if len(found)!=len(required) or set(found)!=required:raise SystemExit('THEME_ART_STAGE_A_RECEIPT_MISMATCH')
+          print('THEME_ART_STAGE_A_EXACT_MARKERS_OK seven assets and exact one passed characterization')
+          PYCODE
+          # Stream only into fixed parser; never persist or print a previous raw log.
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 60 --max-filesize 10000000 \
+            -H "Authorization: Bearer $GH_READ_TOKEN" -H 'Accept: application/vnd.github+json' \
+            -H 'X-GitHub-Api-Version: 2022-11-28' \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/jobs/$STAGE_A_JOB_ID/logs" | \
+            python3 "$RUNNER_TEMP/verify-theme-art-stage-a-receipt.py"
+      - name: Run exact seventeen native artwork and prior controls tests without packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          cat > "$RUNNER_TEMP/weather-test-output.gradle" <<'GROOVY'
+          import org.gradle.api.tasks.testing.Test
+          gradle.beforeProject { p ->
+              if (p.path == ':app') {
+                  p.tasks.withType(Test).configureEach { t ->
+                      if (t.name == 'testDebugUnitTest') {
+                          t.reports.junitXml.outputPerTestCase = true
+                      }
+                  }
+              }
+          }
+          GROOVY
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+            -I "$RUNNER_TEMP/weather-test-output.gradle"
+            :app:testDebugUnitTest
+            --tests 'ru.dikora.app.ui.theme.DalveterV2ThemeArtworkAssetTest.exactSevenLocalAssetsDecodeWithinExistingBound'
+            --tests 'ru.dikora.app.ui.theme.DalveterV2ThemeArtworkNativeUiTest.taigaDarkActualPhoto'
+            --tests 'ru.dikora.app.ui.theme.DalveterV2ThemeArtworkNativeUiTest.marbleLightActualPhoto'
+            --tests 'ru.dikora.app.ui.theme.DalveterV2ThemeArtworkNativeUiTest.auroraDarkActualPhoto'
+            --tests 'ru.dikora.app.ui.theme.DalveterV2ThemeArtworkNativeUiTest.graphiteDarkActualPhoto'
+            --tests 'ru.dikora.app.ui.theme.DalveterV2ThemeArtworkNativeUiTest.woodDarkActualPhoto'
+            --tests 'ru.dikora.app.ui.theme.DalveterV2ThemeArtworkNativeUiTest.lakeDarkActualPhoto'
+            --tests 'ru.dikora.app.ui.theme.DalveterV2ThemeArtworkNativeUiTest.stoneDarkActualPhoto'
+            --tests 'ru.dikora.app.ui.theme.DalveterV2ThemeArtworkNativeUiTest.legacyNoArtwork'
+            --tests 'ru.dikora.app.ui.theme.DalveterV2ThemeArtworkNativeUiTest.offNoArtwork'
+            --tests 'ru.dikora.app.ui.theme.DalveterV2ThemeArtworkNativeUiTest.zeroNoArtwork'
+            --tests 'ru.dikora.app.ui.theme.DalveterV2ThemeArtworkNativeUiTest.enlargedNoArtwork'
+            --tests 'ru.dikora.app.ui.theme.DalveterV2ThemeArtworkNativeUiTest.landscapeNoArtwork'
+            --tests 'ru.dikora.app.ui.theme.DalveterV2ThemeArtworkNativeUiTest.exactMappingAndOpaqueIconContrastAllFourteenSchemes'
+            --tests 'ru.dikora.app.ui.theme.DalveterV2PresentationTest.exactSevenMotifsAreDistinctAndLegacyMapDefaultIsNeverOptedIn'
+            --tests 'ru.dikora.app.ui.theme.DalveterV2PresentationTest.allV2DecorationsRespectOpaqueTextContrastIntensityAndMotionChoices'
+            --tests 'ru.dikora.app.ui.theme.DalveterV2PresentationUiTest.nativeOrnamentChangesOnlyDecorativePixelsAndPreservesTouchAndOffFallback')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/weather-dry.txt" 2>&1 || { echo WEATHER_DRY_RUN_FAILED; exit 1; }
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/weather-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/weather-dry.txt"; then exit 1; fi
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/weather-test.log" 2>&1 || rc=$?
+          echo "UI_THEME_ART_STAGE_B_GRADLE_RC=$rc"
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/theme-art-stage-b.rc"
+          test "$rc" -eq 0
+      - name: Require seventeen tests and seven actual native artwork receipts
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          python3 - <<'PYCODE'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          prefix='ru.dikora.app.ui.theme.'
+          asset=prefix+'DalveterV2ThemeArtworkAssetTest'
+          native=prefix+'DalveterV2ThemeArtworkNativeUiTest'
+          pure=prefix+'DalveterV2PresentationTest'
+          ui=prefix+'DalveterV2PresentationUiTest'
+          themes={'taigaDarkActualPhoto':'taiga','marbleLightActualPhoto':'marble','auroraDarkActualPhoto':'aurora',
+                  'graphiteDarkActualPhoto':'graphite','woodDarkActualPhoto':'wood','lakeDarkActualPhoto':'lake','stoneDarkActualPhoto':'stone'}
+          controls={'legacyNoArtwork':(390,844,1.0,True,'FROST',65),'offNoArtwork':(390,844,1.0,False,'OFF',65),
+                    'zeroNoArtwork':(390,844,1.0,False,'FROST',0),'enlargedNoArtwork':(320,760,2.0,False,'FROST',65),
+                    'landscapeNoArtwork':(844,390,1.0,False,'FROST',65)}
+          expected={(asset,'exactSevenLocalAssetsDecodeWithinExistingBound'),(native,'exactMappingAndOpaqueIconContrastAllFourteenSchemes'),
+                    (pure,'exactSevenMotifsAreDistinctAndLegacyMapDefaultIsNeverOptedIn'),(pure,'allV2DecorationsRespectOpaqueTextContrastIntensityAndMotionChoices'),
+                    (ui,'nativeOrnamentChangesOnlyDecorativePixelsAndPreservesTouchAndOffFallback')}|{(native,n) for n in [*themes,*controls]}
+          types={'java.lang.AssertionError','org.junit.ComparisonFailure','androidx.compose.ui.test.ComposeTimeoutException','java.lang.IllegalStateException','java.lang.IllegalArgumentException'}
+          def reject(code,key=None,case=None):
+              print('THEME_ART_STAGE_B_REJECT',code)
+              if key in expected:
+                  print('THEME_ART_STAGE_B_METHOD',*key)
+                  if case is not None:
+                      failed=case.find('failure')
+                      if failed is None:failed=case.find('error')
+                      if failed is not None:
+                          typ=failed.get('type','')
+                          print('THEME_ART_STAGE_B_TYPE',typ if typ in types else 'other')
+                          file=key[0].split('.')[-1]+'.kt'
+                          m=re.search(r'\bat '+re.escape(key[0])+r'\.[A-Za-z0-9_$.]+\('+re.escape(file)+r':(\d{1,4})\)',failed.text or '')
+                          if m:print('THEME_ART_STAGE_B_FRAME',f'{file}:{int(m[1])}')
+              raise SystemExit(1)
+          seen=set();proofs=0
+          for path in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              if path.stat().st_size>4_000_000:reject('xml_oversized')
+              try:root=ET.parse(path).getroot()
+              except (ET.ParseError,OSError):reject('xml_invalid')
+              for case in root.iter('testcase'):
+                  key=(case.get('classname'),case.get('name'))
+                  if key not in expected or key in seen:reject('unexpected_or_duplicate_test',key,case)
+                  stdout='\n'.join(n.text or '' for n in case.findall('system-out'))
+                  rows=[l for l in stdout.splitlines() if l.startswith('THEME_ART_FIXTURE_BUTTON_BOUNDS')]
+                  numeric=r'(\d{1,4}(?:\.\d+)?)'
+                  vals=[]
+                  for line in rows:
+                      m=re.fullmatch('THEME_ART_FIXTURE_BUTTON_BOUNDS width='+numeric+' height='+numeric+' visibleWidth='+numeric+' visibleHeight='+numeric,line)
+                      if not m:reject('invalid_fixture_geometry',key,case)
+                      dims=tuple(float(v) for v in m.groups())
+                      if not all(0<=v<=2000 for v in dims):reject('out_of_range_fixture_geometry',key,case)
+                      vals.append(dims);print('THEME_ART_FIXTURE_BUTTON_BOUNDS',key[1],*dims)
+                  if any(case.find(tag) is not None for tag in ('failure','error','skipped')):reject('failure_error_or_skip',key,case)
+                  visual=(key[0]==native and key[1] in {*themes,*controls})
+                  if visual and (len(vals)!=1 or not all(v>=48 for v in vals[0])):reject('fixture_geometry_unproven',key,case)
+                  if not visual and vals:reject('unexpected_fixture_geometry',key,case)
+                  markers=[l for l in stdout.splitlines() if l.startswith('V2_THEME_')]
+                  if key[0]==asset:
+                      want=[f'V2_THEME_ATLAS_ASSET_OK theme={theme} dimensions=384x384' for theme in themes.values()]
+                      if markers!=want:reject('asset_receipt_missing_or_wrong',key,case)
+                  elif key[0]==native and key[1] in themes:
+                      theme=themes[key[1]]
+                      if len(markers)!=2:reject('native_photo_marker_count',key,case)
+                      a=re.fullmatch(r'V2_THEME_PHOTO_NATIVE_OK theme='+theme+r' samples=(\d{1,4}) bins=(\d{1,3}) matched=(\d{1,4}) actualBins=(\d{1,3})',markers[0])
+                      b=re.fullmatch(r'V2_THEME_ARTWORK_NATIVE_OK theme='+theme+r' photo=88x88 patternChanged=(\d{1,4}) iconChanged=(\d{1,3})',markers[1])
+                      if not a or not b:reject('native_marker_invalid',key,case)
+                      samples,bins,matched,actual=map(int,a.groups())
+                      if not (60<=samples<=529 and 10<=bins<=min(samples,512) and 0<=matched<=samples and matched*100>=samples*75 and 8<=actual<=min(matched,512) and 8<=int(b[1])<528 and 8<=int(b[2])<=576):
+                          reject('native_photo_or_pattern_proof_invalid',key,case)
+                      proofs+=1
+                  elif key[0]==native and key[1] in controls:
+                      w,h,font,legacy,glass,intensity=controls[key[1]]
+                      wanted=f'V2_THEME_ARTWORK_FALLBACK_OK width={w} height={h} font={font} legacy={str(legacy).lower()} glass={glass} intensity={intensity}'
+                      if markers!=[wanted]:reject('wrong_fallback_receipt',key,case)
+                  elif key[0]==native:
+                      if markers!=['V2_THEME_ARTWORK_MAPPING_CONTRAST_OK palettes=7 schemes=14']:reject('mapping_contrast_missing',key,case)
+                  elif markers:reject('unexpected_prior_control_markers',key,case)
+                  for marker in markers:print(marker)
+                  seen.add(key)
+          receipt=Path(os.environ['RUNNER_TEMP'])/'theme-art-stage-b.rc'
+          if not receipt.is_file() or receipt.stat().st_size>8 or receipt.read_text()!='0\n':reject('missing_wrong_gradle_rc')
+          if seen!=expected or proofs!=7:reject('missing_exact_tests_or_proofs')
+          print('THEME_ART_STAGE_B_TESTS executed=17 passed=17 failed=0 skipped=0 photos=7')
+          print('THEME_ART_STAGE_B_HELPER_NATIVE_CONFIRMED synthetic render only, no consumer/map change')
+          PYCODE

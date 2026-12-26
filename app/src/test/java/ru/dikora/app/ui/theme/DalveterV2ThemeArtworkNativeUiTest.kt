@@ -7,6 +7,7 @@ import android.graphics.Color
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
@@ -17,6 +18,7 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.unit.dp
@@ -112,14 +114,22 @@ class DalveterV2ThemeArtworkNativeUiTest {
                     Text("Проверочная карточка")
                     DalveterV2ThemeArtwork(appearance,colors,DalveterIconKey.NAV_OUTING)
                     Text("Локальная информация")
-                    Button(onClick={clicks++}) { Text("Проверочное действие") }
+                    Button(onClick={clicks++},modifier=Modifier.heightIn(min=48.dp).testTag("theme-art-fixture-action")) { Text("Проверочное действие") }
                 }
             }
         }
         compose.runOnIdle { assertEquals(width,widthActual);assertEquals(height,heightActual);assertEquals(font,scaleActual,0f);assertEquals(1f,densityActual,0f) }
         val title=compose.onNodeWithText("Проверочная карточка").assertIsDisplayed().assertHasNoClickAction()
         val body=compose.onNodeWithText("Локальная информация").assertIsDisplayed().assertHasNoClickAction()
-        val action=compose.onNodeWithText("Проверочное действие").assertIsDisplayed().assertIsEnabled().assertHeightIsAtLeast(48.dp)
+        val action=compose.onNodeWithTag("theme-art-fixture-action")
+        val full=action.getUnclippedBoundsInRoot(); val visible=action.getBoundsInRoot()
+        val dw=(full.right-full.left).value; val dh=(full.bottom-full.top).value
+        val vw=(visible.right-visible.left).value; val vh=(visible.bottom-visible.top).value
+        assertTrue(listOf(dw,dh,vw,vh).all { it.isFinite() && it in 0f..2000f })
+        println("THEME_ART_FIXTURE_BUTTON_BOUNDS width=$dw height=$dh visibleWidth=$vw visibleHeight=$vh")
+        action.assertIsDisplayed().assertIsEnabled().assertHasClickAction().assertTextEquals("Проверочное действие")
+            .assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp)
+        assertTrue(vw>=48f && vh>=48f)
         if(!show) {
             for(tag in listOf("dv_v2_theme_artwork","dv_v2_theme_photo","dv_v2_theme_pattern","dv_v2_theme_icon_well"))
                 compose.onNodeWithTag(tag,useUnmergedTree=true).assertDoesNotExist()
