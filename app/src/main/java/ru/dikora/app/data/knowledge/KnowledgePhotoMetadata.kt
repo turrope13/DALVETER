@@ -82,19 +82,18 @@ private fun parseKnowledgePhoto(row: JSONObject): KnowledgePhoto? {
     return KnowledgePhoto(path, author, license, source, licenseUrl, description, transformations)
 }
 
-/** Accept the spaced Wikimedia labels ("CC BY-SA 4.0") when the link is still a Creative Commons deed. */
+/** Accept normalized Wikimedia labels only when the exact supported deed version matches. */
 private fun knowledgeLicenseMatches(license: String, uri: URI): Boolean {
-    if (uri.host != "creativecommons.org") return false
+    if (uri.rawAuthority !in setOf("creativecommons.org", "creativecommons.org:443")) return false
     val key = license.trim().uppercase(Locale.ROOT).replace(' ', '-')
-    val path = uri.path
-    val pattern = when {
-        key == "CC0" || key == "CC0-1.0" -> "/publicdomain/zero/1\\.0"
-        key == "PUBLIC-DOMAIN" -> "/publicdomain/mark/1\\.0"
-        key.startsWith("CC-BY-SA-") -> "/licenses/by-sa/[0-9.]+"
-        key.startsWith("CC-BY-") -> "/licenses/by/[0-9.]+"
+    val path = when (key) {
+        "CC0", "CC0-1.0" -> "/publicdomain/zero/1.0"
+        "PUBLIC-DOMAIN" -> "/publicdomain/mark/1.0"
+        "CC-BY-2.0", "CC-BY-2.5", "CC-BY-3.0", "CC-BY-4.0" -> "/licenses/by/${key.substringAfterLast('-')}"
+        "CC-BY-SA-2.0", "CC-BY-SA-2.5", "CC-BY-SA-3.0", "CC-BY-SA-4.0" -> "/licenses/by-sa/${key.substringAfterLast('-')}"
         else -> return false
     }
-    return path.matches(Regex(pattern + "(?:/deed\\.[a-zA-Z-]+)?/?"))
+    return uri.rawPath.matches(Regex(Regex.escape(path) + "(?:/deed\\.[a-zA-Z-]+)?/?"))
 }
 
 private fun safePhotoUri(value: String): URI? = if (isSafeKnowledgeSource(value)) URI(value) else null
