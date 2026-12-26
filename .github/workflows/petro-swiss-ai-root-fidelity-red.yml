@@ -1,0 +1,215 @@
+name: DALVETER Swiss AI actual root fidelity RED (no packages)
+on:
+  push:
+    branches: ['integration/petro-swiss-ai-root-fidelity-red-20261226']
+    paths: ['.github/workflows/petro-swiss-ai-root-fidelity-red.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-swiss-ai-root-fidelity-red
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-swiss-ai-root-fidelity-red-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'c2c64a5f4c0904998d979e2921289f36f0a50852' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[swiss-ai-root-fidelity-red]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: c2c64a5f4c0904998d979e2921289f36f0a50852
+      SOURCE_TREE: a627e1784416a9511729a067d7c332cae40a168e
+      EXPANDED_TREE: a627e1784416a9511729a067d7c332cae40a168e
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify source scope and existing wrapper
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' .github/workflows/petro-swiss-ai-root-fidelity-red.yml app/src/test/java/ru/dikora/app/ui/AiSwissRootFidelityUiTest.kt)"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/AiSwissRootFidelityUiTest.kt)" = "d9bc516cad01c18cb60f9bc3de8d2ac2629e2e9f"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/AiAssistantScreen.kt)" = "1a1dac80ca14250b05d337aa4ecee292b4eae6e5"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/DikoraApp.kt)" = "50bdb35a0eb4cda2c67563e846976d6cfc82b0f7"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt)" = "c5a2bf9379b01855cab9402e05ede1c084d12d11"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DikoraDesignSystem.kt)" = "e8ee10f26644603d8cf9acc617b7714a0107f09f"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/ai/AiProviderArchitecture.kt)" = "8400734544b01a8849ef03d7219a69c18baa19f4"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/AiSwissWorkspaceUiTest.kt)" = "3d054b9c24356de2136af7216d2202b7776f29be"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/AiAssistantDraftUiTest.kt)" = "4eefe26b38db65749efbc5c39bdb0c7c3e40f47f"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/AiPrivacyStatusCardUiTest.kt)" = "8273c32dbbb14f3b91cf0480ec6f58b1041fd98f"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/ai/AiModelHistoryPrivacyTest.kt)" = "f12e0b878f7f4f1388af64e7efd4555e6028f672"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/ai/AiTextPrivacyRegressionTest.kt)" = "b7d1e63703ec1afa8d1dbbe96aa92e4c9fcb49f7"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/AiSwissActualCaptureTest.kt)" = "2b0865738510443e4fc2bb9d981136ffb918cc77"
+          test "$(git rev-parse HEAD:.github/workflows/petro-swiss-ai-capture-retry.yml)" = "f3fbcb8736b7990339c8bbe02c54571ee675add0"
+          test "$(git rev-parse HEAD:.github/workflows/petro-swiss-ai-restore-probe.yml)" = "e14624ae1df71321698ef69753eb557c40aadbcc"
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-expanded.index"
+          git read-tree HEAD
+          git update-index --force-remove ".github/workflows/petro-swiss-ai-root-fidelity-red.yml" "app/src/test/java/ru/dikora/app/ui/AiSwissRootFidelityUiTest.kt"
+          test "$(git write-tree)" = "$EXPANDED_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-expanded.index"
+          test -z "$(git status --porcelain)"
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-swiss-ai-root-fidelity-red" >> "$GITHUB_ENV"
+          echo 'SWISS_AI_ROOT_FIDELITY_RED_SCOPE_OK exact accepted AI source and old tests; only new root regression test and workflow'
+      - name: Bind actual one isolated restoration and exact thirty-eight AI controls GREEN metadata
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYCODE'
+          import json,os,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):return None
+          opener=urllib.request.build_opener(NoRedirect())
+          def get(url):
+              assert url in ('https://api.github.com/repos/turrope13/DALVETER/actions/runs/51983095649',
+                             'https://api.github.com/repos/turrope13/DALVETER/actions/runs/51983095649/jobs?filter=latest&per_page=100')
+              req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],
+                  'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with opener.open(req,timeout=30) as resp:
+                  assert resp.geturl()==url and resp.status==200
+                  data=resp.read(2_000_001)
+                  assert len(data)<=2_000_000
+                  return json.loads(data)
+          url='https://api.github.com/repos/turrope13/DALVETER/actions/runs/51983095649'
+          r=get(url);j=get(url+'/jobs?filter=latest&per_page=100')
+          assert r['id']==51983095649 and r['head_sha']=='3170cf1de04061dcf4106df6e41b0334b45accd3' and r['status']=='completed' and r['conclusion']=='success' and r['run_attempt']==1
+          assert r['event']=='push' and r['head_branch']=='integration/petro-swiss-ai-restore-probe-20261226' and r['name']=='DALVETER Swiss AI draft restoration probe (no packages)'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-swiss-ai-restore-probe.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER'
+          assert r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0]
+          assert job['id']==160723872470 and job['run_id']==51983095649 and job['head_sha']=='3170cf1de04061dcf4106df6e41b0334b45accd3'
+          assert job['status']=='completed' and job['conclusion']=='success' and job['name']=='verify'
+          observed={q['name']:(q['status'],q['conclusion']) for q in job['steps']}
+          for n in ('Verify source scope and existing wrapper','Require actual accepted scoped AI RED metadata',
+                    'Require actual exact prior AI title failure metadata','Run original draft restoration method in a fresh test process',
+                    'Run exact thirty eight AI Swiss and prior controls','Emit bounded numeric observations; retain original strict test verdict'):
+              assert observed.get(n)==('completed','success')
+          print('SWISS_AI_CAPTURE_PRIOR_GREEN_OK exact successful prior isolated 1/1 and 38/38 receipt; no flake closure claim')
+          PYCODE
+      - name: Bind exact accepted actual standalone AI capture metadata
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYCAP'
+          import os,json,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):return None
+          opener=urllib.request.build_opener(NoRedirect())
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/51985804250'
+          def get(url):
+              req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with opener.open(req,timeout=30) as resp:
+                  assert resp.geturl()==url and resp.status==200
+                  data=resp.read(2_000_001);assert len(data)<=2_000_000
+                  return json.loads(data)
+          r=get(base);j=get(base+'/jobs?filter=latest&per_page=100')
+          assert r['id']==51985804250 and r['head_sha']==os.environ['SOURCE'] and r['status']=='completed' and r['conclusion']=='success' and r['run_attempt']==1
+          assert r['event']=='push' and r['head_branch']=='integration/petro-swiss-ai-capture-retry-20261226' and r['name']=='DALVETER Swiss actual native AI screenshots retry'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-swiss-ai-capture-retry.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0];assert job['id']==160732478724 and job['head_sha']==os.environ['SOURCE'] and job['status']=='completed' and job['conclusion']=='success'
+          st={q['name']:q['conclusion'] for q in job['steps']}
+          for name in ('Verify exact accepted source and capture-test-only scope','Bind actual one isolated restoration and exact thirty-eight AI controls GREEN metadata','Capture actual native Swiss AI initial view in isolated empty guest','Require exact successful geometry/privacy guarded native test','Verify only one original screenshot PNG, CRC, metadata, pixels and dimensions','Upload only the verified synthetic native screenshot'):
+              assert st[name]=='success'
+          print('SWISS_AI_ROOT_FIDELITY_PRIOR_CAPTURE_OK exact successful standalone native capture; not root fidelity')
+          PYCAP
+      - name: Run exact canonical actual AI root case before UI donor
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain --continue
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest
+            --tests ru.dikora.app.ui.AiSwissRootFidelityUiTest.canonicalGuestAiActualMastheadAndRootDock)
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/swiss-ai-root-fidelity-red-dry.txt" 2>&1 || exit 1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/swiss-ai-root-fidelity-red-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/swiss-ai-root-fidelity-red-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/swiss-ai-root-fidelity-red.log" 2>&1 || rc=$?
+          echo "SWISS_AI_ROOT_FIDELITY_RED_GRADLE_RC=$rc"
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/swiss-ai-root-fidelity-red.rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/swiss-ai-root-fidelity-red.log" | tail -20 || true
+          test "$rc" = 1
+      - name: Require exact missing masthead after real root dock and retained AI controls
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(cat "$RUNNER_TEMP/swiss-ai-root-fidelity-red.rc")" = 1
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain --untracked-files=no)"
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - app/build/test-results/testDebugUnitTest <<'PY2'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          import re,sys
+          FQCN='ru.dikora.app.ui.AiSwissRootFidelityUiTest'
+          CASE='canonicalGuestAiActualMastheadAndRootDock'
+          FRAME='ru.dikora.app.ui.AiSwissRootFidelityUiTest.render(AiSwissRootFidelityUiTest.kt:295)'
+          def reject(code):
+              print('SWISS_AI_ROOT_FIDELITY_RED_REJECT',code)
+              raise SystemExit(1)
+          def collect(nodes):return [l for n in nodes for l in (n.text or '').splitlines() if l.startswith(('SWISS_AI_ROOT_CONTROLS_OK','SWISS_AI_ROOT_NATIVE_PASS'))]
+          p=Path(sys.argv[1]);files=list(p.glob('TEST-*.xml'))
+          if len(files)!=1:reject('xml_file_count')
+          file=files[0]
+          if file.name!='TEST-'+FQCN+'.xml' or not 0<file.stat().st_size<=16_000_000:reject('xml_identity_or_size')
+          try:r=ET.parse(file).getroot()
+          except (OSError,ET.ParseError):reject('xml_parse')
+          if r.tag!='testsuite' or r.get('name')!=FQCN:reject('suite_identity')
+          if any(r.get(k)!=v for k,v in {'tests':'1','failures':'1','errors':'0','skipped':'0'}.items()):reject('suite_counts')
+          cases=r.findall('testcase')
+          if len(cases)!=len(list(r.iter('testcase'))) or len(cases)!=1:reject('testcase_count')
+          c=cases[0]
+          if c.get('classname')!=FQCN or c.get('name')!=CASE:reject('testcase_identity')
+          suite=collect(r.findall('system-out'));per=collect(c.findall('system-out'))
+          if suite and per and suite!=per:reject('conflicting_controls_receipt')
+          rows=suite or per
+          if len(rows)!=1:reject('missing_or_duplicate_controls_receipt')
+          row=re.fullmatch(r'SWISS_AI_ROOT_CONTROLS_OK dock=5 routes=4 firstFold=([0-4]) back=true empty=true disabledSend=true modelDir=false launches=0',rows[0])
+          if row is None:reject('invalid_controls_receipt')
+          f=c.findall('failure')
+          if len(f)!=1 or c.findall('error') or c.findall('skipped'):reject('not_exact_assertion_red')
+          f=f[0];typ=f.get('type','');stack=f.text or ''
+          frames=re.findall(r'(?m)^\s*at (ru\.dikora\.app\.[A-Za-z0-9_$.]{1,120}\([A-Za-z0-9_]{1,80}\.kt:[0-9]{1,6}\))',stack)
+          msg=f.get('message','').removeprefix('java.lang.AssertionError: ')
+          expected='SWISS_AI_ROOT_MASTHEAD_REQUIRED actual=0 expected:<1> but was:<0>'
+          if not(typ=='java.lang.AssertionError' and msg==expected and frames and frames[0]==FRAME and 'Suppressed:' not in stack and 'Caused by:' not in stack):
+              for frame in frames[:3]:print('SWISS_AI_ROOT_FIDELITY_RED_FRAME',frame)
+              reject('wrong_assertion')
+          print('SWISS_AI_ROOT_FIDELITY_RED_CONFIRMED expected_missing=1 real_dock=5 existing_routes=4 first_fold='+row.group(1)+' back=1')
+          PY2
