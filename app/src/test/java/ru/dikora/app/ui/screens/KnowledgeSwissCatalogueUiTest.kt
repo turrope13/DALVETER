@@ -155,7 +155,12 @@ class KnowledgeSwissCatalogueUiTest {
         }else null
         val typography=title?.let{it.layoutInput.style.fontSize==31.sp && it.layoutInput.style.fontWeight==FontWeight(780) &&
             !it.didOverflowHeight && !it.didOverflowWidth && it.getLineEnd(it.lineCount-1,visibleEnd=true)=="Энциклопедия".length}==true
-        val paint=samplePanel(row).all{distance(it,swiss.panel.toArgb())<=6 && dalveterSwissContrast(swiss.ink,Color(it))>=4.5f}
+        val panelSamples=samplePanel(row)
+        val paint=panelSamples.all{distance(it,swiss.panel.toArgb())<=6 && dalveterSwissContrast(swiss.ink,Color(it))>=4.5f}
+        val diagFont=title?.layoutInput?.style?.fontSize?.value?.takeIf{it.isFinite()}?.times(100)?.roundToInt()?:-1
+        val diagWeight=title?.layoutInput?.style?.fontWeight?.weight?:-1
+        val diagEnd=title?.let{it.getLineEnd(it.lineCount-1,visibleEnd=true)}?:-1
+        println("KNOWLEDGE_SWISS_DIAG scope=$scope width100=${((bounds.right-bounds.left).value*100).roundToInt()} height100=${((bounds.bottom-bounds.top).value*100).roundToInt()} font100=$diagFont weight=$diagWeight lines=${title?.lineCount?:-1} end=$diagEnd overflowW=${title?.didOverflowWidth?:false} overflowH=${title?.didOverflowHeight?:false} distance1=${distance(panelSamples[0],swiss.panel.toArgb())} distance2=${distance(panelSamples[1],swiss.panel.toArgb())} contrast1000a=${(dalveterSwissContrast(swiss.ink,Color(panelSamples[0]))*1000).roundToInt()} contrast1000b=${(dalveterSwissContrast(swiss.ink,Color(panelSamples[1]))*1000).roundToInt()} geometry=$geometry typography=$typography paint=$paint search=$initialSearch")
         assertTrue("KNOWLEDGE_SWISS_REQUIRED scope=$scope geometry=$geometry typography=$typography paint=$paint search=$initialSearch",
             geometry&&typography&&paint&&initialSearch)
         sections.forEachIndexed{index,(key,label,path)->
