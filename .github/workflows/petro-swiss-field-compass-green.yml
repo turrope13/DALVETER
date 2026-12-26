@@ -1,0 +1,148 @@
+name: DALVETER Swiss field-compass native GREEN (no packages)
+on:
+  push:
+    branches: ['integration/petro-swiss-field-compass-red-20261226']
+    paths: ['.github/workflows/petro-swiss-field-compass-green.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-swiss-field-compass-red
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-swiss-field-compass-red-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '5af27e02d02289e593447c022eb2e5f0bd3d5f74' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[swiss-field-compass-green]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: 5af27e02d02289e593447c022eb2e5f0bd3d5f74
+      SOURCE_TREE: 6a853e94c7871a5621ed5f6010fed5bed2161983
+      EXPANDED_TREE: 6a853e94c7871a5621ed5f6010fed5bed2161983
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify source scope and existing wrapper
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\nM\t%s\nA\t%s\n' .github/workflows/petro-swiss-field-compass-green.yml app/src/main/java/ru/dikora/app/ui/screens/FieldModeScreen.kt app/src/main/java/ru/dikora/app/ui/screens/SwissFieldCompassReadout.kt)"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/FieldSwissCompassUiTest.kt)" = "973ec80617fbf75eeb3179294e24c88ac547b00d"
+          test "$(git rev-parse "$SOURCE":app/src/main/java/ru/dikora/app/ui/screens/FieldModeScreen.kt)" = 351d61bcccb1fc2c103e5c0d78b8d00932ae30ee
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/FieldModeScreen.kt)" = 7583cefa44e90c86e9e781f17fa663fb81a18096
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/SwissFieldCompassReadout.kt)" = c5fad4ed14cdd74aca8b875055cfe79482caff92
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/FieldDevicePanel.kt)" = 7aa19b12c3297b2835fd718336fd9ae6a5eaea8c
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/FieldCalculatorV2PassiveResultsUiTest.kt)" = 35ed3dd11040a4635dd2c861e2a800c556d4703e
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-expanded.index"
+          git read-tree HEAD
+          git update-index --force-remove ".github/workflows/petro-swiss-field-compass-green.yml" "app/src/main/java/ru/dikora/app/ui/screens/SwissFieldCompassReadout.kt"
+          git update-index --cacheinfo 100644,351d61bcccb1fc2c103e5c0d78b8d00932ae30ee,app/src/main/java/ru/dikora/app/ui/screens/FieldModeScreen.kt
+          test "$(git write-tree)" = "$EXPANDED_TREE"
+           unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-expanded.index"
+          test -z "$(git status --porcelain)"
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-swiss-field-compass-red" >> "$GITHUB_ENV"
+          echo 'SWISS_COMPASS_RED_SCOPE_OK exact production and reference asset closure, test-only one test and workflow'
+      - name: Require actual accepted scoped Compass RED metadata
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY2'
+          import os,json,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):return None
+          opener=urllib.request.build_opener(NoRedirect())
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/51977804123'
+          def get(suffix):
+              assert suffix in ('','/jobs?filter=latest&per_page=100')
+              url=base+suffix
+              req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with opener.open(req,timeout=30) as reply:
+                  assert reply.geturl()==url and reply.status==200
+                  data=reply.read(2000001);assert len(data)<=2000000
+                  return json.loads(data)
+          r=get('');j=get('/jobs?filter=latest&per_page=100')
+          assert r['id']==51977804123 and r['head_sha']==os.environ['SOURCE'] and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='success'
+          assert r['head_branch']=='integration/petro-swiss-field-compass-red-20261226' and r['path'].split('@',1)[0]=='.github/workflows/petro-swiss-field-compass-red.yml'
+          assert r['name']=='DALVETER Swiss field-compass native RED (no packages)'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0];assert job['id']==160707084217 and job['head_sha']==os.environ['SOURCE'] and job['status']=='completed' and job['conclusion']=='success'
+          steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+          for step in ('Verify source scope and existing wrapper','Run exact thirteen compass and retained field calculator controls','Require three missing compass layouts and ten original controls'):
+              assert steps.get(step)==('completed','success')
+          print('SWISS_COMPASS_PRIOR_RED_METADATA_OK')
+          PY2
+      - name: Run exact thirteen compass and retained field calculator controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain --continue
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest
+            --tests ru.dikora.app.ui.screens.FieldSwissCompassUiTest --tests ru.dikora.app.ui.screens.FieldCalculatorV2PassiveResultsUiTest)
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/swiss-field-compass-red-dry.txt" 2>&1 || exit 1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/swiss-field-compass-red-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/swiss-field-compass-red-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/swiss-field-compass-red.log" 2>&1 || rc=$?
+          echo "SWISS_COMPASS_RED_GRADLE_RC=$rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/swiss-field-compass-red.log" | tail -20 || true
+          test "$rc" = 0
+      - name: Require exact thirteen passing cases and native synthetic direction tests
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PY2'
+          import xml.etree.ElementTree as ET,hashlib,json,re
+          from pathlib import Path
+          seen=set();bad=0;passed=0
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'));assert len(files)==2
+          for p in files:
+              assert p.is_file() and not p.is_symlink() and p.stat().st_size<=16_000_000
+              root=ET.parse(p).getroot()
+              for t in root.iter('testcase'):
+                  key=(t.get('classname'),t.get('name'));assert key not in seen;seen.add(key)
+                  f=t.findall('failure')+t.findall('error')
+                  if f or t.findall('skipped'):
+                      bad+=1;print('SWISS_COMPASS_GREEN_REJECT',key)
+                      for x in f:
+                          for line in re.findall(r'FieldSwissCompassUiTest\.kt:(\d{1,4})',x.text or '')[:4]:print('SWISS_COMPASS_SAFE_LINE',int(line))
+                  else:passed+=1
+          digest=hashlib.sha256(json.dumps(sorted(seen),separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
+          print('SWISS_COMPASS_GREEN_COUNTS',len(seen),passed,bad,digest)
+          assert len(seen)==13 and passed==13 and bad==0 and digest=='6eef0ab9876617f33fb42599382d186f328c9bed9eed6f24af3652d04069777a'
+          print('SWISS_COMPASS_GREEN_CONFIRMED expected=13 passed=13 controls=10 swiss_cases=3 native_direction_cases=2 hardware=not_tested')
+          PY2

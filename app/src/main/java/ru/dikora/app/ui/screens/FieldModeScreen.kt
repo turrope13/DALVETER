@@ -548,7 +548,9 @@ fun FieldModeScreen(
                 }
             }
             item(key = "field-compass") {
-                FieldCard(title = "Компас", icon = Icons.Rounded.Explore) {
+                if (ru.dikora.app.ui.theme.LocalDalveterVisualGrammar.current == ru.dikora.app.ui.theme.DalveterVisualGrammar.SWISS) {
+                    FieldCompassPanel()
+                } else FieldCard(title = "Компас", icon = Icons.Rounded.Explore) {
                     FieldCompassPanel()
                 }
             }
@@ -938,7 +940,7 @@ fun FieldModeScreen(
     }
 }
 
-private fun compassLabel(degrees: Int): String {
+internal fun compassLabel(degrees: Int): String {
     val d = ((degrees % 360) + 360) % 360
     return when (d) {
         in 338..360, in 0..22 -> "С"
@@ -987,6 +989,10 @@ private fun FieldCompassPanel() {
 /** The sensor owner passes its actual state; the readout owns presentation only. */
 @Composable
 internal fun FieldCompassReadout(hasSensor: Boolean?, azimuth: Float) {
+    if (ru.dikora.app.ui.theme.LocalDalveterVisualGrammar.current == ru.dikora.app.ui.theme.DalveterVisualGrammar.SWISS) {
+        SwissFieldCompassReadout(hasSensor, azimuth)
+        return
+    }
     when (hasSensor) {
         null -> Text("Проверяем датчик ориентации…", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         false -> Text("Датчик ориентации недоступен на этом устройстве — компас не показывается.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
