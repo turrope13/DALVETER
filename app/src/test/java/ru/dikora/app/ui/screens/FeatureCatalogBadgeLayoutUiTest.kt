@@ -93,12 +93,20 @@ class FeatureCatalogBadgeLayoutUiTest {
         assertEquals(text, result.layoutInput.text.text)
         assertEquals(font, result.layoutInput.density.fontScale, 0f)
         val lines = result.lineCount
+        val lineWidths = (0 until lines).map { line -> result.getLineRight(line) - result.getLineLeft(line) }
+        val ellipsized = (0 until lines).any(result::isLineEllipsized)
+        val lineWidthsFit = lineWidths.all { it <= result.size.width + 1f }
+        val visibleEnd = if (lines > 0) result.getLineEnd(lines - 1, visibleEnd = true) else -1
         val complete = lines > 0 && !result.didOverflowWidth && !result.didOverflowHeight &&
-            (0 until lines).none(result::isLineEllipsized) &&
-            (0 until lines).all { line -> result.getLineRight(line) - result.getLineLeft(line) <= result.size.width + 1f } &&
-            result.getLineEnd(lines - 1, visibleEnd = true) == text.length
+            !ellipsized && lineWidthsFit && visibleEnd == text.length
         if (singleLine) {
-            assertTrue("FEATURE_CATALOG_BADGE_LAYOUT_REJECTED tag=$text lines=$lines font=$font", complete && lines == 1)
+            val constraints = result.layoutInput.constraints
+            val measurement = "tag=$text lines=$lines font=$font ow=${result.didOverflowWidth} oh=${result.didOverflowHeight} " +
+                "ellipsis=$ellipsized lineFit=$lineWidthsFit end=$visibleEnd/${text.length} " +
+                "boxPx=${result.size.width}x${result.size.height} maxPx=${constraints.maxWidth}x${constraints.maxHeight} " +
+                "linePx=$lineWidths paragraphPx=${result.multiParagraph.width}x${result.multiParagraph.height}"
+            println("FEATURE_CATALOG_BADGE_MEASURE $measurement")
+            assertTrue("FEATURE_CATALOG_BADGE_LAYOUT_REJECTED $measurement", complete && lines == 1)
         } else {
             assertTrue("Title must remain complete: $text", complete)
         }

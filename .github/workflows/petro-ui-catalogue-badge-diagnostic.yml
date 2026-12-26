@@ -1,0 +1,138 @@
+name: DALVETER UI Feature catalogue badge measured diagnostic
+on:
+  push:
+    branches: ['integration/petro-ui-catalogue-20261226']
+    paths: ['.github/workflows/petro-ui-catalogue-badge-diagnostic.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-ui-catalogue-badge-diagnostic
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-ui-catalogue-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '2b72b352de528abf54fc4a7231e3cde661723a73' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[ui-catalogue-badge-diagnostic]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: 2b72b352de528abf54fc4a7231e3cde661723a73
+      SOURCE_TREE: b02164ae2b87987db59db4e2c156b6e434fe11e1
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify reviewed parent, test-only diagnostics and toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-only "$SOURCE" HEAD | sort)" = "$(printf '%s\n' '.github/workflows/petro-ui-catalogue-badge-diagnostic.yml' 'app/src/test/java/ru/dikora/app/ui/screens/FeatureCatalogBadgeLayoutUiTest.kt')"
+          test "$(git diff --diff-filter=A --name-only "$SOURCE" HEAD)" = '.github/workflows/petro-ui-catalogue-badge-diagnostic.yml'
+          test "$(git diff --diff-filter=M --name-only "$SOURCE" HEAD)" = 'app/src/test/java/ru/dikora/app/ui/screens/FeatureCatalogBadgeLayoutUiTest.kt'
+          test "$(git rev-parse "$SOURCE:app/src/test/java/ru/dikora/app/ui/screens/FeatureCatalogBadgeLayoutUiTest.kt")" = '7a5b6bd96c0294c67688266747676bbadc519817'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/FeatureCatalogBadgeLayoutUiTest.kt)" = '70d974fd96788ca5bb1e91d56ec0be2dccd96129'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/FeatureCatalogScreen.kt)" = '3ebe53ad9b1797075d1ed7d12d63eaf3de90c7e2'
+          test -z "$(git status --porcelain)"
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-ui-catalogue-badge-diagnostic" >> "$GITHUB_ENV"
+          echo 'UI_CATALOGUE_DIAGNOSTIC_SCOPE_OK exact failed source unchanged, measurements only'
+      - name: Run exact two original layout tests for measurement evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+            :app:testDebugUnitTest
+            --tests 'ru.dikora.app.ui.screens.FeatureCatalogBadgeLayoutUiTest.historyBadgeDoesNotSplitOnNormalPhone'
+            --tests 'ru.dikora.app.ui.screens.FeatureCatalogBadgeLayoutUiTest.allLongBadgesRemainCompleteAtDoubleFont')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/catalogue-diagnostic-dry.txt" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/catalogue-diagnostic-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*)[[:space:]]' "$RUNNER_TEMP/catalogue-diagnostic-dry.txt"; then exit 1; fi
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/catalogue-diagnostic.log" 2>&1 || rc=$?
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/catalogue-diagnostic-rc.txt"
+          echo "UI_CATALOGUE_DIAGNOSTIC_GRADLE_RC=$rc"
+      - name: Emit only bounded measured fields and exact original test outcomes
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PYCODE'
+          import os,re,json,xml.etree.ElementTree as ET
+          from pathlib import Path
+          cls='ru.dikora.app.ui.screens.FeatureCatalogBadgeLayoutUiTest'
+          methods={'historyBadgeDoesNotSplitOnNormalPhone':'1.0','allLongBadgesRemainCompleteAtDoubleFont':'2.0'}
+          tags={'JOURNAL','FIELD MODE','INTELLIGENCE'}
+          # Parse allowlisted fields only; never print raw XML, logs, exception messages or semantic trees.
+          num=r'(?:-?[0-9]{1,10}(?:\.[0-9]{1,8})?(?:[eE][+-]?[0-9]{1,3})?|NaN|-?Infinity)'
+          pattern=re.compile(r'(?P<prefix>FEATURE_CATALOG_BADGE_MEASURE|FEATURE_CATALOG_BADGE_LAYOUT_REJECTED) '
+              r'tag=(?P<tag>JOURNAL|FIELD MODE|INTELLIGENCE) lines=(?P<lines>[0-9]{1,3}) font=(?P<font>1\.0|2\.0) '
+              r'ow=(?P<ow>true|false) oh=(?P<oh>true|false) ellipsis=(?P<ellipsis>true|false) lineFit=(?P<lineFit>true|false) '
+              r'end=(?P<end>-?[0-9]{1,3})/(?P<length>[0-9]{1,3}) boxPx=(?P<box>[0-9]{1,10}x[0-9]{1,10}) '
+              r'maxPx=(?P<max>[0-9]{1,10}x[0-9]{1,10}) linePx=\[(?P<linePx>(?:'+num+r'(?:, '+num+r'){0,15})?)\] '
+              r'paragraphPx=(?P<paragraph>'+num+r'x'+num+r')')
+          seen=set(); failures={}; skips=0; measures={}; measure_problem=False
+          def record(match):
+              global measure_problem
+              if match is None: return
+              d=match.groupdict(); d.pop('prefix'); key=(d['font'],d['tag'])
+              if key in measures and measures[key]!=d: measure_problem=True
+              measures[key]=d
+          for p in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              assert p.stat().st_size <= 4_000_000
+              root=ET.parse(p).getroot()
+              for out in root.iter('system-out'):
+                  for line in (out.text or '').splitlines():
+                      if line.startswith('FEATURE_CATALOG_BADGE_MEASURE '):
+                          m=pattern.fullmatch(line)
+                          if m is None: measure_problem=True
+                          else: record(m)
+              for c in root.iter('testcase'):
+                  method=c.get('name'); assert c.get('classname')==cls and method in methods and method not in seen, 'unexpected/duplicate result'
+                  seen.add(method)
+                  f=c.find('failure')
+                  if f is None: f=c.find('error')
+                  if f is not None:
+                      m=pattern.search(f.get('message',''))
+                      assert f.get('type','').endswith('AssertionError') and m is not None and m['prefix']=='FEATURE_CATALOG_BADGE_LAYOUT_REJECTED', 'unrelated failing assertion'
+                      assert m['font']==methods[method], 'wrong measurement font'
+                      failures[method]=m['tag']; record(m)
+                  if c.find('skipped') is not None: skips+=1
+          for key,d in sorted(measures.items()): print('UI_CATALOGUE_DIAGNOSTIC_MEASUREMENT',json.dumps(d,sort_keys=True,separators=(',',':')))
+          print('UI_CATALOGUE_DIAGNOSTIC_TESTS executed='+str(len(seen))+' failed='+str(len(failures))+' skipped='+str(skips))
+          assert seen==set(methods) and skips==0 and not measure_problem, 'missing, skipped or inconsistent measurements'
+          for method,font in methods.items():
+              assert (font,'JOURNAL') in measures, 'primary badge measurement missing'
+              if method not in failures: assert all((font,tag) in measures for tag in tags), 'passing test lacks all measurements'
+          rc=int((Path(os.environ['RUNNER_TEMP'])/'catalogue-diagnostic-rc.txt').read_text())
+          assert (rc==0)==(not failures), 'Gradle result does not match test outcomes'
+          print('UI_CATALOGUE_DIAGNOSTIC_RECEIPT_OK measured exact predicates, not a release acceptance')
+          PYCODE
