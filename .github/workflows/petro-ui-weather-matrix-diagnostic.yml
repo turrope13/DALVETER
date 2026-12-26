@@ -1,0 +1,114 @@
+name: DALVETER exact Weather matrix diagnostic (no packaging)
+on:
+  push:
+    branches: ['integration/petro-ui-weather-matrix-20261226']
+    paths: ['.github/workflows/petro-ui-weather-matrix-diagnostic.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-weather-matrix-3acc
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-ui-weather-matrix-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '3acc1f0c0be68bf13b80042ddfeb4c5d145ff005' &&
+      github.event.after == github.sha && github.event.head_commit.id == github.sha &&
+      github.event.forced == false && github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[ui-weather-matrix]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      BASE: 3acc1f0c0be68bf13b80042ddfeb4c5d145ff005
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify unchanged source scope and existing wrapper
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $BASE"
+          test "$(git rev-parse "$BASE^{tree}")" = '3182a0fd357bafffa25fc48f658f6beb73e629c3'
+          test "$(git diff --name-status "$BASE" HEAD)" = "$(printf 'A\t.github/workflows/petro-ui-weather-matrix-diagnostic.yml')"
+          test -z "$(git status --porcelain)"
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-weather-matrix" >> "$GITHUB_ENV"
+          echo 'WEATHER_MATRIX_SCOPE_OK'
+      - name: Run existing eight matrix tests without native AI or packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle
+            :app:testDebugUnitTest --tests 'ru.dikora.app.ui.WeatherHeadlessScreenMatrixTest')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/weather-matrix-dry.txt" 2>&1 || { echo "WEATHER_MATRIX_DRY_RUN_FAILED"; exit 1; }
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/weather-matrix-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/weather-matrix-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/weather-matrix.log" 2>&1 || rc=$?
+          echo "WEATHER_MATRIX_GRADLE_RC=$rc"
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/weather-matrix-rc.txt"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/weather-matrix.log" | tail -20 || true
+      - name: Verify exact matrix identities and allowlisted diagnostics
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PY'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          from collections import Counter
+          klass='ru.dikora.app.ui.WeatherHeadlessScreenMatrixTest'
+          expected={a+b+c for a in ('fresh','missing') for b in ('Light','Dark') for c in ('100','200')}
+          allowed='timeoutMs fresh dark fontScale expectedRegional pilotEnabled regionNullBefore regionNullAfterTimeout loadEntered loadReturned writes treeAfterTimeout nodes nowSelected hero nowHeading loading error location choosePlace expected current ordinaryStatus ordinaryHint pilotHint otherRegionHint pilotFetch'.split()
+          pattern=r'\b('+'|'.join(allowed)+r')=(true|false|available|unavailable|[0-9]+(?:\.[0-9]+)?)\b'
+          seen=set();c=Counter()
+          for p in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              assert p.stat().st_size<=16_000_000
+              for t in ET.parse(p).getroot().iter('testcase'):
+                  assert t.get('classname')==klass
+                  name=t.get('name')
+                  assert name in expected and name not in seen
+                  seen.add(name)
+                  state=next((x for x in ('failure','error','skipped') if t.find(x) is not None),'pass')
+                  c[state]+=1
+                  print('WEATHER_MATRIX_TEST',name,state)
+                  if state in ('failure','error'):
+                      f=t.find(state); msg=f.get('message') or ''
+                      typ=f.get('type') or ''
+                      if typ=='java.lang.AssertionError' and 'WEATHER-MATRIX-DIAG ' in msg:
+                          pairs=re.findall(pattern,msg.split('WEATHER-MATRIX-DIAG ',1)[1][:1200])
+                          assert len({k for k,v in pairs})==len(pairs)
+                          fields=dict(pairs)
+                          assert fields.get('timeoutMs')=='20000'
+                          print('WEATHER_MATRIX_DIAG',name,' '.join(k+'='+fields[k] for k in allowed if k in fields))
+                      else: print('WEATHER_MATRIX_NONDIAGNOSTIC',name)
+          rc=int((Path(os.environ['RUNNER_TEMP'])/'weather-matrix-rc.txt').read_text())
+          print('WEATHER_MATRIX_SUMMARY',dict(c),'count',len(seen),'rc',rc)
+          assert seen==expected and c['skipped']==0 and c['error']==0
+          assert rc==0 and c['pass']==8 and c['failure']==0
+          PY
