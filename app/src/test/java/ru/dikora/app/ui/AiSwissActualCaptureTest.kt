@@ -178,6 +178,14 @@ class AiSwissActualCaptureTest {
         )
         val db = Room.inMemoryDatabaseBuilder(context, JournalDatabase::class.java).build()
         ownedDb = db
+        var primaryFailure:Throwable?=null
+        fun sensitiveCountersZero() {
+            assertEquals("AI_CAPTURE_AI_WRITE",0,writes.get())
+            assertEquals("AI_CAPTURE_PRIVATE_KNOWLEDGE",0,privateKnowledgeAccess.get())
+            assertEquals("AI_CAPTURE_CALLBACK",0,callbacks.get())
+            assertEquals("AI_CAPTURE_MEDIA",0,mediaAccess.get())
+            assertEquals("AI_CAPTURE_LAUNCH",0,blockedLaunches.get())
+        }
         try {
             val placeVisits = PlaceVisitStore(context)
             val repository = AiRepository(
@@ -221,8 +229,9 @@ class AiSwissActualCaptureTest {
             fun privacyGuard() {
                 assertTrue(snapshot.conversations.isEmpty()&&!snapshot.preferences.usePersonalData&&
                     snapshot.preferences.enabledModules.isEmpty()&&!snapshot.preferences.isCloudConsentGranted&&snapshot.preferences.userCloudApiKey.isEmpty())
-                assertEquals(0,writes.get());assertEquals(0,privateKnowledgeAccess.get());assertEquals(0,catalogLoads.get())
-                assertEquals(0,callbacks.get());assertEquals(0,mediaAccess.get());assertEquals(0,blockedLaunches.get())
+                sensitiveCountersZero()
+                // Initial local insights intentionally consume the bundled PUBLIC catalogue even when personal data is disabled.
+                // Its cache is this fixture's in-memory AtomicReference only, never personal reading records.
                 assertFalse(db.isOpen);assertPrivateDocumentsAbsent(context)
                 assertSame("No external activity launch",activityLaunchBefore,shadowOf(app).peekNextStartedActivity())
             }
@@ -269,13 +278,15 @@ class AiSwissActualCaptureTest {
             val photo=compose.onNodeWithTag("ai-swiss-photo",useUnmergedTree=true).assertIsDisplayed().assertWidthIsEqualTo(390.dp).assertHeightIsEqualTo(146.dp)
                 .assertHasNoClickAction().assert(SemanticsMatcher.keyIsDefined(SemanticsProperties.ContentDescription).not())
             compose.waitUntil(20_000){DikoraAssetBitmapCache.get(key)?.let{!it.isRecycled&&it.width>0&&it.height>0}==true}
+            // Public catalogue is expected by AiContextGateway.read; wait for its real bundled load into synthetic memory.
+            compose.waitUntil(20_000){catalogLoads.get()>0&&inMemoryCatalog.get()!=null}
             compose.waitForIdle()
             val source=requireNotNull(DikoraAssetBitmapCache.get(key));val b=photo.fetchSemanticsNode().boundsInWindow
             val historyBounds=history.fetchSemanticsNode().boundsInWindow
             compose.runOnIdle {
                 assertEquals(390,actualWidth);assertEquals(844,actualHeight)
                 assertEquals(1f,actualFont,0f);assertEquals(1f,actualDensity,0f)
-                assertTrue(reads.get()>0);privacyGuard()
+                assertTrue(reads.get()>0);assertTrue(catalogLoads.get()>0&&inMemoryCatalog.get()!=null);privacyGuard()
                 val view=compose.activity.window.decorView;val origin=IntArray(2);view.getLocationInWindow(origin)
                 check(view.isAttachedToWindow&&view.isLaidOut&&view.width==390&&view.height==844)
                 val frame=Bitmap.createBitmap(view.width,view.height,Bitmap.Config.ARGB_8888)
@@ -309,11 +320,20 @@ class AiSwissActualCaptureTest {
                 } finally { frame.recycle() }
                 privacyGuard()
             }
-            println("SWISS_AI_CAPTURE_VERIFIED conversations=0 writes=0 personalReads=0 catalogReads=0 media=0 launches=0 callbacks=0 modelProvider=false")
+            println("SWISS_AI_CAPTURE_VERIFIED conversations=0 writes=0 personalReads=0 publicCatalog=true media=0 launches=0 callbacks=0 modelProvider=false")
+        }catch(failure:Throwable){
+            primaryFailure=failure
+            throw failure
         }finally{
-            assertEquals(0,writes.get());assertEquals(0,privateKnowledgeAccess.get());assertEquals(0,catalogLoads.get());assertEquals(0,callbacks.get());assertEquals(0,mediaAccess.get());assertEquals(0,blockedLaunches.get())
-            assertFalse(db.isOpen);assertPrivateDocumentsAbsent(context)
-            assertSame("No external activity launch",activityLaunchBefore,shadowOf(app).peekNextStartedActivity())
+            try {
+                sensitiveCountersZero()
+                assertFalse(db.isOpen);assertPrivateDocumentsAbsent(context)
+                assertSame("No external activity launch",activityLaunchBefore,shadowOf(app).peekNextStartedActivity())
+            } catch(cleanup:Throwable) {
+                val primary=primaryFailure
+                if(primary==null) throw cleanup
+                if(primary!==cleanup) primary.addSuppressed(cleanup)
+            }
         }
     }
     private class NeverLaunchPicker(private val launches:AtomicInteger):ActivityResultRegistry(),ActivityResultRegistryOwner {
