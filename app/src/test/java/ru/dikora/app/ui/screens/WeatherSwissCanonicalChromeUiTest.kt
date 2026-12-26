@@ -242,6 +242,13 @@ class WeatherSwissCanonicalChromeUiTest {
         val l=layouts.single()
         val titleOk=l.layoutInput.style.fontSize==31.sp && l.layoutInput.style.fontWeight==FontWeight.Black &&
             !l.didOverflowHeight && !l.didOverflowWidth && l.getLineEnd(l.lineCount-1,visibleEnd=true)==6
+        // Bounded title layout diagnostic only. Original exact title predicate unchanged.
+        val rect=title.fetchSemanticsNode().boundsInWindow
+        val constraint=l.layoutInput.constraints
+        val glyphs=(0 until 6).map{l.getBoundingBox(it)}
+        fun px(v:Float)=if(v.isFinite())v.roundToInt() else -1
+        val line=l.lineCount-1
+        println("WEATHER_CANONICAL_TITLE_DIAG section=$section sp100=${px(l.layoutInput.style.fontSize.value*100f)} weight=${l.layoutInput.style.fontWeight?.weight ?: -1} overflowW=${l.didOverflowWidth} overflowH=${l.didOverflowHeight} visibleEnd=${l.getLineEnd(line,visibleEnd=true)} lines=${l.lineCount} layoutW=${l.size.width} layoutH=${l.size.height} paragraphW=${px(l.multiParagraph.width)} paragraphH=${px(l.multiParagraph.height)} maxW=${constraint.maxWidth} maxH=${constraint.maxHeight} actualW=${px(rect.width)} actualH=${px(rect.height)} lineLeft=${px(l.getLineLeft(line))} lineRight=${px(l.getLineRight(line))} glyphLeft=${px(glyphs.minOf{it.left})} glyphRight=${px(glyphs.maxOf{it.right})}")
         val b=tab.fetchSemanticsNode().boundsInWindow
         val pixels=compose.runOnIdle {
             val view=compose.activity.window.decorView
