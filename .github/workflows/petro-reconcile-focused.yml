@@ -1,0 +1,122 @@
+name: DALVETER reconcile revision 52 focused Android tests
+on:
+  push:
+    branches: ['integration/petro-reconcile-20261226']
+    paths: ['.github/workflows/petro-reconcile-focused.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-reconcile-focused
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-reconcile-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'bcb416e897b80600e5307b5fc1cccccede164121' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[reconcile-focused-rev52]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: bcb416e897b80600e5307b5fc1cccccede164121
+      SOURCE_TREE: 72fd4afde9208ff6e4dee0e8f4635b7501a56f71
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify reviewed parent and toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-only "$SOURCE" HEAD)" = '.github/workflows/petro-reconcile-focused.yml'
+          test -z "$(git status --porcelain)"
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-reconcile-focused" >> "$GITHUB_ENV"
+          echo 'RECONCILE_SCOPE_OK exact source + one workflow'
+      - name: Test asset identity and attribution offline
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s scripts/knowledge -p 'test_*.py'
+          python3 scripts/knowledge/audit_catalog.py --report "$RUNNER_TEMP/reconcile-catalog.json" > /dev/null
+          python3 - <<'PY'
+          import os,json
+          r=json.load(open(os.path.join(os.environ['RUNNER_TEMP'],'reconcile-catalog.json')))
+          assert r['revision']==52 and r['total']==720 and r['active']==719
+          assert r['cover_count']==577 and r['referenced_photo_files']==576 and not r['integrity_errors']
+          print('RECONCILE_CATALOG_OK rev52 total=720 active=719 covers=577 files=576 integrity=0')
+          PY
+      - name: Run exact focused unit tests, no native or packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+            :app:testDebugUnitTest
+            --tests 'ru.dikora.app.VisualInspectionTest.galleryThumbnailsExposeDistinctActionsAndOpenSelectedPhoto'
+            --tests 'ru.dikora.app.data.knowledge.KnowledgePhotoMetadataTest'
+            --tests 'ru.dikora.app.data.backup.BackupArchiveTest.malformedModuleJsonWithMatchingDigestIsRejected')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/reconcile-dry.txt" 2>&1 || { tail -30 "$RUNNER_TEMP/reconcile-dry.txt"; exit 1; }
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/reconcile-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/reconcile-dry.txt"; then exit 1; fi
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/reconcile-test.log" 2>&1 || rc=$?
+          echo "RECONCILE_GRADLE_RC=$rc"
+          grep -E '(^e: |^> Task .* FAILED|GALLERY_SELECTED_TIMEOUT|^BUILD (FAILED|SUCCESSFUL))' "$RUNNER_TEMP/reconcile-test.log" | cut -c1-400 | tail -30 || true
+          exit "$rc"
+      - name: Verify exact test evidence and absence of packages
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          python3 - <<'PY'
+          import re,sys,xml.etree.ElementTree as ET
+          from pathlib import Path
+          photo='ru.dikora.app.data.knowledge.KnowledgePhotoMetadataTest'
+          expected={(photo,n) for n in ('coverMustBelongToRequestedArticleAndMatchItsDigest','licenseMustMatchExactSupportedDeedVersion','licenseUrlLengthFollowsSourceLimit','invalidGalleryRowsCannotHideValidAttributedCover','byteVerificationFailureHidesCoverOrAdditionalPhoto','galleryCapPreservesOrderAndCountsEveryOmittedRow','sharedBundledCreditsDoNotReuseCoverAcrossDifferentArticleIdentities','allBundledPhotosHaveMatchingReviewedAttribution','bundledVisualsAndPinsDecodeOffline','everyBundledGalleryPassesByteVerification')}
+          expected.add(('ru.dikora.app.VisualInspectionTest','galleryThumbnailsExposeDistinctActionsAndOpenSelectedPhoto'))
+          expected.add(('ru.dikora.app.data.backup.BackupArchiveTest','malformedModuleJsonWithMatchingDigestIsRejected'))
+          seen=set(); failures=skips=0
+          for p in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              assert p.stat().st_size <= 4_000_000
+              for c in ET.parse(p).getroot().iter('testcase'):
+                  key=(c.get('classname'),c.get('name'))
+                  assert key in expected and key not in seen, 'unexpected or duplicate test: '+str(key)
+                  seen.add(key)
+                  f=c.find('failure')
+                  if f is None: f=c.find('error')
+                  if f is not None:
+                      failures+=1
+                      print('RECONCILE_FAIL',key,f.get('type','unknown'))
+                      diag=re.search(r'GALLERY_SELECTED_TIMEOUT page=-?\d+ description=-?\d+ dialogs=-?\d+ dialogDescription=-?\d+ bitmap=(?:true|false)',(f.get('message') or '')+' '+(f.text or ''))
+                      if diag: print(diag.group(0))
+                  if c.find('skipped') is not None: skips+=1
+          print(f'RECONCILE_TESTS executed={len(seen)} expected={len(expected)} failed={failures} skipped={skips}')
+          for key in sorted(expected-seen): print('RECONCILE_MISSING',key)
+          sys.exit(0 if seen==expected and failures==0 and skips==0 else 1)
+          PY
