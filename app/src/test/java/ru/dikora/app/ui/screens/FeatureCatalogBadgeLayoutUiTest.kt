@@ -92,74 +92,107 @@ class FeatureCatalogBadgeLayoutUiTest {
     }
 
     private fun assertComplete(node: SemanticsNodeInteraction, text: String, font: Float, singleLine: Boolean) {
-        val layouts = mutableListOf<TextLayoutResult>()
-        node.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { assertTrue(it(layouts)) }
-        val result = layouts.single()
-        assertEquals(text, result.layoutInput.text.text)
-        assertEquals(font, result.layoutInput.density.fontScale, 0f)
-        val lines = result.lineCount
-        val lineWidths = (0 until lines).map { line -> result.getLineRight(line) - result.getLineLeft(line) }
-        val ellipsized = (0 until lines).any(result::isLineEllipsized)
-        val lineWidthsFit = lineWidths.all { it <= result.size.width + 1f }
-        val visibleEnd = if (lines > 0) result.getLineEnd(lines - 1, visibleEnd = true) else -1
-        // The single-string semantics path in Compose Foundation 1.7.6 reconstructs
-        // MultiParagraph with the previous max constraints but returns the actual tight layoutSize.
-        // TextLayoutResult.didOverflowWidth compares those two different widths. It is not alone
-        // sufficient to establish clipped glyphs when the reconstructed width equals maxWidth.
-        val constraints = result.layoutInput.constraints
-        val lineEdgesFit = (0 until lines).all { line ->
-            val left = result.getLineLeft(line); val right = result.getLineRight(line)
-            val top = result.getLineTop(line); val bottom = result.getLineBottom(line)
-            left.isFinite() && right.isFinite() && top.isFinite() && bottom.isFinite() &&
-                left >= -1f && right <= result.size.width + 1f && right >= left &&
-                top >= -1f && bottom <= result.size.height + 1f && bottom >= top
+        val diagnosticTag = when (text) {
+            "JOURNAL", "FIELD MODE", "INTELLIGENCE" -> text
+            "История и статистика" -> "TITLE_JOURNAL"
+            "Полевой режим" -> "TITLE_FIELD_MODE"
+            "Локальный помощник" -> "TITLE_INTELLIGENCE"
+            else -> error("Unexpected synthetic catalogue label")
         }
-        val glyphs = text.indices.filterNot { text[it].isWhitespace() }.map { offset -> result.getBoundingBox(offset) }
-        val glyphsFit = glyphs.isNotEmpty() && glyphs.all { box ->
-            box.left.isFinite() && box.right.isFinite() && box.top.isFinite() && box.bottom.isFinite() &&
-                box.width > 0f && box.height > 0f && box.left >= -1f && box.top >= -1f &&
-                box.right <= result.size.width + 1f && box.bottom <= result.size.height + 1f
+        var diagnosticStage = "LAYOUT_RESULT"
+        var diagnosticCell = -1
+        var diagnosticInk = -1
+        try {
+            val layouts = mutableListOf<TextLayoutResult>()
+            node.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { assertTrue(it(layouts)) }
+            val result = layouts.single()
+            assertEquals(text, result.layoutInput.text.text)
+            assertEquals(font, result.layoutInput.density.fontScale, 0f)
+            val lines = result.lineCount
+            val lineWidths = (0 until lines).map { line -> result.getLineRight(line) - result.getLineLeft(line) }
+            val ellipsized = (0 until lines).any(result::isLineEllipsized)
+            val lineWidthsFit = lineWidths.all { it <= result.size.width + 1f }
+            val visibleEnd = if (lines > 0) result.getLineEnd(lines - 1, visibleEnd = true) else -1
+            // The single-string semantics path in Compose Foundation 1.7.6 reconstructs
+            // MultiParagraph with the previous max constraints but returns the actual tight layoutSize.
+            // TextLayoutResult.didOverflowWidth compares those two different widths. It is not alone
+            // sufficient to establish clipped glyphs when the reconstructed width equals maxWidth.
+            val constraints = result.layoutInput.constraints
+            val lineEdgesFit = (0 until lines).all { line ->
+                val left = result.getLineLeft(line); val right = result.getLineRight(line)
+                val top = result.getLineTop(line); val bottom = result.getLineBottom(line)
+                left.isFinite() && right.isFinite() && top.isFinite() && bottom.isFinite() &&
+                    left >= -1f && right <= result.size.width + 1f && right >= left &&
+                    top >= -1f && bottom <= result.size.height + 1f && bottom >= top
+            }
+            val glyphs = text.indices.filterNot { text[it].isWhitespace() }.map { offset -> result.getBoundingBox(offset) }
+            val glyphsFit = glyphs.isNotEmpty() && glyphs.all { box ->
+                box.left.isFinite() && box.right.isFinite() && box.top.isFinite() && box.bottom.isFinite() &&
+                    box.width > 0f && box.height > 0f && box.left >= -1f && box.top >= -1f &&
+                    box.right <= result.size.width + 1f && box.bottom <= result.size.height + 1f
+            }
+            val reconstructedWidthOnly = result.didOverflowWidth &&
+                abs(result.multiParagraph.width - constraints.maxWidth.toFloat()) <= 1f &&
+                lineEdgesFit && glyphsFit
+            val complete = lines > 0 && (!result.didOverflowWidth || reconstructedWidthOnly) && !result.didOverflowHeight &&
+                !ellipsized && lineWidthsFit && lineEdgesFit && glyphsFit && visibleEnd == text.length
+            diagnosticStage = "GLYPH_CONTAINMENT"
+            if (singleLine) {
+                val measurement = "tag=$text lines=$lines font=$font ow=${result.didOverflowWidth} oh=${result.didOverflowHeight} " +
+                    "ellipsis=$ellipsized lineFit=$lineWidthsFit end=$visibleEnd/${text.length} " +
+                    "boxPx=${result.size.width}x${result.size.height} maxPx=${constraints.maxWidth}x${constraints.maxHeight} " +
+                    "linePx=$lineWidths paragraphPx=${result.multiParagraph.width}x${result.multiParagraph.height} " +
+                    "lineEdgesFit=$lineEdgesFit glyphsFit=$glyphsFit glyphCount=${glyphs.size} reconstructedWidthOnly=$reconstructedWidthOnly"
+                println("FEATURE_CATALOG_BADGE_GLYPH_MEASURE $measurement")
+                assertTrue("FEATURE_CATALOG_BADGE_GLYPH_REJECTED $measurement", complete && lines == 1)
+            } else {
+                assertTrue("Title must remain complete: $text ow=${result.didOverflowWidth} oh=${result.didOverflowHeight} " +
+                    "lineEdgesFit=$lineEdgesFit glyphsFit=$glyphsFit end=$visibleEnd/${text.length}", complete)
+            }
+            diagnosticStage = "SCROLL_DISPLAY"
+            node.performScrollTo().assertIsDisplayed()
+            diagnosticStage = "VISIBLE_BOUNDS"
+            val visible = node.getBoundsInRoot()
+            val full = node.getUnclippedBoundsInRoot()
+            println("FEATURE_CATALOG_DIAG_BOUNDS tag=$diagnosticTag font=$font visibleDp=${(visible.right-visible.left).value}x${(visible.bottom-visible.top).value} fullDp=${(full.right-full.left).value}x${(full.bottom-full.top).value}")
+            assertEquals("$text clipped width", (full.right - full.left).value, (visible.right - visible.left).value, 1f)
+            assertEquals("$text clipped height", (full.bottom - full.top).value, (visible.bottom - visible.top).value, 1f)
+            // A badge (and any width-flag exception on a title) must also paint real ink
+            // inside every non-space character cell; no simulated preview or hardcoded palette.
+            if (singleLine || reconstructedWidthOnly) {
+                assertNativeGlyphInk(node, result, glyphs, text, diagnosticTag, font) { stage, cell, ink ->
+                    diagnosticStage = stage
+                    diagnosticCell = cell
+                    diagnosticInk = ink
+                }
+            }
+        } catch (failure: Throwable) {
+            val kind = failure.javaClass.simpleName.take(60).replace(Regex("[^A-Za-z0-9_]"), "_").ifEmpty { "Unknown" }
+            println("FEATURE_CATALOG_DIAG_FAILURE tag=$diagnosticTag font=$font stage=$diagnosticStage kind=$kind cell=$diagnosticCell ink=$diagnosticInk")
+            throw failure // Preserve the original strict test failure and Gradle failure.
         }
-        val reconstructedWidthOnly = result.didOverflowWidth &&
-            abs(result.multiParagraph.width - constraints.maxWidth.toFloat()) <= 1f &&
-            lineEdgesFit && glyphsFit
-        val complete = lines > 0 && (!result.didOverflowWidth || reconstructedWidthOnly) && !result.didOverflowHeight &&
-            !ellipsized && lineWidthsFit && lineEdgesFit && glyphsFit && visibleEnd == text.length
-        if (singleLine) {
-            val measurement = "tag=$text lines=$lines font=$font ow=${result.didOverflowWidth} oh=${result.didOverflowHeight} " +
-                "ellipsis=$ellipsized lineFit=$lineWidthsFit end=$visibleEnd/${text.length} " +
-                "boxPx=${result.size.width}x${result.size.height} maxPx=${constraints.maxWidth}x${constraints.maxHeight} " +
-                "linePx=$lineWidths paragraphPx=${result.multiParagraph.width}x${result.multiParagraph.height} " +
-                "lineEdgesFit=$lineEdgesFit glyphsFit=$glyphsFit glyphCount=${glyphs.size} reconstructedWidthOnly=$reconstructedWidthOnly"
-            println("FEATURE_CATALOG_BADGE_GLYPH_MEASURE $measurement")
-            assertTrue("FEATURE_CATALOG_BADGE_GLYPH_REJECTED $measurement", complete && lines == 1)
-        } else {
-            assertTrue("Title must remain complete: $text ow=${result.didOverflowWidth} oh=${result.didOverflowHeight} " +
-                "lineEdgesFit=$lineEdgesFit glyphsFit=$glyphsFit end=$visibleEnd/${text.length}", complete)
-        }
-        node.performScrollTo().assertIsDisplayed()
-        val visible = node.getBoundsInRoot()
-        val full = node.getUnclippedBoundsInRoot()
-        assertEquals("$text clipped width", (full.right - full.left).value, (visible.right - visible.left).value, 1f)
-        assertEquals("$text clipped height", (full.bottom - full.top).value, (visible.bottom - visible.top).value, 1f)
-        // A badge (and any width-flag exception on a title) must also paint real ink
-        // inside every non-space character cell; no simulated preview or hardcoded palette.
-        if (singleLine || reconstructedWidthOnly) assertNativeGlyphInk(node, result, glyphs, text)
     }
 
     private fun assertNativeGlyphInk(node: SemanticsNodeInteraction, result: TextLayoutResult,
-        glyphs: List<androidx.compose.ui.geometry.Rect>, text: String) {
+        glyphs: List<androidx.compose.ui.geometry.Rect>, text: String, diagnosticTag: String, font: Float,
+        progress: (String, Int, Int) -> Unit) {
+        progress("NATIVE_CAPTURE", -1, -1)
         val rendered = node.captureToImage()
+        progress("NATIVE_DIMENSIONS", -1, -1)
+        println("FEATURE_CATALOG_DIAG_CROP tag=$diagnosticTag font=$font actualPx=${rendered.width}x${rendered.height} expectedPx=${result.size.width}x${result.size.height}")
         assertEquals("$text native crop width", result.size.width.toFloat(), rendered.width.toFloat(), 1f)
         assertEquals("$text native crop height", result.size.height.toFloat(), rendered.height.toFloat(), 1f)
+        progress("NATIVE_PIXELS", -1, -1)
         val pixels = rendered.toPixelMap()
         val histogram = mutableMapOf<Int, Int>()
         for (y in 0 until rendered.height) for (x in 0 until rendered.width) {
             val color = pixels[x, y].toArgb()
             histogram[color] = (histogram[color] ?: 0) + 1
         }
+        progress("NATIVE_BACKGROUND", -1, -1)
         val background = histogram.maxByOrNull { it.value } ?: error("Empty native text crop")
         val area = rendered.width * rendered.height
+        println("FEATURE_CATALOG_DIAG_BACKGROUND tag=$diagnosticTag font=$font dominant=${background.value} area=$area alpha=${android.graphics.Color.alpha(background.key)}")
         assertTrue("$text needs a dominant real rendered background", background.value * 2 > area)
         assertEquals("$text must have an opaque real rendered background", 255, android.graphics.Color.alpha(background.key))
         fun distance(color: Int): Int = abs(android.graphics.Color.red(color) - android.graphics.Color.red(background.key)) +
@@ -171,11 +204,13 @@ class FeatureCatalogBadgeLayoutUiTest {
             val right = ceil(box.right).toInt().coerceIn(0, rendered.width)
             val top = floor(box.top).toInt().coerceIn(0, rendered.height)
             val bottom = ceil(box.bottom).toInt().coerceIn(0, rendered.height)
+            progress("NATIVE_CELL_AREA", index, -1)
             assertTrue("$text glyph cell $index must have positive native area", right > left && bottom > top)
             var ink = 0
             for (y in top until bottom) for (x in left until right) {
                 if (distance(pixels[x, y].toArgb()) >= 48) ink++
             }
+            progress("NATIVE_CELL_INK", index, ink)
             assertTrue("$text glyph cell $index has no substantial visible native ink", ink >= 2)
         }
         println("FEATURE_CATALOG_NATIVE_GLYPH_INK_OK tag=$text chars=${glyphs.size} boxPx=${rendered.width}x${rendered.height}")
