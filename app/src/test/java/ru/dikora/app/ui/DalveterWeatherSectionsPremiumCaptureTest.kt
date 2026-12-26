@@ -51,6 +51,7 @@ import ru.dikora.app.data.journal.JournalDatabase
 import ru.dikora.app.data.weather.SharedPreferencesWeatherStorage
 import ru.dikora.app.data.weather.WeatherDataStatus
 import ru.dikora.app.ui.screens.metCityPilotEnabled
+import ru.dikora.app.ui.theme.DikoraAssetBitmapCache
 
 /**
  * Actual app-root, empty synthetic guest Weather screenshots of every section.
@@ -220,6 +221,11 @@ class DalveterWeatherSectionsPremiumCaptureTest {
             for (section in sections) {
                 val chip = await(hasTestTag("dv_weather_${section.slug}") and hasText(section.label) and hasClickAction())
                 chip.performScrollTo().assertIsDisplayed().assertIsEnabled().assertHeightIsAtLeast(48.dp)
+                if (section.slug == "diary") {
+                    // This is the first section using the decorative empty-state artwork.
+                    // Enforce a cold production decode, never preload or insert a test bitmap.
+                    DikoraAssetBitmapCache.drop(DikoraAssetBitmapCache.key(WEATHER_ART, 1600))
+                }
                 if (section.slug != "now") chip.performClick()
                 chip.assertIsSelected()
                 for (other in sections.filter { it.slug != section.slug }) {
@@ -253,6 +259,26 @@ class DalveterWeatherSectionsPremiumCaptureTest {
                     assertPrivateFixtureUnchanged()
                     assertEquals(expectedRaw, prefs.getString(key, null))
                     assertEquals(desired, AppearancePreferences.read(context))
+                }
+                if (section.slug == "diary") {
+                    // A loaded cache alone can precede application of the Compose state.
+                    // The READY witness belongs to the actual Image node, not its fallback.
+                    val key = DikoraAssetBitmapCache.key(WEATHER_ART, 1600)
+                    compose.waitUntil(20_000) {
+                        val bitmap = DikoraAssetBitmapCache.get(key)
+                        bitmap != null && !bitmap.isRecycled &&
+                            bitmap.width == 384 && bitmap.height == 384
+                    }
+                    // Separate cache and visible-node waits so a failure can be localized.
+                    compose.waitUntil(20_000) {
+                        compose.onAllNodesWithTag("dv_weather_empty_art:ready", useUnmergedTree = true)
+                            .fetchSemanticsNodes().size == 1
+                    }
+                    compose.onNodeWithTag("dv_weather_empty_art:ready", useUnmergedTree = true).assertIsDisplayed()
+                    for (state in listOf("loading", "failed", "compact")) {
+                        compose.onNodeWithTag("dv_weather_empty_art:$state", useUnmergedTree = true)
+                            .assertDoesNotExist()
+                    }
                 }
                 capture("redesign-premium-weather-${section.slug}-$suffix")
             }
@@ -583,6 +609,7 @@ class DalveterWeatherSectionsPremiumCaptureTest {
         val heading: String? = null, val emptyLabel: String? = null)
 
     private companion object {
+        const val WEATHER_ART = "visual/dv_state_empty_weather.webp"
         val sections = listOf(
             Section("now", "Сейчас"),
             Section("forecast", "Прогноз"),

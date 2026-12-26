@@ -1,0 +1,183 @@
+name: DALVETER UI Weather artwork witness RED
+on:
+  push:
+    branches: ['integration/petro-ui-weather-20261226']
+    paths: ['.github/workflows/petro-ui-weather-red.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-ui-weather-red
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-ui-weather-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'b1e98fe39ad82b462f9cb2117bc17015a761c5b5' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[ui-weather-red]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: b1e98fe39ad82b462f9cb2117bc17015a761c5b5
+      SOURCE_TREE: 7997ee22b9c2cc80a3ce308eb8908f134a2be0d0
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify reviewed parent and toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD | sort)" = "$(printf 'A\t%s\nM\t%s\n' '.github/workflows/petro-ui-weather-red.yml' 'app/src/test/java/ru/dikora/app/ui/DalveterWeatherSectionsPremiumCaptureTest.kt')"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/DalveterWeatherSectionsPremiumCaptureTest.kt)" = '9e91b45cabfd48f1f46ec4448c7fec208f4aa86a'
+          test "$(git rev-parse "$SOURCE:app/src/test/java/ru/dikora/app/ui/DalveterWeatherSectionsPremiumCaptureTest.kt")" = '8df915b2e3bc8e8b25bb05db73787e5479f73cc2'
+          test -z "$(git status --porcelain)"
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-ui-weather-red" >> "$GITHUB_ENV"
+          echo 'WEATHER_SCOPE_OK exact full source parent + one reviewed test-only patch A + workflow'
+      - name: Run exact Weather light and dark witness tests without native or packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          cat > "$RUNNER_TEMP/weather-test-output.gradle" <<'GROOVY'
+          import org.gradle.api.tasks.testing.Test
+          gradle.beforeProject { p ->
+              if (p.path == ':app') {
+                  p.tasks.withType(Test).configureEach { t ->
+                      if (t.name == 'testDebugUnitTest') {
+                          t.reports.junitXml.outputPerTestCase = true
+                      }
+                  }
+              }
+          }
+          GROOVY
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+            -I "$RUNNER_TEMP/weather-test-output.gradle"
+            :app:testDebugUnitTest
+            --tests 'ru.dikora.app.ui.DalveterWeatherSectionsPremiumCaptureTest.premiumWeatherSectionsPearlLight'
+            --tests 'ru.dikora.app.ui.DalveterWeatherSectionsPremiumCaptureTest.premiumWeatherSectionsNatureDark')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/weather-dry.txt" 2>&1 || { echo WEATHER_DRY_RUN_FAILED; exit 1; }
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/weather-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/weather-dry.txt"; then exit 1; fi
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/weather-test.log" 2>&1 || rc=$?
+          echo "UI_WEATHER_RED_GRADLE_RC=$rc"
+          test "$rc" -eq 1
+      - name: Require exact light and dark readiness timeout classification with original fixture controls
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          python3 - <<'PYCODE'
+          import re,xml.etree.ElementTree as ET
+          from collections import Counter
+          from pathlib import Path
+          cls='ru.dikora.app.ui.DalveterWeatherSectionsPremiumCaptureTest'
+          file='DalveterWeatherSectionsPremiumCaptureTest.kt'
+          light='premiumWeatherSectionsPearlLight'
+          dark='premiumWeatherSectionsNatureDark'
+          expected={(cls,light),(cls,dark)}
+          allowed_types={'java.lang.AssertionError','org.junit.ComparisonFailure',
+                         'androidx.compose.ui.test.ComposeTimeoutException','java.lang.IllegalStateException'}
+          def frame(f):
+              m=re.search(r'\bat '+re.escape(cls+'.captureWeather')+r'\('+re.escape(file)+r':(\d{1,4})\)',f.text or '')
+              return int(m.group(1)) if m else None
+          def reject(code,key=None,case=None):
+              print('UI_WEATHER_RED_REJECT',code)
+              if key in expected:
+                  print('WEATHER_TEST',key[0],key[1])
+                  if case is not None:
+                      failed=case.find('failure')
+                      if failed is None: failed=case.find('error')
+                      if failed is not None:
+                          typ=failed.get('type','')
+                          print('WEATHER_FAILURE_TYPE',typ if typ in allowed_types else 'other')
+                          line=frame(failed)
+                          if line is not None: print('WEATHER_SOURCE_FRAME',f'{file}:{line}')
+              raise SystemExit(1)
+          def original_controls(stdout,key,case):
+              casebits,night=('0000','0') if key==(cls,light) else ('0001','1')
+              fixture=[]; guards=[]; release=[]
+              for line in stdout.splitlines():
+                  if line.startswith(('JOURNAL_FIXTURE ','JOURNAL_GUARD ','JOURNAL_FIXTURE_RELEASE ')):
+                      parts=line.split()
+                      pairs=[token.split('=',1) for token in parts[1:] if '=' in token]
+                      attrs=dict(pairs)
+                      if len(attrs)!=len(pairs) or attrs.get('caseBits')!=casebits or attrs.get('night')!=night or attrs.get('accepted')!='1':
+                          reject('fixture_identity_or_admission_failed',key,case)
+                      if parts[0]=='JOURNAL_FIXTURE':
+                          fixture.append(attrs)
+                      elif parts[0]=='JOURNAL_GUARD':
+                          guards.append(attrs)
+                      else:
+                          release.append(attrs)
+              if len(fixture)!=1 or len(release)!=1: reject('fixture_or_cleanup_missing',key,case)
+              if any(fixture[0].get(k)!='1' for k in ('installed','aggregateQueried','aggregateZero')): reject('fixture_not_fresh_empty',key,case)
+              if any(release[0].get(k)!='1' for k in ('installed','staticSame','restored','closed')): reject('fixture_not_released',key,case)
+              # Source :142/213/257/304: one BEFORE_ROOT, initial root + 4 section checks,
+              # one AFTER_CLEANUP even though the new diary readiness check fails.
+              phases=Counter(g.get('phase') for g in guards)
+              if phases!=Counter({'BEFORE_ROOT':1,'ROOT_READY':5,'AFTER_CLEANUP':1}): reject('original_pre_diary_controls_incomplete',key,case)
+              for g in guards:
+                  expected_root='0' if g.get('phase')=='BEFORE_ROOT' else '1'
+                  if g.get('rootWitness')!=expected_root or any(g.get(k)!='1' for k in ('aggregateQueried','aggregateZero','singletonSame','handleSame','pathMatch')):
+                      reject('original_empty_journal_control_failed',key,case)
+              print('WEATHER_ORIGINAL_CONTROLS_OK', 'light' if key==(cls,light) else 'dark', 'before=1 root=5 cleanup=1 release=1')
+          seen={}
+          for path in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              if path.stat().st_size>4_000_000: reject('xml_oversized')
+              try: root=ET.parse(path).getroot()
+              except (ET.ParseError,OSError): reject('xml_invalid')
+              for case in root.iter('testcase'):
+                  key=(case.get('classname'),case.get('name'))
+                  if key not in expected or key in seen: reject('unexpected_or_duplicate_test',key,case)
+                  if case.find('error') is not None or case.find('skipped') is not None: reject('error_or_skip',key,case)
+                  failures=case.findall('failure')
+                  if len(failures)!=1: reject('expected_baseline_witness_red_missing',key,case)
+                  failure=failures[0]
+                  if failure.get('type')!='androidx.compose.ui.test.ComposeTimeoutException': reject('unexpected_failure_type',key,case)
+                  if 'Suppressed:' in (failure.text or '') or 'Caused by:' in (failure.text or ''): reject('unexpected_secondary_failure',key,case)
+                  # Exact reviewed test-only blob 9e91b45... has two independent waits.
+                  # Line 267 = real bitmap readiness unconfirmed; 273 = bitmap cache wait passed but render witness absent.
+                  line=frame(failure)
+                  if line not in (267,273): reject('not_the_new_readiness_wait',key,case)
+                  stdout='\n'.join(node.text or '' for node in case.findall('system-out'))
+                  original_controls(stdout,key,case)
+                  seen[key]=line
+          if set(seen)!=expected:
+              for key in sorted(expected-set(seen)): print('WEATHER_MISSING',*key)
+              reject('missing_exact_tests')
+          print('UI_WEATHER_RED_TESTS executed=2 failed=2 skipped=0')
+          for key in ((cls,light),(cls,dark)):
+              line=seen[key]
+              phase='CACHE_TIMEOUT' if line==267 else 'RENDER_WITNESS_TIMEOUT'
+              print('WEATHER_RED_CLASSIFIED', 'light' if key==(cls,light) else 'dark', phase, f'{file}:{line}')
+          print('UI_WEATHER_RED_CONFIRMED expected readiness diagnostic; raw screenshots not captured; no packaging')
+          PYCODE
