@@ -1,0 +1,124 @@
+name: DALVETER Swiss actual Journal bounded diagnostic (no packages)
+on:
+  push:
+    branches: ['integration/petro-swiss-journal-actual-diagnostic-20261226']
+    paths: ['.github/workflows/petro-swiss-journal-actual-diagnostic.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-swiss-journal-actual-diagnostic
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-swiss-journal-actual-diagnostic-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '9af0780d0c0e9d328d61b43c1d3a4b11d5903062' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[swiss-journal-actual-diagnostic]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: 9af0780d0c0e9d328d61b43c1d3a4b11d5903062
+      SOURCE_TREE: 998d07b65a5b1413ec45a2733b535cc919e84643
+      EXPANDED_TREE: 998d07b65a5b1413ec45a2733b535cc919e84643
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify source unchanged source, tests and existing wrapper
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' .github/workflows/petro-swiss-journal-actual-diagnostic.yml)"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/JournalScreen.kt)" = 654bff23e9dd7e368a89b54feacfd7febe4fa8db
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/JournalSwissActualScreenUiTest.kt)" = 60f6000f9e197ec8ea205e974b85d823c63471ea
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-expanded.index"
+          git read-tree HEAD
+          git update-index --force-remove ".github/workflows/petro-swiss-journal-actual-diagnostic.yml"
+          test "$(git write-tree)" = "$EXPANDED_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-expanded.index"
+          test -z "$(git status --porcelain)"
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-swiss-journal-actual-diagnostic" >> "$GITHUB_ENV"
+          echo 'SWISS_JOURNAL_ACTUAL_RED_SCOPE_OK unchanged application and original tests; workflow only'
+      - name: Run unchanged two Journal diagnostic controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain --continue
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest
+            --tests ru.dikora.app.ui.screens.JournalSwissActualScreenUiTest.canonicalSwissOffUsesExactWoodReferenceAndRealActionCallback --tests ru.dikora.app.ui.screens.JournalSwissActualScreenUiTest.enlargedCanonicalUsesOldLayoutWithoutDecor)
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/swiss-journal-actual-diagnostic-dry.txt" 2>&1 || exit 1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/swiss-journal-actual-diagnostic-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/swiss-journal-actual-diagnostic-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/swiss-journal-actual-diagnostic.log" 2>&1 || rc=$?
+          echo "SWISS_JOURNAL_ACTUAL_RED_GRADLE_RC=$rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/swiss-journal-actual-diagnostic.log" | tail -20 || true
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/swiss-journal-actual-diagnostic.rc"
+          test "$rc" = 0 || test "$rc" = 1
+      - name: Classify unchanged selected Journal test outcomes
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PY2'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          import re,os,hashlib,json
+          cls='ru.dikora.app.ui.screens.JournalSwissActualScreenUiTest'
+          expected={'canonicalSwissOffUsesExactWoodReferenceAndRealActionCallback':('canonical-off',True),'enlargedCanonicalUsesOldLayoutWithoutDecor':('large',False)}
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert len(files)==1 and files[0].name=='TEST-'+cls+'.xml' and files[0].is_file() and not files[0].is_symlink() and 0<files[0].stat().st_size<=16_000_000
+          root=ET.parse(files[0]).getroot();assert root.tag=='testsuite' and root.get('name')==cls and root.get('tests')=='2'
+          suite=[l for n in root.findall('system-out') for l in (n.text or '').splitlines() if l.startswith('JOURNAL_SWISS_ACTUAL_')]
+          case=[l for t in root.iter('testcase') for n in t.findall('system-out') for l in (n.text or '').splitlines() if l.startswith('JOURNAL_SWISS_ACTUAL_')]
+          out=suite if suite else case
+          seen=set();counts={'pass':0,'fail':0,'error':0,'skip':0};intended=control=0
+          for t in root.iter('testcase'):
+              m=t.get('name');assert t.get('classname')==cls and m in expected and m not in seen;seen.add(m);scope,positive=expected[m]
+              f=t.findall('failure');e=t.findall('error');k=t.findall('skipped');assert len(f)+len(e)+len(k)<=1
+              receipt=out.count('JOURNAL_SWISS_ACTUAL_CONTROLS_OK scope='+scope);fallback=out.count('JOURNAL_SWISS_ACTUAL_FALLBACK_OK scope='+scope);assert receipt<=1 and fallback<=1
+              state='fail' if f else 'error' if e else 'skip' if k else 'pass';counts[state]+=1
+              print('JOURNAL_DIAG_CASE',m,state,'controls',receipt,'fallback',fallback)
+              if f or e:
+                  x=(f+e)[0];typ=x.get('type','unknown');safe=typ if re.fullmatch(r'[A-Za-z0-9_.$]{1,160}',typ) else 'unknown';stack=x.text or '';msg=x.get('message','').removeprefix('java.lang.AssertionError: ')
+                  target=positive and receipt==1 and typ=='java.lang.AssertionError' and msg=='JOURNAL_SWISS_ACTUAL_REQUIRED scope='+scope+' actual=0 expected:<1> but was:<0>' and 'JournalSwissActualScreenUiTest.kt:187' in stack and 'Suppressed:' not in stack and 'Caused by:' not in stack
+                  intended+=int(target)
+                  print('JOURNAL_DIAG_TYPE',m,safe,'intended',int(target),'suppressed',int('Suppressed:' in stack),'cause',int('Caused by:' in stack))
+                  for frame in re.findall(r'(?m)^\s*at ((?:ru\.dikora\.app|androidx\.compose\.ui\.test|androidx\.test\.espresso)\.[A-Za-z0-9_$.]+\([A-Za-z0-9_]+\.(?:kt|java):\d{1,5}\))',stack)[:8]:print('JOURNAL_DIAG_FRAME',m,frame)
+                  for kind,etyp in re.findall(r'(?m)^\s*(Caused by:|Suppressed:)\s+([A-Za-z0-9_.$]{1,160})(?=[:\s]|$)',stack)[:4]:print('JOURNAL_DIAG_NESTED_TYPE',m,kind,etyp)
+              elif not positive and state=='pass' and receipt==fallback==1:control+=1
+          assert seen==set(expected) and sum(counts.values())==2
+          assert all(root.get(k)==str(counts[v]) for k,v in (('failures','fail'),('errors','error'),('skipped','skip')))
+          identity=hashlib.sha256(json.dumps(sorted((cls,m) for m in seen),separators=(',',':'),ensure_ascii=False).encode()).hexdigest();assert identity=='7e6f750622b4bb23bc49fc3dcb6804a82da0d3913807e3f5c206cc1df504f024'
+          rc=int((Path(os.environ['RUNNER_TEMP'])/'swiss-journal-actual-diagnostic.rc').read_text().strip());assert rc==(1 if counts['fail']+counts['error'] else 0)
+          print('JOURNAL_DIAG_COUNTS',counts,'intended',intended,'fallback_pass',control)
+          print('JOURNAL_DIAGNOSTIC_ONLY', 'PAIR_EXPECTED' if intended==control==1 else 'UNRESOLVED')
+          PY2
