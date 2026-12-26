@@ -1,0 +1,188 @@
+name: DALVETER UI Weather V2 forecast decoration RED
+on:
+  push:
+    branches: ['integration/petro-ui-weather-v2-decoration-20261226']
+    paths: ['.github/workflows/petro-ui-weather-v2-decoration-red.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-ui-weather-v2-decoration-red
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-ui-weather-v2-decoration-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '0ad0c748e48ed2e1900084135d0a26e062fe68cb' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[ui-weather-v2-decoration-red]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: 0ad0c748e48ed2e1900084135d0a26e062fe68cb
+      SOURCE_TREE: aae9e0ab065b61491ba203d5083c42cf5390e5cb
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify reviewed parent and toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          require() {
+            local label="$1"; shift
+            if "$@"; then echo "WEATHER_V2_DECOR_SCOPE_PASS=$label"
+            else echo "WEATHER_V2_DECOR_SCOPE_REJECT=$label"; exit 1; fi
+          }
+          require head test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          require parent test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          require parent_tree test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          require exact_paths test "$(git diff --name-status "$SOURCE" HEAD | LC_ALL=C sort)" = "$(printf 'A\t%s\nA\t%s\n' '.github/workflows/petro-ui-weather-v2-decoration-red.yml' 'app/src/test/java/ru/dikora/app/ui/screens/WeatherV2ForecastDecorationUiTest.kt')"
+          require exact_test test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/WeatherV2ForecastDecorationUiTest.kt)" = '54038cbadc861ac6e43df256cfbdb6ccea470e2b'
+          require weather_source test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/WeatherScreen.kt)" = 'c92b9cf74d222e349e2c3df4c45fc9829add8241'
+          require design_system test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DikoraDesignSystem.kt)" = 'e8ee10f26644603d8cf9acc617b7714a0107f09f'
+          require accepted_date_test test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/WeatherDiaryRangeRecoveryUiTest.kt)" = '42a1faf911afb5f165b1e3da437164fe44b6ad80'
+          require accepted_shared_helper test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DalveterV2Presentation.kt)" = '3165257ba81548840a91f63362500e9aebfa1f7e'
+          require local_photo_blob test "$(git rev-parse HEAD:app/src/main/assets/images/weather_hero.jpg)" = '9e4268d27a58d93534b7be5fe50a65cdf29a3895'
+          require local_photo_sha test "$(sha256sum app/src/main/assets/images/weather_hero.jpg | cut -d' ' -f1)" = '2cf57c879fb689ea79241a77eb0d396784a734f7487115d17bfd45c8491117a6'
+          require clean test -z "$(git status --porcelain)"
+          require wrapper test "$(sha256sum gradle/wrapper/gradle-wrapper.jar | cut -d' ' -f1)" = '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17'
+          require distribution grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          require jdk test -x "$JAVA_HOME_17_X64/bin/java"
+          require sdk test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-ui-weather-v2-decoration-red" >> "$GITHUB_ENV"
+      - name: Run exact eight Weather V2 decoration tests without packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          cat > "$RUNNER_TEMP/weather-test-output.gradle" <<'GROOVY'
+          import org.gradle.api.tasks.testing.Test
+          gradle.beforeProject { p ->
+              if (p.path == ':app') {
+                  p.tasks.withType(Test).configureEach { t ->
+                      if (t.name == 'testDebugUnitTest') {
+                          t.reports.junitXml.outputPerTestCase = true
+                      }
+                  }
+              }
+          }
+          GROOVY
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+            -I "$RUNNER_TEMP/weather-test-output.gradle"
+            :app:testDebugUnitTest
+            --tests 'ru.dikora.app.ui.screens.WeatherV2ForecastDecorationUiTest.v2TaigaDarkAddsLabeledRealPhotoToEmptyForecastAndHourly'
+            --tests 'ru.dikora.app.ui.screens.WeatherV2ForecastDecorationUiTest.v2MarbleLightAddsLabeledRealPhotoToEmptyForecastAndHourly'
+            --tests 'ru.dikora.app.ui.screens.WeatherV2ForecastDecorationUiTest.legacyPaletteDoesNotGainPhoto'
+            --tests 'ru.dikora.app.ui.screens.WeatherV2ForecastDecorationUiTest.glassOffDoesNotGainPhoto'
+            --tests 'ru.dikora.app.ui.screens.WeatherV2ForecastDecorationUiTest.zeroIntensityDoesNotGainPhoto'
+            --tests 'ru.dikora.app.ui.screens.WeatherV2ForecastDecorationUiTest.enlargedTextKeepsControlsWithoutDecor'
+            --tests 'ru.dikora.app.ui.screens.WeatherV2ForecastDecorationUiTest.shortLandscapeKeepsControlsWithoutDecor'
+            --tests 'ru.dikora.app.ui.screens.WeatherV2ForecastDecorationUiTest.configuredProviderDoesNotGainDecorOrReceiveRequestWithoutPlace')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/weather-dry.txt" 2>&1 || { echo WEATHER_DRY_RUN_FAILED; exit 1; }
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/weather-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/weather-dry.txt"; then exit 1; fi
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/weather-test.log" 2>&1 || rc=$?
+          echo "UI_WEATHER_V2_DECOR_RED_GRADLE_RC=$rc"
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/weather-v2-decor-red.rc"
+          test "$rc" -eq 1
+      - name: Require two new-feature RED failures and six original no-decoration controls
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          python3 - <<'PYCODE'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          cls='ru.dikora.app.ui.screens.WeatherV2ForecastDecorationUiTest'
+          file='WeatherV2ForecastDecorationUiTest.kt'
+          red={'v2TaigaDarkAddsLabeledRealPhotoToEmptyForecastAndHourly','v2MarbleLightAddsLabeledRealPhotoToEmptyForecastAndHourly'}
+          controls={
+              'legacyPaletteDoesNotGainPhoto':(390,844,1.0,False),
+              'glassOffDoesNotGainPhoto':(390,844,1.0,False),
+              'zeroIntensityDoesNotGainPhoto':(390,844,1.0,False),
+              'enlargedTextKeepsControlsWithoutDecor':(320,760,2.0,False),
+              'shortLandscapeKeepsControlsWithoutDecor':(844,390,1.0,False),
+              'configuredProviderDoesNotGainDecorOrReceiveRequestWithoutPlace':(390,844,1.0,True)
+          }
+          expected=red|set(controls)
+          types={'java.lang.AssertionError','org.junit.ComparisonFailure','androidx.compose.ui.test.ComposeTimeoutException','java.lang.IllegalStateException','java.lang.IllegalArgumentException'}
+          def reject(code,key=None,case=None):
+              print('WEATHER_V2_DECOR_RED_REJECT',code)
+              if key in expected:
+                  print('WEATHER_V2_DECOR_METHOD',key)
+                  if case is not None:
+                      failed=case.find('failure')
+                      if failed is None: failed=case.find('error')
+                      if failed is not None:
+                          typ=failed.get('type','')
+                          print('WEATHER_V2_DECOR_FAILURE_TYPE',typ if typ in types else 'other')
+                          m=re.search(r'\bat '+re.escape(cls)+r'\.(?:verify|select|assertReadable|assertDecorAbsent|assertNativePhotoPixels)\('+re.escape(file)+r':(\d{1,4})\)',failed.text or '')
+                          if m: print('WEATHER_V2_DECOR_SOURCE_FRAME',f'{file}:{int(m[1])}')
+              raise SystemExit(1)
+          seen={}
+          for path in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              if path.stat().st_size>4_000_000:reject('xml_oversized')
+              try:root=ET.parse(path).getroot()
+              except (ET.ParseError,OSError):reject('xml_invalid')
+              for case in root.iter('testcase'):
+                  key=case.get('name')
+                  if case.get('classname')!=cls or key not in expected or key in seen:reject('unexpected_or_duplicate_test',key,case)
+                  if case.find('error') is not None or case.find('skipped') is not None:reject('error_or_skip',key,case)
+                  failures=case.findall('failure')
+                  stdout='\n'.join(n.text or '' for n in case.findall('system-out'))
+                  originals=[l for l in stdout.splitlines() if l.startswith('WEATHER_V2_DECOR_ORIGINAL_CONTROLS_OK')]
+                  control_markers=[l for l in stdout.splitlines() if l.startswith('WEATHER_V2_DECOR_CONTROL_OK')]
+                  if any(l.startswith(('WEATHER_V2_DECOR_REAL_ART_OK','WEATHER_V2_NATIVE_PHOTO_OK')) for l in stdout.splitlines()):
+                      reject('unexpected_feature_pass',key,case)
+                  if key in red:
+                      if originals!=['WEATHER_V2_DECOR_ORIGINAL_CONTROLS_OK section=forecast'] or control_markers:
+                          reject('original_forecast_controls_missing',key,case)
+                      if len(failures)!=1 or failures[0].get('type')!='java.lang.AssertionError':
+                          reject('wrong_red_type',key,case)
+                      f=failures[0]
+                      if 'Suppressed:' in (f.text or '') or 'Caused by:' in (f.text or ''):reject('secondary_failure',key,case)
+                      msg=f.get('message','')
+                      if len(msg)>400:reject('red_assertion_oversized',key,case)
+                      prefix='java.lang.AssertionError: '
+                      if msg.startswith(prefix):msg=msg[len(prefix):]
+                      if msg!='WEATHER_V2_DECOR_REQUIRED section=forecast expected:<1> but was:<0>':reject('wrong_red_assertion',key,case)
+                      m=re.search(r'\bat '+re.escape(cls+'.verify')+r'\('+re.escape(file)+r':(\d{1,4})\)',f.text or '')
+                      if not m or int(m[1]) not in (138,139):reject('wrong_red_assertion_frame',key,case)
+                      seen[key]='red'
+                      print('WEATHER_V2_DECOR_EXPECTED_NEW_FEATURE_RED',key,'forecast missing decoration after warnings and controls')
+                  else:
+                      if failures or originals:reject('fallback_control_failed',key,case)
+                      w,h,font,configured=controls[key]
+                      markers=[f'WEATHER_V2_DECOR_CONTROL_OK section={section} width={w} height={h} font={font} configured={str(configured).lower()}' for section in ('forecast','hourly')]
+                      if control_markers!=markers:reject('missing_or_wrong_control_markers',key,case)
+                      seen[key]='pass'
+                      for marker in markers:print('WEATHER_V2_DECOR_METHOD',key,marker)
+          if set(seen)!=expected:reject('missing_exact_tests')
+          receipt=Path(os.environ['RUNNER_TEMP'])/'weather-v2-decor-red.rc'
+          if not receipt.is_file() or receipt.stat().st_size>8 or receipt.read_text()!='1\n':
+              reject('missing_or_wrong_gradle_rc')
+          if sum(v=='red' for v in seen.values())!=2 or sum(v=='pass' for v in seen.values())!=6:reject('wrong_result_counts')
+          print('WEATHER_V2_DECOR_RED_TESTS executed=8 expectedFeatureFailures=2 passedControls=6 skipped=0')
+          print('WEATHER_V2_DECOR_NEW_FEATURE_RED_CONFIRMED not a preexisting data or artwork bug')
+          PYCODE
