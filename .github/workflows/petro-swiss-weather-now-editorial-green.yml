@@ -1,0 +1,345 @@
+name: DALVETER Swiss Weather NOW editorial scoped GREEN (no packages)
+on:
+  push:
+    branches: ['integration/petro-swiss-weather-now-editorial-red-20261226']
+    paths: ['.github/workflows/petro-swiss-weather-now-editorial-green.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-swiss-weather-canonical-red
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-swiss-weather-now-editorial-red-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '230b554da67c9ba50a1136a791c8b4727f720d0b' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[swiss-weather-now-editorial-green]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: 230b554da67c9ba50a1136a791c8b4727f720d0b
+      SOURCE_TREE: d407e38f868203965ea8fff2234bf32133c3de7c
+      WEATHER_NOW_RED_HEAD: 230b554da67c9ba50a1136a791c8b4727f720d0b
+      WEATHER_NOW_RED_RUN: '51988336101'
+      WEATHER_NOW_RED_JOB: '160740508670'
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact NOW presentation scope and distinct truth caption
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\nM\t%s\nA\t%s\nM\t%s\n' .github/workflows/petro-swiss-weather-now-editorial-green.yml app/src/main/java/ru/dikora/app/ui/screens/WeatherScreen.kt app/src/main/java/ru/dikora/app/ui/screens/WeatherSwissNowEditorial.kt app/src/test/java/ru/dikora/app/ui/screens/WeatherSwissNowEditorialUiTest.kt)"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/WeatherSwissCanonicalChromeUiTest.kt)" = "25b4993533284171702951b7fa8696eefd2163c8"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/WeatherScreen.kt)" = "30fcfa24b00b211ea6bbd6249ddef85e60e93b00"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/WeatherSwissNowEditorial.kt)" = 37ae362e34ee626f3f6df19e842d09485baf03c8
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/WeatherSwissNowEditorialUiTest.kt)" = 6f535ca9be68ec899b496d8a40e48a3b3c464f62
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/WeatherSwissCanonicalChrome.kt)" = "2d52baabadde8c341bfb70df7b37d06d2d509353"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DalveterSwissPresentation.kt)" = "010eb92c1f50832ec2ecf1e745c61700009f8835"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/WeatherV2ForecastDecoration.kt)" = "a6e185ac3aa1e68340d40c1bd2c322e22553a89e"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/WeatherSwissEditorial.kt)" = "ceec8e2a0864b0b64f46f75e5d085c893aadb1db"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/WeatherSwissEditorialUiTest.kt)" = "1cd50cbfa2d7ea0e2dbc122b6f71a893c89b7953"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/WeatherV2ForecastDecorationUiTest.kt)" = 54038cbadc861ac6e43df256cfbdb6ccea470e2b
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/WeatherDiaryRangeRecoveryUiTest.kt)" = 42a1faf911afb5f165b1e3da437164fe44b6ad80
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/WeatherRepository.kt)" = 40581c727f226a9bacdae7e207762d41f25850ce
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/WeatherModels.kt)" = 210eda622d2edadaa763b489367724155199c34d
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/weather/WeatherCachePolicy.kt)" = c060774aaed2f8fd4de8241b36534b48e587eee6
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-canonical-parent.index"
+          git read-tree HEAD
+          git update-index --force-remove .github/workflows/petro-swiss-weather-now-editorial-green.yml
+          git update-index --force-remove app/src/main/java/ru/dikora/app/ui/screens/WeatherSwissNowEditorial.kt
+          git update-index --cacheinfo 100644,cd9e45b84867943a234c250edeb49fbb0d3e46cf,app/src/main/java/ru/dikora/app/ui/screens/WeatherScreen.kt
+          git update-index --cacheinfo 100644,c9044499ee5ac7b5787c6b10a017da10ca39e1e0,app/src/test/java/ru/dikora/app/ui/screens/WeatherSwissNowEditorialUiTest.kt
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-canonical-parent.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '%s\n' '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar' '658a02e1b10f5ef0e7fd2e8bd448eb071dd6a60e05e5bc457e16dedb8b5e71c5  gradle/verify-no-packaging.init.gradle' '7e950549af35ec53b15ab37f27ac51e8bf641e08c0c736a0e6d2640c9e83cff9  gradle/arena-tests.init.gradle' '1faa5c3a8e099059758e543d2a46e125293009296fea32b5ab092577045677de  gradle/preview-screenshots.init.gradle' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-swiss-weather-now-editorial-green" >> "$GITHUB_ENV"
+          echo 'SWISS_WEATHER_NOW_EDITORIAL_GREEN_SCOPE_OK visual-only NOW source and distinct nonforecast caption; existing37 and weather backend unchanged'
+      - name: Bind actual NOW editorial strict RED metadata
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYCODE'
+          import json,os,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):return None
+          opener=urllib.request.build_opener(NoRedirect())
+          def get(url):
+              assert url in ('https://api.github.com/repos/turrope13/DALVETER/actions/runs/51988336101',
+                             'https://api.github.com/repos/turrope13/DALVETER/actions/runs/51988336101/jobs?filter=latest&per_page=100')
+              req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],
+                  'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with opener.open(req,timeout=30) as resp:
+                  assert resp.geturl()==url and resp.status==200
+                  data=resp.read(2_000_001)
+                  assert len(data)<=2_000_000
+                  return json.loads(data)
+          url='https://api.github.com/repos/turrope13/DALVETER/actions/runs/51988336101'
+          r=get(url);j=get(url+'/jobs?filter=latest&per_page=100')
+          assert r['id']==51988336101 and r['head_sha']==os.environ['WEATHER_NOW_RED_HEAD'] and r['status']=='completed' and r['conclusion']=='success' and r['run_attempt']==1
+          assert r['event']=='push' and r['head_branch']=='integration/petro-swiss-weather-now-editorial-red-20261226' and r['name']=='DALVETER Swiss Weather NOW editorial scoped RED (no packages)'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-swiss-weather-now-editorial-red.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER'
+          assert r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0]
+          assert job['id']==160740508670 and job['run_id']==51988336101 and job['head_sha']==os.environ['WEATHER_NOW_RED_HEAD']
+          assert job['status']=='completed' and job['conclusion']=='success' and job['name']=='verify'
+          observed={q['name']:(q['status'],q['conclusion']) for q in job['steps']}
+          for n in ('Checkout exact SHA without retained credentials','Verify exact accepted source and test-only scope',
+                    'Bind actual NOW empty and seeded fixture capture metadata',
+                    'Run exact two actual Weather NOW editorial RED witnesses',
+                    'Require two exact missing NOW editorial feature markers'):
+              assert observed.get(n)==('completed','success')
+          print('SWISS_WEATHER_NOW_PRIOR_RED_OK')
+          PYCODE
+      - name: Run exact thirty nine Weather Swiss and prior controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain --continue
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest
+            --tests ru.dikora.app.ui.screens.WeatherSwissEditorialUiTest
+            --tests ru.dikora.app.ui.screens.WeatherV2ForecastDecorationUiTest
+            --tests ru.dikora.app.ui.WeatherDiaryRangeRecoveryUiTest
+            --tests ru.dikora.app.ui.screens.WeatherSwissCanonicalChromeUiTest
+            --tests ru.dikora.app.ui.screens.WeatherSwissNowEditorialUiTest)
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/swiss-weather-now-editorial-green-dry.txt" 2>&1 || exit 1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/swiss-weather-now-editorial-green-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/swiss-weather-now-editorial-green-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/swiss-weather-now-editorial-green.log" 2>&1 || rc=$?
+          echo "SWISS_WEATHER_GREEN_GRADLE_RC=$rc"
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/swiss-weather-now-editorial-green.rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/swiss-weather-now-editorial-green.log" | tail -20 || true
+          test "$rc" = 0
+      - name: Require exact thirty nine passes with native NOW and prior chrome
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PY2'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          from collections import Counter
+          new='ru.dikora.app.ui.screens.WeatherSwissEditorialUiTest'
+          old='ru.dikora.app.ui.screens.WeatherV2ForecastDecorationUiTest'
+          date='ru.dikora.app.ui.WeatherDiaryRangeRecoveryUiTest'
+          cases={
+           'canonicalSwissUsesExactBundledEditorialPhoto':('heading','SWISS','FROST',65,390,844,1.0,False,True),
+           'canonicalSwissOffStillKeepsCorePhoto':('heading','SWISS','OFF',0,390,844,1.0,False,True),
+           'canonicalSwissZeroIntensityStillKeepsCorePhoto':('heading','SWISS','FROST',0,390,844,1.0,False,True),
+           'canonicalSwissEnlargedKeepsSafetyControlsWithoutArt':('control','SWISS','OFF',0,320,760,2.0,False,False),
+           'v2TaigaDarkAddsLabeledRealPhotoToEmptyForecastAndHourly':('heading','TAIGA_V2','FROST',65,390,844,1.0,False,True),
+           'v2MarbleLightAddsLabeledRealPhotoToEmptyForecastAndHourly':('heading','MARBLE_V2','FROST',65,390,844,1.0,False,True),
+           'swissAuroraEditorialPhoto':('heading','AURORA_V2','FROST',65,390,844,1.0,False,True),
+           'swissGraphiteEditorialPhoto':('heading','GRAPHITE_V2','FROST',65,390,844,1.0,False,True),
+           'swissWoodEditorialPhoto':('heading','WOOD_V2','FROST',65,390,844,1.0,False,True),
+           'swissLakeEditorialPhoto':('heading','LAKE_V2','FROST',65,390,844,1.0,False,True),
+           'swissStoneEditorialPhoto':('heading','STONE_V2','FROST',65,390,844,1.0,False,True),
+           'legacyPaletteDoesNotGainPhoto':('control','PEARL','FROST',65,390,844,1.0,False,False),
+           'glassOffDoesNotGainPhoto':('control','TAIGA_V2','OFF',65,390,844,1.0,False,False),
+           'zeroIntensityDoesNotGainPhoto':('control','TAIGA_V2','FROST',0,390,844,1.0,False,False),
+           'enlargedTextKeepsControlsWithoutDecor':('control','TAIGA_V2','FROST',65,320,760,2.0,False,False),
+           'shortLandscapeKeepsControlsWithoutDecor':('control','TAIGA_V2','FROST',65,844,390,1.0,False,False),
+           'configuredProviderDoesNotGainDecorOrReceiveRequestWithoutPlace':('heading','TAIGA_V2','FROST',65,390,844,1.0,True,False),
+           'swissRealPointUsesOnlyActualFieldsAndLargeTemperature':('point','actual'),
+           'swissMissingPointNeverInventsMetrics':('point','missing'),
+          }
+
+          old_positive={'v2TaigaDarkAddsLabeledRealPhotoToEmptyForecastAndHourly','v2MarbleLightAddsLabeledRealPhotoToEmptyForecastAndHourly'}
+          old_controls={'legacyPaletteDoesNotGainPhoto','glassOffDoesNotGainPhoto','zeroIntensityDoesNotGainPhoto','enlargedTextKeepsControlsWithoutDecor','shortLandscapeKeepsControlsWithoutDecor','configuredProviderDoesNotGainDecorOrReceiveRequestWithoutPlace'}
+          dates={'invertedDatesExplainNoResultAndSwapPreservesOtherFilters','diaryDateFiltersMatchWidthAndHeightAt390','diaryDateFiltersStackAt320And200Percent','diaryDateFiltersMatchWidthAndHeightInLandscape','diaryDateFiltersStackInLandscapeAt200Percent'}
+          canonical='ru.dikora.app.ui.screens.WeatherSwissCanonicalChromeUiTest'
+          canonical_cases={
+           'canonicalLightUsesExactWhiteRedChrome':('SWISS','false','1.0','false'),
+           'canonicalCustomAccentRetainsExistingChrome':('SWISS','false','1.0','true'),
+           'canonicalDarkRetainsExistingChrome':('SWISS','true','1.0','false'),
+           'legacyPaletteRetainsExistingChrome':('PEARL','false','1.0','false'),
+           'enlargedCanonicalRetainsExistingChrome':('SWISS','false','2.0','false'),
+          }
+          now='ru.dikora.app.ui.screens.WeatherSwissNowEditorialUiTest'
+          now_cases={'emptyGuestHasPassiveHeroButNeverFabricatesWeather','syntheticStoredCurrentUsesActualEditorialGeometryAndFields'}
+          expected={new:set(cases),old:old_positive|old_controls,date:dates,canonical:set(canonical_cases),now:now_cases}
+          assert sum(map(len,expected.values()))==39
+          def reject(code):
+           print('SWISS_WEATHER_GREEN_REJECT',code)
+           raise SystemExit(1)
+          issues=[];observed={};outputs={}
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          if len(files)!=5:reject('wrong_xml_count')
+          for p in files:
+           if p.stat().st_size>16_000_000:reject('xml_size')
+           try:r=ET.parse(p).getroot()
+           except (ET.ParseError,OSError):reject('xml_parse')
+           cls=r.get('name')
+           if cls not in expected or cls in outputs:reject('wrong_suite')
+           suite='\n'.join(n.text or '' for n in r.findall('system-out')).splitlines()
+           per='\n'.join(n.text or '' for t in r.iter('testcase') for n in t.findall('system-out')).splitlines()
+           markers=('WEATHER_SWISS_','WEATHER_V2_','WEATHER_CANONICAL_','WEATHER_NOW_')
+           outputs[cls]=[l for l in (suite if any(l.startswith(markers) for l in suite) else per) if l.startswith(markers)]
+           for t in r.iter('testcase'):
+            key=(t.get('classname'),t.get('name'))
+            if key[0]!=cls or key[1] not in expected[cls] or key in observed:
+             issues.append('wrong_identity');continue
+            observed[key]=t
+          for cls,names in expected.items():
+           for m in sorted(names):
+            key=(cls,m);t=observed.get(key)
+            if t is None:issues.append('missing_test');print('SWISS_WEATHER_GREEN_CASE',m,'MISSING');continue
+            f=t.find('failure');e=t.find('error');sk=t.find('skipped')
+            status='FAIL' if f is not None else 'ERROR' if e is not None else 'SKIP' if sk is not None else 'PASS'
+            print('SWISS_WEATHER_GREEN_CASE',m,status)
+            if status!='PASS':
+             issues.append('case_not_pass')
+             q=f if f is not None else e
+             if q is not None:
+              typ=q.get('type','')
+              print('SWISS_WEATHER_GREEN_TYPE',m,typ if typ in {'java.lang.AssertionError','org.junit.ComparisonFailure','androidx.compose.ui.test.ComposeTimeoutException','java.lang.IllegalStateException','java.lang.IllegalArgumentException'} else 'other')
+              file=cls.split('.')[-1]+'.kt'
+              frames=re.findall(r'(?m)^\s*at '+re.escape(cls)+r'\.[A-Za-z0-9_$.]+\('+re.escape(file)+r':(\d{1,4})\)',q.text or '')
+              for line in frames[:3]:print('SWISS_WEATHER_GREEN_FRAME',m,file+':'+line)
+          def require(cond,code):
+           if not cond:issues.append(code);print('SWISS_WEATHER_GREEN_CHECK_REJECT',code)
+          def verify_photos(rows,expected_count):
+           photos=[l for l in rows if l.startswith('WEATHER_V2_NATIVE_PHOTO_OK ')]
+           bounded=[]
+           for l in photos:
+            m=re.fullmatch(r'WEATHER_V2_NATIVE_PHOTO_OK section=(forecast|hourly) samples=(\d{1,4}) bins=(\d{1,3}) matched=(\d{1,4}) bright=(\d{1,4})/(\d{1,4}) dark=(\d{1,4})/(\d{1,4})',l)
+            if not m:issues.append('malformed_photo');continue
+            n,b,hit,bright,bh,dark,dh=map(int,m.groups()[1:])
+            if not (100<=n<=1600 and 12<=b<=min(n,512) and 0<=hit<=n and hit*100>=n*75 and 10<=bright<=n and 10<=dark<=n and bright+dark<=n and 0<=bh<=bright and bh*100>=bright*60 and 0<=dh<=dark and dh*100>=dark*60 and bh+dh<=hit):
+             issues.append('invalid_photo_counts');continue
+            bounded.append((m[1],n,hit))
+           require(len(photos)==len(bounded)==expected_count and Counter(x[0] for x in bounded)=={'forecast':expected_count//2,'hourly':expected_count//2},'photo_count_or_scope')
+           if bounded:print('SWISS_WEATHER_GREEN_PHOTO_TOTAL',f'count={len(bounded)}',f'samples={sum(x[1] for x in bounded)}',f'matched={sum(x[2] for x in bounded)}')
+          r=outputs.get(new,[])
+          required=[]
+          for spec in cases.values():
+           if spec[0]=='point':
+            required.append(f'WEATHER_SWISS_POINT_ORIGINAL_CONTROLS_OK case={spec[1]} synthetic=true');continue
+           kind,palette,glass,i,w,h,f,c,d=spec
+           suffix=f'palette={palette} glass={glass} intensity={i} width={w} height={h} font={f} configured={str(c).lower()} decor={str(d).lower()}'
+           for section in ('forecast','hourly'):
+            required.append(f'WEATHER_SWISS_ORIGINAL_CONTROLS_OK section={section} {suffix} writes=0 requests=0 mapActions=0')
+            if not d:required.append(f'WEATHER_SWISS_NO_ART_CONTROL_OK section={section} {suffix} swissHeading={str(kind=="heading").lower()}')
+          prefix=('WEATHER_SWISS_ORIGINAL_CONTROLS_OK ','WEATHER_SWISS_NO_ART_CONTROL_OK ','WEATHER_SWISS_POINT_ORIGINAL_CONTROLS_OK ')
+          require(len(required)==50 and len(set(required))==50 and Counter(l for l in r if l.startswith(prefix))==Counter(required),'unique_new_control_markers')
+          for section in ('forecast','hourly'):
+           require(r.count(f'WEATHER_SWISS_HEADING_NATIVE_OK section={section}')==11,'heading_native_count_'+section)
+           require(r.count(f'WEATHER_V2_DECOR_REAL_ART_OK section={section} width=390 height=844 font=1.0')==10,'new_real_art_count_'+section)
+           require(r.count(f'WEATHER_V2_DECOR_ORIGINAL_CONTROLS_OK section={section}')==10,'new_original_art_count_'+section)
+          require(r.count('WEATHER_SWISS_REAL_POINT_OK')==1 and r.count('WEATHER_SWISS_MISSING_POINT_OK')==1,'real_missing_point_markers')
+          verify_photos(r,20)
+          r=outputs.get(old,[])
+          for section in ('forecast','hourly'):
+           require(r.count(f'WEATHER_V2_DECOR_REAL_ART_OK section={section} width=390 height=844 font=1.0')==2,'old_real_art_count_'+section)
+           require(r.count(f'WEATHER_V2_DECOR_ORIGINAL_CONTROLS_OK section={section}')==2,'old_original_art_count_'+section)
+          verify_photos(r,4)
+          r=outputs.get(canonical,[])
+          canonical_expected=Counter()
+          for m,(p,d,f,c) in canonical_cases.items():
+           suffix=f'palette={p} dark={d} font={f} custom={c}'
+           canonical_expected[f'WEATHER_CANONICAL_ORIGINAL_CONTROLS_OK {suffix}']+=1
+           if m!='canonicalLightUsesExactWhiteRedChrome':canonical_expected[f'WEATHER_CANONICAL_FALLBACK_OK {suffix}']+=1
+          for section in ('forecast','hourly'):
+           for p,w,h,f,decor,count in [('SWISS',390,844,'1.0','true',3),('PEARL',390,844,'1.0','false',1),('SWISS',320,760,'2.0','false',1)]:
+            suffix=f'section={section} palette={p} glass=OFF intensity=0 width={w} height={h} font={f} configured=false decor={decor}'
+            canonical_expected[f'WEATHER_SWISS_ORIGINAL_CONTROLS_OK {suffix} writes=0 requests=0 mapActions=0']+=count
+            if decor=='false':canonical_expected[f'WEATHER_SWISS_NO_ART_CONTROL_OK {suffix} swissHeading=false']+=count
+            else:
+             canonical_expected[f'WEATHER_SWISS_HEADING_NATIVE_OK section={section}']+=count
+             canonical_expected[f'WEATHER_V2_DECOR_REAL_ART_OK section={section} width=390 height=844 font=1.0']+=count
+          allowed_prefix=('WEATHER_CANONICAL_ORIGINAL_CONTROLS_OK ','WEATHER_CANONICAL_FALLBACK_OK ','WEATHER_SWISS_ORIGINAL_CONTROLS_OK ','WEATHER_SWISS_NO_ART_CONTROL_OK ','WEATHER_SWISS_HEADING_NATIVE_OK ','WEATHER_V2_DECOR_REAL_ART_OK ')
+          require(Counter(l for l in r if l.startswith(allowed_prefix))==canonical_expected,'canonical_control_markers')
+          measures=[l for l in r if l.startswith('WEATHER_CANONICAL_NATIVE_MEASURE ')]
+          require(len(measures)==2,'canonical_measure_count')
+          for section in ('forecast','hourly'):
+           matches=[re.fullmatch(rf'WEATHER_CANONICAL_NATIVE_MEASURE section={section} title=(true|false) railWhite=(true|false) underline=(true|false) canvasWhite=(true|false) samples=(\d{{1,3}})/(\d{{1,3}}) red=(\d{{1,3}}) canvas=(\d{{1,2}})',l) for l in measures]
+           matches=[m for m in matches if m]
+           require(len(matches)==1,'canonical_measure_scope_'+section)
+           if len(matches)==1:
+            title,white,rule,canvas=matches[0].groups()[:4]
+            n,total,red,c=map(int,matches[0].groups()[4:])
+            ok=(title==white==rule==canvas=='true' and 38<=total<=380 and 0<=n<=total and 0<=red<=total and n*100>=total*95 and red*100>=total*85 and c==19)
+            print('SWISS_WEATHER_CANONICAL_GREEN_NATIVE',section,title,white,rule,canvas,n,total,red,c)
+            require(ok,'canonical_native_exact_white_red_title_'+section)
+          title_diags=[l for l in r if l.startswith('WEATHER_CANONICAL_TITLE_DIAG ')]
+          require(len(title_diags)==2,'canonical_title_diag_count')
+          for section in ('forecast','hourly'):
+           pat=rf'WEATHER_CANONICAL_TITLE_DIAG section={section} sp100=(-?\d{{1,5}}) weight=(-?\d{{1,4}}) overflowW=(true|false) overflowH=(true|false) visibleEnd=(\d{{1,3}}) lines=(\d{{1,2}}) layoutW=(\d{{1,5}}) layoutH=(\d{{1,5}}) paragraphW=(-?\d{{1,5}}) paragraphH=(-?\d{{1,5}}) maxW=(\d{{1,10}}) maxH=(\d{{1,10}}) actualW=(-?\d{{1,5}}) actualH=(-?\d{{1,5}}) lineLeft=(-?\d{{1,5}}) lineRight=(-?\d{{1,5}}) glyphLeft=(-?\d{{1,5}}) glyphRight=(-?\d{{1,5}})'
+           mm=[re.fullmatch(pat,l) for l in title_diags];mm=[m for m in mm if m]
+           require(len(mm)==1,'canonical_title_diag_scope_'+section)
+           if len(mm)==1:
+            vals=mm[0].groups();sp,weight=map(int,vals[:2]);ow,oh=vals[2:4]
+            nums=list(map(int,vals[4:]))
+            end,lines,lw,lh,pw,ph,mw,mh,aw,ah,ll,lr,gl,gr=nums
+            require(-1<=sp<=20000 and -1<=weight<=1000 and 0<=end<=6 and 1<=lines<=10 and all(-1<=v<=8000 for v in [lw,lh,pw,ph,aw,ah]) and all(0<=v<=2147483647 for v in [mw,mh]) and all(-8000<=v<=8000 for v in [ll,lr,gl,gr]),'canonical_title_diag_bounds_'+section)
+            require(sp==3100 and weight==900 and ow==oh=='false' and end==6 and lines==1,'canonical_title_predicate_consistency_'+section)
+            require(mw==354 and abs(lw-mw)<=1 and abs(pw-lw)<=1 and abs(aw-lw)<=1 and abs(lh-ph)<=1 and abs(ah-lh)<=1 and 0<=ll<=gl+1 and 0<=gl<gr<=lw+1 and ll<lr<=lw+1,'canonical_title_width_allocation_'+section)
+            print('SWISS_WEATHER_CANONICAL_TITLE_DIAG',section,'sp100',sp,'weight',weight,'overflowW',ow,'overflowH',oh,'visibleEnd',end,'lines',lines,'layout',lw,lh,'paragraph',pw,ph,'max',mw,mh,'actual',aw,ah,'line',ll,lr,'glyph',gl,gr)
+          verify_photos(r,6)
+          r=outputs.get(now,[])
+          now_marks={
+           'WEATHER_NOW_ORIGINAL_OK case=empty truth=true locationControls=true noValues=true writes=0 requests=0 mapActions=0',
+           'WEATHER_NOW_ORIGINAL_OK case=seeded truth=true locationControls=true source=true values=5 banner=true writes=0 requests=0 mapActions=0',
+           'WEATHER_NOW_OLD_TEMP_MEASURE sp100=5400 weight=900',
+           'WEATHER_NOW_SUMMARY_OK temp=actual54sp cloud=actual60percent',
+           'WEATHER_NOW_METRICS_OK equal=3 actualUnits=true',
+           'WEATHER_NOW_HOURS_OK count=5 actualTimes=true actualValues=true equalColumns=true',
+           'WEATHER_NOW_DAYS_OK count=1 actualTime=true actualValue=true',
+          }
+          prefix=('WEATHER_NOW_HERO_NATIVE_OK ','WEATHER_NOW_OLD_METRICS_MEASURE ')
+          require(Counter(l for l in r if not l.startswith(prefix))==Counter(now_marks),'now_original_and_feature_markers')
+          metrics=[re.fullmatch(r'WEATHER_NOW_OLD_METRICS_MEASURE ySpread=(\d{1,3})',l) for l in r if l.startswith('WEATHER_NOW_OLD_METRICS_MEASURE ')]
+          require(len(metrics)==1 and metrics[0] is not None and 0<=int(metrics[0][1])<=24,'now_metric_label_alignment')
+          photos=[l for l in r if l.startswith('WEATHER_NOW_HERO_NATIVE_OK ')]
+          valid=0
+          for l in photos:
+           m=re.fullmatch(r'WEATHER_NOW_HERO_NATIVE_OK width=390 height=155 samples=(\d{1,4}) bins=(\d{1,3}) matched=(\d{1,4}) bright=(\d{1,4})/(\d{1,4}) dark=(\d{1,4})/(\d{1,4})',l)
+           if m:
+            n,b,hit,bright,bh,dark,dh=map(int,m.groups())
+            if 100<=n<=1800 and 12<=b<=min(n,512) and 0<=hit<=n and hit*100>=n*75 and 10<=bright<=n and 10<=dark<=n and bright+dark<=n and 0<=bh<=bright and bh*100>=bright*60 and 0<=dh<=dark and dh*100>=dark*60 and bh+dh<=hit:
+             valid+=1;print('SWISS_WEATHER_NOW_GREEN_HERO_NATIVE',n,b,hit,bright,bh,dark,dh)
+          require(len(photos)==valid==2,'now_actual_full_bleed_photo_witnesses')
+          rc=Path(os.environ['RUNNER_TEMP'])/'swiss-weather-now-editorial-green.rc'
+          require(rc.is_file() and rc.stat().st_size<=8 and rc.read_text()=='0\n','wrong_gradle_rc')
+          require(len(observed)==39,'exact_test_inventory')
+          print('SWISS_WEATHER_GREEN_COUNTS',f'identified={len(observed)}',f'issues={len(issues)}')
+          if issues:reject('strict_evidence')
+          print('SWISS_WEATHER_NOW_EDITORIAL_GREEN_ACCEPTED executed=39 passed=39 failed=0 skipped=0 priorWeather=37 nowHero=2 actualMetrics=3 actualHours=5 actualDays=1')
+          PY2

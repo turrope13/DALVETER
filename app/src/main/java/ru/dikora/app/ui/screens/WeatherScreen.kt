@@ -534,8 +534,19 @@ fun WeatherScreen(
         } else if (snapshot == null) {
             DikoraLoadingState(label = "Читаем сохранённые погодные данные…")
         }
-        if (snapshot != null && weatherReadError == null) Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = DikoraTokens.pageGutter)) {
-            if (showsForecast && !forecastSourceConfigured &&
+        val canonicalNow=canonicalChrome?.takeIf{selectedSection==WeatherSection.NOW}
+        if (snapshot != null && weatherReadError == null) Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())
+            .padding(horizontal=if(canonicalNow==null) DikoraTokens.pageGutter else 0.dp)) {
+            // The original generic source warning remains before decorative art when applicable.
+            if(canonicalNow!=null && !forecastSourceConfigured && !metCityPilotEnabled()) {
+                Column(Modifier.fillMaxWidth().padding(horizontal=DikoraTokens.pageGutter)) {
+                    StatusCard(WeatherDataStatus.NOT_CONFIGURED,"Онлайн-прогноз не подключён. Погодный дневник работает без интернета.")
+                    Spacer(Modifier.height(8.dp))
+                }
+            }
+            if(canonicalNow!=null) WeatherSwissNowHero(canonicalNow)
+            Column(Modifier.fillMaxWidth().padding(horizontal=if(canonicalNow!=null) DikoraTokens.pageGutter else 0.dp)) {
+            if (canonicalNow==null && showsForecast && !forecastSourceConfigured &&
                 !(selectedSection == WeatherSection.NOW && metCityPilotEnabled())) {
                 StatusCard(WeatherDataStatus.NOT_CONFIGURED, "Онлайн-прогноз не подключён. Погодный дневник работает без интернета.")
                 Spacer(Modifier.height(8.dp))
@@ -598,7 +609,7 @@ fun WeatherScreen(
                     } else when (val current = forecast) {
                         is WeatherForecastResult.Available -> {
                             val status = current.forecast.status(forecastClock)
-                            StatusCard(status, forecastStatusDetail(current, status, forecastClock))
+                            StatusCard(status, forecastStatusDetail(current, status, forecastClock), canonicalCurrent=canonicalNow!=null)
                             val sample = remember(current.forecast, forecastClock, status) {
                                 current.forecast.nearbySample(forecastClock).takeIf { status == WeatherDataStatus.CURRENT }
                             }
@@ -612,7 +623,12 @@ fun WeatherScreen(
                                 sample != null -> {
                                     Text(if (sample.upcoming) "Ближайший почасовой прогноз" else "Расчёт на указанное время",
                                         style = MaterialTheme.typography.titleSmall)
-                                    WeatherForecastPointCard(sample.point)
+                                    if(canonicalNow!=null) WeatherSwissNowEditorial(
+                                        sample.point,current.forecast,forecastClock,canonicalNow,::formatNumber,
+                                        timestamp={formatWeatherForecastTime(it)},
+                                        onOpenHours={selectedSection=WeatherSection.HOURLY},
+                                        onOpenDays={selectedSection=WeatherSection.FORECAST})
+                                    else WeatherForecastPointCard(sample.point)
                                 }
                                 lastKnown != null -> {
                                     Text("Последние сохранённые значения · не текущая погода",
@@ -859,6 +875,7 @@ fun WeatherScreen(
                 }
             }
             Spacer(Modifier.height(18.dp))
+            }
         }
         SnackbarHost(hostState = snackbar, modifier = Modifier.align(Alignment.CenterHorizontally))
     }
@@ -967,9 +984,14 @@ internal fun PilotForecastReadings(
         }
         val pilotTime = WeatherPilotTimeLabels.forPilotCity(center, available.forecast, deviceZone)
         Text(pilotTime.basis.label, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        val point = available.forecast.nearbySample(pilotNow)?.point
+        val sample = available.forecast.nearbySample(pilotNow)
+        val point = sample?.point
             ?: available.forecast.hourly.lastOrNull { it.time <= pilotNow && forecastPointHasData(it) }
-        point?.let { WeatherForecastPointCard(it, fullWidthTemperature = true, pilotTime = pilotTime) }
+        val canonicalChrome=weatherSwissCanonicalChromeOrNull()
+        if(sample!=null && canonicalChrome!=null) {
+            WeatherSwissNowEditorial(sample.point,available.forecast,pilotNow,canonicalChrome,::formatNumber,
+                timestamp=pilotTime::formatCompact,tagPrefix="weather-swiss-pilot-now-")
+        } else point?.let { WeatherForecastPointCard(it, fullWidthTemperature = true, pilotTime = pilotTime) }
         PilotForecastSource(available, status, pilotNow, pilotTime)
     }
 }
@@ -1149,10 +1171,10 @@ private fun WeatherPresentationCard(
 }
 
 @Composable
-private fun StatusCard(status: WeatherDataStatus, detail: String) {
+private fun StatusCard(status: WeatherDataStatus, detail: String, canonicalCurrent:Boolean=false) {
     val colors = MaterialTheme.colorScheme
     val unavailable = status == WeatherDataStatus.ERROR || status == WeatherDataStatus.UNAVAILABLE || status == WeatherDataStatus.NOT_CONFIGURED
-    val canonicalChrome=weatherSwissCanonicalChromeOrNull()?.takeIf{unavailable}
+    val canonicalChrome=weatherSwissCanonicalChromeOrNull()?.takeIf{unavailable || (canonicalCurrent && status==WeatherDataStatus.CURRENT)}
     val (container, textColor) = if (canonicalChrome!=null) canonicalChrome.canvas to canonicalChrome.ink else when (status) {
         WeatherDataStatus.CURRENT -> colors.secondaryContainer to colors.onSecondaryContainer
         WeatherDataStatus.STALE -> colors.tertiaryContainer to colors.onTertiaryContainer
@@ -1161,10 +1183,10 @@ private fun StatusCard(status: WeatherDataStatus, detail: String) {
     }
     Card(Modifier.fillMaxWidth(), shape = if(canonicalChrome!=null) RoundedCornerShape(0.dp) else weatherCardShape(),
         colors = CardDefaults.cardColors(containerColor = container, contentColor = textColor),
-        border = canonicalChrome?.let { BorderStroke(1.dp,it.functionalRed) }) {
+        border = canonicalChrome?.let { BorderStroke(1.dp,if(unavailable)it.functionalRed else it.rule) }) {
         Column(Modifier.padding(15.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                DalveterAssetIcon(if (unavailable || status == WeatherDataStatus.STALE) R.drawable.dv_action_warning else R.drawable.dv_action_info, tint = canonicalChrome?.functionalRed ?: textColor)
+                DalveterAssetIcon(if (unavailable || status == WeatherDataStatus.STALE) R.drawable.dv_action_warning else R.drawable.dv_action_info, tint = if(canonicalChrome!=null && unavailable)canonicalChrome.functionalRed else textColor)
                 Text(status.label, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = textColor, modifier = Modifier.weight(1f))
             }
             Text(detail, modifier = Modifier.padding(top = 6.dp), style = MaterialTheme.typography.bodySmall, color = textColor)

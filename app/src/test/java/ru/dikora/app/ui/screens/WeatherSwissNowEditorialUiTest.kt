@@ -155,7 +155,7 @@ class WeatherSwissNowEditorialUiTest {
         assertEquals((full.right-full.left).value,(visible.right-visible.left).value,1f)
         assertEquals((full.bottom-full.top).value,(visible.bottom-visible.top).value,1f)
         val caption=compose.onNodeWithTag(HERO_CAPTION,useUnmergedTree=true).performScrollTo().assertIsDisplayed().assertHasNoClickAction()
-        caption.assertTextEquals("Иллюстрация · не прогноз")
+        caption.assertTextEquals("Иллюстрация · не текущая погода")
         val a=node.getUnclippedBoundsInRoot();val c=caption.getUnclippedBoundsInRoot()
         assertTrue(a.bottom<=c.top)
         if(hasUnique(SUMMARY))assertTrue(c.bottom<=compose.onNodeWithTag(SUMMARY,useUnmergedTree=true).getUnclippedBoundsInRoot().top)
