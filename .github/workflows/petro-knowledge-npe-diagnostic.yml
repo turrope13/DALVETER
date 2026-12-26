@@ -1,0 +1,134 @@
+name: DALVETER Knowledge catalogue NPE targeted diagnostic
+on:
+  push:
+    branches: ['integration/petro-knowledge-npe-diagnostic-20261226']
+    paths: ['.github/workflows/petro-knowledge-npe-diagnostic.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-knowledge-npe-diagnostic
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-knowledge-npe-diagnostic-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'f8ff510ef954e06e79ee693b5d9b5ec214ee61a3' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[ui-knowledge-npe-diagnostic]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: f8ff510ef954e06e79ee693b5d9b5ec214ee61a3
+      SOURCE_TREE: ab2c3b31f2f54f60cc145c5d82d2db9942a147b3
+      EXPANDED_TREE: ab2c3b31f2f54f60cc145c5d82d2db9942a147b3
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify source scope and existing wrapper
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' .github/workflows/petro-knowledge-npe-diagnostic.yml)"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/AppearanceScreen.kt)" = 'f331d87a442f13ef5c36bf79f231b0fbb74bc55d'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/KnowledgeCatalogueExpressiveUiTest.kt)" = '0a436b32ed93c1adb1084fd966e91c66c00bc4ec'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/KnowledgeV2PresentationUiTest.kt)" = 'e32bf7112b3368eac2c81495b24f328b37a3e16d'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/KnowledgeScreen.kt)" = '387b3d6d55b6bf21c8ee518cd9bd6cd245d6db45'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/KnowledgeCollectionsAndReader.kt)" = 'cfa57ca11c428e79157e5b917b49537152d15785'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DalveterV2Presentation.kt)" = '3165257ba81548840a91f63362500e9aebfa1f7e'
+          # Exclude only the new gate; all remaining app/source/assets/tests must equal the exact reviewed tree.
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-expanded.index"
+          git read-tree HEAD
+          git update-index --force-remove .github/workflows/petro-knowledge-npe-diagnostic.yml
+          test "$(git write-tree)" = "$EXPANDED_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-expanded.index"
+          test -z "$(git status --porcelain)"
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-knowledge-npe-diagnostic" >> "$GITHUB_ENV"
+          echo 'V2_UNIFIED_SCOPE_OK exact unified source tree and own workflow only; no map/data changes'
+      - name: Run exact fifteen existing Knowledge tests with full-suite fork policy
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain --continue
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest
+            --tests 'ru.dikora.app.ui.screens.KnowledgeCatalogueExpressiveUiTest'
+            --tests 'ru.dikora.app.ui.screens.KnowledgeV2PresentationUiTest')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/knowledge-npe-dry.txt" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/knowledge-npe-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/knowledge-npe-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/knowledge-npe.log" 2>&1 || rc=$?
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/knowledge-npe-rc"
+          test "$rc" -eq 0 || test "$rc" -eq 1
+      - name: Diagnose exact fifteen test outcomes with bounded framework frames
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PYCODE'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          pre='ru.dikora.app.ui.screens.'
+          old=pre+'KnowledgeCatalogueExpressiveUiTest'; new=pre+'KnowledgeV2PresentationUiTest'
+          expected={(old,n) for n in ('catalogueCountsAndSearchPanelBackRemainHonest','compactCatalogueKeepsCompleteTextAndIdentifierTarget','pairedCatalogueTilesMatchHeightWithVerifiedAndMissingCover','enlargedCatalogueTilesStaySingleColumnWithCompleteAttribution')} | {(new,n) for n in ('v2NeutralTileUsesMotifWithoutDuplicatingRealPhoto','legacyNeutralTileKeepsItsOriginalAppearance','v2OffNeutralTileRetainsRealCreditWithoutMotif','v2ZeroNeutralTileRetainsRealCreditWithoutMotif','enlargedV2TileRetainsCompleteCreditWithoutMotif','catalogueOverviewKeepsCountsInPassiveV2Panel','catalogueOverviewOffKeepsOriginalCounts','collectionRowV2KeepsRealArticleAndLocalOpenAction','collectionRowOffKeepsRealArticleAndLocalOpenAction','readerV2KeepsPhotoCreditAndActualNavigation','readerOffKeepsPhotoCreditAndActualNavigation')}
+          failed={};seen=set();skips=0
+          ns=r'(?:androidx\.compose\.(?:ui|runtime)|androidx\.activity|androidx\.test|android\.(?:app|view|os)|org\.robolectric|java\.lang|kotlin(?:x)?|ru\.dikora\.app\.ui\.(?:screens|theme))'
+          ident=r'[A-Za-z0-9_$.<>]+'
+          frame=re.compile(r'^\s*at ('+ns+r'\.'+ident+r')\(([A-Za-z0-9_$]+\.(?:kt|java)):(\d{1,5})\)$')
+          cause=re.compile(r'^\s*Caused by: ('+ns+r'\.'+ident+r')(?::|$)')
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert len(files)==2
+          for f in files:
+              assert f.is_file() and not f.is_symlink() and f.stat().st_size<=4_000_000
+              for c in ET.parse(f).getroot().iter('testcase'):
+                  key=(c.get('classname'),c.get('name'));assert key in expected and key not in seen;seen.add(key)
+                  if c.find('skipped') is not None:skips+=1;print('KNOWLEDGE_NPE_CASE',key[1],'SKIP');continue
+                  fs=c.findall('failure')+c.findall('error')
+                  if not fs:print('KNOWLEDGE_NPE_CASE',key[1],'PASS');continue
+                  assert len(fs)==1;failure=fs[0];typ=failure.get('type','');failed[key]=typ
+                  print('KNOWLEDGE_NPE_CASE',key[1],'FAIL',typ if len(typ)<=180 and re.fullmatch(ns+r'\.'+ident,typ) else 'other')
+                  frames=[];causes=[]
+                  for ln in (failure.text or '').splitlines()[:1000]:
+                      m=frame.fullmatch(ln)
+                      if m and len(m[1])<=180 and len(m[2])<=100 and m.groups() not in frames:frames.append(m.groups())
+                      m=cause.match(ln)
+                      if m and len(m[1])<=180 and m[1] not in causes:causes.append(m[1])
+                  for name in causes[:4]:print('KNOWLEDGE_NPE_CAUSE',key[1],name)
+                  for name,file,line in frames[:12]:print('KNOWLEDGE_NPE_FRAME',key[1],name,file,int(line))
+                  for name,file,line in frames:
+                      if name==old+'.open' and file=='KnowledgeCatalogueExpressiveUiTest.kt':print('KNOWLEDGE_NPE_PROJECT_OPEN_LINE',int(line));break
+          rc=int((Path(os.environ['RUNNER_TEMP'])/'knowledge-npe-rc').read_text())
+          print('KNOWLEDGE_NPE_DIAG_COUNTS',len(seen),len(failed),skips,rc)
+          assert seen==expected and skips==0 and rc==(1 if failed else 0)
+          assert not failed or failed=={(old,'pairedCatalogueTilesMatchHeightWithVerifiedAndMissingCover'):'java.lang.NullPointerException'}
+          print('KNOWLEDGE_NPE_REPRODUCED' if failed else 'KNOWLEDGE_NPE_NOT_REPRODUCED_TARGETED_ONLY')
+          print('KNOWLEDGE_NPE_DIAGNOSTIC_ONLY no full acceptance')
+          PYCODE
