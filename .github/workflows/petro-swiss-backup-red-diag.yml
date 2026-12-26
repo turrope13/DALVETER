@@ -1,0 +1,182 @@
+name: DALVETER Swiss backup guest title RED bounded diagnostic (no packages)
+on:
+  push:
+    branches: ['integration/petro-swiss-backup-red-20261226']
+    paths: ['.github/workflows/petro-swiss-backup-red-diag.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-swiss-backup-red
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-swiss-backup-red-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '268b257d90682037f34e15a4e4950af9027a8bb5' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[swiss-backup-red-diag]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: 268b257d90682037f34e15a4e4950af9027a8bb5
+      SOURCE_TREE: 95341f888351454cb44727f391a6049331260c9e
+      EXPANDED_TREE: 95341f888351454cb44727f391a6049331260c9e
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify source scope and existing wrapper
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' .github/workflows/petro-swiss-backup-red-diag.yml)"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissBackupGuestUiTest.kt)" = "756dbabe2e25a0bbd14a6c15738bdeaf663f87c9"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/BackupCenterSection.kt)" = "f1b1e150a4529c45a1195918dca88aec9630b2f6"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/backup/BackupArchive.kt)" = "9606a2920a30c79e9fc08f71b9cb434efe057ee3"
+          test "$(git rev-parse HEAD:.github/workflows/petro-swiss-backup-red.yml)" = "6d5686171d76a4afe4beb3da71d6cc1219507924"
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-expanded.index"
+          git read-tree HEAD
+          git update-index --force-remove ".github/workflows/petro-swiss-backup-red-diag.yml"
+          test "$(git write-tree)" = "$EXPANDED_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-expanded.index"
+          test -z "$(git status --porcelain)"
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-swiss-backup-red" >> "$GITHUB_ENV"
+          echo 'SWISS_BACKUP_RED_SCOPE_OK exact production and reference asset closure, test-only one test and workflow'
+      - name: Run exact four Swiss backup guest cases before UI donor
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain --continue
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest
+            --tests ru.dikora.app.ui.SwissBackupGuestUiTest.swissBackupUsesApprovedTitleWithoutStartingArchiveOperation
+            --tests ru.dikora.app.ui.SwissBackupGuestUiTest.swissBackupTitleIsIndependentOfGlassEffects
+            --tests ru.dikora.app.ui.SwissBackupGuestUiTest.enlargedBackupPreservesAllReadOnlyGuestControls
+            --tests ru.dikora.app.ui.SwissBackupGuestUiTest.legacyBackupPreservesOriginalTitleAndGuestControls)
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/swiss-backup-red-dry.txt" 2>&1 || exit 1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/swiss-backup-red-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/swiss-backup-red-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/swiss-backup-red.log" 2>&1 || rc=$?
+          echo "SWISS_BACKUP_RED_GRADLE_RC=$rc"
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/swiss-backup-red.rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/swiss-backup-red.log" | tail -20 || true
+          test "$rc" = 1
+      - name: Require two exact missing Swiss titles and two real guest control passes
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(cat "$RUNNER_TEMP/swiss-backup-red.rc")" = 1
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain --untracked-files=no)"
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - app/build/test-results/testDebugUnitTest <<'PY2'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          from collections import Counter
+          import sys,re
+          FQCN='ru.dikora.app.ui.SwissBackupGuestUiTest'
+          CASES={
+              'swissBackupUsesApprovedTitleWithoutStartingArchiveOperation':'normal',
+              'swissBackupTitleIsIndependentOfGlassEffects':'off',
+              'enlargedBackupPreservesAllReadOnlyGuestControls':'large',
+              'legacyBackupPreservesOriginalTitleAndGuestControls':'legacy',
+          }
+          POSITIVE={'normal','off'}
+          FRAME=FQCN+'.verify(SwissBackupGuestUiTest.kt:110)'
+
+          def controls(scope):return f'SWISS_BACKUP_CONTROLS_OK scope={scope} create=observed verify=observed restore=disabled picker=0 back=1 externalLaunch=0'
+          def fallback(scope):return f'SWISS_BACKUP_FALLBACK_OK scope={scope}'
+          def markers(scope):return [controls(scope)]+([fallback(scope)] if scope not in POSITIVE else [])
+          def collect(nodes):return [l for n in nodes for l in (n.text or '').splitlines() if l.startswith(('SWISS_BACKUP_CONTROLS_OK','SWISS_BACKUP_FALLBACK_OK'))]
+          def reject(code):
+           print('SWISS_BACKUP_RED_REJECT',code)
+           raise SystemExit(1)
+
+          def main(rootdir):
+           files=list(rootdir.glob('TEST-*.xml'))
+           if len(files)!=1:reject('xml_file_count')
+           p=files[0]
+           if p.name!='TEST-'+FQCN+'.xml' or not p.is_file() or p.is_symlink() or not 0<p.stat().st_size<=16_000_000:reject('xml_identity_or_size')
+           try:r=ET.parse(p).getroot()
+           except(ET.ParseError,OSError):reject('xml_parse')
+           if r.tag!='testsuite' or r.get('name')!=FQCN:reject('suite_identity')
+           nums=[r.get(k,'') for k in ('tests','failures','errors','skipped')]
+           print('SWISS_BACKUP_SAFE_SUITE_COUNTS',*[n if re.fullmatch(r'[0-9]{1,4}',n) else 'unknown' for n in nums])
+           for t in r.findall('testcase'):
+            m=t.get('name')
+            if m not in CASES or t.get('classname')!=FQCN:continue
+            print('SWISS_BACKUP_SAFE_CASE',m,len(t.findall('failure')),len(t.findall('error')),len(t.findall('skipped')))
+            for f in (t.findall('failure')+t.findall('error'))[:1]:
+             typ=f.get('type','');allowed={'java.lang.AssertionError','java.lang.IllegalArgumentException','java.lang.IllegalStateException','androidx.compose.ui.test.ComposeTimeoutException','androidx.test.espresso.AppNotIdleException','java.lang.RuntimeException'}
+             print('SWISS_BACKUP_SAFE_TYPE',m,typ if typ in allowed else 'unclassified')
+             stack=f.text or '';msg=f.get('message','')
+             for n in re.findall(r'SwissBackupGuestUiTest\.kt:(\d{1,4})',stack)[:5]:print('SWISS_BACKUP_SAFE_LINE',m,int(n))
+             lower=msg.lower()
+             categories=[k for k,needles in {'height':('height',),'width':('width',),'scroll':('scroll','bringintoview'),'display':('displayed','not visible'),'count':('exactly','expected count','found','expected:','actual:'),'empty_fixture':('guest','database','sidecars','archive file','model or media'),'timeout':('timeout','timed out'),'missing_title':('swiss_backup_title_required',)}.items() if any(q in lower for q in needles)]
+             print('SWISS_BACKUP_SAFE_CATEGORY',m,','.join(categories) if categories else 'unclassified')
+             for v in re.findall(r'(?<![A-Za-z0-9_])(-?[0-9]{1,5}(?:\.[0-9]{1,4})?)\s*\.?dp\b',msg,re.IGNORECASE)[:12]:print('SWISS_BACKUP_SAFE_DP',m,v)
+           if any(r.get(k)!=v for k,v in {'tests':'4','failures':'2','errors':'0','skipped':'0'}.items()):reject('suite_counts')
+           expected_markers=Counter(l for scope in CASES.values() for l in markers(scope))
+           tests=list(r.findall('testcase'))
+           if len(tests)!=4 or len(list(r.iter('testcase')))!=4:reject('testcase_count')
+           suite=collect(r.findall('system-out'));per=collect(n for t in tests for n in t.findall('system-out'))
+           if not suite and not per:reject('no_controls_receipts')
+           if suite and Counter(suite)!=expected_markers:reject('wrong_suite_markers')
+           if per and Counter(per)!=expected_markers:reject('wrong_case_markers')
+           seen=set();red=controls_count=0
+           for t in tests:
+            m=t.get('name')
+            if m not in CASES or m in seen or t.get('classname')!=FQCN:reject('testcase_identity')
+            seen.add(m);scope=CASES[m]
+            if per and Counter(collect(t.findall('system-out')))!=Counter(markers(scope)):reject('misattributed_case_markers')
+            fs=t.findall('failure')
+            if t.findall('error') or t.findall('skipped'):reject('error_or_skip')
+            if scope in POSITIVE:
+             if len(fs)!=1:reject('missing_expected_title_failure')
+             f=fs[0];typ=f.get('type','');stack=f.text or '';msg=f.get('message','').removeprefix('java.lang.AssertionError: ')
+             frames=re.findall(r'(?m)^\s*at (ru\.dikora\.app\.[A-Za-z0-9_$.]{1,120}\([A-Za-z0-9_]{1,80}\.kt:[0-9]{1,6}\))',stack)
+             # It must truly miss the approved 31sp/780 style after actual guest controls, not
+             # merely fail an unrelated or clipped surface. The original title can be readable or not.
+             expected=re.fullmatch(rf'SWISS_BACKUP_TITLE_REQUIRED scope={scope} styled=false complete=(true|false)',msg)
+             if not (typ=='java.lang.AssertionError' and expected and frames and frames[0]==FRAME and 'Caused by:' not in stack and 'Suppressed:' not in stack):
+              print('SWISS_BACKUP_RED_CASE',m,typ if typ=='java.lang.AssertionError' else 'OTHER','expected_title',int(bool(expected)))
+              for frame in frames[:3]:print('SWISS_BACKUP_RED_FRAME',m,frame)
+              reject('wrong_title_assertion')
+             print('SWISS_BACKUP_EXPECTED_TITLE_RED',m,'styled=false','complete='+expected.group(1));red+=1
+            else:
+             if fs:reject('fallback_failed')
+             print('SWISS_BACKUP_FALLBACK_PASS',m);controls_count+=1
+           if seen!=set(CASES) or red!=2 or controls_count!=2:reject('coverage')
+           print('SWISS_BACKUP_RED_CONFIRMED expected_missing=2 retained_controls=2 exact_xml=1')
+
+          if __name__=='__main__':
+           if len(sys.argv)!=2:reject('usage')
+           main(Path(sys.argv[1]))
+          PY2
