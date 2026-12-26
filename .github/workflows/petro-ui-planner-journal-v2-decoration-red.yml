@@ -1,0 +1,141 @@
+name: DALVETER Planner Journal V2 decoration missing-art RED
+on:
+  push:
+    branches: ['integration/petro-v2-planner-journal-decoration-20261226']
+    paths: ['.github/workflows/petro-ui-planner-journal-v2-decoration-red.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-ui-planner-journal-v2-decor-red
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-v2-planner-journal-decoration-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '1dc7abb828bc2afa98d68c1f11e946a3047cf8b7' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[ui-planner-journal-v2-decor-red]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: 1dc7abb828bc2afa98d68c1f11e946a3047cf8b7
+      SOURCE_TREE: 92c34cc8d586be945c8e69b9621ddcf927edaff6
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact reviewed parent, unchanged production and test-only scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD | LC_ALL=C sort)" = "$(printf '%s\t%s\n' A '.github/workflows/petro-ui-planner-journal-v2-decoration-red.yml' A 'app/src/test/java/ru/dikora/app/ui/screens/DalveterPlannerJournalV2DecorationUiTest.kt')"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/DalveterPlannerJournalV2DecorationUiTest.kt)" = 'e2d5d37429b87317a4ee0e7b9f1ceb21f4f940f5'
+          for ref in "$SOURCE" HEAD; do
+            test "$(git rev-parse "$ref:app/src/main/java/ru/dikora/app/ui/screens/PlannerScreen.kt")" = '1223b5214758a5c30990683612bbfcd249bc2f32'
+            test "$(git rev-parse "$ref:app/src/main/java/ru/dikora/app/ui/screens/JournalScreen.kt")" = '0b43305cfb342dc59938d43a855b2bce6fefacb1'
+            test "$(git rev-parse "$ref:app/src/main/assets/images/planner_hero.jpg")" = 'f4ec57ed10ef588e275006e3e2bec59e1a2d0de6'
+          done
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '%s\n' '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar' '658a02e1b10f5ef0e7fd2e8bd448eb071dd6a60e05e5bc457e16dedb8b5e71c5  gradle/verify-no-packaging.init.gradle' '7e950549af35ec53b15ab37f27ac51e8bf641e08c0c736a0e6d2640c9e83cff9  gradle/arena-tests.init.gradle' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-ui-planner-journal-v2-decor-red" >> "$GITHUB_ENV"
+          echo 'PLANNER_JOURNAL_DECOR_RED_SCOPE_OK exact unchanged production and test-only scope'
+      - name: Run five exact Planner Journal V2 decoration tests without packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          test -z "${DALVETER_PREVIEW_DIR:-}"
+          cat > "$RUNNER_TEMP/planner-journal-test-output.gradle" <<'GROOVY'
+          import org.gradle.api.tasks.testing.Test
+          gradle.beforeProject { p ->
+              if (p.path == ':app') {
+                  p.tasks.withType(Test).configureEach { t ->
+                      if (t.name == 'testDebugUnitTest') {
+                          t.reports.junitXml.outputPerTestCase = true
+                      }
+                  }
+              }
+          }
+          GROOVY
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Pkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+            -I "$RUNNER_TEMP/planner-journal-test-output.gradle"
+            :app:testDebugUnitTest
+            --tests 'ru.dikora.app.ui.screens.DalveterPlannerJournalV2DecorationUiTest.v2NormalUsesDecorativePhotoAndSeparateMotifs'
+            --tests 'ru.dikora.app.ui.screens.DalveterPlannerJournalV2DecorationUiTest.v2OffSuppressesNewDecorations'
+            --tests 'ru.dikora.app.ui.screens.DalveterPlannerJournalV2DecorationUiTest.v2ZeroIntensitySuppressesNewDecorations'
+            --tests 'ru.dikora.app.ui.screens.DalveterPlannerJournalV2DecorationUiTest.legacyPaletteDoesNotGainNewDecorations'
+            --tests 'ru.dikora.app.ui.screens.DalveterPlannerJournalV2DecorationUiTest.v2LargeTextPrioritizesActualContents')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/planner-journal-dry.txt" 2>&1 || { echo PLANNER_JOURNAL_DRY_RUN_FAILED; exit 1; }
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/planner-journal-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/planner-journal-dry.txt"; then exit 1; fi
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/planner-journal-test.log" 2>&1 || rc=$?
+          echo "PLANNER_JOURNAL_DECOR_RED_GRADLE_RC=$rc"
+          printf "%s\n" "$rc" > "$RUNNER_TEMP/planner-journal-decor-rc.txt"
+          test "$rc" -eq 1
+
+
+      - name: Require exact missing artwork after original controls and four passing fallbacks
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PYCODE'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          cls='ru.dikora.app.ui.screens.DalveterPlannerJournalV2DecorationUiTest'
+          red='v2NormalUsesDecorativePhotoAndSeparateMotifs'
+          controls={
+              'v2OffSuppressesNewDecorations':'palette=TAIGA_V2 glass=OFF intensity=75 width=390 font=1.0',
+              'v2ZeroIntensitySuppressesNewDecorations':'palette=TAIGA_V2 glass=FROST intensity=0 width=390 font=1.0',
+              'legacyPaletteDoesNotGainNewDecorations':'palette=PEARL glass=FROST intensity=75 width=390 font=1.0',
+              'v2LargeTextPrioritizesActualContents':'palette=TAIGA_V2 glass=FROST intensity=75 width=320 font=2.0',
+          }
+          expected=set(controls)|{red};seen=set();fallback=0;missing=0
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'));assert len(files)==1
+          for p in files:
+              assert p.is_file() and not p.is_symlink() and p.stat().st_size<=4_000_000
+              for c in ET.parse(p).getroot().iter('testcase'):
+                  n=c.get('name');assert c.get('classname')==cls and n in expected and n not in seen;seen.add(n)
+                  lines='\n'.join(x.text or '' for x in c.findall('system-out')).splitlines();fs=c.findall('failure')
+                  skipped=c.find('skipped') is not None;error=c.find('error') is not None
+                  if n!=red:
+                      ok=not fs and not error and not skipped and lines.count('PLANNER_JOURNAL_V2_DECOR_CONTROL_PASS '+controls[n])==1
+                      fallback+=int(ok);print('PLANNER_JOURNAL_DECOR_FALLBACK',n,'PASS' if ok else 'FAIL');continue
+                  actual=lines.count('PLANNER_JOURNAL_V2_DECOR_ORIGINAL_CONTROLS_OK')==1
+                  ok=False
+                  if len(fs)==1 and not error and not skipped and actual and 'PLANNER_JOURNAL_V2_DECOR_GEOMETRY_OK' not in lines:
+                      f=fs[0];raw=f.get('message','');prefix='java.lang.AssertionError: ';msg=raw[len(prefix):] if raw.startswith(prefix) else raw
+                      ok=f.get('type')=='java.lang.AssertionError' and len(raw)<=400 and bool(re.fullmatch(r'PLANNER_JOURNAL_V2_ART_REQUIRED expected:<1> but was:<0>',msg)) and 'Suppressed:' not in (f.text or '') and 'Caused by:' not in (f.text or '')
+                  missing+=int(ok);print('PLANNER_JOURNAL_V2_DECOR_RED_CASE', 'missing_art=1 actual_controls=PASS' if ok else f'NOT_CONFIRMED original_controls={int(actual)}')
+          rcfile=Path(os.environ['RUNNER_TEMP'])/'planner-journal-decor-rc.txt'
+          assert seen==expected and missing==1 and fallback==4 and rcfile.read_text().strip()=='1'
+          print('PLANNER_JOURNAL_DECOR_TESTS total=5 intended_missing=1 fallback_pass=4 skip=0')
+          PYCODE
