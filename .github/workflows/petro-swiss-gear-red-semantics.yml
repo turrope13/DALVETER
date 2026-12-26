@@ -1,0 +1,139 @@
+name: DALVETER Swiss gear native RED semantics companion (no packages)
+on:
+  push:
+    branches: ['integration/petro-swiss-gear-red-20261226']
+    paths: ['.github/workflows/petro-swiss-gear-red-semantics.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-swiss-gear-red
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-swiss-gear-red-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'a2d545a46ed7dfe242110569361fae30126be8f3' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[swiss-gear-red-semantics]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: a2d545a46ed7dfe242110569361fae30126be8f3
+      SOURCE_TREE: 0c723beb5684632be1caf3d28722530f99809f94
+      EXPANDED_TREE: 0c723beb5684632be1caf3d28722530f99809f94
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify source scope and existing wrapper
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' .github/workflows/petro-swiss-gear-red-semantics.yml app/src/test/java/ru/dikora/app/ui/screens/GearSwissSemanticPresentationUiTest.kt)"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/GearSwissSemanticPresentationUiTest.kt)" = "016703176ec4b3b1ff2e4ee2eba3560d5a41e2bf"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/GearSwissPresentationUiTest.kt)" = "197e21fb2f5f7ee15f18052553dcdbdeeb4f5318"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/GearScreen.kt)" = "3fc0fa733233a6923dd33840ccd65ba84e685e32"
+          test "$(git rev-parse HEAD:.github/workflows/petro-swiss-gear-red-clock.yml)" = "365f190ab7f9d82342d5b52016ff248548f3158c"
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-expanded.index"
+          git read-tree HEAD
+          git update-index --force-remove ".github/workflows/petro-swiss-gear-red-semantics.yml" "app/src/test/java/ru/dikora/app/ui/screens/GearSwissSemanticPresentationUiTest.kt"
+          test "$(git write-tree)" = "$SOURCE_TREE"
+           unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-expanded.index"
+          test -z "$(git status --porcelain)"
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-swiss-gear-red" >> "$GITHUB_ENV"
+          echo 'SWISS_GEAR_RED_SCOPE_OK exact production and reference asset closure, test-only one test and workflow'
+      - name: Run exact three Swiss gear semantics companion tests before UI donor
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain --continue
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest
+            --tests ru.dikora.app.ui.screens.GearSwissSemanticPresentationUiTest)
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/swiss-gear-red-dry.txt" 2>&1 || exit 1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/swiss-gear-red-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/swiss-gear-red-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/swiss-gear-red.log" 2>&1 || rc=$?
+          echo "SWISS_GEAR_RED_GRADLE_RC=$rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/swiss-gear-red.log" | tail -20 || true
+          test "$rc" = 1
+      - name: Require two missing design assertions and one physical fallback control
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PY2'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          import re,sys
+          expected={'swissKnownWeightAndRealActions':'known','swissUnknownWeightAndRealActions':'unknown','enlargedSwissKeepsRealPhotoAndActions':'large'}
+          seen=set();red=controls=bad=0
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'));assert len(files)==1
+          p=files[0];assert p.is_file() and not p.is_symlink() and p.stat().st_size<=16_000_000
+          root=ET.parse(p).getroot()
+          nums=[root.get(k,'') for k in ('tests','failures','errors','skipped')]
+          print('GEAR_SAFE_SUITE_COUNTS',*[n if re.fullmatch(r'[0-9]{1,4}',n) else 'unknown' for n in nums])
+          for t in root.findall('testcase'):
+              m=t.get('name')
+              if m not in expected or t.get('classname')!='ru.dikora.app.ui.screens.GearSwissSemanticPresentationUiTest':continue
+              print('GEAR_SAFE_CASE',m,len(t.findall('failure')),len(t.findall('error')),len(t.findall('skipped')))
+              for f in (t.findall('failure')+t.findall('error'))[:1]:
+                  typ=f.get('type','');allowed={'java.lang.AssertionError','java.lang.IllegalArgumentException','java.lang.IllegalStateException','androidx.compose.ui.test.ComposeTimeoutException','androidx.test.espresso.AppNotIdleException','java.lang.RuntimeException'}
+                  print('GEAR_SAFE_TYPE',m,typ if typ in allowed else 'unclassified')
+                  stack=f.text or '';msg=f.get('message','')
+                  for n in re.findall(r'GearSwissSemanticPresentationUiTest\.kt:(\d{1,4})',stack)[:5]:print('GEAR_SAFE_LINE',m,int(n))
+                  lower=msg.lower()
+                  categories=[k for k,needles in {'height':('height',),'width':('width',),'scroll':('scroll','bringintoview'),'display':('displayed','not visible'),'count':('exactly','expected count','found','expected:','actual:'),'dialog':('dialog',),'timeout':('timeout','timed out'),'missing_feature':('gear_swiss_required',)}.items() if any(q in lower for q in needles)]
+                  print('GEAR_SAFE_CATEGORY',m,','.join(categories) if categories else 'unclassified')
+                  for v in re.findall(r'(?<![A-Za-z0-9_])(-?[0-9]{1,5}(?:\.[0-9]{1,4})?)\s*\.?dp\b',msg,re.IGNORECASE)[:12]:print('GEAR_SAFE_DP',m,v)
+          assert all(root.get(k)==v for k,v in {'tests':'3','failures':'2','errors':'0','skipped':'0'}.items())
+          out='\n'.join(x.text or '' for x in root.iter('system-out')).splitlines()
+          for t in root.iter('testcase'):
+              m=t.get('name')
+              if t.get('classname')!='ru.dikora.app.ui.screens.GearSwissSemanticPresentationUiTest' or m not in expected or m in seen:
+                  bad+=1;print('GEAR_SWISS_RED_REJECT unknown_identity');continue
+              seen.add(m);scope=expected[m]
+              original=out.count(f'GEAR_SWISS_CONTROLS_OK scope={scope}')==1 and out.count(f'GEAR_SWISS_SEMANTIC_ADD_CANCEL_OK scope={scope} interaction='+('physical' if scope=='large' else 'semantics'))==1
+              failures=t.findall('failure');errs=t.findall('error');skip=t.findall('skipped')
+              if scope!='large' and len(failures)==1:
+                  f=failures[0];msg=f.get('message','').removeprefix('java.lang.AssertionError: ')
+                  stack=f.text or '';typ=f.get('type','unknown')
+                  pattern=rf'GEAR_SWISS_REQUIRED scope={scope} overview=(true|false) mass=(true|false) hero=(true|false)'
+                  ok=original and not errs and not skip and typ=='java.lang.AssertionError' and re.fullmatch(pattern,msg) and 'false' in msg and 'GearSwissSemanticPresentationUiTest.kt:119' in stack and 'Suppressed:' not in stack and 'Caused by:' not in stack
+                  if ok:red+=1
+              elif scope=='large':
+                  ok=original and not errs and not skip and not failures and out.count(f'GEAR_SWISS_CONTROL_PASS scope={scope}')==1
+                  if ok:controls+=1
+              else:ok=False
+              if not ok:bad+=1;print('GEAR_SWISS_RED_REJECT',m,'original',int(original),'failure_count',len(failures),'errors',len(errs),'skips',len(skip))
+          print('GEAR_SWISS_RED_COUNTS',len(seen),red,controls,bad)
+          assert seen==set(expected) and red==2 and controls==1 and bad==0
+          print('SWISS_GEAR_RED_CONFIRMED expected_missing=2 controls_pass=1 normalPhysicalAcceptance=pending')
+          PY2
