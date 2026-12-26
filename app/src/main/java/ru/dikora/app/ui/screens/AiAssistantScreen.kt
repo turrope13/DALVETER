@@ -12,6 +12,7 @@ import ru.dikora.app.ui.theme.LocalDalveterVisualGrammar
 import ru.dikora.app.ui.theme.LocalDalveterAppearanceSettings
 import ru.dikora.app.ui.theme.resolveDalveterSwissPresentation
 import ru.dikora.app.ui.theme.DikoraAssetImage
+import ru.dikora.app.ui.theme.DikoraNatureMark
 import ru.dikora.app.data.appearance.AppearanceBasePalette
 import ru.dikora.app.data.appearance.AppearanceGlassMode
 import androidx.compose.foundation.background
@@ -366,6 +367,13 @@ fun AiAssistantScreen(
     val swiss = if(LocalDalveterVisualGrammar.current==DalveterVisualGrammar.SWISS)
         resolveDalveterSwissPresentation(MaterialTheme.colorScheme,LocalDalveterAppearanceSettings.current) else null
     val swissEmpty = swiss != null && showComposer && !processing && messageCount == 0
+    // The full editorial brand is only for the canonical, spacious empty workspace.
+    // Keep the existing compact chat/large-text/legacy headers and all business controls.
+    val aiConfiguration = LocalConfiguration.current
+    val aiFont = LocalDensity.current.fontScale
+    val brandedSwiss = swissEmpty && LocalDalveterAppearanceSettings.current.basePalette == AppearanceBasePalette.SWISS &&
+        aiConfiguration.screenWidthDp >= 360 && aiConfiguration.screenHeightDp >= 640 &&
+        aiFont.isFinite() && aiFont > 0f && aiFont <= 1.15f
     val moreMenu: @Composable () -> Unit = {
                 Box {
                     var menuExpanded by remember { mutableStateOf(false) }
@@ -417,7 +425,7 @@ fun AiAssistantScreen(
         },
     ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
-            if(swiss!=null) AiSwissHeader(swiss,onBack)
+            if(swiss!=null) AiSwissHeader(swiss,onBack,brandedSwiss)
             else DikoraModuleHeader("ИИ-помощник", "Ответы, источники и история диалогов", Icons.Rounded.AutoAwesome, onBack)
             if(!swissEmpty) Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = DikoraTokens.pageGutterCompact), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 TextButton(onClick = { showGuide = true }, modifier = Modifier.dvTestTag("dv_ai_guide")) {
@@ -520,8 +528,8 @@ fun AiAssistantScreen(
                 if (!processing && messageCount == 0) {
                     if (swissEmpty && swiss != null) {
                         Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).background(swiss.canvas)
-                            .testTag("ai-swiss-workspace"),verticalArrangement=Arrangement.spacedBy(12.dp)) {
-                            AiSwissIntro(swiss)
+                            .testTag("ai-swiss-workspace"),verticalArrangement=Arrangement.spacedBy(if(brandedSwiss)8.dp else 12.dp)) {
+                            AiSwissIntro(swiss,brandedSwiss)
                             Column(Modifier.fillMaxWidth().padding(horizontal=18.dp)) {
                                 AiSwissActionRow("Новый диалог","Задать вопрос",Icons.Rounded.ChatBubbleOutline,swiss,"dv_ai_new",
                                     enabled=!mutationLoading&&!processing,onClick={newConversation()})
@@ -1415,15 +1423,36 @@ private fun AiVisionStatusDialog(onDismiss: () -> Unit) {
 
 /** Explicit Swiss visual grammar; real local/cloud provider status remains separate below. */
 @Composable
-private fun AiSwissHeader(swiss:DalveterSwissTokens,onBack:()->Unit) {
+private fun AiSwissHeader(swiss:DalveterSwissTokens,onBack:()->Unit,branded:Boolean) {
     val font=LocalDensity.current.fontScale
-    Column(Modifier.fillMaxWidth().background(swiss.canvas).padding(horizontal=18.dp),verticalArrangement=Arrangement.spacedBy(4.dp)) {
+    Column(Modifier.fillMaxWidth().background(swiss.canvas).padding(horizontal=18.dp),
+        verticalArrangement=Arrangement.spacedBy(if(branded)2.dp else 4.dp)) {
+        if(branded) {
+            // Genuine existing scalable DALVETER artwork, never another clickable dock or fake navigation.
+            // The real Back control shares the compact masthead's 48dp row, reclaiming the former subtitle row.
+            Row(Modifier.fillMaxWidth().heightIn(min=48.dp).testTag("ai-swiss-masthead"),
+                verticalAlignment=Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+                        Text("DALVETER",style=MaterialTheme.typography.titleLarge.copy(fontSize=27.sp,lineHeight=28.sp,
+                            fontWeight=FontWeight.Black,letterSpacing=(-0.5).sp),color=swiss.ink)
+                        DikoraNatureMark(Modifier.size(width=50.dp,height=18.dp),tint=swiss.accentText)
+                    }
+                    Text("АУТДОР / ПУТЕШЕСТВИЯ",style=MaterialTheme.typography.labelSmall.copy(fontSize=9.sp,lineHeight=12.sp,
+                        letterSpacing=0.6.sp),color=swiss.mutedInk)
+                }
+                IconButton(onClick=onBack,modifier=Modifier.size(48.dp)) {Icon(Icons.AutoMirrored.Rounded.ArrowBack,"Назад",tint=swiss.iconInk)}
+            }
+        }
         Box(Modifier.fillMaxWidth().height(1.dp).background(swiss.hairline))
-        // The approved editorial title gets the full width; the original Back action stays on the subtitle row.
+        // The accepted 31sp/780 title always retains the full width.
         Text("ИИ-помощник",modifier=Modifier.fillMaxWidth().semantics{heading()},style=MaterialTheme.typography.titleLarge.copy(
             fontSize=if(font>=1.3f)22.sp else 31.sp,lineHeight=if(font>=1.3f)28.sp else 36.sp,
             letterSpacing=if(font>=1.3f)0.sp else (-1.2).sp,fontWeight=FontWeight(780)),color=swiss.ink)
-        Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
+        if(branded) {
+            Text("Локальный интеллект DALVETER",modifier=Modifier.fillMaxWidth(),
+                style=MaterialTheme.typography.bodyMedium.copy(fontSize=12.sp,lineHeight=16.sp),color=swiss.mutedInk)
+        } else Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
             Text("Локальный интеллект DALVETER",modifier=Modifier.weight(1f),style=MaterialTheme.typography.bodyMedium.copy(fontSize=12.sp,lineHeight=16.sp),color=swiss.mutedInk)
             IconButton(onClick=onBack,modifier=Modifier.size(48.dp)) {Icon(Icons.AutoMirrored.Rounded.ArrowBack,"Назад",tint=swiss.iconInk)}
         }
@@ -1431,16 +1460,16 @@ private fun AiSwissHeader(swiss:DalveterSwissTokens,onBack:()->Unit) {
 }
 
 @Composable
-private fun AiSwissIntro(swiss:DalveterSwissTokens) {
+private fun AiSwissIntro(swiss:DalveterSwissTokens,branded:Boolean) {
     val appearance=LocalDalveterAppearanceSettings.current;val config=LocalConfiguration.current;val font=LocalDensity.current.fontScale
     val canonical=appearance.basePalette==AppearanceBasePalette.SWISS
     val art=(canonical||(appearance.glassMode!=AppearanceGlassMode.OFF&&appearance.glassIntensity>0)) &&
         config.screenWidthDp>=360&&config.screenHeightDp>=640&&font.isFinite()&&font>0f&&font<=1.15f
-    Column(Modifier.fillMaxWidth().testTag("ai-swiss-intro"),verticalArrangement=Arrangement.spacedBy(12.dp)) {
+    Column(Modifier.fillMaxWidth().testTag("ai-swiss-intro"),verticalArrangement=Arrangement.spacedBy(if(branded)8.dp else 12.dp)) {
         // Existing original scenic asset is decorative, not a result of a model or image recognition.
         if(art)DikoraAssetImage("images/dalveter/themes-v2/taiga.webp",null,Modifier.fillMaxWidth().height(146.dp)
             .background(swiss.panel).testTag("ai-swiss-photo"),shape=RectangleShape,maxEdge=384)
-        Column(Modifier.fillMaxWidth().padding(horizontal=18.dp),verticalArrangement=Arrangement.spacedBy(6.dp)) {
+        Column(Modifier.fillMaxWidth().padding(horizontal=18.dp),verticalArrangement=Arrangement.spacedBy(if(branded)4.dp else 6.dp)) {
             Text("ПОМОЩНИК",style=MaterialTheme.typography.labelLarge.copy(fontSize=13.sp,lineHeight=18.sp,
                 fontWeight=FontWeight(780),letterSpacing=0.8.sp),color=swiss.accentText)
             Text("Спроси о природе.",modifier=Modifier.semantics{heading()},style=MaterialTheme.typography.titleLarge.copy(
