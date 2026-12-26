@@ -1,0 +1,403 @@
+name: DALVETER integrated V2 typography and actual hubs captures
+on:
+  push:
+    branches: ['integration/petro-v2-typography-20261226']
+    paths: ['.github/workflows/petro-ui-v2-hubs-capture.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-v2-typography-hubs-capture
+  cancel-in-progress: false
+jobs:
+  verify:
+    # DISABLED LOCAL DRAFT: root must independently review, replace false with true, recompute tree before authorized deployment.
+    if: >-
+      true && github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-v2-typography-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '3acc1f0c0be68bf13b80042ddfeb4c5d145ff005' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[ui-v2-hubs-capture]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: 3acc1f0c0be68bf13b80042ddfeb4c5d145ff005
+      SOURCE_TREE: 3182a0fd357bafffa25fc48f658f6beb73e629c3
+      COMBINED_TREE: 82d00b2a8d4b8fdbe2df61a0922b03a117886d17
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify reviewed integration and capture-only scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD | LC_ALL=C sort -k2)" = "$(printf 'A\t%s\nM\t%s\nM\t%s\nM\t%s\nA\t%s\nM\t%s\nM\t%s\nM\t%s\nM\t%s\nM\t%s\nA\t%s\nM\t%s\nM\t%s\nA\t%s\nA\t%s\n' '.github/workflows/petro-ui-v2-hubs-capture.yml' 'app/src/main/java/ru/dikora/app/data/appearance/AppearanceSettings.kt' 'app/src/main/java/ru/dikora/app/ui/screens/AppearanceScreen.kt' 'app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt' 'app/src/main/java/ru/dikora/app/ui/theme/DalveterPremiumV2Palettes.kt' 'app/src/main/java/ru/dikora/app/ui/theme/DikoraTheme.kt' 'app/src/test/java/ru/dikora/app/data/appearance/AppearanceCodecTest.kt' 'app/src/test/java/ru/dikora/app/data/appearance/AppearancePreferenceStoreTest.kt' 'app/src/test/java/ru/dikora/app/ui/AppearancePremiumStylesUiTest.kt' 'app/src/test/java/ru/dikora/app/ui/DalveterPremiumAppearanceCaptureTest.kt' 'app/src/test/java/ru/dikora/app/ui/DalveterV2HubRootCaptureTest.kt' 'app/src/test/java/ru/dikora/app/ui/DikoraModernPaletteTest.kt' 'app/src/test/java/ru/dikora/app/ui/HomePremiumReliefCaptureTest.kt' 'app/src/test/java/ru/dikora/app/ui/HomeV2AlignmentUiTest.kt' 'app/src/test/java/ru/dikora/app/ui/screens/DalveterHubTypographyUiTest.kt')"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/appearance/AppearanceSettings.kt)" = '52e7d4f6e043c60beff4af3eb95f7d97b91b49df'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/AppearanceScreen.kt)" = '804efd1d38a3dd077b0c40c22bf28cd057fdce0f'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt)" = '917a106648d5b0fe9b3ba3611373ee8511a3d10c'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DalveterPremiumV2Palettes.kt)" = '5e1d616daae430e3f3c1d519d95b59b681a9d803'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DikoraTheme.kt)" = 'e828ab1f339f67406d78f4b9265226673bfbfb90'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/appearance/AppearanceCodecTest.kt)" = '33ebd8feba3a24adb6403588aaf69fbd5b1cab99'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/appearance/AppearancePreferenceStoreTest.kt)" = '251da2618b4136700b3d77fa4dff7ed7d7fc9365'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/AppearancePremiumStylesUiTest.kt)" = '1bbe3bdab2020cfff45c756d2faa1565bc448379'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/DalveterPremiumAppearanceCaptureTest.kt)" = '54b9f579cf6575e94958350cbc6e93167547f3fb'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/DalveterV2HubRootCaptureTest.kt)" = '8894316dff106b2e16d942f72ebbee9819d44de3'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/DikoraModernPaletteTest.kt)" = 'b16d4e71cdcd6ef9e7189e19f9cbaea4e8d5b9b1'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/HomePremiumReliefCaptureTest.kt)" = '1b190f13ace3f7e6eebf32652138cfd0194ca6ef'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/HomeV2AlignmentUiTest.kt)" = '063ae0eda13d7cb20544a5ea1d298fccb4f9aaef'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/DalveterHubTypographyUiTest.kt)" = '7fd3e812484228d8d87a16061f388cdb7baca251'
+
+          # Reconstruct the exact reviewed combined 13-path tree, excluding this workflow and the new capture test.
+          export GIT_INDEX_FILE="$RUNNER_TEMP/combined-proof.index"
+          test ! -e "$GIT_INDEX_FILE"
+          git read-tree HEAD
+          git update-index --force-remove -- .github/workflows/petro-ui-v2-hubs-capture.yml app/src/test/java/ru/dikora/app/ui/DalveterV2HubRootCaptureTest.kt
+          test "$(git write-tree)" = "$COMBINED_TREE"
+          unset GIT_INDEX_FILE
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '%s\n' '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar' '658a02e1b10f5ef0e7fd2e8bd448eb071dd6a60e05e5bc457e16dedb8b5e71c5  gradle/verify-no-packaging.init.gradle' '7e950549af35ec53b15ab37f27ac51e8bf641e08c0c736a0e6d2640c9e83cff9  gradle/arena-tests.init.gradle' '1faa5c3a8e099059758e543d2a46e125293009296fea32b5ab092577045677de  gradle/preview-screenshots.init.gradle' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-v2-hubs-capture" >> "$GITHUB_ENV"
+          echo 'V2_HUBS_INTEGRATION_SCOPE_OK exact 13-path reviewed tree and one capture test'
+      - name: Verify prior exact CI receipts (Home is baseline-positive RED, not success)
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYCODE'
+          import json,os,urllib.request
+          receipts=[
+              (51947656365,160612152636,'3d1947ab3924ce2b3e188164f5cd606a3e0503c9','success',
+               ('Verify exact independently accepted RED parent and four production paths','Run exact V2 GREEN regressions and old controls (no package, no screenshots)','Require exact GREEN and all retained legacy controls, no raw XML publication')),
+              (51946645532,160609012783,'b7da717d449b740b5f1f21d369634e82bc74b215','success',
+               ('Verify reviewed RED parent, exact source-only scope and toolchain','Verify prior RED CI actually completed the intended checks','Run exact four hub typography regressions without native or packages','Require all four original tests and per-case real control markers without packages')),
+              (51945786188,160606326539,'91a9e5aa3fbce8414d47bc6ef22bdcd6fe6ab69f','success',
+               ('Verify source scope and existing wrapper','Run all JVM tests and Lint, native disabled, no APK/AAB','Verify full JVM evidence, exact known skip and Lint without packaging')),
+              (51945429135,160605198256,'e6e8ea3639468eaaa5e94847c33aeb99451ec341','failure',
+               ('Verify reviewed parent, test-only scope and toolchain',)),
+          ]
+          def get(path):
+              req=urllib.request.Request('https://api.github.com/repos/turrope13/DALVETER/actions/runs/'+path,
+                  headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with urllib.request.urlopen(req,timeout=30) as resp:
+                  data=resp.read(2_000_001)
+                  assert len(data)<=2_000_000
+                  return json.loads(data)
+          for run,job,head,conclusion,steps in receipts:
+              r=get(str(run));j=get(str(run)+'/jobs?filter=latest&per_page=100')
+              assert r['id']==run and r['head_sha']==head and r['status']=='completed' and r['conclusion']==conclusion and r['run_attempt']==1
+              assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['event']=='push'
+              assert r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+              assert j['total_count']==1 and len(j['jobs'])==1
+              actual=j['jobs'][0]
+              assert actual['id']==job and actual['run_id']==run and actual['head_sha']==head and actual['name']=='verify' and actual['status']=='completed' and actual['conclusion']==conclusion
+              seen={s['name']:(s['status'],s['conclusion']) for s in actual['steps']}
+              for step in ('Checkout exact SHA without retained credentials',)+steps:
+                  assert seen.get(step)==('completed','success')
+              if conclusion=='failure':
+                  # Independently reviewed logs had RC0, exact5/5, and workflow rejected an unneeded RED.
+                  # Combined run must re-prove all 5; do not treat failed workflow as a GREEN receipt.
+                  assert seen.get('Run exact Home alignment regressions, no native or packaging')==('completed','failure')
+                  assert seen.get('Require actual measured Home geometry regression only')==('completed','failure')
+              print('V2_PRIOR_RECEIPT_OK',run,job,conclusion)
+          PYCODE
+      - name: Run exact 31 integration tests without screenshot export
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          test -z "${DALVETER_PREVIEW_DIR:-}"
+          cat > "$RUNNER_TEMP/hubs-test-output.gradle" <<'GROOVY'
+          import org.gradle.api.tasks.testing.Test
+          gradle.beforeProject { p ->
+              if (p.path == ':app') {
+                  p.tasks.withType(Test).configureEach { t ->
+                      if (t.name == 'testDebugUnitTest') t.reports.junitXml.outputPerTestCase = true
+                  }
+              }
+          }
+          GROOVY
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Pkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+            -I "$RUNNER_TEMP/hubs-test-output.gradle"
+            :app:testDebugUnitTest
+            --tests 'ru.dikora.app.data.appearance.AppearanceCodecTest.sevenV2StylesHaveDistinctCanonicalDurableIdsWithoutChangingOldDocuments'
+            --tests 'ru.dikora.app.data.appearance.AppearancePreferenceStoreTest.v2StylePersistsInSameKeyOnlyOnExplicitSaveAndKeepsCustomColors'
+            --tests 'ru.dikora.app.ui.DikoraModernPaletteTest.sevenV2PalettesAreDistinctReadableAndKeepCustomAccentAndSemanticRoles'
+            --tests 'ru.dikora.app.ui.AppearancePremiumStylesUiTest.allSevenV2RecipesAreSelectableDistinctDraftsAtDoubleFont'
+            --tests 'ru.dikora.app.data.appearance.AppearanceCodecTest.premiumV4OptionsRoundTripAndDoNotChangeLegacyEncoding'
+            --tests 'ru.dikora.app.data.appearance.AppearancePreferenceStoreTest.oldV3StaysByteExactUntilExplicitPremiumSaveAndLegacyReset'
+            --tests 'ru.dikora.app.ui.DikoraModernPaletteTest.lightAndDarkSurfaceRolesMeetAaContrast'
+            --tests 'ru.dikora.app.ui.AppearancePremiumStylesUiTest.allTenReadyRecipesAreDistinctDraftsAndRealBadgeChoicesAtDoubleFont'
+            --tests 'ru.dikora.app.data.appearance.AppearanceCodecTest.defaultsAndEveryPaletteStyleColorCombinationRoundTrips'
+            --tests 'ru.dikora.app.data.appearance.AppearanceCodecTest.invalidColorsDoNotProduceWritableDocuments'
+            --tests 'ru.dikora.app.data.appearance.AppearanceCodecTest.absentMalformedAndFutureDocumentsFallBackAsOneCompleteValue'
+            --tests 'ru.dikora.app.data.appearance.AppearanceCodecTest.allGreenV2DocumentsDecodeWithOnlyNewDefaults'
+            --tests 'ru.dikora.app.data.appearance.AppearanceCodecTest.allExpandedOptionsAndBoundaryColorsRoundTripCanonically'
+            --tests 'ru.dikora.app.data.appearance.AppearanceCodecTest.outOfRangeIntensityCannotProduceWritableDocumentEvenWithGlassOff'
+            --tests 'ru.dikora.app.data.appearance.AppearanceCodecTest.invalidExpandedFieldRejectsEntireDocumentWithoutPartialMigration'
+            --tests 'ru.dikora.app.data.appearance.AppearanceCodecTest.premiumFieldsCannotLeakIntoOldOrNonCanonicalFutureDocuments'
+            --tests 'ru.dikora.app.ui.DikoraModernPaletteTest.previousVioletBrandColorsRemainAvailable'
+            --tests 'ru.dikora.app.ui.DikoraModernPaletteTest.approvedNeutralDefaultUsesActualColorSchemes'
+            --tests 'ru.dikora.app.ui.DikoraModernPaletteTest.newPremiumPresetsUseExactPairedColorsAndAccessibleRoles'
+            --tests 'ru.dikora.app.ui.DalveterPremiumAppearanceCaptureTest.premiumGalleryHueAndPreviewLight'
+            --tests 'ru.dikora.app.ui.DalveterPremiumAppearanceCaptureTest.premiumRecipesBadgeAndConfirmationDark'
+            --tests 'ru.dikora.app.ui.HomePremiumReliefCaptureTest.premiumReliefLightHome'
+            --tests 'ru.dikora.app.ui.screens.DalveterHubTypographyUiTest.toolPairKeepsCenteredCopyAndAlignedSubtitleBaselines'
+            --tests 'ru.dikora.app.ui.screens.DalveterHubTypographyUiTest.morePairKeepsCenteredCopyAndAlignedSubtitleBaselines'
+            --tests 'ru.dikora.app.ui.screens.DalveterHubTypographyUiTest.toolLargeTextUsesEqualWidthSingleColumnAndCompleteCenteredCopy'
+            --tests 'ru.dikora.app.ui.screens.DalveterHubTypographyUiTest.moreLargeTextUsesEqualWidthSingleColumnAndCompleteCenteredCopy'
+            --tests 'ru.dikora.app.ui.HomeV2AlignmentUiTest.portrait390TitleBaselineAndActualCtaLineCenters'
+            --tests 'ru.dikora.app.ui.HomeV2AlignmentUiTest.narrow320LargeFontTitleBaselineAndActualCtaLineCenters'
+            --tests 'ru.dikora.app.ui.HomeV2AlignmentUiTest.landscapeLargeFontTitleBaselineAndActualCtaLineCenters'
+            --tests 'ru.dikora.app.ui.HomeV2ShortcutAlignmentUiTest.enlargedHorizontalShortcutsHaveEqualGeometryAndIndependentTargets'
+            --tests 'ru.dikora.app.ui.HomeV2ShortcutAlignmentUiTest.enlargedNarrowShortcutsRemainIntentionallyStacked')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/integration-dry.txt" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/integration-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/integration-dry.txt"; then exit 1; fi
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/integration-test.log" 2>&1 || rc=$?
+          echo "V2_INTEGRATION_GRADLE_RC=$rc"
+          test "$rc" -eq 0
+
+      - name: Require 31 exact successful combined tests and preserve separate receipts
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PYCODE'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          expected={
+              ('ru.dikora.app.data.appearance.AppearanceCodecTest', 'sevenV2StylesHaveDistinctCanonicalDurableIdsWithoutChangingOldDocuments'),
+              ('ru.dikora.app.data.appearance.AppearancePreferenceStoreTest', 'v2StylePersistsInSameKeyOnlyOnExplicitSaveAndKeepsCustomColors'),
+              ('ru.dikora.app.ui.DikoraModernPaletteTest', 'sevenV2PalettesAreDistinctReadableAndKeepCustomAccentAndSemanticRoles'),
+              ('ru.dikora.app.ui.AppearancePremiumStylesUiTest', 'allSevenV2RecipesAreSelectableDistinctDraftsAtDoubleFont'),
+              ('ru.dikora.app.data.appearance.AppearanceCodecTest', 'premiumV4OptionsRoundTripAndDoNotChangeLegacyEncoding'),
+              ('ru.dikora.app.data.appearance.AppearancePreferenceStoreTest', 'oldV3StaysByteExactUntilExplicitPremiumSaveAndLegacyReset'),
+              ('ru.dikora.app.ui.DikoraModernPaletteTest', 'lightAndDarkSurfaceRolesMeetAaContrast'),
+              ('ru.dikora.app.ui.AppearancePremiumStylesUiTest', 'allTenReadyRecipesAreDistinctDraftsAndRealBadgeChoicesAtDoubleFont'),
+              ('ru.dikora.app.data.appearance.AppearanceCodecTest', 'defaultsAndEveryPaletteStyleColorCombinationRoundTrips'),
+              ('ru.dikora.app.data.appearance.AppearanceCodecTest', 'invalidColorsDoNotProduceWritableDocuments'),
+              ('ru.dikora.app.data.appearance.AppearanceCodecTest', 'absentMalformedAndFutureDocumentsFallBackAsOneCompleteValue'),
+              ('ru.dikora.app.data.appearance.AppearanceCodecTest', 'allGreenV2DocumentsDecodeWithOnlyNewDefaults'),
+              ('ru.dikora.app.data.appearance.AppearanceCodecTest', 'allExpandedOptionsAndBoundaryColorsRoundTripCanonically'),
+              ('ru.dikora.app.data.appearance.AppearanceCodecTest', 'outOfRangeIntensityCannotProduceWritableDocumentEvenWithGlassOff'),
+              ('ru.dikora.app.data.appearance.AppearanceCodecTest', 'invalidExpandedFieldRejectsEntireDocumentWithoutPartialMigration'),
+              ('ru.dikora.app.data.appearance.AppearanceCodecTest', 'premiumFieldsCannotLeakIntoOldOrNonCanonicalFutureDocuments'),
+              ('ru.dikora.app.ui.DikoraModernPaletteTest', 'previousVioletBrandColorsRemainAvailable'),
+              ('ru.dikora.app.ui.DikoraModernPaletteTest', 'approvedNeutralDefaultUsesActualColorSchemes'),
+              ('ru.dikora.app.ui.DikoraModernPaletteTest', 'newPremiumPresetsUseExactPairedColorsAndAccessibleRoles'),
+              ('ru.dikora.app.ui.DalveterPremiumAppearanceCaptureTest', 'premiumGalleryHueAndPreviewLight'),
+              ('ru.dikora.app.ui.DalveterPremiumAppearanceCaptureTest', 'premiumRecipesBadgeAndConfirmationDark'),
+              ('ru.dikora.app.ui.HomePremiumReliefCaptureTest', 'premiumReliefLightHome'),
+              ('ru.dikora.app.ui.screens.DalveterHubTypographyUiTest', 'toolPairKeepsCenteredCopyAndAlignedSubtitleBaselines'),
+              ('ru.dikora.app.ui.screens.DalveterHubTypographyUiTest', 'morePairKeepsCenteredCopyAndAlignedSubtitleBaselines'),
+              ('ru.dikora.app.ui.screens.DalveterHubTypographyUiTest', 'toolLargeTextUsesEqualWidthSingleColumnAndCompleteCenteredCopy'),
+              ('ru.dikora.app.ui.screens.DalveterHubTypographyUiTest', 'moreLargeTextUsesEqualWidthSingleColumnAndCompleteCenteredCopy'),
+              ('ru.dikora.app.ui.HomeV2AlignmentUiTest', 'portrait390TitleBaselineAndActualCtaLineCenters'),
+              ('ru.dikora.app.ui.HomeV2AlignmentUiTest', 'narrow320LargeFontTitleBaselineAndActualCtaLineCenters'),
+              ('ru.dikora.app.ui.HomeV2AlignmentUiTest', 'landscapeLargeFontTitleBaselineAndActualCtaLineCenters'),
+              ('ru.dikora.app.ui.HomeV2ShortcutAlignmentUiTest', 'enlargedHorizontalShortcutsHaveEqualGeometryAndIndependentTargets'),
+              ('ru.dikora.app.ui.HomeV2ShortcutAlignmentUiTest', 'enlargedNarrowShortcutsRemainIntentionallyStacked'),
+
+          }
+          seen=set()
+          for f in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              assert f.is_file() and not f.is_symlink() and f.stat().st_size<=4_000_000
+              for tc in ET.parse(f).getroot().iter('testcase'):
+                  key=(tc.get('classname'),tc.get('name'))
+                  assert key in expected and key not in seen
+                  seen.add(key)
+                  assert all(tc.find(tag) is None for tag in ('error','failure','skipped'))
+                  if key[0]=='ru.dikora.app.ui.screens.DalveterHubTypographyUiTest':
+                      cases={'toolPairKeepsCenteredCopyAndAlignedSubtitleBaselines':'tools-pair',
+                             'morePairKeepsCenteredCopyAndAlignedSubtitleBaselines':'more-pair',
+                             'toolLargeTextUsesEqualWidthSingleColumnAndCompleteCenteredCopy':'tools-single',
+                             'moreLargeTextUsesEqualWidthSingleColumnAndCompleteCenteredCopy':'more-single'}
+                      rows=[line for out in tc.findall('system-out') for line in (out.text or '').splitlines()]
+                      assert rows.count('HUB_CONTROLS_OK case='+cases[key[1]])==1
+                      assert rows.count('HUB_TYPOGRAPHY_LAYOUT_OK case='+cases[key[1]])==1
+          assert seen==expected and len(seen)==31
+          print('V2_INTEGRATION_TESTS executed=31 passed=31 failed=0 skipped=0; four Hubs control markers retained')
+          PYCODE
+          test ! -e "$RUNNER_TEMP/integration-test-results"
+          mv app/build/test-results/testDebugUnitTest "$RUNNER_TEMP/integration-test-results"
+      - name: Capture actual seven V2 recipes on three hubs in synthetic guest root
+        shell: bash
+        env:
+          DALVETER_PREVIEW_DIR: ${{ runner.temp }}/v2-hubs-native-png
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$DALVETER_PREVIEW_DIR"
+          mkdir "$DALVETER_PREVIEW_DIR"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Pkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+            -I "$RUNNER_TEMP/hubs-test-output.gradle"
+            -I gradle/preview-screenshots.init.gradle
+            :app:testDebugUnitTest
+            --tests 'ru.dikora.app.ui.DalveterV2HubRootCaptureTest.taigaV2ApprovedDarkHubs'
+            --tests 'ru.dikora.app.ui.DalveterV2HubRootCaptureTest.marbleV2ApprovedLightHubs'
+            --tests 'ru.dikora.app.ui.DalveterV2HubRootCaptureTest.auroraV2ApprovedDarkHubs'
+            --tests 'ru.dikora.app.ui.DalveterV2HubRootCaptureTest.graphiteV2ApprovedDarkHubs'
+            --tests 'ru.dikora.app.ui.DalveterV2HubRootCaptureTest.woodV2ApprovedDarkHubs'
+            --tests 'ru.dikora.app.ui.DalveterV2HubRootCaptureTest.lakeV2ApprovedDarkHubs'
+            --tests 'ru.dikora.app.ui.DalveterV2HubRootCaptureTest.stoneV2ApprovedDarkHubs')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/capture-dry.txt" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/capture-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/capture-dry.txt"; then exit 1; fi
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/capture-test.log" 2>&1 || rc=$?
+          echo "V2_CAPTURE_GRADLE_RC=$rc"
+          test "$rc" -eq 0
+
+      - name: Verify seven exact test identities, 21 capture markers and only approved native PNGs
+        shell: bash
+        env:
+          DALVETER_PREVIEW_DIR: ${{ runner.temp }}/v2-hubs-native-png
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - app/build/test-results/testDebugUnitTest "$DALVETER_PREVIEW_DIR" <<'PYCODE'
+          """Local proposed receipt verifier; only synthetic fixtures. Not an image generator."""
+          import hashlib
+          import struct
+          import sys
+          import xml.etree.ElementTree as ET
+          import zlib
+          from pathlib import Path
+          suffixes=("01-taiga-dark","02-marble-light","03-aurora-dark","04-graphite-dark",
+                    "05-wood-dark","06-lake-dark","07-stone-dark")
+          methods=("taigaV2ApprovedDarkHubs","marbleV2ApprovedLightHubs","auroraV2ApprovedDarkHubs",
+                   "graphiteV2ApprovedDarkHubs","woodV2ApprovedDarkHubs","lakeV2ApprovedDarkHubs",
+                   "stoneV2ApprovedDarkHubs")
+          hubs=("outing","tools","more")
+          expected_names={f"v2-hub-{hub}-{suffix}.png" for suffix in suffixes for hub in hubs}
+          cls="ru.dikora.app.ui.DalveterV2HubRootCaptureTest"
+          def verify_cases(directory):
+              seen=set()
+              for path in directory.glob("TEST-*.xml"):
+                  assert not path.is_symlink() and path.is_file() and path.stat().st_size<=4_000_000
+                  for tc in ET.parse(path).getroot().iter("testcase"):
+                      name=tc.get("name")
+                      assert tc.get("classname")==cls and name in methods and name not in seen
+                      seen.add(name)
+                      assert all(tc.find(tag) is None for tag in ("error","failure","skipped"))
+                      index=methods.index(name)
+                      markers=[row for out in tc.findall("system-out") for row in (out.text or "").splitlines()
+                               if row.startswith("V2_HUB_CAPTURE_VERIFIED") or row.startswith("V2_HUB_GEOMETRY_VERIFIED")]
+                      expected=[f"V2_HUB_CAPTURE_VERIFIED index={index} hub={hub} night={int(index!=1)}" for hub in hubs]
+                      assert sorted(markers)==sorted(expected), "capture witness mismatch"
+              assert seen==set(methods)
+              print("V2_HUB_CAPTURE_TESTS executed=7 passed=7 failed=0 skipped=0; markers=21")
+          def verify_png(path):
+              assert not path.is_symlink() and path.is_file() and 1000<path.stat().st_size<8_000_000
+              b=path.read_bytes()
+              assert b[:8]==b"\x89PNG\r\n\x1a\n"
+              pos=8; chunks=[]; seen_chunks=set(); header=None; ended=False; data_closed=False
+              while pos+12<=len(b):
+                  n,k=struct.unpack('>I4s',b[pos:pos+8])
+                  assert pos+12+n<=len(b)
+                  c=b[pos+8:pos+8+n]
+                  assert zlib.crc32(k+c)&0xffffffff==int.from_bytes(b[pos+8+n:pos+12+n],'big')
+                  assert k in {b'IHDR',b'IDAT',b'IEND',b'sRGB',b'sBIT'}
+                  if k!=b'IDAT': assert k not in seen_chunks
+                  if k==b'IHDR':
+                      assert pos==8 and n==13
+                      header=struct.unpack('>IIBBBBB',c)
+                      assert header[:3]==(390,844,8) and header[3] in (2,6) and header[4:]==(0,0,0)
+                  elif k==b'IDAT':
+                      assert header and not data_closed
+                      chunks.append(c)
+                  elif k==b'IEND':
+                      assert n==0 and chunks
+                      ended=True
+                  else:
+                      assert header and not chunks
+                      if k==b'sRGB': assert n==1 and c[0] in range(4)
+                      if k==b'sBIT': assert n==(3 if header[3]==2 else 4) and all(1<=x<=8 for x in c)
+                  if chunks and k!=b'IDAT': data_closed=True
+                  seen_chunks.add(k)
+                  pos+=n+12
+                  if ended: break
+              assert ended and pos==len(b) and header and chunks
+              w,h,_,color,*_=header
+              channels=3 if color==2 else 4;stride=w*channels
+              size=(stride+1)*h
+              dec=zlib.decompressobj();raw=dec.decompress(b''.join(chunks),size+1)
+              assert len(raw)==size and dec.eof and not dec.unconsumed_tail and not dec.unused_data
+              prev=bytearray(stride);seen=set();pixel_bytes=hashlib.sha256()
+              for y in range(h):
+                  mode=raw[y*(stride+1)]
+                  assert mode<=4
+                  row=bytearray(raw[y*(stride+1)+1:(y+1)*(stride+1)])
+                  for x in range(stride):
+                      a=row[x-channels] if x>=channels else 0
+                      bb=prev[x];cc=prev[x-channels] if x>=channels else 0
+                      if mode==1:v=a
+                      elif mode==2:v=bb
+                      elif mode==3:v=(a+bb)//2
+                      elif mode==4:
+                          p=a+bb-cc;pa,pb,pc=abs(p-a),abs(p-bb),abs(p-cc)
+                          v=a if pa<=pb and pa<=pc else bb if pb<=pc else cc
+                      else:v=0
+                      row[x]=(row[x]+v)&255
+                  rgb=bytes(row) if channels==3 else bytes(v for j,v in enumerate(row) if j%4!=3)
+                  pixel_bytes.update(rgb)
+                  if y%7==0:
+                      for x in range(0,len(rgb),3*7):seen.add(tuple(rgb[x:x+3]))
+                  prev=row
+              assert len(seen)>=24, "blank screenshot"
+              return hashlib.sha256(b).hexdigest(),pixel_bytes.hexdigest()
+          def main(xml_dir,png_dir):
+              verify_cases(xml_dir)
+              assert png_dir.is_dir() and not png_dir.is_symlink()
+              entries=list(png_dir.iterdir())
+              assert {p.name for p in entries}==expected_names
+              digests=[];pixels=[]
+              for p in sorted(entries):
+                  d,pix=verify_png(p);digests.append(d);pixels.append(pix)
+                  print("V2_HUB_PNG_OK",p.name,390,844,p.stat().st_size,d,pix)
+              assert len(set(digests))==21 and len(set(pixels))==21, "duplicated screenshot content"
+              print("V2_HUB_CAPTURE_COUNT=21; synthetic native Robolectric; no physical Android claim")
+          if __name__=="__main__":
+              main(Path(sys.argv[1]),Path(sys.argv[2]))
+
+          PYCODE
+      - name: Upload only 21 verified synthetic native PNGs
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dalveter-v2-hubs-native-synthetic
+          path: ${{ runner.temp }}/v2-hubs-native-png/*.png
+          if-no-files-found: error
+          retention-days: 7

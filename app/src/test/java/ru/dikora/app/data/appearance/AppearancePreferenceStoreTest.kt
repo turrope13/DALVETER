@@ -43,6 +43,38 @@ class AppearancePreferenceStoreTest {
         assertEquals("keep", prefs.getString("unrelated", null))
     }
 
+    @Test fun v2StylePersistsInSameKeyOnlyOnExplicitSaveAndKeepsCustomColors() {
+        val prefs = preferences()
+        val old = "4|taiga|#A1B2C3|rounded|clear|80|rounded|compact|#246BD6|reduced|relief"
+        val new = "5|stone-v2|#A1B2C3|rounded|clear|80|rounded|compact|#246BD6|reduced|relief"
+        check(prefs.edit().putString(key, old).putString("unrelated", "keep").commit())
+        var edits = 0
+        val counted = object : SharedPreferences by prefs {
+            override fun edit(): SharedPreferences.Editor {
+                edits++
+                return prefs.edit()
+            }
+        }
+        val store = AppearancePreferenceStore(counted)
+        val oldSettings = store.read()
+        assertEquals("TAIGA", oldSettings.basePalette.name)
+        assertEquals(old, prefs.getString(key, null))
+        assertEquals(0, edits)
+        val newSettings = AppearanceCodec.decode(new)
+        assertEquals("V2_STYLE_PERSISTENCE_REQUIRED", "STONE_V2", newSettings.basePalette.name)
+        assertEquals(newSettings, oldSettings.copy(basePalette = newSettings.basePalette))
+        assertEquals(PreferenceWriteResult.CONFIRMED, store.save(newSettings))
+        assertEquals(1, edits)
+        assertEquals(new, prefs.getString(key, null))
+        assertEquals(newSettings, AppearancePreferenceStore(counted).read())
+        assertEquals(1, edits)
+        assertEquals("keep", prefs.getString("unrelated", null))
+        assertEquals(PreferenceWriteResult.CONFIRMED, store.reset())
+        assertEquals(2, edits)
+        assertEquals("3|neutral|default|outline|off|50|normal|comfortable|inherit|system", prefs.getString(key, null))
+        assertEquals("keep", prefs.getString("unrelated", null))
+    }
+
     @Test fun obsoleteUnshippedVersionKeyIsUntouchedByReadAndExplicitReset() {
         val prefs = preferences()
         val oldKey = "appearance_v1"
