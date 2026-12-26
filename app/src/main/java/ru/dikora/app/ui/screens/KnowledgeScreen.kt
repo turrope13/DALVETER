@@ -5,6 +5,7 @@ import ru.dikora.app.ui.theme.DalveterAssetIcon
 import ru.dikora.app.data.appearance.AppearanceCardShape
 import ru.dikora.app.data.appearance.AppearanceDensity
 import ru.dikora.app.data.appearance.AppearanceGlassMode
+import ru.dikora.app.data.appearance.AppearanceBasePalette
 import ru.dikora.app.ui.theme.DalveterGlassChrome
 import ru.dikora.app.ui.theme.DalveterGlassDepth
 import ru.dikora.app.ui.theme.DalveterGlassFinish
@@ -16,6 +17,11 @@ import ru.dikora.app.ui.theme.DalveterIconKey
 import ru.dikora.app.ui.theme.DalveterStyledIcon
 import ru.dikora.app.ui.theme.DikoraPrimaryButton
 import ru.dikora.app.ui.theme.LocalDalveterAppearanceSettings
+import ru.dikora.app.ui.theme.DalveterSwissTokens
+import ru.dikora.app.ui.theme.DalveterVisualGrammar
+import ru.dikora.app.ui.theme.LocalDalveterVisualGrammar
+import ru.dikora.app.ui.theme.resolveDalveterSwissPresentation
+import ru.dikora.app.ui.theme.dalveterSwissActionShape
 import ru.dikora.app.R
 import ru.dikora.app.ui.theme.DikoraScrimTokens
 import ru.dikora.app.ui.theme.DikoraTokens
@@ -73,7 +79,8 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
-import androidx.compose.material.icons.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.ArrowForward
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Build
 import androidx.compose.material.icons.rounded.CalendarMonth
 import androidx.compose.material.icons.rounded.Explore
@@ -98,6 +105,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
@@ -120,6 +128,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
@@ -727,9 +737,13 @@ fun KnowledgeScreen(
 
     var catalogueOverviewOpen by rememberSaveable { mutableStateOf(false) }
     val rootCatalogue = selectedEntry == null && selectedCollectionId == null && !showArticleResults
+    val swissRoot = if (rootCatalogue && LocalDalveterVisualGrammar.current == DalveterVisualGrammar.SWISS)
+        resolveDalveterSwissPresentation(MaterialTheme.colorScheme, LocalDalveterAppearanceSettings.current) else null
     KnowledgeScreenLayout(
         header = {
-        if (rootCatalogue) {
+        if (swissRoot != null) {
+            KnowledgeSwissHeader(swissRoot, ::navigateBack, onFilters = { searchPanelOpen = !searchPanelOpen })
+        } else if (rootCatalogue) {
             val colors = MaterialTheme.colorScheme
             val premium = isDalveterPremiumAppearance(LocalDalveterAppearanceSettings.current)
             Surface(color = colors.background) {
@@ -775,13 +789,18 @@ fun KnowledgeScreen(
         }
         },
         filters = {
-        if (selectedEntry == null && selectedCollectionId == null && (!rootCatalogue || searchPanelOpen)) {
+        if (selectedEntry == null && selectedCollectionId == null && (!rootCatalogue || searchPanelOpen || swissRoot != null)) {
             OutlinedTextField(
                 value = query,
                 onValueChange = { query = it },
-                modifier = Modifier.fillMaxWidth().padding(horizontal = DikoraTokens.pageGutter, vertical = 5.dp).testTag("knowledge-search-field"),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = if (swissRoot != null) 18.dp else DikoraTokens.pageGutter, vertical = 5.dp).testTag("knowledge-search-field"),
                 singleLine = true,
-                shape = DikoraTokens.controlRadius,
+                shape = if (swissRoot != null) RectangleShape else DikoraTokens.controlRadius,
+                colors = if (swissRoot != null) OutlinedTextFieldDefaults.colors(focusedContainerColor=swissRoot.panel,
+                    unfocusedContainerColor=swissRoot.ink.copy(alpha=0.055f).compositeOver(swissRoot.panel), focusedBorderColor=swissRoot.accentText,
+                    unfocusedBorderColor=swissRoot.hairline, focusedTextColor=swissRoot.ink,
+                    unfocusedTextColor=swissRoot.ink, focusedLabelColor=swissRoot.accentText,
+                    unfocusedLabelColor=swissRoot.ink) else OutlinedTextFieldDefaults.colors(),
                 label = { Text("Поиск по энциклопедии") },
                 placeholder = { Text("Вид, материал, регион или сезон") },
                 leadingIcon = { DalveterStyledIcon(DalveterIconKey.SEARCH, modifier = Modifier.size(24.dp)) },
@@ -793,6 +812,7 @@ fun KnowledgeScreen(
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                 keyboardActions = KeyboardActions(onSearch = { rememberSearch(query) })
             )
+            if (swissRoot == null || searchPanelOpen) {
             searchHistoryError?.let {
                 Text("История поиска недоступна: $it", modifier = Modifier.padding(horizontal = DikoraTokens.pageGutterCompact), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
             }
@@ -908,6 +928,7 @@ fun KnowledgeScreen(
                     Text(if (selectedSection != null) "← Все разделы · Сбросить фильтры" else "Сбросить фильтры")
                 }
             }
+            }
         }
 
         },
@@ -999,12 +1020,12 @@ fun KnowledgeScreen(
             }
             else -> LazyColumn(
                 state = catalogueScroll,
-                modifier = Modifier.weight(1f).padding(horizontal = DikoraTokens.pageGutter).testTag("knowledge-catalogue-list")
+                modifier = Modifier.weight(1f).padding(horizontal = if (swissRoot != null) 18.dp else DikoraTokens.pageGutter).testTag("knowledge-catalogue-list")
             ) {
                 item(key = "catalog-header") {
                     Column {
                 if (showArticleResults || searchPanelOpen) Text("Каталог v$catalogRevision", modifier = Modifier.padding(vertical = 5.dp), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                if (rootCatalogue) {
+                if (rootCatalogue && swissRoot == null) {
                     TextButton(onClick = { catalogueOverviewOpen = !catalogueOverviewOpen }) {
                         Text(if (catalogueOverviewOpen) "Скрыть сведения о каталоге" else "Состояние каталога")
                     }
@@ -1133,7 +1154,13 @@ fun KnowledgeScreen(
                     val normalHomeStyle = resolveDalveterV2Presentation(appearance, colors)
                         ?.let { it.strength > 0f } == true && LocalDensity.current.fontScale < 1.3f &&
                         LocalConfiguration.current.screenWidthDp >= 360
-                    if (normalHomeStyle) {
+                    if (swissRoot != null) {
+                        Text("КАТАЛОГ", modifier = Modifier.padding(vertical = 5.dp).semantics { heading() },
+                            style = MaterialTheme.typography.labelLarge.copy(fontSize=13.sp,lineHeight=18.sp,
+                                letterSpacing=0.8.sp,fontWeight=FontWeight(780)), color=swissRoot.accentText)
+                        Text("${allEntries.count { !it.article.isArchived && it.article.sourceStatus != KnowledgeSourceStatus.WITHDRAWN }} материалов · ${allEntries.count { !it.article.isArchived && it.article.sourceStatus != KnowledgeSourceStatus.WITHDRAWN && it.article.isOfflineAvailable }} офлайн",
+                            modifier=Modifier.testTag("knowledge-catalogue-count"), style=MaterialTheme.typography.bodySmall, color=swissRoot.mutedInk)
+                    } else if (normalHomeStyle) {
                         val catalogueCount = "${allEntries.count { !it.article.isArchived && it.article.sourceStatus != KnowledgeSourceStatus.WITHDRAWN }} материалов · ${allEntries.count { !it.article.isArchived && it.article.sourceStatus != KnowledgeSourceStatus.WITHDRAWN && it.article.isOfflineAvailable }} офлайн"
                         KnowledgeHomeStyleHero(catalogueCount, onIdentifier = { identifierOpen = true })
                     } else {
@@ -1175,11 +1202,13 @@ fun KnowledgeScreen(
                     }
                     Text("Совпадения в каталоге не подтверждают вид или съедобность.", modifier = Modifier.padding(vertical = 6.dp),
                         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Text("Разделы природы", modifier = Modifier.padding(top = 12.dp, bottom = 8.dp).semantics { heading() },
-                        style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                    Text("Подборки могут пересекаться. Каждая статья остаётся одной записью.",
-                        modifier = Modifier.padding(bottom = 8.dp), style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    if (swissRoot == null) {
+                        Text("Разделы природы", modifier = Modifier.padding(top = 12.dp, bottom = 8.dp).semantics { heading() },
+                            style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                        Text("Подборки могут пересекаться. Каждая статья остаётся одной записью.",
+                            modifier = Modifier.padding(bottom = 8.dp), style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
                   }
                 }
                 item(key = "catalog-category-grid") {
@@ -1188,17 +1217,28 @@ fun KnowledgeScreen(
                             knowledgeBrowseScope(allEntries, section.categories).size
                         }
                     }
-                    val preferred = listOf(KnowledgeBrowseSection.FISHES, KnowledgeBrowseSection.MAMMALS,
+                    val preferred = if (swissRoot != null) listOf(KnowledgeBrowseSection.PLANTS_FUNGI, KnowledgeBrowseSection.FUNGI,
+                        KnowledgeBrowseSection.FISHES, KnowledgeBrowseSection.MAMMALS, KnowledgeBrowseSection.BIRDS, KnowledgeBrowseSection.METHODS)
+                    else listOf(KnowledgeBrowseSection.FISHES, KnowledgeBrowseSection.MAMMALS,
                         KnowledgeBrowseSection.BIRDS, KnowledgeBrowseSection.FUNGI,
                         KnowledgeBrowseSection.PLANTS_FUNGI, KnowledgeBrowseSection.METHODS)
                     val remaining = KnowledgeBrowseSection.entries.filterNot { it in preferred || it == KnowledgeBrowseSection.SEASONAL }
                     var expanded by rememberSaveable { mutableStateOf(false) }
+                    if (swissRoot != null) {
+                        Column(Modifier.fillMaxWidth().testTag("knowledge-swiss-categories")) {
+                            (preferred + (if (expanded) remaining else emptyList()) + listOf(KnowledgeBrowseSection.SEASONAL)).forEach { section ->
+                                KnowledgeSwissCategoryRow(section, counts.getValue(section), swissRoot, onOpen={ selectedSection = section })
+                            }
+                            TextButton(onClick = { expanded = !expanded }, modifier = Modifier.fillMaxWidth().heightIn(min=48.dp),shape=RectangleShape) {
+                                Text(if (expanded) "Свернуть дополнительные разделы" else "Все разделы · ${KnowledgeBrowseSection.entries.size}", color=swissRoot.accentText)
+                            }
+                        }
+                    } else BoxWithConstraints(Modifier.fillMaxWidth()) {
                     val covers = remember(allEntries) {
                         KnowledgeBrowseSection.entries.associateWith { section ->
                             knowledgeBrowseScope(allEntries, section.categories).firstOrNull { !it.article.imageAssetPath.isNullOrBlank() }?.article
                         }
                     }
-                    BoxWithConstraints(Modifier.fillMaxWidth()) {
                         val columns = ru.dikora.app.ui.theme.dikoraGridColumns(maxWidth.value, LocalDensity.current.fontScale, 2)
                         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             (preferred + if (expanded) remaining else emptyList()).chunked(columns).forEach { group ->
@@ -1218,6 +1258,24 @@ fun KnowledgeScreen(
                             TextButton(onClick = { expanded = !expanded }, modifier = Modifier.fillMaxWidth()) {
                                 Text(if (expanded) "Свернуть дополнительные разделы" else "Все разделы · ${KnowledgeBrowseSection.entries.size}")
                             }
+                        }
+                    }
+                }
+                if (swissRoot != null) item(key="catalog-swiss-support") {
+                    Column(Modifier.fillMaxWidth(), verticalArrangement=Arrangement.spacedBy(6.dp)) {
+                        Text("Подборки могут пересекаться. Каждая статья остаётся одной записью.", style=MaterialTheme.typography.bodySmall,color=swissRoot.mutedInk)
+                        TextButton(onClick={catalogueOverviewOpen=!catalogueOverviewOpen},modifier=Modifier.fillMaxWidth().heightIn(min=48.dp),shape=RectangleShape) {
+                            Text(if(catalogueOverviewOpen) "Скрыть сведения о каталоге" else "Состояние каталога",color=swissRoot.accentText)
+                        }
+                        if(catalogueOverviewOpen) KnowledgeCatalogueOverviewPanel(allEntries)
+                        Text("Статус проверки указан в каждой статье.",style=MaterialTheme.typography.bodySmall,color=swissRoot.mutedInk)
+                        Text("Совпадения в каталоге не подтверждают вид или съедобность.",style=MaterialTheme.typography.bodySmall,color=swissRoot.mutedInk)
+                        Button(onClick={identifierOpen=true},modifier=Modifier.fillMaxWidth().heightIn(min=53.dp).testTag("knowledge-catalogue-identifier"),
+                            shape=dalveterSwissActionShape((LocalConfiguration.current.screenWidthDp-36).toFloat(),LocalDensity.current.fontScale),
+                            colors=ButtonDefaults.buttonColors(containerColor=swissRoot.actionFill,contentColor=swissRoot.actionInk),
+                            contentPadding=PaddingValues(start=15.dp,end=27.dp,top=10.dp,bottom=10.dp)) {
+                            Text("Определитель по признакам",modifier=Modifier.weight(1f),style=MaterialTheme.typography.titleMedium)
+                            Icon(Icons.AutoMirrored.Rounded.ArrowForward,contentDescription=null,modifier=Modifier.size(24.dp))
                         }
                     }
                 }
@@ -1434,6 +1492,66 @@ fun KnowledgeScreen(
             dismissButton = { TextButton(onClick = { deleteCollectionTarget = null }, enabled = !collectionMutationInProgress) { Text("Отмена") } }
         )
     }
+    }
+}
+
+/** Explicit Swiss root title and functional original back/filter targets. */
+@Composable
+private fun KnowledgeSwissHeader(swiss: DalveterSwissTokens,onBack:()->Unit,onFilters:()->Unit) {
+    val font=LocalDensity.current.fontScale
+    Column(Modifier.fillMaxWidth().background(swiss.canvas).padding(horizontal=18.dp),verticalArrangement=Arrangement.spacedBy(4.dp)) {
+        Box(Modifier.fillMaxWidth().height(1.dp).background(swiss.hairline))
+        Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text("Энциклопедия",modifier=Modifier.semantics{heading()},style=MaterialTheme.typography.titleLarge.copy(
+                    fontSize=if(font>=1.3f)22.sp else 31.sp,lineHeight=if(font>=1.3f)28.sp else 36.sp,
+                    letterSpacing=if(font>=1.3f)0.sp else (-1.2).sp,fontWeight=FontWeight(780)),color=swiss.ink)
+                Text("Наблюдай и узнавай природу",style=MaterialTheme.typography.bodyMedium.copy(fontSize=12.sp,lineHeight=16.sp),color=swiss.mutedInk)
+            }
+            IconButton(onClick=onFilters,modifier=Modifier.size(48.dp).testTag("knowledge-catalogue-search")) {
+                Icon(Icons.Rounded.Search,contentDescription="Поиск и фильтры",tint=swiss.iconInk)
+            }
+            IconButton(onClick=onBack,modifier=Modifier.size(48.dp).testTag("knowledge-catalogue-back")) {
+                Icon(Icons.AutoMirrored.Rounded.ArrowBack,contentDescription="Назад",tint=swiss.iconInk)
+            }
+        }
+    }
+}
+
+/** These are landscape illustrations of a category, not an article, species ID, or location claim.
+ * Actual species photographs and attribution are left to the existing article results/reader. */
+@Composable
+private fun KnowledgeSwissCategoryRow(section:KnowledgeBrowseSection,count:Int,swiss:DalveterSwissTokens,onOpen:()->Unit) {
+    val config=LocalConfiguration.current;val font=LocalDensity.current.fontScale
+    val appearance=LocalDalveterAppearanceSettings.current
+    val canonical=appearance.basePalette==AppearanceBasePalette.SWISS
+    val showArt=(canonical || (appearance.glassMode!=AppearanceGlassMode.OFF&&appearance.glassIntensity>0)) &&
+        config.screenWidthDp>=360 && config.screenHeightDp>=640 && font.isFinite() && font>0f && font<=1.15f
+    val path=if(!showArt)null else when(section){
+        KnowledgeBrowseSection.PLANTS_FUNGI -> "images/dalveter/themes-v2/taiga.webp"
+        KnowledgeBrowseSection.FUNGI -> "images/dalveter/themes-v2/wood.webp"
+        KnowledgeBrowseSection.FISHES -> "images/dalveter/themes-v2/lake.webp"
+        KnowledgeBrowseSection.MAMMALS -> "images/dalveter/swiss/community/forest.webp"
+        else -> null
+    }
+    val caption=if(section==KnowledgeBrowseSection.MAMMALS) "Иллюстрация · CC0" else "Иллюстрация DALVETER"
+    val tag="knowledge-swiss-section-${section.name}"
+    Column(Modifier.fillMaxWidth().heightIn(min=48.dp).background(swiss.panel).testTag(tag)
+        .clickable(role=Role.Button,onClick=onOpen)) {
+        Box(Modifier.fillMaxWidth().height(1.dp).background(swiss.hairline))
+        Row(Modifier.fillMaxWidth().heightIn(min=if(path!=null)124.dp else 66.dp).padding(vertical=10.dp),
+            verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(16.dp)) {
+            if(path!=null) DikoraAssetImage(path,null,Modifier.size(118.dp,104.dp).testTag("$tag-illustration"),
+                shape=RectangleShape,maxEdge=384)
+            Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(3.dp)) {
+                DalveterAssetIcon(categoryResource(section.categories.first()),contentDescription=null,modifier=Modifier.size(24.dp),tint=swiss.iconInk)
+                Text(section.title,style=MaterialTheme.typography.titleMedium.copy(fontSize=21.sp,lineHeight=26.sp,fontWeight=FontWeight(750)),color=swiss.ink)
+                Text(section.description,style=MaterialTheme.typography.bodySmall.copy(fontSize=12.sp,lineHeight=16.sp),color=swiss.mutedInk)
+                Text("$count материалов",style=MaterialTheme.typography.labelSmall,color=swiss.mutedInk)
+                if(path!=null)Text(caption,style=MaterialTheme.typography.labelSmall,color=swiss.mutedInk)
+            }
+            Icon(Icons.AutoMirrored.Rounded.ArrowForward,contentDescription=null,tint=swiss.accentText,modifier=Modifier.size(23.dp))
+        }
     }
 }
 
