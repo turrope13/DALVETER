@@ -10,10 +10,12 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.room.Room
 import java.io.File
 import java.nio.file.Files
@@ -245,6 +247,28 @@ class DalveterAiInitialPremiumCaptureTest {
                 assertFalse(db.isOpen)
                 assertPrivateDocumentsAbsent(context)
             }
+            val privacyLabel = "Личные данные выключены · доступен справочник"
+            val privacyNode = compose.onNode(
+                hasText(privacyLabel) and SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult),
+                useUnmergedTree = true
+            ).assertIsDisplayed()
+            val privacyLayouts = mutableListOf<TextLayoutResult>()
+            privacyNode.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { assertTrue(it(privacyLayouts)) }
+            val privacyLayout = privacyLayouts.single()
+            assertEquals(privacyLabel, privacyLayout.layoutInput.text.text)
+            assertTrue("Privacy status has real text lines", privacyLayout.lineCount > 0)
+            assertFalse("Privacy status must not be ellipsized", (0 until privacyLayout.lineCount).any(privacyLayout::isLineEllipsized))
+            assertFalse(privacyLayout.didOverflowHeight || privacyLayout.multiParagraph.didExceedMaxLines)
+            assertEquals(privacyLabel.length, privacyLayout.getLineEnd(privacyLayout.lineCount - 1, visibleEnd = true))
+            assertTrue(privacyLayout.multiParagraph.width <= privacyLayout.layoutInput.constraints.maxWidth)
+            val visiblePrivacy = privacyNode.getBoundsInRoot()
+            val fullPrivacy = privacyNode.getUnclippedBoundsInRoot()
+            assertEquals("Privacy status width must be fully visible",
+                (fullPrivacy.right - fullPrivacy.left).value,
+                (visiblePrivacy.right - visiblePrivacy.left).value, 1f)
+            assertEquals("Privacy status height must be fully visible",
+                (fullPrivacy.bottom - fullPrivacy.top).value,
+                (visiblePrivacy.bottom - visiblePrivacy.top).value, 1f)
             capture("redesign-premium-ai-initial-component-$suffix")
         } finally {
             db.close()
