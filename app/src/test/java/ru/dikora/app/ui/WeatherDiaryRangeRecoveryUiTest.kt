@@ -3,6 +3,14 @@ package ru.dikora.app.ui
 import android.app.DatePickerDialog
 import android.content.Context
 import android.content.DialogInterface
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import androidx.activity.ComponentActivity
+import androidx.compose.ui.geometry.Rect
+import kotlin.math.abs
+import kotlin.math.ceil
+import kotlin.math.floor
+import kotlin.math.roundToInt
 import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
@@ -12,7 +20,7 @@ import androidx.compose.ui.unit.dp
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import androidx.compose.ui.test.*
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.test.core.app.ApplicationProvider
 import org.junit.Rule
 import org.junit.Test
@@ -31,7 +39,7 @@ import java.time.ZoneId
 @Config(sdk = [34])
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class WeatherDiaryRangeRecoveryUiTest {
-    @get:Rule val compose = createComposeRule()
+    @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
 
     @Test fun invertedDatesExplainNoResultAndSwapPreservesOtherFilters() {
         val context = ApplicationProvider.getApplicationContext<Context>()
@@ -158,14 +166,62 @@ class WeatherDiaryRangeRecoveryUiTest {
             assertEquals(fontScale, layout.layoutInput.density.fontScale, 0f)
             diagnoseLabel(phase, side, layout, label,
                 buttonBounds, textBounds, button.getBoundsInRoot(), textNode.getBoundsInRoot())
-            assertTrue("WEATHER_DATE_LABEL_NOT_CLIPPED", !layout.didOverflowWidth && !layout.didOverflowHeight &&
+            // The prior diagnostic proves a reconstructed centered paragraph, not
+            // that ink is visible. Require exact signature before adjusting coordinates.
+            // Every label must pass both geometry and actual native decor pixel proof.
+            assertEquals(label, layout.layoutInput.text.text)
+            assertTrue("WEATHER_DATE_LABEL_NOT_CLIPPED", !layout.didOverflowHeight &&
                 layout.lineCount > 0 && (0 until layout.lineCount).none(layout::isLineEllipsized))
             assertEquals(label.length, layout.getLineEnd(layout.lineCount-1, visibleEnd = true))
-            // Prove actual centered lines rather than inspecting TextAlign metadata.
+            val sizeWidth = layout.size.width.toFloat()
+            val sizeHeight = layout.size.height.toFloat()
+            val paragraphWidth = layout.multiParagraph.width
+            val paragraphHeight = layout.multiParagraph.height
+            val constraints = layout.layoutInput.constraints
+            assertTrue("WEATHER_DATE_LAYOUT_FINITE_POSITIVE", listOf(sizeWidth, sizeHeight,
+                paragraphWidth, paragraphHeight).all { it.isFinite() && it > 0f })
+            val reconstructed = layout.didOverflowWidth
+            val offset = if (reconstructed) {
+                assertTrue("WEATHER_DATE_RECONSTRUCTION_SIGNATURE",
+                    layout.lineCount == 1 && constraints.hasBoundedWidth &&
+                        paragraphWidth > sizeWidth && abs(paragraphWidth - constraints.maxWidth.toFloat()) <= 1f &&
+                        abs(paragraphHeight - sizeHeight) <= 1f &&
+                        layout.layoutInput.style.textAlign == androidx.compose.ui.text.style.TextAlign.Center)
+                (paragraphWidth - sizeWidth) / 2f
+            } else 0f
+            fun contained(box: Rect): Boolean = listOf(box.left, box.top, box.right, box.bottom).all { it.isFinite() } &&
+                box.left >= -1f && box.top >= -1f && box.right <= sizeWidth + 1f && box.bottom <= sizeHeight + 1f &&
+                box.right >= box.left && box.bottom >= box.top
+            // Original paragraph-space center check stays; additionally validate
+            // actual local size and midpoint after the precisely evidenced shift.
             for (line in 0 until layout.lineCount) {
-                val lineCenter = (layout.getLineLeft(line) + layout.getLineRight(line)) / 2f
-                assertEquals("WEATHER_DATE_LABEL_LINE_CENTER", layout.multiParagraph.width / 2f, lineCenter, 1.5f)
+                val left = layout.getLineLeft(line); val right = layout.getLineRight(line)
+                val top = layout.getLineTop(line); val bottom = layout.getLineBottom(line)
+                val lineCenter = (left + right) / 2f
+                assertEquals("WEATHER_DATE_LABEL_LINE_CENTER", paragraphWidth / 2f, lineCenter, 1.5f)
+                val local = Rect(left-offset, top, right-offset, bottom)
+                assertTrue("WEATHER_DATE_ACTUAL_LINE_CONTAINMENT", contained(local) && local.width > 0f && local.height > 0f)
+                assertEquals("WEATHER_DATE_ACTUAL_LINE_CENTER", sizeWidth / 2f, (local.left+local.right)/2f, 1.5f)
             }
+            val glyphs = label.indices.filterNot { label[it].isWhitespace() }.map { charIndex ->
+                val box = layout.getBoundingBox(charIndex)
+                Rect(box.left-offset,box.top,box.right-offset,box.bottom)
+            }
+            assertTrue("WEATHER_DATE_ACTUAL_GLYPH_CONTAINMENT", glyphs.isNotEmpty() &&
+                glyphs.all { contained(it) && it.width > 0f && it.height > 0f })
+            assertFullyVisible(buttonBounds, button.getBoundsInRoot())
+            assertFullyVisible(textBounds, textNode.getBoundsInRoot())
+            assertTrue("WEATHER_DATE_LABEL_INSIDE_BUTTON", textBounds.left >= buttonBounds.left &&
+                textBounds.top >= buttonBounds.top && textBounds.right <= buttonBounds.right && textBounds.bottom <= buttonBounds.bottom)
+            val density = layout.layoutInput.density.density
+            assertEquals(sizeWidth, (textBounds.right-textBounds.left).value*density, 1f)
+            assertEquals(sizeHeight, (textBounds.bottom-textBounds.top).value*density, 1f)
+            assertEquals("WEATHER_DATE_LABEL_VERTICAL_CENTER", (buttonBounds.top.value+buttonBounds.bottom.value)/2f,
+                (textBounds.top.value+textBounds.bottom.value)/2f, 1.5f)
+            val minInk = assertNativeGlyphInk(textNode, layout, glyphs)
+            println("WEATHER_DATE_NATIVE_LABEL_OK phase=$phase side=$side font=$fontScale reconstructed=$reconstructed " +
+                "glyphs=${glyphs.size} minInk=$minInk offset=$offset")
+
         }
     }
 
@@ -214,6 +270,93 @@ class WeatherDiaryRangeRecoveryUiTest {
         }
         println("WEATHER_DATE_LABEL_DIAG_SUMMARY $prefix lineFit=$lineFit glyphFit=$glyphFit glyphCount=${glyphs.size} " +
             "paragraphEqualsMax=${kotlin.math.abs(layout.multiParagraph.width - constraints.maxWidth.toFloat()) <= 1f}")
+    }
+
+    private class NativeGlyphCrop(val width: Int, val height: Int, private val pixels: IntArray) {
+        operator fun get(x: Int, y: Int): Int = pixels[y * width + x]
+    }
+
+    /** Draw the actual laid-out Activity decor hierarchy under native Robolectric graphics,
+     * as the existing HomeDashboardChromeUiTest does. Crop from real window coordinates,
+     * not a reconstructed text canvas or synthetic screenshot. No PixelCopy callback wait.
+     * Any missing/clipped/out-of-frame geometry fails closed before pixel verification. */
+    private fun actualNativeGlyphCrop(node: SemanticsNodeInteraction, result: TextLayoutResult): NativeGlyphCrop {
+        compose.waitForIdle()
+        val bounds = node.fetchSemanticsNode().boundsInWindow
+        val width = result.size.width
+        val height = result.size.height
+        assertTrue("Native crop requires finite positive bounds",
+            listOf(bounds.left, bounds.top, bounds.right, bounds.bottom).all { it.isFinite() } &&
+                width > 0 && height > 0 && bounds.width > 0f && bounds.height > 0f)
+        assertEquals("Native bounds width must match measured text", width.toFloat(), bounds.width, 1f)
+        assertEquals("Native bounds height must match measured text", height.toFloat(), bounds.height, 1f)
+        return compose.runOnIdle {
+            val view = compose.activity.window.decorView
+            assertTrue("Actual Activity decor must be attached and laid out", view.isAttachedToWindow && view.isLaidOut)
+            assertTrue("Actual Activity decor must have bounded dimensions", view.width in 1..1600 && view.height in 1..1600)
+            assertEquals("Measured text and actual decor must share density",
+                result.layoutInput.density.density, view.resources.displayMetrics.density, 0.001f)
+            assertEquals("Native fixture must have mdpi", 160, view.resources.displayMetrics.densityDpi)
+            val origin = IntArray(2)
+            view.getLocationInWindow(origin)
+            val left = (bounds.left - origin[0]).roundToInt()
+            val top = (bounds.top - origin[1]).roundToInt()
+            assertTrue("Actual text crop must lie wholly inside real decor",
+                left >= 0 && top >= 0 && left + width <= view.width && top + height <= view.height)
+            val frame = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
+            try {
+                view.draw(Canvas(frame))
+                val pixels = IntArray(width * height)
+                frame.getPixels(pixels, 0, width, left, top, width, height)
+                assertTrue("Actual native crop must be opaque and nonblank",
+                    pixels.all { android.graphics.Color.alpha(it) == 255 } && pixels.toSet().size >= 2)
+                NativeGlyphCrop(width, height, pixels)
+            } finally {
+                frame.recycle()
+            }
+        }
+    }
+
+    private fun assertFullyVisible(full: androidx.compose.ui.unit.DpRect, visible: androidx.compose.ui.unit.DpRect) {
+        assertTrue("WEATHER_DATE_FULL_BOUNDS_FINITE", listOf(full.left.value, full.top.value, full.right.value, full.bottom.value,
+            visible.left.value, visible.top.value, visible.right.value, visible.bottom.value).all { it.isFinite() })
+        assertEquals("WEATHER_DATE_CLIPPED_LEFT", full.left.value, visible.left.value, 1f)
+        assertEquals("WEATHER_DATE_CLIPPED_TOP", full.top.value, visible.top.value, 1f)
+        assertEquals("WEATHER_DATE_CLIPPED_RIGHT", full.right.value, visible.right.value, 1f)
+        assertEquals("WEATHER_DATE_CLIPPED_BOTTOM", full.bottom.value, visible.bottom.value, 1f)
+    }
+
+    private fun assertNativeGlyphInk(node: SemanticsNodeInteraction, result: TextLayoutResult, glyphs: List<Rect>): Int {
+        val rendered = actualNativeGlyphCrop(node, result)
+        assertEquals(result.size.width, rendered.width)
+        assertEquals(result.size.height, rendered.height)
+        val histogram = mutableMapOf<Int, Int>()
+        for (y in 0 until rendered.height) for (x in 0 until rendered.width) {
+            val color = rendered[x,y]
+            histogram[color] = (histogram[color] ?: 0) + 1
+        }
+        val background = histogram.maxByOrNull { it.value } ?: error("WEATHER_DATE_NATIVE_EMPTY_CROP")
+        val area = rendered.width * rendered.height
+        assertTrue("WEATHER_DATE_NATIVE_BACKGROUND", background.value * 2 > area)
+        assertEquals(255, android.graphics.Color.alpha(background.key))
+        fun distance(color: Int): Int = abs(android.graphics.Color.red(color) - android.graphics.Color.red(background.key)) +
+            abs(android.graphics.Color.green(color) - android.graphics.Color.green(background.key)) +
+            abs(android.graphics.Color.blue(color) - android.graphics.Color.blue(background.key))
+        var minInk = Int.MAX_VALUE
+        for ((ordinal, box) in glyphs.withIndex()) {
+            val left = floor(box.left).toInt().coerceIn(0, rendered.width)
+            val right = ceil(box.right).toInt().coerceIn(0, rendered.width)
+            val top = floor(box.top).toInt().coerceIn(0, rendered.height)
+            val bottom = ceil(box.bottom).toInt().coerceIn(0, rendered.height)
+            assertTrue("WEATHER_DATE_NATIVE_CELL_AREA ordinal=$ordinal", right > left && bottom > top)
+            var ink = 0
+            for (y in top until bottom) for (x in left until right) {
+                if (distance(rendered[x,y]) >= 48) ink++
+            }
+            assertTrue("WEATHER_DATE_NATIVE_CELL_INK ordinal=$ordinal count=$ink", ink >= 2)
+            minInk = minOf(minInk, ink)
+        }
+        return minInk
     }
 
     private fun pick(label: String, day: Int) {
