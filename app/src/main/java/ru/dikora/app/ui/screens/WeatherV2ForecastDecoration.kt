@@ -71,7 +71,7 @@ internal fun WeatherV2ForecastDecoration() {
                 DalveterV2DecorativeMotif(Modifier.fillMaxWidth().height(22.dp)
                     .testTag("dv_weather_v2_forecast_motif"), appearance, colors)
             }
-            Text("Иллюстрация · не прогноз", modifier = Modifier.fillMaxWidth().padding(horizontal = if (swiss != null) 18.dp else 0.dp, bottom = if (swiss != null) 8.dp else 4.dp),
+            Text("Иллюстрация · не прогноз", modifier = Modifier.fillMaxWidth().padding(start = if (swiss != null) 18.dp else 0.dp, end = if (swiss != null) 18.dp else 0.dp, bottom = if (swiss != null) 8.dp else 4.dp),
                 style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Medium,
                 color = swiss?.mutedInk ?: colors.onSurfaceVariant, textAlign = TextAlign.Center)
         }
