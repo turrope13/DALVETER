@@ -201,13 +201,15 @@ private fun DalveterHubScreenLayout(
                 fontScale >= 1.3f || maxWidth.value < 300f -> MaterialTheme.typography.titleLarge
                 else -> MaterialTheme.typography.headlineSmall
             }
+            // Capture the BoxWithConstraints receiver before entering ColumnScope.
+            val headerWideEnough = maxWidth.value >= 340f
             Column(
                 modifier = Modifier.fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(sectionGap),
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(DikoraTokens.spaceTight)) {
                     val showHeaderArt = v2Header != null && v2Tokens != null && v2Tokens.strength > 0f &&
-                        fontScale.isFinite() && fontScale > 0f && fontScale < 1.3f && maxWidth.value >= 340f
+                        fontScale.isFinite() && fontScale > 0f && fontScale < 1.3f && headerWideEnough
                     if (showHeaderArt) {
                         // Only the title row reserves a tiny illustrated edge. The explanatory
                         // text keeps its original full width; large text never loses width.
