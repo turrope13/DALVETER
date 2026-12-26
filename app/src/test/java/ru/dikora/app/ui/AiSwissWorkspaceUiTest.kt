@@ -267,22 +267,36 @@ class AiSwissWorkspaceUiTest {
                 if(legacy)compose.onNodeWithTag("ai-swiss-workspace",useUnmergedTree=true).assertDoesNotExist()
                 println("AI_SWISS_CONTROL_PASS scope=$scope");return
             }
+            println("AI_SWISS_DIAG_STAGE scope=$scope stage=start")
             val row=reveal(hasTestTag("dv_ai_history"));val bounds=row.getUnclippedBoundsInRoot()
             val geometry=abs((bounds.right-bounds.left).value-354f)<=1f&&(bounds.bottom-bounds.top).value>=64f
-            val paint=samplePanel(row).all{distance(it,swiss.panel.toArgb())<=6&&dalveterSwissContrast(swiss.ink,Color(it))>=4.5f}
+            println("AI_SWISS_DIAG_ROW scope=$scope width_mdp=${diagnosticMilli((bounds.right-bounds.left).value)} height_mdp=${diagnosticMilli((bounds.bottom-bounds.top).value)} geometry=$geometry")
+            val samples=samplePanel(row,scope)
+            val paint=samples.all{distance(it,swiss.panel.toArgb())<=6&&dalveterSwissContrast(swiss.ink,Color(it))>=4.5f}
+            println("AI_SWISS_DIAG_PAINT scope=$scope panel=${diagnosticColor(swiss.panel.toArgb())} ink=${diagnosticColor(swiss.ink.toArgb())} p0=${diagnosticColor(samples[0])} p1=${diagnosticColor(samples[1])} d0=${distance(samples[0],swiss.panel.toArgb())} d1=${distance(samples[1],swiss.panel.toArgb())} c0_milli=${diagnosticMilli(dalveterSwissContrast(swiss.ink,Color(samples[0])))} c1_milli=${diagnosticMilli(dalveterSwissContrast(swiss.ink,Color(samples[1])))} paint=$paint")
             val heading=compose.onNode(hasText("ИИ-помощник") and SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult),useUnmergedTree=true)
             val title=mutableListOf<TextLayoutResult>();heading.performSemanticsAction(SemanticsActions.GetTextLayoutResult){assertTrue(it(title))}
-            val t=title.single();val typography=t.layoutInput.style.fontSize==31.sp&&t.layoutInput.style.fontWeight==FontWeight(780)&&
+            println("AI_SWISS_DIAG_TITLE_COUNT scope=$scope count=${title.size}")
+            val t=title.single()
+            println("AI_SWISS_DIAG_TEXT scope=$scope size_msp=${diagnosticMilli(t.layoutInput.style.fontSize.value)} weight=${t.layoutInput.style.fontWeight?.weight?:-1} overflow_h=${t.didOverflowHeight} overflow_w=${t.didOverflowWidth} lines=${t.lineCount} visible_end=${if(t.lineCount>0)t.getLineEnd(t.lineCount-1,visibleEnd=true) else -1} expected_end=${"ИИ-помощник".length}")
+            val typography=t.layoutInput.style.fontSize==31.sp&&t.layoutInput.style.fontWeight==FontWeight(780)&&
                 !t.didOverflowHeight&&!t.didOverflowWidth&&t.getLineEnd(t.lineCount-1,visibleEnd=true)=="ИИ-помощник".length
+            println("AI_SWISS_DIAG_RESULT scope=$scope geometry=$geometry paint=$paint typography=$typography")
             assertTrue("AI_SWISS_REQUIRED scope=$scope geometry=$geometry paint=$paint typography=$typography",geometry&&paint&&typography)
+            println("AI_SWISS_DIAG_STAGE scope=$scope stage=design_ok")
             compose.onNodeWithTag("ai-swiss-workspace",useUnmergedTree=true).assertExists()
+            println("AI_SWISS_DIAG_STAGE scope=$scope stage=workspace_ok")
             // The recognition row opens the actual read-only existing evidence dialog, never photo selection or inference.
             reveal(hasTestTag("dv_ai_vision_status")).assertTextContains("Статус функции · фото пока недоступно").assertHasClickAction().performClick()
+            println("AI_SWISS_DIAG_STAGE scope=$scope stage=vision_tap")
             await(hasText("AI Vision · Техническая оценка") and hasAnyAncestor(isDialog()))
+            println("AI_SWISS_DIAG_STAGE scope=$scope stage=vision_dialog")
             compose.onNodeWithText("Текущий статус: Текстовая модель Qwen2.5-0.5B не содержит весов",substring=true).assertExists()
+            println("AI_SWISS_DIAG_STAGE scope=$scope stage=vision_content")
             compose.onNodeWithText("Понятно").performClick()
             println("AI_SWISS_VISION_STATUS_OK scope=$scope")
-            proofPhoto(context)
+            println("AI_SWISS_DIAG_STAGE scope=$scope stage=photo_start")
+            proofPhoto(context,scope)
             println("AI_SWISS_NATIVE_PASS scope=$scope")
         }finally{
             assertEquals(0,writes.get());assertEquals(0,privateKnowledgeAccess.get());assertEquals(0,callbacks.get());assertEquals(0,mediaAccess.get())
@@ -317,17 +331,23 @@ class AiSwissWorkspaceUiTest {
         if(compose.onAllNodes(matcher and hasAnyAncestor(hasScrollAction()),useUnmergedTree=unmerged).fetchSemanticsNodes().size==1)node.performScrollTo()
         return node.assertIsDisplayed()
     }
-    private fun samplePanel(node:SemanticsNodeInteraction):List<Int>{
+    /** Bound measurements to known synthetic UI values; no capture file, texts or model data. */
+    private fun diagnosticMilli(value:Float):Int = if(value.isFinite() && value in -100000f..100000f) (value*1000f).roundToInt() else -100000001
+    private fun diagnosticColor(value:Int):String = value.toUInt().toString(16).padStart(8,'0')
+    private fun samplePanel(node:SemanticsNodeInteraction,scope:String):List<Int>{
         val b=node.fetchSemanticsNode().boundsInWindow
         return compose.runOnIdle{
             val view=compose.activity.window.decorView;val origin=IntArray(2);view.getLocationInWindow(origin)
             val frame=Bitmap.createBitmap(view.width,view.height,Bitmap.Config.ARGB_8888)
-            try{view.draw(Canvas(frame));listOf(.17f,.82f).map{f->
-                val x=(b.right-origin[0]-3f).roundToInt();val y=(b.top-origin[1]+b.height*f).roundToInt()
-                assertTrue(x in 0 until frame.width&&y in 0 until frame.height);frame.getPixel(x,y)}}finally{frame.recycle()}
+            try{view.draw(Canvas(frame));
+                println("AI_SWISS_DIAG_FRAME scope=$scope frame_w=${frame.width} frame_h=${frame.height} origin_x=${origin[0]} origin_y=${origin[1]} left_mpx=${diagnosticMilli(b.left)} top_mpx=${diagnosticMilli(b.top)} right_mpx=${diagnosticMilli(b.right)} bottom_mpx=${diagnosticMilli(b.bottom)}")
+                listOf(.17f,.82f).mapIndexed{index,f->
+                    val x=(b.right-origin[0]-3f).roundToInt();val y=(b.top-origin[1]+b.height*f).roundToInt()
+                    println("AI_SWISS_DIAG_COORD scope=$scope sample=$index x=$x y=$y valid=${x in 0 until frame.width&&y in 0 until frame.height}")
+                    assertTrue(x in 0 until frame.width&&y in 0 until frame.height);frame.getPixel(x,y)}}finally{frame.recycle()}
         }
     }
-    private fun proofPhoto(context:Context){
+    private fun proofPhoto(context:Context,scope:String){
         val path="images/dalveter/themes-v2/taiga.webp";val key=DikoraAssetBitmapCache.key(path,384)
         val hash=MessageDigest.getInstance("SHA-256").digest(context.assets.open(path).use{it.readBytes()}).joinToString(""){"%02x".format(it)}
         assertEquals("6fd18749cdd1153ca7a4ed63e51b6602bcacd222db904a4e9f22c90b39beac17",hash)
@@ -347,7 +367,8 @@ class AiSwissWorkspaceUiTest {
                     val delta=(-2..2).minOf{ox->(-2..2).minOf{oy->distance(frame.getPixel(dx,dy),
                         source.getPixel((sx+ox).coerceIn(0,source.width-1),(sy+oy).coerceIn(0,source.height-1)))}}
                     if(delta<=55)matching++;total++
-                };assertTrue("Actual original decorative photo crop",matching*4>=total*3)
+                };println("AI_SWISS_DIAG_PHOTO scope=$scope matches=$matching total=$total source_w=${source.width} source_h=${source.height}")
+                assertTrue("Actual original decorative photo crop",matching*4>=total*3)
             }finally{frame.recycle()}
         }
         println("AI_SWISS_CANONICAL_PHOTO_OK")
