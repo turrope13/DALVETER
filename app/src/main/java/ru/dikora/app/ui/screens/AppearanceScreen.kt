@@ -1,6 +1,16 @@
 package ru.dikora.app.ui.screens
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.material.icons.automirrored.rounded.ArrowForward
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.ui.graphics.RectangleShape
+import ru.dikora.app.ui.theme.DalveterSwissTokens
+import ru.dikora.app.ui.theme.DalveterVisualGrammar
+import ru.dikora.app.ui.theme.LocalDalveterVisualGrammar
+import ru.dikora.app.ui.theme.resolveDalveterSwissPresentation
+import ru.dikora.app.ui.theme.dalveterSwissActionShape
+import ru.dikora.app.ui.theme.DikoraAssetImage
+import ru.dikora.app.ui.theme.dalveterV2ThemeArtworkPath
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -269,6 +279,8 @@ internal fun AppearanceScreen(
         previewScheme(AppearanceSettings(basePalette = selectedBase), true).primary
     }
     val colors = MaterialTheme.colorScheme
+    val swiss = LocalDalveterVisualGrammar.current == DalveterVisualGrammar.SWISS
+    val swissTokens = if (swiss) resolveDalveterSwissPresentation(colors,current) else null
     val formScroll = rememberScrollState()
     val jumpScope = rememberCoroutineScope()
     val focusManager = LocalFocusManager.current
@@ -289,9 +301,9 @@ internal fun AppearanceScreen(
                     modifier = Modifier.size(DikoraTokens.touchTarget).dvTestTag("appearance-back")) {
                     Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Назад")
                 }
-                Text("Оформление", modifier = Modifier.weight(1f).semantics { heading() },
-                    style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold,
-                    color = colors.onBackground)
+                Text(if(swiss) "Внешний вид" else "Оформление", modifier = Modifier.weight(1f).semantics { heading() },
+                    style = if(swiss) MaterialTheme.typography.headlineLarge.copy(fontSize=31.sp,letterSpacing=(-1.2).sp) else MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.Bold, color = swissTokens?.ink ?: colors.onBackground)
             }
             Text("Настройте цвета, значки и декоративные эффекты поддерживаемых разделов. Предпросмотр не изменяет карту, личные данные или настройки доступа.",
                 style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
@@ -333,31 +345,36 @@ internal fun AppearanceScreen(
                 }
             }
 
-            AppearanceHeading("Готовые стили", "Выберите стиль как черновик. Затем измените любой параметр и подтвердите сохранение. Светлая или тёмная тема не переключается автоматически.")
-            Column(Modifier.fillMaxWidth().selectableGroup(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                readyAppearanceStyles.forEach { preset ->
-                    val styleLight = remember(preset.value, previewScheme) { previewScheme(preset.value, false) }
-                    val styleDark = remember(preset.value, previewScheme) { previewScheme(preset.value, true) }
-                    ReadyAppearanceStyleOption(preset, styleLight, styleDark, candidate == preset.value, !saving) {
-                        selectDraft(preset.value)
+            if (swissTokens != null) {
+                AppearanceHeading("Стиль приложения", "Выберите цветовую основу; ваши цвета, значки и остальные настройки сохранятся.")
+                SwissAppearanceFeaturedGrid(selectedBase, !saving, swissTokens) { baseKey = it.name }
+            } else {
+                AppearanceHeading("Готовые стили", "Выберите стиль как черновик. Затем измените любой параметр и подтвердите сохранение. Светлая или тёмная тема не переключается автоматически.")
+                Column(Modifier.fillMaxWidth().selectableGroup(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    readyAppearanceStyles.forEach { preset ->
+                        val styleLight = remember(preset.value, previewScheme) { previewScheme(preset.value, false) }
+                        val styleDark = remember(preset.value, previewScheme) { previewScheme(preset.value, true) }
+                        ReadyAppearanceStyleOption(preset, styleLight, styleDark, candidate == preset.value, !saving) {
+                            selectDraft(preset.value)
+                        }
                     }
                 }
-            }
-            if (candidate != null && readyAppearanceStyles.none { it.value == candidate }) {
-                Text("Свой вариант оформления", color = colors.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
-            }
+                if (candidate != null && readyAppearanceStyles.none { it.value == candidate }) {
+                    Text("Свой вариант оформления", color = colors.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
+                }
 
-            AppearanceHeading("Основа оформления", "Выберите цветовую основу. Она не сбрасывает остальные параметры черновика.")
-            Column(Modifier.fillMaxWidth().selectableGroup(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                appearanceBaseChoices.forEach { base ->
-                    val baseSettings = AppearanceSettings(basePalette = base)
-                    val baseLight = remember(base, previewScheme) { previewScheme(baseSettings, false) }
-                    val baseDark = remember(base, previewScheme) { previewScheme(baseSettings, true) }
-                    AppearanceBaseOption(
-                        base = base, light = baseLight, dark = baseDark,
-                        selected = selectedBase == base, enabled = !saving,
-                        onClick = { baseKey = base.name },
-                    )
+                AppearanceHeading("Основа оформления", "Выберите цветовую основу. Она не сбрасывает остальные параметры черновика.")
+                Column(Modifier.fillMaxWidth().selectableGroup(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    appearanceBaseChoices.forEach { base ->
+                        val baseSettings = AppearanceSettings(basePalette = base)
+                        val baseLight = remember(base, previewScheme) { previewScheme(baseSettings, false) }
+                        val baseDark = remember(base, previewScheme) { previewScheme(baseSettings, true) }
+                        AppearanceBaseOption(
+                            base = base, light = baseLight, dark = baseDark,
+                            selected = selectedBase == base, enabled = !saving,
+                            onClick = { baseKey = base.name },
+                        )
+                    }
                 }
             }
 
@@ -536,6 +553,36 @@ internal fun AppearanceScreen(
                 motionKey, !saving, "appearance-motion") { motionKey = it }
             AppearanceMotionPreview(motion = previewSettings.motion, enabled = !saving)
 
+            if (swissTokens != null) {
+                AppearanceHeading("Готовые стили", "Выберите стиль как черновик. Затем измените любой параметр и подтвердите сохранение. Светлая или тёмная тема не переключается автоматически.")
+                Column(Modifier.fillMaxWidth().selectableGroup(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    readyAppearanceStyles.forEach { preset ->
+                        val styleLight = remember(preset.value, previewScheme) { previewScheme(preset.value, false) }
+                        val styleDark = remember(preset.value, previewScheme) { previewScheme(preset.value, true) }
+                        ReadyAppearanceStyleOption(preset, styleLight, styleDark, candidate == preset.value, !saving) {
+                            selectDraft(preset.value)
+                        }
+                    }
+                }
+                if (candidate != null && readyAppearanceStyles.none { it.value == candidate }) {
+                    Text("Свой вариант оформления", color = colors.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
+                }
+
+                AppearanceHeading("Основа оформления", "Выберите цветовую основу. Она не сбрасывает остальные параметры черновика.")
+                Column(Modifier.fillMaxWidth().selectableGroup(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    appearanceBaseChoices.filterNot { it in swissFeaturedBases }.forEach { base ->
+                        val baseSettings = AppearanceSettings(basePalette = base)
+                        val baseLight = remember(base, previewScheme) { previewScheme(baseSettings, false) }
+                        val baseDark = remember(base, previewScheme) { previewScheme(baseSettings, true) }
+                        AppearanceBaseOption(
+                            base = base, light = baseLight, dark = baseDark,
+                            selected = selectedBase == base, enabled = !saving,
+                            onClick = { baseKey = base.name },
+                        )
+                    }
+                }
+            }
+
             AppearanceHeading("Предпросмотр", "Палитры рассчитаны приложением. Карточка и панель показаны как примеры оформления.")
             if (!valid) Text("Цвет введён неверно. Пока показано сохранённое оформление.",
                 style = MaterialTheme.typography.bodyMedium, color = colors.error)
@@ -571,13 +618,28 @@ internal fun AppearanceScreen(
                 textAlign = androidx.compose.ui.text.style.TextAlign.Center) }
             Text("В текущем сеансе изменения вступают в силу только после подтверждённого сохранения.",
                 style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
-            Button(
-                onClick = { if (canApply) confirmOpen = true },
-                enabled = canApply,
-                modifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.controlHeight).dvTestTag("appearance-apply"),
-                shape = DikoraTokens.controlRadius,
-            ) { Text(if (saving) "Сохранение…" else "Сохранить оформление", modifier = Modifier.fillMaxWidth(),
-                textAlign = androidx.compose.ui.text.style.TextAlign.Center) }
+            if(swissTokens != null) {
+                BoxWithConstraints(Modifier.fillMaxWidth()) {
+                    val shape = dalveterSwissActionShape(maxWidth.value,LocalDensity.current.fontScale)
+                    Button(onClick={ if(canApply) confirmOpen=true }, enabled=canApply,
+                        modifier=Modifier.fillMaxWidth().heightIn(min=DikoraTokens.controlHeight).dvTestTag("appearance-apply"),
+                        shape=shape, colors=ButtonDefaults.buttonColors(containerColor=swissTokens.actionFill,contentColor=swissTokens.actionInk)) {
+                        Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(12.dp),verticalAlignment=Alignment.CenterVertically) {
+                            Text(if(saving) "Сохранение…" else "Сохранить настройки",modifier=Modifier.weight(1f),
+                                style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.Bold,textAlign=TextAlign.Start)
+                            Icon(Icons.AutoMirrored.Rounded.ArrowForward,null,modifier=Modifier.size(24.dp))
+                        }
+                    }
+                }
+            } else {
+                Button(
+                    onClick = { if (canApply) confirmOpen = true },
+                    enabled = canApply,
+                    modifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.controlHeight).dvTestTag("appearance-apply"),
+                    shape = DikoraTokens.controlRadius,
+                ) { Text(if (saving) "Сохранение…" else "Сохранить оформление", modifier = Modifier.fillMaxWidth(),
+                    textAlign = androidx.compose.ui.text.style.TextAlign.Center) }
+            }
         }
     }
 
@@ -676,10 +738,15 @@ private fun AppearanceChoiceGroup(
 
 @Composable
 private fun AppearanceHeading(title: String, detail: String) {
+    val swiss=LocalDalveterVisualGrammar.current==DalveterVisualGrammar.SWISS
+    val appearance=LocalDalveterAppearanceSettings.current
+    val colors=MaterialTheme.colorScheme
+    val tokens=if(swiss) resolveDalveterSwissPresentation(colors,appearance) else null
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        if(tokens!=null) Box(Modifier.fillMaxWidth().height(1.dp).background(tokens.hairline))
         Text(title, modifier = Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge,
-            fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground)
-        Text(detail, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            fontWeight = FontWeight.Bold, color = tokens?.accentText ?: colors.onBackground)
+        Text(detail, style = MaterialTheme.typography.bodyMedium, color = tokens?.mutedInk ?: colors.onSurfaceVariant)
     }
 }
 
@@ -1226,4 +1293,50 @@ private fun accentFromHue(rawHue: Float): String {
     }
     fun channel(value: Float): Int = ((value + m) * 255f).roundToInt().coerceIn(0, 255)
     return String.format(Locale.ROOT, "#%02X%02X%02X", channel(r), channel(g), channel(b))
+}
+
+private val swissFeaturedBases=listOf(AppearanceBasePalette.SWISS,AppearanceBasePalette.TAIGA_V2,
+    AppearanceBasePalette.MARBLE_V2,AppearanceBasePalette.WOOD_V2,AppearanceBasePalette.AURORA_V2,
+    AppearanceBasePalette.GRAPHITE_V2,AppearanceBasePalette.STONE_V2,AppearanceBasePalette.LAKE_V2)
+
+@Composable
+private fun SwissAppearanceFeaturedGrid(selected:AppearanceBasePalette,enabled:Boolean,tokens:DalveterSwissTokens,onSelect:(AppearanceBasePalette)->Unit) {
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val font=LocalDensity.current.fontScale
+        val columns=dikoraTileColumns(maxWidth.value,font,4,76f,8f)
+        Column(Modifier.fillMaxWidth().selectableGroup().dvTestTag("appearance-swiss-featured-bases"),verticalArrangement=Arrangement.spacedBy(10.dp)) {
+            swissFeaturedBases.chunked(columns).forEach { group ->
+                Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+                    group.forEach { base ->
+                        val active=base==selected
+                        val caption=when(base) {
+                            AppearanceBasePalette.SWISS -> "Swiss"
+                            AppearanceBasePalette.TAIGA_V2 -> "Тайга"
+                            AppearanceBasePalette.MARBLE_V2 -> "Мрамор"
+                            AppearanceBasePalette.WOOD_V2 -> "Дерево"
+                            AppearanceBasePalette.AURORA_V2 -> "Сияние"
+                            AppearanceBasePalette.GRAPHITE_V2 -> "Графит"
+                            AppearanceBasePalette.STONE_V2 -> "Камень"
+                            AppearanceBasePalette.LAKE_V2 -> "Озеро"
+                            else -> appearanceBaseTitle(base)
+                        }
+                        val asset=if(base==AppearanceBasePalette.SWISS) "images/dalveter/swiss/weather_panorama.webp" else requireNotNull(dalveterV2ThemeArtworkPath(base))
+                        Column(Modifier.weight(1f).heightIn(min=DikoraTokens.touchTarget)
+                            .dvTestTag("appearance-base-"+base.name)
+                            .selectable(selected=active,enabled=enabled,role=Role.RadioButton,onClick={onSelect(base)}),
+                            horizontalAlignment=Alignment.Start,verticalArrangement=Arrangement.spacedBy(3.dp)) {
+                            Box(Modifier.fillMaxWidth().height(64.dp).background(tokens.panel)) {
+                                DikoraAssetImage(assetPath=asset,contentDescription=null,modifier=Modifier.fillMaxSize(),shape=RectangleShape,maxEdge=128)
+                            }
+                            Box(Modifier.fillMaxWidth().height(if(active)3.dp else 1.dp).background(if(active)tokens.accent else tokens.hairline))
+                            Text(caption,modifier=Modifier.fillMaxWidth(),textAlign=TextAlign.Center,
+                                style=MaterialTheme.typography.bodyMedium,fontWeight=if(active)FontWeight.Bold else FontWeight.Medium,
+                                color=if(active)tokens.accentText else tokens.ink)
+                        }
+                    }
+                    repeat(columns-group.size){Spacer(Modifier.weight(1f))}
+                }
+            }
+        }
+    }
 }
