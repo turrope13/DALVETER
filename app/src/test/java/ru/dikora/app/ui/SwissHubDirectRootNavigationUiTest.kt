@@ -247,10 +247,44 @@ class SwissHubDirectRootNavigationUiTest {
                 tap("outing",if(direct)"Дневник" else "Дневник выезда");witness("outing",hasText("Выезды, наблюдения и воспоминания"))
                 chooseSegment(if(direct)"planned" else "active")
                 tap("outing","Начать выезд")
-                await(hasText("Название выезда *"),deadline).assertIsDisplayed()
-                val cancel=await(hasText("Отмена") and hasClickAction(),deadline).assertIsDisplayed().assertIsEnabled()
+                // AlertDialog is a separate actual semantics root. At compact native size the
+                // TextField label can appear more than once in merged semantics during layout.
+                // Demand the actual dialog/title, real editable input and scoped cancel instead of
+                // a global single label node; no retry click or fallback creation action.
+                val withinDialog=hasAnyAncestor(isDialog())
+                val titleMatcher=hasText("Начать выезд") and withinDialog
+                val labelMatcher=hasText("Название выезда *") and withinDialog
+                val editableMatcher=SemanticsMatcher.keyIsDefined(SemanticsProperties.EditableText) and withinDialog
+                val cancelMatcher=hasText("Отмена") and hasClickAction() and withinDialog
+                fun counts():IntArray=intArrayOf(
+                    compose.onAllNodes(isDialog(),useUnmergedTree=true).fetchSemanticsNodes().size,
+                    compose.onAllNodes(titleMatcher,useUnmergedTree=true).fetchSemanticsNodes().size,
+                    compose.onAllNodes(labelMatcher,useUnmergedTree=true).fetchSemanticsNodes().size,
+                    compose.onAllNodes(labelMatcher).fetchSemanticsNodes().size,
+                    compose.onAllNodes(editableMatcher,useUnmergedTree=true).fetchSemanticsNodes().size,
+                    compose.onAllNodes(cancelMatcher).fetchSemanticsNodes().size,
+                    compose.onAllNodesWithTag("dalveter-hub-outing").fetchSemanticsNodes().size,
+                    compose.onAllNodesWithText("Выезды, наблюдения и воспоминания").fetchSemanticsNodes().size)
+                fun ready(c:IntArray)=c[0]==1 && c[1]>=1 && c[2]>=1 && c[4]>=1 && c[5]==1 && c[6]==0
+                try {
+                    val remaining=deadline-System.nanoTime();check(remaining>0)
+                    compose.waitUntil(minOf(20_000L,TimeUnit.NANOSECONDS.toMillis(remaining).coerceAtLeast(1L))){ready(counts())}
+                } catch(failure:Throwable) {
+                    val c=counts()
+                    println("DIRECT_ROOT_START_DIALOG_DIAG scope=$slug dialog=${c[0]} title=${c[1]} labelUnmerged=${c[2]} labelMerged=${c[3]} editable=${c[4]} cancel=${c[5]} hub=${c[6]} diary=${c[7]}")
+                    throw failure
+                }
+                val c=counts();assertTrue(ready(c))
+                println("DIRECT_ROOT_START_DIALOG_DIAG scope=$slug dialog=${c[0]} title=${c[1]} labelUnmerged=${c[2]} labelMerged=${c[3]} editable=${c[4]} cancel=${c[5]} hub=${c[6]} diary=${c[7]}")
+                val labels=compose.onAllNodes(labelMatcher,useUnmergedTree=true).fetchSemanticsNodes()
+                assertTrue("Actual scoped form label is present",labels.isNotEmpty())
+                // Actual scoped title, editable field and cancel are required; do not save.
+                compose.onAllNodes(isDialog(),useUnmergedTree=true).assertCountEquals(1)
+                val cancel=compose.onNode(cancelMatcher).assertIsDisplayed().assertIsEnabled().assertHeightIsAtLeast(48.dp)
                 cancel.performTouchInput{click(center)}
-                compose.onNodeWithText("Название выезда *").assertDoesNotExist()
+                compose.onAllNodes(isDialog(),useUnmergedTree=true).assertCountEquals(0)
+                compose.onAllNodes(labelMatcher,useUnmergedTree=true).assertCountEquals(0)
+                println("DIRECT_ROOT_START_DIALOG_CANCELLED scope=$slug actual=1 writes=0")
                 assertReadyGuest();pressBack("outing");chooseSegment("planned")
                 val gear=count("outing","Снаряжение");val diary=count("outing","Дневник");val start=count("outing","Начать выезд")
                 assertReadyGuest();println("DIRECT_ROOT_OUTING_CONTROLS_OK planner=1 gear=1 diary=1 startCancelled=1")
