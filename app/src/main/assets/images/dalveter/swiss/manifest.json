@@ -1,0 +1,41 @@
+{
+  "source": "Original generated DALVETER Swiss concept selected by owner on 26 Dec 2026 18:24 MSK. Only decorative art; not a current forecast, geolocation, post, user photo or image of identified persons. No model/publisher logo or embedded UI text.",
+  "source_sha256": "08fe6a5efb58b6f508935587526f39a4676a14e2192205d2b1860181aba4b490",
+  "source_dimensions": [
+    852,
+    1846
+  ],
+  "assets": [
+    {
+      "path": "weather_panorama.webp",
+      "sha256": "7d720968ce06991e093f1944f62883a1b3dc304319f2a1ffe8cd6b62f92af442",
+      "dimensions": [
+        852,
+        407
+      ],
+      "crop": [
+        0,
+        219,
+        852,
+        626
+      ],
+      "bytes": 144324
+    },
+    {
+      "path": "community_hikers.webp",
+      "sha256": "b8d8fb5139374632ac6955568fe7e5011ac010e25a6766822902779ce7874e73",
+      "dimensions": [
+        602,
+        433
+      ],
+      "crop": [
+        250,
+        1248,
+        852,
+        1681
+      ],
+      "bytes": 61806,
+      "processing": "Photo-only diagonal mask, source UI pixels discarded from RGB outside mask; transparency lossless."
+    }
+  ]
+}
