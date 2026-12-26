@@ -1,0 +1,105 @@
+name: DALVETER UI Appearance persisted dark mode
+on:
+  push:
+    branches: ['integration/petro-ui-appearance-20261226']
+    paths: ['.github/workflows/petro-ui-appearance-dark-toggle.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-ui-appearance-dark-toggle
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-ui-appearance-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'b1e98fe39ad82b462f9cb2117bc17015a761c5b5' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[ui-appearance-dark-toggle]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: b1e98fe39ad82b462f9cb2117bc17015a761c5b5
+      SOURCE_TREE: 7997ee22b9c2cc80a3ce308eb8908f134a2be0d0
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify reviewed parent and test-only scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD | LC_ALL=C sort)" = "$(printf 'A\t%s\nM\t%s\n' '.github/workflows/petro-ui-appearance-dark-toggle.yml' 'app/src/test/java/ru/dikora/app/ui/AppearancePremiumRootIntegrationUiTest.kt')"
+          test "$(git rev-parse "$SOURCE:app/src/test/java/ru/dikora/app/ui/AppearancePremiumRootIntegrationUiTest.kt")" = 'bafacaeab3e65114811f7c2a60f1f7f34e11e7fb'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/AppearancePremiumRootIntegrationUiTest.kt)" = '3e5ed74c77fcb762e98ddf615444d24f2488e571'
+          test -z "$(git status --porcelain)"
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-ui-appearance-dark-toggle" >> "$GITHUB_ENV"
+          echo 'APPEARANCE_DARK_SCOPE_OK exact test-only delta and workflow'
+      - name: Run exact V4 root roundtrip with explicit dark-toggle persistence
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+            :app:testDebugUnitTest
+            --tests 'ru.dikora.app.ui.AppearancePremiumRootIntegrationUiTest.oldV3ReadOnlyPremiumDraftAndExplicitV4SaveRestoreThroughRealRoot')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/appearance-dark-dry.txt" 2>&1 || { echo APPEARANCE_DARK_DRY_RUN_FAILED; exit 1; }
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/appearance-dark-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/appearance-dark-dry.txt"; then exit 1; fi
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/appearance-dark-test.log" 2>&1 || rc=$?
+          echo "APPEARANCE_DARK_GRADLE_RC=$rc"
+          test "$rc" -eq 0
+      - name: Require exact passing V4 and dark-toggle root regression
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          python3 - <<'PYCODE'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          expected={('ru.dikora.app.ui.AppearancePremiumRootIntegrationUiTest','oldV3ReadOnlyPremiumDraftAndExplicitV4SaveRestoreThroughRealRoot')}
+          allowed_types={'java.lang.AssertionError','org.junit.ComparisonFailure','androidx.compose.ui.test.ComposeTimeoutException','java.lang.IllegalStateException'}
+          seen=set(); failures=[]; skips=0
+          for p in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              assert p.stat().st_size <= 4_000_000
+              for c in ET.parse(p).getroot().iter('testcase'):
+                  key=(c.get('classname'),c.get('name'))
+                  assert key in expected and key not in seen, 'unexpected or duplicate test'
+                  seen.add(key)
+                  for kind in ('failure','error'):
+                      for f in c.findall(kind):
+                          typ=f.get('type','')
+                          failures.append(typ if typ in allowed_types else 'other')
+                  if c.find('skipped') is not None: skips+=1
+          print(f'APPEARANCE_DARK_TESTS executed={len(seen)} failed={len(failures)} skipped={skips}')
+          if failures: print('APPEARANCE_DARK_FAILURE_TYPES',','.join(sorted(failures)))
+          assert seen==expected and skips==0 and not failures, 'exact root proof not accepted'
+          print('APPEARANCE_DARK_CONFIRMED real V4 save, explicit dark key, restore, reopen, flip-back; no packaging')
+          PYCODE

@@ -6,6 +6,7 @@ import androidx.activity.ComponentActivity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -54,14 +55,17 @@ class AppearancePremiumRootIntegrationUiTest {
         assertFalse(mapNetwork.getBoolean("enabled", false))
         val changes = CopyOnWriteArrayList<String?>()
         val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, changed -> changes.add(changed) }
-        fun assertStored(value: AppearanceSettings, raw: String, count: Int) {
+        fun assertStored(value: AppearanceSettings, raw: String, count: Int, expectedDark: Boolean = false) {
             compose.waitForIdle()
             compose.onNodeWithText("Получить прогноз").assertDoesNotExist()
             compose.runOnIdle {
                 assertEquals(value, AppearancePreferences.read(context))
                 assertEquals(raw, prefs.getString(key, null))
                 assertEquals(List(count) { key }, changes.toList())
-                assertFalse("Preset must not switch light/dark mode", store.isDarkTheme)
+                if (expectedDark) assertTrue("Only explicit dark toggle may enable dark mode", store.isDarkTheme)
+                else assertFalse("Preset must not switch light/dark mode", store.isDarkTheme)
+                assertTrue(local.contains("dark_theme"))
+                assertEquals(expectedDark, local.getBoolean("dark_theme", false))
                 assertNull(store.homeRegionId)
                 assertFalse(mapNetwork.getBoolean("enabled", false))
                 assertEquals(legacy, local.getString("journal_entries", null))
@@ -153,6 +157,56 @@ class AppearancePremiumRootIntegrationUiTest {
             openProfileAppearance()
             assertConfirmedChoices()
             assertStored(desired, NEW_V4, 1)
+
+            // Real app-root dark-mode persistence, independent of the V4 appearance document.
+            val darkChanges = CopyOnWriteArrayList<String?>()
+            val darkListener = SharedPreferences.OnSharedPreferenceChangeListener { _, changed ->
+                if (changed == "dark_theme") darkChanges.add(changed)
+            }
+            local.registerOnSharedPreferenceChangeListener(darkListener)
+            try {
+                fun backToProfile() {
+                    node("appearance-back").performScrollTo().assertIsDisplayed().assertIsEnabled()
+                        .performTouchInput { click(center) }
+                    node("dalveter-appearance").assertDoesNotExist()
+                    await(hasTestTag("profile-theme-toggle")).assertExists()
+                }
+                fun assertTheme(expectedDark: Boolean, events: Int) {
+                    val expectedState = if (expectedDark) ToggleableState.On else ToggleableState.Off
+                    val toggle = hasTestTag("profile-theme-toggle") and
+                        SemanticsMatcher.expectValue(SemanticsProperties.ToggleableState, expectedState)
+                    compose.waitUntil(20_000) {
+                        local.contains("dark_theme") && local.getBoolean("dark_theme", false) == expectedDark &&
+                            darkChanges.toList() == List(events) { "dark_theme" } &&
+                            compose.onAllNodes(toggle).fetchSemanticsNodes().size == 1
+                    }
+                    node("profile-theme-toggle").performScrollTo().assertIsDisplayed().assertIsEnabled()
+                    if (expectedDark) node("profile-theme-toggle").assertIsOn()
+                    else node("profile-theme-toggle").assertIsOff()
+                    assertStored(desired, NEW_V4, 1, expectedDark)
+                    assertEquals(List(events) { "dark_theme" }, darkChanges.toList())
+                }
+                backToProfile()
+                assertTheme(false, 0)
+                node("profile-theme-toggle").performTouchInput { click(center) }
+                assertTheme(true, 1)
+                restored.emulateSavedInstanceStateRestore()
+                await(hasTestTag("profile-theme-toggle")).assertExists()
+                assertTheme(true, 1)
+                openProfileAppearance()
+                assertConfirmedChoices()
+                assertStored(desired, NEW_V4, 1, expectedDark = true)
+                backToProfile()
+                assertTheme(true, 1)
+                node("profile-theme-toggle").performTouchInput { click(center) }
+                assertTheme(false, 2)
+                openProfileAppearance()
+                assertConfirmedChoices()
+                assertStored(desired, NEW_V4, 1)
+                assertEquals(listOf("dark_theme", "dark_theme"), darkChanges.toList())
+            } finally {
+                local.unregisterOnSharedPreferenceChangeListener(darkListener)
+            }
         } finally {
             prefs.unregisterOnSharedPreferenceChangeListener(listener)
             val editor = prefs.edit()
