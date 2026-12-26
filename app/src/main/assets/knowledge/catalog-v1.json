@@ -1,5 +1,5 @@
 {
-  "revision": 45,
+  "revision": 46,
   "articles": [
     {
       "id": "fish-perch-eu",
@@ -15,7 +15,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "regions": [
         "CENTRAL",
@@ -46,7 +46,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1797120000000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "regions": [
         "CENTRAL",
@@ -77,7 +77,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "regions": [
         "VOLGA",
@@ -107,7 +107,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "regions": [
         "CENTRAL",
@@ -137,7 +137,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "regions": [
         "VOLGA",
@@ -167,7 +167,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Cygnus cygnus",
       "evidence": [
@@ -192,7 +192,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "regions": [
         "CENTRAL",
@@ -222,7 +222,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "regions": [
         "WEST_SIBERIA",
@@ -253,7 +253,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Ursus arctos",
       "evidence": [
@@ -278,7 +278,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -295,7 +295,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -543,7 +543,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Rutilus rutilus",
       "evidence": [
@@ -568,7 +568,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Abramis brama",
       "evidence": [
@@ -593,7 +593,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Grus grus",
       "evidence": [
@@ -618,7 +618,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Dendrocopos major"
     },
@@ -636,7 +636,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Lynx lynx",
       "evidence": [
@@ -661,7 +661,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Castor fiber",
       "evidence": [
@@ -686,7 +686,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -703,7 +703,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -912,7 +912,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Tinca tinca",
       "evidence": [
@@ -937,7 +937,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Gymnocephalus cernua",
       "evidence": [
@@ -962,7 +962,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Lota lota",
       "evidence": [
@@ -987,7 +987,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Carassius carassius",
       "evidence": [
@@ -1012,7 +1012,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Alburnus alburnus",
       "evidence": [
@@ -1037,7 +1037,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Leuciscus idus",
       "evidence": [
@@ -1062,7 +1062,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Squalius cephalus",
       "evidence": [
@@ -1087,7 +1087,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Scardinius erythrophthalmus",
       "evidence": [
@@ -1112,7 +1112,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -1129,7 +1129,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Thymallus thymallus",
       "evidence": [
@@ -1154,7 +1154,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Salmo salar",
       "evidence": [
@@ -1179,7 +1179,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Salmo trutta",
       "evidence": [
@@ -1204,7 +1204,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Anas crecca",
       "evidence": [
@@ -1229,7 +1229,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Bucephala clangula",
       "evidence": [
@@ -1254,7 +1254,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Aythya fuligula",
       "evidence": [
@@ -1279,7 +1279,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Mergus merganser",
       "evidence": [
@@ -1304,7 +1304,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Lyrurus tetrix",
       "evidence": [
@@ -1329,7 +1329,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Tetrastes bonasia",
       "evidence": [
@@ -1354,7 +1354,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Lagopus lagopus",
       "evidence": [
@@ -1379,7 +1379,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Haliaeetus albicilla",
       "evidence": [
@@ -1404,7 +1404,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Pandion haliaetus",
       "evidence": [
@@ -1429,7 +1429,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Corvus corax",
       "evidence": [
@@ -1454,7 +1454,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Garrulus glandarius",
       "evidence": [
@@ -1479,7 +1479,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Pica pica",
       "evidence": [
@@ -1504,7 +1504,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Parus major",
       "evidence": [
@@ -1529,7 +1529,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Cyanistes caeruleus",
       "evidence": [
@@ -1554,7 +1554,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Pyrrhula pyrrhula",
       "evidence": [
@@ -1579,7 +1579,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Turdus merula",
       "evidence": [
@@ -1604,7 +1604,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Turdus pilaris",
       "evidence": [
@@ -1629,7 +1629,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Cuculus canorus",
       "evidence": [
@@ -1654,7 +1654,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Strix aluco",
       "evidence": [
@@ -1679,7 +1679,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Strix nebulosa",
       "evidence": [
@@ -1704,7 +1704,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Dryocopus martius",
       "evidence": [
@@ -1729,7 +1729,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Alcedo atthis",
       "evidence": [
@@ -1754,7 +1754,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Canis lupus",
       "evidence": [
@@ -1779,7 +1779,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Capreolus capreolus",
       "evidence": [
@@ -1804,7 +1804,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Cervus elaphus",
       "evidence": [
@@ -1829,7 +1829,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Sus scrofa",
       "evidence": [
@@ -1854,7 +1854,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Lepus timidus",
       "evidence": [
@@ -1879,7 +1879,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Lepus europaeus",
       "evidence": [
@@ -1904,7 +1904,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Sciurus vulgaris",
       "evidence": [
@@ -1929,7 +1929,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Lutra lutra",
       "evidence": [
@@ -1954,7 +1954,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Meles meles",
       "evidence": [
@@ -1979,7 +1979,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Martes martes",
       "evidence": [
@@ -2004,7 +2004,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Mustela erminea",
       "evidence": [
@@ -2029,7 +2029,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Mustela nivalis",
       "evidence": [
@@ -2054,7 +2054,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Nyctereutes procyonoides",
       "evidence": [
@@ -2079,7 +2079,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Erinaceus europaeus",
       "evidence": [
@@ -2104,7 +2104,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1797120000000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Pinus sylvestris",
       "evidence": [
@@ -2139,7 +2139,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1797120000000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Picea abies",
       "evidence": [
@@ -2169,7 +2169,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1797120000000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Populus tremula",
       "evidence": [
@@ -2203,7 +2203,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -2220,7 +2220,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -2237,7 +2237,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -2254,7 +2254,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -2271,7 +2271,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -2288,7 +2288,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -2305,7 +2305,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -2322,7 +2322,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -2339,24 +2339,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
-      "isArchived": false
-    },
-    {
-      "id": "plants-cotton-grass",
-      "title": "Пушицы",
-      "category": "PLANTS",
-      "summary": "Eriophorum — справочная карточка.",
-      "body": "На фото один узнаваемый пример (Eriophorum vaginatum), а не весь состав группы. Соседние виды могут выглядеть иначе.\n\n## Признаки\nБелые пушистые соплодия характерны для многих видов.\n\n## Наблюдение\nСравни несколько независимых признаков с региональным определителем. Не тревожь животных и не повреждай растения.\n\n## Ограничения\nКарточка не подтверждает определение вида, его присутствие в конкретном месте или разрешённость добычи и сбора.\n\nКак смотреть растение: общий вид, лист, цветок или плод и место обитания. Не пробуй на вкус ради определения.",
-      "imageAssetPath": "knowledge/photos/cc4840eab02a20b8135b8734063a63732f9b80a09e11854bc94f35f5158c0681.webp",
-      "regionalNotes": "Распространение и региональную применимость уточняй по местным данным наблюдений.",
-      "seasonalNotes": "Внешние признаки и наблюдаемость могут меняться в течение года.",
-      "sourceTitle": "Российский предметный источник пока не добавлен.",
-      "sourceUrl": null,
-      "sourceStatus": "NEEDS_VERIFICATION",
-      "verifiedAt": null,
-      "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -2373,24 +2356,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
-      "isArchived": false
-    },
-    {
-      "id": "plants-fern",
-      "title": "Папоротники",
-      "category": "PLANTS",
-      "summary": "Polypodiopsida — справочная карточка.",
-      "body": "На фото один узнаваемый пример (Dryopteris filix-mas), а не весь состав группы. Соседние виды могут выглядеть иначе.\n\n## Признаки\nСравни форму вай и расположение спороносных структур.\n\n## Наблюдение\nСравни несколько независимых признаков с региональным определителем. Не тревожь животных и не повреждай растения.\n\n## Ограничения\nКарточка не подтверждает определение вида, его присутствие в конкретном месте или разрешённость добычи и сбора.\n\nКак смотреть растение: общий вид, лист, цветок или плод и место обитания. Не пробуй на вкус ради определения.",
-      "imageAssetPath": "knowledge/photos/c7ea62c438ea9086c1fd451f54159010d4f356abca9b13d3af4a4a5d249d737e.webp",
-      "regionalNotes": "Распространение и региональную применимость уточняй по местным данным наблюдений.",
-      "seasonalNotes": "Внешние признаки и наблюдаемость могут меняться в течение года.",
-      "sourceTitle": "Российский предметный источник пока не добавлен.",
-      "sourceUrl": null,
-      "sourceStatus": "NEEDS_VERIFICATION",
-      "verifiedAt": null,
-      "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -2407,7 +2373,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -2560,7 +2526,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Fringilla coelebs",
       "evidence": [
@@ -2585,7 +2551,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Fringilla montifringilla",
       "evidence": [
@@ -2610,7 +2576,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Chloris chloris",
       "evidence": [
@@ -2635,7 +2601,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Carduelis carduelis",
       "evidence": [
@@ -2660,7 +2626,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Spinus spinus",
       "evidence": [
@@ -2685,7 +2651,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Bombycilla garrulus",
       "evidence": [
@@ -2710,7 +2676,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Sitta europaea",
       "evidence": [
@@ -2735,7 +2701,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -2752,7 +2718,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Erithacus rubecula",
       "evidence": [
@@ -2777,7 +2743,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Phoenicurus phoenicurus",
       "evidence": [
@@ -2802,7 +2768,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Motacilla alba",
       "evidence": [
@@ -2827,7 +2793,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -2844,7 +2810,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Vanellus vanellus",
       "evidence": [
@@ -2869,7 +2835,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -2886,7 +2852,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Gallinago gallinago",
       "evidence": [
@@ -2911,7 +2877,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Scolopax rusticola",
       "evidence": [
@@ -2936,7 +2902,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Ardea cinerea",
       "evidence": [
@@ -2961,7 +2927,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Phalacrocorax carbo",
       "evidence": [
@@ -2986,7 +2952,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Sterna hirundo",
       "evidence": [
@@ -3011,7 +2977,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Chroicocephalus ridibundus",
       "evidence": [
@@ -3036,7 +3002,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Larus canus",
       "evidence": [
@@ -3061,7 +3027,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Somateria mollissima",
       "evidence": [
@@ -3086,7 +3052,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Cygnus olor",
       "evidence": [
@@ -3111,7 +3077,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Anser anser",
       "evidence": [
@@ -3136,7 +3102,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Branta leucopsis",
       "evidence": [
@@ -3161,7 +3127,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Falco tinnunculus",
       "evidence": [
@@ -3186,7 +3152,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Accipiter nisus",
       "evidence": [
@@ -3211,7 +3177,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Buteo buteo",
       "evidence": [
@@ -3236,7 +3202,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Anguilla anguilla",
       "evidence": [
@@ -3261,7 +3227,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Osmerus eperlanus",
       "evidence": [
@@ -3286,7 +3252,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Coregonus albula",
       "evidence": [
@@ -3311,7 +3277,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Gasterosteus aculeatus",
       "evidence": [
@@ -3336,7 +3302,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Pungitius pungitius",
       "evidence": [
@@ -3361,7 +3327,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Platichthys flesus",
       "evidence": [
@@ -3386,7 +3352,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Clupea harengus",
       "evidence": [
@@ -3411,7 +3377,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Sprattus sprattus",
       "evidence": [
@@ -3436,7 +3402,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Gobio gobio",
       "evidence": [
@@ -3461,7 +3427,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Leuciscus leuciscus",
       "evidence": [
@@ -3486,7 +3452,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Blicca bjoerkna",
       "evidence": [
@@ -3511,7 +3477,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Leuciscus aspius",
       "evidence": [
@@ -3536,7 +3502,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1797120000000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Quercus robur",
       "evidence": [
@@ -3566,7 +3532,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1797120000000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Acer platanoides",
       "evidence": [
@@ -3594,7 +3560,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1797120000000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Tilia cordata",
       "evidence": [
@@ -3626,7 +3592,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1797120000000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Fraxinus excelsior",
       "evidence": [
@@ -3654,7 +3620,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -3671,7 +3637,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -3688,7 +3654,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -3705,7 +3671,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -3722,7 +3688,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -3739,7 +3705,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -3756,7 +3722,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -3773,7 +3739,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1797120000000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Actaea spicata",
       "regions": [
@@ -3804,7 +3770,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -3821,7 +3787,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -3838,7 +3804,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -3855,7 +3821,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -3872,7 +3838,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -3889,7 +3855,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -3906,24 +3872,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
-      "isArchived": false
-    },
-    {
-      "id": "plants-cattail",
-      "title": "Рогозы",
-      "category": "PLANTS",
-      "summary": "Typha — краткая справочная карточка.",
-      "body": "На фото один узнаваемый пример (Typha latifolia), а не весь состав группы. Соседние виды могут выглядеть иначе.\n\n## Признаки\nДлинные листья и плотные цилиндрические соцветия.\n\n## Наблюдение\nСравни несколько независимых признаков с местным определителем. Фиксируй наблюдения без повреждения природных объектов и беспокойства животных.\n\n## Ограничения\nКарточка не подтверждает вид, местное распространение, съедобность или разрешённость добычи и сбора.\n\nКак смотреть растение: общий вид, лист, цветок или плод и место обитания. Не пробуй на вкус ради определения.",
-      "imageAssetPath": "knowledge/photos/5f1241e0181ffcb941541a151ca0f5b212276bde4b6ae03e288b4af4ac0910bf.webp",
-      "regionalNotes": "Уточняй распространение по региональным базам наблюдений.",
-      "seasonalNotes": "Внешние признаки и наблюдаемость меняются в зависимости от сезона.",
-      "sourceTitle": "Российский предметный источник пока не добавлен.",
-      "sourceUrl": null,
-      "sourceStatus": "NEEDS_VERIFICATION",
-      "verifiedAt": null,
-      "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -3940,7 +3889,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -3957,7 +3906,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -3974,7 +3923,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -3991,7 +3940,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1797120000000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Andromeda polifolia",
       "regions": [
@@ -4023,7 +3972,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -4040,7 +3989,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -4057,7 +4006,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -4074,7 +4023,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Mustela putorius",
       "evidence": [
@@ -4099,7 +4048,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -4116,7 +4065,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -4133,7 +4082,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Apodemus sylvaticus",
       "evidence": [
@@ -4158,7 +4107,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Sorex araneus",
       "evidence": [
@@ -4183,7 +4132,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Talpa europaea",
       "evidence": [
@@ -4208,7 +4157,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -4225,7 +4174,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -4242,7 +4191,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -5391,7 +5340,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1797120000000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Betula pendula",
       "evidence": [
@@ -5426,7 +5375,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1797120000000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Betula pubescens",
       "evidence": [
@@ -5459,7 +5408,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1797120000000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Alnus incana",
       "evidence": [
@@ -5490,7 +5439,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1797120000000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Alnus glutinosa",
       "evidence": [
@@ -5521,7 +5470,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1797120000000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Salix caprea",
       "evidence": [
@@ -5554,7 +5503,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1797120000000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Frangula alnus",
       "regions": [
@@ -5585,7 +5534,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1797120000000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Lonicera xylosteum",
       "regions": [
@@ -5614,24 +5563,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
-      "isArchived": false
-    },
-    {
-      "id": "plants-wintergreen",
-      "title": "Грушанки",
-      "category": "PLANTS",
-      "summary": "Pyrola — краткая справочная карточка.",
-      "body": "На фото один узнаваемый пример (Pyrola rotundifolia), а не весь состав группы. Соседние виды могут выглядеть иначе.\n\n## Признаки\nПрикорневые листья и кисти цветков; уточняй вид по строению цветка.\n\n## Наблюдение\nСравни листья, побеги и репродуктивные структуры с региональным определителем. Не повреждай растение.\n\n## Ограничения\nКарточка не подтверждает определение вида, съедобность или разрешённость сбора и добычи.\n\nКак смотреть растение: общий вид, лист, цветок или плод и место обитания. Не пробуй на вкус ради определения.",
-      "imageAssetPath": "knowledge/photos/dbc33f1683d469df80fcc6b1b40c9a33b841414206e2f8de340e7dfe4e84c5b0.webp",
-      "regionalNotes": "Уточняй распространение по региональным базам наблюдений.",
-      "seasonalNotes": "Внешние признаки и наблюдаемость меняются по сезону.",
-      "sourceTitle": "Российский предметный источник пока не добавлен.",
-      "sourceUrl": null,
-      "sourceStatus": "NEEDS_VERIFICATION",
-      "verifiedAt": null,
-      "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -5648,7 +5580,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -5665,7 +5597,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -5682,7 +5614,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -5699,7 +5631,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -5716,24 +5648,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
-      "isArchived": false
-    },
-    {
-      "id": "plants-buttercup",
-      "title": "Лютики",
-      "category": "PLANTS",
-      "summary": "Ranunculus — краткая справочная карточка.",
-      "body": "На фото один узнаваемый пример (Ranunculus acris), а не весь состав группы. Соседние виды могут выглядеть иначе.\n\n## Признаки\nЧасто блестящие жёлтые цветки; вид уточняют по листьям и плодам.\n\n## Наблюдение\nСравни листья, побеги и репродуктивные структуры с региональным определителем. Не повреждай растение.\n\n## Ограничения\nКарточка не подтверждает определение вида, съедобность или разрешённость сбора и добычи.\n\nКак смотреть растение: общий вид, лист, цветок или плод и место обитания. Не пробуй на вкус ради определения.",
-      "imageAssetPath": "knowledge/photos/992b2b2809b944840a8d26c5b3f39eb683171b3d51aa802132e3746dddae29a2.webp",
-      "regionalNotes": "Уточняй распространение по региональным базам наблюдений.",
-      "seasonalNotes": "Внешние признаки и наблюдаемость меняются по сезону.",
-      "sourceTitle": "Российский предметный источник пока не добавлен.",
-      "sourceUrl": null,
-      "sourceStatus": "NEEDS_VERIFICATION",
-      "verifiedAt": null,
-      "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -5750,7 +5665,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -5767,7 +5682,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -5784,7 +5699,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -5801,7 +5716,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -5818,7 +5733,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -5835,7 +5750,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -5852,24 +5767,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
-      "isArchived": false
-    },
-    {
-      "id": "plants-valerian",
-      "title": "Валерианы",
-      "category": "PLANTS",
-      "summary": "Valeriana — краткая справочная карточка.",
-      "body": "На фото один узнаваемый пример (Valeriana officinalis), а не весь состав группы. Соседние виды могут выглядеть иначе.\n\n## Признаки\nСупротивные листья и группы мелких цветков; не используй как лекарство по карточке.\n\n## Наблюдение\nСравни листья, побеги и репродуктивные структуры с региональным определителем. Не повреждай растение.\n\n## Ограничения\nКарточка не подтверждает определение вида, съедобность или разрешённость сбора и добычи.\n\nКак смотреть растение: общий вид, лист, цветок или плод и место обитания. Не пробуй на вкус ради определения.",
-      "imageAssetPath": "knowledge/photos/f159963a95b58300b554ce139761996cd03f9d1fc2c2cb0b061057149973e180.webp",
-      "regionalNotes": "Уточняй распространение по региональным базам наблюдений.",
-      "seasonalNotes": "Внешние признаки и наблюдаемость меняются по сезону.",
-      "sourceTitle": "Российский предметный источник пока не добавлен.",
-      "sourceUrl": null,
-      "sourceStatus": "NEEDS_VERIFICATION",
-      "verifiedAt": null,
-      "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -5886,7 +5784,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -5903,7 +5801,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -5920,7 +5818,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -5937,7 +5835,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -5954,75 +5852,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
-      "isArchived": false
-    },
-    {
-      "id": "plants-sedges",
-      "title": "Осоки",
-      "category": "PLANTS",
-      "summary": "Carex — краткая справочная карточка.",
-      "body": "На фото один узнаваемый пример (Carex acuta), а не весь состав группы. Соседние виды могут выглядеть иначе.\n\n## Признаки\nЧасто трёхгранные стебли; определение требует изучения соцветий.\n\n## Наблюдение\nСравни листья, побеги и репродуктивные структуры с региональным определителем. Не повреждай растение.\n\n## Ограничения\nКарточка не подтверждает определение вида, съедобность или разрешённость сбора и добычи.\n\nКак смотреть растение: общий вид, лист, цветок или плод и место обитания. Не пробуй на вкус ради определения.",
-      "imageAssetPath": "knowledge/photos/030bb3b9e17ee2be59c164ad9af45287a50d48973dd03faa1a914ca5e106f6b3.webp",
-      "regionalNotes": "Уточняй распространение по региональным базам наблюдений.",
-      "seasonalNotes": "Внешние признаки и наблюдаемость меняются по сезону.",
-      "sourceTitle": "Российский предметный источник пока не добавлен.",
-      "sourceUrl": null,
-      "sourceStatus": "NEEDS_VERIFICATION",
-      "verifiedAt": null,
-      "isOfflineAvailable": true,
-      "catalogRevision": 45,
-      "isArchived": false
-    },
-    {
-      "id": "plants-rushes",
-      "title": "Ситники",
-      "category": "PLANTS",
-      "summary": "Juncus — краткая справочная карточка.",
-      "body": "## Признаки\nОбычно узкие листья и мелкие цветки; сравни строение стебля.\n\n## Наблюдение\nСравни листья, побеги и репродуктивные структуры с региональным определителем. Не повреждай растение.\n\n## Ограничения\nКарточка не подтверждает определение вида, съедобность или разрешённость сбора и добычи.\n\nКак смотреть растение: общий вид, лист, цветок или плод и место обитания. Не пробуй на вкус ради определения.",
-      "imageAssetPath": "knowledge/photos/69ef7d30f2761cda4af9012d367d75f302cc37fc8e9a85ac8b92402f9b688823.webp",
-      "regionalNotes": "Уточняй распространение по региональным базам наблюдений.",
-      "seasonalNotes": "Внешние признаки и наблюдаемость меняются по сезону.",
-      "sourceTitle": "Российский предметный источник пока не добавлен.",
-      "sourceUrl": null,
-      "sourceStatus": "NEEDS_VERIFICATION",
-      "verifiedAt": null,
-      "isOfflineAvailable": true,
-      "catalogRevision": 45,
-      "isArchived": false
-    },
-    {
-      "id": "plants-wood-rush",
-      "title": "Ожики",
-      "category": "PLANTS",
-      "summary": "Luzula — краткая справочная карточка.",
-      "body": "На фото один узнаваемый пример (Luzula pilosa), а не весь состав группы. Соседние виды могут выглядеть иначе.\n\n## Признаки\nЛистья часто с волосками по краям и мелкие соцветия.\n\n## Наблюдение\nСравни листья, побеги и репродуктивные структуры с региональным определителем. Не повреждай растение.\n\n## Ограничения\nКарточка не подтверждает определение вида, съедобность или разрешённость сбора и добычи.\n\nКак смотреть растение: общий вид, лист, цветок или плод и место обитания. Не пробуй на вкус ради определения.",
-      "imageAssetPath": "knowledge/photos/78f87b39db74e0ac8a6b810df1b17c4d8d175efd86c6b1687ab6ddc2194d8af3.webp",
-      "regionalNotes": "Уточняй распространение по региональным базам наблюдений.",
-      "seasonalNotes": "Внешние признаки и наблюдаемость меняются по сезону.",
-      "sourceTitle": "Российский предметный источник пока не добавлен.",
-      "sourceUrl": null,
-      "sourceStatus": "NEEDS_VERIFICATION",
-      "verifiedAt": null,
-      "isOfflineAvailable": true,
-      "catalogRevision": 45,
-      "isArchived": false
-    },
-    {
-      "id": "plants-bluegrass",
-      "title": "Мятлики",
-      "category": "PLANTS",
-      "summary": "Poa — краткая справочная карточка.",
-      "body": "На фото один узнаваемый пример (Poa pratensis), а не весь состав группы. Соседние виды могут выглядеть иначе.\n\n## Признаки\nЗлаки с метёлками; важны язычок и строение колосков.\n\n## Наблюдение\nСравни листья, побеги и репродуктивные структуры с региональным определителем. Не повреждай растение.\n\n## Ограничения\nКарточка не подтверждает определение вида, съедобность или разрешённость сбора и добычи.\n\nКак смотреть растение: общий вид, лист, цветок или плод и место обитания. Не пробуй на вкус ради определения.",
-      "imageAssetPath": "knowledge/photos/9b4b5f1e50a0258b77ca4a2a25a0368218c721c0b2277c501074c9e5434f5c33.webp",
-      "regionalNotes": "Уточняй распространение по региональным базам наблюдений.",
-      "seasonalNotes": "Внешние признаки и наблюдаемость меняются по сезону.",
-      "sourceTitle": "Российский предметный источник пока не добавлен.",
-      "sourceUrl": null,
-      "sourceStatus": "NEEDS_VERIFICATION",
-      "verifiedAt": null,
-      "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -6039,7 +5869,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -6056,7 +5886,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -6073,7 +5903,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -6090,7 +5920,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -6107,7 +5937,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -6124,7 +5954,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -6141,7 +5971,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -6158,7 +5988,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -6175,7 +6005,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Periparus ater",
       "evidence": [
@@ -6200,7 +6030,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Lophophanes cristatus",
       "evidence": [
@@ -6225,7 +6055,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Poecile montanus",
       "evidence": [
@@ -6250,7 +6080,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Aegithalos caudatus",
       "evidence": [
@@ -6275,7 +6105,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Regulus regulus",
       "evidence": [
@@ -6300,7 +6130,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -6317,7 +6147,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Prunella modularis",
       "evidence": [
@@ -6342,7 +6172,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Phylloscopus trochilus",
       "evidence": [
@@ -6367,7 +6197,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Phylloscopus collybita",
       "evidence": [
@@ -6392,7 +6222,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Phylloscopus sibilatrix",
       "evidence": [
@@ -6417,7 +6247,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Sylvia atricapilla",
       "evidence": [
@@ -6442,7 +6272,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Sylvia borin",
       "evidence": [
@@ -6467,7 +6297,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Curruca communis",
       "evidence": [
@@ -6492,7 +6322,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -6509,7 +6339,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Muscicapa striata",
       "evidence": [
@@ -6534,7 +6364,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Turdus philomelos",
       "evidence": [
@@ -6559,7 +6389,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Turdus iliacus",
       "evidence": [
@@ -6584,7 +6414,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Turdus viscivorus",
       "evidence": [
@@ -6609,7 +6439,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Emberiza citrinella",
       "evidence": [
@@ -6634,7 +6464,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -6651,7 +6481,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Anthus trivialis",
       "evidence": [
@@ -6676,7 +6506,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Anthus pratensis",
       "evidence": [
@@ -6701,7 +6531,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Alauda arvensis",
       "evidence": [
@@ -6726,7 +6556,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Hirundo rustica",
       "evidence": [
@@ -6751,7 +6581,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Delichon urbicum",
       "evidence": [
@@ -6776,7 +6606,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Riparia riparia",
       "evidence": [
@@ -6801,7 +6631,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Apus apus",
       "evidence": [
@@ -6826,7 +6656,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Columba palumbus",
       "evidence": [
@@ -6851,7 +6681,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Columba oenas",
       "evidence": [
@@ -6876,7 +6706,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Corvus cornix",
       "evidence": [
@@ -6901,7 +6731,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Coloeus monedula",
       "evidence": [
@@ -6926,7 +6756,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Corvus frugilegus",
       "evidence": [
@@ -6951,7 +6781,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Nucifraga caryocatactes",
       "evidence": [
@@ -6976,7 +6806,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Loxia curvirostra",
       "evidence": [
@@ -7001,7 +6831,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Coccothraustes coccothraustes",
       "evidence": [
@@ -7026,7 +6856,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Passer domesticus",
       "evidence": [
@@ -7051,7 +6881,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -7068,7 +6898,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Tachybaptus ruficollis",
       "evidence": [
@@ -7093,7 +6923,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Podiceps cristatus",
       "evidence": [
@@ -7118,7 +6948,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Fulica atra",
       "evidence": [
@@ -7143,7 +6973,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Gallinula chloropus",
       "evidence": [
@@ -7168,7 +6998,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Rallus aquaticus",
       "evidence": [
@@ -7193,7 +7023,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Crex crex",
       "evidence": [
@@ -7218,7 +7048,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Porzana porzana",
       "evidence": [
@@ -7243,7 +7073,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Podiceps grisegena",
       "evidence": [
@@ -7268,7 +7098,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Podiceps auritus",
       "evidence": [
@@ -7293,7 +7123,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Gavia stellata",
       "evidence": [
@@ -7318,7 +7148,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Gavia arctica",
       "evidence": [
@@ -7343,7 +7173,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Anas acuta",
       "evidence": [
@@ -7368,7 +7198,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Spatula clypeata",
       "evidence": [
@@ -7393,7 +7223,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Mareca penelope",
       "evidence": [
@@ -7418,7 +7248,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Mareca strepera",
       "evidence": [
@@ -7443,7 +7273,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Aythya ferina",
       "evidence": [
@@ -7468,7 +7298,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Aythya marila",
       "evidence": [
@@ -7493,7 +7323,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Clangula hyemalis",
       "evidence": [
@@ -7518,7 +7348,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Melanitta nigra",
       "evidence": [
@@ -7543,7 +7373,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Melanitta fusca",
       "evidence": [
@@ -7568,7 +7398,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Mergus serrator",
       "evidence": [
@@ -7593,7 +7423,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Mergellus albellus",
       "evidence": [
@@ -7618,7 +7448,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Tadorna tadorna",
       "evidence": [
@@ -7643,7 +7473,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Haematopus ostralegus",
       "evidence": [
@@ -7668,7 +7498,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Charadrius hiaticula",
       "evidence": [
@@ -7693,7 +7523,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -7710,7 +7540,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Pluvialis apricaria",
       "evidence": [
@@ -7735,7 +7565,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Pluvialis squatarola",
       "evidence": [
@@ -7760,7 +7590,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -7777,7 +7607,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -7794,7 +7624,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Calidris pugnax",
       "evidence": [
@@ -7819,7 +7649,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Actitis hypoleucos",
       "evidence": [
@@ -7844,7 +7674,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Tringa ochropus",
       "evidence": [
@@ -7869,7 +7699,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Tringa glareola",
       "evidence": [
@@ -7894,7 +7724,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Tringa totanus",
       "evidence": [
@@ -7919,7 +7749,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Tringa nebularia",
       "evidence": [
@@ -7944,7 +7774,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -7961,7 +7791,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Limosa lapponica",
       "evidence": [
@@ -7986,7 +7816,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Limosa limosa",
       "evidence": [
@@ -8011,7 +7841,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Sterna paradisaea",
       "evidence": [
@@ -8036,7 +7866,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Sternula albifrons",
       "evidence": [
@@ -8061,7 +7891,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -8078,7 +7908,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -8095,7 +7925,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Micromys minutus",
       "evidence": [
@@ -8120,7 +7950,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Apodemus flavicollis",
       "evidence": [
@@ -8145,7 +7975,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Apodemus agrarius",
       "evidence": [
@@ -8170,7 +8000,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Mus musculus",
       "evidence": [
@@ -8195,7 +8025,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Rattus norvegicus",
       "evidence": [
@@ -8220,7 +8050,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Microtus agrestis",
       "evidence": [
@@ -8245,7 +8075,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Microtus arvalis",
       "evidence": [
@@ -8270,7 +8100,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -8287,7 +8117,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Neomys fodiens",
       "evidence": [
@@ -8312,7 +8142,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Sorex minutus",
       "evidence": [
@@ -8337,7 +8167,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -8354,7 +8184,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -8371,7 +8201,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -8388,7 +8218,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -8405,7 +8235,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -8422,7 +8252,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -8439,7 +8269,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -8456,7 +8286,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Gulo gulo",
       "evidence": [
@@ -8481,7 +8311,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Vulpes lagopus",
       "evidence": [
@@ -8506,7 +8336,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -8523,7 +8353,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -8540,7 +8370,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -8557,7 +8387,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -8574,7 +8404,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -8591,7 +8421,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -8608,7 +8438,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -8625,7 +8455,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -8642,7 +8472,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -8659,7 +8489,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Tylopilus felleus",
       "evidence": [
@@ -8684,7 +8514,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -8701,7 +8531,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Hygrophoropsis aurantiaca",
       "evidence": [
@@ -8726,7 +8556,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -8743,7 +8573,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -8760,7 +8590,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -8777,7 +8607,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -8794,7 +8624,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -8811,7 +8641,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -8828,7 +8658,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Amanita virosa",
       "evidence": [
@@ -8853,7 +8683,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -8870,7 +8700,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -8887,7 +8717,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -8904,7 +8734,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -8921,7 +8751,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -8938,7 +8768,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Galerina marginata",
       "evidence": [
@@ -8963,7 +8793,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -8980,7 +8810,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -8997,7 +8827,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -9014,7 +8844,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -9031,7 +8861,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -9048,7 +8878,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -9065,7 +8895,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -9082,7 +8912,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -9099,7 +8929,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Scleroderma citrinum",
       "evidence": [
@@ -9124,7 +8954,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -9141,7 +8971,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -9158,7 +8988,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -9175,7 +9005,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -9192,7 +9022,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -9209,7 +9039,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -9226,7 +9056,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -9243,7 +9073,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -9260,7 +9090,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -9277,7 +9107,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -9294,7 +9124,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -9311,7 +9141,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -9328,7 +9158,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Agaricus xanthodermus",
       "evidence": [
@@ -9353,7 +9183,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -9370,7 +9200,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -9387,7 +9217,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -9404,7 +9234,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -9421,7 +9251,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -9438,7 +9268,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -9455,7 +9285,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -9472,7 +9302,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -9489,7 +9319,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -9506,7 +9336,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -9523,7 +9353,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -9540,7 +9370,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -9557,7 +9387,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -9574,7 +9404,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -9591,7 +9421,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -9608,7 +9438,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -9625,7 +9455,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -9642,7 +9472,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -9659,7 +9489,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -9676,7 +9506,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -9693,7 +9523,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -9710,7 +9540,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -9727,7 +9557,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -9744,7 +9574,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -9761,7 +9591,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -9778,7 +9608,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -9795,7 +9625,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -9812,7 +9642,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -9829,7 +9659,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -9846,7 +9676,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -9863,7 +9693,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -9880,7 +9710,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -9897,7 +9727,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -9914,7 +9744,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -9931,7 +9761,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -9948,7 +9778,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -9965,7 +9795,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -9982,7 +9812,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -9999,7 +9829,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -10016,7 +9846,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -10033,7 +9863,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -10050,7 +9880,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -10067,7 +9897,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -10084,7 +9914,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -10101,7 +9931,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -10118,24 +9948,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
-      "isArchived": false
-    },
-    {
-      "id": "insects-golden-ground",
-      "title": "Жужелица золотистая",
-      "category": "INSECTS",
-      "summary": "Carabus auratus — краткая справочная карточка.",
-      "body": "## Признаки\nМеталлически-зелёные надкрылья с продольными рёбрами.\n\n## Наблюдение\nФотографируй насекомое с безопасной дистанции, отмечай размеры, местообитание и дату. Не лови и не тревожь его.\n\n## Ограничения\nОкраска зависит от пола, возраста и индивидуальной изменчивости. Один признак не подтверждает вид. Не приближайся к гнёздам жалящих насекомых.\n\nКак смотреть насекомое: силуэт, крылья и размер. Близкие виды расходятся в жилках и мелких пятнах, которых на кадре может не быть.",
-      "imageAssetPath": "knowledge/photos/3c0af8b9fda1e36d761e01323c3a707773adfef7e69009d8ffc57cfcd324fe65.webp",
-      "regionalNotes": "Проверяй распространение по региональным данным.",
-      "seasonalNotes": "Активность зависит от стадии развития, сезона и погоды.",
-      "sourceTitle": "Российский предметный источник пока не добавлен.",
-      "sourceUrl": null,
-      "sourceStatus": "NEEDS_VERIFICATION",
-      "verifiedAt": null,
-      "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -10152,7 +9965,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -10169,7 +9982,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -10186,7 +9999,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -10203,7 +10016,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -10220,7 +10033,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -10237,7 +10050,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -10254,7 +10067,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -10271,7 +10084,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -10288,7 +10101,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -10305,7 +10118,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -10322,7 +10135,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -10339,7 +10152,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -10356,7 +10169,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -10373,7 +10186,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -10390,7 +10203,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -10407,7 +10220,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -10424,7 +10237,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -10441,7 +10254,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -10458,7 +10271,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -10475,7 +10288,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -10492,7 +10305,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -10509,7 +10322,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -10526,7 +10339,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -10543,7 +10356,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -10560,7 +10373,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -10577,7 +10390,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -10594,7 +10407,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -10611,7 +10424,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -10628,7 +10441,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -10645,7 +10458,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -10662,7 +10475,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -10679,7 +10492,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -10696,7 +10509,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -10713,24 +10526,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
-      "isArchived": false
-    },
-    {
-      "id": "insects-greenbottle",
-      "title": "Зелёные падальные мухи",
-      "category": "INSECTS",
-      "summary": "Lucilia — краткая справочная карточка.",
-      "body": "На фото один узнаваемый пример (Lucilia caesar), а не весь состав группы. Соседние виды могут выглядеть иначе.\n\n## Признаки\nМеталлически-зелёное тело; вид требует уточнения.\n\n## Наблюдение\nФотографируй насекомое с безопасной дистанции, отмечай размеры, местообитание и дату. Не лови и не тревожь его.\n\n## Ограничения\nОкраска зависит от пола, возраста и индивидуальной изменчивости. Один признак не подтверждает вид. Не приближайся к гнёздам жалящих насекомых.\n\nКак смотреть насекомое: силуэт, крылья и размер. Близкие виды расходятся в жилках и мелких пятнах, которых на кадре может не быть.",
-      "imageAssetPath": "knowledge/photos/398d582189f57ee07f7297d12a57c1a1980f8656eb366e4e0b28af66dc41138e.webp",
-      "regionalNotes": "Проверяй распространение по региональным данным.",
-      "seasonalNotes": "Активность зависит от стадии развития, сезона и погоды.",
-      "sourceTitle": "Российский предметный источник пока не добавлен.",
-      "sourceUrl": null,
-      "sourceStatus": "NEEDS_VERIFICATION",
-      "verifiedAt": null,
-      "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -10747,7 +10543,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -10764,7 +10560,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -10781,7 +10577,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "regions": [
         "CENTRAL",
@@ -10805,7 +10601,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -10822,7 +10618,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -10839,7 +10635,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -10856,24 +10652,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
-      "isArchived": false
-    },
-    {
-      "id": "arachnids-stretch-spider",
-      "title": "Длинночелюстные кругопряды",
-      "category": "ARACHNIDS",
-      "summary": "Tetragnatha — краткая справочная карточка.",
-      "body": "На фото один узнаваемый пример (Tetragnatha extensa), а не весь состав группы. Соседние виды могут выглядеть иначе.\n\n## Признаки\nУдлинённое тело и длинные передние ноги.\n\n## Наблюдение\nНаблюдай без контакта с животным, не разрушай паутину или убежища. При подозрении на присасывание клеща следуй официальным медицинским рекомендациям.\n\n## Ограничения\nОдин внешний признак не подтверждает вид и не позволяет оценить безопасность контакта.\n\nКак смотреть паука или клеща: рисунок тела и ног, не только общий цвет. Клеща с тела снимай, не раздавливая.",
-      "imageAssetPath": "knowledge/photos/a9df2f48ddabf86d73940d9cc0ff686395757a193e0d929a4f279c82255f32eb.webp",
-      "regionalNotes": "Российский ареал или применимость этой карточки пока не подтверждены. Сверяй данные для конкретного места.",
-      "seasonalNotes": "Активность и внешний вид меняются по сезону и стадии развития.",
-      "sourceTitle": "Российский предметный источник пока не добавлен.",
-      "sourceUrl": null,
-      "sourceStatus": "NEEDS_VERIFICATION",
-      "verifiedAt": null,
-      "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -10890,7 +10669,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -10907,7 +10686,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -10924,24 +10703,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
-      "isArchived": false
-    },
-    {
-      "id": "arachnids-pardosa",
-      "title": "Пауки рода Pardosa",
-      "category": "ARACHNIDS",
-      "summary": "Pardosa — краткая справочная карточка.",
-      "body": "На фото один узнаваемый пример (Pardosa amentata), а не весь состав группы. Соседние виды могут выглядеть иначе.\n\n## Признаки\nНебольшие быстро бегающие пауки; вид требует уточнения.\n\n## Наблюдение\nНаблюдай без контакта с животным, не разрушай паутину или убежища. При подозрении на присасывание клеща следуй официальным медицинским рекомендациям.\n\n## Ограничения\nОдин внешний признак не подтверждает вид и не позволяет оценить безопасность контакта.\n\nКак смотреть паука или клеща: рисунок тела и ног, не только общий цвет. Клеща с тела снимай, не раздавливая.",
-      "imageAssetPath": "knowledge/photos/3bc2014a87bdbe1e3f0db47ffc4e43cb76e34cae3a7a3f161af442cf69c6d3a3.webp",
-      "regionalNotes": "Российский ареал или применимость этой карточки пока не подтверждены. Сверяй данные для конкретного места.",
-      "seasonalNotes": "Активность и внешний вид меняются по сезону и стадии развития.",
-      "sourceTitle": "Российский предметный источник пока не добавлен.",
-      "sourceUrl": null,
-      "sourceStatus": "NEEDS_VERIFICATION",
-      "verifiedAt": null,
-      "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -10958,7 +10720,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -10975,7 +10737,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -10992,24 +10754,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
-      "isArchived": false
-    },
-    {
-      "id": "arachnids-crab-spiders",
-      "title": "Пауки-бокоходы",
-      "category": "ARACHNIDS",
-      "summary": "Thomisidae — краткая справочная карточка.",
-      "body": "На фото один узнаваемый пример (Misumena vatia), а не весь состав группы. Соседние виды могут выглядеть иначе.\n\n## Признаки\nПередние ноги обычно длиннее задних, движения вбок.\n\n## Наблюдение\nНаблюдай без контакта с животным, не разрушай паутину или убежища. При подозрении на присасывание клеща следуй официальным медицинским рекомендациям.\n\n## Ограничения\nОдин внешний признак не подтверждает вид и не позволяет оценить безопасность контакта.\n\nКак смотреть паука или клеща: рисунок тела и ног, не только общий цвет. Клеща с тела снимай, не раздавливая.",
-      "imageAssetPath": "knowledge/photos/3c07dcebf12bbbfb2a4e913310ecd20422a97b800aef1d48287afe64ea5cb316.webp",
-      "regionalNotes": "Российский ареал или применимость этой карточки пока не подтверждены. Сверяй данные для конкретного места.",
-      "seasonalNotes": "Активность и внешний вид меняются по сезону и стадии развития.",
-      "sourceTitle": "Российский предметный источник пока не добавлен.",
-      "sourceUrl": null,
-      "sourceStatus": "NEEDS_VERIFICATION",
-      "verifiedAt": null,
-      "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -11026,7 +10771,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -11043,7 +10788,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -11060,7 +10805,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -11077,7 +10822,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -11094,7 +10839,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -11111,7 +10856,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -11128,7 +10873,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -11145,7 +10890,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -11162,7 +10907,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -11179,7 +10924,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -11196,7 +10941,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -11213,7 +10958,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "regions": [
         "CENTRAL",
@@ -11236,24 +10981,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
-      "isArchived": false
-    },
-    {
-      "id": "amphibians-agile-frog",
-      "title": "Прыткая лягушка",
-      "category": "AMPHIBIANS",
-      "summary": "Rana dalmatina — краткая справочная карточка.",
-      "body": "## Признаки\nДлинные задние ноги и буроватая окраска.\n\n## Наблюдение\nНаблюдай с берега, не бери животное в руки и не переноси между водоёмами.\n\n## Ограничения\nОдин внешний признак не подтверждает вид и не позволяет оценить безопасность контакта.\n\nКак смотреть амфибию: форма тела, кожа и то, сидит ли она в воде. Не бери животное в руки без нужды.",
-      "imageAssetPath": "knowledge/photos/7ece2959267c98806ab698ade8c995d868f197bd3ea388121ea1302ba267e208.webp",
-      "regionalNotes": "Российский ареал или применимость этой карточки пока не подтверждены. Сверяй данные для конкретного места.",
-      "seasonalNotes": "Активность и внешний вид меняются по сезону и стадии развития.",
-      "sourceTitle": "Российский предметный источник пока не добавлен.",
-      "sourceUrl": null,
-      "sourceStatus": "NEEDS_VERIFICATION",
-      "verifiedAt": null,
-      "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -11270,7 +10998,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -11287,7 +11015,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -11304,7 +11032,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -11321,7 +11049,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -11338,7 +11066,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -11355,7 +11083,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -11372,7 +11100,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -11389,7 +11117,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -11406,7 +11134,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -11423,7 +11151,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -11440,26 +11168,8 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
-    },
-    {
-      "id": "amphibians-alpine-newt",
-      "title": "Альпийский тритон",
-      "category": "AMPHIBIANS",
-      "summary": "Ichthyosaura alpestris — краткая справочная карточка.",
-      "body": "## Признаки\nЯркое оранжевое брюхо, распространение регионально ограничено.\n\n## Наблюдение\nНаблюдай с берега, не бери животное в руки и не переноси между водоёмами.\n\n## Ограничения\nОдин внешний признак не подтверждает вид и не позволяет оценить безопасность контакта.\n\nКак смотреть амфибию: форма тела, кожа и то, сидит ли она в воде. Не бери животное в руки без нужды.",
-      "imageAssetPath": "knowledge/photos/5ff0bbc0ae57113b4c97dad3b540cdd043e5e38c2a58cdf512bc0cbcc9546490.webp",
-      "regionalNotes": "Карточка архивирована до подтверждения применимости для России. Отсутствие найденных записей само по себе не доказывает отсутствие вида.",
-      "seasonalNotes": "Активность и внешний вид меняются по сезону и стадии развития.",
-      "sourceTitle": "Российский предметный источник пока не добавлен.",
-      "sourceUrl": null,
-      "sourceStatus": "NEEDS_VERIFICATION",
-      "verifiedAt": null,
-      "isOfflineAvailable": true,
-      "catalogRevision": 45,
-      "isArchived": true,
-      "scientificName": "Ichthyosaura alpestris"
     },
     {
       "id": "reptiles-viviparous-lizard",
@@ -11475,7 +11185,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -11492,7 +11202,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -11509,7 +11219,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -11526,7 +11236,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -11543,26 +11253,8 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
-    },
-    {
-      "id": "reptiles-barred-grass-snake",
-      "title": "Западный уж",
-      "category": "REPTILES",
-      "summary": "Natrix helvetica — краткая справочная карточка.",
-      "body": "## Признаки\nБоковые тёмные отметины; распространение отличается от обыкновенного ужа.\n\n## Наблюдение\nНаблюдай издалека, не пытайся ловить или перемещать животное. Любую неизвестную змею оставь в покое.\n\n## Ограничения\nОдин внешний признак не подтверждает вид и не позволяет оценить безопасность контакта.\n\nКак смотреть рептилию: форма головы, рисунок и место. К змеям не приближайся ради кадра.",
-      "imageAssetPath": "knowledge/photos/0fc70fed27c4fc4891ba109f68f0140fb99b6d7d999bf056fa7a12bebd6ea7e5.webp",
-      "regionalNotes": "Карточка архивирована до подтверждения применимости для России. Отсутствие найденных записей само по себе не доказывает отсутствие вида.",
-      "seasonalNotes": "Активность и внешний вид меняются по сезону и стадии развития.",
-      "sourceTitle": "Российский предметный источник пока не добавлен.",
-      "sourceUrl": null,
-      "sourceStatus": "NEEDS_VERIFICATION",
-      "verifiedAt": null,
-      "isOfflineAvailable": true,
-      "catalogRevision": 45,
-      "isArchived": true,
-      "scientificName": "Natrix helvetica"
     },
     {
       "id": "reptiles-smooth-snake",
@@ -11578,7 +11270,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -11595,7 +11287,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "regions": [
         "CENTRAL",
@@ -11619,7 +11311,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -11636,7 +11328,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false
     },
     {
@@ -11653,7 +11345,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1797120000000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Acipenser dauricus",
       "regions": [
@@ -11686,7 +11378,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1797120000000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Comephorus baikalensis",
       "regions": [
@@ -11714,7 +11406,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Salamandrella keyserlingii",
       "regions": [
@@ -11738,7 +11430,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Bombina orientalis",
       "regions": [
@@ -11761,7 +11453,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Elaphe schrenckii",
       "regions": [
@@ -11784,7 +11476,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Pusa sibirica",
       "regions": [
@@ -11830,7 +11522,7 @@
           "sourceUrl": "https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=2346630&has_coordinate=true&has_geospatial_issue=false"
         }
       ],
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "subjects": [
         "Приморский край",
         "Хабаровский край",
@@ -11870,7 +11562,7 @@
           "sourceUrl": "https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=2337594&has_coordinate=true&has_geospatial_issue=false"
         }
       ],
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "subjects": [
         "Приморский край",
         "Хабаровский край",
@@ -11908,7 +11600,7 @@
           "sourceUrl": "https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=2351406&has_coordinate=true&has_geospatial_issue=false"
         }
       ],
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "subjects": [
         "Сахалинская область"
       ]
@@ -11946,7 +11638,7 @@
           "sourceUrl": "https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=2351408&has_coordinate=true&has_geospatial_issue=false"
         }
       ],
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "subjects": [
         "Республика Саха (Якутия)",
         "Красноярский край",
@@ -11984,7 +11676,7 @@
           "sourceUrl": "https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=2334857&has_coordinate=true&has_geospatial_issue=false"
         }
       ],
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "subjects": [
         "Иркутская область",
         "Республика Бурятия"
@@ -12019,7 +11711,7 @@
           "sourceUrl": "https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=2402124&has_coordinate=true&has_geospatial_issue=false"
         }
       ],
-      "catalogRevision": 45
+      "catalogRevision": 46
     },
     {
       "id": "fish-siberian-sturgeon",
@@ -12050,7 +11742,7 @@
           "sourceUrl": "https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=4287131&has_coordinate=true&has_geospatial_issue=false"
         }
       ],
-      "catalogRevision": 45
+      "catalogRevision": 46
     },
     {
       "id": "fish-silver-carp",
@@ -12081,7 +11773,7 @@
           "sourceUrl": "https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=2362473&has_coordinate=true&has_geospatial_issue=false"
         }
       ],
-      "catalogRevision": 45
+      "catalogRevision": 46
     },
     {
       "id": "fish-chum",
@@ -12112,7 +11804,7 @@
           "sourceUrl": "https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=5204014&has_coordinate=true&has_geospatial_issue=false"
         }
       ],
-      "catalogRevision": 45
+      "catalogRevision": 46
     },
     {
       "id": "fish-sockeye",
@@ -12143,7 +11835,7 @@
           "sourceUrl": "https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=5204039&has_coordinate=true&has_geospatial_issue=false"
         }
       ],
-      "catalogRevision": 45
+      "catalogRevision": 46
     },
     {
       "id": "fish-pink-salmon",
@@ -12174,7 +11866,7 @@
           "sourceUrl": "https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=5204037&has_coordinate=true&has_geospatial_issue=false"
         }
       ],
-      "catalogRevision": 45
+      "catalogRevision": 46
     },
     {
       "id": "fish-coho",
@@ -12205,7 +11897,7 @@
           "sourceUrl": "https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=5204034&has_coordinate=true&has_geospatial_issue=false"
         }
       ],
-      "catalogRevision": 45
+      "catalogRevision": 46
     },
     {
       "id": "fish-pollock",
@@ -12236,7 +11928,7 @@
           "sourceUrl": "https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=2415769&has_coordinate=true&has_geospatial_issue=false"
         }
       ],
-      "catalogRevision": 45
+      "catalogRevision": 46
     },
     {
       "id": "fish-atlantic-cod",
@@ -12267,7 +11959,7 @@
           "sourceUrl": "https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=8084280&has_coordinate=true&has_geospatial_issue=false"
         }
       ],
-      "catalogRevision": 45
+      "catalogRevision": 46
     },
     {
       "id": "fish-pacific-cod",
@@ -12298,7 +11990,7 @@
           "sourceUrl": "https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=2415853&has_coordinate=true&has_geospatial_issue=false"
         }
       ],
-      "catalogRevision": 45
+      "catalogRevision": 46
     },
     {
       "id": "fish-navaga",
@@ -12329,7 +12021,7 @@
           "sourceUrl": "https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=5214950&has_coordinate=true&has_geospatial_issue=false"
         }
       ],
-      "catalogRevision": 45
+      "catalogRevision": 46
     },
     {
       "id": "fish-far-east-navaga",
@@ -12360,7 +12052,7 @@
           "sourceUrl": "https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=5214948&has_coordinate=true&has_geospatial_issue=false"
         }
       ],
-      "catalogRevision": 45
+      "catalogRevision": 46
     },
     {
       "id": "fish-halibut",
@@ -12391,7 +12083,7 @@
           "sourceUrl": "https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=2409218&has_coordinate=true&has_geospatial_issue=false"
         }
       ],
-      "catalogRevision": 45
+      "catalogRevision": 46
     },
     {
       "id": "fish-greenland-halibut",
@@ -12422,7 +12114,7 @@
           "sourceUrl": "https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=2409383&has_coordinate=true&has_geospatial_issue=false"
         }
       ],
-      "catalogRevision": 45
+      "catalogRevision": 46
     },
     {
       "id": "fish-arctic-polar-cod",
@@ -12453,7 +12145,7 @@
           "sourceUrl": "https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=2415752&has_coordinate=true&has_geospatial_issue=false"
         }
       ],
-      "catalogRevision": 45
+      "catalogRevision": 46
     },
     {
       "id": "animal-stellers-sea-lion",
@@ -12489,7 +12181,7 @@
           "sourceUrl": "https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=2433462&has_coordinate=true&has_geospatial_issue=false"
         }
       ],
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "subjects": [
         "Сахалинская область",
         "Камчатский край",
@@ -12531,7 +12223,7 @@
           "sourceUrl": "https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=2434791&has_coordinate=true&has_geospatial_issue=false"
         }
       ],
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "subjects": [
         "Приморский край",
         "Сахалинская область",
@@ -12568,7 +12260,7 @@
           "sourceUrl": "https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=2433670&has_coordinate=true&has_geospatial_issue=false"
         }
       ],
-      "catalogRevision": 45
+      "catalogRevision": 46
     },
     {
       "id": "animal-kamchatka-marmot",
@@ -12602,7 +12294,7 @@
           "sourceUrl": "https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=2437376&has_coordinate=true&has_geospatial_issue=false"
         }
       ],
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "subjects": [
         "Камчатский край",
         "Республика Саха (Якутия)"
@@ -12637,7 +12329,7 @@
           "sourceUrl": "https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=2440988&has_coordinate=true&has_geospatial_issue=false"
         }
       ],
-      "catalogRevision": 45
+      "catalogRevision": 46
     },
     {
       "id": "animal-snow-leopard",
@@ -12668,7 +12360,7 @@
           "sourceUrl": "https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=2435238&has_coordinate=true&has_geospatial_issue=false"
         }
       ],
-      "catalogRevision": 45
+      "catalogRevision": 46
     },
     {
       "id": "animal-amur-lemming",
@@ -12699,7 +12391,7 @@
           "sourceUrl": "https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=5219839&has_coordinate=true&has_geospatial_issue=false"
         }
       ],
-      "catalogRevision": 45
+      "catalogRevision": 46
     },
     {
       "id": "bird-stellers-sea-eagle",
@@ -12734,7 +12426,7 @@
           "sourceUrl": "https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=2480445&has_coordinate=true&has_geospatial_issue=false"
         }
       ],
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "subjects": [
         "Сахалинская область",
         "Камчатский край",
@@ -12770,7 +12462,7 @@
           "sourceUrl": "https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=2474944&has_coordinate=true&has_geospatial_issue=false"
         }
       ],
-      "catalogRevision": 45
+      "catalogRevision": 46
     },
     {
       "id": "bird-daurian-crane",
@@ -12805,7 +12497,7 @@
           "sourceUrl": "https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=2474942&has_coordinate=true&has_geospatial_issue=false"
         }
       ],
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "subjects": [
         "Амурская область",
         "Приморский край",
@@ -12841,7 +12533,7 @@
           "sourceUrl": "https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=9235549&has_coordinate=true&has_geospatial_issue=false"
         }
       ],
-      "catalogRevision": 45
+      "catalogRevision": 46
     },
     {
       "id": "bird-mandarin",
@@ -12872,7 +12564,7 @@
           "sourceUrl": "https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=2498388&has_coordinate=true&has_geospatial_issue=false"
         }
       ],
-      "catalogRevision": 45
+      "catalogRevision": 46
     },
     {
       "id": "plant-korean-pine",
@@ -12906,7 +12598,7 @@
           "sourceUrl": "https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=5284979&has_coordinate=true&has_geospatial_issue=false"
         }
       ],
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "subjects": [
         "Приморский край",
         "Хабаровский край",
@@ -12946,7 +12638,7 @@
           "sourceUrl": "https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=2686170&has_coordinate=true&has_geospatial_issue=false"
         }
       ],
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "subjects": [
         "Красноярский край",
         "Республика Саха (Якутия)",
@@ -12987,7 +12679,7 @@
           "sourceUrl": "https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=5285355&has_coordinate=true&has_geospatial_issue=false"
         }
       ],
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "subjects": [
         "Камчатский край",
         "Сахалинская область",
@@ -13024,7 +12716,7 @@
           "sourceUrl": "https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=7327670&has_coordinate=true&has_geospatial_issue=false"
         }
       ],
-      "catalogRevision": 45
+      "catalogRevision": 46
     },
     {
       "id": "plant-siberian-spruce",
@@ -13055,7 +12747,7 @@
           "sourceUrl": "https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=5284765&has_coordinate=true&has_geospatial_issue=false"
         }
       ],
-      "catalogRevision": 45
+      "catalogRevision": 46
     },
     {
       "id": "plant-manchurian-walnut",
@@ -13086,7 +12778,7 @@
           "sourceUrl": "https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=4205640&has_coordinate=true&has_geospatial_issue=false"
         }
       ],
-      "catalogRevision": 45
+      "catalogRevision": 46
     },
     {
       "id": "plant-amur-cork-tree",
@@ -13117,7 +12809,7 @@
           "sourceUrl": "https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=3190154&has_coordinate=true&has_geospatial_issue=false"
         }
       ],
-      "catalogRevision": 45
+      "catalogRevision": 46
     },
     {
       "id": "amphibians-far-eastern-frog",
@@ -13152,7 +12844,7 @@
           "sourceUrl": "https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=2426803&has_coordinate=true&has_geospatial_issue=false"
         }
       ],
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "subjects": [
         "Приморский край",
         "Хабаровский край",
@@ -13188,7 +12880,7 @@
           "sourceUrl": "https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=2426773&has_coordinate=true&has_geospatial_issue=false"
         }
       ],
-      "catalogRevision": 45
+      "catalogRevision": 46
     },
     {
       "id": "reptiles-pallas-pitviper",
@@ -13219,7 +12911,7 @@
           "sourceUrl": "https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=8544034&has_coordinate=true&has_geospatial_issue=false"
         }
       ],
-      "catalogRevision": 45
+      "catalogRevision": 46
     },
     {
       "id": "reptiles-transcaucasian-ratsnake",
@@ -13250,7 +12942,7 @@
           "sourceUrl": "https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=2458535&has_coordinate=true&has_geospatial_issue=false"
         }
       ],
-      "catalogRevision": 45
+      "catalogRevision": 46
     },
     {
       "id": "insects-dybowski-swallowtail",
@@ -13281,7 +12973,7 @@
           "sourceUrl": "https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=1937819&has_coordinate=true&has_geospatial_issue=false"
         }
       ],
-      "catalogRevision": 45
+      "catalogRevision": 46
     },
     {
       "id": "insects-maack-swallowtail",
@@ -13316,7 +13008,7 @@
           "sourceUrl": "https://www.gbif.org/occurrence/search?country=RU&occurrence_status=present&taxon_key=1938168&has_coordinate=true&has_geospatial_issue=false"
         }
       ],
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "subjects": [
         "Приморский край",
         "Хабаровский край",
@@ -13843,7 +13535,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Martes zibellina",
       "regions": [],
@@ -13870,7 +13562,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Eutamias sibiricus",
       "regions": [],
@@ -13897,7 +13589,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Desmana moschata",
       "regions": [],
@@ -13924,7 +13616,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Marmota bobak",
       "regions": [],
@@ -13951,7 +13643,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Mustela sibirica",
       "regions": [],
@@ -13978,7 +13670,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Marmota baibacina",
       "regions": [],
@@ -14005,7 +13697,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Marmota sibirica",
       "regions": [],
@@ -14032,7 +13724,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Cricetus cricetus",
       "regions": [],
@@ -14059,7 +13751,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Phodopus roborovskii",
       "regions": [],
@@ -14086,7 +13778,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Cricetulus longicaudatus",
       "regions": [],
@@ -14113,7 +13805,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Mesocricetus raddei",
       "regions": [],
@@ -14140,7 +13832,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Tscherskia triton",
       "regions": [],
@@ -14236,7 +13928,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Panthera tigris",
       "regions": [],
@@ -14263,7 +13955,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Panthera pardus",
       "regions": [],
@@ -14290,7 +13982,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "scientificName": "Ursus maritimus",
       "regions": [],
@@ -14650,7 +14342,7 @@
       "sourceUrl": "https://www.fishbase.se/summary/Misgurnus-fossilis",
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "evidence": [
         {
           "kind": "TAXONOMY",
@@ -14677,7 +14369,7 @@
       "sourceUrl": "https://www.fishbase.se/country/CountrySpeciesSummary.php?c_code=643&genusname=Cobitis&speciesname=taenia",
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "evidence": [
         {
           "kind": "TAXONOMY",
@@ -14704,7 +14396,7 @@
       "sourceUrl": "https://www.fishbase.se/summary/Rhodeus_amarus.html",
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1796947200000,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "evidence": [
         {
           "kind": "TAXONOMY",
@@ -14754,7 +14446,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1797638400000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "regions": [
         "EUROPEAN_NORTH"
@@ -14787,7 +14479,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1797638400000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "regions": [
         "CENTRAL"
@@ -14820,7 +14512,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1797638400000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "regions": [
         "FAR_EAST"
@@ -14853,7 +14545,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1797638400000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "regions": [
         "FAR_EAST"
@@ -14886,7 +14578,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1797638400000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "regions": [
         "NORTHWEST"
@@ -14919,7 +14611,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1797638400000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "regions": [
         "VOLGA"
@@ -14952,7 +14644,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1797638400000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "regions": [
         "FAR_EAST"
@@ -14985,7 +14677,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1797638400000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "regions": [
         "FAR_EAST"
@@ -15018,7 +14710,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1797638400000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "regions": [
         "FAR_EAST"
@@ -15051,7 +14743,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1797638400000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "regions": [
         "CHUKOTKA",
@@ -15086,7 +14778,7 @@
       "sourceStatus": "PARTIALLY_VERIFIED",
       "verifiedAt": 1797638400000,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "regions": [
         "FAR_EAST"
@@ -15120,7 +14812,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "regions": [
         "ALTAI",
@@ -15144,7 +14836,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "regions": [
         "ALTAI",
@@ -15167,7 +14859,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "regions": [
         "ARCTIC",
@@ -15192,7 +14884,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "regions": [
         "ARCTIC",
@@ -15216,7 +14908,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "regions": [
         "TRANSBAIKAL",
@@ -15239,7 +14931,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "regions": [
         "ALTAI",
@@ -15267,7 +14959,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "regions": [
         "EUROPEAN_NORTH",
@@ -15293,7 +14985,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "regions": [
         "WEST_SIBERIA",
@@ -15318,7 +15010,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "regions": [
         "EAST_SIBERIA",
@@ -15341,7 +15033,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "regions": [
         "VOLGA",
@@ -15367,7 +15059,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "regions": [
         "AMUR",
@@ -15391,7 +15083,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "regions": [
         "SOUTH",
@@ -15414,7 +15106,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "regions": [
         "CENTRAL",
@@ -15438,7 +15130,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "regions": [
         "NORTHWEST",
@@ -15463,7 +15155,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "regions": [
         "CENTRAL",
@@ -15489,7 +15181,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "regions": [
         "NORTHWEST",
@@ -15514,7 +15206,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "regions": [
         "CENTRAL",
@@ -15539,7 +15231,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "regions": [
         "ARCTIC",
@@ -15564,7 +15256,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "regions": [
         "ALTAI",
@@ -15590,7 +15282,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "regions": [
         "PRIMORYE",
@@ -15614,7 +15306,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "regions": [
         "CENTRAL",
@@ -15638,7 +15330,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "regions": [
         "CENTRAL",
@@ -15662,7 +15354,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "regions": [
         "CENTRAL",
@@ -15687,7 +15379,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "regions": [
         "CENTRAL",
@@ -15713,7 +15405,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "regions": [
         "NORTHWEST",
@@ -15738,7 +15430,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "regions": [
         "KAMCHATKA",
@@ -15762,7 +15454,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "regions": [
         "KAMCHATKA",
@@ -15788,7 +15480,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "regions": [
         "PRIMORYE",
@@ -15813,7 +15505,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "regions": [
         "URALS",
@@ -15841,7 +15533,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "regions": [
         "NORTHWEST",
@@ -15867,7 +15559,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "regions": [
         "NORTHWEST",
@@ -15893,7 +15585,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "regions": [
         "NORTHWEST",
@@ -15920,7 +15612,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "regions": [
         "CENTRAL",
@@ -15946,7 +15638,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 45,
+      "catalogRevision": 46,
       "isArchived": false,
       "regions": [
         "EUROPEAN_NORTH",

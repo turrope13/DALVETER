@@ -4011,18 +4011,6 @@
     "assetPath": "knowledge/photos/3a9694042bf549d0d82c2844c2216045b34a65123beecd8bdf3b0c5466ac35b3.webp",
     "sha256": "3a9694042bf549d0d82c2844c2216045b34a65123beecd8bdf3b0c5466ac35b3"
   },
-  "reptiles-barred-grass-snake": {
-    "author": "Benny Trapp",
-    "sourceUrl": "https://commons.wikimedia.org/?curid=61661110",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/BennyTrapp_Natrix_helvetica.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "license": "CC-BY-SA-4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "description": "Западный уж. Фото из Wikimedia Commons.",
-    "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
-    "identityReviewed": true,
-    "assetPath": "knowledge/photos/0fc70fed27c4fc4891ba109f68f0140fb99b6d7d999bf056fa7a12bebd6ea7e5.webp",
-    "sha256": "0fc70fed27c4fc4891ba109f68f0140fb99b6d7d999bf056fa7a12bebd6ea7e5"
-  },
   "reptiles-adder": {
     "author": "Charles J. Sharp",
     "sourceUrl": "https://commons.wikimedia.org/?curid=157317219",
@@ -4273,18 +4261,6 @@
     "sourceUrl": "https://commons.wikimedia.org/?curid=76550984",
     "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/09/Viviparous_lizard_%28Zootoca_vivipara%29_in_the_Aamsveen%2C_The_Netherlands.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
     "description": "Живородящая ящерица",
-    "transformations": "Resized to <=960px long edge, EXIF stripped, converted to WebP (q=76)"
-  },
-  "amphibians-agile-frog": {
-    "assetPath": "knowledge/photos/7ece2959267c98806ab698ade8c995d868f197bd3ea388121ea1302ba267e208.webp",
-    "sha256": "7ece2959267c98806ab698ade8c995d868f197bd3ea388121ea1302ba267e208",
-    "identityReviewed": true,
-    "author": "Holger Krisp",
-    "license": "CC-BY-3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-    "sourceUrl": "https://commons.wikimedia.org/?curid=15647702",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Springfrosch-Rana-dalmatina.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "description": "Прыткая лягушка",
     "transformations": "Resized to <=960px long edge, EXIF stripped, converted to WebP (q=76)"
   },
   "amphibians-common-toad": {
@@ -5487,18 +5463,6 @@
     "description": "Оса германская",
     "transformations": "Resized to <=960px long edge, EXIF stripped, converted to WebP (q=76)"
   },
-  "insects-golden-ground": {
-    "assetPath": "knowledge/photos/3c0af8b9fda1e36d761e01323c3a707773adfef7e69009d8ffc57cfcd324fe65.webp",
-    "sha256": "3c0af8b9fda1e36d761e01323c3a707773adfef7e69009d8ffc57cfcd324fe65",
-    "identityReviewed": true,
-    "author": "Udo Schmidt from Deutschland",
-    "license": "CC-BY-SA-2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "sourceUrl": "https://commons.wikimedia.org/?curid=38491026",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/44/Carabus_auratus_Linn%C3%A9%2C_1761_%282987337736%29_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "description": "Жужелица золотистая",
-    "transformations": "Resized to <=960px long edge, EXIF stripped, converted to WebP (q=76)"
-  },
   "insects-great-diving": {
     "assetPath": "knowledge/photos/5a623863fd9a8ccbae1e1fb8d6a00cf47d7fcaad240f7f2f8b84b074d946276f.webp",
     "sha256": "5a623863fd9a8ccbae1e1fb8d6a00cf47d7fcaad240f7f2f8b84b074d946276f",
@@ -5991,18 +5955,6 @@
     "sha256": "d8431943a55863b291747d2e0d76505c7b0c524867f96986a6a4bd226372987c",
     "assetPath": "knowledge/photos/d8431943a55863b291747d2e0d76505c7b0c524867f96986a6a4bd226372987c.webp"
   },
-  "plants-cotton-grass": {
-    "author": "Elke Freese",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wollgras_Eriophorum_vaginatum.jpg",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Wollgras_Eriophorum_vaginatum.jpg",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "description": "Пушицы. Пример группы, не все виды карточки: Eriophorum vaginatum.",
-    "transformations": "Длинная сторона до 1024 px, WebP, без EXIF и GPS.",
-    "identityReviewed": true,
-    "sha256": "cc4840eab02a20b8135b8734063a63732f9b80a09e11854bc94f35f5158c0681",
-    "assetPath": "knowledge/photos/cc4840eab02a20b8135b8734063a63732f9b80a09e11854bc94f35f5158c0681.webp"
-  },
   "birds-common-gull": {
     "author": "Andreas Trepte",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Larus_canus_Common_Gull_in_Norway.jpg",
@@ -6015,18 +5967,6 @@
     "sha256": "8bb5d9788a7de5c057d3677f503e16dc76ff026310301e9f907fc131ea814e96",
     "assetPath": "knowledge/photos/8bb5d9788a7de5c057d3677f503e16dc76ff026310301e9f907fc131ea814e96.webp"
   },
-  "plants-cattail": {
-    "author": "Peter O'Connor aka anemoneprojectors from Stevenage, United Kingdom",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bulrush_%28Typha_latifolia%29_%288139113636%29.jpg",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Bulrush_%28Typha_latifolia%29_%288139113636%29.jpg",
-    "license": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "description": "Рогозы. Пример группы, не все виды карточки: Typha latifolia.",
-    "transformations": "Длинная сторона до 1024 px, WebP, без EXIF и GPS.",
-    "identityReviewed": true,
-    "sha256": "5f1241e0181ffcb941541a151ca0f5b212276bde4b6ae03e288b4af4ac0910bf",
-    "assetPath": "knowledge/photos/5f1241e0181ffcb941541a151ca0f5b212276bde4b6ae03e288b4af4ac0910bf.webp"
-  },
   "mammals-grey-seal": {
     "author": "Diego Delso",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Focas_grises_%28Halichoerus_grypus%29%2C_playa_de_Horsey%2C_Norfolk%2C_Inglaterra%2C_2022-11-20%2C_DD_11.jpg",
@@ -6038,42 +5978,6 @@
     "identityReviewed": true,
     "sha256": "a9e29b09d4f2410485f8b5416ceb4071fa1710b6f27c860883318cf8b9d0b039",
     "assetPath": "knowledge/photos/a9e29b09d4f2410485f8b5416ceb4071fa1710b6f27c860883318cf8b9d0b039.webp"
-  },
-  "plants-wintergreen": {
-    "author": "Wikimedia Commons",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Illustration_Pyrola_rotundifolia0.jpg",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/43/Illustration_Pyrola_rotundifolia0.jpg",
-    "license": "Public domain",
-    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Illustration_Pyrola_rotundifolia0.jpg",
-    "description": "Грушанки. Пример группы, не все виды карточки: Pyrola rotundifolia.",
-    "transformations": "Длинная сторона до 1024 px, WebP, без EXIF и GPS.",
-    "identityReviewed": true,
-    "sha256": "dbc33f1683d469df80fcc6b1b40c9a33b841414206e2f8de340e7dfe4e84c5b0",
-    "assetPath": "knowledge/photos/dbc33f1683d469df80fcc6b1b40c9a33b841414206e2f8de340e7dfe4e84c5b0.webp"
-  },
-  "plants-buttercup": {
-    "author": "Wikimedia Commons",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Illustration_Ranunculus_acris0.jpg",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Illustration_Ranunculus_acris0.jpg",
-    "license": "Public domain",
-    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Illustration_Ranunculus_acris0.jpg",
-    "description": "Лютики. Пример группы, не все виды карточки: Ranunculus acris.",
-    "transformations": "Длинная сторона до 1024 px, WebP, без EXIF и GPS.",
-    "identityReviewed": true,
-    "sha256": "992b2b2809b944840a8d26c5b3f39eb683171b3d51aa802132e3746dddae29a2",
-    "assetPath": "knowledge/photos/992b2b2809b944840a8d26c5b3f39eb683171b3d51aa802132e3746dddae29a2.webp"
-  },
-  "plants-valerian": {
-    "author": "Ivar Leidus",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Valeriana_officinalis_inflorescence_-_Niitv%C3%A4lja.jpg",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/af/Valeriana_officinalis_inflorescence_-_Niitv%C3%A4lja.jpg",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "description": "Валерианы. Пример группы, не все виды карточки: Valeriana officinalis.",
-    "transformations": "Длинная сторона до 1024 px, WebP, без EXIF и GPS.",
-    "identityReviewed": true,
-    "sha256": "f159963a95b58300b554ce139761996cd03f9d1fc2c2cb0b061057149973e180",
-    "assetPath": "knowledge/photos/f159963a95b58300b554ce139761996cd03f9d1fc2c2cb0b061057149973e180.webp"
   },
   "plants-bogbean": {
     "author": "Arnstein Rønning",
@@ -6098,42 +6002,6 @@
     "identityReviewed": true,
     "sha256": "50d7b2214484a768e45285bf501780ccde159da3e8176ac74785eca9daa0519f",
     "assetPath": "knowledge/photos/50d7b2214484a768e45285bf501780ccde159da3e8176ac74785eca9daa0519f.webp"
-  },
-  "plants-sedges": {
-    "author": "Petr Filippov",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Carex_acuta1.JPG",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Carex_acuta1.JPG",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "description": "Осоки. Пример группы, не все виды карточки: Carex acuta.",
-    "transformations": "Длинная сторона до 1024 px, WebP, без EXIF и GPS.",
-    "identityReviewed": true,
-    "sha256": "030bb3b9e17ee2be59c164ad9af45287a50d48973dd03faa1a914ca5e106f6b3",
-    "assetPath": "knowledge/photos/030bb3b9e17ee2be59c164ad9af45287a50d48973dd03faa1a914ca5e106f6b3.webp"
-  },
-  "plants-wood-rush": {
-    "author": "Daderot",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Luzula_pilosa_-_Berlin_Botanical_Garden_-_IMG_8652.JPG",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Luzula_pilosa_-_Berlin_Botanical_Garden_-_IMG_8652.JPG",
-    "license": "Public domain",
-    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Luzula_pilosa_-_Berlin_Botanical_Garden_-_IMG_8652.JPG",
-    "description": "Ожики. Пример группы, не все виды карточки: Luzula pilosa.",
-    "transformations": "Длинная сторона до 1024 px, WebP, без EXIF и GPS.",
-    "identityReviewed": true,
-    "sha256": "78f87b39db74e0ac8a6b810df1b17c4d8d175efd86c6b1687ab6ddc2194d8af3",
-    "assetPath": "knowledge/photos/78f87b39db74e0ac8a6b810df1b17c4d8d175efd86c6b1687ab6ddc2194d8af3.webp"
-  },
-  "plants-bluegrass": {
-    "author": "Rasbak",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Veldbeemdgras_Poa_pratensis.jpg",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Veldbeemdgras_Poa_pratensis.jpg",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "description": "Мятлики. Пример группы, не все виды карточки: Poa pratensis.",
-    "transformations": "Длинная сторона до 1024 px, WebP, без EXIF и GPS.",
-    "identityReviewed": true,
-    "sha256": "9b4b5f1e50a0258b77ca4a2a25a0368218c721c0b2277c501074c9e5434f5c33",
-    "assetPath": "knowledge/photos/9b4b5f1e50a0258b77ca4a2a25a0368218c721c0b2277c501074c9e5434f5c33.webp"
   },
   "birds-willow-warbler": {
     "author": "Andreas Trepte",
@@ -6507,18 +6375,6 @@
     "sha256": "340afd4af4025a8f7e16da6d30b4adf87dc35331cfade893da7b1bd3c4238864",
     "assetPath": "knowledge/photos/340afd4af4025a8f7e16da6d30b4adf87dc35331cfade893da7b1bd3c4238864.webp"
   },
-  "insects-greenbottle": {
-    "author": "B59210",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lucilia_caesar.jpg",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/58/Lucilia_caesar.jpg",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "description": "Зелёные падальные мухи. Пример группы, не все виды карточки: Lucilia caesar.",
-    "transformations": "Длинная сторона до 1024 px, WebP, без EXIF и GPS.",
-    "identityReviewed": true,
-    "sha256": "398d582189f57ee07f7297d12a57c1a1980f8656eb366e4e0b28af66dc41138e",
-    "assetPath": "knowledge/photos/398d582189f57ee07f7297d12a57c1a1980f8656eb366e4e0b28af66dc41138e.webp"
-  },
   "arachnids-four-spot": {
     "author": "Charles J. Sharp",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Four-spotted_orb_weaver_%28Araneus_quadratus%29_female_on_wild_carrot_%28Daucus_carota%29_seed_head_Uckermark.jpg",
@@ -6555,18 +6411,6 @@
     "sha256": "e0d692874cc2a00a9e4b16c593c0ecc02c58e2121366a235c80b38858265953a",
     "assetPath": "knowledge/photos/e0d692874cc2a00a9e4b16c593c0ecc02c58e2121366a235c80b38858265953a.webp"
   },
-  "arachnids-stretch-spider": {
-    "author": "Didier Descouens",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%28MHNT%29_Tetragnatha_extensa_on_Philadelphus_coronarius.jpg",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f5/%28MHNT%29_Tetragnatha_extensa_on_Philadelphus_coronarius.jpg",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "description": "Длинночелюстные кругопряды. Пример группы, не все виды карточки: Tetragnatha extensa.",
-    "transformations": "Длинная сторона до 1024 px, WebP, без EXIF и GPS.",
-    "identityReviewed": true,
-    "sha256": "a9df2f48ddabf86d73940d9cc0ff686395757a193e0d929a4f279c82255f32eb",
-    "assetPath": "knowledge/photos/a9df2f48ddabf86d73940d9cc0ff686395757a193e0d929a4f279c82255f32eb.webp"
-  },
   "arachnids-nursery-web": {
     "author": "Charles J. Sharp",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nursery_web_spider_%28Pisaura_mirabilis%29_2.jpg",
@@ -6579,18 +6423,6 @@
     "sha256": "8563e2efa6aeb08d1fda041e3c051c804d5904f6482382dac2c40d3dc06dad79",
     "assetPath": "knowledge/photos/8563e2efa6aeb08d1fda041e3c051c804d5904f6482382dac2c40d3dc06dad79.webp"
   },
-  "arachnids-pardosa": {
-    "author": "Jörg Hempel",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pardosa_amentata_LC0272.jpg",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/da/Pardosa_amentata_LC0272.jpg",
-    "license": "CC BY-SA 3.0 de",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "description": "Пауки рода Pardosa. Пример группы, не все виды карточки: Pardosa amentata.",
-    "transformations": "Длинная сторона до 1024 px, WebP, без EXIF и GPS.",
-    "identityReviewed": true,
-    "sha256": "3bc2014a87bdbe1e3f0db47ffc4e43cb76e34cae3a7a3f161af442cf69c6d3a3",
-    "assetPath": "knowledge/photos/3bc2014a87bdbe1e3f0db47ffc4e43cb76e34cae3a7a3f161af442cf69c6d3a3.webp"
-  },
   "arachnids-zebra-jumper": {
     "author": "Kaldari",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kaldari_Salticus_scenicus_male_01.jpg",
@@ -6602,18 +6434,6 @@
     "identityReviewed": true,
     "sha256": "32847c14e9d53893b7e6337b120935b855a2db7cf5923ad42268eeda3f87629a",
     "assetPath": "knowledge/photos/32847c14e9d53893b7e6337b120935b855a2db7cf5923ad42268eeda3f87629a.webp"
-  },
-  "arachnids-crab-spiders": {
-    "author": "Charles J. Sharp",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Crab_spider_%28Misumena_vatia%29_with_prey_silver-spotted_skipper_%28Hesperia_comma%29.jpg",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Crab_spider_%28Misumena_vatia%29_with_prey_silver-spotted_skipper_%28Hesperia_comma%29.jpg",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "description": "Пауки-бокоходы. Пример группы, не все виды карточки: Misumena vatia.",
-    "transformations": "Длинная сторона до 1024 px, WebP, без EXIF и GPS.",
-    "identityReviewed": true,
-    "sha256": "3c07dcebf12bbbfb2a4e913310ecd20422a97b800aef1d48287afe64ea5cb316",
-    "assetPath": "knowledge/photos/3c07dcebf12bbbfb2a4e913310ecd20422a97b800aef1d48287afe64ea5cb316.webp"
   },
   "arachnids-cellar-spider": {
     "author": "Olei",
@@ -6782,18 +6602,6 @@
     "identityReviewed": true,
     "sha256": "5d9437bb022c5a044cffdd7fbf12d6673fc3de2816bda7541bbf27f1df3f1931",
     "assetPath": "knowledge/photos/5d9437bb022c5a044cffdd7fbf12d6673fc3de2816bda7541bbf27f1df3f1931.webp"
-  },
-  "plants-fern": {
-    "author": "Johann Jaritz",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:P%C3%B6rtschach%20Winklern%2010.-Oktober-Stra%C3%9Fe%2069%20Echter%20Wurmfarn%2021062024%201142.jpg",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b7/P%C3%B6rtschach_Winklern_10.-Oktober-Stra%C3%9Fe_69_Echter_Wurmfarn_21062024_1142.jpg",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "description": "Папоротники. Пример группы, не все виды карточки: Dryopteris filix-mas.",
-    "transformations": "Длинная сторона до 1024 px, WebP, без EXIF и GPS.",
-    "identityReviewed": true,
-    "sha256": "c7ea62c438ea9086c1fd451f54159010d4f356abca9b13d3af4a4a5d249d737e",
-    "assetPath": "knowledge/photos/c7ea62c438ea9086c1fd451f54159010d4f356abca9b13d3af4a4a5d249d737e.webp"
   },
   "plants-fireweed": {
     "author": "kallerna",
@@ -7299,18 +7107,6 @@
     "sha256": "b9c7e7519ea1e46c3f7d6fe8da5755ba52742143e595e010ce24310985564f13",
     "assetPath": "knowledge/photos/b9c7e7519ea1e46c3f7d6fe8da5755ba52742143e595e010ce24310985564f13.webp"
   },
-  "plants-rushes": {
-    "author": "The original uploader was Meggar at English Wikipedia .",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Juncus_effuses.jpg",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Juncus_effuses.jpg",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "description": "Ситники. Juncus effusus. Файл Wikimedia «Juncus effuses.jpg».",
-    "transformations": "Длинная сторона до 1024 px, WebP, без EXIF и GPS.",
-    "identityReviewed": true,
-    "sha256": "69ef7d30f2761cda4af9012d367d75f302cc37fc8e9a85ac8b92402f9b688823",
-    "assetPath": "knowledge/photos/69ef7d30f2761cda4af9012d367d75f302cc37fc8e9a85ac8b92402f9b688823.webp"
-  },
   "plants-angelica": {
     "author": "Wikimedia Commons",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Illustration_Angelica_silvestris0.jpg",
@@ -7334,17 +7130,5 @@
     "identityReviewed": true,
     "sha256": "260a4f4f429ebe6a788ee3c2c7cb07be5ac04ce375c3404fed87ae9586a54efb",
     "assetPath": "knowledge/photos/260a4f4f429ebe6a788ee3c2c7cb07be5ac04ce375c3404fed87ae9586a54efb.webp"
-  },
-  "amphibians-alpine-newt": {
-    "author": "Kalmar Gabor",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alpesi_gőte12b.jpg",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/01/Alpesi_g%C5%91te12b.jpg",
-    "license": "Public domain",
-    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Alpesi%20g%C5%91te12b.jpg",
-    "description": "Альпийский тритон. Ichthyosaura alpestris. Файл Wikimedia «Alpesi gőte12b.jpg».",
-    "transformations": "Длинная сторона до 1024 px, WebP, без EXIF и GPS.",
-    "identityReviewed": true,
-    "sha256": "5ff0bbc0ae57113b4c97dad3b540cdd043e5e38c2a58cdf512bc0cbcc9546490",
-    "assetPath": "knowledge/photos/5ff0bbc0ae57113b4c97dad3b540cdd043e5e38c2a58cdf512bc0cbcc9546490.webp"
   }
 }
