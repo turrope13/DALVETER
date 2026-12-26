@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
@@ -68,6 +69,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
@@ -84,6 +86,11 @@ import androidx.compose.ui.unit.Constraints
 import kotlin.math.ceil
 import ru.dikora.app.R
 import ru.dikora.app.ui.theme.DalveterAssetIcon
+import ru.dikora.app.ui.theme.DalveterV2PresentationTokens
+import ru.dikora.app.ui.theme.DalveterV2DecorativeMotif
+import ru.dikora.app.ui.theme.dalveterV2PanelChrome
+import ru.dikora.app.ui.theme.resolveDalveterV2Presentation
+import ru.dikora.app.ui.theme.DikoraAssetImage
 import ru.dikora.app.ui.theme.DalveterIconKey
 import ru.dikora.app.ui.theme.DalveterStyledIcon
 import ru.dikora.app.ui.theme.LocalAppearanceIconStyle
@@ -136,6 +143,7 @@ private fun DalveterHubScreenLayout(
     primaryAction: DalveterHubAction? = null,
     fullWidthRows: Boolean = false,
     centerCardCopy: Boolean = false,
+    v2Header: HubV2Header? = null,
     headerContent: (@Composable () -> Unit)? = null,
 ) {
     val fontScale = LocalDensity.current.fontScale
@@ -145,6 +153,8 @@ private fun DalveterHubScreenLayout(
     val gridGap = if (compact) 6.dp else DikoraTokens.spaceSmall
     val sectionGap = if (premium) { if (compact) 14.dp else 18.dp } else { if (compact) 16.dp else 20.dp }
     val visibleSections = sections.filter { it.actions.isNotEmpty() }
+    // Scope the shared V2 visual treatment to the three explicit hubs only.
+    val v2Tokens = v2Header?.let { resolveDalveterV2Presentation(appearance, MaterialTheme.colorScheme) }
 
     Column(
         modifier = modifier
@@ -196,13 +206,34 @@ private fun DalveterHubScreenLayout(
                 verticalArrangement = Arrangement.spacedBy(sectionGap),
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(DikoraTokens.spaceTight)) {
-                    DalveterHubCompleteText(
-                        text = title,
-                        modifier = Modifier.semantics { heading() },
-                        style = titleStyle.copy(fontWeight = FontWeight.Bold),
-                        color = MaterialTheme.colorScheme.onBackground,
-                        widthPx = fullWidthPx,
-                    )
+                    val showHeaderArt = v2Header != null && v2Tokens != null && v2Tokens.strength > 0f &&
+                        fontScale.isFinite() && fontScale > 0f && fontScale < 1.3f && maxWidth.value >= 340f
+                    if (showHeaderArt) {
+                        // Only the title row reserves a tiny illustrated edge. The explanatory
+                        // text keeps its original full width; large text never loses width.
+                        val headerArt = requireNotNull(v2Header)
+                        val artWidth = 64.dp + 12.dp + DikoraTokens.spaceSmall
+                        val headingWidth = (fullWidthPx - with(density) { artWidth.roundToPx() }).coerceAtLeast(1)
+                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(DikoraTokens.spaceSmall)) {
+                            DalveterHubCompleteText(
+                                text = title,
+                                modifier = Modifier.weight(1f).semantics { heading() },
+                                style = titleStyle.copy(fontWeight = FontWeight.Bold),
+                                color = MaterialTheme.colorScheme.onBackground,
+                                widthPx = headingWidth,
+                            )
+                            HubV2DecorativeEdge(headerArt)
+                        }
+                    } else {
+                        DalveterHubCompleteText(
+                            text = title,
+                            modifier = Modifier.semantics { heading() },
+                            style = titleStyle.copy(fontWeight = FontWeight.Bold),
+                            color = MaterialTheme.colorScheme.onBackground,
+                            widthPx = fullWidthPx,
+                        )
+                    }
                     subtitle?.takeIf { it.isNotBlank() }?.let {
                         DalveterHubCompleteText(
                             text = it,
@@ -237,6 +268,7 @@ private fun DalveterHubScreenLayout(
                                     primary = row.single() === primaryAction,
                                     horizontal = horizontalSingles,
                                     centerCopy = centerCardCopy,
+                                    v2Tokens = v2Tokens,
                                 )
                             } else {
                                 // Reserve the taller actual title before laying out either subtitle.
@@ -260,6 +292,7 @@ private fun DalveterHubScreenLayout(
                                             primary = action === primaryAction,
                                             centerCopy = centerCardCopy,
                                             peerTitleHeightPx = peerTitleHeightPx,
+                                            v2Tokens = v2Tokens,
                                         )
                                     }
                                 }
@@ -269,6 +302,37 @@ private fun DalveterHubScreenLayout(
                 }
             }
         }
+    }
+}
+
+/**
+ * Tiny original generated decorative crops from the owner's previously approved
+ * «Главная и навигация» board (assets/images/dalveter/README.md).
+ * Their fixed size respects the original ~65×36 px, and they are never meant to
+ * identify a location, time, season, weather or species. No data binding.
+ */
+private enum class HubV2Header(val rootTag: String, val asset: String) {
+    OUTING("dalveter-hub-outing", "images/dalveter/season_spring.webp"),
+    TOOLS("dalveter-hub-tools", "images/dalveter/season_summer.webp"),
+    MORE("dalveter-hub-more", "images/dalveter/season_autumn.webp"),
+}
+
+@Composable
+private fun HubV2DecorativeEdge(header: HubV2Header) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        DikoraAssetImage(
+            assetPath = header.asset,
+            contentDescription = null,
+            modifier = Modifier.size(64.dp, 36.dp).dvTestTag("${header.rootTag}-v2-art"),
+            // Match the source illustration's near-exact aspect ratio, retaining
+            // all original pixels without magnifying subjective texture.
+            contentScale = ContentScale.FillBounds,
+            shape = RoundedCornerShape(8.dp),
+            maxEdge = 128,
+        )
+        DalveterV2DecorativeMotif(
+            modifier = Modifier.width(12.dp).height(36.dp).dvTestTag("${header.rootTag}-v2-motif"),
+        )
     }
 }
 
@@ -282,6 +346,7 @@ private fun DalveterHubTile(
     horizontal: Boolean = false,
     centerCopy: Boolean = false,
     peerTitleHeightPx: Int = 0,
+    v2Tokens: DalveterV2PresentationTokens? = null,
 ) {
     val colors = MaterialTheme.colorScheme
     val appearance = LocalDalveterAppearanceSettings.current
@@ -406,8 +471,8 @@ private fun DalveterHubTile(
             .heightIn(min = DikoraTokens.touchTarget)
             .shadow(if (premium) 3.dp else 2.dp, shape = shape, clip = false)
             .clip(shape)
-            .then(fill)
-            .border(1.dp, if (primary) colors.primary else rim, shape)
+            .then(if (!primary && v2Tokens != null) Modifier.dalveterV2PanelChrome(v2Tokens, shape)
+                else fill.border(1.dp, if (primary) colors.primary else rim, shape))
             .clickable(role = Role.Button, onClick = action.onClick)
             .padding(horizontal = if (compact) 12.dp else 14.dp, vertical = if (compact) 10.dp else 12.dp),
         verticalArrangement = Arrangement.spacedBy(if (compact) 6.dp else DikoraTokens.spaceSmall),
@@ -646,6 +711,7 @@ fun OutingHubScreen(
         // Presentation only; emphasize the already-wired creation action, never
         // claim a plan exists or change the callback or the selected segment.
         primaryAction = actions.firstOrNull { selected == DalveterOutingSegment.PLANNED && it.label == "Создать план" },
+        v2Header = HubV2Header.OUTING,
         headerContent = {
             DalveterOutingSegmentSelector(
                 selected = selected,
@@ -666,6 +732,7 @@ private fun SearchableDalveterHubScreen(
     searchLabel: String,
     allowFavorites: Boolean = false,
     fullWidthRows: Boolean = false,
+    v2Header: HubV2Header,
 ) {
     val appearance = LocalDalveterAppearanceSettings.current
     val colors = MaterialTheme.colorScheme
@@ -695,6 +762,7 @@ private fun SearchableDalveterHubScreen(
         modifier = Modifier.dvTestTag(rootTag),
         fullWidthRows = fullWidthRows,
         centerCardCopy = true,
+        v2Header = v2Header,
         headerContent = {
             Column(verticalArrangement = Arrangement.spacedBy(if (compact) 6.dp else DikoraTokens.spaceSmall)) {
                 OutlinedTextField(
@@ -925,6 +993,7 @@ fun ToolsHubScreen(
         rootTag = "dalveter-hub-tools",
         searchLabel = "Поиск по инструментам",
         allowFavorites = true,
+        v2Header = HubV2Header.TOOLS,
     )
 }
 
@@ -970,5 +1039,6 @@ fun MoreHubScreen(
         rootTag = "dalveter-hub-more",
         searchLabel = "Поиск по разделам",
         fullWidthRows = true,
+        v2Header = HubV2Header.MORE,
     )
 }
