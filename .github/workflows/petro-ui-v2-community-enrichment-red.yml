@@ -1,0 +1,190 @@
+name: DALVETER UI Community V2 decoration RED
+on:
+  push:
+    branches: ['integration/petro-ui-v2-community-enrichment-20261226']
+    paths: ['.github/workflows/petro-ui-v2-community-enrichment-red.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-ui-v2-community-enrichment-red
+  cancel-in-progress: false
+jobs:
+  verify:
+    # DISABLED LOCAL TEMPLATE: root must independently review and recompute workflow/tree after enabling.
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-ui-v2-community-enrichment-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '1dc7abb828bc2afa98d68c1f11e946a3047cf8b7' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[ui-v2-community-enrichment-red]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: 1dc7abb828bc2afa98d68c1f11e946a3047cf8b7
+      SOURCE_TREE: 92c34cc8d586be945c8e69b9621ddcf927edaff6
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify reviewed parent, test-only scope and toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD | LC_ALL=C sort)" = "$(printf 'A\t%s\nA\t%s\n' '.github/workflows/petro-ui-v2-community-enrichment-red.yml' 'app/src/test/java/ru/dikora/app/ui/screens/CommunityV2PresentationUiTest.kt')"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/CommunityV2PresentationUiTest.kt)" = 'dd123599b8abe3b54fa81c4b7c19f50a010da63e'
+          test "$(git rev-parse "$SOURCE:app/src/main/java/ru/dikora/app/ui/screens/CommunityScreen.kt")" = '25b358257a1d8d1173a43d9094bcb1d266093d18'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/CommunityScreen.kt)" = '25b358257a1d8d1173a43d9094bcb1d266093d18'
+          printf '%s\n' '38f28e55eb441c92f2bfdaf08f1df7a3695d49c45394b0a2eb6fca7dba52a16f  app/src/test/java/ru/dikora/app/ui/screens/CommunityV2PresentationUiTest.kt' | sha256sum --check
+          printf '%s\n' 'b7e687e560651715f2e3488dda43da86588c612701a407914d5478cb7755758f  app/src/main/assets/images/dalveter/season_winter.webp' | sha256sum --check
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '%s\n' '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar' '658a02e1b10f5ef0e7fd2e8bd448eb071dd6a60e05e5bc457e16dedb8b5e71c5  gradle/verify-no-packaging.init.gradle' '7e950549af35ec53b15ab37f27ac51e8bf641e08c0c736a0e6d2640c9e83cff9  gradle/arena-tests.init.gradle' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-ui-v2-community-enrichment-red" >> "$GITHUB_ENV"
+          echo 'COMMUNITY_V2_RED_SCOPE_OK exact expanded source, five new tests and workflow'
+      - name: Run exact five Community V2 decoration checks without native AI or packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          test -z "${DALVETER_PREVIEW_DIR:-}"
+          cat > "$RUNNER_TEMP/community-test-output.gradle" <<'GROOVY'
+          import org.gradle.api.tasks.testing.Test
+          gradle.beforeProject { p ->
+              if (p.path == ':app') {
+                  p.tasks.withType(Test).configureEach { t ->
+                      if (t.name == 'testDebugUnitTest') {
+                          t.reports.junitXml.outputPerTestCase = true
+                      }
+                  }
+              }
+          }
+          GROOVY
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Pkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+            -I "$RUNNER_TEMP/community-test-output.gradle"
+            :app:testDebugUnitTest
+            --tests 'ru.dikora.app.ui.screens.CommunityV2PresentationUiTest.v2OverviewRetainsHonestMetricsAndShowsApprovedDecorativeImage'
+            --tests 'ru.dikora.app.ui.screens.CommunityV2PresentationUiTest.v2EmptyPublicationsKeepsOfflineTruthAndDecoratesOnlyBlankEdges'
+            --tests 'ru.dikora.app.ui.screens.CommunityV2PresentationUiTest.legacyPaletteDoesNotGainV2Decoration'
+            --tests 'ru.dikora.app.ui.screens.CommunityV2PresentationUiTest.noGlassV2PreservesExistingOfflineEmptyCard'
+            --tests 'ru.dikora.app.ui.screens.CommunityV2PresentationUiTest.enlargedTextRemainsCompleteAndHasNoDecorativeHeader')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/community-dry.txt" 2>&1 || { echo COMMUNITY_DRY_RUN_FAILED; exit 1; }
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/community-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/community-dry.txt"; then exit 1; fi
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/community-test.log" 2>&1 || rc=$?
+          echo "COMMUNITY_V2_RED_GRADLE_RC=$rc"
+          printf "%s\n" "$rc" > "$RUNNER_TEMP/community-red-rc.txt"
+          test "$rc" -eq 1
+
+
+      - name: Require exact two missing decoration RED cases and three unaffected controls
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PYCODE'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          cls='ru.dikora.app.ui.screens.CommunityV2PresentationUiTest'
+          expected={
+              (cls,'v2OverviewRetainsHonestMetricsAndShowsApprovedDecorativeImage'):('overview',1),
+              (cls,'v2EmptyPublicationsKeepsOfflineTruthAndDecoratesOnlyBlankEdges'):('publications',1),
+              (cls,'legacyPaletteDoesNotGainV2Decoration'):('legacy',0),
+              (cls,'noGlassV2PreservesExistingOfflineEmptyCard'):('off',0),
+              (cls,'enlargedTextRemainsCompleteAndHasNoDecorativeHeader'):('large',0),
+          }
+          types={'java.lang.AssertionError','java.lang.IllegalStateException','java.lang.IllegalArgumentException',
+                 'java.lang.RuntimeException','java.lang.NullPointerException','java.lang.IndexOutOfBoundsException',
+                 'java.lang.NoSuchMethodError','java.lang.NoClassDefFoundError','java.lang.ExceptionInInitializerError',
+                 'java.lang.SecurityException','java.lang.OutOfMemoryError','java.io.IOException',
+                 'kotlin.UninitializedPropertyAccessException','kotlin.KotlinNullPointerException',
+                 'kotlinx.coroutines.TimeoutCancellationException','java.util.concurrent.TimeoutException',
+                 'androidx.compose.ui.test.ComposeTimeoutException','androidx.test.espresso.NoMatchingViewException'}
+          categories={
+              'No instrumentation registered':'instrumentation','not running on test thread':'robolectric_thread',
+              'main thread':'main_thread','ActivityScenario':'activity_scenario','BitmapFactory':'bitmap_decode',
+              'getApplicationContext':'context','assertIsDisplayed':'display','assertIsSelected':'selected',
+              'assertHeightIsAtLeast':'height','assertWidthIsAtLeast':'width','assertExists':'exists',
+              'assertIsEnabled':'enabled','assertCountEquals':'count','Could not find':'missing_node',
+              'multiple nodes':'multiple_nodes','Unexpected update in synthetic community fixture':'domain_write',
+              'COMMUNITY_V2_ART_MISSING':'art_absence',
+          }
+          seen=set();red=set();green=set();rejected=False
+          def issue(code):
+              global rejected
+              print('COMMUNITY_V2_RED_REJECT',code)
+              rejected=True
+          for f in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              if not f.is_file() or f.is_symlink() or f.stat().st_size>4_000_000: issue('invalid_xml_file');continue
+              try: root=ET.parse(f).getroot()
+              except (ET.ParseError,OSError): issue('invalid_xml');continue
+              for tc in root.iter('testcase'):
+                  key=(tc.get('classname'),tc.get('name'))
+                  if key not in expected or key in seen: issue('unexpected_or_duplicate_test');continue
+                  seen.add(key);case,art=expected[key]
+                  rows=[line for out in tc.findall('system-out') for line in (out.text or '').splitlines()]
+                  controls=rows.count(f'COMMUNITY_V2_CONTROLS_OK case={case}')==1
+                  passed=rows.count(f'COMMUNITY_V2_PASS case={case}')==1
+                  fs=tc.findall('failure')+tc.findall('error')
+                  skipped=tc.find('skipped') is not None
+                  if not fs: actual='skipped' if skipped else 'pass'
+                  else: actual='failure' if tc.find('failure') is not None else 'error'
+                  print(f'COMMUNITY_V2_CASE method={key[1]} actual={actual} controls={int(controls)} pass={int(passed)}')
+                  for fail in fs:
+                      typ=fail.get('type','');msg=fail.get('message','');stack=fail.text or ''
+                      names=set()
+                      if typ in types:names.add(typ)
+                      for name in re.findall(r'(?m)^\s*Caused by: ([A-Za-z0-9_.$]+):?',stack):
+                          if name in types:names.add(name)
+                      for name in sorted(names):print('COMMUNITY_V2_SAFE_TYPE',name)
+                      if not names:print('COMMUNITY_V2_SAFE_TYPE unclassified')
+                      labels=sorted({label for marker,label in categories.items() if marker.lower() in (msg+' '+stack).lower()})
+                      print('COMMUNITY_V2_SAFE_CATEGORIES',','.join(labels) if labels else 'unclassified')
+                      for method,line in re.findall(r'\bat '+re.escape(cls)+r'\.([A-Za-z0-9_$]+)\(CommunityV2PresentationUiTest\.kt:(\d{1,4})\)',stack)[:8]:
+                          allowed={'render','await','overviewControls','publicationControls','noHeaderArt','noEmptyArt','assertComplete','assertActualArt','noDomainWrites',key[1]}
+                          prefix=method.split('$',1)[0]
+                          if prefix in allowed:print('COMMUNITY_V2_SAFE_FRAME',prefix,int(line))
+                  if skipped or tc.find('error') is not None: issue('skip_or_error');continue
+                  if art:
+                      marker=r'^(?:java\.lang\.AssertionError: )?COMMUNITY_V2_ART_MISSING case='+case+r' actual=0 expected:<1> but was:<0>$'
+                      if not controls or len(fs)!=1 or fs[0].get('type')!='java.lang.AssertionError' or passed or not re.fullmatch(marker,fs[0].get('message','').strip()):
+                          issue('not_exact_art_absence_after_controls');continue
+                      # Reject a second failure/suppressed cleanup error in @After.
+                      if re.search(r'(?m)^\s*Suppressed:',fs[0].text or ''):issue('suppressed_or_cleanup_failure');continue
+                      red.add(key)
+                  else:
+                      if fs or not passed: issue('control_failed');continue
+                      green.add(key)
+          if seen!=set(expected): issue('missing_exact_cases')
+          if len(red)!=2 or len(green)!=3: issue('not_two_exact_red_three_control_pass')
+          rcfile=Path(os.environ['RUNNER_TEMP'])/'community-red-rc.txt'
+          if not rcfile.is_file() or rcfile.read_text().strip()!='1':issue('wrong_gradle_rc')
+          print(f'COMMUNITY_V2_RED_COUNTS seen={len(seen)} exact_red={len(red)} control_pass={len(green)}')
+          if rejected:raise SystemExit(1)
+          print('COMMUNITY_V2_RED_CONFIRMED two exact missing decorations after actual controls, three unaffected passing controls, no packaging')
+          PYCODE
