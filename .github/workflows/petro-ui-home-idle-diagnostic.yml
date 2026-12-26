@@ -1,0 +1,163 @@
+name: DALVETER Home idle diagnosis (no packaging)
+on:
+  push:
+    branches: ['integration/petro-home-idle-diagnostic-20261226']
+    paths: ['.github/workflows/petro-ui-home-idle-diagnostic.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-home-idle-diagnostic
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-home-idle-diagnostic-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '65fe211733368d178229bb32d95099edad4d4b2c' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[ui-home-idle-diagnostic]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: 65fe211733368d178229bb32d95099edad4d4b2c
+      SOURCE_TREE: d84943eb1f47d88c7a8643f107b924283a93ba45
+      EXPANDED_TREE: d84943eb1f47d88c7a8643f107b924283a93ba45
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify source scope and existing wrapper
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' .github/workflows/petro-ui-home-idle-diagnostic.yml)"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/AppearanceScreen.kt)" = '2beb716e587401ae8ad5940335f1579d929d3b23'
+          # Exclude only the new gate; all remaining app/source/assets/tests must equal the exact reviewed tree.
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-expanded.index"
+          git read-tree HEAD
+          git update-index --force-remove .github/workflows/petro-ui-home-idle-diagnostic.yml
+          test "$(git write-tree)" = "$EXPANDED_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-expanded.index"
+          test -z "$(git status --porcelain)"
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-home-idle-diagnostic" >> "$GITHUB_ENV"
+          echo 'HOME_IDLE_SCOPE_OK exact unified source tree and own workflow only; no map/data changes'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/HomePremiumBadgeUiTest.kt)" = "1c959f150169c44a46d2192c76c56124f598728d"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/HomeSemanticIconConsumersUiTest.kt)" = "caa4df6b8ee291829aaed5f123273c31c01fb335"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/HomeV2AlignmentUiTest.kt)" = "063ae0eda13d7cb20544a5ea1d298fccb4f9aaef"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/HomeV2DecorEffectsUiTest.kt)" = "277fe294e8c81d38204673a28ec06197c55180f8"
+      - name: Run original and isolated exact Home cases without packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          cat > "$RUNNER_TEMP/home-idle.init.gradle" <<'GROOVY'
+          gradle.projectsEvaluated {
+            gradle.rootProject.allprojects { p ->
+              p.tasks.withType(org.gradle.api.tasks.testing.Test).configureEach { t ->
+                if (System.getenv('HOME_IDLE_ISOLATE') == '1') {
+                  t.forkEvery = 1L
+                  t.maxParallelForks = 1
+                }
+                t.beforeTest { d -> println('HOME_IDLE_ORDER '+d.className+'#'+d.name) }
+              }
+            }
+          }
+          GROOVY
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain --continue
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I "$RUNNER_TEMP/home-idle.init.gradle"
+            :app:testDebugUnitTest)
+          selectors=(
+            --tests 'ru.dikora.app.ui.HomePremiumBadgeUiTest.flatGlyphsRespectBothPacksAndReliefIsActualIndependentArtwork'
+            --tests 'ru.dikora.app.ui.HomeSemanticIconConsumersUiTest.doubleFontPlanAndOrdinaryDrawerActionsStayVisibleReachableAndUnclipped'
+            --tests 'ru.dikora.app.ui.HomeSemanticIconConsumersUiTest.outlinePlanGlyphMatchesExactPriorChecklistAndRoundedRepaints'
+            --tests 'ru.dikora.app.ui.HomeSemanticIconConsumersUiTest.realGuestPacksChangeOrdinaryHomeDrawerGlyphsButNotSpecializedArtworkAndRoutes'
+            --tests 'ru.dikora.app.ui.HomeV2AlignmentUiTest.landscapeLargeFontTitleBaselineAndActualCtaLineCenters'
+            --tests 'ru.dikora.app.ui.HomeV2AlignmentUiTest.narrow320LargeFontTitleBaselineAndActualCtaLineCenters'
+            --tests 'ru.dikora.app.ui.HomeV2AlignmentUiTest.portrait390TitleBaselineAndActualCtaLineCenters'
+            --tests 'ru.dikora.app.ui.HomeV2DecorEffectsUiTest.v2PhotoReadyRendersActualPixelsAndOffZeroLargeFontRemoveIt'
+            --tests 'ru.dikora.app.ui.HomeV2WallpaperUiTest.actualRootHasReadyWallpaperMotifAndThreeCardsFiveTabs'
+          )
+          bash gradlew "${args[@]}" "${selectors[@]}" --dry-run > "$RUNNER_TEMP/home-idle-dry.txt" 2>&1 || { echo HOME_IDLE_DRY_FAILED; exit 1; }
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/home-idle-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/home-idle-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          for mode in shared isolated; do
+            export HOME_IDLE_ISOLATE=0
+            extra=()
+            if [ "$mode" = isolated ]; then export HOME_IDLE_ISOLATE=1; extra=(--rerun); fi
+            rc=0
+            bash gradlew "${args[@]}" "${extra[@]}" "${selectors[@]}" > "$RUNNER_TEMP/home-idle-$mode.log" 2>&1 || rc=$?
+            echo "HOME_IDLE_GRADLE_RC $mode $rc"
+            printf '%s' "$rc" > "$RUNNER_TEMP/home-idle-$mode.rc"
+            test -d app/build/test-results/testDebugUnitTest || exit 1
+            mv app/build/test-results/testDebugUnitTest "$RUNNER_TEMP/home-idle-$mode-xml"
+          done
+      - name: Classify exact unchanged tests and reject unrelated failures
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PY2'
+          import hashlib,json,os,re,sys,xml.etree.ElementTree as ET
+          from collections import Counter
+          from pathlib import Path
+          expected=set(map(tuple,[('ru.dikora.app.ui.HomePremiumBadgeUiTest', 'flatGlyphsRespectBothPacksAndReliefIsActualIndependentArtwork'), ('ru.dikora.app.ui.HomeSemanticIconConsumersUiTest', 'doubleFontPlanAndOrdinaryDrawerActionsStayVisibleReachableAndUnclipped'), ('ru.dikora.app.ui.HomeSemanticIconConsumersUiTest', 'outlinePlanGlyphMatchesExactPriorChecklistAndRoundedRepaints'), ('ru.dikora.app.ui.HomeSemanticIconConsumersUiTest', 'realGuestPacksChangeOrdinaryHomeDrawerGlyphsButNotSpecializedArtworkAndRoutes'), ('ru.dikora.app.ui.HomeV2AlignmentUiTest', 'landscapeLargeFontTitleBaselineAndActualCtaLineCenters'), ('ru.dikora.app.ui.HomeV2AlignmentUiTest', 'narrow320LargeFontTitleBaselineAndActualCtaLineCenters'), ('ru.dikora.app.ui.HomeV2AlignmentUiTest', 'portrait390TitleBaselineAndActualCtaLineCenters'), ('ru.dikora.app.ui.HomeV2DecorEffectsUiTest', 'v2PhotoReadyRendersActualPixelsAndOffZeroLargeFontRemoveIt'), ('ru.dikora.app.ui.HomeV2WallpaperUiTest', 'actualRootHasReadyWallpaperMotifAndThreeCardsFiveTabs')]))
+          work=Path(os.environ['RUNNER_TEMP']);result={}
+          for mode in ('shared','isolated'):
+              seen=set();suites=set();counts=Counter()
+              for p in (work/f'home-idle-{mode}-xml').glob('TEST-*.xml'):
+                  assert p.stat().st_size<=16_000_000
+                  root=ET.parse(p).getroot();suites.add(root.get('name'))
+                  for c in root.iter('testcase'):
+                      key=(c.get('classname'),c.get('name'))
+                      assert key in expected and key not in seen;seen.add(key)
+                      state=next((x for x in ('failure','error','skipped') if c.find(x) is not None),'pass')
+                      counts[state]+=1
+                      seconds=float(c.get('time','0'));assert 0<=seconds<=1800
+                      print('HOME_IDLE_CASE',mode,*key,state,round(seconds*1000))
+                      if state=='failure':
+                          f=c.find(state);assert f.get('type')=='androidx.test.espresso.AppNotIdleException'
+                          for prefix in (r'ru\.dikora\.app\.',r'androidx\.(?:test\.espresso|compose\.ui\.test)\.'):
+                              frames=re.findall(r'(?m)^\s*at ('+prefix+r'[A-Za-z0-9_$.]+\([A-Za-z0-9_]+\.(?:kt|java):[0-9]+\))',f.text or '')
+                              for frame in frames[:3]:print('HOME_IDLE_FRAME',mode,*key,frame)
+              assert seen==expected and len(suites)==5 and counts['error']==counts['skipped']==0
+              assert hashlib.sha256(json.dumps(sorted(seen),separators=(',',':')).encode()).hexdigest()=='91efa1cd051ffc78362a7189321247bfb419bbe169bf0d0a3367951a37fa41dc'
+              rc=int((work/f'home-idle-{mode}.rc').read_text())
+              assert rc==(1 if counts['failure'] else 0)
+              log=work/f'home-idle-{mode}.log';assert log.stat().st_size<=128_000_000
+              order=[]
+              for line in log.open(errors='replace'):
+                  match=re.fullmatch(r'HOME_IDLE_ORDER ([A-Za-z0-9_.$]+)#([A-Za-z0-9_]+)\s*',line)
+                  if match and match.groups() in expected:order.append(match.groups())
+              assert len(order)==len(expected) and set(order)==expected
+              for n,key in enumerate(order,1):print('HOME_IDLE_ORDINAL',mode,n,*key)
+              print('HOME_IDLE_COUNTS',mode,dict(counts))
+              result[mode]=counts['failure']
+          classification=('TARGETED_NOT_REPRODUCED' if not any(result.values()) else 'ISOLATION_DEPENDENT' if result['shared'] and not result['isolated'] else 'ISOLATION_INSUFFICIENT')
+          print('HOME_IDLE_DIAGNOSTIC_CLASSIFICATION',classification,'NOT_FULL_ACCEPTANCE')
+          PY2
