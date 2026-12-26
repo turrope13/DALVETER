@@ -337,6 +337,12 @@ fun ProfileScreen(
             confirmButton = { androidx.compose.material3.TextButton(onClick = { showDataNotice = false }) { Text("Закрыть") } }
         )
     }
+    if (ru.dikora.app.ui.theme.LocalDalveterVisualGrammar.current == ru.dikora.app.ui.theme.DalveterVisualGrammar.SWISS) {
+        SwissProfilePresentation(darkTheme, onDarkThemeChange, onOpenCommunity, onOpenControlCenter,
+            onOpenOfflineCenter, onOpenBackupCenter, regionField, onOpenAppearance,
+            onDataNotice = { showDataNotice = true }, onLicenses = { showLicenses = true })
+        return
+    }
     androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         val narrowLargeText = maxWidth.value <= 400f &&
             androidx.compose.ui.platform.LocalDensity.current.fontScale >= 1.3f
@@ -564,6 +570,135 @@ fun ProfileScreen(
                 versionContent()
             } else DikoraCard { versionContent() }
         }
+    }
+}
+
+/** Swiss reference is a visual grammar, not a new account or invented activity
+ * route. The existing profile callbacks, privacy/license dialogs and region
+ * field are all still owned by ProfileScreen. No account photo or data inferred. */
+@Composable
+private fun SwissProfilePresentation(
+    darkTheme:Boolean, onDarkThemeChange:(Boolean)->Unit, onOpenCommunity:()->Unit,
+    onOpenControlCenter:()->Unit,onOpenOfflineCenter:()->Unit,onOpenBackupCenter:()->Unit,
+    regionField:@Composable ()->Unit,onOpenAppearance:(()->Unit)?,
+    onDataNotice:()->Unit,onLicenses:()->Unit,
+) {
+    val colors=MaterialTheme.colorScheme
+    val tokens=ru.dikora.app.ui.theme.resolveDalveterSwissPresentation(colors,LocalDalveterAppearanceSettings.current)
+    val font=androidx.compose.ui.platform.LocalDensity.current.fontScale
+    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize().background(tokens.canvas),
+        contentAlignment=Alignment.TopCenter) {
+        val large=maxWidth<340.dp || font>1.15f
+        val bodyStyle=MaterialTheme.typography.bodyMedium.copy(fontSize=12.sp,lineHeight=16.sp,letterSpacing=0.sp)
+        val titleStyle=MaterialTheme.typography.titleMedium.copy(fontSize=16.sp,lineHeight=21.sp,fontWeight=FontWeight.Bold,
+            letterSpacing=0.sp)
+        Column(Modifier.widthIn(max=640.dp).fillMaxSize().verticalScroll(rememberScrollState())
+            .padding(horizontal=18.dp,vertical=8.dp).testTag("profile-swiss"),
+            verticalArrangement=Arrangement.spacedBy(8.dp)) {
+            Column(Modifier.fillMaxWidth().testTag("profile-hero"),verticalArrangement=Arrangement.spacedBy(4.dp)) {
+                ProfilePremiumCompleteText("Профиль",MaterialTheme.typography.headlineLarge.copy(
+                    fontSize=if(large)24.sp else 31.sp,lineHeight=if(large)30.sp else 36.sp,
+                    fontWeight=FontWeight.Black,letterSpacing=if(large)0.sp else (-1).sp),
+                    tokens.ink,Modifier.semantics { heading() })
+                ProfilePremiumCompleteText("Личные данные, настройки и резервные копии",bodyStyle,tokens.mutedInk)
+            }
+            // Original entry opens actual personal settings. Generic profile icon
+            // deliberately cannot imply an avatar is present.
+            Card(onClick=onOpenCommunity,
+                modifier=Modifier.fillMaxWidth().heightIn(min=if(large)80.dp else 120.dp).testTag("profile-row-account"),
+                shape=androidx.compose.ui.graphics.RectangleShape,
+                colors=CardDefaults.cardColors(containerColor=colors.surfaceContainerHigh,contentColor=tokens.ink),
+                elevation=CardDefaults.cardElevation(defaultElevation=0.dp)) {
+                Row(Modifier.fillMaxWidth().heightIn(min=if(large)80.dp else 120.dp)
+                    .padding(14.dp),verticalAlignment=Alignment.CenterVertically,
+                    horizontalArrangement=Arrangement.spacedBy(14.dp)) {
+                    if(!large) Box(Modifier.size(68.dp).background(tokens.panel,CircleShape)
+                        .testTag("profile-swiss-account-avatar"),contentAlignment=Alignment.Center) {
+                        DalveterStyledIcon(DalveterIconKey.PROFILE,contentDescription=null,
+                            modifier=Modifier.size(36.dp),tint=tokens.iconInk)
+                    }
+                    Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(4.dp)) {
+                        ProfilePremiumCompleteText("Мой профиль",titleStyle.copy(fontSize=if(large)16.sp else 24.sp,
+                            lineHeight=if(large)21.sp else 30.sp),tokens.ink)
+                        ProfilePremiumCompleteText("Имя, фото, интересы и видимость",bodyStyle,tokens.mutedInk)
+                    }
+                    if(!large) DalveterAssetIcon(resource=R.drawable.dv_action_edit,contentDescription=null,
+                        modifier=Modifier.size(24.dp).testTag("profile-row-chevron-account"),tint=tokens.accentText)
+                }
+            }
+            regionField()
+            SwissProfileSectionHeading("Внешний вид",tokens)
+            Row(Modifier.fillMaxWidth().background(tokens.panel).heightIn(min=if(large)80.dp else 64.dp)
+                .toggleable(value=darkTheme,role=Role.Switch,onValueChange=onDarkThemeChange)
+                .testTag("profile-theme-toggle").padding(horizontal=6.dp,vertical=8.dp),
+                verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)) {
+                if(!large) Icon(if(darkTheme)Icons.Rounded.DarkMode else Icons.Rounded.LightMode,
+                    contentDescription=null,modifier=Modifier.size(26.dp),tint=tokens.iconInk)
+                Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(2.dp)) {
+                    ProfilePremiumCompleteText("Тёмная тема",titleStyle,tokens.ink)
+                    ProfilePremiumCompleteText(if(darkTheme)"Включена" else "Выключена",bodyStyle,tokens.mutedInk)
+                }
+                Switch(checked=darkTheme,onCheckedChange=null)
+            }
+            onOpenAppearance?.let { SwissProfileRow("appearance","Оформление",
+                "Цвета, стекло, формы, значки, плотность и анимации",Icons.Rounded.Settings,DalveterIconKey.SETTINGS,
+                tokens,titleStyle,bodyStyle,large,it) }
+            SwissProfileSectionHeading("Конфиденциальность",tokens)
+            SwissProfileRow("data-access","Данные и доступ","Хранение, разрешения и сетевые запросы",Icons.Rounded.Security,
+                DalveterIconKey.SAFETY,tokens,titleStyle,bodyStyle,large,onDataNotice)
+            SwissProfileRow("control","Центр управления","Приватность и диагностика хранилищ",Icons.Rounded.Settings,
+                DalveterIconKey.SETTINGS,tokens,titleStyle,bodyStyle,large,onOpenControlCenter)
+            SwissProfileSectionHeading("Данные и офлайн",tokens)
+            SwissProfileRow("offline","Офлайн-центр","Доступность модулей, данные и фотографии",Icons.Rounded.CloudOff,
+                DalveterIconKey.OFFLINE,tokens,titleStyle,bodyStyle,large,onOpenOfflineCenter)
+            SwissProfileRow("backup","Резервное копирование","Создать или проверить архив",Icons.Rounded.CloudUpload,
+                null,tokens,titleStyle,bodyStyle,large,onOpenBackupCenter)
+            ProfilePremiumCompleteText("Доступность функций без сети и состояние локальных данных можно проверить в офлайн-центре. Архив помогает сохранить копию данных.",bodyStyle,tokens.mutedInk)
+            SwissProfileSectionHeading("О приложении",tokens)
+            SwissProfileRow("licenses","Лицензии и авторство","Шрифты, графика и открытые компоненты",Icons.AutoMirrored.Rounded.MenuBook,
+                DalveterIconKey.BOOK,tokens,titleStyle,bodyStyle,large,onLicenses)
+            Row(Modifier.fillMaxWidth().padding(8.dp),verticalAlignment=Alignment.CenterVertically,
+                horizontalArrangement=Arrangement.spacedBy(12.dp)) {
+                if(!large) DikoraNatureMark(Modifier.size(44.dp),tokens.accent)
+                Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(2.dp)) {
+                    ProfilePremiumCompleteText("DALVETER",titleStyle,tokens.ink)
+                    ProfilePremiumCompleteText("Версия "+ru.dikora.app.BuildConfig.VERSION_NAME,bodyStyle,tokens.mutedInk)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SwissProfileSectionHeading(title:String,tokens:ru.dikora.app.ui.theme.DalveterSwissTokens) {
+    ProfilePremiumCompleteText(title,MaterialTheme.typography.titleMedium.copy(fontSize=14.sp,lineHeight=19.sp,
+        fontWeight=FontWeight.Bold,letterSpacing=.6.sp),tokens.accentText,Modifier.semantics { heading() })
+    Box(Modifier.fillMaxWidth().height(1.dp).background(tokens.hairline))
+}
+
+@Composable
+private fun SwissProfileRow(tag:String,title:String,subtitle:String,icon:androidx.compose.ui.graphics.vector.ImageVector,
+    key:DalveterIconKey?,tokens:ru.dikora.app.ui.theme.DalveterSwissTokens,
+    titleStyle:androidx.compose.ui.text.TextStyle,bodyStyle:androidx.compose.ui.text.TextStyle,
+    large:Boolean,onClick:()->Unit) {
+    Card(onClick=onClick,modifier=Modifier.fillMaxWidth().heightIn(min=if(large)80.dp else 74.dp).testTag("profile-row-$tag"),
+        shape=androidx.compose.ui.graphics.RectangleShape,
+        colors=CardDefaults.cardColors(containerColor=tokens.panel,contentColor=tokens.ink),
+        elevation=CardDefaults.cardElevation(defaultElevation=0.dp)) {
+        Row(Modifier.fillMaxWidth().heightIn(min=if(large)80.dp else 74.dp).padding(horizontal=6.dp,vertical=8.dp),
+            verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(14.dp)) {
+            if(!large) {
+                if(key!=null)DalveterStyledIcon(key,contentDescription=null,modifier=Modifier.size(26.dp),tint=tokens.iconInk)
+                else Icon(icon,contentDescription=null,modifier=Modifier.size(26.dp),tint=tokens.iconInk)
+            }
+            Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(3.dp)) {
+                ProfilePremiumCompleteText(title,titleStyle,tokens.ink)
+                ProfilePremiumCompleteText(subtitle,bodyStyle,tokens.mutedInk)
+            }
+            if(!large) Icon(Icons.AutoMirrored.Rounded.ArrowForward,contentDescription=null,
+                modifier=Modifier.size(24.dp).testTag("profile-row-chevron-$tag"),tint=tokens.accentText)
+        }
+        Box(Modifier.fillMaxWidth().height(1.dp).background(tokens.hairline))
     }
 }
 
