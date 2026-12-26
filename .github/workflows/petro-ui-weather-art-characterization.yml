@@ -1,0 +1,168 @@
+name: DALVETER UI Weather artwork characterization
+on:
+  push:
+    branches: ['integration/petro-ui-weather-art-characterization-20261226']
+    paths: ['.github/workflows/petro-ui-weather-art-characterization.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-ui-weather-art-characterization
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-ui-weather-art-characterization-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '0ad0c748e48ed2e1900084135d0a26e062fe68cb' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[ui-weather-art-characterization]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: 0ad0c748e48ed2e1900084135d0a26e062fe68cb
+      SOURCE_TREE: aae9e0ab065b61491ba203d5083c42cf5390e5cb
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify reviewed parent and toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD | sort)" = "$(printf 'A\t%s\nM\t%s\n' '.github/workflows/petro-ui-weather-art-characterization.yml' 'app/src/test/java/ru/dikora/app/ui/DalveterWeatherSectionsPremiumCaptureTest.kt')"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/DalveterWeatherSectionsPremiumCaptureTest.kt)" = '1dee27071269744334ef0a86c192999e869da6b0'
+          test "$(git rev-parse "$SOURCE:app/src/test/java/ru/dikora/app/ui/DalveterWeatherSectionsPremiumCaptureTest.kt")" = '8df915b2e3bc8e8b25bb05db73787e5479f73cc2'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/WeatherScreen.kt)" = 'c92b9cf74d222e349e2c3df4c45fc9824fb47a99'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DikoraDesignSystem.kt)" = 'e8ee10f26644603d8cf9acc617b7714a0107f09f'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/WeatherDiaryRangeRecoveryUiTest.kt)" = '42a1faf911afb5f165b1e3da437164fe44b6ad80'
+          test -z "$(git status --porcelain)"
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-ui-weather-art-characterization" >> "$GITHUB_ENV"
+          echo 'WEATHER_SCOPE_OK exact unified source + accepted date regression retained + one characterization test and workflow'
+      - name: Run exact Weather light and dark witness tests without native or packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          cat > "$RUNNER_TEMP/weather-test-output.gradle" <<'GROOVY'
+          import org.gradle.api.tasks.testing.Test
+          gradle.beforeProject { p ->
+              if (p.path == ':app') {
+                  p.tasks.withType(Test).configureEach { t ->
+                      if (t.name == 'testDebugUnitTest') {
+                          t.reports.junitXml.outputPerTestCase = true
+                      }
+                  }
+              }
+          }
+          GROOVY
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+            -I "$RUNNER_TEMP/weather-test-output.gradle"
+            :app:testDebugUnitTest
+            --tests 'ru.dikora.app.ui.DalveterWeatherSectionsPremiumCaptureTest.premiumWeatherSectionsPearlLight'
+            --tests 'ru.dikora.app.ui.DalveterWeatherSectionsPremiumCaptureTest.premiumWeatherSectionsNatureDark')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/weather-dry.txt" 2>&1 || { echo WEATHER_DRY_RUN_FAILED; exit 1; }
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/weather-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/weather-dry.txt"; then exit 1; fi
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/weather-test.log" 2>&1 || rc=$?
+          echo "UI_WEATHER_ART_CHARACTERIZATION_GRADLE_RC=$rc"
+          test "$rc" -eq 0
+      - name: Require exact root tests, privacy controls and bounded native art characterization
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          python3 - <<'PYCODE'
+          import re,xml.etree.ElementTree as ET
+          from collections import Counter
+          from pathlib import Path
+          cls='ru.dikora.app.ui.DalveterWeatherSectionsPremiumCaptureTest'
+          file='DalveterWeatherSectionsPremiumCaptureTest.kt'
+          expected={'premiumWeatherSectionsPearlLight':('0000','0'),'premiumWeatherSectionsNatureDark':('0001','1')}
+          allowed_types={'java.lang.AssertionError','org.junit.ComparisonFailure','androidx.compose.ui.test.ComposeTimeoutException','java.lang.IllegalStateException','java.lang.IllegalArgumentException'}
+          sections={'diary','outings','places','history'}
+          pattern=re.compile(r'WEATHER_ART_CHARACTERIZATION section=(diary|outings|places|history) cache=384x384 witnessAbsent=1 geometry=([01]) samples=(\d{1,4}) bins=(\d{1,3}) matched=(\d{1,4}) brightSamples=(\d{1,4}) brightMatched=(\d{1,4}) dx=(-1|0|1) dy=(-1|0|1) pixelMatch=([01])')
+          def reject(code,key=None,case=None):
+              print('WEATHER_ART_CHARACTERIZATION_REJECT',code)
+              if key in expected:
+                  print('WEATHER_ART_CHARACTERIZATION_METHOD',key)
+                  if case is not None:
+                      failed=case.find('failure')
+                      if failed is None: failed=case.find('error')
+                      if failed is not None:
+                          typ=failed.get('type','')
+                          print('WEATHER_ART_FAILURE_TYPE',typ if typ in allowed_types else 'other')
+                          m=re.search(r'\bat '+re.escape(cls)+r'\.(?:captureWeather|characterizeWeatherArtwork)\('+re.escape(file)+r':(\d{1,4})\)',failed.text or '')
+                          if m: print('WEATHER_ART_SOURCE_FRAME',f'{file}:{int(m[1])}')
+              raise SystemExit(1)
+          seen=set(); proven=0; measured=0
+          for path in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              if path.stat().st_size>4_000_000: reject('xml_oversized')
+              try: root=ET.parse(path).getroot()
+              except (ET.ParseError,OSError): reject('xml_invalid')
+              for case in root.iter('testcase'):
+                  key=case.get('name')
+                  if case.get('classname')!=cls or key not in expected or key in seen: reject('unexpected_or_duplicate_test',key,case)
+                  if any(case.find(tag) is not None for tag in ('failure','error','skipped')): reject('failure_error_or_skip',key,case)
+                  stdout='\n'.join(n.text or '' for n in case.findall('system-out'))
+                  casebits,night=expected[key]
+                  fixture=[]; guards=[]; release=[]; records={}
+                  for line in stdout.splitlines():
+                      if line.startswith(('JOURNAL_FIXTURE ','JOURNAL_GUARD ','JOURNAL_FIXTURE_RELEASE ')):
+                          parts=line.split(); pairs=[token.split('=',1) for token in parts[1:] if '=' in token]; a=dict(pairs)
+                          if len(a)!=len(pairs) or a.get('caseBits')!=casebits or a.get('night')!=night or a.get('accepted')!='1':
+                              reject('fixture_identity_or_admission_failed',key,case)
+                          if parts[0]=='JOURNAL_FIXTURE':fixture.append(a)
+                          elif parts[0]=='JOURNAL_GUARD':guards.append(a)
+                          else:release.append(a)
+                      if line.startswith('WEATHER_ART_CHARACTERIZATION '):
+                          m=pattern.fullmatch(line)
+                          if not m or m[1] in records:reject('invalid_or_duplicate_characterization',key,case)
+                          geo,samples,bins,matched,bright,bmatch,dx,dy,pixel=map(int,m.groups()[1:])
+                          if not (0<=bmatch<=bright<=samples<=2500 and bmatch<=matched<=samples and 0<=bins<=min(samples,512)):
+                              reject('invalid_scalar_bounds',key,case)
+                          if geo==0 and any((samples,bins,matched,bright,bmatch,dx,dy,pixel)):reject('invalid_geometry_record',key,case)
+                          computed=geo==1 and samples>=20 and bins>=4 and matched*100>=samples*80 and bright>=5 and bmatch*100>=bright*60
+                          if bool(pixel)!=computed:reject('inconsistent_pixel_claim',key,case)
+                          records[m[1]]=pixel
+                          print('WEATHER_ART_CHARACTERIZATION_METHOD',key,line)
+                  if len(fixture)!=1 or len(release)!=1 or any(fixture[0].get(k)!='1' for k in ('installed','aggregateQueried','aggregateZero')) or any(release[0].get(k)!='1' for k in ('installed','staticSame','restored','closed')):
+                      reject('fixture_or_cleanup_missing',key,case)
+                  if Counter(g.get('phase') for g in guards)!=Counter({'BEFORE_ROOT':1,'ROOT_READY':8,'AFTER_CLEANUP':1}):
+                      reject('original_root_controls_incomplete',key,case)
+                  for g in guards:
+                      rootExpected='0' if g.get('phase')=='BEFORE_ROOT' else '1'
+                      if g.get('rootWitness')!=rootExpected or any(g.get(k)!='1' for k in ('aggregateQueried','aggregateZero','singletonSame','handleSame','pathMatch')):
+                          reject('fixture_guard_incomplete',key,case)
+                  if set(records)!=sections: reject('missing_exact_sections',key,case)
+                  seen.add(key);measured+=len(records);proven+=sum(records.values())
+          if seen!=set(expected) or measured!=8:reject('missing_exact_tests')
+          print(f'WEATHER_ART_CHARACTERIZATION_SUMMARY tests=2 skipped=0 cacheReady=8 witnessAbsent=8 pixelMatch={proven} pixelUnproven={8-proven}')
+          print('WEATHER_ART_CHARACTERIZATION_COMPLETE_NOT_RED_NOT_GREEN')
+          PYCODE

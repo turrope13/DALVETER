@@ -4,6 +4,9 @@ import android.app.Application
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import android.graphics.Color
+import kotlin.math.abs
+import kotlin.math.roundToInt
 import androidx.activity.ComponentActivity
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.SideEffect
@@ -51,6 +54,7 @@ import ru.dikora.app.data.journal.JournalDatabase
 import ru.dikora.app.data.weather.SharedPreferencesWeatherStorage
 import ru.dikora.app.data.weather.WeatherDataStatus
 import ru.dikora.app.ui.screens.metCityPilotEnabled
+import ru.dikora.app.ui.theme.DikoraAssetBitmapCache
 
 /**
  * Actual app-root, empty synthetic guest Weather screenshots of every section.
@@ -220,6 +224,11 @@ class DalveterWeatherSectionsPremiumCaptureTest {
             for (section in sections) {
                 val chip = await(hasTestTag("dv_weather_${section.slug}") and hasText(section.label) and hasClickAction())
                 chip.performScrollTo().assertIsDisplayed().assertIsEnabled().assertHeightIsAtLeast(48.dp)
+                if (section.slug == "diary") {
+                    // This is the first section using the decorative empty-state artwork.
+                    // Enforce a cold production decode, never preload or insert a test bitmap.
+                    DikoraAssetBitmapCache.drop(DikoraAssetBitmapCache.key(WEATHER_ART, 1600))
+                }
                 if (section.slug != "now") chip.performClick()
                 chip.assertIsSelected()
                 for (other in sections.filter { it.slug != section.slug }) {
@@ -253,6 +262,12 @@ class DalveterWeatherSectionsPremiumCaptureTest {
                     assertPrivateFixtureUnchanged()
                     assertEquals(expectedRaw, prefs.getString(key, null))
                     assertEquals(desired, AppearancePreferences.read(context))
+                }
+                if (section.slug in listOf("diary", "outings", "places", "history")) {
+                    characterizeWeatherArtwork(section.slug, requireNotNull(section.emptyLabel))
+                    // Preserve the original first viewport capture position and
+                    // subsequent section-heading control; no screenshot export.
+                    await(hasText(requireNotNull(section.heading))).performScrollTo().assertIsDisplayed()
                 }
                 capture("redesign-premium-weather-${section.slug}-$suffix")
             }
@@ -288,6 +303,93 @@ class DalveterWeatherSectionsPremiumCaptureTest {
             }
         }
     }
+
+    /** This is a characterization, not a RED claim: lack of a readiness tag
+     * is already known statically in the baseline. Compare the real decoded
+     * cache bitmap against actual Activity decor pixels near the empty heading.
+     * Never draw the expected bitmap to the actual frame, replace cache content,
+     * fake readiness, or publish the frame. Unknown geometry stays unproven. */
+    private fun characterizeWeatherArtwork(slug: String, emptyTitle: String) {
+        val key = DikoraAssetBitmapCache.key(WEATHER_ART, 1600)
+        compose.waitUntil(20_000) {
+            val bitmap = DikoraAssetBitmapCache.get(key)
+            bitmap != null && !bitmap.isRecycled && bitmap.width == 384 && bitmap.height == 384
+        }
+        // Baseline Image has no readinessTag API. This is only an observability
+        // witness, not evidence that the actual image is absent.
+        val readyCount = compose.onAllNodesWithTag("dv_weather_empty_art:ready", useUnmergedTree = true)
+            .fetchSemanticsNodes().size
+        assertEquals("Baseline has no artwork readiness tag", 0, readyCount)
+        val heading = await(hasText(emptyTitle)).performScrollTo().assertIsDisplayed()
+        compose.waitForIdle()
+        val bounds = heading.fetchSemanticsNode().boundsInWindow
+        val result = compose.runOnIdle {
+            val view = compose.activity.window.decorView
+            val bitmap = DikoraAssetBitmapCache.get(key)
+            require(bitmap != null && !bitmap.isRecycled && bitmap.width == 384 && bitmap.height == 384)
+            val origin = IntArray(2)
+            view.getLocationInWindow(origin)
+            // Actual DikoraIllustratedEmptyState: 110dp square Fit art centered
+            // in the card, 8dp spacer immediately above the heading. The native
+            // fixture is mdpi. Do not search anywhere outside this predicted crop.
+            val left = ((bounds.left + bounds.right) / 2f - origin[0] - 55f).roundToInt()
+            val top = (bounds.top - origin[1] - 8f - 110f).roundToInt()
+            val inFrame = view.isAttachedToWindow && view.isLaidOut &&
+                view.width == 390 && view.height == 844 && view.resources.displayMetrics.densityDpi == 160 &&
+                listOf(bounds.left,bounds.top,bounds.right,bounds.bottom).all { it.isFinite() } &&
+                left >= 1 && top >= 1 && left + 110 < view.width && top + 110 < view.height
+            if (!inFrame) return@runOnIdle ArtMatch(false,0,0,0,0,0,0,0)
+            val frame = Bitmap.createBitmap(view.width,view.height,Bitmap.Config.ARGB_8888)
+            try {
+                view.draw(Canvas(frame))
+                val samples = mutableListOf<Triple<Int,Int,Int>>()
+                val bins = mutableSetOf<Int>()
+                fun diff(a:Int,b:Int)=maxOf(abs(Color.red(a)-Color.red(b)),
+                    abs(Color.green(a)-Color.green(b)),abs(Color.blue(a)-Color.blue(b)))
+                // Use every stable, opaque sampled interior point; skip transparent
+                // and high-gradient source pixels where resampling is ambiguous.
+                for (y in 5 until 105 step 2) for (x in 5 until 105 step 2) {
+                    val sx=((x+0.5f)*384f/110f-0.5f).roundToInt()
+                    val sy=((y+0.5f)*384f/110f-0.5f).roundToInt()
+                    val p=bitmap.getPixel(sx,sy)
+                    if (Color.alpha(p)<250) continue
+                    if ((-2..2).any { dy -> (-2..2).any { dx ->
+                            val q=bitmap.getPixel(sx+dx,sy+dy)
+                            Color.alpha(q)<250 || diff(p,q)>20
+                        } }) continue
+                    samples.add(Triple(x,y,p))
+                    bins.add((Color.red(p)/32)*64+(Color.green(p)/32)*8+Color.blue(p)/32)
+                }
+                // Compare nine fixed offsets only (one-pixel layout rounding).
+                // All samples must use a single offset, never independent cherry-picking.
+                fun bright(p:Int)=minOf(Color.red(p),Color.green(p),Color.blue(p))>175
+                val brightSamples=samples.count { bright(it.third) }
+                var matchBest=0; var brightBest=0; var bestScore=-1; var bestX=0; var bestY=0
+                for (dy in -1..1) for (dx in -1..1) {
+                    val matches=samples.filter { (x,y,p) ->
+                        val actual=frame.getPixel(left+x+dx,top+y+dy)
+                        Color.alpha(actual)==255 && diff(p,actual)<=38
+                    }
+                    val count=matches.size
+                    val brightCount=matches.count { bright(it.third) }
+                    val score=minOf(count*100/samples.size.coerceAtLeast(1),
+                        brightCount*100/brightSamples.coerceAtLeast(1))
+                    if (score>bestScore || (score==bestScore && count>matchBest)) {
+                        bestScore=score; matchBest=count; brightBest=brightCount; bestX=dx; bestY=dy
+                    }
+                }
+                ArtMatch(true,samples.size,bins.size,matchBest,brightSamples,brightBest,bestX,bestY)
+            } finally { frame.recycle() }
+        }
+        val proved = result.geometry && result.samples>=20 && result.bins>=4 &&
+            result.matched*100>=result.samples*80 && result.brightSamples>=5 &&
+            result.brightMatched*100>=result.brightSamples*60
+        println("WEATHER_ART_CHARACTERIZATION section=$slug cache=384x384 witnessAbsent=1 geometry=${bit(result.geometry)} " +
+            "samples=${result.samples} bins=${result.bins} matched=${result.matched} brightSamples=${result.brightSamples} brightMatched=${result.brightMatched} dx=${result.dx} dy=${result.dy} " +
+            "pixelMatch=${bit(proved)}")
+    }
+
+    private data class ArtMatch(val geometry:Boolean,val samples:Int,val bins:Int,val matched:Int,val brightSamples:Int,val brightMatched:Int,val dx:Int,val dy:Int)
 
     private fun assertDefaultProviderUnavailable() {
         await(hasText("Погода и личные наблюдения · локально")).assertIsDisplayed()
@@ -583,6 +685,7 @@ class DalveterWeatherSectionsPremiumCaptureTest {
         val heading: String? = null, val emptyLabel: String? = null)
 
     private companion object {
+        const val WEATHER_ART = "visual/dv_state_empty_weather.webp"
         val sections = listOf(
             Section("now", "Сейчас"),
             Section("forecast", "Прогноз"),
