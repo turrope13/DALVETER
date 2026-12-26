@@ -37,8 +37,8 @@ class FishReview27Test(unittest.TestCase):
             if row.get('imageAssetPath') is None:
                 self.assertEqual(27,row['catalogRevision'])
             else:
-                self.assertEqual(36,row['catalogRevision'])
-                approved=json.loads((Path(__file__).with_name('approved_photos_36.json')).read_text())
-                self.assertEqual(approved[row['id']][0], row['scientificName'])
+                self.assertEqual(49,row['catalogRevision'])
+                approved=json.loads((Path(__file__).with_name('photo_bindings_49.json')).read_text())
+                self.assertEqual(approved[row['id']][0], row.get('scientificName'))
                 self.assertEqual('knowledge/photos/'+approved[row['id']][1]+'.webp',row['imageAssetPath'])
             self.assertEqual([],row['regions'])

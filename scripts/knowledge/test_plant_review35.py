@@ -13,7 +13,7 @@ class PlantReview35(unittest.TestCase):
         for key in ('baneberry','bog-rosemary','buckthorn','honeysuckle'):
             r=self.rows['plants-'+key]
             self.assertEqual('PARTIALLY_VERIFIED',r['sourceStatus'])
-            self.assertEqual(35,r['catalogRevision'])
+            self.assertEqual(49,r['catalogRevision'])
             self.assertEqual([{'kind':'TAXONOMY','checkedOn':'2026-12-13','sourceUrl':r['sourceUrl']}],r['evidence'])
             self.assertIn(r['scientificName'],r['sourceTitle'])
             self.assertIn('отдельной проверки',r['body'])
@@ -24,4 +24,7 @@ class PlantReview35(unittest.TestCase):
             r=self.rows['plants-'+key]
             self.assertTrue(r['isOfflineAvailable'] and not r['isArchived'])
             self.assertTrue(r['regions'])
-            self.assertIsNone(r['imageAssetPath'])
+            bindings=json.loads(Path(__file__).with_name('photo_bindings_49.json').read_text())
+            name, digest = bindings[r['id']]
+            self.assertEqual(name, r['scientificName'])
+            self.assertEqual(f'knowledge/photos/{digest}.webp', r['imageAssetPath'])

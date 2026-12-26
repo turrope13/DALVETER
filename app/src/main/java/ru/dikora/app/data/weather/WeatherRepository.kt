@@ -177,6 +177,12 @@ class WeatherRepository(
                 updatedAt = previous?.updatedAt ?: now,
                 isFavorite = previous?.isFavorite ?: draft.isFavorite
             ))
+            // Validate only newly attached photos under the same lock as discard and metadata writes.
+            // Existing missing attachments remain editable and can be removed explicitly.
+            candidate.photoFileName?.takeIf { it != previous?.photoFileName }?.let { name ->
+                val target = photoStore.file(name)
+                require(target.isFile && target.canRead() && target.length() > 0L) { "Файл фотографии недоступен. Выбери фотографию заново." }
+            }
             val missingLocation = candidate.mapPlaceId != null && snapshot.locations.none { it.mapPlaceId == candidate.mapPlaceId }
             // Compare the persisted form before deciding whether another editor's revision is invalidated.
             if (previous != null && candidate == normalizeWeatherObservationZeros(previous) && !missingLocation) return@update snapshot

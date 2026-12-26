@@ -93,6 +93,74 @@ class WeatherDataIntegrityTest {
         assertFalse(replacement.exists())
     }
 
+    @Test fun discardedDraftPhotoCannotReplaceAndDeleteTheSavedPhoto() {
+        // Synthetic decodable 1x1 JPEG; only file ownership and retention are under test.
+        val fixture = java.util.Base64.getDecoder().decode(
+            "/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAABAAEDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAb/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFAEBAAAAAAAAAAAAAAAAAAAABv/EABQRAQAAAAAAAAAAAAAAAAAAAAD/2gAMAwEAAhEDEQA/AIMAiGH/2Q=="
+        )
+        val old = photo("prior-retained.jpg").apply { writeBytes(fixture) }
+        val oldBytes = old.readBytes()
+        val saved = (repository.saveObservation(WeatherObservation(id = "protected", photoFileName = old.name))
+            as WeatherWriteResult.Updated).snapshot.observations.single()
+        assertFalse("A photo already owned by a saved observation cannot be discarded", repository.discardPhoto(old.name))
+
+        // The editor's unreferenced staged replacement can be discarded before a stale save arrives.
+        val staged = photo("draft-discarded.jpg").apply { writeBytes(fixture) }
+        assertTrue(repository.discardPhoto(staged.name))
+        assertFalse(staged.exists())
+        val prefs = context.getSharedPreferences(SharedPreferencesWeatherStorage.PREFERENCES_NAME, Context.MODE_PRIVATE)
+        val before = requireNotNull(prefs.getString("weather_v1", null))
+
+        val result = repository.saveObservation(saved.copy(photoFileName = staged.name), saved.updatedAt)
+
+        assertTrue("A missing replacement must not delete the only saved photo", old.isFile)
+        assertArrayEquals(oldBytes, old.readBytes())
+        assertTrue("A missing staged photo must not be accepted", result is WeatherWriteResult.Failure)
+        assertEquals(saved, (storage.load() as WeatherLoadResult.Success).observations.single())
+        assertEquals(before, prefs.getString("weather_v1", null))
+    }
+
+    @Test fun newObservationCannotClaimAbsentPhoto() {
+        val missing = photos.file("absent-new.jpg")
+        assertFalse(missing.exists())
+        val result = repository.saveObservation(WeatherObservation(id = "new", photoFileName = missing.name))
+        assertTrue("A new photo reference must identify a real file", result is WeatherWriteResult.Failure)
+        assertTrue((storage.load() as WeatherLoadResult.Success).observations.isEmpty())
+    }
+
+    @Test fun newObservationCannotClaimDirectoryAsPhoto() {
+        val directory = photos.file("not-a-photo.jpg")
+        directory.parentFile?.mkdirs()
+        assertTrue(directory.mkdirs())
+        try {
+            val result = repository.saveObservation(WeatherObservation(id = "new", photoFileName = directory.name))
+            assertTrue("A directory is not a photo file", result is WeatherWriteResult.Failure)
+            assertTrue((storage.load() as WeatherLoadResult.Success).observations.isEmpty())
+            assertTrue(directory.isDirectory)
+        } finally {
+            directory.delete()
+        }
+    }
+
+    @Test fun legacyMissingPhotoRemainsEditableAndCanBeExplicitlyRemoved() {
+        val missing = photos.file("legacy-absent.jpg")
+        assertFalse(missing.exists())
+        val legacy = WeatherObservation(id = "legacy", photoFileName = missing.name, comment = "Original")
+        // A pre-existing reference may be unavailable, but the user's other data must stay editable.
+        assertTrue(storage.update { it.copy(observations = listOf(legacy)) } is WeatherWriteResult.Updated)
+
+        val edited = (repository.saveObservation(legacy.copy(comment = "Corrected"), legacy.updatedAt)
+            as WeatherWriteResult.Updated).snapshot.observations.single()
+        assertEquals(missing.name, edited.photoFileName)
+        assertEquals("Corrected", edited.comment)
+        assertTrue(edited.updatedAt > legacy.updatedAt)
+        val cleared = (repository.saveObservation(edited.copy(photoFileName = null), edited.updatedAt)
+            as WeatherWriteResult.Updated).snapshot.observations.single()
+        assertNull(cleared.photoFileName)
+        assertEquals("Corrected", cleared.comment)
+        assertTrue(cleared.updatedAt > edited.updatedAt)
+    }
+
     @Test fun corruptedMetadataNeverAuthorizesPhotoDeletion() {
         val file = photo("retained.jpg")
         val prefs = context.getSharedPreferences(SharedPreferencesWeatherStorage.PREFERENCES_NAME, Context.MODE_PRIVATE)
