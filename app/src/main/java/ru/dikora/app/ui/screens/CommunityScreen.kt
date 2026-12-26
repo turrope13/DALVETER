@@ -2,6 +2,7 @@ package ru.dikora.app.ui.screens
 
 import android.app.DatePickerDialog
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -23,6 +24,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -30,6 +32,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.Edit
@@ -69,6 +72,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalConfiguration
@@ -77,6 +81,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -432,18 +437,26 @@ fun CommunityScreen(
             }
         }
     }
+    val referenceSwiss = if (LocalDalveterAppearanceSettings.current.basePalette == AppearanceBasePalette.SWISS)
+        communitySwissEditorialTokensOrNull() else null
+    val referenceOverview = referenceSwiss != null && section == CommunitySection.OVERVIEW
     Scaffold { padding ->
-        Column(Modifier.fillMaxSize().padding(padding)) {
-            DikoraModuleHeader("Сообщество", "Локальная подготовка · сетевые функции не подключены", androidx.compose.material.icons.Icons.Rounded.Person, onBack)
-            BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = DikoraTokens.pageGutterCompact)) {
-                val tabWidth = maxWidth
-                Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-                    horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    CommunitySection.entries.forEach { item ->
-                        FilterChip(selected = section == item, onClick = { section = item },
-                            modifier = Modifier.widthIn(max = tabWidth).heightIn(min = DikoraTokens.touchTarget)
-                                .testTag("community-section-${item.name}"),
-                            label = { Text(item.title) })
+        Column(Modifier.fillMaxSize().padding(padding).then(if(referenceSwiss!=null) Modifier.background(referenceSwiss.canvas) else Modifier)) {
+            if(referenceSwiss != null) {
+                CommunitySwissReferenceMasthead(referenceSwiss,onBack)
+                if(!referenceOverview) CommunitySwissReferenceTabs(section,referenceSwiss) { section=it }
+            } else {
+                DikoraModuleHeader("Сообщество", "Локальная подготовка · сетевые функции не подключены", androidx.compose.material.icons.Icons.Rounded.Person, onBack)
+                BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = DikoraTokens.pageGutterCompact)) {
+                    val tabWidth = maxWidth
+                    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        CommunitySection.entries.forEach { item ->
+                            FilterChip(selected = section == item, onClick = { section = item },
+                                modifier = Modifier.widthIn(max = tabWidth).heightIn(min = DikoraTokens.touchTarget)
+                                    .testTag("community-section-${item.name}"),
+                                label = { Text(item.title) })
+                        }
                     }
                 }
             }
@@ -479,13 +492,15 @@ fun CommunityScreen(
                     current.profile.bio.isNotBlank(), current.profile.region.isNotBlank(), current.profile.interests.isNotEmpty(),
                     current.profile.avatarFileName != null
                 ).count { it }
-                Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = DikoraTokens.pageGutter)) {
+                Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = if(referenceOverview) 0.dp else DikoraTokens.pageGutter)) {
+                    if(referenceOverview) CommunitySwissReferencePhoto()
+                    Column(Modifier.fillMaxWidth().padding(horizontal=if(referenceOverview)18.dp else 0.dp)) {
                     screenError?.let { CommunityNotice(it, error = true) }
                     when (section) {
                         CommunitySection.OVERVIEW -> {
                             val swiss = communitySwissEditorialTokensOrNull()
                             if (swiss != null) {
-                                CommunitySwissEditorialHeading(swiss)
+                                if(referenceOverview) CommunitySwissReferenceHero(swiss) else CommunitySwissEditorialHeading(swiss)
                                 CommunitySwissCreateDraftAction(swiss, ::openNewDraft)
                                 // Real local section destinations, not fictitious network feeds.
                                 CommunitySwissSectionRow("Черновики", "Локальные материалы", DalveterIconKey.NOTES,
@@ -494,6 +509,10 @@ fun CommunityScreen(
                                     "publications", swiss) { section = CommunitySection.PUBLICATIONS }
                                 CommunitySwissSectionRow("Личные материалы", "Тексты и фото на устройстве", DalveterIconKey.PROFILE,
                                     "personal", swiss) { section = CommunitySection.PERSONAL }
+                                if(referenceOverview) {
+                                    CommunitySwissReferenceTabs(section,swiss) { section=it }
+                                    CommunitySwissReferenceWorkshop(swiss)
+                                }
                             } else {
                                 CommunitySectionHeading("Мастерская материалов", "Локальные материалы и подготовка · публикация в интернете не подключена", v2Illustration = true)
                                 DikoraPrimaryButton(onClick = ::openNewDraft,
@@ -719,6 +738,7 @@ fun CommunityScreen(
                         sourceWarnings.forEach { Text("• $it", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
                     }
                     Spacer(Modifier.height(DikoraTokens.pageGutter))
+                    }
                 }
             }
         }
@@ -1418,6 +1438,93 @@ internal fun communitySwissEditorialTokensOrNull(): DalveterSwissTokens? {
         !font.isFinite() || font <= 0f || font > 1.15f
     ) return null
     return resolveDalveterSwissPresentation(MaterialTheme.colorScheme, appearance)
+}
+
+/** Canonical reference masthead. The right action is the existing Back route, not a fictional menu. */
+@Composable
+private fun CommunitySwissReferenceMasthead(tokens: DalveterSwissTokens,onBack:()->Unit) {
+    Column(Modifier.fillMaxWidth().background(tokens.canvas).padding(horizontal=18.dp)) {
+        Column(Modifier.fillMaxWidth().testTag("community-swiss-masthead").padding(top=8.dp,bottom=8.dp)) {
+            Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
+                Text("DALVETER",modifier=Modifier.width(180.dp),fontSize=32.sp,lineHeight=36.sp,fontWeight=FontWeight.Black,color=tokens.ink)
+                Canvas(Modifier.size(43.dp,32.dp)) {
+                    val p=Path().apply {
+                        moveTo(0f,size.height);lineTo(size.width*.25f,size.height*.33f)
+                        lineTo(size.width*.39f,size.height*.55f);lineTo(size.width*.59f,0f)
+                        lineTo(size.width,size.height);lineTo(size.width*.71f,size.height)
+                        lineTo(size.width*.49f,size.height*.45f);lineTo(size.width*.36f,size.height*.68f)
+                        lineTo(size.width*.26f,size.height*.49f);lineTo(size.width*.13f,size.height);close()
+                    }
+                    drawPath(p,tokens.accent)
+                }
+                Spacer(Modifier.weight(1f))
+                IconButton(onClick=onBack,modifier=Modifier.size(48.dp)) {
+                    Icon(Icons.AutoMirrored.Rounded.ArrowBack,contentDescription="Назад",tint=tokens.accentText)
+                }
+            }
+            Text("АУТДОР · ПУТЕШЕСТВИЯ",modifier=Modifier.fillMaxWidth(),fontSize=11.sp,lineHeight=15.sp,letterSpacing=0.8.sp,color=tokens.ink)
+        }
+        Box(Modifier.fillMaxWidth().height(1.dp).background(tokens.hairline))
+        Text("Сообщество",modifier=Modifier.fillMaxWidth().padding(top=5.dp).semantics{heading()},
+            fontSize=31.sp,lineHeight=36.sp,fontWeight=FontWeight(780),color=tokens.ink)
+        Text("Локальная подготовка · сетевые функции не подключены",modifier=Modifier.fillMaxWidth().padding(bottom=6.dp),
+            fontSize=12.sp,lineHeight=16.sp,color=tokens.mutedInk)
+    }
+}
+
+@Composable
+private fun CommunitySwissReferenceTabs(section:CommunitySection,tokens:DalveterSwissTokens,onSelect:(CommunitySection)->Unit) {
+    BoxWithConstraints(Modifier.fillMaxWidth().background(tokens.canvas)) {
+        val tabWidth=maxWidth
+        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(6.dp)) {
+            CommunitySection.entries.forEach { item ->
+                val isSelected=section==item
+                Column(Modifier.widthIn(min=72.dp,max=tabWidth).heightIn(min=48.dp)
+                    .clickable(role=Role.Tab,onClick={onSelect(item)}).semantics { selected=isSelected }
+                    .testTag("community-section-${item.name}"),
+                    horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.Bottom) {
+                    Text(item.title,modifier=Modifier.padding(horizontal=12.dp,vertical=12.dp),
+                        style=MaterialTheme.typography.labelLarge,fontWeight=if(isSelected)FontWeight.Bold else FontWeight.Medium,
+                        color=if(isSelected)tokens.accentText else tokens.ink)
+                    Box(Modifier.width(32.dp).height(3.dp).then(if(isSelected)
+                        Modifier.background(tokens.accent).testTag("community-swiss-tab-accent-${item.name}") else Modifier))
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun CommunitySwissReferencePhoto() {
+    DikoraAssetImage("images/dalveter/swiss/community/forest.webp",contentDescription=null,
+        modifier=Modifier.fillMaxWidth().height(187.dp).testTag("community-swiss-photo"),
+        shape=RoundedCornerShape(0.dp),maxEdge=640)
+}
+
+@Composable
+private fun CommunitySwissReferenceHero(tokens:DalveterSwissTokens) {
+    Column(Modifier.fillMaxWidth().background(tokens.canvas).padding(bottom=8.dp)) {
+        Text("Иллюстрация · не публикация",modifier=Modifier.fillMaxWidth().padding(top=4.dp),
+            style=MaterialTheme.typography.labelSmall,color=tokens.mutedInk)
+        Text("Фото: Andrey Efenstor Pivovarov · CC0",modifier=Modifier.fillMaxWidth(),
+            style=MaterialTheme.typography.labelSmall,color=tokens.mutedInk)
+        Text("Локальные материалы",modifier=Modifier.fillMaxWidth().padding(top=10.dp),
+            style=MaterialTheme.typography.labelLarge.copy(fontSize=14.sp,lineHeight=19.sp,letterSpacing=0.6.sp),
+            color=tokens.accentText,fontWeight=FontWeight.ExtraBold)
+        Text("Люди, маршруты и опыт.",modifier=Modifier.widthIn(max=280.dp).fillMaxWidth().padding(top=4.dp),
+            style=MaterialTheme.typography.headlineMedium.copy(fontSize=26.sp,lineHeight=32.sp),color=tokens.ink,fontWeight=FontWeight.Black)
+    }
+}
+
+/** Existing workshop title and complete network limitation remain readable below editorial routes. */
+@Composable
+private fun CommunitySwissReferenceWorkshop(tokens:DalveterSwissTokens) {
+    Column(Modifier.fillMaxWidth().padding(top=12.dp,bottom=8.dp)) {
+        Text("Мастерская материалов",modifier=Modifier.fillMaxWidth().semantics{heading()},
+            style=MaterialTheme.typography.headlineMedium.copy(fontSize=26.sp,lineHeight=32.sp),fontWeight=FontWeight.Black,color=tokens.ink)
+        Text("Локальные материалы и подготовка · публикация в интернете не подключена",
+            modifier=Modifier.fillMaxWidth().padding(top=4.dp,bottom=10.dp),style=MaterialTheme.typography.bodyMedium,color=tokens.mutedInk)
+    }
 }
 
 /** The approved reference uses the credited CC0 forest photograph; no user,
