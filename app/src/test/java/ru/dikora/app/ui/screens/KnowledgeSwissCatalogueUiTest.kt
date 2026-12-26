@@ -168,7 +168,10 @@ class KnowledgeSwissCatalogueUiTest {
             reveal(tile);compose.onNode(tile).performScrollTo().assertIsDisplayed().assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp)
             val m=hasText(label) and hasAnyAncestor(hasTestTag(tag)) and SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult)
             val text=compose.onNode(m,useUnmergedTree=true);val ls=mutableListOf<TextLayoutResult>();text.performSemanticsAction(SemanticsActions.GetTextLayoutResult){assertTrue(it(ls))}
-            val l=ls.single();assertFalse(l.didOverflowHeight||l.didOverflowWidth);assertEquals(label.length,l.getLineEnd(l.lineCount-1,visibleEnd=true))
+            val l=ls.single()
+            val categoryMaxLine100=((0 until l.lineCount).maxOf{l.getLineRight(it)-l.getLineLeft(it)}*100).roundToInt()
+            println("KNOWLEDGE_SWISS_CATEGORY_DIAG scope=$scope section=$key width=${l.size.width} height=${l.size.height} maxWidth=${l.layoutInput.constraints.maxWidth} maxHeight=${l.layoutInput.constraints.maxHeight} maxLine100=$categoryMaxLine100 lines=${l.lineCount} end=${l.getLineEnd(l.lineCount-1,visibleEnd=true)} expected=${label.length} overflowW=${l.didOverflowWidth} overflowH=${l.didOverflowHeight}")
+            assertFalse(l.didOverflowHeight||l.didOverflowWidth);assertEquals(label.length,l.getLineEnd(l.lineCount-1,visibleEnd=true))
             val caption=if(key=="MAMMALS")"Иллюстрация · CC0" else "Иллюстрация DALVETER"
             compose.onNode(hasText(caption) and hasAnyAncestor(hasTestTag(tag)),useUnmergedTree=true).assertExists()
             proofIllustration(path,shas[index],tag)
