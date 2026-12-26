@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -335,7 +337,9 @@ internal fun AppearanceScreen(
                 val columns = dikoraTileColumns(maxWidth.value, LocalDensity.current.fontScale, 2, 208f, 8f)
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.selectableGroup()) {
                     appearancePresets.chunked(columns).forEach { group ->
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        val paired = group.size > 1
+                        Row(Modifier.fillMaxWidth().then(if (paired) Modifier.height(IntrinsicSize.Min) else Modifier),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             group.forEach { preset ->
                                 val selected = if (preset.hex == null) useDefault else !useDefault && canonicalHex == preset.hex
                                 AppearancePresetOption(
@@ -348,7 +352,7 @@ internal fun AppearanceScreen(
                                         hexInput = preset.hex.orEmpty()
                                         hue = accentHue(preset.hex)
                                     },
-                                    modifier = Modifier.weight(1f),
+                                    modifier = Modifier.weight(1f).then(if (paired) Modifier.fillMaxHeight() else Modifier),
                                 )
                             }
                         }
@@ -534,7 +538,8 @@ internal fun AppearanceScreen(
                 enabled = !saving,
                 modifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.controlHeight).dvTestTag("appearance-reset"),
                 shape = DikoraTokens.controlRadius,
-            ) { Text("Сбросить выбор к стандартному") }
+            ) { Text("Сбросить выбор к стандартному", modifier = Modifier.fillMaxWidth(),
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center) }
             Text("В текущем сеансе изменения вступают в силу только после подтверждённого сохранения.",
                 style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
             Button(
@@ -542,7 +547,8 @@ internal fun AppearanceScreen(
                 enabled = canApply,
                 modifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.controlHeight).dvTestTag("appearance-apply"),
                 shape = DikoraTokens.controlRadius,
-            ) { Text(if (saving) "Сохранение…" else "Сохранить оформление") }
+            ) { Text(if (saving) "Сохранение…" else "Сохранить оформление", modifier = Modifier.fillMaxWidth(),
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center) }
         }
     }
 
