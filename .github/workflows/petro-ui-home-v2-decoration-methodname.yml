@@ -1,0 +1,260 @@
+on:
+  push:
+    branches: ['integration/petro-ui-home-v2-decoration-red-20261226']
+    paths: ['.github/workflows/petro-ui-home-v2-decoration-methodname.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-ui-home-v2-decoration-methodname
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-ui-home-v2-decoration-red-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '510a27455afcafb0882fe420052a4a4e3d181785' &&
+      'approved' == 'approved' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[ui-home-v2-decoration-methodname]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: 510a27455afcafb0882fe420052a4a4e3d181785
+      SOURCE_TREE: 5938419129c702506b7f96c93ed5491f7759b6e9
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact failed Home parent, workflow-only diagnostic and existing toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' '.github/workflows/petro-ui-home-v2-decoration-methodname.yml')"
+          for ref in "$SOURCE" HEAD; do
+            test "$(git rev-parse "$ref:app/src/test/java/ru/dikora/app/ui/HomeV2DecorEffectsUiTest.kt")" = '277fe294e8c81d38204673a28ec06197c55180f8'
+            test "$(git rev-parse "$ref:app/src/main/java/ru/dikora/app/ui/screens/HomeDashboardComponents.kt")" = '095af534435142e88be4a9066c5666b28fc61a81'
+            test "$(git rev-parse "$ref:app/src/main/java/ru/dikora/app/ui/screens/Screens.kt")" = '0b2ddd5c6455d5a972e2430253213f21186b88a6'
+            test "$(git rev-parse "$ref:app/src/main/java/ru/dikora/app/ui/theme/DalveterV2Presentation.kt")" = '3165257ba81548840a91f63362500e9aebfa1f7e'
+          done
+          test -z "$(git status --porcelain)"
+          printf '%s\n' '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-ui-home-v2-decoration-diagnostic" >> "$GITHUB_ENV"
+          echo 'UI_HOME_V2_DECOR_DIAG_SCOPE_OK exact source and tests unchanged, workflow only'
+      - name: Run exact two previously failed Home decoration tests, unchanged, no packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+            :app:testDebugUnitTest
+            --tests 'ru.dikora.app.ui.HomeV2DecorEffectsUiTest.v2PhotoReadyRendersActualPixelsAndOffZeroLargeFontRemoveIt'
+            --tests 'ru.dikora.app.ui.HomeV2WallpaperUiTest.actualRootHasReadyWallpaperMotifAndThreeCardsFiveTabs')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/reconcile-dry.txt" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/reconcile-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*)[[:space:]]' "$RUNNER_TEMP/reconcile-dry.txt"; then exit 1; fi
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/reconcile-test.log" 2>&1 || rc=$?
+          echo "UI_HOME_V2_DECOR_DIAG_GRADLE_RC=$rc"
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/home-v2-decor-diag-rc"
+      - name: Emit exact bounded Home diagnostic outcomes, exception class and source frames
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PYCODE'
+          import os,re,hashlib,subprocess,xml.etree.ElementTree as ET
+          from pathlib import Path
+          expected={
+            ('ru.dikora.app.ui.HomeV2DecorEffectsUiTest','v2PhotoReadyRendersActualPixelsAndOffZeroLargeFontRemoveIt'):'photo',
+            ('ru.dikora.app.ui.HomeV2WallpaperUiTest','actualRootHasReadyWallpaperMotifAndThreeCardsFiveTabs'):'root',
+          }
+          # Static original bytecode only: no disassembly or class content emitted.
+          # Compare the exact JVM-rejected member with original compiled member names.
+          def method_names(data):
+              pos=0
+              def u(n):
+                  nonlocal pos
+                  value=int.from_bytes(data[pos:pos+n],'big');pos+=n
+                  assert pos<=len(data)
+                  return value
+              def skip(n):
+                  nonlocal pos
+                  pos+=n;assert pos<=len(data)
+              assert u(4)==0xcafebabe
+              minor=u(2);major=u(2);cp_count=u(2);pool={};i=1
+              while i<cp_count:
+                  tag=u(1)
+                  if tag==1:
+                      length=u(2);pool[i]=data[pos:pos+length].decode('utf-8','replace');skip(length)
+                  elif tag in (3,4):skip(4)
+                  elif tag in (5,6):skip(8);i+=1
+                  elif tag in (7,8,16,19,20):skip(2)
+                  elif tag in (9,10,11,12,17,18):skip(4)
+                  elif tag==15:skip(3)
+                  else: raise AssertionError('unrecognized constant-pool tag')
+                  i+=1
+              skip(6);skip(2*u(2))
+              def members():
+                  names=[]
+                  for _ in range(u(2)):
+                      skip(2);names.append(pool[u(2)]);skip(2)
+                      for _ in range(u(2)):
+                          skip(2);length=u(4);skip(length)
+                  return names
+              members();return major,members()
+          def illegal_chars(name):
+              if name in ('<init>','<clinit>'):return []
+              return [label for char,label in (('.', 'DOT'),(';','SEMICOLON'),('[','LBRACKET'),('/','SLASH'),('<','LT'),('>','GT')) if char in name]
+          path_suffix='ru/dikora/app/ui/screens/HomeDashboardComponentsKt.class'
+          original=Path('app/build/tmp/kotlin-classes/debug')/path_suffix
+          candidates=[original] if original.is_file() else [p for p in Path('app/build').rglob('HomeDashboardComponentsKt.class') if p.as_posix().endswith(path_suffix) and ('/kotlin-classes/debug/' in p.as_posix() or '/compileDebugKotlin/' in p.as_posix())]
+          assert len(candidates)<=16,'unexpected original-class multiplicity'
+          raw={}
+          for p in candidates:
+              assert p.stat().st_size<=4_000_000
+              data=p.read_bytes()
+              raw[hashlib.sha256(data).hexdigest()]=method_names(data)
+          assert len(raw)<=1,'divergent original classfile evidence'
+          major,names=next(iter(raw.values())) if raw else (0,[])
+          javap_rc=-1
+          if candidates:
+              with open(os.devnull,'wb') as sink:
+                  javap_rc=subprocess.run([str(Path(os.environ['JAVA_HOME'])/'bin/javap'),'-p','-s',str(candidates[0])],stdout=sink,stderr=sink,timeout=30).returncode
+          invalid=[n for n in names if illegal_chars(n)]
+          print(f'UI_HOME_V2_CLASSFILE original_distinct={len(raw)} classes={len(candidates)} major={major} methods={len(names)} invalid_methods={len(invalid)} javap_rc={javap_rc}',flush=True)
+          seen=set(); failures=skips=controls=0
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          for f in files:
+              assert f.stat().st_size<=4_000_000
+              tree=ET.parse(f).getroot()
+              lines=[line.strip() for node in tree.iter('system-out') for line in (node.text or '').splitlines()]
+              for c in tree.iter('testcase'):
+                  key=(c.get('classname'),c.get('name'))
+                  assert key in expected and key not in seen; seen.add(key)
+                  case=expected[key]
+                  control=int(lines.count('HOME_V2_DECOR_CONTROL_OK case='+case)==1)
+                  controls+=control
+                  failure=c.find('failure')
+                  if failure is None: failure=c.find('error')
+                  if c.find('skipped') is not None: skips+=1
+                  if failure is None:
+                      print(f'UI_HOME_V2_DECOR_DIAG_RESULT case={case} status=PASS control={control}',flush=True)
+                      continue
+                  failures+=1
+                  typ=failure.get('type','')
+                  kind=typ.rsplit('.',1)[-1]
+                  if not re.fullmatch(r'[A-Za-z0-9_]{1,60}',kind): kind='UNKNOWN'
+                  msg=failure.get('message','')
+                  # Fixed category vocabulary only; never export arbitrary assertion text,
+                  # database/file paths, native stack strings, locations or personal content.
+                  categories=[]
+                  checks={
+                    'missing_photo':'HOME_V2_PHOTO_READY_REQUIRED',
+                    'missing_wallpaper':'HOME_V2_WALLPAPER_READY_REQUIRED',
+                    'timeout':'timeout',
+                    'assertion':'assertion',
+                    'missing_semantics':'no nodes',
+                    'node_count':'exactly 1',
+                    'displayed':'displayed',
+                    'geometry_width':'width',
+                    'geometry_height':'height',
+                    'contrast':'contrast',
+                    'photo_pixels':'pixel',
+                    'pref_restore':'preferences',
+                    'original_control':'actual existing frost chrome',
+                    'layout_constraints':'constraints',
+                    'draw':'draw',
+                    'snapshot':'snapshot',
+                    'duplicate':'duplicate',
+                  }
+                  lower=msg.lower()
+                  categories=[label for label,needle in checks.items() if needle.lower() in lower]
+                  print(f'UI_HOME_V2_DECOR_DIAG_RESULT case={case} status=FAIL control={control} kind={kind} categories={",".join(categories) or "unclassified"}',flush=True)
+                  stack=failure.text or ''
+                  # JVM diagnostics: only fixed reason categories + known namespace
+                  # and generated class names, no complete error/stack text.
+                  fmt_checks={
+                    'illegal_method_name': ('illegal method name','invalid method name'),
+                    'duplicate_method': ('duplicate method name','duplicate method'),
+                    'duplicate_field': ('duplicate field name','duplicate field'),
+                    'illegal_signature': ('illegal signature','illegal method signature','invalid signature'),
+                    'invalid_code_length': ('invalid method code length','code segment has wrong length','code length'),
+                    'illegal_modifier': ('illegal modifiers','illegal field modifiers','illegal method modifiers'),
+                    'invalid_constant_pool': ('constant pool','constant tag'),
+                    'invalid_class_name': ('illegal class name','class name is empty','illegal character'),
+                    'unsupported_version': ('unsupported class file','major version'),
+                    'missing_code': ('absent code attribute','missing code attribute'),
+                    'invalid_local_slots': ("arguments can't fit into locals",'locals'),
+                    'truncated': ('truncated class','truncated class file'),
+                    'attribute_format': ('attribute length','invalid attribute','malformed'),
+                    'stackmap': ('stackmap','stack map'),
+                    'invalid_class_format': ('class format','classformaterror'),
+                  }
+                  diagnostic=(msg+'\n'+stack[:16000]).lower()
+                  if kind=='ClassFormatError' or 'classformaterror' in diagnostic:
+                      reason=next((k for k,options in fmt_checks.items() if any(q in diagnostic for q in options)), 'unknown')
+                      # Recognize bounded, static project/compiler class identifiers
+                      # only; arbitrary data is neither parsed nor printed.
+                      norm=(msg+'\n'+stack[:16000]).replace('/','.')
+                      class_pattern=r'(?<![A-Za-z0-9_$.])(?:ru\.dikora\.app\.ui\.(?:screens\.(?:HomeDashboardComponentsKt|ScreensKt)|theme\.(?:DalveterV2PresentationKt|DikoraAssetBitmapCache)|HomeV2DecorEffectsUiTest|HomeV2WallpaperUiTest)|org\.robolectric\.(?:internal\.bytecode\.[A-Za-z0-9_]+)|androidx\.compose\.(?:runtime|ui|foundation)\.[A-Za-z0-9_.$]+)(?:\$[A-Za-z0-9_$]+)*'
+                      classes=[]
+                      for match in re.finditer(class_pattern,norm):
+                          name=match.group(0)
+                          if len(name)<=180 and name not in classes: classes.append(name)
+                          if len(classes)>=8: break
+                      print(f'UI_HOME_V2_CLASSFORMAT case={case} reason={reason} classes={",".join(classes) or "unknown"}',flush=True)
+                      # Exact JVM error form, only when tied to the known compiled
+                      # production class. Never emit raw arbitrary exception messages.
+                      matches=re.findall(r'Illegal method name "([^"\r\n]{1,180})" in class (?:ru[/.]dikora[/.]app[/.]ui[/.]screens[/.]HomeDashboardComponentsKt)(?![A-Za-z0-9_$])',msg,re.I)
+                      if not matches:
+                          matches=re.findall(r'Illegal method name "([^"\r\n]{1,180})" in class (?:ru[/.]dikora[/.]app[/.]ui[/.]screens[/.]HomeDashboardComponentsKt)(?![A-Za-z0-9_$])',stack[:16000],re.I)
+                      token=matches[0] if matches and len(set(matches))==1 else None
+                      families=('homeV2SafeDecorAlpha','HomeV2DecorPhoto','HomeV2Wallpaper','HomeV2HeaderPhoto','HomeDashboardBlock','homeDashboardChromeTokens','access$','<get-','<set-','$$robo$$','lambda$', 'HomeDashboardComponentsKt')
+                      family=next((x for x in families if token and x in token),'unknown')
+                      chars=illegal_chars(token) if token else []
+                      # Only emit exact synthetic identifier when standard JVM-safe
+                      # project/compiler family and character whitelist both hold.
+                      allowed=bool(token and family!='unknown' and (token.startswith(families) or token.startswith('$$robo$$')) and re.fullmatch(r'[A-Za-z0-9_$<>./;\[\]-]{1,180}',token))
+                      print(f'UI_HOME_V2_METHOD case={case} family={family} illegal={",".join(chars) or "unknown"} original_matches={names.count(token) if token else 0} known_token={int(allowed)}',flush=True)
+                      if allowed:
+                          print(f'UI_HOME_V2_METHOD_IDENTIFIER case={case} member={token}',flush=True)
+                  # Exact selected source files and bounded numeric line only.
+                  frames=[]
+                  pattern=r'\bat (ru\.dikora\.app\.ui\.(?:HomeV2DecorEffectsUiTest|HomeV2WallpaperUiTest)(?:\$[A-Za-z0-9_$]+)*\.[A-Za-z0-9_$<>]+)\(HomeV2DecorEffectsUiTest\.kt:(\d{1,4})\)'
+                  for m in re.finditer(pattern,stack):
+                      frame=(m[1],int(m[2]))
+                      if frame not in frames: frames.append(frame)
+                      if len(frames)>=8: break
+                  for method,line in frames:
+                      print(f'UI_HOME_V2_DECOR_DIAG_FRAME case={case} method={method} line={line}',flush=True)
+                  print(f'UI_HOME_V2_DECOR_DIAG_FRAME_COUNT case={case} count={len(frames)}',flush=True)
+          rc=int((Path(os.environ['RUNNER_TEMP'])/'home-v2-decor-diag-rc').read_text())
+          print(f'UI_HOME_V2_DECOR_DIAG_TESTS executed={len(seen)} failed={failures} skipped={skips} controls={controls} rc={rc}',flush=True)
+          assert len(files)==2 and seen==set(expected) and skips==0 and (rc!=0)==bool(failures)
+          print('UI_HOME_V2_DECOR_DIAG_RECEIPT diagnostic only; acceptance UNCHANGED')
+          PYCODE
