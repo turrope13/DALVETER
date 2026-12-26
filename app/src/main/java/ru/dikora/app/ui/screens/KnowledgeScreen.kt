@@ -42,6 +42,8 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -1185,10 +1187,13 @@ fun KnowledgeScreen(
                         val columns = ru.dikora.app.ui.theme.dikoraGridColumns(maxWidth.value, LocalDensity.current.fontScale, 2)
                         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             (preferred + if (expanded) remaining else emptyList()).chunked(columns).forEach { group ->
-                                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                val paired = group.size > 1
+                                Row(Modifier.fillMaxWidth().then(if (paired) Modifier.height(IntrinsicSize.Min) else Modifier),
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                     group.forEach { section ->
                                         KnowledgeSectionTile(section, counts.getValue(section), { selectedSection = section },
-                                            Modifier.weight(1f), covers[section])
+                                            Modifier.weight(1f).then(if (paired) Modifier.fillMaxHeight() else Modifier),
+                                            covers[section], stretchToRow = paired)
                                     }
                                     repeat(columns - group.size) { Spacer(Modifier.weight(1f)) }
                                 }

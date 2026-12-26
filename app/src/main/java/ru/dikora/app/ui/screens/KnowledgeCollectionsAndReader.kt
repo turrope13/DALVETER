@@ -45,6 +45,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -586,7 +587,7 @@ internal enum class KnowledgeBrowseSection(
 @Composable
 internal fun KnowledgeSectionTile(
     section: KnowledgeBrowseSection, count: Int, onClick: () -> Unit,
-    modifier: Modifier = Modifier, cover: KnowledgeArticle? = null
+    modifier: Modifier = Modifier, cover: KnowledgeArticle? = null, stretchToRow: Boolean = false
 ) {
     val context = LocalContext.current.applicationContext
     val path = cover?.imageAssetPath
@@ -617,7 +618,8 @@ internal fun KnowledgeSectionTile(
         } else 12.dp),
         colors = CardDefaults.cardColors(containerColor = if (neutralTile) colors.surfaceContainerHigh else DikoraPalette.ForestGreen),
         border = if (neutralTile) BorderStroke(1.dp, colors.outlineVariant) else null) {
-        Box(Modifier.fillMaxWidth().heightIn(min = 104.dp), contentAlignment = Alignment.BottomStart) {
+        Box(Modifier.fillMaxWidth().heightIn(min = 104.dp).then(if (stretchToRow) Modifier.fillMaxHeight() else Modifier),
+            contentAlignment = Alignment.BottomStart) {
             if (photo != null) DikoraAssetImage(photo.path, null, Modifier.matchParentSize(), maxEdge = KNOWLEDGE_THUMBNAIL_EDGE)
             else if (decorative != null) DikoraAssetImage(decorative, null, Modifier.matchParentSize(), maxEdge = 640)
             else if (!premium) Box(Modifier.matchParentSize().background(Brush.horizontalGradient(listOf(DikoraPalette.NatureGreen, DikoraPalette.ForestGreen))))

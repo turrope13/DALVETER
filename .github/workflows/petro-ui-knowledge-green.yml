@@ -1,0 +1,194 @@
+# LOCAL TEMPLATE ONLY: do not publish before validating exact RED receipt and all placeholders.
+name: DALVETER UI Knowledge paired tiles GREEN
+on:
+  push:
+    branches: ['integration/petro-ui-knowledge-20261226']
+    paths: ['.github/workflows/petro-ui-knowledge-green.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-ui-knowledge-green
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-ui-knowledge-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '643cdcbf03b521a9926928616fe1f7487a2ac99a' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[ui-knowledge-green]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: '643cdcbf03b521a9926928616fe1f7487a2ac99a'
+      SOURCE_TREE: '279a9f2193155a74d6650654dbcf195eb84f69d0'
+      RED_RUN_ID: '51939574027'
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify reviewed RED parent, exact source-only delta and toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE" =~ ^[0-9a-f]{40}$ && "$SOURCE_TREE" =~ ^[0-9a-f]{40}$ && "$RED_RUN_ID" =~ ^[0-9]+$ ]]
+          test "$SOURCE_TREE" = '279a9f2193155a74d6650654dbcf195eb84f69d0'
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD | LC_ALL=C sort)" = "$(printf 'A\t%s\nM\t%s\nM\t%s\n' '.github/workflows/petro-ui-knowledge-green.yml' 'app/src/main/java/ru/dikora/app/ui/screens/KnowledgeCollectionsAndReader.kt' 'app/src/main/java/ru/dikora/app/ui/screens/KnowledgeScreen.kt')"
+          test "$(git rev-parse "$SOURCE:.github/workflows/petro-ui-knowledge-red.yml")" = '0efc886c7c7c470011eb63c40b5c347917b7110e'
+          test "$(git rev-parse "$SOURCE:app/src/main/java/ru/dikora/app/ui/screens/KnowledgeCollectionsAndReader.kt")" = 'd3ed03c0f46e91096359d498715eea2a7de52d07'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/KnowledgeCollectionsAndReader.kt)" = '74ec6b167a778535298d4baec53002015ffdb6b2'
+          test "$(git rev-parse "$SOURCE:app/src/main/java/ru/dikora/app/ui/screens/KnowledgeScreen.kt")" = '4905a17eb8cccc25fc3c9c9a1d37bfe5282e3de7'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/KnowledgeScreen.kt)" = '387b3d6d55b6bf21c8ee518cd9bd6cd245d6db45'
+          test "$(git rev-parse "$SOURCE:app/src/test/java/ru/dikora/app/ui/screens/KnowledgeCatalogueExpressiveUiTest.kt")" = '0a436b32ed93c1adb1084fd966e91c66c00bc4ec'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/KnowledgeCatalogueExpressiveUiTest.kt)" = '0a436b32ed93c1adb1084fd966e91c66c00bc4ec'
+          test -z "$(git status --porcelain)"
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-ui-knowledge-green" >> "$GITHUB_ENV"
+          echo 'KNOWLEDGE_GREEN_SCOPE_OK exact RED parent, unchanged test, two reviewed source files + workflow'
+      - name: Verify prior RED CI actually completed the intended checks
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # Read metadata only; no logs, artifacts, repository secrets or write API.
+          api="https://api.github.com/repos/$GITHUB_REPOSITORY/actions/runs/$RED_RUN_ID"
+          curl --fail --silent --show-error --max-time 30 \
+            -H "Authorization: Bearer $GH_READ_TOKEN" -H 'Accept: application/vnd.github+json' \
+            -H 'X-GitHub-Api-Version: 2022-11-28' "$api" > "$RUNNER_TEMP/knowledge-red-run.json"
+          curl --fail --silent --show-error --max-time 30 \
+            -H "Authorization: Bearer $GH_READ_TOKEN" -H 'Accept: application/vnd.github+json' \
+            -H 'X-GitHub-Api-Version: 2022-11-28' "$api/jobs?filter=latest&per_page=100" > "$RUNNER_TEMP/knowledge-red-jobs.json"
+          python3 - <<'PYCODE'
+          import os,json
+          from pathlib import Path
+          root=Path(os.environ['RUNNER_TEMP'])
+          r=json.loads((root/'knowledge-red-run.json').read_text())
+          j=json.loads((root/'knowledge-red-jobs.json').read_text())
+          assert r['id']==int(os.environ['RED_RUN_ID']) and r['head_sha']==os.environ['SOURCE'], 'wrong RED identity'
+          assert r['status']=='completed' and r['conclusion']=='success' and r['run_attempt']==1, 'RED not accepted'
+          assert r['event']=='push' and r['head_branch']=='integration/petro-ui-knowledge-20261226', 'wrong RED trigger'
+          assert r['name']=='DALVETER UI Knowledge paired tiles RED', 'wrong RED workflow'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-ui-knowledge-red.yml', 'wrong RED workflow file'
+          assert r['repository']['full_name']=='turrope13/DALVETER' and r['head_repository']['full_name']=='turrope13/DALVETER'
+          assert r['actor']['login']=='turrope13' and r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1, 'unexpected RED job count'
+          job=j['jobs'][0]
+          assert job['name']=='verify' and job['conclusion']=='success' and job['status']=='completed'
+          assert job['head_sha']==os.environ['SOURCE'] and job['run_id']==int(os.environ['RED_RUN_ID'])
+          steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+          for name in ('Checkout exact SHA without retained credentials',
+                       'Verify reviewed parent and toolchain',
+                       'Run exact Knowledge RED and large-font control without native or packages',
+                       'Require exact pair RED from real-cover testcase and passing large-font control'):
+              assert steps.get(name)==('completed','success'), 'RED required step not completed successfully'
+          print('KNOWLEDGE_RED_RECEIPT_OK exact accepted parent and all four required RED steps')
+          PYCODE
+      - name: Run exact Knowledge GREEN and large-font control without native or packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          cat > "$RUNNER_TEMP/knowledge-test-output.gradle" <<'GROOVY'
+          import org.gradle.api.tasks.testing.Test
+          gradle.beforeProject { p ->
+              if (p.path == ':app') {
+                  p.tasks.withType(Test).configureEach { t ->
+                      if (t.name == 'testDebugUnitTest') {
+                          t.reports.junitXml.outputPerTestCase = true
+                      }
+                  }
+              }
+          }
+          GROOVY
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+            -I "$RUNNER_TEMP/knowledge-test-output.gradle"
+            :app:testDebugUnitTest
+            --tests 'ru.dikora.app.ui.screens.KnowledgeCatalogueExpressiveUiTest.pairedCatalogueTilesMatchHeightWithVerifiedAndMissingCover'
+            --tests 'ru.dikora.app.ui.screens.KnowledgeCatalogueExpressiveUiTest.enlargedCatalogueTilesStaySingleColumnWithCompleteAttribution')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/knowledge-dry.txt" 2>&1 || { echo KNOWLEDGE_DRY_RUN_FAILED; exit 1; }
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/knowledge-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/knowledge-dry.txt"; then exit 1; fi
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/knowledge-test.log" 2>&1 || rc=$?
+          echo "UI_KNOWLEDGE_GREEN_GRADLE_RC=$rc"
+          test "$rc" -eq 0
+      - name: Require both original tests and per-case real-cover markers pass without packages
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          python3 - <<'PYCODE'
+          import re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          cls='ru.dikora.app.ui.screens.KnowledgeCatalogueExpressiveUiTest'
+          pair='pairedCatalogueTilesMatchHeightWithVerifiedAndMissingCover'
+          single='enlargedCatalogueTilesStaySingleColumnWithCompleteAttribution'
+          expected={(cls,pair),(cls,single)}
+          allowed_types={'java.lang.AssertionError','org.junit.ComparisonFailure',
+                         'androidx.compose.ui.test.ComposeTimeoutException','java.lang.IllegalStateException'}
+          def reject(code,key=None,case=None):
+              print('UI_KNOWLEDGE_GREEN_REJECT',code)
+              if key in expected:
+                  print('KNOWLEDGE_TEST',key[0],key[1])
+                  if case is not None:
+                      failed=case.find('failure')
+                      if failed is None: failed=case.find('error')
+                      if failed is not None:
+                          typ=failed.get('type','')
+                          print('KNOWLEDGE_FAILURE_TYPE',typ if typ in allowed_types else 'other')
+                          frame=re.search(r'\bat '+re.escape(key[0]+'.'+key[1])+r'\(KnowledgeCatalogueExpressiveUiTest\.kt:(\d{1,4})\)',failed.text or '')
+                          if frame: print('KNOWLEDGE_SOURCE_FRAME',f'KnowledgeCatalogueExpressiveUiTest.kt:{int(frame.group(1))}')
+              raise SystemExit(1)
+          seen={}
+          for path in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              if path.stat().st_size>4_000_000: reject('xml_oversized')
+              try: root=ET.parse(path).getroot()
+              except (ET.ParseError,OSError): reject('xml_invalid')
+              for case in root.iter('testcase'):
+                  key=(case.get('classname'),case.get('name'))
+                  if key not in expected or key in seen: reject('unexpected_or_duplicate_test',key,case)
+                  if case.find('error') is not None or case.find('skipped') is not None: reject('error_or_skip',key,case)
+                  # Require output attributed to this exact testcase, never suite stdout or Gradle log.
+                  stdout='\n'.join(node.text or '' for node in case.findall('system-out'))
+                  if 'KNOWLEDGE_REAL_COVER_DECODED_OK id=fish-roach' not in stdout.splitlines(): reject('real_cover_missing',key,case)
+                  seen[key]=(case,stdout)
+          if set(seen)!=expected:
+              for key in sorted(expected-set(seen)): print('KNOWLEDGE_MISSING',*key)
+              reject('missing_exact_tests')
+          for key,(case,stdout) in seen.items():
+              if case.findall('failure'): reject('test_failed',key,case)
+              marker='KNOWLEDGE_PAIR_EQUAL_AFTER_REAL_COVER_OK' if key==(cls,pair) else 'KNOWLEDGE_SINGLE_COLUMN_REAL_COVER_OK'
+              if marker not in stdout.splitlines(): reject('completion_witness_missing',key,case)
+          print(f'UI_KNOWLEDGE_GREEN_TESTS executed={len(seen)} failed=0 skipped=0')
+          print('KNOWLEDGE_REAL_COVER_DECODED_OK id=fish-roach pair=true single=true')
+          print('KNOWLEDGE_PAIR_EQUAL_AFTER_REAL_COVER_OK')
+          print('KNOWLEDGE_SINGLE_COLUMN_REAL_COVER_OK')
+          print('UI_KNOWLEDGE_GREEN_CONFIRMED two exact synthetic UI tests passed, no packaging; screenshots not captured')
+          PYCODE
