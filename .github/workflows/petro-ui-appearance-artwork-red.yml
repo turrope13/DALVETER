@@ -1,0 +1,210 @@
+name: DALVETER UI Appearance V3 true theme artwork RED
+on:
+  push:
+    branches: ['integration/petro-ui-appearance-artwork-20261226']
+    paths: ['.github/workflows/petro-ui-appearance-artwork-red.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-ui-appearance-artwork-red
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-ui-appearance-artwork-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'd5282aa1219bc8017d5769f25817f43e42b0f501' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[ui-appearance-artwork-red]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: d5282aa1219bc8017d5769f25817f43e42b0f501
+      SOURCE_TREE: 338173c6f38e0dce78abcdc9212103bccf1c3c3b
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify reviewed parent, test-only scope and toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD | LC_ALL=C sort)" = "$(printf 'A\t%s\nA\t%s\nA\t%s\n' '.github/workflows/petro-ui-appearance-artwork-red.yml' 'app/src/test/java/ru/dikora/app/ui/DalveterV3AppearanceArtworkCaptureTest.kt' 'app/src/test/java/ru/dikora/app/ui/DalveterV3AppearanceArtworkFallbackUiTest.kt' | LC_ALL=C sort)"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/DalveterV3AppearanceArtworkCaptureTest.kt)" = '9993a58e021243590d37d42c26ccb3f0f96d5cbc'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/DalveterV3AppearanceArtworkFallbackUiTest.kt)" = 'e8f7d90b15da5a961bfdc9c12a538fc2336ac76f'
+          test "$(git rev-parse "$SOURCE":app/src/main/java/ru/dikora/app/ui/screens/AppearanceScreen.kt)" = '2beb716e587401ae8ad5940335f1579d929d3b23'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/AppearanceScreen.kt)" = '2beb716e587401ae8ad5940335f1579d929d3b23'
+          test "$(git rev-parse "$SOURCE":app/src/main/java/ru/dikora/app/ui/screens/HomeDashboardComponents.kt)" = '41aecc4f0dd0aab4fbf609af5ac0e3276ae8dfdb'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/HomeDashboardComponents.kt)" = '41aecc4f0dd0aab4fbf609af5ac0e3276ae8dfdb'
+          test "$(git rev-parse "$SOURCE":app/src/main/java/ru/dikora/app/ui/theme/DalveterV2ThemeArtwork.kt)" = 'e958db6225fb48825bc93f3a4326f9edfeab9953'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DalveterV2ThemeArtwork.kt)" = 'e958db6225fb48825bc93f3a4326f9edfeab9953'
+          test "$(git rev-parse "$SOURCE":app/src/main/java/ru/dikora/app/ui/theme/DalveterV2Presentation.kt)" = 'ff447c15eeb9ad370da1ac7811aed4b320c6260a'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DalveterV2Presentation.kt)" = 'ff447c15eeb9ad370da1ac7811aed4b320c6260a'
+          test "$(git rev-parse "$SOURCE":app/src/test/java/ru/dikora/app/ui/AppearanceRaisedPreviewUiTest.kt)" = 'e82172998b835799a1bb7f94978e9b0d9fa5ca44'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/AppearanceRaisedPreviewUiTest.kt)" = 'e82172998b835799a1bb7f94978e9b0d9fa5ca44'
+          test "$(git rev-parse "$SOURCE":app/src/main/assets/images/dalveter/themes-v2/manifest.json)" = '04b343913a88ea80e8e37132950a082d4923518d'
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/manifest.json)" = '04b343913a88ea80e8e37132950a082d4923518d'
+          test "$(git rev-parse "$SOURCE":app/src/main/assets/images/dalveter/themes-v2/README.md)" = '980a9e8c7821c976bd4dcdf7e6c34fefc4d9ffbb'
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/README.md)" = '980a9e8c7821c976bd4dcdf7e6c34fefc4d9ffbb'
+          test "$(git rev-parse "$SOURCE":app/src/main/assets/images/dalveter/themes-v2/aurora.webp)" = '0ef56fde7e5b00f65eb00f05a8c5ae3e64f2e9eb'
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/aurora.webp)" = '0ef56fde7e5b00f65eb00f05a8c5ae3e64f2e9eb'
+          test "$(git rev-parse "$SOURCE":app/src/main/assets/images/dalveter/themes-v2/graphite.webp)" = 'bf3d1a5762412ff57020af7e2375f760bf314dcd'
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/graphite.webp)" = 'bf3d1a5762412ff57020af7e2375f760bf314dcd'
+          test "$(git rev-parse "$SOURCE":app/src/main/assets/images/dalveter/themes-v2/lake.webp)" = '82f1fc73f34b39d391ff5556825dbc998dad42ba'
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/lake.webp)" = '82f1fc73f34b39d391ff5556825dbc998dad42ba'
+          test "$(git rev-parse "$SOURCE":app/src/main/assets/images/dalveter/themes-v2/marble.webp)" = '76130e30d8d7d80f1ddb675369c23133c487726a'
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/marble.webp)" = '76130e30d8d7d80f1ddb675369c23133c487726a'
+          test "$(git rev-parse "$SOURCE":app/src/main/assets/images/dalveter/themes-v2/stone.webp)" = '87d2378b8d215bdcb2f1a5239c3ee751295de618'
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/stone.webp)" = '87d2378b8d215bdcb2f1a5239c3ee751295de618'
+          test "$(git rev-parse "$SOURCE":app/src/main/assets/images/dalveter/themes-v2/taiga.webp)" = '0df8124803cdeabdc4296052dc50212962293bf7'
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/taiga.webp)" = '0df8124803cdeabdc4296052dc50212962293bf7'
+          test "$(git rev-parse "$SOURCE":app/src/main/assets/images/dalveter/themes-v2/wood.webp)" = 'c2ce9c2ac43822fa2cce21af03877723a39f1792'
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/wood.webp)" = 'c2ce9c2ac43822fa2cce21af03877723a39f1792'
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '%s\n' '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar' '658a02e1b10f5ef0e7fd2e8bd448eb071dd6a60e05e5bc457e16dedb8b5e71c5  gradle/verify-no-packaging.init.gradle' '7e950549af35ec53b15ab37f27ac51e8bf641e08c0c736a0e6d2640c9e83cff9  gradle/arena-tests.init.gradle' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-ui-appearance-artwork-red" >> "$GITHUB_ENV"
+          echo 'APPEARANCE_RAISED_SCOPE_OK exact accepted shared atlas and unchanged visual source, test-only twelve methods'
+      - name: Require actual accepted Stage B native artwork metadata
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYCODE'
+          import json,os,urllib.request
+          run=51962870569;job=160659904453;head='5a2f93a7a74f8bce922c440b3abea6c3e5465f7a';path='.github/workflows/petro-ui-theme-art-compact-retry.yml'
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl): return None
+          opener=urllib.request.build_opener(NoRedirect())
+          def get(suffix):
+              assert suffix in ('','/jobs?filter=latest&per_page=100')
+              url='https://api.github.com/repos/turrope13/DALVETER/actions/runs/'+str(run)+suffix
+              req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with opener.open(req,timeout=30) as reply:
+                  assert reply.status==200 and reply.geturl()==url
+                  raw=reply.read(2000001);assert len(raw)<=2000000
+                  return json.loads(raw)
+          r=get('');j=get('/jobs?filter=latest&per_page=100')
+          assert r['id']==run and r['head_sha']==head and r['run_attempt']==1 and r['event']=='push'
+          assert r['status']=='completed' and r['conclusion']=='success'
+          assert r['head_branch']=='integration/petro-v2-theme-art-20261226' and r['path'].split('@',1)[0]==path
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER'
+          assert r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          x=j['jobs'][0];assert x['id']==job and x['run_id']==run and x['head_sha']==head and x['name']=='verify'
+          assert x['status']=='completed' and x['conclusion']=='success'
+          actual={item['name']:(item['status'],item['conclusion']) for item in x['steps']}
+          for step in ('Checkout exact SHA without retained credentials','Verify reviewed parent and toolchain','Verify exact Stage A and prior native motif diagnostic metadata','Run exact seventeen native artwork and prior controls tests without packages','Require seventeen tests and seven actual native artwork receipts'):
+              assert actual.get(step)==('completed','success')
+          print('APPEARANCE_ART_STAGE_B_METADATA_OK',run,job)
+          PYCODE
+      - name: Run exact twelve Appearance theme artwork checks without packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          test -z "${DALVETER_PREVIEW_DIR:-}"
+          cat > "$RUNNER_TEMP/appearance-test-output.gradle" <<'GROOVY'
+          import org.gradle.api.tasks.testing.Test
+          gradle.beforeProject { p ->
+              if (p.path == ':app') {
+                  p.tasks.withType(Test).configureEach { t ->
+                      if (t.name == 'testDebugUnitTest') {
+                          t.reports.junitXml.outputPerTestCase = true
+                      }
+                  }
+              }
+          }
+          GROOVY
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Pkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+            -I "$RUNNER_TEMP/appearance-test-output.gradle"
+            :app:testDebugUnitTest
+            --tests 'ru.dikora.app.ui.DalveterV3AppearanceArtworkCaptureTest.taigaV2ApprovedDarkPreview'
+            --tests 'ru.dikora.app.ui.DalveterV3AppearanceArtworkCaptureTest.marbleV2ApprovedLightPreview'
+            --tests 'ru.dikora.app.ui.DalveterV3AppearanceArtworkCaptureTest.auroraV2ApprovedDarkPreview'
+            --tests 'ru.dikora.app.ui.DalveterV3AppearanceArtworkCaptureTest.graphiteV2ApprovedDarkPreview'
+            --tests 'ru.dikora.app.ui.DalveterV3AppearanceArtworkCaptureTest.woodV2ApprovedDarkPreview'
+            --tests 'ru.dikora.app.ui.DalveterV3AppearanceArtworkCaptureTest.lakeV2ApprovedDarkPreview'
+            --tests 'ru.dikora.app.ui.DalveterV3AppearanceArtworkCaptureTest.stoneV2ApprovedDarkPreview'
+            --tests 'ru.dikora.app.ui.DalveterV3AppearanceArtworkFallbackUiTest.legacyPreviewHasNoArtwork'
+            --tests 'ru.dikora.app.ui.DalveterV3AppearanceArtworkFallbackUiTest.offPreviewHasNoArtwork'
+            --tests 'ru.dikora.app.ui.DalveterV3AppearanceArtworkFallbackUiTest.zeroPreviewHasNoArtwork'
+            --tests 'ru.dikora.app.ui.DalveterV3AppearanceArtworkFallbackUiTest.enlargedPreviewHasNoArtwork'
+            --tests 'ru.dikora.app.ui.DalveterV3AppearanceArtworkFallbackUiTest.landscapePreviewHasNoArtwork')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/appearance-dry.txt" 2>&1 || { echo APPEARANCE_DRY_RUN_FAILED; exit 1; }
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/appearance-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/appearance-dry.txt"; then exit 1; fi
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/appearance-test.log" 2>&1 || rc=$?
+          echo "APPEARANCE_RAISED_GRADLE_RC=$rc"
+          printf "%s\n" "$rc" > "$RUNNER_TEMP/appearance-artwork-red-rc.txt"
+          test "$rc" -eq 0 || test "$rc" -eq 1
+
+
+      - name: Require seven intentional missing art failures and five actual fallback passes
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          test -z "${DALVETER_PREVIEW_DIR:-}"
+          python3 - <<'PYCODE'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          cls1='ru.dikora.app.ui.DalveterV3AppearanceArtworkCaptureTest';cls2='ru.dikora.app.ui.DalveterV3AppearanceArtworkFallbackUiTest'
+          themes={'taigaV2ApprovedDarkPreview': ('taiga', 1), 'marbleV2ApprovedLightPreview': ('marble', 0), 'auroraV2ApprovedDarkPreview': ('aurora', 1), 'graphiteV2ApprovedDarkPreview': ('graphite', 1), 'woodV2ApprovedDarkPreview': ('wood', 1), 'lakeV2ApprovedDarkPreview': ('lake', 1), 'stoneV2ApprovedDarkPreview': ('stone', 1)}
+          fallback={'legacyPreviewHasNoArtwork': ('legacy', 390, 844, '1.0'), 'offPreviewHasNoArtwork': ('off', 390, 844, '1.0'), 'zeroPreviewHasNoArtwork': ('zero', 390, 844, '1.0'), 'enlargedPreviewHasNoArtwork': ('enlarged', 320, 760, '2.0'), 'landscapePreviewHasNoArtwork': ('landscape', 844, 390, '1.0')}
+          expected={(cls1,m) for m in themes}|{(cls2,m) for m in fallback}
+          seen=set();red=0;ok=0;hold=0
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          for f in files:
+              assert f.is_file() and not f.is_symlink() and f.stat().st_size<=4_000_000
+              for c in ET.parse(f).getroot().iter('testcase'):
+                  key=(c.get('classname'),c.get('name'));assert key in expected and key not in seen;seen.add(key);m=key[1]
+                  rows=[l.strip() for out in c.findall('system-out') for l in (out.text or '').splitlines() if l.startswith('V3_APPEARANCE_')]
+                  fs=c.findall('failure');errs=c.findall('error');skips=c.findall('skipped')
+                  if key[0]==cls1:
+                      theme,night=themes[m]
+                      control=f'V3_APPEARANCE_ART_ORIGINAL_CONTROLS_OK theme={theme} night={night}'
+                      want=f'V3_APPEARANCE_ART_REQUIRED theme={theme} actual=0 expected:<1> but was:<0>'
+                      if len(fs)==1 and not errs and not skips and rows==[control] and not re.search(r'(?m)^\s*(?:Suppressed:|Caused by:)',fs[0].text or '') and fs[0].get('type')=='java.lang.AssertionError' and fs[0].get('message','').removeprefix('java.lang.AssertionError: ')==want:
+                          red+=1;print('APPEARANCE_ART_EXPECTED_MISSING',theme);continue
+                  else:
+                      mode,w,h,font=fallback[m];want=f'V3_APPEARANCE_ART_FALLBACK_OK mode={mode} width={w} height={h} font={font} cancel=1'
+                      if not fs and not errs and not skips and rows==[want]:ok+=1;print('APPEARANCE_ART_FALLBACK_PASS',mode);continue
+                  hold+=1;print('APPEARANCE_ART_RED_HOLD',m)
+                  for item in (fs+errs)[:2]:
+                      typ=item.get('type','');allowed={'java.lang.AssertionError','java.lang.IllegalStateException','java.lang.IllegalArgumentException','androidx.compose.ui.test.ComposeTimeoutException','java.lang.RuntimeException'}
+                      print('APPEARANCE_ART_SAFE_TYPE',typ if typ in allowed else 'unclassified')
+                      for file,line in re.findall(r'(DalveterV3AppearanceArtwork(?:CaptureTest|FallbackUiTest)\.kt):(\d{1,4})',item.text or '')[:8]:print('APPEARANCE_ART_SAFE_FRAME',file,int(line))
+          rcfile=Path(os.environ['RUNNER_TEMP'])/'appearance-artwork-red-rc.txt'
+          print('APPEARANCE_ART_RED_DIAG_COUNTS',len(seen),red,ok,hold)
+          assert seen==expected and red==7 and ok==5 and hold==0 and rcfile.read_text().strip()=='1'
+          print('APPEARANCE_ART_RED_CONFIRMED expected_missing=7 controls_pass=5')
+          PYCODE
