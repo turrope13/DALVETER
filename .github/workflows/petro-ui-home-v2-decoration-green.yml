@@ -1,0 +1,201 @@
+name: DALVETER UI Home V2 decoration GREEN
+on:
+  push:
+    branches: ['integration/petro-ui-home-v2-decoration-red-20261226']
+    paths: ['.github/workflows/petro-ui-home-v2-decoration-green.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-ui-home-v2-decoration-green
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-ui-home-v2-decoration-red-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '6397eaec6feb8c2d30abf458797569fea8a878f7' &&
+      'confirmed' == 'confirmed' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[ui-home-v2-decoration-green]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: 6397eaec6feb8c2d30abf458797569fea8a878f7
+      SOURCE_TREE: 8e0c88473128b343c5ec088fdc6e41de7e702d34
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact RED parent, Home source and accepted shared helper
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD | LC_ALL=C sort)" = "$(printf '%s\t%s\n' 'A' '.github/workflows/petro-ui-home-v2-decoration-green.yml' 'A' 'app/src/main/java/ru/dikora/app/ui/theme/DalveterV2Presentation.kt' 'A' 'app/src/test/java/ru/dikora/app/ui/theme/DalveterV2PresentationTest.kt' 'A' 'app/src/test/java/ru/dikora/app/ui/theme/DalveterV2PresentationUiTest.kt' 'M' 'app/src/main/java/ru/dikora/app/ui/screens/HomeDashboardComponents.kt' 'M' 'app/src/main/java/ru/dikora/app/ui/screens/Screens.kt')"
+          for ref in "$SOURCE" HEAD; do
+            test "$(git rev-parse "$ref:app/src/test/java/ru/dikora/app/ui/HomeV2DecorEffectsUiTest.kt")" = '277fe294e8c81d38204673a28ec06197c55180f8'
+          done
+          test "$(git rev-parse "$SOURCE:app/src/main/java/ru/dikora/app/ui/screens/HomeDashboardComponents.kt")" = 'fbb8460e3b6075f738d52487992a7cd6437d0f27'
+          test "$(git rev-parse "$SOURCE:app/src/main/java/ru/dikora/app/ui/screens/Screens.kt")" = '0bf951e6c6f82b781b3abd25d18ec7ff962cdc0d'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/HomeDashboardComponents.kt)" = '095af534435142e88be4a9066c5666b28fc61a81'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/Screens.kt)" = '0b2ddd5c6455d5a972e2430253213f21186b88a6'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DalveterV2Presentation.kt)" = '3165257ba81548840a91f63362500e9aebfa1f7e'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/theme/DalveterV2PresentationTest.kt)" = '18d430c32d223d5ca4d2e45e70a2fc6d40a52ebf'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/theme/DalveterV2PresentationUiTest.kt)" = 'a855259d387805d68fd1697ad78c585c7db7e3af'
+          test -z "$(git status --porcelain)"
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-ui-home-v2-decoration-green" >> "$GITHUB_ENV"
+          echo 'UI_HOME_V2_DECOR_GREEN_SCOPE_OK exact Home source and shared helper, original RED test unchanged'
+      - name: Verify actual Home RED and accepted shared-helper native receipts
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for lane in home helper; do
+            case "$lane" in
+              home) run=51950591784; job=160621385719; commit="$SOURCE";;
+              helper) run=51950324388; job=160620555125; commit=77cc82c4457dbf3b581f3a1b0d1801d8085e6502;;
+            esac
+            api="https://api.github.com/repos/$GITHUB_REPOSITORY/actions/runs/$run"
+            for part in run jobs commit; do
+              case "$part" in
+                run) url="$api";;
+                jobs) url="$api/jobs?filter=latest&per_page=100";;
+                commit) url="https://api.github.com/repos/$GITHUB_REPOSITORY/commits/$commit";;
+              esac
+              curl --fail --silent --show-error --max-time 30 --max-filesize 8000000 \
+                -H "Authorization: Bearer $GH_READ_TOKEN" -H 'Accept: application/vnd.github+json' \
+                -H 'X-GitHub-Api-Version: 2022-11-28' "$url" > "$RUNNER_TEMP/decor-$lane-$part.json"
+            done
+            curl --fail --silent --show-error --location --max-time 30 --max-filesize 8000000 \
+              -H "Authorization: Bearer $GH_READ_TOKEN" -H 'Accept: application/vnd.github+json' \
+              -H 'X-GitHub-Api-Version: 2022-11-28' "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/jobs/$job/logs" > "$RUNNER_TEMP/decor-$lane.log"
+          done
+          python3 - <<'PYCODE'
+          import json,os,re,gzip
+          from pathlib import Path
+          root=Path(os.environ['RUNNER_TEMP'])
+          for lane,run,jobid,sha,tree,parent,branch,name,steps in [
+              ('home',51950591784,160621385719,os.environ['SOURCE'],os.environ['SOURCE_TREE'],'3d1947ab3924ce2b3e188164f5cd606a3e0503c9','integration/petro-ui-home-v2-decoration-red-20261226','DALVETER UI Home V2 decoration baseline RED',('Verify reviewed parent, test-only scope and toolchain','Run exact Home V2 decoration regressions, no native or packaging','Require both exact missing-decoration assertions after native baseline controls')),
+              ('helper',51950324388,160620555125,'77cc82c4457dbf3b581f3a1b0d1801d8085e6502','146fd565af632474ac317622ff955bfe0e3ab126','1dc7abb828bc2afa98d68c1f11e946a3047cf8b7','integration/petro-v2-presentation-20261226','DALVETER shared V2 decorative presentation primitive (no packaging)',('Verify exact new helper and test scope and existing wrapper','Run exact three shared primitive tests without native AI or packaging','Require only exact three new primitive tests pass'))
+          ]:
+              r=json.loads((root/f'decor-{lane}-run.json').read_text())
+              j=json.loads((root/f'decor-{lane}-jobs.json').read_text())
+              c=json.loads((root/f'decor-{lane}-commit.json').read_text())
+              assert c['sha']==sha and c['commit']['tree']['sha']==tree
+              assert len(c['parents'])==1 and c['parents'][0]['sha']==parent
+              assert r['id']==run and r['head_sha']==sha and r['status']=='completed' and r['conclusion']=='success' and r['run_attempt']==1
+              assert r['event']=='push' and r['head_branch']==branch and r['name']==name
+              assert j['total_count']==1 and len(j['jobs'])==1
+              job=j['jobs'][0]
+              assert job['id']==jobid and job['name']=='verify' and job['conclusion']=='success'
+              observed={s['name']:s['conclusion'] for s in job['steps']}
+              assert all(observed.get(n)=='success' for n in steps)
+              p=root/f'decor-{lane}.log'
+              assert 0<p.stat().st_size<=8_000_000
+              raw=p.read_bytes()
+              if raw.startswith(b'\x1f\x8b'):
+                  with gzip.open(p,'rb') as h: raw=h.read(16_000_001)
+                  assert len(raw)<=16_000_000
+              lines=[]
+              for line in raw.decode('utf-8',errors='strict').splitlines():
+                  line=re.sub(r'\x1b\[[0-9;]*m','',line)
+                  lines.append(re.sub(r'^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z\s+','',line).strip())
+              if lane=='home':
+                  required=['UI_HOME_V2_DECOR_RED_TESTS executed=2 failed=2 skipped=0 controls=2',
+                    'UI_HOME_V2_DECOR_CONTROL_PASS case=photo','UI_HOME_V2_DECOR_CONTROL_PASS case=root',
+                    'UI_HOME_V2_DECOR_ABSENT case=photo marker=HOME_V2_PHOTO_READY_REQUIRED count=0',
+                    'UI_HOME_V2_DECOR_ABSENT case=root marker=HOME_V2_WALLPAPER_READY_REQUIRED count=0',
+                    'UI_HOME_V2_DECOR_RED_CONFIRMED two exact missing features after original control PASS; no unrelated failure']
+              else:
+                  required=['V2_PRESENTATION_SCOPE_OK','V2_PRESENTATION_TESTS 3 failed 0 skipped 0 rc 0',
+                    'V2_PRESENTATION_TEST nativeOrnamentChangesOnlyDecorativePixelsAndPreservesTouchAndOffFallback PASS',
+                    'V2_PRESENTATION_TEST exactSevenMotifsAreDistinctAndLegacyMapDefaultIsNeverOptedIn PASS',
+                    'V2_PRESENTATION_TEST allV2DecorationsRespectOpaqueTextContrastIntensityAndMotionChoices PASS',
+                    'V2_PRESENTATION_VERIFIED shared primitive only; not screen integration or screenshots']
+              assert all(lines.count(x)==1 for x in required),f'not actual {lane} exact receipt'
+          print('UI_HOME_V2_DECOR_GREEN_PRIOR_OK Home actual missing-decoration RED after controls + helper actual 3/3 PASS')
+          PYCODE
+      - name: Run exact five Home decoration and shared helper tests, no packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+            :app:testDebugUnitTest
+            --tests 'ru.dikora.app.ui.HomeV2DecorEffectsUiTest.v2PhotoReadyRendersActualPixelsAndOffZeroLargeFontRemoveIt'
+            --tests 'ru.dikora.app.ui.HomeV2WallpaperUiTest.actualRootHasReadyWallpaperMotifAndThreeCardsFiveTabs'
+            --tests 'ru.dikora.app.ui.theme.DalveterV2PresentationTest.exactSevenMotifsAreDistinctAndLegacyMapDefaultIsNeverOptedIn'
+            --tests 'ru.dikora.app.ui.theme.DalveterV2PresentationTest.allV2DecorationsRespectOpaqueTextContrastIntensityAndMotionChoices'
+            --tests 'ru.dikora.app.ui.theme.DalveterV2PresentationUiTest.nativeOrnamentChangesOnlyDecorativePixelsAndPreservesTouchAndOffFallback')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/reconcile-dry.txt" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/reconcile-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*)[[:space:]]' "$RUNNER_TEMP/reconcile-dry.txt"; then exit 1; fi
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/reconcile-test.log" 2>&1 || rc=$?
+          echo "UI_HOME_V2_DECOR_GREEN_GRADLE_RC=$rc"
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/home-v2-decor-green-rc"
+      - name: Require five exact native and pure checks pass, no packaging
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PYCODE'
+          import os,xml.etree.ElementTree as ET
+          from pathlib import Path
+          home='ru.dikora.app.ui.'
+          theme=home+'theme.'
+          expected={
+            (home+'HomeV2DecorEffectsUiTest','v2PhotoReadyRendersActualPixelsAndOffZeroLargeFontRemoveIt'),
+            (home+'HomeV2WallpaperUiTest','actualRootHasReadyWallpaperMotifAndThreeCardsFiveTabs'),
+            (theme+'DalveterV2PresentationTest','exactSevenMotifsAreDistinctAndLegacyMapDefaultIsNeverOptedIn'),
+            (theme+'DalveterV2PresentationTest','allV2DecorationsRespectOpaqueTextContrastIntensityAndMotionChoices'),
+            (theme+'DalveterV2PresentationUiTest','nativeOrnamentChangesOnlyDecorativePixelsAndPreservesTouchAndOffFallback'),
+          }
+          controls={(home+'HomeV2DecorEffectsUiTest','v2PhotoReadyRendersActualPixelsAndOffZeroLargeFontRemoveIt'):'photo',
+                    (home+'HomeV2WallpaperUiTest','actualRootHasReadyWallpaperMotifAndThreeCardsFiveTabs'):'root'}
+          seen=set(); failures=skips=0; observed_controls=set()
+          for f in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              assert f.stat().st_size<=4_000_000
+              tree=ET.parse(f).getroot()
+              lines=[line.strip() for node in tree.iter('system-out') for line in (node.text or '').splitlines()]
+              for c in tree.iter('testcase'):
+                  key=(c.get('classname'),c.get('name'))
+                  assert key in expected and key not in seen; seen.add(key)
+                  status='PASS'
+                  if c.find('failure') is not None or c.find('error') is not None: failures+=1; status='FAIL'
+                  if c.find('skipped') is not None: skips+=1; status='SKIP'
+                  if key in controls and lines.count('HOME_V2_DECOR_CONTROL_OK case='+controls[key])==1:
+                      observed_controls.add(key)
+                  print('UI_HOME_V2_DECOR_GREEN_TEST method='+key[1]+' '+status,flush=True)
+          rc=int((Path(os.environ['RUNNER_TEMP'])/'home-v2-decor-green-rc').read_text())
+          print(f'UI_HOME_V2_DECOR_GREEN_TESTS executed={len(seen)} failed={failures} skipped={skips} controls={len(observed_controls)} rc={rc}',flush=True)
+          assert seen==expected and failures==skips==rc==0 and observed_controls==set(controls)
+          print('UI_HOME_V2_DECOR_GREEN_CONFIRMED 5/5 actual tests including native Home photo and wallpaper pixels; no screenshot file claimed')
+          PYCODE
