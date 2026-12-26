@@ -2,6 +2,7 @@ package ru.dikora.app.ui.screens
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -21,6 +22,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import ru.dikora.app.data.appearance.AppearanceCardShape
+import ru.dikora.app.data.appearance.AppearanceBasePalette
 import ru.dikora.app.ui.theme.DalveterV2DecorativeMotif
 import ru.dikora.app.ui.theme.DikoraAssetImage
 import ru.dikora.app.ui.theme.LocalDalveterAppearanceSettings
@@ -33,36 +35,45 @@ internal fun WeatherV2ForecastDecoration() {
     val scale = LocalDensity.current.fontScale
     val appearance = LocalDalveterAppearanceSettings.current
     val colors = MaterialTheme.colorScheme
-    val tokens = resolveDalveterV2Presentation(appearance, colors) ?: return
-    // Do not allocate a decorative panel or decode an image when off, in an
-    // accessibility/compact viewport or outside a selected V2 appearance.
-    if (tokens.strength <= 0f || config.screenWidthDp < 360 || config.screenHeightDp < 640 ||
+    val tokens = resolveDalveterV2Presentation(appearance, colors)
+    val swiss = weatherSwissEditorialTokensOrNull()
+    // Canonical opaque Swiss artwork is independent of glass effects. Older
+    // palettes retain their original effect gating; compact/accessibility
+    // viewports allocate no photo slot.
+    if ((swiss == null && (tokens == null || tokens.strength <= 0f)) || config.screenWidthDp < 360 || config.screenHeightDp < 640 ||
         !scale.isFinite() || scale <= 0f || scale > 1.15f
     ) return
-    val shape = RoundedCornerShape(if (appearance.cardShape == AppearanceCardShape.ROUNDED) 32.dp else 24.dp)
+    val shape = RoundedCornerShape(if (swiss != null) 0.dp else if (appearance.cardShape == AppearanceCardShape.ROUNDED) 32.dp else 24.dp)
     Card(
         modifier = Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 8.dp)
             .testTag("dv_weather_v2_forecast_decor"),
         shape = shape,
-        colors = CardDefaults.cardColors(containerColor = tokens.center, contentColor = colors.onSurface),
-        border = BorderStroke(1.dp, tokens.rim),
-        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
+        colors = CardDefaults.cardColors(containerColor = swiss?.panel ?: requireNotNull(tokens).center, contentColor = swiss?.ink ?: colors.onSurface),
+        border = if (swiss != null) null else BorderStroke(1.dp, requireNotNull(tokens).rim),
+        elevation = CardDefaults.cardElevation(defaultElevation = if (swiss != null) 0.dp else 4.dp),
     ) {
-        Column(Modifier.fillMaxWidth().background(Brush.verticalGradient(
-            0f to tokens.top, 0.34f to tokens.center, 1f to tokens.bottom
-        )).padding(10.dp)) {
+        val background = if (swiss != null) Modifier.background(swiss.panel)
+            .testTag("weather-swiss-photo-panel") else requireNotNull(tokens).let { old -> Modifier.background(Brush.verticalGradient(
+                0f to old.top, 0.34f to old.center, 1f to old.bottom
+            )) }
+        Column(Modifier.fillMaxWidth().then(background).padding(if (swiss != null) 0.dp else 10.dp)) {
             DikoraAssetImage(
                 assetPath = "images/weather_hero.jpg",
                 contentDescription = null,
-                modifier = Modifier.fillMaxWidth().height(132.dp).testTag("dv_weather_v2_forecast_photo"),
-                shape = RoundedCornerShape(16.dp),
+                modifier = Modifier.fillMaxWidth().height(if (swiss != null) 155.dp else 132.dp).testTag("dv_weather_v2_forecast_photo"),
+                shape = RoundedCornerShape(if (swiss != null) 0.dp else 16.dp),
                 maxEdge = 640,
             )
-            DalveterV2DecorativeMotif(Modifier.fillMaxWidth().height(22.dp)
-                .testTag("dv_weather_v2_forecast_motif"), appearance, colors)
-            Text("Иллюстрация · не прогноз", modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp),
+            if (swiss != null && appearance.basePalette == AppearanceBasePalette.SWISS) {
+                Box(Modifier.fillMaxWidth().height(1.dp).background(swiss.divider)
+                    .testTag("weather-swiss-photo-divider"))
+            } else {
+                DalveterV2DecorativeMotif(Modifier.fillMaxWidth().height(22.dp)
+                    .testTag("dv_weather_v2_forecast_motif"), appearance, colors)
+            }
+            Text("Иллюстрация · не прогноз", modifier = Modifier.fillMaxWidth().padding(horizontal = if (swiss != null) 18.dp else 0.dp, bottom = if (swiss != null) 8.dp else 4.dp),
                 style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Medium,
-                color = colors.onSurfaceVariant, textAlign = TextAlign.Center)
+                color = swiss?.mutedInk ?: colors.onSurfaceVariant, textAlign = TextAlign.Center)
         }
     }
 }
