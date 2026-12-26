@@ -1,4 +1,4 @@
-name: DALVETER reconcile revision 52 focused Android tests
+name: DALVETER reconcile revision 53 focused Android tests
 on:
   push:
     branches: ['integration/petro-reconcile-20261226']
@@ -15,16 +15,15 @@ jobs:
       github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
       github.ref == 'refs/heads/integration/petro-reconcile-20261226' &&
       github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
-      github.event.before == '0a9e1ce97e9366ca8b5cb4a8b99cc19e3f2c143f' && github.event.after == github.sha &&
+      github.event.before == '967edaedf3350684c5b64b7d0bd20401df0e6840' && github.event.after == github.sha &&
       github.event.head_commit.id == github.sha && github.event.forced == false &&
       github.event.deleted == false && github.event.created == false &&
-      startsWith(github.event.head_commit.message, '[reconcile-focused-rev52]')
+      startsWith(github.event.head_commit.message, '[reconcile-focused-rev53]')
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     env:
-      PREVIOUS_GATE: 0a9e1ce97e9366ca8b5cb4a8b99cc19e3f2c143f
-      SOURCE: bcb416e897b80600e5307b5fc1cccccede164121
-      SOURCE_TREE: 72fd4afde9208ff6e4dee0e8f4635b7501a56f71
+      SOURCE: 967edaedf3350684c5b64b7d0bd20401df0e6840
+      SOURCE_TREE: 162f0e28c22689c08cf63b1a22b2bd89416f1c3a
       DALVETER_CI_MAVEN_MIRROR: '1'
       PYTHONDONTWRITEBYTECODE: '1'
     steps:
@@ -32,7 +31,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ github.sha }}
-          fetch-depth: 3
+          fetch-depth: 2
           persist-credentials: false
           submodules: false
           lfs: false
@@ -41,8 +40,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $PREVIOUS_GATE"
-          test "$(git rev-list --parents -n1 "$PREVIOUS_GATE")" = "$PREVIOUS_GATE $SOURCE"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
           test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
           test "$(git diff --name-only "$SOURCE" HEAD)" = '.github/workflows/petro-reconcile-focused.yml'
           test -z "$(git status --porcelain)"
@@ -65,9 +63,9 @@ jobs:
           python3 - <<'PY'
           import os,json
           r=json.load(open(os.path.join(os.environ['RUNNER_TEMP'],'reconcile-catalog.json')))
-          assert r['revision']==52 and r['total']==720 and r['active']==719
-          assert r['cover_count']==577 and r['referenced_photo_files']==576 and not r['integrity_errors']
-          print('RECONCILE_CATALOG_OK rev52 total=720 active=719 covers=577 files=576 integrity=0')
+          assert r['revision']==53 and r['total']==720 and r['active']==719
+          assert r['cover_count']==569 and r['referenced_photo_files']==568 and not r['integrity_errors']
+          print('RECONCILE_CATALOG_OK rev53 total=720 active=719 covers=569 files=568 integrity=0')
           PY
       - name: Run exact focused unit tests, no native or packaging
         shell: bash
@@ -119,6 +117,8 @@ jobs:
                       print('RECONCILE_FAIL',key,f.get('type','unknown'))
                       diag=re.search(r'GALLERY_SELECTED_TIMEOUT page=-?\d+ description=-?\d+ dialogs=-?\d+ dialogDescription=-?\d+ bitmap=(?:true|false)',(f.get('message') or '')+' '+(f.text or ''))
                       if diag: print(diag.group(0))
+                      for marker in ('GALLERY_FIXTURE_OVERLAP','GALLERY_SELECTED_BITMAP_NOT_READY'):
+                          if marker in ((f.get('message') or '') + (f.text or '')): print(marker)
                   if c.find('skipped') is not None: skips+=1
           print(f'RECONCILE_TESTS executed={len(seen)} expected={len(expected)} failed={failures} skipped={skips}')
           for key in sorted(expected-seen): print('RECONCILE_MISSING',key)
