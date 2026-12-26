@@ -161,6 +161,14 @@ class DalveterV2ThemeArtworkNativeUiTest {
         assertPhotoPixels(photo,key,name)
         val motifPixels=crop(motif,88,12)
         val motifChanged=motifPixels.count{distance(it,surface)>1}
+        val counts=motifPixels.asList().groupingBy { it }.eachCount()
+        val background=counts.maxByOrNull { it.value }!!
+        val backgroundChanged=motifPixels.count { distance(it,background.key)>1 }
+        val surfaceExact=motifPixels.count { it==surface }
+        println("THEME_ART_MOTIF_DIAG theme=$name total=${motifPixels.size} changed=$motifChanged " +
+            "surface=${surface.toUInt().toString(16).padStart(8,'0')} background=${background.key.toUInt().toString(16).padStart(8,'0')} " +
+            "backgroundCount=${background.value} backgroundChanged=$backgroundChanged exactSurface=$surfaceExact " +
+            "surfaceDistance=${distance(surface,background.key)} unique=${counts.size}")
         assertTrue("V2_THEME_PATTERN_REAL_PIXELS",motifChanged>=8 && motifChanged<motifPixels.size/2)
         val wellPixels=crop(well,44,44)
         // The 1dp perimeter is decorative and cannot prove an icon. Measure
