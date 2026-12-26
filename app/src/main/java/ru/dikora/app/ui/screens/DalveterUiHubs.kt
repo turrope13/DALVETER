@@ -40,6 +40,8 @@ import androidx.compose.material.icons.rounded.Cloud
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.CloudOff
 import androidx.compose.material.icons.rounded.CloudUpload
+import androidx.compose.material.icons.rounded.DarkMode
+import androidx.compose.material.icons.rounded.Eco
 import androidx.compose.material.icons.rounded.Explore
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.Map
@@ -47,8 +49,10 @@ import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Security
 import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material.icons.rounded.Straighten
 import androidx.compose.material.icons.rounded.Terrain
 import androidx.compose.material.icons.rounded.Work
+import androidx.compose.material.icons.rounded.WbSunny
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.FilledTonalButton
@@ -996,6 +1000,8 @@ private fun SearchableDalveterHubScreen(
     fullWidthRows: Boolean = false,
     v2Header: HubV2Header,
     swissTokens: DalveterSwissTokens?,
+    searchAliases: Map<String, List<String>> = emptyMap(),
+    compactFieldKitFavorites: Boolean = false,
 ) {
     val appearance = LocalDalveterAppearanceSettings.current
     val colors = MaterialTheme.colorScheme
@@ -1012,7 +1018,7 @@ private fun SearchableDalveterHubScreen(
     val words = query.trim().split(Regex("\\s+")).filter { it.isNotBlank() }
     val filtered = sections.map { section ->
         section.copy(actions = section.actions.filter { action ->
-            val searchable = listOf(section.title, action.label, action.subtitle.orEmpty())
+            val searchable = listOf(section.title, action.label, action.subtitle.orEmpty()) + searchAliases[action.label].orEmpty()
             (!allowFavorites || !favoritesOnly || action.label in pinnedLabels) &&
                 words.all { word -> searchable.any { text -> text.contains(word, ignoreCase = true) } }
         })
@@ -1068,6 +1074,7 @@ private fun SearchableDalveterHubScreen(
                         val font = density.fontScale
                         val fullTextWidthPx = with(density) { maxWidth.roundToPx() }
                         val horizontalHeader = font.isFinite() && font > 0f && font < 1.2f && maxWidth.value >= 300f
+                        val directCompactFavorites = compactFieldKitFavorites && swissTokens != null && horizontalHeader
                         val headingText: @Composable (Modifier) -> Unit = { headingModifier ->
                             if (premium) BoxWithConstraints(headingModifier) {
                                 DalveterHubCompleteText(
@@ -1101,7 +1108,7 @@ private fun SearchableDalveterHubScreen(
                             ) {
                                 BoxWithConstraints(Modifier.fillMaxWidth()) {
                                     DalveterHubCompleteText(
-                                        text = if (editingFavorites) "Готово" else "Настроить избранное",
+                                        text = if (editingFavorites) "Готово" else if (directCompactFavorites) "Избранное" else "Настроить избранное",
                                         style = MaterialTheme.typography.labelLarge.copy(fontSize = 14.sp, lineHeight = 20.sp,
                                             fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center),
                                         color = swissTokens?.selectionInk ?: colors.onPrimaryContainer,
@@ -1118,31 +1125,51 @@ private fun SearchableDalveterHubScreen(
                         }
                         Column(Modifier.fillMaxWidth(),
                             verticalArrangement = Arrangement.spacedBy(if (compact) 6.dp else DikoraTokens.spaceSmall)) {
-                            if (horizontalHeader) {
+                            if (directCompactFavorites) {
+                                // No hidden or nested actions: the two existing controls share one compact row.
                                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(DikoraTokens.spaceSmall)) {
-                                    headingText(Modifier.weight(1f))
-                                    editButton(Modifier.widthIn(max = if (premium) 188.dp else 180.dp))
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    editButton(Modifier.weight(0.43f))
+                                    DalveterHubLocalToggle(
+                                        label = "Только избранное", checked = favoritesOnly,
+                                        onToggle = { favoritesOnly = it }, swissTokens = swissTokens,
+                                        modifier = Modifier.weight(0.57f).dvTestTag("$rootTag-only-favorites"),
+                                    )
                                 }
-                            } else headingText(Modifier.fillMaxWidth())
-                            if (premium) DalveterHubCompleteText(
-                                text = "Закрепления временные, только для этого экрана",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = colors.onSurfaceVariant,
-                                widthPx = fullTextWidthPx,
-                            ) else Text(
-                                text = "Закрепления временные, только для этого экрана",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                            DalveterHubLocalToggle(
-                                label = "Только избранное",
-                                checked = favoritesOnly,
-                                onToggle = { favoritesOnly = it },
-                                swissTokens = swissTokens,
-                                modifier = Modifier.dvTestTag("$rootTag-only-favorites"),
-                            )
-                            if (!horizontalHeader) editButton(Modifier.fillMaxWidth())
+                                if (editingFavorites) {
+                                    DalveterHubCompleteText(
+                                        text = "Закрепления временные, только для этого экрана",
+                                        style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant,
+                                        widthPx = fullTextWidthPx,
+                                    )
+                                }
+                            } else {
+                                if (horizontalHeader) {
+                                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(DikoraTokens.spaceSmall)) {
+                                        headingText(Modifier.weight(1f))
+                                        editButton(Modifier.widthIn(max = if (premium) 188.dp else 180.dp))
+                                    }
+                                } else headingText(Modifier.fillMaxWidth())
+                                if (premium) DalveterHubCompleteText(
+                                    text = "Закрепления временные, только для этого экрана",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = colors.onSurfaceVariant,
+                                    widthPx = fullTextWidthPx,
+                                ) else Text(
+                                    text = "Закрепления временные, только для этого экрана",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                                DalveterHubLocalToggle(
+                                    label = "Только избранное",
+                                    checked = favoritesOnly,
+                                    onToggle = { favoritesOnly = it },
+                                    swissTokens = swissTokens,
+                                    modifier = Modifier.dvTestTag("$rootTag-only-favorites"),
+                                )
+                                if (!horizontalHeader) editButton(Modifier.fillMaxWidth())
+                            }
                             if (editingFavorites) {
                                 allActions.forEach { action ->
                                     val pinned = action.label in pinnedLabels
@@ -1221,6 +1248,9 @@ private fun DalveterHubLocalToggle(
     }
 }
 
+/** Direct non-map tool destinations. Root provides an actual handler before activating the field kit. */
+enum class DalveterDirectFieldTool { COMPASS, ALTITUDE, DISTANCE, SUN, MOON }
+
 @Composable
 fun ToolsHubScreen(
     onOpenCatalog: () -> Unit,
@@ -1232,6 +1262,7 @@ fun ToolsHubScreen(
     onOpenOfflineCenter: () -> Unit,
     onOpenFieldMode: (() -> Unit)? = null,
     onOpenPlaces: (() -> Unit)? = null,
+    onOpenDirectFieldTool: ((DalveterDirectFieldTool) -> Unit)? = null,
 ) {
     val swissTokens = if (LocalDalveterVisualGrammar.current == DalveterVisualGrammar.SWISS)
         resolveDalveterSwissPresentation(MaterialTheme.colorScheme, LocalDalveterAppearanceSettings.current) else null
@@ -1246,6 +1277,45 @@ fun ToolsHubScreen(
             add(DalveterHubAction("Полевые расчёты", "Измерения в полевом режиме", Icons.Rounded.Build, open))
         }
         add(DalveterHubAction("Снаряжение", "Комплекты и расчёт веса", Icons.Rounded.Backpack, onOpenGear))
+    }
+    // Existing callers without a real direct tool handler retain their complete original screen.
+    if (swissTokens != null && onOpenDirectFieldTool != null) {
+        SearchableDalveterHubScreen(
+            title = "Инструменты",
+            subtitle = "Всё необходимое на природе",
+            sections = listOf(
+                DalveterHubSection("Полевой набор", listOf(
+                    DalveterHubAction("Компас", "Направление", Icons.Rounded.Explore) { onOpenDirectFieldTool(DalveterDirectFieldTool.COMPASS) },
+                    DalveterHubAction("Высота", "Барометрическая оценка", Icons.Rounded.Terrain) { onOpenDirectFieldTool(DalveterDirectFieldTool.ALTITUDE) },
+                    DalveterHubAction("Расстояние", "По прямой и азимут", Icons.Rounded.Straighten) { onOpenDirectFieldTool(DalveterDirectFieldTool.DISTANCE) },
+                    DalveterHubAction("Солнце", "Восход / закат", Icons.Rounded.WbSunny) { onOpenDirectFieldTool(DalveterDirectFieldTool.SUN) },
+                    DalveterHubAction("Луна", "Фазы", Icons.Rounded.DarkMode) { onOpenDirectFieldTool(DalveterDirectFieldTool.MOON) },
+                    DalveterHubAction("Погода", "Ветер / давление", Icons.Rounded.Cloud, onOpenWeather),
+                    DalveterHubAction("Природа", "Справочник и определитель", Icons.Rounded.Eco, onOpenKnowledge),
+                    DalveterHubAction("Безопасность", "План и памятки", Icons.Rounded.Security, onOpenSafety),
+                )),
+                DalveterHubSection("Навигация", navigationActions),
+                DalveterHubSection("Расчёты", calculationActions),
+                DalveterHubSection("Помощник", listOf(
+                    DalveterHubAction("Локальный помощник", "Ответы и анализ доступных материалов", Icons.Rounded.AutoAwesome, onOpenAi),
+                )),
+                DalveterHubSection("Все возможности", listOf(
+                    DalveterHubAction("Каталог инструментов", "Поиск по функциям приложения", Icons.Rounded.Search, onOpenCatalog),
+                )),
+            ),
+            rootTag = "dalveter-hub-tools",
+            searchLabel = "Поиск по инструментам",
+            allowFavorites = true,
+            v2Header = HubV2Header.TOOLS,
+            swissTokens = swissTokens,
+            searchAliases = mapOf(
+                "Погода" to listOf("Погода и астрономия", "Прогноз и небесные явления", "Погода, наблюдения, восход и закат"),
+                "Природа" to listOf("Справочник", "Виды, статьи и определители"),
+                "Безопасность" to listOf("План безопасности", "Контрольное время и памятки"),
+            ),
+            compactFieldKitFavorites = true,
+        )
+        return
     }
     SearchableDalveterHubScreen(
         title = "Инструменты",

@@ -1,0 +1,229 @@
+name: DALVETER Swiss field kit component strict GREEN (no packages)
+on:
+  push:
+    branches: ['integration/petro-swiss-tools-reference-red-20261226']
+    paths: ['.github/workflows/petro-swiss-tools-reference-green.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-swiss-tools-reference-green
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-swiss-tools-reference-red-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'a7bd9c8442de46687461e3323e85e7e4ca04c420' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[swiss-tools-reference-green]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: a7bd9c8442de46687461e3323e85e7e4ca04c420
+      SOURCE_TREE: 8f82ae49e29cd574da99bd104719c3c8f1b3c17f
+      EXPANDED_TREE: 8f82ae49e29cd574da99bd104719c3c8f1b3c17f
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify source scope and existing wrapper
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\nM\t%s\nM\t%s\n' .github/workflows/petro-swiss-tools-reference-green.yml app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt app/src/test/java/ru/dikora/app/ui/screens/SwissToolsReferenceUiTest.kt)"
+          test "$(git rev-parse "$SOURCE:app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt")" = 873b4e8174a091a849ec6c403dc7fee93bd37f83
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt)" = d3f547c064bb2abf564e265385af871102060c58
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/DalveterHubSwissUiTest.kt)" = 4c5f9f7f9211549d4fbd317ef7e585eceba6ab16
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissHubMastheadRootUiTest.kt)" = 9076aeb518fd803888a8fca6f3dc26ad15d2a0a1
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/SwissToolsReferenceUiTest.kt)" = b8a3055f2df1d6fa883d9b87b6ecf92e3e74c9fb
+          test "$(git rev-parse "$SOURCE:app/src/test/java/ru/dikora/app/ui/screens/SwissToolsReferenceUiTest.kt")" = 834b86dfdce94c0c5c73e243744f47ebc2eb5d68
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/DikoraApp.kt)" = ed923d8a40be782bf6d6247f63b3b0563e18313f
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/Screens.kt)" = 88ea3dd394aa660f5dfd92e1aa0613c5d9481198
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DikoraDesignSystem.kt)" = c1bd993b6fc5f1740575291296791216c4b8e3d1
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-expanded.index"
+          git read-tree HEAD
+          git update-index --force-remove ".github/workflows/petro-swiss-tools-reference-green.yml"
+          git update-index --cacheinfo 100644,873b4e8174a091a849ec6c403dc7fee93bd37f83,app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt
+          git update-index --cacheinfo 100644,834b86dfdce94c0c5c73e243744f47ebc2eb5d68,app/src/test/java/ru/dikora/app/ui/screens/SwissToolsReferenceUiTest.kt
+          test "$(git write-tree)" = "$EXPANDED_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-expanded.index"
+          test -z "$(git status --porcelain)"
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-swiss-tools-reference-green" >> "$GITHUB_ENV"
+          echo 'SWISS_TOOLS_REFERENCE_GREEN_SCOPE_OK exact single reviewed source and retained strict test closure'
+      - name: Require actual accepted scoped Hubs RED metadata
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYMETA'
+          import json,os,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl): return None
+          opener=urllib.request.build_opener(NoRedirect())
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/51985771619'
+          headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json',
+              'X-GitHub-Api-Version':'2022-11-28','User-Agent':'DALVETER-hubs-swiss-metadata-gate'}
+          def metadata(url):
+              try:
+                  req=urllib.request.Request(url,headers=headers,method='GET')
+                  with opener.open(req,timeout=30) as reply:
+                      if reply.status!=200 or reply.geturl()!=url:raise ValueError()
+                      raw=reply.read(1000001)
+                  if len(raw)>1000000:raise ValueError()
+                  obj=json.loads(raw)
+                  if not isinstance(obj,dict):raise ValueError()
+                  return obj
+              except Exception:raise SystemExit('SWISS_HUBS_RED_METADATA_REQUEST_REJECT') from None
+          r=metadata(base);j=metadata(base+'/jobs?filter=latest&per_page=100')
+          assert r['id']==51985771619 and r['head_sha']==os.environ['SOURCE'] and r['run_attempt']==1
+          assert r['status']=='completed' and r['conclusion']=='success' and r['event']=='push'
+          assert r['head_branch']=='integration/petro-swiss-tools-reference-red-20261226'
+          assert r['name']=='DALVETER Swiss field kit reference RED (no packages)'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-swiss-tools-reference-red.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER'
+          assert r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0]
+          assert job['id']==160732373841 and job['run_id']==51985771619 and job['head_sha']==os.environ['SOURCE']
+          assert job['name']=='verify' and job['status']=='completed' and job['conclusion']=='success'
+          steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+          for n in ('Checkout exact SHA without retained credentials','Verify source scope and existing wrapper',
+              'Run actual Swiss field kit reference RED and large font controls','Require exact missing field kit after real existing controls'):
+              assert steps.get(n)==('completed','success')
+          print('SWISS_HUBS_RED_METADATA_OK exact accepted prior RED')
+          PYMETA
+      - name: Run exact twenty-eight Hubs and field kit component GREEN
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain --continue
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest
+            --tests ru.dikora.app.ui.screens.DalveterHubSwissUiTest
+            --tests ru.dikora.app.ui.SwissHubMastheadRootUiTest
+            --tests ru.dikora.app.ui.screens.SwissToolsReferenceUiTest)
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/swiss-tools-reference-green-dry.txt" 2>&1 || exit 1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/swiss-tools-reference-green-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/swiss-tools-reference-green-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/swiss-tools-reference-green.log" 2>&1 || rc=$?
+          echo "SWISS_TOOLS_REFERENCE_GREEN_GRADLE_RC=$rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/swiss-tools-reference-green.log" | tail -20 || true
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/swiss-tools-reference-green.rc"
+          test "$rc" = 0
+      - name: Require exact twenty-eight passing tests and distinct callback receipts
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          test "$(cat "$RUNNER_TEMP/swiss-tools-reference-green.rc")" = 0
+          python3 - <<'PY2'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          expected = {}
+          for route in ("Outing","Tools","More"):
+              for suffix,scope,positive in (("NativeGeometry","normal",True),("DoubleFontControls","large",False),("MediumControls","medium",False),("LandscapeControls","landscape",False)):
+                  expected["swiss"+route+suffix]=(route.lower(),scope,positive)
+              expected["legacy"+route+"StillWorks"]=(route.lower(),"legacy",False)
+          for route in ("Outing","More"):
+              for suffix,scope in (("EffectsOffCanonicalPhoto","off"),("ZeroStrengthCanonicalPhoto","zero")):
+                  expected["swiss"+route+suffix]=(route.lower(),scope,True)
+              for suffix,scope in (("EffectsOffNoPhoto","v2-off"),("ZeroStrengthNoPhoto","v2-zero")):
+                  expected["v2"+route+suffix]=(route.lower(),scope,False)
+          assert len(expected)==23
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert len(files)==3 and all(f.is_file() and not f.is_symlink() and f.stat().st_size<=16_000_000 for f in files)
+          byname={f.name:f for f in files}
+          assert set(byname)=={'TEST-ru.dikora.app.ui.screens.DalveterHubSwissUiTest.xml','TEST-ru.dikora.app.ui.SwissHubMastheadRootUiTest.xml','TEST-ru.dikora.app.ui.screens.SwissToolsReferenceUiTest.xml'}
+          root=ET.parse(byname['TEST-ru.dikora.app.ui.screens.DalveterHubSwissUiTest.xml']).getroot()
+          assert root.tag=='testsuite'
+          assert all(root.get(k)==v for k,v in (('tests','23'),('failures','0'),('errors','0'),('skipped','0')))
+          out='\n'.join(x.text or '' for x in root.iter('system-out')).splitlines()
+          seen=set();positive=controls=bad=0
+          for t in root.iter('testcase'):
+              m=t.get('name')
+              if t.get('classname')!='ru.dikora.app.ui.screens.DalveterHubSwissUiTest' or m not in expected or m in seen:
+                  bad+=1;print('SWISS_TOOLS_REFERENCE_GREEN_REJECT identity');continue
+              seen.add(m);route,scope,is_positive=expected[m]
+              original=out.count(f'HUB_SWISS_CONTROLS_OK route={route} scope={scope}')==1
+              clean=not any(t.find(tag) is not None for tag in ('failure','error','skipped'))
+              finish='NATIVE_PASS' if is_positive else 'CONTROL_PASS'
+              receipt=out.count(f'HUB_SWISS_{finish} route={route} scope={scope}')==1
+              if not (original and clean and receipt):
+                  bad+=1;print('SWISS_TOOLS_REFERENCE_GREEN_REJECT',m,'original',int(original),'clean',int(clean),'receipt',int(receipt))
+              elif is_positive:positive+=1
+              else:controls+=1
+          assert out.count('HUB_SWISS_SEARCH_OK route=tools matchingResult=1 queryExact=true exclusions=2')==5
+          assert out.count('HUB_SWISS_SEARCH_OK route=more matchingResult=1 queryExact=true exclusions=2')==9
+          print('SWISS_TOOLS_REFERENCE_GREEN_COUNTS',len(seen),positive,controls,bad)
+          assert seen==set(expected) and positive==7 and controls==16 and bad==0
+          print('SWISS_TOOLS_REFERENCE_GREEN_CONFIRMED pass=23 native=7 controls=16 skip=0')
+          masthead=ET.parse(byname['TEST-ru.dikora.app.ui.SwissHubMastheadRootUiTest.xml']).getroot()
+          assert masthead.tag=='testsuite' and all(masthead.get(k)==v for k,v in (('tests','3'),('failures','0'),('errors','0'),('skipped','0')))
+          masthead_cases={'swissOutingHasReferenceMasthead':('outing','11000'),
+              'swissToolsHasReferenceMasthead':('tools','11001'),
+              'swissMoreHasReferenceMasthead':('more','11010')}
+          out='\n'.join(x.text or '' for x in masthead.iter('system-out')).splitlines()
+          seen=set()
+          for t in masthead.iter('testcase'):
+              m=t.get('name')
+              assert t.get('classname')=='ru.dikora.app.ui.SwissHubMastheadRootUiTest' and m in masthead_cases and m not in seen
+              seen.add(m);hub,bits=masthead_cases[m]
+              assert not any(t.find(tag) is not None for tag in ('failure','error','skipped'))
+              assert out.count('SWISS_HUB_MASTHEAD_CONTROLS_OK hub='+hub)==1
+              assert out.count('SWISS_HUB_MASTHEAD_NATIVE_OK hub='+hub+' passive=1 rule=1 reference=1')==1
+              group=[l for l in out if 'caseBits='+bits+' night=0' in l]
+              fixtures=[l for l in group if l.startswith('STAGE2_JOURNAL_FIXTURE caseBits=')]
+              guards=[l for l in group if l.startswith('STAGE2_JOURNAL_GUARD caseBits=')]
+              releases=[l for l in group if l.startswith('STAGE2_JOURNAL_FIXTURE_RELEASE caseBits=')]
+              assert len(fixtures)==len(releases)==1 and len(guards)==6
+              assert all(l.endswith('accepted=1') for l in fixtures+guards+releases)
+              for phase,witness,count in [('BEFORE_ROOT','0',1),('PREPARED_BEFORE_ROOT','0',1),('ROOT_READY','1',3),('AFTER_CLEANUP','1',1)]:
+                  assert sum(('phase='+phase+' rootWitness='+witness) in l for l in guards)==count
+              print('SWISS_HUB_MASTHEAD_NATIVE_GREEN_CASE',hub,'actual_controls=1 privacy=1 native=1')
+          assert seen==set(masthead_cases)
+          kit=ET.parse(byname['TEST-ru.dikora.app.ui.screens.SwissToolsReferenceUiTest.xml']).getroot()
+          assert kit.tag=='testsuite' and all(kit.get(k)==v for k,v in (('tests','2'),('failures','0'),('errors','0'),('skipped','0')))
+          kit_cases={'swissFieldKitEightRealRowsAndCompactFavorites':'normal',
+              'swissFieldKitDoubleFontExistingControls':'large'}
+          out='\n'.join(x.text or '' for x in kit.iter('system-out')).splitlines()
+          seen=set()
+          for t in kit.iter('testcase'):
+              m=t.get('name')
+              assert t.get('classname')=='ru.dikora.app.ui.screens.SwissToolsReferenceUiTest' and m in kit_cases and m not in seen
+              seen.add(m);scope=kit_cases[m]
+              assert not any(t.find(tag) is not None for tag in ('failure','error','skipped'))
+              assert out.count('SWISS_FIELD_KIT_ORIGINAL_CONTROLS_OK scope='+scope+' weather=1 nature=1 safety=1 favorites=1 noOther=1')==1
+              assert out.count('SWISS_FIELD_KIT_GEOMETRY_PASS scope='+scope+' direct=8')==1
+              if scope=='large': assert out.count('SWISS_FIELD_KIT_CONTROL_PASS scope=large')==1
+              print('SWISS_TOOLS_REFERENCE_GREEN_CASE',scope,'controls=1 distinct_callback_intents=8 root_wiring_verified=0')
+          assert seen==set(kit_cases)
+          print('SWISS_TOOLS_REFERENCE_COMPONENT_GREEN_CONFIRMED pass=28 prior=26 direct_component=2 skip=0 root_wiring_verified=0')
+          PY2
