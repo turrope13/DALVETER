@@ -18,6 +18,9 @@ import androidx.compose.ui.unit.dp
 import java.io.File
 import java.nio.file.Files
 import java.nio.file.StandardOpenOption
+import kotlin.math.ceil
+import kotlin.math.floor
+import kotlin.math.pow
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
@@ -112,7 +115,8 @@ class DalveterWelcomePremiumRootCaptureTest {
             val viewport = welcome.getBoundsInRoot()
             assertEquals(390f, (viewport.right - viewport.left).value, 1f)
             compose.onNodeWithText("DALVETER").assertIsDisplayed()
-            compose.onNodeWithText("Мой регион").assertIsDisplayed()
+            val regionLabel = compose.onNodeWithText("Мой регион").assertIsDisplayed().assertHasNoClickAction()
+            assertUnclipped(regionLabel, "Region label")
             val picker = compose.onNodeWithTag("home-region-picker").assertIsDisplayed().assertIsEnabled().assertHasClickAction()
                 .assertHeightIsAtLeast(48.dp).assertWidthIsAtLeast(48.dp).assertTextContains("Выбрать регион")
             assertUnclipped(picker, "Region picker")
@@ -128,7 +132,7 @@ class DalveterWelcomePremiumRootCaptureTest {
             compose.onNodeWithText("Без регистрации. Онлайн-карты и сетевые функции могут передавать данные поставщикам.").assertExists()
             assertWelcomeStillShown()
             assertFreshWelcomeFixture(context)
-            capture(name)
+            capture(name, regionLabel)
             assertWelcomeStillShown()
             assertFreshWelcomeFixture(context)
             compose.runOnIdle {
@@ -209,27 +213,71 @@ class DalveterWelcomePremiumRootCaptureTest {
         assertEquals("$label clipped height", (full.bottom - full.top).value, (visible.bottom - visible.top).value, 1f)
     }
 
-    private fun capture(name: String) {
+    private fun capture(name: String, regionLabel: SemanticsNodeInteraction) {
         check(name in setOf("redesign-premium-welcome-root-light", "redesign-premium-welcome-root-dark"))
-        val output = System.getProperty("dalveter.previewDir") ?: return
-        val directory = File(output)
-        check(directory.isDirectory)
+        val directory = System.getProperty("dalveter.previewDir")?.let { File(it) }
+        if (directory != null) check(directory.isDirectory)
         compose.waitForIdle()
+        val bounds = regionLabel.fetchSemanticsNode().boundsInWindow
         compose.runOnIdle {
             val view = compose.activity.window.decorView
             check(view.width == 390 && view.height == 844)
+            val origin = IntArray(2)
+            view.getLocationInWindow(origin)
             val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
             try {
                 view.draw(Canvas(bitmap))
-                val colors = mutableSetOf<Int>()
-                for (y in 20 until bitmap.height step 20) for (x in 20 until bitmap.width step 20) colors.add(bitmap.getPixel(x, y))
-                check(colors.size >= 6)
-                Files.newOutputStream(File(directory, "$name.png").toPath(),
-                    StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE).use {
-                    check(bitmap.compress(Bitmap.CompressFormat.PNG, 100, it))
+                assertRegionLabelContrast(bitmap,
+                    floor(bounds.left - origin[0]).toInt(), floor(bounds.top - origin[1]).toInt(),
+                    ceil(bounds.right - origin[0]).toInt(), ceil(bounds.bottom - origin[1]).toInt())
+                if (directory != null) {
+                    val colors = mutableSetOf<Int>()
+                    for (y in 20 until bitmap.height step 20) for (x in 20 until bitmap.width step 20) colors.add(bitmap.getPixel(x, y))
+                    check(colors.size >= 6)
+                    Files.newOutputStream(File(directory, "$name.png").toPath(),
+                        StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE).use {
+                        check(bitmap.compress(Bitmap.CompressFormat.PNG, 100, it))
+                    }
                 }
             } finally { bitmap.recycle() }
         }
+    }
+
+    /** Evaluate real text pixels in the label's own semantic bounds, on the same
+     * native decor bitmap saved by capture(). No assumed palette/background or fake ink. */
+    private fun assertRegionLabelContrast(bitmap: Bitmap, left: Int, top: Int, right: Int, bottom: Int) {
+        assertTrue("Region label bounds must be visible", left >= 0 && top >= 0 &&
+            right <= bitmap.width && bottom <= bitmap.height && right > left && bottom > top)
+        val histogram = mutableMapOf<Int, Int>()
+        for (y in top until bottom) for (x in left until right) {
+            val color = bitmap.getPixel(x, y)
+            histogram[color] = (histogram[color] ?: 0) + 1
+        }
+        val total = (right - left) * (bottom - top)
+        val background = histogram.maxByOrNull { it.value } ?: error("Empty region label bounds")
+        assertTrue("Region label must have a dominant actual solid background", background.value * 2 > total)
+        assertEquals(255, android.graphics.Color.alpha(background.key))
+        val ink = total - background.value
+        assertTrue("Region label must contain visible ink", ink >= 16)
+        val readableInk = histogram.entries.sumOf { (color, count) ->
+            if (color != background.key && contrastRatio(color, background.key) >= 4.5) count else 0
+        }
+        assertTrue("Region label needs readable ink at least 4.5:1; readable=$readableInk of $ink", readableInk >= maxOf(16, ink / 10))
+    }
+
+    private fun contrastRatio(first: Int, second: Int): Double {
+        fun luminance(color: Int): Double {
+            fun linear(channel: Int): Double {
+                val value = channel / 255.0
+                return if (value <= 0.04045) value / 12.92 else ((value + 0.055) / 1.055).pow(2.4)
+            }
+            return 0.2126 * linear(android.graphics.Color.red(color)) +
+                0.7152 * linear(android.graphics.Color.green(color)) +
+                0.0722 * linear(android.graphics.Color.blue(color))
+        }
+        val a = luminance(first)
+        val b = luminance(second)
+        return (maxOf(a, b) + 0.05) / (minOf(a, b) + 0.05)
     }
 
     private companion object {

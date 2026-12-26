@@ -1,0 +1,106 @@
+name: DALVETER UI Welcome region contrast RED
+on:
+  push:
+    branches: ['integration/petro-reconcile-20261226']
+    paths: ['.github/workflows/petro-ui-region-red.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-ui-region-red
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-reconcile-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'b1e98fe39ad82b462f9cb2117bc17015a761c5b5' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[ui-region-red]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: b1e98fe39ad82b462f9cb2117bc17015a761c5b5
+      SOURCE_TREE: 7997ee22b9c2cc80a3ce308eb8908f134a2be0d0
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify reviewed parent and toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-only "$SOURCE" HEAD | sort)" = "$(printf '%s\n' '.github/workflows/petro-ui-region-red.yml' 'app/src/test/java/ru/dikora/app/ui/DalveterWelcomePremiumRootCaptureTest.kt')"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/DalveterWelcomePremiumRootCaptureTest.kt)" = 'a3677895a4ff46fa411882d6a4337aae2167da89' 
+          test -z "$(git status --porcelain)"
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-ui-region-red" >> "$GITHUB_ENV"
+          echo 'RECONCILE_SCOPE_OK exact production parent + test-only change and workflow'
+      - name: Run exact Welcome contrast regression, no native or packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+            :app:testDebugUnitTest
+            --tests 'ru.dikora.app.ui.DalveterWelcomePremiumRootCaptureTest.welcomeRootPearlLight'
+            --tests 'ru.dikora.app.ui.DalveterWelcomePremiumRootCaptureTest.welcomeRootNatureDark')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/reconcile-dry.txt" 2>&1 || { tail -30 "$RUNNER_TEMP/reconcile-dry.txt"; exit 1; }
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/reconcile-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/reconcile-dry.txt"; then exit 1; fi
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/reconcile-test.log" 2>&1 || rc=$?
+          echo "UI_REGION_RED_GRADLE_RC=$rc"
+          grep -E '(^e: |^> Task .* FAILED|Region label needs readable ink|^BUILD (FAILED|SUCCESSFUL))' "$RUNNER_TEMP/reconcile-test.log" | cut -c1-400 | tail -30 || true
+          test "$rc" -ne 0
+      - name: Require actual dark contrast RED and passing light control
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          python3 - <<'PYCODE'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          cls='ru.dikora.app.ui.DalveterWelcomePremiumRootCaptureTest'
+          expected={(cls,'welcomeRootPearlLight'),(cls,'welcomeRootNatureDark')}
+          seen=set(); failures=[]; skips=0
+          for p in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              assert p.stat().st_size <= 4_000_000
+              for c in ET.parse(p).getroot().iter('testcase'):
+                  key=(c.get('classname'),c.get('name'))
+                  assert key in expected and key not in seen, 'unexpected or duplicate test: '+str(key)
+                  seen.add(key)
+                  f=c.find('failure')
+                  if f is None: f=c.find('error')
+                  if f is not None:
+                      failures.append((key, f.get('type',''), f.get('message','')))
+                  if c.find('skipped') is not None: skips+=1
+          print(f'UI_REGION_RED_TESTS executed={len(seen)} failed={len(failures)} skipped={skips}')
+          assert seen==expected and skips==0 and len(failures)==1, 'not the expected RED'
+          key,typ,msg=failures[0]
+          assert key==(cls,'welcomeRootNatureDark') and typ.endswith('AssertionError') and 'Region label needs readable ink at least 4.5:1' in msg, 'not the intended contrast regression'
+          print('UI_REGION_RED_CONFIRMED dark contrast failed, light control passed')
+          PYCODE
