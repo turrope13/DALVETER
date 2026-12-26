@@ -35,6 +35,31 @@ class KnowledgePhotoMetadataTest {
         assertTrue(readKnowledgePhotoGallery(root, "one", cover.getString("assetPath")).photos.isEmpty())
     }
 
+    @Test fun licenseMustMatchExactSupportedDeedVersion() {
+        val invalid = listOf(
+            "CC BY-SA 4.0" to "/licenses/by-sa/2.0",
+            "CC-BY-BOGUS" to "/licenses/by/..",
+            "CC-BY-SA-4.0" to "/licenses/by-sa/999.0",
+            "CC-BY-4.0" to "/licenses/by/4.0?"
+        )
+        for ((label, path) in invalid) {
+            val cover = row().put("license", label).put("licenseUrl", "https://creativecommons.org$path")
+            assertTrue(label, readKnowledgePhotoGallery(JSONObject().put("one", cover), "one", cover.getString("assetPath")).photos.isEmpty())
+        }
+        for (url in listOf(
+            "HTTPS://creativecommons.org/licenses/by/4.0",
+            "https://CREATIVECOMMONS.ORG/licenses/by/4.0",
+            "https://creativecommons.org:0443/licenses/by/4.0",
+            "https://creativecommons.org/licenses/by/%34.0"
+        )) {
+            val cover = row().put("license", "CC-BY-4.0").put("licenseUrl", url)
+            assertTrue(url, readKnowledgePhotoGallery(JSONObject().put("one", cover), "one", cover.getString("assetPath")).photos.isEmpty())
+        }
+        val valid = row().put("license", "CC BY-SA 4.0")
+            .put("licenseUrl", "https://creativecommons.org/licenses/by-sa/4.0/deed.en")
+        assertEquals(1, readKnowledgePhotoGallery(JSONObject().put("one", valid), "one", valid.getString("assetPath")).photos.size)
+    }
+
     @Test fun invalidGalleryRowsCannotHideValidAttributedCover() {
         val cover = row()
         val good = row("b".repeat(64))
