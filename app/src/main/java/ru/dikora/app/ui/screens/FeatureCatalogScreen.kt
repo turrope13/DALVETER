@@ -62,6 +62,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -206,6 +207,9 @@ import ru.dikora.app.data.weather.WeatherRepository
 import kotlinx.coroutines.Dispatchers
 import androidx.compose.material3.AssistChip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.core.content.ContextCompat
 import androidx.compose.ui.platform.testTag
 import kotlinx.coroutines.withContext
@@ -595,50 +599,75 @@ private fun CatalogCapabilityCard(
     onClick: () -> Unit
 ) {
     DikoraClickableCard(onClick = onClick) {
-        Row(
-            Modifier.fillMaxWidth().padding(DikoraTokens.spaceMedium),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            if (imageAssetPath != null) {
-                DikoraAssetImage(
-                    assetPath = imageAssetPath,
-                    contentDescription = title,
-                    modifier = Modifier.size(44.dp),
-                    shape = DikoraTokens.subtleRadius,
-                    fallbackIcon = icon
-                )
-            } else {
-                Box(
-                    Modifier.size(44.dp).background(MaterialTheme.colorScheme.secondary.copy(alpha = 0.12f), DikoraTokens.controlRadius),
-                    contentAlignment = Alignment.Center
+        BoxWithConstraints(Modifier.fillMaxWidth().padding(DikoraTokens.spaceMedium)) {
+            val density = LocalDensity.current
+            val measurer = rememberTextMeasurer()
+            val badgeStyle = MaterialTheme.typography.labelSmall.copy(
+                letterSpacing = 0.sp, fontWeight = FontWeight.Bold
+            )
+            // FlowRow can move a badge off the title line, but it still receives
+            // only the width left between the artwork and arrow. Measure the
+            // complete unwrapped badge at the actual font before choosing that lane.
+            val badgeTextWidth = measurer.measure(
+                AnnotatedString(moduleTag), style = badgeStyle, softWrap = false, maxLines = 1
+            ).size.width
+            val badgePaddingWidth = with(density) { 2 * 6.dp.roundToPx() }
+            val peerWidth = if (constraints.hasBoundedWidth) {
+                constraints.maxWidth - with(density) {
+                    44.dp.roundToPx() + 12.dp.roundToPx() + 20.dp.roundToPx()
+                }
+            } else Int.MAX_VALUE
+            val fullWidthBadge = badgeTextWidth.toLong() + badgePaddingWidth > peerWidth.toLong()
+            val moduleBadge: @Composable (Modifier) -> Unit = { modifier ->
+                Surface(
+                    modifier = modifier,
+                    shape = RoundedCornerShape(4.dp),
+                    color = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)
                 ) {
-                    Icon(icon, null, tint = MaterialTheme.colorScheme.primary)
+                    Text(
+                        moduleTag,
+                        style = badgeStyle,
+                        color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                    )
                 }
             }
-            Column(Modifier.padding(start = 12.dp).weight(1f)) {
-                // Keep each module badge intact when the title consumes the first line.
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(title, modifier = Modifier.align(Alignment.CenterVertically),
-                        fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.bodyLarge)
-                    Surface(
-                        modifier = Modifier.align(Alignment.CenterVertically),
-                        shape = RoundedCornerShape(4.dp),
-                        color = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)
-                    ) {
-                        Text(
-                            moduleTag,
-                            style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.sp),
-                            color = MaterialTheme.colorScheme.primary,
-                            fontWeight = FontWeight.Bold,
-                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    if (imageAssetPath != null) {
+                        DikoraAssetImage(
+                            assetPath = imageAssetPath,
+                            contentDescription = title,
+                            modifier = Modifier.size(44.dp),
+                            shape = DikoraTokens.subtleRadius,
+                            fallbackIcon = icon
                         )
+                    } else {
+                        Box(
+                            Modifier.size(44.dp).background(MaterialTheme.colorScheme.secondary.copy(alpha = 0.12f), DikoraTokens.controlRadius),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(icon, null, tint = MaterialTheme.colorScheme.primary)
+                        }
                     }
+                    Column(Modifier.padding(start = 12.dp).weight(1f)) {
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text(title, modifier = Modifier.align(Alignment.CenterVertically),
+                                fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.bodyLarge)
+                            if (!fullWidthBadge) moduleBadge(Modifier.align(Alignment.CenterVertically))
+                        }
+                        Spacer(Modifier.height(2.dp))
+                        Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    Icon(Icons.AutoMirrored.Rounded.ArrowForward, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f), modifier = Modifier.size(20.dp))
                 }
-                Spacer(Modifier.height(2.dp))
-                Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                // The card still owns the sole click action. Only if the measured
+                // full badge cannot fit the peer lane, use the whole inner card width.
+                // No forced maxLines or smaller text: still grows naturally if an
+                // exceptionally narrow viewport cannot fit even this complete badge.
+                if (fullWidthBadge) moduleBadge(Modifier.align(Alignment.Start))
             }
-            Icon(Icons.AutoMirrored.Rounded.ArrowForward, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f), modifier = Modifier.size(20.dp))
         }
     }
 }
