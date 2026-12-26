@@ -96,7 +96,8 @@ internal fun HomeSwissDashboardBlock(
         // opaque design selection must not disappear merely because glass is OFF.
         val artworkAllowed = maxWidth >= 324.dp && font.isFinite() && font <= 1.15f &&
             (canonical || (appearance.glassMode != AppearanceGlassMode.OFF && appearance.glassIntensity > 0))
-        val communityPhotoWidth = (maxWidth.value*0.52f).dp
+        val panelWidthDp = maxWidth.value
+        val communityPhotoWidth = (panelWidthDp*0.52f).dp
         Column(Modifier.fillMaxWidth().testTag("home-swiss-$tag").dalveterSwissPanelChrome(tokens),
             verticalArrangement = Arrangement.spacedBy(8.dp)) {
             if (tag == "weather" && artworkAllowed) {
@@ -104,7 +105,7 @@ internal fun HomeSwissDashboardBlock(
                 val themePhoto=if(canonical) "images/dalveter/swiss/weather_panorama.webp"
                     else dalveterV2ThemeArtworkPath(appearance.basePalette) ?: "images/weather_hero.jpg"
                 HomeSwissIllustration(themePhoto, "weather",
-                    "Иллюстрация · не текущая погода", Modifier.fillMaxWidth(), (maxWidth.value*407f/852f).dp,
+                    "Иллюстрация · не текущая погода", Modifier.fillMaxWidth(), (panelWidthDp*407f/852f).dp,
                     tokens, diagonal = false, originalSwissMask = false)
             }
             Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp),
@@ -153,7 +154,7 @@ internal fun HomeSwissDashboardBlock(
                 // independent plan/gear/diary shortcuts remain as the caller supplied.
                 Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp), content=body)
                 HomeSwissAction(tag, actionLabel, actionEnabled, onAction, tokens,
-                    maxWidth.value-24f, font, primary)
+                    panelWidthDp-24f, font, primary)
             }
             Box(Modifier.fillMaxWidth().height(1.dp).background(tokens.hairline))
         }
