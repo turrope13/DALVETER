@@ -15,15 +15,17 @@ jobs:
       github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
       github.ref == 'refs/heads/integration/petro-ui-weather-art-characterization-20261226' &&
       github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
-      github.event.before == '0ad0c748e48ed2e1900084135d0a26e062fe68cb' && github.event.after == github.sha &&
+      github.event.before == '67ce708633794253062638be30447b3422f59f0f' && github.event.after == github.sha &&
       github.event.head_commit.id == github.sha && github.event.forced == false &&
       github.event.deleted == false && github.event.created == false &&
-      startsWith(github.event.head_commit.message, '[ui-weather-art-characterization]')
+      startsWith(github.event.head_commit.message, '[ui-weather-art-characterization-retry]')
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     env:
-      SOURCE: 0ad0c748e48ed2e1900084135d0a26e062fe68cb
-      SOURCE_TREE: aae9e0ab065b61491ba203d5083c42cf5390e5cb
+      SOURCE: 67ce708633794253062638be30447b3422f59f0f
+      SOURCE_TREE: 43a1c9144e3579453c7500058c1657c3fc6a3380
+      BASE: 0ad0c748e48ed2e1900084135d0a26e062fe68cb
+      BASE_TREE: aae9e0ab065b61491ba203d5083c42cf5390e5cb
       DALVETER_CI_MAVEN_MIRROR: '1'
       PYTHONDONTWRITEBYTECODE: '1'
     steps:
@@ -31,7 +33,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ github.sha }}
-          fetch-depth: 2
+          fetch-depth: 3
           persist-credentials: false
           submodules: false
           lfs: false
@@ -39,24 +41,35 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
-          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
-          test "$(git diff --name-status "$SOURCE" HEAD | sort)" = "$(printf 'A\t%s\nM\t%s\n' '.github/workflows/petro-ui-weather-art-characterization.yml' 'app/src/test/java/ru/dikora/app/ui/DalveterWeatherSectionsPremiumCaptureTest.kt')"
-          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/DalveterWeatherSectionsPremiumCaptureTest.kt)" = '1dee27071269744334ef0a86c192999e869da6b0'
-          test "$(git rev-parse "$SOURCE:app/src/test/java/ru/dikora/app/ui/DalveterWeatherSectionsPremiumCaptureTest.kt")" = '8df915b2e3bc8e8b25bb05db73787e5479f73cc2'
-          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/WeatherScreen.kt)" = 'c92b9cf74d222e349e2c3df4c45fc9824fb47a99'
-          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DikoraDesignSystem.kt)" = 'e8ee10f26644603d8cf9acc617b7714a0107f09f'
-          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/WeatherDiaryRangeRecoveryUiTest.kt)" = '42a1faf911afb5f165b1e3da437164fe44b6ad80'
-          test -z "$(git status --porcelain)"
-          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
-          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
-          test -x "$JAVA_HOME_17_X64/bin/java"
-          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          # Every scope guard stays fail-closed and emits only a fixed predicate label.
+          require() {
+            local label="$1"; shift
+            if "$@"; then echo "WEATHER_ART_SCOPE_PASS=$label"
+            else echo "WEATHER_ART_SCOPE_REJECT=$label"; exit 1; fi
+          }
+          require head test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          require parent test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          require parent_tree test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          require grandparent test "$(git rev-list --parents -n1 "$SOURCE")" = "$SOURCE $BASE"
+          require base_tree test "$(git rev-parse "$BASE^{tree}")" = "$BASE_TREE"
+          require only_workflow_changed test "$(git diff --name-status "$SOURCE" HEAD | LC_ALL=C sort)" = "$(printf 'M\t%s\n' '.github/workflows/petro-ui-weather-art-characterization.yml')"
+          require original_characterization_scope test "$(git diff --name-status "$BASE" "$SOURCE" | LC_ALL=C sort)" = "$(printf 'A\t%s\nM\t%s\n' '.github/workflows/petro-ui-weather-art-characterization.yml' 'app/src/test/java/ru/dikora/app/ui/DalveterWeatherSectionsPremiumCaptureTest.kt')"
+          require original_workflow_blob test "$(git rev-parse "$SOURCE:.github/workflows/petro-ui-weather-art-characterization.yml")" = 'e41c1b23c12270c40cf6cdb1c9b0892f1fe4b8ec'
+          require characterization_test test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/DalveterWeatherSectionsPremiumCaptureTest.kt)" = '1dee27071269744334ef0a86c192999e869da6b0'
+          require same_characterization_test test "$(git rev-parse "$SOURCE:app/src/test/java/ru/dikora/app/ui/DalveterWeatherSectionsPremiumCaptureTest.kt")" = '1dee27071269744334ef0a86c192999e869da6b0'
+          require base_test test "$(git rev-parse "$BASE:app/src/test/java/ru/dikora/app/ui/DalveterWeatherSectionsPremiumCaptureTest.kt")" = '8df915b2e3bc8e8b25bb05db73787e5479f73cc2'
+          require weather_source test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/WeatherScreen.kt)" = 'c92b9cf74d222e349e2c3df4c45fc9829add8241'
+          require design_system test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DikoraDesignSystem.kt)" = 'e8ee10f26644603d8cf9acc617b7714a0107f09f'
+          require accepted_date_test test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/WeatherDiaryRangeRecoveryUiTest.kt)" = '42a1faf911afb5f165b1e3da437164fe44b6ad80'
+          require clean test -z "$(git status --porcelain)"
+          require wrapper test "$(sha256sum gradle/wrapper/gradle-wrapper.jar | cut -d' ' -f1)" = '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17'
+          require distribution grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          require jdk test -x "$JAVA_HOME_17_X64/bin/java"
+          require sdk test -f "$ANDROID_HOME/platforms/android-35/android.jar"
           echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
           echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
           echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-ui-weather-art-characterization" >> "$GITHUB_ENV"
-          echo 'WEATHER_SCOPE_OK exact unified source + accepted date regression retained + one characterization test and workflow'
+          echo 'WEATHER_SCOPE_OK exact unified source + accepted date regression retained + unchanged characterization test and corrected workflow'
       - name: Run exact Weather light and dark witness tests without native or packages
         shell: bash
         run: |
