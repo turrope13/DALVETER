@@ -1,0 +1,115 @@
+name: DALVETER Swiss codec RED (no packages)
+on:
+  push:
+    branches: ['integration/petro-swiss-codec-red-20261226']
+    paths: ['.github/workflows/petro-swiss-codec-red.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-swiss-codec-red
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-swiss-codec-red-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '65fe211733368d178229bb32d95099edad4d4b2c' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[swiss-codec-red]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: 65fe211733368d178229bb32d95099edad4d4b2c
+      SOURCE_TREE: d84943eb1f47d88c7a8643f107b924283a93ba45
+      EXPANDED_TREE: d84943eb1f47d88c7a8643f107b924283a93ba45
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify source scope and existing wrapper
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' .github/workflows/petro-swiss-codec-red.yml app/src/test/java/ru/dikora/app/data/appearance/SwissAppearanceCodecTest.kt)"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/AppearanceScreen.kt)" = '2beb716e587401ae8ad5940335f1579d929d3b23'
+          # Exclude only the new gate; all remaining app/source/assets/tests must equal the exact reviewed tree.
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-expanded.index"
+          git read-tree HEAD
+          git update-index --force-remove .github/workflows/petro-swiss-codec-red.yml app/src/test/java/ru/dikora/app/data/appearance/SwissAppearanceCodecTest.kt
+          test "$(git write-tree)" = "$EXPANDED_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-expanded.index"
+          test -z "$(git status --porcelain)"
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-swiss-codec-red" >> "$GITHUB_ENV"
+          echo 'SWISS_CODEC_RED_SCOPE_OK exact production tree and test-only addition'
+      - name: Run original codec plus three Swiss RED cases
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/appearance/AppearanceSettings.kt)" = 52e7d4f6e043c60beff4af3eb95f7d97b91b49df
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/appearance/AppearanceCodecTest.kt)" = 33ebd8feba3a24adb6403588aaf69fbd5b1cab99
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/appearance/SwissAppearanceCodecTest.kt)" = 4967b01a3febeea3ed4b2b8186b217817794c9c3
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain --continue
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest
+            --tests ru.dikora.app.data.appearance.AppearanceCodecTest
+            --tests ru.dikora.app.data.appearance.SwissAppearanceCodecTest)
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/swiss-codec-dry.txt" 2>&1 || exit 1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/swiss-codec-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/swiss-codec-dry.txt"; then exit 1; fi
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/swiss-codec-red.log" 2>&1 || rc=$?
+          echo "SWISS_CODEC_RED_GRADLE_RC=$rc"
+          test "$rc" = 1
+      - name: Confirm only two expected Swiss ID failures and all eleven controls
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PY2'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          from collections import Counter
+          c=Counter();seen=set();suites=set()
+          required={'swissCanonicalV4IsSelectableWithoutChangingDefaults':'SWISS_CODEC_ID_REQUIRED','swissV4PreservesAllCustomOptions':'SWISS_CODEC_CUSTOM_REQUIRED'}
+          controls={'defaultsAndEveryPaletteStyleColorCombinationRoundTrips','invalidColorsDoNotProduceWritableDocuments','absentMalformedAndFutureDocumentsFallBackAsOneCompleteValue','allGreenV2DocumentsDecodeWithOnlyNewDefaults','allExpandedOptionsAndBoundaryColorsRoundTripCanonically','outOfRangeIntensityCannotProduceWritableDocumentEvenWithGlassOff','invalidExpandedFieldRejectsEntireDocumentWithoutPartialMigration','premiumV4OptionsRoundTripAndDoNotChangeLegacyEncoding','sevenV2StylesHaveDistinctCanonicalDurableIdsWithoutChangingOldDocuments','premiumFieldsCannotLeakIntoOldOrNonCanonicalFutureDocuments'}
+          prefix='ru.dikora.app.data.appearance.'
+          for p in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              assert p.stat().st_size<=4_000_000
+              root=ET.parse(p).getroot();suites.add(root.get('name'))
+              for t in root.iter('testcase'):
+                  k=(t.get('classname'),t.get('name'));assert k not in seen;seen.add(k)
+                  cl,m=k;f=t.find('failure');assert t.find('error') is None and t.find('skipped') is None
+                  if cl==prefix+'SwissAppearanceCodecTest' and m in required:
+                      assert f is not None and f.get('type') in ('org.junit.ComparisonFailure','java.lang.AssertionError')
+                      msg=f.get('message','');assert required[m] in msg and 'SWISS' in msg and 'NEUTRAL' in msg
+                      c['intended']+=1
+                  else:
+                      assert (cl==prefix+'AppearanceCodecTest' and m in controls) or (cl==prefix+'SwissAppearanceCodecTest' and m=='malformedSwissVariantsRemainRejectedAndLegacyDocumentsStayByteExact')
+                      assert f is None;c['controls']+=1
+          assert len(seen)==13 and len(suites)==2 and c=={'intended':2,'controls':11}
+          print('SWISS_CODEC_RED_CONFIRMED expected_missing=2 controls_pass=11')
+          PY2
