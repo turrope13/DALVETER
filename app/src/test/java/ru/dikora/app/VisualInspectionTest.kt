@@ -63,14 +63,29 @@ class VisualInspectionTest {
     }
 
     @Test fun galleryThumbnailsExposeDistinctActionsAndOpenSelectedPhoto() {
-        render("fish-atlantic-cod", false)
+        // The shipping catalogue has one photo per card. Exercise the multi-photo reader
+        // with two real, independently validated assets, without editing the bundled credits.
+        val context = compose.activity.applicationContext
+        val catalog = AssetKnowledgeCatalogProvider(context).load().getOrThrow()
+        val photos = catalog.articles.filter { it.category == KnowledgeCategory.FISH && it.imageAssetPath != null }
+            .take(2).map { article ->
+                BundledKnowledgePhotoCredits.gallery(context, article.id, requireNotNull(article.imageAssetPath)).photos.first()
+            }
+        check(photos.size == 2 && photos[0].path != photos[1].path)
+        compose.setContent {
+            DikoraTheme(false) {
+                ru.dikora.app.ui.screens.KnowledgeGalleryBody(
+                    "fixture-fish", "Сравнение фотографий", photos.first().path, KnowledgePhotoGallery(photos)
+                )
+            }
+        }
         val first = compose.onNodeWithContentDescription("Открыть фотографию 1 из 2")
         val second = compose.onNodeWithContentDescription("Открыть фотографию 2 из 2")
         first.assertHasClickAction()
         second.assertHasClickAction()
         second.performClick()
         compose.onNodeWithText("2 из 2", substring = false).assertExists()
-        compose.onNodeWithContentDescription("Дополнительный ракурс атлантической трески.").assertExists()
+        compose.onNodeWithContentDescription(photos[1].description).assertExists()
     }
 
     private fun render(id:String,dark:Boolean){

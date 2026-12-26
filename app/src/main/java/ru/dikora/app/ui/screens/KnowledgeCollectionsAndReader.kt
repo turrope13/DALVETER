@@ -1403,6 +1403,11 @@ private fun KnowledgeGalleryContent(articleId: String, title: String, primary: S
         Text("Проверяем сведения об иллюстрации…", style = MaterialTheme.typography.bodySmall)
         return
     }
+    KnowledgeGalleryBody(articleId, title, primary, loaded)
+}
+
+@Composable
+internal fun KnowledgeGalleryBody(articleId: String, title: String, primary: String, loaded: KnowledgePhotoGallery) {
     val photos = loaded.photos
     if (photos.isEmpty()) {
         Text("Иллюстрация недоступна: не подтверждены сведения или целостность файла.",
