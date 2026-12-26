@@ -1,0 +1,159 @@
+name: DALVETER UI Hubs V2 decoration RED
+on:
+  push:
+    branches: ['integration/petro-ui-v2-hubs-enrichment-20261226']
+    paths: ['.github/workflows/petro-ui-v2-hubs-enrichment-red.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-ui-v2-hubs-enrichment-red
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-ui-v2-hubs-enrichment-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '1dc7abb828bc2afa98d68c1f11e946a3047cf8b7' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[ui-v2-hubs-enrichment-red]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: 1dc7abb828bc2afa98d68c1f11e946a3047cf8b7
+      SOURCE_TREE: 92c34cc8d586be945c8e69b9621ddcf927edaff6
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify reviewed parent, test-only scope and toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD | LC_ALL=C sort)" = "$(printf 'A\t%s\nA\t%s\n' '.github/workflows/petro-ui-v2-hubs-enrichment-red.yml' 'app/src/test/java/ru/dikora/app/ui/screens/DalveterHubV2PresentationUiTest.kt')"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/DalveterHubV2PresentationUiTest.kt)" = '9698c74e1172c106142a7f2cf5f13ff0ed1fe3e6'
+          test "$(git rev-parse "$SOURCE:app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt")" = '917a106648d5b0fe9b3ba3611373ee8511a3d10c'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt)" = '917a106648d5b0fe9b3ba3611373ee8511a3d10c'
+          printf '%s\n' 'de3ba9eb34dff463de3c20104c5f8e0d2c37fd45cd2f7f4fcc230e19369e771c  app/src/test/java/ru/dikora/app/ui/screens/DalveterHubV2PresentationUiTest.kt' | sha256sum --check
+          printf '%s\n' '92c3367fb410f93c68510209f64c80b43ad56b4c617b623a5b571e1c69fec5cd  app/src/main/assets/images/dalveter/season_spring.webp' '8f6d8c23ed07e8854439c92b2ece6dafe357149ee7d7812ec7c5264c9b37b42f  app/src/main/assets/images/dalveter/season_summer.webp' 'b85e678a2e7f3e1bd1cbcfbd82711ff15e5cc09588759139dbe611b853cff8b4  app/src/main/assets/images/dalveter/season_autumn.webp' | sha256sum --check
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '%s\n' '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar' '658a02e1b10f5ef0e7fd2e8bd448eb071dd6a60e05e5bc457e16dedb8b5e71c5  gradle/verify-no-packaging.init.gradle' '7e950549af35ec53b15ab37f27ac51e8bf641e08c0c736a0e6d2640c9e83cff9  gradle/arena-tests.init.gradle' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-ui-v2-hubs-enrichment-red" >> "$GITHUB_ENV"
+          echo 'HUB_V2_ENRICHMENT_RED_SCOPE_OK exact expanded source, six new test methods and workflow'
+      - name: Run exact six Hubs V2 decoration checks without native AI or packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          test -z "${DALVETER_PREVIEW_DIR:-}"
+          cat > "$RUNNER_TEMP/hubs-test-output.gradle" <<'GROOVY'
+          import org.gradle.api.tasks.testing.Test
+          gradle.beforeProject { p ->
+              if (p.path == ':app') {
+                  p.tasks.withType(Test).configureEach { t ->
+                      if (t.name == 'testDebugUnitTest') {
+                          t.reports.junitXml.outputPerTestCase = true
+                      }
+                  }
+              }
+          }
+          GROOVY
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Pkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+            -I "$RUNNER_TEMP/hubs-test-output.gradle"
+            :app:testDebugUnitTest
+            --tests 'ru.dikora.app.ui.screens.DalveterHubV2PresentationUiTest.outingV2HeaderUsesApprovedDecorativeImageAndSeparateMotif'
+            --tests 'ru.dikora.app.ui.screens.DalveterHubV2PresentationUiTest.toolsV2HeaderUsesApprovedDecorativeImageAndSeparateMotif'
+            --tests 'ru.dikora.app.ui.screens.DalveterHubV2PresentationUiTest.moreV2HeaderUsesApprovedDecorativeImageAndSeparateMotif'
+            --tests 'ru.dikora.app.ui.screens.DalveterHubV2PresentationUiTest.legacyPaletteDoesNotGainV2Decoration'
+            --tests 'ru.dikora.app.ui.screens.DalveterHubV2PresentationUiTest.noGlassV2DoesNotGainDecorativeArt'
+            --tests 'ru.dikora.app.ui.screens.DalveterHubV2PresentationUiTest.largeFontStillUsesFullWidthHeadingWithoutDecoration')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/hubs-dry.txt" 2>&1 || { echo HUB_DRY_RUN_FAILED; exit 1; }
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/hubs-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/hubs-dry.txt"; then exit 1; fi
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/hubs-test.log" 2>&1 || rc=$?
+          echo "HUB_V2_ENRICHMENT_RED_GRADLE_RC=$rc"
+          test "$rc" -eq 1
+
+      - name: Require exact missing native decoration RED and three real controls
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PYCODE'
+          import re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          cls='ru.dikora.app.ui.screens.DalveterHubV2PresentationUiTest'
+          expected={
+              (cls,'outingV2HeaderUsesApprovedDecorativeImageAndSeparateMotif'):('outing',1),
+              (cls,'toolsV2HeaderUsesApprovedDecorativeImageAndSeparateMotif'):('tools',1),
+              (cls,'moreV2HeaderUsesApprovedDecorativeImageAndSeparateMotif'):('more',1),
+              (cls,'legacyPaletteDoesNotGainV2Decoration'):('tools',0),
+              (cls,'noGlassV2DoesNotGainDecorativeArt'):('more',0),
+              (cls,'largeFontStillUsesFullWidthHeadingWithoutDecoration'):('outing',0),
+          }
+          def reject(reason,key=None,tc=None):
+              print('HUB_V2_ENRICHMENT_RED_REJECT',reason)
+              if key in expected:
+                  print('HUB_V2_TEST',key[1])
+                  if tc is not None:
+                      failed=tc.find('failure')
+                      if failed is None: failed=tc.find('error')
+                      if failed is not None:
+                          typ=failed.get('type','')
+                          print('HUB_V2_FAILURE_TYPE',typ if typ in {'java.lang.AssertionError','java.lang.IllegalStateException','androidx.compose.ui.test.ComposeTimeoutException'} else 'other')
+                          frame=re.search(r'\bat '+re.escape(key[0]+'.'+key[1])+r'\(DalveterHubV2PresentationUiTest\.kt:(\d{1,4})\)',failed.text or '')
+                          if frame: print('HUB_V2_SOURCE_FRAME',f'DalveterHubV2PresentationUiTest.kt:{int(frame.group(1))}')
+              raise SystemExit(1)
+          seen=set();red=set();green=set()
+          for f in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              if not f.is_file() or f.is_symlink() or f.stat().st_size>4_000_000: reject('invalid_xml_file')
+              try: root=ET.parse(f).getroot()
+              except (ET.ParseError,OSError): reject('invalid_xml')
+              for tc in root.iter('testcase'):
+                  key=(tc.get('classname'),tc.get('name'))
+                  if key not in expected or key in seen: reject('unexpected_or_duplicate_test',key,tc)
+                  seen.add(key);case,art=expected[key]
+                  if tc.find('skipped') is not None or tc.find('error') is not None: reject('skip_or_error',key,tc)
+                  rows=[line for out in tc.findall('system-out') for line in (out.text or '').splitlines()]
+                  if rows.count(f'HUB_V2_PRESENTATION_CONTROLS_OK case={case} expectedArt={art}')!=1:
+                      reject('missing_actual_controls_witness',key,tc)
+                  passed=f'HUB_V2_PRESENTATION_PASS case={case} expectedArt={art}'
+                  failures=tc.findall('failure')
+                  if art:
+                      if len(failures)!=1 or failures[0].get('type')!='java.lang.AssertionError' or passed in rows:
+                          reject('wrong_art_red_status',key,tc)
+                      marker=r'^(?:java\.lang\.AssertionError: )?HUB_V2_ART_MISSING case='+case+r' actual=0 expected:<1> but was:<0>$'
+                      if not re.fullmatch(marker,failures[0].get('message','').strip()): reject('wrong_or_missing_exact_art_absence',key,tc)
+                      red.add(key);print('HUB_V2_ART_ABSENCE_CONFIRMED case='+case+' actual=0 expected=1')
+                  else:
+                      if failures or rows.count(passed)!=1: reject('control_did_not_pass',key,tc)
+                      green.add(key);print('HUB_V2_CONTROL_PASS method='+key[1])
+          if seen!=set(expected) or len(red)!=3 or len(green)!=3: reject('missing_exact_cases')
+          print('HUB_V2_ENRICHMENT_RED_TESTS executed=6 failed=3 passed=3 skipped=0; actual missing decoration only, three unaffected controls; no packaging')
+          PYCODE
