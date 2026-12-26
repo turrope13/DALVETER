@@ -1,0 +1,174 @@
+name: DALVETER UI AI V2 greeting compile fixture RED recheck
+on:
+  push:
+    branches: ['integration/petro-ui-ai-v2-greeting-red-20261226']
+    paths: ['.github/workflows/petro-ui-ai-v2-greeting-fixture-red.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-ui-ai-v2-greeting-fixture-red
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-ui-ai-v2-greeting-red-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '2ece90a32414d299cd833d4aa71d219151622b4a' &&
+      'approved' == 'approved' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[ui-ai-v2-greeting-fixture-red]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: 2ece90a32414d299cd833d4aa71d219151622b4a
+      SOURCE_TREE: 64f21ef186331259d573450fad96f7f768e12b59
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify reviewed parent, test-only scope and toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-only "$SOURCE" HEAD | sort)" = "$(printf '%s\n' '.github/workflows/petro-ui-ai-v2-greeting-fixture-red.yml' 'app/src/test/java/ru/dikora/app/ui/DalveterAiInitialPremiumCaptureTest.kt')"
+          test "$(git diff --diff-filter=A --name-only "$SOURCE" HEAD)" = '.github/workflows/petro-ui-ai-v2-greeting-fixture-red.yml'
+          test "$(git diff --diff-filter=M --name-only "$SOURCE" HEAD)" = 'app/src/test/java/ru/dikora/app/ui/DalveterAiInitialPremiumCaptureTest.kt'
+          test "$(git rev-parse "$SOURCE:app/src/test/java/ru/dikora/app/ui/DalveterAiInitialPremiumCaptureTest.kt")" = 'd6423fde8c271ba948875f0dee277dcbf2acb00f'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/DalveterAiInitialPremiumCaptureTest.kt)" = '09e780b918b395bc0eae4b0c930eee9ec7378f81'
+          test "$(git rev-parse "$SOURCE":.github/workflows/petro-ui-ai-v2-greeting-red.yml)" = '27ac3b2f2b47d994913ec35bd969a33107bd015a'
+          for ref in "$SOURCE" HEAD; do
+            test "$(git rev-parse "$ref:app/src/main/java/ru/dikora/app/ui/screens/AiAssistantScreen.kt")" = '050c2c3a0e604c861644c136859f3d592664740a'
+          done
+          test -z "$(git status --porcelain)"
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-ui-ai-v2-greeting-red" >> "$GITHUB_ENV"
+          echo 'UI_AI_V2_GREETING_RED_SCOPE_OK exact reviewed parent, production unchanged, exact one-import fixture repair and workflow only'
+      - name: Run exact AI V2 greeting regressions, no native or packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          test -z "${DALVETER_PREVIEW_DIR:-}"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+            :app:testDebugUnitTest
+            --tests 'ru.dikora.app.ui.DalveterAiInitialPremiumCaptureTest.v2GreetingUsesNativePanelAndMotifWithoutAnyChatOrProviderChange'
+            --tests 'ru.dikora.app.ui.DalveterAiInitialPremiumCaptureTest.enlargedV2GreetingKeepsCompleteTextAndDisabledSendWithoutDecoration'
+            --tests 'ru.dikora.app.ui.AiPrivacyStatusCardUiTest.normalWidthShowsFullDisabledStatusAndIndependentActions'
+            --tests 'ru.dikora.app.ui.AiPrivacyStatusCardUiTest.compactLargeTextShowsFullDisabledStatusAndIndependentActions'
+            --tests 'ru.dikora.app.ui.AiPrivacyStatusCardUiTest.compactLargeTextShowsAllEnabledModulesAndIndependentActions'
+            --tests 'ru.dikora.app.ui.AiAssistantDraftUiTest.offlineGuidePreservesDraftAndCreatesNoHistory'
+            --tests 'ru.dikora.app.ui.AiAssistantDraftUiTest.consentTogglesExposeTheirNamesAndStillRequireSave'
+            --tests 'ru.dikora.app.ui.AiAssistantDraftUiTest.staleModuleEditDoesNotRestoreAnotherModuleJustRevoked')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/reconcile-dry.txt" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/reconcile-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*)[[:space:]]' "$RUNNER_TEMP/reconcile-dry.txt"; then exit 1; fi
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/reconcile-test.log" 2>&1 || rc=$?
+          echo "UI_AI_V2_GREETING_RED_GRADLE_RC=$rc"
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/ai-v2-greeting-red-rc"
+          test "$rc" -eq 1
+      - name: Require exact missing greeting panel assertion after normal original controls and large-font PASS
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          test -z "${DALVETER_PREVIEW_DIR:-}"
+          python3 - <<'PYCODE'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          normal=('ru.dikora.app.ui.DalveterAiInitialPremiumCaptureTest', 'v2GreetingUsesNativePanelAndMotifWithoutAnyChatOrProviderChange')
+          large=('ru.dikora.app.ui.DalveterAiInitialPremiumCaptureTest', 'enlargedV2GreetingKeepsCompleteTextAndDisabledSendWithoutDecoration')
+          expected={('ru.dikora.app.ui.DalveterAiInitialPremiumCaptureTest', 'v2GreetingUsesNativePanelAndMotifWithoutAnyChatOrProviderChange'), ('ru.dikora.app.ui.AiAssistantDraftUiTest', 'offlineGuidePreservesDraftAndCreatesNoHistory'), ('ru.dikora.app.ui.DalveterAiInitialPremiumCaptureTest', 'enlargedV2GreetingKeepsCompleteTextAndDisabledSendWithoutDecoration'), ('ru.dikora.app.ui.AiPrivacyStatusCardUiTest', 'normalWidthShowsFullDisabledStatusAndIndependentActions'), ('ru.dikora.app.ui.AiPrivacyStatusCardUiTest', 'compactLargeTextShowsFullDisabledStatusAndIndependentActions'), ('ru.dikora.app.ui.AiAssistantDraftUiTest', 'consentTogglesExposeTheirNamesAndStillRequireSave'), ('ru.dikora.app.ui.AiPrivacyStatusCardUiTest', 'compactLargeTextShowsAllEnabledModulesAndIndependentActions'), ('ru.dikora.app.ui.AiAssistantDraftUiTest', 'staleModuleEditDoesNotRestoreAnotherModuleJustRevoked')}
+          log=Path(os.environ["RUNNER_TEMP"])/"reconcile-test.log"
+          allowed_files={'DalveterAiInitialPremiumCaptureTest.kt','AiPrivacyStatusCardUiTest.kt','AiAssistantDraftUiTest.kt','AiAssistantScreen.kt','DalveterV2Presentation.kt'}
+          compile_labels={
+              'unresolved reference':'unresolved_reference','cannot access':'access',
+              'type mismatch':'type_mismatch','argument type mismatch':'type_mismatch','no value passed':'missing_argument',
+              'cannot find a parameter':'named_argument','too many arguments':'extra_argument',
+              'overload resolution ambiguity':'overload_ambiguity','conflicting overloads':'overload_conflict',
+              'cannot infer':'type_inference','not enough information':'type_inference','expecting':'syntax',
+              'unexpected tokens':'syntax','composable invocations':'compose_context','suspend function':'coroutine_context',
+              'smart cast':'smart_cast','must be initialized':'initialization','invisible reference':'access',
+              'redeclaration':'redeclaration','no such method':'linkage',
+          }
+          if log.is_file() and not log.is_symlink() and log.stat().st_size<=16_000_000:
+              text=log.read_text(errors='replace')
+              failed_tasks=set(re.findall(r'(?m)^> Task (:app:(?:compileDebugKotlin|compileDebugUnitTestKotlin|testDebugUnitTest|compileDebugJavaWithJavac|compileDebugUnitTestJavaWithJavac)) FAILED\s*$',text))
+              for t in sorted(failed_tasks):print('AI_V2_SAFE_GRADLE_TASK',t)
+              # Only fixed basenames and bounded line/column numbers, never file paths/error strings.
+              diagnostics=[]
+              for line in text.splitlines():
+                  if not line.startswith(('e: ','error: ')):continue
+                  m=re.search(r'([A-Za-z0-9_]+\.kt):(\d{1,5})(?::(\d{1,5}))?',line)
+                  if not m:m=re.search(r'([A-Za-z0-9_]+\.kt):\s*\((\d{1,5}),\s*(\d{1,5})\)',line)
+                  if not m:continue
+                  labels=sorted({v for k,v in compile_labels.items() if k in line.lower()})
+                  f,l,c=m.groups()
+                  diagnostics.append((f if f in allowed_files else 'other',int(l),int(c or 0),','.join(labels) if labels else 'unclassified'))
+              for f,l,c,labels in sorted(set(diagnostics))[:30]:
+                  print('AI_V2_SAFE_COMPILE',f,l,c,labels)
+              generic={'outofmemoryerror':'oom','java heap space':'oom','daemon disappeared':'daemon',
+                       'could not resolve':'dependency_resolution','could not download':'dependency_download',
+                       'connection timed out':'network_timeout','read timed out':'network_timeout',
+                       'no space left on device':'disk','sdk location not found':'sdk','no tests found':'selector'}
+              for marker,label in generic.items():
+                  if marker in text.lower():print('AI_V2_SAFE_GRADLE_CATEGORY',label)
+          else:print('AI_V2_SAFE_GRADLE_LOG unavailable_or_oversized')
+          seen=set(); failures={}; skips=0; output=[]
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          for p in files:
+              assert p.stat().st_size<=4_000_000
+              tree=ET.parse(p).getroot()
+              for c in tree.iter('testcase'):
+                  key=(c.get('classname'),c.get('name'))
+                  assert key in expected and key not in seen,'unexpected or duplicate test'
+                  seen.add(key)
+                  assert not c.findall('error'),'explicit error is not expected assertion'
+                  fs=c.findall('failure')
+                  assert len(fs)<=1,'secondary failure'
+                  if fs:
+                      f=fs[0]
+                      assert 'Suppressed:' not in (f.text or '') and 'Suppressed:' not in f.get('message',''),'suppressed failure'
+                      failures[key]=(f.get('type',''),f.get('message',''))
+                  if c.find('skipped') is not None: skips+=1
+              for node in tree.iter('system-out'): output.extend(line.strip() for line in (node.text or '').splitlines())
+          cases={case:output.count('AI_V2_GREETING_CONTROL_OK case='+case) for case in ('normal','large')}
+          assert (Path(os.environ['RUNNER_TEMP'])/'ai-v2-greeting-red-rc').read_text().strip()=='1','unexpected Gradle exit'
+          print(f'UI_AI_V2_GREETING_RED_TESTS executed={len(seen)} failed={len(failures)} skipped={skips} controls={sum(n==1 for n in cases.values())}',flush=True)
+          for key in sorted(expected-seen): print("AI_V2_SAFE_MISSING",key[1])
+          assert len(files)==3 and seen==expected and skips==0 and set(failures)=={normal} and cases=={'normal':1,'large':1},'not exact original controls plus one missing decoration'
+          typ,msg=failures[normal]
+          assert typ=='java.lang.AssertionError' and len(msg)<=400
+          msg=msg.removeprefix('java.lang.AssertionError: ')
+          assert re.fullmatch(r'AI_V2_GREETING_PANEL_REQUIRED expected:<1> but was:<0>',msg),'not actual missing V2 panel after controls'
+          print('UI_AI_V2_GREETING_CONTROL_PASS case=normal')
+          print('UI_AI_V2_GREETING_ABSENT case=normal marker=AI_V2_GREETING_PANEL_REQUIRED count=0')
+          print('UI_AI_V2_GREETING_CONTROL_PASS case=large')
+          print('UI_AI_V2_GREETING_PRIOR_PRIVACY_PASS 6/6')
+          print('UI_AI_V2_GREETING_RED_CONFIRMED real normal original controls plus missing V2 panel; large-font control PASS')
+          PYCODE
