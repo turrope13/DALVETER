@@ -1,0 +1,271 @@
+name: DALVETER UI Fuel Power passive V2 decoration GREEN
+on:
+  push:
+    branches: ['integration/petro-ui-field-results-v2-enrichment-20261226']
+    paths: ['.github/workflows/petro-ui-field-results-v2-enrichment-green.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-ui-field-results-v2-enrichment-green
+  cancel-in-progress: false
+jobs:
+  verify:
+    # DISABLED: requires actual exact RED and independent final review.
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-ui-field-results-v2-enrichment-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '4b637e2410ee90e3ea1bead7237c359c0ea919f0' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[ui-field-results-v2-enrichment-green]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: 4b637e2410ee90e3ea1bead7237c359c0ea919f0
+      SOURCE_TREE: 04fb9574dff0ab546827f2cab0f17647ad00832f
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact RED parent and only Fuel Power rendering change
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD | LC_ALL=C sort)" = "$(printf 'A\t%s\nM\t%s\n' '.github/workflows/petro-ui-field-results-v2-enrichment-green.yml' 'app/src/main/java/ru/dikora/app/ui/screens/FieldCalculatorsPanel.kt')"
+          test "$(git rev-parse "$SOURCE:app/src/main/java/ru/dikora/app/ui/screens/FieldCalculatorsPanel.kt")" = '3b7702caf9265b691154fafa6f7859d48105f064'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/FieldCalculatorsPanel.kt)" = '34632e072968ed3592fe3e1255a55bf5f496235e'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/FieldCalculatorV2PassiveResultsUiTest.kt)" = '35ed3dd11040a4635dd2c861e2a800c556d4703e'
+          test "$(git rev-parse HEAD:.github/workflows/petro-ui-field-results-v2-enrichment-red.yml)" = 'cfc2ced5419b237b87a6df58baaeffc5b42a927c'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DalveterV2Presentation.kt)" = '3165257ba81548840a91f63362500e9aebfa1f7e'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/core/FieldCalculations.kt)" = '80ca1f9c498e6e28541289a22b711000485205ff'
+          printf '%s\n' '9e633d01c5d3c4f777be0be6cb904889054fdb2d6deda831ad4918cda225210e  app/src/main/java/ru/dikora/app/ui/screens/FieldCalculatorsPanel.kt' '96908853a969b9cd0231404c87f8747ea5cc9204f118dfe786b1a14f87bd6d42  app/src/test/java/ru/dikora/app/ui/screens/FieldCalculatorV2PassiveResultsUiTest.kt' | sha256sum --check
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/FieldCalculatorsPremiumUiTest.kt)" = 'd0985bdf885e63426f37b39a4f11b5f4f8162300'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/FieldCalculatorsPanelUiTest.kt)" = '0330e8efb4ac8409a6039d74e8c0709b12a96834'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/FieldCalculatorReturnUiTest.kt)" = 'a7c139214c954c68e2ec5aeb1543ac677fcf7fbe'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/FieldSuppliesStockInputUiTest.kt)" = '92367c22389d846a980dbba3bd62928d878c25ba'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/FieldBudgetPasteUiTest.kt)" = '83fadc786438489e7d0d0645f604a0fce227a18c'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/FieldCoordinateConverterUiTest.kt)" = '4c6aed966654b4c2b0490c09d1890053c6fc937c'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/FieldPlusCodePanelUiTest.kt)" = '1ef803492cdbe24198a19c0c08c137b0cf64ad66'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/core/FieldCalculationsTest.kt)" = 'ced4d0fc00576c769e8aa71c9c75bd543319ce3f'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/theme/DalveterV2PresentationTest.kt)" = '18d430c32d223d5ca4d2e45e70a2fc6d40a52ebf'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/theme/DalveterV2PresentationUiTest.kt)" = 'a855259d387805d68fd1697ad78c585c7db7e3af'
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '%s\n' '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar' '658a02e1b10f5ef0e7fd2e8bd448eb071dd6a60e05e5bc457e16dedb8b5e71c5  gradle/verify-no-packaging.init.gradle' '7e950549af35ec53b15ab37f27ac51e8bf641e08c0c736a0e6d2640c9e83cff9  gradle/arena-tests.init.gradle' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-ui-field-results-v2-enrichment-green" >> "$GITHUB_ENV"
+          echo 'FIELD_V2_GREEN_SCOPE_OK exact RED, unchanged assertions, retained shared source and tests'
+      - name: Require exact approved RED and shared helper CI metadata
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYCODE'
+          import json,os,urllib.request
+          receipts=[
+              (51956079980,160638612162,'4b637e2410ee90e3ea1bead7237c359c0ea919f0',
+               'integration/petro-ui-field-results-v2-enrichment-20261226','.github/workflows/petro-ui-field-results-v2-enrichment-red.yml',
+               ('Verify exact expanded parent, unchanged production and test-only scope','Run exact nine Fuel Power V2 passive result checks without native AI or packages',
+                'Diagnose all nine exact tests and reject any unproven control')),
+              (51950324388,160620555125,'77cc82c4457dbf3b581f3a1b0d1801d8085e6502',
+               'integration/petro-v2-presentation-20261226','.github/workflows/petro-v2-presentation-verify.yml',
+               ('Verify exact new helper and test scope and existing wrapper','Run exact three shared primitive tests without native AI or packaging',
+                'Require only exact three new primitive tests pass')),
+          ]
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+          opener=urllib.request.build_opener(NoRedirect())
+          def get(path):
+              # Exact fixed public-repo metadata endpoints only. No redirect may
+              # forward the short-lived read-only Authorization header.
+              import re
+              assert re.fullmatch(r'[0-9]+(?:/jobs\?filter=latest&per_page=100)?',path)
+              url='https://api.github.com/repos/turrope13/DALVETER/actions/runs/'+path
+              req=urllib.request.Request(url,
+                  headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with opener.open(req,timeout=30) as resp:
+                  assert resp.geturl()==url and resp.status==200
+                  data=resp.read(2_000_001)
+                  assert len(data)<=2_000_000
+                  return json.loads(data)
+          for run,job,head,branch,path,steps in receipts:
+              r=get(str(run));j=get(str(run)+'/jobs?filter=latest&per_page=100')
+              assert r['id']==run and r['head_sha']==head and r['head_branch']==branch and r['path'].split('@',1)[0]==path
+              assert r['status']=='completed' and r['conclusion']=='success' and r['run_attempt']==1
+              assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['event']=='push'
+              assert r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+              assert j['total_count']==1 and len(j['jobs'])==1
+              actual=j['jobs'][0]
+              assert actual['id']==job and actual['run_id']==run and actual['head_sha']==head and actual['name']=='verify'
+              assert actual['status']=='completed' and actual['conclusion']=='success'
+              seen={s['name']:(s['status'],s['conclusion']) for s in actual['steps']}
+              for step in ('Checkout exact SHA without retained credentials',)+steps:
+                  assert seen.get(step)==('completed','success')
+              print('FIELD_V2_PRIOR_RECEIPT_OK',run,job)
+          PYCODE
+      - name: Run exact 34 Fuel Power decoration and retained calculator regressions without native AI or packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          test -z "${DALVETER_PREVIEW_DIR:-}"
+          cat > "$RUNNER_TEMP/field-test-output.gradle" <<'GROOVY'
+          import org.gradle.api.tasks.testing.Test
+          gradle.beforeProject { p ->
+              if (p.path == ':app') {
+                  p.tasks.withType(Test).configureEach { t ->
+                      if (t.name == 'testDebugUnitTest') {
+                          t.reports.junitXml.outputPerTestCase = true
+                      }
+                  }
+              }
+          }
+          GROOVY
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Pkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+            -I "$RUNNER_TEMP/field-test-output.gradle"
+            :app:testDebugUnitTest
+            --tests 'ru.dikora.app.ui.screens.FieldCalculatorV2PassiveResultsUiTest.taigaDarkFuelShowsPassiveComputedResult'
+            --tests 'ru.dikora.app.ui.screens.FieldCalculatorV2PassiveResultsUiTest.taigaDarkPowerShowsPassiveComputedResult'
+            --tests 'ru.dikora.app.ui.screens.FieldCalculatorV2PassiveResultsUiTest.marbleLightFuelShowsPassiveComputedResult'
+            --tests 'ru.dikora.app.ui.screens.FieldCalculatorV2PassiveResultsUiTest.marbleLightPowerShowsPassiveComputedResult'
+            --tests 'ru.dikora.app.ui.screens.FieldCalculatorV2PassiveResultsUiTest.legacyFuelAndPowerRemainPlain'
+            --tests 'ru.dikora.app.ui.screens.FieldCalculatorV2PassiveResultsUiTest.offFuelAndPowerRemainPlain'
+            --tests 'ru.dikora.app.ui.screens.FieldCalculatorV2PassiveResultsUiTest.zeroFuelAndPowerRemainPlain'
+            --tests 'ru.dikora.app.ui.screens.FieldCalculatorV2PassiveResultsUiTest.enlargedFuelAndPowerRemainPlain'
+            --tests 'ru.dikora.app.ui.screens.FieldCalculatorV2PassiveResultsUiTest.landscapeFuelAndPowerRemainPlain'
+            --tests 'ru.dikora.app.ui.screens.FieldCalculatorsPremiumUiTest.pearlCompactAllHeadersAndLocalInputRetention'
+            --tests 'ru.dikora.app.ui.screens.FieldCalculatorsPremiumUiTest.natureCompactAllHeadersAndLocalInputRetention'
+            --tests 'ru.dikora.app.ui.screens.FieldCalculatorsPanelUiTest.retainsInputWhenSwitchingTools'
+            --tests 'ru.dikora.app.ui.screens.FieldCalculatorReturnUiTest.footerReturnsToFuelHeaderAndDoesNotLoseDraftAtDoubleFontSize'
+            --tests 'ru.dikora.app.ui.screens.FieldSuppliesStockInputUiTest.pastedStockCannotBecomeValidByDroppingItsSuffix'
+            --tests 'ru.dikora.app.ui.screens.FieldSuppliesStockInputUiTest.malformedStockIdentifiesTheFieldRatherThanPresentingComparison'
+            --tests 'ru.dikora.app.ui.screens.FieldSuppliesStockInputUiTest.blankAndExplicitZeroAreNotInterchangeable'
+            --tests 'ru.dikora.app.ui.screens.FieldBudgetPasteUiTest.invalidSuffixAndOversizedPasteDoNotLeaveAValidBudgetTotal'
+            --tests 'ru.dikora.app.ui.screens.FieldBudgetPasteUiTest.validCommaAmountsAndOptionalBlankCategoriesKeepTheirMeaning'
+            --tests 'ru.dikora.app.ui.screens.FieldCoordinateConverterUiTest.differentiatesIncompleteMalformedAndOutOfRangeInsteadOfShowingStaleResult'
+            --tests 'ru.dikora.app.ui.screens.FieldCoordinateConverterUiTest.pastedPrecisionCannotTurnOutOfRangeCoordinatesIntoBoundaries'
+            --tests 'ru.dikora.app.ui.screens.FieldCoordinateConverterUiTest.pasteBeyondTheParserBudgetIsStillInvalid'
+            --tests 'ru.dikora.app.ui.screens.FieldCoordinateConverterUiTest.signedCommaDecimalsSurviveSwitchingToolsAndKeepExistingCopyFormat'
+            --tests 'ru.dikora.app.ui.screens.FieldPlusCodePanelUiTest.correctsTheAffectedInputAndRejectsAnOverlongPasteAtTwoHundredPercent'
+            --tests 'ru.dikora.app.data.core.FieldCalculationsTest.travelIncludesBreaksAndRoundsUp'
+            --tests 'ru.dikora.app.data.core.FieldCalculationsTest.invalidSpeedAndNegativeInputsAreRejected'
+            --tests 'ru.dikora.app.data.core.FieldCalculationsTest.paperMapScaleUsesCentimetersAndMeters'
+            --tests 'ru.dikora.app.data.core.FieldCalculationsTest.decimalCommaAcceptedButExponentRejected'
+            --tests 'ru.dikora.app.data.core.FieldCalculationsTest.fuelRoundsOnlyAfterReserveIsApplied'
+            --tests 'ru.dikora.app.data.core.FieldCalculationsTest.powerDoesNotRoundRuntimeUp'
+            --tests 'ru.dikora.app.data.core.FieldCalculationsTest.routeBudgetCombinesDistanceTimeAndFuel'
+            --tests 'ru.dikora.app.data.core.FieldCalculationsTest.unknownRouteAndInvalidMultiplierRejectCalculation'
+            --tests 'ru.dikora.app.ui.theme.DalveterV2PresentationTest.exactSevenMotifsAreDistinctAndLegacyMapDefaultIsNeverOptedIn'
+            --tests 'ru.dikora.app.ui.theme.DalveterV2PresentationTest.allV2DecorationsRespectOpaqueTextContrastIntensityAndMotionChoices'
+            --tests 'ru.dikora.app.ui.theme.DalveterV2PresentationUiTest.nativeOrnamentChangesOnlyDecorativePixelsAndPreservesTouchAndOffFallback')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/field-dry.txt" 2>&1 || { echo FIELD_DRY_RUN_FAILED; exit 1; }
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/field-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/field-dry.txt"; then exit 1; fi
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/field-test.log" 2>&1 || rc=$?
+          echo "FIELD_V2_GREEN_GRADLE_RC=$rc"
+          test "$rc" -eq 0
+
+
+      - name: Require exact 34 passing tests and native result motif/control proof, no screenshot export
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PYCODE'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          cls='ru.dikora.app.ui.screens.FieldCalculatorV2PassiveResultsUiTest'
+          expected_art={
+              (cls,'taigaDarkFuelShowsPassiveComputedResult'):('fuel',1),
+              (cls,'taigaDarkPowerShowsPassiveComputedResult'):('power',1),
+              (cls,'marbleLightFuelShowsPassiveComputedResult'):('fuel',1),
+              (cls,'marbleLightPowerShowsPassiveComputedResult'):('power',1),
+              (cls,'legacyFuelAndPowerRemainPlain'):('both',0),
+              (cls,'offFuelAndPowerRemainPlain'):('both',0),
+              (cls,'zeroFuelAndPowerRemainPlain'):('both',0),
+              (cls,'enlargedFuelAndPowerRemainPlain'):('both',0),
+              (cls,'landscapeFuelAndPowerRemainPlain'):('both',0),
+          }
+          expected_regression={
+              ('ru.dikora.app.ui.screens.FieldCalculatorsPremiumUiTest','pearlCompactAllHeadersAndLocalInputRetention'),
+              ('ru.dikora.app.ui.screens.FieldCalculatorsPremiumUiTest','natureCompactAllHeadersAndLocalInputRetention'),
+              ('ru.dikora.app.ui.screens.FieldCalculatorsPanelUiTest','retainsInputWhenSwitchingTools'),
+              ('ru.dikora.app.ui.screens.FieldCalculatorReturnUiTest','footerReturnsToFuelHeaderAndDoesNotLoseDraftAtDoubleFontSize'),
+              ('ru.dikora.app.ui.screens.FieldSuppliesStockInputUiTest','pastedStockCannotBecomeValidByDroppingItsSuffix'),
+              ('ru.dikora.app.ui.screens.FieldSuppliesStockInputUiTest','malformedStockIdentifiesTheFieldRatherThanPresentingComparison'),
+              ('ru.dikora.app.ui.screens.FieldSuppliesStockInputUiTest','blankAndExplicitZeroAreNotInterchangeable'),
+              ('ru.dikora.app.ui.screens.FieldBudgetPasteUiTest','invalidSuffixAndOversizedPasteDoNotLeaveAValidBudgetTotal'),
+              ('ru.dikora.app.ui.screens.FieldBudgetPasteUiTest','validCommaAmountsAndOptionalBlankCategoriesKeepTheirMeaning'),
+              ('ru.dikora.app.ui.screens.FieldCoordinateConverterUiTest','differentiatesIncompleteMalformedAndOutOfRangeInsteadOfShowingStaleResult'),
+              ('ru.dikora.app.ui.screens.FieldCoordinateConverterUiTest','pastedPrecisionCannotTurnOutOfRangeCoordinatesIntoBoundaries'),
+              ('ru.dikora.app.ui.screens.FieldCoordinateConverterUiTest','pasteBeyondTheParserBudgetIsStillInvalid'),
+              ('ru.dikora.app.ui.screens.FieldCoordinateConverterUiTest','signedCommaDecimalsSurviveSwitchingToolsAndKeepExistingCopyFormat'),
+              ('ru.dikora.app.ui.screens.FieldPlusCodePanelUiTest','correctsTheAffectedInputAndRejectsAnOverlongPasteAtTwoHundredPercent'),
+              ('ru.dikora.app.data.core.FieldCalculationsTest','travelIncludesBreaksAndRoundsUp'),
+              ('ru.dikora.app.data.core.FieldCalculationsTest','invalidSpeedAndNegativeInputsAreRejected'),
+              ('ru.dikora.app.data.core.FieldCalculationsTest','paperMapScaleUsesCentimetersAndMeters'),
+              ('ru.dikora.app.data.core.FieldCalculationsTest','decimalCommaAcceptedButExponentRejected'),
+              ('ru.dikora.app.data.core.FieldCalculationsTest','fuelRoundsOnlyAfterReserveIsApplied'),
+              ('ru.dikora.app.data.core.FieldCalculationsTest','powerDoesNotRoundRuntimeUp'),
+              ('ru.dikora.app.data.core.FieldCalculationsTest','routeBudgetCombinesDistanceTimeAndFuel'),
+              ('ru.dikora.app.data.core.FieldCalculationsTest','unknownRouteAndInvalidMultiplierRejectCalculation'),
+              ('ru.dikora.app.ui.theme.DalveterV2PresentationTest','exactSevenMotifsAreDistinctAndLegacyMapDefaultIsNeverOptedIn'),
+              ('ru.dikora.app.ui.theme.DalveterV2PresentationTest','allV2DecorationsRespectOpaqueTextContrastIntensityAndMotionChoices'),
+              ('ru.dikora.app.ui.theme.DalveterV2PresentationUiTest','nativeOrnamentChangesOnlyDecorativePixelsAndPreservesTouchAndOffFallback'),
+          }
+          expected=set(expected_art)|expected_regression
+          def reject(reason):
+              print('FIELD_V2_GREEN_REJECT',reason)
+              raise SystemExit(1)
+          seen=set()
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          if len(files)!=11: reject('unexpected_suite_count')
+          for f in files:
+              if not f.is_file() or f.is_symlink() or f.stat().st_size>4_000_000: reject('invalid_xml_file')
+              try: root=ET.parse(f).getroot()
+              except (ET.ParseError,OSError): reject('invalid_xml')
+              cases=list(root.iter('testcase'))
+              if len(cases)>34: reject('unexpected_case_count')
+              for tc in cases:
+                  key=(tc.get('classname'),tc.get('name'))
+                  if key not in expected or key in seen: reject('unexpected_or_duplicate_test')
+                  seen.add(key)
+                  if any(tc.find(tag) is not None for tag in ('error','failure','skipped')): reject('non_passing_case_'+key[1])
+                  rows=[line for out in tc.findall('system-out') for line in (out.text or '').splitlines()]
+                  if key in expected_art:
+                      case,art=expected_art[key]
+                      if rows.count(f'FIELD_V2_CONTROLS_OK scope={case} expected={art}')!=1 or rows.count(f'FIELD_V2_PASS scope={case} expected={art}')!=1:
+                          reject('missing_actual_witness_'+key[1])
+                      if rows.count('FIELD_V2_MOTIF_PIXELS_OK')!=art: reject('missing_or_spurious_native_motif_pixels_'+key[1])
+                      print('FIELD_V2_GREEN_PASS method='+key[1]+' pixels='+str(art))
+                  else:
+                      print('FIELD_V2_RETAINED_PASS method='+key[1])
+          if seen!=expected or len(seen)!=34: reject('missing_exact_cases')
+          print('FIELD_V2_GREEN_TESTS executed=34 passed=34 failed=0 skipped=0; 9 feature/control, 14 retained UI, 8 exact math, 3 shared motif; no packaging or exports')
+          PYCODE

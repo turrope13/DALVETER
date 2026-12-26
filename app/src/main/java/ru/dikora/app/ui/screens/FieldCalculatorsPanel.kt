@@ -21,6 +21,13 @@ import androidx.compose.ui.semantics.stateDescription
 import ru.dikora.app.R
 import ru.dikora.app.ui.theme.DalveterAssetIcon
 import ru.dikora.app.ui.theme.DikoraTokens
+import ru.dikora.app.ui.theme.DalveterV2DecorativeMotif
+import ru.dikora.app.ui.theme.dalveterV2PanelChrome
+import ru.dikora.app.ui.theme.resolveDalveterV2Presentation
+import ru.dikora.app.data.appearance.AppearanceCardShape
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import ru.dikora.app.ui.theme.LocalDalveterAppearanceSettings
 import ru.dikora.app.ui.theme.isDalveterPremiumAppearance
 import androidx.compose.ui.Alignment
@@ -279,8 +286,10 @@ private fun FieldFuelCalculator() {
     val r = reserve.toIntOrNull()
     val estimate = if (d != null && c != null && r != null) estimateFieldFuel(d, c, r) else null
     if (estimate != null) {
-        Text("Расход: ${estimate.requiredLiters.toPlainString()} л")
-        Text("С запасом: ${estimate.withReserveLiters.toPlainString()} л", style = MaterialTheme.typography.titleMedium)
+        FieldPassiveV2Result("fuel") {
+            Text("Расход: ${estimate.requiredLiters.toPlainString()} л")
+            Text("С запасом: ${estimate.withReserveLiters.toPlainString()} л", style = MaterialTheme.typography.titleMedium)
+        }
     } else Text("Путь 0–10 000 км, расход больше нуля, запас 0–100%.", style = MaterialTheme.typography.bodySmall)
     Text("Используйте фактический расход. Учитывайте обратный путь, температуру, нагрузку и объезды.", style = MaterialTheme.typography.bodySmall)
 }
@@ -313,10 +322,36 @@ private fun FieldPowerCalculator() {
     val p = percent.toIntOrNull()
     val estimate = if (c != null && w != null && p != null) estimateFieldPower(c, w, p) else null
     if (estimate != null) {
-        Text("Доступная энергия: ${estimate.usableWh.toPlainString()} Вт·ч")
-        Text("Расчётное время: ${estimate.runtimeHours.toPlainString()} ч", style = MaterialTheme.typography.titleMedium)
+        FieldPassiveV2Result("power") {
+            Text("Доступная энергия: ${estimate.usableWh.toPlainString()} Вт·ч")
+            Text("Расчётное время: ${estimate.runtimeHours.toPlainString()} ч", style = MaterialTheme.typography.titleMedium)
+        }
     } else Text("Введите ёмкость, нагрузку от 0,01 Вт и доступную долю 1–100%.", style = MaterialTheme.typography.bodySmall)
     Text("Это расчёт по вашим данным, не гарантия работы связи. Потери преобразования, холод и старение аккумулятора уменьшают доступную энергию.", style = MaterialTheme.typography.bodySmall)
+}
+
+/** Passive computed values only. Keep all original inputs, caveats, errors, and
+ * non-V2/low-space/accessibility layouts outside this visual enclosure. */
+@Composable
+private fun FieldPassiveV2Result(scope: String, content: @Composable () -> Unit) {
+    val appearance = LocalDalveterAppearanceSettings.current
+    val colors = MaterialTheme.colorScheme
+    val configuration = LocalConfiguration.current
+    val fontScale = LocalDensity.current.fontScale
+    val v2 = resolveDalveterV2Presentation(appearance, colors)
+        ?.takeIf { it.strength > 0f && fontScale < 1.3f &&
+            configuration.screenWidthDp >= 360 && configuration.screenHeightDp >= 600 }
+    if (v2 == null) {
+        content()
+        return
+    }
+    val shape = RoundedCornerShape(if (appearance.cardShape == AppearanceCardShape.ROUNDED) 24.dp else 16.dp)
+    val tag = "dv_field_v2_${scope}_result"
+    Column(Modifier.fillMaxWidth().dalveterV2PanelChrome(v2, shape).testTag(tag).padding(12.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        content()
+        DalveterV2DecorativeMotif(Modifier.fillMaxWidth().height(12.dp).testTag(tag + "_motif"), appearance, colors)
+    }
 }
 
 @Composable
