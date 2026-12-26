@@ -218,7 +218,7 @@ class WeatherSwissEditorialUiTest {
                 assertDecorAbsent()
                 assertNull("Suppressed photo must not decode",DikoraAssetBitmapCache.get(cacheKey))
             }
-            println("WEATHER_SWISS_ORIGINAL_CONTROLS_OK section=$section palette=${palette.name} configured=$configured decor=$decor writes=0 requests=0 mapActions=0")
+            println("WEATHER_SWISS_ORIGINAL_CONTROLS_OK section=$section palette=${palette.name} glass=${glass.name} intensity=$intensity width=$width height=$height font=$font configured=$configured decor=$decor writes=0 requests=0 mapActions=0")
             if (swissExpected) {
                 val styled=compose.onNodeWithTag("weather-swiss-heading",useUnmergedTree=true)
                 assertEquals("WEATHER_SWISS_HEADING_REQUIRED section=$section",1,
@@ -245,7 +245,7 @@ class WeatherSwissEditorialUiTest {
                 assertDecorAbsent()
                 assertNull("Suppressed photo must not decode",DikoraAssetBitmapCache.get(cacheKey))
                 println("WEATHER_V2_DECOR_CONTROL_OK section=$section width=$width height=$height font=$font configured=$configured")
-                println("WEATHER_SWISS_NO_ART_CONTROL_OK section=$section palette=${palette.name} configured=$configured swissHeading=$swissExpected")
+                println("WEATHER_SWISS_NO_ART_CONTROL_OK section=$section palette=${palette.name} glass=${glass.name} intensity=$intensity width=$width height=$height font=$font configured=$configured decor=$decor swissHeading=$swissExpected")
                 continue
             }
             println("WEATHER_V2_DECOR_ORIGINAL_CONTROLS_OK section=$section")

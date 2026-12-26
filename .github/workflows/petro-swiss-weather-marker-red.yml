@@ -1,0 +1,217 @@
+name: DALVETER Swiss Weather scoped marker retry RED (no packages)
+on:
+  push:
+    branches: ['integration/petro-swiss-weather-marker-red-20261226']
+    paths: ['.github/workflows/petro-swiss-weather-marker-red.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-swiss-weather-marker-red
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-swiss-weather-marker-red-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'a8b5efe3e1d9fe8d5a20905b08f4709727a8e720' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[swiss-weather-marker-red]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: a8b5efe3e1d9fe8d5a20905b08f4709727a8e720
+      SOURCE_TREE: dc73af77cc1b6c8c44aee13610d6058df7cec627
+      EXPANDED_TREE: dc73af77cc1b6c8c44aee13610d6058df7cec627
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify source scope and existing wrapper
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\nM\t%s\n' .github/workflows/petro-swiss-weather-marker-red.yml app/src/test/java/ru/dikora/app/ui/screens/WeatherSwissEditorialUiTest.kt)"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/WeatherSwissEditorialUiTest.kt)" = "1cd50cbfa2d7ea0e2dbc122b6f71a893c89b7953"
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-expanded.index"
+          git read-tree HEAD
+          git update-index --force-remove ".github/workflows/petro-swiss-weather-marker-red.yml"
+          git update-index --cacheinfo 100644,6ac3f45542936363952b2e01e5e774b5c6f6d9c5,app/src/test/java/ru/dikora/app/ui/screens/WeatherSwissEditorialUiTest.kt
+          test "$(git write-tree)" = "$EXPANDED_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-expanded.index"
+          test -z "$(git status --porcelain)"
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-swiss-weather-marker-red" >> "$GITHUB_ENV"
+          echo 'SWISS_WEATHER_RED_SCOPE_OK exact production and reference asset closure, unique logging-only markers and workflow; all original assertions unchanged'
+      - name: Run exact nineteen Weather Swiss RED and controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain --continue
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest
+            --tests ru.dikora.app.ui.screens.WeatherSwissEditorialUiTest)
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/swiss-weather-marker-red-dry.txt" 2>&1 || exit 1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/swiss-weather-marker-red-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/swiss-weather-marker-red-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/swiss-weather-marker-red.log" 2>&1 || rc=$?
+          echo "SWISS_WEATHER_RED_GRADLE_RC=$rc"
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/swiss-weather-red-retry.rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/swiss-weather-marker-red.log" | tail -20 || true
+          test "$rc" = 1
+      - name: Require thirteen exact missing features and six fallback controls
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PY2'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          import re,os
+          cls='ru.dikora.app.ui.screens.WeatherSwissEditorialUiTest'
+          # kind,palette,glass,intensity,width,height,font,configured,decor
+          cases={
+           'canonicalSwissUsesExactBundledEditorialPhoto':('heading','SWISS','FROST',65,390,844,1.0,False,True),
+           'canonicalSwissOffStillKeepsCorePhoto':('heading','SWISS','OFF',0,390,844,1.0,False,True),
+           'canonicalSwissZeroIntensityStillKeepsCorePhoto':('heading','SWISS','FROST',0,390,844,1.0,False,True),
+           'canonicalSwissEnlargedKeepsSafetyControlsWithoutArt':('control','SWISS','OFF',0,320,760,2.0,False,False),
+           'v2TaigaDarkAddsLabeledRealPhotoToEmptyForecastAndHourly':('heading','TAIGA_V2','FROST',65,390,844,1.0,False,True),
+           'v2MarbleLightAddsLabeledRealPhotoToEmptyForecastAndHourly':('heading','MARBLE_V2','FROST',65,390,844,1.0,False,True),
+           'swissAuroraEditorialPhoto':('heading','AURORA_V2','FROST',65,390,844,1.0,False,True),
+           'swissGraphiteEditorialPhoto':('heading','GRAPHITE_V2','FROST',65,390,844,1.0,False,True),
+           'swissWoodEditorialPhoto':('heading','WOOD_V2','FROST',65,390,844,1.0,False,True),
+           'swissLakeEditorialPhoto':('heading','LAKE_V2','FROST',65,390,844,1.0,False,True),
+           'swissStoneEditorialPhoto':('heading','STONE_V2','FROST',65,390,844,1.0,False,True),
+           'legacyPaletteDoesNotGainPhoto':('control','PEARL','FROST',65,390,844,1.0,False,False),
+           'glassOffDoesNotGainPhoto':('control','TAIGA_V2','OFF',65,390,844,1.0,False,False),
+           'zeroIntensityDoesNotGainPhoto':('control','TAIGA_V2','FROST',0,390,844,1.0,False,False),
+           'enlargedTextKeepsControlsWithoutDecor':('control','TAIGA_V2','FROST',65,320,760,2.0,False,False),
+           'shortLandscapeKeepsControlsWithoutDecor':('control','TAIGA_V2','FROST',65,844,390,1.0,False,False),
+           'configuredProviderDoesNotGainDecorOrReceiveRequestWithoutPlace':('heading','TAIGA_V2','FROST',65,390,844,1.0,True,False),
+           'swissRealPointUsesOnlyActualFieldsAndLargeTemperature':('point','actual'),
+           'swissMissingPointNeverInventsMetrics':('point','missing'),
+          }
+          assert len(cases)==19
+          def expected_markers(spec):
+              kind=spec[0]
+              if kind=='point':return [f'WEATHER_SWISS_POINT_ORIGINAL_CONTROLS_OK case={spec[1]} synthetic=true']
+              _,palette,glass,intensity,w,h,font,configured,decor=spec
+              suffix=f'palette={palette} glass={glass} intensity={intensity} width={w} height={h} font={font} configured={str(configured).lower()} decor={str(decor).lower()}'
+              required=[]
+              for section in ('forecast','hourly') if kind=='control' else ('forecast',):
+                  required.append(f'WEATHER_SWISS_ORIGINAL_CONTROLS_OK section={section} {suffix} writes=0 requests=0 mapActions=0')
+                  if kind=='control':required.append(f'WEATHER_SWISS_NO_ART_CONTROL_OK section={section} {suffix} swissHeading=false')
+              return required
+          by_method={m:expected_markers(s) for m,s in cases.items()}
+          required={line for lines in by_method.values() for line in lines}
+          assert len(required)==sum(map(len,by_method.values()))==37
+          prefix=('WEATHER_SWISS_ORIGINAL_CONTROLS_OK ','WEATHER_SWISS_NO_ART_CONTROL_OK ','WEATHER_SWISS_POINT_ORIGINAL_CONTROLS_OK ')
+          def markers(nodes):
+              return [l for n in nodes for l in (n.text or '').splitlines() if l.startswith(prefix)]
+          def fail_global(code):
+              print('SWISS_WEATHER_RED_GATE_REJECT',code)
+              raise SystemExit(1)
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          if len(files)!=1:fail_global('wrong_xml_count')
+          p=files[0]
+          if p.stat().st_size>16_000_000:fail_global('xml_size')
+          try:root=ET.parse(p).getroot()
+          except (ET.ParseError,OSError):fail_global('xml_parse')
+          # Some Gradle versions report suite-level only. Never count duplicates from
+          # the same event twice if both representations are present; require the
+          # independently selected representation to contain exactly the unique set.
+          suite=markers(root.findall('system-out'))
+          per=markers(n for t in root.iter('testcase') for n in t.findall('system-out'))
+          rows=suite if suite else per
+          source='suite' if suite else 'case'
+          print('SWISS_WEATHER_RED_MARKER_SOURCE',source,'observed',len(rows),'expected',len(required))
+          by_line={line:rows.count(line) for line in required}
+          issues=[]
+          if len(rows)!=37 or set(rows)!=required:issues.append('marker_inventory_mismatch')
+          if suite and per and (any(per.count(line)!=1 or line not in required for line in set(per))):
+              issues.append('ambiguous_duplicate_case_marker')
+          seen={}
+          for t in root.iter('testcase'):
+              m=t.get('name')
+              if t.get('classname')!=cls or m not in cases:
+                  issues.append('unknown_identity');continue
+              if m in seen:
+                  issues.append('duplicate_identity');continue
+              seen[m]=t
+          red=controls=0
+          for m,spec in cases.items():
+              t=seen.get(m)
+              if t is None:
+                  print('SWISS_WEATHER_RED_CASE',m,'MISSING')
+                  issues.append('missing_test');continue
+              fail=t.findall('failure');errs=t.findall('error');skips=t.findall('skipped')
+              status='ERROR' if errs else 'SKIP' if skips else 'FAIL' if fail else 'PASS'
+              print('SWISS_WEATHER_RED_CASE',m,status)
+              ok=True
+              if len(fail)>1 or len(errs)>0 or len(skips)>0:
+                  print('SWISS_WEATHER_RED_CASE_CHECK',m,'failure_error_or_skip');ok=False
+              for line in by_method[m]:
+                  if by_line[line]!=1:
+                      print('SWISS_WEATHER_RED_CASE_CHECK',m,'missing_or_duplicate_marker');ok=False
+              if spec[0]=='control':
+                  if fail:
+                      print('SWISS_WEATHER_RED_CASE_CHECK',m,'control_failed');ok=False
+                  if ok:controls+=1
+              else:
+                  if len(fail)!=1:
+                      print('SWISS_WEATHER_RED_CASE_CHECK',m,'wrong_failure_count');ok=False
+                  else:
+                      f=fail[0];typ=f.get('type','');stack=f.text or ''
+                      print('SWISS_WEATHER_RED_TYPE',m,typ if typ in {'java.lang.AssertionError','org.junit.ComparisonFailure','androidx.compose.ui.test.ComposeTimeoutException','java.lang.IllegalStateException','java.lang.IllegalArgumentException'} else 'other')
+                      # Only exact test source line frames, no raw message or stack export.
+                      frames=re.findall(r'(?m)^\s*at '+re.escape(cls)+r'\.(?:verify|'+re.escape(m)+r')\(WeatherSwissEditorialUiTest\.kt:(\d{1,4})\)',stack)
+                      for line in frames[:3]:print('SWISS_WEATHER_RED_FRAME',m,'WeatherSwissEditorialUiTest.kt:'+line)
+                      msg=f.get('message','')
+                      if len(msg)>400:ok=False;print('SWISS_WEATHER_RED_CASE_CHECK',m,'oversized_failure_message')
+                      msg=msg.removeprefix('java.lang.AssertionError: ')
+                      if spec[0]=='heading':
+                          wanted='WEATHER_SWISS_HEADING_REQUIRED section=forecast expected:<1> but was:<0>'
+                          wanted_frames={'224','225'}
+                      else:
+                          wanted=f'WEATHER_SWISS_POINT_REQUIRED case={spec[1]} expected:<1> but was:<0>'
+                          wanted_frames={'111','112'} if spec[1]=='actual' else {'132','133'}
+                      if typ!='java.lang.AssertionError' or 'Suppressed:' in stack or 'Caused by:' in stack:
+                          ok=False;print('SWISS_WEATHER_RED_CASE_CHECK',m,'wrong_type_or_nested')
+                      if msg!=wanted:ok=False;print('SWISS_WEATHER_RED_CASE_CHECK',m,'wrong_message')
+                      if not any(line in wanted_frames for line in frames):
+                          ok=False;print('SWISS_WEATHER_RED_CASE_CHECK',m,'wrong_frame')
+                  if ok:red+=1
+              if not ok:issues.append('case_rejected')
+          # Required receipt from the preceding actual Gradle command.
+          rc=Path(os.environ['RUNNER_TEMP'])/'swiss-weather-red-retry.rc'
+          if not rc.is_file() or rc.stat().st_size>8 or rc.read_text()!='1\n':issues.append('wrong_gradle_rc')
+          print('SWISS_WEATHER_RED_DIAGNOSTIC_COUNTS',f'identified={len(seen)}',f'expected_missing={red}',f'controls_pass={controls}',f'issues={len(issues)}')
+          if issues or set(seen)!=set(cases) or red!=13 or controls!=6:
+              print('SWISS_WEATHER_RED_GATE_REJECT strict_evidence')
+              raise SystemExit(1)
+          print('SWISS_WEATHER_RED_CONFIRMED expected_missing=13 controls_pass=6')
+          PY2
