@@ -80,12 +80,24 @@ class GearSwissPresentationUiTest {
         host(grams,empty)
         val add=await(hasTestTag("dv_gear_add") and hasClickAction() and isEnabled())
         if(!add.isDisplayed())add.performScrollTo()
-        add.assertIsDisplayed().assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp)
-            .performTouchInput { click(center) }
-        compose.onNode(hasText("Новое снаряжение") and hasAnyAncestor(isDialog())).assertExists()
-        compose.onNodeWithTag("dv_gear_name").assertExists()
-        compose.onNode(hasText("Отмена") and hasAnyAncestor(isDialog())).assertIsDisplayed().performTouchInput { click(center) }
-        compose.onNode(hasText("Новое снаряжение") and hasAnyAncestor(isDialog())).assertDoesNotExist()
+        // Preserve the actual physical tap and dialog assertions. At normal font size,
+        // the host's automatic idle loop timed out after opening this editor.
+        val autoAdvanceBefore=compose.mainClock.autoAdvance
+        if(positive) compose.mainClock.autoAdvance=false
+        try {
+            add.assertIsDisplayed().assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp)
+                .performTouchInput { click(center) }
+            if(positive) compose.mainClock.advanceTimeBy(480)
+            compose.onNode(hasText("Новое снаряжение") and hasAnyAncestor(isDialog())).assertExists()
+            compose.onNodeWithTag("dv_gear_name").assertExists()
+            compose.onNode(hasText("Отмена") and hasAnyAncestor(isDialog())).assertIsDisplayed().performTouchInput { click(center) }
+            if(positive) compose.mainClock.advanceTimeBy(480)
+            compose.onNode(hasText("Новое снаряжение") and hasAnyAncestor(isDialog())).assertDoesNotExist()
+        } finally {
+            compose.mainClock.autoAdvance=autoAdvanceBefore
+        }
+        if(positive) compose.waitForIdle()
+        println("GEAR_SWISS_ADD_CANCEL_OK scope=$scope")
         val count=if(empty)"Позиций: 0 · Единиц: 0" else "Позиций: 1 · Единиц: 2"
         await(hasText(count)).performScrollTo().assertIsDisplayed()
         if(empty) {
