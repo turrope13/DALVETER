@@ -282,7 +282,7 @@ fun DikoraApp() {
     var darkTheme by remember { mutableStateOf(store.isDarkTheme) }
     // Read confirmed local appearance once. Draft previews never touch this state or its store.
     var appearance by remember(context.applicationContext) {
-        mutableStateOf(AppearancePreferences.read(context.applicationContext))
+        mutableStateOf(AppearancePreferences.readForRoot(context.applicationContext))
     }
     var appearanceApplyError by remember { mutableStateOf<String?>(null) }
     var showSplash by rememberSaveable { mutableStateOf(true) }
