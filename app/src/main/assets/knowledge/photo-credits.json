@@ -2339,18 +2339,6 @@
     "assetPath": "knowledge/photos/edd29e8f40a309b459bfce40f638f47a4c9df1d39af5445e3008f8bfeca21599.webp",
     "sha256": "edd29e8f40a309b459bfce40f638f47a4c9df1d39af5445e3008f8bfeca21599"
   },
-  "fungi-inkcap": {
-    "author": "Stu's Images",
-    "sourceUrl": "https://commons.wikimedia.org/?curid=41318173",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/93/Coprinellus_micaceus%2C_Mica_Inkcap%2C_UK.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "license": "CC-BY-SA-4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "description": "Навозник белый. Фото из Wikimedia Commons.",
-    "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
-    "identityReviewed": true,
-    "assetPath": "knowledge/photos/714dcbcc93b988829c4fcf3d2098d35b07ff50fb285263e8d8b6597c654c2fd0.webp",
-    "sha256": "714dcbcc93b988829c4fcf3d2098d35b07ff50fb285263e8d8b6597c654c2fd0"
-  },
   "fungi-yellow-jelly": {
     "author": "Agnes Monkelbaan",
     "sourceUrl": "https://commons.wikimedia.org/?curid=99625569",
@@ -2417,7 +2405,7 @@
     "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/71/Lactarius_deliciosus_%28il%C2%B7lustraci%C3%B3_cient%C3%ADfica%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
     "license": "CC-BY-SA-3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "description": "Рыжик настоящий. Фото из Wikimedia Commons.",
+    "description": "Рыжик настоящий. Научная иллюстрация Марка Серры из Wikimedia Commons.",
     "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
     "identityReviewed": true,
     "assetPath": "knowledge/photos/ed18f23d7ffeb7c773ed2ec8397065b4af250508301f6ffbfeb5822c10ab8f34.webp",
@@ -2638,18 +2626,6 @@
     "identityReviewed": true,
     "assetPath": "knowledge/photos/8f40094eebc6d106503893a4be8eaaaac4e27e811449fec9af657a0403b1d406.webp",
     "sha256": "8f40094eebc6d106503893a4be8eaaaac4e27e811449fec9af657a0403b1d406"
-  },
-  "fungi-false-morel": {
-    "author": "Arkke",
-    "sourceUrl": "https://commons.wikimedia.org/?curid=83905661",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/54/False_morel_risotto.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "license": "CC-BY-SA-4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "description": "Строчок обыкновенный. Фото из Wikimedia Commons.",
-    "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
-    "identityReviewed": true,
-    "assetPath": "knowledge/photos/de5165439df9530308bd7997d4b9b51fcf0a50a566d054f9b39b11bca7bd55c4.webp",
-    "sha256": "de5165439df9530308bd7997d4b9b51fcf0a50a566d054f9b39b11bca7bd55c4"
   },
   "fish-kaluga": {
     "author": "あおもりくま、Aomorikuma",
@@ -3203,30 +3179,6 @@
     "assetPath": "knowledge/photos/b36d7117d4eea0d32db4b502dc9c76fcc07a87ce63abb7b01deacbc1a7a106b0.webp",
     "sha256": "b36d7117d4eea0d32db4b502dc9c76fcc07a87ce63abb7b01deacbc1a7a106b0"
   },
-  "plants-reed": {
-    "author": "Tisha Mukherjee",
-    "sourceUrl": "https://commons.wikimedia.org/?curid=158297285",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Blyth%27s_Reed_Warbler_in_Baruipur_December_2024_by_Tisha_Mukherjee_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "license": "CC-BY-SA-4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "description": "Тростник обыкновенный. Фото из Wikimedia Commons.",
-    "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
-    "identityReviewed": true,
-    "assetPath": "knowledge/photos/a7283bf0bb02e19b2fdc32b092414bcc08b2c54120f0e0c58058bfac9ffa16a2.webp",
-    "sha256": "a7283bf0bb02e19b2fdc32b092414bcc08b2c54120f0e0c58058bfac9ffa16a2"
-  },
-  "plants-yellow-water-lily": {
-    "author": "Rhododendrites",
-    "sourceUrl": "https://commons.wikimedia.org/?curid=76102430",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/01/Daubeny%27s_water_lily_at_BBG_%2850824%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "license": "CC-BY-SA-4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "description": "Кубышка жёлтая. Фото из Wikimedia Commons.",
-    "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
-    "identityReviewed": true,
-    "assetPath": "knowledge/photos/488ac400de2058de513d06da9e2e8d353f94f13203abf66c6c65f04e15d7ae55.webp",
-    "sha256": "488ac400de2058de513d06da9e2e8d353f94f13203abf66c6c65f04e15d7ae55"
-  },
   "plants-water-lily": {
     "author": "Ragesoss",
     "sourceUrl": "https://commons.wikimedia.org/?curid=4490952",
@@ -3334,30 +3286,6 @@
     "identityReviewed": true,
     "assetPath": "knowledge/photos/6b80fa91e376e0bdfa93835878c7fd54ef8570b9349f5b90d132270a6f6e07d7.webp",
     "sha256": "6b80fa91e376e0bdfa93835878c7fd54ef8570b9349f5b90d132270a6f6e07d7"
-  },
-  "plants-bilberry": {
-    "author": "Petar Milošević",
-    "sourceUrl": "https://commons.wikimedia.org/?curid=64447704",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Dish_of_blueberries.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "license": "CC-BY-SA-4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "description": "Черника. Фото из Wikimedia Commons.",
-    "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
-    "identityReviewed": true,
-    "assetPath": "knowledge/photos/c8572f9d5337e96d52887bf3a5df7b690bc2124e997f96f410b883ae66cdc8d2.webp",
-    "sha256": "c8572f9d5337e96d52887bf3a5df7b690bc2124e997f96f410b883ae66cdc8d2"
-  },
-  "plants-willow": {
-    "author": "MahoganyBooks",
-    "sourceUrl": "https://commons.wikimedia.org/?curid=151003464",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Willow_Smith_Black_Shield_Maiden_2024.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "license": "CC-BY-3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-    "description": "Ивы. Фото из Wikimedia Commons.",
-    "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
-    "identityReviewed": true,
-    "assetPath": "knowledge/photos/80fcd1d7bec306b61e93fce906b0ddb55f476af9a0669d7ce9fffff2bccb30e5.webp",
-    "sha256": "80fcd1d7bec306b61e93fce906b0ddb55f476af9a0669d7ce9fffff2bccb30e5"
   },
   "plants-horsetail": {
     "author": "Ivar Leidus",
@@ -4095,7 +4023,7 @@
     "assetPath": "knowledge/photos/6eb491295a8ee5e29512a34525ba7d6912908379ee6ae6928f4d25fd8d7c3906.webp",
     "sha256": "6eb491295a8ee5e29512a34525ba7d6912908379ee6ae6928f4d25fd8d7c3906",
     "identityReviewed": true,
-    "author": "Wikimedia Commons contributor",
+    "author": "Marek_bydg",
     "license": "CC-BY-SA-3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "sourceUrl": "https://commons.wikimedia.org/?curid=22209",

@@ -44,7 +44,7 @@ def app_accepts_license(code, value):
         key = "CC0-1.0"
     if key == "PUBLIC-DOMAIN":
         key = "Public-domain"
-    if not safe_https(value) or not value.startswith("https://"):
+    if not isinstance(value, str) or len(value) > 4096 or not safe_https(value) or not value.startswith("https://"):
         return False
     if urlsplit(value).netloc not in ("creativecommons.org", "creativecommons.org:443"):
         return False

@@ -1,5 +1,5 @@
 {
-  "revision": 50,
+  "revision": 52,
   "articles": [
     {
       "id": "fish-perch-eu",
@@ -2246,7 +2246,6 @@
       "category": "PLANTS",
       "summary": "Форма листьев и серёжек различается между видами.",
       "body": "## Признаки\nФорма листьев и серёжек различается между видами.\n\n## Ограничения\nКарточка не подтверждает определение вида, его присутствие в конкретном месте или разрешённость добычи и сбора.",
-      "imageAssetPath": "knowledge/photos/80fcd1d7bec306b61e93fce906b0ddb55f476af9a0669d7ce9fffff2bccb30e5.webp",
       "regionalNotes": "Распространение и региональную применимость уточняй по местным данным наблюдений.",
       "seasonalNotes": "Внешние признаки и наблюдаемость могут меняться в течение года.",
       "sourceTitle": "Российский предметный источник пока не добавлен.",
@@ -2254,7 +2253,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 47,
+      "catalogRevision": 52,
       "isArchived": false
     },
     {
@@ -2263,7 +2262,6 @@
       "category": "PLANTS",
       "summary": "Низкий кустарничек с зелёными угловатыми побегами; не употребляй неопознанные ягоды.",
       "body": "## Признаки\nНизкий кустарничек с зелёными угловатыми побегами; не употребляй неопознанные ягоды.\n\n## Ограничения\nКарточка не подтверждает определение вида, его присутствие в конкретном месте или разрешённость добычи и сбора.",
-      "imageAssetPath": "knowledge/photos/c8572f9d5337e96d52887bf3a5df7b690bc2124e997f96f410b883ae66cdc8d2.webp",
       "regionalNotes": "Распространение и региональную применимость уточняй по местным данным наблюдений.",
       "seasonalNotes": "Внешние признаки и наблюдаемость могут меняться в течение года.",
       "sourceTitle": "Российский предметный источник пока не добавлен.",
@@ -2271,7 +2269,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 47,
+      "catalogRevision": 52,
       "isArchived": false
     },
     {
@@ -3864,7 +3862,6 @@
       "category": "PLANTS",
       "summary": "Высокий злак с широкой метёлкой.",
       "body": "## Признаки\nВысокий злак с широкой метёлкой.",
-      "imageAssetPath": "knowledge/photos/a7283bf0bb02e19b2fdc32b092414bcc08b2c54120f0e0c58058bfac9ffa16a2.webp",
       "regionalNotes": "Уточняй распространение по региональным базам наблюдений.",
       "seasonalNotes": "Внешние признаки и наблюдаемость меняются в зависимости от сезона.",
       "sourceTitle": "Российский предметный источник пока не добавлен.",
@@ -3872,7 +3869,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 47,
+      "catalogRevision": 52,
       "isArchived": false
     },
     {
@@ -3898,7 +3895,6 @@
       "category": "PLANTS",
       "summary": "Плавающие листья и жёлтые цветки.",
       "body": "## Признаки\nПлавающие листья и жёлтые цветки.",
-      "imageAssetPath": "knowledge/photos/488ac400de2058de513d06da9e2e8d353f94f13203abf66c6c65f04e15d7ae55.webp",
       "regionalNotes": "Уточняй распространение по региональным базам наблюдений.",
       "seasonalNotes": "Внешние признаки и наблюдаемость меняются в зависимости от сезона.",
       "sourceTitle": "Российский предметный источник пока не добавлен.",
@@ -3906,7 +3902,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 47,
+      "catalogRevision": 52,
       "isArchived": false
     },
     {
@@ -8979,7 +8975,6 @@
       "category": "FUNGI",
       "summary": "Не ешь по этой карточке. Извилистая мозговидная шляпка; опасен при употреблении.",
       "body": "## Признаки\nИзвилистая мозговидная шляпка; опасен при употреблении.\n\n## Важно\nНе употребляй гриб на основании этой карточки или фотографии. Определение требует специалиста; внешние признаки могут совпадать у опасных видов.\n\nПри подозрении на отравление не жди ухудшения самочувствия: срочно обращайся за медицинской помощью.",
-      "imageAssetPath": "knowledge/photos/de5165439df9530308bd7997d4b9b51fcf0a50a566d054f9b39b11bca7bd55c4.webp",
       "regionalNotes": "Проверяй распространение по региональным микологическим данным.",
       "seasonalNotes": "Появление плодовых тел зависит от вида, погоды и региона.",
       "sourceTitle": "Клинические рекомендации Минздрава России 2025 — отравления грибами (публикация ГАРАНТ)",
@@ -8987,7 +8982,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 47,
+      "catalogRevision": 51,
       "isArchived": false
     },
     {
@@ -9064,7 +9059,6 @@
       "category": "FUNGI",
       "summary": "Не ешь по этой карточке. Удлинённая чешуйчатая шляпка, темнеющая при созревании.",
       "body": "## Признаки\nУдлинённая чешуйчатая шляпка, темнеющая при созревании.\n\n## Важно\nНе употребляй гриб на основании этой карточки или фотографии. Определение требует специалиста; внешние признаки могут совпадать у опасных видов.",
-      "imageAssetPath": "knowledge/photos/714dcbcc93b988829c4fcf3d2098d35b07ff50fb285263e8d8b6597c654c2fd0.webp",
       "regionalNotes": "Проверяй распространение по региональным микологическим данным.",
       "seasonalNotes": "Появление плодовых тел зависит от вида, погоды и региона.",
       "sourceTitle": "Российский предметный источник пока не добавлен.",
@@ -9072,7 +9066,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 47,
+      "catalogRevision": 51,
       "isArchived": false
     },
     {

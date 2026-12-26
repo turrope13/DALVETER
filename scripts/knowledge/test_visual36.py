@@ -26,6 +26,40 @@ class Visual36(unittest.TestCase):
         self.assertEqual([{'animal-snow-leopard','mammal-snow-leopard-irbis'}],
                          [ids for ids in seen.values() if len(ids)>1])
         self.assertEqual(set(seen),{p.stem for p in (ASSETS/'knowledge/photos').glob('*.webp')})
+    def test_misidentified_fungus_images_are_quarantined(self):
+        catalog=read(ASSETS/'knowledge/catalog-v1.json')
+        credits=read(ASSETS/'knowledge/photo-credits.json')
+        approved=read(Path(__file__).with_name('photo_bindings_49.json'))
+        rows={r['id']:r for r in catalog['articles']}
+        # Primary Commons descriptions identify a different taxon and a prepared meal,
+        # respectively (file IDs 41318173 and 83905661). Keep the article, not the misleading image.
+        for ident in ('fungi-inkcap','fungi-false-morel'):
+            with self.subTest(ident=ident):
+                self.assertIn(ident,rows)
+                self.assertIsNone(rows[ident].get('imageAssetPath'))
+                self.assertNotIn(ident,credits)
+                self.assertNotIn(ident,approved)
+
+    def test_wrong_plant_images_and_unverified_berry_dish_are_quarantined(self):
+        catalog=read(ASSETS/'knowledge/catalog-v1.json')
+        credits=read(ASSETS/'knowledge/photo-credits.json')
+        approved=read(Path(__file__).with_name('photo_bindings_49.json'))
+        rows={r['id']:r for r in catalog['articles']}
+        # Commons file IDs: 151003464 (singer), 158297285 (bird),
+        # 76102430 (Nymphaea hybrid), 64447704 (berries in a dish, species unverified).
+        for ident in ('plants-willow','plants-reed','plants-yellow-water-lily','plants-bilberry'):
+            with self.subTest(ident=ident):
+                self.assertIn(ident,rows)
+                self.assertIsNone(rows[ident].get('imageAssetPath'))
+                self.assertNotIn(ident,credits)
+                self.assertNotIn(ident,approved)
+
+    def test_reviewed_image_medium_and_author_are_named_accurately(self):
+        credits=read(ASSETS/'knowledge/photo-credits.json')
+        # Commons file IDs 31095831 (scientific illustration), 22209 (Marek_bydg).
+        self.assertIn('научная иллюстрация',credits['fungi-saffron-milkcap']['description'].lower())
+        self.assertEqual('Marek_bydg',credits['reptiles-slow-worm']['author'])
+
     def test_ui_references(self):
         code='\n'.join(p.read_text() for p in (MAIN/'java').rglob('*.kt'))
         self.assertEqual(set(re.findall(r'"visual/([a-z0-9_]+\.webp)"',code)),{f.name for f in (ASSETS/'visual').glob('*.webp')})

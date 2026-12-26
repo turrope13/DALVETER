@@ -60,6 +60,15 @@ class KnowledgePhotoMetadataTest {
         assertEquals(1, readKnowledgePhotoGallery(JSONObject().put("one", valid), "one", valid.getString("assetPath")).photos.size)
     }
 
+    @Test fun licenseUrlLengthFollowsSourceLimit() {
+        val prefix = "https://creativecommons.org/licenses/by/4.0/deed."
+        val atLimit = prefix + "a".repeat(4096 - prefix.length)
+        for ((url, expected) in listOf(atLimit to 1, (atLimit + "a") to 0)) {
+            val cover = row().put("license", "CC-BY-4.0").put("licenseUrl", url)
+            assertEquals(expected, readKnowledgePhotoGallery(JSONObject().put("one", cover), "one", cover.getString("assetPath")).photos.size)
+        }
+    }
+
     @Test fun invalidGalleryRowsCannotHideValidAttributedCover() {
         val cover = row()
         val good = row("b".repeat(64))

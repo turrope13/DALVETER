@@ -299,14 +299,6 @@
     null,
     "d3baeddb2cad99021443399c0e3c89388a4103772a99abdb57be1a60cdbdeb6f"
   ],
-  "plants-willow": [
-    null,
-    "80fcd1d7bec306b61e93fce906b0ddb55f476af9a0669d7ce9fffff2bccb30e5"
-  ],
-  "plants-bilberry": [
-    null,
-    "c8572f9d5337e96d52887bf3a5df7b690bc2124e997f96f410b883ae66cdc8d2"
-  ],
   "plants-lingonberry": [
     null,
     "499f4c6ec4c86db4750faae116893f2fdc4342072c25ad70a94585c12e32a96d"
@@ -575,17 +567,9 @@
     null,
     "9e96a4e480bde716de4c34416d52a7db837638cbe454b0ef6de628db1f12c678"
   ],
-  "plants-reed": [
-    null,
-    "a7283bf0bb02e19b2fdc32b092414bcc08b2c54120f0e0c58058bfac9ffa16a2"
-  ],
   "plants-water-lily": [
     null,
     "674c63ad5fe4f05d4bf0d444de8b376547bfb1f8591253034745141729a40a09"
-  ],
-  "plants-yellow-water-lily": [
-    null,
-    "488ac400de2058de513d06da9e2e8d353f94f13203abf66c6c65f04e15d7ae55"
   ],
   "plants-sundew": [
     null,
@@ -1343,10 +1327,6 @@
     null,
     "fbbffba805e89728ddb81687659f87c4476b926f1c1e936542cb476a4d62466c"
   ],
-  "fungi-false-morel": [
-    null,
-    "de5165439df9530308bd7997d4b9b51fcf0a50a566d054f9b39b11bca7bd55c4"
-  ],
   "fungi-scarlet-cup": [
     null,
     "a7bf303e31d85b45bcd7b9c9a7a21f15b2dedf9feb242fde7a69ee709aba59a0"
@@ -1362,10 +1342,6 @@
   "fungi-yellow-jelly": [
     null,
     "786c99f038dd78f951dbef08d01580c30c6469417c01f171220db03a0766085f"
-  ],
-  "fungi-inkcap": [
-    null,
-    "714dcbcc93b988829c4fcf3d2098d35b07ff50fb285263e8d8b6597c654c2fd0"
   ],
   "fungi-mica-cap": [
     null,

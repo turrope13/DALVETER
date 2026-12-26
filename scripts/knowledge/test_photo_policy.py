@@ -48,6 +48,12 @@ class PhotoPolicyTest(unittest.TestCase):
         self.assertTrue(app_accepts_license("CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/deed.en"))
         self.assertTrue(app_accepts_license("CC0", "https://creativecommons.org/publicdomain/zero/1.0/"))
 
+    def test_app_license_length_matches_kotlin_limit(self):
+        prefix = "https://creativecommons.org/licenses/by/4.0/deed."
+        at_limit = prefix + "a" * (4096 - len(prefix))
+        self.assertTrue(app_accepts_license("CC-BY-4.0", at_limit))
+        self.assertFalse(app_accepts_license("CC-BY-4.0", at_limit + "a"))
+
     def test_findings_name_the_article_when_the_deed_does_not_match(self):
         catalog = {"articles": [{"id": "bird", "imageAssetPath": "knowledge/photos/bird.webp"}]}
         credits = {"bird": {"assetPath": "knowledge/photos/bird.webp", "license": "CC-BY-4.0",

@@ -84,10 +84,23 @@ class VisualInspectionTest {
         first.assertHasClickAction()
         second.assertHasClickAction()
         second.performClick()
-        // The dialog has its own composition and the selected bitmap is loaded on IO.
-        compose.waitUntil(10_000) {
-            compose.onAllNodesWithText("2 из 2", substring = false).fetchSemanticsNodes().size == 1 &&
-                compose.onAllNodesWithContentDescription(photos[1].description).fetchSemanticsNodes().size == 1
+        // Preserve the original deadline and predicates; distinguish selection from asynchronous image readiness.
+        var pageCount = -1
+        var descriptionCount = -1
+        try {
+            compose.waitUntil(10_000) {
+                pageCount = compose.onAllNodesWithText("2 из 2", substring = false).fetchSemanticsNodes().size
+                descriptionCount = compose.onAllNodesWithContentDescription(photos[1].description).fetchSemanticsNodes().size
+                pageCount == 1 && descriptionCount == 1
+            }
+        } catch (timeout: ComposeTimeoutException) {
+            val dialogCount = runCatching { compose.onAllNodes(isDialog(), useUnmergedTree = true).fetchSemanticsNodes().size }.getOrDefault(-1)
+            val selectedDescriptionInDialog = runCatching {
+                compose.onAllNodes(hasContentDescription(photos[1].description) and hasAnyAncestor(isDialog()), useUnmergedTree = true).fetchSemanticsNodes().size
+            }.getOrDefault(-1)
+            val cache = ru.dikora.app.ui.theme.DikoraAssetBitmapCache
+            val bitmapReady = cache.get(cache.key(photos[1].path, 1600)) != null
+            throw AssertionError("GALLERY_SELECTED_TIMEOUT page=$pageCount description=$descriptionCount dialogs=$dialogCount dialogDescription=$selectedDescriptionInDialog bitmap=$bitmapReady", timeout)
         }
         compose.onNodeWithText("2 из 2", substring = false).assertExists()
         compose.onNodeWithContentDescription(photos[1].description).assertExists()

@@ -565,6 +565,58 @@ class BackupArchiveTest {
         }
     }
 
+    @Test fun malformedModuleJsonWithMatchingDigestIsRejected() = runBlocking {
+        val store = LocalStore(context)
+        store.updatePlaces { listOf(PlaceEntry("duplicate-json-sentinel", "Сохранённое место", "Не изменять", 1764892800000L)) }
+        val before = (store.loadPlaces() as PlaceLoadResult.Success).places
+        assertEquals("duplicate-json-sentinel", before.single().id)
+
+        val manager = BackupArchiveManager(context)
+        val archive = write(manager, validPlan())
+        val originalReport = manager.validate(ByteArrayInputStream(archive))
+        assertTrue(originalReport.errors.joinToString(), originalReport.status in setOf(
+            BackupValidationStatus.VALID, BackupValidationStatus.VALID_WITH_WARNINGS))
+        val target = "data/journal.json"
+        // Preserve the original journal's fields and values; only duplicate its schema key.
+        val malformed = """{"schemaVersion":1,"schemaVersion":1,"outings":[],"events":[],"photos":[]}"""
+            .toByteArray(Charsets.UTF_8)
+        val digest = java.security.MessageDigest.getInstance("SHA-256").digest(malformed)
+            .joinToString("") { "%02x".format(it.toInt() and 255) }
+        var journalChanged = false
+        var manifestChanged = false
+        val changed = rewriteZip(archive) { path, bytes ->
+            when (path) {
+                target -> {
+                    assertFalse(journalChanged)
+                    assertEquals("""{"schemaVersion":1,"outings":[],"events":[],"photos":[]}""", String(bytes, Charsets.UTF_8))
+                    journalChanged = true
+                    malformed
+                }
+                "manifest.json" -> JSONObject(String(bytes, Charsets.UTF_8)).apply {
+                    assertFalse(manifestChanged)
+                    val files = getJSONArray("files")
+                    val row = (0 until files.length()).map { files.getJSONObject(it) }
+                        .single { it.getString("path") == target }
+                    row.put("size", malformed.size.toLong())
+                    row.put("sha256", digest)
+                    manifestChanged = true
+                }.toString().toByteArray(Charsets.UTF_8)
+                else -> bytes
+            }
+        }
+        assertTrue(journalChanged)
+        assertTrue(manifestChanged)
+
+        val report = manager.validate(ByteArrayInputStream(changed))
+        assertEquals(BackupValidationStatus.INVALID, report.status)
+        assertEquals(BackupVerificationStatus.INVALID, report.dataContract)
+        assertTrue(report.errors.joinToString(), report.errors.any {
+            it.contains("JSON данных повреждён") && it.contains("duplicate object key")
+        })
+        assertFalse(report.errors.joinToString(), report.errors.any { it.contains("SHA-256") })
+        assertEquals(before, (store.loadPlaces() as PlaceLoadResult.Success).places)
+    }
+
     @Test fun rejectsChangedPayloadWhenSha256DoesNotMatchManifest() {
         val manager = BackupArchiveManager(context)
         val archive = write(manager, validPlan())
