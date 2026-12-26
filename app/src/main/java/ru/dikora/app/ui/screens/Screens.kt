@@ -726,6 +726,8 @@ fun HomeScreen(
             }
         }
     ) {
+    Box(Modifier.fillMaxSize()) {
+        if (!overviewOpen) HomeV2Wallpaper(Modifier.matchParentSize())
     LazyColumn(
         modifier = Modifier.fillMaxSize().testTag(
             if (overviewOpen) "home-detailed-overview" else "home-journal-${outingMode.name}"
@@ -1571,6 +1573,7 @@ fun HomeScreen(
             Spacer(Modifier.height(DikoraTokens.pageGutter))
         }
         }
+    }
     }
     }
 }

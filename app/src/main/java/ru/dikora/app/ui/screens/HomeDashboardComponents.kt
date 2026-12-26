@@ -379,15 +379,18 @@ internal fun HomeDashboardBlock(
             verticalArrangement = Arrangement.SpaceBetween,
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(if (compact) 4.dp else 6.dp)) {
-                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    HomePremiumBadge(iconKey, appearance.badgeStyle, LocalAppearanceIconStyle.current, colors,
-                        Modifier.testTag("home-expressive-icon-$tag"))
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        HomeDashboardMeasuredTitle(title)
-                        subtitle?.let {
-                            Text(it, style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 17.sp, letterSpacing = 0.sp),
-                                fontWeight = FontWeight.Medium, color = colors.onSurfaceVariant)
+                Box(Modifier.fillMaxWidth()) {
+                    HomeV2HeaderPhoto(tag, chrome, Modifier.matchParentSize())
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        HomePremiumBadge(iconKey, appearance.badgeStyle, LocalAppearanceIconStyle.current, colors,
+                            Modifier.testTag("home-expressive-icon-$tag"))
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            HomeDashboardMeasuredTitle(title)
+                            subtitle?.let {
+                                Text(it, style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 17.sp, letterSpacing = 0.sp),
+                                    fontWeight = FontWeight.Medium, color = colors.onSurfaceVariant)
+                            }
                         }
                     }
                 }
