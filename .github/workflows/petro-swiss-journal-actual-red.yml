@@ -1,0 +1,140 @@
+name: DALVETER Swiss actual Journal strict RED (no packages)
+on:
+  push:
+    branches: ['integration/petro-swiss-journal-actual-red-20261226']
+    paths: ['.github/workflows/petro-swiss-journal-actual-red.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-swiss-journal-actual-red
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-swiss-journal-actual-red-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '0f63b21adb07accfe33b96507d8803c569a7bd95' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[swiss-journal-actual-red]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: 0f63b21adb07accfe33b96507d8803c569a7bd95
+      SOURCE_TREE: 831202126041c3f626b74071ca0ed4907f8172a6
+      EXPANDED_TREE: 831202126041c3f626b74071ca0ed4907f8172a6
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify source scope and existing wrapper
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\nA\t%s\n' .github/workflows/petro-swiss-journal-actual-red.yml app/src/test/java/ru/dikora/app/ui/screens/JournalSwissActualScreenUiTest.kt)"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/JournalScreen.kt)" = 654bff23e9dd7e368a89b54feacfd7febe4fa8db
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/JournalSwissActualScreenUiTest.kt)" = 60f6000f9e197ec8ea205e974b85d823c63471ea
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-expanded.index"
+          git read-tree HEAD
+          git update-index --force-remove ".github/workflows/petro-swiss-journal-actual-red.yml" "app/src/test/java/ru/dikora/app/ui/screens/JournalSwissActualScreenUiTest.kt"
+          test "$(git write-tree)" = "$EXPANDED_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-expanded.index"
+          test -z "$(git status --porcelain)"
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-swiss-journal-actual-red" >> "$GITHUB_ENV"
+          echo 'SWISS_JOURNAL_ACTUAL_RED_SCOPE_OK exact unchanged application source and new actual screen test only'
+      - name: Run exact fifteen actual Journal RED and fallback controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain --continue
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest
+            --tests ru.dikora.app.ui.screens.JournalSwissActualScreenUiTest)
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/swiss-journal-actual-red-dry.txt" 2>&1 || exit 1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/swiss-journal-actual-red-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/swiss-journal-actual-red-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/swiss-journal-actual-red.log" 2>&1 || rc=$?
+          echo "SWISS_JOURNAL_ACTUAL_RED_GRADLE_RC=$rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/swiss-journal-actual-red.log" | tail -20 || true
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/swiss-journal-actual-red.rc"
+          test "$rc" = 1
+      - name: Require nine exact missing layouts and six actual fallback controls
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          test "$(cat "$RUNNER_TEMP/swiss-journal-actual-red.rc")" = 1
+          python3 - <<'PY2'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          expected={
+            'canonicalSwissOffUsesExactWoodReferenceAndRealActionCallback':('canonical-off',True),
+            'canonicalSwissClearStillUsesExactWoodReference':('canonical-clear',True),
+            **{name+'UsesOwnThemePhoto':(name,True) for name in ('taiga','marble','aurora','graphite','wood','lake','stone')},
+            'oldGrammarDoesNotGainSwissArt':('old-grammar',False),
+            'legacyPaletteDoesNotGainSwissArt':('legacy-palette',False),
+            'olderV2OffDoesNotGainSwissArt':('v2-off',False),
+            'olderV2ZeroDoesNotGainSwissArt':('v2-zero',False),
+            'enlargedCanonicalUsesOldLayoutWithoutDecor':('large',False),
+            'landscapeCanonicalUsesOldLayoutWithoutDecor':('landscape',False),
+          }
+          assert len(expected)==15
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          assert len(files)==1 and files[0].stat().st_size<=16_000_000
+          root=ET.parse(files[0]).getroot()
+          assert root.tag=='testsuite'
+          assert all(root.get(k)==v for k,v in (('tests','15'),('failures','9'),('errors','0'),('skipped','0')))
+          out='\n'.join(x.text or '' for x in root.iter('system-out')).splitlines()
+          seen=set();red=controls=bad=0
+          for t in root.iter('testcase'):
+              m=t.get('name')
+              if t.get('classname')!='ru.dikora.app.ui.screens.JournalSwissActualScreenUiTest' or m not in expected or m in seen:
+                  bad+=1;print('SWISS_JOURNAL_ACTUAL_RED_REJECT identity');continue
+              seen.add(m);scope,positive=expected[m]
+              original=out.count('JOURNAL_SWISS_ACTUAL_CONTROLS_OK scope='+scope)==1
+              failures=t.findall('failure')
+              no_extra=t.find('error') is None and t.find('skipped') is None
+              if positive and len(failures)==1:
+                  f=failures[0];msg=f.get('message','').removeprefix('java.lang.AssertionError: ')
+                  stack=f.text or ''
+                  # Exact named marker + JUnit integer assertion suffix, not an f-string regex.
+                  intended='JOURNAL_SWISS_ACTUAL_REQUIRED scope='+scope+' actual=0 expected:<1> but was:<0>'
+                  ok=(original and no_extra and f.get('type')=='java.lang.AssertionError' and
+                      msg==intended and 'JournalSwissActualScreenUiTest.kt:187' in stack and
+                      'Suppressed:' not in stack and 'Caused by:' not in stack)
+                  if ok:red+=1
+              elif not positive:
+                  ok=(original and no_extra and not failures and
+                      out.count('JOURNAL_SWISS_ACTUAL_FALLBACK_OK scope='+scope)==1)
+                  if ok:controls+=1
+              else:ok=False
+              if not ok:bad+=1;print('SWISS_JOURNAL_ACTUAL_RED_REJECT',m,'original',int(original),'failureCount',len(failures))
+          print('SWISS_JOURNAL_ACTUAL_RED_COUNTS',len(seen),red,controls,bad)
+          assert seen==set(expected) and red==9 and controls==6 and bad==0
+          print('SWISS_JOURNAL_ACTUAL_RED_CONFIRMED expected_missing=9 controls_pass=6')
+          PY2
