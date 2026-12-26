@@ -116,7 +116,19 @@ class DalveterHubSwissUiTest {
         }else{
             val search=compose.onNodeWithTag("$root-search").performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(48.dp)
             search.performTextInput(labels[0])
-            compose.onNodeWithText(labels[0]).assertExists()
+            val entered=SemanticsMatcher.expectValue(SemanticsProperties.EditableText,androidx.compose.ui.text.AnnotatedString(labels[0]))
+            compose.onNodeWithTag("$root-search").assert(entered)
+            // Filtered section indices are recomputed by the actual hub. A text-field
+            // echo must never satisfy the result assertion on the real clickable row.
+            val filteredTag=hasTestTag("dalveter-hub-section-0-action-0")
+            val filteredLabel=hasText(labels[0]) and hasAnyAncestor(filteredTag) and SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult)
+            compose.onAllNodes(filteredLabel,useUnmergedTree=true).assertCountEquals(1)
+            compose.onNode(filteredLabel,useUnmergedTree=true).assertExists()
+            compose.onAllNodes(filteredTag and hasClickAction()).assertCountEquals(1)
+            compose.onNode(filteredTag and hasClickAction()).assertExists()
+            compose.onNodeWithTag("dalveter-hub-section-0-action-1").assertDoesNotExist()
+            compose.onNodeWithTag("dalveter-hub-section-1-action-0").assertDoesNotExist()
+            println("HUB_SWISS_SEARCH_OK route=$route matchingResult=1 queryExact=true exclusions=2")
             compose.onNodeWithTag("$root-clear-search").performClick()
             compose.onNodeWithTag("$root-search").assert(SemanticsMatcher.expectValue(SemanticsProperties.EditableText,androidx.compose.ui.text.AnnotatedString("")))
         }
