@@ -233,7 +233,7 @@ class AiSwissWorkspaceUiTest {
             compose.onNode(send).assertIsDisplayed().assertIsNotEnabled()
             compose.onNode(question).performTextReplacement("Синтетический черновик")
             assertEnabledSendTouchTarget(send)
-            reveal(hasTestTag("dv_ai_guide")).assertHeightIsAtLeast(48.dp).assertHasClickAction().performClick()
+            openGuideWithTouch()
             await(hasText("Справка без сети") and hasAnyAncestor(isDialog()))
             compose.onNodeWithText("Что видно на карте без сети?").assertExists()
             compose.onNodeWithText("Закрыть справку").performClick()
@@ -296,6 +296,17 @@ class AiSwissWorkspaceUiTest {
         val minTouch = with(node.layoutInfo.density) { 48.dp.toPx() }
         assertTrue("Send touch target width must be at least 48dp", bounds.width >= minTouch)
         assertTrue("Send touch target height must be at least 48dp", bounds.height >= minTouch)
+    }
+
+    private fun openGuideWithTouch() {
+        val target = reveal(hasTestTag("dv_ai_guide"))
+        target.assertTextContains("Офлайн-справка").assertIsEnabled().assertHasClickAction()
+        val node = target.fetchSemanticsNode()
+        val bounds = node.touchBoundsInRoot
+        val minimum = with(node.layoutInfo.density) { 48.dp.toPx() }
+        assertTrue("Offline guide touch target width must be at least 48dp", bounds.width >= minimum)
+        assertTrue("Offline guide touch target height must be at least 48dp", bounds.height >= minimum)
+        target.performTouchInput { click(center) }
     }
 
     private fun await(matcher:SemanticsMatcher):SemanticsNodeInteraction{
