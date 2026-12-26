@@ -1,0 +1,267 @@
+name: DALVETER UI Knowledge atlas actual consumer RED
+on:
+  push:
+    branches: ['integration/petro-ui-knowledge-hero-atlas-20261226']
+    paths: ['.github/workflows/petro-ui-knowledge-hero-atlas-red.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-ui-knowledge-hero-atlas-red
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-ui-knowledge-hero-atlas-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'd5282aa1219bc8017d5769f25817f43e42b0f501' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[ui-knowledge-hero-atlas-red]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: d5282aa1219bc8017d5769f25817f43e42b0f501
+      SOURCE_TREE: 338173c6f38e0dce78abcdc9212103bccf1c3c3b
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact expanded parent, unchanged production and test-only scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD | LC_ALL=C sort)" = "$(printf 'A\t%s\nA\t%s\n' '.github/workflows/petro-ui-knowledge-hero-atlas-red.yml' 'app/src/test/java/ru/dikora/app/ui/screens/KnowledgeHeroThemeArtworkUiTest.kt')"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/KnowledgeHeroThemeArtworkUiTest.kt)" = 'b7ea14873f8b8e6eca509d2a585686fb45f24be3'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/KnowledgeScreen.kt)" = 'c96f8c9063659c6fe473b1d50031e1f154f1c986'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/KnowledgeCollectionsAndReader.kt)" = 'cfa57ca11c428e79157e5b917b49537152d15785'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/HomeDashboardComponents.kt)" = '41aecc4f0dd0aab4fbf609af5ac0e3276ae8dfdb'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DalveterV2Presentation.kt)" = 'ff447c15eeb9ad370da1ac7811aed4b320c6260a'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DalveterV2ThemeArtwork.kt)" = 'e958db6225fb48825bc93f3a4326f9edfeab9953'
+          test "$(git rev-parse HEAD:app/src/main/assets/knowledge/catalog-v1.json)" = '907b429a92f0935c759f4781c43ccba235065b7d'
+          test "$(git rev-parse HEAD:app/src/main/assets/knowledge/photo-credits.json)" = 'e02bcb741b42de0bfcd0a951dae9a8a9c895778a'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/KnowledgeCatalogueExpressiveUiTest.kt)" = '0a436b32ed93c1adb1084fd966e91c66c00bc4ec'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/KnowledgeV2PresentationUiTest.kt)" = 'e32bf7112b3368eac2c81495b24f328b37a3e16d'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/KnowledgeHomeStyleHeroUiTest.kt)" = 'c5fa57ce024207cf55146f035916ced2ddf1c584'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/theme/DalveterV2ThemeArtworkAssetTest.kt)" = 'cefa19bd033a8dcc315fcd9196b3faab0d7cac2b'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/theme/DalveterV2ThemeArtworkNativeUiTest.kt)" = '184f3878f7c325ce0ee329567c6cc834332894c3'
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/README.md)" = '980a9e8c7821c976bd4dcdf7e6c34fefc4d9ffbb'
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/aurora.webp)" = '0ef56fde7e5b00f65eb00f05a8c5ae3e64f2e9eb'
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/graphite.webp)" = 'bf3d1a5762412ff57020af7e2375f760bf314dcd'
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/lake.webp)" = '82f1fc73f34b39d391ff5556825dbc998dad42ba'
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/manifest.json)" = '04b343913a88ea80e8e37132950a082d4923518d'
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/marble.webp)" = '76130e30d8d7d80f1ddb675369c23133c487726a'
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/stone.webp)" = '87d2378b8d215bdcb2f1a5239c3ee751295de618'
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/taiga.webp)" = '0df8124803cdeabdc4296052dc50212962293bf7'
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/wood.webp)" = 'c2ce9c2ac43822fa2cce21af03877723a39f1792'
+          printf '%s\n' 'c92c315c62703bcb49bc0988abdb62a32e7337379aad2199a5f12333aaa86a14  app/src/test/java/ru/dikora/app/ui/screens/KnowledgeHeroThemeArtworkUiTest.kt' | sha256sum --check
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '%s\n' '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar' '658a02e1b10f5ef0e7fd2e8bd448eb071dd6a60e05e5bc457e16dedb8b5e71c5  gradle/verify-no-packaging.init.gradle' '7e950549af35ec53b15ab37f27ac51e8bf641e08c0c736a0e6d2640c9e83cff9  gradle/arena-tests.init.gradle' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-ui-knowledge-home-hero-red" >> "$GITHUB_ENV"
+          echo 'KNOWLEDGE_HERO_ATLAS_RED_SCOPE_OK exact accepted art closure/unchanged Knowledge source, one test and workflow'
+      - name: Require exact accepted Stage B native artwork receipt metadata
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYCODE'
+          import json,os,urllib.request
+          receipts=[
+              (51962870569,160659904453,'5a2f93a7a74f8bce922c440b3abea6c3e5465f7a',
+               'integration/petro-v2-theme-art-20261226','.github/workflows/petro-ui-theme-art-compact-retry.yml',
+               ('Verify reviewed parent and toolchain','Verify exact Stage A and prior native motif diagnostic metadata',
+                'Run exact seventeen native artwork and prior controls tests without packages','Require seventeen tests and seven actual native artwork receipts')),
+          ]
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+          opener=urllib.request.build_opener(NoRedirect())
+          def get(path):
+              # Exact fixed public-repo metadata endpoints only. No redirect may
+              # forward the short-lived read-only Authorization header.
+              import re
+              assert re.fullmatch(r'[0-9]+(?:/jobs\?filter=latest&per_page=100)?',path)
+              url='https://api.github.com/repos/turrope13/DALVETER/actions/runs/'+path
+              req=urllib.request.Request(url,
+                  headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with opener.open(req,timeout=30) as resp:
+                  assert resp.geturl()==url and resp.status==200
+                  data=resp.read(2_000_001)
+                  assert len(data)<=2_000_000
+                  return json.loads(data)
+          for run,job,head,branch,path,steps in receipts:
+              r=get(str(run));j=get(str(run)+'/jobs?filter=latest&per_page=100')
+              assert r['id']==run and r['head_sha']==head and r['head_branch']==branch and r['path'].split('@',1)[0]==path
+              assert r['status']=='completed' and r['conclusion']=='success' and r['run_attempt']==1
+              assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['event']=='push'
+              assert r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+              assert j['total_count']==1 and len(j['jobs'])==1
+              actual=j['jobs'][0]
+              assert actual['id']==job and actual['run_id']==run and actual['head_sha']==head and actual['name']=='verify'
+              assert actual['status']=='completed' and actual['conclusion']=='success'
+              seen={s['name']:(s['status'],s['conclusion']) for s in actual['steps']}
+              for step in ('Checkout exact SHA without retained credentials',)+steps:
+                  assert seen.get(step)==('completed','success')
+              print('KNOWLEDGE_ATLAS_STAGE_B_RECEIPT_OK',run,job)
+          PYCODE
+      - name: Run exact twelve Knowledge atlas consumer tests without native AI or packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          test -z "${DALVETER_PREVIEW_DIR:-}"
+          cat > "$RUNNER_TEMP/knowledge-hero-test-output.gradle" <<'GROOVY'
+          import org.gradle.api.tasks.testing.Test
+          gradle.beforeProject { p ->
+              if (p.path == ':app') {
+                  p.tasks.withType(Test).configureEach { t ->
+                      if (t.name == 'testDebugUnitTest') {
+                          t.reports.junitXml.outputPerTestCase = true
+                      }
+                  }
+              }
+          }
+          GROOVY
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Pkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+            -I "$RUNNER_TEMP/knowledge-hero-test-output.gradle"
+            :app:testDebugUnitTest
+            --tests 'ru.dikora.app.ui.screens.KnowledgeHeroThemeArtworkUiTest.taigaActualCatalogueAtlasPhoto'
+            --tests 'ru.dikora.app.ui.screens.KnowledgeHeroThemeArtworkUiTest.marbleActualCatalogueAtlasPhoto'
+            --tests 'ru.dikora.app.ui.screens.KnowledgeHeroThemeArtworkUiTest.auroraActualCatalogueAtlasPhoto'
+            --tests 'ru.dikora.app.ui.screens.KnowledgeHeroThemeArtworkUiTest.graphiteActualCatalogueAtlasPhoto'
+            --tests 'ru.dikora.app.ui.screens.KnowledgeHeroThemeArtworkUiTest.woodActualCatalogueAtlasPhoto'
+            --tests 'ru.dikora.app.ui.screens.KnowledgeHeroThemeArtworkUiTest.lakeActualCatalogueAtlasPhoto'
+            --tests 'ru.dikora.app.ui.screens.KnowledgeHeroThemeArtworkUiTest.stoneActualCatalogueAtlasPhoto'
+            --tests 'ru.dikora.app.ui.screens.KnowledgeHeroThemeArtworkUiTest.legacyCatalogueNoAtlasPhoto'
+            --tests 'ru.dikora.app.ui.screens.KnowledgeHeroThemeArtworkUiTest.glassOffCatalogueNoAtlasPhoto'
+            --tests 'ru.dikora.app.ui.screens.KnowledgeHeroThemeArtworkUiTest.zeroIntensityCatalogueNoAtlasPhoto'
+            --tests 'ru.dikora.app.ui.screens.KnowledgeHeroThemeArtworkUiTest.enlargedCatalogueNoAtlasPhoto'
+            --tests 'ru.dikora.app.ui.screens.KnowledgeHeroThemeArtworkUiTest.intermediateFontKeepsHomeHeroWithoutAtlasPhoto')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/knowledge-hero-dry.txt" 2>&1 || { echo KNOWLEDGE_HERO_DRY_RUN_FAILED; exit 1; }
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/knowledge-hero-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/knowledge-hero-dry.txt"; then exit 1; fi
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/knowledge-hero-test.log" 2>&1 || rc=$?
+          echo "KNOWLEDGE_HOME_HERO_RED_GRADLE_RC=$rc"
+          printf "%s\n" "$rc" > "$RUNNER_TEMP/knowledge-hero-red-rc.txt"
+          test "$rc" -eq 1
+
+
+      - name: Require seven actual missing art cases and five unaffected controls
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          test -z "${DALVETER_PREVIEW_DIR:-}"
+          python3 - <<'PYCODE'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          log=Path(os.environ['RUNNER_TEMP'])/'knowledge-hero-test.log'
+          allowed_files={'KnowledgeHeroThemeArtworkUiTest.kt','KnowledgeScreen.kt','KnowledgeCollectionsAndReader.kt','DalveterV2ThemeArtwork.kt','DalveterV2Presentation.kt'}
+          compile_labels={
+              'unresolved reference':'unresolved_reference','cannot access':'access',
+              'type mismatch':'type_mismatch','argument type mismatch':'type_mismatch','no value passed':'missing_argument',
+              'cannot find a parameter':'named_argument','too many arguments':'extra_argument',
+              'overload resolution ambiguity':'overload_ambiguity','conflicting overloads':'overload_conflict',
+              'cannot infer':'type_inference','not enough information':'type_inference','expecting':'syntax',
+              'unexpected tokens':'syntax','composable invocations':'compose_context','suspend function':'coroutine_context',
+              'smart cast':'smart_cast','must be initialized':'initialization','invisible reference':'access',
+              'redeclaration':'redeclaration','no such method':'linkage',
+          }
+          if log.is_file() and not log.is_symlink() and log.stat().st_size<=16_000_000:
+              text=log.read_text(errors='replace')
+              failed_tasks=set(re.findall(r'(?m)^> Task (:app:(?:compileDebugKotlin|compileDebugUnitTestKotlin|testDebugUnitTest|compileDebugJavaWithJavac|compileDebugUnitTestJavaWithJavac)) FAILED\s*$',text))
+              for t in sorted(failed_tasks):print('KNOWLEDGE_ATLAS_SAFE_GRADLE_TASK',t)
+              # Only fixed basenames and bounded line/column numbers, never file paths/error strings.
+              diagnostics=[]
+              for line in text.splitlines():
+                  if not line.startswith(('e: ','error: ')):continue
+                  m=re.search(r'([A-Za-z0-9_]+\.kt):(\d{1,5})(?::(\d{1,5}))?',line)
+                  if not m:m=re.search(r'([A-Za-z0-9_]+\.kt):\s*\((\d{1,5}),\s*(\d{1,5})\)',line)
+                  if not m:continue
+                  labels=sorted({v for k,v in compile_labels.items() if k in line.lower()})
+                  f,l,c=m.groups()
+                  diagnostics.append((f if f in allowed_files else 'other',int(l),int(c or 0),','.join(labels) if labels else 'unclassified'))
+              for f,l,c,labels in sorted(set(diagnostics))[:30]:
+                  print('KNOWLEDGE_ATLAS_SAFE_COMPILE',f,l,c,labels)
+              generic={'outofmemoryerror':'oom','java heap space':'oom','daemon disappeared':'daemon',
+                       'could not resolve':'dependency_resolution','could not download':'dependency_download',
+                       'connection timed out':'network_timeout','read timed out':'network_timeout',
+                       'no space left on device':'disk','sdk location not found':'sdk','no tests found':'selector'}
+              for marker,label in generic.items():
+                  if marker in text.lower():print('KNOWLEDGE_ATLAS_SAFE_GRADLE_CATEGORY',label)
+          else:print('KNOWLEDGE_ATLAS_SAFE_GRADLE_LOG unavailable_or_oversized')
+          cls='ru.dikora.app.ui.screens.KnowledgeHeroThemeArtworkUiTest'
+          expected={'taigaActualCatalogueAtlasPhoto': ('taiga', 1), 'marbleActualCatalogueAtlasPhoto': ('marble', 1), 'auroraActualCatalogueAtlasPhoto': ('aurora', 1), 'graphiteActualCatalogueAtlasPhoto': ('graphite', 1), 'woodActualCatalogueAtlasPhoto': ('wood', 1), 'lakeActualCatalogueAtlasPhoto': ('lake', 1), 'stoneActualCatalogueAtlasPhoto': ('stone', 1), 'legacyCatalogueNoAtlasPhoto': ('legacy', 0), 'glassOffCatalogueNoAtlasPhoto': ('off', 0), 'zeroIntensityCatalogueNoAtlasPhoto': ('zero', 0), 'enlargedCatalogueNoAtlasPhoto': ('large', 0), 'intermediateFontKeepsHomeHeroWithoutAtlasPhoto': ('medium', 0)}
+          seen=set();red=passed=0;rejected=False
+          types={'java.lang.AssertionError','java.lang.IllegalStateException','java.lang.IllegalArgumentException','java.lang.NullPointerException','java.lang.IndexOutOfBoundsException','java.lang.SecurityException','java.lang.NoSuchMethodError','androidx.compose.ui.test.ComposeTimeoutException','kotlinx.coroutines.TimeoutCancellationException','java.util.concurrent.TimeoutException','org.junit.ComparisonFailure'}
+          categories={'KNOWLEDGE_HERO_ATLAS_REQUIRED':'missing_atlas','Read-only public catalogue fixture':'unexpected_write','performScrollTo':'scroll','assertIsDisplayed':'display','assertExists':'exists','assertHeightIsAtLeast':'height','assertWidthIsAtLeast':'width','Could not find':'missing_node','multiple nodes':'multiple_nodes','assertEquals':'assert_equals','assertFalse':'assert_false','assertTrue':'assert_true'}
+          def issue(code):
+              global rejected
+              rejected=True;print('KNOWLEDGE_HERO_ATLAS_RED_REJECT',code,flush=True)
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          if len(files)!=1:issue('wrong_xml_count')
+          for f in files[:2]:
+              if not f.is_file() or f.is_symlink() or f.stat().st_size>4_000_000:issue('invalid_xml');continue
+              try: root=ET.parse(f).getroot()
+              except (ET.ParseError,OSError):issue('invalid_xml');continue
+              for c in root.iter('testcase'):
+                  m=c.get('name')
+                  if c.get('classname')!=cls or m not in expected or m in seen:issue('unexpected_or_duplicate_test');continue
+                  seen.add(m);scope,art=expected[m]
+                  rows=[l.strip() for out in c.findall('system-out') for l in (out.text or '').splitlines() if l.strip().startswith('KNOWLEDGE_HERO_ATLAS_')]
+                  fs=c.findall('failure');errs=c.findall('error');skip=c.find('skipped') is not None
+                  if fs or errs:
+                      for e in (fs+errs)[:3]:
+                          typ=e.get('type','');msg=e.get('message','');stack=e.text or ''
+                          print('KNOWLEDGE_ATLAS_SAFE_TYPE',m,typ if typ in types else 'unclassified')
+                          labels=sorted({v for k,v in categories.items() if k.lower() in (msg+' '+stack).lower()});print('KNOWLEDGE_ATLAS_SAFE_CATEGORIES',m,','.join(labels) if labels else 'unclassified')
+                          for file,line in re.findall(r'\(([A-Za-z0-9_]+\.kt):(\d{1,5})\)',stack)[:30]:
+                              if file in allowed_files: print('KNOWLEDGE_ATLAS_SAFE_FRAME',m,file,int(line))
+                  control=f'KNOWLEDGE_HERO_ATLAS_CONTROLS_OK scope={scope} expected={art}'
+                  if skip or errs:issue('error_or_skip_'+m);continue
+                  if art:
+                      if rows!=[control] or len(fs)!=1:issue('expected_single_missing_slot_after_controls_'+m);continue
+                      fail=fs[0];msg=fail.get('message','');stack=fail.text or ''
+                      if fail.get('type')!='java.lang.AssertionError' or len(msg)>400 or 'Suppressed:' in stack or 'Caused by:' in stack or 'Suppressed:' in msg or 'Caused by:' in msg:issue('unrelated_failure_'+m);continue
+                      if msg.removeprefix('java.lang.AssertionError: ')!=f'KNOWLEDGE_HERO_ATLAS_REQUIRED scope={scope} actual=0 expected:<1> but was:<0>':issue('wrong_assertion_'+m);continue
+                      frame=re.search(r'\bat '+re.escape(cls)+r'\.exercise\(KnowledgeHeroThemeArtworkUiTest\.kt:(164|165)\)',stack)
+                      if not frame:issue('wrong_assertion_frame_'+m);continue
+                      red+=1;print('KNOWLEDGE_HERO_ATLAS_EXPECTED_RED',m,scope)
+                  else:
+                      if fs or rows!=[control,f'KNOWLEDGE_HERO_ATLAS_PASS scope={scope} expected=0']:issue('fallback_control_failed_'+m);continue
+                      passed+=1;print('KNOWLEDGE_HERO_ATLAS_CONTROL_PASS',m,scope)
+          for m in sorted(set(expected)-seen):print('KNOWLEDGE_HERO_ATLAS_MISSING',m)
+          rc=Path(os.environ['RUNNER_TEMP'])/'knowledge-hero-red-rc.txt'
+          if not rc.is_file() or rc.read_text().strip()!='1':issue('wrong_gradle_rc')
+          print(f'KNOWLEDGE_HERO_ATLAS_RED_TESTS executed={len(seen)} expected_missing={red} controls_pass={passed} skipped=0')
+          if seen!=set(expected) or red!=7 or passed!=5:issue('wrong_exact_counts')
+          if rejected:raise SystemExit(1)
+          print('KNOWLEDGE_HERO_ATLAS_RED_CONFIRMED expected_missing=7 controls_pass=5')
+          PYCODE
