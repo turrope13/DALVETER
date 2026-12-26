@@ -37,23 +37,18 @@ def valid_license_url(code, value):
 
 def app_accepts_license(code, value):
     """Same deed rules as KnowledgePhotoMetadata.knowledgeLicenseMatches."""
-    if not isinstance(code, str) or not safe_https(value):
-        return False
-    url = urlsplit(value)
-    if url.hostname != "creativecommons.org" or url.query or url.fragment:
+    if not isinstance(code, str):
         return False
     key = code.strip().upper().replace(" ", "-")
-    if key in ("CC0", "CC0-1.0"):
-        pattern = r"/publicdomain/zero/1\.0"
-    elif key == "PUBLIC-DOMAIN":
-        pattern = r"/publicdomain/mark/1\.0"
-    elif key.startswith("CC-BY-SA-"):
-        pattern = r"/licenses/by-sa/[0-9.]+"
-    elif key.startswith("CC-BY-"):
-        pattern = r"/licenses/by/[0-9.]+"
-    else:
+    if key == "CC0":
+        key = "CC0-1.0"
+    if key == "PUBLIC-DOMAIN":
+        key = "Public-domain"
+    if not safe_https(value) or not value.startswith("https://"):
         return False
-    return re.fullmatch(pattern + r"(?:/deed\.[a-zA-Z-]+)?/?", url.path) is not None
+    if urlsplit(value).netloc not in ("creativecommons.org", "creativecommons.org:443"):
+        return False
+    return valid_license_url(key, value)
 
 def license_findings(catalog, credits):
     """Problems that would hide a photo or break the offline license audit."""
