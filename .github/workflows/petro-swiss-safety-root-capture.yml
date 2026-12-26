@@ -1,0 +1,300 @@
+name: DALVETER Swiss actual native Safety root screenshot
+on:
+  push:
+    branches: ['integration/petro-swiss-safety-root-capture-20261226']
+    paths: ['.github/workflows/petro-swiss-safety-root-capture.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-swiss-safety-root-capture
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-swiss-safety-root-capture-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'e2e21d90446c5b5e0a006211cceceec99d4252e4' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[swiss-safety-root-capture]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: e2e21d90446c5b5e0a006211cceceec99d4252e4
+      SOURCE_TREE: bb4cdb20e112fc72c5c1abc0e65aa8acb2550de6
+      SAFETY_GREEN_HEAD: e2e21d90446c5b5e0a006211cceceec99d4252e4
+      SAFETY_GREEN_RUN: '51992137117'
+      SAFETY_GREEN_JOB: '160752602679'
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact accepted source and capture-test-only scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' .github/workflows/petro-swiss-safety-root-capture.yml app/src/test/java/ru/dikora/app/ui/SwissSafetyActualRootCaptureTest.kt)"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissSafetyActualRootCaptureTest.kt)" = "9329b7eff7fcd3cc747f1dc1d2d237ef965c27a5"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/SafetyScreen.kt)" = "9e376b0403b5e40a78f593f338ae953d42ad4a16"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/DikoraApp.kt)" = "48be92592631993c19ea922a840ffe479e0be46a"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/SwissSafetyOverview.kt)" = "2613032d66cf2bc63155cdcea42c1a3bf8486b30"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DikoraDesignSystem.kt)" = "e8ee10f26644603d8cf9acc617b7714a0107f09f"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissSafetyOverviewRootUiTest.kt)" = "9451d9aa20074acbeaf899a669bab2fe93f9250a"
+          test "$(git rev-parse HEAD:.github/workflows/petro-swiss-safety-label-green.yml)" = "b91403c6ad506f98df3ad2140862e52c58588d89"
+          test "$(git rev-parse HEAD:.github/workflows/petro-swiss-safety-label-diagnostic.yml)" = "02a24b89422c0793c52ab996b7e4e6a1f47cc541"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/SwissSafetyHeader.kt)" = "8178304d3bfd6a802ad2e1d2448b4af3b137a7b0"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/data/safety/SafetyReminderScheduler.kt)" = "a27f4de9a8cda7d1e0d211c9093d953aa0e141d5"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DalveterSwissPresentation.kt)" = "010eb92c1f50832ec2ecf1e745c61700009f8835"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissSafetyPresentationUiTest.kt)" = "d30f61ceaa01b208285465b416222646791e30f0"
+          test "$(git rev-parse HEAD:.github/workflows/petro-swiss-safety-green.yml)" = "fec347806891f47d0d3a00cf35c0719671b2fd18"
+          test "$(git rev-parse HEAD:app/src/main/assets/images/dalveter/themes-v2/stone.webp)" = "87d2378b8d215bdcb2f1a5239c3ee751295de618"
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-expanded.index"
+          git read-tree HEAD
+          git update-index --force-remove ".github/workflows/petro-swiss-safety-root-capture.yml" "app/src/test/java/ru/dikora/app/ui/SwissSafetyActualRootCaptureTest.kt"
+          test "$(git write-tree)" = "$SOURCE_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-expanded.index"
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '%s\n' '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar' '658a02e1b10f5ef0e7fd2e8bd448eb071dd6a60e05e5bc457e16dedb8b5e71c5  gradle/verify-no-packaging.init.gradle' '7e950549af35ec53b15ab37f27ac51e8bf641e08c0c736a0e6d2640c9e83cff9  gradle/arena-tests.init.gradle' '1faa5c3a8e099059758e543d2a46e125293009296fea32b5ab092577045677de  gradle/preview-screenshots.init.gradle' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-swiss-safety-root-capture" >> "$GITHUB_ENV"
+          echo "DALVETER_PREVIEW_DIR=$RUNNER_TEMP/swiss-safety-root-native-png" >> "$GITHUB_ENV"
+          echo 'SWISS_SAFETY_ROOT_CAPTURE_SCOPE_OK test-only; actual accepted Safety root and strict30 unchanged'
+      - name: Bind exact thirty actual Safety root and retained controls GREEN metadata
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYCODE'
+          import json,os,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):return None
+          opener=urllib.request.build_opener(NoRedirect())
+          def get(url):
+              assert url in ('https://api.github.com/repos/turrope13/DALVETER/actions/runs/51992137117',
+                             'https://api.github.com/repos/turrope13/DALVETER/actions/runs/51992137117/jobs?filter=latest&per_page=100')
+              req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],
+                  'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with opener.open(req,timeout=30) as resp:
+                  assert resp.geturl()==url and resp.status==200
+                  data=resp.read(2_000_001)
+                  assert len(data)<=2_000_000
+                  return json.loads(data)
+          url='https://api.github.com/repos/turrope13/DALVETER/actions/runs/51992137117'
+          r=get(url);j=get(url+'/jobs?filter=latest&per_page=100')
+          assert r['id']==51992137117 and r['head_sha']==os.environ['SAFETY_GREEN_HEAD'] and r['status']=='completed' and r['conclusion']=='success' and r['run_attempt']==1
+          assert r['event']=='push' and r['head_branch']=='integration/petro-swiss-safety-label-green-20261226' and r['name']=='DALVETER Swiss Safety guest overview label GREEN (no packages)'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-swiss-safety-label-green.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER'
+          assert r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0]
+          assert job['id']==160752602679 and job['run_id']==51992137117 and job['head_sha']==os.environ['SAFETY_GREEN_HEAD']
+          assert job['status']=='completed' and job['conclusion']=='success' and job['name']=='verify'
+          observed={q['name']:(q['status'],q['conclusion']) for q in job['steps']}
+          for n in ('Verify source scope and existing wrapper','Require actual accepted scoped Safety overview RED metadata',
+                    'Bind exact previous failed Safety overview GREEN metadata','Bind exact previous failed Safety label assertion diagnostic metadata',
+                    'Bind exact previous failing per-label diagnostics metadata','Run exact thirty Safety cases and retained controls',
+                    'Require exact thirty passing tests and real control receipts'):
+              assert observed.get(n)==('completed','success')
+          print('SWISS_SAFETY_ROOT_CAPTURE_PRIOR_GREEN_OK exact successful prior30/30 plus six complete label measurements')
+          PYCODE
+      - name: Capture actual native Swiss Safety full root overview in isolated empty guest
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          test ! -e "$DALVETER_PREVIEW_DIR"
+          mkdir "$DALVETER_PREVIEW_DIR"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle -I gradle/preview-screenshots.init.gradle
+            :app:testDebugUnitTest
+            --tests 'ru.dikora.app.ui.SwissSafetyActualRootCaptureTest.actualEmptySwissSafetyRootGuestNativeFrame')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/capture-dry.txt" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/capture-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*)[[:space:]]' "$RUNNER_TEMP/capture-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/capture-test.log" 2>&1 || rc=$?
+          echo "SWISS_SAFETY_ROOT_CAPTURE_GRADLE_RC=$rc"
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/context-capture-rc"
+          test "$rc" -eq 0
+      - name: Require exact successful geometry/privacy guarded native test
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain --untracked-files=no)"
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PYCODE'
+          import os,re,json,xml.etree.ElementTree as ET
+          from collections import Counter
+          from pathlib import Path
+          cls='ru.dikora.app.ui.SwissSafetyActualRootCaptureTest'
+          method='actualEmptySwissSafetyRootGuestNativeFrame'
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          if len(files)!=1:raise SystemExit('SAFETY_ROOT_CAPTURE_DIAG_XML_COUNT')
+          p=files[0]
+          assert p.name=='TEST-'+cls+'.xml' and 0<p.stat().st_size<=4_000_000
+          r=ET.parse(p).getroot()
+          assert r.tag=='testsuite' and r.get('name')==cls
+          cases=r.findall('testcase');assert len(cases)==len(list(r.iter('testcase')))==1
+          c=cases[0];assert c.get('classname')==cls and c.get('name')==method
+          f=c.find('failure');errs=c.find('error');skip=c.find('skipped')
+          if f is not None or errs is not None:
+              x=f if f is not None else errs
+              typ=x.get('type','');allowed={'java.lang.AssertionError','java.lang.IllegalStateException','java.lang.IllegalArgumentException','androidx.compose.ui.test.ComposeTimeoutException'}
+              print('SWISS_SAFETY_ROOT_CAPTURE_DIAG',typ if typ in allowed else 'other')
+              for frame in re.findall(r'(?m)^\s*at (ru\.dikora\.app\.[A-Za-z0-9_$.]{1,120}\([A-Za-z0-9_]{1,80}\.kt:[0-9]{1,6}\))',x.text or '')[:4]:print('SWISS_SAFETY_ROOT_CAPTURE_FRAME',frame)
+          assert f is None and errs is None and skip is None
+          assert all(r.get(k)==v for k,v in {'tests':'1','failures':'0','errors':'0','skipped':'0'}.items())
+          assert (Path(os.environ['RUNNER_TEMP'])/'context-capture-rc').read_text()=='0\n'
+          prefix=('SWISS_SAFETY_ROOT_CAPTURE_VERIFIED','SWISS_SAFETY_ROOT_CAPTURE_NATIVE_PHOTO_OK')
+          def rows(nodes):return [l for t in nodes for l in (t.text or '').splitlines() if l.startswith(prefix)]
+          suite=rows(r.findall('system-out'));per=rows(c.findall('system-out'))
+          assert suite or per
+          assert not(suite and per) or Counter(suite)==Counter(per)
+          marks=suite if suite else per
+          assert len(marks)==2
+          proof=[re.fullmatch(r'SWISS_SAFETY_ROOT_CAPTURE_VERIFIED routes=3 dock=0 warningFirst=(true|false) dialFirst=(true|false) warningReachable=true dialReachable=true back=true empty=true permissionDenied=true launches=0 alarms=0',l) for l in marks]
+          proof=[m for m in proof if m];assert len(proof)==1
+          warning_first,dial_first=(x=='true' for x in proof[0].groups())
+          photo=[re.fullmatch(r'SWISS_SAFETY_ROOT_CAPTURE_NATIVE_PHOTO_OK samples=36 matched=([0-9]{1,2}) colors=([0-9]{1,2})',l) for l in marks]
+          photo=[m for m in photo if m]
+          assert len(photo)==1
+          matches,colors=map(int,photo[0].groups())
+          assert 29<=matches<=36 and 12<=colors<=36
+          print('SWISS_SAFETY_ROOT_CAPTURE_NATIVE_TEST_PASS empty guest, actual3 routes, no dock, original warning/112 reachable; native crop',matches,'/36',colors,'colors', 'warningFirst='+str(warning_first).lower(),'dialFirst='+str(dial_first).lower())
+          (Path(os.environ['RUNNER_TEMP'])/'safety-root-native-proof.json').write_text(json.dumps({'matched':matches,'colors':colors,'warning_first':warning_first,'dial_first':dial_first}))
+          PYCODE
+      - name: Verify only one original screenshot PNG and create bounded manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PYCODE'
+          import os, hashlib, struct, zlib, json
+          from pathlib import Path
+          d=Path(os.environ['DALVETER_PREVIEW_DIR'])
+          assert d.is_dir() and not d.is_symlink()
+          expected={'swiss-safety-root-guest.png'}
+          entries=list(d.iterdir())
+          assert {p.name for p in entries}==expected and all(p.is_file() and not p.is_symlink() for p in entries)
+          file_hashes=set(); pixel_hashes=set(); sampled_fingerprints=[]
+          def paeth(a,b,c):
+              p=a+b-c; pa,pb,pc=abs(p-a),abs(p-b),abs(p-c)
+              return a if pa<=pb and pa<=pc else b if pb<=pc else c
+          for file in sorted(entries):
+              b=file.read_bytes()
+              assert 1000<len(b)<8_000_000 and b[:8]==b'\x89PNG\r\n\x1a\n'
+              pos=8; chunks=[]; seen_chunks=set(); header=None; ended=False; data_closed=False
+              while pos+12<=len(b):
+                  n,k=struct.unpack('>I4s',b[pos:pos+8])
+                  assert pos+12+n<=len(b)
+                  c=b[pos+8:pos+8+n]
+                  assert zlib.crc32(k+c)&0xffffffff==int.from_bytes(b[pos+8+n:pos+12+n],'big')
+                  # Native Android screenshots previously verified use exactly these
+                  # harmless colour metadata chunks. Reject arbitrary text/EXIF/ICC and trailing bytes.
+                  assert k in {b'IHDR',b'IDAT',b'IEND',b'sRGB',b'sBIT'}
+                  if k!=b'IDAT': assert k not in seen_chunks
+                  if k==b'IHDR':
+                      assert pos==8 and n==13
+                      header=struct.unpack('>IIBBBBB',c)
+                      assert header[:3]==(390,844,8) and header[3] in (2,6) and header[4:]==(0,0,0)
+                  elif k==b'IDAT':
+                      assert header and not data_closed
+                      chunks.append(c)
+                  elif k==b'IEND':
+                      assert n==0 and chunks
+                      ended=True
+                  else:
+                      assert header and not chunks
+                      if k==b'sRGB': assert n==1 and c[0] in range(4)
+                      if k==b'sBIT': assert n==(3 if header[3]==2 else 4) and all(1<=x<=8 for x in c)
+                  if chunks and k!=b'IDAT': data_closed=True
+                  seen_chunks.add(k)
+                  pos+=n+12
+                  if ended: break
+              assert ended and pos==len(b) and header and chunks
+              w,h,_,color,*_=header
+              channels=3 if color==2 else 4;stride=w*channels
+              size=(stride+1)*h
+              z=zlib.decompressobj()
+              raw=z.decompress(b''.join(chunks),size+1)
+              assert len(raw)==size and z.eof and not z.unconsumed_tail and not z.unused_data
+              prev=bytearray(stride);seen_colors=set();pixel_bytes=hashlib.sha256();sample=[]
+              for y in range(h):
+                  row=bytearray(raw[y*(stride+1)+1:(y+1)*(stride+1)]);mode=raw[y*(stride+1)]
+                  assert mode<=4
+                  for x in range(stride):
+                      a=row[x-channels] if x>=channels else 0;bb=prev[x];cc=prev[x-channels] if x>=channels else 0
+                      v=a if mode==1 else bb if mode==2 else (a+bb)//2 if mode==3 else paeth(a,bb,cc) if mode==4 else 0
+                      row[x]=(row[x]+v)&255
+                  if channels==4: assert all(row[j]==255 for j in range(3,stride,4)), 'nonopaque native screenshot'
+                  # Normalize RGBA/RGB to actual RGB content for duplicate checks.
+                  rgb=bytes(row) if channels==3 else bytes(v for j,v in enumerate(row) if j%4!=3)
+                  pixel_bytes.update(rgb)
+                  if y%7==0:
+                      for x in range(0,len(rgb),3*7):
+                          v=tuple(rgb[x:x+3]);seen_colors.add(v);sample.append(v)
+                  prev=row
+              assert len(seen_colors)>=24,'blank or near-blank native screenshot'
+              digest=hashlib.sha256(b).hexdigest();pixels=pixel_bytes.hexdigest()
+              assert digest not in file_hashes and pixels not in pixel_hashes,'duplicate screenshot'
+              file_hashes.add(digest);pixel_hashes.add(pixels);sampled_fingerprints.append(sample)
+              print('SWISS_SAFETY_ROOT_PNG_OK',file.name,w,h,digest,pixels)
+          # More than encoded byte differences: every pair must render distinct colour content.
+          for i,a in enumerate(sampled_fingerprints):
+              for b in sampled_fingerprints[i+1:]:
+                  assert len(a)==len(b) and sum(x!=y for x,y in zip(a,b))>=24,'near-duplicate visual rendering'
+          assert len(file_hashes)==len(pixel_hashes)==1
+          print('SWISS_SAFETY_ROOT_NATIVE_CAPTURE_COUNT=1 synthetic Robolectric; no physical-device claim')
+          proof_path=Path(os.environ['RUNNER_TEMP'])/'safety-root-native-proof.json'
+          assert proof_path.is_file() and proof_path.stat().st_size<=200
+          p=json.loads(proof_path.read_text());assert set(p)=={'matched','colors','warning_first','dial_first'}
+          assert type(p['matched']) is int and 29<=p['matched']<=36 and type(p['colors']) is int and 12<=p['colors']<=36
+          assert type(p['warning_first']) is bool and type(p['dial_first']) is bool
+          manifest={'kind':'synthetic_robolectric_actual_dikora_root_safety_overview','physical_device':False,
+              'accepted_source_commit':'e2e21d90446c5b5e0a006211cceceec99d4252e4','accepted_source_tree':'bb4cdb20e112fc72c5c1abc0e65aa8acb2550de6',
+              'capture_commit':os.environ['GITHUB_SHA'],'prior_run':51992137117,'prior_job':160752602679,
+              'file':{'name':'swiss-safety-root-guest.png','width':390,'height':844,'sha256':digest,'pixel_sha256':pixels,'opaque':True},
+              'proof':{'real_rows':3,'root_dock_tabs':0,'photo_samples':36,'photo_matched':p['matched'],'photo_colors':p['colors'],
+              'warning_first_fold':p['warning_first'],'dial_112_first_fold':p['dial_first'],'warning_reachable':True,'dial_112_reachable':True,
+              'empty_guest':True,'notification_permission_denied_shadow':True,'external_launches':0,'alarms':0}}
+          with (d/'swiss-safety-root-guest.manifest.json').open('x',encoding='utf-8') as f:json.dump(manifest,f,sort_keys=True,indent=2);f.write('\n')
+          assert {p.name for p in d.iterdir()}=={'swiss-safety-root-guest.png','swiss-safety-root-guest.manifest.json'}
+          print('SWISS_SAFETY_ROOT_CAPTURE_MANIFEST_OK exact source and actual native proof; only PNG and manifest')
+          PYCODE
+      - name: Upload only the verified synthetic native screenshot and manifest
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dalveter-swiss-safety-root-native-screenshot
+          path: |
+            ${{ runner.temp }}/swiss-safety-root-native-png/swiss-safety-root-guest.png
+            ${{ runner.temp }}/swiss-safety-root-native-png/swiss-safety-root-guest.manifest.json
+          if-no-files-found: error
+          retention-days: 7
