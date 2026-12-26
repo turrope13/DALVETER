@@ -929,6 +929,16 @@ private fun DalveterOutingSegmentButton(
     }
 }
 
+/** Opt-in by root navigation; only canonical normal-font space has the reference menu geometry. */
+@Composable
+private fun directSwissHubLayoutEnabled(requested: Boolean): Boolean {
+    val config = LocalConfiguration.current
+    val font = LocalDensity.current.fontScale
+    return requested && LocalDalveterVisualGrammar.current == DalveterVisualGrammar.SWISS &&
+        LocalDalveterAppearanceSettings.current.basePalette == AppearanceBasePalette.SWISS &&
+        config.screenWidthDp >= 390 && config.screenHeightDp >= 800 && font.isFinite() && font > 0f && font <= 1.05f
+}
+
 /** Action groups, not a claim that a real outing is currently active or has been loaded. */
 @Composable
 fun OutingHubScreen(
@@ -940,14 +950,24 @@ fun OutingHubScreen(
     onOpenGear: () -> Unit,
     onOpenSafety: () -> Unit,
     onOpenWeather: () -> Unit,
+    directLayout: Boolean = false,
 ) {
     val swissTokens = if (LocalDalveterVisualGrammar.current == DalveterVisualGrammar.SWISS)
         resolveDalveterSwissPresentation(MaterialTheme.colorScheme, LocalDalveterAppearanceSettings.current) else null
     var segmentKey by rememberSaveable { mutableStateOf(DalveterOutingSegment.PLANNED.name) }
     val selected = DalveterOutingSegment.entries.firstOrNull { it.name == segmentKey }
         ?: DalveterOutingSegment.PLANNED
+    val directPlanned = directSwissHubLayoutEnabled(directLayout) && selected == DalveterOutingSegment.PLANNED
     val actions = when (selected) {
-        DalveterOutingSegment.PLANNED -> listOf(
+        DalveterOutingSegment.PLANNED -> if (directPlanned) listOf(
+            DalveterHubAction("Мои планы", "Выезды, задачи и подготовка", Icons.Rounded.CalendarMonth, onOpenPlanner),
+            DalveterHubAction("Снаряжение", "Списки и вес", Icons.Rounded.Backpack, onOpenGear),
+            DalveterHubAction("Дневник", "Записи и фотографии", Icons.AutoMirrored.Rounded.MenuBook, onOpenDiary),
+            // Until the real analytics route is explicitly wired, keep the genuine plan creation action;
+            // never label the ordinary diary callback as Statistics.
+            DalveterHubAction("Создать план", "Подготовка следующей поездки", Icons.Rounded.Add, onCreatePlan),
+            DalveterHubAction("Начать выезд", null, Icons.Rounded.Explore, onCreateOuting),
+        ) else listOf(
             DalveterHubAction("Мои планы", "Планировщик и чек-листы", Icons.Rounded.CalendarMonth, onOpenPlanner),
             DalveterHubAction("Создать план", "Подготовка следующей поездки", Icons.Rounded.Add, onCreatePlan),
         )
@@ -970,7 +990,7 @@ fun OutingHubScreen(
         modifier = Modifier.dvTestTag("dalveter-hub-outing"),
         // Presentation only; emphasize the already-wired creation action, never
         // claim a plan exists or change the callback or the selected segment.
-        primaryAction = actions.firstOrNull { selected == DalveterOutingSegment.PLANNED && it.label == "Создать план" },
+        primaryAction = actions.firstOrNull { selected == DalveterOutingSegment.PLANNED && it.label == (if (directPlanned) "Начать выезд" else "Создать план") },
         v2Header = HubV2Header.OUTING,
         swissTokens = swissTokens,
         headerContent = {
@@ -1285,9 +1305,15 @@ fun MoreHubScreen(
     onOpenBackupCenter: () -> Unit,
     onOpenCatalog: () -> Unit,
     onOpenKnowledge: (() -> Unit)? = null,
+    directLayout: Boolean = false,
 ) {
     val swissTokens = if (LocalDalveterVisualGrammar.current == DalveterVisualGrammar.SWISS)
         resolveDalveterSwissPresentation(MaterialTheme.colorScheme, LocalDalveterAppearanceSettings.current) else null
+    if (swissTokens != null && directSwissHubLayoutEnabled(directLayout)) {
+        SwissMoreDirectMenu(swissTokens,onOpenProfile,onOpenSearch,onOpenCommunity,onOpenControlCenter,
+            onOpenOfflineCenter,onOpenBackupCenter,onOpenCatalog,onOpenKnowledge)
+        return
+    }
     val knowledgeActions = buildList {
         onOpenKnowledge?.let { open ->
             add(DalveterHubAction("Справочник", "Природа и полезные знания", Icons.AutoMirrored.Rounded.MenuBook, open))
@@ -1322,4 +1348,63 @@ fun MoreHubScreen(
         v2Header = HubV2Header.MORE,
         swissTokens = swissTokens,
     )
+}
+
+
+/** Actual canonical direct rows. The missing AI and appearance routes are deliberately not invented.
+ * Data row opens two existing navigation actions only, never export/restore itself. */
+@Composable
+private fun SwissMoreDirectMenu(swiss:DalveterSwissTokens,onOpenProfile:()->Unit,onOpenSearch:()->Unit,
+    onOpenCommunity:()->Unit,onOpenControlCenter:()->Unit,onOpenOfflineCenter:()->Unit,onOpenBackupCenter:()->Unit,
+    onOpenCatalog:()->Unit,onOpenKnowledge:(()->Unit)?) {
+    var searchOpen by rememberSaveable { mutableStateOf(false) }
+    var query by rememberSaveable { mutableStateOf("") }
+    var dataOpen by rememberSaveable { mutableStateOf(false) }
+    data class SearchRow(val action:DalveterHubAction,val aliases:String)
+    val rows=buildList {
+        add(SearchRow(DalveterHubAction("Профиль","История и личные настройки",Icons.Rounded.Person,onOpenProfile),"Личный профиль Открыть профиль и личные настройки"))
+        add(SearchRow(DalveterHubAction("Каталог занятий","Охота, рыбалка, туризм, грибы",Icons.Rounded.Explore,onOpenCatalog),"Виды активности Все разделы Рыбалка охота туризм и другие возможности"))
+        onOpenKnowledge?.let{open->add(SearchRow(DalveterHubAction("Энциклопедия","Природа и полезные знания",Icons.AutoMirrored.Rounded.MenuBook,open),"Знания и поиск Справочник"))}
+        add(SearchRow(DalveterHubAction("Сообщество","Локальные материалы и отчёты",Icons.Rounded.Work,onOpenCommunity),"Черновики и публикации"))
+        add(SearchRow(DalveterHubAction("Данные и офлайн","Офлайн и резервные копии",Icons.Rounded.CloudOff,{dataOpen=true}),"Офлайн-центр Пакеты и диагностика хранилища Резервное копирование Создание и проверка архивов"))
+        add(SearchRow(DalveterHubAction("Настройки","Настройки и состояние модулей",Icons.Rounded.Settings,onOpenControlCenter),"Центр управления"))
+        add(SearchRow(DalveterHubAction("Поиск по приложению","Найти материалы и личные записи",Icons.Rounded.Search,onOpenSearch),"Знания и поиск"))
+    }
+    val words=query.trim().split(Regex("\\s+")).filter{it.isNotBlank()}
+    val visible=rows.filter{row->words.all{word->listOf(row.action.label,row.action.subtitle.orEmpty(),row.aliases).any{it.contains(word,ignoreCase=true)}}}.map{it.action}
+    DalveterHubScreenLayout(title="Ещё",subtitle="Все возможности DALVETER",
+        sections=listOf(DalveterHubSection("",visible)),modifier=Modifier.dvTestTag("dalveter-hub-more"),
+        fullWidthRows=true,v2Header=HubV2Header.MORE,swissTokens=swiss,
+        headerContent={
+            Column(Modifier.fillMaxWidth(),verticalArrangement=Arrangement.spacedBy(4.dp)) {
+                Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
+                    Text("РАЗДЕЛЫ",modifier=Modifier.weight(1f).semantics{heading()},style=MaterialTheme.typography.titleMedium.copy(
+                        fontSize=13.sp,lineHeight=18.sp,fontWeight=FontWeight.Bold,letterSpacing=.8.sp),color=swiss.accentText)
+                    IconButton(onClick={searchOpen=!searchOpen;if(!searchOpen)query=""},modifier=Modifier.size(48.dp).dvTestTag("dalveter-hub-more-direct-search-toggle")){
+                        Icon(if(searchOpen)Icons.Rounded.Close else Icons.Rounded.Search,contentDescription=if(searchOpen)"Закрыть поиск по разделам" else "Поиск по разделам",tint=swiss.iconInk)
+                    }
+                }
+                if(searchOpen){
+                    OutlinedTextField(value=query,onValueChange={query=it.take(160)},label={Text("Поиск по разделам")},singleLine=true,
+                        shape=RectangleShape,colors=OutlinedTextFieldDefaults.colors(focusedContainerColor=swiss.panel,unfocusedContainerColor=swiss.panel,
+                            focusedBorderColor=swiss.accent,unfocusedBorderColor=swiss.hairline,focusedTextColor=swiss.ink,unfocusedTextColor=swiss.ink,
+                            focusedLabelColor=swiss.accentText,unfocusedLabelColor=swiss.mutedInk),
+                        modifier=Modifier.fillMaxWidth().heightIn(min=DikoraTokens.touchTarget).dvTestTag("dalveter-hub-more-search"),
+                        leadingIcon={Icon(Icons.Rounded.Search,contentDescription=null,tint=swiss.iconInk)},
+                        trailingIcon=if(query.isNotEmpty()){{IconButton(onClick={query=""},modifier=Modifier.dvTestTag("dalveter-hub-more-clear-search")){
+                            Icon(Icons.Rounded.Close,contentDescription="Очистить поиск")}}}else null)
+                    if(visible.isEmpty())Text("Ничего не найдено",style=MaterialTheme.typography.bodyMedium,color=swiss.mutedInk)
+                }
+            }
+        })
+    if(dataOpen){
+        androidx.compose.material3.AlertDialog(onDismissRequest={dataOpen=false},
+            modifier=Modifier.dvTestTag("dalveter-hub-more-data-dialog"),title={Text("Данные и офлайн")},
+            text={Column(verticalArrangement=Arrangement.spacedBy(4.dp)){
+                TextButton(onClick={dataOpen=false;onOpenOfflineCenter()},modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).dvTestTag("dalveter-hub-more-data-offline")){
+                    Text("Офлайн-центр")}
+                TextButton(onClick={dataOpen=false;onOpenBackupCenter()},modifier=Modifier.fillMaxWidth().heightIn(min=48.dp).dvTestTag("dalveter-hub-more-data-backup")){
+                    Text("Резервное копирование")}
+            }},confirmButton={TextButton(onClick={dataOpen=false},modifier=Modifier.heightIn(min=48.dp).dvTestTag("dalveter-hub-more-data-cancel")){Text("Закрыть")}})
+    }
 }

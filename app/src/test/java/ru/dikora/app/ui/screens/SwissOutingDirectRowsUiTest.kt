@@ -42,7 +42,7 @@ class SwissOutingDirectRowsUiTest {
                         Box(Modifier.size(width.dp,height.dp)){
                             OutingHubScreen(onOpenDiary=cb("diary"),onCreateOuting=cb("start"),onOpenPlanner=cb("planner"),
                                 onCreatePlan=cb("createPlan"),onOpenFieldMode=cb("field"),onOpenGear=cb("gear"),
-                                onOpenSafety=cb("safety"),onOpenWeather=cb("weather"))
+                                onOpenSafety=cb("safety"),onOpenWeather=cb("weather"),directLayout=true)
                         }
                     }
                 }
@@ -77,6 +77,14 @@ class SwissOutingDirectRowsUiTest {
         val visible=labels.map{compose.onAllNodes(matcher(it)).fetchSemanticsNodes().size}
         println("OUTING_DIRECT_ROW_COUNTS gear=${visible[0]} diary=${visible[1]} start=${visible[2]}")
         assertTrue("OUTING_DIRECT_EXISTING_ROWS_REQUIRED gear=${visible[0]} diary=${visible[1]} start=${visible[2]}",visible==listOf(1,1,1))
+        // Native direct rows share exact width and ordered 66dp rhythm; primary action has its own touch target.
+        compose.onNodeWithTag("dalveter-hub-outing-swiss-masthead",useUnmergedTree=true).performScrollTo()
+        val rowLabels=listOf("Мои планы","Снаряжение","Дневник","Создать план")
+        val rects=rowLabels.map{label->compose.onNode(matcher(label)).assertIsDisplayed().getUnclippedBoundsInRoot()}
+        rects.forEach{r->assertEquals(18f,r.left.value,2f);assertEquals(354f,(r.right-r.left).value,2f);assertEquals(66f,(r.bottom-r.top).value,2f)}
+        rects.zipWithNext().forEach{(first,next)->assertEquals(first.bottom.value,next.top.value,2f)}
+        val start=compose.onNode(matcher("Начать выезд")).assertIsDisplayed().getUnclippedBoundsInRoot()
+        assertEquals(354f,(start.right-start.left).value,2f);assertTrue((start.bottom-start.top).value>=53f);assertTrue(start.top.value>=rects.last().bottom.value-1f)
         // GREEN: real independent taps, not only label presence. Segment remains planned.
         tap("Снаряжение","gear");tap("Дневник","diary");tap("Начать выезд","start")
         compose.onNodeWithTag("dalveter-outing-segment-planned").performScrollTo().assertIsSelected()

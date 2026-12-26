@@ -44,7 +44,7 @@ class SwissMoreDirectRowsUiTest {
                         Box(Modifier.size(width.dp,height.dp)){
                             MoreHubScreen(onOpenProfile=cb("profile"),onOpenSearch=cb("search"),onOpenCommunity=cb("community"),
                                 onOpenControlCenter=cb("settings"),onOpenOfflineCenter=cb("offline"),onOpenBackupCenter=cb("backup"),
-                                onOpenCatalog=cb("catalog"),onOpenKnowledge=cb("knowledge"))
+                                onOpenCatalog=cb("catalog"),onOpenKnowledge=cb("knowledge"),directLayout=true)
                         }
                     }
                 }
@@ -61,7 +61,7 @@ class SwissMoreDirectRowsUiTest {
             .assertHeightIsAtLeast(48.dp).performTouchInput{click(center)}
         compose.runOnIdle{assertEquals(before+1,calls.size);assertEquals(id,calls.last())}
     }
-    private fun originalControls(){
+    private fun groupedControls(){
         val field=compose.onNodeWithTag("dalveter-hub-more-search").performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(48.dp)
         field.performTextInput("Справочник")
         field.assert(SemanticsMatcher.expectValue(SemanticsProperties.EditableText,AnnotatedString("Справочник")))
@@ -75,19 +75,56 @@ class SwissMoreDirectRowsUiTest {
         tap("Черновики и публикации","community");tap("Офлайн-центр","offline");tap("Резервное копирование","backup");tap("Центр управления","settings")
         compose.runOnIdle{assertEquals(listOf("knowledge","profile","catalog","search","community","offline","backup","settings"),calls)}
     }
+    private fun directDataOpen(){
+        val before=compose.runOnIdle{calls.size}
+        compose.onNode(matcher("Данные и офлайн")).performScrollTo().assertIsDisplayed().assertIsEnabled().assertHeightIsAtLeast(48.dp)
+            .performTouchInput{click(center)}
+        compose.onNodeWithTag("dalveter-hub-more-data-dialog").assertIsDisplayed()
+        compose.runOnIdle{assertEquals(before,calls.size)}
+    }
+    private fun dataChoice(tag:String,id:String){
+        directDataOpen();val before=compose.runOnIdle{calls.size}
+        compose.onNodeWithTag(tag).assertIsDisplayed().assertIsEnabled().assertHeightIsAtLeast(48.dp).performTouchInput{click(center)}
+        compose.onNodeWithTag("dalveter-hub-more-data-dialog").assertDoesNotExist()
+        compose.runOnIdle{assertEquals(before+1,calls.size);assertEquals(id,calls.last())}
+    }
+    private fun directControls(){
+        val toggle=compose.onNodeWithTag("dalveter-hub-more-direct-search-toggle").performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(48.dp)
+        toggle.performTouchInput{click(center)}
+        val field=compose.onNodeWithTag("dalveter-hub-more-search").performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(48.dp)
+        field.performTextInput("Справочник")
+        field.assert(SemanticsMatcher.expectValue(SemanticsProperties.EditableText,AnnotatedString("Справочник")))
+        val result=hasText("Энциклопедия") and hasAnyAncestor(hasTestTag("dalveter-hub-section-0-action-0")) and SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult)
+        compose.onAllNodes(result,useUnmergedTree=true).assertCountEquals(1)
+        compose.onAllNodes(matcher("Профиль")).assertCountEquals(0)
+        tap("Энциклопедия","knowledge")
+        compose.onNodeWithTag("dalveter-hub-more-clear-search").performScrollTo().assertIsDisplayed().performTouchInput{click(center)}
+        field.assert(SemanticsMatcher.expectValue(SemanticsProperties.EditableText,AnnotatedString("")))
+        toggle.performScrollTo().assertIsDisplayed().performTouchInput{click(center)}
+        compose.onNodeWithTag("dalveter-hub-more-search").assertDoesNotExist()
+        tap("Профиль","profile");tap("Каталог занятий","catalog");tap("Поиск по приложению","search");tap("Сообщество","community")
+        directDataOpen();compose.onNodeWithTag("dalveter-hub-more-data-cancel").assertIsDisplayed().assertHeightIsAtLeast(48.dp).performTouchInput{click(center)}
+        compose.onNodeWithTag("dalveter-hub-more-data-dialog").assertDoesNotExist()
+        dataChoice("dalveter-hub-more-data-offline","offline");dataChoice("dalveter-hub-more-data-backup","backup");tap("Настройки","settings")
+        compose.runOnIdle{assertEquals(listOf("knowledge","profile","catalog","search","community","offline","backup","settings"),calls)}
+    }
     @Test fun directExistingDestinationsAreOneFlatMenu(){
-        setup(390,844,1f);originalControls();println("MORE_DIRECT_ORIGINAL_CONTROLS_OK calls=8 search=1")
+        setup(390,844,1f);directControls();println("MORE_DIRECT_ORIGINAL_CONTROLS_OK calls=8 search=1")
         val labels=listOf("Профиль","Каталог занятий","Энциклопедия","Сообщество","Данные и офлайн","Настройки")
         val counts=labels.map{compose.onAllNodes(matcher(it)).fetchSemanticsNodes().size}
         // All six exact real destination labels must be actual clickable rows, not heading or input echo.
         println("MORE_DIRECT_ROW_COUNTS profile=${counts[0]} catalog=${counts[1]} knowledge=${counts[2]} community=${counts[3]} data=${counts[4]} settings=${counts[5]}")
         assertTrue("MORE_DIRECT_EXISTING_ROWS_REQUIRED profile=${counts[0]} catalog=${counts[1]} knowledge=${counts[2]} community=${counts[3]} data=${counts[4]} settings=${counts[5]}",counts==List(6){1})
-        // GREEN direct actions use exact already wired callbacks. Data/Settings are separately tested when menu seam exists.
+        compose.onNodeWithTag("dalveter-hub-more-swiss-masthead",useUnmergedTree=true).performScrollTo()
+        val rects=labels.map{label->compose.onNode(matcher(label)).assertIsDisplayed().getUnclippedBoundsInRoot()}
+        rects.forEach{r->assertEquals(18f,r.left.value,2f);assertEquals(354f,(r.right-r.left).value,2f);assertEquals(61f,(r.bottom-r.top).value,2f)}
+        rects.zipWithNext().forEach{(first,next)->assertEquals(first.bottom.value,next.top.value,2f)}
+        // Real direct actions, including previously validated data choice and settings routes.
         tap("Профиль","profile");tap("Каталог занятий","catalog");tap("Энциклопедия","knowledge");tap("Сообщество","community")
         println("MORE_DIRECT_EXISTING_ROWS_PASS calls=12")
     }
     @Test @Config(qualifiers="ru-rRU-w320dp-h760dp-mdpi")
     fun doubleFontOriginalBrowseAndSearchRemainReachable(){
-        setup(320,760,2f);originalControls();println("MORE_DIRECT_FALLBACK_PASS calls=8 search=1")
+        setup(320,760,2f);groupedControls();println("MORE_DIRECT_FALLBACK_PASS calls=8 search=1")
     }
 }
