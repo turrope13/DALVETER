@@ -14,7 +14,7 @@ interface WeatherStorage {
 }
 
 /** New, isolated local store. A corrupt snapshot is never replaced with an empty one. */
-class SharedPreferencesWeatherStorage private constructor(context: Context, name: String) : WeatherStorage {
+class SharedPreferencesWeatherStorage private constructor(context: Context, private val name: String) : WeatherStorage {
     constructor(context: Context) : this(context, PREFERENCES_NAME)
 
     private val preferences = context.applicationContext.getSharedPreferences(name, Context.MODE_PRIVATE)
@@ -40,11 +40,19 @@ class SharedPreferencesWeatherStorage private constructor(context: Context, name
                 val encoded = runCatching { updated.toJson().toString() }.getOrElse {
                     return@synchronized WeatherWriteResult.Failure(it.message ?: "Не удалось подготовить запись WEATHER.")
                 }
+                // Round-trip before replacing the sole durable copy.
+                val decoded = runCatching { JSONObject(encoded).toSnapshot() }.getOrNull()
+                if (decoded != updated) return@synchronized WeatherWriteResult.Failure(
+                    "Не удалось проверить данные WEATHER до записи. Исходные данные сохранены."
+                )
                 val committed = runCatching { preferences.edit().putString(SNAPSHOT_KEY, encoded).commit() }.getOrDefault(false)
                 val after = loadUnsafe()
                 if (committed && after is WeatherLoadResult.Success && after.locations == updated.locations && after.observations == updated.observations && after.forecasts == updated.forecasts) {
                     WeatherWriteResult.Updated(updated)
                 } else {
+                    // commit(false) can still change process memory. Do not write that
+                    // unverified snapshot back or unlink media until disk is reloaded.
+                    uncertainStores.add(name)
                     WeatherWriteResult.Failure(
                         if (committed) "Сохранение WEATHER не подтверждено повторным чтением. Исходная запись могла сохраниться; проверь данные перед повтором."
                         else "Не удалось подтвердить сохранение WEATHER. Исходная запись могла сохраниться; проверь данные перед повтором.",
@@ -55,7 +63,9 @@ class SharedPreferencesWeatherStorage private constructor(context: Context, name
         }
     }
 
-    private fun loadUnsafe(): WeatherLoadResult = try {
+    private fun loadUnsafe(): WeatherLoadResult = if (name in uncertainStores) {
+        WeatherLoadResult.Failure("Запись WEATHER не подтверждена. Перезапусти приложение для повторного чтения с диска.")
+    } else try {
         val raw = preferences.getString(SNAPSHOT_KEY, null)
         val snapshot = if (raw == null) WeatherSnapshot() else JSONObject(raw).toSnapshot()
         validate(snapshot)
@@ -249,6 +259,7 @@ class SharedPreferencesWeatherStorage private constructor(context: Context, name
     }
 
     companion object {
+        private val uncertainStores = mutableSetOf<String>()
         const val PREFERENCES_NAME = "dikora_weather"
         internal fun cityPilot(context: Context) = SharedPreferencesWeatherStorage(context, "dalveter_met_city_pilot")
         private const val SNAPSHOT_KEY = "weather_v1"

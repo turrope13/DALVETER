@@ -290,3 +290,11 @@ internal object MetRegionCenters {
         return find(location.id.removePrefix("met_region_"))?.location() == location
     }
 }
+
+// A → B → A must invalidate A's first request. Favourite changes do not advance recency.
+internal fun WeatherLoadResult.Success.sameSelection(after: List<WeatherLocation>, id: String): Boolean {
+    fun List<WeatherLocation>.head() = maxByOrNull { it.lastUsedAt }?.let { it.id to it.lastUsedAt }
+    val start = locations.singleOrNull { it.id == id } ?: return false
+    val current = after.singleOrNull { it.id == id } ?: return false
+    return locations.head() == after.head() && start.lastUsedAt == current.lastUsedAt
+}
