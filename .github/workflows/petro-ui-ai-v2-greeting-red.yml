@@ -1,0 +1,137 @@
+name: DALVETER UI AI V2 greeting baseline RED
+on:
+  push:
+    branches: ['integration/petro-ui-ai-v2-greeting-red-20261226']
+    paths: ['.github/workflows/petro-ui-ai-v2-greeting-red.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-ui-ai-v2-greeting-red
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-ui-ai-v2-greeting-red-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '0ad0c748e48ed2e1900084135d0a26e062fe68cb' &&
+      'approved' == 'approved' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[ui-ai-v2-greeting-red]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: 0ad0c748e48ed2e1900084135d0a26e062fe68cb
+      SOURCE_TREE: aae9e0ab065b61491ba203d5083c42cf5390e5cb
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify reviewed parent, test-only scope and toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-only "$SOURCE" HEAD | sort)" = "$(printf '%s\n' '.github/workflows/petro-ui-ai-v2-greeting-red.yml' 'app/src/test/java/ru/dikora/app/ui/DalveterAiInitialPremiumCaptureTest.kt')"
+          test "$(git diff --diff-filter=A --name-only "$SOURCE" HEAD)" = '.github/workflows/petro-ui-ai-v2-greeting-red.yml'
+          test "$(git diff --diff-filter=M --name-only "$SOURCE" HEAD)" = 'app/src/test/java/ru/dikora/app/ui/DalveterAiInitialPremiumCaptureTest.kt'
+          test "$(git rev-parse "$SOURCE:app/src/test/java/ru/dikora/app/ui/DalveterAiInitialPremiumCaptureTest.kt")" = '9542f65e4fa84e9af1e9ab282f018c29d7223a45'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/DalveterAiInitialPremiumCaptureTest.kt)" = 'd6423fde8c271ba948875f0dee277dcbf2acb00f'
+          for ref in "$SOURCE" HEAD; do
+            test "$(git rev-parse "$ref:app/src/main/java/ru/dikora/app/ui/screens/AiAssistantScreen.kt")" = '050c2c3a0e604c861644c136859f3d592664740a'
+          done
+          test -z "$(git status --porcelain)"
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-ui-ai-v2-greeting-red" >> "$GITHUB_ENV"
+          echo 'UI_AI_V2_GREETING_RED_SCOPE_OK exact reviewed parent, production unchanged, existing test additions and workflow only'
+      - name: Run exact AI V2 greeting regressions, no native or packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          test -z "${DALVETER_PREVIEW_DIR:-}"
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+            :app:testDebugUnitTest
+            --tests 'ru.dikora.app.ui.DalveterAiInitialPremiumCaptureTest.v2GreetingUsesNativePanelAndMotifWithoutAnyChatOrProviderChange'
+            --tests 'ru.dikora.app.ui.DalveterAiInitialPremiumCaptureTest.enlargedV2GreetingKeepsCompleteTextAndDisabledSendWithoutDecoration'
+            --tests 'ru.dikora.app.ui.AiPrivacyStatusCardUiTest.normalWidthShowsFullDisabledStatusAndIndependentActions'
+            --tests 'ru.dikora.app.ui.AiPrivacyStatusCardUiTest.compactLargeTextShowsFullDisabledStatusAndIndependentActions'
+            --tests 'ru.dikora.app.ui.AiPrivacyStatusCardUiTest.compactLargeTextShowsAllEnabledModulesAndIndependentActions'
+            --tests 'ru.dikora.app.ui.AiAssistantDraftUiTest.offlineGuidePreservesDraftAndCreatesNoHistory'
+            --tests 'ru.dikora.app.ui.AiAssistantDraftUiTest.consentTogglesExposeTheirNamesAndStillRequireSave'
+            --tests 'ru.dikora.app.ui.AiAssistantDraftUiTest.staleModuleEditDoesNotRestoreAnotherModuleJustRevoked')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/reconcile-dry.txt" 2>&1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/reconcile-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*)[[:space:]]' "$RUNNER_TEMP/reconcile-dry.txt"; then exit 1; fi
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/reconcile-test.log" 2>&1 || rc=$?
+          echo "UI_AI_V2_GREETING_RED_GRADLE_RC=$rc"
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/ai-v2-greeting-red-rc"
+          test "$rc" -eq 1
+      - name: Require exact missing greeting panel assertion after normal original controls and large-font PASS
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          test -z "${DALVETER_PREVIEW_DIR:-}"
+          python3 - <<'PYCODE'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          normal=('ru.dikora.app.ui.DalveterAiInitialPremiumCaptureTest', 'v2GreetingUsesNativePanelAndMotifWithoutAnyChatOrProviderChange')
+          large=('ru.dikora.app.ui.DalveterAiInitialPremiumCaptureTest', 'enlargedV2GreetingKeepsCompleteTextAndDisabledSendWithoutDecoration')
+          expected={('ru.dikora.app.ui.DalveterAiInitialPremiumCaptureTest', 'v2GreetingUsesNativePanelAndMotifWithoutAnyChatOrProviderChange'), ('ru.dikora.app.ui.AiAssistantDraftUiTest', 'offlineGuidePreservesDraftAndCreatesNoHistory'), ('ru.dikora.app.ui.DalveterAiInitialPremiumCaptureTest', 'enlargedV2GreetingKeepsCompleteTextAndDisabledSendWithoutDecoration'), ('ru.dikora.app.ui.AiPrivacyStatusCardUiTest', 'normalWidthShowsFullDisabledStatusAndIndependentActions'), ('ru.dikora.app.ui.AiPrivacyStatusCardUiTest', 'compactLargeTextShowsFullDisabledStatusAndIndependentActions'), ('ru.dikora.app.ui.AiAssistantDraftUiTest', 'consentTogglesExposeTheirNamesAndStillRequireSave'), ('ru.dikora.app.ui.AiPrivacyStatusCardUiTest', 'compactLargeTextShowsAllEnabledModulesAndIndependentActions'), ('ru.dikora.app.ui.AiAssistantDraftUiTest', 'staleModuleEditDoesNotRestoreAnotherModuleJustRevoked')}
+          seen=set(); failures={}; skips=0; output=[]
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          for p in files:
+              assert p.stat().st_size<=4_000_000
+              tree=ET.parse(p).getroot()
+              for c in tree.iter('testcase'):
+                  key=(c.get('classname'),c.get('name'))
+                  assert key in expected and key not in seen,'unexpected or duplicate test'
+                  seen.add(key)
+                  assert not c.findall('error'),'explicit error is not expected assertion'
+                  fs=c.findall('failure')
+                  assert len(fs)<=1,'secondary failure'
+                  if fs:
+                      f=fs[0]
+                      assert 'Suppressed:' not in (f.text or '') and 'Suppressed:' not in f.get('message',''),'suppressed failure'
+                      failures[key]=(f.get('type',''),f.get('message',''))
+                  if c.find('skipped') is not None: skips+=1
+              for node in tree.iter('system-out'): output.extend(line.strip() for line in (node.text or '').splitlines())
+          cases={case:output.count('AI_V2_GREETING_CONTROL_OK case='+case) for case in ('normal','large')}
+          assert (Path(os.environ['RUNNER_TEMP'])/'ai-v2-greeting-red-rc').read_text().strip()=='1','unexpected Gradle exit'
+          print(f'UI_AI_V2_GREETING_RED_TESTS executed={len(seen)} failed={len(failures)} skipped={skips} controls={sum(n==1 for n in cases.values())}',flush=True)
+          assert len(files)==3 and seen==expected and skips==0 and set(failures)=={normal} and cases=={'normal':1,'large':1},'not exact original controls plus one missing decoration'
+          typ,msg=failures[normal]
+          assert typ=='java.lang.AssertionError' and len(msg)<=400
+          msg=msg.removeprefix('java.lang.AssertionError: ')
+          assert re.fullmatch(r'AI_V2_GREETING_PANEL_REQUIRED expected:<1> but was:<0>',msg),'not actual missing V2 panel after controls'
+          print('UI_AI_V2_GREETING_CONTROL_PASS case=normal')
+          print('UI_AI_V2_GREETING_ABSENT case=normal marker=AI_V2_GREETING_PANEL_REQUIRED count=0')
+          print('UI_AI_V2_GREETING_CONTROL_PASS case=large')
+          print('UI_AI_V2_GREETING_PRIOR_PRIVACY_PASS 6/6')
+          print('UI_AI_V2_GREETING_RED_CONFIRMED real normal original controls plus missing V2 panel; large-font control PASS')
+          PYCODE
