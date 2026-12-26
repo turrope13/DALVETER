@@ -25,6 +25,16 @@ internal object AppearancePreferences {
         AppearanceSettings()
     }
 
+    /** First app render only: absent document selects Swiss without writing it.
+     * Present legacy/custom/malformed values keep the historical read contract. */
+    fun readForRoot(context: Context): AppearanceSettings = try {
+        store(context).readForRoot()
+    } catch (cancelled: CancellationException) {
+        throw cancelled
+    } catch (_: RuntimeException) {
+        AppearanceSettings()
+    }
+
     /** Worker-thread only. Call for an explicit user action, not previews or composition. */
     fun save(context: Context, settings: AppearanceSettings): PreferenceWriteResult {
         if (!AppearanceCodec.isValid(settings)) {
@@ -48,6 +58,18 @@ internal class AppearancePreferenceStore(private val preferences: SharedPreferen
 
     fun read(): AppearanceSettings = try {
         AppearanceCodec.decode(preferences.getString(key, null))
+    } catch (cancelled: CancellationException) {
+        throw cancelled
+    } catch (_: RuntimeException) {
+        AppearanceSettings()
+    }
+
+    /** Positively absent document only. Never infer absence from malformed or failed reads. */
+    fun readForRoot(): AppearanceSettings = try {
+        if (!preferences.contains(key)) AppearanceSettings(
+            basePalette = AppearanceBasePalette.SWISS,
+            density = AppearanceDensity.COMPACT
+        ) else read()
     } catch (cancelled: CancellationException) {
         throw cancelled
     } catch (_: RuntimeException) {

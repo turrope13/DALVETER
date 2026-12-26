@@ -253,8 +253,12 @@ fun SafetyScreen(
     }
     BackHandler(enabled = true) { onBack() }
 
+    val swiss = if (ru.dikora.app.ui.theme.LocalDalveterVisualGrammar.current == ru.dikora.app.ui.theme.DalveterVisualGrammar.SWISS)
+        ru.dikora.app.ui.theme.resolveDalveterSwissPresentation(MaterialTheme.colorScheme,
+            ru.dikora.app.ui.theme.LocalDalveterAppearanceSettings.current) else null
     Column(Modifier.fillMaxSize()) {
-        DikoraExpeditionHeader(
+        if (swiss != null) SwissSafetyHeader(swiss, onBack)
+        else DikoraExpeditionHeader(
             title = "Безопасность",
             assetPath = "visual/bg_mountain_valley_sunset.webp",
             subtitle = "Личная безопасность · хранится на устройстве",
@@ -262,13 +266,28 @@ fun SafetyScreen(
             onBack = onBack
         )
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = DikoraTokens.pageGutterCompact), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            SafetySection.entries.forEach { item -> FilterChip(selected = section == item, onClick = { section = item }, label = { Text(item.title) }) }
+            SafetySection.entries.forEach { item ->
+                if (swiss == null) FilterChip(selected = section == item, onClick = { section = item }, label = { Text(item.title) })
+                else FilterChip(selected = section == item, onClick = { section = item },
+                    label = { Text(item.title) },
+                    modifier = Modifier.heightIn(min = 48.dp).dvTestTag("swiss-safety-section-${item.name.lowercase()}"),
+                    shape = androidx.compose.ui.graphics.RectangleShape,
+                    colors = androidx.compose.material3.FilterChipDefaults.filterChipColors(
+                        containerColor = swiss.panel, labelColor = swiss.ink,
+                        selectedContainerColor = swiss.selectionFill, selectedLabelColor = swiss.selectionInk))
+            }
         }
         if (section == SafetySection.PLANS) {
-            Column(Modifier.fillMaxWidth().padding(horizontal = DikoraTokens.pageGutter, vertical = 4.dp)) {
-                Text("Контроль возвращения", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+            val warningModifier = if (swiss != null) Modifier.heightIn(
+                max = (androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp * 0.40f).dp)
+                .verticalScroll(rememberScrollState()).dvTestTag("swiss-safety-warning-scroll") else Modifier
+            Column(Modifier.fillMaxWidth().then(warningModifier).padding(horizontal = DikoraTokens.pageGutter, vertical = 4.dp)) {
+                Text("Контроль возвращения", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold,
+                    color = swiss?.accentText ?: androidx.compose.material3.LocalContentColor.current)
                 Text("Локальные напоминания могут работать без интернета, но Android может задержать или заблокировать их. Приложение не отправляет сигналы спасателям или доверенным лицам автоматически.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                TextButton(onClick = { showReminderExplanation = true }, contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 0.dp, vertical = 2.dp)) {
+                TextButton(onClick = { showReminderExplanation = true },
+                    modifier = if (swiss != null) Modifier.heightIn(min = 48.dp) else Modifier,
+                    contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 0.dp, vertical = 2.dp)) {
                     Icon(painterResource(R.drawable.dv_action_bell), null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(6.dp))
                     Text("Настроить напоминания")
@@ -287,9 +306,11 @@ fun SafetyScreen(
                     color = if (reminderStatus == SafetyReminderState.SYSTEM_UNAVAILABLE || reminderStatus == SafetyReminderState.PERMISSION_REQUIRED)
                         MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant)
                 if (reminderState == SafetyReminderState.PERMISSION_REQUIRED) {
-                    TextButton(onClick = ::openNotificationSettings) { Text("Открыть настройки уведомлений Android") }
+                    TextButton(onClick = ::openNotificationSettings,
+                        modifier = if (swiss != null) Modifier.heightIn(min = 48.dp) else Modifier) { Text("Открыть настройки уведомлений Android") }
                 }
-                TextButton(onClick = { openPhone("112") }) {
+                TextButton(onClick = { openPhone("112") },
+                    modifier = if (swiss != null) Modifier.heightIn(min = 48.dp) else Modifier) {
                     Icon(painterResource(R.drawable.dv_outdoor_first_aid_emergency_phone), contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(6.dp))
                     Text("Экстренная связь 112 — открыть телефон")

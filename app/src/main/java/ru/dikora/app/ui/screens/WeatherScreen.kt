@@ -90,12 +90,14 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.heading
@@ -1076,6 +1078,7 @@ private fun weatherPanelPadding(normal: Dp): Dp =
 private fun WeatherPresentationCard(
     modifier: Modifier,
     allowGlass: Boolean = true,
+    swissForecastPanel: Boolean = false,
     content: @Composable ColumnScope.() -> Unit
 ) {
     val appearance = LocalDalveterAppearanceSettings.current
@@ -1089,7 +1092,16 @@ private fun WeatherPresentationCard(
         AppearanceGlassMode.FROST -> DalveterGlassFinish.FROST
         AppearanceGlassMode.CLEAR -> DalveterGlassFinish.CLEAR
     }
-    if (allowGlass && finish != DalveterGlassFinish.OFF && appearance.glassIntensity > 0) {
+    val swiss = if (allowGlass && swissForecastPanel) weatherSwissEditorialTokensOrNull() else null
+    if (swiss != null) {
+        Card(
+            modifier = modifier.testTag("weather-swiss-real-point"),
+            shape = RoundedCornerShape(0.dp),
+            colors = CardDefaults.cardColors(containerColor = swiss.panel, contentColor = swiss.ink),
+            border = BorderStroke(1.dp, swiss.divider),
+            content = content,
+        )
+    } else if (allowGlass && finish != DalveterGlassFinish.OFF && appearance.glassIntensity > 0) {
         DalveterGlassChrome(
             modifier = modifier,
             shape = shape,
@@ -1152,6 +1164,11 @@ private fun StatusCard(status: WeatherDataStatus, detail: String) {
 
 @Composable
 private fun WeatherSectionHeading(title: String, subtitle: String) {
+    val swiss = weatherSwissEditorialTokensOrNull()
+    if (swiss != null) {
+        WeatherSwissSectionHeading(title, subtitle, swiss)
+        return
+    }
     Column(Modifier.fillMaxWidth().padding(top = 14.dp, bottom = 10.dp)) {
         Text(title, modifier = Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
         if (subtitle.isNotBlank()) Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -1174,7 +1191,13 @@ internal fun WeatherForecastPointCard(
     fullWidthTemperature: Boolean = false,
     pilotTime: WeatherPilotTimeLabels? = null,
 ) {
-    WeatherPresentationCard(Modifier.fillMaxWidth().padding(vertical = 3.dp)) {
+    val swiss = weatherSwissEditorialTokensOrNull()
+    val temperatureStyle = if (swiss != null) MaterialTheme.typography.headlineMedium.copy(
+        fontSize = if (fullWidthTemperature) 54.sp else 32.sp,
+        lineHeight = if (fullWidthTemperature) 60.sp else 38.sp,
+    ) else MaterialTheme.typography.headlineMedium
+    val temperatureWeight = if (swiss != null) FontWeight.Black else FontWeight.Bold
+    WeatherPresentationCard(Modifier.fillMaxWidth().padding(vertical = 3.dp), swissForecastPanel = true) {
         Column(Modifier.padding(weatherPanelPadding(12.dp))) {
             Text(forecastTimestampLabel(point.time, pilotTime), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
             point.temperatureC?.let { temperature ->
@@ -1183,14 +1206,14 @@ internal fun WeatherForecastPointCard(
                     Text(
                         "${formatNumber(temperature)} °C",
                         modifier = Modifier.fillMaxWidth(),
-                        style = MaterialTheme.typography.headlineMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurface,
+                        style = temperatureStyle,
+                        fontWeight = temperatureWeight,
+                        color = swiss?.ink ?: MaterialTheme.colorScheme.onSurface,
                     )
                 } else Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     WeatherMetricBadge(R.drawable.dv_weather_metric_temperature)
                     Column(Modifier.weight(1f)) {
-                        Text("${formatNumber(temperature)} °C", modifier = Modifier.fillMaxWidth(), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
+                        Text("${formatNumber(temperature)} °C", modifier = Modifier.fillMaxWidth(), style = temperatureStyle, fontWeight = temperatureWeight, color = swiss?.ink ?: MaterialTheme.colorScheme.onSurface)
                         Text("Температура", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
