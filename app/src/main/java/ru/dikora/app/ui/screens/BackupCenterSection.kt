@@ -61,6 +61,10 @@ import ru.dikora.app.data.backup.BackupValidationReport
 import ru.dikora.app.data.backup.BackupValidationStatus
 import ru.dikora.app.ui.theme.showDikoraModuleHeaderIcon
 import ru.dikora.app.ui.theme.DikoraTokens
+import ru.dikora.app.ui.theme.DalveterVisualGrammar
+import ru.dikora.app.ui.theme.LocalDalveterVisualGrammar
+import ru.dikora.app.ui.theme.LocalDalveterAppearanceSettings
+import ru.dikora.app.ui.theme.resolveDalveterSwissPresentation
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -85,7 +89,23 @@ private fun BackupModuleHeader(onBack: () -> Unit) {
     val fontScale = LocalDensity.current.fontScale
     BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = DikoraTokens.headerGutter, vertical = DikoraTokens.spaceSmall)) {
         val showIcon = showDikoraModuleHeaderIcon(maxWidth.value, fontScale)
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        val swiss = LocalDalveterVisualGrammar.current == DalveterVisualGrammar.SWISS &&
+            fontScale.isFinite() && fontScale > 0f && fontScale <= 1.15f && maxWidth.value >= 280f
+        if(swiss) {
+            val tokens = resolveDalveterSwissPresentation(MaterialTheme.colorScheme, LocalDalveterAppearanceSettings.current)
+            Column(Modifier.fillMaxWidth(),verticalArrangement=Arrangement.spacedBy(4.dp)) {
+                Text("Резервное копирование",modifier=Modifier.fillMaxWidth().semantics{heading()},
+                    style=MaterialTheme.typography.titleLarge.copy(fontSize=31.sp,lineHeight=36.sp,
+                        letterSpacing=(-1.2).sp,fontWeight=FontWeight(780)),color=tokens.ink)
+                Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) {
+                    IconButton(onClick=onBack,modifier=Modifier.size(DikoraTokens.touchTarget)) {
+                        Icon(Icons.AutoMirrored.Rounded.ArrowBack,contentDescription="Назад",tint=tokens.iconInk)
+                    }
+                    Text("Создание и проверка архива данных",modifier=Modifier.weight(1f).fillMaxWidth(),
+                        style=MaterialTheme.typography.bodySmall,color=tokens.mutedInk)
+                }
+            }
+        } else Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack, modifier = Modifier.size(DikoraTokens.touchTarget)) {
                 Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Назад")
             }
