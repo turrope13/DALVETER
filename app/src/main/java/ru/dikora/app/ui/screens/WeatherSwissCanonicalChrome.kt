@@ -74,7 +74,7 @@ internal fun WeatherSwissCanonicalHeader(chrome: WeatherSwissCanonicalChrome, su
             style = MaterialTheme.typography.labelMedium.copy(fontSize = 10.sp, letterSpacing = 1.4.sp),
             color = chrome.ink)
         Box(Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 10.dp).height(1.dp).background(chrome.rule))
-        Text("Погода", modifier = Modifier.padding(horizontal = 18.dp),
+        Text("Погода", modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp),
             style = MaterialTheme.typography.headlineMedium.copy(fontSize = 31.sp, lineHeight = 36.sp),
             fontWeight = FontWeight.Black, color = chrome.ink)
         if (subtitle.isNotBlank()) Text(subtitle, modifier = Modifier.padding(start = 18.dp, end = 18.dp, top = 2.dp, bottom = 8.dp),
