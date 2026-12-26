@@ -12,6 +12,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.State
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
@@ -73,6 +75,37 @@ class DikoraEntranceAppearanceMotionUiTest {
         assertClickable()
     }
 
+    @Test fun reducedLayerHasRealShallowMonotonicFadeAndModeChangesDoNotReplay() {
+        val mode = mutableStateOf(AppearanceMotion.REDUCED)
+        render(mode.value, 1f, selectedMode = mode, directFade = true)
+        val target = compose.onNodeWithTag("entrance-target")
+        val original = target.getUnclippedBoundsInRoot()
+        val initial = samplePixels()
+        assertTrue("REDUCED_FADE_VISIBLE initial=$initial", initial[1] in 1..16)
+        assertEquals(0, initial[0])
+        assertTrue("REDUCED_FADE_BOTTOM initial=$initial", initial[2] in 1..16)
+        val frames = mutableListOf(initial[1])
+        repeat(12) {
+            compose.mainClock.advanceTimeByFrame()
+            val frame = samplePixels()
+            assertEquals(0, frame[0])
+            assertTrue("REDUCED_FADE_FRAME frame=$frame", frame[1] in 0..16 && frame[2] in 0..16)
+            assertTrue("REDUCED_FADE_MONOTONIC frames=$frames next=$frame", frame[1] <= frames.last())
+            frames.add(frame[1])
+            assertEquals(original, target.getUnclippedBoundsInRoot())
+        }
+        assertEquals("REDUCED_FADE_SETTLED frames=$frames", 0, frames.last())
+        compose.runOnIdle { mode.value = AppearanceMotion.OFF }
+        compose.mainClock.advanceTimeByFrame()
+        assertPixelsAtExpectedPosition(maxRed = 0)
+        compose.runOnIdle { mode.value = AppearanceMotion.REDUCED }
+        compose.mainClock.advanceTimeBy(48)
+        assertPixelsAtExpectedPosition(maxRed = 0)
+        assertEquals(original, target.getUnclippedBoundsInRoot())
+        assertClickable()
+        println("REDUCED_LAYER_FADE_ONCE_OK frames=$frames")
+    }
+
     @Test fun systemPreservesLegacyStaggerAndThenSettles() {
         render(AppearanceMotion.SYSTEM, 1f)
         val first = samplePixels()
@@ -89,16 +122,23 @@ class DikoraEntranceAppearanceMotionUiTest {
         assertClickable()
     }
 
-    private fun render(mode: AppearanceMotion, scale: Float) {
+    private fun render(
+        mode: AppearanceMotion,
+        scale: Float,
+        selectedMode: State<AppearanceMotion>? = null,
+        directFade: Boolean = false
+    ) {
         assertTrue(Settings.Global.putFloat(resolver, Settings.Global.ANIMATOR_DURATION_SCALE, scale))
         compose.mainClock.autoAdvance = false
         compose.setContent {
             CompositionLocalProvider(LocalDensity provides Density(1f, 1f)) {
-                DikoraAppearanceTheme(darkTheme = false, appearance = AppearanceSettings(motion = mode)) {
+                val activeMode = selectedMode?.value ?: mode
+                DikoraAppearanceTheme(darkTheme = false, appearance = AppearanceSettings(motion = activeMode)) {
                     Box(Modifier.size(width = 160.dp, height = 96.dp).background(Color.White).testTag("entrance-canvas")) {
                         Box(Modifier.offset(x = 8.dp, y = 8.dp).size(48.dp).background(Color.Black))
                         Box(Modifier.offset(x = 80.dp, y = 8.dp).size(48.dp).testTag("entrance-target")
-                            .dikoraEntrance(index = 4).background(Color.Black).clickable { clicks++ })
+                            .then(if (directFade) Modifier.dalveterEntryFade(activeMode) else Modifier.dikoraEntrance(index = 4))
+                            .background(Color.Black).clickable { clicks++ })
                     }
                 }
             }
