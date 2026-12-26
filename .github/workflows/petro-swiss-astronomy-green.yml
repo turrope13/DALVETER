@@ -1,0 +1,234 @@
+name: DALVETER Swiss Astronomy GREEN (no packages)
+on:
+  push:
+    branches: ['integration/petro-swiss-astronomy-red-20261226']
+    paths: ['.github/workflows/petro-swiss-astronomy-green.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-swiss-astronomy-green
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-swiss-astronomy-red-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '0f9fdad5386e51cc2770aa8b65e8ff0b3e2426ba' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[swiss-astronomy-green]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: 0f9fdad5386e51cc2770aa8b65e8ff0b3e2426ba
+      RED_SOURCE: 0f9fdad5386e51cc2770aa8b65e8ff0b3e2426ba
+      SOURCE_TREE: b2016a011d92d2a0401096ff679855299ef8e12b
+      EXPANDED_TREE: b2016a011d92d2a0401096ff679855299ef8e12b
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify source scope and existing wrapper
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\nM\t%s\n' .github/workflows/petro-swiss-astronomy-green.yml app/src/main/java/ru/dikora/app/ui/screens/OfflineAstronomyPanel.kt)"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/OfflineAstronomyPanel.kt)" = c7abf2b7c9ced6c4522cfc3e11fd5d9b5afe4de3
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/OfflineAstronomySwissUiTest.kt)" = eb2867098af1ff53adf66357a2b6e6fa63105006
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/weather/OfflineAstronomyMoonTest.kt)" = 2160b035305b84af7a09420ac4c0c953c4f90584
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/OfflineAstronomyDateModeTest.kt)" = 3efac8638e3ec00f469d5116342ed3aa28de62a9
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/OfflineAstronomyPanelTest.kt)" = 80f9ae39296c5b2ba2d6aff944b48b5d0bd5cd05
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/WeatherAstronomyMapFreshnessTest.kt)" = 934d8fc87d3df65ce9011a90a6c178312a31fca1
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-expanded.index"
+          git read-tree HEAD
+          git update-index --force-remove .github/workflows/petro-swiss-astronomy-green.yml
+          git update-index --cacheinfo 100644,4dba0b6c7e45f4cf2b9d6cfb4297abef92e5a19d,app/src/main/java/ru/dikora/app/ui/screens/OfflineAstronomyPanel.kt
+          test "$(git write-tree)" = "$EXPANDED_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-expanded.index"
+          test -z "$(git status --porcelain)"
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-swiss-astronomy-green" >> "$GITHUB_ENV"
+          echo 'SWISS_ASTRONOMY_GREEN_SCOPE_OK only scoped Astronomy UI; exact retained source and test closure'
+      - name: Require actual accepted scoped ASTRONOMY RED metadata
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYMETA'
+          import json,os,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl): return None
+          opener=urllib.request.build_opener(NoRedirect())
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/51979912684'
+          headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json',
+              'X-GitHub-Api-Version':'2022-11-28','User-Agent':'DALVETER-weather-swiss-metadata-gate'}
+          def metadata(url):
+              try:
+                  req=urllib.request.Request(url,headers=headers,method='GET')
+                  with opener.open(req,timeout=30) as reply:
+                      if reply.status!=200 or reply.geturl()!=url:raise ValueError()
+                      raw=reply.read(1000001)
+                  if len(raw)>1000000:raise ValueError()
+                  obj=json.loads(raw)
+                  if not isinstance(obj,dict):raise ValueError()
+                  return obj
+              except Exception:raise SystemExit('SWISS_ASTRONOMY_RED_METADATA_REQUEST_REJECT') from None
+          r=metadata(base);j=metadata(base+'/jobs?filter=latest&per_page=100')
+          assert r['id']==51979912684 and r['head_sha']==os.environ['RED_SOURCE'] and r['run_attempt']==1
+          assert r['status']=='completed' and r['conclusion']=='success' and r['event']=='push'
+          assert r['head_branch']=='integration/petro-swiss-astronomy-red-20261226'
+          assert r['name']=='DALVETER Swiss Astronomy touch/fixture scoped RED (no packages)'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-swiss-astronomy-touch-red.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER'
+          assert r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0]
+          assert job['id']==160713744647 and job['run_id']==51979912684 and job['head_sha']==os.environ['RED_SOURCE']
+          assert job['name']=='verify' and job['status']=='completed' and job['conclusion']=='success'
+          steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+          for n in ('Checkout exact SHA without retained credentials','Verify source scope and existing wrapper',
+              'Run exact seventeen Astronomy Swiss RED and controls','Require nine exact missing photos and eight original controls'):
+              assert steps.get(n)==('completed','success')
+          print('SWISS_ASTRONOMY_RED_METADATA_OK exact accepted prior RED')
+          PYMETA
+      - name: Run exact twenty five Astronomy Swiss and prior controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain --continue
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest
+            --tests ru.dikora.app.ui.screens.OfflineAstronomySwissUiTest
+            --tests ru.dikora.app.data.weather.OfflineAstronomyMoonTest
+            --tests ru.dikora.app.ui.OfflineAstronomyDateModeTest
+            --tests ru.dikora.app.ui.OfflineAstronomyPanelTest
+            --tests ru.dikora.app.ui.WeatherAstronomyMapFreshnessTest)
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/swiss-astronomy-green-dry.txt" 2>&1 || exit 1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/swiss-astronomy-green-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/swiss-astronomy-green-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/swiss-astronomy-green.log" 2>&1 || rc=$?
+          echo "SWISS_Astronomy_GREEN_GRADLE_RC=$rc"
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/swiss-astronomy-green.rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAstronomyLED|BUILD (FAstronomyLED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/swiss-astronomy-green.log" | tail -20 || true
+          test "$rc" = 0
+      - name: Require exact twenty five passing Astronomy tests and real native receipts
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PY2'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          from collections import Counter
+          cls='ru.dikora.app.ui.screens.OfflineAstronomySwissUiTest'
+          positive={
+           'canonicalOffExactAuroraAndComputedTimeline':('SWISS','OFF',0,'aurora'),
+           'canonicalZeroStillShowsCorePhoto':('SWISS','FROST',0,'aurora'),
+           'taigaUsesOwnPhoto':('TAIGA_V2','FROST',65,'taiga'),
+           'marbleUsesOwnPhoto':('MARBLE_V2','FROST',65,'marble'),
+           'auroraUsesOwnPhoto':('AURORA_V2','FROST',65,'aurora'),
+           'graphiteUsesOwnPhoto':('GRAPHITE_V2','FROST',65,'graphite'),
+           'woodUsesOwnPhoto':('WOOD_V2','FROST',65,'wood'),
+           'lakeUsesOwnPhoto':('LAKE_V2','FROST',65,'lake'),
+           'stoneUsesOwnPhoto':('STONE_V2','FROST',65,'stone'),
+          }
+          fallback={
+           'legacyGrammarNoSwissArt':('AURORA_V2','FROST',65,'LEGACY'),
+           'legacyPaletteNoSwissArt':('PEARL','FROST',65,'SWISS'),
+           'olderV2OffNoSwissArt':('AURORA_V2','OFF',65,'SWISS'),
+           'olderV2ZeroNoSwissArt':('AURORA_V2','FROST',0,'SWISS'),
+           'enlargedCanonicalNoArtButActualControlsRemain':('SWISS','OFF',0,'SWISS'),
+           'landscapeCanonicalNoArtButActualControlsRemain':('SWISS','OFF',0,'SWISS'),
+          }
+          required={m:[f'ASTRONOMY_SWISS_ORIGINAL_CONTROLS_OK palette={p} glass={g} intensity={i} theme={n}'] for m,(p,g,i,n) in positive.items()}
+          for m,(p,g,i,n) in positive.items():
+           required[m].extend([f'ASTRONOMY_SWISS_FIXTURE_BEGIN palette={p} glass={g} intensity={i} theme={n}',f'ASTRONOMY_SWISS_FIXTURE_READY palette={p} glass={g} intensity={i} theme={n}'])
+          required['canonicalOffExactAuroraAndComputedTimeline'].append('ASTRONOMY_SWISS_ORIGINAL_DATE_ZONE_OK')
+          required.update({m:[f'ASTRONOMY_SWISS_FALLBACK_OK case={m} palette={p} glass={g} intensity={i} grammar={r}'] for m,(p,g,i,r) in fallback.items()})
+          required['missingCoordinatesDoNotInventSunriseOrArc']=['ASTRONOMY_SWISS_MISSING_CONTROLS_OK']
+          required['polarDayDoesNotInventSunriseOrArc']=['ASTRONOMY_SWISS_POLAR_CONTROLS_OK']
+          all_markers={line for lines in required.values() for line in lines}
+          assert len(required)==17 and len(all_markers)==36
+          cases={'ru.dikora.app.ui.screens.OfflineAstronomySwissUiTest': ['canonicalOffExactAuroraAndComputedTimeline', 'canonicalZeroStillShowsCorePhoto', 'taigaUsesOwnPhoto', 'marbleUsesOwnPhoto', 'auroraUsesOwnPhoto', 'graphiteUsesOwnPhoto', 'woodUsesOwnPhoto', 'lakeUsesOwnPhoto', 'stoneUsesOwnPhoto', 'missingCoordinatesDoNotInventSunriseOrArc', 'polarDayDoesNotInventSunriseOrArc', 'legacyGrammarNoSwissArt', 'legacyPaletteNoSwissArt', 'olderV2OffNoSwissArt', 'olderV2ZeroNoSwissArt', 'enlargedCanonicalNoArtButActualControlsRemain', 'landscapeCanonicalNoArtButActualControlsRemain'], 'ru.dikora.app.data.weather.OfflineAstronomyMoonTest': ['newMoonIsDarkAndFullMoonIsBright', 'illuminationUsesTheSameYearGateAsPhase', 'oppositeDatelineLongitudesAreNotTheSameSolarDate'], 'ru.dikora.app.ui.OfflineAstronomyDateModeTest': ['explicitUtcUsesCalendarDateWhileDefaultKeepsSolarDate', 'polarUnknownTimeStillHasNoNumericSunriseAndMoonRemainsAvailable'], 'ru.dikora.app.ui.OfflineAstronomyPanelTest': ['selectTimezoneAndDate'], 'ru.dikora.app.ui.WeatherAstronomyMapFreshnessTest': ['solarTimesDisappearWhenMapCoordinatesMove', 'solarTimesAreAbsentWhenMapOwnerCannotBeRead']}
+          expected={(cls,m) for cls,methods in cases.items() for m in methods}
+          assert len(expected)==25
+          new='ru.dikora.app.ui.screens.OfflineAstronomySwissUiTest'
+          marks=Counter(all_markers)
+          for p,g,i,n in positive.values():marks[f'ASTRONOMY_SWISS_NATIVE_OK theme={n} actualMarker=true']+=1
+          marks['ASTRONOMY_SWISS_DATE_ZONE_SAFETY_OK']=1
+          prefix=('ASTRONOMY_SWISS_FIXTURE_BEGIN ','ASTRONOMY_SWISS_FIXTURE_READY ','ASTRONOMY_SWISS_ORIGINAL_CONTROLS_OK ','ASTRONOMY_SWISS_ORIGINAL_DATE_ZONE_OK','ASTRONOMY_SWISS_FALLBACK_OK ','ASTRONOMY_SWISS_MISSING_CONTROLS_OK','ASTRONOMY_SWISS_POLAR_CONTROLS_OK','ASTRONOMY_SWISS_NATIVE_OK ','ASTRONOMY_SWISS_DATE_ZONE_SAFETY_OK','ASTRONOMY_SWISS_NATIVE_PHOTO_OK ')
+          def marker_rows(nodes):return [l for n in nodes for l in (n.text or '').splitlines() if l.startswith(prefix)]
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          issues=[];seen=set();pass_count=0;new_seen=0
+          if len(files)!=len(cases):issues.append('wrong_suite_count')
+          for p in files:
+           if p.stat().st_size>16_000_000:issues.append('xml_size');continue
+           try:r=ET.parse(p).getroot()
+           except (ET.ParseError,OSError):issues.append('xml_parse');continue
+           suite=marker_rows(r.findall('system-out'));per=marker_rows(n for t in r.iter('testcase') for n in t.findall('system-out'))
+           is_new=r.get('name')==new
+           if is_new:
+            new_seen+=1;rows=suite if suite else per
+            photos=[l for l in rows if l.startswith('ASTRONOMY_SWISS_NATIVE_PHOTO_OK ')]
+            if Counter(l for l in rows if not l.startswith('ASTRONOMY_SWISS_NATIVE_PHOTO_OK '))!=marks:issues.append('marker_mismatch')
+            if suite and per and any(n>Counter(suite)[l] for l,n in Counter(per).items()):issues.append('ambiguous_duplicate_case_marker')
+            print('SWISS_ASTRONOMY_GREEN_MARKERS',len(rows),'expected',sum(marks.values())+9)
+            measured=[];sum_samples=sum_matches=0
+            for l in photos:
+             m=re.fullmatch(r'ASTRONOMY_SWISS_NATIVE_PHOTO_OK theme=(aurora|taiga|marble|graphite|wood|lake|stone) samples=(\d{1,4}) bins=(\d{1,3}) matched=(\d{1,4}) actualBins=(\d{1,3})',l)
+             if not m:issues.append('malformed_photo');continue
+             n,b,hit,ab=map(int,m.groups()[1:])
+             if not (100<=n<=4096 and 10<=b<=min(n,512) and 0<=hit<=n and hit*100>=n*75 and 8<=ab<=min(hit,512)):issues.append('photo_threshold');continue
+             measured.append(m[1]);sum_samples+=n;sum_matches+=hit
+            if len(photos)!=9 or Counter(measured)!=Counter(v[3] for v in positive.values()):issues.append('photo_scope')
+            print('SWISS_ASTRONOMY_GREEN_NATIVE_PHOTOS',len(measured),'samples',sum_samples,'matched',sum_matches)
+           elif suite or per:issues.append('unexpected_marker_suite')
+           for t in r.iter('testcase'):
+            pair=(t.get('classname'),t.get('name'))
+            if pair not in expected or pair in seen:issues.append('wrong_identity');continue
+            seen.add(pair)
+            fs=t.findall('failure');errs=t.findall('error');skips=t.findall('skipped')
+            if fs or errs or skips:
+             issues.append('failed_or_skipped');print('SWISS_ASTRONOMY_GREEN_CASE',pair[0],pair[1],'REJECT')
+             q=(fs or errs)
+             if q:
+              q=q[0];typ=q.get('type','')
+              allowed={'java.lang.AssertionError','java.lang.IllegalArgumentException','java.lang.IllegalStateException','androidx.compose.ui.test.ComposeTimeoutException','java.lang.RuntimeException'}
+              print('SWISS_ASTRONOMY_GREEN_TYPE',pair[1],typ if typ in allowed else 'other')
+              f=pair[0].split('.')[-1]+'.kt'
+              frames=re.findall(r'(?m)^\s*at '+re.escape(pair[0])+r'\.[A-Za-z0-9_$.]+\('+re.escape(f)+r':(\d{1,4})\)',q.text or '')
+              for line in frames[:3]:print('SWISS_ASTRONOMY_GREEN_FRAME',pair[1],f+':'+line)
+            else:
+             pass_count+=1;print('SWISS_ASTRONOMY_GREEN_CASE',pair[0],pair[1],'PASS')
+          rc=Path(os.environ['RUNNER_TEMP'])/'swiss-astronomy-green.rc'
+          if not rc.is_file() or rc.stat().st_size>8 or rc.read_text()!='0\n':issues.append('wrong_gradle_rc')
+          print('SWISS_ASTRONOMY_GREEN_COUNTS',f'identified={len(seen)}',f'passed={pass_count}',f'issues={len(issues)}')
+          if issues or seen!=expected or pass_count!=25 or new_seen!=1:raise SystemExit('SWISS_ASTRONOMY_GREEN_GATE_REJECT strict_evidence')
+          print('SWISS_ASTRONOMY_GREEN_ACCEPTED passed=25 skipped=0 failed=0 native_photo=9 date_safety=1')
+          PY2

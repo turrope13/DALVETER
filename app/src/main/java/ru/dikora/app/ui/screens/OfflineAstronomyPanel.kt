@@ -4,6 +4,12 @@ import java.time.Duration
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -23,6 +29,21 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import ru.dikora.app.data.appearance.AppearanceBasePalette
+import ru.dikora.app.data.appearance.AppearanceGlassMode
+import ru.dikora.app.ui.theme.DalveterSwissTokens
+import ru.dikora.app.ui.theme.DalveterVisualGrammar
+import ru.dikora.app.ui.theme.LocalDalveterVisualGrammar
+import ru.dikora.app.ui.theme.LocalDalveterAppearanceSettings
+import ru.dikora.app.ui.theme.resolveDalveterSwissPresentation
+import ru.dikora.app.ui.theme.DikoraAssetImage
+import ru.dikora.app.ui.theme.dalveterV2ThemeArtworkPath
 import kotlinx.coroutines.delay
 import ru.dikora.app.R
 import ru.dikora.app.data.weather.DaylightKind
@@ -92,6 +113,109 @@ private fun formatRemainder(minutes: Long): String {
     return if (h > 0) "$h ч $m мин" else "$m мин"
 }
 
+/** Explicit non-map style. Date/zone/location and calculation functions are unchanged. */
+@Composable
+internal fun astronomySwissEditorialTokensOrNull(): DalveterSwissTokens? {
+    if (LocalDalveterVisualGrammar.current != DalveterVisualGrammar.SWISS) return null
+    val appearance = LocalDalveterAppearanceSettings.current
+    val config = LocalConfiguration.current
+    val font = LocalDensity.current.fontScale
+    val canonical = appearance.basePalette == AppearanceBasePalette.SWISS
+    if (appearance.basePalette !in setOf(
+            AppearanceBasePalette.SWISS, AppearanceBasePalette.TAIGA_V2, AppearanceBasePalette.MARBLE_V2,
+            AppearanceBasePalette.AURORA_V2, AppearanceBasePalette.GRAPHITE_V2,
+            AppearanceBasePalette.WOOD_V2, AppearanceBasePalette.LAKE_V2, AppearanceBasePalette.STONE_V2
+        ) || (!canonical && (appearance.glassMode == AppearanceGlassMode.OFF || appearance.glassIntensity <= 0)) ||
+        config.screenWidthDp < 360 || config.screenHeightDp < 640 ||
+        !font.isFinite() || font <= 0f || font > 1.15f
+    ) return null
+    return resolveDalveterSwissPresentation(MaterialTheme.colorScheme, appearance)
+}
+
+@Composable
+private fun AstronomyPanelContainer(swiss: DalveterSwissTokens?, content: @Composable ColumnScope.() -> Unit) {
+    if (swiss == null) OutlinedCard(Modifier.fillMaxWidth().padding(top = 8.dp), content = content)
+    else Card(
+        modifier = Modifier.fillMaxWidth().padding(top = 8.dp).testTag("astronomy-swiss-panel"),
+        shape = RoundedCornerShape(0.dp),
+        colors = CardDefaults.cardColors(containerColor = swiss.panel, contentColor = swiss.ink),
+        border = null,
+        content = content,
+    )
+}
+
+@Composable
+private fun AstronomySwissEditorialPhoto(tokens: DalveterSwissTokens) {
+    val palette = LocalDalveterAppearanceSettings.current.basePalette
+    val asset = if (palette == AppearanceBasePalette.SWISS) "images/dalveter/themes-v2/aurora.webp"
+        else requireNotNull(dalveterV2ThemeArtworkPath(palette))
+    DikoraAssetImage(asset, contentDescription = null,
+        modifier = Modifier.fillMaxWidth().height(182.dp).testTag("astronomy-swiss-photo"),
+        shape = RoundedCornerShape(0.dp), maxEdge = 384)
+    Text("Иллюстрация · не наблюдение неба", style = MaterialTheme.typography.labelSmall,
+        color = tokens.mutedInk)
+}
+
+@Composable
+private fun AstronomySwissSectionLabel(label: String, tokens: DalveterSwissTokens) {
+    Text(label, style = MaterialTheme.typography.labelLarge.copy(fontSize = 14.sp, lineHeight = 19.sp, letterSpacing = 0.6.sp),
+        color = tokens.accentText, fontWeight = FontWeight.ExtraBold)
+}
+
+/** The bold values are from the same existing estimate and selected zone.
+ * Full date/UTC offset remain present; no example times are introduced. */
+@Composable
+private fun AstronomySwissSunTimes(start: Instant?, end: Instant?, zone: ZoneId, fmt: DateTimeFormatter,
+    tokens: DalveterSwissTokens) {
+    val shortTime = remember(zone) { DateTimeFormatter.ofPattern("HH:mm", Locale.ROOT).withZone(zone) }
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(Modifier.weight(1f), horizontalAlignment = Alignment.Start) {
+            Text("Восход", style = MaterialTheme.typography.bodyMedium, color = tokens.mutedInk)
+            Text(start?.let(shortTime::format) ?: "—", modifier = Modifier.testTag("astronomy-swiss-sunrise-time"),
+                style = MaterialTheme.typography.headlineLarge.copy(fontSize = 36.sp, lineHeight = 44.sp),
+                color = tokens.ink, fontWeight = FontWeight.Black)
+            Text("Восход: ${start?.let(fmt::format) ?: "—"}", style = MaterialTheme.typography.bodySmall,
+                color = tokens.mutedInk)
+        }
+        Column(Modifier.weight(1f), horizontalAlignment = Alignment.End) {
+            Text("Закат", style = MaterialTheme.typography.bodyMedium, color = tokens.mutedInk)
+            Text(end?.let(shortTime::format) ?: "—", modifier = Modifier.testTag("astronomy-swiss-sunset-time"),
+                style = MaterialTheme.typography.headlineLarge.copy(fontSize = 36.sp, lineHeight = 44.sp),
+                color = tokens.ink, fontWeight = FontWeight.Black)
+            Text("Закат: ${end?.let(fmt::format) ?: "—"}", style = MaterialTheme.typography.bodySmall,
+                color = tokens.mutedInk, textAlign = TextAlign.End)
+        }
+    }
+}
+
+/** A stylised timeline, explicitly not solar elevation. Marker is rendered
+ * only when actual now lies within the selected computed daylight interval. */
+@Composable
+private fun AstronomySwissSolarArc(start: Instant?, end: Instant?, now: Instant, tokens: DalveterSwissTokens) {
+    if (start == null || end == null || !end.isAfter(start)) return
+    val span = Duration.between(start, end).toMillis()
+    if (span <= 0L) return
+    val fraction = Duration.between(start, now).toMillis().toDouble() / span.toDouble()
+    val inDay = fraction.isFinite() && fraction in 0.0..1.0
+    Canvas(Modifier.fillMaxWidth().height(92.dp).testTag("astronomy-swiss-solar-arc")) {
+        val pad = 8.dp.toPx()
+        val rise = size.height - 2f * pad
+        val width = size.width - 2f * pad
+        if (width <= 0f || rise <= 0f) return@Canvas
+        fun point(t: Float) = Offset(pad + width * t, size.height - pad - rise * 4f * t * (1f - t))
+        for (i in 0 until 64) {
+            val a = i / 64f; val b = (i + 1) / 64f
+            if (i % 2 == 0) drawLine(tokens.divider, point(a), point(b), strokeWidth = 1.5.dp.toPx())
+            if (inDay && a < fraction) {
+                val clipped = minOf(b, fraction.toFloat())
+                drawLine(tokens.accent, point(a), point(clipped), strokeWidth = 3.dp.toPx())
+            }
+        }
+        if (inDay) drawCircle(tokens.accent, radius = 8.dp.toPx(), center = point(fraction.toFloat()))
+    }
+    Text("Схема времени · не высота Солнца", style = MaterialTheme.typography.labelSmall, color = tokens.mutedInk)
+}
+
 @Composable
 internal fun OfflineAstronomyPanel(location: WeatherLocation?, nowProvider: () -> Instant = Instant::now) {
     val now by produceState(nowProvider(), nowProvider) {
@@ -128,9 +252,14 @@ internal fun OfflineAstronomyPanel(location: WeatherLocation?, nowProvider: () -
     val phase = remember(moonInstant) { estimateMoonPhase(moonInstant) }
     val moonLit = remember(moonInstant) { estimateMoonIlluminatedFraction(moonInstant) }
     val fmt = remember(zone) { DateTimeFormatter.ofPattern("dd.MM HH:mm XXX", Locale.ROOT).withZone(zone) }
-    OutlinedCard(Modifier.fillMaxWidth().padding(top = 8.dp)) {
-        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
-            Text("Солнце и Луна · офлайн", style = MaterialTheme.typography.titleSmall)
+    val swiss = astronomySwissEditorialTokensOrNull()
+    AstronomyPanelContainer(swiss) {
+        Column(Modifier.padding(if (swiss == null) 12.dp else 0.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+            Text("Солнце и Луна · офлайн",
+                style = if (swiss == null) MaterialTheme.typography.titleSmall else MaterialTheme.typography.headlineMedium.copy(fontSize = 26.sp, lineHeight = 32.sp),
+                fontWeight = if (swiss == null) null else FontWeight.Black,
+                color = swiss?.ink ?: MaterialTheme.colorScheme.onSurface)
+            if (swiss != null) AstronomySwissEditorialPhoto(swiss)
             androidx.compose.foundation.layout.Box {
                 TextButton(onClick = { choosing = true }) { Text("Часовой пояс · " + zones[selected].second) }
                 DropdownMenu(expanded = choosing, onDismissRequest = { choosing = false }) {
@@ -149,19 +278,24 @@ internal fun OfflineAstronomyPanel(location: WeatherLocation?, nowProvider: () -
             }
             Text(if (solarDateMode && date != null) "Солнечная дата · $date" else "Дата · $civilDate",
                 style = MaterialTheme.typography.labelMedium)
+            if (swiss != null) AstronomySwissSectionLabel("Солнечный цикл", swiss)
             when (estimate?.kind) {
                 null -> Text("Для восхода и заката нужны координаты сохранённого места (широта до 89°).", style = MaterialTheme.typography.bodySmall)
                 DaylightKind.CONTINUOUS_DAY -> Text("Расчёт: непрерывный день")
                 DaylightKind.CONTINUOUS_NIGHT -> Text("Расчёт: непрерывная ночь")
                 DaylightKind.NEAR_POLAR_TRANSITION -> Text("Около полярного перехода: время восхода и заката не определяем.")
                 DaylightKind.NORMAL -> {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        DalveterAssetIcon(R.drawable.dv_weather_condition_sunrise, modifier = Modifier.size(20.dp))
-                        Text("Восход: ${estimate?.sunrise?.let { fmt.format(it) } ?: "—"}")
-                    }
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        DalveterAssetIcon(R.drawable.dv_weather_condition_sunset, modifier = Modifier.size(20.dp))
-                        Text("Закат: ${estimate?.sunset?.let { fmt.format(it) } ?: "—"}")
+                    if (swiss != null) {
+                        AstronomySwissSunTimes(estimate?.sunrise, estimate?.sunset, zone, fmt, swiss)
+                    } else {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            DalveterAssetIcon(R.drawable.dv_weather_condition_sunrise, modifier = Modifier.size(20.dp))
+                            Text("Восход: ${estimate?.sunrise?.let { fmt.format(it) } ?: "—"}")
+                        }
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            DalveterAssetIcon(R.drawable.dv_weather_condition_sunset, modifier = Modifier.size(20.dp))
+                            Text("Закат: ${estimate?.sunset?.let { fmt.format(it) } ?: "—"}")
+                        }
                     }
                     val sunsetInstant = estimate?.sunset
                     if (sunsetInstant != null) {
@@ -173,13 +307,17 @@ internal fun OfflineAstronomyPanel(location: WeatherLocation?, nowProvider: () -
                             color = MaterialTheme.colorScheme.primary,
                         )
                     }
-                    SolarCycleScale(
-                        dayStart = estimate?.sunrise,
-                        dayEnd = estimate?.sunset,
-                        civilStart = twilight?.sunrise,
-                        civilEnd = twilight?.sunset,
-                        now = now,
-                    )
+                    if (swiss != null) {
+                        AstronomySwissSolarArc(estimate?.sunrise, estimate?.sunset, now, swiss)
+                    } else {
+                        SolarCycleScale(
+                            dayStart = estimate?.sunrise,
+                            dayEnd = estimate?.sunset,
+                            civilStart = twilight?.sunrise,
+                            civilEnd = twilight?.sunset,
+                            now = now,
+                        )
+                    }
                 }
             }
             estimate?.daylightMinutes()?.let { minutes ->
@@ -195,6 +333,10 @@ internal fun OfflineAstronomyPanel(location: WeatherLocation?, nowProvider: () -
                 DaylightKind.NEAR_POLAR_TRANSITION -> Text("На границе полярных сумерек точное время не определено.")
                 null -> Unit
             }
+            if (swiss != null) {
+                Box(Modifier.fillMaxWidth().height(1.dp).background(swiss.divider))
+                AstronomySwissSectionLabel("Луна", swiss)
+            }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 val icon = when (phase) {
                     ApproxMoonPhase.NEW -> R.drawable.dv_weather_moon_new
@@ -207,8 +349,11 @@ internal fun OfflineAstronomyPanel(location: WeatherLocation?, nowProvider: () -
                     ApproxMoonPhase.WANING_CRESCENT -> R.drawable.dv_weather_moon_waning_crescent
                     null -> null
                 }
-                icon?.let { DalveterAssetIcon(it, modifier = Modifier.size(24.dp)) }
-                Text("Фаза Луны: ${phase?.label ?: "не рассчитана"}", style = MaterialTheme.typography.bodyMedium)
+                icon?.let { DalveterAssetIcon(it, modifier = Modifier.size(if (swiss != null) 56.dp else 24.dp)) }
+                Text("Фаза Луны: ${phase?.label ?: "не рассчитана"}",
+                    style = if (swiss == null) MaterialTheme.typography.bodyMedium else MaterialTheme.typography.titleLarge,
+                    fontWeight = if (swiss == null) null else FontWeight.Bold,
+                    color = swiss?.ink ?: MaterialTheme.colorScheme.onSurface)
             }
             moonLit?.let { lit ->
                 Text("Освещённость диска · около ${(lit * 100.0).toInt()} %", style = MaterialTheme.typography.bodySmall)
