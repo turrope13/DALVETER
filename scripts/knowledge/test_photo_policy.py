@@ -28,6 +28,26 @@ class PhotoPolicyTest(unittest.TestCase):
             self.assertTrue(app_accepts_license(code, url))
         self.assertFalse(app_accepts_license("Public domain", "https://commons.wikimedia.org/wiki/File:Example.jpg"))
 
+    def test_app_license_must_match_exact_supported_deed_version(self):
+        for code, path in (
+            ("CC BY-SA 4.0", "/licenses/by-sa/2.0"),
+            ("CC-BY-BOGUS", "/licenses/by/.."),
+            ("CC-BY-SA-4.0", "/licenses/by-sa/999.0"),
+            ("CC-BY-4.0", "/licenses/by/4.0?"),
+        ):
+            with self.subTest(code=code, path=path):
+                self.assertFalse(app_accepts_license(code, "https://creativecommons.org" + path))
+        for url in (
+            "HTTPS://creativecommons.org/licenses/by/4.0",
+            "https://CREATIVECOMMONS.ORG/licenses/by/4.0",
+            "https://creativecommons.org:0443/licenses/by/4.0",
+            "https://creativecommons.org/licenses/by/%34.0",
+        ):
+            with self.subTest(url=url):
+                self.assertFalse(app_accepts_license("CC-BY-4.0", url))
+        self.assertTrue(app_accepts_license("CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/deed.en"))
+        self.assertTrue(app_accepts_license("CC0", "https://creativecommons.org/publicdomain/zero/1.0/"))
+
     def test_findings_name_the_article_when_the_deed_does_not_match(self):
         catalog = {"articles": [{"id": "bird", "imageAssetPath": "knowledge/photos/bird.webp"}]}
         credits = {"bird": {"assetPath": "knowledge/photos/bird.webp", "license": "CC-BY-4.0",
