@@ -67,10 +67,10 @@ class SwissToolsSingletonDensityUiTest {
         val a=card("dalveter-hub-section-0-action-0").performScrollTo().assertIsDisplayed().getUnclippedBoundsInRoot()
         val b=card("dalveter-hub-section-0-action-1").performScrollTo().assertIsDisplayed().getUnclippedBoundsInRoot()
         if(compact) {
-            assertEquals(a.height.value,b.height.value,1f)
-            assertEquals(a.width.value,b.width.value,1f)
+            assertEquals((a.bottom-a.top).value,(b.bottom-b.top).value,1f)
+            assertEquals((a.right-a.left).value,(b.right-b.left).value,1f)
             assertEquals(a.top.value,b.top.value,1f)
-            assertTrue(a.height.value>=119f)
+            assertTrue((a.bottom-a.top).value>=119f)
         }
         val query="Прогноз и небесные явления"
         val search=compose.onNodeWithTag("$root-search").performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(48.dp)
@@ -79,12 +79,12 @@ class SwissToolsSingletonDensityUiTest {
             SemanticsProperties.EditableText,androidx.compose.ui.text.AnnotatedString(query)))
         compose.onNodeWithText("Карта и места").assertDoesNotExist()
         compose.onNodeWithText("Офлайн-карты").assertDoesNotExist()
-        complete(query,font)
-        complete("Погода, наблюдения, восход и закат",font)
+        complete(query,font,"dalveter-hub-section-0-action-0")
+        complete("Погода, наблюдения, восход и закат",font,"dalveter-hub-section-0-action-0")
         val row=card("dalveter-hub-section-0-action-0").performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("dalveter-hub-section-0-action-1").assertDoesNotExist()
         val bounds=row.getUnclippedBoundsInRoot()
-        assertEquals((width-36).toFloat(),bounds.width.value,1f)
+        assertEquals((width-36).toFloat(),(bounds.right-bounds.left).value,1f)
         row.performTouchInput{click(center)}
         compose.runOnIdle{assertEquals(1,weatherCalls);assertEquals(0,otherCalls)}
         compose.onNodeWithTag("$root-clear-search").performScrollTo().assertIsDisplayed().performClick()
@@ -96,15 +96,16 @@ class SwissToolsSingletonDensityUiTest {
         val scope=if(compact)"normal" else "large"
         println("HUB_SWISS_SINGLETON_CONTROLS_OK scope=$scope realWeather=1 other=0")
         if(compact) {
-            val actual=bounds.height.value.roundToInt()
+            val actual=(bounds.bottom-bounds.top).value.roundToInt()
             assertTrue("HUB_SWISS_SINGLETON_DENSITY_REQUIRED actual=$actual upper=76",actual in 66..76)
         }
         println("HUB_SWISS_SINGLETON_PASS scope=$scope")
     }
 
     private fun card(tag:String)=compose.onNodeWithTag(tag).assertHasClickAction().assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp)
-    private fun complete(text:String,font:Float):TextLayoutResult{
-        val n=compose.onNode(hasText(text) and SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult),useUnmergedTree=true)
+    private fun complete(text:String,font:Float,ancestorTag:String?=null):TextLayoutResult{
+        val label=hasText(text) and SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult)
+        val n=compose.onNode(if(ancestorTag==null) label else label and hasAnyAncestor(hasTestTag(ancestorTag)),useUnmergedTree=true)
             .performScrollTo().assertIsDisplayed()
         val results=mutableListOf<TextLayoutResult>();n.performSemanticsAction(SemanticsActions.GetTextLayoutResult){assertTrue(it(results))}
         val l=results.single();assertEquals(text,l.layoutInput.text.text);assertEquals(font,l.layoutInput.density.fontScale,0f)
