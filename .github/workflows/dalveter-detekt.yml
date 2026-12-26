@@ -13,6 +13,7 @@ on:
       - 'research/detekt-budget.json'
       - 'research/detekt_diff.py'
       - 'research/test_detekt_diff.py'
+      - 'config/detekt/detekt.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -42,7 +43,7 @@ jobs:
         run: |
           set -euo pipefail
           rc=0
-          java -jar "$RUNNER_TEMP/detekt.jar" --input app/src/main/java,app/src/test/java --base-path "$GITHUB_WORKSPACE" --report "xml:$RUNNER_TEMP/detekt.xml" > "$RUNNER_TEMP/detekt.log" 2>&1 || rc=$?
+          java -jar "$RUNNER_TEMP/detekt.jar" --config config/detekt/detekt.yml --input app/src/main/java,app/src/test/java --base-path "$GITHUB_WORKSPACE" --report "xml:$RUNNER_TEMP/detekt.xml" > "$RUNNER_TEMP/detekt.log" 2>&1 || rc=$?
           if [[ -s "$RUNNER_TEMP/detekt.xml" ]]; then
             python3 research/detekt_triage.py "$RUNNER_TEMP/detekt.xml"
           else
