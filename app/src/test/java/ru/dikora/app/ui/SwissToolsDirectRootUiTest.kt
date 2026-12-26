@@ -124,7 +124,10 @@ class SwissToolsDirectRootUiTest {
         val permissions=arrayOf(Manifest.permission.ACCESS_FINE_LOCATION,Manifest.permission.ACCESS_COARSE_LOCATION,
             Manifest.permission.INTERNET,Manifest.permission.POST_NOTIFICATIONS)
         shadowOf(RuntimeEnvironment.getApplication()).denyPermissions(*permissions)
-        assertFalse("No closed forecast pilot in this test",ru.dikora.app.ui.screens.metCityPilotEnabled())
+        // The acceptance-pilot test variant can enable the feature flag; no region means
+        // MetCityPilotForecast returns before center/cache/transport. Denied INTERNET and
+        // explicit no-click checks below are kept for either actual build variant.
+        val pilotEnabled=ru.dikora.app.ui.screens.metCityPilotEnabled()
         val store = LocalStore(context)
         val prefs = context.getSharedPreferences(AppearancePreferences.PREFERENCES_NAME, Context.MODE_PRIVATE)
         val key = AppearancePreferences.DOCUMENT_KEY
@@ -146,9 +149,10 @@ class SwissToolsDirectRootUiTest {
         // may initialize in a test sandbox, but its actual rows must stay empty.
         val emptyNamespaces = listOf("dikora_planner", "dikora_planner_favorites", "dikora_planner_gear_prep",
             "dikora_planner_trip_links", "dikora_journal_preferences", "dikora_journal_gear", "dikora_gear", "dikora_place_visits",
-            "dikora_weather", "dikora_safety", "dikora_knowledge_personal", "dikora_knowledge_search", "dikora_knowledge_collections")
+            "dikora_weather", "dalveter_met_city_pilot", "dikora_safety", "dikora_knowledge_personal", "dikora_knowledge_search", "dikora_knowledge_collections")
         fun assertRawUnchanged() {
             for(permission in permissions) assertEquals(PackageManager.PERMISSION_DENIED,context.checkSelfPermission(permission))
+            assertFalse("No synthetic pilot retry files",Files.exists(context.filesDir.resolve("met-city-pilot").toPath(),LinkOption.NOFOLLOW_LINKS))
             assertTrue("Only synthetic guest with no region", store.homeRegionId == null &&
                 !local.contains("home_region_id_v1") && local.getString("home_region_id_v1", null) == null)
             assertFalse("No map consent", mapNetwork.getBoolean("enabled", false))
@@ -253,8 +257,15 @@ class SwissToolsDirectRootUiTest {
                     "weather" -> {
                         await(hasTestTag("dv_weather_sections"),deadline()).assertIsDisplayed()
                         await(hasTestTag("dv_weather_now"),deadline()).assertIsSelected()
-                        await(hasText("Онлайн-прогноз не подключён. Погодный дневник работает без интернета."),deadline())
-                            .performScrollTo().assertIsDisplayed()
+                        if(pilotEnabled) {
+                            await(hasText("Выбери регион в настройках."),deadline()).performScrollTo().assertIsDisplayed()
+                        } else {
+                            await(hasText("Онлайн-прогноз не подключён. Погодный дневник работает без интернета."),deadline())
+                                .performScrollTo().assertIsDisplayed()
+                        }
+                        compose.onNodeWithText("Получить прогноз").assertDoesNotExist()
+                        compose.onNodeWithText("Проверить обновление прогноза").assertDoesNotExist()
+                        println("SWISS_TOOLS_ROOT_WEATHER_NO_REQUEST_OK pilot=${if(pilotEnabled)1 else 0} noRegion=1 noRefresh=1")
                     }
                     "nature" -> await(hasTestTag("knowledge-catalogue-list"),deadline()).assertIsDisplayed()
                     "safety" -> {
