@@ -11,6 +11,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import java.security.MessageDigest
 import java.io.File
+import java.nio.ByteBuffer
 import java.nio.file.Files
 import java.nio.file.StandardOpenOption
 import kotlin.math.roundToInt
@@ -61,6 +62,7 @@ class CommunitySwissActualCaptureTest {
     @Test fun actualEditorialAndLocalActionNativeGuest() =
         positive(AppearanceBasePalette.SWISS,"forest",AppearanceGlassMode.OFF,0,routeActions=true)
 
+    private var editorialDigest: ByteArray? = null
     private var actionColor=0;private var canvasColor=0
     private fun positive(palette:AppearanceBasePalette,name:String,glass:AppearanceGlassMode=AppearanceGlassMode.FROST,
         intensity:Int=65,routeActions:Boolean=false) {
@@ -123,7 +125,7 @@ class CommunitySwissActualCaptureTest {
             }
             publicationControls()
             println("COMMUNITY_SWISS_NATIVE_OK theme=$name photoHeight=187 diagonalNative=true")
-            println("SWISS_COMMUNITY_CAPTURE_VERIFIED frames=2 syntheticEmpty=true writes=0 networkClaims=false")
+            println("SWISS_COMMUNITY_CAPTURE_VERIFIED frames=1 sameFrame=true syntheticEmpty=true writes=0 networkClaims=false")
         } finally { DikoraAssetBitmapCache.drop(key) }
     }
 
@@ -230,9 +232,19 @@ class CommunitySwissActualCaptureTest {
                 check(captureName in setOf("editorial","local-actions"))
                 val directory=File(requireNotNull(System.getProperty("dalveter.previewDir")))
                 check(directory.isDirectory && !Files.isSymbolicLink(directory.toPath()))
-                Files.newOutputStream(File(directory,"swiss-community-$captureName.png").toPath(),
-                    StandardOpenOption.CREATE_NEW,StandardOpenOption.WRITE).use {
-                    check(frame.compress(Bitmap.CompressFormat.PNG,100,it))
+                val buffer=ByteBuffer.allocate(frame.byteCount)
+                frame.copyPixelsToBuffer(buffer)
+                val frameDigest=MessageDigest.getInstance("SHA-256").digest(buffer.array())
+                if(captureName=="editorial") {
+                    check(editorialDigest==null)
+                    editorialDigest=frameDigest
+                    Files.newOutputStream(File(directory,"swiss-community-editorial.png").toPath(),
+                        StandardOpenOption.CREATE_NEW,StandardOpenOption.WRITE).use {
+                        check(frame.compress(Bitmap.CompressFormat.PNG,100,it))
+                    }
+                } else {
+                    assertArrayEquals("Photo and action must be proven in the same full native frame",
+                        requireNotNull(editorialDigest),frameDigest)
                 }
                 Crop(w,h,pixels)
             } finally { frame.recycle() }
