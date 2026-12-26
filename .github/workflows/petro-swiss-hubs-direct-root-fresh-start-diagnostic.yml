@@ -1,0 +1,189 @@
+name: DALVETER Swiss isolated normal actual start-form diagnostic (no packages)
+on:
+  push:
+    branches: ['integration/petro-swiss-hubs-direct-root-red-20261226']
+    paths: ['.github/workflows/petro-swiss-hubs-direct-root-fresh-start-diagnostic.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-swiss-hubs-direct-root-red
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-swiss-hubs-direct-root-red-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'ad9a3fa1d16dc74cb2e23a1edd9966972fa5926d' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[swiss-hubs-direct-root-fresh-start-diagnostic]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: ad9a3fa1d16dc74cb2e23a1edd9966972fa5926d
+      SOURCE_TREE: 938577571e65a54253b5be04216b900e333b362b
+      EXPANDED_TREE: 938577571e65a54253b5be04216b900e333b362b
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify source unchanged source, tests and existing wrapper
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD | LC_ALL=C sort)" = "$(printf 'A\t%s\nM\t%s\n' '.github/workflows/petro-swiss-hubs-direct-root-fresh-start-diagnostic.yml' 'app/src/test/java/ru/dikora/app/ui/SwissHubDirectRootNavigationUiTest.kt')"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/DikoraApp.kt)" = ed923d8a40be782bf6d6247f63b3b0563e18313f
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt)" = 5c7ff964f1458e7f935f92510401482d62831ca7
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/DalveterHubSwissUiTest.kt)" = 4c5f9f7f9211549d4fbd317ef7e585eceba6ab16
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissHubMastheadRootUiTest.kt)" = 9076aeb518fd803888a8fca6f3dc26ad15d2a0a1
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/SwissMoreDirectRowsUiTest.kt)" = 28af28f2232e0ff4c0c6e5c7263db515197944ae
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/SwissOutingDirectRowsUiTest.kt)" = 66ac12d97e759426ea8e27a1bcec42deb62254e9
+          test "$(git rev-parse "$SOURCE:app/src/test/java/ru/dikora/app/ui/SwissHubDirectRootNavigationUiTest.kt")" = 658fe600198b32fd493f4c3b14e71a6d3ed22025
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissHubDirectRootNavigationUiTest.kt)" = cbb2683883bc2562ee9997b91952441e28125de5
+          printf '%s\n' 'e6260877983b85ffd7e57ab38e1352847bf89c60e80249a0add1a151a5259258  app/src/test/java/ru/dikora/app/ui/SwissHubDirectRootNavigationUiTest.kt' | sha256sum --check
+          test "$(git rev-parse HEAD:.github/workflows/petro-swiss-hubs-direct-root-dialog-retry.yml)" = 2b75dfb52582e5c1fd60529dd5a58eddb1a4c572
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-expanded.index"
+          git read-tree HEAD
+          git update-index --force-remove ".github/workflows/petro-swiss-hubs-direct-root-fresh-start-diagnostic.yml"
+          git update-index --cacheinfo 100644,658fe600198b32fd493f4c3b14e71a6d3ed22025,app/src/test/java/ru/dikora/app/ui/SwissHubDirectRootNavigationUiTest.kt
+          test "$(git write-tree)" = "$EXPANDED_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-expanded.index"
+          test -z "$(git status --porcelain)"
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-swiss-hubs-direct-root-red" >> "$GITHUB_ENV"
+          echo 'DIRECT_FRESH_START_SCOPE_OK added isolated method only; prior long suite unchanged and unaccepted'
+      - name: Require actual accepted thirty component and prior Hubs GREEN metadata
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYMETA'
+          import json,os,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl): return None
+          opener=urllib.request.build_opener(NoRedirect())
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/51987121492'
+          headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json',
+              'X-GitHub-Api-Version':'2022-11-28','User-Agent':'DALVETER-hubs-swiss-metadata-gate'}
+          def metadata(url):
+              try:
+                  req=urllib.request.Request(url,headers=headers,method='GET')
+                  with opener.open(req,timeout=30) as reply:
+                      if reply.status!=200 or reply.geturl()!=url:raise ValueError()
+                      raw=reply.read(1000001)
+                  if len(raw)>1000000:raise ValueError()
+                  obj=json.loads(raw)
+                  if not isinstance(obj,dict):raise ValueError()
+                  return obj
+              except Exception:raise SystemExit('SWISS_HUBS_RED_METADATA_REQUEST_REJECT') from None
+          r=metadata(base);j=metadata(base+'/jobs?filter=latest&per_page=100')
+          assert r['id']==51987121492 and r['head_sha']=='bcaafa08e09762e9e05daf689088a6f66527dbb7' and r['run_attempt']==1
+          assert r['status']=='completed' and r['conclusion']=='success' and r['event']=='push'
+          assert r['head_branch']=='integration/petro-swiss-hubs-direct-existing-red-20261226'
+          assert r['name']=='DALVETER Swiss actual Trip and More component direct rows GREEN (no packages)'
+          assert r['path'].split('@',1)[0]=='.github/workflows/petro-swiss-hubs-direct-existing-green.yml'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER'
+          assert r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0]
+          assert job['id']==160736631653 and job['run_id']==51987121492 and job['head_sha']=='bcaafa08e09762e9e05daf689088a6f66527dbb7'
+          assert job['name']=='verify' and job['status']=='completed' and job['conclusion']=='success'
+          steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+          for n in ('Checkout exact SHA without retained credentials','Verify source scope and existing wrapper',
+              'Run exact thirty Trip More Hubs native GREEN and controls','Require exact thirty passing Hubs direct and legacy native receipts'):
+              assert steps.get(n)==('completed','success')
+          print('SWISS_HUB_DIRECT_ROOT_PRIOR_GREEN_OK exact actual30')
+          PYMETA
+      - name: Run isolated fresh normal actual start-form diagnostic only
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -z "${DALVETER_PREVIEW_DIR:-}"
+          test ! -e app/build/test-results/testDebugUnitTest
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain --continue
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest
+            --tests ru.dikora.app.ui.SwissHubDirectRootNavigationUiTest.actualFreshNormalStartFormOpenAndCancel)
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/swiss-hubs-direct-root-red-dry.txt" 2>&1 || exit 1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/swiss-hubs-direct-root-red-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/swiss-hubs-direct-root-red-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/swiss-hubs-direct-root-red.log" 2>&1 || rc=$?
+          echo "SWISS_HUB_DIRECT_RED_GRADLE_RC=$rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/swiss-hubs-direct-root-red.log" | tail -20 || true
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/swiss-hubs-direct-root-red.rc"
+          test "$rc" = 0 || test "$rc" = 1
+      - name: Report only isolated actual start form evidence and bounded exception diagnostics
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "${DALVETER_PREVIEW_DIR:-}"
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PY2'
+          from pathlib import Path
+          import os,re,xml.etree.ElementTree as ET
+          cls='ru.dikora.app.ui.SwissHubDirectRootNavigationUiTest'
+          temp=Path(os.environ['RUNNER_TEMP'])
+          rc=(temp/'swiss-hubs-direct-root-red.rc').read_text().strip()
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          print('DIRECT_FRESH_START_RUNTIME_RC',rc,'xml_files',len(files))
+          assert len(files)==1 and files[0].name=='TEST-'+cls+'.xml' and files[0].stat().st_size<=5_000_000
+          root=ET.parse(files[0]).getroot()
+          assert root.tag=='testsuite' and root.get('name')==cls
+          cases=list(root.iter('testcase'));assert len(cases)==1
+          t=cases[0];assert t.get('classname')==cls and t.get('name')=='actualFreshNormalStartFormOpenAndCancel'
+          suite=[l.strip() for n in root.findall('system-out') for l in (n.text or '').splitlines()]
+          local=[l.strip() for n in t.findall('system-out') for l in (n.text or '').splitlines()]
+          output=suite if suite else local
+          measured=re.compile(r'DIRECT_FRESH_START_MEASURED dialog=(-?\d{1,2}) title=(-?\d{1,2}) labelUnmerged=(-?\d{1,2}) labelMerged=(-?\d{1,2}) editable=(-?\d{1,2}) cancel=(-?\d{1,2}) hub=(-?\d{1,2}) diary=(-?\d{1,2})')
+          values=[tuple(map(int,m.groups())) for row in output if (m:=measured.fullmatch(row))]
+          assert len(values)<=2
+          for v in values:print('DIRECT_FRESH_START_COUNTS',*v)
+          phases={'enter','active_segment','start_tap','dialog_presence','dialog_root','dialog_title','dialog_label','dialog_merged_label','dialog_editable','dialog_cancel','dialog_hub','dialog_diary','dialog_ready','cancel_tap','cancel_verify','return_hub'}
+          for phase in sorted(phases):
+              if 'DIRECT_FRESH_START_FAILURE_PHASE '+phase in output:print('DIRECT_FRESH_START_SAFE_PHASE',phase)
+          failures=t.findall('failure')+t.findall('error'); skips=t.findall('skipped')
+          allowed={'java.lang.AssertionError','java.lang.IllegalArgumentException','java.lang.IllegalStateException','java.lang.NullPointerException','org.junit.ComparisonFailure','androidx.compose.ui.test.ComposeTimeoutException','androidx.compose.ui.test.ComposeNotIdleException','androidx.test.espresso.AppNotIdleException','androidx.test.espresso.NoMatchingRootException','androidx.test.espresso.NoMatchingViewException','java.util.concurrent.TimeoutException','java.lang.RuntimeException'}
+          categories={'ComposeNotIdle':'compose_not_idle','AppNotIdle':'app_not_idle','NoMatchingRoot':'no_matching_root','NoMatchingView':'no_matching_view','NoComposeViews':'no_compose_views','waitUntil':'wait_until','fetchSemanticsNodes':'semantics','Robolectric':'robolectric','UiAutomation':'ui_automation','ActivityScenario':'activity_scenario','IllegalStateException':'illegal_state','IllegalArgumentException':'illegal_argument','TimeoutException':'timeout','Suppressed:':'suppressed','Caused by:':'caused_by','assertReadyGuest':'guest_guard','assertEmptyJournal':'journal_guard','assertEmptyPlanner':'planner_guard','pressBack':'back_route'}
+          for x in failures[:1]:
+              typ=x.get('type','');stack=x.text or '';msg=x.get('message','')
+              print('DIRECT_FRESH_START_SAFE_TYPE',typ if typ in allowed else 'unclassified')
+              print('DIRECT_FRESH_START_SAFE_CATEGORY',','.join(sorted({v for k,v in categories.items() if k in stack+msg})) or 'unclassified')
+              for n in list(dict.fromkeys(re.findall(r'\(SwissHubDirectRootNavigationUiTest\.kt:(\d{1,5})\)',stack)))[:16]:print('DIRECT_FRESH_START_SAFE_FRAME',int(n))
+          assert not failures and not skips and rc=='0', 'Isolated normal form unaccepted; previous long navigation regression still unaccepted'
+          assert len(values)==1
+          d,t,l,lm,e,c,h,j=values[0];assert d==1 and t>=1 and l>=1 and e>=1 and c==1 and h==0
+          for marker in ('DIRECT_FRESH_START_TAPPED actual=1','DIRECT_FRESH_START_CANCELLED actual=1 writes=0','DIRECT_FRESH_START_PASS actual=1 writes=0'):
+              assert output.count(marker)==1
+          fixtures=[x for x in output if x.startswith('STAGE2_JOURNAL_FIXTURE caseBits=')]
+          guards=[x for x in output if x.startswith('STAGE2_JOURNAL_GUARD caseBits=')]
+          releases=[x for x in output if x.startswith('STAGE2_JOURNAL_FIXTURE_RELEASE caseBits=')]
+          assert len(fixtures)==len(releases)==1 and all(x.endswith('accepted=1') and 'caseBits=11011 night=0' in x for x in fixtures+guards+releases)
+          for phase,witness,count in [('BEFORE_ROOT',0,1),('PREPARED_BEFORE_ROOT',0,1),('AFTER_CLEANUP',1,1)]:
+              assert sum(f'phase={phase} rootWitness={witness}' in x for x in guards)==count
+          assert sum('phase=ROOT_READY rootWitness=1' in x for x in guards)>=3
+          print('DIRECT_FRESH_START_DIAGNOSTIC_PASS actual=1 cancel=1 writes=0 long_suite=UNACCEPTED')
+          PY2

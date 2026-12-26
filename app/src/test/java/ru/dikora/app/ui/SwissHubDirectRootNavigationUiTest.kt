@@ -97,6 +97,7 @@ class SwissHubDirectRootNavigationUiTest {
     private val tab = SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Tab)
     private val button = SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button)
 
+    @Test fun actualFreshNormalStartFormOpenAndCancel() = render("Выезд","fresh-start","11011")
     @Test fun actualOutingDirectRoutesOpenAndBack() = render("Выезд","outing","11000")
     @Test fun actualMoreDirectRoutesOpenAndBack() = render("Ещё","more","11001")
     @Test @Config(qualifiers="ru-rRU-sw320dp-w320dp-h760dp-mdpi",fontScale=2f)
@@ -237,6 +238,62 @@ class SwissHubDirectRootNavigationUiTest {
                 assertReadyGuest()
                 pressBack(hub)
             }
+            // Independent normal-font diagnostic: no previous Planner/Gear/Diary cycle.
+            // Single genuine hub tap opens the existing start form. Never submit/save.
+            fun freshStart(){
+                var phase="enter"
+                val last=IntArray(8){-1}
+                fun reportCounts(){
+                    println("DIRECT_FRESH_START_MEASURED dialog=${last[0]} title=${last[1]} labelUnmerged=${last[2]} labelMerged=${last[3]} editable=${last[4]} cancel=${last[5]} hub=${last[6]} diary=${last[7]}")
+                }
+                try {
+                    enter("Выезд","outing")
+                    phase="active_segment"
+                    chooseSegment("active")
+                    phase="start_tap"
+                    tap("outing","Начать выезд")
+                    println("DIRECT_FRESH_START_TAPPED actual=1")
+                    phase="dialog_presence"
+                    val withinDialog=hasAnyAncestor(isDialog())
+                    val titleMatcher=hasText("Начать выезд") and withinDialog
+                    val labelMatcher=hasText("Название выезда *") and withinDialog
+                    val editableMatcher=SemanticsMatcher.keyIsDefined(SemanticsProperties.EditableText) and withinDialog
+                    val cancelMatcher=hasText("Отмена") and hasClickAction() and withinDialog
+                    val remaining=deadline-System.nanoTime();check(remaining>0)
+                    compose.waitUntil(minOf(20_000L,TimeUnit.NANOSECONDS.toMillis(remaining).coerceAtLeast(1L))){
+                        // Assign after each successful measurement; a thrown Compose exception
+                        // leaves prior safe counts intact. Never query Compose again in catch.
+                        phase="dialog_root";last[0]=compose.onAllNodes(isDialog(),useUnmergedTree=true).fetchSemanticsNodes().size
+                        phase="dialog_title";last[1]=compose.onAllNodes(titleMatcher,useUnmergedTree=true).fetchSemanticsNodes().size
+                        phase="dialog_label";last[2]=compose.onAllNodes(labelMatcher,useUnmergedTree=true).fetchSemanticsNodes().size
+                        phase="dialog_merged_label";last[3]=compose.onAllNodes(labelMatcher).fetchSemanticsNodes().size
+                        phase="dialog_editable";last[4]=compose.onAllNodes(editableMatcher,useUnmergedTree=true).fetchSemanticsNodes().size
+                        phase="dialog_cancel";last[5]=compose.onAllNodes(cancelMatcher).fetchSemanticsNodes().size
+                        phase="dialog_hub";last[6]=compose.onAllNodesWithTag("dalveter-hub-outing").fetchSemanticsNodes().size
+                        phase="dialog_diary";last[7]=compose.onAllNodesWithText("Выезды, наблюдения и воспоминания").fetchSemanticsNodes().size
+                        phase="dialog_ready"
+                        last[0]==1 && last[1]>=1 && last[2]>=1 && last[4]>=1 && last[5]==1 && last[6]==0
+                    }
+                    reportCounts()
+                    phase="cancel_tap"
+                    val cancel=compose.onNode(cancelMatcher).assertIsDisplayed().assertIsEnabled().assertHeightIsAtLeast(48.dp)
+                    cancel.performTouchInput{click(center)}
+                    phase="cancel_verify"
+                    compose.onAllNodes(isDialog(),useUnmergedTree=true).assertCountEquals(0)
+                    compose.onAllNodes(labelMatcher,useUnmergedTree=true).assertCountEquals(0)
+                    assertReadyGuest()
+                    println("DIRECT_FRESH_START_CANCELLED actual=1 writes=0")
+                    phase="return_hub"
+                    pressBack("outing")
+                    assertReadyGuest()
+                    println("DIRECT_FRESH_START_PASS actual=1 writes=0")
+                }catch(failure:Throwable){
+                    // Fixed phase only; preserve original Throwable and do not touch Compose.
+                    reportCounts()
+                    println("DIRECT_FRESH_START_FAILURE_PHASE $phase")
+                    throw failure
+                }
+            }
             fun outing(){
                 enter("Выезд","outing");chooseSegment("planned")
                 val direct=count("outing","Снаряжение")==1&&count("outing","Дневник")==1&&count("outing","Начать выезд")==1
@@ -318,7 +375,7 @@ class SwissHubDirectRootNavigationUiTest {
                     println("DIRECT_ROOT_MORE_PASS direct=6 actualRoutes=7 chooserCancel=1")
                 }else{assertEquals(List(6){0},counts);println("DIRECT_ROOT_MORE_LARGE_PASS actualRoutes=7")}
             }
-            when(slug){"outing"->outing();"more"->more();"large"->{outing();more()};else->error("Unknown fixed route")}
+            when(slug){"fresh-start"->freshStart();"outing"->outing();"more"->more();"large"->{outing();more()};else->error("Unknown fixed route")}
             assertReadyGuest()
         } catch (failure: Throwable) {
             primaryFailure = failure
@@ -698,6 +755,6 @@ class SwissHubDirectRootNavigationUiTest {
     }
 
     private companion object {
-        val V2_CASE_BITS=listOf("11000","11001","11010")
+        val V2_CASE_BITS=listOf("11000","11001","11010","11011")
     }
 }
