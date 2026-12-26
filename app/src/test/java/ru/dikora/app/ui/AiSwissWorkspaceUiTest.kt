@@ -230,9 +230,9 @@ class AiSwissWorkspaceUiTest {
             val question=hasTestTag("dv_ai_question");val send=hasTestTag("dv_ai_send")
             await(question).assertIsDisplayed().assertHeightIsAtLeast(48.dp)
             compose.runOnIdle{assertEquals(widthDp,actualWidth);assertEquals(fontScale,actualFont,0f)}
-            compose.onNode(send).assertIsDisplayed().assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp).assertIsNotEnabled()
+            compose.onNode(send).assertIsDisplayed().assertIsNotEnabled()
             compose.onNode(question).performTextReplacement("Синтетический черновик")
-            compose.onNode(send).assertIsEnabled()
+            assertEnabledSendTouchTarget(send)
             reveal(hasTestTag("dv_ai_guide")).assertHeightIsAtLeast(48.dp).assertHasClickAction().performClick()
             await(hasText("Справка без сети") and hasAnyAncestor(isDialog()))
             compose.onNodeWithText("Что видно на карте без сети?").assertExists()
@@ -289,6 +289,15 @@ class AiSwissWorkspaceUiTest {
             assertFalse(db.isOpen);assertPrivateDocumentsAbsent(context)
         }
     }
+    private fun assertEnabledSendTouchTarget(matcher: SemanticsMatcher) {
+        val target = compose.onNode(matcher).assertIsDisplayed().assertIsEnabled().assertHasClickAction()
+        val node = target.fetchSemanticsNode()
+        val bounds = node.touchBoundsInRoot
+        val minTouch = with(node.layoutInfo.density) { 48.dp.toPx() }
+        assertTrue("Send touch target width must be at least 48dp", bounds.width >= minTouch)
+        assertTrue("Send touch target height must be at least 48dp", bounds.height >= minTouch)
+    }
+
     private fun await(matcher:SemanticsMatcher):SemanticsNodeInteraction{
         compose.waitUntil(20_000){compose.onAllNodes(matcher).fetchSemanticsNodes().size==1};return compose.onNode(matcher)
     }
