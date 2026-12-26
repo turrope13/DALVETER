@@ -16,7 +16,6 @@ import ru.dikora.app.data.planner.*
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
-import androidx.activity.ComponentActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -28,10 +27,11 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.*
-import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -60,7 +60,8 @@ import ru.dikora.app.ui.theme.*
 @Config(sdk=[34], application=Application::class, qualifiers="ru-rRU-sw390dp-w390dp-h844dp-mdpi", fontScale=1f)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class JournalSwissActualScreenUiTest {
-    private val compose=createAndroidComposeRule<ComponentActivity>()
+    private val compose=createComposeRule()
+    private var nativeRoot: android.view.View? = null
     private var ownedDb: JournalDatabase? = null
     private var ownedCacheKey: String? = null
     @get:Rule val rules: RuleChain = RuleChain.outerRule(TestRule { statement, _ ->
@@ -164,6 +165,8 @@ class JournalSwissActualScreenUiTest {
             var actualWidth=0;var actualHeight=0;var actualFont=0f
             compose.setContent {
                 val config=LocalConfiguration.current;val density=LocalDensity.current
+                val view=LocalView.current
+                SideEffect { nativeRoot=view.rootView }
                 DikoraAppearanceTheme(darkTheme=false,appearance=settings) {
                     CompositionLocalProvider(LocalDalveterVisualGrammar provides grammar) {
                         val tokens=resolveDalveterSwissPresentation(MaterialTheme.colorScheme,settings)
@@ -252,7 +255,7 @@ class JournalSwissActualScreenUiTest {
         val full=node.getUnclippedBoundsInRoot();val visible=node.getBoundsInRoot()
         assertEquals((full.right-full.left).value,(visible.right-visible.left).value,1f);assertEquals((full.bottom-full.top).value,(visible.bottom-visible.top).value,1f)
         return compose.runOnIdle {
-            val view=compose.activity.window.decorView
+            val view=requireNotNull(nativeRoot)
             assertTrue(view.isAttachedToWindow && view.isLaidOut && view.width==390 && view.height==844)
             val origin=IntArray(2);view.getLocationInWindow(origin)
             val left=(bounds.left-origin[0]).roundToInt();val top=(bounds.top-origin[1]).roundToInt()
