@@ -1,0 +1,205 @@
+name: DALVETER UI Hubs V2 decoration RED fixture context recheck
+on:
+  push:
+    branches: ['integration/petro-ui-v2-hubs-enrichment-20261226']
+    paths: ['.github/workflows/petro-ui-v2-hubs-enrichment-red-recheck.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-ui-v2-hubs-enrichment-red-recheck
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-ui-v2-hubs-enrichment-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'c74ebb830a52dbed19c8797b2d480f36deacb8cb' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[ui-v2-hubs-enrichment-red-recheck]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: c74ebb830a52dbed19c8797b2d480f36deacb8cb
+      SOURCE_TREE: 59761f3c06ac564202adefc3394ae50d0612d540
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact diagnostic parent, production unchanged and context-only fixture repair
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD | LC_ALL=C sort)" = "$(printf 'A\t%s\nM\t%s\n' '.github/workflows/petro-ui-v2-hubs-enrichment-red-recheck.yml' 'app/src/test/java/ru/dikora/app/ui/screens/DalveterHubV2PresentationUiTest.kt')"
+          test "$(git rev-parse "$SOURCE:app/src/test/java/ru/dikora/app/ui/screens/DalveterHubV2PresentationUiTest.kt")" = '9698c74e1172c106142a7f2cf5f13ff0ed1fe3e6'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/DalveterHubV2PresentationUiTest.kt)" = 'c530e00f41bb19848d0526682e6343ef419e326e'
+          test "$(git rev-parse HEAD:.github/workflows/petro-ui-v2-hubs-enrichment-red-diagnostic.yml)" = '4560d69eac9f115dce433e2078716921f6260a14'
+          test "$(git rev-parse HEAD:.github/workflows/petro-ui-v2-hubs-enrichment-red.yml)" = '16a38d79441d73ce131f0119760f629297c80813'
+          test "$(git rev-parse "$SOURCE:app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt")" = '917a106648d5b0fe9b3ba3611373ee8511a3d10c'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt)" = '917a106648d5b0fe9b3ba3611373ee8511a3d10c'
+          printf '%s\n' '2be3260eccec0c98e9a89cf8c74c43560bb5ab1b5677bfd8603752cf875fb742  app/src/test/java/ru/dikora/app/ui/screens/DalveterHubV2PresentationUiTest.kt' | sha256sum --check
+          printf '%s\n' '92c3367fb410f93c68510209f64c80b43ad56b4c617b623a5b571e1c69fec5cd  app/src/main/assets/images/dalveter/season_spring.webp' '8f6d8c23ed07e8854439c92b2ece6dafe357149ee7d7812ec7c5264c9b37b42f  app/src/main/assets/images/dalveter/season_summer.webp' 'b85e678a2e7f3e1bd1cbcfbd82711ff15e5cc09588759139dbe611b853cff8b4  app/src/main/assets/images/dalveter/season_autumn.webp' | sha256sum --check
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '%s\n' '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar' '658a02e1b10f5ef0e7fd2e8bd448eb071dd6a60e05e5bc457e16dedb8b5e71c5  gradle/verify-no-packaging.init.gradle' '7e950549af35ec53b15ab37f27ac51e8bf641e08c0c736a0e6d2640c9e83cff9  gradle/arena-tests.init.gradle' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-ui-v2-hubs-enrichment-red-recheck" >> "$GITHUB_ENV"
+          echo 'HUB_V2_ENRICHMENT_RECHECK_SCOPE_OK unchanged production, exact context-only fixture repair'
+      - name: Run exact six Hubs V2 decoration checks without native AI or packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          test -z "${DALVETER_PREVIEW_DIR:-}"
+          cat > "$RUNNER_TEMP/hubs-test-output.gradle" <<'GROOVY'
+          import org.gradle.api.tasks.testing.Test
+          gradle.beforeProject { p ->
+              if (p.path == ':app') {
+                  p.tasks.withType(Test).configureEach { t ->
+                      if (t.name == 'testDebugUnitTest') {
+                          t.reports.junitXml.outputPerTestCase = true
+                      }
+                  }
+              }
+          }
+          GROOVY
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Pkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+            -I "$RUNNER_TEMP/hubs-test-output.gradle"
+            :app:testDebugUnitTest
+            --tests 'ru.dikora.app.ui.screens.DalveterHubV2PresentationUiTest.outingV2HeaderUsesApprovedDecorativeImageAndSeparateMotif'
+            --tests 'ru.dikora.app.ui.screens.DalveterHubV2PresentationUiTest.toolsV2HeaderUsesApprovedDecorativeImageAndSeparateMotif'
+            --tests 'ru.dikora.app.ui.screens.DalveterHubV2PresentationUiTest.moreV2HeaderUsesApprovedDecorativeImageAndSeparateMotif'
+            --tests 'ru.dikora.app.ui.screens.DalveterHubV2PresentationUiTest.legacyPaletteDoesNotGainV2Decoration'
+            --tests 'ru.dikora.app.ui.screens.DalveterHubV2PresentationUiTest.noGlassV2DoesNotGainDecorativeArt'
+            --tests 'ru.dikora.app.ui.screens.DalveterHubV2PresentationUiTest.largeFontStillUsesFullWidthHeadingWithoutDecoration')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/hubs-dry.txt" 2>&1 || { echo HUB_DRY_RUN_FAILED; exit 1; }
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/hubs-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/hubs-dry.txt"; then exit 1; fi
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/hubs-test.log" 2>&1 || rc=$?
+          echo "HUB_V2_ENRICHMENT_DIAGNOSTIC_GRADLE_RC=$rc"
+          printf "%s\n" "$rc" > "$RUNNER_TEMP/hubs-diagnostic-rc.txt"
+          test "$rc" -eq 1
+
+
+      - name: Recheck all six original assertions and reject any unproven control
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PYCODE'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          cls='ru.dikora.app.ui.screens.DalveterHubV2PresentationUiTest'
+          expected={
+              (cls,'outingV2HeaderUsesApprovedDecorativeImageAndSeparateMotif'):('outing',1),
+              (cls,'toolsV2HeaderUsesApprovedDecorativeImageAndSeparateMotif'):('tools',1),
+              (cls,'moreV2HeaderUsesApprovedDecorativeImageAndSeparateMotif'):('more',1),
+              (cls,'legacyPaletteDoesNotGainV2Decoration'):('tools',0),
+              (cls,'noGlassV2DoesNotGainDecorativeArt'):('more',0),
+              (cls,'largeFontStillUsesFullWidthHeadingWithoutDecoration'):('outing',0),
+          }
+          types={'java.lang.AssertionError','java.lang.IllegalStateException','java.lang.IllegalArgumentException',
+                 'java.lang.RuntimeException','java.lang.NullPointerException','java.lang.IndexOutOfBoundsException',
+                 'java.lang.NoSuchMethodError','java.lang.NoClassDefFoundError','java.lang.ExceptionInInitializerError',
+                 'java.lang.SecurityException','java.lang.OutOfMemoryError','java.io.IOException',
+                 'kotlin.UninitializedPropertyAccessException','kotlin.KotlinNullPointerException',
+                 'kotlinx.coroutines.TimeoutCancellationException','java.util.concurrent.TimeoutException',
+                 'androidx.compose.ui.test.ComposeTimeoutException','androidx.test.espresso.NoMatchingViewException'}
+          categories={
+              'Approved bundled image decodes before visual test':'asset_decode_null',
+              'No instrumentation registered':'instrumentation',
+              'Cannot invoke this method on a background thread':'activity_thread',
+              'not running on test thread':'robolectric_thread',
+              'main thread':'main_thread',
+              'ActivityScenario':'activity_scenario',
+              'BitmapFactory':'bitmap_decode',
+              'getApplicationContext':'context',
+              'getActivity':'activity',
+              'assertIsDisplayed':'display',
+              'assertIsSelected':'selected',
+              'assertHeightIsAtLeast':'height',
+              'assertWidthIsAtLeast':'width',
+              'assertExists':'exists',
+              'assertIsEnabled':'enabled',
+              'Could not find':'missing_node',
+              'multiple nodes':'multiple_nodes',
+              'HUB_V2_ART_MISSING':'art_absence',
+          }
+          seen=set();red=set();green=set();rejected=False
+          def issue(code):
+              global rejected
+              print('HUB_V2_DIAGNOSTIC_REJECT',code)
+              rejected=True
+          for f in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              if not f.is_file() or f.is_symlink() or f.stat().st_size>4_000_000: issue('invalid_xml_file');continue
+              try: root=ET.parse(f).getroot()
+              except (ET.ParseError,OSError): issue('invalid_xml');continue
+              for tc in root.iter('testcase'):
+                  key=(tc.get('classname'),tc.get('name'))
+                  if key not in expected or key in seen: issue('unexpected_or_duplicate_test');continue
+                  seen.add(key);case,art=expected[key]
+                  rows=[line for out in tc.findall('system-out') for line in (out.text or '').splitlines()]
+                  controls=rows.count(f'HUB_V2_PRESENTATION_CONTROLS_OK case={case} expectedArt={art}')==1
+                  passed=rows.count(f'HUB_V2_PRESENTATION_PASS case={case} expectedArt={art}')==1
+                  fs=tc.findall('failure')+tc.findall('error')
+                  skipped=tc.find('skipped') is not None
+                  if not fs: actual='skipped' if skipped else 'pass'
+                  else: actual='failure' if tc.find('failure') is not None else 'error'
+                  print(f'HUB_V2_CASE method={key[1]} actual={actual} controls={int(controls)} pass={int(passed)}')
+                  for fail in fs:
+                      typ=fail.get('type','')
+                      msg=fail.get('message','');stack=fail.text or ''
+                      names=set()
+                      if typ in types: names.add(typ)
+                      for name in re.findall(r'(?m)^\s*Caused by: ([A-Za-z0-9_.$]+):?',stack):
+                          if name in types:names.add(name)
+                      for name in sorted(names):print('HUB_V2_SAFE_TYPE',name)
+                      if not names:print('HUB_V2_SAFE_TYPE unclassified')
+                      labels=sorted({label for marker,label in categories.items() if marker.lower() in (msg+' '+stack).lower()})
+                      print('HUB_V2_SAFE_CATEGORIES',','.join(labels) if labels else 'unclassified')
+                      # Report only line numbers and fixed method labels from the known synthetic test.
+                      for method,line in re.findall(r'\bat '+re.escape(cls)+r'\.([A-Za-z0-9_$]+)\(DalveterHubV2PresentationUiTest\.kt:(\d{1,4})\)',stack)[:8]:
+                          if method in {key[1],'verify','assertActualImagePixels'} or method.startswith('verify$'):
+                              print('HUB_V2_SAFE_FRAME', 'verify' if method.startswith('verify$') else method,int(line))
+                  if skipped or tc.find('error') is not None or not controls:
+                      issue('old_controls_unproven');continue
+                  if art:
+                      marker=r'^(?:java\.lang\.AssertionError: )?HUB_V2_ART_MISSING case='+case+r' actual=0 expected:<1> but was:<0>$'
+                      if len(fs)!=1 or fs[0].get('type')!='java.lang.AssertionError' or passed or not re.fullmatch(marker,fs[0].get('message','').strip()):
+                          issue('not_exact_art_absence');continue
+                      red.add(key)
+                  else:
+                      if fs or not passed: issue('control_failed');continue
+                      green.add(key)
+          if seen!=set(expected): issue('missing_exact_cases')
+          if len(red)!=3 or len(green)!=3: issue('not_three_exact_red_three_control_pass')
+          rcfile=Path(os.environ['RUNNER_TEMP'])/'hubs-diagnostic-rc.txt'
+          if not rcfile.is_file() or rcfile.read_text().strip()!='1':issue('wrong_gradle_rc')
+          print(f'HUB_V2_DIAGNOSTIC_COUNTS seen={len(seen)} exact_red={len(red)} control_pass={len(green)}')
+          if rejected:raise SystemExit(1)
+          print('HUB_V2_RECHECK_CONFIRMED original strict RED; six original tests with context-only fixture repair')
+          PYCODE

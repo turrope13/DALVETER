@@ -65,8 +65,13 @@ class DalveterHubV2PresentationUiTest {
         val press: () -> Unit = { invoked++ }
         val asset = "images/dalveter/$image"
         val cacheKey = DikoraAssetBitmapCache.key(asset, 128)
-        val decoded = if (expectArt) runBlocking {
-            withContext(Dispatchers.IO) { DikoraAssetBitmapCache.prefetch(compose.activity.applicationContext, asset, 128) }
+        val decoded = if (expectArt) {
+            // Access ActivityScenario on the test thread, before switching to IO.
+            // Only the application context and actual asset decode cross dispatchers.
+            val appContext = compose.activity.applicationContext
+            runBlocking {
+                withContext(Dispatchers.IO) { DikoraAssetBitmapCache.prefetch(appContext, asset, 128) }
+            }
         } else null
         if (expectArt) {
             assertNotNull("Approved bundled image decodes before visual test", decoded)
