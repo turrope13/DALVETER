@@ -1,4 +1,4 @@
-name: DALVETER reconcile revision 53 default-dispatcher gallery focused Android tests
+name: DALVETER reconcile revision 54 focused Android tests
 on:
   push:
     branches: ['integration/petro-reconcile-20261226']
@@ -15,15 +15,15 @@ jobs:
       github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
       github.ref == 'refs/heads/integration/petro-reconcile-20261226' &&
       github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
-      github.event.before == '1918ef28fc7b3ca138b97633dfac688444500127' && github.event.after == github.sha &&
+      github.event.before == '52c3eba3ed121712db4ad656342580fe7efe7c10' && github.event.after == github.sha &&
       github.event.head_commit.id == github.sha && github.event.forced == false &&
       github.event.deleted == false && github.event.created == false &&
-      startsWith(github.event.head_commit.message, '[reconcile-focused-gallery-default]')
+      startsWith(github.event.head_commit.message, '[reconcile-focused-rev54]')
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     env:
-      SOURCE: 1918ef28fc7b3ca138b97633dfac688444500127
-      SOURCE_TREE: a0386d514e45f86d4f45f37bb15fce445f2d43b7
+      SOURCE: 52c3eba3ed121712db4ad656342580fe7efe7c10
+      SOURCE_TREE: 356303a48fd0ab249f1aea047732e2dcc40d2dd6
       DALVETER_CI_MAVEN_MIRROR: '1'
       PYTHONDONTWRITEBYTECODE: '1'
     steps:
@@ -63,9 +63,9 @@ jobs:
           python3 - <<'PY'
           import os,json
           r=json.load(open(os.path.join(os.environ['RUNNER_TEMP'],'reconcile-catalog.json')))
-          assert r['revision']==53 and r['total']==720 and r['active']==719
-          assert r['cover_count']==569 and r['referenced_photo_files']==568 and not r['integrity_errors']
-          print('RECONCILE_CATALOG_OK rev53 total=720 active=719 covers=569 files=568 integrity=0')
+          assert r['revision']==54 and r['total']==720 and r['active']==719
+          assert r['cover_count']==567 and r['referenced_photo_files']==566 and not r['integrity_errors']
+          print('RECONCILE_CATALOG_OK rev54 total=720 active=719 covers=567 files=566 integrity=0')
           PY
       - name: Run exact focused unit tests, no native or packaging
         shell: bash
