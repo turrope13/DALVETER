@@ -66,7 +66,6 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Build
 import androidx.compose.material.icons.rounded.CalendarMonth
@@ -113,6 +112,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
@@ -698,6 +699,13 @@ internal fun KnowledgeRelatedArticleCard(
     }
 }
 
+private fun knowledgeCardLead(article: KnowledgeArticle): String {
+    val raw = article.summary.trim()
+    val title = article.title.trim()
+    val stripped = if (raw.startsWith(title)) raw.removePrefix(title).trimStart(' ', '.', '—', '-', ':', '·') else raw
+    return stripped.ifBlank { raw }
+}
+
 @Composable
 internal fun KnowledgeArticleCard(
     entry: KnowledgeEntry,
@@ -712,58 +720,56 @@ internal fun KnowledgeArticleCard(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
     ) {
-        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Column {
             entry.article.imageAssetPath?.takeIf { it.isNotBlank() }?.let { path ->
-                KnowledgeAssetImage(entry.article.id, path, Modifier.fillMaxWidth().height(210.dp).clickable(onClickLabel = "Открыть материал", role = Role.Button, onClick = onOpen))
+                KnowledgeAssetImage(
+                    entry.article.id,
+                    path,
+                    Modifier.fillMaxWidth().height(200.dp).clickable(onClickLabel = "Открыть материал", role = Role.Button, onClick = onOpen),
+                    shape = RectangleShape
+                )
             }
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                val imagePath = entry.article.imageAssetPath
-                val art = articleIllustrations[entry.article.id]
-                if (imagePath.isNullOrBlank() && art != null) {
-                    DikoraAssetImage(art, null, Modifier.size(58.dp), ContentScale.Fit, maxEdge = 256)
-                } else if (imagePath.isNullOrBlank()) {
-                    val colors = MaterialTheme.colorScheme
-                    val premium = isDalveterPremiumAppearance(LocalDalveterAppearanceSettings.current)
-                    Surface(shape = if (premium) RoundedCornerShape(14.dp) else DikoraTokens.controlRadius,
-                        color = if (premium) colors.primaryContainer else colors.secondaryContainer) {
-                        DalveterAssetIcon(categoryResource(entry.article.category), contentDescription = null,
-                            tint = if (premium) colors.onPrimaryContainer else colors.onSecondaryContainer, modifier = Modifier.padding(12.dp).size(24.dp))
+            Column(Modifier.padding(start = 16.dp, end = 8.dp, top = 12.dp, bottom = 10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    if (entry.article.imageAssetPath.isNullOrBlank()) {
+                        val art = articleIllustrations[entry.article.id]
+                        if (art != null) {
+                            DikoraAssetImage(art, null, Modifier.padding(end = 10.dp).size(52.dp), ContentScale.Fit, maxEdge = 256)
+                        } else {
+                            val colors = MaterialTheme.colorScheme
+                            Surface(shape = DikoraTokens.controlRadius, color = colors.secondaryContainer, modifier = Modifier.padding(end = 10.dp)) {
+                                DalveterAssetIcon(categoryResource(entry.article.category), contentDescription = null,
+                                    tint = colors.onSecondaryContainer, modifier = Modifier.padding(12.dp).size(22.dp))
+                            }
+                        }
+                    }
+                    Column(Modifier.weight(1f).clickable(onClickLabel = "Открыть материал", role = Role.Button, onClick = onOpen)) {
+                        Text(entry.article.category.label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                        Text(entry.article.title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                        entry.article.scientificName?.let {
+                            Text(it, style = MaterialTheme.typography.bodySmall, fontStyle = androidx.compose.ui.text.font.FontStyle.Italic, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
+                    IconButton(
+                        enabled = personalWritable,
+                        onClick = { onFavorite(!entry.personal.isFavorite) },
+                        modifier = Modifier.semantics { contentDescription = if (entry.personal.isFavorite) "Удалить из избранного" else "Добавить в избранное" }
+                    ) {
+                        Text(if (entry.personal.isFavorite) "★" else "☆", style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
                     }
                 }
-                Column(Modifier.weight(1f).clickable(onClickLabel = "Открыть материал", role = Role.Button, onClick = onOpen)) {
-                    Text(entry.article.category.label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
-                    Text(entry.article.title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                    entry.article.scientificName?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
-                }
-                IconButton(
-                    enabled = personalWritable,
-                    onClick = { onFavorite(!entry.personal.isFavorite) },
-                    modifier = Modifier.semantics { contentDescription = if (entry.personal.isFavorite) "Удалить из избранного" else "Добавить в избранное" }
-                ) {
-                    Text(if (entry.personal.isFavorite) "★" else "☆", style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
+                Text(
+                    knowledgeCardLead(entry.article),
+                    modifier = Modifier.padding(end = 8.dp).clickable(onClickLabel = "Открыть материал", role = Role.Button, onClick = onOpen),
+                    style = MaterialTheme.typography.bodyMedium,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                if (entry.article.isArchived) {
+                    Text("Архивная версия", modifier = Modifier.padding(end = 8.dp), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.error)
                 }
             }
-            Column(Modifier.fillMaxWidth().clickable(onClickLabel = "Открыть материал", role = Role.Button, onClick = onOpen), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text(entry.article.summary, style = MaterialTheme.typography.bodyMedium, maxLines = 4, overflow = TextOverflow.Ellipsis)
-                val verified = entry.article.sourceStatus == KnowledgeSourceStatus.VERIFIED
-                Surface(
-                    shape = RoundedCornerShape(8.dp),
-                    color = if (verified) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceVariant
-                ) {
-                    Text(entry.article.sourceStatus.userFacingLabel(), modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = if (verified) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-                if (entry.article.isArchived) Text("Архивная версия", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.error)
-                if (entry.article.isOfflineAvailable) Text("Доступно офлайн", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-            TextButton(onClick = onOpen, modifier = Modifier.align(Alignment.End)) {
-                Text("Читать статью")
-                Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = null)
-            }
-            LocalExportButton(
-                request = ru.dikora.app.data.export.LocalExportRequest("KNOWLEDGE", "PERSONAL_RECORD", entry.article.id, "KNOWLEDGE-${entry.article.id}")
-            )
         }
     }
 }
@@ -974,6 +980,9 @@ internal fun KnowledgeReader(
             enabled = collectionsEnabled && !busy,
             modifier = Modifier.fillMaxWidth().padding(top = 2.dp)
         ) { Text("Добавить в подборку") }
+        LocalExportButton(
+            request = ru.dikora.app.data.export.LocalExportRequest("KNOWLEDGE", "PERSONAL_RECORD", article.id, "KNOWLEDGE-${article.id}")
+        )
         KnowledgeTextSizeControls(textScalePercent, onTextScalePercentChange)
         KnowledgeArticleBody(article.body, textScalePercent)
 
@@ -1100,7 +1109,8 @@ private fun KnowledgeArticleBody(body: String, textScalePercent: Int) {
                 Card(
                     modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
                     shape = DikoraTokens.cardRadius,
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
                 ) {
                     Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text(heading, style = MaterialTheme.typography.titleSmall.scaledKnowledgeText(textScalePercent),
@@ -1139,8 +1149,17 @@ private fun KnowledgeArticleBody(body: String, textScalePercent: Int) {
 @Composable
 private fun KnowledgeVerificationNotice(article: KnowledgeArticle) {
     val isVerified = article.sourceStatus == KnowledgeSourceStatus.VERIFIED
-    val background = if (isVerified) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.errorContainer
-    val foreground = if (isVerified) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onErrorContainer
+    val quiet = article.sourceStatus == KnowledgeSourceStatus.REFERENCE || article.sourceStatus == KnowledgeSourceStatus.PARTIALLY_VERIFIED
+    val background = when {
+        isVerified -> MaterialTheme.colorScheme.secondaryContainer
+        quiet -> MaterialTheme.colorScheme.surfaceVariant
+        else -> MaterialTheme.colorScheme.errorContainer
+    }
+    val foreground = when {
+        isVerified -> MaterialTheme.colorScheme.onSecondaryContainer
+        quiet -> MaterialTheme.colorScheme.onSurfaceVariant
+        else -> MaterialTheme.colorScheme.onErrorContainer
+    }
     val statusExplanation = when (article.sourceStatus) {
         KnowledgeSourceStatus.NEEDS_VERIFICATION -> "Материал не прошёл редакционную проверку. Не используй его как подтверждение биологических, правовых или медицинских фактов."
         KnowledgeSourceStatus.REFERENCE -> "Это справочная заметка, а не подтверждение каждого тезиса. Источник и региональную применимость нужно сверить самостоятельно."
@@ -1205,7 +1224,12 @@ private fun assignProducedBitmap(scope: MutableState<Bitmap?>, bitmap: Bitmap?) 
 }
 
 @Composable
-internal fun KnowledgeAssetImage(articleId: String, path: String, modifier: Modifier = Modifier) {
+internal fun KnowledgeAssetImage(
+    articleId: String,
+    path: String,
+    modifier: Modifier = Modifier,
+    shape: Shape = DikoraTokens.subtleRadius
+) {
     androidx.compose.runtime.key(articleId, path) {
         val context = LocalContext.current.applicationContext
         val gallery by produceState<KnowledgePhotoGallery?>(null, context, articleId, path) {
@@ -1213,10 +1237,10 @@ internal fun KnowledgeAssetImage(articleId: String, path: String, modifier: Modi
         }
         val cover = gallery?.photos?.firstOrNull()
         if (cover != null && cover.path == path) {
-            KnowledgeReviewedThumbnail(cover.path, modifier)
+            KnowledgeReviewedThumbnail(cover.path, modifier, shape = shape)
         } else {
             // Never display an unreviewed or mismatched species photo.
-            Box(modifier.background(MaterialTheme.colorScheme.surfaceVariant, DikoraTokens.subtleRadius), contentAlignment = Alignment.Center) {
+            Box(modifier.background(MaterialTheme.colorScheme.surfaceVariant, shape), contentAlignment = Alignment.Center) {
                 Icon(Icons.AutoMirrored.Rounded.MenuBook, contentDescription = if (gallery == null) "Проверяем иллюстрацию" else "Иллюстрация недоступна",
                     tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(24.dp))
             }
@@ -1228,14 +1252,15 @@ internal fun KnowledgeAssetImage(articleId: String, path: String, modifier: Modi
 private fun KnowledgeReviewedThumbnail(
     path: String,
     modifier: Modifier = Modifier,
-    imageDescription: String? = "Иллюстрация к материалу"
+    imageDescription: String? = "Иллюстрация к материалу",
+    shape: Shape = DikoraTokens.subtleRadius
 ) {
     DikoraAssetImage(
         assetPath = path,
         contentDescription = imageDescription,
         modifier = modifier,
         contentScale = ContentScale.Fit,
-        shape = DikoraTokens.subtleRadius,
+        shape = shape,
         fallbackIcon = Icons.AutoMirrored.Rounded.MenuBook,
         maxEdge = KNOWLEDGE_THUMBNAIL_EDGE
     )
@@ -1305,7 +1330,7 @@ private fun KnowledgeGalleryContent(articleId: String, title: String, primary: S
     DikoraAssetImage(
         assetPath = primary,
         contentDescription = title,
-        modifier = Modifier.fillMaxWidth().height(280.dp).clickable(onClickLabel = "Открыть фотогалерею", role = Role.Button) { selected = 0; expanded = true },
+        modifier = Modifier.fillMaxWidth().height(300.dp).clickable(onClickLabel = "Открыть фотогалерею", role = Role.Button) { selected = 0; expanded = true },
         contentScale = ContentScale.Fit,
         shape = RoundedCornerShape(24.dp),
         fallbackIcon = Icons.AutoMirrored.Rounded.MenuBook,
