@@ -1735,6 +1735,12 @@ private fun MainShell(
                     onInitialPlanDraftConsumed = { pendingSafetyPlanDraft = null },
                     initialOpenChecklists = pendingSafetyOpenChecklists,
                     onInitialOpenChecklistsConsumed = { pendingSafetyOpenChecklists = false },
+                    // Only a plain Tools landing can open the Swiss menu. Contextual callers keep the original destination/back stack.
+                    initialSwissOverview = selectedTab == AppTab.TOOLS && !returnToControlCenter &&
+                        !returnToOfflineCenter && !returnToFieldAfterModule && !returnToPlannerAfterSafety &&
+                        !showGlobalSearch && !returnToGlobalSearchFromJournal && !returnToGlobalSearchFromPlace &&
+                        pendingSafetyPlanId == null && pendingSafetyPlanDraft == null && !pendingSafetyOpenChecklists &&
+                        pendingPlannerSafetyLinkPlanId == null,
                     onSafetyPlanCreated = { safetyPlanId ->
                         val plannerPlanId = pendingPlannerSafetyLinkPlanId
                         if (plannerPlanId == null) null else {

@@ -127,6 +127,7 @@ fun SafetyScreen(
     initialOpenChecklists: Boolean = false,
     onInitialOpenChecklistsConsumed: () -> Unit = {},
     onSafetyPlanCreated: suspend (String) -> String? = { null },
+    initialSwissOverview: Boolean = false,
     onBack: () -> Unit
 ) {
     val context = LocalContext.current
@@ -135,6 +136,10 @@ fun SafetyScreen(
     var snapshot by remember { mutableStateOf<SafetySnapshot?>(null) }
     var loadError by remember { mutableStateOf<String?>(null) }
     var section by rememberSaveable { mutableStateOf(SafetySection.PLANS) }
+    // Entry intent is captured once. Consuming a directed plan/checklist must never switch it to an overview.
+    var overviewEntry by rememberSaveable { mutableStateOf(initialSwissOverview && initialPlanId == null &&
+        initialPlanDraft == null && !initialOpenChecklists) }
+    var overviewRequested by rememberSaveable { mutableStateOf(overviewEntry) }
     var planEditId by rememberSaveable { mutableStateOf<String?>(null) }
     val planToEdit = snapshot?.plans?.singleOrNull { it.id == planEditId }
     var planPrefill by rememberSaveable(stateSaver = ru.dikora.app.SafetyPlanDraftSaver) { mutableStateOf<SafetyPlanDraft?>(null) }
@@ -251,13 +256,72 @@ fun SafetyScreen(
             onInitialPlanDraftConsumed()
         }
     }
-    BackHandler(enabled = true) { onBack() }
-
     val swiss = if (ru.dikora.app.ui.theme.LocalDalveterVisualGrammar.current == ru.dikora.app.ui.theme.DalveterVisualGrammar.SWISS)
         ru.dikora.app.ui.theme.resolveDalveterSwissPresentation(MaterialTheme.colorScheme,
             ru.dikora.app.ui.theme.LocalDalveterAppearanceSettings.current) else null
+    val activePlan = snapshot?.plans.orEmpty().any { it.status == SafetyPlanStatus.ACTIVE }
+    val directedEntry = initialPlanId != null || initialPlanDraft != null || initialOpenChecklists
+    val reminderUnavailable = reminderState == SafetyReminderState.SYSTEM_UNAVAILABLE ||
+        reminderState == SafetyReminderState.PERMISSION_REQUIRED
+    val overviewAvailable = swiss != null && overviewEntry && !directedEntry && snapshot != null &&
+        loadError == null && !activePlan && !reminderUnavailable
+    val showOverview = overviewAvailable && overviewRequested
+    // Active or unreadable safety state always stays in the original Plans workflow; do not hide warning/112.
+    LaunchedEffect(activePlan, loadError, directedEntry, reminderUnavailable, swiss == null) {
+        if (overviewEntry && (activePlan || loadError != null || directedEntry || reminderUnavailable || swiss == null)) {
+            if (overviewRequested && !directedEntry) section = SafetySection.PLANS
+            overviewEntry = false
+            overviewRequested = false
+        }
+    }
+    fun openOverviewSection(target: SafetySection) {
+        section = target
+        overviewRequested = false
+    }
+    fun leaveSection() {
+        if (overviewAvailable && !overviewRequested) overviewRequested = true else onBack()
+    }
+    BackHandler(enabled = true) { leaveSection() }
+    // One original warning/action implementation serves both the overview and the existing Plans tab.
+    val planWarning: @Composable (Modifier) -> Unit = { warningModifier ->
+        Column(Modifier.fillMaxWidth().then(warningModifier).padding(horizontal = DikoraTokens.pageGutter, vertical = 4.dp)) {
+            Text("Контроль возвращения", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold,
+                color = swiss?.accentText ?: androidx.compose.material3.LocalContentColor.current)
+            Text("Локальные напоминания могут работать без интернета, но Android может задержать или заблокировать их. Приложение не отправляет сигналы спасателям или доверенным лицам автоматически.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            TextButton(onClick = { showReminderExplanation = true },
+                modifier = if (swiss != null) Modifier.heightIn(min = 48.dp) else Modifier,
+                contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 0.dp, vertical = 2.dp)) {
+                Icon(painterResource(R.drawable.dv_action_bell), null, modifier = Modifier.size(18.dp))
+                Spacer(Modifier.width(6.dp))
+                Text("Настроить напоминания")
+            }
+            val reminderStatus = reminderState
+            val reminderLabel = when (reminderStatus) {
+                null -> "Проверяем локальные напоминания…"
+                SafetyReminderState.PERMISSION_REQUIRED ->
+                    "Напоминания заблокированы Android. Не рассчитывай на уведомление." +
+                        if (snapshot?.plans.orEmpty().any { it.status == SafetyPlanStatus.ACTIVE && (it.returnAt ?: 0L) > 0L })
+                            " Контрольное время сохранено в плане; его можно проверить вручную."
+                        else ""
+                else -> reminderStatus.label
+            }
+            Text(reminderLabel, style = MaterialTheme.typography.labelSmall,
+                color = if (reminderStatus == SafetyReminderState.SYSTEM_UNAVAILABLE || reminderStatus == SafetyReminderState.PERMISSION_REQUIRED)
+                    MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant)
+            if (reminderState == SafetyReminderState.PERMISSION_REQUIRED) {
+                TextButton(onClick = ::openNotificationSettings,
+                    modifier = if (swiss != null) Modifier.heightIn(min = 48.dp) else Modifier) { Text("Открыть настройки уведомлений Android") }
+            }
+            TextButton(onClick = { openPhone("112") },
+                modifier = if (swiss != null) Modifier.heightIn(min = 48.dp) else Modifier) {
+                Icon(painterResource(R.drawable.dv_outdoor_first_aid_emergency_phone), contentDescription = null, modifier = Modifier.size(18.dp))
+                Spacer(Modifier.width(6.dp))
+                Text("Экстренная связь 112 — открыть телефон")
+            }
+        }
+    }
     Column(Modifier.fillMaxSize()) {
-        if (swiss != null) SwissSafetyHeader(swiss, onBack)
+        if (swiss != null) SwissSafetyHeader(swiss, ::leaveSection)
         else DikoraExpeditionHeader(
             title = "Безопасность",
             assetPath = "visual/bg_mountain_valley_sunset.webp",
@@ -265,100 +329,77 @@ fun SafetyScreen(
             icon = Icons.Rounded.Security,
             onBack = onBack
         )
-        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = DikoraTokens.pageGutterCompact), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            SafetySection.entries.forEach { item ->
-                if (swiss == null) FilterChip(selected = section == item, onClick = { section = item }, label = { Text(item.title) })
-                else FilterChip(selected = section == item, onClick = { section = item },
-                    label = { Text(item.title) },
-                    modifier = Modifier.heightIn(min = 48.dp).dvTestTag("swiss-safety-section-${item.name.lowercase()}"),
-                    shape = androidx.compose.ui.graphics.RectangleShape,
-                    colors = androidx.compose.material3.FilterChipDefaults.filterChipColors(
-                        containerColor = swiss.panel, labelColor = swiss.ink,
-                        selectedContainerColor = swiss.selectionFill, selectedLabelColor = swiss.selectionInk))
-            }
-        }
-        if (section == SafetySection.PLANS) {
-            val warningModifier = if (swiss != null) Modifier.heightIn(
-                max = (androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp * 0.40f).dp)
-                .verticalScroll(rememberScrollState()).dvTestTag("swiss-safety-warning-scroll") else Modifier
-            Column(Modifier.fillMaxWidth().then(warningModifier).padding(horizontal = DikoraTokens.pageGutter, vertical = 4.dp)) {
-                Text("Контроль возвращения", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold,
-                    color = swiss?.accentText ?: androidx.compose.material3.LocalContentColor.current)
-                Text("Локальные напоминания могут работать без интернета, но Android может задержать или заблокировать их. Приложение не отправляет сигналы спасателям или доверенным лицам автоматически.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                TextButton(onClick = { showReminderExplanation = true },
-                    modifier = if (swiss != null) Modifier.heightIn(min = 48.dp) else Modifier,
-                    contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 0.dp, vertical = 2.dp)) {
-                    Icon(painterResource(R.drawable.dv_action_bell), null, modifier = Modifier.size(18.dp))
-                    Spacer(Modifier.width(6.dp))
-                    Text("Настроить напоминания")
-                }
-                val reminderStatus = reminderState
-                val reminderLabel = when (reminderStatus) {
-                    null -> "Проверяем локальные напоминания…"
-                    SafetyReminderState.PERMISSION_REQUIRED ->
-                        "Напоминания заблокированы Android. Не рассчитывай на уведомление." +
-                            if (snapshot?.plans.orEmpty().any { it.status == SafetyPlanStatus.ACTIVE && (it.returnAt ?: 0L) > 0L })
-                                " Контрольное время сохранено в плане; его можно проверить вручную."
-                            else ""
-                    else -> reminderStatus.label
-                }
-                Text(reminderLabel, style = MaterialTheme.typography.labelSmall,
-                    color = if (reminderStatus == SafetyReminderState.SYSTEM_UNAVAILABLE || reminderStatus == SafetyReminderState.PERMISSION_REQUIRED)
-                        MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant)
-                if (reminderState == SafetyReminderState.PERMISSION_REQUIRED) {
-                    TextButton(onClick = ::openNotificationSettings,
-                        modifier = if (swiss != null) Modifier.heightIn(min = 48.dp) else Modifier) { Text("Открыть настройки уведомлений Android") }
-                }
-                TextButton(onClick = { openPhone("112") },
-                    modifier = if (swiss != null) Modifier.heightIn(min = 48.dp) else Modifier) {
-                    Icon(painterResource(R.drawable.dv_outdoor_first_aid_emergency_phone), contentDescription = null, modifier = Modifier.size(18.dp))
-                    Spacer(Modifier.width(6.dp))
-                    Text("Экстренная связь 112 — открыть телефон")
+        if (showOverview && swiss != null) {
+            SwissSafetyOverview(
+                tokens = swiss,
+                modifier = Modifier.weight(1f),
+                onContacts = { openOverviewSection(SafetySection.CONTACTS) },
+                onReminders = { openOverviewSection(SafetySection.PLANS) },
+                onGuides = { openOverviewSection(SafetySection.GUIDES) },
+                warning = { planWarning(Modifier) }
+            )
+        } else {
+            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = DikoraTokens.pageGutterCompact), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                SafetySection.entries.forEach { item ->
+                    if (swiss == null) FilterChip(selected = section == item, onClick = { section = item }, label = { Text(item.title) })
+                    else FilterChip(selected = section == item, onClick = { section = item },
+                        label = { Text(item.title) },
+                        modifier = Modifier.heightIn(min = 48.dp).dvTestTag("swiss-safety-section-${item.name.lowercase()}"),
+                        shape = androidx.compose.ui.graphics.RectangleShape,
+                        colors = androidx.compose.material3.FilterChipDefaults.filterChipColors(
+                            containerColor = swiss.panel, labelColor = swiss.ink,
+                            selectedContainerColor = swiss.selectionFill, selectedLabelColor = swiss.selectionInk))
                 }
             }
-        }
-        if (snapshot != null && loadError == null) TextButton(onClick = ::launchRefresh, enabled = !busy) { Text("Обновить данные") }
-        if (snapshot != null && loadError != null) {
-            Text("Не удалось обновить SAFETY. Показаны предыдущие данные; изменения заблокированы.",
-                modifier = Modifier.padding(horizontal = DikoraTokens.pageGutter), color = MaterialTheme.colorScheme.error)
-            TextButton(onClick = ::launchRefresh) { Text("Повторить чтение") }
-        }
-        when {
-            snapshot == null -> Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
-                if (loadError == null) DikoraLoadingState(label = "Открываем планы безопасности")
-                else DikoraErrorState(loadError.orEmpty(), onRetry = ::launchRefresh, modifier = Modifier.padding(DikoraTokens.pageGutter))
+            if (section == SafetySection.PLANS) {
+                val warningModifier = if (swiss != null) Modifier.heightIn(
+                    max = (androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp * 0.40f).dp)
+                    .verticalScroll(rememberScrollState()).dvTestTag("swiss-safety-warning-scroll") else Modifier
+                planWarning(warningModifier)
             }
-            else -> when (section) {
-                SafetySection.PLANS -> PlansSection(
-                    plans = snapshot!!.plans, busy = busy || loadError != null, repository = repository,
-                    onAdd = { planEditId = null; showPlanForm = true },
-                    onEdit = { planEditId = it.id; showPlanForm = true },
-                    onReturned = { plan -> mutate({ repository.setPlanStatus(plan.id, SafetyPlanStatus.RETURNED, plan) }) },
-                    onCancel = { plan -> mutate({ repository.setPlanStatus(plan.id, SafetyPlanStatus.CANCELLED, plan) }) },
-                    onDelete = { plan -> mutate({ repository.deletePlan(plan.id, plan) }) },
-                    onExtend = { plan -> planEditId = plan.id; showPlanForm = true }
-                )
-                SafetySection.CONTACTS -> ContactsSection(
-                    contacts = snapshot!!.contacts, busy = busy || loadError != null,
-                    onAdd = { contactToEdit = null; showContactForm = true },
-                    onEdit = { contactToEdit = it; showContactForm = true },
-                    onDelete = { mutate({ repository.deleteContact(it.id, it) }) },
-                    onDial = ::openPhone
-                )
-                SafetySection.CHECKLISTS -> ChecklistsSection(
-                    groups = snapshot!!.checklists, busy = busy || loadError != null,
-                    onToggle = { kind, item -> mutate({ repository.setChecklistChecked(kind, item.id, !item.checked, item) }) },
-                    onAdd = { checklistToAdd = it },
-                    onEdit = { kind, item -> checklistItemToEdit = kind to item },
-                    onDelete = { kind, item -> mutate({ repository.deleteChecklistItem(kind, item.id, item) }) },
-                    onAddBackup = {
-                        snapshot?.checklists?.let { baseline ->
-                            mutate({ repository.addBackupRouteChecklistItems(baseline) })
-                        }
-                    },
-                    onRestore = { restoreBaseline = snapshot?.checklists }
-                )
-                SafetySection.GUIDES -> SafetyGuidesSection()
+            if (snapshot != null && loadError == null) TextButton(onClick = ::launchRefresh, enabled = !busy) { Text("Обновить данные") }
+            if (snapshot != null && loadError != null) {
+                Text("Не удалось обновить SAFETY. Показаны предыдущие данные; изменения заблокированы.",
+                    modifier = Modifier.padding(horizontal = DikoraTokens.pageGutter), color = MaterialTheme.colorScheme.error)
+                TextButton(onClick = ::launchRefresh) { Text("Повторить чтение") }
+            }
+            when {
+                snapshot == null -> Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
+                    if (loadError == null) DikoraLoadingState(label = "Открываем планы безопасности")
+                    else DikoraErrorState(loadError.orEmpty(), onRetry = ::launchRefresh, modifier = Modifier.padding(DikoraTokens.pageGutter))
+                }
+                else -> when (section) {
+                    SafetySection.PLANS -> PlansSection(
+                        plans = snapshot!!.plans, busy = busy || loadError != null, repository = repository,
+                        onAdd = { planEditId = null; showPlanForm = true },
+                        onEdit = { planEditId = it.id; showPlanForm = true },
+                        onReturned = { plan -> mutate({ repository.setPlanStatus(plan.id, SafetyPlanStatus.RETURNED, plan) }) },
+                        onCancel = { plan -> mutate({ repository.setPlanStatus(plan.id, SafetyPlanStatus.CANCELLED, plan) }) },
+                        onDelete = { plan -> mutate({ repository.deletePlan(plan.id, plan) }) },
+                        onExtend = { plan -> planEditId = plan.id; showPlanForm = true }
+                    )
+                    SafetySection.CONTACTS -> ContactsSection(
+                        contacts = snapshot!!.contacts, busy = busy || loadError != null,
+                        onAdd = { contactToEdit = null; showContactForm = true },
+                        onEdit = { contactToEdit = it; showContactForm = true },
+                        onDelete = { mutate({ repository.deleteContact(it.id, it) }) },
+                        onDial = ::openPhone
+                    )
+                    SafetySection.CHECKLISTS -> ChecklistsSection(
+                        groups = snapshot!!.checklists, busy = busy || loadError != null,
+                        onToggle = { kind, item -> mutate({ repository.setChecklistChecked(kind, item.id, !item.checked, item) }) },
+                        onAdd = { checklistToAdd = it },
+                        onEdit = { kind, item -> checklistItemToEdit = kind to item },
+                        onDelete = { kind, item -> mutate({ repository.deleteChecklistItem(kind, item.id, item) }) },
+                        onAddBackup = {
+                            snapshot?.checklists?.let { baseline ->
+                                mutate({ repository.addBackupRouteChecklistItems(baseline) })
+                            }
+                        },
+                        onRestore = { restoreBaseline = snapshot?.checklists }
+                    )
+                    SafetySection.GUIDES -> SafetyGuidesSection()
+                }
             }
         }
         SnackbarHost(hostState = snackbar, modifier = Modifier.align(Alignment.CenterHorizontally))

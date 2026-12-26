@@ -1,0 +1,203 @@
+name: DALVETER Swiss Safety guest overview native GREEN (no packages)
+on:
+  push:
+    branches: ['integration/petro-swiss-safety-overview-green-20261226']
+    paths: ['.github/workflows/petro-swiss-safety-overview-green.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-swiss-safety-overview-green
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-swiss-safety-overview-green-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '9d672acf68306824d56037dfede6d7a142ad3a1d' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[swiss-safety-overview-green]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: 9d672acf68306824d56037dfede6d7a142ad3a1d
+      SOURCE_TREE: 370ac8c7dc3be2def0ba944b5be97854bef33575
+      EXPANDED_TREE: 370ac8c7dc3be2def0ba944b5be97854bef33575
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify source scope and existing wrapper
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\nM\t%s\nM\t%s\nA\t%s\n' .github/workflows/petro-swiss-safety-overview-green.yml app/src/main/java/ru/dikora/app/DikoraApp.kt app/src/main/java/ru/dikora/app/ui/screens/SafetyScreen.kt app/src/main/java/ru/dikora/app/ui/screens/SwissSafetyOverview.kt)"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/DikoraApp.kt)" = 48be92592631993c19ea922a840ffe479e0be46a
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/SafetyScreen.kt)" = 9e376b0403b5e40a78f593f338ae953d42ad4a16
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/SwissSafetyOverview.kt)" = 2ce740295b10dea45c29fedc12a4fa9ddfd9cd14
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/SwissSafetyHeader.kt)" = 8178304d3bfd6a802ad2e1d2448b4af3b137a7b0
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissSafetyPresentationUiTest.kt)" = d30f61ceaa01b208285465b416222646791e30f0
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SwissSafetyOverviewRootUiTest.kt)" = f07aa50d3342baac28fac834c4419291c3e020e0
+          test "$(git rev-parse HEAD:.github/workflows/petro-swiss-safety-overview-red.yml)" = 321762943cf27e13d00be3903394e2b431d8c806
+          test "$(git rev-parse HEAD:.github/workflows/petro-swiss-safety-green.yml)" = fec347806891f47d0d3a00cf35c0719671b2fd18
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SafetyReminderDeniedFlowUiTest.kt)" = f1d67a6bf8ff7dc34eb7887faa64b4ad8cdd3f37
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SafetyReminderForegroundRefreshTest.kt)" = b86214f00d62ee076bff897a8530ceb559035741
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SafetyChannelSettingsTest.kt)" = 8cacc7d37e66145c8e7f45255bda9e82aaaec581
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SafetyTerminalConfirmationUiTest.kt)" = 68c819524831babbbdddfec9dda81ccba026822a
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/SafetyChecklistEditStateUiTest.kt)" = 54a5b231bf4cf9d9a2fb8a3776b25d6d3f6b5ad5
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/safety/SafetyAlarmDecisionTest.kt)" = 0e513a153e1e733673d0b2626d3faa427e47e16b
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/safety/SafetyDeadlineClockLabelTest.kt)" = b0d3062740a1aecc964379d7e938ceac1e8a86fc
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/safety/SafetyDeadlineStatusTest.kt)" = 2e772861f8c01e36601ebe63bf9e8e0433416174
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/data/safety/SafetyReminderTimesTest.kt)" = f942a60c363b7395c202e9f17599b3bb17166fa7
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-expanded.index"
+          git read-tree HEAD
+          git update-index --force-remove ".github/workflows/petro-swiss-safety-overview-green.yml" "app/src/main/java/ru/dikora/app/ui/screens/SwissSafetyOverview.kt"
+          git update-index --cacheinfo 100644,50bdb35a0eb4cda2c67563e846976d6cfc82b0f7,app/src/main/java/ru/dikora/app/DikoraApp.kt
+          git update-index --cacheinfo 100644,d2e7964d8ce33e1dd1ea4473034872ce6e463adb,app/src/main/java/ru/dikora/app/ui/screens/SafetyScreen.kt
+          test "$(git write-tree)" = "$EXPANDED_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-expanded.index"
+          test -z "$(git status --porcelain)"
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-swiss-safety-overview-green" >> "$GITHUB_ENV"
+          echo 'SWISS_SAFETY_OVERVIEW_GREEN_SCOPE_OK exact three-source presentation-only diff plus workflow; original 30 tests retained'
+      - name: Require actual accepted scoped Safety overview RED metadata
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY2'
+          import os,json,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):return None
+          opener=urllib.request.build_opener(NoRedirect())
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/51986642349'
+          def get(suffix):
+              assert suffix in ('','/jobs?filter=latest&per_page=100')
+              url=base+suffix
+              req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with opener.open(req,timeout=30) as reply:
+                  assert reply.geturl()==url and reply.status==200
+                  data=reply.read(2000001);assert len(data)<=2000000
+                  return json.loads(data)
+          r=get('');j=get('/jobs?filter=latest&per_page=100')
+          assert r['id']==51986642349 and r['head_sha']==os.environ['SOURCE'] and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='success'
+          assert r['head_branch']=='integration/petro-swiss-safety-overview-red-20261226' and r['path'].split('@',1)[0]=='.github/workflows/petro-swiss-safety-overview-red.yml' and r['name']=='DALVETER Swiss Safety guest overview native RED (no packages)'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0];assert job['id']==160735106574 and job['head_sha']==os.environ['SOURCE'] and job['status']=='completed' and job['conclusion']=='success'
+          steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+          for step in ('Verify source scope and existing wrapper','Bind exact twenty-eight actual Safety native and retained controls GREEN metadata','Run exact two guest-root Safety overview cases before UI donor','Require two exact absent overview markers after three real routes and original checklists'):
+              assert steps.get(step)==('completed','success')
+          print('SWISS_SAFETY_OVERVIEW_PRIOR_RED_METADATA_OK')
+          PY2
+      - name: Run exact thirty Safety cases and retained controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain --continue
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest
+            --tests ru.dikora.app.ui.SwissSafetyPresentationUiTest.swissSafetyKeepsRealControlsAndNativePhoto
+            --tests ru.dikora.app.ui.SwissSafetyPresentationUiTest.swissSafetyDoubleTextKeepsWarningAndControlsWithoutPhoto
+            --tests ru.dikora.app.ui.SwissSafetyOverviewRootUiTest.swissGuestOverviewThreeRealRoutesNormal
+            --tests ru.dikora.app.ui.SwissSafetyOverviewRootUiTest.swissGuestOverviewThreeRealRoutesLarge
+            --tests ru.dikora.app.ui.SafetyReminderDeniedFlowUiTest
+            --tests ru.dikora.app.ui.SafetyReminderForegroundRefreshTest
+            --tests ru.dikora.app.ui.SafetyChannelSettingsTest
+            --tests ru.dikora.app.ui.SafetyTerminalConfirmationUiTest
+            --tests ru.dikora.app.ui.SafetyChecklistEditStateUiTest
+            --tests ru.dikora.app.data.safety.SafetyAlarmDecisionTest
+            --tests ru.dikora.app.data.safety.SafetyDeadlineClockLabelTest
+            --tests ru.dikora.app.data.safety.SafetyDeadlineStatusTest
+            --tests ru.dikora.app.data.safety.SafetyReminderTimesTest)
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/swiss-safety-overview-green-dry.txt" 2>&1 || exit 1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/swiss-safety-overview-green-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/swiss-safety-overview-green-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/swiss-safety-overview-green.log" 2>&1 || rc=$?
+          echo "SWISS_SAFETY_OVERVIEW_GREEN_GRADLE_RC=$rc"
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/swiss-safety-overview-green.rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/swiss-safety-overview-green.log" | tail -20 || true
+          test "$rc" = 0
+      - name: Require exact thirty passing tests and real control receipts
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(cat "$RUNNER_TEMP/swiss-safety-overview-green.rc")" = 0
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PY2'
+          import xml.etree.ElementTree as ET,hashlib,json,re
+          from pathlib import Path
+          from collections import Counter
+          seen=set();old_seen=set();new_seen=set();bad=0;passed=0
+          oldcls='ru.dikora.app.ui.SwissSafetyPresentationUiTest'
+          newcls='ru.dikora.app.ui.SwissSafetyOverviewRootUiTest'
+          new_cases={'swissGuestOverviewThreeRealRoutesNormal':'normal','swissGuestOverviewThreeRealRoutesLarge':'large'}
+          expected_new={(newcls,m) for m in new_cases}
+          old_marks=Counter(f'SWISS_SAFETY_CONTROLS_OK width={w} font={f} sections=4 denied=true writes=0 backs=0 alarms=0 externalLaunch=0' for w,f in ((390,'1.0'),(320,'2.0')))
+          def new_marks(scope):
+              return [f'SWISS_SAFETY_OVERVIEW_CONTROLS_OK scope={scope} routes=3 checklists=true writes=0 launches=0 alarms=0',f'SWISS_SAFETY_OVERVIEW_NATIVE_PASS scope={scope} routes=3']
+          expected_marks=Counter(line for scope in new_cases.values() for line in new_marks(scope))
+          old_rows=[];new_rows=[];suites=set()
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'));assert len(files)==11
+          for p in files:
+              assert p.is_file() and not p.is_symlink() and 0<p.stat().st_size<=16_000_000
+              root=ET.parse(p).getroot();cls=root.get('name')
+              assert root.tag=='testsuite' and cls not in suites and p.name=='TEST-'+cls+'.xml';suites.add(cls)
+              tests=list(root.iter('testcase'))
+              assert len(tests)>0 and root.get('tests')==str(len(tests))
+              for t in tests:
+                  key=(t.get('classname'),t.get('name'));assert key not in seen and key[0]==cls;seen.add(key)
+                  (new_seen if cls==newcls else old_seen).add(key)
+                  f=t.findall('failure')+t.findall('error')
+                  if f or t.findall('skipped'):
+                      bad+=1
+                      print('SWISS_SAFETY_OVERVIEW_GREEN_REJECT',cls if cls in (newcls,oldcls) else 'retained_suite',key[1] if cls in (newcls,oldcls) and re.fullmatch(r'[A-Za-z0-9_]{1,100}',key[1]) else 'retained_case')
+                      for x in f:
+                          for file,line in re.findall(r'(SwissSafety(?:OverviewRoot|Presentation)UiTest)\.kt:(\d{1,4})',x.text or '')[:4]:print('SWISS_SAFETY_OVERVIEW_SAFE_LINE',file,int(line))
+                  else:passed+=1
+              def collect(nodes,prefix):return [line for n in nodes for line in (n.text or '').splitlines() if line.startswith(prefix)]
+              if cls==oldcls:
+                  prefix=('SWISS_SAFETY_CONTROLS_OK',)
+                  suite=collect(root.findall('system-out'),prefix);per=[line for t in tests for line in collect(t.findall('system-out'),prefix)]
+                  assert not(suite and per) or Counter(suite)==Counter(per)
+                  old_rows=suite or per
+              elif cls==newcls:
+                  prefix=('SWISS_SAFETY_OVERVIEW_CONTROLS_OK','SWISS_SAFETY_OVERVIEW_NATIVE_PASS')
+                  suite=collect(root.findall('system-out'),prefix);per=[line for t in tests for line in collect(t.findall('system-out'),prefix)]
+                  assert not(suite and per) or Counter(suite)==Counter(per)
+                  if per:
+                      for t in tests:assert Counter(collect(t.findall('system-out'),prefix))==Counter(new_marks(new_cases[t.get('name')]))
+                  new_rows=suite or per
+          digest=hashlib.sha256(json.dumps(sorted(old_seen),separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
+          print('SWISS_SAFETY_OVERVIEW_GREEN_COUNTS',len(seen),passed,bad,'retained28_digest',digest)
+          assert len(seen)==30 and passed==30 and bad==0 and len(old_seen)==28 and new_seen==expected_new
+          assert digest=='dd663ad5e97c2589d6ca8cd0ec8679b4fd07a6c9a254ed5e378cb2ace8763495'
+          assert Counter(old_rows)==old_marks and Counter(new_rows)==expected_marks
+          print('SWISS_SAFETY_OVERVIEW_GREEN_CONFIRMED pass=30 prior28=28 new_root=2 routes=3 checklists=true')
+          PY2
