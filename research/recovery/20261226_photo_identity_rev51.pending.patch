@@ -1,0 +1,130 @@
+--- a/app/src/main/assets/knowledge/catalog-v1.json
++++ b/app/src/main/assets/knowledge/catalog-v1.json
+@@ -1,5 +1,5 @@
+ {
+-  "revision": 50,
++  "revision": 51,
+   "articles": [
+     {
+       "id": "fish-perch-eu",
+@@ -8979,7 +8979,6 @@
+       "category": "FUNGI",
+       "summary": "Не ешь по этой карточке. Извилистая мозговидная шляпка; опасен при употреблении.",
+       "body": "## Признаки\nИзвилистая мозговидная шляпка; опасен при употреблении.\n\n## Важно\nНе употребляй гриб на основании этой карточки или фотографии. Определение требует специалиста; внешние признаки могут совпадать у опасных видов.\n\nПри подозрении на отравление не жди ухудшения самочувствия: срочно обращайся за медицинской помощью.",
+-      "imageAssetPath": "knowledge/photos/de5165439df9530308bd7997d4b9b51fcf0a50a566d054f9b39b11bca7bd55c4.webp",
+       "regionalNotes": "Проверяй распространение по региональным микологическим данным.",
+       "seasonalNotes": "Появление плодовых тел зависит от вида, погоды и региона.",
+       "sourceTitle": "Клинические рекомендации Минздрава России 2025 — отравления грибами (публикация ГАРАНТ)",
+@@ -8987,7 +8986,7 @@
+       "sourceStatus": "NEEDS_VERIFICATION",
+       "verifiedAt": null,
+       "isOfflineAvailable": true,
+-      "catalogRevision": 47,
++      "catalogRevision": 51,
+       "isArchived": false
+     },
+     {
+@@ -9064,7 +9063,6 @@
+       "category": "FUNGI",
+       "summary": "Не ешь по этой карточке. Удлинённая чешуйчатая шляпка, темнеющая при созревании.",
+       "body": "## Признаки\nУдлинённая чешуйчатая шляпка, темнеющая при созревании.\n\n## Важно\nНе употребляй гриб на основании этой карточки или фотографии. Определение требует специалиста; внешние признаки могут совпадать у опасных видов.",
+-      "imageAssetPath": "knowledge/photos/714dcbcc93b988829c4fcf3d2098d35b07ff50fb285263e8d8b6597c654c2fd0.webp",
+       "regionalNotes": "Проверяй распространение по региональным микологическим данным.",
+       "seasonalNotes": "Появление плодовых тел зависит от вида, погоды и региона.",
+       "sourceTitle": "Российский предметный источник пока не добавлен.",
+@@ -9072,7 +9070,7 @@
+       "sourceStatus": "NEEDS_VERIFICATION",
+       "verifiedAt": null,
+       "isOfflineAvailable": true,
+-      "catalogRevision": 47,
++      "catalogRevision": 51,
+       "isArchived": false
+     },
+     {
+--- a/app/src/main/assets/knowledge/photo-credits.json
++++ b/app/src/main/assets/knowledge/photo-credits.json
+@@ -2339,18 +2339,6 @@
+     "assetPath": "knowledge/photos/edd29e8f40a309b459bfce40f638f47a4c9df1d39af5445e3008f8bfeca21599.webp",
+     "sha256": "edd29e8f40a309b459bfce40f638f47a4c9df1d39af5445e3008f8bfeca21599"
+   },
+-  "fungi-inkcap": {
+-    "author": "Stu's Images",
+-    "sourceUrl": "https://commons.wikimedia.org/?curid=41318173",
+-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/93/Coprinellus_micaceus%2C_Mica_Inkcap%2C_UK.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+-    "license": "CC-BY-SA-4.0",
+-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+-    "description": "Навозник белый. Фото из Wikimedia Commons.",
+-    "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
+-    "identityReviewed": true,
+-    "assetPath": "knowledge/photos/714dcbcc93b988829c4fcf3d2098d35b07ff50fb285263e8d8b6597c654c2fd0.webp",
+-    "sha256": "714dcbcc93b988829c4fcf3d2098d35b07ff50fb285263e8d8b6597c654c2fd0"
+-  },
+   "fungi-yellow-jelly": {
+     "author": "Agnes Monkelbaan",
+     "sourceUrl": "https://commons.wikimedia.org/?curid=99625569",
+@@ -2638,18 +2626,6 @@
+     "identityReviewed": true,
+     "assetPath": "knowledge/photos/8f40094eebc6d106503893a4be8eaaaac4e27e811449fec9af657a0403b1d406.webp",
+     "sha256": "8f40094eebc6d106503893a4be8eaaaac4e27e811449fec9af657a0403b1d406"
+-  },
+-  "fungi-false-morel": {
+-    "author": "Arkke",
+-    "sourceUrl": "https://commons.wikimedia.org/?curid=83905661",
+-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/54/False_morel_risotto.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+-    "license": "CC-BY-SA-4.0",
+-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+-    "description": "Строчок обыкновенный. Фото из Wikimedia Commons.",
+-    "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
+-    "identityReviewed": true,
+-    "assetPath": "knowledge/photos/de5165439df9530308bd7997d4b9b51fcf0a50a566d054f9b39b11bca7bd55c4.webp",
+-    "sha256": "de5165439df9530308bd7997d4b9b51fcf0a50a566d054f9b39b11bca7bd55c4"
+   },
+   "fish-kaluga": {
+     "author": "あおもりくま、Aomorikuma",
+--- a/scripts/knowledge/photo_bindings_49.json
++++ b/scripts/knowledge/photo_bindings_49.json
+@@ -1343,10 +1343,6 @@
+     null,
+     "fbbffba805e89728ddb81687659f87c4476b926f1c1e936542cb476a4d62466c"
+   ],
+-  "fungi-false-morel": [
+-    null,
+-    "de5165439df9530308bd7997d4b9b51fcf0a50a566d054f9b39b11bca7bd55c4"
+-  ],
+   "fungi-scarlet-cup": [
+     null,
+     "a7bf303e31d85b45bcd7b9c9a7a21f15b2dedf9feb242fde7a69ee709aba59a0"
+@@ -1362,10 +1358,6 @@
+   "fungi-yellow-jelly": [
+     null,
+     "786c99f038dd78f951dbef08d01580c30c6469417c01f171220db03a0766085f"
+-  ],
+-  "fungi-inkcap": [
+-    null,
+-    "714dcbcc93b988829c4fcf3d2098d35b07ff50fb285263e8d8b6597c654c2fd0"
+   ],
+   "fungi-mica-cap": [
+     null,
+--- a/scripts/knowledge/test_visual36.py
++++ b/scripts/knowledge/test_visual36.py
+@@ -26,6 +26,20 @@
+         self.assertEqual([{'animal-snow-leopard','mammal-snow-leopard-irbis'}],
+                          [ids for ids in seen.values() if len(ids)>1])
+         self.assertEqual(set(seen),{p.stem for p in (ASSETS/'knowledge/photos').glob('*.webp')})
++    def test_misidentified_fungus_images_are_quarantined(self):
++        catalog=read(ASSETS/'knowledge/catalog-v1.json')
++        credits=read(ASSETS/'knowledge/photo-credits.json')
++        approved=read(Path(__file__).with_name('photo_bindings_49.json'))
++        rows={r['id']:r for r in catalog['articles']}
++        # Primary Commons descriptions identify a different taxon and a prepared meal,
++        # respectively (file IDs 41318173 and 83905661). Keep the article, not the misleading image.
++        for ident in ('fungi-inkcap','fungi-false-morel'):
++            with self.subTest(ident=ident):
++                self.assertIn(ident,rows)
++                self.assertIsNone(rows[ident].get('imageAssetPath'))
++                self.assertNotIn(ident,credits)
++                self.assertNotIn(ident,approved)
++
+     def test_ui_references(self):
+         code='\n'.join(p.read_text() for p in (MAIN/'java').rglob('*.kt'))
+         self.assertEqual(set(re.findall(r'"visual/([a-z0-9_]+\.webp)"',code)),{f.name for f in (ASSETS/'visual').glob('*.webp')})
