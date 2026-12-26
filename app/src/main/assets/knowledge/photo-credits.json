@@ -1619,18 +1619,6 @@
     "assetPath": "knowledge/photos/0329c1899a3f318bbf7034096fc87ea6e6e21379e3094bc464a21b52077ee9d9.webp",
     "sha256": "0329c1899a3f318bbf7034096fc87ea6e6e21379e3094bc464a21b52077ee9d9"
   },
-  "fish-zander": {
-    "author": "Suhrida",
-    "sourceUrl": "https://commons.wikimedia.org/?curid=4789872",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Sudak.Krym.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "license": "CC-BY-SA-3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "description": "Судак. Фото из Wikimedia Commons.",
-    "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
-    "identityReviewed": true,
-    "assetPath": "knowledge/photos/0ca5e01141577eabd1f59ee8eb338236255c120f23b936bbd7efa48a4e60054c.webp",
-    "sha256": "0ca5e01141577eabd1f59ee8eb338236255c120f23b936bbd7efa48a4e60054c"
-  },
   "fish-roach": {
     "author": "Creator: Ullrich MühlhoffUploader: Cornelius Herget",
     "sourceUrl": "https://commons.wikimedia.org/?curid=181528",
@@ -2489,7 +2477,7 @@
     "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Sable_-_2_%28flipped%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
     "license": "CC0-1.0",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0",
-    "description": "Соболь. Фото из Wikimedia Commons.",
+    "description": "Соболь. Рисунок из Wikimedia Commons.",
     "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
     "identityReviewed": true,
     "assetPath": "knowledge/photos/9657e1a0bc129b99165671885b046c7268714bd07676b0a68b3c82bfeca23822.webp",
@@ -5421,18 +5409,6 @@
     "sourceUrl": "https://commons.wikimedia.org/?curid=50119475",
     "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/87/Small_skipper_%28Thymelicus_sylvestris%29_female.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
     "description": "Толстоголовка лесная",
-    "transformations": "Resized to <=960px long edge, EXIF stripped, converted to WebP (q=76)"
-  },
-  "insects-small-tortoiseshell": {
-    "assetPath": "knowledge/photos/21e29c387a4232e0a2969093c8347240893b619dbe453f2bf243c72981df2f0b.webp",
-    "sha256": "21e29c387a4232e0a2969093c8347240893b619dbe453f2bf243c72981df2f0b",
-    "identityReviewed": true,
-    "author": "James Heilman, MD",
-    "license": "CC-BY-SA-3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "sourceUrl": "https://commons.wikimedia.org/?curid=9444861",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/63/EMminor2010.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "description": "Крапивница",
     "transformations": "Resized to <=960px long edge, EXIF stripped, converted to WebP (q=76)"
   },
   "insects-southern-hawker": {

@@ -7,10 +7,6 @@
     "Esox lucius",
     "910673b13a2682192aee48e6c5ed4411b5e967c80f06c642586372c988afb545"
   ],
-  "fish-zander": [
-    "Sander lucioperca",
-    "0ca5e01141577eabd1f59ee8eb338236255c120f23b936bbd7efa48a4e60054c"
-  ],
   "bird-mallard": [
     "Anas platyrhynchos",
     "b49e156b731f3405baec7aefa554b3cdf917216143a33fd52af46094a7409f28"
@@ -1362,10 +1358,6 @@
   "insects-peacock": [
     null,
     "dec2ad12992c9e071804d29bb0c22d069e5943dcc4c532dfaddf36f21f539382"
-  ],
-  "insects-small-tortoiseshell": [
-    null,
-    "21e29c387a4232e0a2969093c8347240893b619dbe453f2bf243c72981df2f0b"
   ],
   "insects-red-admiral": [
     null,
