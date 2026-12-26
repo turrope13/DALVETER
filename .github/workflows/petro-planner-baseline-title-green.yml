@@ -1,0 +1,163 @@
+name: DALVETER Planner baseline measured title allocation GREEN (no packages)
+on:
+  push:
+    branches: ['integration/petro-planner-baseline-title-green-20261226']
+    paths: ['.github/workflows/petro-planner-baseline-title-green.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-swiss-planner-red
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-planner-baseline-title-green-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '3e8ad38e2ddd15e33f8deb76899084ef284f4e4d' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[planner-baseline-title-green]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: 3e8ad38e2ddd15e33f8deb76899084ef284f4e4d
+      SOURCE_TREE: 163be1a7a29e4b32b42f4631d80ab75dbb6aad42
+      EXPANDED_TREE: 163be1a7a29e4b32b42f4631d80ab75dbb6aad42
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify source scope and existing wrapper
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD | LC_ALL=C sort)" = "$(printf 'A\t%s\nM\t%s\nM\t%s\n' .github/workflows/petro-planner-baseline-title-green.yml app/src/main/java/ru/dikora/app/ui/screens/PlannerScreen.kt app/src/main/java/ru/dikora/app/ui/theme/DikoraDesignSystem.kt | LC_ALL=C sort)"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/PlannerBaselineTitleWidthUiTest.kt)" = "4dde5151acf017c9dba2b0465d957741dfd72e60"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/PlannerScreen.kt)" = '8f286bfdcb65ecbadfab7eb3afcaaec248975238'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DikoraDesignSystem.kt)" = '887cdef44bf0ce80443ea39712964bf9c2813de2'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/PlannerSummaryAlignmentUiTest.kt)" = da642e7fb4d4e09a35917f460144f700a230b3a7
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/PlannerWorkspaceSummaryVisualUiTest.kt)" = 5607b6283515ba3247eef1169068f25160aecb30
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/PlannerGearVisualMatrixTest.kt)" = 9a4870933fca68139463e78ce08c9568da4c2fbd
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/PlannerCreationRetryUiTest.kt)" = 1e7d7d40dcdf43a1b4965f90083ed4995f160ba7
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-expanded.index"
+          git read-tree HEAD
+          git update-index --force-remove ".github/workflows/petro-planner-baseline-title-green.yml"
+          git update-index --cacheinfo 100644,4e9b195da41ee9ce41c4aeefef8941bc00d53386,app/src/main/java/ru/dikora/app/ui/screens/PlannerScreen.kt
+          git update-index --cacheinfo 100644,e8ee10f26644603d8cf9acc617b7714a0107f09f,app/src/main/java/ru/dikora/app/ui/theme/DikoraDesignSystem.kt
+          test "$(git write-tree)" = "$EXPANDED_TREE"
+           unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-expanded.index"
+          test -z "$(git status --porcelain)"
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-swiss-planner-red" >> "$GITHUB_ENV"
+          echo 'PLANNER_BASELINE_TITLE_RED_SCOPE_OK source unchanged, test-only one test and workflow'
+      - name: Require actual accepted measured Planner baseline RED metadata
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY2'
+          import os,json,urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):return None
+          opener=urllib.request.build_opener(NoRedirect())
+          base='https://api.github.com/repos/turrope13/DALVETER/actions/runs/51979902582'
+          def get(suffix):
+              assert suffix in ('','/jobs?filter=latest&per_page=100')
+              url=base+suffix
+              req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with opener.open(req,timeout=30) as reply:
+                  assert reply.geturl()==url and reply.status==200
+                  data=reply.read(2000001);assert len(data)<=2000000
+                  return json.loads(data)
+          r=get('');j=get('/jobs?filter=latest&per_page=100')
+          assert r['id']==51979902582 and r['head_sha']==os.environ['SOURCE'] and r['run_attempt']==1 and r['event']=='push' and r['status']=='completed' and r['conclusion']=='success'
+          assert r['head_branch']=='integration/petro-planner-baseline-title-red-20261226' and r['path'].split('@',1)[0]=='.github/workflows/petro-planner-baseline-title-red.yml'
+          assert r['name']=='DALVETER Planner baseline measured title allocation RED (no packages)'
+          assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+          assert j['total_count']==1 and len(j['jobs'])==1
+          job=j['jobs'][0];assert job['id']==160713711555 and job['head_sha']==os.environ['SOURCE'] and job['status']=='completed' and job['conclusion']=='success'
+          steps={s['name']:(s['status'],s['conclusion']) for s in job['steps']}
+          for step in ('Verify source scope and existing wrapper','Run exact one Planner title allocation test before source correction','Require only measured Planner title allocation RED after real controls'):
+              assert steps.get(step)==('completed','success')
+          print('PLANNER_BASELINE_PRIOR_RED_METADATA_OK')
+          PY2
+      - name: Run ten exact Planner baseline and retained controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain --continue
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest
+            --tests ru.dikora.app.ui.PlannerBaselineTitleWidthUiTest.legacyPlanner200TitleUsesMeasuredAllocatedWidth
+            --tests ru.dikora.app.ui.screens.PlannerSummaryAlignmentUiTest
+            --tests ru.dikora.app.ui.screens.PlannerWorkspaceSummaryVisualUiTest
+            --tests ru.dikora.app.ui.PlannerGearVisualMatrixTest.plannerLight
+            --tests ru.dikora.app.ui.PlannerGearVisualMatrixTest.plannerDark
+            --tests ru.dikora.app.ui.PlannerCreationRetryUiTest.creationConflictVisibleAndEditedDraftRemainsOpen)
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/swiss-planner-red-dry.txt" 2>&1 || exit 1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/swiss-planner-red-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/swiss-planner-red-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/swiss-planner-red.log" 2>&1 || rc=$?
+          echo "PLANNER_BASELINE_GREEN_GRADLE_RC=$rc"
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/planner-baseline-green.rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/swiss-planner-red.log" | tail -20 || true
+          test "$rc" = 0
+      - name: Require exact ten passing cases and actual measured allocation
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          test "$(cat "$RUNNER_TEMP/planner-baseline-green.rc")" = 0
+          python3 - <<'PY2'
+          import xml.etree.ElementTree as ET,hashlib,json,re
+          from pathlib import Path
+          seen=set();rows=[];bad=0;passed=0
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'));assert len(files)==5
+          for p in files:
+              assert p.is_file() and not p.is_symlink() and p.stat().st_size<=16_000_000
+              root=ET.parse(p).getroot()
+              for t in root.iter('testcase'):
+                  key=(t.get('classname'),t.get('name'));assert key not in seen;seen.add(key)
+                  f=t.findall('failure')+t.findall('error')
+                  if f or t.findall('skipped'):
+                      bad+=1;print('PLANNER_BASELINE_GREEN_REJECT',key)
+                      for x in f:
+                          for line in re.findall(r'PlannerBaselineTitleWidthUiTest\.kt:(\d{1,4})',x.text or '')[:4]:print('PLANNER_BASELINE_SAFE_LINE',int(line))
+                  else:passed+=1
+              if root.get('name')=='ru.dikora.app.ui.PlannerBaselineTitleWidthUiTest':
+                  rows='\n'.join(x.text or '' for x in root.iter('system-out')).splitlines()
+          digest=hashlib.sha256(json.dumps(sorted(seen),separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
+          print('PLANNER_BASELINE_GREEN_COUNTS',len(seen),passed,bad,digest)
+          assert len(seen)==10 and passed==10 and bad==0 and digest=='777de39126936bb016dd0a4833b9c157b39797fc989f11d7c148eefb3c3b994d'
+          assert rows.count('PLANNER_BASELINE_TITLE_CONTROLS_OK font=2 touch=48 writes=0')==1
+          ms=[re.fullmatch(r'PLANNER_BASELINE_TITLE_WIDTH_PASS size=(\d{1,4}) paragraph=(\d{1,4})',l) for l in rows if l.startswith('PLANNER_BASELINE_TITLE_WIDTH_PASS')]
+          assert len(ms)==1 and ms[0]
+          w,p=map(int,ms[0].groups());assert 0<w<=320 and abs(w-p)<=1
+          print('PLANNER_BASELINE_GREEN_CONFIRMED pass=10 actual_width',w,'allocated',p,'search_create=unresolved')
+          PY2
