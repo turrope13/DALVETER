@@ -1,0 +1,193 @@
+name: DALVETER UI Weather date-control alignment diagnostic
+on:
+  push:
+    branches: ['integration/petro-ui-weather-date-20261226']
+    paths: ['.github/workflows/petro-ui-weather-date-diagnostic.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-ui-weather-date-diagnostic
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-ui-weather-date-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'b7063e5e1565c8e04f937be05f771624cb69a46c' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[ui-weather-date-diagnostic]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: b7063e5e1565c8e04f937be05f771624cb69a46c
+      SOURCE_TREE: 7ce469b0f194516b2d39fb7c37bd4d617434a453
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify reviewed parent and toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD | sort)" = "$(printf 'A\t%s\n' '.github/workflows/petro-ui-weather-date-diagnostic.yml')"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/WeatherDiaryRangeRecoveryUiTest.kt)" = '518e28117d443528ac128c9539cc2ac08552e35c'
+          test "$(git rev-parse "$SOURCE:app/src/test/java/ru/dikora/app/ui/WeatherDiaryRangeRecoveryUiTest.kt")" = '518e28117d443528ac128c9539cc2ac08552e35c'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/WeatherScreen.kt)" = 'a050aa04e792e6ed2f292139365fd9824fb47a99'
+          test -z "$(git status --porcelain)"
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-ui-weather-date-diagnostic" >> "$GITHUB_ENV"
+          echo 'WEATHER_DATE_SCOPE_OK exact prior RED source and unchanged test + diagnostic workflow only'
+      - name: Run original range recovery and four measured alignment tests without packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          cat > "$RUNNER_TEMP/weather-date-test-output.gradle" <<'GROOVY'
+          import org.gradle.api.tasks.testing.Test
+          gradle.beforeProject { p ->
+              if (p.path == ':app') {
+                  p.tasks.withType(Test).configureEach { t ->
+                      if (t.name == 'testDebugUnitTest') {
+                          t.reports.junitXml.outputPerTestCase = true
+                      }
+                  }
+              }
+          }
+          GROOVY
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+            -I "$RUNNER_TEMP/weather-date-test-output.gradle"
+            :app:testDebugUnitTest
+            --tests 'ru.dikora.app.ui.WeatherDiaryRangeRecoveryUiTest.invertedDatesExplainNoResultAndSwapPreservesOtherFilters'
+            --tests 'ru.dikora.app.ui.WeatherDiaryRangeRecoveryUiTest.diaryDateFiltersMatchWidthAndHeightAt390'
+            --tests 'ru.dikora.app.ui.WeatherDiaryRangeRecoveryUiTest.diaryDateFiltersStackAt320And200Percent'
+            --tests 'ru.dikora.app.ui.WeatherDiaryRangeRecoveryUiTest.diaryDateFiltersMatchWidthAndHeightInLandscape'
+            --tests 'ru.dikora.app.ui.WeatherDiaryRangeRecoveryUiTest.diaryDateFiltersStackInLandscapeAt200Percent')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/weather-date-dry.txt" 2>&1 || { echo WEATHER_DATE_DRY_RUN_FAILED; exit 1; }
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/weather-date-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/weather-date-dry.txt"; then exit 1; fi
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/weather-date-test.log" 2>&1 || rc=$?
+          echo "UI_WEATHER_DATE_DIAGNOSTIC_GRADLE_RC=$rc"
+          test "$rc" -eq 0 || test "$rc" -eq 1
+          printf "%s\n" "$rc" > "$RUNNER_TEMP/weather-date-diagnostic.rc"
+      - name: Report all exact test outcomes and bounded failure categories without accepting RED
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          python3 - <<'PYCODE'
+          import math,os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          cls='ru.dikora.app.ui.WeatherDiaryRangeRecoveryUiTest'
+          file='WeatherDiaryRangeRecoveryUiTest.kt'
+          control='invertedDatesExplainNoResultAndSwapPreservesOtherFilters'
+          cases={
+              'diaryDateFiltersMatchWidthAndHeightAt390':(390,844,False,1.0),
+              'diaryDateFiltersStackAt320And200Percent':(320,760,True,2.0),
+              'diaryDateFiltersMatchWidthAndHeightInLandscape':(844,390,False,1.0),
+              'diaryDateFiltersStackInLandscapeAt200Percent':(844,390,True,2.0)
+          }
+          expected=[control,*cases]
+          paired={'WEATHER_DATE_PAIR_WIDTH':({140},1.0),'WEATHER_DATE_PAIR_TOP':({141},1.0),
+                  'WEATHER_DATE_PAIR_BOTTOM':({142},1.0),'WEATHER_DATE_PAIR_GAP':({143},1.0)}
+          stacked={'WEATHER_DATE_STACK_LEFT':({135},1.0),'WEATHER_DATE_STACK_RIGHT':({136},1.0),
+                   'WEATHER_DATE_STACK_GAP':({138},1.0)}
+          centered={'WEATHER_DATE_LABEL_BUTTON_CENTER':({151,152},1.5),'WEATHER_DATE_LABEL_LINE_CENTER':({165},1.5)}
+          types={'java.lang.AssertionError','org.junit.ComparisonFailure','androidx.compose.ui.test.ComposeTimeoutException',
+                 'java.lang.IllegalStateException','java.lang.IllegalArgumentException'}
+          seen={}; invalid=False
+          def category(f):
+              stack=f.text or ''
+              msg=f.get('message','')
+              # Exact known Compose operations only; never emit the message or stack.
+              matches=set()
+              for m in re.finditer(r'\bat androidx\.compose\.ui\.test\.[A-Za-z0-9_.$]+\.(assertIsDisplayed|assertIsEnabled|performScrollTo|assertHeightIsAtLeast|assertExists|fetchOneOrThrow)(?:[$][A-Za-z0-9_]+)?\(',stack):
+                  matches.add(m.group(1))
+              # A complete assertion function frame is stronger than text alone.
+              primary=matches & {'assertIsDisplayed','assertIsEnabled','performScrollTo','assertHeightIsAtLeast'}
+              if len(primary)==1: return 'COMPOSE_FRAME_'+next(iter(primary))
+              if len(primary)>1: return 'COMPOSE_MULTIPLE_OPERATIONS'
+              if 'Failed to assert the following: (isDisplayed)' in msg: return 'MESSAGE_IS_DISPLAYED'
+              if 'Failed to assert the following: (isEnabled)' in msg: return 'MESSAGE_IS_ENABLED'
+              return 'UNCLASSIFIED'
+          def locate(f):
+              m=re.search(r'\bat '+re.escape(cls)+r'\.(checkDatePair|checkDateFilterLayout|pick|'+control+r')\('+re.escape(file)+r':(\d{1,4})\)',f.text or '')
+              return (m.group(1),int(m.group(2))) if m else ('NONE',0)
+          for path in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              if path.stat().st_size>4_000_000: invalid=True;continue
+              try: root=ET.parse(path).getroot()
+              except (ET.ParseError,OSError): invalid=True;continue
+              for case in root.iter('testcase'):
+                  name=case.get('name')
+                  if case.get('classname')!=cls or name not in expected or name in seen:
+                      invalid=True;continue
+                  failures=case.findall('failure')+case.findall('error')
+                  if case.find('skipped') is not None:
+                      seen[name]=('SKIPPED',);invalid=True;continue
+                  if not failures:
+                      if name==control: seen[name]=('PASS_ORIGINAL_CONTROL',);continue
+                      w,h,st,font=cases[name]
+                      completion=f'WEATHER_DATE_ALIGNMENT_OK width={w} height={h} stacked={str(st).lower()} font={font}'
+                      stdout='\n'.join(n.text or '' for n in case.findall('system-out'))
+                      markers=[line for line in stdout.splitlines() if line.startswith('WEATHER_DATE_ALIGNMENT_OK')]
+                      seen[name]=('PASS_MEASURED',completion) if markers==[completion] else ('PASS_MISSING_MARKER',)
+                      if markers!=[completion]: invalid=True
+                      continue
+                  f=failures[0]; typ=f.get('type',''); typ=typ if typ in types else 'other'
+                  fn,line=locate(f); cat=category(f)
+                  if len(failures)!=1 or case.find('error') is not None or 'Suppressed:' in (f.text or '') or 'Caused by:' in (f.text or ''):
+                      seen[name]=('ERROR_OR_MULTIPLE',typ,fn,line,cat);invalid=True;continue
+                  if name!=control and typ=='java.lang.AssertionError':
+                      w,h,st,font=cases[name]
+                      allowed=(stacked if st else paired)|centered
+                      number=r'([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)'
+                      msg=f.get('message','')
+                      if msg.startswith('java.lang.AssertionError: '): msg=msg[len('java.lang.AssertionError: '):]
+                      m=re.fullmatch(r'(WEATHER_DATE_[A-Z_]+) expected:<'+number+r'> but was:<'+number+r'>',msg)
+                      if m and m[1] in allowed and fn=='checkDatePair' and line in allowed[m[1]][0]:
+                          a,b=map(float,m.groups()[1:])
+                          if math.isfinite(a) and math.isfinite(b) and abs(a)<=100000 and abs(b)<=100000 and abs(a-b)>allowed[m[1]][1]:
+                              kind='NORMAL_PAIRED_GEOMETRY' if not st and m[1] in paired else 'OTHER_MEASURED_GEOMETRY'
+                              seen[name]=(kind,m[1],f'expected={a:g}',f'actual={b:g}',f'delta={abs(a-b):g}',fn,line)
+                              continue
+                  seen[name]=('UNACCEPTED_FAILURE',typ,fn,line,cat)
+          for name in expected:
+              result=seen.get(name,('MISSING',))
+              print('WEATHER_DATE_DIAGNOSTIC_METHOD',name,*result)
+          normal=sum(result[0]=='NORMAL_PAIRED_GEOMETRY' for result in seen.values())
+          print('WEATHER_DATE_DIAGNOSTIC_NORMAL_GEOMETRY_COUNT',normal)
+          original=seen.get(control,('MISSING',))[0]
+          print('WEATHER_DATE_DIAGNOSTIC_ORIGINAL_CONTROL',original)
+          # Diagnostic success means complete parse only, NEVER RED or GREEN acceptance.
+          rcfile=Path(os.environ['RUNNER_TEMP'])/'weather-date-diagnostic.rc'
+          rc=rcfile.read_text().strip() if rcfile.exists() else 'missing'
+          failed=sum(r[0] in ('NORMAL_PAIRED_GEOMETRY','OTHER_MEASURED_GEOMETRY','UNACCEPTED_FAILURE','ERROR_OR_MULTIPLE') for r in seen.values())
+          if invalid or set(seen)!=set(expected) or rc!=('1' if failed else '0'):
+              print('WEATHER_DATE_DIAGNOSTIC_INCOMPLETE');raise SystemExit(1)
+          print('WEATHER_DATE_DIAGNOSTIC_COMPLETE_NOT_ACCEPTED')
+          PYCODE
