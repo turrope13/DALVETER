@@ -1,0 +1,161 @@
+name: DALVETER UI Tools and More typography RED
+on:
+  push:
+    branches: ['integration/petro-ui-hubs-typography-20261226']
+    paths: ['.github/workflows/petro-ui-hubs-typography-red.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-ui-hubs-typography-red
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-ui-hubs-typography-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '3acc1f0c0be68bf13b80042ddfeb4c5d145ff005' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[ui-hubs-typography-red]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: 3acc1f0c0be68bf13b80042ddfeb4c5d145ff005
+      SOURCE_TREE: 3182a0fd357bafffa25fc48f658f6beb73e629c3
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify reviewed parent, test-only scope and toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD | LC_ALL=C sort)" = "$(printf 'A\t%s\nA\t%s\n' '.github/workflows/petro-ui-hubs-typography-red.yml' 'app/src/test/java/ru/dikora/app/ui/screens/DalveterHubTypographyUiTest.kt')"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/DalveterHubTypographyUiTest.kt)" = '7fd3e812484228d8d87a16061f388cdb7baca251'
+          test "$(git rev-parse "$SOURCE:app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt")" = '28eca0267ea9e3038d2a3f2405a67c7c200218a8'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt)" = '28eca0267ea9e3038d2a3f2405a67c7c200218a8'
+          printf '%s\n' '1825f3eb37af5a31a062d08e876b89595f6a36cbd09c713d24e999eebbd19eab  app/src/test/java/ru/dikora/app/ui/screens/DalveterHubTypographyUiTest.kt' | sha256sum --check
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '%s\n' '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar' '658a02e1b10f5ef0e7fd2e8bd448eb071dd6a60e05e5bc457e16dedb8b5e71c5  gradle/verify-no-packaging.init.gradle' '7e950549af35ec53b15ab37f27ac51e8bf641e08c0c736a0e6d2640c9e83cff9  gradle/arena-tests.init.gradle' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-ui-hubs-typography-red" >> "$GITHUB_ENV"
+          echo 'HUB_TYPOGRAPHY_RED_SCOPE_OK exact source, only four new test methods and workflow'
+      - name: Run exact four hub typography regressions without native or packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          cat > "$RUNNER_TEMP/hubs-test-output.gradle" <<'GROOVY'
+          import org.gradle.api.tasks.testing.Test
+          gradle.beforeProject { p ->
+              if (p.path == ':app') {
+                  p.tasks.withType(Test).configureEach { t ->
+                      if (t.name == 'testDebugUnitTest') {
+                          t.reports.junitXml.outputPerTestCase = true
+                      }
+                  }
+              }
+          }
+          GROOVY
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Pkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+            -I "$RUNNER_TEMP/hubs-test-output.gradle"
+            :app:testDebugUnitTest
+            --tests 'ru.dikora.app.ui.screens.DalveterHubTypographyUiTest.toolPairKeepsCenteredCopyAndAlignedSubtitleBaselines'
+            --tests 'ru.dikora.app.ui.screens.DalveterHubTypographyUiTest.morePairKeepsCenteredCopyAndAlignedSubtitleBaselines'
+            --tests 'ru.dikora.app.ui.screens.DalveterHubTypographyUiTest.toolLargeTextUsesEqualWidthSingleColumnAndCompleteCenteredCopy'
+            --tests 'ru.dikora.app.ui.screens.DalveterHubTypographyUiTest.moreLargeTextUsesEqualWidthSingleColumnAndCompleteCenteredCopy')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/hubs-dry.txt" 2>&1 || { echo HUB_DRY_RUN_FAILED; exit 1; }
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/hubs-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/hubs-dry.txt"; then exit 1; fi
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/hubs-test.log" 2>&1 || rc=$?
+          echo "HUB_TYPOGRAPHY_RED_GRADLE_RC=$rc"
+          test "$rc" -eq 1
+      - name: Require actual measured typography RED and all prior real controls
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PYCODE'
+          import math,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          cls='ru.dikora.app.ui.screens.DalveterHubTypographyUiTest'
+          expected={
+              (cls,'toolPairKeepsCenteredCopyAndAlignedSubtitleBaselines'):'tools-pair',
+              (cls,'morePairKeepsCenteredCopyAndAlignedSubtitleBaselines'):'more-pair',
+              (cls,'toolLargeTextUsesEqualWidthSingleColumnAndCompleteCenteredCopy'):'tools-single',
+              (cls,'moreLargeTextUsesEqualWidthSingleColumnAndCompleteCenteredCopy'):'more-single',
+          }
+          required_red={'tools-pair','more-pair'}
+          allowed_types={'java.lang.AssertionError','org.junit.ComparisonFailure',
+                         'androidx.compose.ui.test.ComposeTimeoutException','java.lang.IllegalStateException'}
+          def reject(code,key=None,case=None):
+              print('HUB_TYPOGRAPHY_RED_REJECT',code)
+              if key in expected:
+                  print('HUB_TEST',expected[key])
+                  if case is not None:
+                      failed=case.find('failure')
+                      if failed is None: failed=case.find('error')
+                      if failed is not None:
+                          typ=failed.get('type','')
+                          print('HUB_FAILURE_TYPE',typ if typ in allowed_types else 'other')
+                          frame=re.search(r'\bat '+re.escape(key[0]+'.'+key[1])+r'\(DalveterHubTypographyUiTest\.kt:(\d{1,4})\)',failed.text or '')
+                          if frame: print('HUB_SOURCE_FRAME',f'DalveterHubTypographyUiTest.kt:{int(frame.group(1))}')
+              raise SystemExit(1)
+          number=r'([+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)'
+          seen=set(); failures=set(); passes=set()
+          for path in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              if path.stat().st_size>4_000_000: reject('xml_oversized')
+              try: root=ET.parse(path).getroot()
+              except (ET.ParseError,OSError): reject('xml_invalid')
+              for testcase in root.iter('testcase'):
+                  key=(testcase.get('classname'),testcase.get('name'))
+                  if key not in expected or key in seen: reject('unexpected_or_duplicate_test',key,testcase)
+                  seen.add(key); case=expected[key]
+                  if testcase.find('error') is not None or testcase.find('skipped') is not None: reject('error_or_skip',key,testcase)
+                  stdout='\n'.join(node.text or '' for node in testcase.findall('system-out')).splitlines()
+                  if stdout.count('HUB_CONTROLS_OK case='+case)!=1: reject('real_controls_witness_missing',key,testcase)
+                  completed='HUB_TYPOGRAPHY_LAYOUT_OK case='+case
+                  fs=testcase.findall('failure')
+                  if not fs:
+                      if stdout.count(completed)!=1: reject('success_witness_missing',key,testcase)
+                      passes.add(case); print('HUB_TYPOGRAPHY_CONTROL_PASS case='+case); continue
+                  if len(fs)!=1 or fs[0].get('type','')!='java.lang.AssertionError' or completed in stdout: reject('wrong_failure_type_or_pass',key,testcase)
+                  marker=r'HUB_TYPOGRAPHY_LAYOUT_REJECTED case='+re.escape(case)+r' centerDelta='+number+r' titleBaselineDelta='+number+r' subtitleBaselineDelta='+number+r'(?:\s|$)'
+                  measured=re.search(marker,fs[0].get('message',''))
+                  if measured is None: reject('wrong_or_missing_geometry_assertion',key,testcase)
+                  center,title,subtitle=map(float,measured.groups())
+                  if not all(math.isfinite(x) and 0<=x<=100_000 for x in (center,title,subtitle)): reject('invalid_geometry',key,testcase)
+                  if case.endswith('-single') and (title!=0 or subtitle!=0): reject('single_column_baseline_not_applicable',key,testcase)
+                  if center<=1.5 and title<=1 and subtitle<=1: reject('not_measurably_misaligned',key,testcase)
+                  failures.add(case)
+                  print(f'HUB_TYPOGRAPHY_LAYOUT_REJECTED case={case} centerDelta={center:g} titleBaselineDelta={title:g} subtitleBaselineDelta={subtitle:g}')
+          if seen!=set(expected): reject('missing_exact_tests')
+          if not required_red.issubset(failures): reject('pair_defect_not_reproduced')
+          print(f'HUB_TYPOGRAPHY_RED_TESTS executed={len(seen)} failed={len(failures)} passed={len(passes)} skipped=0')
+          print('HUB_TYPOGRAPHY_RED_CONFIRMED two paired real geometry faults; every case passed prior controls; no packaging')
+          PYCODE
