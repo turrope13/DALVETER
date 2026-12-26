@@ -284,15 +284,15 @@
     "7c61ab8bd3a5a478fc6505356f9d88b1de3d8e88cc055e7a20dc1f14432cf95a"
   ],
   "plants-rowan": [
-    null,
+    "Sorbus aucuparia",
     "d12ace9159f343539b4135e9aabc9b6240e57929bf956edea3b0a23828eca410"
   ],
   "plants-juniper": [
-    null,
+    "Juniperus communis",
     "d3baeddb2cad99021443399c0e3c89388a4103772a99abdb57be1a60cdbdeb6f"
   ],
   "plants-lingonberry": [
-    null,
+    "Vaccinium vitis-idaea",
     "499f4c6ec4c86db4750faae116893f2fdc4342072c25ad70a94585c12e32a96d"
   ],
   "plants-cranberry": [
@@ -300,11 +300,11 @@
     "8e33f94a8219bfb02dd8c8957129fb9f294207e02e0ecd675bd1b97df9d80e90"
   ],
   "plants-cloudberry": [
-    null,
+    "Rubus chamaemorus",
     "4c5978c9e2983d40dd564a17a2bde4abdd8426a89b280c2aec6ce508014186fb"
   ],
   "plants-heather": [
-    null,
+    "Calluna vulgaris",
     "4971ee4905dc6511f51dc512fda4ed88f75a054fdcc05e051cca2db0c09b4fdc"
   ],
   "plants-horsetail": [
@@ -348,7 +348,7 @@
     "b0991b556c84bbe6499bdc8aff441c09c200404a74272604d9ff235be9adcf5e"
   ],
   "birds-treecreeper": [
-    null,
+    "Certhia familiaris",
     "3a9a3a1f622d788790e8968e1fffc76391367758ed6fb1d3a9cfdd57a67f90c6"
   ],
   "birds-robin": [
@@ -368,7 +368,7 @@
     "f8dfe8b16a0e7583943db857f85f576a22510bad6c73662ae0f422131bcca57e"
   ],
   "birds-curlew": [
-    null,
+    "Numenius arquata",
     "acd4b13000c0cd006192fa7e368232d82e06bb4ad9d87576f525ace097706315"
   ],
   "birds-snipe": [
@@ -485,38 +485,38 @@
   ],
   "plants-lime": [
     "Tilia cordata",
-    "31528e3fd4f9c31ee88142fa4ddd4e0da005f834ab4dc452a6cab7e5b27b1cb9"
+    "04f0f16198d94187eae151054f4b078598a08d3f873530843f31fac90130e435"
   ],
   "plants-ash": [
     "Fraxinus excelsior",
     "238539051543bed7ed657f6074e1c4d534a1f7edc7e9e113d80e4c0b1fb1ca7f"
   ],
   "plants-bird-cherry": [
-    null,
+    "Prunus padus",
     "677b11f54385afa37ea0971a616e5a11ecc7ebbe74975a9a20363e5307129d41"
   ],
   "plants-hazel": [
-    null,
+    "Corylus avellana",
     "10fe52a060c46b9c75548182dc8094cc1e7c3c77a47f6f5204ce2a0d5a15daf4"
   ],
   "plants-blackcurrant": [
-    null,
+    "Ribes nigrum",
     "933f514ea2c3fca3475b748858da7d5cc2284b39cd6f7734cb88a632360ef1fe"
   ],
   "plants-raspberry": [
-    null,
+    "Rubus idaeus",
     "f69e44004dd6916c6e0209048ad70b7d75e8f759ed81d18c56ec9a511be615fe"
   ],
   "plants-wild-strawberry": [
-    null,
+    "Fragaria vesca",
     "b999f411e8abec90aec97eced4293ea61cf2e9c8aca99c2212135f234816a1fe"
   ],
   "plants-wood-sorrel": [
-    null,
+    "Oxalis acetosella",
     "209152f45e4ee431a688c91d85c37cb4357b33041b4685a747af9e255414d40a"
   ],
   "plants-lily-valley": [
-    null,
+    "Convallaria majalis",
     "ac10491988eb8bd30cfd92b0feaab9535503bf774cde61f4d3b19e2e1ee9c63c"
   ],
   "plants-baneberry": [
@@ -528,19 +528,19 @@
     "dc769bce0866a94cec4bbb742d8f422cf5a4cdb6cc8cb2d020332c8bce33706a"
   ],
   "plants-nettle": [
-    null,
-    "7310ff7d381af3a087f403cc5d2e4489b777a47182b57fc28112276e3160fc21"
+    "Urtica dioica",
+    "61e39aa9de577a840feb4c505cffdfe4c19749518bd0c46171270656cd313693"
   ],
   "plants-fireweed": [
-    null,
+    "Chamaenerion angustifolium",
     "f874dc5d712c0cb54b828d707f52a03e27f2a37aead50e76f2e1d11e0fdeb0ab"
   ],
   "plants-meadowsweet": [
-    null,
+    "Filipendula ulmaria",
     "48c38d3f7804ad8ee34fa1ebd6bb6844c5995282a3ddfe001dac0a2626ada675"
   ],
   "plants-yarrow": [
-    null,
+    "Achillea millefolium",
     "b36d7117d4eea0d32db4b502dc9c76fcc07a87ce63abb7b01deacbc1a7a106b0"
   ],
   "plants-dandelion": [
@@ -576,7 +576,7 @@
     "f1ff4fb91a202c6e6a8e8850f1fb0357a21d87e7fa9bde8ad254ab2fe1c24a7b"
   ],
   "mammals-water-vole": [
-    null,
+    "Arvicola amphibius",
     "2af7fe300d2ef127a7dbab19fefcb29bb6db8724f1c73fa7449b252b31e1afaf"
   ],
   "mammals-bank-vole": [
@@ -600,11 +600,11 @@
     "955a2b5e6ac0dbddd6e5703058a23143e53e303be530efb21e2a4794964bd277"
   ],
   "mammals-ringed-seal": [
-    null,
+    "Pusa hispida",
     "0f1d354fdc50c719272a5fb655d5f16296e570329995f1e29146c9c5bdbef5fc"
   ],
   "mammals-grey-seal": [
-    null,
+    "Halichoerus grypus",
     "a9e29b09d4f2410485f8b5416ceb4071fa1710b6f27c860883318cf8b9d0b039"
   ],
   "tracks-snow-track": [
@@ -660,55 +660,55 @@
     "705d90f4007a37b48963fe3a673b57ade2f7158373cb17bcc73960a60f9fb92c"
   ],
   "plants-twinflower": [
-    null,
+    "Linnaea borealis",
     "1487398175e170c029f2ad925b3b010355783361eb98ab598c2d6cc5f9c29ea9"
   ],
   "plants-may-lily": [
-    null,
+    "Maianthemum bifolium",
     "71c01873674a3aced570b7a53216a77f7b853431e3c60f7c692babbfdb096821"
   ],
   "plants-wood-anemone": [
-    null,
+    "Anemone nemorosa",
     "698104844e5fb85d0b9b3dbb0b49df8fc230fc016840e900de8838171358055d"
   ],
   "plants-hepatica": [
-    null,
+    "Hepatica nobilis",
     "f50b75959a8f73fa8db4ee8aa7d51c8b5d0125a94fc21f5c2d65d6046172a058"
   ],
   "plants-marsh-marigold": [
-    null,
+    "Caltha palustris",
     "a550cebb188b950455a4d56e3545c856b4f4cca4a8ed0034cef8f28421daebba"
   ],
   "plants-globeflower": [
-    null,
+    "Trollius europaeus",
     "844ab4d441cb83ab0cb7f1910d53ca82ff72e96342b9a389cc9a8c0321c46e19"
   ],
   "plants-wood-geranium": [
-    null,
+    "Geranium sylvaticum",
     "a6bab14f92b470c05bfc41cacc9bbd7e7d09ef57ed170445b16d8496fee8d844"
   ],
   "plants-red-clover": [
-    null,
+    "Trifolium pratense",
     "86b8f51e101b43f6ffc34277d4fbfba0d4b236ceb4e2b972c649c5f950472371"
   ],
   "plants-white-clover": [
-    null,
+    "Trifolium repens",
     "1b16b727ffdbb4700481e2d49178b996693c8f946ce14f93133a6252575ff116"
   ],
   "plants-plantain": [
-    null,
+    "Plantago major",
     "8e23522ff3db5c7036fdda303c443aa239f594027fd0ede501cadbbe71591ef3"
   ],
   "plants-coltsfoot": [
-    null,
+    "Tussilago farfara",
     "75232f6201699dd4fe161c3559a6b9723c6326a1bead4e47060b087b540d5f3f"
   ],
   "plants-tansy": [
-    null,
+    "Tanacetum vulgare",
     "37ff20769b957a989b50a84cb0f15dc402a2b99d0bdc0be9f9e99764204e5b57"
   ],
   "plants-mugwort": [
-    null,
+    "Artemisia vulgaris",
     "2cac27d987efc8f766e117d93a942378b9f36ef8694e2800b155fb287f4d5ca5"
   ],
   "plants-angelica": [
@@ -716,7 +716,7 @@
     "d3cf4b1f98c30c6dbf608cdd0d1f14c635ccd40941c85acba0932614ae546e91"
   ],
   "plants-cow-parsley": [
-    null,
+    "Anthriscus sylvestris",
     "dcbd1808445905096d2ed4a336b6d90dad54bd7c3cbc63a09dab6b13c3bbe0eb"
   ],
   "plants-water-hemlock": [
@@ -724,43 +724,43 @@
     "152a3123ea233eebb148d95e0adb6d31a8cdd9b1b05840b47cc59052784fd5c7"
   ],
   "plants-bogbean": [
-    null,
+    "Menyanthes trifoliata",
     "0cf900524558173ed60178a11e35594646af6b463f9e29de1a13a1866ee6fecf"
   ],
   "plants-marsh-cinquefoil": [
-    null,
+    "Comarum palustre",
     "50d7b2214484a768e45285bf501780ccde159da3e8176ac74785eca9daa0519f"
   ],
   "plants-timothy": [
-    null,
+    "Phleum pratense",
     "88c87d8f5b1a10e937eb9cafeb8b9a1f8ebbdda3e640424aac186a9e9bbcf58e"
   ],
   "plants-orchard-grass": [
-    null,
+    "Dactylis glomerata",
     "4965982ddbe866a87c9cf2a4bd3116a1da529e0b041a369fc0257a549ac8f058"
   ],
   "plants-bracken": [
-    null,
+    "Pteridium aquilinum",
     "e917053dd1b5a9ee1737716f4e032f152cf73ba5fac491841e284ea6d716b792"
   ],
   "plants-male-fern": [
-    null,
+    "Dryopteris filix-mas",
     "c7ea62c438ea9086c1fd451f54159010d4f356abca9b13d3af4a4a5d249d737e"
   ],
   "plants-lady-fern": [
-    null,
+    "Athyrium filix-femina",
     "0fb9cc4d00be77cb98c5979bd318a69fb1257a5aae3c935f4e552da4fe4cf4e3"
   ],
   "plants-field-horsetail": [
-    null,
+    "Equisetum arvense",
     "30156aa3598a6c2c462e52c839ccecc7b7bef7b33ecec0749670947facd56a01"
   ],
   "plants-haircap-moss": [
-    null,
+    "Polytrichum commune",
     "506a43b5752c98a92c6f55dd8931308167fbe5cb1247028ec173c05beebcf983"
   ],
   "plants-feather-moss": [
-    null,
+    "Pleurozium schreberi",
     "15e012582cc97a16842f77713c2e74b9582a59cc6aec966a41acf4f4185b3016"
   ],
   "birds-coal-tit": [
@@ -784,7 +784,7 @@
     "8fe9eeb915c6a59be66c2b3488badce5883f94ed8af8a367ebffc75002ce6d89"
   ],
   "birds-wren": [
-    null,
+    "Troglodytes troglodytes",
     "15b8f6e9296a4c24538b4194cf4dbcc50423c5859e15b1a272484d1ba3d2c859"
   ],
   "birds-dunnock": [
@@ -816,7 +816,7 @@
     "71c162792bb8bde63d2305c5f917516691d52602af5c1828e4ae22fdd0ec1b98"
   ],
   "birds-pied-flycatcher": [
-    null,
+    "Ficedula hypoleuca",
     "0586d88569c0cd739d0bafee0064ecb8b32a977021888a6a1e711b2ef4a33f7f"
   ],
   "birds-spotted-flycatcher": [
@@ -908,7 +908,7 @@
     "11449331599cb4f0e8e83a27373027e3f1f0c8dff302e195b95a0b08ab96356c"
   ],
   "birds-tree-sparrow": [
-    null,
+    "Passer montanus",
     "ea08a2caf3a36819ba9c45ab470ac42c743cb64de10fc960e462c097d5469351"
   ],
   "birds-little-grebe": [
@@ -1024,11 +1024,11 @@
     "c5977e8d3365ff85b78cfd5b34ebc4017b5d0f8da42831f7139389eec558cde5"
   ],
   "birds-dunlin": [
-    null,
+    "Calidris alpina",
     "ac0bb43fcd68a791076055bc39681b83007ee443e44808ce9af538afff92bc54"
   ],
   "birds-little-stint": [
-    null,
+    "Calidris minuta",
     "cebc4be088a59654383b122f9a1a279b3dde469a555484b2407fb5110cf763ff"
   ],
   "birds-ruff": [
@@ -1056,7 +1056,7 @@
     "a7dfa53c5433065a99268fc735055e10db7907592844be1340f1a35e017a32a5"
   ],
   "birds-whimbrel": [
-    null,
+    "Numenius phaeopus",
     "ae2097ef0a2e33fef0e96802fabec72d358690f05cd1e824f123b8cf994e53ee"
   ],
   "birds-bar-tailed-godwit": [
@@ -1076,11 +1076,11 @@
     "3f6b3466199ac3707df8717ea71781ecae99e6622d28582a0887131c1725a481"
   ],
   "birds-herring-gull": [
-    null,
+    "Larus argentatus",
     "764eb57439e3f87126e337a06a7ad9202c565f79975dde7da3ce9ffd061eb171"
   ],
   "birds-great-black-backed-gull": [
-    null,
+    "Larus marinus",
     "e829021d558fd92031efc9a56faec27da19c77b9a638529db989badf14020249"
   ],
   "mammals-harvest-mouse": [
@@ -1124,31 +1124,31 @@
     "3cc40bcd2a598fb87ae934f6479f4468eaaa5392b14de415735830c00242aa0d"
   ],
   "mammals-northern-bat": [
-    null,
+    "Eptesicus nilssonii",
     "a0db86173e3cc6be42287d411922618e7f96c76f7999a0a2191e3e50b208b27d"
   ],
   "mammals-daubenton-bat": [
-    null,
+    "Myotis daubentonii",
     "e6004aececdbd0e60d9616865b91eb24f4e7e3453e9e895fbe0fa5dd2bbe7942"
   ],
   "mammals-brown-long-eared-bat": [
-    null,
+    "Plecotus auritus",
     "ca92be8b83ed3495b1bc7b611e6e4e0ef0f165a092b5646d9234eb451b54063b"
   ],
   "mammals-common-pipistrelle": [
-    null,
+    "Pipistrellus pipistrellus",
     "ef33c8c0ab7f523466237a44dcf85bedd8f936b9ae6291284ede401b9c71bba0"
   ],
   "mammals-noctule": [
-    null,
+    "Nyctalus noctula",
     "da709a0450e7aa1cf4673baa683da0df759d0372e8c6380dbca338570dc14c8a"
   ],
   "mammals-harbour-seal": [
-    null,
+    "Phoca vitulina",
     "17ad3d5a66f7ff1f78b975ff02d8e5c4f60bef26e92a776fbc77f374f82a3650"
   ],
   "mammals-harbour-porpoise": [
-    null,
+    "Phocoena phocoena",
     "3c68ce2c30b3f549b25f3bdb87e8accebeee0973312c30277fa7f1f06e53c5ca"
   ],
   "mammals-wolverine": [
@@ -1160,7 +1160,7 @@
     "3e4c493907fc1ebeae867476f8adfba139b2910444183b71c6d15b8ab13b6230"
   ],
   "mammals-reindeer": [
-    null,
+    "Rangifer tarandus",
     "f00f0b586880bd07c1c111befa857fda791e2eecdcdd6c53326aa75261d034ff"
   ],
   "fungi-porcini": [
@@ -1168,31 +1168,31 @@
     "b6834e2956ef7d6f03d31e770f5b334a81abaaa9863d69e9d9349ab5716e2ece"
   ],
   "fungi-birch-bolete": [
-    null,
+    "Leccinum scabrum",
     "fd149d99322c0e0c2f58d3f1672681f3a55583bd857fe328890679647e7a7b23"
   ],
   "fungi-orange-bolete": [
-    null,
+    "Leccinum aurantiacum",
     "42a8b8b0df859e4fad1d1713c44bdf793a165c79627e49b9b8bf910147840bb4"
   ],
   "fungi-bay-bolete": [
-    null,
+    "Imleria badia",
     "a05a44dfc995bcc00c1c6628a886c8c8b877ffe50fb6cbebb6e2c694ba5486dc"
   ],
   "fungi-slippery-jack": [
-    null,
+    "Suillus luteus",
     "d8cfb197d1173e62ca8e9cac64426bb3172ec9d4f8ff120f0fe0dafed7357c0e"
   ],
   "fungi-granulated-bolete": [
-    null,
+    "Suillus granulatus",
     "f0a7a67cdbdaa778aea02f5edfaf43ddb6703594b8e16151f8e2bb014a3ec7e8"
   ],
   "fungi-larch-bolete": [
-    null,
+    "Suillus grevillei",
     "8a3a880cfe7034cb1510ffbffa24cc4895c1efd52bdf72f4a01001890eaa6fd7"
   ],
   "fungi-velvet-bolete": [
-    null,
+    "Xerocomus subtomentosus",
     "a28d5fdf151b1452aaa60ca39808749ffb90eb5761eed03998c973a528eef0e6"
   ],
   "fungi-bitter-bolete": [
@@ -1200,7 +1200,7 @@
     "3a8f2706a4fcb0615601275c5d4d58a462ea3ca4ef35feb1dc7aad382b9426a5"
   ],
   "fungi-chanterelle": [
-    null,
+    "Cantharellus cibarius",
     "02820ed9bd121e55d48d34053636cf9037d81da8a1be31dadd602686876834f7"
   ],
   "fungi-false-chanterelle": [
@@ -1208,27 +1208,27 @@
     "fc0a73504c76820e87b0d49a0277c2b07ed024c71ab317a6568172715a9ca22b"
   ],
   "fungi-funnel-chanterelle": [
-    null,
+    "Craterellus tubaeformis",
     "6f94613b7731031700edf490264c35380037d3666882826cfdaa08732763d942"
   ],
   "fungi-black-trumpet": [
-    null,
+    "Craterellus cornucopioides",
     "27713250ef005a8a80d823abcc4bf1645bd1d201fe730fb310641d2ee15ece39"
   ],
   "fungi-hedgehog-fungus": [
-    null,
+    "Hydnum repandum",
     "88467015927a853500690314dde4ed74557b64c01a20fefacd00ef6cddbf58d1"
   ],
   "fungi-fly-agaric": [
-    null,
+    "Amanita muscaria",
     "397016907b02f3364645c4651adea5acc5bc99d85ab923e8dc6d2b73f08271f8"
   ],
   "fungi-panther-cap": [
-    null,
+    "Amanita pantherina",
     "7120314fda0b8b0636ca729f29aea5ed5032752c213b7e9e94ef1cd2806345dc"
   ],
   "fungi-death-cap": [
-    null,
+    "Amanita phalloides",
     "dfd168897095ed176680b9d570ee09dbf5b999e9439553264bb9d9744bbb57d3"
   ],
   "fungi-destroying-angel": [
@@ -1236,11 +1236,11 @@
     "7b3a2befe31bcbab22d06e6e980c5381d419edf9f251f47705f1762cb0e52c7f"
   ],
   "fungi-blusher": [
-    null,
+    "Amanita rubescens",
     "a9edd6ce3c1e8a1ad04469f5d24c28ebf6a7bf88c9964cf1d243213744aee7fb"
   ],
   "fungi-grisette": [
-    null,
+    "Amanita vaginata",
     "3124438bbd55f0a4754b4e78a53c5dfa114edda4bfcca5caee924d4e33979c4c"
   ],
   "fungi-honey-fungus": [
@@ -1248,11 +1248,11 @@
     "d02520e62d9d34d47da905c28c64720cdf45e53dcca2cfdf50754c26c5a5673f"
   ],
   "fungi-sulphur-tuft": [
-    null,
+    "Hypholoma fasciculare",
     "3a742bed5668f6928285c90bcf504356694341d038a8ef623ce370cb5ee705c7"
   ],
   "fungi-brick-tuft": [
-    null,
+    "Hypholoma lateritium",
     "6dddb02ef6575f875d34245d7559406384a96e03dcb49d63fbfba917c9912d4e"
   ],
   "fungi-funeral-bell": [
@@ -1260,31 +1260,31 @@
     "6145f74c2cf5696e98733050bf31101f7d4aa7828abc7a47c52eaa1f60fc4bea"
   ],
   "fungi-oyster": [
-    null,
+    "Pleurotus ostreatus",
     "291dc68b6d0e8ed77175baf87413dbc8569242cbc79f450f1c76e244f77996ab"
   ],
   "fungi-tinder": [
-    null,
+    "Fomes fomentarius",
     "f38743b047054307d4656afe2cfab56678a439f2f464b0d666092b3baafd5e5f"
   ],
   "fungi-red-belted": [
-    null,
+    "Fomitopsis pinicola",
     "906ed470a199e5e7a99e2c9f0d4e51dc9bb18f33ec1785c7c78ebc09c32169da"
   ],
   "fungi-turkey-tail": [
-    null,
+    "Trametes versicolor",
     "edd29e8f40a309b459bfce40f638f47a4c9df1d39af5445e3008f8bfeca21599"
   ],
   "fungi-artist-conk": [
-    null,
+    "Ganoderma applanatum",
     "3fed20c6c7190c6625bf090ee0728c057e01cc7aec6295abd94c3eac234335ad"
   ],
   "fungi-chaga": [
-    null,
+    "Inonotus obliquus",
     "72a725bc6a7314b6ee40fb30bb3d4b2fa857c92245b93b7bf040d60870df7e8b"
   ],
   "fungi-puffball": [
-    null,
+    "Lycoperdon perlatum",
     "08f144ab6ae5d3b5bc693084f539d5f4a634c12f65538d5805c972f5e80b4c78"
   ],
   "fungi-earthball": [
@@ -1292,19 +1292,19 @@
     "8f40094eebc6d106503893a4be8eaaaac4e27e811449fec9af657a0403b1d406"
   ],
   "fungi-stinkhorn": [
-    null,
+    "Phallus impudicus",
     "cf53ccaccd60cea4ac1596bc9eb03c74537832e665a5ac6565fca10f497f80a0"
   ],
   "fungi-morel": [
-    null,
+    "Morchella esculenta",
     "fbbffba805e89728ddb81687659f87c4476b926f1c1e936542cb476a4d62466c"
   ],
   "fungi-scarlet-cup": [
-    null,
+    "Sarcoscypha coccinea",
     "a7bf303e31d85b45bcd7b9c9a7a21f15b2dedf9feb242fde7a69ee709aba59a0"
   ],
   "fungi-orange-peel": [
-    null,
+    "Aleuria aurantia",
     "704a9a9dd060b98164c0225a7b926d954063d0aeb06532716b69e76706be3a2a"
   ],
   "fungi-jelly-ear": [
@@ -1312,23 +1312,23 @@
     "e75d3f74a9528ae7c628e1df1dfa0521f6a4d366b3bcca08a4585cb96ecc926a"
   ],
   "fungi-yellow-jelly": [
-    null,
+    "Tremella mesenterica",
     "786c99f038dd78f951dbef08d01580c30c6469417c01f171220db03a0766085f"
   ],
   "fungi-mica-cap": [
-    null,
+    "Coprinellus micaceus",
     "a89f910f80133e514c04a17d66651464601fca1839aa599ec60369ddf547ca6f"
   ],
   "fungi-parasol": [
-    null,
+    "Macrolepiota procera",
     "2d25780e1cfbc352b11f42cf85a2eaf009e54c2dbb992dc34d7ccdeb46a9c50f"
   ],
   "fungi-shaggy-parasol": [
-    null,
+    "Chlorophyllum rhacodes",
     "bee0fb98230ecc6dc95cbaa58290fc0b9a3c7facf6af37cbf4ef16064dc9eb1d"
   ],
   "fungi-field-mushroom": [
-    null,
+    "Agaricus campestris",
     "b107509e269261185585b6c12f2e6d149f4c8fca5a1d3dfe8edc075c1549fb96"
   ],
   "fungi-yellow-stainer": [
@@ -1340,15 +1340,15 @@
     "cc0dd998f94ca6f6558670d5e1a371888a55a87c5f81a5a3b95f0efd6d8e74cc"
   ],
   "fungi-clouded-agaric": [
-    null,
+    "Clitocybe nebularis",
     "1fd3ae3c1f7a6861b1a5a866a637a40f09d3ad386eeffb5f012cdfb4c49c52a0"
   ],
   "fungi-woolly-milkcap": [
-    null,
+    "Lactarius torminosus",
     "8be23b1bd0167c74f1236ff1042f0deccc61024acf751d0bf64062f11b3a1852"
   ],
   "fungi-saffron-milkcap": [
-    null,
+    "Lactarius deliciosus",
     "ed18f23d7ffeb7c773ed2ec8397065b4af250508301f6ffbfeb5822c10ab8f34"
   ],
   "insects-brimstone": [
@@ -1939,10 +1939,6 @@
     "Moschus moschiferus",
     "325582dde0fdb98bab88e833ea39f0c38d7254dbef1587982ac86458b60fd965"
   ],
-  "animal-snow-leopard": [
-    "Uncia uncia",
-    "733ed25448f0a8387ee25645603ec7d2d79aecf8b45238e59a28110282609a64"
-  ],
   "bird-stellers-sea-eagle": [
     "Haliaeetus pelagicus",
     "2626d4f9beea27e827bb22f3bc535cd0cbe1502fc15b90169bad67c2754997a8"
@@ -2266,5 +2262,25 @@
   "plants-rushes": [
     null,
     "69ef7d30f2761cda4af9012d367d75f302cc37fc8e9a85ac8b92402f9b688823"
+  ],
+  "mammal-manul": [
+    "Otocolobus manul",
+    "bbc8dc181f942481018192633fb5c8c03ab62864792c512cdfa73afcb80aa667"
+  ],
+  "bird-siberian-crane": [
+    "Grus leucogeranus",
+    "251d4491cb0cd1078e9b303212c22aaf98f909a369cbe0f95b708f14009aa070"
+  ],
+  "plant-lady-slipper": [
+    "Cypripedium calceolus",
+    "b878ea8a736c65bc86e912590c29dd7f6293403a2731c70ccad9312c67723d1f"
+  ],
+  "fish-amur-sleeper": [
+    "Perccottus glenii",
+    "90f52a6672cdec1d023266f1c3ecf3b9e155abd16e28f92f13a1e7326f1e03fb"
+  ],
+  "fungi-austrian-cup": [
+    "Sarcoscypha austriaca",
+    "04c8948f973face53ad343f5a852504ed2c77171a806e3a9c09403d9cf2b777f"
   ]
 }
