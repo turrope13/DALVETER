@@ -1,0 +1,148 @@
+name: DALVETER Swiss Weather RED (no packages)
+on:
+  push:
+    branches: ['integration/petro-swiss-weather-red-20261226']
+    paths: ['.github/workflows/petro-swiss-weather-red.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-swiss-weather-red
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-swiss-weather-red-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '0f63b21adb07accfe33b96507d8803c569a7bd95' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[swiss-weather-red]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: 0f63b21adb07accfe33b96507d8803c569a7bd95
+      SOURCE_TREE: 831202126041c3f626b74071ca0ed4907f8172a6
+      EXPANDED_TREE: 831202126041c3f626b74071ca0ed4907f8172a6
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify source scope and existing wrapper
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' .github/workflows/petro-swiss-weather-red.yml app/src/test/java/ru/dikora/app/ui/screens/WeatherSwissEditorialUiTest.kt)"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/WeatherSwissEditorialUiTest.kt)" = "6ac3f45542936363952b2e01e5e774b5c6f6d9c5"
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-expanded.index"
+          git read-tree HEAD
+          git update-index --force-remove ".github/workflows/petro-swiss-weather-red.yml" "app/src/test/java/ru/dikora/app/ui/screens/WeatherSwissEditorialUiTest.kt"
+          test "$(git write-tree)" = "$EXPANDED_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-expanded.index"
+          test -z "$(git status --porcelain)"
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-swiss-weather-red" >> "$GITHUB_ENV"
+          echo 'SWISS_WEATHER_RED_SCOPE_OK exact production and reference asset closure, test-only one test and workflow'
+      - name: Run exact nineteen Weather Swiss RED and controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain --continue
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest
+            --tests ru.dikora.app.ui.screens.WeatherSwissEditorialUiTest)
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/swiss-weather-red-dry.txt" 2>&1 || exit 1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/swiss-weather-red-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/swiss-weather-red-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/swiss-weather-red.log" 2>&1 || rc=$?
+          echo "SWISS_WEATHER_RED_GRADLE_RC=$rc"
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/swiss-weather-red.log" | tail -20 || true
+          test "$rc" = 1
+      - name: Require thirteen exact missing features and six fallback controls
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PY2'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          import re,sys
+          expected = {
+              'canonicalSwissUsesExactBundledEditorialPhoto':('heading','SWISS',False,True),
+              'canonicalSwissOffStillKeepsCorePhoto':('heading','SWISS',False,True),
+              'canonicalSwissZeroIntensityStillKeepsCorePhoto':('heading','SWISS',False,True),
+              'canonicalSwissEnlargedKeepsSafetyControlsWithoutArt':('control','SWISS',False,False),
+              'v2TaigaDarkAddsLabeledRealPhotoToEmptyForecastAndHourly':('heading','TAIGA_V2',False,True),
+              'v2MarbleLightAddsLabeledRealPhotoToEmptyForecastAndHourly':('heading','MARBLE_V2',False,True),
+              'swissAuroraEditorialPhoto':('heading','AURORA_V2',False,True),
+              'swissGraphiteEditorialPhoto':('heading','GRAPHITE_V2',False,True),
+              'swissWoodEditorialPhoto':('heading','WOOD_V2',False,True),
+              'swissLakeEditorialPhoto':('heading','LAKE_V2',False,True),
+              'swissStoneEditorialPhoto':('heading','STONE_V2',False,True),
+              'legacyPaletteDoesNotGainPhoto':('control','PEARL',False,False),
+              'glassOffDoesNotGainPhoto':('control','TAIGA_V2',False,False),
+              'zeroIntensityDoesNotGainPhoto':('control','TAIGA_V2',False,False),
+              'enlargedTextKeepsControlsWithoutDecor':('control','TAIGA_V2',False,False),
+              'shortLandscapeKeepsControlsWithoutDecor':('control','TAIGA_V2',False,False),
+              'configuredProviderDoesNotGainDecorOrReceiveRequestWithoutPlace':('heading','TAIGA_V2',True,False),
+              'swissRealPointUsesOnlyActualFieldsAndLargeTemperature':('point','actual',False,False),
+              'swissMissingPointNeverInventsMetrics':('point','missing',False,False),
+          }
+          assert len(expected)==19
+          seen=set();red=controls=0
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'));assert len(files)==1
+          p=files[0];assert p.stat().st_size<=16_000_000
+          root=ET.parse(p).getroot()
+          # Gradle may emit per-test system-out or suite-level; per-test required for repeated scopes.
+          for t in root.iter('testcase'):
+              m=t.get('name');assert t.get('classname')=='ru.dikora.app.ui.screens.WeatherSwissEditorialUiTest' and m in expected and m not in seen;seen.add(m)
+              kind,palette,configured,decor=expected[m]
+              out='\n'.join(x.text or '' for x in t.iter('system-out')).splitlines()
+              f=t.find('failure');assert t.find('error') is None and t.find('skipped') is None
+              if kind=='control':
+                  assert f is None
+                  for section in ('forecast','hourly'):
+                      assert out.count(f'WEATHER_SWISS_ORIGINAL_CONTROLS_OK section={section} palette={palette} configured=false decor=false writes=0 requests=0 mapActions=0')==1
+                      assert out.count(f'WEATHER_SWISS_NO_ART_CONTROL_OK section={section} palette={palette} configured=false swissHeading=false')==1
+                  controls+=1;continue
+              assert f is not None
+              msg=f.get('message','').removeprefix('java.lang.AssertionError: ')
+              stack=f.text or '';typ=f.get('type','unknown')
+              print('SWISS_WEATHER_RED_CASE',m,typ if re.fullmatch(r'[A-Za-z0-9_.$]+',typ) else 'unknown')
+              for frame in re.findall(r'(?m)^\s*at (ru\.dikora\.app\.[A-Za-z0-9_$.]+\([A-Za-z0-9_]+\.kt:[0-9]+\))',stack)[:4]:print('SWISS_WEATHER_RED_FRAME',m,frame)
+              assert typ=='java.lang.AssertionError' and 'Suppressed:' not in stack and 'Caused by:' not in stack
+              if kind=='heading':
+                  assert msg=='WEATHER_SWISS_HEADING_REQUIRED section=forecast expected:<1> but was:<0>'
+                  assert out.count(f'WEATHER_SWISS_ORIGINAL_CONTROLS_OK section=forecast palette={palette} configured={str(configured).lower()} decor={str(decor).lower()} writes=0 requests=0 mapActions=0')==1
+                  assert 'WeatherSwissEditorialUiTest.kt:224' in stack or 'WeatherSwissEditorialUiTest.kt:225' in stack
+              else:
+                  assert msg==f'WEATHER_SWISS_POINT_REQUIRED case={palette} expected:<1> but was:<0>'
+                  assert out.count(f'WEATHER_SWISS_POINT_ORIGINAL_CONTROLS_OK case={palette} synthetic=true')==1
+                  assert any(f'WeatherSwissEditorialUiTest.kt:{line}' in stack for line in (111,112,132,133))
+              red+=1
+          assert seen==set(expected) and red==13 and controls==6
+          print('SWISS_WEATHER_RED_CONFIRMED expected_missing=13 controls_pass=6')
+          PY2
