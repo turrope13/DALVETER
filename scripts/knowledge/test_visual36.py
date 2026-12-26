@@ -60,6 +60,22 @@ class Visual36(unittest.TestCase):
         self.assertIn('научная иллюстрация',credits['fungi-saffron-milkcap']['description'].lower())
         self.assertEqual('Marek_bydg',credits['reptiles-slow-worm']['author'])
 
+    def test_disjoint_or_disputed_subjects_are_not_used_as_field_illustrations(self):
+        catalog=read(ASSETS/'knowledge/catalog-v1.json')
+        credits=read(ASSETS/'knowledge/photo-credits.json')
+        approved=read(Path(__file__).with_name('photo_bindings_49.json'))
+        rows={r['id']:r for r in catalog['articles']}
+        # Source file IDs: 168501815, 141096334, 14409511, 147898876,
+        # 9513474, 77295617, 77495430 and 3343384 (disputed species).
+        for ident in ('guide-first-outing','tracks-squirrel-signs','tracks-woodpecker-signs',
+                      'tracks-feeding-sign','birds-starling','insects-migrant-hawker',
+                      'gear-sleeping-pad','insects-german-wasp'):
+            with self.subTest(ident=ident):
+                self.assertIn(ident,rows)
+                self.assertIsNone(rows[ident].get('imageAssetPath'))
+                self.assertNotIn(ident,credits)
+                self.assertNotIn(ident,approved)
+
     def test_ui_references(self):
         code='\n'.join(p.read_text() for p in (MAIN/'java').rglob('*.kt'))
         self.assertEqual(set(re.findall(r'"visual/([a-z0-9_]+\.webp)"',code)),{f.name for f in (ASSETS/'visual').glob('*.webp')})

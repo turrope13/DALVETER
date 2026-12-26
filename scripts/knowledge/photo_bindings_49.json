@@ -43,10 +43,6 @@
     null,
     "bcdd5460ce85a53e77c4090b91e857a2ad48fb3453d933703c123ae13e537206"
   ],
-  "guide-first-outing": [
-    null,
-    "8be312d59fe89b655ee108ff69b1218857430dfaa23dc3a75baa048d40c4b12d"
-  ],
   "fish-roach": [
     "Rutilus rutilus",
     "efd8f6f221523b6c6a20aecbffcf941fe1b9405d4f745cd1f4370f203e7a0f03"
@@ -323,14 +319,6 @@
     null,
     "41179baa2bb7b64ea82514663e295049af63f735e42c12e6f5161ea96007b569"
   ],
-  "tracks-squirrel-signs": [
-    null,
-    "e2694707cfdb65a990f5645421f635c92d7268b3ee6989264114d83adae5812e"
-  ],
-  "tracks-woodpecker-signs": [
-    null,
-    "fa3492bc061b7df183bd1d4c126f58f4ab81f2079b2009c37c8d55a25c0ad8a6"
-  ],
   "tracks-animal-trail": [
     null,
     "8925e26ee61d5a9ae299996dcb4a65ae671aa39c8bf41d35f3d2e6c6cc10ae50"
@@ -378,10 +366,6 @@
   "birds-wagtail": [
     "Motacilla alba",
     "cfac7e3e09155904cf4679d3e47fc0829814aeaa0a56be97abbbdef9de42de96"
-  ],
-  "birds-starling": [
-    null,
-    "bb0eed339e1b51103b166f0634f33cd7e519c09ade8add71b9139d27039a53b7"
   ],
   "birds-lapwing": [
     "Vanellus vanellus",
@@ -631,10 +615,6 @@
     null,
     "d6fe43e7581396743ed1ddfc4deba1b74c1de09e38803b50ec3e389ff92b8465"
   ],
-  "tracks-feeding-sign": [
-    null,
-    "245d21a01fe6cd82cd12b7a4186b814fe7213870a62f839d65dd1aadb96238d3"
-  ],
   "gear-headlamp": [
     null,
     "926df4a8656406f08d5120ea1ecdce479dce227a697aefc2ba6152a318c22b6f"
@@ -650,10 +630,6 @@
   "gear-trekking-poles": [
     null,
     "9e68f8a53c2f2ba6d8c38f7de7028e1c98d73c6d13908f80c02f54cc2088f3da"
-  ],
-  "gear-sleeping-pad": [
-    null,
-    "67836a70d9c8ef3adc9e86fd5fb85bdc239d853c76008b8bcc56e4cab8ecfde6"
   ],
   "gear-tent": [
     null,
@@ -1599,10 +1575,6 @@
     null,
     "d8346d05a4eb58f1085bdf54d8ea029bdcdcecc4410227ef6142db02a450de49"
   ],
-  "insects-migrant-hawker": [
-    null,
-    "87fc577e51dc4777bf693030d2324a5f4f285f28de001d32068ab5e15e9c411a"
-  ],
   "insects-emperor-dragonfly": [
     null,
     "f586b9e228d9a3a23df46eb177d595673f5a2d2e1c60948e1f134a87b61d7cbe"
@@ -1646,10 +1618,6 @@
   "insects-common-wasp": [
     null,
     "c764611931a1a52ee525aa7a13385b3e6e141fda7279d128a468b6fa9d75e132"
-  ],
-  "insects-german-wasp": [
-    null,
-    "d0fee8eae2ffbb667a6ba8d935880392532d4ddd0d79b7b86edea70c3eeb89e0"
   ],
   "insects-hornet": [
     null,

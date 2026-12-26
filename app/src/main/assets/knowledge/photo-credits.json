@@ -2975,18 +2975,6 @@
     "assetPath": "knowledge/photos/cfac7e3e09155904cf4679d3e47fc0829814aeaa0a56be97abbbdef9de42de96.webp",
     "sha256": "cfac7e3e09155904cf4679d3e47fc0829814aeaa0a56be97abbbdef9de42de96"
   },
-  "birds-starling": {
-    "author": "Lamprotornis hildebrandti -Tanzania-8.jpg: Noel Feans derivative work: Snowmanradio",
-    "sourceUrl": "https://commons.wikimedia.org/?curid=9513474",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/07/Lamprotornis_hildebrandti_-Tanzania-8-2c.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "license": "CC-BY-2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "description": "Обыкновенный скворец. Фото из Wikimedia Commons.",
-    "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
-    "identityReviewed": true,
-    "assetPath": "knowledge/photos/bb0eed339e1b51103b166f0634f33cd7e519c09ade8add71b9139d27039a53b7.webp",
-    "sha256": "bb0eed339e1b51103b166f0634f33cd7e519c09ade8add71b9139d27039a53b7"
-  },
   "birds-lapwing": {
     "author": "Alexis Lours",
     "sourceUrl": "https://commons.wikimedia.org/?curid=176737397",
@@ -3239,18 +3227,6 @@
     "assetPath": "knowledge/photos/f50b75959a8f73fa8db4ee8aa7d51c8b5d0125a94fc21f5c2d65d6046172a058.webp",
     "sha256": "f50b75959a8f73fa8db4ee8aa7d51c8b5d0125a94fc21f5c2d65d6046172a058"
   },
-  "guide-first-outing": {
-    "author": "John Lucas",
-    "sourceUrl": "https://commons.wikimedia.org/?curid=168501815",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/40/Garratt_No.60_on_its_first_public_outing_in_2024_-_geograph.org.uk_-_7829122.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "license": "CC-BY-SA-2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "description": "Первый выход: маршрут и план возврата. Фото из Wikimedia Commons.",
-    "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
-    "identityReviewed": true,
-    "assetPath": "knowledge/photos/8be312d59fe89b655ee108ff69b1218857430dfaa23dc3a75baa048d40c4b12d.webp",
-    "sha256": "8be312d59fe89b655ee108ff69b1218857430dfaa23dc3a75baa048d40c4b12d"
-  },
   "plant-sphagnum": {
     "author": "Des_Callaghan",
     "sourceUrl": "https://commons.wikimedia.org/?curid=36000856",
@@ -3310,30 +3286,6 @@
     "identityReviewed": true,
     "assetPath": "knowledge/photos/41179baa2bb7b64ea82514663e295049af63f735e42c12e6f5161ea96007b569.webp",
     "sha256": "41179baa2bb7b64ea82514663e295049af63f735e42c12e6f5161ea96007b569"
-  },
-  "tracks-squirrel-signs": {
-    "author": "Oast House Archive",
-    "sourceUrl": "https://commons.wikimedia.org/?curid=141096334",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a9/The_Squirrel_sign_-_geograph.org.uk_-_5767757.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "license": "CC-BY-SA-2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "description": "Следы белки. Фото из Wikimedia Commons.",
-    "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
-    "identityReviewed": true,
-    "assetPath": "knowledge/photos/e2694707cfdb65a990f5645421f635c92d7268b3ee6989264114d83adae5812e.webp",
-    "sha256": "e2694707cfdb65a990f5645421f635c92d7268b3ee6989264114d83adae5812e"
-  },
-  "tracks-woodpecker-signs": {
-    "author": "Trish Steel",
-    "sourceUrl": "https://commons.wikimedia.org/?curid=14409511",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Sign_for_the_Woodpecker_-_geograph.org.uk_-_1657802.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "license": "CC-BY-SA-2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "description": "Признаки активности дятлов. Фото из Wikimedia Commons.",
-    "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
-    "identityReviewed": true,
-    "assetPath": "knowledge/photos/fa3492bc061b7df183bd1d4c126f58f4ab81f2079b2009c37c8d55a25c0ad8a6.webp",
-    "sha256": "fa3492bc061b7df183bd1d4c126f58f4ab81f2079b2009c37c8d55a25c0ad8a6"
   },
   "tracks-animal-trail": {
     "author": "Sten Porse",
@@ -3479,18 +3431,6 @@
     "assetPath": "knowledge/photos/926df4a8656406f08d5120ea1ecdce479dce227a697aefc2ba6152a318c22b6f.webp",
     "sha256": "926df4a8656406f08d5120ea1ecdce479dce227a697aefc2ba6152a318c22b6f"
   },
-  "tracks-feeding-sign": {
-    "author": "Hirho",
-    "sourceUrl": "https://commons.wikimedia.org/?curid=147898876",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Nishiki_Sh%C5%8Dji_the_feeding_prohibition_sign_Nakasu_2-ch%C5%8Dme_Hakata-ku_Fukuoka_20240425.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "license": "CC-BY-SA-4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "description": "Следы кормления. Фото из Wikimedia Commons.",
-    "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
-    "identityReviewed": true,
-    "assetPath": "knowledge/photos/245d21a01fe6cd82cd12b7a4186b814fe7213870a62f839d65dd1aadb96238d3.webp",
-    "sha256": "245d21a01fe6cd82cd12b7a4186b814fe7213870a62f839d65dd1aadb96238d3"
-  },
   "gear-drybag": {
     "author": "MJPlante1",
     "sourceUrl": "https://commons.wikimedia.org/?curid=156711952",
@@ -3526,18 +3466,6 @@
     "identityReviewed": true,
     "assetPath": "knowledge/photos/78c49693b2724b344f9e444913746c38c1c24afcaa16c5fb1d780e755e9ad621.webp",
     "sha256": "78c49693b2724b344f9e444913746c38c1c24afcaa16c5fb1d780e755e9ad621"
-  },
-  "gear-sleeping-pad": {
-    "author": "Basile Morin",
-    "sourceUrl": "https://commons.wikimedia.org/?curid=77495430",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Interior_of_a_hut_with_straw_roof_in_a_coffee_restaurant_near_Li_Phi_Falls_-_Don_Khon_-_Laos.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "license": "CC-BY-SA-4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "description": "Туристический коврик. Фото из Wikimedia Commons.",
-    "transformations": "Ориентация по EXIF, длинная сторона до 1024 px, WebP, удалены EXIF и GPS.",
-    "identityReviewed": true,
-    "assetPath": "knowledge/photos/67836a70d9c8ef3adc9e86fd5fb85bdc239d853c76008b8bcc56e4cab8ecfde6.webp",
-    "sha256": "67836a70d9c8ef3adc9e86fd5fb85bdc239d853c76008b8bcc56e4cab8ecfde6"
   },
   "fungi-satans-bolete": {
     "author": "Photo by Archenzo. Northern Apennine Mountains (Appennino piacentino).",
@@ -5243,18 +5171,6 @@
     "description": "Медведица кайя",
     "transformations": "Resized to <=960px long edge, EXIF stripped, converted to WebP (q=76)"
   },
-  "insects-german-wasp": {
-    "assetPath": "knowledge/photos/d0fee8eae2ffbb667a6ba8d935880392532d4ddd0d79b7b86edea70c3eeb89e0.webp",
-    "sha256": "d0fee8eae2ffbb667a6ba8d935880392532d4ddd0d79b7b86edea70c3eeb89e0",
-    "identityReviewed": true,
-    "author": "Alvesgaspar",
-    "license": "CC-BY-SA-3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "sourceUrl": "https://commons.wikimedia.org/?curid=3343384",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/26/Wasp_January_2008-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "description": "Оса германская",
-    "transformations": "Resized to <=960px long edge, EXIF stripped, converted to WebP (q=76)"
-  },
   "insects-great-diving": {
     "assetPath": "knowledge/photos/5a623863fd9a8ccbae1e1fb8d6a00cf47d7fcaad240f7f2f8b84b074d946276f.webp",
     "sha256": "5a623863fd9a8ccbae1e1fb8d6a00cf47d7fcaad240f7f2f8b84b074d946276f",
@@ -5361,18 +5277,6 @@
     "sourceUrl": "https://commons.wikimedia.org/?curid=11109896",
     "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/af/Maniola_jurtina_qtl1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
     "description": "Бархатница волоокая",
-    "transformations": "Resized to <=960px long edge, EXIF stripped, converted to WebP (q=76)"
-  },
-  "insects-migrant-hawker": {
-    "assetPath": "knowledge/photos/87fc577e51dc4777bf693030d2324a5f4f285f28de001d32068ab5e15e9c411a.webp",
-    "sha256": "87fc577e51dc4777bf693030d2324a5f4f285f28de001d32068ab5e15e9c411a",
-    "identityReviewed": true,
-    "author": "Andreas Eichler",
-    "license": "CC-BY-SA-4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "sourceUrl": "https://commons.wikimedia.org/?curid=77295617",
-    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f6/2017.07.03.-20-Glubig-Melang-Fliess_Wendisch_Rietz--Keilfleck-Mosaikjungfer-Maennchen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "description": "Коромысло рыжеватое",
     "transformations": "Resized to <=960px long edge, EXIF stripped, converted to WebP (q=76)"
   },
   "insects-musk-beetle": {

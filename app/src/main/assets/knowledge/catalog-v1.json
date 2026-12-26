@@ -1,5 +1,5 @@
 {
-  "revision": 52,
+  "revision": 53,
   "articles": [
     {
       "id": "fish-perch-eu",
@@ -389,7 +389,6 @@
       "category": "GUIDES",
       "summary": "Начинай с маршрута, подходящего группе, заранее обозначь время возврата и оставь запасной вариант.",
       "body": "Перед походом подготовь карту с тропами, опасными участками, местами отдыха и источниками воды. Проверь доступность маршрута, соотнеси его сложность с возможностями группы. Передай доверенному человеку сведения о маршруте, составе группы и предполагаемом времени возвращения.\n\n## Ограничения источника\nПолный текст источника не проверен. Ссылка приведена для самостоятельной сверки.",
-      "imageAssetPath": "knowledge/photos/8be312d59fe89b655ee108ff69b1218857430dfaa23dc3a75baa048d40c4b12d.webp",
       "regionalNotes": "Правила доступа и закрытия троп различаются по территории; проверяй информацию владельца или управляющей организации.",
       "seasonalNotes": "Продолжительность светового дня и состояние маршрута меняются быстро. Время восхода/заката и прогноз проверяй непосредственно перед выходом.",
       "sourceTitle": "МЧС России по Красноярскому краю — подготовка к походу",
@@ -397,7 +396,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 50,
+      "catalogRevision": 53,
       "isArchived": false,
       "subjects": [
         "маршрут",
@@ -2380,7 +2379,6 @@
       "category": "TRACKS",
       "summary": "Отпечатки и остатки питания — полевые наблюдения.",
       "body": "## Признаки\nСравни группы отпечатков, погрызы шишек и окружение.\n\n## Наблюдение\nФиксируй несколько признаков и условия наблюдения. Не преследуй животных.\n\n## Ограничения\nКарточка не подтверждает определение вида, его присутствие в конкретном месте или разрешённость добычи и сбора.",
-      "imageAssetPath": "knowledge/photos/e2694707cfdb65a990f5645421f635c92d7268b3ee6989264114d83adae5812e.webp",
       "regionalNotes": "Распространение и региональную применимость уточняй по местным данным наблюдений.",
       "seasonalNotes": "Внешние признаки и наблюдаемость могут меняться в течение года.",
       "sourceTitle": "Российский предметный источник пока не добавлен.",
@@ -2388,7 +2386,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 12,
+      "catalogRevision": 53,
       "isArchived": false
     },
     {
@@ -2448,7 +2446,6 @@
       "category": "TRACKS",
       "summary": "Отверстия и следы обработки древесины — полевые наблюдения.",
       "body": "## Признаки\nРазличай кормовые отверстия и возможные дупла; не тревожь гнёзда.\n\n## Наблюдение\nФиксируй несколько признаков и условия наблюдения. Не преследуй животных.\n\n## Ограничения\nКарточка не подтверждает определение вида, его присутствие в конкретном месте или разрешённость добычи и сбора.",
-      "imageAssetPath": "knowledge/photos/fa3492bc061b7df183bd1d4c126f58f4ab81f2079b2009c37c8d55a25c0ad8a6.webp",
       "regionalNotes": "Распространение и региональную применимость уточняй по местным данным наблюдений.",
       "seasonalNotes": "Внешние признаки и наблюдаемость могут меняться в течение года.",
       "sourceTitle": "Российский предметный источник пока не добавлен.",
@@ -2456,7 +2453,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 12,
+      "catalogRevision": 53,
       "isArchived": false
     },
     {
@@ -2783,7 +2780,6 @@
       "category": "BIRDS",
       "summary": "Тёмное оперение с металлическим блеском и сезонной пятнистостью.",
       "body": "## Признаки\nТёмное оперение с металлическим блеском и сезонной пятнистостью.\n\n## Ограничения\nКарточка не подтверждает вид, местное распространение, съедобность или разрешённость добычи и сбора.",
-      "imageAssetPath": "knowledge/photos/bb0eed339e1b51103b166f0634f33cd7e519c09ade8add71b9139d27039a53b7.webp",
       "regionalNotes": "Уточняй распространение по региональным базам наблюдений.",
       "seasonalNotes": "Внешние признаки и наблюдаемость меняются в зависимости от сезона.",
       "sourceTitle": "Российский предметный источник пока не добавлен.",
@@ -2791,7 +2787,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 47,
+      "catalogRevision": 53,
       "isArchived": false
     },
     {
@@ -4281,7 +4277,6 @@
       "category": "TRACKS",
       "summary": "Фиксируй форму повреждений; разные животные оставляют сходные признаки.",
       "body": "## Признаки\nФиксируй форму повреждений; разные животные оставляют сходные признаки.\n\n## Ограничения\nКарточка не подтверждает вид, местное распространение, съедобность или разрешённость добычи и сбора.",
-      "imageAssetPath": "knowledge/photos/245d21a01fe6cd82cd12b7a4186b814fe7213870a62f839d65dd1aadb96238d3.webp",
       "regionalNotes": "Уточняй распространение по региональным базам наблюдений.",
       "seasonalNotes": "Внешние признаки и наблюдаемость меняются в зависимости от сезона.",
       "sourceTitle": "Российский предметный источник пока не добавлен.",
@@ -4289,7 +4284,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 12,
+      "catalogRevision": 53,
       "isArchived": false
     },
     {
@@ -4417,7 +4412,6 @@
       "category": "GEAR",
       "summary": "Учитывай теплоизоляцию, поверхность и совместимость со спальником.",
       "body": "## Подготовка\nУчитывай теплоизоляцию, поверхность и совместимость со спальником.",
-      "imageAssetPath": "knowledge/photos/67836a70d9c8ef3adc9e86fd5fb85bdc239d853c76008b8bcc56e4cab8ecfde6.webp",
       "regionalNotes": "Учитывай местные условия и ограничения.",
       "seasonalNotes": "Условия применения зависят от сезона и погоды.",
       "sourceTitle": "Российский предметный источник пока не добавлен.",
@@ -4425,7 +4419,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 12,
+      "catalogRevision": 53,
       "isArchived": false
     },
     {
@@ -10205,7 +10199,6 @@
       "category": "INSECTS",
       "summary": "Пёстрое брюшко и характерный рисунок его основания.",
       "body": "## Признаки\nПёстрое брюшко и характерный рисунок его основания.",
-      "imageAssetPath": "knowledge/photos/87fc577e51dc4777bf693030d2324a5f4f285f28de001d32068ab5e15e9c411a.webp",
       "regionalNotes": "Проверяй распространение по региональным данным.",
       "seasonalNotes": "Активность зависит от стадии развития, сезона и погоды.",
       "sourceTitle": "Российский предметный источник пока не добавлен.",
@@ -10213,7 +10206,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 47,
+      "catalogRevision": 53,
       "isArchived": false
     },
     {
@@ -10409,7 +10402,6 @@
       "category": "INSECTS",
       "summary": "Жёлто-чёрная окраска; рисунок головы изменчив.",
       "body": "## Признаки\nЖёлто-чёрная окраска; рисунок головы изменчив.",
-      "imageAssetPath": "knowledge/photos/d0fee8eae2ffbb667a6ba8d935880392532d4ddd0d79b7b86edea70c3eeb89e0.webp",
       "regionalNotes": "Проверяй распространение по региональным данным.",
       "seasonalNotes": "Активность зависит от стадии развития, сезона и погоды.",
       "sourceTitle": "Российский предметный источник пока не добавлен.",
@@ -10417,7 +10409,7 @@
       "sourceStatus": "NEEDS_VERIFICATION",
       "verifiedAt": null,
       "isOfflineAvailable": true,
-      "catalogRevision": 47,
+      "catalogRevision": 53,
       "isArchived": false
     },
     {
