@@ -288,10 +288,35 @@ class HomeSwissPresentationUiTest {
             try {
                 view.draw(Canvas(frame))
                 val colors=mutableSetOf<Int>();var matching=0;var compared=0;var exterior=0
+                val distances=mutableListOf<Int>()
+                val pixelCenterDistances=mutableListOf<Int>()
+                val bilinearDistances=mutableListOf<Int>()
+                val exteriorDistances=mutableListOf<Int>()
                 val scale=if(masked)minOf(bounds.width/reference.width,bounds.height/reference.height)
                     else maxOf(bounds.width/reference.width,bounds.height/reference.height)
                 val cropWidth=bounds.width/scale;val cropHeight=bounds.height/scale
                 val left=(reference.width-cropWidth)/2f;val top=(reference.height-cropHeight)/2f
+                // Diagnostic-only comparison from the center of the actual rendered
+                // device pixel, including center-aligned FIT/CROP and texel centers.
+                // Neither alternate mapping feeds the original acceptance predicate.
+                fun bilinear(sx:Float,sy:Float):Int {
+                    val x=sx.coerceIn(0f,(reference.width-1).toFloat())
+                    val y=sy.coerceIn(0f,(reference.height-1).toFloat())
+                    val x0=kotlin.math.floor(x).toInt(); val y0=kotlin.math.floor(y).toInt()
+                    val x1=(x0+1).coerceAtMost(reference.width-1)
+                    val y1=(y0+1).coerceAtMost(reference.height-1)
+                    val fx=x-x0; val fy=y-y0
+                    val p00=reference.getPixel(x0,y0); val p10=reference.getPixel(x1,y0)
+                    val p01=reference.getPixel(x0,y1); val p11=reference.getPixel(x1,y1)
+                    var result=0
+                    for(shift in listOf(24,16,8,0)) {
+                        val a=((p00 shr shift) and 255)*(1-fx)+((p10 shr shift) and 255)*fx
+                        val b=((p01 shr shift) and 255)*(1-fx)+((p11 shr shift) and 255)*fx
+                        val channel=(a*(1-fy)+b*fy+.5f).toInt().coerceIn(0,255)
+                        result=result or (channel shl shift)
+                    }
+                    return result
+                }
                 for(u in listOf(.08f,.18f,.3f,.43f,.56f,.68f,.8f,.9f)) for(v in listOf(.12f,.25f,.4f,.55f,.7f,.85f)) {
                     val x=(bounds.left+bounds.width*u-origin[0]).toInt()
                     val y=(bounds.top+bounds.height*v-origin[1]).toInt()
@@ -303,13 +328,35 @@ class HomeSwissPresentationUiTest {
                     val alpha=android.graphics.Color.alpha(expected)
                     if(masked && alpha<=5) {
                         exterior++
+                        exteriorDistances.add(distance(value,panelArgb))
                         assertTrue("Transparent approved photo exterior reveals native panel",distance(value,panelArgb)<=15)
                         continue
                     }
                     if(alpha<250 || (!masked && u<.18f)) continue
                     colors.add(value);compared++
-                    if(distance(value,expected)<=72)matching++
+                    val originalDistance=distance(value,expected)
+                    distances.add(originalDistance)
+                    if(originalDistance<=72)matching++
+                    val sx=left+(x+.5f+origin[0]-bounds.left)/scale-.5f
+                    val sy=top+(y+.5f+origin[1]-bounds.top)/scale-.5f
+                    val nearest=reference.getPixel((sx+.5f).toInt().coerceIn(0,reference.width-1),
+                        (sy+.5f).toInt().coerceIn(0,reference.height-1))
+                    pixelCenterDistances.add(distance(value,nearest))
+                    bilinearDistances.add(distance(value,bilinear(sx,sy)))
                 }
+                fun stats(d:List<Int>):String {
+                    val sorted=d.sorted()
+                    return if(sorted.isEmpty()) "-1,-1,-1,0" else
+                        "${sorted.first()},${sorted[sorted.size/2]},${sorted.last()},${sorted.count { it<=72 }}"
+                }
+                fun fixed(v:Float)=if(v.isFinite()) (v*1000f).toInt() else Int.MIN_VALUE
+                println("HOME_SWISS_PHOTO_DIAGNOSTIC masked=${if(masked)1 else 0}" +
+                    " box=${fixed(bounds.width)}x${fixed(bounds.height)}" +
+                    " ref=${reference.width}x${reference.height} scale=${fixed(scale)}" +
+                    " crop=${fixed(cropWidth)}x${fixed(cropHeight)} offset=${fixed(left)},${fixed(top)}" +
+                    " compared=$compared matching=$matching exterior=$exterior distinct=${colors.size}" +
+                    " nearest=${stats(distances)} center=${stats(pixelCenterDistances)}" +
+                    " bilinear=${stats(bilinearDistances)} exteriorStats=${stats(exteriorDistances)}")
                 assertTrue("Real native photo is not a flat or blank fallback",colors.size>=12 && compared>=18)
                 assertTrue("Actual opaque Swiss photo matches approved source colors",matching>=18 && matching*5>=compared*4)
                 if(masked) assertTrue("Real diagonal transparent exterior sampled",exterior>=3)

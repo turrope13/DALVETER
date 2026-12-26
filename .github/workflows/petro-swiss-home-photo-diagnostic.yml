@@ -1,0 +1,137 @@
+name: DALVETER Swiss Home actual photo numeric diagnostic
+on:
+  push:
+    branches: ['integration/petro-swiss-home-photo-diagnostic-20261226']
+    paths: ['.github/workflows/petro-swiss-home-photo-diagnostic.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-swiss-home-photo-diagnostic
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-swiss-home-photo-diagnostic-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'ad41a709478f36ffd60365dbf49caa23081eaac2' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[swiss-home-photo-diagnostic]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: ad41a709478f36ffd60365dbf49caa23081eaac2
+      SOURCE_TREE: 25a15516a9cc3f97c4a766b9c7f6b180277b6aa9
+      EXPANDED_TREE: 25a15516a9cc3f97c4a766b9c7f6b180277b6aa9
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify source scope and existing wrapper
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\nM\t%s\n' .github/workflows/petro-swiss-home-photo-diagnostic.yml app/src/test/java/ru/dikora/app/ui/HomeSwissPresentationUiTest.kt)"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/HomeSwissPresentationUiTest.kt)" = "36ddddb0e3112a184dd04e81dd86e83d49f79c7a"
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-expanded.index"
+          git read-tree HEAD
+          git update-index --force-remove ".github/workflows/petro-swiss-home-photo-diagnostic.yml"
+          git update-index --cacheinfo 100644,9d986e21ae3ae80a8c2c00feafb1b73415f87b18,app/src/test/java/ru/dikora/app/ui/HomeSwissPresentationUiTest.kt
+          test "$(git write-tree)" = "$EXPANDED_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-expanded.index"
+          test -z "$(git status --porcelain)"
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-swiss-home-photo-diagnostic" >> "$GITHUB_ENV"
+          echo 'SWISS_HOME_SHELL_GREEN_SCOPE_OK exact maxWidth capture correction and new workflow; all23 original/Swiss tests unchanged'
+      - name: Run exact canonical Swiss original pixel assertion with bounded evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain --continue
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle :app:testDebugUnitTest
+            --tests 'ru.dikora.app.ui.HomeSwissPresentationUiTest.canonicalSwissRetainsExactOriginalControlsAndRealArt'
+          )
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/swiss-green-dry.txt" 2>&1 || exit 1
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/swiss-green-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/swiss-green-dry.txt"; then exit 1; fi
+          bash scripts/ci/cache-robolectric-sdks.sh
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/swiss-green.log" 2>&1 || rc=$?
+          echo "SWISS_HOME_SHELL_GREEN_GRADLE_RC=$rc"
+          if [ "$rc" != 0 ]; then
+            python3 - <<'PY2'
+          import os,re
+          from pathlib import Path
+          p=Path(os.environ['RUNNER_TEMP'])/'swiss-green.log'
+          allowed={'HomeSwissPresentation.kt','HomeDashboardComponents.kt','SwissHomeMasthead.kt','Screens.kt','DikoraDesignSystem.kt','HomeSwissPresentationUiTest.kt','SwissBottomDockUiTest.kt','SwissHomeMastheadUiTest.kt'}
+          n=0
+          if p.exists() and p.stat().st_size<=32_000_000:
+              for line in p.read_text(errors='replace').splitlines():
+                  if not line.startswith(('e: ','error: ')):continue
+                  m=re.search(r'(?:^|/)([A-Za-z0-9_]+\.kt):(\d+):\s*(.*)$',line)
+                  if not m or m[1] not in allowed or n>=30:continue
+                  text=m[3].strip()
+                  if len(text)>400 or re.search(r'(?i)secret|token|password|https?://|bearer',text):text='[bounded compiler diagnostic]'
+                  print('SWISS_HOME_SAFE_COMPILER',m[1],m[2],text);n+=1
+          print('SWISS_HOME_SAFE_COMPILER_COUNT',n)
+          PY2
+          fi
+
+          grep -E '^(> Task [A-Za-z0-9:_-]+ FAILED|BUILD (FAILED|SUCCESSFUL) in [0-9hms ]+)$' "$RUNNER_TEMP/swiss-green.log" | tail -20 || true
+          printf "%s" "$rc" > "$RUNNER_TEMP/photo-diag.rc"
+          test "$rc" -eq 0 || test "$rc" -eq 1
+      - name: Read native photo numeric observations without treating test failure as acceptance
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PY2'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          from collections import Counter
+          import re,sys
+          cls='ru.dikora.app.ui.HomeSwissPresentationUiTest'
+          name='canonicalSwissRetainsExactOriginalControlsAndRealArt'
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'));assert len(files)==1
+          p=files[0];assert p.stat().st_size<=16_000_000
+          root=ET.parse(p).getroot();cases=list(root.iter('testcase'))
+          assert len(cases)==1 and cases[0].get('classname')==cls and cases[0].get('name')==name
+          t=cases[0];assert t.find('skipped') is None and t.find('error') is None
+          rows='\n'.join(x.text or '' for x in root.iter('system-out')).splitlines()
+          observations=[l for l in rows if l.startswith('HOME_SWISS_PHOTO_DIAGNOSTIC ')]
+          assert 1<=len(observations)<=2
+          for line in observations:
+              assert len(line)<=1000 and re.fullmatch(r'HOME_SWISS_PHOTO_DIAGNOSTIC [A-Za-z0-9=,./ _-]+',line)
+              print(line)
+          f=t.find('failure')
+          if f is not None:
+              typ=f.get('type','unknown')
+              print('SWISS_PHOTO_DIAG_FAILURE_TYPE',typ if re.fullmatch(r'[A-Za-z0-9_.$]+',typ) else 'unknown')
+              for frame in re.findall(r'(?m)^\s*at (ru\.dikora\.app\.[A-Za-z0-9_$.]+\([A-Za-z0-9_]+\.kt:[0-9]+\))',f.text or '')[:4]:print('SWISS_PHOTO_DIAG_FRAME',frame)
+          rc=int((Path(__import__('os').environ['RUNNER_TEMP'])/'photo-diag.rc').read_text())
+          assert rc==(1 if f is not None else 0)
+          print('SWISS_PHOTO_DIAG_COMPLETE observations',len(observations),'passed',int(f is None),'NOT_ACCEPTANCE')
+          PY2
