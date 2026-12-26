@@ -9,6 +9,8 @@ import ru.dikora.app.ui.theme.DalveterGlassChrome
 import ru.dikora.app.ui.theme.DalveterGlassDepth
 import ru.dikora.app.ui.theme.DalveterGlassFinish
 import ru.dikora.app.ui.theme.isDalveterPremiumAppearance
+import ru.dikora.app.ui.theme.DikoraForwardChevronBadgeSize
+import ru.dikora.app.ui.theme.resolveDalveterV2Presentation
 import ru.dikora.app.ui.theme.DikoraForwardChevron
 import ru.dikora.app.ui.theme.DalveterIconKey
 import ru.dikora.app.ui.theme.DalveterStyledIcon
@@ -42,6 +44,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.Spacer
@@ -83,6 +86,7 @@ import androidx.compose.material.icons.rounded.Water
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CardDefaults
@@ -116,10 +120,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
@@ -133,6 +139,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.isSpecified
@@ -1123,40 +1130,48 @@ fun KnowledgeScreen(
                     val colors = MaterialTheme.colorScheme
                     val compact = appearance.density == AppearanceDensity.COMPACT
                     val premium = isDalveterPremiumAppearance(appearance)
-                    val heroBackdrop = if (premium) colors.surface else colors.surfaceContainerHigh
-                    val cardShape = RoundedCornerShape(if (appearance.cardShape == AppearanceCardShape.ROUNDED) 32.dp else 24.dp)
-                    Card(
-                        modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp).testTag("knowledge-catalogue-hero"),
-                        shape = cardShape,
-                        colors = CardDefaults.cardColors(containerColor = heroBackdrop, contentColor = colors.onSurface),
-                        border = if (premium) null else BorderStroke(1.dp, colors.outlineVariant),
-                        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
-                    ) {
-                        Column(Modifier.fillMaxWidth().heightIn(min = 152.dp).padding(if (compact) 12.dp else 16.dp),
-                            verticalArrangement = Arrangement.spacedBy(if (compact) 5.dp else 8.dp)) {
-                            KnowledgeCatalogueBadge(DalveterIconKey.BOOK, size = 48.dp, backdropColor = heroBackdrop,
-                                containerColor = colors.primaryContainer, contentColor = colors.onPrimaryContainer,
-                                tag = "knowledge-catalogue-book")
-                            Text("База знаний", modifier = Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, color = colors.onSurface)
-                            Text("Природа России: виды, особенности, сезоны и практические советы", style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
-                            val countColor = if (premium) colors.onSurface else colors.onPrimaryContainer
-                            Surface(shape = RoundedCornerShape(if (premium) {
-                                if (appearance.cardShape == AppearanceCardShape.ROUNDED) 18.dp else 14.dp
-                            } else 12.dp), color = if (premium) colors.surfaceContainerHigh else colors.primaryContainer,
-                                contentColor = countColor) {
-                                Text("${allEntries.count { !it.article.isArchived && it.article.sourceStatus != KnowledgeSourceStatus.WITHDRAWN }} материалов · ${allEntries.count { !it.article.isArchived && it.article.sourceStatus != KnowledgeSourceStatus.WITHDRAWN && it.article.isOfflineAvailable }} офлайн",
-                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp).testTag("knowledge-catalogue-count"), style = MaterialTheme.typography.bodyMedium, color = countColor)
+                    val normalHomeStyle = resolveDalveterV2Presentation(appearance, colors)
+                        ?.let { it.strength > 0f } == true && LocalDensity.current.fontScale < 1.3f &&
+                        LocalConfiguration.current.screenWidthDp >= 360
+                    if (normalHomeStyle) {
+                        val catalogueCount = "${allEntries.count { !it.article.isArchived && it.article.sourceStatus != KnowledgeSourceStatus.WITHDRAWN }} материалов · ${allEntries.count { !it.article.isArchived && it.article.sourceStatus != KnowledgeSourceStatus.WITHDRAWN && it.article.isOfflineAvailable }} офлайн"
+                        KnowledgeHomeStyleHero(catalogueCount, onIdentifier = { identifierOpen = true })
+                    } else {
+                        val heroBackdrop = if (premium) colors.surface else colors.surfaceContainerHigh
+                        val cardShape = RoundedCornerShape(if (appearance.cardShape == AppearanceCardShape.ROUNDED) 32.dp else 24.dp)
+                        Card(
+                            modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp).testTag("knowledge-catalogue-hero"),
+                            shape = cardShape,
+                            colors = CardDefaults.cardColors(containerColor = heroBackdrop, contentColor = colors.onSurface),
+                            border = if (premium) null else BorderStroke(1.dp, colors.outlineVariant),
+                            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+                        ) {
+                            Column(Modifier.fillMaxWidth().heightIn(min = 152.dp).padding(if (compact) 12.dp else 16.dp),
+                                verticalArrangement = Arrangement.spacedBy(if (compact) 5.dp else 8.dp)) {
+                                KnowledgeCatalogueBadge(DalveterIconKey.BOOK, size = 48.dp, backdropColor = heroBackdrop,
+                                    containerColor = colors.primaryContainer, contentColor = colors.onPrimaryContainer,
+                                    tag = "knowledge-catalogue-book")
+                                Text("База знаний", modifier = Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, color = colors.onSurface)
+                                Text("Природа России: виды, особенности, сезоны и практические советы", style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
+                                val countColor = if (premium) colors.onSurface else colors.onPrimaryContainer
+                                Surface(shape = RoundedCornerShape(if (premium) {
+                                    if (appearance.cardShape == AppearanceCardShape.ROUNDED) 18.dp else 14.dp
+                                } else 12.dp), color = if (premium) colors.surfaceContainerHigh else colors.primaryContainer,
+                                    contentColor = countColor) {
+                                    Text("${allEntries.count { !it.article.isArchived && it.article.sourceStatus != KnowledgeSourceStatus.WITHDRAWN }} материалов · ${allEntries.count { !it.article.isArchived && it.article.sourceStatus != KnowledgeSourceStatus.WITHDRAWN && it.article.isOfflineAvailable }} офлайн",
+                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp).testTag("knowledge-catalogue-count"), style = MaterialTheme.typography.bodyMedium, color = countColor)
+                                }
+                                Text("Статус проверки указан в каждой статье.", style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
                             }
-                            Text("Статус проверки указан в каждой статье.", style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
                         }
-                    }
-                    DikoraPrimaryButton(
-                        onClick = { identifierOpen = true },
-                        modifier = Modifier.fillMaxWidth().testTag("knowledge-catalogue-identifier")
-                    ) {
-                        DalveterStyledIcon(DalveterIconKey.SEARCH, modifier = Modifier.size(20.dp))
-                        Spacer(Modifier.width(8.dp))
-                        Text("Определитель по признакам", modifier = Modifier.weight(1f, fill = false))
+                        DikoraPrimaryButton(
+                            onClick = { identifierOpen = true },
+                            modifier = Modifier.fillMaxWidth().testTag("knowledge-catalogue-identifier")
+                        ) {
+                            DalveterStyledIcon(DalveterIconKey.SEARCH, modifier = Modifier.size(20.dp))
+                            Spacer(Modifier.width(8.dp))
+                            Text("Определитель по признакам", modifier = Modifier.weight(1f, fill = false))
+                        }
                     }
                     Text("Совпадения в каталоге не подтверждают вид или съедобность.", modifier = Modifier.padding(vertical = 6.dp),
                         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -1419,6 +1434,113 @@ fun KnowledgeScreen(
             dismissButton = { TextButton(onClick = { deleteCollectionTarget = null }, enabled = !collectionMutationInProgress) { Text("Отмена") } }
         )
     }
+    }
+}
+
+/** Non-map Knowledge-only adaptation of actual Home card grammar.
+ * Keeps a single real identifier action, public counts and editorial caution outside. */
+@Composable
+private fun KnowledgeHomeStyleHero(catalogueCount: String, onIdentifier: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    val appearance = LocalDalveterAppearanceSettings.current
+    val compact = appearance.density == AppearanceDensity.COMPACT
+    val chrome = remember(colors, appearance.glassMode, appearance.glassIntensity) {
+        homeDashboardChromeTokens(colors, appearance.glassMode, appearance.glassIntensity)
+    }
+    // Same Home tint/rim recipe. Conservative sRGB bounding-box check for the
+    // entire gradient segment against actual title/subtitle/status ink; the
+    // already-validated V2 safe tokens are fallback when extra depth would drop contrast.
+    val safeV2 = resolveDalveterV2Presentation(appearance, colors)
+    val inks = listOf(colors.onSurface, colors.onSurfaceVariant)
+    fun segmentSafe(a: Color, b: Color): Boolean {
+        val low = Color(minOf(a.red,b.red), minOf(a.green,b.green), minOf(a.blue,b.blue)).luminance()
+        val high = Color(maxOf(a.red,b.red), maxOf(a.green,b.green), maxOf(a.blue,b.blue)).luminance()
+        return inks.all { ink ->
+            val l = ink.luminance()
+            when {
+                l < low -> (low + 0.05f) / (l + 0.05f) >= 4.5f
+                l > high -> (l + 0.05f) / (high + 0.05f) >= 4.5f
+                else -> false
+            }
+        }
+    }
+    val top = if (segmentSafe(chrome.top, chrome.center)) chrome.top else safeV2?.top ?: chrome.center
+    val bottom = if (segmentSafe(chrome.center, chrome.bottom)) chrome.bottom else safeV2?.bottom ?: chrome.center
+    val shape = RoundedCornerShape(if (appearance.cardShape == AppearanceCardShape.ROUNDED) 32.dp else 26.dp)
+    val actionShape = RoundedCornerShape(if (appearance.cardShape == AppearanceCardShape.ROUNDED) 20.dp else 16.dp)
+    val actionContainer = colors.primary
+    val actionInk = colors.onPrimary
+    Card(modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp).testTag("knowledge-catalogue-hero"),
+        shape = shape, colors = CardDefaults.cardColors(containerColor = colors.surface, contentColor = colors.onSurface),
+        border = BorderStroke(1.dp, Brush.verticalGradient(listOf(chrome.rimTop, chrome.rimCenter, chrome.rimBottom))),
+        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)) {
+        Column(Modifier.fillMaxWidth().heightIn(min = 198.dp)
+            .background(Brush.verticalGradient(0f to top, 0.34f to chrome.center, 1f to bottom))
+            .padding(horizontal = 16.dp, vertical = if (compact) 10.dp else 12.dp),
+            verticalArrangement = Arrangement.spacedBy(if (compact) 6.dp else 8.dp)) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Surface(Modifier.size(52.dp).testTag("knowledge-catalogue-book"), shape = RoundedCornerShape(18.dp),
+                    color = colors.primaryContainer, contentColor = colors.onPrimaryContainer,
+                    border = BorderStroke(1.dp, colors.onPrimaryContainer.copy(alpha = 0.14f)), shadowElevation = 1.dp) {
+                    Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(
+                        colors.surface.copy(alpha = 0.12f), Color.Transparent,
+                    ))), contentAlignment = Alignment.Center) {
+                        DalveterStyledIcon(DalveterIconKey.BOOK, contentDescription = null,
+                            modifier = Modifier.size(28.dp), tint = colors.onPrimaryContainer)
+                    }
+                }
+                Column(Modifier.weight(1f)) { KnowledgeHomeMeasuredTitle() }
+            }
+            KnowledgeHomeHeroDescription(catalogueCount)
+            Button(onClick = onIdentifier, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)
+                .testTag("knowledge-catalogue-identifier"), shape = actionShape,
+                colors = ButtonDefaults.buttonColors(containerColor = actionContainer, contentColor = actionInk),
+                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)) {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Box(Modifier.size(DikoraForwardChevronBadgeSize), contentAlignment = Alignment.Center) {
+                        DalveterStyledIcon(DalveterIconKey.SEARCH, contentDescription = null, modifier = Modifier.size(20.dp))
+                    }
+                    Text("Определитель по признакам", modifier = Modifier.weight(1f), textAlign = TextAlign.Center,
+                        style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
+                    DikoraForwardChevron(Modifier.testTag("knowledge-v2-identifier-arrow"), backdropColor = actionContainer)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun KnowledgeHomeHeroDescription(catalogueCount: String, modifier: Modifier = Modifier) {
+    val colors = MaterialTheme.colorScheme
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text("Природа России: виды, особенности, сезоны и практические советы",
+            style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
+        HomeDashboardInfoPanel {
+            Text(catalogueCount, modifier = Modifier.testTag("knowledge-catalogue-count"),
+                style = MaterialTheme.typography.bodyMedium, color = colors.onSurface)
+        }
+        Text("Статус проверки указан в каждой статье.", style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+    }
+}
+
+/** Home-like measured header, no explicit maximum height or font scaling override. */
+@Composable
+private fun KnowledgeHomeMeasuredTitle() {
+    val style = MaterialTheme.typography.titleLarge.copy(fontSize = 22.sp, lineHeight = 28.sp,
+        letterSpacing = 0.sp, fontWeight = FontWeight.Bold)
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val density = LocalDensity.current
+        val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+        val widthPx = with(density) { maxWidth.roundToPx() }.coerceAtLeast(1)
+        val measured = measurer.measure(androidx.compose.ui.text.AnnotatedString("База знаний"), style = style,
+            constraints = androidx.compose.ui.unit.Constraints(minWidth = widthPx, maxWidth = widthPx))
+        val lastBottom = if (measured.lineCount > 0) measured.getLineBottom(measured.lineCount - 1) else 0f
+        val heightPx = kotlin.math.ceil(maxOf(measured.size.height.toFloat(), measured.multiParagraph.height, lastBottom)).toInt()
+        Text("База знаний", modifier = Modifier.fillMaxWidth()
+            .heightIn(min = with(density) { heightPx.toDp() + 2.dp }).semantics { heading() },
+            style = style, color = MaterialTheme.colorScheme.onSurface)
     }
 }
 
