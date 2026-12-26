@@ -1,0 +1,132 @@
+name: DALVETER Swiss Weather bounded compile diagnostic
+on:
+  push:
+    branches: ['integration/petro-swiss-weather-marker-red-20261226']
+    paths: ['.github/workflows/petro-swiss-weather-compile-diagnostic.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dalveter-swiss-weather-compile-diagnostic
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-swiss-weather-marker-red-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '8498ef03acbffe2c66cb70d80e0fcc2e4c88bee9' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[swiss-weather-compile-diagnostic]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: 8498ef03acbffe2c66cb70d80e0fcc2e4c88bee9
+      SOURCE_TREE: 75e8672b37e26c73a5b56a09366d3f717934962a
+      EXPANDED_TREE: 75e8672b37e26c73a5b56a09366d3f717934962a
+      DALVETER_CI_MAVEN_MIRROR: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 3
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify source scope and existing wrapper
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD)" = "$(printf 'A\t%s\n' .github/workflows/petro-swiss-weather-compile-diagnostic.yml)"
+          test "$(git rev-parse HEAD:.github/workflows/petro-swiss-weather-green.yml)" = 0fdae861eb19f8c3fa96bf5744e7e809359e991f
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/WeatherScreen.kt)" = ae258685be65a80437c58f502df9904e9e6b3b98
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/WeatherV2ForecastDecoration.kt)" = e30e49aa9a462c9a789cdba1d2c10a8600b648f0
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/WeatherSwissEditorial.kt)" = ceec8e2a0864b0b64f46f75e5d085c893aadb1db
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/WeatherV2ForecastDecorationUiTest.kt)" = 54038cbadc861ac6e43df256cfbdb6ccea470e2b
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/WeatherDiaryRangeRecoveryUiTest.kt)" = 42a1faf911afb5f165b1e3da437164fe44b6ad80
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DalveterSwissPresentation.kt)" = 010eb92c1f50832ec2ecf1e745c61700009f8835
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/WeatherSwissEditorialUiTest.kt)" = "1cd50cbfa2d7ea0e2dbc122b6f71a893c89b7953"
+          export GIT_INDEX_FILE="$RUNNER_TEMP/exact-expanded.index"
+          git read-tree HEAD
+          git update-index --force-remove ".github/workflows/petro-swiss-weather-compile-diagnostic.yml"
+          test "$(git write-tree)" = "$EXPANDED_TREE"
+          unset GIT_INDEX_FILE
+          rm -f "$RUNNER_TEMP/exact-expanded.index"
+          test -z "$(git status --porcelain)"
+          printf '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar\n' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-swiss-weather-compile-diagnostic" >> "$GITHUB_ENV"
+          echo 'SWISS_WEATHER_COMPILE_DIAGNOSTIC_SCOPE_OK exact failed source and one diagnostic workflow'
+      - name: Run exact Kotlin compilation without packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Dkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle :app:compileDebugKotlin)
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/swiss-weather-compile-dry.txt" 2>&1 || exit 1
+          grep -q '^:app:compileDebugKotlin SKIPPED$' "$RUNNER_TEMP/swiss-weather-compile-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/swiss-weather-compile-dry.txt"; then exit 1; fi
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/swiss-weather-compile.log" 2>&1 || rc=$?
+          printf '%s\n' "$rc" > "$RUNNER_TEMP/swiss-weather-compile.rc"
+          echo "SWISS_WEATHER_COMPILE_RC=$rc"
+          test "$rc" -eq 0 || test "$rc" -eq 1
+      - name: Report only bounded Weather compiler diagnostics
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PYCODE'
+          import os,re
+          from pathlib import Path
+          p=Path(os.environ['RUNNER_TEMP'])
+          log=p/'swiss-weather-compile.log'; receipt=p/'swiss-weather-compile.rc'
+          if not log.is_file() or log.is_symlink() or log.stat().st_size>16_000_000:raise SystemExit('SWISS_WEATHER_COMPILE_DIAGNOSTIC_LOG_REJECT')
+          if not receipt.is_file() or receipt.stat().st_size>8 or receipt.read_text() not in ('0\n','1\n'):raise SystemExit('SWISS_WEATHER_COMPILE_DIAGNOSTIC_RC_REJECT')
+          rc=int(receipt.read_text())
+          allowed={'WeatherScreen.kt','WeatherV2ForecastDecoration.kt','WeatherSwissEditorial.kt'}
+          labels={'unresolved reference':'unresolved_reference','cannot access':'access',
+              'type mismatch':'type_mismatch','argument type mismatch':'type_mismatch',
+              'no value passed':'missing_argument','cannot find a parameter':'named_argument',
+              'too many arguments':'extra_argument','overload resolution ambiguity':'overload_ambiguity',
+              'conflicting overloads':'overload_conflict','cannot infer':'type_inference','not enough information':'type_inference',
+              'expecting':'syntax','unexpected tokens':'syntax','composable invocations':'compose_context',
+              'suspend function':'coroutine_context','smart cast':'smart_cast','must be initialized':'initialization',
+              'invisible reference':'access','redeclaration':'redeclaration','no such method':'linkage',
+              'only safe':'nullability','nullable receiver':'nullability','unresolved label':'unresolved_label',
+              'return is not allowed':'return_scope','not allowed in this context':'context'}
+          text=log.read_text(errors='replace');diagnostics=set();other=0;unparsed=0
+          for line in text.splitlines():
+              if not line.startswith(('e: ','error: ')):continue
+              m=re.search(r'([A-Za-z0-9_]+\.kt):(\d{1,5})(?::(\d{1,5}))?',line)
+              if not m:m=re.search(r'([A-Za-z0-9_]+\.kt):\s*\((\d{1,5}),\s*(\d{1,5})\)',line)
+              if not m:unparsed+=1;continue
+              f,n,c=m.groups()
+              if f not in allowed:other+=1;continue
+              kinds=sorted({v for k,v in labels.items() if k in line.lower()})
+              diagnostics.add((f,int(n),int(c or 0),','.join(kinds) if kinds else 'unclassified'))
+          for f,n,c,kinds in sorted(diagnostics)[:40]:print('SWISS_WEATHER_COMPILE_DIAG',f,n,c,kinds)
+          if len(diagnostics)>40:raise SystemExit('SWISS_WEATHER_COMPILE_DIAGNOSTIC_EXCESS')
+          if re.search(r'(?m)^> Task :app:compileDebugKotlin FAILED\s*$',text):print('SWISS_WEATHER_COMPILE_TASK', 'compileDebugKotlin','FAILED')
+          categories={'outofmemoryerror':'oom','java heap space':'oom','daemon disappeared':'daemon',
+              'could not resolve':'dependency_resolution','could not download':'dependency_download',
+              'connection timed out':'network_timeout','read timed out':'network_timeout','no space left on device':'disk','sdk location not found':'sdk'}
+          for k,v in categories.items():
+              if k in text.lower():print('SWISS_WEATHER_COMPILE_CATEGORY',v)
+          print('SWISS_WEATHER_COMPILE_DIAGNOSTIC_COUNTS',f'rc={rc}',f'allowlisted={len(diagnostics)}',f'other={other}',f'unparsed={unparsed}')
+          print('SWISS_WEATHER_COMPILE_DIAGNOSTIC_COMPLETE_NOT_ACCEPTED')
+          PYCODE
