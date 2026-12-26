@@ -15,6 +15,8 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -22,6 +24,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -86,9 +89,11 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -695,17 +700,19 @@ fun WeatherScreen(
                     WeatherSectionHeading("Погодный дневник", "Ручные заметки работают офлайн и всегда помечаются как пользовательские записи.")
                     Button(onClick = { openObservationEditor() }, modifier = Modifier.fillMaxWidth()) { DalveterAssetIcon(R.drawable.dv_action_add); Spacer(Modifier.width(6.dp)); Text("Записать наблюдение") }
                     OutlinedTextField(value = search, onValueChange = { search = it.take(256) }, modifier = Modifier.fillMaxWidth().padding(top = 8.dp), singleLine = true, label = { Text("Поиск по месту и заметке") }, leadingIcon = { Icon(Icons.Rounded.Search, null) })
-                    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-                        OutlinedButton(onClick = {
+                    WeatherDiaryDateControls(
+                        fromLabel = historyFrom?.let { "С ${it}" } ?: "Дата с",
+                        toLabel = historyTo?.let { "По ${it}" } ?: "Дата по",
+                        onFrom = {
                             val date = historyFrom ?: LocalDate.now()
                             DatePickerDialog(context, { _, year, month, day -> historyFrom = LocalDate.of(year, month + 1, day) }, date.year, date.monthValue - 1, date.dayOfMonth).show()
-                        }) { Text(historyFrom?.let { "С ${it}" } ?: "Дата с") }
-                        OutlinedButton(onClick = {
+                        },
+                        onTo = {
                             val date = historyTo ?: LocalDate.now()
                             DatePickerDialog(context, { _, year, month, day -> historyTo = LocalDate.of(year, month + 1, day) }, date.year, date.monthValue - 1, date.dayOfMonth).show()
-                        }) { Text(historyTo?.let { "По ${it}" } ?: "Дата по") }
-                        TextButton(onClick = ::resetDiaryFilters) { Text("Сбросить") }
-                    }
+                        },
+                        onReset = ::resetDiaryFilters
+                    )
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         FilterChip(selected = favoriteHistoryOnly, onClick = { favoriteHistoryOnly = !favoriteHistoryOnly }, label = { Text("Избранное") })
                         Box {
@@ -989,6 +996,46 @@ private fun rememberForecast(repository: WeatherRepository, location: WeatherLoc
         completed = refresh to result
     }
     return ForecastRead(completed?.second, refreshing = completed?.first != refresh, completedRefresh = completed?.first)
+}
+
+/** Paired date filters keep symmetric controls; compact text uses a readable vertical stack. */
+@Composable
+private fun WeatherDiaryDateControls(
+    fromLabel: String,
+    toLabel: String,
+    onFrom: () -> Unit,
+    onTo: () -> Unit,
+    onReset: () -> Unit
+) {
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val fontScale = LocalDensity.current.fontScale
+        val stacked = maxWidth < 320.dp || !fontScale.isFinite() || fontScale <= 0f || fontScale >= 1.3f
+        if (stacked) {
+            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                WeatherDiaryDateButton(fromLabel, onFrom, Modifier.fillMaxWidth())
+                WeatherDiaryDateButton(toLabel, onTo, Modifier.fillMaxWidth())
+                TextButton(onClick = onReset, modifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.touchTarget)) {
+                    Text("Сбросить", textAlign = TextAlign.Center)
+                }
+            }
+        } else {
+            Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalAlignment = Alignment.CenterVertically) {
+                WeatherDiaryDateButton(fromLabel, onFrom, Modifier.weight(1f).fillMaxHeight())
+                WeatherDiaryDateButton(toLabel, onTo, Modifier.weight(1f).fillMaxHeight())
+                TextButton(onClick = onReset, modifier = Modifier.fillMaxHeight().heightIn(min = DikoraTokens.touchTarget)) {
+                    Text("Сбросить", textAlign = TextAlign.Center)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun WeatherDiaryDateButton(label: String, onClick: () -> Unit, modifier: Modifier) {
+    OutlinedButton(onClick = onClick, modifier = modifier.heightIn(min = DikoraTokens.touchTarget)) {
+        Text(label, textAlign = TextAlign.Center)
+    }
 }
 
 @Composable
