@@ -727,6 +727,39 @@ fun HomeScreen(
         }
     ) {
     val swissHome = ru.dikora.app.ui.theme.LocalDalveterVisualGrammar.current == ru.dikora.app.ui.theme.DalveterVisualGrammar.SWISS
+    val referenceConfig=androidx.compose.ui.platform.LocalConfiguration.current
+    val referenceFont=androidx.compose.ui.platform.LocalDensity.current.fontScale
+    val referenceAppearance=LocalDalveterAppearanceSettings.current
+    val referenceWeather=weatherResult as? WeatherLoadResult.Success
+    val referencePreview=remember(referenceWeather,now){referenceWeather?.let{ru.dikora.app.data.weather.selectHomeWeatherPreview(it,now)}}
+    val createOutingDescription = "Подготовка, планирование и запись"
+    val exactReference=swissHome && referenceAppearance.basePalette==ru.dikora.app.data.appearance.AppearanceBasePalette.SWISS &&
+        referenceConfig.screenWidthDp>=390 && referenceConfig.screenHeightDp>=800 && referenceFont>0f && referenceFont<=1.05f &&
+        outingMode==HomeOutingMode.CREATE && !journalUnavailable && urgentHomePriorities.isEmpty() &&
+        referenceWeather!=null && !weatherIssues && referencePreview?.forecast==null && referencePreview?.observation==null &&
+        referencePreview?.gap!=WeatherPreviewGap.INVALID_CACHE && referencePreview?.gap!=WeatherPreviewGap.STALE &&
+        referencePreview?.gap!=WeatherPreviewGap.NO_TEMPERATURE
+    val exactShortcuts: @Composable () -> Unit = {
+                androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
+                    val fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
+                    val horizontal = dikoraTileColumns(maxWidth.value, fontScale, 3, 92f, 4f) == 3 && fontScale < 1.3f
+                    val plan: () -> Unit = { onOpenPlannerSection(PlannerWorkspaceSection.ALL) }
+                    val diary: () -> Unit = { onNavigate(AppTab.DIARY) }
+                    if (horizontal) {
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                            HomeDashboardShortcut("План", "plan", R.drawable.dv_rework_checklist, plan, Modifier.weight(1f), stacked = false, iconKey = DalveterIconKey.CALENDAR)
+                            HomeDashboardShortcut("Снаряжение", "gear", R.drawable.dv_rework_backpack, onOpenGear, Modifier.weight(1f), stacked = false, iconKey = DalveterIconKey.NAV_OUTING)
+                            HomeDashboardShortcut("Дневник", "diary", R.drawable.dv_rework_book, diary, Modifier.weight(1f), stacked = false, iconKey = DalveterIconKey.BOOK)
+                        }
+                    } else {
+                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            HomeDashboardShortcut("План", "plan", R.drawable.dv_rework_checklist, plan, Modifier.fillMaxWidth(), stacked = true, iconKey = DalveterIconKey.CALENDAR)
+                            HomeDashboardShortcut("Снаряжение", "gear", R.drawable.dv_rework_backpack, onOpenGear, Modifier.fillMaxWidth(), stacked = true, iconKey = DalveterIconKey.NAV_OUTING)
+                            HomeDashboardShortcut("Дневник", "diary", R.drawable.dv_rework_book, diary, Modifier.fillMaxWidth(), stacked = true, iconKey = DalveterIconKey.BOOK)
+                        }
+                    }
+                }
+    }
     Box(Modifier.fillMaxSize()) {
         if (!overviewOpen && !swissHome) HomeV2Wallpaper(Modifier.matchParentSize())
     LazyColumn(
@@ -748,10 +781,9 @@ fun HomeScreen(
         if (!overviewOpen) {
         item(key = "home-header") {
             if (swissHome) {
-                SwissHomeMasthead(
-                    onOpenMenu = { drawerScope.launch { drawer.open() } },
-                    onOpenOverview = { overviewOpen = true },
-                )
+                androidx.compose.runtime.CompositionLocalProvider(LocalHomeSwissExactReference provides exactReference) {
+                    SwissHomeMasthead(onOpenMenu = { drawerScope.launch { drawer.open() } },onOpenOverview = { overviewOpen = true })
+                }
             } else {
             val colors = MaterialTheme.colorScheme
             val appearance = LocalDalveterAppearanceSettings.current
@@ -826,6 +858,7 @@ fun HomeScreen(
                 preview?.gap == WeatherPreviewGap.NO_TEMPERATURE -> "Нет подходящих данных о температуре"
                 else -> "Нет сохранённых данных"
             }
+            androidx.compose.runtime.CompositionLocalProvider(LocalHomeSwissExactReference provides exactReference) {
             HomeDashboardBlock(
                 tag = "weather",
                 title = "Погода",
@@ -849,6 +882,7 @@ fun HomeScreen(
                     }
                 }
             }
+            }
         }
         item(key = "home-dashboard-outing") {
             val active = openOuting.takeIf { outingMode == HomeOutingMode.RESUME }
@@ -859,8 +893,9 @@ fun HomeScreen(
                 HomeOutingMode.RESUME -> active?.let {
                     "${if (it.status == OutingStatus.PAUSED) "На паузе" else "Активный выезд"} · ${it.title}"
                 } ?: "Проверьте текущий выезд в дневнике"
-                HomeOutingMode.CREATE -> "Подготовка, планирование и запись"
+                HomeOutingMode.CREATE -> createOutingDescription
             }
+            androidx.compose.runtime.CompositionLocalProvider(LocalHomeSwissExactReference provides exactReference) {
             HomeDashboardBlock(
                 tag = "outing",
                 title = "Выезд",
@@ -918,25 +953,8 @@ fun HomeScreen(
                         Text("Повторить загрузку дневника")
                     }
                 }
-                androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
-                    val fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
-                    val horizontal = dikoraTileColumns(maxWidth.value, fontScale, 3, 92f, 4f) == 3 && fontScale < 1.3f
-                    val plan: () -> Unit = { onOpenPlannerSection(PlannerWorkspaceSection.ALL) }
-                    val diary: () -> Unit = { onNavigate(AppTab.DIARY) }
-                    if (horizontal) {
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                            HomeDashboardShortcut("План", "plan", R.drawable.dv_rework_checklist, plan, Modifier.weight(1f), stacked = false, iconKey = DalveterIconKey.CALENDAR)
-                            HomeDashboardShortcut("Снаряжение", "gear", R.drawable.dv_rework_backpack, onOpenGear, Modifier.weight(1f), stacked = false, iconKey = DalveterIconKey.NAV_OUTING)
-                            HomeDashboardShortcut("Дневник", "diary", R.drawable.dv_rework_book, diary, Modifier.weight(1f), stacked = false, iconKey = DalveterIconKey.BOOK)
-                        }
-                    } else {
-                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            HomeDashboardShortcut("План", "plan", R.drawable.dv_rework_checklist, plan, Modifier.fillMaxWidth(), stacked = true, iconKey = DalveterIconKey.CALENDAR)
-                            HomeDashboardShortcut("Снаряжение", "gear", R.drawable.dv_rework_backpack, onOpenGear, Modifier.fillMaxWidth(), stacked = true, iconKey = DalveterIconKey.NAV_OUTING)
-                            HomeDashboardShortcut("Дневник", "diary", R.drawable.dv_rework_book, diary, Modifier.fillMaxWidth(), stacked = true, iconKey = DalveterIconKey.BOOK)
-                        }
-                    }
-                }
+                if(!exactReference) exactShortcuts()
+            }
             }
         }
         item(key = "home-dashboard-community") {
@@ -947,6 +965,7 @@ fun HomeScreen(
                 communityDrafts.isEmpty() -> "Нет локальных черновиков"
                 else -> "Черновики и подготовленные материалы: ${communityDrafts.size}"
             }
+            androidx.compose.runtime.CompositionLocalProvider(LocalHomeSwissExactReference provides exactReference) {
             HomeDashboardBlock(
                 tag = "community",
                 title = "Сообщество",
@@ -960,6 +979,14 @@ fun HomeScreen(
                     Text("Сетевые функции пока не подключены", style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
+            }
+            }
+        }
+        if(exactReference) item(key="home-secondary-outing-shortcuts") {
+            Column(Modifier.fillMaxWidth().padding(horizontal=16.dp,vertical=10.dp).testTag("home-secondary-outing"),
+                verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(createOutingDescription, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                exactShortcuts()
             }
         }
         } else {

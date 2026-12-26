@@ -22,6 +22,9 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import ru.dikora.app.DikoraApp
 import ru.dikora.app.data.LocalStore
+import ru.dikora.app.data.PreferenceWriteResult
+import ru.dikora.app.data.appearance.AppearancePreferences
+import ru.dikora.app.data.appearance.AppearanceSettings
 
 /** Actual Home entry point. Symmetry is required for ordinary empty data at
  * 390dp and default font, not for unbounded user content or urgent warnings. */
@@ -36,12 +39,19 @@ class HomeSymmetricCardGeometryTest {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val store = LocalStore(context)
         val oldWelcome = store.hasCompletedWelcome
+        val ap = context.getSharedPreferences(AppearancePreferences.PREFERENCES_NAME, android.content.Context.MODE_PRIVATE)
+        val ak = AppearancePreferences.DOCUMENT_KEY
+        val beforeAppearance = ap.all.toMap()
+        check(!beforeAppearance.containsKey(ak) || beforeAppearance[ak] is String)
+        val selected = AppearanceSettings()
         var androidWidth = 0
         var androidFont = 0f
         var composeDensity = 0f
         var composeFont = 0f
         try {
             store.hasCompletedWelcome = true
+            assertEquals(PreferenceWriteResult.CONFIRMED, AppearancePreferences.save(context, selected))
+            assertEquals(selected, AppearancePreferences.read(context))
             compose.setContent {
                 val configuration = LocalContext.current.resources.configuration
                 val density = LocalDensity.current
@@ -103,6 +113,11 @@ class HomeSymmetricCardGeometryTest {
             assertTrue("Card x positions differ: $anchors", anchors.all { kotlin.math.abs(it - anchors.first()) <= 1f })
         } finally {
             store.hasCompletedWelcome = oldWelcome
+            val restoreAppearance = ap.edit()
+            if (beforeAppearance.containsKey(ak)) restoreAppearance.putString(ak, beforeAppearance[ak] as String)
+            else restoreAppearance.remove(ak)
+            assertTrue(restoreAppearance.commit())
+            assertEquals(beforeAppearance, ap.all.toMap())
         }
     }
 }

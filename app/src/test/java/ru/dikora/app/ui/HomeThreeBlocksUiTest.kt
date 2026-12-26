@@ -21,6 +21,8 @@ import org.robolectric.annotation.GraphicsMode
 import ru.dikora.app.DikoraApp
 import ru.dikora.app.data.LocalStore
 import ru.dikora.app.data.PreferenceWriteResult
+import ru.dikora.app.data.appearance.AppearancePreferences
+import ru.dikora.app.data.appearance.AppearanceSettings
 
 /** Actual Compose semantics and touch routing; not a physical device/TalkBack certification. */
 @RunWith(RobolectricTestRunner::class)
@@ -34,7 +36,7 @@ class HomeThreeBlocksUiTest {
     private fun block(key: String) = hasTestTag("home-block-$key")
     private fun cta(key: String) = hasTestTag("home-cta-$key") and hasClickAction()
 
-    @Test fun defaultHomeHasExactlyThreeNamedBlocksInOrder() = guest {
+    @Test fun defaultHomeHasExactlyThreeNamedBlocksInOrder() = guest(legacyGeometry = true) {
         val knownBlocks = SemanticsMatcher("Home block") { node ->
             node.config.getOrNull(SemanticsProperties.TestTag)?.startsWith("home-block-") == true
         }
@@ -85,11 +87,21 @@ class HomeThreeBlocksUiTest {
         leaveAndAssertHome()
     }
 
-    private fun guest(expectedFontScale: Float = 1f, expectedWidth: Int = 840, test: () -> Unit) {
-        val store = LocalStore(compose.activity.applicationContext)
+    private fun guest(expectedFontScale: Float = 1f, expectedWidth: Int = 840, legacyGeometry: Boolean = false, test: () -> Unit) {
+        val context = compose.activity.applicationContext
+        val store = LocalStore(context)
         val old = store.hasCompletedWelcome
+        val ap = context.getSharedPreferences(AppearancePreferences.PREFERENCES_NAME, android.content.Context.MODE_PRIVATE)
+        val ak = AppearancePreferences.DOCUMENT_KEY
+        val beforeAppearance = ap.all.toMap()
+        check(!beforeAppearance.containsKey(ak) || beforeAppearance[ak] is String)
+        val selected = AppearanceSettings()
         assertEquals(PreferenceWriteResult.CONFIRMED, store.saveWelcome(true))
         try {
+            if (legacyGeometry) {
+                assertEquals(PreferenceWriteResult.CONFIRMED, AppearancePreferences.save(context, selected))
+                assertEquals(selected, AppearancePreferences.read(context))
+            }
             var androidFont = 0f
             var composeFont = 0f
             var measuredWidth = 0
@@ -112,6 +124,13 @@ class HomeThreeBlocksUiTest {
             test()
         } finally {
             store.hasCompletedWelcome = old
+            if (legacyGeometry) {
+                val restoreAppearance = ap.edit()
+                if (beforeAppearance.containsKey(ak)) restoreAppearance.putString(ak, beforeAppearance[ak] as String)
+                else restoreAppearance.remove(ak)
+                assertTrue(restoreAppearance.commit())
+                assertEquals(beforeAppearance, ap.all.toMap())
+            }
         }
     }
 

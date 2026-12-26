@@ -92,7 +92,9 @@ class SwissFreshDefaultRootUiTest {
 
     @Test fun freshAbsentAppearanceUsesSwissWithoutWritingDocument() = render(false, "11000")
 
-    private fun render(dark: Boolean, caseBits: String) {
+    @Test fun freshSwissKeepsThreeOrderedNamedBlocksAndRealActions() = render(false, "11000", verifyStructure = true)
+
+    private fun render(dark: Boolean, caseBits: String, verifyStructure: Boolean = false) {
         val context = compose.activity.applicationContext
         val store = LocalStore(context)
         val prefs = context.getSharedPreferences(AppearancePreferences.PREFERENCES_NAME, Context.MODE_PRIVATE)
@@ -184,14 +186,69 @@ class SwissFreshDefaultRootUiTest {
             val rows=listOf(Triple("weather","Нет сохранённых данных","Подробнее о погоде"),
                 Triple("outing","Подготовка, планирование и запись","Начать выезд"),
                 Triple("community","Нет локальных черновиков","Открыть сообщество"))
+            val weatherBlock=hasTestTag("home-block-weather")
+            list.performScrollToNode(weatherBlock)
+            val weatherReady=hasText("Нет сохранённых данных") and hasAnyAncestor(weatherBlock)
+            compose.waitUntil(20_000){compose.onAllNodes(weatherReady).fetchSemanticsNodes().isNotEmpty()}
+            val exactReference=compose.onAllNodes(hasContentDescription("Температура неизвестна") and hasAnyAncestor(weatherBlock),
+                useUnmergedTree=true).fetchSemanticsNodes().size==1
+            if(verifyStructure){
+                assertTrue("Ordinary fresh guest must use the exact reference branch",exactReference)
+                val indexForKey=list.fetchSemanticsNode().config[SemanticsProperties.IndexForKey]
+                assertEquals(0,indexForKey("home-header"))
+                assertEquals(1,indexForKey("home-dashboard-weather"))
+                assertEquals(2,indexForKey("home-dashboard-outing"))
+                assertEquals(3,indexForKey("home-dashboard-community"))
+                assertEquals(4,indexForKey("home-secondary-outing-shortcuts"))
+            }
             for((id,ready,cta) in rows){
-                list.performScrollToNode(hasTestTag("home-block-$id"))
-                val matcher=hasText(ready) and hasAnyAncestor(hasTestTag("home-block-$id"))
-                compose.waitUntil(20_000){compose.onAllNodes(matcher).fetchSemanticsNodes().isNotEmpty()}
-                compose.onNode(matcher).assertExists()
-                list.performScrollToNode(hasTestTag("home-cta-$id"))
-                compose.onNodeWithTag("home-cta-$id").assertIsDisplayed().assertIsEnabled().assertHasClickAction()
-                    .assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp).assertTextContains(cta)
+                val block=hasTestTag("home-block-$id")
+                list.performScrollToNode(block)
+                if(verifyStructure){
+                    compose.onNode(block,useUnmergedTree=true).assertIsDisplayed()
+                    compose.onAllNodes(block,useUnmergedTree=true).assertCountEquals(1)
+                    if(id!="outing"){
+                        val title=if(id=="weather")"ПОГОДА" else "СООБЩЕСТВО"
+                        val heading=hasTestTag("home-swiss-title-$id") and hasAnyAncestor(block) and
+                            SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading)
+                        list.performScrollToNode(heading)
+                        compose.onAllNodes(heading,useUnmergedTree=true).assertCountEquals(1)
+                        compose.onNode(heading,useUnmergedTree=true).assertIsDisplayed().assertTextEquals(title)
+                    }
+                }
+                if(!(exactReference && id=="outing")){
+                    val matcher=hasText(ready) and hasAnyAncestor(block)
+                    compose.waitUntil(20_000){compose.onAllNodes(matcher).fetchSemanticsNodes().isNotEmpty()}
+                    list.performScrollToNode(matcher)
+                    compose.onNode(matcher).assertIsDisplayed()
+                }
+                val actionTag=hasTestTag("home-cta-$id")
+                list.performScrollToNode(actionTag)
+                val action=compose.onNode(actionTag).assertIsDisplayed().assertIsEnabled().assertHasClickAction()
+                    .assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp)
+                if(exactReference && id=="community") action.assertContentDescriptionEquals(cta)
+                else action.assertTextContains(cta)
+                if(exactReference && id=="outing"){
+                    compose.onNodeWithTag("home-outing-safety").assertDoesNotExist()
+                    compose.onNodeWithTag("home-outing-retry").assertDoesNotExist()
+                }
+                if(verifyStructure){
+                    compose.onAllNodes(actionTag).assertCountEquals(1)
+                    compose.onNode(actionTag and hasAnyAncestor(block),useUnmergedTree=true).assertExists()
+                }
+            }
+            if(exactReference){
+                val secondary=hasTestTag("home-secondary-outing")
+                list.performScrollToNode(secondary)
+                val description=hasText("Подготовка, планирование и запись") and hasAnyAncestor(secondary)
+                list.performScrollToNode(description)
+                compose.onNode(description,useUnmergedTree=true).assertIsDisplayed().assertTextEquals("Подготовка, планирование и запись")
+                for((id,label) in listOf("plan" to "План","gear" to "Снаряжение","diary" to "Дневник")){
+                    val shortcut=hasTestTag("home-outing-shortcut-$id") and hasAnyAncestor(secondary)
+                    list.performScrollToNode(shortcut)
+                    compose.onNode(shortcut).assertIsDisplayed().assertIsEnabled().assertHasClickAction()
+                        .assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp).assertTextContains(label)
+                }
             }
             list.performScrollToIndex(0)
             compose.onNodeWithText("+4°").assertDoesNotExist()

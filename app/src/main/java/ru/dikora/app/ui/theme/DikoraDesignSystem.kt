@@ -1295,7 +1295,9 @@ internal fun DikoraBottomNavigation(
             val widthDp = maxWidth.value
             val compactLabels = preferStackedDikoraContent(widthDp.toInt(), fontScale)
             val policyIconsOnly = useIconOnlyDikoraNavigation(widthDp, fontScale, items.size)
-            val preferredStyle = if (compactLabels) MaterialTheme.typography.labelSmall else MaterialTheme.typography.labelMedium
+            val referenceDock=swiss && appearance.basePalette==ru.dikora.app.data.appearance.AppearanceBasePalette.SWISS && widthDp>=390f && fontScale>0f && fontScale<=1.05f
+            val preferredStyle = if(referenceDock) MaterialTheme.typography.labelMedium.copy(fontSize=13.sp,lineHeight=16.sp)
+                else if (compactLabels) MaterialTheme.typography.labelSmall else MaterialTheme.typography.labelMedium
             val density = androidx.compose.ui.platform.LocalDensity.current
             val textMeasurer = rememberTextMeasurer(cacheSize = items.size * 4)
             // Equal cells are the interaction geometry. Only labels may extend into spare inter-label
@@ -1336,7 +1338,7 @@ internal fun DikoraBottomNavigation(
             val labelSizes = if (useSmallLabels) measureLabels(labelStyle) else preferredSizes
             val iconsOnly = policyIconsOnly || !labelsFit(labelSizes)
             val labelHeight = if (iconsOnly) 0.dp else with(density) { labelSizes.maxOf { it.second }.toDp() + 4.dp }
-            val tabHeight = if (iconsOnly) 48.dp else maxOf(64.dp, 28.dp + 12.dp + labelHeight)
+            val tabHeight = if (iconsOnly) 48.dp else maxOf(if(referenceDock)66.dp else 64.dp, 28.dp + 12.dp + labelHeight)
             // The approved floating pill is wider only where the equal cells can safely fit it.
             // Compact / large-font navigation retains the established 40dp decorative slot.
             val visualPillWidth = if (premium && !iconsOnly && widthDp >= 340f) 52.dp else 40.dp
@@ -1363,7 +1365,7 @@ internal fun DikoraBottomNavigation(
                         verticalArrangement = Arrangement.Center
                     ) {
                         if (swissTokens != null) {
-                            Box(Modifier.fillMaxWidth().padding(horizontal = 8.dp).height(2.dp)
+                            Box(Modifier.fillMaxWidth().padding(horizontal = if(referenceDock)6.dp else 8.dp).height(2.dp)
                                 .then(if (item.selected) Modifier.background(swissTokens.accent)
                                     .dvTestTag("dv_nav_swiss_selected_$index") else Modifier))
                             Spacer(Modifier.height(5.dp))
@@ -1375,7 +1377,7 @@ internal fun DikoraBottomNavigation(
                             val ink = if (swissTokens != null) (if (item.selected) swissTokens.accentText else swissTokens.iconInk) else null
                             if (swiss && item.iconKey == DalveterIconKey.NAV_OUTING &&
                                 appearance.iconStyle == ru.dikora.app.data.appearance.AppearanceIconStyle.OUTLINE) {
-                                Canvas(Modifier.size(24.dp)) {
+                                Canvas(Modifier.size(if(referenceDock)26.dp else 24.dp)) {
                                     val p = Path().apply {
                                         moveTo(size.width*.5f, size.height*.1f); lineTo(size.width*.92f, size.height*.9f)
                                         lineTo(size.width*.08f, size.height*.9f); close()
@@ -1389,7 +1391,7 @@ internal fun DikoraBottomNavigation(
                                     appearance.iconStyle == ru.dikora.app.data.appearance.AppearanceIconStyle.OUTLINE) DalveterIconKey.LOCATION else item.iconKey,
                                 contentDescription = null,
                                 tint = ink ?: (if (item.selected) colors.onPrimaryContainer else inactive),
-                                modifier = Modifier.size(if (swiss) 24.dp else visualIconSize))
+                                modifier = Modifier.size(if(referenceDock)26.dp else if (swiss) 24.dp else visualIconSize))
                         }
                         if (!iconsOnly) Box(Modifier.fillMaxWidth().heightIn(min = labelHeight), contentAlignment = Alignment.Center) {
                             // Required measured label width gives the text itself sufficient constraints, even
