@@ -1,0 +1,327 @@
+name: DALVETER UI Hubs Home cohesion measured GREEN
+on:
+  push:
+    branches: ['integration/petro-ui-v2-hubs-home-style-20261226']
+    paths: ['.github/workflows/petro-ui-v2-hubs-home-style-green.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-ui-v2-hubs-home-style-green
+  cancel-in-progress: false
+jobs:
+  verify:
+    # DISABLED: independently review test-only measured RED before enabling.
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-ui-v2-hubs-home-style-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == '31ddc8a729672da38179ff5c3b62b1727fb3e913' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[ui-v2-hubs-home-style-green]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: 31ddc8a729672da38179ff5c3b62b1727fb3e913
+      SOURCE_TREE: 714a4202888488147328ac607cbc969bf01aead9
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact measured RED parent, narrow Hubs source-only scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD | LC_ALL=C sort)" = "$(printf 'A\t%s\nM\t%s\n' '.github/workflows/petro-ui-v2-hubs-home-style-green.yml' 'app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt')"
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/DalveterHubHomeStyleUiTest.kt)" = '086095af1dd151e15f57bb5e14964cc76916c9ae'
+          test "$(git rev-parse "$SOURCE:app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt")" = '59d2adc9548e5d5ac79e0a731e281b2e727f49ef'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt)" = 'c5a2bf9379b01855cab9402e05ede1c084d12d11'
+          test "$(git rev-parse HEAD:.github/workflows/petro-ui-v2-hubs-home-style-red.yml)" = '086a0a33552b1e02032296af28b3a2fde181e743'
+          test "$(git rev-parse "$SOURCE:app/src/test/java/ru/dikora/app/ui/screens/DalveterHubHomeStyleUiTest.kt")" = '086095af1dd151e15f57bb5e14964cc76916c9ae'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/DalveterHubTypographyUiTest.kt)" = '7fd3e812484228d8d87a16061f388cdb7baca251'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/theme/DalveterV2PresentationTest.kt)" = '18d430c32d223d5ca4d2e45e70a2fc6d40a52ebf'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/theme/DalveterV2PresentationUiTest.kt)" = 'a855259d387805d68fd1697ad78c585c7db7e3af'
+          printf '%s\n' 'b2f6545970c9f84e41b54b9d875a380f9a3590940d37a496c7e6b370824e36c2  app/src/main/java/ru/dikora/app/ui/screens/DalveterUiHubs.kt' | sha256sum --check
+          printf '%s\n' 'd2bcdead3020710700658175d32ee27aba27b300afc0181485a94733d9fcdbd2  app/src/test/java/ru/dikora/app/ui/screens/DalveterHubHomeStyleUiTest.kt' | sha256sum --check
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/HomeDashboardComponents.kt)" = 'fbb8460e3b6075f738d52487992a7cd6437d0f27'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DalveterV2Presentation.kt)" = '3165257ba81548840a91f63362500e9aebfa1f7e'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/DalveterHubV2PresentationUiTest.kt)" = 'c530e00f41bb19848d0526682e6343ef419e326e'
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '%s\n' '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar' '658a02e1b10f5ef0e7fd2e8bd448eb071dd6a60e05e5bc457e16dedb8b5e71c5  gradle/verify-no-packaging.init.gradle' '7e950549af35ec53b15ab37f27ac51e8bf641e08c0c736a0e6d2640c9e83cff9  gradle/arena-tests.init.gradle' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-ui-v2-hubs-home-style-green" >> "$GITHUB_ENV"
+          echo 'HUB_HOME_STYLE_GREEN_SCOPE_OK exact RED parent, one Hubs source and workflow, all tests and assets unchanged'
+      - name: Require exact approved RED and shared helper CI metadata
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYCODE'
+          import json,os,urllib.request
+          receipts=[
+              (51958715706,160646832898,'31ddc8a729672da38179ff5c3b62b1727fb3e913',
+               'integration/petro-ui-v2-hubs-home-style-20261226','.github/workflows/petro-ui-v2-hubs-home-style-red.yml',
+               ('Verify reviewed parent, test-only scope and toolchain','Run exact four Hubs Home cohesion regressions without native AI or packages',
+                'Require exact three actual Home style mismatches after genuine controls and one 200 percent pass')),
+              (51955736004,160637545567,'21ed3914274404518bbfdf54455778e0ac0919c1',
+               'integration/petro-ui-v2-hubs-enrichment-20261226','.github/workflows/petro-ui-v2-hubs-enrichment-green-compile-scope.yml',
+               ('Verify exact failed diagnostic parent and source-only Box scope repair','Require exact approved RED and shared helper CI metadata',
+                'Run exact 13 decoration, typography and shared motif checks without native AI or packages',
+                'Diagnose exact 13 original tests and bounded compile evidence, fail closed')),
+              (51950324388,160620555125,'77cc82c4457dbf3b581f3a1b0d1801d8085e6502',
+               'integration/petro-v2-presentation-20261226','.github/workflows/petro-v2-presentation-verify.yml',
+               ('Verify exact new helper and test scope and existing wrapper','Run exact three shared primitive tests without native AI or packaging',
+                'Require only exact three new primitive tests pass')),
+          ]
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+          opener=urllib.request.build_opener(NoRedirect())
+          def get(path):
+              # Exact fixed public-repo metadata endpoints only. No redirect may
+              # forward the short-lived read-only Authorization header.
+              import re
+              assert re.fullmatch(r'[0-9]+(?:/jobs\?filter=latest&per_page=100)?',path)
+              url='https://api.github.com/repos/turrope13/DALVETER/actions/runs/'+path
+              req=urllib.request.Request(url,
+                  headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with opener.open(req,timeout=30) as resp:
+                  assert resp.geturl()==url and resp.status==200
+                  data=resp.read(2_000_001)
+                  assert len(data)<=2_000_000
+                  return json.loads(data)
+          for run,job,head,branch,path,steps in receipts:
+              r=get(str(run));j=get(str(run)+'/jobs?filter=latest&per_page=100')
+              assert r['id']==run and r['head_sha']==head and r['head_branch']==branch and r['path'].split('@',1)[0]==path
+              assert r['status']=='completed' and r['conclusion']=='success' and r['run_attempt']==1
+              assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['event']=='push'
+              assert r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+              assert j['total_count']==1 and len(j['jobs'])==1
+              actual=j['jobs'][0]
+              assert actual['id']==job and actual['run_id']==run and actual['head_sha']==head and actual['name']=='verify'
+              assert actual['status']=='completed' and actual['conclusion']=='success'
+              seen={s['name']:(s['status'],s['conclusion']) for s in actual['steps']}
+              for step in ('Checkout exact SHA without retained credentials',)+steps:
+                  assert seen.get(step)==('completed','success')
+              print('HUB_HOME_STYLE_PRIOR_RECEIPT_OK',run,job)
+          PYCODE
+      - name: Run exact 17 Home cohesion, retained Hubs and shared motif regressions without native AI or packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          test -z "${DALVETER_PREVIEW_DIR:-}"
+          cat > "$RUNNER_TEMP/hubs-test-output.gradle" <<'GROOVY'
+          import org.gradle.api.tasks.testing.Test
+          gradle.beforeProject { p ->
+              if (p.path == ':app') {
+                  p.tasks.withType(Test).configureEach { t ->
+                      if (t.name == 'testDebugUnitTest') {
+                          t.reports.junitXml.outputPerTestCase = true
+                      }
+                  }
+              }
+          }
+          GROOVY
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Pkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+            -I "$RUNNER_TEMP/hubs-test-output.gradle"
+            :app:testDebugUnitTest
+            --tests 'ru.dikora.app.ui.screens.DalveterHubHomeStyleUiTest.toolsMarbleUsesApprovedHomeSurfaceAndMeasuredTitle'
+            --tests 'ru.dikora.app.ui.screens.DalveterHubHomeStyleUiTest.moreTaigaUsesApprovedHomeSurfaceAndMeasuredTitle'
+            --tests 'ru.dikora.app.ui.screens.DalveterHubHomeStyleUiTest.outingV2CentersCopyWithoutChangingPrimaryAction'
+            --tests 'ru.dikora.app.ui.screens.DalveterHubHomeStyleUiTest.doubleFontStillHasCompleteSingleColumnAndIndependentActions'
+            --tests 'ru.dikora.app.ui.screens.DalveterHubV2PresentationUiTest.outingV2HeaderUsesApprovedDecorativeImageAndSeparateMotif'
+            --tests 'ru.dikora.app.ui.screens.DalveterHubV2PresentationUiTest.toolsV2HeaderUsesApprovedDecorativeImageAndSeparateMotif'
+            --tests 'ru.dikora.app.ui.screens.DalveterHubV2PresentationUiTest.moreV2HeaderUsesApprovedDecorativeImageAndSeparateMotif'
+            --tests 'ru.dikora.app.ui.screens.DalveterHubV2PresentationUiTest.legacyPaletteDoesNotGainV2Decoration'
+            --tests 'ru.dikora.app.ui.screens.DalveterHubV2PresentationUiTest.noGlassV2DoesNotGainDecorativeArt'
+            --tests 'ru.dikora.app.ui.screens.DalveterHubV2PresentationUiTest.largeFontStillUsesFullWidthHeadingWithoutDecoration'
+            --tests 'ru.dikora.app.ui.screens.DalveterHubTypographyUiTest.toolPairKeepsCenteredCopyAndAlignedSubtitleBaselines'
+            --tests 'ru.dikora.app.ui.screens.DalveterHubTypographyUiTest.morePairKeepsCenteredCopyAndAlignedSubtitleBaselines'
+            --tests 'ru.dikora.app.ui.screens.DalveterHubTypographyUiTest.toolLargeTextUsesEqualWidthSingleColumnAndCompleteCenteredCopy'
+            --tests 'ru.dikora.app.ui.screens.DalveterHubTypographyUiTest.moreLargeTextUsesEqualWidthSingleColumnAndCompleteCenteredCopy'
+            --tests 'ru.dikora.app.ui.theme.DalveterV2PresentationTest.exactSevenMotifsAreDistinctAndLegacyMapDefaultIsNeverOptedIn'
+            --tests 'ru.dikora.app.ui.theme.DalveterV2PresentationTest.allV2DecorationsRespectOpaqueTextContrastIntensityAndMotionChoices'
+            --tests 'ru.dikora.app.ui.theme.DalveterV2PresentationUiTest.nativeOrnamentChangesOnlyDecorativePixelsAndPreservesTouchAndOffFallback')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/hubs-dry.txt" 2>&1 || { echo HUB_DRY_RUN_FAILED; exit 1; }
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/hubs-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/hubs-dry.txt"; then exit 1; fi
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/hubs-test.log" 2>&1 || rc=$?
+          echo "HUB_HOME_STYLE_GREEN_GRADLE_RC=$rc"
+          printf "%s\n" "$rc" > "$RUNNER_TEMP/hubs-home-green-rc.txt"
+          test "$rc" -eq 0
+
+
+      - name: Require all 17 exact passing measured and retained tests, always diagnose safely
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PYCODE'
+          import os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          cls='ru.dikora.app.ui.screens.DalveterHubV2PresentationUiTest'
+          hubs='ru.dikora.app.ui.screens.DalveterHubTypographyUiTest'
+          expected_art={
+              (cls,'outingV2HeaderUsesApprovedDecorativeImageAndSeparateMotif'):('outing',1),
+              (cls,'toolsV2HeaderUsesApprovedDecorativeImageAndSeparateMotif'):('tools',1),
+              (cls,'moreV2HeaderUsesApprovedDecorativeImageAndSeparateMotif'):('more',1),
+              (cls,'legacyPaletteDoesNotGainV2Decoration'):('tools',0),
+              (cls,'noGlassV2DoesNotGainDecorativeArt'):('more',0),
+              (cls,'largeFontStillUsesFullWidthHeadingWithoutDecoration'):('outing',0),
+          }
+          expected_hubs={
+              (hubs,'toolPairKeepsCenteredCopyAndAlignedSubtitleBaselines'):'tools-pair',
+              (hubs,'morePairKeepsCenteredCopyAndAlignedSubtitleBaselines'):'more-pair',
+              (hubs,'toolLargeTextUsesEqualWidthSingleColumnAndCompleteCenteredCopy'):'tools-single',
+              (hubs,'moreLargeTextUsesEqualWidthSingleColumnAndCompleteCenteredCopy'):'more-single',
+          }
+          expected_shared={
+              ('ru.dikora.app.ui.theme.DalveterV2PresentationTest', 'exactSevenMotifsAreDistinctAndLegacyMapDefaultIsNeverOptedIn'),
+              ('ru.dikora.app.ui.theme.DalveterV2PresentationTest', 'allV2DecorationsRespectOpaqueTextContrastIntensityAndMotionChoices'),
+              ('ru.dikora.app.ui.theme.DalveterV2PresentationUiTest', 'nativeOrnamentChangesOnlyDecorativePixelsAndPreservesTouchAndOffFallback'),
+
+          }
+          home='ru.dikora.app.ui.screens.DalveterHubHomeStyleUiTest'
+          expected_home={
+              (home,'toolsMarbleUsesApprovedHomeSurfaceAndMeasuredTitle'):'tools',
+              (home,'moreTaigaUsesApprovedHomeSurfaceAndMeasuredTitle'):'more',
+              (home,'outingV2CentersCopyWithoutChangingPrimaryAction'):'outing',
+              (home,'doubleFontStillHasCompleteSingleColumnAndIndependentActions'):'large',
+          }
+          expected=set(expected_art)|set(expected_hubs)|expected_shared|set(expected_home)
+
+          seen=set();rejected=False;passed=0
+          def issue(code):
+              global rejected
+              print('HUB_V2_GREEN_DIAG_REJECT',code)
+              rejected=True
+          log=Path(os.environ['RUNNER_TEMP'])/'hubs-test.log'
+          rcfile=Path(os.environ['RUNNER_TEMP'])/'hubs-home-green-rc.txt'
+          if not rcfile.is_file() or rcfile.read_text().strip()!='0':issue('gradle_rc_nonzero_or_missing')
+          allowed_files={'DalveterUiHubs.kt','DalveterV2Presentation.kt','DalveterHubV2PresentationUiTest.kt',
+                         'DalveterHubTypographyUiTest.kt','DalveterV2PresentationTest.kt','DalveterV2PresentationUiTest.kt','DalveterHubHomeStyleUiTest.kt'}
+          compile_labels={
+              'unresolved reference':'unresolved_reference','cannot access':'access',
+              'type mismatch':'type_mismatch','argument type mismatch':'type_mismatch','no value passed':'missing_argument',
+              'cannot find a parameter':'named_argument','too many arguments':'extra_argument',
+              'overload resolution ambiguity':'overload_ambiguity','conflicting overloads':'overload_conflict',
+              'cannot infer':'type_inference','not enough information':'type_inference','expecting':'syntax',
+              'unexpected tokens':'syntax','composable invocations':'compose_context','suspend function':'coroutine_context',
+              'smart cast':'smart_cast','must be initialized':'initialization','invisible reference':'access',
+              'redeclaration':'redeclaration','no such method':'linkage',
+          }
+          if log.is_file() and not log.is_symlink() and log.stat().st_size<=16_000_000:
+              text=log.read_text(errors='replace')
+              failed_tasks=set(re.findall(r'(?m)^> Task (:app:(?:compileDebugKotlin|compileDebugUnitTestKotlin|testDebugUnitTest|compileDebugJavaWithJavac|compileDebugUnitTestJavaWithJavac)) FAILED\s*$',text))
+              for t in sorted(failed_tasks):print('HUB_V2_SAFE_GRADLE_TASK',t)
+              # Only fixed basenames and bounded line/column numbers, never file paths/error strings.
+              diagnostics=[]
+              for line in text.splitlines():
+                  if not line.startswith(('e: ','error: ')):continue
+                  m=re.search(r'([A-Za-z0-9_]+\.kt):(\d{1,5})(?::(\d{1,5}))?',line)
+                  if not m:m=re.search(r'([A-Za-z0-9_]+\.kt):\s*\((\d{1,5}),\s*(\d{1,5})\)',line)
+                  if not m:continue
+                  labels=sorted({v for k,v in compile_labels.items() if k in line.lower()})
+                  f,l,c=m.groups()
+                  diagnostics.append((f if f in allowed_files else 'other',int(l),int(c or 0),','.join(labels) if labels else 'unclassified'))
+              for f,l,c,labels in sorted(set(diagnostics))[:30]:
+                  print('HUB_V2_SAFE_COMPILE',f,l,c,labels)
+              generic={'outofmemoryerror':'oom','java heap space':'oom','daemon disappeared':'daemon',
+                       'could not resolve':'dependency_resolution','could not download':'dependency_download',
+                       'connection timed out':'network_timeout','read timed out':'network_timeout',
+                       'no space left on device':'disk','sdk location not found':'sdk','no tests found':'selector'}
+              for marker,label in generic.items():
+                  if marker in text.lower():print('HUB_V2_SAFE_GRADLE_CATEGORY',label)
+          else:print('HUB_V2_SAFE_GRADLE_LOG unavailable_or_oversized')
+          types={'java.lang.AssertionError','java.lang.IllegalStateException','java.lang.IllegalArgumentException',
+                 'java.lang.RuntimeException','java.lang.NullPointerException','java.lang.IndexOutOfBoundsException',
+                 'java.lang.NoSuchMethodError','java.lang.NoClassDefFoundError','java.lang.ExceptionInInitializerError',
+                 'java.lang.SecurityException','java.lang.OutOfMemoryError','java.io.IOException',
+                 'kotlin.UninitializedPropertyAccessException','kotlin.KotlinNullPointerException',
+                 'kotlinx.coroutines.TimeoutCancellationException','java.util.concurrent.TimeoutException',
+                 'androidx.compose.ui.test.ComposeTimeoutException','androidx.test.espresso.NoMatchingViewException'}
+          categories={'Actual decorative image must contain varying pixels':'image_variation',
+                      'Actual displayed colours must match the bundled image':'image_pixel_mismatch',
+                      'Heading, photograph and decorative edge do not overlap':'decorative_overlap',
+                      'HUB_V2_ART_MISSING':'art_missing',
+                      'HUB_HOME_STYLE_MEASURED_REJECTED':'home_style_numeric','HUB_TYPOGRAPHY_LAYOUT_REJECTED':'alignment','HUB_CENTER_STYLE_MISMATCH':'alignment_style',
+                      'assertIsDisplayed':'display','assertIsSelected':'selected','assertHeightIsAtLeast':'height',
+                      'assertWidthIsAtLeast':'width','assertExists':'exists','assertIsEnabled':'enabled',
+                      'assertHasNoClickAction':'non_action','assertWidthIsEqualTo':'width','assertHeightIsEqualTo':'height',
+                      'ActivityScenario':'activity_scenario','main thread':'main_thread','BitmapFactory':'bitmap_decode',
+                      'Could not find':'missing_node','multiple nodes':'multiple_nodes'}
+          for f in Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'):
+              if not f.is_file() or f.is_symlink() or f.stat().st_size>4_000_000: issue('invalid_xml_file');continue
+              try: root=ET.parse(f).getroot()
+              except (ET.ParseError,OSError): issue('invalid_xml');continue
+              for tc in root.iter('testcase'):
+                  key=(tc.get('classname'),tc.get('name'))
+                  if key not in expected or key in seen: issue('unexpected_or_duplicate_test');continue
+                  seen.add(key)
+                  fs=tc.findall('failure')+tc.findall('error')
+                  if fs or tc.find('skipped') is not None:
+                      issue('non_passing_case_'+key[1])
+                      for fail in fs:
+                          typ=fail.get('type','');msg=fail.get('message','');stack=fail.text or ''
+                          names={typ} if typ in types else set()
+                          for name in re.findall(r'(?m)^\s*Caused by: ([A-Za-z0-9_.$]+):?',stack):
+                              if name in types:names.add(name)
+                          print('HUB_V2_SAFE_TYPE',','.join(sorted(names)) if names else 'unclassified')
+                          labels=sorted({label for marker,label in categories.items() if marker.lower() in (msg+' '+stack).lower()})
+                          print('HUB_V2_SAFE_CATEGORIES',','.join(labels) if labels else 'unclassified')
+                          for name,line in re.findall(r'\(([A-Za-z0-9_]+\.kt):(\d{1,5})\)',stack)[:30]:
+                              if name in allowed_files:print('HUB_V2_SAFE_FRAME',name,int(line))
+                      continue
+                  rows=[line for out in tc.findall('system-out') for line in (out.text or '').splitlines()]
+                  if key in expected_home:
+                      case=expected_home[key]
+                      if case=='large':
+                          if rows.count('HUB_HOME_STYLE_CONTROL_PASS case=large')!=1:
+                              issue('missing_large_control');continue
+                      else:
+                          if rows.count('HUB_HOME_STYLE_CONTROLS_OK case='+case)!=1 or rows.count('HUB_HOME_STYLE_PASS case='+case)!=1:
+                              issue('missing_measured_home_witness_'+case);continue
+                  elif key in expected_art:
+                      case,art=expected_art[key]
+                      if rows.count(f'HUB_V2_PRESENTATION_CONTROLS_OK case={case} expectedArt={art}')!=1 or rows.count(f'HUB_V2_PRESENTATION_PASS case={case} expectedArt={art}')!=1:
+                          issue('missing_actual_witness_'+key[1]);continue
+                      if rows.count('HUB_V2_ART_PIXELS_OK')!=art:issue('missing_or_spurious_native_image_pixels_'+key[1]);continue
+                  elif key in expected_hubs:
+                      case=expected_hubs[key]
+                      if rows.count('HUB_CONTROLS_OK case='+case)!=1 or rows.count('HUB_TYPOGRAPHY_LAYOUT_OK case='+case)!=1:
+                          issue('missing_retained_alignment_witness_'+key[1]);continue
+                  passed+=1
+                  print('HUB_V2_GREEN_DIAG_PASS method='+key[1])
+          for _,m in sorted(expected-seen):print('HUB_V2_GREEN_DIAG_MISSING method='+m)
+          if seen!=expected or len(seen)!=17 or passed!=17:issue('missing_exact_cases_or_witnesses')
+          print(f'HUB_V2_GREEN_DIAG_COUNTS seen={len(seen)} passing_with_witnesses={passed} expected=17')
+          if rejected:raise SystemExit(1)
+          print('HUB_HOME_STYLE_GREEN_TESTS executed=17 passed=17 failed=0 skipped=0; measured4 retained13 exact witnesses')
+          PYCODE
