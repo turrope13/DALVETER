@@ -85,7 +85,7 @@ internal fun DalveterV2ThemeArtwork(
                 modifier=Modifier.size(88.dp).testTag("dv_v2_theme_photo"),
                 shape=RoundedCornerShape(14.dp),maxEdge=384)
             DalveterV2DecorativeMotif(Modifier.width(88.dp).height(12.dp)
-                .background(colors.surface).testTag("dv_v2_theme_pattern"),appearance,colors)
+                .background(colors.surface).testTag("dv_v2_theme_pattern"),appearance,colors,compact=true)
         }
         val well=dalveterV2ArtworkIconWell(colors)
         if(iconKey!=null && well!=null) {
