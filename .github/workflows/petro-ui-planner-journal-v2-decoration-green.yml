@@ -1,0 +1,209 @@
+name: DALVETER Planner Journal V2 decoration GREEN
+on:
+  push:
+    branches: ['integration/petro-v2-planner-journal-decoration-20261226']
+    paths: ['.github/workflows/petro-ui-planner-journal-v2-decoration-green.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: dalveter-ui-planner-journal-v2-decor-green
+  cancel-in-progress: false
+jobs:
+  verify:
+    # DISABLED LOCAL TEMPLATE: root must independently review and recompute workflow/tree after enabling.
+    if: >-
+      github.run_attempt == 1 && github.event_name == 'push' &&
+      github.repository == 'turrope13/DALVETER' && github.event.repository.private == false &&
+      github.ref == 'refs/heads/integration/petro-v2-planner-journal-decoration-20261226' &&
+      github.actor == 'turrope13' && github.triggering_actor == 'turrope13' &&
+      github.event.before == 'dbd5eddc0536355fb9edd4cc0d17d24fc2f4c4ba' && github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha && github.event.forced == false &&
+      github.event.deleted == false && github.event.created == false &&
+      startsWith(github.event.head_commit.message, '[ui-planner-journal-v2-decor-green]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: dbd5eddc0536355fb9edd4cc0d17d24fc2f4c4ba
+      SOURCE_TREE: 1277a2bc33cec2c02936404f98be25b250ce532f
+      DALVETER_CI_MAVEN_MIRROR: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout exact SHA without retained credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Verify exact RED parent, Planner Journal source and accepted shared helper scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-list --parents -n1 HEAD)" = "$GITHUB_SHA $SOURCE"
+          test "$(git rev-parse "$SOURCE^{tree}")" = "$SOURCE_TREE"
+          test "$(git diff --name-status "$SOURCE" HEAD | LC_ALL=C sort)" = "$(printf '%s\t%s\n' 'A' '.github/workflows/petro-ui-planner-journal-v2-decoration-green.yml' 'A' 'app/src/main/java/ru/dikora/app/ui/theme/DalveterV2Presentation.kt' 'A' 'app/src/test/java/ru/dikora/app/ui/screens/DalveterPlannerJournalV2NativeArtUiTest.kt' 'A' 'app/src/test/java/ru/dikora/app/ui/theme/DalveterV2PresentationTest.kt' 'A' 'app/src/test/java/ru/dikora/app/ui/theme/DalveterV2PresentationUiTest.kt' 'M' 'app/src/main/java/ru/dikora/app/ui/screens/JournalScreen.kt' 'M' 'app/src/main/java/ru/dikora/app/ui/screens/PlannerScreen.kt')"
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/theme/DalveterV2Presentation.kt)" = '3165257ba81548840a91f63362500e9aebfa1f7e'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/screens/DalveterPlannerJournalV2NativeArtUiTest.kt)" = '18e3967b8340cc418326f39fea61047f1ea59b57'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/theme/DalveterV2PresentationTest.kt)" = '18d430c32d223d5ca4d2e45e70a2fc6d40a52ebf'
+          test "$(git rev-parse HEAD:app/src/test/java/ru/dikora/app/ui/theme/DalveterV2PresentationUiTest.kt)" = 'a855259d387805d68fd1697ad78c585c7db7e3af'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/JournalScreen.kt)" = '654bff23e9dd7e368a89b54feacfd7febe4fa8db'
+          test "$(git rev-parse HEAD:app/src/main/java/ru/dikora/app/ui/screens/PlannerScreen.kt)" = '4e9b195da41ee9ce41c4aeefef8941bc00d53386'
+          test "$(git rev-parse "$SOURCE":app/src/main/java/ru/dikora/app/ui/screens/PlannerScreen.kt)" = '1223b5214758a5c30990683612bbfcd249bc2f32'
+          test "$(git rev-parse "$SOURCE":app/src/main/java/ru/dikora/app/ui/screens/JournalScreen.kt)" = '0b43305cfb342dc59938d43a855b2bce6fefacb1'
+          for ref in "$SOURCE" HEAD; do
+            test "$(git rev-parse "$ref":app/src/test/java/ru/dikora/app/ui/screens/DalveterPlannerJournalV2DecorationUiTest.kt)" = 'e2d5d37429b87317a4ee0e7b9f1ceb21f4f940f5'
+            test "$(git rev-parse "$ref":app/src/main/assets/images/planner_hero.jpg)" = 'f4ec57ed10ef588e275006e3e2bec59e1a2d0de6'
+            test "$(git rev-parse "$ref":.github/workflows/petro-ui-planner-journal-v2-decoration-red.yml)" = 'dbe1f155f78362a2c296077f13d0821657ec4455'
+            test "$(git rev-parse "$ref":app/src/test/java/ru/dikora/app/ui/screens/JournalAnalyticsAlignmentUiTest.kt)" = '67fec56957b90ab17d04ea57a56993da51d80695'
+            test "$(git rev-parse "$ref":app/src/test/java/ru/dikora/app/ui/screens/JournalAnalyticsCardVisualUiTest.kt)" = 'ceeb29fbd903d5ee3030efe47fa2c13f060e62bb'
+            test "$(git rev-parse "$ref":app/src/test/java/ru/dikora/app/ui/screens/PlannerSummaryAlignmentUiTest.kt)" = 'da642e7fb4d4e09a35917f460144f700a230b3a7'
+            test "$(git rev-parse "$ref":app/src/test/java/ru/dikora/app/ui/screens/PlannerWorkspaceSummaryVisualUiTest.kt)" = '5607b6283515ba3247eef1169068f25160aecb30'
+          done
+          test -z "$(git status --porcelain)"
+          if git config --local --get-regexp '^http\..*\.extraheader$' >/dev/null 2>&1; then exit 1; fi
+          printf '%s\n' '498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17  gradle/wrapper/gradle-wrapper.jar' '658a02e1b10f5ef0e7fd2e8bd448eb071dd6a60e05e5bc457e16dedb8b5e71c5  gradle/verify-no-packaging.init.gradle' '7e950549af35ec53b15ab37f27ac51e8bf641e08c0c736a0e6d2640c9e83cff9  gradle/arena-tests.init.gradle' | sha256sum --check
+          grep -Fxq 'distributionSha256Sum=d725d707bfabd4dfdc958c624003b3c80accc03f7037b5122c4b1d0ef15cecab' gradle/wrapper/gradle-wrapper.properties
+          test -x "$JAVA_HOME_17_X64/bin/java"
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
+          echo "GRADLE_USER_HOME=$RUNNER_TEMP/gradle-ui-planner-journal-v2-decor-green" >> "$GITHUB_ENV"
+          echo 'PLANNER_JOURNAL_V2_GREEN_SCOPE_OK exact RED parent, unchanged original tests, accepted shared source+tests'
+      - name: Require exact approved RED and shared helper CI metadata
+        shell: bash
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYCODE'
+          import json,os,urllib.request
+          receipts=[
+              (51951998144,160625754604,'dbd5eddc0536355fb9edd4cc0d17d24fc2f4c4ba',
+               'integration/petro-v2-planner-journal-decoration-20261226','.github/workflows/petro-ui-planner-journal-v2-decoration-red.yml',
+               ('Verify exact reviewed parent, unchanged production and test-only scope','Run five exact Planner Journal V2 decoration tests without packages',
+                'Require exact missing artwork after original controls and four passing fallbacks')),
+              (51950324388,160620555125,'77cc82c4457dbf3b581f3a1b0d1801d8085e6502',
+               'integration/petro-v2-presentation-20261226','.github/workflows/petro-v2-presentation-verify.yml',
+               ('Verify exact new helper and test scope and existing wrapper','Run exact three shared primitive tests without native AI or packaging',
+                'Require only exact three new primitive tests pass')),
+          ]
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+          opener=urllib.request.build_opener(NoRedirect())
+          def get(path):
+              req=urllib.request.Request('https://api.github.com/repos/turrope13/DALVETER/actions/runs/'+path,
+                  headers={'Authorization':'Bearer '+os.environ['GH_READ_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'})
+              with opener.open(req,timeout=30) as resp:
+                  data=resp.read(2_000_001)
+                  assert len(data)<=2_000_000
+                  return json.loads(data)
+          for run,job,head,branch,path,steps in receipts:
+              r=get(str(run));j=get(str(run)+'/jobs?filter=latest&per_page=100')
+              assert r['id']==run and r['head_sha']==head and r['head_branch']==branch and r['path'].split('@',1)[0]==path
+              assert r['status']=='completed' and r['conclusion']=='success' and r['run_attempt']==1
+              assert r['repository']['full_name']==r['head_repository']['full_name']=='turrope13/DALVETER' and r['event']=='push'
+              assert r['actor']['login']==r['triggering_actor']['login']=='turrope13'
+              assert j['total_count']==1 and len(j['jobs'])==1
+              actual=j['jobs'][0]
+              assert actual['id']==job and actual['run_id']==run and actual['head_sha']==head and actual['name']=='verify'
+              assert actual['status']=='completed' and actual['conclusion']=='success'
+              seen={s['name']:(s['status'],s['conclusion']) for s in actual['steps']}
+              for step in ('Checkout exact SHA without retained credentials',)+steps:
+                  assert seen.get(step)==('completed','success')
+              print('PLANNER_JOURNAL_V2_PRIOR_RECEIPT_OK',run,job)
+          PYCODE
+      - name: Run exact 21 Planner Journal decoration and original regression tests without packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e app/build/test-results/testDebugUnitTest
+          test ! -e "$GRADLE_USER_HOME"
+          test -z "${DALVETER_PREVIEW_DIR:-}"
+          cat > "$RUNNER_TEMP/planner-journal-test-output.gradle" <<'GROOVY'
+          import org.gradle.api.tasks.testing.Test
+          gradle.beforeProject { p ->
+              if (p.path == ':app') {
+                  p.tasks.withType(Test).configureEach { t ->
+                      if (t.name == 'testDebugUnitTest') {
+                          t.reports.junitXml.outputPerTestCase = true
+                      }
+                  }
+              }
+          }
+          GROOVY
+          args=(--no-daemon --no-parallel --max-workers=1 --no-build-cache --console=plain
+            -Dorg.gradle.jvmargs=-Xmx3g -Pkotlin.daemon.jvmargs=-Xmx6g -PdalveterNativeAi=false
+            -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
+            -I gradle/verify-no-packaging.init.gradle -I gradle/arena-tests.init.gradle
+            -I "$RUNNER_TEMP/planner-journal-test-output.gradle"
+            :app:testDebugUnitTest
+            --tests 'ru.dikora.app.ui.screens.DalveterPlannerJournalV2DecorationUiTest'
+            --tests 'ru.dikora.app.ui.screens.DalveterPlannerJournalV2NativeArtUiTest'
+            --tests 'ru.dikora.app.ui.screens.JournalAnalyticsAlignmentUiTest'
+            --tests 'ru.dikora.app.ui.screens.JournalAnalyticsCardVisualUiTest'
+            --tests 'ru.dikora.app.ui.screens.PlannerSummaryAlignmentUiTest'
+            --tests 'ru.dikora.app.ui.screens.PlannerWorkspaceSummaryVisualUiTest'
+            --tests 'ru.dikora.app.ui.theme.DalveterV2PresentationTest'
+            --tests 'ru.dikora.app.ui.theme.DalveterV2PresentationUiTest')
+          bash gradlew "${args[@]}" --dry-run > "$RUNNER_TEMP/planner-journal-dry.txt" 2>&1 || { echo COMMUNITY_DRY_RUN_FAILED; exit 1; }
+          grep -q '^:app:testDebugUnitTest SKIPPED$' "$RUNNER_TEMP/planner-journal-dry.txt"
+          if grep -Eiq '^:[^ ]*:(assemble[^ ]*|bundle(Debug|Release)(AndroidTest)?|install[^ ]*|sign(Debug|Release)Bundle|package[^ ]*(Apk|Bundle)[^ ]*|package(Debug|Release)(AndroidTest)?)[[:space:]]' "$RUNNER_TEMP/planner-journal-dry.txt"; then exit 1; fi
+          rc=0
+          bash gradlew "${args[@]}" > "$RUNNER_TEMP/planner-journal-test.log" 2>&1 || rc=$?
+          echo "PLANNER_JOURNAL_V2_GREEN_GRADLE_RC=$rc"
+          printf "%s\n" "$rc" > "$RUNNER_TEMP/planner-journal-green-rc.txt"
+          test "$rc" -eq 0
+
+
+
+      - name: Require exact 21 passes, original controls and actual decorative pixels
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -d app/build/outputs/apk
+          test ! -d app/build/outputs/bundle
+          test -z "$(find app -type f \( -name '*.apk' -o -name '*.aab' \) -print)"
+          python3 - <<'PYCODE'
+          import hashlib,json,os,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          cls='ru.dikora.app.ui.screens.DalveterPlannerJournalV2DecorationUiTest'
+          native='ru.dikora.app.ui.screens.DalveterPlannerJournalV2NativeArtUiTest'
+          expected_controls={
+              'v2OffSuppressesNewDecorations':'palette=TAIGA_V2 glass=OFF intensity=75 width=390 font=1.0',
+              'v2ZeroIntensitySuppressesNewDecorations':'palette=TAIGA_V2 glass=FROST intensity=0 width=390 font=1.0',
+              'legacyPaletteDoesNotGainNewDecorations':'palette=PEARL glass=FROST intensity=75 width=390 font=1.0',
+              'v2LargeTextPrioritizesActualContents':'palette=TAIGA_V2 glass=FROST intensity=75 width=320 font=2.0',
+          }
+          seen=set();suites=set();fallback=set();native_scopes=set();normal=0;bad=0
+          files=list(Path('app/build/test-results/testDebugUnitTest').glob('TEST-*.xml'))
+          for f in files:
+              assert f.is_file() and not f.is_symlink() and f.stat().st_size<=4_000_000
+              root=ET.parse(f).getroot();suites.add(root.get('name'))
+              for c in root.iter('testcase'):
+                  key=(c.get('classname'),c.get('name'));assert key not in seen;seen.add(key)
+                  status='PASS' if all(c.find(x) is None for x in ('failure','error','skipped')) else 'FAIL';bad+=int(status!='PASS')
+                  lines='\n'.join(x.text or '' for x in c.findall('system-out')).splitlines()
+                  if key[0]==cls and key[1]=='v2NormalUsesDecorativePhotoAndSeparateMotifs':
+                      normal+=int(lines.count('PLANNER_JOURNAL_V2_DECOR_ORIGINAL_CONTROLS_OK')==1 and lines.count('PLANNER_JOURNAL_V2_DECOR_GEOMETRY_OK')==1)
+                  elif key[0]==cls and key[1] in expected_controls:
+                      if lines.count('PLANNER_JOURNAL_V2_DECOR_CONTROL_PASS '+expected_controls[key[1]])==1:fallback.add(key[1])
+                  elif key[0]==native:
+                      for line in lines:
+                          if not line.startswith('PLANNER_JOURNAL_V2_NATIVE_ART_OK '):continue
+                          m=re.fullmatch(r'PLANNER_JOURNAL_V2_NATIVE_ART_OK scope=(planner|journal) samples=(\d{1,5}) matched=(\d{1,5}) bins=(\d{1,3}) motifPixels=(\d{1,5})',line)
+                          assert m;scope=m[1];samples,matched,bins,pixels=map(int,m.groups()[1:])
+                          assert scope not in native_scopes and 20<=samples<=10000 and 4<=bins<=min(samples,512) and 0<=matched<=samples and matched*100>=samples*80 and 12<=pixels<=10000
+                          native_scopes.add(scope);print(line)
+                  print('PLANNER_JOURNAL_V2_GREEN_CASE',key[1],status)
+          identity=hashlib.sha256(json.dumps(sorted(seen),separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
+          rc=int((Path(os.environ['RUNNER_TEMP'])/'planner-journal-green-rc.txt').read_text())
+          print('PLANNER_JOURNAL_V2_GREEN_COUNTS',len(seen),len(suites),bad,rc,identity)
+          assert len(seen)==21 and len(suites)==8 and identity=='a2f4aefb2475c2b1b91d4964b548cfeeb67e3315d6304d08068cd7026709081c' and bad==rc==0
+          assert normal==1 and fallback==set(expected_controls) and native_scopes=={'planner','journal'}
+          print('PLANNER_JOURNAL_V2_GREEN_CONFIRMED 21/21 actual native and prior controls, no packaging')
+          PYCODE

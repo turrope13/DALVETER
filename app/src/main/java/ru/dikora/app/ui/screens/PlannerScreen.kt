@@ -878,6 +878,8 @@ internal fun PlannerWorkspaceSummaryFrame(
 ) {
     val colors = MaterialTheme.colorScheme
     val appearance = LocalDalveterAppearanceSettings.current
+    val presentation = ru.dikora.app.ui.theme.resolveDalveterV2Presentation(appearance, colors)
+    val decorate = presentation != null && presentation.strength > 0f && LocalDensity.current.fontScale < 1.3f
     val compact = appearance.density == AppearanceDensity.COMPACT
     val radius = if (appearance.cardShape == AppearanceCardShape.ROUNDED) 32.dp else 24.dp
     val premium = isDalveterPremiumAppearance(appearance)
@@ -904,6 +906,17 @@ internal fun PlannerWorkspaceSummaryFrame(
                 }
                 Text("Мои путешествия", modifier = Modifier.weight(1f).semantics { heading() },
                     style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = colors.onSurface)
+            }
+            if (decorate) {
+                Row(Modifier.fillMaxWidth().height(72.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Box(Modifier.weight(1f).fillMaxHeight().testTag("planner-v2-photo")) {
+                        DikoraAssetImage("images/planner_hero.jpg", null, Modifier.matchParentSize(),
+                            shape = RoundedCornerShape(14.dp), maxEdge = 640)
+                    }
+                    Box(Modifier.width(28.dp).fillMaxHeight().testTag("planner-v2-motif")) {
+                        ru.dikora.app.ui.theme.DalveterV2DecorativeMotif(Modifier.matchParentSize(), appearance, colors)
+                    }
+                }
             }
             if (premium) FilledTonalButton(onClick = onToggle,
                 modifier = Modifier.fillMaxWidth().heightIn(min = DikoraTokens.touchTarget).testTag("planner-summary-toggle"),
