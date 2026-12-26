@@ -61,8 +61,27 @@ class WeatherSwissCurrentFixtureCaptureTest {
 
     @Test fun actualEmptyCurrentGuest() {
         render(false)
+        val pilot=metCityPilotEnabled()
+        println("WEATHER_NOW_EMPTY_PHASE pilot=$pilot initial=true")
         await(hasText("Выбрать место")).performScrollTo().assertIsDisplayed()
-        await(hasText(WeatherDataStatus.NOT_CONFIGURED.label)).performScrollTo().assertIsDisplayed()
+        println("WEATHER_NOW_EMPTY_PHASE choosePlace=true")
+        if(pilot) {
+            // The exact debug acceptancepilot branch deliberately exits before any
+            // provider when a guest has no home region. It does NOT show the generic
+            // disconnected status in NOW; the ordinary forecast tab still does.
+            await(hasText("Выбери регион в настройках.")).performScrollTo().assertIsDisplayed()
+            assertNoEffects()
+            compose.onNodeWithTag("dv_weather_forecast").performScrollTo().assertIsDisplayed()
+                .assertIsEnabled().performClick().assertIsSelected()
+            await(hasText(WeatherDataStatus.NOT_CONFIGURED.label)).performScrollTo().assertIsDisplayed()
+            compose.onNodeWithTag("dv_weather_now").performScrollTo().assertIsDisplayed()
+                .assertIsEnabled().performClick().assertIsSelected()
+            await(hasText("Выбери регион в настройках.")).performScrollTo().assertIsDisplayed()
+            println("WEATHER_NOW_EMPTY_STATUS_OK pilot=true regionAbsent=true ordinaryDisconnected=true")
+        } else {
+            await(hasText(WeatherDataStatus.NOT_CONFIGURED.label)).performScrollTo().assertIsDisplayed()
+            println("WEATHER_NOW_EMPTY_STATUS_OK pilot=false ordinaryDisconnected=true")
+        }
         compose.onNodeWithTag("dv_weather_now").assertIsSelected()
         compose.onNodeWithText(WeatherDataStatus.CURRENT.label).assertDoesNotExist()
         compose.onNodeWithText("4 °C").assertDoesNotExist()
